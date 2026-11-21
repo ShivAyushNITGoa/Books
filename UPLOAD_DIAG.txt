@@ -6,11 +6,34 @@ github.com
   - Active account: true
   - Git operations protocol: https
   - Token: ghs_*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************
-ls: cannot access 'RELEASE_BLOB_MANIFEST.json': No such file or directory
-Traceback (most recent call last):
-  File "<stdin>", line 4, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: 'RELEASE_BLOB_MANIFEST.json'
-python_exit=1
-total 8
-drwxr-xr-x 2 runner runner 4096 Nov 21 18:10 .
-drwxr-xr-x 9 runner runner 4096 Nov 21 18:10 ..
+-rw-r--r-- 1 runner runner 4154 Nov 21 18:11 editing/three-demo/RELEASE_BLOB_MANIFEST.json
+OK tv12_full_v4_720p.mp4 153730699
+OK tv12_part_01.mp4 14884896
+OK tv12_part_02.mp4 15049472
+OK tv12_part_03.mp4 14796720
+OK tv12_part_04.mp4 14203787
+OK tv12_part_05.mp4 15681983
+OK tv12_part_06.mp4 16059145
+OK tv12_part_07.mp4 14842365
+OK tv12_part_08.mp4 14438379
+OK tv12_part_09.mp4 14751311
+OK tv12_part_10.mp4 14652904
+OK tv12_part_11.mp4 4388990
+OK FULL_BUILD_REPORT.json 1490
+python_exit=0
+total 300308
+drwxr-xr-x 2 runner runner      4096 Nov 21 18:12 .
+drwxr-xr-x 9 runner runner      4096 Nov 21 18:11 ..
+-rw-r--r-- 1 runner runner      1490 Nov 21 18:12 FULL_BUILD_REPORT.json
+-rw-r--r-- 1 runner runner 153730699 Nov 21 18:12 tv12_full_v4_720p.mp4
+-rw-r--r-- 1 runner runner  14884896 Nov 21 18:12 tv12_part_01.mp4
+-rw-r--r-- 1 runner runner  15049472 Nov 21 18:12 tv12_part_02.mp4
+-rw-r--r-- 1 runner runner  14796720 Nov 21 18:12 tv12_part_03.mp4
+-rw-r--r-- 1 runner runner  14203787 Nov 21 18:12 tv12_part_04.mp4
+-rw-r--r-- 1 runner runner  15681983 Nov 21 18:12 tv12_part_05.mp4
+-rw-r--r-- 1 runner runner  16059145 Nov 21 18:12 tv12_part_06.mp4
+-rw-r--r-- 1 runner runner  14842365 Nov 21 18:12 tv12_part_07.mp4
+-rw-r--r-- 1 runner runner  14438379 Nov 21 18:12 tv12_part_08.mp4
+-rw-r--r-- 1 runner runner  14751311 Nov 21 18:12 tv12_part_09.mp4
+-rw-r--r-- 1 runner runner  14652904 Nov 21 18:12 tv12_part_10.mp4
+-rw-r--r-- 1 runner runner   4388990 Nov 21 18:12 tv12_part_11.mp4
