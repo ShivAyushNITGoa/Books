@@ -6,7 +6,11 @@ The approved **Refined Edition** is preserved unchanged. This folder is a self-c
 
 Use the [first-to-latest black-box improvement history and future-production checklist](story/PRODUCTION_LESSONS.md). The user explicitly requested carrying these lessons into future videos **as required by the new script**, not copying this film's settings or treating test passes as artistic approval.
 
-## Current film: The Great Molasses Flood — structural rebuild
+## Current production: The Carrington Event — native landscape
+
+[Carrington Event film/source](projects/carrington-event/README.md): complete approved voice-04 narration, native 1280×720 / 16:9, 339.625 seconds, 17 detailed historical/scientific/modern explanatory stages. The faster continuous camera has a measured median 2.518× the previous film's scene-unit speed. Full production source and pre-export checks are complete; the final MP4 export is in progress, **not yet a completed delivery**. See the [direction](projects/carrington-event/DIRECTION.md) and [accuracy ledger](projects/carrington-event/ACCURACY.md).
+
+## Previous film: The Great Molasses Flood — structural rebuild
 
 The user **rejected the first delivery**. The separate [connected-world rebuild](projects/molasses-flood-rebuilt/README.md) replaces stationary-root walking, transfer-then-frozen cameras and switched locations with world-space travel, distance-driven gait/IK, retained inundation and a continuous moving camera in one district. Read the [whole-film audit and ten-point correction ledger](projects/molasses-flood-rebuilt/ANALYSIS_AND_FIXES.md), including limitations and review evidence. Complete **222⅔-second selected narration**, 85 captions and conservative train corrections are preserved. Technical checks are not aesthetic approval.
 
