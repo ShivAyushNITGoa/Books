@@ -41,13 +41,13 @@ def main():
     assert not browser['errors'] and not browser['issues']
     assert len(browser['samples'])>=250 and len(browser['seekChecks'])==16
     tests=(OUT/'project-tests.log').read_text();kit=(OUT/'repository-tests.log').read_text();lock=(OUT/'lock.log').read_text()
-    assert '# fail 0' in tests and '# pass 21' in tests
+    assert '# fail 0' in tests and '# pass 32' in tests
     assert '# fail 0' in kit and '# pass 52' in kit and 'LOCK OK' in lock
     telemetry=load(OUT/'carrington-picture.camera.json')
     assert len(telemetry)==n['frames']
     assert all(f['cameraSpeed']>.035 and f['native']==[1280,720] for f in telemetry)
     audit=load(OUT/'carrington-picture.audit.json')
-    assert not audit['issues'] and 2<=audit['medianRatio']<=3
+    assert not audit['issues'] and audit['periodicOffsetPatterns'] is False
     picture=OUT/'carrington-picture.mp4';sound=OUT/'soundtrack.flac'
     assert picture.is_file() and sound.is_file()
     final=D/'carrington-event-narrated-landscape-720p.mp4';temp=OUT/'delivery-in-progress.mp4'
@@ -107,16 +107,16 @@ def main():
                  'publishVideoOptions':list(map(str,video)),'pictureProduction':'CRF18 native master; 2000-kbit/s average two-pass variable-rate publication video','fullFrameSSIMAgainstMezzanine':ssim,
                  'compressionMetricNote':'SSIM measures codec fidelity to the CRF18 picture, not aesthetic quality or fidelity to uncompressed WebGL pixels'},
         'audio':{'codec':'AAC','sampleRate':48000,'channels':1,'integratedLUFS':float(loudness['input_i']),
-                 'truePeakDBTP':float(loudness['input_tp']),'voice':'voice-04','selectedByUser':True,'takes':5,
+                 'truePeakDBTP':float(loudness['input_tp']),'voice':'voice-04','selectedByUser':True,'takes':5,'tempoFactor':n['tempo']['factor'],'pitchPreserved':True,
                  'foleyEvents':len(load(P/'audio/foley.json')['events']),'music':False,'mixSha256':sha(sound),'preAacGainDB':-.6},
         'captions':{'cues':len(n['captions']),'burnedIn':True,'sidecar':'captions.srt','timing':n['captionTiming']},
         'checks':{'fullAudioVideoDecode':'PASS','decodedFrames':frames,'encoderDuplicated':duplicated,'encoderDropped':dropped,
-                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':21,'kitTests':52,'strictLock':lock.strip(),
+                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':32,'kitTests':52,'strictLock':lock.strip(),
                   'browserSamples':len(browser['samples']),'seekChecks':16,'browserErrors':browser['errors'],
                   'browserIssues':browser['issues'],'browserWarnings':browser['warnings'],'decodedReviewFrames':len(times)},
         'camera':audit,'sourceSha256':source,
-        'limits':['Explanatory connected stages, not literal shared geographic/astronomical scale',
-                  'Faster scene-unit median is not uniform screen-space velocity at all scene scales',
+        'limits':['Shared spherical Earth and separated surface locations; local/regional/Sun distances and sizes are compressed, not a calibrated scale model',
+                  'Individually authored shot routes; astronomical transfers use very large scene-unit velocities and are explicitly compressed',
                   'Camera-point and actor/table envelopes are tested; not universal full-mesh collision certification',
                   'Caption alignment is pause-constrained and word-weighted, not phonetic forced alignment',
                   'No full manual audio listening or every-frame native-resolution visual-approval claim',

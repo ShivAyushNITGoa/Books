@@ -90,7 +90,9 @@ export function batch(root) {
   root.traverse(o=>{
     if (!o.isMesh||o.material.map||o.material.transparent) return;
     let bin=bins.get(o.material);
-    if (!bin) bins.set(o.material,bin={position:[],normal:[]});
+    if (!bin) bins.set(o.material,bin={position:[],normal:[],parts:[]});
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+    bin.parts.push({box:o.geometry.boundingBox.clone(),inverse:inverse.clone().multiply(o.matrixWorld).invert()});
     const g=o.geometry.clone();
     g.applyMatrix4(inverse.clone().multiply(o.matrixWorld));
     const flat=g.index?g.toNonIndexed():g;
@@ -107,7 +109,7 @@ export function batch(root) {
       for(const a of bin[name]){result.set(a,offset);offset+=a.length;}
       g.setAttribute(name,new T.BufferAttribute(result,3));
     }
-    g.computeBoundingSphere();root.add(new T.Mesh(g,mat));
+    g.computeBoundingSphere();const merged=new T.Mesh(g,mat);merged.userData.colliderParts=bin.parts;root.add(merged);
   }
 }
 export function barrel(parent,x,z) {

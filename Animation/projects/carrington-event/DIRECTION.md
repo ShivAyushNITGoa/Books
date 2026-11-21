@@ -1,46 +1,58 @@
-# Carrington Event — landscape production direction
+# Carrington Event — connected landscape revision
 
-## Delivery contract
+## Authority
 
-- New project, previous films and locked references unchanged.
-- Native **1280×720, 16:9, 24 fps** WebGL scene and caption composition, not a crop/upscale of the portrait film.
-- Full approved `voice-04` narration, five source takes, no speech rate changes; pause-aware captions. 339.625 seconds / 8,151 frames after audio assembly.
-- Complete supplied story, with two factual line corrections logged in `ACCURACY.md`.
-- Carry forward dimensional cast, attached features, joined IK limbs, distance-driven translated gait, prop contact, deterministic seeks, detailed environments, tests and final-file review. No low-detail five-second stand-in as the production foundation.
-- Faster camera: target median world-space speed between **4.77 and 7.16 scene units/s**, 2–3× the previous measured 2.3869. Also compare projected environmental motion. World units alone do not establish perceived pace across aspect ratios/scene scales.
+The latest user review requests **1.25× voice tempo first**, connected/continuous geography, widely separated Boston and Portland, no repeating pendulum camera, repaired vehicles, phone/GPS, signal/power wiring, magnetic field and solar flare. This supersedes the prior no-speed-change and repeated-offset camera direction. Preserve the complete script, approved voice-04 and historical corrections; do not change frozen earlier projects.
 
-## Editorial spine
+## Picture and audio
 
-| Time (approx.) | Setting and action | Visual explanation |
-|---|---|---|
-| 0–9 | Sun / magnetosphere exhibit | Flare light versus expanding magnetised plasma; clearly compressed space/time |
-| 9–31 | Telegraph cold open | Key oscillates, sparks, operator recoils, battery lead physically opens |
-| 31–41 | Modern network | Dense interconnected night city establishes conditional stakes |
-| 41–70 | Carrington's observatory | Telescope projects solar disk onto paper; sketching, two white patches, reaction; never naked-eye viewing |
-| 70–88 | Sun–Earth model | Ejection envelope compresses day-side field, elongated night-side tail, current particles follow field |
-| 88–118 | Tropical harbour night | Layered moving red/green aurora curtains, residents really walk to lookout and look upward |
-| 118–141 | Telegraph network | Long sagging wires connect station buildings; induced-current markers travel along circuit, sparks at equipment only |
-| 141–168 | Boston–Portland | Two modeled workstations connected by visible line/earth return; open battery contacts and continued key activity |
-| 168–192 | History / dependency gallery | 1859 network beside later technology; later inventions explicitly absent in 1859, not shown as contemporary objects |
-| 192–219 | Transmission corridor | Towers, conductors, grounded transformers; changing field and unwanted current distinctly labeled |
-| 219–238 | Québec reconstruction | Relays trip, city lights cascade off, clock/counter; 90 s and 9 h labeled historical intervals, not real-time animation |
-| 238–254 | Orbital systems | Satellite panels, Earth limb, broken navigation/radio links; conditional risk, not guaranteed global destruction |
-| 254–274 | Transformer yard | Insulators/radiators/coils/neutral path; heavy-haul replacement transport, not small shop machinery |
-| 274–292 | Essential services | Water tower, hospital, transport, communications, finance, backup power distinction |
-| 292–311 | Forecast/control centre | Sun monitor, upstream detector, warnings, grid/satellite protective action; no promised exact forecast |
-| 311–322 | Powerful star | Solar granulation, moving loops, connected Earth exhibit; no exploding/destroyed Earth |
-| 322–340 | Night harbour / conclusion | Beauty and vulnerability share the same aurora, calm final readable statement despite moving camera |
+- Native 1280×720 / 16:9 / 24 fps, both WebGL and caption composition.
+- 271.708333 seconds / 6,521 frames. Five unchanged original takes, pitch-preserving `atempo=1.25` applied once to the rebuilt original assembly.
+- 68 complete paragraphs, 108 captions. Build visual chapters from the retimed timeline, not by merely speeding up the previous MP4.
+- Original dimensional cartoon rigs, task contact, root-translated distance-driven gait, deterministic seeking and local assets.
+- Quiet original foley, retimed starts; no borrowed music.
 
-## Continuity and camera
+## Geography rather than an exhibit row
 
-One continuous positional camera moves between connected **exhibit stages** on a shared night-time field. This is an explanatory world, **not a claim that Redhill, Boston, Québec and the Sun occupy one literal geographic district**. Labels identify historical date, conceptual scale, hypothetical present-day case and reconstruction. No blended duplicate worlds, no scene-plane swaps, no hidden jump cuts. Spatial transitions are deliberately compressed and announced. Camera targets are bounded to their neighboring keys to avoid the previous sign-framing overshoot. Position/aim are C1 where the authored spline permits; tests cover finite values, movement, speed distribution and frame-safe important targets. Faster sweeps vary among lateral tracks, descending inserts, lifted reveals and one-sided arcs, not repeated full circles.
+One persistent spherical Earth supports separated terrestrial locations. `world/spatial.js` is shared by camera, geometry, wiring and tests. Surface roots use radial-up tangent orientation. Terrain, road branches, bridge route, regional telegraph line, towns, substation, transformer yard and modern district persist as the camera travels. Returning to the harbour returns to the same location and people.
 
-## Review gates
+Boston and Portland are two offices in distinct towns, approximately 296 horizontal scene units apart, with countryside between. Approximately 160 km real-world separation is disclosed in the route inset; scene units are not literal kilometres. England, tropical harbour, Québec and the modern hypothetical district are geographically separated. The Sun/Earth separation is many Earth radii, not a solar prop beside an office. Ground detail and astronomical scales are intentionally compressed and annotated, not a calibrated single-scale model or literal travel-time claim.
 
-1. Narration assembly and complete-text check.
-2. Every-frame numerical camera/actor/circuit checks.
-3. Real-browser deterministic seeks, matrix/resource errors and caption safe areas.
-4. All chapters and transitions in representative still/short-motion review before full encode.
-5. Final compressed MP4 full A/V decode, native dimensions/frame count, loudness and final decoded chapter contact sheets.
+## Directed camera
 
-Machine metrics are regression evidence, not proof of aesthetic acceptance or complete mesh-intersection freedom. Any unfinished export must be labeled unfinished.
+`direction/shots.js` individually authors the narrative routes. No periodic left/right tracks, sine orbit, scene-index offset or reused pendulum array. Shared C1 Hermite position interpolation caps insert tangents by both neighboring segment speeds. Attention uses bounded monotone interpolation. Motivation: instrument approach, projected-image insert, CME tracking, following long wires through countryside, Portland arrival, modern dependency insert, grounded-neutral detail, city street traverse, orbital LOS reveal and ground receiver, operations consoles, waterfront aurora.
+
+The previous 2–3× median world-speed gate is not a meaningful acceptance test across the new geographical/astronomical scales and is replaced by continuous-motion, planet-clearance, bounded attention and shot-specific reviews. Do not fake a speed ratio between local city movement and a cinematic Sun–Earth scale transfer. Camera position stays moving; the new direction prioritizes meaningful routes over repeated fast sweeps.
+
+## Editorial spine — retimed
+
+| Seconds | Action / place |
+|---|---|
+| 0–6.82 | Solar flash and Sun–Earth relationship; descend to historical surface reconstruction |
+| 6.82–24.79 | Boston telegraph: sparks, reaction, battery removed while line/earth circuit continues |
+| 24.79–33.19 | Connected modern street/district; conditional stakes |
+| 33.19–56.27 | Carrington at Redhill; projected disk, sketch, two white patches; no direct solar viewing |
+| 56.27–70.41 | Localized flare is not CME; expanding front reaches compressed dayside field, extended tail |
+| 70.41–94.41 | Same tropical waterfront and walkers under aurora |
+| 94.41–112.76 | Follow the long regional telegraph route from Portland toward Boston |
+| 112.76–134.67 | Boston source bypass → rural line journey → separate Portland receiving office |
+| 134.67–153.27 | Historical recap at the office, then explicitly modern phone/server comparison |
+| 153.27–174.87 | Transmission phases, insulators, bushing drops and grounded-neutral mechanism |
+| 174.87–190.51 | Separate Québec reconstruction; cascading windows/relays, historical intervals compressed |
+| 190.51–202.84 | Four satellite LOS paths to one Earth-surface receiver; descend to ground phone uncertainty |
+| 202.84–219.27 | Transformer yard, isolated spare, heavy-haul trailer/tractor and replacement scale |
+| 219.27–233.97 | Linked urban essential services with hospital backup distinction |
+| 233.97–248.41 | Ground operations: monitoring, warnings and protective procedures |
+| 248.41–257.72 | Powerful star, anchored loops and localized flare |
+| 257.72–271.71 | Return to the same waterfront, beauty and risk; Earth survives |
+
+## Gates
+
+1. Audio first; complete script and source hashes; 1.25× metadata and exact 24-fps rounded duration.
+2. Every-frame camera math and planet clearance; exterior dipole/LOS/phase/traffic tests.
+3. Actual native browser states and nonsequential deterministic pixel seeks; captions and collision diagnostics.
+4. All-chapter native stills, problem-specific detail frames, short native motion review. Reject and repair problems before the long render.
+5. Frozen runtime source fingerprint; actual complete picture; full final A/V decode, frame hash/count, loudness, compression measurement, all-frame diagnostic and final decoded visual review.
+6. Push the completed revised MP4 and compact evidence to the current branch only. Never label a benchmark or old MP4 as the revised film.
+
+Full-mesh collision perfection, every-frame human visual inspection and user aesthetic approval are not implied by machine checks.

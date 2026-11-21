@@ -16,7 +16,7 @@ const file=path.resolve(ROOT,o.out||`output/carrington-event/${still===null?'car
 const temporary=file+`.${process.pid}.part${still===null?'.mp4':'.png'}`,web=await serve({port:0,entry:'/projects/carrington-event/index.html'});let browser,encoder,done;
 try{
  const args=['--no-sandbox','--enable-unsafe-swiftshader'];if(process.env.CHROMIUM_PATH==='/tmp/chromium'||process.env.CHROMIUM_SINGLE_PROCESS==='1')args.push('--single-process','--no-zygote','--in-process-gpu','--use-gl=angle','--use-angle=swiftshader');
- browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args});const page=await browser.newPage();const browserErrors=[];page.on('pageerror',e=>browserErrors.push(e.message));page.on('console',m=>{if(m.type()==='error')browserErrors.push(m.text())});
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args});const page=await browser.newPage();const browserErrors=[];page.on('pageerror',e=>{browserErrors.push(e.message);console.error(e.message)});page.on('console',m=>{if(m.type()==='error')browserErrors.push(m.text())});
  await page.goto(`http://127.0.0.1:${web.port}/projects/carrington-event/index.html?width=${width}&height=${height}&captions=${o.captions==='off'?'off':'on'}&aa=${o.aa||'on'}`,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.renderSafe||window.renderError,{},{timeout:120000});const error=await page.evaluate(()=>window.renderError);if(error)throw Error(error);if(browserErrors.length)throw Error(browserErrors.join('\n'));
  await mkdir(path.dirname(file),{recursive:true});
  const audit=await page.evaluate(()=>window.auditCamera());

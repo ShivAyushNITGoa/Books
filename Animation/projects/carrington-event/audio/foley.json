@@ -1,9 +1,58 @@
 {
+  "tempoFactor": 1.25,
   "seed": 1859,
   "music": false,
   "events": [
     {
-      "start": 9,
+      "start": 7.2,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 7.584,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 7.8,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 8.016,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 8.232,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 8.616,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 8.832,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 9.048,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 9.264,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
@@ -15,973 +64,925 @@
       "gain": 0.009
     },
     {
-      "start": 9.75,
+      "start": 9.696,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 10.02,
+      "start": 9.912,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 10.29,
+      "start": 10.296,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 10.77,
+      "start": 10.512,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 11.04,
+      "start": 10.728,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 11.31,
+      "start": 10.944,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 11.58,
+      "start": 11.16,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 11.85,
+      "start": 11.376,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 12.12,
+      "start": 11.592,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 12.39,
+      "start": 11.976,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 12.87,
+      "start": 12.192,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 13.14,
+      "start": 12.408,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 13.41,
+      "start": 12.624,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 13.68,
+      "start": 12.84,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 13.95,
+      "start": 13.056,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 14.22,
+      "start": 13.272,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 14.49,
+      "start": 13.656,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 14.97,
+      "start": 13.872,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 15.24,
+      "start": 14.088,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 15.51,
+      "start": 14.304,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 15.78,
+      "start": 14.52,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 16.05,
+      "start": 14.736,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 16.32,
+      "start": 14.952,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 16.59,
+      "start": 15.336,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 17.07,
+      "start": 15.552,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 17.34,
+      "start": 15.768,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 17.61,
+      "start": 15.984,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 17.88,
+      "start": 16.2,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 18.15,
+      "start": 16.416,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 18.42,
+      "start": 16.632,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 18.69,
+      "start": 17.016,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 19.17,
+      "start": 17.232,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 19.44,
+      "start": 17.448,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 19.71,
+      "start": 103.2,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 19.98,
+      "start": 103.584,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 20.25,
+      "start": 103.8,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 20.52,
+      "start": 104.016,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 20.79,
+      "start": 104.232,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 21.27,
+      "start": 104.616,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 21.54,
+      "start": 104.832,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 21.81,
+      "start": 105.048,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 129,
+      "start": 105.264,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 129.48,
+      "start": 105.48,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 129.75,
+      "start": 105.696,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 130.02,
+      "start": 105.912,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 130.29,
+      "start": 106.296,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 130.77,
+      "start": 106.512,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 131.04,
+      "start": 106.728,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 131.31,
+      "start": 106.944,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 131.58,
+      "start": 107.16,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 131.85,
+      "start": 107.376,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 132.12,
+      "start": 107.592,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 132.39,
+      "start": 107.976,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 132.87,
+      "start": 108.192,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 133.14,
+      "start": 108.408,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 133.41,
+      "start": 108.624,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 133.68,
+      "start": 108.84,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 133.95,
+      "start": 109.056,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 134.22,
+      "start": 109.272,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 134.49,
+      "start": 109.656,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 134.97,
+      "start": 109.872,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 135.24,
+      "start": 110.088,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 135.51,
+      "start": 110.304,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 135.78,
+      "start": 114.4,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 136.05,
+      "start": 114.616,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 136.32,
+      "start": 114.832,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 136.59,
+      "start": 115.048,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 137.07,
+      "start": 115.264,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 137.34,
+      "start": 115.648,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 137.61,
+      "start": 115.864,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 137.88,
+      "start": 116.08,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 143,
+      "start": 116.296,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 143.27,
+      "start": 116.512,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 143.54,
+      "start": 116.728,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 143.81,
+      "start": 116.944,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 144.08,
+      "start": 117.328,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 144.56,
+      "start": 117.544,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 144.83,
+      "start": 117.76,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 145.1,
+      "start": 117.976,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 145.37,
+      "start": 118.192,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 145.64,
+      "start": 118.408,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 145.91,
+      "start": 118.624,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 146.18,
+      "start": 119.008,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 146.66,
+      "start": 119.224,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 146.93,
+      "start": 119.44,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 147.2,
+      "start": 119.656,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 147.47,
+      "start": 119.872,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 147.74,
+      "start": 120.088,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 148.01,
+      "start": 120.304,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 148.28,
+      "start": 120.688,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 148.76,
+      "start": 120.904,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 149.03,
+      "start": 121.12,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 149.3,
+      "start": 121.336,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 149.57,
+      "start": 121.552,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 149.84,
+      "start": 121.768,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 150.11,
+      "start": 121.984,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 150.38,
+      "start": 122.368,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 150.86,
+      "start": 122.584,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 151.13,
+      "start": 122.8,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 151.4,
+      "start": 123.016,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 151.67,
+      "start": 123.232,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 151.94,
+      "start": 123.448,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 152.21,
+      "start": 123.664,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 152.48,
+      "start": 124.048,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 152.96,
+      "start": 124.264,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 153.23,
+      "start": 124.48,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 153.5,
+      "start": 124.696,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 153.77,
+      "start": 124.912,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 154.04,
+      "start": 125.128,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 154.31,
+      "start": 125.344,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 154.58,
+      "start": 125.728,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 155.06,
+      "start": 125.944,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 155.33,
+      "start": 126.16,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 155.6,
+      "start": 126.376,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 155.87,
+      "start": 126.592,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 156.14,
+      "start": 126.808,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 156.41,
+      "start": 127.024,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 156.68,
+      "start": 127.408,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 157.16,
+      "start": 127.624,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 157.43,
+      "start": 127.84,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 157.7,
+      "start": 128.056,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 157.97,
+      "start": 128.272,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 158.24,
+      "start": 128.488,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 158.51,
+      "start": 128.704,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 158.78,
+      "start": 129.088,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 159.26,
+      "start": 129.304,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 159.53,
+      "start": 129.52,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 159.8,
+      "start": 129.736,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 160.07,
+      "start": 129.952,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 160.34,
+      "start": 130.168,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 160.61,
+      "start": 130.384,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 160.88,
+      "start": 130.768,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 161.36,
+      "start": 130.984,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 161.63,
+      "start": 131.2,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 161.9,
+      "start": 131.416,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 162.17,
+      "start": 131.632,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 162.44,
+      "start": 131.848,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 162.71,
+      "start": 132.064,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 162.98,
+      "start": 132.448,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 163.46,
+      "start": 132.664,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 163.73,
+      "start": 132.88,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 164.0,
+      "start": 133.096,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 164.27,
+      "start": 133.312,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 164.54,
+      "start": 133.528,
       "kind": "key",
       "duration": 0.075,
       "gain": 0.009
     },
     {
-      "start": 164.81,
-      "kind": "key",
-      "duration": 0.075,
-      "gain": 0.009
-    },
-    {
-      "start": 165.08,
-      "kind": "key",
-      "duration": 0.075,
-      "gain": 0.009
-    },
-    {
-      "start": 165.56,
-      "kind": "key",
-      "duration": 0.075,
-      "gain": 0.009
-    },
-    {
-      "start": 165.83,
-      "kind": "key",
-      "duration": 0.075,
-      "gain": 0.009
-    },
-    {
-      "start": 166.1,
-      "kind": "key",
-      "duration": 0.075,
-      "gain": 0.009
-    },
-    {
-      "start": 166.37,
-      "kind": "key",
-      "duration": 0.075,
-      "gain": 0.009
-    },
-    {
-      "start": 166.64,
-      "kind": "key",
-      "duration": 0.075,
-      "gain": 0.009
-    },
-    {
-      "start": 166.91,
-      "kind": "key",
-      "duration": 0.075,
-      "gain": 0.009
-    },
-    {
-      "start": 10,
+      "start": 8.0,
       "kind": "spark",
       "duration": 0.16,
       "gain": 0.008
     },
     {
-      "start": 11.4,
+      "start": 9.12,
       "kind": "spark",
       "duration": 0.16,
       "gain": 0.008
     },
     {
-      "start": 132.8,
+      "start": 106.24,
       "kind": "spark",
       "duration": 0.16,
       "gain": 0.008
     },
     {
-      "start": 135,
+      "start": 108.0,
       "kind": "spark",
       "duration": 0.16,
       "gain": 0.008
     },
     {
-      "start": 1,
+      "start": 0.8,
       "kind": "rumble",
       "duration": 2,
       "gain": 0.012
     },
     {
-      "start": 71,
+      "start": 56.8,
       "kind": "rumble",
       "duration": 2,
       "gain": 0.012
     },
     {
-      "start": 311,
+      "start": 248.8,
       "kind": "rumble",
       "duration": 2,
       "gain": 0.012
     },
     {
-      "start": 225.9,
+      "start": 180.72,
       "kind": "relay",
       "duration": 0.14,
       "gain": 0.012
     },
     {
-      "start": 227.1,
+      "start": 181.68,
       "kind": "relay",
       "duration": 0.14,
       "gain": 0.012
     },
     {
-      "start": 228.4,
+      "start": 182.72,
       "kind": "relay",
       "duration": 0.14,
       "gain": 0.012

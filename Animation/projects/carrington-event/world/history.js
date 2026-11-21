@@ -24,7 +24,7 @@ function room(parent,title,subtitle){
  }
  batch(r);sign(parent,title,subtitle,0,5.8,-5.12,9);
 }
-function telegraph(parent,x,z){
+export function telegraph(parent,x,z){
  const root=group(parent,[x,0,z]);table(root,0,.9,3.8,1.2);
  const fixed=group(root);
  box(fixed,0xc9a16b,[.18,1.15,.75],[.54,.07,.45]);
@@ -40,50 +40,45 @@ function telegraph(parent,x,z){
  const battery=group(root,[1.17,0,.94]);
  for(const dx of [-.19,.19]){
   tube(battery,0x8caa9a,[dx,1.36,0],.13,.48);tube(battery,C.wood,[dx,1.61,0],.14,.04);
-  tube(battery,C.gold,[dx,1.68,0],.025,.13);
+  for(const side of [-1,1])tube(battery,side<0?C.gold:C.iron,[dx+side*.045,1.68,0],.017,.13);
  }
- const batteryCable=curve(root,[[.38,1.2,.77],[.74,1.3,.76],[.99,1.68,.94]],C.red,.018).mesh;
+ curve(fixed,[[1.025,1.68,.94],[1.16,1.77,.94],[1.315,1.68,.94]],C.gold,.018);
+ const batteryCable=curve(root,[[.48,1.21,.8],[.74,1.3,.76],[.935,1.68,.94]],C.red,.018).mesh;
  const cutLead=group(root,[.74,1.3,.76]);segment(cutLead,C.red,[0,0,0],[.28,.15,.15],.018);
- const lineWire=curve(root,[[-.4,1.24,1],[-1.8,1.4,1],[-2.4,3.3,0],[-2.4,5,-2]],C.cyan,.022);
+ curve(fixed,[[-.4,1.3,1],[-.3,1.25,.8],[-.17,1.21,.8]],C.gold,.018);
+ const lineWire=curve(root,[[-.65,1.26,1],[-1.8,1.4,1],[-2.4,3.3,0],[-2.4,5,-2]],C.cyan,.022);
  const pulses=currentMarkers(root,lineWire.curve,C.cyan,7,.042);
- const earthWire=curve(root,[[-.4,1.24,1],[-1.6,.4,1],[-1.6,.07,1.9]],0xc9a16b,.023);
- for(let i=0;i<3;i++)box(fixed,C.gold,[-1.6,.06,1.9+i*.09],[.45-i*.11,.03,.025]);
+ const earthWire=curve(root,[[1.405,1.68,.94],[1.72,1,.94],[1.8,.07,1.9]],0xc9a16b,.023);
+ for(let i=0;i<3;i++)box(fixed,C.gold,[1.8,.06,1.9+i*.09],[.45-i*.11,.03,.025]);
  batch(fixed);
  const sparks=[];
  for(let i=0;i<12;i++)sparks.push(ball(root,glow(0xffd897,3),[0,0,0],.025));
  const flame=ball(root,glow(0xff8845,1.8),[-.85,1.3,.62],[.07,.23,.07]);
  return {root,key,update(t,{disconnected=false,sparking=false,fire=false,working=true}={}){
   key.rotation.x=working?Math.sin(t*13)*.085:0;
-  batteryCable.visible=!disconnected;cutLead.rotation.z=disconnected?-.8:0;
+  batteryCable.visible=!disconnected;cutLead.visible=disconnected;cutLead.rotation.z=-.8;
   pulses(t);flame.visible=fire;flame.scale.y=.2+Math.abs(Math.sin(t*9))*.17;
   sparks.forEach((o,i)=>{const u=((t*2+i/12)%1);o.visible=sparking&&u<.6;o.position.set(.18+Math.sin(i*2.4)*u*.5,1.25+u*(.5+i%3*.15),.6+Math.cos(i*2.1)*u*.4);});
   return {batteryConnected:!disconnected,lineConnected:true,earthReturnConnected:true,working};
  }};
 }
-export function makeTelegraphStage(parent,{start,end,twin=false,cold=false}){
- room(parent,twin?'BOSTON ↔ PORTLAND, MAINE':'TELEGRAPH OFFICE · 1859',twin?'BATTERY DISCONNECTED ≠ CIRCUIT OPEN':'HISTORICAL RECONSTRUCTION');
- const positions=twin?[-4.3,4.3]:[-2.2,4.1],machines=[],actors=[];
- positions.forEach((x,i)=>{
-  const m=telegraph(parent,x,0);machines.push(m);
-  actors.push(makeActor(parent,`operator-${start}-${i}`,{x,z:0,color:i?0x966e70:0x497582,hat:i?'cap':null,glasses:!i,
-   start,end,action:'telegraph'}));
-  label(parent,twin?(i?'PORTLAND':'BOSTON'):(i?'RECEIVING':'TRANSMITTING'),[x,2.7,-2],3.7,.5);
- });
- const poles=group(parent);pole(poles,-13,-2);pole(poles,13,-2);
- for(const dz of [0,.3])wire(poles,[-13,5.6,-2+dz],[13,5.6,-2+dz],C.iron,1.2);
- batch(poles);
- const connection=curve(parent,[[-7,4.8,-2],[0,4,-2],[7,4.8,-2]],C.cyan,.025);
- const move=currentMarkers(parent,connection.curve,C.cyan,15,.07);
- const cellLabel=label(parent,'BATTERY CONNECTED',[0,3.9,-1.8],4.7,.5);
- const openLabel=label(parent,'BATTERY OPEN · LINE + EARTH CONNECTED',[0,3.9,-1.79],9,.5,{background:'#193b3b',color:'#94f2cf'});
- return {kind:'telegraph',actors,focus:[0,2.2,0],update(t,p){
-  const disconnected=twin?p>.12:p>.31;
-  cellLabel.visible=!disconnected;openLabel.visible=disconnected;
-  const circuits=machines.map(m=>m.update(t,{disconnected,sparking:cold?p<.23:p<.17,fire:!cold&&!twin&&p>.3&&p<.5}));
-  actors.forEach((a,i)=>{
-   a.definition.actions[0].kind=(cold&&p>.08&&p<.22&&i===0)?'shock':p>.25&&p<.34?'disconnect':'telegraph';a.update(t);
-  });move(t);
-  return {circuits,disconnected};
+export function makeTelegraphStage(parent,{start,end,id='boston',cityName='BOSTON',windows=[]}){
+ room(parent,cityName+' · TELEGRAPH OFFICE','2 SEPTEMBER 1859 · LINE / EARTH-RETURN CIRCUIT');
+ const machine=telegraph(parent,0,0);
+ const actor=makeActor(parent,'operator-'+id,{x:0,z:0,color:id==='portland'?0x966e70:0x497582,hat:id==='portland'?'cap':null,glasses:id!=='portland',start:0,end:400,action:'telegraph'});
+ // Battery source is bypassed after removal, NOT a break in the line/earth loop.
+ const bypass=curve(parent,[[.48,1.21,.8],[.64,1.16,1.18],[1.72,1,.94]],C.gold,.019).mesh;
+ const open=label(parent,'BATTERY REMOVED · LINE + EARTH RETURN REMAIN',[0,3.8,-2],8,.45,{background:'#193b3b',color:'#94f2cf'});
+ return {kind:'telegraph',actors:[actor],focus:[0,2,0],update(t,p){
+  const cold=windows.find(w=>w.id==='cold-open'),battery=windows.find(w=>w.id==='battery-free'),network=windows.find(w=>w.id==='long-wires');
+  const np=network?(t-network.start)/(network.end-network.start):-1,networkEffects=np>.63&&np<.88;
+  const disconnected=Boolean((cold&&t>cold.start+3.4&&t<cold.end)||(battery&&t>=battery.start));
+  const shock=(cold&&t>cold.start+.8&&t<cold.start+2.3)||(networkEffects&&np>.7&&np<.79);
+  const sparking=Boolean(cold&&t>cold.start&&t<cold.start+2.5)||networkEffects&&np<.74;
+  const circuits=[machine.update(t,{disconnected,sparking,fire:networkEffects&&np>.79,working:true})];
+  bypass.visible=disconnected;open.visible=disconnected;
+  actor.definition.actions[0].kind=shock?'shock':disconnected?'telegraph':'telegraph';actor.update(t);
+  return {circuits,disconnected,cityName,earthReturnConnected:true};
  }};
 }
 function projectionTexture(strength){

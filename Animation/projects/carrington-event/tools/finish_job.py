@@ -35,7 +35,7 @@ run('finalize.py',*(['--reuse-video',args.reuse_video] if args.reuse_video else 
 final=P/'delivery/carrington-event-narrated-landscape-720p.mp4'
 run('audit_landscape.py',final,OUT/'all-frame-audit')
 summary=json.loads((OUT/'all-frame-audit/summary.json').read_text())
-assert summary['decodedFrames']==8151
+assert summary['decodedFrames']==json.loads((P/'narration.json').read_text())['frames']
 assert not summary['nearBlackFrames'],'Near-black frames require review'
 shutil.copyfile(OUT/'all-frame-audit/summary.json',P/'delivery/FRAME_AUDIT.json')
 from PIL import Image,ImageDraw

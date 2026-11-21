@@ -3,24 +3,24 @@ import {T,group,box,ball,tube,segment,material,batch,base,building,backdrop,lamp
 import {makeActor} from './history.js';
 import {makeEarth,aurora} from './astronomy.js';
 import {clamp,mix,TAU,seedRandom} from '../engine/math.js';
+import {traffic,vehicle} from './vehicles.js';
+import {GRID_PHASES} from './spatial.js';
 
-export function pylon(parent,x,z,height=12){
+export function pylon(parent,x,z,height=13){
  const r=group(parent,[x,0,z]);
  for(const a of [-1,1])for(const b of [-1,1]){
-  segment(r,C.iron,[a*2,0,b*1.5],[a*.55,height,b*.4],.075);
-  for(let y=0;y<height-2;y+=2.5){
-   const w=2-y/height*1.45,wn=2-(y+2.5)/height*1.45;
-   segment(r,C.iron,[a*w,y,b*(1.5-y/height*1.1)],[-a*wn,y+2.5,b*(1.5-(y+2.5)/height*1.1)],.045);
-  }
+  segment(r,C.iron,[a*1.6,0,b*1.6],[a*.45,height,b*.45],.07);
+  for(let y=0;y<height-2.5;y+=2.5){const w=1.6-y/height*1.15,wn=1.6-(y+2.5)/height*1.15;
+   segment(r,C.iron,[a*w,y,b*w],[-a*wn,y+2.5,b*wn],.04);}
  }
- for(const y of [height-1,height-3]){
-  box(r,C.iron,[0,y,0],[8,.15,.2]);
-  for(const x of [-3.4,-2,2,3.4]){
-   for(let j=0;j<5;j++)tube(r,0xa1b9b5,[x,y-.15-j*.12,0],.13,.055);
-   segment(r,C.iron,[x,y,0],[x,y-.8,0],.026);
-  }
+ // Line runs along X; phase crossarm MUST run across Z, not along line.
+ box(r,C.iron,[0,height-1,0],[.22,.18,7.4]);
+ for(const z of GRID_PHASES){
+  for(let j=0;j<7;j++)tube(r,0xb6c6ba,[0,height-1.12-j*.12,z],.14,.055);
+  segment(r,C.iron,[0,height-1, z],[0,height-2,z],.026);
+  ball(r,C.iron,[0,height-2,z],.055);
  }
- return r;
+ r.userData.terminals=GRID_PHASES.map(d=>[x,height-2,z+d]);return r;
 }
 export function transformer(parent,x=0,z=0,{cutaway=false}={}){
  const r=group(parent,[x,0,z]);
@@ -36,6 +36,13 @@ export function transformer(parent,x=0,z=0,{cutaway=false}={}){
   for(let y=3.3;y<4.5;y+=.16)tube(r,0xb0a98e,[x,y,.25],.25,.08);
   ball(r,C.gold,[x,4.65,.25],.13);
  }
+ for(const x of [-1.25,0,1.25]){
+  tube(r,0xc5c3a0,[x,2.4,-1.42],.13,.7).rotation.x=Math.PI/2;
+  ball(r,C.gold,[x,2.4,-1.8],.09);
+ }
+ tube(r,0xc4b88f,[-2.05,1.2,1],.12,.5).rotation.z=Math.PI/2;
+ ball(r,C.gold,[-2.32,1.2,1],.09);
+ r.userData.terminals={hv:[-1.25,0,1.25].map(dx=>[x+dx,4.65,z+.25]),lv:[-1.25,0,1.25].map(dx=>[x+dx,2.4,z-1.8]),neutral:[x-2.32,1.2,z+1]};
  box(r,C.iron,[0,1.6,1.33],[1.25,.9,.05]);
  label(r,'HV TRANSFORMER',[0,1.6,1.37],1.16,.4,{background:'#243c40',color:'#f8d69b'});
  for(const dx of [-2.2,2.2])for(const zz of [-1.3,1.3]){
@@ -54,20 +61,23 @@ export function transformer(parent,x=0,z=0,{cutaway=false}={}){
  return r;
 }
 function groundConnection(parent,x=0,z=0){
- const path=curve(parent,[[x,2,z],[x+2,1,z],[x+2,.04,z+3],[x-3,.04,z+3]],C.gold,.045);
- for(let i=0;i<3;i++)box(parent,C.gold,[x-3,.05,z+3+i*.16],[.9-i*.2,.03,.04]);
+ const path=curve(parent,[[x-2.32,1.2,z+1],[x-3,1,z+1],[x-3,.07,z+3],[x-5,.07,z+3]],C.gold,.045);
+ for(let i=0;i<3;i++)box(parent,C.gold,[x-5,.08,z+3+i*.16],[.9-i*.2,.03,.04]);
  return path.curve;
 }
 export function makeGrid(parent,{start,end,large=false}){
  base(parent,96,50,0x3e5555);
  const fixed=group(parent);
  backdrop(fixed,{modern:true,span:90,z:-25});
- for(let i=0;i<3;i++)pylon(fixed,-30+i*30,-8,13);
+ for(const x of [-36,-12,12,36])pylon(fixed,x,-12,13);
  const paths=[];
- for(let i=0;i<2;i++)for(const dx of [-3.4,-2,2,3.4]){
-  paths.push(wire(fixed,[-30+i*30+dx,11.2,-8],[i*30+dx,11.2,-8],C.iron,2).curve);
+ for(let i=0;i<3;i++)for(const dz of GRID_PHASES){
+  paths.push(wire(fixed,[-36+i*24,11,-12+dz],[-12+i*24,11,-12+dz],0x2b3535,1.1).curve);
  }
- transformer(fixed,-7,0,{cutaway:true});transformer(fixed,9,-2);
+ const left=transformer(fixed,-7,0,{cutaway:true});transformer(fixed,9,-2);
+ const feederPaths=GRID_PHASES.map((dz,i)=>curve(fixed,[[-12,11,-12+dz],[-12+i*1.25,8,-5+i],[-8.25+i*1.25,4.65,.25]],0x363d39,.035).curve);
+ for(const [i,dz] of GRID_PHASES.entries())curve(fixed,[[12,11,-12+dz],[12-i*1.2,7.2,-7+i],[7.75+i*1.25,4.65,-1.75]],0x363d39,.035);
+ for(const [i,a] of left.userData.terminals.lv.entries())curve(fixed,[a,[a[0],2,-4-i*.4],[a[0],.1,-5-i*.4],[32,.1,-5-i*.4]],0x657876,.035);
  fence(fixed,0,-14,70);
  for(const x of [-14,0,18])lamp(fixed,x,6,true);
  const neutral=groundConnection(fixed,-7,0);
@@ -79,17 +89,17 @@ export function makeGrid(parent,{start,end,large=false}){
  sign(parent,'CHANGING FIELD → UNWANTED CURRENT','GROUNDED LONG CONDUCTORS · SIMPLIFIED MECHANISM',0,18,-15,30);
  const actor=makeActor(parent,'grid-engineer-'+start,{x:3,z:4,hat:'cap',color:0xa08a52,start,end,action:'work',walk:[[0,20,5],[start,20,5],[start+7,3,4],[400,3,4]]});
  return {kind:'grid',actors:[actor],focus:[0,5,0],update(t,p){
-  flows.forEach(f=>f(t));gic(t*.7);fieldLines.forEach((m,i)=>m.position.x=Math.sin(t*.8+i*.5)*.8);actor.update(t);
+  flows.forEach(f=>f(t));gic(t*.7);fieldLines.forEach((m,i)=>{m.material.transparent=true;m.material.opacity=.15+.18*(.5+.5*Math.sin(t*.5));});actor.update(t);
   return {changingField:true,inducedNeutralCurrent:true,noDirectSolarWire:true};
  }};
 }
-export function makeCity(parent,{start,end,quebec=false,services=false}){
+export function makeCity(parent,{start,end,quebec=false,services=false,windows:timeWindows=[]}){
  base(parent,102,65,0x354b57);
  const fixed=group(parent),rng=seedRandom(1989);
  box(fixed,0x263640,[0,.03,0],[98,.08,8]);
- box(fixed,0x263640,[0,.04,-8],[7,.09,46]);
+ // Cross street joins the main road at the east district, not through traffic actors.
  for(let x=-44;x<44;x+=5)box(fixed,C.cream,[x,.084,0],[2,.014,.09]);
- for(let z=-27;z<16;z+=5)box(fixed,C.cream,[0,.092,z],[.09,.014,2]);
+
  const windows=[];
  for(let i=0;i<5;i++)windows.push(glow(0xffdc98,.85));
  for(let x=-40,k=0;x<=40;x+=10,k++)for(const z of [-13,-26]){
@@ -108,17 +118,9 @@ export function makeCity(parent,{start,end,quebec=false,services=false}){
  // Communications mast and bus platform, separate from overhead grid mechanisms.
  const mast=group(fixed,[29,0,-17]);segment(mast,C.iron,[0,0,0],[0,22,0],.13);
  for(let y=12;y<22;y+=2.7){const d=ball(mast,0xb0bfc2,[.3,y,0],[.7,.8,.15]);d.rotation.y=.4;}
- const bus=group(fixed,[-8,0,3]);box(bus,0xc29257,[0,1,0],[5.5,1.8,1.8]);
- for(let x=-2;x<=2;x+=.85)box(bus,0x29495b,[x,1.3,.91],[.65,.6,.025]);
- for(const x of [-1.7,1.7])for(const z of [-.8,.8]){const w=tube(bus,C.iron,[x,.4,z],.4,.2);w.rotation.x=Math.PI/2;}
  const sub=transformer(fixed,13,-9);batch(fixed);
- const sky=aurora(parent,100,[0,30,-48]);
- const vehicles=[];
- for(let i=0;i<5;i++){
-  const car=group(parent);box(car,[0xa86d53,0x608995,0xb3a578][i%3],[0,.55,0],[2.6,.8,1.25]);box(car,0x334b59,[0,1,0],[1.35,.6,1.1]);
-  for(const x of [-.8,.8])for(const z of [-.6,.6]){const wh=tube(car,0x1c2930,[x,.28,z],.25,.13);wh.rotation.x=Math.PI/2;}
-  batch(car);vehicles.push(car);
- }
+ const sky=aurora(parent,180,[0,30,-65]);
+ const cars=traffic(parent);
  const warning=label(parent,'RECONSTRUCTION · NOT REAL TIME',[0,6,5],11,.6,{background:'#233a4a',color:'#ffc78e'});
  warning.visible=quebec;
  sign(parent,quebec?'QUÉBEC · 13 MARCH 1989':services?'ELECTRICITY SUPPORTS MODERN LIFE':'MODERN NETWORKS · CONDITIONAL RISK',
@@ -126,22 +128,29 @@ export function makeCity(parent,{start,end,quebec=false,services=false}){
  const actors=[];
  for(let i=0;i<5;i++)actors.push(makeActor(parent,`city-${start}-${i}`,{x:i*5-10,z:6,start,end,action:'idle',color:[0x5b8b8e,0xad8a77,0x706d92][i%3],walk:[[0,i*5-13,6],[start,i*5-13,6],[start+12,i*5-5,6],[400,i*5-5,6]]}));
  return {kind:'city',actors,focus:[0,7,-5],update(t,p){
-  const dark=quebec?clamp((p-.28)/.45):services?.55:0;
+  const active=timeWindows.find(s=>t>=s.start&&t<s.end);
+  const progress=active?clamp((t-active.start)/(active.end-active.start)):0;
+  const dark=active?.id==='quebec'?clamp((progress-.28)/.45):active?.id==='services'?.4:0;
   windows.forEach((mat,i)=>{const lit=dark<i/6+.14;mat.emissiveIntensity=lit?.85:.015;mat.color.setHex(lit?0xf0ca88:0x172a39);});
-  vehicles.forEach((o,i)=>o.position.set(((t*(2+i*.2)+i*18)%96)-48,0,i%2?-1.9:1.9));
+  cars.update(t);cars.fleet.forEach(v=>v.root.position.y=.071);
   actors.forEach(a=>a.update(t));sky.update(t);return {blackoutFraction:dark,hospitalBackupVisible:true};
  }};
 }
 export function makeTransformerStage(parent,{start,end}){
  base(parent,66,36,0x4a5f61);const fixed=group(parent);
  transformer(fixed,-5,0,{cutaway:true});transformer(fixed,10,-4);
+ label(fixed,'ISOLATED SPARE',[10,5.4,-3.7],5,.4);
  for(const x of [-20,20])pylon(fixed,x,-12,11);
+ for(const dz of GRID_PHASES)wire(fixed,[-20,9,-12+dz],[20,9,-12+dz],0x293739,1.1);
+ for(const [i,dx] of [-1.25,0,1.25].entries())curve(fixed,[[-20,9,-12+GRID_PHASES[i]],[-12+i,7,-7+i],[-5+dx,4.65,.25]],0x2f3a39,.035);
  for(const z of [-10,9])fence(fixed,0,z,55);
  // Heavy-haul trailer with many axles; the replacement cannot be a handheld prop.
  const trailer=group(fixed,[11,0,5]);box(trailer,C.red,[0,.65,0],[12,.4,3.2]);
  for(let x=-4.8;x<5;x+=1.2)for(const z of [-1.5,1.5]){const w=tube(trailer,0x202d33,[x,.36,z],.36,.2);w.rotation.x=Math.PI/2;}
  box(trailer,0xa7b8ae,[0,2.2,0],[4,2.6,2.5]);
  for(let i=-3;i<=3;i++)box(trailer,0x4d6667,[i*.5,2.2,1.3],[.08,2.4,.3]);
+ const tractor=vehicle(parent,{color:0xa96e57});tractor.root.position.set(20,.03,5);
+ for(const x of [8.7,13.3])for(const z of [3.6,6.4])segment(fixed,C.gold,[x,.9,z],[11,3.6,5],.035);
  batch(fixed);sign(parent,'TRANSFORMERS ARE SPECIALISED INFRASTRUCTURE','CONDITIONAL DAMAGE · REPLACEMENT MAY TAKE TIME',0,9,-10,29);
  const engineer=makeActor(parent,'transformer-technician',{x:1,z:3,start,end,action:'work',hat:'cap',color:0xbb975c,
   walk:[[0,-1,6],[start,-1,6],[start+4,1,3],[400,1,3]]});

@@ -1,5 +1,6 @@
-import {T,group,ball,box,segment,ring,line,curve,glow,C,sign,base,staticLayer} from './common.js';
+import {T,group,ball,box,segment,material,ring,line,curve,glow,C,sign,base,staticLayer} from './common.js';
 import {seedRandom,TAU,clamp,mix,smooth} from '../engine/math.js';
+import {dipolePoints,EARTH_RADIUS,SUN_RADIUS,SUN_POSITION} from './spatial.js';
 
 const noiseGLSL=`
 float hash(vec3 p){p=fract(p*.3183099+vec3(.1,.2,.3));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -21,16 +22,25 @@ export function makeSun(parent,position=[0,8,0],radius=6) {
  const halo=new T.Mesh(new T.SphereGeometry(radius*1.13,40,24),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,blending:T.AdditiveBlending,
  vertexShader:`varying vec3 vN;varying vec3 vV;void main(){vN=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);vV=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,
  fragmentShader:`varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),3.);gl_FragColor=vec4(1.,.29,.035,f*.5);}`}));root.add(halo);
- const loops=[];
- for(let i=0;i<6;i++){
-  const a=i*.75;const pts=[];
-  for(let k=0;k<=36;k++){const u=k/36;const r=radius*(1+.48*Math.sin(u*Math.PI));pts.push([Math.cos(a+u*.65)*r,Math.sin(a+u*.65)*r,Math.sin(u*Math.PI)*1.7]);}
-  loops.push(curve(root,pts,0xff9251,.045).mesh);
+ // Localized active-region loops: BOTH feet land on the photosphere.
+ const loops=[],n=new T.Vector3(.91,.15,.385).normalize(),u=new T.Vector3(-n.z,0,n.x).normalize(),v=new T.Vector3().crossVectors(n,u);
+ for(let i=0;i<5;i++){
+  const pts=[];
+  for(let j=0;j<=48;j++){
+   const q=j/48,angle=(q-.5)*(.16+i*.025),radial=n.clone().multiplyScalar(Math.cos(angle)).addScaledVector(u,Math.sin(angle));
+   const pt=radial.multiplyScalar(radius+Math.sin(q*Math.PI)*radius*(.08+i*.018)).addScaledVector(v,(i-2)*radius*.012);
+   // Reproject endpoints, including cross-loop offset, exactly onto the surface.
+   if(j===0||j===48)pt.normalize().multiplyScalar(radius*1.002);
+   pts.push(pt.toArray());
+  }
+  loops.push(curve(root,pts,0xff9c50,radius*.003).mesh);
  }
- const flare=group(root,[radius*.3,radius*.3,radius*.9]);
- for(const dx of [-.25,.25])ball(flare,glow(0xfff5c5,3),[dx,0,0],[.45,.18,.08]);
- return {root,flare,update(t,strength=0){mat.uniforms.time.value=t;sun.rotation.y=t*.012;flare.scale.setScalar(.05+strength*2.5);loops.forEach((l,i)=>l.material.emissiveIntensity=.1);}};
+ const flare=group(root,n.clone().multiplyScalar(radius*1.006).toArray());
+ flare.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n);
+ for(const dx of [-.027,.027])ball(flare,glow(0xfff6dc,3),[dx*radius,0,0],[radius*.029,radius*.012,radius*.007]);
+ return {root,flare,loops,update(t,strength=0){mat.uniforms.time.value=t;sun.rotation.y=t*.0015;flare.visible=strength>.01;flare.scale.setScalar(.5+strength);}};
 }
+
 let earthMap;
 function makeEarthMap(){
  if(earthMap)return earthMap;
@@ -57,42 +67,68 @@ export function makeEarth(parent,position=[0,6,0],radius=4) {
  const root=group(parent,position);
  const surface=new T.Mesh(new T.SphereGeometry(radius,64,40),new T.MeshStandardMaterial({map:makeEarthMap(),roughness:.8,metalness:.12}));root.add(surface);
  const atmosphere=new T.Mesh(new T.SphereGeometry(radius*1.025,48,24),new T.MeshBasicMaterial({color:0x75bfff,transparent:true,opacity:.085,side:T.BackSide,blending:T.AdditiveBlending,depthWrite:false}));root.add(atmosphere);
- return {root,surface,update(t){surface.rotation.y=.7+t*.025;}};
+ return {root,surface,update(t){surface.rotation.y=.7;}};
 }
-export function magnetosphere(parent,earthCenter=[12,6,0],radius=3.3) {
- const root=group(parent,earthCenter),curves=[];
- for(let i=0;i<12;i++){
-  const angle=i/12*TAU,pts=[];
-  for(let j=0;j<=64;j++){
-   const u=j/64*TAU;const tail=Math.max(0,Math.cos(u));
-   const xx=Math.cos(u)*(5+tail*6),rr=Math.sin(u)*(radius+1.3);
-   pts.push([xx,Math.cos(angle)*rr,Math.sin(angle)*rr]);
-  }
-  curves.push(curve(root,pts,0x6cb8e7,.019).mesh);
+export function magnetosphere(parent,earthCenter=[0,0,0],radius=EARTH_RADIUS) {
+ const root=group(parent,earthCenter),lines=[],arrows=[];
+ for(const L of [radius*1.8,radius*2.7,radius*3.6])for(let i=0;i<10;i++){
+  const phi=(i+.25)/10*TAU,pts=dipolePoints(L,phi,0,radius);
+  const geometry=new T.BufferGeometry().setFromPoints(pts.map(p=>new T.Vector3(...p)));
+  const mesh=new T.Line(geometry,new T.LineBasicMaterial({color:0x6bbada,transparent:true,opacity:.58}));root.add(mesh);
+  const arrow=new T.Mesh(new T.ConeGeometry(.65,2,5),glow(C.cyan,.5));root.add(arrow);
+  lines.push({mesh,L,phi,pts});arrows.push(arrow);
  }
- return {root,update(strength){root.scale.x=1+strength*.35;root.scale.y=1-strength*.13;}};
+ return {root,lines,update(strength=0,t=0){
+  lines.forEach((l,i)=>{
+   l.pts=dipolePoints(l.L,l.phi,strength,radius);const a=l.mesh.geometry.attributes.position;
+   l.pts.forEach((p,j)=>a.setXYZ(j,...p));a.needsUpdate=true;l.mesh.geometry.computeBoundingSphere();
+   // External terrestrial field heads toward geographic magnetic north.
+   const k=70-Math.floor((t*.05+i*.071)%1*44),p=new T.Vector3(...l.pts[k]),q=new T.Vector3(...l.pts[k-1]);
+   arrows[i].position.copy(p);arrows[i].quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(p).normalize());
+  });
+ }};
 }
-export function makeCosmos(parent,{final=false,arrival=false}={}){
- base(parent,78,42,0x111d30);
- const sun=makeSun(parent,[-15,9,-1],7.5);
- const earth=makeEarth(parent,[13,7,0],3.4);
- const field=magnetosphere(parent,[13,7,0]);
- const guide=curve(parent,[[-7,8,0],[0,7.5,0],[9,7,0]],0x557385,.018);
- const cmeMat=new T.MeshBasicMaterial({color:0xffa86d,wireframe:true,transparent:true,opacity:.24,depthWrite:false});
- const cme=new T.Mesh(new T.SphereGeometry(1,24,14),cmeMat);parent.add(cme);
- const dots=[];const rng=seedRandom(99);
- for(let i=0;i<72;i++)dots.push({o:ball(parent,glow(i%3?0xf8ab68:0xffe4a2,1.3),[0,0,0],.045+rng()*.045),a:rng()*TAU,r:.3+rng()*2,p:rng()});
- const front=ring(parent,[0,7,0],4,C.gold,[0,Math.PI/2,0],.04);
- sign(parent,'SUN → EARTH','MAGNETISED PLASMA · COMPRESSED SPACE / TIME',0,18,-6,24);
- return {kind:'cosmos',focus:[0,8,0],update(t,p){
-  const progress=arrival?clamp(.58+p*.9):clamp((p-.12)/.65),active=final?.15:Math.sin(progress*Math.PI);
-  sun.update(t,Math.max(0,Math.sin(p*Math.PI*2)));
-  earth.update(t);field.update(active);
-  cme.position.set(mix(-10,13,progress),8,0);cme.scale.set(1+progress*2.6,1.8+progress*2.5,1.8+progress*2.5);
-  cmeMat.opacity=final?.08:.16+active*.13;
-  front.position.x=mix(-9,14,progress);front.scale.setScalar(.7+progress*.8);
-  dots.forEach(d=>{const u=((progress+d.p*.32)%1);d.o.position.set(mix(-9,14,u),7+Math.cos(d.a)*d.r*(1+u),Math.sin(d.a)*d.r*(1+u));});
-  return {cmeProgress:progress,physicalScale:false,flareIsNotPlasma:true};
+export function makeCosmos(parent,{opening,eruption,star}={}){
+ // No ground/platform in space. One persistent Sun, Earth and magnetosphere
+ // shared by opening, eruption, orbit and final star chapters.
+ const sun=makeSun(parent,SUN_POSITION,SUN_RADIUS),earth=makeEarth(parent,[0,0,0],EARTH_RADIUS),field=magnetosphere(parent);
+ const ejection=group(parent),positions=[],indices=[],rings=18,sectors=48;
+ // Hollow angular shell / expanding CME front, not a solid planet-sized ball.
+ for(let j=0;j<=rings;j++)for(let k=0;k<=sectors;k++){
+  const angle=.12+j/rings*1.05,phi=k/sectors*TAU;
+  positions.push(Math.cos(angle),Math.sin(angle)*Math.cos(phi),Math.sin(angle)*Math.sin(phi));
+  if(j<rings&&k<sectors){const a=j*(sectors+1)+k;indices.push(a,a+1,a+sectors+1,a+1,a+sectors+2,a+sectors+1);}
+ }
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();
+ const shell=new T.Mesh(geo,new T.MeshBasicMaterial({color:0xefac76,side:T.DoubleSide,transparent:true,opacity:.10,depthWrite:false,blending:T.AdditiveBlending}));ejection.add(shell);
+ const strands=[];
+ for(let i=0;i<16;i++){
+  const phi=i/16*TAU,pts=[];
+  for(let j=0;j<=32;j++){const angle=.12+j/32*1.05;pts.push([Math.cos(angle),Math.sin(angle)*Math.cos(phi),Math.sin(angle)*Math.sin(phi)]);}
+  strands.push(curve(ejection,pts,0xf6b77d,.003).mesh);
+ }
+ const particles=[],rng=seedRandom(99);
+ for(let i=0;i<90;i++)particles.push({o:ball(ejection,glow(0xf8bd83,.8),[0,0,0],.008),phi:rng()*TAU,a:.12+rng(),offset:rng()*.12});
+ const wind=group(parent);
+ for(let z=-100;z<=100;z+=50)for(const y of [-75,75]){
+  segment(wind,0x64818d,[-230,y,z],[-170,y,z],.12);
+  const arrow=new T.Mesh(new T.ConeGeometry(1.6,6,5),material(0x9fb7b6));arrow.rotation.z=-Math.PI/2;arrow.position.set(-168,y,z);wind.add(arrow);
+ }
+ return {kind:'cosmos',actors:[],sun,earth,field,focus:[0,0,0],update(t,p){
+  const ep=clamp((t-(eruption?.start||56))/(eruption?eruption.end-eruption.start:15));
+  const travel=smooth(clamp((ep-.12)/.64)),active=smooth(clamp((ep-.68)/.23));
+  const inEruption=eruption&&t>=eruption.start&&t<=eruption.end;
+  const inOpening=opening&&t<opening.end;
+  const strength=inEruption?Math.sin(clamp(ep/.33)*Math.PI):inOpening?.8:star&&t>=star.start?.65:.06;
+  sun.update(t,Math.max(0,strength));earth.update(t);field.update(inEruption?active:.15,t);
+  ejection.visible=Boolean(inEruption&&ep>.12&&ep<.96);
+  const front=mix(-950+SUN_RADIUS,-50,travel),size=mix(14,115,travel);
+  // Leading front approaches the magnetopause from −X. Visible shell cannot
+  // pass through Earth's surface; aftermath is field compression, not impact fire.
+  ejection.position.set(front-size,0,0);ejection.scale.setScalar(size);
+  shell.material.opacity=.09*(1-smooth(clamp((ep-.8)/.16)));
+  particles.forEach(d=>{const a=d.a+(t*.01+d.offset)*.02;d.o.position.set(Math.cos(a),Math.sin(a)*Math.cos(d.phi),Math.sin(a)*Math.sin(d.phi));});
+  return {cmeProgress:travel,physicalScale:false,flareIsNotPlasma:true,fieldSurfaceAnchored:true,windDirection:'+X',earthDestroyed:false};
  }};
 }
 export function aurora(parent,width=70,position=[0,8,-20]) {
@@ -114,7 +150,7 @@ export function aurora(parent,width=70,position=[0,8,-20]) {
 }
 export function starfield(scene){
  const rng=seedRandom(1701),p=[];
- for(let i=0;i<6000;i++)p.push(rng()*1650-100,35+rng()*180,-80-rng()*170);
+ for(let i=0;i<6500;i++){const a=rng()*TAU,u=rng()*2-1,r=2500000,s=Math.sqrt(1-u*u);p.push(r*Math.cos(a)*s,r*u,r*Math.sin(a)*s);}
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));
- const stars=new T.Points(geo,new T.PointsMaterial({color:0xe1edff,size:.14,sizeAttenuation:true,transparent:true,opacity:.65}));scene.add(stars);
+ scene.add(new T.Points(geo,new T.PointsMaterial({color:0xe1edff,size:480,sizeAttenuation:true,transparent:true,opacity:.8,fog:false})));
 }
