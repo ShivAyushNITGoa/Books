@@ -20,14 +20,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -uo pipefail
-          {
-            echo "gh: $(gh --version | head -1)"
-            echo "python: $(python3 --version)"
-            ls -la RELEASE_BLOB_MANIFEST.json
-            gh auth status 2>&1 | head -5 || true
-            echo "GH_TOKEN_len=${#GH_TOKEN}"
-            python3 - <<'PY'
+          set +e
+          exec > >(tee /tmp/re.log) 2>&1
+          echo "gh: $(gh --version | head -1)"
+          echo "python: $(python3 --version)"
+          echo "GH_TOKEN_len=${#GH_TOKEN}"
+          gh auth status | head -5
+          ls -la RELEASE_BLOB_MANIFEST.json
+          python3 - <<'PY'
           import base64, hashlib, json, subprocess, os, sys, traceback
           os.makedirs('assets', exist_ok=True)
           try:
@@ -36,7 +36,8 @@ jobs:
                   parts = []
                   for s in f['chunks']:
                       out = subprocess.check_output(
-                          ['gh', 'api', f'repos/ShivAyushNITGoa/Books/git/blobs/{s}', '--jq', '.content'])
+                          ['gh', 'api', f'repos/ShivAyushNITGoa/Books/git/blobs/{s}', '--jq', '.content'],
+                          stderr=subprocess.STDOUT)
                       parts.append(base64.b64decode(out))
                   data = b''.join(parts)
                   assert len(data) == f['size'], (f['name'], len(data), f['size'])
@@ -49,23 +50,31 @@ jobs:
               traceback.print_exc()
               sys.exit(1)
           PY
-            echo "python_exit=$?"
-            ls -la assets 2>/dev/null || true
-          } > /tmp/re.log 2>&1
           ec=$?
-          cat /tmp/re.log
-          echo "group_exit=$ec"
-          # Push the log back to the branch so the operator can read it.
+          echo "python_exit=$ec"
+          ls -la assets 2>/dev/null
+          # Always push the log back to the branch so it can be read.
           cp /tmp/re.log UPLOAD_DIAG.txt
-          git init -q diag && cd diag
-          git config user.email "runner@github.local" && git config user.name "runner"
+          rm -rf diag
+          git init -q diag
+          cd diag
+          git config user.email "runner@github.local"
+          git config user.name "runner"
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q origin "$GITHUB_REF_NAME" && git checkout -q -b tmp FETCH_HEAD
-          cp ../UPLOAD_DIAG.txt UPLOAD_DIAG.txt
-          git add UPLOAD_DIAG.txt
-          if git diff --cached --quiet; then echo "diag unchanged"; else
-            git commit -q -m "Store upload diagnostics"
-            git push -q origin HEAD:"$GITHUB_REF_NAME"
+          git fetch -q origin "$GITHUB_REF_NAME"
+          fetch_ec=$?
+          echo "fetch_ec=$fetch_ec"
+          if [ $fetch_ec -eq 0 ]; then
+            git checkout -q -b tmp FETCH_HEAD
+            cp ../UPLOAD_DIAG.txt UPLOAD_DIAG.txt
+            git add UPLOAD_DIAG.txt
+            if git diff --cached --quiet; then
+              echo "diag unchanged"
+            else
+              git commit -q -m "Store upload diagnostics"
+              git push -q origin HEAD:"$GITHUB_REF_NAME"
+              echo "diag_pushed=$?"
+            fi
           fi
           exit $ec
       - name: Upload to GitHub release
