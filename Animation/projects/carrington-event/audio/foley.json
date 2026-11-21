@@ -1,0 +1,991 @@
+{
+  "seed": 1859,
+  "music": false,
+  "events": [
+    {
+      "start": 9,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 9.48,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 9.75,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 10.02,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 10.29,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 10.77,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 11.04,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 11.31,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 11.58,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 11.85,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 12.12,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 12.39,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 12.87,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 13.14,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 13.41,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 13.68,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 13.95,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 14.22,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 14.49,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 14.97,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 15.24,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 15.51,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 15.78,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 16.05,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 16.32,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 16.59,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 17.07,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 17.34,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 17.61,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 17.88,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 18.15,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 18.42,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 18.69,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 19.17,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 19.44,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 19.71,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 19.98,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 20.25,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 20.52,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 20.79,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 21.27,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 21.54,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 21.81,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 129,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 129.48,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 129.75,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 130.02,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 130.29,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 130.77,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 131.04,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 131.31,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 131.58,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 131.85,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 132.12,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 132.39,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 132.87,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 133.14,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 133.41,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 133.68,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 133.95,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 134.22,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 134.49,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 134.97,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 135.24,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 135.51,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 135.78,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 136.05,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 136.32,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 136.59,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 137.07,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 137.34,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 137.61,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 137.88,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 143,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 143.27,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 143.54,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 143.81,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 144.08,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 144.56,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 144.83,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 145.1,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 145.37,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 145.64,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 145.91,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 146.18,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 146.66,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 146.93,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 147.2,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 147.47,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 147.74,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 148.01,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 148.28,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 148.76,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 149.03,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 149.3,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 149.57,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 149.84,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 150.11,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 150.38,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 150.86,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 151.13,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 151.4,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 151.67,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 151.94,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 152.21,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 152.48,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 152.96,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 153.23,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 153.5,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 153.77,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 154.04,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 154.31,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 154.58,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 155.06,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 155.33,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 155.6,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 155.87,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 156.14,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 156.41,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 156.68,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 157.16,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 157.43,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 157.7,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 157.97,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 158.24,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 158.51,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 158.78,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 159.26,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 159.53,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 159.8,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 160.07,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 160.34,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 160.61,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 160.88,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 161.36,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 161.63,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 161.9,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 162.17,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 162.44,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 162.71,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 162.98,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 163.46,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 163.73,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 164.0,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 164.27,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 164.54,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 164.81,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 165.08,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 165.56,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 165.83,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 166.1,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 166.37,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 166.64,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 166.91,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 10,
+      "kind": "spark",
+      "duration": 0.16,
+      "gain": 0.008
+    },
+    {
+      "start": 11.4,
+      "kind": "spark",
+      "duration": 0.16,
+      "gain": 0.008
+    },
+    {
+      "start": 132.8,
+      "kind": "spark",
+      "duration": 0.16,
+      "gain": 0.008
+    },
+    {
+      "start": 135,
+      "kind": "spark",
+      "duration": 0.16,
+      "gain": 0.008
+    },
+    {
+      "start": 1,
+      "kind": "rumble",
+      "duration": 2,
+      "gain": 0.012
+    },
+    {
+      "start": 71,
+      "kind": "rumble",
+      "duration": 2,
+      "gain": 0.012
+    },
+    {
+      "start": 311,
+      "kind": "rumble",
+      "duration": 2,
+      "gain": 0.012
+    },
+    {
+      "start": 225.9,
+      "kind": "relay",
+      "duration": 0.14,
+      "gain": 0.012
+    },
+    {
+      "start": 227.1,
+      "kind": "relay",
+      "duration": 0.14,
+      "gain": 0.012
+    },
+    {
+      "start": 228.4,
+      "kind": "relay",
+      "duration": 0.14,
+      "gain": 0.012
+    }
+  ],
+  "note": "Non-diegetic solar rumble is dramatic sound design, not sound propagating through vacuum."
+}

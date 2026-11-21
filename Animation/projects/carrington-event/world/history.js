@@ -1,0 +1,163 @@
+import {T,group,box,ball,tube,segment,label,material,batch,base,table,building,backdrop,lamp,tree,wire,pole,
+ C,glow,curve,currentMarkers,sign,fence,staticLayer} from './common.js';
+import {Actor} from '../cast/actor.js';
+import {clamp,mix,smooth,TAU,seedRandom} from '../engine/math.js';
+import {aurora} from './astronomy.js';
+
+export function makeActor(parent,id,{x=0,z=0,color=0x426d7d,hat=null,glasses=false,facing=0,start=0,end=400,action='idle',walk=null,scale=1}={}){
+ const route=walk||[[0,x,z],[400,x,z]];
+ return new Actor(parent,{id,role:'operator',color,hair:0x584033,hat,glasses,facing,route,scale,
+ actions:[{start,end,kind:action}]});
+}
+function room(parent,title,subtitle){
+ base(parent,42,25,0x6e726f);
+ const r=group(parent);
+ box(r,0x79583e,[0,-.015,0],[18,.04,11]);
+ for(let x=-9;x<9;x+=.62)box(r,0x9b7754,[x,.014,0],[.018,.012,11]);
+ box(r,0x344c59,[0,3.3,-5.6],[20,6.6,.25]);
+ for(const x of [-9.7,-5,0,5,9.7])box(r,C.wood,[x,3.3,-5.4],[.1,6.6,.1]);
+ box(r,C.cream,[0,.25,-5.37],[20,.2,.12]);
+ for(const x of [-6,6]){
+  box(r,C.wood,[x,3.5,-5.4],[2.8,3.5,.18]);
+  box(r,0x18334a,[x,3.5,-5.29],[2.45,3.16,.035]);
+  box(r,C.cream,[x,3.5,-5.23],[2.5,.09,.055]);box(r,C.cream,[x,3.5,-5.23],[.09,3.2,.055]);
+ }
+ batch(r);sign(parent,title,subtitle,0,5.8,-5.12,9);
+}
+function telegraph(parent,x,z){
+ const root=group(parent,[x,0,z]);table(root,0,.9,3.8,1.2);
+ const fixed=group(root);
+ box(fixed,0xc9a16b,[.18,1.15,.75],[.54,.07,.45]);
+ for(const a of [-.17,.48])tube(fixed,C.gold,[a,1.21,.8],.04,.1);
+ const key=group(root,[.18,1.21,.83]);
+ box(key,C.iron,[0,0,-.08],[.08,.055,.38]);ball(key,0x202c32,[0,.025,-.23],[.105,.06,.07]);
+ // Electromagnet, paper reel and separate cylindrical cells make the apparatus legible.
+ for(const dx of [-.65,-.4])tube(fixed,C.iron,[dx,1.26,1.0],.085,.24);
+ box(fixed,C.gold,[-.52,1.42,1.0],[.45,.05,.15]);
+ const reel=tube(fixed,C.cream,[-1.08,1.4,1.03],.23,.36);reel.rotation.z=Math.PI/2;
+ box(fixed,C.cream,[-.8,1.17,.55],[.55,.015,.25]);
+ for(let i=0;i<13;i++)box(fixed,C.iron,[-1+i*.032,1.181,.55],[i%3===0?.02:.009,.005,.025]);
+ const battery=group(root,[1.17,0,.94]);
+ for(const dx of [-.19,.19]){
+  tube(battery,0x8caa9a,[dx,1.36,0],.13,.48);tube(battery,C.wood,[dx,1.61,0],.14,.04);
+  tube(battery,C.gold,[dx,1.68,0],.025,.13);
+ }
+ const batteryCable=curve(root,[[.38,1.2,.77],[.74,1.3,.76],[.99,1.68,.94]],C.red,.018).mesh;
+ const cutLead=group(root,[.74,1.3,.76]);segment(cutLead,C.red,[0,0,0],[.28,.15,.15],.018);
+ const lineWire=curve(root,[[-.4,1.24,1],[-1.8,1.4,1],[-2.4,3.3,0],[-2.4,5,-2]],C.cyan,.022);
+ const pulses=currentMarkers(root,lineWire.curve,C.cyan,7,.042);
+ const earthWire=curve(root,[[-.4,1.24,1],[-1.6,.4,1],[-1.6,.07,1.9]],0xc9a16b,.023);
+ for(let i=0;i<3;i++)box(fixed,C.gold,[-1.6,.06,1.9+i*.09],[.45-i*.11,.03,.025]);
+ batch(fixed);
+ const sparks=[];
+ for(let i=0;i<12;i++)sparks.push(ball(root,glow(0xffd897,3),[0,0,0],.025));
+ const flame=ball(root,glow(0xff8845,1.8),[-.85,1.3,.62],[.07,.23,.07]);
+ return {root,key,update(t,{disconnected=false,sparking=false,fire=false,working=true}={}){
+  key.rotation.x=working?Math.sin(t*13)*.085:0;
+  batteryCable.visible=!disconnected;cutLead.rotation.z=disconnected?-.8:0;
+  pulses(t);flame.visible=fire;flame.scale.y=.2+Math.abs(Math.sin(t*9))*.17;
+  sparks.forEach((o,i)=>{const u=((t*2+i/12)%1);o.visible=sparking&&u<.6;o.position.set(.18+Math.sin(i*2.4)*u*.5,1.25+u*(.5+i%3*.15),.6+Math.cos(i*2.1)*u*.4);});
+  return {batteryConnected:!disconnected,lineConnected:true,earthReturnConnected:true,working};
+ }};
+}
+export function makeTelegraphStage(parent,{start,end,twin=false,cold=false}){
+ room(parent,twin?'BOSTON ↔ PORTLAND, MAINE':'TELEGRAPH OFFICE · 1859',twin?'BATTERY DISCONNECTED ≠ CIRCUIT OPEN':'HISTORICAL RECONSTRUCTION');
+ const positions=twin?[-4.3,4.3]:[-2.2,4.1],machines=[],actors=[];
+ positions.forEach((x,i)=>{
+  const m=telegraph(parent,x,0);machines.push(m);
+  actors.push(makeActor(parent,`operator-${start}-${i}`,{x,z:0,color:i?0x966e70:0x497582,hat:i?'cap':null,glasses:!i,
+   start,end,action:'telegraph'}));
+  label(parent,twin?(i?'PORTLAND':'BOSTON'):(i?'RECEIVING':'TRANSMITTING'),[x,2.7,-2],3.7,.5);
+ });
+ const poles=group(parent);pole(poles,-13,-2);pole(poles,13,-2);
+ for(const dz of [0,.3])wire(poles,[-13,5.6,-2+dz],[13,5.6,-2+dz],C.iron,1.2);
+ batch(poles);
+ const connection=curve(parent,[[-7,4.8,-2],[0,4,-2],[7,4.8,-2]],C.cyan,.025);
+ const move=currentMarkers(parent,connection.curve,C.cyan,15,.07);
+ const cellLabel=label(parent,'BATTERY CONNECTED',[0,3.9,-1.8],4.7,.5);
+ const openLabel=label(parent,'BATTERY OPEN · LINE + EARTH CONNECTED',[0,3.9,-1.79],9,.5,{background:'#193b3b',color:'#94f2cf'});
+ return {kind:'telegraph',actors,focus:[0,2.2,0],update(t,p){
+  const disconnected=twin?p>.12:p>.31;
+  cellLabel.visible=!disconnected;openLabel.visible=disconnected;
+  const circuits=machines.map(m=>m.update(t,{disconnected,sparking:cold?p<.23:p<.17,fire:!cold&&!twin&&p>.3&&p<.5}));
+  actors.forEach((a,i)=>{
+   a.definition.actions[0].kind=(cold&&p>.08&&p<.22&&i===0)?'shock':p>.25&&p<.34?'disconnect':'telegraph';a.update(t);
+  });move(t);
+  return {circuits,disconnected};
+ }};
+}
+function projectionTexture(strength){
+ const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+ x.fillStyle='#cbb785';x.fillRect(0,0,512,512);x.fillStyle='#edcb6c';x.beginPath();x.arc(256,256,210,0,TAU);x.fill();
+ const rng=seedRandom(1859);
+ for(let i=0;i<19;i++){x.fillStyle='#574532';x.beginPath();x.ellipse(210+rng()*110,190+rng()*75,2+rng()*8,2+rng()*5,-.3,0,TAU);x.fill();}
+ if(strength>0){x.shadowColor='white';x.shadowBlur=20*strength;x.fillStyle='white';for(const dx of [-26,26]){x.beginPath();x.ellipse(254+dx,220,22,8,-.5,0,TAU);x.fill();}}
+ const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;return tex;
+}
+export function makeObservatory(parent,{start,end}){
+ room(parent,'RICHARD CARRINGTON','REDHILL, ENGLAND · 1 SEPTEMBER 1859');
+ const fixed=group(parent);
+ // A tilted, closed telescope, focal projection screen, stand and drawing table.
+ const telescope=group(fixed,[-2,2.8,-1.4]);telescope.rotation.x=-.45;telescope.rotation.z=-.6;
+ const body=tube(telescope,0xbca16b,[0,0,0],.22,3.4);tube(telescope,C.iron,[0,1.72,0],.24,.14);tube(telescope,C.iron,[0,-1.72,0],.15,.16);
+ tube(fixed,C.iron,[-2,1.1,-1.4],.12,2.2);
+ for(let i=0;i<3;i++){const a=i/3*TAU;segment(fixed,C.wood,[-2,1.5,-1.4],[-2+Math.cos(a)*1.1,.06,-1.4+Math.sin(a)*1.1],.055);}
+ table(fixed,1.3,1.15,4,1.6);
+ box(fixed,C.cream,[1.3,1.14,1.0],[2.2,.025,1.2]);
+ for(let i=0;i<7;i++)ball(fixed,0x5a5146,[1.1+Math.sin(i*5)*.23,1.158,.95+Math.cos(i*3)*.22],[.03,.006,.02]);
+ segment(fixed,C.gold,[1.45,1.18,.6],[1.6,1.18,.95],.012);
+ const frame=group(fixed,[-.1,2.4,-.6]);box(frame,C.wood,[0,0,0],[2.5,2.5,.13]);
+ batch(fixed);
+ const disk=new T.Mesh(new T.PlaneGeometry(2.3,2.3),new T.MeshBasicMaterial({map:projectionTexture(0)}));disk.position.set(-.1,2.4,-.52);parent.add(disk);
+ const brightMap=projectionTexture(1),normalMap=disk.material.map;
+ const beam=new T.Mesh(new T.ConeGeometry(.55,2.2,24,1,true),new T.MeshBasicMaterial({color:0xf5e8b1,transparent:true,opacity:.045,side:T.DoubleSide,depthWrite:false}));beam.rotation.z=.75;beam.position.set(-1,3,-.8);parent.add(beam);
+ const actor=makeActor(parent,'carrington',{x:1.3,z:0,glasses:true,color:0x5b647e,start,end,action:'sketch'});
+ const assistant=makeActor(parent,'observatory-assistant',{x:-5,z:-1,color:0x8a7168,start,end,action:'work'});
+ label(parent,'PROJECTED SOLAR IMAGE · NEVER LOOK DIRECTLY AT THE SUN',[0,6.7,-4.9],13,.45);
+ return {kind:'observatory',actors:[actor,assistant],focus:[-.4,2.5,0],update(t,p){
+  const bright=p>.44;disk.material.map=bright?brightMap:normalMap;
+  actor.definition.actions[0].kind=bright?(p<.62?'shock':'sky'):'sketch';actor.update(t);assistant.update(t);
+  return {projectedObservation:true,brightPatches:bright?2:0};
+ }};
+}
+export function makeHarbour(parent,{start,end,final=false}){
+ base(parent,82,46,0x384d57);
+ const fixed=group(parent);
+ box(fixed,0x142e44,[0,-.09,-13],[100,.1,25]);
+ for(let i=0;i<20;i++)box(fixed,i%2?0x273f4b:0x60757a,[-38+i*4,.02,4],[3.94,.07,13]);
+ for(const x of [-30,-20,-10,0,10,20,30]){
+  fence(fixed,x,-4,8);lamp(fixed,x,3);tree(fixed,x+3,5,x+80,true);
+ }
+ for(let i=0;i<5;i++)building(fixed,{x:-28+i*13,z:12,w:6,h:4+i%2*2,d:5,color:[0x9e7463,0x647d86,0xa1906f][i%3]});
+ // Harbour masts and small anchored boats supply depth and location-specific detail.
+ for(let i=0;i<5;i++){
+  const x=-29+i*14,z=-12-i%2*4;
+  ball(fixed,0x806747,[x,.2,z],[2.5,.6,.85]);tube(fixed,C.wood,[x,3.8,z],.055,7.2);
+  const sail=new T.Mesh(new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),new T.Vector3(0,4,0),new T.Vector3(2.7,.5,0)]),material(0xcfc1a0));
+  sail.geometry.setIndex([0,1,2]);sail.geometry.computeVertexNormals();sail.material=new T.MeshStandardMaterial({color:0xcfc1a0,side:T.DoubleSide});sail.position.set(x,.8,z);fixed.add(sail);
+ }
+ batch(fixed);
+ const sky=aurora(parent,100,[0,11,-30]);
+ const actors=[];
+ for(let i=0;i<7;i++){
+  const x=[-15,-11.5,-6,-2,2,6,12][i];actors.push(makeActor(parent,`aurora-${start}-${i}`,{x,z:1.5,hat:i%3===0?'cap':null,color:[0x447a86,0x9b7779,0xa58e62][i%3],start:start+5+i*.3,end,action:'sky',
+   walk:[[0,x,8],[start,x,8],[start+5+i*.3,x,1.5],[400,x,1.5]],facing:Math.PI}));
+ }
+ sign(parent,final?'BEAUTY. POWER. VULNERABILITY.':'AURORAS REPORTED IN THE TROPICS',final?'THE EARTH SURVIVES · OUR SYSTEMS NEED PREPARATION':'NIGHT OF 1–2 SEPTEMBER 1859 · STYLISED HARBOUR',0,6.5,-9,20);
+ return {kind:'harbour',actors,focus:[0,6,-6],update(t,p){sky.update(t);actors.forEach(a=>a.update(t));return {aurora:true,night:true};}};
+}
+export function makeTelegraphNetwork(parent,{start,end}){
+ base(parent,90,44,0x58605e);
+ const fixed=group(parent);backdrop(fixed,{span:80,z:-17});
+ box(fixed,0x555d60,[0,-.005,0],[87,.07,8]);
+ for(let x=-38;x<=38;x+=9.5){pole(fixed,x,-3);lamp(fixed,x+3,5);}
+ const cables=[];
+ for(let x=-38;x<37;x+=9.5)for(const dx of [-.7,0,.7])cables.push(wire(fixed,[x+dx,5.8,-3],[x+9.5+dx,5.8,-3],C.iron,.55).curve);
+ building(fixed,{x:-21,z:-9,w:8,h:6,d:5});building(fixed,{x:21,z:-9,w:8,h:6,d:5,color:0x8b7b61});
+ batch(fixed);sign(parent,'LONG WIRES · CONNECTED CITIES','CHANGING MAGNETIC FIELD → INDUCED CURRENT',0,9,-9,20);
+ const flow=cables.filter((_,i)=>i%3===0).map(c=>currentMarkers(parent,c,C.cyan,5,.075));
+ const apparatus=telegraph(parent,0,2);
+ const actor=makeActor(parent,'line-inspector',{x:0,z:2,start,end,action:'sky',hat:'cap',walk:[[0,-12,1.4],[start,-12,1.4],[start+8,0,1.4],[start+10,0,2],[400,0,2]]});
+ return {kind:'network',actors:[actor],focus:[0,3.5,-3],update(t,p){flow.forEach(f=>f(t));actor.definition.actions[0].kind=p>.6&&p<.82?'shock':'telegraph';
+  const circuit=apparatus.update(t,{sparking:p>.48&&p<.85,fire:p>.68&&p<.8});actor.update(t);return {longConductors:true,induction:p>.3,circuit};}};
+}
