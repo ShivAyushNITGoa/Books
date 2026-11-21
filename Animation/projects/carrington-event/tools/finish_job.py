@@ -17,7 +17,7 @@ import sys
 P=Path(__file__).resolve().parents[1]
 A=P.parents[1]
 OUT=A/'output/carrington-event'
-p=argparse.ArgumentParser();p.add_argument('--wait-pid',type=int);args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--wait-pid',type=int);p.add_argument('--reuse-video',type=Path);args=p.parse_args()
 if args.wait_pid:
     try:
         cmd=Path(f'/proc/{args.wait_pid}/cmdline').read_bytes()
@@ -31,7 +31,7 @@ if args.wait_pid:
 def run(script,*extra):
     subprocess.run([sys.executable,str(P/'tools'/script),*map(str,extra)],check=True)
 
-run('finalize.py')
+run('finalize.py',*(['--reuse-video',args.reuse_video] if args.reuse_video else []))
 final=P/'delivery/carrington-event-narrated-landscape-720p.mp4'
 run('audit_landscape.py',final,OUT/'all-frame-audit')
 summary=json.loads((OUT/'all-frame-audit/summary.json').read_text())

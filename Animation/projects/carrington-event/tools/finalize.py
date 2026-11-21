@@ -4,6 +4,7 @@
 Large evidence and mezzanines stay under ignored output/. The delivery copy
 is atomically renamed after validation, never confused with a partial encode.
 """
+import argparse
 import hashlib
 import json
 import os
@@ -31,6 +32,8 @@ def sha(p):
 def load(p):return json.loads(Path(p).read_text())
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--reuse-video',type=Path)
+    args=parser.parse_args()
     n=load(P/'narration.json');stages=load(P/'direction/stages.json')
     source=load(OUT/'render-source.json')
     for name,digest in source.items():assert sha(P/name)==digest,f'Runtime changed during export: {name}'
@@ -48,15 +51,29 @@ def main():
     picture=OUT/'carrington-picture.mp4';sound=OUT/'soundtrack.flac'
     assert picture.is_file() and sound.is_file()
     final=D/'carrington-event-narrated-landscape-720p.mp4';temp=OUT/'delivery-in-progress.mp4'
-    # Preserve the CRF18 picture if it comfortably fits. Otherwise constrain
-    # the published H.264 copy below GitHub's 100-MiB object limit. The native
-    # resolution/fps and source-render quality do not change.
-    video=['-c:v','copy'] if picture.stat().st_size<72_000_000 else [
-        '-c:v','libx264','-preset','slow','-crf','20','-maxrate','2000k','-bufsize','4000k','-pix_fmt','yuv420p']
-    run(['-y','-v','warning','-i',picture,'-i',sound,'-map','0:v:0','-map','1:a:0',*video,
-         '-c:a','aac','-b:a','160k','-ar','48000','-ac','1','-t',n['duration'],'-movflags','+faststart',
+    # The unconstrained CRF20 trial exceeded GitHub's object limit. Analyse
+    # the WHOLE film first, then allocate a 2,000-kbit/s average variably:
+    # detailed Sun/aurora shots may use more, simpler shots less. No low
+    # per-scene peak cap, native-resolution reduction or frame-rate change.
+    video_input=picture
+    if args.reuse_video:
+        video_input=args.reuse_video.resolve()
+        assert video_input.is_relative_to(OUT.resolve()) and video_input.is_file()
+        assert video_input!=temp.resolve()
+        video=['-c:v','copy']
+    elif picture.stat().st_size<72_000_000:
+        video=['-c:v','copy']
+    else:
+        passlog=OUT/'publication-pass'
+        common=['-c:v','libx264','-preset','slow','-b:v','2000k','-pix_fmt','yuv420p','-passlogfile',passlog]
+        print('Publication pass 1: full-film complexity analysis',flush=True)
+        run(['-y','-v','warning','-i',picture,'-map','0:v:0','-an',*common,'-pass','1','-f','null',os.devnull])
+        video=[*common,'-pass','2']
+    print('Publication pass 2 / mux: native landscape + approved voice',flush=True)
+    run(['-y','-v','warning','-i',video_input,'-i',sound,'-map','0:v:0','-map','1:a:0',*video,
+         '-af','volume=-0.6dB','-c:a','aac','-b:a','160k','-ar','48000','-ac','1','-t',n['duration'],'-movflags','+faststart',
          '-metadata',f"title={n['title']}",'-metadata','comment=Native landscape; historical reconstructions and conditional modern risks; conceptual scale',temp])
-    assert temp.stat().st_size<100_000_000,'Published file exceeds GitHub delivery budget'
+    assert temp.stat().st_size<95_000_000,'Publication copy exceeds budget; retain mezzanine and review hosting, do not silently lower resolution'
     probe=run(['-i',temp],False).stderr.decode(errors='replace');(OUT/'final-streams.txt').write_text(probe)
     for expected in ['1280x720','24 fps','Video: h264','Audio: aac','48000 Hz']:assert expected in probe,probe
     decoded=run(['-v','error','-xerror','-err_detect','explode','-i',temp,'-map','0:v:0','-map','0:a:0',
@@ -69,6 +86,9 @@ def main():
     (OUT/'decoded-frame-md5.txt').write_text(md5)
     hashes=[line.split(',')[-1].strip() for line in md5.splitlines() if not line.startswith('#') and ',' in line]
     exact_repeats=sum(a==b for a,b in zip(hashes,hashes[1:]));assert len(hashes)==n['frames']
+    compression=run(['-i',picture,'-i',temp,'-filter_complex','[0:v:0][1:v:0]ssim','-an','-f','null','-']).stderr.decode()
+    (OUT/'compression-ssim.log').write_text(compression)
+    ssim=float(re.findall(r'All:([0-9.]+)',compression)[-1])
     measured=run(['-i',temp,'-vn','-af','loudnorm=I=-16:TP=-1.5:LRA=7:print_format=json','-f','null','-']).stderr.decode()
     loudness=json.loads(measured[measured.rfind('{'):measured.rfind('}')+1]);assert -17.5<float(loudness['input_i'])<-14.5
     assert float(loudness['input_tp'])<-1
@@ -84,10 +104,11 @@ def main():
         'title':n['title'],'file':final.name,'bytes':final.stat().st_size,'sha256':sha(final),
         'video':{'codec':'H.264','output':[1280,720],'native3d':[1280,720],'nativeOverlay':[1280,720],
                  'aspect':'16:9','fps':24,'frames':frames,'duration':n['duration'],'pixelFormat':'yuv420p','colorspace':'BT.709',
-                 'publishVideoOptions':video},
+                 'publishVideoOptions':list(map(str,video)),'pictureProduction':'CRF18 native master; 2000-kbit/s average two-pass variable-rate publication video','fullFrameSSIMAgainstMezzanine':ssim,
+                 'compressionMetricNote':'SSIM measures codec fidelity to the CRF18 picture, not aesthetic quality or fidelity to uncompressed WebGL pixels'},
         'audio':{'codec':'AAC','sampleRate':48000,'channels':1,'integratedLUFS':float(loudness['input_i']),
                  'truePeakDBTP':float(loudness['input_tp']),'voice':'voice-04','selectedByUser':True,'takes':5,
-                 'foleyEvents':len(load(P/'audio/foley.json')['events']),'music':False,'mixSha256':sha(sound)},
+                 'foleyEvents':len(load(P/'audio/foley.json')['events']),'music':False,'mixSha256':sha(sound),'preAacGainDB':-.6},
         'captions':{'cues':len(n['captions']),'burnedIn':True,'sidecar':'captions.srt','timing':n['captionTiming']},
         'checks':{'fullAudioVideoDecode':'PASS','decodedFrames':frames,'encoderDuplicated':duplicated,'encoderDropped':dropped,
                   'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':21,'kitTests':52,'strictLock':lock.strip(),

@@ -6,9 +6,9 @@ The approved **Refined Edition** is preserved unchanged. This folder is a self-c
 
 Use the [first-to-latest black-box improvement history and future-production checklist](story/PRODUCTION_LESSONS.md). The user explicitly requested carrying these lessons into future videos **as required by the new script**, not copying this film's settings or treating test passes as artistic approval.
 
-## Current production: The Carrington Event — native landscape
+## Current film: The Carrington Event — native landscape
 
-[Carrington Event film/source](projects/carrington-event/README.md): complete approved voice-04 narration, native 1280×720 / 16:9, 339.625 seconds, 17 detailed historical/scientific/modern explanatory stages. The faster continuous camera has a measured median 2.518× the previous film's scene-unit speed. Full production source and pre-export checks are complete; the final MP4 export is in progress, **not yet a completed delivery**. See the [direction](projects/carrington-event/DIRECTION.md) and [accuracy ledger](projects/carrington-event/ACCURACY.md).
+[Carrington Event film/source](projects/carrington-event/README.md): complete approved voice-04 narration, native 1280×720 / 16:9, 339.625 seconds, 17 detailed historical/scientific/modern explanatory stages. The faster continuous camera has a measured median 2.518× the previous film's scene-unit speed. The [completed narrated MP4](projects/carrington-event/delivery/carrington-event-narrated-landscape-720p.mp4) passed full decode, 8,151-frame diagnostics, 21 project/52 kit tests, 256 browser samples and 16 seeks. Read the [delivered-file review and remaining limits](projects/carrington-event/delivery/REVIEW.md); technical checks are not aesthetic approval. See the [direction](projects/carrington-event/DIRECTION.md) and [accuracy ledger](projects/carrington-event/ACCURACY.md).
 
 ## Previous film: The Great Molasses Flood — structural rebuild
 

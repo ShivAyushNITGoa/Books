@@ -1,0 +1,42 @@
+{
+  "file": "carrington-event-narrated-landscape-720p.mp4",
+  "bytes": 92257669,
+  "sha256": "3dd7488ef63d05e1a5a4475302cbe27f64600e4cdc0b8267957aafa69b27a560",
+  "width": 1280,
+  "height": 720,
+  "fps": 24.0,
+  "decodedFrames": 8151,
+  "adjacentFramePairs": 8150,
+  "analysisResolution": [
+    640,
+    360
+  ],
+  "allFrameAtlasPages": 46,
+  "framesPerAtlas": 180,
+  "overviewFrames": 136,
+  "overviewStepFrames": 60,
+  "adjacentMAD": {
+    "n": 8150,
+    "min": 0.13769965277777776,
+    "median": 5.353005642361111,
+    "p95": 14.732375434027771,
+    "max": 33.24108072916667
+  },
+  "environmentProxyTranslationPixels": {
+    "n": 7358,
+    "min": 0.0001560933574709123,
+    "median": 3.0596207894665057,
+    "p95": 9.908211530326687,
+    "max": 75.15948844536094
+  },
+  "reliableProxyPairs": 7358,
+  "largeChangeCandidates": [],
+  "nearBlackFrames": [],
+  "caveats": [
+    "Native 1280\u00d7720 file analysed at aspect-correct 640\u00d7360.",
+    "Feature flow includes parallax, moving objects and screen graphics; not a recovered 3D camera.",
+    "No direct speed-ratio comparison to distorted portrait-reference diagnostic images is claimed.",
+    "Thresholded image-change candidates are prompts for review, not cut detection certification.",
+    "Every frame has a diagnostic and atlas thumbnail; not every-frame native-resolution human inspection."
+  ]
+}
