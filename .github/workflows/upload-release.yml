@@ -26,12 +26,12 @@ jobs:
           echo "python: $(python3 --version)"
           echo "GH_TOKEN_len=${#GH_TOKEN}"
           gh auth status | head -5
-          ls -la RELEASE_BLOB_MANIFEST.json
+          ls -la editing/three-demo/RELEASE_BLOB_MANIFEST.json
           python3 - <<'PY'
           import base64, hashlib, json, subprocess, os, sys, traceback
           os.makedirs('assets', exist_ok=True)
           try:
-              m = json.load(open('RELEASE_BLOB_MANIFEST.json'))
+              m = json.load(open('editing/three-demo/RELEASE_BLOB_MANIFEST.json'))
               for f in m['files']:
                   parts = []
                   for s in f['chunks']:
