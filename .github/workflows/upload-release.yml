@@ -16,30 +16,59 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Reassemble files from unreferenced blobs
+        id: re
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import base64, hashlib, json, subprocess, os
+          set -uo pipefail
+          {
+            echo "gh: $(gh --version | head -1)"
+            echo "python: $(python3 --version)"
+            ls -la RELEASE_BLOB_MANIFEST.json
+            python3 - <<'PY'
+          import base64, hashlib, json, subprocess, os, sys, traceback
           os.makedirs('assets', exist_ok=True)
-          m = json.load(open('RELEASE_BLOB_MANIFEST.json'))
-          for f in m['files']:
-              parts = []
-              for s in f['chunks']:
-                  out = subprocess.check_output(
-                      ['gh', 'api', f'repos/ShivAyushNITGoa/Books/git/blobs/{s}', '--jq', '.content'])
-                  parts.append(base64.b64decode(out))
-              data = b''.join(parts)
-              assert len(data) == f['size'], (f['name'], len(data), f['size'])
-              got = hashlib.sha256(data).hexdigest()
-              assert got == f['sha256'], (f['name'], got, f['sha256'])
-              with open('assets/' + f['name'], 'wb') as fh:
-                  fh.write(data)
-              print('OK', f['name'], f['size'])
+          try:
+              m = json.load(open('RELEASE_BLOB_MANIFEST.json'))
+              for f in m['files']:
+                  parts = []
+                  for s in f['chunks']:
+                      out = subprocess.check_output(
+                          ['gh', 'api', f'repos/ShivAyushNITGoa/Books/git/blobs/{s}', '--jq', '.content'])
+                      parts.append(base64.b64decode(out))
+                  data = b''.join(parts)
+                  assert len(data) == f['size'], (f['name'], len(data), f['size'])
+                  got = hashlib.sha256(data).hexdigest()
+                  assert got == f['sha256'], (f['name'], got, f['sha256'])
+                  with open('assets/' + f['name'], 'wb') as fh:
+                      fh.write(data)
+                  print('OK', f['name'], f['size'], flush=True)
+          except Exception:
+              traceback.print_exc()
+              sys.exit(1)
           PY
-          ls -la assets
+            ec=$?
+            echo "python_exit=$ec"
+            ls -la assets 2>/dev/null || true
+            exit $ec
+          } > /tmp/re.log 2>&1
+          ec=$?
+          cat /tmp/re.log
+          # Push the log back to the branch so the operator can read it.
+          cp /tmp/re.log UPLOAD_DIAG.txt
+          git init -q diag && cd diag
+          git config user.email "runner@github.local" && git config user.name "runner"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q origin "$GITHUB_REF_NAME" && git checkout -q -b tmp FETCH_HEAD
+          cp ../UPLOAD_DIAG.txt UPLOAD_DIAG.txt
+          git add UPLOAD_DIAG.txt
+          if git diff --cached --quiet; then echo "diag unchanged"; else
+            git commit -q -m "Store upload diagnostics"
+            git push -q origin HEAD:"$GITHUB_REF_NAME"
+          fi
+          exit $ec
       - name: Upload to GitHub release
+        if: steps.re.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
