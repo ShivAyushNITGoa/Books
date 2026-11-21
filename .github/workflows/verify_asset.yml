@@ -1,0 +1,18 @@
+name: Verify release asset
+on:
+  push:
+    branches: [arena/635bbdb1-books]
+    paths: ['.github/workflows/verify_asset.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -euo pipefail
+          gh release download "tv12-full-v4-e932830" --repo "ShivAyushNITGoa/Books" --pattern "tv12_full_v4_720p.mp4" --dir /tmp/vd
+          echo "fabb7c1238a2edd53409e1455c063d6a9441dbdd578df7dfe08480027decb067  /tmp/vd/tv12_full_v4_720p.mp4" | sha256sum -c -
+          echo "ASSET_VERIFY_OK"
+        env:
+          GH_TOKEN: ${{ github.token }}
