@@ -8,11 +8,42 @@ on:
     paths: ['.github/workflows/upload-release.yml']
 permissions:
   contents: write
+  statuses: write
 jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
+      - name: Probe preview URL
+        id: probe
+        env:
+          BASE: https://8080-iaysx60emqzjyb6bpnq83.e2b.app
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
+          try() {
+            local label="$1"; shift
+            local out
+            out=$(curl -sS -L -A "$UA" --connect-timeout 12 --max-time 45 -o /dev/null -w "http=%{http_code} dns=%{time_namelookup} tls=%{time_appconnect} total=%{time_total}" "$@" "$BASE/tv12_part_11.mp4" 2>&1 | tr '\n' ' ' | tr -cd '[:print:]')
+            echo "$label -> $out"
+            echo "$label -> $out" >> "$RUNNER_TEMP/probe.txt"
+            [[ "$out" == *http=200* ]] && return 0
+            return 1
+          }
+          ok=no
+          try h2 && ok=yes
+          if [ "$ok" = no ]; then try h1 --http1.1 && ok=yes; fi
+          if [ "$ok" = no ]; then try head -I && ok=yes; fi
+          desc=$(head -c 135 "$RUNNER_TEMP/probe.txt" | tr '\n' ';')
+          state=failure; [ "$ok" = yes ] && state=success
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -d "{\"state\":\"$state\",\"context\":\"preview-probe\",\"description\":\"$(printf '%s' "$desc" | sed 's/"/\\"/g')\"}" | head -c 300
+          echo
+          echo "PROBE_OK=$ok"
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
       - name: Download assets from sandbox preview
+        if: steps.probe.outputs.ok == 'yes'
         env:
           BASE: https://8080-iaysx60emqzjyb6bpnq83.e2b.app
         run: |
@@ -20,12 +51,13 @@ jobs:
           mkdir -p assets
           for f in tv12_full_v4_720p.mp4 tv12_part_01.mp4 tv12_part_02.mp4 tv12_part_03.mp4 tv12_part_04.mp4 tv12_part_05.mp4 tv12_part_06.mp4 tv12_part_07.mp4 tv12_part_08.mp4 tv12_part_09.mp4 tv12_part_10.mp4 tv12_part_11.mp4 FULL_BUILD_REPORT.json; do
             echo "GET $f"
-            curl -fL --retry 8 --retry-delay 2 --retry-all-errors --connect-timeout 20 -o "assets/$f" "$BASE/$f"
+            curl -fL -A 'Mozilla/5.0' --retry 8 --retry-delay 2 --retry-all-errors --connect-timeout 20 -o "assets/$f" "$BASE/$f"
           done
           ls -la assets
           test "$(stat -c%s assets/tv12_full_v4_720p.mp4)" = "153730699"
           test "$(stat -c%s assets/tv12_part_11.mp4)" = "4388990"
       - name: Upload to GitHub release
+        if: steps.probe.outputs.ok == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
