@@ -49,10 +49,11 @@ export function tree(parent,x,z,seed=1,palm=false) {
  }
  return r;
 }
+const historicalWindowMaterial=glow(0xe0bf7d,.65),modernWindowMaterial=glow(0xffd48a,.65);
 export function building(parent,{x,z,w=5,h=6,d=5,color=C.brick,modern=false,windows=null}) {
  const r=group(parent,[x,0,z]);box(r,color,[0,h/2,0],[w,h,d]);
  box(r,C.cream,[0,.15,0],[w+.12,.3,d+.12]);box(r,C.iron,[0,h+.1,0],[w+.3,.2,d+.3]);
- const wm=windows||glow(modern?0xffd48a:0xe0bf7d,.65);
+ const wm=windows||(modern?modernWindowMaterial:historicalWindowMaterial);
  for(let row=1;row<h-1;row+=1.55)for(let col=-w/2+.6;col<w/2-.35;col+=1.15){
   box(r,C.iron,[col,row+.4,d/2+.016],[.69,1.0,.055]);
   box(r,wm,[col,row+.4,d/2+.05],[.52,.78,.025]);
@@ -82,8 +83,16 @@ export function pole(parent,x,z,height=6) {
  }
 }
 export function currentMarkers(parent,path,color=C.cyan,count=12,radius=.065) {
- const dots=Array.from({length:count},()=>ball(parent,glow(color,2),[0,0,0],radius));
- return t=>dots.forEach((dot,i)=>dot.position.copy(path.getPoint(((t*.18+i/count)%1+1)%1)));
+ // Same spherical geometry, positions and phase as individual markers, in one
+ // instanced draw. This is batching, not a lower-resolution picture or fewer dots.
+ const geometry=new T.SphereGeometry(1,radius<.07?8:24,radius<.07?6:16);
+ const mesh=new T.InstancedMesh(geometry,glow(color,2),count);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);parent.add(mesh);
+ const matrix=new T.Matrix4(),size=new T.Vector3(radius,radius,radius),quaternion=new T.Quaternion();
+ const update=t=>{
+  for(let i=0;i<count;i++)matrix.compose(path.getPoint(((t*.18+i/count)%1+1)%1),quaternion,size),mesh.setMatrixAt(i,matrix);
+  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();
+ };
+ update(0);update.mesh=mesh;return update;
 }
 export function sign(parent,title,subtitle,x=0,y=5,z=-3,w=10) {
  // Keep only wall-mounted local signs; editorial titles live in the HUD.

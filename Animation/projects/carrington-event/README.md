@@ -53,11 +53,11 @@ The finishing helper requires Pillow, NumPy and OpenCV in its Python environment
 
 `tools/serve.mjs` binds `0.0.0.0:3433` (optional `PORT`). `render.mjs --start 98 --end 102` makes a short diagnostic, not a full film. The production keeps width 1280, captions on and 24 fps. Do not change runtime during export: source fingerprints include geometry, direction, captions, font, Three.js and the actual retimed narration bytes. Finalizer rejects incomplete frame telemetry, source drift, failed tests/preflight, bad decode, size, audio or video properties.
 
-Publication is native-resolution, whole-film two-pass 2,000-kbit/s average VBR when needed to remain within GitHub's per-file limit; no per-shot low peak cap or resolution/fps reduction. Original CRF18 picture and large evidence stay under ignored `Animation/output/`. `--reuse-video` is recovery for a complete same-source publication encode only, not a previous-version MP4.
+Publication is native-resolution, whole-film two-pass 2,500-kbit/s average VBR when needed to remain within GitHub's per-file limit; no per-shot low peak cap or resolution/fps reduction. Original CRF18 picture and large evidence stay under ignored `Animation/output/`. `--reuse-video` is recovery for a complete same-source publication encode only, not a previous-version MP4.
 
 ## Tests and review scope
 
-33 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
+34 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
 
 Actual native browser checks cover approximately 296 states, 16 nonsequential pixel-identical seeks, matrices, task/table/camera clearance, native caption safe areas, battery-free circuit state and real root travel. Sphere and original merged-primitive bounds replace the invalid assumption that a whole batched world's bounding box is solid.
 
