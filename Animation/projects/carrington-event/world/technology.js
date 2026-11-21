@@ -2,6 +2,8 @@ import {T,group,box,ball,tube,segment,material,batch,base,table,C,glow,curve,cur
 import {makeActor} from './history.js';
 import {makeEarth,makeSun} from './astronomy.js';
 import {clamp,TAU} from '../engine/math.js';
+import {makePhone} from './phone.js';
+import {GNSS_SATELLITES,RECEIVER,EARTH_RADIUS} from './spatial.js';
 
 function satellite(parent,x,y,z,scale=1){
  const root=group(parent,[x,y,z]);root.scale.setScalar(scale);
@@ -18,46 +20,46 @@ function satellite(parent,x,y,z,scale=1){
  for(const x of [-.4,.4])segment(fixed,C.iron,[x,.5,0],[x,2,0],.018);
  batch(fixed);return root;
 }
-export function makeOrbit(parent,{start,end}){
- base(parent,85,46,0x111f35);
- const earth=makeEarth(parent,[0,1,-7],10);
- const sats=[satellite(parent,-14,14,-2,.9),satellite(parent,12,12,3,.8),satellite(parent,0,18,-11,.6)];
- const paths=[[-14,14,-2],[12,12,3],[0,18,-11]].map(a=>curve(parent,[a,[a[0]*.4,10,3],[a[0]*.2,6,7]],C.cyan,.028));
- const markers=paths.map(p=>currentMarkers(parent,p.curve,C.cyan,10,.07));
- for(const y of [0,.6])ring(parent,[0,y,-7],14+y,C.blue,[.5,.2,0],.025);
- sign(parent,'SPACE SYSTEMS CAN BE DISRUPTED','SATELLITES · GNSS / GPS · RADIO · NOT TO SCALE',0,23,-14,28);
- const interference=Array.from({length:12},(_,i)=>{const r=ring(parent,[10,6,6],.5+i*.27,C.red,[0,.2,0],.018);return r;});
- return {kind:'orbit',actors:[],focus:[0,9,0],update(t,p){
-  earth.update(t);sats.forEach((s,i)=>{s.rotation.y=.2+Math.sin(t*.13+i)*.25;s.rotation.z=Math.sin(t*.11+i)*.13;s.position.y=[14,12,18][i]+Math.sin(t*.12+i)*.5;});
-  paths.forEach((path,i)=>path.mesh.visible=!(p>.55&&i===1));markers.forEach(f=>f(t));
-  interference.forEach((r,i)=>{r.material.opacity=.15+.25*Math.abs(Math.sin(t*.7+i));r.material.transparent=true;});
-  return {conditionalDisruption:true,earthDestroyed:false};
+export function makeOrbit(parent,{start,end,earth=null}){
+ // Parent origin is the SAME Earth's center used by the storm chapter.
+ const sats=GNSS_SATELLITES.map((p,i)=>satellite(parent,...p,.62));
+ const receiver=ball(parent,glow(C.gold,1),RECEIVER,.5);
+ const paths=GNSS_SATELLITES.map(p=>{
+  // Navigation RF approximates a straight line of sight, not a curved power wire.
+  const geometry=new T.BufferGeometry().setFromPoints([new T.Vector3(...p),new T.Vector3(...RECEIVER)]);
+  const mesh=new T.Line(geometry,new T.LineDashedMaterial({color:C.cyan,dashSize:1.2,gapSize:.7,transparent:true,opacity:.8}));mesh.computeLineDistances();parent.add(mesh);return mesh;
+ });
+ const pulses=GNSS_SATELLITES.map(p=>Array.from({length:5},(_,i)=>({o:ball(parent,glow(C.cyan,1),[0,0,0],.12),i})));
+ // Tangent receiver device is on the visible hemisphere, never below ground
+ // or on the far side of an opaque Earth.
+ return {kind:'orbit',actors:[],sats,paths,receiver,focus:[0,0,0],update(t,p){
+  const degraded=p>.42;
+  // Fixed short-shot orbital positions preserve exact, verifiable LOS endpoints.
+  pulses.forEach((arr,k)=>arr.forEach(({o,i})=>{
+   const u=(t*.27+i/5)%1;const a=GNSS_SATELLITES[k];o.position.set(...a.map((v,j)=>v+(RECEIVER[j]-v)*u));o.visible=!degraded||k!==1;
+  }));
+  paths.forEach((m,i)=>{m.material.color.setHex(degraded&&i===1?C.red:C.cyan);m.material.opacity=degraded&&i===1?.25:.75;});
+
+  return {conditionalDisruption:true,earthDestroyed:false,gnssSignals:4,receiveOnly:true,receiver:RECEIVER,satellitePositions:GNSS_SATELLITES};
  }};
 }
-function phone(parent,x,z){
- box(parent,C.iron,[x,1.5,z],[1.5,2.8,.16]);box(parent,glow(0x387e9c,.4),[x,1.6,z+.09],[1.32,2.33,.02]);
- for(let i=0;i<6;i++)box(parent,[0x9de1d4,0xf1bc7d,0x9eacd0][i%3],[x-.37+(i%3)*.37,1.2+Math.floor(i/3)*.6,z+.11],[.23,.23,.02]);
-}
 export function makeGallery(parent,{start,end}){
- base(parent,75,35,0x344651);const fixed=group(parent);
- for(const x of [-24,-8,8,24]){
-  box(fixed,C.cream,[x,.35,0],[9,.7,6]);box(fixed,0x1c3444,[x,3.4,-2.7],[10,6.8,.18]);
+ // A real technology/work room in the modern district, not four giant props
+ // lined side by side. The temporal comparison is carried by narration/HUD.
+ base(parent,24,22,0x4d615f);const fixed=group(parent);
+ box(fixed,0x2e4956,[0,3.2,-3],[12,6.4,.2]);
+ table(fixed,0,1.1,4,1.5);
+ box(fixed,C.cream,[-1.1,1.14,1.1],[1,.03,.65]);
+ label(parent,'MODERN DEPENDENCE · NOT PRESENT IN 1859',[0,4.9,-2.85],10,.45);
+ box(fixed,0x24333a,[.1,1.16,1.03],[.75,.1,.45]);
+ const phone=makePhone(parent,[.1,1.85,1.05],.53);phone.root.rotation.x=-.15;
+ const actor=makeActor(parent,'modern-researcher',{x:-2.8,z:1,glasses:true,start,end,action:'work'});
+ for(let i=0;i<2;i++){
+  box(fixed,0x3d5461,[3+i*1.5,1.9,-1],[1.15,3.8,.85]);
+  for(let y=.5;y<3.5;y+=.35){box(fixed,0x1b2d37,[3+i*1.5,y,-.56],[.98,.18,.035]);ball(fixed,glow(C.green,.4),[3.3+i*1.5,y,-.53],.024);}
  }
- // Telegraph-era wiring, not a fake smartphone actually existing in 1859.
- table(fixed,-24,0,4,1.4);tube(fixed,C.gold,[-24,1.5,0],.15,.6);
- for(let x=-27;x<-21;x+=1)segment(fixed,C.iron,[x,2,-1],[x+.8,2.3,-1],.035);
- sign(parent,'1859','LIMITED ELECTRICAL DEPENDENCE',-24,5,-2.55,9);
- phone(fixed,-8,0);sign(parent,'LATER: SMARTPHONES','NOT PRESENT IN 1859',-8,5,-2.55,9);
- for(let i=0;i<3;i++){
-  box(fixed,0x3b566b,[6+i*2,2,0],[1.4,3,.8]);
-  for(let y=.8;y<3.3;y+=.35){box(fixed,0x192e3f,[6+i*2,y,.42],[1.15,.2,.04]);ball(fixed,glow(C.green,.5),[6+i*2+.4,y,.46],.035);}
- }
- sign(parent,'LATER: INTERNET','NOT PRESENT IN 1859',8,5,-2.55,9);
- satellite(fixed,24,2.5,0,.5);sign(parent,'LATER: GPS','NOT PRESENT IN 1859',24,5,-2.55,9);
- batch(fixed);sign(parent,'THEN ≠ NOW','HISTORICAL EVENT / MODERN HYPOTHETICAL CONSEQUENCES',0,9,-7,30);
- const actor=makeActor(parent,'gallery-researcher',{x:0,z:5,start,end,action:'work',glasses:true,
- walk:[[0,-25,5],[start,-25,5],[end,25,5],[400,25,5]]});
- return {kind:'gallery',actors:[actor],focus:[0,3,0],update(t,p){actor.update(t);return {anachronismsExplicitlyLabeled:true};}};
+ batch(fixed);
+ return {kind:'gallery',actors:[actor],phone,focus:[0,1.8,1],update(t,p){actor.update(t);phone.update(t,{uncertain:t>194&&t<205,offline:t>200&&t<205});return {anachronismsExplicitlyLabeled:true};}};
 }
 function monitor(parent,x,y,z,w=5,h=2.6){
  const root=group(parent,[x,y,z]);box(root,0x172832,[0,0,0],[w+.22,h+.22,.2]);
@@ -91,6 +93,8 @@ export function makeControl(parent,{start,end}){
  box(fixed,0x1c344b,[0,5,-5],[26,10,.3]);
  for(const x of [-9,0,9])table(fixed,x,1.12,5,1.5);
  for(const x of [-10,-5,0,5,10])box(fixed,0x94c9c3,[x,9.5,-4.7],[3,.12,.12]);
+ box(fixed,0x657a7b,[-15,1,-5],[1.2,2,1]);
+ label(parent,'SERVICE POWER',[-15,2.5,-4.46],2.6,.3);
  const screens=[monitor(parent,-8,6,-4.7,7,3.6),monitor(parent,0,6,-4.7,7,3.6),monitor(parent,8,6,-4.7,7,3.6)];
  for(const x of [-9,0,9]){
   box(fixed,0x293e4d,[x,1.16,.7],[2,.07,.65]);
@@ -98,12 +102,12 @@ export function makeControl(parent,{start,end}){
  }
  batch(fixed);sign(parent,'MONITOR · WARN · PROTECT','WARNINGS CAN HELP · THEY CANNOT STOP ERUPTIONS',0,11,-5,24);
  const actors=[-9,0,9].map((x,i)=>makeActor(parent,'controller-'+i,{x,z:0,color:[0x6b829b,0x8d8c63,0x9c7479][i],glasses:i===1,start,end,action:'monitor'}));
- const earth=makeEarth(parent,[-19,5,-2],2.8);
- const upstream=satellite(parent,-20,10,-1,.25);
- const link=curve(parent,[[-20,10,-1],[-12,12,-1],[0,10,-1]],C.cyan,.025);const flow=currentMarkers(parent,link.curve,C.cyan,14,.08);
- label(parent,'UPSTREAM MONITOR · NOT TO SCALE',[-18,1,-1],9,.45);
+ // Upstream observations arrive as DATA at this ground operations center;
+ // no second tabletop Earth/satellite mislabeled as local physical hardware.
+ const link=curve(parent,[[-16,4,-5],[-13,5,-5],[-10,5,-5]],C.cyan,.025);const flow=currentMarkers(parent,link.curve,C.cyan,7,.05);
+ label(parent,'SOLAR / UPSTREAM TELEMETRY',[-13,3,-4.8],7,.4);
  return {kind:'control',actors,focus:[0,4,0],update(t,p){
-  actors.forEach(a=>a.update(t));earth.update(t);flow(t);
+  actors.forEach(a=>a.update(t));flow(t);
   screens[0].update(t,{title:'SOLAR OBSERVATIONS',solar:true});
   screens[1].update(t,{title:'SPACE WEATHER ALERT',warning:p>.18,protect:p>.6});
   screens[2].update(t,{title:'GRID / SATELLITE OPERATIONS',warning:p>.3,protect:p>.6});

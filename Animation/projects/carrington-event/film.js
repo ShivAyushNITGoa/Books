@@ -1,13 +1,13 @@
 import {T} from './engine/geometry.js';
 import {clamp} from './engine/math.js';
 import {buildWorld} from './world/index.js';
-import {cameraAt,cameraSpeed,cameraAudit,stageAt,DURATION} from './direction/camera.js';
+import {cameraAt,cameraSpeed,cameraAudit,stageAt,DURATION,stages} from './direction/camera.js';
 import {overlay} from './ui/overlay.js';
 const params=new URLSearchParams(location.search),W=Number(params.get('width')||1280),H=W*9/16;
 if(!Number.isInteger(W)||W%32||W<320||W>2560)throw Error('Landscape width must be divisible by 32');
 const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d',{alpha:false});canvas.width=W;canvas.height=H;
-const scene=new T.Scene();scene.background=new T.Color(0x0b1b2e);scene.fog=new T.Fog(0x0b1b2e,80,225);
-const camera=new T.PerspectiveCamera(47,W/H,.12,270);
+const scene=new T.Scene();scene.background=new T.Color(0x0b1b2e);scene.fog=new T.Fog(0x0b1b2e,800,4200);
+const camera=new T.PerspectiveCamera(47,W/H,.08,5000000);
 const renderer=new T.WebGLRenderer({antialias:params.get('aa')!=='off',preserveDrawingBuffer:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(1);renderer.setSize(W,H,false);renderer.outputColorSpace=T.SRGBColorSpace;
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
@@ -17,8 +17,9 @@ const fill=new T.DirectionalLight(0x96cde3,1.1);fill.position.set(30,15,-30);sce
 let world,narration,time=0,playing=false,cc=params.get('captions')!=='off';
 function render(t){
  time=clamp(t,0,DURATION);const c=cameraAt(time),data=world.update(time,c.position);
+ const altitude=c.position[1];scene.fog.near=altitude>5000?3000000:500;scene.fog.far=altitude>5000?5000000:3400;camera.near=altitude>5000?20:.08;camera.updateProjectionMatrix();
  camera.position.fromArray(c.position);camera.lookAt(...c.target);camera.updateMatrixWorld();renderer.render(scene,camera);
- ctx.drawImage(renderer.domElement,0,0,W,H);const ui=overlay(ctx,W,H,time,narration,cc);
+ ctx.drawImage(renderer.domElement,0,0,W,H);const ui=overlay(ctx,W,H,time,narration,cc,c.position);
  window.frameInfo={t:time,chapter:stageAt(time).id,camera:c.position,target:c.target,cameraSpeed:cameraSpeed(time),
  native:[W,H],drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,...ui,...data};
  document.querySelector('#seek').value=time;document.querySelector('#clock').textContent=`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`;
@@ -27,7 +28,7 @@ function inspect(){
  const issues=[],tables=[];scene.updateMatrixWorld(true);
  for(const s of world.systems)if(s.root.visible)s.root.traverse(o=>{if(o.userData.tableCollider)tables.push(o);});
  for(const s of world.systems)if(s.root.visible)s.root.traverse(o=>{if(!o.matrixWorld.elements.every(Number.isFinite))issues.push({object:o.name||o.id,error:'nonfinite matrix'});});
- for(const a of world.actors)if(a.root.parent.visible){
+ for(const a of world.actors)if(a.root.parent.visible&&a.root.visible){
   if(a.state.walking&&a.state.speed<.015)issues.push({id:a.id,error:'walking without root travel'});
   for(const side of a.arms){if(![...side.hand.position.toArray()].every(Number.isFinite))issues.push({id:a.id,error:'nonfinite hand'});}
   for(const table of tables){
@@ -50,7 +51,7 @@ async function boot(){
  const response=await fetch('narration.json');if(!response.ok)throw Error('Missing narration timeline');narration=await response.json();
  await document.fonts.load('600 24px Film');await document.fonts.load('750 25px Film');
  world=buildWorld(scene);window.setT=render;window.auditCamera=cameraAudit;window.inspectWorld=inspect;
- window.filmCamera=camera;window.filmWorld=world;window.filmScene=scene;window.getShots=()=>world.systems.map(s=>s.definition);
+ window.filmCamera=camera;window.filmWorld=world;window.filmScene=scene;window.getShots=()=>stages;
  render(0);window.renderSafe=true;
  const audio=document.querySelector('#vo'),play=document.querySelector('#play');
  play.onclick=async()=>{

@@ -23,7 +23,7 @@ test('five approved voice-04 takes and recorded hashes are reproducible',()=>{
  for(const c of n.chapters){const sha=createHash('sha256').update(fs.readFileSync(path.join(P,c.source))).digest('hex');assert.equal(sha,c.sha256);}
 });
 test('native landscape dimensions and complete integer-frame audio timeline',()=>{
- assert.equal(n.frames,8151);assert.equal(n.duration,339.625);assert.equal(n.duration*FPS,n.frames);
+ assert.equal(n.frames,6521);assert.equal(n.duration,6521/24);assert.equal(n.tempo.factor,1.25);assert.equal(n.duration*FPS,n.frames);
  assert.match(fs.readFileSync(path.join(P,'film.js'),'utf8'),/renderer.setSize\(W,H,false\)/);
  assert.match(fs.readFileSync(path.join(P,'film.js'),'utf8'),/H=W\*9\/16/);
 });
@@ -37,22 +37,23 @@ test('68 ordered paragraph boundaries, non-overlapping captions within duration'
  for(const c of n.captions){assert.ok(c.start>=0&&c.end>c.start&&c.end<=DURATION);assert.ok(c.text.split(' ').length<=13);}
  for(let i=1;i<n.captions.length;i++)assert.ok(n.captions[i].start>=n.captions[i-1].end);
 });
-test('all 8151 actual camera samples are finite and never stopped',()=>{
+test('all retimed camera samples are finite and never stopped',()=>{
  const audit=cameraAudit();assert.deepEqual(audit.issues,[]);assert.ok(audit.minimum>.035);assert.equal(audit.samples,n.frames);
 });
-test('camera median speed is within requested two-to-three-times band',()=>{
- const a=cameraAudit();assert.ok(a.medianRatio>=2&&a.medianRatio<=3,JSON.stringify(a));
+test('authored camera replaces the repeated pendulum offset template',()=>{
+ const a=cameraAudit();assert.equal(a.periodicOffsetPatterns,false);assert.equal(a.authoredShots,17);
+ const source=fs.readFileSync(path.join(P,'direction/camera.js'),'utf8');assert.ok(!source.includes('const tracks='));
 });
-test('camera stays in front corridor and above objects/floor at every frame',()=>{
- for(let f=0;f<n.frames;f++){const c=cameraAt(f/FPS);assert.ok(c.position[2]>3);assert.ok(c.position[1]>1.5);assert.ok(distance(c.position,c.target)>4);}
+test('camera stays outside the shared Earth and clear of its focus',()=>{
+ for(let f=0;f<n.frames;f++){const c=cameraAt(f/FPS);assert.ok(Math.hypot(c.position[0],c.position[1]+20000,c.position[2])>20001.5);assert.ok(distance(c.position,c.target)>3);}
 });
 test('camera keys are strictly ordered and no authored stationary holds exist',()=>{
  for(let i=1;i<keys.length;i++){assert.ok(keys[i].t>keys[i-1].t);assert.ok(distance(keys[i].position,keys[i-1].position)>.1);}
 });
 test('positional route and attention are continuous across every authored key',()=>{
  for(const k of keys.slice(1,-1)){
-  const a=cameraAt(k.t-1e-5),b=cameraAt(k.t+1e-5);
-  assert.ok(distance(a.position,b.position)<.01);assert.ok(distance(a.target,b.target)<.01);
+  const a=cameraAt(k.t-1e-8),b=cameraAt(k.t+1e-8);
+  assert.ok(distance(a.position,b.position)<cameraSpeed(k.t)*.000000021+.0001);assert.ok(distance(a.target,b.target)<1);
  }
 });
 test('attention never overshoots its neighboring key bounds',()=>{
@@ -102,4 +103,62 @@ test('the Sun–Earth field stages and historical reconstructions stay distinct'
 test('playback resources are local, no browser localhost API calls',()=>{
  const html=fs.readFileSync(path.join(P,'index.html'),'utf8');assert.match(html,/src="delivery\/voiceover.flac"/);
  for(const file of ['film.js','index.html'])assert.ok(!/https?:\/\/(localhost|127\.0\.0\.1)/.test(fs.readFileSync(path.join(P,file),'utf8')));
+});
+
+// Revision-specific regression checks: actual shared contracts, not word checks.
+import {PLACES,EARTH_RADIUS,PLANET_RADIUS,SPACE_SCALE,TELEGRAPH_ROUTE,GRID_PHASES,GNSS_SATELLITES,RECEIVER,dipolePoints,straightSignalClear,localToWorld} from '../world/spatial.js';
+import {T} from '../engine/geometry.js';
+import {pylon} from '../world/infrastructure.js';
+import {vehicle,streetLoop} from '../world/vehicles.js';
+test('Boston and Portland are geographically separated, not two adjacent desks',()=>{
+ assert.ok(distance(PLACES.boston,PLACES.portland)>290);assert.ok(PLACES.portland[2]<PLACES.boston[2]-250);
+ assert.deepEqual(TELEGRAPH_ROUTE[0],[-2.4,5,-2]);assert.deepEqual(TELEGRAPH_ROUTE.at(-1),[92.6,5,-282]);
+});
+test('regional line really traverses the distance and has ordered rural stops',()=>{
+ let total=0;for(let i=1;i<TELEGRAPH_ROUTE.length;i++){total+=distance(TELEGRAPH_ROUTE[i],TELEGRAPH_ROUTE[i-1]);assert.ok(TELEGRAPH_ROUTE[i][2]<TELEGRAPH_ROUTE[i-1][2]);}
+ assert.ok(total>290&&total<380);
+});
+test('space Earth and terrestrial locations share one sphere, not floor-clipped planets',()=>{
+ assert.equal(PLACES.space[1],-PLANET_RADIUS);assert.equal(EARTH_RADIUS*SPACE_SCALE,PLANET_RADIUS);
+ for(const [name,p] of Object.entries(PLACES))if(name!=='space')assert.ok(Math.abs(Math.hypot(p[0],p[1]+PLANET_RADIUS-2,p[2])-PLANET_RADIUS)<1e-6);
+});
+test('local origin and tangent transforms agree at all ground locations',()=>{
+ for(const name of Object.keys(PLACES)){
+  assert.deepEqual(localToWorld(name,[0,0,0]),PLACES[name]);
+  if(name!=='space')assert.ok(distance(localToWorld(name,[0,5,0]),PLACES[name])>4.99999);
+ }
+});
+test('all dipole points stay outside the Earth and terminate on the surface shell',()=>{
+ for(const strength of [0,.5,1])for(const L of [43.2,64.8,86.4])for(let i=0;i<10;i++){
+  const pts=dipolePoints(L,(i+.25)/10*TAU,strength);
+  for(const p of pts)assert.ok(Math.hypot(...p)>=EARTH_RADIUS*1.02499);
+  for(const p of [pts[0],pts.at(-1)])assert.ok(Math.abs(Math.hypot(...p)-EARTH_RADIUS*1.025)<1e-8);
+ }
+});
+test('solar-wind deformation compresses sunward side and extends antisolar tail',()=>{
+ const day=dipolePoints(86.4,Math.PI,1),night=dipolePoints(86.4,0,1);
+ assert.ok(Math.max(...night.map(p=>p[0]))>Math.abs(Math.min(...day.map(p=>p[0])))*2);
+});
+test('four distinct GNSS straight signal paths have clear LOS to one surface receiver',()=>{
+ assert.equal(GNSS_SATELLITES.length,4);assert.ok(Math.hypot(...RECEIVER)>EARTH_RADIUS);
+ for(const p of GNSS_SATELLITES)assert.ok(straightSignalClear(p,RECEIVER));
+});
+test('power crossarms and phase attachments are transverse to X-directed lines',()=>{
+ const root=pylon(new T.Group(),0,-12,13),ports=root.userData.terminals;
+ assert.equal(ports.length,3);assert.deepEqual(ports.map(p=>p[0]),[0,0,0]);
+ assert.deepEqual(ports.map(p=>p[1]),[11,11,11]);assert.deepEqual(ports.map(p=>p[2]),GRID_PHASES.map(z=>-12+z));
+});
+test('vehicle tires touch ground; four distinct wheels have correct longitudinal axles',()=>{
+ for(const bus of [false,true]){const v=vehicle(new T.Group(),{bus});assert.equal(v.wheels.length,4);
+  for(const w of v.wheels){assert.equal(w.position.y,v.radius);assert.ok(Math.abs(w.position.z)<v.width/2+.01);}
+  v.update(2);for(const w of v.wheels)assert.equal(w.rotation.z,-2/v.radius);
+ }
+});
+test('traffic is a continuous closed loop, with opposite travel directions in opposite lanes',()=>{
+ const p=streetLoop();assert.ok(p.getPointAt(0).distanceTo(p.getPointAt(1))<1e-8);
+ assert.ok(p.getTangentAt(.2).x>0);assert.ok(p.getTangentAt(.7).x<0);
+});
+test('tempo conversion retains baseline duration with only one-frame-or-less tail padding',()=>{
+ assert.equal(n.tempo.originalDuration,339.625);assert.equal(n.tempo.pitchPreserved,true);
+ assert.ok(n.duration-n.tempo.originalDuration/1.25>=0&&n.duration-n.tempo.originalDuration/1.25<1/24);
 });

@@ -1,0 +1,42 @@
+# Connected-world revision — response to film review
+
+## Request and timing authority
+
+The user's final instruction is **1.25× voice speed**, superseding the interrupted 1.5× instruction. Same five approved voice-04 recordings; no new voice, omissions or pitch shift. `tools/retime_audio.py` recreates the original assembly and pause-constrained alignment before applying `atempo=1.25` once. It cannot accidentally compound a previous speed change.
+
+- Baseline: 339.625 seconds / 8,151 frames.
+- New timeline: **271.708333 seconds / 6,521 frames / 24 fps**.
+- 0.008333-second frame-rounding tail beyond 339.625 / 1.25.
+- All 68 paragraphs and 108 captions retained. Foley starts retimed separately; clicks are not treated as speech or used to drive mouths.
+
+## Root-cause audit and structural changes
+
+| Rejected behavior / actual source cause | Revision |
+|---|---|
+| All chapters placed at `x = ordinal * 95` on an exhibit strip | Persistent surface geography on one spherical Earth; separate towns, rural coastline, ocean, islands, England, Québec and modern districts. No duplicated harbour for the ending. |
+| Boston and Portland desks only 8.6 units apart in one room | Two offices in two towns **295.68 horizontal units apart**, with 28 consecutive line spans and a substantial rural journey. Inset map explains approximately 160 km real separation and compressed regional scale. |
+| Repeating left/right camera pattern every ~4 seconds | Replaced the pattern generator entirely with individually authored world-space shot anchors: task approach, optical insert, line-following flight, waterfront track, urban street progression, satellite-to-receiver push and pull-away. Bounded Hermite tangents stop long transfers dragging room inserts through props. |
+| Vehicles all moving +X, including the opposite lane; static bus; doors intersect wheels | One continuous closed road loop. Orientation follows travel tangent; opposite lanes genuinely travel opposite directions. Wheels rotate by traveled distance / radius. Extruded body silhouettes have real wheel-arch openings; bus door moved ahead of front wheel. Front/rear glass, side windows, lights, mirrors and hubs are modeled separately. |
+| Smartphone was a flat rectangular icon board; incomplete physical support | Bevelled solid phone with separate inset, single-sided screen, speaker/camera, side buttons and cradle. Legible navigation screen: map, route, location marker, uncertainty circle, separate GNSS and cell-data status. |
+| Curved GPS paths ending at arbitrary ocean points; floating phone beside globe | Four straight satellite-to-one-receiver LOS paths, checked against the opaque sphere. Receiver stays outside the surface. No phone beside the planet: camera descends to the actual ground device for the uncertainty result. GPS is receive-only, not a ground power circuit or phone uplink. |
+| Field was an oval cage, including paths through Earth | Analytic `r = L sin²θ` exterior dipole curves with surface footpoints, 11° tilt, sunward compression and antisolar elongation. Direction arrows follow external terrestrial field toward the geographic-north magnetic region. All sampled points remain outside 1.025 Earth radii. Geometry is a schematic, not MHD/reconnection simulation. |
+| Earth intersected the floor / looked like a hemisphere prop | One full 3D globe, radius 20,000 world units. Ground locations are positioned on its surface with tangent-frame orientation. No platform beneath the astronomical planet; whole-Earth and ground shots use the same persistent sphere. |
+| Solar loops had floating feet; flare and CME looked like the same wire sphere | Active-region loops have both feet reprojected onto the photosphere; localized bright patches are separate from a hollow, expanding angular CME front and plasma markers. Front approaches the dayside field from the Sun, not from behind Earth. No burning/exploding Earth. |
+| Power crossarms ran along the line; phase conductors did not meet insulators | Crossarms now transverse to line direction, three distinct phase terminal positions, sagging phase spans at insulator tips, connected bushing drops. Grounded neutral originates at its own bushing, not tank center. Underground feeder route begins/ends at modeled substation and service ports. |
+| Telegraph incoming drops did not meet the regional route; battery removal ambiguous | Regional line endpoints use the same tangent transform as office drops. Distinct cell electrodes/series jumper, line→instrument→key→source→earth wiring; removed source is bypassed while line and earth-return remain connected. Regional signal wires are not modern three-phase power wires. |
+
+## Review-driven corrections during this revision
+
+The first actual native chapter review was not accepted as a final export. It exposed a large harbour sign blocking the camera, road/flat-base intersections, a ground-view oversized Sun, and a transfer that lost Earth. Changes removed the floating editorial signs and local exhibit platforms, aligned ground roots to the sphere, placed the harbour camera on the waterfront side of its buildings, restricted exaggerated solar-diagram annotation to the space view, and retained the planet as the transfer subject longer.
+
+The second full chapter review confirmed Boston and Portland as separate physical offices connected by a long line; phone, vehicles, Earth and field were readable. Follow-up camera keys keep the orbital subject visible longer and preserve the historical office during the historical recap before entering the explicitly modern comparison room. Browser collision evidence was upgraded to use original primitive bounds within batched meshes, and an exact sphere-distance check instead of treating the Earth's empty bounding-box corners as solid.
+
+## Scope limits, not hidden promises
+
+This remains an original stylized film. Ground geography is compressed and Earth/Sun/orbit sizes and distances are not a single calibrated metric scale. Town facades, coastlines and the modern representative city are interpretive, not a GIS survey. Québec is a separate historical reconstruction; modern districts are an explanatory hypothetical location. The long-distance camera moves are compressed cinematic journeys, not real-time travel. Space annotation layers are enabled for their explanation; this is not physical disappearance of magnetic fields or RF hardware.
+
+The field/CME/electrical/GNSS models explain mechanisms; no exact solar-plasma, full circuit, grid-failure or satellite-orbit simulation is claimed. Four-satellite visibility is checked for this authored short shot, not an operational GNSS constellation. Captions remain pause/word weighted rather than phonetically forced aligned. A passing automated audit is not user aesthetic approval.
+
+## Delivery state
+
+Revision source, retimed narration and review renders are built. **Full revised export and final-file audit are still pending.** The old MP4/QA belong to commit `77be8ff` and must not be described as this revision. Update this section only after the revised final file is fully decoded, reviewed and pushed.

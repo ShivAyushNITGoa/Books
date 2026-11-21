@@ -1,431 +1,431 @@
 1
-00:00:00,490 --> 00:00:03,340
+00:00:00,392 --> 00:00:02,672
 One morning, the Sun unleashed an explosion so
 
 2
-00:00:03,365 --> 00:00:06,748
+00:00:02,692 --> 00:00:05,398
 powerful that it sent electricity surging through wires
 
 3
-00:00:06,773 --> 00:00:08,505
+00:00:05,418 --> 00:00:06,804
 thousands of kilometres away.
 
 4
-00:00:08,530 --> 00:00:10,825
+00:00:06,824 --> 00:00:08,660
 Telegraph machines began sparking.
 
 5
-00:00:10,850 --> 00:00:13,605
+00:00:08,680 --> 00:00:10,884
 Some operators received electric shocks.
 
 6
-00:00:13,630 --> 00:00:18,437
+00:00:10,904 --> 00:00:14,750
 And in certain offices, the equipment continued transmitting
 
 7
-00:00:18,462 --> 00:00:22,985
+00:00:14,770 --> 00:00:18,388
 messages even after its batteries had been disconnected.
 
 8
-00:00:23,010 --> 00:00:26,165
+00:00:18,408 --> 00:00:20,932
 But this wasn't happening during a science-fiction movie.
 
 9
-00:00:26,190 --> 00:00:29,135
+00:00:20,952 --> 00:00:23,308
 It was happening in 1859.
 
 10
-00:00:29,160 --> 00:00:30,965
+00:00:23,328 --> 00:00:24,772
 And the terrifying part?
 
 11
-00:00:30,990 --> 00:00:33,723
+00:00:24,792 --> 00:00:26,978
 If a solar storm of similar strength struck
 
 12
-00:00:33,748 --> 00:00:36,957
+00:00:26,998 --> 00:00:29,566
 Earth today, it could threaten the electrical systems,
 
 13
-00:00:36,982 --> 00:00:41,465
+00:00:29,586 --> 00:00:33,172
 satellites and communication networks that keep modern civilization running.
 
 14
-00:00:41,490 --> 00:00:44,235
+00:00:33,192 --> 00:00:35,388
 It all began with a man looking at the Sun.
 
 15
-00:00:44,260 --> 00:00:48,348
+00:00:35,408 --> 00:00:38,678
 On September 1, 1859, British astronomer Richard Carrington
 
 16
-00:00:48,373 --> 00:00:51,277
+00:00:38,698 --> 00:00:41,021
 was observing a group of dark spots on
 
 17
-00:00:51,302 --> 00:00:54,455
+00:00:41,041 --> 00:00:43,564
 the Sun through a projected telescope image.
 
 18
-00:00:54,480 --> 00:00:58,072
+00:00:43,584 --> 00:00:46,457
 Suddenly, two brilliant patches of white light appeared
 
 19
-00:00:58,097 --> 00:00:59,105
+00:00:46,477 --> 00:00:47,284
 on its surface.
 
 20
-00:00:59,130 --> 00:01:02,935
+00:00:47,304 --> 00:00:50,348
 They stood out brilliantly against the Sun's projected image.
 
 21
-00:01:02,960 --> 00:01:07,145
+00:00:50,368 --> 00:00:53,716
 He had witnessed something extraordinary: a massive solar flare.
 
 22
-00:01:07,170 --> 00:01:10,315
+00:00:53,736 --> 00:00:56,252
 But he had no idea what was coming towards Earth.
 
 23
-00:01:10,340 --> 00:01:13,412
+00:00:56,272 --> 00:00:58,729
 The following day, our planet was hit by
 
 24
-00:01:13,437 --> 00:01:15,605
+00:00:58,749 --> 00:01:00,484
 an enormous geomagnetic storm.
 
 25
-00:01:15,630 --> 00:01:18,819
+00:01:00,504 --> 00:01:03,055
 A huge eruption of solar material had travelled
 
 26
-00:01:18,844 --> 00:01:22,665
+00:01:03,075 --> 00:01:06,132
 through space and slammed into Earth's magnetic environment.
 
 27
-00:01:23,338 --> 00:01:27,993
+00:01:06,670 --> 00:01:10,394
 And the consequences were unlike anything people had experienced before.
 
 28
-00:01:28,018 --> 00:01:31,684
+00:01:10,414 --> 00:01:13,347
 Across the world, the night sky began glowing
 
 29
-00:01:31,709 --> 00:01:33,773
+00:01:13,367 --> 00:01:15,018
 with extraordinary colours.
 
 30
-00:01:33,798 --> 00:01:37,075
+00:01:15,038 --> 00:01:17,660
 Brilliant red and green auroras appeared in places
 
 31
-00:01:37,100 --> 00:01:39,313
+00:01:17,680 --> 00:01:19,450
 where they were almost never seen.
 
 32
-00:01:39,338 --> 00:01:41,853
+00:01:19,470 --> 00:01:21,483
 People in parts of the Caribbean and other
 
 33
-00:01:41,878 --> 00:01:44,543
+00:01:21,503 --> 00:01:23,634
 tropical regions could see the sky illuminated.
 
 34
-00:01:44,568 --> 00:01:47,537
+00:01:23,654 --> 00:01:26,030
 Some witnesses reportedly thought morning had arrived in
 
 35
-00:01:47,562 --> 00:01:48,873
+00:01:26,050 --> 00:01:27,098
 the middle of the night.
 
 36
-00:01:48,898 --> 00:01:52,155
+00:01:27,118 --> 00:01:29,724
 But while people were looking up at this
 
 37
-00:01:52,180 --> 00:01:56,844
+00:01:29,744 --> 00:01:33,475
 beautiful display, something much more dangerous was happening
 
 38
-00:01:56,869 --> 00:01:57,983
+00:01:33,495 --> 00:01:34,386
 on the ground.
 
 39
-00:01:58,008 --> 00:02:02,203
+00:01:34,406 --> 00:01:37,762
 The telegraph was the world's communication network.
 
 40
-00:02:02,228 --> 00:02:05,923
+00:01:37,782 --> 00:01:40,738
 Messages travelled through long wires connecting cities and countries.
 
 41
-00:02:05,948 --> 00:02:09,223
+00:01:40,758 --> 00:01:43,378
 And suddenly, these systems began behaving strangely.
 
 42
-00:02:09,248 --> 00:02:12,453
+00:01:43,398 --> 00:01:45,962
 Electric currents surged through telegraph lines.
 
 43
-00:02:12,478 --> 00:02:15,756
+00:01:45,982 --> 00:01:48,605
 Equipment sparked. Operators reported shocks.
 
 44
-00:02:15,781 --> 00:02:18,183
+00:01:48,625 --> 00:01:50,546
 Some stations experienced fires.
 
 45
-00:02:18,208 --> 00:02:20,923
+00:01:50,566 --> 00:01:52,738
 Then came one of the strangest incidents.
 
 46
-00:02:20,948 --> 00:02:24,929
+00:01:52,758 --> 00:01:55,943
 In Boston, telegraph operators discovered that they could
 
 47
-00:02:24,954 --> 00:02:30,413
+00:01:55,963 --> 00:02:00,330
 still communicate with Portland, Maine, even after disconnecting their batteries.
 
 48
-00:02:30,438 --> 00:02:33,577
+00:02:00,350 --> 00:02:02,862
 The electrical disturbance was so strong that the
 
 49
-00:02:33,602 --> 00:02:36,796
+00:02:02,882 --> 00:02:05,436
 system could operate using currents induced by the
 
 50
-00:02:36,821 --> 00:02:38,323
+00:02:05,456 --> 00:02:06,658
 geomagnetic storm itself.
 
 51
-00:02:38,348 --> 00:02:39,433
+00:02:06,678 --> 00:02:07,546
 Think about that.
 
 52
-00:02:40,014 --> 00:02:43,255
+00:02:08,011 --> 00:02:10,604
 The Sun was interfering with technology millions of
 
 53
-00:02:43,280 --> 00:02:46,958
+00:02:10,624 --> 00:02:13,566
 kilometres away, and people were communicating through wires
 
 54
-00:02:46,983 --> 00:02:48,319
+00:02:13,586 --> 00:02:14,655
 powered by the storm.
 
 55
-00:02:48,344 --> 00:02:52,459
+00:02:14,675 --> 00:02:17,967
 The event eventually became known as the Carrington Event.
 
 56
-00:02:52,484 --> 00:02:55,999
+00:02:17,987 --> 00:02:20,799
 And it remains the most famous example of
 
 57
-00:02:56,024 --> 00:02:59,539
+00:02:20,819 --> 00:02:23,631
 an extreme solar storm in recorded history.
 
 58
-00:02:59,564 --> 00:03:01,089
+00:02:23,651 --> 00:02:24,871
 But here's the problem.
 
 59
-00:03:01,114 --> 00:03:03,969
+00:02:24,891 --> 00:02:27,175
 In 1859, the world barely depended on electricity.
 
 60
-00:03:03,994 --> 00:03:07,359
+00:02:27,195 --> 00:02:29,887
 There were no power grids connecting entire countries.
 
 61
-00:03:07,384 --> 00:03:08,709
+00:02:29,907 --> 00:02:30,967
 No smartphones.
 
 62
-00:03:08,734 --> 00:03:09,769
+00:02:30,987 --> 00:02:31,815
 No internet.
 
 63
-00:03:09,794 --> 00:03:11,569
+00:02:31,835 --> 00:02:33,255
 No GPS satellites.
 
 64
-00:03:11,594 --> 00:03:16,449
+00:02:33,275 --> 00:02:37,159
 Now imagine the same kind of storm hitting Earth today.
 
 65
-00:03:16,474 --> 00:03:20,499
+00:02:37,179 --> 00:02:40,399
 Our civilization depends on enormous electrical networks.
 
 66
-00:03:20,524 --> 00:03:24,445
+00:02:40,419 --> 00:02:43,556
 When a powerful geomagnetic storm reaches Earth, changes
 
 67
-00:03:24,470 --> 00:03:28,022
+00:02:43,576 --> 00:02:46,418
 in the planet's magnetic field can induce unwanted
 
 68
-00:03:28,047 --> 00:03:30,859
+00:02:46,438 --> 00:02:48,687
 electrical currents in long power lines.
 
 69
-00:03:30,884 --> 00:03:36,539
+00:02:48,707 --> 00:02:53,231
 These currents can interfere with transformers and other equipment.
 
 70
-00:03:36,564 --> 00:03:38,559
+00:02:53,251 --> 00:02:54,847
 And this isn't just theoretical.
 
 71
-00:03:38,584 --> 00:03:41,896
+00:02:54,867 --> 00:02:57,517
 In March 1989, a much less extreme geomagnetic
 
 72
-00:03:41,921 --> 00:03:45,789
+00:02:57,537 --> 00:03:00,631
 storm caused Canada's Hydro-Québec power grid to collapse.
 
 73
-00:03:45,814 --> 00:03:50,929
+00:03:00,651 --> 00:03:04,743
 Within roughly 90 seconds, millions of people lost electricity.
 
 74
-00:03:50,954 --> 00:03:54,871
+00:03:04,763 --> 00:03:07,897
 Around six million people were affected, and the
 
 75
-00:03:54,896 --> 00:03:58,109
+00:03:07,917 --> 00:03:10,487
 blackout lasted approximately nine hours.
 
 76
-00:03:58,134 --> 00:04:01,783
+00:03:10,507 --> 00:03:13,426
 Now consider what a storm comparable to the
 
 77
-00:04:01,808 --> 00:04:03,479
+00:03:13,446 --> 00:03:14,783
 1859 event could do.
 
 78
-00:04:03,504 --> 00:04:07,389
+00:03:14,803 --> 00:03:17,911
 Satellites could experience disruptions or damage.
 
 79
-00:04:07,414 --> 00:04:10,409
+00:03:17,931 --> 00:03:20,327
 GPS signals could become unreliable.
 
 80
-00:04:11,073 --> 00:04:13,528
+00:03:20,858 --> 00:03:22,822
 Radio communication could be interrupted.
 
 81
-00:04:13,553 --> 00:04:18,584
+00:03:22,842 --> 00:03:26,867
 Electrical grids could experience dangerous currents, potentially damaging
 
 82
-00:04:18,609 --> 00:04:21,728
+00:03:26,887 --> 00:03:29,382
 transformers and causing widespread blackouts.
 
 83
-00:04:21,753 --> 00:04:25,474
+00:03:29,402 --> 00:03:32,379
 And if major transformers were damaged, replacing them
 
 84
-00:04:25,499 --> 00:04:27,468
+00:03:32,399 --> 00:03:33,974
 wouldn't necessarily be quick.
 
 85
-00:04:27,493 --> 00:04:31,616
+00:03:33,994 --> 00:03:37,293
 Some are enormous, specialised machines that cannot simply
 
 86
-00:04:31,641 --> 00:04:34,068
+00:03:37,313 --> 00:03:39,254
 be picked up from a nearby shop.
 
 87
-00:04:34,093 --> 00:04:38,324
+00:03:39,274 --> 00:03:42,659
 Power failures could then affect water supplies, transport,
 
 88
-00:04:38,349 --> 00:04:41,678
+00:03:42,679 --> 00:03:45,342
 communications, hospitals and financial systems.
 
 89
-00:04:41,703 --> 00:04:44,388
+00:03:45,362 --> 00:03:47,510
 Not because the Sun had destroyed the planet.
 
 90
-00:04:44,413 --> 00:04:47,227
+00:03:47,530 --> 00:03:49,782
 But because so many parts of modern life
 
 91
-00:04:47,252 --> 00:04:50,008
+00:03:49,802 --> 00:03:52,006
 depend on electricity working continuously.
 
 92
-00:04:50,033 --> 00:04:52,438
+00:03:52,026 --> 00:03:53,950
 And there is another frightening detail.
 
 93
-00:04:52,463 --> 00:04:55,608
+00:03:53,970 --> 00:03:56,486
 We cannot stop these solar eruptions from happening.
 
 94
-00:04:55,633 --> 00:04:58,280
+00:03:56,506 --> 00:03:58,624
 But we can monitor the Sun, detect incoming
 
 95
-00:04:58,305 --> 00:05:02,158
+00:03:58,644 --> 00:04:01,726
 eruptions and sometimes provide warnings before they reach Earth.
 
 96
-00:05:02,183 --> 00:05:06,438
+00:04:01,746 --> 00:04:05,150
 Power companies and satellite operators can take protective measures.
 
 97
-00:05:06,463 --> 00:05:09,255
+00:04:05,170 --> 00:04:07,404
 The goal is to reduce the damage before
 
 98
-00:05:09,280 --> 00:05:10,488
+00:04:07,424 --> 00:04:08,390
 the storm arrives.
 
 99
-00:05:10,513 --> 00:05:13,011
+00:04:08,410 --> 00:04:10,409
 Because the Sun isn't just a giant ball
 
 100
-00:05:13,036 --> 00:05:15,158
+00:04:10,429 --> 00:04:12,126
 of light that makes life possible.
 
 101
-00:05:15,183 --> 00:05:18,200
+00:04:12,146 --> 00:04:14,560
 It is also an incredibly powerful star capable
 
 102
-00:05:18,225 --> 00:05:22,128
+00:04:14,580 --> 00:04:17,702
 of disturbing the technology we have built around our planet.
 
 103
-00:05:22,153 --> 00:05:24,841
+00:04:17,722 --> 00:04:19,873
 And the next time you see a beautiful
 
 104
-00:05:24,866 --> 00:05:27,968
+00:04:19,893 --> 00:04:22,374
 photograph of glowing northern lights, remember:
 
 105
-00:05:28,628 --> 00:05:31,416
+00:04:22,902 --> 00:04:25,133
 That same cosmic force can create one of
 
 106
-00:05:31,441 --> 00:05:33,483
+00:04:25,153 --> 00:04:26,786
 nature's most beautiful displays...
 
 107
-00:05:33,508 --> 00:05:37,027
+00:04:26,806 --> 00:04:29,621
 Or one of the most serious technological emergencies
 
 108
-00:05:37,052 --> 00:05:38,363
+00:04:29,641 --> 00:04:30,690
 humanity could face.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Quiet original procedural foley beneath the unchanged approved voice.
+"""Quiet original procedural foley beneath the approved voice at the user-requested tempo.
 
-No music, borrowed recordings, destructive per-word edits or speed changes.
+No music, borrowed recordings, destructive per-word edits or omitted narration.
 Two-pass loudness measurement; all large intermediates remain ignored.
 """
 import array
@@ -35,7 +35,8 @@ def main():
     for t in [10,11.4,132.8,135]:events.append({'start':t,'kind':'spark','duration':.16,'gain':.008})
     for t in [1,71,311]:events.append({'start':t,'kind':'rumble','duration':2,'gain':.012})
     for t in [225.9,227.1,228.4]:events.append({'start':t,'kind':'relay','duration':.14,'gain':.012})
-    ledger={'seed':1859,'music':False,'events':events,'note':'Non-diegetic solar rumble is dramatic sound design, not sound propagating through vacuum.'}
+    for e in events:e['start']=round(e['start']/n['tempo']['factor'],6)
+    ledger={'tempoFactor':n['tempo']['factor'],'seed':1859,'music':False,'events':events,'note':'Non-diegetic solar rumble is dramatic sound design, not sound propagating through vacuum.'}
     (P/'audio/foley.json').write_text(json.dumps(ledger,indent=2)+'\n')
     raw=array.array('h',[0])*round(n['duration']*RATE)
     rng=random.Random(1859)

@@ -18,8 +18,7 @@ export function ring(parent,center,radius,color,rotation=[Math.PI/2,0,0],thickne
  m.position.fromArray(center);m.rotation.set(...rotation);parent.add(m);return m;
 }
 export function base(parent,w=64,d=36,color=0x273e4b) {
- box(parent,color,[0,-.35,-3],[w,.65,d]);
- for(const z of [-d/2-2.9,d/2-3.1])box(parent,C.gold,[0,-.015,z],[w,.025,.045]);
+ // Locations share continuous terrain; no floating per-chapter platforms.
 }
 export function table(parent,x=0,z=0,w=3,d=1.25,y=1.04) {
  const r=group(parent,[x,0,z]);r.userData.tableCollider={min:[-w/2,y-.08,-d/2],max:[w/2,y+.08,d/2]};box(r,C.wood,[0,y,0],[w,.16,d]);
@@ -87,6 +86,8 @@ export function currentMarkers(parent,path,color=C.cyan,count=12,radius=.065) {
  return t=>dots.forEach((dot,i)=>dot.position.copy(path.getPoint(((t*.18+i/count)%1+1)%1)));
 }
 export function sign(parent,title,subtitle,x=0,y=5,z=-3,w=10) {
+ // Keep only wall-mounted local signs; editorial titles live in the HUD.
+ if(y>7||w>14)return;
  label(parent,title,[x,y,z],w,.8,{background:'#152b3b',color:'#f8d39b'});
  if(subtitle)label(parent,subtitle,[x,y-.7,z+.01],w,.5,{background:'#152b3b',color:'#95dfe5'});
 }

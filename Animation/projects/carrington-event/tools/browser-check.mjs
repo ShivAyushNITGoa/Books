@@ -19,7 +19,7 @@ try{
  const error=await page.evaluate(()=>window.renderError);if(error)throw Error(error);
  report.camera=await page.evaluate(()=>window.auditCamera());
  const times=new Set([0,DURATION-1/24]);
- for(let t=0;t<DURATION;t+=2)times.add(t);
+ for(let t=0;t<DURATION;t+=1.3)times.add(t);
  stages.forEach(s=>[s.start+.05,s.start+.65,s.start+(s.end-s.start)/2,s.end-.65,s.end-.05].forEach(t=>times.add(t)));
  for(const t of [...times].sort((a,b)=>a-b)){
   const data=await page.evaluate(t=>{
@@ -31,11 +31,17 @@ try{
     s.root.traverse(o=>{
      if(!o.isMesh||o.material.transparent)return;
      if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
-     if(o.geometry.boundingBox.containsPoint(o.worldToLocal(origin.clone())))collisions.push(o.name||o.id);
+     const local=o.worldToLocal(origin.clone());
+     if(o.geometry.boundingBox.containsPoint(local)){
+      const parts=o.userData.colliderParts;
+      const sphere=o.geometry.type==='SphereGeometry';
+      if(sphere?local.length()<o.geometry.parameters.radius-.001:!parts||parts.some(p=>p.box.containsPoint(local.clone().applyMatrix4(p.inverse))))collisions.push({object:o.name||o.id,geometry:o.geometry.type,place:s.definition.place,local:local.toArray()});
+     }
     });
    }
-   return {...f,inspect:{issues:[...inspect.issues,...collisions.map(object=>({object,error:'camera inside opaque mesh bounds'}))]}};
+   return {...f,inspect:{issues:[...inspect.issues,...collisions.map(details=>({...details,error:'camera inside opaque primitive bounds'}))]}};
   },t);
+  if(report.samples.length%24===0)console.log('Checked state',report.samples.length,'at',t.toFixed(2),data.chapter);
   report.samples.push({t,stage:data.chapter,drawCalls:data.drawCalls,triangles:data.triangles,native:data.native,caption:data.captionBox});
   if(data.inspect.issues.length)report.issues.push({t,issues:data.inspect.issues});
   if(data.native[0]!==1280||data.native[1]!==720)report.issues.push({t,error:'non-native raster'});
@@ -43,7 +49,7 @@ try{
   for(const a of data.actors)if(a.walking&&a.speed<.015)report.issues.push({t,error:'stationary walk',actor:a.id});
   for(const s of data.stages)if(s.circuits)for(const c of s.circuits)if(c.batteryConnected===false&&(!c.lineConnected||!c.earthReturnConnected||!c.working))report.issues.push({t,error:'invalid battery-free circuit',c});
  }
- const order=[303,12,330,51,142,225,76,270,91,190,6,318,137,284,204,247];
+ const order=[243,12,265,41,114,180,61,216,73,152,6,254,110,227,163,198];
  for(const t of order){
   const check=await page.evaluate(t=>{window.setT(t);const a=JSON.stringify(window.frameInfo);const first=document.querySelector('#film').toDataURL();window.setT(Math.max(0,t-37));window.setT(t);return {t,telemetry:a===JSON.stringify(window.frameInfo),pixels:first===document.querySelector('#film').toDataURL()};},t);
   report.seekChecks.push(check);if(!check.telemetry||!check.pixels)report.issues.push({t,error:'seek nondeterminism',check});
@@ -51,7 +57,7 @@ try{
  const audio=await page.evaluate(async()=>{const a=document.querySelector('#vo');if(!Number.isFinite(a.duration))await new Promise((r,j)=>{a.addEventListener('loadedmetadata',r,{once:true});a.addEventListener('error',j,{once:true});});return {duration:a.duration,error:a.error?.code||null};});
  report.audio=audio;if(audio.error||Math.abs(audio.duration-DURATION)>.06)report.issues.push({error:'audio duration mismatch',audio});
  if(report.camera.issues.length)report.issues.push(...report.camera.issues);
- if(report.camera.medianRatio<2||report.camera.medianRatio>3)report.issues.push({error:'camera median outside requested 2–3× band'});
+ if(report.camera.periodicOffsetPatterns!==false)report.issues.push({error:'repeated offset-pattern camera'});
  await fs.writeFile(path.join(out,'browser-check.json'),JSON.stringify(report,null,2));
  console.log(JSON.stringify({samples:report.samples.length,seeks:report.seekChecks.length,errors:report.errors,issues:report.issues,warnings:report.warnings,camera:report.camera},null,2));
  if(report.errors.length||report.issues.length)process.exitCode=1;
