@@ -20,7 +20,9 @@ export const GRID_PHASES=[-2.7,0,2.7];
 export const GRID_TOWERS=[[-36,0,-12],[-12,0,-12],[12,0,-12],[36,0,-12]];
 // The receiver is the actual modern ground phone, not an unrelated ocean dot.
 export const GNSS_SATELLITES=[[-36,55,38],[40,60,35],[-20,65,-12],[30,60,-29]];
-export const RECEIVER=localToWorld('gallery',[.1,1.85,1.05]).map((v,i)=>(v-PLACES.space[i])/SPACE_SCALE);
+export const PHONE_POSITION=[.1,1.26,1.05];
+export const PHONE_SCALE=.08; // 20 cm device, not a person-height display prop
+export const RECEIVER=localToWorld('gallery',PHONE_POSITION).map((v,i)=>(v-PLACES.space[i])/SPACE_SCALE);
 export const BOSTON_LAT=42.3601*Math.PI/180,BOSTON_LON=-71.0589*Math.PI/180;
 // UV coordinates of the Three.js equirectangular sphere; Boston's frame has
 // East +X, Up +Y, North −Z in our surface world.

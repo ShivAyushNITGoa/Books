@@ -3,7 +3,7 @@ import {makeActor} from './history.js';
 import {makeEarth,makeSun} from './astronomy.js';
 import {clamp,TAU} from '../engine/math.js';
 import {makePhone} from './phone.js';
-import {GNSS_SATELLITES,RECEIVER,EARTH_RADIUS} from './spatial.js';
+import {GNSS_SATELLITES,RECEIVER,EARTH_RADIUS,PHONE_POSITION,PHONE_SCALE} from './spatial.js';
 
 function satellite(parent,x,y,z,scale=1){
  const root=group(parent,[x,y,z]);root.scale.setScalar(scale);
@@ -51,8 +51,8 @@ export function makeGallery(parent,{start,end}){
  table(fixed,0,1.1,4,1.5);
  box(fixed,C.cream,[-1.1,1.14,1.1],[1,.03,.65]);
  label(parent,'MODERN DEPENDENCE · NOT PRESENT IN 1859',[0,4.9,-2.85],10,.45);
- box(fixed,0x24333a,[.1,1.16,1.03],[.75,.1,.45]);
- const phone=makePhone(parent,[.1,1.85,1.05],.53);phone.root.rotation.x=-.15;
+ box(fixed,0x24333a,[.1,1.145,1.03],[.15,.03,.09]);
+ const phone=makePhone(parent,PHONE_POSITION,PHONE_SCALE);phone.root.rotation.x=-.15;
  const actor=makeActor(parent,'modern-researcher',{x:-2.8,z:1,glasses:true,start,end,action:'work'});
  for(let i=0;i<2;i++){
   box(fixed,0x3d5461,[3+i*1.5,1.9,-1],[1.15,3.8,.85]);
