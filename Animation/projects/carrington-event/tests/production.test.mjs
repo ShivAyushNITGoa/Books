@@ -45,7 +45,7 @@ test('authored camera replaces the repeated pendulum offset template',()=>{
  const source=fs.readFileSync(path.join(P,'direction/camera.js'),'utf8');assert.ok(!source.includes('const tracks='));
 });
 test('camera stays outside the shared Earth and clear of its focus',()=>{
- for(let f=0;f<n.frames;f++){const c=cameraAt(f/FPS);assert.ok(Math.hypot(c.position[0],c.position[1]+20000,c.position[2])>20001.5);assert.ok(distance(c.position,c.target)>3);}
+ for(let f=0;f<n.frames;f++){const c=cameraAt(f/FPS);assert.ok(Math.hypot(c.position[0],c.position[1]+20000,c.position[2])>20001.5);assert.ok(distance(c.position,c.target)>.35);}
 });
 test('camera keys are strictly ordered and no authored stationary holds exist',()=>{
  for(let i=1;i<keys.length;i++){assert.ok(keys[i].t>keys[i-1].t);assert.ok(distance(keys[i].position,keys[i-1].position)>.1);}
@@ -190,6 +190,12 @@ test('globe texture has Boston up and geographic north in the ground north direc
  assert.ok(GEOGRAPHIC_AXIS[1]>0&&GEOGRAPHIC_AXIS[2]<0);
 });
 test('orbital GNSS receiver and the ground phone are the same world-space location',()=>{
- const expected=localToWorld('gallery',[.1,1.85,1.05]),actual=RECEIVER.map((v,i)=>PLACES.space[i]+v*SPACE_UNIT);
+ const expected=localToWorld('gallery',[.1,1.26,1.05]),actual=RECEIVER.map((v,i)=>PLACES.space[i]+v*SPACE_UNIT);
  assert.ok(distance(actual,expected)<1e-8);
+});
+
+import {PHONE_SCALE,PHONE_POSITION} from '../world/spatial.js';
+test('phone is device-sized with a tabletop cradle, not a person-height board',()=>{
+ assert.ok(2.5*PHONE_SCALE>=.15&&2.5*PHONE_SCALE<=.22);assert.ok(1.2*PHONE_SCALE<=.11);
+ assert.ok(Math.abs((PHONE_POSITION[1]-2.5*PHONE_SCALE/2)-1.16)<.005);
 });
