@@ -107,7 +107,7 @@ test('playback resources are local, no browser localhost API calls',()=>{
 
 // Revision-specific regression checks: actual shared contracts, not word checks.
 import {PLACES,EARTH_RADIUS,PLANET_RADIUS,SPACE_SCALE,TELEGRAPH_ROUTE,GRID_PHASES,GNSS_SATELLITES,RECEIVER,dipolePoints,straightSignalClear,localToWorld} from '../world/spatial.js';
-import {T} from '../engine/geometry.js';
+import {T,batch} from '../engine/geometry.js';
 import {pylon} from '../world/infrastructure.js';
 import {vehicle,streetLoop} from '../world/vehicles.js';
 test('Boston and Portland are geographically separated, not two adjacent desks',()=>{
@@ -161,4 +161,13 @@ test('traffic is a continuous closed loop, with opposite travel directions in op
 test('tempo conversion retains baseline duration with only one-frame-or-less tail padding',()=>{
  assert.equal(n.tempo.originalDuration,339.625);assert.equal(n.tempo.pitchPreserved,true);
  assert.ok(n.duration-n.tempo.originalDuration/1.25>=0&&n.duration-n.tempo.originalDuration/1.25<1/24);
+});
+
+test('static polyline batching preserves segment endpoints and remains idempotent',()=>{
+ const root=new T.Group();for(let j=0;j<12;j++){
+  const geo=new T.BufferGeometry().setFromPoints([new T.Vector3(0,j,0),new T.Vector3(2,j,0)]);
+  root.add(new T.Line(geo,new T.LineBasicMaterial({color:0xaa7777,opacity:.35,transparent:true})));
+ }
+ batch(root);assert.equal(root.children.length,1);const a=Array.from(root.children[0].geometry.attributes.position.array);
+ assert.equal(a.length,72);batch(root);assert.equal(root.children.length,1);assert.deepEqual(Array.from(root.children[0].geometry.attributes.position.array),a);
 });
