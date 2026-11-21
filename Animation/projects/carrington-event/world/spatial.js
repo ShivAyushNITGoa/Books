@@ -18,8 +18,17 @@ export const TELEGRAPH_ROUTE=[[-2.4,5.0,-2],[-18,6,-12],[-9,6,-40],[16,6,-77],[2
 export const LINE_HEIGHT=6.02;
 export const GRID_PHASES=[-2.7,0,2.7];
 export const GRID_TOWERS=[[-36,0,-12],[-12,0,-12],[12,0,-12],[36,0,-12]];
-export const GNSS_SATELLITES=[[-36,38,55],[40,35,60],[-20,-12,65],[30,-29,60]];
-export const RECEIVER=[5,6,Math.sqrt(EARTH_RADIUS**2-61)+.3];
+// The receiver is the actual modern ground phone, not an unrelated ocean dot.
+export const GNSS_SATELLITES=[[-36,55,38],[40,60,35],[-20,65,-12],[30,60,-29]];
+export const RECEIVER=localToWorld('gallery',[.1,1.85,1.05]).map((v,i)=>(v-PLACES.space[i])/SPACE_SCALE);
+export const BOSTON_LAT=42.3601*Math.PI/180,BOSTON_LON=-71.0589*Math.PI/180;
+// UV coordinates of the Three.js equirectangular sphere; Boston's frame has
+// East +X, Up +Y, North −Z in our surface world.
+export function globeVector(lon,lat){return [Math.cos(lon)*Math.cos(lat),Math.sin(lat),-Math.sin(lon)*Math.cos(lat)];}
+export const GLOBE_EAST=[-Math.sin(BOSTON_LON),0,-Math.cos(BOSTON_LON)];
+export const GLOBE_UP=globeVector(BOSTON_LON,BOSTON_LAT);
+export const GLOBE_NORTH=[-Math.cos(BOSTON_LON)*Math.sin(BOSTON_LAT),Math.cos(BOSTON_LAT),Math.sin(BOSTON_LON)*Math.sin(BOSTON_LAT)];
+export const GEOGRAPHIC_AXIS=[0,Math.sin(BOSTON_LAT),-Math.cos(BOSTON_LAT)];
 export function dipolePoints(L,phi,strength=0,radius=EARTH_RADIUS){
  const theta0=Math.asin(Math.sqrt(radius*1.025/L)),pts=[];
  for(let i=0;i<=96;i++){

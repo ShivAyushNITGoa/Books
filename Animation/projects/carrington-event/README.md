@@ -57,7 +57,7 @@ Publication is native-resolution, whole-film two-pass 2,500-kbit/s average VBR w
 
 ## Tests and review scope
 
-34 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
+36 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
 
 Actual native browser checks cover approximately 296 states, 16 nonsequential pixel-identical seeks, matrices, task/table/camera clearance, native caption safe areas, battery-free circuit state and real root travel. Sphere and original merged-primitive bounds replace the invalid assumption that a whole batched world's bounding box is solid.
 

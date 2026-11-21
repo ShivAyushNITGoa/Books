@@ -1,6 +1,6 @@
 import {T,group,ball,box,segment,material,ring,line,curve,glow,C,sign,base,staticLayer} from './common.js';
 import {seedRandom,TAU,clamp,mix,smooth} from '../engine/math.js';
-import {dipolePoints,EARTH_RADIUS,SUN_RADIUS,SUN_POSITION} from './spatial.js';
+import {dipolePoints,EARTH_RADIUS,SUN_RADIUS,SUN_POSITION,GLOBE_EAST,GLOBE_UP,GLOBE_NORTH,GEOGRAPHIC_AXIS} from './spatial.js';
 
 const noiseGLSL=`
 float hash(vec3 p){p=fract(p*.3183099+vec3(.1,.2,.3));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -67,10 +67,12 @@ export function makeEarth(parent,position=[0,6,0],radius=4) {
  const root=group(parent,position);
  const surface=new T.Mesh(new T.SphereGeometry(radius,64,40),new T.MeshStandardMaterial({map:makeEarthMap(),roughness:.8,metalness:.12}));root.add(surface);
  const atmosphere=new T.Mesh(new T.SphereGeometry(radius*1.025,48,24),new T.MeshBasicMaterial({color:0x75bfff,transparent:true,opacity:.085,side:T.BackSide,blending:T.AdditiveBlending,depthWrite:false}));root.add(atmosphere);
- return {root,surface,update(t){surface.rotation.y=.7;}};
+ const orient=new T.Matrix4().set(...GLOBE_EAST,0,...GLOBE_UP,0,...GLOBE_NORTH.map(x=>-x),0,0,0,0,1);
+ surface.quaternion.setFromRotationMatrix(orient);
+ return {root,surface,update(t){/* Surface and terrestrial world rotate together: fixed reconstruction frame. */}};
 }
 export function magnetosphere(parent,earthCenter=[0,0,0],radius=EARTH_RADIUS) {
- const root=group(parent,earthCenter),lines=[],arrows=[];
+ const root=group(parent,earthCenter),lines=[],arrows=[];root.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(...GEOGRAPHIC_AXIS));
  for(const L of [radius*1.8,radius*2.7,radius*3.6])for(let i=0;i<10;i++){
   const phi=(i+.25)/10*TAU,pts=dipolePoints(L,phi,0,radius);
   const geometry=new T.BufferGeometry().setFromPoints(pts.map(p=>new T.Vector3(...p)));
@@ -152,5 +154,5 @@ export function starfield(scene){
  const rng=seedRandom(1701),p=[];
  for(let i=0;i<6500;i++){const a=rng()*TAU,u=rng()*2-1,r=2500000,s=Math.sqrt(1-u*u);p.push(r*Math.cos(a)*s,r*u,r*Math.sin(a)*s);}
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));
- scene.add(new T.Points(geo,new T.PointsMaterial({color:0xe1edff,size:480,sizeAttenuation:true,transparent:true,opacity:.8,fog:false})));
+ const stars=new T.Points(geo,new T.PointsMaterial({color:0xe1edff,size:480,sizeAttenuation:true,transparent:true,opacity:.8,fog:false}));stars.name='starfield';scene.add(stars);
 }

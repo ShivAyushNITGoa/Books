@@ -1,5 +1,6 @@
 import {T} from './engine/geometry.js';
 import {clamp} from './engine/math.js';
+import {PLACES} from './world/spatial.js';
 import {buildWorld} from './world/index.js';
 import {cameraAt,cameraSpeed,cameraAudit,stageAt,DURATION,stages} from './direction/camera.js';
 import {overlay} from './ui/overlay.js';
@@ -7,6 +8,7 @@ const params=new URLSearchParams(location.search),W=Number(params.get('width')||
 if(!Number.isInteger(W)||W%32||W<320||W>2560)throw Error('Landscape width must be divisible by 32');
 const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d',{alpha:false});canvas.width=W;canvas.height=H;
 const scene=new T.Scene();scene.background=new T.Color(0x0b1b2e);scene.fog=new T.Fog(0x0b1b2e,800,4200);
+const nightSky=new T.Color(0x0b1b2e),daySky=new T.Color(0x9ebbc3);
 const camera=new T.PerspectiveCamera(47,W/H,.08,5000000);
 const renderer=new T.WebGLRenderer({antialias:params.get('aa')!=='off',preserveDrawingBuffer:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(1);renderer.setSize(W,H,false);renderer.outputColorSpace=T.SRGBColorSpace;
@@ -17,6 +19,8 @@ const fill=new T.DirectionalLight(0x96cde3,1.1);fill.position.set(30,15,-30);sce
 let world,narration,time=0,playing=false,cc=params.get('captions')!=='off';
 function render(t){
  time=clamp(t,0,DURATION);const c=cameraAt(time),data=world.update(time,c.position);
+ const toObservatory=Math.hypot(...c.position.map((v,i)=>v-PLACES.redhill[i])),daylight=clamp(1-(toObservatory-100)/350);
+ scene.background.copy(nightSky).lerp(daySky,daylight);scene.fog.color.copy(scene.background);scene.getObjectByName('starfield').material.opacity=.8*(1-daylight);
  const altitude=c.position[1];scene.fog.near=altitude>5000?3000000:500;scene.fog.far=altitude>5000?5000000:3400;camera.near=altitude>5000?20:.08;camera.updateProjectionMatrix();
  camera.position.fromArray(c.position);camera.lookAt(...c.target);camera.updateMatrixWorld();renderer.render(scene,camera);
  ctx.drawImage(renderer.domElement,0,0,W,H);const ui=overlay(ctx,W,H,time,narration,cc,c.position);
