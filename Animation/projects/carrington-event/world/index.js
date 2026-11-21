@@ -60,7 +60,7 @@ export function buildWorld(scene){
   orbit.paths.forEach(m=>m.visible=active.id==='orbit');
   for(const s of systems){
    const origin=s.definition.origin,d=Math.hypot(...camera.map((v,i)=>v-origin[i]));
-   s.root.visible=s.definition.place==='space'?s.kind!=='orbit'||spaceDiagram:d<1000;
+   s.root.visible=s.definition.place==='space'?s.kind!=='orbit'||spaceDiagram:d<450;
    if(s.root.visible){
     const w=s.windows.find(w=>t>=w.start&&t<w.end)||s.windows[0],p=clamp((t-w.start)/(w.end-w.start));
     telemetry.push({id:s.definition.place,...s.update(t,p)});

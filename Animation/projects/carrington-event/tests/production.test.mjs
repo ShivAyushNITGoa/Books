@@ -171,3 +171,14 @@ test('static polyline batching preserves segment endpoints and remains idempoten
  batch(root);assert.equal(root.children.length,1);const a=Array.from(root.children[0].geometry.attributes.position.array);
  assert.equal(a.length,72);batch(root);assert.equal(root.children.length,1);assert.deepEqual(Array.from(root.children[0].geometry.attributes.position.array),a);
 });
+
+import {currentMarkers} from '../world/common.js';
+test('instanced circuit markers preserve all original positions, count and radius',()=>{
+ const path=new T.CatmullRomCurve3([new T.Vector3(-5,2,0),new T.Vector3(0,1,0),new T.Vector3(5,2,0)]),root=new T.Group();
+ const update=currentMarkers(root,path,0x68dce3,15,.07),m=new T.Matrix4(),p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();
+ assert.equal(update.mesh.count,15);assert.equal(root.children.length,1);
+ for(const t of [0,1,31,100]){update(t);for(let i=0;i<15;i++){
+  update.mesh.getMatrixAt(i,m);m.decompose(p,q,s);assert.ok(p.distanceTo(path.getPoint(((t*.18+i/15)%1+1)%1))<1e-6);
+  assert.ok(Math.abs(s.x-.07)<1e-7);
+ }}
+});

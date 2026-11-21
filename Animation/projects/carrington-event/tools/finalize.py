@@ -41,7 +41,7 @@ def main():
     assert not browser['errors'] and not browser['issues']
     assert len(browser['samples'])>=250 and len(browser['seekChecks'])==16
     tests=(OUT/'project-tests.log').read_text();kit=(OUT/'repository-tests.log').read_text();lock=(OUT/'lock.log').read_text()
-    assert '# fail 0' in tests and '# pass 33' in tests
+    assert '# fail 0' in tests and '# pass 34' in tests
     assert '# fail 0' in kit and '# pass 52' in kit and 'LOCK OK' in lock
     telemetry=load(OUT/'carrington-picture.camera.json')
     assert len(telemetry)==n['frames']
@@ -52,7 +52,7 @@ def main():
     assert picture.is_file() and sound.is_file()
     final=D/'carrington-event-narrated-landscape-720p.mp4';temp=OUT/'delivery-in-progress.mp4'
     # The unconstrained CRF20 trial exceeded GitHub's object limit. Analyse
-    # the WHOLE film first, then allocate a 2,000-kbit/s average variably:
+    # the WHOLE film first, then allocate a 2,500-kbit/s average variably:
     # detailed Sun/aurora shots may use more, simpler shots less. No low
     # per-scene peak cap, native-resolution reduction or frame-rate change.
     video_input=picture
@@ -65,7 +65,7 @@ def main():
         video=['-c:v','copy']
     else:
         passlog=OUT/'publication-pass'
-        common=['-c:v','libx264','-preset','slow','-b:v','2000k','-pix_fmt','yuv420p','-passlogfile',passlog]
+        common=['-c:v','libx264','-preset','slow','-b:v','2500k','-pix_fmt','yuv420p','-passlogfile',passlog]
         print('Publication pass 1: full-film complexity analysis',flush=True)
         run(['-y','-v','warning','-i',picture,'-map','0:v:0','-an',*common,'-pass','1','-f','null',os.devnull])
         video=[*common,'-pass','2']
@@ -104,14 +104,14 @@ def main():
         'title':n['title'],'file':final.name,'bytes':final.stat().st_size,'sha256':sha(final),
         'video':{'codec':'H.264','output':[1280,720],'native3d':[1280,720],'nativeOverlay':[1280,720],
                  'aspect':'16:9','fps':24,'frames':frames,'duration':n['duration'],'pixelFormat':'yuv420p','colorspace':'BT.709',
-                 'publishVideoOptions':list(map(str,video)),'pictureProduction':'CRF18 native master; 2000-kbit/s average two-pass variable-rate publication video','fullFrameSSIMAgainstMezzanine':ssim,
+                 'publishVideoOptions':list(map(str,video)),'pictureProduction':'CRF18 native master; 2500-kbit/s average two-pass variable-rate publication video','fullFrameSSIMAgainstMezzanine':ssim,
                  'compressionMetricNote':'SSIM measures codec fidelity to the CRF18 picture, not aesthetic quality or fidelity to uncompressed WebGL pixels'},
         'audio':{'codec':'AAC','sampleRate':48000,'channels':1,'integratedLUFS':float(loudness['input_i']),
                  'truePeakDBTP':float(loudness['input_tp']),'voice':'voice-04','selectedByUser':True,'takes':5,'tempoFactor':n['tempo']['factor'],'pitchPreserved':True,
                  'foleyEvents':len(load(P/'audio/foley.json')['events']),'music':False,'mixSha256':sha(sound),'preAacGainDB':-.6},
         'captions':{'cues':len(n['captions']),'burnedIn':True,'sidecar':'captions.srt','timing':n['captionTiming']},
         'checks':{'fullAudioVideoDecode':'PASS','decodedFrames':frames,'encoderDuplicated':duplicated,'encoderDropped':dropped,
-                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':33,'kitTests':52,'strictLock':lock.strip(),
+                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':34,'kitTests':52,'strictLock':lock.strip(),
                   'browserSamples':len(browser['samples']),'seekChecks':16,'browserErrors':browser['errors'],
                   'browserIssues':browser['issues'],'browserWarnings':browser['warnings'],'decodedReviewFrames':len(times)},
         'camera':audit,'sourceSha256':source,
