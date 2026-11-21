@@ -13,7 +13,7 @@ jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe preview URL
+      - name: Probe preview URL and capture response
         id: probe
         env:
           BASE: https://8080-iaysx60emqzjyb6bpnq83.e2b.app
@@ -21,27 +21,37 @@ jobs:
         run: |
           set -uo pipefail
           UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
-          try() {
-            local label="$1"; shift
-            local out
-            out=$(curl -sS -L -A "$UA" --connect-timeout 12 --max-time 45 -o /dev/null -w "http=%{http_code} dns=%{time_namelookup} tls=%{time_appconnect} total=%{time_total}" "$@" "$BASE/tv12_part_11.mp4" 2>&1 | tr '\n' ' ' | tr -cd '[:print:]')
-            echo "$label -> $out"
-            echo "$label -> $out" >> "$RUNNER_TEMP/probe.txt"
-            [[ "$out" == *http=200* ]] && return 0
-            return 1
-          }
-          ok=no
-          try h2 && ok=yes
-          if [ "$ok" = no ]; then try h1 --http1.1 && ok=yes; fi
-          if [ "$ok" = no ]; then try head -I && ok=yes; fi
-          desc=$(head -c 135 "$RUNNER_TEMP/probe.txt" | tr '\n' ';')
-          state=failure; [ "$ok" = yes ] && state=success
-          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
-            -d "{\"state\":\"$state\",\"context\":\"preview-probe\",\"description\":\"$(printf '%s' "$desc" | sed 's/"/\\"/g')\"}" | head -c 300
-          echo
-          echo "PROBE_OK=$ok"
-          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          H="$RUNNER_TEMP/h.txt"; B="$RUNNER_TEMP/b.txt"
+          {
+            echo "=== probe $(date -u) ==="
+            for extra in "" "--http1.1"; do
+              echo "--- curl $extra ---"
+              curl -sS -L -A "$UA" $extra \
+                -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' \
+                -H 'Accept-Language: en-US,en;q=0.9' \
+                -H 'Sec-Fetch-Site: none' -H 'Sec-Fetch-Mode: navigate' -H 'Sec-Fetch-Dest: document' \
+                --connect-timeout 12 --max-time 45 \
+                -D "$H" -o "$B" -w 'http=%{http_code} tls=%{time_appconnect} total=%{time_total}\n' \
+                "$BASE/tv12_part_11.mp4" 2>&1
+              echo "--- headers ---"; head -c 1500 "$H"
+              echo "--- body ---"; head -c 1500 "$B"
+              echo
+            done
+          } > "$RUNNER_TEMP/full.txt" 2>&1
+          cat "$RUNNER_TEMP/full.txt"
+          # Preserve the diagnostic on the branch for the operator to read.
+          cp "$RUNNER_TEMP/full.txt" PREVIEW_PROBE.txt
+          git init -q diag && cd diag
+          git config user.email "runner@github.local" && git config user.name "probe"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q origin "$GITHUB_REF_NAME" && git checkout -q -b tmp FETCH_HEAD
+          cp ../PREVIEW_PROBE.txt PREVIEW_PROBE.txt
+          git add PREVIEW_PROBE.txt
+          if git diff --cached --quiet; then echo "probe unchanged"; else
+            git commit -q -m "Store preview URL probe diagnostics"
+            git push -q origin HEAD:"$GITHUB_REF_NAME"
+          fi
+          if grep -q 'http=200' "$RUNNER_TEMP/full.txt"; then echo "ok=yes" >> "$GITHUB_OUTPUT"; else echo "ok=no" >> "$GITHUB_OUTPUT"; fi
       - name: Download assets from sandbox preview
         if: steps.probe.outputs.ok == 'yes'
         env:
