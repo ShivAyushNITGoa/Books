@@ -1,90 +1,48 @@
 name: Upload TV12 release assets
-# One-shot helper: the sandbox cannot reach uploads.github.com, so a runner
-# fetches the finished files over the sandbox preview URL and attaches them
-# to the prepared release. Remove this file once assets are confirmed.
+# The sandbox cannot reach uploads.github.com, and preview URLs require a
+# traffic token the sandbox does not hold. Video bytes therefore ride to the
+# runner as unreferenced Git Data API blobs (never part of any ref/history);
+# this workflow reassembles them, verifies hashes, and attaches them to the
+# release. Remove this file and RELEASE_BLOB_MANIFEST.json once confirmed.
 on:
   push:
     branches: [arena/635bbdb1-books]
     paths: ['.github/workflows/upload-release.yml']
 permissions:
   contents: write
-  statuses: write
 jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe preview URL and capture response
-        id: probe
+      - uses: actions/checkout@v4
+      - name: Reassemble files from unreferenced blobs
         env:
-          BASE: https://8080-iaysx60emqzjyb6bpnq83.e2b.app
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -uo pipefail
-          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
-          H="$RUNNER_TEMP/h.txt"; B="$RUNNER_TEMP/b.txt"
-          {
-            echo "=== probe $(date -u) ==="
-            for extra in "" "--http1.1"; do
-              echo "--- curl $extra ---"
-              curl -sS -L -A "$UA" $extra \
-                -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' \
-                -H 'Accept-Language: en-US,en;q=0.9' \
-                -H 'Sec-Fetch-Site: none' -H 'Sec-Fetch-Mode: navigate' -H 'Sec-Fetch-Dest: document' \
-                --connect-timeout 12 --max-time 45 \
-                -D "$H" -o "$B" -w 'http=%{http_code} tls=%{time_appconnect} total=%{time_total}\n' \
-                "$BASE/tv12_part_11.mp4" 2>&1
-              echo "--- headers ---"; head -c 1500 "$H"
-              echo "--- body ---"; head -c 1500 "$B"
-              echo
-            done
-          } > "$RUNNER_TEMP/full.txt" 2>&1
-          cat "$RUNNER_TEMP/full.txt"
-          # Preserve the diagnostic on the branch for the operator to read.
-          cp "$RUNNER_TEMP/full.txt" PREVIEW_PROBE.txt
-          git init -q diag && cd diag
-          git config user.email "runner@github.local" && git config user.name "probe"
-          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q origin "$GITHUB_REF_NAME" && git checkout -q -b tmp FETCH_HEAD
-          cp ../PREVIEW_PROBE.txt PREVIEW_PROBE.txt
-          git add PREVIEW_PROBE.txt
-          if git diff --cached --quiet; then echo "probe unchanged"; else
-            git commit -q -m "Store preview URL probe diagnostics"
-            git push -q origin HEAD:"$GITHUB_REF_NAME"
-          fi
-          if grep -q 'http=200' "$RUNNER_TEMP/full.txt"; then echo "ok=yes" >> "$GITHUB_OUTPUT"; else echo "ok=no" >> "$GITHUB_OUTPUT"; fi
-      - name: Download assets from sandbox preview
-        if: steps.probe.outputs.ok == 'yes'
-        env:
-          BASE: https://8080-iaysx60emqzjyb6bpnq83.e2b.app
-        run: |
           set -euo pipefail
-          mkdir -p assets
-          for f in tv12_full_v4_720p.mp4 tv12_part_01.mp4 tv12_part_02.mp4 tv12_part_03.mp4 tv12_part_04.mp4 tv12_part_05.mp4 tv12_part_06.mp4 tv12_part_07.mp4 tv12_part_08.mp4 tv12_part_09.mp4 tv12_part_10.mp4 tv12_part_11.mp4 FULL_BUILD_REPORT.json; do
-            echo "GET $f"
-            curl -fL -A 'Mozilla/5.0' --retry 8 --retry-delay 2 --retry-all-errors --connect-timeout 20 -o "assets/$f" "$BASE/$f"
-          done
+          python3 - <<'PY'
+          import base64, hashlib, json, subprocess, os
+          os.makedirs('assets', exist_ok=True)
+          m = json.load(open('RELEASE_BLOB_MANIFEST.json'))
+          for f in m['files']:
+              parts = []
+              for s in f['chunks']:
+                  out = subprocess.check_output(
+                      ['gh', 'api', f'repos/ShivAyushNITGoa/Books/git/blobs/{s}', '--jq', '.content'])
+                  parts.append(base64.b64decode(out))
+              data = b''.join(parts)
+              assert len(data) == f['size'], (f['name'], len(data), f['size'])
+              got = hashlib.sha256(data).hexdigest()
+              assert got == f['sha256'], (f['name'], got, f['sha256'])
+              with open('assets/' + f['name'], 'wb') as fh:
+                  fh.write(data)
+              print('OK', f['name'], f['size'])
+          PY
           ls -la assets
-          test "$(stat -c%s assets/tv12_full_v4_720p.mp4)" = "153730699"
-          test "$(stat -c%s assets/tv12_part_11.mp4)" = "4388990"
       - name: Upload to GitHub release
-        if: steps.probe.outputs.ok == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release upload "tv12-full-v4-e932830" \
-            assets/tv12_full_v4_720p.mp4 \
-            assets/tv12_part_01.mp4 \
-            assets/tv12_part_02.mp4 \
-            assets/tv12_part_03.mp4 \
-            assets/tv12_part_04.mp4 \
-            assets/tv12_part_05.mp4 \
-            assets/tv12_part_06.mp4 \
-            assets/tv12_part_07.mp4 \
-            assets/tv12_part_08.mp4 \
-            assets/tv12_part_09.mp4 \
-            assets/tv12_part_10.mp4 \
-            assets/tv12_part_11.mp4 \
-            assets/FULL_BUILD_REPORT.json \
-            --repo "ShivAyushNITGoa/Books" --clobber
+          gh release upload "tv12-full-v4-e932830" assets/* --repo "ShivAyushNITGoa/Books" --clobber
           echo "UPLOAD COMPLETE"

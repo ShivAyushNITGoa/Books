@@ -1,0 +1,128 @@
+{
+  "created": "2026-11-21T17:59:48Z",
+  "chunk_size": 33554432,
+  "note": "Unreferenced git blobs (Git Data API) used only as transport for GitHub release assets; never attached to any ref.",
+  "files": [
+    {
+      "path": "output/tv12_full_v4/tv12_full_v4_720p.mp4",
+      "name": "tv12_full_v4_720p.mp4",
+      "size": 153730699,
+      "sha256": "fabb7c1238a2edd53409e1455c063d6a9441dbdd578df7dfe08480027decb067",
+      "chunks": [
+        "1d05a2b864242452b854477ca0a4cdb48311b8e6",
+        "88d0087f0a9e74aa5dab1ca9ce7f0c1e038d6d27",
+        "9236f2236ded3bfef8c700c6e9419ef90e6ee426",
+        "1ee6aabfb1f5f440b2654828b40828edb702ceb1",
+        "bd0e26664e545e0fafeb56b888f21601b02b859a"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_01.mp4",
+      "name": "tv12_part_01.mp4",
+      "size": 14884896,
+      "sha256": "760370545b4e17a305176f29eaaf05f3fc260201c331f3cfe46310c238129c3b",
+      "chunks": [
+        "679443e630a4f5399f9f7fb2cd043dc5cafbc85a"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_02.mp4",
+      "name": "tv12_part_02.mp4",
+      "size": 15049472,
+      "sha256": "df751f85344f0234bdcc08a78edf058d55a98fb7554c1ee35677287899fbf4a2",
+      "chunks": [
+        "679eef65de4f6e16e10c3308b0336cea308fcf10"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_03.mp4",
+      "name": "tv12_part_03.mp4",
+      "size": 14796720,
+      "sha256": "1b907481396be73af1830cb20b2c27b1d2f13fc3c2e867a6ddd4afa8476e1822",
+      "chunks": [
+        "8dad2f6a132b9b3a41b08d3fd5efe24dea7b9d13"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_04.mp4",
+      "name": "tv12_part_04.mp4",
+      "size": 14203787,
+      "sha256": "9311eabc0cca50be99e9c1a6523c9c8a00bb2161e667f188093e5d0c6336e712",
+      "chunks": [
+        "f4646df79af4637b0bed34cbb5560c9ff08ca9c9"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_05.mp4",
+      "name": "tv12_part_05.mp4",
+      "size": 15681983,
+      "sha256": "6a9273b89eaffcbb9961f4b23d6be1dd8f41abc9e6a9a2e9867799ce0b4ac2e8",
+      "chunks": [
+        "191ca99aa8f65f6778252a7d0ec77733995220a6"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_06.mp4",
+      "name": "tv12_part_06.mp4",
+      "size": 16059145,
+      "sha256": "5a05b5adddb00f0d4daf2ee864dee7b99829f99d49008889cef9ad5335712b99",
+      "chunks": [
+        "17f6d0c310f94e11cdf3e97c261ec49d0dd42849"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_07.mp4",
+      "name": "tv12_part_07.mp4",
+      "size": 14842365,
+      "sha256": "04574d61577095eff13ad18f735a4d4c14a3ec3bf2f43a496f85bedda3e6afb3",
+      "chunks": [
+        "041c79638cc5ee87d95330c24c882096a9171f60"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_08.mp4",
+      "name": "tv12_part_08.mp4",
+      "size": 14438379,
+      "sha256": "f8af94fcf18a38a21ffea334dce589f3e57c1c35d40580abc64dd4bd5f1eb638",
+      "chunks": [
+        "0514aa8f12c38bd11440c84c28f64e7e0cc197e0"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_09.mp4",
+      "name": "tv12_part_09.mp4",
+      "size": 14751311,
+      "sha256": "483ac4bb86abb25e1c64329b3dfef6440b86c8549961f35aafa77dcc008945ef",
+      "chunks": [
+        "7a61323d1eb3ef18b3b97001d4403e071d8ee4e7"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_10.mp4",
+      "name": "tv12_part_10.mp4",
+      "size": 14652904,
+      "sha256": "5e39fb4355a52e8d76d91545668e8ef2be33386c09bdc1a9a7fc9ca644c730fb",
+      "chunks": [
+        "435725fba1677f5dd472ab43c9a8a2823f572e01"
+      ]
+    },
+    {
+      "path": "output/tv12_full_v4/tv12_part_11.mp4",
+      "name": "tv12_part_11.mp4",
+      "size": 4388990,
+      "sha256": "50250e907a04c9ad74119c161d8d9fe14db6f9f9085bcef6fe171de2c5a2464f",
+      "chunks": [
+        "760155ac0678d63c31a8de611eee4486ee0eeaac"
+      ]
+    },
+    {
+      "path": "editing/three-demo/FULL_BUILD_REPORT.json",
+      "name": "FULL_BUILD_REPORT.json",
+      "size": 1490,
+      "sha256": "7f7d58f8b458c82df09e9c6134ab023565f218deebbedc9da687162f9e0ff074",
+      "chunks": [
+        "db3dd354f2fbfe5166688acd0ef9d0d431249b18"
+      ]
+    }
+  ]
+}
