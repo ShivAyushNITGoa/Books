@@ -41,7 +41,7 @@ def main():
     assert not browser['errors'] and not browser['issues']
     assert len(browser['samples'])>=250 and len(browser['seekChecks'])==16
     tests=(OUT/'project-tests.log').read_text();kit=(OUT/'repository-tests.log').read_text();lock=(OUT/'lock.log').read_text()
-    assert '# fail 0' in tests and '# pass 32' in tests
+    assert '# fail 0' in tests and '# pass 33' in tests
     assert '# fail 0' in kit and '# pass 52' in kit and 'LOCK OK' in lock
     telemetry=load(OUT/'carrington-picture.camera.json')
     assert len(telemetry)==n['frames']
@@ -111,7 +111,7 @@ def main():
                  'foleyEvents':len(load(P/'audio/foley.json')['events']),'music':False,'mixSha256':sha(sound),'preAacGainDB':-.6},
         'captions':{'cues':len(n['captions']),'burnedIn':True,'sidecar':'captions.srt','timing':n['captionTiming']},
         'checks':{'fullAudioVideoDecode':'PASS','decodedFrames':frames,'encoderDuplicated':duplicated,'encoderDropped':dropped,
-                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':32,'kitTests':52,'strictLock':lock.strip(),
+                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':33,'kitTests':52,'strictLock':lock.strip(),
                   'browserSamples':len(browser['samples']),'seekChecks':16,'browserErrors':browser['errors'],
                   'browserIssues':browser['issues'],'browserWarnings':browser['warnings'],'decodedReviewFrames':len(times)},
         'camera':audit,'sourceSha256':source,

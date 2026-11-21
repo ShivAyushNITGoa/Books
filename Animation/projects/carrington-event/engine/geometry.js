@@ -86,7 +86,16 @@ export function contactShadow(parent,radius=.5,opacity=.22) {
 export function batch(root) {
   root.updateWorldMatrix(true,true);
   const inverse=root.matrixWorld.clone().invert();
-  const bins=new Map(), old=[];
+  const bins=new Map(), old=[],lineBins=new Map();
+  // Brick courses and other immutable polylines must also batch. Keeping
+  // hundreds of two-vertex draw calls is especially costly in software GL.
+  root.traverse(o=>{
+    if(!o.isLine||!o.material.isLineBasicMaterial||o.material.map)return;
+    const key=o.material.color.getHex()+':'+o.material.opacity,bin=lineBins.get(key)||{material:o.material,positions:[]};
+    lineBins.set(key,bin);const matrix=inverse.clone().multiply(o.matrixWorld),attribute=o.geometry.attributes.position;
+    for(let i=1;i<attribute.count;i+=o.isLineSegments?2:1)for(const j of [i-1,i])bin.positions.push(...new T.Vector3().fromBufferAttribute(attribute,j).applyMatrix4(matrix).toArray());
+    old.push(o);
+  });
   root.traverse(o=>{
     if (!o.isMesh||o.material.map||o.material.transparent) return;
     let bin=bins.get(o.material);
@@ -101,6 +110,10 @@ export function batch(root) {
     old.push(o);g.dispose();if(flat!==g)flat.dispose();
   });
   old.forEach(o=>o.removeFromParent());
+  for(const bin of lineBins.values()){
+    const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(bin.positions,3));geometry.computeBoundingSphere();
+    root.add(new T.LineSegments(geometry,bin.material));
+  }
   for (const [mat,bin] of bins) {
     const g=new T.BufferGeometry();
     for(const name of ['position','normal']) {
