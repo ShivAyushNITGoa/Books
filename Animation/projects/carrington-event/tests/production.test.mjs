@@ -182,3 +182,14 @@ test('instanced circuit markers preserve all original positions, count and radiu
   assert.ok(Math.abs(s.x-.07)<1e-7);
  }}
 });
+
+import {SPACE_SCALE as SPACE_UNIT,GLOBE_EAST,GLOBE_UP,GLOBE_NORTH,globeVector,BOSTON_LAT,BOSTON_LON,GEOGRAPHIC_AXIS} from '../world/spatial.js';
+test('globe texture has Boston up and geographic north in the ground north direction',()=>{
+ const v=globeVector(BOSTON_LON,BOSTON_LAT),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+ assert.ok(Math.abs(dot(v,GLOBE_EAST))<1e-10);assert.ok(Math.abs(dot(v,GLOBE_UP)-1)<1e-10);assert.ok(Math.abs(dot(v,GLOBE_NORTH))<1e-10);
+ assert.ok(GEOGRAPHIC_AXIS[1]>0&&GEOGRAPHIC_AXIS[2]<0);
+});
+test('orbital GNSS receiver and the ground phone are the same world-space location',()=>{
+ const expected=localToWorld('gallery',[.1,1.85,1.05]),actual=RECEIVER.map((v,i)=>PLACES.space[i]+v*SPACE_UNIT);
+ assert.ok(distance(actual,expected)<1e-8);
+});

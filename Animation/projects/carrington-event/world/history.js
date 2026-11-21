@@ -19,7 +19,7 @@ function room(parent,title,subtitle){
  box(r,C.cream,[0,.25,-5.37],[20,.2,.12]);
  for(const x of [-6,6]){
   box(r,C.wood,[x,3.5,-5.4],[2.8,3.5,.18]);
-  box(r,0x18334a,[x,3.5,-5.29],[2.45,3.16,.035]);
+  box(r,title==='RICHARD CARRINGTON'?0x94b6c1:0x18334a,[x,3.5,-5.29],[2.45,3.16,.035]);
   box(r,C.cream,[x,3.5,-5.23],[2.5,.09,.055]);box(r,C.cream,[x,3.5,-5.23],[.09,3.2,.055]);
  }
  batch(r);sign(parent,title,subtitle,0,5.8,-5.12,9);

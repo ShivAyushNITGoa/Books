@@ -31,6 +31,8 @@ The first actual native chapter review was not accepted as a final export. It ex
 
 The second full chapter review confirmed Boston and Portland as separate physical offices connected by a long line; phone, vehicles, Earth and field were readable. Follow-up camera keys keep the orbital subject visible longer and preserve the historical office during the historical recap before entering the explicitly modern comparison room. Browser collision evidence was upgraded to use original primitive bounds within batched meshes, and an exact sphere-distance check instead of treating the Earth's empty bounding-box corners as solid.
 
+A final coordinate audit also aligned the globe's texture/geographic axis with the Boston tangent frame and made the orbital receiver **the exact same world-space point as the ground phone**. Four satellite positions were moved to that receiver's visible hemisphere; tests verify all four LOS paths and the cross-scale coordinate equality. Redhill's projected-image observation is shown in daylight, not under the aurora-night lighting used for the later American accounts.
+
 ## Scope limits, not hidden promises
 
 This remains an original stylized film. Ground geography is compressed and Earth/Sun/orbit sizes and distances are not a single calibrated metric scale. Town facades, coastlines and the modern representative city are interpretive, not a GIS survey. Québec is a separate historical reconstruction; modern districts are an explanatory hypothetical location. The long-distance camera moves are compressed cinematic journeys, not real-time travel. Space annotation layers are enabled for their explanation; this is not physical disappearance of magnetic fields or RF hardware.
