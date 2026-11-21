@@ -25,6 +25,8 @@ jobs:
             echo "gh: $(gh --version | head -1)"
             echo "python: $(python3 --version)"
             ls -la RELEASE_BLOB_MANIFEST.json
+            gh auth status 2>&1 | head -5 || true
+            echo "GH_TOKEN_len=${#GH_TOKEN}"
             python3 - <<'PY'
           import base64, hashlib, json, subprocess, os, sys, traceback
           os.makedirs('assets', exist_ok=True)
@@ -47,13 +49,12 @@ jobs:
               traceback.print_exc()
               sys.exit(1)
           PY
-            ec=$?
-            echo "python_exit=$ec"
+            echo "python_exit=$?"
             ls -la assets 2>/dev/null || true
-            exit $ec
           } > /tmp/re.log 2>&1
           ec=$?
           cat /tmp/re.log
+          echo "group_exit=$ec"
           # Push the log back to the branch so the operator can read it.
           cp /tmp/re.log UPLOAD_DIAG.txt
           git init -q diag && cd diag
