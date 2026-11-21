@@ -1,0 +1,131 @@
+{
+  "file": "carrington-event-narrated-landscape-720p.mp4",
+  "bytes": 90931811,
+  "sha256": "cd447c370858ecb4ffa425533b8912f4430609eeec6c584624477959f1db9e23",
+  "width": 1280,
+  "height": 720,
+  "fps": 24.0,
+  "decodedFrames": 6521,
+  "adjacentFramePairs": 6520,
+  "analysisResolution": [
+    640,
+    360
+  ],
+  "allFrameAtlasPages": 37,
+  "framesPerAtlas": 180,
+  "overviewFrames": 109,
+  "overviewStepFrames": 60,
+  "adjacentMAD": {
+    "n": 6520,
+    "min": 0.04907986111111111,
+    "median": 2.271325954861111,
+    "p95": 10.01039583333333,
+    "max": 49.94146701388889
+  },
+  "environmentProxyTranslationPixels": {
+    "n": 5920,
+    "min": 3.4714408242856966e-05,
+    "median": 1.051916020284092,
+    "p95": 6.742253414023218,
+    "max": 59.44689202664232
+  },
+  "reliableProxyPairs": 5920,
+  "largeChangeCandidates": [
+    {
+      "frame": 806,
+      "seconds": 33.583333333333336
+    },
+    {
+      "frame": 1235,
+      "seconds": 51.458333333333336
+    },
+    {
+      "frame": 1236,
+      "seconds": 51.5
+    },
+    {
+      "frame": 1698,
+      "seconds": 70.75
+    },
+    {
+      "frame": 1699,
+      "seconds": 70.79166666666667
+    },
+    {
+      "frame": 3215,
+      "seconds": 133.95833333333334
+    },
+    {
+      "frame": 3216,
+      "seconds": 134.0
+    },
+    {
+      "frame": 3242,
+      "seconds": 135.08333333333334
+    },
+    {
+      "frame": 3243,
+      "seconds": 135.125
+    },
+    {
+      "frame": 3533,
+      "seconds": 147.20833333333334
+    },
+    {
+      "frame": 3662,
+      "seconds": 152.58333333333334
+    },
+    {
+      "frame": 3663,
+      "seconds": 152.625
+    },
+    {
+      "frame": 4443,
+      "seconds": 185.125
+    },
+    {
+      "frame": 4789,
+      "seconds": 199.54166666666666
+    },
+    {
+      "frame": 4800,
+      "seconds": 200.0
+    },
+    {
+      "frame": 4801,
+      "seconds": 200.04166666666666
+    },
+    {
+      "frame": 4852,
+      "seconds": 202.16666666666666
+    },
+    {
+      "frame": 4855,
+      "seconds": 202.29166666666666
+    },
+    {
+      "frame": 5827,
+      "seconds": 242.79166666666666
+    },
+    {
+      "frame": 6183,
+      "seconds": 257.625
+    },
+    {
+      "frame": 6190,
+      "seconds": 257.9166666666667
+    },
+    {
+      "frame": 6191,
+      "seconds": 257.9583333333333
+    }
+  ],
+  "nearBlackFrames": [],
+  "caveats": [
+    "Native 1280\u00d7720 file analysed at aspect-correct 640\u00d7360.",
+    "Feature flow includes parallax, moving objects and screen graphics; not a recovered 3D camera.",
+    "No direct speed-ratio comparison to distorted portrait-reference diagnostic images is claimed.",
+    "Thresholded image-change candidates are prompts for review, not cut detection certification.",
+    "Every frame has a diagnostic and atlas thumbnail; not every-frame native-resolution human inspection."
+  ]
+}

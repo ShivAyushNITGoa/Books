@@ -41,4 +41,6 @@ The field/CME/electrical/GNSS models explain mechanisms; no exact solar-plasma, 
 
 ## Delivery state
 
-Revision source, retimed narration and review renders are built. **Full revised export and final-file audit are still pending.** The old MP4/QA belong to commit `77be8ff` and must not be described as this revision. Update this section only after the revised final file is fully decoded, reviewed and pushed.
+The **complete revised narrated MP4** is included in `delivery/`: 271.708333 seconds, 6,521 native 1280×720 frames, 24 fps, 90,931,811 bytes. Approved voice-04 uses 1.25× pitch-preserving tempo. All A/V fully decoded; no dropped/duplicated/exact-adjacent-repeat or near-black frames. Final audio: −16.79 LUFS, −1.28 dBTP. 37 project tests, 52 kit tests, strict originals check, 296 browser states and 16 deterministic seeks pass.
+
+All six final chapter-review sheets, all ten 2.5-second overview sheets and six candidate-transition sheets were inspected from the actual compressed delivery. **Review is sampled, not user approval.** Rapid compressed transfers and occasional sparse/empty transition views are still visible (notably around 134–135 s); short scale transitions can feel abrupt. Some oblique wall signs crop. These are disclosed in `delivery/REVIEW.md`, not hidden behind the automated camera tests. The old MP4/QA belong to `77be8ff`, not this revision.

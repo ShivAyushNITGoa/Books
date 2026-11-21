@@ -1,15 +1,22 @@
 # The Day the Sun Almost Destroyed Modern Civilization
 
-## Connected-world revision — export pending
+## Connected-world revision — complete narrated film
 
 The user reviewed the first landscape film and requested a structural rebuild, not cosmetic additions. This revision uses the complete approved **voice-04 at pitch-preserving 1.25× tempo**, native **1280×720 / 16:9 / 24 fps**, **271.708333 seconds / 6,521 frames**. Same script, 68 paragraphs, 108 captions.
 
-**The revised full MP4 is not yet exported.** The earlier 339.625-second film is retained in Git history at `77be8ff`, not presented as the revised delivery. Full source, retimed audio and actual native review images are built. Final-file results will be published only after the full encode/decode and review.
+[**Watch / download the rebuilt narrated film**](delivery/carrington-event-narrated-landscape-720p.mp4) · [Final-file QA](delivery/QA.json) · [Decoded-frame audit](delivery/FRAME_AUDIT.json) · [Review scope and visible limitations](delivery/REVIEW.md)
+
+The **complete revised MP4** is 90,931,811 bytes (86.72 MiB), with 6,521 decoded frames and no dropped, duplicated or exact-adjacent-repeat frames. Approved voice-04 is at **pitch-preserving 1.25× tempo**. Final AAC measured **−16.79 LUFS / −1.28 dBTP**. All 108 captions are burned in and supplied separately. The earlier 339.625-second film remains in Git history at `77be8ff`, not presented as this delivery.
+
+Final picture SHA-256: `cd447c370858ecb4ffa425533b8912f4430609eeec6c584624477959f1db9e23`.
+
+The compressed MP4 was fully decoded and visually sampled after encoding: 51 chapter frames, 109 time-spaced overview frames and 52 additional frames around all 22 image-change candidates. This is not full continuous manual listening, every-frame native-resolution inspection or user aesthetic approval. Some compressed long-distance transfers remain abrupt and sparse; see the review ledger rather than interpreting camera-coordinate continuity as uniformly smooth screen motion.
 
 - [Root-cause audit and correction ledger](REVISION.md)
 - [New camera/geography direction and timing](DIRECTION.md)
 - [Historical/physical accuracy and limitations](ACCURACY.md)
 - [Narration-driven chapters](direction/stages.json)
+- `delivery/carrington-event-narrated-landscape-720p.mp4`: complete rebuilt narrated landscape film
 - `delivery/voiceover.flac`: actual 1.25× complete narration
 - `delivery/captions.srt`: complete retimed English captions
 
