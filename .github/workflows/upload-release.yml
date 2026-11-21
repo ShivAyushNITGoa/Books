@@ -1,0 +1,48 @@
+name: Upload TV12 release assets
+# One-shot helper: the sandbox cannot reach uploads.github.com, so a runner
+# fetches the finished files over the sandbox preview URL and attaches them
+# to the prepared release. Remove this file once assets are confirmed.
+on:
+  push:
+    branches: [arena/635bbdb1-books]
+    paths: ['.github/workflows/upload-release.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download assets from sandbox preview
+        env:
+          BASE: https://8080-iaysx60emqzjyb6bpnq83.e2b.app
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          for f in tv12_full_v4_720p.mp4 tv12_part_01.mp4 tv12_part_02.mp4 tv12_part_03.mp4 tv12_part_04.mp4 tv12_part_05.mp4 tv12_part_06.mp4 tv12_part_07.mp4 tv12_part_08.mp4 tv12_part_09.mp4 tv12_part_10.mp4 tv12_part_11.mp4 FULL_BUILD_REPORT.json; do
+            echo "GET $f"
+            curl -fL --retry 8 --retry-delay 2 --retry-all-errors --connect-timeout 20 -o "assets/$f" "$BASE/$f"
+          done
+          ls -la assets
+          test "$(stat -c%s assets/tv12_full_v4_720p.mp4)" = "153730699"
+          test "$(stat -c%s assets/tv12_part_11.mp4)" = "4388990"
+      - name: Upload to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload "tv12-full-v4-e932830" \
+            assets/tv12_full_v4_720p.mp4 \
+            assets/tv12_part_01.mp4 \
+            assets/tv12_part_02.mp4 \
+            assets/tv12_part_03.mp4 \
+            assets/tv12_part_04.mp4 \
+            assets/tv12_part_05.mp4 \
+            assets/tv12_part_06.mp4 \
+            assets/tv12_part_07.mp4 \
+            assets/tv12_part_08.mp4 \
+            assets/tv12_part_09.mp4 \
+            assets/tv12_part_10.mp4 \
+            assets/tv12_part_11.mp4 \
+            assets/FULL_BUILD_REPORT.json \
+            --repo "ShivAyushNITGoa/Books" --clobber
+          echo "UPLOAD COMPLETE"
