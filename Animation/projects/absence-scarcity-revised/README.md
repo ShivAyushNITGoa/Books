@@ -1,6 +1,6 @@
 # Revised Hindi narration — absence and perceived value
 
-The revised supplied script is in `script-hi.txt`; `scene-plan.md` contains the storyboard, reference observations and planned effects. No video has yet been rendered. Storyboard timestamps are estimates, not verified word-aligned cues.
+The revised supplied script is in `script-hi.txt`; `scene-plan.md` contains the storyboard, reference observations and planned effects. The 2K video has been rendered. Storyboard timestamps are estimates, not verified word-aligned cues.
 
 The previously selected voice was used to synthesize four sequential clips. They were joined and processed once with FFmpeg `atempo=1.15`; the resulting narration is 2:13.71. It contains no sound effects or music. The final audio decoded successfully, but has not been manually checked word by word against the script.
 
@@ -36,3 +36,9 @@ python3 Animation/projects/absence-scarcity-revised/qa.py
 ```
 
 The exporter uses 1440×2560 portrait, 30 fps, H.264 and AAC stereo; the render and media are ignored by Git. The 30-frame native-resolution benchmark took 24.465 seconds with no browser errors on the current machine (an estimated 54.6 minutes for 4,020 frames). Actual time and validation results are recorded after completion.
+
+## Completed render and release
+
+[Download the 2K video](https://github.com/ShivAyushNITGoa/Books/releases/download/absence-revised-2k/absence-revised-2k.mp4)
+
+The completed file is 134.00 seconds, 1440×2560 at 30 fps, H.264/AAC stereo, 51,309,853 bytes. Full decode returned 4,020 video frames; no browser errors were reported. Audio mean was −21.0 dBFS and sample peak −3.3 dBFS. SHA-256: `2017cbbda40665a588e49355b9e2059671b511c70561777539fb27f2336b1cc8`. Render time was 2,872 seconds. Final encoded stills at 8, 52, 76 and 129 seconds were visually spot-checked, not every frame. Narration was not checked word by word against the timeline or manually audited for intelligibility. Scene captions are thematic rather than verbatim.
