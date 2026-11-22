@@ -1,0 +1,91 @@
+{
+  "file": "carrington-event-narrated-landscape-720p.mp4",
+  "bytes": 94688400,
+  "sha256": "d738b25f1b878d024571cf1bb04fcc195b488590d44694c648e726b6a4004a72",
+  "width": 1280,
+  "height": 720,
+  "fps": 24.0,
+  "decodedFrames": 6793,
+  "adjacentFramePairs": 6792,
+  "analysisResolution": [
+    640,
+    360
+  ],
+  "allFrameAtlasPages": 38,
+  "framesPerAtlas": 180,
+  "overviewFrames": 114,
+  "overviewStepFrames": 60,
+  "adjacentMAD": {
+    "n": 6792,
+    "min": 0.07581163194444444,
+    "median": 3.0544205729166665,
+    "p95": 12.339170138888884,
+    "max": 64.47608506944445
+  },
+  "environmentProxyTranslationPixels": {
+    "n": 5795,
+    "min": 0.0003686516832287232,
+    "median": 1.0773809884455074,
+    "p95": 8.928610956397511,
+    "max": 64.70764009484047
+  },
+  "reliableProxyPairs": 5795,
+  "largeChangeCandidates": [
+    {
+      "frame": 141,
+      "seconds": 5.875
+    },
+    {
+      "frame": 1722,
+      "seconds": 71.75
+    },
+    {
+      "frame": 2637,
+      "seconds": 109.875
+    },
+    {
+      "frame": 3817,
+      "seconds": 159.04166666666666
+    },
+    {
+      "frame": 4305,
+      "seconds": 179.375
+    },
+    {
+      "frame": 4306,
+      "seconds": 179.41666666666666
+    },
+    {
+      "frame": 4680,
+      "seconds": 195.0
+    },
+    {
+      "frame": 4953,
+      "seconds": 206.375
+    },
+    {
+      "frame": 5070,
+      "seconds": 211.25
+    },
+    {
+      "frame": 5071,
+      "seconds": 211.29166666666666
+    },
+    {
+      "frame": 6095,
+      "seconds": 253.95833333333334
+    },
+    {
+      "frame": 6104,
+      "seconds": 254.33333333333334
+    }
+  ],
+  "nearBlackFrames": [],
+  "caveats": [
+    "Native 1280\u00d7720 file analysed at aspect-correct 640\u00d7360.",
+    "Feature flow includes parallax, moving objects and screen graphics; not a recovered 3D camera.",
+    "No direct speed-ratio comparison to distorted portrait-reference diagnostic images is claimed.",
+    "Thresholded image-change candidates are prompts for review, not cut detection certification.",
+    "Every frame has a diagnostic and atlas thumbnail; not every-frame native-resolution human inspection."
+  ]
+}

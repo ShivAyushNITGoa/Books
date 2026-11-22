@@ -25,7 +25,7 @@ The first 51-image expanded-world review found new foreground buildings blocking
 
 ### Current state
 
-Audio and revised source built; **46 project tests / 52 kit tests / strict originals integrity pass**. Final actual browser preflight passed **304 samples / 16 deterministic seeks, zero errors/issues/warnings**. All six sheets from 51 native stills and 6-fps decoded samples of the orbital-descent and heavy-hauler short clips were inspected. Full 6,793-frame export and final-file QA are running, not complete. Do not present the old video or diagnostic clips as the completed revision.
+Audio and revised source built; **46 project tests / 52 kit tests / strict originals integrity pass**. Final actual browser preflight passed **304 samples / 16 deterministic seeks, zero errors/issues/warnings**. All six sheets from 51 native stills and 6-fps decoded samples of the orbital-descent and heavy-hauler short clips were inspected. The new 6,793-frame full export and final-file QA are complete: 94,688,400 bytes; all A/V decoded, 6793 all-frame diagnostics, no near-black frames. Final compressed-file manual review scope is documented separately in `delivery/REVIEW.md`; automated checks do not establish user aesthetic approval.
 
 ---
 
