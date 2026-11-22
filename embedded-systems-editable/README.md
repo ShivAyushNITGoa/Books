@@ -8,14 +8,15 @@
 
 ## Build
 
-Install XeLaTeX with `fontspec`, `geometry`, `graphicx`, `xcolor`, `eso-pic` and the **DejaVu Sans** font. From this directory:
+Build with Node.js 20+ and the pinned GlyphTeX engine (downloaded from the npm registry):
 
 ```sh
-xelatex -halt-on-error -interaction=nonstopmode main.tex
-xelatex -halt-on-error -interaction=nonstopmode main.tex
+npm ci
+npm run build
+npm run check
 ```
 
-**Build status:** an actual XeLaTeX build has not been run in the current environment, which has no TeX engine and cannot access the GitHub release-asset or TeX package hosts. No compiled preview is supplied or claimed. Check the log for missing glyphs, render all pages visually, and fix positioning before using this output. The original's links and bookmarks are **not yet recreated**. Do not replace the original or rely on this checkpoint as a complete book.
+**Build status:** the first 20 pages compile with the pinned GlyphTeX/Tectonic engine into `preview.pdf`. The bundle provides LaTeX packages and the redistributable DejaVu fonts are supplied in `fonts/` with their license. Only representative pages have been visually checked; render all pages and check missing glyphs and placement before using this output. The extraction scales each text span horizontally to its original bounding width: substantial edits need manual re-layout. The original's links and bookmarks are **not yet recreated**. Do not replace the original or rely on this checkpoint as a complete book.
 
 ## Editorial decisions in this checkpoint
 
@@ -27,4 +28,4 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 
 `tools/extract_first_batch.py` was run with PyMuPDF against the source SHA-256 pinned in the script. It refuses to overwrite existing page sources or artwork, protecting editorial changes. Its output is a raw starting point: never replace reviewed pages with a fresh extraction without merging their edits. `tools/check_checkpoint.py` performs structural checks only; it cannot establish visual fidelity or correctness.
 
-Next: obtain a working XeLaTeX environment; build and inspect all 20 pages against the source, fix text/graphics and restore links; then add further batches, applying and testing the audit's safety-critical corrections and recording each change. Commit and push each validated batch on the current branch.
+Next: inspect all reconstructed pages against the source, fix text/graphics and restore links; then add further batches, applying and testing the audit's safety-critical corrections and recording each change. Commit and push each validated batch on the current branch.

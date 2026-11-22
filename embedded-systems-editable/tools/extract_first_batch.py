@@ -72,7 +72,8 @@ def main():
                 font=s['font'].lower()
                 style = ('\\bfseries' if 'bold' in font else '\\mdseries') + ('\\itshape' if 'italic' in font or 'oblique' in font else '\\upshape')
                 color=f"{s['color']:06X}"
-                tex.append(rf'\put({x:.3f},{h-y:.3f}){{\makebox(0,0)[l]{{\fontsize{{{size:.3f}bp}}{{{size*1.2:.3f}bp}}\selectfont{style}\color[HTML]{{{color}}}{escape(s["text"])}}}}}%')
+                width=s['bbox'][2]-s['bbox'][0]
+                tex.append(rf'\put({x:.3f},{h-y:.3f}){{\makebox(0,0)[l]{{\resizebox{{{width:.3f}bp}}{{\height}}{{\fontsize{{{size:.3f}bp}}{{{size*1.2:.3f}bp}}\selectfont{style}\color[HTML]{{{color}}}{escape(s["text"])}}}}}}}%')
             tex += [r'\end{picture}}}', r'\null\clearpage', '']
             (OUT / 'pages' / f'page-{number:03d}.tex').write_text('\n'.join(tex), encoding='utf-8')
             d.close()

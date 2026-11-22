@@ -3,38 +3,38 @@
 \AddToShipoutPictureBG*{%
 \AtPageLowerLeft{\begin{picture}(0,0)%
 \put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-019.png}}%
-\put(40.000,784.890){\makebox(0,0)[l]{\fontsize{8.870bp}{10.644bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 1}}%
-\put(40.000,747.745){\makebox(0,0)[l]{\fontsize{20.513bp}{24.615bp}\selectfont\bfseries\upshape\color[HTML]{123C60}2.4 Board-level examples and architectural}}%
-\put(40.000,723.352){\makebox(0,0)[l]{\fontsize{20.513bp}{24.615bp}\selectfont\bfseries\upshape\color[HTML]{123C60}reading}}%
-\put(40.000,687.537){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The Raspberry Pi is an application-oriented single-board computer: it has a processor/SoC,}}%
-\put(40.000,673.123){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}external memory, high-speed interfaces and an operating-system ecosystem. An STM32}}%
-\put(40.000,658.709){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Nucleo board is an MCU development platform emphasising deterministic peripherals,}}%
-\put(40.000,644.294){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}low-power control and on-chip timers/ADC. FPGA boards expose reconfigurable digital fabric}}%
-\put(40.000,629.880){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and I/O timing.}}%
-\put(40.000,607.704){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}When reading any board photograph, locate power entry, clock source, reset/debug}}%
-\put(40.000,593.290){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}connector, processor package, memory, headers, transceivers and thermal path. Then ask}}%
-\put(40.000,578.876){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}what is still external. This practice turns a board into a block diagram rather than a collection}}%
-\put(40.000,564.461){\makebox(0,0)[l]{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}of components.}}%
-\put(60.008,258.793){\makebox(0,0)[l]{\fontsize{8.427bp}{10.112bp}\selectfont\mdseries\upshape\color[HTML]{465562}Figure 2.4 Raspberry Pi single-board computer. Source: Raspberry Pi Photo, Wikimedia Commons, CC BY-SA 3.0.}}%
-\put(48.000,242.383){\makebox(0,0)[l]{\fontsize{8.870bp}{10.644bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Relevance: The credit-card-sized Raspberry Pi image is a real board example of a processor-centric embedded }}%
-\put(48.000,231.296){\makebox(0,0)[l]{\fontsize{8.870bp}{10.644bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}platform; it illustrates why external memory, connectors and power management appear around a SoC.}}%
-\put(48.000,215.772){\makebox(0,0)[l]{\fontsize{8.870bp}{10.644bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Source / usage: https://commons.wikimedia.org/wiki/File:Raspberry\_Pi\_Photo.jpg}}%
-\put(45.766,195.592){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Inspection step}}%
-\put(303.403,195.592){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Question}}%
-\put(45.766,177.186){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Power}}%
-\put(303.403,177.186){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Where are rails generated and sequenced?}}%
-\put(45.766,158.780){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Compute}}%
-\put(303.403,158.780){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}MCU, MPU, DSP or FPGA?}}%
-\put(45.766,140.374){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Memory}}%
-\put(303.403,140.374){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Which memory is code, RAM and persistent data?}}%
-\put(45.766,121.968){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}I/O}}%
-\put(303.403,121.968){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}What voltage and protocol reaches the header?}}%
-\put(45.766,103.562){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Debug}}%
-\put(303.403,103.562){\makebox(0,0)[l]{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}How can firmware be loaded and observed?}}%
-\put(51.088,69.855){\makebox(0,0)[l]{\fontsize{8.870bp}{10.644bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: a good architecture diagram includes interfaces and ownership, not just chip names.}}%
-\put(40.000,822.890){\makebox(0,0)[l]{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}%
-\put(450.989,822.890){\makebox(0,0)[l]{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 1  |  ARCHITECTURES}}%
-\put(40.000,12.890){\makebox(0,0)[l]{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}%
-\put(546.380,12.890){\makebox(0,0)[l]{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}11}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{51.900bp}{\height}{\fontsize{8.870bp}{10.644bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 1}}}%
+\put(40.000,747.745){\makebox(0,0)[l]{\resizebox{499.423bp}{\height}{\fontsize{20.513bp}{24.615bp}\selectfont\bfseries\upshape\color[HTML]{123C60}2.4 Board-level examples and architectural}}}%
+\put(40.000,723.352){\makebox(0,0)[l]{\resizebox{88.882bp}{\height}{\fontsize{20.513bp}{24.615bp}\selectfont\bfseries\upshape\color[HTML]{123C60}reading}}}%
+\put(40.000,687.537){\makebox(0,0)[l]{\resizebox{493.445bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The Raspberry Pi is an application-oriented single-board computer: it has a processor/SoC,}}}%
+\put(40.000,673.123){\makebox(0,0)[l]{\resizebox{482.361bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}external memory, high-speed interfaces and an operating-system ecosystem. An STM32}}}%
+\put(40.000,658.709){\makebox(0,0)[l]{\resizebox{470.322bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Nucleo board is an MCU development platform emphasising deterministic peripherals,}}}%
+\put(40.000,644.294){\makebox(0,0)[l]{\resizebox{502.974bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}low-power control and on-chip timers/ADC. FPGA boards expose reconfigurable digital fabric}}}%
+\put(40.000,629.880){\makebox(0,0)[l]{\resizebox{80.910bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and I/O timing.}}}%
+\put(40.000,607.704){\makebox(0,0)[l]{\resizebox{457.869bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}When reading any board photograph, locate power entry, clock source, reset/debug}}}%
+\put(40.000,593.290){\makebox(0,0)[l]{\resizebox{495.096bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}connector, processor package, memory, headers, transceivers and thermal path. Then ask}}}%
+\put(40.000,578.876){\makebox(0,0)[l]{\resizebox{509.201bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}what is still external. This practice turns a board into a block diagram rather than a collection}}}%
+\put(40.000,564.461){\makebox(0,0)[l]{\resizebox{84.528bp}{\height}{\fontsize{10.866bp}{13.039bp}\selectfont\mdseries\upshape\color[HTML]{202A34}of components.}}}%
+\put(60.008,258.793){\makebox(0,0)[l]{\resizebox{475.315bp}{\height}{\fontsize{8.427bp}{10.112bp}\selectfont\mdseries\upshape\color[HTML]{465562}Figure 2.4 Raspberry Pi single-board computer. Source: Raspberry Pi Photo, Wikimedia Commons, CC BY-SA 3.0.}}}%
+\put(48.000,242.383){\makebox(0,0)[l]{\resizebox{495.462bp}{\height}{\fontsize{8.870bp}{10.644bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Relevance: The credit-card-sized Raspberry Pi image is a real board example of a processor-centric embedded }}}%
+\put(48.000,231.296){\makebox(0,0)[l]{\resizebox{462.775bp}{\height}{\fontsize{8.870bp}{10.644bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}platform; it illustrates why external memory, connectors and power management appear around a SoC.}}}%
+\put(48.000,215.772){\makebox(0,0)[l]{\resizebox{358.052bp}{\height}{\fontsize{8.870bp}{10.644bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Source / usage: https://commons.wikimedia.org/wiki/File:Raspberry\_Pi\_Photo.jpg}}}%
+\put(45.766,195.592){\makebox(0,0)[l]{\resizebox{75.251bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Inspection step}}}%
+\put(303.403,195.592){\makebox(0,0)[l]{\resizebox{43.719bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Question}}}%
+\put(45.766,177.186){\makebox(0,0)[l]{\resizebox{26.456bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Power}}}%
+\put(303.403,177.186){\makebox(0,0)[l]{\resizebox{187.034bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Where are rails generated and sequenced?}}}%
+\put(45.766,158.780){\makebox(0,0)[l]{\resizebox{39.438bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Compute}}}%
+\put(303.403,158.780){\makebox(0,0)[l]{\resizebox{108.955bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}MCU, MPU, DSP or FPGA?}}}%
+\put(45.766,140.374){\makebox(0,0)[l]{\resizebox{35.174bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Memory}}}%
+\put(303.403,140.374){\makebox(0,0)[l]{\resizebox{215.696bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Which memory is code, RAM and persistent data?}}}%
+\put(45.766,121.968){\makebox(0,0)[l]{\resizebox{12.272bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}I/O}}}%
+\put(303.403,121.968){\makebox(0,0)[l]{\resizebox{206.796bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}What voltage and protocol reaches the header?}}}%
+\put(45.766,103.562){\makebox(0,0)[l]{\resizebox{28.445bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Debug}}}%
+\put(303.403,103.562){\makebox(0,0)[l]{\resizebox{190.667bp}{\height}{\fontsize{8.649bp}{10.378bp}\selectfont\mdseries\upshape\color[HTML]{24323F}How can firmware be loaded and observed?}}}%
+\put(51.088,69.855){\makebox(0,0)[l]{\resizebox{444.334bp}{\height}{\fontsize{8.870bp}{10.644bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: a good architecture diagram includes interfaces and ownership, not just chip names.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.989,822.890){\makebox(0,0)[l]{\resizebox{104.287bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 1  |  ARCHITECTURES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(546.380,12.890){\makebox(0,0)[l]{\resizebox{8.896bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}11}}}%
 \end{picture}}}
 \null\clearpage
