@@ -35,13 +35,9 @@ export function makeGeography(scene){
  for(let d=0;d<bridgePath.getLength();d+=24){const p=bridgePath.getPointAt(d/bridgePath.getLength());for(const dz of [-3.2,3.2])tube(fixed,0x7a8c87,[p.x,-1.2,p.z+dz],.32,2.8);}
  // Regional routes join all modern districts. Streets and substation feeder
  // corridor are continuous surfaces, not independent display plinths.
- const city=group(fixed,[PLACES.city[0],0,PLACES.city[2]]);
- road(city,[[-125,0,0],[-70,0,0],[0,0,0],[70,0,0],[110,0,0]],8);
- road(city,[[30,0,-100],[30,0,-50],[30,0,0],[30,0,80]],7);
- road(city,[[-125,0,45],[-80,0,45],[-20,0,45],[30,0,45]],7);
- road(city,[[-118,0,-70],[-118,0,-20],[-118,0,0]],6);
- road(city,[[-70,0,-70],[-70,0,-30],[-70,0,0]],6);
- for(const [name,p] of Object.entries(PLACES))if(name!=='space'){
+ // Each modern city now owns the SAME reserved street plan as its lots and
+ // traffic. Regional link stops at the district, not through service buildings.
+ for(const [name,p] of Object.entries(PLACES))if(name==='redhill'){
   const r=group(fixed,[p[0],0,p[2]]);
   if(['boston','portland','redhill'].includes(name)){
    road(r,[[-32,0,8],[0,0,8],[32,0,8]],5,{color:0x69685c,markings:false});

@@ -51,7 +51,7 @@ export function tree(parent,x,z,seed=1,palm=false) {
 }
 const historicalWindowMaterial=glow(0xe0bf7d,.65),modernWindowMaterial=glow(0xffd48a,.65);
 export function building(parent,{x,z,w=5,h=6,d=5,color=C.brick,modern=false,windows=null}) {
- const r=group(parent,[x,0,z]);box(r,color,[0,h/2,0],[w,h,d]);
+ const r=group(parent,[x,0,z]);r.userData.building={x,z,w,h,d};box(r,color,[0,h/2,0],[w,h,d]);
  box(r,C.cream,[0,.15,0],[w+.12,.3,d+.12]);box(r,C.iron,[0,h+.1,0],[w+.3,.2,d+.3]);
  const wm=windows||(modern?modernWindowMaterial:historicalWindowMaterial);
  for(let row=1;row<h-1;row+=1.55)for(let col=-w/2+.6;col<w/2-.35;col+=1.15){
@@ -60,6 +60,19 @@ export function building(parent,{x,z,w=5,h=6,d=5,color=C.brick,modern=false,wind
   if(!modern){box(r,C.cream,[col,row+.4,d/2+.075],[.035,.79,.026]);box(r,C.cream,[col,row+.4,d/2+.075],[.53,.04,.027]);}
  }
  box(r,0x22303a,[0,.85,d/2+.02],[.9,1.7,.06]);
+ // Side elevations, recessed entrance, parapet, roof plant and drainage.
+ for(const side of [-1,1]){
+  for(let row=1;row<h-1;row+=1.8)for(let zz=-d/2+.9;zz<d/2-.5;zz+=1.5){
+   box(r,C.iron,[side*(w/2+.012),row+.35,zz],[.04,.92,.68]);
+   box(r,wm,[side*(w/2+.035),row+.35,zz],[.02,.68,.49]);
+  }
+  box(r,C.stone,[side*(w/2-.12),h+.38,0],[.22,.55,d+.1]);
+  tube(r,0x637475,[side*(w/2-.18),h/2,-d/2-.08],.055,h);
+ }
+ for(const zz of [-d/2+.12,d/2-.12])box(r,C.stone,[0,h+.38,zz],[w,.55,.22]);
+ box(r,C.iron,[0,1.95,d/2+.4],[1.6,.1,.85]);
+ box(r,0x8f9c99,[w*.2,h+.5,-d*.18],[w*.24,.75,d*.25]);
+ for(let j=0;j<4;j++)box(r,0x4b6266,[w*.2,h+.9,-d*.26+j*.15],[w*.20,.025,.065]);
  if(!modern){for(let y=.7;y<h;y+=.48)line(r,[[-w/2,y,d/2+.012],[w/2,y,d/2+.012]],0xad7860,.35);}
  return r;
 }
@@ -101,3 +114,18 @@ export function sign(parent,title,subtitle,x=0,y=5,z=-3,w=10) {
  if(subtitle)label(parent,subtitle,[x,y-.7,z+.01],w,.5,{background:'#152b3b',color:'#95dfe5'});
 }
 export function staticLayer(parent,build) {const r=group(parent);build(r);batch(r);return r;}
+
+/** Physical chair matched to the actor's supported seated pelvis. */
+export const SEAT={top:.62,hip:.76,torso:1.11,head:1.93,ankleZ:.37};
+export function chair(parent,x=0,z=0,{modern=false}={}){
+ const r=group(parent,[x,0,z]);r.name='chair';r.userData.seat={top:SEAT.top,x,z,backZ:z-.39};
+ const frame=modern?0x3d5058:0x654732,seat=modern?0x52717c:0x967350;
+ box(r,seat,[0,.565,-.045],[.80,.11,.76]);
+ for(const xx of [-.31,.31])for(const zz of [-.34,.24]){
+  box(r,frame,[xx,.265,zz],[.075,.53,.075]);
+  if(zz<0)box(r,frame,[xx,1.04,zz-.045],[.075,.92,.075]);
+ }
+ for(const y of [.94,1.25,1.47])box(r,seat,[0,y,-.39],[.72,.105,.10]);
+ for(const xx of [-.31,.31])segment(r,frame,[xx,.23,-.34],[xx,.23,.24],.025);
+ r.userData.seat.width=.80;r.userData.seat.depth=.76;return r;
+}

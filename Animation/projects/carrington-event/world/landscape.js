@@ -126,11 +126,8 @@ function makeSettlementDetail(root){
      box(r,0x324a4e,[x+6,.65,5.8],[.5,1.3,.5]);
     }
     for(const crossing of [-5,42])for(let x=-2.8;x<3;x+=.85)box(r,0xd5cbb0,[crossing+x,.11,0],[.40,.02,7]);
-    for(const z of [-32,-45])for(let x=-55;x<60;x+=13){
-     if(['grid','transformers'].includes(name))continue;
-     building(r,{x,z,w:7,h:4+(Math.floor(Math.abs(x))%4),d:8,color:0x627269,modern:true});
-     box(r,0x7c8974,[x,1.1,z-1],[1.6,2.2,1.6]);
-    }
+    // Building lots are centralized in urban-layout.js; no independent
+    // second settlement layer may place houses across reserved roads.
    }else{
     for(const x of [-31,-20,18,30]){
      box(r,0x778078,[x,.06,6.2],[7,.12,1.5]);fence(r,x,-8,6);

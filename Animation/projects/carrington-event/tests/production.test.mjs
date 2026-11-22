@@ -245,3 +245,50 @@ test('frame-scale and orientation checks detect jumps that coordinate continuity
  }
  assert.ok(maxAngle<9,`frame orientation ${maxAngle}`);assert.ok(maxScale<.20,`frame log-scale ${maxScale}`);
 });
+
+import {CITY_LOTS,CITY_STREETS,SERVICE_LOTS,footprint,clearOfStreets,overlaps,vehicleFootprint} from '../world/urban-layout.js';
+import {SEAT,chair} from '../world/common.js';
+import {citySurface} from '../world/infrastructure.js';
+import {switchBay} from '../world/substation-detail.js';
+import {EARTH_DETAIL} from '../world/astronomy.js';
+test('all expanded-city building footprints stay outside every shared road reservation',()=>{
+ assert.ok(CITY_LOTS.length>=55);assert.ok(CITY_STREETS.length>=8);
+ for(const p of [...CITY_LOTS,...SERVICE_LOTS])assert.ok(clearOfStreets(footprint(p)),p.id);
+ for(let i=0;i<CITY_LOTS.length;i++)for(const q of CITY_LOTS.slice(i+1))assert.ok(!overlaps(footprint(CITY_LOTS[i]),footprint(q),.5));
+});
+test('hospital and bank have actual setback instead of occupying the main traffic lanes',()=>{
+ for(const id of ['hospital','bank']){const p=SERVICE_LOTS.find(p=>p.id===id);assert.ok(p.z+p.d/2<=-6.5);}
+});
+test('car and bus complete a densely sampled loop without hitting any city building',()=>{
+ const path=streetLoop(),lots=[...CITY_LOTS,...SERVICE_LOTS];
+ for(let j=0;j<1800;j++){const p=path.getPointAt(j/1800),dir=path.getTangentAt(j/1800),yaw=Math.atan2(-dir.z,dir.x);
+  for(const [length,width] of [[3.6,1.65],[7.4,2.2]]){const rect=vehicleFootprint(p,yaw,length,width);for(const lot of lots)assert.ok(!overlaps(rect,footprint(lot),.15),lot.id);assert.ok(rect[1]>-4&&rect[3]<4,'vehicle within asphalt');}
+ }
+});
+test('city edge street and building geometry uses sphere support, not floating flat plates',()=>{
+ assert.equal(citySurface(0,0),0);assert.ok(citySurface(240,-160)<-2);assert.ok(citySurface(76,2)<0);
+});
+test('period chair seat supports the authored seated pelvis, with back behind actor',()=>{
+ const c=chair(new T.Group(),0,0);assert.equal(c.userData.seat.top,SEAT.top);assert.ok(c.userData.seat.backZ<-.3);assert.ok(Math.abs(SEAT.torso-.49-SEAT.top)<1e-8);
+ assert.ok(SEAT.hip>SEAT.top);assert.ok(SEAT.ankleZ>.30);
+});
+test('seated legs reach floor contacts without detached feet or stretching',()=>{
+ for(const side of [-1,1]){const hip=[side*.145,SEAT.hip,0],ankle=[side*.155,.095,SEAT.ankleZ],ik=solveTwoBone(hip,ankle,.41,.42,[0,0,1]);assert.ok(distance(ik.end,ankle)<1e-6);assert.ok(distance(hip,ik.joint)>.4099);}
+});
+test('Earth has real 8K raster bytes and recorded public-domain coastline provenance',()=>{
+ assert.deepEqual(EARTH_DETAIL.surface,[8192,4096]);assert.ok(EARTH_DETAIL.segments[0]>=192);
+ const p=path.join(P,'assets/earth'),m=JSON.parse(fs.readFileSync(path.join(p,'provenance.json')));
+ assert.deepEqual(m.atlas,[8192,4096]);assert.match(m.coastline,/1:50m/);
+ for(const [name,record] of Object.entries(m.files))assert.equal(createHash('sha256').update(fs.readFileSync(path.join(p,name))).digest('hex'),record.sha256);
+});
+test('three switch-bay poles have distinct physical conductor terminals',()=>{
+ const b=switchBay(new T.Group(),-7,-5),t=b.userData.terminals;assert.equal(t.length,3);assert.equal(new Set(t.map(p=>p[0])).size,3);assert.ok(t.every(p=>p[1]>3&&p[2]===-5));
+});
+test('main display removes persistent navigation/progress/data HUD but retains captions',()=>{
+ const s=fs.readFileSync(path.join(P,'ui/overlay.js'),'utf8');assert.ok(!s.includes('SOLAR STORMS  /'));assert.ok(!s.includes('HISTORY → MECHANISM'));assert.ok(!s.includes('BOSTON → PORTLAND, MAINE'));assert.ok(s.includes('narration.captions.find'));
+});
+
+import {navigationUncertain} from '../world/technology.js';
+test('phone GNSS uncertainty follows the current retimed orbital chapter, not old absolute seconds',()=>{
+ const s=stages.find(s=>s.id==='orbit');assert.equal(navigationUncertain(s.start),false);assert.equal(navigationUncertain(208),true);assert.equal(navigationUncertain(210),true);assert.equal(navigationUncertain(s.end),false);
+});

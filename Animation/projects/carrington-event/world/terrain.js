@@ -39,7 +39,7 @@ export const FARM_SITES=[[-69,-85],[-46,-160],[-20,-235],[-95,-330],[-130,-480],
 export function developmentMask(x,z){
  let m=1;
  for(const [name,p] of Object.entries(PLACES))if(name!=='space'){
-  const radius=['city','quebec'].includes(name)?115:['gallery','grid','transformers','control'].includes(name)?55:name==='harbour'?83:58;
+  const radius=['city','quebec'].includes(name)?320:['gallery','grid','transformers','control'].includes(name)?55:name==='harbour'?83:58;
   m=Math.min(m,smooth((Math.hypot(x-p[0],z-p[2])-radius)/65));
  }
  m=Math.min(m,smooth((corridorDistance(x,z)-25)/40));

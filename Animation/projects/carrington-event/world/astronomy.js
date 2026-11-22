@@ -41,35 +41,36 @@ export function makeSun(parent,position=[0,8,0],radius=6) {
  return {root,flare,loops,update(t,strength=0){mat.uniforms.time.value=t;sun.rotation.y=t*.0015;flare.visible=strength>.01;flare.scale.setScalar(.5+strength);}};
 }
 
-let earthMap;
-function makeEarthMap(){
- if(earthMap)return earthMap;
- const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');
- x.fillStyle='#17486a';x.fillRect(0,0,c.width,c.height);
- const continents=[
- [[-168,70],[-140,60],[-126,49],[-122,38],[-111,28],[-98,21],[-87,20],[-82,9],[-77,8],[-80,25],[-67,45],[-54,51],[-63,60],[-90,73],[-130,73]],
- [[-80,10],[-63,8],[-47,-2],[-35,-8],[-43,-24],[-53,-35],[-68,-55],[-76,-41],[-80,-10]],
- [[-51,60],[-23,66],[-20,82],[-44,84],[-62,76]],
- [[-17,35],[7,37],[35,30],[44,13],[50,10],[42,-12],[32,-30],[18,-35],[8,-22],[-1,3],[-16,15]],
- [[-10,36],[-8,58],[5,72],[30,71],[50,60],[72,71],[120,73],[170,62],[170,52],[141,46],[132,32],[119,20],[106,0],[99,10],[78,6],[67,24],[44,30],[34,41],[25,35],[10,44]],
- [[112,-11],[139,-10],[154,-25],[146,-39],[116,-34]],
- [[47,-13],[50,-17],[47,-25],[44,-20]],
- [[130,31],[141,42],[146,44],[142,34]],
- [[-180,-72],[-120,-70],[-60,-75],[0,-70],[70,-73],[130,-69],[180,-72],[180,-90],[-180,-90]],
- ];
- const xy=([lon,lat])=>[(lon+180)/360*c.width,(90-lat)/180*c.height];
- continents.forEach((poly,i)=>{x.beginPath();poly.forEach((p,k)=>{const v=xy(p);k?x.lineTo(...v):x.moveTo(...v)});x.closePath();x.fillStyle=i===8?'#d0e4df':'#628d70';x.fill();x.strokeStyle='#99a880';x.lineWidth=3;x.stroke();});
- const rng=seedRandom(1859);
- for(let i=0;i<1000;i++){const a=rng()*2048,b=rng()*1024;x.fillStyle=`rgba(221,241,239,${rng()*.1})`;x.beginPath();x.ellipse(a,b,15+rng()*35,2+rng()*4,.2,0,TAU);x.fill();}
- earthMap=new T.CanvasTexture(c);earthMap.colorSpace=T.SRGBColorSpace;return earthMap;
+export const EARTH_DETAIL={surface:[8192,4096],clouds:[4096,2048],segments:[192,128]};
+let earthTextures;
+export async function loadEarthAssets(){
+ if(earthTextures)return;
+ const loader=new T.TextureLoader(),load=name=>loader.loadAsync(new URL('../assets/earth/'+name,import.meta.url).href);
+ const [surface,relief,clouds,mask]=await Promise.all(['surface-8k.jpg','relief-8k.jpg','clouds-4k.png','land-mask.png'].map(load));
+ surface.colorSpace=clouds.colorSpace=T.SRGBColorSpace;
+ for(const tex of [surface,relief,clouds,mask]){tex.anisotropy=8;tex.wrapS=T.RepeatWrapping;}
+ earthTextures={surface,relief,clouds,mask};
 }
 export function makeEarth(parent,position=[0,6,0],radius=4) {
- const root=group(parent,position);
- const surface=new T.Mesh(new T.SphereGeometry(radius,64,40),new T.MeshStandardMaterial({map:makeEarthMap(),roughness:.8,metalness:.12}));root.add(surface);
- const atmosphere=new T.Mesh(new T.SphereGeometry(radius*1.025,48,24),new T.MeshBasicMaterial({color:0x75bfff,transparent:true,opacity:.085,side:T.BackSide,blending:T.AdditiveBlending,depthWrite:false}));root.add(atmosphere);
+ if(!earthTextures)throw Error('Earth assets must load before world construction');
+ const root=group(parent,position),atlas=earthTextures;
+ const surface=new T.Mesh(new T.SphereGeometry(radius,...EARTH_DETAIL.segments),new T.MeshStandardMaterial({map:atlas.surface,bumpMap:atlas.relief,bumpScale:radius*.005,roughnessMap:atlas.mask,roughness:.92,metalness:.03}));root.add(surface);
+ // Sun-facing day/night relief follows the actual Sun direction (local -X),
+ // retaining a quiet night-side fill for the explanatory reconstruction.
+ surface.material.onBeforeCompile=shader=>{
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 earthNormal;').replace('#include <begin_vertex>','#include <begin_vertex>\nearthNormal=normalize(mat3(modelMatrix)*normal);');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 earthNormal;').replace('#include <opaque_fragment>','outgoingLight*=.32+.68*smoothstep(-.22,.55,dot(normalize(earthNormal),vec3(-1.,0.,0.)));\n#include <opaque_fragment>');
+ };
+ // Cloud layer shares the exact surface geographic transform; it is not a
+ // second planet. Fixed reconstruction frame guarantees deterministic seeks.
+ const clouds=new T.Mesh(new T.SphereGeometry(radius*1.004,128,80),new T.MeshLambertMaterial({map:atlas.clouds,transparent:true,opacity:.50,depthWrite:false}));root.add(clouds);
+ const atmosphere=new T.Mesh(new T.SphereGeometry(radius*1.021,96,64),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,blending:T.AdditiveBlending,
+ vertexShader:`varying vec3 N;varying vec3 V;void main(){N=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);V=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,
+ fragmentShader:`varying vec3 N;varying vec3 V;void main(){float rim=pow(1.-abs(dot(normalize(N),normalize(V))),3.);gl_FragColor=vec4(.22,.54,.85,rim*.27);}`}));root.add(atmosphere);
  const orient=new T.Matrix4().set(...GLOBE_EAST,0,...GLOBE_UP,0,...GLOBE_NORTH.map(x=>-x),0,0,0,0,1);
- surface.quaternion.setFromRotationMatrix(orient);
- return {root,surface,update(t){/* Surface and terrestrial world rotate together: fixed reconstruction frame. */}};
+ surface.quaternion.setFromRotationMatrix(orient);clouds.quaternion.copy(surface.quaternion);
+ clouds.name='geographic-cloud-layer';clouds.userData.excludedFromCameraBounds=true;
+ return {root,surface,clouds,update(t){}};
 }
 export function magnetosphere(parent,earthCenter=[0,0,0],radius=EARTH_RADIUS) {
  const root=group(parent,earthCenter),lines=[],arrows=[];root.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(...GEOGRAPHIC_AXIS));

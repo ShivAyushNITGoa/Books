@@ -1,10 +1,12 @@
-import {T,group,box,ball,tube,segment,material,batch,base,table,C,glow,curve,currentMarkers,sign,ring,label,staticLayer} from './common.js';
+import {T,group,box,ball,tube,segment,material,batch,base,table,C,glow,curve,currentMarkers,sign,ring,label,staticLayer,chair} from './common.js';
 import {makeActor} from './history.js';
 import {makeEarth,makeSun} from './astronomy.js';
+import {stages} from '../direction/timeline.js';
 import {clamp,TAU} from '../engine/math.js';
 import {makePhone} from './phone.js';
 import {GNSS_SATELLITES,RECEIVER,EARTH_RADIUS,PHONE_POSITION,PHONE_SCALE} from './spatial.js';
 
+export function navigationUncertain(t){const orbit=stages.find(s=>s.id==='orbit');return t>=orbit.start+(orbit.end-orbit.start)*.42&&t<orbit.end;}
 function satellite(parent,x,y,z,scale=1){
  const root=group(parent,[x,y,z]);root.scale.setScalar(scale);
  const fixed=group(root);
@@ -50,8 +52,12 @@ export function makeGallery(parent,{start,end}){
  box(fixed,0x2e4956,[0,3.2,-3],[12,6.4,.2]);
  table(fixed,0,1.1,4,1.5);
  box(fixed,C.cream,[-1.1,1.14,1.1],[1,.03,.65]);
- label(parent,'MODERN DEPENDENCE · NOT PRESENT IN 1859',[0,4.9,-2.85],10,.45);
+ // Period contrast is narrated; no large editorial wall banner.
  box(fixed,0x24333a,[.1,1.145,1.03],[.15,.03,.09]);
+ box(fixed,0x707c75,[0,.025,0],[13,.05,10]);
+ for(let x=-6;x<6;x+=1)box(fixed,0x959e90,[x,.057,0],[.025,.01,10]);
+ box(fixed,C.wood,[-4,1,-2.3],[2,2,1]);
+ for(let y=.35;y<1.9;y+=.45){box(fixed,0xb0b8a3,[-4,y,-1.77],[1.8,.35,.06]);box(fixed,C.iron,[-4,y,-1.72],[.2,.04,.04]);}
  const phone=makePhone(parent,PHONE_POSITION,PHONE_SCALE);phone.root.rotation.x=-.15;
  const actor=makeActor(parent,'modern-researcher',{x:-2.8,z:1,glasses:true,start,end,action:'work'});
  for(let i=0;i<2;i++){
@@ -59,7 +65,7 @@ export function makeGallery(parent,{start,end}){
   for(let y=.5;y<3.5;y+=.35){box(fixed,0x1b2d37,[3+i*1.5,y,-.56],[.98,.18,.035]);ball(fixed,glow(C.green,.4),[3.3+i*1.5,y,-.53],.024);}
  }
  batch(fixed);
- return {kind:'gallery',actors:[actor],phone,focus:[0,1.8,1],update(t,p){actor.update(t);phone.update(t,{uncertain:t>194&&t<205,offline:t>200&&t<205});return {anachronismsExplicitlyLabeled:true};}};
+ return {kind:'gallery',actors:[actor],phone,focus:[0,1.8,1],update(t,p){actor.update(t);const uncertain=navigationUncertain(t);phone.update(t,{uncertain,offline:false});return {anachronismsExplicitlyLabeled:true,phonePositionUncertain:uncertain};}};
 }
 function monitor(parent,x,y,z,w=5,h=2.6){
  const root=group(parent,[x,y,z]);box(root,0x172832,[0,0,0],[w+.22,h+.22,.2]);
@@ -84,7 +90,7 @@ function monitor(parent,x,y,z,w=5,h=2.6){
    }
   }
   ctx.fillStyle=protect?'#98e5bf':warning?'#ffc184':'#a7c1c9';ctx.font='23px sans-serif';
-  ctx.fillText(protect?'PROTECTIVE ACTIONS · OPERATOR CONTROL':warning?'ALERT · CHECK GRID / SATELLITE PROCEDURES':'MONITORING · FORECAST UNCERTAINTY',25,360);
+  ctx.fillText(protect?'PROTECTIVE ACTION':warning?'ALERT':'MONITORING',25,360);
   texture.needsUpdate=true;
  }};
 }
@@ -100,17 +106,21 @@ export function makeControl(parent,{start,end}){
   box(fixed,0x293e4d,[x,1.16,.7],[2,.07,.65]);
   for(let a=-.8;a<.9;a+=.16)for(let b=.5;b<.95;b+=.15)box(fixed,0x77919b,[x+a,1.203,b],[.1,.018,.1]);
  }
+ for(const x of [-12.4,12.4]){box(fixed,0x657b80,[x,1.65,-2.8],[.18,3.3,4.2]);box(fixed,0x2d434e,[x*.96,1.3,-3.5],[.28,2.5,1.3]);}
+ box(fixed,0x647475,[0,.035,-.2],[27,.07,14]);
+ for(let x=-13;x<13;x+=1.5)box(fixed,0x8c9690,[x,.078,-.2],[.025,.012,14]);
  batch(fixed);sign(parent,'MONITOR · WARN · PROTECT','WARNINGS CAN HELP · THEY CANNOT STOP ERUPTIONS',0,11,-5,24);
- const actors=[-9,0,9].map((x,i)=>makeActor(parent,'controller-'+i,{x,z:0,color:[0x6b829b,0x8d8c63,0x9c7479][i],glasses:i===1,start,end,action:'monitor'}));
+ for(const x of [-9,0,9])chair(parent,x,0,{modern:true});
+ const actors=[-9,0,9].map((x,i)=>makeActor(parent,'controller-'+i,{x,z:0,color:[0x6b829b,0x8d8c63,0x9c7479][i],glasses:i===1,start,end,action:'monitor',seated:true}));
  // Upstream observations arrive as DATA at this ground operations center;
  // no second tabletop Earth/satellite mislabeled as local physical hardware.
  const link=curve(parent,[[-16,4,-5],[-13,5,-5],[-10,5,-5]],C.cyan,.025);const flow=currentMarkers(parent,link.curve,C.cyan,7,.05);
- label(parent,'SOLAR / UPSTREAM TELEMETRY',[-13,3,-4.8],7,.4);
+ // Cabling and rack hardware carry the data, without a floating data label.
  return {kind:'control',actors,focus:[0,4,0],update(t,p){
   actors.forEach(a=>a.update(t));flow(t);
   screens[0].update(t,{title:'SOLAR OBSERVATIONS',solar:true});
   screens[1].update(t,{title:'SPACE WEATHER ALERT',warning:p>.18,protect:p>.6});
-  screens[2].update(t,{title:'GRID / SATELLITE OPERATIONS',warning:p>.3,protect:p>.6});
+  screens[2].update(t,{title:'OPERATIONS',warning:p>.3,protect:p>.6});
   return {warning:p>.18,protectiveAction:p>.6,guaranteedProtection:false};
  }};
 }

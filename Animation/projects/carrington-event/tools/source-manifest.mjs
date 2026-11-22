@@ -13,6 +13,7 @@ export async function manifest() {
       if(name.endsWith('.js'))files.push(`${directory}/${name}`);
     }
   }
+  for(const name of await readdir(path.join(project,'assets/earth')))files.push(`assets/earth/${name}`);
   const hashes={};
   for(const file of files.sort())hashes[file]=createHash('sha256').update(await readFile(path.join(project,file))).digest('hex');
   return hashes;

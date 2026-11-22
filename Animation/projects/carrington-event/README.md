@@ -1,21 +1,23 @@
-# The Day the Sun Almost Destroyed Modern Civilization
+# The Carrington Event — city / office / Earth revision
 
-## Expanded-landscape revision — completed export
+## Current revision: export pending
 
-The newest instruction is **1.2× the original approved voice-04 recordings**, superseding 1.25×. Audio was rebuilt first from all five unchanged originals, then retimed once with pitch preserved. **283.041667 seconds / 6,793 frames / native 1280×720 / 24 fps**, all 68 paragraphs and 108 captions retained.
+Latest review requested road/building collision repairs, chairs for telegraph operators, a cleaner display, a high-resolution Earth, expanded cities, better offices and more detailed transmission infrastructure. **The newly revised complete video is not exported yet.** The preceding 1.2× film is preserved at `50c0b36` and in an ignored local archive; it is not this revision.
 
-**The new complete 1.2× film is in [delivery/](delivery/carrington-event-narrated-landscape-720p.mp4)**: 94,688,400 bytes, all 6,793 native frames and audio decoded successfully. See [QA](delivery/QA.json), [frame audit](delivery/FRAME_AUDIT.json), and [review scope](delivery/REVIEW.md). The previous 1.25× film remains in Git history at `1879af9` and is not mislabeled as this revision.
+Approved voice-04 is unchanged: **1.2× originals-first tempo, 283.041667 seconds, 6,793 native 1280×720 frames at 24 fps**, complete script and captions. No new narration, pitch change or omissions.
 
-### New work
+### Changes in this revision
 
-- Four substantially expanded, smooth irregular landforms across a 10,560 × 9,280-unit working region. Terrain uses **5-unit cells near filming locations**, 20/40-unit regional cells, not the previous maximum 100-unit triangular patches. The current terrain has **441,900 triangles in 571 spatial tiles**. Shared boundary heights close resolution seams.
-- **4,096² procedural ground texture**, biome/height/coast vertex color, shore/beach bands, curved sea surface, inland ridges/hills, graded settlements and an explicit line/road clearing. This is compressed illustrative geography, not a GIS survey.
-- **28,660 trees / seven species/age types** in spatially instanced mixed woodland, dense groves, farmland rows, orchard/field boundaries, tropical agricultural terraces, boulders, town pavement, drains, street planting and waterfront bollards/crates. Built objects and trees use the same support surface.
-- The passenger car used as a tractor is replaced by a **connected three-axle prime mover, four-axle low-loader, gooseneck/fifth-wheel coupling, timber cargo saddles, capped shipping bushings and chains ending at deck/load lugs**. Tires roll with the entire assembly's actual yard travel.
-- Original station-built merchant sailboats with continuous indexed hulls, decks/planking, bulwarks, cabins, hatches, masts/booms, shaped sails, seams, shrouds/ratlines, anchors, rudders, fenders and quay moorings. Frozen ship-film sources are untouched.
-- Removed Portland's pointless offshore out-and-back. Added explicit climb/cruise/arrival anchors. Transfers reparameterize **eye and attention together by visual scale**, replacing the prior one-frame final-kilometre jumps. Every-frame view-angle and log-focus-scale tests supplement positional continuity; actual temporal review is still required.
+- **One road/lot contract** replaces contradictory street/building plans. Hospital and bank move behind the curb; the old cross-street through the bank is removed. Car and bus swept footprint samples are tested against all city plots. Expanded districts use curved support matching the spherical world, not a raised rectangular plate.
+- **Expanded cities:** connected street blocks, several skyline/low-rise districts, setbacks, roof plant, parapets, side windows, drainage, verges, benches and a bus shelter. No independently generated second row of buildings over a street.
+- **Supported seated actors:** physical period chairs and modern operations chairs, feet on the floor, bent IK legs and a torso aligned with the seat. Both telegraph operators and Carrington have chairs.
+- **Furnished cutaway offices:** panelling, skirting, doors, side returns, mail pigeonholes, filing drawers, ledgers, dispatch bench, clock and oil desk lamp. The camera-facing wall/roof remains open by design.
+- **Cleaner main display:** brief chapter arrivals and captions only; removed the persistent counter, progress timeline, navigation inset, technical footer, transfer readouts and battery-status banner. Actual story devices and operations screens remain.
+- **Earth:** 8,192×4,096 land/biome surface and relief art, 4K clouds, higher-resolution sphere and rim atmosphere. Natural Earth 1:50m public-domain coastlines/lakes replace hand-drawn polygon blobs. Biome/relief/cloud art is procedural illustration, NOT measured elevation or satellite observations. See `assets/earth/provenance.json` and `CREDITS.md`.
+- **Grid:** bolted/braced tower footings, ladders, shield wires, bundled phases/spacers, switch bays, insulators, connected jumper terminals, cable trenches, cabinets, oil containment, bonding and additional transformer fittings. Not an engineering-certified switching or protection simulation.
+- Higher transformer-to-city departure avoids the earlier roof-level route. Core original audio, connected world, detailed ships and protected older projects remain unchanged.
 
-See [latest revision ledger](REVISION.md), [camera/geography direction](DIRECTION.md), and [historical/physical accuracy](ACCURACY.md). Tests and sampled review do not establish user aesthetic approval. The preview on port 3433 uses this new world and actual 1.2× audio.
+**56 project regressions pass at source preflight.** Fresh browser, still and temporal checks precede a full export. Automated checks and sampled review are not user aesthetic approval.
 
 ## Reproduction
 
@@ -46,7 +48,7 @@ Publication is native-resolution, whole-film two-pass 2,500-kbit/s average VBR w
 
 ## Tests and review scope
 
-46 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
+56 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
 
 Actual native browser checks cover 304 states, 16 nonsequential pixel-identical seeks, matrices, task/table/camera clearance, native caption safe areas, battery-free circuit state and real root travel. Sphere and original merged-primitive bounds replace the invalid assumption that a whole batched world's bounding box is solid.
 

@@ -1,13 +1,13 @@
 import {merchantShip} from './ships.js';
 import {T,group,box,ball,tube,segment,label,material,batch,base,table,building,backdrop,lamp,tree,wire,pole,
- C,glow,curve,currentMarkers,sign,fence,staticLayer} from './common.js';
+ chair,C,glow,curve,currentMarkers,sign,fence,staticLayer} from './common.js';
 import {Actor} from '../cast/actor.js';
 import {clamp,mix,smooth,TAU,seedRandom} from '../engine/math.js';
 import {aurora} from './astronomy.js';
 
-export function makeActor(parent,id,{x=0,z=0,color=0x426d7d,hat=null,glasses=false,facing=0,start=0,end=400,action='idle',walk=null,scale=1}={}){
+export function makeActor(parent,id,{x=0,z=0,color=0x426d7d,hat=null,glasses=false,facing=0,start=0,end=400,action='idle',walk=null,scale=1,seated=false}={}){
  const route=walk||[[0,x,z],[400,x,z]];
- return new Actor(parent,{id,role:'operator',color,hair:0x584033,hat,glasses,facing,route,scale,
+ return new Actor(parent,{id,role:'operator',color,hair:0x584033,hat,glasses,facing,route,scale,seated,
  actions:[{start,end,kind:action}]});
 }
 function room(parent,title,subtitle){
@@ -23,7 +23,36 @@ function room(parent,title,subtitle){
   box(r,title==='RICHARD CARRINGTON'?0x94b6c1:0x18334a,[x,3.5,-5.29],[2.45,3.16,.035]);
   box(r,C.cream,[x,3.5,-5.23],[2.5,.09,.055]);box(r,C.cream,[x,3.5,-5.23],[.09,3.2,.055]);
  }
- batch(r);sign(parent,title,subtitle,0,5.8,-5.12,9);
+ officeDetail(r,title);batch(r);label(parent,title,[0,5.65,-5.12],7,.48,{background:"#243c46",color:"#ddc89e"});
+}
+function officeDetail(r,title){
+ for(const side of [-1,1]){
+  box(r,0x4c6267,[side*9.9,1.6,-3.8],[.2,3.2,3.6]);
+  box(r,0x967956,[side*9.78,.72,-3.8],[.07,1.3,3.5]);
+  for(const z of [-5.4,-3.9,-2.2])box(r,C.wood,[side*9.7,1.1,z],[.08,2.1,.05]);
+ }
+ // Panelled dado, skirting, picture rail, framed telegram notices.
+ box(r,0x6a6352,[0,.8,-5.23],[19.3,1.3,.08]);
+ for(const x of [-9,-7.8,-4.4,-3.2,-2,0,2,3.2,4.4,7.8,9])box(r,C.wood,[x,.8,-5.14],[.04,1.3,.04]);
+ for(const y of [.12,1.49,5.03,6.3])box(r,0xbeab84,[0,y,-5.16],[19.5,.09,.10]);
+ box(r,C.wood,[8.6,1.55,-5.07],[1.5,3.1,.14]);
+ box(r,0x3c5156,[8.6,2.1,-4.98],[1.12,1.45,.035]);ball(r,C.gold,[9.08,1.35,-4.93],.045);
+ for(const x of [-7.8,-4.3]){
+  box(r,0x74573d,[x,1.05,-4.15],[1.6,2.1,1.5]);
+  for(let j=0;j<5;j++){box(r,0x97714e,[x,.3+j*.38,-3.37],[1.43,.32,.07]);box(r,C.gold,[x,.31+j*.38,-3.32],[.23,.04,.04]);}
+  for(let k=0;k<4;k++)box(r,0xddd0aa,[x-.42+k*.26,2.2,-4.1],[.20,.15+.07*k,.9]);
+ }
+ const shelf=group(r,[-2.3,2.9,-5]);box(shelf,C.wood,[0,0,0],[2.3,1.3,.3]);
+ for(let j=0;j<2;j++)for(let k=0;k<5;k++){box(shelf,0x332c25,[-.92+k*.46,-.32+j*.63,.18],[.4,.51,.04]);box(shelf,0xc5b892,[-.92+k*.46,-.48+j*.63,.22],[.32,.13,.06]);}
+ // A wall clock has modeled hands rather than a screen-space readout.
+ const clock=group(r,[3,4.15,-5.02]);const face=tube(clock,0xe3d5b4,[0,0,0],.50,.08);face.rotation.x=Math.PI/2;
+ for(let k=0;k<12;k++){const a=k*Math.PI/6;box(clock,C.iron,[Math.sin(a)*.40,Math.cos(a)*.40,.055],[.025,.065,.025]);}
+ segment(clock,C.iron,[0,0,.07],[.23,.13,.07],.018);segment(clock,C.iron,[0,0,.075],[-.05,.32,.075],.014);
+ // Dispatch bench, bound ledgers, ink and an oil desk lamp.
+ table(r,5.2,-3.4,3.5,1,1.0);
+ for(let j=0;j<4;j++)box(r,[0x5e6b58,0x805f4a,0x6f7886][j%3],[4.3+j*.47,1.14,-3.4],[.4,.15,.7]);
+ box(r,0x83765d,[-7,.024,0],[4.0,.02,2.0]);
+ for(const x of [-1.55]){tube(r,C.gold,[x,1.18,.8],.16,.08);tube(r,C.gold,[x,1.45,.8],.035,.5);ball(r,0xe0c38d,[x,1.72,.8],[.22,.17,.22]);}
 }
 export function telegraph(parent,x,z){
  const root=group(parent,[x,0,z]);table(root,0,.9,3.8,1.2);
@@ -66,10 +95,11 @@ export function telegraph(parent,x,z){
 export function makeTelegraphStage(parent,{start,end,id='boston',cityName='BOSTON',windows=[]}){
  room(parent,cityName+' · TELEGRAPH OFFICE','2 SEPTEMBER 1859 · LINE / EARTH-RETURN CIRCUIT');
  const machine=telegraph(parent,0,0);
- const actor=makeActor(parent,'operator-'+id,{x:0,z:0,color:id==='portland'?0x966e70:0x497582,hat:id==='portland'?'cap':null,glasses:id!=='portland',start:0,end:400,action:'telegraph'});
+ const actor=makeActor(parent,'operator-'+id,{x:0,z:0,color:id==='portland'?0x966e70:0x497582,hat:id==='portland'?'cap':null,glasses:id!=='portland',start:0,end:400,action:'telegraph',seated:true});
+ chair(parent,0,0);
  // Battery source is bypassed after removal, NOT a break in the line/earth loop.
  const bypass=curve(parent,[[.48,1.21,.8],[.64,1.16,1.18],[1.72,1,.94]],C.gold,.019).mesh;
- const open=label(parent,'BATTERY REMOVED · LINE + EARTH RETURN REMAIN',[0,3.8,-2],8,.45,{background:'#193b3b',color:'#94f2cf'});
+ const open=group(parent); // Physical bypass and disconnected lead show the state without an editorial banner.
  return {kind:'telegraph',actors:[actor],focus:[0,2,0],update(t,p){
   const cold=windows.find(w=>w.id==='cold-open'),battery=windows.find(w=>w.id==='battery-free'),network=windows.find(w=>w.id==='long-wires');
   const np=network?(t-network.start)/(network.end-network.start):-1,networkEffects=np>.63&&np<.88;
@@ -107,9 +137,10 @@ export function makeObservatory(parent,{start,end}){
  const disk=new T.Mesh(new T.PlaneGeometry(2.3,2.3),new T.MeshBasicMaterial({map:projectionTexture(0)}));disk.position.set(-.1,2.4,-.52);parent.add(disk);
  const brightMap=projectionTexture(1),normalMap=disk.material.map;
  const beam=new T.Mesh(new T.ConeGeometry(.55,2.2,24,1,true),new T.MeshBasicMaterial({color:0xf5e8b1,transparent:true,opacity:.045,side:T.DoubleSide,depthWrite:false}));beam.rotation.z=.75;beam.position.set(-1,3,-.8);parent.add(beam);
- const actor=makeActor(parent,'carrington',{x:1.3,z:0,glasses:true,color:0x5b647e,start,end,action:'sketch'});
+ const actor=makeActor(parent,'carrington',{x:1.3,z:0,glasses:true,color:0x5b647e,start,end,action:'sketch',seated:true});
+ chair(parent,1.3,0);
  const assistant=makeActor(parent,'observatory-assistant',{x:-5,z:-1,color:0x8a7168,start,end,action:'work'});
- label(parent,'PROJECTED SOLAR IMAGE · NEVER LOOK DIRECTLY AT THE SUN',[0,6.7,-4.9],13,.45);
+ // Safe projected observation is explained by the narration and production notes.
  return {kind:'observatory',actors:[actor,assistant],focus:[-.4,2.5,0],update(t,p){
   const bright=p>.44;disk.material.map=bright?brightMap:normalMap;
   actor.definition.actions[0].kind=bright?(p<.62?'shock':'sky'):'sketch';actor.update(t);assistant.update(t);

@@ -1,3 +1,13 @@
+# City / office / high-resolution Earth revision
+
+The latest requested eight-point improvement round supersedes the preceding delivery. See the project README for implemented changes. Road collisions were traced to hospital/bank footprints crossing the 8-unit traffic road, plus contradictory cross-streets. Road reservations and lots now have a single shared contract. Seated support is a character/chair contract, not just a chair prop placed behind a standing rig.
+
+Approved original audio remains **1.2× / 6,793 frames / 283.041667 seconds**. New source has **56 project tests**. Actual native visual preflight, browser checks, full render and final A/V QA are still pending. The previous complete 1.2× video remains in history at `50c0b36`; do not label it as the new delivery.
+
+---
+
+## Earlier revision history (superseded)
+
 # Expanded-landscape / 1.2× revision
 
 ## Latest user instruction takes precedence

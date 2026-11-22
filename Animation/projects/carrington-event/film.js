@@ -1,6 +1,7 @@
 import {T} from './engine/geometry.js';
 import {clamp} from './engine/math.js';
 import {PLACES} from './world/spatial.js';
+import {loadEarthAssets} from './world/astronomy.js';
 import {buildWorld} from './world/index.js';
 import {cameraAt,cameraSpeed,cameraAudit,stageAt,DURATION,stages} from './direction/camera.js';
 import {overlay} from './ui/overlay.js';
@@ -29,7 +30,8 @@ function render(t){
  document.querySelector('#seek').value=time;document.querySelector('#clock').textContent=`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`;
 }
 function inspect(){
- const issues=[],tables=[];scene.updateMatrixWorld(true);
+ const issues=[],tables=[];
+ for(const s of world.systems)if(s.root.visible&&s.inspectTraffic)issues.push(...s.inspectTraffic());scene.updateMatrixWorld(true);
  for(const s of world.systems)if(s.root.visible)s.root.traverse(o=>{if(o.userData.tableCollider)tables.push(o);});
  for(const s of world.systems)if(s.root.visible)s.root.traverse(o=>{if(!o.matrixWorld.elements.every(Number.isFinite))issues.push({object:o.name||o.id,error:'nonfinite matrix'});});
  for(const a of world.actors)if(a.root.parent.visible&&a.root.visible){
@@ -54,7 +56,7 @@ function inspect(){
 async function boot(){
  const response=await fetch('narration.json');if(!response.ok)throw Error('Missing narration timeline');narration=await response.json();
  await document.fonts.load('600 24px Film');await document.fonts.load('750 25px Film');
- world=buildWorld(scene);window.setT=render;window.auditCamera=cameraAudit;window.inspectWorld=inspect;
+ await loadEarthAssets();world=buildWorld(scene);window.setT=render;window.auditCamera=cameraAudit;window.inspectWorld=inspect;
  window.filmCamera=camera;window.filmWorld=world;window.filmScene=scene;window.getShots=()=>stages;
  render(0);window.renderSafe=true;
  const audio=document.querySelector('#vo'),play=document.querySelector('#play');

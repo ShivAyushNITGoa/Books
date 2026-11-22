@@ -1,5 +1,4 @@
-import {stages,DURATION} from '../direction/timeline.js';
-import {TELEGRAPH_ROUTE,PLACES,PLANET_RADIUS} from '../world/spatial.js';
+import {stages} from '../direction/timeline.js';
 import {clamp} from '../engine/math.js';
 export function activeStage(t){return stages.find(s=>t<s.end)||stages.at(-1);}
 export function lines(ctx,text,width){
@@ -15,15 +14,10 @@ export function overlay(ctx,W,H,t,narration,cc=true,camera=null){
  const s=activeStage(t),age=t-s.start;
  // Native-size type; the landscape canvas is not the old portrait crop.
  const vignette=ctx.createRadialGradient(640,330,180,640,330,740);vignette.addColorStop(0,'rgba(3,12,24,0)');vignette.addColorStop(1,'rgba(3,12,24,.32)');ctx.fillStyle=vignette;ctx.fillRect(0,0,1280,720);
- const top=ctx.createLinearGradient(0,0,0,152);top.addColorStop(0,'rgba(5,17,31,.94)');top.addColorStop(1,'rgba(5,17,31,0)');ctx.fillStyle=top;ctx.fillRect(0,0,1280,152);
- ctx.fillStyle='#f3c385';ctx.fillRect(42,32,4,53);
- ctx.textBaseline='alphabetic';ctx.font='650 13px Film';ctx.fillStyle='#9cc8d7';ctx.fillText('SOLAR STORMS  /  '+String(s.ordinal+1).padStart(2,'0')+' OF 17',60,43);
- ctx.font='750 25px Film';ctx.fillStyle='#f8ecd9';ctx.fillText(s.title,60,76);
- ctx.font='450 14px Film';ctx.fillStyle='#b2c6cf';ctx.fillText(s.kicker,61,101);
- // A quiet timeline conveys the wider narrative rather than decorative HUD.
- ctx.fillStyle='rgba(158,190,201,.3)';ctx.fillRect(1010,40,224,3);
- ctx.fillStyle='#f0c48d';ctx.fillRect(1010,40,224*clamp(t/DURATION),3);
- ctx.font='550 11px Film';ctx.textAlign='right';ctx.fillStyle='#b2c6cf';ctx.fillText('HISTORY → MECHANISM → PREPARATION',1234,63);ctx.textAlign='left';
+ // Quiet chapter card on arrival only. No timeline, ordinal, navigation map,
+ // persistent technical footer or scale/readout HUD over the action.
+ if(age<3.1){const alpha=clamp(Math.min(age/.3,(3.1-age)/.5));ctx.globalAlpha=alpha;
+  ctx.font='650 21px Film';ctx.fillStyle='#f5ead6';ctx.shadowColor='#081421';ctx.shadowBlur=6;ctx.fillText(s.title,38,48);ctx.shadowBlur=0;ctx.globalAlpha=1;}
  let captionBox=null;
  if(cc){
   const c=narration.captions.find(c=>t>=c.start&&t<c.end);
@@ -34,28 +28,10 @@ export function overlay(ctx,W,H,t,narration,cc=true,camera=null){
    captionBox={x,y,w,h,rows:rows.length};
   }
  }
- ctx.font='450 11px Film';ctx.fillStyle='#9cb7c5';ctx.fillText('ORIGINAL STYLISED RECONSTRUCTION  ·  CONCEPTUAL SCALES / TRAVEL COMPRESSED',42,705);
- if(t<stages[0].end){
-  ctx.fillStyle='rgba(4,15,28,.8)';ctx.fillRect(42,126,556,64);ctx.font='600 16px Film';ctx.fillStyle='#f4cfa2';ctx.fillText('THE DAY THE SUN ALMOST DESTROYED',60,151);ctx.fillText('MODERN CIVILIZATION',60,174);
-  ctx.font='450 12px Film';ctx.fillStyle='#b6cbd4';ctx.fillText('1859 happened. Modern consequences below are conditional.',62,207);
- }
- // Geography explains scale changes instead of pretending cities/space are
- // neighboring exhibit tables. Never cover the central action or captions.
- const altitude=camera?Math.hypot(camera[0],camera[1]+PLANET_RADIUS,camera[2])-PLANET_RADIUS:0;
- if(altitude>12000){
-  ctx.font='600 12px Film';ctx.fillStyle='#b9d5db';ctx.fillText('SOLAR-SYSTEM VIEW · SIZES / DISTANCES / TRAVEL TIME COMPRESSED',42,578);
- }else if(altitude>90){
-  ctx.font='600 12px Film';ctx.fillStyle='#b9d5db';ctx.fillText('CONTINUOUS GEOGRAPHIC TRANSFER · DISTANCE / TIME COMPRESSED',42,578);
- }
- if(s.id==='long-wires'&&(t-s.start)/(s.end-s.start)>.63){ctx.font='550 11px Film';ctx.fillStyle='#d7c4a9';ctx.fillText('ILLUSTRATIVE OFFICE EFFECTS · NOT A DOCUMENTED FIRE AT THIS LOCATION',42,578);}
- if(['long-wires','battery-free'].includes(s.id)){
-  const x=42,y=354,w=240,h=208;ctx.fillStyle='rgba(7,26,36,.85)';ctx.beginPath();ctx.roundRect(x,y,w,h,8);ctx.fill();
-  ctx.font='650 12px Film';ctx.fillStyle='#f2d5a8';ctx.fillText('BOSTON → PORTLAND, MAINE',x+12,y+22);
-  ctx.font='450 11px Film';ctx.fillStyle='#a9c9cf';ctx.fillText('≈160 km apart · route compressed',x+12,y+40);
-  const project=p=>[x+42+(p[0]+20)/125*145,y+175+(p[2]/285)*107];
-  ctx.strokeStyle='#73b5bc';ctx.lineWidth=2;ctx.beginPath();TELEGRAPH_ROUTE.forEach((p,i)=>{const q=project(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.stroke();
-  for(const name of ['boston','portland']){const q=project(PLACES[name]);ctx.fillStyle='#f2cd8f';ctx.beginPath();ctx.arc(...q,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#dcebea';ctx.font='600 11px Film';ctx.fillText(name.toUpperCase(),q[0]+9,q[1]+3);}
-  if(camera){const q=project(camera);ctx.fillStyle='#a4efce';ctx.beginPath();ctx.arc(...q,3,0,Math.PI*2);ctx.fill();}
+ if(t<4.2){
+  ctx.fillStyle='rgba(4,15,28,.70)';ctx.fillRect(35,75,485,83);ctx.font='650 21px Film';ctx.fillStyle='#f2dcc0';
+  ctx.fillText('THE CARRINGTON EVENT',50,105);ctx.font='450 14px Film';ctx.fillStyle='#d3dfe0';
+  ctx.fillText('1859: a historical storm. Modern effects are conditional.',50,136);
  }
  ctx.restore();return {captionBox,stage:s.id};
 }

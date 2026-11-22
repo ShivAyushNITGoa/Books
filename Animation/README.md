@@ -8,7 +8,7 @@ Use the [first-to-latest black-box improvement history and future-production che
 
 ## Current film: The Carrington Event — native landscape
 
-[Carrington expanded-landscape revision](projects/carrington-event/README.md): latest approved voice-04 at **1.2× original tempo**, native 1280×720 / 16:9 / 24 fps, **283.041667 seconds / 6,793 frames**. Expanded high-density terrain, mixed woodland, countryside/waterfront detail, connected transformer heavy-haul rig, detailed sailing ships and scale-aware camera transfers. **[New complete 1.2× video](projects/carrington-event/delivery/carrington-event-narrated-landscape-720p.mp4)**; the prior 1.25× MP4 remains at commit `1879af9` and is not this revision. See the [revision ledger](projects/carrington-event/REVISION.md).
+[Carrington city / office / high-resolution Earth revision](projects/carrington-event/README.md): approved voice-04 at **1.2× original tempo**, native 1280×720 / 24 fps / 283.041667 seconds. Shared collision-tested streets/lots, supported seated operators, furnished offices, expanded cities, clean display, 8K Earth atlas and richer transmission infrastructure. **New full export pending**; previous complete video remains at `50c0b36`, not this revision.
 
 ## Previous film: The Great Molasses Flood — structural rebuild
 

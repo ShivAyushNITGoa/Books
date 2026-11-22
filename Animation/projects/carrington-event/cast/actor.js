@@ -1,5 +1,6 @@
 import {T,group,ball,box,tube,segment,setSegment,batch,contactShadow,colors,material} from '../engine/geometry.js';
 import {solveTwoBone,TAU,clamp} from '../engine/math.js';
+import {SEAT} from '../world/common.js';
 import {actorState,gaitAt} from './motion.js';
 
 /** Anatomically simple but volumetric, joined cartoon actor with analytic IK. */
@@ -138,8 +139,9 @@ export class Actor {
     const amplitude=Math.min(1,state.speed/.9);
     const phase=state.distance/stride*TAU;
     const bob=state.walking?Math.sin(phase*2)*.018*amplitude:Math.sin(t*1.3)*.008;
-    this.body.position.y=1.15+bob;
-    this.head.position.y=1.97+bob;
+    const seated=this.definition.seated&&!state.walking;
+    this.body.position.y=(seated?SEAT.torso:1.15)+bob*.4;
+    this.head.position.y=(seated?SEAT.head:1.97)+bob*.4;
     this.head.rotation.set(0,Math.sin(t*.65+this.id.length)*.025,state.action==='brace'?-.07:Math.sin(t*.5)*.018);
     const blink=((t+this.id.length*.21)%4.1)<.12;
     for(const eye of this.eyes)eye.scale.y=blink?.006:.046;
@@ -148,8 +150,8 @@ export class Actor {
     for (const brow of this.brows) brow.rotation.z=state.action==='shock'?.2:0;
     const groundContacts=[];
     for(const leg of this.legs) {
-      const foot=gaitAt(state.distance,state.speed,leg.side,stride);
-      const hip=[leg.side*.145,.86+bob-(state.walking?.03:0),0];
+      const foot=seated?{x:leg.side*.155,y:.095,z:SEAT.ankleZ,swing:false,phase:0}:gaitAt(state.distance,state.speed,leg.side,stride);
+      const hip=[leg.side*.145,(seated?SEAT.hip:.86)+bob*.4-(state.walking?.03:0),0];
       const ankle=[foot.x,foot.y,foot.z];
       const ik=solveTwoBone(hip,ankle,.41,.42,[0,0,1]);
       setSegment(leg.upper,hip,ik.joint,.051);
@@ -169,7 +171,7 @@ export class Actor {
       arm.elbow.position.fromArray(ik.joint);
       arm.hand.position.fromArray(ik.end);
     }
-    this.telemetry={id:this.id,position:[state.x,state.y,state.z],speed:state.speed,walking:state.walking,action:state.action,distance:state.distance,groundContacts};
+    this.telemetry={id:this.id,position:[state.x,state.y,state.z],speed:state.speed,walking:state.walking,action:state.action,seated,seatTop:seated?SEAT.top:null,distance:state.distance,groundContacts};
     return this.telemetry;
   }
 
