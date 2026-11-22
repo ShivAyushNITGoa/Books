@@ -17,3 +17,7 @@ python3 Animation/projects/absence-scarcity-acted/qa.py
 ```
 
 Target: 1440×2560 portrait, 30 fps, 134 seconds; H.264/AAC. Native benchmark: 30 frames in 8.685 seconds; estimated full render 19.4 minutes, zero browser errors. Stills and encoded output are ignored local derivatives, not source. Narration and SFX were not manually checked word by word against the footage.
+
+## Completed export
+
+[Download the 2D 2K video](https://github.com/ShivAyushNITGoa/Books/releases/download/absence-2d-acted-2k/absence-acted-2k.mp4). Export completed in 962.2 seconds. The complete video decoded to 4,020 frames; browser errors: zero. Audio mean −21.0 dBFS, sample peak −3.3 dBFS. File size 14,397,093 bytes; SHA-256 `5c6f992f92c803c6b4445b51a70f9ff0aac931beaa80164211e339b4dcca5201`. Several encoded frames were visually spot-checked, not every frame; timings and audio were not manually checked word by word.
