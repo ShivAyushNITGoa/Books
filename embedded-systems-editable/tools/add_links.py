@@ -336,6 +336,64 @@ def link_cover_contents(doc):
     return total
 
 
+def link_next_chapters(doc):
+    """Add 'Next Chapter' forward navigation on the last content page of each chapter.
+
+    For each chapter N (1–56), the last content page (the page before
+    chapter N+1 starts) gets a small 'Next: Chapter N+1 ->' GoTo link at
+    the bottom-right, letting readers jump forward to the next chapter.
+    Chapter 57's last page links to the Reference Material section.
+    """
+    starts = find_chapter_start_pages(doc)
+    total = 0
+    sorted_chs = sorted(starts.keys())
+    for i, ch in enumerate(sorted_chs):
+        if ch == sorted_chs[-1]:
+            # Last chapter: link to the first reference page
+            ref_page = None
+            for n in range(len(doc)):
+                if doc[n].get_text().strip().startswith('APPENDIX'):
+                    ref_page = n + 1
+                    break
+            if ref_page is None:
+                continue
+            next_ch = 'Reference Material'
+            target = ref_page
+        else:
+            next_ch = sorted_chs[i + 1]
+            target = starts[next_ch]
+        # Last content page = page before next chapter starts
+        last_page = target - 1
+        if last_page <= 0 or last_page > len(doc):
+            continue
+        page = doc[last_page - 1]
+        # Don't add to supplement pages
+        text = page.get_text()
+        if 'Deep Analysis Supplement' in text:
+            continue
+        # Place link at bottom-right
+        label = 'Next: Chapter %d ->' % next_ch if isinstance(next_ch, int) else 'Next: %s ->' % next_ch
+        font = 'helv'
+        fs = 7
+        tw = pymupdf.get_text_length(label, fontname=font, fontsize=fs)
+        tx = 400
+        ty = 830
+        link_rect = pymupdf.Rect(tx - 2, ty - 2, tx + tw + 2, ty + 6)
+        try:
+            page.insert_link({
+                "kind": pymupdf.LINK_GOTO,
+                "from": link_rect,
+                "page": target - 1,
+                "to": pymupdf.Point(40, 60),
+            })
+            page.insert_text((tx, ty), label, fontname=font, fontsize=fs,
+                             color=(0.05, 0.15, 0.25))
+            total += 1
+        except Exception:
+            pass
+    return total
+
+
 def main():
     doc = pymupdf.open(INPUT)
     fmap = build_folio_map(doc)
@@ -344,10 +402,11 @@ def main():
     n_goto = link_contents(doc, fmap)
     n_supp = link_supplements(doc, fmap)
     n_cov = link_cover_contents(doc)
+    n_next = link_next_chapters(doc)
     doc.save(TMP, garbage=4, deflate=True)
     doc.close()
     os.replace(TMP, INPUT)
-    print(f"added {n_uri} external URI links, {n_goto} internal GoTo links, {n_supp} supplement back-links, {n_cov} cover link")
+    print(f"added {n_uri} external URI links, {n_goto} internal GoTo links, {n_supp} supplement back-links, {n_cov} cover link, {n_next} next-chapter links")
 
 
 if __name__ == "__main__":
