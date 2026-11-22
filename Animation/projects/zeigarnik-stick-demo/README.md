@@ -16,13 +16,13 @@ Cut dips + whooshes at 7.15 / 18.6 / 24.15 s; captions and dips are composited *
 Revised after studying `Why Perfect Railroads Don't Work.mp4` in the repository. See [reference analysis](REFERENCE_ANALYSIS.md) for observed character design, changes, and remaining differences.
 
 
-Cutout **2.5D stickfigures** — procedural oversized outlined faces, expressive features, role-specific costumes and articulated thin limbs at layered depths (foreground plant/table, cast, benches, wall, windows) moved by a perspective camera for real parallax — on the pulled engine's vendored `engine/vendor/three.module.js` (r170) with `engine/fonts/NotoSansDevanagari-Bold` captions. Warm dimensional room per `STYLE_GUIDE.md` (green board, timber, windows), no stock art, no music.
+Stylized **2.5D stickfigures** — lit, rounded heads and bodies with procedural facial features and role-specific clothes projected onto their curved surfaces, dimensional accessories, and articulated thin limbs at layered depths (foreground plant/table, cast, benches, wall, windows) moved by a perspective camera for real parallax — on the pulled engine's vendored `engine/vendor/three.module.js` (r170) with `engine/fonts/NotoSansDevanagari-Bold` captions. Warm dimensional room per `STYLE_GUIDE.md` (green board, timber, windows), no stock art, no music.
 
 ## Camera and character pass
 
-The camera makes multiple eased moves in each scene, changing horizontal angle, distance and elevation rather than holding a single front view. Keyframe times in `CAM` control move duration; quintic interpolation eases each move in and out. The three scene changes retain the short dark dips. Estimated maximum camera translation within each scene (not including those cuts) is 1.17, 0.69, 0.79 and 1.19 world units/second respectively. These are scene-space speeds, not standardized physical units.
+The camera records from several distinct positions in each scene, then moves quickly between them in roughly 0.5–0.55 seconds, with eased starts and stops. Keyframe times and positions in `CAM` control duration and speed. Peak within-scene translation for the four scenes is approximately 9.18, 8.83, 8.01 and 9.08 world units/second; these values exclude the scene cuts and are scene-space, not physical units. The scene changes retain short dark dips.
 
-The cast has eye highlights, softer brows, hair highlights, costume stitching, a distinct bespectacled scientist, and a clearer phone-holding pose. Stills are sampled at fourteen points across the timeline to check framing and staging. The interpretation remains a simplified, code-generated version of the reference, not an exact match for its detailed environments or character acting.
+The cast uses lit ellipsoidal forms instead of flat cards, with textures projected onto the curved surfaces, modeled headwear and a hair bun. A lit procedural wood floor adds shared environmental texture. Twenty-five stills sample the scene viewpoints and transition intervals. This remains a simplified, code-generated interpretation of the reference, not an exact match for its detailed environments or character acting.
 
 ## Files
 
@@ -46,6 +46,6 @@ node Animation/projects/zeigarnik-stick-demo/render.mjs            # full render
 
 - Full render: 900/900 frames, a repeated out-of-order seek at 17.8 seconds asserted equal, zero browser errors. This spot check does not establish that arbitrary seeks are state-independent.
 - MP4: 30.00 s / 900 frames / 1080×1920 / 30 fps, full decode exit 0; audio mean −19.6 dB, max −1.1 dB.
-- Spot checks: transition dip is dark (YAVG 24 @7.30 s); the end fades down (YAVG 68.2 @29.6 s). Scene stills were reviewed separately.
+- Scene stills and camera-transfer samples were reviewed separately.
 
 This is a technical + visual demo, not reference-parity approval; camera/staging lessons from `story/PRODUCTION_LESSONS.md` remain required for full productions.

@@ -31,6 +31,12 @@ const cctx = canvas.getContext('2d');
 canvas.width = W; canvas.height = H;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 60);
+// The shaped character shells use actual lights; existing flat scenery keeps its colors.
+scene.add(new THREE.HemisphereLight('#e8f4ff', '#826447', 2.0));
+const keyLight = new THREE.DirectionalLight('#ffe1b2', 2.0);
+keyLight.position.set(-3, 6, 7); scene.add(keyLight);
+const fillLight = new THREE.DirectionalLight('#b8d8fa', 0.8);
+fillLight.position.set(5, 3, 4); scene.add(fillLight);
 
 const mat = (color, opacity = 1) => new THREE.MeshBasicMaterial({
   color, transparent: opacity < 1, opacity, depthWrite: opacity >= 1, side: THREE.DoubleSide});
@@ -68,6 +74,22 @@ function illustratedTexture(draw, width = 512, height = 512) {
 function imagePlane(w, h, texture, z = 0) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:texture, transparent:true, side:THREE.DoubleSide, depthWrite:false, alphaTest:0.01}));
   m.position.z = z; return m;
+}
+// Project the artwork directly onto a lit hemisphere so it hugs the form
+// during camera moves. The back hemisphere remains a solid shaded material.
+function projectedFront(rx,ry,rz,w,h,texture,x,y,z) {
+  const geometry=new THREE.SphereGeometry(1,40,28,0,Math.PI);
+  const pos=geometry.attributes.position, uv=geometry.attributes.uv;
+  for(let i=0;i<pos.count;i++) {
+    uv.setXY(i,.5+pos.getX(i)*rx/w,.5+pos.getY(i)*ry/h);
+  }
+  const material=new THREE.MeshStandardMaterial({map:texture,transparent:true,alphaTest:.03,depthWrite:false,side:THREE.FrontSide,roughness:.82});
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.scale.set(rx*1.006,ry*1.006,rz*1.006);mesh.position.set(x,y,z);return mesh;
+}
+function shell(w,h,d,color,x,y,z) {
+  const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),new THREE.MeshStandardMaterial({color,roughness:.82}));
+  mesh.scale.set(w,h,d);mesh.position.set(x,y,z);return mesh;
 }
 function seg2(len, r, material) {
   const g = new THREE.Group();
@@ -121,7 +143,9 @@ function makeFigure({shirt = TEAL, scale = 1, role = 'casual'} = {}) {
     if(role!=='waiter') {c.strokeStyle='rgba(255,240,215,.40)';c.setLineDash([5,7]);c.strokeRect(117,277,68,61);c.strokeRect(325,277,68,61);c.setLineDash([]);}
     c.fillStyle='rgba(255,255,255,.15)'; c.beginPath(); c.ellipse(125,208,14,95,.1,0,Math.PI*2); c.fill();
   });
-  const body = imagePlane(.54,.65,bodyTex,0.035); body.position.y=.32; torso.add(body);
+  // Rounded, shaded body with a dimensional dark rim and textured clothing.
+  torso.add(shell(.235,.285,.15,shirt,0,.32,-.02));
+  torso.add(projectedFront(.235,.285,.15,.54,.65,bodyTex,0,.32,-.02));
   const head = new THREE.Group(); head.position.y = 0.84; torso.add(head);
   const headTex = illustratedTexture((c,w,h) => {
     // outlined ivory head with gentle shading, contrasting hair and a rim light
@@ -133,35 +157,41 @@ function makeFigure({shirt = TEAL, scale = 1, role = 'casual'} = {}) {
     c.quadraticCurveTo(410,219,396,170);c.quadraticCurveTo(343,186,299,155);c.quadraticCurveTo(209,181,130,158);c.quadraticCurveTo(116,211,83,239);c.closePath();c.fill();c.stroke();
     c.strokeStyle='rgba(255,228,198,.25)'; c.lineWidth=7; c.beginPath();c.moveTo(135,125);c.quadraticCurveTo(216,78,296,102);c.stroke();
     c.fillStyle='rgba(210,132,113,.19)';c.beginPath();c.ellipse(126,316,28,12,-.1,0,Math.PI*2);c.ellipse(386,316,28,12,.1,0,Math.PI*2);c.fill();
-    if(role==='waiter') {
-      c.fillStyle='#eee6d8';c.strokeStyle=ink;c.lineWidth=13;
-      c.beginPath();c.moveTo(125,113);c.lineTo(139,43);c.quadraticCurveTo(256,8,374,43);c.lineTo(388,113);c.closePath();c.fill();c.stroke();
-      c.fillStyle='#33353b';c.beginPath();c.roundRect(113,100,286,33,12);c.fill();c.stroke();
-      c.fillStyle='#d4ae66';c.fillRect(133,107,245,8);
-    } else if(role==='scientist') {
-      // Small hair bun and silver hairpin, not a medical/nursing cap.
-      c.fillStyle='#55464b';c.strokeStyle=ink;c.lineWidth=13;
-      c.beginPath();c.ellipse(350,81,64,51,-.35,0,Math.PI*2);c.fill();c.stroke();
-      c.strokeStyle='#eac687';c.lineWidth=7;c.beginPath();c.moveTo(338,62);c.lineTo(374,99);c.stroke();
-    }
+
   });
-  head.add(imagePlane(.76,.76,headTex,.03));
+  // Sphere, projected face artwork, and tangible hat/bun geometry.
+  head.add(shell(.303,.303,.165,role==='scientist'?'#55464b':'#48362c',0,0,-.035));
+  head.add(projectedFront(.303,.303,.165,.76,.76,headTex,0,0,-.035));
+  if(role==='waiter') {
+    const hatMat=new THREE.MeshStandardMaterial({color:'#eee6d8',roughness:.8});
+    const bandMat=new THREE.MeshStandardMaterial({color:'#33353b',roughness:.8});
+    const hat=new THREE.Mesh(new THREE.CylinderGeometry(.19,.20,.11,32),hatMat);
+    hat.position.set(0,.30,-.035);head.add(hat);
+    const brim=new THREE.Mesh(new THREE.CylinderGeometry(.235,.235,.022,32),bandMat);
+    brim.position.set(0,.245,-.035);head.add(brim);
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(.204,.204,.026,32),bandMat);
+    band.position.set(0,.263,-.035);head.add(band);
+  } else if(role==='scientist') {
+    head.add(shell(.083,.075,.09,'#55464b',.16,.26,-.05));
+    const pin=new THREE.Mesh(new THREE.CapsuleGeometry(.009,.075,4,8),mat('#eac687'));
+    pin.position.set(.16,.265,.05);pin.rotation.z=.75;head.add(pin);
+  }
   const eyeGeo = new THREE.CircleGeometry(.028, 18);
   const eyeL = new THREE.Mesh(eyeGeo,mDark), eyeR = new THREE.Mesh(eyeGeo,mDark);
   eyeL.scale.y=1.25;eyeR.scale.y=1.25;
-  eyeL.position.set(-.095,.01,.065);eyeR.position.set(.095,.01,.065);head.add(eyeL,eyeR);
+  eyeL.position.set(-.095,.01,.143);eyeR.position.set(.095,.01,.143);head.add(eyeL,eyeR);
   const shineMat=mat('#fffdf3');
   for (const eye of [eyeL,eyeR]) {const shine=new THREE.Mesh(new THREE.CircleGeometry(.007,12),shineMat);shine.position.set(-.007,.009,.012);eye.add(shine);}
   if(role==='scientist') {
     const glasses = illustratedTexture(c=>{c.strokeStyle='#594c48';c.lineWidth=20;
       c.beginPath();c.arc(158,252,88,0,Math.PI*2);c.arc(354,252,88,0,Math.PI*2);c.moveTo(246,251);c.quadraticCurveTo(256,239,266,251);c.stroke();});
-    const specs=imagePlane(.46,.23,glasses,.09);specs.position.y=.01;head.add(specs);
+    const specs=imagePlane(.46,.23,glasses,.155);specs.position.y=.01;head.add(specs);
   }
   const browGeo=new THREE.CapsuleGeometry(.010,.065,4,8);
   const browL=new THREE.Mesh(browGeo,mDark),browR=new THREE.Mesh(browGeo,mDark);
-  browL.position.set(-.095,.085,.067);browR.position.set(.095,.085,.067);browL.rotation.z=Math.PI/2+.08;browR.rotation.z=Math.PI/2-.08;head.add(browL,browR);
+  browL.position.set(-.095,.085,.143);browR.position.set(.095,.085,.143);browL.rotation.z=Math.PI/2+.08;browR.rotation.z=Math.PI/2-.08;head.add(browL,browR);
   const mouthTex=illustratedTexture((c)=>{c.fillStyle=ink;c.beginPath();c.moveTo(78,180);c.quadraticCurveTo(256,315,434,180);c.quadraticCurveTo(370,355,256,355);c.quadraticCurveTo(142,355,78,180);c.fill();c.fillStyle='#fff9ee';c.beginPath();c.moveTo(135,218);c.quadraticCurveTo(256,269,377,218);c.quadraticCurveTo(355,265,256,282);c.quadraticCurveTo(157,265,135,218);c.fill();});
-  const mouth=imagePlane(.15,.085,mouthTex,.11);mouth.position.y=-.11;head.add(mouth);
+  const mouth=imagePlane(.15,.085,mouthTex,.15);mouth.position.y=-.11;head.add(mouth);
   const worriedTex=illustratedTexture(c=>{c.strokeStyle=ink;c.lineWidth=42;c.lineCap='round';c.beginPath();c.moveTo(110,310);c.quadraticCurveTo(256,145,402,310);c.stroke();});
   return {root,torso,head,L,R,AL,AR,eyeL,eyeR,browL,browR,mouth,smileTex:mouthTex,worriedTex,scale};
 }
@@ -204,11 +234,30 @@ function resetArms(fig) {
   fig.browL.position.y = 0.085; fig.browR.position.y = 0.085;
 }
 
+// Procedural timber grain; lit floor surfaces help the rounded cast share the
+// surrounding world's lighting rather than sit on a plain color field.
+const woodTexture = (() => {
+  const c=document.createElement('canvas'); c.width=512;c.height=512;
+  const ctx=c.getContext('2d');ctx.fillStyle='#b79272';ctx.fillRect(0,0,512,512);
+  for(let i=0;i<90;i++) {
+    const y=hash(i+23)*512;
+    ctx.strokeStyle=`rgba(63,37,23,${.025+hash(i+91)*.07})`;
+    ctx.lineWidth=.6+hash(i+55)*1.8;ctx.beginPath();ctx.moveTo(0,y);
+    ctx.bezierCurveTo(150,y+hash(i+7)*6-3,320,y+hash(i+27)*6-3,512,y);ctx.stroke();
+  }
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(6,6);return tex;
+})();
+function woodFloor(size,color,x,z) {
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshStandardMaterial({map:woodTexture,color,roughness:1,side:THREE.DoubleSide}));
+  m.rotation.x=-Math.PI/2;m.position.set(x,-.01,z);return m;
+}
+
 // ---------- scene A: night desk, floating unfinished tasks ----------
 const gA = new THREE.Group(); scene.add(gA);
 {
   gA.add(plane(24, 14, '#241a12', 0, 4, -6));
-  gA.add(plane(24, 24, '#33261a', 0, -0.01, 0).rotateX(-Math.PI / 2));
+  gA.add(woodFloor(24, '#493122', 0, 0));
   // night window
   const win = new THREE.Group(); win.position.set(-0.72, 2.35, -5.94);
   win.add(plane(1.5, 1.8, DARK, 0, 0, 0));
@@ -263,7 +312,7 @@ const gA = new THREE.Group(); scene.add(gA);
 const gB = new THREE.Group(); scene.add(gB);
 {
   gB.add(plane(30, 16, '#c9976b', 0, 5, -6));
-  gB.add(plane(30, 30, '#7a5636', 0, -0.01, -1).rotateX(-Math.PI / 2));
+  gB.add(woodFloor(30, '#946b4c', 0, -1));
   // Perspective floorboards and warm wainscoting give the room real depth.
   for (let z = -5.8; z <= 4.2; z += .45) {
     gB.add(box(30, .008, .015, '#65462e', 0, .003, z));
@@ -394,7 +443,7 @@ const gB = new THREE.Group(); scene.add(gB);
 const gD = new THREE.Group(); scene.add(gD);
 {
   gD.add(plane(30, 16, '#d9b58a', 0, 5, -6));
-  gD.add(plane(30, 30, '#8a6542', 0, -0.01, -1).rotateX(-Math.PI / 2));
+  gD.add(woodFloor(30, '#a8805c', 0, -1));
   gD.add(plane(1.7, 2.3, '#f2e2b8', 2.4, 2.4, -5.93));
   gD.add(plane(0.07, 2.3, DARK, 2.4, 2.4, -5.92)); gD.add(plane(1.7, 0.07, DARK, 2.4, 2.4, -5.92));
   gD.add(box(2.0, 0.9, 0.5, '#6b4a2f', -2.6, 0.45, -4.8));
@@ -502,33 +551,48 @@ function dipAt(t) {
 }
 
 // ---------- camera paths ----------
-// Shot plan: controlled eased moves between distinct three-quarter viewpoints.
-// Timestamps control each move's speed; no handheld shake or sudden whip pans.
+// Fast location-to-location moves with short settles/holds; key times are
+// seconds. The 0.45–0.60 s transfer intervals deliberately move faster than
+// the 1.5–2.5 s shot intervals while easing in/out for readability.
 const CAM = {
-  A: [
-    {t:0, p:[-0.65,2.05,4.65], l:[0.20,1.42,-0.6]},
-    {t:2.2, p:[0.55,1.78,4.05], l:[0.36,1.42,-0.55]},
-    {t:4.8, p:[1.38,1.92,4.18], l:[0.32,1.43,-0.60]},
-    {t:7.3, p:[0.35,1.65,4.55], l:[0.15,1.35,-0.5]},
-  ],
-  B: [
-    {t:7.3, p:[-2.10,1.95,4.9], l:[-1.35,1.27,-2.2]},
-    {t:10.7, p:[-1.15,1.78,4.1], l:[-1.05,1.35,-2.0]},
-    {t:14.3, p:[0.15,1.95,3.90], l:[-0.75,1.35,-2.0]},
-    {t:18.75, p:[1.35,1.72,4.60], l:[-0.70,1.30,-2.25]},
-  ],
-  C: [
-    {t:18.75, p:[1.55,2.0,5.4], l:[0.10,1.65,-4.5]},
-    {t:21.3, p:[0.70,1.75,4.90], l:[0.0,1.65,-4.5]},
-    {t:24.3, p:[-0.55,1.92,4.75], l:[0.05,1.78,-5.4]},
-  ],
-  D: [
-    {t:24.3, p:[-1.0,1.65,4.35], l:[0,1.55,-0.4]},
-    {t:26.6, p:[0.42,1.82,4.05], l:[0,1.55,-0.4]},
-    {t:28.8, p:[1.10,2.02,4.95], l:[0,1.55,-0.4]},
-    {t:30.0, p:[0.45,1.95,5.25], l:[0,1.52,-0.4]},
-  ],
+ A: [
+  {t:0,    p:[-0.85,2.05,4.65], l:[0.20,1.42,-0.60]},
+  {t:1.8,  p:[-0.72,2.02,4.48], l:[0.24,1.43,-0.60]},
+  {t:2.35, p:[1.25,1.72,3.55], l:[0.50,1.52,-0.45]},
+  {t:4.10, p:[1.38,1.76,3.45], l:[0.50,1.52,-0.45]},
+  {t:4.65, p:[-1.25,2.12,3.90], l:[0.06,1.36,-0.65]},
+  {t:7.30, p:[-1.10,2.04,3.75], l:[0.10,1.37,-0.65]},
+ ],
+ B: [
+  {t:7.30, p:[-2.10,1.95,4.90], l:[-1.35,1.27,-2.20]},
+  {t:8.75, p:[-1.95,1.92,4.75], l:[-1.35,1.30,-2.15]},
+  {t:9.30, p:[-0.95,1.78,3.70], l:[-0.65,1.35,-1.90]},
+  {t:11.75,p:[-0.75,1.80,3.55], l:[-0.52,1.36,-1.90]},
+  {t:12.30,p:[1.05,2.10,3.95], l:[-0.55,1.38,-2.05]},
+  {t:14.50,p:[1.18,2.02,3.90], l:[-0.50,1.38,-2.05]},
+  {t:15.05,p:[-1.40,1.88,3.70], l:[-0.70,1.36,-2.05]},
+  {t:16.65,p:[-1.25,1.85,3.60], l:[-0.65,1.36,-2.05]},
+  {t:17.20,p:[0.90,1.72,3.60], l:[-0.45,1.37,-1.95]},
+  {t:18.75,p:[0.97,1.72,3.57], l:[-0.45,1.37,-1.95]},
+ ],
+ C: [
+  {t:18.75,p:[1.60,2.05,5.35], l:[0.10,1.65,-4.50]},
+  {t:20.10,p:[1.45,2.00,5.20], l:[0.08,1.66,-4.55]},
+  {t:20.65,p:[-0.85,1.82,4.75], l:[-0.10,1.66,-4.60]},
+  {t:22.10,p:[-0.70,1.82,4.60], l:[-0.08,1.66,-4.60]},
+  {t:22.65,p:[1.10,1.95,4.80], l:[0.15,1.80,-5.25]},
+  {t:24.30,p:[0.95,1.94,4.70], l:[0.12,1.80,-5.25]},
+ ],
+ D: [
+  {t:24.30,p:[-1.35,1.68,4.35], l:[0.0,1.55,-0.40]},
+  {t:25.55,p:[-1.20,1.70,4.20], l:[0.0,1.55,-0.40]},
+  {t:26.05,p:[1.20,1.82,3.90], l:[0.0,1.53,-0.40]},
+  {t:27.35,p:[1.10,1.84,3.82], l:[0.0,1.53,-0.40]},
+  {t:27.90,p:[0.05,1.98,5.00], l:[0.0,1.52,-0.40]},
+  {t:30.00,p:[0.10,1.98,5.08], l:[0.0,1.52,-0.40]},
+ ],
 };
+
 function applyCam(path, t) {
   let i = 0;
   while (i < path.length - 2 && t > path[i + 1].t) i++;
