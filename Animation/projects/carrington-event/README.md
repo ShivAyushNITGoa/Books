@@ -1,39 +1,21 @@
 # The Day the Sun Almost Destroyed Modern Civilization
 
-## Connected-world revision — complete narrated film
+## Expanded-landscape revision — production in progress
 
-The user reviewed the first landscape film and requested a structural rebuild, not cosmetic additions. This revision uses the complete approved **voice-04 at pitch-preserving 1.25× tempo**, native **1280×720 / 16:9 / 24 fps**, **271.708333 seconds / 6,521 frames**. Same script, 68 paragraphs, 108 captions.
+The newest instruction is **1.2× the original approved voice-04 recordings**, superseding 1.25×. Audio was rebuilt first from all five unchanged originals, then retimed once with pitch preserved. **283.041667 seconds / 6,793 planned frames / native 1280×720 / 24 fps**, all 68 paragraphs and 108 captions retained.
 
-[**Watch / download the rebuilt narrated film**](delivery/carrington-event-narrated-landscape-720p.mp4) · [Final-file QA](delivery/QA.json) · [Decoded-frame audit](delivery/FRAME_AUDIT.json) · [Review scope and visible limitations](delivery/REVIEW.md)
+**This new full MP4 has not been rendered yet.** The previous 1.25× film and its QA remain in Git history at `1879af9`, and an ignored local archive; they are not mislabeled as this revision. `delivery/` currently contains the actual new lossless narration and retimed captions only.
 
-The **complete revised MP4** is 90,931,811 bytes (86.72 MiB), with 6,521 decoded frames and no dropped, duplicated or exact-adjacent-repeat frames. Approved voice-04 is at **pitch-preserving 1.25× tempo**. Final AAC measured **−16.79 LUFS / −1.28 dBTP**. All 108 captions are burned in and supplied separately. The earlier 339.625-second film remains in Git history at `77be8ff`, not presented as this delivery.
+### New work
 
-Final picture SHA-256: `cd447c370858ecb4ffa425533b8912f4430609eeec6c584624477959f1db9e23`.
+- Four substantially expanded, smooth irregular landforms across a 10,560 × 9,280-unit working region. Terrain uses **5-unit cells near filming locations**, 20/40-unit regional cells, not the previous maximum 100-unit triangular patches. Shared boundary heights close resolution seams.
+- **4,096² procedural ground texture**, biome/height/coast vertex color, shore/beach bands, curved sea surface, inland ridges/hills, graded settlements and an explicit line/road clearing. This is compressed illustrative geography, not a GIS survey.
+- Seven species/age types in spatially instanced mixed woodland, dense groves, farmland rows, orchard/field boundaries, tropical agricultural terraces, boulders, town pavement, drains, street planting and waterfront bollards/crates. Built objects and trees use the same support surface.
+- The passenger car used as a tractor is replaced by a **connected three-axle prime mover, four-axle low-loader, gooseneck/fifth-wheel coupling, timber cargo saddles, capped shipping bushings and chains ending at deck/load lugs**. Tires roll with the entire assembly's actual yard travel.
+- Original station-built merchant sailboats with continuous indexed hulls, decks/planking, bulwarks, cabins, hatches, masts/booms, shaped sails, seams, shrouds/ratlines, anchors, rudders, fenders and quay moorings. Frozen ship-film sources are untouched.
+- Removed Portland's pointless offshore out-and-back. Added explicit climb/cruise/arrival anchors. Transfers reparameterize **eye and attention together by visual scale**, replacing the prior one-frame final-kilometre jumps. Every-frame view-angle and log-focus-scale tests supplement positional continuity; actual temporal review is still required.
 
-The compressed MP4 was fully decoded and visually sampled after encoding: 51 chapter frames, 109 time-spaced overview frames and 52 additional frames around all 22 image-change candidates. This is not full continuous manual listening, every-frame native-resolution inspection or user aesthetic approval. Some compressed long-distance transfers remain abrupt and sparse; see the review ledger rather than interpreting camera-coordinate continuity as uniformly smooth screen motion.
-
-- [Root-cause audit and correction ledger](REVISION.md)
-- [New camera/geography direction and timing](DIRECTION.md)
-- [Historical/physical accuracy and limitations](ACCURACY.md)
-- [Narration-driven chapters](direction/stages.json)
-- `delivery/carrington-event-narrated-landscape-720p.mp4`: complete rebuilt narrated landscape film
-- `delivery/voiceover.flac`: actual 1.25× complete narration
-- `delivery/captions.srt`: complete retimed English captions
-
-The player `/projects/carrington-event/index.html` on port 3433 previews the new world with Play / seek / CC and local assets. No account, API key, external textures or browser-facing localhost requests are required.
-
-## Structural changes
-
-- One full spherical Earth, surface-aligned terrestrial places and shared returning locations—not an `ordinal * 95` exhibit row or floor-clipped Earth prop.
-- Separate Boston and Portland towns, approximately 296 horizontal scene units apart, joined by road, countryside and **28 connected telegraph spans**. Approximately 160 km real separation and compressed route are shown in a map inset.
-- England, tropical waterfront and Québec have distinct locations. Grid, transformer yard, modern street, service distribution and operations are separate connected districts with routed roads/feeders.
-- Individually authored camera routes, local optical/phone/circuit inserts, line-following journeys, coherent town arrivals, streets and waterfront travel. No repeated pendulum-offset array.
-- Vehicles face their travel direction on a closed road loop. Correct axles, distance-driven wheels, wheel-arch openings, bus door clearance, separate windows, windshield, lights, hubs and mirrors.
-- Solid bevelled phone, inset screen, cradle and real route/status/uncertainty display. Four straight, checked GNSS LOS paths to one surface receiver; phone remains at its ground location, not floating beside Earth.
-- Analytic exterior dipole lines, anchored feet, compressed sunward side, extended antisolar tail. Localized solar flare separate from anchored coronal loops and expanding hollow CME front.
-- Transverse three-phase arms and insulator contacts, connected bushing drops, neutral grounding, routed underground feeders. Telegraph line/earth return is a separate mechanism; battery removal uses a bypass, not a broken communication line.
-
-See `REVISION.md` for errors actually found during native visual review, how they were repaired and remaining limits. Machine checks are regression evidence, not user aesthetic approval.
+See [latest revision ledger](REVISION.md), [camera/geography direction](DIRECTION.md), and [historical/physical accuracy](ACCURACY.md). Tests and sampled review do not establish user aesthetic approval. The preview on port 3433 uses this new world and actual 1.2× audio.
 
 ## Reproduction
 
@@ -64,7 +46,7 @@ Publication is native-resolution, whole-film two-pass 2,500-kbit/s average VBR w
 
 ## Tests and review scope
 
-37 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
+46 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
 
 Actual native browser checks cover approximately 296 states, 16 nonsequential pixel-identical seeks, matrices, task/table/camera clearance, native caption safe areas, battery-free circuit state and real root travel. Sphere and original merged-primitive bounds replace the invalid assumption that a whole batched world's bounding box is solid.
 

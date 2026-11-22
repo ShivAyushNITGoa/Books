@@ -23,7 +23,7 @@ test('five approved voice-04 takes and recorded hashes are reproducible',()=>{
  for(const c of n.chapters){const sha=createHash('sha256').update(fs.readFileSync(path.join(P,c.source))).digest('hex');assert.equal(sha,c.sha256);}
 });
 test('native landscape dimensions and complete integer-frame audio timeline',()=>{
- assert.equal(n.frames,6521);assert.equal(n.duration,6521/24);assert.equal(n.tempo.factor,1.25);assert.equal(n.duration*FPS,n.frames);
+ assert.equal(n.frames,6793);assert.equal(n.duration,6793/24);assert.equal(n.tempo.factor,1.2);assert.equal(n.duration*FPS,n.frames);
  assert.match(fs.readFileSync(path.join(P,'film.js'),'utf8'),/renderer.setSize\(W,H,false\)/);
  assert.match(fs.readFileSync(path.join(P,'film.js'),'utf8'),/H=W\*9\/16/);
 });
@@ -160,7 +160,7 @@ test('traffic is a continuous closed loop, with opposite travel directions in op
 });
 test('tempo conversion retains baseline duration with only one-frame-or-less tail padding',()=>{
  assert.equal(n.tempo.originalDuration,339.625);assert.equal(n.tempo.pitchPreserved,true);
- assert.ok(n.duration-n.tempo.originalDuration/1.25>=0&&n.duration-n.tempo.originalDuration/1.25<1/24);
+ assert.ok(n.duration-n.tempo.originalDuration/1.2>=0&&n.duration-n.tempo.originalDuration/1.2<1/24);
 });
 
 test('static polyline batching preserves segment endpoints and remains idempotent',()=>{
@@ -198,4 +198,50 @@ import {PHONE_SCALE,PHONE_POSITION} from '../world/spatial.js';
 test('phone is device-sized with a tabletop cradle, not a person-height board',()=>{
  assert.ok(2.5*PHONE_SCALE>=.15&&2.5*PHONE_SCALE<=.22);assert.ok(1.2*PHONE_SCALE<=.11);
  assert.ok(Math.abs((PHONE_POSITION[1]-2.5*PHONE_SCALE/2)-1.16)<.005);
+});
+
+import {LAND_REGIONS,landAt,elevation,surfaceHeight,terrainVertexHeight,TERRAIN_QUALITY} from '../world/terrain.js';
+import {HAUL,makeHeavyHaul} from '../world/heavy-haul.js';
+import {hullGeometry,SHIP_SECTIONS} from '../world/ships.js';
+import {TREE_SPECIES} from '../world/landscape.js';
+import {normalize,sub,dot} from '../engine/math.js';
+test('all terrestrial places belong to expanded irregular land, not small tiles',()=>{
+ assert.equal(LAND_REGIONS.length,4);
+ for(const r of LAND_REGIONS){assert.ok(r.coast.length>=80);assert.ok(r.bounds[2]-r.bounds[0]>2000);assert.ok(r.bounds[3]-r.bounds[1]>2000);}
+ for(const [name,p] of Object.entries(PLACES))if(name!=='space')assert.ok(landAt(p[0],p[2]).distance>0,name);
+});
+test('landscape mesh and texture density increased with a shared support surface',()=>{
+ assert.equal(TERRAIN_QUALITY.nearCell,5);assert.equal(TERRAIN_QUALITY.textureSize,4096);
+ for(const [name,p] of Object.entries(PLACES))if(name!=='space'){assert.ok(Math.abs(elevation(p[0],p[2]))<1e-8);assert.ok(Math.abs(surfaceHeight(p[0],p[2])-p[1])<1e-8);}
+ assert.ok(elevation(-1900,-1000)>90);assert.ok(elevation(-1100,1540)>80);
+});
+test('different terrain densities share identical coarse edge samples, preventing open seams',()=>{
+ for(let z=-900;z<900;z+=5){const low=Math.floor(z/40)*40,u=(z-low)/40;assert.ok(Math.abs(terrainVertexHeight(-320,z)-(surfaceHeight(-320,low)*(1-u)+surfaceHeight(-320,low+40)*u))<1e-8);}
+});
+test('mixed woodland has seven distinct species rather than one repeated tree template',()=>{
+ assert.equal(TREE_SPECIES.length,7);assert.equal(new Set(TREE_SPECIES).size,7);assert.ok(TREE_SPECIES.includes('tropical palm'));
+});
+test('low-loader kingpin and fifth wheel coincide and cargo rests on its saddles',()=>{
+ assert.deepEqual(HAUL.kingpin,HAUL.fifthWheel);assert.equal(HAUL.deckTop,1.04);assert.equal(HAUL.loadBottom,1.16);
+ assert.ok(HAUL.loadWidth<HAUL.deckWidth);assert.ok(HAUL.loadLength<HAUL.deckLength);
+ const h=makeHeavyHaul(new T.Group());assert.equal(h.root.userData.haul.tractorType,'three-axle prime mover');assert.equal(h.root.userData.haul.trailerAxles,4);assert.equal(h.root.userData.haul.tractorAxles,3);
+});
+test('connected delivery rig translates as one assembly with rolling tires on the ground',()=>{
+ const h=makeHeavyHaul(new T.Group());h.update(0);const x=h.root.position.x;const s=h.update(.8);assert.ok(h.root.position.x>x);assert.equal(s.connected,true);
+ for(const w of h.wheels){assert.equal(w.root.position.y,w.radius);assert.ok(Math.abs(w.root.rotation.z+s.traveled/w.radius)<1e-9);}
+});
+test('merchant ship hull has full indexed station topology and finite normals',()=>{
+ const g=hullGeometry(11,3);assert.equal(g.attributes.position.count,SHIP_SECTIONS.length*7);assert.ok(g.index.count>250);assert.ok(Array.from(g.attributes.normal.array).every(Number.isFinite));g.computeBoundingBox();assert.ok(g.boundingBox.max.x-g.boundingBox.min.x>11);assert.ok(g.boundingBox.max.z-g.boundingBox.min.z>2.9);
+});
+test('recap stays in Portland instead of making the rejected offshore out-and-back',()=>{
+ const s=stages.find(s=>s.id==='then-now');for(let t=s.start-.7;t<s.start+2;t+=1/24)assert.ok(distance(cameraAt(t).position,PLACES.portland)<25);
+});
+test('frame-scale and orientation checks detect jumps that coordinate continuity alone misses',()=>{
+ let maxAngle=0,maxScale=0;
+ for(let f=1;f<n.frames;f++){
+  const a=cameraAt((f-1)/FPS),b=cameraAt(f/FPS);const va=normalize(sub(a.target,a.position)),vb=normalize(sub(b.target,b.position));
+  maxAngle=Math.max(maxAngle,Math.acos(Math.min(1,Math.max(-1,dot(va,vb))))*180/Math.PI);
+  maxScale=Math.max(maxScale,Math.abs(Math.log(distance(a.position,a.target)/distance(b.position,b.target))));
+ }
+ assert.ok(maxAngle<9,`frame orientation ${maxAngle}`);assert.ok(maxScale<.20,`frame log-scale ${maxScale}`);
 });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recreate approved original takes, then pitch-preserving 1.25x tempo.
+"""Recreate approved original takes, then pitch-preserving 1.2x tempo.
 
 Always rebuild the baseline first: never stack tempo filters on a prior retime.
 The complete script and all pause-constrained boundaries are retained.
@@ -9,7 +9,7 @@ from pathlib import Path
 from prepare_audio import ENCODER, timestamp
 P=Path(__file__).resolve().parents[1]
 OUT=P.parents[1]/'output/carrington-event'
-SPEED=1.25
+SPEED=1.2
 for tool in ['prepare_audio.py','build_timeline.py']:
     subprocess.run([sys.executable,str(P/'tools'/tool)],check=True)
 n=json.loads((P/'narration.json').read_text())
@@ -23,7 +23,7 @@ for collection in ['chapters','segments','captions']:
             if key in item:item[key]=round(item[key]/SPEED,6)
 n['frames']=math.ceil(original/SPEED*24)
 n['duration']=n['frames']/24
-n['tempo']={'factor':SPEED,'filter':'atempo=1.25','pitchPreserved':True,'originalDuration':original,
+n['tempo']={'factor':SPEED,'filter':f'atempo={SPEED}','pitchPreserved':True,'originalDuration':original,
             'source':'Five unchanged approved voice-04 MP3 takes, assembled and pause-aligned before tempo change',
             'framePaddingSeconds':n['duration']-original/SPEED}
 subprocess.run([ENCODER,'-y','-v','error','-i',str(source),'-af',f'atempo={SPEED},apad,atrim=duration={n["duration"]}',

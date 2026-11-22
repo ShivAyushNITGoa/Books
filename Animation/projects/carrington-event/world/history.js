@@ -1,3 +1,4 @@
+import {merchantShip} from './ships.js';
 import {T,group,box,ball,tube,segment,label,material,batch,base,table,building,backdrop,lamp,tree,wire,pole,
  C,glow,curve,currentMarkers,sign,fence,staticLayer} from './common.js';
 import {Actor} from '../cast/actor.js';
@@ -124,15 +125,15 @@ export function makeHarbour(parent,{start,end,final=false}){
   fence(fixed,x,-4,8);lamp(fixed,x,3);tree(fixed,x+3,5,x+80,true);
  }
  for(let i=0;i<5;i++)building(fixed,{x:-28+i*13,z:12,w:6,h:4+i%2*2,d:5,color:[0x9e7463,0x647d86,0xa1906f][i%3]});
- // Harbour masts and small anchored boats supply depth and location-specific detail.
+ // Station-built hulls, decks, cabins, rigging and sewn/billowed sails.
  for(let i=0;i<5;i++){
-  const x=-29+i*14,z=-12-i%2*4;
-  ball(fixed,0x806747,[x,.2,z],[2.5,.6,.85]);tube(fixed,C.wood,[x,3.8,z],.055,7.2);
-  const sail=new T.Mesh(new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),new T.Vector3(0,4,0),new T.Vector3(2.7,.5,0)]),material(0xcfc1a0));
-  sail.geometry.setIndex([0,1,2]);sail.geometry.computeVertexNormals();sail.material=new T.MeshStandardMaterial({color:0xcfc1a0,side:T.DoubleSide});sail.position.set(x,.8,z);fixed.add(sail);
+  const x=-30+i*15,z=-14-i%2*7;
+  merchantShip(fixed,{position:[x,.05,z],length:9.5+i%3,beam:2.5+i%2*.2,masts:i%2?1:2,angle:(i%3-1)*.10,color:[0x665342,0x53625b,0x6b4f3f][i%3]});
+  // Mooring lines visibly terminate at the hull and quay bollards.
+  curve(fixed,[[x+3,.65,z+1.1],[x+2,.35,(z-3)/2],[x,.45,-3.1]],0x857b5b,.025);
  }
  batch(fixed);
- const sky=aurora(parent,100,[0,11,-30]);
+ const sky=aurora(parent,2200,[0,350,-1700]);sky.root.scale.y=30;
  const actors=[];
  for(let i=0;i<7;i++){
   const x=[-15,-11.5,-6,-2,2,6,12][i];actors.push(makeActor(parent,`aurora-${start}-${i}`,{x,z:1.5,hat:i%3===0?'cap':null,color:[0x447a86,0x9b7779,0xa58e62][i%3],start:start+5+i*.3,end,action:'sky',

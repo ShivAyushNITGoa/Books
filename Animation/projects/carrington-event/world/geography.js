@@ -1,6 +1,7 @@
 import {T,group,box,tube,segment,tree,building,material,batch,label,C,pole,wire,curve,currentMarkers} from './common.js';
 import {PLACES,TELEGRAPH_ROUTE,groundHeight,localToWorld} from './spatial.js';
 import {seedRandom} from '../engine/math.js';
+import {makeLandscape} from './landscape.js';
 export function road(parent,points,width=7,{color=0x34434a,markings=true}={}){
  const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),n=Math.ceil(path.getLength()/2),verts=[],indices=[];
  for(let i=0;i<=n;i++){
@@ -13,41 +14,10 @@ export function road(parent,points,width=7,{color=0x34434a,markings=true}={}){
  if(markings)for(let d=0;d<path.getLength();d+=7){const u=d/path.getLength(),p=path.getPointAt(u),v=path.getTangentAt(u);const m=box(parent,0xc8bea0,[p.x,.023,p.z],[2.3,.016,.09]);m.rotation.y=Math.atan2(-v.z,v.x);}
  return path;
 }
-function land(parent,points,color){
- const shape=new T.Shape();points.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
- const raw=new T.ShapeGeometry(shape).toNonIndexed(),coords=raw.attributes.position,verts=[];
- function tri(a,b,c){
-  const max=Math.max(a.distanceTo(b),b.distanceTo(c),c.distanceTo(a));
-  if(max>100){const ab=a.clone().add(b).multiplyScalar(.5),bc=b.clone().add(c).multiplyScalar(.5),ca=c.clone().add(a).multiplyScalar(.5);tri(a,ab,ca);tri(ab,b,bc);tri(ca,bc,c);tri(ab,bc,ca);}
-  else for(const p of [a,b,c])verts.push(p.x,groundHeight(p.x,-p.y)-.1,-p.y);
- }
- for(let i=0;i<coords.count;i+=3)tri(new T.Vector3().fromBufferAttribute(coords,i),new T.Vector3().fromBufferAttribute(coords,i+1),new T.Vector3().fromBufferAttribute(coords,i+2));
- const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.computeVertexNormals();
- const mesh=new T.Mesh(geo,material(color));mesh.userData.projected=true;parent.add(mesh);raw.dispose();
-}
 export function makeGeography(scene){
  const root=group(scene),fixed=group(root);
- const seaGeo=new T.PlaneGeometry(6500,4800,65,48);seaGeo.rotateX(-Math.PI/2);seaGeo.translate(450,0,0);
- const sa=seaGeo.attributes.position;for(let i=0;i<sa.count;i++)sa.setY(i,groundHeight(sa.getX(i),sa.getZ(i))-1.2);
- seaGeo.computeVertexNormals();fixed.add(new T.Mesh(seaGeo,material(0x123345)));
- // A continuous New England coastline with actual rural separation, not tiles.
- land(fixed,[[-900,-1100],[0,-1100],[135,-430],[125,-280],[90,-170],[42,-65],[35,20],[8,115],[-120,190],[-900,300]],0x354c43);
- land(fixed,[[270,-130],[430,-200],[650,-210],[850,-140],[930,80],[900,280],[780,480],[580,530],[370,490],[260,300],[260,50]],0x40574b);
- land(fixed,[[1180,-950],[1850,-970],[1900,-250],[1500,-150],[1200,-370]],0x43584a);
- land(fixed,[[-750,320],[-220,330],[-160,900],[-730,960]],0x4c5c49);
- const coast=[[-15,0,160],[25,0,20],[38,0,-60],[88,0,-168],[122,0,-278],[135,0,-430]];
- const shore=curve(fixed,coast.map(p=>[p[0],-.04,p[2]]),0x8a987b,.35);
+ const landscape=makeLandscape(scene);root.userData.landscape=landscape;
  const rural=TELEGRAPH_ROUTE.map(p=>[p[0]-8,0,p[2]]);road(fixed,rural,5,{color:0x777362,markings:false});
- const rng=seedRandom(1859);
- for(let i=0;i<150;i++){
-  const z=-30-rng()*250,x=-75+rng()*95;
-  // Keep vegetation off the modeled line and road corridor.
-  if(x<-25||x>75)tree(fixed,x,z,i+1);
- }
- for(const [x,z] of [[-25,-72],[-10,-140],[20,-218],[55,-255]]){
-  building(fixed,{x:x-10,z:z-8,w:5,h:3.5,d:4,color:0x866b52});
-  box(fixed,0x65724b,[x-18,-.035,z-15],[18,.08,12]);
- }
  // Boston and Portland are separate built-up towns connected through rural
  // coastline. Both branch off the SAME line/road, not one shared office.
  for(const name of ['boston','portland']){
@@ -81,7 +51,7 @@ export function makeGeography(scene){
  // Project detailed static regional geometry onto the same Earth sphere.
  // Sea already projected; all other objects get a local surface offset.
  fixed.updateMatrixWorld(true);
- for(const child of [...fixed.children])if(child.geometry===seaGeo)child.userData.projected=true;
+
  fixed.traverse(o=>{if(!o.isMesh||o.userData.projected)return;
   if(o.userData.surface){const a=o.geometry.attributes.position;
    for(let i=0;i<a.count;i++){const p=o.localToWorld(new T.Vector3().fromBufferAttribute(a,i));a.setY(i,a.getY(i)+groundHeight(p.x,p.z));}a.needsUpdate=true;o.geometry.computeVertexNormals();
