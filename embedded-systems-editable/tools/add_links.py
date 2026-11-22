@@ -153,15 +153,52 @@ def link_urls(doc):
     return total
 
 
+def find_chapter_start_pages(doc):
+    """Scan the PDF to find the physical page where each chapter actually starts.
+
+    Chapters 1-30 use section-number headings (e.g. "1.1 ..."); chapters 31-57
+    use "CHAPTER X" headings. Returns dict: chapter_num -> physical page (1-indexed).
+    """
+    starts = {}
+    for n in range(1, doc.page_count + 1):
+        page = doc[n - 1]
+        text = page.get_text()
+        # Chapters 1-30: section heading like "X.1 " at start of a line
+        for ch in range(1, 31):
+            if ch in starts:
+                continue
+            if re.search(r'(?:^|\n)\s*' + str(ch) + r'\.1\s', text):
+                starts[ch] = n
+        # Chapters 31-57: "CHAPTER X |" or "CHAPTER X\n" heading near start
+        for ch in range(31, 58):
+            if ch in starts:
+                continue
+            m = re.search(r'CHAPTER\s+' + str(ch) + r'\s*[|\n]', text)
+            if m:
+                prefix = text[:m.start()].strip()
+                if len(prefix) < 200:
+                    starts[ch] = n
+    return starts
+
+
 def link_contents(doc, fmap):
-    """Add internal GoTo links for chapter titles and module headers."""
+    """Add internal GoTo links for chapter titles and module headers.
+
+    Uses find_chapter_start_pages() to locate the actual chapter content page
+    (not the module divider page that merely carries the chapter's folio).
+    """
+    starts = find_chapter_start_pages(doc)
     total = 0
     for page_no, chap_nums in CONTENTS_PAGES.items():
         page = doc[page_no - 1]
         for num, title, folio in CHAPTERS:
             if num not in chap_nums:
                 continue
-            target = fmap.get(str(folio))
+            # Prefer the actual chapter start page found by content scanning.
+            # Fall back to the folio map if scanning didn't find it.
+            target = starts.get(num)
+            if target is None:
+                target = fmap.get(str(folio))
             if target is None:
                 continue
             rects = page.search_for(title)
