@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 14
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 14 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Program Modelling}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Program modelling captures a program's behaviour as a model $\mathcal{M} = \langle S, s_0, \delta, O \rangle$ with state set $S$, initial state $s_0$, transition relation $\delta \subseteq S \times S$, and observation function $O: S \rightarrow \Sigma$ mapping states to observable outputs. Correctness is the property that all reachable states satisfy the specification, i.e., $\forall s \in \text{Reach}(s_0): O(s) \models \phi$.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is model fidelity versus analyzability. A detailed model captures timing and concurrency accurately but risks state-space explosion where $|\text{Reach}|$ grows exponentially with components. A coarse model is analyzable but omits the very timing properties real-time systems depend on. Abstraction and refinement let a tractable model be proven, then refined toward the implementation with preserved properties.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A model with 3 independent 8-bit counters has up to $256^3 = 16.7\,\text{M}$ states. Explicit reachability is feasible but expensive. If the counters are independent and only their sum is observed, an abstracted model over the sum (range $0..768$) has $769$ states and can be analyzed exhaustively, preserving the observed-output property while cutting the state space by four orders of magnitude.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item A program model is a state-transition system whose properties are checked over reachable states.\n\item Model fidelity and analyzability are in direct tension via state-space size.\n\item Abstraction and refinement let tractable models be proven and then mapped to the implementation.\n
+\end{itemize}}
+\clearpage

@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 4
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 4 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont SHARC DSP Architecture}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The SHARC (Super Harvard Architecture Single-Chip Computer) is a SIMD-oriented fixed-point/floating-point DSP. Its dual-harvest structure exposes two independent data paths, $A$ and $B$, each with its own register file, so a single instruction can operate on two data streams simultaneously: $[a,b] \rightarrow [f_A(a), f_B(b)]$.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The design intent is to sustain the multiply-accumulate (MAC) throughput that filtering requires. For an $N$-tap FIR filter, the cycles per sample are $C_{s} \approx N / m$, where $m$ is the number of parallel MAC units. SHARC's SIMD datapath doubles $m$, halving $C_s$ for the same clock, which directly doubles the achievable sample rate for a given filter order.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A 40-tap FIR filter on a single-MAC core at $300\,\text{MHz}$ needs $C_s \approx 40$ cycles/sample, capping the rate at $7.5\,\text{MS/s}$. A SHARC-style dual-MAC datapath needs $C_s \approx 20$ cycles/sample, doubling the rate to $15\,\text{MS/s}$ for the same clock and filter order, without changing the arithmetic precision.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item SIMD datapaths convert filter order into a throughput budget, not just a latency cost.\n\item Parallel MAC count $m$ is the lever that sets achievable sample rate for a given filter.\n\item DSP architectures optimize the inner loop that dominates signal-processing workloads.\n
+\end{itemize}}
+\clearpage

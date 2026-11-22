@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 39
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 39 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Module 3 worked problems and review}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Module 3 problems apply scheduling and synchronization analysis to concrete task sets. The method is consistent: extract each task's $C, T, D$, choose a scheduling policy, compute response times, and check deadlines. The review consolidates the principles so that the same procedure applies regardless of the specific task parameters.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off in problem design is pedagogical clarity versus realism. A clean problem isolates one principle; a realistic problem combines several, testing integration. Both are needed: isolated problems build the analytical skill, and integrated problems test whether the skill is applied coherently under combined constraints.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Given $\tau_1=(C=2,T=4,D=4)$, $\tau_2=(C=3,T=10,D=10)$ under RM. $U = 2/4+3/10 = 0.5+0.3 = 0.8$. RM bound for $n=2$ is $0.828$; $0.8 < 0.828$ suggests schedulable, but the bound is sufficient not necessary. Exact analysis: $R_1 = 2 \le 4$. $R_2 = 3 + \lceil R_2/4 \rceil 2$. Iterate: $R_2 = 3+2=5$; $R_2 = 3 + \lceil 5/4\rceil 2 = 3+4 = 7$; $R_2 = 3 + \lceil 7/4\rceil 2 = 3+4 = 7$; converged. $R_2 = 7 \le 10$, so $\tau_2$ meets its deadline and the set is schedulable, confirmed exactly.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item Module 3 problems reduce to response-time analysis under a chosen policy.\n\item Isolated problems build skill; integrated problems test coherent application.\n\item The utilization bound is a quick sufficient test; exact response-time analysis is the authoritative check.\n
+\end{itemize}}
+\clearpage

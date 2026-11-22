@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 51
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 51 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont System design: requirements and architectural design}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}System design begins with requirements $\mathcal{R}$ (functional, performance, safety, constraints) and produces an architecture $\mathcal{S}$ that satisfies them. The mapping is a function $\mathcal{D}: 2^{\mathcal{R}} \rightarrow \mathcal{S}$ such that every requirement $r$ is traceable to a design element and every element justifies its existence by a requirement. Architectural design decomposes the system into components and defines their interfaces.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is completeness versus feasibility. Enumerating every requirement produces a complete specification but risks over-constraining the architecture; a lean requirement set preserves design freedom but risks uncovered gaps. The design must balance requirement coverage against the architectural cost of satisfying each, with traceability ensuring no requirement is unaddressed.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A system requires $R_1$: response $<10\,\text{ms}$; $R_2$: operate at $-20$ to $85\,\circ\text{C}$; $R_3$: battery $>1$ year. The architecture selects a fast processor for $R_1$, industrial-grade components for $R_2$, and low-power modes for $R_3$. Each requirement maps to a design decision (traceability). If a requirement is unmet (e.g., the processor's cold-temperature performance), the architecture is revised, demonstrating that requirements drive, and are verified by, the architecture.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item System design maps requirements to an architecture with full traceability.\n\item Completeness and feasibility trade: over-specification constrains, under-specification gaps.\n\item Every requirement must trace to a design element and vice versa.\n
+\end{itemize}}
+\clearpage

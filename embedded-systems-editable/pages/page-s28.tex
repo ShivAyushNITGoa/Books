@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 28
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 28 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Formula Handbook}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A formula handbook is a collection of governing relations, each of the form $y = f(x_1, \dots, x_n; \theta)$ mapping inputs to outputs via parameters $\theta$. A formula is usable for design only if its domain of validity (the range of $x$ and $\theta$ for which $f$ is accurate) and its units are explicit; applying a formula outside its validity yields silently wrong results.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is generality versus accuracy. A handbook formula is a compact approximation valid under assumptions (linearity, small-signal, steady-state); a full model is accurate but unwieldy. The engineer's task is to select the least complex formula whose validity envelope contains the operating point, and to verify units and boundary conditions before substituting values.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Ohm's law $V = IR$ is valid for resistive, linear, instantaneous circuits. For a capacitor, $I = C \, dV/dt$ replaces it; using $V=IR$ on a capacitor is invalid. Applying $V=IR$ with $I=2\,\text{A}$, $R=5\,\Omega$ gives $V=10\,\text{V}$, correct within its domain. Substituting a capacitor's voltage into $V=IR$ would give a meaningless resistance, demonstrating that formula selection follows the component's physics, not convenience.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item A formula is a parametrized function valid only within an explicit domain and unit system.\n\item Choose the least complex formula whose validity envelope contains the operating point.\n\item Unit consistency and boundary conditions must be checked before any substitution.\n
+\end{itemize}}
+\clearpage

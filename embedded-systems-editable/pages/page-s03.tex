@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 3
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 3 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont ARM Processor Architecture}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The ARM processor is a load--store RISC architecture. The architectural state is the register file $R = \{r_0,\dots,r_{15}\}$, the program counter $P$, and the CPSR condition flags. Each instruction is a function $f: R \times P \rightarrow R' \times P'$ that operates only on registers, never directly on memory, except through load/store instructions.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The fixed 4-byte aligned instruction and the conditional execution of the ARM7/ARM9 families reduce branch overhead and improve pipeline efficiency, but introduce code-size/MIPS trade-offs. The Cortex-M family adds a Thumb-2 state that trades instruction width for code density. Pipeline depth $d$ sets the branch penalty: a mispredicted branch costs roughly $d$ cycles, motivating branch prediction or delay slots.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A Cortex-M4 executes a tight loop of 4 instructions at $72\,\text{MHz}$. With a 3-stage pipeline and no stalls, throughput is $72\,\text{M} / 4 = 18\,\text{MIPS}$. If each loop iteration has one 1-cycle load stall, effective throughput falls to $72\,\text{M} / 5 = 14.4\,\text{MIPS}$, a $20\%$ penalty attributable to memory latency, not the core.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item RISC load--store structure makes the core regular, pipelineable, and small.\n\item Instruction width and pipeline depth are the primary determinants of effective MIPS.\n\item Memory latency, not the ALU, usually limits real-world embedded throughput.\n
+\end{itemize}}
+\clearpage

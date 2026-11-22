@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 43
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 43 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont CAN bus: arbitration, frames and fault handling}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}CAN is a differential, multi-master serial bus using bit-wise arbitration on a dominant/recessive level. A frame has an arbitration field (identifier), a data field, and a CRC. A transmitting node that reads a recessive bit while it sent dominant loses arbitration and backs off. The bus is fault-tolerant: a node can detect and isolate its own faults, and the bus remains functional if a node fails.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is deterministic arbitration versus bandwidth. CAN's arbitration gives deterministic, collision-free access ordered by identifier priority, but the arbitration field consumes bandwidth. The payload is limited (up to 8 bytes standard), trading message size for the arbitration overhead. Fault handling adds diagnostics and the ability to shut down a faulty node, at the cost of protocol complexity.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Two nodes transmit simultaneously. Node A's identifier starts with a dominant bit, node B's with a recessive bit. On the first bit, B sees dominant on the bus while sending recessive, so B loses arbitration and backs off; A continues and completes its frame. This bit-wise arbitration is collision-free and deterministic: the higher-priority (lower identifier) frame always wins, with no time lost to collisions, at the cost of the identifier consuming bus time.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item CAN arbitration is bit-wise dominant/recessive, giving collision-free priority-ordered access.\n\item Arbitration determinism trades against bandwidth (the identifier field overhead).\n\item Built-in fault detection and node isolation give CAN its robustness in safety-critical use.\n
+\end{itemize}}
+\clearpage

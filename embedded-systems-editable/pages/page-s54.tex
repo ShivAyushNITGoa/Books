@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 54
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 54 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Architectural design of an ink-jet printer}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An ink-jet printer architecture comprises a print-head carriage, ink-delivery system, paper-feed mechanism, and a controller that rasterizes the page and timings the print. Correctness requires that the rasterization and carriage timing coordinate so that nozzles fire at the correct position and time, and that the ink-delivery maintains consistent drop volume.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is print speed versus resolution and reliability. Higher resolution requires more nozzles and finer drop control, increasing the data rate and timing precision; higher speed demands faster carriage motion, stressing the mechanics and requiring faster data delivery. The controller must sustain the data rate required by the chosen resolution and speed combination.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A printer at $600\,\text{dpi}$ with an $8\,\text{inch}$-wide carriage: each line has $600 \times 8 = 4800$ nozzle firings. At $100\,\text{lines/s}$ (speed), the data rate is $4800 \times 100 = 480{,}000\,\text{firings/s}$. If each firing needs a control word, the controller must deliver $480{,}000\,\text{words/s}$, setting the bandwidth requirement. Doubling resolution to $1200\,\text{dpi}$ doubles this to $960{,}000\,\text{words/s}$, showing how resolution and speed drive the controller's bandwidth budget.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item An ink-jet printer's controller must coordinate rasterization, carriage timing, and ink delivery.\n\item Print speed and resolution trade against the controller's data-rate budget and mechanics.\n\item The required firing rate sets the controller bandwidth for a given resolution and speed.\n
+\end{itemize}}
+\clearpage

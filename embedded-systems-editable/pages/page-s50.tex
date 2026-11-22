@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 50
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 50 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Design example: elevator controller}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An elevator controller is a real-time system with sensor inputs (floor requests, position), motor control outputs, and scheduling of car movement and door operation. The task set $\mathcal{T}$ includes a motion task, a scheduling/dispatch task, and sensor/input tasks, each with deadlines derived from passenger safety and responsiveness. Correctness requires that the dispatch and motion tasks meet deadlines under all request patterns.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is responsiveness versus safety and resource use. Aggressive scheduling minimizes waiting time but increases motor stress and energy; conservative scheduling is safe and efficient but slower. The design must separate safety-critical motion (hard deadlines, fail-safe behaviour) from convenience scheduling (soft deadlines), giving safety tasks higher priority and bounded response.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A motion task must complete a floor transit within $T=10\,\text{s}$ with $C=1\,\text{s}$ of control work per transit, so utilization $U_{\text{motion}} = 0.1$. A dispatch task scans requests every $1\,\text{s}$ with $C=0.1\,\text{s}$, $U_{\text{dispatch}} = 0.1$. Total $U = 0.2$, leaving ample margin. Assigning motion higher priority ensures safety-critical control is never delayed by the softer dispatch task, a priority decision justified by the hard-versus-soft deadline distinction.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item An elevator controller is a real-time system separating hard (safety) from soft (convenience) tasks.\n\item Responsiveness trades against safety, energy, and motor stress.\n\item Priority assignment follows deadline criticality: safety tasks preempt convenience tasks.\n
+\end{itemize}}
+\clearpage

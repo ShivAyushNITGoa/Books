@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 44
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 44 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Ethernet, TCP/IP and Internet-connected embedded systems}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An Internet-connected embedded system implements a TCP/IP stack: link (Ethernet), IP (routing), TCP (reliable transport), and application layers. Correctness requires that packets be framed, addressed, routed, and that TCP guarantee reliable, in-order delivery via sequence numbers and acknowledgments. The end-to-end latency is $L_{e2e} = L_{\text{wire}} + L_{\text{queue}} + L_{\text{proc}} + L_{\text{retrans}}$.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is connectivity and reliability versus resource cost and latency. Full TCP/IP gives robust, Internet-standard connectivity but is memory- and compute-intensive; a lightweight protocol (UDP, or a custom stack) is cheaper and lower-latency but sacrifices reliability guarantees. The embedded stack must be sized to the MCU's RAM and the application's latency budget.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A TCP connection over Ethernet with a $1\,\text{KB}$ payload: wire propagation $L_{\text{wire}}=2\,\text{ms}$, queueing $L_{\text{queue}}=1\,\text{ms}$, processing $L_{\text{proc}}=3\,\text{ms}$. With TCP's acknowledgement and no retransmission, $L_{e2e} = 6\,\text{ms}$. If the link is lossy and a retransmission occurs, $L_{e2e}$ increases by the RTT (~$4\,\text{ms}$) to $10\,\text{ms}$. UDP would avoid the retransmission latency but loses the reliability guarantee, a trade the application must accept explicitly.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item TCP/IP provides layered, reliable, Internet-standard connectivity via framing, routing, and ACKs.\n\item Connectivity and reliability trade against memory, compute, and latency.\n\item The stack must be sized to MCU resources and the application's latency budget.\n
+\end{itemize}}
+\clearpage

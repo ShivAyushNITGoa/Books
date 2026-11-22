@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 45
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 45 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont USB 2.0: host, device and transfer types}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}USB 2.0 defines a four-wire bus (VBUS, GND, D+, D-) with a host that schedules transactions to devices. Four transfer types — control, bulk, interrupt, and isochronous — trade reliability, latency, and bandwidth. A transaction's throughput depends on the transfer type and the bus's bit rate (480 Mb/s high-speed, 12 Mb/s full-speed, 1.5 Mb/s low-speed).}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is bandwidth versus guaranteed delivery and latency. Bulk transfers use error checking and retransmission for reliable data but have unbounded latency; isochronous transfers guarantee bandwidth and bounded latency but do not retransmit (dropping on error); interrupt transfers give bounded latency for small, infrequent data; control transfers handle configuration. The choice matches the device's data character to the transfer semantics.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A high-speed device at $480\,\text{Mb/s}$: bulk transfer achieves near-peak reliable throughput (good for a printer or mass-storage device); isochronous transfer reserves a fixed bandwidth with bounded latency (good for audio/video, which cannot tolerate retransmission delay but can tolerate occasional errors). Using bulk for audio would risk latency spikes from retransmissions; using isochronous for file storage would waste the retransmission guarantee the data needs.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item USB transfer types (control, bulk, interrupt, isochronous) trade reliability, latency, and bandwidth.\n\item The transfer type must match the data's character: reliability, latency, or bandwidth priority.\n\item USB 2.0's three speeds and four transfer types form a design space matched to device needs.\n
+\end{itemize}}
+\clearpage

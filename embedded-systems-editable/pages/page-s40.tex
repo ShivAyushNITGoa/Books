@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 40
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 40 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Distributed embedded architecture}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A distributed embedded architecture is a set of nodes $\mathcal{N} = \{n_1,\dots,n_k\}$ connected by a communication network $\mathcal{G}$, where each node runs a local task set and nodes coordinate through messages. Distributed correctness requires that the communication satisfy latency bounds $L_{ij}$ and that the global behaviour, defined by the message-passing relation, satisfy the system specification.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is distribution versus coordination overhead. Distributing computation increases aggregate throughput and fault tolerance but adds communication latency, synchronization, and failure modes (message loss, node failure, partial failure). The design must bound end-to-end latency $L_{e2e} = \sum \text{(compute + comm)}$ and handle partial failure through replication or timeout.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Two nodes coordinate a control loop. Local compute is $1\,\text{ms}$ each; the network adds $0.5\,\text{ms}$ each way. End-to-end latency for a request-response is $1 + 0.5 + 1 + 0.5 = 3\,\text{ms}$. If the control deadline is $4\,\text{ms}$, the distributed design meets it with $1\,\text{ms}$ margin. A single-node design would be $2\,\text{ms}$ (faster) but loses the fault-tolerance and throughput benefits; the distributed design's extra $1\,\text{ms}$ is the price of distribution.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item Distributed correctness is a property of the message-passing relation over nodes.\n\item Distribution trades throughput and fault tolerance against communication latency and complexity.\n\item End-to-end latency must be bounded and compared to the deadline, not just local compute.\n
+\end{itemize}}
+\clearpage

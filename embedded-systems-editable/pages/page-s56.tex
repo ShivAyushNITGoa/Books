@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 56
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 56 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Architectural design of personal digital assistants (PDAs)}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A PDA is a portable, battery-powered system integrating a CPU, memory, display, input, and wireless communication. Its architecture must balance a responsive user interface against a severe power budget and thermal constraint. Correctness requires that the system remain responsive within its power-constrained operating modes and that data be preserved across sleep/wake cycles.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is capability versus battery life and form factor. A powerful CPU and large display give a rich UI but drain the battery quickly; aggressive power management (clock gating, sleep modes, low-power components) extends life but adds complexity and can hurt responsiveness. The architecture is a careful balance of compute capability against the energy per operation.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A PDA has a $1000\,\text{mAh}$ battery. A full-speed CPU at $1\,\text{W}$ would drain it in $1000\,\text{mAh} \times 3.7\,\text{V} / 1\,\text{W} \approx 3.7\,\text{h}$. With clock gating and sleep modes reducing average power to $0.1\,\text{W}$ during idle and $0.5\,\text{W}$ during active use (average $0.2\,\text{W}$), battery life extends to $1000 \times 3.7 / 0.2 \approx 18.5\,\text{h}$. The power-management architecture is the dominant factor in battery life, more than raw CPU speed.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item A PDA's architecture balances UI responsiveness against a severe power and thermal budget.\n\item Capability trades against battery life; power management is the dominant design lever.\n\item Average power, set by operating modes, determines battery life more than peak capability.\n
+\end{itemize}}
+\clearpage

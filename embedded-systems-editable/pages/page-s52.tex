@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 52
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 52 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Architectural design of a PBX system}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A PBX (Private Branch Exchange) is a telephone system that switches calls between internal extensions and the outside PSTN. Its architecture comprises a call-control processor, a switching fabric, line/trunk interfaces, and a management subsystem. The call state is a finite-state machine, and call correctness requires that the control logic satisfy the call-state transition specification for every signal sequence.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is capacity versus reliability and complexity. A centralized call-control processor is simple to reason about but becomes a single point of failure and a capacity bottleneck; a distributed, replicated control improves availability and capacity but adds synchronization and consistency complexity. The switching fabric must deliver the required aggregate call bandwidth.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A PBX must support $N=100$ concurrent calls. Each call uses $64\,\text{kb/s}$ (DS0). The switching fabric must handle $100 \times 64 = 6.4\,\text{Mb/s}$ aggregate. A single control processor handling call setup at, say, $1000$ setups/s with $C=1\,\text{ms}$ each has utilization $1.0$, at the limit; adding call-hold and feature processing would overload it, justifying either a faster processor or distributed control to meet capacity and availability.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item A PBX's call control is a finite-state machine over line and trunk signals.\n\item Centralized control is simple but a bottleneck and single point of failure; distributed control trades complexity for capacity and availability.\n\item The switching fabric must deliver the aggregate bandwidth of all concurrent calls.\n
+\end{itemize}}
+\clearpage

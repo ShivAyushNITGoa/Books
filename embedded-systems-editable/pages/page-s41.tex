@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 41
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 41 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont I2C bus: addressing, transactions and limits}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}I2C is a two-wire (SDA, SCL) serial bus with multi-master arbitration. A transaction is a sequence of start, address, read/write, data, and stop conditions. Addressing uses a 7-bit (or 10-bit) device address; arbitration resolves multi-master contention by SDA line-wise, where a master that drives a 1 while the line is pulled low loses. The bus bandwidth is $B = f_{SCL} \cdot \frac{8}{10}$ (8 data bits plus start/stop overhead).}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is simplicity versus speed and distance. I2C's open-drain design with pull-ups is simple and robust over short board-level distances, but the RC rise time limits speed and bus length. Capacitive load $C_b$ and pull-up $R_p$ set a time constant $\tau = R_p C_b$; higher speed needs lower $R_p$, which increases current and reduces noise margin. The maximum data rate and bus capacitance are bounded by this RC limit.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}With $R_p=4.7\,\text{k}\Omega$ and $C_b=100\,\text{pF}$, $\tau = 4.7\,\text{k} \times 100\,\text{pF} = 470\,\text{ns}$. For $f_{SCL}=100\,\text{kHz}$ (period $10\,\mu\text{s}$), the rise time is a small fraction of the period and the bus is reliable. For $f_{SCL}=400\,\text{kHz}$ (period $2.5\,\mu\text{s}$), $\tau$ is a larger fraction, degrading the signal; reducing $R_p$ to $1\,\text{k}\Omega$ lowers $\tau$ to $100\,\text{ns}$ but raises steady-state current and lowers noise margin.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item I2C arbitration is line-wise on SDA; transactions use start/address/data/stop conditions.\n\item Open-drain plus pull-up gives simple, robust short-distance communication at RC-limited speed.\n\item Speed, bus capacitance, and noise margin are coupled through the pull-up/RC trade.\n
+\end{itemize}}
+\clearpage

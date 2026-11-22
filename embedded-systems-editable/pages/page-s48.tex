@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 48
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 48 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Communication analysis and network performance}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Network performance analysis characterizes a network by its bandwidth $B$, latency $L$, jitter $J$, and reliability $R$. For a bus or network, the utilization is $U = \lambda / \mu$ where $\lambda$ is the offered load and $\mu$ the service rate; stability requires $U < 1$. End-to-end latency includes propagation, transmission, queueing, and processing components.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is throughput versus latency and determinism. Maximizing throughput (running the network near saturation, $U \to 1$) minimizes aggregate time but makes latency unbounded and non-deterministic due to queueing. For real-time systems, operating at moderate utilization bounds queueing latency and jitter, sacrificing some throughput for predictability.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A network with service rate $\mu = 1000\,\text{msg/s}$ and offered load $\lambda = 800\,\text{msg/s}$ has $U = 0.8$. Queueing theory (M/D/1) gives mean queueing delay $W_q = \lambda / (2\mu(\mu - \lambda)) = 800 / (2 \cdot 1000 \cdot 200) = 0.002\,\text{s} = 2\,\text{ms}$. At $\lambda = 950\,\text{msg/s}$, $U = 0.95$ and $W_q = 950/(2 \cdot 1000 \cdot 50) = 0.0095\,\text{s} = 9.5\,\text{ms}$, a $4.75\times$ latency increase for a $15\%$ load increase, showing why real-time networks avoid saturation.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item Network performance is bandwidth, latency, jitter, and reliability, governed by utilization stability.\n\item Throughput and determinism trade: near-saturation gains throughput but explodes latency.\n\item Queueing analysis quantifies the latency penalty of operating near capacity.\n
+\end{itemize}}
+\clearpage

@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 42
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 42 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont SPI and serial communication interfaces (SCI)}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}SPI is a synchronous, full-duplex, master-slave serial bus with a clock (SCLK), two data lines (MOSI, MISO), and a chip-select per slave. The master generates SCLK and shifts one bit per clock, so throughput is $B = f_{SCLK} \cdot \frac{n}{n}$ (one bit per clock, $n$ bits per transaction). SCI (UART) is asynchronous, framing each byte with start/stop bits, giving $B = f_{\text{baud}} / (10 \text{ or } 11)$ bits per baud.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is speed and simplicity versus pin count and wiring. SPI is fast and simple but uses one chip-select pin per slave and a shared clock; SCI needs no clock but is slower and requires matching baud rates. SPI's synchronous nature gives predictable timing; SCI's asynchronous nature requires baud-rate synchronization and is robust to no shared clock but slower.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}SPI at $f_{SCLK}=10\,\text{MHz}$ transfers $10\,\text{Mbit/s}$ = $1.25\,\text{MB/s}$. A UART at $115{,}200\,\text{baud}$ with 10 bits per byte transfers $11{,}520\,\text{B/s}$ = $11.5\,\text{KB/s}$, about 100 times slower. SPI suits on-board high-speed sensor/memory access; UART suits board-to-board or terminal links where a clock line is undesirable. The choice reflects the speed-versus-wiring trade.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item SPI is synchronous full-duplex (bit per clock); SCI/UART is asynchronous (start/stop framing).\n\item SPI trades pin count for speed; SCI trades speed for simpler wiring without a clock.\n\item Synchronous timing is predictable; asynchronous needs baud-rate matching but no clock line.\n
+\end{itemize}}
+\clearpage

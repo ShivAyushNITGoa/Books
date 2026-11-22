@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 13
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 13 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Embedded Design Life Cycle (EDLC)}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The Embedded Design Life Cycle is the sequence of phases $\mathcal{L} = \{\text{req}, \text{spec}, \text{design}, \text{impl}, \text{test}, \text{deploy}, \text{maintain}\}$ with gates $G_i$ between them. Each phase produces a verifiable artifact, and a gate passes only if the artifact satisfies its acceptance criteria $A_i$. The life cycle is a function mapping requirements to a maintained system through verified artifacts.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is rigor versus schedule. A waterfall-style EDLC front-loads verification and reduces rework but delays executable artifacts; an iterative/incremental EDLC delivers executable increments early and absorbs change, at the cost of more process overhead per increment. The cost of a defect found at phase $k$ is roughly $C_{\text{defect}}(k) \propto C_0 \cdot r^{k}$, so early verification is exponentially cheaper.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A defect found in requirements costs about $1\times$ to fix, in design $5\times$, in implementation $10\times$, in testing $50\times$, and after deployment $200\times$ (the classic defect-cost ratio). Investing $10\times$ more in requirements review that catches one defect before design saves $5-10\times$ versus catching it in implementation, making early verification the dominant economic lever.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item EDLC is a verified-artifact pipeline; each gate is a cost-control point.\n\item Defect-fix cost grows exponentially with the phase in which it is found.\n\item Iterative delivery trades process overhead for earlier executable feedback and lower rework risk.\n
+\end{itemize}}
+\clearpage

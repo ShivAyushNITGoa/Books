@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 24
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 24 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont FPGA}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An FPGA is a reconfigurable array of logic blocks, routing resources, and I/O, programmed by a bitstream that sets the configuration of each configurable logic block (CLB) and interconnect. The architecture is a 2-D mesh $\mathcal{G} = (V, E)$ where $V$ are CLBs and $E$ the routing, and a design is a mapping of the circuit's netlist onto $\mathcal{G}$.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is flexibility versus efficiency and power. An FPGA can implement any synchronous circuit, giving maximum design flexibility and short time-to-prototype, but pays area, routing, and power overhead versus a fixed ASIC. The FPGA's efficiency is captured by the utilization $U = A_{\text{used}}/A_{\text{total}}$ and the achievable clock $f_{\text{max}}$, which are limited by routing congestion.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An FPGA has $100{,}000$ LUTs; a design uses $30{,}000$, giving $U = 30\%$. If routing congestion limits $f_{\text{max}}$ to $150\,\text{MHz}$, the FPGA delivers $30{,}000 \times 150\,\text{M} = 4.5\,\text{GLUTOPS}$. An equivalent ASIC could run at $500\,\text{MHz}$ in the same logic, delivering $15\,\text{GLUTOPS}$ at far lower power and area, but requires a manufacturing run and offers no post-deployment reconfiguration.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item An FPGA is a reconfigurable logic-and-routing mesh; a design is a netlist mapping onto it.\n\item Flexibility, efficiency, and power trade against each other: FPGA is flexible but inefficient.\n\item Utilization and achievable clock, set by routing congestion, determine FPGA throughput.\n
+\end{itemize}}
+\clearpage

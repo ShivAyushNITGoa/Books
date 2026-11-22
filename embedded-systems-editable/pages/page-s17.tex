@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 17
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 17 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont DAC}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A Digital-to-Analog Converter maps an $N$-bit code $d$ to an analog output $v = d \cdot q$ where $q = V_{\text{FS}} / 2^N$ is the resolution step. The DAC's accuracy is limited by the step linearity (integral and differential nonlinearity, INL/DNL), and a monotonic DAC requires $\text{DNL} \le 1\,\text{LSB}$.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is update rate versus resolution and glitch energy. A binary-weighted DAC is fast but suffers from large resistor ratios and glitches at major code transitions; a R-2R ladder achieves better linearity with a manageable resistor set but has a settling-time limit set by the output RC. The conversion time $t_s$ and the settling time set the maximum update rate $f_u \le 1/t_s$.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An 8-bit DAC with $V_{\text{FS}}=5\,\text{V}$ has $q = 5/256 = 19.5\,\text{mV}$. A code change from $127$ to $128$ should produce a $19.5\,\text{mV}$ step; if the DNL is $0.5\,\text{LSB}$, the actual step is between $9.8$ and $29.3\,\text{mV}$. If the settling time is $2\,\mu\text{s}$, the maximum update rate is $1/2\,\mu\text{s} = 500\,\text{kHz}$. Exceeding this rate causes the output to lag, corrupting the analog waveform.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item DAC output is $d \cdot q$; linearity (INL/DNL) bounds accuracy, monotonicity requires DNL $\le 1$.\n\item Architecture trades update rate, resolution, and glitch energy.\n\item Settling time, not just code width, sets the usable update rate.\n
+\end{itemize}}
+\clearpage

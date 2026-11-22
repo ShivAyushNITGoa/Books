@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 23
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 23 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont CODEC}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A CODEC (coder-decoder) converts between an analog signal and a compressed digital representation, or between two digital formats. The encoder maps input samples $x[n]$ to a bitstream $b[n]$; the decoder reconstructs $\hat{x}[n]$. Reconstruction error is the quantization/compression error $e[n] = x[n] - \hat{x}[n]$, characterized by the signal-to-noise ratio $\text{SNR} = 10\log_{10}(P_x/P_e)$.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is compression ratio versus quality and complexity. Higher compression removes more redundancy (smaller bitrate) but increases quantization noise and artifacts; lossless coding gives perfect reconstruction but no bitrate reduction. The rate-distortion function $R(D)$ formalizes the minimum rate $R$ needed to achieve distortion $D$; operating near $R(D)$ is optimal.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A speech CODEC encodes 16-kHz audio. Uncompressed 16-bit PCM needs $16{,}000 \times 16 = 256\,\text{kbps}$. A CODEC achieving $8\,\text{kbps}$ is a 32:1 compression. If the SNR drops from the PCM's $98\,\text{dB}$ to $35\,\text{dB}$, the distortion is still intelligible for speech, demonstrating that perceptual redundancy, not just sample redundancy, is being exploited. The rate-distortion trade is the CODEC's central design line.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item A CODEC's quality is measured by the reconstruction error's SNR.\n\item Compression ratio, quality, and complexity form a three-way trade captured by $R(D)$.\n\item Perceptual coding exploits redundancy that sample-level metrics alone would not justify.\n
+\end{itemize}}
+\clearpage

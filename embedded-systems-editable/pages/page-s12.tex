@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 12
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 12 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Hybrid Architectures}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A hybrid architecture combines two or more computational paradigms, e.g., a general-purpose processor (GPP) plus a DSP or an FPGA fabric, described by the partition $\mathcal{P} = \{P_{\text{gpp}}, P_{\text{dsp}}, P_{\text{fpga}}\}$ where each partition $P_k$ is assigned a subset of the function set $\mathcal{F}$. Correctness requires that inter-partition communication satisfy both functional and timing interfaces.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is flexibility versus efficiency. A GPP is maximally flexible but least efficient; an FPGA is efficient for bit-level and parallel data but costly in area and power per operation; a DSP is efficient for arithmetic-heavy loops. The partitioning objective minimizes $C = \sum_k (\alpha_k A_k + \beta_k P_k + \gamma_k L_k)$ where $A, P, L$ are area, power, and latency of each partition, and the communication overhead between partitions is added explicitly.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A filter is partitioned: 80\% of the MACs on a DSP, 20\% of control on a GPP, with a shared SRAM. The DSP does $800\,\text{MAC/sample}$ at $1\,\text{W}$; the GPP does control at $0.2\,\text{W}$. Total power $1.2\,\text{W}$, area $A_{\text{dsp}}+A_{\text{gpp}}+A_{\text{sram}}$. If the whole filter moved to the GPP, power would rise to $4\,\text{W}$ but area would fall and flexibility increase. The hybrid wins on power at the cost of partitioning complexity.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item Hybrid architectures trade partitioning complexity for efficiency across paradigms.\n\item Each paradigm (GPP, DSP, FPGA) has a distinct efficiency profile; matching function to paradigm is the goal.\n\item Inter-partition communication cost must be counted, not ignored, in the partition objective.\n
+\end{itemize}}
+\clearpage

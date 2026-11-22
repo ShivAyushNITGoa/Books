@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 2
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 2 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Embedded System Architecture}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An embedded architecture is described by the memory--CPU--I/O interconnect triple $\langle \mathcal{M}, \mathcal{C}, \mathcal{B} \rangle$ where $\mathcal{M}$ is the memory hierarchy, $\mathcal{C}$ the processor core with its datapath and control, and $\mathcal{B}$ the bus fabric joining them. Architectural correctness requires that every memory access resolve to a unique, correctly-typed location within its declared timing window.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The key structural trade-off is between throughput and determinism. A wide, shared bus maximizes bandwidth but introduces arbitration latency and non-determinism; point-to-point interconnects (e.g., AXI) increase determinism and scalability at the cost of routing area. The design equation balances bandwidth demand $B_d = \sum_i r_i w_i$ against the bus service time $T_s$; if $B_d \cdot T_s > 1$ the bus is a bottleneck.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A core reads a 32-bit word from SRAM at $f_{clk}=80\,\text{MHz}$. The SRAM has a 2-cycle access latency. The sustainable read bandwidth is $B = 32\,\text{bit} \times 80\,\text{MHz} / 2 = 1.28\,\text{Gbps}$. If two masters each demand $0.9\,\text{Gbps}$, total demand $1.8\,\text{Gbps} > 1.28\,\text{Gbps}$: the bus saturates and a wider/faster memory or a second bank is required.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item Architecture is the allocation of function across memory, compute, and interconnect under a timing budget.\n\item Bandwidth demand must be summed across all masters and compared to the service-rate ceiling before committing to a bus width.\n\item Determinism is purchased with interconnect design, not with software alone.\n
+\end{itemize}}
+\clearpage

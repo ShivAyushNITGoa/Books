@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 35
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 35 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Synchronization: critical sections, mutexes and semaphores}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Synchronization protects shared resources from concurrent access. A critical section is a code region accessing a shared resource; mutual exclusion requires that at most one thread executes it at a time. A mutex provides owned locking (a thread must own the lock to release it); a semaphore provides counting synchronization. The critical requirement is absence of deadlock: the lock-ordering graph must be acyclic.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is mutual exclusion strength versus priority inversion and overhead. Disable-interrupts is the strongest but longest blocking; a mutex with priority inheritance bounds inversion but adds overhead; a semaphore is lighter but does not inherently prevent deadlock. Priority inversion occurs when a low-priority task holds a lock needed by a high-priority task, blocking the high-priority task behind the low one indefinitely without inheritance.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Thread L (low) locks mutex M, then thread H (high) preempts and blocks on M. Without priority inheritance, H waits for L to finish, but if a medium-priority thread M preempts L, H is blocked indefinitely behind M — unbounded priority inversion. With priority inheritance, L temporarily inherits H's priority, runs to completion, releases M, and H resumes, bounding the inversion to L's remaining critical-section time.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item Mutual exclusion requires that the lock-ordering graph be acyclic (no deadlock).\n\item Locking strength trades against priority inversion and overhead.\n\item Priority inheritance/ceiling protocols bound priority inversion to the critical-section time.\n
+\end{itemize}}
+\clearpage

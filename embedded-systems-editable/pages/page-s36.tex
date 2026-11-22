@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 36
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 36 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Message queues, pipes and event signalling}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Inter-task communication passes data or events between tasks. A message queue is a FIFO buffer $\mathcal{Q}$ of capacity $N$; a producer enqueues and a consumer dequeues. A pipe is a unidirectional channel; event signalling is a non-carrying notification. Correct communication requires that producers never exceed the queue capacity and that consumers never read an unready item, with blocking or overflow defined by the semantics.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is data carrying versus overhead and backpressure. A queue carries data with copy overhead and requires capacity management; a pipe is lighter but unidirectional; a signal carries no data and is the lightest but cannot convey state. Queues provide backpressure (producer blocks when full) that bounds memory use but can stall the producer; signals avoid stalling but lose information if the consumer is not ready.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A queue of capacity $N=8$ messages, each $4\,\text{B}$, uses $32\,\text{B}$. A producer at $1000\,\text{msg/s}$ and a consumer at $800\,\text{msg/s}$: the queue fills at $200\,\text{msg/s}$, reaching capacity in $8/200 = 0.04\,\text{s}$. After that, the producer blocks (backpressure), throttling it to $800\,\text{msg/s}$ — the desired rate matching. The queue's bounded size prevents unbounded memory growth and naturally rate-matches producer to consumer.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item Queues carry data with backpressure; signals notify without carrying state.\n\item Carrying capacity trades against overhead and the need for backpressure.\n\item Bounded queues provide natural rate-matching and memory-use control.\n
+\end{itemize}}
+\clearpage

@@ -1,0 +1,28 @@
+% Supplement: Deep Analysis for Chapter 57
+% No printed folio -> excluded from the folio->physical link map automatically.
+\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
+\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 57 \,\textbullet\, DEEP ANALYSIS}}
+\vspace{0.4em}
+\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Comparative design review and system verification}
+\vspace{0.2em}
+\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
+\vspace{0.6em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A comparative design review evaluates candidate architectures against the requirements and selects one. Verification then confirms that the selected design satisfies every requirement, formally $\forall r \in \mathcal{R}: \text{Design} \models r$. The review is a structured comparison $\mathcal{C}$ over criteria, and verification is the evidence that closes each requirement's traceability.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is review thoroughness versus schedule. A deep review of many candidates is thorough but time-consuming; a shallow review is fast but risks selecting an architecture that later fails verification. The review and verification are complementary: the review selects under uncertainty, and verification eliminates the residual uncertainty with concrete evidence, with the cost of a defect found in review versus verification reflecting the same exponential principle as the life cycle.}
+\vspace{0.5em}
+\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Three architectures are reviewed on performance, power, cost, and risk (weights $0.3, 0.25, 0.25, 0.2$). Scores: A = $0.8, 0.7, 0.6, 0.7$; B = $0.7, 0.8, 0.7, 0.6$; C = $0.6, 0.9, 0.8, 0.5$. Weighted: A = $0.3(0.8)+0.25(0.7)+0.25(0.6)+0.2(0.7) = 0.70$; B = $0.3(0.7)+0.25(0.8)+0.25(0.7)+0.2(0.6) = 0.71$; C = $0.3(0.6)+0.25(0.9)+0.25(0.8)+0.2(0.5) = 0.71$. B and C tie; verification evidence (e.g., measured power) breaks the tie, confirming B, and closes each requirement's traceability.}
+\vspace{0.5em}
+\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
+\vspace{0.25em}
+\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
+\begin{itemize}\itemsep2pt
+\item A design review is a structured comparison; verification is the evidence that each requirement is met.\n\item Review thoroughness trades against schedule; the two are complementary, not substitutes.\n\item Ties in comparison are resolved, and requirements closed, by verification evidence, not by assumption.\n
+\end{itemize}}
+\clearpage
