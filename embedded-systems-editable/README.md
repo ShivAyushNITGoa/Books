@@ -1,0 +1,30 @@
+# Embedded Systems Design — editable reconstruction (restarted)
+
+**Work in progress.** This is a new reconstruction from the original PDF, not the missing previous project. The original remains unchanged. This first checkpoint covers physical PDF pages 1–20 only, not the full 350 pages; page files 21–350 and the previously corrected PDF have not been restored. Source findings and priorities are in `../book-technical-audit/REPORT.md`.
+
+## What is editable
+
+`pages/page-NNN.tex` contains positioned text spans extracted from physical page NNN. Change the text there; positions and font sizes use PDF big points. The `artwork/` PNG for each page contains flattened graphics after extraction of PDF text; it is **not** a fully editable diagram or an independently sourced image. Text baked into an image remains part of the image, and page 1 has no extractable text. The fixed-position layout preserves a starting point, not semantic structure: long edits will not reflow and may overlap other lines. Convert important sections and diagrams to semantic LaTeX and editable vector artwork during review. Image attribution and licensing remain as in the source and require review.
+
+## Build
+
+Install XeLaTeX with `fontspec`, `geometry`, `graphicx`, `xcolor`, `eso-pic` and the **DejaVu Sans** font. From this directory:
+
+```sh
+xelatex -halt-on-error -interaction=nonstopmode main.tex
+xelatex -halt-on-error -interaction=nonstopmode main.tex
+```
+
+**Build status:** an actual XeLaTeX build has not been run in the current environment, which has no TeX engine and cannot access the GitHub release-asset or TeX package hosts. No compiled preview is supplied or claimed. Check the log for missing glyphs, render all pages visually, and fix positioning before using this output. The original's links and bookmarks are **not yet recreated**. Do not replace the original or rely on this checkpoint as a complete book.
+
+## Editorial decisions in this checkpoint
+
+- Physical page 8 contains overlapping original and later replacement versions of the contents; extracted text from the later layer is retained, while the older layer is omitted. Its listed folios and all destinations still need a cross-reference audit. Background shapes from both layers may remain and need visual review.
+- Physical page 14 overlays an incomplete paragraph with a later complete replacement. The obsolete two lines have been omitted; the later replacement is retained. This is an editorial choice, not a new verified technical claim.
+- Other spans are automated transcriptions; overlapped/obscured text, missing glyphs, reading order, equations, figures and content accuracy have **not** been fully checked. In particular, changes listed in the audit for later pages have not yet been applied.
+
+## Reproducibility and safe editing
+
+`tools/extract_first_batch.py` was run with PyMuPDF against the source SHA-256 pinned in the script. It refuses to overwrite existing page sources or artwork, protecting editorial changes. Its output is a raw starting point: never replace reviewed pages with a fresh extraction without merging their edits. `tools/check_checkpoint.py` performs structural checks only; it cannot establish visual fidelity or correctness.
+
+Next: obtain a working XeLaTeX environment; build and inspect all 20 pages against the source, fix text/graphics and restore links; then add further batches, applying and testing the audit's safety-critical corrections and recording each change. Commit and push each validated batch on the current branch.
