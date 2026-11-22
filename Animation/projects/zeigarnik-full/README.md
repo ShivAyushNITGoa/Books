@@ -15,6 +15,7 @@ The narration retells the historical report of roughly doubled recall in the ori
 - `scene.js` / `index.html`: three.js scenes and composited Hindi captions. `window.setT(t)` advances the scene deterministically for rendering.
 - `sfx_mix.py`: decodes `media/narration_original.mp3`, applies 1.15× `atempo` and writes `media/mix_full.wav`.
 - `render.mjs`: Playwright / Chromium stills and offline H.264 + AAC exporter, with frame count and browser error checks.
+- `qa.py`: validates final metadata, decodes all frames, measures audio levels and records the SHA-256 digest.
 - `script-hi.txt`: the voiceover script; `media/` and `output/` are ignored, so the selected voice track must be supplied separately in a clean checkout.
 
 Install Node dependencies with `npm ci` in `editing/three-demo` and Python packages `numpy`, `scipy`, `imageio-ffmpeg`. Place the selected voice-05 original narration at `media/narration_original.mp3`. Then:
@@ -24,6 +25,7 @@ python3 Animation/projects/zeigarnik-full/sfx_mix.py
 node Animation/projects/zeigarnik-full/render.mjs --stills
 node Animation/projects/zeigarnik-full/render.mjs --benchmark
 node Animation/projects/zeigarnik-full/render.mjs
+python3 Animation/projects/zeigarnik-full/qa.py
 ```
 
 The image stream is JPEG quality 97, encoded into H.264 CRF 18 yuv420p with AAC stereo, 192 kb/s. The renderer uses the browser's 1440×2560 drawing buffer, independent of preview window size. It uses sequential chronological rendering; arbitrary out-of-order seeking is not separately certified.
