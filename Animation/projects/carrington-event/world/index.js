@@ -46,8 +46,8 @@ export function buildWorld(scene){
   curve(duct,[route[3],[570+dx,groundHeight(570,160)+.1,160],bend,terminal],0x657c75,.032);
  }
  batch(duct);
- return {roots,systems,actors,regional,update(t,camera){
-  const telemetry=[];regional.update(t);geography.userData.landscape.update(t,camera);
+ return {roots,systems,actors,regional,update(t,camera,attention){
+  const telemetry=[];regional.update(t);geography.userData.landscape.update(t,camera,attention);
   const active=stages.find(s=>t<s.end)||stages.at(-1);
   const planetAltitude=Math.hypot(camera[0],camera[1]+PLANET_RADIUS,camera[2])-PLANET_RADIUS;
   const spaceDiagram=planetAltitude>12000;

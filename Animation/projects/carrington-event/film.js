@@ -18,7 +18,7 @@ const key=new T.DirectionalLight(0xffd9ad,2.5);key.position.set(-20,45,25);scene
 const fill=new T.DirectionalLight(0x96cde3,1.1);fill.position.set(30,15,-30);scene.add(fill);
 let world,narration,time=0,playing=false,cc=params.get('captions')!=='off';
 function render(t){
- time=clamp(t,0,DURATION);const c=cameraAt(time),data=world.update(time,c.position);
+ time=clamp(t,0,DURATION);const c=cameraAt(time),data=world.update(time,c.position,c.target);
  const toObservatory=Math.hypot(...c.position.map((v,i)=>v-PLACES.redhill[i])),daylight=clamp(1-(toObservatory-100)/350);
  scene.background.copy(nightSky).lerp(daySky,daylight);scene.fog.color.copy(scene.background);scene.getObjectByName('starfield').material.opacity=.8*(1-daylight);
  const altitude=c.position[1];scene.fog.near=altitude>5000?3000000:500;scene.fog.far=altitude>5000?5000000:3400;camera.near=altitude>5000?20:.08;camera.updateProjectionMatrix();

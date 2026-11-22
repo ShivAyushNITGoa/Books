@@ -122,7 +122,7 @@ export function makeHarbour(parent,{start,end,final=false}){
  box(fixed,0x142e44,[0,-.09,-13],[100,.1,25]);
  for(let i=0;i<20;i++)box(fixed,i%2?0x273f4b:0x60757a,[-38+i*4,.02,4],[3.94,.07,13]);
  for(const x of [-30,-20,-10,0,10,20,30]){
-  fence(fixed,x,-4,8);lamp(fixed,x,3);tree(fixed,x+3,5,x+80,true);
+  fence(fixed,x,-4,8);lamp(fixed,x,3);const palm=tree(fixed,x+3,7.5,x+80,true);palm.scale.y=1.35;
  }
  for(let i=0;i<5;i++)building(fixed,{x:-28+i*13,z:12,w:6,h:4+i%2*2,d:5,color:[0x9e7463,0x647d86,0xa1906f][i%3]});
  // Station-built hulls, decks, cabins, rigging and sewn/billowed sails.

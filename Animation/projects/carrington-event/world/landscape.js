@@ -1,5 +1,5 @@
 import {T,group,box,tube,ball,segment,batch,material,building,fence,lamp} from './common.js';
-import {LAND_REGIONS,landAt,elevation,surfaceHeight,terrainColor,terrainStep,developmentMask,corridorDistance,noise,hash,TERRAIN_QUALITY,terrainVertexHeight} from './terrain.js';
+import {LAND_REGIONS,landAt,elevation,surfaceHeight,terrainColor,terrainStep,developmentMask,corridorDistance,noise,hash,TERRAIN_QUALITY,terrainVertexHeight,FARM_SITES} from './terrain.js';
 import {PLACES,groundHeight,PLANET_RADIUS} from './spatial.js';
 import {seedRandom,smooth} from '../engine/math.js';
 
@@ -53,7 +53,7 @@ function treeGeometry(type,far=false){
 function makeForests(root){
  const rng=seedRandom(4201859),bins=new Map(),records=[];
  function add(x,z,size,species){
-  const land=landAt(x,z);if(land.distance<20)return;
+  const land=landAt(x,z);if(land.distance<20||FARM_SITES.some(p=>Math.hypot(x-p[0],z-p[1])<31))return;
   const key=`${Math.floor(x/320)}:${Math.floor(z/320)}:${species}`;
   if(!bins.has(key))bins.set(key,{species,items:[]});bins.get(key).items.push({x,z,size,angle:rng()*Math.PI*2});records.push({x,z,species});
  }
@@ -80,14 +80,14 @@ function makeForests(root){
    add(px,pz,.9+rng()*1.1,cz>500?(rng()<.45?6:4):Math.floor(rng()*6));
   }
  }
- const geometries=TREE_SPECIES.map((_,i)=>treeGeometry(i)),farGeometries=TREE_SPECIES.map((_,i)=>treeGeometry(i,true)),mat=new T.MeshStandardMaterial({vertexColors:true,roughness:1}),matrix=new T.Object3D(),meshes=[];
+ const geometries=TREE_SPECIES.map((_,i)=>treeGeometry(i)),farGeometries=TREE_SPECIES.map((_,i)=>treeGeometry(i,true)),mat=new T.MeshLambertMaterial({vertexColors:true}),matrix=new T.Object3D(),meshes=[];
  for(const bin of bins.values()){
   const mesh=new T.InstancedMesh(geometries[bin.species],mat,bin.items.length);mesh.name='woodland:'+TREE_SPECIES[bin.species];
   bin.items.forEach((p,i)=>{matrix.position.set(p.x,surfaceHeight(p.x,p.z)-.08,p.z);matrix.rotation.set(0,p.angle,0);const s=p.size*(bin.species===5?.55:1);matrix.scale.set(s,s,s);matrix.updateMatrix();mesh.setMatrixAt(i,matrix.matrix);mesh.setColorAt(i,new T.Color().setScalar(.82+hash(p.x,p.z)*.28));});
-  mesh.computeBoundingSphere();root.add(mesh);
+  mesh.computeBoundingSphere();mesh.userData.sourceMatrices=new Float32Array(mesh.instanceMatrix.array);mesh.userData.sourceColors=new Float32Array(mesh.instanceColor.array);mesh.userData.treeSpheres=bin.items.map(p=>[p.x,surfaceHeight(p.x,p.z)+p.size*3,p.z,p.size*8]);mesh.frustumCulled=false;root.add(mesh);
   // Identical tree positions, height, species and crown clusters. Only distant
   // tessellation/hidden twig detail changes once trees occupy a few pixels.
-  const far=new T.InstancedMesh(farGeometries[bin.species],mat,mesh.count);far.instanceMatrix=mesh.instanceMatrix;far.instanceColor=mesh.instanceColor;far.computeBoundingSphere();far.name='distant:'+mesh.name;root.add(far);mesh.userData.far=far;meshes.push(mesh);
+  const far=new T.InstancedMesh(farGeometries[bin.species],mat,mesh.count);far.instanceMatrix=mesh.instanceMatrix;far.instanceColor=mesh.instanceColor;far.computeBoundingSphere();far.name='distant:'+mesh.name;far.frustumCulled=false;root.add(far);mesh.userData.far=far;meshes.push(mesh);
  }
  return {meshes,count:records.length,species:TREE_SPECIES.length};
 }
@@ -107,7 +107,7 @@ function makeCountryside(root){
  }
  // Large stepped agricultural landscape inland from the tropical waterfront.
  for(let k=0;k<9;k++)patches.push(detailPatch(root,-650-k*48,880+k*30,r=>{
-  for(let j=0;j<4;j++){box(r,0x576f3e,[0,j*.15,j*7],[42,.10,6.6]);for(let x=-19;x<20;x+=2)box(r,0x89965b,[x,j*.15+.12,j*7],[.15,.22,6]);}
+  for(let j=0;j<4;j++){box(r,0x576f3e,[0,j*.075,j*7],[42,.12+j*.15,6.6]);for(let x=-19;x<20;x+=2)box(r,0x89965b,[x,j*.15+.12,j*7],[.15,.22,6]);}
  }));
  return patches;
 }
@@ -148,7 +148,7 @@ function makeSettlementDetail(root){
 }
 export function makeLandscape(scene){
  const root=group(scene),ground=group(root),vegetation=group(root),details=group(root),tiles=[];
- const texture=groundTexture(),landMat=new T.MeshStandardMaterial({map:texture,vertexColors:true,roughness:1,transparent:true});
+ const texture=groundTexture(),landMat=new T.MeshLambertMaterial({map:texture,vertexColors:true,transparent:true});
  const [xmin,zmin,xmax,zmax]=TERRAIN_QUALITY.worldBounds,S=TERRAIN_QUALITY.tileSize;let triangles=0;
  for(let z=zmin;z<zmax;z+=S)for(let x=xmin;x<xmax;x+=S){
   if(!LAND_REGIONS.some(r=>x+S>=r.bounds[0]&&x<=r.bounds[2]&&z+S>=r.bounds[1]&&z<=r.bounds[3]))continue;
@@ -167,7 +167,7 @@ export function makeLandscape(scene){
  const seaMat=new T.MeshStandardMaterial({color:0x1e4858,roughness:.74,metalness:.05,transparent:true});
  seaMat.onBeforeCompile=shader=>{shader.uniforms.filmTime={value:0};seaMat.userData.shader=shader;
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 seaPoint;').replace('#include <begin_vertex>','#include <begin_vertex>\nseaPoint=position;');
-  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform float filmTime; varying vec3 seaPoint;').replace('#include <color_fragment>','#include <color_fragment>\nfloat wave=sin(seaPoint.x*3.1+seaPoint.z*1.3+filmTime*.5)*sin(seaPoint.z*2.1-filmTime*.35); diffuseColor.rgb*=.88+.12*wave;');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform float filmTime; varying vec3 seaPoint;').replace('#include <color_fragment>','#include <color_fragment>\nfloat wave=sin(seaPoint.x*3.1+seaPoint.z*1.3+filmTime*.5)*sin(seaPoint.z*2.1-filmTime*.35); wave*=1.-smoothstep(.25,1.5,length(fwidth(seaPoint.xz))*3.1); diffuseColor.rgb*=.88+.12*wave;');
  };
  const sea=new T.Mesh(seaGeo,seaMat);sea.name='regional-ocean';root.add(sea);
  // Curving coast bands follow the actual land contours; no square shore tiles.
@@ -190,15 +190,35 @@ export function makeLandscape(scene){
  const object=new T.Object3D();for(const records of rockBins.values()){
   const mesh=new T.InstancedMesh(rockGeometry,rockMat,records.length);records.forEach(([x,z,s],i)=>{object.position.set(x,surfaceHeight(x,z)+s*.15,z);object.scale.set(s,s*.6,s*.8);object.rotation.set(0,hash(x,z)*6.28,.1);object.updateMatrix();mesh.setMatrixAt(i,object.matrix);});mesh.computeBoundingSphere();details.add(mesh);
  }
+ const foliageCamera=new T.PerspectiveCamera(47,16/9,.01,4000),foliageFrustum=new T.Frustum(),testSphere=new T.Sphere();
  const stats={landRegions:LAND_REGIONS.length,terrainTriangles:triangles,terrainTiles:tiles.length,trees:forest.count,treeSpecies:forest.species,textureResolution:4096,nearTerrainCell:5};root.userData.stats=stats;
- return {root,stats,update(t,camera){
+ return {root,stats,update(t,camera,attention){
   if(seaMat.userData.shader)seaMat.userData.shader.uniforms.filmTime.value=t;
   const altitude=Math.hypot(camera[0],camera[1]+PLANET_RADIUS,camera[2])-PLANET_RADIUS;
   root.visible=altitude<15000;const blend=1-smooth((altitude-2500)/12000);landMat.opacity=seaMat.opacity=blend;landMat.depthWrite=seaMat.depthWrite=blend>.98;
   vegetation.visible=altitude<1800;details.visible=altitude<1600;
+  // Opaque regional triangles outside the fully fogged far distance cannot
+  // contribute visible detail. Keep their geometry, cull the submissions.
+  const eye=new T.Vector3(...camera),reach=Math.max(4000,altitude*3);
+  for(const tile of tiles)tile.visible=tile.geometry.boundingSphere.center.distanceTo(eye)<reach+tile.geometry.boundingSphere.radius;
+  for(const child of details.children){
+   if(child.isInstancedMesh){if(!child.boundingSphere)child.computeBoundingSphere();child.visible=child.boundingSphere.center.distanceTo(eye)<reach+child.boundingSphere.radius;}
+   else child.visible=child.position.distanceTo(eye)<reach+500;
+  }
   // Distant forests remain part of the landscape but are spatially culled when
   // below a few pixels; near/midground retains the full modeled tree geometry.
-  for(const m of forest.meshes){const d=m.boundingSphere.center.distanceTo(new T.Vector3(...camera)),near=d<350+m.boundingSphere.radius;m.visible=near;m.userData.far.visible=!near&&d<1800+m.boundingSphere.radius;}
+  foliageCamera.position.fromArray(camera);foliageCamera.lookAt(...attention);foliageCamera.updateMatrixWorld();foliageFrustum.setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(foliageCamera.projectionMatrix,foliageCamera.matrixWorldInverse));
+  for(const m of forest.meshes){
+   const d=m.boundingSphere.center.distanceTo(eye),near=d<350+m.boundingSphere.radius,within=vegetation.visible&&d<1800+m.boundingSphere.radius;let visible=0;
+   if(within){const src=m.userData.sourceMatrices,col=m.userData.sourceColors;
+    m.userData.treeSpheres.forEach(([x,y,z,r],i)=>{
+     testSphere.center.set(x,y,z);testSphere.radius=r;if(!foliageFrustum.intersectsSphere(testSphere))return;
+     m.instanceMatrix.array.set(src.subarray(i*16,i*16+16),visible*16);m.instanceColor.array.set(col.subarray(i*3,i*3+3),visible*3);visible++;
+    });
+    m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;
+   }
+   m.count=m.userData.far.count=visible;m.visible=near&&visible>0;m.userData.far.visible=!near&&visible>0;
+  }
   for(const p of patches)p.visible=p.position.distanceTo(new T.Vector3(...camera))<1000;
  }};
 }
