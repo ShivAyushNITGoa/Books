@@ -338,12 +338,31 @@ def draw_step_diagram(pg, rect, blocks, title, subtitle=None, insight=None):
                        label, fontname='hebo', fontsize=fs, color=NAVY)
 
         # Description (regular font — more readable at small sizes than bold)
+        # Wrap to two lines when needed instead of shrinking below 5.5pt.
         if desc:
             dfs = 6.0
-            while dfs > 5.0 and fitz.get_text_length(desc, fontname='helv', fontsize=dfs) > label_w:
-                dfs -= 0.5
-            pg.insert_text((label_x, by0 + (by1 - by0) * 0.68),
-                           desc, fontname='helv', fontsize=dfs, color=TEXT_DARK)
+            if fitz.get_text_length(desc, fontname='helv', fontsize=dfs) > label_w:
+                dfs = 5.5
+            # Word-wrap the description to lines that fit at dfs
+            desc_words = desc.split()
+            desc_lines = []
+            cur = ""
+            for dw in desc_words:
+                test = (cur + " " + dw).strip()
+                if fitz.get_text_length(test, fontname='helv', fontsize=dfs) <= label_w:
+                    cur = test
+                else:
+                    if cur:
+                        desc_lines.append(cur)
+                    cur = dw
+            if cur:
+                desc_lines.append(cur)
+            # Draw up to 2 lines; drop overflow beyond 2 lines
+            desc_y = by0 + (by1 - by0) * 0.68
+            for dl in desc_lines[:2]:
+                pg.insert_text((label_x, desc_y), dl,
+                               fontname='helv', fontsize=dfs, color=TEXT_DARK)
+                desc_y += dfs + 1.0
 
     # Arrows between consecutive blocks
     for i in range(len(blocks) - 1):
