@@ -323,6 +323,12 @@ def main():
     else:
         print('add_bookmarks.py: WARNING — no bookmarks were created')
 
+    # Set viewer preferences: open with bookmark panel visible, single-page layout
+    cat = doc.pdf_catalog()
+    doc.xref_set_key(cat, 'PageMode', '/UseOutlines')
+    doc.xref_set_key(cat, 'PageLayout', '/SinglePage')
+    print('add_bookmarks.py: set viewer preferences (UseOutlines, SinglePage)')
+
     doc.save('preview.pdf', incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
     doc.close()
 
