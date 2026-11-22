@@ -40,3 +40,20 @@ try {
 } catch (e) {
   console.warn('diagram overlay post-processing skipped:', e.message);
 }
+// Post-process the PDF to add bookmarks (outline) and document metadata.
+// A 407-page technical book needs navigable bookmarks for a good reader
+// experience. This scans the built PDF, detects module/chapter/reference
+// boundaries, and builds a hierarchical outline.
+try {
+  execSync('PYTHONPATH=/tmp/book-audit-deps/lib/python3.11/site-packages python3 tools/add_bookmarks.py', { stdio: 'inherit' });
+} catch (e) {
+  console.warn('bookmark post-processing skipped:', e.message);
+}
+// Post-process the PDF to add invisible searchable text to the 57 supplement
+// pages (which are rendered as full-page PNG images with no selectable text)
+// and the cover page. White text on white background is invisible but searchable.
+try {
+  execSync('PYTHONPATH=/tmp/book-audit-deps/lib/python3.11/site-packages python3 tools/add_searchable_text.py', { stdio: 'inherit' });
+} catch (e) {
+  console.warn('searchable text post-processing skipped:', e.message);
+}
