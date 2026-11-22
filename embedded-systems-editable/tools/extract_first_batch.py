@@ -18,7 +18,7 @@ def escape(text):
                     '#': r'\#', '$': r'\$', '%': r'\%', '&': r'\&',
                     '_': r'\_', '^': r'\textasciicircum{}', '~': r'\textasciitilde{}',
                     'ᴺ': r'\textsuperscript{N}'}
-    return ''.join(replacements.get(c, c) for c in text)
+    return ''.join(replacements.get(c, c) for c in text).replace('<<', '<{}<').replace('>>', '>{}>')
 
 def main():
     if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != SHA:

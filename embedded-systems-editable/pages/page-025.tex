@@ -1,0 +1,51 @@
+% Physical PDF page 25; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-025.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{72.005bp}{\height}{\fontsize{12.307bp}{14.768bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 1}}}%
+\put(40.000,733.356){\makebox(0,0)[l]{\resizebox{406.790bp}{\height}{\fontsize{28.459bp}{34.151bp}\selectfont\bfseries\upshape\color[HTML]{123C60}3.5 ARM assembly/C data}}}%
+\put(40.000,699.513){\makebox(0,0)[l]{\resizebox{317.088bp}{\height}{\fontsize{28.459bp}{34.151bp}\selectfont\bfseries\upshape\color[HTML]{123C60}movement patterns}}}%
+\put(40.000,649.826){\makebox(0,0)[l]{\resizebox{503.507bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A load/store view makes peripheral programming concrete: read a}}}%
+\put(40.000,629.828){\makebox(0,0)[l]{\resizebox{447.682bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}status register, mask or compare a bit, then write a control}}}%
+\put(40.000,609.830){\makebox(0,0)[l]{\resizebox{487.813bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}register. The same operation can be expressed in C with volatile}}}%
+\put(40.000,589.832){\makebox(0,0)[l]{\resizebox{499.708bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}pointers or in assembly with LDR/STR, AND/ORR/EOR and shifts. C}}}%
+\put(40.000,569.834){\makebox(0,0)[l]{\resizebox{506.989bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}improves portability; the compiler output and memory barriers still}}}%
+\put(40.000,549.836){\makebox(0,0)[l]{\resizebox{206.956bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}matter for device registers.}}}%
+\put(40.000,519.069){\makebox(0,0)[l]{\resizebox{480.109bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A register field should be modified without disturbing unrelated}}}%
+\put(40.000,499.071){\makebox(0,0)[l]{\resizebox{484.753bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}bits. Read–modify–write is appropriate for ordinary registers but}}}%
+\put(40.000,479.073){\makebox(0,0)[l]{\resizebox{502.105bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}unsafe when a register has write-one-to-clear flags, side effects or}}}%
+\put(40.000,459.075){\makebox(0,0)[l]{\resizebox{470.582bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}concurrent hardware updates. Datasheet semantics outrank a}}}%
+\put(40.000,439.077){\makebox(0,0)[l]{\resizebox{150.529bp}{\height}{\fontsize{15.075bp}{18.091bp}\selectfont\mdseries\upshape\color[HTML]{202A34}convenient C idiom.}}}%
+\put(55.383,325.857){\makebox(0,0)[l]{\resizebox{375.613bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{19384F}}}}%
+\put(55.383,311.396){\makebox(0,0)[l]{\resizebox{310.604bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{19384F}}}}%
+\put(47.999,267.093){\makebox(0,0)[l]{\resizebox{31.401bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Task}}}%
+\put(219.758,267.093){\makebox(0,0)[l]{\resizebox{86.680bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}C expression}}}%
+\put(391.516,267.093){\makebox(0,0)[l]{\resizebox{57.967bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Meaning}}}%
+\put(47.999,241.557){\makebox(0,0)[l]{\resizebox{50.599bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Set bit n}}}%
+\put(219.758,241.557){\makebox(0,0)[l]{\resizebox{94.059bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}R |= (1u <{}< n);}}}%
+\put(391.516,241.557){\makebox(0,0)[l]{\resizebox{79.937bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Force bit to 1}}}%
+\put(47.999,216.021){\makebox(0,0)[l]{\resizebox{62.274bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Clear bit n}}}%
+\put(219.758,216.021){\makebox(0,0)[l]{\resizebox{109.430bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}R \&= \textasciitilde{}(1u <{}< n);}}}%
+\put(391.516,216.021){\makebox(0,0)[l]{\resizebox{79.937bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Force bit to 0}}}%
+\put(47.999,190.485){\makebox(0,0)[l]{\resizebox{71.525bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Toggle bit n}}}%
+\put(219.758,190.485){\makebox(0,0)[l]{\resizebox{100.071bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}R \textasciicircum{}= (1u <{}< n);}}}%
+\put(391.516,190.485){\makebox(0,0)[l]{\resizebox{54.739bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Invert bit}}}%
+\put(47.999,164.949){\makebox(0,0)[l]{\resizebox{56.563bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Test bit n}}}%
+\put(219.758,164.949){\makebox(0,0)[l]{\resizebox{106.010bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}if (R \& (1u <{}< n))}}}%
+\put(391.516,164.949){\makebox(0,0)[l]{\resizebox{120.457bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Non-zero means set}}}%
+\put(47.999,139.413){\makebox(0,0)[l]{\resizebox{72.689bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Extract field}}}%
+\put(219.758,139.413){\makebox(0,0)[l]{\resizebox{100.923bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}(R >{}> s) \& mask}}}%
+\put(391.516,139.413){\makebox(0,0)[l]{\resizebox{129.732bp}{\height}{\fontsize{11.999bp}{14.399bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Align and isolate field}}}%
+\put(55.383,92.648){\makebox(0,0)[l]{\resizebox{479.978bp}{\height}{\fontsize{12.307bp}{14.768bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: use unsigned types and explicit masks; document whether bit }}}%
+\put(55.383,77.265){\makebox(0,0)[l]{\resizebox{293.387bp}{\height}{\fontsize{12.307bp}{14.768bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}numbering is logical or physical pin numbering.}}}%
+\put(79.452,383.110){\makebox(0,0)[l]{\resizebox{436.060bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Set: Rnew = Rold OR (1<{}<n); clear: Rnew = Rold AND NOT(1<{}<n).}}}%
+\put(55.000,334.890){\makebox(0,0)[l]{\resizebox{231.000bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\mdseries\upshape\color[HTML]{1F2E38}volatile uint32\_t *GPIOA\_ODR = (uint32\_t *)0x48000014u;}}}%
+\put(55.000,322.890){\makebox(0,0)[l]{\resizebox{172.200bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\mdseries\upshape\color[HTML]{1F2E38}*GPIOA\_ODR |= (1u <{}< 5);  // set PA5 high}}}%
+\put(55.000,305.890){\makebox(0,0)[l]{\resizebox{341.393bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{3D4D54}Device-specific example address: verify the target MCU reference manual, GPIO clock and pin-mode configuration before use.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.989,822.890){\makebox(0,0)[l]{\resizebox{104.287bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 1  |  ARCHITECTURES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(546.380,12.890){\makebox(0,0)[l]{\resizebox{8.896bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}17}}}%
+\end{picture}}}
+\null\clearpage
