@@ -1,0 +1,24 @@
+name: Publish absence Hindi narration
+on:
+  push:
+    branches: [arena/635bbdb1-books]
+    paths: ['.github/workflows/upload-absence-vo.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve and verify audio assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/git/blobs/a8aecf2450f696c7293b32fdb5b9bbef644fc017 --jq .content | base64 -d > absence_full_vo_under_3min.mp3
+          gh api repos/${{ github.repository }}/git/blobs/69dd8ac089f0efe839de07d970f5aca1e1a5c637 --jq .content | base64 -d > absence-hindi-vo-all.zip
+          echo '74895de4d9188dd0da6dcd27811db9ed2647ee6e28dd708b602130d7e89a75b7  absence_full_vo_under_3min.mp3' | sha256sum -c -
+          echo '2700d10934b3cde0d6df40f8d124f2e4689afb2b2d195809443f92a8d0810649  absence-hindi-vo-all.zip' | sha256sum -c -
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload absence-hindi-vo absence_full_vo_under_3min.mp3 absence-hindi-vo-all.zip --repo "${{ github.repository }}" --clobber
