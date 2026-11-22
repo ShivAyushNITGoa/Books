@@ -237,22 +237,22 @@ def draw_supplement_bg(num, formal, analysis, example, takeaways):
     doc = fitz.open()
     pg = doc.new_page(width=595.276, height=841.89)
 
-    # Header band
-    pg.draw_rect(fitz.Rect(0, HDR_TOP, 595.276, HDR_BOT), color=NAVY, fill=NAVY)
-    pg.draw_rect(fitz.Rect(0, HDR_BOT - 10, 595.276, HDR_BOT), color=TEAL, fill=TEAL)
+    # Header: white background with thin teal accent strip (matches content pages)
+    pg.draw_rect(fitz.Rect(0, 0, 595.276, 50), color=None, fill=WHITE, width=0)
+    pg.draw_rect(fitz.Rect(0, 48, 595.276, 52), color=TEAL, fill=TEAL, width=0)
 
-    pg.insert_text((40, HDR_TOP + 15), "MODULE %d" % MODULE_OF[num],
-                   fontname='hebo', fontsize=8, color=TEAL)
+    pg.insert_text((40, 20), "MODULE %d" % MODULE_OF[num],
+                   fontname='hebo', fontsize=8, color=TEAL_DK)
 
-    pg.draw_rect(fitz.Rect(40, 745, 215, 775), color=TEAL_DK, fill=TEAL)
-    pg.insert_text((48, 766), "CHAPTER %d  DEEP ANALYSIS" % num,
-                   fontname='hebo', fontsize=9.5, color=WHITE)
+    pg.draw_rect(fitz.Rect(40, 58, 215, 78), color=TEAL_DK, fill=TEAL)
+    pg.insert_text((48, 73), "CHAPTER %d  DEEP ANALYSIS" % num,
+                   fontname='hebo', fontsize=9, color=WHITE)
 
     title = CHAPTER_TITLES.get(num, "")
     fs = 15
     while fitz.get_text_length(title, fontname='hebo', fontsize=fs) > 355 and fs > 10:
         fs -= 0.5
-    pg.insert_text((230, 766), title, fontname='hebo', fontsize=fs, color=WHITE)
+    pg.insert_text((230, 73), title, fontname='hebo', fontsize=fs, color=NAVY)
 
     pg.draw_rect(fitz.Rect(40, DIV_Y, 555, DIV_Y + 3), color=TEAL, fill=TEAL)
 
@@ -290,12 +290,12 @@ def draw_supplement_bg(num, formal, analysis, example, takeaways):
                 pg.insert_text((text_x + 10, tk_y), il, fontname='helv', fontsize=TEXT_FS, color=TEXT_DARK)
             tk_y += TEXT_LH
 
-    # Footer
-    pg.draw_rect(fitz.Rect(0, FOOTER_TOP, 595.276, FOOTER_BOT), color=NAVY2, fill=NAVY2)
-    pg.draw_rect(fitz.Rect(0, FOOTER_BOT - 5, 595.276, FOOTER_BOT), color=TEAL, fill=TEAL)
-    pg.insert_text((40, 35), "AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN",
-                   fontname='helv', fontsize=7, color=(0.7, 0.78, 0.85))
-    pg.insert_text((470, 35), "DEEP ANALYSIS", fontname='hebo', fontsize=7, color=TEAL)
+    # Footer: white background with thin teal accent strip (matches content pages)
+    pg.draw_rect(fitz.Rect(0, 810, 595.276, 842), color=None, fill=WHITE, width=0)
+    pg.draw_rect(fitz.Rect(0, 808, 595.276, 812), color=TEAL, fill=TEAL, width=0)
+    pg.insert_text((40, 830), "AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN",
+                   fontname='helv', fontsize=7, color=TEXT_MUTED)
+    pg.insert_text((470, 830), "DEEP ANALYSIS", fontname='hebo', fontsize=7, color=TEAL_DK)
 
     pg.get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False).save(str(ART / f'page-s{num:02d}.png'))
     doc.close()
