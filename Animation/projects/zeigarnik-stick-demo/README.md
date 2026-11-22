@@ -18,6 +18,12 @@ Revised after studying `Why Perfect Railroads Don't Work.mp4` in the repository.
 
 Cutout **2.5D stickfigures** — procedural oversized outlined faces, expressive features, role-specific costumes and articulated thin limbs at layered depths (foreground plant/table, cast, benches, wall, windows) moved by a perspective camera for real parallax — on the pulled engine's vendored `engine/vendor/three.module.js` (r170) with `engine/fonts/NotoSansDevanagari-Bold` captions. Warm dimensional room per `STYLE_GUIDE.md` (green board, timber, windows), no stock art, no music.
 
+## Camera and character pass
+
+The camera makes multiple eased moves in each scene, changing horizontal angle, distance and elevation rather than holding a single front view. Keyframe times in `CAM` control move duration; quintic interpolation eases each move in and out. The three scene changes retain the short dark dips. Estimated maximum camera translation within each scene (not including those cuts) is 1.17, 0.69, 0.79 and 1.19 world units/second respectively. These are scene-space speeds, not standardized physical units.
+
+The cast has eye highlights, softer brows, hair highlights, costume stitching, a distinct bespectacled scientist, and a clearer phone-holding pose. Stills are sampled at fourteen points across the timeline to check framing and staging. The interpretation remains a simplified, code-generated version of the reference, not an exact match for its detailed environments or character acting.
+
 ## Files
 
 - `index.html`, `scene.js` — time-driven scene using `window.setT(t)` (no `Math.random`) and `window.renderSafe` for export; camera keys per scene, quintic easing. The exporter renders in chronological order.

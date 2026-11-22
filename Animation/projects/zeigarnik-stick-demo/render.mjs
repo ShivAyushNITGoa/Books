@@ -57,7 +57,7 @@ try {
   }, t);
 
   if (stills) {
-    for (const t of [2.5, 12.0, 16.2, 17.8, 23.5, 26.5]) {
+    for (const t of [1.0, 2.5, 5.0, 8.5, 10.5, 12.0, 14.5, 16.2, 17.8, 20.5, 23.5, 25.0, 26.5, 28.0]) {
       const f = await grab(t);
       await writeFile(path.join(outDir, `review-${t}.png`), Buffer.from(f, 'base64'));
     }

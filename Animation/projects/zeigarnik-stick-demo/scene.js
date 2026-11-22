@@ -88,7 +88,7 @@ function makeFigure({shirt = TEAL, scale = 1, role = 'casual'} = {}) {
   const L = mkLeg(-1), R = mkLeg(1);
   const torso = new THREE.Group(); torso.position.y = 0.74; root.add(torso);
   const mkArm = side => {
-    const sh = seg2(0.29, 0.024, mDark); sh.position.set(0.22 * side, 0.47, 0.005);
+    const sh = seg2(0.29, 0.024, mDark); sh.position.set(0.20 * side, 0.46, 0.08);
     const el = seg2(0.27, 0.022, mDark); el.position.y = -0.29; sh.add(el);
     const hand = new THREE.Mesh(new THREE.SphereGeometry(0.040, 12, 10), mDark);
     hand.position.y = -0.27; el.add(hand); torso.add(sh); return {sh, el, hand};
@@ -115,6 +115,10 @@ function makeFigure({shirt = TEAL, scale = 1, role = 'casual'} = {}) {
       c.beginPath(); c.moveTo(256,280); c.lineTo(256,449); c.stroke();
       c.fillStyle='#fff4dc'; for(const y of [314,361,408]) {c.beginPath();c.arc(256,y,7,0,Math.PI*2);c.fill();}
     }
+    // contrast seams, stitching and soft edge light
+    c.strokeStyle='rgba(255,255,255,.40)';c.lineWidth=4;
+    c.beginPath();c.moveTo(102,207);c.quadraticCurveTo(96,306,95,391);c.stroke();
+    if(role!=='waiter') {c.strokeStyle='rgba(255,240,215,.40)';c.setLineDash([5,7]);c.strokeRect(117,277,68,61);c.strokeRect(325,277,68,61);c.setLineDash([]);}
     c.fillStyle='rgba(255,255,255,.15)'; c.beginPath(); c.ellipse(125,208,14,95,.1,0,Math.PI*2); c.fill();
   });
   const body = imagePlane(.54,.65,bodyTex,0.035); body.position.y=.32; torso.add(body);
@@ -124,28 +128,38 @@ function makeFigure({shirt = TEAL, scale = 1, role = 'casual'} = {}) {
     const grad=c.createRadialGradient(202,165,20,260,260,220);
     grad.addColorStop(0,'#fffefa');grad.addColorStop(.72,'#fffaf0');grad.addColorStop(1,'#dbd0c6');
     c.fillStyle=grad;c.strokeStyle=ink;c.lineWidth=15;c.beginPath();c.arc(256,265,193,0,Math.PI*2);c.fill();c.stroke();
-    c.fillStyle=role==='scientist'?'#5b4a43':'#48362c';
+    c.fillStyle=role==='scientist'?'#55464b':(role==='customer'?'#5b392c':'#48362c');
     c.beginPath();c.moveTo(67,248);c.quadraticCurveTo(60,80,230,71);c.quadraticCurveTo(407,63,446,206);c.lineTo(429,236);
     c.quadraticCurveTo(410,219,396,170);c.quadraticCurveTo(343,186,299,155);c.quadraticCurveTo(209,181,130,158);c.quadraticCurveTo(116,211,83,239);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='rgba(255,228,198,.25)'; c.lineWidth=7; c.beginPath();c.moveTo(135,125);c.quadraticCurveTo(216,78,296,102);c.stroke();
+    c.fillStyle='rgba(210,132,113,.19)';c.beginPath();c.ellipse(126,316,28,12,-.1,0,Math.PI*2);c.ellipse(386,316,28,12,.1,0,Math.PI*2);c.fill();
     if(role==='waiter') {
       c.fillStyle='#eee6d8';c.strokeStyle=ink;c.lineWidth=13;
       c.beginPath();c.moveTo(125,113);c.lineTo(139,43);c.quadraticCurveTo(256,8,374,43);c.lineTo(388,113);c.closePath();c.fill();c.stroke();
       c.fillStyle='#33353b';c.beginPath();c.roundRect(113,100,286,33,12);c.fill();c.stroke();
       c.fillStyle='#d4ae66';c.fillRect(133,107,245,8);
     } else if(role==='scientist') {
-      c.fillStyle='#e8ecea'; c.strokeStyle=ink; c.lineWidth=11;
-      c.beginPath();c.moveTo(137,110);c.lineTo(155,47);c.quadraticCurveTo(255,21,355,47);c.lineTo(375,110);c.closePath();c.fill();c.stroke();
-      c.fillStyle='#c5534d';c.fillRect(243,54,23,43);c.fillRect(233,64,43,22);
+      // Small hair bun and silver hairpin, not a medical/nursing cap.
+      c.fillStyle='#55464b';c.strokeStyle=ink;c.lineWidth=13;
+      c.beginPath();c.ellipse(350,81,64,51,-.35,0,Math.PI*2);c.fill();c.stroke();
+      c.strokeStyle='#eac687';c.lineWidth=7;c.beginPath();c.moveTo(338,62);c.lineTo(374,99);c.stroke();
     }
   });
   head.add(imagePlane(.76,.76,headTex,.03));
   const eyeGeo = new THREE.CircleGeometry(.028, 18);
   const eyeL = new THREE.Mesh(eyeGeo,mDark), eyeR = new THREE.Mesh(eyeGeo,mDark);
   eyeL.scale.y=1.25;eyeR.scale.y=1.25;
-  eyeL.position.set(-.095,.01,.045);eyeR.position.set(.095,.01,.045);head.add(eyeL,eyeR);
-  const browGeo=new THREE.BoxGeometry(.085,.017,.01);
+  eyeL.position.set(-.095,.01,.065);eyeR.position.set(.095,.01,.065);head.add(eyeL,eyeR);
+  const shineMat=mat('#fffdf3');
+  for (const eye of [eyeL,eyeR]) {const shine=new THREE.Mesh(new THREE.CircleGeometry(.007,12),shineMat);shine.position.set(-.007,.009,.012);eye.add(shine);}
+  if(role==='scientist') {
+    const glasses = illustratedTexture(c=>{c.strokeStyle='#594c48';c.lineWidth=20;
+      c.beginPath();c.arc(158,252,88,0,Math.PI*2);c.arc(354,252,88,0,Math.PI*2);c.moveTo(246,251);c.quadraticCurveTo(256,239,266,251);c.stroke();});
+    const specs=imagePlane(.46,.23,glasses,.09);specs.position.y=.01;head.add(specs);
+  }
+  const browGeo=new THREE.CapsuleGeometry(.010,.065,4,8);
   const browL=new THREE.Mesh(browGeo,mDark),browR=new THREE.Mesh(browGeo,mDark);
-  browL.position.set(-.095,.085,.047);browR.position.set(.095,.085,.047);browL.rotation.z=.08;browR.rotation.z=-.08;head.add(browL,browR);
+  browL.position.set(-.095,.085,.067);browR.position.set(.095,.085,.067);browL.rotation.z=Math.PI/2+.08;browR.rotation.z=Math.PI/2-.08;head.add(browL,browR);
   const mouthTex=illustratedTexture((c)=>{c.fillStyle=ink;c.beginPath();c.moveTo(78,180);c.quadraticCurveTo(256,315,434,180);c.quadraticCurveTo(370,355,256,355);c.quadraticCurveTo(142,355,78,180);c.fill();c.fillStyle='#fff9ee';c.beginPath();c.moveTo(135,218);c.quadraticCurveTo(256,269,377,218);c.quadraticCurveTo(355,265,256,282);c.quadraticCurveTo(157,265,135,218);c.fill();});
   const mouth=imagePlane(.15,.085,mouthTex,.11);mouth.position.y=-.11;head.add(mouth);
   const worriedTex=illustratedTexture(c=>{c.strokeStyle=ink;c.lineWidth=42;c.lineCap='round';c.beginPath();c.moveTo(110,310);c.quadraticCurveTo(256,145,402,310);c.stroke();});
@@ -234,10 +248,10 @@ const gA = new THREE.Group(); scene.add(gA);
   mk(2, 0.72, 2.22, -0.1, 0.18, false);
   gA.add(shadow(0.78, -0.3, 0.5, 0.2, 0.10));
   // foreground plant
-  const plant = new THREE.Group(); plant.position.set(1.45, 0, 2.5);
+  const plant = new THREE.Group(); plant.position.set(3.2, 0, -1.5);
   plant.add(box(0.3, 0.35, 0.3, '#1a130d', 0, 0.17, 0));
   for (let i = 0; i < 5; i++) {
-    const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.34, 16), mat('#151009'));
+    const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.34, 16), mat('#28503a'));
     leaf.scale.set(0.4, 1, 1); leaf.rotation.z = -0.9 + i * 0.42;
     leaf.position.set(Math.sin(i) * 0.12, 0.55 + i * 0.14, 0); plant.add(leaf);
   }
@@ -319,7 +333,7 @@ const gB = new THREE.Group(); scene.add(gB);
   beaker.position.set(-0.5, 1.03, -4.3); gB.add(beaker);
   const notebook = plane(0.5, 0.34, '#f6f1e2', 1.0, 0.93, -4.25); notebook.rotation.x = -Math.PI / 2 + 0.06; gB.add(notebook);
   // cast
-  const customer = makeFigure({shirt: '#c26a3a'});
+  const customer = makeFigure({shirt: '#c26a3a', role: 'customer'});
   customer.root.position.set(-1.4, 0, -3.15); customer.root.rotation.y = 0.12;
   gB.add(customer.root, shadow(-1.4, -3.15, 0.34, 0.15));
   const waiter = makeFigure({shirt: '#276f70', role: 'waiter'});
@@ -347,13 +361,13 @@ const gB = new THREE.Group(); scene.add(gB);
   window.__holdTray = holdTray;
   // scientist at bench (secondary, writing)
   const sci = makeFigure({shirt: '#e8e2d4', role: 'scientist'});
-  sci.root.position.set(1.9, 0, -3.6); sci.root.rotation.y = -0.2;
-  gB.add(sci.root, shadow(1.9, -3.6, 0.34, 0.15));
+  sci.root.position.set(1.35, 0, -3.6); sci.root.rotation.y = -0.2;
+  gB.add(sci.root, shadow(1.35, -3.6, 0.34, 0.15));
   sci.head.rotation.x = 0.22;
   sci.AL.sh.rotation.x = -0.95; sci.AL.el.rotation.x = -1.0;
   sci.AR.sh.rotation.x = -0.85; sci.AR.el.rotation.x = -1.1;
   // poof particles at the paid-ticket spot
-  const poof = new THREE.Group(); poof.position.set(-0.95, 1.12, -1.95);
+  const poof = new THREE.Group(); poof.position.set(-0.55, 1.12, -1.95);
   const bits = [];
   for (let i = 0; i < 9; i++) {
     const b = new THREE.Mesh(new THREE.CircleGeometry(0.045 + hash(i) * 0.04, 10), mat('#fdf3dd', 0.95));
@@ -365,10 +379,10 @@ const gB = new THREE.Group(); scene.add(gB);
   const coin = new THREE.Mesh(new THREE.CircleGeometry(0.05, 18), mat(GOLD));
   coin.visible = false; gB.add(coin);
   // foreground plant left + table corner right
-  const plantB = new THREE.Group(); plantB.position.set(-2.3, 0, 2.3);
+  const plantB = new THREE.Group(); plantB.position.set(-3.8, 0, -1.5);
   plantB.add(box(0.34, 0.4, 0.34, '#1a130d', 0, 0.2, 0));
   for (let i = 0; i < 5; i++) {
-    const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.4, 16), mat('#151009'));
+    const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.4, 16), mat('#28503a'));
     leaf.scale.set(0.4, 1, 1); leaf.rotation.z = -0.8 + i * 0.4;
     leaf.position.set(Math.sin(i) * 0.1, 0.6 + i * 0.16, 0); plantB.add(leaf);
   }
@@ -397,6 +411,19 @@ const gD = new THREE.Group(); scene.add(gD);
   }
   phone.position.set(0.0, 0.99, 0.34); phone.rotation.x = -0.5;
   fig.root.add(phone);
+  // In-plane bent arms terminate on the phone, rather than floating through it.
+  fig.AL.sh.visible = false; fig.AR.sh.visible = false;
+  const armInk = mat('#242127');
+  const armLine = (x1,y1,x2,y2) => {
+    const v = new THREE.Vector2(x2-x1,y2-y1), len=v.length();
+    const part=new THREE.Mesh(new THREE.CapsuleGeometry(.025, Math.max(.01,len-.05),4,10),armInk);
+    part.position.set((x1+x2)/2,(y1+y2)/2,.38);
+    part.rotation.z=Math.atan2(-v.x,v.y); fig.root.add(part);
+  };
+  for(const side of [-1,1]) {
+    armLine(side*.20,1.22,side*.28,1.03);
+    armLine(side*.28,1.03,side*.13,.99);
+  }
   // notification bubbles
   const bubbles = [];
   const bpos = [[-0.80, 2.45, -0.2], [0.88, 2.6, -0.4], [-0.92, 2.0, 0.1], [0.96, 2.1, 0.0]];
@@ -475,11 +502,32 @@ function dipAt(t) {
 }
 
 // ---------- camera paths ----------
+// Shot plan: controlled eased moves between distinct three-quarter viewpoints.
+// Timestamps control each move's speed; no handheld shake or sudden whip pans.
 const CAM = {
-  A: [{t: 0, p: [0.75, 1.78, 4.9], l: [0.10, 1.35, -0.5]}, {t: 7.3, p: [0.40, 1.64, 4.55], l: [0.15, 1.32, -0.5]}],
-  B: [{t: 7.3, p: [-1.55, 1.72, 4.8], l: [-1.35, 1.20, -2.2]}, {t: 18.75, p: [0.55, 1.64, 4.65], l: [-0.45, 1.18, -2.4]}],
-  C: [{t: 18.75, p: [1.25, 1.80, 5.6], l: [0.15, 1.62, -4.6]}, {t: 24.3, p: [0.30, 1.84, 4.75], l: [0.05, 1.80, -5.5]}],
-  D: [{t: 24.3, p: [0.0, 1.74, 4.3], l: [0.0, 1.56, -0.4]}, {t: 28.8, p: [0.0, 1.94, 5.4], l: [0.0, 1.52, -0.4]}, {t: 30, p: [0.0, 1.95, 5.45], l: [0.0, 1.52, -0.4]}],
+  A: [
+    {t:0, p:[-0.65,2.05,4.65], l:[0.20,1.42,-0.6]},
+    {t:2.2, p:[0.55,1.78,4.05], l:[0.36,1.42,-0.55]},
+    {t:4.8, p:[1.38,1.92,4.18], l:[0.32,1.43,-0.60]},
+    {t:7.3, p:[0.35,1.65,4.55], l:[0.15,1.35,-0.5]},
+  ],
+  B: [
+    {t:7.3, p:[-2.10,1.95,4.9], l:[-1.35,1.27,-2.2]},
+    {t:10.7, p:[-1.15,1.78,4.1], l:[-1.05,1.35,-2.0]},
+    {t:14.3, p:[0.15,1.95,3.90], l:[-0.75,1.35,-2.0]},
+    {t:18.75, p:[1.35,1.72,4.60], l:[-0.70,1.30,-2.25]},
+  ],
+  C: [
+    {t:18.75, p:[1.55,2.0,5.4], l:[0.10,1.65,-4.5]},
+    {t:21.3, p:[0.70,1.75,4.90], l:[0.0,1.65,-4.5]},
+    {t:24.3, p:[-0.55,1.92,4.75], l:[0.05,1.78,-5.4]},
+  ],
+  D: [
+    {t:24.3, p:[-1.0,1.65,4.35], l:[0,1.55,-0.4]},
+    {t:26.6, p:[0.42,1.82,4.05], l:[0,1.55,-0.4]},
+    {t:28.8, p:[1.10,2.02,4.95], l:[0,1.55,-0.4]},
+    {t:30.0, p:[0.45,1.95,5.25], l:[0,1.52,-0.4]},
+  ],
 };
 function applyCam(path, t) {
   let i = 0;
@@ -576,7 +624,7 @@ function update(t) {
     const {customer, waiter, tray, tGold, poof, bits, coin, sci} = B;
     // waiter walk → stop → turn
     const holdTray = window.__holdTray;
-    const wx = lerp(-3.6, -0.75, ease5(seg(t, 7.4, 10.6)));
+    const wx = lerp(-3.6, -0.35, ease5(seg(t, 7.4, 10.6)));
     waiter.root.position.x = wx;
     const turning = seg(t, 10.6, 11.05);
     if (t < 10.6) {
@@ -640,7 +688,7 @@ function update(t) {
       // scene C: waiter walks off frame left (no pop-out)
       const exit = ease5(seg(t, 18.8, 19.9));
       if (exit > 0 && exit < 1) {
-        waiter.root.position.x = lerp(-0.75, -3.4, exit);
+        waiter.root.position.x = lerp(-0.35, -3.4, exit);
         waiter.root.rotation.y = -0.25;
         walkPose(waiter, (t - 18.8) * 9.5);
         holdTray(waiter);
