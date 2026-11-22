@@ -280,7 +280,7 @@ def draw_step_diagram(pg, rect, blocks, title, subtitle=None, insight=None):
     title_y = y0 + top_pad
     pg.draw_rect(fitz.Rect(x0, title_y, x1, title_y + title_h), color=NAVY, fill=NAVY)
     fs = 6.5
-    while fs > 4.5 and fitz.get_text_length(title, fontname='hebo', fontsize=fs) > w - 8:
+    while fs > 5.0 and fitz.get_text_length(title, fontname='hebo', fontsize=fs) > w - 8:
         fs -= 0.5
     tw = fitz.get_text_length(title, fontname='hebo', fontsize=fs)
     pg.insert_text((x0 + (w - tw) / 2, title_y + title_h - 4), title,
@@ -332,18 +332,18 @@ def draw_step_diagram(pg, rect, blocks, title, subtitle=None, insight=None):
         label_x = bx + badge_sz + 4
         label_w = bx1 - label_x - 3
         fs = 7.5
-        while fs > 4.5 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
+        while fs > 5.5 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
             fs -= 0.5
         pg.insert_text((label_x, by0 + (by1 - by0) * 0.40),
                        label, fontname='hebo', fontsize=fs, color=NAVY)
 
-        # Description
+        # Description (regular font — more readable at small sizes than bold)
         if desc:
-            dfs = 5.5
-            while dfs > 4.0 and fitz.get_text_length(desc, fontname='hebo', fontsize=dfs) > label_w:
+            dfs = 6.0
+            while dfs > 5.0 and fitz.get_text_length(desc, fontname='helv', fontsize=dfs) > label_w:
                 dfs -= 0.5
             pg.insert_text((label_x, by0 + (by1 - by0) * 0.68),
-                           desc, fontname='hebo', fontsize=dfs, color=TEXT_DARK)
+                           desc, fontname='helv', fontsize=dfs, color=TEXT_DARK)
 
     # Arrows between consecutive blocks
     for i in range(len(blocks) - 1):
@@ -363,7 +363,7 @@ def draw_step_diagram(pg, rect, blocks, title, subtitle=None, insight=None):
         pg.draw_rect(fitz.Rect(x0, iy - 9, x1, iy), color=None, fill=(0.94, 0.96, 0.97), width=0)
         pg.draw_line(fitz.Point(x0, iy - 9), fitz.Point(x1, iy - 9), color=TEAL_DK, width=0.8)
         igs = 6.0
-        while igs > 4.5 and fitz.get_text_length(insight, fontname='hebo', fontsize=igs) > w - 10:
+        while igs > 5.0 and fitz.get_text_length(insight, fontname='hebo', fontsize=igs) > w - 10:
             igs -= 0.5
         igw = fitz.get_text_length(insight, fontname='hebo', fontsize=igs)
         pg.insert_text((x0 + (w - igw) / 2, iy - 3), insight,
