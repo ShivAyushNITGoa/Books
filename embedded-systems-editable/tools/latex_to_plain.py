@@ -23,12 +23,19 @@ import re
 
 def latex_to_plain(text):
     """Convert LaTeX math and formatting to readable plain text."""
+    # Protect escaped dollar signs (\$) so they don't break math-block matching
+    DOLLAR_PLACEHOLDER = '\x00DOLLAR\x00'
+    text = text.replace(r'\$', DOLLAR_PLACEHOLDER)
+
     # Process $...$ math blocks — convert to readable text
     def math_replace(m):
         inner = m.group(1)
         return _convert_math(inner)
 
     text = re.sub(r'\$([^$]*)\$', math_replace, text)
+
+    # Restore escaped dollar signs
+    text = text.replace(DOLLAR_PLACEHOLDER, '$')
 
     # Handle remaining LaTeX formatting outside math
     # \text{...} -> ...
@@ -37,6 +44,20 @@ def latex_to_plain(text):
     text = re.sub(r'\\textbf\{([^}]*)\}', r'\1', text)
     # \emph{...} -> ...
     text = re.sub(r'\\emph\{([^}]*)\}', r'\1', text)
+
+    # Handle common LaTeX commands outside math blocks
+    # \% -> %
+    text = text.replace(r'\%', '%')
+    # \, (thin space) -> space
+    text = text.replace(r'\,', ' ')
+    # \; (medium space) -> space
+    text = text.replace(r'\;', ' ')
+    # \quad -> space
+    text = text.replace(r'\quad', ' ')
+    # \{ and \} (escaped braces) -> remove both
+    text = text.replace(r'\{', '').replace(r'\}', '')
+    # \$ -> $ (escaped dollar)
+    text = text.replace(r'\$', '$')
 
     # Remove any remaining LaTeX commands (but keep their arguments if
     # they look like subscripts/superscripts handled above)
@@ -57,6 +78,9 @@ def _convert_math(inner):
     # \text{...} and \mathrm{...} inside math -> plain text
     s = re.sub(r'\\text\{([^}]*)\}', r'\1', s)
     s = re.sub(r'\\mathrm\{([^}]*)\}', r'\1', s)
+
+    # \$ (escaped dollar inside math) -> $
+    s = s.replace(r'\$', '$')
 
     # \mathcal{X} -> X (capital letter)
     s = re.sub(r'\\mathcal\{([A-Z])\}', r'\1', s)
@@ -136,6 +160,10 @@ def _convert_math(inner):
     s = s.replace(r'\;', ' ')
     # \quad -> space
     s = s.replace(r'\quad', ' ')
+
+    # \{ and \} (escaped braces in LaTeX) -> empty (remove both the
+    # backslash and the brace, leaving no literal backslash)
+    s = s.replace(r'\{', '').replace(r'\}', '')
 
     # Remove remaining braces
     s = s.replace('{', '').replace('}', '')
