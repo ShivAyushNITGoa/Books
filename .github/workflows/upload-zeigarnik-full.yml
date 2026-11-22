@@ -1,0 +1,22 @@
+name: Publish Zeigarnik full 2K film
+on:
+  push:
+    branches: [arena/635bbdb1-books]
+    paths: ['.github/workflows/upload-zeigarnik-full.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve and verify video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/git/blobs/2d55736d881eccbd0368f68aa0ac8c9063659365 --jq .content | base64 -d > zeigarnik-full-2k.mp4
+          echo 'caaa667cedf7d185cab2eab02355d4e1f554641730d56971b1d5e4a9281d62b5  zeigarnik-full-2k.mp4' | sha256sum -c -
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload zeigarnik-full-2k zeigarnik-full-2k.mp4 --repo "${{ github.repository }}" --clobber
