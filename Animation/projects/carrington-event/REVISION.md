@@ -25,7 +25,7 @@ The first 51-image expanded-world review found new foreground buildings blocking
 
 ### Current state
 
-Audio and revised source built; **46 project tests pass**. Actual-browser / revised still / short temporal preflight is underway. Full new MP4 and final-file QA remain pending. Do not present the old video or first-review stills as the completed revision.
+Audio and revised source built; **46 project tests / 52 kit tests / strict originals integrity pass**. Final actual browser preflight passed **304 samples / 16 deterministic seeks, zero errors/issues/warnings**. All six sheets from 51 native stills and 6-fps decoded samples of the orbital-descent and heavy-hauler short clips were inspected. Full 6,793-frame export and final-file QA are running, not complete. Do not present the old video or diagnostic clips as the completed revision.
 
 ---
 
@@ -74,6 +74,6 @@ The field/CME/electrical/GNSS models explain mechanisms; no exact solar-plasma, 
 
 ## Prior delivery state — historical only
 
-The **previous revised narrated MP4** is included in `delivery/`: 271.708333 seconds, 6,521 native 1280×720 frames, 24 fps, 90,931,811 bytes. Approved voice-04 uses 1.25× pitch-preserving tempo. All A/V fully decoded; no dropped/duplicated/exact-adjacent-repeat or near-black frames. Final audio: −16.79 LUFS, −1.28 dBTP. 37 project tests, 52 kit tests, strict originals check, 296 browser states and 16 deterministic seeks pass.
+The **previous revised narrated MP4** was included in the historical `delivery/`: 271.708333 seconds, 6,521 native 1280×720 frames, 24 fps, 90,931,811 bytes. Approved voice-04 uses 1.25× pitch-preserving tempo. All A/V fully decoded; no dropped/duplicated/exact-adjacent-repeat or near-black frames. Final audio: −16.79 LUFS, −1.28 dBTP. 37 project tests, 52 kit tests, strict originals check, 296 browser states and 16 deterministic seeks pass.
 
 All six final chapter-review sheets, all ten 2.5-second overview sheets and six candidate-transition sheets were inspected from the actual compressed delivery. **Review is sampled, not user approval.** Rapid compressed transfers and occasional sparse/empty transition views are still visible (notably around 134–135 s); short scale transitions can feel abrupt. Some oblique wall signs crop. These are disclosed in `delivery/REVIEW.md`, not hidden behind the automated camera tests. The old MP4/QA belong to `77be8ff`, not this revision.

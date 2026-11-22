@@ -4,7 +4,7 @@
 
 The newest instruction is **1.2× the original approved voice-04 recordings**, superseding 1.25×. Audio was rebuilt first from all five unchanged originals, then retimed once with pitch preserved. **283.041667 seconds / 6,793 planned frames / native 1280×720 / 24 fps**, all 68 paragraphs and 108 captions retained.
 
-**This new full MP4 has not been rendered yet.** The previous 1.25× film and its QA remain in Git history at `1879af9`, and an ignored local archive; they are not mislabeled as this revision. `delivery/` currently contains the actual new lossless narration and retimed captions only.
+**The full new MP4 export is running; delivery is not complete yet.** The previous 1.25× film and its QA remain in Git history at `1879af9`, and an ignored local archive; they are not mislabeled as this revision. `delivery/` currently contains the actual new lossless narration and retimed captions only.
 
 ### New work
 
@@ -48,7 +48,7 @@ Publication is native-resolution, whole-film two-pass 2,500-kbit/s average VBR w
 
 46 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
 
-Actual native browser checks cover approximately 296 states, 16 nonsequential pixel-identical seeks, matrices, task/table/camera clearance, native caption safe areas, battery-free circuit state and real root travel. Sphere and original merged-primitive bounds replace the invalid assumption that a whole batched world's bounding box is solid.
+Actual native browser checks cover 304 states, 16 nonsequential pixel-identical seeks, matrices, task/table/camera clearance, native caption safe areas, battery-free circuit state and real root travel. Sphere and original merged-primitive bounds replace the invalid assumption that a whole batched world's bounding box is solid.
 
 Stills and benchmarks do not establish final-file quality. Final compressed A/V must be completely decoded, hash/frame checked, loudness measured and visually sampled again. All-frame 640×360 diagnostics produce an atlas/CSV and flag review candidates; this is not every-frame native-resolution human inspection or full manual audio listening.
 
