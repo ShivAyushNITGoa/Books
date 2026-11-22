@@ -34,48 +34,50 @@ def load(p):return json.loads(Path(p).read_text())
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--reuse-video',type=Path)
     args=parser.parse_args()
+    spec=load(P/'production.json');native=[spec['width'],spec['height']]
     n=load(P/'narration.json');stages=load(P/'direction/stages.json')
     source=load(OUT/'render-source.json')
     for name,digest in source.items():assert sha(P/name)==digest,f'Runtime changed during export: {name}'
     browser=load(OUT/'browser-check.json')
     assert not browser['errors'] and not browser['issues']
+    assert browser['sourceSha256']==source,'Browser preflight source differs from picture'
     assert len(browser['samples'])>=250 and len(browser['seekChecks'])==16
     tests=(OUT/'project-tests.log').read_text();kit=(OUT/'repository-tests.log').read_text();lock=(OUT/'lock.log').read_text()
-    assert '# fail 0' in tests and '# pass 56' in tests
+    test_count=int(re.findall(r'# pass (\d+)',tests)[-1])
+    assert '# fail 0' in tests and test_count>=56
     assert '# fail 0' in kit and '# pass 52' in kit and 'LOCK OK' in lock
     telemetry=load(OUT/'carrington-picture.camera.json')
     assert len(telemetry)==n['frames']
-    assert all(f['cameraSpeed']>.035 and f['native']==[1280,720] for f in telemetry)
+    assert all(f['cameraSpeed']>.035 and f['native']==native for f in telemetry)
+    assert load(OUT/'carrington-picture.source.json')==source,'Picture does not match frozen manifest'
+    assert browser['native']==native,'Browser check must use delivery resolution'
     audit=load(OUT/'carrington-picture.audit.json')
     assert not audit['issues'] and audit['periodicOffsetPatterns'] is False
     picture=OUT/'carrington-picture.mp4';sound=OUT/'soundtrack.flac'
     assert picture.is_file() and sound.is_file()
-    final=D/'carrington-event-narrated-landscape-720p.mp4';temp=OUT/'delivery-in-progress.mp4'
-    # The unconstrained CRF20 trial exceeded GitHub's object limit. Analyse
-    # the WHOLE film first, then allocate a 2,500-kbit/s average variably:
-    # detailed Sun/aurora shots may use more, simpler shots less. No low
-    # per-scene peak cap, native-resolution reduction or frame-rate change.
+    mix=load(OUT/'mix-report.json')
+    assert mix['voiceSha256']==sha(P/'delivery/voiceover.flac')
+    assert mix['foleySha256']==sha(P/'audio/foley.json')
+    assert mix['soundtrackSha256']==sha(sound),'Stale or changed soundtrack'
+    delivery=OUT/'delivery';delivery.mkdir(exist_ok=True)
+    final=delivery/spec['deliveryName'];temp=OUT/'delivery-in-progress-2k.mp4'
+    # Preserve 2K detail rather than forcing a 283-second master into Git's
+    # 100MB object limit. The delivery is an ignored file / release asset.
     video_input=picture
     if args.reuse_video:
         video_input=args.reuse_video.resolve()
         assert video_input.is_relative_to(OUT.resolve()) and video_input.is_file()
         assert video_input!=temp.resolve()
         video=['-c:v','copy']
-    elif picture.stat().st_size<72_000_000:
-        video=['-c:v','copy']
     else:
-        passlog=OUT/'publication-pass'
-        common=['-c:v','libx264','-preset','slow','-b:v','2500k','-pix_fmt','yuv420p','-passlogfile',passlog]
-        print('Publication pass 1: full-film complexity analysis',flush=True)
-        run(['-y','-v','warning','-i',picture,'-map','0:v:0','-an',*common,'-pass','1','-f','null',os.devnull])
-        video=[*common,'-pass','2']
+        video=['-c:v','libx264','-preset','slow','-crf',str(spec['deliveryCRF']),'-pix_fmt','yuv420p']
     print('Publication pass 2 / mux: native landscape + approved voice',flush=True)
     run(['-y','-v','warning','-i',video_input,'-i',sound,'-map','0:v:0','-map','1:a:0',*video,
          '-af','volume=-0.6dB','-c:a','aac','-b:a','160k','-ar','48000','-ac','1','-t',n['duration'],'-movflags','+faststart',
          '-metadata',f"title={n['title']}",'-metadata','comment=Native landscape; historical reconstructions and conditional modern risks; conceptual scale',temp])
-    assert temp.stat().st_size<100_000_000,'Publication copy exceeds budget; retain mezzanine and review hosting, do not silently lower resolution'
+    assert temp.stat().st_size>10_000_000,'Unexpectedly small complete master'
     probe=run(['-i',temp],False).stderr.decode(errors='replace');(OUT/'final-streams.txt').write_text(probe)
-    for expected in ['1280x720','24 fps','Video: h264','Audio: aac','48000 Hz']:assert expected in probe,probe
+    for expected in [f"{native[0]}x{native[1]}",'24 fps','Video: h264','Audio: aac','48000 Hz']:assert expected in probe,probe
     decoded=run(['-v','error','-xerror','-err_detect','explode','-i',temp,'-map','0:v:0','-map','0:a:0',
                  '-fps_mode','passthrough','-progress','pipe:1','-nostats','-f','null','-'])
     progress=decoded.stdout.decode();(OUT/'full-decode.log').write_text(progress)
@@ -99,19 +101,19 @@ def main():
     select='+'.join(f'eq(n,{i})' for i in times)
     run(['-y','-v','error','-i',final,'-vf',f"select='{select}'",'-fps_mode','passthrough','-frames:v',len(times),review/'%02d.png'])
     (review/'frames.json').write_text(json.dumps([{'frame':f,'seconds':f/24} for f in times],indent=2)+'\n')
-    run(['-y','-v','error','-ss','18','-i',final,'-frames:v','1','-q:v','2',D/'poster.jpg'])
+    run(['-y','-v','error','-ss','18','-i',final,'-frames:v','1','-q:v','2',delivery/'poster.jpg'])
     report={
         'title':n['title'],'file':final.name,'bytes':final.stat().st_size,'sha256':sha(final),
-        'video':{'codec':'H.264','output':[1280,720],'native3d':[1280,720],'nativeOverlay':[1280,720],
+        'video':{'codec':'H.264','output':native,'native3d':native,'nativeOverlay':native,
                  'aspect':'16:9','fps':24,'frames':frames,'duration':n['duration'],'pixelFormat':'yuv420p','colorspace':'BT.709',
-                 'publishVideoOptions':list(map(str,video)),'pictureProduction':'CRF18 native master; 2500-kbit/s average two-pass variable-rate publication video','fullFrameSSIMAgainstMezzanine':ssim,
+                 'publishVideoOptions':list(map(str,video)),'pictureProduction':'Native 2560x1440 CRF18 picture, CRF20 quality-based delivery; no bitrate budget/downscale','fullFrameSSIMAgainstMezzanine':ssim,
                  'compressionMetricNote':'SSIM measures codec fidelity to the CRF18 picture, not aesthetic quality or fidelity to uncompressed WebGL pixels'},
         'audio':{'codec':'AAC','sampleRate':48000,'channels':1,'integratedLUFS':float(loudness['input_i']),
                  'truePeakDBTP':float(loudness['input_tp']),'voice':'voice-04','selectedByUser':True,'takes':5,'tempoFactor':n['tempo']['factor'],'pitchPreserved':True,
                  'foleyEvents':len(load(P/'audio/foley.json')['events']),'music':False,'mixSha256':sha(sound),'preAacGainDB':-.6},
         'captions':{'cues':len(n['captions']),'burnedIn':True,'sidecar':'captions.srt','timing':n['captionTiming']},
         'checks':{'fullAudioVideoDecode':'PASS','decodedFrames':frames,'encoderDuplicated':duplicated,'encoderDropped':dropped,
-                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':56,'kitTests':52,'strictLock':lock.strip(),
+                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':test_count,'kitTests':52,'strictLock':lock.strip(),
                   'browserSamples':len(browser['samples']),'seekChecks':16,'browserErrors':browser['errors'],
                   'browserIssues':browser['issues'],'browserWarnings':browser['warnings'],'decodedReviewFrames':len(times)},
         'camera':audit,'sourceSha256':source,
@@ -122,6 +124,6 @@ def main():
                   'No full manual audio listening or every-frame native-resolution visual-approval claim',
                   'Hypothetical modern effects remain conditional; this is not a solar/grid simulation',
                   'Technical validation does not establish user aesthetic approval']}
-    (D/'QA.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+    (delivery/'QA.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 
 if __name__=='__main__':main()

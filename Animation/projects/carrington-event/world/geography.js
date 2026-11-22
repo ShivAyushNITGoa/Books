@@ -1,7 +1,9 @@
+import {TELEGRAPH_PORTS,routedCable} from './electrical.js';
 import {T,group,box,tube,segment,tree,building,material,batch,label,C,pole,wire,curve,currentMarkers} from './common.js';
 import {PLACES,TELEGRAPH_ROUTE,groundHeight,localToWorld} from './spatial.js';
 import {seedRandom} from '../engine/math.js';
 import {makeLandscape} from './landscape.js';
+export const RESEARCH_APPROACH=[[10,0,80],[90,0,120],[190,0,170],[300,0,220],[360,0,255],[435,0,247]];
 export function road(parent,points,width=7,{color=0x34434a,markings=true}={}){
  const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),n=Math.ceil(path.getLength()/2),verts=[],indices=[];
  for(let i=0;i<=n;i++){
@@ -22,16 +24,16 @@ export function makeGeography(scene){
  // coastline. Both branch off the SAME line/road, not one shared office.
  for(const name of ['boston','portland']){
   const origin=PLACES[name],town=group(fixed,[origin[0],0,origin[2]]);
-  road(town,[[-38,0,10],[0,0,10],[32,0,10]],5,{color:0x77715f,markings:false});
-  road(town,[[-28,0,10],[-28,0,-18],[-28,0,-40]],4,{color:0x77715f,markings:false});
-  road(town,[[22,0,10],[22,0,-18],[22,0,-40]],4,{color:0x77715f,markings:false});
+  road(town,[[-38,0,18],[0,0,18],[32,0,18]],5,{color:0x77715f,markings:false});
+  road(town,[[-28,0,18],[-28,0,-18],[-28,0,-40]],4,{color:0x77715f,markings:false});
+  road(town,[[22,0,18],[22,0,-18],[22,0,-40]],4,{color:0x77715f,markings:false});
   road(town,[[-28,0,-28],[0,0,-28],[22,0,-28]],4,{color:0x77715f,markings:false});
   for(const x of [-38,-17,-7,4,13,32])for(const z of [-18,-38]){
    building(town,{x,z,w:5,h:3.4+(Math.abs(x)%3),d:5,color:x<0?0x98745d:0x786e5c});
    if(z===-38)tree(town,x+3,z-3,Math.abs(x)+z+100);
   }
  }
- const bridgePath=road(fixed,[[10,0,80],[90,0,120],[190,0,170],[300,0,220],[435,0,225]],7);
+ const bridgePath=road(fixed,RESEARCH_APPROACH,7);
  for(let d=0;d<bridgePath.getLength();d+=24){const p=bridgePath.getPointAt(d/bridgePath.getLength());for(const dz of [-3.2,3.2])tube(fixed,0x7a8c87,[p.x,-1.2,p.z+dz],.32,2.8);}
  // Regional routes join all modern districts. Streets and substation feeder
  // corridor are continuous surfaces, not independent display plinths.
@@ -65,8 +67,13 @@ export function makeRegionalLine(scene){
  // Entrance endpoints are on the equipment's own drop cable, not dangling.
  for(let i=0;i<samples.length-1;i++){
   const a=samples[i],b=samples[i+1];a.y=6.02+groundHeight(a.x,a.z);b.y=6.02+groundHeight(b.x,b.z);
-  if(i===0)a.fromArray(localToWorld('boston',[-2.4,5,-2]));if(i===samples.length-2)b.fromArray(localToWorld('portland',[-2.4,5,-2]));
-  paths.push(wire(fixed,a.toArray(),b.toArray(),0x29312d,.42,.032).curve);
+  if(i===0)a.fromArray(localToWorld('boston',TELEGRAPH_PORTS.entry));if(i===samples.length-2)b.fromArray(localToWorld('portland',TELEGRAPH_PORTS.entry));
+  if(i===0||i===samples.length-2){
+   const from=a.toArray(),to=b.toArray(),enter=i!==0,terminal=enter?to:from;
+   const neck=[terminal[0],terminal[1],terminal[2]-1.4],riser=[terminal[0],terminal[1]+.4,terminal[2]-2.0];
+   const pts=enter?[from,[(from[0]+riser[0])/2,5.2+groundHeight(from[0],from[2]),(from[2]+riser[2])/2],riser,neck,to]:[from,neck,riser,[(to[0]+riser[0])/2,5.2+groundHeight(to[0],to[2]),(to[2]+riser[2])/2],to];
+   paths.push(routedCable(fixed,pts,0x29312d,.032,.5).curve);
+  }else paths.push(wire(fixed,a.toArray(),b.toArray(),0x29312d,.42,.032).curve);
  }
  batch(fixed);
  const flow=paths.map(p=>currentMarkers(fixed,p,C.cyan,2,.07));

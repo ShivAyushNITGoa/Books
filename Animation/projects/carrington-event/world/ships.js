@@ -1,4 +1,4 @@
-import {T,group,box,tube,ball,segment,line,material,batch} from './common.js';
+import {T,group,box,tube,ball,segment,line,material,batch,curve} from './common.js';
 /** Period-inspired moored merchant sailboats. Continuous station-built hull,
  * real deck / bulwark thickness, framed sails and attached standing rigging.
  * Original geometry; not taken from or modifying the frozen bulbous-bow film. */
@@ -56,5 +56,33 @@ export function merchantShip(parent,{position=[0,0,0],length=11,beam=3,masts=2,a
  box(fixed,0x4a4b40,[-length*.48,-.25,0],[.10,.8,.45]);segment(fixed,0x65553e,[-length*.47,.63,0],[-length*.30,.72,0],.045);
  for(const side of [-1,1])for(const x of [-length*.2,length*.15])ball(fixed,0x5b6559,[x,.21,side*beam*.50],[.16,.36,.16]);
  const anchor=[length*.38,.20,beam*.34];segment(fixed,0x3c4946,anchor,[anchor[0],-.55,anchor[2]],.028);for(const side of [-1,1])segment(fixed,0x3c4946,[anchor[0],-.55,anchor[2]],[anchor[0]+side*.24,-.35,anchor[2]],.035);
+ // Deck cargo, capstan, belaying pins, companionway, lifeboat and brass
+ // wheel stay within the station-built hull and clear the mast foundations.
+ for(let j=0;j<3;j++){
+  const x=-length*.02+j*.55;
+  box(fixed,0x8b704a,[x,.78,-beam*.28],[.45,.5,.42]);
+  for(const dx of [-.14,.14])box(fixed,0x564a37,[x+dx,.78,-beam*.28],[.028,.52,.44]);
+ }
+ for(const side of [-1,1]){
+  const x=-length*.34,z=side*beam*.23;
+  tube(fixed,0x7d6847,[x,.78,z],.19,.5);
+  for(const y of [.59,.76,.97]){const hoop=new T.Mesh(new T.TorusGeometry(.195,.018,5,24),material(0x424e4a));hoop.rotation.x=Math.PI/2;hoop.position.set(x,y,z);fixed.add(hoop);}
+ }
+ for(const x of mastPositions){
+  for(const side of [-1,1]){
+   box(fixed,0x6a583b,[x-.45,1.10,side*.56],[.75,.08,.12]);
+   for(let k=0;k<5;k++){tube(fixed,0x9b8258,[x-.72+k*.14,1.12,side*.56],.018,.22);}
+   curve(fixed,[[x,2.0,side*.08],[x-.3,1.3,side*.5],[x-.5,1.12,side*.56]],0x887d58,.012);
+  }
+ }
+ const helm=group(fixed,[-length*.37,1.1,0]);
+ const wheel=new T.Mesh(new T.TorusGeometry(.23,.025,6,28),material(0xa08a57));helm.add(wheel);
+ for(let k=0;k<8;k++){const a=k/8*Math.PI*2;segment(helm,0x9e8959,[0,0,0],[Math.cos(a)*.28,Math.sin(a)*.28,0],.013);}
+ segment(helm,0x6b573e,[0,-.6,-.08],[0,0,-.08],.045);
+ // A small clinker tender lies supported in two deck chocks.
+ const tender=group(fixed,[length*.04,.90,beam*.31]);tender.scale.set(.20,.24,.18);
+ const tenderHull=new T.Mesh(hullGeometry(7.5,2.2),new T.MeshStandardMaterial({color:0x88744e,side:T.DoubleSide}));tender.add(tenderHull);
+ for(const xx of [-1.8,0,1.8])box(tender,0xb39e70,[xx,.45,0],[.34,.10,1.4]);
+ for(const xx of [length*.04-.5,length*.04+.5])box(fixed,0x4e4c3c,[xx,.66,beam*.31],[.14,.22,.7]);
  batch(fixed);root.userData.ship={length,beam,masts,hullStations:SHIP_SECTIONS.length,mode:'moored'};return root;
 }

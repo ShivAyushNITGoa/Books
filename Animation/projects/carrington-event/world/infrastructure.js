@@ -1,3 +1,5 @@
+import {TRANSFORMER_PORTS,translatedPorts,routedCable,connectBay} from './electrical.js';
+import {cityDressing} from './urban-detail.js';
 import {T,group,box,ball,tube,segment,material,batch,base,building,backdrop,lamp,tree,wire,
  chair,C,glow,curve,currentMarkers,sign,ring,label,fence,staticLayer,table} from './common.js';
 import {makeActor} from './history.js';
@@ -62,7 +64,7 @@ export function transformer(parent,x=0,z=0,{cutaway=false}={}){
  box(r,0x758b83,[1.35,1.0,1.38],[.75,1.25,.26]);
  for(const dx of [-.45,.45])ball(r,0xd5cfb1,[dx,3.28,1.05],.11);
  for(let j=0;j<4;j++)segment(r,C.iron,[1.8,.6+j*.48,1.45],[2.3,.6+j*.48,1.45],.025);
- r.userData.terminals={hv:[-1.25,0,1.25].map(dx=>[x+dx,4.65,z+.25]),lv:[-1.25,0,1.25].map(dx=>[x+dx,2.4,z-1.8]),neutral:[x-2.32,1.2,z+1]};
+ r.userData.terminals={hv:translatedPorts(TRANSFORMER_PORTS.hv,x,z),lv:translatedPorts(TRANSFORMER_PORTS.lv,x,z),neutral:[x+TRANSFORMER_PORTS.neutral[0],TRANSFORMER_PORTS.neutral[1],z+TRANSFORMER_PORTS.neutral[2]]};
  box(r,C.iron,[0,1.6,1.33],[1.25,.9,.05]);
  label(r,'HV TRANSFORMER',[0,1.6,1.37],1.16,.4,{background:'#243c40',color:'#f8d69b'});
  for(const dx of [-2.2,2.2])for(const zz of [-1.3,1.3]){
@@ -93,12 +95,19 @@ export function makeGrid(parent,{start,end,large=false}){
  for(const x of [-36,-12,12,36])pylon(fixed,x,-12,13);
  const paths=[];
  for(let i=0;i<3;i++)for(const dz of GRID_PHASES){
-  paths.push(wire(fixed,[-36+i*24,11,-12+dz],[-12+i*24,11,-12+dz],0x2b3535,1.1).curve);
+  paths.push(new T.CatmullRomCurve3([new T.Vector3(-36+i*24,11,-12+dz),new T.Vector3(-24+i*24,9.9,-12+dz),new T.Vector3(-12+i*24,11,-12+dz)]));
  }
- const left=transformer(fixed,-7,0,{cutaway:true});transformer(fixed,9,-2);
- const feederPaths=GRID_PHASES.map((dz,i)=>curve(fixed,[[-12,11,-12+dz],[-8.25+i*1.25,8,-8],yard.bays[0].userData.terminals[i],[-8.25+i*1.25,4.65,.25]],0x363d39,.035).curve);
- for(const [i,dz] of GRID_PHASES.entries())curve(fixed,[[12,11,-12+dz],[7.75+i*1.25,7.2,-9],yard.bays[1].userData.terminals[i],[7.75+i*1.25,4.65,-1.75]],0x363d39,.035);
- for(const [i,a] of left.userData.terminals.lv.entries())curve(fixed,[a,[a[0],2,-4-i*.4],[a[0],.1,-5-i*.4],[32,.1,-5-i*.4]],0x657876,.035);
+ const left=transformer(fixed,-7,0,{cutaway:true}),right=transformer(fixed,9,-2);
+ const connections=[];
+ for(const [i,dz] of GRID_PHASES.entries()){
+  connections.push(connectBay(fixed,{source:[-12,11,-12+dz],bay:yard.bays[0].userData.terminals[i],target:left.userData.terminals.hv[i],phase:i}));
+  connections.push(connectBay(fixed,{source:[12,11,-12+dz],bay:yard.bays[1].userData.terminals[i],target:right.userData.terminals.hv[i],phase:i}));
+ }
+ for(const [i,a] of left.userData.terminals.lv.entries()){
+  // The regional feeder in world/index owns the single outgoing cable.
+  // This sealed vault is its supported ground transition, not a dead-end spur.
+  box(fixed,0x8f9c93,[a[0],.10,a[2]],[.5,.20,.65]);
+ }
  fence(fixed,0,-14,70);
  for(const x of [-14,0,18])lamp(fixed,x,6,true);
  const neutral=groundConnection(fixed,-7,0);
@@ -151,7 +160,7 @@ export function makeCity(parent,{start,end,quebec=false,services=false,windows:t
  // Communications mast and bus platform, separate from overhead grid mechanisms.
  const mast=group(fixed,[41,0,-31]);segment(mast,C.iron,[0,0,0],[0,22,0],.13);
  for(let y=12;y<22;y+=2.7){const d=ball(mast,0xb0bfc2,[.3,y,0],[.7,.8,.15]);d.rotation.y=.4;}
- const sub=transformer(fixed,13,-9);batch(fixed);
+ const sub=transformer(fixed,13,-9);cityDressing(fixed,CITY_LOTS);batch(fixed);
  // City-scale roads and buildings share the curved local support surface,
  // including at the newly extended district edges (no raised flat city plate).
  fixed.updateWorldMatrix(true,true);const worldToCity=fixed.matrixWorld.clone().invert();
@@ -183,7 +192,8 @@ export function makeTransformerStage(parent,{start,end}){
  label(fixed,'ISOLATED SPARE',[10,5.4,-3.7],5,.4);
  for(const x of [-20,20])pylon(fixed,x,-12,11);
  for(const dz of GRID_PHASES)wire(fixed,[-20,9,-12+dz],[20,9,-12+dz],0x293739,1.1);
- for(const [i,dx] of [-1.25,0,1.25].entries())curve(fixed,[[-20,9,-12+GRID_PHASES[i]],[-12+i,7,-7+i],[-5+dx,4.65,.25]],0x2f3a39,.035);
+ // Spare remains explicitly isolated; live unit has three terminated phases.
+ for(const [i,dx] of [-1.25,0,1.25].entries())routedCable(fixed,[[-20,9,-12+GRID_PHASES[i]],[-20,8.3,-12+GRID_PHASES[i]],[-10+i*1.25,6.9+i*.4,-6],[-5+dx,6.9+i*.4,.25],[-5+dx,5.2,.25],[-5+dx,4.65,.25]],0x2f3a39,.035,.4);
  for(const z of [-10,9])fence(fixed,0,z,55);
  const hauler=makeHeavyHaul(parent);
  batch(fixed);sign(parent,'TRANSFORMERS ARE SPECIALISED INFRASTRUCTURE','CONDITIONAL DAMAGE · REPLACEMENT MAY TAKE TIME',0,9,-10,29);

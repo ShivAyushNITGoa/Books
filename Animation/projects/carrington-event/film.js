@@ -1,7 +1,7 @@
 import {T} from './engine/geometry.js';
 import {clamp} from './engine/math.js';
 import {PLACES} from './world/spatial.js';
-import {loadEarthAssets} from './world/astronomy.js';
+import {loadEarthAssets,prepareEarthGPU} from './world/astronomy.js';
 import {buildWorld} from './world/index.js';
 import {cameraAt,cameraSpeed,cameraAudit,stageAt,DURATION,stages} from './direction/camera.js';
 import {overlay} from './ui/overlay.js';
@@ -22,7 +22,11 @@ function render(t){
  time=clamp(t,0,DURATION);const c=cameraAt(time),data=world.update(time,c.position,c.target);
  const toObservatory=Math.hypot(...c.position.map((v,i)=>v-PLACES.redhill[i])),daylight=clamp(1-(toObservatory-100)/350);
  scene.background.copy(nightSky).lerp(daySky,daylight);scene.fog.color.copy(scene.background);scene.getObjectByName('starfield').material.opacity=.8*(1-daylight);
- const altitude=c.position[1];scene.fog.near=altitude>5000?3000000:500;scene.fog.far=altitude>5000?5000000:3400;camera.near=altitude>5000?20:.08;camera.updateProjectionMatrix();
+ const altitude=Math.hypot(c.position[0],c.position[1]+20000,c.position[2])-20000;
+ // Keep enough depth precision for the ocean/terrain above the globe during
+ // descent; a fixed 8 cm near plane caused kilometre-distance z-fighting.
+ scene.fog.near=altitude>12000?3000000:Math.max(500,altitude*1.2);scene.fog.far=altitude>12000?5000000:Math.max(3400,altitude*5+2000);
+ camera.near=Math.max(.08,Math.min(100,Math.max(0,altitude-12)*.003));camera.updateProjectionMatrix();
  camera.position.fromArray(c.position);camera.lookAt(...c.target);camera.updateMatrixWorld();renderer.render(scene,camera);
  ctx.drawImage(renderer.domElement,0,0,W,H);const ui=overlay(ctx,W,H,time,narration,cc,c.position);
  window.frameInfo={t:time,chapter:stageAt(time).id,camera:c.position,target:c.target,cameraSpeed:cameraSpeed(time),
@@ -56,7 +60,7 @@ function inspect(){
 async function boot(){
  const response=await fetch('narration.json');if(!response.ok)throw Error('Missing narration timeline');narration=await response.json();
  await document.fonts.load('600 24px Film');await document.fonts.load('750 25px Film');
- await loadEarthAssets();world=buildWorld(scene);window.setT=render;window.auditCamera=cameraAudit;window.inspectWorld=inspect;
+ await loadEarthAssets();prepareEarthGPU(renderer);world=buildWorld(scene);window.setT=render;window.auditCamera=cameraAudit;window.inspectWorld=inspect;
  window.filmCamera=camera;window.filmWorld=world;window.filmScene=scene;window.getShots=()=>stages;
  render(0);window.renderSafe=true;
  const audio=document.querySelector('#vo'),play=document.querySelector('#play');

@@ -16,7 +16,7 @@ export function overlay(ctx,W,H,t,narration,cc=true,camera=null){
  const vignette=ctx.createRadialGradient(640,330,180,640,330,740);vignette.addColorStop(0,'rgba(3,12,24,0)');vignette.addColorStop(1,'rgba(3,12,24,.32)');ctx.fillStyle=vignette;ctx.fillRect(0,0,1280,720);
  // Quiet chapter card on arrival only. No timeline, ordinal, navigation map,
  // persistent technical footer or scale/readout HUD over the action.
- if(age<3.1){const alpha=clamp(Math.min(age/.3,(3.1-age)/.5));ctx.globalAlpha=alpha;
+ if(age<3.1&&s.id!=='opening'){const alpha=clamp(Math.min(age/.3,(3.1-age)/.5));ctx.globalAlpha=alpha;
   ctx.font='650 21px Film';ctx.fillStyle='#f5ead6';ctx.shadowColor='#081421';ctx.shadowBlur=6;ctx.fillText(s.title,38,48);ctx.shadowBlur=0;ctx.globalAlpha=1;}
  let captionBox=null;
  if(cc){

@@ -1,3 +1,6 @@
+import {harbourWater,quayDetail} from './marine-detail.js';
+import {enclosedRoom,deskAccessories} from './architecture.js';
+import {TELEGRAPH_PORTS,routedCable,wallFeedthrough} from './electrical.js';
 import {merchantShip} from './ships.js';
 import {T,group,box,ball,tube,segment,label,material,batch,base,table,building,backdrop,lamp,tree,wire,pole,
  chair,C,glow,curve,currentMarkers,sign,fence,staticLayer} from './common.js';
@@ -13,17 +16,17 @@ export function makeActor(parent,id,{x=0,z=0,color=0x426d7d,hat=null,glasses=fal
 function room(parent,title,subtitle){
  base(parent,42,25,0x6e726f);
  const r=group(parent);
- box(r,0x79583e,[0,-.015,0],[18,.04,11]);
- for(let x=-9;x<9;x+=.62)box(r,0x9b7754,[x,.014,0],[.018,.012,11]);
- box(r,0x344c59,[0,3.3,-5.6],[20,6.6,.25]);
+
+ box(r,0x344c59,[0,.8,-5.6],[20,1.6,.25]);box(r,0x344c59,[0,5.925,-5.6],[20,1.35,.25]);
+ for(const [x,w] of [[-8.7,2.6],[0,9.2],[8.7,2.6]])box(r,0x344c59,[x,3.425,-5.6],[w,3.65,.25]);
  for(const x of [-9.7,-5,0,5,9.7])box(r,C.wood,[x,3.3,-5.4],[.1,6.6,.1]);
  box(r,C.cream,[0,.25,-5.37],[20,.2,.12]);
  for(const x of [-6,6]){
-  box(r,C.wood,[x,3.5,-5.4],[2.8,3.5,.18]);
-  box(r,title==='RICHARD CARRINGTON'?0x94b6c1:0x18334a,[x,3.5,-5.29],[2.45,3.16,.035]);
+  for(const side of [-1,1])box(r,C.wood,[x+side*1.35,3.5,-5.4],[.1,3.5,.18]);for(const y of [1.75,5.25])box(r,C.wood,[x,y,-5.4],[2.8,.10,.18]);
+  box(r,new T.MeshStandardMaterial({color:title==='RICHARD CARRINGTON'?0x94b6c1:0x18334a,transparent:true,opacity:.24,roughness:.15,depthWrite:false}),[x,3.5,-5.56],[2.6,3.4,.035]);
   box(r,C.cream,[x,3.5,-5.23],[2.5,.09,.055]);box(r,C.cream,[x,3.5,-5.23],[.09,3.2,.055]);
  }
- officeDetail(r,title);batch(r);label(parent,title,[0,5.65,-5.12],7,.48,{background:"#243c46",color:"#ddc89e"});
+ enclosedRoom(parent,{kind:'period'});officeDetail(r,title);batch(r);label(parent,title,[0,5.65,-5.12],7,.48,{background:"#243c46",color:"#ddc89e"});
 }
 function officeDetail(r,title){
  for(const side of [-1,1]){
@@ -52,7 +55,7 @@ function officeDetail(r,title){
  table(r,5.2,-3.4,3.5,1,1.0);
  for(let j=0;j<4;j++)box(r,[0x5e6b58,0x805f4a,0x6f7886][j%3],[4.3+j*.47,1.14,-3.4],[.4,.15,.7]);
  box(r,0x83765d,[-7,.024,0],[4.0,.02,2.0]);
- for(const x of [-1.55]){tube(r,C.gold,[x,1.18,.8],.16,.08);tube(r,C.gold,[x,1.45,.8],.035,.5);ball(r,0xe0c38d,[x,1.72,.8],[.22,.17,.22]);}
+ if(title!=='RICHARD CARRINGTON')for(const x of [-1.55]){tube(r,C.gold,[x,1.18,.8],.16,.08);tube(r,C.gold,[x,1.45,.8],.035,.5);ball(r,0xe0c38d,[x,1.72,.8],[.22,.17,.22]);}
 }
 export function telegraph(parent,x,z){
  const root=group(parent,[x,0,z]);table(root,0,.9,3.8,1.2);
@@ -76,7 +79,8 @@ export function telegraph(parent,x,z){
  const batteryCable=curve(root,[[.48,1.21,.8],[.74,1.3,.76],[.935,1.68,.94]],C.red,.018).mesh;
  const cutLead=group(root,[.74,1.3,.76]);segment(cutLead,C.red,[0,0,0],[.28,.15,.15],.018);
  curve(fixed,[[-.4,1.3,1],[-.3,1.25,.8],[-.17,1.21,.8]],C.gold,.018);
- const lineWire=curve(root,[[-.65,1.26,1],[-1.8,1.4,1],[-2.4,3.3,0],[-2.4,5,-2]],C.cyan,.022);
+ wallFeedthrough(root);
+ const lineWire=routedCable(root,[TELEGRAPH_PORTS.inside,[-2.4,5,-4.7],[-2.4,1.38,-4.7],[-2.4,1.38,.5],[-1.2,1.26,1],TELEGRAPH_PORTS.instrument],0x745d42,.022,.30);
  const pulses=currentMarkers(root,lineWire.curve,C.cyan,7,.042);
  const earthWire=curve(root,[[1.405,1.68,.94],[1.72,1,.94],[1.8,.07,1.9]],0xc9a16b,.023);
  for(let i=0;i<3;i++)box(fixed,C.gold,[1.8,.06,1.9+i*.09],[.45-i*.11,.03,.025]);
@@ -123,20 +127,36 @@ function projectionTexture(strength){
 export function makeObservatory(parent,{start,end}){
  room(parent,'RICHARD CARRINGTON','REDHILL, ENGLAND · 1 SEPTEMBER 1859');
  const fixed=group(parent);
- // A tilted, closed telescope, focal projection screen, stand and drawing table.
- const telescope=group(fixed,[-2,2.8,-1.4]);telescope.rotation.x=-.45;telescope.rotation.z=-.6;
- const body=tube(telescope,0xbca16b,[0,0,0],.22,3.4);tube(telescope,C.iron,[0,1.72,0],.24,.14);tube(telescope,C.iron,[0,-1.72,0],.15,.16);
- tube(fixed,C.iron,[-2,1.1,-1.4],.12,2.2);
- for(let i=0;i<3;i++){const a=i/3*TAU;segment(fixed,C.wood,[-2,1.5,-1.4],[-2+Math.cos(a)*1.1,.06,-1.4+Math.sin(a)*1.1],.055);}
- table(fixed,1.3,1.15,4,1.6);
- box(fixed,C.cream,[1.3,1.14,1.0],[2.2,.025,1.2]);
- for(let i=0;i<7;i++)ball(fixed,0x5a5146,[1.1+Math.sin(i*5)*.23,1.158,.95+Math.cos(i*3)*.22],[.03,.006,.02]);
- segment(fixed,C.gold,[1.45,1.18,.6],[1.6,1.18,.95],.012);
+ // Mechanically supported solar-projection refractor; optical axis runs
+ // objective -> eyepiece -> screen, never an unrelated floating cone.
+ const objective=[-3.55,3.90,-3.76],eyepiece=[-1.25,2.90,-1.60],screen=[-.1,2.40,-.52];
+ const axis=new T.Vector3(...eyepiece).sub(new T.Vector3(...objective)),mid=new T.Vector3(...objective).add(new T.Vector3(...eyepiece)).multiplyScalar(.5);
+ const telescope=group(fixed,mid.toArray());telescope.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),axis.clone().normalize());
+ tube(telescope,0xb49b67,[0,0,0],.20,axis.length());
+ for(const side of [-1,1]){tube(telescope,C.iron,[0,side*axis.length()/2,0],side<0?.24:.13,.13);tube(telescope,C.gold,[0,side*(axis.length()/2-.2),0],.215,.05);}
+ // Objective has a recessed lens and a closed rim; focus rack and mount cradle.
+ const lens=tube(telescope,new T.MeshStandardMaterial({color:0x759da7,metalness:.5,roughness:.16}),[0,-axis.length()/2-.07,0],.185,.012);
+ box(telescope,C.iron,[.18,.65,0],[.08,.65,.10]);tube(telescope,C.gold,[.25,.65,0],.09,.09).rotation.z=Math.PI/2;
+ tube(fixed,C.iron,[-2.4,1.35,-2.68],.10,2.7);
+ segment(fixed,C.iron,[-2.4,2.65,-2.68],mid.toArray(),.12);
+ for(let i=0;i<3;i++){const a=i/3*TAU;segment(fixed,C.wood,[-2.4,1.65,-2.68],[-2.4+Math.cos(a)*1.05,.06,-2.68+Math.sin(a)*1.05],.055);}
+ table(fixed,1.3,1.15,3.4,1.6);
+ deskAccessories(fixed,{x:1.7,z:1.05});
+ for(let i=0;i<7;i++)ball(fixed,0x5a5146,[1.75+Math.sin(i*5)*.18,1.211,1.08+Math.cos(i*3)*.15],[.018,.003,.015]);
  const frame=group(fixed,[-.1,2.4,-.6]);box(frame,C.wood,[0,0,0],[2.5,2.5,.13]);
+ for(const x of [-1.1,1.1]){segment(fixed,C.wood,[x,1.14,-.64],[x,.05,-1.15],.045);segment(fixed,C.wood,[x,1.14,-.64],[x,.05,.10],.045);}
+ segment(fixed,C.wood,[-1.1,.55,-.85],[1.1,.55,-.85],.04);
+ // Wall chart, bound observation books, brass timepiece and storage cabinet.
+ box(fixed,C.wood,[-6,1.2,4.4],[2.1,2.4,1.2]);
+ for(let j=0;j<6;j++){box(fixed,0x6c7a6b,[-6.7+j*.27,2.58,4.4],[.22,.33,.78]);}
+ box(fixed,0x384f58,[6.7,3.4,-5.05],[2.5,1.6,.06]);
+ for(let j=0;j<8;j++)segment(fixed,0xa6bba7,[5.6,2.85+j*.14,-5],[7.7,2.85+j*.14,-5],.008);
  batch(fixed);
- const disk=new T.Mesh(new T.PlaneGeometry(2.3,2.3),new T.MeshBasicMaterial({map:projectionTexture(0)}));disk.position.set(-.1,2.4,-.52);parent.add(disk);
+ const disk=new T.Mesh(new T.PlaneGeometry(2.3,2.3),new T.MeshBasicMaterial({map:projectionTexture(0)}));disk.position.set(...screen);parent.add(disk);
  const brightMap=projectionTexture(1),normalMap=disk.material.map;
- const beam=new T.Mesh(new T.ConeGeometry(.55,2.2,24,1,true),new T.MeshBasicMaterial({color:0xf5e8b1,transparent:true,opacity:.045,side:T.DoubleSide,depthWrite:false}));beam.rotation.z=.75;beam.position.set(-1,3,-.8);parent.add(beam);
+ const beamLength=new T.Vector3(...screen).distanceTo(new T.Vector3(...eyepiece));
+ const beam=new T.Mesh(new T.CylinderGeometry(.01,.45,beamLength,24,1,true),new T.MeshBasicMaterial({color:0xf5e8b1,transparent:true,opacity:.035,side:T.DoubleSide,depthWrite:false}));
+ beam.position.copy(new T.Vector3(...screen).add(new T.Vector3(...eyepiece)).multiplyScalar(.5));beam.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(...eyepiece).sub(new T.Vector3(...screen)).normalize());parent.add(beam);
  const actor=makeActor(parent,'carrington',{x:1.3,z:0,glasses:true,color:0x5b647e,start,end,action:'sketch',seated:true});
  chair(parent,1.3,0);
  const assistant=makeActor(parent,'observatory-assistant',{x:-5,z:-1,color:0x8a7168,start,end,action:'work'});
@@ -150,7 +170,7 @@ export function makeObservatory(parent,{start,end}){
 export function makeHarbour(parent,{start,end,final=false}){
  base(parent,82,46,0x384d57);
  const fixed=group(parent);
- box(fixed,0x142e44,[0,-.09,-13],[100,.1,25]);
+ const water=harbourWater(parent);quayDetail(fixed);
  for(let i=0;i<20;i++)box(fixed,i%2?0x273f4b:0x60757a,[-38+i*4,.02,4],[3.94,.07,13]);
  for(const x of [-30,-20,-10,0,10,20,30]){
   fence(fixed,x,-4,8);lamp(fixed,x,3);const palm=tree(fixed,x+3,7.5,x+80,true);palm.scale.y=1.35;
@@ -171,7 +191,7 @@ export function makeHarbour(parent,{start,end,final=false}){
    walk:[[0,x,8],[start,x,8],[start+5+i*.3,x,1.5],[400,x,1.5]],facing:Math.PI}));
  }
  sign(parent,final?'BEAUTY. POWER. VULNERABILITY.':'AURORAS REPORTED IN THE TROPICS',final?'THE EARTH SURVIVES · OUR SYSTEMS NEED PREPARATION':'NIGHT OF 1–2 SEPTEMBER 1859 · STYLISED HARBOUR',0,6.5,-9,20);
- return {kind:'harbour',actors,focus:[0,6,-6],update(t,p){sky.update(t);actors.forEach(a=>a.update(t));return {aurora:true,night:true};}};
+ return {kind:'harbour',actors,focus:[0,6,-6],update(t,p){sky.update(t);water.update(t);actors.forEach(a=>a.update(t));return {aurora:true,night:true};}};
 }
 export function makeTelegraphNetwork(parent,{start,end}){
  base(parent,90,44,0x58605e);

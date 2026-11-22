@@ -1,0 +1,12 @@
+{
+  "revision": "enclosed-architecture-and-space-2k",
+  "width": 2560,
+  "height": 1440,
+  "fps": 24,
+  "pictureCRF": 18,
+  "deliveryCRF": 20,
+  "deliveryName": "carrington-event-narrated-landscape-2k.mp4",
+  "publication": "Native 2560x1440. High-quality master stays in ignored output; distribute through file viewer or GitHub release asset, never force into a sub-100MB Git object by starving bitrate.",
+  "voice": "voice-04",
+  "originalTempoFactor": 1.2
+}

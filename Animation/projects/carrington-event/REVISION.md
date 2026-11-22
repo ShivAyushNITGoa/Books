@@ -1,3 +1,29 @@
+# Enclosed buildings / physical connections / detailed space / native 2K
+
+## Latest 15-point request
+
+The user requested closed buildings and rooms rather than open offices/lab, repaired telegraph and transformer/grid connections, deeply corrected Carrington equipment, detailed phone workplace and satellites, improved camera travel/cities/aurora/ships/Earth descent, relevant controlled effects, a richer monitoring station and solar-wind/field interaction, and a 2K export.
+
+The current source implements the changes described in README.md. Native target: **2560×1440 / 24 fps / 6,793 frames**, unchanged approved complete voice-04 at originals-first 1.2×. A new chapter-relative 122-event/bed effects mix ducks under the narration. The previous completed 720p video remains unchanged and clearly historical.
+
+### Actual source-level checks so far
+
+- 66 project tests pass, including every-frame camera-envelope clearance across all five enclosed rooms.
+- Preflight caught a too-short observatory-to-space transfer and a too-fast phone departure. Their timings were extended, not thresholds weakened.
+- Every-frame architectural tests caught the battery-free departure grazing Boston's roof and the modern-city arrival clipping the control building's rear roof. Added explicit exterior climb/approach anchors; no building shell is hidden to pass the camera through it.
+- A cable bound assertion exposed floating-point roundoff of 4e-16 at an exact boundary; the numerical test uses 1e-12 tolerance, preserving no-overshoot semantics.
+- Full-size review found repeating aurora zigzags from world-coordinate vertex frequencies on a wide curtain. Normalized UV-driven folds replace that aliasing. The new harbour ripple patch now has soft spatial and view-distance fade instead of a visible black rectangle.
+- A ray cast identified the unexplained disk in the phone-office floor as an old regional bridge pier. The bridge now approaches outside the building footprint, with a 1,200-sample corridor regression.
+- Adaptive camera near clipping removes kilometre-distance sea/globe depth fighting; overview fog scales with altitude, and local terrain blends in earlier. A left-side observatory view exposes telescope, support and easel together.
+- All 60 frozen-source native 2560×1440 stills / seven sheets were inspected. Frozen-source native 2K browser checks passed **304 samples / 16 deterministic seeks / no errors, issues or warnings**. No-undef checks passed for all scene, engine, actor and direction modules; 52 kit tests and strict 40-file / 20-original integrity passed.
+- Three native 2K temporal clips (24 frames each) decoded successfully; six sampled frames from each were inspected. The new native full export and its final compressed-file review are **not complete yet**. Do not present the old 720p file or prior QA as this delivery.
+
+Large 2K media stays ignored and is distributed as a full-quality file / release asset, not compressed into Git's per-object size limit. Source hashes, final decoded native dimensions and matching audio/QA gate publication.
+
+---
+
+## Historical revision ledger (not the current delivery)
+
 # City / office / high-resolution Earth revision
 
 The latest requested eight-point improvement round supersedes the preceding delivery. See the project README for implemented changes. Road collisions were traced to hospital/bank footprints crossing the 8-unit traffic road, plus contradictory cross-streets. Road reservations and lots now have a single shared contract. Seated support is a character/chair contract, not just a chair prop placed behind a standing rig.

@@ -1,3 +1,4 @@
+import {routedCable} from './electrical.js';
 import {T,group,box,batch,C,curve,tube,label} from './common.js';
 import {makeCosmos,starfield} from './astronomy.js';
 import {makeTelegraphStage,makeObservatory,makeHarbour} from './history.js';
@@ -39,11 +40,11 @@ export function buildWorld(scene){
  for(let phase=0;phase<3;phase++){
   const dx=phase*.45,entry=localToWorld('grid',[-8.25+phase*1.25,2.4,-1.8]),end=localToWorld('control',[-15+phase*.16,1.1,-4.48]);
   const route=[[433.75+phase*1.25,.1,104-phase*.4],[475+dx,.1,104-phase*.4],[490+dx,.1,150],[560+dx,.1,150],[575+dx,.1,205]].map(p=>[p[0],p[1]+groundHeight(p[0],p[2]),p[2]]);
-  const path=curve(duct,[entry,...route,end],0x6c9388,.035);feeders.push(path.curve);
+  const path=routedCable(duct,[entry,[entry[0],.15+groundHeight(entry[0],entry[2]),entry[2]],...route,[end[0],.15+groundHeight(end[0],end[2]),end[2]],end],0x6c9388,.035,.35);feeders.push(path.curve);
   // Branch to the city's actual HV bushing, not to arbitrary ground points.
   const terminal=localToWorld('city',[11.75+phase*1.25,4.65,-8.75]);
-  const bend=[571.75+phase*1.25,groundHeight(573,166)+6,166];
-  curve(duct,[route[3],[570+dx,groundHeight(570,160)+.1,160],bend,terminal],0x657c75,.032);
+  const bend=[terminal[0],groundHeight(terminal[0],terminal[2])+.15,terminal[2]];
+  routedCable(duct,[route[3],[570+dx,groundHeight(570,160)+.1,160],bend,[terminal[0],terminal[1]+.6,terminal[2]],terminal],0x657c75,.032,.4);
  }
  batch(duct);
  return {roots,systems,actors,regional,update(t,camera,attention){
@@ -54,7 +55,10 @@ export function buildWorld(scene){
   cosmos.sun.root.visible=spaceDiagram;cosmos.field.root.visible=spaceDiagram&&active.id!=='orbit';
   // Geometric detail LOD, not narrative scene replacement: buildings/poles
   // smaller than a few pixels are omitted in the whole-planet view.
-  geography.visible=planetAltitude<20000;regional.root.visible=planetAltitude<2500;
+  // Earth raster is already resident before frame zero. Terrain remains
+  // resident too; local detail becomes visible before the atlas fills frame.
+  cosmos.earth.clouds.material.opacity=.5*clamp((planetAltitude-180)/1800);
+  geography.visible=planetAltitude<80000;regional.root.visible=planetAltitude<2500;
   // Navigation annotation layer is activated for its explanation; hardware
   // persists. No scene/location geometry is exchanged at a chapter boundary.
   orbit.paths.forEach(m=>m.visible=active.id==='orbit');

@@ -112,7 +112,7 @@ import {pylon} from '../world/infrastructure.js';
 import {vehicle,streetLoop} from '../world/vehicles.js';
 test('Boston and Portland are geographically separated, not two adjacent desks',()=>{
  assert.ok(distance(PLACES.boston,PLACES.portland)>290);assert.ok(PLACES.portland[2]<PLACES.boston[2]-250);
- assert.deepEqual(TELEGRAPH_ROUTE[0],[-2.4,5,-2]);assert.deepEqual(TELEGRAPH_ROUTE.at(-1),[92.6,5,-282]);
+ assert.deepEqual(TELEGRAPH_ROUTE[0],[-2.4,5,-6.12]);assert.deepEqual(TELEGRAPH_ROUTE.at(-1),[92.6,5,-286.12]);
 });
 test('regional line really traverses the distance and has ordered rural stops',()=>{
  let total=0;for(let i=1;i<TELEGRAPH_ROUTE.length;i++){total+=distance(TELEGRAPH_ROUTE[i],TELEGRAPH_ROUTE[i-1]);assert.ok(TELEGRAPH_ROUTE[i][2]<TELEGRAPH_ROUTE[i-1][2]);}
@@ -291,4 +291,70 @@ test('main display removes persistent navigation/progress/data HUD but retains c
 import {navigationUncertain} from '../world/technology.js';
 test('phone GNSS uncertainty follows the current retimed orbital chapter, not old absolute seconds',()=>{
  const s=stages.find(s=>s.id==='orbit');assert.equal(navigationUncertain(s.start),false);assert.equal(navigationUncertain(208),true);assert.equal(navigationUncertain(210),true);assert.equal(navigationUncertain(s.end),false);
+});
+
+import {ROOMS,enclosedRoom} from '../world/architecture.js';
+import {TELEGRAPH_PORTS,TRANSFORMER_PORTS,routedCable,connectBay} from '../world/electrical.js';
+import {satellite} from '../world/technology.js';
+import {stormInteraction} from '../world/storm-detail.js';
+test('offices are complete enclosed envelopes with opaque roofs and real entrance apertures',()=>{
+ for(const kind of ['period','gallery','control']){
+  const r=enclosedRoom(new T.Group(),{kind});assert.equal(r.userData.envelope.completeWalls,true);assert.equal(r.userData.envelope.opaqueRoof,true);
+  const d=ROOMS[kind];assert.ok(d.front>12&&d.height>7);assert.ok(d.doorWidth<d.width*.5);assert.ok(r.children.some(o=>o.name==='glazed-window'||o.isGroup));
+ }
+});
+test('telegraph regional line terminates at the exterior wall feedthrough, not a sharp instrument bend',()=>{
+ assert.deepEqual(TELEGRAPH_ROUTE[0],TELEGRAPH_PORTS.entry);assert.deepEqual(TELEGRAPH_ROUTE.at(-1),[95+TELEGRAPH_PORTS.entry[0],5,-280+TELEGRAPH_PORTS.entry[2]]);
+ assert.ok(TELEGRAPH_PORTS.entry[2]<ROOMS.period.back);assert.ok(TELEGRAPH_PORTS.inside[2]>ROOMS.period.back);
+});
+test('filleted cable preserves exact lug endpoints without spline overshoot',()=>{
+ const points=[[0,0,0],[2,0,0],[2,2,0],[2,2,3]],c=routedCable(new T.Group(),points);
+ assert.ok(c.curve.getPoint(0).distanceTo(new T.Vector3(...points[0]))<1e-9);assert.ok(c.curve.getPoint(1).distanceTo(new T.Vector3(...points.at(-1)))<1e-9);
+ for(const p of c.curve.getPoints(300)){assert.ok(p.x>=-1e-12&&p.x<=2+1e-12&&p.y>=-1e-12&&p.y<=2+1e-12&&p.z>=-1e-12&&p.z<=3+1e-12);}
+});
+test('grid switch inputs/outputs and transformer HV endpoints are physically distinct and shared',()=>{
+ const targets=TRANSFORMER_PORTS.hv;
+ for(let i=0;i<3;i++){const c=connectBay(new T.Group(),{source:[-12,11,-14.7+i*2.7],bay:[-1.25+i*1.25,3.12,-5],target:targets[i],phase:i});assert.deepEqual(c.target,targets[i]);assert.ok(distance(c.input,c.output)>.8);}
+});
+test('navigation spacecraft has articulated wings, hundreds of cells and supported antenna feeds',()=>{
+ const s=satellite(new T.Group(),0,0,0);assert.equal(s.userData.satellite.arrayWings,6);assert.equal(s.userData.satellite.solarCells,300);assert.equal(s.userData.satellite.feedStruts,3);assert.equal(s.userData.satellite.thrusters,4);
+});
+test('diverted solar wind never travels through the opaque Earth',()=>{
+ const s=stormInteraction(new T.Group(),24);assert.equal(s.traces.length,72);
+ for(const {path} of s.traces)for(const p of path.getPoints(96))assert.ok(p.length()>24.5);
+});
+test('delivery spec requires native 2560x1440 and quality-based publication, not a bitrate-starved upscale',()=>{
+ const p=JSON.parse(fs.readFileSync(path.join(P,'production.json')));assert.equal(p.width,2560);assert.equal(p.height,1440);assert.equal(p.width/p.height,16/9);assert.ok(p.deliveryCRF<=20);
+ const source=fs.readFileSync(path.join(P,'tools/finalize.py'),'utf8');assert.ok(!source.includes("'-b:v','2500k'"));assert.ok(source.includes("browser['native']==native"));
+});
+test('new Foley cues follow chapter time, remain quiet and duck beneath the original voice',()=>{
+ const f=JSON.parse(fs.readFileSync(path.join(P,'audio/foley.json')));assert.ok(f.events.length>100);assert.equal(f.tempoFactor,1.2);assert.equal(f.music,false);assert.equal(f.speechDucking.ratio,8);
+ const kinds=new Set(f.events.map(e=>e.kind));for(const k of ['shore','rigging','paper','traffic','diesel','hum','alert','tap','key'])assert.ok(kinds.has(k));
+ for(const e of f.events){assert.ok(e.start>=0&&e.start+e.duration<=DURATION+.001);assert.ok(e.gain<=.012);}
+});
+
+test('every camera frame enters enclosed rooms through doors, never opaque walls or roofs',()=>{
+ const places=[['boston','period'],['portland','period'],['redhill','period'],['gallery','gallery'],['control','control']];
+ for(const [place,kind] of places){
+  const d=ROOMS[kind],origin=new T.Vector3(...PLACES[place]);
+  const normal=new T.Vector3(origin.x,origin.y+PLANET_RADIUS-2,origin.z).normalize(),inverse=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),normal).invert();
+  for(let f=0;f<n.frames;f++){
+   const p=new T.Vector3(...cameraAt(f/24).position).sub(origin).applyQuaternion(inverse),insideXZ=Math.abs(p.x)<d.width/2+.3&&p.z>d.back-.4&&p.z<d.front+.4;
+   if(!insideXZ)continue;
+   const roof=Math.abs(p.y-(d.height+.12))<.18;
+   const side=Math.abs(Math.abs(p.x)-d.width/2)<.20&&p.y>0&&p.y<d.height;
+   const rear=Math.abs(p.z-(d.back-.24))<.20&&p.y>0&&p.y<d.height;
+   const front=Math.abs(p.z-d.front)<.20&&p.y>0&&p.y<d.height&&(Math.abs(p.x)>d.doorWidth/2-.2||p.y>d.doorHeight-.2);
+   assert.ok(!roof&&!side&&!rear&&!front,`${place} frame ${f} at ${p.toArray()} intersects ${roof?'roof':side?'side':rear?'rear':'front'}`);
+  }
+ }
+});
+
+import {RESEARCH_APPROACH} from '../world/geography.js';
+test('regional bridge and its piers approach outside the research building, never through its floor',()=>{
+ const route=new T.CatmullRomCurve3(RESEARCH_APPROACH.map(p=>new T.Vector3(...p))),origin=PLACES.gallery,d=ROOMS.gallery;
+ for(const p of route.getPoints(1200)){
+  const x=p.x-origin[0],z=p.z-origin[2];
+  assert.ok(Math.abs(x)>d.width/2+4.0||z<d.back-4.0||z>d.front+4.0,`bridge corridor enters room at ${x},${z}`);
+ }
 });

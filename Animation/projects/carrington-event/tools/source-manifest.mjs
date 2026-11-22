@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const project=fileURLToPath(new URL('../',import.meta.url));
 const output=fileURLToPath(new URL('../../../output/carrington-event/',import.meta.url));
 export async function manifest() {
-  const files=['film.js','index.html','script.txt','narration.json','direction/stages.json','delivery/voiceover.flac','../../engine/vendor/three.module.js','../../engine/fonts/Inter.ttf','delivery/captions.srt'];
+  const files=['production.json','audio/foley.json','film.js','index.html','script.txt','narration.json','direction/stages.json','delivery/voiceover.flac','../../engine/vendor/three.module.js','../../engine/fonts/Inter.ttf','delivery/captions.srt'];
   for(const directory of ['engine','cast','world','direction','ui']) {
     for(const name of await readdir(path.join(project,directory))) {
       if(name.endsWith('.js'))files.push(`${directory}/${name}`);

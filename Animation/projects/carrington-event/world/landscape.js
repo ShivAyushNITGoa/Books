@@ -192,7 +192,7 @@ export function makeLandscape(scene){
  return {root,stats,update(t,camera,attention){
   if(seaMat.userData.shader)seaMat.userData.shader.uniforms.filmTime.value=t;
   const altitude=Math.hypot(camera[0],camera[1]+PLANET_RADIUS,camera[2])-PLANET_RADIUS;
-  root.visible=altitude<15000;const blend=1-smooth((altitude-2500)/12000);landMat.opacity=seaMat.opacity=blend;landMat.depthWrite=seaMat.depthWrite=blend>.98;
+  root.visible=altitude<60000;const blend=1-smooth((altitude-2500)/35000);landMat.opacity=seaMat.opacity=blend;landMat.depthWrite=seaMat.depthWrite=blend>.98;
   vegetation.visible=altitude<1800;details.visible=altitude<1600;
   // Opaque regional triangles outside the fully fogged far distance cannot
   // contribute visible detail. Keep their geometry, cull the submissions.

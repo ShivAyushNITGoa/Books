@@ -1,59 +1,52 @@
-# The Carrington Event — city / office / Earth revision
+# The Carrington Event — enclosed architecture / detailed space / 2K revision
 
-## Current revision: completed export
+## Current state: source revision and preflight; new full export pending
 
-Latest review requested road/building collision repairs, chairs for telegraph operators, a cleaner display, a high-resolution Earth, expanded cities, better offices and more detailed transmission infrastructure. **[Watch / download the complete revised video](delivery/carrington-event-narrated-landscape-720p.mp4)** — 94,689,849 bytes. Full A/V decode and all-frame diagnostics passed; see [QA](delivery/QA.json), [frame audit](delivery/FRAME_AUDIT.json) and [review scope](delivery/REVIEW.md). The preceding 1.2× film is preserved at `50c0b36` and in an ignored local archive; it is not this revision.
+The latest 15-point request supersedes the preceding 720p delivery. **The tracked [720p film](delivery/carrington-event-narrated-landscape-720p.mp4), QA.json and FRAME_AUDIT.json are the previous completed revision**, preserved rather than relabelled as new. The new target is **native 2560×1440, 24 fps, 6,793 frames / 283.041667 seconds**. No upscaling of that old MP4.
 
-Approved voice-04 is unchanged: **1.2× originals-first tempo, 283.041667 seconds, 6,793 native 1280×720 frames at 24 fps**, complete script and captions. No new narration, pitch change or omissions.
+The complete approved script, five original voice-04 takes and **single originals-first 1.2× tempo conversion** remain unchanged. New quiet procedural Foley is chapter-relative and ducks beneath speech. No music or new narration.
 
-### Changes in this revision
+## This source revision
 
-- **One road/lot contract** replaces contradictory street/building plans. Hospital and bank move behind the curb; the old cross-street through the bank is removed. Car and bus swept footprint samples are tested against all city plots. Expanded districts use curved support matching the spherical world, not a raised rectangular plate.
-- **Expanded cities:** connected street blocks, several skyline/low-rise districts, setbacks, roof plant, parapets, side windows, drainage, verges, benches and a bus shelter. No independently generated second row of buildings over a street.
-- **Supported seated actors:** physical period chairs and modern operations chairs, feet on the floor, bent IK legs and a torso aligned with the seat. Both telegraph operators and Carrington have chairs.
-- **Furnished cutaway offices:** panelling, skirting, doors, side returns, mail pigeonholes, filing drawers, ledgers, dispatch bench, clock and oil desk lamp. The camera-facing wall/roof remains open by design.
-- **Cleaner main display:** brief chapter arrivals and captions only; removed the persistent counter, progress timeline, navigation inset, technical footer, transfer readouts and battery-status banner. Actual story devices and operations screens remain.
-- **Earth:** 8,192×4,096 land/biome surface and relief art, 4K clouds, higher-resolution sphere and rim atmosphere. Natural Earth 1:50m public-domain coastlines/lakes replace hand-drawn polygon blobs. Biome/relief/cloud art is procedural illustration, NOT measured elevation or satellite observations. See `assets/earth/provenance.json` and `CREDITS.md`.
-- **Grid:** bolted/braced tower footings, ladders, shield wires, bundled phases/spacers, switch bays, insulators, connected jumper terminals, cable trenches, cabinets, oil containment, bonding and additional transformer fittings. Not an engineering-certified switching or protection simulation.
-- Higher transformer-to-city departure avoids the earlier roof-level route. Core original audio, connected world, detailed ships and protected older projects remain unchanged.
-
-**56 project tests, 52 kit tests and strict original integrity pass.** Final browser preflight passed 304 samples and 16 deterministic seeks without errors or detected issues. Native still and short temporal review preceded the full export; all 6,793 compressed frames and audio decoded successfully. Automated checks and sampled review are not user aesthetic approval.
+- **Enclosed buildings:** all five working locations now have opaque complete roofs, side elevations, glazed window apertures, front walls, open double entrance doors, vestibule partitions, floor support, roof beams, gutters and practical fixtures. These are not camera-facing open stages or camera-dependent disappearing walls. The lens travels through entrances. Per-frame tests check the five architectural envelopes.
+- **Telegraph termination:** one exterior/interior wall-feedthrough contract, insulator plates, properly routed interior cable and rounded exterior service loops. Filleted cable geometry preserves exact terminal endpoints without spline overshoot or sharp right-angle elbows into the instrument. Line and earth return remain connected when the source is bypassed.
+- **Transmission and transformers:** shared HV/LV/neutral ports, individually connected switch input/output lugs, vertical bushing approaches, distinct phase jumper routes, shield wires, paired conductors and grounded vault transitions. Removed duplicate central conductors and dead-end feeder spurs. This is a schematic explanatory grid, not engineered protection/voltage-clearance certification.
+- **Carrington's observatory:** enclosed room, axis-aligned supported refractor, recessed objective, focus rack, adjustable support/tripod, an actual screen easel, projection beam ending on the screen, observation desk/records/storage. Removed the unsupported old lamp in the lab. Safe projection is illustrated; no direct solar viewing.
+- **Phone workplace:** complete glazed research office, storage/books/reference frames, server hardware, plants, workstation accessories and supported device-sized phone/cradle. Ground receiver coordinates are unchanged and still match the orbital signal endpoints.
+- **Satellites:** six articulated solar-array wings / 300 cells, backsheets and braces, hinge hardware, foil seams, fasteners, radiator louvers, paraboloid antenna with three feed struts, thrusters and star tracker. A directed close approach makes the hardware visible before returning to the constellation and ground receiver.
+- **Camera:** entrance/exit corridors replace through-roof transfers; extended logarithmic-scale space departure, additional high exterior approach, satellite detail pass and revised phone dolly. Tests retain continuous motion, bounded frame angle/scale, surface clearance and deterministic seeks. Transfers remain deliberately time-compressed.
+- **Cities:** ground-level shopfronts/canopies, roof hatches/coping/water storage, bins/bollards/cycle stands and corner traffic signals, all on existing reserved lots/verges; no new building rows or contradictory roads.
+- **Aurora and ships:** five finely tessellated folded curtains with a low green emission rim, filament detail and red upper emissions; additional deck cargo, barrels, belaying pins/lines, wheel and supported tender on the period merchant hulls. Original ships projects remain immutable.
+- **Earth on descent:** original 8K coastline atlas / relief and 4K clouds, 256×160 globe, textures explicitly uploaded before frame zero, local terrain enabled earlier during descent and altitude-based cloud fade near the surface. The atlas is original illustrative art derived from public-domain cartography, not measured satellite/DEM data.
+- **Sound:** 122 low-gain procedural cues/beds: telegraph keys/sparks, paper, harbour shore/rigging, traffic, diesel, transformer hum, soft monitoring alerts and device tap. Sidechain speech ducking; measured mix and final loudness gates. Two quiet space accents are explicitly non-diegetic, not sound propagating in vacuum.
+- **Solar monitoring station:** complete operations building, furnished consoles, physical keyboards, racks/status lamps, cable ladder, redundant service equipment and glazed supervisor-room partition. In-world observation displays remain; the persistent editorial HUD remains removed.
+- **Storm interaction:** dayside bow-shock surface, diverted plasma trajectories outside the opaque planet, field compression, magnetotail and polar emission ovals. No burning/exploding Earth; schematic geometry, not an MHD simulation.
+- Removed the duplicate small opening chapter title. Captions and occasional brief chapter cards remain.
 
 ## Reproduction
 
-From repository root, Node 22 / Python 3 / Chromium / FFmpeg:
+From repository root, after installing `Animation` dependencies and a compatible Chromium:
 
 ```sh
-cd Animation && npm ci && cd ..
-# Always recreate baseline before the single tempo conversion:
-python3 Animation/projects/carrington-event/tools/retime_audio.py
-node Animation/projects/carrington-event/tools/plan.mjs
 python3 Animation/projects/carrington-event/tools/mix_audio.py
-mkdir -p Animation/output/carrington-event
 node --test Animation/projects/carrington-event/tests/*.test.mjs > Animation/output/carrington-event/project-tests.log
 node --test Animation/tests/*.test.mjs > Animation/output/carrington-event/repository-tests.log
 node Animation/tools/verify-lock.mjs --strict-originals --base 56c4e7e98603309e453fc675241c1b9012113e84 > Animation/output/carrington-event/lock.log
-node Animation/projects/carrington-event/tools/browser-check.mjs > Animation/output/carrington-event/browser-check.log
-node Animation/projects/carrington-event/tools/render.mjs --review output/carrington-event/review
+FILM_WIDTH=2560 node Animation/projects/carrington-event/tools/browser-check.mjs
+node Animation/projects/carrington-event/tools/render.mjs --width 2560 --review output/carrington-event/enclosed-2k-review
 node Animation/projects/carrington-event/tools/source-manifest.mjs
-node Animation/projects/carrington-event/tools/render.mjs --out output/carrington-event/carrington-picture.mp4
+node Animation/projects/carrington-event/tools/render.mjs --width 2560 --out output/carrington-event/carrington-picture.mp4
 python3 Animation/projects/carrington-event/tools/finish_job.py
 ```
 
-The finishing helper requires Pillow, NumPy and OpenCV in its Python environment. In this sandbox use `/tmp/dario-analysis-venv/bin/python`, and prefix Chromium commands with `LD_LIBRARY_PATH=/tmp/al2023/lib:/tmp CHROMIUM_PATH=/tmp/chromium`. Otherwise use the installed Playwright Chromium and system FFmpeg or the bundled static binary.
+Sandbox Chromium requires `LD_LIBRARY_PATH=/tmp/al2023/lib:/tmp CHROMIUM_PATH=/tmp/chromium`. The finishing helper requires Pillow/NumPy/OpenCV; use `/tmp/dario-analysis-venv/bin/python` here. Do not rerun retiming/planning during a render; original narration is already approved and prepared.
 
-`tools/serve.mjs` binds `0.0.0.0:3433` (optional `PORT`). `render.mjs --start 98 --end 102` makes a short diagnostic, not a full film. The production keeps width 1280, captions on and 24 fps. Do not change runtime during export: source fingerprints include geometry, direction, captions, font, Three.js and the actual retimed narration bytes. Finalizer rejects incomplete frame telemetry, source drift, failed tests/preflight, bad decode, size, audio or video properties.
+`production.json` is the native-resolution and quality contract. The renderer captures its own source fingerprints; finalization rejects drift, missing full-frame telemetry, non-native dimensions, stale audio, failed tests/browser checks or bad full-file decode/loudness. Large CRF18 picture, CRF20 2K delivery and diagnostics stay in ignored `Animation/output/carrington-event/`. **Do not bitrate-starve 2K into a sub-100MB Git object.** Deliver the full file through the file viewer / GitHub release asset. Final QA/review must identify the actual resulting file, not the preserved 720p predecessor.
 
-Publication is native-resolution, whole-film two-pass 2,500-kbit/s average VBR when needed to remain within GitHub's per-file limit; no per-shot low peak cap or resolution/fps reduction. Original CRF18 picture and large evidence stay under ignored `Animation/output/`. `--reuse-video` is recovery for a complete same-source publication encode only, not a previous-version MP4.
+`tools/serve.mjs` binds `0.0.0.0:3433`; play uses the current complete soundtrack, with seek and CC controls. `--still` / `--review` / short `--start` and `--end` renders are preflight, not a complete export.
 
-## Tests and review scope
+## Validation and honest limits
 
-56 project regressions cover complete script/takes/tempo, chapters/captions, every-frame camera motion/planet clearance, bounded attention, IK/gait, separated places, surface transforms, external field footpoints, wind-side asymmetry, four LOS paths, phase geometry, tire contact and closed/opposing traffic. Existing 52 kit tests and strict protected-original integrity remain required.
+66 project tests currently pass at source preflight, including the new envelope, cable, spacecraft, plasma clearance, sound and 2K contracts. The 52 repository kit tests and strict protected-original integrity remain mandatory. Frozen-source native 2K browser validation passed 304 samples and 16 deterministic seeks, with no errors, detected issues or warnings. All 60 native 2K preflight stills (seven sheets, plus full-size problem views) were visually inspected. Three native 2K temporal clips (24 frames each) decoded successfully; six sampled motion frames per clip were inspected for the lab entrance, storm/field coupling and phone arrival. The new full export/final compressed-file review is still pending. See [revision ledger](REVISION.md).
 
-Actual native browser checks cover 304 states, 16 nonsequential pixel-identical seeks, matrices, task/table/camera clearance, native caption safe areas, battery-free circuit state and real root travel. Sphere and original merged-primitive bounds replace the invalid assumption that a whole batched world's bounding box is solid.
-
-Stills and benchmarks do not establish final-file quality. Final compressed A/V must be completely decoded, hash/frame checked, loudness measured and visually sampled again. All-frame 640×360 diagnostics produce an atlas/CSV and flag review candidates; this is not every-frame native-resolution human inspection or full manual audio listening.
-
-## Limits
-
-Compressed regional and astronomical scales, stylized coastlines/buildings, simple cartoon facial/hand performance, no phonetic lip sync. Field/CME/grid/GNSS mechanisms are explanatory geometry—not calibrated MHD, full electrical-circuit, power reliability or operational constellation simulations. Modern consequences remain conditional, hospital backup is distinguished, Earth is not destroyed. The dramatic supplied title is qualified on screen. Prior ship/molasses productions and protected originals remain unchanged.
+Compressed geography and space scales; original stylized rooms/cities, illustrative atlas/relief/clouds; simplified educational circuits/solar physics, not calibrated simulations. Test gates and sampled inspection are not every-frame native human review, complete manual audio listening, universal mesh-collision certification or user aesthetic approval. Historical reproductions are interpretive. Earlier protected projects/originals remain unchanged.

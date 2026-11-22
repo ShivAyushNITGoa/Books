@@ -14,7 +14,7 @@ for(const [name,p] of Object.entries(PLACES))if(name!=='space')p[1]=groundHeight
 export const EARTH_RADIUS=24;
 export const SUN_POSITION=[-950,0,0];
 export const SUN_RADIUS=90;
-export const TELEGRAPH_ROUTE=[[-2.4,5.0,-2],[-18,6,-12],[-9,6,-40],[16,6,-77],[20,6,-120],[45,6,-163],[52,6,-209],[72,6,-245],[92.6,5,-282]];
+export const TELEGRAPH_ROUTE=[[-2.4,5.0,-6.12],[-18,6,-12],[-9,6,-40],[16,6,-77],[20,6,-120],[45,6,-163],[52,6,-209],[72,6,-245],[92.6,5,-286.12]];
 export const LINE_HEIGHT=6.02;
 export const GRID_PHASES=[-2.7,0,2.7];
 export const GRID_TOWERS=[[-36,0,-12],[-12,0,-12],[12,0,-12],[36,0,-12]];

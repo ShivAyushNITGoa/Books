@@ -1,3 +1,4 @@
+import {stormInteraction} from './storm-detail.js';
 import {T,group,ball,box,segment,material,ring,line,curve,glow,C,sign,base,staticLayer} from './common.js';
 import {seedRandom,TAU,clamp,mix,smooth} from '../engine/math.js';
 import {dipolePoints,EARTH_RADIUS,SUN_RADIUS,SUN_POSITION,GLOBE_EAST,GLOBE_UP,GLOBE_NORTH,GEOGRAPHIC_AXIS} from './spatial.js';
@@ -41,7 +42,7 @@ export function makeSun(parent,position=[0,8,0],radius=6) {
  return {root,flare,loops,update(t,strength=0){mat.uniforms.time.value=t;sun.rotation.y=t*.0015;flare.visible=strength>.01;flare.scale.setScalar(.5+strength);}};
 }
 
-export const EARTH_DETAIL={surface:[8192,4096],clouds:[4096,2048],segments:[192,128]};
+export const EARTH_DETAIL={surface:[8192,4096],clouds:[4096,2048],segments:[256,160]};
 let earthTextures;
 export async function loadEarthAssets(){
  if(earthTextures)return;
@@ -51,6 +52,7 @@ export async function loadEarthAssets(){
  for(const tex of [surface,relief,clouds,mask]){tex.anisotropy=8;tex.wrapS=T.RepeatWrapping;}
  earthTextures={surface,relief,clouds,mask};
 }
+export function prepareEarthGPU(renderer){if(!earthTextures)throw Error('Earth assets not ready');for(const texture of Object.values(earthTextures))renderer.initTexture(texture);}
 export function makeEarth(parent,position=[0,6,0],radius=4) {
  if(!earthTextures)throw Error('Earth assets must load before world construction');
  const root=group(parent,position),atlas=earthTextures;
@@ -95,6 +97,7 @@ export function makeCosmos(parent,{opening,eruption,star}={}){
  // No ground/platform in space. One persistent Sun, Earth and magnetosphere
  // shared by opening, eruption, orbit and final star chapters.
  const sun=makeSun(parent,SUN_POSITION,SUN_RADIUS),earth=makeEarth(parent,[0,0,0],EARTH_RADIUS),field=magnetosphere(parent);
+ const interaction=stormInteraction(parent,EARTH_RADIUS);
  const ejection=group(parent),positions=[],indices=[],rings=18,sectors=48;
  // Hollow angular shell / expanding CME front, not a solid planet-sized ball.
  for(let j=0;j<=rings;j++)for(let k=0;k<=sectors;k++){
@@ -123,7 +126,7 @@ export function makeCosmos(parent,{opening,eruption,star}={}){
   const inEruption=eruption&&t>=eruption.start&&t<=eruption.end;
   const inOpening=opening&&t<opening.end;
   const strength=inEruption?Math.sin(clamp(ep/.33)*Math.PI):inOpening?.8:star&&t>=star.start?.65:.06;
-  sun.update(t,Math.max(0,strength));earth.update(t);field.update(inEruption?active:.15,t);
+  sun.update(t,Math.max(0,strength));earth.update(t);field.update(inEruption?active:.15,t);interaction.update(t,inEruption?active:0);
   ejection.visible=Boolean(inEruption&&ep>.12&&ep<.96);
   const front=mix(-950+SUN_RADIUS,-50,travel),size=mix(14,115,travel);
   // Leading front approaches the magnetopause from −X. Visible shell cannot
@@ -136,17 +139,23 @@ export function makeCosmos(parent,{opening,eruption,star}={}){
 }
 export function aurora(parent,width=70,position=[0,8,-20]) {
  const root=group(parent,position),materials=[];
- for(let layer=0;layer<3;layer++){
-  const geo=new T.PlaneGeometry(width,13,120,18);
+ for(let layer=0;layer<5;layer++){
+  const geo=new T.PlaneGeometry(width,13,240,32);
   const mat=new T.ShaderMaterial({uniforms:{time:{value:0},layer:{value:layer}},transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
   vertexShader:`uniform float time;uniform float layer;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;
-   p.z+=sin(p.x*.17+time*.17+layer)*3.+sin(p.x*.41-time*.11)*.8;
-   p.y+=sin(p.x*.12+layer+time*.08)*2.;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-  fragmentShader:`uniform float time;uniform float layer;varying vec2 vUv;void main(){
+   p.z+=sin(uv.x*17.+time*.17+layer)*3.+sin(uv.x*41.-time*.11)*.8;
+   p.y+=sin(uv.x*16.+layer+time*.08)*1.0+sin(uv.x*37.-time*.05+layer)*.28;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+  fragmentShader:`uniform float time;uniform float layer;varying vec2 vUv;${noiseGLSL}
+  void main(){
+   float folds=fbm(vec3(vUv.x*19.,layer,time*.035));
    float ray=pow(.5+.5*sin(vUv.x*260.+sin(vUv.x*43.+time*.12)*5.),3.);
-   float edge=pow(sin(vUv.y*3.14159),1.8)*smoothstep(0.,.08,vUv.x)*smoothstep(1.,.92,vUv.x);
-   vec3 color=mix(vec3(.07,.9,.5),vec3(.85,.09,.3),smoothstep(.25,.86,vUv.y+layer*.13));
-   gl_FragColor=vec4(color,edge*(.12+ray*.4)*(.8-layer*.15));}`});
+   float lower=.14+.045*sin(vUv.x*31.+time*.08+layer)+folds*.08;
+   float height=max(0.,vUv.y-lower);
+   float curtain=smoothstep(0.,.035,height)*exp(-height*5.5);
+   float crown=exp(-pow((height-.055)*25.,2.));
+   float edge=(curtain*.8+crown*.28)*smoothstep(0.,.07,vUv.x)*(1.-smoothstep(.93,1.,vUv.x));
+   vec3 color=mix(vec3(.07,.9,.5),vec3(.85,.09,.3),smoothstep(.16,.64,vUv.y+layer*.045));
+   gl_FragColor=vec4(color,edge*(.22+ray*.65+folds*.22)*(.65-layer*.075));}`});
   const m=new T.Mesh(geo,mat);m.position.set(layer*3,layer*1.7,-layer*3);root.add(m);materials.push(mat);
  }
  return {root,update(t){materials.forEach(m=>m.uniforms.time.value=t);}};
