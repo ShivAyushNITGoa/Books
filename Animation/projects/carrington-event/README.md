@@ -1,10 +1,10 @@
 # The Day the Sun Almost Destroyed Modern Civilization
 
-## Expanded-landscape revision — production in progress
+## Expanded-landscape revision — completed export
 
-The newest instruction is **1.2× the original approved voice-04 recordings**, superseding 1.25×. Audio was rebuilt first from all five unchanged originals, then retimed once with pitch preserved. **283.041667 seconds / 6,793 planned frames / native 1280×720 / 24 fps**, all 68 paragraphs and 108 captions retained.
+The newest instruction is **1.2× the original approved voice-04 recordings**, superseding 1.25×. Audio was rebuilt first from all five unchanged originals, then retimed once with pitch preserved. **283.041667 seconds / 6,793 frames / native 1280×720 / 24 fps**, all 68 paragraphs and 108 captions retained.
 
-**The full new MP4 export is running; delivery is not complete yet.** The previous 1.25× film and its QA remain in Git history at `1879af9`, and an ignored local archive; they are not mislabeled as this revision. `delivery/` currently contains the actual new lossless narration and retimed captions only.
+**The new complete 1.2× film is in [delivery/](delivery/carrington-event-narrated-landscape-720p.mp4)**: 94,688,400 bytes, all 6,793 native frames and audio decoded successfully. See [QA](delivery/QA.json), [frame audit](delivery/FRAME_AUDIT.json), and [review scope](delivery/REVIEW.md). The previous 1.25× film remains in Git history at `1879af9` and is not mislabeled as this revision.
 
 ### New work
 
