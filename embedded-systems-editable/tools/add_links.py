@@ -236,16 +236,77 @@ def link_contents(doc, fmap):
     return total
 
 
+def build_supplement_map():
+    """Parse main.tex to build a map of supplement page sNN -> PDF page number.
+
+    Supplement pages are interleaved between content pages. Each sNN belongs
+    to Chapter N. Returns dict: chapter_num -> PDF page (1-indexed).
+    """
+    mapping = {}
+    pdf_idx = 0
+    with open('main.tex') as f:
+        for line in f:
+            if re.search(r'page-(\d+)\.tex', line) and 'page-s' not in line:
+                pdf_idx += 1
+                continue
+            if re.search(r'page-s(\d+)\.tex', line):
+                pdf_idx += 1
+                m = re.search(r'page-s(\d+)\.tex', line)
+                mapping[int(m.group(1))] = pdf_idx
+    return mapping
+
+
+def link_supplements(doc, fmap):
+    """Add 'Back to Chapter X' GoTo links on each supplement page.
+
+    Each supplement page sNN belongs to Chapter N. The chapter's content
+    starts earlier in the book. We find the chapter start page and add a
+    small clickable '← Back to Chapter N' link at the top-right of the page.
+    """
+    starts = find_chapter_start_pages(doc)
+    supp_map = build_supplement_map()
+    total = 0
+    for ch, pdf_pno in sorted(supp_map.items()):
+        if pdf_pno > len(doc):
+            continue
+        page = doc[pdf_pno - 1]
+        # Find the chapter's content start page
+        target = starts.get(ch)
+        if target is None:
+            target = fmap.get(str(ch))
+        if target is None:
+            continue
+        # Place a small back-link at top-right of the page
+        link_rect = pymupdf.Rect(420, 25, 555, 38)
+        label = "<< Back to Chapter %d" % ch
+        try:
+            page.insert_link({
+                "kind": pymupdf.LINK_GOTO,
+                "from": link_rect,
+                "page": target - 1,
+                "to": pymupdf.Point(40, 60),
+            })
+            # Also draw the label text on the page
+            page.insert_text((422, 35), label,
+                             fontname='helv', fontsize=7,
+                             color=(0.05, 0.15, 0.25))
+            total += 1
+        except Exception:
+            pass
+    return total
+
+
 def main():
     doc = pymupdf.open(INPUT)
     fmap = build_folio_map(doc)
     print(f"folio map: {len(fmap)} pages mapped")
     n_uri = link_urls(doc)
     n_goto = link_contents(doc, fmap)
+    n_supp = link_supplements(doc, fmap)
     doc.save(TMP, garbage=4, deflate=True)
     doc.close()
     os.replace(TMP, INPUT)
-    print(f"added {n_uri} external URI links, {n_goto} internal GoTo links")
+    print(f"added {n_uri} external URI links, {n_goto} internal GoTo links, {n_supp} supplement back-links")
 
 
 if __name__ == "__main__":
