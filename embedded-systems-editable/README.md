@@ -1,6 +1,6 @@
 # Embedded Systems Design — editable reconstruction (restarted)
 
-**Work in progress.** This is a new reconstruction from the original PDF, not the missing previous project. The original remains unchanged. This first checkpoint covers physical PDF pages 1–70 only, not the full 350 pages; page files 71–350 and the previously corrected PDF have not been restored. Source findings and priorities are in `../book-technical-audit/REPORT.md`.
+**Work in progress.** This is a new reconstruction from the original PDF, not the missing previous project. The original remains unchanged. This first checkpoint covers physical PDF pages 1–90 only, not the full 350 pages; page files 91–350 and the previously corrected PDF have not been restored. Source findings and priorities are in `../book-technical-audit/REPORT.md`.
 
 ## What is editable
 
@@ -16,7 +16,7 @@ npm run build
 npm run check
 ```
 
-**Build status:** the first 70 pages compile with the pinned GlyphTeX/Tectonic engine into `preview.pdf`. The bundle provides LaTeX packages and the redistributable DejaVu fonts are supplied in `fonts/` with their license. Only representative pages have been visually checked; render all pages and check missing glyphs and placement before using this output. The extraction scales each text span horizontally to its original bounding width: substantial edits need manual re-layout. The original's links and bookmarks are **not yet recreated**. Do not replace the original or rely on this checkpoint as a complete book.
+**Build status:** the first 90 pages compile with the pinned GlyphTeX/Tectonic engine into `preview.pdf`. The bundle provides LaTeX packages and the redistributable DejaVu fonts are supplied in `fonts/` with their license. Only representative pages have been visually checked; render all pages and check missing glyphs and placement before using this output. The extraction scales each text span horizontally to its original bounding width: substantial edits need manual re-layout. The original's links and bookmarks are **not yet recreated**. Do not replace the original or rely on this checkpoint as a complete book.
 
 ## Editorial decisions in this checkpoint
 
@@ -31,3 +31,5 @@ npm run check
 Next: inspect all reconstructed pages against the source, fix text/graphics and restore links; then add further batches, applying and testing the audit's safety-critical corrections and recording each change. Commit and push each validated batch on the current branch.
 
 A page-by-page technical review and change log for physical pages 21–70 is in `REVIEW_021-070.md`. New diagrams on pages 36, 41, 52, 54, 58, 59 and 64 are conceptual; generation scripts are retained in `tools/`.
+
+Review for physical pages 71–90: `REVIEW_071-120.md`. Later pages are not yet reconstructed.

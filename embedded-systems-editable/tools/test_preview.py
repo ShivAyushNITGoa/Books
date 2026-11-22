@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for the current 70-page preview; requires PyMuPDF.
+"""Regression tests for the current 90-page preview; requires PyMuPDF.
 This cannot validate physical circuit safety, visual layouts, or licenses.
 """
 from fractions import Fraction
@@ -7,7 +7,7 @@ from pathlib import Path
 import pymupdf
 root = Path(__file__).resolve().parents[1]
 with pymupdf.open(root / 'preview.pdf') as pdf:
-    assert len(pdf) == 70
+    assert len(pdf) == 90
     assert all(abs(p.rect.width - 595.28) < 0.2 and abs(p.rect.height - 841.89) < 0.2 for p in pdf)
     checks = {
         22: ['PC; read varies by core'],
@@ -26,6 +26,10 @@ with pymupdf.open(root / 'preview.pdf') as pdf:
         56: ['20 consecutive samples span 19 ms'],
         65: ['not sufficient'],
         70: ['15.2 Analogue conditioning circuit'],
+        76: ['centred-bin error'],
+        83: ['Common ideal ladder'],
+        85: ['Vout=1.875 V'],
+        89: ['modulo ARR+1'],
     }
     for page, anchors in checks.items():
         text = ' '.join(pdf[page-1].get_text().split())
@@ -39,6 +43,8 @@ assert Fraction(256 * 16, 8) == 512
 assert (4096 // 32 // 4).bit_length() - 1 == 5
 assert ((1 << 3) - 1) << 3 == 0x38
 assert Fraction(100, 15-5) == 10
+assert Fraction(2*15,16) == Fraction(15,8)
+assert (100 - 990) % 1000 == 110
 assert 20-1 == 19
 assert Fraction(2,10) < 1 and 2 > 1  # utilisation below one; C > deadline
-print('OK: 70-page PDF, selected corrected text and calculation regressions')
+print('OK: 90-page PDF, selected corrected text and calculation regressions')
