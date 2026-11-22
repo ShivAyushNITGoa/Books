@@ -1,6 +1,6 @@
 # Embedded Systems Design — editable reconstruction (restarted)
 
-**Work in progress.** This is a new reconstruction from the original PDF, not the missing previous project. The original remains unchanged. This first checkpoint covers physical PDF pages 1–30 only, not the full 350 pages; page files 31–350 and the previously corrected PDF have not been restored. Source findings and priorities are in `../book-technical-audit/REPORT.md`.
+**Work in progress.** This is a new reconstruction from the original PDF, not the missing previous project. The original remains unchanged. This first checkpoint covers physical PDF pages 1–50 only, not the full 350 pages; page files 51–350 and the previously corrected PDF have not been restored. Source findings and priorities are in `../book-technical-audit/REPORT.md`.
 
 ## What is editable
 
@@ -16,7 +16,7 @@ npm run build
 npm run check
 ```
 
-**Build status:** the first 30 pages compile with the pinned GlyphTeX/Tectonic engine into `preview.pdf`. The bundle provides LaTeX packages and the redistributable DejaVu fonts are supplied in `fonts/` with their license. Only representative pages have been visually checked; render all pages and check missing glyphs and placement before using this output. The extraction scales each text span horizontally to its original bounding width: substantial edits need manual re-layout. The original's links and bookmarks are **not yet recreated**. Do not replace the original or rely on this checkpoint as a complete book.
+**Build status:** the first 50 pages compile with the pinned GlyphTeX/Tectonic engine into `preview.pdf`. The bundle provides LaTeX packages and the redistributable DejaVu fonts are supplied in `fonts/` with their license. Only representative pages have been visually checked; render all pages and check missing glyphs and placement before using this output. The extraction scales each text span horizontally to its original bounding width: substantial edits need manual re-layout. The original's links and bookmarks are **not yet recreated**. Do not replace the original or rely on this checkpoint as a complete book.
 
 ## Editorial decisions in this checkpoint
 

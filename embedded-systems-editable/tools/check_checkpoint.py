@@ -8,8 +8,8 @@ root = Path(__file__).resolve().parents[1]
 source = root.parent / 'Embedded_Systems_Design_Student_Guide_Modules_1-5_2026_compressed.pdf'
 assert hashlib.sha256(source.read_bytes()).hexdigest() == '0cc2448241d9740f9bbbc8ac47ce84476d8a5ac924e99c7db09471db3d5d0730'
 main = (root / 'main.tex').read_text()
-assert re.findall(r'\\input\{pages/page-(\d{3})\.tex\}', main) == [f'{x:03d}' for x in range(1, 31)]
-for n in range(1, 31):
+assert re.findall(r'\\input\{pages/page-(\d{3})\.tex\}', main) == [f'{x:03d}' for x in range(1, 51)]
+for n in range(1, 51):
     page = (root / 'pages' / f'page-{n:03}.tex').read_text()
     artwork = root / 'artwork' / f'page-{n:03}.png'
     assert artwork.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
@@ -20,5 +20,5 @@ assert 'Short recaps for Chapters 1–30' not in (root/'pages/page-008.tex').rea
 p14=(root/'pages/page-014.tex').read_text()
 assert 'Power efficiency, compact size and cost are coupled' in p14
 assert 'Power efficiency, compact size and cost optimisation are coupled' not in p14
-print('OK: source hash, 30 page inputs, assets and selected overlap choices verified.')
+print('OK: source hash, 50 page inputs, assets and selected overlap choices verified.')
 print('NOTE: This static check does not verify visual layout or hyperlinks.')

@@ -1,0 +1,45 @@
+% Physical PDF page 41; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-041.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{59.824bp}{\height}{\fontsize{10.225bp}{12.270bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 1}}}%
+\put(40.000,742.074){\makebox(0,0)[l]{\resizebox{511.592bp}{\height}{\fontsize{23.644bp}{28.373bp}\selectfont\bfseries\upshape\color[HTML]{123C60}7.2 Shifts, bit fields and ARM/C idioms}}}%
+\put(40.000,700.793){\makebox(0,0)[l]{\resizebox{506.239bp}{\height}{\fontsize{12.525bp}{15.030bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A left shift by n multiplies an unsigned binary value by 2ⁿ when no significant bit}}}%
+\put(40.000,684.178){\makebox(0,0)[l]{\resizebox{467.124bp}{\height}{\fontsize{12.525bp}{15.030bp}\selectfont\mdseries\upshape\color[HTML]{202A34}is lost; a right shift divides by 2ⁿ for unsigned values. Arithmetic right shift}}}%
+\put(40.000,667.563){\makebox(0,0)[l]{\resizebox{497.422bp}{\height}{\fontsize{12.525bp}{15.030bp}\selectfont\mdseries\upshape\color[HTML]{202A34}preserves a signed sign bit on architectures/languages that define it. Shifts are}}}%
+\put(40.000,650.948){\makebox(0,0)[l]{\resizebox{473.850bp}{\height}{\fontsize{12.525bp}{15.030bp}\selectfont\mdseries\upshape\color[HTML]{202A34}useful for powers-of-two scaling, field alignment and fixed-point arithmetic.}}}%
+\put(40.000,625.387){\makebox(0,0)[l]{\resizebox{474.902bp}{\height}{\fontsize{12.525bp}{15.030bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Use masks that are wide enough for the register. Set, clear, toggle and test}}}%
+\put(40.000,608.772){\makebox(0,0)[l]{\resizebox{506.240bp}{\height}{\fontsize{12.525bp}{15.030bp}\selectfont\mdseries\upshape\color[HTML]{202A34}expressions use unsigned constants; validate all field and shift widths.}}}%
+\put(52.781,303.180){\makebox(0,0)[l]{\resizebox{102.022bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{19384F}uint32\_t reg = 0;}}}%
+\put(52.781,291.166){\makebox(0,0)[l]{\resizebox{144.032bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{19384F}reg |= (1u <{}< 5); // set}}}%
+\put(52.781,279.152){\makebox(0,0)[l]{\resizebox{162.035bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{19384F}reg \&= \textasciitilde{}(1u <{}< 5); // clear}}}%
+\put(52.781,267.138){\makebox(0,0)[l]{\resizebox{162.035bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{19384F}reg \textasciicircum{}= (1u <{}< 5); // toggle}}}%
+\put(46.646,230.330){\makebox(0,0)[l]{\resizebox{26.089bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Task}}}%
+\put(218.404,230.330){\makebox(0,0)[l]{\resizebox{61.279bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Expression}}}%
+\put(390.163,230.330){\makebox(0,0)[l]{\resizebox{47.672bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Example}}}%
+\put(46.646,209.114){\makebox(0,0)[l]{\resizebox{16.369bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Set}}}%
+\put(218.404,209.114){\makebox(0,0)[l]{\resizebox{68.447bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}R |= (1u<{}<n)}}}%
+\put(390.163,209.114){\makebox(0,0)[l]{\resizebox{89.442bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Enable timer bit 3}}}%
+\put(46.646,187.898){\makebox(0,0)[l]{\resizebox{26.069bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Clear}}}%
+\put(218.404,187.898){\makebox(0,0)[l]{\resizebox{81.217bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}R \&= \textasciitilde{}(1u<{}<n)}}}%
+\put(390.163,187.898){\makebox(0,0)[l]{\resizebox{109.728bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Disable interrupt bit 7}}}%
+\put(46.646,166.682){\makebox(0,0)[l]{\resizebox{33.755bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Toggle}}}%
+\put(218.404,166.682){\makebox(0,0)[l]{\resizebox{73.441bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}R \textasciicircum{}= (1u<{}<n)}}}%
+\put(390.163,166.682){\makebox(0,0)[l]{\resizebox{85.005bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Debug heartbeat}}}%
+\put(46.646,145.466){\makebox(0,0)[l]{\resizebox{51.968bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Field write}}}%
+\put(218.404,145.466){\makebox(0,0)[l]{\resizebox{157.011bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}R=(R\&\textasciitilde{}MASK)|((v<{}<SHIFT)\&M}}}%
+\put(218.404,132.940){\makebox(0,0)[l]{\resizebox{23.577bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ASK)}}}%
+\put(390.163,145.466){\makebox(0,0)[l]{\resizebox{70.710bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Prescaler field}}}%
+\put(46.646,111.725){\makebox(0,0)[l]{\resizebox{26.826bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Scale}}}%
+\put(218.404,111.725){\makebox(0,0)[l]{\resizebox{55.886bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}y = x <{}< 2}}}%
+\put(390.163,111.725){\makebox(0,0)[l]{\resizebox{97.616bp}{\height}{\fontsize{9.969bp}{11.963bp}\selectfont\mdseries\upshape\color[HTML]{24323F}×4 if range permits}}}%
+\put(52.781,72.871){\makebox(0,0)[l]{\resizebox{424.485bp}{\height}{\fontsize{10.225bp}{12.270bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Exam point: distinguish a bit mask from a bit position and show the shift explicitly.}}}%
+\put(158.653,341.546){\makebox(0,0)[l]{\resizebox{277.715bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Example: 3-bit field at bit 3 has mask 0x38 (32-bit unsigned).}}}%
+\put(38.000,378.938){\makebox(0,0)[l]{\resizebox{126.802bp}{\height}{\fontsize{6.200bp}{7.440bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure 7.2. Bit shifts and field-mask examples.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.989,822.890){\makebox(0,0)[l]{\resizebox{104.287bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 1  |  ARCHITECTURES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(546.380,12.890){\makebox(0,0)[l]{\resizebox{8.896bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}33}}}%
+\end{picture}}}
+\null\clearpage
