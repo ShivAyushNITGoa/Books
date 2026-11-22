@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for the current 320-page preview; requires PyMuPDF.
+"""Regression tests for the current 350-page preview; requires PyMuPDF.
 This cannot validate physical circuit safety, visual layouts, or licenses.
 """
 from fractions import Fraction
@@ -7,7 +7,7 @@ from pathlib import Path
 import pymupdf
 root = Path(__file__).resolve().parents[1]
 with pymupdf.open(root / 'preview.pdf') as pdf:
-    assert len(pdf) == 320
+    assert len(pdf) == 350
     assert all(abs(p.rect.width - 595.28) < 0.2 and abs(p.rect.height - 841.89) < 0.2 for p in pdf)
     checks = {
         22: ['PC; read varies by core'],
@@ -121,4 +121,4 @@ assert Fraction(2*15,16) == Fraction(15,8)
 assert (100 - 990) % 1000 == 110
 assert 20-1 == 19
 assert Fraction(2,10) < 1 and 2 > 1  # utilisation below one; C > deadline
-print('OK: 320-page PDF, selected corrected text and calculation regressions')
+print('OK: 350-page PDF, selected corrected text and calculation regressions')
