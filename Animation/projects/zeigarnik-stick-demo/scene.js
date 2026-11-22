@@ -1,7 +1,7 @@
 /* Zeigarnik — 2.5D stickfigure demo (portrait 1080×1920 @ 30 fps, 30.0 s)
  * Code-generated visuals on the pulled Animation engine's vendored three.js.
  * Cutout stickfigures at layered depths + perspective camera = 2.5D parallax.
- * Deterministic: window.setT(t) fully determines the frame (no Math.random).
+ * Timeline is driven by window.setT(t); animation uses no Math.random.
  */
 import * as THREE from '/engine/vendor/three.module.js';
 
@@ -54,64 +54,108 @@ function rectCard(w, h, fill, border = 0.022) {
   return g;
 }
 
-// ---------- stickfigure ----------
-// local axes: +Z = facing, limbs hang -Y from joints, swing about X (forward/back)
+// Reference-informed cutout cast: oversized illustrated heads, compact clothed
+// bodies, fine articulated limbs, and role-specific wardrobe. All art is drawn
+// procedurally on canvas and layered in 3D rather than using human models.
+function illustratedTexture(draw, width = 512, height = 512) {
+  const c = document.createElement('canvas'); c.width = width; c.height = height;
+  const x = c.getContext('2d'); x.lineJoin = 'round'; x.lineCap = 'round';
+  draw(x, width, height);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+function imagePlane(w, h, texture, z = 0) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:texture, transparent:true, side:THREE.DoubleSide, depthWrite:false, alphaTest:0.01}));
+  m.position.z = z; return m;
+}
 function seg2(len, r, material) {
   const g = new THREE.Group();
   const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, len - 2 * r), 4, 10), material);
-  mesh.position.y = -len / 2;
-  g.add(mesh);
-  return g;
+  mesh.position.y = -len / 2; g.add(mesh); return g;
 }
-function makeFigure({shirt = TEAL, scale = 1} = {}) {
-  const mDark = mat(DARK), mSkin = mat(SKIN), mShirt = mat(shirt);
+function makeFigure({shirt = TEAL, scale = 1, role = 'casual'} = {}) {
+  const ink = '#242127', mDark = mat(ink);
   const root = new THREE.Group(); root.scale.setScalar(scale);
-  // legs
+  // Thin black limbs, small shoes. They remain independent for walking/gestures.
   const mkLeg = side => {
-    const hip = seg2(0.40, 0.036, mDark); hip.position.set(0.055 * side, 0.74, 0);
-    const knee = seg2(0.38, 0.032, mDark); knee.position.y = -0.40; hip.add(knee);
-    const foot = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.10, 4, 8), mDark);
-    foot.rotation.z = Math.PI / 2; foot.position.set(0.05 * side, -0.40, 0.035); knee.add(foot);
+    const hip = seg2(0.40, 0.025, mDark); hip.position.set(0.09 * side, 0.76, -0.01);
+    const knee = seg2(0.36, 0.023, mDark); knee.position.y = -0.40; hip.add(knee);
+    const foot = new THREE.Mesh(new THREE.CapsuleGeometry(0.028, 0.13, 4, 8), mDark);
+    foot.rotation.z = Math.PI / 2; foot.position.set(0.035 * side, -0.36, 0.025); knee.add(foot);
     root.add(hip); return {hip, knee};
   };
   const L = mkLeg(-1), R = mkLeg(1);
-  // torso
   const torso = new THREE.Group(); torso.position.y = 0.74; root.add(torso);
-  const spine = new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.50, 4, 10), mDark);
-  spine.position.y = 0.29; torso.add(spine);
-  const shirtM = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.24, 4, 10), mShirt);
-  shirtM.position.y = 0.33; torso.add(shirtM);
-  // arms
   const mkArm = side => {
-    const sh = seg2(0.30, 0.030, mDark); sh.position.set(0.10 * side, 0.52, 0);
-    const el = seg2(0.27, 0.026, mDark); el.position.y = -0.30; sh.add(el);
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), mSkin);
-    hand.position.y = -0.29; el.add(hand);
-    torso.add(sh); return {sh, el, hand};
+    const sh = seg2(0.29, 0.024, mDark); sh.position.set(0.22 * side, 0.47, 0.005);
+    const el = seg2(0.27, 0.022, mDark); el.position.y = -0.29; sh.add(el);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.040, 12, 10), mDark);
+    hand.position.y = -0.27; el.add(hand); torso.add(sh); return {sh, el, hand};
   };
   const AL = mkArm(-1), AR = mkArm(1);
-  // head
-  const head = new THREE.Group(); head.position.y = 0.66; torso.add(head);
-  const outline = new THREE.Mesh(new THREE.CircleGeometry(0.178, 32), mDark);
-  const face = new THREE.Mesh(new THREE.CircleGeometry(0.16, 32), mSkin);
-  face.position.z = 0.006; head.add(outline, face);
-  const eyeGeo = new THREE.CircleGeometry(0.020, 12);
-  const eyeL = new THREE.Mesh(eyeGeo, mDark), eyeR = new THREE.Mesh(eyeGeo, mDark);
-  eyeL.position.set(-0.058, 0.030, 0.012); eyeR.position.set(0.058, 0.030, 0.012);
-  head.add(eyeL, eyeR);
-  const browGeo = new THREE.BoxGeometry(0.055, 0.013, 0.01);
-  const browL = new THREE.Mesh(browGeo, mDark), browR = new THREE.Mesh(browGeo, mDark);
-  browL.position.set(-0.058, 0.085, 0.012); browR.position.set(0.058, 0.085, 0.012);
-  head.add(browL, browR);
-  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.014, 0.01), mDark);
-  mouth.position.set(0, -0.065, 0.012); head.add(mouth);
-  return {root, torso, head, L, R, AL, AR, eyeL, eyeR, browL, browR, mouth, scale};
+  const bodyTex = illustratedTexture((c,w,h) => {
+    c.strokeStyle=ink; c.lineWidth=15;
+    c.beginPath(); c.moveTo(149,74); c.quadraticCurveTo(85,102,79,207); c.lineTo(71,372);
+    c.quadraticCurveTo(70,458,158,468); c.lineTo(353,468); c.quadraticCurveTo(440,458,441,372);
+    c.lineTo(433,207); c.quadraticCurveTo(427,102,363,74); c.closePath();
+    const grad=c.createLinearGradient(70,0,450,0); grad.addColorStop(0,shirt); grad.addColorStop(.5,shirt); grad.addColorStop(1,'#273e3b');
+    c.fillStyle=grad; c.fill(); c.stroke();
+    // collar, shirt placket, pockets and buttons distinguish each role
+    c.fillStyle='#f9efe1'; c.beginPath(); c.moveTo(176,78); c.lineTo(256,181); c.lineTo(336,78); c.closePath(); c.fill(); c.stroke();
+    if(role==='waiter') {
+      c.fillStyle='#29252a'; c.beginPath(); c.moveTo(212,121); c.lineTo(254,145); c.lineTo(298,121); c.lineTo(280,169); c.lineTo(256,153); c.lineTo(231,169); c.closePath(); c.fill();
+      c.fillStyle='#343039'; c.fillRect(110,210,292,110);
+      c.fillStyle='#f4e7d0'; c.fillRect(140,222,232,78); c.strokeRect(140,222,232,78);
+      c.fillStyle='#d1ab6b'; c.fillRect(162,240,188,8); c.fillRect(162,260,150,8);
+    } else {
+      c.fillStyle=role==='scientist'?'#b54544':'#d39b53'; c.beginPath(); c.moveTo(246,145); c.lineTo(267,145); c.lineTo(278,250); c.lineTo(256,279); c.lineTo(235,250); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle='rgba(30,28,28,.75)'; c.lineWidth=9;
+      c.strokeRect(111,271,80,73); c.strokeRect(319,271,80,73);
+      c.beginPath(); c.moveTo(256,280); c.lineTo(256,449); c.stroke();
+      c.fillStyle='#fff4dc'; for(const y of [314,361,408]) {c.beginPath();c.arc(256,y,7,0,Math.PI*2);c.fill();}
+    }
+    c.fillStyle='rgba(255,255,255,.15)'; c.beginPath(); c.ellipse(125,208,14,95,.1,0,Math.PI*2); c.fill();
+  });
+  const body = imagePlane(.54,.65,bodyTex,0.035); body.position.y=.32; torso.add(body);
+  const head = new THREE.Group(); head.position.y = 0.84; torso.add(head);
+  const headTex = illustratedTexture((c,w,h) => {
+    // outlined ivory head with gentle shading, contrasting hair and a rim light
+    const grad=c.createRadialGradient(202,165,20,260,260,220);
+    grad.addColorStop(0,'#fffefa');grad.addColorStop(.72,'#fffaf0');grad.addColorStop(1,'#dbd0c6');
+    c.fillStyle=grad;c.strokeStyle=ink;c.lineWidth=15;c.beginPath();c.arc(256,265,193,0,Math.PI*2);c.fill();c.stroke();
+    c.fillStyle=role==='scientist'?'#5b4a43':'#48362c';
+    c.beginPath();c.moveTo(67,248);c.quadraticCurveTo(60,80,230,71);c.quadraticCurveTo(407,63,446,206);c.lineTo(429,236);
+    c.quadraticCurveTo(410,219,396,170);c.quadraticCurveTo(343,186,299,155);c.quadraticCurveTo(209,181,130,158);c.quadraticCurveTo(116,211,83,239);c.closePath();c.fill();c.stroke();
+    if(role==='waiter') {
+      c.fillStyle='#eee6d8';c.strokeStyle=ink;c.lineWidth=13;
+      c.beginPath();c.moveTo(125,113);c.lineTo(139,43);c.quadraticCurveTo(256,8,374,43);c.lineTo(388,113);c.closePath();c.fill();c.stroke();
+      c.fillStyle='#33353b';c.beginPath();c.roundRect(113,100,286,33,12);c.fill();c.stroke();
+      c.fillStyle='#d4ae66';c.fillRect(133,107,245,8);
+    } else if(role==='scientist') {
+      c.fillStyle='#e8ecea'; c.strokeStyle=ink; c.lineWidth=11;
+      c.beginPath();c.moveTo(137,110);c.lineTo(155,47);c.quadraticCurveTo(255,21,355,47);c.lineTo(375,110);c.closePath();c.fill();c.stroke();
+      c.fillStyle='#c5534d';c.fillRect(243,54,23,43);c.fillRect(233,64,43,22);
+    }
+  });
+  head.add(imagePlane(.76,.76,headTex,.03));
+  const eyeGeo = new THREE.CircleGeometry(.028, 18);
+  const eyeL = new THREE.Mesh(eyeGeo,mDark), eyeR = new THREE.Mesh(eyeGeo,mDark);
+  eyeL.scale.y=1.25;eyeR.scale.y=1.25;
+  eyeL.position.set(-.095,.01,.045);eyeR.position.set(.095,.01,.045);head.add(eyeL,eyeR);
+  const browGeo=new THREE.BoxGeometry(.085,.017,.01);
+  const browL=new THREE.Mesh(browGeo,mDark),browR=new THREE.Mesh(browGeo,mDark);
+  browL.position.set(-.095,.085,.047);browR.position.set(.095,.085,.047);browL.rotation.z=.08;browR.rotation.z=-.08;head.add(browL,browR);
+  const mouthTex=illustratedTexture((c)=>{c.fillStyle=ink;c.beginPath();c.moveTo(78,180);c.quadraticCurveTo(256,315,434,180);c.quadraticCurveTo(370,355,256,355);c.quadraticCurveTo(142,355,78,180);c.fill();c.fillStyle='#fff9ee';c.beginPath();c.moveTo(135,218);c.quadraticCurveTo(256,269,377,218);c.quadraticCurveTo(355,265,256,282);c.quadraticCurveTo(157,265,135,218);c.fill();});
+  const mouth=imagePlane(.15,.085,mouthTex,.11);mouth.position.y=-.11;head.add(mouth);
+  const worriedTex=illustratedTexture(c=>{c.strokeStyle=ink;c.lineWidth=42;c.lineCap='round';c.beginPath();c.moveTo(110,310);c.quadraticCurveTo(256,145,402,310);c.stroke();});
+  return {root,torso,head,L,R,AL,AR,eyeL,eyeR,browL,browR,mouth,smileTex:mouthTex,worriedTex,scale};
 }
 
 function blink(fig, t, seed) {
   const phase = (t + seed) % 2.8;
   const s = phase < 0.09 ? 0.12 : 1;
-  fig.eyeL.scale.y = s; fig.eyeR.scale.y = s;
+  fig.eyeL.scale.y = 1.25 * s; fig.eyeR.scale.y = 1.25 * s;
 }
 function idle(fig, t, seed, amp = 1) {
   fig.torso.position.y = 0.74 + 0.012 * Math.sin(t * 2.1 + seed) * amp;
@@ -119,7 +163,8 @@ function idle(fig, t, seed, amp = 1) {
 }
 function walkPose(fig, phase) {
   const s = Math.sin(phase), c = Math.cos(phase);
-  fig.L.hip.rotation.x = 0.55 * s; fig.R.hip.rotation.x = -0.55 * s;
+  fig.L.hip.rotation.x = 0.15 * s; fig.R.hip.rotation.x = -0.15 * s;
+  fig.L.hip.rotation.z = 0.32 * s; fig.R.hip.rotation.z = -0.32 * s;
   fig.L.knee.rotation.x = Math.max(0, -0.7 * s); fig.R.knee.rotation.x = Math.max(0, 0.7 * s);
   fig.AL.sh.rotation.x = -0.45 * s; fig.AR.sh.rotation.x = 0.45 * s;
   fig.AL.el.rotation.x = -0.25; fig.AR.el.rotation.x = -0.25;
@@ -128,6 +173,7 @@ function walkPose(fig, phase) {
 }
 function standPose(fig) {
   fig.L.hip.rotation.x = 0; fig.R.hip.rotation.x = 0;
+  fig.L.hip.rotation.z = 0; fig.R.hip.rotation.z = 0;
   fig.L.knee.rotation.x = 0; fig.R.knee.rotation.x = 0;
   fig.torso.rotation.x = 0;
 }
@@ -183,9 +229,9 @@ const gA = new THREE.Group(); scene.add(gA);
     else for (let k = 0; k < 3; k++) { const l = plane(0.30 - k * 0.05, 0.022, DARK, 0.03, 0.06 - k * 0.07, 0.01, 0.55); c.add(l); }
     gA.add(c); cards.push({g: c, i, orange});
   };
-  mk(0, 0.78, 2.28, -0.3, 0.10, true);
-  mk(1, 1.14, 2.05, -0.5, -0.14, false);
-  mk(2, 0.72, 1.92, -0.1, 0.18, false);
+  mk(0, 0.78, 2.58, -0.3, 0.10, true);
+  mk(1, 1.14, 2.35, -0.5, -0.14, false);
+  mk(2, 0.72, 2.22, -0.1, 0.18, false);
   gA.add(shadow(0.78, -0.3, 0.5, 0.2, 0.10));
   // foreground plant
   const plant = new THREE.Group(); plant.position.set(1.45, 0, 2.5);
@@ -204,11 +250,36 @@ const gB = new THREE.Group(); scene.add(gB);
 {
   gB.add(plane(30, 16, '#c9976b', 0, 5, -6));
   gB.add(plane(30, 30, '#7a5636', 0, -0.01, -1).rotateX(-Math.PI / 2));
+  // Perspective floorboards and warm wainscoting give the room real depth.
+  for (let z = -5.8; z <= 4.2; z += .45) {
+    gB.add(box(30, .008, .015, '#65462e', 0, .003, z));
+  }
+  for (let x = -8; x <= 8; x += 1.1) {
+    gB.add(box(.018, .009, 11, '#6a4931', x, .004, -0.8));
+  }
+  gB.add(plane(30,.16,'#5e402b',0,.45,-5.89));
+  for (let x=-5; x<=5; x+=1.15) gB.add(plane(.035,.43,'#aa7850',x,.22,-5.88));
+  // Framed art and hanging pendant lights.
+  for (const x of [-4.4, 4.4]) {
+    const fr=rectCard(.86,.72,'#e6d1a5',.055); fr.position.set(x,2.4,-5.87);gB.add(fr);
+    fr.add(plane(.57,.07,'#789687',0,.02,.015));fr.add(plane(.38,.07,'#be8863',0,-.13,.015));
+  }
+  for (const x of [-1.3,1.6]) {
+    gB.add(box(.025,.7,.025,'#5b4436',x,4.05,-4.7));
+    const shade=new THREE.Mesh(new THREE.ConeGeometry(.24,.22,24,1,true),mat('#704b32'));
+    shade.rotation.x=Math.PI;shade.position.set(x,3.65,-4.7);gB.add(shade);
+    const bulb=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8),mat('#ffe6a2'));bulb.position.set(x,3.59,-4.7);gB.add(bulb);
+  }
   // windows (day)
   for (const wx of [-2.6, 1.9]) {
     const win = new THREE.Group(); win.position.set(wx, 2.5, -5.93);
     win.add(plane(1.7, 2.1, DARK, 0, 0, 0));
-    win.add(plane(1.54, 1.94, '#f2e2b8', 0, 0, 0.01));
+    win.add(plane(1.54, 1.94, '#a9d5e5', 0, 0, 0.01));
+    win.add(plane(1.54,.57,'#a4b390',0,-.68,.012));
+    for (let i=0;i<5;i++) {
+      const b=plane(.24,.38+(i%3)*.15, i%2?'#e8c395':'#c99773', -.6+i*.30,-.60,.014);
+      win.add(b);
+    }
     win.add(plane(0.06, 1.94, DARK, 0, 0, 0.02)); win.add(plane(1.54, 0.06, DARK, 0, 0, 0.02));
     gB.add(win);
   }
@@ -251,28 +322,31 @@ const gB = new THREE.Group(); scene.add(gB);
   const customer = makeFigure({shirt: '#c26a3a'});
   customer.root.position.set(-1.4, 0, -3.15); customer.root.rotation.y = 0.12;
   gB.add(customer.root, shadow(-1.4, -3.15, 0.34, 0.15));
-  const waiter = makeFigure();
+  const waiter = makeFigure({shirt: '#276f70', role: 'waiter'});
   waiter.root.position.set(-3.6, 0, -1.2);
   gB.add(waiter.root, shadow(-3.6, -1.2, 0.34, 0.15));
   // tray + tickets carried in front of the waiter (attached to body, stays level)
   const tray = new THREE.Group();
-  const trayTop = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.03, 24), mat('#3a2a1c'));
-  tray.add(trayTop);
-  const ticket = (color, x, z) => {
-    const c = rectCard(0.20, 0.13, color, 0.014);
-    c.position.set(x, 0.03, z); c.rotation.x = -Math.PI / 2; return c;
+  // Tilted serving tray, drawn as a camera-readable 2D prop in 3D space.
+  const trayTop = new THREE.Mesh(new THREE.CircleGeometry(0.32, 32), mat('#342920'));
+  trayTop.scale.set(1.18, 0.24, 1); tray.add(trayTop);
+  const ticket = (color, x, y) => {
+    const c = rectCard(0.17, 0.14, color, 0.012);
+    c.position.set(x, y, 0.02); c.rotation.z = x * -0.45;
+    c.add(plane(0.10, 0.012, '#68523a', 0, 0.02, 0.01));
+    c.add(plane(0.07, 0.012, '#68523a', 0, -0.02, 0.01));
+    return c;
   };
-  const t1 = ticket(CREAM, -0.10, 0.02), t2 = ticket(CREAM, 0.09, -0.05);
-  const tGold = ticket(GOLD, 0.0, 0.10);
+  const t1 = ticket(CREAM, -0.19, 0.09), t2 = ticket(CREAM, 0.17, 0.09);
+  const tGold = ticket(GOLD, 0.0, 0.12);
   tray.add(t1, t2, tGold);
-  tray.position.set(0.14, 1.16, 0.52);
-  tray.rotation.x = -0.35; // tilt ticket faces toward camera so the gold order reads
+  tray.position.set(0.15, 1.04, 0.48);
   waiter.root.add(tray);
   const holdTray = w => { w.AR.sh.rotation.x = -1.05; w.AR.sh.rotation.z = -0.18; w.AR.el.rotation.x = -0.55; };
   holdTray(waiter);
   window.__holdTray = holdTray;
   // scientist at bench (secondary, writing)
-  const sci = makeFigure({shirt: '#4a6fa5'});
+  const sci = makeFigure({shirt: '#e8e2d4', role: 'scientist'});
   sci.root.position.set(1.9, 0, -3.6); sci.root.rotation.y = -0.2;
   gB.add(sci.root, shadow(1.9, -3.6, 0.34, 0.15));
   sci.head.rotation.x = 0.22;
@@ -317,7 +391,11 @@ const gD = new THREE.Group(); scene.add(gD);
   const phone = new THREE.Group();
   phone.add(plane(0.24, 0.42, '#1c1c22', 0, 0, 0));
   phone.add(plane(0.20, 0.36, '#8fd8e8', 0, 0, 0.006));
-  phone.position.set(0.0, 1.06, 0.34); phone.rotation.x = -0.5;
+  for (const x of [-.13, .13]) {
+    const hand = new THREE.Mesh(new THREE.CircleGeometry(.047, 16), mat('#242127'));
+    hand.position.set(x, -.02, .015); phone.add(hand);
+  }
+  phone.position.set(0.0, 0.99, 0.34); phone.rotation.x = -0.5;
   fig.root.add(phone);
   // notification bubbles
   const bubbles = [];
@@ -398,8 +476,8 @@ function dipAt(t) {
 
 // ---------- camera paths ----------
 const CAM = {
-  A: [{t: 0, p: [0.75, 1.78, 5.7], l: [0.10, 1.35, -0.5]}, {t: 7.3, p: [0.40, 1.64, 5.0], l: [0.15, 1.32, -0.5]}],
-  B: [{t: 7.3, p: [-1.55, 1.72, 5.7], l: [-1.35, 1.20, -2.2]}, {t: 18.75, p: [0.55, 1.64, 5.35], l: [-0.45, 1.18, -2.4]}],
+  A: [{t: 0, p: [0.75, 1.78, 4.9], l: [0.10, 1.35, -0.5]}, {t: 7.3, p: [0.40, 1.64, 4.55], l: [0.15, 1.32, -0.5]}],
+  B: [{t: 7.3, p: [-1.55, 1.72, 4.8], l: [-1.35, 1.20, -2.2]}, {t: 18.75, p: [0.55, 1.64, 4.65], l: [-0.45, 1.18, -2.4]}],
   C: [{t: 18.75, p: [1.25, 1.80, 5.6], l: [0.15, 1.62, -4.6]}, {t: 24.3, p: [0.30, 1.84, 4.75], l: [0.05, 1.80, -5.5]}],
   D: [{t: 24.3, p: [0.0, 1.74, 4.3], l: [0.0, 1.56, -0.4]}, {t: 28.8, p: [0.0, 1.94, 5.4], l: [0.0, 1.52, -0.4]}, {t: 30, p: [0.0, 1.95, 5.45], l: [0.0, 1.52, -0.4]}],
 };
@@ -475,13 +553,14 @@ function update(t) {
   if (gA.visible) {
     const f = A.f;
     idle(f, t, 0.4);
+    f.mouth.material.map = f.worriedTex;
     blink(f, t, 0.4);
     f.head.rotation.x = 0.06 + 0.03 * Math.sin(t * 1.1); // glance at monitor
     f.AL.sh.rotation.x = -0.25; f.AL.el.rotation.x = -0.5;
     f.AR.sh.rotation.x = -0.3; f.AR.el.rotation.x = -0.55;
     A.cards.forEach(({g, i, orange}) => {
       g.position.y += 0; // base kept
-      const base = [2.28, 2.05, 1.92][i];
+      const base = [2.58, 2.35, 2.22][i];
       g.position.y = base + 0.05 * Math.sin(t * 1.7 + i * 2.1);
       g.rotation.z = [0.10, -0.14, 0.18][i] + 0.04 * Math.sin(t * 1.3 + i);
       if (orange) {
@@ -501,11 +580,11 @@ function update(t) {
     waiter.root.position.x = wx;
     const turning = seg(t, 10.6, 11.05);
     if (t < 10.6) {
-      waiter.root.rotation.y = Math.PI / 2;
+      waiter.root.rotation.y = 0.25;
       walkPose(waiter, (t - 7.4) * 9.5);
       holdTray(waiter);
     } else if (t < 18.75) {
-      waiter.root.rotation.y = lerp(Math.PI / 2, -2.55, ease5(turning));
+      waiter.root.rotation.y = lerp(0.25, -0.15, ease5(turning));
       standPose(waiter);
       holdTray(waiter);
       idle(waiter, t, 1.1);
@@ -545,6 +624,7 @@ function update(t) {
     });
     // waiter reaction: startle then one-armed shrug (right hand keeps the tray)
     const shrug = ease5(seg(t, 17.0, 17.6));
+    waiter.mouth.material.map = t > 16.5 && t < 18.75 ? waiter.worriedTex : waiter.smileTex;
     if (t < 18.75) {
       if (t > 16.5) {
         holdTray(waiter);
@@ -554,14 +634,14 @@ function update(t) {
         waiter.browL.position.y = 0.085 + 0.03 * shrug;
         waiter.browR.position.y = 0.085 + 0.03 * shrug;
         waiter.head.rotation.x = -0.08 * ease5(seg(t, 16.5, 16.8));
-        waiter.root.rotation.y = lerp(-2.55, -2.2, shrug);
+        waiter.root.rotation.y = lerp(-0.15, 0.10, shrug);
       }
     } else {
       // scene C: waiter walks off frame left (no pop-out)
       const exit = ease5(seg(t, 18.8, 19.9));
       if (exit > 0 && exit < 1) {
         waiter.root.position.x = lerp(-0.75, -3.4, exit);
-        waiter.root.rotation.y = -Math.PI / 2;
+        waiter.root.rotation.y = -0.25;
         walkPose(waiter, (t - 18.8) * 9.5);
         holdTray(waiter);
       } else if (exit >= 1) {
@@ -609,12 +689,13 @@ function update(t) {
   // --- D actions ---
   if (gD.visible) {
     const f = D.fig;
+    f.mouth.material.map = f.worriedTex;
     standPose(f); resetArms(f);
     idle(f, t, 4.4);
     blink(f, t, 4.4);
     // hold phone, look down → look up at viewer at 26.6
-    f.AL.sh.rotation.x = -0.85; f.AL.el.rotation.x = -1.15;
-    f.AR.sh.rotation.x = -0.8; f.AR.el.rotation.x = -1.1;
+    f.AL.sh.rotation.z = 0.85; f.AL.el.rotation.z = -0.55;
+    f.AR.sh.rotation.z = -0.85; f.AR.el.rotation.z = 0.55;
     const lookUp = ease5(seg(t, 26.5, 27.1));
     f.head.rotation.x = lerp(0.22, 0.0, lookUp);
     // bubbles pop

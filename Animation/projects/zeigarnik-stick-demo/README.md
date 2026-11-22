@@ -13,11 +13,14 @@ Cut dips + whooshes at 7.15 / 18.6 / 24.15 s; captions and dips are composited *
 
 ## Style
 
-Cutout **2.5D stickfigures** — flat shapes at layered depths (foreground plant/table, cast, benches, wall, windows) moved by a perspective camera for real parallax — on the pulled engine's vendored `engine/vendor/three.module.js` (r170) with `engine/fonts/NotoSansDevanagari-Bold` captions. Warm dimensional room per `STYLE_GUIDE.md` (green board, timber, windows), no stock art, no music.
+Revised after studying `Why Perfect Railroads Don't Work.mp4` in the repository. See [reference analysis](REFERENCE_ANALYSIS.md) for observed character design, changes, and remaining differences.
+
+
+Cutout **2.5D stickfigures** — procedural oversized outlined faces, expressive features, role-specific costumes and articulated thin limbs at layered depths (foreground plant/table, cast, benches, wall, windows) moved by a perspective camera for real parallax — on the pulled engine's vendored `engine/vendor/three.module.js` (r170) with `engine/fonts/NotoSansDevanagari-Bold` captions. Warm dimensional room per `STYLE_GUIDE.md` (green board, timber, windows), no stock art, no music.
 
 ## Files
 
-- `index.html`, `scene.js` — deterministic scene: `window.setT(t)` fully determines a frame (no `Math.random`), `window.renderSafe` for export; camera keys per scene, quintic easing.
+- `index.html`, `scene.js` — time-driven scene using `window.setT(t)` (no `Math.random`) and `window.renderSafe` for export; camera keys per scene, quintic easing. The exporter renders in chronological order.
 - `sfx_mix.py` — synthesizes all SFX (riser, whooshes, clink, poof, ding, pops, boom — scipy/numpy, seeded) and mixes them with the VO into `media/mix_30s.wav` (30.000 s).
 - `media/` — `vo_30s.mp3` (27.56 s Hindi narration, voice-05), `mix_30s.wav`. Both files are ignored by git; the narration must be supplied separately before regenerating the mix.
 - `render.mjs` — offline renderer: Animation `tools/server.mjs` + the Chromium already installed for `editing/three-demo`, PNG frames piped to ffmpeg with the mixed audio.
@@ -35,7 +38,7 @@ node Animation/projects/zeigarnik-stick-demo/render.mjs            # full render
 
 ## Actual checks
 
-- Full render: 900/900 frames, deterministic out-of-order seek asserted equal, zero browser errors.
+- Full render: 900/900 frames, a repeated out-of-order seek at 17.8 seconds asserted equal, zero browser errors. This spot check does not establish that arbitrary seeks are state-independent.
 - MP4: 30.00 s / 900 frames / 1080×1920 / 30 fps, full decode exit 0; audio mean −19.6 dB, max −1.1 dB.
 - Spot checks: transition dip is dark (YAVG 24 @7.30 s); the end fades down (YAVG 68.2 @29.6 s). Scene stills were reviewed separately.
 
