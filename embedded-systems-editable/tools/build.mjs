@@ -40,6 +40,14 @@ try {
 } catch (e) {
   console.warn('diagram overlay post-processing skipped:', e.message);
 }
+// Post-process the PDF to draw supplement-page diagrams as vector overlays.
+// Supplement PNGs now contain only a blank diagram panel background; the
+// step-by-step block diagrams are drawn here as crisp vector elements.
+try {
+  execSync('PYTHONPATH=/tmp/book-audit-deps/lib/python3.11/site-packages python3 tools/overlay_supplement_diagrams.py', { stdio: 'inherit' });
+} catch (e) {
+  console.warn('supplement diagram overlay post-processing skipped:', e.message);
+}
 // Post-process the PDF to add bookmarks (outline) and document metadata.
 // A 407-page technical book needs navigable bookmarks for a good reader
 // experience. This scans the built PDF, detects module/chapter/reference

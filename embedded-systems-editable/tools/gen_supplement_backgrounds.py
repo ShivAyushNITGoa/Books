@@ -262,8 +262,11 @@ def draw_supplement_bg(num, formal, analysis, example, takeaways):
     draw_label_bar(pg, BOX3_TOP, BOX3_BOT, "WORKED EXAMPLE", TEAL_DK, WHITE)
     draw_label_bar(pg, BOX4_TOP, BOX4_BOT, "KEY TAKEAWAYS", NAVY, TEAL)
 
-    # Diagram panel
-    draw_step_diagram(pg, num)
+    # Diagram panel — background only; the diagram itself is drawn as a
+    # vector overlay post-build (overlay_supplement_diagrams.py) for
+    # crisp zoom quality.
+    pg.draw_rect(fitz.Rect(40, DIAG_TOP, 555, DIAG_BOT), color=LIGHT_BOX2,
+                 fill=(0.975, 0.982, 0.988), width=0.8)
     pg.insert_text((48, DIAG_TOP + 12), "STEP-BY-STEP BLOCK DIAGRAM",
                    fontname='hebo', fontsize=7, color=NAVY)
 
