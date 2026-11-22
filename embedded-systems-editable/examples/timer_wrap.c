@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-uint32_t timer_elapsed_ticks(uint16_t start, uint16_t now, uint16_t modulus)
+uint32_t timer_elapsed_ticks(uint32_t start, uint32_t now, uint32_t modulus)
 {
     if (modulus == 0u) {
         return 0u;
@@ -22,7 +22,7 @@ uint32_t timer_elapsed_ticks(uint16_t start, uint16_t now, uint16_t modulus)
 
 static int failures;
 
-static void expect(uint16_t start, uint16_t now, uint16_t modulus,
+static void expect(uint32_t start, uint32_t now, uint32_t modulus,
                    uint32_t expected)
 {
     const uint32_t actual = timer_elapsed_ticks(start, now, modulus);
