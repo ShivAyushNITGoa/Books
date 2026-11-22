@@ -27,3 +27,7 @@ The exporter uses a native 1440×2560 drawing buffer, JPEG quality 97 frames, H.
 ## Pre-render checks
 
 Twenty-six native-resolution stills were rendered and sampled during development. Browser errors: 0. A 30-frame representative benchmark took 24.96 seconds on the available machine, projecting roughly 47 minutes for 3,360 frames. This benchmark is not a substitute for checking the final encoded file.
+
+## Final export checks
+
+The completed MP4 is 112.00 seconds, 1440×2560 at 30 fps. All 3,360 frames decoded and the exporter reported zero browser errors. Audio mean was −20.6 dB and peak −2.7 dB. Render time was 2,364 seconds. The 31,510,865-byte file has SHA-256 `9886cd5c21182eee8cd8c21c8fc1507916d6a8814a9203feaf375e1c29e69a5d`. Representative frames were extracted from the final encoded file for visual spot checks; the narration was not verified word by word against the scene timeline.
