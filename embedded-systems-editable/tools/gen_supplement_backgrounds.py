@@ -145,8 +145,8 @@ BOX4_TOP, BOX4_BOT = 295, 385   # KEY TAKEAWAYS
 DIAG_TOP, DIAG_BOT = 150, 285   # diagram panel
 FOOTER_TOP, FOOTER_BOT = 0, 55
 
-TEXT_FS = 6.5
-TEXT_LH = 7.5
+TEXT_FS = 7.0
+TEXT_LH = 8.0
 
 
 def draw_arrow(pg, x0, y0, x1, y1, color=TEAL_DK):
