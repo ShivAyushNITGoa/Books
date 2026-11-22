@@ -1,0 +1,671 @@
+/* Zeigarnik — 2.5D stickfigure demo (portrait 1080×1920 @ 30 fps, 30.0 s)
+ * Code-generated visuals on the pulled Animation engine's vendored three.js.
+ * Cutout stickfigures at layered depths + perspective camera = 2.5D parallax.
+ * Deterministic: window.setT(t) fully determines the frame (no Math.random).
+ */
+import * as THREE from '/engine/vendor/three.module.js';
+
+const W = 1080, H = 1920, DUR = 30;
+const DARK = '#241a12', SKIN = '#f7e7c6', TEAL = '#2f8f83', CREAM = '#f3e3c2',
+      GOLD = '#f2c14e', ORANGE = '#e8a13a', GREEN = '#2c5a3f';
+
+// ---------- utils ----------
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const ease5 = x => x * x * x * (x * (x * 6 - 15) + 10);
+const easeOutBack = x => { const c = 2.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const hash = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const lerp3 = (a, b, x) => [lerp(a[0], b[0], x), lerp(a[1], b[1], x), lerp(a[2], b[2], x)];
+
+// ---------- renderer / camera ----------
+// WebGL renders to an offscreen canvas; the visible canvas #c is a 2D
+// compositor so captions + dip-fades are baked into every captured frame.
+const glCanvas = document.createElement('canvas');
+glCanvas.width = W; glCanvas.height = H;
+const renderer = new THREE.WebGLRenderer({canvas: glCanvas, antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H, false);
+renderer.setClearColor('#17120d');
+const canvas = document.getElementById('c');
+const cctx = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 60);
+
+const mat = (color, opacity = 1) => new THREE.MeshBasicMaterial({
+  color, transparent: opacity < 1, opacity, depthWrite: opacity >= 1, side: THREE.DoubleSide});
+
+function plane(w, h, color, x, y, z, opacity = 1) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(color, opacity));
+  m.position.set(x, y, z); return m;
+}
+function box(w, h, d, color, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
+  m.position.set(x, y, z); return m;
+}
+function shadow(x, z, rx, rz, opacity = 0.16) {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), mat('#000000', opacity));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, 0.015, z); m.scale.set(rx, rz, 1); return m;
+}
+function rectCard(w, h, fill, border = 0.022) {
+  const g = new THREE.Group();
+  g.add(plane(w, h, DARK, 0, 0, 0));
+  g.add(plane(w - border * 2, h - border * 2, fill, 0, 0, 0.004));
+  return g;
+}
+
+// ---------- stickfigure ----------
+// local axes: +Z = facing, limbs hang -Y from joints, swing about X (forward/back)
+function seg2(len, r, material) {
+  const g = new THREE.Group();
+  const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, len - 2 * r), 4, 10), material);
+  mesh.position.y = -len / 2;
+  g.add(mesh);
+  return g;
+}
+function makeFigure({shirt = TEAL, scale = 1} = {}) {
+  const mDark = mat(DARK), mSkin = mat(SKIN), mShirt = mat(shirt);
+  const root = new THREE.Group(); root.scale.setScalar(scale);
+  // legs
+  const mkLeg = side => {
+    const hip = seg2(0.40, 0.036, mDark); hip.position.set(0.055 * side, 0.74, 0);
+    const knee = seg2(0.38, 0.032, mDark); knee.position.y = -0.40; hip.add(knee);
+    const foot = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.10, 4, 8), mDark);
+    foot.rotation.z = Math.PI / 2; foot.position.set(0.05 * side, -0.40, 0.035); knee.add(foot);
+    root.add(hip); return {hip, knee};
+  };
+  const L = mkLeg(-1), R = mkLeg(1);
+  // torso
+  const torso = new THREE.Group(); torso.position.y = 0.74; root.add(torso);
+  const spine = new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.50, 4, 10), mDark);
+  spine.position.y = 0.29; torso.add(spine);
+  const shirtM = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.24, 4, 10), mShirt);
+  shirtM.position.y = 0.33; torso.add(shirtM);
+  // arms
+  const mkArm = side => {
+    const sh = seg2(0.30, 0.030, mDark); sh.position.set(0.10 * side, 0.52, 0);
+    const el = seg2(0.27, 0.026, mDark); el.position.y = -0.30; sh.add(el);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), mSkin);
+    hand.position.y = -0.29; el.add(hand);
+    torso.add(sh); return {sh, el, hand};
+  };
+  const AL = mkArm(-1), AR = mkArm(1);
+  // head
+  const head = new THREE.Group(); head.position.y = 0.66; torso.add(head);
+  const outline = new THREE.Mesh(new THREE.CircleGeometry(0.178, 32), mDark);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(0.16, 32), mSkin);
+  face.position.z = 0.006; head.add(outline, face);
+  const eyeGeo = new THREE.CircleGeometry(0.020, 12);
+  const eyeL = new THREE.Mesh(eyeGeo, mDark), eyeR = new THREE.Mesh(eyeGeo, mDark);
+  eyeL.position.set(-0.058, 0.030, 0.012); eyeR.position.set(0.058, 0.030, 0.012);
+  head.add(eyeL, eyeR);
+  const browGeo = new THREE.BoxGeometry(0.055, 0.013, 0.01);
+  const browL = new THREE.Mesh(browGeo, mDark), browR = new THREE.Mesh(browGeo, mDark);
+  browL.position.set(-0.058, 0.085, 0.012); browR.position.set(0.058, 0.085, 0.012);
+  head.add(browL, browR);
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.014, 0.01), mDark);
+  mouth.position.set(0, -0.065, 0.012); head.add(mouth);
+  return {root, torso, head, L, R, AL, AR, eyeL, eyeR, browL, browR, mouth, scale};
+}
+
+function blink(fig, t, seed) {
+  const phase = (t + seed) % 2.8;
+  const s = phase < 0.09 ? 0.12 : 1;
+  fig.eyeL.scale.y = s; fig.eyeR.scale.y = s;
+}
+function idle(fig, t, seed, amp = 1) {
+  fig.torso.position.y = 0.74 + 0.012 * Math.sin(t * 2.1 + seed) * amp;
+  fig.head.rotation.z = 0.02 * Math.sin(t * 1.3 + seed * 2);
+}
+function walkPose(fig, phase) {
+  const s = Math.sin(phase), c = Math.cos(phase);
+  fig.L.hip.rotation.x = 0.55 * s; fig.R.hip.rotation.x = -0.55 * s;
+  fig.L.knee.rotation.x = Math.max(0, -0.7 * s); fig.R.knee.rotation.x = Math.max(0, 0.7 * s);
+  fig.AL.sh.rotation.x = -0.45 * s; fig.AR.sh.rotation.x = 0.45 * s;
+  fig.AL.el.rotation.x = -0.25; fig.AR.el.rotation.x = -0.25;
+  fig.torso.position.y = 0.74 + 0.02 * Math.abs(c);
+  fig.torso.rotation.x = 0.05;
+}
+function standPose(fig) {
+  fig.L.hip.rotation.x = 0; fig.R.hip.rotation.x = 0;
+  fig.L.knee.rotation.x = 0; fig.R.knee.rotation.x = 0;
+  fig.torso.rotation.x = 0;
+}
+function shrugPose(fig, x) { // x: 0..1
+  const e = ease5(clamp01(x));
+  fig.AL.sh.rotation.z = 1.15 * e; fig.AR.sh.rotation.z = -1.15 * e;
+  fig.AL.sh.rotation.x = -0.2 * e; fig.AR.sh.rotation.x = -0.2 * e;
+  fig.AL.el.rotation.x = -1.25 * e; fig.AR.el.rotation.x = -1.25 * e;
+  fig.browL.position.y = 0.085 + 0.03 * e; fig.browR.position.y = 0.085 + 0.03 * e;
+}
+function resetArms(fig) {
+  fig.AL.sh.rotation.set(0, 0, 0); fig.AR.sh.rotation.set(0, 0, 0);
+  fig.AL.el.rotation.set(0, 0, 0); fig.AR.el.rotation.x = -0.15;
+  fig.browL.position.y = 0.085; fig.browR.position.y = 0.085;
+}
+
+// ---------- scene A: night desk, floating unfinished tasks ----------
+const gA = new THREE.Group(); scene.add(gA);
+{
+  gA.add(plane(24, 14, '#241a12', 0, 4, -6));
+  gA.add(plane(24, 24, '#33261a', 0, -0.01, 0).rotateX(-Math.PI / 2));
+  // night window
+  const win = new THREE.Group(); win.position.set(-0.72, 2.35, -5.94);
+  win.add(plane(1.5, 1.8, DARK, 0, 0, 0));
+  win.add(plane(1.34, 1.64, '#1b2a44', 0, 0, 0.01));
+  win.add(plane(0.05, 1.64, DARK, 0, 0, 0.02)); win.add(plane(1.34, 0.05, DARK, 0, 0, 0.02));
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(0.13, 24), mat('#f6ecc9'));
+  moon.position.set(0.32, 0.42, 0.02); win.add(moon);
+  for (let i = 0; i < 6; i++) {
+    const st = new THREE.Mesh(new THREE.CircleGeometry(0.016, 8), mat('#f6ecc9', 0.85));
+    st.position.set(-0.5 + hash(i) * 1.0, -0.5 + hash(i + 9) * 1.1, 0.02); win.add(st);
+  }
+  gA.add(win);
+  // desk + monitor
+  const desk = box(1.35, 0.07, 0.62, '#6b4a2f', -0.18, 0.74, -0.9);
+  gA.add(desk);
+  gA.add(box(0.07, 0.74, 0.07, '#4a331f', -0.78, 0.37, -0.9));
+  gA.add(box(0.07, 0.74, 0.07, '#4a331f', 0.42, 0.37, -0.9));
+  gA.add(box(0.36, 0.05, 0.2, DARK, -0.25, 0.80, -0.95));
+  const mon = box(0.78, 0.48, 0.05, DARK, -0.25, 1.12, -1.0);
+  gA.add(mon);
+  gA.add(plane(0.70, 0.40, '#cfe8e0', -0.25, 1.12, -0.97));
+  gA.add(plane(1.1, 0.8, '#cfe8e0', -0.25, 1.12, -0.90, 0.10)); // screen glow
+  // figure at desk
+  const f = makeFigure(); f.root.position.set(0.62, 0, -0.35);
+  f.root.rotation.y = -0.55; gA.add(f.root); gA.add(shadow(0.62, -0.35, 0.34, 0.16));
+  // floating task cards
+  const cards = [];
+  const mk = (i, x, y, z, rz, orange) => {
+    const c = rectCard(0.46, 0.30, orange ? ORANGE : CREAM);
+    c.position.set(x, y, z); c.rotation.z = rz;
+    if (orange) { const dot = new THREE.Mesh(new THREE.CircleGeometry(0.035, 16), mat('#c23b2e')); dot.position.set(-0.16, 0.08, 0.01); c.add(dot); }
+    else for (let k = 0; k < 3; k++) { const l = plane(0.30 - k * 0.05, 0.022, DARK, 0.03, 0.06 - k * 0.07, 0.01, 0.55); c.add(l); }
+    gA.add(c); cards.push({g: c, i, orange});
+  };
+  mk(0, 0.78, 2.28, -0.3, 0.10, true);
+  mk(1, 1.14, 2.05, -0.5, -0.14, false);
+  mk(2, 0.72, 1.92, -0.1, 0.18, false);
+  gA.add(shadow(0.78, -0.3, 0.5, 0.2, 0.10));
+  // foreground plant
+  const plant = new THREE.Group(); plant.position.set(1.45, 0, 2.5);
+  plant.add(box(0.3, 0.35, 0.3, '#1a130d', 0, 0.17, 0));
+  for (let i = 0; i < 5; i++) {
+    const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.34, 16), mat('#151009'));
+    leaf.scale.set(0.4, 1, 1); leaf.rotation.z = -0.9 + i * 0.42;
+    leaf.position.set(Math.sin(i) * 0.12, 0.55 + i * 0.14, 0); plant.add(leaf);
+  }
+  gA.add(plant);
+  window.__A = {f, cards};
+}
+
+// ---------- scene B / C: café (one continuous room) ----------
+const gB = new THREE.Group(); scene.add(gB);
+{
+  gB.add(plane(30, 16, '#c9976b', 0, 5, -6));
+  gB.add(plane(30, 30, '#7a5636', 0, -0.01, -1).rotateX(-Math.PI / 2));
+  // windows (day)
+  for (const wx of [-2.6, 1.9]) {
+    const win = new THREE.Group(); win.position.set(wx, 2.5, -5.93);
+    win.add(plane(1.7, 2.1, DARK, 0, 0, 0));
+    win.add(plane(1.54, 1.94, '#f2e2b8', 0, 0, 0.01));
+    win.add(plane(0.06, 1.94, DARK, 0, 0, 0.02)); win.add(plane(1.54, 0.06, DARK, 0, 0, 0.02));
+    gB.add(win);
+  }
+  // counter + shelves (back right)
+  gB.add(box(2.4, 1.0, 0.55, '#5d3f28', 3.1, 0.5, -4.4));
+  gB.add(box(2.4, 0.09, 0.6, '#8a6542', 3.1, 1.05, -4.4));
+  gB.add(box(0.5, 0.55, 0.4, DARK, 2.6, 1.37, -4.4));
+  gB.add(box(0.3, 0.2, 0.3, '#b8b0a0', 3.6, 1.2, -4.4));
+  gB.add(box(2.2, 0.07, 0.3, '#5d3f28', 3.0, 2.3, -5.7));
+  for (let i = 0; i < 5; i++) gB.add(box(0.22, 0.3, 0.22, i % 2 ? '#d9c9a3' : '#c2a97e', 2.2 + i * 0.4, 2.5, -5.7));
+  // tables
+  const table = (x, z) => {
+    const g = new THREE.Group();
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.07, 28), mat('#8a5f38'));
+    top.position.y = 0.74; g.add(top);
+    g.add(box(0.09, 0.72, 0.09, '#4a331f', 0, 0.36, 0));
+    g.position.set(x, 0, z);
+    gB.add(g, shadow(x, z, 0.6, 0.3));
+  };
+  table(-1.4, -2.4); table(1.6, -3.0);
+  // green board on wall (scene C focus)
+  const board = new THREE.Group(); board.position.set(0.1, 1.95, -5.9);
+  board.add(plane(2.9, 1.7, '#4a331f', 0, 0, 0));
+  const boardCanvas = document.createElement('canvas');
+  boardCanvas.width = 1160; boardCanvas.height = 680;
+  const bctx = boardCanvas.getContext('2d');
+  const boardTex = new THREE.CanvasTexture(boardCanvas);
+  boardTex.colorSpace = THREE.SRGBColorSpace;
+  const boardMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.74, 1.54), new THREE.MeshBasicMaterial({map: boardTex}));
+  boardMesh.position.z = 0.01; board.add(boardMesh);
+  gB.add(board);
+  window.__board = {canvas: boardCanvas, ctx: bctx, tex: boardTex, drawn: -1};
+  // lab bench under board
+  gB.add(box(3.6, 0.85, 0.7, '#6b4a2f', 0.4, 0.43, -4.3));
+  gB.add(box(3.7, 0.07, 0.78, '#8a6542', 0.4, 0.88, -4.3));
+  const beaker = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.24, 16), mat('#bfe3ea', 0.85));
+  beaker.position.set(-0.5, 1.03, -4.3); gB.add(beaker);
+  const notebook = plane(0.5, 0.34, '#f6f1e2', 1.0, 0.93, -4.25); notebook.rotation.x = -Math.PI / 2 + 0.06; gB.add(notebook);
+  // cast
+  const customer = makeFigure({shirt: '#c26a3a'});
+  customer.root.position.set(-1.4, 0, -3.15); customer.root.rotation.y = 0.12;
+  gB.add(customer.root, shadow(-1.4, -3.15, 0.34, 0.15));
+  const waiter = makeFigure();
+  waiter.root.position.set(-3.6, 0, -1.2);
+  gB.add(waiter.root, shadow(-3.6, -1.2, 0.34, 0.15));
+  // tray + tickets carried in front of the waiter (attached to body, stays level)
+  const tray = new THREE.Group();
+  const trayTop = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.03, 24), mat('#3a2a1c'));
+  tray.add(trayTop);
+  const ticket = (color, x, z) => {
+    const c = rectCard(0.20, 0.13, color, 0.014);
+    c.position.set(x, 0.03, z); c.rotation.x = -Math.PI / 2; return c;
+  };
+  const t1 = ticket(CREAM, -0.10, 0.02), t2 = ticket(CREAM, 0.09, -0.05);
+  const tGold = ticket(GOLD, 0.0, 0.10);
+  tray.add(t1, t2, tGold);
+  tray.position.set(0.14, 1.16, 0.52);
+  tray.rotation.x = -0.35; // tilt ticket faces toward camera so the gold order reads
+  waiter.root.add(tray);
+  const holdTray = w => { w.AR.sh.rotation.x = -1.05; w.AR.sh.rotation.z = -0.18; w.AR.el.rotation.x = -0.55; };
+  holdTray(waiter);
+  window.__holdTray = holdTray;
+  // scientist at bench (secondary, writing)
+  const sci = makeFigure({shirt: '#4a6fa5'});
+  sci.root.position.set(1.9, 0, -3.6); sci.root.rotation.y = -0.2;
+  gB.add(sci.root, shadow(1.9, -3.6, 0.34, 0.15));
+  sci.head.rotation.x = 0.22;
+  sci.AL.sh.rotation.x = -0.95; sci.AL.el.rotation.x = -1.0;
+  sci.AR.sh.rotation.x = -0.85; sci.AR.el.rotation.x = -1.1;
+  // poof particles at the paid-ticket spot
+  const poof = new THREE.Group(); poof.position.set(-0.95, 1.12, -1.95);
+  const bits = [];
+  for (let i = 0; i < 9; i++) {
+    const b = new THREE.Mesh(new THREE.CircleGeometry(0.045 + hash(i) * 0.04, 10), mat('#fdf3dd', 0.95));
+    b.visible = false; poof.add(b);
+    bits.push({m: b, a: hash(i + 3) * Math.PI * 2, v: 0.5 + hash(i + 7) * 0.8});
+  }
+  gB.add(poof);
+  // coin
+  const coin = new THREE.Mesh(new THREE.CircleGeometry(0.05, 18), mat(GOLD));
+  coin.visible = false; gB.add(coin);
+  // foreground plant left + table corner right
+  const plantB = new THREE.Group(); plantB.position.set(-2.3, 0, 2.3);
+  plantB.add(box(0.34, 0.4, 0.34, '#1a130d', 0, 0.2, 0));
+  for (let i = 0; i < 5; i++) {
+    const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.4, 16), mat('#151009'));
+    leaf.scale.set(0.4, 1, 1); leaf.rotation.z = -0.8 + i * 0.4;
+    leaf.position.set(Math.sin(i) * 0.1, 0.6 + i * 0.16, 0); plantB.add(leaf);
+  }
+  gB.add(plantB);
+  window.__B = {customer, waiter, tray, tGold, poof, bits, coin, sci};
+}
+
+// ---------- scene D: modern notifications ----------
+const gD = new THREE.Group(); scene.add(gD);
+{
+  gD.add(plane(30, 16, '#d9b58a', 0, 5, -6));
+  gD.add(plane(30, 30, '#8a6542', 0, -0.01, -1).rotateX(-Math.PI / 2));
+  gD.add(plane(1.7, 2.3, '#f2e2b8', 2.4, 2.4, -5.93));
+  gD.add(plane(0.07, 2.3, DARK, 2.4, 2.4, -5.92)); gD.add(plane(1.7, 0.07, DARK, 2.4, 2.4, -5.92));
+  gD.add(box(2.0, 0.9, 0.5, '#6b4a2f', -2.6, 0.45, -4.8));
+  const fig = makeFigure();
+  fig.root.position.set(0, 0, -0.4);
+  gD.add(fig.root, shadow(0, -0.4, 0.36, 0.16));
+  // phone
+  const phone = new THREE.Group();
+  phone.add(plane(0.24, 0.42, '#1c1c22', 0, 0, 0));
+  phone.add(plane(0.20, 0.36, '#8fd8e8', 0, 0, 0.006));
+  phone.position.set(0.0, 1.06, 0.34); phone.rotation.x = -0.5;
+  fig.root.add(phone);
+  // notification bubbles
+  const bubbles = [];
+  const bpos = [[-0.80, 2.45, -0.2], [0.88, 2.6, -0.4], [-0.92, 2.0, 0.1], [0.96, 2.1, 0.0]];
+  bpos.forEach((p, i) => {
+    const b = rectCard(0.62, 0.34, CREAM);
+    const dot = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), mat('#c23b2e'));
+    dot.position.set(-0.22, 0.08, 0.012); b.add(dot);
+    for (let k = 0; k < 2; k++) b.add(plane(0.30 - k * 0.08, 0.025, DARK, 0.06, 0.04 - k * 0.09, 0.012, 0.6));
+    b.position.set(p[0], p[1], p[2]); b.scale.setScalar(0); b.rotation.z = (hash(i) - 0.5) * 0.2;
+    gD.add(b); bubbles.push(b);
+  });
+  // callback task cards behind shoulders
+  const cb = [];
+  for (let i = 0; i < 2; i++) {
+    const c = rectCard(0.42, 0.27, ORANGE);
+    c.position.set(i ? 0.95 : -0.95, 1.55 + i * 0.25, -1.0);
+    c.rotation.z = i ? -0.12 : 0.1; gD.add(c); cb.push(c);
+  }
+  window.__D = {fig, phone, bubbles, cb};
+}
+
+// ---------- captions / dip (drawn into the composite canvas) ----------
+const CAPS = [[0.5, 6.9], [9.0, 14.8], [15.3, 18.4], [19.0, 22.5], [24.5, 27.7], [29.0, 30.01]];
+const CAP_TEXT = [
+  ['अधूरा काम सिर से नहीं उतरता…'],
+  ['बिल बाक़ी — ऑर्डर याद रहता है'],
+  ['बिल चुकता — ऑर्डर याद नहीं!'],
+  ['अधूरे काम दोगुनी बेहतर याद रहते हैं'],
+  ['और यह आज भी आपके दिमाग़ पर चल रहा है'],
+  ['ज़ेगार्निक इफ़ेक्ट'],
+];
+const CAP_SIZE = [50, 48, 48, 48, 50, 81];
+
+function drawCaption(ctx, i, alpha) {
+  const lines = CAP_TEXT[i], size = CAP_SIZE[i];
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.font = `700 ${size}px NotoDeva, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = size * 0.17;
+  ctx.strokeStyle = '#17120d';
+  ctx.fillStyle = '#fdf3dd';
+  const lineH = size * 1.35;
+  if (i === 5) { // centred end title
+    ctx.textBaseline = 'top';
+    const y0 = H * 0.40;
+    lines.forEach((ln, k) => {
+      const y = y0 + k * lineH;
+      ctx.strokeText(ln, W / 2, y); ctx.fillText(ln, W / 2, y);
+    });
+  } else { // bottom captions
+    ctx.textBaseline = 'alphabetic';
+    const y0 = H * 0.93 - (lines.length - 1) * lineH;
+    lines.forEach((ln, k) => {
+      const y = y0 + k * lineH;
+      ctx.strokeText(ln, W / 2, y); ctx.fillText(ln, W / 2, y);
+    });
+  }
+  ctx.restore();
+}
+
+function capOpacity(t, a, b, fadeIn = 0.25, fadeOut = 0.25) {
+  if (t < a || t > b) return 0;
+  return Math.min(seg(t, a, a + fadeIn), 1 - seg(t, b - fadeOut, b));
+}
+function dipAt(t) {
+  let d = 0;
+  const cut = (t0, t1, t2) => { // up t0→t1, down t1→t2
+    if (t >= t0 && t <= t2) d = Math.max(d, t < t1 ? seg(t, t0, t1) : 1 - seg(t, t1, t2));
+  };
+  cut(7.15, 7.30, 7.45); cut(18.60, 18.75, 18.90); cut(24.15, 24.30, 24.45);
+  if (t < 0.30) d = Math.max(d, 1 - t / 0.30);
+  if (t > 28.90) d = Math.max(d, (t - 28.90) / 1.10);
+  return clamp01(d);
+}
+
+// ---------- camera paths ----------
+const CAM = {
+  A: [{t: 0, p: [0.75, 1.78, 5.7], l: [0.10, 1.35, -0.5]}, {t: 7.3, p: [0.40, 1.64, 5.0], l: [0.15, 1.32, -0.5]}],
+  B: [{t: 7.3, p: [-1.55, 1.72, 5.7], l: [-1.35, 1.20, -2.2]}, {t: 18.75, p: [0.55, 1.64, 5.35], l: [-0.45, 1.18, -2.4]}],
+  C: [{t: 18.75, p: [1.25, 1.80, 5.6], l: [0.15, 1.62, -4.6]}, {t: 24.3, p: [0.30, 1.84, 4.75], l: [0.05, 1.80, -5.5]}],
+  D: [{t: 24.3, p: [0.0, 1.74, 4.3], l: [0.0, 1.56, -0.4]}, {t: 28.8, p: [0.0, 1.94, 5.4], l: [0.0, 1.52, -0.4]}, {t: 30, p: [0.0, 1.95, 5.45], l: [0.0, 1.52, -0.4]}],
+};
+function applyCam(path, t) {
+  let i = 0;
+  while (i < path.length - 2 && t > path[i + 1].t) i++;
+  const a = path[i], b = path[i + 1];
+  const x = ease5(seg(t, a.t, b.t));
+  const p = lerp3(a.p, b.p, x), l = lerp3(a.l, b.l, x);
+  camera.position.set(p[0], p[1], p[2]);
+  camera.lookAt(l[0], l[1], l[2]);
+}
+
+// ---------- board drawing ----------
+function drawBoard(progress) {
+  const {ctx, canvas, tex} = window.__board;
+  if (window.__board.drawn === progress) return;
+  window.__board.drawn = progress;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = GREEN; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // chalk dust texture
+  for (let i = 0; i < 60; i++) {
+    ctx.fillStyle = `rgba(255,255,255,${0.02 + hash(i) * 0.03})`;
+    ctx.fillRect(hash(i + 1) * canvas.width, hash(i + 2) * canvas.height, 3, 3);
+  }
+  ctx.strokeStyle = 'rgba(245,240,224,0.9)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  // pre-drawn doodle: arrow + ×2
+  ctx.font = 'bold 74px NotoDeva, sans-serif'; ctx.fillStyle = 'rgba(245,240,224,0.92)';
+  ctx.textAlign = 'left'; ctx.fillText('प्रयोग', 70, 120);
+  ctx.beginPath(); ctx.moveTo(330, 100); ctx.lineTo(470, 100); ctx.lineTo(440, 78);
+  ctx.moveTo(470, 100); ctx.lineTo(440, 122); ctx.stroke();
+  ctx.beginPath(); ctx.arc(560, 95, 58, 0, Math.PI * 2); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.font = 'bold 64px NotoDeva, sans-serif';
+  ctx.fillText('×2', 560, 118);
+  // reveal text (write-on)
+  if (progress > 0) {
+    ctx.save();
+    ctx.font = 'bold 128px NotoDeva, sans-serif';
+    const text = 'ज़ेगार्निक इफ़ेक्ट';
+    const w = ctx.measureText(text).width;
+    const x0 = (canvas.width - w) / 2;
+    ctx.beginPath(); ctx.rect(x0 - 20, 240, (w + 40) * progress, 300); ctx.clip();
+    ctx.textAlign = 'center'; ctx.fillStyle = '#f5f0e0';
+    ctx.fillText(text, canvas.width / 2, 420);
+    ctx.strokeStyle = '#f5f0e0'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(x0 - 10, 470); ctx.lineTo(x0 + w + 10, 470); ctx.stroke();
+    ctx.restore();
+    // underline always visible after start
+    if (progress >= 1) { /* fully drawn */ }
+  }
+  window.__board.tex.needsUpdate = true;
+}
+
+// ---------- per-frame update ----------
+const A = window.__A, B = window.__B, D = window.__D;
+
+function update(t) {
+  t = Math.max(0, Math.min(DUR, t));
+  window.__t = t;
+
+  // scene visibility
+  gA.visible = t < 7.30;
+  gB.visible = t >= 7.30 && t < 24.30;
+  gD.visible = t >= 24.30;
+
+  // camera
+  if (t < 7.30) applyCam(CAM.A, t);
+  else if (t < 18.75) applyCam(CAM.B, t);
+  else if (t < 24.30) applyCam(CAM.C, t);
+  else applyCam(CAM.D, t);
+
+  // --- A actions ---
+  if (gA.visible) {
+    const f = A.f;
+    idle(f, t, 0.4);
+    blink(f, t, 0.4);
+    f.head.rotation.x = 0.06 + 0.03 * Math.sin(t * 1.1); // glance at monitor
+    f.AL.sh.rotation.x = -0.25; f.AL.el.rotation.x = -0.5;
+    f.AR.sh.rotation.x = -0.3; f.AR.el.rotation.x = -0.55;
+    A.cards.forEach(({g, i, orange}) => {
+      g.position.y += 0; // base kept
+      const base = [2.28, 2.05, 1.92][i];
+      g.position.y = base + 0.05 * Math.sin(t * 1.7 + i * 2.1);
+      g.rotation.z = [0.10, -0.14, 0.18][i] + 0.04 * Math.sin(t * 1.3 + i);
+      if (orange) {
+        const pulse = 1 + 0.07 * Math.sin(t * 4.2);
+        g.scale.setScalar(pulse);
+        g.children[0].material.color.setHex(Math.sin(t * 4.2) > 0 ? 0xe8a13a : 0xd98f2b);
+      }
+    });
+  }
+
+  // --- B actions (café, also visible during C) ---
+  if (gB.visible) {
+    const {customer, waiter, tray, tGold, poof, bits, coin, sci} = B;
+    // waiter walk → stop → turn
+    const holdTray = window.__holdTray;
+    const wx = lerp(-3.6, -0.75, ease5(seg(t, 7.4, 10.6)));
+    waiter.root.position.x = wx;
+    const turning = seg(t, 10.6, 11.05);
+    if (t < 10.6) {
+      waiter.root.rotation.y = Math.PI / 2;
+      walkPose(waiter, (t - 7.4) * 9.5);
+      holdTray(waiter);
+    } else if (t < 18.75) {
+      waiter.root.rotation.y = lerp(Math.PI / 2, -2.55, ease5(turning));
+      standPose(waiter);
+      holdTray(waiter);
+      idle(waiter, t, 1.1);
+    }
+    blink(waiter, t, 1.1);
+    // customer: idle at table, pays at 15.4
+    idle(customer, t, 2.2);
+    blink(customer, t, 2.2);
+    const pay = ease5(seg(t, 15.35, 15.85));
+    customer.AR.sh.rotation.x = -0.15 - 0.95 * pay;
+    customer.AR.sh.rotation.z = -0.35 * pay;
+    customer.AR.el.rotation.x = -0.3 - 0.5 * pay;
+    customer.AL.sh.rotation.x = -0.15; customer.AL.el.rotation.x = -0.45;
+    customer.head.rotation.x = 0.1;
+    // coin
+    if (t > 15.55 && t < 16.05) {
+      coin.visible = true;
+      const hp = new THREE.Vector3(0.05, -0.32, 0.10);
+      customer.AR.el.localToWorld(hp);
+      coin.position.copy(hp);
+      coin.scale.setScalar(t < 15.7 ? easeOutBack(seg(t, 15.55, 15.7)) : 1 - seg(t, 15.85, 16.05));
+    } else coin.visible = false;
+    // gold ticket fades with poof
+    const fade = seg(t, 15.85, 16.45);
+    tGold.scale.setScalar(Math.max(0.001, 1 - 0.9 * fade));
+    tGold.visible = fade < 1;
+    // poof particles
+    const pt = seg(t, 15.85, 16.5);
+    bits.forEach((b, i) => {
+      if (pt > 0 && pt < 1) {
+        b.m.visible = true;
+        const r = 0.15 + b.v * pt * 0.55;
+        b.m.position.set(Math.cos(b.a) * r, Math.sin(b.a) * r, 0.05);
+        b.m.material.opacity = 0.95 * (1 - pt);
+        b.m.scale.setScalar(1 - 0.4 * pt);
+      } else b.m.visible = false;
+    });
+    // waiter reaction: startle then one-armed shrug (right hand keeps the tray)
+    const shrug = ease5(seg(t, 17.0, 17.6));
+    if (t < 18.75) {
+      if (t > 16.5) {
+        holdTray(waiter);
+        waiter.AL.sh.rotation.z = -1.15 * shrug; // swing out to screen-left (away from body)
+        waiter.AL.sh.rotation.x = -0.2 * shrug;
+        waiter.AL.el.rotation.x = -1.25 * shrug;
+        waiter.browL.position.y = 0.085 + 0.03 * shrug;
+        waiter.browR.position.y = 0.085 + 0.03 * shrug;
+        waiter.head.rotation.x = -0.08 * ease5(seg(t, 16.5, 16.8));
+        waiter.root.rotation.y = lerp(-2.55, -2.2, shrug);
+      }
+    } else {
+      // scene C: waiter walks off frame left (no pop-out)
+      const exit = ease5(seg(t, 18.8, 19.9));
+      if (exit > 0 && exit < 1) {
+        waiter.root.position.x = lerp(-0.75, -3.4, exit);
+        waiter.root.rotation.y = -Math.PI / 2;
+        walkPose(waiter, (t - 18.8) * 9.5);
+        holdTray(waiter);
+      } else if (exit >= 1) {
+        waiter.root.visible = false;
+      } else {
+        standPose(waiter); holdTray(waiter);
+      }
+    }
+    // scientist writing
+    if (t >= 18.75) {
+      sci.AL.el.rotation.x = -1.0 + 0.12 * Math.sin(t * 9);
+      sci.AR.el.rotation.x = -1.1 + 0.10 * Math.sin(t * 9 + 1.3);
+      idle(sci, t, 3.3);
+      blink(sci, t, 3.3);
+      sci.root.visible = true;
+    } else sci.root.visible = false;
+
+    // --- C: narrator figure (reuse waiter as narrator after cut? separate) ---
+    if (t >= 18.75) {
+      // narrator = customer walks to board? use a dedicated walk of the customer figure
+      const nx = lerp(-1.4, -0.75, ease5(seg(t, 18.8, 20.3)));
+      customer.root.position.x = nx;
+      customer.root.position.z = lerp(-3.15, -3.5, ease5(seg(t, 18.8, 20.3)));
+      customer.root.rotation.y = lerp(0.12, -0.15, ease5(seg(t, 18.8, 20.3)));
+      if (t < 20.3) { walkPose(customer, (t - 18.8) * 9); }
+      else {
+        standPose(customer);
+        idle(customer, t, 2.2);
+        // point at board
+        const pt2 = ease5(seg(t, 20.5, 21.1));
+        // point up-and-right at the board with the screen-right arm (no foreshortening)
+        customer.AR.sh.rotation.x = lerp(-0.2, -0.12, pt2);
+        customer.AR.sh.rotation.z = 2.15 * pt2;
+        customer.AR.el.rotation.x = lerp(-0.3, -0.08, pt2);
+        customer.AL.sh.rotation.x = -0.3; customer.AL.el.rotation.x = -0.6;
+        customer.head.rotation.x = -0.1 * pt2;
+      }
+      blink(customer, t, 2.2);
+    }
+    // board write-on 22.9 → 24.1
+    if (t >= 18.75) drawBoard(seg(t, 22.9, 24.1));
+    else window.__board.drawn = -1;
+  }
+
+  // --- D actions ---
+  if (gD.visible) {
+    const f = D.fig;
+    standPose(f); resetArms(f);
+    idle(f, t, 4.4);
+    blink(f, t, 4.4);
+    // hold phone, look down → look up at viewer at 26.6
+    f.AL.sh.rotation.x = -0.85; f.AL.el.rotation.x = -1.15;
+    f.AR.sh.rotation.x = -0.8; f.AR.el.rotation.x = -1.1;
+    const lookUp = ease5(seg(t, 26.5, 27.1));
+    f.head.rotation.x = lerp(0.22, 0.0, lookUp);
+    // bubbles pop
+    const times = [24.95, 25.35, 25.75, 26.15];
+    D.bubbles.forEach((b, i) => {
+      const x = seg(t, times[i], times[i] + 0.28);
+      b.scale.setScalar(x <= 0 ? 0 : easeOutBack(x));
+      b.position.y += 0; // stable base
+      const base = [2.45, 2.6, 2.0, 2.1][i];
+      if (x >= 1) b.position.y = base + 0.05 * Math.sin(t * 2 + i * 1.7);
+    });
+    // callback cards pulse
+    D.cb.forEach((c, i) => {
+      c.scale.setScalar(1 + 0.07 * Math.sin(t * 4.2 + i * 2));
+      c.position.y = [1.55, 1.80][i] + 0.05 * Math.sin(t * 1.6 + i * 2);
+    });
+  }
+
+  // render WebGL → composite captions + dip into the visible canvas
+  renderer.render(scene, camera);
+  cctx.clearRect(0, 0, W, H);
+  cctx.drawImage(glCanvas, 0, 0);
+  CAPS.forEach(([a, b], i) => {
+    const o = capOpacity(t, a, b, i === 5 ? 0.4 : 0.25, i === 5 ? 0.001 : 0.25);
+    if (o > 0) drawCaption(cctx, i, o);
+  });
+  const d = dipAt(t);
+  if (d > 0) {
+    cctx.save();
+    cctx.globalAlpha = d;
+    cctx.fillStyle = '#0d0a07';
+    cctx.fillRect(0, 0, W, H);
+    cctx.restore();
+  }
+}
+
+// ---------- public API ----------
+window.setT = update;
+window.renderSafe = async t => { update(t); return true; };
+window.frameInfo = {get t() { return window.__t; }};
+
+(async () => {
+  try {
+    await Promise.all([
+      document.fonts.load('bold 128px NotoDeva'),
+      document.fonts.load('bold 74px NotoDeva'),
+      document.fonts.load('700 48px NotoDeva'),
+    ]);
+  } catch (e) { console.warn('font load', e); }
+  drawBoard(0); // prime texture
+  update(0);
+  window.ready = true;
+  document.title = 'ready';
+})();
