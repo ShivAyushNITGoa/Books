@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 15
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 15 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Sensor Interface}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A sensor interface converts a physical measurand $x$ into a digital code $d$ through the chain $x \rightarrow \text{transducer} \rightarrow \text{signal-condition} \rightarrow \text{ADC} \rightarrow d$. The interface's accuracy is bounded by the transducer sensitivity $S$, the conditioning noise $n$, and the ADC quantization step $q = V_{\text{FS}} / 2^N$, giving an overall error budget $\epsilon = \sqrt{\epsilon_{\text{trans}}^2 + \epsilon_{\text{cond}}^2 + (q/\sqrt{12})^2}$.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is resolution versus bandwidth and power. A higher-resolution ADC lowers quantization error but is slower and more power-hungry; a higher-bandwidth ADC captures fast events but has coarser resolution. The Nyquist criterion requires the sampling rate $f_s \ge 2 f_{\text{max}}$; oversampling by factor $M$ can improve effective resolution by $\frac{1}{2}\log_2 M$ bits by averaging quantization noise.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A 10-bit ADC with $V_{\text{FS}}=3.3\,\text{V}$ has $q = 3.3/1024 = 3.22\,\text{mV}$ and quantization noise $\sigma_q = q/\sqrt{12} = 0.93\,\text{mV}$. Oversampling by $M=16$ and averaging reduces the noise by $\sqrt{16}=4$, giving an effective $10 + \frac{1}{2}\log_2 16 = 12$ bits. The same accuracy could be bought with a 12-bit ADC at lower oversampling, trading sample rate for resolution.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Sensor accuracy is a budget over transducer, conditioning, and quantization error.\n\item Resolution, bandwidth, and power compete in the ADC choice; oversampling trades rate for bits.\n\item The Nyquist rate sets the minimum sampling, not the accuracy, of the interface.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s15.png}}%
+\end{picture}}}
+\null\clearpage

@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 53
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 53 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Architectural design of a set-top box}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A set-top box (STB) decodes broadcast/streamed video and audio and presents an interactive service. Its architecture comprises a tuner/demodulator, an MPEG decode pipeline, a CPU for application/UI, and I/O. Correctness requires that the decode pipeline sustain the real-time bitrate of the stream and that the application remain responsive within the resource budget.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is decoding throughput versus application capability and cost. A dedicated hardware decode pipeline guarantees real-time video but limits programmability; a software decode on a general CPU is flexible but must be fast enough to meet the real-time bitrate, consuming CPU that the application needs. The architecture balances hardware accelerators against CPU budget.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A video stream at $8\,\text{Mbps}$ decoded in software requires roughly $8\,\text{Mb/s} / R$ MIPS, where $R$ is the decode efficiency. If software decoding consumes $400\,\text{MIPS}$ and the CPU delivers $600\,\text{MIPS}$, the application has $200\,\text{MIPS}$, a $33\%$ budget. A hardware decode pipeline offloads the $400\,\text{MIPS}$, leaving the full $600\,\text{MIPS}$ for the application, at the cost of the accelerator's area and fixed function.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item An STB's architecture balances a real-time decode pipeline against application CPU.\n\item Hardware decoding guarantees throughput but costs area; software decoding is flexible but consumes CPU.\n\item The decode throughput and application responsiveness must both fit the resource budget.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s53.png}}%
+\end{picture}}}
+\null\clearpage

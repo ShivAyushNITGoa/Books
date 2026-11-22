@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 33
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 33 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont System architecture, thread creation and management}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Thread management provides the primitives create, terminate, suspend and resume, that map application tasks onto kernel threads. A thread is $\tau = (PC, SP, \text{registers}, \text{state}, \text{priority})$; the scheduler's job is a state-transition function on the set of threads. Correct management requires that thread states and priorities be consistent and that context-switch cost $t_{cs}$ be bounded.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is concurrency versus overhead and complexity. More threads increase parallelism and responsiveness but multiply context-switch cost and synchronization complexity. The design must bound the number of threads by the available stack memory and the context-switch budget; excessive thread count exhausts RAM and degrades determinism.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Each thread needs a stack of $S=2\,\text{KB}$. A system with 16 threads needs $16 \times 2 = 32\,\text{KB}$ of stack. If the MCU has $32\,\text{KB}$ total RAM, all RAM is consumed by stacks, leaving none for data. Reducing to 8 threads halves stack use to $16\,\text{KB}$, freeing $16\,\text{KB}$ for application data, at the cost of less concurrency. Context-switch cost $t_{cs}$ is incurred on every preemption; a task preempted $n$ times per period adds $n \cdot t_{cs}$ to its effective execution.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Thread management maps tasks to kernel threads via create/terminate/suspend/resume.\n\item Concurrency trades against stack memory and context-switch overhead.\n\item Thread count must be bounded by available stack RAM and the context-switch budget.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s33.png}}%
+\end{picture}}}
+\null\clearpage

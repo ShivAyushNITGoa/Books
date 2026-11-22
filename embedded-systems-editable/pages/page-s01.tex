@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 1
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 1 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Introduction to Embedded Systems}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An embedded system is a computing system dedicated to a specific function within a larger mechanical or electrical system, operating under real-time constraints. Formally, it is the tuple $\mathcal{E} = \langle H, S, I, O, \Phi, \mathcal{T} \rangle$ where $H$ is the hardware platform, $S$ the software specification, $I$ and $O$ the input and output signal sets, $\Phi : I \times S \times H \rightarrow O \times S'$ the transition function mapping inputs and state to outputs and next state, and $\mathcal{T}$ the timing constraints under which correctness must hold.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The function/hardware boundary is the central design locus. Hardware provides deterministic, low-latency signal capture and actuation; software provides programmability and adaptability. The trade-off is captured by the cost function $C = \alpha \, T_{\text{worst}} + \beta \, P_{\text{avg}} + \gamma \, D$, where $T_{\text{worst}}$ is worst-case execution time, $P_{\text{avg}}$ average power, and $D$ development complexity, with $\alpha,\beta,\gamma$ reflecting the application's priority weights.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A sensor samples at $f_s = 1\,\text{kHz}$. Required processing per sample is $t_p = 0.4\,\text{ms}$, and the deadline equals one sample period $T = 1/f_s = 1\,\text{ms}$. Utilization $U = t_p / T = 0.40 = 40\%$. Since $U < 1$ with margin, the system is schedulable on a single processor; the $60\%$ residual budget absorbs interrupts, scheduling overhead, and future feature growth.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Embedded correctness is defined jointly over function, timing, power, and reliability, not over program text alone.\n\item The hardware/software partition is a design decision with measurable cost consequences.\n\item Schedulability is a quantitative, deadline-driven property testable before deployment.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s01.png}}%
+\end{picture}}}
+\null\clearpage

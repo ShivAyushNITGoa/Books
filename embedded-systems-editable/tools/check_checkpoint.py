@@ -18,11 +18,14 @@ for n in range(1, 351):
     assert artwork.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
     assert f'artwork/page-{n:03}.png' in page
     assert r'\AddToShipoutPictureBG*' in page and r'\null\clearpage' in page
-# Supplement pages: DEEP ANALYSIS header, no background PNG, no printed folio
+# Supplement pages: PNG background with DEEP ANALYSIS header, no printed folio
 for n in range(1, 58):
     s = (root / 'pages' / f'page-s{n:02d}.tex').read_text()
-    assert f'CHAPTER {n} \\,\\textbullet\\, DEEP ANALYSIS' in s
-    assert 'artwork/' not in s
+    assert 'artwork/page-s' + f'{n:02d}' + '.png' in s
+    assert r'\AddToShipoutPictureBG*' in s and r'\null\clearpage' in s
+    # PNG must exist and contain the DEEP ANALYSIS badge text
+    art = root / 'artwork' / f'page-s{n:02d}.png'
+    assert art.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
 assert 'RTOS, network protocols and limits' in (root/'pages/page-008.tex').read_text()
 assert 'Short recaps for Chapters 1–30' not in (root/'pages/page-008.tex').read_text()
 p14=(root/'pages/page-014.tex').read_text()

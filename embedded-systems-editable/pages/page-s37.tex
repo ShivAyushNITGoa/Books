@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 37
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 37 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Interrupts, timers and RTOS integration}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Interrupts are asynchronous events that preempt the running task to invoke an interrupt service routine (ISR). An ISR must be short and must not block; long work is deferred to a task. Timer integration provides periodic wakeups. Correct integration requires that ISR execution $C_{\text{isr}}$ be bounded and that the ISR's priority preempts only the intended tasks, with the interrupt latency $L = t_{\text{detect}} + t_{\text{dispatch}}$ accounted in timing analysis.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is responsiveness versus determinism and complexity. High interrupt priority gives fast response but can preempt critical tasks and fragment execution; low priority reduces responsiveness. Deferring work from the ISR to a task bounds ISR time but adds task-scheduling latency. The design must balance ISR length against response-time requirements.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An ISR with $C_{\text{isr}} = 5\,\mu\text{s}$ and detection/dispatch latency $L = 2\,\mu\text{s}$ gives a total interrupt response of $7\,\mu\text{s}$. If the system requires a $10\,\mu\text{s}$ response budget, the ISR fits. But if the ISR also does a $50\,\mu\text{s}$ computation, the response is $57\,\mu\text{s}$, violating the budget. Deferring the $50\,\mu\text{s}$ to a task keeps the ISR at $7\,\mu\text{s}$ (within budget) but adds task-scheduling latency to the computation, which must be analyzed separately.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item An ISR must be short and non-blocking; long work belongs in a task.\n\item Interrupt priority trades responsiveness against preemption determinism.\n\item Interrupt latency must be bounded and entered into the worst-case timing analysis.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s37.png}}%
+\end{picture}}}
+\null\clearpage

@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 25
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 25 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont ASIC}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An ASIC is an application-specific integrated circuit whose logic and interconnect are fixed at manufacture. The design flow maps a specification to a physical chip through synthesis, place-and-route, timing closure, and fabrication. The ASIC's cost is the non-recurring engineering (NRE) cost plus the per-unit fabrication cost, $C_{\text{unit}} = C_{\text{NRE}}/N + C_{\text{fab}}$ for $N$ units.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is unit cost and performance versus NRE and flexibility. An ASIC minimizes per-unit area, power, and cost at high volume, and achieves the highest clock, but the NRE is large and the design cannot be changed after fabrication. The break-even volume $N_{\text{be}}$ is where the ASIC's total cost equals an FPGA's: $N_{\text{be}} = C_{\text{NRE}} / (C_{\text{FPGA}} - C_{\text{fab}})$.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An ASIC has $C_{\text{NRE}} = \$2\,\text{M}$ and $C_{\text{fab}} = \$2$ per unit. An FPGA costs $C_{\text{FPGA}} = \$40$ per unit. Break-even $N_{\text{be}} = 2{,}000{,}000 / (40 - 2) = 52{,}632$ units. Below ~53k units the FPGA is cheaper despite lower performance; above it the ASIC's per-unit savings outweigh the NRE. This is why ASICs dominate high-volume consumer products.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item An ASIC fixes logic at manufacture; its economics are NRE plus per-unit fabrication cost.\n\item The ASIC-vs-FPGA decision reduces to a break-even volume calculation.\n\item ASICs win on per-unit area, power, and speed at high volume; FPGAs win on flexibility and low volume.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s25.png}}%
+\end{picture}}}
+\null\clearpage

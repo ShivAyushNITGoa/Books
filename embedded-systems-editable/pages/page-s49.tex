@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 49
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 49 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Hardware platform design, allocation and scheduling}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Hardware platform design allocates tasks to processing elements and communication to the network, producing a mapping $\mathcal{M}: \mathcal{T} \rightarrow \mathcal{PE} \cup \mathcal{N}$. The design must minimize a cost (area, power) subject to that each task's timing constraints are met on its allocated platform and that inter-task communication latency fits the schedule.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is resource efficiency versus schedulability and complexity. Packing tasks densely onto fewer processors minimizes area but increases utilization and risks missing deadlines; spreading tasks across more processors eases scheduling but increases area, power, and communication. The allocation must balance the platform cost against the timing margin each task requires.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Two tasks, $\tau_1=(C=3,T=10,D=10)$ and $\tau_2=(C=3,T=10,D=10)$, on one processor: $U = 6/10 = 0.6$, and under RM each response is bounded, but the margin is thin. Allocating each to a separate processor gives each $U = 0.3$ with ample margin, at the cost of two processors' area and power. If the deadlines are hard and the margin analysis on one processor is tight, the two-processor allocation is justified by the timing requirement, not by throughput.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Platform design maps tasks to processors and communication to the network under timing constraints.\n\item Resource efficiency trades against schedulability: denser packing risks deadlines.\n\item The allocation decision must justify processor count by timing margin, not throughput alone.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s49.png}}%
+\end{picture}}}
+\null\clearpage

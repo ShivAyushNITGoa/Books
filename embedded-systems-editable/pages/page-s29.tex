@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 29
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 29 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Solved University Questions}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A solved question demonstrates the application of a model to a specific instance. The method is: identify the governing formula $f$, extract the parameters from the givens, compute the unknown, and check the result against physical bounds. The general solution procedure is a function $\Psi: \text{givens} \rightarrow \text{answer}$ that is reproducible and verifiable.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is worked-detail versus conciseness. A fully worked solution exposes every substitution, making errors detectable and the method learnable, but is verbose; a concise solution saves space but hides the reasoning that validates the result. For a textbook, the detail is the value: the reader must be able to reproduce the result independently.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Question: a 10-bit ADC has $V_{\text{FS}}=3.3\,\text{V}$; what voltage corresponds to code $d=512$? Solution: $v = d \cdot q = d \cdot V_{\text{FS}}/2^N = 512 \cdot 3.3/1024 = 512 \cdot 3.22\,\text{mV} = 1.65\,\text{V}$. Check: code $512 = 2^9$, so it is exactly half-scale, giving exactly half of $3.3\,\text{V}$, confirming $1.65\,\text{V}$ is correct and the arithmetic is consistent with the half-scale property.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item A solved question maps givens to an answer through a named formula and a checked computation.\n\item Worked detail is the pedagogical value; it must let the reader reproduce the result.\n\item Checking the answer against a physical or symmetry bound validates the computation.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s29.png}}%
+\end{picture}}}
+\null\clearpage

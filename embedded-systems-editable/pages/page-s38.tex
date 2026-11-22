@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 38
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 38 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont RTOS design example: multisensor control node}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A multisensor control node runs concurrent sensing, processing, and actuation tasks. The task set $\mathcal{T}$ has a periodic sensor task, a processing task triggered by the sensor, and an actuator task. The design must assign priorities, choose synchronization, and verify that the worst-case response of each task meets its deadline via response-time analysis.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is concurrency versus analysis and overhead. Running each sensor/actuator as a task gives clean isolation and responsiveness but multiplies context switches and synchronization; a single super-loop is simpler and more deterministic but less responsive. The RTOS design must justify each task's existence by a deadline and bound its synchronization cost.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Three tasks: $\tau_s = (C=0.5, T=10)$ sensor, $\tau_p = (C=2, T=10)$ processing, $\tau_a = (C=0.3, T=20)$ actuator. Utilization $U = 0.5/10 + 2/10 + 0.3/20 = 0.05+0.2+0.015 = 0.265$. Assign priorities by rate: $\tau_s$ highest, then $\tau_p$, then $\tau_a$. Response of $\tau_p$: $R_p = 2 + \lceil R_p/10 \rceil(0.5)$. Iterate: $R_p = 2 + \lceil 2/10\rceil 0.5 = 2.5$; $R_p = 2 + \lceil 2.5/10\rceil 0.5 = 2.5$; converged. $R_p = 2.5 \le 10$, so the processing deadline is met with margin.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item A multisensor RTOS design assigns tasks, priorities, and synchronization, then verifies deadlines.\n\item Concurrency trades against context-switch and synchronization overhead.\n\item Response-time analysis, not intuition, confirms each task meets its deadline.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s38.png}}%
+\end{picture}}}
+\null\clearpage

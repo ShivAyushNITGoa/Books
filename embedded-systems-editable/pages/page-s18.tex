@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 18
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 18 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Timers and PWM}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A timer is a free-running or reloadable counter $c(t)$ that increments at the peripheral clock $f_{\text{clk}}$. Pulse-Width Modulation generates a periodic waveform with period $T = (ARR+1)/f_{\text{clk}}$ and duty $D = CCR/(ARR+1)$, where $ARR$ is the auto-reload value and $CCR$ the compare value. The timer's resolution is $\Delta D = 1/(ARR+1)$.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is frequency resolution versus period range. A higher $ARR$ gives finer duty resolution $\Delta D$ but a longer minimum period $T_{\min}$ for a given frequency; a lower $ARR$ allows high frequency but coarse duty. The timer's bit depth $b$ gives resolution $\Delta D = 2^{-b}$, and the PWM frequency $f_{\text{pwm}} = f_{\text{clk}} / (ARR+1)$ sets the actuator update rate.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A timer at $f_{\text{clk}}=72\,\text{MHz}$ with $ARR=999$ gives $f_{\text{pwm}} = 72\,\text{M}/1000 = 72\,\text{kHz}$ and duty resolution $\Delta D = 1/1000 = 0.1\%$. For a $1\,\text{kHz}$ PWM (motor control), $ARR = 72{,}000-1$ gives $\Delta D = 1/72000 \approx 0.0014\%$, a far finer duty step at the cost of needing a 17-bit counter (or overflow handling on a 16-bit timer).}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item PWM period and duty are set by $ARR$ and $CCR$ against the timer clock.\n\item Duty resolution and frequency range compete through the $ARR$ value.\n\item Timer bit depth fixes the achievable duty step; overflow must be handled for long periods.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s18.png}}%
+\end{picture}}}
+\null\clearpage

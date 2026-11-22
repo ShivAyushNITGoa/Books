@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 21
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 21 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Stepper Motors}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A stepper motor moves in discrete steps of angle $\theta_s = 360^\circ / (N_r \cdot m)$ where $N_r$ is the number of rotor teeth and $m$ the number of phases energized per step. Position is controlled by counting steps: $\theta = k \cdot \theta_s$ for $k$ steps. The motor torque $T$ depends on current $I$ and the phase angle, with detent torque setting the holding load capacity.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is step resolution versus torque and speed. Full-step mode energizes both phases, giving maximum torque but coarse resolution; half-step mode alternates, doubling resolution at the cost of ~30\% less torque. Microstepping divides a step into sub-steps for smooth motion and finer resolution but reduces per-step torque and requires a current-regulated driver.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A 200-step/rev motor (1.8$^\circ$/step) in full-step mode has $\theta_s = 1.8^\circ$. In half-step mode it achieves 400 steps/rev ($0.9^\circ$/step). To rotate $90^\circ$: full-step needs $90/1.8 = 50$ steps; half-step needs $90/0.9 = 100$ steps, twice the count for twice the resolution. If full-step torque is $0.5\,\text{Nm}$, half-step torque is $\approx 0.35\,\text{Nm}$, so the load must stay below this at the finer resolution.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Stepper position is step-count driven: $\theta = k \cdot \theta_s$.\n\item Full, half, and microstep modes trade resolution against torque.\n\item Microstepping smooths motion and refines resolution at a torque cost.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s21.png}}%
+\end{picture}}}
+\null\clearpage

@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 19
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 19 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Servo Motors}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A servo motor is a closed-loop actuator that positions its output shaft at an angle $\theta$ via a feedback loop. The system is $\theta(t)$ governed by the plant $G(s)$ and a controller $C(s)$; the closed-loop transfer function is $T(s) = \frac{C(s)G(s)}{1 + C(s)G(s)}$. Correct positioning requires the steady-state error $e_{ss} = \lim_{s\to 0} s \cdot \frac{R(s)}{s(1+C(s)G(s))}$ to be within tolerance for a step input.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is response speed versus overshoot and stability. A high proportional gain $K_p$ reduces steady-state error and speeds response but increases overshoot and can destabilize; integral action $K_i$ eliminates steady-state error but adds phase lag, reducing margin; derivative action $K_d$ adds damping and improves stability at the cost of noise sensitivity.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A servo plant $G(s) = \frac{K}{s(s+a)}$ with $K=10, a=2$. With proportional control $C=K_p=5$, the closed loop has characteristic equation $s^2 + 2s + 50 = 0$, roots $s = -1 \pm 7j$: stable with damping ratio $\zeta = 1/\sqrt{50} \approx 0.14$, so high overshoot. Adding derivative $K_d=2$ gives $s^2 + (2+2K_d)s + 50 = s^2 + 6s + 50$, roots $s=-3\pm\sqrt{41}j$, $\zeta = 6/(2\sqrt{50}) \approx 0.42$, a marked improvement in damping.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Servo correctness is a closed-loop stability and steady-state-error problem.\n\item P, I, D terms trade speed, accuracy, and stability; no term is free.\n\item Damping ratio and phase margin are the quantitative measures of a well-tuned servo.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s19.png}}%
+\end{picture}}}
+\null\clearpage

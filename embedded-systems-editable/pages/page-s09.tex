@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 9
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 9 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont System-on-Chip (SoC)}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A SoC integrates processor cores, memory, and peripherals on one die, described by the integration set $\mathcal{I} = \{c_1,\dots,c_k, m, p_1,\dots,p_j\}$ and the on-chip interconnect $\mathcal{B}_{\text{on}}$. SoC correctness is a partitioning problem: each function is mapped to a block such that the interconnect latency between communicating blocks satisfies their timing constraints.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The SoC trade-off is integration density versus verification complexity and routing congestion. On-chip memory is fast and dense but expensive in area; off-chip memory is cheap but slow and high-latency. The interconnect must deliver aggregate bandwidth $B_{\text{agg}} = \sum_{\text{pairs}} r_{ij}$ within the routing and clock budget, while keeping latency deterministic for real-time blocks.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An SoC has one CPU at $100\,\text{MHz}$ reading 32-bit words from on-chip SRAM (1-cycle) and one DMA writing from off-chip SDRAM (10-cycle latency). The CPU needs $100\,\text{M} \times 4\,\text{B} = 400\,\text{MB/s}$; the DMA needs $200\,\text{MB/s}$. Total $600\,\text{MB/s}$. If the shared bus delivers $800\,\text{MB/s}$, utilization is $75\%$ with headroom; if it delivers only $500\,\text{MB/s}$, the system stalls and the DMA must be moved to a dedicated port.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item SoC design is a partitioning problem balancing area, latency, and interconnect bandwidth.\n\item On-chip vs off-chip memory is a latency-versus-cost decision that shapes the whole budget.\n\item Aggregate interconnect demand, not individual block speed, determines SoC viability.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s09.png}}%
+\end{picture}}}
+\null\clearpage

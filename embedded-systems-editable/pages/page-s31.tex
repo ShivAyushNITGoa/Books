@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 31
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 31 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont RTOS foundations and real-time concepts}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A real-time system is one whose correctness depends not only on the logical result but on the time by which it is produced. A hard real-time task $\tau$ with deadline $D$ is correct only if its response time $R \le D$. The system is characterized by the task set $\mathcal{T} = \{	au_i = (C_i, T_i, D_i, P_i)\}$, where $C_i$ is worst-case execution, $T_i$ period, $D_i$ deadline, and $P_i$ priority.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The central real-time trade-off is determinism versus average throughput. A non-preemptive scheduler gives simple, predictable execution but cannot meet short deadlines behind long tasks; preemptive priority scheduling meets short deadlines but introduces priority inversion and context-switch overhead. The utilization bound for rate-monotonic scheduling is $U \le n(2^{1/n}-1)$, a quantitative test for schedulability of periodic tasks.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Two periodic tasks: $\tau_1 = (C_1=2, T_1=5, D_1=5)$ and $\tau_2 = (C_2=2, T_2=8, D_2=8)$. Utilization $U = 2/5 + 2/8 = 0.4 + 0.25 = 0.65$. The RM bound for $n=2$ is $2(2^{1/2}-1) = 2(0.414) = 0.828$. Since $U = 0.65 < 0.828$, the task set is RM-schedulable, and the deadlines will be met under rate-monotonic priority assignment.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Real-time correctness is a deadline property: response time must not exceed the deadline.\n\item Determinism and throughput trade off; the scheduling policy sets the predictability profile.\n\item Utilization bounds give a quantitative, pre-deployment schedulability test.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s31.png}}%
+\end{picture}}}
+\null\clearpage

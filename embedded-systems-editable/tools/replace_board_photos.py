@@ -21,9 +21,11 @@ ART = ROOT / 'artwork'
 NAVY = (0.04, 0.12, 0.20)       # 0A1F33
 BLUE = (0.07, 0.22, 0.33)       # 123B59
 TEAL = (0.0, 0.51, 0.55)        # 16B6B1
+TEAL_DK = (0.082, 0.588, 0.627) # 15A0A0
 LIGHT = (0.88, 0.92, 0.94)
 WHITE = (1, 1, 1)
 GRAY = (0.35, 0.42, 0.48)
+BOX_FILL = (0.965, 0.972, 0.978)
 
 # Each entry: page -> (rect_x0, rect_y0, rect_x1, rect_y1, diagram_key)
 # diagram_key selects a topic-relevant block diagram defined in DIAGRAMS.
@@ -94,59 +96,67 @@ PAGES = {
 
 
 def draw_block_diagram(page, rect, diagram):
-    """Draw a block diagram inside rect. diagram is a dict with blocks & links."""
+    """Draw a step-by-step block diagram inside rect.
+
+    Each block gets a numbered badge and arrows show the step sequence,
+    giving a clear step-by-step reader experience.
+    """
     x0, y0, x1, y1 = rect
     w, h = x1 - x0, y1 - y0
 
-    # Paint white background over the stock photo
+    # Paint clean background over the stock photo
     page.draw_rect(fitz.Rect(x0, y0, x1, y1), color=LIGHT, fill=WHITE, width=1)
 
     blocks = diagram['blocks']   # list of (label, row, col)
     rows = max(r for _, r, _ in blocks) + 1
     cols = max(c for _, _, c in blocks) + 1
 
-    # Compute cell grid
-    pad = 8
+    pad = 6
     grid_w = w - 2 * pad
-    grid_h = h - 2 * pad
+    grid_h = h - 2 * pad - 14  # leave room for title
     cell_w = grid_w / cols
     cell_h = grid_h / rows
 
     box_pos = {}
     for idx, (label, r, c) in enumerate(blocks):
-        bx0 = x0 + pad + c * cell_w + cell_w * 0.12
-        bx1 = x0 + pad + (c + 1) * cell_w - cell_w * 0.12
-        by0 = y0 + pad + r * cell_h + cell_h * 0.18
-        by1 = y0 + pad + (r + 1) * cell_h - cell_h * 0.12
+        bx0 = x0 + pad + c * cell_w + cell_w * 0.10
+        bx1 = x0 + pad + (c + 1) * cell_w - cell_w * 0.10
+        by0 = y0 + pad + 14 + r * cell_h + cell_h * 0.15
+        by1 = y0 + pad + 14 + (r + 1) * cell_h - cell_h * 0.10
         box_pos[idx] = (bx0, by0, bx1, by1)
-        # Draw box
+        # Box
         page.draw_rect(fitz.Rect(bx0, by0, bx1, by1),
-                       color=BLUE, fill=(0.93, 0.95, 0.97), width=1.2)
-        # Label centered
+                       color=BLUE, fill=BOX_FILL, width=1.0)
+        # Step number badge
+        page.draw_rect(fitz.Rect(bx0 + 2, by0 + 2, bx0 + 11, by0 + 11),
+                       color=TEAL_DK, fill=TEAL_DK)
+        page.insert_text((bx0 + 3.5, by0 + 10), str(idx + 1),
+                         fontname='hebo', fontsize=5.5, color=WHITE)
+        # Label
         fs = 7.5
-        # center text
+        label_w = bx1 - bx0 - 14
+        while fs > 4.5 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
+            fs -= 0.5
         tw = fitz.get_text_length(label, fontname='hebo', fontsize=fs)
-        tx = (bx0 + bx1) / 2 - tw / 2
-        ty = (by0 + by1) / 2 + fs * 0.35
-        page.insert_text((tx, ty), label, fontname='hebo', fontsize=fs, color=NAVY)
+        pg_tx = bx0 + 8 + (label_w - tw) / 2
+        pg_ty = (by0 + by1) / 2 + fs * 0.35
+        page.insert_text((pg_tx, pg_ty), label, fontname='hebo', fontsize=fs, color=NAVY)
 
-    # Draw arrows
-    for (src, dst) in diagram['links']:
+    # Step-by-step arrows (consecutive blocks in row-major order)
+    for i in range(len(blocks) - 1):
+        src, dst = i, i + 1
         sx0, sy0, sx1, sy1 = box_pos[src]
         dx0, dy0, dx1, dy1 = box_pos[dst]
-        # arrow from edge of src to edge of dst
-        sx, sy = (sx1, (sy0 + sy1) / 2)  # right edge of src
-        ex, ey = (dx0, (dy0 + dy1) / 2)  # left edge of dst
-        # if dst is above, use top edges; if below, bottom edges
-        if dst < rows * cols and blocks[dst][1] < blocks[src][1]:
-            sy = sy0; ey = dy1
+        if blocks[dst][1] == blocks[src][1]:
+            _draw_arrow(page, sx1, (sy0 + sy1) / 2, dx0, (dy0 + dy1) / 2, color=TEAL_DK)
         elif blocks[dst][1] > blocks[src][1]:
-            sy = sy1; ey = dy0
-        _draw_arrow(page, sx, sy, ex, ey, color=TEAL)
+            _draw_arrow(page, (sx0 + sx1) / 2, sy1, (dx0 + dx1) / 2, dy0, color=TEAL_DK)
+        else:
+            _draw_arrow(page, (sx0 + sx1) / 2, sy0, (dx0 + dx1) / 2, dy1, color=TEAL_DK)
 
     # Diagram title
     page.insert_text((x0 + pad, y0 + pad + 6), diagram['title'],
-                     fontname='hebo', fontsize=7, color=TEAL)
+                     fontname='hebo', fontsize=6.5, color=TEAL_DK)
 
 
 def _draw_arrow(page, x0, y0, x1, y1, color=TEAL):

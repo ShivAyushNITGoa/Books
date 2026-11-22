@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 47
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 47 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Fieldbus: PROFIBUS DP and PA}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}PROFIBUS is a fieldbus standard with two variants: DP (Decentralized Peripherals) for high-speed factory automation and PA (Process Automation) for intrinsically safe, long-distance process control. A PROFIBUS network is a master-slave (DP) or a broadcast/multi-master (PA) system over a RS-485 (DP) or IEC 61158-2 (PA) physical layer, with token-passing or polling MAC.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is speed versus distance and safety. DP runs at up to 12 Mb/s over short distances for fast cyclic I/O; PA runs at 31.25 kb/s over long distances with intrinsic safety (limited energy) for hazardous environments. The protocol's token-passing/polling gives deterministic cycle times; the speed/distance/safety triangle determines which variant fits.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A factory cell with fast cyclic I/O uses DP at $1.5\,\text{Mb/s}$, achieving a cycle time of a few milliseconds over tens of meters. A process plant spanning kilometers with hazardous (gas) areas uses PA at $31.25\,\text{kb/s}$ with intrinsic safety, accepting the lower speed for the ability to run long distances and into explosive atmospheres. The same protocol family splits by the speed/distance/safety trade.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item PROFIBUS DP and PA are fieldbus variants split by speed, distance, and safety requirements.\n\item Speed, distance, and intrinsic safety form the fieldbus design triangle.\n\item Token-passing/polling gives deterministic cycle times suited to real-time I/O.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s47.png}}%
+\end{picture}}}
+\null\clearpage

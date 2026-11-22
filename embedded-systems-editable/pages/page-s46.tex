@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 46
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 46 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Bluetooth and Zigbee wireless networks}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Bluetooth and Zigbee are short-range wireless protocols operating in the 2.4 GHz ISM band. Bluetooth (IEEE 802.15.1) forms ad-hoc piconet with a master and up to 7 slaves; Zigbee (IEEE 802.15.4) forms a mesh network with low-power nodes. Correctness depends on channel access, addressing, and the network's routing/formation behaviour under the protocol's MAC.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is range/power versus data rate and latency. Zigbee emphasizes low power, large mesh networks, and low data rate (250 kb/s), giving long battery life and wide coverage; Bluetooth emphasizes higher data rate and voice/audio, at higher power. The choice reflects whether the application needs low-power, many-node mesh (Zigbee) or higher-throughput personal-area networking (Bluetooth).}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A Zigbee sensor network of 50 nodes, each reporting $100\,\text{B}$ every $10\,\text{s}$, needs aggregate $50 \times 100\,\text{B} / 10\,\text{s} = 500\,\text{B/s} = 4\,\text{kb/s}$, well within Zigbee's $250\,\text{kb/s}$. The mesh topology routes around failed nodes, giving resilience. Bluetooth's piconet would suit a higher-rate audio link but its star topology and higher power make it poorly suited to a 50-node low-rate sensor mesh.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Bluetooth and Zigbee are 2.4 GHz short-range protocols with different topologies and design goals.\n\item Range, power, data rate, and latency form the wireless design trade.\n\item The protocol must match the application: low-power mesh (Zigbee) or higher-rate PAN (Bluetooth).\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s46.png}}%
+\end{picture}}}
+\null\clearpage

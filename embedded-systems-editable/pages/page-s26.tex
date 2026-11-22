@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 26
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 26 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Diagnostic Ports}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Diagnostic ports expose a system's internal state for debugging and field diagnosis. A diagnostic interface is a function $D: S \rightarrow \Sigma_{\text{diag}}$ mapping internal state $S$ to an observable diagnostic signal or message. Correctness requires that the interface expose enough state to localize faults without adding excessive latency or overhead to normal operation.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is observability versus overhead and security. More diagnostics improve fault localization but add hardware (pins, buffers), increase memory footprint, and can expose sensitive internals. Boundary-scan (JTAG) adds test logic to every chip for board-level diagnosis at the cost of pins and slight area; runtime diagnostics (logs, watchdogs) add software overhead but no extra hardware.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A JTAG TAP adds 5 pins (TCK, TMS, TDI, TDO, TRST) and a boundary-scan register to each chip. For a 100-pin chip, 5 pins is a 5\% pin overhead that enables board-level connectivity testing without a physical probe. A watchdog timer adds no pins but consumes a timer resource and a small code footprint; its value is detecting software hangs, which JTAG cannot, so the two are complementary rather than substitutable.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Diagnostics map internal state to observable signals for fault localization.\n\item Observability trades against overhead, footprint, and security exposure.\n\item JTAG (structural) and watchdogs (behavioural) diagnose different fault classes and complement each other.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s26.png}}%
+\end{picture}}}
+\null\clearpage

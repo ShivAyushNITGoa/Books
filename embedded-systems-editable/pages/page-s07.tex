@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 7
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 7 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Data Operations}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Data operations are the arithmetic and logic functions $F: D^n \rightarrow D^m$ over a data domain $D$ of width $w$. Correctness requires that each operation respect the domain's representation: unsigned range $[0, 2^w-1]$, signed two's-complement range $[-2^{w-1}, 2^{w-1}-1]$, and the overflow semantics that each operation implies.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The central data-operation concern is width and overflow. A $w$-bit addition of $a$ and $b$ produces a $w+1$-bit result $r = a + b$; if $r \ge 2^w$ the overflow flag is set and the stored $w$-bit result is $r - 2^w$. Unsigned and signed additions differ only in the interpretation of the sign bit, so two's-complement arithmetic unifies them. Shift operations halve or double the effective exponent, but lose bits at the ends.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Add two 8-bit unsigned values $200$ and $100$: $200+100=300$. Since $2^8=256$ and $300>256$, overflow occurs; the stored result is $300-256=44$. The carry-out flag records the overflow. In two's-complement the same bit patterns represent $-56$ and $-156$; the sum is $-212$, which again overflows an 8-bit signed range $[-128,127]$ and wraps to $+44$ stored with the sign/overflow flag set.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Data width fixes the domain and therefore the overflow behavior of every operation.\n\item Two's-complement makes unsigned and signed addition share the same hardware.\n\item Shifts are cheap scaling but silently discard bits; track overflow flags explicitly.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s07.png}}%
+\end{picture}}}
+\null\clearpage

@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 5
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 5 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Architectural Design Methodology}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Architectural design maps a requirements set $\mathcal{R}$ to a structure $\mathcal{S} = \langle \mathcal{C}, \mathcal{C}_{\text{rel}}, \mathcal{N} \rangle$ of components $\mathcal{C}$, connectivity $\mathcal{C}_{\text{rel}}$, and a set of allocations $\mathcal{N}$ onto hardware. The methodology is a function $\mathcal{M}_{\text{arch}}: 2^{\mathcal{R}} \rightarrow 2^{\mathcal{S}}$ that must satisfy every requirement $r \in \mathcal{R}$ while optimizing a cost objective.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The central tension is exploration versus commitment. Early decisions (partitioning, bus selection) have exponential downstream impact but are made under the most uncertainty. A layered methodology separates functional decomposition (what), structural mapping (how connected), and allocation (on what), deferring commitment until each layer's decisions are constrained by measured alternatives.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Three candidate architectures for a motor controller are evaluated on latency $L$, power $P$, and area $A$. Weights are $w_L=0.5, w_P=0.3, w_A=0.2$. Candidate scores (normalized) give: A1 = $0.5(0.8)+0.3(0.6)+0.2(0.7)=0.71$; A2 = $0.5(0.6)+0.3(0.8)+0.2(0.5)=0.64$; A3 = $0.5(0.7)+0.3(0.7)+0.2(0.9)=0.75$. A3 wins on the weighted objective even though no single metric is best.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Architecture is a sequence of mapping decisions under uncertainty, not a single step.\n\item Layering functional, structural, and allocation decisions defers commitment and preserves alternatives.\n\item Weighted objectives expose the real trade-off; no single metric identifies the best architecture.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s05.png}}%
+\end{picture}}}
+\null\clearpage

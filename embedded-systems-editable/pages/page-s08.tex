@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 8
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 8 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Bus Configurations}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A bus is a shared communication channel characterized by its width $w$ (bits/transaction), clock rate $f$, and protocol overhead $o$. The effective bandwidth is $B_{\text{eff}} = w \, f \, (1 - o)$, and the service time for $N$ bytes is $T_s = N / B_{\text{eff}}$. Bus correctness requires an arbitration function that grants the medium to one master at a time.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The fundamental bus trade-off is shared simplicity versus arbitration contention. A single shared bus minimizes wiring but forces serialization: the aggregate demand $\sum_i B_i$ must satisfy $\sum_i B_i \le B_{\text{eff}}$, or latency grows without bound. Multi-master buses add arbitration latency $t_a$ per transaction; the throughput benefit of higher clocking must exceed this per-transaction tax.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A 32-bit bus at $100\,\text{MHz}$ with $10\%$ protocol overhead has $B_{\text{eff}} = 32 \times 100\,\text{M} \times 0.9 = 2.88\,\text{Gbps}$. Three masters each needing $1.2\,\text{Gbps}$ demand $3.6\,\text{Gbps} > 2.88\,\text{Gbps}$; the bus saturates and frame latency grows. Splitting into two 16-bit buses each at $100\,\text{MHz}$ gives $2 \times 16 \times 100\,\text{M} \times 0.9 = 2.88\,\text{Gbps}$ aggregate but halves per-transaction arbitration cost, improving latency under contention.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Bus bandwidth is the effective rate after protocol overhead, not the raw clock times width.\n\item Total master demand must be compared against $B_{\text{eff}}$; exceeding it causes unbounded latency growth.\n\item Arbitration is the price of sharing; segmented buses trade wiring for contention relief.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s08.png}}%
+\end{picture}}}
+\null\clearpage

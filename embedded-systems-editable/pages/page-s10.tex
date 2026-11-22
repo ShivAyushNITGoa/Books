@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 10
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 10 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Scalable Bus Architectures}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A scalable bus architecture is one whose bandwidth grows with the number of attached blocks. Formally, an architecture is scalable if the per-block bandwidth $B/n$ remains bounded below a constant as the block count $n \rightarrow \infty$, while total bandwidth $B(n)$ grows at least linearly with $n$.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is topology complexity versus contention. A shared bus has $B$ fixed regardless of $n$, so $B/n \rightarrow 0$: it is not scalable. A crossbar or mesh interconnect grows $B$ with $n$ but adds routing area and power $\propto n^2$ (crossbar) or $\propto n$ (mesh with constant degree). The scalability invariant is that per-hop latency and per-block bandwidth stay bounded.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A crossbar with $n=4$ ports each at $200\,\text{MB/s}$ gives total $800\,\text{MB/s}$ and per-port $200\,\text{MB/s}$. At $n=8$, a shared bus still gives $200\,\text{MB/s}$ total (not scalable, per-port $25\,\text{MB/s}$); a crossbar gives $8 \times 200 = 1600\,\text{MB/s}$ (per-port $200\,\text{MB/s}$, constant). The crossbar is scalable; the shared bus is not, even at identical per-port rates.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Scalability is defined by per-block bandwidth staying bounded as block count grows.\n\item Topology (crossbar, mesh, ring) determines the growth law of total bandwidth and routing cost.\n\item A bus that keeps the same total bandwidth as you add blocks is not scalable.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s10.png}}%
+\end{picture}}}
+\null\clearpage

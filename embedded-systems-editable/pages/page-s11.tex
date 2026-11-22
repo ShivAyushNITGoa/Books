@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 11
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 11 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Alarm Clock Design}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An alarm clock is a real-time system with a periodic time-keeping task and an event-driven alarm task. The formal model is a set of tasks $\mathcal{T} = \{\tau_{\text{tick}}, \tau_{\text{alarm}}, \tau_{\text{display}}\}$ with periods $T_i$, execution times $C_i$, and deadlines $D_i \le T_i$. Correctness requires that every deadline be met under the chosen scheduling policy.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The design trade-off is clock accuracy versus power. A crystal oscillator provides high accuracy but consumes more power; an RC oscillator is cheap and low-power but drifts. The alarm logic must compare the accumulated time against the set alarm, so the tick period directly sets timekeeping resolution and the alarm comparison latency. Total utilization $U = \sum C_i / T_i$ must stay below 1 for the chosen policy.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A tick task runs every $1\,\text{s}$ with $C=0.2\,\text{ms}$, the display refresh every $100\,\text{ms}$ with $C=0.5\,\text{ms}$, and the alarm compare every $1\,\text{s}$ with $C=0.1\,\text{ms}$. Then $U = 0.2/1000 + 0.5/100 + 0.1/1000 = 0.0002 + 0.005 + 0.0001 = 0.0053 = 0.53\%$. The system is lightly loaded; the $99.5\%$ margin lets the MCU sleep deeply between ticks, which is the real power win.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item An alarm clock is a small real-time system governed by the same schedulability rules as any other.\n\item Timekeeping accuracy versus power is the primary architectural trade-off.\n\item Low utilization enables deep sleep, which is where the power budget is actually saved.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s11.png}}%
+\end{picture}}}
+\null\clearpage

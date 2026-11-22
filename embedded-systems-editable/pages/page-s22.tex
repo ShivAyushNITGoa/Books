@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 22
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 22 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont H-Bridge}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An H-bridge is a four-switch circuit that drives a load $Z$ bidirectionally. With switches $S_1,S_2$ (high side/low side of one leg) and $S_3,S_4$ (the other leg), forward drive closes $S_1,S_4$ and reverse closes $S_2,S_3$. The load voltage $v_L \in \{+V, 0, -V\}$ depending on the switching state, enabling bidirectional current and thus motor direction control.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The central H-bridge concern is shoot-through: if both switches of a leg conduct simultaneously, current bypasses the load and short-circuits the supply. Dead time $t_{dt}$ must exceed the switch turn-off delay $t_{off}$ to prevent shoot-through, at the cost of distorting the output waveform at high frequency. The trade-off is switching loss (proportional to $f_{sw}$) versus conduction loss and dead-time distortion.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Switches with $t_{off}=20\,\text{ns}$ require dead time $t_{dt} > 20\,\text{ns}$, say $50\,\text{ns}$, to guarantee no shoot-through. At $f_{sw}=20\,\text{kHz}$, the dead-time fraction is $2 \cdot 50\,\text{ns} / 50\,\mu\text{s} = 0.2\%$, a small distortion. Switching loss per switch $P_{sw} \approx V \cdot I \cdot t_{sw} \cdot f_{sw}$; doubling $f_{sw}$ doubles $P_{sw}$, so the frequency must balance ripple (which falls with $f_{sw}$) against switching loss (which rises).}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item An H-bridge produces bidirectional load voltage through complementary switch pairs.\n\item Shoot-through is prevented by dead time exceeding the turn-off delay.\n\item Switching frequency trades output ripple against switching loss.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s22.png}}%
+\end{picture}}}
+\null\clearpage

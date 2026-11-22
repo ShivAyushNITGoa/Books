@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Generate complete supplement page PNGs for Deep Analysis pages.
+
+Draws the full page (header, section boxes, step-by-step block diagram,
+footer, AND section text) directly into the PNG using PyMuPDF. This avoids
+LaTeX math/brace issues in \\put overlays and produces a visually consistent
+page matching the content-page design.
+
+The .tex files simply include the PNG as a background, like the content pages.
+
+Requires PyMuPDF. Output: artwork/page-sNN.png for each chapter.
+"""
+from pathlib import Path
+import pymupdf as fitz
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / 'artwork'
+
+NAVY = (0.039, 0.122, 0.200)      # #0A1F33
+NAVY2 = (0.051, 0.161, 0.247)     # #0D293F
+TEAL = (0.090, 0.709, 0.694)      # #17B5B1
+TEAL_DK = (0.082, 0.588, 0.627)   # #15A0A0
+LIGHT_BOX = (0.922, 0.949, 0.961) # #EBF2F5
+LIGHT_BOX2 = (0.925, 0.945, 0.965)
+WHITE = (1, 1, 1)
+BOX_FILL = (0.965, 0.972, 0.978)
+TEXT_DARK = (0.110, 0.165, 0.210)
+TEXT_MUTED = (0.357, 0.420, 0.467)
+
+CHAPTER_TITLES = {
+    1: "Introduction to Embedded Systems", 2: "Embedded System Architecture",
+    3: "ARM Processor Architecture", 4: "SHARC DSP Architecture",
+    5: "Architectural Design Methodology", 6: "Memory Organization",
+    7: "Data Operations", 8: "Bus Configurations", 9: "System-on-Chip (SoC)",
+    10: "Scalable Bus Architectures", 11: "Alarm Clock Design",
+    12: "Hybrid Architectures", 13: "Embedded Design Life Cycle (EDLC)",
+    14: "Program Modelling", 15: "Sensor Interface", 16: "ADC",
+    17: "DAC", 18: "Timers and PWM", 19: "Servo Motors",
+    20: "Relay Interfacing", 21: "Stepper Motors", 22: "H-Bridge",
+    23: "CODEC", 24: "FPGA", 25: "ASIC", 26: "Diagnostic Ports",
+    27: "Comparison Tables", 28: "Formula Handbook",
+    29: "Solved University Questions", 30: "Viva Questions",
+    31: "RTOS Foundations and Real-Time Concepts",
+    32: "RTOS Architecture and Selection",
+    33: "System Architecture, Thread Creation and Management",
+    34: "Scheduling and Timing Analysis",
+    35: "Synchronization: Critical Sections, Mutexes and Semaphores",
+    36: "Message Queues, Pipes and Event Signalling",
+    37: "Interrupts, Timers and RTOS Integration",
+    38: "RTOS Design Example: Multisensor Control Node",
+    39: "Module 3 Worked Problems and Review",
+    40: "Distributed Embedded Architecture",
+    41: "I2C Bus: Addressing, Transactions and Limits",
+    42: "SPI and Serial Communication Interfaces (SCI)",
+    43: "CAN Bus: Arbitration, Frames and Fault Handling",
+    44: "Ethernet, TCP/IP and Internet-Connected Embedded Systems",
+    45: "USB 2.0: Host, Device and Transfer Types",
+    46: "Bluetooth and Zigbee Wireless Networks",
+    47: "Fieldbus: PROFIBUS DP and PA",
+    48: "Communication Analysis and Network Performance",
+    49: "Hardware Platform Design, Allocation and Scheduling",
+    50: "Design Example: Elevator Controller",
+    51: "System Design: Requirements and Architectural Design",
+    52: "Architectural Design of a PBX System",
+    53: "Architectural Design of a Set-Top Box",
+    54: "Architectural Design of an Ink-Jet Printer",
+    55: "Architectural Design of a Laser Printer",
+    56: "Architectural Design of Personal Digital Assistants (PDAs)",
+    57: "Comparative Design Review and System Verification",
+}
+
+MODULE_OF = {**{c: 1 for c in range(1, 31)}, **{c: 2 for c in range(31, 40)},
+             **{c: 3 for c in range(40, 49)}, **{c: 4 for c in range(49, 52)},
+             **{c: 5 for c in range(52, 58)}}
+
+# Step-by-step block diagrams: list of (label, row, col).
+DIAGRAMS = {
+    1: [("Sensor", 0, 0), ("ADC", 0, 1), ("CPU", 0, 2), ("DAC", 0, 3), ("Output", 0, 4),
+        ("Memory", 1, 2), ("Clock/Pwr", 1, 1)],
+    2: [("CPU", 0, 1), ("Memory", 1, 0), ("Bus", 1, 1), ("I/O", 1, 2)],
+    3: [("Fetch", 0, 0), ("Decode", 0, 1), ("Execute", 0, 2), ("Mem", 0, 3), ("WB", 0, 4)],
+    4: [("Input A", 0, 0), ("Input B", 0, 1), ("MAC A", 1, 0), ("MAC B", 1, 1), ("Add", 1, 2), ("Out", 1, 3)],
+    5: [("Req", 0, 0), ("Spec", 0, 1), ("Design", 0, 2), ("Verify", 0, 3)],
+    6: [("Reg", 0, 0), ("Cache", 0, 1), ("SRAM", 0, 2), ("DRAM", 0, 3), ("Flash", 0, 4)],
+    7: [("RegFile", 0, 0), ("ALU", 0, 1), ("Shift", 0, 2), ("Mem", 1, 1)],
+    8: [("Master1", 0, 0), ("Master2", 0, 2), ("Arbitration", 0, 1), ("Bus", 1, 1)],
+    9: [("CPU", 0, 0), ("Mem", 0, 2), ("Periph", 1, 1), ("Bus", 1, 0)],
+    10: [("Node1", 0, 0), ("Node2", 0, 1), ("Node3", 0, 2), ("Node4", 0, 3), ("Interconnect", 1, 1)],
+    11: [("RTC", 0, 0), ("MCU", 0, 1), ("Display", 0, 2), ("Alarm", 0, 3), ("Buttons", 1, 0)],
+    12: [("Sensor", 0, 0), ("DSP", 0, 1), ("FPGA", 0, 2), ("MCU", 1, 1), ("Output", 1, 2)],
+    13: [("Req", 0, 0), ("Spec", 0, 1), ("Design", 0, 2), ("Impl", 1, 2), ("Test", 1, 1), ("Deploy", 1, 0)],
+    14: [("State", 0, 0), ("Input", 0, 1), ("F", 0, 2), ("Output", 1, 2), ("Next", 1, 0)],
+    15: [("Measurand", 0, 0), ("Transducer", 0, 1), ("Condition", 0, 2), ("ADC", 0, 3), ("Digital", 0, 4)],
+    16: [("Analog In", 0, 0), ("Sample", 0, 1), ("Quantize", 0, 2), ("Digital Out", 0, 3)],
+    17: [("Digital", 0, 0), ("Latch", 0, 1), ("R-2R", 0, 2), ("OpAmp", 0, 3), ("Analog", 0, 4)],
+    18: [("Clock", 0, 0), ("Counter", 0, 1), ("Compare", 0, 2), ("PWM Out", 0, 3)],
+    19: [("Command", 0, 0), ("Controller", 0, 1), ("Driver", 0, 2), ("Motor", 0, 3), ("Feedback", 1, 1)],
+    20: [("Logic In", 0, 0), ("Driver", 0, 1), ("Relay Coil", 0, 2), ("Contact", 0, 3), ("Load", 0, 4)],
+    21: [("Controller", 0, 0), ("Driver", 0, 1), ("Coil A", 1, 0), ("Coil B", 1, 1)],
+    22: [("S1", 0, 0), ("S2", 1, 0), ("S3", 0, 2), ("S4", 1, 2), ("Load", 0, 1)],
+    23: [("Input", 0, 0), ("Encoder", 0, 1), ("Bitstream", 0, 2), ("Decoder", 1, 2), ("Output", 1, 1)],
+    24: [("I/O", 0, 0), ("CLB Array", 0, 1), ("Routing", 1, 1), ("Config", 1, 0)],
+    25: [("Spec", 0, 0), ("Synthesis", 0, 1), ("P&R", 0, 2), ("Fabrication", 0, 3), ("ASIC", 1, 2)],
+    26: [("JTAG TAP", 0, 0), ("Boundary Scan", 0, 1), ("Debug", 0, 2), ("Test Stim", 1, 0)],
+    27: [("Criteria", 0, 0), ("Alt A", 1, 0), ("Alt B", 1, 1), ("Score", 1, 2), ("Select", 0, 2)],
+    28: [("Variables", 0, 0), ("Formula", 0, 1), ("Substitute", 0, 2), ("Verify", 1, 1)],
+    29: [("Givens", 0, 0), ("Formula", 0, 1), ("Compute", 0, 2), ("Check", 1, 1)],
+    30: [("Principle", 0, 0), ("Apply", 0, 1), ("Trade-off", 0, 2), ("Limit", 1, 1)],
+    31: [("Task Set", 0, 0), ("Scheduler", 0, 1), ("Deadline", 0, 2), ("Response", 1, 1)],
+    32: [("Tasks", 0, 0), ("Kernel", 0, 1), ("Services", 0, 2), ("WCET", 1, 1)],
+    33: [("Create", 0, 0), ("Thread", 0, 1), ("Schedule", 0, 2), ("Context", 1, 1)],
+    34: [("C,T,D", 0, 0), ("Priority", 0, 1), ("Response", 0, 2), ("Schedulable", 1, 1)],
+    35: [("Resource", 0, 0), ("Lock", 0, 1), ("Critical Sec", 0, 2), ("Unlock", 1, 2)],
+    36: [("Producer", 0, 0), ("Queue", 0, 1), ("Consumer", 0, 2), ("Backpressure", 1, 1)],
+    37: [("Event", 0, 0), ("ISR", 0, 1), ("Task", 0, 2), ("Latency", 1, 1)],
+    38: [("Sensor", 0, 0), ("Proc", 0, 1), ("Act", 0, 2), ("Sync", 1, 1)],
+    39: [("Task Set", 0, 0), ("Policy", 0, 1), ("Response", 0, 2), ("Verify", 1, 1)],
+    40: [("Node A", 0, 0), ("Node B", 0, 2), ("Network", 0, 1), ("Messages", 1, 1)],
+    41: [("Master", 0, 0), ("SCL/SDA", 0, 1), ("Device", 0, 2), ("Transaction", 1, 1)],
+    42: [("Master", 0, 0), ("SCLK", 0, 1), ("MOSI/MISO", 0, 2), ("Slave", 0, 3)],
+    43: [("Node A", 0, 0), ("Node B", 0, 2), ("Arbitration", 0, 1), ("Frame", 1, 1)],
+    44: [("App", 0, 0), ("TCP/IP", 0, 1), ("Ethernet", 0, 2), ("Link", 1, 1)],
+    45: [("Host", 0, 0), ("USB Bus", 0, 1), ("Device", 0, 2), ("Transfer", 1, 1)],
+    46: [("Node A", 0, 0), ("RF Link", 0, 1), ("Node B", 0, 2), ("Mesh", 1, 1)],
+    47: [("Master", 0, 0), ("Fieldbus", 0, 1), ("Slave", 0, 2), ("Token", 1, 1)],
+    48: [("Load", 0, 0), ("Service", 0, 1), ("Queue", 0, 2), ("Latency", 1, 1)],
+    49: [("Tasks", 0, 0), ("Allocation", 0, 1), ("PE", 0, 2), ("Schedule", 1, 1)],
+    50: [("Sensors", 0, 0), ("Dispatch", 0, 1), ("Motion", 0, 2), ("Door", 1, 1)],
+    51: [("Requirements", 0, 0), ("Architecture", 0, 1), ("Interfaces", 0, 2), ("Verify", 1, 1)],
+    52: [("Call Control", 0, 0), ("Switch", 0, 1), ("Trunk", 0, 2), ("Lines", 1, 1)],
+    53: [("Tuner", 0, 0), ("Decode", 0, 1), ("Display", 0, 2), ("App CPU", 1, 1)],
+    54: [("Controller", 0, 0), ("Raster", 0, 1), ("Carriage", 0, 2), ("Nozzles", 1, 1)],
+    55: [("Controller", 0, 0), ("Laser", 0, 1), ("Drum", 0, 2), ("Fusing", 1, 1)],
+    56: [("CPU", 0, 0), ("Display", 0, 1), ("I/O", 0, 2), ("Power Mgr", 1, 1)],
+    57: [("Requirements", 0, 0), ("Candidates", 0, 1), ("Trade-off", 0, 2), ("Verify", 1, 2), ("Select", 1, 1)],
+}
+
+# Layout coordinates (PyMuPDF y from top). Page height 841.89.
+HDR_TOP, HDR_BOT = 700, 815
+DIV_Y = 690
+BOX1_TOP, BOX1_BOT = 595, 685   # FORMAL MODEL
+BOX2_TOP, BOX2_BOT = 495, 585   # ANALYSIS
+BOX3_TOP, BOX3_BOT = 395, 485   # WORKED EXAMPLE
+BOX4_TOP, BOX4_BOT = 295, 385   # KEY TAKEAWAYS
+DIAG_TOP, DIAG_BOT = 150, 285   # diagram panel
+FOOTER_TOP, FOOTER_BOT = 0, 55
+
+TEXT_FS = 6.5
+TEXT_LH = 7.5
+
+
+def draw_arrow(pg, x0, y0, x1, y1, color=TEAL_DK):
+    pg.draw_line(fitz.Point(x0, y0), fitz.Point(x1, y1), color=color, width=1.1)
+    dx, dy = x1 - x0, y1 - y0
+    L = (dx * dx + dy * dy) ** 0.5
+    if L < 1:
+        return
+    ux, uy = dx / L, dy / L
+    px, py = -uy, ux
+    hl = 4.5
+    for sign in (-1, 1):
+        ax = x1 - hl * ux + hl * 0.3 * sign * px
+        ay = y1 - hl * uy + hl * 0.3 * sign * py
+        pg.draw_line(fitz.Point(x1, y1), fitz.Point(ax, ay), color=color, width=1.1)
+
+
+def draw_step_diagram(pg, num):
+    dx0, dy0, dx1, dy1 = 40, DIAG_TOP, 555, DIAG_BOT
+    blocks = DIAGRAMS.get(num, [("Block", 0, 0)])
+    rows = max(r for _, r, _ in blocks) + 1
+    cols = max(c for _, _, c in blocks) + 1
+    pad = 8
+    gw = (dx1 - dx0) - 2 * pad
+    gh = (dy1 - dy0) - 2 * pad
+    cw = gw / cols
+    ch = gh / rows
+
+    pg.draw_rect(fitz.Rect(dx0, dy0, dx1, dy1), color=LIGHT_BOX2, fill=(0.975, 0.982, 0.988), width=0.8)
+
+    pos = {}
+    for i, (label, r, c) in enumerate(blocks):
+        bx0 = dx0 + pad + c * cw + cw * 0.08
+        bx1 = dx0 + pad + (c + 1) * cw - cw * 0.08
+        by0 = dy0 + pad + r * ch + ch * 0.15
+        by1 = dy0 + pad + (r + 1) * ch - ch * 0.10
+        pos[i] = (bx0, by0, bx1, by1)
+        pg.draw_rect(fitz.Rect(bx0, by0, bx1, by1), color=NAVY, fill=BOX_FILL, width=0.9)
+        pg.draw_rect(fitz.Rect(bx0 + 2, by0 + 2, bx0 + 13, by0 + 13), color=TEAL_DK, fill=TEAL_DK)
+        pg.insert_text((bx0 + 4, by0 + 11), str(i + 1), fontname='hebo', fontsize=6.5, color=WHITE)
+        fs = 7.0
+        label_w = bx1 - bx0 - 16
+        while fs > 4.5 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
+            fs -= 0.5
+        tw = fitz.get_text_length(label, fontname='hebo', fontsize=fs)
+        pg.insert_text((bx0 + 9 + (label_w - tw) / 2, (by0 + by1) / 2 + fs * 0.35),
+                       label, fontname='hebo', fontsize=fs, color=TEXT_DARK)
+
+    for i in range(len(blocks) - 1):
+        src, dst = i, i + 1
+        sx0, sy0, sx1, sy1 = pos[src]
+        bx0_, by0_, bx1_, by1_ = pos[dst]
+        if blocks[dst][1] == blocks[src][1]:
+            draw_arrow(pg, sx1, (sy0 + sy1) / 2, bx0_, (by0_ + by1_) / 2)
+        elif blocks[dst][1] > blocks[src][1]:
+            draw_arrow(pg, (sx0 + sx1) / 2, sy1, (bx0_ + bx1_) / 2, by0_)
+        else:
+            draw_arrow(pg, (sx0 + sx1) / 2, sy0, (bx0_ + bx1_) / 2, by1_)
+
+
+def draw_label_bar(pg, top, bot, text, bar_color, text_color):
+    pg.draw_rect(fitz.Rect(40, top, 555, bot), color=LIGHT_BOX, fill=LIGHT_BOX, width=0.8)
+    pg.draw_rect(fitz.Rect(40, top, 555, top + 18), color=bar_color, fill=bar_color)
+    pg.insert_text((50, top + 13), text, fontname='hebo', fontsize=8, color=text_color)
+
+
+def draw_wrapped_text(pg, text, x, y, max_width, fontsize, line_height, color, fontname='helv'):
+    """Draw text with word-wrapping. Returns the y-position after the last line."""
+    words = text.split()
+    cur = ""
+    cur_y = y
+    for w in words:
+        test = (cur + " " + w).strip()
+        if fitz.get_text_length(test, fontname=fontname, fontsize=fontsize) <= max_width:
+            cur = test
+        else:
+            if cur:
+                pg.insert_text((x, cur_y), cur, fontname=fontname, fontsize=fontsize, color=color)
+                cur_y += line_height
+            cur = w
+    if cur:
+        pg.insert_text((x, cur_y), cur, fontname=fontname, fontsize=fontsize, color=color)
+        cur_y += line_height
+    return cur_y
+
+
+def draw_supplement_bg(num, formal, analysis, example, takeaways):
+    doc = fitz.open()
+    pg = doc.new_page(width=595.276, height=841.89)
+
+    # Header band
+    pg.draw_rect(fitz.Rect(0, HDR_TOP, 595.276, HDR_BOT), color=NAVY, fill=NAVY)
+    pg.draw_rect(fitz.Rect(0, HDR_BOT - 10, 595.276, HDR_BOT), color=TEAL, fill=TEAL)
+
+    pg.insert_text((40, HDR_TOP + 15), "MODULE %d" % MODULE_OF[num],
+                   fontname='hebo', fontsize=8, color=TEAL)
+
+    pg.draw_rect(fitz.Rect(40, 745, 215, 775), color=TEAL_DK, fill=TEAL)
+    pg.insert_text((48, 766), "CHAPTER %d  DEEP ANALYSIS" % num,
+                   fontname='hebo', fontsize=9.5, color=WHITE)
+
+    title = CHAPTER_TITLES.get(num, "")
+    fs = 15
+    while fitz.get_text_length(title, fontname='hebo', fontsize=fs) > 355 and fs > 10:
+        fs -= 0.5
+    pg.insert_text((230, 766), title, fontname='hebo', fontsize=fs, color=WHITE)
+
+    pg.draw_rect(fitz.Rect(40, DIV_Y, 555, DIV_Y + 3), color=TEAL, fill=TEAL)
+
+    # Section boxes
+    draw_label_bar(pg, BOX1_TOP, BOX1_BOT, "FORMAL MODEL", NAVY, TEAL)
+    draw_label_bar(pg, BOX2_TOP, BOX2_BOT, "ANALYSIS", NAVY, TEAL)
+    draw_label_bar(pg, BOX3_TOP, BOX3_BOT, "WORKED EXAMPLE", TEAL_DK, WHITE)
+    draw_label_bar(pg, BOX4_TOP, BOX4_BOT, "KEY TAKEAWAYS", NAVY, TEAL)
+
+    # Diagram panel
+    draw_step_diagram(pg, num)
+    pg.insert_text((48, DIAG_TOP + 12), "STEP-BY-STEP BLOCK DIAGRAM",
+                   fontname='hebo', fontsize=7, color=NAVY)
+
+    # Section text (drawn into the PNG, no LaTeX math needed)
+    text_x = 50
+    text_w = 490
+    # Box1 FORMAL MODEL: text area y 613-685
+    draw_wrapped_text(pg, formal, text_x, BOX1_TOP + 24, text_w, TEXT_FS, TEXT_LH, TEXT_DARK)
+    # Box2 ANALYSIS: text area y 513-585
+    draw_wrapped_text(pg, analysis, text_x, BOX2_TOP + 24, text_w, TEXT_FS, TEXT_LH, TEXT_DARK)
+    # Box3 WORKED EXAMPLE: text area y 413-485
+    draw_wrapped_text(pg, example, text_x, BOX3_TOP + 24, text_w, TEXT_FS, TEXT_LH, TEXT_DARK)
+    # Box4 KEY TAKEAWAYS: bullet items, text area y 313-385
+    tk_text = "\n".join("* " + item for item in takeaways)
+    # Draw each bullet line
+    tk_y = BOX4_TOP + 24
+    for item in takeaways:
+        pg.insert_text((text_x, tk_y), "*", fontname='hebo', fontsize=TEXT_FS, color=TEAL_DK)
+        item_lines = wrap_text_simple(item, text_w - 12, TEXT_FS)
+        for j, il in enumerate(item_lines):
+            if j == 0:
+                pg.insert_text((text_x + 10, tk_y), il, fontname='helv', fontsize=TEXT_FS, color=TEXT_DARK)
+            else:
+                pg.insert_text((text_x + 10, tk_y), il, fontname='helv', fontsize=TEXT_FS, color=TEXT_DARK)
+            tk_y += TEXT_LH
+
+    # Footer
+    pg.draw_rect(fitz.Rect(0, FOOTER_TOP, 595.276, FOOTER_BOT), color=NAVY2, fill=NAVY2)
+    pg.draw_rect(fitz.Rect(0, FOOTER_BOT - 5, 595.276, FOOTER_BOT), color=TEAL, fill=TEAL)
+    pg.insert_text((40, 35), "AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN",
+                   fontname='helv', fontsize=7, color=(0.7, 0.78, 0.85))
+    pg.insert_text((470, 35), "DEEP ANALYSIS", fontname='hebo', fontsize=7, color=TEAL)
+
+    pg.get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False).save(str(ART / f'page-s{num:02d}.png'))
+    doc.close()
+
+
+def wrap_text_simple(text, max_width, fontsize, fontname='helv'):
+    """Word-wrap text to max_width. Returns list of lines."""
+    words = text.split()
+    lines = []
+    cur = ""
+    for w in words:
+        test = (cur + " " + w).strip()
+        if fitz.get_text_length(test, fontname=fontname, fontsize=fontsize) <= max_width:
+            cur = test
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+# Supplement content imported from gen_deep_analysis.py's CHAPTERS list.
+SUPPLEMENT_CONTENT = {}
+
+
+def strip_math(text):
+    """Strip LaTeX $...$ math for plain-text PNG rendering."""
+    import re
+    # Remove $...$ math, keeping the content but stripping LaTeX commands
+    def math_repl(m):
+        s = m.group(0)[1:-1]  # strip $ delimiters
+        # Remove common LaTeX commands
+        s = re.sub(r'\\[a-zA-Z]+', '', s)
+        s = s.replace('{', '').replace('}', '')
+        s = s.replace('^', '').replace('_', '')
+        return ' ' + s + ' '
+    return re.sub(r'\$[^$]*\$', math_repl, text)
+
+
+def load_supplement_content():
+    """Load supplement text from gen_deep_analysis.py's CHAPTERS list."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "gen_deep_analysis", ROOT / 'tools' / 'gen_deep_analysis.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for entry in mod.CHAPTERS:
+        num = entry[0]
+        SUPPLEMENT_CONTENT[num] = {
+            'formal': strip_math(entry[2]),
+            'analysis': strip_math(entry[3]),
+            'example': strip_math(entry[4]),
+            'takeaways': [strip_math(t) for t in entry[5]],
+        }
+
+
+def main():
+    ART.mkdir(parents=True, exist_ok=True)
+    load_supplement_content()
+    for n in range(1, 58):
+        sc = SUPPLEMENT_CONTENT.get(n, {})
+        draw_supplement_bg(
+            n,
+            sc.get('formal', ''),
+            sc.get('analysis', ''),
+            sc.get('example', ''),
+            sc.get('takeaways', []),
+        )
+    print("generated 57 supplement background PNGs with step-by-step block diagrams and text")
+
+
+if __name__ == '__main__':
+    main()

@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 55
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 55 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Architectural design of a laser printer}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A laser printer architecture comprises a laser/scanner unit, a photosensitive drum, and a charging, developing, transfer and fusing station, together with a controller that rasterizes the page and drives the laser timing. Correctness requires that the laser beam be modulated in sync with the drum rotation so that dots land at the correct positions, and that the fusing temperature be controlled for consistent print quality.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is print speed versus resolution and power. Higher resolution requires finer laser spot control and higher data rate; higher speed requires faster drum rotation and fusing, increasing power and mechanical stress. The controller must rasterize the page at the rate the drum's rotation and scan geometry require, and the fusing subsystem must deliver the required temperature within the paper's dwell time.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A laser printer at $1200\,\text{dpi}$ printing $20\,\text{ppm}$: each line at $1200\,\text{dpi}$ over $8.5\,\text{in}$ has $1200 \times 8.5 = 10{,}200$ pixels. At $20\,\text{ppm}$, a page is printed every $3\,\text{s}$, and a page has (say) $10{,}000$ lines, giving $10{,}000/3 \approx 3333\,\text{lines/s}$, so the data rate is $10{,}200 \times 3333 \approx 34\,\text{Mpixels/s}$. The controller must sustain this rasterization rate, and the fusing heater must reach operating temperature within the $3\,\text{s}$ page interval.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item A laser printer's controller rasterizes the page in sync with the drum and scanner geometry.\n\item Speed and resolution trade against rasterization data rate, fusing power, and mechanics.\n\item The rasterization rate and fusing dwell time set the controller and thermal budgets.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s55.png}}%
+\end{picture}}}
+\null\clearpage

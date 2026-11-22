@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 16
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 16 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont ADC}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An Analog-to-Digital Converter maps a continuous input $v(t) \in [0, V_{\text{FS}}]$ to an $N$-bit code $d \in [0, 2^N-1]$ via $d = \lfloor (v / V_{\text{FS}}) \cdot 2^N \rfloor$. Quantization introduces an error $e_q = v - v_{\text{ideal}}$ bounded by $|e_q| \le q/2$ with $q = V_{\text{FS}}/2^N$, and a quantization SNR of $\text{SNR}_q \approx 6.02N + 1.76\,\text{dB}$.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The central ADC trade-off is speed versus resolution. Flash ADCs convert in one clock but use $2^N - 1$ comparators (area $\propto 2^N$); SAR ADCs use one comparator and $N$ clocks (area $\propto N$); delta-sigma ADCs trade speed for high resolution via noise shaping. The figure of merit $\text{FOM} = P / (2^{\text{ENOB}} \cdot f_s)$ captures the power-per-conversion-step, and lower FOM is better.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}An ADC with $N=12$ has $\text{SNR}_q \approx 6.02(12)+1.76 = 74\,\text{dB}$. To reach $\text{SNR}=90\,\text{dB}$ requires $N \approx (90-1.76)/6.02 \approx 14.7$, so 15 bits. A 15-bit flash ADC needs $2^{15}-1 = 32{,}767$ comparators; a SAR ADC needs 15 clocks and 1 comparator. At $1\,\text{MS/s}$, the SAR spends $15\,\mu\text{s}$ per conversion, capping rate near $66\,\text{kS/s}$, while the flash sustains $1\,\text{MS/s}$ at enormous area cost.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item ADC performance is the speed-versus-resolution trade captured by quantization SNR.\n\item Architecture (flash, SAR, delta-sigma) sets the area/speed/resolution profile.\n\item The FOM normalizes power across resolutions and rates, enabling architecture comparison.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s16.png}}%
+\end{picture}}}
+\null\clearpage

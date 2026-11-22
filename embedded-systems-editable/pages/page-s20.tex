@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 20
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 20 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Relay Interfacing}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A relay is an electromechanical switch whose coil, driven by a logic signal through a driver, opens or closes a high-power contact circuit. The interface must translate the logic domain to the coil domain and isolate the two. The coil current is $I_c = V_{\text{coil}} / R_{\text{coil}}$, and the driver must supply it while the logic output usually cannot.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is speed versus isolation and wear. Electromechanical relays provide galvanic isolation and handle high currents but are slow ($\text{ms}$), have limited cycle life, and bounce on contact closure. Solid-state relays are fast and silent but offer no isolation and have leakage. The interface must add a flyback diode to absorb the coil's inductive kick $V = -L \, di/dt$ and a current-limiting resistor.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}A relay coil needs $I_c = 5\,\text{V}/100\,\Omega = 50\,\text{mA}$, but a logic pin supplies only $8\,\text{mA}$. A transistor driver with $h_{FE}=50$ needs base current $I_b = 50\,\text{mA}/50 = 1\,\text{mA}$, within the logic pin's range. The coil inductance $L=100\,\text{mH}$ switched off in $t=1\,\mu\text{s}$ produces a kick $V = 100\,\text{mH} \cdot 50\,\text{mA}/1\,\mu\text{s} = 5\,\text{kV}$ without a flyback diode, which would destroy the driver; the diode clamps this to the supply rail.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item Relay interfacing translates logic to coil current and must isolate the domains.\n\item EM relays trade speed and life for isolation and current handling; SSRs trade isolation for speed.\n\item Inductive kick requires a flyback diode; driver current gain sets the required base drive.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s20.png}}%
+\end{picture}}}
+\null\clearpage

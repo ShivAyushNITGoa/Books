@@ -1,28 +1,8 @@
 % Supplement: Deep Analysis for Chapter 30
+% Fully rendered PNG background (header, boxes, diagram, text, footer).
 % No printed folio -> excluded from the folio->physical link map automatically.
-\setlength{\leftskip}{40bp}\setlength{\rightskip}{40bp}
-\noindent\colorbox{123B59}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}CHAPTER 30 \,\textbullet\, DEEP ANALYSIS}}
-\vspace{0.4em}
-\noindent{\color[HTML]{0A1F33}\bfseries\fontsize{16}{19}\selectfont Viva Questions}
-\vspace{0.2em}
-\par\noindent{\color[HTML]{16B6B1}\rule{\linewidth}{1.2pt}}
-\vspace{0.6em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont FORMAL MODEL}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Viva questions probe conceptual understanding and the ability to justify a design decision. A strong answer states the principle, applies it to the specific case, and acknowledges the trade-off and its limits. The model of a good answer is $A = \langle \text{principle}, \text{application}, \text{trade-off}, \text{limit} \rangle$, not merely a fact.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont ANALYSIS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}The trade-off is depth versus clarity. A deep answer that never names the governing principle is unfocused; a shallow answer that names a principle without applying it is unverified. The goal is a justified claim: the answer must connect the principle to the concrete situation and state where the reasoning breaks down.}
-\vspace{0.5em}
-\noindent\colorbox{16B6B1}{\makebox[\linewidth][l]{\color{white}\bfseries\fontsize{9}{11}\selectfont\hspace{0.5em}WORKED EXAMPLE}}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}Q: Why use a cache in an embedded system with limited memory? A principle: the memory hierarchy exploits locality to reduce average access time. Application: the core's instruction and data accesses repeat, so a small cache captures the high-hit fraction. Trade-off: the cache consumes area and adds hit/miss latency. Limit: if the working set exceeds the cache, the hit rate falls and the cache's average-time benefit vanishes, so the cache size must match the measured locality.}
-\vspace{0.5em}
-\noindent{\color[HTML]{123B59}\bfseries\fontsize{10}{12}\selectfont KEY TAKEAWAYS}
-\vspace{0.25em}
-\noindent{\fontsize{8.5}{11}\selectfont\color[HTML]{1D2A36}
-\begin{itemize}\itemsep2pt
-\item A good viva answer states principle, application, trade-off, and limit.\n\item Depth must be anchored in a named principle; clarity requires stating the trade-off.\n\item Acknowledging where the reasoning breaks down is part of a complete answer.\n
-\end{itemize}}
-\clearpage
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-s30.png}}%
+\end{picture}}}
+\null\clearpage
