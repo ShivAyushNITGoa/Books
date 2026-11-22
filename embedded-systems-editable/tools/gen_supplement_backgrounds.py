@@ -164,37 +164,81 @@ def draw_arrow(pg, x0, y0, x1, y1, color=TEAL_DK):
         pg.draw_line(fitz.Point(x1, y1), fitz.Point(ax, ay), color=color, width=1.1)
 
 
-def draw_step_diagram(pg, num):
+def draw_step_diagram(pg, num, title=None, insight=None):
     dx0, dy0, dx1, dy1 = 40, DIAG_TOP, 555, DIAG_BOT
+    w = dx1 - dx0
+    h = dy1 - dy0
     blocks = DIAGRAMS.get(num, [("Block", 0, 0)])
+
+    # Opaque white background — covers the PNG panel label
+    pg.draw_rect(fitz.Rect(dx0, dy0, dx1, dy1), color=None, fill=WHITE, width=0)
+    # Outer border
+    pg.draw_rect(fitz.Rect(dx0, dy0, dx1, dy1), color=LIGHT_BOX2, fill=None, width=0.8)
+
+    # Title bar (navy strip)
+    title_h = 14
+    title_y = dy0 + 2
+    title_text = title or CHAPTER_TITLES.get(num, "")
+    if title_text:
+        pg.draw_rect(fitz.Rect(dx0, title_y, dx1, title_y + title_h), color=NAVY, fill=NAVY)
+        tfs = 6.5
+        while tfs > 5.0 and fitz.get_text_length(title_text, fontname='hebo', fontsize=tfs) > w - 8:
+            tfs -= 0.5
+        tw = fitz.get_text_length(title_text, fontname='hebo', fontsize=tfs)
+        pg.insert_text((dx0 + (w - tw) / 2, title_y + title_h - 4), title_text,
+                       fontname='hebo', fontsize=tfs, color=WHITE)
+        top_pad = title_h + 4
+    else:
+        top_pad = 4
+
+    # Insight footer
+    ins_h = 0
+    if insight:
+        ins_h = 11
+
+    # Step area
+    sa_y0 = dy0 + top_pad
+    sa_y1 = dy1 - 3 - ins_h
+    sa_x0 = dx0 + 4
+    sa_x1 = dx1 - 4
+    grid_w = sa_x1 - sa_x0
+    grid_h = sa_y1 - sa_y0
+
     rows = max(r for _, r, _ in blocks) + 1
     cols = max(c for _, _, c in blocks) + 1
-    pad = 8
-    gw = (dx1 - dx0) - 2 * pad
-    gh = (dy1 - dy0) - 2 * pad
-    cw = gw / cols
-    ch = gh / rows
-
-    pg.draw_rect(fitz.Rect(dx0, dy0, dx1, dy1), color=LIGHT_BOX2, fill=(0.975, 0.982, 0.988), width=0.8)
+    cell_w = grid_w / cols
+    cell_h = grid_h / rows
 
     pos = {}
     for i, (label, r, c) in enumerate(blocks):
-        bx0 = dx0 + pad + c * cw + cw * 0.08
-        bx1 = dx0 + pad + (c + 1) * cw - cw * 0.08
-        by0 = dy0 + pad + r * ch + ch * 0.15
-        by1 = dy0 + pad + (r + 1) * ch - ch * 0.10
+        bx0 = sa_x0 + c * cell_w + cell_w * 0.06
+        bx1 = sa_x0 + (c + 1) * cell_w - cell_w * 0.06
+        by0 = sa_y0 + r * cell_h + cell_h * 0.12
+        by1 = sa_y0 + (r + 1) * cell_h - cell_h * 0.12
         pos[i] = (bx0, by0, bx1, by1)
         pg.draw_rect(fitz.Rect(bx0, by0, bx1, by1), color=NAVY, fill=BOX_FILL, width=0.9)
-        pg.draw_rect(fitz.Rect(bx0 + 2, by0 + 2, bx0 + 13, by0 + 13), color=TEAL_DK, fill=TEAL_DK)
-        pg.insert_text((bx0 + 4, by0 + 11), str(i + 1), fontname='hebo', fontsize=6.5, color=WHITE)
+        # Top accent strip (teal)
+        pg.draw_rect(fitz.Rect(bx0, by0, bx1, by0 + 2), color=TEAL_DK, fill=TEAL_DK, width=0)
+        # Step number badge
+        badge_sz = min(9, (by1 - by0) * 0.28)
+        bx = bx0 + 3
+        by = by0 + (by1 - by0) / 2 - badge_sz / 2
+        pg.draw_rect(fitz.Rect(bx, by, bx + badge_sz, by + badge_sz),
+                     color=TEAL_DK, fill=TEAL_DK)
+        nfs = 6.0
+        ntw = fitz.get_text_length(str(i + 1), fontname='hebo', fontsize=nfs)
+        pg.insert_text((bx + (badge_sz - ntw) / 2, by + badge_sz - 2),
+                       str(i + 1), fontname='hebo', fontsize=nfs, color=WHITE)
+        # Label
+        label_x = bx + badge_sz + 4
+        label_w = bx1 - label_x - 3
         fs = 7.0
-        label_w = bx1 - bx0 - 16
         while fs > 5.5 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
             fs -= 0.5
-        tw = fitz.get_text_length(label, fontname='hebo', fontsize=fs)
-        pg.insert_text((bx0 + 9 + (label_w - tw) / 2, (by0 + by1) / 2 + fs * 0.35),
-                       label, fontname='hebo', fontsize=fs, color=TEXT_DARK)
+        pg.insert_text((label_x, by0 + (by1 - by0) * 0.42),
+                       label, fontname='hebo', fontsize=fs, color=NAVY)
 
+    # Arrows
     for i in range(len(blocks) - 1):
         src, dst = i, i + 1
         sx0, sy0, sx1, sy1 = pos[src]
@@ -205,6 +249,17 @@ def draw_step_diagram(pg, num):
             draw_arrow(pg, (sx0 + sx1) / 2, sy1, (bx0_ + bx1_) / 2, by0_)
         else:
             draw_arrow(pg, (sx0 + sx1) / 2, sy0, (bx0_ + bx1_) / 2, by1_)
+
+    # Insight footer
+    if insight:
+        ins_y = dy1 - ins_h + 7
+        pg.draw_rect(fitz.Rect(dx0, ins_y - 3, dx1, ins_y + ins_h - 3),
+                     color=LIGHT_BOX2, fill=LIGHT_BOX2, width=0.5)
+        ifs = 6.0
+        while ifs > 5.0 and fitz.get_text_length("Insight: " + insight, fontname='helv', fontsize=ifs) > w - 8:
+            ifs -= 0.5
+        pg.insert_text((dx0 + 5, ins_y + 2), "Insight: " + insight,
+                       fontname='helv', fontsize=ifs, color=TEXT_DARK)
 
 
 def draw_label_bar(pg, top, bot, text, bar_color, text_color):

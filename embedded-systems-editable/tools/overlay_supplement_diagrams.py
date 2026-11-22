@@ -23,12 +23,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_supplement_backgrounds import (
     DIAGRAMS, draw_step_diagram, DIAG_TOP, DIAG_BOT,
     NAVY, TEAL, TEAL_DK, LIGHT_BOX2, BOX_FILL, WHITE, TEXT_DARK,
+    CHAPTER_TITLES, SUPPLEMENT_CONTENT, load_supplement_content,
 )
+
+
+def get_insight(ch):
+    """Get a short insight from the supplement takeaways."""
+    sc = SUPPLEMENT_CONTENT.get(ch, {})
+    takeaways = sc.get('takeaways', [])
+    if takeaways and takeaways[0]:
+        # Take first 80 chars
+        t = takeaways[0]
+        return t[:80] + ('...' if len(t) > 80 else '')
+    return None
 
 
 def main():
     pdf_path = 'preview.pdf'
     doc = fitz.open(pdf_path)
+
+    # Load supplement content for titles and insights
+    load_supplement_content()
 
     # Build supplement page (chapter number) -> PDF page map from main.tex.
     # Count ALL \input lines (content + supplements) to get true PDF pages.
@@ -52,7 +67,9 @@ def main():
         # Draw the diagram in the panel area.
         # The panel background is already painted in the PNG; we draw
         # the diagram blocks on top as vector elements.
-        draw_step_diagram(pg, ch)
+        title = CHAPTER_TITLES.get(ch, "")
+        insight = get_insight(ch)
+        draw_step_diagram(pg, ch, title=title, insight=insight)
         count += 1
 
     doc.save('preview.pdf', incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
