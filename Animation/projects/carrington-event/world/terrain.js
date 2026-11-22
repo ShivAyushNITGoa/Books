@@ -35,6 +35,7 @@ export function corridorDistance(x,z){
  for(let i=1;i<TELEGRAPH_ROUTE.length;i++)d=Math.min(d,segmentDistance(x,z,[TELEGRAPH_ROUTE[i-1][0],TELEGRAPH_ROUTE[i-1][2]],[TELEGRAPH_ROUTE[i][0],TELEGRAPH_ROUTE[i][2]]));
  return d;
 }
+export const FARM_SITES=[[-69,-85],[-46,-160],[-20,-235],[-95,-330],[-130,-480],[1640,-680],[1430,-780],...Array.from({length:9},(_,k)=>[-650-k*48,890+k*30])];
 export function developmentMask(x,z){
  let m=1;
  for(const [name,p] of Object.entries(PLACES))if(name!=='space'){
@@ -47,11 +48,17 @@ export function developmentMask(x,z){
  for(let i=1;i<bridge.length;i++)m=Math.min(m,smooth((segmentDistance(x,z,bridge[i-1],bridge[i])-18)/30));
  return m;
 }
-export function elevation(x,z,coast=landAt(x,z)){
+function rawElevation(x,z,coast=landAt(x,z)){
  if(coast.distance<=0)return 0;
  const hills=(noise(x/230,z/230)*42+noise(x/79,z/79)*13+noise(x/27,z/27)*3);
  const peaks=180*Math.exp(-(((x+1900)/1150)**2)-(((z+650)/1150)**2))+150*Math.exp(-(((x+1100)/850)**2)-(((z-1540)/850)**2))+100*Math.exp(-(((x-2350)/950)**2)-(((z+1100)/1250)**2));
- return (hills+peaks)*smooth(coast.distance/100)*developmentMask(x,z);
+ return (hills+peaks)*smooth(coast.distance/100);
+}
+const FARM_GRADES=FARM_SITES.map(([x,z])=>[x,z,rawElevation(x,z)*developmentMask(x,z)]);
+export function elevation(x,z,coast=landAt(x,z)){
+ let height=rawElevation(x,z,coast)*developmentMask(x,z);
+ for(const [fx,fz,grade] of FARM_GRADES){const d=Math.hypot(x-fx,z-fz);if(d<63){const w=smooth((d-28)/35);height=grade*(1-w)+height*w;}}
+ return height;
 }
 export function surfaceHeight(x,z){return groundHeight(x,z)+elevation(x,z);}
 export const TERRAIN_QUALITY={nearCell:5,regionalCell:20,farCell:40,tileSize:320,textureSize:4096,worldBounds:[-5440,-5440,5120,3840]};

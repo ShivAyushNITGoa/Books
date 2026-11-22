@@ -23,6 +23,7 @@ export function makeHeavyHaul(parent){
   segment(fixed,0x743e32,[3.7,.87,z],[4.7,1.60,z],.20);
   box(fixed,0x743e32,[5.4,1.62,z],[2.0,.28,.35]);
  }
+ box(fixed,0x743e32,[6.0,1.70,0],[1.25,.18,2.10]);
  tube(fixed,0x354348,HAUL.kingpin,.09,.30);
  box(fixed,0x303f44,[7.75,.82,0],[6.7,.25,1.4]);
  const fifth=new T.Mesh(new T.CylinderGeometry(.50,.50,.09,24),rimMat);fifth.position.fromArray(HAUL.fifthWheel);fixed.add(fifth);
