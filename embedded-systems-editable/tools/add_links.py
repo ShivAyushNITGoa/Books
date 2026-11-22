@@ -296,6 +296,46 @@ def link_supplements(doc, fmap):
     return total
 
 
+def link_cover_contents(doc):
+    """Add a 'Contents' GoTo link on the cover page.
+
+    The cover page has no navigation; a clickable 'Contents' link lets
+    readers jump directly to the table of contents.
+    """
+    total = 0
+    cover = doc[0]
+    # Find the Contents page (page with 'CONTENTS' heading near start)
+    contents_page = None
+    for n in range(len(doc)):
+        text = doc[n].get_text()
+        if text.strip().startswith('CONTENTS'):
+            contents_page = n + 1
+            break
+    if contents_page is None:
+        return 0
+    # Draw a 'Contents' label at bottom-center of the cover and link it
+    label = "Contents"
+    font = 'helv'
+    fs = 9
+    tw = pymupdf.get_text_length(label, fontname=font, fontsize=fs)
+    tx = (cover.rect.width - tw) / 2
+    ty = cover.rect.height - 45
+    link_rect = pymupdf.Rect(tx - 10, ty - 3, tx + tw + 10, ty + 10)
+    try:
+        cover.insert_link({
+            "kind": pymupdf.LINK_GOTO,
+            "from": link_rect,
+            "page": contents_page - 1,
+            "to": pymupdf.Point(40, 60),
+        })
+        cover.insert_text((tx, ty), label, fontname=font, fontsize=fs,
+                          color=(0.05, 0.15, 0.25))
+        total += 1
+    except Exception:
+        pass
+    return total
+
+
 def main():
     doc = pymupdf.open(INPUT)
     fmap = build_folio_map(doc)
@@ -303,10 +343,11 @@ def main():
     n_uri = link_urls(doc)
     n_goto = link_contents(doc, fmap)
     n_supp = link_supplements(doc, fmap)
+    n_cov = link_cover_contents(doc)
     doc.save(TMP, garbage=4, deflate=True)
     doc.close()
     os.replace(TMP, INPUT)
-    print(f"added {n_uri} external URI links, {n_goto} internal GoTo links, {n_supp} supplement back-links")
+    print(f"added {n_uri} external URI links, {n_goto} internal GoTo links, {n_supp} supplement back-links, {n_cov} cover link")
 
 
 if __name__ == "__main__":
