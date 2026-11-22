@@ -139,6 +139,7 @@ def build_outline_entries():
     # ---- Modules and chapters ----
     # Build content-page -> PDF-page map from main.tex
     mapping = {}
+    supplement_map = {}  # 's01' -> PDF page
     pdf_idx = 0
     with open('main.tex') as f:
         for line in f:
@@ -146,9 +147,11 @@ def build_outline_entries():
             if m1:
                 pdf_idx += 1
                 mapping[int(m1.group(1))] = pdf_idx
+                continue
             m2 = re.search(r'input\{pages/page-s(\d+)\.tex\}', line)
             if m2:
                 pdf_idx += 1
+                supplement_map[f's{int(m2.group(1)):02d}'] = pdf_idx
 
     # For chapters 1-30, find the content page where the chapter starts.
     # These pages have section headings like "1.1 ..." "2.1 ..." etc.
@@ -233,6 +236,13 @@ def build_outline_entries():
                 else:
                     title = CH31_57_TITLES[ch]
                 entries.append((2, f"Chapter {ch} · {title}", ch_pdf))
+
+                # Add a sub-bookmark for the supplement page (if it exists)
+                supp_key = f's{ch:02d}'
+                if supp_key in supplement_map:
+                    supp_pdf = supplement_map[supp_key]
+                    if supp_pdf <= len(doc):
+                        entries.append((3, f"Deep Analysis Supplement", supp_pdf))
 
     # ---- Reference material ----
     # Find appendix and reference section start pages
