@@ -20,3 +20,19 @@ ffmpeg -i 01.mp3 -i 02.mp3 -i 03.mp3 -i 04.mp3 \
 ```
 
 The original script asserts that absence changes the other person's behavior and applies product scarcity concepts to relationships. Those outcomes are not guaranteed; consult the qualifications in the visual plan.
+
+## Video production
+
+`scene.js` defines fifteen authored, physically separate scene groups using Three.js dimensional stickfigures and perspective cameras. The visible canvas contains scene artwork and short editorial captions, not editor navigation or camera controls. Camera moves, poses and scene timings are procedural and approximate; they are not verified to match individual words. `sfx_mix.py` adds synthesized quiet effects without music to the already 1.15× narration; it does not apply a second speed change.
+
+To reproduce, install the repository's `editing/three-demo` dependencies plus Python `numpy`, `scipy` and `imageio-ffmpeg`. Place the linked narration at `media/narration_1.15x.mp3`, then run:
+
+```sh
+python3 Animation/projects/absence-scarcity-revised/sfx_mix.py
+node Animation/projects/absence-scarcity-revised/render.mjs --stills
+node Animation/projects/absence-scarcity-revised/render.mjs --benchmark
+node Animation/projects/absence-scarcity-revised/render.mjs
+python3 Animation/projects/absence-scarcity-revised/qa.py
+```
+
+The exporter uses 1440×2560 portrait, 30 fps, H.264 and AAC stereo; the render and media are ignored by Git. The 30-frame native-resolution benchmark took 24.465 seconds with no browser errors on the current machine (an estimated 54.6 minutes for 4,020 frames). Actual time and validation results are recorded after completion.
