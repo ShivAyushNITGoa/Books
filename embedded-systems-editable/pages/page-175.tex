@@ -1,0 +1,67 @@
+% Physical PDF page 175; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-175.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{336.534bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 44 | Design analysis and verification}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{430.191bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Ethernet, TCP/IP and Internet-connected embedded systems - worked reasoning, failure modes and review.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{148.788bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}TCP, UDP, security and lifecycle}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{481.848bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}TCP acknowledges data and retransmits lost segments, making reliable delivery convenient but potentially variable in time. UDP}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{502.180bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}avoids transport-level retransmission and preserves datagram boundaries, but the application must manage loss, duplicate messages}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{355.742bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}and ordering when needed. Neither choice alone makes an application secure or deterministic.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{481.899bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}For remote management, use authenticated sessions, confidentiality and integrity protections appropriate to the platform, unique}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{484.262bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}device identity, secure key storage, signed update images, anti-rollback policy and recoverable updates. Do not expose debug or}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{368.509bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}unauthenticated control ports to an untrusted network. Rate-limit and validate inbound commands.}}}%
+\put(50.000,649.140){\makebox(0,0)[l]{\resizebox{38.939bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Mechanism}}}%
+\put(211.688,649.140){\makebox(0,0)[l]{\resizebox{55.620bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design question}}}%
+\put(50.000,632.890){\makebox(0,0)[l]{\resizebox{79.866bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}DHCP / static addressing}}}%
+\put(211.688,632.890){\makebox(0,0)[l]{\resizebox{199.092bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}How does the node recover from missing or changed address?}}}%
+\put(50.000,616.490){\makebox(0,0)[l]{\resizebox{15.094bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}DNS}}}%
+\put(211.688,616.490){\makebox(0,0)[l]{\resizebox{168.497bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}What happens if the resolver or name is unavailable?}}}%
+\put(50.000,600.090){\makebox(0,0)[l]{\resizebox{56.035bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}TLS or equivalent}}}%
+\put(211.688,600.090){\makebox(0,0)[l]{\resizebox{189.554bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}How are certificates/keys provisioned, rotated and revoked?}}}%
+\put(50.000,583.690){\makebox(0,0)[l]{\resizebox{38.553bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}OTA update}}}%
+\put(211.688,583.690){\makebox(0,0)[l]{\resizebox{177.627bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}How is image integrity and rollback protection enforced?}}}%
+\put(50.000,567.290){\makebox(0,0)[l]{\resizebox{69.548bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Watchdog / reconnect}}}%
+\put(211.688,567.290){\makebox(0,0)[l]{\resizebox{135.886bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Can network retries starve real-time tasks?}}}%
+\put(50.000,550.890){\makebox(0,0)[l]{\resizebox{33.369bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Clock/time}}}%
+\put(211.688,550.890){\makebox(0,0)[l]{\resizebox{203.460bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}How are timestamps handled before trusted time is established?}}}%
+\put(56.000,524.640){\makebox(0,0)[l]{\resizebox{96.912bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Serialization lower bound}}}%
+\put(56.000,509.890){\makebox(0,0)[l]{\resizebox{482.259bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}A 1,500-byte payload on a 100 Mbit/s link requires 1500 x 8 / 100,000,000 = 120 us just for payload bits, before Ethernet framing, inter-frame}}}%
+\put(56.000,500.340){\makebox(0,0)[l]{\resizebox{460.916bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}gap, headers, switch queueing and application handling. For small control messages, processing and queueing may dominate payload}}}%
+\put(56.000,490.790){\makebox(0,0)[l]{\resizebox{43.067bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}serialization.}}}%
+\put(45.000,468.290){\makebox(0,0)[l]{\resizebox{110.220bp}{\height}{\fontsize{8.700bp}{10.440bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Check your understanding}}}%
+\put(49.000,457.040){\makebox(0,0)[l]{\resizebox{213.249bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}1. What does TCP guarantee and what does it not guarantee?}}}%
+\put(49.000,444.490){\makebox(0,0)[l]{\resizebox{227.447bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}2. Why should Internet disconnection not stop local safety control?}}}%
+\put(49.000,431.940){\makebox(0,0)[l]{\resizebox{254.564bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}3. Name four lifecycle security controls for connected embedded products.}}}%
+\put(45.000,409.140){\makebox(0,0)[l]{\resizebox{266.535bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | NETWORK ARCHITECTURE REVIEW}}}%
+\put(50.000,391.047){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,391.047){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,374.654){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Topology}}}%
+\put(176.319,374.654){\makebox(0,0)[l]{\resizebox{160.920bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Draw nodes, links, gateways and trust boundaries}}}%
+\put(50.000,358.111){\makebox(0,0)[l]{\resizebox{20.260bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Traffic}}}%
+\put(176.319,358.111){\makebox(0,0)[l]{\resizebox{189.691bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Specify payload, periodicity, bursts and maximum deadline}}}%
+\put(50.000,341.568){\makebox(0,0)[l]{\resizebox{48.236bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Fault response}}}%
+\put(176.319,341.568){\makebox(0,0)[l]{\resizebox{175.506bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define timeout, retry, duplicate and link-loss behaviour}}}%
+\put(50.000,325.025){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,325.025){\makebox(0,0)[l]{\resizebox{165.391bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Capture traces under load and during fault injection}}}%
+\put(56.000,300.775){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,286.025){\makebox(0,0)[l]{\resizebox{347.161bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Choose a network from electrical, timing, distance, energy, security and lifecycle constraints together.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}167}}}%
+\put(51.000,259.507){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(180.253,213.655){\makebox(0,0)[l]{\resizebox{55.494bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Application payload}}}%
+\put(179.014,190.655){\makebox(0,0)[l]{\resizebox{57.971bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}TCP / UDP segment}}}%
+\put(194.659,167.655){\makebox(0,0)[l]{\resizebox{26.682bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}IP packet}}}%
+\put(186.835,144.655){\makebox(0,0)[l]{\resizebox{42.330bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Ethernet frame}}}%
+\put(183.462,121.655){\makebox(0,0)[l]{\resizebox{49.075bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Physical symbols}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{252.796bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: IETF TCP/IP standards index | Open source}}}%
+\put(376.000,234.708){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,220.836){\makebox(0,0)[l]{\resizebox{83.845bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}TCP/IP encapsulation}}}%
+\put(376.000,183.796){\makebox(0,0)[l]{\resizebox{149.659bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Each layer adds its own header or framing. For}}}%
+\put(376.000,175.916){\makebox(0,0)[l]{\resizebox{164.477bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}bandwidth estimates, count bytes on the wire rather}}}%
+\put(376.000,168.037){\makebox(0,0)[l]{\resizebox{77.645bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}than only payload bytes.}}}%
+\end{picture}}}
+\null\clearpage

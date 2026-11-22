@@ -1,0 +1,83 @@
+% Physical PDF page 177; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-177.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{395.258bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 45 | USB 2.0: host, device and transfer types}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{336.141bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}USB is a host-managed peripheral bus with explicit endpoint and transfer semantics.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{124.500bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Topology and enumeration}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{486.132bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}USB 2.0 defines low-speed 1.5 Mbit/s, full-speed 12 Mbit/s and high-speed 480 Mbit/s signaling modes. Advertised link rate is not}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{493.238bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}application throughput. The host initiates transactions, discovers a newly attached device through enumeration, assigns an address}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{307.573bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}and reads descriptors to learn supported configurations, interfaces and endpoints.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{491.351bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A device function communicates through endpoints. Endpoint zero supports control transfers used for setup and enumeration. Bulk}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{503.600bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}transfers suit reliable high-volume data when bandwidth is available; interrupt transfers provide bounded polling opportunities for small}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{504.059bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}time-sensitive data; isochronous transfers reserve periodic bandwidth but generally do not retry corrupt payloads. “Interrupt transfer” is}}}%
+\put(45.000,657.790){\makebox(0,0)[l]{\resizebox{268.813bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}a USB transfer type, not a direct hardware interrupt from device to host.}}}%
+\put(54.000,636.390){\makebox(0,0)[l]{\resizebox{113.768bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}USB enumeration and data path}}}%
+\put(78.539,608.390){\makebox(0,0)[l]{\resizebox{41.177bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Attach / reset}}}%
+\put(174.362,608.390){\makebox(0,0)[l]{\resizebox{48.042bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Descriptor read}}}%
+\put(272.174,608.390){\makebox(0,0)[l]{\resizebox{50.928bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Address / config}}}%
+\put(373.239,608.390){\makebox(0,0)[l]{\resizebox{47.307bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Endpoint setup}}}%
+\put(478.452,611.890){\makebox(0,0)[l]{\resizebox{35.393bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Application}}}%
+\put(484.048,604.890){\makebox(0,0)[l]{\resizebox{24.200bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}transfer}}}%
+\put(50.000,558.240){\makebox(0,0)[l]{\resizebox{45.295bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Transfer type}}}%
+\put(166.213,558.240){\makebox(0,0)[l]{\resizebox{38.946bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Typical use}}}%
+\put(353.165,558.240){\makebox(0,0)[l]{\resizebox{58.802bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Delivery trade-off}}}%
+\put(50.000,541.990){\makebox(0,0)[l]{\resizebox{23.044bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Control}}}%
+\put(166.213,541.990){\makebox(0,0)[l]{\resizebox{83.455bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Enumeration/configuration}}}%
+\put(353.165,541.990){\makebox(0,0)[l]{\resizebox{90.212bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Structured request/response}}}%
+\put(50.000,525.590){\makebox(0,0)[l]{\resizebox{13.907bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bulk}}}%
+\put(166.213,525.590){\makebox(0,0)[l]{\resizebox{62.005bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Storage, log upload}}}%
+\put(353.165,525.590){\makebox(0,0)[l]{\resizebox{131.939bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Error recovery; bandwidth not guaranteed}}}%
+\put(50.000,509.190){\makebox(0,0)[l]{\resizebox{26.627bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Interrupt}}}%
+\put(166.213,509.190){\makebox(0,0)[l]{\resizebox{112.055bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}HID reports and small periodic data}}}%
+\put(353.165,509.190){\makebox(0,0)[l]{\resizebox{81.467bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Scheduled polling interval}}}%
+\put(50.000,492.790){\makebox(0,0)[l]{\resizebox{38.946bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Isochronous}}}%
+\put(166.213,492.790){\makebox(0,0)[l]{\resizebox{70.735bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Audio/video streaming}}}%
+\put(353.165,492.790){\makebox(0,0)[l]{\resizebox{121.185bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Timing/bandwidth prioritised over retry}}}%
+\put(56.000,466.540){\makebox(0,0)[l]{\resizebox{63.584bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Electrical design}}}%
+\put(56.000,451.790){\makebox(0,0)[l]{\resizebox{477.687bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Connector pinout, cable limits, VBUS current, inrush, ESD, device role and high-speed layout must follow the device and USB specification.}}}%
+\put(45.000,416.540){\makebox(0,0)[l]{\resizebox{219.546bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | USB INTERFACE REVIEW}}}%
+\put(50.000,398.447){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,398.447){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,382.054){\makebox(0,0)[l]{\resizebox{18.641bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Roles}}}%
+\put(176.319,382.054){\makebox(0,0)[l]{\resizebox{163.356bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Identify host, device, hub and power-provider roles}}}%
+\put(50.000,365.511){\makebox(0,0)[l]{\resizebox{39.725bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Speed/class}}}%
+\put(176.319,365.511){\makebox(0,0)[l]{\resizebox{184.017bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Verify enumeration speed and device-class requirements}}}%
+\put(50.000,348.968){\makebox(0,0)[l]{\resizebox{20.668bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Power}}}%
+\put(176.319,348.968){\makebox(0,0)[l]{\resizebox{181.596bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Check negotiated/allowed current and inrush constraints}}}%
+\put(50.000,332.425){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,332.425){\makebox(0,0)[l]{\resizebox{215.231bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Test enumeration, suspend/resume, disconnect and error recovery}}}%
+\put(56.000,308.175){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,293.425){\makebox(0,0)[l]{\resizebox{442.385bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}USB 2.0 specifies Low-Speed, Full-Speed and High-Speed modes; do not infer achieved throughput from nominal signalling rate.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}169}}}%
+\put(51.000,266.907){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(122.408,228.307){\makebox(0,0)[l]{\resizebox{13.890bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}SYNC}}}%
+\put(122.823,223.603){\makebox(0,0)[l]{\resizebox{13.060bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}8 bits}}}%
+\put(185.891,228.307){\makebox(0,0)[l]{\resizebox{8.335bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}PID}}}%
+\put(183.529,223.603){\makebox(0,0)[l]{\resizebox{13.060bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}8 bits}}}%
+\put(239.751,228.307){\makebox(0,0)[l]{\resizebox{14.440bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}ADDR}}}%
+\put(240.441,223.603){\makebox(0,0)[l]{\resizebox{13.060bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}7 bits}}}%
+\put(281.761,228.307){\makebox(0,0)[l]{\resizebox{13.890bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}ENDP}}}%
+\put(282.176,223.603){\makebox(0,0)[l]{\resizebox{13.060bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}4 bits}}}%
+\put(316.048,228.307){\makebox(0,0)[l]{\resizebox{13.610bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}CRC5}}}%
+\put(316.323,223.603){\makebox(0,0)[l]{\resizebox{13.060bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}5 bits}}}%
+\put(344.132,228.307){\makebox(0,0)[l]{\resizebox{10.560bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}EOP}}}%
+\put(342.882,223.603){\makebox(0,0)[l]{\resizebox{13.060bp}{\height}{\fontsize{5.000bp}{6.000bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}2 bits}}}%
+\put(87.425,190.539){\makebox(0,0)[l]{\resizebox{7.575bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\bfseries\upshape\color[HTML]{09304D}D+}}}%
+\put(87.269,172.539){\makebox(0,0)[l]{\resizebox{7.731bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\bfseries\upshape\color[HTML]{09304D}D?}}}%
+\put(99.812,102.898){\makebox(0,0)[l]{\resizebox{256.376bp}{\height}{\fontsize{5.200bp}{6.240bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Conceptual differential trace only. Exact bit stuffing, encoding and speed mode depend on USB signalling rules.}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{282.277bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: USB Implementers Forum specifications | Open source}}}%
+\put(376.000,242.107){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,228.235){\makebox(0,0)[l]{\resizebox{154.939bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}USB 2.0 token packet: fields plus signal}}}%
+\put(376.000,220.127){\makebox(0,0)[l]{\resizebox{24.600bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}timing}}}%
+\put(376.000,191.195){\makebox(0,0)[l]{\resizebox{163.267bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}The field strip and waveform are instructional, not a}}}%
+\put(376.000,183.315){\makebox(0,0)[l]{\resizebox{143.669bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}scope capture. The host schedules transfers;}}}%
+\put(376.000,175.436){\makebox(0,0)[l]{\resizebox{166.874bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}enumeration, packet identifiers, endpoint descriptors}}}%
+\put(376.000,167.556){\makebox(0,0)[l]{\resizebox{162.871bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}and CRC handling determine whether a device can}}}%
+\put(376.000,159.676){\makebox(0,0)[l]{\resizebox{66.046bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}operate on that host.}}}%
+\end{picture}}}
+\null\clearpage

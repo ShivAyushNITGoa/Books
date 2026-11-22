@@ -1,0 +1,67 @@
+% Physical PDF page 171; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-171.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{446.386bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 43 | CAN bus: arbitration, frames and fault handling}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{362.610bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}CAN is a message-oriented multi-master bus with priority arbitration and error confinement.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{142.309bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Dominant/recessive arbitration}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{504.526bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}CAN nodes listen while transmitting. During identifier arbitration, a dominant bit overwrites a recessive bit; a node that sends recessive}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{501.203bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}but observes dominant withdraws from arbitration without corrupting the winning frame. Lower numerical identifiers generally win over}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{485.172bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}higher identifiers when compared under the same base/extended arbitration rules. Arbitration is non-destructive, but a low-priority}}}%
+\put(45.000,696.490){\makebox(0,0)[l]{\resizebox{211.642bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}message can wait behind repeated higher-priority traffic.}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{505.276bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A CAN controller handles framing, bit stuffing where required, CRC, ACK checking, error signalling and transmit/receive error counters.}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{485.674bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Error-active, error-passive and bus-off states help contain a faulty node. The host must define what to do when a frame is absent,}}}%
+\put(45.000,657.790){\makebox(0,0)[l]{\resizebox{133.697bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}stale, invalid or repeatedly rejected.}}}%
+\put(54.000,636.390){\makebox(0,0)[l]{\resizebox{81.262bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}CAN node architecture}}}%
+\put(71.135,608.390){\makebox(0,0)[l]{\resizebox{55.984bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Application signal}}}%
+\put(175.451,608.390){\makebox(0,0)[l]{\resizebox{45.864bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CAN controller}}}%
+\put(272.353,608.390){\makebox(0,0)[l]{\resizebox{50.570bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CAN transceiver}}}%
+\put(377.929,608.390){\makebox(0,0)[l]{\resizebox{37.928bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Twisted pair}}}%
+\put(477.005,608.390){\makebox(0,0)[l]{\resizebox{38.285bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Other nodes}}}%
+\put(50.000,558.240){\makebox(0,0)[l]{\resizebox{61.990bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Field / mechanism}}}%
+\put(211.688,558.240){\makebox(0,0)[l]{\resizebox{28.607bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Purpose}}}%
+\put(50.000,541.990){\makebox(0,0)[l]{\resizebox{27.420bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Identifier}}}%
+\put(211.688,541.990){\makebox(0,0)[l]{\resizebox{246.382bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Message identity and arbitration priority, not necessarily a destination address}}}%
+\put(50.000,525.590){\makebox(0,0)[l]{\resizebox{39.740bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}DLC / length}}}%
+\put(211.688,525.590){\makebox(0,0)[l]{\resizebox{151.802bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Number of data bytes according to frame format}}}%
+\put(50.000,509.190){\makebox(0,0)[l]{\resizebox{15.487bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}CRC}}}%
+\put(211.688,509.190){\makebox(0,0)[l]{\resizebox{96.554bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Detect transmission corruption}}}%
+\put(50.000,492.790){\makebox(0,0)[l]{\resizebox{27.814bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}ACK slot}}}%
+\put(211.688,492.790){\makebox(0,0)[l]{\resizebox{181.202bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Any correctly receiving node may acknowledge the frame}}}%
+\put(50.000,476.390){\makebox(0,0)[l]{\resizebox{45.295bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Error counters}}}%
+\put(211.688,476.390){\makebox(0,0)[l]{\resizebox{116.037bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Track faults and influence error state}}}%
+\put(50.000,459.990){\makebox(0,0)[l]{\resizebox{52.052bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bus-off recovery}}}%
+\put(211.688,459.990){\makebox(0,0)[l]{\resizebox{177.206bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Controlled re-entry policy after excessive transmit errors}}}%
+\put(56.000,433.740){\makebox(0,0)[l]{\resizebox{91.128bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Classic CAN vs CAN FD}}}%
+\put(56.000,418.990){\makebox(0,0)[l]{\resizebox{472.083bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Classic CAN carries up to 8 data bytes per frame; CAN FD supports larger payloads and optional faster data phase. Do not assume every}}}%
+\put(56.000,409.440){\makebox(0,0)[l]{\resizebox{189.929bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}controller or transceiver in a network supports CAN FD.}}}%
+\put(45.000,381.640){\makebox(0,0)[l]{\resizebox{215.037bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | CAN NETWORK REVIEW}}}%
+\put(50.000,363.547){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,363.547){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,347.154){\makebox(0,0)[l]{\resizebox{29.989bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bit timing}}}%
+\put(176.319,347.154){\makebox(0,0)[l]{\resizebox{202.665bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Confirm nominal/data bit timing and sample point as applicable}}}%
+\put(50.000,330.611){\makebox(0,0)[l]{\resizebox{22.689bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Priority}}}%
+\put(176.319,330.611){\makebox(0,0)[l]{\resizebox{161.314bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Analyse worst-case arbitration and frame blocking}}}%
+\put(50.000,314.068){\makebox(0,0)[l]{\resizebox{44.983bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Physical layer}}}%
+\put(176.319,314.068){\makebox(0,0)[l]{\resizebox{215.647bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Check topology, termination, stub length and common-mode range}}}%
+\put(50.000,297.525){\makebox(0,0)[l]{\resizebox{19.859bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Faults}}}%
+\put(176.319,297.525){\makebox(0,0)[l]{\resizebox{204.678bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Test bus-off recovery, error counters and stale-command policy}}}%
+\put(56.000,273.275){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,258.525){\makebox(0,0)[l]{\resizebox{344.565bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}CAN arbitration priority is defined by identifier; system deadlines still require traffic and fault analysis.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}163}}}%
+\put(51.000,232.008){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(124.634,101.514){\makebox(0,0)[l]{\resizebox{153.731bp}{\height}{\fontsize{5.600bp}{6.720bp}\selectfont\bfseries\upshape\color[HTML]{09304D}MCP25625 CAN controller/transceiver development board}}}%
+\put(51.000,75.130){\makebox(0,0)[l]{\resizebox{235.320bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Image source: MikroElektronika product image; source terms apply  |  Open source page}}}%
+\put(368.000,207.208){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(368.000,193.336){\makebox(0,0)[l]{\resizebox{143.984bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}A complete CAN node is more than a}}}%
+\put(368.000,185.228){\makebox(0,0)[l]{\resizebox{39.639bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}connector}}}%
+\put(368.000,156.296){\makebox(0,0)[l]{\resizebox{163.656bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}This real board combines controller and transceiver}}}%
+\put(368.000,148.416){\makebox(0,0)[l]{\resizebox{160.063bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}functions behind an MCU-side SPI interface. It still}}}%
+\put(368.000,140.537){\makebox(0,0)[l]{\resizebox{160.869bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}needs correct bus topology, termination, bit timing,}}}%
+\put(368.000,132.657){\makebox(0,0)[l]{\resizebox{172.893bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}error-state handling and a defined message database.}}}%
+\end{picture}}}
+\null\clearpage

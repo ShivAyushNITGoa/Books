@@ -1,0 +1,80 @@
+% Physical PDF page 201; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-201.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{393.551bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 54 | Architectural design of an ink-jet printer}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{299.106bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Printhead timing, media motion and ink delivery must remain synchronised.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{138.506bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Drop-on-demand print system}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{484.228bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}An ink-jet printer turns a raster image into controlled droplet ejection. Thermal ink-jet designs use a heater pulse to form a vapour}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{496.061bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}bubble; piezoelectric designs deform a chamber mechanically. The correct pulse energy and timing depend on printhead technology}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{503.600bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}and manufacturer limits. The controller synchronises firing data with carriage or page motion, media feed, encoder position and nozzle}}}%
+\put(45.000,696.490){\makebox(0,0)[l]{\resizebox{25.517bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}health.}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{499.333bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A typical architecture includes host interface, raster/image processor, line buffers, printhead driver, carriage motor, paper-feed motor,}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{503.090bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}encoder, sensors, ink-level estimation, cleaning/parking mechanics and firmware. A hard real-time firing path is separated from slower}}}%
+\put(45.000,657.790){\makebox(0,0)[l]{\resizebox{138.898bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}UI, networking and job management.}}}%
+\put(54.000,636.390){\makebox(0,0)[l]{\resizebox{85.012bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Ink-jet data/control path}}}%
+\put(86.128,608.390){\makebox(0,0)[l]{\resizebox{26.000bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Host job}}}%
+\put(179.958,611.890){\makebox(0,0)[l]{\resizebox{36.849bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Raster / line}}}%
+\put(189.175,604.890){\makebox(0,0)[l]{\resizebox{18.415bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}buffer}}}%
+\put(279.581,608.390){\makebox(0,0)[l]{\resizebox{36.114bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Print timing}}}%
+\put(379.011,608.390){\makebox(0,0)[l]{\resizebox{35.763bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Head driver}}}%
+\put(474.201,611.890){\makebox(0,0)[l]{\resizebox{43.895bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Nozzle array +}}}%
+\put(486.755,604.890){\makebox(0,0)[l]{\resizebox{18.785bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}media}}}%
+\put(50.000,558.240){\makebox(0,0)[l]{\resizebox{38.145bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Subsystem}}}%
+\put(166.213,558.240){\makebox(0,0)[l]{\resizebox{38.939bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design role}}}%
+\put(353.165,558.240){\makebox(0,0)[l]{\resizebox{60.010bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Failure / evidence}}}%
+\put(50.000,541.990){\makebox(0,0)[l]{\resizebox{54.433bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Raster processor}}}%
+\put(166.213,541.990){\makebox(0,0)[l]{\resizebox{84.256bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Convert page to firing data}}}%
+\put(353.165,541.990){\makebox(0,0)[l]{\resizebox{143.050bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Colour/raster correctness and buffer overflow}}}%
+\put(50.000,525.590){\makebox(0,0)[l]{\resizebox{50.465bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Printhead driver}}}%
+\put(166.213,525.590){\makebox(0,0)[l]{\resizebox{98.556bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Generate selected firing pulses}}}%
+\put(353.165,525.590){\makebox(0,0)[l]{\resizebox{106.893bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Pulse amplitude/width within spec}}}%
+\put(50.000,509.190){\makebox(0,0)[l]{\resizebox{54.040bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Carriage position}}}%
+\put(166.213,509.190){\makebox(0,0)[l]{\resizebox{94.173bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Align nozzle firing with motion}}}%
+\put(353.165,509.190){\makebox(0,0)[l]{\resizebox{85.049bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Encoder error and banding}}}%
+\put(50.000,492.790){\makebox(0,0)[l]{\resizebox{34.978bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Paper feed}}}%
+\put(166.213,492.790){\makebox(0,0)[l]{\resizebox{83.848bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Advance media accurately}}}%
+\put(353.165,492.790){\makebox(0,0)[l]{\resizebox{94.973bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Skew, slip and feed-step error}}}%
+\put(50.000,476.390){\makebox(0,0)[l]{\resizebox{34.170bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Ink service}}}%
+\put(166.213,476.390){\makebox(0,0)[l]{\resizebox{99.750bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Estimate ink / clean / park head}}}%
+\put(353.165,476.390){\makebox(0,0)[l]{\resizebox{125.962bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Nozzle check and service-state tracking}}}%
+\put(56.000,450.140){\makebox(0,0)[l]{\resizebox{117.376bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Do not generalise pulse values}}}%
+\put(56.000,435.390){\makebox(0,0)[l]{\resizebox{481.546bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Heater/piezo drive waveforms, nozzle spacing and firing limits are printhead-specific. Use the actual printhead and driver specification; never}}}%
+\put(56.000,425.840){\makebox(0,0)[l]{\resizebox{131.378bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}infer a safe pulse from another printer.}}}%
+\put(45.000,398.040){\makebox(0,0)[l]{\resizebox{223.551bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | INK-JET PRINTER REVIEW}}}%
+\put(50.000,379.947){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,379.947){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,363.554){\makebox(0,0)[l]{\resizebox{18.233bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Firing}}}%
+\put(176.319,363.554){\makebox(0,0)[l]{\resizebox{149.981bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bound nozzle timing and waveform generation}}}%
+\put(50.000,347.011){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Motion}}}%
+\put(176.319,347.011){\makebox(0,0)[l]{\resizebox{149.171bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Synchronise carriage/encoder and media feed}}}%
+\put(50.000,330.468){\makebox(0,0)[l]{\resizebox{43.371bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Image quality}}}%
+\put(176.319,330.468){\makebox(0,0)[l]{\resizebox{199.033bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Test nozzle health, alignment, banding and colour registration}}}%
+\put(50.000,313.925){\makebox(0,0)[l]{\resizebox{30.798bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Recovery}}}%
+\put(176.319,313.925){\makebox(0,0)[l]{\resizebox{173.909bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Handle buffer underrun, paper jam and printhead fault}}}%
+\put(56.000,289.675){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,274.925){\makebox(0,0)[l]{\resizebox{251.968bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Print quality is coupled to mechanics, fluidics, firing timing and calibration.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(453.273,822.890){\makebox(0,0)[l]{\resizebox{102.003bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 5  |  SYSTEM DESIGN}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}193}}}%
+\put(51.000,248.407){\makebox(0,0)[l]{\resizebox{235.347bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 5  |  TOPIC-SPECIFIC TEACHING VISUAL  |  SYSTEM DESIGN}}}%
+\put(122.532,182.751){\makebox(0,0)[l]{\resizebox{35.935bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Ink chamber}}}%
+\put(110.592,213.615){\makebox(0,0)[l]{\resizebox{59.816bp}{\height}{\fontsize{5.200bp}{6.240bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Thermal / piezo actuator}}}%
+\put(178.475,125.802){\makebox(0,0)[l]{\resizebox{18.550bp}{\height}{\fontsize{5.300bp}{6.360bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Droplet}}}%
+\put(179.357,142.519){\makebox(0,0)[l]{\resizebox{16.785bp}{\height}{\fontsize{5.300bp}{6.360bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Nozzle}}}%
+\put(261.998,196.847){\makebox(0,0)[l]{\resizebox{44.004bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Printed dot row}}}%
+\put(219.095,167.423){\makebox(0,0)[l]{\resizebox{129.811bp}{\height}{\fontsize{5.400bp}{6.480bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Encoder position + raster data determine firing instant.}}}%
+\put(147.713,96.994){\makebox(0,0)[l]{\resizebox{123.573bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Schematic cross-section; real head mechanisms differ.}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{289.073bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: HP printer support and technical resources | Open source}}}%
+\put(376.000,223.607){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,209.735){\makebox(0,0)[l]{\resizebox{151.282bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Ink-jet head: chamber, actuator, nozzle}}}%
+\put(376.000,201.627){\makebox(0,0)[l]{\resizebox{44.649bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}and droplet}}}%
+\put(376.000,172.695){\makebox(0,0)[l]{\resizebox{159.660bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}The cross-section is conceptual. Real thermal and}}}%
+\put(376.000,164.815){\makebox(0,0)[l]{\resizebox{134.467bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}piezoelectric heads use different actuation}}}%
+\put(376.000,156.936){\makebox(0,0)[l]{\resizebox{153.245bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}mechanisms; the controller must align firing with}}}%
+\put(376.000,149.056){\makebox(0,0)[l]{\resizebox{164.880bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}carriage position and media advance to place drops}}}%
+\put(376.000,141.176){\makebox(0,0)[l]{\resizebox{72.043bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}on the intended pixels.}}}%
+\end{picture}}}
+\null\clearpage

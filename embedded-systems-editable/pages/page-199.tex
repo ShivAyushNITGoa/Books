@@ -1,0 +1,64 @@
+% Physical PDF page 199; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-199.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{336.534bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 53 | Design analysis and verification}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{330.138bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Architectural design of a set-top box - worked reasoning, failure modes and review.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{171.923bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Memory, throughput and secure boot}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{505.276bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Compressed bit rate understates decoded memory bandwidth. A video frame buffer can be large, and the decoder, compositor, display}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{476.663bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}controller and CPU may touch the same data. Use the SoC datasheet and format-specific memory calculation to size RAM and}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{229.126bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}bandwidth; include multi-buffering and intermediate surfaces.}}}%
+\put(50.000,687.840){\makebox(0,0)[l]{\resizebox{38.145bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Subsystem}}}%
+\put(211.688,687.840){\makebox(0,0)[l]{\resizebox{91.785bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Questions before selection}}}%
+\put(50.000,671.590){\makebox(0,0)[l]{\resizebox{46.110bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Input front end}}}%
+\put(211.688,671.590){\makebox(0,0)[l]{\resizebox{166.910bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Which RF standard, demodulation and signal range?}}}%
+\put(50.000,655.190){\makebox(0,0)[l]{\resizebox{44.116bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Codec engine}}}%
+\put(211.688,655.190){\makebox(0,0)[l]{\resizebox{195.503bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Which profile, resolution, frame rate, HDR and audio formats?}}}%
+\put(50.000,638.790){\makebox(0,0)[l]{\resizebox{25.819bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Memory}}}%
+\put(211.688,638.790){\makebox(0,0)[l]{\resizebox{159.352bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}How many simultaneous decoded/display buffers?}}}%
+\put(50.000,622.390){\makebox(0,0)[l]{\resizebox{21.464bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Output}}}%
+\put(211.688,622.390){\makebox(0,0)[l]{\resizebox{203.453bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Which HDMI/display modes, audio formats and copy protection?}}}%
+\put(50.000,605.990){\makebox(0,0)[l]{\resizebox{25.826bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Security}}}%
+\put(211.688,605.990){\makebox(0,0)[l]{\resizebox{208.272bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Secure boot, content protection, debug locking and signed update}}}%
+\put(50.000,589.590){\makebox(0,0)[l]{\resizebox{47.676bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Thermal/power}}}%
+\put(211.688,589.590){\makebox(0,0)[l]{\resizebox{203.067bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Worst-case decode load, enclosure temperature, standby power}}}%
+\put(56.000,563.340){\makebox(0,0)[l]{\resizebox{89.808bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Frame storage estimate}}}%
+\put(56.000,548.590){\makebox(0,0)[l]{\resizebox{485.925bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}An uncompressed 1920 x 1080 image at 4 bytes/pixel occupies 8,294,400 bytes, about 7.91 MiB. Three buffers require about 23.7 MiB before}}}%
+\put(56.000,539.040){\makebox(0,0)[l]{\resizebox{484.142bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}alignment, decoder reference frames, UI surfaces, audio and operating system. Real codecs have format-specific buffer requirements, so this}}}%
+\put(56.000,529.490){\makebox(0,0)[l]{\resizebox{111.553bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}is only a rough sizing illustration.}}}%
+\put(45.000,506.990){\makebox(0,0)[l]{\resizebox{110.220bp}{\height}{\fontsize{8.700bp}{10.440bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Check your understanding}}}%
+\put(49.000,495.740){\makebox(0,0)[l]{\resizebox{281.263bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}1. Why can decoded frame memory be much larger than the compressed stream?}}}%
+\put(49.000,483.190){\makebox(0,0)[l]{\resizebox{232.167bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}2. Which metrics matter for channel changing and playback quality?}}}%
+\put(49.000,470.640){\makebox(0,0)[l]{\resizebox{231.756bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}3. Why are debug ports and update verification part of architecture?}}}%
+\put(45.000,447.840){\makebox(0,0)[l]{\resizebox{221.058bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | SYSTEM-DESIGN REVIEW}}}%
+\put(50.000,429.747){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,429.747){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,413.354){\makebox(0,0)[l]{\resizebox{45.392bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Requirements}}}%
+\put(176.319,413.354){\makebox(0,0)[l]{\resizebox{222.130bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Every requirement has a unique ID, metric and acceptance threshold}}}%
+\put(50.000,396.811){\makebox(0,0)[l]{\resizebox{38.908bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Architecture}}}%
+\put(176.319,396.811){\makebox(0,0)[l]{\resizebox{200.237bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Blocks and interfaces trace to requirements and failure modes}}}%
+\put(50.000,380.268){\makebox(0,0)[l]{\resizebox{34.853bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Resources}}}%
+\put(176.319,380.268){\makebox(0,0)[l]{\resizebox{233.872bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}CPU, RAM, timing, bandwidth, power and thermal margins are budgeted}}}%
+\put(50.000,363.725){\makebox(0,0)[l]{\resizebox{36.071bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Verification}}}%
+\put(176.319,363.725){\makebox(0,0)[l]{\resizebox{184.418bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Tests include nominal, limit, fault and recovery conditions}}}%
+\put(56.000,339.475){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,324.725){\makebox(0,0)[l]{\resizebox{369.566bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}A system is not complete until nominal behaviour, faults, resources and release evidence are all reviewable.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(453.273,822.890){\makebox(0,0)[l]{\resizebox{102.003bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 5  |  SYSTEM DESIGN}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}191}}}%
+\put(51.000,298.208){\makebox(0,0)[l]{\resizebox{235.347bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 5  |  TOPIC-SPECIFIC TEACHING VISUAL  |  SYSTEM DESIGN}}}%
+\put(171.894,233.005){\makebox(0,0)[l]{\resizebox{72.211bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Broadcast / network input}}}%
+\put(182.390,210.005){\makebox(0,0)[l]{\resizebox{51.219bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Transport packets}}}%
+\put(173.408,187.005){\makebox(0,0)[l]{\resizebox{69.184bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Decoder + frame buffers}}}%
+\put(182.032,164.005){\makebox(0,0)[l]{\resizebox{51.936bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Audio / video sync}}}%
+\put(177.229,141.005){\makebox(0,0)[l]{\resizebox{61.542bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Display / audio output}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{265.002bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: Digital Video Broadcasting project | Open source}}}%
+\put(376.000,273.408){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,259.536){\makebox(0,0)[l]{\resizebox{115.727bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Video data path and buffering}}}%
+\put(376.000,222.496){\makebox(0,0)[l]{\resizebox{158.069bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Budget memory bandwidth and latency as well as}}}%
+\put(376.000,214.616){\makebox(0,0)[l]{\resizebox{166.889bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}codec compute. Frame buffers, decoding and output}}}%
+\put(376.000,206.737){\makebox(0,0)[l]{\resizebox{144.850bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}synchronisation can dominate memory traffic.}}}%
+\end{picture}}}
+\null\clearpage

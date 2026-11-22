@@ -1,0 +1,75 @@
+% Physical PDF page 188; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-188.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{362.536bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 50 | Design example: elevator controller}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{294.624bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Use a clear state machine, distributed calls and explicit safety boundaries.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{165.482bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}System boundary and requirements}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{475.235bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}An elevator control system receives hall calls, cabin selections, floor-position information, door-zone sensors, door obstruction,}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{498.874bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}motor/drive status and emergency inputs. It coordinates car movement, door control, call registration, indicators and diagnostics. The}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{493.697bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}example here is an educational control architecture; actual elevators require applicable lift codes, certified safety components and a}}}%
+\put(45.000,696.490){\makebox(0,0)[l]{\resizebox{86.462bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}qualified safety design.}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{505.003bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Separate service logic (which floor to serve and in what direction) from motion control and safety-related circuits. Safety functions such}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{505.276bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}as emergency stop, overspeed protection, door interlock and final limits must not depend solely on ordinary application scheduling or a}}}%
+\put(45.000,657.790){\makebox(0,0)[l]{\resizebox{489.439bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}network message. A normal controller reports and responds to safety-chain state, but it is not a replacement for the certified safety}}}%
+\put(45.000,646.890){\makebox(0,0)[l]{\resizebox{18.904bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}path.}}}%
+\put(54.000,625.490){\makebox(0,0)[l]{\resizebox{82.935bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Functional architecture}}}%
+\put(73.836,597.490){\makebox(0,0)[l]{\resizebox{50.583bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Hall / cabin calls}}}%
+\put(182.669,597.490){\makebox(0,0)[l]{\resizebox{31.427bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Scheduler}}}%
+\put(270.734,597.490){\makebox(0,0)[l]{\resizebox{53.807bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Motion command}}}%
+\put(375.852,597.490){\makebox(0,0)[l]{\resizebox{42.081bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Drive + motor}}}%
+\put(478.091,600.990){\makebox(0,0)[l]{\resizebox{36.114bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Floor / door}}}%
+\put(483.684,593.990){\makebox(0,0)[l]{\resizebox{24.928bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}sensors}}}%
+\put(50.000,547.340){\makebox(0,0)[l]{\resizebox{60.789bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Input / subsystem}}}%
+\put(166.213,547.340){\makebox(0,0)[l]{\resizebox{28.607bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Purpose}}}%
+\put(353.165,547.340){\makebox(0,0)[l]{\resizebox{48.863bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Fault handling}}}%
+\put(50.000,531.090){\makebox(0,0)[l]{\resizebox{74.710bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Floor position / encoder}}}%
+\put(166.213,531.090){\makebox(0,0)[l]{\resizebox{83.062bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Position and leveling state}}}%
+\put(353.165,531.090){\makebox(0,0)[l]{\resizebox{140.669bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Plausibility and sensor disagreement checks}}}%
+\put(50.000,514.690){\makebox(0,0)[l]{\resizebox{44.101bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Door interlock}}}%
+\put(166.213,514.690){\makebox(0,0)[l]{\resizebox{74.310bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Confirm safe door state}}}%
+\put(353.165,514.690){\makebox(0,0)[l]{\resizebox{153.782bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Prevent travel if required interlock is not satisfied}}}%
+\put(50.000,498.290){\makebox(0,0)[l]{\resizebox{37.745bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Drive status}}}%
+\put(166.213,498.290){\makebox(0,0)[l]{\resizebox{92.607bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Ready, fault, speed feedback}}}%
+\put(353.165,498.290){\makebox(0,0)[l]{\resizebox{118.425bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Controlled stop and diagnostic record}}}%
+\put(50.000,481.890){\makebox(0,0)[l]{\resizebox{47.676bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Hall/cabin calls}}}%
+\put(166.213,481.890){\makebox(0,0)[l]{\resizebox{54.440bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Demand to serve}}}%
+\put(353.165,481.890){\makebox(0,0)[l]{\resizebox{138.689bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Debounce and retain calls per requirements}}}%
+\put(50.000,465.490){\makebox(0,0)[l]{\resizebox{76.684bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Emergency / fire service}}}%
+\put(166.213,465.490){\makebox(0,0)[l]{\resizebox{75.111bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Special operating mode}}}%
+\put(353.165,465.490){\makebox(0,0)[l]{\resizebox{135.507bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Defined priority and code-driven procedure}}}%
+\put(56.000,439.240){\makebox(0,0)[l]{\resizebox{43.120bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Safety note}}}%
+\put(56.000,424.490){\makebox(0,0)[l]{\resizebox{484.576bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}The state machine below is pedagogical only. It does not specify safety integrity, code compliance, motion profiles or commissioning steps for}}}%
+\put(56.000,414.940){\makebox(0,0)[l]{\resizebox{31.442bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}a real lift.}}}%
+\put(45.000,387.140){\makebox(0,0)[l]{\resizebox{243.045bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | ELEVATOR-CONTROL REVIEW}}}%
+\put(50.000,369.047){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,369.047){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,352.654){\makebox(0,0)[l]{\resizebox{38.915bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}State model}}}%
+\put(176.319,352.654){\makebox(0,0)[l]{\resizebox{178.343bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Represent floor, direction, door and call states explicitly}}}%
+\put(50.000,336.111){\makebox(0,0)[l]{\resizebox{31.207bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Interlocks}}}%
+\put(176.319,336.111){\makebox(0,0)[l]{\resizebox{234.288bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Door locks, limits and emergency chain are independent safety functions}}}%
+\put(50.000,319.568){\makebox(0,0)[l]{\resizebox{36.078bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Scheduling}}}%
+\put(176.319,319.568){\makebox(0,0)[l]{\resizebox{195.343bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define direction/collective-service policy and starvation limits}}}%
+\put(50.000,303.025){\makebox(0,0)[l]{\resizebox{48.236bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Fault response}}}%
+\put(176.319,303.025){\makebox(0,0)[l]{\resizebox{211.176bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Test sensor contradictions, timeout, overload and power recovery}}}%
+\put(56.000,278.775){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,264.025){\makebox(0,0)[l]{\resizebox{472.975bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}The example is a supervisory control study, not a certified lift safety design; safety functions require applicable standards and independent}}}%
+\put(56.000,254.475){\makebox(0,0)[l]{\resizebox{42.648bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}engineering.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}180}}}%
+\put(51.000,227.958){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(143.302,101.514){\makebox(0,0)[l]{\resizebox{116.396bp}{\height}{\fontsize{5.600bp}{6.720bp}\selectfont\bfseries\upshape\color[HTML]{09304D}SN65HVD230 3.3 V CAN transceiver module}}}%
+\put(51.000,75.130){\makebox(0,0)[l]{\resizebox{188.976bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Image source: Product listing; source terms apply  |  Open source page}}}%
+\put(368.000,203.158){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(368.000,189.286){\makebox(0,0)[l]{\resizebox{169.068bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}CAN physical layer in a distributed elevator}}}%
+\put(368.000,181.178){\makebox(0,0)[l]{\resizebox{37.818bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}controller}}}%
+\put(368.000,152.246){\makebox(0,0)[l]{\resizebox{172.051bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}A transceiver converts controller-side TX/RX logic into}}}%
+\put(368.000,144.366){\makebox(0,0)[l]{\resizebox{172.857bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}CANH/CANL differential signalling; it does not perform}}}%
+\put(368.000,136.487){\makebox(0,0)[l]{\resizebox{152.453bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}arbitration or safety logic. Door interlocks, brake}}}%
+\put(368.000,128.607){\makebox(0,0)[l]{\resizebox{161.273bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}circuits and emergency stops require independent,}}}%
+\put(368.000,120.727){\makebox(0,0)[l]{\resizebox{103.241bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}appropriately certified treatment.}}}%
+\end{picture}}}
+\null\clearpage

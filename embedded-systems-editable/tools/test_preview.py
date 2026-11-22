@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for the current 170-page preview; requires PyMuPDF.
+"""Regression tests for the current 220-page preview; requires PyMuPDF.
 This cannot validate physical circuit safety, visual layouts, or licenses.
 """
 from fractions import Fraction
@@ -7,7 +7,7 @@ from pathlib import Path
 import pymupdf
 root = Path(__file__).resolve().parents[1]
 with pymupdf.open(root / 'preview.pdf') as pdf:
-    assert len(pdf) == 170
+    assert len(pdf) == 220
     assert all(abs(p.rect.width - 595.28) < 0.2 and abs(p.rect.height - 841.89) < 0.2 for p in pdf)
     checks = {
         22: ['PC; read varies by core'],
@@ -45,6 +45,16 @@ with pymupdf.open(root / 'preview.pdf') as pdf:
         123: ['measured numbers'],
         133: ['Peak rate excludes protocol overhead', 'Microstep is command resolution'],
         167: ['A0–A2/addressing'],
+        172: ['150/5000 + 150/10000 + 150/20000 = 0.0525'],
+        175: ['1500 x 8 / 100,000,000 = 120 us'],
+        178: ['10,000,000 x 8 / 12,000,000'],
+        180: ['(18 mA x 0.020 s + 0.020 mA x 1.98 s)/2 s'],
+        184: ['6,400 payload bytes/s'],
+        186: ['1.6 ms and leaves 0.4 ms margin'],
+        199: ['8,294,400 bytes'],
+        202: ['5,100 dots per line'],
+        205: ['4.35 MB'],
+        208: ['1,200/40 = 30 hours'],
     }
     for page, anchors in checks.items():
         text = ' '.join(pdf[page-1].get_text().split())
@@ -62,4 +72,4 @@ assert Fraction(2*15,16) == Fraction(15,8)
 assert (100 - 990) % 1000 == 110
 assert 20-1 == 19
 assert Fraction(2,10) < 1 and 2 > 1  # utilisation below one; C > deadline
-print('OK: 170-page PDF, selected corrected text and calculation regressions')
+print('OK: 220-page PDF, selected corrected text and calculation regressions')

@@ -1,0 +1,71 @@
+% Physical PDF page 181; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-181.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{337.319bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 47 | Fieldbus: PROFIBUS DP and PA}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{380.133bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Industrial fieldbuses combine communication rules with installation and device-profile discipline.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{100.802bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}DP versus PA context}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{504.509bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}PROFIBUS is an industrial fieldbus family used for communication between controllers and field devices. PROFIBUS DP is associated}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{504.994bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}with fast cyclic exchange between controllers and distributed I/O, commonly using an RS-485 physical layer. PROFIBUS PA is tailored}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{496.995bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}to process-instrumentation environments and uses the MBP physical layer, which can support bus power and design approaches for}}}%
+\put(45.000,696.490){\makebox(0,0)[l]{\resizebox{316.523bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}hazardous-area installations when the complete system is appropriately engineered.}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{495.091bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A fieldbus is more than a wire protocol: device identity, cyclic data layout, diagnostic records, parameterisation, profiles, engineering}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{498.865bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}tools and commissioning procedures matter. The device description (often GSD for DP systems) helps the engineering tool configure}}}%
+\put(45.000,657.790){\makebox(0,0)[l]{\resizebox{118.583bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}interoperable device behaviour.}}}%
+\put(54.000,636.390){\makebox(0,0)[l]{\resizebox{69.180bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}A fieldbus segment}}}%
+\put(79.260,608.390){\makebox(0,0)[l]{\resizebox{39.734bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}PLC / master}}}%
+\put(172.015,608.390){\makebox(0,0)[l]{\resizebox{52.734bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Segment coupler}}}%
+\put(270.549,608.390){\makebox(0,0)[l]{\resizebox{54.178bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Field instruments}}}%
+\put(369.986,611.890){\makebox(0,0)[l]{\resizebox{53.814bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Actuator / remote}}}%
+\put(392.557,604.890){\makebox(0,0)[l]{\resizebox{8.671bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}I/O}}}%
+\put(470.866,608.390){\makebox(0,0)[l]{\resizebox{50.564bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Diagnostics tool}}}%
+\put(50.000,558.240){\makebox(0,0)[l]{\resizebox{15.894bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Area}}}%
+\put(211.688,558.240){\makebox(0,0)[l]{\resizebox{67.546bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design implications}}}%
+\put(50.000,541.990){\makebox(0,0)[l]{\resizebox{29.408bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Topology}}}%
+\put(211.688,541.990){\makebox(0,0)[l]{\resizebox{187.166bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Follow the profile’s allowed segment and spur arrangement}}}%
+\put(50.000,525.590){\makebox(0,0)[l]{\resizebox{54.033bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Physical medium}}}%
+\put(211.688,525.590){\makebox(0,0)[l]{\resizebox{181.989bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}DP RS-485 differs from PA MBP; do not mix assumptions}}}%
+\put(50.000,509.190){\makebox(0,0)[l]{\resizebox{37.745bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Termination}}}%
+\put(211.688,509.190){\makebox(0,0)[l]{\resizebox{201.080bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Fit and position termination as required by the selected medium}}}%
+\put(50.000,492.790){\makebox(0,0)[l]{\resizebox{42.521bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Configuration}}}%
+\put(211.688,492.790){\makebox(0,0)[l]{\resizebox{196.310bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Match device address, GSD/profile, cyclic input/output lengths}}}%
+\put(50.000,476.390){\makebox(0,0)[l]{\resizebox{36.951bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Diagnostics}}}%
+\put(211.688,476.390){\makebox(0,0)[l]{\resizebox{185.185bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Map device and channel faults into the supervisory system}}}%
+\put(56.000,450.140){\makebox(0,0)[l]{\resizebox{66.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Industrial context}}}%
+\put(56.000,435.390){\makebox(0,0)[l]{\resizebox{462.628bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Process safety, intrinsic-safety certification, shield bonding and hazardous area rules require competent engineering and the applicable}}}%
+\put(56.000,425.840){\makebox(0,0)[l]{\resizebox{215.807bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}standards; a classroom topology is not an installation approval.}}}%
+\put(45.000,398.040){\makebox(0,0)[l]{\resizebox{191.547bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | FIELDBUS REVIEW}}}%
+\put(50.000,379.947){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,379.947){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,363.554){\makebox(0,0)[l]{\resizebox{20.668bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Profile}}}%
+\put(176.319,363.554){\makebox(0,0)[l]{\resizebox{197.414bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Match the device role, profile, baud rate and configuration file}}}%
+\put(50.000,347.011){\makebox(0,0)[l]{\resizebox{44.983bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Physical layer}}}%
+\put(176.319,347.011){\makebox(0,0)[l]{\resizebox{177.541bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Verify cable, termination, shielding and grounding rules}}}%
+\put(50.000,330.468){\makebox(0,0)[l]{\resizebox{34.036bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Cycle time}}}%
+\put(176.319,330.468){\makebox(0,0)[l]{\resizebox{178.365bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Account for device count, payload and diagnostic traffic}}}%
+\put(50.000,313.925){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,313.925){\makebox(0,0)[l]{\resizebox{180.786bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Run configuration, fault, replacement and recovery tests}}}%
+\put(56.000,289.675){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,274.925){\makebox(0,0)[l]{\resizebox{389.399bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Industrial-network commissioning should retain the configuration, node identity and tested cable/topology records.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}173}}}%
+\put(51.000,248.407){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(118.501,188.036){\makebox(0,0)[l]{\resizebox{7.158bp}{\height}{\fontsize{4.600bp}{5.520bp}\selectfont\bfseries\upshape\color[HTML]{09304D}3/B}}}%
+\put(167.501,141.036){\makebox(0,0)[l]{\resizebox{7.158bp}{\height}{\fontsize{4.600bp}{5.520bp}\selectfont\bfseries\upshape\color[HTML]{09304D}8/A}}}%
+\put(83.856,117.460){\makebox(0,0)[l]{\resizebox{116.449bp}{\height}{\fontsize{5.200bp}{6.240bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}9-pin PROFIBUS-style connector view (schematic)}}}%
+\put(270.294,195.260){\makebox(0,0)[l]{\resizebox{52.812bp}{\height}{\fontsize{5.400bp}{6.480bp}\selectfont\bfseries\upshape\color[HTML]{09304D}A / B differential pair}}}%
+\put(246.880,129.924){\makebox(0,0)[l]{\resizebox{99.641bp}{\height}{\fontsize{5.400bp}{6.480bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Terminate the two physical segment ends}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{278.215bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: PROFIBUS \& PROFINET International | Open source}}}%
+\put(376.000,223.607){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,209.735){\makebox(0,0)[l]{\resizebox{162.204bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}PROFIBUS connector and terminated bus}}}%
+\put(376.000,201.627){\makebox(0,0)[l]{\resizebox{33.718bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}segment}}}%
+\put(376.000,172.695){\makebox(0,0)[l]{\resizebox{158.061bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}The illustration distinguishes a physical connector}}}%
+\put(376.000,164.815){\makebox(0,0)[l]{\resizebox{154.872bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}from the line topology. For the actual installation,}}}%
+\put(376.000,156.936){\makebox(0,0)[l]{\resizebox{123.264bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}verify the connector pinout, cable type,}}}%
+\put(376.000,149.056){\makebox(0,0)[l]{\resizebox{164.081bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}shield/ground strategy, termination at both segment}}}%
+\put(376.000,141.176){\makebox(0,0)[l]{\resizebox{95.241bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}ends and total segment limits.}}}%
+\end{picture}}}
+\null\clearpage
