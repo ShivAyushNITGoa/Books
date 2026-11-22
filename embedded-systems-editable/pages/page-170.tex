@@ -1,0 +1,78 @@
+% Physical PDF page 170; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-170.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{336.534bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 42 | Design analysis and verification}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{370.629bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}SPI and serial communication interfaces (SCI) - worked reasoning, failure modes and review.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{142.299bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}SCI, UART, RS-232 and RS-485}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{481.390bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}UART is an asynchronous frame format commonly using start bit, data bits, optional parity and stop bit(s). A baud rate describes}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{479.494bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}symbols per second; for common binary UART signaling one symbol carries one bit, but application payload throughput is lower}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{437.011bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}because framing bits and idle gaps consume time. Both ends must agree on baud, framing, polarity and flow control.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{464.848bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}RS-232 defines a point-to-point single-ended electrical interface with voltage levels unlike MCU logic levels; use appropriate}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{483.778bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}transceivers and never connect true RS-232 voltage directly to a GPIO pin. RS-485 uses differential signaling intended for robust}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{493.680bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}multipoint buses when topology, cable, termination, biasing and direction turnaround are designed correctly. UART is logic/protocol;}}}%
+\put(45.000,657.790){\makebox(0,0)[l]{\resizebox{203.592bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}RS-232/RS-485 describe physical electrical signalling.}}}%
+\put(50.000,638.240){\makebox(0,0)[l]{\resizebox{29.801bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Interface}}}%
+\put(166.213,638.240){\makebox(0,0)[l]{\resizebox{58.802bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Topology / signal}}}%
+\put(353.165,638.240){\makebox(0,0)[l]{\resizebox{53.639bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design concern}}}%
+\put(50.000,621.990){\makebox(0,0)[l]{\resizebox{37.731bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}MCU UART}}}%
+\put(166.213,621.990){\makebox(0,0)[l]{\resizebox{57.214bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Logic-level TX/RX}}}%
+\put(353.165,621.990){\makebox(0,0)[l]{\resizebox{114.450bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Voltage domain, baud error, framing}}}%
+\put(50.000,605.590){\makebox(0,0)[l]{\resizebox{24.239bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}RS-232}}}%
+\put(166.213,605.590){\makebox(0,0)[l]{\resizebox{85.843bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Single-ended point-to-point}}}%
+\put(353.165,605.590){\makebox(0,0)[l]{\resizebox{131.939bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Level translation, cable capacitance, ESD}}}%
+\put(50.000,589.190){\makebox(0,0)[l]{\resizebox{24.239bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}RS-485}}}%
+\put(166.213,589.190){\makebox(0,0)[l]{\resizebox{102.109bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Differential, commonly multidrop}}}%
+\put(353.165,589.190){\makebox(0,0)[l]{\resizebox{186.765bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Termination at physical ends, bias and driver-enable timing}}}%
+\put(50.000,572.790){\makebox(0,0)[l]{\resizebox{69.133bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Hardware flow control}}}%
+\put(166.213,572.790){\makebox(0,0)[l]{\resizebox{73.509bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}RTS/CTS or equivalent}}}%
+\put(353.165,572.790){\makebox(0,0)[l]{\resizebox{101.330bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Avoid FIFO overrun or deadlock}}}%
+\put(56.000,546.540){\makebox(0,0)[l]{\resizebox{67.096bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}UART throughput}}}%
+\put(56.000,531.790){\makebox(0,0)[l]{\resizebox{466.953bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}For 8-N-1 framing, each 8-bit payload byte uses 10 bit-times (start + 8 data + stop). At 115,200 bit/s, the ideal byte rate is 11,520 bytes/s}}}%
+\put(56.000,522.240){\makebox(0,0)[l]{\resizebox{208.917bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}before protocol gaps, escaping, retries or software overhead.}}}%
+\put(45.000,499.740){\makebox(0,0)[l]{\resizebox{110.220bp}{\height}{\fontsize{8.700bp}{10.440bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Check your understanding}}}%
+\put(49.000,488.490){\makebox(0,0)[l]{\resizebox{106.392bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}1. What are CPOL and CPHA?}}}%
+\put(49.000,475.940){\makebox(0,0)[l]{\resizebox{207.165bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}2. Why must an MCU UART not connect directly to RS-232?}}}%
+\put(49.000,463.390){\makebox(0,0)[l]{\resizebox{240.785bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}3. Why should an RS-485 bus avoid star wiring unless designed for it?}}}%
+\put(45.000,440.590){\makebox(0,0)[l]{\resizebox{266.535bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | NETWORK ARCHITECTURE REVIEW}}}%
+\put(50.000,422.497){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,422.497){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,406.104){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Topology}}}%
+\put(176.319,406.104){\makebox(0,0)[l]{\resizebox{160.920bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Draw nodes, links, gateways and trust boundaries}}}%
+\put(50.000,389.561){\makebox(0,0)[l]{\resizebox{20.260bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Traffic}}}%
+\put(176.319,389.561){\makebox(0,0)[l]{\resizebox{189.691bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Specify payload, periodicity, bursts and maximum deadline}}}%
+\put(50.000,373.018){\makebox(0,0)[l]{\resizebox{48.236bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Fault response}}}%
+\put(176.319,373.018){\makebox(0,0)[l]{\resizebox{175.506bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define timeout, retry, duplicate and link-loss behaviour}}}%
+\put(50.000,356.475){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,356.475){\makebox(0,0)[l]{\resizebox{165.391bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Capture traces under load and during fault injection}}}%
+\put(56.000,332.225){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,317.475){\makebox(0,0)[l]{\resizebox{347.161bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Choose a network from electrical, timing, distance, energy, security and lifecycle constraints together.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}162}}}%
+\put(51.000,290.958){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(92.698,219.168){\makebox(0,0)[l]{\resizebox{25.083bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Property}}}%
+\put(186.956,219.168){\makebox(0,0)[l]{\resizebox{20.679bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}RS-232}}}%
+\put(289.717,219.168){\makebox(0,0)[l]{\resizebox{20.679bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}RS-485}}}%
+\put(92.234,201.264){\makebox(0,0)[l]{\resizebox{26.010bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Signalling}}}%
+\put(179.620,201.264){\makebox(0,0)[l]{\resizebox{35.352bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Single-ended}}}%
+\put(285.719,201.264){\makebox(0,0)[l]{\resizebox{28.674bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Differential}}}%
+\put(92.900,183.264){\makebox(0,0)[l]{\resizebox{24.678bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Topology}}}%
+\put(179.785,183.264){\makebox(0,0)[l]{\resizebox{35.022bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Point to point}}}%
+\put(281.051,183.264){\makebox(0,0)[l]{\resizebox{38.010bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Multi-drop bus}}}%
+\put(97.571,165.264){\makebox(0,0)[l]{\resizebox{15.336bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Noise}}}%
+\put(177.958,165.264){\makebox(0,0)[l]{\resizebox{38.676bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}More sensitive}}}%
+\put(259.043,165.264){\makebox(0,0)[l]{\resizebox{82.026bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Better common-mode rejection}}}%
+\put(87.899,147.264){\makebox(0,0)[l]{\resizebox{34.680bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Design focus}}}%
+\put(178.621,147.264){\makebox(0,0)[l]{\resizebox{37.350bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Voltage levels}}}%
+\put(276.215,147.264){\makebox(0,0)[l]{\resizebox{47.682bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Termination / bias}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{294.154bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: Texas Instruments RS-485 design resources | Open source}}}%
+\put(376.000,266.158){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,252.286){\makebox(0,0)[l]{\resizebox{105.272bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}SCI: RS-232 versus RS-485}}}%
+\put(376.000,215.246){\makebox(0,0)[l]{\resizebox{156.456bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}UART defines framing logic; RS-232 and RS-485}}}%
+\put(376.000,207.366){\makebox(0,0)[l]{\resizebox{126.454bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}define electrical signalling. They are not}}}%
+\put(376.000,199.487){\makebox(0,0)[l]{\resizebox{112.061bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}interchangeable voltage standards.}}}%
+\end{picture}}}
+\null\clearpage

@@ -1,0 +1,69 @@
+% Physical PDF page 146; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-146.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{496.790bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 33 | System architecture, thread creation and management}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{296.136bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}A thread is an execution context with a defined stack, priority and lifecycle.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{135.296bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Thread states and transitions}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{487.084bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A thread normally moves through states such as dormant, ready, running, blocked/waiting and terminated. A scheduler chooses a}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{474.802bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}ready thread according to the RTOS policy. Blocking on a semaphore, queue, delay or I/O event usually relinquishes the CPU;}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{437.495bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}busy-waiting does not. State names differ between kernels, so the vendor documentation defines the API semantics.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{502.180bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A thread needs a stack for return addresses, local variables, saved registers and nested calls. Stack size must account for worst-case}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{496.009bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}call depth, interrupt context (depending on architecture), library calls and compiler optimisation. Stack-watermark measurements are}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{271.201bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}useful during testing, but they are not by themselves a proof of all paths.}}}%
+\put(54.000,647.290){\makebox(0,0)[l]{\resizebox{87.952bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}A typical thread lifecycle}}}%
+\put(87.028,619.290){\makebox(0,0)[l]{\resizebox{24.199bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Created}}}%
+\put(188.629,619.290){\makebox(0,0)[l]{\resizebox{19.506bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Ready}}}%
+\put(284.459,619.290){\makebox(0,0)[l]{\resizebox{26.357bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Running}}}%
+\put(375.219,619.290){\makebox(0,0)[l]{\resizebox{43.349bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Blocked / wait}}}%
+\put(477.002,619.290){\makebox(0,0)[l]{\resizebox{38.292bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Ready again}}}%
+\put(50.000,569.140){\makebox(0,0)[l]{\resizebox{33.769bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Operation}}}%
+\put(166.213,569.140){\makebox(0,0)[l]{\resizebox{29.000bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Meaning}}}%
+\put(353.165,569.140){\makebox(0,0)[l]{\resizebox{45.689bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Common risk}}}%
+\put(50.000,552.890){\makebox(0,0)[l]{\resizebox{37.352bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Create/start}}}%
+\put(166.213,552.890){\makebox(0,0)[l]{\resizebox{168.490bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Allocate or assign control block/stack; make runnable}}}%
+\put(353.165,552.890){\makebox(0,0)[l]{\resizebox{106.085bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Insufficient RAM or invalid priority}}}%
+\put(50.000,536.490){\makebox(0,0)[l]{\resizebox{36.951bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Delay / wait}}}%
+\put(166.213,536.490){\makebox(0,0)[l]{\resizebox{75.897bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Block until time or event}}}%
+\put(353.165,536.490){\makebox(0,0)[l]{\resizebox{95.367bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Incorrect timeout assumptions}}}%
+\put(50.000,520.090){\makebox(0,0)[l]{\resizebox{54.047bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Suspend/resume}}}%
+\put(166.213,520.090){\makebox(0,0)[l]{\resizebox{101.723bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Explicitly stop/restart scheduling}}}%
+\put(353.165,520.090){\makebox(0,0)[l]{\resizebox{81.074bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Lost events or stuck state}}}%
+\put(50.000,503.690){\makebox(0,0)[l]{\resizebox{52.452bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Delete/terminate}}}%
+\put(166.213,503.690){\makebox(0,0)[l]{\resizebox{176.062bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}End execution and release owned resources as defined}}}%
+\put(353.165,503.690){\makebox(0,0)[l]{\resizebox{103.325bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Leaked mutex, buffer or callback}}}%
+\put(56.000,477.440){\makebox(0,0)[l]{\resizebox{43.568bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Design rule}}}%
+\put(56.000,462.690){\makebox(0,0)[l]{\resizebox{384.229bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Prefer event-driven blocking to polling loops. Each wait should specify timeout, cancellation and failure handling.}}}%
+\put(45.000,427.440){\makebox(0,0)[l]{\resizebox{237.042bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | THREAD-LIFECYCLE REVIEW}}}%
+\put(50.000,409.347){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,409.347){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,392.954){\makebox(0,0)[l]{\resizebox{18.240bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Stack}}}%
+\put(176.319,392.954){\makebox(0,0)[l]{\resizebox{216.026bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Set size from worst-case call depth and measured high-water mark}}}%
+\put(50.000,376.411){\makebox(0,0)[l]{\resizebox{22.689bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Priority}}}%
+\put(176.319,376.411){\makebox(0,0)[l]{\resizebox{135.395bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Map priority to consequence and deadline}}}%
+\put(50.000,359.868){\makebox(0,0)[l]{\resizebox{46.624bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}State changes}}}%
+\put(176.319,359.868){\makebox(0,0)[l]{\resizebox{199.427bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Document create, ready, block, resume and termination paths}}}%
+\put(50.000,343.325){\makebox(0,0)[l]{\resizebox{22.287bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Failure}}}%
+\put(176.319,343.325){\makebox(0,0)[l]{\resizebox{196.196bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Handle allocation failure, starvation and unexpected task exit}}}%
+\put(56.000,319.075){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,304.325){\makebox(0,0)[l]{\resizebox{404.093bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}A production task should have bounded work, a defined error path, and observable health without unbounded logging.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(394.623,822.890){\makebox(0,0)[l]{\resizebox{160.653bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 3  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}138}}}%
+\put(51.000,277.807){\makebox(0,0)[l]{\resizebox{294.847bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 3  |  TOPIC-SPECIFIC TEACHING VISUAL  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(62.023,181.113){\makebox(0,0)[l]{\resizebox{44.755bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Define purpose}}}%
+\put(129.783,181.113){\makebox(0,0)[l]{\resizebox{32.835bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Set stack +}}}%
+\put(136.301,174.777){\makebox(0,0)[l]{\resizebox{19.800bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}priority}}}%
+\put(187.824,181.113){\makebox(0,0)[l]{\resizebox{40.352bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Create thread}}}%
+\put(249.809,181.113){\makebox(0,0)[l]{\resizebox{39.983bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Ready / block}}}%
+\put(306.843,181.113){\makebox(0,0)[l]{\resizebox{49.513bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Monitor / recover}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{253.144bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: Zephyr thread documentation | Open source}}}%
+\put(376.000,253.007){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,239.136){\makebox(0,0)[l]{\resizebox{102.992bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Thread lifecycle and setup}}}%
+\put(376.000,202.095){\makebox(0,0)[l]{\resizebox{148.874bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Document each thread?s owner, stack budget,}}}%
+\put(376.000,194.215){\makebox(0,0)[l]{\resizebox{153.662bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}priority, blocking conditions and failure response}}}%
+\put(376.000,186.336){\makebox(0,0)[l]{\resizebox{45.626bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}before coding.}}}%
+\end{picture}}}
+\null\clearpage

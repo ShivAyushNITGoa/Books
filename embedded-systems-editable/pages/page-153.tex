@@ -1,0 +1,67 @@
+% Physical PDF page 153; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-153.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{271.891bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 35 | Extended design notes}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{424.170bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Synchronization: critical sections, mutexes and semaphores - additional analysis and verification evidence.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{153.629bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Synchronization design checklist}}}%
+\put(59.000,729.940){\makebox(0,0)[l]{\resizebox{250.255bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Document each shared object, its owner and the allowed readers/writers.}}}%
+\put(59.000,717.390){\makebox(0,0)[l]{\resizebox{261.896bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Specify whether an API may be called from an ISR and whether it can block.}}}%
+\put(59.000,704.840){\makebox(0,0)[l]{\resizebox{248.977bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Set finite maximum counts and queue lengths from a stated burst model.}}}%
+\put(59.000,692.290){\makebox(0,0)[l]{\resizebox{212.800bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define timeout behaviour and the safe state if acquisition fails.}}}%
+\put(59.000,679.740){\makebox(0,0)[l]{\resizebox{257.161bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Instrument longest mutex hold time and count timeout/deadlock assertions.}}}%
+\put(50.000,658.790){\makebox(0,0)[l]{\resizebox{56.421bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Review question}}}%
+\put(211.688,658.790){\makebox(0,0)[l]{\resizebox{70.735bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Acceptable evidence}}}%
+\put(50.000,642.540){\makebox(0,0)[l]{\resizebox{99.356bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Can the holder be pre-empted?}}}%
+\put(211.688,642.540){\makebox(0,0)[l]{\resizebox{110.475bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Known scheduler and mutex policy}}}%
+\put(50.000,626.140){\makebox(0,0)[l]{\resizebox{77.091bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Can a task wait forever?}}}%
+\put(211.688,626.140){\makebox(0,0)[l]{\resizebox{147.033bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bounded wait or explicit justified indefinite wait}}}%
+\put(50.000,609.740){\makebox(0,0)[l]{\resizebox{61.597bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Can the ISR block?}}}%
+\put(211.688,609.740){\makebox(0,0)[l]{\resizebox{153.396bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}No; only documented non-blocking ISR-safe API}}}%
+\put(50.000,593.340){\makebox(0,0)[l]{\resizebox{120.799bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Can priority inheritance fail to solve it?}}}%
+\put(211.688,593.340){\makebox(0,0)[l]{\resizebox{190.362bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Yes: nesting, unrelated locks and long I/O still need analysis}}}%
+\put(56.000,567.090){\makebox(0,0)[l]{\resizebox{59.136bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Exam summary}}}%
+\put(56.000,552.340){\makebox(0,0)[l]{\resizebox{487.275bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}A semaphore signals/counts; a mutex protects an owned resource; a critical section gives brief atomicity. Selection depends on semantics and}}}%
+\put(56.000,542.790){\makebox(0,0)[l]{\resizebox{84.436bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}API context, not naming.}}}%
+\put(45.000,514.990){\makebox(0,0)[l]{\resizebox{208.557bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | RTOS DESIGN REVIEW}}}%
+\put(50.000,496.897){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,496.897){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,480.504){\makebox(0,0)[l]{\resizebox{37.690bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Task model}}}%
+\put(176.319,480.504){\makebox(0,0)[l]{\resizebox{158.083bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Each thread has a clear responsibility and trigger}}}%
+\put(50.000,463.961){\makebox(0,0)[l]{\resizebox{16.205bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Time}}}%
+\put(176.319,463.961){\makebox(0,0)[l]{\resizebox{177.118bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Deadline, WCET and blocking assumptions are explicit}}}%
+\put(50.000,447.418){\makebox(0,0)[l]{\resizebox{41.344bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Coordination}}}%
+\put(176.319,447.418){\makebox(0,0)[l]{\resizebox{167.002bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Resource and message ownership are documented}}}%
+\put(50.000,430.875){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,430.875){\makebox(0,0)[l]{\resizebox{174.303bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Trace under peak load and inject missed events/faults}}}%
+\put(56.000,406.625){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,391.875){\makebox(0,0)[l]{\resizebox{357.508bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Real-time correctness includes both the computed result and delivery within the specified time envelope.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(394.623,822.890){\makebox(0,0)[l]{\resizebox{160.653bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 3  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}145}}}%
+\put(51.000,365.357){\makebox(0,0)[l]{\resizebox{294.847bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 3  |  TOPIC-SPECIFIC TEACHING VISUAL  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(86.418,331.990){\makebox(0,0)[l]{\resizebox{21.582bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Without}}}%
+\put(77.057,326.533){\makebox(0,0)[l]{\resizebox{30.943bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\bfseries\upshape\color[HTML]{09304D}inheritance}}}%
+\put(124.160,314.854){\makebox(0,0)[l]{\resizebox{29.679bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}L: owns lock}}}%
+\put(220.976,282.076){\makebox(0,0)[l]{\resizebox{25.049bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}H: blocked}}}%
+\put(204.619,249.298){\makebox(0,0)[l]{\resizebox{30.762bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}M: pre-empts}}}%
+\put(319.425,282.076){\makebox(0,0)[l]{\resizebox{17.150bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}H: runs}}}%
+\put(62.882,213.656){\makebox(0,0)[l]{\resizebox{45.118bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\bfseries\upshape\color[HTML]{09304D}With inheritance}}}%
+\put(124.160,196.520){\makebox(0,0)[l]{\resizebox{29.679bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}L: owns lock}}}%
+\put(180.476,163.742){\makebox(0,0)[l]{\resizebox{25.049bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}H: blocked}}}%
+\put(169.306,130.964){\makebox(0,0)[l]{\resizebox{47.388bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}L: inherits / releases}}}%
+\put(238.425,196.520){\makebox(0,0)[l]{\resizebox{17.150bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}H: runs}}}%
+\put(305.653,163.742){\makebox(0,0)[l]{\resizebox{17.694bp}{\height}{\fontsize{4.900bp}{5.880bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}M: runs}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{262.965bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: FreeRTOS mutex documentation | Open source}}}%
+\put(376.000,340.558){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,326.686){\makebox(0,0)[l]{\resizebox{147.198bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Priority inversion: baseline vs priority}}}%
+\put(376.000,318.578){\makebox(0,0)[l]{\resizebox{43.747bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}inheritance}}}%
+\put(376.000,289.646){\makebox(0,0)[l]{\resizebox{162.461bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}The upper chart shows a low-priority task holding a}}}%
+\put(376.000,281.766){\makebox(0,0)[l]{\resizebox{141.631bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}mutex while medium-priority work delays the}}}%
+\put(376.000,273.887){\makebox(0,0)[l]{\resizebox{154.037bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}high-priority task. Priority inheritance temporarily}}}%
+\put(376.000,266.007){\makebox(0,0)[l]{\resizebox{143.266bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}boosts the owner so the resource is released}}}%
+\put(376.000,258.127){\makebox(0,0)[l]{\resizebox{151.653bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}sooner; maximum lock time still needs a bound.}}}%
+\end{picture}}}
+\null\clearpage

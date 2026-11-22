@@ -1,0 +1,73 @@
+% Physical PDF page 154; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-154.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{424.642bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 36 | Message queues, pipes and event signalling}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{180.576bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Separate data transfer from resource locking.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{142.871bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Messages versus byte streams}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{475.737bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A message queue stores discrete items, usually in FIFO order, with fixed item size and finite capacity. A queue can decouple a}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{480.446bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}producer from a consumer and create explicit back-pressure. The queue’s capacity must be designed from the peak arrival rate,}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{352.852bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}maximum service delay and acceptable loss/latency; it is not simply “as large as RAM allows.”}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{491.335bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A pipe or stream buffer models an ordered sequence of bytes. It suits serial protocols and variable-length data but requires framing}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{479.987bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}rules so a receiver can identify message boundaries. Event flags/group bits represent conditions; a mailbox is often a single-slot}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{359.023bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}message or pointer exchange. Names and ISR behaviours vary across RTOS implementations.}}}%
+\put(54.000,647.290){\makebox(0,0)[l]{\resizebox{75.435bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Data and event paths}}}%
+\put(76.914,619.290){\makebox(0,0)[l]{\resizebox{44.427bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}ISR / producer}}}%
+\put(176.530,619.290){\makebox(0,0)[l]{\resizebox{43.706bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Queue or pipe}}}%
+\put(274.160,619.290){\makebox(0,0)[l]{\resizebox{46.956bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Consumer task}}}%
+\put(381.361,619.290){\makebox(0,0)[l]{\resizebox{31.064bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Validation}}}%
+\put(486.037,619.290){\makebox(0,0)[l]{\resizebox{20.221bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Action}}}%
+\put(50.000,569.140){\makebox(0,0)[l]{\resizebox{22.251bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Object}}}%
+\put(166.213,569.140){\makebox(0,0)[l]{\resizebox{61.175bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}What it transports}}}%
+\put(353.165,569.140){\makebox(0,0)[l]{\resizebox{31.002bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Use case}}}%
+\put(50.000,552.890){\makebox(0,0)[l]{\resizebox{50.872bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Message queue}}}%
+\put(166.213,552.890){\makebox(0,0)[l]{\resizebox{52.045bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Discrete records}}}%
+\put(353.165,552.890){\makebox(0,0)[l]{\resizebox{135.900bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Sensor samples with timestamp and status}}}%
+\put(50.000,536.490){\makebox(0,0)[l]{\resizebox{42.521bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Stream / pipe}}}%
+\put(166.213,536.490){\makebox(0,0)[l]{\resizebox{44.108bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bytes in order}}}%
+\put(353.165,536.490){\makebox(0,0)[l]{\resizebox{94.959bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}UART RX/TX framing pipeline}}}%
+\put(50.000,520.090){\makebox(0,0)[l]{\resizebox{35.371bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Event flags}}}%
+\put(166.213,520.090){\makebox(0,0)[l]{\resizebox{43.315bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Condition bits}}}%
+\put(353.165,520.090){\makebox(0,0)[l]{\resizebox{115.651bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Several independent readiness flags}}}%
+\put(50.000,503.690){\makebox(0,0)[l]{\resizebox{62.384bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Mailbox / single slot}}}%
+\put(166.213,503.690){\makebox(0,0)[l]{\resizebox{96.561bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Latest value or small message}}}%
+\put(353.165,503.690){\makebox(0,0)[l]{\resizebox{187.566bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Latest temperature where stale samples can be overwritten}}}%
+\put(50.000,487.290){\makebox(0,0)[l]{\resizebox{52.846bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Direct task notify}}}%
+\put(166.213,487.290){\makebox(0,0)[l]{\resizebox{94.194bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Lightweight event/count/value}}}%
+\put(353.165,487.290){\makebox(0,0)[l]{\resizebox{158.158bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}One-to-one ISR-to-task wake-up where supported}}}%
+\put(56.000,461.040){\makebox(0,0)[l]{\resizebox{72.472bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Back-pressure rule}}}%
+\put(56.000,446.290){\makebox(0,0)[l]{\resizebox{481.167bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}When the queue is full, define whether the producer blocks, drops newest, drops oldest, overwrites latest, or enters a fault state. Each option}}}%
+\put(56.000,436.740){\makebox(0,0)[l]{\resizebox{95.186bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}changes system semantics.}}}%
+\put(45.000,408.940){\makebox(0,0)[l]{\resizebox{282.033bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | INTER-TASK COMMUNICATION REVIEW}}}%
+\put(50.000,390.847){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,390.847){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,374.454){\makebox(0,0)[l]{\resizebox{26.350bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Payload}}}%
+\put(176.319,374.454){\makebox(0,0)[l]{\resizebox{156.063bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Size and type are bounded; ownership is explicit}}}%
+\put(50.000,357.911){\makebox(0,0)[l]{\resizebox{28.370bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Capacity}}}%
+\put(176.319,357.911){\makebox(0,0)[l]{\resizebox{188.889bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Queue depth covers burst and worst-case consumer delay}}}%
+\put(50.000,341.368){\makebox(0,0)[l]{\resizebox{28.771bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Overflow}}}%
+\put(176.319,341.368){\makebox(0,0)[l]{\resizebox{177.935bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define drop, overwrite, back-pressure or fault response}}}%
+\put(50.000,324.825){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,324.825){\makebox(0,0)[l]{\resizebox{186.044bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Test full/empty states, stale messages and reset recovery}}}%
+\put(56.000,300.575){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,285.825){\makebox(0,0)[l]{\resizebox{416.935bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}A message queue transfers discrete records; a pipe is typically a byte stream. Confirm the selected RTOS API semantics.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(394.623,822.890){\makebox(0,0)[l]{\resizebox{160.653bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 3  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}146}}}%
+\put(51.000,259.308){\makebox(0,0)[l]{\resizebox{294.847bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 3  |  TOPIC-SPECIFIC TEACHING VISUAL  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(78.502,171.227){\makebox(0,0)[l]{\resizebox{27.246bp}{\height}{\fontsize{5.700bp}{6.840bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Sample 17}}}%
+\put(155.752,171.227){\makebox(0,0)[l]{\resizebox{27.246bp}{\height}{\fontsize{5.700bp}{6.840bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Sample 18}}}%
+\put(233.002,171.227){\makebox(0,0)[l]{\resizebox{27.246bp}{\height}{\fontsize{5.700bp}{6.840bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Sample 19}}}%
+\put(310.252,171.227){\makebox(0,0)[l]{\resizebox{27.246bp}{\height}{\fontsize{5.700bp}{6.840bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Sample 20}}}%
+\put(76.390,235.228){\makebox(0,0)[l]{\resizebox{31.471bp}{\height}{\fontsize{5.500bp}{6.600bp}\selectfont\bfseries\upshape\color[HTML]{29639E}PRODUCER}}}%
+\put(307.834,94.610){\makebox(0,0)[l]{\resizebox{32.082bp}{\height}{\fontsize{5.500bp}{6.600bp}\selectfont\bfseries\upshape\color[HTML]{058A94}CONSUMER}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{263.313bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: FreeRTOS queue documentation | Open source}}}%
+\put(376.000,234.507){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,220.636){\makebox(0,0)[l]{\resizebox{82.484bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}FIFO message queue}}}%
+\put(376.000,183.595){\makebox(0,0)[l]{\resizebox{117.259bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Define queue capacity, payload size,}}}%
+\put(376.000,175.715){\makebox(0,0)[l]{\resizebox{165.262bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}producer/consumer rates and overflow policy. Silent}}}%
+\put(376.000,167.836){\makebox(0,0)[l]{\resizebox{124.452bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}drops can invalidate system behaviour.}}}%
+\end{picture}}}
+\null\clearpage

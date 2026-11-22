@@ -1,0 +1,69 @@
+% Physical PDF page 156; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-156.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{390.184bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 37 | Interrupts, timers and RTOS integration}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{302.157bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Keep the interrupt path short and move substantial work into thread context.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{153.619bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Top half and deferred processing}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{492.762bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}An ISR acknowledges or captures the hardware event, saves essential data, clears the peripheral condition according to the device}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{501.730bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}manual and signals a task. Substantial parsing, filtering, logging, allocation and network communication are usually deferred to thread}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{370.371bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}context. This reduces time spent at elevated interrupt priority and improves response predictability.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{488.988bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}The exact APIs depend on the RTOS and port. Some kernels provide ISR-specific queue/semaphore operations; others use event}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{496.026bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}mechanisms with different rules. A routine that may block is not suitable for ordinary ISR context. Do not assume every kernel API is}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{155.881bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}interrupt-safe simply because it compiles.}}}%
+\put(54.000,647.290){\makebox(0,0)[l]{\resizebox{85.417bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Interrupt-to-task pattern}}}%
+\put(76.550,619.290){\makebox(0,0)[l]{\resizebox{45.155bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Peripheral IRQ}}}%
+\put(175.805,619.290){\makebox(0,0)[l]{\resizebox{45.156bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Capture / clear}}}%
+\put(277.406,622.790){\makebox(0,0)[l]{\resizebox{40.463bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Signal kernel}}}%
+\put(288.066,615.790){\makebox(0,0)[l]{\resizebox{19.143bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}object}}}%
+\put(369.986,619.290){\makebox(0,0)[l]{\resizebox{53.814bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}High-priority task}}}%
+\put(467.970,619.290){\makebox(0,0)[l]{\resizebox{56.355bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Process / respond}}}%
+\put(50.000,569.140){\makebox(0,0)[l]{\resizebox{29.000bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Concern}}}%
+\put(211.688,569.140){\makebox(0,0)[l]{\resizebox{38.939bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design rule}}}%
+\put(50.000,552.890){\makebox(0,0)[l]{\resizebox{58.415bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Acknowledgement}}}%
+\put(211.688,552.890){\makebox(0,0)[l]{\resizebox{173.652bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Follow register semantics; clear only the intended flags}}}%
+\put(50.000,536.490){\makebox(0,0)[l]{\resizebox{25.039bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Latency}}}%
+\put(211.688,536.490){\makebox(0,0)[l]{\resizebox{148.641bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bound masking, nesting and handler execution}}}%
+\put(50.000,520.090){\makebox(0,0)[l]{\resizebox{42.121bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Data integrity}}}%
+\put(211.688,520.090){\makebox(0,0)[l]{\resizebox{172.451bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Use atomic capture, ring buffer or DMA ownership rule}}}%
+\put(50.000,503.690){\makebox(0,0)[l]{\resizebox{22.244bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Priority}}}%
+\put(211.688,503.690){\makebox(0,0)[l]{\resizebox{171.271bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Avoid starving kernel tick and other required interrupts}}}%
+\put(50.000,487.290){\makebox(0,0)[l]{\resizebox{30.194bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Recovery}}}%
+\put(211.688,487.290){\makebox(0,0)[l]{\resizebox{162.541bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Count overruns and detect missed/duplicate events}}}%
+\put(56.000,461.040){\makebox(0,0)[l]{\resizebox{74.232bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Hardware truth first}}}%
+\put(56.000,446.290){\makebox(0,0)[l]{\resizebox{480.244bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Read the MCU reference manual for pending-flag clear rules, DMA completion semantics and interrupt priority encoding. RTOS abstractions}}}%
+\put(56.000,436.740){\makebox(0,0)[l]{\resizebox{147.312bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}cannot repair incorrect peripheral handling.}}}%
+\put(45.000,408.940){\makebox(0,0)[l]{\resizebox{225.540bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | INTERRUPT-PATH REVIEW}}}%
+\put(50.000,390.847){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,390.847){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,374.454){\makebox(0,0)[l]{\resizebox{29.580bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}ISR work}}}%
+\put(176.319,374.454){\makebox(0,0)[l]{\resizebox{186.044bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Acknowledge source and capture minimum required state}}}%
+\put(50.000,357.911){\makebox(0,0)[l]{\resizebox{45.793bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Deferred work}}}%
+\put(176.319,357.911){\makebox(0,0)[l]{\resizebox{154.451bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Wake a task or use a bounded deferred handler}}}%
+\put(50.000,341.368){\makebox(0,0)[l]{\resizebox{25.540bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Latency}}}%
+\put(176.319,341.368){\makebox(0,0)[l]{\resizebox{203.467bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Measure entry, masking, higher-priority ISR and dispatch delay}}}%
+\put(50.000,324.825){\makebox(0,0)[l]{\resizebox{26.342bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Overrun}}}%
+\put(176.319,324.825){\makebox(0,0)[l]{\resizebox{142.272bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define missed-event detection and recovery}}}%
+\put(56.000,300.575){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,285.825){\makebox(0,0)[l]{\resizebox{353.625bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Do not call blocking RTOS APIs from an ISR unless the selected API explicitly supports its ISR context.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(394.623,822.890){\makebox(0,0)[l]{\resizebox{160.653bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 3  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}148}}}%
+\put(51.000,259.308){\makebox(0,0)[l]{\resizebox{294.847bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 3  |  TOPIC-SPECIFIC TEACHING VISUAL  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(71.382,171.863){\makebox(0,0)[l]{\resizebox{26.037bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}IRQ fires}}}%
+\put(126.575,171.863){\makebox(0,0)[l]{\resizebox{39.250bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Acknowledge}}}%
+\put(136.297,165.527){\makebox(0,0)[l]{\resizebox{19.807bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}source}}}%
+\put(183.979,171.863){\makebox(0,0)[l]{\resizebox{48.041bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Capture minimal}}}%
+\put(201.578,165.527){\makebox(0,0)[l]{\resizebox{12.844bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}data}}}%
+\put(250.548,171.863){\makebox(0,0)[l]{\resizebox{38.504bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Wake worker}}}%
+\put(309.226,171.863){\makebox(0,0)[l]{\resizebox{44.748bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Process in task}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{290.769bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: FreeRTOS interrupt management guidance | Open source}}}%
+\put(376.000,234.507){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,220.636){\makebox(0,0)[l]{\resizebox{92.955bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Top half / deferred work}}}%
+\put(376.000,183.595){\makebox(0,0)[l]{\resizebox{162.050bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Check which RTOS calls are legal at interrupt level}}}%
+\put(376.000,175.715){\makebox(0,0)[l]{\resizebox{143.662bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}and whether the API requires an ISR-specific}}}%
+\put(376.000,167.836){\makebox(0,0)[l]{\resizebox{23.609bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}variant.}}}%
+\end{picture}}}
+\null\clearpage
