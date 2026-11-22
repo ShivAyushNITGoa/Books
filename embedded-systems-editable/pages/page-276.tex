@@ -1,0 +1,58 @@
+% Physical PDF page 276; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-276.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{132.884bp}{\height}{\fontsize{10.323bp}{12.387bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,741.664){\makebox(0,0)[l]{\resizebox{493.105bp}{\height}{\fontsize{23.871bp}{28.645bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E24.4 RP2040: official SDK ADC read}}}%
+\put(40.000,713.276){\makebox(0,0)[l]{\resizebox{253.225bp}{\height}{\fontsize{23.871bp}{28.645bp}\selectfont\bfseries\upshape\color[HTML]{123C60}and PIO/DMA table}}}%
+\put(40.000,671.599){\makebox(0,0)[l]{\resizebox{501.901bp}{\height}{\fontsize{12.645bp}{15.174bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The Raspberry Pi pico-examples repository contains ADC, DMA, GPIO, I²C, PWM}}}%
+\put(40.000,654.825){\makebox(0,0)[l]{\resizebox{499.043bp}{\height}{\fontsize{12.645bp}{15.174bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and PIO examples. The ADC example initialises the ADC, configures GPIO26 as}}}%
+\put(40.000,638.050){\makebox(0,0)[l]{\resizebox{493.555bp}{\height}{\fontsize{12.645bp}{15.174bp}\selectfont\mdseries\upshape\color[HTML]{202A34}an analogue input, selects ADC input 0 and converts the result using a 12-bit,}}}%
+\put(40.000,621.276){\makebox(0,0)[l]{\resizebox{411.728bp}{\height}{\fontsize{12.645bp}{15.174bp}\selectfont\mdseries\upshape\color[HTML]{202A34}3.3 V assumption. The code below keeps that signal path visible.}}}%
+\put(40.000,595.469){\makebox(0,0)[l]{\resizebox{486.941bp}{\height}{\fontsize{12.645bp}{15.174bp}\selectfont\mdseries\upshape\color[HTML]{202A34}PIO examples demonstrate a different design choice: move deterministic pin}}}%
+\put(40.000,578.695){\makebox(0,0)[l]{\resizebox{493.593bp}{\height}{\fontsize{12.645bp}{15.174bp}\selectfont\mdseries\upshape\color[HTML]{202A34}protocol work to a state machine and use FIFOs/DMA to exchange blocks with}}}%
+\put(40.000,561.920){\makebox(0,0)[l]{\resizebox{456.947bp}{\height}{\fontsize{12.645bp}{15.174bp}\selectfont\mdseries\upshape\color[HTML]{202A34}the CPU. This reduces interrupt frequency but introduces state-machine}}}%
+\put(40.000,545.146){\makebox(0,0)[l]{\resizebox{281.887bp}{\height}{\fontsize{12.645bp}{15.174bp}\selectfont\mdseries\upshape\color[HTML]{202A34}program, FIFO and clock-divider verification.}}}%
+\put(52.903,450.178){\makebox(0,0)[l]{\resizebox{66.648bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{19384F}adc\_init();}}}%
+\put(52.903,438.049){\makebox(0,0)[l]{\resizebox{236.297bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{19384F}adc\_gpio\_init(26); adc\_select\_input(0);}}}%
+\put(52.903,425.920){\makebox(0,0)[l]{\resizebox{157.531bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{19384F}uint16\_t raw = adc\_read();}}}%
+\put(52.903,413.791){\makebox(0,0)[l]{\resizebox{242.356bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{19384F}float volts = raw * (3.3f / (1u <{}< 12));}}}%
+\put(46.710,376.629){\makebox(0,0)[l]{\resizebox{130.638bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Official example family}}}%
+\put(218.468,376.629){\makebox(0,0)[l]{\resizebox{123.915bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}What it demonstrates}}}%
+\put(390.227,376.629){\makebox(0,0)[l]{\resizebox{113.046bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}System-level lesson}}}%
+\put(46.710,355.210){\makebox(0,0)[l]{\resizebox{47.455bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}hello\_adc}}}%
+\put(218.468,355.209){\makebox(0,0)[l]{\resizebox{152.046bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Single conversion and voltage}}}%
+\put(218.468,342.564){\makebox(0,0)[l]{\resizebox{23.652bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}print}}}%
+\put(390.227,355.209){\makebox(0,0)[l]{\resizebox{139.485bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reference and code scaling}}}%
+\put(390.227,342.564){\makebox(0,0)[l]{\resizebox{83.456bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}are assumptions}}}%
+\put(46.710,321.145){\makebox(0,0)[l]{\resizebox{66.145bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}dma\_capture}}}%
+\put(218.468,321.145){\makebox(0,0)[l]{\resizebox{98.402bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ADC FIFO with DMA}}}%
+\put(390.227,321.144){\makebox(0,0)[l]{\resizebox{113.499bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Sample stream can be}}}%
+\put(390.227,308.499){\makebox(0,0)[l]{\resizebox{146.329bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}captured without per-sample}}}%
+\put(390.227,295.854){\makebox(0,0)[l]{\resizebox{48.018bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}CPU work}}}%
+\put(46.710,274.435){\makebox(0,0)[l]{\resizebox{86.525bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}pio\_i2c\_bus\_scan}}}%
+\put(218.468,274.435){\makebox(0,0)[l]{\resizebox{144.165bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}I²C transaction engine in PIO}}}%
+\put(390.227,274.435){\makebox(0,0)[l]{\resizebox{103.142bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Timing can be made}}}%
+\put(390.227,261.789){\makebox(0,0)[l]{\resizebox{66.155bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}deterministic}}}%
+\put(46.710,240.370){\makebox(0,0)[l]{\resizebox{122.687bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}pio\_quadrature\_encoder}}}%
+\put(218.468,240.370){\makebox(0,0)[l]{\resizebox{105.296bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Encoder count in PIO}}}%
+\put(390.227,240.370){\makebox(0,0)[l]{\resizebox{156.806bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Fast edges need hardware/stat}}}%
+\put(390.227,227.725){\makebox(0,0)[l]{\resizebox{108.194bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}e-machine ownership}}}%
+\put(46.710,206.305){\makebox(0,0)[l]{\resizebox{106.282bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}hello\_pwm / led\_fade}}}%
+\put(218.468,206.305){\makebox(0,0)[l]{\resizebox{129.843bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}PWM slice setup and duty}}}%
+\put(218.468,193.660){\makebox(0,0)[l]{\resizebox{35.468bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}update}}}%
+\put(390.227,206.305){\makebox(0,0)[l]{\resizebox{146.178bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Clock divider and wrap value}}}%
+\put(390.227,193.660){\makebox(0,0)[l]{\resizebox{122.869bp}{\height}{\fontsize{10.065bp}{12.078bp}\selectfont\mdseries\upshape\color[HTML]{24323F}set frequency/resolution}}}%
+\put(52.903,154.433){\makebox(0,0)[l]{\resizebox{481.957bp}{\height}{\fontsize{10.323bp}{12.387bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: A raw reading of 2048 maps to about 1.650 V under the stated 3.3 V ideal }}}%
+\put(52.903,141.530){\makebox(0,0)[l]{\resizebox{397.352bp}{\height}{\fontsize{10.323bp}{12.387bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}assumption; calibrate the actual ADC/reference path for measurement work.}}}%
+\put(52.903,98.949){\makebox(0,0)[l]{\resizebox{483.649bp}{\height}{\fontsize{10.323bp}{12.387bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Sources: https://github.com/raspberrypi/pico-examples/blob/master/adc/hello\_}}}%
+\put(52.903,86.046){\makebox(0,0)[l]{\resizebox{487.355bp}{\height}{\fontsize{10.323bp}{12.387bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}adc/hello\_adc.c and repository map https://github.com/raspberrypi/pico-examples. Raspberry }}}%
+\put(52.903,73.143){\makebox(0,0)[l]{\resizebox{446.787bp}{\height}{\fontsize{10.323bp}{12.387bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Pi examples carry their repository licence; verify SDK revision and board pin mapping.}}}%
+\put(102.511,498.637){\makebox(0,0)[l]{\resizebox{390.022bp}{\height}{\fontsize{7.450bp}{8.940bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: RP2040 ideal ADC conversion factor in the example=3.3/4096=0.805664 mV/count.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}268}}}%
+\end{picture}}}
+\null\clearpage

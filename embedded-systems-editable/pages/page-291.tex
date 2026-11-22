@@ -1,0 +1,54 @@
+% Physical PDF page 291; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-291.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{113.740bp}{\height}{\fontsize{8.836bp}{10.603bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,747.891){\makebox(0,0)[l]{\resizebox{503.776bp}{\height}{\fontsize{20.432bp}{24.519bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E28.3 Boot, field update and recovery state}}}%
+\put(40.000,723.594){\makebox(0,0)[l]{\resizebox{97.155bp}{\height}{\fontsize{20.432bp}{24.519bp}\selectfont\bfseries\upshape\color[HTML]{123C60}machine}}}%
+\put(40.000,687.920){\makebox(0,0)[l]{\resizebox{477.143bp}{\height}{\fontsize{10.823bp}{12.988bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A product-level embedded document must specify what happens before the application}}}%
+\put(40.000,673.562){\makebox(0,0)[l]{\resizebox{487.187bp}{\height}{\fontsize{10.823bp}{12.988bp}\selectfont\mdseries\upshape\color[HTML]{202A34}starts, during a firmware update and after a failed image or interrupted power event. The}}}%
+\put(40.000,659.204){\makebox(0,0)[l]{\resizebox{509.354bp}{\height}{\fontsize{10.823bp}{12.988bp}\selectfont\mdseries\upshape\color[HTML]{202A34}boot path should validate image metadata, authenticate or verify integrity as required, select}}}%
+\put(40.000,644.846){\makebox(0,0)[l]{\resizebox{464.133bp}{\height}{\fontsize{10.823bp}{12.988bp}\selectfont\mdseries\upshape\color[HTML]{202A34}a known-good image, record the reset reason and provide a bounded recovery route.}}}%
+\put(40.000,622.758){\makebox(0,0)[l]{\resizebox{508.066bp}{\height}{\fontsize{10.823bp}{12.988bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The state machine is intentionally platform-neutral. A secure-boot device, an MCU bootloader}}}%
+\put(40.000,608.400){\makebox(0,0)[l]{\resizebox{493.443bp}{\height}{\fontsize{10.823bp}{12.988bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and a wireless OTA product will implement different cryptographic and storage details, but}}}%
+\put(40.000,594.042){\makebox(0,0)[l]{\resizebox{293.717bp}{\height}{\fontsize{10.823bp}{12.988bp}\selectfont\mdseries\upshape\color[HTML]{202A34}the ownership and failure questions remain the same.}}}%
+\put(51.044,322.746){\makebox(0,0)[l]{\resizebox{140.023bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{19384F}if (!image\_valid(active)) \{}}}%
+\put(51.044,312.364){\makebox(0,0)[l]{\resizebox{321.534bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{19384F} if (image\_valid(golden)) boot(golden); else enter\_recovery();}}}%
+\put(51.044,301.983){\makebox(0,0)[l]{\resizebox{280.045bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{19384F}\} else if (update\_pending \&\& image\_valid(candidate)) \{}}}%
+\put(51.044,291.601){\makebox(0,0)[l]{\resizebox{191.883bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{19384F} commit\_candidate(); boot(candidate);}}}%
+\put(51.044,281.219){\makebox(0,0)[l]{\resizebox{5.186bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{19384F}\}}}}%
+\put(45.743,249.411){\makebox(0,0)[l]{\resizebox{26.094bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}State}}}%
+\put(217.502,249.411){\makebox(0,0)[l]{\resizebox{115.574bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Required record / check}}}%
+\put(389.260,249.411){\makebox(0,0)[l]{\resizebox{69.003bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Safe response}}}%
+\put(45.743,231.077){\makebox(0,0)[l]{\resizebox{24.448bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reset}}}%
+\put(217.502,231.077){\makebox(0,0)[l]{\resizebox{132.002bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reset cause, watchdog status,}}}%
+\put(217.502,220.254){\makebox(0,0)[l]{\resizebox{40.902bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}brownout}}}%
+\put(389.260,231.077){\makebox(0,0)[l]{\resizebox{139.738bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Do not assume application state}}}%
+\put(45.743,201.920){\makebox(0,0)[l]{\resizebox{35.389bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Validate}}}%
+\put(217.502,201.920){\makebox(0,0)[l]{\resizebox{104.082bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Header, length, version,}}}%
+\put(217.502,191.096){\makebox(0,0)[l]{\resizebox{61.690bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}CRC/signature}}}%
+\put(389.260,201.920){\makebox(0,0)[l]{\resizebox{148.164bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reject malformed or unauthorised}}}%
+\put(389.260,191.096){\makebox(0,0)[l]{\resizebox{26.835bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}image}}}%
+\put(45.743,172.763){\makebox(0,0)[l]{\resizebox{26.576bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Select}}}%
+\put(217.502,172.763){\makebox(0,0)[l]{\resizebox{155.684bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Active, candidate and golden image}}}%
+\put(217.502,161.939){\makebox(0,0)[l]{\resizebox{41.755bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}metadata}}}%
+\put(389.260,172.763){\makebox(0,0)[l]{\resizebox{104.970bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Boot known-good image}}}%
+\put(45.743,143.605){\makebox(0,0)[l]{\resizebox{33.838bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Commit}}}%
+\put(217.502,143.605){\makebox(0,0)[l]{\resizebox{151.575bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Power-fail-safe marker / monotonic}}}%
+\put(217.502,132.782){\makebox(0,0)[l]{\resizebox{31.556bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}version}}}%
+\put(389.260,143.605){\makebox(0,0)[l]{\resizebox{144.141bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Never erase the only recoverable}}}%
+\put(389.260,132.782){\makebox(0,0)[l]{\resizebox{26.835bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}image}}}%
+\put(45.743,114.448){\makebox(0,0)[l]{\resizebox{40.334bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Recovery}}}%
+\put(217.502,114.448){\makebox(0,0)[l]{\resizebox{141.599bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}UART/USB/CAN/service transport}}}%
+\put(389.260,114.448){\makebox(0,0)[l]{\resizebox{158.045bp}{\height}{\fontsize{8.615bp}{10.338bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Bounded access and clear indication}}}%
+\put(51.044,80.873){\makebox(0,0)[l]{\resizebox{480.371bp}{\height}{\fontsize{8.836bp}{10.603bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: test power removal at every erase/write/commit boundary. A bootloader is part of the safety }}}%
+\put(51.044,69.829){\makebox(0,0)[l]{\resizebox{320.448bp}{\height}{\fontsize{8.836bp}{10.603bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}and maintenance architecture, not merely a programming convenience.}}}%
+\put(45.595,361.960){\makebox(0,0)[l]{\resizebox{503.688bp}{\height}{\fontsize{8.950bp}{10.740bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Usable update storage ≥ active image + candidate image + metadata + recovery reserve.}}}%
+\put(38.000,413.030){\makebox(0,0)[l]{\resizebox{169.554bp}{\height}{\fontsize{5.900bp}{7.080bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure E28.3. Boot, update and recovery state path (conceptual).}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}283}}}%
+\end{picture}}}
+\null\clearpage

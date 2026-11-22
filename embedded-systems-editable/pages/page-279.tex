@@ -1,0 +1,61 @@
+% Physical PDF page 279; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-279.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{132.192bp}{\height}{\fontsize{10.269bp}{12.323bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,741.889){\makebox(0,0)[l]{\resizebox{494.646bp}{\height}{\fontsize{23.747bp}{28.496bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E25.2 Microchip MCP4725: fast-write}}}%
+\put(40.000,713.650){\makebox(0,0)[l]{\resizebox{408.065bp}{\height}{\fontsize{23.747bp}{28.496bp}\selectfont\bfseries\upshape\color[HTML]{123C60}frame and EEPROM distinction}}}%
+\put(40.000,672.189){\makebox(0,0)[l]{\resizebox{505.654bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The MCP4725 uses an I²C slave address with fixed device-code bits and address}}}%
+\put(40.000,655.502){\makebox(0,0)[l]{\resizebox{493.980bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34}selection, followed by command/data bytes. A fast DAC-register write updates}}}%
+\put(40.000,638.815){\makebox(0,0)[l]{\resizebox{508.686bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34}the output without writing EEPROM; the EEPROM command is a separate, slower}}}%
+\put(40.000,622.128){\makebox(0,0)[l]{\resizebox{510.019bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and endurance-limited operation. Keeping those operations separate is essential}}}%
+\put(40.000,605.442){\makebox(0,0)[l]{\resizebox{160.450bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34}for waveform generation.}}}%
+\put(40.000,579.769){\makebox(0,0)[l]{\resizebox{511.202bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The code below shows the common three-data-byte fast update framing used by}}}%
+\put(40.000,563.083){\makebox(0,0)[l]{\resizebox{510.900bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34}many Arduino-style drivers. The I²C library adds the address and ACK timing; the}}}%
+\put(107.816,546.396){\makebox(0,0)[l]{\resizebox{301.943bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34} command fields decide what each byte means.}}}%
+\put(52.836,451.921){\makebox(0,0)[l]{\resizebox{174.791bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{19384F}uint16\_t d = 2048u \& 0x0FFFu;}}}%
+\put(52.836,439.855){\makebox(0,0)[l]{\resizebox{283.282bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{19384F}Wire.beginTransmission(0x60); // A0 low example}}}%
+\put(52.836,427.790){\makebox(0,0)[l]{\resizebox{301.364bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{19384F}Wire.write(0x40); // write DAC register, no EEPROM}}}%
+\put(52.836,415.724){\makebox(0,0)[l]{\resizebox{295.337bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{19384F}Wire.write(d >{}> 4); Wire.write((d \& 0x0Fu) <{}< 4);}}}%
+\put(52.836,403.658){\makebox(0,0)[l]{\resizebox{138.628bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{19384F}Wire.endTransmission();}}}%
+\put(46.675,366.690){\makebox(0,0)[l]{\resizebox{87.676bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Command class}}}%
+\put(175.494,366.690){\makebox(0,0)[l]{\resizebox{71.687bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}DAC register}}}%
+\put(304.313,366.690){\makebox(0,0)[l]{\resizebox{47.197bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}EEPROM}}}%
+\put(433.131,366.690){\makebox(0,0)[l]{\resizebox{20.875bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Use}}}%
+\put(46.675,345.382){\makebox(0,0)[l]{\resizebox{52.614bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Fast mode}}}%
+\put(175.494,345.382){\makebox(0,0)[l]{\resizebox{42.622bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Updated}}}%
+\put(304.313,345.382){\makebox(0,0)[l]{\resizebox{13.616bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}No}}}%
+\put(433.131,345.382){\makebox(0,0)[l]{\resizebox{113.277bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Highest-rate set-point/}}}%
+\put(433.131,332.802){\makebox(0,0)[l]{\resizebox{93.613bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}waveform updates}}}%
+\put(46.675,311.495){\makebox(0,0)[l]{\resizebox{93.623bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Write DAC register}}}%
+\put(175.494,311.495){\makebox(0,0)[l]{\resizebox{42.622bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Updated}}}%
+\put(304.313,311.495){\makebox(0,0)[l]{\resizebox{13.616bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}No}}}%
+\put(433.131,311.495){\makebox(0,0)[l]{\resizebox{106.769bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Normal register write}}}%
+\put(433.131,298.915){\makebox(0,0)[l]{\resizebox{107.480bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}with power-down bits}}}%
+\put(46.675,277.607){\makebox(0,0)[l]{\resizebox{108.541bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Write DAC + EEPROM}}}%
+\put(175.494,277.607){\makebox(0,0)[l]{\resizebox{42.622bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Updated}}}%
+\put(304.313,277.607){\makebox(0,0)[l]{\resizebox{17.491bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Yes}}}%
+\put(433.131,277.607){\makebox(0,0)[l]{\resizebox{112.306bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Power-up default/calib}}}%
+\put(433.131,265.028){\makebox(0,0)[l]{\resizebox{67.331bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ration setting}}}%
+\put(46.675,243.720){\makebox(0,0)[l]{\resizebox{25.611bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Read}}}%
+\put(175.494,243.720){\makebox(0,0)[l]{\resizebox{98.739bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reports status/data}}}%
+\put(304.313,243.720){\makebox(0,0)[l]{\resizebox{49.410bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Readback}}}%
+\put(433.131,243.720){\makebox(0,0)[l]{\resizebox{59.872bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Verify code,}}}%
+\put(433.131,231.141){\makebox(0,0)[l]{\resizebox{83.611bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}power-down and}}}%
+\put(433.131,218.561){\makebox(0,0)[l]{\resizebox{55.918bp}{\height}{\fontsize{10.012bp}{12.015bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ready/busy}}}%
+\put(52.836,179.540){\makebox(0,0)[l]{\resizebox{460.180bp}{\height}{\fontsize{10.269bp}{12.323bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: Code 2048 at VDD=3.3 V gives approximately 1.650 V under the ideal }}}%
+\put(52.836,166.704){\makebox(0,0)[l]{\resizebox{385.310bp}{\height}{\fontsize{10.269bp}{12.323bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}code-bin model; output buffer/load and offset change the measured value.}}}%
+\put(52.836,124.345){\makebox(0,0)[l]{\resizebox{356.813bp}{\height}{\fontsize{10.269bp}{12.323bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Source: Microchip MCP4725 data sheet, Sections 6–7: }}}%
+\put(52.836,111.509){\makebox(0,0)[l]{\resizebox{489.580bp}{\height}{\fontsize{10.269bp}{12.323bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/Da}}}%
+\put(52.836,98.673){\makebox(0,0)[l]{\resizebox{487.167bp}{\height}{\fontsize{10.269bp}{12.323bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}taSheets/MCP4725-12-Bit-Digital-to-Analog-Converter-with-EEPROM-Memory-DS20002039F.pd}}}%
+\put(52.836,85.836){\makebox(0,0)[l]{\resizebox{478.510bp}{\height}{\fontsize{10.269bp}{12.323bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}f. The code pattern is an educational adaptation; confirm address pins, command mode and }}}%
+\put(52.836,73.000){\makebox(0,0)[l]{\resizebox{111.633bp}{\height}{\fontsize{10.269bp}{12.323bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}EEPROM write timing.}}}%
+\put(40.000,544.380){\makebox(0,0)[l]{\resizebox{63.211bp}{\height}{\fontsize{12.579bp}{15.095bp}\selectfont\mdseries\upshape\color[HTML]{202A34}datasheet}}}%
+\put(94.720,505.391){\makebox(0,0)[l]{\resizebox{405.460bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Ideal MCP4725 code step≈VDD/4096; at 3.3 V, 1 LSB≈0.8057}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}271}}}%
+\end{picture}}}
+\null\clearpage

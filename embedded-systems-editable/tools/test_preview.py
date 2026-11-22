@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for the current 270-page preview; requires PyMuPDF.
+"""Regression tests for the current 320-page preview; requires PyMuPDF.
 This cannot validate physical circuit safety, visual layouts, or licenses.
 """
 from fractions import Fraction
@@ -7,7 +7,7 @@ from pathlib import Path
 import pymupdf
 root = Path(__file__).resolve().parents[1]
 with pymupdf.open(root / 'preview.pdf') as pdf:
-    assert len(pdf) == 270
+    assert len(pdf) == 320
     assert all(abs(p.rect.width - 595.28) < 0.2 and abs(p.rect.height - 841.89) < 0.2 for p in pdf)
     checks = {
         22: ['PC; read varies by core'],
@@ -85,6 +85,25 @@ with pymupdf.open(root / 'preview.pdf') as pdf:
         265: ['5×2048/4096=2.5'],
         268: ['28.8 Mbit/s', '0.8057 mV'],
         269: ['5.31 mW', '1900 B'],
+        271: ['1.024/4.096×65536=16384', '84M/(84×25k)=40', '5.0−6.7=−1.7'],
+        274: ['raw×5000/1023', 'raw>>2'],
+        275: ['64 samples at 16 kS/s', '4 ms'],
+        276: ['3.3/4096=0.805664'],
+        278: ['4.096/65536=62.5', '1/860=1.1628'],
+        279: ['VDD/4096', '1.650 V'],
+        280: ['5+32−1=36'],
+        281: ['100M/20k=5000', '100 MHz/4096'],
+        282: ['14×9=126', '315'],
+        285: ['(code×3300+2047)/4095'],
+        286: ['2×128×2=512', '4000000/10=400,000'],
+        287: ['4096×16/100=655.36'],
+        289: ['3.82 ms', '1.18 ms'],
+        290: ['(5−3.3)×0.12=0.204'],
+        296: ['0.25²×0.1=6.25'],
+        298: ['100-bit frame', '200'],
+        300: ['125M×4=500'],
+        317: ['fosc/(4096×(prescale+1))'],
+        318: ['VREF/(5×RSENSE)'],
     }
     for page, anchors in checks.items():
         text = ' '.join(pdf[page-1].get_text().split())
@@ -102,4 +121,4 @@ assert Fraction(2*15,16) == Fraction(15,8)
 assert (100 - 990) % 1000 == 110
 assert 20-1 == 19
 assert Fraction(2,10) < 1 and 2 > 1  # utilisation below one; C > deadline
-print('OK: 270-page PDF, selected corrected text and calculation regressions')
+print('OK: 320-page PDF, selected corrected text and calculation regressions')

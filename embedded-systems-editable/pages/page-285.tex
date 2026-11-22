@@ -1,0 +1,45 @@
+% Physical PDF page 285; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-285.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{152.557bp}{\height}{\fontsize{11.851bp}{14.221bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,735.264){\makebox(0,0)[l]{\resizebox{457.996bp}{\height}{\fontsize{27.405bp}{32.886bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E27.2 Unit-testable converter}}}%
+\put(40.000,702.674){\makebox(0,0)[l]{\resizebox{351.663bp}{\height}{\fontsize{27.405bp}{32.886bp}\selectfont\bfseries\upshape\color[HTML]{123C60}and timer scaling code}}}%
+\put(40.000,654.826){\makebox(0,0)[l]{\resizebox{435.635bp}{\height}{\fontsize{14.517bp}{17.421bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Separating scaling from hardware access makes embedded}}}%
+\put(40.000,635.568){\makebox(0,0)[l]{\resizebox{482.671bp}{\height}{\fontsize{14.517bp}{17.421bp}\selectfont\mdseries\upshape\color[HTML]{202A34}numerical code testable on a desktop. The function below uses an}}}%
+\put(40.000,616.311){\makebox(0,0)[l]{\resizebox{463.363bp}{\height}{\fontsize{14.517bp}{17.421bp}\selectfont\mdseries\upshape\color[HTML]{202A34}integer endpoint convention for a 12-bit, 3.3 V ADC and returns}}}%
+\put(40.000,597.053){\makebox(0,0)[l]{\resizebox{460.968bp}{\height}{\fontsize{14.517bp}{17.421bp}\selectfont\mdseries\upshape\color[HTML]{202A34}millivolts. A unit test can exercise zero, midpoint, full scale and}}}%
+\put(40.000,577.795){\makebox(0,0)[l]{\resizebox{282.245bp}{\height}{\fontsize{14.517bp}{17.421bp}\selectfont\mdseries\upshape\color[HTML]{202A34}out-of-range handling without a board.}}}%
+\put(40.000,548.168){\makebox(0,0)[l]{\resizebox{474.382bp}{\height}{\fontsize{14.517bp}{17.421bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The test convention must be documented. If the application uses}}}%
+\put(40.000,528.910){\makebox(0,0)[l]{\resizebox{485.589bp}{\height}{\fontsize{14.517bp}{17.421bp}\selectfont\mdseries\upshape\color[HTML]{202A34}VREF/4096 bin width instead of endpoint mapping to VREF at code}}}%
+\put(40.000,509.652){\makebox(0,0)[l]{\resizebox{337.614bp}{\height}{\fontsize{14.517bp}{17.421bp}\selectfont\mdseries\upshape\color[HTML]{202A34}4095, the formula and expected tests change.}}}%
+\put(54.814,400.624){\makebox(0,0)[l]{\resizebox{222.588bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{19384F}uint32\_t adc\_mV(uint16\_t code) \{}}}%
+\put(54.814,386.699){\makebox(0,0)[l]{\resizebox{222.588bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{19384F} if (code > 4095u) code = 4095u;}}}%
+\put(54.814,372.775){\makebox(0,0)[l]{\resizebox{340.838bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{19384F} return ((uint32\_t)code * 3300u + 2047u) / 4095u;}}}%
+\put(54.814,358.850){\makebox(0,0)[l]{\resizebox{6.956bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{19384F}\}}}}%
+\put(54.814,344.925){\makebox(0,0)[l]{\resizebox{368.661bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{19384F}assert(adc\_mV(0) == 0); assert(adc\_mV(2048) >= 1649);}}}%
+\put(54.814,331.000){\makebox(0,0)[l]{\resizebox{201.720bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{19384F}assert(adc\_mV(4095) == 3300);}}}%
+\put(47.703,288.337){\makebox(0,0)[l]{\resizebox{73.510bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Test vector}}}%
+\put(305.341,288.337){\makebox(0,0)[l]{\resizebox{210.744bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Expected endpoint-scaled result}}}%
+\put(47.703,263.746){\makebox(0,0)[l]{\resizebox{49.650bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0 counts}}}%
+\put(305.341,263.746){\makebox(0,0)[l]{\resizebox{30.181bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0 mV}}}%
+\put(47.703,239.156){\makebox(0,0)[l]{\resizebox{71.696bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}2048 counts}}}%
+\put(305.341,239.156){\makebox(0,0)[l]{\resizebox{61.910bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}≈1650 mV}}}%
+\put(47.703,214.565){\makebox(0,0)[l]{\resizebox{71.696bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}4095 counts}}}%
+\put(305.341,214.565){\makebox(0,0)[l]{\resizebox{52.227bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}3300 mV}}}%
+\put(47.703,189.974){\makebox(0,0)[l]{\resizebox{71.696bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}4096 counts}}}%
+\put(305.341,189.974){\makebox(0,0)[l]{\resizebox{122.571bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Clamped to 3300 mV}}}%
+\put(47.703,165.384){\makebox(0,0)[l]{\resizebox{120.480bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Known 1.000 V input}}}%
+\put(305.341,165.384){\makebox(0,0)[l]{\resizebox{219.318bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Measured code and error recorded on}}}%
+\put(305.341,150.866){\makebox(0,0)[l]{\resizebox{54.884bp}{\height}{\fontsize{11.555bp}{13.866bp}\selectfont\mdseries\upshape\color[HTML]{24323F}hardware}}}%
+\put(54.814,105.833){\makebox(0,0)[l]{\resizebox{464.034bp}{\height}{\fontsize{11.851bp}{14.221bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: test overflow, calibration coefficients, negative signed sensors }}}%
+\put(54.814,91.020){\makebox(0,0)[l]{\resizebox{479.227bp}{\height}{\fontsize{11.851bp}{14.221bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}and reference tolerance separately. A passing software unit test does not prove }}}%
+\put(54.814,76.206){\makebox(0,0)[l]{\resizebox{195.030bp}{\height}{\fontsize{11.851bp}{14.221bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}ADC INL/noise or PCB grounding.}}}%
+\put(44.773,455.322){\makebox(0,0)[l]{\resizebox{505.390bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Rounded integer result=(code×3300+2047)/4095 for a 12-bit endpoint model.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}277}}}%
+\end{picture}}}
+\null\clearpage
