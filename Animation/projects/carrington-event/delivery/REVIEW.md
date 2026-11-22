@@ -11,7 +11,9 @@
 
 ## Actual manual review so far
 
-All 51 frozen-source native stills (six sheets) were inspected. Short orbital-descent and heavy-hauler clips were decoded and inspected at six samples per second. These preflight views caught and corrected artificial farm pits, harbour palm proximity, blocking settlement dressing and incomplete gooseneck support. Final compressed-file review sheets and all-frame overview evidence are generated under ignored `Animation/output/carrington-event/`; manual inspection of those final-file sheets must be recorded separately, not inferred from successful automated checks.
+All 51 frozen-source native stills (six sheets) were inspected. Short orbital-descent and heavy-hauler clips were decoded and inspected at six samples per second. These preflight views caught and corrected artificial farm pits, harbour palm proximity, blocking settlement dressing and incomplete gooseneck support. After finishing, all six chapter-review sheets (51 samples) and all ten 2.5-second overview sheets (114 samples) from the actual final compressed MP4 were inspected. Large evidence remains under ignored `Animation/output/carrington-event/`. This sampled final-file inspection is separate from the successful automated checks.
+
+Residual visual limits are visible: compressed scale transfers can pass through sparse ocean/sky/land views, some oblique signs or wall edges crop, and a few approaches are close to facades or rooftops. The sample around 225 seconds partly obscures the hauler behind foreground roofs during its departure. These are not hidden by the passing continuity metrics. No claim is made that every transfer now has ideal cinematic pacing or that the expanded stylized world meets user aesthetic approval.
 
 ## Limits
 
