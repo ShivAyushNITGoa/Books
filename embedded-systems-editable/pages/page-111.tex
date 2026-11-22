@@ -1,0 +1,38 @@
+% Physical PDF page 111; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-111.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{62.397bp}{\height}{\fontsize{10.664bp}{12.797bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 2}}}%
+\put(40.000,740.233){\makebox(0,0)[l]{\resizebox{475.003bp}{\height}{\fontsize{24.661bp}{29.594bp}\selectfont\bfseries\upshape\color[HTML]{123C60}24.4 RTL example and verification}}}%
+\put(40.000,667.848){\makebox(0,0)[l]{\resizebox{478.792bp}{\height}{\fontsize{13.064bp}{15.677bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A synchronous counter illustrates the FPGA mental model: on each rising}}}%
+\put(40.000,650.519){\makebox(0,0)[l]{\resizebox{457.602bp}{\height}{\fontsize{13.064bp}{15.677bp}\selectfont\mdseries\upshape\color[HTML]{202A34}clock edge, if reset is asserted set count to zero; else if enable is high}}}%
+\put(40.000,633.189){\makebox(0,0)[l]{\resizebox{509.362bp}{\height}{\fontsize{13.064bp}{15.677bp}\selectfont\mdseries\upshape\color[HTML]{202A34}increment; otherwise hold. The combinational next-state and registered state}}}%
+\put(40.000,615.859){\makebox(0,0)[l]{\resizebox{455.878bp}{\height}{\fontsize{13.064bp}{15.677bp}\selectfont\mdseries\upshape\color[HTML]{202A34}are explicit. Avoid unintended latches and cross-clock signals without}}}%
+\put(40.000,598.530){\makebox(0,0)[l]{\resizebox{107.568bp}{\height}{\fontsize{13.064bp}{15.677bp}\selectfont\mdseries\upshape\color[HTML]{202A34}synchronisation.}}}%
+\put(53.331,308.107){\makebox(0,0)[l]{\resizebox{187.784bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{19384F}always\_ff @(posedge clk) begin}}}%
+\put(53.331,295.576){\makebox(0,0)[l]{\resizebox{137.708bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{19384F} if (rst) count <= '0;}}}%
+\put(53.331,283.046){\makebox(0,0)[l]{\resizebox{225.341bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{19384F} else if (en) count <= count + 1'b1;}}}%
+\put(53.331,270.515){\makebox(0,0)[l]{\resizebox{18.778bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{19384F}end}}}%
+\put(46.932,232.123){\makebox(0,0)[l]{\resizebox{35.165bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(304.570,232.123){\makebox(0,0)[l]{\resizebox{25.651bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Why}}}%
+\put(46.932,209.995){\makebox(0,0)[l]{\resizebox{29.509bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reset}}}%
+\put(304.570,209.995){\makebox(0,0)[l]{\resizebox{164.899bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Known state after configuration}}}%
+\put(46.932,187.866){\makebox(0,0)[l]{\resizebox{35.425bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Enable}}}%
+\put(304.570,187.866){\makebox(0,0)[l]{\resizebox{119.814bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}No accidental counting}}}%
+\put(46.932,165.738){\makebox(0,0)[l]{\resizebox{30.445bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Width}}}%
+\put(304.570,165.738){\makebox(0,0)[l]{\resizebox{124.690bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}No unintended overflow}}}%
+\put(46.932,143.609){\makebox(0,0)[l]{\resizebox{28.251bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Clock}}}%
+\put(304.570,143.609){\makebox(0,0)[l]{\resizebox{161.769bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}One clear synchronous domain}}}%
+\put(46.932,121.480){\makebox(0,0)[l]{\resizebox{48.537bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Assertion}}}%
+\put(304.570,121.480){\makebox(0,0)[l]{\resizebox{171.148bp}{\height}{\fontsize{10.398bp}{12.477bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Protocol and bound enforcement}}}%
+\put(53.331,80.956){\makebox(0,0)[l]{\resizebox{488.611bp}{\height}{\fontsize{10.664bp}{12.797bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Exam point: distinguish functional simulation from post-place-and-route timing verification.}}}%
+\put(38.000,351.938){\makebox(0,0)[l]{\resizebox{105.431bp}{\height}{\fontsize{6.200bp}{7.440bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure 24.4. RTL verification workflow.}}}%
+\put(40.000,574.058){\makebox(0,0)[l]{\resizebox{502.670bp}{\height}{\fontsize{9.200bp}{11.040bp}\selectfont\mdseries\upshape\color[HTML]{262E36}A self-checking testbench drives reset, enable and boundary values, then compares observed outputs with expected values}}}%
+\put(40.000,563.460){\makebox(0,0)[l]{\resizebox{100.722bp}{\height}{\fontsize{9.200bp}{11.040bp}\selectfont\mdseries\upshape\color[HTML]{262E36}and reports mismatches.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(422.230,822.890){\makebox(0,0)[l]{\resizebox{133.046bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 2  |  SENSOR \& ACTUATOR I/O}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}103}}}%
+\end{picture}}}
+\null\clearpage
