@@ -50,8 +50,8 @@ def main():
         if pdf_pno > len(doc):
             continue
         pg = doc[pdf_pno - 1]
-        blocks, title = DIAGRAMS[key]
-        draw_step_diagram(pg, rect, blocks, title)
+        blocks, title, subtitle, insight = DIAGRAMS[key]
+        draw_step_diagram(pg, rect, blocks, title, subtitle, insight)
         count += 1
 
     doc.save('preview.pdf', incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)

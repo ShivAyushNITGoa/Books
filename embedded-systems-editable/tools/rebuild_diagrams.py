@@ -170,12 +170,13 @@ def draw_arrow(pg, x0, y0, x1, y1, color=TEAL_DK, width=1.5):
         pg.draw_line(fitz.Point(x1, y1), fitz.Point(ax, ay), color=color, width=width)
 
 
-def draw_step_diagram(pg, rect, blocks, title):
+def draw_step_diagram(pg, rect, blocks, title, subtitle=None, insight=None):
     """Draw a high-quality step-by-step block diagram.
 
     blocks: list of (label, row, col)
-    Layout: title bar at top, then numbered step boxes in a grid with
-    arrows showing the step sequence.
+    subtitle: optional chapter context line (teal, above title)
+    insight: optional key takeaway (dark, at bottom)
+    Layout: subtitle → navy title bar → numbered step boxes with arrows → insight.
     """
     x0, y0, x1, y1 = rect
     w, h = x1 - x0, y1 - y0
@@ -185,268 +186,568 @@ def draw_step_diagram(pg, rect, blocks, title):
     # Outer border
     pg.draw_rect(fitz.Rect(x0, y0, x1, y1), color=LIGHT, fill=None, width=1)
 
-    # Title bar (navy strip at top)
-    title_h = 16
-    pg.draw_rect(fitz.Rect(x0, y0, x1, y0 + title_h), color=NAVY, fill=NAVY)
-    # Title text
-    fs = 7.0
-    while fs > 5.0 and fitz.get_text_length(title, fontname='hebo', fontsize=fs) > w - 8:
+    # Subtitle (chapter context)
+    top_pad = 0
+    sub_h = 0
+    if subtitle:
+        sub_h = 11
+        pg.insert_text((x0 + 5, y0 + 8), subtitle, fontname='hebo',
+                       fontsize=6.5, color=TEAL_DK)
+        top_pad = sub_h + 2
+
+    # Title bar (navy strip)
+    title_h = 15
+    title_y = y0 + top_pad
+    pg.draw_rect(fitz.Rect(x0, title_y, x1, title_y + title_h), color=NAVY, fill=NAVY)
+    fs = 6.5
+    while fs > 4.5 and fitz.get_text_length(title, fontname='hebo', fontsize=fs) > w - 8:
         fs -= 0.5
     tw = fitz.get_text_length(title, fontname='hebo', fontsize=fs)
-    pg.insert_text((x0 + (w - tw) / 2, y0 + title_h - 4.5), title,
+    pg.insert_text((x0 + (w - tw) / 2, title_y + title_h - 4), title,
                    fontname='hebo', fontsize=fs, color=WHITE)
 
+    # Insight footer
+    ins_h = 0
+    if insight:
+        ins_h = 12
+
     # Step area
-    sa_y0 = y0 + title_h + 4
-    sa_y1 = y1 - 4
+    sa_y0 = title_y + title_h + 4
+    sa_y1 = y1 - 4 - ins_h
     sa_x0 = x0 + 4
     sa_x1 = x1 - 4
     grid_w = sa_x1 - sa_x0
     grid_h = sa_y1 - sa_y0
 
-    rows = max(r for _, r, _ in blocks) + 1
-    cols = max(c for _, _, c in blocks) + 1
+    rows = max(blk[2] for blk in blocks) + 1
+    cols = max(blk[3] for blk in blocks) + 1
     cell_w = grid_w / cols
     cell_h = grid_h / rows
 
     pos = {}
-    for idx, (label, r, c) in enumerate(blocks):
-        bx0 = sa_x0 + c * cell_w + cell_w * 0.08
-        bx1 = sa_x0 + (c + 1) * cell_w - cell_w * 0.08
-        by0 = sa_y0 + r * cell_h + cell_h * 0.12
-        by1 = sa_y0 + (r + 1) * cell_h - cell_h * 0.12
+    for idx, (label, desc, r, c) in enumerate(blocks):
+        bx0 = sa_x0 + c * cell_w + cell_w * 0.06
+        bx1 = sa_x0 + (c + 1) * cell_w - cell_w * 0.06
+        by0 = sa_y0 + r * cell_h + cell_h * 0.10
+        by1 = sa_y0 + (r + 1) * cell_h - cell_h * 0.10
         pos[idx] = (bx0, by0, bx1, by1)
 
-        # Box with rounded feel (draw rect + fill)
+        # Box
         pg.draw_rect(fitz.Rect(bx0, by0, bx1, by1), color=BLUE, fill=BOX_FILL, width=1.2)
+        # Top accent strip (teal)
+        pg.draw_rect(fitz.Rect(bx0, by0, bx1, by0 + 2.5), color=TEAL_DK, fill=TEAL_DK, width=0)
 
-        # Step number badge (teal circle-ish)
-        badge_sz = min(10, (by1 - by0) * 0.35)
-        bx = bx0 + 5
+        # Step number badge
+        badge_sz = min(9, (by1 - by0) * 0.30)
+        bx = bx0 + 4
         by = by0 + (by1 - by0) / 2 - badge_sz / 2
         pg.draw_rect(fitz.Rect(bx, by, bx + badge_sz, by + badge_sz),
                      color=TEAL_DK, fill=TEAL_DK)
-        nfs = 6.5
+        nfs = 6.0
         ntw = fitz.get_text_length(str(idx + 1), fontname='hebo', fontsize=nfs)
-        pg.insert_text((bx + (badge_sz - ntw) / 2, by + badge_sz - 2.5),
+        pg.insert_text((bx + (badge_sz - ntw) / 2, by + badge_sz - 2),
                        str(idx + 1), fontname='hebo', fontsize=nfs, color=WHITE)
 
         # Label
-        label_x = bx + badge_sz + 5
-        label_w = bx1 - label_x - 4
+        label_x = bx + badge_sz + 4
+        label_w = bx1 - label_x - 3
         fs = 7.5
-        while fs > 5.0 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
+        while fs > 4.5 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
             fs -= 0.5
-        pg.insert_text((label_x, (by0 + by1) / 2 + fs * 0.35),
-                       label, fontname='hebo', fontsize=fs, color=TEXT_DARK)
+        pg.insert_text((label_x, by0 + (by1 - by0) * 0.40),
+                       label, fontname='hebo', fontsize=fs, color=NAVY)
+
+        # Description
+        if desc:
+            dfs = 5.5
+            while dfs > 4.0 and fitz.get_text_length(desc, fontname='hebo', fontsize=dfs) > label_w:
+                dfs -= 0.5
+            pg.insert_text((label_x, by0 + (by1 - by0) * 0.68),
+                           desc, fontname='hebo', fontsize=dfs, color=TEXT_DARK)
 
     # Arrows between consecutive blocks
     for i in range(len(blocks) - 1):
         src, dst = i, i + 1
         sx0, sy0, sx1, sy1 = pos[src]
         dx0, dy0, dx1, dy1 = pos[dst]
-        if blocks[dst][1] == blocks[src][1]:
+        if blocks[dst][2] == blocks[src][2]:
             draw_arrow(pg, sx1, (sy0 + sy1) / 2, dx0, (dy0 + dy1) / 2)
-        elif blocks[dst][1] > blocks[src][1]:
+        elif blocks[dst][2] > blocks[src][2]:
             draw_arrow(pg, (sx0 + sx1) / 2, sy1, (dx0 + dx1) / 2, dy0)
         else:
             draw_arrow(pg, (sx0 + sx1) / 2, sy0, (dx0 + dx1) / 2, dy1)
 
+    # Insight footer
+    if insight:
+        iy = y1 - 4
+        pg.draw_rect(fitz.Rect(x0, iy - 9, x1, iy), color=None, fill=(0.94, 0.96, 0.97), width=0)
+        pg.draw_line(fitz.Point(x0, iy - 9), fitz.Point(x1, iy - 9), color=TEAL_DK, width=0.8)
+        igs = 6.0
+        while igs > 4.5 and fitz.get_text_length(insight, fontname='hebo', fontsize=igs) > w - 10:
+            igs -= 0.5
+        igw = fitz.get_text_length(insight, fontname='hebo', fontsize=igs)
+        pg.insert_text((x0 + (w - igw) / 2, iy - 3), insight,
+                       fontname='hebo', fontsize=igs, color=NAVY)
 
-# High-quality step diagrams per chapter
+
+# High-quality step diagrams per chapter.
+# Each entry: (blocks, title, subtitle, insight)
+# blocks: list of (label, description, row, col)
 DIAGRAMS = {
     'ch1_intro': (
-        [("Sensor", 0, 0), ("ADC", 0, 1), ("CPU", 0, 2), ("DAC", 0, 3), ("Output", 0, 4),
-         ("Memory", 1, 2), ("Clock", 1, 1)],
-        "STEP-BY-STEP: SENSOR → ADC → CPU → DAC → OUTPUT",
+        [("Sensor", "measure physical signal", 0, 0),
+         ("ADC", "convert to digital word", 0, 1),
+         ("CPU", "process & decide", 0, 2),
+         ("DAC", "convert to analog", 0, 3),
+         ("Output", "actuate / display", 0, 4),
+         ("Memory", "store code & data", 1, 2),
+         ("Clock", "synchronize all steps", 1, 1)],
+        "EMBEDDED SIGNAL CHAIN — STEP BY STEP",
+        "CHAPTER 1 · EMBEDDED SYSTEMS INTRODUCTION",
+        "Key insight: Every embedded system is a sense → process → actuate loop.",
     ),
     'ch2_arch': (
-        [("CPU Core", 0, 0), ("Bus", 0, 1), ("Memory", 0, 2), ("I/O", 0, 3),
-         ("Interrupt", 1, 0), ("Clock", 1, 2)],
-        "STEP-BY-STEP: CPU, BUS, MEMORY, I/O INTERCONNECT",
+        [("CPU Core", "executes instructions", 0, 0),
+         ("Bus", "moves data between blocks", 0, 1),
+         ("Memory", "holds code and data", 0, 2),
+         ("I/O", "interfaces to the world", 0, 3),
+         ("Interrupt", "event-driven response", 1, 0),
+         ("Clock", "synchronizes operations", 1, 2)],
+        "ARCHITECTURE INTERCONNECT — STEP BY STEP",
+        "CHAPTER 2 · EMBEDDED SYSTEM ARCHITECTURE",
+        "Key insight: CPU, memory and I/O are joined by a shared bus and clock.",
     ),
     'ch4_sharc': (
-        [("Input A", 0, 0), ("Input B", 0, 1), ("MAC A", 1, 0), ("MAC B", 1, 1),
-         ("Add", 1, 2), ("Output", 1, 3)],
-        "STEP-BY-STEP: DUAL-INPUT SIMD MAC DATAPATH",
+        [("Input A", "stream 1 samples", 0, 0),
+         ("Input B", "stream 2 samples", 0, 1),
+         ("MAC A", "multiply-accumulate A", 1, 0),
+         ("MAC B", "multiply-accumulate B", 1, 1),
+         ("Add", "combine results", 1, 2),
+         ("Output", "processed sample", 1, 3)],
+        "SIMD MAC DATAPATH — STEP BY STEP",
+        "CHAPTER 4 · DSP ARCHITECTURE",
+        "Key insight: Dual MACs process two streams in lockstep for throughput.",
     ),
     'ch5_method': (
-        [("Requirements", 0, 0), ("Specification", 0, 1), ("Design", 0, 2), ("Verification", 0, 3)],
-        "STEP-BY-STEP: REQUIREMENTS → SPEC → DESIGN → VERIFY",
+        [("Requirements", "define what & why", 0, 0),
+         ("Specification", "quantify the goal", 0, 1),
+         ("Design", "choose architecture", 0, 2),
+         ("Verification", "prove it meets spec", 0, 3)],
+        "DESIGN METHODOLOGY — STEP BY STEP",
+        "CHAPTER 5 · DESIGN METHODOLOGY",
+        "Key insight: Each phase gates the next — skip verification and risk failure.",
     ),
     'ch6_memory': (
-        [("Registers", 0, 0), ("Cache", 0, 1), ("SRAM", 0, 2), ("DRAM", 0, 3), ("Flash", 0, 4)],
-        "STEP-BY-STEP: REGISTERS → CACHE → SRAM → DRAM → FLASH",
+        [("Registers", "fastest, on-CPU", 0, 0),
+         ("Cache", "fast, small, local", 0, 1),
+         ("SRAM", "fast, moderate size", 0, 2),
+         ("DRAM", "slower, large capacity", 0, 3),
+         ("Flash", "slowest, non-volatile", 0, 4)],
+        "MEMORY HIERARCHY — STEP BY STEP",
+        "CHAPTER 6 · MEMORY SYSTEMS",
+        "Key insight: Speed decreases and density increases as you move down the hierarchy.",
     ),
     'ch8_bus': (
-        [("Master 1", 0, 0), ("Master 2", 0, 2), ("Arbitration", 0, 1), ("Shared Bus", 1, 1)],
-        "STEP-BY-STEP: REQUEST → ARBITRATION → GRANT",
+        [("Master 1", "requests the bus", 0, 0),
+         ("Master 2", "requests the bus", 0, 2),
+         ("Arbitration", "picks one winner", 0, 1),
+         ("Shared Bus", "grants access to all", 1, 1)],
+        "BUS ARBITRATION — STEP BY STEP",
+        "CHAPTER 8 · BUS & INTERFACE",
+        "Key insight: Arbitration ensures only one master drives the shared bus at a time.",
     ),
     'ch9_soc': (
-        [("CPU", 0, 0), ("Memory", 0, 2), ("Peripherals", 1, 1), ("Interconnect", 1, 0)],
-        "STEP-BY-STEP: CPU, MEMORY & PERIPHERALS ON ONE DIE",
+        [("CPU", "processes data", 0, 0),
+         ("Memory", "stores code & data", 0, 2),
+         ("Peripherals", "I/O, timers, converters", 1, 1),
+         ("Interconnect", "links all blocks", 1, 0)],
+        "SoC BLOCK DIAGRAM — STEP BY STEP",
+        "CHAPTER 9 · SYSTEM ON CHIP",
+        "Key insight: An SoC integrates CPU, memory and peripherals on one die via interconnect.",
     ),
     'ch10_scalable': (
-        [("Node 1", 0, 0), ("Node 2", 0, 1), ("Node 3", 0, 2), ("Node 4", 0, 3), ("Interconnect", 1, 1)],
-        "STEP-BY-STEP: SCALABLE NODE INTERCONNECT",
+        [("Node 1", "compute unit", 0, 0),
+         ("Node 2", "compute unit", 0, 1),
+         ("Node 3", "compute unit", 0, 2),
+         ("Node 4", "compute unit", 0, 3),
+         ("Interconnect", "scales node count", 1, 1)],
+        "SCALABLE INTERCONNECT — STEP BY STEP",
+        "CHAPTER 10 · SCALABLE ARCHITECTURES",
+        "Key insight: Scalable designs add nodes through a shared interconnect fabric.",
     ),
     'ch11_alarm': (
-        [("RTC", 0, 0), ("MCU", 0, 1), ("Display", 0, 2), ("Alarm", 0, 3), ("Buttons", 1, 0)],
-        "STEP-BY-STEP: RTC → MCU → DISPLAY → ALARM TRIGGER",
+        [("RTC", "tracks time", 0, 0),
+         ("MCU", "runs the logic", 0, 1),
+         ("Display", "shows the time", 0, 2),
+         ("Alarm", "triggers at set time", 0, 3),
+         ("Buttons", "set time & alarm", 1, 0)],
+        "ALARM CLOCK FLOW — STEP BY STEP",
+        "CHAPTER 11 · APPLICATION STUDY",
+        "Key insight: RTC feeds the MCU, which drives display, alarm and user input.",
     ),
     'ch12_hybrid': (
-        [("Sensor", 0, 0), ("DSP", 0, 1), ("FPGA", 0, 2), ("MCU", 1, 1), ("Output", 1, 2)],
-        "STEP-BY-STEP: SENSOR → DSP/FPGA → MCU → OUTPUT",
+        [("Sensor", "captures signal", 0, 0),
+         ("DSP", "fast numeric processing", 0, 1),
+         ("FPGA", "parallel / reconfigurable", 0, 2),
+         ("MCU", "control & coordination", 1, 1),
+         ("Output", "actuate or display", 1, 2)],
+        "HYBRID PROCESSING — STEP BY STEP",
+        "CHAPTER 12 · HYBRID & PARTITIONED DESIGN",
+        "Key insight: DSP and FPGA handle the signal; MCU manages overall control.",
     ),
     'ch13_edlc': (
-        [("Requirements", 0, 0), ("Specification", 0, 1), ("Design", 0, 2),
-         ("Implement", 1, 2), ("Test", 1, 1), ("Deploy", 1, 0)],
-        "STEP-BY-STEP: REQ → SPEC → DESIGN → IMPL → TEST → DEPLOY",
+        [("Requirements", "define the goal", 0, 0),
+         ("Specification", "quantify constraints", 0, 1),
+         ("Design", "choose the architecture", 0, 2),
+         ("Implement", "build the system", 1, 2),
+         ("Test", "verify correctness", 1, 1),
+         ("Deploy", "ship to field", 1, 0)],
+        "EDLC LIFECYCLE — STEP BY STEP",
+        "CHAPTER 13 · EDLC & LIFECYCLE",
+        "Key insight: EDLC is a disciplined loop from requirement to deployment.",
     ),
     'ch14_model': (
-        [("State", 0, 0), ("Input", 0, 1), ("F", 0, 2), ("Output", 1, 2), ("Next State", 1, 0)],
-        "STEP-BY-STEP: STATE + INPUT → F → OUTPUT + NEXT STATE",
+        [("State", "current system condition", 0, 0),
+         ("Input", "external stimulus", 0, 1),
+         ("F", "transition function", 0, 2),
+         ("Output", "observable result", 1, 2),
+         ("Next State", "updated condition", 1, 0)],
+        "STATE MACHINE MODEL — STEP BY STEP",
+        "CHAPTER 14 · STATE MACHINES",
+        "Key insight: Output and next state are both functions of current state and input.",
     ),
     'ch15_sensor': (
-        [("Measurand", 0, 0), ("Transducer", 0, 1), ("Conditioning", 0, 2), ("ADC", 0, 3), ("Digital", 0, 4)],
-        "STEP-BY-STEP: MEASURAND → TRANSDUCER → CONDITION → ADC",
+        [("Measurand", "physical quantity", 0, 0),
+         ("Transducer", "converts to electrical", 0, 1),
+         ("Conditioning", "amplifies & filters", 0, 2),
+         ("ADC", "digitizes the signal", 0, 3),
+         ("Digital", "processed data", 0, 4)],
+        "SENSOR SIGNAL CHAIN — STEP BY STEP",
+        "CHAPTER 15 · SENSOR INPUT PATH",
+        "Key insight: Each stage must preserve signal fidelity for accurate measurement.",
     ),
     'ch16_adc': (
-        [("Analog In", 0, 0), ("Sample", 0, 1), ("Quantize", 0, 2), ("Digital Out", 0, 3)],
-        "STEP-BY-STEP: SAMPLE → QUANTIZE → DIGITAL OUTPUT",
+        [("Analog In", "continuous signal", 0, 0),
+         ("Sample", "capture at instant t", 0, 1),
+         ("Quantize", "assign to nearest code", 0, 2),
+         ("Digital Out", "binary word", 0, 3)],
+        "ADC CONVERSION — STEP BY STEP",
+        "CHAPTER 16 · ANALOG-TO-DIGITAL CONVERSION",
+        "Key insight: Sampling captures in time; quantization discretizes in amplitude.",
     ),
     'ch18_timer': (
-        [("Clock", 0, 0), ("Counter", 0, 1), ("Compare", 0, 2), ("PWM Out", 0, 3)],
-        "STEP-BY-STEP: CLOCK → COUNTER → COMPARE → PWM OUTPUT",
+        [("Clock", "timer input source", 0, 0),
+         ("Counter", "increments on each tick", 0, 1),
+         ("Compare", "matches against value", 0, 2),
+         ("PWM Out", "sets duty cycle", 0, 3)],
+        "TIMER / PWM GENERATION — STEP BY STEP",
+        "CHAPTER 18 · TIMERS & PWM",
+        "Key insight: Counter + compare register produces precise PWM duty cycles.",
     ),
     'ch21_stepper': (
-        [("Controller", 0, 0), ("Driver", 0, 1), ("Coil A", 1, 0), ("Coil B", 1, 1)],
-        "STEP-BY-STEP: CONTROLLER → DRIVER → COIL A/B PHASES",
+        [("Controller", "issues step pulses", 0, 0),
+         ("Driver", "amplifies to coil current", 0, 1),
+         ("Coil A", "phase A energized", 1, 0),
+         ("Coil B", "phase B energized", 1, 1)],
+        "STEPPER DRIVE SEQUENCE — STEP BY STEP",
+        "CHAPTER 21 · STEPPER MOTOR CONTROL",
+        "Key insight: Alternating coil phases advance the rotor one step at a time.",
     ),
     'ch22_hbridge': (
-        [("S1", 0, 0), ("S2", 1, 0), ("S3", 0, 2), ("S4", 1, 2), ("Load", 0, 1)],
-        "STEP-BY-STEP: SWITCH PAIRS DRIVE LOAD BIDIRECTIONALLY",
+        [("S1", "high-side switch A", 0, 0),
+         ("S2", "low-side switch A", 1, 0),
+         ("S3", "high-side switch B", 0, 2),
+         ("S4", "low-side switch B", 1, 2),
+         ("Load", "motor / actuator", 0, 1)],
+        "H-BRIDGE DRIVE — STEP BY STEP",
+        "CHAPTER 22 · H-BRIDGE ACTUATOR DRIVE",
+        "Key insight: Diagonal switch pairs apply voltage in either direction across the load.",
     ),
     'ch23_codec': (
-        [("Input", 0, 0), ("Encoder", 0, 1), ("Bitstream", 0, 2), ("Decoder", 1, 2), ("Output", 1, 1)],
-        "STEP-BY-STEP: INPUT → ENCODE → BITSTREAM → DECODE → OUTPUT",
+        [("Input", "analog or digital source", 0, 0),
+         ("Encoder", "compresses the signal", 0, 1),
+         ("Bitstream", "transmitted data", 0, 2),
+         ("Decoder", "reconstructs the signal", 1, 2),
+         ("Output", "recovered signal", 1, 1)],
+        "CODEC ENCODE-DECODE — STEP BY STEP",
+        "CHAPTER 23 · CODEC & COMMUNICATION",
+        "Key insight: Encoding reduces bandwidth; decoding must reverse the process faithfully.",
     ),
     'ch24_fpga': (
-        [("I/O", 0, 0), ("CLB Array", 0, 1), ("Routing", 1, 1), ("Config", 1, 0)],
-        "STEP-BY-STEP: I/O → CLB ARRAY → ROUTING (CONFIGURED)",
+        [("I/O", "pins connect externally", 0, 0),
+         ("CLB Array", "logic & arithmetic", 0, 1),
+         ("Routing", "interconnects the blocks", 1, 1),
+         ("Config", "bitstream programs the FPGA", 1, 0)],
+        "FPGA ARCHITECTURE — STEP BY STEP",
+        "CHAPTER 24 · FPGA IMPLEMENTATION",
+        "Key insight: CLBs plus configurable routing let the FPGA implement any logic function.",
     ),
     'ch25_asic': (
-        [("Spec", 0, 0), ("Synthesis", 0, 1), ("Place&Route", 0, 2), ("Fabrication", 0, 3), ("ASIC", 1, 2)],
-        "STEP-BY-STEP: SPEC → SYNTHESIS → P&R → FABRICATION",
+        [("Spec", "define the function", 0, 0),
+         ("Synthesis", "RTL to gates", 0, 1),
+         ("Place&Route", "physical layout", 0, 2),
+         ("Fabrication", "manufacture the die", 0, 3),
+         ("ASIC", "custom silicon", 1, 2)],
+        "ASIC DESIGN FLOW — STEP BY STEP",
+        "CHAPTER 25 · ASIC IMPLEMENTATION",
+        "Key insight: ASICs trade high NRE for low unit cost and optimal performance.",
     ),
     'ch26_diag': (
-        [("JTAG TAP", 0, 0), ("Boundary Scan", 0, 1), ("Debug", 0, 2), ("Test Stim", 1, 0)],
-        "STEP-BY-STEP: JTAG TAP → BOUNDARY SCAN → DEBUG",
+        [("JTAG TAP", "access port controller", 0, 0),
+         ("Boundary Scan", "test chip pins", 0, 1),
+         ("Debug", "inspect internal state", 0, 2),
+         ("Test Stim", "apply test patterns", 1, 0)],
+        "JTAG DIAGNOSTIC FLOW — STEP BY STEP",
+        "CHAPTER 26 · DIAGNOSTIC & DEBUG",
+        "Key insight: JTAG TAP provides serial access to test and debug every chip pin.",
     ),
     'ch27_compare': (
-        [("Criteria", 0, 0), ("Alt A", 1, 0), ("Alt B", 1, 1), ("Score", 1, 2), ("Select", 0, 2)],
-        "STEP-BY-STEP: CRITERIA → ALTERNATIVES → SCORE → SELECT",
+        [("Criteria", "define the decision axes", 0, 0),
+         ("Alt A", "candidate design A", 1, 0),
+         ("Alt B", "candidate design B", 1, 1),
+         ("Score", "evaluate each axis", 1, 2),
+         ("Select", "choose the winner", 0, 2)],
+        "COMPARISON MATRIX — STEP BY STEP",
+        "CHAPTER 27 · COMPARISON & DECISION",
+        "Key insight: Explicit criteria and scoring turn a vague choice into a defensible decision.",
     ),
     'ch28_formula': (
-        [("Variables", 0, 0), ("Formula", 0, 1), ("Substitute", 0, 2), ("Verify", 1, 1)],
-        "STEP-BY-STEP: VARIABLES → FORMULA → SUBSTITUTE → VERIFY",
+        [("Variables", "identify knowns", 0, 0),
+         ("Formula", "select the right equation", 0, 1),
+         ("Substitute", "plug in the numbers", 0, 2),
+         ("Verify", "check units & plausibility", 1, 1)],
+        "FORMULA-BASED SOLVING — STEP BY STEP",
+        "CHAPTER 28 · FORMULAS & ANALYSIS",
+        "Key insight: Always verify units and sanity-check the result against the model.",
     ),
     'ch29_solved': (
-        [("Givens", 0, 0), ("Formula", 0, 1), ("Compute", 0, 2), ("Check", 1, 1)],
-        "STEP-BY-STEP: GIVENS → FORMULA → COMPUTE → CHECK",
+        [("Givens", "read the problem data", 0, 0),
+         ("Formula", "choose the governing equation", 0, 1),
+         ("Compute", "carry out the arithmetic", 0, 2),
+         ("Check", "validate the answer", 1, 1)],
+        "SOLVED PROBLEM METHOD — STEP BY STEP",
+        "CHAPTER 29 · SOLVED EXAMPLES",
+        "Key insight: A complete solution states the model, substitutes numbers and checks the result.",
     ),
     'ch30_viva': (
-        [("Principle", 0, 0), ("Apply", 0, 1), ("Trade-off", 0, 2), ("Limit", 1, 1)],
-        "STEP-BY-STEP: PRINCIPLE → APPLY → TRADE-OFF → LIMIT",
+        [("Principle", "state the concept", 0, 0),
+         ("Apply", "use it in context", 0, 1),
+         ("Trade-off", "explain the compromise", 0, 2),
+         ("Limit", "state the boundaries", 1, 1)],
+        "VIVA ANALYSIS FRAMEWORK — STEP BY STEP",
+        "CHAPTER 30 · VIVA & INTERVIEW",
+        "Key insight: A strong answer moves from principle to application to trade-off and limit.",
     ),
     'ch57_review': (
-        [("Requirements", 0, 0), ("Candidates", 0, 1), ("Trade-off", 0, 2), ("Verify", 1, 2), ("Select", 1, 1)],
-        "STEP-BY-STEP: REQUIREMENTS → CANDIDATES → TRADE-OFF → VERIFY",
+        [("Requirements", "define what is needed", 0, 0),
+         ("Candidates", "list possible solutions", 0, 1),
+         ("Trade-off", "compare on key axes", 0, 2),
+         ("Verify", "prove it works", 1, 2),
+         ("Select", "commit to the choice", 1, 1)],
+        "DESIGN REVIEW FRAMEWORK — STEP BY STEP",
+        "CHAPTER 57 · FINAL REVIEW",
+        "Key insight: A complete design review walks from requirement through verification to selection.",
     ),
     # Board photo diagrams
     'embedded_system': (
-        [("Sensor", 0, 0), ("ADC", 0, 1), ("MCU", 0, 2), ("DAC", 0, 3), ("Actuator", 0, 4)],
-        "STEP-BY-STEP: EMBEDDED SYSTEM SIGNAL CHAIN",
+        [("Sensor", "measure physical input", 0, 0),
+         ("ADC", "digitize the signal", 0, 1),
+         ("MCU", "process & control", 0, 2),
+         ("DAC", "convert to analog", 0, 3),
+         ("Actuator", "produce physical output", 0, 4)],
+        "EMBEDDED SYSTEM SIGNAL CHAIN",
+        "BLOCK DIAGRAM",
+        "Sense → process → actuate: the core embedded loop.",
     ),
     'memory_hierarchy': (
-        [("Registers", 0, 0), ("Cache", 0, 1), ("SRAM", 0, 2), ("DRAM", 0, 3), ("Flash", 0, 4)],
-        "STEP-BY-STEP: MEMORY HIERARCHY (FAST → SLOW)",
+        [("Registers", "on-CPU, fastest", 0, 0),
+         ("Cache", "fast, small", 0, 1),
+         ("SRAM", "fast, moderate", 0, 2),
+         ("DRAM", "large, slower", 0, 3),
+         ("Flash", "non-volatile", 0, 4)],
+        "MEMORY HIERARCHY",
+        "BLOCK DIAGRAM",
+        "Speed falls and density rises as you go down the hierarchy.",
     ),
     'sharc_pipeline': (
-        [("Fetch", 0, 0), ("Decode", 0, 1), ("Execute", 0, 2), ("Writeback", 0, 3)],
-        "STEP-BY-STEP: SHARC PIPELINE FETCH → DECODE → EXECUTE",
+        [("Fetch", "read the instruction", 0, 0),
+         ("Decode", "interpret the op", 0, 1),
+         ("Execute", "perform the operation", 0, 2),
+         ("Writeback", "store the result", 0, 3)],
+        "SHARC PIPELINE",
+        "BLOCK DIAGRAM",
+        "Pipelined execution overlaps stages for throughput.",
     ),
     'stm32_block': (
-        [("CPU", 0, 0), ("Flash", 0, 1), ("SRAM", 0, 2), ("Peripherals", 1, 1), ("I/O", 1, 2)],
-        "STEP-BY-STEP: STM32 BLOCK DIAGRAM",
+        [("CPU", "Cortex-M core", 0, 0),
+         ("Flash", "program storage", 0, 1),
+         ("SRAM", "data storage", 0, 2),
+         ("Peripherals", "timers, converters, I/O", 1, 1),
+         ("I/O", "external interfaces", 1, 2)],
+        "STM32 BLOCK DIAGRAM",
+        "BLOCK DIAGRAM",
+        "CPU, memory and peripherals share a system bus.",
     ),
     'bus_arbitration': (
-        [("Master A", 0, 0), ("Master B", 0, 2), ("Arbiter", 0, 1), ("Bus", 1, 1)],
-        "STEP-BY-STEP: REQUEST → ARBITRATION → GRANT",
+        [("Master A", "requests bus", 0, 0),
+         ("Master B", "requests bus", 0, 2),
+         ("Arbiter", "selects winner", 0, 1),
+         ("Bus", "grants access", 1, 1)],
+        "BUS ARBITRATION",
+        "BLOCK DIAGRAM",
+        "Arbitration guarantees one master drives the bus at a time.",
     ),
     'soc_interconnect': (
-        [("CPU", 0, 0), ("Memory", 0, 2), ("Peripherals", 1, 1), ("Interconnect", 1, 0)],
-        "STEP-BY-STEP: SoC INTERCONNECT ARCHITECTURE",
+        [("CPU", "processes data", 0, 0),
+         ("Memory", "stores code & data", 0, 2),
+         ("Peripherals", "I/O and converters", 1, 1),
+         ("Interconnect", "links all blocks", 1, 0)],
+        "SoC INTERCONNECT",
+        "BLOCK DIAGRAM",
+        "Interconnect is the backbone that joins every SoC block.",
     ),
     'edlc_lifecycle': (
-        [("Req", 0, 0), ("Spec", 0, 1), ("Design", 0, 2), ("Test", 1, 2), ("Deploy", 1, 1)],
-        "STEP-BY-STEP: EDLC LIFECYCLE",
+        [("Req", "define the goal", 0, 0),
+         ("Spec", "quantify constraints", 0, 1),
+         ("Design", "choose architecture", 0, 2),
+         ("Test", "verify correctness", 1, 2),
+         ("Deploy", "ship to field", 1, 1)],
+        "EDLC LIFECYCLE",
+        "BLOCK DIAGRAM",
+        "Each EDLC phase gates the next — discipline prevents skipped steps.",
     ),
     'state_machine': (
-        [("State", 0, 0), ("Input", 0, 1), ("F", 0, 2), ("Output", 1, 2), ("Next", 1, 0)],
-        "STEP-BY-STEP: STATE MACHINE MODEL",
+        [("State", "current condition", 0, 0),
+         ("Input", "stimulus", 0, 1),
+         ("F", "transition", 0, 2),
+         ("Output", "observable result", 1, 2),
+         ("Next", "updated state", 1, 0)],
+        "STATE MACHINE MODEL",
+        "BLOCK DIAGRAM",
+        "Output and next state derive from current state and input.",
     ),
     'adc_pipeline': (
-        [("Analog In", 0, 0), ("Sample", 0, 1), ("Quantize", 0, 2), ("Digital Out", 0, 3)],
-        "STEP-BY-STEP: ADC SAMPLE → QUANTIZE → DIGITAL OUT",
+        [("Analog In", "continuous signal", 0, 0),
+         ("Sample", "capture at t", 0, 1),
+         ("Quantize", "assign code", 0, 2),
+         ("Digital Out", "binary word", 0, 3)],
+        "ADC PIPELINE",
+        "BLOCK DIAGRAM",
+        "Sampling discretizes time; quantization discretizes amplitude.",
     ),
     'sensor_chain': (
-        [("Measurand", 0, 0), ("Transducer", 0, 1), ("Conditioning", 0, 2), ("ADC", 0, 3)],
-        "STEP-BY-STEP: SENSOR SIGNAL CHAIN",
+        [("Measurand", "physical quantity", 0, 0),
+         ("Transducer", "to electrical", 0, 1),
+         ("Conditioning", "amplify & filter", 0, 2),
+         ("ADC", "digitize", 0, 3)],
+        "SENSOR SIGNAL CHAIN",
+        "BLOCK DIAGRAM",
+        "Each stage must preserve signal fidelity.",
     ),
     'signal_chain': (
-        [("Input", 0, 0), ("Amplify", 0, 1), ("Filter", 0, 2), ("ADC", 0, 3), ("Process", 1, 2)],
-        "STEP-BY-STEP: ANALOG SIGNAL CHAIN",
+        [("Input", "raw signal", 0, 0),
+         ("Amplify", "boost amplitude", 0, 1),
+         ("Filter", "remove noise", 0, 2),
+         ("ADC", "digitize", 0, 3),
+         ("Process", "compute result", 1, 2)],
+        "ANALOG SIGNAL CHAIN",
+        "BLOCK DIAGRAM",
+        "Conditioning before conversion protects the ADC and improves accuracy.",
     ),
     'motor_control': (
-        [("Command", 0, 0), ("Controller", 0, 1), ("Driver", 0, 2), ("Motor", 0, 3), ("Feedback", 1, 2)],
-        "STEP-BY-STEP: MOTOR CONTROL LOOP",
+        [("Command", "desired speed / position", 0, 0),
+         ("Controller", "computes the error", 0, 1),
+         ("Driver", "drives the motor", 0, 2),
+         ("Motor", "produces motion", 0, 3),
+         ("Feedback", "sensor returns state", 1, 2)],
+        "MOTOR CONTROL LOOP",
+        "BLOCK DIAGRAM",
+        "Closed-loop feedback corrects the error continuously.",
     ),
     'dac_chain': (
-        [("Digital", 0, 0), ("DAC", 0, 1), ("Filter", 0, 2), ("Analog Out", 0, 3)],
-        "STEP-BY-STEP: DAC SIGNAL CHAIN",
+        [("Digital", "binary word", 0, 0),
+         ("DAC", "convert to analog", 0, 1),
+         ("Filter", "smooth the output", 0, 2),
+         ("Analog Out", "continuous signal", 0, 3)],
+        "DAC SIGNAL CHAIN",
+        "BLOCK DIAGRAM",
+        "The reconstruction filter removes quantization images from the output.",
     ),
     'stepper_drive': (
-        [("Controller", 0, 0), ("Driver", 0, 1), ("Coil A", 1, 0), ("Coil B", 1, 1)],
-        "STEP-BY-STEP: STEPPER MOTOR DRIVE SEQUENCE",
+        [("Controller", "issues step pulses", 0, 0),
+         ("Driver", "amplifies to coil", 0, 1),
+         ("Coil A", "phase A", 1, 0),
+         ("Coil B", "phase B", 1, 1)],
+        "STEPPER DRIVE SEQUENCE",
+        "BLOCK DIAGRAM",
+        "Alternating phases advance the rotor one step at a time.",
     ),
     'hbridge_drive': (
-        [("S1", 0, 0), ("S2", 1, 0), ("S3", 0, 2), ("S4", 1, 2), ("Load", 0, 1)],
-        "STEP-BY-STEP: H-BRIDGE BIDIRECTIONAL DRIVE",
+        [("S1", "high-side A", 0, 0),
+         ("S2", "low-side A", 1, 0),
+         ("S3", "high-side B", 0, 2),
+         ("S4", "low-side B", 1, 2),
+         ("Load", "motor", 0, 1)],
+        "H-BRIDGE DRIVE",
+        "BLOCK DIAGRAM",
+        "Diagonal switch pairs drive the load in either direction.",
     ),
     'codec_chain': (
-        [("Input", 0, 0), ("Encoder", 0, 1), ("Bitstream", 0, 2), ("Decoder", 1, 2), ("Output", 1, 1)],
-        "STEP-BY-STEP: CODEC ENCODE → DECODE CHAIN",
+        [("Input", "source signal", 0, 0),
+         ("Encoder", "compress", 0, 1),
+         ("Bitstream", "transmit", 0, 2),
+         ("Decoder", "reconstruct", 1, 2),
+         ("Output", "recovered signal", 1, 1)],
+        "CODEC CHAIN",
+        "BLOCK DIAGRAM",
+        "Encoding trades fidelity for bandwidth; decoding must reverse it.",
     ),
     'fpga_flow': (
-        [("I/O", 0, 0), ("CLB Array", 0, 1), ("Routing", 1, 1), ("Config", 1, 0)],
-        "STEP-BY-STEP: FPGA CONFIGURATION FLOW",
+        [("I/O", "external pins", 0, 0),
+         ("CLB Array", "logic blocks", 0, 1),
+         ("Routing", "interconnect", 1, 1),
+         ("Config", "bitstream", 1, 0)],
+        "FPGA CONFIGURATION",
+        "BLOCK DIAGRAM",
+        "CLBs plus routing implement any logic function when configured.",
     ),
     'asic_flow': (
-        [("Spec", 0, 0), ("Synthesis", 0, 1), ("Place&Route", 0, 2), ("Fabrication", 0, 3)],
-        "STEP-BY-STEP: ASIC DESIGN FLOW",
+        [("Spec", "define function", 0, 0),
+         ("Synthesis", "RTL to gates", 0, 1),
+         ("Place&Route", "physical layout", 0, 2),
+         ("Fabrication", "manufacture", 0, 3)],
+        "ASIC DESIGN FLOW",
+        "BLOCK DIAGRAM",
+        "ASICs trade high NRE for low unit cost and optimal performance.",
     ),
     'viva_flow': (
-        [("Principle", 0, 0), ("Apply", 0, 1), ("Trade-off", 0, 2), ("Limit", 1, 1)],
-        "STEP-BY-STEP: VIVA ANALYSIS FRAMEWORK",
+        [("Principle", "state the concept", 0, 0),
+         ("Apply", "use in context", 0, 1),
+         ("Trade-off", "explain the compromise", 0, 2),
+         ("Limit", "state the boundaries", 1, 1)],
+        "VIVA ANALYSIS FRAMEWORK",
+        "BLOCK DIAGRAM",
+        "A strong answer moves from principle to application to trade-off and limit.",
     ),
     'memory_map': (
-        [("Vector", 0, 0), ("Code", 0, 1), ("Data", 0, 2), ("Heap", 0, 3), ("Stack", 0, 4)],
-        "STEP-BY-STEP: MEMORY MAP LAYOUT",
+        [("Vector", "reset / entry", 0, 0),
+         ("Code", "instructions", 0, 1),
+         ("Data", "initialized data", 0, 2),
+         ("Heap", "dynamic allocation", 0, 3),
+         ("Stack", "function calls", 0, 4)],
+        "MEMORY MAP LAYOUT",
+        "BLOCK DIAGRAM",
+        "Memory grows from code to stack; each section has a distinct role.",
     ),
     'cache_dma': (
-        [("CPU", 0, 0), ("Cache", 0, 1), ("DMA", 0, 2), ("Memory", 0, 3), ("Coherency", 1, 1)],
-        "STEP-BY-STEP: CACHE, DMA & COHERENCY",
+        [("CPU", "reads / writes", 0, 0),
+         ("Cache", "fast local copy", 0, 1),
+         ("DMA", "direct memory access", 0, 2),
+         ("Memory", "main storage", 0, 3),
+         ("Coherency", "keep copies consistent", 1, 1)],
+        "CACHE, DMA & COHERENCY",
+        "BLOCK DIAGRAM",
+        "DMA bypassing the cache needs coherency handling to avoid stale data.",
     ),
 }
 
@@ -531,8 +832,8 @@ def main():
         # Paint diagram into PNG
         page = doc.new_page(width=595.276, height=841.89)
         page.insert_image(page.rect, filename=str(png_path))
-        blocks, title = DIAGRAMS[key]
-        draw_step_diagram(page, rect, blocks, title)
+        blocks, title, subtitle, insight = DIAGRAMS[key]
+        draw_step_diagram(page, rect, blocks, title, subtitle, insight)
         page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False).save(str(png_path))
         total_painted += 1
 
