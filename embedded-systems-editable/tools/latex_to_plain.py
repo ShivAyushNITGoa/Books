@@ -58,6 +58,11 @@ def latex_to_plain(text):
     text = text.replace(r'\{', '').replace(r'\}', '')
     # \$ -> $ (escaped dollar)
     text = text.replace(r'\$', '$')
+    # \langle -> <  and \rangle -> >  (tuple delimiters)
+    text = text.replace(r'\langle', '<').replace(r'\rangle', '>')
+    # Strip spaces adjacent to angle brackets
+    text = re.sub(r'<\s+', '<', text)
+    text = re.sub(r'\s+>', '>', text)
 
     # Remove any remaining LaTeX commands (but keep their arguments if
     # they look like subscripts/superscripts handled above)
@@ -92,6 +97,27 @@ def _convert_math(inner):
     s = s.replace(r'\mu', 'mu').replace(r'\phi', 'phi')
     s = s.replace(r'\sigma', 'sigma').replace(r'\Delta', 'Delta')
     s = s.replace(r'\Omega', 'Omega').replace(r'\omega', 'omega')
+    s = s.replace(r'\Phi', 'Phi').replace(r'\varphi', 'phi')
+    # Remaining Greek letters
+    s = s.replace(r'\alpha', 'alpha').replace(r'\beta', 'beta')
+    s = s.replace(r'\gamma', 'gamma').replace(r'\delta', 'delta')
+    s = s.replace(r'\epsilon', 'epsilon').replace(r'\varepsilon', 'epsilon')
+    s = s.replace(r'\theta', 'theta').replace(r'\vartheta', 'theta')
+    s = s.replace(r'\pi', 'pi').replace(r'\varpi', 'pi')
+    s = s.replace(r'\rho', 'rho').replace(r'\varrho', 'rho')
+    s = s.replace(r'\chi', 'chi').replace(r'\psi', 'psi')
+    s = s.replace(r'\nu', 'nu').replace(r'\xi', 'xi')
+    s = s.replace(r'\zeta', 'zeta').replace(r'\eta', 'eta')
+    s = s.replace(r'\iota', 'iota').replace(r'\kappa', 'kappa')
+    # Operators and accents
+    s = s.replace(r'\circ', 'o').replace(r'\pm', '+/-').replace(r'\mp', '-/+')
+    s = s.replace(r'\nabla', 'nabla').replace(r'\partial', 'partial')
+    s = s.replace(r'\hat{', '').replace(r'\hat', '')
+    s = s.replace(r'\bar{', '').replace(r'\bar', '')
+    s = s.replace(r'\vec{', '').replace(r'\vec', '')
+    s = s.replace(r'\dot{', '').replace(r'\dot', '')
+    s = s.replace(r'\ddot{', '').replace(r'\ddot', '')
+    s = s.replace(r'\overline{', '').replace(r'\overline', '')
 
     # Subscripts: x_{abc} -> x_abc, x_{a} -> x_a
     # Handle nested braces by repeated substitution
@@ -160,6 +186,11 @@ def _convert_math(inner):
     s = s.replace(r'\;', ' ')
     # \quad -> space
     s = s.replace(r'\quad', ' ')
+    # \langle -> <  and \rangle -> >  (tuple delimiters)
+    s = s.replace(r'\langle', '<').replace(r'\rangle', '>')
+    # Strip spaces adjacent to angle brackets: '< H' -> '<H', ' >' -> '>'
+    s = re.sub(r'<\s+', '<', s)
+    s = re.sub(r'\s+>', '>', s)
 
     # \{ and \} (escaped braces in LaTeX) -> empty (remove both the
     # backslash and the brace, leaving no literal backslash)
