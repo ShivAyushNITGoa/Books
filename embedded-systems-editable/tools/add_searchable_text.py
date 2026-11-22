@@ -58,19 +58,7 @@ def parse_supplement_content():
     return content
 
 
-def strip_latex(text):
-    """Remove LaTeX math and formatting, keeping plain text."""
-    # Remove $...$ math blocks
-    text = re.sub(r'\$[^$]*\$', '', text)
-    # Remove \text{...} wrappers
-    text = re.sub(r'\\text\{([^}]*)\}', r'\1', text)
-    # Remove remaining LaTeX commands
-    text = re.sub(r'\\[a-zA-Z]+', '', text)
-    # Remove braces
-    text = text.replace('{', '').replace('}', '')
-    # Clean up whitespace
-    text = re.sub(r'\s+', ' ', text).strip()
-    return text
+from latex_to_plain import latex_to_plain as strip_latex
 
 
 def main():

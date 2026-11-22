@@ -326,18 +326,7 @@ def wrap_text_simple(text, max_width, fontsize, fontname='helv'):
 SUPPLEMENT_CONTENT = {}
 
 
-def strip_math(text):
-    """Strip LaTeX $...$ math for plain-text PNG rendering."""
-    import re
-    # Remove $...$ math, keeping the content but stripping LaTeX commands
-    def math_repl(m):
-        s = m.group(0)[1:-1]  # strip $ delimiters
-        # Remove common LaTeX commands
-        s = re.sub(r'\\[a-zA-Z]+', '', s)
-        s = s.replace('{', '').replace('}', '')
-        s = s.replace('^', '').replace('_', '')
-        return ' ' + s + ' '
-    return re.sub(r'\$[^$]*\$', math_repl, text)
+from latex_to_plain import latex_to_plain as strip_math
 
 
 def load_supplement_content():
