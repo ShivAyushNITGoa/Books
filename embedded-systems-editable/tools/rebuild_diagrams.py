@@ -236,14 +236,36 @@ BOARD_RECTS = {
 
 
 def draw_arrow(pg, x0, y0, x1, y1, color=TEAL_DK, width=1.5):
-    pg.draw_line(fitz.Point(x0, y0), fitz.Point(x1, y1), color=color, width=width)
+    # Draw a filled white rectangle along the arrow path first (wide
+    # enough to cover any underlying text), then draw the colored
+    # arrow on top. Arrows are routed along block edges (top of block
+    # for horizontal, right edge for vertical) so the white strip
+    # only needs to cover a thin band.
+    hl = 6
     dx, dy = x1 - x0, y1 - y0
     L = (dx * dx + dy * dy) ** 0.5
     if L < 1:
         return
     ux, uy = dx / L, dy / L
     px, py = -uy, ux
-    hl = 6
+
+    half_w = 16  # half-width of white strip — wide enough to cover text
+    ext = hl + 4
+
+    c0x = x0 - ux * ext + px * half_w
+    c0y = y0 - uy * ext + py * half_w
+    c1x = x1 + ux * ext + px * half_w
+    c1y = y1 + uy * ext + py * half_w
+    c2x = x1 + ux * ext - px * half_w
+    c2y = y1 + uy * ext - py * half_w
+    c3x = x0 - ux * ext - px * half_w
+    c3y = y0 - uy * ext - py * half_w
+
+    pg.draw_polyline([fitz.Point(c0x, c0y), fitz.Point(c1x, c1y),
+                      fitz.Point(c2x, c2y), fitz.Point(c3x, c3y)],
+                     color=None, fill=WHITE, width=0, closePath=True)
+
+    pg.draw_line(fitz.Point(x0, y0), fitz.Point(x1, y1), color=color, width=width)
     for sign in (-1, 1):
         ax = x1 - hl * ux + hl * 0.35 * sign * px
         ay = y1 - hl * uy + hl * 0.35 * sign * py
@@ -364,23 +386,31 @@ def draw_step_diagram(pg, rect, blocks, title, subtitle=None, insight=None):
                                fontname='helv', fontsize=dfs, color=TEXT_DARK)
                 desc_y += dfs + 1.0
 
-    # Arrows between consecutive blocks
+    # Arrows between consecutive blocks.
+    # Route horizontal arrows along the top of blocks (just below the
+    # teal accent strip, well above the label/description text at 40%
+    # of block height) and vertical arrows along the right edge of
+    # blocks (right of the badge/label text which occupies the left
+    # ~60% of the block) so arrows never cross text.
     for i in range(len(blocks) - 1):
         src, dst = i, i + 1
         sx0, sy0, sx1, sy1 = pos[src]
         dx0, dy0, dx1, dy1 = pos[dst]
         if blocks[dst][2] == blocks[src][2]:
-            draw_arrow(pg, sx1, (sy0 + sy1) / 2, dx0, (dy0 + dy1) / 2)
+            # Same row: horizontal arrow at top of block (below accent strip)
+            draw_arrow(pg, sx1, sy0 + 3, dx0, dy0 + 3)
         elif blocks[dst][2] > blocks[src][2]:
-            draw_arrow(pg, (sx0 + sx1) / 2, sy1, (dx0 + dx1) / 2, dy0)
+            # Next row: vertical arrow at right edge (right of text)
+            draw_arrow(pg, sx1 - 2, sy1, dx1 - 2, dy0)
         else:
-            draw_arrow(pg, (sx0 + sx1) / 2, sy0, (dx0 + dx1) / 2, dy1)
+            # Previous row: vertical arrow at right edge
+            draw_arrow(pg, sx1 - 2, sy0, dx1 - 2, dy1)
 
     # Insight footer
     if insight:
         iy = y1 - 4
-        pg.draw_rect(fitz.Rect(x0, iy - 9, x1, iy), color=None, fill=(0.94, 0.96, 0.97), width=0)
-        pg.draw_line(fitz.Point(x0, iy - 9), fitz.Point(x1, iy - 9), color=TEAL_DK, width=0.8)
+        pg.draw_rect(fitz.Rect(x0, iy - 11, x1, iy), color=None, fill=(0.94, 0.96, 0.97), width=0)
+        pg.draw_line(fitz.Point(x0, iy - 11), fitz.Point(x1, iy - 11), color=TEAL_DK, width=0.8)
         igs = 6.0
         while igs > 5.0 and fitz.get_text_length(insight, fontname='hebo', fontsize=igs) > w - 10:
             igs -= 0.5

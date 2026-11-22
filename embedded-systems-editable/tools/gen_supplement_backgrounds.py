@@ -150,14 +150,35 @@ TEXT_LH = 8.0
 
 
 def draw_arrow(pg, x0, y0, x1, y1, color=TEAL_DK):
-    pg.draw_line(fitz.Point(x0, y0), fitz.Point(x1, y1), color=color, width=1.1)
+    # Draw a filled white rectangle along the arrow path first (wide
+    # enough to cover any underlying text), then draw the colored
+    # arrow on top. Arrows are routed along block edges so the white
+    # strip only needs to cover a thin band.
+    hl = 4.5
     dx, dy = x1 - x0, y1 - y0
     L = (dx * dx + dy * dy) ** 0.5
     if L < 1:
         return
     ux, uy = dx / L, dy / L
     px, py = -uy, ux
-    hl = 4.5
+
+    half_w = 10  # half-width of white strip — wide enough to cover text
+    ext = hl + 3
+
+    c0x = x0 - ux * ext + px * half_w
+    c0y = y0 - uy * ext + py * half_w
+    c1x = x1 + ux * ext + px * half_w
+    c1y = y1 + uy * ext + py * half_w
+    c2x = x1 + ux * ext - px * half_w
+    c2y = y1 + uy * ext - py * half_w
+    c3x = x0 - ux * ext - px * half_w
+    c3y = y0 - uy * ext - py * half_w
+
+    pg.draw_polyline([fitz.Point(c0x, c0y), fitz.Point(c1x, c1y),
+                      fitz.Point(c2x, c2y), fitz.Point(c3x, c3y)],
+                     color=None, fill=WHITE, width=0, closePath=True)
+
+    pg.draw_line(fitz.Point(x0, y0), fitz.Point(x1, y1), color=color, width=1.1)
     for sign in (-1, 1):
         ax = x1 - hl * ux + hl * 0.3 * sign * px
         ay = y1 - hl * uy + hl * 0.3 * sign * py
@@ -238,17 +259,24 @@ def draw_step_diagram(pg, num, title=None, insight=None):
         pg.insert_text((label_x, by0 + (by1 - by0) * 0.42),
                        label, fontname='hebo', fontsize=fs, color=NAVY)
 
-    # Arrows
+    # Arrows between consecutive blocks.
+    # Route horizontal arrows along the top of blocks (just below the
+    # teal accent strip, well above the label text) and vertical arrows
+    # along the right edge of blocks (right of the badge/label text)
+    # so arrows never cross text.
     for i in range(len(blocks) - 1):
         src, dst = i, i + 1
         sx0, sy0, sx1, sy1 = pos[src]
         bx0_, by0_, bx1_, by1_ = pos[dst]
         if blocks[dst][1] == blocks[src][1]:
-            draw_arrow(pg, sx1, (sy0 + sy1) / 2, bx0_, (by0_ + by1_) / 2)
+            # Same row: horizontal arrow at top of block (below accent strip)
+            draw_arrow(pg, sx1, sy0 + 3, bx0_, by0_ + 3)
         elif blocks[dst][1] > blocks[src][1]:
-            draw_arrow(pg, (sx0 + sx1) / 2, sy1, (bx0_ + bx1_) / 2, by0_)
+            # Next row: vertical arrow at right edge (right of text)
+            draw_arrow(pg, sx1 - 2, sy1, bx1_ - 2, by0_)
         else:
-            draw_arrow(pg, (sx0 + sx1) / 2, sy0, (bx0_ + bx1_) / 2, by1_)
+            # Previous row: vertical arrow at right edge
+            draw_arrow(pg, sx1 - 2, sy0, bx1_ - 2, by1_)
 
     # Insight footer
     if insight:
