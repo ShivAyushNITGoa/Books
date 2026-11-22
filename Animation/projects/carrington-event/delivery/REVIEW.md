@@ -16,7 +16,7 @@ One road/lot model, hospital/bank setbacks and 1,800 full-loop car/bus footprint
 
 ## Manual review so far
 
-Native preflight sheets and full-size office/city/Earth views were inspected. Final frozen-source stills and short city/hauler motion clips were inspected before export. Final compressed-file chapter/overview sheets are generated under ignored `Animation/output/carrington-event/`; their actual manual review must be recorded separately, not inferred from successful automated validation.
+Native preflight sheets and full-size office/city/Earth views were inspected. Final frozen-source stills and short city/hauler motion clips were inspected before export. After the completed compressed-file decode, all six `final-review-01.jpg` through `final-review-06.jpg` sheets (51 sampled frames) were visually inspected under ignored `Animation/output/carrington-event/`. These show expanded street grids and separated building lots, seated period operators and furnished rooms, Earth/cloud/lighting detail, substation hardware, phone and control-room scenes, and the closing harbour. This is sampled visual review, not every-frame native-resolution or complete motion/audio review. Sparse water/grass/atmosphere transfer views, cropped oblique room/sign edges, and a small duplicate opening title remain visible. The separately generated all-frame atlases/overview sheets were not manually inspected in this final pass.
 
 ## Limits
 
