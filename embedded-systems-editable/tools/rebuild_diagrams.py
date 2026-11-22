@@ -186,6 +186,7 @@ STOCK_RECTS = {
     209: ((40.0, 520.0, 555.3, 750.0), 'ch56_pda_arch'),
     212: ((40.0, 450.0, 555.3, 800.0), 'ref_hierarchy'),
     213: ((40.0, 360.0, 555.3, 800.0), 'net_protocol_stack'),
+    206: ((40.0, 620.0, 555.3, 755.0), 'ch55_laser_arch'),
 }
 
 # Board-photo pages from replace_board_photos.py (42 pages)
@@ -1494,6 +1495,16 @@ DIAGRAMS = {
         "EMBEDDED NETWORK PROTOCOL STACK",
         "MODULES 3–5 · PROTOCOL REFERENCE",
         "Each protocol defines its own stack; map requirements to the protocol that fits the limit.",
+    ),
+    'ch55_laser_arch': (
+        [("Laser Scanner", "modulated beam", 0, 0),
+         ("Polygon Mirror", "sweeps the page", 0, 1),
+         ("Photoconductor", "electrostatic image", 0, 2),
+         ("Fuser", "heat & pressure bond", 0, 3),
+         ("Paper Feed", "transport & sensors", 1, 1)],
+        "LASER PRINTER ARCHITECTURE",
+        "CHAPTER 55 · LASER PRINTER DESIGN",
+        "Laser, mirror, photoconductor, fuser and feed must coordinate for a clean page.",
     ),
 }
 
