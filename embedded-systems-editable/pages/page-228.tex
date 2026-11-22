@@ -1,0 +1,40 @@
+% Physical PDF page 228; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-228.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{112.722bp}{\height}{\fontsize{8.756bp}{10.508bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,748.222){\makebox(0,0)[l]{\resizebox{409.765bp}{\height}{\fontsize{20.249bp}{24.299bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E4.1 DSP fixed-point arithmetic and}}}%
+\put(40.000,724.142){\makebox(0,0)[l]{\resizebox{102.765bp}{\height}{\fontsize{20.249bp}{24.299bp}\selectfont\bfseries\upshape\color[HTML]{123C60}Q-format}}}%
+\put(40.000,688.787){\makebox(0,0)[l]{\resizebox{490.135bp}{\height}{\fontsize{10.727bp}{12.872bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Fixed-point DSP replaces floating-point exponent alignment with an agreed binary point. In}}}%
+\put(40.000,674.558){\makebox(0,0)[l]{\resizebox{476.770bp}{\height}{\fontsize{10.727bp}{12.872bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Q1.15, a signed 16-bit value uses one sign/integer convention and 15 fractional bits; the}}}%
+\put(40.000,660.329){\makebox(0,0)[l]{\resizebox{508.456bp}{\height}{\fontsize{10.727bp}{12.872bp}\selectfont\mdseries\upshape\color[HTML]{202A34}representable range is approximately −1 to +0.99997. Multiplying two Q1.15 values produces}}}%
+\put(40.000,646.100){\makebox(0,0)[l]{\resizebox{496.700bp}{\height}{\fontsize{10.727bp}{12.872bp}\selectfont\mdseries\upshape\color[HTML]{202A34}a wider product with 30 fractional bits, so the result must be shifted, rounded and saturated}}}%
+\put(40.000,631.871){\makebox(0,0)[l]{\resizebox{164.826bp}{\height}{\fontsize{10.727bp}{12.872bp}\selectfont\mdseries\upshape\color[HTML]{202A34}into the chosen output format.}}}%
+\put(40.000,609.980){\makebox(0,0)[l]{\resizebox{457.934bp}{\height}{\fontsize{10.727bp}{12.872bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The format is part of the interface between algorithm stages. Document input range,}}}%
+\put(40.000,595.751){\makebox(0,0)[l]{\resizebox{479.848bp}{\height}{\fontsize{10.727bp}{12.872bp}\selectfont\mdseries\upshape\color[HTML]{202A34}coefficient range, accumulator width, rounding mode, saturation policy and overflow test}}}%
+\put(40.000,581.522){\makebox(0,0)[l]{\resizebox{458.052bp}{\height}{\fontsize{10.727bp}{12.872bp}\selectfont\mdseries\upshape\color[HTML]{202A34}vectors. A filter that is stable in floating point can clip or become noisy in fixed point.}}}%
+\put(45.692,251.771){\makebox(0,0)[l]{\resizebox{48.083bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Operation}}}%
+\put(303.329,251.771){\makebox(0,0)[l]{\resizebox{109.084bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Q-format consequence}}}%
+\put(45.692,233.601){\makebox(0,0)[l]{\resizebox{16.682bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Add}}}%
+\put(303.329,233.601){\makebox(0,0)[l]{\resizebox{226.031bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Operands must share the same binary-point position}}}%
+\put(45.692,215.431){\makebox(0,0)[l]{\resizebox{33.723bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Multiply}}}%
+\put(303.329,215.431){\makebox(0,0)[l]{\resizebox{187.962bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Fractional bits add; product needs rescaling}}}%
+\put(45.692,197.262){\makebox(0,0)[l]{\resizebox{42.338bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Shift right}}}%
+\put(303.329,197.262){\makebox(0,0)[l]{\resizebox{203.057bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Divides by a power of two with rounding choice}}}%
+\put(45.692,179.092){\makebox(0,0)[l]{\resizebox{36.754bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Saturate}}}%
+\put(303.329,179.092){\makebox(0,0)[l]{\resizebox{170.409bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Clips to legal range instead of wrapping}}}%
+\put(45.692,160.923){\makebox(0,0)[l]{\resizebox{50.576bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Accumulate}}}%
+\put(303.329,160.923){\makebox(0,0)[l]{\resizebox{146.248bp}{\height}{\fontsize{8.538bp}{10.245bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Use guard bits for worst-case sum}}}%
+\put(50.946,127.648){\makebox(0,0)[l]{\resizebox{472.664bp}{\height}{\fontsize{8.756bp}{10.508bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: In Q1.15, 0.5≈16384. Multiplying 0.5×0.5 gives 268,435,456 in the raw product; shifting }}}%
+\put(50.946,116.702){\makebox(0,0)[l]{\resizebox{163.579bp}{\height}{\fontsize{8.756bp}{10.508bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}right 15 returns 8192≈0.25 in Q1.15.}}}%
+\put(50.946,80.582){\makebox(0,0)[l]{\resizebox{444.556bp}{\height}{\fontsize{8.756bp}{10.508bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: compare fixed-point and floating-point outputs with an impulse, step, sine sweep and }}}%
+\put(50.946,69.636){\makebox(0,0)[l]{\resizebox{116.829bp}{\height}{\fontsize{8.756bp}{10.508bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}worst-case amplitude test.}}}%
+\put(41.130,284.684){\makebox(0,0)[l]{\resizebox{512.644bp}{\height}{\fontsize{9.950bp}{11.940bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Q(a,b)×Q(c,d) → product with (b+d) fractional bits; rescale before the next stage.}}}%
+\put(38.000,336.201){\makebox(0,0)[l]{\resizebox{181.012bp}{\height}{\fontsize{5.900bp}{7.080bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure E4.1. Signed fixed-point Q-format representation (conceptual).}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}220}}}%
+\end{picture}}}
+\null\clearpage

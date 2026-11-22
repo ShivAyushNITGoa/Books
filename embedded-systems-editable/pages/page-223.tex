@@ -1,0 +1,49 @@
+% Physical PDF page 223; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-223.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{113.536bp}{\height}{\fontsize{8.820bp}{10.584bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,747.957){\makebox(0,0)[l]{\resizebox{439.994bp}{\height}{\fontsize{20.396bp}{24.475bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E2.1 Memory map, linker sections and}}}%
+\put(40.000,723.703){\makebox(0,0)[l]{\resizebox{116.235bp}{\height}{\fontsize{20.396bp}{24.475bp}\selectfont\bfseries\upshape\color[HTML]{123C60}alignment}}}%
+\put(40.000,688.093){\makebox(0,0)[l]{\resizebox{486.016bp}{\height}{\fontsize{10.804bp}{12.965bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A production memory map is a contract between reset code, linker, compiler, bootloader,}}}%
+\put(40.000,673.761){\makebox(0,0)[l]{\resizebox{511.903bp}{\height}{\fontsize{10.804bp}{12.965bp}\selectfont\mdseries\upshape\color[HTML]{202A34}debugger and peripheral hardware. Code and read-only constants may live in Flash; initialised}}}%
+\put(40.000,659.429){\makebox(0,0)[l]{\resizebox{468.254bp}{\height}{\fontsize{10.804bp}{12.965bp}\selectfont\mdseries\upshape\color[HTML]{202A34}data is copied to SRAM at boot; zero-initialised data is cleared; stack and heap occupy}}}%
+\put(40.000,645.097){\makebox(0,0)[l]{\resizebox{478.831bp}{\height}{\fontsize{10.804bp}{12.965bp}\selectfont\mdseries\upshape\color[HTML]{202A34}defined regions; memory-mapped registers are excluded from ordinary data placement.}}}%
+\put(40.000,623.048){\makebox(0,0)[l]{\resizebox{488.069bp}{\height}{\fontsize{10.804bp}{12.965bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Alignment makes a multi-byte access begin at an address suitable for the bus and core. A}}}%
+\put(40.000,608.716){\makebox(0,0)[l]{\resizebox{465.423bp}{\height}{\fontsize{10.804bp}{12.965bp}\selectfont\mdseries\upshape\color[HTML]{202A34}packed network structure may save bytes but cause unaligned accesses or inefficient}}}%
+\put(40.000,594.384){\makebox(0,0)[l]{\resizebox{440.909bp}{\height}{\fontsize{10.804bp}{12.965bp}\selectfont\mdseries\upshape\color[HTML]{202A34}extraction. Prefer explicit serialisation and deserialisation at protocol boundaries.}}}%
+\put(45.733,283.256){\makebox(0,0)[l]{\resizebox{36.211bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Section}}}%
+\put(217.491,283.256){\makebox(0,0)[l]{\resizebox{87.824bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Lifetime / location}}}%
+\put(389.250,283.256){\makebox(0,0)[l]{\resizebox{74.727bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Typical content}}}%
+\put(45.733,264.955){\makebox(0,0)[l]{\resizebox{59.128bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}.text / .rodata}}}%
+\put(217.491,264.955){\makebox(0,0)[l]{\resizebox{78.692bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Persistent in Flash}}}%
+\put(389.250,264.955){\makebox(0,0)[l]{\resizebox{114.034bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Instructions and constants}}}%
+\put(45.733,246.654){\makebox(0,0)[l]{\resizebox{22.109bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}.data}}}%
+\put(217.491,246.654){\makebox(0,0)[l]{\resizebox{153.135bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Initial values in Flash; runtime copy}}}%
+\put(217.491,235.850){\makebox(0,0)[l]{\resizebox{35.317bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}in SRAM}}}%
+\put(389.250,246.654){\makebox(0,0)[l]{\resizebox{74.874bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Initialised globals}}}%
+\put(45.733,217.549){\makebox(0,0)[l]{\resizebox{17.155bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}.bss}}}%
+\put(217.491,217.549){\makebox(0,0)[l]{\resizebox{116.339bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Cleared in SRAM at startup}}}%
+\put(389.250,217.549){\makebox(0,0)[l]{\resizebox{64.176bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Zeroed globals}}}%
+\put(45.733,199.248){\makebox(0,0)[l]{\resizebox{22.831bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}stack}}}%
+\put(217.491,199.248){\makebox(0,0)[l]{\resizebox{145.009bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Automatic, bounded SRAM region}}}%
+\put(389.250,199.248){\makebox(0,0)[l]{\resizebox{114.980bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Call frames and local state}}}%
+\put(45.733,180.947){\makebox(0,0)[l]{\resizebox{21.472bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}heap}}}%
+\put(217.491,180.947){\makebox(0,0)[l]{\resizebox{84.651bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Dynamic, if allowed}}}%
+\put(389.250,180.947){\makebox(0,0)[l]{\resizebox{73.764bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Allocated objects}}}%
+\put(45.733,162.646){\makebox(0,0)[l]{\resizebox{24.147bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}MMIO}}}%
+\put(217.491,162.646){\makebox(0,0)[l]{\resizebox{108.471bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Peripheral address space}}}%
+\put(389.250,162.646){\makebox(0,0)[l]{\resizebox{101.161bp}{\height}{\fontsize{8.599bp}{10.319bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Control/status registers}}}%
+\put(51.025,129.132){\makebox(0,0)[l]{\resizebox{473.373bp}{\height}{\fontsize{8.820bp}{10.584bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: If a 32-bit DMA descriptor requires 16-byte alignment and the linker places the previous }}}%
+\put(51.025,118.107){\makebox(0,0)[l]{\resizebox{273.244bp}{\height}{\fontsize{8.820bp}{10.584bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}object at 0x2000000C, the next valid address is 0x20000010.}}}%
+\put(51.025,81.726){\makebox(0,0)[l]{\resizebox{471.406bp}{\height}{\fontsize{8.820bp}{10.584bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: inspect the linker map and stack watermark in every release build; “it fits” is not a lifetime }}}%
+\put(51.025,70.701){\makebox(0,0)[l]{\resizebox{46.092bp}{\height}{\fontsize{8.820bp}{10.584bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}argument.}}}%
+\put(41.087,316.742){\makebox(0,0)[l]{\resizebox{512.693bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Aligned address = smallest address ≥ base that is a multiple of required alignment.}}}%
+\put(38.000,368.305){\makebox(0,0)[l]{\resizebox{180.676bp}{\height}{\fontsize{5.900bp}{7.080bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure E2.1. Conceptual memory map, linker sections and alignment.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}215}}}%
+\end{picture}}}
+\null\clearpage

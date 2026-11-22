@@ -1,0 +1,40 @@
+% Physical PDF page 229; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-229.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{131.296bp}{\height}{\fontsize{10.199bp}{12.239bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,742.180){\makebox(0,0)[l]{\resizebox{493.156bp}{\height}{\fontsize{23.586bp}{28.303bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E4.2 FIR filter design numerical bank}}}%
+\put(40.000,701.001){\makebox(0,0)[l]{\resizebox{445.040bp}{\height}{\fontsize{12.494bp}{14.993bp}\selectfont\mdseries\upshape\color[HTML]{202A34}An FIR implementation needs taps, delayed samples, coefficients, MAC}}}%
+\put(40.000,684.427){\makebox(0,0)[l]{\resizebox{490.156bp}{\height}{\fontsize{12.494bp}{14.993bp}\selectfont\mdseries\upshape\color[HTML]{202A34}operations, memory bandwidth and a schedule. The following examples make}}}%
+\put(40.000,667.854){\makebox(0,0)[l]{\resizebox{406.958bp}{\height}{\fontsize{12.494bp}{14.993bp}\selectfont\mdseries\upshape\color[HTML]{202A34}the workload measurable before selecting an MCU, DSP or FPGA.}}}%
+\put(40.000,642.356){\makebox(0,0)[l]{\resizebox{481.548bp}{\height}{\fontsize{12.494bp}{14.993bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Latency includes algorithmic group delay as well as processor execution and}}}%
+\put(40.000,625.782){\makebox(0,0)[l]{\resizebox{60.771bp}{\height}{\fontsize{12.494bp}{14.993bp}\selectfont\mdseries\upshape\color[HTML]{202A34}buffering.}}}%
+\put(46.630,280.087){\makebox(0,0)[l]{\resizebox{46.659bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Problem}}}%
+\put(304.267,280.087){\makebox(0,0)[l]{\resizebox{115.304bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Working and answer}}}%
+\put(46.630,258.924){\makebox(0,0)[l]{\resizebox{119.819bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}1. 64-tap FIR at 48 kS/s.}}}%
+\put(304.267,258.924){\makebox(0,0)[l]{\resizebox{189.180bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}MAC rate=64×48000=3.072 MMAC/s.}}}%
+\put(46.630,237.760){\makebox(0,0)[l]{\resizebox{102.864bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}2. Stereo 32-tap FIR.}}}%
+\put(304.267,237.760){\makebox(0,0)[l]{\resizebox{189.966bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Two channels → 2×32×fs MACs; at 48}}}%
+\put(304.267,225.266){\makebox(0,0)[l]{\resizebox{103.162bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}kS/s=3.072 MMAC/s.}}}%
+\put(46.630,204.103){\makebox(0,0)[l]{\resizebox{225.984bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}3. 100 MHz CPU, 10 cycles/MAC, 64-tap at 10}}}%
+\put(46.630,191.609){\makebox(0,0)[l]{\resizebox{23.767bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}kS/s.}}}%
+\put(304.267,204.103){\makebox(0,0)[l]{\resizebox{169.053bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Cycles/s=64×10×10k=6.4M; CPU}}}%
+\put(304.267,191.609){\makebox(0,0)[l]{\resizebox{85.580bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}utilisation=6.4\%.}}}%
+\put(46.630,170.445){\makebox(0,0)[l]{\resizebox{224.920bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}4. Symmetric 31-tap FIR with odd centre tap.}}}%
+\put(304.267,170.445){\makebox(0,0)[l]{\resizebox{212.609bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Unique multiplications=(31−1)/2+1=16, if}}}%
+\put(304.267,157.951){\makebox(0,0)[l]{\resizebox{114.121bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}symmetry is exploited.}}}%
+\put(46.630,136.788){\makebox(0,0)[l]{\resizebox{237.420bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}5. Block of 128 samples, 64 taps, 32-bit sample}}}%
+\put(46.630,124.293){\makebox(0,0)[l]{\resizebox{77.028bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}and coefficient.}}}%
+\put(304.267,136.788){\makebox(0,0)[l]{\resizebox{231.105bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Raw sample/coefficient reads are on the order}}}%
+\put(304.267,124.293){\makebox(0,0)[l]{\resizebox{225.208bp}{\height}{\fontsize{9.944bp}{11.933bp}\selectfont\mdseries\upshape\color[HTML]{24323F}of 128×64×4×2=65,536 bytes before reuse.}}}%
+\put(52.749,85.537){\makebox(0,0)[l]{\resizebox{444.302bp}{\height}{\fontsize{10.199bp}{12.239bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: measure memory traffic, not only MAC count; cache misses or external }}}%
+\put(52.749,72.787){\makebox(0,0)[l]{\resizebox{119.148bp}{\height}{\fontsize{10.199bp}{12.239bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}memory can dominate.}}}%
+\put(54.249,322.009){\makebox(0,0)[l]{\resizebox{486.418bp}{\height}{\fontsize{7.450bp}{8.940bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: FIR operations per second = taps×sample rate×channels; group delay≈(M−1)/(2fs) for a linear-phase FIR.}}}%
+\put(38.000,378.621){\makebox(0,0)[l]{\resizebox{169.206bp}{\height}{\fontsize{5.900bp}{7.080bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure E4.2. FIR filter sample, coefficient and accumulation path.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}221}}}%
+\end{picture}}}
+\null\clearpage

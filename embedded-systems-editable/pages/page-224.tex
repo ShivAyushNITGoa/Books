@@ -1,0 +1,40 @@
+% Physical PDF page 224; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-224.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{128.159bp}{\height}{\fontsize{9.956bp}{11.947bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,743.200){\makebox(0,0)[l]{\resizebox{417.143bp}{\height}{\fontsize{23.022bp}{27.627bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E2.2 Cache, DMA and coherency}}}%
+\put(40.000,715.822){\makebox(0,0)[l]{\resizebox{200.456bp}{\height}{\fontsize{23.022bp}{27.627bp}\selectfont\bfseries\upshape\color[HTML]{123C60}numerical bank}}}%
+\put(40.000,675.627){\makebox(0,0)[l]{\resizebox{491.202bp}{\height}{\fontsize{12.196bp}{14.635bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Caches create a second copy of memory state. Before a DMA peripheral reads a}}}%
+\put(40.000,659.449){\makebox(0,0)[l]{\resizebox{484.300bp}{\height}{\fontsize{12.196bp}{14.635bp}\selectfont\mdseries\upshape\color[HTML]{202A34}buffer that the CPU has modified, the CPU may need to clean/flush cache lines.}}}%
+\put(40.000,643.271){\makebox(0,0)[l]{\resizebox{476.580bp}{\height}{\fontsize{12.196bp}{14.635bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Before the CPU reads a buffer that DMA has written, it may need to invalidate}}}%
+\put(40.000,627.093){\makebox(0,0)[l]{\resizebox{437.505bp}{\height}{\fontsize{12.196bp}{14.635bp}\selectfont\mdseries\upshape\color[HTML]{202A34}lines. The exact operation depends on the core and memory attributes.}}}%
+\put(40.000,602.204){\makebox(0,0)[l]{\resizebox{476.763bp}{\height}{\fontsize{12.196bp}{14.635bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The numerical examples below deliberately separate geometry from software}}}%
+\put(40.000,586.026){\makebox(0,0)[l]{\resizebox{66.783bp}{\height}{\fontsize{12.196bp}{14.635bp}\selectfont\mdseries\upshape\color[HTML]{202A34}ownership.}}}%
+\put(46.471,262.348){\makebox(0,0)[l]{\resizebox{45.544bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Problem}}}%
+\put(304.109,262.348){\makebox(0,0)[l]{\resizebox{112.550bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Working and answer}}}%
+\put(46.471,241.690){\makebox(0,0)[l]{\resizebox{213.665bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}1. 8 KiB cache, 32-byte line, direct mapped.}}}%
+\put(304.109,241.690){\makebox(0,0)[l]{\resizebox{240.766bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Lines=8192/32=256; index bits=8; offset bits=5.}}}%
+\put(46.471,221.032){\makebox(0,0)[l]{\resizebox{150.940bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}2. Same cache, 32-bit address.}}}%
+\put(304.109,221.032){\makebox(0,0)[l]{\resizebox{111.521bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Tag bits=32−8−5=19.}}}%
+\put(46.471,200.374){\makebox(0,0)[l]{\resizebox{225.274bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}3. 64-byte line, 64-byte buffer, buffer starts at}}}%
+\put(46.471,188.178){\makebox(0,0)[l]{\resizebox{39.701bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0x1003.}}}%
+\put(304.109,200.374){\makebox(0,0)[l]{\resizebox{199.522bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}It spans two cache lines because it is not}}}%
+\put(304.109,188.178){\makebox(0,0)[l]{\resizebox{59.910bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}line-aligned.}}}%
+\put(46.471,167.520){\makebox(0,0)[l]{\resizebox{218.401bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}4. DMA rate=2 MB/s, CPU consumes in 4 ms.}}}%
+\put(304.109,167.520){\makebox(0,0)[l]{\resizebox{244.289bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Required buffer for that interval=2×10⁶×0.004=8}}}%
+\put(304.109,155.325){\makebox(0,0)[l]{\resizebox{126.556bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}000 bytes, before margin.}}}%
+\put(46.471,134.667){\makebox(0,0)[l]{\resizebox{182.982bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}5. Hit time=2 ns, miss rate=4\%, miss}}}%
+\put(46.471,122.471){\makebox(0,0)[l]{\resizebox{74.354bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}penalty=60 ns.}}}%
+\put(304.109,134.667){\makebox(0,0)[l]{\resizebox{133.070bp}{\height}{\fontsize{9.707bp}{11.648bp}\selectfont\mdseries\upshape\color[HTML]{24323F}AMAT=2+0.04×60=4.4 ns.}}}%
+\put(52.444,84.639){\makebox(0,0)[l]{\resizebox{465.286bp}{\height}{\fontsize{9.956bp}{11.947bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: place DMA buffers in non-cacheable memory only when the performance and }}}%
+\put(52.444,72.195){\makebox(0,0)[l]{\resizebox{240.120bp}{\height}{\fontsize{9.956bp}{11.947bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}memory-attribute trade-off has been measured.}}}%
+\put(53.133,301.487){\makebox(0,0)[l]{\resizebox{488.641bp}{\height}{\fontsize{9.450bp}{11.340bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: AMAT = hit time + miss rate×miss penalty; buffer size ≥ arrival rate×service gap.}}}%
+\put(38.000,358.499){\makebox(0,0)[l]{\resizebox{169.542bp}{\height}{\fontsize{5.900bp}{7.080bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure E2.2. Cache, DMA and coherency data path (conceptual).}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}216}}}%
+\end{picture}}}
+\null\clearpage

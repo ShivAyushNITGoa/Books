@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for the current 220-page preview; requires PyMuPDF.
+"""Regression tests for the current 270-page preview; requires PyMuPDF.
 This cannot validate physical circuit safety, visual layouts, or licenses.
 """
 from fractions import Fraction
@@ -7,7 +7,7 @@ from pathlib import Path
 import pymupdf
 root = Path(__file__).resolve().parents[1]
 with pymupdf.open(root / 'preview.pdf') as pdf:
-    assert len(pdf) == 220
+    assert len(pdf) == 270
     assert all(abs(p.rect.width - 595.28) < 0.2 and abs(p.rect.height - 841.89) < 0.2 for p in pdf)
     checks = {
         22: ['PC; read varies by core'],
@@ -55,6 +55,36 @@ with pymupdf.open(root / 'preview.pdf') as pdf:
         202: ['5,100 dots per line'],
         205: ['4.35 MB'],
         208: ['1,200/40 = 30 hours'],
+        222: ['15M/96M=156.25 ms', 'log₂(131072)=17'],
+        224: ['8192/32=256', '2+0.04×60=4.4 ns'],
+        226: ['32×22.5=720'],
+        227: ['11520 frames/s', '128/500k=256'],
+        228: ['0.5≈16384', '8192≈0.25'],
+        229: ['64×48000=3.072 MMAC/s'],
+        230: ['10 mV full-scale', 'gain 200'],
+        231: ['100/800=0.125'],
+        233: ['(68−1.76)/6.02=11.0'],
+        234: ['0.8/3.3×4096=993'],
+        235: ['4.096/16384=250'],
+        237: ['5×700/1023=3.421'],
+        239: ['72M/[72×1000]=1 kHz'],
+        240: ['0.392 N·m'],
+        241: ['2×I²R=11.52 W'],
+        242: ['12×0.12=1.44 W'],
+        244: ['4.608 Mbit/s'],
+        246: ['8.2 ns', '122 MHz'],
+        247: ['(0.8/1.0)²=0.64'],
+        248: ['0.15×20p×1²×200M=0.6 mW'],
+        250: ['92.16 kB/s', '11.38'],
+        253: ['6000/6000=100%', '6554'],
+        260: ['2000/16M=125', '5 V/1024=4.8828'],
+        261: ['11.90 ns', '0.8057'],
+        262: ['7.519 ns', '270,336'],
+        263: ['1.6098 mA'],
+        264: ['4.65 ms', '62.5'],
+        265: ['5×2048/4096=2.5'],
+        268: ['28.8 Mbit/s', '0.8057 mV'],
+        269: ['5.31 mW', '1900 B'],
     }
     for page, anchors in checks.items():
         text = ' '.join(pdf[page-1].get_text().split())
@@ -72,4 +102,4 @@ assert Fraction(2*15,16) == Fraction(15,8)
 assert (100 - 990) % 1000 == 110
 assert 20-1 == 19
 assert Fraction(2,10) < 1 and 2 > 1  # utilisation below one; C > deadline
-print('OK: 220-page PDF, selected corrected text and calculation regressions')
+print('OK: 270-page PDF, selected corrected text and calculation regressions')

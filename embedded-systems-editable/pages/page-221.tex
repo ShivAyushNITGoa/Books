@@ -1,0 +1,43 @@
+% Physical PDF page 221; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-221.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{100.258bp}{\height}{\fontsize{7.788bp}{9.346bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,752.276){\makebox(0,0)[l]{\resizebox{480.263bp}{\height}{\fontsize{18.010bp}{21.612bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E1.2 Vector tables, NVIC priority and exception}}}%
+\put(40.000,730.858){\makebox(0,0)[l]{\resizebox{54.265bp}{\height}{\fontsize{18.010bp}{21.612bp}\selectfont\bfseries\upshape\color[HTML]{123C60}entry}}}%
+\put(40.000,699.414){\makebox(0,0)[l]{\resizebox{498.553bp}{\height}{\fontsize{9.541bp}{11.449bp}\selectfont\mdseries\upshape\color[HTML]{202A34}On reset, a Cortex-M implementation obtains an initial stack pointer and reset handler address from the}}}%
+\put(40.000,686.758){\makebox(0,0)[l]{\resizebox{500.280bp}{\height}{\fontsize{9.541bp}{11.449bp}\selectfont\mdseries\upshape\color[HTML]{202A34}vector table. External interrupts are mapped to exception numbers; the NVIC tracks pending, active and}}}%
+\put(40.000,674.102){\makebox(0,0)[l]{\resizebox{483.222bp}{\height}{\fontsize{9.541bp}{11.449bp}\selectfont\mdseries\upshape\color[HTML]{202A34}enabled state and applies priority rules. Entry automatically saves a defined register frame, then the}}}%
+\put(40.000,661.446){\makebox(0,0)[l]{\resizebox{333.597bp}{\height}{\fontsize{9.541bp}{11.449bp}\selectfont\mdseries\upshape\color[HTML]{202A34}handler can save additional registers required by the ABI or compiler.}}}%
+\put(40.000,641.975){\makebox(0,0)[l]{\resizebox{481.037bp}{\height}{\fontsize{9.541bp}{11.449bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Nested interrupts require a priority policy. A high-priority current loop may pre-empt a lower-priority}}}%
+\put(40.000,629.319){\makebox(0,0)[l]{\resizebox{512.244bp}{\height}{\fontsize{9.541bp}{11.449bp}\selectfont\mdseries\upshape\color[HTML]{202A34}communication handler, but an unbounded or long handler can still destroy a deadline. Use deferred work:}}}%
+\put(40.000,616.663){\makebox(0,0)[l]{\resizebox{488.049bp}{\height}{\fontsize{9.541bp}{11.449bp}\selectfont\mdseries\upshape\color[HTML]{202A34}capture the event in the ISR, timestamp it, clear the source and notify a task or lower-priority routine.}}}%
+\put(45.062,297.612){\makebox(0,0)[l]{\resizebox{38.385bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Question}}}%
+\put(302.700,297.612){\makebox(0,0)[l]{\resizebox{85.131bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Engineering answer}}}%
+\put(45.062,281.451){\makebox(0,0)[l]{\resizebox{46.434bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Vector table}}}%
+\put(302.700,281.451){\makebox(0,0)[l]{\resizebox{245.021bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Initial SP and handler addresses are stored in a defined memory}}}%
+\put(302.700,271.911){\makebox(0,0)[l]{\resizebox{24.185bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}region}}}%
+\put(45.062,255.750){\makebox(0,0)[l]{\resizebox{27.162bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Priority}}}%
+\put(302.700,255.750){\makebox(0,0)[l]{\resizebox{241.027bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Use a bounded priority scheme; do not make every ISR highest}}}%
+\put(302.700,246.209){\makebox(0,0)[l]{\resizebox{27.405bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}priority}}}%
+\put(45.062,230.049){\makebox(0,0)[l]{\resizebox{29.881bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Context}}}%
+\put(302.700,230.049){\makebox(0,0)[l]{\resizebox{246.752bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Know which registers hardware stacks and which software saves}}}%
+\put(45.062,213.888){\makebox(0,0)[l]{\resizebox{30.017bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Latency}}}%
+\put(302.700,213.888){\makebox(0,0)[l]{\resizebox{239.478bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Measure entry and first useful action, not just handler duration}}}%
+\put(45.062,197.728){\makebox(0,0)[l]{\resizebox{25.674bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Return}}}%
+\put(302.700,197.728){\makebox(0,0)[l]{\resizebox{218.162bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Clear/acknowledge the source and preserve shared-state}}}%
+\put(302.700,188.187){\makebox(0,0)[l]{\resizebox{39.167bp}{\height}{\fontsize{7.594bp}{9.112bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ownership}}}%
+\put(49.735,158.591){\makebox(0,0)[l]{\resizebox{491.017bp}{\height}{\fontsize{7.788bp}{9.346bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: If event synchronisation is 0.8 μs, entry/context is 1.2 μs and the handler reaches its output write after 2.5 }}}%
+\put(49.735,148.856){\makebox(0,0)[l]{\resizebox{249.605bp}{\height}{\fontsize{7.788bp}{9.346bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}μs, first-action latency is 4.5 μs before any deferred processing.}}}%
+\put(49.735,116.730){\makebox(0,0)[l]{\resizebox{381.320bp}{\height}{\fontsize{7.788bp}{9.346bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Exam point: explain both the vector table and the NVIC; an interrupt is not merely a function call.}}}%
+\put(49.735,84.603){\makebox(0,0)[l]{\resizebox{468.790bp}{\height}{\fontsize{7.788bp}{9.346bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: use a scope-visible GPIO marker around the first useful action; a software timestamp can hide clock and }}}%
+\put(49.735,74.868){\makebox(0,0)[l]{\resizebox{93.825bp}{\height}{\fontsize{7.788bp}{9.346bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}instrumentation effects.}}}%
+\put(53.498,327.209){\makebox(0,0)[l]{\resizebox{487.949bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Worst-case response = interrupt latency + context save + synchronisation + first useful action.}}}%
+\put(184.058,358.597){\makebox(0,0)[l]{\resizebox{227.160bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\mdseries\upshape\color[HTML]{425C73}Figure E1.2  Web reference: ARM Cortex-M4 architecture reference.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}213}}}%
+\end{picture}}}
+\null\clearpage
