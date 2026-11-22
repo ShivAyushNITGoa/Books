@@ -34,4 +34,4 @@ The image stream is JPEG quality 97, encoded into H.264 CRF 18 yuv420p with AAC 
 
 - Twenty-six representative frames rendered at native resolution and were inspected during scene development; Hindi fonts and captions rendered and browser error count was zero.
 - A 30-frame benchmark across five locations completed without browser errors in 41.06 seconds on the available two-core machine, projecting about 77 minutes for 3,360 frames. Runtime will vary with hardware and scene complexity.
-- The final MP4's format, full decode, frame count and audio levels must be checked after export; the benchmark alone is not a final-video validation.
+- Final export: 112.00 s; 1440×2560; 30 fps; all 3,360 frames decoded; browser errors: 0. Audio mean −20.6 dB and peak −2.7 dB. The 25,374,899-byte MP4 has SHA-256 `caaa667cedf7d185cab2eab02355d4e1f554641730d56971b1d5e4a9281d62b5`. Render time was 3,801 seconds, including time when the sandbox was not active. Several final encoded frames were visually spot-checked.
