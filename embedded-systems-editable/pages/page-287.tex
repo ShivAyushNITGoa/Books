@@ -1,0 +1,53 @@
+% Physical PDF page 287; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-287.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{140.867bp}{\height}{\fontsize{10.943bp}{13.131bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,739.067){\makebox(0,0)[l]{\resizebox{457.012bp}{\height}{\fontsize{25.305bp}{30.366bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E27.4 Diagnostic logging record}}}%
+\put(40.000,708.975){\makebox(0,0)[l]{\resizebox{289.011bp}{\height}{\fontsize{25.305bp}{30.366bp}\selectfont\bfseries\upshape\color[HTML]{123C60}and fault-code table}}}%
+\put(40.000,664.792){\makebox(0,0)[l]{\resizebox{485.851bp}{\height}{\fontsize{13.405bp}{16.086bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A data-rich embedded product needs a stable diagnostic record. Store a}}}%
+\put(40.000,647.010){\makebox(0,0)[l]{\resizebox{488.384bp}{\height}{\fontsize{13.405bp}{16.086bp}\selectfont\mdseries\upshape\color[HTML]{202A34}compact event code, monotonic timestamp, source/peripheral identifier,}}}%
+\put(40.000,629.228){\makebox(0,0)[l]{\resizebox{506.991bp}{\height}{\fontsize{13.405bp}{16.086bp}\selectfont\mdseries\upshape\color[HTML]{202A34}measured value or status snapshot and a sequence number. Avoid printing}}}%
+\put(40.000,611.446){\makebox(0,0)[l]{\resizebox{480.945bp}{\height}{\fontsize{13.405bp}{16.086bp}\selectfont\mdseries\upshape\color[HTML]{202A34}human-readable text from a hard real-time interrupt; format the record}}}%
+\put(40.000,593.664){\makebox(0,0)[l]{\resizebox{35.215bp}{\height}{\fontsize{13.405bp}{16.086bp}\selectfont\mdseries\upshape\color[HTML]{202A34}later.}}}%
+\put(40.000,566.307){\makebox(0,0)[l]{\resizebox{495.945bp}{\height}{\fontsize{13.405bp}{16.086bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The table is an implementation template. Codes should be versioned so a}}}%
+\put(40.000,548.525){\makebox(0,0)[l]{\resizebox{349.106bp}{\height}{\fontsize{13.405bp}{16.086bp}\selectfont\mdseries\upshape\color[HTML]{202A34}field log remains decodable after firmware updates.}}}%
+\put(53.679,447.851){\makebox(0,0)[l]{\resizebox{378.948bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{19384F}typedef struct \{ uint32\_t seq, tick; uint16\_t code, source;}}}%
+\put(53.679,434.993){\makebox(0,0)[l]{\resizebox{308.297bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{19384F} int32\_t value; uint16\_t status, crc; \} event\_t;}}}%
+\put(53.679,422.136){\makebox(0,0)[l]{\resizebox{423.908bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{19384F}/* ISR: fill fixed record; task: queue, persist or transmit it. */}}}%
+\put(47.113,382.742){\makebox(0,0)[l]{\resizebox{68.678bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Code range}}}%
+\put(218.871,382.742){\makebox(0,0)[l]{\resizebox{88.853bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Example event}}}%
+\put(390.630,382.742){\makebox(0,0)[l]{\resizebox{86.357bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}First response}}}%
+\put(47.113,360.036){\makebox(0,0)[l]{\resizebox{84.521bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0x0100–0x01FF}}}%
+\put(218.871,360.036){\makebox(0,0)[l]{\resizebox{142.071bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Sensor range/CRC/timeout}}}%
+\put(390.630,360.036){\makebox(0,0)[l]{\resizebox{133.056bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Mark sample invalid; use}}}%
+\put(390.630,346.631){\makebox(0,0)[l]{\resizebox{79.304bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}safe substitute}}}%
+\put(47.113,323.925){\makebox(0,0)[l]{\resizebox{84.521bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0x0200–0x02FF}}}%
+\put(218.871,323.925){\makebox(0,0)[l]{\resizebox{118.620bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ADC/DAC reference or}}}%
+\put(218.871,310.520){\makebox(0,0)[l]{\resizebox{56.483bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}calibration}}}%
+\put(390.630,323.925){\makebox(0,0)[l]{\resizebox{141.751bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Freeze calibration version;}}}%
+\put(390.630,310.520){\makebox(0,0)[l]{\resizebox{61.647bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}flag service}}}%
+\put(47.113,287.813){\makebox(0,0)[l]{\resizebox{84.521bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0x0300–0x03FF}}}%
+\put(218.871,287.813){\makebox(0,0)[l]{\resizebox{106.841bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}DMA/queue overrun}}}%
+\put(390.630,287.813){\makebox(0,0)[l]{\resizebox{101.357bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Count loss; inspect}}}%
+\put(390.630,274.408){\makebox(0,0)[l]{\resizebox{98.978bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}scheduling margin}}}%
+\put(47.113,251.702){\makebox(0,0)[l]{\resizebox{84.521bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0x0400–0x04FF}}}%
+\put(390.630,251.702){\makebox(0,0)[l]{\resizebox{139.084bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Disable output; latch fault}}}%
+\put(47.113,215.590){\makebox(0,0)[l]{\resizebox{84.521bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0x0500–0x05FF}}}%
+\put(218.871,215.590){\makebox(0,0)[l]{\resizebox{152.175bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Watchdog/reset/boot reason}}}%
+\put(390.630,215.590){\makebox(0,0)[l]{\resizebox{135.563bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Preserve reset cause and}}}%
+\put(390.630,202.185){\makebox(0,0)[l]{\resizebox{74.578bp}{\height}{\fontsize{10.669bp}{12.803bp}\selectfont\mdseries\upshape\color[HTML]{24323F}recovery path}}}%
+\put(53.679,160.602){\makebox(0,0)[l]{\resizebox{395.681bp}{\height}{\fontsize{10.943bp}{13.131bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: A 16-byte record at 100 events/s fills 4096 records in }}}%
+\put(53.679,146.924){\makebox(0,0)[l]{\resizebox{249.758bp}{\height}{\fontsize{10.943bp}{13.131bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}4096×16/100=655.36 s, about 10.9 minutes.}}}%
+\put(53.679,101.785){\makebox(0,0)[l]{\resizebox{401.546bp}{\height}{\fontsize{10.943bp}{13.131bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: include fault-state ownership, persistence endurance and }}}%
+\put(53.679,88.106){\makebox(0,0)[l]{\resizebox{484.416bp}{\height}{\fontsize{10.943bp}{13.131bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}privacy/security considerations in a diagnostic design; a log is not automatically safe to }}}%
+\put(53.679,74.428){\makebox(0,0)[l]{\resizebox{196.467bp}{\height}{\fontsize{10.943bp}{13.131bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}expose on a production debug port.}}}%
+\put(218.871,250.318){\makebox(0,0)[l]{\resizebox{171.033bp}{\height}{\fontsize{10.314bp}{12.377bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Motor driver overcurrent/thermal}}}%
+\put(43.984,498.930){\makebox(0,0)[l]{\resizebox{506.915bp}{\height}{\fontsize{8.450bp}{10.140bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Record capacity=record size×events retained; add sequence number to detect dropped records.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}279}}}%
+\end{picture}}}
+\null\clearpage

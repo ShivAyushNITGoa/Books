@@ -1,0 +1,69 @@
+% Physical PDF page 151; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-151.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{448.123bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 35 | Synchronization: critical sections, mutexes and}}}%
+\put(45.000,761.390){\makebox(0,0)[l]{\resizebox{88.954bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}semaphores}}}%
+\put(45.000,746.090){\makebox(0,0)[l]{\resizebox{247.590bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Protect invariants and represent resource ownership explicitly.}}}%
+\put(45.000,725.890){\makebox(0,0)[l]{\resizebox{176.802bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Race conditions and mutual exclusion}}}%
+\put(45.000,711.790){\makebox(0,0)[l]{\resizebox{486.591bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A race occurs when concurrent activities access shared state and at least one modifies it without a correct synchronisation rule. A}}}%
+\put(45.000,700.890){\makebox(0,0)[l]{\resizebox{477.165bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}multi-step update can be interrupted between read and write even if each individual machine instruction is atomic. Shared state}}}%
+\put(45.000,689.990){\makebox(0,0)[l]{\resizebox{268.821bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}includes buffers, peripheral configuration, state machines and counters.}}}%
+\put(45.000,673.090){\makebox(0,0)[l]{\resizebox{493.196bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A critical section prevents specified concurrent access for a bounded interval. Disabling interrupts is one possible mechanism, but it}}}%
+\put(45.000,662.190){\makebox(0,0)[l]{\resizebox{502.673bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}increases interrupt latency and is not a general substitute for a mutex. A mutex expresses ownership: the task that locks it is expected}}}%
+\put(45.000,651.290){\makebox(0,0)[l]{\resizebox{344.403bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}to unlock it. Never hold a mutex across a slow device wait or unbounded network operation.}}}%
+\put(54.000,629.890){\makebox(0,0)[l]{\resizebox{144.615bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Choose a primitive from the requirement}}}%
+\put(73.300,601.890){\makebox(0,0)[l]{\resizebox{51.655bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Protect resource}}}%
+\put(188.993,601.890){\makebox(0,0)[l]{\resizebox{18.779bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Mutex}}}%
+\put(278.492,601.890){\makebox(0,0)[l]{\resizebox{38.292bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Signal event}}}%
+\put(379.193,601.890){\makebox(0,0)[l]{\resizebox{35.399bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Semaphore}}}%
+\put(475.559,601.890){\makebox(0,0)[l]{\resizebox{41.178bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Transfer data}}}%
+\put(50.000,551.740){\makebox(0,0)[l]{\resizebox{30.202bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Primitive}}}%
+\put(166.213,551.740){\makebox(0,0)[l]{\resizebox{56.821bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Primary purpose}}}%
+\put(353.165,551.740){\makebox(0,0)[l]{\resizebox{69.519bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Important constraint}}}%
+\put(50.000,535.490){\makebox(0,0)[l]{\resizebox{78.271bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Critical section / spinlock}}}%
+\put(166.213,535.490){\makebox(0,0)[l]{\resizebox{101.723bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Very short atomic access region}}}%
+\put(353.165,535.490){\makebox(0,0)[l]{\resizebox{113.664bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bound duration and interrupt impact}}}%
+\put(50.000,519.090){\makebox(0,0)[l]{\resizebox{19.469bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Mutex}}}%
+\put(166.213,519.090){\makebox(0,0)[l]{\resizebox{126.362bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Exclusive ownership of shared resource}}}%
+\put(353.165,519.090){\makebox(0,0)[l]{\resizebox{136.694bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Usually task context; ownership rules apply}}}%
+\put(50.000,502.690){\makebox(0,0)[l]{\resizebox{58.015bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Binary semaphore}}}%
+\put(166.213,502.690){\makebox(0,0)[l]{\resizebox{92.593bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Signal an event or availability}}}%
+\put(353.165,502.690){\makebox(0,0)[l]{\resizebox{92.185bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}No ownership; API rules vary}}}%
+\put(50.000,486.290){\makebox(0,0)[l]{\resizebox{66.366bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Counting semaphore}}}%
+\put(166.213,486.290){\makebox(0,0)[l]{\resizebox{89.418bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Count available units/events}}}%
+\put(353.165,486.290){\makebox(0,0)[l]{\resizebox{141.070bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Prevent overflow and define maximum count}}}%
+\put(56.000,460.040){\makebox(0,0)[l]{\resizebox{65.800bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Priority inversion}}}%
+\put(56.000,445.290){\makebox(0,0)[l]{\resizebox{484.538bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}A low-priority task holding a resource can block a higher-priority task. Priority inheritance can temporarily raise the holder’s priority, but it does}}}%
+\put(56.000,435.740){\makebox(0,0)[l]{\resizebox{163.672bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}not eliminate long critical sections or deadlocks.}}}%
+\put(45.000,407.940){\makebox(0,0)[l]{\resizebox{238.545bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | SHARED-RESOURCE REVIEW}}}%
+\put(50.000,389.847){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,389.847){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,373.454){\makebox(0,0)[l]{\resizebox{34.853bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Ownership}}}%
+\put(176.319,373.454){\makebox(0,0)[l]{\resizebox{163.742bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Name the owner and all concurrent readers/writers}}}%
+\put(50.000,356.911){\makebox(0,0)[l]{\resizebox{27.560bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Blocking}}}%
+\put(176.319,356.911){\makebox(0,0)[l]{\resizebox{143.876bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Record maximum hold time and wait timeout}}}%
+\put(50.000,340.368){\makebox(0,0)[l]{\resizebox{22.689bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Priority}}}%
+\put(176.319,340.368){\makebox(0,0)[l]{\resizebox{184.024bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Analyse inversion, inheritance/ceiling and deadlock order}}}%
+\put(50.000,323.825){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,323.825){\makebox(0,0)[l]{\resizebox{177.132bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Stress under pre-emption and record a scheduler trace}}}%
+\put(56.000,299.575){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,284.825){\makebox(0,0)[l]{\resizebox{371.310bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Accept only when lock order is documented, timeouts have defined recovery, and no ISR blocks on a mutex.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(394.623,822.890){\makebox(0,0)[l]{\resizebox{160.653bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 3  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}143}}}%
+\put(51.000,258.307){\makebox(0,0)[l]{\resizebox{294.847bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 3  |  TOPIC-SPECIFIC TEACHING VISUAL  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(90.975,229.940){\makebox(0,0)[l]{\resizebox{18.050bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Task A}}}%
+\put(164.103,229.940){\makebox(0,0)[l]{\resizebox{15.793bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Mutex}}}%
+\put(225.463,229.940){\makebox(0,0)[l]{\resizebox{37.074bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Shared device}}}%
+\put(306.975,229.940){\makebox(0,0)[l]{\resizebox{18.050bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Task B}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{274.829bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: FreeRTOS mutexes and semaphores | Open source}}}%
+\put(376.000,233.507){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,219.636){\makebox(0,0)[l]{\resizebox{124.419bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Shared resource critical section}}}%
+\put(376.000,182.595){\makebox(0,0)[l]{\resizebox{146.462bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Protect shared state with the smallest suitable}}}%
+\put(376.000,174.715){\makebox(0,0)[l]{\resizebox{164.858bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}critical section. A mutex is for ownership; it is not an}}}%
+\put(376.000,166.836){\makebox(0,0)[l]{\resizebox{45.626bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}event counter.}}}%
+\end{picture}}}
+\null\clearpage

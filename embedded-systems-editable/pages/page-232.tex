@@ -1,0 +1,46 @@
+% Physical PDF page 232; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-232.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{110.319bp}{\height}{\fontsize{8.570bp}{10.284bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,749.004){\makebox(0,0)[l]{\resizebox{418.786bp}{\height}{\fontsize{19.818bp}{23.781bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E6.1 ADC acquisition time and source}}}%
+\put(40.000,725.437){\makebox(0,0)[l]{\resizebox{121.938bp}{\height}{\fontsize{19.818bp}{23.781bp}\selectfont\bfseries\upshape\color[HTML]{123C60}impedance}}}%
+\put(40.000,690.837){\makebox(0,0)[l]{\resizebox{500.986bp}{\height}{\fontsize{10.498bp}{12.598bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A SAR ADC input often includes a sampling capacitor. When the switch closes, the source must}}}%
+\put(40.000,676.911){\makebox(0,0)[l]{\resizebox{498.750bp}{\height}{\fontsize{10.498bp}{12.598bp}\selectfont\mdseries\upshape\color[HTML]{202A34}charge the capacitor within the acquisition window. A high source resistance, a large sampling}}}%
+\put(40.000,662.985){\makebox(0,0)[l]{\resizebox{511.011bp}{\height}{\fontsize{10.498bp}{12.598bp}\selectfont\mdseries\upshape\color[HTML]{202A34}capacitor or a short acquisition time leaves a settling error that looks like gain/nonlinearity error.}}}%
+\put(40.000,641.561){\makebox(0,0)[l]{\resizebox{494.068bp}{\height}{\fontsize{10.498bp}{12.598bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The first-order RC model is useful for sizing a driver or acquisition time. Real ADCs add switch}}}%
+\put(40.000,627.635){\makebox(0,0)[l]{\resizebox{292.107bp}{\height}{\fontsize{10.498bp}{12.598bp}\selectfont\mdseries\upshape\color[HTML]{202A34}resistance, kickback, leakage, multiplexing effects and }}}%
+\put(388.702,627.635){\makebox(0,0)[l]{\resizebox{153.460bp}{\height}{\fontsize{10.498bp}{12.598bp}\selectfont\mdseries\upshape\color[HTML]{202A34} constraints. A buffer op amp}}}%
+\put(40.000,613.709){\makebox(0,0)[l]{\resizebox{482.971bp}{\height}{\fontsize{10.498bp}{12.598bp}\selectfont\mdseries\upshape\color[HTML]{202A34}can reduce source impedance but introduces stability, noise and input-range requirements.}}}%
+\put(40.748,316.585){\makebox(0,0)[l]{\resizebox{513.845bp}{\height}{\fontsize{8.141bp}{9.770bp}\selectfont\mdseries\upshape\color[HTML]{465562}Figure E6.1 Real SAR conversion reference diagram. Source: https://commons.wikimedia.org/wiki/File:Successive-approximati}}}%
+\put(48.768,306.516){\makebox(0,0)[l]{\resizebox{495.218bp}{\height}{\fontsize{8.141bp}{9.770bp}\selectfont\mdseries\upshape\color[HTML]{465562}on\_ADC\_example\_Setup.svg. Relevance: shows the DAC/comparator/SAR feedback idea used to reason about acquisition}}}%
+\put(250.893,296.446){\makebox(0,0)[l]{\resizebox{93.511bp}{\height}{\fontsize{8.141bp}{9.770bp}\selectfont\mdseries\upshape\color[HTML]{465562}and conversion timing.}}}%
+\put(45.570,226.174){\makebox(0,0)[l]{\resizebox{28.359bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Cause}}}%
+\put(217.329,226.174){\makebox(0,0)[l]{\resizebox{75.392bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Observed effect}}}%
+\put(389.087,226.174){\makebox(0,0)[l]{\resizebox{48.211bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Mitigation}}}%
+\put(45.570,208.392){\makebox(0,0)[l]{\resizebox{98.821bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}High source impedance}}}%
+\put(217.329,208.392){\makebox(0,0)[l]{\resizebox{140.089bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Code depends on channel history}}}%
+\put(389.087,208.392){\makebox(0,0)[l]{\resizebox{97.534bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Buffer or increase Tacq}}}%
+\put(45.570,190.609){\makebox(0,0)[l]{\resizebox{123.252bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Large step between channels}}}%
+\put(217.329,190.609){\makebox(0,0)[l]{\resizebox{74.439bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}First sample error}}}%
+\put(389.087,190.609){\makebox(0,0)[l]{\resizebox{146.138bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Dummy conversion / settling delay}}}%
+\put(45.570,172.827){\makebox(0,0)[l]{\resizebox{69.560bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reference droop}}}%
+\put(217.329,172.827){\makebox(0,0)[l]{\resizebox{85.293bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Gain and code noise}}}%
+\put(389.087,172.827){\makebox(0,0)[l]{\resizebox{133.479bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reference decoupling and drive}}}%
+\put(45.570,155.045){\makebox(0,0)[l]{\resizebox{66.744bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Switch kickback}}}%
+\put(217.329,155.045){\makebox(0,0)[l]{\resizebox{73.746bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Input disturbance}}}%
+\put(389.087,155.045){\makebox(0,0)[l]{\resizebox{97.191bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}RC isolation plus buffer}}}%
+\put(45.570,137.263){\makebox(0,0)[l]{\resizebox{64.914bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Too-fast trigger}}}%
+\put(217.329,137.263){\makebox(0,0)[l]{\resizebox{95.061bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Incomplete conversion}}}%
+\put(389.087,137.263){\makebox(0,0)[l]{\resizebox{86.981bp}{\height}{\fontsize{8.356bp}{10.027bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Timer/DMA rate limit}}}%
+\put(50.712,104.697){\makebox(0,0)[l]{\resizebox{460.951bp}{\height}{\fontsize{8.570bp}{10.284bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: For R=1 kΩ, C=20 pF and 0.5 LSB target on a 12-bit ADC, t≥−20 ns×ln(1/8192)≈180 ns.}}}%
+\put(50.712,69.347){\makebox(0,0)[l]{\resizebox{440.795bp}{\height}{\fontsize{8.570bp}{10.284bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: test the worst channel-to-channel voltage step, not only a slowly changing single input.}}}%
+\put(332.106,625.952){\makebox(0,0)[l]{\resizebox{52.752bp}{\height}{\fontsize{10.498bp}{12.598bp}\selectfont\mdseries\upshape\color[HTML]{202A34}datasheet}}}%
+\put(43.911,258.442){\makebox(0,0)[l]{\resizebox{507.097bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: For first-order settling, error fraction e\textasciicircum{}(−t/RC); require t ≥ −RC ln(error fraction).}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}224}}}%
+\end{picture}}}
+\null\clearpage

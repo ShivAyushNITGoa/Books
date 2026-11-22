@@ -1,0 +1,62 @@
+% Physical PDF page 277; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-277.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{134.513bp}{\height}{\fontsize{10.449bp}{12.539bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,741.134){\makebox(0,0)[l]{\resizebox{468.609bp}{\height}{\fontsize{24.164bp}{28.997bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E24.5 ESP-IDF: GPIO configuration}}}%
+\put(40.000,712.399){\makebox(0,0)[l]{\resizebox{286.003bp}{\height}{\fontsize{24.164bp}{28.997bp}\selectfont\bfseries\upshape\color[HTML]{123C60}and variant pin table}}}%
+\put(40.000,670.210){\makebox(0,0)[l]{\resizebox{452.311bp}{\height}{\fontsize{12.800bp}{15.360bp}\selectfont\mdseries\upshape\color[HTML]{202A34}ESP-IDF represents GPIO configuration as a driver structure: pin mask,}}}%
+\put(40.000,653.230){\makebox(0,0)[l]{\resizebox{462.193bp}{\height}{\fontsize{12.800bp}{15.360bp}\selectfont\mdseries\upshape\color[HTML]{202A34}direction, pulls and interrupt type. This is safer to review than scattered}}}%
+\put(40.000,636.250){\makebox(0,0)[l]{\resizebox{486.207bp}{\height}{\fontsize{12.800bp}{15.360bp}\selectfont\mdseries\upshape\color[HTML]{202A34}register writes because the intent is named. The GPIO matrix and strapping}}}%
+\put(40.000,619.270){\makebox(0,0)[l]{\resizebox{445.911bp}{\height}{\fontsize{12.800bp}{15.360bp}\selectfont\mdseries\upshape\color[HTML]{202A34}functions are variant-specific; the table below is for the classic ESP32}}}%
+\put(40.000,602.290){\makebox(0,0)[l]{\resizebox{325.755bp}{\height}{\fontsize{12.800bp}{15.360bp}\selectfont\mdseries\upshape\color[HTML]{202A34}documentation page, not every ESP32-family chip.}}}%
+\put(40.000,576.167){\makebox(0,0)[l]{\resizebox{511.116bp}{\height}{\fontsize{12.800bp}{15.360bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A wireless MCU design must reserve pins used by Flash/PSRAM, boot strapping,}}}%
+\put(40.000,559.187){\makebox(0,0)[l]{\resizebox{505.420bp}{\height}{\fontsize{12.800bp}{15.360bp}\selectfont\mdseries\upshape\color[HTML]{202A34}UART download, JTAG or radio-related functions. A board-level pinout is part of}}}%
+\put(40.000,542.207){\makebox(0,0)[l]{\resizebox{268.141bp}{\height}{\fontsize{12.800bp}{15.360bp}\selectfont\mdseries\upshape\color[HTML]{202A34}the software/hardware interface contract.}}}%
+\put(53.062,446.073){\makebox(0,0)[l]{\resizebox{337.325bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{19384F}gpio\_config\_t c = \{ .pin\_bit\_mask = 1ULL <{}< GPIO\_NUM\_2,}}}%
+\put(53.062,433.796){\makebox(0,0)[l]{\resizebox{374.124bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{19384F} .mode = GPIO\_MODE\_OUTPUT, .pull\_up\_en = GPIO\_PULLUP\_DISABLE,}}}%
+\put(53.062,421.518){\makebox(0,0)[l]{\resizebox{447.722bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{19384F} .pull\_down\_en = GPIO\_PULLDOWN\_DISABLE, .intr\_type = GPIO\_INTR\_DISABLE \};}}}%
+\put(53.062,409.240){\makebox(0,0)[l]{\resizebox{392.523bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{19384F}ESP\_ERROR\_CHECK(gpio\_config(\&c)); gpio\_set\_level(GPIO\_NUM\_2, 1);}}}%
+\put(46.792,371.623){\makebox(0,0)[l]{\resizebox{148.235bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Classic ESP32 GPIO group}}}%
+\put(218.550,371.624){\makebox(0,0)[l]{\resizebox{131.007bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Documented function /}}}%
+\put(218.550,358.823){\makebox(0,0)[l]{\resizebox{42.790bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}caution}}}%
+\put(390.309,371.623){\makebox(0,0)[l]{\resizebox{78.549bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design action}}}%
+\put(46.792,337.141){\makebox(0,0)[l]{\resizebox{132.118bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}GPIO0, GPIO2, GPIO12–15}}}%
+\put(218.550,337.141){\makebox(0,0)[l]{\resizebox{154.735bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ADC2 or strapping/JTAG-relate}}}%
+\put(218.550,324.340){\makebox(0,0)[l]{\resizebox{56.645bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}d functions}}}%
+\put(390.309,337.141){\makebox(0,0)[l]{\resizebox{130.376bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Check boot and analogue}}}%
+\put(390.309,324.340){\makebox(0,0)[l]{\resizebox{42.453bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}conflicts}}}%
+\put(46.792,302.658){\makebox(0,0)[l]{\resizebox{72.997bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}GPIO1 / GPIO3}}}%
+\put(218.550,302.658){\makebox(0,0)[l]{\resizebox{127.961bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}UART0 TX/RX convention}}}%
+\put(390.309,302.659){\makebox(0,0)[l]{\resizebox{143.916bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reserve or remap download}}}%
+\put(390.309,289.858){\makebox(0,0)[l]{\resizebox{38.939bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}console}}}%
+\put(46.792,268.176){\makebox(0,0)[l]{\resizebox{49.595bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}GPIO6–11}}}%
+\put(218.550,268.177){\makebox(0,0)[l]{\resizebox{126.566bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}SPI0/1 Flash interface on}}}%
+\put(218.550,255.376){\makebox(0,0)[l]{\resizebox{91.111bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}common modules}}}%
+\put(390.309,268.177){\makebox(0,0)[l]{\resizebox{96.827bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Do not use without}}}%
+\put(390.309,255.376){\makebox(0,0)[l]{\resizebox{110.316bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}module-specific proof}}}%
+\put(46.792,233.694){\makebox(0,0)[l]{\resizebox{56.075bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}GPIO16–17}}}%
+\put(218.550,233.694){\makebox(0,0)[l]{\resizebox{131.262bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}PSRAM on some WROVER}}}%
+\put(218.550,220.893){\makebox(0,0)[l]{\resizebox{100.046bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}modules; otherwise}}}%
+\put(218.550,208.093){\makebox(0,0)[l]{\resizebox{94.789bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}variant-dependent}}}%
+\put(390.309,233.694){\makebox(0,0)[l]{\resizebox{128.236bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Check module schematic}}}%
+\put(390.309,220.893){\makebox(0,0)[l]{\resizebox{85.763bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}before allocation}}}%
+\put(46.792,186.411){\makebox(0,0)[l]{\resizebox{85.956bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}GPIO25 / GPIO26}}}%
+\put(218.550,186.411){\makebox(0,0)[l]{\resizebox{154.878bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}DAC0 / DAC1 on classic ESP32}}}%
+\put(390.309,186.411){\makebox(0,0)[l]{\resizebox{145.831bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Useful true-DAC pins on that}}}%
+\put(390.309,173.611){\makebox(0,0)[l]{\resizebox{35.994bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}variant}}}%
+\put(46.792,151.929){\makebox(0,0)[l]{\resizebox{56.075bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}GPIO34–39}}}%
+\put(218.550,151.929){\makebox(0,0)[l]{\resizebox{112.985bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Input-only GPIO group}}}%
+\put(390.309,151.929){\makebox(0,0)[l]{\resizebox{106.047bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}No output, pull-up or}}}%
+\put(390.309,139.128){\makebox(0,0)[l]{\resizebox{112.241bp}{\height}{\fontsize{10.188bp}{12.226bp}\selectfont\mdseries\upshape\color[HTML]{24323F}pull-down assumption}}}%
+\put(53.062,99.421){\makebox(0,0)[l]{\resizebox{488.323bp}{\height}{\fontsize{10.449bp}{12.539bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Sources: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-refere}}}%
+\put(53.062,86.359){\makebox(0,0)[l]{\resizebox{488.720bp}{\height}{\fontsize{10.449bp}{12.539bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}nce/peripherals/gpio.html and https://documentation.espressif.com/esp32\_datasheet\_en.htm}}}%
+\put(53.062,73.298){\makebox(0,0)[l]{\resizebox{453.161bp}{\height}{\fontsize{10.449bp}{12.539bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}l. The code follows the ESP-IDF API style; ESP-IDF licence and target-IDF version apply.}}}%
+\put(39.109,493.512){\makebox(0,0)[l]{\resizebox{516.661bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: GPIO bit mask for pin n = 1ULL <{}< n; never use a signed shift for a high pin number.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}269}}}%
+\end{picture}}}
+\null\clearpage

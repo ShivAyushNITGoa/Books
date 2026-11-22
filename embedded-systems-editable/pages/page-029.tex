@@ -1,0 +1,42 @@
+% Physical PDF page 29; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-029.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{52.715bp}{\height}{\fontsize{9.010bp}{10.811bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 1}}}%
+\put(40.000,747.162){\makebox(0,0)[l]{\resizebox{323.999bp}{\height}{\fontsize{20.835bp}{25.002bp}\selectfont\bfseries\upshape\color[HTML]{123C60}4.3 DSP versus MCU and an}}}%
+\put(40.000,722.386){\makebox(0,0)[l]{\resizebox{300.706bp}{\height}{\fontsize{20.835bp}{25.002bp}\selectfont\bfseries\upshape\color[HTML]{123C60}implementation workflow}}}%
+\put(40.000,686.010){\makebox(0,0)[l]{\resizebox{511.639bp}{\height}{\fontsize{11.037bp}{13.244bp}\selectfont\mdseries\upshape\color[HTML]{202A34}An MCU integrates control peripherals, GPIO, timers and a broad software ecosystem; a DSP}}}%
+\put(40.000,671.369){\makebox(0,0)[l]{\resizebox{510.171bp}{\height}{\fontsize{11.037bp}{13.244bp}\selectfont\mdseries\upshape\color[HTML]{202A34}trades some generality for numerical throughput and predictable stream processing. Hybrid}}}%
+\put(40.000,656.729){\makebox(0,0)[l]{\resizebox{488.308bp}{\height}{\fontsize{11.037bp}{13.244bp}\selectfont\mdseries\upshape\color[HTML]{202A34}products use an MCU for supervision and a DSP for audio, power conversion or vibration}}}%
+\put(40.000,642.088){\makebox(0,0)[l]{\resizebox{450.485bp}{\height}{\fontsize{11.037bp}{13.244bp}\selectfont\mdseries\upshape\color[HTML]{202A34}analysis. DMA can decouple sample movement from compute on either platform.}}}%
+\put(40.000,619.564){\makebox(0,0)[l]{\resizebox{502.015bp}{\height}{\fontsize{11.037bp}{13.244bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A sound DSP workflow is: define sample rate and latency, estimate operations per sample,}}}%
+\put(40.000,604.924){\makebox(0,0)[l]{\resizebox{495.482bp}{\height}{\fontsize{11.037bp}{13.244bp}\selectfont\mdseries\upshape\color[HTML]{202A34}select data type, design buffer ownership, choose interrupt or DMA framing, implement a}}}%
+\put(40.000,590.284){\makebox(0,0)[l]{\resizebox{473.640bp}{\height}{\fontsize{11.037bp}{13.244bp}\selectfont\mdseries\upshape\color[HTML]{202A34}reference model, compare fixed-point output with floating-point output, and measure}}}%
+\put(40.000,575.643){\makebox(0,0)[l]{\resizebox{174.954bp}{\height}{\fontsize{11.037bp}{13.244bp}\selectfont\mdseries\upshape\color[HTML]{202A34}worst-case cycles and memory.}}}%
+\put(45.856,190.617){\makebox(0,0)[l]{\resizebox{41.998bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Decision}}}%
+\put(217.615,190.617){\makebox(0,0)[l]{\resizebox{97.488bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Choose DSP when…}}}%
+\put(389.373,190.617){\makebox(0,0)[l]{\resizebox{99.755bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Choose MCU when…}}}%
+\put(45.856,171.922){\makebox(0,0)[l]{\resizebox{40.057bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Compute}}}%
+\put(217.615,171.922){\makebox(0,0)[l]{\resizebox{102.944bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Many MACs per sample}}}%
+\put(389.373,171.922){\makebox(0,0)[l]{\resizebox{128.163bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Control/branching dominates}}}%
+\put(45.856,153.227){\makebox(0,0)[l]{\resizebox{29.955bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Timing}}}%
+\put(217.615,153.227){\makebox(0,0)[l]{\resizebox{111.623bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Fixed streaming deadline}}}%
+\put(389.373,153.227){\makebox(0,0)[l]{\resizebox{110.849bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Mixed event-driven tasks}}}%
+\put(45.856,134.532){\makebox(0,0)[l]{\resizebox{12.465bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}I/O}}}%
+\put(217.615,134.532){\makebox(0,0)[l]{\resizebox{124.869bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}High-rate audio/data stream}}}%
+\put(389.373,134.532){\makebox(0,0)[l]{\resizebox{153.998bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Many low/medium-rate peripherals}}}%
+\put(45.856,115.837){\makebox(0,0)[l]{\resizebox{39.073bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Software}}}%
+\put(217.615,115.837){\makebox(0,0)[l]{\resizebox{114.548bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Numerical kernel is stable}}}%
+\put(389.373,115.837){\makebox(0,0)[l]{\resizebox{127.751bp}{\height}{\fontsize{8.784bp}{10.541bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Product policy changes often}}}%
+\put(51.262,81.601){\makebox(0,0)[l]{\resizebox{483.454bp}{\height}{\fontsize{9.010bp}{10.811bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: a faster clock cannot repair an architecture with insufficient memory bandwidth or a poorly }}}%
+\put(51.262,70.339){\makebox(0,0)[l]{\resizebox{117.151bp}{\height}{\fontsize{9.010bp}{10.811bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}designed buffer schedule.}}}%
+\put(38.000,278.135){\makebox(0,0)[l]{\resizebox{178.467bp}{\height}{\fontsize{6.200bp}{7.440bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure 4.3. DSP-versus-MCU workload comparison (conceptual).}}}%
+\put(48.000,255.786){\makebox(0,0)[l]{\resizebox{492.707bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{33454F}Compare platforms by workload, deadline, data movement, peripheral needs and memory bandwidth. Select using measured worst-case performance,}}}%
+\put(48.000,247.261){\makebox(0,0)[l]{\resizebox{66.223bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{33454F}not clock rate alone.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.989,822.890){\makebox(0,0)[l]{\resizebox{104.287bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 1  |  ARCHITECTURES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(546.380,12.890){\makebox(0,0)[l]{\resizebox{8.896bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}21}}}%
+\end{picture}}}
+\null\clearpage

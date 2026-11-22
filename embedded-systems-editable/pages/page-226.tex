@@ -1,0 +1,45 @@
+% Physical PDF page 226; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-226.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{130.684bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,742.379){\makebox(0,0)[l]{\resizebox{444.776bp}{\height}{\fontsize{23.476bp}{28.171bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E3.2 I²C start/stop, ACK and clock}}}%
+\put(40.000,714.461){\makebox(0,0)[l]{\resizebox{136.114bp}{\height}{\fontsize{23.476bp}{28.171bp}\selectfont\bfseries\upshape\color[HTML]{123C60}stretching}}}%
+\put(40.000,673.473){\makebox(0,0)[l]{\resizebox{478.674bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}I²C uses open-drain SDA and SCL lines with pull-up resistors. A START occurs}}}%
+\put(40.000,656.977){\makebox(0,0)[l]{\resizebox{477.630bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}when SDA falls while SCL is high; a STOP occurs when SDA rises while SCL is}}}%
+\put(40.000,640.480){\makebox(0,0)[l]{\resizebox{509.006bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}high. Data is sampled while SCL is high, and the receiver drives ACK/NACK on the}}}%
+\put(40.000,623.983){\makebox(0,0)[l]{\resizebox{486.783bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}ninth clock. A slave may hold SCL low to stretch the clock if the controller and}}}%
+\put(40.000,607.487){\makebox(0,0)[l]{\resizebox{191.875bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}electrical specification allow it.}}}%
+\put(40.000,582.108){\makebox(0,0)[l]{\resizebox{490.016bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The real timing diagram is valuable for remembering that SDA changes during}}}%
+\put(40.000,565.611){\makebox(0,0)[l]{\resizebox{484.482bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}the low phase and that address, read/write, data and ACK bits are part of one}}}%
+\put(40.000,549.114){\makebox(0,0)[l]{\resizebox{463.365bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}transaction. Pull-up selection is an RC problem: faster edges require lower}}}%
+\put(40.000,532.618){\makebox(0,0)[l]{\resizebox{257.823bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}resistance but increase low-level current.}}}%
+\put(41.181,403.805){\makebox(0,0)[l]{\resizebox{512.966bp}{\height}{\fontsize{9.644bp}{11.573bp}\selectfont\mdseries\upshape\color[HTML]{465562}Figure E3.2 I²C data-transfer diagram. Source: https://commons.wikimedia.org/wiki/File:I2C\_data\_transfer.}}}%
+\put(117.447,391.877){\makebox(0,0)[l]{\resizebox{360.443bp}{\height}{\fontsize{9.644bp}{11.573bp}\selectfont\mdseries\upshape\color[HTML]{465562}svg. Relevance: identifies START, address/data bits, ACK and STOP timing.}}}%
+\put(46.599,308.632){\makebox(0,0)[l]{\resizebox{59.794bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}I²C feature}}}%
+\put(304.236,308.632){\makebox(0,0)[l]{\resizebox{103.899bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design implication}}}%
+\put(46.599,287.567){\makebox(0,0)[l]{\resizebox{55.033bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Open drain}}}%
+\put(304.236,287.567){\makebox(0,0)[l]{\resizebox{227.288bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Never drive a logical high actively; check sink}}}%
+\put(304.236,275.131){\makebox(0,0)[l]{\resizebox{36.098bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}current}}}%
+\put(46.599,254.066){\makebox(0,0)[l]{\resizebox{20.172bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ACK}}}%
+\put(304.236,254.066){\makebox(0,0)[l]{\resizebox{230.990bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Every byte transfer has a ninth clock response}}}%
+\put(46.599,233.001){\makebox(0,0)[l]{\resizebox{39.810bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Address}}}%
+\put(304.236,233.001){\makebox(0,0)[l]{\resizebox{195.891bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}7-bit/10-bit convention must be explicit}}}%
+\put(46.599,211.936){\makebox(0,0)[l]{\resizebox{33.881bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Pull-up}}}%
+\put(304.236,211.936){\makebox(0,0)[l]{\resizebox{213.074bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Rise time depends on bus capacitance and}}}%
+\put(304.236,199.500){\makebox(0,0)[l]{\resizebox{37.226bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}resistor}}}%
+\put(46.599,178.435){\makebox(0,0)[l]{\resizebox{51.232bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Stretching}}}%
+\put(304.236,178.435){\makebox(0,0)[l]{\resizebox{191.309bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Timeout is required in robust firmware}}}%
+\put(52.690,139.859){\makebox(0,0)[l]{\resizebox{436.710bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: At 400 kHz, one 9-bit byte slot is 22.5 μs ignoring START/STOP and }}}%
+\put(52.690,127.169){\makebox(0,0)[l]{\resizebox{459.897bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}stretching; a 32-byte payload needs at least 32×22.5=720 μs plus address and overhead.}}}%
+\put(52.690,85.293){\makebox(0,0)[l]{\resizebox{466.922bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: implement a bus-recovery routine that toggles SCL and issues STOP when a }}}%
+\put(52.690,72.603){\makebox(0,0)[l]{\resizebox{217.015bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}slave holds SDA low, then record the fault.}}}%
+\put(72.375,434.043){\makebox(0,0)[l]{\resizebox{450.166bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Approximate rise time is proportional to Rpullup×Cbus; choose from the interface rise-time limit and}}}%
+\put(260.860,426.339){\makebox(0,0)[l]{\resizebox{73.195bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\bfseries\upshape\color[HTML]{123B59}sink-current limit.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}218}}}%
+\end{picture}}}
+\null\clearpage

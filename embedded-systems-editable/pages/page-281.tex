@@ -1,0 +1,53 @@
+% Physical PDF page 281; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-281.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{136.997bp}{\height}{\fontsize{10.642bp}{12.771bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,740.325){\makebox(0,0)[l]{\resizebox{483.910bp}{\height}{\fontsize{24.610bp}{29.532bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E26.1 Synthesizable PWM counter:}}}%
+\put(40.000,711.059){\makebox(0,0)[l]{\resizebox{430.039bp}{\height}{\fontsize{24.610bp}{29.532bp}\selectfont\bfseries\upshape\color[HTML]{123C60}SystemVerilog implementation}}}%
+\put(40.000,681.793){\makebox(0,0)[l]{\resizebox{104.101bp}{\height}{\fontsize{24.610bp}{29.532bp}\selectfont\bfseries\upshape\color[HTML]{123C60}pattern}}}%
+\put(40.000,638.825){\makebox(0,0)[l]{\resizebox{504.951bp}{\height}{\fontsize{13.037bp}{15.644bp}\selectfont\mdseries\upshape\color[HTML]{202A34}A timer/PWM block is a small example of hardware/software partitioning. The}}}%
+\put(40.000,621.532){\makebox(0,0)[l]{\resizebox{449.427bp}{\height}{\fontsize{13.037bp}{15.644bp}\selectfont\mdseries\upshape\color[HTML]{202A34}counter runs continuously, the duty register represents the compare}}}%
+\put(40.000,604.238){\makebox(0,0)[l]{\resizebox{468.617bp}{\height}{\fontsize{13.037bp}{15.644bp}\selectfont\mdseries\upshape\color[HTML]{202A34}threshold and the output is high while the counter is below duty. Reset,}}}%
+\put(40.000,586.945){\makebox(0,0)[l]{\resizebox{497.220bp}{\height}{\fontsize{13.037bp}{15.644bp}\selectfont\mdseries\upshape\color[HTML]{202A34}register width, wrap value and update synchronisation define the behaviour}}}%
+\put(40.000,569.651){\makebox(0,0)[l]{\resizebox{119.781bp}{\height}{\fontsize{13.037bp}{15.644bp}\selectfont\mdseries\upshape\color[HTML]{202A34}at the boundaries.}}}%
+\put(40.000,543.045){\makebox(0,0)[l]{\resizebox{495.329bp}{\height}{\fontsize{13.037bp}{15.644bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The following is original teaching RTL written in SystemVerilog style. It uses}}}%
+\put(40.000,525.751){\makebox(0,0)[l]{\resizebox{470.260bp}{\height}{\fontsize{13.037bp}{15.644bp}\selectfont\mdseries\upshape\color[HTML]{202A34}non-blocking assignments in a clocked process; the intended target still}}}%
+\put(40.000,508.458){\makebox(0,0)[l]{\resizebox{448.997bp}{\height}{\fontsize{13.037bp}{15.644bp}\selectfont\mdseries\upshape\color[HTML]{202A34}requires synthesis, timing constraints, reset review and a testbench.}}}%
+\put(53.303,410.549){\makebox(0,0)[l]{\resizebox{187.394bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{19384F}always\_ff @(posedge clk) begin}}}%
+\put(53.303,398.045){\makebox(0,0)[l]{\resizebox{268.598bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{19384F} if (rst) begin cnt <= '0; pwm <= 1'b0; end}}}%
+\put(53.303,385.540){\makebox(0,0)[l]{\resizebox{343.556bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{19384F} else begin cnt <= cnt + 1'b1; pwm <= (cnt < duty); end}}}%
+\put(53.303,373.036){\makebox(0,0)[l]{\resizebox{18.739bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{19384F}end}}}%
+\put(46.917,334.724){\makebox(0,0)[l]{\resizebox{61.687bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Parameter}}}%
+\put(218.676,334.724){\makebox(0,0)[l]{\resizebox{157.386bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}12-bit example at 100 MHz}}}%
+\put(390.434,334.724){\makebox(0,0)[l]{\resizebox{37.105bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Result}}}%
+\put(46.917,312.641){\makebox(0,0)[l]{\resizebox{74.937bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Counter range}}}%
+\put(218.676,312.641){\makebox(0,0)[l]{\resizebox{43.373bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0…4095}}}%
+\put(390.434,312.641){\makebox(0,0)[l]{\resizebox{80.550bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}4096 time slots}}}%
+\put(46.917,290.558){\makebox(0,0)[l]{\resizebox{81.048bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}PWM frequency}}}%
+\put(218.676,290.558){\makebox(0,0)[l]{\resizebox{75.196bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}100 MHz/4096}}}%
+\put(390.434,290.558){\makebox(0,0)[l]{\resizebox{67.549bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}≈24.414 kHz}}}%
+\put(46.917,268.475){\makebox(0,0)[l]{\resizebox{63.004bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Duty code 0}}}%
+\put(218.676,268.475){\makebox(0,0)[l]{\resizebox{36.493bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0/4096}}}%
+\put(390.434,268.475){\makebox(0,0)[l]{\resizebox{57.401bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Always low}}}%
+\put(46.917,246.393){\makebox(0,0)[l]{\resizebox{82.802bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Duty code 2048}}}%
+\put(218.676,246.393){\makebox(0,0)[l]{\resizebox{56.291bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}2048/4096}}}%
+\put(390.434,246.393){\makebox(0,0)[l]{\resizebox{31.751bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}≈50\%}}}%
+\put(46.917,224.310){\makebox(0,0)[l]{\resizebox{82.802bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Duty code 4095}}}%
+\put(218.676,224.310){\makebox(0,0)[l]{\resizebox{56.291bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}4095/4096}}}%
+\put(390.434,224.310){\makebox(0,0)[l]{\resizebox{133.293bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}One clock short of always}}}%
+\put(390.434,211.273){\makebox(0,0)[l]{\resizebox{22.630bp}{\height}{\fontsize{10.376bp}{12.451bp}\selectfont\mdseries\upshape\color[HTML]{24323F}high}}}%
+\put(53.303,170.833){\makebox(0,0)[l]{\resizebox{468.012bp}{\height}{\fontsize{10.642bp}{12.771bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: To obtain 20 kHz at 100 MHz, required slots=100M/20k=5000; use a }}}%
+\put(53.303,157.531){\makebox(0,0)[l]{\resizebox{429.083bp}{\height}{\fontsize{10.642bp}{12.771bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}modulo-5000 counter or choose a nearby power/period and document the error.}}}%
+\put(53.303,113.631){\makebox(0,0)[l]{\resizebox{246.729bp}{\height}{\fontsize{10.642bp}{12.771bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Reference for always\_ff intent: }}}%
+\put(53.303,100.328){\makebox(0,0)[l]{\resizebox{467.618bp}{\height}{\fontsize{10.642bp}{12.771bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}https://www.doulos.com/knowhow/systemverilog/using-systemverilog-for-fpga-design/. }}}%
+\put(53.303,87.026){\makebox(0,0)[l]{\resizebox{469.491bp}{\height}{\fontsize{10.642bp}{12.771bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}The RTL is an original educational pattern; verify vendor-specific synthesis support and }}}%
+\put(53.303,73.723){\makebox(0,0)[l]{\resizebox{102.250bp}{\height}{\fontsize{10.642bp}{12.771bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}CDC/update policy.}}}%
+\put(102.006,458.733){\makebox(0,0)[l]{\resizebox{390.905bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: fPWM=fclk/2\textsuperscript{N} for a free-running N-bit counter; duty≈D/2\textsuperscript{N}.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}273}}}%
+\end{picture}}}
+\null\clearpage

@@ -1,0 +1,38 @@
+% Physical PDF page 249; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-249.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{111.948bp}{\height}{\fontsize{8.696bp}{10.436bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,748.474){\makebox(0,0)[l]{\resizebox{515.105bp}{\height}{\fontsize{20.110bp}{24.132bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E13.1 Real JTAG TAP controller state diagram}}}%
+\put(40.000,713.362){\makebox(0,0)[l]{\resizebox{484.147bp}{\height}{\fontsize{10.653bp}{12.784bp}\selectfont\mdseries\upshape\color[HTML]{202A34}JTAG is a serial test access architecture controlled by TMS and TCK. The TAP controller is a}}}%
+\put(40.000,699.231){\makebox(0,0)[l]{\resizebox{481.249bp}{\height}{\fontsize{10.653bp}{12.784bp}\selectfont\mdseries\upshape\color[HTML]{202A34}16-state FSM. A five-or-more-clock TMS-high sequence reaches Test-Logic-Reset from any}}}%
+\put(40.000,685.099){\makebox(0,0)[l]{\resizebox{499.317bp}{\height}{\fontsize{10.653bp}{12.784bp}\selectfont\mdseries\upshape\color[HTML]{202A34}state; the instruction path and data path then use Capture, Shift and Update phases. TDI and}}}%
+\put(40.000,670.968){\makebox(0,0)[l]{\resizebox{499.402bp}{\height}{\fontsize{10.653bp}{12.784bp}\selectfont\mdseries\upshape\color[HTML]{202A34}TDO carry serial data, while the selected instruction determines which data register is active.}}}%
+\put(40.000,649.227){\makebox(0,0)[l]{\resizebox{474.762bp}{\height}{\fontsize{10.653bp}{12.784bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The real state diagram is dense because it represents the complete transition graph. For}}}%
+\put(40.000,635.095){\makebox(0,0)[l]{\resizebox{435.718bp}{\height}{\fontsize{10.653bp}{12.784bp}\selectfont\mdseries\upshape\color[HTML]{202A34}firmware/debug reasoning, trace only the path needed: reset → idle → select IR →}}}%
+\put(40.000,620.964){\makebox(0,0)[l]{\resizebox{373.132bp}{\height}{\fontsize{10.653bp}{12.784bp}\selectfont\mdseries\upshape\color[HTML]{202A34}capture/shift/update IR or select DR → capture/shift/update DR → idle.}}}%
+\put(45.653,238.131){\makebox(0,0)[l]{\resizebox{56.817bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}State group}}}%
+\put(303.290,238.131){\makebox(0,0)[l]{\resizebox{39.122bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Purpose}}}%
+\put(45.653,220.086){\makebox(0,0)[l]{\resizebox{70.638bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Test-Logic-Reset}}}%
+\put(303.290,220.086){\makebox(0,0)[l]{\resizebox{151.713bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reset test logic / default instruction}}}%
+\put(45.653,202.042){\makebox(0,0)[l]{\resizebox{56.156bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Run-Test/Idle}}}%
+\put(303.290,202.042){\makebox(0,0)[l]{\resizebox{128.388bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Idle or device-specific test run}}}%
+\put(45.653,183.997){\makebox(0,0)[l]{\resizebox{60.633bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Capture-IR/DR}}}%
+\put(303.290,183.997){\makebox(0,0)[l]{\resizebox{126.531bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Parallel-load selected register}}}%
+\put(45.653,165.952){\makebox(0,0)[l]{\resizebox{46.159bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Shift-IR/DR}}}%
+\put(303.290,165.952){\makebox(0,0)[l]{\resizebox{134.527bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Serial transfer through TDI/TDO}}}%
+\put(45.653,147.907){\makebox(0,0)[l]{\resizebox{57.445bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Update-IR/DR}}}%
+\put(303.290,147.907){\makebox(0,0)[l]{\resizebox{141.547bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Latch the shifted instruction/data}}}%
+\put(45.653,129.862){\makebox(0,0)[l]{\resizebox{44.235bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Pause/Exit}}}%
+\put(303.290,129.862){\makebox(0,0)[l]{\resizebox{161.422bp}{\height}{\fontsize{8.479bp}{10.175bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Temporarily hold or leave a scan path}}}%
+\put(50.870,96.816){\makebox(0,0)[l]{\resizebox{478.559bp}{\height}{\fontsize{8.696bp}{10.436bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: a debugger script should record target reset, IDCODE/scan-chain discovery, instruction length }}}%
+\put(50.870,85.945){\makebox(0,0)[l]{\resizebox{64.666bp}{\height}{\fontsize{8.696bp}{10.436bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}and clock rate.}}}%
+\put(48.407,270.709){\makebox(0,0)[l]{\resizebox{498.045bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: TAP state changes on the active TCK edge; TMS value selects the next state.}}}%
+\put(38.000,332.192){\makebox(0,0)[l]{\resizebox{172.481bp}{\height}{\fontsize{5.900bp}{7.080bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure E13.1. Simplified JTAG TAP state path (teaching diagram).}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}241}}}%
+\end{picture}}}
+\null\clearpage

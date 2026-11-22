@@ -1,0 +1,57 @@
+% Physical PDF page 275; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-275.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{130.684bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,742.379){\makebox(0,0)[l]{\resizebox{411.886bp}{\height}{\fontsize{23.476bp}{28.171bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E24.3 STM32F401RE: ADC DMA}}}%
+\put(40.000,714.461){\makebox(0,0)[l]{\resizebox{229.760bp}{\height}{\fontsize{23.476bp}{28.171bp}\selectfont\bfseries\upshape\color[HTML]{123C60}callback skeleton}}}%
+\put(40.000,673.473){\makebox(0,0)[l]{\resizebox{476.050bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}STM32CubeF4 provides HAL and LL drivers plus board examples. A common}}}%
+\put(40.000,656.977){\makebox(0,0)[l]{\resizebox{481.995bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}architecture starts an ADC conversion sequence with DMA, lets the DMA fill a}}}%
+\put(40.000,640.480){\makebox(0,0)[l]{\resizebox{485.464bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}buffer, and performs bounded block processing from a completion callback or}}}%
+\put(40.000,623.983){\makebox(0,0)[l]{\resizebox{477.692bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}deferred task. The callback should not perform an unbounded filter, printf or}}}%
+\put(40.000,607.487){\makebox(0,0)[l]{\resizebox{156.631bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}blocking bus transaction.}}}%
+\put(40.000,582.108){\makebox(0,0)[l]{\resizebox{498.858bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The type cast in the sketch reflects the HAL API convention; the exact ADC data}}}%
+\put(40.000,565.611){\makebox(0,0)[l]{\resizebox{475.341bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}width, DMA alignment, trigger source and stream/channel mapping must be}}}%
+\put(40.000,549.115){\makebox(0,0)[l]{\resizebox{392.704bp}{\height}{\fontsize{12.436bp}{14.923bp}\selectfont\mdseries\upshape\color[HTML]{202A34}generated or checked for the selected STM32F401RE package.}}}%
+\put(52.690,455.718){\makebox(0,0)[l]{\resizebox{125.131bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{19384F}uint16\_t adc\_buf[64];}}}%
+\put(52.690,443.789){\makebox(0,0)[l]{\resizebox{303.888bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{19384F}HAL\_ADC\_Start\_DMA(\&hadc1, (uint32\_t *)adc\_buf, 64);}}}%
+\put(52.690,431.861){\makebox(0,0)[l]{\resizebox{315.806bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{19384F}void HAL\_ADC\_ConvCpltCallback(ADC\_HandleTypeDef *h) \{}}}%
+\put(52.690,419.933){\makebox(0,0)[l]{\resizebox{339.640bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{19384F} if (h->Instance == ADC1) process\_adc\_block(adc\_buf, 64);}}}%
+\put(52.690,408.004){\makebox(0,0)[l]{\resizebox{5.959bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{19384F}\}}}}%
+\put(46.599,371.458){\makebox(0,0)[l]{\resizebox{66.940bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design item}}}%
+\put(218.357,371.458){\makebox(0,0)[l]{\resizebox{146.411bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Data-sheet / HAL question}}}%
+\put(390.116,371.458){\makebox(0,0)[l]{\resizebox{50.034bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence}}}%
+\put(46.599,350.393){\makebox(0,0)[l]{\resizebox{35.593bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Trigger}}}%
+\put(218.357,350.393){\makebox(0,0)[l]{\resizebox{145.154bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Timer edge, software start or}}}%
+\put(218.357,337.957){\makebox(0,0)[l]{\resizebox{59.705bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}continuous?}}}%
+\put(390.116,350.393){\makebox(0,0)[l]{\resizebox{139.008bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ADC timing diagram / scope}}}%
+\put(46.599,316.892){\makebox(0,0)[l]{\resizebox{53.370bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}DMA width}}}%
+\put(218.357,316.892){\makebox(0,0)[l]{\resizebox{136.246bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Half-word or word transfer?}}}%
+\put(390.116,316.892){\makebox(0,0)[l]{\resizebox{146.362bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}DMA configuration and buffer}}}%
+\put(390.116,304.456){\makebox(0,0)[l]{\resizebox{32.198bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}values}}}%
+\put(46.599,283.391){\makebox(0,0)[l]{\resizebox{30.189bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Buffer}}}%
+\put(218.357,283.391){\makebox(0,0)[l]{\resizebox{136.197bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}64 samples in this example}}}%
+\put(390.116,283.391){\makebox(0,0)[l]{\resizebox{125.843bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}RAM map and worst-case}}}%
+\put(390.116,270.955){\makebox(0,0)[l]{\resizebox{79.075bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}processing time}}}%
+\put(46.599,249.890){\makebox(0,0)[l]{\resizebox{42.007bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Callback}}}%
+\put(218.357,249.890){\makebox(0,0)[l]{\resizebox{134.217bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Interrupt context, bounded}}}%
+\put(218.357,237.454){\makebox(0,0)[l]{\resizebox{23.953bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}work}}}%
+\put(390.116,249.890){\makebox(0,0)[l]{\resizebox{150.588bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}GPIO timestamp and ISR trace}}}%
+\put(46.599,216.389){\makebox(0,0)[l]{\resizebox{35.860bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Scaling}}}%
+\put(218.357,216.389){\makebox(0,0)[l]{\resizebox{140.067bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Reference, sample time and}}}%
+\put(218.357,203.953){\makebox(0,0)[l]{\resizebox{52.400bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}calibration}}}%
+\put(390.116,216.389){\makebox(0,0)[l]{\resizebox{95.912bp}{\height}{\fontsize{9.898bp}{11.878bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Known-voltage test}}}%
+\put(52.690,165.377){\makebox(0,0)[l]{\resizebox{462.425bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: For 64 samples at 16 kS/s, one block arrives every 4 ms. A 200 μs block }}}%
+\put(52.690,152.687){\makebox(0,0)[l]{\resizebox{312.919bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}processor uses 5\% of that periodic budget before other work.}}}%
+\put(52.690,110.810){\makebox(0,0)[l]{\resizebox{488.951bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Source: https://github.com/STMicroelectronics/STM32CubeF4 and STM32F401RE }}}%
+\put(52.690,98.121){\makebox(0,0)[l]{\resizebox{431.746bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}data sheet https://www.st.com/resource/en/datasheet/stm32f401re.pdf. ST package }}}%
+\put(52.690,85.431){\makebox(0,0)[l]{\resizebox{445.918bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}licence/terms and exact HAL release apply. This is an abbreviated driver pattern, not a }}}%
+\put(52.690,72.741){\makebox(0,0)[l]{\resizebox{134.491bp}{\height}{\fontsize{10.152bp}{12.182bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}complete CubeMX project.}}}%
+\put(55.178,503.055){\makebox(0,0)[l]{\resizebox{484.561bp}{\height}{\fontsize{7.700bp}{9.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Block period = number of samples / sample rate; callback utilisation = processing time / block period.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}267}}}%
+\end{picture}}}
+\null\clearpage

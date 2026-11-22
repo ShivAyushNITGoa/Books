@@ -1,0 +1,40 @@
+% Physical PDF page 27; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-027.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{61.805bp}{\height}{\fontsize{10.563bp}{12.676bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 1}}}%
+\put(40.000,740.656){\makebox(0,0)[l]{\resizebox{515.267bp}{\height}{\fontsize{24.427bp}{29.313bp}\selectfont\bfseries\upshape\color[HTML]{123C60}4.1 Why DSP architecture is different}}}%
+\put(40.000,698.008){\makebox(0,0)[l]{\resizebox{460.942bp}{\height}{\fontsize{12.940bp}{15.528bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Signal-processing workloads repeatedly transform a stream: multiply a}}}%
+\put(40.000,680.842){\makebox(0,0)[l]{\resizebox{489.254bp}{\height}{\fontsize{12.940bp}{15.528bp}\selectfont\mdseries\upshape\color[HTML]{202A34}sample by a coefficient, add it to an accumulator, advance a circular buffer}}}%
+\put(40.000,663.677){\makebox(0,0)[l]{\resizebox{462.016bp}{\height}{\fontsize{12.940bp}{15.528bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and repeat. A general MCU can execute this loop, but instruction fetch,}}}%
+\put(40.000,646.512){\makebox(0,0)[l]{\resizebox{503.203bp}{\height}{\fontsize{12.940bp}{15.528bp}\selectfont\mdseries\upshape\color[HTML]{202A34}address update and memory movement consume a significant fraction of the}}}%
+\put(40.000,629.347){\makebox(0,0)[l]{\resizebox{87.564bp}{\height}{\fontsize{12.940bp}{15.528bp}\selectfont\mdseries\upshape\color[HTML]{202A34}cycle budget.}}}%
+\put(46.866,247.416){\makebox(0,0)[l]{\resizebox{55.295bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Workload}}}%
+\put(218.625,247.416){\makebox(0,0)[l]{\resizebox{137.553bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MCU-oriented approach}}}%
+\put(390.383,247.416){\makebox(0,0)[l]{\resizebox{134.896bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}DSP-oriented approach}}}%
+\put(46.866,225.497){\makebox(0,0)[l]{\resizebox{43.348bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}FIR filter}}}%
+\put(218.625,225.497){\makebox(0,0)[l]{\resizebox{115.225bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Loop plus loads/stores}}}%
+\put(390.383,225.497){\makebox(0,0)[l]{\resizebox{116.193bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}MAC + circular buffers}}}%
+\put(46.866,203.579){\makebox(0,0)[l]{\resizebox{63.092bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Audio frame}}}%
+\put(218.625,203.579){\makebox(0,0)[l]{\resizebox{106.615bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Interrupt per sample}}}%
+\put(390.383,203.579){\makebox(0,0)[l]{\resizebox{100.189bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}DMA frame + block}}}%
+\put(390.383,190.639){\makebox(0,0)[l]{\resizebox{55.738bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}processing}}}%
+\put(46.866,168.720){\makebox(0,0)[l]{\resizebox{18.137bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}FFT}}}%
+\put(218.625,168.720){\makebox(0,0)[l]{\resizebox{102.681bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Library calls on CPU}}}%
+\put(390.383,168.720){\makebox(0,0)[l]{\resizebox{103.762bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Special addressing /}}}%
+\put(390.383,155.781){\makebox(0,0)[l]{\resizebox{58.292bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}accelerator}}}%
+\put(46.866,133.862){\makebox(0,0)[l]{\resizebox{37.457bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Control}}}%
+\put(218.625,133.862){\makebox(0,0)[l]{\resizebox{90.600bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Flexible branches}}}%
+\put(390.383,133.862){\makebox(0,0)[l]{\resizebox{152.054bp}{\height}{\fontsize{10.299bp}{12.359bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Deterministic vector-like loop}}}%
+\put(53.204,93.722){\makebox(0,0)[l]{\resizebox{470.681bp}{\height}{\fontsize{10.563bp}{12.676bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Exam point: a DSP is selected when repeated numerical operations and data movement }}}%
+\put(53.204,80.518){\makebox(0,0)[l]{\resizebox{125.764bp}{\height}{\fontsize{10.563bp}{12.676bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}dominate the workload.}}}%
+\put(40.000,604.538){\makebox(0,0)[l]{\resizebox{497.031bp}{\height}{\fontsize{8.700bp}{10.440bp}\selectfont\mdseries\upshape\color[HTML]{262E36}A DSP therefore emphasises MAC throughput, deterministic data movement, circular or bit-reversed addressing, parallel memory}}}%
+\put(40.000,594.516){\makebox(0,0)[l]{\resizebox{463.658bp}{\height}{\fontsize{8.700bp}{10.440bp}\selectfont\mdseries\upshape\color[HTML]{262E36}access, DMA and wide accumulators. SHARC is a family associated with high-performance numerical signal processing.}}}%
+\put(38.000,273.938){\makebox(0,0)[l]{\resizebox{196.763bp}{\height}{\fontsize{6.200bp}{7.440bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure 4.1. DSP streaming datapath and multiply-accumulate operation.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.989,822.890){\makebox(0,0)[l]{\resizebox{104.287bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 1  |  ARCHITECTURES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(546.380,12.890){\makebox(0,0)[l]{\resizebox{8.896bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}19}}}%
+\end{picture}}}
+\null\clearpage

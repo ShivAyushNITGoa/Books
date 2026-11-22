@@ -1,0 +1,60 @@
+% Physical PDF page 280; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-280.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{136.304bp}{\height}{\fontsize{10.588bp}{12.706bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,740.551){\makebox(0,0)[l]{\resizebox{425.661bp}{\height}{\fontsize{24.486bp}{29.383bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E25.3 CMSIS-DSP FIR code and}}}%
+\put(40.000,711.432){\makebox(0,0)[l]{\resizebox{255.313bp}{\height}{\fontsize{24.486bp}{29.383bp}\selectfont\bfseries\upshape\color[HTML]{123C60}state-buffer sizing}}}%
+\put(40.000,668.681){\makebox(0,0)[l]{\resizebox{500.958bp}{\height}{\fontsize{12.971bp}{15.565bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Arm CMSIS-DSP exposes initialisation and processing functions for FIR filters.}}}%
+\put(40.000,651.475){\makebox(0,0)[l]{\resizebox{469.725bp}{\height}{\fontsize{12.971bp}{15.565bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The library processes blocks so an interrupt or DMA callback can hand a}}}%
+\put(40.000,634.269){\makebox(0,0)[l]{\resizebox{468.648bp}{\height}{\fontsize{12.971bp}{15.565bp}\selectfont\mdseries\upshape\color[HTML]{202A34}bounded block to the numerical kernel. The state buffer must retain the}}}%
+\put(40.000,617.063){\makebox(0,0)[l]{\resizebox{487.157bp}{\height}{\fontsize{12.971bp}{15.565bp}\selectfont\mdseries\upshape\color[HTML]{202A34}history needed across block boundaries; for the documented floating-point}}}%
+\put(40.000,599.856){\makebox(0,0)[l]{\resizebox{310.171bp}{\height}{\fontsize{12.971bp}{15.565bp}\selectfont\mdseries\upshape\color[HTML]{202A34}FIR form its length is numTaps + blockSize − 1.}}}%
+\put(40.000,573.386){\makebox(0,0)[l]{\resizebox{506.964bp}{\height}{\fontsize{12.971bp}{15.565bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The short code is a call sequence, not a coefficient-design recipe. Coefficients}}}%
+\put(40.000,556.180){\makebox(0,0)[l]{\resizebox{502.411bp}{\height}{\fontsize{12.971bp}{15.565bp}\selectfont\mdseries\upshape\color[HTML]{202A34}still need a specified cutoff, sample rate, window/design method, scaling and}}}%
+\put(40.000,538.973){\makebox(0,0)[l]{\resizebox{289.742bp}{\height}{\fontsize{12.971bp}{15.565bp}\selectfont\mdseries\upshape\color[HTML]{202A34}validation against a floating-point reference.}}}%
+\put(53.236,441.560){\makebox(0,0)[l]{\resizebox{93.223bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{19384F}\#define NTAPS 5}}}%
+\put(53.236,429.118){\makebox(0,0)[l]{\resizebox{99.438bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{19384F}\#define BLOCK 32}}}%
+\put(53.236,416.677){\makebox(0,0)[l]{\resizebox{267.239bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{19384F}float state[BLOCK + NTAPS - 1], out[BLOCK];}}}%
+\put(53.236,404.236){\makebox(0,0)[l]{\resizebox{155.372bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{19384F}arm\_fir\_instance\_f32 fir;}}}%
+\put(53.236,391.794){\makebox(0,0)[l]{\resizebox{466.115bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{19384F}arm\_fir\_init\_f32(\&fir, NTAPS, coeffs, state, BLOCK); arm\_fir\_f32(\&fir, in, }}}%
+\put(53.236,379.353){\makebox(0,0)[l]{\resizebox{74.578bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{19384F}out, BLOCK);}}}%
+\put(46.882,341.234){\makebox(0,0)[l]{\resizebox{26.532bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Item}}}%
+\put(218.641,341.234){\makebox(0,0)[l]{\resizebox{152.811bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}CMSIS-DSP implementatio}}}%
+\put(218.641,328.263){\makebox(0,0)[l]{\resizebox{33.459bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}n fact}}}%
+\put(390.399,341.234){\makebox(0,0)[l]{\resizebox{86.957bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Why it matters}}}%
+\put(46.882,306.292){\makebox(0,0)[l]{\resizebox{43.917bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Instance}}}%
+\put(218.641,306.293){\makebox(0,0)[l]{\resizebox{140.949bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Stores tap count, state and}}}%
+\put(218.641,293.322){\makebox(0,0)[l]{\resizebox{99.562bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}coefficient pointers}}}%
+\put(390.399,306.293){\makebox(0,0)[l]{\resizebox{124.452bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Initialise once; reuse for}}}%
+\put(390.399,293.322){\makebox(0,0)[l]{\resizebox{32.778bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}blocks}}}%
+\put(46.882,271.351){\makebox(0,0)[l]{\resizebox{60.879bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Coefficients}}}%
+\put(218.641,271.351){\makebox(0,0)[l]{\resizebox{118.578bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Time-reversed order in}}}%
+\put(218.641,258.380){\makebox(0,0)[l]{\resizebox{111.971bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}documented FIR form}}}%
+\put(390.399,271.351){\makebox(0,0)[l]{\resizebox{111.527bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Wrong order changes}}}%
+\put(390.399,258.380){\makebox(0,0)[l]{\resizebox{81.753bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}phase/response}}}%
+\put(46.882,236.409){\makebox(0,0)[l]{\resizebox{27.327bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}State}}}%
+\put(218.641,236.409){\makebox(0,0)[l]{\resizebox{133.310bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}numTaps + blockSize − 1}}}%
+\put(218.641,223.438){\makebox(0,0)[l]{\resizebox{42.916bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}samples}}}%
+\put(390.399,236.409){\makebox(0,0)[l]{\resizebox{125.732bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Too short corrupts block}}}%
+\put(390.399,223.438){\makebox(0,0)[l]{\resizebox{57.689bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}boundaries}}}%
+\put(46.882,201.467){\makebox(0,0)[l]{\resizebox{55.542bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Processing}}}%
+\put(218.641,201.467){\makebox(0,0)[l]{\resizebox{135.870bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}arm\_fir\_f32 processes one}}}%
+\put(218.641,188.496){\makebox(0,0)[l]{\resizebox{27.399bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}block}}}%
+\put(390.399,201.467){\makebox(0,0)[l]{\resizebox{146.968bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Bound callback/work budget}}}%
+\put(46.882,166.525){\makebox(0,0)[l]{\resizebox{57.441bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Fixed point}}}%
+\put(218.641,166.525){\makebox(0,0)[l]{\resizebox{137.336bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Q7/Q15/Q31 variants exist}}}%
+\put(390.399,166.525){\makebox(0,0)[l]{\resizebox{145.358bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Scaling and saturation must}}}%
+\put(390.399,153.554){\makebox(0,0)[l]{\resizebox{48.914bp}{\height}{\fontsize{10.324bp}{12.388bp}\selectfont\mdseries\upshape\color[HTML]{24323F}be tested}}}%
+\put(53.236,113.318){\makebox(0,0)[l]{\resizebox{313.438bp}{\height}{\fontsize{10.588bp}{12.706bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Source: Arm CMSIS-DSP FIR documentation }}}%
+\put(53.236,100.083){\makebox(0,0)[l]{\resizebox{458.457bp}{\height}{\fontsize{10.588bp}{12.706bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}https://arm-software.github.io/CMSIS-DSP/latest/group\_\_FIR.html and example family. }}}%
+\put(53.236,86.847){\makebox(0,0)[l]{\resizebox{445.274bp}{\height}{\fontsize{10.588bp}{12.706bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}CMSIS-DSP licence/target compiler rules apply; measure cycle count on the chosen }}}%
+\put(53.236,73.611){\makebox(0,0)[l]{\resizebox{138.750bp}{\height}{\fontsize{10.588bp}{12.706bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Cortex-M implementation.}}}%
+\put(34.200,491.087){\makebox(0,0)[l]{\resizebox{526.521bp}{\height}{\fontsize{7.950bp}{9.540bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: State samples=NTAPS+BLOCK−1=5+32−1=36; FIR operations per output≈NTAPS multiplies plus additions.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}272}}}%
+\end{picture}}}
+\null\clearpage

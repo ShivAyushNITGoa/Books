@@ -1,0 +1,56 @@
+% Physical PDF page 284; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-284.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{140.663bp}{\height}{\fontsize{10.927bp}{13.112bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,739.133){\makebox(0,0)[l]{\resizebox{454.003bp}{\height}{\fontsize{25.269bp}{30.322bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E27.1 Register-access patterns:}}}%
+\put(40.000,709.084){\makebox(0,0)[l]{\resizebox{515.279bp}{\height}{\fontsize{25.269bp}{30.322bp}\selectfont\bfseries\upshape\color[HTML]{123C60}masks, fields and read-modify-write}}}%
+\put(40.000,664.966){\makebox(0,0)[l]{\resizebox{506.806bp}{\height}{\fontsize{13.386bp}{16.063bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Real peripheral programming often reduces to three operations: set/clear a}}}%
+\put(40.000,647.210){\makebox(0,0)[l]{\resizebox{504.075bp}{\height}{\fontsize{13.386bp}{16.063bp}\selectfont\mdseries\upshape\color[HTML]{202A34}single bit, write a multi-bit field and acknowledge a status flag. The danger}}}%
+\put(40.000,629.454){\makebox(0,0)[l]{\resizebox{479.486bp}{\height}{\fontsize{13.386bp}{16.063bp}\selectfont\mdseries\upshape\color[HTML]{202A34}is accidentally changing unrelated bits, writing a write-one-to-clear flag}}}%
+\put(40.000,611.697){\makebox(0,0)[l]{\resizebox{506.565bp}{\height}{\fontsize{13.386bp}{16.063bp}\selectfont\mdseries\upshape\color[HTML]{202A34}with a read-modify-write sequence or using a stale value when an interrupt}}}%
+\put(40.000,593.941){\makebox(0,0)[l]{\resizebox{231.598bp}{\height}{\fontsize{13.386bp}{16.063bp}\selectfont\mdseries\upshape\color[HTML]{202A34}or peripheral updates the register.}}}%
+\put(40.000,566.623){\makebox(0,0)[l]{\resizebox{494.745bp}{\height}{\fontsize{13.386bp}{16.063bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The code table below is deliberately generic. The field mask, shift, access}}}%
+\put(40.000,548.867){\makebox(0,0)[l]{\resizebox{502.777bp}{\height}{\fontsize{13.386bp}{16.063bp}\selectfont\mdseries\upshape\color[HTML]{202A34}type and required ordering must come from the selected vendor reference}}}%
+\put(40.000,531.111){\makebox(0,0)[l]{\resizebox{54.399bp}{\height}{\fontsize{13.386bp}{16.063bp}\selectfont\mdseries\upshape\color[HTML]{202A34}manual.}}}%
+\put(53.659,430.582){\makebox(0,0)[l]{\resizebox{423.296bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{19384F}reg = (reg \& \textasciitilde{}FIELD\_MASK) | ((value <{}< FIELD\_SHIFT) \& FIELD\_MASK);}}}%
+\put(53.659,417.743){\makebox(0,0)[l]{\resizebox{230.889bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{19384F}reg |= (1u <{}< ENABLE\_BIT); /* set */}}}%
+\put(53.659,404.904){\makebox(0,0)[l]{\resizebox{250.130bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{19384F}reg \&= \textasciitilde{}(1u <{}< ENABLE\_BIT); /* clear */}}}%
+\put(53.659,392.065){\makebox(0,0)[l]{\resizebox{250.130bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{19384F}status = PERIPH\_STATUS; /* read once */}}}%
+\put(53.659,379.226){\makebox(0,0)[l]{\resizebox{455.364bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{19384F}PERIPH\_STATUS = status \& FLAG; /* only if flag is write-one-to-clear */}}}%
+\put(47.103,339.888){\makebox(0,0)[l]{\resizebox{112.589bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Register operation}}}%
+\put(218.861,339.888){\makebox(0,0)[l]{\resizebox{126.706bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Safe review question}}}%
+\put(390.620,339.888){\makebox(0,0)[l]{\resizebox{103.640bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Common mistake}}}%
+\put(47.103,317.215){\makebox(0,0)[l]{\resizebox{64.658bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Set/clear bit}}}%
+\put(218.861,317.214){\makebox(0,0)[l]{\resizebox{115.178bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Is the register normal}}}%
+\put(218.861,303.829){\makebox(0,0)[l]{\resizebox{60.258bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}read/write?}}}%
+\put(390.620,317.215){\makebox(0,0)[l]{\resizebox{139.991bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Overwriting unrelated bits}}}%
+\put(47.103,281.156){\makebox(0,0)[l]{\resizebox{55.538bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Field write}}}%
+\put(218.861,281.155){\makebox(0,0)[l]{\resizebox{122.881bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}What is width/shift and}}}%
+\put(218.861,267.770){\makebox(0,0)[l]{\resizebox{94.478bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}reserved-bit rule?}}}%
+\put(390.620,281.156){\makebox(0,0)[l]{\resizebox{149.143bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Missing mask or wrong shift}}}%
+\put(47.103,245.096){\makebox(0,0)[l]{\resizebox{96.950bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Write-one-to-clear}}}%
+\put(218.861,245.096){\makebox(0,0)[l]{\resizebox{156.281bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Does writing 1 acknowledge?}}}%
+\put(390.620,245.096){\makebox(0,0)[l]{\resizebox{98.409bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Read-modify-write}}}%
+\put(390.620,231.711){\makebox(0,0)[l]{\resizebox{150.378bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}clears/sets unintended flags}}}%
+\put(47.103,209.037){\makebox(0,0)[l]{\resizebox{89.769bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Read-only status}}}%
+\put(218.861,209.037){\makebox(0,0)[l]{\resizebox{125.672bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Does reading have side}}}%
+\put(218.861,195.652){\makebox(0,0)[l]{\resizebox{41.848bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}effects?}}}%
+\put(390.620,209.037){\makebox(0,0)[l]{\resizebox{108.690bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Polling a destructive}}}%
+\put(390.620,195.652){\makebox(0,0)[l]{\resizebox{104.812bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}FIFO/status register}}}%
+\put(47.103,172.978){\makebox(0,0)[l]{\resizebox{79.243bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Volatile access}}}%
+\put(218.861,172.978){\makebox(0,0)[l]{\resizebox{127.846bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Can hardware change it}}}%
+\put(218.861,159.593){\makebox(0,0)[l]{\resizebox{89.162bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}asynchronously?}}}%
+\put(390.620,172.978){\makebox(0,0)[l]{\resizebox{146.191bp}{\height}{\fontsize{10.654bp}{12.785bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Compiler caching the value}}}%
+\put(53.659,118.070){\makebox(0,0)[l]{\resizebox{484.394bp}{\height}{\fontsize{10.927bp}{13.112bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Source examples and register semantics must be taken from the chosen }}}%
+\put(53.659,104.411){\makebox(0,0)[l]{\resizebox{257.834bp}{\height}{\fontsize{10.927bp}{13.112bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}part reference manual; for STM32F4 start with }}}%
+\put(53.659,90.753){\makebox(0,0)[l]{\resizebox{476.778bp}{\height}{\fontsize{10.927bp}{13.112bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}https://github.com/STMicroelectronics/STM32CubeF4 and the STM32F401RE reference }}}%
+\put(53.659,77.094){\makebox(0,0)[l]{\resizebox{439.943bp}{\height}{\fontsize{10.927bp}{13.112bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}manual. Use volatile and critical sections where the device/RTOS requires them.}}}%
+\put(99.969,480.318){\makebox(0,0)[l]{\resizebox{394.995bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: new = (old AND NOT mask) OR ((value shifted) AND mask).}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}276}}}%
+\end{picture}}}
+\null\clearpage

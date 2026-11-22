@@ -1,0 +1,43 @@
+% Physical PDF page 55; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-055.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{67.941bp}{\height}{\fontsize{11.612bp}{13.934bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 1}}}%
+\put(40.000,736.265){\makebox(0,0)[l]{\resizebox{515.138bp}{\height}{\fontsize{26.853bp}{32.223bp}\selectfont\bfseries\upshape\color[HTML]{123C60}11.2 Firmware FSM and debounce}}}%
+\put(40.000,689.382){\makebox(0,0)[l]{\resizebox{455.657bp}{\height}{\fontsize{14.225bp}{17.070bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Use explicit states: Normal displays current time; Set time edits}}}%
+\put(40.000,670.513){\makebox(0,0)[l]{\resizebox{464.007bp}{\height}{\fontsize{14.225bp}{17.070bp}\selectfont\mdseries\upshape\color[HTML]{202A34}hours/minutes; Set alarm edits the alarm value; Alarm drives the}}}%
+\put(40.000,651.643){\makebox(0,0)[l]{\resizebox{503.494bp}{\height}{\fontsize{14.225bp}{17.070bp}\selectfont\mdseries\upshape\color[HTML]{202A34}buzzer and waits for silence/snooze. Events include MODE, UP, DOWN,}}}%
+\put(40.000,632.774){\makebox(0,0)[l]{\resizebox{476.951bp}{\height}{\fontsize{14.225bp}{17.070bp}\selectfont\mdseries\upshape\color[HTML]{202A34}SET, time-match and timeout. Guards prevent a button event from}}}%
+\put(40.000,613.905){\makebox(0,0)[l]{\resizebox{379.712bp}{\height}{\fontsize{14.225bp}{17.070bp}\selectfont\mdseries\upshape\color[HTML]{202A34}changing a state after a fault or low-power condition.}}}%
+\put(40.000,584.875){\makebox(0,0)[l]{\resizebox{501.247bp}{\height}{\fontsize{14.225bp}{17.070bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Debounce can be implemented by sampling a button at a fixed period}}}%
+\put(40.000,566.005){\makebox(0,0)[l]{\resizebox{505.172bp}{\height}{\fontsize{14.225bp}{17.070bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and requiring several equal samples before declaring a change.}}}%
+\put(47.548,255.377){\makebox(0,0)[l]{\resizebox{34.293bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}State}}}%
+\put(176.367,255.377){\makebox(0,0)[l]{\resizebox{77.598bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Entry action}}}%
+\put(305.185,255.377){\makebox(0,0)[l]{\resizebox{99.245bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Events / guards}}}%
+\put(434.004,255.377){\makebox(0,0)[l]{\resizebox{44.675bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Output}}}%
+\put(47.548,231.282){\makebox(0,0)[l]{\resizebox{41.165bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Normal}}}%
+\put(176.367,231.282){\makebox(0,0)[l]{\resizebox{55.249bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Read RTC}}}%
+\put(305.185,231.282){\makebox(0,0)[l]{\resizebox{106.740bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}MODE, time match}}}%
+\put(434.004,231.282){\makebox(0,0)[l]{\resizebox{70.919bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Display time}}}%
+\put(47.548,207.187){\makebox(0,0)[l]{\resizebox{47.766bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Set time}}}%
+\put(176.367,207.187){\makebox(0,0)[l]{\resizebox{102.789bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Copy current time}}}%
+\put(305.185,207.187){\makebox(0,0)[l]{\resizebox{81.300bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}UP/DOWN/SET}}}%
+\put(434.004,207.187){\makebox(0,0)[l]{\resizebox{107.216bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Blink selected field}}}%
+\put(47.548,183.093){\makebox(0,0)[l]{\resizebox{54.898bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Set alarm}}}%
+\put(176.367,183.093){\makebox(0,0)[l]{\resizebox{103.344bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Load stored alarm}}}%
+\put(305.185,183.093){\makebox(0,0)[l]{\resizebox{81.300bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}UP/DOWN/SET}}}%
+\put(434.004,183.093){\makebox(0,0)[l]{\resizebox{92.135bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Blink alarm field}}}%
+\put(47.548,158.998){\makebox(0,0)[l]{\resizebox{33.512bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Alarm}}}%
+\put(176.367,158.998){\makebox(0,0)[l]{\resizebox{61.488bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Start timer}}}%
+\put(305.185,158.998){\makebox(0,0)[l]{\resizebox{99.721bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}SILENCE/SNOOZE}}}%
+\put(434.004,158.998){\makebox(0,0)[l]{\resizebox{56.155bp}{\height}{\fontsize{11.322bp}{13.586bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Buzzer on}}}%
+\put(54.515,114.873){\makebox(0,0)[l]{\resizebox{465.393bp}{\height}{\fontsize{11.612bp}{13.934bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Exam point: in an FSM, state defines context; event triggers a transition; guard }}}%
+\put(54.515,100.358){\makebox(0,0)[l]{\resizebox{253.302bp}{\height}{\fontsize{11.612bp}{13.934bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}qualifies it; action changes outputs or data.}}}%
+\put(38.000,283.938){\makebox(0,0)[l]{\resizebox{158.844bp}{\height}{\fontsize{6.200bp}{7.440bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure 11.2. Alarm-clock state-machine teaching diagram.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.989,822.890){\makebox(0,0)[l]{\resizebox{104.287bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 1  |  ARCHITECTURES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(546.380,12.890){\makebox(0,0)[l]{\resizebox{8.896bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}47}}}%
+\end{picture}}}
+\null\clearpage

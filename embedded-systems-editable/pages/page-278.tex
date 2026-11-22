@@ -1,0 +1,59 @@
+% Physical PDF page 278; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-278.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{129.177bp}{\height}{\fontsize{10.035bp}{12.042bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,742.870){\makebox(0,0)[l]{\resizebox{425.655bp}{\height}{\fontsize{23.205bp}{27.846bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E25.1 TI ADS1115: configuration}}}%
+\put(40.000,715.274){\makebox(0,0)[l]{\resizebox{311.067bp}{\height}{\fontsize{23.205bp}{27.846bp}\selectfont\bfseries\upshape\color[HTML]{123C60}register fields and code}}}%
+\put(40.000,674.759){\makebox(0,0)[l]{\resizebox{507.791bp}{\height}{\fontsize{12.292bp}{14.751bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The ADS1115 configuration register is a 16-bit control word. TI documents the OS,}}}%
+\put(40.000,658.452){\makebox(0,0)[l]{\resizebox{492.266bp}{\height}{\fontsize{12.292bp}{14.751bp}\selectfont\mdseries\upshape\color[HTML]{202A34}MUX, PGA, MODE, data-rate and comparator fields. In single-shot operation, the}}}%
+\put(40.000,642.146){\makebox(0,0)[l]{\resizebox{472.278bp}{\height}{\fontsize{12.292bp}{14.751bp}\selectfont\mdseries\upshape\color[HTML]{202A34}OS bit starts a conversion; the selected data rate determines the conversion}}}%
+\put(40.000,625.839){\makebox(0,0)[l]{\resizebox{455.204bp}{\height}{\fontsize{12.292bp}{14.751bp}\selectfont\mdseries\upshape\color[HTML]{202A34}interval, and the conversion register is read after the ready condition or a}}}%
+\put(40.000,609.533){\makebox(0,0)[l]{\resizebox{98.033bp}{\height}{\fontsize{12.292bp}{14.751bp}\selectfont\mdseries\upshape\color[HTML]{202A34}sufficient delay.}}}%
+\put(40.000,584.446){\makebox(0,0)[l]{\resizebox{502.124bp}{\height}{\fontsize{12.292bp}{14.751bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The example selects AIN0 to GND, PGA ±2.048 V, single-shot mode, 860 SPS and}}}%
+\put(40.000,568.139){\makebox(0,0)[l]{\resizebox{483.231bp}{\height}{\fontsize{12.292bp}{14.751bp}\selectfont\mdseries\upshape\color[HTML]{202A34}comparator disabled. The hexadecimal word is a compact review aid; the field}}}%
+\put(40.000,551.833){\makebox(0,0)[l]{\resizebox{232.513bp}{\height}{\fontsize{12.292bp}{14.751bp}\selectfont\mdseries\upshape\color[HTML]{202A34}table is the authoritative explanation.}}}%
+\put(52.543,459.514){\makebox(0,0)[l]{\resizebox{365.173bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{19384F}uint16\_t cfg = 0xC5E3; /* OS=1, AIN0-GND, ±2.048 V, 860 SPS */}}}%
+\put(52.543,447.723){\makebox(0,0)[l]{\resizebox{270.935bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{19384F}uint8\_t tx[] = \{ 0x01, cfg >{}> 8, cfg \& 0xff \};}}}%
+\put(52.543,435.933){\makebox(0,0)[l]{\resizebox{306.274bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{19384F}i2c\_write(ADS1115\_ADDR, tx, 3); /* pointer=CONFIG */}}}%
+\put(52.543,424.142){\makebox(0,0)[l]{\resizebox{418.182bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{19384F}i2c\_write(ADS1115\_ADDR, (uint8\_t[])\{0x00\}, 1); /* pointer=CONVERSION */}}}%
+\put(52.543,412.351){\makebox(0,0)[l]{\resizebox{176.696bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{19384F}i2c\_read(ADS1115\_ADDR, rx, 2);}}}%
+\put(46.523,376.226){\makebox(0,0)[l]{\resizebox{21.309bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Bits}}}%
+\put(218.281,376.226){\makebox(0,0)[l]{\resizebox{27.033bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Field}}}%
+\put(390.040,376.226){\makebox(0,0)[l]{\resizebox{147.433bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Example setting / meaning}}}%
+\put(46.523,355.404){\makebox(0,0)[l]{\resizebox{12.445bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}15}}}%
+\put(218.281,355.404){\makebox(0,0)[l]{\resizebox{13.913bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}OS}}}%
+\put(390.040,355.404){\makebox(0,0)[l]{\resizebox{138.226bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}1 starts a single conversion;}}}%
+\put(390.040,343.112){\makebox(0,0)[l]{\resizebox{127.268bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}reads ready in single-shot}}}%
+\put(46.523,322.290){\makebox(0,0)[l]{\resizebox{28.187bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}14:12}}}%
+\put(218.281,322.290){\makebox(0,0)[l]{\resizebox{22.307bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}MUX}}}%
+\put(390.040,322.289){\makebox(0,0)[l]{\resizebox{135.340bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}100 selects AIN0 relative to}}}%
+\put(390.040,309.997){\makebox(0,0)[l]{\resizebox{22.434bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}GND}}}%
+\put(46.523,289.175){\makebox(0,0)[l]{\resizebox{21.965bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}11:9}}}%
+\put(218.281,289.175){\makebox(0,0)[l]{\resizebox{20.174bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}PGA}}}%
+\put(390.040,289.175){\makebox(0,0)[l]{\resizebox{152.002bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}010 selects ±2.048 V full-scale}}}%
+\put(390.040,276.882){\makebox(0,0)[l]{\resizebox{28.451bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}range}}}%
+\put(46.523,256.060){\makebox(0,0)[l]{\resizebox{6.223bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}8}}}%
+\put(218.281,256.060){\makebox(0,0)[l]{\resizebox{29.860bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}MODE}}}%
+\put(390.040,256.060){\makebox(0,0)[l]{\resizebox{155.143bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}1 = single-shot; 0 = continuous}}}%
+\put(46.523,235.238){\makebox(0,0)[l]{\resizebox{15.742bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}7:5}}}%
+\put(218.281,235.238){\makebox(0,0)[l]{\resizebox{14.333bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}DR}}}%
+\put(390.040,235.238){\makebox(0,0)[l]{\resizebox{152.795bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}111 = 860 SPS; 100 = 128 SPS}}}%
+\put(46.523,214.416){\makebox(0,0)[l]{\resizebox{15.742bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}4:0}}}%
+\put(218.281,214.416){\makebox(0,0)[l]{\resizebox{58.419bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Comparator}}}%
+\put(390.040,214.416){\makebox(0,0)[l]{\resizebox{127.728bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0x03 disables comparator}}}%
+\put(390.040,202.123){\makebox(0,0)[l]{\resizebox{44.976bp}{\height}{\fontsize{9.784bp}{11.741bp}\selectfont\mdseries\upshape\color[HTML]{24323F}assertion}}}%
+\put(52.543,163.991){\makebox(0,0)[l]{\resizebox{463.072bp}{\height}{\fontsize{10.035bp}{12.042bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: For ±2.048 V, ideal LSB=4.096/65536=62.5 μV. A signed result of 16000 }}}%
+\put(52.543,151.448){\makebox(0,0)[l]{\resizebox{242.428bp}{\height}{\fontsize{10.035bp}{12.042bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}counts is about 1.000 V before offset/gain error.}}}%
+\put(52.543,110.054){\makebox(0,0)[l]{\resizebox{442.611bp}{\height}{\fontsize{10.035bp}{12.042bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Source: TI ADS1115 data sheet, configuration register and LSB sections: }}}%
+\put(52.543,97.511){\makebox(0,0)[l]{\resizebox{479.297bp}{\height}{\fontsize{10.035bp}{12.042bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}https://www.ti.com/lit/ds/symlink/ads1115.pdf. The generic i2c\_write/i2c\_read names stand for }}}%
+\put(52.543,84.968){\makebox(0,0)[l]{\resizebox{477.210bp}{\height}{\fontsize{10.035bp}{12.042bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}the selected MCU’s I²C driver; check input common-mode, absolute maximum and data-ready }}}%
+\put(52.543,72.424){\makebox(0,0)[l]{\resizebox{35.212bp}{\height}{\fontsize{10.035bp}{12.042bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}timing.}}}%
+\put(54.174,505.073){\makebox(0,0)[l]{\resizebox{486.560bp}{\height}{\fontsize{9.200bp}{11.040bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: At 860 SPS, conversion interval=1/860=1.1628 ms; at 128 SPS, interval=7.8125 ms.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}270}}}%
+\end{picture}}}
+\null\clearpage

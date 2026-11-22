@@ -1,0 +1,68 @@
+% Physical PDF page 185; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-185.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{486.703bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 49 | Hardware platform design, allocation and scheduling}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{372.627bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}The CPU, network interface, DMA, memory and task schedule form one performance system.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{237.698bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Allocate functions to nodes and execution contexts}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{475.269bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Map each function to the place that can meet its timing, power and availability requirement. Fast protection may reside near an}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{505.276bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}actuator; filtering may run on a sensor controller; data fusion may run on a gateway; long-term analytics may run off-device. The choice}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{369.920bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}trades communication cost, local CPU load, memory, update independence and fault containment.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{492.252bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Within a node, drivers and network processing compete for interrupts, bus bandwidth, DMA descriptors and memory. A high packet}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{494.156bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}rate can create CPU load through ISR and copy overhead even when link utilisation appears low. Use DMA or zero-copy paths only}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{311.797bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}when ownership, cache coherency, buffer lifetime and back-pressure are specified.}}}%
+\put(54.000,647.290){\makebox(0,0)[l]{\resizebox{55.012bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Co-design view}}}%
+\put(71.857,619.290){\makebox(0,0)[l]{\resizebox{54.541bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Network interface}}}%
+\put(177.258,619.290){\makebox(0,0)[l]{\resizebox{42.250bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}DMA / buffers}}}%
+\put(280.117,619.290){\makebox(0,0)[l]{\resizebox{35.042bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Driver / ISR}}}%
+\put(378.651,619.290){\makebox(0,0)[l]{\resizebox{36.485bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}RTOS tasks}}}%
+\put(469.963,619.290){\makebox(0,0)[l]{\resizebox{52.371bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Application state}}}%
+\put(50.000,569.140){\makebox(0,0)[l]{\resizebox{65.158bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Allocation criterion}}}%
+\put(211.688,569.140){\makebox(0,0)[l]{\resizebox{30.988bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Question}}}%
+\put(50.000,552.890){\makebox(0,0)[l]{\resizebox{28.214bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Deadline}}}%
+\put(211.688,552.890){\makebox(0,0)[l]{\resizebox{197.118bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Can the function finish including network and dispatch delays?}}}%
+\put(50.000,536.490){\makebox(0,0)[l]{\resizebox{33.383bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bandwidth}}}%
+\put(211.688,536.490){\makebox(0,0)[l]{\resizebox{157.357bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Will communication exceed its allocation at peak?}}}%
+\put(50.000,520.090){\makebox(0,0)[l]{\resizebox{33.769bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Availability}}}%
+\put(211.688,520.090){\makebox(0,0)[l]{\resizebox{160.174bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Can the function continue after another node fails?}}}%
+\put(50.000,503.690){\makebox(0,0)[l]{\resizebox{20.263bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Power}}}%
+\put(211.688,503.690){\makebox(0,0)[l]{\resizebox{174.846bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}What are radio/CPU wake costs and sleep constraints?}}}%
+\put(50.000,487.290){\makebox(0,0)[l]{\resizebox{25.826bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Security}}}%
+\put(211.688,487.290){\makebox(0,0)[l]{\resizebox{164.121bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Where is trust enforced and where are keys stored?}}}%
+\put(50.000,470.890){\makebox(0,0)[l]{\resizebox{45.295bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Maintainability}}}%
+\put(211.688,470.890){\makebox(0,0)[l]{\resizebox{205.069bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Can nodes be updated independently without version mismatch?}}}%
+\put(56.000,444.640){\makebox(0,0)[l]{\resizebox{77.776bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Do not double count}}}%
+\put(56.000,429.890){\makebox(0,0)[l]{\resizebox{461.319bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}In timing models, clearly separate wire time, driver processing, task execution and queueing. Avoid adding the same overhead twice or}}}%
+\put(56.000,420.340){\makebox(0,0)[l]{\resizebox{62.450bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}omitting it entirely.}}}%
+\put(45.000,392.540){\makebox(0,0)[l]{\resizebox{266.535bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | NETWORK ARCHITECTURE REVIEW}}}%
+\put(50.000,374.447){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,374.447){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,358.054){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Topology}}}%
+\put(176.319,358.054){\makebox(0,0)[l]{\resizebox{160.920bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Draw nodes, links, gateways and trust boundaries}}}%
+\put(50.000,341.511){\makebox(0,0)[l]{\resizebox{20.260bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Traffic}}}%
+\put(176.319,341.511){\makebox(0,0)[l]{\resizebox{189.691bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Specify payload, periodicity, bursts and maximum deadline}}}%
+\put(50.000,324.968){\makebox(0,0)[l]{\resizebox{48.236bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Fault response}}}%
+\put(176.319,324.968){\makebox(0,0)[l]{\resizebox{175.506bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define timeout, retry, duplicate and link-loss behaviour}}}%
+\put(50.000,308.425){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,308.425){\makebox(0,0)[l]{\resizebox{165.391bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Capture traces under load and during fault injection}}}%
+\put(56.000,284.175){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,269.425){\makebox(0,0)[l]{\resizebox{347.161bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Choose a network from electrical, timing, distance, energy, security and lifecycle constraints together.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}177}}}%
+\put(51.000,242.907){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(175.280,205.355){\makebox(0,0)[l]{\resizebox{65.440bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Application MCU / SoC}}}%
+\put(187.904,182.355){\makebox(0,0)[l]{\resizebox{40.192bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Protocol stack}}}%
+\put(184.083,159.355){\makebox(0,0)[l]{\resizebox{47.834bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}DMA + controller}}}%
+\put(183.104,136.355){\makebox(0,0)[l]{\resizebox{49.792bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}PHY / transceiver}}}%
+\put(167.805,113.355){\makebox(0,0)[l]{\resizebox{80.390bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Power / isolation / connector}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{270.084bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: Microchip interface and connectivity | Open source}}}%
+\put(376.000,218.107){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,204.235){\makebox(0,0)[l]{\resizebox{146.723bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Platform blocks for a networked node}}}%
+\put(376.000,167.195){\makebox(0,0)[l]{\resizebox{163.685bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Select the hardware interface and protection for the}}}%
+\put(376.000,159.315){\makebox(0,0)[l]{\resizebox{162.489bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}actual cable, voltage, environment and data rate. A}}}%
+\put(376.000,151.436){\makebox(0,0)[l]{\resizebox{154.865bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}software stack cannot replace the physical layer.}}}%
+\end{picture}}}
+\null\clearpage

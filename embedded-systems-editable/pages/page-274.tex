@@ -1,0 +1,56 @@
+% Physical PDF page 274; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-274.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{132.843bp}{\height}{\fontsize{10.319bp}{12.383bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,741.677){\makebox(0,0)[l]{\resizebox{446.134bp}{\height}{\fontsize{23.864bp}{28.637bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E24.2 Arduino UNO: ADC-to-PWM}}}%
+\put(40.000,713.299){\makebox(0,0)[l]{\resizebox{167.405bp}{\height}{\fontsize{23.864bp}{28.637bp}\selectfont\bfseries\upshape\color[HTML]{123C60}control code}}}%
+\put(40.000,671.634){\makebox(0,0)[l]{\resizebox{474.634bp}{\height}{\fontsize{12.641bp}{15.170bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The official Arduino reference describes analogRead on an UNO as a 10-bit}}}%
+\put(40.000,654.864){\makebox(0,0)[l]{\resizebox{450.097bp}{\height}{\fontsize{12.641bp}{15.170bp}\selectfont\mdseries\upshape\color[HTML]{202A34}conversion, returning 0…1023 under the default reference convention.}}}%
+\put(40.000,638.095){\makebox(0,0)[l]{\resizebox{473.433bp}{\height}{\fontsize{12.641bp}{15.170bp}\selectfont\mdseries\upshape\color[HTML]{202A34}analogWrite on classic AVR boards accepts an 8-bit duty value, 0…255, on}}}%
+\put(40.000,621.326){\makebox(0,0)[l]{\resizebox{496.036bp}{\height}{\fontsize{12.641bp}{15.170bp}\selectfont\mdseries\upshape\color[HTML]{202A34}supported PWM pins. The short listing maps the ADC reading to a PWM output}}}%
+\put(40.000,604.557){\makebox(0,0)[l]{\resizebox{285.203bp}{\height}{\fontsize{12.641bp}{15.170bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and prints millivolts using integer arithmetic.}}}%
+\put(40.000,578.758){\makebox(0,0)[l]{\resizebox{469.072bp}{\height}{\fontsize{12.641bp}{15.170bp}\selectfont\mdseries\upshape\color[HTML]{202A34}The code is intentionally transparent: it exposes the conversion scale, the}}}%
+\put(40.000,561.989){\makebox(0,0)[l]{\resizebox{496.933bp}{\height}{\fontsize{12.641bp}{15.170bp}\selectfont\mdseries\upshape\color[HTML]{202A34}division by four required for a 10-bit-to-8-bit map and the fact that the printed}}}%
+\put(40.000,545.220){\makebox(0,0)[l]{\resizebox{470.867bp}{\height}{\fontsize{12.641bp}{15.170bp}\selectfont\mdseries\upshape\color[HTML]{202A34}voltage is only as accurate as V\_REF and the board’s analogue conditions.}}}%
+\put(52.899,450.280){\makebox(0,0)[l]{\resizebox{236.224bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{19384F}const uint8\_t in\_pin = A3, pwm\_pin = 9;}}}%
+\put(52.899,438.155){\makebox(0,0)[l]{\resizebox{375.536bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{19384F}void setup() \{ Serial.begin(9600); pinMode(pwm\_pin, OUTPUT); \}}}}%
+\put(52.899,426.029){\makebox(0,0)[l]{\resizebox{454.277bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{19384F}void loop() \{ int raw = analogRead(in\_pin); analogWrite(pwm\_pin, raw >{}> 2);}}}%
+\put(52.899,413.904){\makebox(0,0)[l]{\resizebox{345.250bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{19384F} Serial.println((long)raw * 5000L / 1023L); delay(200); \}}}}%
+\put(46.708,376.754){\makebox(0,0)[l]{\resizebox{49.301bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Quantity}}}%
+\put(218.466,376.754){\makebox(0,0)[l]{\resizebox{112.306bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}UNO teaching value}}}%
+\put(390.225,376.754){\makebox(0,0)[l]{\resizebox{90.111bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Implementation}}}%
+\put(390.225,364.113){\makebox(0,0)[l]{\resizebox{73.992bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}consequence}}}%
+\put(46.708,342.700){\makebox(0,0)[l]{\resizebox{53.537bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}ADC result}}}%
+\put(218.466,342.700){\makebox(0,0)[l]{\resizebox{42.057bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0…1023}}}%
+\put(390.225,342.700){\makebox(0,0)[l]{\resizebox{129.793bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}10-bit code; input is not a}}}%
+\put(390.225,330.059){\makebox(0,0)[l]{\resizebox{78.973bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}floating voltage}}}%
+\put(46.708,308.646){\makebox(0,0)[l]{\resizebox{78.128bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}PWM command}}}%
+\put(218.466,308.646){\makebox(0,0)[l]{\resizebox{35.658bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0…255}}}%
+\put(390.225,308.646){\makebox(0,0)[l]{\resizebox{118.192bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}8-bit duty command on}}}%
+\put(390.225,296.004){\makebox(0,0)[l]{\resizebox{97.878bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}supported PWM pin}}}%
+\put(46.708,274.591){\makebox(0,0)[l]{\resizebox{74.324bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Ideal ADC step}}}%
+\put(218.466,274.591){\makebox(0,0)[l]{\resizebox{92.495bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}5/1024≈4.883 mV}}}%
+\put(390.225,274.591){\makebox(0,0)[l]{\resizebox{154.464bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Uses 5 V reference convention}}}%
+\put(46.708,253.178){\makebox(0,0)[l]{\resizebox{83.722bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Printed endpoint}}}%
+\put(218.466,253.178){\makebox(0,0)[l]{\resizebox{81.548bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}raw×5000/1023}}}%
+\put(390.225,253.178){\makebox(0,0)[l]{\resizebox{154.172bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Endpoint mapping differs from}}}%
+\put(390.225,240.537){\makebox(0,0)[l]{\resizebox{136.364bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}the ideal bin-width formula}}}%
+\put(46.708,219.124){\makebox(0,0)[l]{\resizebox{49.472bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Serial link}}}%
+\put(218.466,219.124){\makebox(0,0)[l]{\resizebox{138.074bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}9600 symbols/s in example}}}%
+\put(390.225,219.124){\makebox(0,0)[l]{\resizebox{142.290bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Logging consumes time and}}}%
+\put(390.225,206.483){\makebox(0,0)[l]{\resizebox{62.894bp}{\height}{\fontsize{10.061bp}{12.074bp}\selectfont\mdseries\upshape\color[HTML]{24323F}buffer space}}}%
+\put(52.899,167.268){\makebox(0,0)[l]{\resizebox{483.025bp}{\height}{\fontsize{10.319bp}{12.383bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: For raw=512 and VREF=5.000 V, reported endpoint-scaled voltage≈2.502 }}}%
+\put(52.899,154.369){\makebox(0,0)[l]{\resizebox{144.793bp}{\height}{\fontsize{10.319bp}{12.383bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}V and PWM command=128.}}}%
+\put(52.899,111.801){\makebox(0,0)[l]{\resizebox{485.161bp}{\height}{\fontsize{10.319bp}{12.383bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: Source/API: https://docs.arduino.cc/language-reference/en/functions/analog-io/}}}%
+\put(52.899,98.901){\makebox(0,0)[l]{\resizebox{488.422bp}{\height}{\fontsize{10.319bp}{12.383bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}analogRead/ and https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWri}}}%
+\put(52.899,86.002){\makebox(0,0)[l]{\resizebox{463.790bp}{\height}{\fontsize{10.319bp}{12.383bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}te/. Adapted educational sketch; check UNO revision, reference selection and PWM timer }}}%
+\put(52.899,73.103){\makebox(0,0)[l]{\resizebox{156.846bp}{\height}{\fontsize{10.319bp}{12.383bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}conflicts before hardware use.}}}%
+\put(74.497,496.938){\makebox(0,0)[l]{\resizebox{446.006bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: V≈raw×VREF/1023 for endpoint-scaled reporting; PWM=raw×255/1023.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}266}}}%
+\end{picture}}}
+\null\clearpage

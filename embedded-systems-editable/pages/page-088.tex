@@ -1,0 +1,36 @@
+% Physical PDF page 88; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-088.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{64.443bp}{\height}{\fontsize{11.014bp}{13.217bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 2}}}%
+\put(40.000,738.769){\makebox(0,0)[l]{\resizebox{515.205bp}{\height}{\fontsize{25.470bp}{30.564bp}\selectfont\bfseries\upshape\color[HTML]{123C60}18.2 PWM frequency and duty cycle}}}%
+\put(40.000,694.300){\makebox(0,0)[l]{\resizebox{478.649bp}{\height}{\fontsize{13.492bp}{16.191bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Pulse-width modulation holds a period and changes the high-time. The}}}%
+\put(40.000,676.402){\makebox(0,0)[l]{\resizebox{496.324bp}{\height}{\fontsize{13.492bp}{16.191bp}\selectfont\mdseries\upshape\color[HTML]{202A34}average voltage seen by a slow load is approximately duty×Vcc; a motor}}}%
+\put(40.000,658.504){\makebox(0,0)[l]{\resizebox{485.166bp}{\height}{\fontsize{13.492bp}{16.191bp}\selectfont\mdseries\upshape\color[HTML]{202A34}driver uses PWM to regulate current and torque, while an LED uses it to}}}%
+\put(40.000,640.606){\makebox(0,0)[l]{\resizebox{493.572bp}{\height}{\fontsize{13.492bp}{16.191bp}\selectfont\mdseries\upshape\color[HTML]{202A34}control brightness. The switching frequency must balance ripple, audible}}}%
+\put(40.000,622.709){\makebox(0,0)[l]{\resizebox{284.645bp}{\height}{\fontsize{13.492bp}{16.191bp}\selectfont\mdseries\upshape\color[HTML]{202A34}noise, switching loss and timer resolution.}}}%
+\put(40.000,595.173){\makebox(0,0)[l]{\resizebox{506.916bp}{\height}{\fontsize{13.492bp}{16.191bp}\selectfont\mdseries\upshape\color[HTML]{202A34}If the timer clock is fclk, prescaler P and period count N, fPWM ≈ fclk/(P·N).}}}%
+\put(40.000,577.275){\makebox(0,0)[l]{\resizebox{476.275bp}{\height}{\fontsize{13.492bp}{16.191bp}\selectfont\mdseries\upshape\color[HTML]{202A34}For edge-aligned counting 0…ARR, N is often ARR+1; verify the target manual.}}}%
+\put(47.159,228.792){\makebox(0,0)[l]{\resizebox{51.352bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Example}}}%
+\put(218.918,228.792){\makebox(0,0)[l]{\resizebox{67.600bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Calculation}}}%
+\put(390.676,228.792){\makebox(0,0)[l]{\resizebox{38.402bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Result}}}%
+\put(47.159,205.938){\makebox(0,0)[l]{\resizebox{155.088bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}fclk=48 MHz, P=48, N=1000}}}%
+\put(218.918,205.938){\makebox(0,0)[l]{\resizebox{84.900bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}48M/(48×1000)}}}%
+\put(390.676,205.938){\makebox(0,0)[l]{\resizebox{30.176bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}1 kHz}}}%
+\put(47.159,183.084){\makebox(0,0)[l]{\resizebox{117.063bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}TON=250 μs, T=1 ms}}}%
+\put(218.918,183.084){\makebox(0,0)[l]{\resizebox{80.916bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}250/1000×100}}}%
+\put(390.676,183.084){\makebox(0,0)[l]{\resizebox{51.471bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}25\% duty}}}%
+\put(47.159,160.229){\makebox(0,0)[l]{\resizebox{119.500bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Ideal Vavg, Vcc=3.3 V}}}%
+\put(218.918,160.229){\makebox(0,0)[l]{\resizebox{49.978bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0.25×3.3}}}%
+\put(390.676,160.229){\makebox(0,0)[l]{\resizebox{41.494bp}{\height}{\fontsize{10.739bp}{12.886bp}\selectfont\mdseries\upshape\color[HTML]{24323F}0.825 V}}}%
+\put(53.768,118.376){\makebox(0,0)[l]{\resizebox{476.477bp}{\height}{\fontsize{11.014bp}{13.217bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: use complementary outputs and dead time for half-bridges; never rely }}}%
+\put(53.768,104.608){\makebox(0,0)[l]{\resizebox{210.940bp}{\height}{\fontsize{11.014bp}{13.217bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}on software to prevent shoot-through.}}}%
+\put(144.072,264.546){\makebox(0,0)[l]{\resizebox{306.857bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Duty (\%) = TON/T × 100; fPWM ≈ fclk/(P·N).}}}%
+\put(171.548,302.311){\makebox(0,0)[l]{\resizebox{252.180bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\mdseries\upshape\color[HTML]{425C73}Figure 18.2  Web reference: PCA9685 16-channel PWM/servo-driver board.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(422.230,822.890){\makebox(0,0)[l]{\resizebox{133.046bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 2  |  SENSOR \& ACTUATOR I/O}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(546.380,12.890){\makebox(0,0)[l]{\resizebox{8.896bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}80}}}%
+\end{picture}}}
+\null\clearpage

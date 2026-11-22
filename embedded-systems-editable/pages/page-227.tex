@@ -1,0 +1,40 @@
+% Physical PDF page 227; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-227.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{124.411bp}{\height}{\fontsize{9.665bp}{11.597bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}EXTENDED REFERENCE}}}%
+\put(40.000,744.420){\makebox(0,0)[l]{\resizebox{488.285bp}{\height}{\fontsize{22.349bp}{26.819bp}\selectfont\bfseries\upshape\color[HTML]{123C60}E3.3 UART, SPI and CAN bus numerical}}}%
+\put(40.000,717.842){\makebox(0,0)[l]{\resizebox{61.863bp}{\height}{\fontsize{22.349bp}{26.819bp}\selectfont\bfseries\upshape\color[HTML]{123C60}bank}}}%
+\put(40.000,678.822){\makebox(0,0)[l]{\resizebox{495.265bp}{\height}{\fontsize{11.839bp}{14.207bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Serial interfaces are easy to underestimate because payload rate excludes framing}}}%
+\put(40.000,663.117){\makebox(0,0)[l]{\resizebox{489.286bp}{\height}{\fontsize{11.839bp}{14.207bp}\selectfont\mdseries\upshape\color[HTML]{202A34}and turnaround. Calculate the line time of a complete frame, then compare it with}}}%
+\put(40.000,647.412){\makebox(0,0)[l]{\resizebox{256.411bp}{\height}{\fontsize{11.839bp}{14.207bp}\selectfont\mdseries\upshape\color[HTML]{202A34}the sampling deadline and queue capacity.}}}%
+\put(40.000,623.251){\makebox(0,0)[l]{\resizebox{493.501bp}{\height}{\fontsize{11.839bp}{14.207bp}\selectfont\mdseries\upshape\color[HTML]{202A34}CAN additionally shares the bus through arbitration; UART and SPI normally have a}}}%
+\put(40.000,607.546){\makebox(0,0)[l]{\resizebox{266.664bp}{\height}{\fontsize{11.839bp}{14.207bp}\selectfont\mdseries\upshape\color[HTML]{202A34}single selected or point-to-point relationship.}}}%
+\put(46.282,267.760){\makebox(0,0)[l]{\resizebox{44.212bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Problem}}}%
+\put(303.920,267.760){\makebox(0,0)[l]{\resizebox{109.259bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Working and answer}}}%
+\put(46.282,247.706){\makebox(0,0)[l]{\resizebox{138.131bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}1. UART 115200 baud, 8-N-1.}}}%
+\put(303.920,247.706){\makebox(0,0)[l]{\resizebox{229.608bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}10 bits/frame → 11520 frames/s; payload≈11.52}}}%
+\put(303.920,235.867){\makebox(0,0)[l]{\resizebox{23.001bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}kB/s.}}}%
+\put(46.282,215.813){\makebox(0,0)[l]{\resizebox{194.612bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}2. SPI 8 MHz, 16-bit samples, 4 channels.}}}%
+\put(303.920,215.813){\makebox(0,0)[l]{\resizebox{182.607bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Samples/s=8M/16=500 kS/s total; 125}}}%
+\put(303.920,203.974){\makebox(0,0)[l]{\resizebox{128.425bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}kS/s/channel if interleaved.}}}%
+\put(46.282,183.921){\makebox(0,0)[l]{\resizebox{152.491bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}3. I²C 100 kHz, 10-byte payload.}}}%
+\put(303.920,183.920){\makebox(0,0)[l]{\resizebox{238.362bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}At 9 clocks/byte, payload clocks=90; time≈0.9 ms}}}%
+\put(303.920,172.081){\makebox(0,0)[l]{\resizebox{124.392bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}plus address/START/STOP.}}}%
+\put(46.282,152.028){\makebox(0,0)[l]{\resizebox{202.960bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}4. CAN payload 8 bytes, 500 kbit/s, 128-bit}}}%
+\put(46.282,140.188){\makebox(0,0)[l]{\resizebox{81.376bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}estimated frame.}}}%
+\put(303.920,152.028){\makebox(0,0)[l]{\resizebox{236.402bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Frame time≈128/500k=256 μs before inter-frame}}}%
+\put(303.920,140.188){\makebox(0,0)[l]{\resizebox{34.394bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}details.}}}%
+\put(46.282,120.135){\makebox(0,0)[l]{\resizebox{230.673bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}5. UART queue receives 2 kB/s and service is 1.5}}}%
+\put(46.282,108.295){\makebox(0,0)[l]{\resizebox{23.001bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}kB/s.}}}%
+\put(303.920,120.135){\makebox(0,0)[l]{\resizebox{228.402bp}{\height}{\fontsize{9.423bp}{11.308bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Backlog grows 0.5 kB/s; a 4 kB queue fills in 8 s.}}}%
+\put(52.081,71.570){\makebox(0,0)[l]{\resizebox{457.248bp}{\height}{\fontsize{9.665bp}{11.597bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: specify whether a data rate is bytes/s, bits/s, symbols/s, samples/s or frames/s.}}}%
+\put(36.514,305.365){\makebox(0,0)[l]{\resizebox{521.850bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Frame time = frame bits / line rate; sustainable payload = line rate×payload fraction.}}}%
+\put(194.682,345.485){\makebox(0,0)[l]{\resizebox{205.913bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\mdseries\upshape\color[HTML]{425C73}Figure E3.3  Web reference: I2C data-transfer timing diagram.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(450.237,822.890){\makebox(0,0)[l]{\resizebox{105.039bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}EXTENDED TECHNICAL NOTES}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}219}}}%
+\end{picture}}}
+\null\clearpage

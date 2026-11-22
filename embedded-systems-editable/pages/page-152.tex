@@ -1,0 +1,66 @@
+% Physical PDF page 152; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-152.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{336.534bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 35 | Design analysis and verification}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{425.160bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Synchronization: critical sections, mutexes and semaphores - worked reasoning, failure modes and review.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{181.671bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Semaphore semantics and safe locking}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{503.625bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A binary semaphore has two logical states: available or unavailable. It can signal that a conversion completed or that an ISR observed}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{503.149bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}an event. A counting semaphore represents multiple interchangeable units, such as three free buffers. A mutex is for mutual exclusion}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{496.519bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}and may implement priority inheritance; do not treat mutexes and semaphores as identical simply because both may be represented}}}%
+\put(45.000,696.490){\makebox(0,0)[l]{\resizebox{67.091bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}by a binary token.}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{494.097bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Deadlock commonly arises when tasks acquire resources in inconsistent orders, wait forever, or recursively acquire a non-recursive}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{505.020bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}lock. Establish a global lock order, minimise nested locks, use bounded timeouts where appropriate, and define recovery for timeout or}}}%
+\put(45.000,657.790){\makebox(0,0)[l]{\resizebox{51.017bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}owner failure.}}}%
+\put(50.000,638.240){\makebox(0,0)[l]{\resizebox{23.445bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Failure}}}%
+\put(211.688,638.240){\makebox(0,0)[l]{\resizebox{74.696bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Prevention / detection}}}%
+\put(50.000,621.990){\makebox(0,0)[l]{\resizebox{42.521bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Lost wake-up}}}%
+\put(211.688,621.990){\makebox(0,0)[l]{\resizebox{195.081bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Use an RTOS primitive with atomic wait-and-signal semantics}}}%
+\put(50.000,605.590){\makebox(0,0)[l]{\resizebox{29.801bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Deadlock}}}%
+\put(211.688,605.590){\makebox(0,0)[l]{\resizebox{183.598bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Global lock order; no unbounded waits while holding locks}}}%
+\put(50.000,589.190){\makebox(0,0)[l]{\resizebox{52.839bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Priority inversion}}}%
+\put(211.688,589.190){\makebox(0,0)[l]{\resizebox{191.541bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Priority inheritance/ceiling where supported; bound hold time}}}%
+\put(50.000,572.790){\makebox(0,0)[l]{\resizebox{36.551bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}ISR misuse}}}%
+\put(211.688,572.790){\makebox(0,0)[l]{\resizebox{158.959bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Use only API variants documented for ISR context}}}%
+\put(50.000,556.390){\makebox(0,0)[l]{\resizebox{92.192bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Double unlock / wrong owner}}}%
+\put(211.688,556.390){\makebox(0,0)[l]{\resizebox{172.858bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Assertions, code review and lock-state instrumentation}}}%
+\put(56.000,530.140){\makebox(0,0)[l]{\resizebox{64.464bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Worked scenario}}}%
+\put(56.000,515.390){\makebox(0,0)[l]{\resizebox{469.069bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Task Low locks the SPI-bus mutex. Task High then requests SPI and blocks. If Task Medium continuously runs, Low may not get CPU to}}}%
+\put(56.000,505.840){\makebox(0,0)[l]{\resizebox{482.856bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}release the mutex. Priority inheritance temporarily boosts Low above Medium, allowing Low to finish and release SPI; High can then run. The}}}%
+\put(56.000,496.290){\makebox(0,0)[l]{\resizebox{198.997bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}real fix also includes keeping the SPI critical section short.}}}%
+\put(45.000,473.790){\makebox(0,0)[l]{\resizebox{110.220bp}{\height}{\fontsize{8.700bp}{10.440bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Check your understanding}}}%
+\put(49.000,462.540){\makebox(0,0)[l]{\resizebox{220.116bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}1. When should a binary semaphore be preferred over a mutex?}}}%
+\put(49.000,449.990){\makebox(0,0)[l]{\resizebox{236.042bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}2. Why is it dangerous to disable interrupts for a long critical section?}}}%
+\put(49.000,437.440){\makebox(0,0)[l]{\resizebox{148.622bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}3. State two strategies to prevent deadlock.}}}%
+\put(45.000,414.640){\makebox(0,0)[l]{\resizebox{208.557bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | RTOS DESIGN REVIEW}}}%
+\put(50.000,396.547){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,396.547){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,380.154){\makebox(0,0)[l]{\resizebox{37.690bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Task model}}}%
+\put(176.319,380.154){\makebox(0,0)[l]{\resizebox{158.083bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Each thread has a clear responsibility and trigger}}}%
+\put(50.000,363.611){\makebox(0,0)[l]{\resizebox{16.205bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Time}}}%
+\put(176.319,363.611){\makebox(0,0)[l]{\resizebox{177.118bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Deadline, WCET and blocking assumptions are explicit}}}%
+\put(50.000,347.068){\makebox(0,0)[l]{\resizebox{41.344bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Coordination}}}%
+\put(176.319,347.068){\makebox(0,0)[l]{\resizebox{167.002bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Resource and message ownership are documented}}}%
+\put(50.000,330.525){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,330.525){\makebox(0,0)[l]{\resizebox{174.303bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Trace under peak load and inject missed events/faults}}}%
+\put(56.000,306.275){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,291.525){\makebox(0,0)[l]{\resizebox{357.508bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Real-time correctness includes both the computed result and delivery within the specified time envelope.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(394.623,822.890){\makebox(0,0)[l]{\resizebox{160.653bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 3  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}144}}}%
+\put(51.000,265.007){\makebox(0,0)[l]{\resizebox{294.847bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 3  |  TOPIC-SPECIFIC TEACHING VISUAL  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(69.999,174.713){\makebox(0,0)[l]{\resizebox{28.802bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Count = 2}}}%
+\put(121.255,174.713){\makebox(0,0)[l]{\resizebox{49.889bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Task takes token}}}%
+\put(193.599,174.713){\makebox(0,0)[l]{\resizebox{28.802bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Count = 1}}}%
+\put(245.040,174.713){\makebox(0,0)[l]{\resizebox{49.520bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Task gives token}}}%
+\put(317.199,174.713){\makebox(0,0)[l]{\resizebox{28.802bp}{\height}{\fontsize{6.600bp}{7.920bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Count = 2}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{298.229bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: FreeRTOS queues, mutexes and semaphores | Open source}}}%
+\put(376.000,240.208){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,226.336){\makebox(0,0)[l]{\resizebox{132.159bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Semaphore as a resource counter}}}%
+\put(376.000,189.296){\makebox(0,0)[l]{\resizebox{156.067bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}A counting semaphore models available identical}}}%
+\put(376.000,181.416){\makebox(0,0)[l]{\resizebox{136.454bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}resources or accumulated events. A binary}}}%
+\put(376.000,173.537){\makebox(0,0)[l]{\resizebox{101.246bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}semaphore has only two states.}}}%
+\end{picture}}}
+\null\clearpage

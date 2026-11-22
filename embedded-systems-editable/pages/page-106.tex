@@ -1,0 +1,35 @@
+% Physical PDF page 106; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-106.png}}%
+\put(40.000,784.890){\makebox(0,0)[l]{\resizebox{64.971bp}{\height}{\fontsize{11.104bp}{13.325bp}\selectfont\bfseries\upshape\color[HTML]{1E68AA}MODULE 2}}}%
+\put(40.000,738.391){\makebox(0,0)[l]{\resizebox{466.859bp}{\height}{\fontsize{25.678bp}{30.814bp}\selectfont\bfseries\upshape\color[HTML]{123C60}23.2 Audio data-rate calculation}}}%
+\put(40.000,693.558){\makebox(0,0)[l]{\resizebox{510.370bp}{\height}{\fontsize{13.603bp}{16.323bp}\selectfont\mdseries\upshape\color[HTML]{202A34}Raw uncompressed PCM data rate is the product of sample frequency, bits}}}%
+\put(40.000,675.514){\makebox(0,0)[l]{\resizebox{463.495bp}{\height}{\fontsize{13.603bp}{16.323bp}\selectfont\mdseries\upshape\color[HTML]{202A34}per sample and number of channels. This is the payload rate before}}}%
+\put(40.000,657.469){\makebox(0,0)[l]{\resizebox{466.216bp}{\height}{\fontsize{13.603bp}{16.323bp}\selectfont\mdseries\upshape\color[HTML]{202A34}framing, bus protocol and padding. Buffer size follows from rate and}}}%
+\put(40.000,639.425){\makebox(0,0)[l]{\resizebox{508.220bp}{\height}{\fontsize{13.603bp}{16.323bp}\selectfont\mdseries\upshape\color[HTML]{202A34}latency: a 10 ms stereo buffer at 48 kHz and 16 bits needs 480 samples ×}}}%
+\put(40.000,621.381){\makebox(0,0)[l]{\resizebox{245.187bp}{\height}{\fontsize{13.603bp}{16.323bp}\selectfont\mdseries\upshape\color[HTML]{202A34}2 channels × 2 bytes = 1920 bytes.}}}%
+\put(40.000,593.620){\makebox(0,0)[l]{\resizebox{459.129bp}{\height}{\fontsize{13.603bp}{16.323bp}\selectfont\mdseries\upshape\color[HTML]{202A34}For 48 kHz, 16-bit, two-channel audio, data rate = 48,000×16×2 = 1,536,000 bit/s.}}}%
+\put(47.218,282.626){\makebox(0,0)[l]{\resizebox{64.364bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Parameter}}}%
+\put(304.855,282.626){\makebox(0,0)[l]{\resizebox{34.450bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Value}}}%
+\put(47.218,259.585){\makebox(0,0)[l]{\resizebox{66.031bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Sample rate}}}%
+\put(304.855,259.585){\makebox(0,0)[l]{\resizebox{37.308bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\mdseries\upshape\color[HTML]{24323F}48 kHz}}}%
+\put(47.218,236.544){\makebox(0,0)[l]{\resizebox{57.067bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Resolution}}}%
+\put(304.855,236.544){\makebox(0,0)[l]{\resizebox{79.998bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\mdseries\upshape\color[HTML]{24323F}16 bits/sample}}}%
+\put(47.218,213.502){\makebox(0,0)[l]{\resizebox{50.095bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Channels}}}%
+\put(304.855,213.502){\makebox(0,0)[l]{\resizebox{6.886bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\mdseries\upshape\color[HTML]{24323F}2}}}%
+\put(47.218,190.461){\makebox(0,0)[l]{\resizebox{48.449bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\mdseries\upshape\color[HTML]{24323F}Raw rate}}}%
+\put(304.855,190.461){\makebox(0,0)[l]{\resizebox{130.233bp}{\height}{\fontsize{10.827bp}{12.992bp}\selectfont\mdseries\upshape\color[HTML]{24323F}1.536 Mbit/s = 192 kB/s}}}%
+\put(53.880,148.266){\makebox(0,0)[l]{\resizebox{477.536bp}{\height}{\fontsize{11.104bp}{13.325bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Worked example: If a 10 ms buffer is used, samples = 48,000×0.010 = 480; bytes = }}}%
+\put(53.880,134.386){\makebox(0,0)[l]{\resizebox{136.193bp}{\height}{\fontsize{11.104bp}{13.325bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}480×2×2 = 1920 bytes.}}}%
+\put(53.880,88.581){\makebox(0,0)[l]{\resizebox{466.654bp}{\height}{\fontsize{11.104bp}{13.325bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}Practical note: use ping-pong DMA buffers so the CODEC can fill one half while DSP }}}%
+\put(53.880,74.701){\makebox(0,0)[l]{\resizebox{114.595bp}{\height}{\fontsize{11.104bp}{13.325bp}\selectfont\mdseries\upshape\color[HTML]{3F4B56}consumes the other.}}}%
+\put(154.301,318.754){\makebox(0,0)[l]{\resizebox{286.385bp}{\height}{\fontsize{10.200bp}{12.240bp}\selectfont\bfseries\upshape\color[HTML]{123B59}Formula: Data rate = fₛ × bits/sample × channels.}}}%
+\put(38.000,370.938){\makebox(0,0)[l]{\resizebox{123.721bp}{\height}{\fontsize{6.200bp}{7.440bp}\selectfont\mdseries\upshape\color[HTML]{2B4554}Figure 23.2. Audio data-rate calculation path.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(422.230,822.890){\makebox(0,0)[l]{\resizebox{133.046bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 2  |  SENSOR \& ACTUATOR I/O}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(546.380,12.890){\makebox(0,0)[l]{\resizebox{8.896bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}98}}}%
+\end{picture}}}
+\null\clearpage

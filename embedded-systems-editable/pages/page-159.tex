@@ -1,0 +1,71 @@
+% Physical PDF page 159; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-159.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{456.488bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 38 | RTOS design example: multisensor control node}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{306.630bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}From requirements to tasks, queues, timing budgets and recovery behaviour.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{162.776bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Requirements and task partitioning}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{494.632bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Consider an industrial node that samples temperature, vibration and motor current, computes a local status, drives a warning output}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{490.824bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}and sends telemetry over a field network. The most time-sensitive function is local current protection; network reporting must never}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{220.158bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}prevent the local protective path from meeting its deadline.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{469.557bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Split the design into a high-priority current-control task, a sensor acquisition task, a medium-priority estimator/decision task, a}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{497.939bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}communications task, and a low-priority logger/diagnostic task. Use a hardware comparator or independent protection path when the}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{309.944bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}hazard analysis demands protection that does not depend on software scheduling.}}}%
+\put(54.000,647.290){\makebox(0,0)[l]{\resizebox{104.197bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Reference RTOS architecture}}}%
+\put(75.110,619.290){\makebox(0,0)[l]{\resizebox{48.035bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}ADC / timer ISR}}}%
+\put(179.240,619.290){\makebox(0,0)[l]{\resizebox{38.285bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Current task}}}%
+\put(276.685,619.290){\makebox(0,0)[l]{\resizebox{41.906bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Decision task}}}%
+\put(374.500,619.290){\makebox(0,0)[l]{\resizebox{44.785bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Comms queue}}}%
+\put(473.391,619.290){\makebox(0,0)[l]{\resizebox{45.513bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Network driver}}}%
+\put(50.000,569.140){\makebox(0,0)[l]{\resizebox{16.295bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Task}}}%
+\put(166.213,569.140){\makebox(0,0)[l]{\resizebox{52.445bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Trigger / period}}}%
+\put(353.165,569.140){\makebox(0,0)[l]{\resizebox{45.689bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Data contract}}}%
+\put(50.000,552.890){\makebox(0,0)[l]{\resizebox{47.283bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Current control}}}%
+\put(166.213,552.890){\makebox(0,0)[l]{\resizebox{72.730bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}1 kHz; deadline 600 us}}}%
+\put(353.165,552.890){\makebox(0,0)[l]{\resizebox{118.411bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Latest sample plus validity/timestamp}}}%
+\put(50.000,536.490){\makebox(0,0)[l]{\resizebox{58.416bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Sensor acquisition}}}%
+\put(166.213,536.490){\makebox(0,0)[l]{\resizebox{19.469bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}10 ms}}}%
+\put(353.165,536.490){\makebox(0,0)[l]{\resizebox{101.723bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Typed sensor record; error flags}}}%
+\put(50.000,520.090){\makebox(0,0)[l]{\resizebox{58.802bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Decision/estimator}}}%
+\put(166.213,520.090){\makebox(0,0)[l]{\resizebox{19.469bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}10 ms}}}%
+\put(353.165,520.090){\makebox(0,0)[l]{\resizebox{111.690bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Validated state; bounded execution}}}%
+\put(50.000,503.690){\makebox(0,0)[l]{\resizebox{49.664bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Communication}}}%
+\put(166.213,503.690){\makebox(0,0)[l]{\resizebox{39.740bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Event driven}}}%
+\put(353.165,503.690){\makebox(0,0)[l]{\resizebox{110.475bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Queue with defined overflow policy}}}%
+\put(50.000,487.290){\makebox(0,0)[l]{\resizebox{22.258bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Logger}}}%
+\put(166.213,487.290){\makebox(0,0)[l]{\resizebox{36.551bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Low priority}}}%
+\put(353.165,487.290){\makebox(0,0)[l]{\resizebox{110.475bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Best-effort; never blocks protection}}}%
+\put(56.000,461.040){\makebox(0,0)[l]{\resizebox{41.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Ownership}}}%
+\put(56.000,446.290){\makebox(0,0)[l]{\resizebox{479.857bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}A single task should own each peripheral configuration path. Pass sample records or immutable snapshots between tasks rather than letting}}}%
+\put(56.000,436.740){\makebox(0,0)[l]{\resizebox{115.428bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}every task rewrite shared globals.}}}%
+\put(45.000,408.940){\makebox(0,0)[l]{\resizebox{208.557bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | RTOS DESIGN REVIEW}}}%
+\put(50.000,390.847){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,390.847){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,374.454){\makebox(0,0)[l]{\resizebox{37.690bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Task model}}}%
+\put(176.319,374.454){\makebox(0,0)[l]{\resizebox{158.083bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Each thread has a clear responsibility and trigger}}}%
+\put(50.000,357.911){\makebox(0,0)[l]{\resizebox{16.205bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Time}}}%
+\put(176.319,357.911){\makebox(0,0)[l]{\resizebox{177.118bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Deadline, WCET and blocking assumptions are explicit}}}%
+\put(50.000,341.368){\makebox(0,0)[l]{\resizebox{41.344bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Coordination}}}%
+\put(176.319,341.368){\makebox(0,0)[l]{\resizebox{167.002bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Resource and message ownership are documented}}}%
+\put(50.000,324.825){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,324.825){\makebox(0,0)[l]{\resizebox{174.303bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Trace under peak load and inject missed events/faults}}}%
+\put(56.000,300.575){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,285.825){\makebox(0,0)[l]{\resizebox{357.508bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Real-time correctness includes both the computed result and delivery within the specified time envelope.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(394.623,822.890){\makebox(0,0)[l]{\resizebox{160.653bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 3  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}151}}}%
+\put(51.000,259.308){\makebox(0,0)[l]{\resizebox{294.847bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 3  |  TOPIC-SPECIFIC TEACHING VISUAL  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(132.572,101.514){\makebox(0,0)[l]{\resizebox{137.855bp}{\height}{\fontsize{5.600bp}{6.720bp}\selectfont\bfseries\upshape\color[HTML]{09304D}MAX31850K 1-Wire thermocouple converter module}}}%
+\put(51.000,75.130){\makebox(0,0)[l]{\resizebox{211.656bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Image source: Adafruit product image; source terms apply  |  Open source page}}}%
+\put(368.000,234.507){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(368.000,220.636){\makebox(0,0)[l]{\resizebox{153.578bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}A real sensor interface in a multisensor}}}%
+\put(368.000,212.528){\makebox(0,0)[l]{\resizebox{44.649bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}RTOS node}}}%
+\put(368.000,183.595){\makebox(0,0)[l]{\resizebox{160.070bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}A sensor task can own conversion timing and fault}}}%
+\put(368.000,175.715){\makebox(0,0)[l]{\resizebox{151.265bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}checks, then publish timestamped samples to a}}}%
+\put(368.000,167.836){\makebox(0,0)[l]{\resizebox{161.309bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}queue. Keep the control deadline independent of a}}}%
+\put(368.000,159.956){\makebox(0,0)[l]{\resizebox{166.442bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}slow or missing sensor; confirm wire timing and fault}}}%
+\put(368.000,152.076){\makebox(0,0)[l]{\resizebox{123.264bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}semantics in the exact part data sheet.}}}%
+\end{picture}}}
+\null\clearpage

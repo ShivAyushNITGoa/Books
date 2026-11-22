@@ -1,0 +1,95 @@
+% Physical PDF page 198; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-198.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{369.210bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 53 | Architectural design of a set-top box}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{355.662bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Receive, demodulate, decode, protect and render a media stream with controlled latency.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{94.866bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Signal and data path}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{484.254bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A digital set-top box receives a broadcast or network stream. A tuner/front end selects the channel when required; a demodulator}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{466.769bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}recovers a bitstream; a demultiplexer selects audio, video and metadata streams; demuxed packets feed codec engines in a}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{418.115bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}system-on-chip. Output passes through audio/video interfaces to the display. Network-connected boxes add IP,}}}%
+\put(45.000,696.490){\makebox(0,0)[l]{\resizebox{229.109bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}DRM/conditional-access, user-interface and update services.}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{475.235bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}The software stack often includes boot firmware, device drivers, media pipeline, codec APIs, programme guide, remote-control}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{490.884bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}handling, configuration, diagnostic logging and update manager. Hardware acceleration can reduce CPU load, but the design must}}}%
+\put(45.000,657.790){\makebox(0,0)[l]{\resizebox{334.951bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}handle buffer ownership, decoder start/stop ordering, synchronisation and error recovery.}}}%
+\put(54.000,636.390){\makebox(0,0)[l]{\resizebox{105.023bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Broadcast-to-display pipeline}}}%
+\put(80.167,608.390){\makebox(0,0)[l]{\resizebox{37.921bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}RF / IP input}}}%
+\put(170.212,608.390){\makebox(0,0)[l]{\resizebox{56.342bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Front end / demux}}}%
+\put(278.859,611.890){\makebox(0,0)[l]{\resizebox{37.557bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Audio-video}}}%
+\put(284.995,604.890){\makebox(0,0)[l]{\resizebox{25.285bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}decoder}}}%
+\put(367.643,608.390){\makebox(0,0)[l]{\resizebox{58.500bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Compositor / HDMI}}}%
+\put(472.215,608.390){\makebox(0,0)[l]{\resizebox{47.866bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Display + audio}}}%
+\put(50.000,558.240){\makebox(0,0)[l]{\resizebox{19.469bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Block}}}%
+\put(166.213,558.240){\makebox(0,0)[l]{\resizebox{48.870bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Responsibility}}}%
+\put(353.165,558.240){\makebox(0,0)[l]{\resizebox{48.084bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Typical failure}}}%
+\put(50.000,541.990){\makebox(0,0)[l]{\resizebox{60.403bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Tuner/demodulator}}}%
+\put(166.213,541.990){\makebox(0,0)[l]{\resizebox{120.806bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Channel selection and signal recovery}}}%
+\put(353.165,541.990){\makebox(0,0)[l]{\resizebox{70.327bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Weak signal, lock loss}}}%
+\put(50.000,525.590){\makebox(0,0)[l]{\resizebox{22.644bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Demux}}}%
+\put(166.213,525.590){\makebox(0,0)[l]{\resizebox{102.931bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Select audio/video/program data}}}%
+\put(353.165,525.590){\makebox(0,0)[l]{\resizebox{87.416bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}PID/configuration mismatch}}}%
+\put(50.000,509.190){\makebox(0,0)[l]{\resizebox{44.116bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Codec engine}}}%
+\put(166.213,509.190){\makebox(0,0)[l]{\resizebox{92.979bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Decode compressed streams}}}%
+\put(353.165,509.190){\makebox(0,0)[l]{\resizebox{123.988bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Unsupported profile or buffer starvation}}}%
+\put(50.000,492.790){\makebox(0,0)[l]{\resizebox{42.900bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}DRM/security}}}%
+\put(166.213,492.790){\makebox(0,0)[l]{\resizebox{87.437bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Authorise protected content}}}%
+\put(353.165,492.790){\makebox(0,0)[l]{\resizebox{72.315bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Key/clock/policy failure}}}%
+\put(50.000,476.390){\makebox(0,0)[l]{\resizebox{58.022bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}UI/network/update}}}%
+\put(166.213,476.390){\makebox(0,0)[l]{\resizebox{93.379bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}User experience and lifecycle}}}%
+\put(353.165,476.390){\makebox(0,0)[l]{\resizebox{128.371bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Stale guide, connectivity or failed update}}}%
+\put(56.000,450.140){\makebox(0,0)[l]{\resizebox{73.352bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Performance target}}}%
+\put(56.000,435.390){\makebox(0,0)[l]{\resizebox{458.288bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Measure channel-change time, start-up time, dropped frames, A/V sync error, memory bandwidth and thermal limits under the highest}}}%
+\put(56.000,425.840){\makebox(0,0)[l]{\resizebox{60.737bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}supported format.}}}%
+\put(45.000,398.040){\makebox(0,0)[l]{\resizebox{208.053bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | SET-TOP-BOX REVIEW}}}%
+\put(50.000,379.947){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,379.947){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,363.554){\makebox(0,0)[l]{\resizebox{36.078bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Media path}}}%
+\put(176.319,363.554){\makebox(0,0)[l]{\resizebox{38.507bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Trace input }}}%
+\put(214.826,363.554){\makebox(0,0)[l]{\resizebox{7.198bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}→}}}%
+\put(222.024,363.554){\makebox(0,0)[l]{\resizebox{25.941bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141} demux }}}%
+\put(247.965,363.554){\makebox(0,0)[l]{\resizebox{7.198bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}→}}}%
+\put(255.164,363.554){\makebox(0,0)[l]{\resizebox{27.976bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141} decode }}}%
+\put(283.140,363.554){\makebox(0,0)[l]{\resizebox{7.198bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}→}}}%
+\put(290.338,363.554){\makebox(0,0)[l]{\resizebox{32.833bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141} A/V sync }}}%
+\put(323.171,363.554){\makebox(0,0)[l]{\resizebox{7.198bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}→}}}%
+\put(330.369,363.554){\makebox(0,0)[l]{\resizebox{22.302bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141} output}}}%
+\put(50.000,347.011){\makebox(0,0)[l]{\resizebox{34.853bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Resources}}}%
+\put(176.319,347.011){\makebox(0,0)[l]{\resizebox{213.627bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Budget codec throughput, buffers, memory and thermal headroom}}}%
+\put(50.000,330.468){\makebox(0,0)[l]{\resizebox{26.342bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Security}}}%
+\put(176.319,330.468){\makebox(0,0)[l]{\resizebox{204.299bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Verify boot trust, key isolation, entitlements and update rollback}}}%
+\put(50.000,313.925){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,313.925){\makebox(0,0)[l]{\resizebox{189.290bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Stress channel changes, corrupt streams and network loss}}}%
+\put(56.000,289.675){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,274.925){\makebox(0,0)[l]{\resizebox{313.170bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Real-time media quality depends on buffer and clock strategy, not only decoder throughput.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(453.273,822.890){\makebox(0,0)[l]{\resizebox{102.003bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 5  |  SYSTEM DESIGN}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}190}}}%
+\put(51.000,248.407){\makebox(0,0)[l]{\resizebox{235.347bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 5  |  TOPIC-SPECIFIC TEACHING VISUAL  |  SYSTEM DESIGN}}}%
+\put(70.125,197.287){\makebox(0,0)[l]{\resizebox{11.749bp}{\height}{\fontsize{4.500bp}{5.400bp}\selectfont\bfseries\upshape\color[HTML]{09304D}RF IN}}}%
+\put(71.500,170.287){\makebox(0,0)[l]{\resizebox{9.000bp}{\height}{\fontsize{4.500bp}{5.400bp}\selectfont\bfseries\upshape\color[HTML]{09304D}SAT}}}%
+\put(71.250,143.287){\makebox(0,0)[l]{\resizebox{9.500bp}{\height}{\fontsize{4.500bp}{5.400bp}\selectfont\bfseries\upshape\color[HTML]{09304D}USB}}}%
+\put(334.251,185.287){\makebox(0,0)[l]{\resizebox{11.497bp}{\height}{\fontsize{4.500bp}{5.400bp}\selectfont\bfseries\upshape\color[HTML]{09304D}HDMI}}}%
+\put(335.500,155.287){\makebox(0,0)[l]{\resizebox{9.000bp}{\height}{\fontsize{4.500bp}{5.400bp}\selectfont\bfseries\upshape\color[HTML]{09304D}ETH}}}%
+\put(335.374,125.287){\makebox(0,0)[l]{\resizebox{9.252bp}{\height}{\fontsize{4.500bp}{5.400bp}\selectfont\bfseries\upshape\color[HTML]{09304D}OPT}}}%
+\put(121.284,200.135){\makebox(0,0)[l]{\resizebox{23.433bp}{\height}{\fontsize{5.700bp}{6.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}RF tuner}}}%
+\put(199.275,180.855){\makebox(0,0)[l]{\resizebox{14.569bp}{\height}{\fontsize{5.700bp}{6.840bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}SoC /}}}%
+\put(188.345,175.492){\makebox(0,0)[l]{\resizebox{36.429bp}{\height}{\fontsize{5.700bp}{6.840bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}video decode}}}%
+\put(274.933,187.942){\makebox(0,0)[l]{\resizebox{15.895bp}{\height}{\fontsize{5.300bp}{6.360bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}DRAM}}}%
+\put(278.838,160.012){\makebox(0,0)[l]{\resizebox{13.844bp}{\height}{\fontsize{5.300bp}{6.360bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Flash}}}%
+\put(123.402,154.426){\makebox(0,0)[l]{\resizebox{19.435bp}{\height}{\fontsize{5.300bp}{6.360bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Demod.}}}%
+\put(144.593,127.614){\makebox(0,0)[l]{\resizebox{17.373bp}{\height}{\fontsize{5.300bp}{6.360bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}CA / CI}}}%
+\put(218.064,126.497){\makebox(0,0)[l]{\resizebox{14.432bp}{\height}{\fontsize{5.300bp}{6.360bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Clock}}}%
+\put(135.686,98.898){\makebox(0,0)[l]{\resizebox{154.627bp}{\height}{\fontsize{5.200bp}{6.240bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Conceptual PCB layout: exact components vary by set-top product.}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{265.002bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: Digital Video Broadcasting project | Open source}}}%
+\put(376.000,223.607){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,209.735){\makebox(0,0)[l]{\resizebox{142.155bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Set-top box board: likely component}}}%
+\put(376.000,201.627){\makebox(0,0)[l]{\resizebox{40.557bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}placement}}}%
+\put(376.000,172.695){\makebox(0,0)[l]{\resizebox{136.461bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Original conceptual board illustration, not a}}}%
+\put(376.000,164.815){\makebox(0,0)[l]{\resizebox{144.871bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}teardown of one specific device. Actual tuner,}}}%
+\put(376.000,156.936){\makebox(0,0)[l]{\resizebox{158.457bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}demodulator, conditional-access, SoC, RAM/flash}}}%
+\put(376.000,149.056){\makebox(0,0)[l]{\resizebox{137.671bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}and outputs vary by generation and service}}}%
+\put(376.000,141.176){\makebox(0,0)[l]{\resizebox{113.645bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}provider; verify the target hardware.}}}%
+\end{picture}}}
+\null\clearpage

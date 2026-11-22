@@ -1,0 +1,63 @@
+% Physical PDF page 147; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-147.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{336.534bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 33 | Design analysis and verification}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{403.668bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}System architecture, thread creation and management - worked reasoning, failure modes and review.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{177.345bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Thread responsibilities and ownership}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{503.591bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Give each thread a narrow responsibility: sensor acquisition, control, communication, storage or user interface. Define who owns each}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{505.276bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}buffer, which task may modify each data structure, and how shutdown/restart works. Avoid multiple threads writing the same peripheral}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{192.737bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}registers without a single owner or locking protocol.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{492.694bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Thread creation can occur statically at build time or dynamically at run time. Static creation gives predictable memory use. Dynamic}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{471.487bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}creation is useful when workloads are genuinely variable, but failure paths and allocation limits must be handled. Thread APIs}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{382.645bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}commonly specify stack size in bytes or words; never copy a number without checking the API’s units.}}}%
+\put(50.000,649.140){\makebox(0,0)[l]{\resizebox{48.477bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Design choice}}}%
+\put(211.688,649.140){\makebox(0,0)[l]{\resizebox{48.077bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Good practice}}}%
+\put(50.000,632.890){\makebox(0,0)[l]{\resizebox{17.882bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Stack}}}%
+\put(211.688,632.890){\makebox(0,0)[l]{\resizebox{182.790bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Measure worst-case depth; include library and error paths}}}%
+\put(50.000,616.490){\makebox(0,0)[l]{\resizebox{22.244bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Priority}}}%
+\put(211.688,616.490){\makebox(0,0)[l]{\resizebox{184.399bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Derive from deadline/response needs, not feature prestige}}}%
+\put(50.000,600.090){\makebox(0,0)[l]{\resizebox{27.020bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Blocking}}}%
+\put(211.688,600.090){\makebox(0,0)[l]{\resizebox{192.728bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Use finite timeouts where indefinite waiting would hide failure}}}%
+\put(50.000,583.690){\makebox(0,0)[l]{\resizebox{31.796bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Shutdown}}}%
+\put(211.688,583.690){\makebox(0,0)[l]{\resizebox{156.578bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define ownership, cancellation and cleanup order}}}%
+\put(50.000,567.290){\makebox(0,0)[l]{\resizebox{45.703bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Debug identity}}}%
+\put(211.688,567.290){\makebox(0,0)[l]{\resizebox{156.578bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Name threads and expose runtime state/counters}}}%
+\put(56.000,541.040){\makebox(0,0)[l]{\resizebox{68.904bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Worked allocation}}}%
+\put(56.000,526.290){\makebox(0,0)[l]{\resizebox{481.166bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Suppose four stacks are reserved at 768, 512, 512 and 384 bytes. Their nominal stack reservation is 2,176 bytes, before task control blocks,}}}%
+\put(56.000,516.740){\makebox(0,0)[l]{\resizebox{434.628bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}queues, RTOS internals, alignment and network buffers. Add measured safety margins; do not treat the sum as total RAM use.}}}%
+\put(45.000,494.240){\makebox(0,0)[l]{\resizebox{110.220bp}{\height}{\fontsize{8.700bp}{10.440bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Check your understanding}}}%
+\put(49.000,482.990){\makebox(0,0)[l]{\resizebox{224.432bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}1. What happens to a blocked thread in a pre-emptive scheduler?}}}%
+\put(49.000,470.440){\makebox(0,0)[l]{\resizebox{217.938bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}2. Why can stack-watermark testing miss a rare deep call path?}}}%
+\put(49.000,457.890){\makebox(0,0)[l]{\resizebox{146.026bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}3. When is static thread creation valuable?}}}%
+\put(45.000,435.090){\makebox(0,0)[l]{\resizebox{208.557bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | RTOS DESIGN REVIEW}}}%
+\put(50.000,416.997){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,416.997){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,400.604){\makebox(0,0)[l]{\resizebox{37.690bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Task model}}}%
+\put(176.319,400.604){\makebox(0,0)[l]{\resizebox{158.083bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Each thread has a clear responsibility and trigger}}}%
+\put(50.000,384.061){\makebox(0,0)[l]{\resizebox{16.205bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Time}}}%
+\put(176.319,384.061){\makebox(0,0)[l]{\resizebox{177.118bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Deadline, WCET and blocking assumptions are explicit}}}%
+\put(50.000,367.518){\makebox(0,0)[l]{\resizebox{41.344bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Coordination}}}%
+\put(176.319,367.518){\makebox(0,0)[l]{\resizebox{167.002bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Resource and message ownership are documented}}}%
+\put(50.000,350.975){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,350.975){\makebox(0,0)[l]{\resizebox{174.303bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Trace under peak load and inject missed events/faults}}}%
+\put(56.000,326.725){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,311.975){\makebox(0,0)[l]{\resizebox{357.508bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Real-time correctness includes both the computed result and delivery within the specified time envelope.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(394.623,822.890){\makebox(0,0)[l]{\resizebox{160.653bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 3  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}139}}}%
+\put(51.000,285.458){\makebox(0,0)[l]{\resizebox{294.847bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 3  |  TOPIC-SPECIFIC TEACHING VISUAL  |  REAL-TIME OPERATING SYSTEMS}}}%
+\put(181.853,215.130){\makebox(0,0)[l]{\resizebox{52.294bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}P1 Safety / control}}}%
+\put(187.725,192.130){\makebox(0,0)[l]{\resizebox{40.550bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}P2 Acquisition}}}%
+\put(179.370,169.130){\makebox(0,0)[l]{\resizebox{57.261bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}P3 Communications}}}%
+\put(185.942,146.130){\makebox(0,0)[l]{\resizebox{44.115bp}{\height}{\fontsize{6.400bp}{7.680bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}P4 Logging / UI}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{247.020bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: FreeRTOS kernel overview | Open source}}}%
+\put(376.000,260.658){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,246.786){\makebox(0,0)[l]{\resizebox{128.502bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Task ownership and priority map}}}%
+\put(376.000,209.746){\makebox(0,0)[l]{\resizebox{150.869bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Priority should follow urgency and deadline, not}}}%
+\put(376.000,201.866){\makebox(0,0)[l]{\resizebox{155.642bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}perceived importance. Non-critical work must not}}}%
+\put(376.000,193.987){\makebox(0,0)[l]{\resizebox{65.218bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}delay critical control.}}}%
+\end{picture}}}
+\null\clearpage

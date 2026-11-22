@@ -1,0 +1,63 @@
+% Physical PDF page 196; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-196.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{336.534bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 52 | Design analysis and verification}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{334.629bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Architectural design of a PBX system - worked reasoning, failure modes and review.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{133.152bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Call setup state and capacity}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{474.802bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A simple call state machine includes idle, digits collected, route selected, alerting, connected, held/transfer and released. Each}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{503.617bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}transition needs a timeout and cleanup action so failed signalling does not leak channel or media resources. Emergency-call rules and}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{333.047bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}availability requirements must be addressed explicitly for any real telephony deployment.}}}%
+\put(50.000,687.840){\makebox(0,0)[l]{\resizebox{43.701bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Requirement}}}%
+\put(211.688,687.840){\makebox(0,0)[l]{\resizebox{75.890bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Architecture response}}}%
+\put(50.000,671.590){\makebox(0,0)[l]{\resizebox{51.652bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Concurrent calls}}}%
+\put(211.688,671.590){\makebox(0,0)[l]{\resizebox{189.139bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Size switching channels, media resources and licence limits}}}%
+\put(50.000,655.190){\makebox(0,0)[l]{\resizebox{69.541bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}External route failover}}}%
+\put(211.688,655.190){\makebox(0,0)[l]{\resizebox{147.826bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Alternate trunk and well-defined routing priority}}}%
+\put(50.000,638.790){\makebox(0,0)[l]{\resizebox{34.964bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Power loss}}}%
+\put(211.688,638.790){\makebox(0,0)[l]{\resizebox{140.276bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}UPS, graceful shutdown and recovery policy}}}%
+\put(50.000,622.390){\makebox(0,0)[l]{\resizebox{40.533bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Voice quality}}}%
+\put(211.688,622.390){\makebox(0,0)[l]{\resizebox{166.917bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Budget codec, packetisation, network delay and jitter}}}%
+\put(50.000,605.990){\makebox(0,0)[l]{\resizebox{25.826bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Security}}}%
+\put(211.688,605.990){\makebox(0,0)[l]{\resizebox{208.244bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Authenticate administration; control toll fraud and signalling abuse}}}%
+\put(50.000,589.590){\makebox(0,0)[l]{\resizebox{34.971bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Operations}}}%
+\put(211.688,589.590){\makebox(0,0)[l]{\resizebox{151.408bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Logs, alarms, configuration backup and rollback}}}%
+\put(56.000,563.340){\makebox(0,0)[l]{\resizebox{60.000bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}PCM bandwidth}}}%
+\put(56.000,548.590){\makebox(0,0)[l]{\resizebox{457.444bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}G.711-style 8 kHz sampling with 8 bits/sample produces 64 kbit/s per direction for uncompressed coded audio, before packet/network}}}%
+\put(56.000,539.040){\makebox(0,0)[l]{\resizebox{477.245bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}overhead. A full-duplex call carries a stream in each direction. Packetised voice adds IP/UDP/RTP headers and link overhead; small packet}}}%
+\put(56.000,529.490){\makebox(0,0)[l]{\resizebox{129.223bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}intervals increase the header fraction.}}}%
+\put(45.000,506.990){\makebox(0,0)[l]{\resizebox{110.220bp}{\height}{\fontsize{8.700bp}{10.440bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Check your understanding}}}%
+\put(49.000,495.740){\makebox(0,0)[l]{\resizebox{229.594bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}1. What is the difference between call control and media transport?}}}%
+\put(49.000,483.190){\makebox(0,0)[l]{\resizebox{151.621bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}2. Why must call setup state have timeouts?}}}%
+\put(49.000,470.640){\makebox(0,0)[l]{\resizebox{229.563bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}3. Which resources determine the maximum concurrent call count?}}}%
+\put(45.000,447.840){\makebox(0,0)[l]{\resizebox{221.058bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | SYSTEM-DESIGN REVIEW}}}%
+\put(50.000,429.747){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,429.747){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,413.354){\makebox(0,0)[l]{\resizebox{45.392bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Requirements}}}%
+\put(176.319,413.354){\makebox(0,0)[l]{\resizebox{222.130bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Every requirement has a unique ID, metric and acceptance threshold}}}%
+\put(50.000,396.811){\makebox(0,0)[l]{\resizebox{38.908bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Architecture}}}%
+\put(176.319,396.811){\makebox(0,0)[l]{\resizebox{200.237bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Blocks and interfaces trace to requirements and failure modes}}}%
+\put(50.000,380.268){\makebox(0,0)[l]{\resizebox{34.853bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Resources}}}%
+\put(176.319,380.268){\makebox(0,0)[l]{\resizebox{233.872bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}CPU, RAM, timing, bandwidth, power and thermal margins are budgeted}}}%
+\put(50.000,363.725){\makebox(0,0)[l]{\resizebox{36.071bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Verification}}}%
+\put(176.319,363.725){\makebox(0,0)[l]{\resizebox{184.418bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Tests include nominal, limit, fault and recovery conditions}}}%
+\put(56.000,339.475){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,324.725){\makebox(0,0)[l]{\resizebox{369.566bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}A system is not complete until nominal behaviour, faults, resources and release evidence are all reviewable.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(453.273,822.890){\makebox(0,0)[l]{\resizebox{102.003bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 5  |  SYSTEM DESIGN}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}188}}}%
+\put(51.000,298.208){\makebox(0,0)[l]{\resizebox{235.347bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 5  |  TOPIC-SPECIFIC TEACHING VISUAL  |  SYSTEM DESIGN}}}%
+\put(92.428,269.840){\makebox(0,0)[l]{\resizebox{15.144bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Caller}}}%
+\put(154.275,269.840){\makebox(0,0)[l]{\resizebox{35.450bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Call controller}}}%
+\put(229.169,269.840){\makebox(0,0)[l]{\resizebox{29.661bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Route table}}}%
+\put(307.781,269.840){\makebox(0,0)[l]{\resizebox{16.437bp}{\height}{\fontsize{5.800bp}{6.960bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Callee}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{279.905bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: Cisco unified communications overview | Open source}}}%
+\put(376.000,273.408){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,259.536){\makebox(0,0)[l]{\resizebox{97.072bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}PBX call setup sequence}}}%
+\put(376.000,222.496){\makebox(0,0)[l]{\resizebox{146.462bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Trace off-hook, dial collection, route selection,}}}%
+\put(376.000,214.616){\makebox(0,0)[l]{\resizebox{164.865bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}ring/answer, media establishment and release. Test}}}%
+\put(376.000,206.737){\makebox(0,0)[l]{\resizebox{131.263bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}busy, no-answer and unreachable cases.}}}%
+\end{picture}}}
+\null\clearpage

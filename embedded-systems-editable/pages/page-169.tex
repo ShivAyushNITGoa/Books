@@ -1,0 +1,65 @@
+% Physical PDF page 169; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-169.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{436.375bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 42 | SPI and serial communication interfaces (SCI)}}}%
+\put(45.000,763.490){\makebox(0,0)[l]{\resizebox{242.100bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Separate the controller logic from the electrical line standard.}}}%
+\put(45.000,743.290){\makebox(0,0)[l]{\resizebox{169.789bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}SPI synchronous full-duplex transfer}}}%
+\put(45.000,729.190){\makebox(0,0)[l]{\resizebox{505.011bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}SPI commonly uses SCLK, MOSI, MISO and a chip-select line per peripheral (or a designed daisy-chain arrangement). It can shift one}}}%
+\put(45.000,718.290){\makebox(0,0)[l]{\resizebox{503.124bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}bit in each direction per clock edge. CPOL defines the idle clock level; CPHA defines which clock edge samples data. A mismatch can}}}%
+\put(45.000,707.390){\makebox(0,0)[l]{\resizebox{235.730bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}shift every bit even when the wires and logic levels are correct.}}}%
+\put(45.000,690.490){\makebox(0,0)[l]{\resizebox{504.050bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}SPI typically has no universal device addressing, ACK, bus-discovery or error-check field. The controller and peripheral must agree on}}}%
+\put(45.000,679.590){\makebox(0,0)[l]{\resizebox{498.381bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}mode, clock rate, bit order, frame size and chip-select timing. Multi-slave wiring needs careful MISO tri-state behaviour and a defined}}}%
+\put(45.000,668.690){\makebox(0,0)[l]{\resizebox{70.397bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}reset/startup state.}}}%
+\put(54.000,647.290){\makebox(0,0)[l]{\resizebox{57.510bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}SPI control path}}}%
+\put(74.028,619.290){\makebox(0,0)[l]{\resizebox{50.199bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}MCU / controller}}}%
+\put(177.524,619.290){\makebox(0,0)[l]{\resizebox{41.717bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}SCLK + MOSI}}}%
+\put(281.742,619.290){\makebox(0,0)[l]{\resizebox{31.792bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Peripheral}}}%
+\put(378.293,619.290){\makebox(0,0)[l]{\resizebox{37.200bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}MISO return}}}%
+\put(478.812,619.290){\makebox(0,0)[l]{\resizebox{34.671bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CS framing}}}%
+\put(50.000,569.140){\makebox(0,0)[l]{\resizebox{24.231bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Setting}}}%
+\put(166.213,569.140){\makebox(0,0)[l]{\resizebox{29.000bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Meaning}}}%
+\put(353.165,569.140){\makebox(0,0)[l]{\resizebox{38.939bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Verification}}}%
+\put(50.000,552.890){\makebox(0,0)[l]{\resizebox{19.469bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}CPOL}}}%
+\put(166.213,552.890){\makebox(0,0)[l]{\resizebox{65.952bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Clock level while idle}}}%
+\put(353.165,552.890){\makebox(0,0)[l]{\resizebox{121.193bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Observe idle SCLK with logic analyser}}}%
+\put(50.000,536.490){\makebox(0,0)[l]{\resizebox{19.863bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}CPHA}}}%
+\put(166.213,536.490){\makebox(0,0)[l]{\resizebox{98.949bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Sampling edge relative to clock}}}%
+\put(353.165,536.490){\makebox(0,0)[l]{\resizebox{148.227bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Compare timing diagram and device datasheet}}}%
+\put(50.000,520.090){\makebox(0,0)[l]{\resizebox{27.020bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Bit order}}}%
+\put(166.213,520.090){\makebox(0,0)[l]{\resizebox{67.139bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}MSB-first or LSB-first}}}%
+\put(353.165,520.090){\makebox(0,0)[l]{\resizebox{103.725bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Use known pattern such as 0x96}}}%
+\put(50.000,503.690){\makebox(0,0)[l]{\resizebox{30.988bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}CS timing}}}%
+\put(166.213,503.690){\makebox(0,0)[l]{\resizebox{99.356bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Frame start/end and setup/hold}}}%
+\put(353.165,503.690){\makebox(0,0)[l]{\resizebox{108.065bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Check minimum high/low intervals}}}%
+\put(56.000,477.440){\makebox(0,0)[l]{\resizebox{103.568bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Avoid protocol assumption}}}%
+\put(56.000,462.690){\makebox(0,0)[l]{\resizebox{390.251bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}An SPI peripheral’s read command, dummy bytes and latency are device-specific; SPI itself does not define them.}}}%
+\put(45.000,427.440){\makebox(0,0)[l]{\resizebox{215.055bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | SPI INTERFACE REVIEW}}}%
+\put(50.000,409.347){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,409.347){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,392.954){\makebox(0,0)[l]{\resizebox{18.240bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Mode}}}%
+\put(176.319,392.954){\makebox(0,0)[l]{\resizebox{207.099bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Confirm CPOL, CPHA, bit order and maximum SCLK per device}}}%
+\put(50.000,376.411){\makebox(0,0)[l]{\resizebox{26.743bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Framing}}}%
+\put(176.319,376.411){\makebox(0,0)[l]{\resizebox{169.818bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define chip-select timing and multi-device ownership}}}%
+\put(50.000,359.868){\makebox(0,0)[l]{\resizebox{47.827bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Signal integrity}}}%
+\put(176.319,359.868){\makebox(0,0)[l]{\resizebox{165.785bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Check clock edge, setup/hold and trace/cable limits}}}%
+\put(50.000,343.325){\makebox(0,0)[l]{\resizebox{29.996bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Evidence}}}%
+\put(176.319,343.325){\makebox(0,0)[l]{\resizebox{205.903bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Verify transfer length, chip-select boundaries and error recovery}}}%
+\put(56.000,319.075){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,304.325){\makebox(0,0)[l]{\resizebox{419.112bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}SPI is a family of common conventions rather than a universal discovery/addressing protocol; follow the device data sheet.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}161}}}%
+\put(51.000,277.807){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(145.486,101.514){\makebox(0,0)[l]{\resizebox{112.028bp}{\height}{\fontsize{5.600bp}{6.720bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Microchip MCP3008 8-channel SPI ADC IC}}}%
+\put(51.000,75.130){\makebox(0,0)[l]{\resizebox{211.656bp}{\height}{\fontsize{6.000bp}{7.200bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Image source: Adafruit product image; source terms apply  |  Open source page}}}%
+\put(368.000,253.007){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(368.000,239.136){\makebox(0,0)[l]{\resizebox{159.941bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}SPI connects the controller to a real ADC}}}%
+\put(368.000,202.095){\makebox(0,0)[l]{\resizebox{162.878bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}The MCP3008 is a physical SPI endpoint. The host}}}%
+\put(368.000,194.215){\makebox(0,0)[l]{\resizebox{163.267bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}must send a channel-selection command and clock}}}%
+\put(368.000,186.336){\makebox(0,0)[l]{\resizebox{172.469bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}out the conversion result; chip-select timing, reference}}}%
+\put(368.000,178.456){\makebox(0,0)[l]{\resizebox{149.666bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}voltage, source settling and bit order all matter.}}}%
+\end{picture}}}
+\null\clearpage

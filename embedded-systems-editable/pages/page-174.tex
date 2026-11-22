@@ -1,0 +1,87 @@
+% Physical PDF page 174; editable text extracted from source.
+% Art is flattened. Coordinates and line breaks require manual review.
+\AddToShipoutPictureBG*{%
+\AtPageLowerLeft{\begin{picture}(0,0)%
+\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{artwork/page-174.png}}%
+\put(45.000,778.790){\makebox(0,0)[l]{\resizebox{475.771bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}CHAPTER 44 | Ethernet, TCP/IP and Internet-connected embedded}}}%
+\put(45.000,761.390){\makebox(0,0)[l]{\resizebox{60.430bp}{\height}{\fontsize{15.100bp}{18.120bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}systems}}}%
+\put(45.000,746.090){\makebox(0,0)[l]{\resizebox{429.669bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\mdseries\upshape\color[HTML]{596C7D}Ethernet carries frames; IP routes packets; transport and application protocols provide higher-level services.}}}%
+\put(45.000,725.890){\makebox(0,0)[l]{\resizebox{95.419bp}{\height}{\fontsize{9.700bp}{11.640bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}Layered architecture}}}%
+\put(45.000,711.790){\makebox(0,0)[l]{\resizebox{468.656bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Ethernet describes link and physical technologies for a local network. IP provides addressing and packet forwarding between}}}%
+\put(45.000,700.890){\makebox(0,0)[l]{\resizebox{499.766bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}networks. TCP provides a reliable, in-order byte stream; UDP provides datagrams without TCP’s built-in retransmission and ordering.}}}%
+\put(45.000,689.990){\makebox(0,0)[l]{\resizebox{505.276bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}Application protocols such as HTTP, MQTT or a vendor protocol define message meaning above transport. These layers should not be}}}%
+\put(45.000,679.090){\makebox(0,0)[l]{\resizebox{36.856bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}conflated.}}}%
+\put(45.000,662.190){\makebox(0,0)[l]{\resizebox{503.133bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}A switched full-duplex Ethernet link normally avoids the collision model of legacy shared half-duplex Ethernet, but ordinary Ethernet/IP}}}%
+\put(45.000,651.290){\makebox(0,0)[l]{\resizebox{500.795bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}does not by itself guarantee a hard control deadline. Switch queues, route changes, retransmissions, network stacks and remote host}}}%
+\put(45.000,640.390){\makebox(0,0)[l]{\resizebox{396.364bp}{\height}{\fontsize{8.500bp}{10.200bp}\selectfont\mdseries\upshape\color[HTML]{223141}load affect timing. Use local control for critical loops and treat Internet service as potentially disconnected.}}}%
+\put(54.000,618.990){\makebox(0,0)[l]{\resizebox{101.287bp}{\height}{\fontsize{7.500bp}{9.000bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}A typical embedded IP stack}}}%
+\put(81.431,590.990){\makebox(0,0)[l]{\resizebox{35.392bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Application}}}%
+\put(179.965,590.990){\makebox(0,0)[l]{\resizebox{36.835bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}TCP or UDP}}}%
+\put(281.557,590.990){\makebox(0,0)[l]{\resizebox{32.162bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}IPv4 / IPv6}}}%
+\put(375.407,590.990){\makebox(0,0)[l]{\resizebox{42.971bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Ethernet MAC}}}%
+\put(477.451,590.990){\makebox(0,0)[l]{\resizebox{37.395bp}{\height}{\fontsize{6.500bp}{7.800bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}PHY + cable}}}%
+\put(50.000,540.840){\makebox(0,0)[l]{\resizebox{19.076bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Layer}}}%
+\put(166.213,540.840){\makebox(0,0)[l]{\resizebox{83.848bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Example responsibilities}}}%
+\put(353.165,540.840){\makebox(0,0)[l]{\resizebox{48.084bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Typical failure}}}%
+\put(50.000,524.590){\makebox(0,0)[l]{\resizebox{34.971bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Application}}}%
+\put(166.213,524.590){\makebox(0,0)[l]{\resizebox{139.082bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Command schema, authentication, versions}}}%
+\put(353.165,524.590){\makebox(0,0)[l]{\resizebox{96.961bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Invalid command or stale state}}}%
+\put(50.000,508.190){\makebox(0,0)[l]{\resizebox{30.595bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Transport}}}%
+\put(166.213,508.190){\makebox(0,0)[l]{\resizebox{123.166bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}TCP ports/reliability or UDP datagrams}}}%
+\put(353.165,508.190){\makebox(0,0)[l]{\resizebox{123.573bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Retransmission delay or datagram loss}}}%
+\put(50.000,491.790){\makebox(0,0)[l]{\resizebox{6.757bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}IP}}}%
+\put(166.213,491.790){\makebox(0,0)[l]{\resizebox{73.523bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Addressing and routing}}}%
+\put(353.165,491.790){\makebox(0,0)[l]{\resizebox{130.337bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Route failure or address misconfiguration}}}%
+\put(50.000,475.390){\makebox(0,0)[l]{\resizebox{39.740bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Ethernet link}}}%
+\put(166.213,475.390){\makebox(0,0)[l]{\resizebox{100.515bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Frames, MAC addressing, CRC}}}%
+\put(353.165,475.390){\makebox(0,0)[l]{\resizebox{70.735bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Link down, frame drop}}}%
+\put(50.000,458.990){\makebox(0,0)[l]{\resizebox{14.700bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}PHY}}}%
+\put(166.213,458.990){\makebox(0,0)[l]{\resizebox{83.441bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Electrical/optical signalling}}}%
+\put(353.165,458.990){\makebox(0,0)[l]{\resizebox{135.907bp}{\height}{\fontsize{7.150bp}{8.580bp}\selectfont\mdseries\upshape\color[HTML]{223141}Cable, magnetics, EMI or negotiation issue}}}%
+\put(56.000,432.740){\makebox(0,0)[l]{\resizebox{56.016bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Latency model}}}%
+\put(56.000,417.990){\makebox(0,0)[l]{\resizebox{481.135bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Application response includes serialization, queueing, switching/routing, endpoint processing and possible retransmission. “Gigabit Ethernet”}}}%
+\put(56.000,408.440){\makebox(0,0)[l]{\resizebox{191.681bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}describes nominal link rate, not end-to-end task latency.}}}%
+\put(45.000,380.640){\makebox(0,0)[l]{\resizebox{204.543bp}{\height}{\fontsize{9.000bp}{10.800bp}\selectfont\bfseries\upshape\color[HTML]{145A7A}ENGINEERING REVIEW | IP-NETWORK REVIEW}}}%
+\put(50.000,362.547){\makebox(0,0)[l]{\resizebox{21.886bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Check}}}%
+\put(176.319,362.547){\makebox(0,0)[l]{\resizebox{93.234bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}Evidence / acceptance rule}}}%
+\put(50.000,346.154){\makebox(0,0)[l]{\resizebox{13.375bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Link}}}%
+\put(176.319,346.154){\makebox(0,0)[l]{\resizebox{193.352bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Specify speed, duplex, MTU, topology and switch behaviour}}}%
+\put(50.000,329.611){\makebox(0,0)[l]{\resizebox{55.536bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}End-to-end delay}}}%
+\put(176.319,329.611){\makebox(0,0)[l]{\resizebox{186.861bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Include queues, serialization, retries and stack processing}}}%
+\put(50.000,313.068){\makebox(0,0)[l]{\resizebox{31.199bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Reliability}}}%
+\put(176.319,313.068){\makebox(0,0)[l]{\resizebox{178.365bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Define timeout, duplicate handling and stale data policy}}}%
+\put(50.000,296.525){\makebox(0,0)[l]{\resizebox{26.342bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Security}}}%
+\put(176.319,296.525){\makebox(0,0)[l]{\resizebox{216.894bp}{\height}{\fontsize{7.293bp}{8.752bp}\selectfont\mdseries\upshape\color[HTML]{223141}Use authenticated endpoints and planned update/key management}}}%
+\put(56.000,272.275){\makebox(0,0)[l]{\resizebox{62.680bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0A2238}Verification note}}}%
+\put(56.000,257.525){\makebox(0,0)[l]{\resizebox{316.177bp}{\height}{\fontsize{7.750bp}{9.300bp}\selectfont\mdseries\upshape\color[HTML]{223141}Ethernet link rate is not the same as application goodput or deterministic end-to-end latency.}}}%
+\put(40.000,822.890){\makebox(0,0)[l]{\resizebox{110.193bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}EMBEDDED SYSTEMS DESIGN}}}%
+\put(428.371,822.890){\makebox(0,0)[l]{\resizebox{126.905bp}{\height}{\fontsize{6.900bp}{8.280bp}\selectfont\bfseries\upshape\color[HTML]{0D7A80}MODULE 4  |  EMBEDDED NETWORKS}}}%
+\put(40.000,12.890){\makebox(0,0)[l]{\resizebox{174.211bp}{\height}{\fontsize{7.400bp}{8.880bp}\selectfont\mdseries\upshape\color[HTML]{617080}AYUSH KUMAR  |  EMBEDDED SYSTEMS DESIGN}}}%
+\put(541.932,12.890){\makebox(0,0)[l]{\resizebox{13.344bp}{\height}{\fontsize{8.000bp}{9.600bp}\selectfont\bfseries\upshape\color[HTML]{0F263D}166}}}%
+\put(51.000,231.008){\makebox(0,0)[l]{\resizebox{260.610bp}{\height}{\fontsize{7.000bp}{8.400bp}\selectfont\bfseries\upshape\color[HTML]{FFFFFF}MODULE 4  |  TOPIC-SPECIFIC TEACHING VISUAL  |  EMBEDDED NETWORKS}}}%
+\put(67.949,187.312){\makebox(0,0)[l]{\resizebox{22.960bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}Preamble}}}%
+\put(75.461,182.514){\makebox(0,0)[l]{\resizebox{7.936bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}7 B}}}%
+\put(117.186,187.312){\makebox(0,0)[l]{\resizebox{10.200bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}SFD}}}%
+\put(118.318,182.514){\makebox(0,0)[l]{\resizebox{7.936bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}1 B}}}%
+\put(152.393,187.312){\makebox(0,0)[l]{\resizebox{25.500bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}Dest. MAC}}}%
+\put(161.175,182.514){\makebox(0,0)[l]{\resizebox{7.936bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}6 B}}}%
+\put(192.840,187.312){\makebox(0,0)[l]{\resizebox{30.320bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}Source MAC}}}%
+\put(204.032,182.514){\makebox(0,0)[l]{\resizebox{7.936bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}6 B}}}%
+\put(238.245,187.312){\makebox(0,0)[l]{\resizebox{25.225bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}Type / Len}}}%
+\put(246.889,182.514){\makebox(0,0)[l]{\resizebox{7.936bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}2 B}}}%
+\put(276.494,187.312){\makebox(0,0)[l]{\resizebox{34.440bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}Payload + pad}}}%
+\put(281.099,182.514){\makebox(0,0)[l]{\resizebox{25.230bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}46?1500 B}}}%
+\put(331.471,187.312){\makebox(0,0)[l]{\resizebox{10.200bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}FCS}}}%
+\put(332.603,182.514){\makebox(0,0)[l]{\resizebox{7.936bp}{\height}{\fontsize{5.100bp}{6.120bp}\selectfont\bfseries\upshape\color[HTML]{1F3847}4 B}}}%
+\put(79.909,153.264){\makebox(0,0)[l]{\resizebox{256.182bp}{\height}{\fontsize{5.150bp}{6.180bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Field order only ? widths not to scale. MAC addresses: 6 B each; payload is padded to 46 B minimum; FCS: 4 B.}}}%
+\put(132.076,110.706){\makebox(0,0)[l]{\resizebox{151.848bp}{\height}{\fontsize{5.400bp}{6.480bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Frame ends; wait at least 96 bit times before the next frame}}}%
+\put(51.000,75.034){\makebox(0,0)[l]{\resizebox{280.271bp}{\height}{\fontsize{6.100bp}{7.320bp}\selectfont\mdseries\upshape\color[HTML]{4D6370}Original topic-specific illustration; further reading: IEEE 802.3 Ethernet standard overview | Open source}}}%
+\put(376.000,206.208){\makebox(0,0)[l]{\resizebox{57.851bp}{\height}{\fontsize{7.600bp}{9.120bp}\selectfont\bfseries\upshape\color[HTML]{058A94}DESIGN FOCUS}}}%
+\put(376.000,192.336){\makebox(0,0)[l]{\resizebox{149.002bp}{\height}{\fontsize{8.200bp}{9.840bp}\selectfont\bfseries\upshape\color[HTML]{09304D}Ethernet frame fields and on-wire cost}}}%
+\put(376.000,155.296){\makebox(0,0)[l]{\resizebox{144.475bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}Payload throughput is lower than the line rate}}}%
+\put(376.000,147.416){\makebox(0,0)[l]{\resizebox{154.073bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}because preamble, addresses, type/length, FCS}}}%
+\put(376.000,139.537){\makebox(0,0)[l]{\resizebox{157.644bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}and inter-frame gap consume time. Use wire-time}}}%
+\put(376.000,131.657){\makebox(0,0)[l]{\resizebox{144.072bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}for traffic budgets, then include switching and}}}%
+\put(376.000,123.777){\makebox(0,0)[l]{\resizebox{98.849bp}{\height}{\fontsize{7.200bp}{8.640bp}\selectfont\mdseries\upshape\color[HTML]{1F3847}transport/application overhead.}}}%
+\end{picture}}}
+\null\clearpage
