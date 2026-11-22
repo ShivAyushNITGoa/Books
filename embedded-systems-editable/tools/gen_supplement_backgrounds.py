@@ -189,7 +189,7 @@ def draw_step_diagram(pg, num):
         pg.insert_text((bx0 + 4, by0 + 11), str(i + 1), fontname='hebo', fontsize=6.5, color=WHITE)
         fs = 7.0
         label_w = bx1 - bx0 - 16
-        while fs > 4.5 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
+        while fs > 5.5 and fitz.get_text_length(label, fontname='hebo', fontsize=fs) > label_w:
             fs -= 0.5
         tw = fitz.get_text_length(label, fontname='hebo', fontsize=fs)
         pg.insert_text((bx0 + 9 + (label_w - tw) / 2, (by0 + by1) / 2 + fs * 0.35),
