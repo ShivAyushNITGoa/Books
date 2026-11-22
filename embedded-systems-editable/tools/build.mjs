@@ -31,3 +31,12 @@ try {
 } catch (e) {
   console.warn('link post-processing skipped:', e.message);
 }
+// Post-process the PDF to draw block-diagram overlays on top of text overlays.
+// The TeX build paints text (\put) on top of the PNG backgrounds, so diagrams
+// painted into the PNG would be covered. This redraws them on the PDF page,
+// on top of everything, so they are always visible.
+try {
+  execSync('PYTHONPATH=/tmp/book-audit-deps/lib/python3.11/site-packages python3 tools/overlay_diagrams.py', { stdio: 'inherit' });
+} catch (e) {
+  console.warn('diagram overlay post-processing skipped:', e.message);
+}
