@@ -1,3 +1,15 @@
+# Latest directing update — 1.2× original VO, expanded geography
+
+The newest 1.2× instruction supersedes the 1.25× timing below. The authoritative generated `stages.json` now covers **283.041667 s / 6,793 frames**. Use those timings, not the historical table.
+
+Remove the gratuitous Portland/offshore/Portland loop. Reparameterize large-distance eye and attention together by logarithmic visual scale; add explicit climb and arrival beats, especially Redhill, the historical-to-modern transfer and orbit-to-phone. Track frame-to-frame orientation and focus ratio in addition to continuous position. Preserve ground/ship details in harbour framing and reveal the heavy-haul cab/coupling/load as one supported assembly.
+
+Expanded irregular coasts, higher-density terrain, varied woodland masses and farms must supply meaningful parallax during travel. Extra street furniture/buildings must not obstruct the existing hospital, water, grid or operations actions. Native stills and transition clips must be reviewed before a full export; automatic speed gates are not aesthetic approval.
+
+---
+
+## Historical direction below — 1.25× timing superseded
+
 # Carrington Event — connected landscape revision
 
 ## Authority

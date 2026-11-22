@@ -1,7 +1,8 @@
 import {stages,DURATION,FPS} from './timeline.js';
 import {PLANET_RADIUS,groundHeight} from '../world/spatial.js';
+import {surfaceHeight,landAt} from '../world/terrain.js';
 import {shots} from './shots.js';
-import {hermite,monotoneSpline,clamp,distance,normalize,scale,add,sub,dot,length} from '../engine/math.js';
+import {hermite,monotoneSpline,clamp,distance,normalize,scale,add,sub,dot,length,lerp3,smooth} from '../engine/math.js';
 export {DURATION,FPS,stages};
 export const keys=stages.flatMap(s=>shots[s.id].map(([p,position,target])=>({t:s.start+(s.end-s.start)*p,position,target,stage:s.id})));
 // Local bounded tangents: the previous export's generic Catmull spline let a
@@ -17,10 +18,28 @@ function tangent(i){
 }
 const tangents=keys.map((_,i)=>tangent(i));
 export function stageAt(t){return stages.find(s=>t<s.end)||stages.at(-1);}
+/** Parameterize transfers by visual scale instead of raw world metres.
+ * A Cartesian Hermite can be continuous yet traverse its last kilometre in
+ * one frame. The logarithmic distance integral allocates more time close to
+ * the subject; both eye AND attention use the same reparameterized clock. */
+export function opticalParameter(u,near,far){
+ const ratio=far/near;
+ if(Math.max(ratio,1/ratio)<2.2)return u;
+ return Math.expm1(Math.log(ratio)*u)/(ratio-1);
+}
 export function cameraAt(t){
  t=clamp(t,0,DURATION);let i=keys.findIndex((k,j)=>j<keys.length-1&&t<keys[j+1].t);if(i<0)i=keys.length-2;
- const a=keys[i],b=keys[i+1],dt=b.t-a.t,u=clamp((t-a.t)/dt);
- return {position:hermite(a.position,b.position,tangents[i],tangents[i+1],u,dt),target:monotoneSpline(keys,t,'target')};
+ const a=keys[i],b=keys[i+1],dt=b.t-a.t,clock=clamp((t-a.t)/dt);
+ const da=distance(a.position,a.target),db=distance(b.position,b.target),u=opticalParameter(clock,da,db);
+ const largeScale=Math.max(da/db,db/da)>=2.2;
+ const target=largeScale?lerp3(a.target,b.target,u):monotoneSpline(keys,t,'target');
+ const direction=normalize(lerp3(normalize(sub(a.position,a.target)),normalize(sub(b.position,b.target)),smooth(clock)));
+ const position=largeScale?add(target,scale(direction,da*Math.exp(Math.log(db/da)*clock))):hermite(a.position,b.position,tangents[i],tangents[i+1],u,dt);
+ // Long chords over the planet are lifted, never driven through its surface.
+ const center=[0,-PLANET_RADIUS,0],radial=sub(position,center),radius=length(radial);
+ if(radius<PLANET_RADIUS+3)position.splice(0,3,...add(center,scale(radial,(PLANET_RADIUS+3)/radius)));
+ if(landAt(position[0],position[2]).distance>0)position[1]=Math.max(position[1],surfaceHeight(position[0],position[2])+2);
+ return {position,target};
 }
 export function cameraSpeed(t){const a=Math.max(0,t-.005),b=Math.min(DURATION,t+.005);return distance(cameraAt(a).position,cameraAt(b).position)/(b-a||1);}
 export function cameraAudit(){

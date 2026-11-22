@@ -4,6 +4,7 @@ import {makeActor} from './history.js';
 import {makeEarth,aurora} from './astronomy.js';
 import {clamp,mix,TAU,seedRandom} from '../engine/math.js';
 import {traffic,vehicle} from './vehicles.js';
+import {makeHeavyHaul} from './heavy-haul.js';
 import {GRID_PHASES} from './spatial.js';
 
 export function pylon(parent,x,z,height=13){
@@ -119,7 +120,7 @@ export function makeCity(parent,{start,end,quebec=false,services=false,windows:t
  const mast=group(fixed,[29,0,-17]);segment(mast,C.iron,[0,0,0],[0,22,0],.13);
  for(let y=12;y<22;y+=2.7){const d=ball(mast,0xb0bfc2,[.3,y,0],[.7,.8,.15]);d.rotation.y=.4;}
  const sub=transformer(fixed,13,-9);batch(fixed);
- const sky=aurora(parent,180,[0,30,-65]);
+ const sky=aurora(parent,2200,[0,350,-1700]);sky.root.scale.y=30;
  const cars=traffic(parent);
  const warning=label(parent,'RECONSTRUCTION · NOT REAL TIME',[0,6,5],11,.6,{background:'#233a4a',color:'#ffc78e'});
  warning.visible=quebec;
@@ -144,16 +145,10 @@ export function makeTransformerStage(parent,{start,end}){
  for(const dz of GRID_PHASES)wire(fixed,[-20,9,-12+dz],[20,9,-12+dz],0x293739,1.1);
  for(const [i,dx] of [-1.25,0,1.25].entries())curve(fixed,[[-20,9,-12+GRID_PHASES[i]],[-12+i,7,-7+i],[-5+dx,4.65,.25]],0x2f3a39,.035);
  for(const z of [-10,9])fence(fixed,0,z,55);
- // Heavy-haul trailer with many axles; the replacement cannot be a handheld prop.
- const trailer=group(fixed,[11,0,5]);box(trailer,C.red,[0,.65,0],[12,.4,3.2]);
- for(let x=-4.8;x<5;x+=1.2)for(const z of [-1.5,1.5]){const w=tube(trailer,0x202d33,[x,.36,z],.36,.2);w.rotation.x=Math.PI/2;}
- box(trailer,0xa7b8ae,[0,2.2,0],[4,2.6,2.5]);
- for(let i=-3;i<=3;i++)box(trailer,0x4d6667,[i*.5,2.2,1.3],[.08,2.4,.3]);
- const tractor=vehicle(parent,{color:0xa96e57});tractor.root.position.set(20,.03,5);
- for(const x of [8.7,13.3])for(const z of [3.6,6.4])segment(fixed,C.gold,[x,.9,z],[11,3.6,5],.035);
+ const hauler=makeHeavyHaul(parent);
  batch(fixed);sign(parent,'TRANSFORMERS ARE SPECIALISED INFRASTRUCTURE','CONDITIONAL DAMAGE · REPLACEMENT MAY TAKE TIME',0,9,-10,29);
- const engineer=makeActor(parent,'transformer-technician',{x:1,z:3,start,end,action:'work',hat:'cap',color:0xbb975c,
-  walk:[[0,-1,6],[start,-1,6],[start+4,1,3],[400,1,3]]});
+ const engineer=makeActor(parent,'transformer-technician',{x:1,z:1,start,end,action:'work',hat:'cap',color:0xbb975c,
+  walk:[[0,2,1],[start,2,1],[start+4,1,1],[400,1,1]]});
  const neutral=groundConnection(parent,-5,0),flow=currentMarkers(parent,neutral,C.gold,12,.08);
- return {kind:'transformer',actors:[engineer],focus:[0,3,1],update(t,p){flow(t);engineer.update(t);return {specialisedReplacement:true};}};
+ return {kind:'transformer',actors:[engineer],focus:[0,3,1],update(t,p){flow(t);engineer.update(t);const transport=hauler.update(p);return {specialisedReplacement:true,transport};}};
 }

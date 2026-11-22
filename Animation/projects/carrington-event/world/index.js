@@ -47,7 +47,7 @@ export function buildWorld(scene){
  }
  batch(duct);
  return {roots,systems,actors,regional,update(t,camera){
-  const telemetry=[];regional.update(t);
+  const telemetry=[];regional.update(t);geography.userData.landscape.update(t,camera);
   const active=stages.find(s=>t<s.end)||stages.at(-1);
   const planetAltitude=Math.hypot(camera[0],camera[1]+PLANET_RADIUS,camera[2])-PLANET_RADIUS;
   const spaceDiagram=planetAltitude>12000;
@@ -68,6 +68,6 @@ export function buildWorld(scene){
   }
   for(const a of actors){const p=a.root.getWorldPosition(new T.Vector3());a.root.visible=p.distanceTo(new T.Vector3(...camera))<210;}
   return {stages:telemetry,actors:actors.filter(a=>a.root.parent.visible&&a.root.visible).map(a=>a.telemetry),spatialCulling:true,
-   geography:{bostonPortlandSceneDistance:Math.hypot(95,280),bostonPortlandApproxKm:160,scale:'compressed regional / detailed local; transitions announced'}};
+   geography:{...geography.userData.landscape.stats,bostonPortlandSceneDistance:Math.hypot(95,280),bostonPortlandApproxKm:160,scale:'compressed regional / detailed local; transitions announced'}};
  }};
 }

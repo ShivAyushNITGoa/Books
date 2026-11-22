@@ -5,11 +5,11 @@
     "first": 0,
     "last": 0,
     "start": 0,
-    "end": 6.824,
+    "end": 7.108333,
     "origin": [
       0,
-      1200,
-      -300
+      -20000,
+      0
     ],
     "place": "space",
     "title": "THE CARRINGTON EVENT",
@@ -22,11 +22,11 @@
     "kind": "telegraph",
     "first": 1,
     "last": 6,
-    "start": 6.824,
-    "end": 24.792,
+    "start": 7.108333,
+    "end": 25.825,
     "origin": [
       0,
-      0,
+      2,
       0
     ],
     "place": "boston",
@@ -40,11 +40,11 @@
     "kind": "city",
     "first": 7,
     "last": 7,
-    "start": 24.792,
-    "end": 33.192,
+    "start": 25.825,
+    "end": 34.575,
     "origin": [
       560,
-      0,
+      -6.6518713719560765,
       180
     ],
     "place": "city",
@@ -58,11 +58,11 @@
     "kind": "observatory",
     "first": 8,
     "last": 13,
-    "start": 33.192,
-    "end": 56.272,
+    "start": 34.575,
+    "end": 58.616667,
     "origin": [
       1500,
-      0,
+      -62.764862184343656,
       -580
     ],
     "place": "redhill",
@@ -76,12 +76,12 @@
     "kind": "cosmos",
     "first": 14,
     "last": 16,
-    "start": 56.272,
-    "end": 70.414417,
+    "start": 58.616667,
+    "end": 73.348351,
     "origin": [
       0,
-      1200,
-      -300
+      -20000,
+      0
     ],
     "place": "space",
     "title": "A STORM REACHES EARTH",
@@ -94,11 +94,11 @@
     "kind": "harbour",
     "first": 17,
     "last": 21,
-    "start": 70.414417,
-    "end": 94.406417,
+    "start": 73.348351,
+    "end": 98.340018,
     "origin": [
       -420,
-      0,
+      -10.824111445857852,
       580
     ],
     "place": "harbour",
@@ -112,11 +112,11 @@
     "kind": "network",
     "first": 22,
     "last": 27,
-    "start": 94.406417,
-    "end": 112.758417,
+    "start": 98.340018,
+    "end": 117.456684,
     "origin": [
       0,
-      0,
+      2,
       0
     ],
     "place": "boston",
@@ -130,11 +130,11 @@
     "kind": "telegraph",
     "first": 28,
     "last": 31,
-    "start": 112.758417,
-    "end": 134.674983,
+    "start": 117.456684,
+    "end": 140.286441,
     "origin": [
       0,
-      0,
+      2,
       0
     ],
     "place": "boston",
@@ -148,11 +148,11 @@
     "kind": "gallery",
     "first": 32,
     "last": 39,
-    "start": 134.674983,
-    "end": 153.274983,
+    "start": 140.286441,
+    "end": 159.661441,
     "origin": [
       435,
-      0,
+      -3.9971491449468886,
       225
     ],
     "place": "gallery",
@@ -166,11 +166,11 @@
     "kind": "grid",
     "first": 40,
     "last": 44,
-    "start": 153.274983,
-    "end": 174.866983,
+    "start": 159.661441,
+    "end": 182.153108,
     "origin": [
       442,
-      0,
+      -3.187272694951389,
       110
     ],
     "place": "grid",
@@ -184,11 +184,11 @@
     "kind": "city",
     "first": 45,
     "last": 47,
-    "start": 174.866983,
-    "end": 190.506983,
+    "start": 182.153108,
+    "end": 198.444774,
     "origin": [
       -250,
-      0,
+      -16.793830201342644,
       -830
     ],
     "place": "quebec",
@@ -202,12 +202,12 @@
     "kind": "orbit",
     "first": 48,
     "last": 51,
-    "start": 190.506983,
-    "end": 202.842334,
+    "start": 198.444774,
+    "end": 211.294098,
     "origin": [
       0,
-      1200,
-      -300
+      -20000,
+      0
     ],
     "place": "space",
     "title": "SYSTEMS ABOVE THE EARTH",
@@ -220,11 +220,11 @@
     "kind": "transformer",
     "first": 52,
     "last": 54,
-    "start": 202.842334,
-    "end": 219.274334,
+    "start": 211.294098,
+    "end": 228.410764,
     "origin": [
       490,
-      0,
+      -4.3059941390529275,
       110
     ],
     "place": "transformers",
@@ -238,11 +238,11 @@
     "kind": "city",
     "first": 55,
     "last": 58,
-    "start": 219.274334,
-    "end": 233.970334,
+    "start": 228.410764,
+    "end": 243.719098,
     "origin": [
       560,
-      0,
+      -6.6518713719560765,
       180
     ],
     "place": "city",
@@ -256,11 +256,11 @@
     "kind": "control",
     "first": 59,
     "last": 62,
-    "start": 233.970334,
-    "end": 248.410334,
+    "start": 243.719098,
+    "end": 258.760764,
     "origin": [
       590,
-      0,
+      -7.914957659635547,
       220
     ],
     "place": "control",
@@ -274,12 +274,12 @@
     "kind": "cosmos",
     "first": 63,
     "last": 64,
-    "start": 248.410334,
-    "end": 257.722334,
+    "start": 258.760764,
+    "end": 268.460764,
     "origin": [
       0,
-      1200,
-      -300
+      -20000,
+      0
     ],
     "place": "space",
     "title": "OUR POWERFUL STAR",
@@ -292,11 +292,11 @@
     "kind": "harbour",
     "first": 65,
     "last": 67,
-    "start": 257.722334,
-    "end": 271.7083333333333,
+    "start": 268.460764,
+    "end": 283.0416666666667,
     "origin": [
       -420,
-      0,
+      -10.824111445857852,
       580
     ],
     "place": "harbour",

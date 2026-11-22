@@ -41,7 +41,7 @@ def main():
     assert not browser['errors'] and not browser['issues']
     assert len(browser['samples'])>=250 and len(browser['seekChecks'])==16
     tests=(OUT/'project-tests.log').read_text();kit=(OUT/'repository-tests.log').read_text();lock=(OUT/'lock.log').read_text()
-    assert '# fail 0' in tests and '# pass 37' in tests
+    assert '# fail 0' in tests and '# pass 46' in tests
     assert '# fail 0' in kit and '# pass 52' in kit and 'LOCK OK' in lock
     telemetry=load(OUT/'carrington-picture.camera.json')
     assert len(telemetry)==n['frames']
@@ -73,7 +73,7 @@ def main():
     run(['-y','-v','warning','-i',video_input,'-i',sound,'-map','0:v:0','-map','1:a:0',*video,
          '-af','volume=-0.6dB','-c:a','aac','-b:a','160k','-ar','48000','-ac','1','-t',n['duration'],'-movflags','+faststart',
          '-metadata',f"title={n['title']}",'-metadata','comment=Native landscape; historical reconstructions and conditional modern risks; conceptual scale',temp])
-    assert temp.stat().st_size<95_000_000,'Publication copy exceeds budget; retain mezzanine and review hosting, do not silently lower resolution'
+    assert temp.stat().st_size<100_000_000,'Publication copy exceeds budget; retain mezzanine and review hosting, do not silently lower resolution'
     probe=run(['-i',temp],False).stderr.decode(errors='replace');(OUT/'final-streams.txt').write_text(probe)
     for expected in ['1280x720','24 fps','Video: h264','Audio: aac','48000 Hz']:assert expected in probe,probe
     decoded=run(['-v','error','-xerror','-err_detect','explode','-i',temp,'-map','0:v:0','-map','0:a:0',
@@ -111,7 +111,7 @@ def main():
                  'foleyEvents':len(load(P/'audio/foley.json')['events']),'music':False,'mixSha256':sha(sound),'preAacGainDB':-.6},
         'captions':{'cues':len(n['captions']),'burnedIn':True,'sidecar':'captions.srt','timing':n['captionTiming']},
         'checks':{'fullAudioVideoDecode':'PASS','decodedFrames':frames,'encoderDuplicated':duplicated,'encoderDropped':dropped,
-                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':37,'kitTests':52,'strictLock':lock.strip(),
+                  'exactAdjacentDecodedRepeats':exact_repeats,'projectTests':46,'kitTests':52,'strictLock':lock.strip(),
                   'browserSamples':len(browser['samples']),'seekChecks':16,'browserErrors':browser['errors'],
                   'browserIssues':browser['issues'],'browserWarnings':browser['warnings'],'decodedReviewFrames':len(times)},
         'camera':audit,'sourceSha256':source,

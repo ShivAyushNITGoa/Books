@@ -1,3 +1,36 @@
+# Expanded-landscape / 1.2× revision
+
+## Latest user instruction takes precedence
+
+1. **1.2× of the original created VO**, not a compounded speedup of the previous film.
+2. Repair place-to-place camera motion.
+3. Correct the transformer transport vehicle.
+4. More detailed ships.
+5. Larger, substantially more detailed high-resolution land, trees and landscapes, not small sparse plates.
+
+### Executed audio-first step
+
+Reassembled all five original approved voice-04 takes before a single `atempo=1.2`. Baseline 339.625 s → **283.041667 s / 6,793 frames at 24 fps**; 0.020833 s rounding tail. All 68 paragraphs and 108 captions retained; Foley retimed separately. Previous 1.25× film/QA archived under ignored output and preserved at `1879af9`.
+
+### Root causes found / source changes
+
+- **Camera:** Cartesian position continuity did not prevent massive last-frame scale changes. A redundant final battery-free key sent the camera offshore before returning to Portland. Removed that key; eye and aim now share logarithmic visual-scale reparameterization. Added geographical climb/arrival and orbital descent anchors, plus terrain clearance. New tests measure frame-to-frame view-angle and log-focus change, not only world speed. Cinematic travel is still compressed, not real-time.
+- **Transformer transport:** the old tractor was literally the passenger-car factory, with a disconnected low-detail trailer. New dedicated heavy-haul assembly has coincident kingpin/fifth wheel, a raised gooseneck, four trailer axles, three tractor axles, load saddles, shipping caps, tie-down lugs/chains, actual cab/chassis/tanks/mirrors/hoses/lights. Cargo/tractor/trailer translate as one unit; wheel angles derive from travel.
+- **Ships:** ellipsoid hulls and single flat triangles replaced with original indexed station hulls/caps, decks and plank lines, cabin/window/hatch details, bulwarks, spars, tessellated shaped sails with edge ropes/seams, attached rigging/ratlines, anchor/rudder/fenders and moorings. No modification of frozen ship projects.
+- **World:** small coarse flat polygons replaced by four expanded smooth coastlines and a deterministic multi-resolution height field, near cells 5 units, 4K tiled grain/ground texture, biome and height variation, beaches, hills/ridges, graded support clearings, seven tree types, dense woodland groves, field agriculture, rocks, settlement and harbour dressing. Resolution boundaries share heights to prevent holes. This is original stylized compressed geography, not measured GIS.
+
+### Actual preflight-driven fixes
+
+The first 51-image expanded-world review found new foreground buildings blocking service-story views and inappropriate broad crosswalks in non-road yards. Removed dressing from grid/control/transformer sites and restricted street dressing to the actual city/Québec roads; crosswalks now occupy plausible widths. Moved the far mainland coast back from the harbour sightline, reduced ocean specular burn, and placed the aurora at sky distance rather than as a curtain in front of new distant hills. A frame-angle regression caught the Redhill departure brushing a hill; an explicit climb anchor repairs it.
+
+### Current state
+
+Audio and revised source built; **46 project tests pass**. Actual-browser / revised still / short temporal preflight is underway. Full new MP4 and final-file QA remain pending. Do not present the old video or first-review stills as the completed revision.
+
+---
+
+# Earlier connected-world revision history (1.25×; superseded)
+
 # Connected-world revision — response to film review
 
 ## Request and timing authority
@@ -39,8 +72,8 @@ This remains an original stylized film. Ground geography is compressed and Earth
 
 The field/CME/electrical/GNSS models explain mechanisms; no exact solar-plasma, full circuit, grid-failure or satellite-orbit simulation is claimed. Four-satellite visibility is checked for this authored short shot, not an operational GNSS constellation. Captions remain pause/word weighted rather than phonetically forced aligned. A passing automated audit is not user aesthetic approval.
 
-## Delivery state
+## Prior delivery state — historical only
 
-The **complete revised narrated MP4** is included in `delivery/`: 271.708333 seconds, 6,521 native 1280×720 frames, 24 fps, 90,931,811 bytes. Approved voice-04 uses 1.25× pitch-preserving tempo. All A/V fully decoded; no dropped/duplicated/exact-adjacent-repeat or near-black frames. Final audio: −16.79 LUFS, −1.28 dBTP. 37 project tests, 52 kit tests, strict originals check, 296 browser states and 16 deterministic seeks pass.
+The **previous revised narrated MP4** is included in `delivery/`: 271.708333 seconds, 6,521 native 1280×720 frames, 24 fps, 90,931,811 bytes. Approved voice-04 uses 1.25× pitch-preserving tempo. All A/V fully decoded; no dropped/duplicated/exact-adjacent-repeat or near-black frames. Final audio: −16.79 LUFS, −1.28 dBTP. 37 project tests, 52 kit tests, strict originals check, 296 browser states and 16 deterministic seeks pass.
 
 All six final chapter-review sheets, all ten 2.5-second overview sheets and six candidate-transition sheets were inspected from the actual compressed delivery. **Review is sampled, not user approval.** Rapid compressed transfers and occasional sparse/empty transition views are still visible (notably around 134–135 s); short scale transitions can feel abrupt. Some oblique wall signs crop. These are disclosed in `delivery/REVIEW.md`, not hidden behind the automated camera tests. The old MP4/QA belong to `77be8ff`, not this revision.

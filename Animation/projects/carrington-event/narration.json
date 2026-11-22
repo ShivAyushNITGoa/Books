@@ -2,60 +2,60 @@
   "title": "The Day the Sun Almost Destroyed Modern Civilization",
   "voice": "User-selected English narration voice-04; approved after opening demo",
   "fps": 24,
-  "duration": 271.7083333333333,
-  "frames": 6521,
+  "duration": 283.0416666666667,
+  "frames": 6793,
   "chapters": [
     {
       "index": 1,
-      "start": 0.28,
-      "speechStart": 0.392,
-      "speechEnd": 66.152,
-      "end": 66.558417,
-      "duration": 66.038417,
+      "start": 0.291667,
+      "speechStart": 0.408333,
+      "speechEnd": 68.908333,
+      "end": 69.331684,
+      "duration": 68.790017,
       "text": "One morning, the Sun unleashed an explosion so powerful that it sent electricity surging through wires thousands of kilometres away. Telegraph machines began sparking. Some operators received electric shocks. And in certain offices, the equipment continued transmitting messages even after its batteries had been disconnected. But this wasn't happening during a science-fiction movie. It was happening in 1859. And the terrifying part? If a solar storm of similar strength struck Earth today, it could threaten the electrical systems, satellites and communication networks that keep modern civilization running. It all began with a man looking at the Sun. On September 1, 1859, British astronomer Richard Carrington was observing a group of dark spots on the Sun through a projected telescope image. Suddenly, two brilliant patches of white light appeared on its surface. They stood out brilliantly against the Sun's projected image. He had witnessed something extraordinary: a massive solar flare. But he had no idea what was coming towards Earth. The following day, our planet was hit by an enormous geomagnetic storm. A huge eruption of solar material had travelled through space and slammed into Earth's magnetic environment.",
       "source": "audio/part-01.mp3",
       "sha256": "811e61f8cfdc799464c374d9c5a42d142692913bcb14ad2f7bc511fc66b830bf"
     },
     {
       "index": 2,
-      "start": 66.558417,
-      "speechStart": 66.670417,
-      "speechEnd": 127.566417,
-      "end": 127.898983,
-      "duration": 61.100567,
+      "start": 69.331684,
+      "speechStart": 69.448351,
+      "speechEnd": 132.881684,
+      "end": 133.228107,
+      "duration": 63.646424,
       "text": "And the consequences were unlike anything people had experienced before. Across the world, the night sky began glowing with extraordinary colours. Brilliant red and green auroras appeared in places where they were almost never seen. People in parts of the Caribbean and other tropical regions could see the sky illuminated. Some witnesses reportedly thought morning had arrived in the middle of the night. But while people were looking up at this beautiful display, something much more dangerous was happening on the ground. The telegraph was the world's communication network. Messages travelled through long wires connecting cities and countries. And suddenly, these systems began behaving strangely. Electric currents surged through telegraph lines. Equipment sparked. Operators reported shocks. Some stations experienced fires. Then came one of the strangest incidents. In Boston, telegraph operators discovered that they could still communicate with Portland, Maine, even after disconnecting their batteries. The electrical disturbance was so strong that the system could operate using currents induced by the geomagnetic storm itself. Think about that.",
       "source": "audio/part-02.mp3",
       "sha256": "9981a65ccf3a1e23f2b2a7ff22ba027ecce5205da0257b001ee74a01a5359d57"
     },
     {
       "index": 3,
-      "start": 127.898983,
-      "speechStart": 128.010983,
-      "speechEnd": 200.346983,
-      "end": 200.762334,
-      "duration": 72.62335,
+      "start": 133.228107,
+      "speechStart": 133.344774,
+      "speechEnd": 208.694774,
+      "end": 209.127431,
+      "duration": 75.649323,
       "text": "The Sun was interfering with technology millions of kilometres away, and people were communicating through wires powered by the storm. The event eventually became known as the Carrington Event. And it remains the most famous example of an extreme solar storm in recorded history. But here's the problem. In 1859, the world barely depended on electricity. There were no power grids connecting entire countries. No smartphones. No internet. No GPS satellites. Now imagine the same kind of storm hitting Earth today. Our civilization depends on enormous electrical networks. When a powerful geomagnetic storm reaches Earth, changes in the planet's magnetic field can induce unwanted electrical currents in long power lines. These currents can interfere with transformers and other equipment. And this isn't just theoretical. In March 1989, a much less extreme geomagnetic storm caused Canada's Hydro-Qu\u00e9bec power grid to collapse. Within roughly 90 seconds, millions of people lost electricity. Around six million people were affected, and the blackout lasted approximately nine hours. Now consider what a storm comparable to the 1859 event could do. Satellites could experience disruptions or damage. GPS signals could become unreliable.",
       "source": "audio/part-03.mp3",
       "sha256": "efe17098d2c08950f1b65e4b63636872bd7605723ff35fee6ace5427129952dd"
     },
     {
       "index": 4,
-      "start": 200.762334,
-      "speechStart": 200.858334,
-      "speechEnd": 262.394334,
-      "end": 262.7902,
-      "duration": 61.787867,
+      "start": 209.127431,
+      "speechStart": 209.227431,
+      "speechEnd": 273.327431,
+      "end": 273.739792,
+      "duration": 64.362361,
       "text": "Radio communication could be interrupted. Electrical grids could experience dangerous currents, potentially damaging transformers and causing widespread blackouts. And if major transformers were damaged, replacing them wouldn't necessarily be quick. Some are enormous, specialised machines that cannot simply be picked up from a nearby shop. Power failures could then affect water supplies, transport, communications, hospitals and financial systems. Not because the Sun had destroyed the planet. But because so many parts of modern life depend on electricity working continuously. And there is another frightening detail. We cannot stop these solar eruptions from happening. But we can monitor the Sun, detect incoming eruptions and sometimes provide warnings before they reach Earth. Power companies and satellite operators can take protective measures. The goal is to reduce the damage before the storm arrives. Because the Sun isn't just a giant ball of light that makes life possible. It is also an incredibly powerful star capable of disturbing the technology we have built around our planet. And the next time you see a beautiful photograph of glowing northern lights, remember:",
       "source": "audio/part-04.mp3",
       "sha256": "8c0162f0fdbc7f7bd6d207b2adf732331c930cc11399b576b5bc1bd38733ffe3"
     },
     {
       "index": 5,
-      "start": 262.7902,
-      "speechStart": 262.9022,
-      "speechEnd": 270.7102,
-      "end": 271.11075,
-      "duration": 8.08055,
+      "start": 273.739792,
+      "speechStart": 273.856458,
+      "speechEnd": 281.989792,
+      "end": 282.407032,
+      "duration": 8.41724,
       "text": "That same cosmic force can create one of nature's most beautiful displays... Or one of the most serious technological emergencies humanity could face.",
       "source": "audio/part-05.mp3",
       "sha256": "0fb5b3ff51e2446d7c2d8933c6ce27086479923ebb0bc6d73cf789834df24ef7"
@@ -63,1032 +63,1032 @@
   ],
   "captions": [
     {
-      "start": 0.392,
-      "end": 2.672186,
+      "start": 0.408333,
+      "end": 2.783527,
       "text": "One morning, the Sun unleashed an explosion so"
     },
     {
-      "start": 2.692186,
-      "end": 5.398331,
+      "start": 2.80436,
+      "end": 5.623262,
       "text": "powerful that it sent electricity surging through wires"
     },
     {
-      "start": 5.418331,
-      "end": 6.804,
+      "start": 5.644095,
+      "end": 7.0875,
       "text": "thousands of kilometres away."
     },
     {
-      "start": 6.824,
-      "end": 8.66,
+      "start": 7.108333,
+      "end": 9.020833,
       "text": "Telegraph machines began sparking."
     },
     {
-      "start": 8.68,
-      "end": 10.884,
+      "start": 9.041667,
+      "end": 11.3375,
       "text": "Some operators received electric shocks."
     },
     {
-      "start": 10.904,
-      "end": 14.749697,
+      "start": 11.358333,
+      "end": 15.364268,
       "text": "And in certain offices, the equipment continued transmitting"
     },
     {
-      "start": 14.769697,
-      "end": 18.388,
+      "start": 15.385101,
+      "end": 19.154167,
       "text": "messages even after its batteries had been disconnected."
     },
     {
-      "start": 18.408,
-      "end": 20.932,
+      "start": 19.175,
+      "end": 21.804167,
       "text": "But this wasn't happening during a science-fiction movie."
     },
     {
-      "start": 20.952,
-      "end": 23.308,
+      "start": 21.825,
+      "end": 24.279167,
       "text": "It was happening in 1859."
     },
     {
-      "start": 23.328,
-      "end": 24.772,
+      "start": 24.3,
+      "end": 25.804167,
       "text": "And the terrifying part?"
     },
     {
-      "start": 24.792,
-      "end": 26.978061,
+      "start": 25.825,
+      "end": 28.102147,
       "text": "If a solar storm of similar strength struck"
     },
     {
-      "start": 26.998061,
-      "end": 29.565939,
+      "start": 28.12298,
+      "end": 30.797853,
       "text": "Earth today, it could threaten the electrical systems,"
     },
     {
-      "start": 29.585939,
-      "end": 33.172,
+      "start": 30.818687,
+      "end": 34.554167,
       "text": "satellites and communication networks that keep modern civilization running."
     },
     {
-      "start": 33.192,
-      "end": 35.388,
+      "start": 34.575,
+      "end": 36.8625,
       "text": "It all began with a man looking at the Sun."
     },
     {
-      "start": 35.408,
-      "end": 38.678342,
+      "start": 36.883333,
+      "end": 40.289939,
       "text": "On September 1, 1859, British astronomer Richard Carrington"
     },
     {
-      "start": 38.698342,
-      "end": 41.021463,
+      "start": 40.310772,
+      "end": 42.730691,
       "text": "was observing a group of dark spots on"
     },
     {
-      "start": 41.041463,
-      "end": 43.564,
+      "start": 42.751524,
+      "end": 45.379167,
       "text": "the Sun through a projected telescope image."
     },
     {
-      "start": 43.584,
-      "end": 46.457334,
+      "start": 45.4,
+      "end": 48.393056,
       "text": "Suddenly, two brilliant patches of white light appeared"
     },
     {
-      "start": 46.477334,
-      "end": 47.284,
+      "start": 48.413889,
+      "end": 49.254167,
       "text": "on its surface."
     },
     {
-      "start": 47.304,
-      "end": 50.348,
+      "start": 49.275,
+      "end": 52.445833,
       "text": "They stood out brilliantly against the Sun's projected image."
     },
     {
-      "start": 50.368,
-      "end": 53.716,
+      "start": 52.466667,
+      "end": 55.954167,
       "text": "He had witnessed something extraordinary: a massive solar flare."
     },
     {
-      "start": 53.736,
-      "end": 56.252,
+      "start": 55.975,
+      "end": 58.595833,
       "text": "But he had no idea what was coming towards Earth."
     },
     {
-      "start": 56.272,
-      "end": 58.729268,
+      "start": 58.616667,
+      "end": 61.176321,
       "text": "The following day, our planet was hit by"
     },
     {
-      "start": 58.749268,
-      "end": 60.484,
+      "start": 61.197154,
+      "end": 63.004167,
       "text": "an enormous geomagnetic storm."
     },
     {
-      "start": 60.504,
-      "end": 63.055447,
+      "start": 63.025,
+      "end": 65.682758,
       "text": "A huge eruption of solar material had travelled"
     },
     {
-      "start": 63.075447,
-      "end": 66.132,
+      "start": 65.703591,
+      "end": 68.8875,
       "text": "through space and slammed into Earth's magnetic environment."
     },
     {
-      "start": 66.670417,
-      "end": 70.394417,
+      "start": 69.448351,
+      "end": 73.327517,
       "text": "And the consequences were unlike anything people had experienced before."
     },
     {
-      "start": 70.414417,
-      "end": 73.347091,
+      "start": 73.348351,
+      "end": 76.40322,
       "text": "Across the world, the night sky began glowing"
     },
     {
-      "start": 73.367091,
-      "end": 75.018417,
+      "start": 76.424053,
+      "end": 78.144184,
       "text": "with extraordinary colours."
     },
     {
-      "start": 75.038417,
-      "end": 77.65971,
+      "start": 78.165018,
+      "end": 80.895531,
       "text": "Brilliant red and green auroras appeared in places"
     },
     {
-      "start": 77.67971,
-      "end": 79.450417,
+      "start": 80.916364,
+      "end": 82.760851,
       "text": "where they were almost never seen."
     },
     {
-      "start": 79.470417,
-      "end": 81.482646,
+      "start": 82.781684,
+      "end": 84.877756,
       "text": "People in parts of the Caribbean and other"
     },
     {
-      "start": 81.502646,
-      "end": 83.634417,
+      "start": 84.898589,
+      "end": 87.119184,
       "text": "tropical regions could see the sky illuminated."
     },
     {
-      "start": 83.654417,
-      "end": 86.029736,
+      "start": 87.140017,
+      "end": 89.614308,
       "text": "Some witnesses reportedly thought morning had arrived in"
     },
     {
-      "start": 86.049736,
-      "end": 87.098417,
+      "start": 89.635142,
+      "end": 90.727518,
       "text": "the middle of the night."
     },
     {
-      "start": 87.118417,
-      "end": 89.72424,
+      "start": 90.748351,
+      "end": 93.46275,
       "text": "But while people were looking up at this"
     },
     {
-      "start": 89.74424,
-      "end": 93.475417,
+      "start": 93.483583,
+      "end": 97.370226,
       "text": "beautiful display, something much more dangerous was happening"
     },
     {
-      "start": 93.495417,
-      "end": 94.386417,
+      "start": 97.391059,
+      "end": 98.319184,
       "text": "on the ground."
     },
     {
-      "start": 94.406417,
-      "end": 97.762417,
+      "start": 98.340018,
+      "end": 101.835851,
       "text": "The telegraph was the world's communication network."
     },
     {
-      "start": 97.782417,
-      "end": 100.738417,
+      "start": 101.856684,
+      "end": 104.935851,
       "text": "Messages travelled through long wires connecting cities and countries."
     },
     {
-      "start": 100.758417,
-      "end": 103.378417,
+      "start": 104.956684,
+      "end": 107.685851,
       "text": "And suddenly, these systems began behaving strangely."
     },
     {
-      "start": 103.398417,
-      "end": 105.962417,
+      "start": 107.706684,
+      "end": 110.377518,
       "text": "Electric currents surged through telegraph lines."
     },
     {
-      "start": 105.982417,
-      "end": 108.604958,
+      "start": 110.398351,
+      "end": 113.130164,
       "text": "Equipment sparked. Operators reported shocks."
     },
     {
-      "start": 108.624958,
-      "end": 110.546417,
+      "start": 113.150998,
+      "end": 115.152518,
       "text": "Some stations experienced fires."
     },
     {
-      "start": 110.566417,
-      "end": 112.738417,
+      "start": 115.173351,
+      "end": 117.435851,
       "text": "Then came one of the strangest incidents."
     },
     {
-      "start": 112.758417,
-      "end": 115.942832,
+      "start": 117.456684,
+      "end": 120.773783,
       "text": "In Boston, telegraph operators discovered that they could"
     },
     {
-      "start": 115.962832,
-      "end": 120.330417,
+      "start": 120.794617,
+      "end": 125.344184,
       "text": "still communicate with Portland, Maine, even after disconnecting their batteries."
     },
     {
-      "start": 120.350417,
-      "end": 122.861617,
+      "start": 125.365017,
+      "end": 127.980851,
       "text": "The electrical disturbance was so strong that the"
     },
     {
-      "start": 122.881617,
-      "end": 125.436458,
+      "start": 128.001684,
+      "end": 130.662978,
       "text": "system could operate using currents induced by the"
     },
     {
-      "start": 125.456458,
-      "end": 126.658417,
+      "start": 130.683811,
+      "end": 131.935851,
       "text": "geomagnetic storm itself."
     },
     {
-      "start": 126.678417,
-      "end": 127.546417,
+      "start": 131.956684,
+      "end": 132.860851,
       "text": "Think about that."
     },
     {
-      "start": 128.010983,
-      "end": 130.604317,
+      "start": 133.344774,
+      "end": 136.046163,
       "text": "The Sun was interfering with technology millions of"
     },
     {
-      "start": 130.624317,
-      "end": 133.566094,
+      "start": 136.066997,
+      "end": 139.131348,
       "text": "kilometres away, and people were communicating through wires"
     },
     {
-      "start": 133.586094,
-      "end": 134.654983,
+      "start": 139.152182,
+      "end": 140.265607,
       "text": "powered by the storm."
     },
     {
-      "start": 134.674983,
-      "end": 137.966983,
+      "start": 140.286441,
+      "end": 143.715608,
       "text": "The event eventually became known as the Carrington Event."
     },
     {
-      "start": 137.986983,
-      "end": 140.798983,
+      "start": 143.736441,
+      "end": 146.665607,
       "text": "And it remains the most famous example of"
     },
     {
-      "start": 140.818983,
-      "end": 143.630983,
+      "start": 146.686441,
+      "end": 149.615608,
       "text": "an extreme solar storm in recorded history."
     },
     {
-      "start": 143.650983,
-      "end": 144.870983,
+      "start": 149.636441,
+      "end": 150.907274,
       "text": "But here's the problem."
     },
     {
-      "start": 144.890983,
-      "end": 147.174983,
+      "start": 150.928108,
+      "end": 153.307274,
       "text": "In 1859, the world barely depended on electricity."
     },
     {
-      "start": 147.194983,
-      "end": 149.886983,
+      "start": 153.328108,
+      "end": 156.132274,
       "text": "There were no power grids connecting entire countries."
     },
     {
-      "start": 149.906983,
-      "end": 150.966983,
+      "start": 156.153108,
+      "end": 157.257274,
       "text": "No smartphones."
     },
     {
-      "start": 150.986983,
-      "end": 151.814983,
+      "start": 157.278108,
+      "end": 158.140608,
       "text": "No internet."
     },
     {
-      "start": 151.834983,
-      "end": 153.254983,
+      "start": 158.161441,
+      "end": 159.640607,
       "text": "No GPS satellites."
     },
     {
-      "start": 153.274983,
-      "end": 157.158983,
+      "start": 159.661441,
+      "end": 163.707274,
       "text": "Now imagine the same kind of storm hitting Earth today."
     },
     {
-      "start": 157.178983,
-      "end": 160.398983,
+      "start": 163.728107,
+      "end": 167.082274,
       "text": "Our civilization depends on enormous electrical networks."
     },
     {
-      "start": 160.418983,
-      "end": 163.556317,
+      "start": 167.103108,
+      "end": 170.371163,
       "text": "When a powerful geomagnetic storm reaches Earth, changes"
     },
     {
-      "start": 163.576317,
-      "end": 166.41765,
+      "start": 170.391997,
+      "end": 173.351718,
       "text": "in the planet's magnetic field can induce unwanted"
     },
     {
-      "start": 166.43765,
-      "end": 168.686983,
+      "start": 173.372552,
+      "end": 175.715608,
       "text": "electrical currents in long power lines."
     },
     {
-      "start": 168.706983,
-      "end": 173.230983,
+      "start": 175.736441,
+      "end": 180.448941,
       "text": "These currents can interfere with transformers and other equipment."
     },
     {
-      "start": 173.250983,
-      "end": 174.846983,
+      "start": 180.469774,
+      "end": 182.132274,
       "text": "And this isn't just theoretical."
     },
     {
-      "start": 174.866983,
-      "end": 177.516522,
+      "start": 182.153108,
+      "end": 184.913043,
       "text": "In March 1989, a much less extreme geomagnetic"
     },
     {
-      "start": 177.536522,
-      "end": 180.630983,
+      "start": 184.933877,
+      "end": 188.157274,
       "text": "storm caused Canada's Hydro-Qu\u00e9bec power grid to collapse."
     },
     {
-      "start": 180.650983,
-      "end": 184.742983,
+      "start": 188.178108,
+      "end": 192.440607,
       "text": "Within roughly 90 seconds, millions of people lost electricity."
     },
     {
-      "start": 184.762983,
-      "end": 187.896552,
+      "start": 192.461441,
+      "end": 195.725575,
       "text": "Around six million people were affected, and the"
     },
     {
-      "start": 187.916552,
-      "end": 190.486983,
+      "start": 195.746408,
+      "end": 198.423941,
       "text": "blackout lasted approximately nine hours."
     },
     {
-      "start": 190.506983,
-      "end": 193.426352,
+      "start": 198.444774,
+      "end": 201.485783,
       "text": "Now consider what a storm comparable to the"
     },
     {
-      "start": 193.446352,
-      "end": 194.782983,
+      "start": 201.506617,
+      "end": 202.898941,
       "text": "1859 event could do."
     },
     {
-      "start": 194.802983,
-      "end": 197.910983,
+      "start": 202.919774,
+      "end": 206.157274,
       "text": "Satellites could experience disruptions or damage."
     },
     {
-      "start": 197.930983,
-      "end": 200.326983,
+      "start": 206.178108,
+      "end": 208.673941,
       "text": "GPS signals could become unreliable."
     },
     {
-      "start": 200.858334,
-      "end": 202.822334,
+      "start": 209.227431,
+      "end": 211.273264,
       "text": "Radio communication could be interrupted."
     },
     {
-      "start": 202.842334,
-      "end": 206.866845,
+      "start": 211.294098,
+      "end": 215.486297,
       "text": "Electrical grids could experience dangerous currents, potentially damaging"
     },
     {
-      "start": 206.886845,
-      "end": 209.382334,
+      "start": 215.50713,
+      "end": 218.106597,
       "text": "transformers and causing widespread blackouts."
     },
     {
-      "start": 209.402334,
-      "end": 212.379218,
+      "start": 218.127431,
+      "end": 221.228352,
       "text": "And if major transformers were damaged, replacing them"
     },
     {
-      "start": 212.399218,
-      "end": 213.974334,
+      "start": 221.249185,
+      "end": 222.889931,
       "text": "wouldn't necessarily be quick."
     },
     {
-      "start": 213.994334,
-      "end": 217.29319,
+      "start": 222.910764,
+      "end": 226.347073,
       "text": "Some are enormous, specialised machines that cannot simply"
     },
     {
-      "start": 217.31319,
-      "end": 219.254334,
+      "start": 226.367907,
+      "end": 228.389931,
       "text": "be picked up from a nearby shop."
     },
     {
-      "start": 219.274334,
-      "end": 222.659486,
+      "start": 228.410764,
+      "end": 231.936965,
       "text": "Power failures could then affect water supplies, transport,"
     },
     {
-      "start": 222.679486,
-      "end": 225.342334,
+      "start": 231.957798,
+      "end": 234.731597,
       "text": "communications, hospitals and financial systems."
     },
     {
-      "start": 225.362334,
-      "end": 227.510334,
+      "start": 234.752431,
+      "end": 236.989931,
       "text": "Not because the Sun had destroyed the planet."
     },
     {
-      "start": 227.530334,
-      "end": 229.781509,
+      "start": 237.010764,
+      "end": 239.355738,
       "text": "But because so many parts of modern life"
     },
     {
-      "start": 229.801509,
-      "end": 232.006334,
+      "start": 239.376572,
+      "end": 241.673264,
       "text": "depend on electricity working continuously."
     },
     {
-      "start": 232.026334,
-      "end": 233.950334,
+      "start": 241.694097,
+      "end": 243.698264,
       "text": "And there is another frightening detail."
     },
     {
-      "start": 233.970334,
-      "end": 236.486334,
+      "start": 243.719098,
+      "end": 246.339931,
       "text": "We cannot stop these solar eruptions from happening."
     },
     {
-      "start": 236.506334,
-      "end": 238.624254,
+      "start": 246.360764,
+      "end": 248.566931,
       "text": "But we can monitor the Sun, detect incoming"
     },
     {
-      "start": 238.644254,
-      "end": 241.726334,
+      "start": 248.587764,
+      "end": 251.798264,
       "text": "eruptions and sometimes provide warnings before they reach Earth."
     },
     {
-      "start": 241.746334,
-      "end": 245.150334,
+      "start": 251.819097,
+      "end": 255.364931,
       "text": "Power companies and satellite operators can take protective measures."
     },
     {
-      "start": 245.170334,
-      "end": 247.404246,
+      "start": 255.385764,
+      "end": 257.712757,
       "text": "The goal is to reduce the damage before"
     },
     {
-      "start": 247.424246,
-      "end": 248.390334,
+      "start": 257.73359,
+      "end": 258.739931,
       "text": "the storm arrives."
     },
     {
-      "start": 248.410334,
-      "end": 250.408633,
+      "start": 258.760764,
+      "end": 260.842326,
       "text": "Because the Sun isn't just a giant ball"
     },
     {
-      "start": 250.428633,
-      "end": 252.126334,
+      "start": 260.863159,
+      "end": 262.631597,
       "text": "of light that makes life possible."
     },
     {
-      "start": 252.146334,
-      "end": 254.560302,
+      "start": 262.652431,
+      "end": 265.166981,
       "text": "It is also an incredibly powerful star capable"
     },
     {
-      "start": 254.580302,
-      "end": 257.702334,
+      "start": 265.187814,
+      "end": 268.439931,
       "text": "of disturbing the technology we have built around our planet."
     },
     {
-      "start": 257.722334,
-      "end": 259.873162,
+      "start": 268.460764,
+      "end": 270.70121,
       "text": "And the next time you see a beautiful"
     },
     {
-      "start": 259.893162,
-      "end": 262.374334,
+      "start": 270.722043,
+      "end": 273.306598,
       "text": "photograph of glowing northern lights, remember:"
     },
     {
-      "start": 262.9022,
-      "end": 265.132741,
+      "start": 273.856458,
+      "end": 276.179938,
       "text": "That same cosmic force can create one of"
     },
     {
-      "start": 265.152741,
-      "end": 266.7862,
+      "start": 276.200772,
+      "end": 277.902292,
       "text": "nature's most beautiful displays..."
     },
     {
-      "start": 266.8062,
-      "end": 269.621248,
+      "start": 277.923125,
+      "end": 280.855467,
       "text": "Or one of the most serious technological emergencies"
     },
     {
-      "start": 269.641248,
-      "end": 270.6902,
+      "start": 280.8763,
+      "end": 281.968958,
       "text": "humanity could face."
     }
   ],
   "captionTiming": "Dynamic-programmed measured pause boundaries per paragraph, then word weights; not forced phonetic alignment",
-  "voiceoverSha256": "96a46bd4e045a88331bae8c05dc46c913f5a813662ef18f011afca3b6f6efc9e",
+  "voiceoverSha256": "9563838ee75050621eda2cd89e0dbb09ce8ec2e74d40a9828f856758e978fda1",
   "segments": [
     {
       "index": 0,
-      "start": 0.392,
-      "end": 6.824,
+      "start": 0.408333,
+      "end": 7.108333,
       "text": "One morning, the Sun unleashed an explosion so powerful that it sent electricity surging through wires thousands of kilometres away.",
       "take": 1
     },
     {
       "index": 1,
-      "start": 6.824,
-      "end": 8.68,
+      "start": 7.108333,
+      "end": 9.041667,
       "text": "Telegraph machines began sparking.",
       "take": 1
     },
     {
       "index": 2,
-      "start": 8.68,
-      "end": 10.904,
+      "start": 9.041667,
+      "end": 11.358333,
       "text": "Some operators received electric shocks.",
       "take": 1
     },
     {
       "index": 3,
-      "start": 10.904,
-      "end": 18.408,
+      "start": 11.358333,
+      "end": 19.175,
       "text": "And in certain offices, the equipment continued transmitting messages even after its batteries had been disconnected.",
       "take": 1
     },
     {
       "index": 4,
-      "start": 18.408,
-      "end": 20.952,
+      "start": 19.175,
+      "end": 21.825,
       "text": "But this wasn't happening during a science-fiction movie.",
       "take": 1
     },
     {
       "index": 5,
-      "start": 20.952,
-      "end": 23.328,
+      "start": 21.825,
+      "end": 24.3,
       "text": "It was happening in 1859.",
       "take": 1
     },
     {
       "index": 6,
-      "start": 23.328,
-      "end": 24.792,
+      "start": 24.3,
+      "end": 25.825,
       "text": "And the terrifying part?",
       "take": 1
     },
     {
       "index": 7,
-      "start": 24.792,
-      "end": 33.192,
+      "start": 25.825,
+      "end": 34.575,
       "text": "If a solar storm of similar strength struck Earth today, it could threaten the electrical systems, satellites and communication networks that keep modern civilization running.",
       "take": 1
     },
     {
       "index": 8,
-      "start": 33.192,
-      "end": 35.408,
+      "start": 34.575,
+      "end": 36.883333,
       "text": "It all began with a man looking at the Sun.",
       "take": 1
     },
     {
       "index": 9,
-      "start": 35.408,
-      "end": 43.584,
+      "start": 36.883333,
+      "end": 45.4,
       "text": "On September 1, 1859, British astronomer Richard Carrington was observing a group of dark spots on the Sun through a projected telescope image.",
       "take": 1
     },
     {
       "index": 10,
-      "start": 43.584,
-      "end": 47.304,
+      "start": 45.4,
+      "end": 49.275,
       "text": "Suddenly, two brilliant patches of white light appeared on its surface.",
       "take": 1
     },
     {
       "index": 11,
-      "start": 47.304,
-      "end": 50.368,
+      "start": 49.275,
+      "end": 52.466667,
       "text": "They stood out brilliantly against the Sun's projected image.",
       "take": 1
     },
     {
       "index": 12,
-      "start": 50.368,
-      "end": 53.736,
+      "start": 52.466667,
+      "end": 55.975,
       "text": "He had witnessed something extraordinary: a massive solar flare.",
       "take": 1
     },
     {
       "index": 13,
-      "start": 53.736,
-      "end": 56.272,
+      "start": 55.975,
+      "end": 58.616667,
       "text": "But he had no idea what was coming towards Earth.",
       "take": 1
     },
     {
       "index": 14,
-      "start": 56.272,
-      "end": 60.504,
+      "start": 58.616667,
+      "end": 63.025,
       "text": "The following day, our planet was hit by an enormous geomagnetic storm.",
       "take": 1
     },
     {
       "index": 15,
-      "start": 60.504,
-      "end": 66.152,
+      "start": 63.025,
+      "end": 68.908333,
       "text": "A huge eruption of solar material had travelled through space and slammed into Earth's magnetic environment.",
       "take": 1
     },
     {
       "index": 16,
-      "start": 66.670417,
-      "end": 70.414417,
+      "start": 69.448351,
+      "end": 73.348351,
       "text": "And the consequences were unlike anything people had experienced before.",
       "take": 2
     },
     {
       "index": 17,
-      "start": 70.414417,
-      "end": 75.038417,
+      "start": 73.348351,
+      "end": 78.165018,
       "text": "Across the world, the night sky began glowing with extraordinary colours.",
       "take": 2
     },
     {
       "index": 18,
-      "start": 75.038417,
-      "end": 79.470417,
+      "start": 78.165018,
+      "end": 82.781684,
       "text": "Brilliant red and green auroras appeared in places where they were almost never seen.",
       "take": 2
     },
     {
       "index": 19,
-      "start": 79.470417,
-      "end": 83.654417,
+      "start": 82.781684,
+      "end": 87.140017,
       "text": "People in parts of the Caribbean and other tropical regions could see the sky illuminated.",
       "take": 2
     },
     {
       "index": 20,
-      "start": 83.654417,
-      "end": 87.118417,
+      "start": 87.140017,
+      "end": 90.748351,
       "text": "Some witnesses reportedly thought morning had arrived in the middle of the night.",
       "take": 2
     },
     {
       "index": 21,
-      "start": 87.118417,
-      "end": 94.406417,
+      "start": 90.748351,
+      "end": 98.340018,
       "text": "But while people were looking up at this beautiful display, something much more dangerous was happening on the ground.",
       "take": 2
     },
     {
       "index": 22,
-      "start": 94.406417,
-      "end": 97.782417,
+      "start": 98.340018,
+      "end": 101.856684,
       "text": "The telegraph was the world's communication network.",
       "take": 2
     },
     {
       "index": 23,
-      "start": 97.782417,
-      "end": 100.758417,
+      "start": 101.856684,
+      "end": 104.956684,
       "text": "Messages travelled through long wires connecting cities and countries.",
       "take": 2
     },
     {
       "index": 24,
-      "start": 100.758417,
-      "end": 103.398417,
+      "start": 104.956684,
+      "end": 107.706684,
       "text": "And suddenly, these systems began behaving strangely.",
       "take": 2
     },
     {
       "index": 25,
-      "start": 103.398417,
-      "end": 105.982417,
+      "start": 107.706684,
+      "end": 110.398351,
       "text": "Electric currents surged through telegraph lines.",
       "take": 2
     },
     {
       "index": 26,
-      "start": 105.982417,
-      "end": 110.566417,
+      "start": 110.398351,
+      "end": 115.173351,
       "text": "Equipment sparked. Operators reported shocks. Some stations experienced fires.",
       "take": 2
     },
     {
       "index": 27,
-      "start": 110.566417,
-      "end": 112.758417,
+      "start": 115.173351,
+      "end": 117.456684,
       "text": "Then came one of the strangest incidents.",
       "take": 2
     },
     {
       "index": 28,
-      "start": 112.758417,
-      "end": 120.350417,
+      "start": 117.456684,
+      "end": 125.365017,
       "text": "In Boston, telegraph operators discovered that they could still communicate with Portland, Maine, even after disconnecting their batteries.",
       "take": 2
     },
     {
       "index": 29,
-      "start": 120.350417,
-      "end": 126.678417,
+      "start": 125.365017,
+      "end": 131.956684,
       "text": "The electrical disturbance was so strong that the system could operate using currents induced by the geomagnetic storm itself.",
       "take": 2
     },
     {
       "index": 30,
-      "start": 126.678417,
-      "end": 127.566417,
+      "start": 131.956684,
+      "end": 132.881684,
       "text": "Think about that.",
       "take": 2
     },
     {
       "index": 31,
-      "start": 128.010983,
-      "end": 134.674983,
+      "start": 133.344774,
+      "end": 140.286441,
       "text": "The Sun was interfering with technology millions of kilometres away, and people were communicating through wires powered by the storm.",
       "take": 3
     },
     {
       "index": 32,
-      "start": 134.674983,
-      "end": 137.986983,
+      "start": 140.286441,
+      "end": 143.736441,
       "text": "The event eventually became known as the Carrington Event.",
       "take": 3
     },
     {
       "index": 33,
-      "start": 137.986983,
-      "end": 143.650983,
+      "start": 143.736441,
+      "end": 149.636441,
       "text": "And it remains the most famous example of an extreme solar storm in recorded history.",
       "take": 3
     },
     {
       "index": 34,
-      "start": 143.650983,
-      "end": 144.890983,
+      "start": 149.636441,
+      "end": 150.928108,
       "text": "But here's the problem.",
       "take": 3
     },
     {
       "index": 35,
-      "start": 144.890983,
-      "end": 147.194983,
+      "start": 150.928108,
+      "end": 153.328108,
       "text": "In 1859, the world barely depended on electricity.",
       "take": 3
     },
     {
       "index": 36,
-      "start": 147.194983,
-      "end": 149.906983,
+      "start": 153.328108,
+      "end": 156.153108,
       "text": "There were no power grids connecting entire countries.",
       "take": 3
     },
     {
       "index": 37,
-      "start": 149.906983,
-      "end": 150.986983,
+      "start": 156.153108,
+      "end": 157.278108,
       "text": "No smartphones.",
       "take": 3
     },
     {
       "index": 38,
-      "start": 150.986983,
-      "end": 151.834983,
+      "start": 157.278108,
+      "end": 158.161441,
       "text": "No internet.",
       "take": 3
     },
     {
       "index": 39,
-      "start": 151.834983,
-      "end": 153.274983,
+      "start": 158.161441,
+      "end": 159.661441,
       "text": "No GPS satellites.",
       "take": 3
     },
     {
       "index": 40,
-      "start": 153.274983,
-      "end": 157.178983,
+      "start": 159.661441,
+      "end": 163.728107,
       "text": "Now imagine the same kind of storm hitting Earth today.",
       "take": 3
     },
     {
       "index": 41,
-      "start": 157.178983,
-      "end": 160.418983,
+      "start": 163.728107,
+      "end": 167.103108,
       "text": "Our civilization depends on enormous electrical networks.",
       "take": 3
     },
     {
       "index": 42,
-      "start": 160.418983,
-      "end": 168.706983,
+      "start": 167.103108,
+      "end": 175.736441,
       "text": "When a powerful geomagnetic storm reaches Earth, changes in the planet's magnetic field can induce unwanted electrical currents in long power lines.",
       "take": 3
     },
     {
       "index": 43,
-      "start": 168.706983,
-      "end": 173.250983,
+      "start": 175.736441,
+      "end": 180.469774,
       "text": "These currents can interfere with transformers and other equipment.",
       "take": 3
     },
     {
       "index": 44,
-      "start": 173.250983,
-      "end": 174.866983,
+      "start": 180.469774,
+      "end": 182.153108,
       "text": "And this isn't just theoretical.",
       "take": 3
     },
     {
       "index": 45,
-      "start": 174.866983,
-      "end": 180.650983,
+      "start": 182.153108,
+      "end": 188.178108,
       "text": "In March 1989, a much less extreme geomagnetic storm caused Canada's Hydro-Qu\u00e9bec power grid to collapse.",
       "take": 3
     },
     {
       "index": 46,
-      "start": 180.650983,
-      "end": 184.762983,
+      "start": 188.178108,
+      "end": 192.461441,
       "text": "Within roughly 90 seconds, millions of people lost electricity.",
       "take": 3
     },
     {
       "index": 47,
-      "start": 184.762983,
-      "end": 190.506983,
+      "start": 192.461441,
+      "end": 198.444774,
       "text": "Around six million people were affected, and the blackout lasted approximately nine hours.",
       "take": 3
     },
     {
       "index": 48,
-      "start": 190.506983,
-      "end": 194.802983,
+      "start": 198.444774,
+      "end": 202.919774,
       "text": "Now consider what a storm comparable to the 1859 event could do.",
       "take": 3
     },
     {
       "index": 49,
-      "start": 194.802983,
-      "end": 197.930983,
+      "start": 202.919774,
+      "end": 206.178108,
       "text": "Satellites could experience disruptions or damage.",
       "take": 3
     },
     {
       "index": 50,
-      "start": 197.930983,
-      "end": 200.346983,
+      "start": 206.178108,
+      "end": 208.694774,
       "text": "GPS signals could become unreliable.",
       "take": 3
     },
     {
       "index": 51,
-      "start": 200.858334,
-      "end": 202.842334,
+      "start": 209.227431,
+      "end": 211.294098,
       "text": "Radio communication could be interrupted.",
       "take": 4
     },
     {
       "index": 52,
-      "start": 202.842334,
-      "end": 209.402334,
+      "start": 211.294098,
+      "end": 218.127431,
       "text": "Electrical grids could experience dangerous currents, potentially damaging transformers and causing widespread blackouts.",
       "take": 4
     },
     {
       "index": 53,
-      "start": 209.402334,
-      "end": 213.994334,
+      "start": 218.127431,
+      "end": 222.910764,
       "text": "And if major transformers were damaged, replacing them wouldn't necessarily be quick.",
       "take": 4
     },
     {
       "index": 54,
-      "start": 213.994334,
-      "end": 219.274334,
+      "start": 222.910764,
+      "end": 228.410764,
       "text": "Some are enormous, specialised machines that cannot simply be picked up from a nearby shop.",
       "take": 4
     },
     {
       "index": 55,
-      "start": 219.274334,
-      "end": 225.362334,
+      "start": 228.410764,
+      "end": 234.752431,
       "text": "Power failures could then affect water supplies, transport, communications, hospitals and financial systems.",
       "take": 4
     },
     {
       "index": 56,
-      "start": 225.362334,
-      "end": 227.530334,
+      "start": 234.752431,
+      "end": 237.010764,
       "text": "Not because the Sun had destroyed the planet.",
       "take": 4
     },
     {
       "index": 57,
-      "start": 227.530334,
-      "end": 232.026334,
+      "start": 237.010764,
+      "end": 241.694097,
       "text": "But because so many parts of modern life depend on electricity working continuously.",
       "take": 4
     },
     {
       "index": 58,
-      "start": 232.026334,
-      "end": 233.970334,
+      "start": 241.694097,
+      "end": 243.719098,
       "text": "And there is another frightening detail.",
       "take": 4
     },
     {
       "index": 59,
-      "start": 233.970334,
-      "end": 236.506334,
+      "start": 243.719098,
+      "end": 246.360764,
       "text": "We cannot stop these solar eruptions from happening.",
       "take": 4
     },
     {
       "index": 60,
-      "start": 236.506334,
-      "end": 241.746334,
+      "start": 246.360764,
+      "end": 251.819097,
       "text": "But we can monitor the Sun, detect incoming eruptions and sometimes provide warnings before they reach Earth.",
       "take": 4
     },
     {
       "index": 61,
-      "start": 241.746334,
-      "end": 245.170334,
+      "start": 251.819097,
+      "end": 255.385764,
       "text": "Power companies and satellite operators can take protective measures.",
       "take": 4
     },
     {
       "index": 62,
-      "start": 245.170334,
-      "end": 248.410334,
+      "start": 255.385764,
+      "end": 258.760764,
       "text": "The goal is to reduce the damage before the storm arrives.",
       "take": 4
     },
     {
       "index": 63,
-      "start": 248.410334,
-      "end": 252.146334,
+      "start": 258.760764,
+      "end": 262.652431,
       "text": "Because the Sun isn't just a giant ball of light that makes life possible.",
       "take": 4
     },
     {
       "index": 64,
-      "start": 252.146334,
-      "end": 257.722334,
+      "start": 262.652431,
+      "end": 268.460764,
       "text": "It is also an incredibly powerful star capable of disturbing the technology we have built around our planet.",
       "take": 4
     },
     {
       "index": 65,
-      "start": 257.722334,
-      "end": 262.394334,
+      "start": 268.460764,
+      "end": 273.327431,
       "text": "And the next time you see a beautiful photograph of glowing northern lights, remember:",
       "take": 4
     },
     {
       "index": 66,
-      "start": 262.9022,
-      "end": 266.8062,
+      "start": 273.856458,
+      "end": 277.923125,
       "text": "That same cosmic force can create one of nature's most beautiful displays...",
       "take": 5
     },
     {
       "index": 67,
-      "start": 266.8062,
-      "end": 270.7102,
+      "start": 277.923125,
+      "end": 281.989792,
       "text": "Or one of the most serious technological emergencies humanity could face.",
       "take": 5
     }
   ],
   "tempo": {
-    "factor": 1.25,
-    "filter": "atempo=1.25",
+    "factor": 1.2,
+    "filter": "atempo=1.2",
     "pitchPreserved": true,
     "originalDuration": 339.625,
     "source": "Five unchanged approved voice-04 MP3 takes, assembled and pause-aligned before tempo change",
-    "framePaddingSeconds": 0.008333333333325754
+    "framePaddingSeconds": 0.020833333333314386
   }
 }
