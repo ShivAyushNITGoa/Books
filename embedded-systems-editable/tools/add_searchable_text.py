@@ -82,58 +82,9 @@ def main():
     content = parse_supplement_content()
     count = 0
 
-    # ---- Add invisible searchable text to supplement pages ----
-    for supp_num in sorted(content.keys()):
-        key = f's{supp_num:02d}'
-        if key not in mapping:
-            # Try non-padded variant for robustness
-            key = f's{supp_num}'
-            if key not in mapping:
-                continue
-        pdf_pno = mapping[key]
-        if pdf_pno > len(doc):
-            continue
-        pg = doc[pdf_pno - 1]
-
-        data = content[supp_num]
-        title = data['title']
-
-        # Build searchable text lines from the content
-        lines = [
-            f"Deep Analysis Supplement",
-            f"Chapter {supp_num}",
-            title,
-            "Formal Model",
-            strip_latex(data['formal']),
-            "Quantitative Analysis",
-            strip_latex(data['analysis']),
-            "Worked Example",
-            strip_latex(data['example']),
-            "Key Takeaways",
-        ]
-
-        # Add takeaways as individual lines
-        for takeaway in data['takeaways']:
-            lines.append(strip_latex(takeaway))
-
-        # Add text as invisible white at small font, wrapping if needed
-        y = 20
-        for line in lines:
-            # Truncate very long lines to keep within page width
-            if len(line) > 120:
-                line = line[:120]
-            pg.insert_text(
-                (30, y),
-                line,
-                fontname='hebo',
-                fontsize=5,
-                color=(1, 1, 1),  # white = invisible on white background
-            )
-            y += 7
-            # Page height is 842; keep within bounds
-            if y > 830:
-                break
-        count += 1
+    # ---- Supplement pages now have visible vector text overlays ----
+    # (overlay_supplement_text.py), so no invisible searchable text is
+    # needed there. The text is already searchable as real vector text.
 
     # ---- Add invisible searchable text to cover page (page 1) ----
     if len(doc) >= 1:

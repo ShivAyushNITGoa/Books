@@ -270,28 +270,9 @@ def draw_supplement_bg(num, formal, analysis, example, takeaways):
     pg.insert_text((48, DIAG_TOP + 12), "STEP-BY-STEP BLOCK DIAGRAM",
                    fontname='hebo', fontsize=7, color=NAVY)
 
-    # Section text (drawn into the PNG, no LaTeX math needed)
-    text_x = 50
-    text_w = 490
-    # Box1 FORMAL MODEL: text area y 613-685
-    draw_wrapped_text(pg, formal, text_x, BOX1_TOP + 24, text_w, TEXT_FS, TEXT_LH, TEXT_DARK)
-    # Box2 ANALYSIS: text area y 513-585
-    draw_wrapped_text(pg, analysis, text_x, BOX2_TOP + 24, text_w, TEXT_FS, TEXT_LH, TEXT_DARK)
-    # Box3 WORKED EXAMPLE: text area y 413-485
-    draw_wrapped_text(pg, example, text_x, BOX3_TOP + 24, text_w, TEXT_FS, TEXT_LH, TEXT_DARK)
-    # Box4 KEY TAKEAWAYS: bullet items, text area y 313-385
-    tk_text = "\n".join("* " + item for item in takeaways)
-    # Draw each bullet line
-    tk_y = BOX4_TOP + 24
-    for item in takeaways:
-        pg.insert_text((text_x, tk_y), "*", fontname='hebo', fontsize=TEXT_FS, color=TEAL_DK)
-        item_lines = wrap_text_simple(item, text_w - 12, TEXT_FS)
-        for j, il in enumerate(item_lines):
-            if j == 0:
-                pg.insert_text((text_x + 10, tk_y), il, fontname='helv', fontsize=TEXT_FS, color=TEXT_DARK)
-            else:
-                pg.insert_text((text_x + 10, tk_y), il, fontname='helv', fontsize=TEXT_FS, color=TEXT_DARK)
-            tk_y += TEXT_LH
+    # Section text — drawn as vector overlays post-build
+    # (overlay_supplement_text.py) for crisp, selectable text at any zoom.
+    # The PNG provides only the section box backgrounds and labels.
 
     # Footer: white background with thin teal accent strip (matches content pages)
     pg.draw_rect(fitz.Rect(0, 810, 595.276, 842), color=None, fill=WHITE, width=0)

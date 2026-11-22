@@ -48,6 +48,16 @@ try {
 } catch (e) {
   console.warn('supplement diagram overlay post-processing skipped:', e.message);
 }
+// Post-process the PDF to draw supplement-page section text as vector
+// overlays. Supplement PNGs now contain only section box backgrounds and
+// labels; the text (formal model, analysis, worked example, takeaways)
+// is drawn here as crisp, selectable vector text with LaTeX math
+// converted to readable plain text.
+try {
+  execSync('PYTHONPATH=/tmp/book-audit-deps/lib/python3.11/site-packages python3 tools/overlay_supplement_text.py', { stdio: 'inherit' });
+} catch (e) {
+  console.warn('supplement text overlay post-processing skipped:', e.message);
+}
 // Post-process the PDF to add bookmarks (outline) and document metadata.
 // A 407-page technical book needs navigable bookmarks for a good reader
 // experience. This scans the built PDF, detects module/chapter/reference
