@@ -1,0 +1,83 @@
+{
+  "file": "carrington-event-narrated-landscape-720p.mp4",
+  "bytes": 94689849,
+  "sha256": "693583df47348283ea4ec6c3cf53382911d0cfc9230f873891a87786d296f4d4",
+  "width": 1280,
+  "height": 720,
+  "fps": 24.0,
+  "decodedFrames": 6793,
+  "adjacentFramePairs": 6792,
+  "analysisResolution": [
+    640,
+    360
+  ],
+  "allFrameAtlasPages": 38,
+  "framesPerAtlas": 180,
+  "overviewFrames": 114,
+  "overviewStepFrames": 60,
+  "adjacentMAD": {
+    "n": 6792,
+    "min": 0.036571180555555555,
+    "median": 3.1302256944444444,
+    "p95": 12.885901475694443,
+    "max": 60.251015625
+  },
+  "environmentProxyTranslationPixels": {
+    "n": 5717,
+    "min": 0.006625355552395097,
+    "median": 1.252941806473287,
+    "p95": 15.457268147916112,
+    "max": 98.20811876029363
+  },
+  "reliableProxyPairs": 5717,
+  "largeChangeCandidates": [
+    {
+      "frame": 141,
+      "seconds": 5.875
+    },
+    {
+      "frame": 2629,
+      "seconds": 109.54166666666667
+    },
+    {
+      "frame": 2636,
+      "seconds": 109.83333333333333
+    },
+    {
+      "frame": 2637,
+      "seconds": 109.875
+    },
+    {
+      "frame": 3817,
+      "seconds": 159.04166666666666
+    },
+    {
+      "frame": 4953,
+      "seconds": 206.375
+    },
+    {
+      "frame": 5071,
+      "seconds": 211.29166666666666
+    },
+    {
+      "frame": 5077,
+      "seconds": 211.54166666666666
+    },
+    {
+      "frame": 6095,
+      "seconds": 253.95833333333334
+    },
+    {
+      "frame": 6104,
+      "seconds": 254.33333333333334
+    }
+  ],
+  "nearBlackFrames": [],
+  "caveats": [
+    "Native 1280\u00d7720 file analysed at aspect-correct 640\u00d7360.",
+    "Feature flow includes parallax, moving objects and screen graphics; not a recovered 3D camera.",
+    "No direct speed-ratio comparison to distorted portrait-reference diagnostic images is claimed.",
+    "Thresholded image-change candidates are prompts for review, not cut detection certification.",
+    "Every frame has a diagnostic and atlas thumbnail; not every-frame native-resolution human inspection."
+  ]
+}

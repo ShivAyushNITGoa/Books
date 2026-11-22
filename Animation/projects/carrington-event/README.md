@@ -1,8 +1,8 @@
 # The Carrington Event — city / office / Earth revision
 
-## Current revision: export pending
+## Current revision: completed export
 
-Latest review requested road/building collision repairs, chairs for telegraph operators, a cleaner display, a high-resolution Earth, expanded cities, better offices and more detailed transmission infrastructure. **The newly revised complete video is not exported yet.** The preceding 1.2× film is preserved at `50c0b36` and in an ignored local archive; it is not this revision.
+Latest review requested road/building collision repairs, chairs for telegraph operators, a cleaner display, a high-resolution Earth, expanded cities, better offices and more detailed transmission infrastructure. **[Watch / download the complete revised video](delivery/carrington-event-narrated-landscape-720p.mp4)** — 94,689,849 bytes. Full A/V decode and all-frame diagnostics passed; see [QA](delivery/QA.json), [frame audit](delivery/FRAME_AUDIT.json) and [review scope](delivery/REVIEW.md). The preceding 1.2× film is preserved at `50c0b36` and in an ignored local archive; it is not this revision.
 
 Approved voice-04 is unchanged: **1.2× originals-first tempo, 283.041667 seconds, 6,793 native 1280×720 frames at 24 fps**, complete script and captions. No new narration, pitch change or omissions.
 
@@ -17,7 +17,7 @@ Approved voice-04 is unchanged: **1.2× originals-first tempo, 283.041667 second
 - **Grid:** bolted/braced tower footings, ladders, shield wires, bundled phases/spacers, switch bays, insulators, connected jumper terminals, cable trenches, cabinets, oil containment, bonding and additional transformer fittings. Not an engineering-certified switching or protection simulation.
 - Higher transformer-to-city departure avoids the earlier roof-level route. Core original audio, connected world, detailed ships and protected older projects remain unchanged.
 
-**56 project regressions pass at source preflight.** Fresh browser, still and temporal checks precede a full export. Automated checks and sampled review are not user aesthetic approval.
+**56 project tests, 52 kit tests and strict original integrity pass.** Final browser preflight passed 304 samples and 16 deterministic seeks without errors or detected issues. Native still and short temporal review preceded the full export; all 6,793 compressed frames and audio decoded successfully. Automated checks and sampled review are not user aesthetic approval.
 
 ## Reproduction
 

@@ -2,7 +2,7 @@
 
 The latest requested eight-point improvement round supersedes the preceding delivery. See the project README for implemented changes. Road collisions were traced to hospital/bank footprints crossing the 8-unit traffic road, plus contradictory cross-streets. Road reservations and lots now have a single shared contract. Seated support is a character/chair contract, not just a chair prop placed behind a standing rig.
 
-Approved original audio remains **1.2× / 6,793 frames / 283.041667 seconds**. New source has **56 project tests**. Actual native visual preflight, browser checks, full render and final A/V QA are still pending. The previous complete 1.2× video remains in history at `50c0b36`; do not label it as the new delivery.
+Approved original audio remains **1.2× / 6,793 frames / 283.041667 seconds**. New source has **56 project tests**. Native still/temporal preflight and final browser checks passed (304 states / 16 seeks / no errors or detected issues). The full film is exported, decoded and audited: 94,689,849 bytes / all 6,793 frames. Final compressed-file manual review scope is recorded in `delivery/REVIEW.md`. The previous complete 1.2× video remains in history at `50c0b36`; do not label it as the new delivery.
 
 ---
 
