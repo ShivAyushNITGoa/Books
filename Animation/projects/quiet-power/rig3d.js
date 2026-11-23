@@ -23,7 +23,7 @@ function eye(head,x,kind){
  const g=new THREE.Group();head.add(g);g.position.set(x,.075,.512);g.rotation.y=x*.35;
  const rx=kind==='B'?.115:.13, ry=kind==='B'?.085:.135;
  disc(g,0,0,0,rx,ry,INK);disc(g,0,0,.004,rx-.018,ry-.018,WHITE);
- disc(g,.015,-.006,.009,.039,.052,INK);disc(g,.026,.012,.013,.012,.016,WHITE);
+ const pupil=new THREE.Group();g.add(pupil);disc(pupil,.015,-.006,.009,.039,.052,INK);disc(pupil,.026,.012,.013,.012,.016,WHITE);g.userData.pupil=pupil;
  // Separate lids can squash for natural blinks without changing pupil geometry.
  return g;
 }
@@ -32,6 +32,8 @@ export function createFigure(who){
  const neck=segment(root,.065,INK),leftUpper=segment(root,.054,INK),leftLower=segment(root,.052,INK),rightUpper=segment(root,.054,INK),rightLower=segment(root,.052,INK);
  const leftThigh=segment(root,.064,INK),leftShin=segment(root,.058,INK),rightThigh=segment(root,.064,INK),rightShin=segment(root,.058,INK);
  const lh=sphere(root,0,0,0,.092,INK),rh=sphere(root,0,0,0,.092,INK);
+ const cuffL=outlinedSphere(root,0,0,0,.085,style.trim,[1.15,.9,1.15]),cuffR=outlinedSphere(root,0,0,0,.085,style.trim,[1.15,.9,1.15]);
+ const sleeveL=outlinedSphere(root,0,0,0,.12,style.shirt,[1,1.15,.8]),sleeveR=outlinedSphere(root,0,0,0,.12,style.shirt,[1,1.15,.8]);
  const lf=outlinedSphere(root,0,0,0,.12,style.shoe,[1.15,.58,1.55]),rf=outlinedSphere(root,0,0,0,.12,style.shoe,[1.15,.58,1.55]);
  // A simple shaped garment gives each person a readable silhouette and identity.
  const body=new THREE.Group();root.add(body);
@@ -51,14 +53,21 @@ export function createFigure(who){
  for(let y of [.05,-.10,-.25])sphere(body,0,y,surface(0,y)+.012,.023,INK);
  if(who==='A'){
   patch(-.20,-.035,.19,.29,style.trim);patch(.035,.20,.19,.29,style.trim);
-  patch(.13,.22,-.02,.07,0xd77d67);
+  patch(.13,.22,-.02,.07,0xd77d67);patch(.14,.21,.04,.055,style.trim);
+  patch(-.23,-.20,-.21,.12,0xe0866d);patch(.20,.23,-.21,.12,0xe0866d);
  }else if(who==='B'){
   patch(-.035,.035,-.15,.23,0x496e89);
   patch(-.20,-.045,.20,.29,WHITE);patch(.045,.20,.20,.29,WHITE);
+  patch(.14,.23,-.04,.07,0x5a9eb8);patch(.17,.185,.02,.10,0xf4d57d);
+  patch(-.22,-.205,-.22,.15,0x649eb5);patch(.205,.22,-.22,.15,0x649eb5);
  }else{
   patch(-.07,.07,.17,.26,WHITE);patch(-.05,.05,-.08,.12,0xd89359);
+  patch(-.14,-.11,.03,.20,0xb97a48);patch(.11,.14,.03,.20,0xb97a48);
+  patch(-.08,.08,-.16,-.11,0xf9e7a8);
  }
  const head=new THREE.Group();root.add(head);
+ // Ear silhouettes, dimensional even in side coverage.
+ for(const x of [-.52,.52]){outlinedSphere(head,x,-.04,.02,.12,WHITE,[.8,1,.75]);outlinedSphere(head,x*.99,-.04,.087,.04,0xe6c5ae,[.7,1,.35])}
  outlinedSphere(head,0,0,0,.56,WHITE,[1,.96,.88]);
  // Short wraparound hair cap, real volume rather than a flat camera billboard.
  const cap=new THREE.Mesh(new THREE.SphereGeometry(.566,32,18,0,Math.PI*2,0,1.13),mat(style.hair));cap.scale.set(1,.96,.88);head.add(cap);
@@ -68,10 +77,15 @@ export function createFigure(who){
   const fringe=outlinedSphere(head,.17,.34,.38,.13,style.hair,[1.6,.45,.4]);fringe.rotation.z=.14;
  }else{
   outlinedSphere(head,.37,.43,-.03,.17,style.hair,[1,1,1]);
+  const tie=new THREE.Mesh(new THREE.TorusGeometry(.12,.02,8,24),mat(0xe8b761));tie.position.set(.37,.43,.12);head.add(tie);
   outlinedSphere(head,-.29,.36,.32,.12,style.hair,[1.6,.45,.45]);
  }
  const eyes=[eye(head,-.17,who),eye(head,.17,who)];
- for(const x of [-.17,.17]){let brow=block(head,x,.25,.485,.19,.025,.025,style.hair);brow.rotation.z=(x<0?-.09:.09)*(who==='A'?1:-1)}
+ const brows=[];for(const x of [-.17,.17]){let brow=block(head,x,.21,.49,.17,.022,.02,style.hair);brow.rotation.z=(x<0?-.09:.09)*(who==='A'?1:-1);brows.push(brow)}
+ // Subtle cheek marks and hand-inked hair accents remain graphic, not shaded.
+ for(const x of [-.32,.32])disc(head,x,-.12,.392,.045,.018,0xf2d8cd);
+ stroke(head,[[-.22,.38,.355],[-.13,.42,.33],[-.03,.43,.32]],0x765b53,.008);
+ if(who==='C')for(const x of [-.54,.54]){const e=new THREE.Mesh(new THREE.TorusGeometry(.034,.009,6,16),mat(0xe7aa48));e.position.set(x,-.12,.12);head.add(e)}
  if(who==='C'){
   for(const x of [-.17,.17]){const glasses=new THREE.Mesh(new THREE.TorusGeometry(.15,.015,8,32),mat(INK));glasses.scale.y=.78;glasses.position.set(x,.075,.53);head.add(glasses)}
   block(head,0,.08,.535,.08,.022,.02,INK);
@@ -84,7 +98,7 @@ export function createFigure(who){
  const smile=stroke(head,[[-.11,-.20,.486],[-.05,-.235,.50],[.05,-.235,.50],[.11,-.20,.486]],INK,.012);
  const neutral=stroke(head,[[-.075,-.22,.492],[0,-.225,.503],[.075,-.22,.492]],INK,.011);
  const device=new THREE.Group();root.add(device);block(device,0,0,0,.29,.49,.07,INK);block(device,0,0,.04,.245,.42,.015,0xd8f3e8);block(device,0,.13,.05,.15,.015,.01,0x6a99a2);device.visible=false;
- root.userData={who,nodes:{body,neck,leftUpper,leftLower,rightUpper,rightLower,leftThigh,leftShin,rightThigh,rightShin,lh,rh,lf,rf,head,eyes,mouth,mouthShape,tongue,smile,neutral,device}};return root;
+ root.userData={who,nodes:{body,neck,leftUpper,leftLower,rightUpper,rightLower,leftThigh,leftShin,rightThigh,rightShin,lh,rh,lf,rf,cuffL,cuffR,sleeveL,sleeveR,head,eyes,brows,mouth,mouthShape,tongue,smile,neutral,device}};return root;
 }
 function point(mesh,p){mesh.position.set(...p)}
 export function poseFigure(root,{time=0,talk=false,listen=false,sit=false,phone=false,pointing=false,thinking=false,walking=false,boundary=false,look=0,viewAngle=0}={}){
@@ -95,7 +109,9 @@ export function poseFigure(root,{time=0,talk=false,listen=false,sit=false,phone=
  n.body.position.set(0,1.67-drop+bounce,0);placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
  n.head.position.set(...headPos);n.head.rotation.z=(thinking?-.12:listen?.06:0)+.025*Math.sin(time*1.8+(who==='A'?0:1));
  n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.65))+look*.06;
- const blink=Math.sin(time*.8+(who==='A'?0:who==='B'?2:4))>.993?.12:1;for(const eye of n.eyes)eye.scale.y=blink*(listen?.72:1);
+ const blink=Math.sin(time*.8+(who==='A'?0:who==='B'?2:4))>.993?.12:1;
+ for(const eye of n.eyes){eye.scale.y=blink*(listen?.72:1);eye.userData.pupil.position.x=.014*Math.sin(time*.8+look)}
+ n.brows.forEach((b,i)=>{b.position.y=.21+(thinking?.018:talk?.013*Math.sin(time*3):0);b.rotation.z=(i?1:-1)*(thinking?-.16:talk?.12:.05)});
  n.mouth.visible=talk;n.smile.visible=!talk&&!listen&&!thinking;n.neutral.visible=!talk&&(listen||thinking);n.mouth.scale.y=talk?.45+.55*Math.abs(Math.sin(time*7.3)):1;
  const stride=walking?Math.sin(time*7)*.45:0;
  const lk=sit?[-.16,.49,.37]:[-.18,.55,stride*.35],rk=sit?[.19,.49,.37]:[.18,.55,-stride*.35];
@@ -111,6 +127,8 @@ export function poseFigure(root,{time=0,talk=false,listen=false,sit=false,phone=
  if(phone){r=[.22,1.72-drop+bounce,.4];l=[-.12+.04*Math.sin(time*6),1.7-drop+bounce,.37]}
  const elbow=(s,h,side)=>[(s[0]+h[0])*.5+side*.10,(s[1]+h[1])*.5-.12,(s[2]+h[2])*.5];
  const le=elbow(ls,l,-1),re=elbow(rs,r,1);
+ point(n.sleeveL,ls);point(n.sleeveR,rs);
+ const near=(a,b)=>a.map((v,i)=>v*.18+b[i]*.82);point(n.cuffL,near(le,l));point(n.cuffR,near(re,r));
  placeSegment(n.leftUpper,ls,le);placeSegment(n.leftLower,le,l);point(n.lh,l);
  placeSegment(n.rightUpper,rs,re);placeSegment(n.rightLower,re,r);point(n.rh,r);
  n.device.visible=phone;if(phone)n.device.position.set(r[0],r[1]+.14,r[2]+.04);

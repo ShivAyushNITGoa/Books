@@ -12,14 +12,14 @@ The hook contrasts unfiltered self-justification with a listener whose contribut
 
 ## Cast and staging
 
-- **A:** coral-shirt stick figure with side-swept hair and large eyes, an expressive quick speaker. He is not a villain; he is learning to pause and set limits.
-- **B:** blue-shirt stick figure with short dark hair, tie and subtle stubble; listens and later contributes the solution.
-- **C:** yellow-shirt stick figure with a bun and round glasses, a coworker who gives the office a visible reaction and dialogue partner. Characters remain simplified stick figures throughout.
+- **A:** coral-shirt stick figure with side-swept hair, embroidered pocket, cuffs, animated brows and large eyes, an expressive quick speaker. He is not a villain; he is learning to pause and set limits.
+- **B:** blue-shirt stick figure with short dark hair, tie, a pocket pen and subtle stubble; listens and later contributes the solution.
+- **C:** yellow-shirt stick figure with a gold hair tie, earrings, bun and round glasses, a coworker who gives the office a visible reaction and dialogue partner. Characters remain simplified stick figures throughout.
 - The Hindi VO is narration. Character mouth movements are procedural acting, not word- or phoneme-synchronized dialogue. Bubble lines do not assert additional spoken text.
 
 ## Connected world
 
-The office, meeting room and studio are separate work spaces linked by a corridor; the corridor's glazed exit opens into a courtyard outside the same building. The recurring gold band, the view through windows and the courtyard's glass facade keep them recognizable as one place. The atrium is another shared indoor space. The home scene is a distinct place for the relationship example; it is not falsely presented as an adjoining office room. Edits imply travel; no uninterrupted physical trip is claimed between locations.
+The office, meeting room and studio are separate work spaces linked by a corridor; the corridor's glazed exit opens into a courtyard outside the same building. The recurring gold band, the view through windows and the courtyard's glass facade keep them recognizable as one place. The atrium is another shared indoor space. The home scene is a distinct place for the relationship example; it is not falsely presented as an adjoining office room. The office has a pinboard, books and mug; the meeting room has a clock, charts and shared papers; the studio has reference notes and storage; the corridor uses wayfinding; the atrium has plants and a runner; the courtyard has garden beds and a sky backdrop; the home has a rug, cushions and domestic details. Edits imply travel; no uninterrupted physical trip is claimed between locations.
 
 ## Camera and depth
 
@@ -27,7 +27,7 @@ The 26 editorial beats in \`storyboard.js\` each receive two moving perspective 
 
 ## Audio and editorial timing
 
-Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is ${manifest.duration.toFixed(3)} seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, cut flashes and hand-drawn-style action accents. Quiet synthesized pops, swishes, chimes, notifications and steps follow approximate editorial cues. SFX are on by default and may be muted; there is no music or polished sound mix. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
+Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is ${manifest.duration.toFixed(3)} seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, cut flashes and hand-drawn-style action accents. Seven external CC0 sound effects by Kenney (swishes, plucks, interface confirmations, a glass tap and a soft impact) follow approximate editorial cues. See \`sfx/README.md\` and \`sfx/sources.json\` for sources, hashes and transcodes. SFX are on by default and may be muted; there is no music or polished sound mix. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
 
 ## Coverage shot list
 

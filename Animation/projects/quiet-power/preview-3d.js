@@ -27,7 +27,7 @@ const entries=shots.map((shot,index)=>{
 document.querySelector('#shotHeading').textContent=`${shots.length} camera setups`;
 let active=-1,dragging=false,sfxOn=true;const effects=createEffects(shots);
 const fxButton=document.querySelector('#effects');
-fxButton.addEventListener('click',async()=>{sfxOn=!sfxOn;effects.setEnabled(sfxOn);fxButton.textContent=sfxOn?'SFX on':'SFX off';fxButton.setAttribute('aria-pressed',String(sfxOn));if(sfxOn&&!audio.paused)await effects.unlock()});
+fxButton.addEventListener('click',async()=>{sfxOn=!sfxOn;effects.setEnabled(sfxOn);fxButton.textContent=sfxOn?'SFX on':'SFX off';fxButton.setAttribute('aria-pressed',String(sfxOn));if(sfxOn&&!audio.paused){try{await effects.unlock()}catch(e){sfxOn=false;effects.setEnabled(false);fxButton.textContent='SFX off';fxButton.setAttribute('aria-pressed','false');status.textContent='Sound effects unavailable: '+e.message;status.classList.add('error')}}});
 function caption(text,alpha){if(!text)return;ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='#201d20e8';ctx.beginPath();ctx.roundRect(25,810,490,76,10);ctx.fill();ctx.font='700 25px NotoDeva, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f7ecda';ctx.fillText(text,270,849,448);ctx.restore()}
 function paint(time){
  const t=Math.min(Math.max(0,time),manifest.duration-.00001),shot=findCoverage(shots,t),index=shots.indexOf(shot);
@@ -39,12 +39,15 @@ function paint(time){
  drawVisualEffects(ctx,shot,t);
  const alpha=Math.min(1,(t-shot.beatStart)/.3,(shot.beatEnd-t)/.3);caption(shot.overlay,Math.max(0,alpha));
  const cutTime=t-shot.start;if(cutTime<.12&&index>0){ctx.fillStyle=`rgba(255,232,199,${.12*(1-cutTime/.12)})`;ctx.fillRect(0,0,540,960)}
- if(index!==active){if(active>=0)entries[active].classList.remove('active');entries[index].classList.add('active');active=index;status.textContent=`${shot.title} · ${shot.note}`}
+ if(index!==active){if(active>=0)entries[active].classList.remove('active');entries[index].classList.add('active');active=index;if(!status.classList.contains('error'))status.textContent=`${shot.title} · ${shot.note}`}
  seek.value=t;clock.textContent=`${format(t)} / ${format(manifest.duration)}`;
 }
 seek.addEventListener('input',()=>{dragging=true;paint(Number(seek.value))});seek.addEventListener('change',()=>{audio.currentTime=Number(seek.value);dragging=false});
-button.addEventListener('click',async()=>{if(audio.paused){try{if(sfxOn)await effects.unlock();effects.reset(audio.currentTime);await audio.play()}catch(e){status.textContent='Audio unavailable: '+e.message;status.classList.add('error')}}else audio.pause()});
+button.addEventListener('click',async()=>{if(audio.paused){
+ try{if(sfxOn)await effects.unlock()}catch(e){sfxOn=false;effects.setEnabled(false);fxButton.textContent='SFX off';fxButton.setAttribute('aria-pressed','false');status.textContent='Sound effects unavailable: '+e.message;status.classList.add('error')}
+ try{effects.reset(audio.currentTime);await audio.play()}catch(e){status.textContent='Narration unavailable: '+e.message;status.classList.add('error')}
+ }else audio.pause()});
 audio.addEventListener('seeking',()=>effects.reset());audio.addEventListener('seeked',()=>effects.reset(audio.currentTime));
-audio.addEventListener('play',()=>button.textContent='Pause');audio.addEventListener('pause',()=>button.textContent='Play');audio.addEventListener('error',()=>{status.textContent='Preview audio is missing or cannot be loaded.';status.classList.add('error')});audio.addEventListener('ended',()=>{button.textContent='Play';paint(manifest.duration-.001)});
+audio.addEventListener('play',()=>button.textContent='Pause');audio.addEventListener('pause',()=>{button.textContent='Play';effects.reset(audio.currentTime)});audio.addEventListener('error',()=>{status.textContent='Preview audio is missing or cannot be loaded.';status.classList.add('error')});audio.addEventListener('ended',()=>{button.textContent='Play';paint(manifest.duration-.001)});
 let last=0;function tick(now){if(!audio.paused&&!dragging&&now-last>50){effects.advance(audio.currentTime);paint(audio.currentTime);last=now}requestAnimationFrame(tick)}
 paint(0);requestAnimationFrame(tick);window.quietPreview={paint,shots,manifest,scene,camera,effects};window.ready=true;

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "whoosh-phaser-down-2",
+    "name": "Phaser down 2",
+    "category": "Whoosh",
+    "file": "whoosh-phaser-down-2.ogg",
+    "duration": 0.31,
+    "bytes": 6093,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/digital-audio",
+    "author": "Kenney",
+    "sha256": "0eaadbbc5c259cc89a1dfbb0c99b61ca07e08710d035cc9bfc805b68cb0bdc9e"
+  },
+  {
+    "id": "ui-pluck-2",
+    "name": "Pluck 2",
+    "category": "Interface",
+    "file": "ui-pluck-2.ogg",
+    "duration": 0.16,
+    "bytes": 6941,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "sha256": "c977fe249ff42d1c93a552b33abc13a8399df3879fa510475426e5c4bbac1da9"
+  },
+  {
+    "id": "ui-confirm-1",
+    "name": "Confirm 1",
+    "category": "Interface",
+    "file": "ui-confirm-1.ogg",
+    "duration": 0.29,
+    "bytes": 8968,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+    "id": "ui-select-3",
+    "name": "Select 3",
+    "category": "Interface",
+    "file": "ui-select-3.ogg",
+    "duration": 0.38,
+    "bytes": 6901,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "sha256": "9a612fd2f513d52a296906b41071c990f75defe56be3bee60d2d4e2423b51b8b"
+  },
+  {
+    "id": "ui-glass-2",
+    "name": "Glass tap 2",
+    "category": "Interface",
+    "file": "ui-glass-2.ogg",
+    "duration": 0.13,
+    "bytes": 4917,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "sha256": "08e972c73e53c91d6d310e107e80db60edce78ae47225889a028e628a6f3da49"
+  },
+  {
+    "id": "impact-soft-thud-1",
+    "name": "Soft thud 1",
+    "category": "Impact",
+    "file": "impact-soft-thud-1.ogg",
+    "duration": 0.51,
+    "bytes": 6570,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1"
+  },
+  {
+    "id": "ui-open-1",
+    "name": "Open 1",
+    "category": "Interface",
+    "file": "ui-open-1.ogg",
+    "duration": 0.26,
+    "bytes": 12111,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "sha256": "fd3e75e1de2f2fda90aceeacaeb0427ac8bddd3b07a6ce2a8f9ba923df3771f9"
+  }
+]
