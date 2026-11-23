@@ -37,39 +37,41 @@ LICENSES = {
     'github.com/mrbid/Sound-Effects': 'Unlicense (public domain)',
 }
 
-# Narration-clock events: start, source, gain, optional loop step (seconds).
+# Narration-clock events: start, source, gain, optional loop step (seconds),
+# optional loop end (exclusive, narration seconds) so beds never leak into
+# scenes where they do not belong.
 EVENTS = [
     # Dry dock inspection
-    (2.0, 'steel1', 0.10, None), (8.5, 'cracker1', 0.09, None),
-    (14.0, 'metal1', 0.10, None), (20.5, 'steel1', 0.08, None),
-    (24.5, 'swosh', 0.10, None),
-    # Underway: engine and sea bed
-    (30.0, 'engine', 0.05, 4.2), (30.0, 'brown', 0.05, 5.5),
-    (41.0, 'swosh', 0.09, None), (55.0, 'metal1', 0.06, None),
+    (2.0, 'steel1', 0.10, None, None), (8.5, 'cracker1', 0.09, None, None),
+    (14.0, 'metal1', 0.10, None, None), (20.5, 'steel1', 0.08, None, None),
+    (24.5, 'swosh', 0.10, None, None),
+    # Underway: engine and sea bed, stopped at the descent
+    (30.0, 'engine', 0.05, 4.2, 63.5), (30.0, 'brown', 0.05, 5.5, 63.5),
+    (41.0, 'swosh', 0.09, None, None), (55.0, 'metal1', 0.06, None, None),
     # Below the waterline
-    (64.5, 'brown', 0.07, 4.2), (66.0, 'swosh', 0.11, None),
-    (74.0, 'cracker2', 0.05, None),
-    (70.0, 'bubble', 0.05, 2.7), (76.0, 'bubble', 0.045, 3.1),
+    (64.5, 'brown', 0.07, 4.2, 85.0), (66.0, 'swosh', 0.11, None, None),
+    (74.0, 'cracker2', 0.05, None, None),
+    (70.0, 'bubble', 0.05, 2.7, 85.0), (76.0, 'bubble', 0.045, 3.1, 85.0),
     # Interference explanation
-    (88.0, 'swosh', 0.08, None), (97.0, 'swosh', 0.07, None),
+    (88.0, 'swosh', 0.08, None, None), (97.0, 'swosh', 0.07, None, None),
     # Ripple pond (synth plops on each source drop)
-    (106.0, 'swosh', 0.07, None),
-    (107.5, 'plop', 0.09, None), (111.0, 'plop', 0.09, None),
-    (114.5, 'plop', 0.09, None), (117.8, 'plop', 0.08, None),
+    (106.0, 'swosh', 0.07, None, None),
+    (107.5, 'plop', 0.09, None, None), (111.0, 'plop', 0.09, None, None),
+    (114.5, 'plop', 0.09, None, None), (117.8, 'plop', 0.08, None, None),
     # Outdoor design basin machinery
-    (121.0, 'machine', 0.05, 5.8), (124.0, 'machinehum', 0.04, 5.0),
-    (133.0, 'swosh', 0.07, None), (146.0, 'metal1', 0.06, None),
+    (121.0, 'machine', 0.05, 5.8, 156.5), (124.0, 'machinehum', 0.04, 5.0, 156.5),
+    (133.0, 'swosh', 0.07, None, None), (146.0, 'metal1', 0.06, None, None),
     # Naval laboratory tow carriage
-    (158.0, 'machine', 0.06, 4.0),
-    (160.5, 'steel1', 0.08, None), (168.0, 'metal1', 0.07, None),
-    (172.5, 'cracker1', 0.06, None),
+    (158.0, 'machine', 0.06, 4.0, 175.5),
+    (160.5, 'steel1', 0.08, None, None), (168.0, 'metal1', 0.07, None, None),
+    (172.5, 'cracker1', 0.06, None, None),
     # Cargo terminal
-    (178.0, 'steel1', 0.11, None), (179.5, 'engine', 0.05, 3.0),
-    (181.5, 'metal1', 0.09, None), (184.0, 'cracker1', 0.08, None),
+    (178.0, 'steel1', 0.11, None, None), (179.5, 'engine', 0.05, 3.0, 186.5),
+    (181.5, 'metal1', 0.09, None, None), (184.0, 'cracker1', 0.08, None, None),
     # Final voyage
-    (187.5, 'swosh', 0.10, None), (189.0, 'engine', 0.05, 4.5),
-    (189.0, 'brown', 0.04, 4.5), (196.5, 'bell1', 0.07, None),
-    (203.0, 'swosh', 0.06, None),
+    (187.5, 'swosh', 0.10, None, None), (189.0, 'engine', 0.05, 4.5, 204.0),
+    (189.0, 'brown', 0.04, 4.5, 204.0), (196.5, 'bell1', 0.07, None, None),
+    (203.0, 'swosh', 0.06, None, None),
 ]
 
 
@@ -122,11 +124,11 @@ def main():
     total = int((DURATION + 1.0) * RATE)
     mix = array.array('h', bytes(2 * total))
     placed = []
-    for start, name, gain, step in EVENTS:
+    for start, name, gain, step, until in EVENTS:
         clip = clips[name]
         cursor = start
         hits = 0
-        while cursor < DURATION:
+        while cursor < DURATION and cursor < (until if until is not None else DURATION):
             offset = int(cursor * RATE)
             head = max(0, offset)
             tail = min(total, offset + len(clip))
@@ -142,7 +144,8 @@ def main():
                 break
             cursor += step
         placed.append({'start': start, 'source': name, 'gain': gain,
-                       'loopStepSeconds': step, 'repetitions': hits})
+                       'loopStepSeconds': step, 'loopEndSeconds': until,
+                       'repetitions': hits})
 
     peak = max(1, max(abs(v) for v in mix))
     target = int(0.12 * 32767)
