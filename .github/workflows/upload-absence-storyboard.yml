@@ -1,0 +1,24 @@
+name: Publish storyboard 2D animation
+on:
+  push:
+    branches: [arena/635bbdb1-books]
+    paths: ['.github/workflows/upload-absence-storyboard.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assemble and verify video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for sha in 0bd4ba18a3e27604257b464583aea82611c76454 b0c8d352f9c3d9d92bf99effe6116397a661a0bb; do
+            gh api "repos/${{ github.repository }}/git/blobs/$sha" --jq .content | base64 -d >> absence-storyboard-1080.mp4
+          done
+          echo '348962ee708eb002e1e0145e00ac2169d62e5b083925cf61ba28ea31f0af63ee  absence-storyboard-1080.mp4' | sha256sum -c -
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload absence-storyboard-2d-1080 absence-storyboard-1080.mp4 --repo "${{ github.repository }}" --clobber
