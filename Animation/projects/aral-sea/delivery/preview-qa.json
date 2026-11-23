@@ -2,8 +2,8 @@
   "status": "PASS at recorded preview build",
   "fullVideoExportStarted": false,
   "duration": 310.7916666666667,
-  "revision": 6,
-  "revisionNote": "Reduced camera speed further (SPEED_SCALE 0.4, ~2.9x slower than revision 3) and switched to smooth eased motion (monotonic smoothstep, natural accel/decel, no pendulum reversal); animated shader sea; grounded laboratory objects; rich detail across all 23 locations.",
+  "revision": 7,
+  "revisionNote": "Each scene now has its own designed camera movement/direction (truck, arc, dolly-in/out, crane-rise/descend, follow, interior drift) instead of a shared pattern; map views use a fixed aim so the camera never rotates while showing the map; smooth eased motion and slow pacing retained.",
   "shots": 151,
   "sceneCount": 23,
   "automated": {
@@ -32,8 +32,8 @@
       }
     ],
     "actualPlayback": {
-      "time": 51.21026,
-      "audio": 51.544761,
+      "time": 51.406163,
+      "audio": 51.542799,
       "paused": false,
       "duration": 310.791667
     },

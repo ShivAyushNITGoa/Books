@@ -1,6 +1,6 @@
-# Revision 6 source guide
+# Revision 7 source guide
 
-This is an executable scene/camera/geographic rebuild. Revision 6 reduces the camera speed further so it is slow and not too fast (corridor travel shrunk to 0.4×, ~2.9× slower than revision 3) and switches to smooth eased motion (monotonic smoothstep with natural acceleration/deceleration), keeps the animated shader sea, grounds the laboratory bench objects and carries rich detail across every location.
+This is an executable scene/camera/geographic rebuild. Revision 7 gives every scene its own designed camera movement/direction (truck, arc, dolly-in/out, crane-rise/descend, follow, interior drift) instead of a shared pattern across the film, and shows the map with a fixed aim so the camera never rotates while viewing it. It keeps the slow, smooth eased motion, the animated shader sea, the grounded laboratory objects and the rich detail.
 The audio files and browser playback rate are unchanged.
 
 ## 1. Editorial model and camera depth
@@ -9,7 +9,7 @@ The audio files and browser playback rate are unchanged.
 |---|---|
 | `direction/beats.js` | 37 semantic narration beats, linked to the original 76 paragraphs |
 | `direction/timeline.js` | Deterministic 151-shot editor, integer-frame coverage, 56-frame (2.33 s) ceiling, `SPEED_SCALE=0.4` corridor shrink, setup alternation, smooth eased (smoothstep) camera, semantic water/date state |
-| `direction/lenses.js` | 176 actual camera corridors across 22 moving scene types; eye-in/out, independent aim-in/out and lens angle |
+| `direction/lenses.js` | 176 scene-specific camera corridors across 22 moving scene types, each with a distinct movement (truck/arc/dolly/crane/follow); map-detail and regional use a fixed aim so the map is shown without camera rotation |
 | `delivery/revision-2/shot-plan.json` | Inspectable generated plan: exact start/end frame, beat, site, lens and comparison flag for every shot |
 
 For a beat of `F` frames, the editor makes `ceil(F / 40)` shots and partitions
