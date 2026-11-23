@@ -1,0 +1,24 @@
+name: Publish quiet-power narration
+on:
+  push:
+    branches: [arena/635bbdb1-books]
+    paths: ['.github/workflows/upload-quiet-power-audio.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reconstruct and verify narration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${{ github.repository }}/git/blobs/79a5b538a338d67900db918c5b75703e591e6a71" --jq .content | base64 -d > narration-1.15x.mp3
+          gh api "repos/${{ github.repository }}/git/blobs/0369eb72967acf5f3a48fa03469dee6fe74df19d" --jq .content | base64 -d > narration-source-clips.zip
+          echo 'a15d7bea1cb3fca59de3aa09db5f40e90c178d4364d9b581d924a7e5e9b560c0  narration-1.15x.mp3' | sha256sum -c -
+          echo '6c6e444781ba12688f79514fa0e268ce124d59c11c4fba1de065a53667e8194b  narration-source-clips.zip' | sha256sum -c -
+      - name: Publish audio assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload quiet-power-hi-vo narration-1.15x.mp3 narration-source-clips.zip --repo "${{ github.repository }}" --clobber
