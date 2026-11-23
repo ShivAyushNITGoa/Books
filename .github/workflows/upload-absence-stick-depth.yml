@@ -1,0 +1,24 @@
+name: Publish 2K stick-figure film
+on:
+  push:
+    branches: [arena/635bbdb1-books]
+    paths: ['.github/workflows/upload-absence-stick-depth.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assemble and verify video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for sha in 804a24fbabaa5d15e7c703b16623a46c5ee4914e ff781450fc90102aec6bfa0e237308e593c71b08 7e0076d6ff9e009c6ab08fea49a003bd5fb72f1c 5c73e012d77e24977e6d93054621a5609c855bd6 0c975131e92cf2cc456d507969fc0199021135ef d37e639c631f69e4065f17cb6537e2e2328fae30 7d36689e323b6755986b29db26feee9b73f33846 da35fa13fdfe0b8e236b375a53c3a75053e51b50 e5e57707e349b08d0184d7cd9c73793fa204d12f; do
+            gh api "repos/${{ github.repository }}/git/blobs/$sha" --jq .content | base64 -d >> absence-cinematic-2k.mp4
+          done
+          echo '27a7faba2e7c7cd96dcf8f399135ec219f14e248666369bd3aa1f4be42289720  absence-cinematic-2k.mp4' | sha256sum -c -
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload absence-stick-depth-2k absence-cinematic-2k.mp4 --repo "${{ github.repository }}" --clobber
