@@ -90,8 +90,8 @@
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
-      "drawCalls": 35,
-      "triangles": 204462,
+      "drawCalls": 40,
+      "triangles": 205310,
       "actors": [],
       "issues": []
     },
@@ -108,7 +108,7 @@
       ],
       "camera": [
         10.5,
-        3.8000000000000007,
+        3.8000000000000003,
         -11.28
       ],
       "target": [
@@ -150,7 +150,7 @@
       "target": [
         0,
         0.5499999999999999,
-        -1.4999999999999996
+        -1.4999999999999998
       ],
       "captionBox": {
         "x": 426,
@@ -172,8 +172,8 @@
       "saltPans": 6,
       "crackedCrust": 160,
       "crystals": 70,
-      "drawCalls": 14,
-      "triangles": 196898,
+      "drawCalls": 15,
+      "triangles": 197282,
       "actors": [],
       "issues": []
     },
@@ -189,9 +189,9 @@
         720
       ],
       "camera": [
-        6.000000000000011,
+        6.000000000000009,
         29.000000000000004,
-        5.7200000000000095
+        5.720000000000008
       ],
       "target": [
         0,
@@ -398,7 +398,7 @@
         720
       ],
       "camera": [
-        21.500000000000014,
+        21.50000000000001,
         81.50000000000001,
         27.720000000000006
       ],
@@ -816,8 +816,8 @@
         720
       ],
       "camera": [
-        3.499999999999992,
-        3.499999999999999,
+        3.499999999999993,
+        3.4999999999999996,
         -5.079999999999998
       ],
       "target": [
@@ -846,8 +846,8 @@
       "fishMoving": 16,
       "closed": false,
       "enclosedRoom": true,
-      "drawCalls": 106,
-      "triangles": 30978,
+      "drawCalls": 110,
+      "triangles": 33178,
       "actors": [
         {
           "id": "fish-factory-worker",
@@ -895,8 +895,8 @@
       ],
       "target": [
         0,
-        1.4499999999999997,
-        -0.24999999999999944
+        1.45,
+        -0.24999999999999953
       ],
       "captionBox": {
         "x": 270.5,
@@ -961,14 +961,14 @@
         720
       ],
       "camera": [
-        6.499999999999989,
-        4.799999999999999,
-        -10.779999999999994
+        6.499999999999991,
+        4.8,
+        -10.779999999999996
       ],
       "target": [
         0,
-        1.6999999999999997,
-        -0.49999999999999883
+        1.7,
+        -0.499999999999999
       ],
       "captionBox": {
         "x": 260,
@@ -987,11 +987,11 @@
         "w": 77,
         "h": 34
       },
-      "marketStalls": 5,
+      "marketStalls": 6,
       "hangingNets": 6,
       "catchTables": 8,
-      "drawCalls": 82,
-      "triangles": 244602,
+      "drawCalls": 84,
+      "triangles": 245514,
       "actors": [
         {
           "id": "market-vendor",
@@ -1065,7 +1065,7 @@
       "target": [
         0,
         0.85,
-        -1
+        -1.0000000000000002
       ],
       "captionBox": {
         "x": 401.5,
@@ -1300,11 +1300,11 @@
         "h": 34
       },
       "treeRows": 2,
-      "trees": 48,
+      "trees": 68,
       "waterwheel": true,
       "canalConnected": true,
-      "drawCalls": 63,
-      "triangles": 286508,
+      "drawCalls": 64,
+      "triangles": 318580,
       "actors": [
         {
           "id": "canal-walker",
@@ -1346,14 +1346,14 @@
         720
       ],
       "camera": [
-        6.000000000000018,
+        6.000000000000015,
         5.700000000000001,
-        -11.28000000000001
+        -11.280000000000008
       ],
       "target": [
         0,
         1.9000000000000004,
-        -1.5000000000000022
+        -1.5000000000000018
       ],
       "captionBox": {
         "x": 256,
@@ -1376,8 +1376,8 @@
       "gates": 2,
       "gearTeeth": 12,
       "flowParticles": 120,
-      "drawCalls": 104,
-      "triangles": 202872,
+      "drawCalls": 123,
+      "triangles": 204112,
       "actors": [
         {
           "id": "lock-keeper",
@@ -1432,8 +1432,8 @@
       "captionWord": null,
       "enclosedRoom": true,
       "windowCurtains": 6,
-      "drawCalls": 60,
-      "triangles": 15170,
+      "drawCalls": 64,
+      "triangles": 18138,
       "actors": [
         {
           "id": "home-resident",
@@ -1620,7 +1620,7 @@
       "camera": [
         2.5,
         3.3,
-        -4.279999999999999
+        -4.28
       ],
       "target": [
         0,
@@ -1761,10 +1761,10 @@
         "h": 34
       },
       "groundStation": true,
-      "dishes": 3,
+      "dishes": 4,
       "solarPanels": 18,
-      "drawCalls": 63,
-      "triangles": 196376,
+      "drawCalls": 67,
+      "triangles": 197124,
       "actors": [
         {
           "id": "ground-tech",
@@ -1835,8 +1835,8 @@
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
-      "drawCalls": 68,
-      "triangles": 266536,
+      "drawCalls": 70,
+      "triangles": 268048,
       "actors": [
         {
           "id": "dam-keeper",
@@ -1907,8 +1907,8 @@
       "connectedSpillway": true,
       "gearTeeth": 12,
       "flowParticles": 250,
-      "drawCalls": 78,
-      "triangles": 202364,
+      "drawCalls": 81,
+      "triangles": 203292,
       "actors": [
         {
           "id": "spillway-keeper",

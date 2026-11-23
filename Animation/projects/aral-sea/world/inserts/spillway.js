@@ -17,6 +17,11 @@ export function buildSpillway(parent){
  for(const x of [-4,4]){box(fixed,0x6a6a5a,[x,1.4,0],[1.2,1.6,1]);box(fixed,0x55554a,[x,1.3,0],[1.3,.1,1.1]);}
  box(fixed,0x7a7a6a,[0,3.4,-3],[2.4,.08,1.4]);for(let i=0;i<4;i++)box(fixed,0x8a8a7a,[-1+i*.6,3.5,-3],[.4,.3,.4]);
  for(let i=0;i<8;i++)box(fixed,0x8a8a7a,[-2.4,i*.6,-1.6],[.12,.1,.5]);
+ // A control panel, extra valve wheels and a drainage sump for spillway depth.
+ box(fixed,0x7a7a6a,[-4.5,2.4,-2],[1.4,1.6,.8]);box(fixed,0x5a5a4e,[-4.5,3.0,-2],[1.5,.1,.9]);
+ for(let i=0;i<4;i++){const v=new T.Mesh(new T.TorusGeometry(.12,.03,6,16),material(0x976b46));v.position.set(-4.2+i*.4,2.9,-1.5);v.rotation.x=Math.PI/2;fixed.add(v);}
+ for(let i=0;i<5;i++)box(fixed,0x8a8a7a,[4.2,i*.5,-2],[.5,.08,.5]);
+ box(fixed,0x6a6a5a,[4.5,.6,8],[1.0,1.2,1.0]);segment(fixed,0x4a4a3e,[4.5,1.2,8],[4.5,1.8,8],.04);
  const paths=[];for(let i=0;i<17;i++)paths.push([[-1.4+i*.175,1.75,-2],[-1.4+i*.175,1.7,.3],[-1.4+i*.175,.8,7],[-1.4+i*.175,.24,14]]);
  const flow=flowParticles(root,paths,250);batch(fixed);
  const keeper=new Actor(root,{id:'spillway-keeper',color:0x96965c,hat:'police',hair:0x4c4030,route:[[0,-1,0,4.25],[311,-1,0,4.25]],facing:Math.PI,actions:[{start:0,end:311,kind:'work'}]});

@@ -26,10 +26,16 @@ export function buildLock(parent){
  for(const x of [-7.5,7.5]){segment(fixed,0x6a7b68,[x,0,0],[x,2.1,0],.08);box(fixed,0x7d7f72,[x,.4,0],[1.4,.8,1.6]);}
  segment(fixed,0x777f72,[-7.5,4.6,0],[7.5,4.6,0],.07);
  for(const x of [-6,-3,0,3,6])box(fixed,0x85826b,[x,4.5,-18],[.5,.4,1.4]);
+ // A control house, mooring bollards and a second drive gear for lock depth.
+ box(fixed,0x9a957c,[0,1.6,-20],[5,3.2,3]);box(fixed,0xb3ad91,[0,3.2,-20],[5.2,.3,3.2]);
+ for(const x of [-1.6,1.6])for(const z of [-1.4,1.4])box(fixed,0x6f6c52,[x,0,-20+z],[.3,1.6,.3]);
+ for(let i=0;i<8;i++)box(fixed,0x6a6a5a,[-6+i*1.7,.5,20],[.22,1.0,.22]);
+ const drive2=gear(root,[7.5,1.2,0],.35);
+ for(let i=0;i<6;i++){const g=new T.Mesh(new T.CylinderGeometry(.05,.05,.14,8),material(0x4a5b51));g.position.set(-6+i*2.4,3.4,0);fixed.add(g);}
  const paths=[];for(let i=0;i<14;i++)paths.push([[-4+i*.5,1.0,-14],[-4+i*.5,.9,0],[-4+i*.5,.7,14]]);
  const flow=flowParticles(root,paths,120),grit=dust(root,260,41);
  batch(fixed);
  const keeper=new Actor(root,{id:'lock-keeper',color:0x8a8a55,hat:'police',hair:0x4d3c2c,
   route:[[0,3,16,.8],[246,3,16,.8],[257,3,10,.8],[311,3,10,.8]],facing:Math.PI,actions:[{start:257,end:311,kind:'work'}]});
- return {root,actors:[keeper],update(t){keeper.update(t);wheel.rotation.z=t*.4;wheel2.rotation.z=-t*.4;drive.rotation.z=-t*.55;flow.update(t);grit.update(t,.08);return {lockChamber:true,gates:2,gearTeeth:12,flowParticles:120};}};
+ return {root,actors:[keeper],update(t){keeper.update(t);wheel.rotation.z=t*.4;wheel2.rotation.z=-t*.4;drive.rotation.z=-t*.55;drive2.rotation.z=t*.5;flow.update(t);grit.update(t,.08);return {lockChamber:true,gates:2,gearTeeth:12,flowParticles:120};}};
 }

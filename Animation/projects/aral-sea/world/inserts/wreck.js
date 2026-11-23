@@ -19,6 +19,12 @@ export function buildWreck(parent){
  for(let i=0;i<8;i++)segment(fixed,0x684735,[-2.2,1.65,-3+i*.7],[.2,1.7,-3+i*.7],.03);
  for(let i=0;i<12;i++){const x=-3.5+Math.sin(i*3.1)*3,z=Math.cos(i*2.7)*3;box(fixed,0x7a5a3e,[x,.05,z],[.3,.1,.6]);}
  for(let i=0;i<14;i++){const b=ball(fixed,0x8a7a56,[-2+Math.sin(i*4)*2,.1,Math.cos(i*3)*2],.06+(i%3)*.02);}
+ // A swung lifeboat, more rusted plating and a broken mast for wreck depth.
+ box(fixed,0x6a4a30,[4,1.1,-2],[2.4,.5,.9]);box(fixed,0x7a5a3a,[4,1.42,-2],[2.5,.12,1]);
+ for(const x of [3.2,5.2])segment(fixed,0x5a4a30,[x,.8,-2.2],[x,1.4,-2.2],.04);
+ for(let i=0;i<10;i++)box(fixed,0x5a4530,[4-.6+Math.sin(i)*.4,1.0,-2+Math.cos(i)*.35],[.12,.06,.5]);
+ segment(fixed,0x684735,[-2,1.7,-2],[3,4.2,-2],.05);for(let i=0;i<5;i++)segment(fixed,0x684735,[-2+i*1.2,1.7+i*.5,-2],[-2+i*1.2,1.7+i*.5+.4,-2],.03);
+ for(let i=0;i<16;i++){const x=3+Math.sin(i*5)*4,z=Math.cos(i*4)*3;box(fixed,0x4a3a28,[x,.04,z],[.4,.08,.5]);}
  batch(fixed);const grit=dust(root,800,73);
  return {root,actors:[],update(t){grit.update(t,.35);return {exposedRibs:12,anchorChainLinks:18,water:0};}};
 }

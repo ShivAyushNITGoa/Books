@@ -31,9 +31,20 @@ export function buildCanalTree(parent){
  for(let i=0;i<10;i++)segment(wheel,0x6a5a3e,[0,0,0],[Math.cos(i/10*Math.PI*2)*1.2,Math.sin(i/10*Math.PI*2)*1.2,0],.06);
  for(let i=0;i<4;i++)segment(wheel,0x6a5a3e,[Math.cos(i/4*Math.PI*2)*.3,Math.sin(i/4*Math.PI*2)*.3,0],[Math.cos(i/4*Math.PI*2)*1.2,Math.sin(i/4*Math.PI*2)*1.2,0],.05);
  segment(wheel,0x5a4a30,[0,0,0],[0,2.4,0],.12);box(fixed,0x6a5a3e,[5,0,10],[1.4,.3,1.4]);
+ // A second, denser tree row and bank undergrowth for canal-tree depth.
+ for(let i=0;i<20;i++){
+  const x=-6.5,z=-30+i*3.2;
+  const g=group(fixed,[x,0,z]);
+  segment(g,0x5a4630,[0,0,0],[0,2.0,0],.14);
+  ball(g,0x4f6b3a,[0,2.7,0],[1.0,.85,1.0]);
+  ball(g,0x5f7a44,[.35,2.9,.2],[.65,.55,.65]);
+  batch(g);
+ }
+ for(let i=0;i<30;i++){const x=-5+Math.sin(i*3)*1.5,z=-28+i*2;segment(fixed,0x6a7a4a,[x,0,z],[x+(i%2?.2:-.2),.5,z+(i%2?.2:-.2)],.018);}
+ for(let i=0;i<6;i++)box(fixed,0x8a7a56,[4.2,.5,-20+i*8],[1.2,.1,.6]);
  const paths=[[[-1.5,.3,-30],[-1.5,.25,30]],[[1.5,.3,-30],[1.5,.25,30]]];
  const flow=flowParticles(root,paths,140),grit=dust(root,300,97);
  batch(fixed);
  const walker=new Actor(root,{id:'canal-walker',color:0x7a7a5a,hair:0x3a2e20,route:[[0,1.2,4.6,.8],[246,1.2,4.6,.8],[257,1.2,4.6,.8],[311,1.2,4.6,.8]],facing:Math.PI,actions:[{start:0,end:311,kind:'walk'}]});
- return {root,actors:[walker],update(t){walker.update(t);wheel.rotation.z=t*.3;flow.update(t);grit.update(t,.07);return {treeRows:2,trees:48,waterwheel:true,canalConnected:true};}};
+ return {root,actors:[walker],update(t){walker.update(t);wheel.rotation.z=t*.3;flow.update(t);grit.update(t,.07);return {treeRows:2,trees:68,waterwheel:true,canalConnected:true};}};
 }

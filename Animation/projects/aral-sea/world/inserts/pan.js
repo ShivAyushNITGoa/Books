@@ -20,6 +20,15 @@ export function buildPan(parent){
   const x=Math.sin(i*9.1)*19,z=Math.cos(i*4.7)*17,s=.04+(i%3)*.02;
   const c=new T.Mesh(new T.OctahedronGeometry(s),material(i%2?0xefe4c6:0xf6efd8));c.position.set(x,.34,z);c.scale.y=.5;fixed.add(c);
  }
+ // A second tier of smaller pans, wooden walkways and a corroded pump.
+ for(let i=0;i<8;i++){
+  const x=-16+(i%4)*6,z=12+Math.floor(i/4)*4;
+  box(fixed,0x8d8568,[x,.12,z],[4,.3,3]);box(fixed,0xc9b994,[x,.27,z],[3.8,.05,2.8]);
+ }
+ for(let i=0;i<10;i++)box(fixed,0x6a5a3e,[-18+i*4,.3,-2],[.2,.08,12]);
+ for(let i=0;i<6;i++)box(fixed,0x6a5a3e,[-18+i*4,.3,16],[.2,.08,10]);
+ box(fixed,0x6a6a5a,[16,.5,-12],[1.2,1.0,1.2]);box(fixed,0x55554a,[16,.95,-12],[1.3,.1,1.3]);
+ segment(fixed,0x4a4a3e,[16,1.0,-12],[16,1.7,-12],.05);
  batch(fixed);const grit=dust(root,520,61);
  return {root,actors:[],update(t){grit.update(t,.32);return {saltPans:pans.length,crackedCrust:160,crystals:70};}};
 }

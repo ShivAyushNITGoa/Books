@@ -17,6 +17,12 @@ export function buildFactory(parent){
  for(const x of [-6.5,0,6.5]){segment(fixed,0x6a796d,[x,4.9,-6],[x,4.9,4],.09);for(let j=0;j<3;j++){const g=new T.Mesh(new T.CylinderGeometry(.07,.07,.18,10),material(0x4a5b52));g.position.set(x,4.9,-4+j*4);fixed.add(g);}}
  for(let i=0;i<4;i++){const lamp=new T.Mesh(new T.SphereGeometry(.14,12,8),material(0xf0e6b8));lamp.position.set(-5+i*3.4,4.6,0);fixed.add(lamp);segment(fixed,0x5a5a4e,[-5+i*3.4,5.2,0],[-5+i*3.4,4.7,0],.03);}
  for(let i=0;i<6;i++)box(fixed,0x6a6a5a,[-6.5+i*2.4,1.6,-6.4],[.4,.7,.4]);
+ // Second conveyor line, more gauges, a drum rack and a hung safety sign.
+ for(let i=0;i<22;i++){const roller=tube(fixed,0x9aa29c,[-4.5+i*.3,2.3,-3.2],.055,1.2);roller.rotation.x=Math.PI/2;}
+ for(const z of [-3.4,-3.0])segment(fixed,0x7d8a7a,[-5,2.44,z],[5,2.44,z],.04);
+ for(let i=0;i<8;i++){const g=new T.Mesh(new T.CylinderGeometry(.06,.06,.16,10),material(i%2?0x4a5b52:0x6a796d));g.position.set(-6+(i%4)*4,3.4,6.5-Math.floor(i/4)*.4);fixed.add(g);}
+ for(let i=0;i<5;i++){const d=new T.Mesh(new T.CylinderGeometry(.3,.3,.7,16),material(0x6a5a3e));d.position.set(-6+i*1.3,.35,-6.4);fixed.add(d);}
+ box(fixed,0x8a7a56,[6,3.4,6.5],[1.6,.9,.12]);box(fixed,0x5a5a4e,[6,3.0,6.5],[.1,.4,.1]);
  batch(fixed);
  const catches=[];for(let i=0;i<16;i++)catches.push(fish(root,0,1.23,(i%2-.5)*.7,.26));
  const worker=new Actor(root,{id:'fish-factory-worker',color:0xa8794d,hair:0x493c2d,route:[[0,0,2.2],[311,0,2.2]],facing:Math.PI,actions:[{start:0,end:311,kind:'work'}]});

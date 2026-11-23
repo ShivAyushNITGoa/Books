@@ -3,7 +3,7 @@
   "fullVideoExportStarted": false,
   "duration": 310.7916666666667,
   "revision": 4,
-  "revisionNote": "Halved visual change and camera speed (max shot 2.33s, corridor travel shrunk ~30%); animated shader sea with waves/fresnel/specular; grounded floating laboratory bench objects; expanded detail across all 23 locations.",
+  "revisionNote": "Further calmed camera pacing (corridor travel shrunk to 0.6x, ~2.3x slower than revision 3, not too fast); animated shader sea with waves/fresnel/specular; grounded floating laboratory bench objects; expanded detail across all 23 locations.",
   "shots": 151,
   "sceneCount": 23,
   "automated": {
@@ -32,8 +32,8 @@
       }
     ],
     "actualPlayback": {
-      "time": 51.477191,
-      "audio": 51.544326,
+      "time": 51.505191,
+      "audio": 51.551579,
       "paused": false,
       "duration": 310.791667
     },

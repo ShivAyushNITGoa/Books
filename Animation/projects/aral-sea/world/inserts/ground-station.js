@@ -29,7 +29,15 @@ export function buildGroundStation(parent){
   box(fixed,0x5a5a4e,[x,1.2,z],[.1,1.1,.1]);
  }
  segment(fixed,0x777f72,[-5,2.2,13],[6,2.2,17],.05);
+ // A perimeter fence, a service truck and a third low dish for station depth.
+ for(let i=0;i<20;i++)box(fixed,0x8d896e,[-14+i*1.4,0,-18],[.08,1.6,.08]);
+ segment(fixed,0x8d896e,[-14,1.0,-18],[10,1.0,-18],.04);segment(fixed,0x8d896e,[-14,1.5,-18],[10,1.5,-18],.04);
+ for(let i=0;i<10;i++)box(fixed,0x8d896e,[-14+i*1.4,0,6],[.08,1.4,.08]);
+ box(fixed,0x5a5a4e,[-12,.5,-2],[2.4,1.0,1.4]);box(fixed,0x6a6a5a,[-12,1.0,-2],[2.5,.3,1.5]);
+ for(const x of [-13,-11])for(const z of [-2.4,1.4]){const w=new T.Mesh(new T.CylinderGeometry(.2,.2,.12,14),material(0x3a3a2e));w.rotation.z=Math.PI/2;w.position.set(x,.26,z);fixed.add(w);}
+ const dish3=group(root,[-6,0,-10]);box(dish3,0x626254,[0,.2,0],[1.2,.3,1.2]);
+ const d3=new T.Mesh(new T.SphereGeometry(.7,20,10,0,Math.PI*2,0,Math.PI*.42),new T.MeshStandardMaterial({color:0xdcd8c6,side:T.DoubleSide}));d3.position.set(0,1.5,0);d3.rotation.x=-.4;dish3.add(d3);
  batch(fixed);const grit=dust(root,240,77);
  const tech=new Actor(root,{id:'ground-tech',color:0x7d8a6a,hair:0x4a3b2a,route:[[0,1.4,-6,.7],[246,1.4,-6,.7],[257,1.4,-3,.7],[311,1.4,-3,.7]],facing:Math.PI,actions:[{start:257,end:311,kind:'work'}]});
- return {root,actors:[tech],update(t){tech.update(t);grit.update(t,.06);return {groundStation:true,dishes:3,solarPanels:18};}};
+ return {root,actors:[tech],update(t){tech.update(t);grit.update(t,.06);return {groundStation:true,dishes:4,solarPanels:18};}};
 }

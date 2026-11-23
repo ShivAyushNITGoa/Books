@@ -1,12 +1,14 @@
 # The Ocean That Suddenly Started Disappearing
 
-Separate Aral Sea film: **complete 5:10.792 interactive preview build**, **revision 4: 151 shots**,
+Separate Aral Sea film: **complete 5:10.792 interactive preview build**, **revision 5: 151 shots**,
 **23 scene setups**, the revised voice-04 narration and 70 licensed external SFX cues.
 **No full video render/export has started.** The updated live preview is the review gate.
 
-**Current revision:** calmer, slower edit — camera speed and visual change roughly halved
-from revision 3; no shot exceeds **2.33 seconds**; animated shader sea; expanded detail.
-See [REVISION_2.md](REVISION_2.md), [REVISION_4.md](REVISION_4.md) and the detailed
+**Current revision:** calm, unhurried edit — camera pacing further eased so it is not too
+fast (~2.3× slower than revision 3); no shot exceeds **2.33 seconds**; animated shader sea;
+richer detail across every location.
+See [REVISION_2.md](REVISION_2.md), [REVISION_4.md](REVISION_4.md),
+[REVISION_5.md](REVISION_5.md) and the detailed
 [source guide](SOURCE_GUIDE.md). Carrington's frozen runtime and delivery remain untouched.
 
 ## Preview
@@ -26,7 +28,7 @@ GPU playback; no claim of universal real-time 2K performance is made.
 
 ## Visual build
 
-- 151 frame-quantized shots, 176 camera corridors, max 56 frames (2.33 s) per shot, adjacent setup changes; constant-velocity multi-angle travel at roughly half revision-3 speed, clean cuts, no repeating orbit/pendulum.
+- 151 frame-quantized shots, 176 camera corridors, max 56 frames (2.33 s) per shot, adjacent setup changes; constant-velocity multi-angle travel paced calm and unhurried (~2.3× slower than revision 3, not too fast), clean cuts, no repeating orbit/pendulum.
 - Nine additional modeled inserts: wreck ribs, factory, river, cotton harvest, dry delta, laboratory, resident home, fishing/net and spillway machinery.
 - Five brief identically registered basin comparisons at **1960, 1975, 1989, 2000, 2014**, intercut with moving basin-detail and regional views.
 - Real 572-point Natural Earth late-1950s shoreline, 13 river features, contemporary boundary context, geographic labels and a 3072×2048 regional atlas. Dated retreat states remain illustrative reconstructions.
@@ -111,7 +113,7 @@ node Animation/projects/aral-sea/tools/browser-check.mjs
 ```
 
 This runs a private ephemeral QA server, not the user-facing live preview. It
-checks every shot start/midpoint/end plus regular samples (543 states in revision 4), ten pixel-identical return seeks, 36 short temporal frames,
+checks every shot start/midpoint/end plus regular samples (543 states in revision 5), ten pixel-identical return seeks, 36 short temporal frames,
 audio-driven playback, both soundtrack sources, acoustic word-highlight caption checks, caption control, all map dates,
 nonfinite transforms, sampled camera containment, and a real native 2K frame.
 See `delivery/revision-2/preview-qa.json` for current results, scope and limits;

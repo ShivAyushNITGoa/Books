@@ -1,6 +1,6 @@
-# Revision 4 source guide
+# Revision 5 source guide
 
-This is an executable scene/camera/geographic rebuild. Revision 4 makes the film calmer and roughly half as fast as revision 3 (longer shots, shrunk corridor travel), adds an animated shader sea, grounds the laboratory bench objects and expands detail across every location.
+This is an executable scene/camera/geographic rebuild. Revision 5 eases the camera pacing further so it is calm and not too fast (corridor travel shrunk to 0.6×, ~2.3× slower than revision 3), keeps the animated shader sea, grounds the laboratory bench objects and adds richer detail across every location.
 The audio files and browser playback rate are unchanged.
 
 ## 1. Editorial model and camera depth
@@ -8,7 +8,7 @@ The audio files and browser playback rate are unchanged.
 | File | Responsibility |
 |---|---|
 | `direction/beats.js` | 37 semantic narration beats, linked to the original 76 paragraphs |
-| `direction/timeline.js` | Deterministic 151-shot editor, integer-frame coverage, 56-frame (2.33 s) ceiling, `SPEED_SCALE` corridor shrink, setup alternation, constant-velocity camera, semantic water/date state |
+| `direction/timeline.js` | Deterministic 151-shot editor, integer-frame coverage, 56-frame (2.33 s) ceiling, `SPEED_SCALE=0.6` corridor shrink, setup alternation, constant-velocity camera, semantic water/date state |
 | `direction/lenses.js` | 176 actual camera corridors across 22 moving scene types; eye-in/out, independent aim-in/out and lens angle |
 | `delivery/revision-2/shot-plan.json` | Inspectable generated plan: exact start/end frame, beat, site, lens and comparison flag for every shot |
 
