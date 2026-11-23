@@ -15,6 +15,9 @@ export const CAST = [
   {id: 'basin-engineer', kind: 'engineer', x: -166, y: 6.4, z: -574},
   {id: 'tank-engineer', kind: 'engineer', x: -215, y: LAB_FLOOR_Y + .02, z: -710},
   {id: 'data-engineer', kind: 'engineer', x: -177, y: LAB_FLOOR_Y + .02, z: -719},
+  {id: 'terminal-worker', kind: 'engineer', x: -110, y: 6.02, z: -822},
+  {id: 'pond-visitor', kind: 'search', x: -152, y: 6.02, z: -437},
+  {id: 'dock-welder', kind: 'engineer', x: -447, y: -13.73, z: 12},
 ];
 function buildCast(scene, k) {
   return CAST.map(spec => {
@@ -92,6 +95,10 @@ export function buildWorld(scene) {
   const tankModel = buildShip(scene, k, {name: 'TOW MODEL', scale: 0.055, miniature: true});
   const waves = buildWaves(scene);
   const people = buildCast(scene, k);
+  // A channel buoy stands off the bow's ocean track for depth cueing.
+  k.rod(scene, [172, -2, -470], [172, 3.4, -470], 0.16, k.M.steel);
+  k.ball(scene, 172, 0.8, -470, 1.05, 1.05, 1.05, k.M.red);
+  k.ball(scene, 172, 3.6, -470, 0.3, 0.3, 0.3, k.M.dark);
   const stones = [-4, 4].map((x, i) => {
     const rock = k.ball(scene, -165 + x, 9, -450, 0.32, 0.24, 0.28, k.M.steel);
     return {rock, impact: 109.2 + i * 1.2};

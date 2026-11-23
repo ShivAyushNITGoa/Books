@@ -10,9 +10,9 @@ export const BULB = Object.freeze({frontZ:-72, rootZ:-60, bottomY:-10.0, shoulde
 // concave fairing into the stem. These are the HULL's stem stations, not a
 // second object's centreline or an intersecting primitive.
 export const STEM = Object.freeze([
-  [-10.4,-61.8],[-10,-64],[-9.4,-67.3],[-8.6,-70.5],[-7.5,-72],
-  [-6.5,-71.9],[-5.5,-70.8],[-4.5,-68.3],[-3.5,-65.6],[-2.4,-65.15],
-  [0,-66],[8.2,-68.5],
+  [-10.4,-62.2],[-10,-64.6],[-9.4,-67.8],[-8.6,-71.0],[-7.9,-71.8],
+  [-7.5,-72],[-7.1,-71.8],[-6.5,-71.6],[-5.5,-70.6],[-4.5,-68.7],
+  [-3.5,-65.9],[-2.4,-65.1],[0,-66],[8.2,-68.5],
 ].map(Object.freeze));
 const STATIONS=[[-66,0],[-63,3.4],[-57,7.2],[-46,10.9],[-28,12.5],
   [0,12.5],[30,12.2],[48,11.5],[59,9.2],[66,4.6]];
@@ -26,15 +26,25 @@ export function stemZ(y,bulb=true){
     : -66+mix(4,-2.5,(y+SHIP.draft)/(SHIP.draft+SHIP.deckY));
 }
 function sectionScale(y){
-  return y< -8 ? mix(.30,.80,clamp((y+10.4)/2.4)) : y<0 ? mix(.80,1,(y+8)/8) : 1;
+  // Fuller near-keel sections give the bulb a rounded, ball-like belly instead
+  // of a pinched wedge, while keeping the original waterline fullness.
+  return y< -8 ? mix(.44,.82,clamp((y+10.4)/2.4)) : y<0 ? mix(.82,1,(y+8)/8) : 1;
 }
 export function hullPoint(y,u,side=1,bulb=true){
   const front=stemZ(y,bulb),z=mix(front,66,u),scale=sectionScale(y);
+  let w;
   // A shared fair waterline joins the extended stem to the actual ship beam.
   // There is no cylindrical neck, duplicate skin, internal cap or root seam.
   const join=-46;
-  const w=z<join ? halfBeam(join)*scale*Math.sin(clamp((z-front)/(join-front))*Math.PI/2)**1.1
-    : halfBeam(z)*scale;
+  // Forward of the join the transverse outline follows a blunt, near-circular
+  // sweep at the nose (exponent < 1) that eases into the original fairing
+  // curve by mid-forebody — a real bulb's rounded head, not a cone.
+  if(z<join){
+    const s=clamp((z-front)/(join-front));
+    const roundness=mix(.62,1.1,smooth(s));
+    const head=mix(.52,1,smooth(s));
+    w=halfBeam(join)*scale*Math.sin(s*Math.PI/2)**roundness*head;
+  } else w=halfBeam(z)*scale;
   return [side*w,y,z];
 }
 
@@ -161,7 +171,25 @@ export function buildShip(parent, k, {scale = 1, bulb = true, miniature = false,
     label(root, name, 11.1, 4.2, -43, 8.5, 1.4, Math.PI / 2, '#173944');
     for (const side of [-1, 1]) {
       for (let y = -8; y <= 2; y += 1) box(root, side * 5.8, y, -59, 0.05, 0.05, 0.7, M.white);
+      // Hawse ring and stowed anchor on each bow cheek.
+      const hawse = cyl(root, side * 7.6, 2.6, -54, 0.62, 0.28, M.dark);
+      hawse.rotation.z = Math.PI / 2;
+      box(root, side * 7.55, 0.4, -54, 0.28, 2.6, 0.5, M.steel);
+      box(root, side * 7.55, -0.9, -54, 0.28, 0.4, 1.7, M.steel);
+      box(root, side * 7.55, 1.5, -54, 0.28, 0.35, 1.4, M.steel);
+      // Bridge-side life-raft canisters.
+      box(root, side * 11.9, 17.6, 47, 0.9, 1.5, 4, M.orange);
+      box(root, side * 11.9, 17.6, 52, 0.9, 1.5, 4, M.orange);
     }
+    // Forecastle hatches and a vent cowl between them and the container rows.
+    box(root, 0, 8.55, -45.5, 6.5, 0.5, 3.4, M.navy);
+    box(root, 0, 8.55, -40.5, 5, 0.5, 2.6, M.navy);
+    cyl(root, 6.5, 9.0, -43, 0.35, 1.4, M.steel);
+    box(root, 6.5, 9.9, -43.6, 0.7, 0.7, 1.1, M.steel);
+    // Stern mooring bitts and a radar ball atop the mast.
+    for (const z of [58, 63]) for (const x of [-3.5, 3.5]) cyl(root, x, 8.65, z, 0.45, 0.8, M.steel);
+    ball(root, -4, 34.3, 51, 0.4, 0.4, 0.4, M.white);
+    box(root, -4, 34.9, 51, 3.2, 0.16, 0.3, M.steel);
   }
   batchStatic(root, new Set([propeller])); batchStatic(propeller);
   return {root, propeller, skin, integratedBulb: bulb, containers: count, scale, length: 132 * scale,

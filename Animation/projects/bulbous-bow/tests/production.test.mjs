@@ -66,12 +66,40 @@ test('all 4926 delivery poses protect focus, ground, hull and dock walls',()=>{
    settled++;const b=projectedEnvelope(focusPoints(s),c);
    assert.ok(b.inFront&&b.min[0]>=-.94&&b.max[0]<=.94&&b.min[1]>=-.59&&b.max[1]<=.8,`portrait crop ${s.t}`);
   }
-  if(s.t<23)ranges.dock.push(Math.atan2(x+420,z));
-  if(s.t>29&&s.t<104)ranges.sea.push(Math.atan2(x-s.ship[0],z-s.ship[2]));
-  if(s.t>187)ranges.final.push(Math.atan2(x-s.ship[0],z-s.ship[2]));
+  if(s.t<20.5)ranges.dock.push(Math.atan2(x+420,z)*180/Math.PI);
+  // Sweep budget covers the explanation itself; the 30 s arrival and 103 s
+  // departure are geographic travel, not circling (the hull check above still
+  // spans the full 29-104 s window).
+  if(s.t>30&&s.t<103)ranges.sea.push(Math.atan2(x-s.ship[0],z-s.ship[2])*180/Math.PI);
+  if(s.t>187)ranges.final.push(Math.atan2(x-s.ship[0],z-s.ship[2])*180/Math.PI);
  }
  assert.ok(settled>2700);assert.ok(maxAngle<3.1);assert.ok(maxStep<11);
- for(const a of Object.values(ranges))assert.ok((Math.max(...a)-Math.min(...a))*180/Math.PI<25,'No circling around the ship');
+ // User direction: long scenes sweep ONE-WAY around their subject for fresh
+ // angles, but never turntable or reverse back-and-forth (the old flat 25°
+ // hold is replaced by per-scene sweep budgets plus a no-oscillation check).
+ const budgets={dock:45,sea:95,final:60};
+ for(const [name,a] of Object.entries(ranges)){
+  const span=Math.max(...a)-Math.min(...a);
+  assert.ok(span<=budgets[name],`${name} sweep ${span.toFixed(1)}° exceeds ${budgets[name]}°`);
+  let variation=0;for(let i=1;i<a.length;i++)variation+=Math.abs(a[i]-a[i-1]);
+  const net=Math.abs(a.at(-1)-a[0]);
+  assert.ok(variation<=net+10,`${name} reverses: variation ${variation.toFixed(1)}° vs net ${net.toFixed(1)}°`);
+ }
+});
+
+test('camera never parks: the rendered position keeps moving in every scene',()=>{
+ const c=new T.PerspectiveCamera(46,9/16,.15,13000);
+ let previous=null,run=null;
+ for(let t=0;t<=DURATION+.001;t+=.25){
+  const s=stateAt(Math.min(t,DURATION));setCamera(c,s);
+  if(previous){
+   const speed=c.position.distanceTo(previous)/.25;
+   if(speed<.2){run=run?{start:run.start,end:t}:{start:t-.25,end:t};
+    if(run.end-run.start>=1.5)throw new Error(`camera parks at ${run.start.toFixed(2)}→${run.end.toFixed(2)}s`);
+   } else run=null;
+  }
+  previous=c.position.clone();
+ }
 });
 
 

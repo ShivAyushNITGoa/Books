@@ -37,10 +37,26 @@ export function buildDock(scene, k) {
   for (let z = -52; z <= 55; z += 13) {
     box(root, 0, -12.1, z, 8.5, 3.2, 4.5, M.wood);
   }
-  for (let i = 0; i < 14; i++) {
-    const z = -87 + i * 1.5;
-    box(root, 29, -13.5 + i * 1.5, z, 7, 0.25, 1.5, M.steel);
+  for (const ladderX of [-29, 29]) {
+    for (let i = 0; i < 14; i++) {
+      const z = -87 + i * 1.5;
+      box(root, ladderX, -13.5 + i * 1.5, z, 7, 0.25, 1.5, M.steel);
+    }
   }
+  // Wall fenders, quay bollards and an inspection scaffold by the gate.
+  for (const x of [-37.9, 37.9]) {
+    for (let z = -80; z <= 85; z += 17) box(root, x, -5, z, 0.5, 3.2, 2.6, M.dark);
+    for (let z = -75; z <= 85; z += 25) cyl(root, x > 0 ? 39.5 : -39.5, 8.2, z, 0.5, 0.9, M.steel);
+  }
+  for (const dx of [-1.5, 1.5]) for (const dz of [-1.5, 1.5]) {
+    rod(root, [30 + dx, 7.7, -60 + dz], [30 + dx, 15.7, -60 + dz], 0.09, M.steel);
+    rod(root, [30 + dx, 11.7, -60 - 1.5], [30 + dx, 11.7, -60 + 1.5], 0.07, M.steel);
+    rod(root, [30 - 1.5, 15.7, -60 + dz], [30 + 1.5, 15.7, -60 + dz], 0.07, M.steel);
+  }
+  rod(root, [28.5, 7.7, -61.5], [31.5, 15.7, -58.5], 0.07, M.steel);
+  box(root, 30, 11.7, -60, 4.4, 0.2, 4.4, M.wood);
+  box(root, -31, -12.9, 5, 3, 1.6, 1.8, M.teal);
+  box(root, -34, -12.9, 8, 2, 1.2, 1.4, M.orange);
   for (const x of [-57, 57]) {
     const craneRoot = new T.Group(); craneRoot.position.set(x, 7, 38); root.add(craneRoot);
     crane(craneRoot, k, 0, 0, 43, 42);
@@ -116,6 +132,16 @@ export function buildResearchCampus(scene, k) {
     box(lab, x, .065, 0, 0.2, .025, 84, M.yellow);
     box(lab, x, 5.7, 0, 0.24, 0.4, 84, M.steel);
   }
+  // Wall conduits, drop boxes, overhead cable trays and a tool cabinet give
+  // the laboratory working-surface depth beyond the tank itself.
+  for (const side of [-1, 1]) {
+    rod(lab, [side * 18.7, 20.6, -44], [side * 18.7, 20.6, 44], 0.12, M.steel);
+    for (let z = -40; z <= 40; z += 20) box(lab, side * 18.7, 18.9, z, 0.5, 2.6, 1.6, M.navy);
+  }
+  for (let z = -35; z <= 35; z += 14) rod(lab, [-13, 21.6, z], [13, 21.6, z], 0.07, M.steel);
+  box(lab, -17.5, 1.7, 32, 3.2, 3.4, 1.8, M.teal);
+  box(lab, -15.7, 2.2, 32, 0.5, 0.4, 0.6, M.steel);
+  box(lab, 17.6, 4.5, 44, 1.6, 2.2, 1.2, M.orange);
   const labScreens = [screen(lab, k, -18, 7.4, -23, 'FLOW FIELD / SCHEMATIC', 8), screen(lab, k, 18, 7.4, -23, 'TOW FORCE / RELATIVE', 8)];
   for (const x of [-18, 18]) {
     box(lab, x, 1.3, -21, 10, 0.22, 3, M.steel);
@@ -139,7 +165,7 @@ export function buildResearchCampus(scene, k) {
 }
 
 export function buildTerminal(scene, k) {
-  const {box, label, M, material} = k;
+  const {box, rod, cyl, ball, label, M, material} = k;
   const root = new T.Group(); scene.add(root); root.name = 'Working cargo terminal and coastal access route';
   box(root, -158, 5.5, -900, 260, 1, 190, M.steel);
   const colors = ['#b87051', '#a9b187', '#d7b76a', '#4c7c83'];
@@ -151,6 +177,14 @@ export function buildTerminal(scene, k) {
   for (const [i, text] of ['ELECTRONICS', 'CLOTHING', 'FOOD', 'MACHINERY'].entries()) {
     label(root, text, -230 + i * 50, 10, -987, 17, 2, Math.PI);
   }
-  for (const x of [-140, -50]) crane(root, k, x, -830, 55, 75);
+  for (const x of [-195, -140, -50]) crane(root, k, x, -830, 55, 75);
+  // Mooring dolphins and a channel buoy mark the waterline beyond the apron.
+  for (const x of [-160, -90]) {
+    cyl(root, x, 1.5, -755, 1.6, 7, M.steel);
+    cyl(root, x, 5.3, -755, 2.0, 0.8, M.dark);
+  }
+  rod(root, [-30, -1.5, -760], [-30, 3.2, -760], 0.18, M.steel);
+  ball(root, -30, 0.6, -760, 1.1, 1.1, 1.1, M.red);
+  ball(root, -30, 3.6, -760, 0.3, 0.3, 0.3, M.dark);
   batchStatic(root); return {root};
 }
