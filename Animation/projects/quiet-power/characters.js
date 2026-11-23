@@ -90,7 +90,7 @@ function face(ctx,who,opt,time,phase) {
   disc(ctx,0,0,41,INK);
   disc(ctx,0,0,37.5,FACE);
   hair(ctx,who);
-  const blink=opt.blink||((time+(who==='A'?0:1.25))%4.6<.11);
+  const blink=opt.blink||((time+(who==='A'?.65:1.25))%4.6<.11);
   const shift=Math.max(-3,Math.min(3,look))*.7;
   const eyeY=opt.prop==='phone'?3:0;
   for(const x of [-15,15]) {
