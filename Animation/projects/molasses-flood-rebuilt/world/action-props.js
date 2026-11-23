@@ -94,7 +94,7 @@ function buildDemonstration(parent) {
   const fixed=group(root);
   box(fixed,0x8a6947,...tableLocal('demonstration',root.position));
   for(const x of [-1.6,1.6])for(const z of [-.6,.6])box(fixed,0x655037,[x,.48,z],[.14,.97,.14]);
-  const cups=[],spoons=[],streams=[],drops=[];
+  const cups=[],spoons=[],streams=[],drops=[],ripples=[],drips=[];
   for(let i=0;i<2;i++) {
     const x=i?.88:-.88;
     const cup=group(root,[x,0,0]);
@@ -114,6 +114,12 @@ function buildDemonstration(parent) {
     const beads=[];
     for(let j=0;j<5;j++)beads.push(ball(root,i?0x624024:0x9cb8b4,[x,2,0],[.032,.06,.032]));
     drops.push(beads);
+    // Landing rings in the cup and a drip trailing off the spoon tip.
+    const ripple=new T.Mesh(new T.TorusGeometry(.16,.012,4,20),material(i?0x624024:0x9cb8b4,.5));
+    ripple.rotation.x=-Math.PI/2;
+    root.add(ripple);
+    ripples.push(ripple);
+    drips.push(ball(root,i?0x624024:0x9cb8b4,[x,2.3,0],[.02,.03,.02]));
   }
   batch(fixed);
   return {root,update(t){
@@ -128,14 +134,24 @@ function buildDemonstration(parent) {
       spoons[i].position.y=1.12+1.23*lift;
       spoons[i].rotation.x=.8*(1-lift);
       streams[i].visible=demo;
+      // Fast beads splash into the water cup; slow beads sink through the
+      // molasses. Same fall height, different fluid resistance.
+      const rate=i?0.30:1.05;
       for(let j=0;j<5;j++) {
         drops[i][j].visible=demo;
-        // Fast beads splash into the water cup; slow beads sink through the
-        // molasses. Same fall height, different fluid resistance.
-        const rate=i?0.30:1.05;
         const p=(t*rate+j*.21)%1;
         drops[i][j].position.y=p<.7?2.29-(p/.7)*.76:1.53-((p-.7)/.3)*.16;
       }
+      const rp=(t*rate)%1;
+      ripples[i].visible=demo&&rp>.7&&rp<.97;
+      if(ripples[i].visible) {
+        const u=(rp-.7)/.27;
+        ripples[i].position.set(i?.88:-.88,1.485,0);
+        ripples[i].scale.setScalar(.35+u*1.5);
+      }
+      const dp=(t*rate*1.4+i*.5)%1;
+      drips[i].visible=demo&&lift>.5&&dp<.75;
+      if(drips[i].visible)drips[i].position.set(i?.9:-.9,2.32-dp*.85,0);
     }
   }};
 }

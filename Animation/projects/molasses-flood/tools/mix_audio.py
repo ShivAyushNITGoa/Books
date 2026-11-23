@@ -43,6 +43,11 @@ for ev in events:
         elif kind=='clank':v=((.35*math.sin(t*math.tau*520)+.15*math.sin(t*math.tau*810))*math.exp(-t*6)+low*.6*math.exp(-t*12))*env
         elif kind=='splash':v=((low*2+noise*.35)*math.exp(-t*2.2)+noise*.25*math.exp(-t*7))*env
         elif kind=='swish':v=(low*2.4+noise*.06)*env*(.4+.6*math.sin(math.pi*u))
+        elif kind=='creak':v=(math.sin(t*math.tau*(58+16*math.sin(t*6.3)))*.55+noise*.05)*env*min(1,t/.4)
+        elif kind=='crack':v=((.55*math.sin(t*math.tau*860)+.35*noise)*math.exp(-t*26)+low*1.4*math.exp(-t*9))*env
+        elif kind=='thud':v=(low*3.2*math.exp(-t*7)+.32*math.sin(t*math.tau*74)*math.exp(-t*13))*env
+        elif kind=='slosh':v=((low*2+noise*.3)*(1+.5*math.sin(t*math.tau*1.6+.9))+noise*.12)*env*max(0,math.sin(math.pi*u))**.7
+        elif kind=='drip':v=math.sin(t*math.tau*(1350-900*u))*math.exp(-t*16)*min(1,t/.006)*env
         else:v=(low*1.7+noise*.12)*env
         ix=round(start*RATE)+i
         if ix<len(audio):audio[ix]=max(-32768,min(32767,audio[ix]+round(v*gain*32767)))

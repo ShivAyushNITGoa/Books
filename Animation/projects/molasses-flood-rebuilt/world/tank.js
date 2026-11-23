@@ -111,6 +111,20 @@ export function buildTank(parent) {
     root.add(ring);
     ripples.push({mesh:ring,fragment});
   }
+  // Rupture dust: pulverized coating and timber dust billowing from the
+  // breach, expanding and fading over the first seconds of the failure.
+  const dustMat=new T.MeshStandardMaterial({color:0x9a8b76,roughness:1,metalness:0,transparent:true,opacity:.32,depthWrite:false});
+  const dust=[];
+  for(let i=0;i<9;i++) {
+    const puff=new T.Mesh(new T.SphereGeometry(1,10,8),dustMat);
+    root.add(puff);
+    dust.push({mesh:puff,a:.75+(i%5)*.36,r:14.2+(i%3)*2.6,h0:.9+(i%4)*1.4,dur:3.4+(i%3)*1.1,delay:(i%4)*.35});
+  }
+  // Splinter shards flung from the breach line, spinning as they fly.
+  const shards=[];
+  for(let i=0;i<10;i++) {
+    shards.push({mesh:box(root,0x6b4a2e,[0,-4,0],[.12+.06*(i%3),.06+.03*(i%2),.5+.25*(i%4)]),a:.7+(i%5)*.42,spin:(i%2?1:-1)*(2.2+(i%3))});
+  }
   return {
     root,panels,
     update(t) {
@@ -147,6 +161,23 @@ export function buildTank(parent) {
         if(!s.mesh.visible)continue;
         const rr=s.r+u*4.5;
         s.mesh.position.set(Math.sin(s.a)*rr,.3+s.h0*4*u*(1-u),Math.cos(s.a)*rr);
+      }
+      for(const d of dust) {
+        const u=t>=85?clamp((e-d.delay)/d.dur):-1;
+        d.mesh.visible=u>=0&&u<1;
+        if(!d.mesh.visible)continue;
+        const rr=d.r+u*6;
+        d.mesh.position.set(Math.sin(d.a)*rr,d.h0+u*4.5,Math.cos(d.a)*rr);
+        const grow=.35+u*3.2;
+        d.mesh.scale.set(grow,grow*.78,grow);
+      }
+      for(const s of shards) {
+        const u=t>=85?clamp(e/2.2):-1;
+        s.mesh.visible=u>=0&&u<1;
+        if(!s.mesh.visible)continue;
+        const rr=15.4+u*9;
+        s.mesh.position.set(Math.sin(s.a)*rr,.7+3.4*u*(1-u),Math.cos(s.a)*rr);
+        s.mesh.rotation.set(s.spin*u*3,s.a,s.spin*u*2.4);
       }
       for(const ripple of ripples) {
         const u=smooth(clamp((e-2.6)/3));

@@ -116,31 +116,41 @@ export function buildDistrict(parent) {
   box(gangway,0x6b5745,[0,.4,-.72],[4.4,.07,.07]);
 
   // Harbor life around the steamer: funnel smoke, circling gulls, wave
-  // stripes off the hull and wake rings spreading from the stern.
+  // stripes off the hull, wake rings spreading from the stern and a low
+  // bank of haze drifting over the basin.
   const smoke=group(root);
-  const puffScale=[.5,.62,.75,.9];
+  const puffScale=[.42,.52,.62,.72,.84,.96];
   const puffs=puffScale.map(()=>ball(smoke,0x9aa0a3,[0,0,0],1));
   const flock=[];
-  for(let i=0;i<3;i++) {
-    const g=group(root,[46,7,14]);
+  for(let i=0;i<6;i++) {
+    const ring=i%2?9:6,floor=i%2?9.5:7;
+    const g=group(root,[46,floor,14]);
     ball(g,0xe8e6e1,[0,0,0],[.16,.1,.3]);
     const left=group(g,[0,0,0]);
     box(left,0xe8e6e1,[-.3,0,0],[.5,.04,.22]);
     const right=group(g,[0,0,0]);
     box(right,0xe8e6e1,[.3,0,0],[.5,.04,.22]);
-    flock.push({g,left,right,phase:i*2.1});
+    flock.push({g,left,right,phase:i*1.05,ring,floor});
   }
   const waveStripes=[];
-  for(let i=0;i<6;i++) {
-    const x=42+(i%2)*5,z=16+i*4;
+  for(let i=0;i<8;i++) {
+    const x=42+(i%2)*5,z=16+i*3.4;
     waveStripes.push({mesh:box(root,0x496b76,[x,-.78,z],[6.5,.05,.32]),x,z});
   }
   const wakeRings=[];
-  for(let i=0;i<4;i++) {
+  for(let i=0;i<6;i++) {
     const ring=new T.Mesh(new T.TorusGeometry(1,.055,4,26),material(0x7fa0a8,.5));
     ring.rotation.x=-Math.PI/2;
     root.add(ring);
     wakeRings.push(ring);
+  }
+  const hazeMat=new T.MeshBasicMaterial({color:0x9fb3b0,transparent:true,opacity:.09,depthWrite:false,side:T.DoubleSide});
+  const haze=[];
+  for(const [x,y,z,w,h] of [[48,1.6,22,44,7],[8,1.4,79,124,6]]) {
+    const veil=new T.Mesh(new T.PlaneGeometry(w,h),hazeMat);
+    veil.position.set(x,y,z);
+    root.add(veil);
+    haze.push({mesh:veil,x,y});
   }
 
   batch(staticRoot);
@@ -152,9 +162,9 @@ export function buildDistrict(parent) {
       p.scale.setScalar(puffScale[i]*(1+u*1.6));
       p.visible=u<.96;
     });
-    flock.forEach(({g,left,right,phase})=>{
+    flock.forEach(({g,left,right,phase,ring,floor})=>{
       const a=t*.4+phase;
-      g.position.set(46+Math.cos(a)*6,7+Math.sin(t*.9+phase)*.7,14+Math.sin(a)*6);
+      g.position.set(46+Math.cos(a)*ring,floor+Math.sin(t*.9+phase)*.7,14+Math.sin(a)*ring);
       const flap=Math.sin(t*7+phase)*.45;
       left.rotation.z=flap;
       right.rotation.z=-flap;
@@ -163,10 +173,14 @@ export function buildDistrict(parent) {
       mesh.position.set(x+Math.sin(t*.6+i)*.6,-.78+Math.sin(t*1.3+i*2)*.02,z+Math.sin(t*.45+i*1.7)*.5);
     });
     wakeRings.forEach((ring,i)=>{
-      const u=(t*.5+i*.25)%1;
+      const u=(t*.5+i/6)%1;
       ring.visible=u<.85;
       ring.position.set(40+Math.sin(t*.8)*.03,-.79,14);
       ring.scale.setScalar(.9+u*3.2);
+    });
+    haze.forEach(({mesh,x,y},i)=>{
+      mesh.position.x=x+Math.sin(t*.07+i*2.4)*2;
+      mesh.position.y=y+Math.sin(t*.16+i)*.18;
     });
   }};
 }

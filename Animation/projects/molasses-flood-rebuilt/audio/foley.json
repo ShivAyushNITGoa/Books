@@ -1,48 +1,29 @@
 {
   "seed": 19190115,
-  "description": "Project-local extra cues merged by mix_audio.py: harbor steam, deck clanks, wave splashes and the thick viscosity pour; same tone as the shared ledger — no music or distress calls",
+  "description": "Project-local extra cues merged by mix_audio.py: tank timber creaks, rupture cracks, debris thuds, wave/harbor slosh, street drips, harbor steam, deck clanks, wave splashes and the thick viscosity pour; same tone as the shared ledger — no music or distress calls",
   "events": [
-    {
-      "start": 100.4,
-      "duration": 2.2,
-      "kind": "splash",
-      "gain": 0.011
-    },
-    {
-      "start": 124.1,
-      "duration": 6.5,
-      "kind": "swish",
-      "gain": 0.009
-    },
-    {
-      "start": 182.2,
-      "duration": 3.5,
-      "kind": "hiss",
-      "gain": 0.011
-    },
-    {
-      "start": 183.6,
-      "duration": 0.9,
-      "kind": "clank",
-      "gain": 0.014
-    },
-    {
-      "start": 187.4,
-      "duration": 3,
-      "kind": "hiss",
-      "gain": 0.01
-    },
-    {
-      "start": 191.4,
-      "duration": 0.8,
-      "kind": "clank",
-      "gain": 0.013
-    },
-    {
-      "start": 193.2,
-      "duration": 2,
-      "kind": "splash",
-      "gain": 0.012
-    }
+    {"start": 71.2, "duration": 3.2, "kind": "creak", "gain": 0.01},
+    {"start": 76.6, "duration": 1.8, "kind": "creak", "gain": 0.011},
+    {"start": 83.1, "duration": 0.7, "kind": "crack", "gain": 0.016},
+    {"start": 83.9, "duration": 0.6, "kind": "crack", "gain": 0.014},
+    {"start": 85.4, "duration": 1.4, "kind": "thud", "gain": 0.013},
+    {"start": 95.2, "duration": 3, "kind": "slosh", "gain": 0.011},
+    {"start": 97.1, "duration": 1.2, "kind": "thud", "gain": 0.012},
+    {"start": 100.4, "duration": 2.2, "kind": "splash", "gain": 0.011},
+    {"start": 103.5, "duration": 2.6, "kind": "slosh", "gain": 0.011},
+    {"start": 110.9, "duration": 1.3, "kind": "thud", "gain": 0.012},
+    {"start": 116.2, "duration": 1.1, "kind": "clank", "gain": 0.012},
+    {"start": 124.1, "duration": 6.5, "kind": "swish", "gain": 0.009},
+    {"start": 143.2, "duration": 2.2, "kind": "creak", "gain": 0.01},
+    {"start": 156.8, "duration": 1.6, "kind": "drip", "gain": 0.01},
+    {"start": 164.3, "duration": 1.6, "kind": "drip", "gain": 0.009},
+    {"start": 178.5, "duration": 2.4, "kind": "hiss", "gain": 0.009},
+    {"start": 182.2, "duration": 3.5, "kind": "hiss", "gain": 0.011},
+    {"start": 183.6, "duration": 0.9, "kind": "clank", "gain": 0.014},
+    {"start": 185.9, "duration": 1.1, "kind": "thud", "gain": 0.012},
+    {"start": 187.4, "duration": 3, "kind": "hiss", "gain": 0.01},
+    {"start": 189.8, "duration": 3, "kind": "slosh", "gain": 0.01},
+    {"start": 191.4, "duration": 0.8, "kind": "clank", "gain": 0.013},
+    {"start": 193.2, "duration": 2, "kind": "splash", "gain": 0.012}
   ]
 }

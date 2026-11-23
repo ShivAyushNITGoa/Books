@@ -37,11 +37,17 @@ export function buildFlood(parent) {
     debris.push({mesh:crate,home,phase:random()*7,angle:random()*Math.PI});
   }
   const eddies=[];
-  for(const [x,z] of [[7,3],[7,12],[7,21],[-9,24],[9,39],[-4,-18],[6,-13]]) {
+  for(const [x,z] of [[7,3],[7,12],[7,21],[-9,24],[9,39],[-4,-18],[6,-13],[-14,10],[12,28],[-2,44]]) {
     const geo=new T.TorusGeometry(.7,.018,4,32,Math.PI*1.55);
     const m=new T.Mesh(geo,material(0x8c6040,.4));
     m.rotation.x=-Math.PI/2;
     root.add(m);eddies.push({mesh:m,x,z});
+  }
+  // Pale foam streaks riding the surface make the slow creep legible.
+  const foam=[];
+  for(let i=0;i<6;i++) {
+    const home=[(i%3)*7-7,6+i*10];
+    foam.push({mesh:box(root,0xa79f8a,[home[0],.02,home[1]],[5.5,.02,.16]),home,phase:i*1.7});
   }
   const pos=geometry.getAttribute('position');
   return {
@@ -78,6 +84,16 @@ export function buildFlood(parent) {
         eddy.mesh.visible=h>.15;
         eddy.mesh.position.set(eddy.x,h+.013,eddy.z);
         eddy.mesh.rotation.z=t*.2;
+      }
+      for(const f of foam) {
+        const x=f.home[0]+Math.sin(t*.35+f.phase)*1.8;
+        const z=f.home[1]+Math.sin(t*.22+f.phase*2)*1.2;
+        const h=fluidHeightAt(x,z,t);
+        f.mesh.visible=h>.05;
+        if(f.mesh.visible) {
+          f.mesh.position.set(x,h+.02,z);
+          f.mesh.rotation.y=Math.sin(t*.3+f.phase)*.3;
+        }
       }
       return {front,wet:true,retainedDepth:fluidHeightAt(0,15,t)};
     },
