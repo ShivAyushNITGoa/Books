@@ -24,7 +24,8 @@ The output container is 720×1280 / 24 fps / H.264 + AAC, 1.2× playback (4453 f
 | `cast/motion.js` | Distance-integrated routes, gait, actor/action scheduling |
 | `cast/actor.js` | Joined rounded bodies, capped hair, attached facial marks, IK limbs and tasks |
 | `world/geography.js` | Shared locations, warehouse blocks, ground, episode clock, retained fluid depth |
-| `world/district.js` | Connected wharf/streets/buildings/quays and explanatory stations |
+| `world/district.js` | Connected wharf/streets/buildings/quays, cargo steamer with gangway/wake/gulls and explanatory stations |
+| `world/enclosures.js` | Shared room enclosure slabs (walls, roofs, lights, doorway gaps) kept clear of the camera route |
 | `world/tank.js` | Closed thick panel construction, leakage/paint, outward failure hinges |
 | `world/flood.js` | Global persistent surface, surges, debris and eddies |
 | `world/harbor-water.js` | Gradual brown harbor runoff |
@@ -40,7 +41,7 @@ The output container is 720×1280 / 24 fps / H.264 + AAC, 1.2× playback (4453 f
 | `tools/` | Picture export, browser checks, unchanged audio mix, source manifest and final-file validation |
 | `SUGGESTIONS.md` | Review feedback and proposed improvements |
 
-The selected narration is a **shared local asset** at `../molasses-flood/delivery/voiceover.flac`; the eight original takes and ten-effect cue ledger remain in that prior project. The rebuild does not need a new voice selection or duplicate 19 MB voiceover file. Its final MP4 is standalone.
+The selected narration is a **shared local asset** at `../molasses-flood/delivery/voiceover.flac`; the eight original takes and ten-effect cue ledger remain in that prior project. This project adds `audio/foley.json` with seven local cues (steam hiss, deck clanks, wave splashes, thick-pour swish) that `../molasses-flood/tools/mix_audio.py` merges into the render beneath the shared base — same quiet tone, no music or distress calls. The rebuild does not need a new voice selection or duplicate 19 MB voiceover file. Its final MP4 is standalone.
 
 ## Reproduce
 

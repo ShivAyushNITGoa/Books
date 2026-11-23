@@ -66,3 +66,11 @@ These are narration/action review intentions and numeric camera observations, no
 5. Wet-surface highlights washed out the rescue/demonstration views. Increased roughness.
 
 The persistent explanatory table/memorial and occasional immersed background actor remain disclosed stylization compromises.
+
+## Round-three picture and sound additions (still captions-only, 1.2×)
+
+- **Harbor expansion:** the land plate now stops at the north shore (z 67); east and north sea bands wrap the district so the basin reads as one body of water around a period cargo steamer at (40, 0, 14) — plank deck, after house, tall funnel, mast, railings and deck cargo, gangway from the quay edge to the deck. Funnel smoke puffs, three circling gulls, hull wave stripes and recycling wake rings animate the water; the departing camera keys at 192/195.5 s now target the steamer.
+- **Room enclosures:** distillery (roof, west window band, loading-door gap), investigation office (four walls, north camera-side window band of glass) and courtroom (inset side walls, roof, north entrance) are built from one shared slab file; the continuity suite ray-checks every camera key against them.
+- **Tank pool and spread:** a molasses pool grows in the tank base after the rupture and holds; the flood sheet widens across the side streets (z −40..67) while pre-failure streets stay dry.
+- **Foley:** seven project-local cues merge with the ten shared ledger events via new `hiss/clank/splash/swish` synth kinds — still no music and no distress calls.
+- **Density demonstration:** the molasses stream pours thick (r .09) and slow (rate .30) against thin fast water (r .018, rate 1.05); beads splash quickly into the water cup and sink slowly through the molasses.

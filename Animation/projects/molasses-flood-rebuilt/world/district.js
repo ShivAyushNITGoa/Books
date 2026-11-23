@@ -1,20 +1,42 @@
 import {T,group,box,ball,tube,segment,batch,label,barrel,colors,material} from '../engine/geometry.js';
 import {seedRandom} from '../engine/math.js';
 import {WAREHOUSES,tableLocal} from './geography.js';
+import {DISTILLERY,INVESTIGATION,COURT} from './enclosures.js';
+
+const glassMaterial=new T.MeshStandardMaterial({color:0x6d8f96,roughness:.2,metalness:.1,transparent:true,opacity:.32});
+
+/** Build the shared enclosure slabs; openings are simply absent pieces. */
+function slabs(parent,spec,wall,roof) {
+  for(const [cx,cy,cz,sx,sy,sz] of spec.pieces) {
+    // The original lintel is superseded by the new cap; it stays in the
+    // data only so the continuity suite can compare against the old cut.
+    if(sx===15&&sz===.5)continue;
+    let color=wall;
+    if(sx===.35&&sz===.35)color=0x4e4c41;            // distillery door posts
+    else if(sx===.76&&sz===.76)color=0xd3c29d;       // court columns
+    else if(sx===14&&sy===.5&&sz===2)color=0x907b5a; // court portico band
+    else if(sy<=.45&&sx>=9&&sz>=2.4)color=roof;
+    box(parent,color,[cx,cy,cz],[sx,sy,sz]);
+  }
+  for(const [cx,cy,cz,sx,sy,sz] of spec.glass)box(parent,glassMaterial,[cx,cy,cz],[sx,sy,sz]);
+}
 
 /** One connected harbor district; no scene-sized ground plates or set visibility toggles. */
 export function buildDistrict(parent) {
   const root=group(parent),staticRoot=group(root),random=seedRandom(1919);
   const obstacles=[];
-  box(staticRoot,0xa89d87,[-20,-.36,25],[100,.7,146]);
-  box(staticRoot,0x837f73,[0,-.035,27],[19,.06,94]);
+  // Land now stops at the north shore; the basin wraps the district on the
+  // east and north so the harbor reads as one body of water around the ship.
+  box(staticRoot,0xa89d87,[-20,-.36,9.5],[100,.7,115]);
+  box(staticRoot,0x837f73,[0,-.035,23.5],[19,.06,87]);
   box(staticRoot,0x6a8787,[54,-.93,0],[48,.2,190]);
   box(staticRoot,0x6a8787,[-10,-.93,-78],[160,.2,59]);
+  box(staticRoot,0x6a8787,[0,-.93,82.5],[140,.2,31]);
   // L-shaped working waterfront physically joins tank wharf and eastern quay.
   box(staticRoot,0xb4a388,[28,.05,-1],[4,.6,139]);
   box(staticRoot,0xb4a388,[-5,.05,-46],[68,.6,4]);
   for(const side of [-1,1])box(staticRoot,0xb6ac96,[side*10.5,.13,26],[2.2,.3,96]);
-  for(let z=-14;z<74;z+=1.25) {
+  for(let z=-14;z<67;z+=1.25) {
     for(let x=-9;x<10;x+=1.35) {
       const shade=[0x8c897c,0x969080,0x898578][Math.floor(random()*3)];
       // Coarse irregular pavers are batched; seams are real inset geometry.
@@ -86,8 +108,67 @@ export function buildDistrict(parent) {
   const memorial=makeMemorial(staticRoot);
   const platform=makeRescuePlatform(staticRoot);
   const boat=makeBoat(root);
+  // Gangway from the quay edge up to the steamer's deck.
+  const gangway=group(root,[31.4,1.05,12.2]);
+  gangway.rotation.z=.2;
+  box(gangway,colors.wood,[0,0,0],[4.4,.14,1.5]);
+  box(gangway,0x6b5745,[0,.4,.72],[4.4,.07,.07]);
+  box(gangway,0x6b5745,[0,.4,-.72],[4.4,.07,.07]);
+
+  // Harbor life around the steamer: funnel smoke, circling gulls, wave
+  // stripes off the hull and wake rings spreading from the stern.
+  const smoke=group(root);
+  const puffScale=[.5,.62,.75,.9];
+  const puffs=puffScale.map(()=>ball(smoke,0x9aa0a3,[0,0,0],1));
+  const flock=[];
+  for(let i=0;i<3;i++) {
+    const g=group(root,[46,7,14]);
+    ball(g,0xe8e6e1,[0,0,0],[.16,.1,.3]);
+    const left=group(g,[0,0,0]);
+    box(left,0xe8e6e1,[-.3,0,0],[.5,.04,.22]);
+    const right=group(g,[0,0,0]);
+    box(right,0xe8e6e1,[.3,0,0],[.5,.04,.22]);
+    flock.push({g,left,right,phase:i*2.1});
+  }
+  const waveStripes=[];
+  for(let i=0;i<6;i++) {
+    const x=42+(i%2)*5,z=16+i*4;
+    waveStripes.push({mesh:box(root,0x496b76,[x,-.78,z],[6.5,.05,.32]),x,z});
+  }
+  const wakeRings=[];
+  for(let i=0;i<4;i++) {
+    const ring=new T.Mesh(new T.TorusGeometry(1,.055,4,26),material(0x7fa0a8,.5));
+    ring.rotation.x=-Math.PI/2;
+    root.add(ring);
+    wakeRings.push(ring);
+  }
+
   batch(staticRoot);
-  return {root,obstacles,boat,update(t){boat.position.y=Math.sin(t*.8)*.028;}};
+  return {root,obstacles,boat,update(t){
+    boat.position.y=Math.sin(t*.8)*.028;
+    puffs.forEach((p,i)=>{
+      const u=(t*.3+i*.25)%1;
+      p.position.set(40.4+Math.sin(u*4+i)*u*1.4,11.3+u*4.2,12.5+u*.7);
+      p.scale.setScalar(puffScale[i]*(1+u*1.6));
+      p.visible=u<.96;
+    });
+    flock.forEach(({g,left,right,phase})=>{
+      const a=t*.4+phase;
+      g.position.set(46+Math.cos(a)*6,7+Math.sin(t*.9+phase)*.7,14+Math.sin(a)*6);
+      const flap=Math.sin(t*7+phase)*.45;
+      left.rotation.z=flap;
+      right.rotation.z=-flap;
+    });
+    waveStripes.forEach(({mesh,x,z},i)=>{
+      mesh.position.set(x+Math.sin(t*.6+i)*.6,-.78+Math.sin(t*1.3+i*2)*.02,z+Math.sin(t*.45+i*1.7)*.5);
+    });
+    wakeRings.forEach((ring,i)=>{
+      const u=(t*.5+i*.25)%1;
+      ring.visible=u<.85;
+      ring.position.set(40+Math.sin(t*.8)*.03,-.79,14);
+      ring.scale.setScalar(.9+u*3.2);
+    });
+  }};
 }
 
 function building(parent,x,z,width,depth,height,color,random) {
@@ -130,12 +211,10 @@ function crate(parent,x,z,size) {
 function makeDistillery(parent) {
   const root=group(parent,[-22,.36,-2]);
   box(root,0xb6a183,[0,-.17,0],[16,.34,14]);
-  box(root,0x955e48,[0,3.5,-7],[16,7,.35]);
-  for(const x of [-8,8])box(root,0x8b624b,[x,3.5,-2],[.4,7,10]);
-  // Open-front loading door is actual access to the building, not a new set.
-  for(const x of [-7.4,7.4])box(root,0x4e4c41,[x,3.5,6],[.35,7,.4]);
-  box(root,0x514a3d,[0,7,6],[15,.35,.5]);
-  label(root,'PURITY · DISTILLING WORKS',[0,6.15,-6.78],10,.75);
+  // Roofed, walled and entered through the wide loading door; the west
+  // window keeps the review table lit from the street side.
+  slabs(root,DISTILLERY,0x955e48,0x55554c);
+  label(root,'PURITY · DISTILLING WORKS',[0,5.3,-6.78],10,.75);
   tube(root,0xb17a49,[0,2,-3],.9,3.6);
   ball(root,0xbf8d55,[0,3.85,-3],[.9,.6,.9]);
   segment(root,0xb18853,[0,4.35,-3],[2.8,4.35,-3],.11);
@@ -151,8 +230,8 @@ function makeInvestigation(parent) {
   const root=group(parent,[-18.5,.56,29]);
   box(root,0xb2a081,[0,-.15,0],[9,.3,7]);
   for(const x of [-4,4])for(const z of [-3,3])tube(root,0x6f583b,[x,1.9,z],.09,3.8);
-  box(root,0x5a5e4c,[0,3.85,-2.3],[9,.18,2.4]);
-  for(const x of [-3,-1,1,3])box(root,0x6f583b,[x,3.85,.6],[.12,.15,3.3]);
+  // Four walls and a roof, with the window band facing the camera's north side.
+  slabs(root,INVESTIGATION,0x6f583b,0x5a5e4c);
   box(root,0x755238,...tableLocal('investigation',root.position));
   for(const x of [-1.8,1.8])for(const z of [-.65,.65])box(root,0x5d462e,[x,.53,z],[.15,1.1,.15]);
   box(root,0xe4d3aa,[0,1.21,0],[3.5,.025,1.5]);
@@ -167,9 +246,8 @@ function makeInvestigation(parent) {
 function makeCourt(parent) {
   const root=group(parent,[18,.46,35]);
   box(root,0xb9a98d,[0,-.18,0],[14,.36,10]);
-  box(root,0xbaa786,[0,4,-5],[14,8,.45]);
-  for(const x of [-6,6])tube(root,0xd3c29d,[x,3.5,1],.38,7);
-  box(root,0x907b5a,[0,7.3,1],[14,.5,2]);
+  // Inset side walls, a roofed body and a north entrance between the lights.
+  slabs(root,COURT,0xbaa786,0x5a5e4c);
   box(root,0x70503a,[0,1.45,-1.7],[7,.2,1.9]);
   box(root,0x684b36,[0,.7,-1.6],[6.5,1.4,.22]);
   label(root,'COURT · LIABILITY FINDING, 1925',[0,5.9,-4.72],7,.7);
@@ -209,14 +287,20 @@ function makeMemorial(parent) {
 }
 
 function makeBoat(parent) {
-  const root=group(parent,[38,0,18]);
-  ball(root,0x344c4e,[0,-.1,0],[1.6,.9,3.6]);
-  box(root,0x7b6850,[0,.52,0],[2.6,.13,5.6]);
-  box(root,0xd3c39d,[0,1.2,-.3],[1.9,1.35,2.25]);
-  box(root,0x4b676b,[0,1.38,.84],[1.35,.55,.035]);
-  box(root,0x4a5147,[0,1.95,-.3],[2.2,.18,2.5]);
-  tube(root,0x52554b,[0,2.15,-1.1],.27,1.0);
-  segment(root,0x8a7651,[0,.6,1.7],[0,4.1,1.7],.055);
-  for(const x of [-1.3,1.3])segment(root,0xb2a07c,[x,.6,-2.5],[x,.6,2.4],.035);
+  // Period cargo steamer afloat in the basin east of the quay: plank deck,
+  // after house, tall funnel, mast and railings.
+  const root=group(parent,[40,0,14]);
+  box(root,0x344c4e,[.6,.5,0],[14,1.6,6.4]);
+  box(root,colors.wood,[.6,1.32,0],[14.6,.16,6]);
+  box(root,0x7d6a55,[1.6,2.5,-1.2],[7.2,2.5,3]);
+  box(root,colors.wood,[1.6,3.95,-1.2],[7.8,.3,3.4]);
+  box(root,0x8a7660,[4.4,1.75,-.3],[2.2,.9,2.2]);
+  tube(root,0x33383b,[.4,7.5,-1.5],.75,7);
+  tube(root,0x1d2326,[.4,11.05,-1.5],.95,.3);
+  segment(root,0x8a7651,[-4.6,.6,1.9],[-4.6,5.4,1.9],.06);
+  segment(root,0x8a7651,[-4.6,5.2,1.9],[-1.6,3.6,1.4],.035);
+  for(const x of [-4.9,5.9])segment(root,0xb2a07c,[x,.6,-2.6],[x,.6,2.6],.04);
+  box(root,0x99754e,[-3.2,1.78,1.4],[1.1,1.1,1.1]);
+  box(root,0x99754e,[-1.9,1.73,1.2],[.9,.9,.9]);
   return root;
 }

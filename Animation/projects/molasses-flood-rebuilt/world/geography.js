@@ -58,7 +58,9 @@ export function fluidHeightAt(x,z,t) {
   const front=floodFrontAt(t);
   const age=e-(z+10)/2.4;
   if(z>front+4.5||Math.abs(x)>25.5)return -.2;
-  const streetWeight=1-smooth((Math.abs(x)-7.5)/17);
+  // Fuller lateral spread: wet through the sidewalks and around the
+  // district blocks, not just the paver centreline.
+  const streetWeight=1-smooth((Math.abs(x)-10)/15.5);
   const arrived=smooth((front-z+2.5)/4.5);
   const longPool=.43+.34*Math.exp(-Math.max(0,age)/28);
   const edgeFactor=.35+.65*(1-smooth((Math.abs(x)-3)/8));
@@ -78,6 +80,11 @@ export function fluidHeightAt(x,z,t) {
   const refuge=Math.hypot((x+1)/3,(z-13)/4);
   const refugeWeight=1-smooth((refuge-.7)/.65);
   h=mix(h,Math.min(h,.48),refugeWeight);
+  // Tank-base pool: molasses gushes out with the rupture and collects
+  // around the tank footprint (grows over the first seconds, then holds).
+  const tankDist=Math.hypot(x/1.15,(z+26));
+  const pool=smooth(clamp(e/3.5))*.95*Math.exp(-Math.pow(tankDist/17,2));
+  h=Math.max(h,pool);
   return Math.max(.12*arrived*streetWeight,h)-.08;
 }
 export function floodDepthAt(x,z,t) {
@@ -86,7 +93,7 @@ export function floodDepthAt(x,z,t) {
 export function residueAt(x,z,t) {
   if(episodeTime(t)<0)return 0;
   const arrived=smooth((floodFrontAt(t)-z+2)/4);
-  return arrived*(1-smooth((Math.abs(x)-8)/18));
+  return arrived*(1-smooth((Math.abs(x)-10)/15.5));
 }
 export function narrativePhase(t) {
   if(t<22.5)return 'COLD OPEN · THE FLOOD';

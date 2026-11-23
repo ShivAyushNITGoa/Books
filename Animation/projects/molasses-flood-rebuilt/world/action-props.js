@@ -108,7 +108,9 @@ function buildDemonstration(parent) {
     ball(spoon,0xc7c5ac,[0,0,0],[.17,.025,.25]);
     segment(spoon,0xbabca9,[0,0,-.16],[0,.63,-.34],.025);
     spoons.push(spoon);
-    streams.push(tube(root,i?0x624024:0x9cb8b4,[x,1.9,0],i?.055:.018,.8));
+    // Thick slow molasses versus thin fast water: the stream radius and the
+    // bead fall rate carry the density comparison the narration calls for.
+    streams.push(tube(root,i?0x624024:0x9cb8b4,[x,1.9,0],i?.09:.018,.8));
     const beads=[];
     for(let j=0;j<5;j++)beads.push(ball(root,i?0x624024:0x9cb8b4,[x,2,0],[.032,.06,.032]));
     drops.push(beads);
@@ -128,7 +130,11 @@ function buildDemonstration(parent) {
       streams[i].visible=demo;
       for(let j=0;j<5;j++) {
         drops[i][j].visible=demo;
-        drops[i][j].position.y=2.29-((t*2.6+j*.17)%.8);
+        // Fast beads splash into the water cup; slow beads sink through the
+        // molasses. Same fall height, different fluid resistance.
+        const rate=i?0.30:1.05;
+        const p=(t*rate+j*.21)%1;
+        drops[i][j].position.y=p<.7?2.29-(p/.7)*.76:1.53-((p-.7)/.3)*.16;
       }
     }
   }};

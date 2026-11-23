@@ -147,3 +147,33 @@ test('full-frame camera route clears opaque warehouse volumes',async()=>{
     assert.equal(warehouseCollision(position),undefined,`camera inside warehouse@${t}: ${position}`);
   }
 });
+
+test('tank-base molasses pool forms after the rupture and holds',()=>{
+  assert.ok(fluidHeightAt(0,-26,50)<.01,'dry before the rupture');
+  assert.ok(fluidHeightAt(0,-26,100)>.3,'pool grows over the episode clock');
+  assert.ok(fluidHeightAt(0,-26,200)>.15,'pool still holds late in the film');
+});
+
+test('flood spreads wide beyond the tank but streets stay dry pre-failure',()=>{
+  assert.ok(fluidHeightAt(14,30,40)<.01,'side street dry before the failure');
+  assert.ok(fluidHeightAt(14,30,160)>.05,'spread reaches the side streets');
+  assert.ok(fluidHeightAt(0,45,222)>.2,'south district still coated');
+});
+
+test('flood sheet spans to the new north shoreline without floating over it',async()=>{
+  const {buildFlood}=await import('../world/flood.js');
+  const {T}=await import('../engine/geometry.js');
+  const {root}=buildFlood(new T.Group());
+  let min=Infinity,max=-Infinity;
+  root.traverse(o=>{
+    const pos=o.geometry&&o.geometry.getAttribute&&o.geometry.getAttribute('position');
+    if(!pos)return;
+    for(let i=2;i<pos.array.length;i+=3) {
+      const z=pos.array[i];
+      if(z<min)min=z;
+      if(z>max)max=z;
+    }
+  });
+  assert.ok(min>-40.1&&min<-39.9,`south edge ${min}`);
+  assert.ok(max>66.9&&max<67.1,`north edge ${max} (shoreline is 67)`);
+});

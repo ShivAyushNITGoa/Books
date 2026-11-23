@@ -131,8 +131,8 @@ test('source manifest excludes preview tooling from render fingerprints', async 
   // render.mjs derives cues from narration.json so the sidecar can be
   // re-scaled for the 1.2x delivery without double-scaling on re-render.
   assert.ok(!('delivery/captions.srt' in hashes), 'sidecar is an output, not a source');
-  // exactly the 6 named files + .js under the five runtime dirs (19 with this tree)
-  assert.equal(Object.keys(hashes).length, 19, 'fingerprint set unchanged by the studio');
+  // exactly the 6 named files + .js under the five runtime dirs (20 with this tree, world/enclosures.js added)
+  assert.equal(Object.keys(hashes).length, 20, 'fingerprint set unchanged by the studio');
 });
 
 test('1.2x delivery speed is wired through player, renderer and finalizer', async () => {

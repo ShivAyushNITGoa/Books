@@ -1,6 +1,6 @@
 import {T,group,box,ball,tube,segment,label,batch,material,colors} from '../engine/geometry.js';
 import {TAU,clamp,smooth,easeRange} from '../engine/math.js';
-import {episodeTime} from './geography.js';
+import {episodeTime,fluidHeightAt} from './geography.js';
 
 /** Closed solid curved steel panel, including thickness and edge caps. */
 function steelPanelGeometry(start,end,radius,height,thickness=.075) {
@@ -95,6 +95,22 @@ export function buildTank(parent) {
     const fragment=box(root,i%2?0x6b4d39:0x7d5b41,[0,-4,0],[.5+.22*(i%3),.13,.66+.3*((i+1)%3)]);
     rubble.push({mesh:fragment,a:i/12*TAU+.17,h:1.1+(i%4)*.9,reach:4.5+(i%3)*2.2,spin:(i%2?1:-1)*(.9+(i%3)*.4)});
   }
+  // Rupture splash crown: molasses thrown clear as the sheets give way,
+  // gated to the actual failure moment (t>=85) so the cold open and the
+  // rewind never flicker it on.
+  const crown=[];
+  for(let i=0;i<12;i++) {
+    const blob=ball(root,0x4a2c19,[0,-4,0],[.14+.1*(i%3),.18+.12*(i%2),.14+.1*(i%3)]);
+    crown.push({mesh:blob,a:i/12*TAU+.4,r:13.5+(i%4)*1.6,h0:2.6+(i%5)*1.15,dur:2.1+(i%3)*.5});
+  }
+  // Rings where fragments strike the pooled molasses.
+  const ripples=[];
+  for(const fragment of rubble) {
+    const ring=new T.Mesh(new T.TorusGeometry(.5,.03,4,24),material(0x8c6040,.4));
+    ring.rotation.x=-Math.PI/2;
+    root.add(ring);
+    ripples.push({mesh:ring,fragment});
+  }
   return {
     root,panels,
     update(t) {
@@ -124,6 +140,24 @@ export function buildTank(parent) {
         const rr=16.2+r.reach*smooth(clamp(e/7));
         r.mesh.position.set(Math.sin(r.a)*rr,.09+r.h*(1-flight*flight),Math.cos(r.a)*rr);
         r.mesh.rotation.set(r.spin*smooth(clamp(e/3)),r.a,r.spin*1.4*smooth(clamp((e-1.2)/2.2)));
+      }
+      for(const s of crown) {
+        const u=t>=85?clamp(e/s.dur):-1;
+        s.mesh.visible=u>=0&&u<1;
+        if(!s.mesh.visible)continue;
+        const rr=s.r+u*4.5;
+        s.mesh.position.set(Math.sin(s.a)*rr,.3+s.h0*4*u*(1-u),Math.cos(s.a)*rr);
+      }
+      for(const ripple of ripples) {
+        const u=smooth(clamp((e-2.6)/3));
+        const rr=16.2+ripple.fragment.reach;
+        const wet=fluidHeightAt(Math.sin(ripple.fragment.a)*rr,-26+Math.cos(ripple.fragment.a)*rr,t)>.08;
+        ripple.mesh.visible=e>=0&&u>0&&u<1&&wet;
+        if(ripple.mesh.visible) {
+          const h=fluidHeightAt(Math.sin(ripple.fragment.a)*rr,-26+Math.cos(ripple.fragment.a)*rr,t);
+          ripple.mesh.position.set(Math.sin(ripple.fragment.a)*rr,h+.03,Math.cos(ripple.fragment.a)*rr);
+          ripple.mesh.scale.setScalar(.6+u*3.2);
+        }
       }
       drops.forEach((drop,i)=>{
         drop.visible=e<0&&t>=25;

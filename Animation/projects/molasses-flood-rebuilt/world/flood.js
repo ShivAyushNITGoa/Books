@@ -10,10 +10,13 @@ import {fluidHeightAt,floodFrontAt,episodeTime,residueAt} from './geography.js';
  */
 export function buildFlood(parent) {
   const root=group(parent);
-  const nx=80,nz=130;
-  const geometry=new T.PlaneGeometry(52,80,nx,nz);
+  const nx=80,nz=144;
+  // The sheet now reaches past the tank to the southern district edge, so
+  // the rupture pool and the wide spread have geometry to sit on; the
+  // north edge stops at the new shoreline instead of floating over it.
+  const geometry=new T.PlaneGeometry(52,107,nx,nz);
   geometry.rotateX(-Math.PI/2);
-  geometry.translate(1,0,27);
+  geometry.translate(1,0,13.5);
   const base=geometry.getAttribute('position').array.slice();
   const vertexColors=new Float32Array(base.length);
   geometry.setAttribute('color',new T.BufferAttribute(vertexColors,3));
@@ -34,7 +37,7 @@ export function buildFlood(parent) {
     debris.push({mesh:crate,home,phase:random()*7,angle:random()*Math.PI});
   }
   const eddies=[];
-  for(const [x,z] of [[7,3],[7,12],[7,21],[-9,24],[9,39]]) {
+  for(const [x,z] of [[7,3],[7,12],[7,21],[-9,24],[9,39],[-4,-18],[6,-13]]) {
     const geo=new T.TorusGeometry(.7,.018,4,32,Math.PI*1.55);
     const m=new T.Mesh(geo,material(0x8c6040,.4));
     m.rotation.x=-Math.PI/2;
