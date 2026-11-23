@@ -21,3 +21,7 @@ python3 Animation/projects/absence-storyboard-2d/qa.py
 ```
 
 Export is 1080×1920 portrait, 30 fps, H.264/AAC stereo. The final benchmark processed 30 native-resolution frames in 5.871 seconds (estimated full render 13.1 minutes) without browser errors. Audio, render output and caches are ignored derivatives. The supplied narration's scarcity-to-relationships claims are not guaranteed outcomes; the script is preserved as requested rather than presented as a proven prediction of individual behavior.
+
+## Completed export
+
+[Download the storyboard-based 2D video](https://github.com/ShivAyushNITGoa/Books/releases/download/absence-storyboard-2d-1080/absence-storyboard-1080.mp4). Full decode returned 4,020 video frames and no reported browser errors. Audio sample peak −3.2 dBFS; mean −21.0 dBFS. Size 16,269,824 bytes; SHA-256 `348962ee708eb002e1e0145e00ac2169d62e5b083925cf61ba28ea31f0af63ee`. Final render took 718.824 seconds. Selected encoded frames were visually spot-checked, not every frame; the narration, effect placement and timing have not been checked by ear or word by word.
