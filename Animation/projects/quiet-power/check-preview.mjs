@@ -1,0 +1,32 @@
+// Preview-only browser smoke test; does not render a video.
+import {createRequire} from 'node:module';
+import {serve} from '../../tools/server.mjs';
+import {mkdir,writeFile} from 'node:fs/promises';
+import path from 'node:path';import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const req=createRequire(path.resolve(here,'../../../editing/three-demo/render.mjs'));
+const pkg=req('@sparticuz/chromium').default??req('@sparticuz/chromium'),{chromium}=req('playwright-core');
+process.env.LD_LIBRARY_PATH='/tmp/tv12-chromium-libs/lib:'+(process.env.LD_LIBRARY_PATH||'');
+const server=await serve({port:0,entry:'/projects/quiet-power/preview.html'});let browser;
+try{
+ browser=await chromium.launch({executablePath:await pkg.executablePath(),headless:true,args:[...pkg.args,'--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+ const page=await browser.newPage({viewport:{width:1400,height:1100}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ await page.goto(`http://127.0.0.1:${server.port}/projects/quiet-power/preview.html`,{waitUntil:'networkidle'});
+ await page.waitForFunction(()=>window.ready&&document.querySelector('audio').readyState>=1,{}, {timeout:90000});
+ const info=await page.evaluate(()=>({duration:document.querySelector('audio').duration,clips:window.quietPreview.manifest.clips.length,shots:window.quietPreview.shots.length,width:document.querySelector('canvas').width,height:document.querySelector('canvas').height}));
+ assert.equal(info.clips,9);assert.equal(info.shots,26);assert.equal(info.width,720);assert.equal(info.height,1280);assert(Math.abs(info.duration-128.08)<.2);
+ await mkdir(path.join(here,'output'),{recursive:true});
+ const count=await page.evaluate(()=>window.quietPreview.shots.length);
+ for(let i=0;i<count;i++){
+  const image=await page.evaluate(i=>{const {shots,paint}=window.quietPreview;const s=shots[i];paint((s.start+s.endTime)/2);return document.querySelector('canvas').toDataURL('image/jpeg',.9).split(',')[1]},i);
+  await writeFile(path.join(here,'output',`shot-${String(i+1).padStart(2,'0')}.jpg`),Buffer.from(image,'base64'));
+ }
+ await page.locator('.shot').nth(10).click();
+ const jumped=await page.evaluate(()=>({time:document.querySelector('audio').currentTime,expected:window.quietPreview.shots[10].start,active:document.querySelectorAll('.shot.active').length}));
+ assert(Math.abs(jumped.time-jumped.expected)<.2);assert.equal(jumped.active,1);
+ await page.locator('#play').click();await page.waitForFunction(()=>!document.querySelector('audio').paused,{}, {timeout:15000});
+ await page.locator('#play').click();assert(await page.evaluate(()=>document.querySelector('audio').paused));
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({...info,jump:jumped,browserErrors:errors,stills:count},null,2));
+}finally{await browser?.close();await server.close()}
