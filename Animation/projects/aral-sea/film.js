@@ -50,7 +50,7 @@ function stop(){audio.pause();playing=false;play.textContent='Play';play.setAttr
 function tick(){if(!playing)return;render(audio.currentTime);raf=requestAnimationFrame(tick);}
 async function toggle(){if(playing){stop();return;}if(time>=n.duration-.05)time=0;audio.currentTime=time;await audio.play();playing=true;play.textContent='Pause';play.setAttribute('aria-label','Pause film');raf=requestAnimationFrame(tick);}
 async function boot(){
- const response=await fetch('narration.json');if(!response.ok)throw Error('Narration timeline missing');n=await response.json();shots=buildShots(n);
+ const [response,wordResponse]=await Promise.all([fetch('narration.json'),fetch('delivery/captions-word-timed.json')]);if(!response.ok||!wordResponse.ok)throw Error('Narration or word-caption timeline missing');n=await response.json();n.wordCaptions=await wordResponse.json();if(n.wordCaptions.narrationSha256!==n.voiceoverSha256)throw Error('Word captions do not match the narration master');shots=buildShots(n);
  await Promise.all([document.fonts.load('550 27px Film'),document.fonts.load('650 31px Film'),loadOrbitAssets(),loadGeography()]);
  world=buildWorld(scene,n);
  const chapters=document.querySelector('#chapters');chapters.replaceChildren();shots.forEach(s=>{const opt=document.createElement('option');opt.value=s.index;opt.textContent=`${clock(s.start)} · ${s.id.replaceAll('-',' ')}`;chapters.append(opt);});

@@ -43,6 +43,10 @@ the same place from a different scale; 17 setups does not mean 17 unique cities.
 | `assets/maps/provenance.json` | Natural Earth public-domain source blobs, build output sizes and SHA256s |
 | `maps/geography.js` | Shared geographic projection/inverse, data/texture loading, true polygon holes |
 | `maps/annotations.js` | Camera-projected labels with viewport/legend/caption collision exclusion; no fake north arrow on oblique views |
+| `ui/word-captions.js` | Exact word lookup, phrase lookup, cached line layout and gold current-word highlight drawing |
+| `delivery/captions-word-timed.json` | 893 transcript tokens / 144 phrases aligned to the final clean narration waveform |
+| `tools/align_caption_words.py` | PocketSphinx per-take forced alignment, hash-checked against the narration master |
+| `tools/requirements-captions.txt` | Explicit caption-alignment dependency |
 | `world/basin.js` | Same geographic data drives registered basin, moving detail and regional setups, with stable water states and flow particles |
 
 Projection is local equirectangular, origin 60°E / 45.2°N, longitude scaled by
@@ -99,8 +103,15 @@ dam and orbital models remain and are intercut with these inserts.
 - `film.js`: loads all geographic/planet assets before exposing `renderSafe`,
   switches explicit scene roots, evaluates absolute-time camera/world state and
   composites native 16:9 picture/captions. No change to narration tempo or SFX.
-- `ui/overlay.js`: short beat-level headings, unchanged narration captions, map
-  date/reference notes and projected geographic labels.
+- `ui/overlay.js`: short beat-level headings, word-highlight narration captions,
+  map date/reference notes and projected geographic labels.
+- `ui/word-captions.js`: absolute-audio-time word lookup, phrase lookup, stable
+  wrapping and gold highlight. It highlights only the active acoustic word and clears
+  it during pauses. `delivery/captions-word-timed.json` is loaded only after its
+  SHA256 matches the narration master.
+- `tools/align_caption_words.py`: aligns the exact transcript tokens to the final
+  clean narration independently per take; it is an acoustic estimate, not a claim of
+  frame-perfect human word timing.
 - `tests/aral-film.test.mjs` (under `Animation/tests/`): duration ceiling,
   alternation, camera movement, geographic projection/provenance, preserved
   sound hashes, real module resolution and scene-scoped checker regressions.
@@ -118,7 +129,7 @@ dam and orbital models remain and are intercut with these inserts.
 
 Models and extents remain educational reconstructions, not historical portraits,
 photogrammetry or hydraulic simulation. Fast cuts are deliberately much quicker
-than revision 1. Captions remain pause/weight estimates. Human review samples
+than revision 1. Captions use acoustic word timings. Human review samples
 native frames and reduced contact/motion sheets, not every native frame or a
 full-length audio approval. No full video export has started. Review the updated
 live preview before deciding whether the new pace should be rendered.

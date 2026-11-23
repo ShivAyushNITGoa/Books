@@ -24,6 +24,7 @@
         -2
       ],
       "captionBox": null,
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -56,6 +57,7 @@
         -1.983038957866884
       ],
       "captionBox": null,
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -93,6 +95,16 @@
         "w": 488,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 2,
+        "text": "boat",
+        "start": 0.821667,
+        "end": 1.141667,
+        "x": 530,
+        "y": 644,
+        "w": 64,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -132,6 +144,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 7,
+        "text": "middle",
+        "start": 1.821667,
+        "end": 2.191667,
+        "x": 773,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -170,6 +192,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 7,
+        "text": "middle",
+        "start": 1.821667,
+        "end": 2.191667,
+        "x": 773,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -200,11 +232,21 @@
         0
       ],
       "captionBox": {
-        "x": 547,
+        "x": 593.5,
         "y": 637,
-        "w": 186,
+        "w": 93,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 11,
+        "text": "Not",
+        "start": 3.001667,
+        "end": 3.251667,
+        "x": 613.5,
+        "y": 644,
+        "w": 53,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -236,6 +278,7 @@
         0
       ],
       "captionBox": null,
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -266,11 +309,21 @@
         0
       ],
       "captionBox": {
-        "x": 494,
+        "x": 519.5,
         "y": 637,
-        "w": 292,
+        "w": 241,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 13,
+        "text": "a",
+        "start": 4.211667,
+        "end": 4.251667,
+        "x": 627.5,
+        "y": 644,
+        "w": 23,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -302,11 +355,21 @@
         -0.9830389578668839
       ],
       "captionBox": {
-        "x": 494,
+        "x": 519.5,
         "y": 637,
-        "w": 292,
+        "w": 241,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 14,
+        "text": "beach.",
+        "start": 4.251667,
+        "end": 4.651667,
+        "x": 648.5,
+        "y": 644,
+        "w": 92,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -346,6 +409,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -384,6 +448,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -416,12 +481,13 @@
         0.014862700397720226
       ],
       "captionBox": {
-        "x": 371.5,
+        "x": 479.5,
         "y": 637,
-        "w": 537,
+        "w": 321,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -457,6 +523,16 @@
         "w": 537,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 22,
+        "text": "middle",
+        "start": 6.751667,
+        "end": 7.011667,
+        "x": 466.5,
+        "y": 644,
+        "w": 91,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -494,6 +570,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -529,6 +606,16 @@
         "w": 228,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 28,
+        "text": "sand",
+        "start": 8.431667,
+        "end": 8.941667,
+        "x": 546,
+        "y": 644,
+        "w": 69,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -566,6 +653,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 28,
+        "text": "sand",
+        "start": 8.431667,
+        "end": 8.941667,
+        "x": 546,
+        "y": 644,
+        "w": 69,
+        "h": 34
+      },
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -598,12 +695,13 @@
         2
       ],
       "captionBox": {
-        "x": 505.5,
+        "x": 526,
         "y": 637,
-        "w": 269,
+        "w": 228,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -636,11 +734,21 @@
         2
       ],
       "captionBox": {
-        "x": 306.5,
+        "x": 505.5,
         "y": 637,
-        "w": 667,
+        "w": 269,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 31,
+        "text": "And",
+        "start": 10.201667,
+        "end": 10.601667,
+        "x": 525.5,
+        "y": 644,
+        "w": 59,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -674,11 +782,21 @@
         2
       ],
       "captionBox": {
-        "x": 306.5,
+        "x": 505.5,
         "y": 637,
-        "w": 667,
+        "w": 269,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 34,
+        "text": "alone.",
+        "start": 10.951667,
+        "end": 11.321667,
+        "x": 671.5,
+        "y": 644,
+        "w": 83,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -712,11 +830,21 @@
         -1.9851372996022796
       ],
       "captionBox": {
-        "x": 306.5,
+        "x": 505.5,
         "y": 637,
-        "w": 667,
+        "w": 269,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 34,
+        "text": "alone.",
+        "start": 10.951667,
+        "end": 11.321667,
+        "x": 671.5,
+        "y": 644,
+        "w": 83,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -753,6 +881,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 39,
+        "text": "scattered",
+        "start": 12.291667,
+        "end": 12.701667,
+        "x": 603.5,
+        "y": 644,
+        "w": 125,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -788,6 +926,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 45,
+        "text": "the",
+        "start": 13.611667,
+        "end": 13.681667,
+        "x": 514,
+        "y": 644,
+        "w": 48,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -822,6 +970,16 @@
         "w": 428,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 46,
+        "text": "bottom",
+        "start": 13.681667,
+        "end": 14.021667,
+        "x": 560,
+        "y": 644,
+        "w": 97,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -861,6 +1019,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 46,
+        "text": "bottom",
+        "start": 13.681667,
+        "end": 14.021667,
+        "x": 560,
+        "y": 644,
+        "w": 97,
+        "h": 34
+      },
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -893,12 +1061,13 @@
         -2
       ],
       "captionBox": {
-        "x": 507,
+        "x": 426,
         "y": 637,
-        "w": 266,
+        "w": 428,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -936,6 +1105,16 @@
         "w": 315,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 54,
+        "text": "Some",
+        "start": 16.021667,
+        "end": 16.291667,
+        "x": 502.5,
+        "y": 644,
+        "w": 80,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -975,6 +1154,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 54,
+        "text": "Some",
+        "start": 16.021667,
+        "end": 16.291667,
+        "x": 502.5,
+        "y": 644,
+        "w": 80,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -1010,6 +1199,16 @@
         "w": 564,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 57,
+        "text": "And",
+        "start": 17.261667,
+        "end": 17.471667,
+        "x": 378,
+        "y": 644,
+        "w": 59,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -1047,6 +1246,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 58,
+        "text": "some",
+        "start": 17.471667,
+        "end": 17.921667,
+        "x": 435,
+        "y": 644,
+        "w": 77,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -1082,6 +1291,16 @@
         "w": 564,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 60,
+        "text": "as",
+        "start": 18.421667,
+        "end": 18.591667,
+        "x": 569,
+        "y": 644,
+        "w": 37,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -1119,6 +1338,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 60,
+        "text": "as",
+        "start": 18.421667,
+        "end": 18.591667,
+        "x": 569,
+        "y": 644,
+        "w": 37,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -1153,6 +1382,16 @@
         "w": 360,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 65,
+        "text": "in",
+        "start": 19.691667,
+        "end": 19.801667,
+        "x": 480,
+        "y": 644,
+        "w": 30,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -1189,6 +1428,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -1218,12 +1458,13 @@
         0
       ],
       "captionBox": {
-        "x": 440.5,
+        "x": 460,
         "y": 637,
-        "w": 399,
+        "w": 360,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -1253,13 +1494,8 @@
         1,
         0
       ],
-      "captionBox": {
-        "x": 440.5,
-        "y": 637,
-        "w": 399,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -1295,6 +1531,16 @@
         "w": 399,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 74,
+        "text": "terrifying",
+        "start": 21.611667,
+        "end": 22.191667,
+        "x": 636.5,
+        "y": 644,
+        "w": 120,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -1332,6 +1578,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 77,
+        "text": "sea",
+        "start": 23.071667,
+        "end": 23.291667,
+        "x": 394,
+        "y": 644,
+        "w": 52,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -1368,6 +1624,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 78,
+        "text": "didn't",
+        "start": 23.291667,
+        "end": 23.541667,
+        "x": 444,
+        "y": 644,
+        "w": 78,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -1402,6 +1668,16 @@
         "w": 650,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 80,
+        "text": "because",
+        "start": 24.071667,
+        "end": 24.411667,
+        "x": 649,
+        "y": 644,
+        "w": 114,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -1438,6 +1714,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 82,
+        "text": "an",
+        "start": 24.481667,
+        "end": 24.581667,
+        "x": 792,
+        "y": 644,
+        "w": 39,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -1473,6 +1759,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 85,
+        "text": "earthquake,",
+        "start": 25.471667,
+        "end": 26.151667,
+        "x": 353.5,
+        "y": 644,
+        "w": 156,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -1507,6 +1803,16 @@
         "w": 687,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 85,
+        "text": "earthquake,",
+        "start": 25.471667,
+        "end": 26.151667,
+        "x": 353.5,
+        "y": 644,
+        "w": 156,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -1546,6 +1852,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 88,
+        "text": "mysterious",
+        "start": 26.561667,
+        "end": 27.131667,
+        "x": 614.5,
+        "y": 644,
+        "w": 146,
+        "h": 34
+      },
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -1583,6 +1899,16 @@
         "w": 687,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 90,
+        "text": "disaster.",
+        "start": 27.441667,
+        "end": 27.971667,
+        "x": 851.5,
+        "y": 644,
+        "w": 112,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -1622,6 +1948,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 90,
+        "text": "disaster.",
+        "start": 27.441667,
+        "end": 27.971667,
+        "x": 851.5,
+        "y": 644,
+        "w": 112,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -1658,6 +1994,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -1693,6 +2030,16 @@
         "w": 709,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 92,
+        "text": "disappeared",
+        "start": 28.401667,
+        "end": 29.041667,
+        "x": 327.5,
+        "y": 644,
+        "w": 162,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -1730,6 +2077,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 95,
+        "text": "diverted",
+        "start": 29.811667,
+        "end": 30.271667,
+        "x": 689.5,
+        "y": 644,
+        "w": 109,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -1766,6 +2123,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 95,
+        "text": "diverted",
+        "start": 29.811667,
+        "end": 30.271667,
+        "x": 689.5,
+        "y": 644,
+        "w": 109,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -1800,6 +2167,16 @@
         "w": 192,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 101,
+        "text": "alive.",
+        "start": 31.281667,
+        "end": 31.751667,
+        "x": 645,
+        "y": 644,
+        "w": 71,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -1836,6 +2213,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 101,
+        "text": "alive.",
+        "start": 31.281667,
+        "end": 31.751667,
+        "x": 645,
+        "y": 644,
+        "w": 71,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -1865,6 +2252,7 @@
         -3.984592638483966
       ],
       "captionBox": null,
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -1893,13 +2281,8 @@
         0,
         -2
       ],
-      "captionBox": {
-        "x": 335.5,
-        "y": 637,
-        "w": 609,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -2099,6 +2482,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 107,
+        "text": "happened",
+        "start": 33.461667,
+        "end": 33.861667,
+        "x": 666.5,
+        "y": 644,
+        "w": 133,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -2292,11 +2685,21 @@
         -2
       ],
       "captionBox": {
-        "x": 335.5,
+        "x": 400.5,
         "y": 637,
-        "w": 609,
+        "w": 479,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 113,
+        "text": "of",
+        "start": 34.981667,
+        "end": 35.061667,
+        "x": 581.5,
+        "y": 644,
+        "w": 33,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -2491,11 +2894,21 @@
         -2
       ],
       "captionBox": {
-        "x": 335.5,
+        "x": 400.5,
         "y": 637,
-        "w": 609,
+        "w": 479,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 113,
+        "text": "of",
+        "start": 34.981667,
+        "end": 35.061667,
+        "x": 581.5,
+        "y": 644,
+        "w": 33,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -2690,11 +3103,21 @@
         10
       ],
       "captionBox": {
-        "x": 361,
+        "x": 400.5,
         "y": 637,
-        "w": 558,
+        "w": 479,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 115,
+        "text": "largest",
+        "start": 35.131667,
+        "end": 35.661667,
+        "x": 658.5,
+        "y": 644,
+        "w": 93,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -2889,11 +3312,21 @@
         10
       ],
       "captionBox": {
-        "x": 361,
+        "x": 500.5,
         "y": 637,
-        "w": 558,
+        "w": 279,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 118,
+        "text": "Earth.",
+        "start": 36.241667,
+        "end": 36.641667,
+        "x": 520.5,
+        "y": 644,
+        "w": 81,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -3088,12 +3521,13 @@
         10
       ],
       "captionBox": {
-        "x": 361,
+        "x": 500.5,
         "y": 637,
-        "w": 558,
+        "w": 279,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -3287,12 +3721,13 @@
         2
       ],
       "captionBox": {
-        "x": 361,
+        "x": 500.5,
         "y": 637,
-        "w": 558,
+        "w": 279,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -3485,13 +3920,8 @@
         0,
         2
       ],
-      "captionBox": {
-        "x": 459,
-        "y": 637,
-        "w": 362,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -3685,11 +4115,21 @@
         2
       ],
       "captionBox": {
-        "x": 459,
+        "x": 538,
         "y": 637,
-        "w": 362,
+        "w": 204,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 122,
+        "text": "the",
+        "start": 38.771667,
+        "end": 38.941667,
+        "x": 558,
+        "y": 644,
+        "w": 48,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -3883,7 +4323,23 @@
         0,
         2
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 399,
+        "y": 637,
+        "w": 482,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": {
+        "index": 125,
+        "text": "Back",
+        "start": 40.083628,
+        "end": 40.493628,
+        "x": 419,
+        "y": 644,
+        "w": 70,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -4082,6 +4538,16 @@
         "w": 482,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 125,
+        "text": "Back",
+        "start": 40.083628,
+        "end": 40.493628,
+        "x": 419,
+        "y": 644,
+        "w": 70,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -4282,6 +4748,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 128,
+        "text": "1960s,",
+        "start": 40.623628,
+        "end": 41.553628,
+        "x": 561,
+        "y": 644,
+        "w": 88,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -4481,6 +4957,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 130,
+        "text": "Aral",
+        "start": 41.893628,
+        "end": 42.183628,
+        "x": 693,
+        "y": 644,
+        "w": 58,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -4674,11 +5160,21 @@
         1
       ],
       "captionBox": {
-        "x": 241,
+        "x": 399,
         "y": 637,
-        "w": 798,
+        "w": 482,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 132,
+        "text": "was",
+        "start": 42.513628,
+        "end": 42.813628,
+        "x": 802,
+        "y": 644,
+        "w": 59,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -4873,11 +5369,21 @@
         10
       ],
       "captionBox": {
-        "x": 241,
+        "x": 399,
         "y": 637,
-        "w": 798,
+        "w": 482,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 132,
+        "text": "was",
+        "start": 42.513628,
+        "end": 42.813628,
+        "x": 802,
+        "y": 644,
+        "w": 59,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -5078,6 +5584,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 134,
+        "text": "It",
+        "start": 43.693628,
+        "end": 43.783628,
+        "x": 401,
+        "y": 644,
+        "w": 24,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -5276,6 +5792,16 @@
         "w": 798,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 137,
+        "text": "Kazakhstan",
+        "start": 44.483628,
+        "end": 45.113628,
+        "x": 638,
+        "y": 644,
+        "w": 155,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -5476,6 +6002,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 137,
+        "text": "Kazakhstan",
+        "start": 44.483628,
+        "end": 45.113628,
+        "x": 638,
+        "y": 644,
+        "w": 155,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -5674,6 +6210,16 @@
         "w": 798,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 139,
+        "text": "Uzbekistan",
+        "start": 45.243628,
+        "end": 45.933628,
+        "x": 844,
+        "y": 644,
+        "w": 147,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -5874,6 +6420,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 141,
+        "text": "Central",
+        "start": 46.003628,
+        "end": 46.393628,
+        "x": 324.5,
+        "y": 644,
+        "w": 99,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -6072,6 +6628,16 @@
         "w": 671,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 146,
+        "text": "fourth-largest",
+        "start": 47.213628,
+        "end": 48.013628,
+        "x": 637.5,
+        "y": 644,
+        "w": 181,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -6272,6 +6838,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 146,
+        "text": "fourth-largest",
+        "start": 47.213628,
+        "end": 48.013628,
+        "x": 637.5,
+        "y": 644,
+        "w": 181,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -6470,6 +7046,16 @@
         "w": 671,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 148,
+        "text": "lake",
+        "start": 48.403628,
+        "end": 48.833628,
+        "x": 897.5,
+        "y": 644,
+        "w": 58,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -6670,6 +7256,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 150,
+        "text": "the",
+        "start": 48.943628,
+        "end": 49.003628,
+        "x": 588.5,
+        "y": 644,
+        "w": 48,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -6869,6 +7465,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -7062,12 +7659,13 @@
         -0.9858857825104312
       ],
       "captionBox": {
-        "x": 174.5,
+        "x": 540.5,
         "y": 637,
-        "w": 931,
+        "w": 199,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 1,
       "working": true,
       "boatKeel": -0.5236072031795743,
@@ -7151,11 +7749,21 @@
         -0.5000000000000016
       ],
       "captionBox": {
-        "x": 174.5,
+        "x": 300,
         "y": 637,
-        "w": 931,
+        "w": 680,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 155,
+        "text": "fishing",
+        "start": 50.873628,
+        "end": 51.233628,
+        "x": 581,
+        "y": 644,
+        "w": 91,
+        "h": 34
       },
       "water": 1,
       "working": true,
@@ -7240,11 +7848,21 @@
         -0.014114217489568981
       ],
       "captionBox": {
-        "x": 174.5,
+        "x": 300,
         "y": 637,
-        "w": 931,
+        "w": 680,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 158,
+        "text": "ports,",
+        "start": 51.973628,
+        "end": 52.383628,
+        "x": 827,
+        "y": 644,
+        "w": 80,
+        "h": 34
       },
       "water": 1,
       "working": true,
@@ -7329,11 +7947,21 @@
         1
       ],
       "captionBox": {
-        "x": 174.5,
+        "x": 300,
         "y": 637,
-        "w": 931,
+        "w": 680,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 158,
+        "text": "ports,",
+        "start": 51.973628,
+        "end": 52.383628,
+        "x": 827,
+        "y": 644,
+        "w": 80,
+        "h": 34
       },
       "conveyorRollers": 31,
       "fishMoving": 16,
@@ -7392,12 +8020,13 @@
         1
       ],
       "captionBox": {
-        "x": 174.5,
+        "x": 300,
         "y": 637,
-        "w": 931,
+        "w": 680,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "conveyorRollers": 31,
       "fishMoving": 16,
       "closed": false,
@@ -7455,11 +8084,21 @@
         1
       ],
       "captionBox": {
-        "x": 174.5,
+        "x": 270.5,
         "y": 637,
-        "w": 931,
+        "w": 739,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 161,
+        "text": "communities.",
+        "start": 53.103628,
+        "end": 53.723628,
+        "x": 367.5,
+        "y": 644,
+        "w": 176,
+        "h": 34
       },
       "conveyorRollers": 31,
       "fishMoving": 16,
@@ -7518,11 +8157,21 @@
         1
       ],
       "captionBox": {
-        "x": 295,
+        "x": 270.5,
         "y": 637,
-        "w": 690,
+        "w": 739,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 163,
+        "text": "60,000",
+        "start": 54.343628,
+        "end": 55.043628,
+        "x": 640.5,
+        "y": 644,
+        "w": 97,
+        "h": 34
       },
       "conveyorRollers": 31,
       "fishMoving": 16,
@@ -7581,11 +8230,21 @@
         -0.4929428912552156
       ],
       "captionBox": {
-        "x": 295,
+        "x": 270.5,
         "y": 637,
-        "w": 690,
+        "w": 739,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 163,
+        "text": "60,000",
+        "start": 54.343628,
+        "end": 55.043628,
+        "x": 640.5,
+        "y": 644,
+        "w": 97,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -7643,11 +8302,21 @@
         -0.25471294954203194
       ],
       "captionBox": {
-        "x": 295,
+        "x": 270.5,
         "y": 637,
-        "w": 690,
+        "w": 739,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 166,
+        "text": "in",
+        "start": 55.893628,
+        "end": 56.013628,
+        "x": 924.5,
+        "y": 644,
+        "w": 30,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -7705,11 +8374,21 @@
         -0.2500000000000008
       ],
       "captionBox": {
-        "x": 295,
+        "x": 270.5,
         "y": 637,
-        "w": 690,
+        "w": 739,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 167,
+        "text": "its",
+        "start": 56.013628,
+        "end": 56.173628,
+        "x": 952.5,
+        "y": 644,
+        "w": 37,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -7767,11 +8446,21 @@
         -0.0070571087447844905
       ],
       "captionBox": {
-        "x": 361,
+        "x": 260,
         "y": 637,
-        "w": 558,
+        "w": 760,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 170,
+        "text": "Ships",
+        "start": 57.143628,
+        "end": 57.443628,
+        "x": 482,
+        "y": 644,
+        "w": 77,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -7829,11 +8518,21 @@
         2
       ],
       "captionBox": {
-        "x": 361,
+        "x": 260,
         "y": 637,
-        "w": 558,
+        "w": 760,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 170,
+        "text": "Ships",
+        "start": 57.143628,
+        "end": 57.443628,
+        "x": 482,
+        "y": 644,
+        "w": 77,
+        "h": 34
       },
       "water": 1,
       "working": true,
@@ -7918,11 +8617,21 @@
         2
       ],
       "captionBox": {
-        "x": 361,
+        "x": 260,
         "y": 637,
-        "w": 558,
+        "w": 760,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 174,
+        "text": "processing",
+        "start": 58.293628,
+        "end": 58.833628,
+        "x": 732,
+        "y": 644,
+        "w": 146,
+        "h": 34
       },
       "water": 1,
       "working": true,
@@ -8007,12 +8716,13 @@
         2
       ],
       "captionBox": {
-        "x": 436,
+        "x": 260,
         "y": 637,
-        "w": 408,
+        "w": 760,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 1,
       "working": true,
       "boatKeel": -0.48750331378069445,
@@ -8101,6 +8811,16 @@
         "w": 408,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 176,
+        "text": "Harbours",
+        "start": 59.553628,
+        "end": 60.023628,
+        "x": 456,
+        "y": 644,
+        "w": 124,
+        "h": 34
       },
       "water": 1,
       "working": true,
@@ -8191,6 +8911,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 176,
+        "text": "Harbours",
+        "start": 59.553628,
+        "end": 60.023628,
+        "x": 456,
+        "y": 644,
+        "w": 124,
+        "h": 34
+      },
       "conveyorRollers": 31,
       "fishMoving": 16,
       "closed": false,
@@ -8248,12 +8978,13 @@
         0.1
       ],
       "captionBox": {
-        "x": 380.5,
+        "x": 436,
         "y": 637,
-        "w": 519,
+        "w": 408,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "conveyorRollers": 31,
       "fishMoving": 16,
       "closed": false,
@@ -8316,6 +9047,16 @@
         "w": 519,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 185,
+        "text": "in",
+        "start": 62.283628,
+        "end": 62.373628,
+        "x": 659.5,
+        "y": 644,
+        "w": 30,
+        "h": 34
       },
       "conveyorRollers": 31,
       "fishMoving": 16,
@@ -8380,6 +9121,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 186,
+        "text": "this",
+        "start": 62.373628,
+        "end": 62.543628,
+        "x": 687.5,
+        "y": 644,
+        "w": 53,
+        "h": 34
+      },
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
@@ -8441,6 +9192,16 @@
         "w": 519,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 188,
+        "text": "region,",
+        "start": 62.803628,
+        "end": 63.193628,
+        "x": 785.5,
+        "y": 644,
+        "w": 94,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -8504,6 +9265,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 190,
+        "text": "sea",
+        "start": 63.523628,
+        "end": 64.083628,
+        "x": 552,
+        "y": 644,
+        "w": 52,
+        "h": 34
+      },
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
@@ -8566,6 +9337,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
@@ -8622,12 +9394,13 @@
         10
       ],
       "captionBox": {
-        "x": 356.5,
+        "x": 486,
         "y": 637,
-        "w": 567,
+        "w": 308,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -8826,6 +9599,16 @@
         "w": 567,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 199,
+        "text": "coastline,",
+        "start": 66.153628,
+        "end": 66.723628,
+        "x": 647.5,
+        "y": 644,
+        "w": 127,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -9026,6 +9809,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 199,
+        "text": "coastline,",
+        "start": 66.153628,
+        "end": 66.723628,
+        "x": 647.5,
+        "y": 644,
+        "w": 127,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -9224,6 +10017,16 @@
         "w": 567,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 201,
+        "text": "massive",
+        "start": 67.043628,
+        "end": 67.443628,
+        "x": 793.5,
+        "y": 644,
+        "w": 110,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -9424,6 +10227,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 201,
+        "text": "massive",
+        "start": 67.043628,
+        "end": 67.443628,
+        "x": 793.5,
+        "y": 644,
+        "w": 110,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -9484,6 +10297,16 @@
         "w": 477,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 204,
+        "text": "already",
+        "start": 68.363628,
+        "end": 68.903628,
+        "x": 623.5,
+        "y": 644,
+        "w": 100,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -9546,6 +10369,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 206,
+        "text": "The",
+        "start": 69.663628,
+        "end": 69.763628,
+        "x": 391,
+        "y": 644,
+        "w": 56,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 68,
@@ -9606,6 +10439,16 @@
         "w": 538,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 207,
+        "text": "Soviet",
+        "start": 69.763628,
+        "end": 70.163628,
+        "x": 445,
+        "y": 644,
+        "w": 85,
+        "h": 34
       },
       "gateLift": 0,
       "canalConnected": true,
@@ -9669,6 +10512,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 207,
+        "text": "Soviet",
+        "start": 69.763628,
+        "end": 70.163628,
+        "x": 445,
+        "y": 644,
+        "w": 85,
+        "h": 34
+      },
       "gateLift": 0,
       "canalConnected": true,
       "cottonRows": 11,
@@ -9730,6 +10583,16 @@
         "w": 538,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 211,
+        "text": "turn",
+        "start": 70.873628,
+        "end": 71.133628,
+        "x": 737,
+        "y": 644,
+        "w": 59,
+        "h": 34
       },
       "gateLift": 0,
       "canalConnected": true,
@@ -9793,6 +10656,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 216,
+        "text": "Central",
+        "start": 71.883628,
+        "end": 72.283628,
+        "x": 407,
+        "y": 644,
+        "w": 99,
+        "h": 34
+      },
       "gateLift": 0,
       "canalConnected": true,
       "cottonRows": 11,
@@ -9854,6 +10727,16 @@
         "w": 714,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 216,
+        "text": "Central",
+        "start": 71.883628,
+        "end": 72.283628,
+        "x": 407,
+        "y": 644,
+        "w": 99,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -9917,6 +10800,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 219,
+        "text": "enormous",
+        "start": 73.033628,
+        "end": 73.523628,
+        "x": 617,
+        "y": 644,
+        "w": 135,
+        "h": 34
+      },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -9978,6 +10871,16 @@
         "w": 714,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 219,
+        "text": "enormous",
+        "start": 73.033628,
+        "end": 73.523628,
+        "x": 617,
+        "y": 644,
+        "w": 135,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -10041,6 +10944,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 221,
+        "text": "fields.",
+        "start": 74.133628,
+        "end": 74.643628,
+        "x": 896,
+        "y": 644,
+        "w": 81,
+        "h": 34
+      },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -10102,6 +11015,16 @@
         "w": 714,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 221,
+        "text": "fields.",
+        "start": 74.133628,
+        "end": 74.643628,
+        "x": 896,
+        "y": 644,
+        "w": 81,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -10302,6 +11225,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 225,
+        "text": "was",
+        "start": 75.613628,
+        "end": 75.793628,
+        "x": 565.5,
+        "y": 644,
+        "w": 59,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -10501,6 +11434,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -10694,12 +11628,13 @@
         1.011521936155216
       ],
       "captionBox": {
-        "x": 570,
+        "x": 372.5,
         "y": 637,
-        "w": 140,
+        "w": 535,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -10755,13 +11690,8 @@
         1,
         1.0138811855929635
       ],
-      "captionBox": {
-        "x": 570,
-        "y": 637,
-        "w": 140,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -10818,11 +11748,21 @@
         1.5
       ],
       "captionBox": {
-        "x": 364,
+        "x": 338,
         "y": 637,
-        "w": 552,
+        "w": 604,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 231,
+        "text": "was",
+        "start": 78.133628,
+        "end": 78.273628,
+        "x": 569,
+        "y": 644,
+        "w": 59,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -10880,11 +11820,21 @@
         1.9861188144070363
       ],
       "captionBox": {
-        "x": 364,
+        "x": 338,
         "y": 637,
-        "w": 552,
+        "w": 604,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 234,
+        "text": "water",
+        "start": 79.163628,
+        "end": 79.533628,
+        "x": 790,
+        "y": 644,
+        "w": 79,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -10942,11 +11892,21 @@
         0
       ],
       "captionBox": {
-        "x": 364,
+        "x": 338,
         "y": 637,
-        "w": 552,
+        "w": 604,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 235,
+        "text": "into",
+        "start": 79.533628,
+        "end": 79.743628,
+        "x": 867,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "gateLift": 0,
       "canalConnected": true,
@@ -11004,12 +11964,13 @@
         0
       ],
       "captionBox": {
-        "x": 335.5,
+        "x": 355,
         "y": 637,
-        "w": 609,
+        "w": 570,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "gateLift": 0,
       "canalConnected": true,
       "cottonRows": 11,
@@ -11066,11 +12027,21 @@
         0
       ],
       "captionBox": {
-        "x": 335.5,
+        "x": 355,
         "y": 637,
-        "w": 609,
+        "w": 570,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 239,
+        "text": "more",
+        "start": 80.743628,
+        "end": 80.973628,
+        "x": 583,
+        "y": 644,
+        "w": 73,
+        "h": 34
       },
       "gateLift": 0,
       "canalConnected": true,
@@ -11128,11 +12099,21 @@
         0
       ],
       "captionBox": {
-        "x": 335.5,
+        "x": 355,
         "y": 637,
-        "w": 609,
+        "w": 570,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 242,
+        "text": "turn",
+        "start": 81.883628,
+        "end": 82.103628,
+        "x": 800,
+        "y": 644,
+        "w": 59,
+        "h": 34
       },
       "gateLift": 0,
       "canalConnected": true,
@@ -11190,11 +12171,21 @@
         0.013881185592963457
       ],
       "captionBox": {
-        "x": 335.5,
+        "x": 355,
         "y": 637,
-        "w": 609,
+        "w": 570,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 243,
+        "text": "the",
+        "start": 82.103628,
+        "end": 82.193628,
+        "x": 857,
+        "y": 644,
+        "w": 48,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -11252,11 +12243,21 @@
         0.5
       ],
       "captionBox": {
-        "x": 416.5,
+        "x": 374,
         "y": 637,
-        "w": 447,
+        "w": 532,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 247,
+        "text": "agricultural",
+        "start": 83.113628,
+        "end": 83.813628,
+        "x": 569,
+        "y": 644,
+        "w": 148,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -11314,11 +12315,21 @@
         0.7697291128193069
       ],
       "captionBox": {
-        "x": 416.5,
+        "x": 374,
         "y": 637,
-        "w": 447,
+        "w": 532,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 248,
+        "text": "powerhouse.",
+        "start": 83.813628,
+        "end": 84.493628,
+        "x": 715,
+        "y": 644,
+        "w": 171,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -11376,12 +12387,13 @@
         0.9861188144070364
       ],
       "captionBox": {
-        "x": 416.5,
+        "x": 374,
         "y": 637,
-        "w": 447,
+        "w": 532,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -11437,13 +12449,8 @@
         0.5,
         -1.9815509549907064
       ],
-      "captionBox": {
-        "x": 446.5,
-        "y": 637,
-        "w": 387,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -11479,6 +12486,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 253,
+        "text": "problem.",
+        "start": 85.413628,
+        "end": 85.813628,
+        "x": 695.5,
+        "y": 644,
+        "w": 118,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -11507,13 +12524,8 @@
         0.5,
         -1.0184490450092936
       ],
-      "captionBox": {
-        "x": 443.5,
-        "y": 637,
-        "w": 393,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -11548,6 +12560,16 @@
         "w": 393,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 254,
+        "text": "There",
+        "start": 86.653628,
+        "end": 86.763628,
+        "x": 463.5,
+        "y": 644,
+        "w": 81,
+        "h": 34
       },
       "gateLift": 0,
       "canalConnected": true,
@@ -11611,6 +12633,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 256,
+        "text": "enough",
+        "start": 87.323628,
+        "end": 87.653628,
+        "x": 631.5,
+        "y": 644,
+        "w": 103,
+        "h": 34
+      },
       "gateLift": 0,
       "canalConnected": true,
       "cottonRows": 11,
@@ -11673,6 +12705,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 256,
+        "text": "enough",
+        "start": 87.323628,
+        "end": 87.653628,
+        "x": 631.5,
+        "y": 644,
+        "w": 103,
+        "h": 34
+      },
       "gateLift": 0,
       "canalConnected": true,
       "cottonRows": 11,
@@ -11729,6 +12771,7 @@
         3.036898090018587
       ],
       "captionBox": null,
+      "captionWord": null,
       "gateLift": 0,
       "canalConnected": true,
       "cottonRows": 11,
@@ -11790,6 +12833,16 @@
         "w": 680,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 258,
+        "text": "So",
+        "start": 88.594861,
+        "end": 88.864861,
+        "x": 320,
+        "y": 644,
+        "w": 41,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -11990,6 +13043,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 260,
+        "text": "began",
+        "start": 89.394861,
+        "end": 89.684861,
+        "x": 488,
+        "y": 644,
+        "w": 86,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": true,
@@ -12188,6 +13251,16 @@
         "w": 680,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 264,
+        "text": "great",
+        "start": 90.564861,
+        "end": 90.874861,
+        "x": 812,
+        "y": 644,
+        "w": 73,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -12388,6 +13461,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 264,
+        "text": "great",
+        "start": 90.564861,
+        "end": 90.874861,
+        "x": 812,
+        "y": 644,
+        "w": 73,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -12448,6 +13531,16 @@
         "w": 680,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 265,
+        "text": "rivers",
+        "start": 90.874861,
+        "end": 91.244861,
+        "x": 883,
+        "y": 644,
+        "w": 77,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -12510,6 +13603,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 268,
+        "text": "the",
+        "start": 91.644861,
+        "end": 91.774861,
+        "x": 513,
+        "y": 644,
+        "w": 48,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -12571,6 +13674,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 271,
+        "text": "the",
+        "start": 92.584861,
+        "end": 92.724861,
+        "x": 675,
+        "y": 644,
+        "w": 48,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -12631,6 +13744,16 @@
         "w": 496,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 272,
+        "text": "Amu",
+        "start": 92.724861,
+        "end": 93.034861,
+        "x": 721,
+        "y": 644,
+        "w": 67,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -12831,6 +13954,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 274,
+        "text": "and",
+        "start": 93.664861,
+        "end": 93.824861,
+        "x": 522,
+        "y": 644,
+        "w": 55,
+        "h": 34
+      },
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -13029,6 +14162,16 @@
         "w": 276,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 277,
+        "text": "Darya.",
+        "start": 94.194861,
+        "end": 94.544861,
+        "x": 669,
+        "y": 644,
+        "w": 89,
+        "h": 34
       },
       "year": 1960,
       "reconstruction": true,
@@ -13229,6 +14372,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 1960,
       "reconstruction": true,
       "regional": false,
@@ -13421,13 +14565,8 @@
         1,
         3.0156949253193077
       ],
-      "captionBox": {
-        "x": 271.5,
-        "y": 637,
-        "w": 737,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "gateLift": 0.016713000000000495,
       "canalConnected": true,
       "cottonRows": 11,
@@ -13489,6 +14628,16 @@
         "w": 737,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 280,
+        "text": "canals,",
+        "start": 95.244861,
+        "end": 95.934861,
+        "x": 418.5,
+        "y": 644,
+        "w": 96,
+        "h": 34
       },
       "gateLift": 0.3819907777777824,
       "canalConnected": true,
@@ -13552,6 +14701,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 283,
+        "text": "irrigation",
+        "start": 96.744861,
+        "end": 97.244861,
+        "x": 647.5,
+        "y": 644,
+        "w": 118,
+        "h": 34
+      },
       "gateLift": 0.7472685555555595,
       "canalConnected": true,
       "cottonRows": 11,
@@ -13614,6 +14773,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 283,
+        "text": "irrigation",
+        "start": 96.744861,
+        "end": 97.244861,
+        "x": 647.5,
+        "y": 644,
+        "w": 118,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 66,
@@ -13669,11 +14838,21 @@
         -1.7812868519909855
       ],
       "captionBox": {
-        "x": 256,
+        "x": 271.5,
         "y": 637,
-        "w": 768,
+        "w": 737,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 285,
+        "text": "sending",
+        "start": 97.894861,
+        "end": 98.234861,
+        "x": 881.5,
+        "y": 644,
+        "w": 107,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -13730,11 +14909,21 @@
         -1.5
       ],
       "captionBox": {
-        "x": 256,
+        "x": 271.5,
         "y": 637,
-        "w": 768,
+        "w": 737,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 285,
+        "text": "sending",
+        "start": 97.894861,
+        "end": 98.234861,
+        "x": 881.5,
+        "y": 644,
+        "w": 107,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -13797,6 +14986,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 289,
+        "text": "river",
+        "start": 99.204861,
+        "end": 99.424861,
+        "x": 556,
+        "y": 644,
+        "w": 63,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 60,
@@ -13857,6 +15056,16 @@
         "w": 768,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 289,
+        "text": "river",
+        "start": 99.204861,
+        "end": 99.424861,
+        "x": 556,
+        "y": 644,
+        "w": 63,
+        "h": 34
       },
       "gateLift": 1,
       "canalConnected": true,
@@ -13920,6 +15129,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 292,
+        "text": "farmland",
+        "start": 99.944861,
+        "end": 100.494861,
+        "x": 788,
+        "y": 644,
+        "w": 119,
+        "h": 34
+      },
       "gateLift": 1,
       "canalConnected": true,
       "cottonRows": 11,
@@ -13981,6 +15200,16 @@
         "w": 182,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 296,
+        "text": "lake.",
+        "start": 101.154861,
+        "end": 101.514861,
+        "x": 646,
+        "y": 644,
+        "w": 65,
+        "h": 34
       },
       "gateLift": 1,
       "canalConnected": true,
@@ -14044,6 +15273,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "gateLift": 1,
       "canalConnected": true,
       "cottonRows": 11,
@@ -14100,12 +15330,13 @@
         0.9830389578668848
       ],
       "captionBox": {
-        "x": 413.5,
+        "x": 549,
         "y": 637,
-        "w": 453,
+        "w": 182,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -14168,6 +15399,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 300,
+        "text": "plan",
+        "start": 102.574861,
+        "end": 102.874861,
+        "x": 573.5,
+        "y": 644,
+        "w": 61,
+        "h": 34
+      },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -14223,7 +15464,14 @@
         1,
         0.016961042133115445
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 413.5,
+        "y": 637,
+        "w": 453,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": null,
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -14279,13 +15527,8 @@
         1,
         4.965379788800002
       ],
-      "captionBox": {
-        "x": 399,
-        "y": 637,
-        "w": 482,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "gateLift": 1,
       "canalConnected": true,
       "cottonRows": 11,
@@ -14347,6 +15590,16 @@
         "w": 482,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 306,
+        "text": "began",
+        "start": 104.364861,
+        "end": 104.794861,
+        "x": 558,
+        "y": 644,
+        "w": 86,
+        "h": 34
       },
       "gateLift": 1,
       "canalConnected": true,
@@ -14410,6 +15663,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 307,
+        "text": "producing",
+        "start": 104.794861,
+        "end": 105.214861,
+        "x": 642,
+        "y": 644,
+        "w": 135,
+        "h": 34
+      },
       "gateLift": 1,
       "canalConnected": true,
       "cottonRows": 11,
@@ -14472,6 +15735,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "gateLift": 1,
       "canalConnected": true,
       "cottonRows": 11,
@@ -14527,13 +15791,8 @@
         0,
         2
       ],
-      "captionBox": {
-        "x": 328,
-        "y": 637,
-        "w": 624,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "year": 1975,
       "reconstruction": true,
       "regional": false,
@@ -14732,6 +15991,16 @@
         "w": 624,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 312,
+        "text": "happening",
+        "start": 106.694861,
+        "end": 107.174861,
+        "x": 591,
+        "y": 644,
+        "w": 140,
+        "h": 34
       },
       "year": 1975,
       "reconstruction": true,
@@ -14932,6 +16201,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 319,
+        "text": "system.",
+        "start": 108.094861,
+        "end": 108.524861,
+        "x": 625.5,
+        "y": 644,
+        "w": 106,
+        "h": 34
+      },
       "year": 1975,
       "reconstruction": true,
       "regional": false,
@@ -15131,6 +16410,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 319,
+        "text": "system.",
+        "start": 108.094861,
+        "end": 108.524861,
+        "x": 625.5,
+        "y": 644,
+        "w": 106,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -15191,6 +16480,16 @@
         "w": 223,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 319,
+        "text": "system.",
+        "start": 108.094861,
+        "end": 108.524861,
+        "x": 625.5,
+        "y": 644,
+        "w": 106,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -15253,6 +16552,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -15313,6 +16613,16 @@
         "w": 246,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 328,
+        "text": "water",
+        "start": 111.034861,
+        "end": 111.374861,
+        "x": 537,
+        "y": 644,
+        "w": 79,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -15375,6 +16685,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 328,
+        "text": "water",
+        "start": 111.034861,
+        "end": 111.374861,
+        "x": 537,
+        "y": 644,
+        "w": 79,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -15404,12 +16724,13 @@
         -3.311111111111111
       ],
       "captionBox": {
-        "x": 345.5,
+        "x": 517,
         "y": 637,
-        "w": 589,
+        "w": 246,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 16,
@@ -15444,6 +16765,16 @@
         "w": 589,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 332,
+        "text": "because",
+        "start": 112.224861,
+        "end": 112.514861,
+        "x": 422.5,
+        "y": 644,
+        "w": 114,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -15480,6 +16811,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 338,
+        "text": "land,",
+        "start": 113.474861,
+        "end": 113.844861,
+        "x": 846.5,
+        "y": 644,
+        "w": 68,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -15514,6 +16855,16 @@
         "w": 589,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 338,
+        "text": "land,",
+        "start": 113.474861,
+        "end": 113.844861,
+        "x": 846.5,
+        "y": 644,
+        "w": 68,
+        "h": 34
       },
       "year": 1975,
       "reconstruction": true,
@@ -15714,6 +17065,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 341,
+        "text": "constantly",
+        "start": 114.614861,
+        "end": 115.124861,
+        "x": 557,
+        "y": 644,
+        "w": 139,
+        "h": 34
+      },
       "year": 1975,
       "reconstruction": true,
       "regional": true,
@@ -15913,6 +17274,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 342,
+        "text": "evaporating.",
+        "start": 115.124861,
+        "end": 115.694861,
+        "x": 694,
+        "y": 644,
+        "w": 163,
+        "h": 34
+      },
       "year": 1975,
       "reconstruction": true,
       "regional": true,
@@ -16106,11 +17477,21 @@
         10
       ],
       "captionBox": {
-        "x": 287.5,
+        "x": 326,
         "y": 637,
-        "w": 705,
+        "w": 628,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 343,
+        "text": "Normally,",
+        "start": 116.004861,
+        "end": 116.484861,
+        "x": 346,
+        "y": 644,
+        "w": 125,
+        "h": 34
       },
       "year": 1975,
       "reconstruction": true,
@@ -16305,11 +17686,21 @@
         1.0136557175251044
       ],
       "captionBox": {
-        "x": 287.5,
+        "x": 326,
         "y": 637,
-        "w": 705,
+        "w": 628,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 343,
+        "text": "Normally,",
+        "start": 116.004861,
+        "end": 116.484861,
+        "x": 346,
+        "y": 644,
+        "w": 125,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -16367,11 +17758,21 @@
         1.5
       ],
       "captionBox": {
-        "x": 287.5,
+        "x": 326,
         "y": 637,
-        "w": 705,
+        "w": 628,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 348,
+        "text": "the",
+        "start": 117.684861,
+        "end": 117.764861,
+        "x": 772,
+        "y": 644,
+        "w": 48,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -16429,6 +17830,7 @@
         1.9863442824748956
       ],
       "captionBox": null,
+      "captionWord": null,
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -16485,6 +17887,7 @@
         -7
       ],
       "captionBox": null,
+      "captionWord": null,
       "year": 1975,
       "reconstruction": true,
       "regional": false,
@@ -16678,6 +18081,7 @@
         -6.9731250976562515
       ],
       "captionBox": null,
+      "captionWord": null,
       "year": 1975,
       "reconstruction": true,
       "regional": false,
@@ -16877,6 +18281,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 354,
+        "text": "rivers",
+        "start": 120.274861,
+        "end": 120.774861,
+        "x": 530.5,
+        "y": 644,
+        "w": 77,
+        "h": 34
+      },
       "year": 1975,
       "reconstruction": true,
       "regional": false,
@@ -17070,11 +18484,21 @@
         -5.0268749023437485
       ],
       "captionBox": {
-        "x": 289.5,
+        "x": 395.5,
         "y": 637,
-        "w": 701,
+        "w": 489,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 357,
+        "text": "diverted.",
+        "start": 121.524861,
+        "end": 122.114861,
+        "x": 748.5,
+        "y": 644,
+        "w": 116,
+        "h": 34
       },
       "year": 1975,
       "reconstruction": true,
@@ -17269,11 +18693,21 @@
         0
       ],
       "captionBox": {
-        "x": 289.5,
+        "x": 395.5,
         "y": 637,
-        "w": 701,
+        "w": 489,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 357,
+        "text": "diverted.",
+        "start": 121.524861,
+        "end": 122.114861,
+        "x": 748.5,
+        "y": 644,
+        "w": 116,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -17330,11 +18764,21 @@
         0
       ],
       "captionBox": {
-        "x": 289.5,
+        "x": 460,
         "y": 637,
-        "w": 701,
+        "w": 360,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 358,
+        "text": "The",
+        "start": 122.414861,
+        "end": 122.534861,
+        "x": 480,
+        "y": 644,
+        "w": 56,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -17391,12 +18835,13 @@
         0
       ],
       "captionBox": {
-        "x": 289.5,
+        "x": 460,
         "y": 637,
-        "w": 701,
+        "w": 360,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -17452,12 +18897,13 @@
         0
       ],
       "captionBox": {
-        "x": 289.5,
+        "x": 460,
         "y": 637,
-        "w": 701,
+        "w": 360,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -17512,13 +18958,8 @@
         0,
         1
       ],
-      "captionBox": {
-        "x": 296,
-        "y": 637,
-        "w": 688,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "year": 1975,
       "reconstruction": true,
       "regional": false,
@@ -17712,11 +19153,21 @@
         1
       ],
       "captionBox": {
-        "x": 296,
+        "x": 448.5,
         "y": 637,
-        "w": 688,
+        "w": 383,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 363,
+        "text": "faster",
+        "start": 124.574861,
+        "end": 125.144861,
+        "x": 468.5,
+        "y": 644,
+        "w": 80,
+        "h": 34
       },
       "year": 1975,
       "reconstruction": true,
@@ -17911,11 +19362,21 @@
         1
       ],
       "captionBox": {
-        "x": 296,
+        "x": 448.5,
         "y": 637,
-        "w": 688,
+        "w": 383,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 366,
+        "text": "could",
+        "start": 125.644861,
+        "end": 125.794861,
+        "x": 629.5,
+        "y": 644,
+        "w": 77,
+        "h": 34
       },
       "year": 1975,
       "reconstruction": true,
@@ -18110,11 +19571,21 @@
         -1.9756888888888904
       ],
       "captionBox": {
-        "x": 296,
+        "x": 448.5,
         "y": 637,
-        "w": 688,
+        "w": 383,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 367,
+        "text": "recover.",
+        "start": 125.794861,
+        "end": 126.324861,
+        "x": 704.5,
+        "y": 644,
+        "w": 107,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -18145,11 +19616,21 @@
         -1.8870241769547353
       ],
       "captionBox": {
-        "x": 296,
+        "x": 448.5,
         "y": 637,
-        "w": 688,
+        "w": 383,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 367,
+        "text": "recover.",
+        "start": 125.794861,
+        "end": 126.324861,
+        "x": 704.5,
+        "y": 644,
+        "w": 107,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -18179,13 +19660,8 @@
         0.5,
         -1.5
       ],
-      "captionBox": {
-        "x": 296,
-        "y": 637,
-        "w": 688,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -18221,6 +19697,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -18250,12 +19727,13 @@
         -2
       ],
       "captionBox": {
-        "x": 439,
+        "x": 296,
         "y": 637,
-        "w": 402,
+        "w": 688,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0.9956965731015133,
       "working": false,
       "boatKeel": -0.47389093109302305,
@@ -18314,11 +19792,21 @@
         -2
       ],
       "captionBox": {
-        "x": 439,
+        "x": 296,
         "y": 637,
-        "w": 402,
+        "w": 688,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 373,
+        "text": "moving",
+        "start": 128.394861,
+        "end": 128.694861,
+        "x": 713,
+        "y": 644,
+        "w": 100,
+        "h": 34
       },
       "water": 0.916579539800382,
       "working": false,
@@ -18377,13 +19865,8 @@
         1.0063973662551455,
         -2
       ],
-      "captionBox": {
-        "x": 413.5,
-        "y": 637,
-        "w": 453,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "water": 0.8374625064992507,
       "working": false,
       "boatKeel": -0.43708840577250774,
@@ -18441,13 +19924,8 @@
         1.0053071178174047,
         -2
       ],
-      "captionBox": {
-        "x": 413.5,
-        "y": 637,
-        "w": 453,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "water": 0.8368491961635814,
       "working": false,
       "boatKeel": -0.4368597527395463,
@@ -18506,11 +19984,21 @@
         -3.015694925319312
       ],
       "captionBox": {
-        "x": 413.5,
+        "x": 439,
         "y": 637,
-        "w": 453,
+        "w": 402,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 375,
+        "text": "At",
+        "start": 129.534861,
+        "end": 129.674861,
+        "x": 459,
+        "y": 644,
+        "w": 35,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -18541,11 +20029,21 @@
         -3.5
       ],
       "captionBox": {
-        "x": 413.5,
+        "x": 439,
         "y": 637,
-        "w": 453,
+        "w": 402,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 379,
+        "text": "easy",
+        "start": 130.644861,
+        "end": 130.954861,
+        "x": 631,
+        "y": 644,
+        "w": 67,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -18575,13 +20073,8 @@
         0.2,
         -3.9843050746806874
       ],
-      "captionBox": {
-        "x": 413.5,
-        "y": 637,
-        "w": 453,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -18617,6 +20110,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 382,
+        "text": "A",
+        "start": 131.854861,
+        "end": 131.914861,
+        "x": 433.5,
+        "y": 644,
+        "w": 27,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -18647,11 +20150,21 @@
         0
       ],
       "captionBox": {
-        "x": 456,
+        "x": 413.5,
         "y": 637,
-        "w": 368,
+        "w": 453,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 387,
+        "text": "travel",
+        "start": 132.894861,
+        "end": 133.284861,
+        "x": 693.5,
+        "y": 644,
+        "w": 76,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -18683,11 +20196,21 @@
         0
       ],
       "captionBox": {
-        "x": 456,
+        "x": 413.5,
         "y": 637,
-        "w": 368,
+        "w": 453,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 387,
+        "text": "travel",
+        "start": 132.894861,
+        "end": 133.284861,
+        "x": 693.5,
+        "y": 644,
+        "w": 76,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -18719,11 +20242,21 @@
         0
       ],
       "captionBox": {
-        "x": 379,
+        "x": 456,
         "y": 637,
-        "w": 522,
+        "w": 368,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 391,
+        "text": "to",
+        "start": 133.924861,
+        "end": 134.034861,
+        "x": 566,
+        "y": 644,
+        "w": 33,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -18755,11 +20288,21 @@
         -1.9840065843621362
       ],
       "captionBox": {
-        "x": 379,
+        "x": 456,
         "y": 637,
-        "w": 522,
+        "w": 368,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 392,
+        "text": "reach",
+        "start": 134.034861,
+        "end": 134.284861,
+        "x": 597,
+        "y": 644,
+        "w": 79,
+        "h": 34
       },
       "water": 0.49584864953234375,
       "working": false,
@@ -18825,6 +20368,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 395,
+        "text": "Then",
+        "start": 134.974861,
+        "end": 135.224861,
+        "x": 399,
+        "y": 644,
+        "w": 72,
+        "h": 34
+      },
       "water": 0.41673161623121246,
       "working": false,
       "boatKeel": -0.2175262213681495,
@@ -18883,11 +20436,21 @@
         -1.0159934156378638
       ],
       "captionBox": {
-        "x": 399.5,
+        "x": 379,
         "y": 637,
-        "w": 481,
+        "w": 522,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 399,
+        "text": "too",
+        "start": 136.134861,
+        "end": 136.314861,
+        "x": 726,
+        "y": 644,
+        "w": 49,
+        "h": 34
       },
       "water": 0.3376145829300812,
       "working": false,
@@ -18947,11 +20510,21 @@
         -1.9843050746806874
       ],
       "captionBox": {
-        "x": 399.5,
+        "x": 379,
         "y": 637,
-        "w": 481,
+        "w": 522,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 400,
+        "text": "shallow.",
+        "start": 136.314861,
+        "end": 136.724861,
+        "x": 773,
+        "y": 644,
+        "w": 108,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -18982,11 +20555,21 @@
         -1.9445613824192367
       ],
       "captionBox": {
-        "x": 399.5,
+        "x": 379,
         "y": 637,
-        "w": 481,
+        "w": 522,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 400,
+        "text": "shallow.",
+        "start": 136.314861,
+        "end": 136.724861,
+        "x": 773,
+        "y": 644,
+        "w": 108,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -19023,6 +20606,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 402,
+        "text": "the",
+        "start": 137.464861,
+        "end": 137.544861,
+        "x": 489.5,
+        "y": 644,
+        "w": 48,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -19058,6 +20651,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 407,
+        "text": "all.",
+        "start": 138.464861,
+        "end": 138.684861,
+        "x": 818.5,
+        "y": 644,
+        "w": 42,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -19086,7 +20689,23 @@
         1,
         -0.9840065843621362
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 399.5,
+        "y": 637,
+        "w": 481,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": {
+        "index": 407,
+        "text": "all.",
+        "start": 138.464861,
+        "end": 138.684861,
+        "x": 818.5,
+        "y": 644,
+        "w": 42,
+        "h": 34
+      },
       "water": 0.1615945165934528,
       "working": false,
       "boatKeel": -0.07681927847674179,
@@ -19150,6 +20769,16 @@
         "w": 407,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 411,
+        "text": "kept",
+        "start": 139.722327,
+        "end": 140.182327,
+        "x": 627.5,
+        "y": 644,
+        "w": 62,
+        "h": 34
       },
       "water": 0.08247748329232152,
       "working": false,
@@ -19215,6 +20844,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 411,
+        "text": "kept",
+        "start": 139.722327,
+        "end": 140.182327,
+        "x": 627.5,
+        "y": 644,
+        "w": 62,
+        "h": 34
+      },
       "water": 0.06407817322229081,
       "working": false,
       "boatKeel": -0.032138280163562315,
@@ -19279,6 +20918,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0.0033604499911902286,
       "working": false,
       "boatKeel": -0.001749499018543642,
@@ -19336,13 +20976,8 @@
         1.4,
         0
       ],
-      "captionBox": {
-        "x": 377.5,
-        "y": 637,
-        "w": 525,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "conveyorRollers": 31,
       "fishMoving": 0,
       "closed": true,
@@ -19379,6 +21014,16 @@
         "w": 525,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 416,
+        "text": "1970s,",
+        "start": 141.452327,
+        "end": 142.292327,
+        "x": 532.5,
+        "y": 644,
+        "w": 86,
+        "h": 34
       },
       "conveyorRollers": 31,
       "fishMoving": 0,
@@ -19417,6 +21062,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 419,
+        "text": "catch",
+        "start": 142.932327,
+        "end": 143.242327,
+        "x": 751.5,
+        "y": 644,
+        "w": 78,
+        "h": 34
+      },
       "conveyorRollers": 31,
       "fishMoving": 0,
       "closed": true,
@@ -19453,6 +21108,16 @@
         "w": 525,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 419,
+        "text": "catch",
+        "start": 142.932327,
+        "end": 143.242327,
+        "x": 751.5,
+        "y": 644,
+        "w": 78,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -19518,6 +21183,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 421,
+        "text": "collapsed.",
+        "start": 143.392327,
+        "end": 143.962327,
+        "x": 311,
+        "y": 644,
+        "w": 134,
+        "h": 34
+      },
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -19581,6 +21256,16 @@
         "w": 698,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 422,
+        "text": "By",
+        "start": 144.202327,
+        "end": 144.412327,
+        "x": 443,
+        "y": 644,
+        "w": 40,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -19646,6 +21331,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 425,
+        "text": "1980s,",
+        "start": 144.752327,
+        "end": 145.492327,
+        "x": 594,
+        "y": 644,
+        "w": 88,
+        "h": 34
+      },
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -19710,6 +21405,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 425,
+        "text": "1980s,",
+        "start": 144.752327,
+        "end": 145.492327,
+        "x": 594,
+        "y": 644,
+        "w": 88,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -19740,11 +21445,21 @@
         0
       ],
       "captionBox": {
-        "x": 388.5,
+        "x": 291,
         "y": 637,
-        "w": 503,
+        "w": 698,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 428,
+        "text": "fishing",
+        "start": 146.192327,
+        "end": 146.522327,
+        "x": 878,
+        "y": 644,
+        "w": 91,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -19782,6 +21497,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -19818,6 +21534,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 431,
+        "text": "effectively",
+        "start": 147.252327,
+        "end": 147.762327,
+        "x": 569.5,
+        "y": 644,
+        "w": 135,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -19853,6 +21579,16 @@
         "w": 503,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 431,
+        "text": "effectively",
+        "start": 147.252327,
+        "end": 147.762327,
+        "x": 569.5,
+        "y": 644,
+        "w": 135,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -19909,6 +21645,7 @@
         0.25
       ],
       "captionBox": null,
+      "captionWord": null,
       "enclosedRoom": true,
       "windowCurtains": 6,
       "drawCalls": 56,
@@ -19969,6 +21706,16 @@
         "w": 710,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 433,
+        "text": "Imagine",
+        "start": 149.252327,
+        "end": 149.792327,
+        "x": 305,
+        "y": 644,
+        "w": 107,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -20031,6 +21778,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 434,
+        "text": "being",
+        "start": 149.792327,
+        "end": 150.032327,
+        "x": 410,
+        "y": 644,
+        "w": 77,
+        "h": 34
+      },
       "conveyorRollers": 31,
       "fishMoving": 0,
       "closed": true,
@@ -20067,6 +21824,16 @@
         "w": 710,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 436,
+        "text": "fisherman",
+        "start": 150.082327,
+        "end": 150.582327,
+        "x": 506,
+        "y": 644,
+        "w": 133,
+        "h": 34
       },
       "conveyorRollers": 31,
       "fishMoving": 0,
@@ -20105,6 +21872,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 437,
+        "text": "whose",
+        "start": 150.862327,
+        "end": 151.032327,
+        "x": 637,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
       "conveyorRollers": 31,
       "fishMoving": 0,
       "closed": true,
@@ -20136,11 +21913,21 @@
         1
       ],
       "captionBox": {
-        "x": 285,
+        "x": 472,
         "y": 637,
-        "w": 710,
+        "w": 336,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 441,
+        "text": "moving",
+        "start": 151.972327,
+        "end": 152.342327,
+        "x": 492,
+        "y": 644,
+        "w": 100,
+        "h": 34
       },
       "conveyorRollers": 31,
       "fishMoving": 0,
@@ -20173,11 +21960,21 @@
         -2
       ],
       "captionBox": {
-        "x": 285,
+        "x": 472,
         "y": 637,
-        "w": 710,
+        "w": 336,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 441,
+        "text": "moving",
+        "start": 151.972327,
+        "end": 152.342327,
+        "x": 492,
+        "y": 644,
+        "w": 100,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -20243,6 +22040,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -20300,7 +22098,14 @@
         1.041822892851698,
         -2
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 558,
+        "y": 637,
+        "w": 164,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -20359,6 +22164,7 @@
         -2
       ],
       "captionBox": null,
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -20416,13 +22222,8 @@
         1.497977723722439,
         -0.4898886186121954
       ],
-      "captionBox": {
-        "x": 311.5,
-        "y": 637,
-        "w": 657,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
@@ -20479,11 +22280,21 @@
         -0.25
       ],
       "captionBox": {
-        "x": 311.5,
+        "x": 372.5,
         "y": 637,
-        "w": 657,
+        "w": 535,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 450,
+        "text": "floating",
+        "start": 154.922327,
+        "end": 155.232327,
+        "x": 542.5,
+        "y": 644,
+        "w": 101,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -20541,11 +22352,21 @@
         -0.010111381387804652
       ],
       "captionBox": {
-        "x": 311.5,
+        "x": 372.5,
         "y": 637,
-        "w": 657,
+        "w": 535,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 453,
+        "text": "harbour.",
+        "start": 155.652327,
+        "end": 156.042327,
+        "x": 775.5,
+        "y": 644,
+        "w": 112,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -20603,12 +22424,13 @@
         -1.9797772372243905
       ],
       "captionBox": {
-        "x": 311.5,
+        "x": 372.5,
         "y": 637,
-        "w": 657,
+        "w": 535,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 1,
       "working": true,
       "boatKeel": -0.47842814311107545,
@@ -20692,11 +22514,21 @@
         -1.4999999999999911
       ],
       "captionBox": {
-        "x": 311.5,
+        "x": 510.5,
         "y": 637,
-        "w": 657,
+        "w": 259,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 457,
+        "text": "later,",
+        "start": 156.972327,
+        "end": 157.372327,
+        "x": 681.5,
+        "y": 644,
+        "w": 68,
+        "h": 34
       },
       "water": 1,
       "working": true,
@@ -20780,7 +22612,14 @@
         1.518043694265914,
         -1.1804369426591381
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 510.5,
+        "y": 637,
+        "w": 259,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": null,
       "water": 1,
       "working": true,
       "boatKeel": -0.5111525244825215,
@@ -20864,6 +22703,7 @@
         -1.0202227627756095
       ],
       "captionBox": null,
+      "captionWord": null,
       "water": 1,
       "working": true,
       "boatKeel": -0.5182770092246035,
@@ -20946,13 +22786,8 @@
         0.8,
         0.01630346662009952
       ],
-      "captionBox": {
-        "x": 355,
-        "y": 637,
-        "w": 570,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -20983,11 +22818,21 @@
         0.5000000000000073
       ],
       "captionBox": {
-        "x": 355,
+        "x": 463.5,
         "y": 637,
-        "w": 570,
+        "w": 353,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 459,
+        "text": "sitting",
+        "start": 158.812327,
+        "end": 159.252327,
+        "x": 525.5,
+        "y": 644,
+        "w": 83,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -21019,11 +22864,21 @@
         0.9836965333799004
       ],
       "captionBox": {
-        "x": 355,
+        "x": 463.5,
         "y": 637,
-        "w": 570,
+        "w": 353,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 462,
+        "text": "ground.",
+        "start": 159.922327,
+        "end": 160.392327,
+        "x": 691.5,
+        "y": 644,
+        "w": 105,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -21055,11 +22910,21 @@
         -0.9833742375967188
       ],
       "captionBox": {
-        "x": 355,
+        "x": 463.5,
         "y": 637,
-        "w": 570,
+        "w": 353,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 462,
+        "text": "ground.",
+        "start": 159.922327,
+        "end": 160.392327,
+        "x": 691.5,
+        "y": 644,
+        "w": 105,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -21125,6 +22990,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 466,
+        "text": "is",
+        "start": 160.962327,
+        "end": 161.082327,
+        "x": 582.5,
+        "y": 644,
+        "w": 28,
+        "h": 34
+      },
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -21188,6 +23063,16 @@
         "w": 461,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 467,
+        "text": "still",
+        "start": 161.082327,
+        "end": 161.382327,
+        "x": 608.5,
+        "y": 644,
+        "w": 49,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -21253,6 +23138,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -21310,13 +23196,8 @@
         0,
         1
       ],
-      "captionBox": {
-        "x": 404.5,
-        "y": 637,
-        "w": 471,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "year": 1989,
       "reconstruction": true,
       "regional": false,
@@ -21524,6 +23405,16 @@
         "w": 471,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 473,
+        "text": "1980s,",
+        "start": 162.862327,
+        "end": 163.722327,
+        "x": 559.5,
+        "y": 644,
+        "w": 88,
+        "h": 34
       },
       "year": 1989,
       "reconstruction": true,
@@ -21733,6 +23624,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 475,
+        "text": "Aral",
+        "start": 164.092327,
+        "end": 164.322327,
+        "x": 691.5,
+        "y": 644,
+        "w": 58,
+        "h": 34
+      },
       "year": 1989,
       "reconstruction": true,
       "regional": false,
@@ -21941,6 +23842,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 476,
+        "text": "Sea",
+        "start": 164.322327,
+        "end": 164.572327,
+        "x": 747.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
+      },
       "storm": 0.2,
       "streetClear": true,
       "drawCalls": 101,
@@ -22026,6 +23937,16 @@
         "w": 471,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 476,
+        "text": "Sea",
+        "start": 164.322327,
+        "end": 164.572327,
+        "x": 747.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "storm": 0.2,
       "streetClear": true,
@@ -22113,6 +24034,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 479,
+        "text": "into",
+        "start": 165.362327,
+        "end": 165.572327,
+        "x": 431.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
+      },
       "storm": 0.2,
       "streetClear": true,
       "drawCalls": 99,
@@ -22199,6 +24130,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 482,
+        "text": "bodies",
+        "start": 166.202327,
+        "end": 166.592327,
+        "x": 653.5,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
       "storm": 0.2,
       "streetClear": true,
       "drawCalls": 98,
@@ -22284,6 +24225,16 @@
         "w": 571,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 482,
+        "text": "bodies",
+        "start": 166.202327,
+        "end": 166.592327,
+        "x": 653.5,
+        "y": 644,
+        "w": 91,
+        "h": 34
       },
       "year": 1989,
       "reconstruction": true,
@@ -22487,11 +24438,21 @@
         -2
       ],
       "captionBox": {
-        "x": 301,
+        "x": 359,
         "y": 637,
-        "w": 678,
+        "w": 562,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 486,
+        "text": "North",
+        "start": 167.352327,
+        "end": 167.672327,
+        "x": 379,
+        "y": 644,
+        "w": 79,
+        "h": 34
       },
       "year": 1989,
       "reconstruction": true,
@@ -22695,11 +24656,21 @@
         -2
       ],
       "captionBox": {
-        "x": 301,
+        "x": 359,
         "y": 637,
-        "w": 678,
+        "w": 562,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 488,
+        "text": "Sea",
+        "start": 167.892327,
+        "end": 168.232327,
+        "x": 512,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "year": 1989,
       "reconstruction": true,
@@ -22903,12 +24874,13 @@
         -2
       ],
       "captionBox": {
-        "x": 301,
+        "x": 359,
         "y": 637,
-        "w": 678,
+        "w": 562,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 1989,
       "reconstruction": true,
       "regional": false,
@@ -23111,11 +25083,21 @@
         -3.017310105600004
       ],
       "captionBox": {
-        "x": 301,
+        "x": 359,
         "y": 637,
-        "w": 678,
+        "w": 562,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 489,
+        "text": "and",
+        "start": 168.442327,
+        "end": 168.552327,
+        "x": 565,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -23146,11 +25128,21 @@
         -3.5
       ],
       "captionBox": {
-        "x": 301,
+        "x": 359,
         "y": 637,
-        "w": 678,
+        "w": 562,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 493,
+        "text": "South",
+        "start": 169.462327,
+        "end": 169.822327,
+        "x": 819,
+        "y": 644,
+        "w": 82,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -23181,12 +25173,13 @@
         -3.9826898943999955
       ],
       "captionBox": {
-        "x": 301,
+        "x": 336.5,
         "y": 637,
-        "w": 678,
+        "w": 607,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -23216,12 +25209,13 @@
         2
       ],
       "captionBox": {
-        "x": 354.5,
+        "x": 336.5,
         "y": 637,
-        "w": 571,
+        "w": 607,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -23280,11 +25274,21 @@
         2
       ],
       "captionBox": {
-        "x": 354.5,
+        "x": 336.5,
         "y": 637,
-        "w": 571,
+        "w": 607,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 498,
+        "text": "around",
+        "start": 171.372327,
+        "end": 171.682327,
+        "x": 693.5,
+        "y": 644,
+        "w": 97,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -23344,11 +25348,21 @@
         2
       ],
       "captionBox": {
-        "x": 354.5,
+        "x": 336.5,
         "y": 637,
-        "w": 571,
+        "w": 607,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 499,
+        "text": "it",
+        "start": 171.682327,
+        "end": 171.942327,
+        "x": 788.5,
+        "y": 644,
+        "w": 23,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -23408,11 +25422,21 @@
         2
       ],
       "captionBox": {
-        "x": 327.5,
+        "x": 320.5,
         "y": 637,
-        "w": 625,
+        "w": 639,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 504,
+        "text": "disaster",
+        "start": 172.672327,
+        "end": 173.362327,
+        "x": 420.5,
+        "y": 644,
+        "w": 107,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -23472,11 +25496,21 @@
         -1
       ],
       "captionBox": {
-        "x": 327.5,
+        "x": 320.5,
         "y": 637,
-        "w": 625,
+        "w": 639,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 504,
+        "text": "disaster",
+        "start": 172.672327,
+        "end": 173.362327,
+        "x": 420.5,
+        "y": 644,
+        "w": 107,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -23533,11 +25567,21 @@
         -1
       ],
       "captionBox": {
-        "x": 327.5,
+        "x": 320.5,
         "y": 637,
-        "w": 625,
+        "w": 639,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 508,
+        "text": "impossible",
+        "start": 174.052327,
+        "end": 174.652327,
+        "x": 767.5,
+        "y": 644,
+        "w": 141,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -23594,11 +25638,21 @@
         -1
       ],
       "captionBox": {
-        "x": 327.5,
+        "x": 586,
         "y": 637,
-        "w": 625,
+        "w": 108,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 510,
+        "text": "hide.",
+        "start": 174.762327,
+        "end": 175.142327,
+        "x": 606,
+        "y": 644,
+        "w": 68,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -23655,6 +25709,7 @@
         -1
       ],
       "captionBox": null,
+      "captionWord": null,
       "enclosedRoom": true,
       "windowCurtains": 6,
       "drawCalls": 51,
@@ -23716,6 +25771,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 511,
+        "text": "Then",
+        "start": 175.640973,
+        "end": 175.940973,
+        "x": 457,
+        "y": 644,
+        "w": 72,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -23750,6 +25815,16 @@
         "w": 406,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 514,
+        "text": "problem.",
+        "start": 176.670973,
+        "end": 177.090973,
+        "x": 705,
+        "y": 644,
+        "w": 118,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -23786,6 +25861,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 518,
+        "text": "disappeared,",
+        "start": 177.920973,
+        "end": 178.520973,
+        "x": 492.5,
+        "y": 644,
+        "w": 169,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -23820,6 +25905,16 @@
         "w": 659,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 518,
+        "text": "disappeared,",
+        "start": 177.920973,
+        "end": 178.520973,
+        "x": 492.5,
+        "y": 644,
+        "w": 169,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -23883,6 +25978,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 518,
+        "text": "disappeared,",
+        "start": 177.920973,
+        "end": 178.520973,
+        "x": 492.5,
+        "y": 644,
+        "w": 169,
+        "h": 34
+      },
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -23944,6 +26049,16 @@
         "w": 659,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 520,
+        "text": "exposed",
+        "start": 178.880973,
+        "end": 179.510973,
+        "x": 680.5,
+        "y": 644,
+        "w": 113,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -24007,6 +26122,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -24062,13 +26178,8 @@
         1,
         1
       ],
-      "captionBox": {
-        "x": 387,
-        "y": 637,
-        "w": 506,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "storm": 0.2,
       "streetClear": true,
       "drawCalls": 97,
@@ -24154,6 +26265,16 @@
         "w": 506,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 526,
+        "text": "ordinary",
+        "start": 181.740973,
+        "end": 182.260973,
+        "x": 604,
+        "y": 644,
+        "w": 112,
+        "h": 34
       },
       "storm": 0.2,
       "streetClear": true,
@@ -24241,6 +26362,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 526,
+        "text": "ordinary",
+        "start": 181.740973,
+        "end": 182.260973,
+        "x": 604,
+        "y": 644,
+        "w": 112,
+        "h": 34
+      },
       "storm": 0.2,
       "streetClear": true,
       "drawCalls": 97,
@@ -24327,6 +26458,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "storm": 0.2,
       "streetClear": true,
       "drawCalls": 96,
@@ -24407,12 +26539,13 @@
         1
       ],
       "captionBox": {
-        "x": 300.5,
+        "x": 387,
         "y": 637,
-        "w": 679,
+        "w": 506,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -24474,6 +26607,16 @@
         "w": 679,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 531,
+        "text": "ground",
+        "start": 183.700973,
+        "end": 184.090973,
+        "x": 485.5,
+        "y": 644,
+        "w": 98,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -24537,6 +26680,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -24599,6 +26743,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 534,
+        "text": "and",
+        "start": 185.190973,
+        "end": 185.320973,
+        "x": 761.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -24634,6 +26788,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 535,
+        "text": "residues",
+        "start": 185.320973,
+        "end": 185.890973,
+        "x": 814.5,
+        "y": 644,
+        "w": 114,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -24663,11 +26827,21 @@
         -3.4999999999999925
       ],
       "captionBox": {
-        "x": 224,
+        "x": 283.5,
         "y": 637,
-        "w": 832,
+        "w": 713,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 537,
+        "text": "agricultural",
+        "start": 186.020973,
+        "end": 186.810973,
+        "x": 303.5,
+        "y": 644,
+        "w": 148,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -24698,11 +26872,21 @@
         -3.9836965333799004
       ],
       "captionBox": {
-        "x": 224,
+        "x": 283.5,
         "y": 637,
-        "w": 832,
+        "w": 713,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 538,
+        "text": "chemicals",
+        "start": 186.810973,
+        "end": 187.370973,
+        "x": 449.5,
+        "y": 644,
+        "w": 134,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -24733,12 +26917,13 @@
         1
       ],
       "captionBox": {
-        "x": 224,
+        "x": 283.5,
         "y": 637,
-        "w": 832,
+        "w": 713,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -24795,11 +26980,21 @@
         1
       ],
       "captionBox": {
-        "x": 224,
+        "x": 283.5,
         "y": 637,
-        "w": 832,
+        "w": 713,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 543,
+        "text": "water",
+        "start": 188.200973,
+        "end": 188.540973,
+        "x": 837.5,
+        "y": 644,
+        "w": 79,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -24857,11 +27052,21 @@
         1
       ],
       "captionBox": {
-        "x": 224,
+        "x": 291,
         "y": 637,
-        "w": 832,
+        "w": 698,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 545,
+        "text": "decades.",
+        "start": 188.750973,
+        "end": 189.370973,
+        "x": 311,
+        "y": 644,
+        "w": 121,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -24919,12 +27124,13 @@
         1
       ],
       "captionBox": {
-        "x": 224,
+        "x": 291,
         "y": 637,
-        "w": 832,
+        "w": 698,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -24981,12 +27187,13 @@
         1
       ],
       "captionBox": {
-        "x": 327.5,
+        "x": 291,
         "y": 637,
-        "w": 625,
+        "w": 698,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "storm": 0.8,
       "streetClear": true,
       "drawCalls": 97,
@@ -25067,11 +27274,21 @@
         1
       ],
       "captionBox": {
-        "x": 327.5,
+        "x": 291,
         "y": 637,
-        "w": 625,
+        "w": 698,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 548,
+        "text": "began",
+        "start": 190.470973,
+        "end": 190.770973,
+        "x": 600,
+        "y": 644,
+        "w": 86,
+        "h": 34
       },
       "storm": 0.8,
       "streetClear": true,
@@ -25153,11 +27370,21 @@
         1
       ],
       "captionBox": {
-        "x": 327.5,
+        "x": 291,
         "y": 637,
-        "w": 625,
+        "w": 698,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 551,
+        "text": "material",
+        "start": 191.320973,
+        "end": 191.790973,
+        "x": 808,
+        "y": 644,
+        "w": 108,
+        "h": 34
       },
       "storm": 0.8,
       "streetClear": true,
@@ -25239,11 +27466,21 @@
         0.008312881201640579
       ],
       "captionBox": {
-        "x": 327.5,
+        "x": 291,
         "y": 637,
-        "w": 625,
+        "w": 698,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 551,
+        "text": "material",
+        "start": 191.320973,
+        "end": 191.790973,
+        "x": 808,
+        "y": 644,
+        "w": 108,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -25300,12 +27537,13 @@
         0.1733279756486102
       ],
       "captionBox": {
-        "x": 205.5,
+        "x": 271,
         "y": 637,
-        "w": 869,
+        "w": 738,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "windowCurtains": 6,
       "drawCalls": 56,
@@ -25361,11 +27599,21 @@
         0.2500000000000038
       ],
       "captionBox": {
-        "x": 205.5,
+        "x": 271,
         "y": 637,
-        "w": 869,
+        "w": 738,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 555,
+        "text": "carrying",
+        "start": 192.600973,
+        "end": 193.040973,
+        "x": 379,
+        "y": 644,
+        "w": 111,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -25422,11 +27670,21 @@
         0.49168711879835947
       ],
       "captionBox": {
-        "x": 205.5,
+        "x": 271,
         "y": 637,
-        "w": 869,
+        "w": 738,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 557,
+        "text": "clouds",
+        "start": 193.350973,
+        "end": 193.830973,
+        "x": 565,
+        "y": 644,
+        "w": 91,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -25483,12 +27741,13 @@
         -1.983374237596719
       ],
       "captionBox": {
-        "x": 205.5,
+        "x": 271,
         "y": 637,
-        "w": 869,
+        "w": 738,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -25518,11 +27777,21 @@
         -1.5000000000000075
       ],
       "captionBox": {
-        "x": 205.5,
+        "x": 271,
         "y": 637,
-        "w": 869,
+        "w": 738,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 560,
+        "text": "settlements",
+        "start": 194.720973,
+        "end": 195.260973,
+        "x": 836,
+        "y": 644,
+        "w": 153,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -25553,12 +27822,13 @@
         -1.016625762403281
       ],
       "captionBox": {
-        "x": 205.5,
+        "x": 310,
         "y": 637,
-        "w": 869,
+        "w": 660,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -25588,12 +27858,13 @@
         -1.0137901115157
       ],
       "captionBox": {
-        "x": 205.5,
+        "x": 310,
         "y": 637,
-        "w": 869,
+        "w": 660,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -25623,12 +27894,13 @@
         -1
       ],
       "captionBox": {
-        "x": 292,
+        "x": 310,
         "y": 637,
-        "w": 696,
+        "w": 660,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "windowCurtains": 6,
       "drawCalls": 53,
@@ -25684,11 +27956,21 @@
         -1
       ],
       "captionBox": {
-        "x": 292,
+        "x": 310,
         "y": 637,
-        "w": 696,
+        "w": 660,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 568,
+        "text": "moderate",
+        "start": 197.220973,
+        "end": 197.740973,
+        "x": 822,
+        "y": 644,
+        "w": 128,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -25745,11 +28027,21 @@
         -1
       ],
       "captionBox": {
-        "x": 292,
+        "x": 512.5,
         "y": 637,
-        "w": 696,
+        "w": 255,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 571,
+        "text": "climate.",
+        "start": 198.120973,
+        "end": 198.500973,
+        "x": 642.5,
+        "y": 644,
+        "w": 105,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -25806,12 +28098,13 @@
         2
       ],
       "captionBox": {
-        "x": 292,
+        "x": 512.5,
         "y": 637,
-        "w": 696,
+        "w": 255,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "storm": 0.8,
       "streetClear": true,
       "drawCalls": 99,
@@ -25897,6 +28190,16 @@
         "w": 563,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 574,
+        "text": "that",
+        "start": 199.480973,
+        "end": 199.650973,
+        "x": 547.5,
+        "y": 644,
+        "w": 57,
+        "h": 34
       },
       "storm": 0.8,
       "streetClear": true,
@@ -25984,6 +28287,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 575,
+        "text": "huge",
+        "start": 199.650973,
+        "end": 199.990973,
+        "x": 602.5,
+        "y": 644,
+        "w": 71,
+        "h": 34
+      },
       "storm": 0.8,
       "streetClear": true,
       "drawCalls": 98,
@@ -26070,6 +28383,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 580,
+        "text": "region",
+        "start": 201.030973,
+        "end": 201.340973,
+        "x": 322.5,
+        "y": 644,
+        "w": 87,
+        "h": 34
+      },
       "storm": 0.8,
       "streetClear": true,
       "drawCalls": 98,
@@ -26155,6 +28478,16 @@
         "w": 675,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 580,
+        "text": "region",
+        "start": 201.030973,
+        "end": 201.340973,
+        "x": 322.5,
+        "y": 644,
+        "w": 87,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -26364,6 +28697,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 582,
+        "text": "harsher",
+        "start": 202.090973,
+        "end": 202.470973,
+        "x": 565.5,
+        "y": 644,
+        "w": 104,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -26571,6 +28914,16 @@
         "w": 675,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 584,
+        "text": "extremes.",
+        "start": 202.870973,
+        "end": 203.390973,
+        "x": 827.5,
+        "y": 644,
+        "w": 130,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -26780,6 +29133,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -26981,13 +29335,8 @@
         1,
         1
       ],
-      "captionBox": {
-        "x": 273.5,
-        "y": 637,
-        "w": 733,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "storm": 0.8,
       "streetClear": true,
       "drawCalls": 96,
@@ -27068,11 +29417,21 @@
         1
       ],
       "captionBox": {
-        "x": 273.5,
+        "x": 359.5,
         "y": 637,
-        "w": 733,
+        "w": 561,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 589,
+        "text": "longer",
+        "start": 204.830973,
+        "end": 205.230973,
+        "x": 633.5,
+        "y": 644,
+        "w": 87,
+        "h": 34
       },
       "storm": 0.8,
       "streetClear": true,
@@ -27154,11 +29513,21 @@
         1
       ],
       "captionBox": {
-        "x": 273.5,
+        "x": 357,
         "y": 637,
-        "w": 733,
+        "w": 566,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 593,
+        "text": "fishing",
+        "start": 206.120973,
+        "end": 206.420973,
+        "x": 377,
+        "y": 644,
+        "w": 91,
+        "h": 34
       },
       "storm": 0.8,
       "streetClear": true,
@@ -27240,11 +29609,21 @@
         0.006940592796483827
       ],
       "captionBox": {
-        "x": 273.5,
+        "x": 357,
         "y": 637,
-        "w": 733,
+        "w": 566,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 593,
+        "text": "fishing",
+        "start": 206.120973,
+        "end": 206.420973,
+        "x": 377,
+        "y": 644,
+        "w": 91,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -27301,11 +29680,21 @@
         0.044820583397669186
       ],
       "captionBox": {
-        "x": 273.5,
+        "x": 357,
         "y": 637,
-        "w": 733,
+        "w": 566,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 594,
+        "text": "boats.",
+        "start": 206.420973,
+        "end": 206.780973,
+        "x": 466,
+        "y": 644,
+        "w": 85,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -27362,11 +29751,21 @@
         0.25
       ],
       "captionBox": {
-        "x": 348.5,
+        "x": 357,
         "y": 637,
-        "w": 583,
+        "w": 566,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 597,
+        "text": "affecting",
+        "start": 207.330973,
+        "end": 207.720973,
+        "x": 628,
+        "y": 644,
+        "w": 117,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -27423,11 +29822,21 @@
         0.49305940720351615
       ],
       "captionBox": {
-        "x": 348.5,
+        "x": 329.5,
         "y": 637,
-        "w": 583,
+        "w": 621,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 601,
+        "text": "air,",
+        "start": 208.600973,
+        "end": 208.940973,
+        "x": 349.5,
+        "y": 644,
+        "w": 44,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -27484,11 +29893,21 @@
         1
       ],
       "captionBox": {
-        "x": 348.5,
+        "x": 329.5,
         "y": 637,
-        "w": 583,
+        "w": 621,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 601,
+        "text": "air,",
+        "start": 208.600973,
+        "end": 208.940973,
+        "x": 349.5,
+        "y": 644,
+        "w": 44,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -27546,12 +29965,13 @@
         1
       ],
       "captionBox": {
-        "x": 424,
+        "x": 329.5,
         "y": 637,
-        "w": 432,
+        "w": 621,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -27608,11 +30028,21 @@
         1
       ],
       "captionBox": {
-        "x": 424,
+        "x": 329.5,
         "y": 637,
-        "w": 432,
+        "w": 621,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 603,
+        "text": "and",
+        "start": 210.070973,
+        "end": 210.230973,
+        "x": 538.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -27670,12 +30100,13 @@
         1
       ],
       "captionBox": {
-        "x": 424,
+        "x": 329.5,
         "y": 637,
-        "w": 432,
+        "w": 621,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -27731,13 +30162,8 @@
         0,
         0
       ],
-      "captionBox": {
-        "x": 314.5,
-        "y": 637,
-        "w": 651,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "cartographicGlobe": true,
       "drawCalls": 16,
       "triangles": 23744,
@@ -27771,6 +30197,16 @@
         "w": 651,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 612,
+        "text": "revealed",
+        "start": 212.410973,
+        "end": 212.760973,
+        "x": 568.5,
+        "y": 644,
+        "w": 113,
+        "h": 34
       },
       "cartographicGlobe": true,
       "drawCalls": 16,
@@ -27806,6 +30242,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 615,
+        "text": "extreme",
+        "start": 213.290973,
+        "end": 213.780973,
+        "x": 790.5,
+        "y": 644,
+        "w": 109,
+        "h": 34
+      },
       "cartographicGlobe": true,
       "drawCalls": 16,
       "triangles": 23744,
@@ -27840,6 +30286,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 615,
+        "text": "extreme",
+        "start": 213.290973,
+        "end": 213.780973,
+        "x": 790.5,
+        "y": 644,
+        "w": 109,
+        "h": 34
+      },
       "cartographicGlobe": true,
       "drawCalls": 16,
       "triangles": 23744,
@@ -27873,6 +30329,16 @@
         "w": 651,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 615,
+        "text": "extreme",
+        "start": 213.290973,
+        "end": 213.780973,
+        "x": 790.5,
+        "y": 644,
+        "w": 109,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -27936,6 +30402,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 619,
+        "text": "become.",
+        "start": 214.400973,
+        "end": 214.880973,
+        "x": 662,
+        "y": 644,
+        "w": 116,
+        "h": 34
+      },
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -27992,11 +30468,21 @@
         1
       ],
       "captionBox": {
-        "x": 115.5,
+        "x": 326,
         "y": 637,
-        "w": 1049,
+        "w": 628,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 621,
+        "text": "scientists",
+        "start": 215.270973,
+        "end": 215.880973,
+        "x": 426,
+        "y": 644,
+        "w": 126,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -28054,11 +30540,21 @@
         10
       ],
       "captionBox": {
-        "x": 115.5,
+        "x": 326,
         "y": 637,
-        "w": 1049,
+        "w": 628,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 622,
+        "text": "compared",
+        "start": 215.880973,
+        "end": 216.300973,
+        "x": 550,
+        "y": 644,
+        "w": 135,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -28262,11 +30758,21 @@
         10
       ],
       "captionBox": {
-        "x": 115.5,
+        "x": 326,
         "y": 637,
-        "w": 1049,
+        "w": 628,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 625,
+        "text": "space,",
+        "start": 216.890973,
+        "end": 217.410973,
+        "x": 844,
+        "y": 644,
+        "w": 90,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -28470,11 +30976,21 @@
         10
       ],
       "captionBox": {
-        "x": 115.5,
+        "x": 326,
         "y": 637,
-        "w": 1049,
+        "w": 628,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 625,
+        "text": "space,",
+        "start": 216.890973,
+        "end": 217.410973,
+        "x": 844,
+        "y": 644,
+        "w": 90,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -28678,11 +31194,21 @@
         10
       ],
       "captionBox": {
-        "x": 115.5,
+        "x": 408.5,
         "y": 637,
-        "w": 1049,
+        "w": 463,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 627,
+        "text": "transformation",
+        "start": 218.040973,
+        "end": 218.910973,
+        "x": 474.5,
+        "y": 644,
+        "w": 193,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -28886,11 +31412,21 @@
         0
       ],
       "captionBox": {
-        "x": 115.5,
+        "x": 408.5,
         "y": 637,
-        "w": 1049,
+        "w": 463,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 627,
+        "text": "transformation",
+        "start": 218.040973,
+        "end": 218.910973,
+        "x": 474.5,
+        "y": 644,
+        "w": 193,
+        "h": 34
       },
       "cartographicGlobe": true,
       "drawCalls": 16,
@@ -28920,11 +31456,21 @@
         0
       ],
       "captionBox": {
-        "x": 115.5,
+        "x": 408.5,
         "y": 637,
-        "w": 1049,
+        "w": 463,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 628,
+        "text": "was",
+        "start": 219.240973,
+        "end": 219.370973,
+        "x": 665.5,
+        "y": 644,
+        "w": 59,
+        "h": 34
       },
       "cartographicGlobe": true,
       "drawCalls": 16,
@@ -28953,7 +31499,23 @@
         0,
         0
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 362,
+        "y": 637,
+        "w": 556,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": {
+        "index": 630,
+        "text": "The",
+        "start": 220.305243,
+        "end": 220.475243,
+        "x": 382,
+        "y": 644,
+        "w": 56,
+        "h": 34
+      },
       "cartographicGlobe": true,
       "drawCalls": 16,
       "triangles": 23744,
@@ -28987,6 +31549,16 @@
         "w": 556,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 630,
+        "text": "The",
+        "start": 220.305243,
+        "end": 220.475243,
+        "x": 382,
+        "y": 644,
+        "w": 56,
+        "h": 34
       },
       "year": 2000,
       "reconstruction": true,
@@ -29196,6 +31768,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 631,
+        "text": "blue",
+        "start": 220.475243,
+        "end": 220.755243,
+        "x": 436,
+        "y": 644,
+        "w": 61,
+        "h": 34
+      },
       "year": 2000,
       "reconstruction": true,
       "regional": false,
@@ -29403,6 +31985,16 @@
         "w": 556,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 635,
+        "text": "covered",
+        "start": 221.635243,
+        "end": 221.965243,
+        "x": 700,
+        "y": 644,
+        "w": 108,
+        "h": 34
       },
       "year": 2000,
       "reconstruction": true,
@@ -29612,6 +32204,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 2000,
       "reconstruction": true,
       "regional": false,
@@ -29820,6 +32413,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -29881,6 +32475,16 @@
         "w": 538,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 642,
+        "text": "scattered",
+        "start": 223.855243,
+        "end": 224.285243,
+        "x": 651,
+        "y": 644,
+        "w": 125,
+        "h": 34
       },
       "enclosedRoom": true,
       "saltSamples": 24,
@@ -29944,6 +32548,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 642,
+        "text": "scattered",
+        "start": 223.855243,
+        "end": 224.285243,
+        "x": 651,
+        "y": 644,
+        "w": 125,
+        "h": 34
+      },
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -30000,6 +32614,7 @@
         1
       ],
       "captionBox": null,
+      "captionWord": null,
       "enclosedRoom": true,
       "saltSamples": 24,
       "regionalAtlas": true,
@@ -30055,13 +32670,8 @@
         0,
         1
       ],
-      "captionBox": {
-        "x": 223.5,
-        "y": 637,
-        "w": 833,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "year": 2014,
       "reconstruction": true,
       "regional": false,
@@ -30264,11 +32874,21 @@
         1
       ],
       "captionBox": {
-        "x": 223.5,
+        "x": 378.5,
         "y": 637,
-        "w": 833,
+        "w": 523,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 649,
+        "text": "2014,",
+        "start": 226.475243,
+        "end": 227.165243,
+        "x": 669.5,
+        "y": 644,
+        "w": 74,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -30472,11 +33092,21 @@
         1
       ],
       "captionBox": {
-        "x": 223.5,
+        "x": 378.5,
         "y": 637,
-        "w": 833,
+        "w": 523,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 650,
+        "text": "something",
+        "start": 227.415243,
+        "end": 228.075243,
+        "x": 741.5,
+        "y": 644,
+        "w": 140,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -30680,11 +33310,21 @@
         1
       ],
       "captionBox": {
-        "x": 223.5,
+        "x": 378.5,
         "y": 637,
-        "w": 833,
+        "w": 523,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 650,
+        "text": "something",
+        "start": 227.415243,
+        "end": 228.075243,
+        "x": 741.5,
+        "y": 644,
+        "w": 140,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -30888,12 +33528,13 @@
         2
       ],
       "captionBox": {
-        "x": 223.5,
+        "x": 378.5,
         "y": 637,
-        "w": 833,
+        "w": 523,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 2014,
       "reconstruction": true,
       "regional": false,
@@ -31096,11 +33737,21 @@
         2
       ],
       "captionBox": {
-        "x": 381,
+        "x": 464,
         "y": 637,
-        "w": 518,
+        "w": 352,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 652,
+        "text": "happened.",
+        "start": 229.345243,
+        "end": 229.865243,
+        "x": 656,
+        "y": 644,
+        "w": 140,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -31303,13 +33954,8 @@
         0,
         2
       ],
-      "captionBox": {
-        "x": 381,
-        "y": 637,
-        "w": 518,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "year": 2014,
       "reconstruction": true,
       "regional": false,
@@ -31511,13 +34157,8 @@
         0.2,
         -3.0138811855929677
       ],
-      "captionBox": {
-        "x": 381,
-        "y": 637,
-        "w": 518,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -31553,6 +34194,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 653,
+        "text": "The",
+        "start": 230.995243,
+        "end": 231.165243,
+        "x": 401,
+        "y": 644,
+        "w": 56,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -31582,11 +34233,21 @@
         -3.5
       ],
       "captionBox": {
-        "x": 490.5,
+        "x": 381,
         "y": 637,
-        "w": 299,
+        "w": 518,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 657,
+        "text": "the",
+        "start": 231.955243,
+        "end": 232.035243,
+        "x": 642,
+        "y": 644,
+        "w": 48,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -31617,11 +34278,21 @@
         -3.9861188144070323
       ],
       "captionBox": {
-        "x": 391,
+        "x": 490.5,
         "y": 637,
-        "w": 498,
+        "w": 299,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 661,
+        "text": "completely",
+        "start": 233.085243,
+        "end": 233.665243,
+        "x": 510.5,
+        "y": 644,
+        "w": 145,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -31652,11 +34323,21 @@
         10
       ],
       "captionBox": {
-        "x": 391,
+        "x": 490.5,
         "y": 637,
-        "w": 498,
+        "w": 299,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 661,
+        "text": "completely",
+        "start": 233.085243,
+        "end": 233.665243,
+        "x": 510.5,
+        "y": 644,
+        "w": 145,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -31866,6 +34547,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 665,
+        "text": "section",
+        "start": 234.435243,
+        "end": 234.895243,
+        "x": 436,
+        "y": 644,
+        "w": 99,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -32073,6 +34764,16 @@
         "w": 498,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 665,
+        "text": "section",
+        "start": 234.435243,
+        "end": 234.895243,
+        "x": 436,
+        "y": 644,
+        "w": 99,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -32282,6 +34983,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 672,
+        "text": "fourth-largest",
+        "start": 235.795243,
+        "end": 236.545243,
+        "x": 340.5,
+        "y": 644,
+        "w": 181,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -32490,6 +35201,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 672,
+        "text": "fourth-largest",
+        "start": 235.795243,
+        "end": 236.545243,
+        "x": 340.5,
+        "y": 644,
+        "w": 181,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -32525,6 +35246,16 @@
         "w": 639,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 675,
+        "text": "Earth",
+        "start": 236.985243,
+        "end": 237.345243,
+        "x": 613.5,
+        "y": 644,
+        "w": 74,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -32562,6 +35293,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 678,
+        "text": "desert.",
+        "start": 237.995243,
+        "end": 238.385243,
+        "x": 845.5,
+        "y": 644,
+        "w": 94,
+        "h": 34
+      },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -32598,6 +35339,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -32627,13 +35369,8 @@
         1,
         0
       ],
-      "captionBox": {
-        "x": 433.5,
-        "y": 637,
-        "w": 413,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -32695,6 +35432,16 @@
         "w": 413,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 683,
+        "text": "end",
+        "start": 239.655243,
+        "end": 239.895243,
+        "x": 693.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
@@ -32758,6 +35505,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 688,
+        "text": "Kazakhstan",
+        "start": 241.025243,
+        "end": 241.685243,
+        "x": 481.5,
+        "y": 644,
+        "w": 155,
+        "h": 34
+      },
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -32819,6 +35576,16 @@
         "w": 667,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 688,
+        "text": "Kazakhstan",
+        "start": 241.025243,
+        "end": 241.685243,
+        "x": 481.5,
+        "y": 644,
+        "w": 155,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -33028,6 +35795,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 688,
+        "text": "Kazakhstan",
+        "start": 241.025243,
+        "end": 241.685243,
+        "x": 481.5,
+        "y": 644,
+        "w": 155,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -33235,6 +36012,16 @@
         "w": 667,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 691,
+        "text": "different.",
+        "start": 242.265243,
+        "end": 242.655243,
+        "x": 834.5,
+        "y": 644,
+        "w": 119,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -33444,6 +36231,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 694,
+        "text": "attempting",
+        "start": 243.295243,
+        "end": 243.735243,
+        "x": 499.5,
+        "y": 644,
+        "w": 142,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -33652,6 +36449,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 694,
+        "text": "attempting",
+        "start": 243.295243,
+        "end": 243.735243,
+        "x": 499.5,
+        "y": 644,
+        "w": 142,
+        "h": 34
+      },
       "connectedSpillway": true,
       "gearTeeth": 12,
       "flowParticles": 250,
@@ -33713,6 +36520,16 @@
         "w": 579,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 699,
+        "text": "Aral",
+        "start": 244.805243,
+        "end": 245.055243,
+        "x": 851.5,
+        "y": 644,
+        "w": 58,
+        "h": 34
       },
       "connectedSpillway": true,
       "gearTeeth": 12,
@@ -33776,6 +36593,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 699,
+        "text": "Aral",
+        "start": 244.805243,
+        "end": 245.055243,
+        "x": 851.5,
+        "y": 644,
+        "w": 58,
+        "h": 34
+      },
       "connectedSpillway": true,
       "gearTeeth": 12,
       "flowParticles": 250,
@@ -33832,11 +36659,21 @@
         1
       ],
       "captionBox": {
-        "x": 218.5,
+        "x": 327.5,
         "y": 637,
-        "w": 843,
+        "w": 625,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 702,
+        "text": "country",
+        "start": 245.785243,
+        "end": 246.105243,
+        "x": 453.5,
+        "y": 644,
+        "w": 105,
+        "h": 34
       },
       "connectedSpillway": true,
       "gearTeeth": 12,
@@ -33894,11 +36731,21 @@
         1.0143552000000033
       ],
       "captionBox": {
-        "x": 218.5,
+        "x": 327.5,
         "y": 637,
-        "w": 843,
+        "w": 625,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 703,
+        "text": "focused",
+        "start": 246.105243,
+        "end": 246.515243,
+        "x": 556.5,
+        "y": 644,
+        "w": 109,
+        "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
@@ -33956,11 +36803,21 @@
         1.5
       ],
       "captionBox": {
-        "x": 218.5,
+        "x": 327.5,
         "y": 637,
-        "w": 843,
+        "w": 625,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 707,
+        "text": "smaller",
+        "start": 247.095243,
+        "end": 247.685243,
+        "x": 834.5,
+        "y": 644,
+        "w": 98,
+        "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
@@ -34018,12 +36875,13 @@
         1.962825
       ],
       "captionBox": {
-        "x": 218.5,
+        "x": 293,
         "y": 637,
-        "w": 843,
+        "w": 694,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -34080,12 +36938,13 @@
         1.9856447999999964
       ],
       "captionBox": {
-        "x": 218.5,
+        "x": 293,
         "y": 637,
-        "w": 843,
+        "w": 694,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -34142,12 +37001,13 @@
         0
       ],
       "captionBox": {
-        "x": 362,
+        "x": 293,
         "y": 637,
-        "w": 556,
+        "w": 694,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "connectedSpillway": true,
       "gearTeeth": 12,
       "flowParticles": 250,
@@ -34204,11 +37064,21 @@
         0
       ],
       "captionBox": {
-        "x": 362,
+        "x": 293,
         "y": 637,
-        "w": 556,
+        "w": 694,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 714,
+        "text": "World",
+        "start": 249.675243,
+        "end": 249.965243,
+        "x": 809,
+        "y": 644,
+        "w": 82,
+        "h": 34
       },
       "connectedSpillway": true,
       "gearTeeth": 12,
@@ -34266,11 +37136,21 @@
         0
       ],
       "captionBox": {
-        "x": 362,
+        "x": 463.5,
         "y": 637,
-        "w": 556,
+        "w": 353,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 717,
+        "text": "built",
+        "start": 250.705243,
+        "end": 251.005243,
+        "x": 504.5,
+        "y": 644,
+        "w": 61,
+        "h": 34
       },
       "connectedSpillway": true,
       "gearTeeth": 12,
@@ -34328,11 +37208,21 @@
         1
       ],
       "captionBox": {
-        "x": 362,
+        "x": 463.5,
         "y": 637,
-        "w": 556,
+        "w": 353,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 717,
+        "text": "built",
+        "start": 250.705243,
+        "end": 251.005243,
+        "x": 504.5,
+        "y": 644,
+        "w": 61,
+        "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
@@ -34390,11 +37280,21 @@
         1
       ],
       "captionBox": {
-        "x": 503.5,
+        "x": 463.5,
         "y": 637,
-        "w": 273,
+        "w": 353,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 720,
+        "text": "Dam.",
+        "start": 251.665243,
+        "end": 252.055243,
+        "x": 723.5,
+        "y": 644,
+        "w": 73,
+        "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
@@ -34452,11 +37352,21 @@
         1
       ],
       "captionBox": {
-        "x": 503.5,
+        "x": 463.5,
         "y": 637,
-        "w": 273,
+        "w": 353,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 720,
+        "text": "Dam.",
+        "start": 251.665243,
+        "end": 252.055243,
+        "x": 723.5,
+        "y": 644,
+        "w": 73,
+        "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
@@ -34520,6 +37430,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 723,
+        "text": "was",
+        "start": 252.705243,
+        "end": 252.925243,
+        "x": 531,
+        "y": 644,
+        "w": 59,
+        "h": 34
+      },
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -34581,6 +37501,16 @@
         "w": 482,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 724,
+        "text": "to",
+        "start": 252.925243,
+        "end": 253.015243,
+        "x": 588,
+        "y": 644,
+        "w": 33,
+        "h": 34
       },
       "connectedSpillway": true,
       "gearTeeth": 12,
@@ -34644,6 +37574,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 729,
+        "text": "Sea's",
+        "start": 253.945243,
+        "end": 254.245243,
+        "x": 354,
+        "y": 644,
+        "w": 75,
+        "h": 34
+      },
       "connectedSpillway": true,
       "gearTeeth": 12,
       "flowParticles": 250,
@@ -34705,6 +37645,16 @@
         "w": 612,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 732,
+        "text": "draining",
+        "start": 254.775243,
+        "end": 255.085243,
+        "x": 569,
+        "y": 644,
+        "w": 109,
+        "h": 34
       },
       "connectedSpillway": true,
       "gearTeeth": 12,
@@ -34768,6 +37718,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 733,
+        "text": "away",
+        "start": 255.085243,
+        "end": 255.495243,
+        "x": 676,
+        "y": 644,
+        "w": 74,
+        "h": 34
+      },
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -34829,6 +37789,16 @@
         "w": 612,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 734,
+        "text": "into",
+        "start": 255.495243,
+        "end": 255.675243,
+        "x": 748,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
@@ -34892,6 +37862,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 737,
+        "text": "larger",
+        "start": 256.025243,
+        "end": 256.385243,
+        "x": 501,
+        "y": 644,
+        "w": 80,
+        "h": 34
+      },
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -34954,6 +37934,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -35010,12 +37991,13 @@
         -0.025033777259481478
       ],
       "captionBox": {
-        "x": 374.5,
+        "x": 481,
         "y": 637,
-        "w": 531,
+        "w": 318,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
@@ -35077,6 +38059,16 @@
         "w": 531,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 742,
+        "text": "time,",
+        "start": 257.735243,
+        "end": 257.995243,
+        "x": 502.5,
+        "y": 644,
+        "w": 69,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -35140,6 +38132,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 744,
+        "text": "plan",
+        "start": 258.355243,
+        "end": 258.755243,
+        "x": 615.5,
+        "y": 644,
+        "w": 61,
+        "h": 34
+      },
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
@@ -35201,6 +38203,16 @@
         "w": 531,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 745,
+        "text": "actually",
+        "start": 258.755243,
+        "end": 259.235243,
+        "x": 674.5,
+        "y": 644,
+        "w": 105,
+        "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
@@ -35264,6 +38276,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 745,
+        "text": "actually",
+        "start": 258.755243,
+        "end": 259.235243,
+        "x": 674.5,
+        "y": 644,
+        "w": 105,
+        "h": 34
+      },
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -35326,6 +38348,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 746,
+        "text": "worked.",
+        "start": 259.235243,
+        "end": 259.645243,
+        "x": 777.5,
+        "y": 644,
+        "w": 108,
+        "h": 34
+      },
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -35382,6 +38414,7 @@
         1.9749662227405196
       ],
       "captionBox": null,
+      "captionWord": null,
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
@@ -35443,6 +38476,16 @@
         "w": 526,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 747,
+        "text": "Water",
+        "start": 260.176718,
+        "end": 260.476718,
+        "x": 397,
+        "y": 644,
+        "w": 83,
+        "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
@@ -35506,6 +38549,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 750,
+        "text": "in",
+        "start": 261.306718,
+        "end": 261.386718,
+        "x": 614,
+        "y": 644,
+        "w": 30,
+        "h": 34
+      },
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
@@ -35568,6 +38621,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
@@ -35630,6 +38684,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 1,
       "working": true,
       "boatKeel": -0.5068253370589446,
@@ -35712,7 +38767,14 @@
         1.393722029872275,
         -2
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 377,
+        "y": 637,
+        "w": 526,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": null,
       "water": 1,
       "working": true,
       "boatKeel": -0.5066045927170102,
@@ -35802,6 +38864,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "water": 1,
       "working": true,
       "boatKeel": -0.479839701964359,
@@ -35890,6 +38953,16 @@
         "w": 610,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 759,
+        "text": "returning,",
+        "start": 264.426718,
+        "end": 264.896718,
+        "x": 642,
+        "y": 644,
+        "w": 129,
+        "h": 34
       },
       "water": 1,
       "working": true,
@@ -35980,6 +39053,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 759,
+        "text": "returning,",
+        "start": 264.426718,
+        "end": 264.896718,
+        "x": 642,
+        "y": 644,
+        "w": 129,
+        "h": 34
+      },
       "conveyorRollers": 31,
       "fishMoving": 16,
       "closed": false,
@@ -36042,6 +39125,16 @@
         "w": 423,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 764,
+        "text": "fishing",
+        "start": 265.716718,
+        "end": 266.046718,
+        "x": 494.5,
+        "y": 644,
+        "w": 91,
+        "h": 34
       },
       "conveyorRollers": 31,
       "fishMoving": 16,
@@ -36106,6 +39199,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 764,
+        "text": "fishing",
+        "start": 265.716718,
+        "end": 266.046718,
+        "x": 494.5,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
       "conveyorRollers": 31,
       "fishMoving": 16,
       "closed": false,
@@ -36169,6 +39272,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "conveyorRollers": 31,
       "fishMoving": 16,
       "closed": false,
@@ -36226,12 +39330,13 @@
         10
       ],
       "captionBox": {
-        "x": 457,
+        "x": 428.5,
         "y": 637,
-        "w": 366,
+        "w": 423,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -36439,6 +39544,16 @@
         "w": 366,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 771,
+        "text": "restoration.",
+        "start": 267.956718,
+        "end": 268.636718,
+        "x": 652,
+        "y": 644,
+        "w": 151,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -36648,6 +39763,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 774,
+        "text": "Aral",
+        "start": 269.406718,
+        "end": 269.696718,
+        "x": 468.5,
+        "y": 644,
+        "w": 58,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -36855,6 +39980,16 @@
         "w": 727,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 774,
+        "text": "Aral",
+        "start": 269.406718,
+        "end": 269.696718,
+        "x": 468.5,
+        "y": 644,
+        "w": 58,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -37064,6 +40199,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 775,
+        "text": "Sea",
+        "start": 269.696718,
+        "end": 269.976718,
+        "x": 524.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 17,
@@ -37099,6 +40244,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -37134,6 +40280,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 783,
+        "text": "seabed",
+        "start": 272.066718,
+        "end": 272.506718,
+        "x": 570.5,
+        "y": 644,
+        "w": 99,
+        "h": 34
+      },
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 11,
@@ -37168,6 +40324,16 @@
         "w": 491,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 783,
+        "text": "seabed",
+        "start": 272.066718,
+        "end": 272.506718,
+        "x": 570.5,
+        "y": 644,
+        "w": 99,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -37377,6 +40543,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 786,
+        "text": "desert.",
+        "start": 272.956718,
+        "end": 273.346718,
+        "x": 771.5,
+        "y": 644,
+        "w": 94,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": false,
@@ -37584,6 +40760,16 @@
         "w": 462,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 787,
+        "text": "But",
+        "start": 273.566718,
+        "end": 273.706718,
+        "x": 429,
+        "y": 644,
+        "w": 50,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -37793,6 +40979,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 793,
+        "text": "one",
+        "start": 274.786718,
+        "end": 274.996718,
+        "x": 740,
+        "y": 644,
+        "w": 55,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": false,
@@ -38001,6 +41197,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 794,
+        "text": "part",
+        "start": 274.996718,
+        "end": 275.316718,
+        "x": 793,
+        "y": 644,
+        "w": 58,
+        "h": 34
+      },
       "enclosedRoom": true,
       "windowCurtains": 6,
       "drawCalls": 53,
@@ -38061,6 +41267,16 @@
         "w": 457,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 799,
+        "text": "be",
+        "start": 276.196718,
+        "end": 276.356718,
+        "x": 688.5,
+        "y": 644,
+        "w": 39,
+        "h": 34
       },
       "enclosedRoom": true,
       "windowCurtains": 6,
@@ -38123,6 +41339,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 800,
+        "text": "reversed.",
+        "start": 276.356718,
+        "end": 276.876718,
+        "x": 725.5,
+        "y": 644,
+        "w": 123,
+        "h": 34
+      },
       "enclosedRoom": true,
       "windowCurtains": 6,
       "drawCalls": 53,
@@ -38178,12 +41404,13 @@
         -1
       ],
       "captionBox": {
-        "x": 411.5,
+        "x": 379.5,
         "y": 637,
-        "w": 457,
+        "w": 521,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "enclosedRoom": true,
       "windowCurtains": 6,
       "drawCalls": 51,
@@ -38245,6 +41472,7 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "cartographicGlobe": true,
       "drawCalls": 16,
       "triangles": 23744,
@@ -38279,6 +41507,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 807,
+        "text": "warning",
+        "start": 278.796718,
+        "end": 279.186718,
+        "x": 687.5,
+        "y": 644,
+        "w": 109,
+        "h": 34
+      },
       "cartographicGlobe": true,
       "drawCalls": 16,
       "triangles": 23744,
@@ -38306,7 +41544,23 @@
         0,
         0
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 510,
+        "y": 637,
+        "w": 260,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": {
+        "index": 809,
+        "text": "even",
+        "start": 279.786718,
+        "end": 280.106718,
+        "x": 530,
+        "y": 644,
+        "w": 67,
+        "h": 34
+      },
       "cartographicGlobe": true,
       "drawCalls": 16,
       "triangles": 23744,
@@ -38341,6 +41595,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 811,
+        "text": "space.",
+        "start": 280.276718,
+        "end": 280.816718,
+        "x": 660,
+        "y": 644,
+        "w": 90,
+        "h": 34
+      },
       "cartographicGlobe": true,
       "drawCalls": 16,
       "triangles": 23744,
@@ -38374,6 +41638,16 @@
         "w": 260,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 811,
+        "text": "space.",
+        "start": 280.276718,
+        "end": 280.816718,
+        "x": 660,
+        "y": 644,
+        "w": 90,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -38583,6 +41857,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 814,
+        "text": "where",
+        "start": 281.526718,
+        "end": 281.676718,
+        "x": 502.5,
+        "y": 644,
+        "w": 86,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -38785,11 +42069,21 @@
         10
       ],
       "captionBox": {
-        "x": 384.5,
+        "x": 383.5,
         "y": 637,
-        "w": 511,
+        "w": 513,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 820,
+        "text": "sacrificed",
+        "start": 282.906718,
+        "end": 283.716718,
+        "x": 403.5,
+        "y": 644,
+        "w": 129,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -38999,6 +42293,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 820,
+        "text": "sacrificed",
+        "start": 282.906718,
+        "end": 283.716718,
+        "x": 403.5,
+        "y": 644,
+        "w": 129,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": false,
@@ -39206,6 +42510,16 @@
         "w": 513,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 820,
+        "text": "sacrificed",
+        "start": 282.906718,
+        "end": 283.716718,
+        "x": 403.5,
+        "y": 644,
+        "w": 129,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -39415,6 +42729,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 823,
+        "text": "crops",
+        "start": 284.026718,
+        "end": 284.416718,
+        "x": 631.5,
+        "y": 644,
+        "w": 79,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": false,
@@ -39617,6 +42941,7 @@
         -2
       ],
       "captionBox": null,
+      "captionWord": null,
       "year": 2014,
       "reconstruction": true,
       "regional": false,
@@ -39818,13 +43143,8 @@
         1,
         -2.955411898806828
       ],
-      "captionBox": {
-        "x": 470,
-        "y": 637,
-        "w": 340,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 66,
@@ -39879,13 +43199,8 @@
         1,
         -1.5
       ],
-      "captionBox": {
-        "x": 285,
-        "y": 637,
-        "w": 710,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 60,
@@ -39941,11 +43256,21 @@
         -1.3218008118414013
       ],
       "captionBox": {
-        "x": 285,
+        "x": 379,
         "y": 637,
-        "w": 710,
+        "w": 522,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 831,
+        "text": "Nobody",
+        "start": 286.966718,
+        "end": 287.386718,
+        "x": 399,
+        "y": 644,
+        "w": 107,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -40002,11 +43327,21 @@
         -0.044588101193172136
       ],
       "captionBox": {
-        "x": 285,
+        "x": 379,
         "y": 637,
-        "w": 710,
+        "w": 522,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 834,
+        "text": "drain",
+        "start": 287.806718,
+        "end": 288.086718,
+        "x": 634,
+        "y": 644,
+        "w": 71,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -40063,11 +43398,21 @@
         3.0151301355882816
       ],
       "captionBox": {
-        "x": 285,
+        "x": 379,
         "y": 637,
-        "w": 710,
+        "w": 522,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 835,
+        "text": "the",
+        "start": 288.086718,
+        "end": 288.166718,
+        "x": 703,
+        "y": 644,
+        "w": 48,
+        "h": 34
       },
       "gateLift": 1,
       "canalConnected": true,
@@ -40125,11 +43470,21 @@
         3.5
       ],
       "captionBox": {
-        "x": 285,
+        "x": 317.5,
         "y": 637,
-        "w": 710,
+        "w": 645,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 840,
+        "text": "machine.",
+        "start": 289.036718,
+        "end": 289.486718,
+        "x": 405.5,
+        "y": 644,
+        "w": 122,
+        "h": 34
       },
       "gateLift": 1,
       "canalConnected": true,
@@ -40187,11 +43542,21 @@
         3.984869864411718
       ],
       "captionBox": {
-        "x": 340.5,
+        "x": 317.5,
         "y": 637,
-        "w": 599,
+        "w": 645,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 842,
+        "text": "needed",
+        "start": 290.186718,
+        "end": 290.446718,
+        "x": 630.5,
+        "y": 644,
+        "w": 101,
+        "h": 34
       },
       "gateLift": 1,
       "canalConnected": true,
@@ -40249,11 +43614,21 @@
         -3.012333429004885
       ],
       "captionBox": {
-        "x": 340.5,
+        "x": 317.5,
         "y": 637,
-        "w": 599,
+        "w": 645,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 843,
+        "text": "to",
+        "start": 290.446718,
+        "end": 290.536718,
+        "x": 729.5,
+        "y": 644,
+        "w": 33,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -40284,11 +43659,21 @@
         -3.0148627003977237
       ],
       "captionBox": {
-        "x": 340.5,
+        "x": 317.5,
         "y": 637,
-        "w": 599,
+        "w": 645,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 843,
+        "text": "to",
+        "start": 290.446718,
+        "end": 290.536718,
+        "x": 729.5,
+        "y": 644,
+        "w": 33,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -40319,11 +43704,21 @@
         -3.4999999999999867
       ],
       "captionBox": {
-        "x": 340.5,
+        "x": 342,
         "y": 637,
-        "w": 599,
+        "w": 596,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 847,
+        "text": "explosives.",
+        "start": 291.206718,
+        "end": 291.856718,
+        "x": 362,
+        "y": 644,
+        "w": 144,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -40354,11 +43749,21 @@
         -3.9851372996022763
       ],
       "captionBox": {
-        "x": 340.5,
+        "x": 342,
         "y": 637,
-        "w": 599,
+        "w": 596,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 850,
+        "text": "took",
+        "start": 292.466718,
+        "end": 292.946718,
+        "x": 562,
+        "y": 644,
+        "w": 64,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -40389,11 +43794,21 @@
         0.9394794576468732
       ],
       "captionBox": {
-        "x": 385.5,
+        "x": 342,
         "y": 637,
-        "w": 509,
+        "w": 596,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 850,
+        "text": "took",
+        "start": 292.466718,
+        "end": 292.946718,
+        "x": 562,
+        "y": 644,
+        "w": 64,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -40450,11 +43865,21 @@
         -0.8789911065753024
       ],
       "captionBox": {
-        "x": 385.5,
+        "x": 342,
         "y": 637,
-        "w": 509,
+        "w": 596,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 854,
+        "text": "rivers",
+        "start": 293.636718,
+        "end": 294.106718,
+        "x": 841,
+        "y": 644,
+        "w": 77,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -40511,11 +43936,21 @@
         -1
       ],
       "captionBox": {
-        "x": 385.5,
+        "x": 342,
         "y": 637,
-        "w": 509,
+        "w": 596,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 854,
+        "text": "rivers",
+        "start": 293.636718,
+        "end": 294.106718,
+        "x": 841,
+        "y": 644,
+        "w": 77,
+        "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
@@ -40572,12 +44007,13 @@
         -2.939479457646873
       ],
       "captionBox": {
-        "x": 385.5,
+        "x": 516.5,
         "y": 637,
-        "w": 509,
+        "w": 247,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 68,
@@ -40632,13 +44068,8 @@
         0.007565067794140851,
         0.015130135588281702
       ],
-      "captionBox": {
-        "x": 385.5,
-        "y": 637,
-        "w": 509,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
@@ -40695,11 +44126,21 @@
         0.5
       ],
       "captionBox": {
-        "x": 544,
+        "x": 406.5,
         "y": 637,
-        "w": 192,
+        "w": 467,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 862,
+        "text": "vanish",
+        "start": 296.016718,
+        "end": 296.456718,
+        "x": 633.5,
+        "y": 644,
+        "w": 90,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -40757,11 +44198,21 @@
         0.9607522962530981
       ],
       "captionBox": {
-        "x": 406.5,
+        "x": 327,
         "y": 637,
-        "w": 467,
+        "w": 626,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 865,
+        "text": "disappeared",
+        "start": 297.356718,
+        "end": 297.936718,
+        "x": 369,
+        "y": 644,
+        "w": 162,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -40819,11 +44270,21 @@
         0.9848698644117182
       ],
       "captionBox": {
-        "x": 406.5,
+        "x": 327,
         "y": 637,
-        "w": 467,
+        "w": 626,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 865,
+        "text": "disappeared",
+        "start": 297.356718,
+        "end": 297.936718,
+        "x": 369,
+        "y": 644,
+        "w": 162,
+        "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
@@ -40881,11 +44342,21 @@
         0
       ],
       "captionBox": {
-        "x": 406.5,
+        "x": 327,
         "y": 637,
-        "w": 467,
+        "w": 626,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 865,
+        "text": "disappeared",
+        "start": 297.356718,
+        "end": 297.936718,
+        "x": 369,
+        "y": 644,
+        "w": 162,
+        "h": 34
       },
       "gateLift": 1,
       "canalConnected": true,
@@ -40943,12 +44414,13 @@
         0
       ],
       "captionBox": {
-        "x": 300.5,
+        "x": 327,
         "y": 637,
-        "w": 679,
+        "w": 626,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "gateLift": 1,
       "canalConnected": true,
       "cottonRows": 11,
@@ -41005,11 +44477,21 @@
         0
       ],
       "captionBox": {
-        "x": 300.5,
+        "x": 327,
         "y": 637,
-        "w": 679,
+        "w": 626,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 870,
+        "text": "project,",
+        "start": 299.776718,
+        "end": 300.326718,
+        "x": 831,
+        "y": 644,
+        "w": 102,
+        "h": 34
       },
       "gateLift": 1,
       "canalConnected": true,
@@ -41067,11 +44549,21 @@
         10
       ],
       "captionBox": {
-        "x": 300.5,
+        "x": 327,
         "y": 637,
-        "w": 679,
+        "w": 626,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 870,
+        "text": "project,",
+        "start": 299.776718,
+        "end": 300.326718,
+        "x": 831,
+        "y": 644,
+        "w": 102,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -41275,11 +44767,21 @@
         10
       ],
       "captionBox": {
-        "x": 300.5,
+        "x": 592.5,
         "y": 637,
-        "w": 679,
+        "w": 95,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 871,
+        "text": "and",
+        "start": 300.926718,
+        "end": 301.296718,
+        "x": 612.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -41483,11 +44985,21 @@
         10
       ],
       "captionBox": {
-        "x": 300.5,
+        "x": 592.5,
         "y": 637,
-        "w": 679,
+        "w": 95,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 871,
+        "text": "and",
+        "start": 300.926718,
+        "end": 301.296718,
+        "x": 612.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
       },
       "year": 2014,
       "reconstruction": true,
@@ -41697,6 +45209,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 873,
+        "text": "year",
+        "start": 302.016718,
+        "end": 302.366718,
+        "x": 576.5,
+        "y": 644,
+        "w": 62,
+        "h": 34
+      },
       "year": 2014,
       "reconstruction": true,
       "regional": true,
@@ -41905,6 +45427,16 @@
         "h": 55,
         "rows": 1
       },
+      "captionWord": {
+        "index": 874,
+        "text": "at",
+        "start": 302.366718,
+        "end": 302.596718,
+        "x": 636.5,
+        "y": 644,
+        "w": 32,
+        "h": 34
+      },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -41960,6 +45492,7 @@
         0
       ],
       "captionBox": null,
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -42015,6 +45548,7 @@
         0
       ],
       "captionBox": null,
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -42070,6 +45604,7 @@
         0
       ],
       "captionBox": null,
+      "captionWord": null,
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
       "drawCalls": 69,
@@ -42124,13 +45659,8 @@
         1,
         0
       ],
-      "captionBox": {
-        "x": 300,
-        "y": 637,
-        "w": 680,
-        "h": 55,
-        "rows": 1
-      },
+      "captionBox": null,
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -42161,12 +45691,13 @@
         0
       ],
       "captionBox": {
-        "x": 300,
+        "x": 369,
         "y": 637,
-        "w": 680,
+        "w": 542,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "exposedRibs": 12,
       "anchorChainLinks": 18,
       "water": 0,
@@ -42197,11 +45728,21 @@
         0
       ],
       "captionBox": {
-        "x": 300,
+        "x": 369,
         "y": 637,
-        "w": 680,
+        "w": 542,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 883,
+        "text": "stranded",
+        "start": 306.536718,
+        "end": 307.196718,
+        "x": 744,
+        "y": 644,
+        "w": 119,
+        "h": 34
       },
       "exposedRibs": 12,
       "anchorChainLinks": 18,
@@ -42233,11 +45774,21 @@
         -1.9819468749999958
       ],
       "captionBox": {
-        "x": 300,
+        "x": 369,
         "y": 637,
-        "w": 680,
+        "w": 542,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 883,
+        "text": "stranded",
+        "start": 306.536718,
+        "end": 307.196718,
+        "x": 744,
+        "y": 644,
+        "w": 119,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -42268,12 +45819,13 @@
         -1.5
       ],
       "captionBox": {
-        "x": 300,
+        "x": 365,
         "y": 637,
-        "w": 680,
+        "w": 550,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -42303,12 +45855,13 @@
         -1.3808865017361218
       ],
       "captionBox": {
-        "x": 434,
+        "x": 365,
         "y": 637,
-        "w": 412,
+        "w": 550,
         "h": 55,
         "rows": 1
       },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
       "drawCalls": 12,
@@ -42338,11 +45891,21 @@
         -1.0180531250000042
       ],
       "captionBox": {
-        "x": 434,
+        "x": 365,
         "y": 637,
-        "w": 412,
+        "w": 550,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 889,
+        "text": "sea",
+        "start": 308.266718,
+        "end": 308.776718,
+        "x": 601,
+        "y": 644,
+        "w": 52,
+        "h": 34
       },
       "dryChannels": 5,
       "water": 0,
@@ -42373,11 +45936,21 @@
         -1.9819468749999958
       ],
       "captionBox": {
-        "x": 434,
+        "x": 365,
         "y": 637,
-        "w": 412,
+        "w": 550,
         "h": 55,
         "rows": 1
+      },
+      "captionWord": {
+        "index": 890,
+        "text": "became",
+        "start": 308.776718,
+        "end": 309.286718,
+        "x": 651,
+        "y": 644,
+        "w": 108,
+        "h": 34
       },
       "water": 0,
       "working": false,
@@ -42410,7 +45983,14 @@
         1.55,
         -1.5
       ],
-      "captionBox": null,
+      "captionBox": {
+        "x": 365,
+        "y": 637,
+        "w": 550,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -42443,6 +46023,7 @@
         -1.0180531250000042
       ],
       "captionBox": null,
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -42475,6 +46056,7 @@
         -1.014968532986118
       ],
       "captionBox": null,
+      "captionWord": null,
       "water": 0,
       "working": false,
       "boatKeel": -0.04,
@@ -42737,6 +46319,396 @@
     }
   ],
   "scope": "Automated sampled-state, seek and controls checks plus representative stills; not every-frame visual approval or full human audio listening.",
+  "wordChecks": [
+    {
+      "t": 0.646667,
+      "text": "fishing",
+      "actual": {
+        "index": 1,
+        "text": "fishing",
+        "start": 0.471667,
+        "end": 0.821667,
+        "x": 441,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
+      "expected": {
+        "index": 1,
+        "text": "fishing",
+        "start": 0.471667,
+        "end": 0.821667,
+        "take": 1,
+        "sample": 0.646667
+      },
+      "box": {
+        "index": 1,
+        "text": "fishing",
+        "start": 0.471667,
+        "end": 0.821667,
+        "x": 441,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
+      "pixels": {
+        "samples": 3094,
+        "highlight": 2240
+      },
+      "pixelMatch": true
+    },
+    {
+      "t": 0.9816670000000001,
+      "text": "boat",
+      "actual": {
+        "index": 2,
+        "text": "boat",
+        "start": 0.821667,
+        "end": 1.141667,
+        "x": 530,
+        "y": 644,
+        "w": 64,
+        "h": 34
+      },
+      "expected": {
+        "index": 2,
+        "text": "boat",
+        "start": 0.821667,
+        "end": 1.141667,
+        "take": 1,
+        "sample": 0.9816670000000001
+      },
+      "box": {
+        "index": 2,
+        "text": "boat",
+        "start": 0.821667,
+        "end": 1.141667,
+        "x": 530,
+        "y": 644,
+        "w": 64,
+        "h": 34
+      },
+      "pixels": {
+        "samples": 2176,
+        "highlight": 1629
+      },
+      "pixelMatch": true
+    },
+    {
+      "t": 1.221667,
+      "text": "is",
+      "actual": {
+        "index": 3,
+        "text": "is",
+        "start": 1.141667,
+        "end": 1.301667,
+        "x": 592,
+        "y": 644,
+        "w": 28,
+        "h": 34
+      },
+      "expected": {
+        "index": 3,
+        "text": "is",
+        "start": 1.141667,
+        "end": 1.301667,
+        "take": 1,
+        "sample": 1.221667
+      },
+      "box": {
+        "index": 3,
+        "text": "is",
+        "start": 1.141667,
+        "end": 1.301667,
+        "x": 592,
+        "y": 644,
+        "w": 28,
+        "h": 34
+      },
+      "pixels": {
+        "samples": 952,
+        "highlight": 723
+      },
+      "pixelMatch": true
+    },
+    {
+      "t": 1.4816669999999998,
+      "text": "sitting",
+      "actual": {
+        "index": 4,
+        "text": "sitting",
+        "start": 1.301667,
+        "end": 1.661667,
+        "x": 618,
+        "y": 644,
+        "w": 83,
+        "h": 34
+      },
+      "expected": {
+        "index": 4,
+        "text": "sitting",
+        "start": 1.301667,
+        "end": 1.661667,
+        "take": 1,
+        "sample": 1.4816669999999998
+      },
+      "box": {
+        "index": 4,
+        "text": "sitting",
+        "start": 1.301667,
+        "end": 1.661667,
+        "x": 618,
+        "y": 644,
+        "w": 83,
+        "h": 34
+      },
+      "pixels": {
+        "samples": 2822,
+        "highlight": 2024
+      },
+      "pixelMatch": true
+    },
+    {
+      "t": 2.0066669999999998,
+      "text": "middle",
+      "actual": {
+        "index": 7,
+        "text": "middle",
+        "start": 1.821667,
+        "end": 2.191667,
+        "x": 773,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
+      "expected": {
+        "index": 7,
+        "text": "middle",
+        "start": 1.821667,
+        "end": 2.191667,
+        "take": 1,
+        "sample": 2.0066669999999998
+      },
+      "box": {
+        "index": 7,
+        "text": "middle",
+        "start": 1.821667,
+        "end": 2.191667,
+        "x": 773,
+        "y": 644,
+        "w": 91,
+        "h": 34
+      },
+      "pixels": {
+        "samples": 3094,
+        "highlight": 2238
+      },
+      "pixelMatch": true
+    },
+    {
+      "t": 2.521667,
+      "text": "desert.",
+      "actual": {
+        "index": 10,
+        "text": "desert.",
+        "start": 2.341667,
+        "end": 2.701667,
+        "x": 619,
+        "y": 644,
+        "w": 94,
+        "h": 34
+      },
+      "expected": {
+        "index": 10,
+        "text": "desert.",
+        "start": 2.341667,
+        "end": 2.701667,
+        "take": 1,
+        "sample": 2.521667
+      },
+      "box": {
+        "index": 10,
+        "text": "desert.",
+        "start": 2.341667,
+        "end": 2.701667,
+        "x": 619,
+        "y": 644,
+        "w": 94,
+        "h": 34
+      },
+      "pixels": {
+        "samples": 3196,
+        "highlight": 2420
+      },
+      "pixelMatch": true
+    },
+    {
+      "t": 3.126667,
+      "text": "Not",
+      "actual": {
+        "index": 11,
+        "text": "Not",
+        "start": 3.001667,
+        "end": 3.251667,
+        "x": 613.5,
+        "y": 644,
+        "w": 53,
+        "h": 34
+      },
+      "expected": {
+        "index": 11,
+        "text": "Not",
+        "start": 3.001667,
+        "end": 3.251667,
+        "take": 1,
+        "sample": 3.126667
+      },
+      "box": {
+        "index": 11,
+        "text": "Not",
+        "start": 3.001667,
+        "end": 3.251667,
+        "x": 613.5,
+        "y": 644,
+        "w": 53,
+        "h": 34
+      },
+      "pixels": {
+        "samples": 1802,
+        "highlight": 1322
+      },
+      "pixelMatch": true
+    },
+    {
+      "t": 4.041667,
+      "text": "beside",
+      "actual": {
+        "index": 12,
+        "text": "beside",
+        "start": 3.871667,
+        "end": 4.211667,
+        "x": 539.5,
+        "y": 644,
+        "w": 90,
+        "h": 34
+      },
+      "expected": {
+        "index": 12,
+        "text": "beside",
+        "start": 3.871667,
+        "end": 4.211667,
+        "take": 1,
+        "sample": 4.041667
+      },
+      "box": {
+        "index": 12,
+        "text": "beside",
+        "start": 3.871667,
+        "end": 4.211667,
+        "x": 539.5,
+        "y": 644,
+        "w": 90,
+        "h": 34
+      },
+      "pixels": {
+        "samples": 3060,
+        "highlight": 2203
+      },
+      "pixelMatch": true
+    }
+  ],
+  "silentChecks": [
+    {
+      "t": 2.851667,
+      "captionWord": null,
+      "captionBox": {
+        "x": 547,
+        "y": 637,
+        "w": 186,
+        "h": 55,
+        "rows": 1
+      },
+      "pixel": null
+    },
+    {
+      "t": 3.561667,
+      "captionWord": null,
+      "captionBox": null,
+      "pixel": null
+    },
+    {
+      "t": 4.786667,
+      "captionWord": null,
+      "captionBox": {
+        "x": 519.5,
+        "y": 637,
+        "w": 241,
+        "h": 55,
+        "rows": 1
+      },
+      "pixel": null
+    },
+    {
+      "t": 5.306667,
+      "captionWord": null,
+      "captionBox": {
+        "x": 479.5,
+        "y": 637,
+        "w": 321,
+        "h": 55,
+        "rows": 1
+      },
+      "pixel": null
+    },
+    {
+      "t": 6.441667,
+      "captionWord": null,
+      "captionBox": {
+        "x": 479.5,
+        "y": 637,
+        "w": 321,
+        "h": 55,
+        "rows": 1
+      },
+      "pixel": null
+    },
+    {
+      "t": 7.7016670000000005,
+      "captionWord": null,
+      "captionBox": {
+        "x": 371.5,
+        "y": 637,
+        "w": 537,
+        "h": 55,
+        "rows": 1
+      },
+      "pixel": null
+    },
+    {
+      "t": 9.046667,
+      "captionWord": null,
+      "captionBox": {
+        "x": 526,
+        "y": 637,
+        "w": 228,
+        "h": 55,
+        "rows": 1
+      },
+      "pixel": null
+    },
+    {
+      "t": 10.076667,
+      "captionWord": null,
+      "captionBox": {
+        "x": 526,
+        "y": 637,
+        "w": 228,
+        "h": 55,
+        "rows": 1
+      },
+      "pixel": null
+    }
+  ],
   "motion": [
     {
       "start": 96,
@@ -42758,8 +46730,8 @@
     }
   ],
   "play": {
-    "time": 51.477132,
-    "audio": 51.551286,
+    "time": 51.563655,
+    "audio": 51.575362,
     "paused": false,
     "duration": 310.791667
   },
@@ -43019,175 +46991,11 @@
   "sceneCount": 17,
   "maxShotSeconds": 2.6666666666666856,
   "sampleCount": 489,
-  "success": true,
-  "initialValidation": {
-    "success": false,
-    "issues": [
-      {
-        "t": 2.175,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 3.2083333333333335,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 3.5,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 4.241666666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 6.466666666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 7,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 7.625,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 8.783333333333333,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 11.3,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 12.458333333333332,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 13.616666666666665,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 16.133333333333333,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 17.291666666666664,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 17.5,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 18.45,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 18.55,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 19.708333333333336,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 20.866666666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 20.96666666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 21,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 22.083333333333336,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 23.2,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 23.3,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 24.395833333333336,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 24.5,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 25.491666666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 27.925,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 28,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 29.020833333333336,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 30.116666666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 30.21666666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 31.333333333333336,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 31.5,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 32.45,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 304.8416666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 305.7916666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 306.7416666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 306.8416666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 307.7916666666667,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 308,
-        "error": "opening/ending not remote desert"
-      },
-      {
-        "t": 308.7416666666667,
-        "error": "opening/ending not remote desert"
-      }
-    ],
-    "reason": "Revision-1 remoteDesert heuristic was incorrectly applied to new wreck/delta scenes. All recorded samples re-evaluated with scene-scoped validator; no runtime source changed for this correction."
-  }
+  "wordAlignment": {
+    "words": 893,
+    "phrases": 144,
+    "exact": true,
+    "narrationSha256": true
+  },
+  "success": true
 }

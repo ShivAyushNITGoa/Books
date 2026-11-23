@@ -24,6 +24,35 @@ try{
   report.samples.push(frame);if(report.samples.length%40===0)console.log('Checked',report.samples.length,'states');
   report.issues.push(...frameIssues(frame));
  }
+ // Direct canvas checks for the current-word highlight, active and silent states.
+ const wordData=await page.evaluate(()=>window.narration.wordCaptions);
+ report.wordChecks=[];
+ const active=wordData.words.filter(w=>w.end-w.start>.14).slice(0,8).map(w=>({...w,sample:(w.start+w.end)/2}));
+ for(const word of active){
+  const check=await page.evaluate((w)=>{
+   window.setT(w.sample);const frame=window.frameInfo;
+   const ctx=document.querySelector('#film').getContext('2d');
+   const bx=Math.round(frame.captionWord.x),by=Math.round(frame.captionWord.y),bw=Math.round(frame.captionWord.w),bh=Math.round(frame.captionWord.h);
+   const px=ctx.getImageData(bx,by,bw,bh).data;let highlight=0,samples=0;
+   for(let j=0;j<px.length;j+=4){samples++;if(px[j]>200&&px[j+1]>150&&px[j+2]<160)highlight++;}
+   return {t:w.sample,text:frame.captionWord?.text,actual:frame.captionWord,expected:w,box:frame.captionWord,pixels:{samples,highlight},pixelMatch:highlight>samples*.35};
+  },word);
+  report.wordChecks.push(check);
+  if(check.text!==word.text||check.pixelMatch!==true)report.issues.push({error:'word highlight render failure',...check});
+ }
+ report.silentChecks=[];
+ for(let i=1;i<wordData.words.length;i++){
+  const before=wordData.words[i-1],next=wordData.words[i];
+  if(next.start-before.end<.18)continue;
+  const sample=(before.end+next.start)/2;
+  const check=await page.evaluate(t=>{window.setT(t);const frame=window.frameInfo;
+   const ctx=document.querySelector('#film').getContext('2d');
+   return {t,captionWord:frame.captionWord,captionBox:frame.captionBox,
+    pixel:frame.captionWord?[...ctx.getImageData(Math.round(frame.captionWord.x+frame.captionWord.w/2),Math.round(frame.captionWord.y+frame.captionWord.h/2),1,1).data]:null};},sample);
+  report.silentChecks.push(check);
+  if(check.captionWord)report.issues.push({error:'stale word highlight in pause',...check});
+  if(report.silentChecks.length>=8)break;
+ }
  const representatives=[...new Set([
  ...shots.filter((s,i)=>!shots.slice(0,i).some(p=>p.scene===s.scene)).map(s=>(s.start+s.end)/2),
  ...shots.filter(s=>s.comparison).map(s=>(s.start+s.end)/2),
@@ -68,8 +97,9 @@ try{
  report.shotCount=shots.length;report.sceneCount=new Set(shots.map(s=>s.scene)).size;report.maxShotSeconds=Math.max(...shots.map(s=>s.end-s.start));
  if(report.maxShotSeconds>3)report.issues.push({error:'shot exceeds three seconds'});
  for(let i=1;i<shots.length;i++)if(shots[i].scene===shots[i-1].scene)report.issues.push({error:'adjacent scene held',index:i});
- report.sampleCount=report.samples.length;Object.assign(report,validatePreviewReport(report));
- await fs.writeFile(path.join(out,'browser-report.json'),JSON.stringify(report,null,2)+'\n');
+ report.sampleCount=report.samples.length;report.wordAlignment=await page.evaluate(()=>{const data=window.narration.wordCaptions,text=window.narration.chapters.flatMap(c=>c.text.split(/\s+/)).join(' ');return {words:data.words.length,phrases:data.captions.length,exact:data.words.map(w=>w.text).join(' ')===text,narrationSha256:data.narrationSha256===window.narration.voiceoverSha256};});
+Object.assign(report,validatePreviewReport(report));
+await fs.writeFile(path.join(out,'browser-report.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({samples:report.sampleCount,errors:report.errors,issues:report.issues,seeks:report.seeks,play:report.play,native2k:report.native2k,success:report.success},null,2));
  if(!report.success)process.exitCode=1;
 }finally{await browser?.close();await web.close();}

@@ -1,0 +1,12 @@
+{
+  "words": 893,
+  "phrases": 144,
+  "duration": 310.7916666666667,
+  "narrationSha256": "78cd50abc230e0bfe9ad083ed8751452dd3b8bd71e87ef6e8a531c54f9327f24",
+  "method": "PocketSphinx exact-transcript acoustic forced alignment on final clean 1.2x narration, independently per take",
+  "alignerVersion": "5.1.1",
+  "frameSeconds": 0.01,
+  "shortWordCountUnder30ms": 0,
+  "longTokensOver1500ms": [],
+  "caveat": "Word boundaries are acoustic estimates. Number/compound display tokens span their spoken expansion. No full-length human timing approval claimed."
+}

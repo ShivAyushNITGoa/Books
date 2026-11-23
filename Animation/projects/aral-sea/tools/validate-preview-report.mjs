@@ -19,6 +19,10 @@ export function validatePreviewReport(report){
  if(!report.play||report.play.paused||report.play.time<=51||Math.abs(report.play.time-report.play.audio)>.5)issues.push({error:'audio-driven playback'});
  if(Math.abs(report.narrationOnly.duration-report.play.duration)>.08)issues.push({error:'narration-only duration'});
  if(report.cc!=='false')issues.push({error:'caption control'});
+ if(report.wordAlignment?.exact!==true||report.wordAlignment?.narrationSha256!==true)issues.push({error:'word caption alignment mismatch',...report.wordAlignment});
+ if(!report.wordChecks?.length)issues.push({error:'missing word highlight checks'});
+ for(const c of report.wordChecks)if(c.text!==c.expected.text||c.pixelMatch!==true)issues.push({error:'word highlight render',...c});
+ for(const c of report.silentChecks||[])if(c.captionWord)issues.push({error:'stale word highlight',...c});
  if(JSON.stringify(report.native2k)!=='[2560,1440]')issues.push({error:'native 2K raster'});
  if(JSON.stringify(report.mapYears)!=='[1960,1975,1989,2000,2014]')issues.push({error:'missing comparison year'});
  if(new Set(report.mapViews.map(s=>JSON.stringify([s.camera,s.target]))).size!==1)issues.push({error:'comparison registration'});

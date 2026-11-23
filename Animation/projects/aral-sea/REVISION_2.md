@@ -51,7 +51,7 @@ country contexts, 3072×2048 atlas and explicit reconstruction/date disclosures.
 Nine new environment/insert modules plus shared architecture/machinery files;
 see `SOURCE_GUIDE.md` and `delivery/revision-2/shot-plan.json`.
 
-Verification: **88 tests PASS**, **489 sampled browser states** (all shot starts,
+Verification: **95 tests PASS**, **489 sampled browser states** (all shot starts,
 midpoints and ends plus regular samples), **10 pixel-identical return seeks**,
 **36 temporal frames**, real native **2560×1440** map frame, audio/CC controls,
 and a fresh **17-setup smoke test**. Initial harbour-only QA heuristic was fixed
@@ -62,5 +62,16 @@ Narration and external-SFX mix hashes remain unchanged. Carrington's delivered
 runtime manifest and strict original-source checks pass unchanged.
 
 Current evidence and a new named runtime snapshot are in `delivery/revision-2/`;
-revision-1 evidence is preserved. Updated live preview is running on port 3455.
+revision-1 and prior camera/map revision-2 evidence are preserved.
+
+## Word-highlight caption update
+
+The exact transcript was acoustically aligned to the unchanged final clean narration
+with PocketSphinx 5.1.1, independently per directed take. This produced **893 word
+timings** and **144 phrase cues** with 10 ms frame precision. Runtime captions now
+draw the currently spoken word in gold and clear the highlight during speech pauses.
+The alignment file is hash-checked against the unchanged narration master before boot.
+Browser QA additionally verified highlighted pixels in the active word, absence of a
+stale highlight in pauses, exact transcript coverage, deterministic seeks and the full
+revision-2 camera/map checks. Full video export remains unstarted.
 Recipient playback/approval is not yet confirmed. **No full video export started.**

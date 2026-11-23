@@ -5,7 +5,8 @@
 17 setups, no shot longer than 2.67 seconds, 42 moving camera corridors, real
 Natural Earth geographic context. The following original direction/checklist
 and its 201-state completion note are retained as revision-1 production history.
-Current evidence lives in `delivery/revision-2/`.
+Current evidence lives in `delivery/revision-2/`. Captions use exact-transcript acoustic
+word alignment and highlight the currently spoken word; narration is unchanged.
 
 ## Editorial spine
 

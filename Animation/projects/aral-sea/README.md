@@ -16,7 +16,7 @@ node Animation/projects/aral-sea/tools/serve.mjs
 
 Serves on `0.0.0.0:3455`, accepts the Arena proxy hostname, uses same-origin local
 assets, and opens `/projects/aral-sea/index.html`. Play/pause, timeline, scene jump,
-captions, external-SFX/narration-only switch and fullscreen are available.
+acoustic current-word acoustic current-word captions, external-SFX/narration-only switch and fullscreen are available.
 Narration plays at browser rate **1.0** because the approved 1.2× tempo is already
 baked into its original-take assembly. Default raster is native **1280×720** for
 interactive use; `?width=2560` draws a true **2560×1440** framebuffer and overlay.
@@ -81,10 +81,12 @@ Emotion tags are **not supported natively** by this speech interface. They are
 saved as direction, never spoken. Delivery is approximated with punctuation and
 ten edited pauses, including 1.6 seconds before “Until one day…”. Original takes
 are assembled first and processed with one pitch-preserving `atempo=1.2` pass.
-No per-emotion pitch/speed filter was applied. Captions/paragraphs are estimated
-from measured pauses and weights, not forced phonetic alignment. Earlier untagged
-original takes are preserved but not selected. Technical QA is not a claim of
-full-length human listening or exact emotional performance.
+No per-emotion pitch/speed filter was applied. Captions now use PocketSphinx
+forced alignment to the exact final narration transcript; the currently spoken word is
+highlighted in gold, and no word remains highlighted during pauses. Compound and
+number display tokens span their spoken expansions. Earlier untagged original takes
+are preserved but not selected. Technical QA is not a claim of full-length human
+listening, exact emotional performance, or frame-perfect human word timing.
 
 ## Rebuild / validation
 
@@ -109,7 +111,7 @@ node Animation/projects/aral-sea/tools/browser-check.mjs
 
 This runs a private ephemeral QA server, not the user-facing live preview. It
 checks every shot start/midpoint/end plus regular samples (489 states in revision 2), ten pixel-identical return seeks, 36 short temporal frames,
-audio-driven playback, both soundtrack sources, caption control, all map dates,
+audio-driven playback, both soundtrack sources, acoustic word-highlight caption checks, caption control, all map dates,
 nonfinite transforms, sampled camera containment, and a real native 2K frame.
 See `delivery/revision-2/preview-qa.json` for current results, scope and limits;
 root-level `delivery/preview-qa.json` is preserved historical revision-1 evidence.

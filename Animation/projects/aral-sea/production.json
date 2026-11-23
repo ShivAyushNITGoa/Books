@@ -1,7 +1,7 @@
 {
   "title": "The Ocean That Suddenly Started Disappearing",
   "project": "aral-sea",
-  "state": "revision-2-rapid-multiview-preview",
+  "state": "revision-2-word-highlight-captions",
   "aspect": "16:9",
   "fps": 24,
   "duration": 310.7916666666667,
@@ -37,5 +37,10 @@
   "maxShotSeconds": 2.6666666666666665,
   "comparisonAnchorCount": 5,
   "currentEvidence": "delivery/revision-2/preview-qa.json",
-  "sourceGuide": "SOURCE_GUIDE.md"
+  "sourceGuide": "SOURCE_GUIDE.md",
+  "captionMode": "acoustic-word-highlight",
+  "captionWords": 893,
+  "captionPhrases": 144,
+  "captionAlignmentMethod": "PocketSphinx exact-transcript acoustic forced alignment on final clean 1.2x narration, independently per take",
+  "captionCaveat": "Word boundaries are acoustic estimates. Number/compound display tokens span their spoken expansion. No full-length human timing approval claimed."
 }

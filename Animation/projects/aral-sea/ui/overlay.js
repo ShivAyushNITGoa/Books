@@ -1,4 +1,5 @@
 import {drawMapAnnotations} from '../maps/annotations.js';
+import {drawWordCaptions} from './word-captions.js';
 const titles={
  'desert-bow':['A ship. No sea.','The Aral Sea'],
  'working-port':['A sea that sustained a region','1960s'],
@@ -36,10 +37,6 @@ export function overlay(ctx,W,H,t,n,shot,details,captions=true,camera){
   if(camera)drawMapAnnotations(ctx,camera,details,shot);
   if(year===2014){ctx.fillStyle='rgba(20,43,47,.8)';rounded(ctx,975,170,265,93,8);ctx.fill();ctx.textAlign='left';ctx.fillStyle='#f2e5c8';ctx.font='600 17px Film';ctx.fillText('Partial northern recovery',991,198);ctx.font='450 14px Film';wrap(ctx,'Eastern water returned in some later wet years.',232).forEach((row,i)=>ctx.fillText(row,991,225+i*20));}
  }
- let captionBox=null;
- if(captions){const c=n.captions.find(c=>t>=c.start&&t<c.end);if(c){
-  ctx.font='550 27px Film';ctx.textAlign='center';const lines=wrap(ctx,c.text,1055);const width=Math.min(1130,Math.max(...lines.map(r=>ctx.measureText(r).width))+48),height=lines.length*34+21,x=(1280-width)/2,y=692-height;
-  ctx.fillStyle='rgba(10,24,29,.84)';rounded(ctx,x,y,width,height,9);ctx.fill();ctx.fillStyle='#fff9e9';lines.forEach((line,i)=>ctx.fillText(line,640,y+34+i*34));captionBox={x,y,w:width,h:height,rows:lines.length};
- }}
- ctx.restore();return {captionBox};
+ const captionInfo=captions?drawWordCaptions(ctx,n.wordCaptions,t):{captionBox:null,captionWord:null};
+ ctx.restore();return captionInfo;
 }
