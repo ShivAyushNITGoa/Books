@@ -53,6 +53,7 @@ const HTML = `<!doctype html>
      Public workspace URLs require authentication and will not work when
      copied into a separate tab.</p>
   <button id="go" class="btn">Prepare download</button>
+  <a class="btn tertiary" href="/watch" style="background:#3d5178;color:#dce7ff;text-decoration:none">Open “Watch &amp; save” page</a>
   <div class="bar" id="bar"><i id="fill"></i></div>
   <div id="status"></div>
   <div id="ready">
@@ -132,18 +133,69 @@ go.onclick=async()=>{
 };
 </script>`;
 
+const WATCH = `<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch &amp; save 2K video</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101a2e;color:#e8eefc;
+       font:16px/1.55 system-ui,-apple-system,sans-serif}
+  main{width:min(94vw,640px);background:#16233d;border:1px solid #2b3d63;border-radius:14px;padding:24px 26px}
+  h1{margin:0 0 8px;font-size:24px}
+  video{width:100%;max-height:60vh;background:#000;border-radius:8px;margin:12px 0}
+  .tip{background:#0e1730;border:1px dashed #3d5178;border-radius:10px;padding:12px 14px;color:#ffd9a0;font-size:14px}
+  .tip b{color:#7ee0b8}
+  a.btn{display:inline-block;background:#2b3d63;color:#dce7ff;text-decoration:none;
+        border-radius:10px;padding:10px 16px;font:600 14px system-ui;margin:10px 6px 0 0}
+</style>
+<main>
+  <h1>Watch &amp; save</h1>
+  <p style="color:#9fb4dd;margin:0">Molasses Flood rebuilt — 1440 × 2560 · 3:05</p>
+  <video controls preload="metadata" src="/video"></video>
+  <div class="tip">To save: <b>right-click the video</b> (or long-press on
+    touch) and choose <b>“Save video as…”</b> — the browser's own save
+    dialog bypasses page-script download restrictions. If there is no
+    context menu, use “Save link as…” on a button below, or play and
+    press <b>Ctrl/Cmd+S</b> on some browsers.</div>
+  <a class="btn" href="/video" download="${name}">Direct save link</a>
+  <a class="btn" href="/video" target="_top">Download in top frame</a>
+  <a class="btn" href="/">Back</a>
+</main>`;
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://local');
   if (url.pathname === '/') {
     res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache'});
     res.end(HTML);
+  } else if (url.pathname === '/watch') {
+    res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache'});
+    res.end(WATCH);
   } else if (url.pathname === '/video') {
-    res.writeHead(200, {
+    const base = {
       'Content-Type': 'video/mp4',
-      'Content-Length': String(size),
       'Content-Disposition': `attachment; filename="${name}"`,
+      'Accept-Ranges': 'bytes',
       'Cache-Control': 'no-store',
-    });
+    };
+    const range = req.headers.range && /^bytes=\d*-\d*$/.exec(req.headers.range);
+    if (range) {
+      const [a, b] = req.headers.range.slice(6).split('-');
+      const start = a ? Number(a) : 0;
+      const end = b ? Math.min(Number(b), size - 1) : size - 1;
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= size) {
+        res.writeHead(416, {'Content-Range': `bytes */${size}`});
+        res.end();
+        return;
+      }
+      res.writeHead(206, {...base,
+        'Content-Length': String(end - start + 1),
+        'Content-Range': `bytes ${start}-${end}/${size}`,
+      });
+      if (req.method === 'HEAD') { res.end(); return; }
+      createReadStream(file, {start, end}).pipe(res);
+      return;
+    }
+    res.writeHead(200, {...base, 'Content-Length': String(size)});
     if (req.method === 'HEAD') { res.end(); return; }
     createReadStream(file).pipe(res);
   } else {
