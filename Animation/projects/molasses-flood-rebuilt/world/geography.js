@@ -40,6 +40,18 @@ export function floodFrontAt(t) {
   const e=episodeTime(t);
   return e<0?-40:-10+Math.min(e,34)*2.4;
 }
+/**
+ * Horse/cart ground travel along z (the root rests at 6 + travel).
+ * Pre-failure it idles with a slight sway; once the episode clock turns
+ * positive (cold-open aftermath and the post-rupture bolt) it flees up the
+ * street. During the explicit rewind the same expression glides it back to
+ * its resting spot — no teleport. Shared with the escape-lane regression
+ * test so the envelope math can never drift from the scene.
+ */
+export function horseTravel(t) {
+  const e=episodeTime(t);
+  return Math.max(0,Math.min(14,e*.85))+Math.sin(t*.03)*.2;
+}
 export function fluidHeightAt(x,z,t) {
   const e=episodeTime(t);
   if(e<0)return -.2;

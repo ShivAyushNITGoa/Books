@@ -78,12 +78,23 @@ export function buildTank(parent) {
   }
   const drops=[];
   for(let i=0;i<5;i++)drops.push(ball(root,0x4a2c19,[-5.7,1,15], [.03,.075,.03]));
-  const paint=group(root);
+  // Painted stripes stay individual meshes so the roller sweep can reveal
+  // them left-to-right instead of popping the whole patch in at once.
+  const paint=group(root),stripes=[];
   for(let i=0;i<15;i++) {
-    const x=-4.1+(i-7)*.13,z=Math.sqrt(256-x*x)+.05;
-    segment(paint,0x805438,[x,.4,z],[x,3.1,z],.073);
+    const x=-4.85+i*(1.5/14),z=Math.sqrt(256-x*x)+.05;
+    const stripe=segment(paint,0x805438,[x,.4,z],[x,3.1,z],.073);
+    stripe.userData.x=x;
+    stripes.push(stripe);
   }
-  batch(paint);batch(stains);batch(base);
+  batch(stains);batch(base);
+  // Rupture rubble: deterministic ballistic fragments that persist on the
+  // ground (and during the cold open) as failure evidence.
+  const rubble=[];
+  for(let i=0;i<12;i++) {
+    const fragment=box(root,i%2?0x6b4d39:0x7d5b41,[0,-4,0],[.5+.22*(i%3),.13,.66+.3*((i+1)%3)]);
+    rubble.push({mesh:fragment,a:i/12*TAU+.17,h:1.1+(i%4)*.9,reach:4.5+(i%3)*2.2,spin:(i%2?1:-1)*(.9+(i%3)*.4)});
+  }
   return {
     root,panels,
     update(t) {
@@ -99,7 +110,21 @@ export function buildTank(parent) {
       roof.rotation.set(failure*.08,0,failure*-.055);
       signRoot.visible=e<4;
       stains.visible=e<0;
+      // The roller sweeps the patch left-to-right during the narrated
+      // painting beat; each stripe appears as the contact passes it.
+      const sweep=t>=70?smooth(clamp((t-70)/6)):0;
+      const contactX=-4.95+sweep*1.7;
       paint.visible=t>=70&&t<85;
+      for(const stripe of stripes)stripe.visible=contactX>=stripe.userData.x-.06;
+      // Fragments fly out with the rupture and stay where they land.
+      for(const r of rubble) {
+        r.mesh.visible=e>=0;
+        if(e<0)continue;
+        const flight=smooth(clamp(e/2.4));
+        const rr=16.2+r.reach*smooth(clamp(e/7));
+        r.mesh.position.set(Math.sin(r.a)*rr,.09+r.h*(1-flight*flight),Math.cos(r.a)*rr);
+        r.mesh.rotation.set(r.spin*smooth(clamp(e/3)),r.a,r.spin*1.4*smooth(clamp((e-1.2)/2.2)));
+      }
       drops.forEach((drop,i)=>{
         drop.visible=e<0&&t>=25;
         const x=-5.7,z=Math.sqrt(256-x*x)+.12;

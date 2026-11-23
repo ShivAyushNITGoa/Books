@@ -3,6 +3,7 @@ import {clamp,distance} from './engine/math.js';
 import {buildWorld} from './world/index.js';
 import {cameraAt,cameraAudit,cameraSpeed,DURATION} from './direction/camera.js';
 import {drawOverlay} from './ui/overlay.js';
+import {SPEED} from './speed.js';
 
 const params=new URLSearchParams(location.search);
 const W=Number(params.get('width')||720),H=W*16/9;
@@ -36,6 +37,10 @@ function render(t) {
   const telemetry=world.update(time);
   camera.position.fromArray(authored.position);
   camera.lookAt(...authored.target);
+  // Speed-reactive lens: wider while the route transfers, tighter on
+  // close-up drift — perceived pace without breaking the audit bounds.
+  camera.fov=clamp(45+(cameraSpeed(time)-2.4)*1.15,41,53.5);
+  camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   renderer.render(scene,camera);
   ctx.drawImage(renderer.domElement,0,0,W,H);
@@ -44,6 +49,7 @@ function render(t) {
   window.frameInfo={
     t:time,chapter:beat.id,action:beat.action,
     camera:authored.position,target:authored.target,
+    fov:camera.fov,
     cameraSpeed:cameraSpeed(time),continuous:true,
     drawCalls:renderer.info.render.calls,
     triangles:renderer.info.render.triangles,
@@ -52,7 +58,10 @@ function render(t) {
     railway:telemetry.railway,
   };
   document.querySelector('#seek').value=time;
-  document.querySelector('#clock').textContent=`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`;
+  // The clock reads final-video time (narration position ÷ SPEED) so it
+  // matches the delivered MP4's timecode; the seek bar keeps narration time.
+  const videoTime=time/SPEED;
+  document.querySelector('#clock').textContent=`${Math.floor(videoTime/60)}:${String(Math.floor(videoTime%60)).padStart(2,'0')}`;
 }
 
 function inspectWorld() {
@@ -86,10 +95,14 @@ async function boot() {
   window.renderSafe=true;
   const audio=document.querySelector('#vo');
   const play=document.querySelector('#play');
+  // The delivered film runs at 1.2x: visuals are keyed to audio.currentTime
+  // (narration time), so one playbackRate speeds picture and sound together.
+  audio.playbackRate=SPEED;
   play.onclick=async()=>{
     if(playing){audio.pause();playing=false;play.textContent='Play';return;}
     try {
       audio.currentTime=time;
+      audio.playbackRate=SPEED;
       await audio.play();
       playing=true;play.textContent='Pause';requestAnimationFrame(tick);
     } catch(error) {

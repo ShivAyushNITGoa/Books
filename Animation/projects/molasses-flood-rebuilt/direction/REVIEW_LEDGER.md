@@ -9,18 +9,18 @@ These are narration/action review intentions and numeric camera observations, no
 | s03 · 10.15–17.13 | THICK. HEAVY. DIFFICULT TO ESCAPE. | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-0.5, 3.3, 21.0) · 1.75 units/s |
 | s04 · 17.13–20.65 | NOT WATER | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-6.4, 3.3, 23.0) · 1.18 units/s |
 | s05 · 20.65–22.29 | NOT AN AVALANCHE | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-9.1, 3.5, 23.1) · 1.06 units/s |
-| s06 · 22.29–24.53 | MOLASSES | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-9.9, 6.1, 26.6) · 5.46 units/s |
+| s06 · 22.29–24.53 | MOLASSES | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-9.9, 6.1, 26.5) · 5.46 units/s |
 | s07 · 24.53–32.07 | JANUARY 15, 1919 • NORTH END | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (3.2, 22.7, 47.8) · 5.26 units/s |
 | s08 · 32.07–36.51 | ONE STORAGE TANK | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (19.0, 24.5, 46.0) · 2.14 units/s |
 | s09 · 36.51–44.45 | 50 FT TALL • 2.3 MILLION GALLONS | Continue the exterior arc with depth/parallax rather than repeating a stopped wide shot. | (-3.0, 22.8, 44.4) · 4.60 units/s |
 | s10 · 44.45–48.32 | NOT JUST PANCAKE SYRUP | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-18.3, 4.7, 11.1) · 2.59 units/s |
-| s11 · 48.32–56.69 | MOLASSES → INDUSTRIAL ALCOHOL | Track into the real open-front works; keep task hands and pipe/table relationships readable. | (-25.6, 3.7, 9.5) · 1.12 units/s |
-| s12 · 56.69–62.35 | BUILT IN 1915 | Stay with the review area before transferring toward the later legal station. | (-10.2, 4.2, 1.9) · 3.42 units/s |
-| s13 · 62.35–63.43 | THE WARNING WAS VISIBLE | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-4.3, 2.8, -3.0) · 1.59 units/s |
-| s14 · 63.43–70.20 | CHILDREN COLLECTED THE LEAKS | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-5.8, 2.8, -3.0) · 1.01 units/s |
-| s15 · 70.20–76.34 | BROWN PAINT, NOT A REPAIR | Connect the painter hand to the roller, with paint following the tank skin. | (-8.4, 3.7, -0.8) · 0.83 units/s |
-| s16 · 76.34–78.38 | AN ORDINARY JANUARY AFTERNOON | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-5.7, 4.3, 4.1) · 1.96 units/s |
-| s17 · 78.38–82.52 | AROUND 12:30 P.M. | Move attention back to the tank before the failure; no intact set reappears afterward. | (-6.5, 5.9, 9.8) · 2.69 units/s |
+| s11 · 48.32–56.69 | MOLASSES → INDUSTRIAL ALCOHOL | Track into the real open-front works; keep task hands and pipe/table relationships readable. | (-25.8, 4.3, 10.9) · 2.17 units/s |
+| s12 · 56.69–62.35 | BUILT IN 1915 | Stay with the review area before transferring toward the later legal station. | (-10.3, 4.2, 1.8) · 3.32 units/s |
+| s13 · 62.35–63.43 | THE WARNING WAS VISIBLE | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-4.4, 2.9, -2.4) · 1.34 units/s |
+| s14 · 63.43–70.20 | CHILDREN COLLECTED THE LEAKS | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-5.3, 2.7, -5.5) · 0.51 units/s |
+| s15 · 70.20–76.34 | BROWN PAINT, NOT A REPAIR | Connect the painter hand to the roller, with paint following the tank skin. | (-9.6, 3.8, 0.9) · 0.96 units/s |
+| s16 · 76.34–78.38 | AN ORDINARY JANUARY AFTERNOON | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-6.5, 4.4, 4.8) · 1.95 units/s |
+| s17 · 78.38–82.52 | AROUND 12:30 P.M. | Move attention back to the tank before the failure; no intact set reappears afterward. | (-6.4, 5.9, 9.7) · 2.74 units/s |
 | s18 · 82.52–93.84 | THE STEEL TANK RUPTURED | Panels rotate outward around tangent hinges; rupture state persists. | (-16.1, 14.1, 23.7) · 1.45 units/s |
 | s19 · 93.84–99.78 | REPORTED HEIGHT ≈ 15 FT | Keep the crest and its wet trailing street in the same geographic frame. | (-7.0, 9.0, 36.6) · 1.81 units/s |
 | s20 · 99.78–102.63 | ESTIMATED 35 MPH • 56 KM/H | Track the front while leaving retained pool behind it; no clean wipe after the crest. | (-3.6, 6.4, 42.2) · 1.44 units/s |
@@ -31,19 +31,19 @@ These are narration/action review intentions and numeric camera observations, no
 | s25 · 123.53–131.75 | DENSITY + VISCOSITY | Use the connected water/molasses demonstration and keep wet streets in context. | (-5.8, 3.3, 23.6) · 1.37 units/s |
 | s26 · 131.75–135.87 | COOLING MADE IT THICKER | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-10.3, 3.8, 24.7) · 1.54 units/s |
 | s27 · 135.87–142.53 | POLICE • FIRE • NAVY • RED CROSS | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-3.6, 5.9, 38.5) · 2.36 units/s |
-| s28 · 142.53–146.69 | RESCUE, ONE PERSON AT A TIME | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (1.0, 4.3, 32.8) · 7.27 units/s |
+| s28 · 142.53–146.69 | RESCUE, ONE PERSON AT A TIME | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (1.0, 4.3, 32.8) · 7.28 units/s |
 | s29 · 146.69–152.78 | 21 PEOPLE KILLED • ABOUT 150 INJURED | Move to the persistent 21-light remembrance station; do not repeat a cutaway card. | (-0.8, 4.7, 50.2) · 0.90 units/s |
 | s30 · 152.78–155.47 | THIS WAS NOT JUST BAD LUCK | Complete the transfer toward the inspection table while preserving district orientation. | (-15.4, 7.3, 44.1) · 3.12 units/s |
 | s31 · 155.47–158.57 | A PREVENTABLE STRUCTURAL FAILURE | Keep the inspection cast and metal sample together in frame. | (-21.9, 4.4, 41.6) · 2.37 units/s |
-| s32 · 158.57–168.88 | THIN STEEL • INADEQUATE TESTING | Give the inspector a task performance, not only an idle pose. | (-20.2, 3.5, 37.8) · 1.36 units/s |
-| s33 · 168.88–172.60 | REPEATED LEAKS WERE IGNORED | Stay with the review area before transferring toward the later legal station. | (-13.2, 6.1, 43.6) · 10.87 units/s |
-| s34 · 172.60–177.85 | THE COMPANY WAS HELD RESPONSIBLE | Make the later 1925 label explicit; frame the responsibility text without the adjacent warehouse. | (13.5, 7.9, 45.8) · 7.62 units/s |
-| s35 · 177.85–181.69 | THE CLEANUP TOOK WEEKS | Turn back toward the same rescue platform and residue-covered street. | (1.2, 7.0, 38.1) · 6.69 units/s |
-| s36 · 181.69–190.69 | SALT WATER + SAND | Use a hand/nozzle/hose task and local gradual washing, with supports behind rather than over faces. | (-2.2, 4.2, 25.3) · 0.62 units/s |
-| s37 · 190.69–195.57 | MOLASSES REACHED THE HARBOR | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (25.2, 6.5, 27.6) · 4.38 units/s |
+| s32 · 158.57–168.88 | THIN STEEL • INADEQUATE TESTING | Give the inspector a task performance, not only an idle pose. | (-20.4, 3.5, 38.1) · 0.90 units/s |
+| s33 · 168.88–172.60 | REPEATED LEAKS WERE IGNORED | Stay with the review area before transferring toward the later legal station. | (-9.9, 6.4, 46.4) · 7.46 units/s |
+| s34 · 172.60–177.85 | THE COMPANY WAS HELD RESPONSIBLE | Make the later 1925 label explicit; frame the responsibility text without the adjacent warehouse. | (13.4, 7.9, 45.8) · 7.63 units/s |
+| s35 · 177.85–181.69 | THE CLEANUP TOOK WEEKS | Turn back toward the same rescue platform and residue-covered street. | (1.2, 7.0, 38.1) · 6.70 units/s |
+| s36 · 181.69–190.69 | SALT WATER + SAND | Use a hand/nozzle/hose task and local gradual washing, with supports behind rather than over faces. | (-3.0, 4.3, 26.3) · 1.29 units/s |
+| s37 · 190.69–195.57 | MOLASSES REACHED THE HARBOR | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (25.1, 6.5, 27.7) · 4.38 units/s |
 | s38 · 195.57–201.77 | REVIEW • INSPECTION • ACCOUNTABILITY | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-1.2, 13.3, 48.3) · 8.18 units/s |
 | s39 · 201.77–208.26 | THE GREAT MOLASSES FLOOD | Use a new moving reveal of the same remembrance station. | (5.2, 4.9, 54.6) · 1.50 units/s |
-| s40 · 208.26–213.61 | NOT A NATURAL DISASTER | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-1.0, 10.8, 58.7) · 2.89 units/s |
+| s40 · 208.26–213.61 | NOT A NATURAL DISASTER | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (-1.0, 10.7, 58.7) · 2.89 units/s |
 | s41 · 213.61–222.67 | WARNING SIGNS MATTER | Review subject framing, continuous camera travel and shared-district orientation against the narration. | (7.3, 21.3, 34.5) · 4.84 units/s |
 
 ## Whole-film failure patterns in the rejected delivery

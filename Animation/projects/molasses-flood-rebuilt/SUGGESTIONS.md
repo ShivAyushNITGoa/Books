@@ -112,6 +112,54 @@ implemented alongside this review in the preview change.
     QA chain, so this is informational: Git LFS or a release-asset mirror would
     shrink clones if that ever matters.
 
+## Applied after review (user-directed revision)
+
+The user then directed a concrete revision; these items from the list above
+(and new findings from the deep object pass) are implemented in this change:
+
+1. **Navigation HUD removed, captions kept** *(was: studio addition)* —
+   `ui/overlay.js` now draws subtitles + vignette only. The geography
+   minimap, title/phase banner, progress bar, disclaimer strip and the
+   "BEFORE THE FAILURE" title card are gone from the main display.
+2. **1.2× delivery** *(new)* — `speed.js` is the single constant. `film.js`
+   plays the shared FLAC at 1.2× (visuals follow automatically because they
+   are keyed to `audio.currentTime`), `render.mjs` samples narration time
+   `f·1.2/24` per frame (4453 frames), and `finalize.py` muxes the lossless
+   mix with `atempo=1.2`, scales the SRT sidecar, poster seek and review
+   frame indices. All authored timelines stay in narration time, so sync is
+   exact. Unit-tested end to end.
+3. **Camera floor raised** *(from suggestion 1, partial)* — the six
+   near-stationary stretches were re-keyed into continuous sweeps: minimum
+   speed 0.085 → 0.377 u/s (0.45+ at 1.2×), zero frames below 0.3, max step
+   0.66 < 0.75, speed ratio 42. Peaks (15.8 u/s) kept. Plus a **speed-reactive
+   FOV** (41°–53.5°) in `film.js` for perceived pace without breaking the
+   audit. Remaining suggestion-1 work (cutting the >9 u/s peaks near s38/s39)
+   still needs a re-export cycle if desired.
+4. **Paint reveal fixed** *(mismatch)* — the brown-paint stripes used to pop
+   in fully at t=70 while the roller sat at one spot; the roller now sweeps
+   the stripe span over 70–76 s and each stripe appears under it, matching
+   the review ledger's "paint following the tank skin".
+5. **Demonstration pour fixed** *(mismatch)* — the water stream never showed,
+   the molasses drops never showed (wrong gate + water-colored beads), and
+   the spoons hovered in mid-air all film. Now: spoons rest in their cups,
+   lift and pour both liquids with correctly colored droplets only during
+   the narrated viscosity demo (121.75–132.5 s).
+6. **Horse actually flees** *(incomplete visual)* — it idled in the molasses
+   through the cold open and the inundation. `horseTravel()` (shared with the
+   escape-lane regression test) now has it bolt up the street after the
+   rupture, already escaped during the cold open, and glide back smoothly
+   during the explicit rewind.
+7. **Rupture rubble** *(enhancement)* — twelve deterministic steel fragments
+   burst outward with the tank and persist on the ground (including the cold
+   open) as failure evidence.
+8. **Telegraph line** *(enhancement)* — poles, crossarms, insulators and
+   sagging double wires along the west sidewalk add period silhouette and
+   foreground parallax; camera flyovers were clearance-checked.
+9. **`voiceoverSha256` verified** *(suggestion 4, done earlier)* —
+   `tests/preview.test.mjs` re-hashes the shared FLAC.
+10. **CI gap still open** *(suggestion 2)* — `.github/workflows/animation.yml`
+    still does not run this project's test suite; the proposed step is above.
+
 ## How to verify the preview change
 
 ```sh

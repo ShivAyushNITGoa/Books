@@ -123,11 +123,36 @@ test('preview.js imports only project-local modules', async () => {
 test('source manifest excludes preview tooling from render fingerprints', async () => {
   const hashes = await manifest();
   assert.ok('film.js' in hashes && 'index.html' in hashes, 'runtime inputs still hashed');
+  assert.ok('speed.js' in hashes, 'playback rate is a render input');
   assert.ok(!('preview.html' in hashes), 'preview.html must not enter render-source.json');
   assert.ok(!('preview.js' in hashes), 'preview.js must not enter render-source.json');
   assert.ok(!('README.md' in hashes), 'docs are not picture inputs');
+  // captions.srt is an output written by finalize.py, not a render input —
+  // render.mjs derives cues from narration.json so the sidecar can be
+  // re-scaled for the 1.2x delivery without double-scaling on re-render.
+  assert.ok(!('delivery/captions.srt' in hashes), 'sidecar is an output, not a source');
   // exactly the 6 named files + .js under the five runtime dirs (19 with this tree)
   assert.equal(Object.keys(hashes).length, 19, 'fingerprint set unchanged by the studio');
+});
+
+test('1.2x delivery speed is wired through player, renderer and finalizer', async () => {
+  const { SPEED, toVideoTime, videoFrames } = await import('../speed.js');
+  assert.equal(SPEED, 1.2);
+  assert.equal(videoFrames(5344), 4453, '222.667s narration → 185.556s video at 24fps');
+  assert.ok(Math.abs(toVideoTime(DURATION) - DURATION / 1.2) < 1e-9);
+  // film.js plays the shared FLAC faster and shows video-time on the clock
+  const film = await read('../film.js');
+  assert.match(film, /audio\.playbackRate=SPEED/);
+  assert.match(film, /time\/SPEED/);
+  // render.mjs samples narration time f*SPEED/fps and shortens the encode
+  const render = await read('../tools/render.mjs');
+  assert.match(render, /start\+f\*SPEED\/fps/);
+  assert.match(render, /fps\/SPEED/);
+  // finalize.py muxes the mix with atempo=SPEED and derives the constant
+  // from speed.js itself (no second literal to drift)
+  const finalize = await read('../tools/finalize.py');
+  assert.match(finalize, /export const SPEED=/);
+  assert.match(finalize, /atempo=\{SPEED\}/);
 });
 
 test('narration.voiceoverSha256 matches the shared FLAC on disk', async () => {

@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const project=fileURLToPath(new URL('../',import.meta.url));
 const output=fileURLToPath(new URL('../../../output/molasses-flood-rebuilt/',import.meta.url));
 export async function manifest() {
-  const files=['film.js','index.html','script.txt','narration.json','direction/beats.json','delivery/captions.srt'];
+  const files=['film.js','index.html','script.txt','narration.json','direction/beats.json','speed.js'];
   for(const directory of ['engine','cast','world','direction','ui']) {
     for(const name of await readdir(path.join(project,directory))) {
       if(name.endsWith('.js'))files.push(`${directory}/${name}`);

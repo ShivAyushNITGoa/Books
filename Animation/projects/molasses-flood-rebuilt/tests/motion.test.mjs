@@ -169,12 +169,12 @@ test('cast routes clear railway columns outside the explicit rewind',async()=>{
 });
 
 test('escape lanes avoid the horse and attached cart envelope',async()=>{
-  const {episodeTime}=await import('../world/geography.js');
+  const {horseTravel}=await import('../world/geography.js');
   for(let f=0;f<5344;f++) {
     const t=f/24;
     if(t>22.4&&t<25.1)continue;
-    const e=episodeTime(t);
-    const z=6+(e<0?Math.sin(t*.03)*.2:Math.min(2,e*.18));
+    // shared with the scene: the horse now genuinely flees the flood
+    const z=6+horseTravel(t);
     for(const def of castDefinitions) {
       const s=actorState(def,t);
       const overlap=Math.abs(s.x+8)<1.25&&s.z>z-3.8&&s.z<z+1.7;

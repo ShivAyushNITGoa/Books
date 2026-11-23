@@ -1,6 +1,6 @@
 import {T,group,box,ball,tube,segment,setSegment,batch,label,pail,material,colors} from '../engine/geometry.js';
 import {clamp,smooth,mix,TAU} from '../engine/math.js';
-import {episodeTime,fluidHeightAt,tableLocal,RAIL_POSTS} from './geography.js';
+import {episodeTime,fluidHeightAt,tableLocal,RAIL_POSTS,horseTravel} from './geography.js';
 
 export function buildRailway(parent) {
   const root=group(parent),fixed=group(root);
@@ -83,8 +83,7 @@ function buildHorse(parent) {
   for(const x of [-.45,.45])segment(root,0x66503b,[x,.85,-2],[x,1.0,.3],.037);
   batch(body);
   return {root,wheels,update(t){
-    const e=episodeTime(t);
-    const travel=e<0?Math.sin(t*.03)*.2:Math.min(2,e*.18);
+    const travel=horseTravel(t);
     root.position.z=6+travel;
     wheels.forEach(w=>w.rotation.x=travel/.46);
   }};
@@ -103,25 +102,32 @@ function buildDemonstration(parent) {
     tube(cup,i?0x50301e:0x7c9f9e,[0,1.475,0],.38,.018);
     const text=label(cup,i?'MOLASSES':'WATER',[0,1.25,.44],.86,.23);
     cups.push({root:cup,text});
-    const spoon=group(root,[x,0,0]);
-    ball(spoon,0xc7c5ac,[0,2.35,0],[.17,.025,.25]);
-    segment(spoon,0xbabca9,[0,2.35,-.16],[0,2.98,-.5],.025);
+    // Pivot the spoon at its bowl so resting/tilting swings the handle over
+    // the rim instead of orbiting the group around the table floor.
+    const spoon=group(root,[x,2.35,0]);
+    ball(spoon,0xc7c5ac,[0,0,0],[.17,.025,.25]);
+    segment(spoon,0xbabca9,[0,0,-.16],[0,.63,-.34],.025);
     spoons.push(spoon);
     streams.push(tube(root,i?0x624024:0x9cb8b4,[x,1.9,0],i?.055:.018,.8));
     const beads=[];
-    for(let j=0;j<5;j++)beads.push(ball(root,0x9cb8b4,[x,2,0],[.032,.06,.032]));
+    for(let j=0;j<5;j++)beads.push(ball(root,i?0x624024:0x9cb8b4,[x,2,0],[.032,.06,.032]));
     drops.push(beads);
   }
   batch(fixed);
   return {root,update(t){
-    const demo=t>=123&&t<=132;
+    // The pour only runs while the narrated viscosity demo is on screen;
+    // otherwise the spoons rest in their cups (no floating utensils).
+    const lift=smooth(clamp((t-121.75)/.8))*smooth(clamp((132.5-t)/.8));
+    const demo=lift>.5;
     for(let i=0;i<2;i++) {
       cups[i].root.visible=i===1||demo;
-      cups[i].text.visible=demo||t>=22.2;
+      cups[i].text.visible=i===1||demo;
       spoons[i].visible=i===1||demo;
-      streams[i].visible=i===1;
+      spoons[i].position.y=1.12+1.23*lift;
+      spoons[i].rotation.x=.8*(1-lift);
+      streams[i].visible=demo;
       for(let j=0;j<5;j++) {
-        drops[i][j].visible=demo&&i===0;
+        drops[i][j].visible=demo;
         drops[i][j].position.y=2.29-((t*2.6+j*.17)%.8);
       }
     }
@@ -133,7 +139,8 @@ export function buildActionProps(parent,actors) {
   const childPail=pail(root,[-5.7,0,-10]);
   const roller=group(root);
   const rollerHead=tube(roller,0x795136,[0,0,0],.105,.46);
-  rollerHead.rotation.z=Math.PI/2;
+  // Axis along z: the head visually rolls as the sweep travels in x.
+  rollerHead.rotation.x=Math.PI/2;
   const rollerHandle=segment(root,0xc2a16d,[0,0,0],[0,1,0],.025);
   const rope=segment(root,0xd5bd8a,[0,0,0],[1,0,0],.026);
   const hose=segment(root,0x354946,[0,0,0],[0,1,0],.045);
@@ -154,7 +161,10 @@ export function buildActionProps(parent,actors) {
     roller.visible=rollerHandle.visible=painting;
     if(painting) {
       const hand=painter.handWorld(1);
-      const contact=new T.Vector3(-4.0,2.15+Math.sin((t-70)*2)*.35,-10.45);
+      // The contact sweeps the stripe span in lockstep with tank.js's
+      // paint reveal, so the roller and the fresh paint always agree.
+      const sweep=smooth((t-70)/6);
+      const contact=new T.Vector3(-4.95+sweep*1.7,2.15+Math.sin((t-70)*2)*.35,-10.45);
       roller.position.copy(contact);
       setSegment(rollerHandle,hand,contact,.025);
     }

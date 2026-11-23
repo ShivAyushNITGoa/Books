@@ -43,6 +43,22 @@ export function buildDistrict(parent) {
       for(let i=0;i<5;i++)box(staticRoot,0xa6a18b,[side*9.2,.03,z+1.77+i*.11],[.31,.012,.035]);
     }
   }
+  // Telegraph line along the west sidewalk: poles, crossarms and sagging
+  // double wires give the street a period silhouette and foreground parallax.
+  const poleZ=[-26,-8,10,28,46,64];
+  for(let i=0;i<poleZ.length;i++) {
+    const z=poleZ[i];
+    tube(staticRoot,0x4a4038,[-14,3.2,z],.11,6.4);
+    box(staticRoot,0x4a4038,[-14,6.05,z],[1.15,.09,.12]);
+    for(const dx of [-.42,.42])ball(staticRoot,0x8fa3a0,[-14+dx,6.16,z],[.05,.07,.05]);
+    if(i) {
+      const previous=poleZ[i-1],mid=(z+previous)/2;
+      for(const dx of [-.42,.42]) {
+        segment(staticRoot,0x2f3638,[-14+dx,6.14,previous],[-14+dx,5.72,mid],.016);
+        segment(staticRoot,0x2f3638,[-14+dx,5.72,mid],[-14+dx,6.14,z],.016);
+      }
+    }
+  }
   for(let i=0;i<18;i++) {
     const x=i%2?-12.5:25,z=-35+i*5.5;
     barrel(staticRoot,x,z);

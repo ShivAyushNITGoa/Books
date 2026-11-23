@@ -8,12 +8,12 @@ Replacement for the rejected first molasses film. This version changes the motio
 
 - Interactive source player: [`index.html`](index.html), served over HTTP.
 - **Pre-render live preview studio: [`preview.html`](preview.html)** — frame/beat stepping, scrub timeline with waveform + camera-speed sparkline, live telemetry, in-browser camera audit, still + 41-frame contact sheet, exact `render.mjs` command builder, A/B against the delivered MP4. See [`SUGGESTIONS.md`](SUGGESTIONS.md) for the full review.
-- [Watch/download the complete narrated MP4](delivery/molasses-flood-rebuilt-narrated-720p.mp4).
-- Captions: [`delivery/captions.srt`](delivery/captions.srt).
+- [Watch/download the complete narrated MP4](delivery/molasses-flood-rebuilt-narrated-720p.mp4) — plays at **1.2×** the 222⅔-second narration (≈185.6 s; see [`speed.js`](speed.js)), with picture, audio and captions locked together.
+- Captions: [`delivery/captions.srt`](delivery/captions.srt) (timings scaled to the 1.2× video clock; the same subtitles are burned in). The main display carries subtitles only — the navigation HUD (minimap, phase banner, progress bar) was removed by review.
 - [Actual delivery measurements/checksum](delivery/QA.json), [all-frame audit](delivery/FRAME_AUDIT.json), and [final review / remaining limits](delivery/REVIEW.md).
 - Historical/editorial evidence: [`../molasses-flood/ACCURACY.md`](../molasses-flood/ACCURACY.md).
 
-The output container is 720×1280 / 24 fps / H.264 + AAC. The 3D viewport is 540×960, composited under native-resolution 720×1280 graphics/captions. Do not call it a native-720 3D render.
+The output container is 720×1280 / 24 fps / H.264 + AAC, 1.2× playback (4453 frames ≈ 185.6 s over the unchanged narration timeline). The 3D viewport is 540×960, composited under native-resolution 720×1280 graphics/captions. Do not call it a native-720 3D render.
 
 ## Source map
 
@@ -32,8 +32,9 @@ The output container is 720×1280 / 24 fps / H.264 + AAC. The 3D viewport is 540
 | `world/index.js` | One shared scene assembly and deterministic update |
 | `direction/camera.js` | Always-moving position route and bounded continuous attention |
 | `direction/beats.json` | 41 narration landmarks, not set-switch instructions |
-| `ui/overlay.js` | Captions, labeled time shifts, source-geography inset |
-| `film.js` | Browser player, audio synchronization, seek/export/debug hooks |
+| `ui/overlay.js` | Subtitles and vignette only — navigation HUD removed by review |
+| `film.js` | Browser player, 1.2× audio sync, speed-reactive lens, seek/export/debug hooks |
+| `speed.js` | Single source of truth for the 1.2× delivery rate (player, renderer, finalizer) |
 | `preview.html` / `preview.js` | Pre-render Preview Studio (live telemetry, audit, capture, command builder); never a render input |
 | `tests/` | Route/contact, geometry-math, temporal/geographic/camera regression checks, preview-studio contract |
 | `tools/` | Picture export, browser checks, unchanged audio mix, source manifest and final-file validation |
