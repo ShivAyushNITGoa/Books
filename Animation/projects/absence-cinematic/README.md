@@ -1,0 +1,26 @@
+# Absence — cinematic edit (work in progress)
+
+This is a separate experimental rebuild of the reference-inspired illustrated project. It retains the same narration, story and 24 scene structure, but adds an explicit 52-setup editorial camera plan, reaction framing, cutaways, tracking/push moves, foreground silhouettes and a revised character rig (skin, sleeves, trousers, neck, nose and ears). The workroom, living room, café, office, park and scarcity laboratory remain distinct. Seven bilingual concept overlays, score and selective effects remain.
+
+**Current limitations:** This is still a layered 2D/2.5D cartoon, not a physically modeled set or a professional live-action-style film. Camera angles are simulated by reframing and foreground shapes, not genuine 3D perspective changes. Characters still face mostly forward and some actions are simplified; procedural mouth movements are not lip-synced. This is a work-in-progress edit, not a claim that the requested cinematic direction has been fully achieved. The source scene boundaries are approximate and have not been verified word by word against the narration.
+
+## Narration and timing
+
+Provide the existing 1.15× file at `media/narration_1.15x.mp3`: [download](https://github.com/ShivAyushNITGoa/Books/releases/download/absence-hindi-vo/absence_revised_full_1.15x.mp3), SHA-256 `696e91fefee94b6e6834c0399f7a8717c37735ebb79999d1b5b038e72c012225`. The mixer applies pitch-preserving `atempo=1.2/1.15`, producing the same narration at 1.2× original speed, approximately 128.15 seconds. Scene timing and sound effect cues are scaled by the same factor. The full export is 129 seconds, with the remainder retaining the final loop frame and quiet score. This is not a verified seamless spoken loop.
+
+## Reproduce and test
+
+Dependencies: Node packages in `editing/three-demo` (`npm ci`), and Python packages numpy, scipy and imageio-ffmpeg. From repository root:
+
+```sh
+python3 Animation/projects/absence-cinematic/sfx_mix.py
+node Animation/projects/absence-cinematic/check-direction.mjs
+node Animation/projects/absence-cinematic/render.mjs --stills
+node Animation/projects/absence-cinematic/check-loop.mjs
+node Animation/projects/absence-cinematic/check-performance.mjs
+node Animation/projects/absence-cinematic/render.mjs --benchmark
+node Animation/projects/absence-cinematic/render.mjs
+python3 Animation/projects/absence-cinematic/qa.py
+```
+
+`preview.html` is the interactive source player, not an encoded video or render-progress screen. Output media is ignored. The native 1080×1920 / 30 fps benchmark processed 30 frames in 12.932 seconds with zero browser errors; estimate ~27.8 minutes for a complete render. 38 stills and the first/last source frame check passed. An encode must still pass `qa.py` and visual review before distribution.
