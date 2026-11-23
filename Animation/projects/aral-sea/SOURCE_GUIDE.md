@@ -1,6 +1,6 @@
-# Revision 3 source guide
+# Revision 4 source guide
 
-This is an executable scene/camera/geographic rebuild. Revision 3 makes every shot shorter and the whole film more dynamic with fast multi-angle cameras, six new setups and richer detail.
+This is an executable scene/camera/geographic rebuild. Revision 4 makes the film calmer and roughly half as fast as revision 3 (longer shots, shrunk corridor travel), adds an animated shader sea, grounds the laboratory bench objects and expands detail across every location.
 The audio files and browser playback rate are unchanged.
 
 ## 1. Editorial model and camera depth
@@ -8,7 +8,7 @@ The audio files and browser playback rate are unchanged.
 | File | Responsibility |
 |---|---|
 | `direction/beats.js` | 37 semantic narration beats, linked to the original 76 paragraphs |
-| `direction/timeline.js` | Deterministic 206-shot editor, integer-frame coverage, 40-frame (1.67 s) ceiling, setup alternation, constant-velocity camera, semantic water/date state |
+| `direction/timeline.js` | Deterministic 151-shot editor, integer-frame coverage, 56-frame (2.33 s) ceiling, `SPEED_SCALE` corridor shrink, setup alternation, constant-velocity camera, semantic water/date state |
 | `direction/lenses.js` | 176 actual camera corridors across 22 moving scene types; eye-in/out, independent aim-in/out and lens angle |
 | `delivery/revision-2/shot-plan.json` | Inspectable generated plan: exact start/end frame, beat, site, lens and comparison flag for every shot |
 
@@ -94,7 +94,9 @@ accumulate water, pose, conveyor or particle state.
 shells, framed atlases, shelves and leg-supported work surfaces.
 `world/details/machinery.js` supplies built-up pumps, cooling fins, multi-spoke
 handwheels, gear teeth and woven baskets. `world/common.js` adds barrels,
-windmills and fences reused across scenes for extra depth. These are reusable physical assemblies,
+windmills, fences and the animated shader `water()` surface (layered sine waves,
+fresnel, specular, advanced per frame by `updateAllWater`) reused across scenes
+for extra depth. These are reusable physical assemblies,
 not screen-space icons. Existing harbour, cotton/canal complex, settlement,
 dam and orbital models remain and are intercut with these inserts.
 

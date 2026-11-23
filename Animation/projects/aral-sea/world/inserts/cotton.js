@@ -1,5 +1,5 @@
 import {T,group,box,ball,segment,batch,material} from '../../engine/geometry.js';
-import {terrain,dust,flowParticles,barrel} from '../common.js';
+import {terrain,dust,flowParticles,barrel,windmill,fence} from '../common.js';
 import {basket} from '../details/machinery.js';
 import {Actor} from '../../cast/actor.js';
 export function buildCotton(parent){
@@ -25,6 +25,10 @@ export function buildCotton(parent){
  for(let i=0;i<5;i++){const b=new T.Mesh(new T.BoxGeometry(.9,.7,.7),material(0xe9e4ca));b.position.set(-13+i*1.2,.35,-14);b.rotation.y=i*.3;fixed.add(b);box(fixed,0x8a7a56,[-13+i*1.2,.05,-14],[.95,.1,.75]);}
  for(let i=0;i<3;i++)barrel(fixed,-10+i*1.6,-15,0x7a6a48,.9);
  for(let i=0;i<60;i++){const x=-12+Math.sin(i*7.3)*13,z=-16+Math.cos(i*5.1)*14;ball(fixed,0xf2ecd8,[x,.12,z],.05+(i%3)*.015);}
+ // Windmill, more bales at the far end and a boundary fence for field depth.
+ windmill(fixed,16,-15);
+ for(let i=0;i<6;i++){const b=new T.Mesh(new T.BoxGeometry(.85,.65,.65),material(0xe9e4ca));b.position.set(14+i*1.3,.32,-16);b.rotation.y=i*.4;fixed.add(b);box(fixed,0x8a7a56,[14+i*1.3,.05,-16],[.9,.1,.7]);}
+ for(let i=0;i<12;i++)fence(fixed,-20+i*3.4,.4,16.5);
  batch(fixed);const current=flowParticles(root,paths,110),grit=dust(root,250,60);
  const picker=new Actor(root,{id:'cotton-picker',color:0x8d7856,hair:0x53452e,route:[[0,0,3,.18],[311,0,3,.18]],facing:-Math.PI/2,actions:[{start:0,end:311,kind:'work'}]});
  return {root,actors:[picker],update(t){picker.update(t);current.update(t);grit.update(t,.06);return {cottonPlants:140,bollsPerPlant:20,furrows:5};}};

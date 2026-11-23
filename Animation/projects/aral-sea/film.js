@@ -3,6 +3,7 @@ import {buildShots,shotAt,cameraAt} from './direction/timeline.js';
 import {buildWorld} from './world/index.js';
 import {loadOrbitAssets} from './world/orbit.js';
 import {loadGeography} from './maps/geography.js';
+import {updateAllWater} from './world/common.js';
 import {overlay} from './ui/overlay.js';
 const query=new URLSearchParams(location.search),W=Number(query.get('width')||1280),H=W*9/16;
 if(!Number.isInteger(W)||W%32||W<320||W>2560)throw Error('16:9 native width must be a multiple of 32 in 320…2560');
@@ -19,7 +20,7 @@ function render(t){
  const detail=world[shot.scene].update(time,shot);
  const orbit=shot.scene==='orbit',mapFamily=['map','map-detail','regional'].includes(shot.scene),interior=['factory','laboratory','home'].includes(shot.scene);scene.background.set(orbit?0x071622:mapFamily?0xc2b28f:interior?0xaba48d:0xb2c8c7);scene.fog.color.copy(scene.background);scene.fog.near=orbit?160:mapFamily?300:60;scene.fog.far=orbit?500:mapFamily?600:165;
  if(shot.scene==='village'&&detail.storm>.5){scene.background.set(0xc5b08d);scene.fog.color.copy(scene.background);scene.fog.near=22;scene.fog.far=93;}
- camera.position.fromArray(state.position);camera.lookAt(...state.target);camera.fov=state.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();scene.updateMatrixWorld(true);renderer.render(scene,camera);ctx.drawImage(renderer.domElement,0,0,W,H);
+ camera.position.fromArray(state.position);camera.lookAt(...state.target);camera.fov=state.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();scene.updateMatrixWorld(true);updateAllWater(time,camera);renderer.render(scene,camera);ctx.drawImage(renderer.domElement,0,0,W,H);
  // Clean rapid cuts: no repeated black/dark dip every two seconds.
  const ui=overlay(ctx,W,H,time,n,shot,detail,cc,camera);
  window.frameInfo={t:time,shot:shot.id,beatId:shot.beatId,comparison:shot.comparison,shotDuration:shot.end-shot.start,scene:shot.scene,native:[W,H],camera:state.position,target:state.target,...ui,...detail,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,

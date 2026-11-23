@@ -17,10 +17,12 @@ export function buildLaboratory(parent){
   const salt=new T.Mesh(new T.OctahedronGeometry(.025+(i%3)*.008),material(0xf2e8cc));salt.position.set(1.65+(i%6)*.065,1.34,.6+Math.floor(i/6)*.08);fixed.add(salt);
  }
  box(fixed,0x586b61,[-4,1.5,4],[1.8,.14,1]);for(const x of [-4.7,-3.3])box(fixed,0x667a69,[x,.75,4],[.09,1.5,.8]);
- // Extra beakers, a chart board and a computer terminal on the far bench.
- for(let i=0;i<5;i++){const beaker=new T.Mesh(new T.CylinderGeometry(.12,.1,.26,14),material(0xbfe0d8,true));beaker.position.set(1.8+i*.4,1.45,1.1);beaker.material.transparent=true;fixed.add(beaker);}
- box(fixed,0x6a6a5a,[4,1.3,-4.5],[2,.08,1.2]);box(fixed,0x55554a,[4,1.2,-4.5],[.1,1.2,.1]);
- const term=new T.Mesh(new T.BoxGeometry(.9,.6,.08),material(0x3a4a4a));term.position.set(4,1.65,-4.4);fixed.add(term);
+ // Extra beakers rest on the tabletop (top at 1.20) and stay within its span.
+ for(let i=0;i<5;i++){const beaker=new T.Mesh(new T.CylinderGeometry(.11,.09,.24,14),material(0xbfe0d8,true));beaker.position.set(.5+i*.42,1.32,1.0);beaker.material.transparent=true;fixed.add(beaker);}
+ // Far bench: legs reach the floor so the bench and terminal do not float.
+ box(fixed,0x6a6a5a,[4,1.26,-4.5],[2,.08,1.2]);
+ for(const x of [3.2,4.8])for(const z of [-5.0,-4.0])box(fixed,0x55554a,[x,.63,z],[.12,1.26,.12]);
+ const term=new T.Mesh(new T.BoxGeometry(.9,.5,.08),material(0x3a4a4a));term.position.set(4,1.51,-4.4);fixed.add(term);
  for(let i=0;i<6;i++)box(fixed,0x8a8a7a,[-5+i*1.8,2.6,-5.6],[.5,.06,.5]);
  batch(fixed);
  const scientist=new Actor(root,{id:'aral-researcher',color:0xc0c6b0,hair:0x514735,glasses:true,route:[[0,0,2.25],[311,0,2.25]],facing:Math.PI,actions:[{start:0,end:311,kind:'measure'}]});

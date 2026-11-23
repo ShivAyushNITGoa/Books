@@ -49,9 +49,62 @@ export function dust(parent,count=650,seed=9){
  const points=new T.Points(geometry,mat);parent.add(points);
  return {update(t,strength=.3){for(let i=0;i<count;i++){a[i*3]=((base[i][0]+t*(.8+strength*4)+100)%100)-50;a[i*3+1]=base[i][1]*(.3+strength*.7);a[i*3+2]=base[i][2]+Math.sin(t*.3+i)*.15;}geometry.attributes.position.needsUpdate=true;mat.opacity=.16+strength*.45;},points};
 }
+// --- Animated shader sea -------------------------------------------------------
+// A shared registry so the render loop can advance every water surface once.
+const _waterMeshes=[];
+export function updateAllWater(t,camera){
+ for(const m of _waterMeshes){
+  const u=m.material.uniforms;if(!u)continue;
+  u.uTime.value=t;
+  if(camera)u.uCamera.value.set(camera.position.x,camera.position.y,camera.position.z);
+  u.uOpacity.value=m.material.opacity;
+ }
+}
+function _waterMaterial(color){
+ const c=new T.Color(color);
+ return new T.ShaderMaterial({
+  uniforms:{
+   uTime:{value:0},uCamera:{value:new T.Vector3(0,6,12)},uOpacity:{value:.91},
+   uColor:{value:c},uDeep:{value:c.clone().multiplyScalar(.5)},uShallow:{value:c.clone().multiplyScalar(1.3)},uAmp:{value:.16},
+  },
+  vertexShader:`
+   uniform float uTime;uniform float uAmp;
+   varying vec3 vWorld;varying vec3 vN;
+   void main(){
+    vec3 p=position;
+    float w=sin(p.x*.25+uTime*1.1)*uAmp
+           +sin(p.y*.42+uTime*.8)*uAmp*.6
+           +sin((p.x+p.y)*.15+uTime*.5)*uAmp*.4;
+    float dx=.25*cos(p.x*.25+uTime*1.1)*uAmp+.15*cos((p.x+p.y)*.15+uTime*.5)*uAmp*.4;
+    float dy=.42*cos(p.y*.42+uTime*.8)*uAmp*.6+.15*cos((p.x+p.y)*.15+uTime*.5)*uAmp*.4;
+    p.z+=w;
+    vN=normalize(normalMatrix*vec3(-dx,-dy,1.0));
+    vec4 wp=modelMatrix*vec4(p,1.0);
+    vWorld=wp.xyz;
+    gl_Position=projectionMatrix*viewMatrix*wp;
+   }`,
+  fragmentShader:`
+   uniform vec3 uColor;uniform vec3 uDeep;uniform vec3 uShallow;uniform float uOpacity;uniform vec3 uCamera;
+   varying vec3 vWorld;varying vec3 vN;
+   void main(){
+    vec3 V=normalize(uCamera-vWorld);
+    vec3 N=normalize(vN);
+    float fres=pow(1.0-max(dot(N,V),0.0),3.0);
+    vec3 col=mix(uDeep,uShallow,fres);
+    vec3 H=normalize(V+vec3(.4,1.0,.3));
+    float spec=pow(max(dot(N,H),0.0),90.0);
+    col+=vec3(spec)*.9;
+    col=mix(col,uColor,.35);
+    gl_FragColor=vec4(col,uOpacity);
+   }`,
+  transparent:true,side:T.DoubleSide,depthWrite:false,
+ });
+}
 export function water(parent,w,h,x=0,z=0,color=0x327d8d){
- const mat=new T.MeshStandardMaterial({color,roughness:.3,metalness:.26,transparent:true,opacity:.91});
- const mesh=new T.Mesh(new T.PlaneGeometry(w,h),mat);mesh.rotation.x=-Math.PI/2;mesh.position.set(x,.22,z);parent.add(mesh);return mesh;
+ const segX=Math.max(40,Math.round(w/3)),segY=Math.max(30,Math.round(h/3));
+ const mesh=new T.Mesh(new T.PlaneGeometry(w,h,segX,segY),_waterMaterial(color));
+ mesh.rotation.x=-Math.PI/2;mesh.position.set(x,.22,z);parent.add(mesh);
+ _waterMeshes.push(mesh);return mesh;
 }
 export function flowParticles(parent,paths,count=85){
  const array=new Float32Array(count*3),geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.BufferAttribute(array,3));

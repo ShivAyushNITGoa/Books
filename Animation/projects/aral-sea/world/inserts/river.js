@@ -21,7 +21,13 @@ export function buildRiver(parent){
  for(let i=0;i<40;i++){const z=-40+i*2,x=Math.sin(z*.07)*5;for(const side of [-1,1])box(fixed,0x7a6a4a,[x+side*3.4,.1,z],[.4,.3,.8]);}
  const wheel2=handwheel(root,[-6,2.3,-3]);segment(fixed,0x6a7b68,[-6,0,-3],[-6,2.3,-3],.055);
  for(let i=0;i<6;i++){const b=ball(root,0x8a7a56,[-3+i*2,1.0,2+Math.sin(i)*1],.12);}
- const wheel=handwheel(root,[6,2.3,3]);segment(fixed,0x6a7b68,[6,0,3],[6,2.3,3],.055);batch(fixed);
+ const wheel=handwheel(root,[6,2.3,3]);segment(fixed,0x6a7b68,[6,0,3],[6,2.3,3],.055);
+ // Second bridge, bankside poplars and a moored barge for river depth.
+ box(fixed,0xb2a47d,[18,1.3,-22],[13,.28,2.6]);for(const x of [12,15,18,21,24])box(fixed,0x92957b,[x,.6,-22],[.36,1.1,1]);
+ for(let i=0;i<18;i++){const z=-40+i*4.4,x=Math.sin(z*.07)*5;for(const side of [-1,1]){segment(fixed,0x6a7a4a,[x+side*3.6,.1,z],[x+side*3.6,4+(i%3)*.6,z],.04);ball(fixed,0x7d8a52,[x+side*3.6,4.4+(i%3)*.6,z],.55);}}
+ box(fixed,0x5d4e33,[-9,.3,-30],[4.2,.6,1.3]);box(fixed,0x6b5a3a,[-9,.95,-30],[4.4,.16,1.4]);
+ for(let i=0;i<4;i++)box(fixed,0x54452c,[-11.2+i*1.4,.35,-30.1],[.18,1.2,.18]);
+ batch(fixed);
  const current=flowParticles(root,[path,...branches],220),grit=dust(root,280,26);
  const engineer=new Actor(root,{id:'river-surveyor',color:0xab8a53,hair:0x4d3c2c,route:[[0,7,5],[311,7,5]],facing:Math.PI,actions:[{start:0,end:311,kind:'sketch'}]});
  return {root,actors:[engineer],update(t){engineer.update(t);current.update(t);grit.update(t,.08);wheel.rotation.z=t*.2;return {riverCenterlineVertices:61,irrigationBranches:3};}};

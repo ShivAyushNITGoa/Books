@@ -1,8 +1,10 @@
 # Aral Sea: production direction and acceptance plan
 
-**Revision 3 supersedes the pacing/map implementation below.** See
-[REVISION_2.md](REVISION_2.md) and [SOURCE_GUIDE.md](SOURCE_GUIDE.md): 206 shots,
-23 setups, no shot longer than 1.67 seconds, 176 fast multi-angle camera corridors, real
+**Revision 4 supersedes the pacing/map implementation below.** See
+[REVISION_2.md](REVISION_2.md), [REVISION_4.md](REVISION_4.md) and
+[SOURCE_GUIDE.md](SOURCE_GUIDE.md): 151 shots,
+23 setups, no shot longer than 2.33 seconds, camera speed and visual change roughly
+halved from revision 3, animated shader sea, expanded detail, 176 camera corridors, real
 Natural Earth geographic context. The following original direction/checklist
 and its 201-state completion note are retained as revision-1 production history.
 Current evidence lives in `delivery/revision-2/`. Captions use exact-transcript acoustic

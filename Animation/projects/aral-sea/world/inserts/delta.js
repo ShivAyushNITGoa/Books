@@ -17,6 +17,11 @@ export function buildDelta(parent){
  for(let i=0;i<6;i++){const x=Math.sin(i*3.1)*12,z=Math.cos(i*2.7)*14;box(fixed,0x9a8f6a,[x,.06,z],[2.4,.12,1.8]);box(fixed,0xc9b994,[x,.18,z],[2.2,.04,1.6]);}
  for(let i=0;i<40;i++){const x=Math.sin(i*4.7)*16,z=Math.cos(i*3.3)*18;segment(fixed,0x6a6a4a,[x,.08,z],[x+Math.sin(i)*.1,.5,z+Math.cos(i)*.1],.012);}
  for(let i=0;i<18;i++){const x=Math.sin(i*6.2)*10,z=Math.cos(i*5.1)*12;segment(fixed,0x7a6a4a,[x,.08,z],[x,.9+(i%3)*.2,z],.018);}
+ // Half-sunk hull, scattered islets and a wider stand of dead reeds.
+ for(let i=0;i<10;i++){const isle=new T.Mesh(new T.CylinderGeometry(.5+(i%3)*.35,.85,.5,6),material(0x8a7d5c));isle.position.set(-14+i*3.2,.35,-8+(i%3)*2.6);fixed.add(isle);}
+ for(let i=0;i<26;i++){const reed=new T.Mesh(new T.ConeGeometry(.4,1.6+(i%3)*.3,5),material(0x82933f,true));reed.position.set(-12+i*1.9,.18,-10+(i%4)*1.7);fixed.add(reed);}
+ box(fixed,0x5d4e33,[2,.3,-4],[4.2,.6,1.3]);box(fixed,0x6b5a3a,[2,.95,-4],[4.4,.16,1.4]);
+ for(let i=0;i<6;i++)box(fixed,0x54452c,[-.2+i*1.4,.35,-4.1],[.18,1.2,.18]);
  batch(fixed);const grit=dust(root,900,37);
  return {root,actors:[],update(t){grit.update(t,.4);return {dryChannels:5,water:0};}};
 }

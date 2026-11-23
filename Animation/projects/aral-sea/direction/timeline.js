@@ -1,7 +1,9 @@
 import {BEATS} from './beats.js';
 import {lensFor} from './lenses.js';
-// Revision 3: every shot is at most 40 frames / 1.666667s at 24 fps.
-export const FPS=24,MAX_SHOT_FRAMES=40;
+// Revision 4: every shot is at most 56 frames / 2.333333s at 24 fps, and the
+// camera travels a shorter one-way distance so both visual change and speed
+// feel slower and calmer than revision 3.
+export const FPS=24,MAX_SHOT_FRAMES=56,SPEED_SCALE=.7;
 export const MAP_CAMERA={position:[0,46,1.001],target:[0,0,1],fov:43};
 export const MAP_YEARS=[1960,1975,1989,2000,2014];
 const anchors={'basin-1960':1960,'basin-1975':1975,'basin-1989':1989,'basin-2000':2000,'basin-2014':2014};
@@ -24,20 +26,20 @@ const coverage={
  'fisheries-collapse':['factory','harbour','wreck','home','fish-market'],
  'afloat-memory':['harbour','fishing'],
  'same-boat-dry':['harbour','wreck','delta'],
- 'basin-1989':['map','village','map-detail','delta','reed-bed'],
+ 'basin-1989':['map','reed-bed','village','map-detail','delta'],
  'abandoned-port':['harbour','home'],
- 'salt-crust':['delta','laboratory','village','pan','reed-bed'],
+ 'salt-crust':['delta','reed-bed','laboratory','village','pan'],
  'chemical-residue':['laboratory','delta','pan'],
- 'dust-storm':['village','home','delta','reed-bed'],
+ 'dust-storm':['village','reed-bed','delta','home'],
  'climate-extremes':['home','village','regional','pan'],
  'people-in-the-dust':['village','home','laboratory'],
  'orbital-observer':['orbit','laboratory','regional','ground-station'],
  'basin-2000':['map','laboratory','ground-station'],
- 'basin-2014':['map','map-detail','delta','regional','wreck','pan','reed-bed'],
+ 'basin-2014':['map','map-detail','reed-bed','delta','regional','wreck','pan'],
  'saving-the-north':['dam','regional','spillway','lock'],
  'kok-aral-works':['spillway','dam','lock'],
- 'retained-water':['fishing','dam','reed-bed'],
- 'fish-return':['fishing','harbour','factory','fish-market','reed-bed'],
+ 'retained-water':['fishing','reed-bed','dam'],
+ 'fish-return':['fishing','reed-bed','harbour','factory','fish-market'],
  'partial-not-total':['regional','delta','map-detail','home','pan'],
  'warning-from-space':['orbit','regional','map-detail','ground-station'],
  'not-a-machine':['river','irrigation','delta','cotton','canal-tree'],
@@ -68,6 +70,15 @@ export function buildShots(n){
     const dx=Math.sin(visit*1.71)*.23,dz=Math.cos(visit*2.31)*.22;
     from[0]+=dx;to[0]+=dx;from[2]+=dz;to[2]+=dz;
     fov+=Math.sin(visit*1.3)*.8;
+    // Revision 4: shrink each corridor's one-way travel toward its midpoint so
+    // the camera moves slower. Direction and multi-angle character are kept,
+    // and cameras stay safely inside their authored bounds.
+    const mx=(from[0]+to[0])/2,my=(from[1]+to[1])/2,mz=(from[2]+to[2])/2;
+    from=[mx+(from[0]-mx)*SPEED_SCALE,my+(from[1]-my)*SPEED_SCALE,mz+(from[2]-mz)*SPEED_SCALE];
+    to=[mx+(to[0]-mx)*SPEED_SCALE,my+(to[1]-my)*SPEED_SCALE,mz+(to[2]-mz)*SPEED_SCALE];
+    const ax=(aim[0]+endAim[0])/2,ay=(aim[1]+endAim[1])/2,az=(aim[2]+endAim[2])/2;
+    aim=[ax+(aim[0]-ax)*SPEED_SCALE,ay+(aim[1]-ay)*SPEED_SCALE,az+(aim[2]-az)*SPEED_SCALE];
+    endAim=[ax+(endAim[0]-ax)*SPEED_SCALE,ay+(endAim[1]-ay)*SPEED_SCALE,az+(endAim[2]-az)*SPEED_SCALE];
    }
    shots.push({id:`${beatId}--${j+1}-${scene}`,beatId,scene,a,b:endParagraph,index:shots.length,beatIndex:b,
     beatStart:first/FPS,beatEnd:last/FPS,start:startFrame/FPS,end:endFrame/FPS,startFrame,endFrame,

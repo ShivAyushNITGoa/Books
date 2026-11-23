@@ -1,5 +1,5 @@
 import {T,group,box,ball,tube,segment,batch,material} from '../engine/geometry.js';
-import {terrain,water,flowParticles,dust,house} from './common.js';
+import {terrain,water,flowParticles,dust,house,fence} from './common.js';
 import {Actor} from '../cast/actor.js';
 import {roundedRoute} from '../../../engine/production/rounded-route.js';
 export const CANAL_PATHS=[
@@ -41,6 +41,10 @@ export function buildIrrigation(parent,n){
  const tank=new T.Mesh(new T.CylinderGeometry(1.2,1.2,2.4,20),material(0x8a8a7a));tank.position.set(16,1.2,-18);fixed.add(tank);
  for(let i=0;i<4;i++)segment(fixed,0x5a5a4e,[16+Math.cos(i/4*Math.PI*2)*1.1,.2,-18],[16+Math.cos(i/4*Math.PI*2)*1.1,2.4,-18],.05);
  house(fixed,-12,18,6,0xb5a582);
+ // A second water tank and a cotton-to-warehouse cart for irrigation depth.
+ const tank2=new T.Mesh(new T.CylinderGeometry(.9,.9,1.8,16),material(0x8a8a7a));tank2.position.set(-14,1.0,-16);fixed.add(tank2);
+ for(let i=0;i<3;i++)segment(fixed,0x5a5a4e,[-14+Math.cos(i/3*Math.PI*2)*.8,.15,-16],[-14+Math.cos(i/3*Math.PI*2)*.8,1.8,-16],.04);
+ for(let i=0;i<6;i++)fence(fixed,-20+i*3,.4,14);
  const cotton=group(root),rng=(i)=>{const x=Math.sin(i*23.17+1)*43758.545;return x-Math.floor(x);};
  for(let row=0;row<11;row++)for(let j=0;j<17;j++){
   const x=3+row*1.25,z=-12+j*1.9;if(Math.min(...[-1,7,15].map(v=>Math.abs(z-v)))<.9)continue;

@@ -2,10 +2,12 @@
   "status": "PASS at recorded preview build",
   "fullVideoExportStarted": false,
   "duration": 310.7916666666667,
-  "shots": 37,
-  "sceneCount": 6,
+  "revision": 4,
+  "revisionNote": "Halved visual change and camera speed (max shot 2.33s, corridor travel shrunk ~30%); animated shader sea with waves/fresnel/specular; grounded floating laboratory bench objects; expanded detail across all 23 locations.",
+  "shots": 151,
+  "sceneCount": 23,
   "automated": {
-    "sampledBrowserStates": 201,
+    "sampledBrowserStates": 543,
     "errors": [],
     "issues": [],
     "pixelIdenticalReturnSeeks": 10,
@@ -30,8 +32,8 @@
       }
     ],
     "actualPlayback": {
-      "time": 51.199282,
-      "audio": 51.547158,
+      "time": 51.477191,
+      "audio": 51.544326,
       "paused": false,
       "duration": 310.791667
     },

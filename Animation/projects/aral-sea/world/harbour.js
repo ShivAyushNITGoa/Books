@@ -29,6 +29,12 @@ export function buildHarbour(parent,n){
  for(let i=0;i<4;i++)barrel(fixed,10+(i%2)*1.4,9+Math.floor(i/2)*1.4,0x6a5a3e);
  for(let i=0;i<5;i++)crate(fixed,-14+i*1.3,1.3,12+(i%2)*.8);
  const wind=windmill(fixed,-20,20);
+ // More moored boats, a second crane, bollards and a storage shed for depth.
+ const fleet2=group(root);for(let i=0;i<6;i++){const b=boat(fleet2,{scale:.4+(i%3)*.07});b.position.set(-22+(i%3)*8,0,-24-Math.floor(i/3)*10);b.rotation.y=(i%2?-.2:.15);}
+ for(let i=0;i<10;i++)box(fixed,0x655d49,[-24+i*3,.55,3.2],[.16,1.8,.2]);
+ box(fixed,0x9c9a7e,[14,1.6,17],[5,3.2,6]);box(fixed,0xb0a482,[14,3.2,17],[5.2,.3,6.2]);
+ for(let i=0;i<4;i++)box(fixed,0x6a5a3e,[14-2+i*1.4,.4,17],[.2,.8,.2]);
+ for(let i=0;i<8;i++)box(fixed,0x6a5a3e,[-26+i*4,.4,4],[.2,.9,.2]);
  batch(fixed);
  const hullShadow=contactShadow(root,4,.24);hullShadow.position.set(-1,-.06,-2.6);hullShadow.scale.x=.4;
  const hero=boat(root);hero.position.set(-1,0,-2.6);hero.rotation.y=-.08;
@@ -52,7 +58,7 @@ export function buildHarbour(parent,n){
   sea.position.z=-49-(1-wet)*100;sea.material.opacity=wet>.01?.9:0;sea.visible=wet>.01;
   hero.position.y=wet>0?-.5*wet+Math.sin(t*1.1)*.025*wet:-.04;
   hero.rotation.z=wet>0?Math.sin(t*.8)*.006*wet:.035;hero.rotation.x=wet>0?Math.sin(t*.5)*.005*wet:0;
-  fleet.visible=!state.recovery;for(const b of fleet.children)b.position.y=-.4*wet;
+  fleet.visible=!state.recovery;fleet2.visible=!state.recovery;for(const b of fleet.children)b.position.y=-.4*wet;for(const b of fleet2.children)b.position.y=-.4*wet;
   for(let i=0;i<ripples.length;i++){
    const r=ripples[i],u=(t*.25+i*.17)%1;r.visible=wet>.8;r.position.set(-1+(i%3-1)*4,.43,-3-Math.floor(i/3)*3);r.scale.setScalar(.5+u*2);r.material.opacity=.18*(1-u);
   }

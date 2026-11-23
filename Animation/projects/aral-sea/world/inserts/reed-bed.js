@@ -16,6 +16,18 @@ export function buildReedBed(parent){
   }
   batch(g);
  }
+ // A second, denser band of reeds and standing birds for wetland depth.
+ for(let c=0;c<16;c++){
+  const x=Math.sin(c*3.3+1)*19,z=Math.cos(c*2.9+2)*13-6;
+  const g=group(fixed,[x,0,z]);
+  for(let i=0;i<11;i++){
+   const a=(i/11)*Math.PI*2,s=1.3+(i%3)*.25;
+   segment(g,0x72815a,[0,0,0],[Math.sin(a)*.16,s,Math.cos(a)*.16],.018);
+   ball(g,0x9a8a4a,[Math.sin(a)*.16,s,Math.cos(a)*.16],.06);
+  }
+  batch(g);
+ }
+ for(let i=0;i<5;i++){const rock=new T.Mesh(new T.DodecahedronGeometry(.5+(i%3)*.15),material(0x6a6250));rock.position.set(-18+i*8,.35,6+(i%3)*1.5);rock.rotation.set(i,i,i);fixed.add(rock);}
  // Exposed mudflat ridges and small pools.
  for(let i=0;i<24;i++){
   const x=Math.sin(i*5.3)*15,z=Math.cos(i*3.9)*10;
@@ -28,5 +40,5 @@ export function buildReedBed(parent){
  // Drifting reed fragments and grit.
  const grit=dust(root,380,89);
  batch(fixed);
- return {root,actors:[],update(t){sea.position.y=.3+Math.sin(t*.3)*.02;grit.update(t,.12);return {reedClusters:22,stemsPerCluster:14,mudRidges:24,pools:9};}};
+ return {root,actors:[],update(t){sea.position.y=.3+Math.sin(t*.3)*.02;grit.update(t,.12);return {reedClusters:38,stemsPerCluster:14,mudRidges:24,pools:9};}};
 }

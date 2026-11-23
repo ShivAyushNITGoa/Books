@@ -16,6 +16,10 @@ export function buildFishing(parent){
  // Extra floating buoys and a second small net for fishing-scene depth.
  for(let i=0;i<5;i++){const buoy=ball(root,0xe0b860,[-6+i*3,.9,-2+Math.sin(i)*1],.18);}
  const net2=group(root,[-3.5,.3,-1.5]);for(let j=0;j<14;j++)segment(net2,0x526f63,[-.9+j*.13,1.2,0],[-.9+j*.13,.05,.5],.008);for(let j=0;j<10;j++)segment(net2,0x526f63,[-.9,1.2-j*.11,j*.047],[.9,1.2-j*.11,j*.047],.008);batch(net2);
+ // A second smaller skiff and trailing foam to widen the fishing ground.
+ const skiff=boat(root,{rust:false,scale:.6});skiff.position.set(-12,-.22,3);skiff.rotation.y=.3;
+ const net3=group(root,[-12,.25,2.4]);for(let j=0;j<12;j++)segment(net3,0x526f63,[-.8+j*.12,1.1,0],[-.8+j*.12,.05,.45],.007);for(let j=0;j<9;j++)segment(net3,0x526f63,[-.8,1.1-j*.1,j*.04],[.8,1.1-j*.1,j*.04],.007);batch(net3);
+ for(let i=0;i<8;i++)ball(root,0xe0b860,[-16+i*2.4,.7,-3+Math.sin(i)*.8],.14);
  return {root,actors:[fisher],update(t){vessel.position.y=-.3+Math.sin(t*1.4)*.03;fisher.update(t);net.rotation.z=Math.sin(t*.8)*.035;net2.rotation.z=Math.sin(t*.7)*.04;
-  catches.forEach((f,i)=>{f.position.set(Math.sin(t*.7+i)*3.5,.47,-5+Math.cos(t*.7+i)*2);f.rotation.y=t*.7+i;});return {northernRecovery:true,netThreads:31,fish:12};}};
+  catches.forEach((f,i)=>{f.position.set(Math.sin(t*.7+i)*3.5,.47,-5+Math.cos(t*.7+i)*2);f.rotation.y=t*.7+i;});skiff.position.y=-.22+Math.sin(t*1.1)*.03;return {northernRecovery:true,netThreads:31,fish:12};}};
 }

@@ -10,20 +10,20 @@ const root=new URL('../projects/aral-sea/',import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),'utf8'),json=p=>JSON.parse(read(p));
 const n=json('narration.json'),shots=buildShots(n),data=json('assets/maps/geography.json');
 
-test('Aral revision 3 covers every narration frame with <=1.67-second shots',()=>{
- assert.equal(shots.length,206);assert.equal(shots[0].startFrame,0);assert.equal(shots.at(-1).endFrame,n.frames);
+test('Aral revision 4 covers every narration frame with <=2.33-second shots',()=>{
+ assert.equal(shots.length,151);assert.equal(shots[0].startFrame,0);assert.equal(shots.at(-1).endFrame,n.frames);
  for(let i=0;i<shots.length;i++){
   const s=shots[i];assert.ok(s.endFrame>s.startFrame);assert.ok(s.endFrame-s.startFrame<=MAX_SHOT_FRAMES);
-  assert.ok(s.end-s.start<=1.666667+1e-9);assert.equal(s.start,s.startFrame/FPS);if(i)assert.equal(s.startFrame,shots[i-1].endFrame);
+  assert.ok(s.end-s.start<=MAX_SHOT_FRAMES/FPS+1e-9);assert.equal(s.start,s.startFrame/FPS);if(i)assert.equal(s.startFrame,shots[i-1].endFrame);
  }
  for(const s of n.segments)assert.ok(shotAt(shots,(s.start+s.end)/2));
 });
-test('Aral revision 3 alternates real scene setups, not merely shot names',()=>{
+test('Aral revision 4 alternates real scene setups, not merely shot names',()=>{
  assert.equal(new Set(shots.map(s=>s.scene)).size,23);
  for(let i=1;i<shots.length;i++)assert.notEqual(shots[i].scene,shots[i-1].scene);
  for(const scene of ['wreck','factory','river','cotton','delta','laboratory','home','fishing','spillway','regional','map-detail','lock','pan','ground-station','fish-market','reed-bed','canal-tree'])assert.ok(shots.some(s=>s.scene===scene));
 });
-test('Aral camera corridors stay finite, cover many viewpoints and move fast',()=>{
+test('Aral camera corridors stay finite, cover many viewpoints and move at a calmer half-speed',()=>{
  const poses=new Set(),speeds=[];
  for(const s of shots){
   for(let i=0;i<=24;i++){
@@ -32,7 +32,7 @@ test('Aral camera corridors stay finite, cover many viewpoints and move fast',()
   }
   if(!s.comparison){poses.add(JSON.stringify(s.from));speeds.push(Math.hypot(...s.to.map((v,i)=>v-s.from[i]))/(s.end-s.start));}
  }
- assert.ok(poses.size>=180);speeds.sort((a,b)=>a-b);assert.ok(speeds[0]>2.5);assert.ok(speeds[Math.floor(speeds.length/2)]>5);
+ assert.ok(poses.size>=140);speeds.sort((a,b)=>a-b);assert.ok(speeds[0]>1.0);assert.ok(speeds[Math.floor(speeds.length/2)]>2.0);
 });
 test('Aral five brief comparison anchors retain exact camera registration; other maps move',()=>{
  const anchors=shots.filter(s=>s.comparison);assert.deepEqual(anchors.map(s=>s.anchorYear),MAP_YEARS);
@@ -102,5 +102,5 @@ test('Aral scene-scoped QA never mistakes a new remote insert for a broken harbo
 test('Aral QA still rejects real long shots, dry swimming fish and geometry failures',async()=>{
  const {frameIssues}=await import('../projects/aral-sea/tools/validate-preview-report.mjs');
  const q=frameIssues({scene:'harbour',beatId:'same-boat-dry',water:0,swimmingFishVisible:3,shotDuration:4,issues:[{error:'camera inside mesh'}],t:1});
- assert.ok(q.some(i=>i.error==='shot longer than 1.67 seconds'));assert.ok(q.some(i=>i.error==='swimming fish visible on dry seabed'));assert.ok(q.some(i=>i.issues?.length));
+ assert.ok(q.some(i=>i.error==='shot longer than 2.33 seconds'));assert.ok(q.some(i=>i.error==='swimming fish visible on dry seabed'));assert.ok(q.some(i=>i.issues?.length));
 });

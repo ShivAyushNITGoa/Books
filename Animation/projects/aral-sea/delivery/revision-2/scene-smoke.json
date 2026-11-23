@@ -2,11 +2,11 @@
   "errors": [],
   "states": [
     {
-      "t": 0.8125,
+      "t": 1.0625,
       "shot": "desert-bow--1-harbour",
       "beatId": "desert-bow",
       "comparison": false,
-      "shotDuration": 1.625,
+      "shotDuration": 2.125,
       "scene": "harbour",
       "native": [
         1280,
@@ -30,13 +30,13 @@
         "rows": 1
       },
       "captionWord": {
-        "index": 1,
-        "text": "fishing",
-        "start": 0.471667,
-        "end": 0.821667,
-        "x": 441,
+        "index": 2,
+        "text": "boat",
+        "start": 0.821667,
+        "end": 1.141667,
+        "x": 530,
         "y": 644,
-        "w": 91,
+        "w": 64,
         "h": 34
       },
       "water": 0,
@@ -50,19 +50,19 @@
       "issues": []
     },
     {
-      "t": 2.416666666666667,
+      "t": 3.2083333333333335,
       "shot": "desert-bow--2-wreck",
       "beatId": "desert-bow",
       "comparison": false,
-      "shotDuration": 1.5833333333333335,
+      "shotDuration": 2.166666666666667,
       "scene": "wreck",
       "native": [
         1280,
         720
       ],
       "camera": [
-        4.999999999999999,
-        3.6999999999999997,
+        5,
+        3.7,
         -9.28
       ],
       "target": [
@@ -71,20 +71,20 @@
         0
       ],
       "captionBox": {
-        "x": 547,
+        "x": 593.5,
         "y": 637,
-        "w": 186,
+        "w": 93,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 10,
-        "text": "desert.",
-        "start": 2.341667,
-        "end": 2.701667,
-        "x": 619,
+        "index": 11,
+        "text": "Not",
+        "start": 3.001667,
+        "end": 3.251667,
+        "x": 613.5,
         "y": 644,
-        "w": 94,
+        "w": 53,
         "h": 34
       },
       "exposedRibs": 12,
@@ -96,11 +96,11 @@
       "issues": []
     },
     {
-      "t": 4.020833333333333,
+      "t": 5.354166666666667,
       "shot": "desert-bow--3-delta",
       "beatId": "desert-bow",
       "comparison": false,
-      "shotDuration": 1.6249999999999996,
+      "shotDuration": 2.125,
       "scene": "delta",
       "native": [
         1280,
@@ -108,7 +108,7 @@
       ],
       "camera": [
         10.5,
-        3.8000000000000003,
+        3.8000000000000007,
         -11.28
       ],
       "target": [
@@ -117,65 +117,56 @@
         -1.5
       ],
       "captionBox": {
-        "x": 519.5,
+        "x": 479.5,
         "y": 637,
-        "w": 241,
+        "w": 321,
         "h": 55,
         "rows": 1
       },
-      "captionWord": {
-        "index": 12,
-        "text": "beside",
-        "start": 3.871667,
-        "end": 4.211667,
-        "x": 539.5,
-        "y": 644,
-        "w": 90,
-        "h": 34
-      },
+      "captionWord": null,
       "dryChannels": 5,
       "water": 0,
-      "drawCalls": 18,
-      "triangles": 216526,
+      "drawCalls": 23,
+      "triangles": 217122,
       "actors": [],
       "issues": []
     },
     {
-      "t": 12.0625,
+      "t": 13.666666666666668,
       "shot": "ship-graveyard--4-pan",
       "beatId": "ship-graveyard",
       "comparison": false,
-      "shotDuration": 1.625,
+      "shotDuration": 2.083333333333334,
       "scene": "pan",
       "native": [
         1280,
         720
       ],
       "camera": [
-        10.5,
+        10.499999999999996,
         4.7,
-        -12.78
+        -12.779999999999998
       ],
       "target": [
         0,
-        0.55,
-        -1.5
+        0.5499999999999999,
+        -1.4999999999999996
       ],
       "captionBox": {
-        "x": 306.5,
+        "x": 426,
         "y": 637,
-        "w": 667,
+        "w": 428,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 37,
-        "text": "ships",
-        "start": 11.911667,
-        "end": 12.221667,
-        "x": 485.5,
+        "index": 45,
+        "text": "the",
+        "start": 13.611667,
+        "end": 13.681667,
+        "x": 514,
         "y": 644,
-        "w": 74,
+        "w": 48,
         "h": 34
       },
       "saltPans": 6,
@@ -187,20 +178,20 @@
       "issues": []
     },
     {
-      "t": 33.27083333333333,
+      "t": 33.45833333333333,
       "shot": "name-the-basin--1-map-detail",
       "beatId": "name-the-basin",
       "comparison": false,
-      "shotDuration": 1.5416666666666643,
+      "shotDuration": 1.9166666666666643,
       "scene": "map-detail",
       "native": [
         1280,
         720
       ],
       "camera": [
-        6.000000000000019,
-        29.00000000000001,
-        5.720000000000017
+        6.000000000000011,
+        29.000000000000004,
+        5.7200000000000095
       ],
       "target": [
         0,
@@ -215,13 +206,13 @@
         "rows": 1
       },
       "captionWord": {
-        "index": 105,
-        "text": "where",
-        "start": 33.151667,
-        "end": 33.291667,
-        "x": 531.5,
+        "index": 106,
+        "text": "this",
+        "start": 33.291667,
+        "end": 33.461667,
+        "x": 615.5,
         "y": 644,
-        "w": 86,
+        "w": 53,
         "h": 34
       },
       "year": 1960,
@@ -396,20 +387,20 @@
       "issues": []
     },
     {
-      "t": 34.8125,
+      "t": 35.39583333333333,
       "shot": "name-the-basin--2-regional",
       "beatId": "name-the-basin",
       "comparison": false,
-      "shotDuration": 1.5416666666666714,
+      "shotDuration": 1.9583333333333357,
       "scene": "regional",
       "native": [
         1280,
         720
       ],
       "camera": [
-        21.5,
-        81.5,
-        27.72
+        21.500000000000014,
+        81.50000000000001,
+        27.720000000000006
       ],
       "target": [
         13,
@@ -424,13 +415,13 @@
         "rows": 1
       },
       "captionWord": {
-        "index": 111,
-        "text": "to",
-        "start": 34.751667,
-        "end": 34.841667,
-        "x": 497.5,
+        "index": 115,
+        "text": "largest",
+        "start": 35.131667,
+        "end": 35.661667,
+        "x": 658.5,
         "y": 644,
-        "w": 33,
+        "w": 93,
         "h": 34
       },
       "year": 1960,
@@ -605,11 +596,11 @@
       "issues": []
     },
     {
-      "t": 41,
+      "t": 41.145833333333336,
       "shot": "basin-1960--1-map",
       "beatId": "basin-1960",
       "comparison": true,
-      "shotDuration": 1.5833333333333286,
+      "shotDuration": 1.875,
       "scene": "map",
       "native": [
         1280,
@@ -814,41 +805,41 @@
       "issues": []
     },
     {
-      "t": 51.9375,
+      "t": 52.91666666666667,
       "shot": "working-port--2-factory",
       "beatId": "working-port",
       "comparison": false,
-      "shotDuration": 1.5416666666666714,
+      "shotDuration": 2.1666666666666643,
       "scene": "factory",
       "native": [
         1280,
         720
       ],
       "camera": [
-        3.5,
-        3.5,
-        -5.08
+        3.499999999999992,
+        3.499999999999999,
+        -5.079999999999998
       ],
       "target": [
-        -0.5,
+        -0.5000000000000011,
         1.5,
         1
       ],
       "captionBox": {
-        "x": 300,
+        "x": 270.5,
         "y": 637,
-        "w": 680,
+        "w": 739,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 157,
-        "text": "busy",
-        "start": 51.643628,
-        "end": 51.973628,
-        "x": 760,
+        "index": 160,
+        "text": "entire",
+        "start": 52.693628,
+        "end": 53.103628,
+        "x": 290.5,
         "y": 644,
-        "w": 69,
+        "w": 79,
         "h": 34
       },
       "conveyorRollers": 31,
@@ -887,25 +878,25 @@
       "issues": []
     },
     {
-      "t": 53.458333333333336,
+      "t": 55.10416666666667,
       "shot": "working-port--3-fishing",
       "beatId": "working-port",
       "comparison": false,
-      "shotDuration": 1.5,
+      "shotDuration": 2.2083333333333357,
       "scene": "fishing",
       "native": [
         1280,
         720
       ],
       "camera": [
-        7.5,
-        4.9,
-        -11.28
+        7.499999999999993,
+        4.8999999999999995,
+        -11.279999999999996
       ],
       "target": [
         0,
-        1.45,
-        -0.25
+        1.4499999999999997,
+        -0.24999999999999944
       ],
       "captionBox": {
         "x": 270.5,
@@ -915,20 +906,20 @@
         "rows": 1
       },
       "captionWord": {
-        "index": 161,
-        "text": "communities.",
-        "start": 53.103628,
-        "end": 53.723628,
-        "x": 367.5,
+        "index": 164,
+        "text": "people",
+        "start": 55.043628,
+        "end": 55.533628,
+        "x": 735.5,
         "y": 644,
-        "w": 176,
+        "w": 92,
         "h": 34
       },
       "northernRecovery": true,
       "netThreads": 31,
       "fish": 12,
-      "drawCalls": 103,
-      "triangles": 226966,
+      "drawCalls": 130,
+      "triangles": 249464,
       "actors": [
         {
           "id": "northern-fisher",
@@ -959,41 +950,41 @@
       "issues": []
     },
     {
-      "t": 54.97916666666667,
+      "t": 57.29166666666667,
       "shot": "working-port--4-fish-market",
       "beatId": "working-port",
       "comparison": false,
-      "shotDuration": 1.5416666666666643,
+      "shotDuration": 2.1666666666666643,
       "scene": "fish-market",
       "native": [
         1280,
         720
       ],
       "camera": [
-        6.499999999999979,
+        6.499999999999989,
         4.799999999999999,
-        -10.77999999999999
+        -10.779999999999994
       ],
       "target": [
         0,
-        1.6999999999999995,
-        -0.49999999999999767
+        1.6999999999999997,
+        -0.49999999999999883
       ],
       "captionBox": {
-        "x": 270.5,
+        "x": 260,
         "y": 637,
-        "w": 739,
+        "w": 760,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 163,
-        "text": "60,000",
-        "start": 54.343628,
-        "end": 55.043628,
-        "x": 640.5,
+        "index": 170,
+        "text": "Ships",
+        "start": 57.143628,
+        "end": 57.443628,
+        "x": 482,
         "y": 644,
-        "w": 97,
+        "w": 77,
         "h": 34
       },
       "marketStalls": 5,
@@ -1056,11 +1047,11 @@
       "issues": []
     },
     {
-      "t": 67.20833333333333,
+      "t": 67.95833333333333,
       "shot": "irrigation-plan--2-river",
       "beatId": "irrigation-plan",
       "comparison": false,
-      "shotDuration": 1.5,
+      "shotDuration": 2,
       "scene": "river",
       "native": [
         1280,
@@ -1077,26 +1068,26 @@
         -1
       ],
       "captionBox": {
-        "x": 356.5,
+        "x": 401.5,
         "y": 637,
-        "w": 567,
+        "w": 477,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 201,
-        "text": "massive",
-        "start": 67.043628,
-        "end": 67.443628,
-        "x": 793.5,
+        "index": 202,
+        "text": "experiment",
+        "start": 67.443628,
+        "end": 67.983628,
+        "x": 421.5,
         "y": 644,
-        "w": 110,
+        "w": 147,
         "h": 34
       },
       "riverCenterlineVertices": 61,
       "irrigationBranches": 3,
-      "drawCalls": 84,
-      "triangles": 217024,
+      "drawCalls": 89,
+      "triangles": 245392,
       "actors": [
         {
           "id": "river-surveyor",
@@ -1127,11 +1118,11 @@
       "issues": []
     },
     {
-      "t": 68.70833333333333,
+      "t": 69.95833333333333,
       "shot": "irrigation-plan--3-irrigation",
       "beatId": "irrigation-plan",
       "comparison": false,
-      "shotDuration": 1.5,
+      "shotDuration": 2,
       "scene": "irrigation",
       "native": [
         1280,
@@ -1148,27 +1139,27 @@
         3.5
       ],
       "captionBox": {
-        "x": 401.5,
+        "x": 371,
         "y": 637,
-        "w": 477,
+        "w": 538,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 204,
-        "text": "already",
-        "start": 68.363628,
-        "end": 68.903628,
-        "x": 623.5,
+        "index": 207,
+        "text": "Soviet",
+        "start": 69.763628,
+        "end": 70.163628,
+        "x": 445,
         "y": 644,
-        "w": 100,
+        "w": 85,
         "h": 34
       },
       "gateLift": 0,
       "canalConnected": true,
       "cottonRows": 11,
-      "drawCalls": 79,
-      "triangles": 803166,
+      "drawCalls": 80,
+      "triangles": 807596,
       "actors": [
         {
           "id": "canal-engineer",
@@ -1199,11 +1190,11 @@
       "issues": []
     },
     {
-      "t": 70.20833333333333,
+      "t": 71.95833333333333,
       "shot": "irrigation-plan--4-cotton",
       "beatId": "irrigation-plan",
       "comparison": false,
-      "shotDuration": 1.5,
+      "shotDuration": 2,
       "scene": "cotton",
       "native": [
         1280,
@@ -1220,27 +1211,27 @@
         0.5
       ],
       "captionBox": {
-        "x": 371,
+        "x": 283,
         "y": 637,
-        "w": 538,
+        "w": 714,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 208,
-        "text": "Union",
-        "start": 70.163628,
-        "end": 70.453628,
-        "x": 528,
+        "index": 216,
+        "text": "Central",
+        "start": 71.883628,
+        "end": 72.283628,
+        "x": 407,
         "y": 644,
-        "w": 81,
+        "w": 99,
         "h": 34
       },
       "cottonPlants": 140,
       "bollsPerPlant": 20,
       "furrows": 5,
-      "drawCalls": 53,
-      "triangles": 1263824,
+      "drawCalls": 54,
+      "triangles": 1267532,
       "actors": [
         {
           "id": "cotton-picker",
@@ -1271,11 +1262,11 @@
       "issues": []
     },
     {
-      "t": 71.70833333333333,
+      "t": 73.95833333333333,
       "shot": "irrigation-plan--5-canal-tree",
       "beatId": "irrigation-plan",
       "comparison": false,
-      "shotDuration": 1.5,
+      "shotDuration": 2,
       "scene": "canal-tree",
       "native": [
         1280,
@@ -1299,13 +1290,13 @@
         "rows": 1
       },
       "captionWord": {
-        "index": 214,
-        "text": "lands",
-        "start": 71.493628,
-        "end": 71.823628,
-        "x": 303,
+        "index": 220,
+        "text": "agricultural",
+        "start": 73.523628,
+        "end": 74.133628,
+        "x": 750,
         "y": 644,
-        "w": 75,
+        "w": 148,
         "h": 34
       },
       "treeRows": 2,
@@ -1313,7 +1304,7 @@
       "waterwheel": true,
       "canalConnected": true,
       "drawCalls": 63,
-      "triangles": 284110,
+      "triangles": 286508,
       "actors": [
         {
           "id": "canal-walker",
@@ -1344,41 +1335,41 @@
       "issues": []
     },
     {
-      "t": 98.1875,
+      "t": 100.47916666666666,
       "shot": "turn-the-gate--3-lock",
       "beatId": "turn-the-gate",
       "comparison": false,
-      "shotDuration": 1.375,
+      "shotDuration": 2.2916666666666714,
       "scene": "lock",
       "native": [
         1280,
         720
       ],
       "camera": [
-        6,
-        5.7,
-        -11.28
+        6.000000000000018,
+        5.700000000000001,
+        -11.28000000000001
       ],
       "target": [
         0,
-        1.9,
-        -1.5
+        1.9000000000000004,
+        -1.5000000000000022
       ],
       "captionBox": {
-        "x": 271.5,
+        "x": 256,
         "y": 637,
-        "w": 737,
+        "w": 768,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 285,
-        "text": "sending",
-        "start": 97.894861,
-        "end": 98.234861,
-        "x": 881.5,
+        "index": 292,
+        "text": "farmland",
+        "start": 99.944861,
+        "end": 100.494861,
+        "x": 788,
         "y": 644,
-        "w": 107,
+        "w": 119,
         "h": 34
       },
       "lockChamber": true,
@@ -1386,7 +1377,7 @@
       "gearTeeth": 12,
       "flowParticles": 120,
       "drawCalls": 104,
-      "triangles": 200474,
+      "triangles": 202872,
       "actors": [
         {
           "id": "lock-keeper",
@@ -1417,11 +1408,11 @@
       "issues": []
     },
     {
-      "t": 146.08333333333334,
+      "t": 148.70833333333334,
       "shot": "fisheries-collapse--4-home",
       "beatId": "fisheries-collapse",
       "comparison": false,
-      "shotDuration": 1.5,
+      "shotDuration": 2.25,
       "scene": "home",
       "native": [
         1280,
@@ -1437,23 +1428,8 @@
         1.65,
         0.25
       ],
-      "captionBox": {
-        "x": 291,
-        "y": 637,
-        "w": 698,
-        "h": 55,
-        "rows": 1
-      },
-      "captionWord": {
-        "index": 427,
-        "text": "commercial",
-        "start": 145.782327,
-        "end": 146.192327,
-        "x": 726,
-        "y": 644,
-        "w": 154,
-        "h": 34
-      },
+      "captionBox": null,
+      "captionWord": null,
       "enclosedRoom": true,
       "windowCurtains": 6,
       "drawCalls": 60,
@@ -1488,11 +1464,58 @@
       "issues": []
     },
     {
-      "t": 164.75,
-      "shot": "basin-1989--2-village",
+      "t": 165.375,
+      "shot": "basin-1989--2-reed-bed",
       "beatId": "basin-1989",
       "comparison": false,
-      "shotDuration": 1.6666666666666856,
+      "shotDuration": 2.0833333333333144,
+      "scene": "reed-bed",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        11.5,
+        5,
+        -13.780000000000001
+      ],
+      "target": [
+        0,
+        0.9,
+        -1.5
+      ],
+      "captionBox": {
+        "x": 354.5,
+        "y": 637,
+        "w": 571,
+        "h": 55,
+        "rows": 1
+      },
+      "captionWord": {
+        "index": 479,
+        "text": "into",
+        "start": 165.362327,
+        "end": 165.572327,
+        "x": 431.5,
+        "y": 644,
+        "w": 55,
+        "h": 34
+      },
+      "reedClusters": 38,
+      "stemsPerCluster": 14,
+      "mudRidges": 24,
+      "pools": 9,
+      "drawCalls": 22,
+      "triangles": 469774,
+      "actors": [],
+      "issues": []
+    },
+    {
+      "t": 167.4375,
+      "shot": "basin-1989--3-village",
+      "beatId": "basin-1989",
+      "comparison": false,
+      "shotDuration": 2.0416666666666856,
       "scene": "village",
       "native": [
         1280,
@@ -1509,26 +1532,26 @@
         2
       ],
       "captionBox": {
-        "x": 404.5,
+        "x": 359,
         "y": 637,
-        "w": 471,
+        "w": 562,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 477,
-        "text": "had",
-        "start": 164.572327,
-        "end": 164.762327,
-        "x": 800.5,
+        "index": 486,
+        "text": "North",
+        "start": 167.352327,
+        "end": 167.672327,
+        "x": 379,
         "y": 644,
-        "w": 55,
+        "w": 79,
         "h": 34
       },
       "storm": 0.2,
       "streetClear": true,
-      "drawCalls": 101,
-      "triangles": 225604,
+      "drawCalls": 105,
+      "triangles": 231684,
       "actors": [
         {
           "id": "resident",
@@ -1584,71 +1607,24 @@
       "issues": []
     },
     {
-      "t": 169.70833333333331,
-      "shot": "basin-1989--5-reed-bed",
-      "beatId": "basin-1989",
-      "comparison": false,
-      "shotDuration": 1.6666666666666572,
-      "scene": "reed-bed",
-      "native": [
-        1280,
-        720
-      ],
-      "camera": [
-        11.500000000000094,
-        5.000000000000007,
-        -13.78000000000005
-      ],
-      "target": [
-        0,
-        0.9000000000000017,
-        -1.5000000000000084
-      ],
-      "captionBox": {
-        "x": 359,
-        "y": 637,
-        "w": 562,
-        "h": 55,
-        "rows": 1
-      },
-      "captionWord": {
-        "index": 493,
-        "text": "South",
-        "start": 169.462327,
-        "end": 169.822327,
-        "x": 819,
-        "y": 644,
-        "w": 82,
-        "h": 34
-      },
-      "reedClusters": 22,
-      "stemsPerCluster": 14,
-      "mudRidges": 24,
-      "pools": 9,
-      "drawCalls": 19,
-      "triangles": 422068,
-      "actors": [],
-      "issues": []
-    },
-    {
-      "t": 177.85416666666669,
-      "shot": "salt-crust--2-laboratory",
+      "t": 180.25,
+      "shot": "salt-crust--3-laboratory",
       "beatId": "salt-crust",
       "comparison": false,
-      "shotDuration": 1.4583333333333428,
+      "shotDuration": 1.8333333333333144,
       "scene": "laboratory",
       "native": [
         1280,
         720
       ],
       "camera": [
-        2.4999999999999316,
-        3.299999999999998,
-        -4.2799999999999905
+        2.5,
+        3.3,
+        -4.279999999999999
       ],
       "target": [
         0,
-        1.849999999999999,
+        1.85,
         1
       ],
       "captionBox": {
@@ -1659,13 +1635,13 @@
         "rows": 1
       },
       "captionWord": {
-        "index": 517,
-        "text": "water",
-        "start": 177.630973,
-        "end": 177.920973,
-        "x": 415.5,
+        "index": 522,
+        "text": "lakebed.",
+        "start": 179.890973,
+        "end": 180.390973,
+        "x": 837.5,
         "y": 644,
-        "w": 79,
+        "w": 112,
         "h": 34
       },
       "enclosedRoom": true,
@@ -1703,11 +1679,11 @@
       "issues": []
     },
     {
-      "t": 212.16666666666666,
+      "t": 212.54166666666666,
       "shot": "orbital-observer--1-orbit",
       "beatId": "orbital-observer",
       "comparison": false,
-      "shotDuration": 1.5,
+      "shotDuration": 2.25,
       "scene": "orbit",
       "native": [
         1280,
@@ -1731,13 +1707,13 @@
         "rows": 1
       },
       "captionWord": {
-        "index": 611,
-        "text": "satellites",
-        "start": 211.890973,
-        "end": 212.410973,
-        "x": 453.5,
+        "index": 612,
+        "text": "revealed",
+        "start": 212.410973,
+        "end": 212.760973,
+        "x": 568.5,
         "y": 644,
-        "w": 117,
+        "w": 113,
         "h": 34
       },
       "cartographicGlobe": true,
@@ -1747,41 +1723,41 @@
       "issues": []
     },
     {
-      "t": 216.64583333333331,
+      "t": 219.25,
       "shot": "orbital-observer--4-ground-station",
       "beatId": "orbital-observer",
       "comparison": false,
-      "shotDuration": 1.4583333333333428,
+      "shotDuration": 2.25,
       "scene": "ground-station",
       "native": [
         1280,
         720
       ],
       "camera": [
-        7.500000000000088,
-        6.700000000000006,
-        -11.280000000000047
+        7.5,
+        6.7,
+        -11.28
       ],
       "target": [
         0,
-        2.350000000000003,
-        -1.5000000000000098
+        2.35,
+        -1.5
       ],
       "captionBox": {
-        "x": 326,
+        "x": 408.5,
         "y": 637,
-        "w": 628,
+        "w": 463,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 623,
-        "text": "images",
-        "start": 216.300973,
-        "end": 216.730973,
-        "x": 683,
+        "index": 628,
+        "text": "was",
+        "start": 219.240973,
+        "end": 219.370973,
+        "x": 665.5,
         "y": 644,
-        "w": 98,
+        "w": 59,
         "h": 34
       },
       "groundStation": true,
@@ -1819,23 +1795,23 @@
       "issues": []
     },
     {
-      "t": 239.27083333333331,
+      "t": 239.54166666666666,
       "shot": "saving-the-north--1-dam",
       "beatId": "saving-the-north",
       "comparison": false,
-      "shotDuration": 1.4583333333333428,
+      "shotDuration": 2,
       "scene": "dam",
       "native": [
         1280,
         720
       ],
       "camera": [
-        22.500000000000107,
-        14.000000000000059,
-        26.720000000000066
+        22.5,
+        14,
+        26.72
       ],
       "target": [
-        0.49999999999999023,
+        0.5,
         1,
         0
       ],
@@ -1847,20 +1823,20 @@
         "rows": 1
       },
       "captionWord": {
-        "index": 681,
-        "text": "story",
-        "start": 238.905243,
-        "end": 239.305243,
-        "x": 547.5,
+        "index": 682,
+        "text": "didn't",
+        "start": 239.305243,
+        "end": 239.655243,
+        "x": 617.5,
         "y": 644,
-        "w": 72,
+        "w": 78,
         "h": 34
       },
       "northRetained": true,
       "southRefilled": false,
       "spillwayCount": 3,
       "drawCalls": 68,
-      "triangles": 256344,
+      "triangles": 266536,
       "actors": [
         {
           "id": "dam-keeper",
@@ -1891,20 +1867,20 @@
       "issues": []
     },
     {
-      "t": 242.14583333333331,
+      "t": 243.58333333333334,
       "shot": "saving-the-north--3-spillway",
       "beatId": "saving-the-north",
       "comparison": false,
-      "shotDuration": 1.4583333333333428,
+      "shotDuration": 2,
       "scene": "spillway",
       "native": [
         1280,
         720
       ],
       "camera": [
-        8.500000000000068,
-        7.100000000000009,
-        14.220000000000038
+        8.5,
+        7.1,
+        14.219999999999999
       ],
       "target": [
         0,
@@ -1912,27 +1888,27 @@
         1
       ],
       "captionBox": {
-        "x": 306.5,
+        "x": 350.5,
         "y": 637,
-        "w": 667,
+        "w": 579,
         "h": 55,
         "rows": 1
       },
       "captionWord": {
-        "index": 690,
-        "text": "something",
-        "start": 241.915243,
-        "end": 242.265243,
-        "x": 696.5,
+        "index": 694,
+        "text": "attempting",
+        "start": 243.295243,
+        "end": 243.735243,
+        "x": 499.5,
         "y": 644,
-        "w": 140,
+        "w": 142,
         "h": 34
       },
       "connectedSpillway": true,
       "gearTeeth": 12,
       "flowParticles": 250,
       "drawCalls": 78,
-      "triangles": 197568,
+      "triangles": 202364,
       "actors": [
         {
           "id": "spillway-keeper",
