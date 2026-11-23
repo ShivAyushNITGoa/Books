@@ -1,0 +1,17 @@
+{
+  "voiceover.flac": {
+    "decodedSamples": 14918000,
+    "decodedDuration": 310.7916666666667,
+    "fullDecode": "PASS",
+    "sha256": "78cd50abc230e0bfe9ad083ed8751452dd3b8bd71e87ef6e8a531c54f9327f24"
+  },
+  "aral-sea-directed-voice04-1.2x.mp3": {
+    "decodedSamples": 14918000,
+    "decodedDuration": 310.7916666666667,
+    "fullDecode": "PASS",
+    "sha256": "3f63bb2e9287924eebbb6dd7141e7805098c544f22a65636a94e563a1b1d1540"
+  },
+  "masterExactSampleCount": true,
+  "mp3LoudnessSummary": "Integrated loudness:\n    I:         -16.5 LUFS\n    Threshold: -26.8 LUFS\n\n  Loudness range:\n    LRA:         2.8 LU\n    Threshold: -36.9 LUFS\n    LRA low:   -18.4 LUFS\n    LRA high:  -15.6 LUFS\n\n  True peak:\n    Peak:       -0.9 dBFS\n[out#0/null @ 0x563513431880] video:0KiB audio:29137KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:05:10.79 bitrate=N/A speed= 202x elapsed=0:00:01.53",
+  "scope": "Technical full-file decode and metadata checks; not a claim of full-length human listening or exact emotional performance."
+}
