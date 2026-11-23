@@ -5,12 +5,15 @@ import {createDepthCamera} from './depth-camera.js';
 import {drawLocation} from './locations.js';
 import {drawStickFigure} from './stick-figures.js';
 import {openingA, openingB, noticingB, texting, handoff, boundaryA, listeningB} from './acting.js';
-const canvas=document.querySelector('#c');canvas.width=1080;canvas.height=1920;
+const canvas=document.querySelector('#c');
+const is2k=new URLSearchParams(location.search).get('resolution')==='2k';
+const WIDTH=is2k?1440:1080,HEIGHT=is2k?2560:1920,SCALE=WIDTH/540;
+canvas.width=WIDTH;canvas.height=HEIGHT;
 const display=canvas.getContext('2d',{alpha:false});
 const backCanvas=document.createElement('canvas'),actorCanvas=document.createElement('canvas');
-for(const layer of [backCanvas,actorCanvas]){layer.width=1080;layer.height=1920;}
+for(const layer of [backCanvas,actorCanvas]){layer.width=WIDTH;layer.height=HEIGHT;}
 const background=backCanvas.getContext('2d'),actors=actorCanvas.getContext('2d');
-const depthCamera=createDepthCamera(1080,1920);
+const depthCamera=createDepthCamera(WIDTH,HEIGHT);
 let c=display;
 await document.fonts.load('700 32px NotoDeva');await document.fonts.ready;
 const P={ink:'#211e20',line:'#312b2b',dark:'#251f25',burg:'#542a33',burg2:'#73404a',wine:'#3a252c',gold:'#d2aa72',cream:'#eedbc0',paper:'#f7e9d1',skinA:'#ba896d',skinB:'#ab7a5f',shirtA:'#394046',shirtB:'#66634c'};
@@ -29,7 +32,7 @@ function person(x,y,who,opt={}){
 function phone(x,y,notify=false){R(x-11,y-22,22,45,'#161c20',4);R(x-8.5,y-17,17,33,'#d6dfd6',2);R(x-4,y-20,8,2,'#899b9c',1);if(notify){R(x-6,y-8,12,7,'#d5ae74',2)}else{L(x-5,y-6,x+5,y-6,'#a5b4ad',1);L(x-5,y-1,x+3,y-1,'#a5b4ad',1)}}
 function book(x,y){R(x-23,y-15,46,30,'#755442',2);R(x-20,y-13,40,26,'#e9d8b8',1);L(x,y-12,x,y+11,'#bca98a',1);for(let j=0;j<3;j++){L(x-16,y-7+j*5,x-4,y-7+j*5,'#c0aa8d',1);L(x+4,y-7+j*5,x+16,y-7+j*5,'#c0aa8d',1)}}
 function file(x,y){R(x-18,y-20,37,37,'#bf9a70',2);R(x-15,y-15,31,27,'#dfc69f',1);L(x-10,y-8,x+10,y-8,'#a58c70',1);L(x-10,y-2,x+8,y-2,'#a58c70',1)}
-function reference(who){frameTime=.7;c.setTransform(2,0,0,2,0,0);R(0,0,540,960,P.wine);R(48,70,444,820,'#3d3031',24);E(270,710,180,50,'#1c181b55');person(270,700,who,{scale:1.85});}
+function reference(who){frameTime=.7;c.setTransform(SCALE,0,0,SCALE,0,0);R(0,0,540,960,P.wine);R(48,70,444,820,'#3d3031',24);E(270,710,180,50,'#1c181b55');person(270,700,who,{scale:1.85});}
 window.drawReference=reference;
 window.setT=t=>reference('A');window.ready=true;
 // Shared locations: every return reuses the same set, not random artwork.
@@ -105,8 +108,8 @@ function abstract(){R(0,0,540,960,'#2d2328');R(35,70,470,730,'#74505a',10);R(40,
 // against the independently positioned character and prop rig (not full 3D geometry).
 function backPlane(draw){
  const previous=c;c=background;
- c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,1080,1920);
- c.setTransform(2,0,0,2,0,0);
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,WIDTH,HEIGHT);
+ c.setTransform(SCALE,0,0,SCALE,0,0);
  draw();
  let shade=c.createRadialGradient(245,450,160,270,460,650);shade.addColorStop(0,'#f0ca9408');shade.addColorStop(1,'#140d153a');R(-5,-5,550,970,shade);
  c=previous;
@@ -176,12 +179,12 @@ function render(outputTime){
  let ch=timeline.find(v=>t>=v[0]&&t<v[1])||timeline.at(-1),[start,end,id]=ch,u=t-start,d=end-start;
  sceneId=id;sceneU=u;depthMotion=(id==='taken'||id==='loop')?0:Math.sin(Math.min(u,d)*.65);
  // Render scenery and performers separately, then project both in 3D.
- actors.setTransform(1,0,0,1,0,0);actors.clearRect(0,0,1080,1920);
- c=actors;c.setTransform(2,0,0,2,0,0);
+ actors.setTransform(1,0,0,1,0,0);actors.clearRect(0,0,WIDTH,HEIGHT);
+ c=actors;c.setTransform(SCALE,0,0,SCALE,0,0);
  let shot=shotFor(id,u);drawScene(id,u,d);
  c=display;c.setTransform(1,0,0,1,0,0);
  c.drawImage(depthCamera.render(backCanvas,actorCanvas,shot),0,0);
- c.setTransform(2,0,0,2,0,0);foreground(c,shot.foreground);grade(c);
+ c.setTransform(SCALE,0,0,SCALE,0,0);foreground(c,shot.foreground);grade(c);
  if(captions[id])caption(captions[id],Math.min(1,u/.35,(end-t)/.35));
 }
 window.setT=render;window.renderSafe=async t=>{render(t);return true};render(0);window.ready=true;

@@ -20,9 +20,10 @@ node Animation/projects/absence-cinematic/check-depth.mjs
 node Animation/projects/absence-cinematic/render.mjs --stills
 node Animation/projects/absence-cinematic/check-loop.mjs
 node Animation/projects/absence-cinematic/check-performance.mjs
-node Animation/projects/absence-cinematic/render.mjs --benchmark
-node Animation/projects/absence-cinematic/render.mjs
-python3 Animation/projects/absence-cinematic/qa.py
+node Animation/projects/absence-cinematic/render.mjs --2k --benchmark
+node Animation/projects/absence-cinematic/check-loop.mjs --2k
+node Animation/projects/absence-cinematic/render.mjs --2k --qa
+# Or run QA separately: python3 Animation/projects/absence-cinematic/qa.py --2k
 ```
 
-`preview.html` is the interactive source player, not an encoded video or render-progress screen. Output media is ignored. The native 1080×1920 / 30 fps benchmark processed 30 frames in 19.918 seconds with zero browser errors; estimate ~42.8 minutes for a complete render. 38 stills and the first/last source frame check passed. A browser-level depth test measured a 40-pixel background displacement while the foreground test marker stayed fixed when the camera yaw changed. An encode must still pass `qa.py` and visual review before distribution.
+`preview.html` is the interactive source player, not an encoded video or render-progress screen. Output media is ignored. The native 1440×2560 / 30 fps benchmark processed 30 frames in 36.295 seconds with zero browser errors; estimate ~78 minutes for a complete render. Pass `--2k` to render, stills, loop check and QA; without it the project uses 1080×1920. 38 stills and the first/last source frame check passed. A browser-level depth test measured a 40-pixel background displacement while the foreground test marker stayed fixed when the camera yaw changed. An encode must still pass `qa.py` and visual review before distribution.

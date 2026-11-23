@@ -5,11 +5,15 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import imageio_ffmpeg
 
 here = Path(__file__).resolve().parent
-video = here / 'output/absence-cinematic-1080.mp4'
-report = here / 'output/qa.json'
+is_2k = '--2k' in sys.argv
+suffix = '2k' if is_2k else '1080'
+width, height = (1440, 2560) if is_2k else (1080, 1920)
+video = here / f'output/absence-cinematic-{suffix}.mp4'
+report = here / f'output/qa-{suffix}.json'
 report.unlink(missing_ok=True)
 assert video.is_file(), 'Render did not complete successfully'
 ff = imageio_ffmpeg.get_ffmpeg_exe()
@@ -21,7 +25,7 @@ def ffmpeg(*args, check=True):
 
 metadata = ffmpeg('-i', str(video), check=False)
 assert re.search(r'Duration: 00:02:09\.00', metadata), metadata
-assert re.search(r'Video: h264.*1080x1920.*30 fps', metadata), metadata
+assert re.search(rf'Video: h264.*{width}x{height}.*30 fps', metadata), metadata
 assert re.search(r'Audio: aac.*48000 Hz, stereo', metadata), metadata
 decode = ffmpeg('-i', str(video), '-map', '0:v:0', '-f', 'null', '-')
 frames = re.findall(r'frame=\s*(\d+)', decode)
@@ -31,13 +35,13 @@ mean = re.search(r'mean_volume: ([\-\d.]+) dB', audio)
 peak = re.search(r'max_volume: ([\-\d.]+) dB', audio)
 assert mean and peak, audio[-2000:]
 assert float(peak.group(1)) < 0, 'Audio peaks at or above full scale'
-audit = json.loads((here / 'output/frame-audit.json').read_text())
-assert audit['frames'] == 3870 and audit['errors'] == [], audit
+audit = json.loads((here / f'output/frame-audit-{suffix}.json').read_text())
+assert audit['frames'] == 3870 and audit['errors'] == [] and audit['width'] == width and audit['height'] == height, audit
 h = hashlib.sha256()
 with video.open('rb') as f:
     for chunk in iter(lambda: f.read(1024 * 1024), b''):
         h.update(chunk)
-result = {'duration_seconds': 129, 'width': 1080, 'height': 1920, 'fps': 30,
+result = {'duration_seconds': 129, 'width': width, 'height': height, 'fps': 30,
           'frames_decoded': 3870, 'audio_mean_db': float(mean.group(1)),
           'audio_peak_db': float(peak.group(1)), 'bytes': video.stat().st_size,
           'sha256': h.hexdigest(), 'browser_errors': audit['errors'],
