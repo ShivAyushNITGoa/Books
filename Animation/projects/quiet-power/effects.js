@@ -26,7 +26,7 @@ export function buildCues(shots){
    add(.27,a==='solution'?'paper':a==='choice'?'tick':'chime');
    if(a==='solution')add(.57,'idea');if(a==='agree')add(.53,'book');if(a==='choice'){add(.43,'scratch');add(.65,'chimeBright')}
   }else if(a==='reply'){
-   add(.11,'notification');add(.31,'click');add(.43,'tick');add(.57,'click');add(.72,'notificationAlt');
+   add(.11,'notification');add(.25,'click');add(.45,'tick');add(.65,'click');add(.72,'notificationAlt');
   }else if(a==='homeTalk')add(.35,'creak');
   else if(a==='pause'){add(.08,'notificationAlt');add(.60,'clothAlt')}
   else if(a==='boundary'){add(.34,'cloth');add(.55,'close')}
@@ -105,7 +105,7 @@ export function drawVisualEffects(ctx,shot,t,anchors){
 // screen corner. They illustrate visual pressure or the emergence of a plan;
 // they are not extra dialogue or a claim that the papers are being touched.
 export function drawInsertEffects(ctx,shot,t,anchor){
- if(shot.insert!=='papers'||!anchor)return;
+ if(shot.insert!=='papers'||!anchor||shot.story.visual==='observe')return;
  const p=Math.max(0,Math.min(1,(t-shot.beatStart)/(shot.beatEnd-shot.beatStart)));
  const fade=Math.max(0,Math.min(1,p*7,(1-p)*7));
  const x=Math.max(110,Math.min(430,anchor.x)),y=Math.max(65,Math.min(560,anchor.y-140));

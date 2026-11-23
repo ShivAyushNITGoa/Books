@@ -4,6 +4,15 @@ import {LOCATIONS} from './cinematography.js';
 import {createFigure,poseFigure} from './rig3d.js';
 import {actingFor} from './acting3d.js';
 function cube(g,x,y,z,w,h,d,col){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:col,roughness:.9}));m.position.set(x,y,z);g.add(m);return m}
+function noteMark(parent){
+ // The coral exclamation is a recurring story token: the same problem
+ // returns in the final plan, rather than disappearing into unrelated props.
+ const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+ x.strokeStyle='#342d2a';x.lineWidth=11;x.lineCap='round';x.beginPath();x.moveTo(64,25);x.lineTo(64,73);x.moveTo(64,93);x.lineTo(64,96);x.stroke();
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(.095,.095),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(0,.045,-.18);parent.add(m);
+}
+
 // Three-dimensional desk notes serve as cutaways and as a recurring visual
 // motif. They remain on the desk; changing layouts are editorial metaphors, not
 // an assertion that an invisible hand physically rearranged them.
@@ -12,7 +21,8 @@ function deskNotes(place){
  if(!where)return null;g.position.set(...where);g.userData.storyProp='desk notes';
  const cards=[];for(let i=0;i<3;i++){
   const card=new THREE.Group();g.add(card);cube(card,0,.012,0,.43,.024,.59,0x292629);cube(card,0,.028,0,.40,.012,.56,0xf4e9d5);
-  cube(card,0,.037,-.18,.30,.008,.045,[0xd88b70,0x7fa7aa,0xd3b36e][i]);
+  cube(card,0,.037,-.18,.30,.008,.105,[0xd88b70,0x7fa7aa,0xd3b36e][i]);
+  if(i===0)noteMark(card);
   for(let j=0;j<3;j++)cube(card,-.015,.037,-.065+j*.105,.26-j*.03,.008,.018,0x8f8578);
   cards.push(card);
  }
@@ -33,7 +43,7 @@ function deskNotes(place){
   icon.rotation.x=-Math.PI/2;icon.position.set(0,.014,0);tile.add(icon);
  }
  for(let i=0;i<3;i++)cube(diagram,(i-1)*.43,.04,.13,.25,.008,.018,0x968c7c);
- const marker=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.028,20),new THREE.MeshBasicMaterial({color:0x557d69}));marker.position.set(-.43,.062,-.16);diagram.add(marker);
+ const marker=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.028,20),new THREE.MeshBasicMaterial({color:0x557d69}));marker.position.set(-.43,.062,.04);diagram.add(marker);
  g.userData.cards=cards;g.userData.diagram=diagram;g.userData.cells=cells;g.userData.marker=marker;return g;
 }
 export function createStaging(scene){
@@ -79,8 +89,8 @@ export function updateStaging(stage,shot,t,viewAngle=0){
   s.notes.userData.marker.position.x=-.43+.86*(p*p*(3-2*p));
   s.notes.userData.cells.forEach((cell,i)=>{cell.scale.y=story.visual==='question'&&i===2&&p>.55?1.8:1});
   s.notes.userData.cards.forEach((card,i)=>{card.visible=!diagram;
-   const ease=p*p*(3-2*p),spread=messy?.35:question?.40:.33;
-   card.position.set((i-1)*spread,0,messy?([.08,-.08,.1][i]):question?(i===1?.07:0):0);
+   const ease=p*p*(3-2*p),spread=messy?.38:question?.40:.46;
+   card.position.set((i-1)*spread,messy?i*.002:0,messy?([.08,-.08,.1][i]):question?(i===1?.07:0):0);
    card.rotation.y=messy?([-.34,.27,-.23][i]+.035*Math.sin(p*4+i)):question?([-.12,0,.12][i]):(1-ease)*[.12,-.10,.07][i];
   });
  }

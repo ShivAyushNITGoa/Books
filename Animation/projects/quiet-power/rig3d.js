@@ -139,14 +139,17 @@ export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
   const down=Math.max(0,Math.min(1,act.phoneLower));
   r=[.56+.12*down,1.58-drop+bounce-.46*down,.43];
   if(act.profile==='boundary'&&down>.85)l=[act.left[0],act.left[1]-drop+bounce,act.left[2]];
-  else l=[.27-.71*down+.025*Math.sin(time*8)*(1-down),1.61-drop+bounce-.43*down,.48*(1-down)];
+  else if(act.profile==='reply'){
+   // The other hand approaches, briefly meets the glass, then releases.
+   const tap=act.tap.pulse;l=[.24+.12*tap-.71*down,1.61-drop+bounce+.11*tap-.43*down,.55-.06*tap-.48*down];
+  }else l=[.27-.71*down,1.61-drop+bounce-.43*down,.48*(1-down)];
  }
  const elbow=(s,h,side)=>[(s[0]+h[0])*.5+side*.10,(s[1]+h[1])*.5-.12,(s[2]+h[2])*.5];
  const le=elbow(ls,l,-1),re=elbow(rs,r,1);point(n.sleeveL,ls);point(n.sleeveR,rs);
  const near=(a,b)=>a.map((v,i)=>v*.18+b[i]*.82);point(n.cuffL,near(le,l));point(n.cuffR,near(re,r));
  placeSegment(n.leftUpper,ls,le);placeSegment(n.leftLower,le,l);point(n.lh,l);
  placeSegment(n.rightUpper,rs,re);placeSegment(n.rightLower,re,r);point(n.rh,r);
- n.device.visible=act.phone;if(act.phone){n.device.position.set(r[0]-.16,r[1]+.14,.36);n.device.userData.messages.forEach((item,i)=>{item.visible=act.profile==='reply'?i<1+Math.floor(act.progress*3.99):i<2})}
+ n.device.visible=act.phone;if(act.phone){n.device.position.set(r[0]-.16,r[1]+.14,.36);n.device.userData.messages.forEach((item,i)=>{item.visible=act.profile==='reply'?i<act.tap.visibleMessages:i<2})}
  // Expose actual animated segments for the collision regression audit.
  root.userData.pose={sit,profile:act.profile,points:{lhip,rhip,lk,rk,lfoot,rfoot,ls,rs,le,re,l,r,head:headPos}};
 }

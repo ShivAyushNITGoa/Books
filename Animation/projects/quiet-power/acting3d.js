@@ -39,11 +39,20 @@ const PLAN=[
  ['overwhelmed','review','idle'], ['idle','listen','idle']
 ];
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+// Anticipation, contact and release for three deliberate screen taps. Beat
+// progress is the single clock so a cut or seek never resets the gesture.
+export const REPLY_TAPS=[.25,.45,.65];
+export function replyTap(p){
+ let pulse=0;
+ for(const at of REPLY_TAPS){const d=p-at;let v=0;if(d>=-.075&&d<0)v=smooth((d+.075)/.075);else if(d>=0&&d<.025)v=1;else if(d>=.025&&d<.10)v=1-smooth((d-.025)/.075);pulse=Math.max(pulse,v)}
+ return {pulse,visibleMessages:1+REPLY_TAPS.filter(at=>p>=at).length};
+}
+
 const blend=(a,b,t)=>Array.isArray(a)?a.map((n,i)=>n+(b[i]-n)*t):a+(b-a)*t;
 export function actingFor(shot,who,p,time){
  const role={A:0,B:1,C:2}[who],name=PLAN[shot.beatIndex]?.[role]||'idle',profile=profiles[name];
  const keys=profile.keys;let next=keys.findIndex(k=>k.at>=p);if(next<0)next=keys.length-1;const b=keys[next],a=keys[Math.max(0,next-1)],q=b.at===a.at?0:smooth((p-a.at)/(b.at-a.at));
- const pose={profile:name,phone:!!profile.phone,progress:p};for(const key of ['left','right','tilt','nod','turn','mouth','phoneLower','walk'])pose[key]=blend(a[key],b[key],q);
+ const pose={profile:name,phone:!!profile.phone,progress:p,tap:name==='reply'?replyTap(p):null};for(const key of ['left','right','tilt','nod','turn','mouth','phoneLower','walk'])pose[key]=blend(a[key],b[key],q);
  if(name==='listen'&&who!=='B')pose.turn=-pose.turn;
  // The VO is external narration, not an exchange. Never fake lip sync.
  pose.mouth=0;

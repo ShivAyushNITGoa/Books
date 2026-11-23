@@ -28,5 +28,5 @@ export const STORY=[
  S('hero',false,'reaction','question','A private question at the corridor junction.'),
  S('hero',false,'papers','question','Two possible notes resolve to one considered choice.'),
  S('office',true,'papers','clutter','Return to the familiar busy desk, now understood differently.'),
- S('hero',true,'reaction','observe','End on B’s attentive pause, echoing the opening without a staged exchange.')
+ S('hero',true,'papers','plan','Return to the marked work note from the opening: it is now part of a clear, shared plan.')
 ];

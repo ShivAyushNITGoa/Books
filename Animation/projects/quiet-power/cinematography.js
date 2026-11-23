@@ -8,7 +8,9 @@ export const LOCATIONS={office:[-15,0],meeting:[0,0],studio:[15,0],corridor:[0,1
 export function compileCoverage(manifest){
  const beats=compileShots(manifest),out=[];
  beats.forEach((beat,index)=>{
-  const fraction={clutter:.38,plan:.58,observe:.60,question:.52,messages:.43,pause:.62}[STORY[index].visual]??.50;
+  // Give the character's decision space to play; environment inserts should
+  // punctuate the beat rather than hold for most of it.
+  const story=STORY[index],fraction={clock:.72,board:.70,homeDetail:.66,sky:.70,steps:.65}[story.insert]??({clutter:.48,plan:.58,observe:.60,question:.52,messages:.43,pause:.62}[story.visual]??.50);
   const split=beat.start+(beat.endTime-beat.start)*fraction;
   for(let angle=0;angle<2;angle++){
    const start=angle?split:beat.start,endTime=angle?beat.endTime:split;
@@ -32,10 +34,12 @@ export function cameraPose(shot,time,controls={}){
  let angle=(group?(shot.beatIndex%2?-.28:.28):([-.55,.58,-.70,.42,.63,-.40][shot.beatIndex%6]));
  let distance=group?17.6:(seated?10.2:11.0),elevation=group?3.4:2.65;
  if(group)tx=.15;
+ // Keep the studio camera inside the shared-set boundary throughout the move.
+ if(!insert&&shot.beatIndex===8){angle=.42;distance=10.6}
  if(insert==='reaction'){distance=8.2;angle=sign*.67;elevation=2.65;ty=seated?1.75:2.0}
  if(insert==='papers'){
   const desk={office:[0,1.24,-.73],meeting:[0,1.24,-.38],studio:[1.45,1.24,-.55]}[shot.place];
-  if(desk){[tx,ty,tz]=desk;distance=shot.story.visual==='clutter'?3.5:4.4;angle=sign*(shot.story.visual==='question'?.30:.12);elevation=shot.story.visual==='plan'?3.65:4.0}
+  if(desk){[tx,ty,tz]=desk;distance=shot.story.visual==='clutter'?3.8:4.4;angle=sign*(shot.story.visual==='question'?.30:.12);elevation=shot.story.visual==='plan'?3.65:4.0}
  }
  if(insert==='phone'){
   const down=shot.action==='pause'?smooth((beatP-.3)/.34):shot.action==='reply'?(beatP<.22?.35*(1-smooth(beatP/.22)):beatP>.85?.3*smooth((beatP-.85)/.15):0):0;

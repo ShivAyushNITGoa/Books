@@ -8,6 +8,7 @@ for(let i=0;i<STORY.length;i++){
  for(const who of ['A','B','C'])for(const p of [.1,.5,.9])assert.equal(actingFor(a,who,p,a.beatStart+p*(a.beatEnd-a.beatStart)).mouth,0);
 }
 assert(new Set(STORY.map(x=>x.insert)).size>=7);
+assert.equal(STORY[0].insert,'papers');assert.equal(STORY.at(-1).insert,'papers');assert.equal(STORY.at(-1).visual,'plan');
 assert.equal(STORY[15].cast,'hero');assert.equal(STORY[16].cast,'hero');assert.equal(actingFor(shots[30],'B',.4,1).phone,true);
 assert.equal(actingFor(shots[32],'B',.9,1).profile,'pausePhone');assert.equal(actingFor(shots[40],'B',.8,1).profile,'boundary');
 console.log('26 narrative beats: recurring B, 7+ insert types, no dialogue mouth animation, home-to-boundary continuity verified.');
