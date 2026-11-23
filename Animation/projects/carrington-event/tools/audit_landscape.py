@@ -87,7 +87,7 @@ summary={
  'environmentProxyTranslationPixels':distribution([math.hypot(f['tx'],f['ty']) for f in reliable]),
  'reliableProxyPairs':len(reliable),'largeChangeCandidates':[{'frame':r['frame'],'seconds':r['seconds']} for r in rows if r.get('largeChangeCandidate')],
  'nearBlackFrames':[r['frame'] for r in rows if r['meanLuma']<2],
- 'caveats':['Native 1280×720 file analysed at aspect-correct 640×360.',
+ 'caveats':[f'Native {width}×{height} file analysed at aspect-correct 640×360.',
  'Feature flow includes parallax, moving objects and screen graphics; not a recovered 3D camera.',
  'No direct speed-ratio comparison to distorted portrait-reference diagnostic images is claimed.',
  'Thresholded image-change candidates are prompts for review, not cut detection certification.',
