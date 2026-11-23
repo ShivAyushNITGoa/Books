@@ -5,6 +5,10 @@ const L=[-.52,1.35,0],R=[.52,1.35,0];
 const K=(at,values={})=>({at,left:L,right:R,tilt:0,nod:0,turn:0,mouth:0,phoneLower:0,walk:0,...values});
 const profiles={
  idle:{keys:[K(0),K(1)]},
+ // Reaching above the desk, inspecting and then resting: an action rather
+ // than gestures directed at the audience. Hand endpoints clear the tabletop.
+ review:{keys:[K(0,{nod:.05}),K(.28,{nod:.13,left:[-.68,1.85,.20]}),K(.55,{nod:.16,left:[-.77,1.86,.20]}),K(.8,{nod:.10,left:[-.61,1.57,.12]}),K(1,{nod:.02})]},
+ overwhelmed:{keys:[K(0,{nod:.08}),K(.24,{nod:.15,left:[-.70,1.85,.20],right:[.65,1.85,.20]}),K(.48,{tilt:-.08,left:[-.55,1.60,.12],right:[.83,1.78,.18]}),K(.75,{tilt:.08,left:[-.73,1.68,.20],right:[.58,1.52,.10]}),K(1,{nod:.08})]},
  explain:{keys:[K(0,{mouth:.4}),K(.22,{mouth:1,right:[.77,1.78,.06],tilt:-.06}),K(.48,{mouth:.6,right:[.38,1.65,0],left:[-.68,1.68,.04]}),K(.74,{mouth:1,right:[.72,1.84,.04],left:[-.42,1.42,0],tilt:.05}),K(1,{mouth:.3})]},
  rapid:{keys:[K(0,{mouth:.5}),K(.18,{mouth:1,right:[.84,1.90,.03],left:[-.72,1.65,.02],tilt:-.08}),K(.4,{mouth:.9,right:[.42,1.52,0],left:[-.84,1.92,0],tilt:.08}),K(.66,{mouth:1,right:[.87,1.86,.03],left:[-.40,1.48,0],tilt:-.06}),K(.85,{mouth:.8,right:[.58,1.56,0],left:[-.70,1.73,0]}),K(1,{mouth:.3})]},
  finish:{keys:[K(0,{mouth:.7,right:[.68,1.67,0]}),K(.35,{mouth:.35,right:[.56,1.49,0]}),K(.7),K(1)]},
@@ -26,23 +30,23 @@ const profiles={
 };
 // A, B, C: the same character's identity and action persist across angle cuts.
 const PLAN=[
- ['explain','listen','idle'], ['rapid','distracted','idle'], ['finish','listen','idle'], ['idle','question','idle'],
- ['explain','present','idle'], ['rapid','distracted','idle'], ['finish','listen','idle'], ['idle','walkThink','idle'],
- ['idle','present','idle'], ['explain','listen','listen'], ['interrupt','surprised','surprised'], ['finish','listen','listen'],
- ['listen','propose','listen'], ['agree','agree','agree'], ['explain','listen','idle'], ['reply','listen','idle'],
- ['idle','pausePhone','idle'], ['explain','reassuring','idle'], ['finish','listen','listen'], ['reflect','idle','idle'],
- ['boundary','idle','idle'], ['decide','present','idle'], ['idle','question','idle'], ['decide','idle','idle'],
- ['rapid','distracted','idle'], ['finish','listen','idle']
+ ['idle','review','idle'], ['overwhelmed','review','idle'], ['idle','listen','idle'], ['idle','question','idle'],
+ ['idle','reflect','idle'], ['overwhelmed','review','idle'], ['idle','listen','idle'], ['idle','walkThink','idle'],
+ ['idle','review','idle'], ['overwhelmed','listen','listen'], ['overwhelmed','listen','surprised'], ['idle','listen','idle'],
+ ['idle','propose','idle'], ['agree','agree','agree'], ['idle','reflect','idle'], ['idle','reply','idle'],
+ ['idle','pausePhone','idle'], ['idle','reassuring','idle'], ['idle','listen','idle'], ['idle','reflect','idle'],
+ ['idle','boundary','idle'], ['idle','decide','idle'], ['idle','question','idle'], ['idle','decide','idle'],
+ ['overwhelmed','review','idle'], ['idle','listen','idle']
 ];
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 const blend=(a,b,t)=>Array.isArray(a)?a.map((n,i)=>n+(b[i]-n)*t):a+(b-a)*t;
 export function actingFor(shot,who,p,time){
  const role={A:0,B:1,C:2}[who],name=PLAN[shot.beatIndex]?.[role]||'idle',profile=profiles[name];
  const keys=profile.keys;let next=keys.findIndex(k=>k.at>=p);if(next<0)next=keys.length-1;const b=keys[next],a=keys[Math.max(0,next-1)],q=b.at===a.at?0:smooth((p-a.at)/(b.at-a.at));
- const pose={profile:name,phone:!!profile.phone};for(const key of ['left','right','tilt','nod','turn','mouth','phoneLower','walk'])pose[key]=blend(a[key],b[key],q);
+ const pose={profile:name,phone:!!profile.phone,progress:p};for(const key of ['left','right','tilt','nod','turn','mouth','phoneLower','walk'])pose[key]=blend(a[key],b[key],q);
  if(name==='listen'&&who!=='B')pose.turn=-pose.turn;
- // Character-specific speaking rhythm, kept subtle under the authored gestures.
- pose.mouth*=.35+.65*Math.abs(Math.sin(time*7.3+(who==='A'?0:1.1)));
+ // The VO is external narration, not an exchange. Never fake lip sync.
+ pose.mouth=0;
  return pose;
 }
 export const actingPlan=PLAN;

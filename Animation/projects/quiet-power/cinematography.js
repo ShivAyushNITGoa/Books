@@ -1,17 +1,20 @@
 /* 3D coverage plan. Every story beat receives two deliberately distinct
- * camera setups; cuts alternate wide/close and side/reverse positions. Camera
+ * camera setups: action/reaction and story-object inserts. Camera
  * positions and targets are world coordinates, not transformations of a 2D image.
  */
 import {compileShots} from './storyboard.js';
+import {STORY} from './story-sequence.js';
 export const LOCATIONS={office:[-15,0],meeting:[0,0],studio:[15,0],corridor:[0,11],atrium:[-15,21],courtyard:[0,24],home:[20,24]};
 export function compileCoverage(manifest){
  const beats=compileShots(manifest),out=[];
  beats.forEach((beat,index)=>{
-  const split=beat.start+(beat.endTime-beat.start)*.48;
+  const fraction={clutter:.38,plan:.58,observe:.60,question:.52,messages:.43,pause:.62}[STORY[index].visual]??.50;
+  const split=beat.start+(beat.endTime-beat.start)*fraction;
   for(let angle=0;angle<2;angle++){
    const start=angle?split:beat.start,endTime=angle?beat.endTime:split;
    out.push({...beat,beatStart:beat.start,beatEnd:beat.endTime,start,endTime,beatIndex:index,angle,
-     title:`${beat.title} · ${angle?'reverse / detail':'establish / track'}`});
+     story:STORY[index],insert:angle?STORY[index].insert:null,
+     title:`${beat.title} · ${angle?STORY[index].insert+' detail':'story / action'}`,note:STORY[index].dramatic});
   }
  });
  return out;
@@ -20,33 +23,40 @@ export function findCoverage(shots,t){return shots.find(s=>t>=s.start&&t<s.endTi
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 export function cameraPose(shot,time,controls={}){
  const [cx,cz]=LOCATIONS[shot.place],p=smooth((time-shot.start)/(shot.endTime-shot.start));
- const action=shot.action;
- const solo=['question','clearAnswer','pause','choice','think','boundary'].includes(action);
- const groupFocus=Math.abs(shot.focus[0]-270)<50&&!solo;
- let targetOffset=solo?0:Math.max(-1.75,Math.min(1.75,(shot.focus[0]-270)/60));
- if(groupFocus&&shot.angle)targetOffset=['solution','agree','clarity','balance'].includes(action)?1.75:-1.75;
- const beatProgress=Math.max(0,Math.min(1,(time-shot.beatStart)/(shot.beatEnd-shot.beatStart)));
- if(action==='think'&&shot.clip!==7)targetOffset+=beatProgress*.9;
- if(action==='boundary')targetOffset+=smooth((beatProgress-.55)/.45)*1.4;
- const sign=(shot.beatIndex%2===0?1:-1),baseAngles=[-.48,.52,-.72,.63,-.34,.75];
- let a=shot.angle?sign*1.12:baseAngles[shot.beatIndex%baseAngles.length];
- // A straighter meeting master gives the three seated heads visual separation.
- if(!shot.angle&&groupFocus&&shot.place==='meeting')a*=.35;
- // Longer, slower push-ins for listening and reflection; more lateral energy
- // for interruption. Both ends ease to rest rather than jerking at the cut.
- const reflective=['listen','meetingListen','pause','think','question'].includes(action);
- const energetic=['overExplain','noise','interrupt'].includes(action);
- const arc=(shot.angle?-.15:.18)*(reflective?.55:energetic?1.1:.8)*(!shot.angle&&groupFocus&&shot.place==='meeting'?.35:1);
- const angle=a+arc*sign*p+(controls.yaw||0)*Math.PI/180;
- // Wide group coverage and tighter singles, with intentional lateral tracking.
- const originalZoom=shot.focus[2];
- let baseDist=13/Math.max(1.05,originalZoom);
- if(groupFocus&&!shot.angle)baseDist=16;
- if(groupFocus&&shot.angle)baseDist=8.8;
- const distance=baseDist*(shot.angle?.94:1.04)*(1-(reflective?.035:.06)*p)*(controls.distance??1);
- const seated=['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','solution','agree','homeTalk','reply'].includes(action);
- const targetX=cx+targetOffset,targetY=1.75+(shot.beatIndex%5===0?.15:0),targetZ=cz+(seated?(shot.place==='home'?-2.1:-1.95):.15);
- const elevation=(shot.angle?(shot.beatIndex%4===0?3.35:2.25):(2.55+(shot.beatIndex%3)*.25))+(controls.height||0);
- return {position:[targetX+Math.sin(angle)*distance,elevation,targetZ+Math.cos(angle)*distance],
-  target:[targetX,targetY,targetZ],angle,distance,progress:p};
+ const beatP=Math.max(0,Math.min(1,(time-shot.beatStart)/(shot.beatEnd-shot.beatStart)));
+ const seated=shot.story.sit,group=shot.story.cast!=='hero'&&!shot.angle;
+ const heroX=seated?1.75:((shot.action==='think'&&shot.clip!==7)?beatP*.9:shot.action==='boundary'?smooth((beatP-.55)/.45)*1.4:0);
+ const heroZ=seated?(shot.place==='home'?-2.1:-1.95):.15;
+ const sign=shot.beatIndex%2?1:-1, insert=shot.insert;
+ let tx=heroX,ty=seated?1.65:1.8,tz=heroZ;
+ let angle=(group?.13:([-.50,.50,-.70,.42,.63,-.40][shot.beatIndex%6]));
+ let distance=group?16.8:(seated?10.5:11.2),elevation=group?3.05:2.65;
+ if(group)tx=0;
+ if(insert==='reaction'){distance=8.2;angle=sign*.67;elevation=2.65;ty=seated?1.75:2.0}
+ if(insert==='papers'){
+  const desk={office:[0,1.24,-.73],meeting:[0,1.24,-.38],studio:[1.45,1.24,-.55]}[shot.place];
+  if(desk){[tx,ty,tz]=desk;distance=shot.story.visual==='clutter'?3.5:4.4;angle=sign*(shot.story.visual==='question'?.30:.12);elevation=shot.story.visual==='plan'?3.65:4.0}
+ }
+ if(insert==='phone'){
+  const down=shot.action==='pause'?smooth((beatP-.3)/.34):shot.action==='reply'?(beatP<.22?.35*(1-smooth(beatP/.22)):beatP>.85?.3*smooth((beatP-.85)/.15):0):0;
+  tx=heroX+.40+.12*down;ty=1.72-(seated?.38:0)-.46*down;tz=heroZ+.36;ty-=.27;distance=2.1;angle=.60;elevation=ty+.22;
+ }
+ if(insert==='steps'){tx=heroX;ty=.3;tz=heroZ;distance=4.2;angle=sign*.38;elevation=1.45}
+ if(insert==='board'){
+  [tx,ty,tz]=shot.place==='meeting'?[1.8,2.7,-4.65]:[2.35,2.65,-4.65];distance=10.8;angle=sign*.05;elevation=3.25;
+ }
+ if(insert==='clock'){
+  const point={atrium:[4.85,4.8,-4.65],meeting:[-.65,4.8,-4.65],office:[-4.75,4.8,-4.66],home:[4.4,4.8,-4.65]}[shot.place];
+  [tx,ty,tz]=point;distance=4.4;angle=sign*.09;elevation=ty+.12;
+ }
+ if(insert==='homeDetail'){[tx,ty,tz]=[2.4,2.85,-4.55];distance=5.2;angle=-.13;elevation=ty+.15}
+ if(insert==='sky'){[tx,ty,tz]=[0,5.4,-5.34];distance=5.6;angle=.12;elevation=ty-.45}
+ if(insert==='environment'){
+  const point={atrium:[-3.2,2.7,-4.65],home:[-3.5,2.7,-4.65],courtyard:[3,2.8,-5],corridor:[0,1.8,-3.65]}[shot.place]||[0,2.8,-4.65];
+  [tx,ty,tz]=point;distance=5.5;angle=sign*.14;elevation=ty+.25;
+ }
+ const detail=insert&&insert!=='reaction',arc=detail?.025:group?.025:.10;
+ angle+=sign*arc*p+(controls.yaw||0)*Math.PI/180;
+ distance*= (1-(detail?.025:.045)*p)*(controls.distance??1);elevation+=(controls.height||0);
+ return {position:[cx+tx+Math.sin(angle)*distance,elevation,cz+tz+Math.cos(angle)*distance],target:[cx+tx,ty,cz+tz],angle,distance,progress:p,detail:insert};
 }

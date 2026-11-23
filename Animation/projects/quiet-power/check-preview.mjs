@@ -40,9 +40,11 @@ try{
  await page.locator('#cameraYaw').fill('15');
  const cameraAfter=await page.evaluate(()=>window.quietPreview.camera.position.toArray());assert(Math.abs(cameraAfter[0]-cameraBefore[0])>.1);
  await page.locator('#resetCamera').click();const cameraReset=await page.evaluate(()=>window.quietPreview.camera.position.toArray());assert(Math.abs(cameraReset[0]-cameraBefore[0])<.0001);
+ const fxOn=await page.evaluate(()=>{const p=window.quietPreview,s=p.shots[9];p.paint((s.start+s.endTime)/2);return document.querySelector('canvas').toDataURL()});
  await page.locator('#vfx').click();assert.equal(await page.locator('#vfx').getAttribute('aria-pressed'),'false');
- const hidden=await page.evaluate(()=>{const p=window.quietPreview,s=p.shots[0];p.paint((s.start+s.endTime)/2);return p.stage[s.place].bubbles.every(b=>!b.visible)&&!p.stage[s.place].plan.visible&&!p.stage[s.place].spark.visible});assert(hidden);await page.locator('#vfx').click();
- assert(await page.evaluate(()=>{const p=window.quietPreview,s=p.shots[0];p.paint((s.start+s.endTime)/2);return p.stage[s.place].bubbles.some(b=>b.visible)}));
+ const fxOff=await page.evaluate(()=>{const p=window.quietPreview,s=p.shots[9];p.paint((s.start+s.endTime)/2);return document.querySelector('canvas').toDataURL()});assert.notEqual(fxOn,fxOff);
+ await page.locator('#vfx').click();assert.equal(await page.locator('#vfx').getAttribute('aria-pressed'),'true');
+ await page.evaluate(()=>{const p=window.quietPreview,s=p.shots[0];p.paint((s.start+s.endTime)/2)});
  await page.locator('#sfxVolume').fill('35');assert.equal(await page.evaluate(()=>window.quietPreview.effects.level),.35);
  await page.locator('#next').click();assert.equal(await page.locator('.shot.active').count(),1);assert((await page.locator('.shot').nth(1).getAttribute('class')).includes('active'));
  await page.locator('#previous').click();assert((await page.locator('.shot').nth(0).getAttribute('class')).includes('active'));

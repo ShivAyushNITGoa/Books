@@ -70,7 +70,7 @@ function star(ctx,x,y,r,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rot
 export function drawVisualEffects(ctx,shot,t,anchors){
  const d=shot.beatEnd-shot.beatStart,p=Math.max(0,Math.min(1,(t-shot.beatStart)/d));
  const fade=Math.max(0,Math.min(1,p*8,(1-p)*8)),a=shot.action;
- const preferred=(a==='reply'||a==='boundary')?'A':(a==='pause'?'B':(['solution','clearAnswer','listen','meetingListen','question'].includes(a)?'B':'A'));
+ const preferred='B';
  const target=anchors[preferred]||(['agree','clarity','balance'].includes(a)?anchors[preferred==='A'?'B':'A']:null);
  if(!target)return;
  const margin=target.radius+36,side=target.x<270?1:-1;
@@ -97,6 +97,25 @@ export function drawVisualEffects(ctx,shot,t,anchors){
   ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(a==='question'?'?':'·',x+side*32,y-29);
  }else if(['listen','meetingListen'].includes(a)){
   ctx.strokeStyle='#c9e9e2';ctx.lineWidth=2;for(let i=0;i<2;i++){ctx.beginPath();ctx.arc(x,y,11+i*6,-.9,.9);ctx.stroke()}
+ }
+ ctx.restore();
+}
+
+// Small cinematic insert graphics follow the projected tabletop, not the
+// screen corner. They illustrate visual pressure or the emergence of a plan;
+// they are not extra dialogue or a claim that the papers are being touched.
+export function drawInsertEffects(ctx,shot,t,anchor){
+ if(shot.insert!=='papers'||!anchor)return;
+ const p=Math.max(0,Math.min(1,(t-shot.beatStart)/(shot.beatEnd-shot.beatStart)));
+ const fade=Math.max(0,Math.min(1,p*7,(1-p)*7));
+ const x=Math.max(110,Math.min(430,anchor.x)),y=Math.max(65,Math.min(560,anchor.y-140));
+ ctx.save();ctx.globalAlpha=fade*.72;ctx.lineWidth=2;ctx.lineCap='round';ctx.strokeStyle='#f5e5c3';ctx.fillStyle='#f5e5c3';
+ if(shot.story.visual==='clutter'){
+  for(let i=0;i<4;i++){const dx=(i-1.5)*19,dy=Math.sin(t*3+i)*3;ctx.beginPath();ctx.moveTo(x+dx-5,y+dy+5);ctx.lineTo(x+dx+4,y+dy-5);ctx.stroke()}
+ }else{
+  ctx.globalAlpha*=.75;ctx.beginPath();ctx.moveTo(x-55,y);ctx.lineTo(x+55,y);ctx.stroke();
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(x-55+i*55,y,4+(p>i/3?1.8:0),0,Math.PI*2);ctx.fill()}
+  ctx.fillStyle='#e5c17d';star(ctx,x-55+110*p,y,5,p*.7);
  }
  ctx.restore();
 }

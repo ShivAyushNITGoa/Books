@@ -2,7 +2,7 @@ import * as THREE from '/vendor/three.module.js';
 import {buildWorld} from './world3d.js';
 import {createStaging,updateStaging} from './staging3d.js';
 import {compileCoverage,findCoverage,cameraPose} from './cinematography.js';
-import {createEffects,drawVisualEffects} from './effects.js';
+import {createEffects,drawVisualEffects,drawInsertEffects} from './effects.js';
 
 await document.fonts.load('700 28px NotoDeva');
 const response=await fetch('./audio-timing.json');if(!response.ok)throw Error('Narration timing unavailable');
@@ -42,15 +42,6 @@ function caption(text,alpha){if(!text)return;ctx.save();ctx.globalAlpha=alpha;ct
 function paint(time){
  const t=Math.min(Math.max(0,time),manifest.duration-.00001),shot=findCoverage(shots,t),index=shots.indexOf(shot);
  shownTime=t;const pose=cameraPose(shot,t,controls);updateStaging(stage,shot,t,pose.angle);if(!vfxOn){const visualStage=stage[shot.place];for(const bubble of visualStage.bubbles)bubble.visible=false;visualStage.plan.visible=false;visualStage.spark.visible=false}for(const [name,set] of Object.entries(scene.userData.sets))set.visible=name===shot.place;camera.position.set(...pose.position);camera.lookAt(...pose.target);camera.updateMatrixWorld();
- // Keep 3D speech panels entirely in the picture and clear of faces. A cropped
- // comic bubble or one laid over an eye is worse than omitting it in a close-up.
- scene.updateMatrixWorld(true);
- const screenBounds=obj=>{const box=new THREE.Box3().setFromObject(obj),min=new THREE.Vector2(Infinity,Infinity),max=new THREE.Vector2(-Infinity,-Infinity);
-  for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){const v=new THREE.Vector3(x,y,z).project(camera);min.min(new THREE.Vector2(v.x,v.y));max.max(new THREE.Vector2(v.x,v.y))}return {min,max}};
- const current=stage[shot.place],heads=['A','B','C'].filter(w=>current[w].visible).map(w=>screenBounds(current[w].userData.nodes.head));
- for(const bubble of current.bubbles)if(bubble.visible){const b=screenBounds(bubble);
-  if(b.min.x<-.97||b.max.x>.97||b.min.y<-.97||b.max.y>.97||heads.some(h=>b.max.x>h.min.x-.03&&b.min.x<h.max.x+.03&&b.max.y>h.min.y-.03&&b.min.y<h.max.y+.03))bubble.visible=false;
- }
  renderer.render(scene,camera);
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(renderer.domElement,0,0);
  ctx.setTransform(scale,0,0,scale,0,0);
@@ -66,6 +57,7 @@ function paint(time){
    if(v.z>-1&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1)anchors[who]={x:(v.x+1)*270,y:(1-v.y)*480,radius};
   }
   drawVisualEffects(ctx,shot,t,anchors);
+  if(shot.insert==='papers'&&stage[shot.place].notes){const v=stage[shot.place].notes.getWorldPosition(new THREE.Vector3()).project(camera);if(v.z>-1&&v.z<1)drawInsertEffects(ctx,shot,t,{x:(v.x+1)*270,y:(1-v.y)*480})}
  }
  const alpha=Math.min(1,(t-shot.beatStart)/.3,(shot.beatEnd-t)/.3);caption(shot.overlay,Math.max(0,alpha));
  const cutTime=t-shot.start;if(vfxOn&&cutTime<.12&&index>0&&shots[index-1].place!==shot.place){ctx.fillStyle=`rgba(255,232,199,${.12*(1-cutTime/.12)})`;ctx.fillRect(0,0,540,960)}

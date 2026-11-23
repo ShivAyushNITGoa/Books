@@ -3,32 +3,41 @@ import * as THREE from '/vendor/three.module.js';
 import {LOCATIONS} from './cinematography.js';
 import {createFigure,poseFigure} from './rig3d.js';
 import {actingFor} from './acting3d.js';
-const PALE=0xeadbc2,INK=0x292629,LINE=0x9c8a75;
 function cube(g,x,y,z,w,h,d,col){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:col,roughness:.9}));m.position.set(x,y,z);g.add(m);return m}
-function bubble(){
- const g=new THREE.Group();
- // Rounded speech panel with a pointed tail; a graphic element in 3D space.
- const shape=new THREE.Shape();shape.moveTo(-.48,-.30);shape.lineTo(-.18,-.30);shape.lineTo(-.28,-.46);shape.lineTo(.02,-.30);shape.lineTo(.48,-.30);shape.quadraticCurveTo(.56,-.30,.56,-.22);shape.lineTo(.56,.22);shape.quadraticCurveTo(.56,.30,.48,.30);shape.lineTo(-.48,.30);shape.quadraticCurveTo(-.56,.30,-.56,.22);shape.lineTo(-.56,-.22);shape.quadraticCurveTo(-.56,-.30,-.48,-.30);
- const geo=new THREE.ShapeGeometry(shape),back=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:INK,side:THREE.DoubleSide,toneMapped:false}));g.add(back);
- const front=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:PALE,side:THREE.DoubleSide,toneMapped:false}));front.scale.set(.91,.86,1);front.position.z=.025;g.add(front);
- for(let i=0;i<3;i++)cube(g,-.04,.13-i*.13,.055,.65-(i%2)*.18,.025,.018,LINE);return g;
+// Three-dimensional desk notes serve as cutaways and as a recurring visual
+// motif. They remain on the desk; changing layouts are editorial metaphors, not
+// an assertion that an invisible hand physically rearranged them.
+function deskNotes(place){
+ const g=new THREE.Group(),where={office:[0,1.235,-.73],meeting:[0,1.235,-.38],studio:[1.45,1.235,-.55]}[place];
+ if(!where)return null;g.position.set(...where);g.userData.storyProp='desk notes';
+ const cards=[];for(let i=0;i<3;i++){
+  const card=new THREE.Group();g.add(card);cube(card,0,.012,0,.43,.024,.59,0x292629);cube(card,0,.028,0,.40,.012,.56,0xf4e9d5);
+  cube(card,0,.037,-.18,.30,.008,.045,[0xd88b70,0x7fa7aa,0xd3b36e][i]);
+  for(let j=0;j<3;j++)cube(card,-.015,.037,-.065+j*.105,.26-j*.03,.008,.018,0x8f8578);
+  cards.push(card);
+ }
+ // A separate process diagram gives the solution/decision beats an actual
+ // object to photograph, rather than reusing the same papers for every idea.
+ const diagram=new THREE.Group();g.add(diagram);cube(diagram,0,.012,0,1.42,.024,.76,0x292629);cube(diagram,0,.029,0,1.38,.012,.72,0xf4e9d5);
+ cube(diagram,0,.038,-.16,1.13,.008,.025,0x94877a);
+ const cells=[];for(let i=0;i<3;i++){const tile=cube(diagram,(i-1)*.43,.05,-.16,.22,.025,.20,[0xd88b70,0xd3b36e,0x82aa8c][i]);cells.push(tile)}
+ for(let i=0;i<3;i++)cube(diagram,(i-1)*.43,.04,.13,.25,.008,.018,0x968c7c);
+ const marker=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.028,20),new THREE.MeshBasicMaterial({color:0x557d69}));marker.position.set(-.43,.062,-.16);diagram.add(marker);
+ g.userData.cards=cards;g.userData.diagram=diagram;g.userData.cells=cells;g.userData.marker=marker;return g;
 }
-function graphicPlan(){let g=new THREE.Group();cube(g,0,0,0,1.35,.9,.1,INK);cube(g,0,0,.07,1.26,.81,.05,0xe3d8bd);cube(g,-.38,0,.11,.24,.25,.03,0xb87969);cube(g,.38,0,.11,.24,.25,.03,0x7c997f);cube(g,0,0,.12,.38,.035,.03,0xb3906a);return g}
 export function createStaging(scene){
  const stage={};
  for(const [name,[x,z]] of Object.entries(LOCATIONS)){
   const group=new THREE.Group();group.position.set(x,0,z);scene.add(group);
   const A=createFigure('A'),B=createFigure('B'),C=createFigure('C');group.add(A,B,C);
-  const bubbles=[bubble(),bubble(),bubble()];for(const item of bubbles)group.add(item);
-  const plan=graphicPlan();group.add(plan);
-  const spark=new THREE.Group();group.add(spark);
-  for(let i=0;i<8;i++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),new THREE.MeshBasicMaterial({color:i%2?0xf2db9f:0xa6c5ae}));spark.add(dot)}
-  // Transparent physical ellipses make grounded feet read without expensive shadow maps.
+  // No speech panels: narration belongs to the soundtrack, not the cast.
+  const bubbles=[],plan=new THREE.Group(),spark=new THREE.Group();plan.visible=false;spark.visible=false;group.add(plan,spark);
+  const notes=deskNotes(name);if(notes)group.add(notes);
   for(const fig of [A,B,C]){
    let shadow=new THREE.Mesh(new THREE.CircleGeometry(.48,20),new THREE.MeshBasicMaterial({color:0x241d20,transparent:true,opacity:.16,depthWrite:false}));
    shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,1.5,1);shadow.position.y=.014;fig.add(shadow);
   }
-  stage[name]={group,A,B,C,bubbles,plan,spark};
+  stage[name]={group,A,B,C,bubbles,plan,spark,notes};
  }
  return stage;
 }
@@ -36,42 +45,30 @@ export function updateStaging(stage,shot,t,viewAngle=0){
  for(const item of Object.values(stage))item.group.visible=false;
  const s=stage[shot.place];s.group.visible=true;
  const duration=shot.beatEnd-shot.beatStart,p=Math.max(0,Math.min(1,(t-shot.beatStart)/duration));
- const a=shot.action,meeting=['meeting','interrupt','meetingListen','solution','agree'].includes(a);
- const pair=['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','solution','agree','homeTalk','reply','balance','clarity'].includes(a);
- const soloA=a==='choice'||a==='boundary'||(a==='think'&&shot.clip===7),soloB=['question','clearAnswer','pause'].includes(a)||(a==='think'&&shot.clip!==7);
- s.A.visible=pair||soloA;s.B.visible=pair||soloB;
- const groupFocus=Math.abs(shot.focus[0]-270)<50&&!soloA&&!soloB;
- // Singles must not leave a severed face or arm at the edge of the frame.
- // Keep the two-shot master, but isolate the intended subject in closer views.
- if(pair&&(!groupFocus||shot.angle)){
-  const subject=groupFocus?(['solution','agree','clarity','balance'].includes(a)?'B':'A'):(shot.focus[0]<270?'A':'B');
-  s.A.visible=subject==='A';s.B.visible=subject==='B';
- }
- s.C.visible=meeting&&!shot.angle&&groupFocus;
- const seated=['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','solution','agree','homeTalk','reply'].includes(a);
- const walk=a==='think'||a==='pause'||a==='boundary';
- const focusA=soloA?0:-1.75,focusB=soloB?0:1.75;
- const travel=Math.max(0,Math.min(1,(p-.55)/.45));const boundaryTravel=travel*travel*(3-2*travel);
+ const a=shot.action,story=shot.story,seated=story.sit;
+ // B is the continuing protagonist, A/C are contextual coworkers. A detail
+ // insert deliberately excludes people when the camera is filming an object.
+ const cutaway=['papers','board','environment','clock','homeDetail','sky'].includes(shot.insert);
+ s.B.visible=!cutaway;s.A.visible=!shot.angle&&story.cast!=='hero';s.C.visible=!shot.angle&&story.cast==='meeting';
+ const travel=Math.max(0,Math.min(1,(p-.55)/.45)),boundaryTravel=travel*travel*(3-2*travel);
  const seatedZ=shot.place==='home'?-2.1:-1.95;
- s.A.position.set(focusA+(walk&&a==='boundary'?boundaryTravel*1.4:0),0,seated?seatedZ:.15);
- s.B.position.set(focusB+(walk&&a==='think'?p*.9:0),0,seated?seatedZ:.15);
+ s.A.position.set(-1.75,0,seated?seatedZ:.15);
+ s.B.position.set(seated?1.75:((a==='think'&&shot.clip!==7)?p*.9:a==='boundary'?boundaryTravel*1.4:0),0,seated?seatedZ:.15);
  s.C.position.set(0,0,-2.75);s.C.scale.setScalar(1);
- // Characters sit squarely on their seats; animated heads independently turn
- // to the speaker/camera without rotating the whole rig through chair backs.
- s.A.rotation.y=0;s.B.rotation.y=0;s.C.rotation.y=0;
  for(const [who,figure] of [['A',s.A],['B',s.B],['C',s.C]]){
-  const performance=actingFor(shot,who,p,t);
-  poseFigure(figure,{time:t,sit:who==='C'?meeting:seated,viewAngle,performance});
+  figure.rotation.y=0;const performance=actingFor(shot,who,p,t);
+  poseFigure(figure,{time:t,sit:who==='C'?story.cast==='meeting':seated,viewAngle,performance});
  }
- for(const bubble of s.bubbles)bubble.visible=false;
- const noisy=['hook','overExplain','noise','interrupt'].includes(a);
- if(noisy){
-  let count=a==='hook'?1:3;
-  for(let i=0;i<count;i++){const b=s.bubbles[i];b.visible=true;b.position.set(s.A.position.x+.35+i*.65,3.62+i*.24,s.A.position.z+.30-i*.2);b.scale.setScalar(.70+.035*Math.sin(t*3+i));b.rotation.y=viewAngle;}
+ for(const item of s.bubbles)item.visible=false;s.plan.visible=false;s.spark.visible=false;
+ if(s.notes){
+  s.notes.visible=true;const messy=story.visual==='clutter',question=story.visual==='question';
+  const diagram=story.visual==='plan'||story.visual==='question';s.notes.userData.diagram.visible=diagram;
+  s.notes.userData.marker.position.x=-.43+.86*(p*p*(3-2*p));
+  s.notes.userData.cells.forEach((cell,i)=>{cell.scale.y=story.visual==='question'&&i===2&&p>.55?1.8:1});
+  s.notes.userData.cards.forEach((card,i)=>{card.visible=!diagram;
+   const ease=p*p*(3-2*p),spread=messy?.35:question?.40:.33;
+   card.position.set((i-1)*spread,0,messy?([.08,-.08,.1][i]):question?(i===1?.07:0):0);
+   card.rotation.y=messy?([-.34,.27,-.23][i]+.035*Math.sin(p*4+i)):question?([-.12,0,.12][i]):(1-ease)*[.12,-.10,.07][i];
+  });
  }
- s.plan.visible=['solution','agree','clarity','clearAnswer'].includes(a);
- s.spark.visible=s.plan.visible;
- if(s.plan.visible){s.plan.position.set(0,3.65,-1.9);s.plan.rotation.y=.2*Math.sin(t*.45);
-  s.spark.position.copy(s.plan.position);s.spark.children.forEach((dot,i)=>{const a=i*Math.PI/4+t*.65;dot.position.set(Math.cos(a)*.95,Math.sin(a)*.7,.18);dot.scale.setScalar(.7+.3*Math.sin(t*3+i))});}
-
 }

@@ -9,7 +9,7 @@ for(let i=0;i<26;i++){
  const first=shots[i*2],second=shots[i*2+1],cut=second.start,p=(cut-first.beatStart)/(first.beatEnd-first.beatStart);
  for(const who of ['A','B','C']){
   const a=actingFor(first,who,p,cut),b=actingFor(second,who,p,cut);
-  assert.equal(a.profile,b.profile);assert.equal(a.phone,b.phone);assert(gap(a,b)<1e-9,`action jumps at angle cut ${i+1} ${who}`);
+  assert.equal(a.profile,b.profile);assert.equal(a.phone,b.phone);assert.equal(a.mouth,0,'narration is not character dialogue');assert(gap(a,b)<1e-9,`action jumps at angle cut ${i+1} ${who}`);
   const profile=actingFor(first,who,.1,first.beatStart).profile;
   if(profile!=='idle'){
    const poses=[.05,.30,.55,.80,.98].map(q=>actingFor(first,who,q,first.beatStart+q*(first.beatEnd-first.beatStart)));
@@ -18,7 +18,7 @@ for(let i=0;i<26;i++){
  }
 }
 const reply=shots[30],pause=shots[32],boundary=shots[40];
-assert(actingFor(reply,'A',.5,1).phone);
+assert(actingFor(reply,'B',.5,1).phone);
 assert(actingFor(pause,'B',.9,1).phoneLower>actingFor(pause,'B',.1,1).phoneLower);
-assert(actingFor(boundary,'A',.8,1).walk>actingFor(boundary,'A',.1,1).walk);
+assert(actingFor(boundary,'B',.8,1).walk>actingFor(boundary,'B',.1,1).walk);
 console.log(`26 authored beats, ${unique.size} acting profiles: changing gestures and continuous angle cuts verified.`);

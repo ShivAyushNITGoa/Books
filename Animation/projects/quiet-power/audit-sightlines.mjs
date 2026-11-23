@@ -14,7 +14,7 @@ try{browser=await chromium.launch({executablePath:await pkg.executablePath(),hea
   for(const [i,shot] of p.shots.entries())for(const q of [.1,.5,.9]){
    p.paint(shot.start+(shot.endTime-shot.start)*q);p.scene.updateMatrixWorld(true);const st=p.stage[shot.place],set=p.scene.userData.sets[shot.place];
    const lamps=[],clocks=[];set.traverse(o=>{if(o.userData.visualGuard==='pendant')lamps.push(o);if(o.userData.visualGuard==='clock')clocks.push(o)});
-   const names=['A','B','C'].filter(w=>st[w].visible);
+   const names=(!shot.insert||shot.insert==='reaction')?['A','B','C'].filter(w=>st[w].visible):[];
    // Camera-plane radius of the head, not the projected corners of its world
    // AABB (those corners lie outside the sphere and exaggerate overlap).
    const heads=names.map(w=>{const center=st[w].userData.nodes.head.getWorldPosition(new THREE.Vector3()),v=center.clone().project(p.camera);
@@ -31,5 +31,5 @@ try{browser=await chromium.launch({executablePath:await pkg.executablePath(),hea
    for(const bubble of st.bubbles)if(bubble.visible){const b=bounds(bubble);if(b.lo.x<-.97||b.hi.x>.97||b.lo.y<-.97||b.hi.y>.97||heads.some(h=>overlap(b,h,.03)))issues.push({shot:i+1,q,reason:'bubble crop/face overlap'})}
   }return issues;
  });
- assert.deepEqual(issues,[]);console.log('156 default-camera samples: visible heads in frame and clear of other heads, pendants, clocks, set sightlines and speech panels.');
+ assert.deepEqual(issues,[]);console.log('156 default-camera samples: master/reaction heads in frame and clear of other heads, pendants, clocks, set sightlines and speech panels.');
 }finally{await browser?.close();await server.close()}

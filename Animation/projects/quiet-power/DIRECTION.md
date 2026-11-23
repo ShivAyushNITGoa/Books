@@ -1,33 +1,177 @@
-# Direction and storyboard — कम बोलने की ताकत
+# Narrative direction — कम बोलने की ताकत
 
-## Transcript analysis
+## Central idea and interpretation
 
-The hook contrasts unfiltered self-justification with a listener whose contribution lands. The explanation points to listening, understanding, clarity and relevance—not an automatic rule that quiet people are always right or respected. The office disagreement illustrates a concrete conversational pivot; the relationship example shows the exhaustion of responding to every accusation. The three takeaways are active listening, checking relevance before speaking, and boundaries. The script explicitly rejects an instruction to stop expressing opinions. The closing question returns to the noisy-versus-attentive contrast. Treat it as practical reflection, not a guaranteed psychological outcome or a diagnosis.
+This is a **narrated visual story**, not a dialogue between two on-screen presenters. B, the blue-shirted character, is the recurring protagonist. We follow B through a busy workplace, a difficult meeting, a moment at home, and a decision to pause before reacting. A and C are coworkers who provide context in selected group views; they are not co-narrators. The chosen Hindi voice remains the sole narration, and characters do not mime that voice or claim lip sync. The quoted solution in the script is conveyed by the narrator, a shared plan and a caption, rather than a staged two-person exchange.
 
-## Cast and staging
+The opening identifies the contrast between excessive explanation and attention. The central office sequence makes the abstract point concrete: the work becomes cluttered, the protagonist listens, and a simple proposed direction emerges. The home/phone sequence shifts the idea from workplace conflict to repeated responses in a relationship; the protagonist chooses a pause. The final listening, thinking and boundary beats consolidate the lesson, then return to the busy desk with a changed perspective. This is an illustrative interpretation, not a claim that being quiet always makes someone respected or that another person's reaction is guaranteed.
 
-- **A:** coral-shirt stick figure with side-swept hair, embroidered pocket, cuffs, animated brows and large eyes, an expressive quick speaker. He is not a villain; he is learning to pause and set limits.
-- **B:** blue-shirt stick figure with short dark hair, tie, a pocket pen and subtle stubble; listens and later contributes the solution.
-- **C:** yellow-shirt stick figure with a gold hair tie, earrings, bun and round glasses, a coworker who gives the office a visible reaction and dialogue partner. Characters remain simplified stick figures throughout.
-- The Hindi VO is narration. Character mouth movements are procedural acting, not word- or phoneme-synchronized dialogue. Bubble lines do not assert additional spoken text.
+## Visual and character language
 
-## Connected world
+The characters and seven locations are real 3D geometry with a 2D-looking outlined cartoon treatment. B has the same blue clothes, short hair and expressive eyes throughout; A wears coral and C wears yellow. Actions are short authored procedural motions: observing, reviewing notes, listening, considering, following a plan, checking and lowering a phone, and walking away. The phone is held in front of the torso with simplified hands. Faces are not driven by the narration. Individual fingers and actual writing are not animated, so desk review is a gesture, not a claim that a hand has moved or written on a specific card.
 
-The office, meeting room and studio are separate work spaces linked by a corridor; the corridor's glazed exit opens into a courtyard outside the same building. The recurring gold band, the view through windows and the courtyard's glass facade keep them recognizable as one place. The atrium is another shared indoor space. The home scene is a distinct place for the relationship example; it is not falsely presented as an adjoining office room. The office has a pinboard, books and mug; the meeting room has a clock, charts and shared papers; the studio has reference notes and storage; the corridor uses wayfinding; the atrium has plants and a runner; the courtyard has garden beds and a sky backdrop; the home has a rug, cushions and domestic details. Edits imply travel; no uninterrupted physical trip is claimed between locations.
+A recurring physical desk-note motif changes from scattered papers to a simple three-part diagram. The moving marker and changes in layout are **editorial metaphors** for understanding and choice, not invisible physical manipulation. The screen of the 3D phone uses small message shapes. Story transitions use reaction, paper, board, clock, phone, footstep, home-detail and sky inserts photographed with the 3D camera. Speech balloons and dialogue cards have been removed from staging. Projected visual markers emphasize the changing tabletop motifs; scene-relative accents and short, restrained location-change flashes are optional; VFX can be toggled. The camera alternates between story action and detail rather than between speakers; split points vary by the beat's dramatic role.
 
-## Camera and depth
+## World and continuity
 
-The 26 editorial beats in `storyboard.js` each receive two moving perspective setups in `cinematography.js`, for 52 hard-cut setups. The camera translates in real 3D, including oblique and near-profile views. Three-person meeting masters are closer to front-on to keep all three heads distinct. Reflective beats use a gentler eased arc and push-in than busy conversation; boundaries and corridor thinking keep the moving figure in the target. The preview offers bounded angle, distance and height offsets and a reset for comparing coverage. These are review overrides across all shots, not an authored replacement camera track; the default is the audited path. Characters are articulated 3D meshes, and rooms, furniture and props are modeled geometry rather than flat character planes. The reference-inspired treatment uses white faces, flat colors, ink-like outlines, oversized expressive eyes and small clothed bodies. Heads turn partly toward the camera to keep expressions readable without replacing the three-dimensional meshes with billboards. Only the current set is shown per shot to avoid foreground obstruction; this is an editorial preview, not a continuous free-roaming walkthrough. Captions are drawn inside the 720×1280 frame. Camera blocking is procedural and needs creative review; no final video has been rendered.
+Office, meeting room and studio connect through a corridor to a courtyard; the atrium is another shared indoor space. The home is separate. Repeated architectural colors and B's design carry identity across edits. Travel is implied by cuts, not shown as a continuous journey. The group is shown when the story needs the team; the object cutaways omit actors as an editorial staging choice, and the reaction shots isolate B. Because this is an edited visualization with procedural staging, it is not a continuously occupied simulation of the building.
 
-## Audio and editorial timing
+## Narration and sound
 
-Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is 128.079 seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. Cue design deliberately keeps reverse-angle cuts silent and reserves quiet transition sweeps for changes of location, rather than accenting all 26 cuts. The preview schedules 59 events using 24 different external sounds from a 30-sample library. Fast talk uses plucks; an interruption gets a drop; the meeting's plan uses paper and pizzicato; the home scene has a soft creak; phone replies use a notification and clicks; walking uses varied Foley at the leg-cycle's approximate ground contacts. Footsteps are omitted for the stationary studio thinker. Some paper/book/creak sounds are symbolic textures rather than literal object contact. Per-sample gains feed an adjustable SFX bus independent of narration. Muting, pausing and seeking stop active effects; a missing sample no longer silences the entire effects library. Cues triggered during long frame stalls may be skipped rather than replayed out of context. No music, mastering, loudness analysis or manual word-level sync is claimed.
+The user-selected Hindi voice (voice-07) is sped to 1.15× and joined from nine sections with 120 ms gaps; the measured master is 128.079 seconds. The cuts **inside** each recorded section are editorial estimates, not word-aligned transcript timing. The 59 preview SFX events use 24 sounds from 30 CC0 external samples: soft paper, cloth, footsteps, phone notifications, interface accents and transitions. Some sounds such as paper/book and plucks are symbolic, not literal contacts. Reverse-angle whooshes are not automatically added. Walking Foley follows the approximate leg-cycle ground contacts. Missing individual samples are skipped instead of disabling the rest; pause and seek stop active samples. This is not a professionally balanced mix and has not been verified by listening to every word and cue. Source links, licenses and hashes are in `sfx/README.md` and `sfx/sources.json`.
 
-Visual direction uses three-dimensional speech panels and plan graphics, plus camera-projected, time-based chatter lines, notification rings, thought dots, listening arcs and idea sparks positioned beside the relevant visible character or device. Speech panels are suppressed when cropped or overlapping a face, and phone scenes use a device cue instead of speech balloons. Accents are suppressed when there is insufficient room beside a close-up face; location changes get a brief restrained flash, not every cut. VFX can be toggled in the preview. These effects are stylized and their timing remains approximate. See `sfx/README.md` and `sfx/sources.json` for provenance and hashes. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
+## Beat-by-beat story and acting
 
-### Effect cue sheet
+B is the principal character throughout; a profile can be assigned while a character is outside an insert frame. Moves continue across the cut within a beat. Notes are authored intentions and should be reviewed against the narration and the animation, not read as a claim of exact lip or word synchronization.
 
-Times are approximate preview events in seconds, not word-aligned or a final mix. A sample may run across a camera cut within its beat.
+| Beat | Approximate time | Section | Visual story | Detail cut | B performance |
+|---|---|---|---|---|---|
+| 1 | 0:00.0–0:02.9 | Opening question | A quiet worker notices the noisy room before the question is posed. | reaction | review |
+| 2 | 0:02.9–0:09.6 | Too many explanations | A rush of competing notes conveys the pressure to explain everything. | papers | review |
+| 3 | 0:09.6–0:14.3 | The attentive listener | Stay with B as attention shifts from the noise to a deliberate pause. | reaction | listen |
+| 4 | 0:14.3–0:17.5 | The question | Leave the desk; a clock suggests the value of a pause. | clock | question |
+| 5 | 0:17.5–0:21.8 | Clarity has impact | A single clear plan emerges among working notes. | papers | reflect |
+| 6 | 0:21.8–0:26.4 | Constant chatter | Show information overload through a cluttered desk, not a dialogue exchange. | papers | review |
+| 7 | 0:26.4–0:31.1 | First, listen | B listens and lets the room finish. | reaction | listen |
+| 8 | 0:31.1–0:35.5 | Understand before speaking | Follow B along the connecting corridor while considering the situation. | steps | walkThink |
+| 9 | 0:35.5–0:39.8 | One considered thought | The studio board and B’s measured gesture suggest one useful idea. | board | review |
+| 10 | 0:39.8–0:44.0 | Workplace disagreement | Introduce a workplace problem through the team and their scattered task notes. | papers | listen |
+| 11 | 0:44.0–0:49.9 | Interrupting the room | Agitation builds around the problem; a clock insert lets time pass while B stays attentive. | clock | listen |
+| 12 | 0:49.9–0:55.3 | Listen to the whole room | Hold on B listening before the decision. | reaction | listen |
+| 13 | 0:55.3–0:59.2 | Offer a solution | The meeting notes settle into a simple route toward a solution. | papers | propose |
+| 14 | 0:59.2–1:02.5 | The direction changes | Return to the room as attention moves to the shared plan. | board | agree |
+| 15 | 1:02.5–1:06.8 | A different setting | At home, a family-room detail establishes the same protagonist in a different setting. | homeDetail | reflect |
+| 16 | 1:06.8–1:14.6 | Every message gets a reply | Messages arrive; B repeatedly checks the phone. | phone | reply |
+| 17 | 1:14.6–1:20.2 | Choose not to react immediately | Outside, B lowers the phone and chooses to pause. | phone | pausePhone |
+| 18 | 1:20.2–1:24.4 | Not a call to be silent | The protagonist looks outward; pausing is not the same as silence. | reaction | reassuring |
+| 19 | 1:24.4–1:28.7 | First: listen | The first practice is shown as listening without interruption. | reaction | listen |
+| 20 | 1:28.7–1:32.8 | Second: think | At the work surface, B considers whether a thought is necessary. | papers | reflect |
+| 21 | 1:32.8–1:38.2 | Third: set a boundary | B lowers the phone, sets a boundary and walks onward. | steps | boundary |
+| 22 | 1:38.2–1:44.5 | Thought, clarity, conduct | A look up to the sky opens the story outward after the boundary. | sky | decide |
+| 23 | 1:44.5–1:50.4 | Ask yourself | A private question at the corridor junction. | reaction | question |
+| 24 | 1:50.4–1:56.1 | What am I trying to say? | Two possible notes resolve to one considered choice. | papers | decide |
+| 25 | 1:56.1–2:02.8 | Return to the busy conversation | Return to the familiar busy desk, now understood differently. | papers | review |
+| 26 | 2:02.8–2:08.0 | Return to listening | End on B’s attentive pause, echoing the opening without a staged exchange. | reaction | listen |
+
+## Coverage and camera
+
+52 real 3D perspective setups cover 26 beats, with easing and modest orbit/push-ins. Masters preserve an environment or group; reaction shots favor B; detail shots frame physical objects, feet or the device. Objects are shown in perspective, not as 2D cards masquerading as a 3D world. The preview's angle, height and distance sliders are global **review offsets**, not a per-shot editor; reset for the audited default path. Only the current set is visible to avoid obstruction. The default uses a 34° vertical field of view and the canvas is 720×1280. Coordinates below are in world units (X, Y, Z); the tables describe the default setup, not an artistic guarantee for every frame.
+
+| # | Approximate time | Setup | Location | Story intent | On-screen words |
+|---|---|---|---|---|---|
+| 1 | 0:00.0–0:01.7 | Opening question · story / action | office | A quiet worker notices the noisy room before the question is posed. | कम बोलने वालों को क्यों सुनते हैं? |
+| 2 | 0:01.7–0:02.9 | Opening question · reaction detail | office | A quiet worker notices the noisy room before the question is posed. | कम बोलने वालों को क्यों सुनते हैं? |
+| 3 | 0:02.9–0:05.5 | Too many explanations · story / action | office | A rush of competing notes conveys the pressure to explain everything. | — |
+| 4 | 0:05.5–0:09.6 | Too many explanations · papers detail | office | A rush of competing notes conveys the pressure to explain everything. | — |
+| 5 | 0:09.6–0:12.4 | The attentive listener · story / action | office | Stay with B as attention shifts from the noise to a deliberate pause. | — |
+| 6 | 0:12.4–0:14.3 | The attentive listener · reaction detail | office | Stay with B as attention shifts from the noise to a deliberate pause. | — |
+| 7 | 0:14.3–0:16.0 | The question · story / action | atrium | Leave the desk; a clock suggests the value of a pause. | आखिर ऐसा क्यों? |
+| 8 | 0:16.0–0:17.5 | The question · clock detail | atrium | Leave the desk; a clock suggests the value of a pause. | आखिर ऐसा क्यों? |
+| 9 | 0:17.5–0:20.0 | Clarity has impact · story / action | studio | A single clear plan emerges among working notes. | स्पष्टता और प्रभाव |
+| 10 | 0:20.0–0:21.8 | Clarity has impact · papers detail | studio | A single clear plan emerges among working notes. | स्पष्टता और प्रभाव |
+| 11 | 0:21.8–0:23.5 | Constant chatter · story / action | office | Show information overload through a cluttered desk, not a dialogue exchange. | — |
+| 12 | 0:23.5–0:26.4 | Constant chatter · papers detail | office | Show information overload through a cluttered desk, not a dialogue exchange. | — |
+| 13 | 0:26.4–0:29.2 | First, listen · story / action | office | B listens and lets the room finish. | सुनना |
+| 14 | 0:29.2–0:31.1 | First, listen · reaction detail | office | B listens and lets the room finish. | सुनना |
+| 15 | 0:31.1–0:33.7 | Understand before speaking · story / action | corridor | Follow B along the connecting corridor while considering the situation. | समझना |
+| 16 | 0:33.7–0:35.5 | Understand before speaking · steps detail | corridor | Follow B along the connecting corridor while considering the situation. | समझना |
+| 17 | 0:35.5–0:38.0 | One considered thought · story / action | studio | The studio board and B’s measured gesture suggest one useful idea. | सोच-समझकर बोलना |
+| 18 | 0:38.0–0:39.8 | One considered thought · board detail | studio | The studio board and B’s measured gesture suggest one useful idea. | सोच-समझकर बोलना |
+| 19 | 0:39.8–0:41.4 | Workplace disagreement · story / action | meeting | Introduce a workplace problem through the team and their scattered task notes. | — |
+| 20 | 0:41.4–0:44.0 | Workplace disagreement · papers detail | meeting | Introduce a workplace problem through the team and their scattered task notes. | — |
+| 21 | 0:44.0–0:46.2 | Interrupting the room · story / action | meeting | Agitation builds around the problem; a clock insert lets time pass while B stays attentive. | — |
+| 22 | 0:46.2–0:49.9 | Interrupting the room · clock detail | meeting | Agitation builds around the problem; a clock insert lets time pass while B stays attentive. | — |
+| 23 | 0:49.9–0:53.1 | Listen to the whole room · story / action | meeting | Hold on B listening before the decision. | — |
+| 24 | 0:53.1–0:55.3 | Listen to the whole room · reaction detail | meeting | Hold on B listening before the decision. | — |
+| 25 | 0:55.3–0:57.6 | Offer a solution · story / action | meeting | The meeting notes settle into a simple route toward a solution. | समस्या का समाधान देखते हैं |
+| 26 | 0:57.6–0:59.2 | Offer a solution · papers detail | meeting | The meeting notes settle into a simple route toward a solution. | समस्या का समाधान देखते हैं |
+| 27 | 0:59.2–1:01.1 | The direction changes · story / action | meeting | Return to the room as attention moves to the shared plan. | — |
+| 28 | 1:01.1–1:02.5 | The direction changes · board detail | meeting | Return to the room as attention moves to the shared plan. | — |
+| 29 | 1:02.5–1:05.0 | A different setting · story / action | home | At home, a family-room detail establishes the same protagonist in a different setting. | — |
+| 30 | 1:05.0–1:06.8 | A different setting · homeDetail detail | home | At home, a family-room detail establishes the same protagonist in a different setting. | — |
+| 31 | 1:06.8–1:10.1 | Every message gets a reply · story / action | home | Messages arrive; B repeatedly checks the phone. | — |
+| 32 | 1:10.1–1:14.6 | Every message gets a reply · phone detail | home | Messages arrive; B repeatedly checks the phone. | — |
+| 33 | 1:14.6–1:18.1 | Choose not to react immediately · story / action | courtyard | Outside, B lowers the phone and chooses to pause. | हर बात का जवाब जरूरी नहीं |
+| 34 | 1:18.1–1:20.2 | Choose not to react immediately · phone detail | courtyard | Outside, B lowers the phone and chooses to pause. | हर बात का जवाब जरूरी नहीं |
+| 35 | 1:20.2–1:22.4 | Not a call to be silent · story / action | atrium | The protagonist looks outward; pausing is not the same as silence. | चुप रहना जरूरी नहीं |
+| 36 | 1:22.4–1:24.4 | Not a call to be silent · reaction detail | atrium | The protagonist looks outward; pausing is not the same as silence. | चुप रहना जरूरी नहीं |
+| 37 | 1:24.4–1:27.0 | First: listen · story / action | meeting | The first practice is shown as listening without interruption. | पहले सुनिए |
+| 38 | 1:27.0–1:28.7 | First: listen · reaction detail | meeting | The first practice is shown as listening without interruption. | पहले सुनिए |
+| 39 | 1:28.7–1:30.8 | Second: think · story / action | studio | At the work surface, B considers whether a thought is necessary. | बोलने से पहले सोचिए |
+| 40 | 1:30.8–1:32.8 | Second: think · papers detail | studio | At the work surface, B considers whether a thought is necessary. | बोलने से पहले सोचिए |
+| 41 | 1:32.8–1:36.1 | Third: set a boundary · story / action | corridor | B lowers the phone, sets a boundary and walks onward. | बार-बार सफाई मत दीजिए |
+| 42 | 1:36.1–1:38.2 | Third: set a boundary · steps detail | corridor | B lowers the phone, sets a boundary and walks onward. | बार-बार सफाई मत दीजिए |
+| 43 | 1:38.2–1:41.8 | Thought, clarity, conduct · story / action | courtyard | A look up to the sky opens the story outward after the boundary. | सोच • स्पष्टता • व्यवहार |
+| 44 | 1:41.8–1:44.5 | Thought, clarity, conduct · sky detail | courtyard | A look up to the sky opens the story outward after the boundary. | सोच • स्पष्टता • व्यवहार |
+| 45 | 1:44.5–1:47.6 | Ask yourself · story / action | corridor | A private question at the corridor junction. | एक सवाल पूछिए |
+| 46 | 1:47.6–1:50.4 | Ask yourself · reaction detail | corridor | A private question at the corridor junction. | एक सवाल पूछिए |
+| 47 | 1:50.4–1:53.4 | What am I trying to say? · story / action | studio | Two possible notes resolve to one considered choice. | जरूरी बात या सिर्फ बोलने की बेचैनी? |
+| 48 | 1:53.4–1:56.1 | What am I trying to say? · papers detail | studio | Two possible notes resolve to one considered choice. | जरूरी बात या सिर्फ बोलने की बेचैनी? |
+| 49 | 1:56.1–1:58.7 | Return to the busy conversation · story / action | office | Return to the familiar busy desk, now understood differently. | — |
+| 50 | 1:58.7–2:02.8 | Return to the busy conversation · papers detail | office | Return to the familiar busy desk, now understood differently. | — |
+| 51 | 2:02.8–2:05.9 | Return to listening · story / action | office | End on B’s attentive pause, echoing the opening without a staged exchange. | — |
+| 52 | 2:05.9–2:08.0 | Return to listening · reaction detail | office | End on B’s attentive pause, echoing the opening without a staged exchange. | — |
+
+### Default camera endpoints
+
+| # | Camera position start → end | Look-at target start → end | Orbit |
+|---|---|---|---|
+| 1 | (-12.82, 3.05, 14.71) → (-13.32, 3.05, 14.01) | (-15.00, 1.65, -1.95) → (-15.00, 1.65, -1.95) | 7° → 6° |
+| 2 | (-18.34, 2.65, 4.48) → (-18.70, 2.65, 3.67) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -38° → -44° |
+| 3 | (-12.82, 3.05, 14.71) → (-12.52, 3.05, 13.90) | (-15.00, 1.65, -1.95) → (-15.00, 1.65, -1.95) | 7° → 9° |
+| 4 | (-14.58, 4.00, 2.74) → (-14.51, 4.00, 2.65) | (-15.00, 1.24, -0.73) → (-15.00, 1.24, -0.73) | 7° → 8° |
+| 5 | (-20.01, 2.65, 6.08) → (-20.44, 2.65, 5.04) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | -40° → -46° |
+| 6 | (-18.34, 2.65, 4.48) → (-18.70, 2.65, 3.67) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -38° → -44° |
+| 7 | (-10.43, 2.65, 31.38) → (-9.69, 2.65, 30.43) | (-15.00, 1.80, 21.15) → (-15.00, 1.80, 21.15) | 24° → 30° |
+| 8 | (-9.75, 4.92, 20.73) → (-9.66, 4.92, 20.61) | (-10.15, 4.80, 16.35) → (-10.15, 4.80, 16.35) | 5° → 7° |
+| 9 | (21.60, 2.65, 9.20) → (20.41, 2.65, 9.38) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | 36° → 30° |
+| 10 | (15.92, 3.65, 3.82) → (15.83, 3.65, 3.69) | (16.45, 1.24, -0.55) → (16.45, 1.24, -0.55) | -7° → -8° |
+| 11 | (-12.82, 3.05, 14.71) → (-12.52, 3.05, 13.90) | (-15.00, 1.65, -1.95) → (-15.00, 1.65, -1.95) | 7° → 9° |
+| 12 | (-14.58, 4.00, 2.74) → (-14.51, 4.00, 2.65) | (-15.00, 1.24, -0.73) → (-15.00, 1.24, -0.73) | 7° → 8° |
+| 13 | (-18.28, 2.65, 7.26) → (-18.91, 2.65, 6.33) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | -29° → -34° |
+| 14 | (-18.34, 2.65, 4.48) → (-18.70, 2.65, 3.67) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -38° → -44° |
+| 15 | (5.37, 2.65, 20.98) → (6.58, 2.65, 19.98) | (0.00, 1.80, 11.15) → (0.54, 1.80, 11.15) | 29° → 34° |
+| 16 | (2.10, 1.45, 15.05) → (2.51, 1.45, 14.91) | (0.54, 0.30, 11.15) → (0.90, 0.30, 11.15) | 22° → 23° |
+| 17 | (7.78, 2.65, 8.72) → (7.33, 2.65, 7.60) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | -40° → -46° |
+| 18 | (16.81, 3.25, 6.14) → (16.56, 3.25, 5.85) | (17.35, 2.65, -4.65) → (17.35, 2.65, -4.65) | -3° → -4° |
+| 19 | (2.18, 3.05, 14.71) → (2.48, 3.05, 13.90) | (0.00, 1.65, -1.95) → (0.00, 1.65, -1.95) | 7° → 9° |
+| 20 | (0.42, 4.00, 3.09) → (0.49, 4.00, 3.00) | (0.00, 1.24, -0.38) → (0.00, 1.24, -0.38) | 7° → 8° |
+| 21 | (2.18, 3.05, 14.71) → (1.68, 3.05, 14.01) | (0.00, 1.65, -1.95) → (0.00, 1.65, -1.95) | 7° → 6° |
+| 22 | (-1.05, 4.92, -0.27) → (-1.14, 4.92, -0.39) | (-0.65, 4.80, -4.65) → (-0.65, 4.80, -4.65) | -5° → -7° |
+| 23 | (-2.34, 2.65, 7.72) → (-1.21, 2.65, 7.63) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -23° → -17° |
+| 24 | (6.84, 2.65, 4.48) → (7.20, 2.65, 3.67) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | 38° → 44° |
+| 25 | (-3.28, 2.65, 7.26) → (-3.91, 2.65, 6.33) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -29° → -34° |
+| 26 | (-0.53, 3.65, 3.99) → (-0.62, 3.65, 3.86) | (0.00, 1.24, -0.38) → (0.00, 1.24, -0.38) | -7° → -8° |
+| 27 | (2.18, 3.05, 14.71) → (2.48, 3.05, 13.90) | (0.00, 1.65, -1.95) → (0.00, 1.65, -1.95) | 7° → 9° |
+| 28 | (2.34, 3.25, 6.14) → (2.59, 3.25, 5.85) | (1.80, 2.70, -4.65) → (1.80, 2.70, -4.65) | 3° → 4° |
+| 29 | (14.99, 2.65, 29.93) → (14.56, 2.65, 28.89) | (21.75, 1.65, 21.90) → (21.75, 1.65, 21.90) | -40° → -46° |
+| 30 | (21.73, 3.00, 24.61) → (21.62, 3.00, 24.46) | (22.40, 2.85, 19.45) → (22.40, 2.85, 19.45) | -7° → -9° |
+| 31 | (26.03, 2.65, 31.49) → (26.73, 2.65, 30.60) | (21.75, 1.65, 21.90) → (21.75, 1.65, 21.90) | 24° → 30° |
+| 32 | (23.34, 1.29, 23.99) → (23.38, 1.15, 23.92) | (22.15, 1.07, 22.26) → (22.19, 0.93, 22.26) | 34° → 36° |
+| 33 | (6.60, 2.65, 33.20) → (5.41, 2.65, 33.38) | (0.00, 1.80, 24.15) → (0.00, 1.80, 24.15) | 36° → 30° |
+| 34 | (1.70, 1.21, 26.24) → (1.63, 1.21, 26.23) | (0.52, 0.99, 24.51) → (0.52, 0.99, 24.51) | 34° → 33° |
+| 35 | (-19.36, 2.65, 31.47) → (-18.16, 2.65, 31.37) | (-15.00, 1.80, 21.15) → (-15.00, 1.80, 21.15) | -23° → -17° |
+| 36 | (-9.91, 2.65, 27.58) → (-9.55, 2.65, 26.77) | (-15.00, 2.00, 21.15) → (-15.00, 2.00, 21.15) | 38° → 44° |
+| 37 | (-3.28, 2.65, 7.26) → (-3.91, 2.65, 6.33) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -29° → -34° |
+| 38 | (-3.34, 2.65, 4.48) → (-3.70, 2.65, 3.67) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | -38° → -44° |
+| 39 | (20.37, 2.65, 9.98) → (21.04, 2.65, 8.98) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | 29° → 34° |
+| 40 | (17.75, 4.00, 3.65) → (17.82, 4.00, 3.52) | (16.45, 1.24, -0.55) → (16.45, 1.24, -0.55) | 17° → 19° |
+| 41 | (-7.22, 2.65, 19.72) → (-7.58, 2.65, 18.60) | (0.00, 1.80, 11.15) → (0.09, 1.80, 11.15) | -40° → -46° |
+| 42 | (-1.47, 1.45, 15.05) → (-0.21, 1.45, 14.91) | (0.09, 0.30, 11.15) → (1.40, 0.30, 11.15) | -22° → -23° |
+| 43 | (4.57, 2.65, 34.38) → (5.31, 2.65, 33.43) | (0.00, 1.80, 24.15) → (0.00, 1.80, 24.15) | 24° → 30° |
+| 44 | (0.67, 4.95, 24.22) → (0.79, 4.95, 24.06) | (0.00, 5.40, 18.66) → (0.00, 5.40, 18.66) | 7° → 8° |
+| 45 | (6.60, 2.65, 20.20) → (5.41, 2.65, 20.38) | (0.00, 1.80, 11.15) → (0.00, 1.80, 11.15) | 36° → 30° |
+| 46 | (-5.09, 2.65, 17.58) → (-5.45, 2.65, 16.77) | (0.00, 2.00, 11.15) → (0.00, 2.00, 11.15) | -38° → -44° |
+| 47 | (10.64, 2.65, 10.47) → (11.84, 2.65, 10.37) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | -23° → -17° |
+| 48 | (17.75, 4.00, 3.65) → (17.82, 4.00, 3.52) | (16.45, 1.24, -0.55) → (16.45, 1.24, -0.55) | 17° → 19° |
+| 49 | (-12.82, 3.05, 14.71) → (-13.32, 3.05, 14.01) | (-15.00, 1.65, -1.95) → (-15.00, 1.65, -1.95) | 7° → 6° |
+| 50 | (-15.42, 4.00, 2.74) → (-15.49, 4.00, 2.65) | (-15.00, 1.24, -0.73) → (-15.00, 1.24, -0.73) | -7° → -8° |
+| 51 | (-8.22, 2.65, 7.26) → (-7.59, 2.65, 6.33) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | 29° → 34° |
+| 52 | (-8.16, 2.65, 4.48) → (-7.80, 2.65, 3.67) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | 38° → 44° |
+
+## Effect cue sheet
+
+Times are approximate preview cues, not word-level sync. Some are symbolic; samples can cross a camera cut within the same beat.
 
 | Time | Beat | Action | External sound |
 |---|---|---|---|
@@ -91,155 +235,6 @@ Times are approximate preview events in seconds, not word-aligned or a final mix
 | 1:56.9 | 25 | overExplain | ui-pluck-1 |
 | 1:58.7 | 25 | overExplain | ui-pluck-2 |
 
-## Performance and object-contact plan
+## Verification and limitations
 
-Each of the 26 beats has an authored three-character action assignment in `acting3d.js`. Keyframes define gestures, gaze, head motion and emotional timing over beat progress; both angles sample the same progress rather than restarting the action. The profiles below are movement intentions, not word-aligned dialogue: explain/rapid use different hand rhythms; listen and surprised use reactions; propose and agree lead the meeting change; reply types on a held phone; pausePhone lowers it before looking up; reflect/decide consider alternatives; boundary lowers the phone, holds a palm out and then walks. A role may be off-screen or hidden in a close-up.
-
-The seat supports each pelvis while thighs run above the chair seat and knees clear its front edge. The phone sits in front of the torso and the hands meet its edges; sofa cushions rest on the seat. Blinks use a short eased closure rather than a prolonged snap. Table legs are inset away from seated feet; the home side table is outside the conversation area. Posing remains procedural and shared across similar beats. `audit-collisions.mjs` samples the animated rig and phone against tagged furniture, the monitor and substantial set dressing, plus seat support and floor clearance; it also samples phone-to-torso clearance, but does not prove continuous collision freedom or check every object. `audit-sightlines.mjs` samples visible head framing, separation, pendant and clock tangencies, a center ray against the set, and speech panel overlap. It does not detect every possible occlusion or background tangent. `audit-acting.mjs` checks that assigned poses change and persist across camera cuts.
-
-| Beat | Approximate time | Story beat | A | B | C |
-|---|---|---|---|---|---|
-| 1 | 0:00.0–0:02.9 | Opening question | explain | listen | idle |
-| 2 | 0:02.9–0:09.6 | Too many explanations | rapid | distracted | idle |
-| 3 | 0:09.6–0:14.3 | The attentive listener | finish | listen | idle |
-| 4 | 0:14.3–0:17.5 | The question | idle | question | idle |
-| 5 | 0:17.5–0:21.8 | Clarity has impact | explain | present | idle |
-| 6 | 0:21.8–0:26.4 | Constant chatter | rapid | distracted | idle |
-| 7 | 0:26.4–0:31.1 | First, listen | finish | listen | idle |
-| 8 | 0:31.1–0:35.5 | Understand before speaking | idle | walkThink | idle |
-| 9 | 0:35.5–0:39.8 | One considered thought | idle | present | idle |
-| 10 | 0:39.8–0:44.0 | Workplace disagreement | explain | listen | listen |
-| 11 | 0:44.0–0:49.9 | Interrupting the room | interrupt | surprised | surprised |
-| 12 | 0:49.9–0:55.3 | Listen to the whole room | finish | listen | listen |
-| 13 | 0:55.3–0:59.2 | Offer a solution | listen | propose | listen |
-| 14 | 0:59.2–1:02.5 | The direction changes | agree | agree | agree |
-| 15 | 1:02.5–1:06.8 | A different setting | explain | listen | idle |
-| 16 | 1:06.8–1:14.6 | Every message gets a reply | reply | listen | idle |
-| 17 | 1:14.6–1:20.2 | Choose not to react immediately | idle | pausePhone | idle |
-| 18 | 1:20.2–1:24.4 | Not a call to be silent | explain | reassuring | idle |
-| 19 | 1:24.4–1:28.7 | First: listen | finish | listen | listen |
-| 20 | 1:28.7–1:32.8 | Second: think | reflect | idle | idle |
-| 21 | 1:32.8–1:38.2 | Third: set a boundary | boundary | idle | idle |
-| 22 | 1:38.2–1:44.5 | Thought, clarity, conduct | decide | present | idle |
-| 23 | 1:44.5–1:50.4 | Ask yourself | idle | question | idle |
-| 24 | 1:50.4–1:56.1 | What am I trying to say? | decide | idle | idle |
-| 25 | 1:56.1–2:02.8 | Return to the busy conversation | rapid | distracted | idle |
-| 26 | 2:02.8–2:08.0 | Return to listening | finish | listen | idle |
-
-## Coverage shot list
-
-Direction descriptions below are editorial intentions, not claims of word-by-word synchronization or fully bespoke character animation; some beats share performance profiles. The full cast is retained in meeting masters; closer singles omit secondary figures as an editorial staging cheat to avoid partial faces. This is not uninterrupted physical continuity.
-
-Camera coordinates use world units (X, Y, Z); view angles are horizontal orbit angles. Targets track movement where applicable, and the default perspective uses a 34° vertical field of view. The start/end table is a reproducible blocking reference, not a guarantee that every intermediate frame is artistically ideal.
-
-| # | Approximate time | Shot | Location | Direction and action | On-screen words |
-|---|---|---|---|---|---|
-| 1 | 0:00.0–0:01.4 | Opening question · establish / track | office | Wide establishing view of both contrasting characters. | कम बोलने वालों को क्यों सुनते हैं? |
-| 2 | 0:01.4–0:02.9 | Opening question · reverse / detail | office | Wide establishing view of both contrasting characters. | कम बोलने वालों को क्यों सुनते हैं? |
-| 3 | 0:02.9–0:06.1 | Too many explanations · establish / track | office | Cut to the animated speaker; overlapping speech marks build. | — |
-| 4 | 0:06.1–0:09.6 | Too many explanations · reverse / detail | office | Cut to the animated speaker; overlapping speech marks build. | — |
-| 5 | 0:09.6–0:11.9 | The attentive listener · establish / track | office | Reverse reaction; a third colleague turns toward the listener. | — |
-| 6 | 0:11.9–0:14.3 | The attentive listener · reverse / detail | office | Reverse reaction; a third colleague turns toward the listener. | — |
-| 7 | 0:14.3–0:15.8 | The question · establish / track | atrium | A brief question image before the explanation. | आखिर ऐसा क्यों? |
-| 8 | 0:15.8–0:17.5 | The question · reverse / detail | atrium | A brief question image before the explanation. | आखिर ऐसा क्यों? |
-| 9 | 0:17.5–0:19.5 | Clarity has impact · establish / track | studio | One clear idea replaces a cluster of marks. | स्पष्टता और प्रभाव |
-| 10 | 0:19.5–0:21.8 | Clarity has impact · reverse / detail | studio | One clear idea replaces a cluster of marks. | स्पष्टता और प्रभाव |
-| 11 | 0:21.8–0:24.0 | Constant chatter · establish / track | office | The other two become distracted by repeated speech. | — |
-| 12 | 0:24.0–0:26.4 | Constant chatter · reverse / detail | office | The other two become distracted by repeated speech. | — |
-| 13 | 0:26.4–0:28.7 | First, listen · establish / track | office | Held reaction and attentive eye direction. | सुनना |
-| 14 | 0:28.7–0:31.1 | First, listen · reverse / detail | office | Held reaction and attentive eye direction. | सुनना |
-| 15 | 0:31.1–0:33.2 | Understand before speaking · establish / track | corridor | Follow B out into the connecting corridor; show a pause. | समझना |
-| 16 | 0:33.2–0:35.5 | Understand before speaking · reverse / detail | corridor | Follow B out into the connecting corridor; show a pause. | समझना |
-| 17 | 0:35.5–0:37.6 | One considered thought · establish / track | studio | B points to a simple plan, not a speech bubble storm. | सोच-समझकर बोलना |
-| 18 | 0:37.6–0:39.8 | One considered thought · reverse / detail | studio | B points to a simple plan, not a speech bubble storm. | सोच-समझकर बोलना |
-| 19 | 0:39.8–0:41.8 | Workplace disagreement · establish / track | meeting | Establish a table, project board and three coworkers. | — |
-| 20 | 0:41.8–0:44.0 | Workplace disagreement · reverse / detail | meeting | Establish a table, project board and three coworkers. | — |
-| 21 | 0:44.0–0:46.8 | Interrupting the room · establish / track | meeting | A interrupts; B and C pause on opposite sides of the table. | — |
-| 22 | 0:46.8–0:49.9 | Interrupting the room · reverse / detail | meeting | A interrupts; B and C pause on opposite sides of the table. | — |
-| 23 | 0:49.9–0:52.5 | Listen to the whole room · establish / track | meeting | B listens without speaking; hold on the reaction. | — |
-| 24 | 0:52.5–0:55.3 | Listen to the whole room · reverse / detail | meeting | B listens without speaking; hold on the reaction. | — |
-| 25 | 0:55.3–0:57.2 | Offer a solution · establish / track | meeting | B gestures to the project board; the group turns toward it. | समस्या का समाधान देखते हैं |
-| 26 | 0:57.2–0:59.2 | Offer a solution · reverse / detail | meeting | B gestures to the project board; the group turns toward it. | समस्या का समाधान देखते हैं |
-| 27 | 0:59.2–1:00.8 | The direction changes · establish / track | meeting | Overlapping marks give way to a simple shared plan. | — |
-| 28 | 1:00.8–1:02.5 | The direction changes · reverse / detail | meeting | Overlapping marks give way to a simple shared plan. | — |
-| 29 | 1:02.5–1:04.5 | A different setting · establish / track | home | In the relationship example, the office group gives way to a home conversation. | — |
-| 30 | 1:04.5–1:06.8 | A different setting · reverse / detail | home | In the relationship example, the office group gives way to a home conversation. | — |
-| 31 | 1:06.8–1:10.5 | Every message gets a reply · establish / track | home | A repeatedly types and checks the phone. | — |
-| 32 | 1:10.5–1:14.6 | Every message gets a reply · reverse / detail | home | A repeatedly types and checks the phone. | — |
-| 33 | 1:14.6–1:17.3 | Choose not to react immediately · establish / track | courtyard | B pauses, lowers the phone and looks up in the courtyard. | हर बात का जवाब जरूरी नहीं |
-| 34 | 1:17.3–1:20.2 | Choose not to react immediately · reverse / detail | courtyard | B pauses, lowers the phone and looks up in the courtyard. | हर बात का जवाब जरूरी नहीं |
-| 35 | 1:20.2–1:22.2 | Not a call to be silent · establish / track | atrium | Contrast silence with a considered response. | चुप रहना जरूरी नहीं |
-| 36 | 1:22.2–1:24.4 | Not a call to be silent · reverse / detail | atrium | Contrast silence with a considered response. | चुप रहना जरूरी नहीं |
-| 37 | 1:24.4–1:26.4 | First: listen · establish / track | meeting | B attends while A finishes. | पहले सुनिए |
-| 38 | 1:26.4–1:28.7 | First: listen · reverse / detail | meeting | B attends while A finishes. | पहले सुनिए |
-| 39 | 1:28.7–1:30.7 | Second: think · establish / track | studio | A pauses at a desk; a visible idea is considered. | बोलने से पहले सोचिए |
-| 40 | 1:30.7–1:32.8 | Second: think · reverse / detail | studio | A pauses at a desk; a visible idea is considered. | बोलने से पहले सोचिए |
-| 41 | 1:32.8–1:35.4 | Third: set a boundary · establish / track | corridor | A lowers the phone and moves toward the exit. | बार-बार सफाई मत दीजिए |
-| 42 | 1:35.4–1:38.2 | Third: set a boundary · reverse / detail | corridor | A lowers the phone and moves toward the exit. | बार-बार सफाई मत दीजिए |
-| 43 | 1:38.2–1:41.2 | Thought, clarity, conduct · establish / track | courtyard | Three concepts are anchored to the characters’ choices. | सोच • स्पष्टता • व्यवहार |
-| 44 | 1:41.2–1:44.5 | Thought, clarity, conduct · reverse / detail | courtyard | Three concepts are anchored to the characters’ choices. | सोच • स्पष्टता • व्यवहार |
-| 45 | 1:44.5–1:47.3 | Ask yourself · establish / track | corridor | Tracking move toward the quiet decision point. | एक सवाल पूछिए |
-| 46 | 1:47.3–1:50.4 | Ask yourself · reverse / detail | corridor | Tracking move toward the quiet decision point. | एक सवाल पूछिए |
-| 47 | 1:50.4–1:53.2 | What am I trying to say? · establish / track | studio | Two alternative symbols resolve into a pause. | जरूरी बात या सिर्फ बोलने की बेचैनी? |
-| 48 | 1:53.2–1:56.1 | What am I trying to say? · reverse / detail | studio | Two alternative symbols resolve into a pause. | जरूरी बात या सिर्फ बोलने की बेचैनी? |
-| 49 | 1:56.1–1:59.3 | Return to the busy conversation · establish / track | office | Return to the opening situation for the loop. | — |
-| 50 | 1:59.3–2:02.8 | Return to the busy conversation · reverse / detail | office | Return to the opening situation for the loop. | — |
-| 51 | 2:02.8–2:05.3 | Return to listening · establish / track | office | End with the listener as colleagues turn toward him. | — |
-| 52 | 2:05.3–2:08.0 | Return to listening · reverse / detail | office | End with the listener as colleagues turn toward him. | — |
-
-### Default camera endpoints
-
-| # | Camera position start → end (X, Y, Z) | Look-at target start → end (X, Y, Z) | Orbit |
-|---|---|---|---|
-| 1 | (-22.68, 2.55, 12.81) → (-20.16, 2.55, 12.82) | (-15.00, 1.90, -1.95) → (-15.00, 1.90, -1.95) | -28° → -19° |
-| 2 | (-9.30, 3.35, 1.65) → (-10.21, 3.35, 2.25) | (-16.75, 1.90, -1.95) → (-16.75, 1.90, -1.95) | 64° → 57° |
-| 3 | (-13.21, 2.80, 4.23) → (-14.63, 2.80, 4.40) | (-16.75, 1.75, -1.95) → (-16.75, 1.75, -1.95) | 30° → 18° |
-| 4 | (-22.54, 2.25, 0.85) → (-21.69, 2.25, 1.54) | (-16.75, 1.75, -1.95) → (-16.75, 1.75, -1.95) | -64° → -55° |
-| 5 | (-18.07, 3.05, 3.54) → (-17.35, 3.05, 3.79) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -41° → -36° |
-| 6 | (-7.30, 2.25, 0.93) → (-7.76, 2.25, 1.29) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | 64° → 59° |
-| 7 | (-7.76, 2.55, 31.08) → (-8.99, 2.55, 31.38) | (-15.00, 1.75, 21.15) → (-15.00, 1.75, 21.15) | 36° → 30° |
-| 8 | (-25.00, 2.25, 25.99) → (-24.23, 2.25, 26.60) | (-15.00, 1.75, 21.15) → (-15.00, 1.75, 21.15) | -64° → -59° |
-| 9 | (9.45, 2.80, 15.84) → (11.95, 2.80, 15.49) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | -19° → -11° |
-| 10 | (24.20, 3.35, 3.75) → (23.29, 3.35, 4.35) | (16.75, 1.75, 0.15) → (16.75, 1.75, 0.15) | 64° → 57° |
-| 11 | (-11.00, 3.05, 4.05) → (-12.54, 3.05, 4.61) | (-16.58, 1.90, -1.95) → (-16.58, 1.90, -1.95) | 43° → 32° |
-| 12 | (-23.25, 2.25, 1.28) → (-22.27, 2.25, 2.07) | (-16.58, 1.90, -1.95) → (-16.58, 1.90, -1.95) | -64° → -55° |
-| 13 | (-16.72, 2.55, 4.71) → (-15.95, 2.55, 4.78) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -28° → -22° |
-| 14 | (-7.14, 2.25, 1.01) → (-7.61, 2.25, 1.38) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | 64° → 59° |
-| 15 | (5.60, 2.80, 20.93) → (4.88, 2.80, 21.07) | (0.00, 1.75, 11.15) → (0.43, 1.75, 11.15) | 30° → 24° |
-| 16 | (-8.73, 2.25, 15.59) → (-7.56, 2.25, 16.15) | (0.43, 1.75, 11.15) → (0.90, 1.75, 11.15) | -64° → -59° |
-| 17 | (8.63, 3.05, 7.41) → (10.06, 3.05, 7.76) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | -41° → -33° |
-| 18 | (22.86, 3.35, 3.95) → (21.90, 3.35, 4.58) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | 64° → 57° |
-| 19 | (3.64, 2.55, 14.29) → (2.65, 2.55, 13.47) | (0.00, 1.75, -1.95) → (0.00, 1.75, -1.95) | 13° → 10° |
-| 20 | (-9.20, 2.25, 1.65) → (-8.29, 2.25, 2.25) | (-1.75, 1.75, -1.95) → (-1.75, 1.75, -1.95) | -64° → -57° |
-| 21 | (-4.25, 2.80, 5.13) → (-2.75, 2.80, 5.04) | (-1.75, 1.90, -1.95) → (-1.75, 1.90, -1.95) | -19° → -8° |
-| 22 | (4.36, 2.25, 1.01) → (3.46, 2.25, 1.74) | (-1.75, 1.90, -1.95) → (-1.75, 1.90, -1.95) | 64° → 55° |
-| 23 | (6.87, 3.05, 3.55) → (6.14, 3.05, 3.82) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | 43° → 37° |
-| 24 | (-4.36, 2.25, 1.01) → (-3.89, 2.25, 1.38) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | -64° → -59° |
-| 25 | (-2.78, 2.55, 14.46) → (-1.84, 2.55, 13.58) | (0.00, 1.75, -1.95) → (0.00, 1.75, -1.95) | -10° → -7° |
-| 26 | (9.20, 3.35, 1.65) → (8.29, 3.35, 2.25) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | 64° → 57° |
-| 27 | (3.01, 2.80, 14.42) → (2.05, 2.80, 13.56) | (0.00, 1.75, -1.95) → (0.00, 1.75, -1.95) | 10° → 8° |
-| 28 | (-5.70, 2.25, 1.65) → (-4.79, 2.25, 2.25) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | -64° → -57° |
-| 29 | (9.03, 3.05, 34.41) → (11.48, 3.05, 35.02) | (20.00, 1.75, 21.90) → (20.00, 1.75, 21.90) | -41° → -33° |
-| 30 | (25.70, 2.25, 25.50) → (24.79, 2.25, 26.10) | (18.25, 1.75, 21.90) → (18.25, 1.75, 21.90) | 64° → 57° |
-| 31 | (22.80, 2.55, 28.14) → (21.64, 2.55, 28.32) | (18.25, 1.90, 21.90) → (18.25, 1.90, 21.90) | 36° → 28° |
-| 32 | (11.96, 2.25, 24.94) → (12.73, 2.25, 25.45) | (18.25, 1.90, 21.90) → (18.25, 1.90, 21.90) | -64° → -57° |
-| 33 | (-3.76, 2.80, 34.77) → (-2.59, 2.80, 34.71) | (0.00, 1.75, 24.15) → (0.00, 1.75, 24.15) | -19° → -14° |
-| 34 | (9.17, 3.35, 28.59) → (8.46, 3.35, 29.15) | (0.00, 1.75, 24.15) → (0.00, 1.75, 24.15) | 64° → 59° |
-| 35 | (-3.66, 3.05, 33.33) → (-6.09, 3.05, 34.01) | (-15.00, 1.75, 21.15) → (-15.00, 1.75, 21.15) | 43° → 35° |
-| 36 | (-20.70, 2.25, 24.75) → (-19.79, 2.25, 25.35) | (-13.25, 1.75, 21.15) → (-13.25, 1.75, 21.15) | -64° → -57° |
-| 37 | (-1.92, 2.55, 5.10) → (-1.10, 2.55, 5.17) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | -28° → -22° |
-| 38 | (8.22, 2.25, 1.18) → (7.72, 2.25, 1.58) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | 64° → 59° |
-| 39 | (20.17, 2.80, 9.18) → (19.10, 2.80, 9.31) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | 30° → 24° |
-| 40 | (6.54, 2.25, 4.25) → (7.19, 2.25, 4.76) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | -64° → -59° |
-| 41 | (-7.69, 3.05, 19.91) → (-5.97, 3.05, 20.34) | (0.00, 1.90, 11.15) → (0.00, 1.90, 11.15) | -41° → -33° |
-| 42 | (9.48, 3.35, 15.74) → (9.73, 3.35, 16.50) | (0.00, 1.90, 11.15) → (1.40, 1.90, 11.15) | 64° → 57° |
-| 43 | (9.80, 2.55, 37.60) → (7.31, 2.55, 37.98) | (0.00, 1.75, 24.15) → (0.00, 1.75, 24.15) | 36° → 28° |
-| 44 | (-5.70, 2.25, 27.75) → (-4.79, 2.25, 28.35) | (1.75, 1.75, 24.15) → (1.75, 1.75, 24.15) | -64° → -57° |
-| 45 | (-3.82, 2.80, 21.95) → (-2.64, 2.80, 21.89) | (0.00, 1.75, 11.15) → (0.00, 1.75, 11.15) | -19° → -14° |
-| 46 | (9.32, 2.25, 15.66) → (8.61, 2.25, 16.23) | (0.00, 1.75, 11.15) → (0.00, 1.75, 11.15) | 64° → 59° |
-| 47 | (22.37, 3.05, 8.06) → (20.79, 3.05, 8.51) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | 43° → 35° |
-| 48 | (6.20, 2.25, 4.41) → (7.27, 2.25, 5.12) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | -64° → -57° |
-| 49 | (-20.23, 2.55, 4.90) → (-18.69, 2.55, 5.03) | (-16.67, 1.75, -1.95) → (-16.67, 1.75, -1.95) | -28° → -16° |
-| 50 | (-10.38, 3.35, 1.09) → (-11.31, 3.35, 1.84) | (-16.67, 1.75, -1.95) → (-16.67, 1.75, -1.95) | 64° → 55° |
-| 51 | (-9.41, 2.80, 4.75) → (-10.20, 2.80, 4.85) | (-13.25, 1.90, -1.95) → (-13.25, 1.90, -1.95) | 30° → 24° |
-| 52 | (-19.54, 2.25, 1.09) → (-19.05, 2.25, 1.48) | (-13.25, 1.90, -1.95) → (-13.25, 1.90, -1.95) | -64° → -59° |
+The browser smoke test visits every setup, decodes the SFX, exercises playback/seek/controls and checks missing-sample fallback. Story, camera and performance audits check assignment, movement continuity, no narration-miming, camera calculations and cue consistency. Framing and sightline checks sample the default masters/reactions; a separate insert audit samples target and object framing. A collision audit samples limbs, phone, furniture, substantial props, new story notes, floor and seat support. All are approximate, discrete checks; they cannot rule out all contact, occlusion, timing or storytelling problems between samples. Review camera overrides are not collision/framing certified. No final video has been rendered.

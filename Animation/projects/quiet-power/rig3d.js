@@ -31,8 +31,8 @@ export function createFigure(who){
  const style=styles[who],root=new THREE.Group();
  const neck=segment(root,.065,INK),leftUpper=segment(root,.054,INK),leftLower=segment(root,.052,INK),rightUpper=segment(root,.054,INK),rightLower=segment(root,.052,INK);
  const leftThigh=segment(root,.064,INK),leftShin=segment(root,.058,INK),rightThigh=segment(root,.064,INK),rightShin=segment(root,.058,INK);
- const lh=sphere(root,0,0,0,.092,INK),rh=sphere(root,0,0,0,.092,INK);
- const cuffL=outlinedSphere(root,0,0,0,.085,style.trim,[1.15,.9,1.15]),cuffR=outlinedSphere(root,0,0,0,.085,style.trim,[1.15,.9,1.15]);
+ const lh=sphere(root,0,0,0,.075,INK),rh=sphere(root,0,0,0,.075,INK);
+ const cuffL=outlinedSphere(root,0,0,0,.077,style.trim,[1.15,.9,1.15]),cuffR=outlinedSphere(root,0,0,0,.077,style.trim,[1.15,.9,1.15]);
  const sleeveL=outlinedSphere(root,0,0,0,.12,style.shirt,[1,1.15,.8]),sleeveR=outlinedSphere(root,0,0,0,.12,style.shirt,[1,1.15,.8]);
  const lf=outlinedSphere(root,0,0,0,.12,style.shoe,[1.15,.58,1.55]),rf=outlinedSphere(root,0,0,0,.12,style.shoe,[1.15,.58,1.55]);
  // A simple shaped garment gives each person a readable silhouette and identity.
@@ -98,7 +98,11 @@ export function createFigure(who){
  const mouthShape=disc(mouth,0,0,0,.082,.11,INK);const tongue=disc(mouth,0,-.035,.005,.045,.026,0xe98b8b);
  const smile=stroke(head,[[-.11,-.20,.486],[-.05,-.235,.50],[.05,-.235,.50],[.11,-.20,.486]],INK,.012);
  const neutral=stroke(head,[[-.075,-.22,.492],[0,-.225,.503],[.075,-.22,.492]],INK,.011);
- const device=new THREE.Group();root.add(device);block(device,0,0,0,.29,.49,.07,INK);block(device,0,0,.04,.245,.42,.015,0xd8f3e8);block(device,0,.13,.05,.15,.015,.01,0x6a99a2);device.visible=false;
+ const device=new THREE.Group();root.add(device);block(device,0,0,0,.29,.49,.07,INK);block(device,0,0,.04,.245,.42,.015,0xd8f3e8);
+ // Actual shallow geometry on the phone screen, not a flat postproduction image.
+ block(device,0,.168,.055,.18,.018,.01,0x6a99a2);block(device,0,-.185,.055,.085,.008,.01,0x6a99a2);
+ const messages=[];for(let i=0;i<4;i++){const m=block(device,i%2?.026:-.02,.105-i*.065,.055,i%2?.13:.16,.038,.01,i%2?0x86bdad:0xf2ddbd);messages.push(m)}
+ device.userData.messages=messages;device.visible=false;
  root.userData={who,nodes:{body,neck,leftUpper,leftLower,rightUpper,rightLower,leftThigh,leftShin,rightThigh,rightShin,lh,rh,lf,rf,pelvis,cuffL,cuffR,sleeveL,sleeveR,head,eyes,brows,mouth,mouthShape,tongue,smile,neutral,device}};return root;
 }
 function point(mesh,p){mesh.position.set(...p)}
@@ -110,14 +114,14 @@ export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
  point(n.pelvis,[0,hip[1]+(sit?.10:.16),0]);n.body.position.set(0,1.67-drop+bounce,0);
  placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
  n.head.position.set(...headPos);n.head.rotation.z=act.tilt+.012*Math.sin(time*1.4+(who==='A'?0:1));
- n.head.rotation.x=act.nod;n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.65))+act.turn;
+ n.head.rotation.x=act.nod;n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.35))+act.turn;
  // Short eased blink instead of a 300 ms hard switch to flat horizontal eyes.
  const phase=(time+(who==='A'?.35:who==='B'?1.9:3.25))%4.7;
  const blink=phase<.14?1-.88*Math.sin(Math.PI*phase/.14):1;
  const listening=['listen','distracted','surprised'].includes(act.profile);
  for(const eye of n.eyes){eye.scale.y=blink*(listening?.8:1);eye.userData.pupil.position.x=.015*Math.sin(time*.8+act.turn)}
  n.brows.forEach((b,i)=>{b.position.y=.21+act.mouth*.015;b.rotation.z=(i?1:-1)*(act.profile==='interrupt'?-.18:act.mouth*.10+.04)});
- n.mouth.visible=act.mouth>.06;n.smile.visible=act.mouth<=.06&&!listening&&!['reflect','question','decide','reply','pausePhone','boundary','walkThink'].includes(act.profile);
+ n.mouth.visible=act.mouth>.06;n.smile.visible=act.mouth<=.06&&['agree','reassuring'].includes(act.profile);
  n.neutral.visible=act.mouth<=.06&&!n.smile.visible;n.mouth.scale.y=.35+act.mouth*.65;
  const cycle=Math.sin(time*4),stride=cycle*.16*act.walk;
  const leftLift=Math.max(0,cycle)*.10*act.walk,rightLift=Math.max(0,-cycle)*.10*act.walk;
@@ -131,16 +135,16 @@ export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
  if(act.walk>.01&&!act.phone){l[2]-=stride*.35;r[2]+=stride*.35}
  if(act.phone){
   const down=Math.max(0,Math.min(1,act.phoneLower));
-  r=[.48+.12*down,1.78-drop+bounce-.46*down,.43];
+  r=[.56+.12*down,1.58-drop+bounce-.46*down,.43];
   if(act.profile==='boundary'&&down>.85)l=[act.left[0],act.left[1]-drop+bounce,act.left[2]];
-  else l=[.27-.71*down+.025*Math.sin(time*8)*(1-down),1.81-drop+bounce-.43*down,.48*(1-down)];
+  else l=[.27-.71*down+.025*Math.sin(time*8)*(1-down),1.61-drop+bounce-.43*down,.48*(1-down)];
  }
  const elbow=(s,h,side)=>[(s[0]+h[0])*.5+side*.10,(s[1]+h[1])*.5-.12,(s[2]+h[2])*.5];
  const le=elbow(ls,l,-1),re=elbow(rs,r,1);point(n.sleeveL,ls);point(n.sleeveR,rs);
  const near=(a,b)=>a.map((v,i)=>v*.18+b[i]*.82);point(n.cuffL,near(le,l));point(n.cuffR,near(re,r));
  placeSegment(n.leftUpper,ls,le);placeSegment(n.leftLower,le,l);point(n.lh,l);
  placeSegment(n.rightUpper,rs,re);placeSegment(n.rightLower,re,r);point(n.rh,r);
- n.device.visible=act.phone;if(act.phone)n.device.position.set(r[0]-.08,r[1]+.14,.36);
+ n.device.visible=act.phone;if(act.phone){n.device.position.set(r[0]-.16,r[1]+.14,.36);n.device.userData.messages.forEach((item,i)=>{item.visible=act.profile==='reply'?i<1+Math.floor(act.progress*3.99):i<2})}
  // Expose actual animated segments for the collision regression audit.
  root.userData.pose={sit,profile:act.profile,points:{lhip,rhip,lk,rk,lfoot,rfoot,ls,rs,le,re,l,r,head:headPos}};
 }

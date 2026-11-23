@@ -15,7 +15,9 @@ try{
   for(const [index,shot] of p.shots.entries())for(const q of [.02,.14,.26,.38,.50,.62,.74,.86,.98]){
    const time=shot.start+(shot.endTime-shot.start)*q;p.paint(time);p.scene.updateMatrixWorld(true);
    const obstacles=p.scene.userData.obstacles[shot.place].map(mesh=>({label:mesh.userData.collision,box:new THREE.Box3().setFromObject(mesh)}));
-   const s=p.stage[shot.place];for(const who of ['A','B','C']){const actor=s[who];if(!actor.visible)continue;
+   const s=p.stage[shot.place];
+   if(s.notes?.visible){const n=s.notes;const props=n.userData.diagram.visible?[n.userData.diagram]:n.userData.cards.filter(card=>card.visible);for(const item of props)obstacles.push({label:'story notes',box:new THREE.Box3().setFromObject(item)})}
+   for(const who of ['A','B','C']){const actor=s[who];if(!actor.visible)continue;
     const data=actor.userData.pose,pts=data.points,world=name=>actor.localToWorld(new THREE.Vector3(...pts[name]));
     const parts=segs.map(([a,b,r])=>({part:`${a}-${b}`,a:world(a),b:world(b),r}));
     for(const name of ['l','r'])parts.push({part:`${name} hand`,a:world(name),b:world(name),r:.09});
@@ -35,5 +37,5 @@ try{
    }
   }return issues;
  });
- assert.deepEqual(collisions,[]);console.log('468 samples: no sampled rig or phone intersections with tagged furniture, monitor or substantial set dressing; phone-to-torso clearance, feet and seat support also checked.');
+ assert.deepEqual(collisions,[]);console.log('468 samples: no sampled rig or phone intersections with tagged furniture, monitor, story notes or substantial set dressing; phone-to-torso clearance, feet and seat support also checked.');
 }finally{await browser?.close();await server.close()}
