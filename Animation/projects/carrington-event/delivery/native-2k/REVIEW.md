@@ -2,7 +2,7 @@
 
 ## Exact delivery
 
-[Download the new 2560×1440 film](https://github.com/ShivAyushNITGoa/Books/releases/download/carrington-enclosed-native-2k-8595c5e/carrington-event-narrated-landscape-2k.mp4)
+The completed 2560×1440 MP4 is supplied through the Arena file viewer. Local artifact: `Animation/output/carrington-event/delivery/carrington-event-narrated-landscape-2k.mp4`. GitHub release asset upload failed at the upload endpoint; the empty draft was removed, and no release-download link is claimed.
 
 - Picture source: `8595c5e`; frozen runtime manifest is embedded in `QA.json`.
 - File: `carrington-event-narrated-landscape-2k.mp4` — **301,930,355 bytes**.
@@ -11,7 +11,7 @@
 - Approved original voice-04, originals assembled before one pitch-preserving **1.2×** conversion. Complete script retained. 108 captions, 122 procedural sound cues/beds, no music.
 - AAC mono / 48 kHz; measured **−16.77 LUFS / −1.70 dBTP** after delivery encoding.
 
-This export supersedes the preserved 720p predecessor. Its metadata lives separately here so the historical film and historical QA remain paired and unchanged. The 302 MB video is a release asset, not a size-starved Git object.
+This export supersedes the preserved 720p predecessor. Its metadata lives separately here so the historical film and historical QA remain paired and unchanged. The 302 MB video is a file-viewer artifact, not a size-starved Git object.
 
 ## Automated checks completed on this file
 
