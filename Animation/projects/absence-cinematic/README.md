@@ -27,3 +27,7 @@ node Animation/projects/absence-cinematic/render.mjs --2k --qa
 ```
 
 `preview.html` is the interactive source player, not an encoded video or render-progress screen. Output media is ignored. The native 1440×2560 / 30 fps benchmark processed 30 frames in 36.295 seconds with zero browser errors; estimate ~78 minutes for a complete render. Pass `--2k` to render, stills, loop check and QA; without it the project uses 1080×1920. 38 stills and the first/last source frame check passed. A browser-level depth test measured a 40-pixel background displacement while the foreground test marker stayed fixed when the camera yaw changed. An encode must still pass `qa.py` and visual review before distribution.
+
+## Completed 2K export
+
+[Download the 2K MP4](https://github.com/ShivAyushNITGoa/Books/releases/download/absence-stick-depth-2k/absence-cinematic-2k.mp4). The export is 129 seconds, 1440×2560 at 30 fps, H.264/AAC; QA decoded 3,870 frames with no browser errors, audio mean −20.9 dBFS and peak −3.2 dBFS. Size 73,326,538 bytes; SHA-256 `27a7faba2e7c7cd96dcf8f399135ec219f14e248666369bd3aa1f4be42289720`. The upload workflow verified the assembled file's hash before publication. Voice-to-scene and mouth timing are approximate, not word-synchronized.
