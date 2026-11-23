@@ -1,8 +1,9 @@
 /* Characters, props and story-specific blocking across the connected world. */
 import * as THREE from '/vendor/three.module.js';
 import {LOCATIONS} from './cinematography.js';
-import {createFigure,poseFigure} from './rig3d.js';
+import {createFigure,poseFigure,createPhone} from './rig3d.js';
 import {actingFor} from './acting3d.js';
+import {walkAt} from './walking3d.js';
 function cube(g,x,y,z,w,h,d,col){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:col,roughness:.9}));m.position.set(x,y,z);g.add(m);return m}
 function noteMark(parent){
  // The coral exclamation is a recurring story token: the same problem
@@ -54,11 +55,12 @@ export function createStaging(scene){
   // No speech panels: narration belongs to the soundtrack, not the cast.
   const bubbles=[],plan=new THREE.Group(),spark=new THREE.Group();plan.visible=false;spark.visible=false;group.add(plan,spark);
   const notes=deskNotes(name);if(notes)group.add(notes);
+  const homePhone=name==='home'?createPhone():null;if(homePhone){homePhone.rotation.x=-Math.PI/2;homePhone.position.set(-.25,.765,-2.35);homePhone.visible=false;group.add(homePhone)}
   for(const fig of [A,B,C]){
    let shadow=new THREE.Mesh(new THREE.CircleGeometry(.48,20),new THREE.MeshBasicMaterial({color:0x241d20,transparent:true,opacity:.16,depthWrite:false}));
    shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,1.5,1);shadow.position.y=.014;fig.add(shadow);
   }
-  stage[name]={group,A,B,C,bubbles,plan,spark,notes};
+  stage[name]={group,A,B,C,bubbles,plan,spark,notes,homePhone};
  }
  return stage;
 }
@@ -69,15 +71,17 @@ export function updateStaging(stage,shot,t,viewAngle=0){
  const a=shot.action,story=shot.story,seated=story.sit;
  // B is the continuing protagonist, A/C are contextual coworkers. A detail
  // insert deliberately excludes people when the camera is filming an object.
- const cutaway=['papers','board','environment','clock','homeDetail','sky'].includes(shot.insert);
+ const cutaway=['papers','board','environment','clock','homeDetail','homePhone','sky'].includes(shot.insert);
+ if(s.homePhone){s.homePhone.visible=shot.insert==='homePhone';s.homePhone.userData.messages.forEach((m,i)=>{m.visible=i===0&&p>.77})}
  s.B.visible=!cutaway;s.A.visible=!shot.angle&&story.cast!=='hero';s.C.visible=!shot.angle&&story.cast==='meeting';
- const travel=Math.max(0,Math.min(1,(p-.55)/.45)),boundaryTravel=travel*travel*(3-2*travel);
+ const gait=walkAt(shot,p);
  const seatedZ=shot.place==='home'?-2.1:-1.95;
  s.A.position.set(-1.75,0,seated?seatedZ:.15);
- s.B.position.set(seated?1.75:((a==='think'&&shot.clip!==7)?p*.9:a==='boundary'?boundaryTravel*1.4:0),0,seated?seatedZ:.15);
+ s.B.position.set(seated?1.75:(gait?.distance??0),0,seated?seatedZ:.15);
  s.C.position.set(0,0,-2.75);s.C.scale.setScalar(1);
  for(const [who,figure] of [['A',s.A],['B',s.B],['C',s.C]]){
-  figure.rotation.y=0;const performance=actingFor(shot,who,p,t);
+  figure.rotation.y=who==='B'&&gait?gait.facing:0;const performance=actingFor(shot,who,p,t);
+  if(who==='B'&&gait)performance.gait=gait;
   // Turn their gaze toward the shared work without twisting bodies into chairs.
   if(story.cast!=='hero')performance.turn+=who==='A'?.14:who==='B'?-.14:0;
   poseFigure(figure,{time:t,sit:who==='C'?story.cast==='meeting':seated,viewAngle,performance});

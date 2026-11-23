@@ -98,25 +98,28 @@ export function createFigure(who){
  const mouthShape=disc(mouth,0,0,0,.082,.11,INK);const tongue=disc(mouth,0,-.035,.005,.045,.026,0xe98b8b);
  const smile=stroke(head,[[-.11,-.20,.486],[-.05,-.235,.50],[.05,-.235,.50],[.11,-.20,.486]],INK,.012);
  const neutral=stroke(head,[[-.075,-.22,.492],[0,-.225,.503],[.075,-.22,.492]],INK,.011);
- const device=new THREE.Group();root.add(device);block(device,0,0,0,.29,.49,.07,INK);block(device,0,0,.04,.245,.42,.015,0xd8f3e8);
- // Actual shallow geometry on the phone screen, not a flat postproduction image.
+ const device=createPhone();root.add(device);device.visible=false;
+ root.userData={who,nodes:{body,neck,leftUpper,leftLower,rightUpper,rightLower,leftThigh,leftShin,rightThigh,rightShin,lh,rh,lf,rf,pelvis,cuffL,cuffR,sleeveL,sleeveR,head,eyes,brows,mouth,mouthShape,tongue,smile,neutral,device}};return root;
+}
+// The same 3D prop is reused on the sofa and in the character's hand.
+export function createPhone(){
+ const device=new THREE.Group();block(device,0,0,0,.29,.49,.07,INK);block(device,0,0,.04,.245,.42,.015,0xd8f3e8);
  block(device,0,.168,.055,.18,.018,.01,0x6a99a2);block(device,0,-.185,.055,.085,.008,.01,0x6a99a2);
  const messages=[];for(let i=0;i<4;i++){const m=block(device,i%2?.026:-.02,.105-i*.065,.055,i%2?.13:.16,.038,.01,i%2?0x86bdad:0xf2ddbd);messages.push(m)}
- device.userData.messages=messages;device.visible=false;
- root.userData={who,nodes:{body,neck,leftUpper,leftLower,rightUpper,rightLower,leftThigh,leftShin,rightThigh,rightShin,lh,rh,lf,rf,pelvis,cuffL,cuffR,sleeveL,sleeveR,head,eyes,brows,mouth,mouthShape,tongue,smile,neutral,device}};return root;
+ device.userData.messages=messages;return device;
 }
 function point(mesh,p){mesh.position.set(...p)}
 export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
  const n=root.userData.nodes,who=root.userData.who,act=performance,drop=sit?.38:0;
  // A seated thigh stays above the seat until the knee clears its front edge.
- const bounce=sit?0:Math.abs(Math.sin(time*7))*.035*act.walk;
+ const bounce=sit?0:act.gait?Math.sin(Math.PI*act.gait.phase)*.025:Math.abs(Math.sin(time*7))*.035*act.walk;
  const hip=[0,1.12-drop+(sit?.075:0)+bounce,0],headPos=[0,2.73-drop+bounce,0];
  point(n.pelvis,[0,hip[1]+(sit?.10:.16),0]);n.body.position.set(0,1.67-drop+bounce,0);
  placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
  n.head.position.set(...headPos);n.head.rotation.z=act.tilt+.012*Math.sin(time*1.4+(who==='A'?0:1));
  // Look toward the work or phone rather than addressing the camera.
  const gazeDown=act.profile==='reply'?.23:act.profile==='pausePhone'?.22*(1-act.phoneLower):act.profile==='review'?.15:0;
- n.head.rotation.x=act.nod+gazeDown;n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.35))+act.turn;
+ n.head.rotation.x=act.nod+gazeDown;n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.35))+act.turn-(act.gait?.facing??0)*.65;
  // Short eased blink instead of a 300 ms hard switch to flat horizontal eyes.
  const phase=(time+(who==='A'?.35:who==='B'?1.9:3.25))%4.7;
  const blink=phase<.14?1-.88*Math.sin(Math.PI*phase/.14):1;
@@ -126,9 +129,9 @@ export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
  n.mouth.visible=act.mouth>.06;n.smile.visible=act.mouth<=.06&&['agree','reassuring'].includes(act.profile);
  n.neutral.visible=act.mouth<=.06&&!n.smile.visible;n.mouth.scale.y=.35+act.mouth*.65;
  const cycle=Math.sin(time*4),stride=cycle*.16*act.walk;
- const leftLift=Math.max(0,cycle)*.10*act.walk,rightLift=Math.max(0,-cycle)*.10*act.walk;
- const lk=sit?[-.16,.84,.55]:[-.18,.55+leftLift*.5,stride*.35],rk=sit?[.19,.84,.55]:[.18,.55+rightLift*.5,-stride*.35];
- const lfoot=sit?[-.18,.075,.58]:[-.19,.075+leftLift,stride],rfoot=sit?[.2,.075,.58]:[.19,.075+rightLift,-stride];
+ const leftLift=act.gait?act.gait.leftLift:Math.max(0,cycle)*.10*act.walk,rightLift=act.gait?act.gait.rightLift:Math.max(0,-cycle)*.10*act.walk;
+ const lk=sit?[-.16,.84,.55]:[-.18,.55+leftLift*.5,act.gait?act.gait.leftZ*.55:stride*.35],rk=sit?[.19,.84,.55]:[.18,.55+rightLift*.5,act.gait?act.gait.rightZ*.55:-stride*.35];
+ const lfoot=sit?[-.18,.075,.58]:[-.19,.075+leftLift,act.gait?act.gait.leftZ:stride],rfoot=sit?[.2,.075,.58]:[.19,.075+rightLift,act.gait?act.gait.rightZ:-stride];
  const lhip=[-.10,hip[1],0],rhip=[.10,hip[1],0];
  placeSegment(n.leftThigh,lhip,lk);placeSegment(n.leftShin,lk,lfoot);point(n.lf,lfoot);
  placeSegment(n.rightThigh,rhip,rk);placeSegment(n.rightShin,rk,rfoot);point(n.rf,rfoot);
@@ -137,7 +140,9 @@ export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
  if(act.walk>.01&&!act.phone){l[2]-=stride*.35;r[2]+=stride*.35}
  if(act.phone){
   const down=Math.max(0,Math.min(1,act.phoneLower));
-  r=[.56+.12*down,1.58-drop+bounce-.46*down,.43];
+  // Give the lowered phone extra clearance as the character turns to walk.
+  const side=act.profile==='boundary'?.25*down:0;
+  r=[.56+.12*down+side,1.58-drop+bounce-.46*down,.43];
   if(act.profile==='boundary'&&down>.85)l=[act.left[0],act.left[1]-drop+bounce,act.left[2]];
   else if(act.profile==='reply'){
    // The other hand approaches, briefly meets the glass, then releases.

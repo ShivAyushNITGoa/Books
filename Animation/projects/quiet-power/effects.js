@@ -1,3 +1,4 @@
+import {walkLandings} from './walking3d.js';
 /* Preview sound and graphic direction. Events are editorial, not word-aligned.
  * Original sounds and their licenses/hashes are listed in sfx/sources.json. */
 export const samples={swish:'whoosh-phaser-down-2',swishHigh:'whoosh-high-down-1',swishSoft:'whoosh-phaser-down-1',
@@ -27,17 +28,15 @@ export function buildCues(shots){
    if(a==='solution')add(.57,'idea');if(a==='agree')add(.53,'book');if(a==='choice'){add(.43,'scratch');add(.65,'chimeBright')}
   }else if(a==='reply'){
    add(.11,'notification');add(.25,'click');add(.45,'tick');add(.65,'click');add(.72,'notificationAlt');
-  }else if(a==='homeTalk')add(.35,'creak');
+  }else if(a==='homeTalk'){add(.35,'creak');add(.77,'notification')}
   else if(a==='pause'){add(.08,'notificationAlt');add(.60,'clothAlt')}
   else if(a==='boundary'){add(.34,'cloth');add(.55,'close')}
   else if(a==='question')add(.35,'question');
   else if(a==='meeting')add(.37,'paper');
   else if(a==='balance')add(.42,'soft');
-  // The studio thinker is stationary. Footfalls only accompany moving B in
-  // the corridor and A's exit; samples land on the rig's sin(time*4) zeroes.
-  if((a==='think'&&shot.clip!==7)||a==='boundary'){
-   const from=shot.beatStart+(a==='boundary'?.58:0)*d,to=shot.beatEnd-.12;
-   let n=Math.ceil(from/(Math.PI/4));for(;n*Math.PI/4<to;n++)cues.push({time:n*Math.PI/4,type:['foot1','foot2','foot3'][n%3],beat:shot.beatIndex,action:a});
+  // Foley is attached to the authored shoe landing, not a generic beat clock.
+  for(const [i,landing] of walkLandings(shot).entries()){
+   cues.push({time:shot.beatStart+d*landing.progress,type:['foot1','foot2','foot3'][i%3],beat:shot.beatIndex,action:a});
   }
  }
  return cues.sort((a,b)=>a.time-b.time);

@@ -4,13 +4,14 @@
  */
 import {compileShots} from './storyboard.js';
 import {STORY} from './story-sequence.js';
+import {walkAt} from './walking3d.js';
 export const LOCATIONS={office:[-15,0],meeting:[0,0],studio:[15,0],corridor:[0,11],atrium:[-15,21],courtyard:[0,24],home:[20,24]};
 export function compileCoverage(manifest){
  const beats=compileShots(manifest),out=[];
  beats.forEach((beat,index)=>{
   // Give the character's decision space to play; environment inserts should
   // punctuate the beat rather than hold for most of it.
-  const story=STORY[index],fraction={clock:.72,board:.70,homeDetail:.66,sky:.70,steps:.65}[story.insert]??({clutter:.48,plan:.58,observe:.60,question:.52,messages:.43,pause:.62}[story.visual]??.50);
+  const story=STORY[index],fraction={clock:.72,board:.70,homeDetail:.66,homePhone:.63,sky:.70,steps:.65}[story.insert]??({clutter:.48,plan:.58,observe:.60,question:.52,messages:.43,pause:.62}[story.visual]??.50);
   const split=beat.start+(beat.endTime-beat.start)*fraction;
   for(let angle=0;angle<2;angle++){
    const start=angle?split:beat.start,endTime=angle?beat.endTime:split;
@@ -27,13 +28,14 @@ export function cameraPose(shot,time,controls={}){
  const [cx,cz]=LOCATIONS[shot.place],p=smooth((time-shot.start)/(shot.endTime-shot.start));
  const beatP=Math.max(0,Math.min(1,(time-shot.beatStart)/(shot.beatEnd-shot.beatStart)));
  const seated=shot.story.sit,group=shot.story.cast!=='hero'&&!shot.angle;
- const heroX=seated?1.75:((shot.action==='think'&&shot.clip!==7)?beatP*.9:shot.action==='boundary'?smooth((beatP-.55)/.45)*1.4:0);
+ const gait=walkAt(shot,beatP),heroX=seated?1.75:(gait?.distance??0);
  const heroZ=seated?(shot.place==='home'?-2.1:-1.95):.15;
  const sign=shot.beatIndex%2?1:-1, insert=shot.insert;
  let tx=heroX,ty=seated?1.65:1.8,tz=heroZ;
  let angle=(group?(shot.beatIndex%2?-.28:.28):([-.55,.58,-.70,.42,.63,-.40][shot.beatIndex%6]));
  let distance=group?17.6:(seated?10.2:11.0),elevation=group?3.4:2.65;
  if(group)tx=.15;
+ if(gait&&!insert){angle=.64;distance=10.8}
  // Keep the studio camera inside the shared-set boundary throughout the move.
  if(!insert&&shot.beatIndex===8){angle=.42;distance=10.6}
  if(insert==='reaction'){distance=8.2;angle=sign*.67;elevation=2.65;ty=seated?1.75:2.0}
@@ -53,6 +55,7 @@ export function cameraPose(shot,time,controls={}){
   const point={atrium:[4.85,4.8,-4.65],meeting:[-.65,4.8,-4.65],office:[-4.75,4.8,-4.66],home:[4.4,4.8,-4.65]}[shot.place];
   [tx,ty,tz]=point;distance=4.4;angle=sign*.09;elevation=ty+.12;
  }
+ if(insert==='homePhone'){[tx,ty,tz]=[-.25,.80,-2.35];distance=3.2;angle=-.24;elevation=3.45}
  if(insert==='homeDetail'){[tx,ty,tz]=[2.4,2.85,-4.55];distance=5.2;angle=-.13;elevation=ty+.15}
  if(insert==='sky'){[tx,ty,tz]=[0,5.4,-5.34];distance=5.6;angle=.12;elevation=ty-.45}
  if(insert==='environment'){

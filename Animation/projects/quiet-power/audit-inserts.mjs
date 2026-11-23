@@ -15,6 +15,14 @@ try{browser=await chromium.launch({executablePath:await pkg.executablePath(),hea
     const n=stage.notes;if(!n){errors.push({shot:shot.beatIndex*2+2,q,label:'missing notes'});continue}
     if(n.userData.diagram.visible){const d=n.userData.diagram;for(const x of [-.71,.71])for(const z of [-.38,.38])check(d.localToWorld(new T.Vector3(x,.04,z)),shot,q,'diagram edge')}
     else for(const card of n.userData.cards.filter(c=>c.visible))for(const x of [-.215,.215])for(const z of [-.295,.295])check(card.localToWorld(new T.Vector3(x,.04,z)),shot,q,'note edge');
+   }else if(shot.insert==='homePhone'){
+    const phone=stage.homePhone;if(!phone?.visible){errors.push({shot:shot.beatIndex*2+2,q,label:'sofa phone absent'});continue}
+    for(const x of [-.145,.145])for(const y of [-.245,.245])check(phone.localToWorld(new T.Vector3(x,y,.05)),shot,q,'sofa phone edge');
+    const phoneBox=new T.Box3().setFromObject(phone),seat=p.scene.userData.obstacles.home.find(o=>o.userData.collision==='sofa seat');
+    const seatBox=new T.Box3().setFromObject(seat);if(Math.abs(phoneBox.min.y-seatBox.max.y)>.005)errors.push({shot:shot.beatIndex*2+2,q,label:'phone not on sofa'});
+    const target=phone.localToWorld(new T.Vector3(0,0,.05)),distance=target.distanceTo(p.camera.position);
+    const ray=new T.Raycaster(p.camera.position,target.clone().sub(p.camera.position).normalize(),.1,distance-.08);
+    const blocked=ray.intersectObject(p.scene.userData.sets.home,true).find(h=>h.object.isMesh&&h.object.visible);if(blocked)errors.push({shot:shot.beatIndex*2+2,q,label:'sofa phone blocked'});
    }else if(shot.insert==='phone'){
     const phone=stage.B.userData.nodes.device;if(!phone.visible){errors.push({shot:shot.beatIndex*2+2,q,label:'phone absent'});continue}
     for(const x of [-.145,.145])for(const y of [-.245,.245])check(phone.localToWorld(new T.Vector3(x,y,.05)),shot,q,'phone edge');

@@ -17,7 +17,7 @@ export const STORY=[
  S('hero',true,'reaction','observe','Hold on B listening before the decision.'),
  S('hero',true,'papers','plan','The meeting notes settle into a simple route toward a solution.'),
  S('meeting',true,'board','plan','Return to the room as attention moves to the shared plan.'),
- S('hero',true,'homeDetail','observe','At home, a family-room detail establishes the same protagonist in a different setting.'),
+ S('hero',true,'homePhone','observe','At home, an incoming message lights the phone on the sofa; the next shot cuts to B already holding it.'),
  S('hero',true,'phone','messages','Messages arrive; B repeatedly checks the phone.'),
  S('hero',false,'phone','pause','Outside, B lowers the phone and chooses to pause.'),
  S('hero',false,'reaction','question','The protagonist looks outward; pausing is not the same as silence.'),
