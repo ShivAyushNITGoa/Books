@@ -61,11 +61,14 @@ const HTML = `<!doctype html>
     <div><a id="save" class="btn" href="/video" download="${name}">Save MP4 to your device</a></div>
     <div id="fallbacks">
       <p>Nothing started?</p>
-      <p class="hint">Your browser or the preview sandbox may block direct
-         saves. Use a backup:</p>
+      <p class="hint">Preview iframes often block scripted downloads. Try, in order:</p>
+      <button id="savePicker" class="btn secondary">Save with system file picker…</button>
       <button id="saveBlob" class="btn secondary">Save the prepared copy</button>
-      <button id="saveTop" class="btn tertiary">Download via top frame</button>
-      <button id="saveTab" class="btn secondary">Open in new tab</button>
+      <a class="btn tertiary" href="/watch">Right-click save on Watch page</a>
+      <p class="hint" style="margin-top:8px">On the Watch page: right-click the
+         video → “Save video as…”. That menu is browser UI, not page script.
+         Opening /video in a new tab will NOT work — Arena only serves
+         previews inside this panel.</p>
     </div>
   </div>
 </main>
@@ -96,15 +99,21 @@ saveBlob.addEventListener('click',()=>{
   anchorDownload(URL.createObjectURL(blob));
   tell('Sent the prepared copy to your downloads.');
 });
-saveTop.addEventListener('click',()=>{
+savePicker.addEventListener('click',async()=>{
+  if(!blob){tell('Prepare the download first, then use the file picker.');return;}
   try{
-    window.top.location.href='/video';
-    tell('Asked the top frame to download /video.');
+    const handle=await window.showSaveFilePicker({
+      suggestedName:FILE,
+      types:[{description:'MP4 video',accept:{'video/mp4':['.mp4']}}],
+    });
+    const writable=await handle.createWritable();
+    await writable.write(blob);
+    await writable.close();
+    tell('Saved through the system file picker.');
   }catch(e){
-    tell('Top-frame navigation blocked: '+e.message);
+    tell('File picker blocked here: '+e.message+' — use the Watch page right-click instead.');
   }
 });
-saveTab.addEventListener('click',()=>{window.open('/video','_blank','noopener');});
 
 go.onclick=async()=>{
   go.disabled=true;go.textContent='Preparing…';ready.style.display='none';
@@ -158,7 +167,6 @@ const WATCH = `<!doctype html>
     context menu, use “Save link as…” on a button below, or play and
     press <b>Ctrl/Cmd+S</b> on some browsers.</div>
   <a class="btn" href="/video" download="${name}">Direct save link</a>
-  <a class="btn" href="/video" target="_top">Download in top frame</a>
   <a class="btn" href="/">Back</a>
 </main>`;
 
