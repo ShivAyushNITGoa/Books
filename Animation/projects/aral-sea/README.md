@@ -1,6 +1,6 @@
 # The Ocean That Suddenly Started Disappearing
 
-Separate Aral Sea film: **complete 5:10.792 interactive preview build**, **revision 7: 151 shots**,
+Separate Aral Sea film: **complete 5:10.792 interactive preview build**, **revision 8: 151 shots**,
 **23 scene setups**, the revised voice-04 narration and 70 licensed external SFX cues.
 **No full video render/export has started.** The updated live preview is the review gate.
 
@@ -114,7 +114,7 @@ node Animation/projects/aral-sea/tools/browser-check.mjs
 ```
 
 This runs a private ephemeral QA server, not the user-facing live preview. It
-checks every shot start/midpoint/end plus regular samples (543 states in revision 7), ten pixel-identical return seeks, 36 short temporal frames,
+checks every shot start/midpoint/end plus regular samples (543 states in revision 8), ten pixel-identical return seeks, 36 short temporal frames,
 audio-driven playback, both soundtrack sources, acoustic word-highlight caption checks, caption control, all map dates,
 nonfinite transforms, sampled camera containment, and a real native 2K frame.
 See `delivery/revision-2/preview-qa.json` for current results, scope and limits;

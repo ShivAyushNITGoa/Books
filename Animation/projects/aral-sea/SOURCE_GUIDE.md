@@ -1,6 +1,6 @@
-# Revision 7 source guide
+# Revision 8 source guide
 
-This is an executable scene/camera/geographic rebuild. Revision 7 gives every scene its own designed camera movement/direction (truck, arc, dolly-in/out, crane-rise/descend, follow, interior drift) instead of a shared pattern across the film, and shows the map with a fixed aim so the camera never rotates while viewing it. It keeps the slow, smooth eased motion, the animated shader sea, the grounded laboratory objects and the rich detail.
+This is an executable scene/camera/geographic rebuild. Revision 8 goes deeper than the per-scene movement types: every scene now has a genuinely unique camera direction — a distinct consistent primary motion axis combined with a distinct movement type, so no two scenes share the same (movement-type, axis) signature. Each scene's eight corridors explore different heights, radii, sides and framings rather than repeating one shot. The map is shown with a fixed aim so the camera never rotates while viewing it. It keeps the slow, smooth eased motion, the animated shader sea, the grounded laboratory objects and the rich detail.
 The audio files and browser playback rate are unchanged.
 
 ## 1. Editorial model and camera depth

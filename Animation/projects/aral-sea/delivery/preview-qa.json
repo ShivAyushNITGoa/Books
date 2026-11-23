@@ -2,8 +2,8 @@
   "status": "PASS at recorded preview build",
   "fullVideoExportStarted": false,
   "duration": 310.7916666666667,
-  "revision": 7,
-  "revisionNote": "Each scene now has its own designed camera movement/direction (truck, arc, dolly-in/out, crane-rise/descend, follow, interior drift) instead of a shared pattern; map views use a fixed aim so the camera never rotates while showing the map; smooth eased motion and slow pacing retained.",
+  "revision": 8,
+  "revisionNote": "Deeply redesigned camera direction: every scene now has a genuinely unique direction — a distinct consistent primary motion axis and movement type, with its eight corridors exploring different heights, radii and framings rather than repeating a shared pattern. No two scenes share the same (movement-type, axis) signature. Map views keep a fixed aim so the camera never rotates while showing the map; smooth eased motion and slow pacing retained.",
   "shots": 151,
   "sceneCount": 23,
   "automated": {
