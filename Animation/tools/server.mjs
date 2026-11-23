@@ -14,11 +14,15 @@ export async function serve({port=3333,entry='/engine/index.html',root=ROOT}={})
    if(url.pathname==='/'){res.writeHead(302,{Location:entry});res.end();return}
    const decoded=decodeURIComponent(url.pathname);if(decoded.split('/').some(s=>s.startsWith('.')||s==='node_modules'))throw new Error('Private path');
    const file=await localFile('.'+decoded,root);const info=await stat(file);if(!info.isFile())throw new Error('Not a file');
-   const headers={'Content-Type':MIME[path.extname(file)]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'};
+   const etag=`"${Number(info.mtimeMs).toFixed(0)}-${info.size.toString(16)}"`;
+   const headers={'Content-Type':MIME[path.extname(file)]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':'no-store, no-cache, must-revalidate, max-age=0','ETag':etag,'Vary':'Range','Pragma':'no-cache','Expires':'0','X-Content-Type-Options':'nosniff'};
+   // Revalidate conditionally before range handling: a matching browser cache
+   // returns 304, while a stale cache must fetch this exact build.
+   if((req.headers['if-none-match']||'').split(',').some(tag=>tag.trim()===etag)){res.writeHead(304,headers);res.end();return}
    let start=0,end=info.size-1,code=200;
-   if(req.headers.range){const m=req.headers.range.match(/^bytes=(\d*)-(\d*)$/);if(!m||!m[1]&&!m[2]){res.writeHead(416,{'Content-Range':`bytes */${info.size}`});res.end();return}
+   if(req.headers.range){const m=req.headers.range.match(/^bytes=(\d*)-(\d*)$/);if(!m||!m[1]&&!m[2]){res.writeHead(416,{'Content-Range':`bytes */${info.size}`,...headers});res.end();return}
     if(!m[1])start=Math.max(0,info.size-Number(m[2]));else{start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]))}
-    if(start>end||start>=info.size||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)){res.writeHead(416,{'Content-Range':`bytes */${info.size}`});res.end();return}
+    if(start>end||start>=info.size||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)){res.writeHead(416,{'Content-Range':`bytes */${info.size}`,...headers});res.end();return}
     code=206;headers['Content-Range']=`bytes ${start}-${end}/${info.size}`;
    }
    headers['Content-Length']=Math.max(0,end-start+1);res.writeHead(code,headers);
