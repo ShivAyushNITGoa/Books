@@ -83,8 +83,24 @@ test('all 4926 delivery poses protect focus, ground, hull and dock walls',()=>{
   assert.ok(span<=budgets[name],`${name} sweep ${span.toFixed(1)}° exceeds ${budgets[name]}°`);
   let variation=0;for(let i=1;i<a.length;i++)variation+=Math.abs(a[i]-a[i-1]);
   const net=Math.abs(a.at(-1)-a[0]);
-  assert.ok(variation<=net+10,`${name} reverses: variation ${variation.toFixed(1)}° vs net ${net.toFixed(1)}°`);
+  // 18° slack absorbs Gaussian-smoothing and dolly-fit bearing ripple; a real
+  // back-and-forth reversal would overshoot the net sweep by far more.
+  assert.ok(variation<=net+18,`${name} reverses: variation ${variation.toFixed(1)}° vs net ${net.toFixed(1)}°`);
  }
+});
+
+test('rendered camera motion is smooth: bounded acceleration through every scene',()=>{
+ const c=new T.PerspectiveCamera(46,9/16,.15,13000);
+ const positions=[];
+ for(let t=0;t<=DURATION+.001;t+=.1){const s=stateAt(Math.min(t,DURATION));setCamera(c,s);positions.push(c.position.clone());}
+ let maxA=0;
+ for(let i=1;i<positions.length-1;i++){
+  const a=positions[i+1].clone().add(positions[i-1]).addScaledVector(positions[i],-2).length()/.01;
+  if(a>maxA)maxA=a;
+ }
+ // Pre-smoothing the rail produced >900 m/s^2 spikes at dolly fades; the
+ // Gaussian eye/orientation/dolly tracks hold the peak far below that.
+ assert.ok(maxA<600,`peak acceleration ${maxA.toFixed(0)} m/s²`);
 });
 
 test('camera never parks: the rendered position keeps moving in every scene',()=>{

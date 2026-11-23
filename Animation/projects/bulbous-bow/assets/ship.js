@@ -10,9 +10,9 @@ export const BULB = Object.freeze({frontZ:-72, rootZ:-60, bottomY:-10.0, shoulde
 // concave fairing into the stem. These are the HULL's stem stations, not a
 // second object's centreline or an intersecting primitive.
 export const STEM = Object.freeze([
-  [-10.4,-62.2],[-10,-64.6],[-9.4,-67.8],[-8.6,-71.0],[-7.9,-71.8],
-  [-7.5,-72],[-7.1,-71.8],[-6.5,-71.6],[-5.5,-70.6],[-4.5,-68.7],
-  [-3.5,-65.9],[-2.4,-65.1],[0,-66],[8.2,-68.5],
+  [-10.4,-63.4],[-10,-65.6],[-9.4,-68.6],[-8.7,-71.4],[-8.0,-71.95],
+  [-7.5,-72],[-7.0,-71.95],[-6.5,-71.7],[-5.5,-70.9],[-4.5,-69.3],
+  [-3.5,-65.95],[-2.4,-65.05],[0,-66],[8.2,-68.5],
 ].map(Object.freeze));
 const STATIONS=[[-66,0],[-63,3.4],[-57,7.2],[-46,10.9],[-28,12.5],
   [0,12.5],[30,12.2],[48,11.5],[59,9.2],[66,4.6]];
@@ -41,8 +41,8 @@ export function hullPoint(y,u,side=1,bulb=true){
   // curve by mid-forebody — a real bulb's rounded head, not a cone.
   if(z<join){
     const s=clamp((z-front)/(join-front));
-    const roundness=mix(.62,1.1,smooth(s));
-    const head=mix(.52,1,smooth(s));
+    const roundness=mix(.52,1.1,smooth(s));
+    const head=mix(.46,1,smooth(s));
     w=halfBeam(join)*scale*Math.sin(s*Math.PI/2)**roundness*head;
   } else w=halfBeam(z)*scale;
   return [side*w,y,z];

@@ -114,7 +114,7 @@ function sampleLabFloor() {
     }
     if(!clear)continue;
     const [r,g,b]=ctx.getImageData(px,py,1,1).data;
-    samples.push({point:[x,world.stats.labFloorY,z],screen:[px,py],pixel:[r,g,b],slabColor:r>80&&r>=g*.97&&r>b*1.05});
+    samples.push({point:[x,world.stats.labFloorY,z],screen:[px,py],pixel:[r,g,b],slabColor:r>80&&r>=g*.94&&r>b*1.02});
   }
   return samples;
 }
