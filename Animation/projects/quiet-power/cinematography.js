@@ -18,7 +18,7 @@ export function compileCoverage(manifest){
 }
 export function findCoverage(shots,t){return shots.find(s=>t>=s.start&&t<s.endTime)||shots.at(-1)}
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-export function cameraPose(shot,time){
+export function cameraPose(shot,time,controls={}){
  const [cx,cz]=LOCATIONS[shot.place],p=smooth((time-shot.start)/(shot.endTime-shot.start));
  const action=shot.action;
  const solo=['question','clearAnswer','pause','choice','think','boundary'].includes(action);
@@ -30,16 +30,21 @@ export function cameraPose(shot,time){
  if(action==='boundary')targetOffset+=smooth((beatProgress-.55)/.45)*1.4;
  const sign=(shot.beatIndex%2===0?1:-1),baseAngles=[-.48,.52,-.72,.63,-.34,.75];
  let a=shot.angle?sign*1.12:baseAngles[shot.beatIndex%baseAngles.length];
- const angle=a+(shot.angle?-.15:.18)*sign*p;
+ // Longer, slower push-ins for listening and reflection; more lateral energy
+ // for interruption. Both ends ease to rest rather than jerking at the cut.
+ const reflective=['listen','meetingListen','pause','think','question'].includes(action);
+ const energetic=['overExplain','noise','interrupt'].includes(action);
+ const arc=(shot.angle?-.15:.18)*(reflective?.55:energetic?1.1:.8);
+ const angle=a+arc*sign*p+(controls.yaw||0)*Math.PI/180;
  // Wide group coverage and tighter singles, with intentional lateral tracking.
  const originalZoom=shot.focus[2];
  let baseDist=13/Math.max(1.05,originalZoom);
  if(groupFocus&&!shot.angle)baseDist=16;
  if(groupFocus&&shot.angle)baseDist=8.8;
- const distance=baseDist*(shot.angle?.94:1.04)*(1-.06*p);
+ const distance=baseDist*(shot.angle?.94:1.04)*(1-(reflective?.035:.06)*p)*(controls.distance??1);
  const seated=['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','solution','agree','homeTalk','reply'].includes(action);
  const targetX=cx+targetOffset,targetY=1.75+(shot.beatIndex%5===0?.15:0),targetZ=cz+(seated?(shot.place==='home'?-2.1:-1.95):.15);
- const elevation=shot.angle?(shot.beatIndex%4===0?3.35:2.25):(2.55+(shot.beatIndex%3)*.25);
+ const elevation=(shot.angle?(shot.beatIndex%4===0?3.35:2.25):(2.55+(shot.beatIndex%3)*.25))+(controls.height||0);
  return {position:[targetX+Math.sin(angle)*distance,elevation,targetZ+Math.cos(angle)*distance],
   target:[targetX,targetY,targetZ],angle,distance,progress:p};
 }

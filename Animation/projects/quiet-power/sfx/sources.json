@@ -226,5 +226,129 @@
     "source": "https://kenney.nl/assets/music-jingles",
     "author": "Kenney",
     "sha256": "b442ade3308a2bbda4b8c572c86f9f1071c7bdbcfb1e6f915d35c605b61bd475"
+  },
+  {
+    "id": "rpg-footstep-0",
+    "name": "Footstep 0",
+    "category": "Foley",
+    "file": "rpg-footstep-0.ogg",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "author": "Kenney",
+    "sha256": "6fe61ef1fc3bcf0e253bf2eb64759db6cb69e2fe452f4d88cc597ecf78a3d601",
+    "mirror": "https://github.com/Boyquotes/kenney-rpg-audio-for-godot/blob/22eb79bb843bbcadcaa6ed119353a33265ffad11/addons/kenney%20rpg%20audio/footstep_0.ogg"
+  },
+  {
+    "id": "rpg-footstep-1",
+    "name": "Footstep 1",
+    "category": "Foley",
+    "file": "rpg-footstep-1.ogg",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "author": "Kenney",
+    "sha256": "313472dba31fd0c855376069fa368bb5a198c27251cc8398ef464578b7047a4c",
+    "mirror": "https://github.com/Boyquotes/kenney-rpg-audio-for-godot/blob/22eb79bb843bbcadcaa6ed119353a33265ffad11/addons/kenney%20rpg%20audio/footstep_1.ogg"
+  },
+  {
+    "id": "rpg-footstep-2",
+    "name": "Footstep 2",
+    "category": "Foley",
+    "file": "rpg-footstep-2.ogg",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "author": "Kenney",
+    "sha256": "2d9575b7dead6e1217ca113991fc5229e9b6d998ea0726ebbb277e7398ab888f",
+    "mirror": "https://github.com/Boyquotes/kenney-rpg-audio-for-godot/blob/22eb79bb843bbcadcaa6ed119353a33265ffad11/addons/kenney%20rpg%20audio/footstep_2.ogg"
+  },
+  {
+    "id": "rpg-cloth-1",
+    "name": "Cloth 1",
+    "category": "Foley",
+    "file": "rpg-cloth-1.ogg",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "author": "Kenney",
+    "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d",
+    "mirror": "https://github.com/Boyquotes/kenney-rpg-audio-for-godot/blob/22eb79bb843bbcadcaa6ed119353a33265ffad11/addons/kenney%20rpg%20audio/cloth_1.ogg"
+  },
+  {
+    "id": "rpg-cloth-2",
+    "name": "Cloth 2",
+    "category": "Foley",
+    "file": "rpg-cloth-2.ogg",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "author": "Kenney",
+    "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201",
+    "mirror": "https://github.com/Boyquotes/kenney-rpg-audio-for-godot/blob/22eb79bb843bbcadcaa6ed119353a33265ffad11/addons/kenney%20rpg%20audio/cloth_2.ogg"
+  },
+  {
+    "id": "rpg-book-flip-1",
+    "name": "Book Flip 1",
+    "category": "Foley",
+    "file": "rpg-book-flip-1.ogg",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "author": "Kenney",
+    "sha256": "fa81ac2fedc8c641661b87e349630a36c9800e795e0c800e029214efdbe26a7d",
+    "mirror": "https://github.com/Boyquotes/kenney-rpg-audio-for-godot/blob/22eb79bb843bbcadcaa6ed119353a33265ffad11/addons/kenney%20rpg%20audio/book_flip_1.ogg"
+  },
+  {
+    "id": "rpg-book-place-1",
+    "name": "Book Place 1",
+    "category": "Foley",
+    "file": "rpg-book-place-1.ogg",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "author": "Kenney",
+    "sha256": "26f3ce60fbde85b678b0ad7f6624d80535fe540d88232ad1e38e47a96662d977",
+    "mirror": "https://github.com/Boyquotes/kenney-rpg-audio-for-godot/blob/22eb79bb843bbcadcaa6ed119353a33265ffad11/addons/kenney%20rpg%20audio/book_place_1.ogg"
+  },
+  {
+    "id": "rpg-creak-1",
+    "name": "Creak 1",
+    "category": "Foley",
+    "file": "rpg-creak-1.ogg",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "author": "Kenney",
+    "sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e",
+    "mirror": "https://github.com/Boyquotes/kenney-rpg-audio-for-godot/blob/22eb79bb843bbcadcaa6ed119353a33265ffad11/addons/kenney%20rpg%20audio/creak_1.ogg"
+  },
+  {
+    "id": "ui-click-1",
+    "name": "Click 1",
+    "category": "Interface",
+    "file": "ui-click-1.ogg",
+    "duration": 0.1,
+    "bytes": 4876,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+    "id": "ui-tick-1",
+    "name": "Tick 1",
+    "category": "Interface",
+    "file": "ui-tick-1.ogg",
+    "duration": 0.02,
+    "bytes": 4497,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+  },
+  {
+    "id": "ui-scratch-1",
+    "name": "Scratch 1",
+    "category": "Interface",
+    "file": "ui-scratch-1.ogg",
+    "duration": 0.14,
+    "bytes": 8989,
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "sha256": "5c294d2e1a6b6d07ee2d75b17105a55ad3527e5482dd60652dc49c2ea4c70096"
   }
 ]

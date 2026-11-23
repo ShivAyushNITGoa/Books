@@ -1,69 +1,101 @@
-/* CC0 external preview SFX and procedural graphics. Cues are attached to the
- * editorial timeline, not a claim of word-level alignment. See sfx/sources.json. */
-export function createEffects(shots){
- let context,master,enabled=true,lastTime=null,triggered=0,loadPromise;
- const samples={swish:'whoosh-phaser-down-2',swishHigh:'whoosh-high-down-1',swishSoft:'whoosh-phaser-down-1',
-  pop:'ui-pluck-2',popLight:'ui-pluck-1',chime:'ui-glass-2',chimeBright:'ui-glass-1',
-  notification:'ui-confirm-1',notificationAlt:'ui-confirm-2',step:'impact-soft-thud-1',stepAlt:'impact-soft-thud-2',
-  soft:'ui-select-3',open:'ui-open-1',close:'ui-close-1',question:'ui-question-1',drop:'ui-drop-2',
-  idea:'music-jingle-pizzi-1',bong:'ui-bong-1',switch:'ui-switch-2'};
- const bytes=Object.fromEntries(Object.entries(samples).map(([type,name])=>[type,fetch(`./sfx/${name}.mp3`).then(r=>{if(!r.ok)throw Error(`Missing sound effect: ${name}`);return r.arrayBuffer()})]));
- // Observe rejection immediately, while retaining it for unlock to report.
- for(const promise of Object.values(bytes))promise.catch(()=>{});
- const buffers={},playing=new Set();
- const cues=[];
+/* Preview sound and graphic direction. Events are editorial, not word-aligned.
+ * Original sounds and their licenses/hashes are listed in sfx/sources.json. */
+export const samples={swish:'whoosh-phaser-down-2',swishHigh:'whoosh-high-down-1',swishSoft:'whoosh-phaser-down-1',
+ pop:'ui-pluck-2',popLight:'ui-pluck-1',chime:'ui-glass-2',chimeBright:'ui-glass-1',
+ notification:'ui-confirm-1',notificationAlt:'ui-confirm-2',thud:'impact-soft-thud-1',thudAlt:'impact-soft-thud-2',
+ soft:'ui-select-3',open:'ui-open-1',close:'ui-close-1',question:'ui-question-1',drop:'ui-drop-2',
+ idea:'music-jingle-pizzi-1',bong:'ui-bong-1',switch:'ui-switch-2',
+ foot1:'rpg-footstep-0',foot2:'rpg-footstep-1',foot3:'rpg-footstep-2',cloth:'rpg-cloth-1',clothAlt:'rpg-cloth-2',
+ paper:'rpg-book-flip-1',book:'rpg-book-place-1',creak:'rpg-creak-1',click:'ui-click-1',tick:'ui-tick-1',scratch:'ui-scratch-1'};
+// Quiet events intentionally leave room for the voice. Gains are per sample,
+// then multiplied by the adjustable effects bus; there is no limiter or final mix.
+const volumes={swish:.065,swishHigh:.055,swishSoft:.055,pop:.11,popLight:.10,chime:.12,chimeBright:.10,
+ notification:.10,notificationAlt:.09,thud:.07,thudAlt:.07,soft:.07,open:.07,close:.07,question:.08,drop:.08,
+ idea:.08,bong:.08,switch:.07,foot1:.09,foot2:.09,foot3:.09,cloth:.07,clothAlt:.07,paper:.07,book:.07,creak:.045,click:.08,tick:.07,scratch:.07};
+export function buildCues(shots){
+ const cues=[];let prevPlace='';
  for(const shot of shots){
-  const index=shot.beatIndex;
-  if(shot.angle){cues.push({time:shot.start,type:['swish','swishHigh','swishSoft'][index%3]});continue}
-  const a=shot.action,d=shot.beatEnd-shot.beatStart;
-  const add=(offset,type)=>{if(offset<d-.05)cues.push({time:shot.start+offset,type})};
-  if(['overExplain','noise','interrupt','hook'].includes(a)){
-   add(.18,index%2?'popLight':'pop');if(d>3)add(Math.min(1.25,d*.45),index%2?'pop':'popLight');
-   if(a==='interrupt')add(Math.min(2,d*.62),'drop');
-  }else if(['solution','agree','clarity','clearAnswer','choice'].includes(a)){
-   add(.18,['chime','chimeBright','idea'][index%3]);if(a==='agree')add(Math.min(1.4,d*.5),'bong');
-  }else if(['reply','homeTalk'].includes(a)){
-   add(.3,index%2?'notificationAlt':'notification');if(d>4)add(d*.58,'popLight');
-  }else if(['think','boundary','pause'].includes(a)){
-   if(a==='think'){add(.4,'step');add(1.05,'stepAlt')}
-   if(a==='pause'){add(.22,'notification');add(d*.55,'close')}
-   if(a==='boundary'){add(.22,'close');add(d*.55,'stepAlt')}
-  }else if(a==='question')add(.16,index%2?'question':'open');
-  else if(a==='listen'||a==='meetingListen')add(.22,index%2?'soft':'switch');
-  else add(.12,index%2?'soft':'open');
+  if(shot.angle)continue; // Most angle changes are silent: do not accent every edit.
+  const d=shot.beatEnd-shot.beatStart, a=shot.action;
+  const add=(fraction,type)=>cues.push({time:shot.beatStart+d*fraction,type,beat:shot.beatIndex,action:a});
+  if(prevPlace&&prevPlace!==shot.place)add(.015,shot.beatIndex%2?'swishSoft':'swish');
+  prevPlace=shot.place;
+  if(['hook','overExplain','noise','interrupt'].includes(a)){
+   add(.12,'popLight');add(.38,'pop');if(a==='interrupt')add(.58,'drop');
+  }else if(['clarity','clearAnswer','solution','agree','choice'].includes(a)){
+   add(.27,a==='solution'?'paper':a==='choice'?'tick':'chime');
+   if(a==='solution')add(.57,'idea');if(a==='agree')add(.53,'book');if(a==='choice'){add(.43,'scratch');add(.65,'chimeBright')}
+  }else if(a==='reply'){
+   add(.11,'notification');add(.31,'click');add(.43,'tick');add(.57,'click');add(.72,'notificationAlt');
+  }else if(a==='homeTalk')add(.35,'creak');
+  else if(a==='pause'){add(.08,'notificationAlt');add(.60,'clothAlt')}
+  else if(a==='boundary'){add(.34,'cloth');add(.55,'close')}
+  else if(a==='question')add(.35,'question');
+  else if(a==='meeting')add(.37,'paper');
+  else if(a==='balance')add(.42,'soft');
+  // The studio thinker is stationary. Footfalls only accompany moving B in
+  // the corridor and A's exit; samples land on the rig's sin(time*4) zeroes.
+  if((a==='think'&&shot.clip!==7)||a==='boundary'){
+   const from=shot.beatStart+(a==='boundary'?.58:0)*d,to=shot.beatEnd-.12;
+   let n=Math.ceil(from/(Math.PI/4));for(;n*Math.PI/4<to;n++)cues.push({time:n*Math.PI/4,type:['foot1','foot2','foot3'][n%3],beat:shot.beatIndex,action:a});
+  }
  }
- cues.sort((a,b)=>a.time-b.time);
+ return cues.sort((a,b)=>a.time-b.time);
+}
+export function createEffects(shots){
+ let context,master,enabled=true,level=.7,lastTime=null,triggered=0,loadPromise;
+ const bytes=Object.fromEntries(Object.entries(samples).map(([type,name])=>[type,fetch(`./sfx/${name}.mp3`).then(r=>{if(!r.ok)throw Error(`Missing sound effect: ${name}`);return r.arrayBuffer()})]));
+ for(const promise of Object.values(bytes))promise.catch(()=>{});
+ const buffers={},playing=new Set(),cues=buildCues(shots),missing=[];
  async function unlock(){
-  if(!context){context=new AudioContext();master=context.createGain();master.gain.value=enabled?.7:0;master.connect(context.destination)}
+  if(!context){context=new AudioContext();master=context.createGain();master.gain.value=enabled?level:0;master.connect(context.destination)}
   if(context.state==='suspended')await context.resume();
-  loadPromise??=Promise.all(Object.entries(bytes).map(async([type,data])=>{buffers[type]=await context.decodeAudioData((await data).slice(0))}));
-  await loadPromise;
+  loadPromise??=Promise.all(Object.entries(bytes).map(async([type,data])=>{try{buffers[type]=await context.decodeAudioData((await data).slice(0))}catch{missing.push(samples[type])}}));
+  await loadPromise;return missing;
  }
  function stopAll(){for(const source of playing){try{source.stop()}catch{}}playing.clear()}
- function enabledSet(on){enabled=on;if(master)master.gain.setTargetAtTime(on?.7:0,context.currentTime,.015);if(!on)stopAll()}
+ function setLevel(value){level=Math.max(0,Math.min(1,Number(value)));if(master)master.gain.setTargetAtTime(enabled?level:0,context.currentTime,.015)}
+ function enabledSet(on){enabled=on;if(master)master.gain.setTargetAtTime(on?level:0,context.currentTime,.015);if(!on)stopAll()}
  function play(type){if(!enabled||!context||context.state!=='running'||!buffers[type])return;
-  const volume={swish:.09,swishHigh:.08,swishSoft:.08,pop:.14,popLight:.14,chime:.16,chimeBright:.13,
-   notification:.13,notificationAlt:.11,step:.12,stepAlt:.12,soft:.09,open:.09,close:.09,
-   question:.09,drop:.10,idea:.10,bong:.10,switch:.09}[type];
-  const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffers[type];gain.gain.value=volume;source.connect(gain).connect(master);playing.add(source);source.onended=()=>playing.delete(source);source.start();triggered++;
+  const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffers[type];gain.gain.value=volumes[type];source.connect(gain).connect(master);playing.add(source);source.onended=()=>playing.delete(source);source.start();triggered++;
  }
  function advance(t){if(lastTime!==null&&t>lastTime&&t-lastTime<.4){for(const c of cues)if(c.time>lastTime&&c.time<=t)play(c.type)}lastTime=t}
  function reset(t=null){lastTime=t;stopAll()}
- return {unlock,setEnabled:enabledSet,advance,reset,get cueCount(){return cues.length},get triggered(){return triggered},get enabled(){return enabled},get loaded(){return Object.keys(buffers).length},get cueTypes(){return [...new Set(cues.map(c=>c.type))]}};
+ return {unlock,setEnabled:enabledSet,setLevel,advance,reset,get missing(){return [...missing]},get cueCount(){return cues.length},get cues(){return cues},get triggered(){return triggered},get enabled(){return enabled},get level(){return level},get loaded(){return Object.keys(buffers).length},get cueTypes(){return [...new Set(cues.map(c=>c.type))]}};
 }
 
-function star(ctx,x,y,r,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?r*.28:r;ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad)}ctx.closePath();ctx.fill();ctx.restore()}
-export function drawVisualEffects(ctx,shot,t){
+function star(ctx,x,y,r,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?r*.25:r;ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad)}ctx.closePath();ctx.fill();ctx.restore()}
+// Anchor is a projected world point, already clipped by the caller. Accents sit
+// beside it, never over the face; all animation is a deterministic function of t.
+export function drawVisualEffects(ctx,shot,t,anchors){
  const d=shot.beatEnd-shot.beatStart,p=Math.max(0,Math.min(1,(t-shot.beatStart)/d));
- const fade=Math.min(1,p*8,(1-p)*8),a=shot.action;ctx.save();ctx.globalAlpha=Math.max(0,fade)*.8;
+ const fade=Math.max(0,Math.min(1,p*8,(1-p)*8)),a=shot.action;
+ const target=anchors[(a==='reply'||a==='boundary')?'A':(a==='pause'?'B':(['solution','clearAnswer','listen','meetingListen','question'].includes(a)?'B':'A'))];
+ if(!target)return;
+ const margin=target.radius+36,side=target.x<270?1:-1;
+ let x=target.x+side*margin,y=Math.max(65,Math.min(680,target.y-26));
+ if(['reply','pause','boundary'].includes(a)){x=target.x;y=Math.max(65,Math.min(680,target.y))}
+ // On extreme close-ups there may be no safe room beside the face.
+ if(x<32||x>508)return;
+ ctx.save();ctx.globalAlpha=fade*.78;ctx.lineCap='round';ctx.lineJoin='round';
  if(['solution','agree','clarity','clearAnswer','choice'].includes(a)){
-  ctx.fillStyle='#ffe67c';for(let i=0;i<5;i++){const x=55+i*105,y=185+17*Math.sin(t*1.5+i*2);star(ctx,x,y,5+(i%2)*3,t*.3+i)}
- }else if(['reply','homeTalk'].includes(a)){
-  const wave=(t*1.5)%1;ctx.strokeStyle='#fff0bd';ctx.lineWidth=3;ctx.globalAlpha*=1-wave;ctx.beginPath();ctx.arc(472,260,15+wave*36,0,Math.PI*2);ctx.stroke();
- }else if(['overExplain','noise','interrupt'].includes(a)){
-  ctx.strokeStyle='#fff0d7';ctx.lineWidth=4;ctx.lineCap='round';for(let i=0;i<3;i++){const x=40+i*12,y=245+i*29+6*Math.sin(t*4+i);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+18,y-8);ctx.stroke()}
- }else if(['think','question','pause'].includes(a)){
-  ctx.fillStyle='#fff4c9';for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(468+i*13,228-i*15,3+i*1.8,0,Math.PI*2);ctx.fill()}
+  const swell=.75+.25*Math.sin(p*Math.PI);ctx.fillStyle='#ffe394';ctx.strokeStyle='#fff4ca';ctx.lineWidth=2;
+  for(let i=0;i<4;i++){let ang=i*Math.PI/2+p*.8;star(ctx,x+Math.cos(ang)*26,y+Math.sin(ang)*19,3+swell*3,ang)}
+  ctx.beginPath();ctx.arc(x,y,12+4*swell,-.5,1.0);ctx.stroke();ctx.globalAlpha*=.55;ctx.beginPath();ctx.arc(x,y,21+4*swell,2.2,4.0);ctx.stroke();
+ }else if(['reply','pause','boundary'].includes(a)){
+  // Visualized notification/decision beats: no persistent halo during the pause.
+  if(a==='pause'&&p>.55){ctx.restore();return}
+  let pulse=(p*2)%1;ctx.strokeStyle='#f8e4ad';ctx.lineWidth=2;ctx.globalAlpha*=1-pulse;
+  ctx.beginPath();ctx.arc(x,y,21+pulse*23,-1.0,.8);ctx.stroke();ctx.beginPath();ctx.arc(x,y,25+pulse*23,2.15,3.8);ctx.stroke();
+  ctx.globalAlpha=fade*.65*(1-pulse);ctx.fillStyle='#ffe8bd';star(ctx,x+28+pulse*15,y-24,4,p);
+ }else if(['hook','overExplain','noise','interrupt'].includes(a)){
+  ctx.strokeStyle='#ffe8c8';ctx.lineWidth=3;for(let i=0;i<3;i++){let yy=y+(i-1)*11;let len=8+8*Math.max(0,Math.sin(p*10+i));ctx.beginPath();ctx.moveTo(x-10,yy);ctx.lineTo(x-10+len,yy-3);ctx.stroke()}
+ }else if(['think','question'].includes(a)){
+  ctx.fillStyle='#fff0bf';for(let i=0;i<3;i++){let s=Math.max(0,Math.min(1,(p-i*.09)*5));ctx.beginPath();ctx.arc(x+side*i*11,y-i*10,(2+i)*s,0,Math.PI*2);ctx.fill()}
+  ctx.strokeStyle='#fff0bf';ctx.lineWidth=1.5;ctx.globalAlpha*=Math.min(1,p*4);ctx.beginPath();ctx.arc(x+side*32,y-29,11,0,Math.PI*2);ctx.stroke();
+  ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(a==='question'?'?':'·',x+side*32,y-29);
+ }else if(['listen','meetingListen'].includes(a)){
+  ctx.strokeStyle='#c9e9e2';ctx.lineWidth=2;for(let i=0;i<2;i++){ctx.beginPath();ctx.arc(x,y,11+i*6,-.9,.9);ctx.stroke()}
  }
  ctx.restore();
 }

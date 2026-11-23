@@ -10,7 +10,7 @@ const req=createRequire(path.resolve(here,'../../../editing/three-demo/render.mj
 const pkg=req('@sparticuz/chromium').default??req('@sparticuz/chromium'),{chromium}=req('playwright-core');
 process.env.LD_LIBRARY_PATH='/tmp/tv12-chromium-libs/lib:'+(process.env.LD_LIBRARY_PATH||'');
 const sources=JSON.parse(await readFile(path.join(here,'sfx','sources.json'),'utf8'));
-assert.equal(sources.length,19);for(const asset of sources){assert.equal(asset.license,'CC0-1.0');assert.equal(asset.author,'Kenney');const data=await readFile(path.join(here,'sfx',asset.file));assert.equal(createHash('sha256').update(data).digest('hex'),asset.sha256);assert((await readFile(path.join(here,'sfx',asset.file.replace(/\.ogg$/,'.mp3')))).length>0)}
+assert.equal(sources.length,30);for(const asset of sources){assert.equal(asset.license,'CC0-1.0');assert.equal(asset.author,'Kenney');const data=await readFile(path.join(here,'sfx',asset.file));assert.equal(createHash('sha256').update(data).digest('hex'),asset.sha256);assert((await readFile(path.join(here,'sfx',asset.file.replace(/\.ogg$/,'.mp3')))).length>0)}
 const server=await serve({port:0,entry:'/projects/quiet-power/preview.html',threeFiles:true});let browser;
 try{
  browser=await chromium.launch({executablePath:await pkg.executablePath(),headless:true,args:[...pkg.args,'--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
@@ -35,6 +35,17 @@ try{
  await page.locator('#effects').click();assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'false');
  const muted=await page.evaluate(()=>{const fx=window.quietPreview.effects,before=fx.triggered;fx.reset(0);fx.advance(.2);return [before,fx.triggered]});assert.equal(muted[0],muted[1]);
  await page.locator('#play').click();assert(await page.evaluate(()=>document.querySelector('audio').paused));
+ await page.locator('.tools summary').click();
+ const cameraBefore=await page.evaluate(()=>window.quietPreview.camera.position.toArray());
+ await page.locator('#cameraYaw').fill('15');
+ const cameraAfter=await page.evaluate(()=>window.quietPreview.camera.position.toArray());assert(Math.abs(cameraAfter[0]-cameraBefore[0])>.1);
+ await page.locator('#resetCamera').click();const cameraReset=await page.evaluate(()=>window.quietPreview.camera.position.toArray());assert(Math.abs(cameraReset[0]-cameraBefore[0])<.0001);
+ await page.locator('#vfx').click();assert.equal(await page.locator('#vfx').getAttribute('aria-pressed'),'false');
+ const hidden=await page.evaluate(()=>{const p=window.quietPreview,s=p.shots[0];p.paint((s.start+s.endTime)/2);return p.stage[s.place].bubbles.every(b=>!b.visible)&&!p.stage[s.place].plan.visible&&!p.stage[s.place].spark.visible});assert(hidden);await page.locator('#vfx').click();
+ assert(await page.evaluate(()=>{const p=window.quietPreview,s=p.shots[0];p.paint((s.start+s.endTime)/2);return p.stage[s.place].bubbles.some(b=>b.visible)}));
+ await page.locator('#sfxVolume').fill('35');assert.equal(await page.evaluate(()=>window.quietPreview.effects.level),.35);
+ await page.locator('#next').click();assert.equal(await page.locator('.shot.active').count(),1);assert((await page.locator('.shot').nth(1).getAttribute('class')).includes('active'));
+ await page.locator('#previous').click();assert((await page.locator('.shot').nth(0).getAttribute('class')).includes('active'));
  await page.locator('#effects').click();assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'true');
  const spatial=await page.evaluate(()=>{const p=window.quietPreview;const positions=[];for(const s of p.shots.slice(0,2)){p.paint((s.start+s.endTime)/2);positions.push(p.camera.position.toArray())}return {positions,setCount:Object.keys(p.scene.userData.sets).length}});
  assert.equal(spatial.setCount,7);assert(Math.abs(spatial.positions[0][0]-spatial.positions[1][0])>1);
@@ -44,6 +55,6 @@ try{
  const fallback=await browser.newPage();await fallback.route('**/sfx/ui-glass-2.mp3',route=>route.fulfill({status:404,body:'missing'}));
  await fallback.goto(`http://127.0.0.1:${server.port}/projects/quiet-power/preview.html`,{waitUntil:'networkidle'});await fallback.waitForFunction(()=>window.ready);
  await fallback.locator('#play').click();await fallback.waitForFunction(()=>!document.querySelector('audio').paused,{}, {timeout:15000});
- assert.equal(await fallback.locator('#effects').getAttribute('aria-pressed'),'false');assert.match(await fallback.locator('#status').textContent(),/Sound effects unavailable/);await fallback.close();
+ assert.equal(await fallback.locator('#effects').getAttribute('aria-pressed'),'true');assert.equal(await fallback.evaluate(()=>window.quietPreview.effects.loaded),sources.length-1);assert.match(await fallback.locator('#status').textContent(),/Some sound effects unavailable/);await fallback.close();
  console.log(JSON.stringify({...info,jump:jumped,browserErrors:errors,stills:count},null,2));
 }finally{await browser?.close();await server.close()}

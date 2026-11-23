@@ -25,26 +25,47 @@ const entries=shots.map((shot,index)=>{
  element.addEventListener('click',()=>{audio.currentTime=shot.start;seek.value=shot.start;paint(shot.start)});return element;
 });
 document.querySelector('#shotHeading').textContent=`${shots.length} camera setups`;
-let active=-1,dragging=false,sfxOn=true;const effects=createEffects(shots);
+let active=-1,dragging=false,sfxOn=true,vfxOn=true,shownTime=0;const effects=createEffects(shots);
+const controls={yaw:0,distance:1,height:0};
+const yaw=document.querySelector('#cameraYaw'),distance=document.querySelector('#cameraDistance'),height=document.querySelector('#cameraHeight');
+function refreshCamera(){controls.yaw=Number(yaw.value);controls.distance=Number(distance.value)/100;controls.height=Number(height.value)/100;paint(shownTime)}
+for(const input of [yaw,distance,height])input.addEventListener('input',refreshCamera);
+document.querySelector('#resetCamera').addEventListener('click',()=>{yaw.value=0;distance.value=100;height.value=0;refreshCamera()});
+document.querySelector('#sfxVolume').addEventListener('input',e=>effects.setLevel(Number(e.target.value)/100));
+document.querySelector('#vfx').addEventListener('click',e=>{vfxOn=!vfxOn;e.currentTarget.textContent=vfxOn?'VFX on':'VFX off';e.currentTarget.setAttribute('aria-pressed',String(vfxOn));paint(shownTime)});
+function jumpShot(delta){const n=Math.max(0,Math.min(shots.length-1,active+delta));audio.currentTime=shots[n].start;seek.value=shots[n].start;paint(shots[n].start)}
+document.querySelector('#previous').addEventListener('click',()=>jumpShot(-1));document.querySelector('#next').addEventListener('click',()=>jumpShot(1));
 const fxButton=document.querySelector('#effects');
-fxButton.addEventListener('click',async()=>{sfxOn=!sfxOn;effects.setEnabled(sfxOn);fxButton.textContent=sfxOn?'SFX on':'SFX off';fxButton.setAttribute('aria-pressed',String(sfxOn));if(sfxOn&&!audio.paused){try{await effects.unlock()}catch(e){sfxOn=false;effects.setEnabled(false);fxButton.textContent='SFX off';fxButton.setAttribute('aria-pressed','false');status.textContent='Sound effects unavailable: '+e.message;status.classList.add('error')}}});
+async function unlockEffects(){const missing=await effects.unlock();if(missing.length){status.textContent=`Some sound effects unavailable (${missing.length}); narration and remaining effects still work.`;status.classList.add('error')}}
+fxButton.addEventListener('click',async()=>{sfxOn=!sfxOn;effects.setEnabled(sfxOn);fxButton.textContent=sfxOn?'SFX on':'SFX off';fxButton.setAttribute('aria-pressed',String(sfxOn));if(sfxOn&&!audio.paused){try{await unlockEffects()}catch(e){sfxOn=false;effects.setEnabled(false);fxButton.textContent='SFX off';fxButton.setAttribute('aria-pressed','false');status.textContent='Sound effects unavailable: '+e.message;status.classList.add('error')}}});
 function caption(text,alpha){if(!text)return;ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='#201d20e8';ctx.beginPath();ctx.roundRect(25,810,490,76,10);ctx.fill();ctx.font='700 25px NotoDeva, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f7ecda';ctx.fillText(text,270,849,448);ctx.restore()}
 function paint(time){
  const t=Math.min(Math.max(0,time),manifest.duration-.00001),shot=findCoverage(shots,t),index=shots.indexOf(shot);
- const pose=cameraPose(shot,t);updateStaging(stage,shot,t,pose.angle);for(const [name,set] of Object.entries(scene.userData.sets))set.visible=name===shot.place;camera.position.set(...pose.position);camera.lookAt(...pose.target);camera.updateMatrixWorld();
+ shownTime=t;const pose=cameraPose(shot,t,controls);updateStaging(stage,shot,t,pose.angle);if(!vfxOn){const visualStage=stage[shot.place];for(const bubble of visualStage.bubbles)bubble.visible=false;visualStage.plan.visible=false;visualStage.spark.visible=false}for(const [name,set] of Object.entries(scene.userData.sets))set.visible=name===shot.place;camera.position.set(...pose.position);camera.lookAt(...pose.target);camera.updateMatrixWorld();
  renderer.render(scene,camera);
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(renderer.domElement,0,0);
  ctx.setTransform(scale,0,0,scale,0,0);
  const vignette=ctx.createRadialGradient(270,470,230,270,470,650);vignette.addColorStop(0,'#100e1200');vignette.addColorStop(1,'#100d1770');ctx.fillStyle=vignette;ctx.fillRect(0,0,540,960);
- drawVisualEffects(ctx,shot,t);
+ if(vfxOn){
+  // Project the actual animated head/device position; do not paint accents for
+  // hidden performers or points outside the visible camera frustum.
+  scene.updateMatrixWorld(true);const anchors={};
+  for(const who of ['A','B','C']){const figure=stage[shot.place][who];if(!figure.visible)continue;
+   const node=(figure.userData.nodes.device.visible&&['reply','pause','boundary'].includes(shot.action))?figure.userData.nodes.device:figure.userData.nodes.head;
+   const world=new THREE.Vector3();node.getWorldPosition(world);const v=world.clone().project(camera);
+   const radius=node===figure.userData.nodes.head?Math.abs(world.clone().add(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0).multiplyScalar(.58)).project(camera).x-v.x)*270:18;
+   if(v.z>-1&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1)anchors[who]={x:(v.x+1)*270,y:(1-v.y)*480,radius};
+  }
+  drawVisualEffects(ctx,shot,t,anchors);
+ }
  const alpha=Math.min(1,(t-shot.beatStart)/.3,(shot.beatEnd-t)/.3);caption(shot.overlay,Math.max(0,alpha));
- const cutTime=t-shot.start;if(cutTime<.12&&index>0){ctx.fillStyle=`rgba(255,232,199,${.12*(1-cutTime/.12)})`;ctx.fillRect(0,0,540,960)}
+ const cutTime=t-shot.start;if(vfxOn&&cutTime<.12&&index>0&&shots[index-1].place!==shot.place){ctx.fillStyle=`rgba(255,232,199,${.12*(1-cutTime/.12)})`;ctx.fillRect(0,0,540,960)}
  if(index!==active){if(active>=0)entries[active].classList.remove('active');entries[index].classList.add('active');active=index;if(!status.classList.contains('error'))status.textContent=`${shot.title} · ${shot.note}`}
  seek.value=t;clock.textContent=`${format(t)} / ${format(manifest.duration)}`;
 }
 seek.addEventListener('input',()=>{dragging=true;paint(Number(seek.value))});seek.addEventListener('change',()=>{audio.currentTime=Number(seek.value);dragging=false});
 button.addEventListener('click',async()=>{if(audio.paused){
- try{if(sfxOn)await effects.unlock()}catch(e){sfxOn=false;effects.setEnabled(false);fxButton.textContent='SFX off';fxButton.setAttribute('aria-pressed','false');status.textContent='Sound effects unavailable: '+e.message;status.classList.add('error')}
+ try{if(sfxOn)await unlockEffects()}catch(e){sfxOn=false;effects.setEnabled(false);fxButton.textContent='SFX off';fxButton.setAttribute('aria-pressed','false');status.textContent='Sound effects unavailable: '+e.message;status.classList.add('error')}
  try{effects.reset(audio.currentTime);await audio.play()}catch(e){status.textContent='Narration unavailable: '+e.message;status.classList.add('error')}
  }else audio.pause()});
 audio.addEventListener('seeking',()=>effects.reset());audio.addEventListener('seeked',()=>effects.reset(audio.currentTime));

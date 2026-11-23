@@ -17,11 +17,79 @@ The office, meeting room and studio are separate work spaces linked by a corrido
 
 ## Camera and depth
 
-The 26 editorial beats in `storyboard.js` each receive two moving perspective setups in `cinematography.js`, for 52 hard-cut setups. The camera translates in real 3D, including oblique and near-profile views. Characters are articulated 3D meshes, and rooms, furniture and props are modeled geometry rather than flat character planes. The reference-inspired treatment uses white faces, flat colors, ink-like outlines, oversized expressive eyes and small clothed bodies. Heads turn partly toward the camera to keep expressions readable without replacing the three-dimensional meshes with billboards. Only the current set is shown per shot to avoid foreground obstruction; this is an editorial preview, not a continuous free-roaming walkthrough. Captions are drawn inside the 720×1280 frame. Camera blocking is procedural and needs creative review; no final video has been rendered.
+The 26 editorial beats in `storyboard.js` each receive two moving perspective setups in `cinematography.js`, for 52 hard-cut setups. The camera translates in real 3D, including oblique and near-profile views. Reflective beats use a gentler eased arc and push-in than busy conversation; boundaries and corridor thinking keep the moving figure in the target. The preview offers bounded angle, distance and height offsets and a reset for comparing coverage. These are review overrides across all shots, not an authored replacement camera track; the default is the audited path. Characters are articulated 3D meshes, and rooms, furniture and props are modeled geometry rather than flat character planes. The reference-inspired treatment uses white faces, flat colors, ink-like outlines, oversized expressive eyes and small clothed bodies. Heads turn partly toward the camera to keep expressions readable without replacing the three-dimensional meshes with billboards. Only the current set is shown per shot to avoid foreground obstruction; this is an editorial preview, not a continuous free-roaming walkthrough. Captions are drawn inside the 720×1280 frame. Camera blocking is procedural and needs creative review; no final video has been rendered.
 
 ## Audio and editorial timing
 
-Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is 128.079 seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, cut flashes and hand-drawn-style action accents. Nineteen external CC0 sound effects by Kenney (varied swishes, plucks, questions, interface cues, glass taps, a short pizzicato and soft impacts) follow approximate editorial cues. See `sfx/README.md` and `sfx/sources.json` for sources, hashes and transcodes. SFX are on by default and may be muted; there is no music or polished sound mix. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
+Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is 128.079 seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. Cue design deliberately keeps reverse-angle cuts silent and reserves quiet transition sweeps for changes of location, rather than accenting all 26 cuts. The preview schedules 59 events using 24 different external sounds from a 30-sample library. Fast talk uses plucks; an interruption gets a drop; the meeting's plan uses paper and pizzicato; the home scene has a soft creak; phone replies use a notification and clicks; walking uses varied Foley at the leg-cycle's approximate ground contacts. Footsteps are omitted for the stationary studio thinker. Some paper/book/creak sounds are symbolic textures rather than literal object contact. Per-sample gains feed an adjustable SFX bus independent of narration. Muting, pausing and seeking stop active effects; a missing sample no longer silences the entire effects library. Cues triggered during long frame stalls may be skipped rather than replayed out of context. No music, mastering, loudness analysis or manual word-level sync is claimed.
+
+Visual direction uses three-dimensional speech panels and plan graphics, plus camera-projected, time-based chatter lines, notification rings, thought dots, listening arcs and idea sparks positioned beside the relevant visible character or device. Accents are suppressed when there is insufficient room beside a close-up face; location changes get a brief restrained flash, not every cut. VFX can be toggled in the preview. These effects are stylized and their timing remains approximate. See `sfx/README.md` and `sfx/sources.json` for provenance and hashes. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
+
+### Effect cue sheet
+
+Times are approximate preview events in seconds, not word-aligned or a final mix. A sample may run across a camera cut within its beat.
+
+| Time | Beat | Action | External sound |
+|---|---|---|---|
+| 0:00.3 | 1 | hook | ui-pluck-1 |
+| 0:01.1 | 1 | hook | ui-pluck-2 |
+| 0:03.7 | 2 | overExplain | ui-pluck-1 |
+| 0:05.5 | 2 | overExplain | ui-pluck-2 |
+| 0:14.4 | 4 | question | whoosh-phaser-down-1 |
+| 0:15.4 | 4 | question | ui-question-1 |
+| 0:17.5 | 5 | clarity | whoosh-phaser-down-2 |
+| 0:18.6 | 5 | clarity | ui-glass-2 |
+| 0:21.8 | 6 | noise | whoosh-phaser-down-1 |
+| 0:22.3 | 6 | noise | ui-pluck-1 |
+| 0:23.5 | 6 | noise | ui-pluck-2 |
+| 0:31.2 | 8 | think | whoosh-phaser-down-1 |
+| 0:31.4 | 8 | think | rpg-footstep-1 |
+| 0:32.2 | 8 | think | rpg-footstep-2 |
+| 0:32.9 | 8 | think | rpg-footstep-0 |
+| 0:33.7 | 8 | think | rpg-footstep-1 |
+| 0:34.5 | 8 | think | rpg-footstep-2 |
+| 0:35.3 | 8 | think | rpg-footstep-0 |
+| 0:35.6 | 9 | clearAnswer | whoosh-phaser-down-2 |
+| 0:36.7 | 9 | clearAnswer | ui-glass-2 |
+| 0:39.9 | 10 | meeting | whoosh-phaser-down-1 |
+| 0:41.4 | 10 | meeting | rpg-book-flip-1 |
+| 0:44.7 | 11 | interrupt | ui-pluck-1 |
+| 0:46.2 | 11 | interrupt | ui-pluck-2 |
+| 0:47.4 | 11 | interrupt | ui-drop-2 |
+| 0:56.4 | 13 | solution | rpg-book-flip-1 |
+| 0:57.5 | 13 | solution | music-jingle-pizzi-1 |
+| 1:00.1 | 14 | agree | ui-glass-2 |
+| 1:00.9 | 14 | agree | rpg-book-place-1 |
+| 1:02.6 | 15 | homeTalk | whoosh-phaser-down-2 |
+| 1:04.0 | 15 | homeTalk | rpg-creak-1 |
+| 1:07.6 | 16 | reply | ui-confirm-1 |
+| 1:09.2 | 16 | reply | ui-click-1 |
+| 1:10.1 | 16 | reply | ui-tick-1 |
+| 1:11.2 | 16 | reply | ui-click-1 |
+| 1:12.4 | 16 | reply | ui-confirm-2 |
+| 1:14.6 | 17 | pause | whoosh-phaser-down-2 |
+| 1:15.0 | 17 | pause | ui-confirm-2 |
+| 1:18.0 | 17 | pause | rpg-cloth-2 |
+| 1:20.3 | 18 | balance | whoosh-phaser-down-1 |
+| 1:22.0 | 18 | balance | ui-select-3 |
+| 1:24.4 | 19 | listen | whoosh-phaser-down-2 |
+| 1:28.7 | 20 | think | whoosh-phaser-down-1 |
+| 1:32.9 | 21 | boundary | whoosh-phaser-down-2 |
+| 1:34.6 | 21 | boundary | rpg-cloth-1 |
+| 1:35.8 | 21 | boundary | ui-close-1 |
+| 1:36.6 | 21 | boundary | rpg-footstep-0 |
+| 1:37.3 | 21 | boundary | rpg-footstep-1 |
+| 1:38.3 | 22 | clarity | whoosh-phaser-down-1 |
+| 1:39.9 | 22 | clarity | ui-glass-2 |
+| 1:44.6 | 23 | question | whoosh-phaser-down-2 |
+| 1:46.5 | 23 | question | ui-question-1 |
+| 1:50.5 | 24 | choice | whoosh-phaser-down-1 |
+| 1:51.9 | 24 | choice | ui-tick-1 |
+| 1:52.9 | 24 | choice | ui-scratch-1 |
+| 1:54.1 | 24 | choice | ui-glass-1 |
+| 1:56.2 | 25 | overExplain | whoosh-phaser-down-2 |
+| 1:56.9 | 25 | overExplain | ui-pluck-1 |
+| 1:58.7 | 25 | overExplain | ui-pluck-2 |
 
 ## Performance and object-contact plan
 
@@ -61,6 +129,8 @@ The seat supports each pelvis while thighs run above the chair seat and knees cl
 ## Coverage shot list
 
 Direction descriptions below are editorial intentions, not claims of word-by-word synchronization or fully bespoke character animation; some beats share performance profiles. The central coworker is shown in the meeting master and hidden in close coverage to avoid distracting intersections.
+
+Camera coordinates use world units (X, Y, Z); view angles are horizontal orbit angles. Targets track movement where applicable, and the default perspective uses a 34° vertical field of view. The start/end table is a reproducible blocking reference, not a guarantee that every intermediate frame is artistically ideal.
 
 | # | Approximate time | Shot | Location | Direction and action | On-screen words |
 |---|---|---|---|---|---|
@@ -116,3 +186,60 @@ Direction descriptions below are editorial intentions, not claims of word-by-wor
 | 50 | 1:59.3–2:02.8 | Return to the busy conversation · reverse / detail | office | Return to the opening situation for the loop. | — |
 | 51 | 2:02.8–2:05.3 | Return to listening · establish / track | office | End with the listener as colleagues turn toward him. | — |
 | 52 | 2:05.3–2:08.0 | Return to listening · reverse / detail | office | End with the listener as colleagues turn toward him. | — |
+
+### Default camera endpoints
+
+| # | Camera position start → end (X, Y, Z) | Look-at target start → end (X, Y, Z) | Orbit |
+|---|---|---|---|
+| 1 | (-22.68, 2.55, 12.81) → (-20.16, 2.55, 12.82) | (-15.00, 1.90, -1.95) → (-15.00, 1.90, -1.95) | -28° → -19° |
+| 2 | (-9.30, 3.35, 1.65) → (-10.21, 3.35, 2.25) | (-16.75, 1.90, -1.95) → (-16.75, 1.90, -1.95) | 64° → 57° |
+| 3 | (-13.21, 2.80, 4.23) → (-14.63, 2.80, 4.40) | (-16.75, 1.75, -1.95) → (-16.75, 1.75, -1.95) | 30° → 18° |
+| 4 | (-22.54, 2.25, 0.85) → (-21.69, 2.25, 1.54) | (-16.75, 1.75, -1.95) → (-16.75, 1.75, -1.95) | -64° → -55° |
+| 5 | (-18.07, 3.05, 3.54) → (-17.35, 3.05, 3.79) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -41° → -36° |
+| 6 | (-7.30, 2.25, 0.93) → (-7.76, 2.25, 1.29) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | 64° → 59° |
+| 7 | (-7.76, 2.55, 31.08) → (-8.99, 2.55, 31.38) | (-15.00, 1.75, 21.15) → (-15.00, 1.75, 21.15) | 36° → 30° |
+| 8 | (-25.00, 2.25, 25.99) → (-24.23, 2.25, 26.60) | (-15.00, 1.75, 21.15) → (-15.00, 1.75, 21.15) | -64° → -59° |
+| 9 | (9.45, 2.80, 15.84) → (11.95, 2.80, 15.49) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | -19° → -11° |
+| 10 | (24.20, 3.35, 3.75) → (23.29, 3.35, 4.35) | (16.75, 1.75, 0.15) → (16.75, 1.75, 0.15) | 64° → 57° |
+| 11 | (-11.00, 3.05, 4.05) → (-12.54, 3.05, 4.61) | (-16.58, 1.90, -1.95) → (-16.58, 1.90, -1.95) | 43° → 32° |
+| 12 | (-23.25, 2.25, 1.28) → (-22.27, 2.25, 2.07) | (-16.58, 1.90, -1.95) → (-16.58, 1.90, -1.95) | -64° → -55° |
+| 13 | (-16.72, 2.55, 4.71) → (-15.95, 2.55, 4.78) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -28° → -22° |
+| 14 | (-7.14, 2.25, 1.01) → (-7.61, 2.25, 1.38) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | 64° → 59° |
+| 15 | (5.60, 2.80, 20.93) → (4.88, 2.80, 21.07) | (0.00, 1.75, 11.15) → (0.43, 1.75, 11.15) | 30° → 24° |
+| 16 | (-8.73, 2.25, 15.59) → (-7.56, 2.25, 16.15) | (0.43, 1.75, 11.15) → (0.90, 1.75, 11.15) | -64° → -59° |
+| 17 | (8.63, 3.05, 7.41) → (10.06, 3.05, 7.76) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | -41° → -33° |
+| 18 | (22.86, 3.35, 3.95) → (21.90, 3.35, 4.58) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | 64° → 57° |
+| 19 | (9.80, 2.55, 11.50) → (7.31, 2.55, 11.88) | (0.00, 1.75, -1.95) → (0.00, 1.75, -1.95) | 36° → 28° |
+| 20 | (-9.20, 2.25, 1.65) → (-8.29, 2.25, 2.25) | (-1.75, 1.75, -1.95) → (-1.75, 1.75, -1.95) | -64° → -57° |
+| 21 | (-4.25, 2.80, 5.13) → (-2.75, 2.80, 5.04) | (-1.75, 1.90, -1.95) → (-1.75, 1.90, -1.95) | -19° → -8° |
+| 22 | (4.36, 2.25, 1.01) → (3.46, 2.25, 1.74) | (-1.75, 1.90, -1.95) → (-1.75, 1.90, -1.95) | 64° → 55° |
+| 23 | (6.87, 3.05, 3.55) → (6.14, 3.05, 3.82) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | 43° → 37° |
+| 24 | (-4.36, 2.25, 1.01) → (-3.89, 2.25, 1.38) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | -64° → -59° |
+| 25 | (-7.68, 2.55, 12.81) → (-5.16, 2.55, 12.82) | (0.00, 1.75, -1.95) → (0.00, 1.75, -1.95) | -28° → -19° |
+| 26 | (9.20, 3.35, 1.65) → (8.29, 3.35, 2.25) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | 64° → 57° |
+| 27 | (8.27, 2.80, 12.49) → (5.74, 2.80, 12.60) | (0.00, 1.75, -1.95) → (0.00, 1.75, -1.95) | 30° → 22° |
+| 28 | (-5.70, 2.25, 1.65) → (-4.79, 2.25, 2.25) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | -64° → -57° |
+| 29 | (9.03, 3.05, 34.41) → (11.48, 3.05, 35.02) | (20.00, 1.75, 21.90) → (20.00, 1.75, 21.90) | -41° → -33° |
+| 30 | (25.70, 2.25, 25.50) → (24.79, 2.25, 26.10) | (18.25, 1.75, 21.90) → (18.25, 1.75, 21.90) | 64° → 57° |
+| 31 | (22.80, 2.55, 28.14) → (21.64, 2.55, 28.32) | (18.25, 1.90, 21.90) → (18.25, 1.90, 21.90) | 36° → 28° |
+| 32 | (11.96, 2.25, 24.94) → (12.73, 2.25, 25.45) | (18.25, 1.90, 21.90) → (18.25, 1.90, 21.90) | -64° → -57° |
+| 33 | (-3.76, 2.80, 34.77) → (-2.59, 2.80, 34.71) | (0.00, 1.75, 24.15) → (0.00, 1.75, 24.15) | -19° → -14° |
+| 34 | (9.17, 3.35, 28.59) → (8.46, 3.35, 29.15) | (0.00, 1.75, 24.15) → (0.00, 1.75, 24.15) | 64° → 59° |
+| 35 | (-3.66, 3.05, 33.33) → (-6.09, 3.05, 34.01) | (-15.00, 1.75, 21.15) → (-15.00, 1.75, 21.15) | 43° → 35° |
+| 36 | (-20.70, 2.25, 24.75) → (-19.79, 2.25, 25.35) | (-13.25, 1.75, 21.15) → (-13.25, 1.75, 21.15) | -64° → -57° |
+| 37 | (-1.92, 2.55, 5.10) → (-1.10, 2.55, 5.17) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | -28° → -22° |
+| 38 | (8.22, 2.25, 1.18) → (7.72, 2.25, 1.58) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | 64° → 59° |
+| 39 | (20.17, 2.80, 9.18) → (19.10, 2.80, 9.31) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | 30° → 24° |
+| 40 | (6.54, 2.25, 4.25) → (7.19, 2.25, 4.76) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | -64° → -59° |
+| 41 | (-7.69, 3.05, 19.91) → (-5.97, 3.05, 20.34) | (0.00, 1.90, 11.15) → (0.00, 1.90, 11.15) | -41° → -33° |
+| 42 | (9.48, 3.35, 15.74) → (9.73, 3.35, 16.50) | (0.00, 1.90, 11.15) → (1.40, 1.90, 11.15) | 64° → 57° |
+| 43 | (9.80, 2.55, 37.60) → (7.31, 2.55, 37.98) | (0.00, 1.75, 24.15) → (0.00, 1.75, 24.15) | 36° → 28° |
+| 44 | (-5.70, 2.25, 27.75) → (-4.79, 2.25, 28.35) | (1.75, 1.75, 24.15) → (1.75, 1.75, 24.15) | -64° → -57° |
+| 45 | (-3.82, 2.80, 21.95) → (-2.64, 2.80, 21.89) | (0.00, 1.75, 11.15) → (0.00, 1.75, 11.15) | -19° → -14° |
+| 46 | (9.32, 2.25, 15.66) → (8.61, 2.25, 16.23) | (0.00, 1.75, 11.15) → (0.00, 1.75, 11.15) | 64° → 59° |
+| 47 | (22.37, 3.05, 8.06) → (20.79, 3.05, 8.51) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | 43° → 35° |
+| 48 | (6.20, 2.25, 4.41) → (7.27, 2.25, 5.12) | (15.00, 1.75, 0.15) → (15.00, 1.75, 0.15) | -64° → -57° |
+| 49 | (-20.23, 2.55, 4.90) → (-18.69, 2.55, 5.03) | (-16.67, 1.75, -1.95) → (-16.67, 1.75, -1.95) | -28° → -16° |
+| 50 | (-10.38, 3.35, 1.09) → (-11.31, 3.35, 1.84) | (-16.67, 1.75, -1.95) → (-16.67, 1.75, -1.95) | 64° → 55° |
+| 51 | (-9.41, 2.80, 4.75) → (-10.20, 2.80, 4.85) | (-13.25, 1.90, -1.95) → (-13.25, 1.90, -1.95) | 30° → 24° |
+| 52 | (-19.54, 2.25, 1.09) → (-19.05, 2.25, 1.48) | (-13.25, 1.90, -1.95) → (-13.25, 1.90, -1.95) | -64° → -59° |
