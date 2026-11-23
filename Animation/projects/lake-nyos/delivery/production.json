@@ -1,0 +1,138 @@
+{
+  "file": "lake-nyos-narrated-720p.mp4",
+  "sha256": "7ce6c468d65ebf96b0c470ab005dec15c20b03d09a6694151b6dc5738ffa0d74",
+  "bytes": 25801179,
+  "title": "One Night, a Lake Killed 1,700 People",
+  "durationSeconds": 127.45833,
+  "frames": 3059,
+  "speed": 1.0,
+  "speedNote": "Picture and narration delivered at 1.0x; the 1.2x fast pace is baked into the voice-04 takes.",
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "videoCodec": "H.264",
+  "audioCodec": "AAC mono 48kHz",
+  "integratedLufs": -16.86,
+  "truePeakDbtp": -1.1,
+  "fullFileDecode": "passed",
+  "unexpectedBlackIntervals": 0,
+  "pictureUnchangedDuringMux": true,
+  "encodedFeatureChecks": [
+    {
+      "time": 43,
+      "feature": "section-wall water bands",
+      "visibleFeaturePixels": 8984,
+      "passed": true
+    },
+    {
+      "time": 50,
+      "feature": "gold bottle with red cap",
+      "visibleFeaturePixels": 2124,
+      "passed": true
+    },
+    {
+      "time": 63,
+      "feature": "CO2 plume over the lake",
+      "visibleFeaturePixels": 15263,
+      "passed": true
+    }
+  ],
+  "scriptWords": 380,
+  "scriptPreserved": true,
+  "voice": "voice-04 (fast pace baked into takes with atempo 1.2; delivered at SPEED=1.0)",
+  "cameraAudit": {
+    "frames": 3059,
+    "issues": [],
+    "settledBounds": [],
+    "maximumOrientationStep": 2.9628200843913985,
+    "maximumPositionStep": 10.67101476406795,
+    "minimumTerrainClearance": 6.349064087520944,
+    "bearingRanges": {
+      "section": 90.16896591898042,
+      "valley": 24.924981959710202,
+      "ending": 39.118446765048915
+    },
+    "repeatedOrbits": false
+  },
+  "cameraTraceSha256": "4c8cbe4a4cf26c2109ce5e0ae31c1492684f6828708b82cf87f5cd8339b6dcac",
+  "renderAssembly": "Full deterministic export",
+  "captions": {
+    "count": 56,
+    "language": "English",
+    "method": "Measured speech activity plus word weights; not forced aligned",
+    "activeWordHighlight": "Per-word spans inside each cue; the spoken word is tinted amber"
+  },
+  "foley": null,
+  "scientificScope": "Illustrative limnic-overturn and CO2-release visuals; the dispersion panel is explicitly labelled not a dispersion model. No CFD and no measured emission estimates.",
+  "environments": [
+    "night village",
+    "crater lake wide",
+    "explanatory cross-section",
+    "bottle analogy",
+    "night eruption",
+    "CO2 cloud in the valley",
+    "morning after",
+    "degassing pipes",
+    "dusk final"
+  ],
+  "world": "One continuous height field: crater lake, both villages, section wall, bottle set and degassing pipes share the same terrain; the CO2 cloud travels across it.",
+  "reviewRevision": "First delivery: chapter-6 camera rail raised above the south rim after review; capture path hardened (GPU sync + fresh-canvas copy) so cloud layers survive encoding.",
+  "worldStatistics": {
+    "worldWidthMeters": 3000,
+    "sharedLandAndSeabed": true,
+    "regionalTrees": 2092,
+    "lakeBedDepthMeters": 58,
+    "waterRadiusMeters": 272,
+    "rimHeightMeters": 102.67998749694416,
+    "valleyGapDepthMeters": -19.75010896764133,
+    "water": {
+      "waterRadiusMeters": 272,
+      "swellAmplitudeMeters": 0.14
+    },
+    "huts": 14,
+    "cattle": 5,
+    "pipes": 3,
+    "cloudPuffs": 120,
+    "sectionWidthMeters": 340,
+    "sectionHeightMeters": 70,
+    "bottleHeightMeters": 34,
+    "cast": 5,
+    "repeatedOrbitController": false
+  },
+  "reviewLimits": {
+    "manualAudioListening": false,
+    "everyFramePerceptuallyReviewed": false,
+    "referenceParityClaimed": false,
+    "checks": "All 3059 authored narration-time poses (3059 delivered frames at 1.0x), complete encoded-file decode and representative visual samples"
+  },
+  "sourceSha256": {
+    "speed.js": "a89fe6f3243f1271796007693ca22a8daaadc997c5f736fed32a15567d6199f0",
+    "index.html": "d358b209da5eb7e21829e2a5b31d0171a13a98bcfc5317b799eb3be17d613da0",
+    "script.txt": "bd906a4dda28b2de5c34a3b8b12b2918588d9748f10c6774b352bf66171f8a50",
+    "narration.json": "0de59c539b0581edd414d87a9701f7b142cabc0c16c481e2f07fdfa5960f19fe",
+    "world.js": "55e6501e1667c17d531dff30e6ea34e3715eeca58a5ca59efede03ca845d9189",
+    "film.js": "268fb03fc61978b59c01101bafc90d4041db3d563d69b46e5fa0c2d472bd3240",
+    "tools/assemble_review_fixes.py": "d8dd8a980b480711a68aa499ff25740e7c2fa0eb1aa239c7e8fbc213589d84ee",
+    "tools/finish.py": "e58ecfcf35d9d99ae950ebf81db2d9cc66281e870611f00724b5a452d2779614",
+    "tools/prepare_audio.py": "3074d313c6fb52626ce5f77f0eee69b3e9ffe31217833c0794a8843ca4b5d047",
+    "tools/render.mjs": "704f63bcb8062166f164fb2e2c0022d760e435c6092f2c78dc002b8b59d76f74",
+    "tools/mix_foley.py": "802126ec57c7eac91a01c3fe9c34586c9a4743d0b326c15162d2085648c9e95a",
+    "tests/browser.mjs": "e54218b0199277a7c5e47e92d24c56179f5290cb1cbe647650d04929009db911",
+    "tests/production.test.mjs": "7a8191c3af8b79211f56e10882b47a138d3107340445dc072e59ad6ea8b01b99",
+    "ui/overlay.js": "8ea85cad04eaecb724bbd4a514c3450bf0cae8a869c916c1dc82e5fb3c2d8f34",
+    "direction/camera.js": "40764ca4ac9155feef335cc8ea8ca166bc5f62d8e4c655faa3b3a8370593b509",
+    "direction/choreography.js": "7cc719a44d9739f41cc92ea718c79f3b65499ab3419243682146569773acbd07",
+    "direction/math.js": "217874bc9d3ac4cd96e4fd2595ec6f9cd0398308bcee86263ea8a4a53761e5c6",
+    "direction/motion.js": "27b5bf279d4dd770f0663823796f0ca68c0108788c5e28ef5475a7ac6df7e948",
+    "direction/timing.js": "ba706fcd726f7e30b9acc2508745dcebeef95b1acaca219eca902383e8c45a15",
+    "audio/takes.json": "4e3cf6751e44f2b8c4fb9e1bac96850e0f7311c78aefb34aa91899126f22552a",
+    "audio/amplitude.json": "9aa419d63fdd8f96da0a387a290d78eabbc4fec3023f304f3c7148d704b3aa36",
+    "assets/drawing.js": "e748b14b3d7688c46777481a362d9f5957c077c01df91c88661886bd2cb19841",
+    "environment/geography.js": "0f07504511068013b46cd977d2eebe1e11dad7eea4af9cc4ed17d9fcb85da072",
+    "environment/atmosphere.js": "3c70f35c2cd7da95df913d90bf25b63e27434de5db5b6722b170e5b19d290eb6",
+    "environment/waves.js": "ed4aca23acb7e89312711216801709bc97bc4b6fb99e72686b5130e2c257ac99",
+    "environment/props.js": "6884ebd47ef548106599512d144db43b065dc368afca006cd04b071b0505df32",
+    "environment/cloud.js": "e8ab8a8fc3fde77a7c590b50b9ae344c26e370a9499da17dd9bb3f4abcda0fcb"
+  },
+  "voiceoverSha256": "3dc6e656bd6381a3e5b95cdd55a56080f6889e744a01f2880d524ea882511885"
+}

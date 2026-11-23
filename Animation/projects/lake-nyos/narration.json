@@ -1,0 +1,403 @@
+{
+  "title": "One Night, a Lake Killed 1,700 People",
+  "voice": "User-selected energetic male narration voice-04; takes atempo 1.2x (fast pace)",
+  "fps": 24,
+  "duration": 127.45833333333333,
+  "frames": 3059,
+  "chapters": [
+    {
+      "index": 1,
+      "start": 0.35,
+      "speechStart": 0.43,
+      "speechEnd": 16.23,
+      "end": 16.716458,
+      "duration": 16.066458333333333,
+      "text": "One night, a lake killed more than 1,700 people. But here's what makes this disaster almost impossible to believe. There was no flood. No earthquake. No burning buildings. The houses were still standing. The killer was something nobody could even see.",
+      "source": "audio/01.flac",
+      "sha256": "ba552407d03c448135deeba818eef1ea04cad9ba49fe3272bde8cce6c1d7525b"
+    },
+    {
+      "index": 2,
+      "start": 16.716458,
+      "speechStart": 16.796458,
+      "speechEnd": 26.816458,
+      "end": 27.270417,
+      "duration": 10.253958333333333,
+      "text": "In August 1986, people living near Lake Nyos in Cameroon went to sleep beside what looked like an ordinary lake. But deep beneath its peaceful surface, something dangerous had been building for years.",
+      "source": "audio/02.flac",
+      "sha256": "573963e55b71bc1fd3f59a68f5552acd881c8610961e9c1845b28ba77533d4d8"
+    },
+    {
+      "index": 3,
+      "start": 27.270417,
+      "speechStart": 27.370417,
+      "speechEnd": 35.410417,
+      "end": 35.790292,
+      "duration": 8.219875,
+      "text": "The lake sat inside an old volcanic crater. And carbon dioxide was slowly leaking up from deep underground, dissolving into the water at the bottom.",
+      "source": "audio/03.flac",
+      "sha256": "fddb3b9aab27f016c0d7d4acb406843d0dda0f90592221bc26b1f134f95225e2"
+    },
+    {
+      "index": 4,
+      "start": 35.790292,
+      "speechStart": 35.890292,
+      "speechEnd": 46.890292,
+      "end": 47.319146,
+      "duration": 11.228854166666666,
+      "text": "Normally, this gas would escape gradually. But Lake Nyos was deep, and its water stayed layered. The enormous pressure at the bottom kept millions of tonnes of carbon dioxide trapped in the water.",
+      "source": "audio/04.flac",
+      "sha256": "7c4dd4dd74b5a435652ac846adeaebbebfaee991843c58324fc38a8b37c88d2c"
+    },
+    {
+      "index": 5,
+      "start": 47.319146,
+      "speechStart": 47.419146,
+      "speechEnd": 54.679146,
+      "end": 55.095979,
+      "duration": 7.476833333333333,
+      "text": "Think of a sealed bottle of fizzy drink. The gas stays dissolved while the pressure is high. But release that pressure... And the gas rushes out.",
+      "source": "audio/05.flac",
+      "sha256": "9fd55e601c733fd33572703f6bee58f7a0733f113cdf757479f39f9f3a9c3bd6"
+    },
+    {
+      "index": 6,
+      "start": 55.095979,
+      "speechStart": 55.195979,
+      "speechEnd": 68.715979,
+      "end": 69.132937,
+      "duration": 13.736958333333334,
+      "text": "Then, on the night of August 21st, something triggered a massive release from the lake. Scientists still don't know exactly what started it. Suddenly, carbon dioxide erupted out of the water. The lake released an enormous invisible cloud.",
+      "source": "audio/06.flac",
+      "sha256": "163ea563e54199f68951f8ca87ed4a068168454ea06e00e1f6ae6ccf05209b70"
+    },
+    {
+      "index": 7,
+      "start": 69.132937,
+      "speechStart": 69.212937,
+      "speechEnd": 80.252938,
+      "end": 80.671396,
+      "duration": 11.238458333333334,
+      "text": "And because carbon dioxide is heavier than normal air, the cloud rolled downhill, pouring into nearby valleys and villages. It moved at terrifying speed. People had almost no warning. Some lost consciousness before they could even escape.",
+      "source": "audio/07.flac",
+      "sha256": "b5cd8d9140554ac58cc0ac2939b148b0399e8d704c8f6ca43d73b272a9e9046d"
+    },
+    {
+      "index": 8,
+      "start": 80.671396,
+      "speechStart": 80.751396,
+      "speechEnd": 98.371396,
+      "end": 98.790417,
+      "duration": 17.819020833333333,
+      "text": "By morning, the disaster was almost unbelievable. More than 1,700 people were dead. Thousands of cattle had also been killed. Yet many buildings were still standing. There was no giant crater of destruction. Just an ordinary-looking landscape... and an invisible gas that had silently passed through it.",
+      "source": "audio/08.flac",
+      "sha256": "1d1a203658744b474859826c0c4a211157fd3b00e8ec282f065fd857b1afa4aa"
+    },
+    {
+      "index": 9,
+      "start": 98.790417,
+      "speechStart": 98.870417,
+      "speechEnd": 114.630417,
+      "end": 115.145688,
+      "duration": 16.055270833333335,
+      "text": "But scientists eventually figured out how to prevent the lake from doing it again. They installed long pipes that bring gas-rich water from the bottom up to the surface. As the pressure drops, carbon dioxide escapes in a controlled way. Like slowly opening that fizzy drink bottle instead of letting it explode.",
+      "source": "audio/09.flac",
+      "sha256": "0c981d04f7cc60c073b1a52c7a1ca534d58f03de63ad087351d20c7e74a7039b"
+    },
+    {
+      "index": 10,
+      "start": 115.145687,
+      "speechStart": 115.245687,
+      "speechEnd": 126.285687,
+      "end": 126.741708,
+      "duration": 11.296020833333333,
+      "text": "And that's what makes Lake Nyos so terrifying. The lake didn't need to erupt with lava. It didn't need to send a wave crashing through a village. It only needed to release something that people couldn't see... Or escape in time.",
+      "source": "audio/10.flac",
+      "sha256": "6810d3a3b3bea113fc4c254227c44f47a4b96a78514f73f7e38c86983751af3c"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.43,
+      "end": 2.87,
+      "text": "One night, a lake killed more than 1,700"
+    },
+    {
+      "start": 2.87,
+      "end": 6.05,
+      "text": "people. But here's what makes this disaster almost"
+    },
+    {
+      "start": 6.05,
+      "end": 7.45,
+      "text": "impossible to believe."
+    },
+    {
+      "start": 7.45,
+      "end": 8.91,
+      "text": "There was no flood."
+    },
+    {
+      "start": 8.91,
+      "end": 11.51,
+      "text": "No earthquake. No burning buildings."
+    },
+    {
+      "start": 11.51,
+      "end": 13.43,
+      "text": "The houses were still standing."
+    },
+    {
+      "start": 13.43,
+      "end": 16.23,
+      "text": "The killer was something nobody could even see."
+    },
+    {
+      "start": 16.796458,
+      "end": 19.116458,
+      "text": "In August 1986, people living near Lake Nyos"
+    },
+    {
+      "start": 19.116458,
+      "end": 21.316458,
+      "text": "in Cameroon went to sleep beside what looked"
+    },
+    {
+      "start": 21.316458,
+      "end": 22.396458,
+      "text": "like an ordinary lake."
+    },
+    {
+      "start": 22.396458,
+      "end": 25.436458,
+      "text": "But deep beneath its peaceful surface, something dangerous"
+    },
+    {
+      "start": 25.436458,
+      "end": 26.816458,
+      "text": "had been building for years."
+    },
+    {
+      "start": 27.370417,
+      "end": 29.590417,
+      "text": "The lake sat inside an old volcanic crater."
+    },
+    {
+      "start": 29.590417,
+      "end": 32.170417,
+      "text": "And carbon dioxide was slowly leaking up from"
+    },
+    {
+      "start": 32.170417,
+      "end": 35.410417,
+      "text": "deep underground, dissolving into the water at the bottom."
+    },
+    {
+      "start": 35.890292,
+      "end": 37.950292,
+      "text": "Normally, this gas would escape gradually."
+    },
+    {
+      "start": 37.950292,
+      "end": 40.790292,
+      "text": "But Lake Nyos was deep, and its water"
+    },
+    {
+      "start": 40.790292,
+      "end": 43.770292,
+      "text": "stayed layered. The enormous pressure at the bottom"
+    },
+    {
+      "start": 43.770292,
+      "end": 46.210292,
+      "text": "kept millions of tonnes of carbon dioxide trapped"
+    },
+    {
+      "start": 46.210292,
+      "end": 46.890292,
+      "text": "in the water."
+    },
+    {
+      "start": 47.419146,
+      "end": 49.239146,
+      "text": "Think of a sealed bottle of fizzy drink."
+    },
+    {
+      "start": 49.239146,
+      "end": 51.619146,
+      "text": "The gas stays dissolved while the pressure is"
+    },
+    {
+      "start": 51.619146,
+      "end": 53.599146,
+      "text": "high. But release that pressure..."
+    },
+    {
+      "start": 53.599146,
+      "end": 54.679146,
+      "text": "And the gas rushes out."
+    },
+    {
+      "start": 55.195979,
+      "end": 57.935979,
+      "text": "Then, on the night of August 21st, something"
+    },
+    {
+      "start": 57.935979,
+      "end": 60.135979,
+      "text": "triggered a massive release from the lake."
+    },
+    {
+      "start": 60.135979,
+      "end": 63.035979,
+      "text": "Scientists still don't know exactly what started it."
+    },
+    {
+      "start": 63.035979,
+      "end": 66.095979,
+      "text": "Suddenly, carbon dioxide erupted out of the water."
+    },
+    {
+      "start": 66.095979,
+      "end": 68.715979,
+      "text": "The lake released an enormous invisible cloud."
+    },
+    {
+      "start": 69.212937,
+      "end": 71.312938,
+      "text": "And because carbon dioxide is heavier than normal"
+    },
+    {
+      "start": 71.312938,
+      "end": 73.952937,
+      "text": "air, the cloud rolled downhill, pouring into nearby"
+    },
+    {
+      "start": 73.952937,
+      "end": 74.812938,
+      "text": "valleys and villages."
+    },
+    {
+      "start": 74.812938,
+      "end": 76.232937,
+      "text": "It moved at terrifying speed."
+    },
+    {
+      "start": 76.232937,
+      "end": 77.692937,
+      "text": "People had almost no warning."
+    },
+    {
+      "start": 77.692937,
+      "end": 80.252938,
+      "text": "Some lost consciousness before they could even escape."
+    },
+    {
+      "start": 80.751396,
+      "end": 83.991396,
+      "text": "By morning, the disaster was almost unbelievable."
+    },
+    {
+      "start": 83.991396,
+      "end": 85.671396,
+      "text": "More than 1,700 people were dead."
+    },
+    {
+      "start": 85.671396,
+      "end": 88.331396,
+      "text": "Thousands of cattle had also been killed."
+    },
+    {
+      "start": 88.331396,
+      "end": 91.071396,
+      "text": "Yet many buildings were still standing."
+    },
+    {
+      "start": 91.071396,
+      "end": 93.111396,
+      "text": "There was no giant crater of destruction."
+    },
+    {
+      "start": 93.111396,
+      "end": 95.011396,
+      "text": "Just an ordinary-looking landscape..."
+    },
+    {
+      "start": 95.011396,
+      "end": 98.371396,
+      "text": "and an invisible gas that had silently passed through it."
+    },
+    {
+      "start": 98.870417,
+      "end": 101.390417,
+      "text": "But scientists eventually figured out how to prevent"
+    },
+    {
+      "start": 101.390417,
+      "end": 103.070417,
+      "text": "the lake from doing it again."
+    },
+    {
+      "start": 103.070417,
+      "end": 105.510417,
+      "text": "They installed long pipes that bring gas-rich water"
+    },
+    {
+      "start": 105.510417,
+      "end": 107.410417,
+      "text": "from the bottom up to the surface."
+    },
+    {
+      "start": 107.410417,
+      "end": 109.910417,
+      "text": "As the pressure drops, carbon dioxide escapes in"
+    },
+    {
+      "start": 109.910417,
+      "end": 110.730417,
+      "text": "a controlled way."
+    },
+    {
+      "start": 110.730417,
+      "end": 113.530417,
+      "text": "Like slowly opening that fizzy drink bottle instead"
+    },
+    {
+      "start": 113.530417,
+      "end": 114.630417,
+      "text": "of letting it explode."
+    },
+    {
+      "start": 115.245687,
+      "end": 117.465687,
+      "text": "And that's what makes Lake Nyos so terrifying."
+    },
+    {
+      "start": 117.465687,
+      "end": 119.465688,
+      "text": "The lake didn't need to erupt with lava."
+    },
+    {
+      "start": 119.465688,
+      "end": 121.205687,
+      "text": "It didn't need to send a wave crashing"
+    },
+    {
+      "start": 121.205687,
+      "end": 122.365687,
+      "text": "through a village."
+    },
+    {
+      "start": 122.365687,
+      "end": 124.645687,
+      "text": "It only needed to release something that people"
+    },
+    {
+      "start": 124.645687,
+      "end": 126.285687,
+      "text": "couldn't see... Or escape in time."
+    }
+  ],
+  "captionTiming": "Measured speech activity plus word weights; not forced aligned",
+  "voiceoverSha256": "3dc6e656bd6381a3e5b95cdd55a56080f6889e744a01f2880d524ea882511885"
+}
