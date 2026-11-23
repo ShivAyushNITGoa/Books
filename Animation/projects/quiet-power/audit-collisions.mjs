@@ -26,6 +26,7 @@ try{
      const seats=obstacles.filter(o=>['chair seat','sofa seat'].includes(o.label)&&pos.x>=o.box.min.x&&pos.x<=o.box.max.x&&pos.z>=o.box.min.z&&pos.z<=o.box.max.z);
      if(!seats.some(o=>pelvis.min.y>=o.box.max.y-.002&&pelvis.min.y-o.box.max.y<.035))issues.push({shot:index+1,q,who,part:'pelvis',object:'no supporting seat'});
     }
+    if(actor.userData.nodes.device.visible&&new THREE.Box3().setFromObject(actor.userData.nodes.device).intersectsBox(boxes.find(b=>b.name==='body').box))issues.push({shot:index+1,q,who,part:'phone',object:'own torso'});
     for(const obstacle of obstacles){
      for(const limb of parts)if(segmentHits(limb.a,limb.b,obstacle.box,limb.r))issues.push({shot:index+1,q,who,part:limb.part,object:obstacle.label});
      for(const body of boxes)if(body.box.intersectsBox(obstacle.box))issues.push({shot:index+1,q,who,part:body.name,object:obstacle.label});
@@ -34,5 +35,5 @@ try{
    }
   }return issues;
  });
- assert.deepEqual(collisions,[]);console.log('468 samples: no sampled rig or phone intersections with tagged furniture, monitor or substantial set dressing; feet and seat support also checked.');
+ assert.deepEqual(collisions,[]);console.log('468 samples: no sampled rig or phone intersections with tagged furniture, monitor or substantial set dressing; phone-to-torso clearance, feet and seat support also checked.');
 }finally{await browser?.close();await server.close()}

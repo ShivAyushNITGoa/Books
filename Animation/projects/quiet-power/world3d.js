@@ -50,7 +50,12 @@ function plant(parent,x,z,s=1){
  cyl(parent,x,.25*s,z,.32*s,.5*s,0xa77155);cyl(parent,x,.53*s,z,.09*s,.17*s,0x5c7058);
  for(let i=0;i<8;i++){const a=i*Math.PI/4;let m=sphere(parent,x+Math.cos(a)*.22*s,(.85+(i%2)*.13)*s,z+Math.sin(a)*.22*s,.25*s,i%2?0x789275:0x93a280);m.scale.set(.62,1.5,.55)}
 }
-function lamp(parent,x,z){cyl(parent,x,3.72,z,.025,1.15,colors.ink);let m=new THREE.Mesh(new THREE.ConeGeometry(.38,.35,16,1,true),mat(colors.ink));m.position.set(x,3.14,z);m.rotation.x=Math.PI;parent.add(m);sphere(parent,x,3.04,z,.10,0xe5c593)}
+function lamp(parent,x,z){
+ // Raise pendant fixtures well above character silhouettes. The old low cones
+ // repeatedly lined up with heads in close shots and read as black hats.
+ const fixture=new THREE.Group();fixture.userData.visualGuard='pendant';parent.add(fixture);
+ cyl(fixture,x,6.02,z,.025,1.15,colors.ink);let m=new THREE.Mesh(new THREE.ConeGeometry(.38,.35,16,1,true),mat(colors.ink));m.position.set(x,5.44,z);m.rotation.x=Math.PI;fixture.add(m);sphere(fixture,x,5.34,z,.10,0xe5c593);
+}
 function shelf(parent,x,y,z){
  box(parent,x,y,z,2.7,2.6,.28,0x453a37);
  for(let j=0;j<3;j++){
@@ -83,7 +88,8 @@ function buildCorridor(scene){
  const [x,z]=LOCATIONS.corridor,g=new THREE.Group();g.position.set(x,0,z);scene.add(g);tiledFloor(g,40,8,0x9a866e);
  box(g,0,4.5,-4,40,9,.2,0x53656a);box(g,0,2.65,-3.86,40,.1,.08,colors.gold);
  for(let x of [-15,0,15]){door(g,x,1.75,-3.85);framedPanel(g,x+2.4,2.8,-3.84,1.3,1.1,0xd8c7a8);}
- for(let x=-18;x<=18;x+=6){if(x!==0)lamp(g,x,0);box(g,x,.02,3.2,4.2,.025,.07,colors.gold)}
+ // Wall sconces provide corridor lighting without near-camera pendant tangencies.
+ for(let x=-18;x<=18;x+=6)box(g,x,.02,3.2,4.2,.025,.07,colors.gold);
  plant(g,-18,2,.7);plant(g,18,2,.7);decorateLocation(g,'corridor');
 }
 function tree(g,x,z,s=1){cyl(g,x,1.4*s,z,.13*s,2.8*s,0x6d5548);for(let i=0;i<5;i++){let a=i*Math.PI*2/5;sphere(g,x+Math.cos(a)*.45*s,(2.8+(i%2)*.2)*s,z+Math.sin(a)*.4*s,.68*s,i%2?0x718b70:0x8b9c7b)}}

@@ -30,11 +30,13 @@ export function cameraPose(shot,time,controls={}){
  if(action==='boundary')targetOffset+=smooth((beatProgress-.55)/.45)*1.4;
  const sign=(shot.beatIndex%2===0?1:-1),baseAngles=[-.48,.52,-.72,.63,-.34,.75];
  let a=shot.angle?sign*1.12:baseAngles[shot.beatIndex%baseAngles.length];
+ // A straighter meeting master gives the three seated heads visual separation.
+ if(!shot.angle&&groupFocus&&shot.place==='meeting')a*=.35;
  // Longer, slower push-ins for listening and reflection; more lateral energy
  // for interruption. Both ends ease to rest rather than jerking at the cut.
  const reflective=['listen','meetingListen','pause','think','question'].includes(action);
  const energetic=['overExplain','noise','interrupt'].includes(action);
- const arc=(shot.angle?-.15:.18)*(reflective?.55:energetic?1.1:.8);
+ const arc=(shot.angle?-.15:.18)*(reflective?.55:energetic?1.1:.8)*(!shot.angle&&groupFocus&&shot.place==='meeting'?.35:1);
  const angle=a+arc*sign*p+(controls.yaw||0)*Math.PI/180;
  // Wide group coverage and tighter singles, with intentional lateral tracking.
  const originalZoom=shot.focus[2];

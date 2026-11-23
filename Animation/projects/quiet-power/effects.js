@@ -70,7 +70,8 @@ function star(ctx,x,y,r,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rot
 export function drawVisualEffects(ctx,shot,t,anchors){
  const d=shot.beatEnd-shot.beatStart,p=Math.max(0,Math.min(1,(t-shot.beatStart)/d));
  const fade=Math.max(0,Math.min(1,p*8,(1-p)*8)),a=shot.action;
- const target=anchors[(a==='reply'||a==='boundary')?'A':(a==='pause'?'B':(['solution','clearAnswer','listen','meetingListen','question'].includes(a)?'B':'A'))];
+ const preferred=(a==='reply'||a==='boundary')?'A':(a==='pause'?'B':(['solution','clearAnswer','listen','meetingListen','question'].includes(a)?'B':'A'));
+ const target=anchors[preferred]||(['agree','clarity','balance'].includes(a)?anchors[preferred==='A'?'B':'A']:null);
  if(!target)return;
  const margin=target.radius+36,side=target.x<270?1:-1;
  let x=target.x+side*margin,y=Math.max(65,Math.min(680,target.y-26));

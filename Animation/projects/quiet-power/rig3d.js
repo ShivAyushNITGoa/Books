@@ -111,7 +111,9 @@ export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
  placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
  n.head.position.set(...headPos);n.head.rotation.z=act.tilt+.012*Math.sin(time*1.4+(who==='A'?0:1));
  n.head.rotation.x=act.nod;n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.65))+act.turn;
- const blink=Math.sin(time*.8+(who==='A'?0:who==='B'?2:4))>.993?.12:1;
+ // Short eased blink instead of a 300 ms hard switch to flat horizontal eyes.
+ const phase=(time+(who==='A'?.35:who==='B'?1.9:3.25))%4.7;
+ const blink=phase<.14?1-.88*Math.sin(Math.PI*phase/.14):1;
  const listening=['listen','distracted','surprised'].includes(act.profile);
  for(const eye of n.eyes){eye.scale.y=blink*(listening?.8:1);eye.userData.pupil.position.x=.015*Math.sin(time*.8+act.turn)}
  n.brows.forEach((b,i)=>{b.position.y=.21+act.mouth*.015;b.rotation.z=(i?1:-1)*(act.profile==='interrupt'?-.18:act.mouth*.10+.04)});
@@ -129,16 +131,16 @@ export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
  if(act.walk>.01&&!act.phone){l[2]-=stride*.35;r[2]+=stride*.35}
  if(act.phone){
   const down=Math.max(0,Math.min(1,act.phoneLower));
-  r=[.25+.27*down,1.78-drop+bounce-.46*down,.08];
+  r=[.48+.12*down,1.78-drop+bounce-.46*down,.43];
   if(act.profile==='boundary'&&down>.85)l=[act.left[0],act.left[1]-drop+bounce,act.left[2]];
-  else l=[.09-.53*down+.025*Math.sin(time*8)*(1-down),1.81-drop+bounce-.43*down,.14*(1-down)];
+  else l=[.27-.71*down+.025*Math.sin(time*8)*(1-down),1.81-drop+bounce-.43*down,.48*(1-down)];
  }
  const elbow=(s,h,side)=>[(s[0]+h[0])*.5+side*.10,(s[1]+h[1])*.5-.12,(s[2]+h[2])*.5];
  const le=elbow(ls,l,-1),re=elbow(rs,r,1);point(n.sleeveL,ls);point(n.sleeveR,rs);
  const near=(a,b)=>a.map((v,i)=>v*.18+b[i]*.82);point(n.cuffL,near(le,l));point(n.cuffR,near(re,r));
  placeSegment(n.leftUpper,ls,le);placeSegment(n.leftLower,le,l);point(n.lh,l);
  placeSegment(n.rightUpper,rs,re);placeSegment(n.rightLower,re,r);point(n.rh,r);
- n.device.visible=act.phone;if(act.phone)n.device.position.set(r[0],r[1]+.14,r[2]+.04);
+ n.device.visible=act.phone;if(act.phone)n.device.position.set(r[0]-.08,r[1]+.14,.36);
  // Expose actual animated segments for the collision regression audit.
  root.userData.pose={sit,profile:act.profile,points:{lhip,rhip,lk,rk,lfoot,rfoot,ls,rs,le,re,l,r,head:headPos}};
 }

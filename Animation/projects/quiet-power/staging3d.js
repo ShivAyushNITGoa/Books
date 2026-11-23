@@ -40,9 +40,14 @@ export function updateStaging(stage,shot,t,viewAngle=0){
  const pair=['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','solution','agree','homeTalk','reply','balance','clarity'].includes(a);
  const soloA=a==='choice'||a==='boundary'||(a==='think'&&shot.clip===7),soloB=['question','clearAnswer','pause'].includes(a)||(a==='think'&&shot.clip!==7);
  s.A.visible=pair||soloA;s.B.visible=pair||soloB;
- // On close angles C was crossing directly through the focused person's face.
- // Keep the full cast in the master; isolate the intended actor for singles.
- s.C.visible=meeting&&!shot.angle&&Math.abs(shot.focus[0]-270)<50;
+ const groupFocus=Math.abs(shot.focus[0]-270)<50&&!soloA&&!soloB;
+ // Singles must not leave a severed face or arm at the edge of the frame.
+ // Keep the two-shot master, but isolate the intended subject in closer views.
+ if(pair&&(!groupFocus||shot.angle)){
+  const subject=groupFocus?(['solution','agree','clarity','balance'].includes(a)?'B':'A'):(shot.focus[0]<270?'A':'B');
+  s.A.visible=subject==='A';s.B.visible=subject==='B';
+ }
+ s.C.visible=meeting&&!shot.angle&&groupFocus;
  const seated=['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','solution','agree','homeTalk','reply'].includes(a);
  const walk=a==='think'||a==='pause'||a==='boundary';
  const focusA=soloA?0:-1.75,focusB=soloB?0:1.75;
@@ -59,10 +64,10 @@ export function updateStaging(stage,shot,t,viewAngle=0){
   poseFigure(figure,{time:t,sit:who==='C'?meeting:seated,viewAngle,performance});
  }
  for(const bubble of s.bubbles)bubble.visible=false;
- const noisy=['hook','overExplain','noise','interrupt','reply'].includes(a);
+ const noisy=['hook','overExplain','noise','interrupt'].includes(a);
  if(noisy){
-  let count=a==='hook'?1:a==='reply'?2:3;
-  for(let i=0;i<count;i++){const b=s.bubbles[i];b.visible=true;b.position.set(-1.35+i*.65,3.45+i*.24,-1.65-i*.2);b.scale.setScalar(.70+.035*Math.sin(t*3+i));b.rotation.y=viewAngle;}
+  let count=a==='hook'?1:3;
+  for(let i=0;i<count;i++){const b=s.bubbles[i];b.visible=true;b.position.set(s.A.position.x+.35+i*.65,3.62+i*.24,s.A.position.z+.30-i*.2);b.scale.setScalar(.70+.035*Math.sin(t*3+i));b.rotation.y=viewAngle;}
  }
  s.plan.visible=['solution','agree','clarity','clearAnswer'].includes(a);
  s.spark.visible=s.plan.visible;

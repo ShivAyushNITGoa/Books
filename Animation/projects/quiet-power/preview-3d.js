@@ -42,6 +42,15 @@ function caption(text,alpha){if(!text)return;ctx.save();ctx.globalAlpha=alpha;ct
 function paint(time){
  const t=Math.min(Math.max(0,time),manifest.duration-.00001),shot=findCoverage(shots,t),index=shots.indexOf(shot);
  shownTime=t;const pose=cameraPose(shot,t,controls);updateStaging(stage,shot,t,pose.angle);if(!vfxOn){const visualStage=stage[shot.place];for(const bubble of visualStage.bubbles)bubble.visible=false;visualStage.plan.visible=false;visualStage.spark.visible=false}for(const [name,set] of Object.entries(scene.userData.sets))set.visible=name===shot.place;camera.position.set(...pose.position);camera.lookAt(...pose.target);camera.updateMatrixWorld();
+ // Keep 3D speech panels entirely in the picture and clear of faces. A cropped
+ // comic bubble or one laid over an eye is worse than omitting it in a close-up.
+ scene.updateMatrixWorld(true);
+ const screenBounds=obj=>{const box=new THREE.Box3().setFromObject(obj),min=new THREE.Vector2(Infinity,Infinity),max=new THREE.Vector2(-Infinity,-Infinity);
+  for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){const v=new THREE.Vector3(x,y,z).project(camera);min.min(new THREE.Vector2(v.x,v.y));max.max(new THREE.Vector2(v.x,v.y))}return {min,max}};
+ const current=stage[shot.place],heads=['A','B','C'].filter(w=>current[w].visible).map(w=>screenBounds(current[w].userData.nodes.head));
+ for(const bubble of current.bubbles)if(bubble.visible){const b=screenBounds(bubble);
+  if(b.min.x<-.97||b.max.x>.97||b.min.y<-.97||b.max.y>.97||heads.some(h=>b.max.x>h.min.x-.03&&b.min.x<h.max.x+.03&&b.max.y>h.min.y-.03&&b.min.y<h.max.y+.03))bubble.visible=false;
+ }
  renderer.render(scene,camera);
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(renderer.domElement,0,0);
  ctx.setTransform(scale,0,0,scale,0,0);
