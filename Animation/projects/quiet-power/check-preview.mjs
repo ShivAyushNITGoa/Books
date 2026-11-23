@@ -50,13 +50,31 @@ try{
  await page.locator('#previous').click();assert((await page.locator('.shot').nth(0).getAttribute('class')).includes('active'));
  await page.locator('#effects').click();assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'true');
  const spatial=await page.evaluate(()=>{const p=window.quietPreview;const positions=[];for(const s of p.shots.slice(0,2)){p.paint((s.start+s.endTime)/2);positions.push(p.camera.position.toArray())}return {positions,setCount:Object.keys(p.scene.userData.sets).length}});
- assert.equal(spatial.setCount,7);assert(Math.abs(spatial.positions[0][0]-spatial.positions[1][0])>1);
+ assert.equal(spatial.setCount,7);assert(Math.hypot(...spatial.positions[0].map((n,i)=>n-spatial.positions[1][i]))>1);
  const noReplay=await page.evaluate(()=>{const fx=window.quietPreview.effects,before=fx.triggered;fx.reset(0);fx.advance(100);return [before,fx.triggered]});assert.equal(noReplay[0],noReplay[1]);
  await page.setViewportSize({width:390,height:844});const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);
  assert.deepEqual(errors,[]);
  const fallback=await browser.newPage();await fallback.route('**/sfx/ui-glass-2.mp3',route=>route.fulfill({status:404,body:'missing'}));
  await fallback.goto(`http://127.0.0.1:${server.port}/projects/quiet-power/preview.html`,{waitUntil:'networkidle'});await fallback.waitForFunction(()=>window.ready);
  await fallback.locator('#play').click();await fallback.waitForFunction(()=>!document.querySelector('audio').paused,{}, {timeout:15000});
- assert.equal(await fallback.locator('#effects').getAttribute('aria-pressed'),'true');assert.equal(await fallback.evaluate(()=>window.quietPreview.effects.loaded),sources.length-1);assert.match(await fallback.locator('#status').textContent(),/Some sound effects unavailable/);await fallback.close();
+ assert.equal(await fallback.locator('#effects').getAttribute('aria-pressed'),'true');assert.equal(await fallback.evaluate(()=>window.quietPreview.effects.loaded),sources.length-1);assert.match(await fallback.locator('#status').textContent(),/Some sound effects unavailable/);
+ const alternate=fallback;
+ await alternate.unrouteAll();
+ await alternate.route('**/media/narration-1.15x.mp3',route=>route.fulfill({status:404,body:'missing'}));
+ await alternate.route('https://github.com/**/narration-1.15x.mp3',async route=>route.fulfill({status:200,contentType:'audio/mpeg',body:await readFile(path.join(here,'media/narration-1.15x.mp3'))}));
+ await alternate.goto(`http://127.0.0.1:${server.port}/projects/quiet-power/preview.html`,{waitUntil:'networkidle'});
+ await alternate.waitForFunction(()=>document.querySelector('audio').readyState>=1,{}, {timeout:15000});
+ await alternate.locator('#play').click();await alternate.waitForFunction(()=>!document.querySelector('audio').paused,{}, {timeout:15000});
+ assert(await alternate.evaluate(()=>document.querySelector('audio').src.startsWith('blob:')));
+ // Exercise user recovery if neither network source is available.
+ await alternate.unrouteAll();
+ await alternate.route('**/media/narration-1.15x.mp3',route=>route.fulfill({status:404,body:'missing'}));
+ await alternate.route('https://github.com/**/narration-1.15x.mp3',route=>route.fulfill({status:503,body:'missing'}));
+ await alternate.goto(`http://127.0.0.1:${server.port}/projects/quiet-power/preview.html`,{waitUntil:'networkidle'});
+ await alternate.waitForFunction(()=>!document.querySelector('#audioHelp').hidden);
+ await alternate.locator('#audioFile').setInputFiles(path.join(here,'media/narration-1.15x.mp3'));
+ await alternate.waitForFunction(()=>document.querySelector('audio').readyState>=1);
+ await alternate.locator('#play').click();await alternate.waitForFunction(()=>!document.querySelector('audio').paused);
+ assert(await alternate.evaluate(()=>document.querySelector('#audioHelp').hidden));await alternate.close();
  console.log(JSON.stringify({...info,jump:jumped,browserErrors:errors,stills:count},null,2));
 }finally{await browser?.close();await server.close()}

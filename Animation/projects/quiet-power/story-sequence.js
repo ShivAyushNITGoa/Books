@@ -3,8 +3,8 @@
  * photograph actual 3D objects, never a second talking head. */
 const S=(cast,sit,insert,visual,dramatic)=>({cast,sit,insert,visual,dramatic});
 export const STORY=[
- S('office',true,'reaction','observe','A quiet worker notices the noisy room before the question is posed.'),
- S('office',true,'papers','clutter','A rush of competing notes conveys the pressure to explain everything.'),
+ S('hero',true,'papers','observe','Introduce B at work, then cut to the notes they are studying; the story begins with the listener.'),
+ S('office',true,'papers','clutter','A busy coworker and a crowded desk put pressure on B before the pause.'),
  S('hero',true,'reaction','observe','Stay with B as attention shifts from the noise to a deliberate pause.'),
  S('hero',false,'clock','question','Leave the desk; a clock suggests the value of a pause.'),
  S('hero',false,'papers','plan','A single clear plan emerges among working notes.'),

@@ -20,7 +20,18 @@ function deskNotes(place){
  // object to photograph, rather than reusing the same papers for every idea.
  const diagram=new THREE.Group();g.add(diagram);cube(diagram,0,.012,0,1.42,.024,.76,0x292629);cube(diagram,0,.029,0,1.38,.012,.72,0xf4e9d5);
  cube(diagram,0,.038,-.16,1.13,.008,.025,0x94877a);
- const cells=[];for(let i=0;i<3;i++){const tile=cube(diagram,(i-1)*.43,.05,-.16,.22,.025,.20,[0xd88b70,0xd3b36e,0x82aa8c][i]);cells.push(tile)}
+ const cells=[];for(let i=0;i<3;i++){
+  const tile=cube(diagram,(i-1)*.43,.05,-.16,.22,.025,.20,[0xd88b70,0xd3b36e,0x82aa8c][i]);cells.push(tile);
+  // Readable icons on actual horizontal 3D tiles: problem, pause, direction.
+  const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;
+  const ctx=canvas.getContext('2d');ctx.strokeStyle='#342d2a';ctx.lineWidth=9;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();if(i===0){ctx.moveTo(64,28);ctx.lineTo(64,72);ctx.moveTo(64,91);ctx.lineTo(64,94)}
+  else if(i===1){ctx.moveTo(46,36);ctx.lineTo(46,90);ctx.moveTo(82,36);ctx.lineTo(82,90)}
+  else{ctx.moveTo(33,65);ctx.lineTo(54,85);ctx.lineTo(96,41)}ctx.stroke();
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+  const icon=new THREE.Mesh(new THREE.PlaneGeometry(.18,.17),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false}));
+  icon.rotation.x=-Math.PI/2;icon.position.set(0,.014,0);tile.add(icon);
+ }
  for(let i=0;i<3;i++)cube(diagram,(i-1)*.43,.04,.13,.25,.008,.018,0x968c7c);
  const marker=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.028,20),new THREE.MeshBasicMaterial({color:0x557d69}));marker.position.set(-.43,.062,-.16);diagram.add(marker);
  g.userData.cards=cards;g.userData.diagram=diagram;g.userData.cells=cells;g.userData.marker=marker;return g;
@@ -57,6 +68,8 @@ export function updateStaging(stage,shot,t,viewAngle=0){
  s.C.position.set(0,0,-2.75);s.C.scale.setScalar(1);
  for(const [who,figure] of [['A',s.A],['B',s.B],['C',s.C]]){
   figure.rotation.y=0;const performance=actingFor(shot,who,p,t);
+  // Turn their gaze toward the shared work without twisting bodies into chairs.
+  if(story.cast!=='hero')performance.turn+=who==='A'?.14:who==='B'?-.14:0;
   poseFigure(figure,{time:t,sit:who==='C'?story.cast==='meeting':seated,viewAngle,performance});
  }
  for(const item of s.bubbles)item.visible=false;s.plan.visible=false;s.spark.visible=false;

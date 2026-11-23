@@ -29,9 +29,9 @@ export function cameraPose(shot,time,controls={}){
  const heroZ=seated?(shot.place==='home'?-2.1:-1.95):.15;
  const sign=shot.beatIndex%2?1:-1, insert=shot.insert;
  let tx=heroX,ty=seated?1.65:1.8,tz=heroZ;
- let angle=(group?.13:([-.50,.50,-.70,.42,.63,-.40][shot.beatIndex%6]));
- let distance=group?16.8:(seated?10.5:11.2),elevation=group?3.05:2.65;
- if(group)tx=0;
+ let angle=(group?(shot.beatIndex%2?-.28:.28):([-.55,.58,-.70,.42,.63,-.40][shot.beatIndex%6]));
+ let distance=group?17.6:(seated?10.2:11.0),elevation=group?3.4:2.65;
+ if(group)tx=.15;
  if(insert==='reaction'){distance=8.2;angle=sign*.67;elevation=2.65;ty=seated?1.75:2.0}
  if(insert==='papers'){
   const desk={office:[0,1.24,-.73],meeting:[0,1.24,-.38],studio:[1.45,1.24,-.55]}[shot.place];

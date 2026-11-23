@@ -114,12 +114,14 @@ export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
  point(n.pelvis,[0,hip[1]+(sit?.10:.16),0]);n.body.position.set(0,1.67-drop+bounce,0);
  placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
  n.head.position.set(...headPos);n.head.rotation.z=act.tilt+.012*Math.sin(time*1.4+(who==='A'?0:1));
- n.head.rotation.x=act.nod;n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.35))+act.turn;
+ // Look toward the work or phone rather than addressing the camera.
+ const gazeDown=act.profile==='reply'?.23:act.profile==='pausePhone'?.22*(1-act.phoneLower):act.profile==='review'?.15:0;
+ n.head.rotation.x=act.nod+gazeDown;n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.35))+act.turn;
  // Short eased blink instead of a 300 ms hard switch to flat horizontal eyes.
  const phase=(time+(who==='A'?.35:who==='B'?1.9:3.25))%4.7;
  const blink=phase<.14?1-.88*Math.sin(Math.PI*phase/.14):1;
  const listening=['listen','distracted','surprised'].includes(act.profile);
- for(const eye of n.eyes){eye.scale.y=blink*(listening?.8:1);eye.userData.pupil.position.x=.015*Math.sin(time*.8+act.turn)}
+ for(const eye of n.eyes){eye.scale.y=blink*(listening?.8:1);eye.userData.pupil.position.x=act.profile==='listen'?-.025:.015*Math.sin(time*.8+act.turn);eye.userData.pupil.position.y=['review','reply'].includes(act.profile)?-.025:0}
  n.brows.forEach((b,i)=>{b.position.y=.21+act.mouth*.015;b.rotation.z=(i?1:-1)*(act.profile==='interrupt'?-.18:act.mouth*.10+.04)});
  n.mouth.visible=act.mouth>.06;n.smile.visible=act.mouth<=.06&&['agree','reassuring'].includes(act.profile);
  n.neutral.visible=act.mouth<=.06&&!n.smile.visible;n.mouth.scale.y=.35+act.mouth*.65;

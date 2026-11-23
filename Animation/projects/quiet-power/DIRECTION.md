@@ -10,7 +10,7 @@ The opening identifies the contrast between excessive explanation and attention.
 
 The characters and seven locations are real 3D geometry with a 2D-looking outlined cartoon treatment. B has the same blue clothes, short hair and expressive eyes throughout; A wears coral and C wears yellow. Actions are short authored procedural motions: observing, reviewing notes, listening, considering, following a plan, checking and lowering a phone, and walking away. The phone is held in front of the torso with simplified hands. Faces are not driven by the narration. Individual fingers and actual writing are not animated, so desk review is a gesture, not a claim that a hand has moved or written on a specific card.
 
-A recurring physical desk-note motif changes from scattered papers to a simple three-part diagram. The moving marker and changes in layout are **editorial metaphors** for understanding and choice, not invisible physical manipulation. The screen of the 3D phone uses small message shapes. Story transitions use reaction, paper, board, clock, phone, footstep, home-detail and sky inserts photographed with the 3D camera. Speech balloons and dialogue cards have been removed from staging. Projected visual markers emphasize the changing tabletop motifs; scene-relative accents and short, restrained location-change flashes are optional; VFX can be toggled. The camera alternates between story action and detail rather than between speakers; split points vary by the beat's dramatic role.
+The opening now stays with B at the desk before cutting to the work, rather than introducing a pair of presenters. Group coverage is more oblique and coworkers angle their gaze toward the shared work. B lowers their gaze to the notes or phone. A recurring physical desk-note motif changes from scattered papers to a simple three-part diagram with problem, pause and solution icons. The moving marker and changes in layout are **editorial metaphors** for understanding and choice, not invisible physical manipulation. The screen of the 3D phone uses small message shapes. Story transitions use reaction, paper, board, clock, phone, footstep, home-detail and sky inserts photographed with the 3D camera. Speech balloons and dialogue cards have been removed from staging. Projected visual markers emphasize the changing tabletop motifs; scene-relative accents and short, restrained location-change flashes are optional; VFX can be toggled. The camera alternates between story action and detail rather than between speakers; split points vary by the beat's dramatic role.
 
 ## World and continuity
 
@@ -18,7 +18,7 @@ Office, meeting room and studio connect through a corridor to a courtyard; the a
 
 ## Narration and sound
 
-The user-selected Hindi voice (voice-07) is sped to 1.15× and joined from nine sections with 120 ms gaps; the measured master is 128.079 seconds. The cuts **inside** each recorded section are editorial estimates, not word-aligned transcript timing. The 59 preview SFX events use 24 sounds from 30 CC0 external samples: soft paper, cloth, footsteps, phone notifications, interface accents and transitions. Some sounds such as paper/book and plucks are symbolic, not literal contacts. Reverse-angle whooshes are not automatically added. Walking Foley follows the approximate leg-cycle ground contacts. Missing individual samples are skipped instead of disabling the rest; pause and seek stop active samples. This is not a professionally balanced mix and has not been verified by listening to every word and cue. Source links, licenses and hashes are in `sfx/README.md` and `sfx/sources.json`.
+The user-selected Hindi voice (voice-07) is sped to 1.15× and joined from nine sections with 120 ms gaps; the measured master is 128.079 seconds. The cuts **inside** each recorded section are editorial estimates, not word-aligned transcript timing. The 57 preview SFX events use 24 sounds from 30 CC0 external samples: soft paper, cloth, footsteps, phone notifications, interface accents and transitions. Some sounds such as paper/book and plucks are symbolic, not literal contacts. Reverse-angle whooshes are not automatically added. Walking Foley follows the approximate leg-cycle ground contacts. The preview fetches the narration as a complete local file and uses the release as a fallback, with retry and manual file selection if both fail. This reduces dependence on proxy range requests but cannot guarantee that every browser or network will play it. Missing individual samples are skipped instead of disabling the rest; pause and seek stop active samples. This is not a professionally balanced mix and has not been verified by listening to every word and cue. Source links, licenses and hashes are in `sfx/README.md` and `sfx/sources.json`.
 
 ## Beat-by-beat story and acting
 
@@ -26,8 +26,8 @@ B is the principal character throughout; a profile can be assigned while a chara
 
 | Beat | Approximate time | Section | Visual story | Detail cut | B performance |
 |---|---|---|---|---|---|
-| 1 | 0:00.0–0:02.9 | Opening question | A quiet worker notices the noisy room before the question is posed. | reaction | review |
-| 2 | 0:02.9–0:09.6 | Too many explanations | A rush of competing notes conveys the pressure to explain everything. | papers | review |
+| 1 | 0:00.0–0:02.9 | Opening question | Introduce B at work, then cut to the notes they are studying; the story begins with the listener. | papers | review |
+| 2 | 0:02.9–0:09.6 | Too many explanations | A busy coworker and a crowded desk put pressure on B before the pause. | papers | review |
 | 3 | 0:09.6–0:14.3 | The attentive listener | Stay with B as attention shifts from the noise to a deliberate pause. | reaction | listen |
 | 4 | 0:14.3–0:17.5 | The question | Leave the desk; a clock suggests the value of a pause. | clock | question |
 | 5 | 0:17.5–0:21.8 | Clarity has impact | A single clear plan emerges among working notes. | papers | reflect |
@@ -59,10 +59,10 @@ B is the principal character throughout; a profile can be assigned while a chara
 
 | # | Approximate time | Setup | Location | Story intent | On-screen words |
 |---|---|---|---|---|---|
-| 1 | 0:00.0–0:01.7 | Opening question · story / action | office | A quiet worker notices the noisy room before the question is posed. | कम बोलने वालों को क्यों सुनते हैं? |
-| 2 | 0:01.7–0:02.9 | Opening question · reaction detail | office | A quiet worker notices the noisy room before the question is posed. | कम बोलने वालों को क्यों सुनते हैं? |
-| 3 | 0:02.9–0:05.5 | Too many explanations · story / action | office | A rush of competing notes conveys the pressure to explain everything. | — |
-| 4 | 0:05.5–0:09.6 | Too many explanations · papers detail | office | A rush of competing notes conveys the pressure to explain everything. | — |
+| 1 | 0:00.0–0:01.7 | Opening question · story / action | office | Introduce B at work, then cut to the notes they are studying; the story begins with the listener. | कम बोलने वालों को क्यों सुनते हैं? |
+| 2 | 0:01.7–0:02.9 | Opening question · papers detail | office | Introduce B at work, then cut to the notes they are studying; the story begins with the listener. | कम बोलने वालों को क्यों सुनते हैं? |
+| 3 | 0:02.9–0:05.5 | Too many explanations · story / action | office | A busy coworker and a crowded desk put pressure on B before the pause. | — |
+| 4 | 0:05.5–0:09.6 | Too many explanations · papers detail | office | A busy coworker and a crowded desk put pressure on B before the pause. | — |
 | 5 | 0:09.6–0:12.4 | The attentive listener · story / action | office | Stay with B as attention shifts from the noise to a deliberate pause. | — |
 | 6 | 0:12.4–0:14.3 | The attentive listener · reaction detail | office | Stay with B as attention shifts from the noise to a deliberate pause. | — |
 | 7 | 0:14.3–0:16.0 | The question · story / action | atrium | Leave the desk; a clock suggests the value of a pause. | आखिर ऐसा क्यों? |
@@ -116,57 +116,57 @@ B is the principal character throughout; a profile can be assigned while a chara
 
 | # | Camera position start → end | Look-at target start → end | Orbit |
 |---|---|---|---|
-| 1 | (-12.82, 3.05, 14.71) → (-13.32, 3.05, 14.01) | (-15.00, 1.65, -1.95) → (-15.00, 1.65, -1.95) | 7° → 6° |
-| 2 | (-18.34, 2.65, 4.48) → (-18.70, 2.65, 3.67) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -38° → -44° |
-| 3 | (-12.82, 3.05, 14.71) → (-12.52, 3.05, 13.90) | (-15.00, 1.65, -1.95) → (-15.00, 1.65, -1.95) | 7° → 9° |
+| 1 | (-18.58, 2.65, 6.75) → (-19.15, 2.65, 5.80) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | -32° → -37° |
+| 2 | (-15.53, 4.00, 3.64) → (-15.62, 4.00, 3.51) | (-15.00, 1.24, -0.73) → (-15.00, 1.24, -0.73) | -7° → -8° |
+| 3 | (-19.71, 3.40, 14.96) → (-19.09, 3.40, 14.31) | (-14.85, 1.65, -1.95) → (-14.85, 1.65, -1.95) | -16° → -15° |
 | 4 | (-14.58, 4.00, 2.74) → (-14.51, 4.00, 2.65) | (-15.00, 1.24, -0.73) → (-15.00, 1.24, -0.73) | 7° → 8° |
-| 5 | (-20.01, 2.65, 6.08) → (-20.44, 2.65, 5.04) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | -40° → -46° |
+| 5 | (-19.82, 2.65, 5.85) → (-20.24, 2.65, 4.84) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | -40° → -46° |
 | 6 | (-18.34, 2.65, 4.48) → (-18.70, 2.65, 3.67) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -38° → -44° |
-| 7 | (-10.43, 2.65, 31.38) → (-9.69, 2.65, 30.43) | (-15.00, 1.80, 21.15) → (-15.00, 1.80, 21.15) | 24° → 30° |
+| 7 | (-10.51, 2.65, 31.19) → (-9.78, 2.65, 30.27) | (-15.00, 1.80, 21.15) → (-15.00, 1.80, 21.15) | 24° → 30° |
 | 8 | (-9.75, 4.92, 20.73) → (-9.66, 4.92, 20.61) | (-10.15, 4.80, 16.35) → (-10.15, 4.80, 16.35) | 5° → 7° |
-| 9 | (21.60, 2.65, 9.20) → (20.41, 2.65, 9.38) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | 36° → 30° |
+| 9 | (21.48, 2.65, 9.04) → (20.31, 2.65, 9.21) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | 36° → 30° |
 | 10 | (15.92, 3.65, 3.82) → (15.83, 3.65, 3.69) | (16.45, 1.24, -0.55) → (16.45, 1.24, -0.55) | -7° → -8° |
-| 11 | (-12.82, 3.05, 14.71) → (-12.52, 3.05, 13.90) | (-15.00, 1.65, -1.95) → (-15.00, 1.65, -1.95) | 7° → 9° |
+| 11 | (-19.71, 3.40, 14.96) → (-19.09, 3.40, 14.31) | (-14.85, 1.65, -1.95) → (-14.85, 1.65, -1.95) | -16° → -15° |
 | 12 | (-14.58, 4.00, 2.74) → (-14.51, 4.00, 2.65) | (-15.00, 1.24, -0.73) → (-15.00, 1.24, -0.73) | 7° → 8° |
-| 13 | (-18.28, 2.65, 7.26) → (-18.91, 2.65, 6.33) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | -29° → -34° |
+| 13 | (-18.58, 2.65, 6.75) → (-19.15, 2.65, 5.80) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | -32° → -37° |
 | 14 | (-18.34, 2.65, 4.48) → (-18.70, 2.65, 3.67) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | -38° → -44° |
-| 15 | (5.37, 2.65, 20.98) → (6.58, 2.65, 19.98) | (0.00, 1.80, 11.15) → (0.54, 1.80, 11.15) | 29° → 34° |
+| 15 | (6.03, 2.65, 20.35) → (7.15, 2.65, 19.32) | (0.00, 1.80, 11.15) → (0.54, 1.80, 11.15) | 33° → 39° |
 | 16 | (2.10, 1.45, 15.05) → (2.51, 1.45, 14.91) | (0.54, 0.30, 11.15) → (0.90, 0.30, 11.15) | 22° → 23° |
-| 17 | (7.78, 2.65, 8.72) → (7.33, 2.65, 7.60) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | -40° → -46° |
+| 17 | (7.91, 2.65, 8.56) → (7.46, 2.65, 7.47) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | -40° → -46° |
 | 18 | (16.81, 3.25, 6.14) → (16.56, 3.25, 5.85) | (17.35, 2.65, -4.65) → (17.35, 2.65, -4.65) | -3° → -4° |
-| 19 | (2.18, 3.05, 14.71) → (2.48, 3.05, 13.90) | (0.00, 1.65, -1.95) → (0.00, 1.65, -1.95) | 7° → 9° |
+| 19 | (-4.71, 3.40, 14.96) → (-4.09, 3.40, 14.31) | (0.15, 1.65, -1.95) → (0.15, 1.65, -1.95) | -16° → -15° |
 | 20 | (0.42, 4.00, 3.09) → (0.49, 4.00, 3.00) | (0.00, 1.24, -0.38) → (0.00, 1.24, -0.38) | 7° → 8° |
-| 21 | (2.18, 3.05, 14.71) → (1.68, 3.05, 14.01) | (0.00, 1.65, -1.95) → (0.00, 1.65, -1.95) | 7° → 6° |
+| 21 | (5.01, 3.40, 14.96) → (4.39, 3.40, 14.31) | (0.15, 1.65, -1.95) → (0.15, 1.65, -1.95) | 16° → 15° |
 | 22 | (-1.05, 4.92, -0.27) → (-1.14, 4.92, -0.39) | (-0.65, 4.80, -4.65) → (-0.65, 4.80, -4.65) | -5° → -7° |
-| 23 | (-2.34, 2.65, 7.72) → (-1.21, 2.65, 7.63) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -23° → -17° |
+| 23 | (-2.22, 2.65, 7.44) → (-1.13, 2.65, 7.36) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -23° → -17° |
 | 24 | (6.84, 2.65, 4.48) → (7.20, 2.65, 3.67) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | 38° → 44° |
-| 25 | (-3.28, 2.65, 7.26) → (-3.91, 2.65, 6.33) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -29° → -34° |
+| 25 | (-3.58, 2.65, 6.75) → (-4.15, 2.65, 5.80) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -32° → -37° |
 | 26 | (-0.53, 3.65, 3.99) → (-0.62, 3.65, 3.86) | (0.00, 1.24, -0.38) → (0.00, 1.24, -0.38) | -7° → -8° |
-| 27 | (2.18, 3.05, 14.71) → (2.48, 3.05, 13.90) | (0.00, 1.65, -1.95) → (0.00, 1.65, -1.95) | 7° → 9° |
+| 27 | (-4.71, 3.40, 14.96) → (-4.09, 3.40, 14.31) | (0.15, 1.65, -1.95) → (0.15, 1.65, -1.95) | -16° → -15° |
 | 28 | (2.34, 3.25, 6.14) → (2.59, 3.25, 5.85) | (1.80, 2.70, -4.65) → (1.80, 2.70, -4.65) | 3° → 4° |
-| 29 | (14.99, 2.65, 29.93) → (14.56, 2.65, 28.89) | (21.75, 1.65, 21.90) → (21.75, 1.65, 21.90) | -40° → -46° |
+| 29 | (15.18, 2.65, 29.70) → (14.76, 2.65, 28.69) | (21.75, 1.65, 21.90) → (21.75, 1.65, 21.90) | -40° → -46° |
 | 30 | (21.73, 3.00, 24.61) → (21.62, 3.00, 24.46) | (22.40, 2.85, 19.45) → (22.40, 2.85, 19.45) | -7° → -9° |
-| 31 | (26.03, 2.65, 31.49) → (26.73, 2.65, 30.60) | (21.75, 1.65, 21.90) → (21.75, 1.65, 21.90) | 24° → 30° |
+| 31 | (25.91, 2.65, 31.21) → (26.59, 2.65, 30.35) | (21.75, 1.65, 21.90) → (21.75, 1.65, 21.90) | 24° → 30° |
 | 32 | (23.34, 1.29, 23.99) → (23.38, 1.15, 23.92) | (22.15, 1.07, 22.26) → (22.19, 0.93, 22.26) | 34° → 36° |
-| 33 | (6.60, 2.65, 33.20) → (5.41, 2.65, 33.38) | (0.00, 1.80, 24.15) → (0.00, 1.80, 24.15) | 36° → 30° |
+| 33 | (6.48, 2.65, 33.04) → (5.31, 2.65, 33.21) | (0.00, 1.80, 24.15) → (0.00, 1.80, 24.15) | 36° → 30° |
 | 34 | (1.70, 1.21, 26.24) → (1.63, 1.21, 26.23) | (0.52, 0.99, 24.51) → (0.52, 0.99, 24.51) | 34° → 33° |
-| 35 | (-19.36, 2.65, 31.47) → (-18.16, 2.65, 31.37) | (-15.00, 1.80, 21.15) → (-15.00, 1.80, 21.15) | -23° → -17° |
+| 35 | (-19.28, 2.65, 31.28) → (-18.10, 2.65, 31.19) | (-15.00, 1.80, 21.15) → (-15.00, 1.80, 21.15) | -23° → -17° |
 | 36 | (-9.91, 2.65, 27.58) → (-9.55, 2.65, 26.77) | (-15.00, 2.00, 21.15) → (-15.00, 2.00, 21.15) | 38° → 44° |
-| 37 | (-3.28, 2.65, 7.26) → (-3.91, 2.65, 6.33) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -29° → -34° |
+| 37 | (-3.58, 2.65, 6.75) → (-4.15, 2.65, 5.80) | (1.75, 1.65, -1.95) → (1.75, 1.65, -1.95) | -32° → -37° |
 | 38 | (-3.34, 2.65, 4.48) → (-3.70, 2.65, 3.67) | (1.75, 1.75, -1.95) → (1.75, 1.75, -1.95) | -38° → -44° |
-| 39 | (20.37, 2.65, 9.98) → (21.04, 2.65, 8.98) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | 29° → 34° |
+| 39 | (21.03, 2.65, 9.35) → (21.61, 2.65, 8.32) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | 33° → 39° |
 | 40 | (17.75, 4.00, 3.65) → (17.82, 4.00, 3.52) | (16.45, 1.24, -0.55) → (16.45, 1.24, -0.55) | 17° → 19° |
-| 41 | (-7.22, 2.65, 19.72) → (-7.58, 2.65, 18.60) | (0.00, 1.80, 11.15) → (0.09, 1.80, 11.15) | -40° → -46° |
+| 41 | (-7.09, 2.65, 19.56) → (-7.44, 2.65, 18.47) | (0.00, 1.80, 11.15) → (0.09, 1.80, 11.15) | -40° → -46° |
 | 42 | (-1.47, 1.45, 15.05) → (-0.21, 1.45, 14.91) | (0.09, 0.30, 11.15) → (1.40, 0.30, 11.15) | -22° → -23° |
-| 43 | (4.57, 2.65, 34.38) → (5.31, 2.65, 33.43) | (0.00, 1.80, 24.15) → (0.00, 1.80, 24.15) | 24° → 30° |
+| 43 | (4.49, 2.65, 34.19) → (5.22, 2.65, 33.27) | (0.00, 1.80, 24.15) → (0.00, 1.80, 24.15) | 24° → 30° |
 | 44 | (0.67, 4.95, 24.22) → (0.79, 4.95, 24.06) | (0.00, 5.40, 18.66) → (0.00, 5.40, 18.66) | 7° → 8° |
-| 45 | (6.60, 2.65, 20.20) → (5.41, 2.65, 20.38) | (0.00, 1.80, 11.15) → (0.00, 1.80, 11.15) | 36° → 30° |
+| 45 | (6.48, 2.65, 20.04) → (5.31, 2.65, 20.21) | (0.00, 1.80, 11.15) → (0.00, 1.80, 11.15) | 36° → 30° |
 | 46 | (-5.09, 2.65, 17.58) → (-5.45, 2.65, 16.77) | (0.00, 2.00, 11.15) → (0.00, 2.00, 11.15) | -38° → -44° |
-| 47 | (10.64, 2.65, 10.47) → (11.84, 2.65, 10.37) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | -23° → -17° |
+| 47 | (10.72, 2.65, 10.28) → (11.90, 2.65, 10.19) | (15.00, 1.80, 0.15) → (15.00, 1.80, 0.15) | -23° → -17° |
 | 48 | (17.75, 4.00, 3.65) → (17.82, 4.00, 3.52) | (16.45, 1.24, -0.55) → (16.45, 1.24, -0.55) | 17° → 19° |
-| 49 | (-12.82, 3.05, 14.71) → (-13.32, 3.05, 14.01) | (-15.00, 1.65, -1.95) → (-15.00, 1.65, -1.95) | 7° → 6° |
+| 49 | (-9.99, 3.40, 14.96) → (-10.61, 3.40, 14.31) | (-14.85, 1.65, -1.95) → (-14.85, 1.65, -1.95) | 16° → 15° |
 | 50 | (-15.42, 4.00, 2.74) → (-15.49, 4.00, 2.65) | (-15.00, 1.24, -0.73) → (-15.00, 1.24, -0.73) | -7° → -8° |
-| 51 | (-8.22, 2.65, 7.26) → (-7.59, 2.65, 6.33) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | 29° → 34° |
+| 51 | (-7.66, 2.65, 6.58) → (-7.12, 2.65, 5.62) | (-13.25, 1.65, -1.95) → (-13.25, 1.65, -1.95) | 33° → 39° |
 | 52 | (-8.16, 2.65, 4.48) → (-7.80, 2.65, 3.67) | (-13.25, 1.75, -1.95) → (-13.25, 1.75, -1.95) | 38° → 44° |
 
 ## Effect cue sheet
@@ -175,8 +175,6 @@ Times are approximate preview cues, not word-level sync. Some are symbolic; samp
 
 | Time | Beat | Action | External sound |
 |---|---|---|---|
-| 0:00.3 | 1 | hook | ui-pluck-1 |
-| 0:01.1 | 1 | hook | ui-pluck-2 |
 | 0:03.7 | 2 | overExplain | ui-pluck-1 |
 | 0:05.5 | 2 | overExplain | ui-pluck-2 |
 | 0:14.4 | 4 | question | whoosh-phaser-down-1 |

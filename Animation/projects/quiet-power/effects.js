@@ -20,7 +20,7 @@ export function buildCues(shots){
   const add=(fraction,type)=>cues.push({time:shot.beatStart+d*fraction,type,beat:shot.beatIndex,action:a});
   if(prevPlace&&prevPlace!==shot.place)add(.015,shot.beatIndex%2?'swishSoft':'swish');
   prevPlace=shot.place;
-  if(['hook','overExplain','noise','interrupt'].includes(a)){
+  if(['overExplain','noise','interrupt'].includes(a)){
    add(.12,'popLight');add(.38,'pop');if(a==='interrupt')add(.58,'drop');
   }else if(['clarity','clearAnswer','solution','agree','choice'].includes(a)){
    add(.27,a==='solution'?'paper':a==='choice'?'tick':'chime');
@@ -89,7 +89,7 @@ export function drawVisualEffects(ctx,shot,t,anchors){
   let pulse=(p*2)%1;ctx.strokeStyle='#f8e4ad';ctx.lineWidth=2;ctx.globalAlpha*=1-pulse;
   ctx.beginPath();ctx.arc(x,y,21+pulse*23,-1.0,.8);ctx.stroke();ctx.beginPath();ctx.arc(x,y,25+pulse*23,2.15,3.8);ctx.stroke();
   ctx.globalAlpha=fade*.65*(1-pulse);ctx.fillStyle='#ffe8bd';star(ctx,x+28+pulse*15,y-24,4,p);
- }else if(['hook','overExplain','noise','interrupt'].includes(a)){
+ }else if(['overExplain','noise','interrupt'].includes(a)){
   ctx.strokeStyle='#ffe8c8';ctx.lineWidth=3;for(let i=0;i<3;i++){let yy=y+(i-1)*11;let len=8+8*Math.max(0,Math.sin(p*10+i));ctx.beginPath();ctx.moveTo(x-10,yy);ctx.lineTo(x-10+len,yy-3);ctx.stroke()}
  }else if(['think','question'].includes(a)){
   ctx.fillStyle='#fff0bf';for(let i=0;i<3;i++){let s=Math.max(0,Math.min(1,(p-i*.09)*5));ctx.beginPath();ctx.arc(x+side*i*11,y-i*10,(2+i)*s,0,Math.PI*2);ctx.fill()}

@@ -15,6 +15,32 @@ const scene=new THREE.Scene();buildWorld(scene);scene.fog=new THREE.Fog(0xb1a59a
 const stage=createStaging(scene),camera=new THREE.PerspectiveCamera(34,canvas.width/canvas.height,.1,200);
 const audio=document.querySelector('#audio'),seek=document.querySelector('#seek'),button=document.querySelector('#play');
 const clock=document.querySelector('#clock'),list=document.querySelector('#shots'),status=document.querySelector('#status');seek.max=manifest.duration;
+// Fetch the complete file rather than relying on browser media range requests
+// through the preview proxy. The release is a fallback if local media is absent.
+const releaseAudio='https://github.com/ShivAyushNITGoa/Books/releases/download/quiet-power-hi-vo/narration-1.15x.mp3';
+const audioHelp=document.querySelector('#audioHelp');let audioUrl=null,audioLoad=null,audioGeneration=0;
+function setAudioBlob(blob){
+ if(!blob.size)throw Error('empty audio file');
+ const previous=audioUrl;audioUrl=URL.createObjectURL(blob);audio.src=audioUrl;audio.load();if(previous)URL.revokeObjectURL(previous);
+ audioHelp.hidden=true;status.classList.remove('error');status.textContent='Narration ready. Press play.';
+}
+async function loadNarration(){
+ if(audioLoad)return audioLoad;
+ status.textContent='Loading narration…';audioHelp.hidden=true;const generation=++audioGeneration;
+ audioLoad=(async()=>{
+  for(const url of ['./media/narration-1.15x.mp3',releaseAudio])try{
+   const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+   const blob=await r.blob();if(blob.size<100000)throw Error('audio file incomplete');if(generation!==audioGeneration)return !!audio.src;setAudioBlob(blob);return true;
+  }catch(e){console.warn('Narration source unavailable',url,e.message)}
+  if(generation!==audioGeneration)return !!audio.src;
+  audioHelp.hidden=false;status.textContent='Narration could not be loaded. Retry or choose the MP3 below.';status.classList.add('error');return false;
+ })();
+ try{return await audioLoad}finally{audioLoad=null}
+}
+document.querySelector('#retryAudio').addEventListener('click',()=>loadNarration());
+document.querySelector('#audioFile').addEventListener('change',e=>{const file=e.target.files[0];if(file){audioGeneration++;setAudioBlob(file)}});
+loadNarration();
+
 const format=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 const entries=shots.map((shot,index)=>{
  const element=document.createElement('button');element.className='shot';element.type='button';
@@ -67,9 +93,9 @@ function paint(time){
 seek.addEventListener('input',()=>{dragging=true;paint(Number(seek.value))});seek.addEventListener('change',()=>{audio.currentTime=Number(seek.value);dragging=false});
 button.addEventListener('click',async()=>{if(audio.paused){
  try{if(sfxOn)await unlockEffects()}catch(e){sfxOn=false;effects.setEnabled(false);fxButton.textContent='SFX off';fxButton.setAttribute('aria-pressed','false');status.textContent='Sound effects unavailable: '+e.message;status.classList.add('error')}
- try{effects.reset(audio.currentTime);await audio.play()}catch(e){status.textContent='Narration unavailable: '+e.message;status.classList.add('error')}
+ try{if(!audio.src&&!await loadNarration())return;effects.reset(audio.currentTime);await audio.play()}catch(e){status.textContent='Narration could not play: '+e.message;status.classList.add('error');audioHelp.hidden=false}
  }else audio.pause()});
 audio.addEventListener('seeking',()=>effects.reset());audio.addEventListener('seeked',()=>effects.reset(audio.currentTime));
-audio.addEventListener('play',()=>button.textContent='Pause');audio.addEventListener('pause',()=>{button.textContent='Play';effects.reset(audio.currentTime)});audio.addEventListener('error',()=>{status.textContent='Preview audio is missing or cannot be loaded.';status.classList.add('error')});audio.addEventListener('ended',()=>{button.textContent='Play';paint(manifest.duration-.001)});
+audio.addEventListener('play',()=>button.textContent='Pause');audio.addEventListener('pause',()=>{button.textContent='Play';effects.reset(audio.currentTime)});audio.addEventListener('error',()=>{status.textContent='This browser could not decode the narration. Retry or select the MP3 below.';status.classList.add('error');audioHelp.hidden=false});audio.addEventListener('ended',()=>{button.textContent='Play';paint(manifest.duration-.001)});
 let last=0;function tick(now){if(!audio.paused&&!dragging&&now-last>50){effects.advance(audio.currentTime);paint(audio.currentTime);last=now}requestAnimationFrame(tick)}
 paint(0);requestAnimationFrame(tick);window.quietPreview={paint,shots,manifest,scene,camera,effects,stage};window.ready=true;
