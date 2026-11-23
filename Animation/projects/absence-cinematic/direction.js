@@ -50,17 +50,36 @@ export const SHOTS = {
   loop: [S(0,6.9,270,480,1)],
 };
 
+// Yaw is a real perspective-camera angle. Paired values define a gentle move
+// during each setup; cuts jump between intentionally different vantage points.
+const ANGLES = {
+ taken:[[0,0],[-.11,-.055],[.11,.055],[-.035,.03]],
+ message:[[-.08,-.02],[.04,-.04],[.08,.02]],
+ absence:[[-.10,-.04],[-.04,.07],[.10,.04]],
+ scarcity:[[0,.04]],constant:[[-.06,.04],[.09,.02],[-.08,-.02]],
+ cafe:[[-.12,-.06],[.12,.06]],initiate:[[-.08,-.02],[.11,.04],[-.08,.03]],
+ habit:[[-.08,.07],[.10,.03]],busy:[[-.08,-.02],[.08,.03]],
+ empty:[[.09,.03]],difference:[[0,.035]],valuing:[[.08,.02],[-.1,-.04]],
+ convenience:[[.10,.04],[-.05,.05]],needs:[[-.035,.035],[.04,-.04]],
+ behaviour:[[-.07,.04],[.11,.04],[-.11,-.04]],boundaries:[[-.12,-.05],[.12,.05]],
+ pattern:[[-.08,.05],[.10,.03],[-.10,-.03]],nogames:[[-.08,.02],[.08,.02]],
+ time:[[-.08,.02],[.08,.02]],life:[[-.06,.02],[.07,.02],[-.08,.04]],
+ mutual:[[-.11,-.04],[.11,.04],[-.06,.06]],worth:[[-.09,.08]],
+ question:[[-.025,.025]],loop:[[0,0]],
+};
+
 const smooth = x => { x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
 const lerp = (a,b,t) => a+(b-a)*t;
 export function shotFor(scene, t) {
   const shots=SHOTS[scene];
   if (!shots) throw new Error(`Missing shot plan for ${scene}`);
-  const shot=shots.find(s=>t>=s.start && t<s.end) || shots[shots.length-1];
+  const shot=(shots.find(s=>t>=s.start && t<s.end)) || shots[shots.length-1];
+  const angle=ANGLES[scene][shots.indexOf(shot)];
   const p=smooth((t-shot.start)/(shot.end-shot.start));
   const z=lerp(shot.z,shot.ez,p);
   const x=Math.max(270/z,Math.min(540-270/z,lerp(shot.x,shot.ex,p)));
   const y=Math.max(480/z,Math.min(960-480/z,lerp(shot.y,shot.ey,p)));
-  return {x,y,z,foreground:shot.foreground,progress:p};
+  return {x,y,z,yaw:lerp(angle[0],angle[1],p),foreground:shot.foreground,progress:p};
 }
 
 /* Foreground silhouettes suggest an over-the-shoulder setup. The heads are

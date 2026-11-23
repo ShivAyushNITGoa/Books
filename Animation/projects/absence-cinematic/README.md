@@ -1,8 +1,8 @@
 # Absence — cinematic edit (work in progress)
 
-This is a separate experimental rebuild of the reference-inspired illustrated project. It retains the same narration, story and 24 scene structure, but adds an explicit 52-setup editorial camera plan, reaction framing, cutaways, tracking/push moves, foreground silhouettes and a shared stick-figure rig with articulated arms and legs, simple expressive faces, charcoal/olive identity accents and stubble on B. Authored acting cues cover the ignored conversation, phone tapping, A withdrawing, B noticing the empty seat, the file handoff and a boundary gesture. The workroom, living room, café, office, park and scarcity laboratory remain distinct. Seven bilingual concept overlays, score and selective effects remain.
+This is a separate experimental rebuild of the reference-inspired illustrated project. It retains the same narration, story and 24 scene structure, but adds an explicit 52-setup editorial camera plan, reaction framing, cutaways, tracking/push moves, foreground silhouettes, seven additional hand-drawn locations, a perspective WebGL camera and a shared stick-figure rig with articulated arms and legs, simple expressive faces, charcoal/olive identity accents and stubble on B. Authored acting cues cover the ignored conversation, phone tapping, A withdrawing, B noticing the empty seat, the file handoff and a boundary gesture. The workroom, living room, café, office, park and scarcity laboratory remain distinct; rooftop, garden, waterside, sunroom, library, studio and promenade scenes reduce repetition while selected story-critical locations recur for continuity. Seven bilingual concept overlays, score and selective effects remain.
 
-**Current limitations:** This is still a layered 2D/2.5D cartoon, not a physically modeled set or a professional live-action-style film. Camera angles are simulated by reframing and foreground shapes, not genuine 3D perspective changes. Characters still face mostly forward and some actions are simplified; procedural mouth movements are not lip-synced. This is a work-in-progress edit, not a claim that the requested cinematic direction has been fully achieved. The source scene boundaries are approximate and have not been verified word by word against the narration.
+**Current limitations:** This is still a layered 2D/2.5D cartoon, not a physically modeled set or a professional live-action-style film. The camera translates and yaws in 3D, projecting the set and performer canvases at different depths for perspective and parallax. The set and people are flat planes, not individually modelled 3D geometry, so the camera cannot orbit behind them; furniture and characters do not have true 3D occlusion. Characters still face mostly forward and some actions are simplified; procedural mouth movements are not lip-synced. This is a work-in-progress edit, not a claim that the requested cinematic direction has been fully achieved. The source scene boundaries are approximate and have not been verified word by word against the narration.
 
 ## Narration and timing
 
@@ -16,6 +16,7 @@ Dependencies: Node packages in `editing/three-demo` (`npm ci`), and Python packa
 python3 Animation/projects/absence-cinematic/sfx_mix.py
 node Animation/projects/absence-cinematic/check-direction.mjs
 node Animation/projects/absence-cinematic/check-acting.mjs
+node Animation/projects/absence-cinematic/check-depth.mjs
 node Animation/projects/absence-cinematic/render.mjs --stills
 node Animation/projects/absence-cinematic/check-loop.mjs
 node Animation/projects/absence-cinematic/check-performance.mjs
@@ -24,4 +25,4 @@ node Animation/projects/absence-cinematic/render.mjs
 python3 Animation/projects/absence-cinematic/qa.py
 ```
 
-`preview.html` is the interactive source player, not an encoded video or render-progress screen. Output media is ignored. The native 1080×1920 / 30 fps benchmark processed 30 frames in 13.440 seconds with zero browser errors; estimate ~28.9 minutes for a complete render. 38 stills and the first/last source frame check passed. An encode must still pass `qa.py` and visual review before distribution.
+`preview.html` is the interactive source player, not an encoded video or render-progress screen. Output media is ignored. The native 1080×1920 / 30 fps benchmark processed 30 frames in 19.918 seconds with zero browser errors; estimate ~42.8 minutes for a complete render. 38 stills and the first/last source frame check passed. A browser-level depth test measured a 40-pixel background displacement while the foreground test marker stayed fixed when the camera yaw changed. An encode must still pass `qa.py` and visual review before distribution.

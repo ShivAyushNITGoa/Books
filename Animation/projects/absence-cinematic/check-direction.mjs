@@ -16,6 +16,7 @@ for (const [scene,shots] of Object.entries(SHOTS)) {
   for(const t of [s.start,(s.start+s.end)/2,s.end-1e-6]) {
    const camera=shotFor(scene,t);
    assert(camera.z>=1 && Number.isFinite(camera.x) && Number.isFinite(camera.y));
+   assert(Number.isFinite(camera.yaw) && Math.abs(camera.yaw)<=.15,`${scene}: unsafe yaw`);
    assert(camera.x*camera.z>=270-1e-6 && (540-camera.x)*camera.z>=270-1e-6);
    assert(camera.y*camera.z>=480-1e-6 && (960-camera.y)*camera.z>=480-1e-6);
   }

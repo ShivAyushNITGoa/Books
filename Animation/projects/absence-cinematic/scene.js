@@ -1,10 +1,17 @@
 /* Reference-informed storybook stickfigure animation: layered canvas, perspective sets and editorial cuts. */
 import {drawRoomDetails, drawScarcityLab} from './world-details.js';
 import {shotFor, foreground, grade} from './direction.js';
+import {createDepthCamera} from './depth-camera.js';
+import {drawLocation} from './locations.js';
 import {drawStickFigure} from './stick-figures.js';
 import {openingA, openingB, noticingB, texting, handoff, boundaryA, listeningB} from './acting.js';
 const canvas=document.querySelector('#c');canvas.width=1080;canvas.height=1920;
-const c=canvas.getContext('2d',{alpha:false});
+const display=canvas.getContext('2d',{alpha:false});
+const backCanvas=document.createElement('canvas'),actorCanvas=document.createElement('canvas');
+for(const layer of [backCanvas,actorCanvas]){layer.width=1080;layer.height=1920;}
+const background=backCanvas.getContext('2d'),actors=actorCanvas.getContext('2d');
+const depthCamera=createDepthCamera(1080,1920);
+let c=display;
 await document.fonts.load('700 32px NotoDeva');await document.fonts.ready;
 const P={ink:'#211e20',line:'#312b2b',dark:'#251f25',burg:'#542a33',burg2:'#73404a',wine:'#3a252c',gold:'#d2aa72',cream:'#eedbc0',paper:'#f7e9d1',skinA:'#ba896d',skinB:'#ab7a5f',shirtA:'#394046',shirtB:'#66634c'};
 let frameTime=0,sceneId="",sceneU=0,depthMotion=0;
@@ -96,9 +103,17 @@ function abstract(){R(0,0,540,960,'#2d2328');R(35,70,470,730,'#74505a',10);R(40,
 
 // Environments are separate painted depth planes. Camera drift creates modest parallax
 // against the independently positioned character and prop rig (not full 3D geometry).
-function backPlane(draw){c.save();c.translate(270+depthMotion*3.2,480-depthMotion*.7);c.scale(1.018,1.018);c.translate(-270,-480);draw();let shade=c.createRadialGradient(245,450,160,270,460,650);shade.addColorStop(0,'#f0ca9408');shade.addColorStop(1,'#140d153a');R(-5,-5,550,970,shade);c.restore()}
+function backPlane(draw){
+ const previous=c;c=background;
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,1080,1920);
+ c.setTransform(2,0,0,2,0,0);
+ draw();
+ let shade=c.createRadialGradient(245,450,160,270,460,650);shade.addColorStop(0,'#f0ca9408');shade.addColorStop(1,'#140d153a');R(-5,-5,550,970,shade);
+ c=previous;
+}
 const livingBack=living,workroomBack=workroom,cafeBack=cafe,officeBack=office,parkBack=park,abstractBack=abstract;
 living=()=>backPlane(livingBack);workroom=()=>backPlane(workroomBack);cafe=()=>backPlane(cafeBack);office=()=>backPlane(officeBack);park=()=>backPlane(parkBack);abstract=()=>backPlane(abstractBack);
+function place(name){backPlane(()=>drawLocation(c,name))}
 
 function clock(x,y,time=0){C(x,y,26,'#c5a572');C(x,y,22,'#3b3030');for(let i=0;i<12;i++){let a=i*Math.PI/6;C(x+18*Math.sin(a),y-18*Math.cos(a),1.2,'#e5d4b5')}L(x,y,x+13*Math.sin(time),y-13*Math.cos(time),'#e4d4b6',2);L(x,y,x+8*Math.sin(time*.13+.8),y-8*Math.cos(time*.13+.8),'#e4d4b6',3);C(x,y,2,'#e4d4b6')}
 function bigPhone(x,y,scale=1,notice=false){c.save();c.translate(x,y);c.scale(scale,scale);R(-63,-118,126,236,'#171a1c',18);R(-55,-104,110,205,'#c1c8bc',10);R(-18,-111,36,5,'#6a7270',3);R(-43,-75,78,16,'#a3b1a8',5);R(-43,-45,65,25,'#e0ddc9',6);R(-22,-10,65,25,'#d4bc8d',6);if(notice){R(-47,28,94,32,'#e8d7b7',8);C(-36,44,5,'#bb966b');L(-26,42,30,42,'#b5a68e',3);L(-26,48,13,48,'#c2b69f',2)}c.restore()}
@@ -132,24 +147,24 @@ function drawScene(id,u,d){let q,cut;
  case 'taken':roomPair(u,'opening');break;
  case 'message':if(u<2.5){workroom();person(265,785,'A',texting(u));}else if(u<5.7){living();bigPhone(275,460,1.18,true);clock(450,180,(u-2.5)*2);person(420,750,'B',{sit:true,prop:'phone',R:[5,-145],look:-3,scale:.65});}else{workroom();worker(u);phone(390,662,false);clock(445,170,u*.4)}break;
  case 'absence':roomPair(u,u<5.1?'leaving':'empty');break;
- case 'scarcity':drawScarcityLab(c,u);break;
+ case 'scarcity':backPlane(()=>drawScarcityLab(c,u));break;
  case 'constant':if(u<2.7){cafe();talkB(390,760,{sit:true,time:u});person(150,760,'A',{sit:true,look:3});}else if(u<5.4){office();person(184,766,'A',{R:[75,-150],look:3});person(320,766,'B',{prop:'file',R:[-56,-145],look:-3});}else{workroom();person(260,778,'A',{prop:'phone',R:[10,-150],L:[-5,-150]});thought(415,390,'phone')}break;
- case 'cafe':cafe();person(140,760,'A',{sit:true,speaking:u<2.8,R:[68,-150+8*Math.sin(u*2)],look:3,mood:'sad'});person(398,760,'B',{sit:true,prop:'phone',R:[10,-150],look:-2});break;
- case 'initiate':if(u<1.7){workroom();person(260,782,'A',texting(u));}else if(u<3.3){cafe();talkB(390,760,{sit:true,time:u});person(140,760,'A',{sit:true,look:3});}else{office();person(180,765,'A',{R:[75,-150]});person(320,765,'B',{prop:'file',R:[-55,-150]})}break;
+ case 'cafe':place('rooftop');person(140,760,'A',{sit:true,speaking:u<2.8,R:[68,-150+8*Math.sin(u*2)],look:3,mood:'sad'});person(398,760,'B',{sit:true,prop:'phone',R:[10,-150],look:-2});break;
+ case 'initiate':if(u<1.7){workroom();person(260,782,'A',texting(u));}else if(u<3.3){place('garden');talkB(390,760,{sit:true,time:u});person(140,760,'A',{sit:true,look:3});}else{office();person(180,765,'A',{R:[75,-150]});person(320,765,'B',{prop:'file',R:[-55,-150]})}break;
  case 'habit':{office();let p=handoff(u);person(p.ax,765,'A',p.A);person(p.bx,765,'B',p.B);if(p.showFile){file(p.fileX,p.fileY);C(p.fileX-13,618,5,'#201d20')}break;}
  case 'busy':workroom();worker(u);phone(390,662,u>1);break;
  case 'empty':roomPair(u,'empty');break;
  case 'difference':abstract();R(266,180,8,510,'#c8a978');person(150,745,'A',{scale:.72,look:3});talkB(230,745,{scale:.72,time:u});person(350,745,'A',{scale:.72,mood:'sad',look:3});person(430,745,'B',{scale:.72,prop:'file',R:[-60,-140],look:-3});label('?',270,340,40,'#e0c291');break;
- case 'valuing':if(u<1.8){living();person(350,735,'B',{sit:true,prop:'phone',R:[10,-145],look:-2});thought(160,390,'heart',ramp(u,.4,1));}else{cafe();talkB(400,760,{sit:true,time:u});person(140,760,'A',{sit:true,look:3,mood:'sad'});}break;
- case 'convenience':office();person(345,770,'B',{prop:'phone',R:[10,-155],look:-2});file(205,657);if(u>1&&u<3.5)thought(140,390,u<2?'file':u<2.8?'heart':'phone',.9);break;
+ case 'valuing':if(u<1.8){living();person(350,735,'B',{sit:true,prop:'phone',R:[10,-145],look:-2});thought(160,390,'heart',ramp(u,.4,1));}else{place('sunroom');talkB(400,760,{sit:true,time:u});person(140,760,'A',{sit:true,look:3,mood:'sad'});}break;
+ case 'convenience':place('studio');person(345,770,'B',{prop:'phone',R:[10,-155],look:-2});file(205,657);if(u>1&&u<3.5)thought(140,390,u<2?'file':u<2.8?'heart':'phone',.9);break;
  case 'needs':abstract();person(130,755,'A',{mood:'sad',look:3,scale:.95});person(396,755,'B',{L:[-80,-175],look:-3,scale:.95});if(u>.2)eyeIcon(205,285);if(u>1.6)handIcon(275,285);if(u>3)clock(345,285,u*.3);L(270,410,270,700,'#b89d7455',3);break;
- case 'behaviour':cafe();person(145,760,'A',{sit:true,look:3,mood:'neutral'});q=ramp(u,.2,1.4);if(u<1.3)person(470-70*q,760,'B',{sit:ramp(u,.8,1.3),moving:u<.8,walk:u*8,look:-3,mood:'neutral'});else if(u>3.4)person(400,760,'B',{sit:true,L:[-75,-142],look:-3,mood:'neutral'});else talkB(400,760,{sit:true,time:u,look:-3});break;
- case 'boundaries':cafe();person(140,760,'A',boundaryA(u));person(400,760,'B',listeningB(u));break;
- case 'pattern':cut=Math.floor(u/2.55)%3;office();person(185,765,'A',{R:cut===1?[60,-155]:[70,-147],look:3,mood:cut===2?'sad':undefined});person(320,765,'B',{prop:cut!==1?'file':'phone',R:cut!==1?[-55,-147]:[15,-150],look:cut===1?0:-3});break;
- case 'nogames':workroom();worker(u,u>4.1);if(u<=4.1)phone(390,662,u>1);break;
- case 'time':workroom();worker(u,u>4.6);if(u<=4.6)phone(390,662,u>1&&u<4);clock(455,200,u*.5);break;
- case 'life':if(u<1.5){workroom();person(265,785,'A',{prop:'book',L:[-5,-150],R:[18,-150]});}else if(u<3){office();person(265,785,'A',{R:[-25,-150+4*Math.sin(u*7)]});}else{park();person(210+90*ramp(u,3,4.5),785,'A',{moving:true,walk:u*8,look:3})}break;
- case 'mutual':if(u<3.7){cafe();if(u<1.8){talkA(140,760,{sit:true,time:u});person(400,760,'B',{sit:true,look:-3})}else{person(140,760,'A',{sit:true,look:3});talkB(400,760,{sit:true,time:u})}}else{park();let z=80*ramp(u,3.7,5.3);person(155+z,785,'A',{moving:true,walk:u*8,look:3});person(370+z,785,'B',{moving:true,walk:u*8,look:-3})}break;
+ case 'behaviour':place('waterside');person(145,760,'A',{sit:true,look:3,mood:'neutral'});q=ramp(u,.2,1.4);if(u<1.3)person(470-70*q,760,'B',{sit:ramp(u,.8,1.3),moving:u<.8,walk:u*8,look:-3,mood:'neutral'});else if(u>3.4)person(400,760,'B',{sit:true,L:[-75,-142],look:-3,mood:'neutral'});else talkB(400,760,{sit:true,time:u,look:-3});break;
+ case 'boundaries':place('garden');person(140,760,'A',boundaryA(u));person(400,760,'B',listeningB(u));break;
+ case 'pattern':cut=Math.floor(u/2.55)%3;place('studio');person(185,765,'A',{R:cut===1?[60,-155]:[70,-147],look:3,mood:cut===2?'sad':undefined});person(320,765,'B',{prop:cut!==1?'file':'phone',R:cut!==1?[-55,-147]:[15,-150],look:cut===1?0:-3});break;
+ case 'nogames':place('library');worker(u,u>4.1);if(u<=4.1)phone(390,662,u>1);break;
+ case 'time':place('studio');worker(u,u>4.6);if(u<=4.6)phone(390,662,u>1&&u<4);clock(455,200,u*.5);break;
+ case 'life':if(u<1.5){workroom();person(265,785,'A',{prop:'book',L:[-5,-150],R:[18,-150]});}else if(u<3){place('studio');person(265,785,'A',{R:[-25,-150+4*Math.sin(u*7)]});}else{park();person(210+90*ramp(u,3,4.5),785,'A',{moving:true,walk:u*8,look:3})}break;
+ case 'mutual':if(u<3.7){place('sunroom');if(u<1.8){talkA(140,760,{sit:true,time:u});person(400,760,'B',{sit:true,look:-3})}else{person(140,760,'A',{sit:true,look:3});talkB(400,760,{sit:true,time:u})}}else{place('promenade');let z=80*ramp(u,3.7,5.3);person(155+z,785,'A',{moving:true,walk:u*8,look:3});person(370+z,785,'B',{moving:true,walk:u*8,look:-3})}break;
  case 'worth':park();person(240+110*ramp(u,.4,4),785,'A',{moving:u<4,walk:u*8,look:3});person(95,745,'B',{scale:.58,look:3});break;
  case 'question':abstract();person(125,760,'A',{look:3});person(415,760,'B',{look:-3});q=ramp(u,2,5);heart(270-65*q,340,25,'#d19982');handIcon(270+65*q,340);break;
  case 'loop':if(u<5.2)roomPair(u,'leaving');else if(u<5.85)roomPair(u,'empty');else if(u<6.55){roomPair(u,'empty');c.save();c.globalAlpha=ramp(u,5.85,6.55);frameTime=0;roomPair(0,'opening');c.restore()}else{frameTime=0;roomPair(0,'opening')}break;
@@ -160,11 +175,13 @@ function render(outputTime){
  frameTime=t;
  let ch=timeline.find(v=>t>=v[0]&&t<v[1])||timeline.at(-1),[start,end,id]=ch,u=t-start,d=end-start;
  sceneId=id;sceneU=u;depthMotion=(id==='taken'||id==='loop')?0:Math.sin(Math.min(u,d)*.65);
- c.setTransform(2,0,0,2,0,0);R(0,0,540,960,'#2a2023');
- let shot=shotFor(id,u);
- c.save();c.translate(270,480);c.scale(shot.z,shot.z);c.translate(-shot.x,-shot.y);
- drawScene(id,u,d);c.restore();
- foreground(c,shot.foreground);grade(c);
+ // Render scenery and performers separately, then project both in 3D.
+ actors.setTransform(1,0,0,1,0,0);actors.clearRect(0,0,1080,1920);
+ c=actors;c.setTransform(2,0,0,2,0,0);
+ let shot=shotFor(id,u);drawScene(id,u,d);
+ c=display;c.setTransform(1,0,0,1,0,0);
+ c.drawImage(depthCamera.render(backCanvas,actorCanvas,shot),0,0);
+ c.setTransform(2,0,0,2,0,0);foreground(c,shot.foreground);grade(c);
  if(captions[id])caption(captions[id],Math.min(1,u/.35,(end-t)/.35));
 }
 window.setT=render;window.renderSafe=async t=>{render(t);return true};render(0);window.ready=true;
