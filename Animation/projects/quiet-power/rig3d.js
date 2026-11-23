@@ -36,6 +36,7 @@ export function createFigure(who){
  const sleeveL=outlinedSphere(root,0,0,0,.12,style.shirt,[1,1.15,.8]),sleeveR=outlinedSphere(root,0,0,0,.12,style.shirt,[1,1.15,.8]);
  const lf=outlinedSphere(root,0,0,0,.12,style.shoe,[1.15,.58,1.55]),rf=outlinedSphere(root,0,0,0,.12,style.shoe,[1.15,.58,1.55]);
  // A simple shaped garment gives each person a readable silhouette and identity.
+ const pelvis=outlinedSphere(root,0,0,0,.16,INK,[1.4,1,.8]);
  const body=new THREE.Group();root.add(body);
  const garment=new THREE.CylinderGeometry(.27,.38,.78,24,1);
  const rim=new THREE.Mesh(garment,mat(INK,THREE.BackSide));rim.scale.set(1.08,1.07,1.13);body.add(rim);
@@ -98,15 +99,15 @@ export function createFigure(who){
  const smile=stroke(head,[[-.11,-.20,.486],[-.05,-.235,.50],[.05,-.235,.50],[.11,-.20,.486]],INK,.012);
  const neutral=stroke(head,[[-.075,-.22,.492],[0,-.225,.503],[.075,-.22,.492]],INK,.011);
  const device=new THREE.Group();root.add(device);block(device,0,0,0,.29,.49,.07,INK);block(device,0,0,.04,.245,.42,.015,0xd8f3e8);block(device,0,.13,.05,.15,.015,.01,0x6a99a2);device.visible=false;
- root.userData={who,nodes:{body,neck,leftUpper,leftLower,rightUpper,rightLower,leftThigh,leftShin,rightThigh,rightShin,lh,rh,lf,rf,cuffL,cuffR,sleeveL,sleeveR,head,eyes,brows,mouth,mouthShape,tongue,smile,neutral,device}};return root;
+ root.userData={who,nodes:{body,neck,leftUpper,leftLower,rightUpper,rightLower,leftThigh,leftShin,rightThigh,rightShin,lh,rh,lf,rf,pelvis,cuffL,cuffR,sleeveL,sleeveR,head,eyes,brows,mouth,mouthShape,tongue,smile,neutral,device}};return root;
 }
 function point(mesh,p){mesh.position.set(...p)}
-export function poseFigure(root,{time=0,talk=false,listen=false,sit=false,phone=false,pointing=false,thinking=false,walking=false,boundary=false,look=0,viewAngle=0}={}){
+export function poseFigure(root,{time=0,talk=false,listen=false,sit=false,phone=false,phoneLower=0,pointing=false,thinking=false,walking=false,boundary=false,look=0,viewAngle=0}={}){
  const n=root.userData.nodes,who=root.userData.who,drop=sit?.38:0;
  const hip=[0,1.12-drop,0],neckBase=[0,2.2-drop,0],headPos=[0,2.73-drop,0];
  const bounce=walking?Math.abs(Math.sin(time*7))*.045:Math.sin(time*1.3+(who==='A'?0:1))*.016;
  hip[1]+=bounce;neckBase[1]+=bounce;headPos[1]+=bounce;
- n.body.position.set(0,1.67-drop+bounce,0);placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
+ point(n.pelvis,[0,hip[1]+.08,0]);n.body.position.set(0,1.67-drop+bounce,0);placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
  n.head.position.set(...headPos);n.head.rotation.z=(thinking?-.12:listen?.06:0)+.025*Math.sin(time*1.8+(who==='A'?0:1));
  n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.65))+look*.06;
  const blink=Math.sin(time*.8+(who==='A'?0:who==='B'?2:4))>.993?.12:1;
@@ -124,7 +125,7 @@ export function poseFigure(root,{time=0,talk=false,listen=false,sit=false,phone=
  if(pointing)r=[.92,1.93-drop+bounce,.35];
  if(thinking)r=[.25,2.25-drop+bounce,.47];
  if(boundary)r=[.80,1.88-drop+bounce,.30];
- if(phone){r=[.22,1.72-drop+bounce,.4];l=[-.12+.04*Math.sin(time*6),1.7-drop+bounce,.37]}
+ if(phone){const down=Math.max(0,Math.min(1,phoneLower));r=[.22+.30*down,1.72-drop+bounce-.48*down,.4-.25*down];l=[-.12-.4*down+.04*Math.sin(time*6)*(1-down),1.7-drop+bounce-.40*down,.37-.36*down]}
  const elbow=(s,h,side)=>[(s[0]+h[0])*.5+side*.10,(s[1]+h[1])*.5-.12,(s[2]+h[2])*.5];
  const le=elbow(ls,l,-1),re=elbow(rs,r,1);
  point(n.sleeveL,ls);point(n.sleeveR,rs);

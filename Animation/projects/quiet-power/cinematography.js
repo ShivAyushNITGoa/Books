@@ -37,7 +37,8 @@ export function cameraPose(shot,time){
  if(groupFocus&&!shot.angle)baseDist=16;
  if(groupFocus&&shot.angle)baseDist=8.8;
  const distance=baseDist*(shot.angle?.94:1.04)*(1-.06*p);
- const targetX=cx+targetOffset,targetY=1.75+(shot.beatIndex%5===0?.15:0),targetZ=cz+(solo?.15:-.55);
+ const seated=['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','solution','agree','homeTalk','reply'].includes(action);
+ const targetX=cx+targetOffset,targetY=1.75+(shot.beatIndex%5===0?.15:0),targetZ=cz+(seated?(shot.place==='home'?-2.1:-1.95):.15);
  const elevation=shot.angle?(shot.beatIndex%4===0?3.35:2.25):(2.55+(shot.beatIndex%3)*.25);
  return {position:[targetX+Math.sin(angle)*distance,elevation,targetZ+Math.cos(angle)*distance],
   target:[targetX,targetY,targetZ],angle,distance,progress:p};

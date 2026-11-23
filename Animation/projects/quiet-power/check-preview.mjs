@@ -10,7 +10,7 @@ const req=createRequire(path.resolve(here,'../../../editing/three-demo/render.mj
 const pkg=req('@sparticuz/chromium').default??req('@sparticuz/chromium'),{chromium}=req('playwright-core');
 process.env.LD_LIBRARY_PATH='/tmp/tv12-chromium-libs/lib:'+(process.env.LD_LIBRARY_PATH||'');
 const sources=JSON.parse(await readFile(path.join(here,'sfx','sources.json'),'utf8'));
-assert.equal(sources.length,7);for(const asset of sources){assert.equal(asset.license,'CC0-1.0');assert.equal(asset.author,'Kenney');const data=await readFile(path.join(here,'sfx',asset.file));assert.equal(createHash('sha256').update(data).digest('hex'),asset.sha256);assert((await readFile(path.join(here,'sfx',asset.file.replace(/\.ogg$/,'.mp3')))).length>0)}
+assert.equal(sources.length,19);for(const asset of sources){assert.equal(asset.license,'CC0-1.0');assert.equal(asset.author,'Kenney');const data=await readFile(path.join(here,'sfx',asset.file));assert.equal(createHash('sha256').update(data).digest('hex'),asset.sha256);assert((await readFile(path.join(here,'sfx',asset.file.replace(/\.ogg$/,'.mp3')))).length>0)}
 const server=await serve({port:0,entry:'/projects/quiet-power/preview.html',threeFiles:true});let browser;
 try{
  browser=await chromium.launch({executablePath:await pkg.executablePath(),headless:true,args:[...pkg.args,'--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
@@ -31,7 +31,7 @@ try{
  assert(Math.abs(jumped.time-jumped.expected)<.2);assert.equal(jumped.active,1);
  assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'true');
  await page.locator('#play').click();await page.waitForFunction(()=>!document.querySelector('audio').paused,{}, {timeout:15000});
- await page.waitForTimeout(1200);assert.equal(await page.evaluate(()=>window.quietPreview.effects.loaded),7);assert((await page.evaluate(()=>window.quietPreview.effects.triggered))>0);
+ await page.waitForTimeout(1200);assert.equal(await page.evaluate(()=>window.quietPreview.effects.loaded),sources.length);assert((await page.evaluate(()=>window.quietPreview.effects.triggered))>0);assert((await page.evaluate(()=>window.quietPreview.effects.cueTypes.length))>=16);
  await page.locator('#effects').click();assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'false');
  const muted=await page.evaluate(()=>{const fx=window.quietPreview.effects,before=fx.triggered;fx.reset(0);fx.advance(.2);return [before,fx.triggered]});assert.equal(muted[0],muted[1]);
  await page.locator('#play').click();assert(await page.evaluate(()=>document.querySelector('audio').paused));

@@ -27,11 +27,11 @@ The 26 editorial beats in \`storyboard.js\` each receive two moving perspective 
 
 ## Audio and editorial timing
 
-Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is ${manifest.duration.toFixed(3)} seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, cut flashes and hand-drawn-style action accents. Seven external CC0 sound effects by Kenney (swishes, plucks, interface confirmations, a glass tap and a soft impact) follow approximate editorial cues. See \`sfx/README.md\` and \`sfx/sources.json\` for sources, hashes and transcodes. SFX are on by default and may be muted; there is no music or polished sound mix. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
+Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is ${manifest.duration.toFixed(3)} seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, cut flashes and hand-drawn-style action accents. Nineteen external CC0 sound effects by Kenney (varied swishes, plucks, questions, interface cues, glass taps, a short pizzicato and soft impacts) follow approximate editorial cues. See \`sfx/README.md\` and \`sfx/sources.json\` for sources, hashes and transcodes. SFX are on by default and may be muted; there is no music or polished sound mix. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
 
 ## Coverage shot list
 
-Direction descriptions below are editorial intentions, not claims of completed bespoke character animation; several actions still share procedural poses.
+Direction descriptions below are editorial intentions, not claims of completed bespoke character animation; several actions still share procedural poses. The central coworker is shown in the meeting master and hidden in close coverage to avoid distracting intersections.
 
 | # | Approximate time | Shot | Location | Direction and action | On-screen words |
 |---|---|---|---|---|---|

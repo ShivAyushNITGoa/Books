@@ -50,4 +50,4 @@ button.addEventListener('click',async()=>{if(audio.paused){
 audio.addEventListener('seeking',()=>effects.reset());audio.addEventListener('seeked',()=>effects.reset(audio.currentTime));
 audio.addEventListener('play',()=>button.textContent='Pause');audio.addEventListener('pause',()=>{button.textContent='Play';effects.reset(audio.currentTime)});audio.addEventListener('error',()=>{status.textContent='Preview audio is missing or cannot be loaded.';status.classList.add('error')});audio.addEventListener('ended',()=>{button.textContent='Play';paint(manifest.duration-.001)});
 let last=0;function tick(now){if(!audio.paused&&!dragging&&now-last>50){effects.advance(audio.currentTime);paint(audio.currentTime);last=now}requestAnimationFrame(tick)}
-paint(0);requestAnimationFrame(tick);window.quietPreview={paint,shots,manifest,scene,camera,effects};window.ready=true;
+paint(0);requestAnimationFrame(tick);window.quietPreview={paint,shots,manifest,scene,camera,effects,stage};window.ready=true;

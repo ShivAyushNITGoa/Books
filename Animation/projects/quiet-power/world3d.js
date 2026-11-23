@@ -67,8 +67,8 @@ function board(g,x,y,z){
 function room(scene,place,color){
  const [x,z]=LOCATIONS[place],g=new THREE.Group();g.position.set(x,0,z);scene.add(g);tiledFloor(g,12,10,place==='meeting'?0xb18c78:place==='studio'?0xb0a18d:0xa68d77);walls(g,color);return g;
 }
-function buildOffice(scene){let g=room(scene,'office',0x66969e);window3(g,-3.4,2.7,-4.85,3.1,2.5);window3(g,3.4,2.7,-4.85,3.1,2.5);framedPanel(g,0,3,-4.82,1.5,1.4,colors.paper);table(g,0,-.9,3.7,1.35);chair(g,-1.9,-.8);chair(g,1.9,-.8);shelf(g,4.65,1.65,-4.7);plant(g,-5,-3.6,.8);lamp(g,-4,-3);lamp(g,4,-3);door(g,-5.1,1.75,-4.81);decorateLocation(g,'office')}
-function buildMeeting(scene){let g=room(scene,'meeting',0xb87973);window3(g,-3.7,2.75,-4.85,2.5,2.4);board(g,1.8,2.7,-4.8);table(g,0,-.4,4.3,1.6);chair(g,-2.2,-.5);chair(g,2.2,-.5);chair(g,0,-2);plant(g,5,-3.5,.85);lamp(g,-4,-3);lamp(g,4,-3);door(g,-5.05,1.75,-4.82);decorateLocation(g,'meeting')}
+function buildOffice(scene){let g=room(scene,'office',0x66969e);window3(g,-3.4,2.7,-4.85,3.1,2.5);window3(g,3.4,2.7,-4.85,3.1,2.5);framedPanel(g,0,3,-4.82,1.5,1.4,colors.paper);table(g,0,-.9,3.7,1.35);chair(g,-1.75,-1.95);chair(g,1.75,-1.95);shelf(g,4.65,1.65,-4.7);plant(g,-5,-3.6,.8);lamp(g,-4,-3);lamp(g,4,-3);door(g,-5.1,1.75,-4.81);decorateLocation(g,'office')}
+function buildMeeting(scene){let g=room(scene,'meeting',0xb87973);window3(g,-3.7,2.75,-4.85,2.5,2.4);board(g,1.8,2.7,-4.8);table(g,0,-.4,4.3,1.6);chair(g,-1.75,-1.95);chair(g,1.75,-1.95);chair(g,0,-2.75);plant(g,5,-3.5,.85);lamp(g,-4,-3);lamp(g,4,-3);door(g,-5.05,1.75,-4.82);decorateLocation(g,'meeting')}
 function buildStudio(scene){let g=room(scene,'studio',0x8aa1a1);window3(g,-3.7,2.7,-4.85,3.5,2.5);board(g,2.35,2.65,-4.8);table(g,0,-.85,4.2,1.3);box(g,0,1.85,-1,1.8,1.15,.13,colors.ink);box(g,0,1.85,-.9,1.65,1,.05,0x93a8a0);shelf(g,4.9,1.7,-4.7);plant(g,-5,-3.3,.7);lamp(g,-4.5,-3);door(g,-5.1,1.75,-4.81);decorateLocation(g,'studio')}
 function buildCorridor(scene){
  const [x,z]=LOCATIONS.corridor,g=new THREE.Group();g.position.set(x,0,z);scene.add(g);tiledFloor(g,40,8,0x9a866e);
@@ -94,7 +94,7 @@ function buildOutdoor(scene,place){
  }else{
   walls(g,0xc78a7a,12,10);window3(g,-3.5,2.7,-4.85,3.5,2.5);framedPanel(g,2.3,2.8,-4.8,2.2,1.5,0xb69a7e);
   // Sofa in a home rather than another copy of the office.
-  box(g,0,.65,-2.5,4,.75,1.3,0x73554a);box(g,0,1.25,-3.03,4,1.2,.3,0xa07c6b);table(g,0,1.8,2.4,1);plant(g,4.9,-3.4,.75);lamp(g,-3,-1);
+  box(g,0,.38,-2.5,4,.70,1.3,0x73554a);box(g,0,1.25,-3.03,4,1.2,.3,0xa07c6b);table(g,0,1.8,2.4,1);plant(g,4.9,-3.4,.75);lamp(g,-3,-1);
  }
  decorateLocation(g,place);
 }

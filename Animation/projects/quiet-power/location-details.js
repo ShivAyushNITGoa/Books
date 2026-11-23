@@ -59,8 +59,8 @@ export function decorateLocation(g,place){
  }else if(place==='home'){
   // Domestic textiles, picture wall and shelf replace the office vocabulary.
   rug(g,0,1.5,4.8,2.3);art(g,2.4,2.85,-4.58,'landscape');clock(g,4.4,3.65,-4.65);
-  box(g,-1.2,1.1,-2.14,.7,.48,.20,palette.yellow);box(g,1.2,1.1,-2.14,.7,.48,.20,palette.blue);
-  for(let i=0;i<3;i++)box(g,1.2,1.11+(i-1)*.12,-2.02,.45,.025,.025,palette.paper,false);
+  box(g,-1.2,1.1,-2.72,.7,.48,.20,palette.yellow);box(g,1.2,1.1,-2.72,.7,.48,.20,palette.blue);
+  for(let i=0;i<3;i++)box(g,1.2,1.11+(i-1)*.12,-2.60,.45,.025,.025,palette.paper,false);
   books(g,.55,1.26,1.8);mug(g,-.6,1.65,palette.blue);
   box(g,-5,2.7,-4.62,.36,2.8,.15,0xd6ab83);box(g,-1.78,2.7,-4.62,.36,2.8,.15,0xd6ab83);
  }
