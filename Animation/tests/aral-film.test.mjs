@@ -23,7 +23,7 @@ test('Aral revision 4 alternates real scene setups, not merely shot names',()=>{
  for(let i=1;i<shots.length;i++)assert.notEqual(shots[i].scene,shots[i-1].scene);
  for(const scene of ['wreck','factory','river','cotton','delta','laboratory','home','fishing','spillway','regional','map-detail','lock','pan','ground-station','fish-market','reed-bed','canal-tree'])assert.ok(shots.some(s=>s.scene===scene));
 });
-test('Aral camera corridors stay finite, cover many viewpoints and move at a calmer half-speed',()=>{
+test('Aral camera corridors stay finite, cover many viewpoints and move with smooth, slow pacing',()=>{
  const poses=new Set(),speeds=[];
  for(const s of shots){
   for(let i=0;i<=24;i++){
@@ -32,14 +32,14 @@ test('Aral camera corridors stay finite, cover many viewpoints and move at a cal
   }
   if(!s.comparison){poses.add(JSON.stringify(s.from));speeds.push(Math.hypot(...s.to.map((v,i)=>v-s.from[i]))/(s.end-s.start));}
  }
- assert.ok(poses.size>=140);speeds.sort((a,b)=>a-b);assert.ok(speeds[0]>1.0);assert.ok(speeds[Math.floor(speeds.length/2)]>2.0);
+ assert.ok(poses.size>=140);speeds.sort((a,b)=>a-b);assert.ok(speeds[0]>0.5);assert.ok(speeds[Math.floor(speeds.length/2)]>1.2);
 });
 test('Aral five brief comparison anchors retain exact camera registration; other maps move',()=>{
  const anchors=shots.filter(s=>s.comparison);assert.deepEqual(anchors.map(s=>s.anchorYear),MAP_YEARS);
  for(const s of anchors){const c=cameraAt(s,(s.start+s.end)/2);assert.deepEqual(c.position,MAP_CAMERA.position);assert.deepEqual(c.target,MAP_CAMERA.target);assert.equal(mapState(s,s.start,n).year,s.anchorYear);}
  for(const s of shots.filter(s=>['map-detail','regional'].includes(s.scene)))assert.notDeepEqual(s.from,s.to);
 });
-test('Aral fast camera tracks never reverse into a pendulum',()=>{
+test('Aral smooth camera tracks never reverse into a pendulum',()=>{
  for(const s of shots.filter(s=>!s.comparison))for(let axis=0;axis<3;axis++){
   const delta=s.to[axis]-s.from[axis];if(!delta)continue;let previous=s.from[axis];
   for(let i=1;i<=40;i++){const v=cameraAt(s,s.start+(s.end-s.start)*i/40).position[axis];assert.ok((v-previous)*Math.sign(delta)>=-1e-8);previous=v;}

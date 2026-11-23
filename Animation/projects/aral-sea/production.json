@@ -1,7 +1,7 @@
 {
   "title": "The Ocean That Suddenly Started Disappearing",
   "project": "aral-sea",
-  "state": "revision-5-calmer-pacing-more-detail",
+  "state": "revision-6-smooth-slow-pacing",
   "aspect": "16:9",
   "fps": 24,
   "duration": 310.7916666666667,
@@ -31,7 +31,7 @@
   "fullVideoExportStarted": false,
   "fullVideoExportGate": "Live preview must be opened before any full video rendering; await user's next direction after review",
   "protectedProject": "Do not modify Carrington runtime or approved delivery",
-  "revision": 5,
+  "revision": 6,
   "cameraCorridors": 176,
   "maxShotFrames": 56,
   "maxShotSeconds": 2.3333333333333335,

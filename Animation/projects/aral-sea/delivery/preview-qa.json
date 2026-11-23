@@ -2,8 +2,8 @@
   "status": "PASS at recorded preview build",
   "fullVideoExportStarted": false,
   "duration": 310.7916666666667,
-  "revision": 4,
-  "revisionNote": "Further calmed camera pacing (corridor travel shrunk to 0.6x, ~2.3x slower than revision 3, not too fast); animated shader sea with waves/fresnel/specular; grounded floating laboratory bench objects; expanded detail across all 23 locations.",
+  "revision": 6,
+  "revisionNote": "Reduced camera speed further (SPEED_SCALE 0.4, ~2.9x slower than revision 3) and switched to smooth eased motion (monotonic smoothstep, natural accel/decel, no pendulum reversal); animated shader sea; grounded laboratory objects; rich detail across all 23 locations.",
   "shots": 151,
   "sceneCount": 23,
   "automated": {
@@ -32,8 +32,8 @@
       }
     ],
     "actualPlayback": {
-      "time": 51.505191,
-      "audio": 51.551579,
+      "time": 51.21026,
+      "audio": 51.544761,
       "paused": false,
       "duration": 310.791667
     },

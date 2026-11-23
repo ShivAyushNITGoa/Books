@@ -3,7 +3,7 @@ import {lensFor} from './lenses.js';
 // Revision 4: every shot is at most 56 frames / 2.333333s at 24 fps, and the
 // camera travels a shorter one-way distance so both visual change and speed
 // feel slower and calmer than revision 3.
-export const FPS=24,MAX_SHOT_FRAMES=56,SPEED_SCALE=.6;
+export const FPS=24,MAX_SHOT_FRAMES=56,SPEED_SCALE=.4;
 export const MAP_CAMERA={position:[0,46,1.001],target:[0,0,1],fov:43};
 export const MAP_YEARS=[1960,1975,1989,2000,2014];
 const anchors={'basin-1960':1960,'basin-1975':1975,'basin-1989':1989,'basin-2000':2000,'basin-2014':2014};
@@ -90,10 +90,12 @@ export function buildShots(n){
 }
 export function shotAt(shots,t){return shots.find(s=>t>=s.start&&t<s.end)||shots.at(-1);}
 export function cameraAt(shot,t){
- // Constant-velocity travel: the eye and aim move at one steady speed through
- // the whole short shot, so there is no slow zoom settle or pendulum reversal.
+ // Smooth eased travel: a monotonic smoothstep gives natural acceleration and
+ // deceleration through each short shot, so the eye and aim never start or stop
+ // abruptly. It stays directionally consistent (no pendulum reversal) while
+ // feeling far smoother than a hard constant-velocity ramp.
  const u=Math.max(0,Math.min(1,(t-shot.start)/(shot.end-shot.start)));
- const v=u;
+ const v=u*u*(3-2*u);
  const lerp=(a,b)=>a.map((x,i)=>x+(b[i]-x)*v);
  return {position:lerp(shot.from,shot.to),target:lerp(shot.aim,shot.endAim),fov:shot.fov};
 }
