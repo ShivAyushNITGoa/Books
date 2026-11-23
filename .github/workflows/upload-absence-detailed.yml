@@ -1,0 +1,24 @@
+name: Publish detailed 2D stickfigure video
+on:
+  push:
+    branches: [arena/635bbdb1-books]
+    paths: ['.github/workflows/upload-absence-detailed.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assemble and verify video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for sha in 5f74ffa81e0a2890e08896f5486153a187173676 d7bb66405f9f0a6f77b9edc179fbe5482c29b53d 046f22de26973702b9910b73a96749d627861cb9 b27a5a2b9414a0ad21f1dba9201d3c6145e141a3; do
+            gh api "repos/${{ github.repository }}/git/blobs/$sha" --jq .content | base64 -d >> absence-detailed-1080.mp4
+          done
+          echo '6a25a26a602dbca04756d17d20077b52a55f55ef453f34351f674f7393f054c0  absence-detailed-1080.mp4' | sha256sum -c -
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload absence-detailed-2d-1080 absence-detailed-1080.mp4 --repo "${{ github.repository }}" --clobber
