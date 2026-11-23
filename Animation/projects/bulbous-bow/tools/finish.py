@@ -66,7 +66,8 @@ def main():
     encoded_floor={'sampledPoses':floor_report['poses'],'visiblePoints':0,'badPixels':0}
     for pose in floor_report['samples']:
         if not pose['points']:continue
-        image=subprocess.run([FF,'-v','error','-ss',str(pose['time']),'-i',str(part),'-frames:v','1',
+        # browser-test.json times are narration-clock; the encoded film runs at SPEED.
+        image=subprocess.run([FF,'-v','error','-ss',str(pose['time']/SPEED),'-i',str(part),'-frames:v','1',
                               '-vf','scale=360:640','-pix_fmt','rgb24','-f','rawvideo','-'],
                              capture_output=True,check=True).stdout
         for point in pose['points']:

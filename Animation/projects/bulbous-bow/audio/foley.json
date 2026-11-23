@@ -11,6 +11,7 @@
       "source": "steel1",
       "gain": 0.1,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -18,6 +19,7 @@
       "source": "cracker1",
       "gain": 0.09,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -25,6 +27,7 @@
       "source": "metal1",
       "gain": 0.1,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -32,6 +35,7 @@
       "source": "steel1",
       "gain": 0.08,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -39,6 +43,7 @@
       "source": "swosh",
       "gain": 0.1,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -46,20 +51,23 @@
       "source": "engine",
       "gain": 0.05,
       "loopStepSeconds": 4.2,
-      "repetitions": 42
+      "loopEndSeconds": 63.5,
+      "repetitions": 8
     },
     {
       "start": 30.0,
       "source": "brown",
       "gain": 0.05,
       "loopStepSeconds": 5.5,
-      "repetitions": 32
+      "loopEndSeconds": 63.5,
+      "repetitions": 7
     },
     {
       "start": 41.0,
       "source": "swosh",
       "gain": 0.09,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -67,6 +75,7 @@
       "source": "metal1",
       "gain": 0.06,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -74,13 +83,15 @@
       "source": "brown",
       "gain": 0.07,
       "loopStepSeconds": 4.2,
-      "repetitions": 34
+      "loopEndSeconds": 85.0,
+      "repetitions": 5
     },
     {
       "start": 66.0,
       "source": "swosh",
       "gain": 0.11,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -88,6 +99,7 @@
       "source": "cracker2",
       "gain": 0.05,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -95,20 +107,23 @@
       "source": "bubble",
       "gain": 0.05,
       "loopStepSeconds": 2.7,
-      "repetitions": 51
+      "loopEndSeconds": 85.0,
+      "repetitions": 6
     },
     {
       "start": 76.0,
       "source": "bubble",
       "gain": 0.045,
       "loopStepSeconds": 3.1,
-      "repetitions": 42
+      "loopEndSeconds": 85.0,
+      "repetitions": 3
     },
     {
       "start": 88.0,
       "source": "swosh",
       "gain": 0.08,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -116,6 +131,7 @@
       "source": "swosh",
       "gain": 0.07,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -123,6 +139,7 @@
       "source": "swosh",
       "gain": 0.07,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -130,6 +147,7 @@
       "source": "plop",
       "gain": 0.09,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -137,6 +155,7 @@
       "source": "plop",
       "gain": 0.09,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -144,6 +163,7 @@
       "source": "plop",
       "gain": 0.09,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -151,6 +171,7 @@
       "source": "plop",
       "gain": 0.08,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -158,20 +179,23 @@
       "source": "machine",
       "gain": 0.05,
       "loopStepSeconds": 5.8,
-      "repetitions": 15
+      "loopEndSeconds": 156.5,
+      "repetitions": 7
     },
     {
       "start": 124.0,
       "source": "machinehum",
       "gain": 0.04,
       "loopStepSeconds": 5.0,
-      "repetitions": 17
+      "loopEndSeconds": 156.5,
+      "repetitions": 7
     },
     {
       "start": 133.0,
       "source": "swosh",
       "gain": 0.07,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -179,6 +203,7 @@
       "source": "metal1",
       "gain": 0.06,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -186,13 +211,15 @@
       "source": "machine",
       "gain": 0.06,
       "loopStepSeconds": 4.0,
-      "repetitions": 12
+      "loopEndSeconds": 175.5,
+      "repetitions": 5
     },
     {
       "start": 160.5,
       "source": "steel1",
       "gain": 0.08,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -200,6 +227,7 @@
       "source": "metal1",
       "gain": 0.07,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -207,6 +235,7 @@
       "source": "cracker1",
       "gain": 0.06,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -214,6 +243,7 @@
       "source": "steel1",
       "gain": 0.11,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -221,13 +251,15 @@
       "source": "engine",
       "gain": 0.05,
       "loopStepSeconds": 3.0,
-      "repetitions": 9
+      "loopEndSeconds": 186.5,
+      "repetitions": 3
     },
     {
       "start": 181.5,
       "source": "metal1",
       "gain": 0.09,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -235,6 +267,7 @@
       "source": "cracker1",
       "gain": 0.08,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -242,6 +275,7 @@
       "source": "swosh",
       "gain": 0.1,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -249,6 +283,7 @@
       "source": "engine",
       "gain": 0.05,
       "loopStepSeconds": 4.5,
+      "loopEndSeconds": 204.0,
       "repetitions": 4
     },
     {
@@ -256,6 +291,7 @@
       "source": "brown",
       "gain": 0.04,
       "loopStepSeconds": 4.5,
+      "loopEndSeconds": 204.0,
       "repetitions": 4
     },
     {
@@ -263,6 +299,7 @@
       "source": "bell1",
       "gain": 0.07,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     },
     {
@@ -270,9 +307,10 @@
       "source": "swosh",
       "gain": 0.06,
       "loopStepSeconds": null,
+      "loopEndSeconds": null,
       "repetitions": 1
     }
   ],
   "normalizationPeak": 0.12,
-  "flacSha256": "c73f2cc6ec833a74b6f8c470f80f0dd39acfe0660dd2eaed4e3929e5c0d8295c"
+  "flacSha256": "56744b9038832069c4669f26315ae4de01ab4ca212a7d2fc03326061404bdf6c"
 }
