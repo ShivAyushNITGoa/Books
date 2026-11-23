@@ -19,3 +19,7 @@ python3 Animation/projects/absence-detailed-2d/qa.py
 ```
 
 Export target is 1080×1920 portrait, 30 fps, H.264/AAC stereo, as requested in the latest production document. The native-resolution benchmark processed 30 frames in 8.490 seconds, estimated full render 18.96 minutes, with zero reported browser errors. Character references are checked in; narration, mix and output video are ignored derivative media.
+
+## Completed export
+
+[Download the detailed 2D stickfigure video](https://github.com/ShivAyushNITGoa/Books/releases/download/absence-detailed-2d-1080/absence-detailed-1080.mp4). Full decode returned 4,020 frames; zero browser errors. Audio mean −21.0 dBFS and sample peak −3.2 dBFS. File size 25,696,382 bytes; SHA-256 `6a25a26a602dbca04756d17d20077b52a55f55ef453f34351f674f7393f054c0`. Render time 1,036.372 seconds. Selected encoded frames were visually spot-checked, not every frame; narration, music and effect timing were not manually checked by ear or word by word.
