@@ -6,6 +6,10 @@ The approved **Refined Edition** is preserved unchanged. This folder is a self-c
 
 Use the [first-to-latest black-box improvement history and future-production checklist](story/PRODUCTION_LESSONS.md). The user explicitly requested carrying these lessons into future videos **as required by the new script**, not copying this film's settings or treating test passes as artistic approval.
 
+## Reusable production improvements
+
+The [Carrington first-to-final improvement inventory](projects/carrington-event/IMPROVEMENT_HISTORY.md) records 80 cumulative changes and their limits. For future videos use the [shared production kit](tools/production/README.md): tested rounded routes, originals-first timing/cue helpers, frozen-source provenance CLI and [brief/preflight/final-delivery acceptance templates](templates/film-production/ACCEPTANCE.md). Apply them to each new script; do not copy Carrington-specific settings automatically.
+
 ## Current film: The Carrington Event — native landscape
 
 [Carrington enclosed-buildings / detailed-space / 2K revision](projects/carrington-event/README.md): approved voice-04 at **1.2× original tempo**, target native **2560×1440 / 24 fps / 283.041667 seconds**. Enclosed rooms and doorway camera paths, physically terminated wiring, supported observatory equipment, detailed phone workplace/spacecraft/cities/ships/aurora/solar interaction and speech-ducked Foley. **New full native-2K video complete (Arena file-viewer delivery; release upload unavailable):** 301,930,355 bytes, all 6,793 frames decoded/audited, zero dropped/duplicated/exact-repeat/near-black frames. [Final QA](projects/carrington-event/delivery/native-2k/QA.json) and [sampled review / visible limits](projects/carrington-event/delivery/native-2k/REVIEW.md). The [preserved completed 720p film](projects/carrington-event/delivery/carrington-event-narrated-landscape-720p.mp4) is the preceding revision, not the new delivery.

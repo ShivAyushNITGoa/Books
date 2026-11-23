@@ -1,0 +1,12 @@
+{
+  "root": ".",
+  "files": [
+    "script.txt",
+    "production.json",
+    "film.js",
+    "index.html",
+    "narration.json",
+    "delivery/voiceover.flac",
+    "delivery/captions.srt"
+  ]
+}

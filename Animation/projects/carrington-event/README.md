@@ -8,6 +8,10 @@ The latest 15-point request supersedes the preceding 720p delivery. **The tracke
 
 The complete approved script, five original voice-04 takes and **single originals-first 1.2× tempo conversion** remain unchanged. New quiet procedural Foley is chapter-relative and ducks beneath speech. No music or new narration.
 
+## First version → last version / reuse
+
+See the [complete cumulative improvement history](IMPROVEMENT_HISTORY.md): revision sequence, 80 implemented improvements, reusable extraction and remaining limitations. The [shared production kit](../../tools/production/README.md) and [future-film acceptance template](../../templates/film-production/ACCEPTANCE.md) carry the general techniques forward without changing this delivered film's frozen runtime.
+
 ## This source revision
 
 - **Enclosed buildings:** all five working locations now have opaque complete roofs, side elevations, glazed window apertures, front walls, open double entrance doors, vestibule partitions, floor support, roof beams, gutters and practical fixtures. These are not camera-facing open stages or camera-dependent disappearing walls. The lens travels through entrances. Per-frame tests check the five architectural envelopes.
