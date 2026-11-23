@@ -127,7 +127,9 @@ def main():
     }
     (PROJECT / 'narration.json').write_text(json.dumps(metadata, indent=2) + '\n')
     (PROJECT / 'audio/amplitude.json').write_text(json.dumps(amplitudes) + '\n')
-    srt = '\n\n'.join(f"{i}\n{timestamp(c['start'])} --> {timestamp(c['end'])}\n{c['text']}"
+    # Sidecar speaks delivered-video time: the film runs at 1.2x.
+    speed = float(re.search(r'SPEED\s*=\s*([0-9.]+)', (PROJECT / 'speed.js').read_text()).group(1))
+    srt = '\n\n'.join(f"{i}\n{timestamp(c['start'] / speed)} --> {timestamp(c['end'] / speed)}\n{c['text']}"
                        for i, c in enumerate(captions, 1)) + '\n'
     (PROJECT / 'delivery/captions.srt').write_text(srt)
     print(json.dumps({'duration': duration, 'frames': frames, 'captions': len(captions),

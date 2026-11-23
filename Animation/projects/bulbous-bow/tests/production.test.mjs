@@ -133,3 +133,22 @@ test('laboratory terrain is separated from the solid floor throughout its footpr
   assert.ok(LAB_FLOOR_Y-heightAt(x,z)>.65,`floor/terrain coplanarity ${x},${z}`);
  }
 });
+
+test('1.2x delivery speed is wired through player, renderer and finalizer',async()=>{
+  const {SPEED,toVideoTime,videoFrames}=await import('../speed.js');
+  assert.equal(SPEED,1.2);
+  assert.equal(videoFrames(4926),4105);
+  assert.equal(Math.round(toVideoTime(205.25)*100)/100,171.04);
+  const film=readFileSync(file('film.js'),'utf8');
+  assert.match(film,/audio\.playbackRate = SPEED/);
+  assert.match(film,/time \/ SPEED/);
+  const render=readFileSync(file('tools/render.mjs'),'utf8');
+  assert.match(render,/f\s*\*\s*SPEED\s*\/\s*fps/);
+  assert.match(render,/fps\/SPEED/);
+  const finish=readFileSync(file('tools/finish.py'),'utf8');
+  assert.match(finish,/atempo=\{SPEED\}/);
+  assert.match(finish,/n\['duration'\]\/SPEED/);
+  const overlay=readFileSync(file('ui/overlay.js'),'utf8');
+  assert.match(overlay,/isActive \? '#ffd97a'/);
+  assert.match(overlay,/const spans = weights\.map/);
+});

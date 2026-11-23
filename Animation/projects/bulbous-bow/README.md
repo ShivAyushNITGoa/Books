@@ -1,21 +1,27 @@
 # Why Ships Have a Strange Bulge Under Their Nose
 
-A complete **205.25-second narrated portrait film** using the user's entire supplied English script (568 body words). The new direction deliberately avoids the previous film's repeated object-centred camera journeys: explanations are held from one side, with purposeful travel between actual outdoor and indoor settings.
+A complete **205.25-second narrated portrait film** using the user's entire supplied English script (568 body words), delivered as a tighter **1.2× programme** (171.04 seconds) with an external foley bed and spoken-word caption highlighting. The new direction deliberately avoids the previous film's repeated object-centred camera journeys: explanations are held from one side, with purposeful travel between actual outdoor and indoor settings.
 
 ## Review revision
 
 The current film incorporates the user's requested corrections: a **reference-shaped bow integrated into one welded hull mesh**, restored outward-facing hull plating and a **higher-riding ship**, a lab floor physically separated from the terrain to remove depth flicker, and slow camera tracking/dolly/crane moves as well as active wakes, sea response, pond impacts and testing machinery. English VO, full script and duration are unchanged. See [the changes, geometric causes and regression checks](REVISION.md).
 
+## 1.2x engagement pass
+
+`speed.js` exports the single programme speed (`SPEED = 1.2`); captions, chapters and the camera rail stay on the authored narration clock while the player plays `#vo` at 1.2x, the renderer samples every `1.2 / 24` narration seconds and `tools/finish.py` muxes the voiceover through `atempo=1.2`, so the delivered MP4 is 4,105 frames / 171.04 s. The eye rail's explanatory sweeps were widened toward their tested speed caps (dry-dock descent, bow-wave and interference passes, the ripple pond and the underwater glide) for stronger parallax; travel segments between geography remain time-compressed. `tools/mix_foley.py` builds `audio/foley.flac` from two public-domain Unlicense sample packs (`code4fukui/sound-cc0`, `mrbid/Sound-Effects`, kept outside Git under `Animation/output/bulbous-bow/sfx-src/`) plus synthesised pond plops and underwater bubbles — 38 narration-clock events, no music — mixed under the voice by `finish.py`. The burned-in captions highlight the **word currently being spoken** (char-weighted per-word spans inside each cue; no forced alignment is claimed).
+
 ## Delivery
 
-- [Watch/download the narrated film](delivery/bulbous-bow-narrated-720p.mp4) — H.264/AAC, **720 × 1280, 24 fps, 4,926 frames**.
-- [English captions](delivery/captions.srt), also burned into the video.
+- [Watch/download the narrated film](delivery/bulbous-bow-narrated-720p.mp4) — H.264/AAC, **720 × 1280, 24 fps, 4,105 frames (205.25 s of narration at 1.2x = 171.04 s)**.
+- [English captions](delivery/captions.srt, timestamps at delivered-video time), also burned into the video with the active spoken word highlighted.
 - [Selected English voiceover](delivery/voiceover.flac), [poster](delivery/poster.jpg), [delivery measurements](delivery/production.json).
 - [Original full script](script.txt), [caption/chapter timing](narration.json), [direction and review notes](DIRECTION.md).
 
 The MP4 is the finished deliverable; the browser animation is editable production source, not a replacement for an exported video. The final-file production manifest is written by `tools/finish.py` only after successful mux, full decode, audio measurement and frame-count checks.
 
 ## Story and staging
+
+Narration-clock times below; the delivered film runs at 1.2x.
 
 | Programme time | Explanatory action |
 |---|---|
@@ -45,11 +51,13 @@ The pond analogy is explicitly an analogy, not a literal hydrodynamic model of a
 - `environment/waves.js`: ocean/bow wave shaders, two-source pond surface, model-basin waves and underwater tracers.
 - `environment/atmosphere.js`: daylight and smoothly changing underwater visibility.
 - `direction/`: chapter timing, independently authored eye/aim rail, smooth quaternion orientations and portrait feature-framing protection.
+- `speed.js`: single 1.2x programme-speed constant shared by player, renderer and finalizer.
 - `world.js`: deterministic world assembly, illustrated cast, carriage/model movement and animated research screens.
 - `ui/overlay.js`: English captions, feature leaders and compact wave/energy/operating-condition schematics.
 - `film.js`, `index.html`: deterministic canvas playback, audio controls and camera telemetry.
 - `tools/prepare_audio.py`: original selected-take assembly, loudness normalisation and speech-activity/word-weight captions.
-- `tools/render.mjs`, `tools/finish.py`: actual frame export, narration mux and final-file QA.
+- `tools/mix_foley.py`: external Unlicense SFX + synth cue mix into `audio/foley.flac` with a source/license manifest.
+- `tools/render.mjs`, `tools/finish.py`: actual frame export at 1.2x, narration/foley mux and final-file QA.
 
 Shared local dependencies are referenced, not duplicated: bundled Three.js, the OFL caption font, static geometry batching, established illustrated character drawing and the local preview/media tooling. No stock imagery, external CDN or credentials are required to play the film source.
 
@@ -63,6 +71,9 @@ node Animation/projects/bulbous-bow/tests/browser.mjs
 
 # Optional: rebuild the unchanged selected voice from its eight source takes.
 python3 Animation/projects/bulbous-bow/tools/prepare_audio.py
+
+# Rebuild the foley bed from the downloaded Unlicense packs (see mix_foley.py header).
+FFMPEG_PATH=... python3 Animation/projects/bulbous-bow/tools/mix_foley.py
 
 # Representative review images (ignored intermediates).
 node Animation/projects/bulbous-bow/tools/render.mjs \
@@ -84,4 +95,4 @@ For browser playback, run the existing animation preview server and open `/proje
 
 ## Review honesty
 
-Automated tests check the complete script/caption text, timing, interference teaching model, dry-dock/terrain clearance, portrait feature framing and lack of ship-circling over every delivery frame. Browser review checks representative poses and catches JavaScript **and shader compilation** errors. Final finishing checks decode, black intervals, frame count, picture-stream preservation and narration loudness. Representative rendered images were visually inspected; this is not a claim of manual listening, human review of every frame or parity with the supplied railway reference.
+Automated tests check the complete script/caption text, timing, 1.2x speed wiring, interference teaching model, dry-dock/terrain clearance, portrait feature framing and lack of ship-circling over every delivery frame. Browser review checks representative poses and catches JavaScript **and shader compilation** errors. Final finishing checks decode, black intervals, frame count, picture-stream preservation and narration loudness. Representative rendered images were visually inspected; this is not a claim of manual listening, human review of every frame or parity with the supplied railway reference.

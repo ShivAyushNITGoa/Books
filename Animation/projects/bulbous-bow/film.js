@@ -1,6 +1,7 @@
 import * as T from '../../engine/vendor/three.module.js';
 import {buildWorld} from './world.js';
 import {stateAt, DURATION, FPS} from './direction/choreography.js';
+import {SPEED} from './speed.js';
 import {setCamera, focusPoints, projectedEnvelope} from './direction/camera.js';
 import {heightAt} from './environment/geography.js';
 import {drawOverlay} from './ui/overlay.js';
@@ -40,8 +41,11 @@ function render(t) {
   renderer.render(scene, camera); ctx.drawImage(renderer.domElement, 0, 0, WIDTH, HEIGHT);
   drawOverlay(ctx, WIDTH, state, camera, narration, cc);
   window.frameInfo = telemetry(state, underwater);
-  document.querySelector('#seek').value = time;
-  document.querySelector('#clock').textContent = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
+  // The programme clock and seek bar speak delivered-video time; the state
+  // rail and captions stay on the authored narration clock at 1.2× playback.
+  const videoTime = time / SPEED;
+  document.querySelector('#seek').value = videoTime;
+  document.querySelector('#clock').textContent = `${Math.floor(videoTime / 60)}:${String(Math.floor(videoTime % 60)).padStart(2, '0')}`;
 }
 
 function auditCamera() {
@@ -116,17 +120,29 @@ function sampleLabFloor() {
 }
 
 function playback() {
-  const audio = document.querySelector('#vo'), button = document.querySelector('#play');
+  const audio = document.querySelector('#vo'), foley = document.querySelector('#foley'), button = document.querySelector('#play');
+  audio.playbackRate = SPEED;
+  if (foley) foley.playbackRate = SPEED;
+  const seek = document.querySelector('#seek');
+  seek.max = String(DURATION / SPEED);
   button.onclick = async () => {
-    if (playing) { audio.pause(); playing = false; button.textContent = 'Play'; return; }
+    if (playing) { audio.pause(); foley?.pause(); playing = false; button.textContent = 'Play'; return; }
     if (time > DURATION - 0.1) time = 0;
-    audio.currentTime = time; await audio.play(); playing = true; button.textContent = 'Pause'; requestAnimationFrame(tick);
+    audio.playbackRate = SPEED;
+    audio.currentTime = time;
+    if (foley) { foley.playbackRate = SPEED; foley.currentTime = time; foley.play().catch(() => {}); }
+    await audio.play(); playing = true; button.textContent = 'Pause'; requestAnimationFrame(tick);
   };
-  document.querySelector('#seek').oninput = event => { time = Number(event.target.value); audio.currentTime = time; render(time); };
+  seek.oninput = event => {
+    time = Number(event.target.value) * SPEED;
+    audio.currentTime = time;
+    if (foley) foley.currentTime = time;
+    render(time);
+  };
   document.querySelector('#cc').onclick = () => { cc = !cc; render(time); };
   function tick() {
     if (!playing) return; render(audio.currentTime);
-    if (audio.ended || time >= DURATION - 0.05) { playing = false; audio.pause(); button.textContent = 'Play'; }
+    if (audio.ended || time >= DURATION - 0.05) { playing = false; audio.pause(); foley?.pause(); button.textContent = 'Play'; }
     else requestAnimationFrame(tick);
   }
 }
