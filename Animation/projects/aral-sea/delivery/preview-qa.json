@@ -1,0 +1,93 @@
+{
+  "status": "PASS at recorded preview build",
+  "fullVideoExportStarted": false,
+  "duration": 310.7916666666667,
+  "shots": 37,
+  "sceneCount": 6,
+  "automated": {
+    "sampledBrowserStates": 201,
+    "errors": [],
+    "issues": [],
+    "pixelIdenticalReturnSeeks": 10,
+    "motionSamples": [
+      {
+        "start": 96,
+        "frames": 12,
+        "fps": 24,
+        "unique": 12
+      },
+      {
+        "start": 190,
+        "frames": 12,
+        "fps": 24,
+        "unique": 12
+      },
+      {
+        "start": 305,
+        "frames": 12,
+        "fps": 24,
+        "unique": 12
+      }
+    ],
+    "actualPlayback": {
+      "time": 51.199282,
+      "audio": 51.547158,
+      "paused": false,
+      "duration": 310.791667
+    },
+    "native2kRaster": [
+      2560,
+      1440
+    ],
+    "mapYears": [
+      1960,
+      1975,
+      1989,
+      2000,
+      2014
+    ],
+    "mapCameraRegistrations": 1
+  },
+  "audio": {
+    "externalCueCount": 70,
+    "narrationTempoChangedByMix": false,
+    "mixedFullDecode": "PASS",
+    "mixedSamples": 14918000,
+    "sampleRate": 48000,
+    "integratedLufs": -16.5,
+    "truePeakDbtp": -0.9,
+    "mixedSha256": "a85a55fc266da50d920b8f4f100c8f33dc45aee89791fc4cc30e484b8aa78607",
+    "attribution": "audio/external/CREDITS.md"
+  },
+  "visualReview": {
+    "representativeStillsCaptured": 29,
+    "native2kStillsCaptured": 1,
+    "reviewedScope": "Detailed opening/harbour/canal/dust/dam/orbit/map stills, remaining representative stills in four review sheets, and 4 of 12 frames in each of three short motion strips. Not every native frame.",
+    "fixes": [
+      "Hide swimming fish on dry bed using strict boolean visibility",
+      "Isolate opening and ending from harbour structures",
+      "Canal water above channel bed",
+      "Operator platforms and shore-root support heights",
+      "Gate camera shows full mechanism",
+      "Sloped spillway water",
+      "Strengthened dusty haze",
+      "Connected map irrigation branch tracers"
+    ],
+    "limitations": [
+      "Generalized illustrative coastline polygons, not satellite imagery or area measurements",
+      "Compressed educational sites/dam, not exact engineering replicas",
+      "Same illustrative harbour reused for historic and recovered northern fishing scenes",
+      "Paragraph/caption boundaries are measured-pause estimates, not phonetic alignment",
+      "No full-length human listening approval claimed",
+      "Software-GL sampling is slower than actual GPU preview; real-time performance depends on device"
+    ]
+  },
+  "sourceSnapshot": "preview-source.json; recorded after browser check; not an in-run guard",
+  "reviewArtifacts": [
+    "delivery/preview-review/motion-review.jpg",
+    "delivery/preview-review/review-sheet-0.jpg",
+    "delivery/preview-review/review-sheet-1.jpg",
+    "delivery/preview-review/review-sheet-2.jpg",
+    "delivery/preview-review/review-sheet-3.jpg"
+  ]
+}

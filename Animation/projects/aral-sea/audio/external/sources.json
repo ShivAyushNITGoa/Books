@@ -1,0 +1,162 @@
+[
+  {
+    "file": "water-lapping.ogg",
+    "source": "https://github.com/facebookincubator/Meta-open-sound/blob/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/WATRLap_WaterLapping_LOOP_01.ogg",
+    "repository": "facebookincubator/Meta-open-sound",
+    "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681",
+    "gitBlobSha": "85b791df8fb7fabf6f5d72bbde4c2f99e4a93c94",
+    "sha256": "6c1e67b5bc808062df348607ce9245c575c56e676d5b5fd2d948c79531638c94",
+    "bytes": 1128762,
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "rowing.ogg",
+    "source": "https://github.com/facebookincubator/Meta-open-sound/blob/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/BOATRow_RowboatOarRowing_OS_01.ogg",
+    "repository": "facebookincubator/Meta-open-sound",
+    "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681",
+    "gitBlobSha": "26a779d21c34799c94e032f49b32d568ea1f6599",
+    "sha256": "ce32c3214aa89215c91cadf63bd521700793e86a953330fb582c30db8801e970",
+    "bytes": 42631,
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "waterfall.ogg",
+    "source": "https://github.com/facebookincubator/Meta-open-sound/blob/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/WATRFall_Waterfall_LOOP_01.ogg",
+    "repository": "facebookincubator/Meta-open-sound",
+    "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681",
+    "gitBlobSha": "903dfb081c2236de6f191549b37a9a3cf838afab",
+    "sha256": "bde389f0f3aa22bc7f92c4777de3240ccc20d87f9fffbf2848c247248693a87b",
+    "bytes": 835097,
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "wind.ogg",
+    "source": "https://github.com/facebookincubator/Meta-open-sound/blob/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/ogg/WINDVege_LightWindTreesBirds_LOOP_01.ogg",
+    "repository": "facebookincubator/Meta-open-sound",
+    "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681",
+    "gitBlobSha": "44fc6726008fecc2be583bb515d83b1743db0573",
+    "sha256": "94fc6b8764cf54f5b9d1dc95f7bce03c356fa0bf99f12c1a76b610d116812744",
+    "bytes": 744823,
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "OCULUS-LICENSE.txt",
+    "source": "https://github.com/facebookincubator/Meta-open-sound/blob/514c926efecdb3c7812bf00eedf8e5c8d61dd681/corpora/oculus-audio-pack/LICENSE",
+    "repository": "facebookincubator/Meta-open-sound",
+    "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681",
+    "gitBlobSha": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+    "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+    "bytes": 18656,
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "wood.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-wood-slide.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "7ffc95df2592116570617485efb0aace5669517a",
+    "sha256": "a2d329063e4c0aae68be9fb1b4a9ee4a24d0ad749ed5d9bc7de6618b0602a047",
+    "bytes": 84436,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "wood-touch.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-wood-touch.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "f756c866f7195386d86cb0e79b93d2a34d677a92",
+    "sha256": "bcd88241dcd12a07ce335806e3d58f6deb85cb6971aa997dfa984edc1bc81db7",
+    "bytes": 18556,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "fabric.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-fabric-slide.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "1c307893bcdd7b64923c32db518139915542ec4c",
+    "sha256": "f84ce9c6e0855d9f8a92cbacd7e8c0a2fb1c4d57fd1a53c66866ffdef4bf4456",
+    "bytes": 63486,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "ratchet.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/mechanical/mechanical-ratchet-heavy.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "9f93b5ec16142021bbad8f7c1d06bb1bd198d9ba",
+    "sha256": "7a1fcec1d77e924f6f817a58023118216f72bc4433f26bcf9ac58908a7b76506",
+    "bytes": 76816,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "gate.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/mechanical/mechanical-slider-heavy.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "128401e4b079c4a26ac26cb94cad8558fd19ecb7",
+    "sha256": "1022f2a38c05ab9fdae741c3b0e5483111cbda5f40ee9f66a44e4d458b6b4dc6",
+    "bytes": 105902,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "splash.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/everyday-props/props-splash.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "16ec045474e157771cd1205bc9b9763dec064015",
+    "sha256": "88f6f171cda211e2edfee3189c6cc9a7c133029c073e4acc5246c337125a4a37",
+    "bytes": 97104,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "scan.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-scan-subtle.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "ccb84ff3cdaa0778af29b7b0df7b3c334a142722",
+    "sha256": "1514c7e5b059db4683d168e52dc5515fca7888c675ad5091458ccbd44840d07f",
+    "bytes": 121232,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "radio.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-radio.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "b16afdc6c9a248a2259fb9312d58c776c7278e43",
+    "sha256": "38a2d1c133c5465c7a52b767f0d92d93cc3d0366e7f99d6c39bf2ac178c96ad2",
+    "bytes": 234194,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "whoosh.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-soft.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "e7745b15b2cc5de0aa82f531196196536f913a43",
+    "sha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac",
+    "bytes": 156440,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "page.wav",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/everyday-props/props-page-turn.wav",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "e64fc76bf91a8a180732cd81ae5b48e7b3bd3267",
+    "sha256": "816a38d1987dbb1cb3ca5a712a74675c819fabeea058f81f18835443a16fa6ef",
+    "bytes": 77954,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "WYZOWL-LICENSE.txt",
+    "source": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/LICENSE",
+    "repository": "wyzowl/sfx-kit",
+    "revision": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+    "gitBlobSha": "6ca207ef004cb69d03041e7e5c288a2be4968045",
+    "sha256": "7179683e8000e6bdc9bbc60d85edf0a4ac8e76f951857f54fcb775d5886f1309",
+    "bytes": 7049,
+    "license": "CC0-1.0"
+  }
+]

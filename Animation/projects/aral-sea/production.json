@@ -1,0 +1,22 @@
+{
+  "title": "The Ocean That Suddenly Started Disappearing",
+  "project": "aral-sea",
+  "state": "complete-timeline-live-preview-build",
+  "aspect": "16:9",
+  "fps": 24,
+  "duration": 310.7916666666667,
+  "framesIfExportedAt24fps": 7459,
+  "previewRaster": [1280, 720],
+  "nativeExportRasterTested": [2560, 1440],
+  "voice": "voice-04",
+  "narrationTempo": 1.2,
+  "tempoMethod": "originals-first assembly and editorial pauses, then one pitch-preserving atempo=1.2 pass",
+  "sound": "70 licensed external SFX cues, narration-ducked; no music; separate unchanged narration and mix",
+  "shotCount": 37,
+  "sceneCount": 6,
+  "coastlineRegistrationYears": [1960, 1975, 1989, 2000, 2014],
+  "coastlineCaveat": "Generalized illustrative reconstruction; not traced survey polygons or historical satellite imagery",
+  "fullVideoExportStarted": false,
+  "fullVideoExportGate": "Live preview must be opened before any full video rendering; await user's next direction after review",
+  "protectedProject": "Do not modify Carrington runtime or approved delivery"
+}

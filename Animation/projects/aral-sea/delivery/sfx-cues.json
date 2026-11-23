@@ -1,0 +1,574 @@
+{
+  "duration": 310.7916666666667,
+  "sampleRate": 48000,
+  "samples": 14918000,
+  "externalCueCount": 70,
+  "cues": [
+    {
+      "source": "wind.ogg",
+      "start": 0.391667,
+      "end": 40.200295,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": true,
+      "reason": "low-frequency outdoor wind bed; filtered derivative"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 32.491667,
+      "end": 33.034167,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "scan.wav",
+      "start": 37.766667,
+      "end": 38.607167,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial satellite-style coastline scan, not sound in space"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 49.625295,
+      "end": 64.958628,
+      "rmsTargetDbBeforeDucking": -41,
+      "filteredLowPass550Hz": true,
+      "reason": "low-frequency outdoor wind bed; filtered derivative"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 49.625295,
+      "end": 64.958628,
+      "rmsTargetDbBeforeDucking": -31,
+      "filteredLowPass550Hz": false,
+      "reason": "harbour, channel or retained northern water"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 50.125295,
+      "end": 53.236712,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "small harbour tender oar/water movement"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 53.625295,
+      "end": 56.736712,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "small harbour tender oar/water movement"
+    },
+    {
+      "source": "wood.wav",
+      "start": 54.375295,
+      "end": 54.960295,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "dock crates and fishing gear handling"
+    },
+    {
+      "source": "wood-touch.wav",
+      "start": 55.875295,
+      "end": 56.002795,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "small dockside equipment touches"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 57.125295,
+      "end": 60.236712,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "small harbour tender oar/water movement"
+    },
+    {
+      "source": "wood.wav",
+      "start": 57.875295,
+      "end": 58.460295,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "dock crates and fishing gear handling"
+    },
+    {
+      "source": "wood-touch.wav",
+      "start": 59.875295,
+      "end": 60.002795,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "small dockside equipment touches"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 60.625295,
+      "end": 63.736712,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "small harbour tender oar/water movement"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 64.125295,
+      "end": 67.236712,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "small harbour tender oar/water movement"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 64.958628,
+      "end": 105.816528,
+      "rmsTargetDbBeforeDucking": -43,
+      "filteredLowPass550Hz": true,
+      "reason": "low-frequency outdoor wind bed; filtered derivative"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 64.958628,
+      "end": 65.501128,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 88.591527,
+      "end": 105.816528,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "harbour, channel or retained northern water"
+    },
+    {
+      "source": "gate.wav",
+      "start": 94.949861,
+      "end": 95.683861,
+      "rmsTargetDbBeforeDucking": -31,
+      "filteredLowPass550Hz": false,
+      "reason": "sluice gate lift"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 95.099861,
+      "end": 95.631861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 95.899861,
+      "end": 96.431861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "splash.wav",
+      "start": 96.249861,
+      "end": 96.922861,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "entering channel flow or returning fishing activity"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 96.699861,
+      "end": 97.231861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 97.499861,
+      "end": 98.031861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 98.299861,
+      "end": 98.831861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 99.099861,
+      "end": 99.631861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 99.899861,
+      "end": 100.431861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 100.699861,
+      "end": 101.231861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 101.499861,
+      "end": 102.031861,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": false,
+      "reason": "irrigation headgate handwheel ratchet"
+    },
+    {
+      "source": "splash.wav",
+      "start": 103.908194,
+      "end": 104.581194,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "entering channel flow or returning fishing activity"
+    },
+    {
+      "source": "scan.wav",
+      "start": 124.299861,
+      "end": 125.140361,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial satellite-style coastline scan, not sound in space"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 127.283194,
+      "end": 162.24566,
+      "rmsTargetDbBeforeDucking": -39,
+      "filteredLowPass550Hz": true,
+      "reason": "low-frequency outdoor wind bed; filtered derivative"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 127.283194,
+      "end": 129.408194,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "harbour, channel or retained northern water"
+    },
+    {
+      "source": "wood.wav",
+      "start": 149.812327,
+      "end": 150.397327,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "dock crates and fishing gear handling"
+    },
+    {
+      "source": "wood-touch.wav",
+      "start": 150.112327,
+      "end": 150.239827,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "small dockside equipment touches"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 154.303993,
+      "end": 157.887327,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "harbour, channel or retained northern water"
+    },
+    {
+      "source": "scan.wav",
+      "start": 162.24566,
+      "end": 163.08616,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial satellite-style coastline scan, not sound in space"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 170.54566,
+      "end": 211.405972,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": true,
+      "reason": "low-frequency outdoor wind bed; filtered derivative"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 189.530972,
+      "end": 211.405972,
+      "rmsTargetDbBeforeDucking": -32,
+      "filteredLowPass550Hz": true,
+      "reason": "rising exposed-bed dust storm"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 189.530972,
+      "end": 189.970472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 191.330972,
+      "end": 191.770472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 193.130972,
+      "end": 193.570472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 194.930972,
+      "end": 195.370472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 196.730972,
+      "end": 197.170472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 198.530972,
+      "end": 198.970472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 200.330972,
+      "end": 200.770472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 202.130972,
+      "end": 202.570472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 203.930972,
+      "end": 204.370472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 205.730972,
+      "end": 206.170472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 207.530972,
+      "end": 207.970472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 209.330972,
+      "end": 209.770472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 211.130972,
+      "end": 211.570472,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "residents clothing moving in dust wind"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 211.405972,
+      "end": 211.948472,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "radio.wav",
+      "start": 211.505972,
+      "end": 213.130972,
+      "rmsTargetDbBeforeDucking": -42,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial observation telemetry motif, not spacecraft ambient"
+    },
+    {
+      "source": "scan.wav",
+      "start": 220.37191,
+      "end": 221.21241,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial satellite-style coastline scan, not sound in space"
+    },
+    {
+      "source": "scan.wav",
+      "start": 229.255243,
+      "end": 230.095743,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial satellite-style coastline scan, not sound in space"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 238.530243,
+      "end": 267.056718,
+      "rmsTargetDbBeforeDucking": -43,
+      "filteredLowPass550Hz": true,
+      "reason": "low-frequency outdoor wind bed; filtered derivative"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 238.530243,
+      "end": 267.056718,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "harbour, channel or retained northern water"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 238.530243,
+      "end": 239.072743,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "waterfall.ogg",
+      "start": 248.62191,
+      "end": 260.173385,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "spillway turbulence beneath dam explanation"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 249.02191,
+      "end": 249.55391,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": false,
+      "reason": "spillway control mechanism"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 250.32191,
+      "end": 250.85391,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": false,
+      "reason": "spillway control mechanism"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 251.62191,
+      "end": 252.15391,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": false,
+      "reason": "spillway control mechanism"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 252.92191,
+      "end": 253.45391,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": false,
+      "reason": "spillway control mechanism"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 254.22191,
+      "end": 254.75391,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": false,
+      "reason": "spillway control mechanism"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 255.52191,
+      "end": 256.05391,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": false,
+      "reason": "spillway control mechanism"
+    },
+    {
+      "source": "ratchet.wav",
+      "start": 256.82191,
+      "end": 257.35391,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": false,
+      "reason": "spillway control mechanism"
+    },
+    {
+      "source": "splash.wav",
+      "start": 260.573385,
+      "end": 261.246385,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "entering channel flow or returning fishing activity"
+    },
+    {
+      "source": "wood.wav",
+      "start": 261.573385,
+      "end": 262.158385,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "dock crates and fishing gear handling"
+    },
+    {
+      "source": "wood-touch.wav",
+      "start": 263.173385,
+      "end": 263.300885,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "small dockside equipment touches"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 285.681718,
+      "end": 310.7916666666667,
+      "rmsTargetDbBeforeDucking": -40,
+      "filteredLowPass550Hz": true,
+      "reason": "low-frequency outdoor wind bed; filtered derivative"
+    }
+  ],
+  "narrationSha256": "78cd50abc230e0bfe9ad083ed8751452dd3b8bd71e87ef6e8a531c54f9327f24",
+  "narrationTempoChangedByMix": false,
+  "music": false,
+  "ducking": "Actual VO RMS, smoothed release, up to 9.9 dB attenuation; explicit low-gain SFX first",
+  "processing": "External assets decoded mono 48k; RMS normalization per cue; trims, loop crossfades, fades, selected wind low-pass, gain and speech ducking; mix-only peak limiter",
+  "attribution": "See audio/external/CREDITS.md and source-pinned sources.json"
+}
