@@ -1,6 +1,6 @@
 # कम बोलने की ताकत — live story preview
 
-This is a new, editable narration-driven 2.5D stick-figure project. It is a **preview, not a final render**. The user-selected Hindi voice (`voice-07`) was generated in nine sections and pitch-preservingly accelerated to 1.15×. The preview plays the 128.079-second narration, offers 26 selectable shots and uses seven distinct illustrated sets. See [DIRECTION.md](DIRECTION.md) for transcript analysis, cast, connected-world design, limitations and the complete timed shot list.
+This is a new, editable narration-driven 2.5D stick-figure project. It is a **preview, not a final render**. The user-selected Hindi voice (`voice-07`) was generated in nine sections and pitch-preservingly accelerated to 1.15×. The preview plays the 128.079-second narration, offers 52 selectable camera setups across 26 editorial beats and uses seven geometric 3D sets. See [DIRECTION.md](DIRECTION.md) for transcript analysis, cast, connected-world design, limitations and the complete timed shot list.
 
 ## Audio assets
 
@@ -14,14 +14,14 @@ Put the MP3 at `media/narration-1.15x.mp3` to use the preview. To rebuild the na
 From the repository root:
 
 ```sh
-node --input-type=module -e "import {serve} from './Animation/tools/server.mjs'; await serve({port:4173,entry:'/projects/quiet-power/preview.html'});"
+node --input-type=module -e "import {serve} from './Animation/tools/server.mjs'; await serve({port:4173,entry:'/projects/quiet-power/preview.html',threeFiles:true});"
 node Animation/projects/quiet-power/check-storyboard.mjs
 node Animation/projects/quiet-power/generate-plan.mjs
 node Animation/projects/quiet-power/check-preview.mjs
 ```
 
-The browser test needs the packages installed in `editing/three-demo` (`npm ci`) and generates preview-only stills in ignored `output/`. The preview requires WebGL and serves the audio via a same-origin relative URL. It was tested for audio metadata, playback, seeking, all 26 shots and browser errors. No video-render command is included or has been run for this project.
+The browser test needs the packages installed in `editing/three-demo` (`npm ci`) and generates preview-only stills in ignored `output/`. The preview requires WebGL and serves the audio via a same-origin relative URL. It was tested for audio metadata, playback, seeking, all 52 shots and browser errors. No video-render command is included or has been run for this project.
 
 ## Important limits
 
-Audio clip boundaries are measured, but shot placement **inside** each clip is approximate and has not been checked word by word. Mouth motion is procedural, not lip-synced. The voice master has not been manually audited for every word; the current mix contains narration only. The background and performers are flat canvases positioned on separate depth planes; perspective camera movement is real, but characters and furniture are not full 3D models. The closing image echoes the opening theme, but a seamless loop is not verified.
+Audio clip boundaries are measured, but shot placement **inside** each clip is approximate and has not been checked word by word. Mouth motion is procedural, not lip-synced. The voice master has not been manually audited for every word; the narration has not been professionally mixed. Performers and sets are 3D geometry with procedural posing and a stylized graphic look. To avoid foreground obstruction, only the current location is visible in each edited shot. The camera presets include oblique views; there is no interactive free-roam mode. The optional synthesized cut sounds are off by default; visual and sound effects remain a rough preview, not a finished mix. The closing image echoes the opening theme, but a seamless loop is not verified.
