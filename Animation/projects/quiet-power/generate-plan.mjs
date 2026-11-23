@@ -1,8 +1,11 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {compileCoverage} from './cinematography.js';
+import {compileShots} from './storyboard.js';
+import {actingPlan} from './acting3d.js';
 const manifest=JSON.parse(await readFile(new URL('./audio-timing.json',import.meta.url),'utf8'));
 const shots=compileCoverage(manifest);
 const stamp=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}.${String(Math.floor(t*10)%10)}`;
+const beatRows=compileShots(manifest).map((s,i)=>`| ${i+1} | ${stamp(s.start)}–${stamp(s.endTime)} | ${s.title} | ${actingPlan[i].join(' | ')} |`).join('\n');
 const rows=shots.map((s,i)=>`| ${i+1} | ${stamp(s.start)}–${stamp(s.endTime)} | ${s.title} | ${s.place} | ${s.note} | ${s.overlay||'—'} |`).join('\n');
 const text=`# Direction and storyboard — कम बोलने की ताकत
 
@@ -29,9 +32,19 @@ The 26 editorial beats in \`storyboard.js\` each receive two moving perspective 
 
 Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is ${manifest.duration.toFixed(3)} seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, cut flashes and hand-drawn-style action accents. Nineteen external CC0 sound effects by Kenney (varied swishes, plucks, questions, interface cues, glass taps, a short pizzicato and soft impacts) follow approximate editorial cues. See \`sfx/README.md\` and \`sfx/sources.json\` for sources, hashes and transcodes. SFX are on by default and may be muted; there is no music or polished sound mix. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
 
+## Performance and object-contact plan
+
+Each of the 26 beats has an authored three-character action assignment in \`acting3d.js\`. Keyframes define gestures, gaze, head motion and emotional timing over beat progress; both angles sample the same progress rather than restarting the action. The profiles below are movement intentions, not word-aligned dialogue: explain/rapid use different hand rhythms; listen and surprised use reactions; propose and agree lead the meeting change; reply types on a held phone; pausePhone lowers it before looking up; reflect/decide consider alternatives; boundary lowers the phone, holds a palm out and then walks. A role may be off-screen or hidden in a close-up.
+
+The seat supports each pelvis while thighs run above the chair seat and knees clear its front edge. Table legs are inset away from seated feet; the home side table is outside the conversation area. Posing remains procedural and shared across similar beats. \`audit-collisions.mjs\` samples the animated rig and phone against tagged furniture, the monitor and substantial set dressing, plus seat support and floor clearance; it does not prove continuous collision freedom or check every object. \`audit-acting.mjs\` checks that assigned poses change and persist across camera cuts.
+
+| Beat | Approximate time | Story beat | A | B | C |
+|---|---|---|---|---|---|
+${beatRows}
+
 ## Coverage shot list
 
-Direction descriptions below are editorial intentions, not claims of completed bespoke character animation; several actions still share procedural poses. The central coworker is shown in the meeting master and hidden in close coverage to avoid distracting intersections.
+Direction descriptions below are editorial intentions, not claims of word-by-word synchronization or fully bespoke character animation; some beats share performance profiles. The central coworker is shown in the meeting master and hidden in close coverage to avoid distracting intersections.
 
 | # | Approximate time | Shot | Location | Direction and action | On-screen words |
 |---|---|---|---|---|---|

@@ -2,6 +2,7 @@
 import * as THREE from '/vendor/three.module.js';
 import {LOCATIONS} from './cinematography.js';
 import {createFigure,poseFigure} from './rig3d.js';
+import {actingFor} from './acting3d.js';
 const PALE=0xeadbc2,INK=0x292629,LINE=0x9c8a75;
 function cube(g,x,y,z,w,h,d,col){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:col,roughness:.9}));m.position.set(x,y,z);g.add(m);return m}
 function bubble(){
@@ -45,16 +46,18 @@ export function updateStaging(stage,shot,t,viewAngle=0){
  const seated=['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','solution','agree','homeTalk','reply'].includes(a);
  const walk=a==='think'||a==='pause'||a==='boundary';
  const focusA=soloA?0:-1.75,focusB=soloB?0:1.75;
+ const travel=Math.max(0,Math.min(1,(p-.55)/.45));const boundaryTravel=travel*travel*(3-2*travel);
  const seatedZ=shot.place==='home'?-2.1:-1.95;
- s.A.position.set(focusA+(walk&&a==='boundary'?p*1.4:0),0,seated?seatedZ:.15);
+ s.A.position.set(focusA+(walk&&a==='boundary'?boundaryTravel*1.4:0),0,seated?seatedZ:.15);
  s.B.position.set(focusB+(walk&&a==='think'?p*.9:0),0,seated?seatedZ:.15);
  s.C.position.set(0,0,-2.75);s.C.scale.setScalar(1);
- s.A.rotation.y=.15;s.B.rotation.y=-.15;s.C.rotation.y=.1;
- poseFigure(s.A,{time:t,talk:['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','homeTalk'].includes(a),sit:seated,
-  phone:a==='reply'||a==='boundary',walking:a==='boundary'&&p>.3,thinking:(soloA&&a==='think')||a==='reply',look:1,viewAngle:viewAngle-.15});
- poseFigure(s.B,{time:t,talk:['solution','agree','balance','clearAnswer'].includes(a),listen:['listen','meetingListen'].includes(a),sit:seated,
-  pointing:['solution','agree','clearAnswer','clarity','boundary'].includes(a),phone:a==='pause'||a==='homeTalk',phoneLower:a==='pause'?Math.max(0,Math.min(1,(p-.35)*3)):0,walking:a==='think',thinking:a==='think',look:-1,viewAngle:viewAngle+.15});
- poseFigure(s.C,{time:t,talk:a==='interrupt'&&p<.25,sit:meeting,listen:true,look:1,viewAngle:viewAngle-.1});
+ // Characters sit squarely on their seats; animated heads independently turn
+ // to the speaker/camera without rotating the whole rig through chair backs.
+ s.A.rotation.y=0;s.B.rotation.y=0;s.C.rotation.y=0;
+ for(const [who,figure] of [['A',s.A],['B',s.B],['C',s.C]]){
+  const performance=actingFor(shot,who,p,t);
+  poseFigure(figure,{time:t,sit:who==='C'?meeting:seated,viewAngle,performance});
+ }
  for(const bubble of s.bubbles)bubble.visible=false;
  const noisy=['hook','overExplain','noise','interrupt','reply'].includes(a);
  if(noisy){

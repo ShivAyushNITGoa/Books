@@ -27,7 +27,7 @@ export function cameraPose(shot,time){
  if(groupFocus&&shot.angle)targetOffset=['solution','agree','clarity','balance'].includes(action)?1.75:-1.75;
  const beatProgress=Math.max(0,Math.min(1,(time-shot.beatStart)/(shot.beatEnd-shot.beatStart)));
  if(action==='think'&&shot.clip!==7)targetOffset+=beatProgress*.9;
- if(action==='boundary')targetOffset+=beatProgress*1.4;
+ if(action==='boundary')targetOffset+=smooth((beatProgress-.55)/.45)*1.4;
  const sign=(shot.beatIndex%2===0?1:-1),baseAngles=[-.48,.52,-.72,.63,-.34,.75];
  let a=shot.angle?sign*1.12:baseAngles[shot.beatIndex%baseAngles.length];
  const angle=a+(shot.angle?-.15:.18)*sign*p;

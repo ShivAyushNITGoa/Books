@@ -102,35 +102,43 @@ export function createFigure(who){
  root.userData={who,nodes:{body,neck,leftUpper,leftLower,rightUpper,rightLower,leftThigh,leftShin,rightThigh,rightShin,lh,rh,lf,rf,pelvis,cuffL,cuffR,sleeveL,sleeveR,head,eyes,brows,mouth,mouthShape,tongue,smile,neutral,device}};return root;
 }
 function point(mesh,p){mesh.position.set(...p)}
-export function poseFigure(root,{time=0,talk=false,listen=false,sit=false,phone=false,phoneLower=0,pointing=false,thinking=false,walking=false,boundary=false,look=0,viewAngle=0}={}){
- const n=root.userData.nodes,who=root.userData.who,drop=sit?.38:0;
- const hip=[0,1.12-drop,0],neckBase=[0,2.2-drop,0],headPos=[0,2.73-drop,0];
- const bounce=walking?Math.abs(Math.sin(time*7))*.045:Math.sin(time*1.3+(who==='A'?0:1))*.016;
- hip[1]+=bounce;neckBase[1]+=bounce;headPos[1]+=bounce;
- point(n.pelvis,[0,hip[1]+.08,0]);n.body.position.set(0,1.67-drop+bounce,0);placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
- n.head.position.set(...headPos);n.head.rotation.z=(thinking?-.12:listen?.06:0)+.025*Math.sin(time*1.8+(who==='A'?0:1));
- n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.65))+look*.06;
+export function poseFigure(root,{time=0,sit=false,viewAngle=0,performance}={}){
+ const n=root.userData.nodes,who=root.userData.who,act=performance,drop=sit?.38:0;
+ // A seated thigh stays above the seat until the knee clears its front edge.
+ const bounce=sit?0:Math.abs(Math.sin(time*7))*.035*act.walk;
+ const hip=[0,1.12-drop+(sit?.075:0)+bounce,0],headPos=[0,2.73-drop+bounce,0];
+ point(n.pelvis,[0,hip[1]+(sit?.10:.16),0]);n.body.position.set(0,1.67-drop+bounce,0);
+ placeSegment(n.neck,[0,2.05-drop+bounce,0],[0,2.33-drop+bounce,0]);
+ n.head.position.set(...headPos);n.head.rotation.z=act.tilt+.012*Math.sin(time*1.4+(who==='A'?0:1));
+ n.head.rotation.x=act.nod;n.head.rotation.y=Math.max(-.72,Math.min(.72,viewAngle*.65))+act.turn;
  const blink=Math.sin(time*.8+(who==='A'?0:who==='B'?2:4))>.993?.12:1;
- for(const eye of n.eyes){eye.scale.y=blink*(listen?.72:1);eye.userData.pupil.position.x=.014*Math.sin(time*.8+look)}
- n.brows.forEach((b,i)=>{b.position.y=.21+(thinking?.018:talk?.013*Math.sin(time*3):0);b.rotation.z=(i?1:-1)*(thinking?-.16:talk?.12:.05)});
- n.mouth.visible=talk;n.smile.visible=!talk&&!listen&&!thinking;n.neutral.visible=!talk&&(listen||thinking);n.mouth.scale.y=talk?.45+.55*Math.abs(Math.sin(time*7.3)):1;
- const stride=walking?Math.sin(time*7)*.45:0;
- const lk=sit?[-.16,.49,.37]:[-.18,.55,stride*.35],rk=sit?[.19,.49,.37]:[.18,.55,-stride*.35];
- const lfoot=sit?[-.18,.09,.65]:[-.19,.09,stride],rfoot=sit?[.2,.09,.65]:[.19,.09,-stride];
- placeSegment(n.leftThigh,[-.10,hip[1],0],lk);placeSegment(n.leftShin,lk,lfoot);point(n.lf,lfoot);
- placeSegment(n.rightThigh,[.10,hip[1],0],rk);placeSegment(n.rightShin,rk,rfoot);point(n.rf,rfoot);
+ const listening=['listen','distracted','surprised'].includes(act.profile);
+ for(const eye of n.eyes){eye.scale.y=blink*(listening?.8:1);eye.userData.pupil.position.x=.015*Math.sin(time*.8+act.turn)}
+ n.brows.forEach((b,i)=>{b.position.y=.21+act.mouth*.015;b.rotation.z=(i?1:-1)*(act.profile==='interrupt'?-.18:act.mouth*.10+.04)});
+ n.mouth.visible=act.mouth>.06;n.smile.visible=act.mouth<=.06&&!listening&&!['reflect','question','decide','reply','pausePhone','boundary','walkThink'].includes(act.profile);
+ n.neutral.visible=act.mouth<=.06&&!n.smile.visible;n.mouth.scale.y=.35+act.mouth*.65;
+ const cycle=Math.sin(time*4),stride=cycle*.16*act.walk;
+ const leftLift=Math.max(0,cycle)*.10*act.walk,rightLift=Math.max(0,-cycle)*.10*act.walk;
+ const lk=sit?[-.16,.84,.55]:[-.18,.55+leftLift*.5,stride*.35],rk=sit?[.19,.84,.55]:[.18,.55+rightLift*.5,-stride*.35];
+ const lfoot=sit?[-.18,.075,.58]:[-.19,.075+leftLift,stride],rfoot=sit?[.2,.075,.58]:[.19,.075+rightLift,-stride];
+ const lhip=[-.10,hip[1],0],rhip=[.10,hip[1],0];
+ placeSegment(n.leftThigh,lhip,lk);placeSegment(n.leftShin,lk,lfoot);point(n.lf,lfoot);
+ placeSegment(n.rightThigh,rhip,rk);placeSegment(n.rightShin,rk,rfoot);point(n.rf,rfoot);
  const ls=[-.29,2.01-drop+bounce,0],rs=[.29,2.01-drop+bounce,0];
- let l=[-.53,1.28-drop+bounce,-stride*.45],r=[.53,1.28-drop+bounce,stride*.45];
- if(talk)r=[.75,1.65-drop+bounce+.09*Math.sin(time*3.4),.35];
- if(pointing)r=[.92,1.93-drop+bounce,.35];
- if(thinking)r=[.25,2.25-drop+bounce,.47];
- if(boundary)r=[.80,1.88-drop+bounce,.30];
- if(phone){const down=Math.max(0,Math.min(1,phoneLower));r=[.22+.30*down,1.72-drop+bounce-.48*down,.4-.25*down];l=[-.12-.4*down+.04*Math.sin(time*6)*(1-down),1.7-drop+bounce-.40*down,.37-.36*down]}
+ let l=[act.left[0],act.left[1]-drop+bounce,act.left[2]],r=[act.right[0],act.right[1]-drop+bounce,act.right[2]];
+ if(act.walk>.01&&!act.phone){l[2]-=stride*.35;r[2]+=stride*.35}
+ if(act.phone){
+  const down=Math.max(0,Math.min(1,act.phoneLower));
+  r=[.25+.27*down,1.78-drop+bounce-.46*down,.08];
+  if(act.profile==='boundary'&&down>.85)l=[act.left[0],act.left[1]-drop+bounce,act.left[2]];
+  else l=[.09-.53*down+.025*Math.sin(time*8)*(1-down),1.81-drop+bounce-.43*down,.14*(1-down)];
+ }
  const elbow=(s,h,side)=>[(s[0]+h[0])*.5+side*.10,(s[1]+h[1])*.5-.12,(s[2]+h[2])*.5];
- const le=elbow(ls,l,-1),re=elbow(rs,r,1);
- point(n.sleeveL,ls);point(n.sleeveR,rs);
+ const le=elbow(ls,l,-1),re=elbow(rs,r,1);point(n.sleeveL,ls);point(n.sleeveR,rs);
  const near=(a,b)=>a.map((v,i)=>v*.18+b[i]*.82);point(n.cuffL,near(le,l));point(n.cuffR,near(re,r));
  placeSegment(n.leftUpper,ls,le);placeSegment(n.leftLower,le,l);point(n.lh,l);
  placeSegment(n.rightUpper,rs,re);placeSegment(n.rightLower,re,r);point(n.rh,r);
- n.device.visible=phone;if(phone)n.device.position.set(r[0],r[1]+.14,r[2]+.04);
+ n.device.visible=act.phone;if(act.phone)n.device.position.set(r[0],r[1]+.14,r[2]+.04);
+ // Expose actual animated segments for the collision regression audit.
+ root.userData.pose={sit,profile:act.profile,points:{lhip,rhip,lk,rk,lfoot,rfoot,ls,rs,le,re,l,r,head:headPos}};
 }

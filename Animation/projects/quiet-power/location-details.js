@@ -5,9 +5,9 @@ const palette={ink:0x303033,wood:0x9e7051,paper:0xffefcb,blue:0x77b6d0,coral:0xe
 const materials=new Map();
 function mat(color){if(!materials.has(color))materials.set(color,new THREE.MeshStandardMaterial({color,roughness:.92}));return materials.get(color)}
 const outline=new THREE.LineBasicMaterial({color:0x38302d,transparent:true,opacity:.8,toneMapped:false});
-function box(g,x,y,z,w,h,d,c,edges=true){const geo=new THREE.BoxGeometry(w,h,d),m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);if(edges&&Math.min(w,h,d)>.045)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),outline));g.add(m);return m}
+function box(g,x,y,z,w,h,d,c,edges=true){const geo=new THREE.BoxGeometry(w,h,d),m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);if(Math.min(w,h,d)>.045)m.userData.collision='set dressing';if(edges&&Math.min(w,h,d)>.045)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),outline));g.add(m);return m}
 function ball(g,x,y,z,r,c){const m=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),mat(c));m.position.set(x,y,z);g.add(m);return m}
-function tube(g,x,y,z,r,h,c){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),mat(c));m.position.set(x,y,z);g.add(m);return m}
+function tube(g,x,y,z,r,h,c){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),mat(c));m.position.set(x,y,z);m.userData.collision='cylinder prop';g.add(m);return m}
 function disk(g,x,y,z,r,c){const m=new THREE.Mesh(new THREE.CircleGeometry(r,28),mat(c));m.position.set(x,y,z);g.add(m);return m}
 function mug(g,x,z,color){tube(g,x,1.31,z,.12,.20,color);tube(g,x,1.415,z,.1,.012,0x493c35);const handle=new THREE.Mesh(new THREE.TorusGeometry(.07,.018,8,16),mat(color));handle.position.set(x+.12,1.32,z);g.add(handle)}
 function books(g,x,y,z){for(let i=0;i<4;i++){const w=.62-i*.05;const item=box(g,x+(i%2)*.03,y+i*.09,z,w,.075,.38,[palette.blue,palette.coral,palette.yellow,palette.green][i]);item.rotation.y=(i%2?1:-1)*.08}}
@@ -61,7 +61,7 @@ export function decorateLocation(g,place){
   rug(g,0,1.5,4.8,2.3);art(g,2.4,2.85,-4.58,'landscape');clock(g,4.4,3.65,-4.65);
   box(g,-1.2,1.1,-2.72,.7,.48,.20,palette.yellow);box(g,1.2,1.1,-2.72,.7,.48,.20,palette.blue);
   for(let i=0;i<3;i++)box(g,1.2,1.11+(i-1)*.12,-2.60,.45,.025,.025,palette.paper,false);
-  books(g,.55,1.26,1.8);mug(g,-.6,1.65,palette.blue);
+  books(g,3.7,1.26,.35);mug(g,4.12,.35,palette.blue);
   box(g,-5,2.7,-4.62,.36,2.8,.15,0xd6ab83);box(g,-1.78,2.7,-4.62,.36,2.8,.15,0xd6ab83);
  }
 }

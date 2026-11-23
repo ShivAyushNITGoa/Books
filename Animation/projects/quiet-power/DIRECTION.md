@@ -23,9 +23,44 @@ The 26 editorial beats in `storyboard.js` each receive two moving perspective se
 
 Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is 128.079 seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, cut flashes and hand-drawn-style action accents. Nineteen external CC0 sound effects by Kenney (varied swishes, plucks, questions, interface cues, glass taps, a short pizzicato and soft impacts) follow approximate editorial cues. See `sfx/README.md` and `sfx/sources.json` for sources, hashes and transcodes. SFX are on by default and may be muted; there is no music or polished sound mix. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
 
+## Performance and object-contact plan
+
+Each of the 26 beats has an authored three-character action assignment in `acting3d.js`. Keyframes define gestures, gaze, head motion and emotional timing over beat progress; both angles sample the same progress rather than restarting the action. The profiles below are movement intentions, not word-aligned dialogue: explain/rapid use different hand rhythms; listen and surprised use reactions; propose and agree lead the meeting change; reply types on a held phone; pausePhone lowers it before looking up; reflect/decide consider alternatives; boundary lowers the phone, holds a palm out and then walks. A role may be off-screen or hidden in a close-up.
+
+The seat supports each pelvis while thighs run above the chair seat and knees clear its front edge. Table legs are inset away from seated feet; the home side table is outside the conversation area. Posing remains procedural and shared across similar beats. `audit-collisions.mjs` samples the animated rig and phone against tagged furniture, the monitor and substantial set dressing, plus seat support and floor clearance; it does not prove continuous collision freedom or check every object. `audit-acting.mjs` checks that assigned poses change and persist across camera cuts.
+
+| Beat | Approximate time | Story beat | A | B | C |
+|---|---|---|---|---|---|
+| 1 | 0:00.0–0:02.9 | Opening question | explain | listen | idle |
+| 2 | 0:02.9–0:09.6 | Too many explanations | rapid | distracted | idle |
+| 3 | 0:09.6–0:14.3 | The attentive listener | finish | listen | idle |
+| 4 | 0:14.3–0:17.5 | The question | idle | question | idle |
+| 5 | 0:17.5–0:21.8 | Clarity has impact | explain | present | idle |
+| 6 | 0:21.8–0:26.4 | Constant chatter | rapid | distracted | idle |
+| 7 | 0:26.4–0:31.1 | First, listen | finish | listen | idle |
+| 8 | 0:31.1–0:35.5 | Understand before speaking | idle | walkThink | idle |
+| 9 | 0:35.5–0:39.8 | One considered thought | idle | present | idle |
+| 10 | 0:39.8–0:44.0 | Workplace disagreement | explain | listen | listen |
+| 11 | 0:44.0–0:49.9 | Interrupting the room | interrupt | surprised | surprised |
+| 12 | 0:49.9–0:55.3 | Listen to the whole room | finish | listen | listen |
+| 13 | 0:55.3–0:59.2 | Offer a solution | listen | propose | listen |
+| 14 | 0:59.2–1:02.5 | The direction changes | agree | agree | agree |
+| 15 | 1:02.5–1:06.8 | A different setting | explain | listen | idle |
+| 16 | 1:06.8–1:14.6 | Every message gets a reply | reply | listen | idle |
+| 17 | 1:14.6–1:20.2 | Choose not to react immediately | idle | pausePhone | idle |
+| 18 | 1:20.2–1:24.4 | Not a call to be silent | explain | reassuring | idle |
+| 19 | 1:24.4–1:28.7 | First: listen | finish | listen | listen |
+| 20 | 1:28.7–1:32.8 | Second: think | reflect | idle | idle |
+| 21 | 1:32.8–1:38.2 | Third: set a boundary | boundary | idle | idle |
+| 22 | 1:38.2–1:44.5 | Thought, clarity, conduct | decide | present | idle |
+| 23 | 1:44.5–1:50.4 | Ask yourself | idle | question | idle |
+| 24 | 1:50.4–1:56.1 | What am I trying to say? | decide | idle | idle |
+| 25 | 1:56.1–2:02.8 | Return to the busy conversation | rapid | distracted | idle |
+| 26 | 2:02.8–2:08.0 | Return to listening | finish | listen | idle |
+
 ## Coverage shot list
 
-Direction descriptions below are editorial intentions, not claims of completed bespoke character animation; several actions still share procedural poses. The central coworker is shown in the meeting master and hidden in close coverage to avoid distracting intersections.
+Direction descriptions below are editorial intentions, not claims of word-by-word synchronization or fully bespoke character animation; some beats share performance profiles. The central coworker is shown in the meeting master and hidden in close coverage to avoid distracting intersections.
 
 | # | Approximate time | Shot | Location | Direction and action | On-screen words |
 |---|---|---|---|---|---|

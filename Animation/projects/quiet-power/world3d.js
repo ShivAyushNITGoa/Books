@@ -35,8 +35,17 @@ function door(parent,x,y,z){
  sphere(parent,x+.5,y-.05,z+.26,.07,colors.gold);
 }
 function bench(parent,x,z){box(parent,x,.7,z,2.8,.18,.65,colors.wood);for(let k of [-1,1])box(parent,x+k*1.05,.36,z,.12,.72,.48,colors.ink);box(parent,x,1.18,z-.26,2.8,.8,.12,colors.wood)}
-function table(parent,x,z,w=3.3,d=1.4){box(parent,x,1.15,z,w,.14,d,colors.wood);for(const a of [-1,1])for(const b of [-1,1])box(parent,x+a*(w/2-.18),.55,z+b*(d/2-.15),.12,1.1,.12,colors.ink)}
-function chair(parent,x,z){box(parent,x,.68,z,.72,.12,.7,colors.wood);box(parent,x,1.28,z-.3,.72,1.2,.12,colors.wood);for(const a of [-1,1])for(const b of [-1,1])box(parent,x+a*.29,.33,z+b*.27,.08,.66,.08,colors.ink)}
+function solid(mesh,label){mesh.userData.collision=label;return mesh}
+function table(parent,x,z,w=3.3,d=1.4){
+ solid(box(parent,x,1.15,z,w,.14,d,colors.wood),'tabletop');
+ // Inset legs leave a clear seated-leg corridor at either end.
+ for(const a of [-1,1])for(const b of [-1,1])solid(box(parent,x+a*w*.25,.55,z+b*(d/2-.15),.12,1.1,.12,colors.ink),'table leg');
+}
+function chair(parent,x,z){
+ solid(box(parent,x,.68,z,.72,.12,.7,colors.wood),'chair seat');
+ solid(box(parent,x,1.15,z-.405,.72,.90,.12,colors.wood),'chair back');
+ for(const a of [-1,1])for(const b of [-1,1])solid(box(parent,x+a*.29,.33,z+b*.27,.08,.66,.08,colors.ink),'chair leg');
+}
 function plant(parent,x,z,s=1){
  cyl(parent,x,.25*s,z,.32*s,.5*s,0xa77155);cyl(parent,x,.53*s,z,.09*s,.17*s,0x5c7058);
  for(let i=0;i<8;i++){const a=i*Math.PI/4;let m=sphere(parent,x+Math.cos(a)*.22*s,(.85+(i%2)*.13)*s,z+Math.sin(a)*.22*s,.25*s,i%2?0x789275:0x93a280);m.scale.set(.62,1.5,.55)}
@@ -69,7 +78,7 @@ function room(scene,place,color){
 }
 function buildOffice(scene){let g=room(scene,'office',0x66969e);window3(g,-3.4,2.7,-4.85,3.1,2.5);window3(g,3.4,2.7,-4.85,3.1,2.5);framedPanel(g,0,3,-4.82,1.5,1.4,colors.paper);table(g,0,-.9,3.7,1.35);chair(g,-1.75,-1.95);chair(g,1.75,-1.95);shelf(g,4.65,1.65,-4.7);plant(g,-5,-3.6,.8);lamp(g,-4,-3);lamp(g,4,-3);door(g,-5.1,1.75,-4.81);decorateLocation(g,'office')}
 function buildMeeting(scene){let g=room(scene,'meeting',0xb87973);window3(g,-3.7,2.75,-4.85,2.5,2.4);board(g,1.8,2.7,-4.8);table(g,0,-.4,4.3,1.6);chair(g,-1.75,-1.95);chair(g,1.75,-1.95);chair(g,0,-2.75);plant(g,5,-3.5,.85);lamp(g,-4,-3);lamp(g,4,-3);door(g,-5.05,1.75,-4.82);decorateLocation(g,'meeting')}
-function buildStudio(scene){let g=room(scene,'studio',0x8aa1a1);window3(g,-3.7,2.7,-4.85,3.5,2.5);board(g,2.35,2.65,-4.8);table(g,0,-.85,4.2,1.3);box(g,0,1.85,-1,1.8,1.15,.13,colors.ink);box(g,0,1.85,-.9,1.65,1,.05,0x93a8a0);shelf(g,4.9,1.7,-4.7);plant(g,-5,-3.3,.7);lamp(g,-4.5,-3);door(g,-5.1,1.75,-4.81);decorateLocation(g,'studio')}
+function buildStudio(scene){let g=room(scene,'studio',0x8aa1a1);window3(g,-3.7,2.7,-4.85,3.5,2.5);board(g,2.35,2.65,-4.8);table(g,0,-.85,4.2,1.3);solid(box(g,0,1.85,-1,1.8,1.15,.13,colors.ink),'monitor');box(g,0,1.85,-.9,1.65,1,.05,0x93a8a0);shelf(g,4.9,1.7,-4.7);plant(g,-5,-3.3,.7);lamp(g,-4.5,-3);door(g,-5.1,1.75,-4.81);decorateLocation(g,'studio')}
 function buildCorridor(scene){
  const [x,z]=LOCATIONS.corridor,g=new THREE.Group();g.position.set(x,0,z);scene.add(g);tiledFloor(g,40,8,0x9a866e);
  box(g,0,4.5,-4,40,9,.2,0x53656a);box(g,0,2.65,-3.86,40,.1,.08,colors.gold);
@@ -88,13 +97,13 @@ function buildOutdoor(scene,place){
   box(g,0,2.45,-5.3,40,4.9,.2,0x82a99b);window3(g,-3,2.8,-5.15,4,3);window3(g,3,2.8,-5.15,4,3);box(g,0,2.65,-5.02,12,.1,.1,colors.gold);
   for(const x of [-4,0,4]){for(let i=-1;i<=1;i++){const cloud=sphere(g,x+i*.36,5.4+(i===0?.12:0),-5.34,.34,0xf7f0d9);cloud.scale.set(1.5,.58,.35)}}
   box(g,0,.06,-4.6,11,.12,.65,0x799d72);
-  bench(g,3.3,-2.8);tree(g,-4.6,-2.5,1.1);plant(g,4.8,2,.8);
+  bench(g,3.3,-2.8);tree(g,-8,-2.5,1.1);plant(g,4.8,2,.8);
  }else if(place==='atrium'){
   walls(g,0x94b392,12,10);window3(g,-3.2,2.7,-4.85,3.7,2.6);window3(g,3.2,2.7,-4.85,3.7,2.6);tree(g,-4.3,-2.8,.9);tree(g,4.3,-2.8,.9);bench(g,0,-2.8);
  }else{
   walls(g,0xc78a7a,12,10);window3(g,-3.5,2.7,-4.85,3.5,2.5);framedPanel(g,2.3,2.8,-4.8,2.2,1.5,0xb69a7e);
   // Sofa in a home rather than another copy of the office.
-  box(g,0,.38,-2.5,4,.70,1.3,0x73554a);box(g,0,1.25,-3.03,4,1.2,.3,0xa07c6b);table(g,0,1.8,2.4,1);plant(g,4.9,-3.4,.75);lamp(g,-3,-1);
+  solid(box(g,0,.38,-2.5,4,.70,1.3,0x73554a),'sofa seat');solid(box(g,0,1.18,-3.03,4,.88,.3,0xa07c6b),'sofa back');table(g,3.8,.35,1.2,.8);plant(g,4.9,-3.4,.75);lamp(g,-3,-1);
  }
  decorateLocation(g,place);
 }
@@ -103,6 +112,7 @@ export function buildWorld(scene){
  for(const [name,build] of Object.entries({office:buildOffice,meeting:buildMeeting,studio:buildStudio,corridor:buildCorridor})) {const g=new THREE.Group();scene.add(g);build(g);sets[name]=g}
  for(const name of ['atrium','courtyard','home']) {const g=new THREE.Group();scene.add(g);buildOutdoor(g,name);sets[name]=g}
  scene.userData.sets=sets;
+ const obstacles={};for(const [name,set] of Object.entries(sets)){obstacles[name]=[];set.traverse(o=>{if(o.userData.collision)obstacles[name].push(o)})}scene.userData.obstacles=obstacles;
  // Shared walkways physically link the corridor and the outdoor sets.
  box(scene,0,-.12,18,6,.24,8,0xa89377);box(scene,-7.5,-.12,21,15,.24,3,0xa89377);box(scene,10,-.12,24,20,.24,3,0xa89377);
  box(scene,0,-.27,10,150,.24,110,0x947c66);
