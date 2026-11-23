@@ -17,6 +17,10 @@ export function buildRiver(parent){
  box(fixed,0xb2a47d,[0,1.5,0],[15,.3,3]);for(const x of [-6,-3,0,3,6])box(fixed,0x92957b,[x,.7,0],[.4,1.4,1]);
  for(const z of [-1.4,1.4]){segment(fixed,0x6e7e6a,[-7,2.5,z],[7,2.5,z],.035);for(const x of [-7,-3.5,0,3.5,7])segment(fixed,0x6e7e6a,[x,1.65,z],[x,2.5,z],.032);}
  pump(fixed,9,-7);pump(fixed,9,11);house(fixed,17,4,5,0xb8a67e);
+ // Extra bank revetment, a second handwheel and floating debris for river depth.
+ for(let i=0;i<40;i++){const z=-40+i*2,x=Math.sin(z*.07)*5;for(const side of [-1,1])box(fixed,0x7a6a4a,[x+side*3.4,.1,z],[.4,.3,.8]);}
+ const wheel2=handwheel(root,[-6,2.3,-3]);segment(fixed,0x6a7b68,[-6,0,-3],[-6,2.3,-3],.055);
+ for(let i=0;i<6;i++){const b=ball(root,0x8a7a56,[-3+i*2,1.0,2+Math.sin(i)*1],.12);}
  const wheel=handwheel(root,[6,2.3,3]);segment(fixed,0x6a7b68,[6,0,3],[6,2.3,3],.055);batch(fixed);
  const current=flowParticles(root,[path,...branches],220),grit=dust(root,280,26);
  const engineer=new Actor(root,{id:'river-surveyor',color:0xab8a53,hair:0x4d3c2c,route:[[0,7,5],[311,7,5]],facing:Math.PI,actions:[{start:0,end:311,kind:'sketch'}]});

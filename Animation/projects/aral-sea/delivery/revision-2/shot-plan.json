@@ -10,22 +10,22 @@
     "beatStart": 0,
     "beatEnd": 6.416666666666667,
     "start": 0,
-    "end": 2.125,
+    "end": 1.625,
     "startFrame": 0,
-    "endFrame": 51,
+    "endFrame": 39,
     "from": [
-      10,
-      4.5,
-      -14.78
+      14,
+      5,
+      -17.78
     ],
     "to": [
-      4,
-      5.2,
-      -11.78
+      3,
+      5.4,
+      -10.78
     ],
     "aim": [
       0,
-      1.6,
+      1.7,
       -2
     ],
     "endAim": [
@@ -48,18 +48,18 @@
     "beatIndex": 0,
     "beatStart": 0,
     "beatEnd": 6.416666666666667,
-    "start": 2.125,
-    "end": 4.291666666666667,
-    "startFrame": 51,
-    "endFrame": 103,
+    "start": 1.625,
+    "end": 3.2083333333333335,
+    "startFrame": 39,
+    "endFrame": 77,
     "from": [
-      8,
-      3.8,
-      -9.78
+      9,
+      4,
+      -10.78
     ],
     "to": [
       1,
-      3.2,
+      3.4,
       -7.78
     ],
     "aim": [
@@ -78,28 +78,67 @@
     "view": 0
   },
   {
-    "id": "desert-bow--3-harbour",
+    "id": "desert-bow--3-delta",
     "beatId": "desert-bow",
-    "scene": "harbour",
+    "scene": "delta",
     "a": 0,
     "b": 2,
     "index": 2,
     "beatIndex": 0,
     "beatStart": 0,
     "beatEnd": 6.416666666666667,
-    "start": 4.291666666666667,
-    "end": 6.416666666666667,
-    "startFrame": 103,
-    "endFrame": 154,
+    "start": 3.2083333333333335,
+    "end": 4.833333333333333,
+    "startFrame": 77,
+    "endFrame": 116,
     "from": [
-      -16.772224835044085,
-      9,
-      -20.148213919830802
+      15,
+      4.4,
+      -13.78
     ],
     "to": [
-      -8.772224835044083,
       6,
-      -15.148213919830804
+      3.2,
+      -8.78
+    ],
+    "aim": [
+      0,
+      0.5,
+      -2
+    ],
+    "endAim": [
+      0,
+      0.5,
+      -1
+    ],
+    "fov": 49,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 0
+  },
+  {
+    "id": "desert-bow--4-harbour",
+    "beatId": "desert-bow",
+    "scene": "harbour",
+    "a": 0,
+    "b": 2,
+    "index": 3,
+    "beatIndex": 0,
+    "beatStart": 0,
+    "beatEnd": 6.416666666666667,
+    "start": 4.833333333333333,
+    "end": 6.416666666666667,
+    "startFrame": 116,
+    "endFrame": 154,
+    "from": [
+      -18.772224835044085,
+      9,
+      -22.148213919830802
+    ],
+    "to": [
+      -7.772224835044083,
+      6.2,
+      -14.148213919830804
     ],
     "aim": [
       -1,
@@ -122,32 +161,32 @@
     "scene": "wreck",
     "a": 2,
     "b": 5,
-    "index": 3,
+    "index": 4,
     "beatIndex": 1,
     "beatStart": 6.416666666666667,
     "beatEnd": 20.916666666666668,
     "start": 6.416666666666667,
-    "end": 8.833333333333334,
+    "end": 8.041666666666666,
     "startFrame": 154,
-    "endFrame": 212,
+    "endFrame": 193,
     "from": [
-      -7.772224835044083,
-      3.4,
+      -8.772224835044083,
+      3.6,
       -4.148213919830804
     ],
     "to": [
-      -4.772224835044083,
-      4.4,
+      -3.7722248350440837,
+      4.6,
       2.8517860801691968
     ],
     "aim": [
       -2,
-      0.8,
+      0.9,
       0
     ],
     "endAim": [
       -2,
-      0.8,
+      0.9,
       1
     ],
     "fov": 46.77084654833376,
@@ -161,22 +200,22 @@
     "scene": "harbour",
     "a": 2,
     "b": 5,
-    "index": 4,
+    "index": 5,
     "beatIndex": 1,
     "beatStart": 6.416666666666667,
     "beatEnd": 20.916666666666668,
-    "start": 8.833333333333334,
-    "end": 11.25,
-    "startFrame": 212,
-    "endFrame": 270,
+    "start": 8.041666666666666,
+    "end": 9.625,
+    "startFrame": 193,
+    "endFrame": 231,
     "from": [
-      19.936790325825683,
-      12,
-      -23.020296672439894
+      21.936790325825683,
+      13,
+      -26.020296672439894
     ],
     "to": [
-      10.936790325825681,
-      8,
+      9.936790325825681,
+      8.4,
       -19.020296672439894
     ],
     "aim": [
@@ -200,139 +239,22 @@
     "scene": "delta",
     "a": 2,
     "b": 5,
-    "index": 5,
-    "beatIndex": 1,
-    "beatStart": 6.416666666666667,
-    "beatEnd": 20.916666666666668,
-    "start": 11.25,
-    "end": 13.666666666666666,
-    "startFrame": 270,
-    "endFrame": 328,
-    "from": [
-      14,
-      4.2,
-      -12.78
-    ],
-    "to": [
-      6,
-      3,
-      -8.78
-    ],
-    "aim": [
-      0,
-      0.5,
-      -2
-    ],
-    "endAim": [
-      0,
-      0.5,
-      -1
-    ],
-    "fov": 49,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 0
-  },
-  {
-    "id": "ship-graveyard--4-harbour",
-    "beatId": "ship-graveyard",
-    "scene": "harbour",
-    "a": 2,
-    "b": 5,
     "index": 6,
     "beatIndex": 1,
     "beatStart": 6.416666666666667,
     "beatEnd": 20.916666666666668,
-    "start": 13.666666666666666,
-    "end": 16.083333333333332,
-    "startFrame": 328,
-    "endFrame": 386,
+    "start": 9.625,
+    "end": 11.25,
+    "startFrame": 231,
+    "endFrame": 270,
     "from": [
-      8.789766092933181,
-      6,
-      -10.82443835851612
-    ],
-    "to": [
-      14.789766092933181,
-      10,
-      -18.824438358516122
-    ],
-    "aim": [
-      -1,
-      1.4,
-      -2
-    ],
-    "endAim": [
-      0,
-      1,
-      -2
-    ],
-    "fov": 45.44978707265282,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 3
-  },
-  {
-    "id": "ship-graveyard--5-wreck",
-    "beatId": "ship-graveyard",
-    "scene": "wreck",
-    "a": 2,
-    "b": 5,
-    "index": 7,
-    "beatIndex": 1,
-    "beatStart": 6.416666666666667,
-    "beatEnd": 20.916666666666668,
-    "start": 16.083333333333332,
-    "end": 18.5,
-    "startFrame": 386,
-    "endFrame": 444,
-    "from": [
-      7.936790325825681,
+      -10.772224835044083,
       8,
-      9.979703327560108
-    ],
-    "to": [
-      1.9367903258256816,
-      6,
-      8.979703327560108
-    ],
-    "aim": [
-      0,
-      0.7,
-      0
-    ],
-    "endAim": [
-      -1,
-      0.8,
-      0
-    ],
-    "fov": 49.41240109745717,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 2
-  },
-  {
-    "id": "ship-graveyard--6-delta",
-    "beatId": "ship-graveyard",
-    "scene": "delta",
-    "a": 2,
-    "b": 5,
-    "index": 8,
-    "beatIndex": 1,
-    "beatStart": 6.416666666666667,
-    "beatEnd": 20.916666666666668,
-    "start": 18.5,
-    "end": 20.916666666666668,
-    "startFrame": 444,
-    "endFrame": 502,
-    "from": [
-      -9.772224835044083,
-      8,
-      14.851786080169196
+      15.851786080169196
     ],
     "to": [
       -2.7722248350440837,
-      5,
+      5.2,
       10.851786080169196
     ],
     "aim": [
@@ -351,40 +273,274 @@
     "view": 1
   },
   {
+    "id": "ship-graveyard--4-pan",
+    "beatId": "ship-graveyard",
+    "scene": "pan",
+    "a": 2,
+    "b": 5,
+    "index": 7,
+    "beatIndex": 1,
+    "beatStart": 6.416666666666667,
+    "beatEnd": 20.916666666666668,
+    "start": 11.25,
+    "end": 12.875,
+    "startFrame": 270,
+    "endFrame": 309,
+    "from": [
+      16,
+      5,
+      -15.78
+    ],
+    "to": [
+      5,
+      4.4,
+      -9.78
+    ],
+    "aim": [
+      0,
+      0.6,
+      -2
+    ],
+    "endAim": [
+      0,
+      0.5,
+      -1
+    ],
+    "fov": 49,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 0
+  },
+  {
+    "id": "ship-graveyard--5-harbour",
+    "beatId": "ship-graveyard",
+    "scene": "harbour",
+    "a": 2,
+    "b": 5,
+    "index": 8,
+    "beatIndex": 1,
+    "beatStart": 6.416666666666667,
+    "beatEnd": 20.916666666666668,
+    "start": 12.875,
+    "end": 14.458333333333334,
+    "startFrame": 309,
+    "endFrame": 347,
+    "from": [
+      9.789766092933181,
+      6,
+      -11.82443835851612
+    ],
+    "to": [
+      16.78976609293318,
+      10,
+      -19.824438358516122
+    ],
+    "aim": [
+      -1,
+      1.4,
+      -2
+    ],
+    "endAim": [
+      0,
+      1,
+      -2
+    ],
+    "fov": 45.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "ship-graveyard--6-wreck",
+    "beatId": "ship-graveyard",
+    "scene": "wreck",
+    "a": 2,
+    "b": 5,
+    "index": 9,
+    "beatIndex": 1,
+    "beatStart": 6.416666666666667,
+    "beatEnd": 20.916666666666668,
+    "start": 14.458333333333334,
+    "end": 16.083333333333332,
+    "startFrame": 347,
+    "endFrame": 386,
+    "from": [
+      8.936790325825681,
+      8.4,
+      10.979703327560108
+    ],
+    "to": [
+      1.9367903258256816,
+      6.2,
+      8.979703327560108
+    ],
+    "aim": [
+      0,
+      0.7,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.8,
+      0
+    ],
+    "fov": 49.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "ship-graveyard--7-delta",
+    "beatId": "ship-graveyard",
+    "scene": "delta",
+    "a": 2,
+    "b": 5,
+    "index": 10,
+    "beatIndex": 1,
+    "beatStart": 6.416666666666667,
+    "beatEnd": 20.916666666666668,
+    "start": 16.083333333333332,
+    "end": 17.708333333333332,
+    "startFrame": 386,
+    "endFrame": 425,
+    "from": [
+      8.936790325825681,
+      5,
+      -10.020296672439892
+    ],
+    "to": [
+      1.9367903258256816,
+      4,
+      -6.020296672439892
+    ],
+    "aim": [
+      -1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      1,
+      0.5,
+      0
+    ],
+    "fov": 48.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "ship-graveyard--8-pan",
+    "beatId": "ship-graveyard",
+    "scene": "pan",
+    "a": 2,
+    "b": 5,
+    "index": 11,
+    "beatIndex": 1,
+    "beatStart": 6.416666666666667,
+    "beatEnd": 20.916666666666668,
+    "start": 17.708333333333332,
+    "end": 19.291666666666668,
+    "startFrame": 425,
+    "endFrame": 463,
+    "from": [
+      -14.772224835044083,
+      6,
+      13.851786080169196
+    ],
+    "to": [
+      -3.7722248350440837,
+      5,
+      8.851786080169196
+    ],
+    "aim": [
+      0,
+      0.5,
+      1
+    ],
+    "endAim": [
+      0,
+      0.5,
+      0
+    ],
+    "fov": 50.77084654833376,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 1
+  },
+  {
+    "id": "ship-graveyard--9-harbour",
+    "beatId": "ship-graveyard",
+    "scene": "harbour",
+    "a": 2,
+    "b": 5,
+    "index": 12,
+    "beatIndex": 1,
+    "beatStart": 6.416666666666667,
+    "beatEnd": 20.916666666666668,
+    "start": 19.291666666666668,
+    "end": 20.916666666666668,
+    "startFrame": 463,
+    "endFrame": 502,
+    "from": [
+      -12.878448509813126,
+      4.4,
+      -9.216254955344251
+    ],
+    "to": [
+      2.121551490186874,
+      4.8,
+      -13.216254955344251
+    ],
+    "aim": [
+      -1,
+      1.3,
+      -1
+    ],
+    "endAim": [
+      0,
+      1.2,
+      0
+    ],
+    "fov": 46.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
     "id": "no-natural-disaster--1-wreck",
     "beatId": "no-natural-disaster",
     "scene": "wreck",
     "a": 5,
     "b": 8,
-    "index": 9,
+    "index": 13,
     "beatIndex": 2,
     "beatStart": 20.916666666666668,
     "beatEnd": 32.5,
     "start": 20.916666666666668,
-    "end": 23.25,
+    "end": 22.583333333333332,
     "startFrame": 502,
-    "endFrame": 558,
+    "endFrame": 542,
     "from": [
-      7.789766092933181,
-      3.8,
-      -9.82443835851612
+      3.7897660929331813,
+      3.2,
+      -8.82443835851612
     ],
     "to": [
-      0.7897660929331813,
-      3.2,
-      -7.824438358516121
+      -3.2102339070668187,
+      3.8,
+      -4.824438358516121
     ],
     "aim": [
       -1,
-      1,
+      0.8,
       0
     ],
     "endAim": [
-      -1,
       1,
+      0.8,
       0
     ],
-    "fov": 47.44978707265282,
+    "fov": 46.44978707265282,
     "comparison": false,
     "anchorYear": null,
     "view": 3
@@ -395,150 +551,33 @@
     "scene": "delta",
     "a": 5,
     "b": 8,
-    "index": 10,
+    "index": 14,
     "beatIndex": 2,
     "beatStart": 20.916666666666668,
     "beatEnd": 32.5,
-    "start": 23.25,
-    "end": 25.541666666666668,
-    "startFrame": 558,
-    "endFrame": 613,
+    "start": 22.583333333333332,
+    "end": 24.208333333333332,
+    "startFrame": 542,
+    "endFrame": 581,
     "from": [
-      13.936790325825681,
-      4.2,
-      -13.020296672439892
+      -8.210233907066819,
+      6,
+      12.17556164148388
     ],
     "to": [
-      5.936790325825681,
-      3,
-      -9.020296672439892
-    ],
-    "aim": [
-      0,
-      0.5,
-      -2
-    ],
-    "endAim": [
-      0,
-      0.5,
-      -1
-    ],
-    "fov": 49.41240109745717,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 2
-  },
-  {
-    "id": "no-natural-disaster--3-harbour",
-    "beatId": "no-natural-disaster",
-    "scene": "harbour",
-    "a": 5,
-    "b": 8,
-    "index": 11,
-    "beatIndex": 2,
-    "beatStart": 20.916666666666668,
-    "beatEnd": 32.5,
-    "start": 25.541666666666668,
-    "end": 27.875,
-    "startFrame": 613,
-    "endFrame": 669,
-    "from": [
-      10.121551490186874,
+      0.7897660929331813,
       4.5,
-      -15.216254955344251
-    ],
-    "to": [
-      4.121551490186874,
-      5.2,
-      -12.216254955344251
+      8.17556164148388
     ],
     "aim": [
       0,
-      1.6,
+      0.4,
       -2
     ],
     "endAim": [
       0,
-      1.5,
+      0.4,
       -1
-    ],
-    "fov": 45.29323627542388,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 4
-  },
-  {
-    "id": "no-natural-disaster--4-wreck",
-    "beatId": "no-natural-disaster",
-    "scene": "wreck",
-    "a": 5,
-    "b": 8,
-    "index": 12,
-    "beatIndex": 2,
-    "beatStart": 20.916666666666668,
-    "beatEnd": 32.5,
-    "start": 27.875,
-    "end": 30.166666666666668,
-    "startFrame": 669,
-    "endFrame": 724,
-    "from": [
-      -7.878448509813126,
-      3.4,
-      -4.216254955344252
-    ],
-    "to": [
-      -4.878448509813126,
-      4.4,
-      2.783745044655748
-    ],
-    "aim": [
-      -2,
-      0.8,
-      0
-    ],
-    "endAim": [
-      -2,
-      0.8,
-      1
-    ],
-    "fov": 45.29323627542388,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 4
-  },
-  {
-    "id": "no-natural-disaster--5-delta",
-    "beatId": "no-natural-disaster",
-    "scene": "delta",
-    "a": 5,
-    "b": 8,
-    "index": 13,
-    "beatIndex": 2,
-    "beatStart": 20.916666666666668,
-    "beatEnd": 32.5,
-    "start": 30.166666666666668,
-    "end": 32.5,
-    "startFrame": 724,
-    "endFrame": 780,
-    "from": [
-      -10.210233907066819,
-      8,
-      15.17556164148388
-    ],
-    "to": [
-      -3.2102339070668187,
-      5,
-      11.17556164148388
-    ],
-    "aim": [
-      0,
-      0.2,
-      -3
-    ],
-    "endAim": [
-      0,
-      0.2,
-      -4
     ],
     "fov": 49.44978707265282,
     "comparison": false,
@@ -546,23 +585,218 @@
     "view": 3
   },
   {
+    "id": "no-natural-disaster--3-harbour",
+    "beatId": "no-natural-disaster",
+    "scene": "harbour",
+    "a": 5,
+    "b": 8,
+    "index": 15,
+    "beatIndex": 2,
+    "beatStart": 20.916666666666668,
+    "beatEnd": 32.5,
+    "start": 24.208333333333332,
+    "end": 25.875,
+    "startFrame": 581,
+    "endFrame": 621,
+    "from": [
+      6.176502266079522,
+      11,
+      -15.884179872261997
+    ],
+    "to": [
+      -3.823497733920478,
+      8,
+      -9.884179872261997
+    ],
+    "aim": [
+      1,
+      1.6,
+      -1
+    ],
+    "endAim": [
+      -1,
+      1.4,
+      1
+    ],
+    "fov": 50.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
+    "id": "no-natural-disaster--4-pan",
+    "beatId": "no-natural-disaster",
+    "scene": "pan",
+    "a": 5,
+    "b": 8,
+    "index": 16,
+    "beatIndex": 2,
+    "beatStart": 20.916666666666668,
+    "beatEnd": 32.5,
+    "start": 25.875,
+    "end": 27.541666666666668,
+    "startFrame": 621,
+    "endFrame": 661,
+    "from": [
+      13.936790325825681,
+      4.4,
+      9.979703327560108
+    ],
+    "to": [
+      3.9367903258256813,
+      3.8,
+      5.979703327560108
+    ],
+    "aim": [
+      1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.5,
+      0
+    ],
+    "fov": 49.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "no-natural-disaster--5-wreck",
+    "beatId": "no-natural-disaster",
+    "scene": "wreck",
+    "a": 5,
+    "b": 8,
+    "index": 17,
+    "beatIndex": 2,
+    "beatStart": 20.916666666666668,
+    "beatEnd": 32.5,
+    "start": 27.541666666666668,
+    "end": 29.208333333333332,
+    "startFrame": 661,
+    "endFrame": 701,
+    "from": [
+      -4.878448509813126,
+      7,
+      7.783745044655748
+    ],
+    "to": [
+      1.1215514901868742,
+      5,
+      5.783745044655748
+    ],
+    "aim": [
+      1,
+      0.7,
+      0
+    ],
+    "endAim": [
+      0,
+      0.7,
+      -1
+    ],
+    "fov": 49.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
+    "id": "no-natural-disaster--6-delta",
+    "beatId": "no-natural-disaster",
+    "scene": "delta",
+    "a": 5,
+    "b": 8,
+    "index": 18,
+    "beatIndex": 2,
+    "beatStart": 20.916666666666668,
+    "beatEnd": 32.5,
+    "start": 29.208333333333332,
+    "end": 30.833333333333332,
+    "startFrame": 701,
+    "endFrame": 740,
+    "from": [
+      12.121551490186874,
+      4,
+      7.783745044655748
+    ],
+    "to": [
+      4.121551490186874,
+      3.4,
+      3.783745044655748
+    ],
+    "aim": [
+      1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.5,
+      0
+    ],
+    "fov": 48.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
+    "id": "no-natural-disaster--7-harbour",
+    "beatId": "no-natural-disaster",
+    "scene": "harbour",
+    "a": 5,
+    "b": 8,
+    "index": 19,
+    "beatIndex": 2,
+    "beatStart": 20.916666666666668,
+    "beatEnd": 32.5,
+    "start": 30.833333333333332,
+    "end": 32.5,
+    "startFrame": 740,
+    "endFrame": 780,
+    "from": [
+      17.829467530117316,
+      7,
+      -20.939801000358962
+    ],
+    "to": [
+      8.829467530117316,
+      5,
+      -14.939801000358964
+    ],
+    "aim": [
+      2,
+      1.2,
+      -2
+    ],
+    "endAim": [
+      0,
+      1,
+      -1
+    ],
+    "fov": 47.798834676299684,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 6
+  },
+  {
     "id": "name-the-basin--1-map-detail",
     "beatId": "name-the-basin",
     "scene": "map-detail",
     "a": 8,
     "b": 10,
-    "index": 14,
+    "index": 20,
     "beatIndex": 3,
     "beatStart": 32.5,
     "beatEnd": 40.208333333333336,
     "start": 32.5,
-    "end": 35.083333333333336,
+    "end": 34.041666666666664,
     "startFrame": 780,
-    "endFrame": 842,
+    "endFrame": 817,
     "from": [
-      9,
-      30,
-      8.22
+      10,
+      31,
+      9.22
     ],
     "to": [
       2,
@@ -590,18 +824,18 @@
     "scene": "regional",
     "a": 8,
     "b": 10,
-    "index": 15,
+    "index": 21,
     "beatIndex": 3,
     "beatStart": 32.5,
     "beatEnd": 40.208333333333336,
-    "start": 35.083333333333336,
-    "end": 37.625,
-    "startFrame": 842,
-    "endFrame": 903,
+    "start": 34.041666666666664,
+    "end": 35.583333333333336,
+    "startFrame": 817,
+    "endFrame": 854,
     "from": [
-      26,
-      85,
-      30.22
+      27,
+      86,
+      31.22
     ],
     "to": [
       16,
@@ -629,18 +863,18 @@
     "scene": "map-detail",
     "a": 8,
     "b": 10,
-    "index": 16,
+    "index": 22,
     "beatIndex": 3,
     "beatStart": 32.5,
     "beatEnd": 40.208333333333336,
-    "start": 37.625,
-    "end": 40.208333333333336,
-    "startFrame": 903,
-    "endFrame": 965,
+    "start": 35.583333333333336,
+    "end": 37.125,
+    "startFrame": 854,
+    "endFrame": 891,
     "from": [
-      -9.772224835044083,
-      29,
-      9.851786080169196
+      -10.772224835044083,
+      30,
+      10.851786080169196
     ],
     "to": [
       -2.7722248350440837,
@@ -663,19 +897,97 @@
     "view": 1
   },
   {
+    "id": "name-the-basin--4-regional",
+    "beatId": "name-the-basin",
+    "scene": "regional",
+    "a": 8,
+    "b": 10,
+    "index": 23,
+    "beatIndex": 3,
+    "beatStart": 32.5,
+    "beatEnd": 40.208333333333336,
+    "start": 37.125,
+    "end": 38.666666666666664,
+    "startFrame": 891,
+    "endFrame": 928,
+    "from": [
+      3.2277751649559163,
+      85,
+      25.851786080169198
+    ],
+    "to": [
+      12.227775164955917,
+      78,
+      18.851786080169198
+    ],
+    "aim": [
+      13,
+      0,
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 45.77084654833376,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 1
+  },
+  {
+    "id": "name-the-basin--5-map-detail",
+    "beatId": "name-the-basin",
+    "scene": "map-detail",
+    "a": 8,
+    "b": 10,
+    "index": 24,
+    "beatIndex": 3,
+    "beatStart": 32.5,
+    "beatEnd": 40.208333333333336,
+    "start": 38.666666666666664,
+    "end": 40.208333333333336,
+    "startFrame": 928,
+    "endFrame": 965,
+    "from": [
+      10.936790325825681,
+      26,
+      -10.020296672439892
+    ],
+    "to": [
+      2.9367903258256813,
+      26,
+      -3.0202966724398927
+    ],
+    "aim": [
+      0,
+      0,
+      -7
+    ],
+    "endAim": [
+      0,
+      0,
+      -5
+    ],
+    "fov": 47.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
     "id": "basin-1960--1-map",
     "beatId": "basin-1960",
     "scene": "map",
     "a": 10,
     "b": 11,
-    "index": 17,
+    "index": 25,
     "beatIndex": 4,
     "beatStart": 40.208333333333336,
     "beatEnd": 49.625,
     "start": 40.208333333333336,
-    "end": 42.583333333333336,
+    "end": 41.791666666666664,
     "startFrame": 965,
-    "endFrame": 1022,
+    "endFrame": 1003,
     "from": [
       0,
       46,
@@ -707,23 +1019,23 @@
     "scene": "regional",
     "a": 10,
     "b": 11,
-    "index": 18,
+    "index": 26,
     "beatIndex": 4,
     "beatStart": 40.208333333333336,
     "beatEnd": 49.625,
-    "start": 42.583333333333336,
-    "end": 44.916666666666664,
-    "startFrame": 1022,
-    "endFrame": 1078,
+    "start": 41.791666666666664,
+    "end": 43.333333333333336,
+    "startFrame": 1003,
+    "endFrame": 1040,
     "from": [
-      2.2277751649559163,
+      -25.063209674174317,
       84,
-      24.851786080169198
+      -20.020296672439894
     ],
     "to": [
-      11.227775164955917,
-      78,
-      18.851786080169198
+      -12.063209674174319,
+      76,
+      -14.020296672439892
     ],
     "aim": [
       13,
@@ -735,10 +1047,10 @@
       0,
       10
     ],
-    "fov": 45.77084654833376,
+    "fov": 46.41240109745717,
     "comparison": false,
     "anchorYear": null,
-    "view": 1
+    "view": 2
   },
   {
     "id": "basin-1960--3-map-detail",
@@ -746,38 +1058,38 @@
     "scene": "map-detail",
     "a": 10,
     "b": 11,
-    "index": 19,
+    "index": 27,
     "beatIndex": 4,
     "beatStart": 40.208333333333336,
     "beatEnd": 49.625,
-    "start": 44.916666666666664,
-    "end": 47.291666666666664,
-    "startFrame": 1078,
-    "endFrame": 1135,
+    "start": 43.333333333333336,
+    "end": 44.916666666666664,
+    "startFrame": 1040,
+    "endFrame": 1078,
     "from": [
-      9.936790325825681,
-      25,
-      -9.020296672439892
+      -12.210233907066819,
+      28,
+      -8.82443835851612
     ],
     "to": [
-      2.9367903258256813,
+      -2.2102339070668187,
       26,
-      -3.0202966724398927
+      -2.824438358516121
     ],
     "aim": [
       0,
       0,
-      -7
+      3
     ],
     "endAim": [
       0,
       0,
-      -5
+      1
     ],
-    "fov": 47.41240109745717,
+    "fov": 46.44978707265282,
     "comparison": false,
     "anchorYear": null,
-    "view": 2
+    "view": 3
   },
   {
     "id": "basin-1960--4-regional",
@@ -785,23 +1097,23 @@
     "scene": "regional",
     "a": 10,
     "b": 11,
-    "index": 20,
+    "index": 28,
     "beatIndex": 4,
     "beatStart": 40.208333333333336,
     "beatEnd": 49.625,
-    "start": 47.291666666666664,
-    "end": 49.625,
-    "startFrame": 1135,
-    "endFrame": 1191,
+    "start": 44.916666666666664,
+    "end": 46.5,
+    "startFrame": 1078,
+    "endFrame": 1116,
     "from": [
-      25.936790325825683,
-      85,
-      29.979703327560106
+      23.78976609293318,
+      82,
+      -21.824438358516122
     ],
     "to": [
-      15.936790325825681,
-      77,
-      23.979703327560106
+      11.789766092933181,
+      75,
+      -15.82443835851612
     ],
     "aim": [
       13,
@@ -813,10 +1125,88 @@
       0,
       10
     ],
-    "fov": 45.41240109745717,
+    "fov": 45.44978707265282,
     "comparison": false,
     "anchorYear": null,
-    "view": 2
+    "view": 3
+  },
+  {
+    "id": "basin-1960--5-map-detail",
+    "beatId": "basin-1960",
+    "scene": "map-detail",
+    "a": 10,
+    "b": 11,
+    "index": 29,
+    "beatIndex": 4,
+    "beatStart": 40.208333333333336,
+    "beatEnd": 49.625,
+    "start": 46.5,
+    "end": 48.041666666666664,
+    "startFrame": 1116,
+    "endFrame": 1153,
+    "from": [
+      13.121551490186874,
+      29,
+      5.783745044655748
+    ],
+    "to": [
+      3.121551490186874,
+      26,
+      1.7837450446557481
+    ],
+    "aim": [
+      0,
+      0,
+      -3
+    ],
+    "endAim": [
+      0,
+      0,
+      -1
+    ],
+    "fov": 47.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
+    "id": "basin-1960--6-regional",
+    "beatId": "basin-1960",
+    "scene": "regional",
+    "a": 10,
+    "b": 11,
+    "index": 30,
+    "beatIndex": 4,
+    "beatStart": 40.208333333333336,
+    "beatEnd": 49.625,
+    "start": 48.041666666666664,
+    "end": 49.625,
+    "startFrame": 1153,
+    "endFrame": 1191,
+    "from": [
+      -21.878448509813126,
+      87,
+      17.78374504465575
+    ],
+    "to": [
+      -9.878448509813126,
+      78,
+      11.783745044655749
+    ],
+    "aim": [
+      13,
+      0,
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 44.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
   },
   {
     "id": "working-port--1-harbour",
@@ -824,38 +1214,38 @@
     "scene": "harbour",
     "a": 11,
     "b": 13,
-    "index": 21,
+    "index": 31,
     "beatIndex": 5,
     "beatStart": 49.625,
     "beatEnd": 64.95833333333333,
     "start": 49.625,
-    "end": 52.166666666666664,
+    "end": 51.166666666666664,
     "startFrame": 1191,
-    "endFrame": 1252,
+    "endFrame": 1228,
     "from": [
-      -16.82349773392048,
-      9,
-      -19.884179872262
+      -6.129177958973818,
+      12,
+      -19.19693221598065
     ],
     "to": [
-      -8.823497733920478,
-      6,
-      -14.884179872261997
+      -12.129177958973818,
+      7,
+      -13.196932215980649
     ],
     "aim": [
-      -1,
-      1,
-      -1
+      0,
+      1.5,
+      1
     ],
     "endAim": [
-      -1,
       1,
+      1.3,
       0
     ],
-    "fov": 48.172095990470254,
+    "fov": 51.25527868987948,
     "comparison": false,
     "anchorYear": null,
-    "view": 5
+    "view": 7
   },
   {
     "id": "working-port--2-factory",
@@ -863,23 +1253,23 @@
     "scene": "factory",
     "a": 11,
     "b": 13,
-    "index": 22,
+    "index": 32,
     "beatIndex": 5,
     "beatStart": 49.625,
     "beatEnd": 64.95833333333333,
-    "start": 52.166666666666664,
-    "end": 54.75,
-    "startFrame": 1252,
-    "endFrame": 1314,
+    "start": 51.166666666666664,
+    "end": 52.708333333333336,
+    "startFrame": 1228,
+    "endFrame": 1265,
     "from": [
-      6,
-      3.6,
-      -4.78
+      7,
+      3.8,
+      -5.78
     ],
     "to": [
       0,
-      3.1,
-      -4.28
+      3.2,
+      -4.38
     ],
     "aim": [
       0,
@@ -902,22 +1292,22 @@
     "scene": "fishing",
     "a": 11,
     "b": 13,
-    "index": 23,
+    "index": 33,
     "beatIndex": 5,
     "beatStart": 49.625,
     "beatEnd": 64.95833333333333,
-    "start": 54.75,
-    "end": 57.291666666666664,
-    "startFrame": 1314,
-    "endFrame": 1375,
+    "start": 52.708333333333336,
+    "end": 54.208333333333336,
+    "startFrame": 1265,
+    "endFrame": 1301,
     "from": [
-      10,
-      5,
-      -11.78
+      11,
+      5.2,
+      -12.78
     ],
     "to": [
       4,
-      4.5,
+      4.6,
       -9.78
     ],
     "aim": [
@@ -936,66 +1326,105 @@
     "view": 0
   },
   {
-    "id": "working-port--4-harbour",
+    "id": "working-port--4-fish-market",
+    "beatId": "working-port",
+    "scene": "fish-market",
+    "a": 11,
+    "b": 13,
+    "index": 34,
+    "beatIndex": 5,
+    "beatStart": 49.625,
+    "beatEnd": 64.95833333333333,
+    "start": 54.208333333333336,
+    "end": 55.75,
+    "startFrame": 1301,
+    "endFrame": 1338,
+    "from": [
+      11,
+      5,
+      -12.78
+    ],
+    "to": [
+      2,
+      4.6,
+      -8.78
+    ],
+    "aim": [
+      0,
+      1.8,
+      -1
+    ],
+    "endAim": [
+      0,
+      1.6,
+      0
+    ],
+    "fov": 50,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 0
+  },
+  {
+    "id": "working-port--5-harbour",
     "beatId": "working-port",
     "scene": "harbour",
     "a": 11,
     "b": 13,
-    "index": 24,
+    "index": 35,
     "beatIndex": 5,
     "beatStart": 49.625,
     "beatEnd": 64.95833333333333,
-    "start": 57.291666666666664,
-    "end": 59.833333333333336,
-    "startFrame": 1375,
-    "endFrame": 1436,
+    "start": 55.75,
+    "end": 57.291666666666664,
+    "startFrame": 1338,
+    "endFrame": 1375,
     "from": [
-      19.829467530117316,
-      12,
-      -22.939801000358962
+      14.206380525129703,
+      5,
+      -17.794852675355052
     ],
     "to": [
-      10.829467530117316,
-      8,
-      -18.939801000358962
+      3.2063805251297026,
+      5.4,
+      -10.79485267535505
     ],
     "aim": [
       0,
-      1,
-      2
+      1.7,
+      -2
     ],
     "endAim": [
-      -2,
-      1,
-      2
+      0,
+      1.5,
+      -1
     ],
-    "fov": 49.798834676299684,
+    "fov": 45.337738824731474,
     "comparison": false,
     "anchorYear": null,
-    "view": 6
+    "view": 8
   },
   {
-    "id": "working-port--5-factory",
+    "id": "working-port--6-factory",
     "beatId": "working-port",
     "scene": "factory",
     "a": 11,
     "b": 13,
-    "index": 25,
+    "index": 36,
     "beatIndex": 5,
     "beatStart": 49.625,
     "beatEnd": 64.95833333333333,
-    "start": 59.833333333333336,
-    "end": 62.416666666666664,
-    "startFrame": 1436,
-    "endFrame": 1498,
+    "start": 57.291666666666664,
+    "end": 58.833333333333336,
+    "startFrame": 1375,
+    "endFrame": 1412,
     "from": [
-      -5.772224835044083,
-      3.4,
-      -4.648213919830804
+      -6.772224835044083,
+      3.5,
+      -5.148213919830804
     ],
     "to": [
       -0.7722248350440837,
-      3.8,
+      3.9,
       -3.1482139198308032
     ],
     "aim": [
@@ -1014,23 +1443,23 @@
     "view": 1
   },
   {
-    "id": "working-port--6-fishing",
+    "id": "working-port--7-fishing",
     "beatId": "working-port",
     "scene": "fishing",
     "a": 11,
     "b": 13,
-    "index": 26,
+    "index": 37,
     "beatIndex": 5,
     "beatStart": 49.625,
     "beatEnd": 64.95833333333333,
-    "start": 62.416666666666664,
-    "end": 64.95833333333333,
-    "startFrame": 1498,
-    "endFrame": 1559,
+    "start": 58.833333333333336,
+    "end": 60.375,
+    "startFrame": 1412,
+    "endFrame": 1449,
     "from": [
-      -9.772224835044083,
+      -10.772224835044083,
       6,
-      9.851786080169196
+      10.851786080169196
     ],
     "to": [
       -3.7722248350440837,
@@ -1053,28 +1482,145 @@
     "view": 1
   },
   {
+    "id": "working-port--8-fish-market",
+    "beatId": "working-port",
+    "scene": "fish-market",
+    "a": 11,
+    "b": 13,
+    "index": 38,
+    "beatIndex": 5,
+    "beatStart": 49.625,
+    "beatEnd": 64.95833333333333,
+    "start": 60.375,
+    "end": 61.875,
+    "startFrame": 1449,
+    "endFrame": 1485,
+    "from": [
+      -11.772224835044083,
+      6,
+      11.851786080169196
+    ],
+    "to": [
+      -2.7722248350440837,
+      5.2,
+      7.851786080169196
+    ],
+    "aim": [
+      0,
+      1.8,
+      1
+    ],
+    "endAim": [
+      0,
+      1.6,
+      0
+    ],
+    "fov": 51.77084654833376,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 1
+  },
+  {
+    "id": "working-port--9-harbour",
+    "beatId": "working-port",
+    "scene": "harbour",
+    "a": 11,
+    "b": 13,
+    "index": 39,
+    "beatIndex": 5,
+    "beatStart": 49.625,
+    "beatEnd": 64.95833333333333,
+    "start": 61.875,
+    "end": 63.416666666666664,
+    "startFrame": 1485,
+    "endFrame": 1522,
+    "from": [
+      -18.92809450860138,
+      9,
+      -22.079483139732353
+    ],
+    "to": [
+      -7.928094508601381,
+      6.2,
+      -14.079483139732353
+    ],
+    "aim": [
+      -1,
+      1,
+      -1
+    ],
+    "endAim": [
+      -1,
+      1,
+      0
+    ],
+    "fov": 47.39041313286477,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 9
+  },
+  {
+    "id": "working-port--10-factory",
+    "beatId": "working-port",
+    "scene": "factory",
+    "a": 11,
+    "b": 13,
+    "index": 40,
+    "beatIndex": 5,
+    "beatStart": 49.625,
+    "beatEnd": 64.95833333333333,
+    "start": 63.416666666666664,
+    "end": 64.95833333333333,
+    "startFrame": 1522,
+    "endFrame": 1559,
+    "from": [
+      6.436790325825681,
+      4.3,
+      4.979703327560108
+    ],
+    "to": [
+      1.9367903258256816,
+      3.4,
+      4.679703327560108
+    ],
+    "aim": [
+      0,
+      1.4,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.4,
+      0
+    ],
+    "fov": 56.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
     "id": "irrigation-plan--1-regional",
     "beatId": "irrigation-plan",
     "scene": "regional",
     "a": 13,
     "b": 16,
-    "index": 27,
+    "index": 41,
     "beatIndex": 6,
     "beatStart": 64.95833333333333,
     "beatEnd": 76.95833333333333,
     "start": 64.95833333333333,
-    "end": 67.375,
+    "end": 66.45833333333333,
     "startFrame": 1559,
-    "endFrame": 1617,
+    "endFrame": 1595,
     "from": [
-      1.7897660929331813,
-      84,
-      25.175561641483878
+      22.17650226607952,
+      80,
+      17.115820127738
     ],
     "to": [
-      10.789766092933181,
-      78,
-      19.175561641483878
+      10.176502266079522,
+      74,
+      11.115820127738003
     ],
     "aim": [
       13,
@@ -1086,10 +1632,10 @@
       0,
       10
     ],
-    "fov": 44.44978707265282,
+    "fov": 45.172095990470254,
     "comparison": false,
     "anchorYear": null,
-    "view": 3
+    "view": 5
   },
   {
     "id": "irrigation-plan--2-river",
@@ -1097,18 +1643,18 @@
     "scene": "river",
     "a": 13,
     "b": 16,
-    "index": 28,
+    "index": 42,
     "beatIndex": 6,
     "beatStart": 64.95833333333333,
     "beatEnd": 76.95833333333333,
-    "start": 67.375,
-    "end": 69.75,
-    "startFrame": 1617,
-    "endFrame": 1674,
+    "start": 66.45833333333333,
+    "end": 67.95833333333333,
+    "startFrame": 1595,
+    "endFrame": 1631,
     "from": [
-      24,
+      25,
       15,
-      25.22
+      26.22
     ],
     "to": [
       11,
@@ -1136,21 +1682,21 @@
     "scene": "irrigation",
     "a": 13,
     "b": 16,
-    "index": 29,
+    "index": 43,
     "beatIndex": 6,
     "beatStart": 64.95833333333333,
     "beatEnd": 76.95833333333333,
-    "start": 69.75,
-    "end": 72.16666666666667,
-    "startFrame": 1674,
-    "endFrame": 1732,
+    "start": 67.95833333333333,
+    "end": 69.45833333333333,
+    "startFrame": 1631,
+    "endFrame": 1667,
     "from": [
-      23,
+      24,
       15,
-      26.22
+      28.22
     ],
     "to": [
-      12,
+      11,
       10,
       22.22
     ],
@@ -1175,22 +1721,22 @@
     "scene": "cotton",
     "a": 13,
     "b": 16,
-    "index": 30,
+    "index": 44,
     "beatIndex": 6,
     "beatStart": 64.95833333333333,
     "beatEnd": 76.95833333333333,
-    "start": 72.16666666666667,
-    "end": 74.54166666666667,
-    "startFrame": 1732,
-    "endFrame": 1789,
+    "start": 69.45833333333333,
+    "end": 70.95833333333333,
+    "startFrame": 1667,
+    "endFrame": 1703,
     "from": [
-      8,
-      3.8,
-      13.22
+      9,
+      4,
+      14.22
     ],
     "to": [
       1,
-      3.2,
+      3.4,
       10.22
     ],
     "aim": [
@@ -1209,28 +1755,67 @@
     "view": 0
   },
   {
-    "id": "irrigation-plan--5-regional",
+    "id": "irrigation-plan--5-canal-tree",
+    "beatId": "irrigation-plan",
+    "scene": "canal-tree",
+    "a": 13,
+    "b": 16,
+    "index": 45,
+    "beatIndex": 6,
+    "beatStart": 64.95833333333333,
+    "beatEnd": 76.95833333333333,
+    "start": 70.95833333333333,
+    "end": 72.45833333333333,
+    "startFrame": 1703,
+    "endFrame": 1739,
+    "from": [
+      20,
+      13,
+      24.22
+    ],
+    "to": [
+      10,
+      10,
+      18.22
+    ],
+    "aim": [
+      1,
+      1.5,
+      3
+    ],
+    "endAim": [
+      2,
+      1.2,
+      4
+    ],
+    "fov": 50,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 0
+  },
+  {
+    "id": "irrigation-plan--6-regional",
     "beatId": "irrigation-plan",
     "scene": "regional",
     "a": 13,
     "b": 16,
-    "index": 31,
+    "index": 46,
     "beatIndex": 6,
     "beatStart": 64.95833333333333,
     "beatEnd": 76.95833333333333,
-    "start": 74.54166666666667,
-    "end": 76.95833333333333,
-    "startFrame": 1789,
-    "endFrame": 1847,
+    "start": 72.45833333333333,
+    "end": 73.95833333333333,
+    "startFrame": 1739,
+    "endFrame": 1775,
     "from": [
-      26.121551490186874,
-      85,
-      29.78374504465575
+      -24.170532469882684,
+      83,
+      -11.939801000358964
     ],
     "to": [
-      16.121551490186874,
-      77,
-      23.78374504465575
+      -11.170532469882684,
+      75,
+      -6.939801000358963
     ],
     "aim": [
       13,
@@ -1242,261 +1827,27 @@
       0,
       10
     ],
-    "fov": 44.29323627542388,
+    "fov": 46.798834676299684,
     "comparison": false,
     "anchorYear": null,
-    "view": 4
+    "view": 6
   },
   {
-    "id": "cotton-close--1-cotton",
-    "beatId": "cotton-close",
-    "scene": "cotton",
-    "a": 16,
-    "b": 18,
-    "index": 32,
-    "beatIndex": 7,
-    "beatStart": 76.95833333333333,
-    "beatEnd": 84.66666666666667,
-    "start": 76.95833333333333,
-    "end": 79.54166666666667,
-    "startFrame": 1847,
-    "endFrame": 1909,
-    "from": [
-      -8.772224835044083,
-      6,
-      -10.148213919830804
-    ],
-    "to": [
-      -2.7722248350440837,
-      4,
-      -8.148213919830804
-    ],
-    "aim": [
-      0,
-      1,
-      1
-    ],
-    "endAim": [
-      1,
-      1,
-      2
-    ],
-    "fov": 50.77084654833376,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 1
-  },
-  {
-    "id": "cotton-close--2-irrigation",
-    "beatId": "cotton-close",
-    "scene": "irrigation",
-    "a": 16,
-    "b": 18,
-    "index": 33,
-    "beatIndex": 7,
-    "beatStart": 76.95833333333333,
-    "beatEnd": 84.66666666666667,
-    "start": 79.54166666666667,
-    "end": 82.08333333333333,
-    "startFrame": 1909,
-    "endFrame": 1970,
-    "from": [
-      -11.772224835044083,
-      7,
-      12.851786080169196
-    ],
-    "to": [
-      -6.772224835044083,
-      5,
-      9.851786080169196
-    ],
-    "aim": [
-      -1,
-      2,
-      0
-    ],
-    "endAim": [
-      -1,
-      2,
-      0
-    ],
-    "fov": 48.77084654833376,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 1
-  },
-  {
-    "id": "cotton-close--3-cotton",
-    "beatId": "cotton-close",
-    "scene": "cotton",
-    "a": 16,
-    "b": 18,
-    "index": 34,
-    "beatIndex": 7,
-    "beatStart": 76.95833333333333,
-    "beatEnd": 84.66666666666667,
-    "start": 82.08333333333333,
-    "end": 84.66666666666667,
-    "startFrame": 1970,
-    "endFrame": 2032,
-    "from": [
-      16.936790325825683,
-      13,
-      19.979703327560106
-    ],
-    "to": [
-      6.936790325825681,
-      9,
-      14.979703327560108
-    ],
-    "aim": [
-      0,
-      0,
-      0
-    ],
-    "endAim": [
-      0,
-      0.5,
-      1
-    ],
-    "fov": 48.41240109745717,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 2
-  },
-  {
-    "id": "scarcity--1-delta",
-    "beatId": "scarcity",
-    "scene": "delta",
-    "a": 18,
-    "b": 20,
-    "index": 35,
-    "beatIndex": 8,
-    "beatStart": 84.66666666666667,
-    "beatEnd": 88.58333333333333,
-    "start": 84.66666666666667,
-    "end": 86.625,
-    "startFrame": 2032,
-    "endFrame": 2079,
-    "from": [
-      14.121551490186874,
-      4.2,
-      -13.216254955344251
-    ],
-    "to": [
-      6.121551490186874,
-      3,
-      -9.216254955344251
-    ],
-    "aim": [
-      0,
-      0.5,
-      -2
-    ],
-    "endAim": [
-      0,
-      0.5,
-      -1
-    ],
-    "fov": 48.29323627542388,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 4
-  },
-  {
-    "id": "scarcity--2-irrigation",
-    "beatId": "scarcity",
-    "scene": "irrigation",
-    "a": 18,
-    "b": 20,
-    "index": 36,
-    "beatIndex": 8,
-    "beatStart": 84.66666666666667,
-    "beatEnd": 88.58333333333333,
-    "start": 86.625,
-    "end": 88.58333333333333,
-    "startFrame": 2079,
-    "endFrame": 2126,
-    "from": [
-      14.936790325825681,
-      6,
-      14.979703327560108
-    ],
-    "to": [
-      7.936790325825681,
-      5,
-      10.979703327560108
-    ],
-    "aim": [
-      4,
-      1,
-      5
-    ],
-    "endAim": [
-      3,
-      1,
-      3
-    ],
-    "fov": 48.41240109745717,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 2
-  },
-  {
-    "id": "two-rivers--1-regional",
-    "beatId": "two-rivers",
-    "scene": "regional",
-    "a": 20,
-    "b": 21,
-    "index": 37,
-    "beatIndex": 9,
-    "beatStart": 88.58333333333333,
-    "beatEnd": 94.75,
-    "start": 88.58333333333333,
-    "end": 90.625,
-    "startFrame": 2126,
-    "endFrame": 2175,
-    "from": [
-      2.176502266079522,
-      84,
-      25.115820127738
-    ],
-    "to": [
-      11.176502266079522,
-      78,
-      19.115820127738
-    ],
-    "aim": [
-      13,
-      0,
-      10
-    ],
-    "endAim": [
-      13,
-      0,
-      10
-    ],
-    "fov": 45.172095990470254,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 5
-  },
-  {
-    "id": "two-rivers--2-river",
-    "beatId": "two-rivers",
+    "id": "irrigation-plan--7-river",
+    "beatId": "irrigation-plan",
     "scene": "river",
-    "a": 20,
-    "b": 21,
-    "index": 38,
-    "beatIndex": 9,
-    "beatStart": 88.58333333333333,
-    "beatEnd": 94.75,
-    "start": 90.625,
-    "end": 92.70833333333333,
-    "startFrame": 2175,
-    "endFrame": 2225,
+    "a": 13,
+    "b": 16,
+    "index": 47,
+    "beatIndex": 6,
+    "beatStart": 64.95833333333333,
+    "beatEnd": 76.95833333333333,
+    "start": 73.95833333333333,
+    "end": 75.45833333333333,
+    "startFrame": 1775,
+    "endFrame": 1811,
     "from": [
-      -12.772224835044083,
+      -13.772224835044083,
       7,
       13.851786080169196
     ],
@@ -1521,99 +1872,333 @@
     "view": 1
   },
   {
-    "id": "two-rivers--3-map-detail",
-    "beatId": "two-rivers",
-    "scene": "map-detail",
-    "a": 20,
-    "b": 21,
-    "index": 39,
-    "beatIndex": 9,
-    "beatStart": 88.58333333333333,
-    "beatEnd": 94.75,
-    "start": 92.70833333333333,
-    "end": 94.75,
-    "startFrame": 2225,
-    "endFrame": 2274,
+    "id": "irrigation-plan--8-irrigation",
+    "beatId": "irrigation-plan",
+    "scene": "irrigation",
+    "a": 13,
+    "b": 16,
+    "index": 48,
+    "beatIndex": 6,
+    "beatStart": 64.95833333333333,
+    "beatEnd": 76.95833333333333,
+    "start": 75.45833333333333,
+    "end": 76.95833333333333,
+    "startFrame": 1811,
+    "endFrame": 1847,
     "from": [
-      8.789766092933181,
-      30,
-      8.17556164148388
+      -12.772224835044083,
+      7,
+      13.851786080169196
     ],
     "to": [
-      1.7897660929331813,
-      27,
-      2.175561641483879
+      -6.772224835044083,
+      5,
+      9.851786080169196
     ],
     "aim": [
-      0,
-      0,
-      -2
+      -1,
+      2,
+      0
     ],
     "endAim": [
-      0,
-      0,
-      -2
+      -1,
+      2,
+      0
     ],
-    "fov": 45.44978707265282,
+    "fov": 48.77084654833376,
     "comparison": false,
     "anchorYear": null,
-    "view": 3
+    "view": 1
   },
   {
-    "id": "turn-the-gate--1-irrigation",
-    "beatId": "turn-the-gate",
-    "scene": "irrigation",
-    "a": 21,
-    "b": 22,
-    "index": 40,
-    "beatIndex": 10,
-    "beatStart": 94.75,
-    "beatEnd": 101.625,
-    "start": 94.75,
-    "end": 97.04166666666667,
-    "startFrame": 2274,
-    "endFrame": 2329,
+    "id": "cotton-close--1-cotton",
+    "beatId": "cotton-close",
+    "scene": "cotton",
+    "a": 16,
+    "b": 18,
+    "index": 49,
+    "beatIndex": 7,
+    "beatStart": 76.95833333333333,
+    "beatEnd": 84.66666666666667,
+    "start": 76.95833333333333,
+    "end": 78.5,
+    "startFrame": 1847,
+    "endFrame": 1884,
     "from": [
-      22.78976609293318,
-      15,
-      26.175561641483878
+      -9.772224835044083,
+      6,
+      -11.148213919830804
     ],
     "to": [
-      11.789766092933181,
-      10,
-      22.175561641483878
+      -2.7722248350440837,
+      4.2,
+      -8.148213919830804
     ],
     "aim": [
+      0,
       1,
+      1
+    ],
+    "endAim": [
+      1,
+      1,
+      2
+    ],
+    "fov": 50.77084654833376,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 1
+  },
+  {
+    "id": "cotton-close--2-irrigation",
+    "beatId": "cotton-close",
+    "scene": "irrigation",
+    "a": 16,
+    "b": 18,
+    "index": 50,
+    "beatIndex": 7,
+    "beatStart": 76.95833333333333,
+    "beatEnd": 84.66666666666667,
+    "start": 78.5,
+    "end": 80.04166666666667,
+    "startFrame": 1884,
+    "endFrame": 1921,
+    "from": [
+      15.936790325825681,
+      6,
+      15.979703327560108
+    ],
+    "to": [
+      7.936790325825681,
+      5,
+      10.979703327560108
+    ],
+    "aim": [
+      4,
+      1,
+      5
+    ],
+    "endAim": [
+      3,
       1,
       3
     ],
-    "endAim": [
-      2,
-      1,
-      4
+    "fov": 48.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "cotton-close--3-canal-tree",
+    "beatId": "cotton-close",
+    "scene": "canal-tree",
+    "a": 16,
+    "b": 18,
+    "index": 51,
+    "beatIndex": 7,
+    "beatStart": 76.95833333333333,
+    "beatEnd": 84.66666666666667,
+    "start": 80.04166666666667,
+    "end": 81.58333333333333,
+    "startFrame": 1921,
+    "endFrame": 1958,
+    "from": [
+      -17.772224835044085,
+      9,
+      15.851786080169196
     ],
-    "fov": 48.44978707265282,
+    "to": [
+      -7.772224835044083,
+      7,
+      10.851786080169196
+    ],
+    "aim": [
+      -1,
+      1.5,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.2,
+      0
+    ],
+    "fov": 49.77084654833376,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 1
+  },
+  {
+    "id": "cotton-close--4-cotton",
+    "beatId": "cotton-close",
+    "scene": "cotton",
+    "a": 16,
+    "b": 18,
+    "index": 52,
+    "beatIndex": 7,
+    "beatStart": 76.95833333333333,
+    "beatEnd": 84.66666666666667,
+    "start": 81.58333333333333,
+    "end": 83.125,
+    "startFrame": 1958,
+    "endFrame": 1995,
+    "from": [
+      17.936790325825683,
+      13,
+      20.979703327560106
+    ],
+    "to": [
+      6.936790325825681,
+      9,
+      14.979703327560108
+    ],
+    "aim": [
+      0,
+      0,
+      0
+    ],
+    "endAim": [
+      0,
+      0.5,
+      1
+    ],
+    "fov": 48.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "cotton-close--5-irrigation",
+    "beatId": "cotton-close",
+    "scene": "irrigation",
+    "a": 16,
+    "b": 18,
+    "index": 53,
+    "beatIndex": 7,
+    "beatStart": 76.95833333333333,
+    "beatEnd": 84.66666666666667,
+    "start": 83.125,
+    "end": 84.66666666666667,
+    "startFrame": 1995,
+    "endFrame": 2032,
+    "from": [
+      -8.210233907066819,
+      12,
+      -9.82443835851612
+    ],
+    "to": [
+      1.7897660929331813,
+      9,
+      -3.824438358516121
+    ],
+    "aim": [
+      -1,
+      1.5,
+      0
+    ],
+    "endAim": [
+      1,
+      1.4,
+      0
+    ],
+    "fov": 49.44978707265282,
     "comparison": false,
     "anchorYear": null,
     "view": 3
   },
   {
-    "id": "turn-the-gate--2-river",
-    "beatId": "turn-the-gate",
-    "scene": "river",
-    "a": 21,
-    "b": 22,
-    "index": 41,
-    "beatIndex": 10,
-    "beatStart": 94.75,
-    "beatEnd": 101.625,
-    "start": 97.04166666666667,
-    "end": 99.33333333333333,
-    "startFrame": 2329,
-    "endFrame": 2384,
+    "id": "scarcity--1-delta",
+    "beatId": "scarcity",
+    "scene": "delta",
+    "a": 18,
+    "b": 20,
+    "index": 54,
+    "beatIndex": 8,
+    "beatStart": 84.66666666666667,
+    "beatEnd": 88.58333333333333,
+    "start": 84.66666666666667,
+    "end": 85.95833333333333,
+    "startFrame": 2032,
+    "endFrame": 2063,
     "from": [
-      17.936790325825683,
+      -9.823497733920478,
+      7,
+      -8.884179872261997
+    ],
+    "to": [
+      -1.8234977339204779,
+      5,
+      -4.884179872261998
+    ],
+    "aim": [
+      0,
+      0.4,
+      -1
+    ],
+    "endAim": [
+      1,
+      0.4,
+      0
+    ],
+    "fov": 50.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
+    "id": "scarcity--2-irrigation",
+    "beatId": "scarcity",
+    "scene": "irrigation",
+    "a": 18,
+    "b": 20,
+    "index": 55,
+    "beatIndex": 8,
+    "beatStart": 84.66666666666667,
+    "beatEnd": 88.58333333333333,
+    "start": 85.95833333333333,
+    "end": 87.29166666666667,
+    "startFrame": 2063,
+    "endFrame": 2095,
+    "from": [
+      12.121551490186874,
+      5,
+      -8.216254955344251
+    ],
+    "to": [
+      4.121551490186874,
+      4.4,
+      -2.216254955344252
+    ],
+    "aim": [
+      2,
+      1.2,
+      1
+    ],
+    "endAim": [
+      0,
+      1,
+      0
+    ],
+    "fov": 46.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
+    "id": "scarcity--3-river",
+    "beatId": "scarcity",
+    "scene": "river",
+    "a": 18,
+    "b": 20,
+    "index": 56,
+    "beatIndex": 8,
+    "beatStart": 84.66666666666667,
+    "beatEnd": 88.58333333333333,
+    "start": 87.29166666666667,
+    "end": 88.58333333333333,
+    "startFrame": 2095,
+    "endFrame": 2126,
+    "from": [
+      18.936790325825683,
       7,
       -12.020296672439892
     ],
@@ -1638,38 +2223,233 @@
     "view": 2
   },
   {
-    "id": "turn-the-gate--3-irrigation",
+    "id": "two-rivers--1-regional",
+    "beatId": "two-rivers",
+    "scene": "regional",
+    "a": 20,
+    "b": 21,
+    "index": 57,
+    "beatIndex": 9,
+    "beatStart": 88.58333333333333,
+    "beatEnd": 94.75,
+    "start": 88.58333333333333,
+    "end": 90.125,
+    "startFrame": 2126,
+    "endFrame": 2163,
+    "from": [
+      22.87082204102618,
+      84,
+      -13.196932215980649
+    ],
+    "to": [
+      10.870822041026182,
+      76,
+      -8.196932215980649
+    ],
+    "aim": [
+      13,
+      0,
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 46.25527868987948,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 7
+  },
+  {
+    "id": "two-rivers--2-river",
+    "beatId": "two-rivers",
+    "scene": "river",
+    "a": 20,
+    "b": 21,
+    "index": 58,
+    "beatIndex": 9,
+    "beatStart": 88.58333333333333,
+    "beatEnd": 94.75,
+    "start": 90.125,
+    "end": 91.66666666666667,
+    "startFrame": 2163,
+    "endFrame": 2200,
+    "from": [
+      -9.210233907066819,
+      11,
+      -7.824438358516121
+    ],
+    "to": [
+      1.7897660929331813,
+      8,
+      -2.824438358516121
+    ],
+    "aim": [
+      -1,
+      1,
+      1
+    ],
+    "endAim": [
+      1,
+      1,
+      0
+    ],
+    "fov": 49.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "two-rivers--3-map-detail",
+    "beatId": "two-rivers",
+    "scene": "map-detail",
+    "a": 20,
+    "b": 21,
+    "index": 59,
+    "beatIndex": 9,
+    "beatStart": 88.58333333333333,
+    "beatEnd": 94.75,
+    "start": 91.66666666666667,
+    "end": 93.20833333333333,
+    "startFrame": 2200,
+    "endFrame": 2237,
+    "from": [
+      -12.823497733920478,
+      27,
+      8.115820127738003
+    ],
+    "to": [
+      -2.823497733920478,
+      25,
+      3.115820127738002
+    ],
+    "aim": [
+      0,
+      0,
+      2
+    ],
+    "endAim": [
+      0,
+      0,
+      1
+    ],
+    "fov": 48.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
+    "id": "two-rivers--4-regional",
+    "beatId": "two-rivers",
+    "scene": "regional",
+    "a": 20,
+    "b": 21,
+    "index": 60,
+    "beatIndex": 9,
+    "beatStart": 88.58333333333333,
+    "beatEnd": 94.75,
+    "start": 93.20833333333333,
+    "end": 94.75,
+    "startFrame": 2237,
+    "endFrame": 2274,
+    "from": [
+      27.206380525129703,
+      86,
+      31.205147324644948
+    ],
+    "to": [
+      16.206380525129703,
+      77,
+      24.205147324644948
+    ],
+    "aim": [
+      13,
+      0,
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 44.337738824731474,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 8
+  },
+  {
+    "id": "turn-the-gate--1-irrigation",
     "beatId": "turn-the-gate",
     "scene": "irrigation",
     "a": 21,
     "b": 22,
-    "index": 42,
+    "index": 61,
     "beatIndex": 10,
     "beatStart": 94.75,
     "beatEnd": 101.625,
-    "start": 99.33333333333333,
-    "end": 101.625,
-    "startFrame": 2384,
-    "endFrame": 2439,
+    "start": 94.75,
+    "end": 96.125,
+    "startFrame": 2274,
+    "endFrame": 2307,
     "from": [
-      -11.878448509813126,
-      7,
-      12.783745044655749
+      -17.82349773392048,
+      14,
+      18.115820127738
     ],
     "to": [
-      -6.878448509813126,
-      5,
-      9.783745044655749
+      -7.823497733920478,
+      9,
+      12.115820127738003
     ],
     "aim": [
-      -1,
+      0,
       2,
-      0
+      1
     ],
     "endAim": [
-      -1,
+      1,
       2,
-      0
+      2
+    ],
+    "fov": 51.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
+    "id": "turn-the-gate--2-river",
+    "beatId": "turn-the-gate",
+    "scene": "river",
+    "a": 21,
+    "b": 22,
+    "index": 62,
+    "beatIndex": 10,
+    "beatStart": 94.75,
+    "beatEnd": 101.625,
+    "start": 96.125,
+    "end": 97.5,
+    "startFrame": 2307,
+    "endFrame": 2340,
+    "from": [
+      13.121551490186874,
+      6,
+      9.783745044655749
+    ],
+    "to": [
+      5.121551490186874,
+      5,
+      5.783745044655748
+    ],
+    "aim": [
+      2,
+      1,
+      1
+    ],
+    "endAim": [
+      0,
+      1,
+      -1
     ],
     "fov": 47.29323627542388,
     "comparison": false,
@@ -1677,40 +2457,157 @@
     "view": 4
   },
   {
+    "id": "turn-the-gate--3-lock",
+    "beatId": "turn-the-gate",
+    "scene": "lock",
+    "a": 21,
+    "b": 22,
+    "index": 63,
+    "beatIndex": 10,
+    "beatStart": 94.75,
+    "beatEnd": 101.625,
+    "start": 97.5,
+    "end": 98.875,
+    "startFrame": 2340,
+    "endFrame": 2373,
+    "from": [
+      10,
+      6,
+      -13.78
+    ],
+    "to": [
+      2,
+      5.4,
+      -8.78
+    ],
+    "aim": [
+      0,
+      2,
+      -2
+    ],
+    "endAim": [
+      0,
+      1.8,
+      -1
+    ],
+    "fov": 52,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 0
+  },
+  {
+    "id": "turn-the-gate--4-irrigation",
+    "beatId": "turn-the-gate",
+    "scene": "irrigation",
+    "a": 21,
+    "b": 22,
+    "index": 64,
+    "beatIndex": 10,
+    "beatStart": 94.75,
+    "beatEnd": 101.625,
+    "start": 98.875,
+    "end": 100.25,
+    "startFrame": 2373,
+    "endFrame": 2406,
+    "from": [
+      6.829467530117316,
+      10,
+      14.060198999641036
+    ],
+    "to": [
+      -2.170532469882684,
+      7,
+      9.060198999641036
+    ],
+    "aim": [
+      3,
+      1.5,
+      2
+    ],
+    "endAim": [
+      -1,
+      1.4,
+      0
+    ],
+    "fov": 49.798834676299684,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 6
+  },
+  {
+    "id": "turn-the-gate--5-river",
+    "beatId": "turn-the-gate",
+    "scene": "river",
+    "a": 21,
+    "b": 22,
+    "index": 65,
+    "beatIndex": 10,
+    "beatStart": 94.75,
+    "beatEnd": 101.625,
+    "start": 100.25,
+    "end": 101.625,
+    "startFrame": 2406,
+    "endFrame": 2439,
+    "from": [
+      -15.823497733920478,
+      9,
+      12.115820127738003
+    ],
+    "to": [
+      -5.823497733920478,
+      7,
+      8.115820127738003
+    ],
+    "aim": [
+      0,
+      1,
+      0
+    ],
+    "endAim": [
+      1,
+      1,
+      1
+    ],
+    "fov": 50.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
     "id": "cotton-flow--1-cotton",
     "beatId": "cotton-flow",
     "scene": "cotton",
     "a": 22,
     "b": 24,
-    "index": 43,
+    "index": 66,
     "beatIndex": 11,
     "beatStart": 101.625,
     "beatEnd": 105.83333333333333,
     "start": 101.625,
-    "end": 103.75,
+    "end": 103.04166666666667,
     "startFrame": 2439,
-    "endFrame": 2490,
+    "endFrame": 2473,
     "from": [
-      7.789766092933181,
-      3.8,
-      13.17556164148388
+      3.7897660929331813,
+      3.6,
+      12.17556164148388
     ],
     "to": [
-      0.7897660929331813,
+      -4.210233907066819,
       3.2,
-      10.17556164148388
+      8.17556164148388
     ],
     "aim": [
-      0,
+      1,
       1,
       1
     ],
     "endAim": [
-      -2,
+      -1,
       1,
       0
     ],
-    "fov": 47.44978707265282,
+    "fov": 46.44978707265282,
     "comparison": false,
     "anchorYear": null,
     "view": 3
@@ -1721,38 +2618,77 @@
     "scene": "irrigation",
     "a": 22,
     "b": 24,
-    "index": 44,
+    "index": 67,
     "beatIndex": 11,
     "beatStart": 101.625,
     "beatEnd": 105.83333333333333,
-    "start": 103.75,
-    "end": 105.83333333333333,
-    "startFrame": 2490,
-    "endFrame": 2540,
+    "start": 103.04166666666667,
+    "end": 104.41666666666667,
+    "startFrame": 2473,
+    "endFrame": 2506,
     "from": [
-      15.176502266079522,
-      6,
-      15.115820127738003
+      19.87082204102618,
+      8,
+      -12.196932215980649
     ],
     "to": [
-      8.176502266079522,
-      5,
-      11.115820127738003
+      9.870822041026182,
+      6,
+      -6.196932215980649
     ],
     "aim": [
-      4,
       1,
-      5
+      1,
+      -2
     ],
     "endAim": [
-      3,
+      0,
       1,
-      3
+      0
     ],
-    "fov": 48.172095990470254,
+    "fov": 48.25527868987948,
     "comparison": false,
     "anchorYear": null,
-    "view": 5
+    "view": 7
+  },
+  {
+    "id": "cotton-flow--3-canal-tree",
+    "beatId": "cotton-flow",
+    "scene": "canal-tree",
+    "a": 22,
+    "b": 24,
+    "index": 68,
+    "beatIndex": 11,
+    "beatStart": 101.625,
+    "beatEnd": 105.83333333333333,
+    "start": 104.41666666666667,
+    "end": 105.83333333333333,
+    "startFrame": 2506,
+    "endFrame": 2540,
+    "from": [
+      16.936790325825683,
+      8,
+      -12.020296672439892
+    ],
+    "to": [
+      7.936790325825681,
+      6,
+      -7.020296672439892
+    ],
+    "aim": [
+      2,
+      1.2,
+      -2
+    ],
+    "endAim": [
+      1,
+      1,
+      0
+    ],
+    "fov": 49.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
   },
   {
     "id": "water-budget--1-map-detail",
@@ -1760,38 +2696,38 @@
     "scene": "map-detail",
     "a": 24,
     "b": 30,
-    "index": 45,
+    "index": 69,
     "beatIndex": 12,
     "beatStart": 105.83333333333333,
     "beatEnd": 124.29166666666667,
     "start": 105.83333333333333,
-    "end": 108.45833333333333,
+    "end": 107.375,
     "startFrame": 2540,
-    "endFrame": 2603,
+    "endFrame": 2577,
     "from": [
-      -9.878448509813126,
-      29,
-      9.783745044655749
+      11.829467530117316,
+      25,
+      -6.939801000358963
     ],
     "to": [
-      -2.878448509813126,
-      27,
-      2.783745044655748
+      1.829467530117316,
+      24,
+      -1.939801000358963
     ],
     "aim": [
       0,
       0,
-      2
+      -4
     ],
     "endAim": [
       0,
       0,
-      2
+      -2
     ],
-    "fov": 45.29323627542388,
+    "fov": 49.798834676299684,
     "comparison": false,
     "anchorYear": null,
-    "view": 4
+    "view": 6
   },
   {
     "id": "water-budget--2-river",
@@ -1799,38 +2735,38 @@
     "scene": "river",
     "a": 24,
     "b": 30,
-    "index": 46,
+    "index": 70,
     "beatIndex": 12,
     "beatStart": 105.83333333333333,
     "beatEnd": 124.29166666666667,
-    "start": 108.45833333333333,
-    "end": 111.125,
-    "startFrame": 2603,
-    "endFrame": 2667,
+    "start": 107.375,
+    "end": 108.91666666666667,
+    "startFrame": 2577,
+    "endFrame": 2614,
     "from": [
-      23.78976609293318,
-      15,
-      25.175561641483878
+      7.829467530117316,
+      12,
+      -9.939801000358964
     ],
     "to": [
-      10.789766092933181,
-      10,
-      21.175561641483878
+      0.8294675301173161,
+      9,
+      -4.939801000358963
     ],
     "aim": [
-      0,
       1,
-      1
+      1,
+      -1
     ],
     "endAim": [
-      0,
-      0.7,
-      -3
+      -1,
+      1,
+      0
     ],
-    "fov": 48.44978707265282,
+    "fov": 49.798834676299684,
     "comparison": false,
     "anchorYear": null,
-    "view": 3
+    "view": 6
   },
   {
     "id": "water-budget--3-delta",
@@ -1838,38 +2774,38 @@
     "scene": "delta",
     "a": 24,
     "b": 30,
-    "index": 47,
+    "index": 71,
     "beatIndex": 12,
     "beatStart": 105.83333333333333,
     "beatEnd": 124.29166666666667,
-    "start": 111.125,
-    "end": 113.75,
-    "startFrame": 2667,
-    "endFrame": 2730,
+    "start": 108.91666666666667,
+    "end": 110.45833333333333,
+    "startFrame": 2614,
+    "endFrame": 2651,
     "from": [
-      -9.823497733920478,
-      8,
-      15.115820127738003
+      6.829467530117316,
+      6,
+      10.060198999641036
     ],
     "to": [
-      -2.823497733920478,
-      5,
-      11.115820127738003
+      0.8294675301173161,
+      4.8,
+      6.060198999641037
     ],
     "aim": [
-      0,
-      0.2,
-      -3
+      -1,
+      0.5,
+      0
     ],
     "endAim": [
-      0,
-      0.2,
-      -4
+      1,
+      0.5,
+      0
     ],
-    "fov": 50.172095990470254,
+    "fov": 49.798834676299684,
     "comparison": false,
     "anchorYear": null,
-    "view": 5
+    "view": 6
   },
   {
     "id": "water-budget--4-regional",
@@ -1877,23 +2813,23 @@
     "scene": "regional",
     "a": 24,
     "b": 30,
-    "index": 48,
+    "index": 72,
     "beatIndex": 12,
     "beatStart": 105.83333333333333,
     "beatEnd": 124.29166666666667,
-    "start": 113.75,
-    "end": 116.375,
-    "startFrame": 2730,
-    "endFrame": 2793,
+    "start": 110.45833333333333,
+    "end": 112,
+    "startFrame": 2651,
+    "endFrame": 2688,
     "from": [
-      25.829467530117316,
+      3.071905491398619,
       85,
-      30.060198999641038
+      25.920516860267647
     ],
     "to": [
-      15.829467530117316,
-      77,
-      24.060198999641038
+      12.071905491398619,
+      78,
+      18.920516860267647
     ],
     "aim": [
       13,
@@ -1905,10 +2841,10 @@
       0,
       10
     ],
-    "fov": 45.798834676299684,
+    "fov": 44.39041313286477,
     "comparison": false,
     "anchorYear": null,
-    "view": 6
+    "view": 9
   },
   {
     "id": "water-budget--5-cotton",
@@ -1916,23 +2852,140 @@
     "scene": "cotton",
     "a": 24,
     "b": 30,
-    "index": 49,
+    "index": 73,
     "beatIndex": 12,
     "beatStart": 105.83333333333333,
     "beatEnd": 124.29166666666667,
-    "start": 116.375,
-    "end": 119,
-    "startFrame": 2793,
-    "endFrame": 2856,
+    "start": 112,
+    "end": 113.54166666666667,
+    "startFrame": 2688,
+    "endFrame": 2725,
     "from": [
-      -8.878448509813126,
-      6,
-      -10.216254955344251
+      -6.878448509813126,
+      8,
+      -6.216254955344252
     ],
     "to": [
-      -2.878448509813126,
-      4,
-      -8.216254955344251
+      2.121551490186874,
+      6,
+      -2.216254955344252
+    ],
+    "aim": [
+      0,
+      1,
+      0
+    ],
+    "endAim": [
+      1,
+      1,
+      -1
+    ],
+    "fov": 49.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
+    "id": "water-budget--6-pan",
+    "beatId": "water-budget",
+    "scene": "pan",
+    "a": 24,
+    "b": 30,
+    "index": 74,
+    "beatIndex": 12,
+    "beatStart": 105.83333333333333,
+    "beatEnd": 124.29166666666667,
+    "start": 113.54166666666667,
+    "end": 115.08333333333333,
+    "startFrame": 2725,
+    "endFrame": 2762,
+    "from": [
+      -14.210233907066819,
+      5.4,
+      -10.82443835851612
+    ],
+    "to": [
+      -3.2102339070668187,
+      4.6,
+      -6.824438358516121
+    ],
+    "aim": [
+      -1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      1,
+      0.5,
+      0
+    ],
+    "fov": 49.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "water-budget--7-map-detail",
+    "beatId": "water-budget",
+    "scene": "map-detail",
+    "a": 24,
+    "b": 30,
+    "index": 75,
+    "beatIndex": 12,
+    "beatStart": 105.83333333333333,
+    "beatEnd": 124.29166666666667,
+    "start": 115.08333333333333,
+    "end": 116.58333333333333,
+    "startFrame": 2762,
+    "endFrame": 2798,
+    "from": [
+      -12.129177958973818,
+      26,
+      -7.196932215980649
+    ],
+    "to": [
+      -2.129177958973818,
+      24,
+      -2.1969322159806493
+    ],
+    "aim": [
+      0,
+      0,
+      3
+    ],
+    "endAim": [
+      0,
+      0,
+      1
+    ],
+    "fov": 49.25527868987948,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 7
+  },
+  {
+    "id": "water-budget--8-river",
+    "beatId": "water-budget",
+    "scene": "river",
+    "a": 24,
+    "b": 30,
+    "index": 76,
+    "beatIndex": 12,
+    "beatStart": 105.83333333333333,
+    "beatEnd": 124.29166666666667,
+    "start": 116.58333333333333,
+    "end": 118.125,
+    "startFrame": 2798,
+    "endFrame": 2835,
+    "from": [
+      21.87082204102618,
+      8,
+      15.803067784019351
+    ],
+    "to": [
+      11.870822041026182,
+      6,
+      10.803067784019351
     ],
     "aim": [
       0,
@@ -1942,87 +2995,165 @@
     "endAim": [
       1,
       1,
-      2
+      0
     ],
-    "fov": 49.29323627542388,
+    "fov": 48.25527868987948,
     "comparison": false,
     "anchorYear": null,
-    "view": 4
+    "view": 7
   },
   {
-    "id": "water-budget--6-map-detail",
+    "id": "water-budget--9-delta",
     "beatId": "water-budget",
-    "scene": "map-detail",
+    "scene": "delta",
     "a": 24,
     "b": 30,
-    "index": 50,
+    "index": 77,
     "beatIndex": 12,
     "beatStart": 105.83333333333333,
     "beatEnd": 124.29166666666667,
-    "start": 119,
-    "end": 121.66666666666667,
-    "startFrame": 2856,
-    "endFrame": 2920,
+    "start": 118.125,
+    "end": 119.66666666666667,
+    "startFrame": 2835,
+    "endFrame": 2872,
     "from": [
-      10.176502266079522,
-      25,
-      -8.884179872261997
+      -6.129177958973818,
+      5,
+      -11.196932215980649
     ],
     "to": [
-      3.176502266079522,
-      26,
-      -2.884179872261998
+      1.870822041026182,
+      4.2,
+      -7.196932215980649
     ],
     "aim": [
       0,
+      0.5,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.5,
+      0
+    ],
+    "fov": 48.25527868987948,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 7
+  },
+  {
+    "id": "water-budget--10-regional",
+    "beatId": "water-budget",
+    "scene": "regional",
+    "a": 24,
+    "b": 30,
+    "index": 78,
+    "beatIndex": 12,
+    "beatStart": 105.83333333333333,
+    "beatEnd": 124.29166666666667,
+    "start": 119.66666666666667,
+    "end": 121.20833333333333,
+    "startFrame": 2872,
+    "endFrame": 2909,
+    "from": [
+      -25.226334951168777,
+      84,
+      -20.098051800097753
+    ],
+    "to": [
+      -12.226334951168777,
+      76,
+      -14.098051800097753
+    ],
+    "aim": [
+      13,
       0,
-      -7
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 46.336133629461315,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 10
+  },
+  {
+    "id": "water-budget--11-cotton",
+    "beatId": "water-budget",
+    "scene": "cotton",
+    "a": 24,
+    "b": 30,
+    "index": 79,
+    "beatIndex": 12,
+    "beatStart": 105.83333333333333,
+    "beatEnd": 124.29166666666667,
+    "start": 121.20833333333333,
+    "end": 122.75,
+    "startFrame": 2909,
+    "endFrame": 2946,
+    "from": [
+      13.176502266079522,
+      11,
+      -7.884179872261998
+    ],
+    "to": [
+      5.176502266079522,
+      8,
+      -2.884179872261998
+    ],
+    "aim": [
+      1,
+      1,
+      1
     ],
     "endAim": [
       0,
-      0,
-      -5
+      1,
+      0
     ],
-    "fov": 47.172095990470254,
+    "fov": 49.172095990470254,
     "comparison": false,
     "anchorYear": null,
     "view": 5
   },
   {
-    "id": "water-budget--7-river",
+    "id": "water-budget--12-pan",
     "beatId": "water-budget",
-    "scene": "river",
+    "scene": "pan",
     "a": 24,
     "b": 30,
-    "index": 51,
+    "index": 80,
     "beatIndex": 12,
     "beatStart": 105.83333333333333,
     "beatEnd": 124.29166666666667,
-    "start": 121.66666666666667,
+    "start": 122.75,
     "end": 124.29166666666667,
-    "startFrame": 2920,
+    "startFrame": 2946,
     "endFrame": 2983,
     "from": [
-      -12.878448509813126,
+      15.121551490186874,
       7,
-      13.783745044655749
+      -10.216254955344251
     ],
     "to": [
-      -6.878448509813126,
-      5,
-      10.783745044655749
+      5.121551490186874,
+      5.6,
+      -6.216254955344252
     ],
     "aim": [
-      0,
       1,
+      0.6,
       0
     ],
     "endAim": [
-      2,
-      1,
+      -1,
+      0.5,
       0
     ],
-    "fov": 48.29323627542388,
+    "fov": 50.29323627542388,
     "comparison": false,
     "anchorYear": null,
     "view": 4
@@ -2033,7 +3164,7 @@
     "scene": "map",
     "a": 30,
     "b": 31,
-    "index": 52,
+    "index": 81,
     "beatIndex": 13,
     "beatStart": 124.29166666666667,
     "beatEnd": 127.29166666666667,
@@ -2072,7 +3203,7 @@
     "scene": "delta",
     "a": 30,
     "b": 31,
-    "index": 53,
+    "index": 82,
     "beatIndex": 13,
     "beatStart": 124.29166666666667,
     "beatEnd": 127.29166666666667,
@@ -2081,208 +3212,13 @@
     "startFrame": 3019,
     "endFrame": 3055,
     "from": [
-      13.829467530117316,
-      4.2,
-      -12.939801000358964
-    ],
-    "to": [
-      5.829467530117316,
-      3,
-      -8.939801000358964
-    ],
-    "aim": [
-      0,
-      0.5,
-      -2
-    ],
-    "endAim": [
-      0,
-      0.5,
-      -1
-    ],
-    "fov": 49.798834676299684,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 6
-  },
-  {
-    "id": "retreating-berth--1-harbour",
-    "beatId": "retreating-berth",
-    "scene": "harbour",
-    "a": 31,
-    "b": 34,
-    "index": 54,
-    "beatIndex": 14,
-    "beatStart": 127.29166666666667,
-    "beatEnd": 140.875,
-    "start": 127.29166666666667,
-    "end": 129.54166666666666,
-    "startFrame": 3055,
-    "endFrame": 3109,
-    "from": [
-      8.870822041026182,
-      6,
-      -11.196932215980649
-    ],
-    "to": [
-      14.870822041026182,
-      10,
-      -19.19693221598065
-    ],
-    "aim": [
-      -1,
-      1.4,
-      -2
-    ],
-    "endAim": [
-      0,
-      1,
-      -2
-    ],
-    "fov": 46.25527868987948,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 7
-  },
-  {
-    "id": "retreating-berth--2-delta",
-    "beatId": "retreating-berth",
-    "scene": "delta",
-    "a": 31,
-    "b": 34,
-    "index": 55,
-    "beatIndex": 14,
-    "beatStart": 127.29166666666667,
-    "beatEnd": 140.875,
-    "start": 129.54166666666666,
-    "end": 131.83333333333334,
-    "startFrame": 3109,
-    "endFrame": 3164,
-    "from": [
-      -10.129177958973818,
-      8,
-      14.803067784019351
-    ],
-    "to": [
-      -3.129177958973818,
-      5,
-      10.803067784019351
-    ],
-    "aim": [
-      0,
-      0.2,
-      -3
-    ],
-    "endAim": [
-      0,
-      0.2,
-      -4
-    ],
-    "fov": 50.25527868987948,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 7
-  },
-  {
-    "id": "retreating-berth--3-wreck",
-    "beatId": "retreating-berth",
-    "scene": "wreck",
-    "a": 31,
-    "b": 34,
-    "index": 56,
-    "beatIndex": 14,
-    "beatStart": 127.29166666666667,
-    "beatEnd": 140.875,
-    "start": 131.83333333333334,
-    "end": 134.08333333333334,
-    "startFrame": 3164,
-    "endFrame": 3218,
-    "from": [
-      8.176502266079522,
-      8,
-      10.115820127738003
-    ],
-    "to": [
-      2.176502266079522,
-      6,
-      9.115820127738003
-    ],
-    "aim": [
-      0,
-      0.7,
-      0
-    ],
-    "endAim": [
-      -1,
-      0.8,
-      0
-    ],
-    "fov": 49.172095990470254,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 5
-  },
-  {
-    "id": "retreating-berth--4-harbour",
-    "beatId": "retreating-berth",
-    "scene": "harbour",
-    "a": 31,
-    "b": 34,
-    "index": 57,
-    "beatIndex": 14,
-    "beatStart": 127.29166666666667,
-    "beatEnd": 140.875,
-    "start": 134.08333333333334,
-    "end": 136.33333333333334,
-    "startFrame": 3218,
-    "endFrame": 3272,
-    "from": [
-      10.206380525129703,
-      4.5,
-      -14.79485267535505
-    ],
-    "to": [
-      4.206380525129703,
-      5.2,
-      -11.79485267535505
-    ],
-    "aim": [
-      0,
-      1.6,
-      -2
-    ],
-    "endAim": [
-      0,
-      1.5,
-      -1
-    ],
-    "fov": 45.337738824731474,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 8
-  },
-  {
-    "id": "retreating-berth--5-delta",
-    "beatId": "retreating-berth",
-    "scene": "delta",
-    "a": 31,
-    "b": 34,
-    "index": 58,
-    "beatIndex": 14,
-    "beatStart": 127.29166666666667,
-    "beatEnd": 140.875,
-    "start": 136.33333333333334,
-    "end": 138.625,
-    "startFrame": 3272,
-    "endFrame": 3327,
-    "from": [
-      14.206380525129703,
-      4.2,
-      -12.79485267535505
+      15.206380525129703,
+      4.4,
+      -13.79485267535505
     ],
     "to": [
       6.206380525129703,
-      3,
+      3.2,
       -8.79485267535505
     ],
     "aim": [
@@ -2301,105 +3237,27 @@
     "view": 8
   },
   {
-    "id": "retreating-berth--6-harbour",
+    "id": "retreating-berth--1-harbour",
     "beatId": "retreating-berth",
     "scene": "harbour",
     "a": 31,
     "b": 34,
-    "index": 59,
+    "index": 83,
     "beatIndex": 14,
     "beatStart": 127.29166666666667,
     "beatEnd": 140.875,
-    "start": 138.625,
-    "end": 140.875,
-    "startFrame": 3327,
-    "endFrame": 3381,
+    "start": 127.29166666666667,
+    "end": 128.79166666666666,
+    "startFrame": 3055,
+    "endFrame": 3091,
     "from": [
-      -16.92809450860138,
-      9,
-      -20.079483139732353
+      21.773665048831223,
+      13,
+      -26.098051800097753
     ],
     "to": [
-      -8.928094508601381,
-      6,
-      -15.079483139732353
-    ],
-    "aim": [
-      -1,
-      1,
-      -1
-    ],
-    "endAim": [
-      -1,
-      1,
-      0
-    ],
-    "fov": 47.39041313286477,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 9
-  },
-  {
-    "id": "fisheries-collapse--1-factory",
-    "beatId": "fisheries-collapse",
-    "scene": "factory",
-    "a": 34,
-    "b": 36,
-    "index": 60,
-    "beatIndex": 15,
-    "beatStart": 140.875,
-    "beatEnd": 154.29166666666666,
-    "start": 140.875,
-    "end": 143.125,
-    "startFrame": 3381,
-    "endFrame": 3435,
-    "from": [
-      5.436790325825681,
-      4.2,
-      4.979703327560108
-    ],
-    "to": [
-      1.9367903258256816,
-      3.3,
-      4.679703327560108
-    ],
-    "aim": [
-      0,
-      1.4,
-      0
-    ],
-    "endAim": [
-      -1,
-      1.4,
-      0
-    ],
-    "fov": 56.41240109745717,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 2
-  },
-  {
-    "id": "fisheries-collapse--2-harbour",
-    "beatId": "fisheries-collapse",
-    "scene": "harbour",
-    "a": 34,
-    "b": 36,
-    "index": 61,
-    "beatIndex": 15,
-    "beatStart": 140.875,
-    "beatEnd": 154.29166666666666,
-    "start": 143.125,
-    "end": 145.33333333333334,
-    "startFrame": 3435,
-    "endFrame": 3488,
-    "from": [
-      19.773665048831223,
-      12,
-      -23.098051800097753
-    ],
-    "to": [
-      10.773665048831223,
-      8,
+      9.773665048831223,
+      8.4,
       -19.098051800097753
     ],
     "aim": [
@@ -2418,145 +3276,106 @@
     "view": 10
   },
   {
-    "id": "fisheries-collapse--3-wreck",
-    "beatId": "fisheries-collapse",
-    "scene": "wreck",
-    "a": 34,
-    "b": 36,
-    "index": 62,
-    "beatIndex": 15,
-    "beatStart": 140.875,
-    "beatEnd": 154.29166666666666,
-    "start": 145.33333333333334,
-    "end": 147.58333333333334,
-    "startFrame": 3488,
-    "endFrame": 3542,
+    "id": "retreating-berth--2-delta",
+    "beatId": "retreating-berth",
+    "scene": "delta",
+    "a": 31,
+    "b": 34,
+    "index": 84,
+    "beatIndex": 14,
+    "beatStart": 127.29166666666667,
+    "beatEnd": 140.875,
+    "start": 128.79166666666666,
+    "end": 130.29166666666666,
+    "startFrame": 3091,
+    "endFrame": 3127,
     "from": [
-      7.829467530117316,
-      3.8,
-      -9.939801000358964
+      -10.928094508601381,
+      8,
+      15.920516860267647
     ],
     "to": [
-      0.8294675301173161,
-      3.2,
-      -7.939801000358963
-    ],
-    "aim": [
-      -1,
-      1,
-      0
-    ],
-    "endAim": [
-      -1,
-      1,
-      0
-    ],
-    "fov": 48.798834676299684,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 6
-  },
-  {
-    "id": "fisheries-collapse--4-home",
-    "beatId": "fisheries-collapse",
-    "scene": "home",
-    "a": 34,
-    "b": 36,
-    "index": 63,
-    "beatIndex": 15,
-    "beatStart": 140.875,
-    "beatEnd": 154.29166666666666,
-    "start": 147.58333333333334,
-    "end": 149.83333333333334,
-    "startFrame": 3542,
-    "endFrame": 3596,
-    "from": [
-      5,
-      3.2,
-      -3.78
-    ],
-    "to": [
-      1,
-      3.5,
-      -3.5799999999999996
-    ],
-    "aim": [
-      -2,
-      1.7,
-      0
-    ],
-    "endAim": [
-      -2,
-      1.6,
-      0.5
-    ],
-    "fov": 59,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 0
-  },
-  {
-    "id": "fisheries-collapse--5-factory",
-    "beatId": "fisheries-collapse",
-    "scene": "factory",
-    "a": 34,
-    "b": 36,
-    "index": 64,
-    "beatIndex": 15,
-    "beatStart": 140.875,
-    "beatEnd": 154.29166666666666,
-    "start": 149.83333333333334,
-    "end": 152.04166666666666,
-    "startFrame": 3596,
-    "endFrame": 3649,
-    "from": [
-      5.789766092933181,
-      3.6,
-      -4.824438358516121
-    ],
-    "to": [
-      -0.2102339070668186,
-      3.1,
-      -4.324438358516121
+      -2.928094508601381,
+      5.2,
+      10.920516860267647
     ],
     "aim": [
       0,
-      1.5,
-      1
+      0.2,
+      -3
+    ],
+    "endAim": [
+      0,
+      0.2,
+      -4
+    ],
+    "fov": 49.39041313286477,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 9
+  },
+  {
+    "id": "retreating-berth--3-wreck",
+    "beatId": "retreating-berth",
+    "scene": "wreck",
+    "a": 31,
+    "b": 34,
+    "index": 85,
+    "beatIndex": 14,
+    "beatStart": 127.29166666666667,
+    "beatEnd": 140.875,
+    "start": 130.29166666666666,
+    "end": 131.83333333333334,
+    "startFrame": 3127,
+    "endFrame": 3164,
+    "from": [
+      9.176502266079522,
+      7,
+      6.115820127738002
+    ],
+    "to": [
+      4.176502266079522,
+      6,
+      -4.884179872261998
+    ],
+    "aim": [
+      0,
+      0.8,
+      0
     ],
     "endAim": [
       -1,
-      1.5,
-      1
+      0.8,
+      0
     ],
-    "fov": 56.44978707265282,
+    "fov": 48.172095990470254,
     "comparison": false,
     "anchorYear": null,
-    "view": 3
+    "view": 5
   },
   {
-    "id": "fisheries-collapse--6-harbour",
-    "beatId": "fisheries-collapse",
+    "id": "retreating-berth--4-harbour",
+    "beatId": "retreating-berth",
     "scene": "harbour",
-    "a": 34,
-    "b": 36,
-    "index": 65,
-    "beatIndex": 15,
-    "beatStart": 140.875,
-    "beatEnd": 154.29166666666666,
-    "start": 152.04166666666666,
-    "end": 154.29166666666666,
-    "startFrame": 3649,
-    "endFrame": 3703,
+    "a": 31,
+    "b": 34,
+    "index": 86,
+    "beatIndex": 14,
+    "beatStart": 127.29166666666667,
+    "beatEnd": 140.875,
+    "start": 131.83333333333334,
+    "end": 133.33333333333334,
+    "startFrame": 3164,
+    "endFrame": 3200,
     "from": [
-      8.990904510387166,
+      9.990904510387166,
       6,
-      -10.788401936277152
+      -11.788401936277152
     ],
     "to": [
-      14.990904510387166,
+      16.990904510387168,
       10,
-      -18.788401936277154
+      -19.788401936277154
     ],
     "aim": [
       -1,
@@ -2574,71 +3393,578 @@
     "view": 11
   },
   {
-    "id": "afloat-memory--1-fishing",
-    "beatId": "afloat-memory",
-    "scene": "fishing",
-    "a": 36,
-    "b": 37,
-    "index": 66,
-    "beatIndex": 16,
-    "beatStart": 154.29166666666666,
-    "beatEnd": 157.875,
-    "start": 154.29166666666666,
-    "end": 156.08333333333334,
-    "startFrame": 3703,
-    "endFrame": 3746,
+    "id": "retreating-berth--5-pan",
+    "beatId": "retreating-berth",
+    "scene": "pan",
+    "a": 31,
+    "b": 34,
+    "index": 87,
+    "beatIndex": 14,
+    "beatStart": 127.29166666666667,
+    "beatEnd": 140.875,
+    "start": 133.33333333333334,
+    "end": 134.83333333333334,
+    "startFrame": 3200,
+    "endFrame": 3236,
     "from": [
-      9.936790325825681,
-      5,
-      -12.020296672439892
+      -15.823497733920478,
+      6,
+      9.115820127738003
     ],
     "to": [
-      3.9367903258256813,
-      4.5,
-      -10.020296672439892
+      -4.823497733920478,
+      5,
+      6.115820127738002
     ],
     "aim": [
-      0,
-      1.5,
-      -0.5
+      -1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      1,
+      0.5,
+      1
+    ],
+    "fov": 51.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
+    "id": "retreating-berth--6-harbour",
+    "beatId": "retreating-berth",
+    "scene": "harbour",
+    "a": 31,
+    "b": 34,
+    "index": 88,
+    "beatIndex": 14,
+    "beatStart": 127.29166666666667,
+    "beatEnd": 140.875,
+    "start": 134.83333333333334,
+    "end": 136.33333333333334,
+    "startFrame": 3236,
+    "endFrame": 3272,
+    "from": [
+      -12.771140967968437,
+      4.4,
+      -9.18705527674744
+    ],
+    "to": [
+      2.2288590320315635,
+      4.8,
+      -13.18705527674744
+    ],
+    "aim": [
+      -1,
+      1.3,
+      -1
     ],
     "endAim": [
       0,
+      1.2,
+      0
+    ],
+    "fov": 47.08620292183955,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 12
+  },
+  {
+    "id": "retreating-berth--7-delta",
+    "beatId": "retreating-berth",
+    "scene": "delta",
+    "a": 31,
+    "b": 34,
+    "index": 89,
+    "beatIndex": 14,
+    "beatStart": 127.29166666666667,
+    "beatEnd": 140.875,
+    "start": 136.33333333333334,
+    "end": 137.875,
+    "startFrame": 3272,
+    "endFrame": 3309,
+    "from": [
+      8.773665048831223,
+      5,
+      -10.098051800097753
+    ],
+    "to": [
+      1.773665048831222,
+      4,
+      -6.098051800097753
+    ],
+    "aim": [
+      -1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      1,
+      0.5,
+      0
+    ],
+    "fov": 48.336133629461315,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 10
+  },
+  {
+    "id": "retreating-berth--8-wreck",
+    "beatId": "retreating-berth",
+    "scene": "wreck",
+    "a": 31,
+    "b": 34,
+    "index": 90,
+    "beatIndex": 14,
+    "beatStart": 127.29166666666667,
+    "beatEnd": 140.875,
+    "start": 137.875,
+    "end": 139.375,
+    "startFrame": 3309,
+    "endFrame": 3345,
+    "from": [
+      -7.170532469882684,
+      4,
+      7.060198999641037
+    ],
+    "to": [
+      -2.170532469882684,
+      5,
+      2.0601989996410373
+    ],
+    "aim": [
+      -1,
+      0.7,
+      0
+    ],
+    "endAim": [
+      0,
+      0.7,
+      0
+    ],
+    "fov": 49.798834676299684,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 6
+  },
+  {
+    "id": "retreating-berth--9-harbour",
+    "beatId": "retreating-berth",
+    "scene": "harbour",
+    "a": 31,
+    "b": 34,
+    "index": 91,
+    "beatIndex": 14,
+    "beatStart": 127.29166666666667,
+    "beatEnd": 140.875,
+    "start": 139.375,
+    "end": 140.875,
+    "startFrame": 3345,
+    "endFrame": 3381,
+    "from": [
+      5.945585032494451,
+      11,
+      -15.959559920161267
+    ],
+    "to": [
+      -4.054414967505549,
+      8,
+      -9.959559920161267
+    ],
+    "aim": [
+      1,
+      1.6,
+      -1
+    ],
+    "endAim": [
+      -1,
+      1.4,
+      1
+    ],
+    "fov": 49.256700789812506,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 13
+  },
+  {
+    "id": "fisheries-collapse--1-factory",
+    "beatId": "fisheries-collapse",
+    "scene": "factory",
+    "a": 34,
+    "b": 36,
+    "index": 92,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 140.875,
+    "end": 142.375,
+    "startFrame": 3381,
+    "endFrame": 3417,
+    "from": [
+      3.7897660929331813,
+      4,
+      -2.824438358516121
+    ],
+    "to": [
+      -3.2102339070668187,
+      3.6,
+      -1.824438358516121
+    ],
+    "aim": [
+      1,
+      1.5,
+      0
+    ],
+    "endAim": [
+      -1,
       1.4,
       0
     ],
-    "fov": 49.41240109745717,
+    "fov": 57.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "fisheries-collapse--2-harbour",
+    "beatId": "fisheries-collapse",
+    "scene": "harbour",
+    "a": 34,
+    "b": 36,
+    "index": 93,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 142.375,
+    "end": 143.875,
+    "startFrame": 3417,
+    "endFrame": 3453,
+    "from": [
+      17.786241614989798,
+      7,
+      -20.8674336573541
+    ],
+    "to": [
+      8.786241614989798,
+      5,
+      -14.867433657354098
+    ],
+    "aim": [
+      2,
+      1.2,
+      -2
+    ],
+    "endAim": [
+      0,
+      1,
+      -1
+    ],
+    "fov": 46.51613374207497,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 14
+  },
+  {
+    "id": "fisheries-collapse--3-wreck",
+    "beatId": "fisheries-collapse",
+    "scene": "wreck",
+    "a": 34,
+    "b": 36,
+    "index": 94,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 143.875,
+    "end": 145.33333333333334,
+    "startFrame": 3453,
+    "endFrame": 3488,
+    "from": [
+      4.870822041026182,
+      9,
+      -6.196932215980649
+    ],
+    "to": [
+      -0.12917795897381812,
+      6,
+      -2.1969322159806493
+    ],
+    "aim": [
+      1,
+      0.7,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.7,
+      1
+    ],
+    "fov": 50.25527868987948,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 7
+  },
+  {
+    "id": "fisheries-collapse--4-home",
+    "beatId": "fisheries-collapse",
+    "scene": "home",
+    "a": 34,
+    "b": 36,
+    "index": 95,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 145.33333333333334,
+    "end": 146.83333333333334,
+    "startFrame": 3488,
+    "endFrame": 3524,
+    "from": [
+      6,
+      3.3,
+      -4.78
+    ],
+    "to": [
+      1,
+      3.6,
+      -3.6799999999999997
+    ],
+    "aim": [
+      -2,
+      1.7,
+      0
+    ],
+    "endAim": [
+      -2,
+      1.6,
+      0.5
+    ],
+    "fov": 59,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 0
+  },
+  {
+    "id": "fisheries-collapse--5-fish-market",
+    "beatId": "fisheries-collapse",
+    "scene": "fish-market",
+    "a": 34,
+    "b": 36,
+    "index": 96,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 146.83333333333334,
+    "end": 148.33333333333334,
+    "startFrame": 3524,
+    "endFrame": 3560,
+    "from": [
+      12.936790325825681,
+      7,
+      6.979703327560108
+    ],
+    "to": [
+      4.936790325825681,
+      5.4,
+      3.9797033275601073
+    ],
+    "aim": [
+      1,
+      1.8,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.6,
+      0
+    ],
+    "fov": 52.41240109745717,
     "comparison": false,
     "anchorYear": null,
     "view": 2
   },
   {
-    "id": "afloat-memory--2-harbour",
+    "id": "fisheries-collapse--6-factory",
+    "beatId": "fisheries-collapse",
+    "scene": "factory",
+    "a": 34,
+    "b": 36,
+    "index": 97,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 148.33333333333334,
+    "end": 149.83333333333334,
+    "startFrame": 3560,
+    "endFrame": 3596,
+    "from": [
+      -4.878448509813126,
+      4.4,
+      3.783745044655748
+    ],
+    "to": [
+      1.1215514901868742,
+      3.8,
+      2.783745044655748
+    ],
+    "aim": [
+      -1,
+      1.5,
+      1
+    ],
+    "endAim": [
+      1,
+      1.4,
+      0
+    ],
+    "fov": 57.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
+    "id": "fisheries-collapse--7-harbour",
+    "beatId": "fisheries-collapse",
+    "scene": "harbour",
+    "a": 34,
+    "b": 36,
+    "index": 98,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 149.83333333333334,
+    "end": 151.29166666666666,
+    "startFrame": 3596,
+    "endFrame": 3631,
+    "from": [
+      -5.886265141885929,
+      12,
+      -19.21905987330403
+    ],
+    "to": [
+      -11.886265141885929,
+      7,
+      -13.219059873304028
+    ],
+    "aim": [
+      0,
+      1.5,
+      1
+    ],
+    "endAim": [
+      1,
+      1.3,
+      0
+    ],
+    "fov": 51.48443189577568,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 15
+  },
+  {
+    "id": "fisheries-collapse--8-wreck",
+    "beatId": "fisheries-collapse",
+    "scene": "wreck",
+    "a": 34,
+    "b": 36,
+    "index": 99,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 151.29166666666666,
+    "end": 152.79166666666666,
+    "startFrame": 3631,
+    "endFrame": 3667,
+    "from": [
+      9.206380525129703,
+      4,
+      -10.79485267535505
+    ],
+    "to": [
+      1.2063805251297026,
+      3.4,
+      -7.7948526753550516
+    ],
+    "aim": [
+      -1,
+      1,
+      0
+    ],
+    "endAim": [
+      -1,
+      1,
+      0
+    ],
+    "fov": 47.337738824731474,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 8
+  },
+  {
+    "id": "fisheries-collapse--9-home",
+    "beatId": "fisheries-collapse",
+    "scene": "home",
+    "a": 34,
+    "b": 36,
+    "index": 100,
+    "beatIndex": 15,
+    "beatStart": 140.875,
+    "beatEnd": 154.29166666666666,
+    "start": 152.79166666666666,
+    "end": 154.29166666666666,
+    "startFrame": 3667,
+    "endFrame": 3703,
+    "from": [
+      5.727775164955917,
+      3.7,
+      3.8517860801691968
+    ],
+    "to": [
+      0.7277751649559163,
+      3.2,
+      3.9517860801691964
+    ],
+    "aim": [
+      -2,
+      1.7,
+      -1
+    ],
+    "endAim": [
+      -2,
+      1.6,
+      -1
+    ],
+    "fov": 59.77084654833376,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 1
+  },
+  {
+    "id": "afloat-memory--1-harbour",
     "beatId": "afloat-memory",
     "scene": "harbour",
     "a": 36,
     "b": 37,
-    "index": 67,
+    "index": 101,
     "beatIndex": 16,
     "beatStart": 154.29166666666666,
     "beatEnd": 157.875,
-    "start": 156.08333333333334,
-    "end": 157.875,
-    "startFrame": 3746,
-    "endFrame": 3789,
+    "start": 154.29166666666666,
+    "end": 155.5,
+    "startFrame": 3703,
+    "endFrame": 3732,
     "from": [
-      10.228859032031563,
-      4.5,
-      -15.18705527674744
+      14.182195930319216,
+      5,
+      -17.837405229009274
     ],
     "to": [
-      4.228859032031564,
-      5.2,
-      -12.18705527674744
+      3.182195930319216,
+      5.4,
+      -10.837405229009272
     ],
     "aim": [
       0,
-      1.6,
+      1.7,
       -2
     ],
     "endAim": [
@@ -2646,73 +3972,73 @@
       1.5,
       -1
     ],
-    "fov": 46.08620292183955,
+    "fov": 46.743036187261794,
     "comparison": false,
     "anchorYear": null,
-    "view": 12
+    "view": 16
   },
   {
-    "id": "same-boat-dry--1-wreck",
-    "beatId": "same-boat-dry",
-    "scene": "wreck",
-    "a": 37,
-    "b": 39,
-    "index": 68,
-    "beatIndex": 17,
-    "beatStart": 157.875,
-    "beatEnd": 162.25,
-    "start": 157.875,
-    "end": 160.08333333333334,
-    "startFrame": 3789,
-    "endFrame": 3842,
+    "id": "afloat-memory--2-fishing",
+    "beatId": "afloat-memory",
+    "scene": "fishing",
+    "a": 36,
+    "b": 37,
+    "index": 102,
+    "beatIndex": 16,
+    "beatStart": 154.29166666666666,
+    "beatEnd": 157.875,
+    "start": 155.5,
+    "end": 156.66666666666666,
+    "startFrame": 3732,
+    "endFrame": 3760,
     "from": [
-      -8.129177958973818,
-      3.4,
-      -4.196932215980649
+      7.936790325825681,
+      6,
+      -10.020296672439892
     ],
     "to": [
-      -5.129177958973818,
-      4.4,
-      2.8030677840193507
+      1.9367903258256816,
+      5,
+      -7.020296672439892
     ],
     "aim": [
-      -2,
-      0.8,
+      1,
+      1.5,
       0
     ],
     "endAim": [
-      -2,
-      0.8,
-      1
+      -1,
+      1.4,
+      0
     ],
-    "fov": 46.25527868987948,
+    "fov": 50.41240109745717,
     "comparison": false,
     "anchorYear": null,
-    "view": 7
+    "view": 2
   },
   {
-    "id": "same-boat-dry--2-harbour",
-    "beatId": "same-boat-dry",
+    "id": "afloat-memory--3-harbour",
+    "beatId": "afloat-memory",
     "scene": "harbour",
-    "a": 37,
-    "b": 39,
-    "index": 69,
-    "beatIndex": 17,
-    "beatStart": 157.875,
-    "beatEnd": 162.25,
-    "start": 160.08333333333334,
-    "end": 162.25,
-    "startFrame": 3842,
-    "endFrame": 3894,
+    "a": 36,
+    "b": 37,
+    "index": 103,
+    "beatIndex": 16,
+    "beatStart": 154.29166666666666,
+    "beatEnd": 157.875,
+    "start": 156.66666666666666,
+    "end": 157.875,
+    "startFrame": 3760,
+    "endFrame": 3789,
     "from": [
-      -17.054414967505547,
+      -19.16429588127739,
       9,
-      -19.959559920161265
+      -22.00002020262804
     ],
     "to": [
-      -9.054414967505549,
-      6,
-      -14.959559920161267
+      -8.16429588127739,
+      6.2,
+      -14.000020202628042
     ],
     "aim": [
       -1,
@@ -2724,10 +4050,127 @@
       1,
       0
     ],
-    "fov": 47.256700789812506,
+    "fov": 47.91309072366074,
     "comparison": false,
     "anchorYear": null,
-    "view": 13
+    "view": 17
+  },
+  {
+    "id": "same-boat-dry--1-wreck",
+    "beatId": "same-boat-dry",
+    "scene": "wreck",
+    "a": 37,
+    "b": 39,
+    "index": 104,
+    "beatIndex": 17,
+    "beatStart": 157.875,
+    "beatEnd": 162.25,
+    "start": 157.875,
+    "end": 159.33333333333334,
+    "startFrame": 3789,
+    "endFrame": 3824,
+    "from": [
+      -8.928094508601381,
+      3.6,
+      -4.0794831397323525
+    ],
+    "to": [
+      -3.928094508601381,
+      4.6,
+      2.9205168602676475
+    ],
+    "aim": [
+      -2,
+      0.9,
+      0
+    ],
+    "endAim": [
+      -2,
+      0.9,
+      1
+    ],
+    "fov": 45.39041313286477,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 9
+  },
+  {
+    "id": "same-boat-dry--2-harbour",
+    "beatId": "same-boat-dry",
+    "scene": "harbour",
+    "a": 37,
+    "b": 39,
+    "index": 105,
+    "beatIndex": 17,
+    "beatStart": 157.875,
+    "beatEnd": 162.25,
+    "start": 159.33333333333334,
+    "end": 160.79166666666666,
+    "startFrame": 3824,
+    "endFrame": 3859,
+    "from": [
+      21.863397666883255,
+      13,
+      -26.16256754998443
+    ],
+    "to": [
+      9.863397666883255,
+      8.4,
+      -19.16256754998443
+    ],
+    "aim": [
+      0,
+      1,
+      2
+    ],
+    "endAim": [
+      -2,
+      1,
+      2
+    ],
+    "fov": 48.21046755350348,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 18
+  },
+  {
+    "id": "same-boat-dry--3-delta",
+    "beatId": "same-boat-dry",
+    "scene": "delta",
+    "a": 37,
+    "b": 39,
+    "index": 106,
+    "beatIndex": 17,
+    "beatStart": 157.875,
+    "beatEnd": 162.25,
+    "start": 160.79166666666666,
+    "end": 162.25,
+    "startFrame": 3859,
+    "endFrame": 3894,
+    "from": [
+      -8.009095489612834,
+      6,
+      12.211598063722848
+    ],
+    "to": [
+      0.9909045103871663,
+      4.5,
+      8.211598063722848
+    ],
+    "aim": [
+      0,
+      0.4,
+      -2
+    ],
+    "endAim": [
+      0,
+      0.4,
+      -1
+    ],
+    "fov": 50.78941757141969,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 11
   },
   {
     "id": "basin-1989--1-map",
@@ -2735,14 +4178,14 @@
     "scene": "map",
     "a": 39,
     "b": 40,
-    "index": 70,
+    "index": 107,
     "beatIndex": 18,
     "beatStart": 162.25,
     "beatEnd": 170.54166666666666,
     "start": 162.25,
-    "end": 164.33333333333334,
+    "end": 163.91666666666666,
     "startFrame": 3894,
-    "endFrame": 3944,
+    "endFrame": 3934,
     "from": [
       0,
       46,
@@ -2774,22 +4217,22 @@
     "scene": "village",
     "a": 39,
     "b": 40,
-    "index": 71,
+    "index": 108,
     "beatIndex": 18,
     "beatStart": 162.25,
     "beatEnd": 170.54166666666666,
-    "start": 164.33333333333334,
-    "end": 166.41666666666666,
-    "startFrame": 3944,
-    "endFrame": 3994,
+    "start": 163.91666666666666,
+    "end": 165.58333333333334,
+    "startFrame": 3934,
+    "endFrame": 3974,
     "from": [
-      17,
-      6.5,
-      -17.78
+      18,
+      6.6,
+      -18.78
     ],
     "to": [
       9,
-      5.2,
+      5.4,
       -13.78
     ],
     "aim": [
@@ -2813,23 +4256,23 @@
     "scene": "map-detail",
     "a": 39,
     "b": 40,
-    "index": 72,
+    "index": 109,
     "beatIndex": 18,
     "beatStart": 162.25,
     "beatEnd": 170.54166666666666,
-    "start": 166.41666666666666,
-    "end": 168.45833333333334,
-    "startFrame": 3994,
-    "endFrame": 4043,
+    "start": 165.58333333333334,
+    "end": 167.20833333333334,
+    "startFrame": 3974,
+    "endFrame": 4013,
     "from": [
-      8.829467530117316,
-      30,
-      8.060198999641036
+      10.206380525129703,
+      31,
+      9.20514732464495
     ],
     "to": [
-      1.829467530117316,
+      2.2063805251297026,
       27,
-      2.0601989996410373
+      2.205147324644949
     ],
     "aim": [
       0,
@@ -2841,10 +4284,10 @@
       0,
       -2
     ],
-    "fov": 46.798834676299684,
+    "fov": 45.337738824731474,
     "comparison": false,
     "anchorYear": null,
-    "view": 6
+    "view": 8
   },
   {
     "id": "basin-1989--4-delta",
@@ -2852,38 +4295,77 @@
     "scene": "delta",
     "a": 39,
     "b": 40,
-    "index": 73,
+    "index": 110,
     "beatIndex": 18,
     "beatStart": 162.25,
     "beatEnd": 170.54166666666666,
-    "start": 168.45833333333334,
-    "end": 170.54166666666666,
-    "startFrame": 4043,
-    "endFrame": 4093,
+    "start": 167.20833333333334,
+    "end": 168.875,
+    "startFrame": 4013,
+    "endFrame": 4053,
     "from": [
-      -9.928094508601381,
-      8,
-      14.920516860267647
+      12.228859032031563,
+      4,
+      7.81294472325256
     ],
     "to": [
-      -2.928094508601381,
-      5,
-      10.920516860267647
+      4.228859032031564,
+      3.4,
+      3.81294472325256
+    ],
+    "aim": [
+      1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.5,
+      0
+    ],
+    "fov": 49.08620292183955,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 12
+  },
+  {
+    "id": "basin-1989--5-reed-bed",
+    "beatId": "basin-1989",
+    "scene": "reed-bed",
+    "a": 39,
+    "b": 40,
+    "index": 111,
+    "beatIndex": 18,
+    "beatStart": 162.25,
+    "beatEnd": 170.54166666666666,
+    "start": 168.875,
+    "end": 170.54166666666666,
+    "startFrame": 4053,
+    "endFrame": 4093,
+    "from": [
+      17,
+      5.4,
+      -16.78
+    ],
+    "to": [
+      6,
+      4.6,
+      -10.78
     ],
     "aim": [
       0,
-      0.2,
-      -3
+      1,
+      -2
     ],
     "endAim": [
       0,
-      0.2,
-      -4
+      0.8,
+      -1
     ],
-    "fov": 49.39041313286477,
+    "fov": 50,
     "comparison": false,
     "anchorYear": null,
-    "view": 9
+    "view": 0
   },
   {
     "id": "abandoned-port--1-harbour",
@@ -2891,38 +4373,38 @@
     "scene": "harbour",
     "a": 40,
     "b": 41,
-    "index": 74,
+    "index": 112,
     "beatIndex": 19,
     "beatStart": 170.54166666666666,
     "beatEnd": 175.66666666666666,
     "start": 170.54166666666666,
-    "end": 173.125,
+    "end": 171.83333333333334,
     "startFrame": 4093,
-    "endFrame": 4155,
+    "endFrame": 4124,
     "from": [
-      19.786241614989798,
-      12,
-      -22.8674336573541
+      10.202204267687437,
+      6,
+      -11.780936399003938
     ],
     "to": [
-      10.786241614989798,
-      8,
-      -18.8674336573541
+      17.20220426768744,
+      10,
+      -19.780936399003938
     ],
     "aim": [
-      0,
-      1,
-      2
+      -1,
+      1.4,
+      -2
     ],
     "endAim": [
-      -2,
+      0,
       1,
-      2
+      -2
     ],
-    "fov": 48.51613374207497,
+    "fov": 45.664511267141414,
     "comparison": false,
     "anchorYear": null,
-    "view": 14
+    "view": 19
   },
   {
     "id": "abandoned-port--2-home",
@@ -2930,38 +4412,116 @@
     "scene": "home",
     "a": 40,
     "b": 41,
-    "index": 75,
+    "index": 113,
+    "beatIndex": 19,
+    "beatStart": 170.54166666666666,
+    "beatEnd": 175.66666666666666,
+    "start": 171.83333333333334,
+    "end": 173.125,
+    "startFrame": 4124,
+    "endFrame": 4155,
+    "from": [
+      3.9367903258256813,
+      4,
+      -3.0202966724398927
+    ],
+    "to": [
+      -2.0632096741743187,
+      3.6,
+      -2.0202966724398927
+    ],
+    "aim": [
+      -1,
+      1.7,
+      0
+    ],
+    "endAim": [
+      1,
+      1.6,
+      0
+    ],
+    "fov": 60.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "abandoned-port--3-harbour",
+    "beatId": "abandoned-port",
+    "scene": "harbour",
+    "a": 40,
+    "b": 41,
+    "index": 114,
     "beatIndex": 19,
     "beatStart": 170.54166666666666,
     "beatEnd": 175.66666666666666,
     "start": 173.125,
-    "end": 175.66666666666666,
+    "end": 174.375,
     "startFrame": 4155,
-    "endFrame": 4216,
+    "endFrame": 4185,
     "from": [
-      4.727775164955917,
-      3.6,
-      2.8517860801691968
+      -12.919511185139967,
+      4.4,
+      -9.132598586341729
     ],
     "to": [
-      0.7277751649559163,
-      3.1,
-      3.8517860801691968
+      2.0804888148600322,
+      4.8,
+      -13.132598586341729
     ],
     "aim": [
-      -2,
-      1.7,
+      -1,
+      1.3,
       -1
     ],
     "endAim": [
-      -2,
-      1.6,
-      -1
+      0,
+      1.2,
+      0
     ],
-    "fov": 59.77084654833376,
+    "fov": 47.61004676038368,
     "comparison": false,
     "anchorYear": null,
-    "view": 1
+    "view": 20
+  },
+  {
+    "id": "abandoned-port--4-home",
+    "beatId": "abandoned-port",
+    "scene": "home",
+    "a": 40,
+    "b": 41,
+    "index": 115,
+    "beatIndex": 19,
+    "beatStart": 170.54166666666666,
+    "beatEnd": 175.66666666666666,
+    "start": 174.375,
+    "end": 175.66666666666666,
+    "startFrame": 4185,
+    "endFrame": 4216,
+    "from": [
+      -4.210233907066819,
+      3.8,
+      4.175561641483879
+    ],
+    "to": [
+      0.7897660929331813,
+      3.3,
+      3.175561641483879
+    ],
+    "aim": [
+      1,
+      1.7,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.6,
+      1
+    ],
+    "fov": 59.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
   },
   {
     "id": "salt-crust--1-delta",
@@ -2969,38 +4529,38 @@
     "scene": "delta",
     "a": 41,
     "b": 44,
-    "index": 76,
+    "index": 116,
     "beatIndex": 20,
     "beatStart": 175.66666666666666,
     "beatEnd": 183,
     "start": 175.66666666666666,
-    "end": 178.125,
+    "end": 177.125,
     "startFrame": 4216,
-    "endFrame": 4275,
+    "endFrame": 4251,
     "from": [
-      13.773665048831223,
-      4.2,
-      -13.098051800097753
+      -10.054414967505549,
+      7,
+      -8.959559920161267
     ],
     "to": [
-      5.773665048831222,
-      3,
-      -9.098051800097753
+      -2.0544149675055485,
+      5,
+      -4.959559920161267
     ],
     "aim": [
       0,
-      0.5,
-      -2
-    ],
-    "endAim": [
-      0,
-      0.5,
+      0.4,
       -1
     ],
-    "fov": 49.336133629461315,
+    "endAim": [
+      1,
+      0.4,
+      0
+    ],
+    "fov": 49.256700789812506,
     "comparison": false,
     "anchorYear": null,
-    "view": 10
+    "view": 13
   },
   {
     "id": "salt-crust--2-laboratory",
@@ -3008,22 +4568,22 @@
     "scene": "laboratory",
     "a": 41,
     "b": 44,
-    "index": 77,
+    "index": 117,
     "beatIndex": 20,
     "beatStart": 175.66666666666666,
     "beatEnd": 183,
-    "start": 178.125,
-    "end": 180.54166666666666,
-    "startFrame": 4275,
-    "endFrame": 4333,
+    "start": 177.125,
+    "end": 178.58333333333334,
+    "startFrame": 4251,
+    "endFrame": 4286,
     "from": [
-      5,
-      3.3,
-      -4.28
+      6,
+      3.4,
+      -4.78
     ],
     "to": [
       -1,
-      3.1,
+      3.2,
       -3.78
     ],
     "aim": [
@@ -3047,18 +4607,18 @@
     "scene": "village",
     "a": 41,
     "b": 44,
-    "index": 78,
+    "index": 118,
     "beatIndex": 20,
     "beatStart": 175.66666666666666,
     "beatEnd": 183,
-    "start": 180.54166666666666,
-    "end": 183,
-    "startFrame": 4333,
-    "endFrame": 4392,
+    "start": 178.58333333333334,
+    "end": 180.08333333333334,
+    "startFrame": 4286,
+    "endFrame": 4322,
     "from": [
-      -11.772224835044083,
+      -12.772224835044083,
       5,
-      -12.148213919830804
+      -13.148213919830804
     ],
     "to": [
       -5.772224835044083,
@@ -3081,27 +4641,105 @@
     "view": 1
   },
   {
+    "id": "salt-crust--4-pan",
+    "beatId": "salt-crust",
+    "scene": "pan",
+    "a": 41,
+    "b": 44,
+    "index": 119,
+    "beatIndex": 20,
+    "beatStart": 175.66666666666666,
+    "beatEnd": 183,
+    "start": 180.08333333333334,
+    "end": 181.54166666666666,
+    "startFrame": 4322,
+    "endFrame": 4357,
+    "from": [
+      11.829467530117316,
+      4.8,
+      -7.939801000358963
+    ],
+    "to": [
+      2.829467530117316,
+      4.2,
+      -4.939801000358963
+    ],
+    "aim": [
+      0,
+      0.5,
+      0
+    ],
+    "endAim": [
+      1,
+      0.5,
+      0
+    ],
+    "fov": 50.798834676299684,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 6
+  },
+  {
+    "id": "salt-crust--5-reed-bed",
+    "beatId": "salt-crust",
+    "scene": "reed-bed",
+    "a": 41,
+    "b": 44,
+    "index": 120,
+    "beatIndex": 20,
+    "beatStart": 175.66666666666666,
+    "beatEnd": 183,
+    "start": 181.54166666666666,
+    "end": 183,
+    "startFrame": 4357,
+    "endFrame": 4392,
+    "from": [
+      -15.772224835044083,
+      6,
+      14.851786080169196
+    ],
+    "to": [
+      -4.772224835044083,
+      5,
+      9.851786080169196
+    ],
+    "aim": [
+      0,
+      1,
+      1
+    ],
+    "endAim": [
+      0,
+      0.8,
+      0
+    ],
+    "fov": 51.77084654833376,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 1
+  },
+  {
     "id": "chemical-residue--1-laboratory",
     "beatId": "chemical-residue",
     "scene": "laboratory",
     "a": 44,
     "b": 45,
-    "index": 79,
+    "index": 121,
     "beatIndex": 21,
     "beatStart": 183,
     "beatEnd": 189.54166666666666,
     "start": 183,
-    "end": 185.16666666666666,
+    "end": 184.625,
     "startFrame": 4392,
-    "endFrame": 4444,
+    "endFrame": 4431,
     "from": [
-      -5.172224835044084,
-      3.3,
-      -3.6482139198308032
+      -6.172224835044084,
+      3.4,
+      -4.148213919830804
     ],
     "to": [
       -0.7722248350440837,
-      3.8,
+      3.9,
       -2.6482139198308032
     ],
     "aim": [
@@ -3125,74 +4763,113 @@
     "scene": "delta",
     "a": 44,
     "b": 45,
-    "index": 80,
+    "index": 122,
     "beatIndex": 21,
     "beatStart": 183,
     "beatEnd": 189.54166666666666,
-    "start": 185.16666666666666,
-    "end": 187.375,
-    "startFrame": 4444,
-    "endFrame": 4497,
+    "start": 184.625,
+    "end": 186.29166666666666,
+    "startFrame": 4431,
+    "endFrame": 4471,
     "from": [
-      -10.009095489612834,
-      8,
-      15.211598063722848
+      6.786241614989798,
+      6,
+      10.132566342645902
     ],
     "to": [
-      -3.0090954896128337,
+      0.7862416149897984,
+      4.8,
+      6.132566342645901
+    ],
+    "aim": [
+      -1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      1,
+      0.5,
+      0
+    ],
+    "fov": 48.51613374207497,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 14
+  },
+  {
+    "id": "chemical-residue--3-pan",
+    "beatId": "chemical-residue",
+    "scene": "pan",
+    "a": 44,
+    "b": 45,
+    "index": 123,
+    "beatIndex": 21,
+    "beatStart": 183,
+    "beatEnd": 189.54166666666666,
+    "start": 186.29166666666666,
+    "end": 187.91666666666666,
+    "startFrame": 4471,
+    "endFrame": 4510,
+    "from": [
+      -13.129177958973818,
       5,
-      11.211598063722848
+      -9.196932215980649
+    ],
+    "to": [
+      -4.129177958973818,
+      4.4,
+      -6.196932215980649
     ],
     "aim": [
       0,
-      0.2,
-      -3
+      0.5,
+      0
     ],
     "endAim": [
-      0,
-      0.2,
-      -4
+      -1,
+      0.5,
+      0
     ],
-    "fov": 50.78941757141969,
+    "fov": 50.25527868987948,
     "comparison": false,
     "anchorYear": null,
-    "view": 11
+    "view": 7
   },
   {
-    "id": "chemical-residue--3-laboratory",
+    "id": "chemical-residue--4-laboratory",
     "beatId": "chemical-residue",
     "scene": "laboratory",
     "a": 44,
     "b": 45,
-    "index": 81,
+    "index": 124,
     "beatIndex": 21,
     "beatStart": 183,
     "beatEnd": 189.54166666666666,
-    "start": 187.375,
+    "start": 187.91666666666666,
     "end": 189.54166666666666,
-    "startFrame": 4497,
+    "startFrame": 4510,
     "endFrame": 4549,
     "from": [
-      4.936790325825681,
-      3.3,
-      -4.520296672439892
+      3.9367903258256813,
+      4,
+      -3.0202966724398927
     ],
     "to": [
-      -1.0632096741743184,
-      3.1,
-      -4.020296672439892
+      -2.0632096741743187,
+      3.6,
+      -2.0202966724398927
     ],
     "aim": [
-      0,
+      1,
       1.9,
-      1
+      0
     ],
     "endAim": [
-      0,
+      -1,
       1.8,
-      1
+      0
     ],
-    "fov": 57.41240109745717,
+    "fov": 59.41240109745717,
     "comparison": false,
     "anchorYear": null,
     "view": 2
@@ -3203,22 +4880,22 @@
     "scene": "village",
     "a": 45,
     "b": 46,
-    "index": 82,
+    "index": 125,
     "beatIndex": 22,
     "beatStart": 189.54166666666666,
     "beatEnd": 196.04166666666666,
     "start": 189.54166666666666,
-    "end": 191.70833333333334,
+    "end": 191.16666666666666,
     "startFrame": 4549,
-    "endFrame": 4601,
+    "endFrame": 4588,
     "from": [
-      8.936790325825681,
-      3.6,
-      -9.020296672439892
+      9.936790325825681,
+      3.8,
+      -10.020296672439892
     ],
     "to": [
       2.9367903258256813,
-      3.1,
+      3.2,
       -6.020296672439892
     ],
     "aim": [
@@ -3242,38 +4919,38 @@
     "scene": "home",
     "a": 45,
     "b": 46,
-    "index": 83,
+    "index": 126,
     "beatIndex": 22,
     "beatStart": 189.54166666666666,
     "beatEnd": 196.04166666666666,
-    "start": 191.70833333333334,
-    "end": 193.875,
-    "startFrame": 4601,
-    "endFrame": 4653,
+    "start": 191.16666666666666,
+    "end": 192.79166666666666,
+    "startFrame": 4588,
+    "endFrame": 4627,
     "from": [
-      4.936790325825681,
-      3.2,
-      -4.020296672439892
+      3.121551490186874,
+      4.2,
+      -4.216254955344252
     ],
     "to": [
-      0.9367903258256814,
-      3.5,
-      -3.8202966724398926
+      -0.8784485098131259,
+      3.7,
+      -2.216254955344252
     ],
     "aim": [
-      -2,
+      0,
       1.7,
       0
     ],
     "endAim": [
-      -2,
+      1,
       1.6,
-      0.5
+      0
     ],
-    "fov": 59.41240109745717,
+    "fov": 60.29323627542388,
     "comparison": false,
     "anchorYear": null,
-    "view": 2
+    "view": 4
   },
   {
     "id": "dust-storm--3-delta",
@@ -3281,38 +4958,77 @@
     "scene": "delta",
     "a": 45,
     "b": 46,
-    "index": 84,
+    "index": 127,
     "beatIndex": 22,
     "beatStart": 189.54166666666666,
     "beatEnd": 196.04166666666666,
-    "start": 193.875,
-    "end": 196.04166666666666,
-    "startFrame": 4653,
-    "endFrame": 4705,
+    "start": 192.79166666666666,
+    "end": 194.41666666666666,
+    "startFrame": 4627,
+    "endFrame": 4666,
     "from": [
-      14.228859032031563,
-      4.2,
-      -13.18705527674744
+      -5.886265141885929,
+      5,
+      -11.219059873304028
     ],
     "to": [
-      6.228859032031564,
-      3,
-      -9.18705527674744
+      2.113734858114072,
+      4.2,
+      -7.219059873304028
     ],
     "aim": [
       0,
       0.5,
-      -2
+      0
     ],
     "endAim": [
-      0,
+      -1,
       0.5,
-      -1
+      0
     ],
-    "fov": 49.08620292183955,
+    "fov": 48.48443189577568,
     "comparison": false,
     "anchorYear": null,
-    "view": 12
+    "view": 15
+  },
+  {
+    "id": "dust-storm--4-reed-bed",
+    "beatId": "dust-storm",
+    "scene": "reed-bed",
+    "a": 45,
+    "b": 46,
+    "index": 128,
+    "beatIndex": 22,
+    "beatStart": 189.54166666666666,
+    "beatEnd": 196.04166666666666,
+    "start": 194.41666666666666,
+    "end": 196.04166666666666,
+    "startFrame": 4666,
+    "endFrame": 4705,
+    "from": [
+      14.936790325825681,
+      4.8,
+      10.979703327560108
+    ],
+    "to": [
+      4.936790325825681,
+      4.2,
+      6.979703327560108
+    ],
+    "aim": [
+      1,
+      1,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.8,
+      0
+    ],
+    "fov": 50.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
   },
   {
     "id": "climate-extremes--1-home",
@@ -3320,38 +5036,38 @@
     "scene": "home",
     "a": 46,
     "b": 48,
-    "index": 85,
+    "index": 129,
     "beatIndex": 23,
     "beatStart": 196.04166666666666,
     "beatEnd": 203.58333333333334,
     "start": 196.04166666666666,
-    "end": 198.54166666666666,
+    "end": 197.54166666666666,
     "startFrame": 4705,
-    "endFrame": 4765,
+    "endFrame": 4741,
     "from": [
-      4.289766092933181,
-      3.6,
-      3.175561641483879
+      -2.823497733920478,
+      4,
+      4.615820127738002
     ],
     "to": [
-      0.2897660929331814,
-      3.1,
-      4.175561641483879
+      2.176502266079522,
+      3.5,
+      4.115820127738002
     ],
     "aim": [
-      -2,
+      -1,
       1.7,
-      -1
+      0
     ],
     "endAim": [
-      -2,
+      1,
       1.6,
-      -1
+      1
     ],
-    "fov": 58.44978707265282,
+    "fov": 60.172095990470254,
     "comparison": false,
     "anchorYear": null,
-    "view": 3
+    "view": 5
   },
   {
     "id": "climate-extremes--2-village",
@@ -3359,35 +5075,35 @@
     "scene": "village",
     "a": 46,
     "b": 48,
-    "index": 86,
+    "index": 130,
     "beatIndex": 23,
     "beatStart": 196.04166666666666,
     "beatEnd": 203.58333333333334,
-    "start": 198.54166666666666,
-    "end": 201.08333333333334,
-    "startFrame": 4765,
-    "endFrame": 4826,
+    "start": 197.54166666666666,
+    "end": 199.04166666666666,
+    "startFrame": 4741,
+    "endFrame": 4777,
     "from": [
-      16.78976609293318,
-      6.5,
-      -17.824438358516122
-    ],
-    "to": [
-      8.789766092933181,
-      5.2,
+      -8.210233907066819,
+      7,
       -13.82443835851612
     ],
+    "to": [
+      0.7897660929331813,
+      5.5,
+      -8.82443835851612
+    ],
     "aim": [
-      0,
-      1,
-      2
+      -1,
+      1.2,
+      1
     ],
     "endAim": [
-      2,
       1,
-      2
+      1.1,
+      0
     ],
-    "fov": 48.44978707265282,
+    "fov": 49.44978707265282,
     "comparison": false,
     "anchorYear": null,
     "view": 3
@@ -3398,23 +5114,23 @@
     "scene": "regional",
     "a": 46,
     "b": 48,
-    "index": 87,
+    "index": 131,
     "beatIndex": 23,
     "beatStart": 196.04166666666666,
     "beatEnd": 203.58333333333334,
-    "start": 201.08333333333334,
-    "end": 203.58333333333334,
-    "startFrame": 4826,
-    "endFrame": 4886,
+    "start": 199.04166666666666,
+    "end": 200.58333333333334,
+    "startFrame": 4777,
+    "endFrame": 4814,
     "from": [
-      1.870822041026182,
-      84,
-      24.80306778401935
+      23.990904510387168,
+      82,
+      -21.788401936277154
     ],
     "to": [
-      10.870822041026182,
-      78,
-      18.80306778401935
+      11.990904510387166,
+      75,
+      -15.788401936277152
     ],
     "aim": [
       13,
@@ -3426,10 +5142,88 @@
       0,
       10
     ],
-    "fov": 45.25527868987948,
+    "fov": 46.78941757141969,
     "comparison": false,
     "anchorYear": null,
-    "view": 7
+    "view": 11
+  },
+  {
+    "id": "climate-extremes--4-pan",
+    "beatId": "climate-extremes",
+    "scene": "pan",
+    "a": 46,
+    "b": 48,
+    "index": 132,
+    "beatIndex": 23,
+    "beatStart": 196.04166666666666,
+    "beatEnd": 203.58333333333334,
+    "start": 200.58333333333334,
+    "end": 202.08333333333334,
+    "startFrame": 4814,
+    "endFrame": 4850,
+    "from": [
+      16.206380525129703,
+      5,
+      -15.79485267535505
+    ],
+    "to": [
+      5.206380525129703,
+      4.4,
+      -9.79485267535505
+    ],
+    "aim": [
+      0,
+      0.6,
+      -2
+    ],
+    "endAim": [
+      0,
+      0.5,
+      -1
+    ],
+    "fov": 48.337738824731474,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 8
+  },
+  {
+    "id": "climate-extremes--5-home",
+    "beatId": "climate-extremes",
+    "scene": "home",
+    "a": 46,
+    "b": 48,
+    "index": 133,
+    "beatIndex": 23,
+    "beatStart": 196.04166666666666,
+    "beatEnd": 203.58333333333334,
+    "start": 202.08333333333334,
+    "end": 203.58333333333334,
+    "startFrame": 4850,
+    "endFrame": 4886,
+    "from": [
+      4.829467530117316,
+      4.6,
+      -1.939801000358963
+    ],
+    "to": [
+      -0.1705324698826839,
+      4,
+      -0.939801000358963
+    ],
+    "aim": [
+      0,
+      1.7,
+      0
+    ],
+    "endAim": [
+      1,
+      1.6,
+      0
+    ],
+    "fov": 61.798834676299684,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 6
   },
   {
     "id": "people-in-the-dust--1-village",
@@ -3437,35 +5231,35 @@
     "scene": "village",
     "a": 48,
     "b": 50,
-    "index": 88,
+    "index": 134,
     "beatIndex": 24,
     "beatStart": 203.58333333333334,
     "beatEnd": 211.41666666666666,
     "start": 203.58333333333334,
-    "end": 206.20833333333334,
+    "end": 205.16666666666666,
     "startFrame": 4886,
-    "endFrame": 4949,
+    "endFrame": 4924,
     "from": [
-      -11.878448509813126,
-      5,
-      -12.216254955344251
+      14.121551490186874,
+      4.5,
+      -8.216254955344251
     ],
     "to": [
-      -5.878448509813126,
-      4,
-      -10.216254955344251
+      5.121551490186874,
+      3.6,
+      -4.216254955344252
     ],
     "aim": [
-      0,
+      1,
       1,
       1
     ],
     "endAim": [
+      -1,
       1,
-      1,
-      1
+      0
     ],
-    "fov": 48.29323627542388,
+    "fov": 47.29323627542388,
     "comparison": false,
     "anchorYear": null,
     "view": 4
@@ -3476,23 +5270,140 @@
     "scene": "home",
     "a": 48,
     "b": 50,
-    "index": 89,
+    "index": 135,
     "beatIndex": 24,
     "beatStart": 203.58333333333334,
     "beatEnd": 211.41666666666666,
-    "start": 206.20833333333334,
-    "end": 208.79166666666666,
-    "startFrame": 4949,
-    "endFrame": 5011,
+    "start": 205.16666666666666,
+    "end": 206.70833333333334,
+    "startFrame": 4924,
+    "endFrame": 4961,
     "from": [
-      5.121551490186874,
-      3.2,
-      -4.216254955344252
+      -5.129177958973818,
+      4.2,
+      -3.1969322159806493
     ],
     "to": [
-      1.1215514901868742,
-      3.5,
-      -4.016254955344252
+      0.8708220410261819,
+      3.6,
+      -2.1969322159806493
+    ],
+    "aim": [
+      1,
+      1.7,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.6,
+      1
+    ],
+    "fov": 60.25527868987948,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 7
+  },
+  {
+    "id": "people-in-the-dust--3-laboratory",
+    "beatId": "people-in-the-dust",
+    "scene": "laboratory",
+    "a": 48,
+    "b": 50,
+    "index": 136,
+    "beatIndex": 24,
+    "beatStart": 203.58333333333334,
+    "beatEnd": 211.41666666666666,
+    "start": 206.70833333333334,
+    "end": 208.29166666666666,
+    "startFrame": 4961,
+    "endFrame": 4999,
+    "from": [
+      -4.210233907066819,
+      4.2,
+      4.175561641483879
+    ],
+    "to": [
+      0.7897660929331813,
+      3.7,
+      3.175561641483879
+    ],
+    "aim": [
+      -1,
+      1.8,
+      1
+    ],
+    "endAim": [
+      1,
+      1.7,
+      0
+    ],
+    "fov": 58.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "people-in-the-dust--4-village",
+    "beatId": "people-in-the-dust",
+    "scene": "village",
+    "a": 48,
+    "b": 50,
+    "index": 137,
+    "beatIndex": 24,
+    "beatStart": 203.58333333333334,
+    "beatEnd": 211.41666666666666,
+    "start": 208.29166666666666,
+    "end": 209.83333333333334,
+    "startFrame": 4999,
+    "endFrame": 5036,
+    "from": [
+      -10.823497733920478,
+      6,
+      -7.884179872261998
+    ],
+    "to": [
+      -2.823497733920478,
+      4.5,
+      -3.884179872261998
+    ],
+    "aim": [
+      0,
+      1,
+      0
+    ],
+    "endAim": [
+      1,
+      1,
+      1
+    ],
+    "fov": 50.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
+    "id": "people-in-the-dust--5-home",
+    "beatId": "people-in-the-dust",
+    "scene": "home",
+    "a": 48,
+    "b": 50,
+    "index": 138,
+    "beatIndex": 24,
+    "beatStart": 203.58333333333334,
+    "beatEnd": 211.41666666666666,
+    "start": 209.83333333333334,
+    "end": 211.41666666666666,
+    "startFrame": 5036,
+    "endFrame": 5074,
+    "from": [
+      6.206380525129703,
+      3.3,
+      -4.7948526753550516
+    ],
+    "to": [
+      1.2063805251297026,
+      3.6,
+      -3.694852675355051
     ],
     "aim": [
       -2,
@@ -3504,49 +5415,10 @@
       1.6,
       0.5
     ],
-    "fov": 58.29323627542388,
+    "fov": 58.337738824731474,
     "comparison": false,
     "anchorYear": null,
-    "view": 4
-  },
-  {
-    "id": "people-in-the-dust--3-laboratory",
-    "beatId": "people-in-the-dust",
-    "scene": "laboratory",
-    "a": 48,
-    "b": 50,
-    "index": 90,
-    "beatIndex": 24,
-    "beatStart": 203.58333333333334,
-    "beatEnd": 211.41666666666666,
-    "start": 208.79166666666666,
-    "end": 211.41666666666666,
-    "startFrame": 5011,
-    "endFrame": 5074,
-    "from": [
-      -5.610233907066819,
-      3.3,
-      -3.324438358516121
-    ],
-    "to": [
-      -1.2102339070668187,
-      3.8,
-      -2.324438358516121
-    ],
-    "aim": [
-      0,
-      1.7,
-      1
-    ],
-    "endAim": [
-      0.5,
-      1.7,
-      1
-    ],
-    "fov": 57.44978707265282,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 3
+    "view": 8
   },
   {
     "id": "orbital-observer--1-orbit",
@@ -3554,18 +5426,18 @@
     "scene": "orbit",
     "a": 50,
     "b": 52,
-    "index": 91,
+    "index": 139,
     "beatIndex": 25,
     "beatStart": 211.41666666666666,
     "beatEnd": 220.375,
     "start": 211.41666666666666,
-    "end": 213.66666666666666,
+    "end": 212.91666666666666,
     "startFrame": 5074,
-    "endFrame": 5128,
+    "endFrame": 5110,
     "from": [
-      12,
+      13,
       7,
-      16.22
+      17.22
     ],
     "to": [
       5,
@@ -3593,35 +5465,35 @@
     "scene": "laboratory",
     "a": 50,
     "b": 52,
-    "index": 92,
+    "index": 140,
     "beatIndex": 25,
     "beatStart": 211.41666666666666,
     "beatEnd": 220.375,
-    "start": 213.66666666666666,
-    "end": 215.91666666666666,
-    "startFrame": 5128,
-    "endFrame": 5182,
+    "start": 212.91666666666666,
+    "end": 214.41666666666666,
+    "startFrame": 5110,
+    "endFrame": 5146,
     "from": [
-      5.121551490186874,
-      3.3,
-      -4.716254955344252
+      3.121551490186874,
+      4.4,
+      -4.216254955344252
     ],
     "to": [
       -0.8784485098131259,
-      3.1,
-      -4.216254955344252
+      4,
+      -2.216254955344252
     ],
     "aim": [
       0,
       1.9,
-      1
+      0
     ],
     "endAim": [
-      0,
+      1,
       1.8,
       1
     ],
-    "fov": 56.29323627542388,
+    "fov": 59.29323627542388,
     "comparison": false,
     "anchorYear": null,
     "view": 4
@@ -3632,23 +5504,23 @@
     "scene": "regional",
     "a": 50,
     "b": 52,
-    "index": 93,
+    "index": 141,
     "beatIndex": 25,
     "beatStart": 211.41666666666666,
     "beatEnd": 220.375,
-    "start": 215.91666666666666,
-    "end": 218.125,
-    "startFrame": 5182,
-    "endFrame": 5235,
+    "start": 214.41666666666666,
+    "end": 215.91666666666666,
+    "startFrame": 5146,
+    "endFrame": 5182,
     "from": [
-      26.206380525129703,
-      85,
-      30.205147324644948
+      -21.771140967968435,
+      87,
+      17.81294472325256
     ],
     "to": [
-      16.206380525129703,
-      77,
-      24.205147324644948
+      -9.771140967968437,
+      78,
+      11.81294472325256
     ],
     "aim": [
       13,
@@ -3660,29 +5532,68 @@
       0,
       10
     ],
-    "fov": 44.337738824731474,
+    "fov": 45.08620292183955,
     "comparison": false,
     "anchorYear": null,
-    "view": 8
+    "view": 12
   },
   {
-    "id": "orbital-observer--4-orbit",
+    "id": "orbital-observer--4-ground-station",
+    "beatId": "orbital-observer",
+    "scene": "ground-station",
+    "a": 50,
+    "b": 52,
+    "index": 142,
+    "beatIndex": 25,
+    "beatStart": 211.41666666666666,
+    "beatEnd": 220.375,
+    "start": 215.91666666666666,
+    "end": 217.375,
+    "startFrame": 5182,
+    "endFrame": 5217,
+    "from": [
+      12,
+      7,
+      -13.78
+    ],
+    "to": [
+      3,
+      6.4,
+      -8.78
+    ],
+    "aim": [
+      0,
+      2.5,
+      -2
+    ],
+    "endAim": [
+      0,
+      2.2,
+      -1
+    ],
+    "fov": 52,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 0
+  },
+  {
+    "id": "orbital-observer--5-orbit",
     "beatId": "orbital-observer",
     "scene": "orbit",
     "a": 50,
     "b": 52,
-    "index": 94,
+    "index": 143,
     "beatIndex": 25,
     "beatStart": 211.41666666666666,
     "beatEnd": 220.375,
-    "start": 218.125,
-    "end": 220.375,
-    "startFrame": 5235,
-    "endFrame": 5289,
+    "start": 217.375,
+    "end": 218.875,
+    "startFrame": 5217,
+    "endFrame": 5253,
     "from": [
-      -9.772224835044083,
+      -10.772224835044083,
       6,
-      14.851786080169196
+      15.851786080169196
     ],
     "to": [
       -2.7722248350440837,
@@ -3705,19 +5616,58 @@
     "view": 1
   },
   {
+    "id": "orbital-observer--6-laboratory",
+    "beatId": "orbital-observer",
+    "scene": "laboratory",
+    "a": 50,
+    "b": 52,
+    "index": 144,
+    "beatIndex": 25,
+    "beatStart": 211.41666666666666,
+    "beatEnd": 220.375,
+    "start": 218.875,
+    "end": 220.375,
+    "startFrame": 5253,
+    "endFrame": 5289,
+    "from": [
+      -2.823497733920478,
+      3.6,
+      4.615820127738002
+    ],
+    "to": [
+      2.176502266079522,
+      3.3,
+      4.115820127738002
+    ],
+    "aim": [
+      1,
+      1.8,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.7,
+      1
+    ],
+    "fov": 59.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
     "id": "basin-2000--1-map",
     "beatId": "basin-2000",
     "scene": "map",
     "a": 52,
     "b": 53,
-    "index": 95,
+    "index": 145,
     "beatIndex": 26,
     "beatStart": 220.375,
     "beatEnd": 225.45833333333334,
     "start": 220.375,
-    "end": 222.91666666666666,
+    "end": 221.66666666666666,
     "startFrame": 5289,
-    "endFrame": 5350,
+    "endFrame": 5320,
     "from": [
       0,
       46,
@@ -3749,38 +5699,116 @@
     "scene": "laboratory",
     "a": 52,
     "b": 53,
-    "index": 96,
+    "index": 146,
+    "beatIndex": 26,
+    "beatStart": 220.375,
+    "beatEnd": 225.45833333333334,
+    "start": 221.66666666666666,
+    "end": 222.91666666666666,
+    "startFrame": 5320,
+    "endFrame": 5350,
+    "from": [
+      4.829467530117316,
+      4.8,
+      -1.939801000358963
+    ],
+    "to": [
+      -0.1705324698826839,
+      4.2,
+      -0.939801000358963
+    ],
+    "aim": [
+      0,
+      1.9,
+      0
+    ],
+    "endAim": [
+      1,
+      1.8,
+      0
+    ],
+    "fov": 60.798834676299684,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 6
+  },
+  {
+    "id": "basin-2000--3-ground-station",
+    "beatId": "basin-2000",
+    "scene": "ground-station",
+    "a": 52,
+    "b": 53,
+    "index": 147,
     "beatIndex": 26,
     "beatStart": 220.375,
     "beatEnd": 225.45833333333334,
     "start": 222.91666666666666,
-    "end": 225.45833333333334,
+    "end": 224.20833333333334,
     "startFrame": 5350,
-    "endFrame": 5411,
+    "endFrame": 5381,
     "from": [
-      -5.223497733920478,
-      3.3,
-      -3.384179872261998
+      -12.772224835044083,
+      8,
+      12.851786080169196
     ],
     "to": [
-      -0.8234977339204779,
-      3.8,
-      -2.384179872261998
+      -2.7722248350440837,
+      7,
+      7.851786080169196
     ],
     "aim": [
       0,
-      1.7,
+      2.6,
       1
     ],
     "endAim": [
-      0.5,
-      1.7,
-      1
+      0,
+      2.3,
+      0
     ],
-    "fov": 58.172095990470254,
+    "fov": 53.77084654833376,
     "comparison": false,
     "anchorYear": null,
-    "view": 5
+    "view": 1
+  },
+  {
+    "id": "basin-2000--4-map-detail",
+    "beatId": "basin-2000",
+    "scene": "map-detail",
+    "a": 52,
+    "b": 53,
+    "index": 148,
+    "beatIndex": 26,
+    "beatStart": 220.375,
+    "beatEnd": 225.45833333333334,
+    "start": 224.20833333333334,
+    "end": 225.45833333333334,
+    "startFrame": 5381,
+    "endFrame": 5411,
+    "from": [
+      -10.928094508601381,
+      30,
+      10.920516860267647
+    ],
+    "to": [
+      -2.928094508601381,
+      27,
+      2.9205168602676475
+    ],
+    "aim": [
+      0,
+      0,
+      2
+    ],
+    "endAim": [
+      0,
+      0,
+      2
+    ],
+    "fov": 45.39041313286477,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 9
   },
   {
     "id": "basin-2014--1-map",
@@ -3788,14 +5816,14 @@
     "scene": "map",
     "a": 53,
     "b": 56,
-    "index": 97,
+    "index": 149,
     "beatIndex": 27,
     "beatStart": 225.45833333333334,
     "beatEnd": 238.54166666666666,
     "start": 225.45833333333334,
-    "end": 228.08333333333334,
+    "end": 227.08333333333334,
     "startFrame": 5411,
-    "endFrame": 5474,
+    "endFrame": 5450,
     "from": [
       0,
       46,
@@ -3827,38 +5855,38 @@
     "scene": "map-detail",
     "a": 53,
     "b": 56,
-    "index": 98,
+    "index": 150,
     "beatIndex": 27,
     "beatStart": 225.45833333333334,
     "beatEnd": 238.54166666666666,
-    "start": 228.08333333333334,
-    "end": 230.70833333333334,
-    "startFrame": 5474,
-    "endFrame": 5537,
+    "start": 227.08333333333334,
+    "end": 228.75,
+    "startFrame": 5450,
+    "endFrame": 5490,
     "from": [
-      -10.129177958973818,
-      29,
-      9.803067784019351
+      10.773665048831223,
+      26,
+      -10.098051800097753
     ],
     "to": [
-      -3.129177958973818,
-      27,
-      2.8030677840193507
+      2.773665048831222,
+      26,
+      -3.0980518000977533
     ],
     "aim": [
       0,
       0,
-      2
+      -7
     ],
     "endAim": [
       0,
       0,
-      2
+      -5
     ],
-    "fov": 46.25527868987948,
+    "fov": 47.336133629461315,
     "comparison": false,
     "anchorYear": null,
-    "view": 7
+    "view": 10
   },
   {
     "id": "basin-2014--3-delta",
@@ -3866,38 +5894,38 @@
     "scene": "delta",
     "a": 53,
     "b": 56,
-    "index": 99,
+    "index": 151,
     "beatIndex": 27,
     "beatStart": 225.45833333333334,
     "beatEnd": 238.54166666666666,
-    "start": 230.70833333333334,
-    "end": 233.29166666666666,
-    "startFrame": 5537,
-    "endFrame": 5599,
+    "start": 228.75,
+    "end": 230.375,
+    "startFrame": 5490,
+    "endFrame": 5529,
     "from": [
-      -10.054414967505549,
-      8,
-      15.040440079838733
+      15.182195930319216,
+      4.4,
+      -13.837405229009272
     ],
     "to": [
-      -3.0544149675055485,
-      5,
-      11.040440079838733
+      6.182195930319216,
+      3.2,
+      -8.837405229009272
     ],
     "aim": [
       0,
-      0.2,
-      -3
+      0.5,
+      -2
     ],
     "endAim": [
       0,
-      0.2,
-      -4
+      0.5,
+      -1
     ],
-    "fov": 49.256700789812506,
+    "fov": 49.743036187261794,
     "comparison": false,
     "anchorYear": null,
-    "view": 13
+    "view": 16
   },
   {
     "id": "basin-2014--4-regional",
@@ -3905,23 +5933,23 @@
     "scene": "regional",
     "a": 53,
     "b": 56,
-    "index": 100,
+    "index": 152,
     "beatIndex": 27,
     "beatStart": 225.45833333333334,
     "beatEnd": 238.54166666666666,
-    "start": 233.29166666666666,
-    "end": 235.91666666666666,
-    "startFrame": 5599,
-    "endFrame": 5662,
+    "start": 230.375,
+    "end": 232,
+    "startFrame": 5529,
+    "endFrame": 5568,
     "from": [
-      2.071905491398619,
-      84,
-      24.920516860267647
+      21.945585032494453,
+      80,
+      17.040440079838735
     ],
     "to": [
-      11.071905491398619,
-      78,
-      18.920516860267647
+      9.945585032494451,
+      74,
+      11.040440079838733
     ],
     "aim": [
       13,
@@ -3933,10 +5961,10 @@
       0,
       10
     ],
-    "fov": 44.39041313286477,
+    "fov": 44.256700789812506,
     "comparison": false,
     "anchorYear": null,
-    "view": 9
+    "view": 13
   },
   {
     "id": "basin-2014--5-wreck",
@@ -3944,23 +5972,23 @@
     "scene": "wreck",
     "a": 53,
     "b": 56,
-    "index": 101,
+    "index": 153,
     "beatIndex": 27,
     "beatStart": 225.45833333333334,
     "beatEnd": 238.54166666666666,
-    "start": 235.91666666666666,
-    "end": 238.54166666666666,
-    "startFrame": 5662,
-    "endFrame": 5725,
+    "start": 232,
+    "end": 233.625,
+    "startFrame": 5568,
+    "endFrame": 5607,
     "from": [
-      8.206380525129703,
-      8,
-      10.20514732464495
+      8.773665048831223,
+      8.4,
+      10.901948199902247
     ],
     "to": [
-      2.2063805251297026,
-      6,
-      9.20514732464495
+      1.773665048831222,
+      6.2,
+      8.901948199902247
     ],
     "aim": [
       0,
@@ -3972,10 +6000,127 @@
       0.8,
       0
     ],
-    "fov": 48.337738824731474,
+    "fov": 49.336133629461315,
     "comparison": false,
     "anchorYear": null,
-    "view": 8
+    "view": 10
+  },
+  {
+    "id": "basin-2014--6-pan",
+    "beatId": "basin-2014",
+    "scene": "pan",
+    "a": 53,
+    "b": 56,
+    "index": 154,
+    "beatIndex": 27,
+    "beatStart": 225.45833333333334,
+    "beatEnd": 238.54166666666666,
+    "start": 233.625,
+    "end": 235.29166666666666,
+    "startFrame": 5607,
+    "endFrame": 5647,
+    "from": [
+      -14.928094508601381,
+      6,
+      13.920516860267647
+    ],
+    "to": [
+      -3.928094508601381,
+      5,
+      8.920516860267647
+    ],
+    "aim": [
+      0,
+      0.5,
+      1
+    ],
+    "endAim": [
+      0,
+      0.5,
+      0
+    ],
+    "fov": 49.39041313286477,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 9
+  },
+  {
+    "id": "basin-2014--7-reed-bed",
+    "beatId": "basin-2014",
+    "scene": "reed-bed",
+    "a": 53,
+    "b": 56,
+    "index": 155,
+    "beatIndex": 27,
+    "beatStart": 225.45833333333334,
+    "beatEnd": 238.54166666666666,
+    "start": 235.29166666666666,
+    "end": 236.91666666666666,
+    "startFrame": 5647,
+    "endFrame": 5686,
+    "from": [
+      -15.210233907066819,
+      5.6,
+      -11.82443835851612
+    ],
+    "to": [
+      -4.210233907066819,
+      4.8,
+      -7.824438358516121
+    ],
+    "aim": [
+      -1,
+      1,
+      0
+    ],
+    "endAim": [
+      1,
+      0.8,
+      0
+    ],
+    "fov": 50.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "basin-2014--8-map-detail",
+    "beatId": "basin-2014",
+    "scene": "map-detail",
+    "a": 53,
+    "b": 56,
+    "index": 156,
+    "beatIndex": 27,
+    "beatStart": 225.45833333333334,
+    "beatEnd": 238.54166666666666,
+    "start": 236.91666666666666,
+    "end": 238.54166666666666,
+    "startFrame": 5686,
+    "endFrame": 5725,
+    "from": [
+      -12.009095489612834,
+      28,
+      -8.788401936277152
+    ],
+    "to": [
+      -2.0090954896128337,
+      26,
+      -2.7884019362771526
+    ],
+    "aim": [
+      0,
+      0,
+      3
+    ],
+    "endAim": [
+      0,
+      0,
+      1
+    ],
+    "fov": 47.78941757141969,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 11
   },
   {
     "id": "saving-the-north--1-dam",
@@ -3983,18 +6128,18 @@
     "scene": "dam",
     "a": 56,
     "b": 59,
-    "index": 102,
+    "index": 157,
     "beatIndex": 28,
     "beatStart": 238.54166666666666,
     "beatEnd": 248.625,
     "start": 238.54166666666666,
-    "end": 241.08333333333334,
+    "end": 240,
     "startFrame": 5725,
-    "endFrame": 5786,
+    "endFrame": 5760,
     "from": [
-      27,
+      28,
       17,
-      29.22
+      30.22
     ],
     "to": [
       17,
@@ -4022,23 +6167,23 @@
     "scene": "regional",
     "a": 56,
     "b": 59,
-    "index": 103,
+    "index": 158,
     "beatIndex": 28,
     "beatStart": 238.54166666666666,
     "beatEnd": 248.625,
-    "start": 241.08333333333334,
-    "end": 243.58333333333334,
-    "startFrame": 5786,
-    "endFrame": 5846,
+    "start": 240,
+    "end": 241.41666666666666,
+    "startFrame": 5760,
+    "endFrame": 5794,
     "from": [
-      25.773665048831223,
-      85,
-      29.901948199902247
+      -24.213758385010202,
+      83,
+      -11.867433657354098
     ],
     "to": [
-      15.773665048831223,
-      77,
-      23.901948199902247
+      -11.213758385010202,
+      75,
+      -6.867433657354099
     ],
     "aim": [
       13,
@@ -4050,10 +6195,10 @@
       0,
       10
     ],
-    "fov": 45.336133629461315,
+    "fov": 45.51613374207497,
     "comparison": false,
     "anchorYear": null,
-    "view": 10
+    "view": 14
   },
   {
     "id": "saving-the-north--3-spillway",
@@ -4061,22 +6206,22 @@
     "scene": "spillway",
     "a": 56,
     "b": 59,
-    "index": 104,
+    "index": 159,
     "beatIndex": 28,
     "beatStart": 238.54166666666666,
     "beatEnd": 248.625,
-    "start": 243.58333333333334,
-    "end": 246.125,
-    "startFrame": 5846,
-    "endFrame": 5907,
+    "start": 241.41666666666666,
+    "end": 242.875,
+    "startFrame": 5794,
+    "endFrame": 5829,
     "from": [
-      11,
-      7.5,
-      15.22
+      12,
+      7.6,
+      16.22
     ],
     "to": [
       5,
-      6.5,
+      6.6,
       12.22
     ],
     "aim": [
@@ -4095,23 +6240,62 @@
     "view": 0
   },
   {
-    "id": "saving-the-north--4-dam",
+    "id": "saving-the-north--4-lock",
+    "beatId": "saving-the-north",
+    "scene": "lock",
+    "a": 56,
+    "b": 59,
+    "index": 160,
+    "beatIndex": 28,
+    "beatStart": 238.54166666666666,
+    "beatEnd": 248.625,
+    "start": 242.875,
+    "end": 244.29166666666666,
+    "startFrame": 5829,
+    "endFrame": 5863,
+    "from": [
+      -10.772224835044083,
+      7,
+      11.851786080169196
+    ],
+    "to": [
+      -2.7722248350440837,
+      5.6,
+      7.851786080169196
+    ],
+    "aim": [
+      0,
+      2,
+      1
+    ],
+    "endAim": [
+      0,
+      1.8,
+      0
+    ],
+    "fov": 53.77084654833376,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 1
+  },
+  {
+    "id": "saving-the-north--5-dam",
     "beatId": "saving-the-north",
     "scene": "dam",
     "a": 56,
     "b": 59,
-    "index": 105,
+    "index": 161,
     "beatIndex": 28,
     "beatStart": 238.54166666666666,
     "beatEnd": 248.625,
-    "start": 246.125,
-    "end": 248.625,
-    "startFrame": 5907,
-    "endFrame": 5967,
+    "start": 244.29166666666666,
+    "end": 245.75,
+    "startFrame": 5863,
+    "endFrame": 5898,
     "from": [
-      -19.772224835044085,
+      -20.772224835044085,
       11,
-      23.851786080169198
+      24.851786080169198
     ],
     "to": [
       -11.772224835044083,
@@ -4134,23 +6318,62 @@
     "view": 1
   },
   {
-    "id": "kok-aral-works--1-spillway",
-    "beatId": "kok-aral-works",
-    "scene": "spillway",
-    "a": 59,
-    "b": 61,
-    "index": 106,
-    "beatIndex": 29,
-    "beatStart": 248.625,
-    "beatEnd": 257.25,
-    "start": 248.625,
-    "end": 250.79166666666666,
-    "startFrame": 5967,
-    "endFrame": 6019,
+    "id": "saving-the-north--6-regional",
+    "beatId": "saving-the-north",
+    "scene": "regional",
+    "a": 56,
+    "b": 59,
+    "index": 162,
+    "beatIndex": 28,
+    "beatStart": 238.54166666666666,
+    "beatEnd": 248.625,
+    "start": 245.75,
+    "end": 247.16666666666666,
+    "startFrame": 5898,
+    "endFrame": 5932,
     "from": [
-      -10.772224835044083,
+      23.11373485811407,
+      84,
+      -13.219059873304028
+    ],
+    "to": [
+      11.113734858114071,
+      76,
+      -8.219059873304028
+    ],
+    "aim": [
+      13,
+      0,
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 46.48443189577568,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 15
+  },
+  {
+    "id": "saving-the-north--7-spillway",
+    "beatId": "saving-the-north",
+    "scene": "spillway",
+    "a": 56,
+    "b": 59,
+    "index": 163,
+    "beatIndex": 28,
+    "beatStart": 238.54166666666666,
+    "beatEnd": 248.625,
+    "start": 247.16666666666666,
+    "end": 248.625,
+    "startFrame": 5932,
+    "endFrame": 5967,
+    "from": [
+      -11.772224835044083,
       8,
-      12.851786080169196
+      13.851786080169196
     ],
     "to": [
       -4.772224835044083,
@@ -4173,23 +6396,23 @@
     "view": 1
   },
   {
-    "id": "kok-aral-works--2-dam",
+    "id": "kok-aral-works--1-dam",
     "beatId": "kok-aral-works",
     "scene": "dam",
     "a": 59,
     "b": 61,
-    "index": 107,
+    "index": 164,
     "beatIndex": 29,
     "beatStart": 248.625,
     "beatEnd": 257.25,
-    "start": 250.79166666666666,
-    "end": 252.95833333333334,
-    "startFrame": 6019,
-    "endFrame": 6071,
+    "start": 248.625,
+    "end": 250.08333333333334,
+    "startFrame": 5967,
+    "endFrame": 6002,
     "from": [
-      15.936790325825681,
+      16.936790325825683,
       8,
-      16.979703327560106
+      17.979703327560106
     ],
     "to": [
       7.936790325825681,
@@ -4212,79 +6435,196 @@
     "view": 2
   },
   {
-    "id": "kok-aral-works--3-spillway",
+    "id": "kok-aral-works--2-spillway",
     "beatId": "kok-aral-works",
     "scene": "spillway",
     "a": 59,
     "b": 61,
-    "index": 108,
+    "index": 165,
     "beatIndex": 29,
     "beatStart": 248.625,
     "beatEnd": 257.25,
-    "start": 252.95833333333334,
-    "end": 255.08333333333334,
-    "startFrame": 6071,
-    "endFrame": 6122,
+    "start": 250.08333333333334,
+    "end": 251.5,
+    "startFrame": 6002,
+    "endFrame": 6036,
     "from": [
-      10.936790325825681,
-      7.5,
-      14.979703327560108
+      7.936790325825681,
+      9,
+      -12.020296672439892
     ],
     "to": [
-      4.936790325825681,
-      6.5,
-      11.979703327560108
+      1.9367903258256816,
+      7,
+      -8.020296672439892
     ],
     "aim": [
-      0,
+      1,
       2,
-      1
+      0
     ],
     "endAim": [
-      0,
+      -1,
       2,
-      1
+      0
     ],
-    "fov": 52.41240109745717,
+    "fov": 53.41240109745717,
     "comparison": false,
     "anchorYear": null,
     "view": 2
   },
   {
-    "id": "kok-aral-works--4-dam",
+    "id": "kok-aral-works--3-lock",
+    "beatId": "kok-aral-works",
+    "scene": "lock",
+    "a": 59,
+    "b": 61,
+    "index": 166,
+    "beatIndex": 29,
+    "beatStart": 248.625,
+    "beatEnd": 257.25,
+    "start": 251.5,
+    "end": 252.95833333333334,
+    "startFrame": 6036,
+    "endFrame": 6071,
+    "from": [
+      11.936790325825681,
+      8,
+      7.979703327560108
+    ],
+    "to": [
+      3.9367903258256813,
+      6.4,
+      3.9797033275601073
+    ],
+    "aim": [
+      1,
+      2,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.8,
+      0
+    ],
+    "fov": 54.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "kok-aral-works--4-spillway",
+    "beatId": "kok-aral-works",
+    "scene": "spillway",
+    "a": 59,
+    "b": 61,
+    "index": 167,
+    "beatIndex": 29,
+    "beatStart": 248.625,
+    "beatEnd": 257.25,
+    "start": 252.95833333333334,
+    "end": 254.375,
+    "startFrame": 6071,
+    "endFrame": 6105,
+    "from": [
+      -8.210233907066819,
+      8.5,
+      -9.82443835851612
+    ],
+    "to": [
+      -2.2102339070668187,
+      7,
+      -5.824438358516121
+    ],
+    "aim": [
+      -1,
+      2,
+      0
+    ],
+    "endAim": [
+      1,
+      2,
+      0
+    ],
+    "fov": 52.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "kok-aral-works--5-dam",
     "beatId": "kok-aral-works",
     "scene": "dam",
     "a": 59,
     "b": 61,
-    "index": 109,
+    "index": 168,
     "beatIndex": 29,
     "beatStart": 248.625,
     "beatEnd": 257.25,
-    "start": 255.08333333333334,
-    "end": 257.25,
-    "startFrame": 6122,
-    "endFrame": 6174,
+    "start": 254.375,
+    "end": 255.83333333333334,
+    "startFrame": 6105,
+    "endFrame": 6140,
     "from": [
-      26.78976609293318,
-      17,
-      29.175561641483878
+      -14.210233907066819,
+      14,
+      -11.82443835851612
     ],
     "to": [
-      16.78976609293318,
-      11,
-      23.175561641483878
+      -4.210233907066819,
+      10,
+      -6.824438358516121
     ],
     "aim": [
-      0,
+      -1,
       1,
       0
     ],
     "endAim": [
       1,
       1,
+      1
+    ],
+    "fov": 49.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "kok-aral-works--6-lock",
+    "beatId": "kok-aral-works",
+    "scene": "lock",
+    "a": 59,
+    "b": 61,
+    "index": 169,
+    "beatIndex": 29,
+    "beatStart": 248.625,
+    "beatEnd": 257.25,
+    "start": 255.83333333333334,
+    "end": 257.25,
+    "startFrame": 6140,
+    "endFrame": 6174,
+    "from": [
+      -12.210233907066819,
+      6,
+      -9.82443835851612
+    ],
+    "to": [
+      -4.210233907066819,
+      5,
+      -5.824438358516121
+    ],
+    "aim": [
+      -1,
+      2,
       0
     ],
-    "fov": 48.44978707265282,
+    "endAim": [
+      1,
+      1.8,
+      0
+    ],
+    "fov": 52.44978707265282,
     "comparison": false,
     "anchorYear": null,
     "view": 3
@@ -4295,7 +6635,7 @@
     "scene": "fishing",
     "a": 61,
     "b": 62,
-    "index": 110,
+    "index": 170,
     "beatIndex": 30,
     "beatStart": 257.25,
     "beatEnd": 260.1666666666667,
@@ -4304,26 +6644,26 @@
     "startFrame": 6174,
     "endFrame": 6209,
     "from": [
-      -10.210233907066819,
-      6,
-      10.17556164148388
+      -8.210233907066819,
+      6.5,
+      9.17556164148388
     ],
     "to": [
-      -4.210233907066819,
-      5,
-      8.17556164148388
+      -2.2102339070668187,
+      5.5,
+      6.175561641483879
     ],
     "aim": [
-      0,
+      -1,
       1,
       0
     ],
     "endAim": [
       1,
       1,
-      -1
+      1
     ],
-    "fov": 48.44978707265282,
+    "fov": 49.44978707265282,
     "comparison": false,
     "anchorYear": null,
     "view": 3
@@ -4334,7 +6674,7 @@
     "scene": "dam",
     "a": 61,
     "b": 62,
-    "index": 111,
+    "index": 171,
     "beatIndex": 30,
     "beatStart": 257.25,
     "beatEnd": 260.1666666666667,
@@ -4343,26 +6683,26 @@
     "startFrame": 6209,
     "endFrame": 6244,
     "from": [
-      -19.878448509813126,
-      11,
-      23.78374504465575
+      22.121551490186874,
+      12,
+      -14.216254955344251
     ],
     "to": [
-      -11.878448509813126,
+      11.121551490186874,
       8,
-      19.78374504465575
+      -9.216254955344251
     ],
     "aim": [
-      0,
+      1,
+      1,
+      0
+    ],
+    "endAim": [
+      -1,
       1,
       1
     ],
-    "endAim": [
-      0,
-      1,
-      2
-    ],
-    "fov": 47.29323627542388,
+    "fov": 49.29323627542388,
     "comparison": false,
     "anchorYear": null,
     "view": 4
@@ -4373,35 +6713,35 @@
     "scene": "fishing",
     "a": 62,
     "b": 63,
-    "index": 112,
+    "index": 172,
     "beatIndex": 31,
     "beatStart": 260.1666666666667,
     "beatEnd": 267.0416666666667,
     "start": 260.1666666666667,
-    "end": 262.4583333333333,
+    "end": 261.5416666666667,
     "startFrame": 6244,
-    "endFrame": 6299,
+    "endFrame": 6277,
     "from": [
-      10.121551490186874,
+      12.121551490186874,
       5,
-      -12.216254955344251
+      -8.216254955344251
     ],
     "to": [
-      4.121551490186874,
-      4.5,
-      -10.216254955344251
+      5.121551490186874,
+      4.4,
+      -5.216254955344252
     ],
     "aim": [
-      0,
+      1,
       1.5,
-      -0.5
+      0
     ],
     "endAim": [
       0,
       1.4,
       0
     ],
-    "fov": 48.29323627542388,
+    "fov": 49.29323627542388,
     "comparison": false,
     "anchorYear": null,
     "view": 4
@@ -4412,38 +6752,38 @@
     "scene": "harbour",
     "a": 62,
     "b": 63,
-    "index": 113,
+    "index": 173,
     "beatIndex": 31,
     "beatStart": 260.1666666666667,
     "beatEnd": 267.0416666666667,
-    "start": 262.4583333333333,
-    "end": 264.75,
-    "startFrame": 6299,
-    "endFrame": 6354,
+    "start": 261.5416666666667,
+    "end": 262.9166666666667,
+    "startFrame": 6277,
+    "endFrame": 6310,
     "from": [
-      9.113734858114071,
-      6,
-      -11.219059873304028
+      5.77545935616302,
+      11,
+      -16.040400362398508
     ],
     "to": [
-      15.113734858114071,
-      10,
-      -19.21905987330403
+      -4.22454064383698,
+      8,
+      -10.04040036239851
     ],
     "aim": [
-      -1,
-      1.4,
-      -2
+      1,
+      1.6,
+      -1
     ],
     "endAim": [
-      0,
-      1,
-      -2
+      -1,
+      1.4,
+      1
     ],
-    "fov": 46.48443189577568,
+    "fov": 50.6618623204763,
     "comparison": false,
     "anchorYear": null,
-    "view": 15
+    "view": 21
   },
   {
     "id": "fish-return--3-factory",
@@ -4451,23 +6791,23 @@
     "scene": "factory",
     "a": 62,
     "b": 63,
-    "index": 114,
+    "index": 174,
     "beatIndex": 31,
     "beatStart": 260.1666666666667,
     "beatEnd": 267.0416666666667,
-    "start": 264.75,
-    "end": 267.0416666666667,
-    "startFrame": 6354,
-    "endFrame": 6409,
+    "start": 262.9166666666667,
+    "end": 264.2916666666667,
+    "startFrame": 6310,
+    "endFrame": 6343,
     "from": [
-      -5.878448509813126,
-      3.4,
-      -4.716254955344252
+      3.176502266079522,
+      4.8,
+      -3.884179872261998
     ],
     "to": [
-      -0.8784485098131259,
-      3.8,
-      -3.216254955344252
+      -1.8234977339204779,
+      4,
+      -1.8841798722619978
     ],
     "aim": [
       0,
@@ -4476,10 +6816,88 @@
     ],
     "endAim": [
       1,
-      1.6,
-      0.2
+      1.5,
+      0
     ],
-    "fov": 56.29323627542388,
+    "fov": 59.172095990470254,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 5
+  },
+  {
+    "id": "fish-return--4-fish-market",
+    "beatId": "fish-return",
+    "scene": "fish-market",
+    "a": 62,
+    "b": 63,
+    "index": 175,
+    "beatIndex": 31,
+    "beatStart": 260.1666666666667,
+    "beatEnd": 267.0416666666667,
+    "start": 264.2916666666667,
+    "end": 265.6666666666667,
+    "startFrame": 6343,
+    "endFrame": 6376,
+    "from": [
+      -13.210233907066819,
+      5.6,
+      -9.82443835851612
+    ],
+    "to": [
+      -4.210233907066819,
+      4.8,
+      -5.824438358516121
+    ],
+    "aim": [
+      -1,
+      1.8,
+      0
+    ],
+    "endAim": [
+      1,
+      1.6,
+      0
+    ],
+    "fov": 50.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "fish-return--5-reed-bed",
+    "beatId": "fish-return",
+    "scene": "reed-bed",
+    "a": 62,
+    "b": 63,
+    "index": 176,
+    "beatIndex": 31,
+    "beatStart": 260.1666666666667,
+    "beatEnd": 267.0416666666667,
+    "start": 265.6666666666667,
+    "end": 267.0416666666667,
+    "startFrame": 6376,
+    "endFrame": 6409,
+    "from": [
+      18.121551490186874,
+      7,
+      -10.216254955344251
+    ],
+    "to": [
+      7.121551490186874,
+      5.4,
+      -6.216254955344252
+    ],
+    "aim": [
+      1,
+      1,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.8,
+      0
+    ],
+    "fov": 51.29323627542388,
     "comparison": false,
     "anchorYear": null,
     "view": 4
@@ -4490,23 +6908,23 @@
     "scene": "regional",
     "a": 63,
     "b": 66,
-    "index": 115,
+    "index": 177,
     "beatIndex": 32,
     "beatStart": 267.0416666666667,
     "beatEnd": 277.6666666666667,
     "start": 267.0416666666667,
-    "end": 269.7083333333333,
+    "end": 268.5416666666667,
     "startFrame": 6409,
-    "endFrame": 6473,
+    "endFrame": 6445,
     "from": [
-      1.9909045103871663,
-      84,
-      25.211598063722846
+      27.182195930319217,
+      86,
+      31.162594770990726
     ],
     "to": [
-      10.990904510387166,
-      78,
-      19.211598063722846
+      16.182195930319217,
+      77,
+      24.162594770990726
     ],
     "aim": [
       13,
@@ -4518,10 +6936,10 @@
       0,
       10
     ],
-    "fov": 45.78941757141969,
+    "fov": 45.743036187261794,
     "comparison": false,
     "anchorYear": null,
-    "view": 11
+    "view": 16
   },
   {
     "id": "partial-not-total--2-delta",
@@ -4529,335 +6947,23 @@
     "scene": "delta",
     "a": 63,
     "b": 66,
-    "index": 116,
+    "index": 178,
     "beatIndex": 32,
     "beatStart": 267.0416666666667,
     "beatEnd": 277.6666666666667,
-    "start": 269.7083333333333,
-    "end": 272.375,
-    "startFrame": 6473,
-    "endFrame": 6537,
+    "start": 268.5416666666667,
+    "end": 270.0833333333333,
+    "startFrame": 6445,
+    "endFrame": 6482,
     "from": [
-      13.786241614989798,
-      4.2,
-      -12.867433657354098
-    ],
-    "to": [
-      5.786241614989798,
-      3,
-      -8.867433657354098
-    ],
-    "aim": [
-      0,
-      0.5,
-      -2
-    ],
-    "endAim": [
-      0,
-      0.5,
-      -1
-    ],
-    "fov": 48.51613374207497,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 14
-  },
-  {
-    "id": "partial-not-total--3-map-detail",
-    "beatId": "partial-not-total",
-    "scene": "map-detail",
-    "a": 63,
-    "b": 66,
-    "index": 117,
-    "beatIndex": 32,
-    "beatStart": 267.0416666666667,
-    "beatEnd": 277.6666666666667,
-    "start": 272.375,
-    "end": 275,
-    "startFrame": 6537,
-    "endFrame": 6600,
-    "from": [
-      10.206380525129703,
-      25,
-      -8.79485267535505
-    ],
-    "to": [
-      3.2063805251297026,
-      26,
-      -2.794852675355051
-    ],
-    "aim": [
-      0,
-      0,
-      -7
-    ],
-    "endAim": [
-      0,
-      0,
-      -5
-    ],
-    "fov": 46.337738824731474,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 8
-  },
-  {
-    "id": "partial-not-total--4-home",
-    "beatId": "partial-not-total",
-    "scene": "home",
-    "a": 63,
-    "b": 66,
-    "index": 118,
-    "beatIndex": 32,
-    "beatStart": 267.0416666666667,
-    "beatEnd": 277.6666666666667,
-    "start": 275,
-    "end": 277.6666666666667,
-    "startFrame": 6600,
-    "endFrame": 6664,
-    "from": [
-      4.676502266079522,
-      3.6,
-      3.115820127738002
-    ],
-    "to": [
-      0.6765022660795221,
-      3.1,
-      4.115820127738002
-    ],
-    "aim": [
-      -2,
-      1.7,
-      -1
-    ],
-    "endAim": [
-      -2,
-      1.6,
-      -1
-    ],
-    "fov": 59.172095990470254,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 5
-  },
-  {
-    "id": "warning-from-space--1-orbit",
-    "beatId": "warning-from-space",
-    "scene": "orbit",
-    "a": 66,
-    "b": 68,
-    "index": 119,
-    "beatIndex": 33,
-    "beatStart": 277.6666666666667,
-    "beatEnd": 285.6666666666667,
-    "start": 277.6666666666667,
-    "end": 280.3333333333333,
-    "startFrame": 6664,
-    "endFrame": 6728,
-    "from": [
-      11.936790325825681,
-      7,
-      15.979703327560108
-    ],
-    "to": [
-      4.936790325825681,
-      6,
-      13.979703327560108
-    ],
-    "aim": [
-      0,
-      0,
-      0
-    ],
-    "endAim": [
-      0,
-      0,
-      0
-    ],
-    "fov": 47.41240109745717,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 2
-  },
-  {
-    "id": "warning-from-space--2-regional",
-    "beatId": "warning-from-space",
-    "scene": "regional",
-    "a": 66,
-    "b": 68,
-    "index": 120,
-    "beatIndex": 33,
-    "beatStart": 277.6666666666667,
-    "beatEnd": 285.6666666666667,
-    "start": 280.3333333333333,
-    "end": 283,
-    "startFrame": 6728,
-    "endFrame": 6792,
-    "from": [
-      26.228859032031565,
-      85,
-      29.81294472325256
-    ],
-    "to": [
-      16.228859032031565,
-      77,
-      23.81294472325256
-    ],
-    "aim": [
-      13,
-      0,
-      10
-    ],
-    "endAim": [
-      13,
-      0,
-      10
-    ],
-    "fov": 45.08620292183955,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 12
-  },
-  {
-    "id": "warning-from-space--3-map-detail",
-    "beatId": "warning-from-space",
-    "scene": "map-detail",
-    "a": 66,
-    "b": 68,
-    "index": 121,
-    "beatIndex": 33,
-    "beatStart": 277.6666666666667,
-    "beatEnd": 285.6666666666667,
-    "start": 283,
-    "end": 285.6666666666667,
-    "startFrame": 6792,
-    "endFrame": 6856,
-    "from": [
-      9.071905491398619,
-      30,
-      7.9205168602676475
-    ],
-    "to": [
-      2.071905491398619,
-      27,
-      1.9205168602676475
-    ],
-    "aim": [
-      0,
-      0,
-      -2
-    ],
-    "endAim": [
-      0,
-      0,
-      -2
-    ],
-    "fov": 45.39041313286477,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 9
-  },
-  {
-    "id": "not-a-machine--1-river",
-    "beatId": "not-a-machine",
-    "scene": "river",
-    "a": 68,
-    "b": 71,
-    "index": 122,
-    "beatIndex": 34,
-    "beatStart": 285.6666666666667,
-    "beatEnd": 292.875,
-    "start": 285.6666666666667,
-    "end": 288.0833333333333,
-    "startFrame": 6856,
-    "endFrame": 6914,
-    "from": [
-      18.17650226607952,
-      7,
-      -11.884179872261997
-    ],
-    "to": [
-      12.176502266079522,
-      5,
-      -4.884179872261998
-    ],
-    "aim": [
-      6,
-      1,
-      -3
-    ],
-    "endAim": [
-      5,
-      1,
-      0
-    ],
-    "fov": 48.172095990470254,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 5
-  },
-  {
-    "id": "not-a-machine--2-irrigation",
-    "beatId": "not-a-machine",
-    "scene": "irrigation",
-    "a": 68,
-    "b": 71,
-    "index": 123,
-    "beatIndex": 34,
-    "beatStart": 285.6666666666667,
-    "beatEnd": 292.875,
-    "start": 288.0833333333333,
-    "end": 290.4583333333333,
-    "startFrame": 6914,
-    "endFrame": 6971,
-    "from": [
-      22.829467530117316,
-      15,
-      26.060198999641038
-    ],
-    "to": [
-      11.829467530117316,
-      10,
-      22.060198999641038
-    ],
-    "aim": [
-      1,
-      1,
-      3
-    ],
-    "endAim": [
-      2,
-      1,
-      4
-    ],
-    "fov": 49.798834676299684,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 6
-  },
-  {
-    "id": "not-a-machine--3-delta",
-    "beatId": "not-a-machine",
-    "scene": "delta",
-    "a": 68,
-    "b": 71,
-    "index": 124,
-    "beatIndex": 34,
-    "beatStart": 285.6666666666667,
-    "beatEnd": 292.875,
-    "start": 290.4583333333333,
-    "end": 292.875,
-    "startFrame": 6971,
-    "endFrame": 7029,
-    "from": [
-      -9.886265141885929,
+      -11.16429588127739,
       8,
-      14.780940126695972
+      15.999979797371958
     ],
     "to": [
-      -2.886265141885928,
-      5,
-      10.780940126695972
+      -3.1642958812773894,
+      5.2,
+      10.999979797371958
     ],
     "aim": [
       0,
@@ -4869,34 +6975,424 @@
       0.2,
       -4
     ],
-    "fov": 50.48443189577568,
+    "fov": 49.91309072366074,
     "comparison": false,
     "anchorYear": null,
-    "view": 15
+    "view": 17
   },
   {
-    "id": "one-canal-at-a-time--1-river",
-    "beatId": "one-canal-at-a-time",
-    "scene": "river",
-    "a": 71,
-    "b": 74,
-    "index": 125,
-    "beatIndex": 35,
-    "beatStart": 292.875,
-    "beatEnd": 304.7916666666667,
-    "start": 292.875,
-    "end": 295.25,
-    "startFrame": 7029,
-    "endFrame": 7086,
+    "id": "partial-not-total--3-map-detail",
+    "beatId": "partial-not-total",
+    "scene": "map-detail",
+    "a": 63,
+    "b": 66,
+    "index": 179,
+    "beatIndex": 32,
+    "beatStart": 267.0416666666667,
+    "beatEnd": 277.6666666666667,
+    "start": 270.0833333333333,
+    "end": 271.5833333333333,
+    "startFrame": 6482,
+    "endFrame": 6518,
     "from": [
-      23.829467530117316,
-      15,
-      25.060198999641038
+      13.228859032031563,
+      29,
+      5.81294472325256
     ],
     "to": [
-      10.829467530117316,
+      3.2288590320315635,
+      26,
+      1.8129447232525597
+    ],
+    "aim": [
+      0,
+      0,
+      -3
+    ],
+    "endAim": [
+      0,
+      0,
+      -1
+    ],
+    "fov": 48.08620292183955,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 12
+  },
+  {
+    "id": "partial-not-total--4-home",
+    "beatId": "partial-not-total",
+    "scene": "home",
+    "a": 63,
+    "b": 66,
+    "index": 180,
+    "beatIndex": 32,
+    "beatStart": 267.0416666666667,
+    "beatEnd": 277.6666666666667,
+    "start": 271.5833333333333,
+    "end": 273.125,
+    "startFrame": 6518,
+    "endFrame": 6555,
+    "from": [
+      5.571905491398619,
+      3.7,
+      3.9205168602676475
+    ],
+    "to": [
+      0.571905491398619,
+      3.2,
+      4.020516860267647
+    ],
+    "aim": [
+      -2,
+      1.7,
+      -1
+    ],
+    "endAim": [
+      -2,
+      1.6,
+      -1
+    ],
+    "fov": 58.39041313286477,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 9
+  },
+  {
+    "id": "partial-not-total--5-pan",
+    "beatId": "partial-not-total",
+    "scene": "pan",
+    "a": 63,
+    "b": 66,
+    "index": 181,
+    "beatIndex": 32,
+    "beatStart": 267.0416666666667,
+    "beatEnd": 277.6666666666667,
+    "start": 273.125,
+    "end": 274.625,
+    "startFrame": 6555,
+    "endFrame": 6591,
+    "from": [
+      13.773665048831223,
+      4.4,
+      9.901948199902247
+    ],
+    "to": [
+      3.773665048831222,
+      3.8,
+      5.901948199902247
+    ],
+    "aim": [
+      1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      -1,
+      0.5,
+      0
+    ],
+    "fov": 49.336133629461315,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 10
+  },
+  {
+    "id": "partial-not-total--6-regional",
+    "beatId": "partial-not-total",
+    "scene": "regional",
+    "a": 63,
+    "b": 66,
+    "index": 182,
+    "beatIndex": 32,
+    "beatStart": 267.0416666666667,
+    "beatEnd": 277.6666666666667,
+    "start": 274.625,
+    "end": 276.1666666666667,
+    "startFrame": 6591,
+    "endFrame": 6628,
+    "from": [
+      2.8357041187226106,
+      85,
+      25.99997979737196
+    ],
+    "to": [
+      11.83570411872261,
+      78,
+      18.99997979737196
+    ],
+    "aim": [
+      13,
+      0,
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 44.91309072366074,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 17
+  },
+  {
+    "id": "partial-not-total--7-delta",
+    "beatId": "partial-not-total",
+    "scene": "delta",
+    "a": 63,
+    "b": 66,
+    "index": 183,
+    "beatIndex": 32,
+    "beatStart": 267.0416666666667,
+    "beatEnd": 277.6666666666667,
+    "start": 276.1666666666667,
+    "end": 277.6666666666667,
+    "startFrame": 6628,
+    "endFrame": 6664,
+    "from": [
+      8.863397666883255,
+      5,
+      -10.16256754998443
+    ],
+    "to": [
+      1.8633976668832546,
+      4,
+      -6.162567549984431
+    ],
+    "aim": [
+      -1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      1,
+      0.5,
+      0
+    ],
+    "fov": 47.21046755350348,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 18
+  },
+  {
+    "id": "warning-from-space--1-orbit",
+    "beatId": "warning-from-space",
+    "scene": "orbit",
+    "a": 66,
+    "b": 68,
+    "index": 184,
+    "beatIndex": 33,
+    "beatStart": 277.6666666666667,
+    "beatEnd": 285.6666666666667,
+    "start": 277.6666666666667,
+    "end": 279.25,
+    "startFrame": 6664,
+    "endFrame": 6702,
+    "from": [
+      13.936790325825681,
+      9,
+      -12.020296672439892
+    ],
+    "to": [
+      5.936790325825681,
+      7,
+      -9.020296672439892
+    ],
+    "aim": [
+      0,
+      0,
+      0
+    ],
+    "endAim": [
+      0,
+      0,
+      0
+    ],
+    "fov": 49.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "warning-from-space--2-regional",
+    "beatId": "warning-from-space",
+    "scene": "regional",
+    "a": 66,
+    "b": 68,
+    "index": 185,
+    "beatIndex": 33,
+    "beatStart": 277.6666666666667,
+    "beatEnd": 285.6666666666667,
+    "start": 279.25,
+    "end": 280.875,
+    "startFrame": 6702,
+    "endFrame": 6741,
+    "from": [
+      -25.136602333116745,
+      84,
+      -20.16256754998443
+    ],
+    "to": [
+      -12.136602333116745,
+      76,
+      -14.16256754998443
+    ],
+    "aim": [
+      13,
+      0,
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 45.21046755350348,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 18
+  },
+  {
+    "id": "warning-from-space--3-map-detail",
+    "beatId": "warning-from-space",
+    "scene": "map-detail",
+    "a": 66,
+    "b": 68,
+    "index": 186,
+    "beatIndex": 33,
+    "beatStart": 277.6666666666667,
+    "beatEnd": 285.6666666666667,
+    "start": 280.875,
+    "end": 282.4583333333333,
+    "startFrame": 6741,
+    "endFrame": 6779,
+    "from": [
+      -13.054414967505549,
+      27,
+      8.040440079838733
+    ],
+    "to": [
+      -3.0544149675055485,
+      25,
+      3.040440079838733
+    ],
+    "aim": [
+      0,
+      0,
+      2
+    ],
+    "endAim": [
+      0,
+      0,
+      1
+    ],
+    "fov": 47.256700789812506,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 13
+  },
+  {
+    "id": "warning-from-space--4-ground-station",
+    "beatId": "warning-from-space",
+    "scene": "ground-station",
+    "a": 66,
+    "b": 68,
+    "index": 187,
+    "beatIndex": 33,
+    "beatStart": 277.6666666666667,
+    "beatEnd": 285.6666666666667,
+    "start": 282.4583333333333,
+    "end": 284.0833333333333,
+    "startFrame": 6779,
+    "endFrame": 6818,
+    "from": [
+      13.936790325825681,
+      9,
+      6.979703327560108
+    ],
+    "to": [
+      4.936790325825681,
+      7.4,
+      3.9797033275601073
+    ],
+    "aim": [
+      1,
+      2.5,
+      0
+    ],
+    "endAim": [
+      -1,
+      2.2,
+      0
+    ],
+    "fov": 54.41240109745717,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 2
+  },
+  {
+    "id": "warning-from-space--5-orbit",
+    "beatId": "warning-from-space",
+    "scene": "orbit",
+    "a": 66,
+    "b": 68,
+    "index": 188,
+    "beatIndex": 33,
+    "beatStart": 277.6666666666667,
+    "beatEnd": 285.6666666666667,
+    "start": 284.0833333333333,
+    "end": 285.6666666666667,
+    "startFrame": 6818,
+    "endFrame": 6856,
+    "from": [
+      -12.210233907066819,
+      8,
+      -10.82443835851612
+    ],
+    "to": [
+      -4.210233907066819,
+      7,
+      -7.824438358516121
+    ],
+    "aim": [
+      0,
+      0,
+      0
+    ],
+    "endAim": [
+      0,
+      0,
+      0
+    ],
+    "fov": 49.44978707265282,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 3
+  },
+  {
+    "id": "not-a-machine--1-river",
+    "beatId": "not-a-machine",
+    "scene": "river",
+    "a": 68,
+    "b": 71,
+    "index": 189,
+    "beatIndex": 34,
+    "beatStart": 285.6666666666667,
+    "beatEnd": 292.875,
+    "start": 285.6666666666667,
+    "end": 287.125,
+    "startFrame": 6856,
+    "endFrame": 6891,
+    "from": [
+      25.206380525129703,
+      15,
+      26.205147324644948
+    ],
+    "to": [
+      11.206380525129703,
       10,
-      21.060198999641038
+      21.205147324644948
     ],
     "aim": [
       0,
@@ -4908,151 +7404,190 @@
       0.7,
       -3
     ],
-    "fov": 49.798834676299684,
+    "fov": 48.337738824731474,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 8
+  },
+  {
+    "id": "not-a-machine--2-irrigation",
+    "beatId": "not-a-machine",
+    "scene": "irrigation",
+    "a": 68,
+    "b": 71,
+    "index": 190,
+    "beatIndex": 34,
+    "beatStart": 285.6666666666667,
+    "beatEnd": 292.875,
+    "start": 287.125,
+    "end": 288.5416666666667,
+    "startFrame": 6891,
+    "endFrame": 6925,
+    "from": [
+      24.206380525129703,
+      15,
+      28.205147324644948
+    ],
+    "to": [
+      11.206380525129703,
+      10,
+      22.205147324644948
+    ],
+    "aim": [
+      1,
+      1,
+      3
+    ],
+    "endAim": [
+      2,
+      1,
+      4
+    ],
+    "fov": 48.337738824731474,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 8
+  },
+  {
+    "id": "not-a-machine--3-delta",
+    "beatId": "not-a-machine",
+    "scene": "delta",
+    "a": 68,
+    "b": 71,
+    "index": 191,
+    "beatIndex": 34,
+    "beatStart": 285.6666666666667,
+    "beatEnd": 292.875,
+    "start": 288.5416666666667,
+    "end": 290,
+    "startFrame": 6925,
+    "endFrame": 6960,
+    "from": [
+      -7.797795732312563,
+      6,
+      12.219063600996062
+    ],
+    "to": [
+      1.2022042676874372,
+      4.5,
+      8.219063600996062
+    ],
+    "aim": [
+      0,
+      0.4,
+      -2
+    ],
+    "endAim": [
+      0,
+      0.4,
+      -1
+    ],
+    "fov": 49.664511267141414,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 19
+  },
+  {
+    "id": "not-a-machine--4-cotton",
+    "beatId": "not-a-machine",
+    "scene": "cotton",
+    "a": 68,
+    "b": 71,
+    "index": 192,
+    "beatIndex": 34,
+    "beatStart": 285.6666666666667,
+    "beatEnd": 292.875,
+    "start": 290,
+    "end": 291.4166666666667,
+    "startFrame": 6960,
+    "endFrame": 6994,
+    "from": [
+      -5.170532469882684,
+      5,
+      9.060198999641036
+    ],
+    "to": [
+      2.829467530117316,
+      4.4,
+      5.060198999641037
+    ],
+    "aim": [
+      -1,
+      1,
+      1
+    ],
+    "endAim": [
+      1,
+      1,
+      0
+    ],
+    "fov": 48.798834676299684,
     "comparison": false,
     "anchorYear": null,
     "view": 6
   },
   {
-    "id": "one-canal-at-a-time--2-cotton",
-    "beatId": "one-canal-at-a-time",
-    "scene": "cotton",
-    "a": 71,
-    "b": 74,
-    "index": 126,
-    "beatIndex": 35,
-    "beatStart": 292.875,
-    "beatEnd": 304.7916666666667,
-    "start": 295.25,
-    "end": 297.625,
-    "startFrame": 7086,
-    "endFrame": 7143,
+    "id": "not-a-machine--5-canal-tree",
+    "beatId": "not-a-machine",
+    "scene": "canal-tree",
+    "a": 68,
+    "b": 71,
+    "index": 193,
+    "beatIndex": 34,
+    "beatStart": 285.6666666666667,
+    "beatEnd": 292.875,
+    "start": 291.4166666666667,
+    "end": 292.875,
+    "startFrame": 6994,
+    "endFrame": 7029,
     "from": [
-      17.17650226607952,
-      13,
-      20.115820127738
+      -16.21023390706682,
+      11,
+      -8.82443835851612
     ],
     "to": [
-      7.176502266079522,
-      9,
-      15.115820127738003
-    ],
-    "aim": [
-      0,
-      0,
-      0
-    ],
-    "endAim": [
-      0,
-      0.5,
-      1
-    ],
-    "fov": 48.172095990470254,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 5
-  },
-  {
-    "id": "one-canal-at-a-time--3-irrigation",
-    "beatId": "one-canal-at-a-time",
-    "scene": "irrigation",
-    "a": 71,
-    "b": 74,
-    "index": 127,
-    "beatIndex": 35,
-    "beatStart": 292.875,
-    "beatEnd": 304.7916666666667,
-    "start": 297.625,
-    "end": 300.0416666666667,
-    "startFrame": 7143,
-    "endFrame": 7201,
-    "from": [
-      -12.129177958973818,
-      7,
-      12.803067784019351
-    ],
-    "to": [
-      -7.129177958973818,
-      5,
-      9.803067784019351
+      -6.210233907066819,
+      8,
+      -4.824438358516121
     ],
     "aim": [
       -1,
-      2,
+      1.5,
       0
     ],
     "endAim": [
-      -1,
-      2,
+      1,
+      1.2,
       0
     ],
-    "fov": 48.25527868987948,
+    "fov": 49.44978707265282,
     "comparison": false,
     "anchorYear": null,
-    "view": 7
+    "view": 3
   },
   {
-    "id": "one-canal-at-a-time--4-regional",
-    "beatId": "one-canal-at-a-time",
-    "scene": "regional",
-    "a": 71,
-    "b": 74,
-    "index": 128,
-    "beatIndex": 35,
-    "beatStart": 292.875,
-    "beatEnd": 304.7916666666667,
-    "start": 300.0416666666667,
-    "end": 302.4166666666667,
-    "startFrame": 7201,
-    "endFrame": 7258,
-    "from": [
-      1.9455850324944515,
-      84,
-      25.040440079838735
-    ],
-    "to": [
-      10.945585032494451,
-      78,
-      19.040440079838735
-    ],
-    "aim": [
-      13,
-      0,
-      10
-    ],
-    "endAim": [
-      13,
-      0,
-      10
-    ],
-    "fov": 44.256700789812506,
-    "comparison": false,
-    "anchorYear": null,
-    "view": 13
-  },
-  {
-    "id": "one-canal-at-a-time--5-river",
+    "id": "one-canal-at-a-time--1-river",
     "beatId": "one-canal-at-a-time",
     "scene": "river",
     "a": 71,
     "b": 74,
-    "index": 129,
+    "index": 194,
     "beatIndex": 35,
     "beatStart": 292.875,
     "beatEnd": 304.7916666666667,
-    "start": 302.4166666666667,
-    "end": 304.7916666666667,
-    "startFrame": 7258,
-    "endFrame": 7315,
+    "start": 292.875,
+    "end": 294.375,
+    "startFrame": 7029,
+    "endFrame": 7065,
     "from": [
-      -13.129177958973818,
+      -13.928094508601381,
       7,
-      13.803067784019351
+      13.920516860267647
     ],
     "to": [
-      -7.129177958973818,
+      -6.928094508601381,
       5,
-      10.803067784019351
+      10.920516860267647
     ],
     "aim": [
       0,
@@ -5061,6 +7596,45 @@
     ],
     "endAim": [
       2,
+      1,
+      0
+    ],
+    "fov": 48.39041313286477,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 9
+  },
+  {
+    "id": "one-canal-at-a-time--2-cotton",
+    "beatId": "one-canal-at-a-time",
+    "scene": "cotton",
+    "a": 71,
+    "b": 74,
+    "index": 195,
+    "beatIndex": 35,
+    "beatStart": 292.875,
+    "beatEnd": 304.7916666666667,
+    "start": 294.375,
+    "end": 295.875,
+    "startFrame": 7065,
+    "endFrame": 7101,
+    "from": [
+      10.870822041026182,
+      7,
+      -10.196932215980649
+    ],
+    "to": [
+      -0.12917795897381812,
+      5,
+      -5.196932215980649
+    ],
+    "aim": [
+      2,
+      1,
+      -1
+    ],
+    "endAim": [
+      0,
       1,
       0
     ],
@@ -5070,37 +7644,37 @@
     "view": 7
   },
   {
-    "id": "sea-became-memory--1-wreck",
-    "beatId": "sea-became-memory",
-    "scene": "wreck",
-    "a": 74,
-    "b": 76,
-    "index": 130,
-    "beatIndex": 36,
-    "beatStart": 304.7916666666667,
-    "beatEnd": 310.7916666666667,
-    "start": 304.7916666666667,
-    "end": 306.7916666666667,
-    "startFrame": 7315,
-    "endFrame": 7363,
+    "id": "one-canal-at-a-time--3-irrigation",
+    "beatId": "one-canal-at-a-time",
+    "scene": "irrigation",
+    "a": 71,
+    "b": 74,
+    "index": 196,
+    "beatIndex": 35,
+    "beatStart": 292.875,
+    "beatEnd": 304.7916666666667,
+    "start": 295.875,
+    "end": 297.3333333333333,
+    "startFrame": 7101,
+    "endFrame": 7136,
     "from": [
-      8.071905491398619,
-      3.8,
-      -10.079483139732353
+      -12.928094508601381,
+      7,
+      13.920516860267647
     ],
     "to": [
-      1.071905491398619,
-      3.2,
-      -8.079483139732353
+      -6.928094508601381,
+      5,
+      9.920516860267647
     ],
     "aim": [
       -1,
-      1,
+      2,
       0
     ],
     "endAim": [
       -1,
-      1,
+      2,
       0
     ],
     "fov": 47.39041313286477,
@@ -5109,43 +7683,277 @@
     "view": 9
   },
   {
+    "id": "one-canal-at-a-time--4-regional",
+    "beatId": "one-canal-at-a-time",
+    "scene": "regional",
+    "a": 71,
+    "b": 74,
+    "index": 197,
+    "beatIndex": 35,
+    "beatStart": 292.875,
+    "beatEnd": 304.7916666666667,
+    "start": 297.3333333333333,
+    "end": 298.8333333333333,
+    "startFrame": 7136,
+    "endFrame": 7172,
+    "from": [
+      24.20220426768744,
+      82,
+      -21.780936399003938
+    ],
+    "to": [
+      12.202204267687437,
+      75,
+      -15.780936399003938
+    ],
+    "aim": [
+      13,
+      0,
+      10
+    ],
+    "endAim": [
+      13,
+      0,
+      10
+    ],
+    "fov": 45.664511267141414,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 19
+  },
+  {
+    "id": "one-canal-at-a-time--5-lock",
+    "beatId": "one-canal-at-a-time",
+    "scene": "lock",
+    "a": 71,
+    "b": 74,
+    "index": 198,
+    "beatIndex": 35,
+    "beatStart": 292.875,
+    "beatEnd": 304.7916666666667,
+    "start": 298.8333333333333,
+    "end": 300.3333333333333,
+    "startFrame": 7172,
+    "endFrame": 7208,
+    "from": [
+      13.121551490186874,
+      9,
+      -12.216254955344251
+    ],
+    "to": [
+      5.121551490186874,
+      7,
+      -8.216254955344251
+    ],
+    "aim": [
+      1,
+      2,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.8,
+      1
+    ],
+    "fov": 54.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
+    "id": "one-canal-at-a-time--6-canal-tree",
+    "beatId": "one-canal-at-a-time",
+    "scene": "canal-tree",
+    "a": 71,
+    "b": 74,
+    "index": 199,
+    "beatIndex": 35,
+    "beatStart": 292.875,
+    "beatEnd": 304.7916666666667,
+    "start": 300.3333333333333,
+    "end": 301.8333333333333,
+    "startFrame": 7208,
+    "endFrame": 7244,
+    "from": [
+      22.121551490186874,
+      12,
+      -14.216254955344251
+    ],
+    "to": [
+      11.121551490186874,
+      9,
+      -9.216254955344251
+    ],
+    "aim": [
+      1,
+      1.5,
+      0
+    ],
+    "endAim": [
+      -1,
+      1.2,
+      1
+    ],
+    "fov": 50.29323627542388,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 4
+  },
+  {
+    "id": "one-canal-at-a-time--7-river",
+    "beatId": "one-canal-at-a-time",
+    "scene": "river",
+    "a": 71,
+    "b": 74,
+    "index": 200,
+    "beatIndex": 35,
+    "beatStart": 292.875,
+    "beatEnd": 304.7916666666667,
+    "start": 301.8333333333333,
+    "end": 303.2916666666667,
+    "startFrame": 7244,
+    "endFrame": 7279,
+    "from": [
+      18.773665048831223,
+      7,
+      -12.098051800097753
+    ],
+    "to": [
+      11.773665048831223,
+      5,
+      -5.098051800097753
+    ],
+    "aim": [
+      6,
+      1,
+      -3
+    ],
+    "endAim": [
+      5,
+      1,
+      0
+    ],
+    "fov": 48.336133629461315,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 10
+  },
+  {
+    "id": "one-canal-at-a-time--8-cotton",
+    "beatId": "one-canal-at-a-time",
+    "scene": "cotton",
+    "a": 71,
+    "b": 74,
+    "index": 201,
+    "beatIndex": 35,
+    "beatStart": 292.875,
+    "beatEnd": 304.7916666666667,
+    "start": 303.2916666666667,
+    "end": 304.7916666666667,
+    "startFrame": 7279,
+    "endFrame": 7315,
+    "from": [
+      9.206380525129703,
+      4,
+      14.20514732464495
+    ],
+    "to": [
+      1.2063805251297026,
+      3.4,
+      10.20514732464495
+    ],
+    "aim": [
+      0,
+      1,
+      1
+    ],
+    "endAim": [
+      -2,
+      1,
+      0
+    ],
+    "fov": 47.337738824731474,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 8
+  },
+  {
+    "id": "sea-became-memory--1-wreck",
+    "beatId": "sea-became-memory",
+    "scene": "wreck",
+    "a": 74,
+    "b": 76,
+    "index": 202,
+    "beatIndex": 36,
+    "beatStart": 304.7916666666667,
+    "beatEnd": 310.7916666666667,
+    "start": 304.7916666666667,
+    "end": 306.2916666666667,
+    "startFrame": 7315,
+    "endFrame": 7351,
+    "from": [
+      3.9909045103871663,
+      3.2,
+      -8.788401936277152
+    ],
+    "to": [
+      -3.0090954896128337,
+      3.8,
+      -4.788401936277153
+    ],
+    "aim": [
+      -1,
+      0.8,
+      0
+    ],
+    "endAim": [
+      1,
+      0.8,
+      0
+    ],
+    "fov": 47.78941757141969,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 11
+  },
+  {
     "id": "sea-became-memory--2-delta",
     "beatId": "sea-became-memory",
     "scene": "delta",
     "a": 74,
     "b": 76,
-    "index": 131,
+    "index": 203,
     "beatIndex": 36,
     "beatStart": 304.7916666666667,
     "beatEnd": 310.7916666666667,
-    "start": 306.7916666666667,
-    "end": 308.7916666666667,
-    "startFrame": 7363,
-    "endFrame": 7411,
+    "start": 306.2916666666667,
+    "end": 307.7916666666667,
+    "startFrame": 7351,
+    "endFrame": 7387,
     "from": [
-      14.182195930319216,
-      4.2,
-      -12.837405229009272
+      12.080488814860033,
+      4,
+      7.86740141365827
     ],
     "to": [
-      6.182195930319216,
-      3,
-      -8.837405229009272
+      4.080488814860033,
+      3.4,
+      3.867401413658271
     ],
     "aim": [
-      0,
+      1,
       0.5,
-      -2
+      0
     ],
     "endAim": [
-      0,
+      -1,
       0.5,
-      -1
+      0
     ],
-    "fov": 49.743036187261794,
+    "fov": 49.61004676038368,
     "comparison": false,
     "anchorYear": null,
-    "view": 16
+    "view": 20
   },
   {
     "id": "sea-became-memory--3-harbour",
@@ -5153,37 +7961,76 @@
     "scene": "harbour",
     "a": 74,
     "b": 76,
-    "index": 132,
+    "index": 204,
     "beatIndex": 36,
     "beatStart": 304.7916666666667,
     "beatEnd": 310.7916666666667,
-    "start": 308.7916666666667,
-    "end": 310.7916666666667,
-    "startFrame": 7411,
-    "endFrame": 7459,
+    "start": 307.7916666666667,
+    "end": 309.2916666666667,
+    "startFrame": 7387,
+    "endFrame": 7423,
     "from": [
-      10.182195930319216,
-      4.5,
-      -14.837405229009272
+      17.981823250366983,
+      7,
+      -20.812965994806746
     ],
     "to": [
-      4.182195930319216,
-      5.2,
-      -11.837405229009272
+      8.981823250366983,
+      5,
+      -14.812965994806744
     ],
     "aim": [
-      0,
-      1.6,
+      2,
+      1.2,
       -2
     ],
     "endAim": [
       0,
-      1.5,
+      1,
       -1
     ],
-    "fov": 46.743036187261794,
+    "fov": 46.74404803049264,
     "comparison": false,
     "anchorYear": null,
-    "view": 16
+    "view": 22
+  },
+  {
+    "id": "sea-became-memory--4-pan",
+    "beatId": "sea-became-memory",
+    "scene": "pan",
+    "a": 74,
+    "b": 76,
+    "index": 205,
+    "beatIndex": 36,
+    "beatStart": 304.7916666666667,
+    "beatEnd": 310.7916666666667,
+    "start": 309.2916666666667,
+    "end": 310.7916666666667,
+    "startFrame": 7423,
+    "endFrame": 7459,
+    "from": [
+      -14.009095489612834,
+      5.4,
+      -10.788401936277152
+    ],
+    "to": [
+      -3.0090954896128337,
+      4.6,
+      -6.788401936277153
+    ],
+    "aim": [
+      -1,
+      0.5,
+      0
+    ],
+    "endAim": [
+      1,
+      0.5,
+      0
+    ],
+    "fov": 50.78941757141969,
+    "comparison": false,
+    "anchorYear": null,
+    "view": 11
   }
 ]

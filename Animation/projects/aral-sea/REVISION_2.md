@@ -1,4 +1,4 @@
-# Revision 2 — rapid multi-view edit and geographic rebuild
+# Revision 2/3 — rapid multi-view edit, geographic rebuild and dynamic cameras
 
 User request: faster camera, continuous varied viewpoints, no scene held longer
 than three seconds, more scenes, better/detailed maps, deeper design in code.
@@ -44,14 +44,15 @@ when checked. Full video export remains unstarted.
 
 ## Completion record
 
-Implemented **133 shots**, **17 setups**, **42 camera corridors**, maximum
-**64 frames / 2.666667 seconds**, zero adjacent identical setup IDs. Geographic
+Implemented **133 shots** (revision 2), later expanded in revision 3 to **206
+shots**, **23 setups**, **176 camera corridors**, maximum **40 frames /
+1.666667 seconds**, zero adjacent identical setup IDs. Geographic
 assets: 572 historic shoreline vertices, 13 river features, 12 contemporary
 country contexts, 3072×2048 atlas and explicit reconstruction/date disclosures.
 Nine new environment/insert modules plus shared architecture/machinery files;
 see `SOURCE_GUIDE.md` and `delivery/revision-2/shot-plan.json`.
 
-Verification: **95 tests PASS**, **489 sampled browser states** (all shot starts,
+Verification: **95 tests PASS**, **708 sampled browser states** (all shot starts,
 midpoints and ends plus regular samples), **10 pixel-identical return seeks**,
 **36 temporal frames**, real native **2560×1440** map frame, audio/CC controls,
 and a fresh **17-setup smoke test**. Initial harbour-only QA heuristic was fixed
@@ -63,6 +64,27 @@ runtime manifest and strict original-source checks pass unchanged.
 
 Current evidence and a new named runtime snapshot are in `delivery/revision-2/`;
 revision-1 and prior camera/map revision-2 evidence are preserved.
+
+## Revision 3 — dynamic multi-angle cameras, more scenes and more detail
+
+User request: shots are still too long and too zoom-heavy; make the whole film
+dynamic with fast multi-angle camera capture, add more scenes and add more detail
+in each scene.
+
+- **Shorter shots:** maximum shot ceiling lowered from 64 frames / 2.667 s to
+  **40 frames / 1.667 s**. Shots grew from 133 to **206**.
+- **Faster multi-angle cameras:** the corridor catalog expanded from 42 to
+  **176** authored tracks across 22 moving scene types. Motion is now
+  **constant-velocity** (no slow zoom settle), with varied angles, heights and
+  lens scales; median path travel rose from 3.69 to **6.83** units/sec.
+- **More scenes:** six new physically modeled setups — canal **lock**, salt
+  **pan**, satellite **ground-station**, **fish-market**, **reed-bed** and
+  **canal-tree** — bring the total from 17 to **23**.
+- **More detail:** every existing builder gained extra real geometry (harbour
+  barrels/windmill, factory pipework/lamps, cotton bales, delta crust pans,
+  laboratory beakers/terminal, home lamps/clock, fishing buoys/net, spillway
+  valves, dam carts, irrigation tank/pipe, village barrels/cart, wreck debris,
+  river revetment), plus shared barrel/windmill/fence helpers.
 
 ## Word-highlight caption update
 

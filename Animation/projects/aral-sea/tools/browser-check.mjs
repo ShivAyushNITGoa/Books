@@ -95,7 +95,7 @@ try{
  await page.evaluate(()=>{document.querySelector('#film').style.width='2560px';document.querySelector('#film').style.height='1440px';});
  await fs.writeFile(path.join(out,'native-2k-map.png'),Buffer.from(await page.evaluate(()=>document.querySelector('#film').toDataURL('image/png').split(',')[1]),'base64'));
  report.shotCount=shots.length;report.sceneCount=new Set(shots.map(s=>s.scene)).size;report.maxShotSeconds=Math.max(...shots.map(s=>s.end-s.start));
- if(report.maxShotSeconds>3)report.issues.push({error:'shot exceeds three seconds'});
+ if(report.maxShotSeconds>1.666667)report.issues.push({error:'shot exceeds 1.67 seconds'});
  for(let i=1;i<shots.length;i++)if(shots[i].scene===shots[i-1].scene)report.issues.push({error:'adjacent scene held',index:i});
  report.sampleCount=report.samples.length;report.wordAlignment=await page.evaluate(()=>{const data=window.narration.wordCaptions,text=window.narration.chapters.flatMap(c=>c.text.split(/\s+/)).join(' ');return {words:data.words.length,phrases:data.captions.length,exact:data.words.map(w=>w.text).join(' ')===text,narrationSha256:data.narrationSha256===window.narration.voiceoverSha256};});
 Object.assign(report,validatePreviewReport(report));

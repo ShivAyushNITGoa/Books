@@ -1,5 +1,5 @@
 import {T,group,box,ball,segment,batch,material} from '../../engine/geometry.js';
-import {terrain,dust,flowParticles} from '../common.js';
+import {terrain,dust,flowParticles,barrel} from '../common.js';
 import {basket} from '../details/machinery.js';
 import {Actor} from '../../cast/actor.js';
 export function buildCotton(parent){
@@ -21,6 +21,10 @@ export function buildCotton(parent){
  box(fixed,0xbca379,[0,.08,3],[31,.18,1.3]);
  basket(fixed,[2,.12,3],.6);basket(fixed,[3.5,.12,3],.55);
  for(let i=0;i<24;i++)ball(fixed,0xe9e4ca,[2+Math.sin(i*4)*.35,.7+(i%3)*.08,3+Math.cos(i*4)*.35],.12);
+ // Extra cotton bales, a water barrel and scattered bolls for field depth.
+ for(let i=0;i<5;i++){const b=new T.Mesh(new T.BoxGeometry(.9,.7,.7),material(0xe9e4ca));b.position.set(-13+i*1.2,.35,-14);b.rotation.y=i*.3;fixed.add(b);box(fixed,0x8a7a56,[-13+i*1.2,.05,-14],[.95,.1,.75]);}
+ for(let i=0;i<3;i++)barrel(fixed,-10+i*1.6,-15,0x7a6a48,.9);
+ for(let i=0;i<60;i++){const x=-12+Math.sin(i*7.3)*13,z=-16+Math.cos(i*5.1)*14;ball(fixed,0xf2ecd8,[x,.12,z],.05+(i%3)*.015);}
  batch(fixed);const current=flowParticles(root,paths,110),grit=dust(root,250,60);
  const picker=new Actor(root,{id:'cotton-picker',color:0x8d7856,hair:0x53452e,route:[[0,0,3,.18],[311,0,3,.18]],facing:-Math.PI/2,actions:[{start:0,end:311,kind:'work'}]});
  return {root,actors:[picker],update(t){picker.update(t);current.update(t);grit.update(t,.06);return {cottonPlants:140,bollsPerPlant:20,furrows:5};}};

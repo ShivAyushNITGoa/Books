@@ -32,6 +32,9 @@ export function buildDam(parent,n){
   dummy.position.set(x,Math.max(.12,y),z);dummy.rotation.set(rng()*3,rng()*3,rng()*3);dummy.scale.setScalar(.6+rng()*.65);dummy.updateMatrix();stones.setMatrixAt(i,dummy.matrix);
  }root.add(stones);
  house(fixed,-16,12,6,0xb7ad8b);box(fixed,0x9c9a7e,[-16,.05,6],[4,.12,8]);
+ // Extra monitoring posts, a service cart and signage along the dam crest.
+ for(let i=0;i<6;i++){const x=-24+i*8;segment(fixed,0x6a6a5a,[x,2.0,0],[x,3.4,0],.05);box(fixed,0x8a8a7a,[x,3.3,0],[.3,.4,.3]);}
+ for(let i=0;i<3;i++){const c=new T.Mesh(new T.BoxGeometry(1.2,.5,.8),material(0x7a6a48));c.position.set(-20+i*14,.25,3.5);fixed.add(c);for(const w of [-.5,.5]){const wheel=new T.Mesh(new T.CylinderGeometry(.2,.2,.12,14),material(0x3a3a2e));wheel.rotation.z=Math.PI/2;wheel.position.set(-20+i*14+w,.2,3.9);fixed.add(wheel);}}
  batch(fixed);
  const engineer=new Actor(root,{id:'dam-keeper',color:0x8f925b,hat:'police',hair:0x594530,
   route:[[0,-9,0,2.4],[246,-9,0,2.4],[257,-7,0,2.4],[311,-7,0,2.4]],facing:Math.PI,actions:[{start:257,end:311,kind:'idle'}]});

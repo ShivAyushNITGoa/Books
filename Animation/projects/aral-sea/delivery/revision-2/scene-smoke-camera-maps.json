@@ -1,0 +1,1382 @@
+{
+  "errors": [],
+  "states": [
+    {
+      "t": 1.0625,
+      "shot": "desert-bow--1-harbour",
+      "beatId": "desert-bow",
+      "comparison": false,
+      "shotDuration": 2.125,
+      "scene": "harbour",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        7,
+        4.85,
+        -13.28
+      ],
+      "target": [
+        0,
+        1.55,
+        -1.5
+      ],
+      "captionBox": {
+        "x": 396,
+        "y": 637,
+        "w": 488,
+        "h": 55,
+        "rows": 1
+      },
+      "water": 0,
+      "working": false,
+      "boatKeel": -0.04,
+      "remoteDesert": true,
+      "swimmingFishVisible": 0,
+      "drawCalls": 33,
+      "triangles": 192284,
+      "actors": [],
+      "issues": []
+    },
+    {
+      "t": 3.2083333333333335,
+      "shot": "desert-bow--2-wreck",
+      "beatId": "desert-bow",
+      "comparison": false,
+      "shotDuration": 2.166666666666667,
+      "scene": "wreck",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        4.5,
+        3.5,
+        -8.78
+      ],
+      "target": [
+        -1,
+        1,
+        0
+      ],
+      "captionBox": {
+        "x": 547,
+        "y": 637,
+        "w": 186,
+        "h": 55,
+        "rows": 1
+      },
+      "exposedRibs": 12,
+      "anchorChainLinks": 18,
+      "water": 0,
+      "drawCalls": 33,
+      "triangles": 196926,
+      "actors": [],
+      "issues": []
+    },
+    {
+      "t": 12.458333333333332,
+      "shot": "ship-graveyard--3-delta",
+      "beatId": "ship-graveyard",
+      "comparison": false,
+      "shotDuration": 2.416666666666666,
+      "scene": "delta",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        10.000000000000004,
+        3.6000000000000005,
+        -10.780000000000001
+      ],
+      "target": [
+        0,
+        0.5,
+        -1.5000000000000004
+      ],
+      "captionBox": {
+        "x": 306.5,
+        "y": 637,
+        "w": 667,
+        "h": 55,
+        "rows": 1
+      },
+      "dryChannels": 5,
+      "water": 0,
+      "drawCalls": 12,
+      "triangles": 210302,
+      "actors": [],
+      "issues": []
+    },
+    {
+      "t": 33.79166666666667,
+      "shot": "name-the-basin--1-map-detail",
+      "beatId": "name-the-basin",
+      "comparison": false,
+      "shotDuration": 2.5833333333333357,
+      "scene": "map-detail",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        5.499999999999989,
+        28.499999999999996,
+        5.219999999999992
+      ],
+      "target": [
+        0,
+        0,
+        -2
+      ],
+      "captionBox": {
+        "x": 335.5,
+        "y": 637,
+        "w": 609,
+        "h": 55,
+        "rows": 1
+      },
+      "year": 1960,
+      "reconstruction": true,
+      "regional": false,
+      "geographicLabels": [
+        {
+          "name": "Aralsk",
+          "coordinates": [
+            61.67,
+            46.8
+          ],
+          "kind": "port",
+          "position": [
+            7.531130436090908,
+            0.4,
+            -10.239999999999965
+          ]
+        },
+        {
+          "name": "Muynak",
+          "coordinates": [
+            59.03,
+            43.77
+          ],
+          "kind": "port",
+          "position": [
+            -4.3743691754539915,
+            0.4,
+            9.152
+          ]
+        },
+        {
+          "name": "Nukus",
+          "coordinates": [
+            59.61,
+            42.46
+          ],
+          "kind": "city",
+          "position": [
+            -1.7587669880691352,
+            0.4,
+            17.536000000000012
+          ]
+        },
+        {
+          "name": "Tashkent",
+          "coordinates": [
+            69.24,
+            41.3
+          ],
+          "kind": "city",
+          "position": [
+            41.66924864040712,
+            0.4,
+            24.960000000000036
+          ]
+        },
+        {
+          "name": "KAZAKHSTAN",
+          "coordinates": [
+            65.8,
+            48.3
+          ],
+          "kind": "country",
+          "position": [
+            26.156021873848626,
+            0.4,
+            -19.839999999999964
+          ]
+        },
+        {
+          "name": "UZBEKISTAN",
+          "coordinates": [
+            64.6,
+            41.9
+          ],
+          "kind": "country",
+          "position": [
+            20.744431141328207,
+            0.4,
+            21.12000000000003
+          ]
+        },
+        {
+          "name": "TURKMENISTAN",
+          "coordinates": [
+            57.4,
+            38.4
+          ],
+          "kind": "country",
+          "position": [
+            -11.725113253794223,
+            0.4,
+            43.52000000000003
+          ]
+        },
+        {
+          "name": "KYRGYZSTAN",
+          "coordinates": [
+            74,
+            41.4
+          ],
+          "kind": "country",
+          "position": [
+            63.13522521273809,
+            0.4,
+            24.32000000000003
+          ]
+        },
+        {
+          "name": "KYZYLKUM DESERT",
+          "coordinates": [
+            64.3,
+            44.4
+          ],
+          "kind": "terrain",
+          "position": [
+            19.391533458198115,
+            0.4,
+            5.120000000000028
+          ]
+        },
+        {
+          "name": "USTYURT PLATEAU",
+          "coordinates": [
+            56.4,
+            44.7
+          ],
+          "kind": "terrain",
+          "position": [
+            -16.234772197561227,
+            0.4,
+            3.2
+          ]
+        },
+        {
+          "name": "Amu Darya",
+          "kind": "river",
+          "position": [
+            9.695766729099057,
+            0.4,
+            21.760000000000037
+          ]
+        },
+        {
+          "name": "Syr Darya",
+          "kind": "river",
+          "position": [
+            24.12667534915346,
+            0.4,
+            0.9600000000000364
+          ]
+        },
+        {
+          "name": "ARAL SEA",
+          "kind": "basin",
+          "position": [
+            -0.9019317887534142,
+            0.4,
+            0.6400000000000091
+          ]
+        }
+      ],
+      "historicVertices": 572,
+      "riverFeatures": 13,
+      "modernBorders": true,
+      "basins": 1,
+      "drawCalls": 7,
+      "triangles": 4020,
+      "actors": [],
+      "issues": []
+    },
+    {
+      "t": 36.35416666666667,
+      "shot": "name-the-basin--2-regional",
+      "beatId": "name-the-basin",
+      "comparison": false,
+      "shotDuration": 2.5416666666666643,
+      "scene": "regional",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        20.999999999999982,
+        80.99999999999999,
+        27.219999999999988
+      ],
+      "target": [
+        13,
+        0,
+        10
+      ],
+      "captionBox": {
+        "x": 361,
+        "y": 637,
+        "w": 558,
+        "h": 55,
+        "rows": 1
+      },
+      "year": 1960,
+      "reconstruction": true,
+      "regional": true,
+      "geographicLabels": [
+        {
+          "name": "Aralsk",
+          "coordinates": [
+            61.67,
+            46.8
+          ],
+          "kind": "port",
+          "position": [
+            7.531130436090908,
+            0.4,
+            -10.239999999999965
+          ]
+        },
+        {
+          "name": "Muynak",
+          "coordinates": [
+            59.03,
+            43.77
+          ],
+          "kind": "port",
+          "position": [
+            -4.3743691754539915,
+            0.4,
+            9.152
+          ]
+        },
+        {
+          "name": "Nukus",
+          "coordinates": [
+            59.61,
+            42.46
+          ],
+          "kind": "city",
+          "position": [
+            -1.7587669880691352,
+            0.4,
+            17.536000000000012
+          ]
+        },
+        {
+          "name": "Tashkent",
+          "coordinates": [
+            69.24,
+            41.3
+          ],
+          "kind": "city",
+          "position": [
+            41.66924864040712,
+            0.4,
+            24.960000000000036
+          ]
+        },
+        {
+          "name": "KAZAKHSTAN",
+          "coordinates": [
+            65.8,
+            48.3
+          ],
+          "kind": "country",
+          "position": [
+            26.156021873848626,
+            0.4,
+            -19.839999999999964
+          ]
+        },
+        {
+          "name": "UZBEKISTAN",
+          "coordinates": [
+            64.6,
+            41.9
+          ],
+          "kind": "country",
+          "position": [
+            20.744431141328207,
+            0.4,
+            21.12000000000003
+          ]
+        },
+        {
+          "name": "TURKMENISTAN",
+          "coordinates": [
+            57.4,
+            38.4
+          ],
+          "kind": "country",
+          "position": [
+            -11.725113253794223,
+            0.4,
+            43.52000000000003
+          ]
+        },
+        {
+          "name": "KYRGYZSTAN",
+          "coordinates": [
+            74,
+            41.4
+          ],
+          "kind": "country",
+          "position": [
+            63.13522521273809,
+            0.4,
+            24.32000000000003
+          ]
+        },
+        {
+          "name": "KYZYLKUM DESERT",
+          "coordinates": [
+            64.3,
+            44.4
+          ],
+          "kind": "terrain",
+          "position": [
+            19.391533458198115,
+            0.4,
+            5.120000000000028
+          ]
+        },
+        {
+          "name": "USTYURT PLATEAU",
+          "coordinates": [
+            56.4,
+            44.7
+          ],
+          "kind": "terrain",
+          "position": [
+            -16.234772197561227,
+            0.4,
+            3.2
+          ]
+        },
+        {
+          "name": "Amu Darya",
+          "kind": "river",
+          "position": [
+            9.695766729099057,
+            0.4,
+            21.760000000000037
+          ]
+        },
+        {
+          "name": "Syr Darya",
+          "kind": "river",
+          "position": [
+            24.12667534915346,
+            0.4,
+            0.9600000000000364
+          ]
+        },
+        {
+          "name": "ARAL SEA",
+          "kind": "basin",
+          "position": [
+            -0.9019317887534142,
+            0.4,
+            0.6400000000000091
+          ]
+        }
+      ],
+      "historicVertices": 572,
+      "riverFeatures": 13,
+      "modernBorders": true,
+      "basins": 1,
+      "drawCalls": 7,
+      "triangles": 4020,
+      "actors": [],
+      "issues": []
+    },
+    {
+      "t": 41.395833333333336,
+      "shot": "basin-1960--1-map",
+      "beatId": "basin-1960",
+      "comparison": true,
+      "shotDuration": 2.375,
+      "scene": "map",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        0,
+        46,
+        1.001
+      ],
+      "target": [
+        0,
+        0,
+        1
+      ],
+      "captionBox": {
+        "x": 399,
+        "y": 637,
+        "w": 482,
+        "h": 55,
+        "rows": 1
+      },
+      "year": 1960,
+      "reconstruction": true,
+      "regional": false,
+      "geographicLabels": [
+        {
+          "name": "Aralsk",
+          "coordinates": [
+            61.67,
+            46.8
+          ],
+          "kind": "port",
+          "position": [
+            7.531130436090908,
+            0.4,
+            -10.239999999999965
+          ]
+        },
+        {
+          "name": "Muynak",
+          "coordinates": [
+            59.03,
+            43.77
+          ],
+          "kind": "port",
+          "position": [
+            -4.3743691754539915,
+            0.4,
+            9.152
+          ]
+        },
+        {
+          "name": "Nukus",
+          "coordinates": [
+            59.61,
+            42.46
+          ],
+          "kind": "city",
+          "position": [
+            -1.7587669880691352,
+            0.4,
+            17.536000000000012
+          ]
+        },
+        {
+          "name": "Tashkent",
+          "coordinates": [
+            69.24,
+            41.3
+          ],
+          "kind": "city",
+          "position": [
+            41.66924864040712,
+            0.4,
+            24.960000000000036
+          ]
+        },
+        {
+          "name": "KAZAKHSTAN",
+          "coordinates": [
+            65.8,
+            48.3
+          ],
+          "kind": "country",
+          "position": [
+            26.156021873848626,
+            0.4,
+            -19.839999999999964
+          ]
+        },
+        {
+          "name": "UZBEKISTAN",
+          "coordinates": [
+            64.6,
+            41.9
+          ],
+          "kind": "country",
+          "position": [
+            20.744431141328207,
+            0.4,
+            21.12000000000003
+          ]
+        },
+        {
+          "name": "TURKMENISTAN",
+          "coordinates": [
+            57.4,
+            38.4
+          ],
+          "kind": "country",
+          "position": [
+            -11.725113253794223,
+            0.4,
+            43.52000000000003
+          ]
+        },
+        {
+          "name": "KYRGYZSTAN",
+          "coordinates": [
+            74,
+            41.4
+          ],
+          "kind": "country",
+          "position": [
+            63.13522521273809,
+            0.4,
+            24.32000000000003
+          ]
+        },
+        {
+          "name": "KYZYLKUM DESERT",
+          "coordinates": [
+            64.3,
+            44.4
+          ],
+          "kind": "terrain",
+          "position": [
+            19.391533458198115,
+            0.4,
+            5.120000000000028
+          ]
+        },
+        {
+          "name": "USTYURT PLATEAU",
+          "coordinates": [
+            56.4,
+            44.7
+          ],
+          "kind": "terrain",
+          "position": [
+            -16.234772197561227,
+            0.4,
+            3.2
+          ]
+        },
+        {
+          "name": "Amu Darya",
+          "kind": "river",
+          "position": [
+            9.695766729099057,
+            0.4,
+            21.760000000000037
+          ]
+        },
+        {
+          "name": "Syr Darya",
+          "kind": "river",
+          "position": [
+            24.12667534915346,
+            0.4,
+            0.9600000000000364
+          ]
+        },
+        {
+          "name": "ARAL SEA",
+          "kind": "basin",
+          "position": [
+            -0.9019317887534142,
+            0.4,
+            0.6400000000000091
+          ]
+        }
+      ],
+      "historicVertices": 572,
+      "riverFeatures": 13,
+      "modernBorders": true,
+      "basins": 1,
+      "drawCalls": 7,
+      "triangles": 4020,
+      "actors": [],
+      "issues": []
+    },
+    {
+      "t": 53.45833333333333,
+      "shot": "working-port--2-factory",
+      "beatId": "working-port",
+      "comparison": false,
+      "shotDuration": 2.5833333333333357,
+      "scene": "factory",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        3.0000000000000098,
+        3.350000000000001,
+        -4.530000000000001
+      ],
+      "target": [
+        -0.4999999999999984,
+        1.5,
+        1
+      ],
+      "captionBox": {
+        "x": 174.5,
+        "y": 637,
+        "w": 931,
+        "h": 55,
+        "rows": 1
+      },
+      "conveyorRollers": 31,
+      "fishMoving": 16,
+      "closed": false,
+      "enclosedRoom": true,
+      "drawCalls": 99,
+      "triangles": 28626,
+      "actors": [
+        {
+          "id": "fish-factory-worker",
+          "position": [
+            0,
+            0,
+            2.2
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "work",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 56.02083333333333,
+      "shot": "working-port--3-fishing",
+      "beatId": "working-port",
+      "comparison": false,
+      "shotDuration": 2.5416666666666643,
+      "scene": "fishing",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        7.00000000000001,
+        4.750000000000001,
+        -10.780000000000003
+      ],
+      "target": [
+        0,
+        1.4500000000000002,
+        -0.2500000000000008
+      ],
+      "captionBox": {
+        "x": 295,
+        "y": 637,
+        "w": 690,
+        "h": 55,
+        "rows": 1
+      },
+      "northernRecovery": true,
+      "netThreads": 31,
+      "fish": 12,
+      "drawCalls": 97,
+      "triangles": 221830,
+      "actors": [
+        {
+          "id": "northern-fisher",
+          "position": [
+            -0.15,
+            1.5,
+            -1.3
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "pull",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 68.5625,
+      "shot": "irrigation-plan--2-river",
+      "beatId": "irrigation-plan",
+      "comparison": false,
+      "shotDuration": 2.375,
+      "scene": "river",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        17.5,
+        12.5,
+        23.22
+      ],
+      "target": [
+        0,
+        0.85,
+        -1
+      ],
+      "captionBox": {
+        "x": 401.5,
+        "y": 637,
+        "w": 477,
+        "h": 55,
+        "rows": 1
+      },
+      "riverCenterlineVertices": 61,
+      "irrigationBranches": 3,
+      "drawCalls": 69,
+      "triangles": 210064,
+      "actors": [
+        {
+          "id": "river-surveyor",
+          "position": [
+            7,
+            0,
+            5
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "sketch",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 70.95833333333334,
+      "shot": "irrigation-plan--3-irrigation",
+      "beatId": "irrigation-plan",
+      "comparison": false,
+      "shotDuration": 2.4166666666666714,
+      "scene": "irrigation",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        17.499999999999964,
+        12.499999999999984,
+        24.219999999999985
+      ],
+      "target": [
+        1.500000000000003,
+        1,
+        3.500000000000003
+      ],
+      "captionBox": {
+        "x": 371,
+        "y": 637,
+        "w": 538,
+        "h": 55,
+        "rows": 1
+      },
+      "gateLift": 0,
+      "canalConnected": true,
+      "cottonRows": 11,
+      "drawCalls": 74,
+      "triangles": 802118,
+      "actors": [
+        {
+          "id": "canal-engineer",
+          "position": [
+            1,
+            1.5,
+            3
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "work",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 73.35416666666667,
+      "shot": "irrigation-plan--4-cotton",
+      "beatId": "irrigation-plan",
+      "comparison": false,
+      "shotDuration": 2.375,
+      "scene": "cotton",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        4.5,
+        3.5,
+        11.72
+      ],
+      "target": [
+        -1,
+        1,
+        0.5
+      ],
+      "captionBox": {
+        "x": 283,
+        "y": 637,
+        "w": 714,
+        "h": 55,
+        "rows": 1
+      },
+      "cottonPlants": 140,
+      "bollsPerPlant": 20,
+      "furrows": 5,
+      "drawCalls": 49,
+      "triangles": 1243728,
+      "actors": [
+        {
+          "id": "cotton-picker",
+          "position": [
+            0,
+            0.18,
+            3
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "work",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 148.70833333333334,
+      "shot": "fisheries-collapse--4-home",
+      "beatId": "fisheries-collapse",
+      "comparison": false,
+      "shotDuration": 2.25,
+      "scene": "home",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        3,
+        3.35,
+        -3.6799999999999997
+      ],
+      "target": [
+        -2,
+        1.65,
+        0.25
+      ],
+      "captionBox": null,
+      "enclosedRoom": true,
+      "windowCurtains": 6,
+      "drawCalls": 56,
+      "triangles": 14534,
+      "actors": [
+        {
+          "id": "home-resident",
+          "position": [
+            -3,
+            0,
+            -1
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "brace",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 165.375,
+      "shot": "basin-1989--2-village",
+      "beatId": "basin-1989",
+      "comparison": false,
+      "shotDuration": 2.0833333333333144,
+      "scene": "village",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        13,
+        5.85,
+        -15.780000000000001
+      ],
+      "target": [
+        1,
+        1,
+        2
+      ],
+      "captionBox": {
+        "x": 354.5,
+        "y": 637,
+        "w": 571,
+        "h": 55,
+        "rows": 1
+      },
+      "storm": 0.2,
+      "streetClear": true,
+      "drawCalls": 99,
+      "triangles": 223328,
+      "actors": [
+        {
+          "id": "resident",
+          "position": [
+            0,
+            0,
+            1
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "idle",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        },
+        {
+          "id": "neighbour",
+          "position": [
+            -5,
+            0,
+            4.5
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "idle",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 179.33333333333331,
+      "shot": "salt-crust--2-laboratory",
+      "beatId": "salt-crust",
+      "comparison": false,
+      "shotDuration": 2.416666666666657,
+      "scene": "laboratory",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        2.000000000000041,
+        3.2000000000000015,
+        -4.030000000000004
+      ],
+      "target": [
+        0,
+        1.8500000000000008,
+        1
+      ],
+      "captionBox": {
+        "x": 310.5,
+        "y": 637,
+        "w": 659,
+        "h": 55,
+        "rows": 1
+      },
+      "enclosedRoom": true,
+      "saltSamples": 24,
+      "regionalAtlas": true,
+      "drawCalls": 60,
+      "triangles": 17752,
+      "actors": [
+        {
+          "id": "aral-researcher",
+          "position": [
+            0,
+            0,
+            2.25
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "measure",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 212.54166666666666,
+      "shot": "orbital-observer--1-orbit",
+      "beatId": "orbital-observer",
+      "comparison": false,
+      "shotDuration": 2.25,
+      "scene": "orbit",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        8.5,
+        6.5,
+        15.219999999999999
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "captionBox": {
+        "x": 314.5,
+        "y": 637,
+        "w": 651,
+        "h": 55,
+        "rows": 1
+      },
+      "cartographicGlobe": true,
+      "drawCalls": 16,
+      "triangles": 23744,
+      "actors": [],
+      "issues": []
+    },
+    {
+      "t": 239.8125,
+      "shot": "saving-the-north--1-dam",
+      "beatId": "saving-the-north",
+      "comparison": false,
+      "shotDuration": 2.5416666666666856,
+      "scene": "dam",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        22,
+        14,
+        26.22
+      ],
+      "target": [
+        0.5,
+        1,
+        0
+      ],
+      "captionBox": {
+        "x": 433.5,
+        "y": 637,
+        "w": 413,
+        "h": 55,
+        "rows": 1
+      },
+      "northRetained": true,
+      "southRefilled": false,
+      "spillwayCount": 3,
+      "drawCalls": 64,
+      "triangles": 255516,
+      "actors": [
+        {
+          "id": "dam-keeper",
+          "position": [
+            -9,
+            2.4,
+            0
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "idle",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "t": 244.85416666666669,
+      "shot": "saving-the-north--3-spillway",
+      "beatId": "saving-the-north",
+      "comparison": false,
+      "shotDuration": 2.541666666666657,
+      "scene": "spillway",
+      "native": [
+        1280,
+        720
+      ],
+      "camera": [
+        7.999999999999962,
+        6.999999999999994,
+        13.719999999999981
+      ],
+      "target": [
+        0,
+        2,
+        1
+      ],
+      "captionBox": {
+        "x": 350.5,
+        "y": 637,
+        "w": 579,
+        "h": 55,
+        "rows": 1
+      },
+      "connectedSpillway": true,
+      "gearTeeth": 12,
+      "flowParticles": 250,
+      "drawCalls": 74,
+      "triangles": 197364,
+      "actors": [
+        {
+          "id": "spillway-keeper",
+          "position": [
+            -1,
+            4.25,
+            0
+          ],
+          "speed": 0,
+          "walking": false,
+          "action": "work",
+          "seatTop": null,
+          "distance": 0,
+          "groundContacts": [
+            {
+              "side": -1,
+              "stance": true,
+              "y": 0.095
+            },
+            {
+              "side": 1,
+              "stance": true,
+              "y": 0.095
+            }
+          ]
+        }
+      ],
+      "issues": []
+    }
+  ]
+}

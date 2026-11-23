@@ -1,0 +1,103 @@
+{
+  "revision": 2,
+  "captionRevision": 1,
+  "status": "PASS",
+  "fullVideoExportStarted": false,
+  "captions": {
+    "mode": "acoustic-word-highlight",
+    "words": 893,
+    "phrases": 144,
+    "narrationSeconds": 310.7916666666667,
+    "alignmentMethod": "PocketSphinx exact-transcript acoustic forced alignment on final clean 1.2x narration, independently per take",
+    "alignerVersion": "5.1.1",
+    "analysisSampleRate": 16000,
+    "frameSeconds": 0.01,
+    "narrationSha256": "78cd50abc230e0bfe9ad083ed8751452dd3b8bd71e87ef6e8a531c54f9327f24",
+    "displayPolicy": "exact transcript token; current word highlighted in gold; no highlight during speech pauses",
+    "caveat": "Word boundaries are acoustic estimates. Number/compound display tokens span their spoken expansion. No full-length human timing approval claimed."
+  },
+  "automated": {
+    "tests": 95,
+    "sampledStates": 489,
+    "browserErrors": [],
+    "issues": [],
+    "pixelIdenticalReturnSeeks": 10,
+    "motionSamples": [
+      {
+        "start": 96,
+        "frames": 12,
+        "fps": 24,
+        "unique": 12
+      },
+      {
+        "start": 190,
+        "frames": 12,
+        "fps": 24,
+        "unique": 12
+      },
+      {
+        "start": 305,
+        "frames": 12,
+        "fps": 24,
+        "unique": 12
+      }
+    ],
+    "nativeRaster": [
+      2560,
+      1440
+    ],
+    "actualPlayback": {
+      "time": 51.477132,
+      "audio": 51.551286,
+      "paused": false,
+      "duration": 310.791667
+    },
+    "comparisonYears": [
+      1960,
+      1975,
+      1989,
+      2000,
+      2014
+    ],
+    "oneComparisonCameraRegistration": true,
+    "freshSceneSmokeStates": 17,
+    "wordHighlightChecks": 8,
+    "silentHighlightChecks": 8
+  },
+  "checkerCorrection": "Initial remoteDesert heuristic incorrectly required a harbour-only field on new wreck/delta inserts. Scene-scoped validation was corrected, all 489 saved states revalidated, and a fresh 17-scene browser smoke passed. Initial diagnostics remain in browser-report.json.initialValidation. No runtime source changed for this checker correction.",
+  "audio": {
+    "unchanged": true,
+    "voice": "voice-04",
+    "tempo": 1.2,
+    "externalCues": 70,
+    "masterSha256": "78cd50abc230e0bfe9ad083ed8751452dd3b8bd71e87ef6e8a531c54f9327f24",
+    "mixSha256": "a85a55fc266da50d920b8f4f100c8f33dc45aee89791fc4cc30e484b8aa78607"
+  },
+  "review": {
+    "capturedRepresentativeNativeStills": 49,
+    "capturedNative2kStills": 1,
+    "capturedTemporalFrames": 36,
+    "detailedNativeScenesReviewed": [
+      "map",
+      "regional",
+      "laboratory",
+      "factory",
+      "home",
+      "fishing",
+      "wreck",
+      "spillway"
+    ],
+    "reducedOverviewReview": "48 representative stills in three 16-up sheets, plus 4 frames from each of 3 temporal strips; 49th still retained in final overview sheet. Not every native frame.",
+    "limitations": [
+      "Historic intermediate coastlines are qualitative reconstructions, not measured per-year shorelines",
+      "Modern borders are contextual, not historic Soviet-era boundaries",
+      "Educational sites and machinery are compressed, not survey/engineering replicas",
+      "Some close/detail shots intentionally crop secondary structures",
+      "No full-length human audio-listening approval claimed",
+      "Software-GL QA is slower than user GPU playback",
+      "Word boundaries are 10 ms acoustic estimates; number/compound display tokens span their spoken expansion"
+    ]
+  },
+  "sourceSnapshot": "preview-source.json; includes delivery/captions-word-timed.json and ui/word-captions.js; captured after the successful browser pass, not claimed as an in-run guard",
+  "nextGate": "Review the current-word highlight and updated live preview; full video export has not started"
+}

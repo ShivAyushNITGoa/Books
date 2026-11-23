@@ -1,10 +1,10 @@
 # The Ocean That Suddenly Started Disappearing
 
-Separate Aral Sea film: **complete 5:10.792 interactive preview build**, **revision 2: 133 shots**,
-**17 scene setups**, the revised voice-04 narration and 70 licensed external SFX cues.
+Separate Aral Sea film: **complete 5:10.792 interactive preview build**, **revision 3: 206 shots**,
+**23 scene setups**, the revised voice-04 narration and 70 licensed external SFX cues.
 **No full video render/export has started.** The updated live preview is the review gate.
 
-**Current revision:** faster multi-view edit; no shot exceeds **2.67 seconds**.
+**Current revision:** dynamic multi-angle edit; no shot exceeds **1.67 seconds**.
 See [REVISION_2.md](REVISION_2.md) and the detailed [source guide](SOURCE_GUIDE.md).
 Carrington's frozen runtime and delivery remain untouched.
 
@@ -25,7 +25,7 @@ GPU playback; no claim of universal real-time 2K performance is made.
 
 ## Visual build
 
-- 133 frame-quantized shots, 42 camera corridors, max 64 frames per shot, adjacent setup changes; faster one-way movement, clean cuts, no repeating orbit/pendulum.
+- 206 frame-quantized shots, 176 camera corridors, max 40 frames (1.67 s) per shot, adjacent setup changes; constant-velocity multi-angle travel, clean cuts, no repeating orbit/pendulum.
 - Nine additional modeled inserts: wreck ribs, factory, river, cotton harvest, dry delta, laboratory, resident home, fishing/net and spillway machinery.
 - Five brief identically registered basin comparisons at **1960, 1975, 1989, 2000, 2014**, intercut with moving basin-detail and regional views.
 - Real 572-point Natural Earth late-1950s shoreline, 13 river features, contemporary boundary context, geographic labels and a 3072×2048 regional atlas. Dated retreat states remain illustrative reconstructions.
@@ -110,7 +110,7 @@ node Animation/projects/aral-sea/tools/browser-check.mjs
 ```
 
 This runs a private ephemeral QA server, not the user-facing live preview. It
-checks every shot start/midpoint/end plus regular samples (489 states in revision 2), ten pixel-identical return seeks, 36 short temporal frames,
+checks every shot start/midpoint/end plus regular samples (708 states in revision 3), ten pixel-identical return seeks, 36 short temporal frames,
 audio-driven playback, both soundtrack sources, acoustic word-highlight caption checks, caption control, all map dates,
 nonfinite transforms, sampled camera containment, and a real native 2K frame.
 See `delivery/revision-2/preview-qa.json` for current results, scope and limits;
@@ -135,7 +135,7 @@ preview and follow the user's next direction before starting an expensive export
 ## Current source / geography build
 
 [Source guide](SOURCE_GUIDE.md) maps every camera, map, scene, mechanism and QA
-file. `delivery/revision-2/shot-plan.json` lists all 133 shots and exact frame
+file. `delivery/revision-2/shot-plan.json` lists all 206 shots and exact frame
 boundaries. `tools/build_geography.py` reproducibly builds the small local dataset
 and atlas from pinned public-domain Git blobs. Raw global inputs stay ignored.
 Install `tools/requirements-geography.txt` before rebuilding; the live preview

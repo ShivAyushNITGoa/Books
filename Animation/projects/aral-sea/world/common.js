@@ -61,3 +61,23 @@ export function flowParticles(parent,paths,count=85){
   for(let k=0;k<3;k++)array[i*3+k]=a[k]+(b[k]-a[k])*u;
  }geometry.attributes.position.needsUpdate=true;}};
 }
+export function barrel(parent,x,z,color=0x7a6a48,scale=1){
+ const g=group(parent,[x,0,z]);
+ const body=new T.Mesh(new T.CylinderGeometry(.34*scale,.34*scale,.8*scale,18),material(color));body.position.y=.4*scale;g.add(body);
+ for(const y of [.22,.45,.68]){const ring=new T.Mesh(new T.TorusGeometry(.345*scale,.03*scale,6,20),material(0x4a3a24));ring.rotation.x=Math.PI/2;ring.position.y=y*scale;g.add(ring);}
+ return g;
+}
+export function windmill(parent,x,z){
+ const g=group(parent,[x,0,z]);
+ box(g,0x8a7a56,[0,.6,0],[2.2,.4,2.2]);
+ for(const sx of [-.8,.8])for(const sz of [-.8,.8])box(g,0x6a5a3e,[sx,1.0,sz],[.2,1.6,.2]);
+ const blades=group(g,[0,2.6,0]);
+ for(let i=0;i<6;i++){const a=i/6*Math.PI*2;segment(blades,0x6a5a3e,[0,0,0],[Math.cos(a)*1.7,Math.sin(a)*1.7,0],.09);}
+ segment(blades,0x5a4a30,[0,0,0],[0,2.4,0],.12);
+ return {group:g,blades};
+}
+export function fence(parent,x0,z0,length,count=14,color=0x8d896e){
+ for(let i=0;i<count;i++){const x=x0+length/2-i*length/(count-1);box(parent,color,[x,0,z0],[.08,2.0,.08]);}
+ segment(parent,color,[x0-length/2,1.0,z0],[x0+length/2,1.0,z0],.04);segment(parent,color,[x0-length/2,1.7,z0],[x0+length/2,1.7,z0],.04);
+}
+

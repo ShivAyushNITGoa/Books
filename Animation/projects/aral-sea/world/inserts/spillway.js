@@ -13,6 +13,10 @@ export function buildSpillway(parent){
  const wheel=handwheel(root,[0,5.5,-.2],.6),drive=gear(root,[1.1,5.5,-.2],.45);
  const chute=box(fixed,0xa0aa91,[0,.45,7],[3.4,.25,12]);chute.rotation.x=.15;
  const stream=water(root,3.1,14,0,7);stream.position.y=.85;stream.rotation.x=-Math.PI/2+.13;
+ // Extra valve housings, a gauge board and a service ladder on the spillway.
+ for(const x of [-4,4]){box(fixed,0x6a6a5a,[x,1.4,0],[1.2,1.6,1]);box(fixed,0x55554a,[x,1.3,0],[1.3,.1,1.1]);}
+ box(fixed,0x7a7a6a,[0,3.4,-3],[2.4,.08,1.4]);for(let i=0;i<4;i++)box(fixed,0x8a8a7a,[-1+i*.6,3.5,-3],[.4,.3,.4]);
+ for(let i=0;i<8;i++)box(fixed,0x8a8a7a,[-2.4,i*.6,-1.6],[.12,.1,.5]);
  const paths=[];for(let i=0;i<17;i++)paths.push([[-1.4+i*.175,1.75,-2],[-1.4+i*.175,1.7,.3],[-1.4+i*.175,.8,7],[-1.4+i*.175,.24,14]]);
  const flow=flowParticles(root,paths,250);batch(fixed);
  const keeper=new Actor(root,{id:'spillway-keeper',color:0x96965c,hat:'police',hair:0x4c4030,route:[[0,-1,0,4.25],[311,-1,0,4.25]],facing:Math.PI,actions:[{start:0,end:311,kind:'work'}]});

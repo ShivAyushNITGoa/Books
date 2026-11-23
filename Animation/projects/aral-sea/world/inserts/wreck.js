@@ -15,6 +15,10 @@ export function buildWreck(parent){
  const anchor=group(fixed,[-4,.25,2]);segment(anchor,0x686a57,[0,0,0],[0,1.3,0],.055);segment(anchor,0x686a57,[-.6,.2,0],[.6,.2,0],.055);for(const s of [-1,1])segment(anchor,0x686a57,[s*.6,.2,0],[s*.7,.55,0],.05);
  for(let i=0;i<18;i++){const link=new T.Mesh(new T.TorusGeometry(.11,.026,6,12),material(0x68624e));link.position.set(-4+i*.14,.05,2+Math.sin(i*.4)*.18);link.rotation.x=i%2?Math.PI/2:0;fixed.add(link);}
  for(let i=0;i<9;i++)box(fixed,0x8f7250,[-4+i*.32,.04,-3+(i%3)*.2],[.21,.08,1.5]);
+ // Extra hull plates, a displaced railing and more deck debris for wreck depth.
+ for(let i=0;i<8;i++)segment(fixed,0x684735,[-2.2,1.65,-3+i*.7],[.2,1.7,-3+i*.7],.03);
+ for(let i=0;i<12;i++){const x=-3.5+Math.sin(i*3.1)*3,z=Math.cos(i*2.7)*3;box(fixed,0x7a5a3e,[x,.05,z],[.3,.1,.6]);}
+ for(let i=0;i<14;i++){const b=ball(fixed,0x8a7a56,[-2+Math.sin(i*4)*2,.1,Math.cos(i*3)*2],.06+(i%3)*.02);}
  batch(fixed);const grit=dust(root,800,73);
  return {root,actors:[],update(t){grit.update(t,.35);return {exposedRibs:12,anchorChainLinks:18,water:0};}};
 }

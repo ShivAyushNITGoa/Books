@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "captionRevision": 1,
   "status": "PASS",
   "fullVideoExportStarted": false,
@@ -18,7 +18,7 @@
   },
   "automated": {
     "tests": 95,
-    "sampledStates": 489,
+    "sampledStates": 708,
     "browserErrors": [],
     "issues": [],
     "pixelIdenticalReturnSeeks": 10,
@@ -99,5 +99,24 @@
     ]
   },
   "sourceSnapshot": "preview-source.json; includes delivery/captions-word-timed.json and ui/word-captions.js; captured after the successful browser pass, not claimed as an in-run guard",
-  "nextGate": "Review the current-word highlight and updated live preview; full video export has not started"
+  "nextGate": "Review the updated live preview; full video export has not started",
+  "shots": 206,
+  "sceneSetups": 23,
+  "maximumShotSeconds": 1.6666666666666856,
+  "maxShotFrames": 40,
+  "cameraCorridors": 176,
+  "cameraTravelSceneUnitsPerSecond": {
+    "minimumMovingShot": 2.769230769230769,
+    "medianMovingShot": 6.83138017548725,
+    "previousMedian": 3.686710828732556,
+    "caveat": "Path travel at constant velocity, not perceived optical speed; scale varies."
+  },
+  "newScenes": [
+    "lock",
+    "pan",
+    "ground-station",
+    "fish-market",
+    "reed-bed",
+    "canal-tree"
+  ]
 }

@@ -34,6 +34,12 @@ export function buildIrrigation(parent,n){
  // Main supply pipe uses the tested rounded-route helper with exact endpoints.
  const route=roundedRoute(T,[[.5,.6,-9],[3,.6,-9],[3,.6,-6],[7,.6,-6]],{bend:.55});
  root.add(new T.Mesh(new T.TubeGeometry(route,50,.12,8,false),material(0x65796d)));
+ // Extra valve pits, a second pipe branch and a field storage tank.
+ for(const z of [-20,0,20]){box(fixed,0x7a7a6a,[-6,.2,z],[1.4,.5,1.4]);box(fixed,0x55554a,[-6,.4,z],[1.5,.1,1.5]);}
+ const route2=roundedRoute(T,[[8,.7,5],[12,.7,5],[12,.7,9]],{bend:.5});
+ root.add(new T.Mesh(new T.TubeGeometry(route2,40,.1,8,false),material(0x65796d)));
+ const tank=new T.Mesh(new T.CylinderGeometry(1.2,1.2,2.4,20),material(0x8a8a7a));tank.position.set(16,1.2,-18);fixed.add(tank);
+ for(let i=0;i<4;i++)segment(fixed,0x5a5a4e,[16+Math.cos(i/4*Math.PI*2)*1.1,.2,-18],[16+Math.cos(i/4*Math.PI*2)*1.1,2.4,-18],.05);
  house(fixed,-12,18,6,0xb5a582);
  const cotton=group(root),rng=(i)=>{const x=Math.sin(i*23.17+1)*43758.545;return x-Math.floor(x);};
  for(let row=0;row<11;row++)for(let j=0;j<17;j++){

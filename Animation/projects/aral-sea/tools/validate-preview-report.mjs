@@ -9,7 +9,7 @@ export function frameIssues(frame){
  if(frame.scene==='harbour'&&['desert-bow','ship-graveyard','no-natural-disaster','sea-became-memory'].includes(frame.beatId)&&!frame.remoteDesert)issues.push({t:frame.t,error:'opening/ending not remote desert'});
  if(frame.issues?.length)issues.push({t:frame.t,issues:frame.issues});
  const c=frame.captionBox;if(c&&(c.rows>2||c.y<585||c.y+c.h>696))issues.push({t:frame.t,error:'caption safe area',box:c});
- if(frame.shotDuration>3+1e-8)issues.push({t:frame.t,error:'shot longer than three seconds'});
+ if(frame.shotDuration>1.666667+1e-8)issues.push({t:frame.t,error:'shot longer than 1.67 seconds'});
  return issues;
 }
 export function validatePreviewReport(report){
@@ -26,7 +26,7 @@ export function validatePreviewReport(report){
  if(JSON.stringify(report.native2k)!=='[2560,1440]')issues.push({error:'native 2K raster'});
  if(JSON.stringify(report.mapYears)!=='[1960,1975,1989,2000,2014]')issues.push({error:'missing comparison year'});
  if(new Set(report.mapViews.map(s=>JSON.stringify([s.camera,s.target]))).size!==1)issues.push({error:'comparison registration'});
- if(report.maxShotSeconds>3+1e-8)issues.push({error:'shot exceeds three seconds'});
+ if(report.maxShotSeconds>1.666667+1e-8)issues.push({error:'shot exceeds 1.67 seconds'});
  return {issues,success:!report.errors.length&&!issues.length};
 }
 async function main(){

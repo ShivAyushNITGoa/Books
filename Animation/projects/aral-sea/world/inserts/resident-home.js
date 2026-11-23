@@ -15,6 +15,10 @@ export function buildResidentHome(parent){
  box(fixed,0x8e7e5d,[4,1,4.8],[3,2,1.8]);box(fixed,0xb09e75,[4,1.1,3.85],[3.2,.28,1.2]);
  for(const x of [2.7,5.3])box(fixed,0x746e54,[x,.4,4.3],[.12,.8,.9]);
  const rug=box(fixed,0x8c7859,[0,.025,0],[5.8,.035,4.6]);for(let j=0;j<10;j++)box(fixed,0xaa9872,[-2.6+j*.58,.05,0],[.12,.02,4.2]);
+ // Extra hanging lamps, a wall clock and a small cabinet for home depth.
+ for(let i=0;i<3;i++){const lamp=new T.Mesh(new T.SphereGeometry(.12,10,8),material(0xf0e6b8));lamp.position.set(-3+i*3,4.3,0);fixed.add(lamp);segment(fixed,0x5a5a4e,[-3+i*3,5.0,0],[-3+i*3,4.4,0],.025);}
+ const wallClock=new T.Mesh(new T.CircleGeometry(.3,24),material(0xe8e0c8));wallClock.position.set(5.8,3.2,-5.7);fixed.add(wallClock);
+ box(fixed,0x7a6a4a,[-5.5,.6,4.5],[1.2,1.2,.6]);box(fixed,0x5a4a30,[-5.5,.5,4.5],[1.25,.1,.65]);
  batch(fixed);const resident=new Actor(root,{id:'home-resident',color:0x7c8f7b,hair:0x4a3b2e,route:[[0,-3,-1],[311,-3,-1]],facing:Math.PI,actions:[{start:0,end:311,kind:'brace'}]});
  // Outside the real window shell, not an opaque screen pasted over the room.
  const haze=dust(root,280,93);return {root,actors:[resident],update(t){resident.update(t);haze.update(t,.15);return {enclosedRoom:true,windowCurtains:6};}};

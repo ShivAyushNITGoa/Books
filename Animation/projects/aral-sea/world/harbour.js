@@ -1,5 +1,5 @@
 import {T,group,box,ball,segment,tube,batch,material,contactShadow} from '../engine/geometry.js';
-import {terrain,house,crate,fish,dust,water,flowParticles} from './common.js';
+import {terrain,house,crate,fish,dust,water,flowParticles,barrel,windmill} from './common.js';
 import {boat} from './boat.js';
 import {Actor} from '../cast/actor.js';
 import {harbourState} from '../direction/timeline.js';
@@ -24,6 +24,11 @@ export function buildHarbour(parent,n){
  // Fence and bollards keep yards apart from open service lane z=7.
  for(let i=0;i<18;i++)box(fixed,0x8d896e,[-18+i*1.9,1.1,19.8],[.08,2.2,.08]);
  segment(fixed,0x98957b,[-18,1.8,19.8],[15,1.8,19.8],.035);
+ // Additional stored barrels, stacked crates and a shore windmill for depth.
+ for(let i=0;i<6;i++)barrel(fixed,-16+(i%3)*1.4,6+Math.floor(i/3)*1.4);
+ for(let i=0;i<4;i++)barrel(fixed,10+(i%2)*1.4,9+Math.floor(i/2)*1.4,0x6a5a3e);
+ for(let i=0;i<5;i++)crate(fixed,-14+i*1.3,1.3,12+(i%2)*.8);
+ const wind=windmill(fixed,-20,20);
  batch(fixed);
  const hullShadow=contactShadow(root,4,.24);hullShadow.position.set(-1,-.06,-2.6);hullShadow.scale.x=.4;
  const hero=boat(root);hero.position.set(-1,0,-2.6);hero.rotation.y=-.08;
@@ -53,6 +58,7 @@ export function buildHarbour(parent,n){
   }
   for(let i=0;i<floatingFish.length;i++){const f=floatingFish[i];f.visible=!!state.recovery;f.position.x=-4+i*.9+Math.sin(t*.7+i)*.65;}
   for(const a of actors){a.root.visible=!remoteDesert&&(a.id==='fisher'||state.working);a.update(t);}
+  wind.blades.rotation.z=t*.12;
   fishGroup.visible=state.working;grit.update(t,wet>.8?.06:.22);
   return {water:wet,working:state.working,boatKeel:hero.position.y,remoteDesert,swimmingFishVisible:floatingFish.filter(f=>f.visible===true).length};
  }};

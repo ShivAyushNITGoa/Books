@@ -1,6 +1,6 @@
-# Revision 2 source guide
+# Revision 3 source guide
 
-This is an executable scene/camera/geographic rebuild, not just a faster player.
+This is an executable scene/camera/geographic rebuild. Revision 3 makes every shot shorter and the whole film more dynamic with fast multi-angle cameras, six new setups and richer detail.
 The audio files and browser playback rate are unchanged.
 
 ## 1. Editorial model and camera depth
@@ -8,21 +8,20 @@ The audio files and browser playback rate are unchanged.
 | File | Responsibility |
 |---|---|
 | `direction/beats.js` | 37 semantic narration beats, linked to the original 76 paragraphs |
-| `direction/timeline.js` | Deterministic 133-shot editor, integer-frame coverage, 64-frame ceiling, setup alternation, semantic water/date state |
-| `direction/lenses.js` | 42 actual camera corridors across 16 moving scene types; eye-in/out, independent aim-in/out and lens angle |
+| `direction/timeline.js` | Deterministic 206-shot editor, integer-frame coverage, 40-frame (1.67 s) ceiling, setup alternation, constant-velocity camera, semantic water/date state |
+| `direction/lenses.js` | 176 actual camera corridors across 22 moving scene types; eye-in/out, independent aim-in/out and lens angle |
 | `delivery/revision-2/shot-plan.json` | Inspectable generated plan: exact start/end frame, beat, site, lens and comparison flag for every shot |
 
-For a beat of `F` frames, the editor makes `ceil(F / 64)` shots and partitions
-its integer frame interval evenly. No 64-frame shot can exceed 2.666667 seconds
+For a beat of `F` frames, the editor makes `ceil(F / 40)` shots and partitions
+its integer frame interval evenly. No 40-frame shot can exceed 1.666667 seconds
 at 24 fps. Beat boundaries are rounded once to the existing final narration's
 frame grid; coverage is contiguous from frame 0 through frame 7,459. There are
 no gaps/overlaps and no browser playbackRate trick.
 
-Motion within each shot uses `v(u) = 0.7u + 0.3u²(3−2u)`. Its derivative is
-positive on the entire interval, so eye and aim move in one direction without
-pendulum reversal or a start/stop at every frame. The smallest average moving
-camera travel is 1.55 scene units/sec; median is 3.69 versus the prior build's
-0.65 for its moving shots. Scene units/scale differ, so this is a path-travel
+Motion within each shot is constant-velocity (`v(u) = u`), so the eye and aim
+travel at one steady speed with no slow zoom settle or pendulum reversal. The
+smallest average moving camera travel is 2.77 scene units/sec; median is 6.83,
+versus the prior build's 3.69. Scene units/scale differ, so this is a path-travel
 metric, not a promise of a particular perceived optical-speed multiplier.
 Small visit-index corridor offsets add viewpoints without random state. Clean
 cuts replace repeated dark dips. Interior corridors stay inside full room shells.
@@ -94,7 +93,8 @@ accumulate water, pose, conveyor or particle state.
 `world/details/architecture.js` supplies complete floor/wall/ceiling/window
 shells, framed atlases, shelves and leg-supported work surfaces.
 `world/details/machinery.js` supplies built-up pumps, cooling fins, multi-spoke
-handwheels, gear teeth and woven baskets. These are reusable physical assemblies,
+handwheels, gear teeth and woven baskets. `world/common.js` adds barrels,
+windmills and fences reused across scenes for extra depth. These are reusable physical assemblies,
 not screen-space icons. Existing harbour, cotton/canal complex, settlement,
 dam and orbital models remain and are intercut with these inserts.
 
