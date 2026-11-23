@@ -2,6 +2,7 @@ import * as THREE from '/vendor/three.module.js';
 import {buildWorld} from './world3d.js';
 import {createStaging,updateStaging} from './staging3d.js';
 import {compileCoverage,findCoverage,cameraPose} from './cinematography.js';
+import {createEffects,drawVisualEffects} from './effects.js';
 
 await document.fonts.load('700 28px NotoDeva');
 const response=await fetch('./audio-timing.json');if(!response.ok)throw Error('Narration timing unavailable');
@@ -24,26 +25,26 @@ const entries=shots.map((shot,index)=>{
  element.addEventListener('click',()=>{audio.currentTime=shot.start;seek.value=shot.start;paint(shot.start)});return element;
 });
 document.querySelector('#shotHeading').textContent=`${shots.length} camera setups`;
-let active=-1,dragging=false,sfxOn=false,audioContext;
+let active=-1,dragging=false,sfxOn=true;const effects=createEffects(shots);
 const fxButton=document.querySelector('#effects');
-fxButton.addEventListener('click',async()=>{sfxOn=!sfxOn;fxButton.textContent=sfxOn?'SFX on':'SFX off';fxButton.setAttribute('aria-pressed',String(sfxOn));if(sfxOn){audioContext??=new AudioContext();await audioContext.resume()}});
-// Very quiet synthesized cut accents, never triggered while seeking or paused.
-function cutSound(shot){if(!sfxOn||audio.paused||!audioContext)return;const now=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=shot.angle?'sine':'triangle';osc.frequency.setValueAtTime(shot.angle?480:230,now);osc.frequency.exponentialRampToValueAtTime(shot.angle?310:140,now+.085);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.012,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.11);osc.connect(gain).connect(audioContext.destination);osc.start(now);osc.stop(now+.12)}
+fxButton.addEventListener('click',async()=>{sfxOn=!sfxOn;effects.setEnabled(sfxOn);fxButton.textContent=sfxOn?'SFX on':'SFX off';fxButton.setAttribute('aria-pressed',String(sfxOn));if(sfxOn&&!audio.paused)await effects.unlock()});
 function caption(text,alpha){if(!text)return;ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='#201d20e8';ctx.beginPath();ctx.roundRect(25,810,490,76,10);ctx.fill();ctx.font='700 25px NotoDeva, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f7ecda';ctx.fillText(text,270,849,448);ctx.restore()}
 function paint(time){
  const t=Math.min(Math.max(0,time),manifest.duration-.00001),shot=findCoverage(shots,t),index=shots.indexOf(shot);
- updateStaging(stage,shot,t);for(const [name,set] of Object.entries(scene.userData.sets))set.visible=name===shot.place;const pose=cameraPose(shot,t);camera.position.set(...pose.position);camera.lookAt(...pose.target);camera.updateMatrixWorld();
+ const pose=cameraPose(shot,t);updateStaging(stage,shot,t,pose.angle);for(const [name,set] of Object.entries(scene.userData.sets))set.visible=name===shot.place;camera.position.set(...pose.position);camera.lookAt(...pose.target);camera.updateMatrixWorld();
  renderer.render(scene,camera);
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(renderer.domElement,0,0);
  ctx.setTransform(scale,0,0,scale,0,0);
  const vignette=ctx.createRadialGradient(270,470,230,270,470,650);vignette.addColorStop(0,'#100e1200');vignette.addColorStop(1,'#100d1770');ctx.fillStyle=vignette;ctx.fillRect(0,0,540,960);
+ drawVisualEffects(ctx,shot,t);
  const alpha=Math.min(1,(t-shot.beatStart)/.3,(shot.beatEnd-t)/.3);caption(shot.overlay,Math.max(0,alpha));
  const cutTime=t-shot.start;if(cutTime<.12&&index>0){ctx.fillStyle=`rgba(255,232,199,${.12*(1-cutTime/.12)})`;ctx.fillRect(0,0,540,960)}
- if(index!==active){cutSound(shot);if(active>=0)entries[active].classList.remove('active');entries[index].classList.add('active');active=index;status.textContent=`${shot.title} · ${shot.note}`}
+ if(index!==active){if(active>=0)entries[active].classList.remove('active');entries[index].classList.add('active');active=index;status.textContent=`${shot.title} · ${shot.note}`}
  seek.value=t;clock.textContent=`${format(t)} / ${format(manifest.duration)}`;
 }
 seek.addEventListener('input',()=>{dragging=true;paint(Number(seek.value))});seek.addEventListener('change',()=>{audio.currentTime=Number(seek.value);dragging=false});
-button.addEventListener('click',async()=>{if(audio.paused){try{await audio.play()}catch(e){status.textContent='Audio unavailable: '+e.message;status.classList.add('error')}}else audio.pause()});
+button.addEventListener('click',async()=>{if(audio.paused){try{if(sfxOn)await effects.unlock();effects.reset(audio.currentTime);await audio.play()}catch(e){status.textContent='Audio unavailable: '+e.message;status.classList.add('error')}}else audio.pause()});
+audio.addEventListener('seeking',()=>effects.reset());audio.addEventListener('seeked',()=>effects.reset(audio.currentTime));
 audio.addEventListener('play',()=>button.textContent='Pause');audio.addEventListener('pause',()=>button.textContent='Play');audio.addEventListener('error',()=>{status.textContent='Preview audio is missing or cannot be loaded.';status.classList.add('error')});audio.addEventListener('ended',()=>{button.textContent='Play';paint(manifest.duration-.001)});
-let last=0;function tick(now){if(!audio.paused&&!dragging&&now-last>50){paint(audio.currentTime);last=now}requestAnimationFrame(tick)}
-paint(0);requestAnimationFrame(tick);window.quietPreview={paint,shots,manifest,scene,camera};window.ready=true;
+let last=0;function tick(now){if(!audio.paused&&!dragging&&now-last>50){effects.advance(audio.currentTime);paint(audio.currentTime);last=now}requestAnimationFrame(tick)}
+paint(0);requestAnimationFrame(tick);window.quietPreview={paint,shots,manifest,scene,camera,effects};window.ready=true;

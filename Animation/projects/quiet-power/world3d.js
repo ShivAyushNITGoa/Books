@@ -11,12 +11,15 @@ const colors={ink:0x27282b,metal:0x35383b,gold:0xc39b67,paper:0xe6d3b4,
  slate:0x53686b,wine:0x6f4a51,olive:0x7b8869,wood:0x936f53,cream:0xd3bda0};
 const cache=new Map();
 function mat(color,roughness=.87){let k=String(color)+roughness;if(!cache.has(k))cache.set(k,new THREE.MeshStandardMaterial({color,roughness,metalness:0}));return cache.get(k)}
-function box(parent,x,y,z,w,h,d,color){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+const edgeMaterial=new THREE.LineBasicMaterial({color:0x302721,transparent:true,opacity:.7,toneMapped:false});
+function box(parent,x,y,z,w,h,d,color){let geometry=new THREE.BoxGeometry(w,h,d);let m=new THREE.Mesh(geometry,mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);
+ // Draw architectural ink outlines on substantial objects, but not tiny tile lines.
+ if(Math.min(w,h,d)>.075&&Math.max(w,h,d)<20){m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry),edgeMaterial))}return m}
 function cyl(parent,x,y,z,r,h,color,segments=12){let m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,segments),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function sphere(parent,x,y,z,r,color){let m=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),mat(color));m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
 function framedPanel(parent,x,y,z,w,h,color){box(parent,x,y,z,w+.14,h+.14,.12,colors.ink);box(parent,x,y,z+.08,w,h,.06,color)}
 function window3(parent,x,y,z,w,h){
- framedPanel(parent,x,y,z,w,h,0xa8b7ab);
+ framedPanel(parent,x,y,z,w,h,0xb5dce8);
  // Depth behind panes gives a visible skyline rather than a painted window.
  for(let i=0;i<5;i++){
   const bx=x-w*.43+i*w*.21,bh=.45+(i%3)*.25;
@@ -42,7 +45,7 @@ function shelf(parent,x,y,z){
  box(parent,x,y,z,2.7,2.6,.28,0x453a37);
  for(let j=0;j<3;j++){
   box(parent,x,y-1+j*.85,z+.18,2.6,.09,.5,colors.wood);
-  for(let i=0;i<8;i++){const h=.35+(i%3)*.12;box(parent,x-1.07+i*.3,y-.92+j*.85+h/2,z+.22,.21,h,.25,[0xa77d5e,0x82937b,0xc2a06e,0x6b8584][i%4])}
+  for(let i=0;i<8;i++){const h=.35+(i%3)*.12;box(parent,x-1.07+i*.3,y-.92+j*.85+h/2,z+.22,.21,h,.25,[0xe39b74,0x7cb6ac,0xf1cc78,0x7298be][i%4])}
  }
 }
 function tiledFloor(g,w,d,color){
@@ -63,9 +66,9 @@ function board(g,x,y,z){
 function room(scene,place,color){
  const [x,z]=LOCATIONS[place],g=new THREE.Group();g.position.set(x,0,z);scene.add(g);tiledFloor(g,12,10,0x947c66);walls(g,color);return g;
 }
-function buildOffice(scene){let g=room(scene,'office',0x586c6c);window3(g,-3.4,2.7,-4.85,3.1,2.5);window3(g,3.4,2.7,-4.85,3.1,2.5);framedPanel(g,0,3,-4.82,1.5,1.4,colors.paper);table(g,0,-.9,3.7,1.35);chair(g,-1.9,-.8);chair(g,1.9,-.8);shelf(g,4.65,1.65,-4.7);plant(g,-5,-3.6,.8);lamp(g,-2,-1);lamp(g,2,-1);door(g,-5.1,1.75,-4.81)}
-function buildMeeting(scene){let g=room(scene,'meeting',0x71555b);window3(g,-3.7,2.75,-4.85,2.5,2.4);board(g,1.8,2.7,-4.8);table(g,0,-.4,4.3,1.6);chair(g,-2.2,-.5);chair(g,2.2,-.5);chair(g,0,-2);plant(g,5,-3.5,.85);lamp(g,-2,-1);lamp(g,2,-1);door(g,-5.05,1.75,-4.82)}
-function buildStudio(scene){let g=room(scene,'studio',0x73716e);window3(g,-3.7,2.7,-4.85,3.5,2.5);board(g,2.35,2.65,-4.8);table(g,0,-.85,4.2,1.3);box(g,0,1.85,-1,1.8,1.15,.13,colors.ink);box(g,0,1.85,-.9,1.65,1,.05,0x93a8a0);shelf(g,4.9,1.7,-4.7);plant(g,-5,-3.3,.7);lamp(g,0,-1);door(g,-5.1,1.75,-4.81)}
+function buildOffice(scene){let g=room(scene,'office',0x66969e);window3(g,-3.4,2.7,-4.85,3.1,2.5);window3(g,3.4,2.7,-4.85,3.1,2.5);framedPanel(g,0,3,-4.82,1.5,1.4,colors.paper);table(g,0,-.9,3.7,1.35);chair(g,-1.9,-.8);chair(g,1.9,-.8);shelf(g,4.65,1.65,-4.7);plant(g,-5,-3.6,.8);lamp(g,-2,-1);lamp(g,2,-1);door(g,-5.1,1.75,-4.81)}
+function buildMeeting(scene){let g=room(scene,'meeting',0xb87973);window3(g,-3.7,2.75,-4.85,2.5,2.4);board(g,1.8,2.7,-4.8);table(g,0,-.4,4.3,1.6);chair(g,-2.2,-.5);chair(g,2.2,-.5);chair(g,0,-2);plant(g,5,-3.5,.85);lamp(g,-2,-1);lamp(g,2,-1);door(g,-5.05,1.75,-4.82)}
+function buildStudio(scene){let g=room(scene,'studio',0x8aa1a1);window3(g,-3.7,2.7,-4.85,3.5,2.5);board(g,2.35,2.65,-4.8);table(g,0,-.85,4.2,1.3);box(g,0,1.85,-1,1.8,1.15,.13,colors.ink);box(g,0,1.85,-.9,1.65,1,.05,0x93a8a0);shelf(g,4.9,1.7,-4.7);plant(g,-5,-3.3,.7);lamp(g,0,-1);door(g,-5.1,1.75,-4.81)}
 function buildCorridor(scene){
  const [x,z]=LOCATIONS.corridor,g=new THREE.Group();g.position.set(x,0,z);scene.add(g);tiledFloor(g,40,8,0x9a866e);
  box(g,0,4.5,-4,40,9,.2,0x53656a);box(g,0,2.65,-3.86,40,.1,.08,colors.gold);
@@ -79,12 +82,12 @@ function buildOutdoor(scene,place){
  tiledFloor(g,12,11,place==='home'?0x987e6d:0xa5947a);
  if(place==='courtyard'){
   // The shared glazed facade connects this outdoor space to the office complex.
-  box(g,0,4.5,-5.3,40,9,.2,0x647b78);window3(g,-3,2.8,-5.15,4,3);window3(g,3,2.8,-5.15,4,3);box(g,0,2.65,-5.02,12,.1,.1,colors.gold);
+  box(g,0,4.5,-5.3,40,9,.2,0x82a99b);window3(g,-3,2.8,-5.15,4,3);window3(g,3,2.8,-5.15,4,3);box(g,0,2.65,-5.02,12,.1,.1,colors.gold);
   bench(g,3.3,-2.8);tree(g,-4.6,-2.5,1.1);plant(g,4.8,2,.8);
  }else if(place==='atrium'){
-  walls(g,0x718a7d,12,10);window3(g,-3.2,2.7,-4.85,3.7,2.6);window3(g,3.2,2.7,-4.85,3.7,2.6);tree(g,-4.3,-2.8,.9);tree(g,4.3,-2.8,.9);bench(g,0,-2.8);
+  walls(g,0x94b392,12,10);window3(g,-3.2,2.7,-4.85,3.7,2.6);window3(g,3.2,2.7,-4.85,3.7,2.6);tree(g,-4.3,-2.8,.9);tree(g,4.3,-2.8,.9);bench(g,0,-2.8);
  }else{
-  walls(g,0x744e54,12,10);window3(g,-3.5,2.7,-4.85,3.5,2.5);framedPanel(g,2.3,2.8,-4.8,2.2,1.5,0xb69a7e);
+  walls(g,0xc78a7a,12,10);window3(g,-3.5,2.7,-4.85,3.5,2.5);framedPanel(g,2.3,2.8,-4.8,2.2,1.5,0xb69a7e);
   // Sofa in a home rather than another copy of the office.
   box(g,0,.65,-2.5,4,.75,1.3,0x73554a);box(g,0,1.25,-3.03,4,1.2,.3,0xa07c6b);table(g,0,1.8,2.4,1);plant(g,4.9,-3.4,.75);lamp(g,-3,-1);
  }

@@ -26,12 +26,16 @@ try{
  await page.locator('.shot').nth(10).click();
  const jumped=await page.evaluate(()=>({time:document.querySelector('audio').currentTime,expected:window.quietPreview.shots[10].start,active:document.querySelectorAll('.shot.active').length}));
  assert(Math.abs(jumped.time-jumped.expected)<.2);assert.equal(jumped.active,1);
- assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'false');
- await page.locator('#effects').click();assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'true');
  await page.locator('#play').click();await page.waitForFunction(()=>!document.querySelector('audio').paused,{}, {timeout:15000});
- await page.waitForTimeout(300);await page.locator('#play').click();assert(await page.evaluate(()=>document.querySelector('audio').paused));
+ await page.waitForTimeout(1200);assert((await page.evaluate(()=>window.quietPreview.effects.triggered))>0);
  await page.locator('#effects').click();assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'false');
+ const muted=await page.evaluate(()=>{const fx=window.quietPreview.effects,before=fx.triggered;fx.reset(0);fx.advance(.2);return [before,fx.triggered]});assert.equal(muted[0],muted[1]);
+ await page.locator('#play').click();assert(await page.evaluate(()=>document.querySelector('audio').paused));
+ await page.locator('#effects').click();assert.equal(await page.locator('#effects').getAttribute('aria-pressed'),'true');
  const spatial=await page.evaluate(()=>{const p=window.quietPreview;const positions=[];for(const s of p.shots.slice(0,2)){p.paint((s.start+s.endTime)/2);positions.push(p.camera.position.toArray())}return {positions,setCount:Object.keys(p.scene.userData.sets).length}});
  assert.equal(spatial.setCount,7);assert(Math.abs(spatial.positions[0][0]-spatial.positions[1][0])>1);
+ const noReplay=await page.evaluate(()=>{const fx=window.quietPreview.effects,before=fx.triggered;fx.reset(0);fx.advance(100);return [before,fx.triggered]});assert.equal(noReplay[0],noReplay[1]);
+ await page.setViewportSize({width:390,height:844});const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);
  assert.deepEqual(errors,[]);console.log(JSON.stringify({...info,jump:jumped,browserErrors:errors,stills:count},null,2));
 }finally{await browser?.close();await server.close()}

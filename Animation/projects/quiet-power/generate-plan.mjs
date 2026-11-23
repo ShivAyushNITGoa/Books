@@ -12,9 +12,9 @@ The hook contrasts unfiltered self-justification with a listener whose contribut
 
 ## Cast and staging
 
-- **A:** charcoal-accent stick figure with short black hair, an expressive quick speaker. He is not a villain; he is learning to pause and set limits.
-- **B:** olive-accent stick figure, short dark hair and stubble; listens and later contributes the solution.
-- **C:** terracotta-accent stick figure, a coworker who gives the office a visible reaction and dialogue partner. Characters remain simplified stick figures throughout.
+- **A:** coral-shirt stick figure with side-swept hair and large eyes, an expressive quick speaker. He is not a villain; he is learning to pause and set limits.
+- **B:** blue-shirt stick figure with short dark hair, tie and subtle stubble; listens and later contributes the solution.
+- **C:** yellow-shirt stick figure with a bun and round glasses, a coworker who gives the office a visible reaction and dialogue partner. Characters remain simplified stick figures throughout.
 - The Hindi VO is narration. Character mouth movements are procedural acting, not word- or phoneme-synchronized dialogue. Bubble lines do not assert additional spoken text.
 
 ## Connected world
@@ -23,11 +23,11 @@ The office, meeting room and studio are separate work spaces linked by a corrido
 
 ## Camera and depth
 
-The 26 editorial beats in \`storyboard.js\` each receive two moving perspective setups in \`cinematography.js\`, for 52 hard-cut setups. The camera translates in real 3D, including oblique and near-profile views. Characters are articulated 3D meshes, and rooms, furniture and props are modeled geometry rather than flat character planes. The style stays simplified and graphic. Only the current set is shown per shot to avoid foreground obstruction; this is an editorial preview, not a continuous free-roaming walkthrough. Captions are drawn inside the 720×1280 frame. Camera blocking is procedural and needs creative review; no final video has been rendered.
+The 26 editorial beats in \`storyboard.js\` each receive two moving perspective setups in \`cinematography.js\`, for 52 hard-cut setups. The camera translates in real 3D, including oblique and near-profile views. Characters are articulated 3D meshes, and rooms, furniture and props are modeled geometry rather than flat character planes. The reference-inspired treatment uses white faces, flat colors, ink-like outlines, oversized expressive eyes and small clothed bodies. Heads turn partly toward the camera to keep expressions readable without replacing the three-dimensional meshes with billboards. Only the current set is shown per shot to avoid foreground obstruction; this is an editorial preview, not a continuous free-roaming walkthrough. Captions are drawn inside the 720×1280 frame. Camera blocking is procedural and needs creative review; no final video has been rendered.
 
 ## Audio and editorial timing
 
-Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is ${manifest.duration.toFixed(3)} seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, brief cut flashes and optional quiet synthesized cut accents. SFX are off by default and can be switched on; no music or polished sound mix is included. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
+Voice selection: the user's chosen Hindi voice, voice-07. Nine separately generated source clips are pitch-preservingly sped to 1.15× and joined with 120 ms gaps. The master is ${manifest.duration.toFixed(3)} seconds. Clip boundaries are measured from the actual audio; the shot subdivisions within each clip are editorial estimates and have **not** been word-aligned or manually audited against every word. The user can scrub and request changes before a full render. The preview includes visual speech cards, a plan graphic with animated sparks, cut flashes and hand-drawn-style action accents. Quiet synthesized pops, swishes, chimes, notifications and steps follow approximate editorial cues. SFX are on by default and may be muted; there is no music or polished sound mix. It ends on the listener, echoing the opening idea; this is not a verified seamless audio or frame loop.
 
 ## Coverage shot list
 

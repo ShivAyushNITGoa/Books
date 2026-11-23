@@ -24,7 +24,7 @@ export function createStaging(scene){
  }
  return stage;
 }
-export function updateStaging(stage,shot,t){
+export function updateStaging(stage,shot,t,viewAngle=0){
  for(const item of Object.values(stage))item.group.visible=false;
  const s=stage[shot.place];s.group.visible=true;
  const duration=shot.beatEnd-shot.beatStart,p=Math.max(0,Math.min(1,(t-shot.beatStart)/duration));
@@ -40,10 +40,10 @@ export function updateStaging(stage,shot,t){
  s.C.position.set(0,0,-1.9);s.C.scale.setScalar(.9);
  s.A.rotation.y=.15;s.B.rotation.y=-.15;s.C.rotation.y=.1;
  poseFigure(s.A,{time:t,talk:['hook','overExplain','listen','noise','meeting','interrupt','meetingListen','homeTalk'].includes(a),sit:seated,
-  phone:a==='reply'||a==='boundary',walking:a==='boundary'&&p>.3,thinking:soloA&&a==='think',look:1});
+  phone:a==='reply'||a==='boundary',walking:a==='boundary'&&p>.3,thinking:soloA&&a==='think',look:1,viewAngle:viewAngle-.15});
  poseFigure(s.B,{time:t,talk:['solution','agree','balance','clearAnswer'].includes(a),listen:['listen','meetingListen'].includes(a),sit:seated,
-  pointing:['solution','agree','clearAnswer','clarity','boundary'].includes(a),phone:a==='pause'||a==='homeTalk',walking:a==='think'||a==='pause',thinking:a==='think',look:-1});
- poseFigure(s.C,{time:t,talk:a==='interrupt'&&p<.25,sit:false,listen:true,look:1});
+  pointing:['solution','agree','clearAnswer','clarity','boundary'].includes(a),phone:a==='pause'||a==='homeTalk',walking:a==='think'||a==='pause',thinking:a==='think',look:-1,viewAngle:viewAngle+.15});
+ poseFigure(s.C,{time:t,talk:a==='interrupt'&&p<.25,sit:false,listen:true,look:1,viewAngle:viewAngle-.1});
  for(const bubble of s.bubbles)bubble.visible=false;
  const noisy=['hook','overExplain','noise','interrupt','reply'].includes(a);
  if(noisy){
