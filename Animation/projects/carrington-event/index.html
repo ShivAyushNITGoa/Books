@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Carrington Event — landscape film</title>
+<style>
+@font-face{font-family:Film;src:url('../../engine/fonts/Inter.ttf');font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#081524;color:#d9e7ec;font:14px Film,system-ui;min-height:100vh;display:grid;place-items:center}
+main{width:min(100%,1440px)}canvas{width:100%;height:auto;display:block;aspect-ratio:16/9}nav{display:flex;gap:12px;align-items:center;padding:16px;background:#14283b}
+button{background:#24475b;color:#f8e3bf;border:1px solid #688fa1;border-radius:6px;padding:9px 16px;cursor:pointer}input{flex:1;min-width:20px;accent-color:#f0c185}small{display:block;line-height:1.7;padding:14px 18px;color:#9fb8c7}a{color:#f0c185}:focus-visible{outline:3px solid #f0c185}
+</style></head><body><main>
+<canvas id="film" aria-label="Narrated 16 by 9 dimensional cartoon film about the Carrington Event"></canvas>
+<nav aria-label="Film playback"><button id="play">Play</button><input id="seek" type="range" min="0" max="271.708333" step=".01" value="0" aria-label="Film timeline"><button id="cc" aria-label="Toggle captions">CC</button><span id="clock">0:00</span></nav>
+<small>Native landscape · Approved voice at 1.25× · Connected geography · Individually authored camera routes<br>Historical reconstructions and conditional modern risks, with intentionally compressed scales.<br><a href="DIRECTION.md">Production direction</a> · <a href="ACCURACY.md">Historical / physical accuracy</a></small>
+<audio id="vo" src="delivery/voiceover.flac" preload="metadata"></audio>
+</main><script type="module" src="film.js"></script></body></html>
