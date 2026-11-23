@@ -1,7 +1,7 @@
 {
   "file": "bulbous-bow-narrated-720p.mp4",
-  "sha256": "7056bbeea7c3dbd337a4f29d6fb1a45bf2c1467da2ae7ce7202b8bffcf862ce3",
-  "bytes": 48070617,
+  "sha256": "21a9f165f6b40f37d9a5afb5e3a2038340c369ed40353fc6bc7849dca93e0717",
+  "bytes": 49538494,
   "title": "Why Ships Have a Strange Bulge Under Their Nose",
   "durationSeconds": 171.04167,
   "frames": 4105,
@@ -21,19 +21,19 @@
     {
       "time": 79,
       "feature": "bulb cutaway",
-      "visibleFeaturePixels": 6036,
+      "visibleFeaturePixels": 3996,
       "passed": true
     },
     {
       "time": 172,
       "feature": "tow model",
-      "visibleFeaturePixels": 10428,
+      "visibleFeaturePixels": 10447,
       "passed": true
     }
   ],
   "encodedFloorTemporalCheck": {
     "sampledPoses": 28,
-    "visiblePoints": 446,
+    "visiblePoints": 378,
     "badPixels": 0
   },
   "scriptWords": 568,
@@ -43,17 +43,17 @@
     "frames": 4926,
     "issues": [],
     "settledBounds": [],
-    "maximumOrientationStep": 2.4990216849375853,
-    "maximumPositionStep": 8.683635116823607,
-    "minimumTerrainClearance": 10.150000000000002,
+    "maximumOrientationStep": 1.8996526667309126,
+    "maximumPositionStep": 8.159922446570755,
+    "minimumTerrainClearance": 10.15193768082828,
     "bearingRanges": {
-      "dock": 16.487356852134234,
-      "underway": 24.000527812849885,
-      "ending": 21.235144086316883
+      "dock": 18.964130229269024,
+      "underway": 81.39552461300048,
+      "ending": 33.11442449020356
     },
     "repeatedOrbits": false
   },
-  "cameraTraceSha256": "1989b5b4d2fb87b6ee5cab74c27b807203688d0f94a729f9fbb2936cb1fcbbb7",
+  "cameraTraceSha256": "e1cabe77dd4dc5298013bd42b08b74cf9e91b88310780499868c085880ed788e",
   "renderAssembly": "Full deterministic export",
   "captions": {
     "count": 83,
@@ -400,7 +400,7 @@
     "fullSizeShips": 2,
     "miniatureModels": 3,
     "fullSizeShipsIndoors": 0,
-    "bulbWidthMeters": 3.1934869292323307,
+    "bulbWidthMeters": 3.757457629454418,
     "bulbProjectionBeyondStemMeters": 6,
     "hullSkinComponents": 1,
     "separateBulbMeshes": 0,
@@ -422,28 +422,28 @@
     "checks": "All 4926 authored narration-time poses (4105 delivered frames at 1.2x), complete encoded-file decode and representative visual samples"
   },
   "sourceSha256": {
-    "film.js": "264315e5eba1d3bfe2dc2740beb8dc6f640ecf38e3d528fd2dc2cee3abb26ad4",
+    "film.js": "cad363d5277b4b742be21b1fa2250c2030e182d88fed030a04cf6e73f5f9459a",
     "index.html": "95abb60d8aa8ccd73a4a6b33625b1fa8fb7815670974640aba12c3d294c361c5",
     "narration.json": "e54f20035e2cb8121306047f66af94e199faf5695d245b7ab65cdf39d33eca3f",
     "script.txt": "217ed69b712a1a80db0385c4d0f0c260d1049ec663e0ff5a2c06d1eec48c6f76",
-    "world.js": "bb04a56eca776579fbadc80192e016683f8ae5c23e8e82a8f7601a4d5226a6fe",
+    "world.js": "3fcd214b4d488f5da2cc5e2ebde0da8640c0a3a94f96f574d7f4d690437e91fb",
     "speed.js": "886cb86553096d5ee88118a976b689efab779c89da5d91bbe0af40eb091d893d",
     "assets/drawing.js": "e748b14b3d7688c46777481a362d9f5957c077c01df91c88661886bd2cb19841",
-    "assets/ship.js": "8968fb51a9b75edc9e75b6c92e2eb8fdf372c7c46ab805d0c075c6fd4e0a1f6b",
+    "assets/ship.js": "a995ab043f98cfa2f076cbef1feaf0e42d546cfadf38683aae4d1819dbe091ac",
     "audio/amplitude.json": "5dcc8d322c84385999ebaf55ea95d70b9043174c752c787ba61688d8141ad090",
     "audio/takes.json": "602af19ef1cbf62985ef0ac72d71abd7d460a597e83a8e6a2e1faa370a57b9f8",
     "audio/foley.json": "5810e2ceed09e1305f0a4046946b7da907049d79d8890e6d6e571dac23d4f836",
-    "direction/camera.js": "6d1127e5bae2d0efdbb8449e3a3378d2b40df1911dd5411913395643d92909f2",
-    "direction/choreography.js": "40c0529a3da5d04a707f5a0654124bc12bafa4dee096cc369c9b2d79d8082727",
+    "direction/camera.js": "e50fe2177429c9fab84505a297e53bf9537c32244026ed4039bb939ef9ccb09b",
+    "direction/choreography.js": "350454d0e89c9b436ac9b9cc35ed14da21badce2660293fc0ae9b99e99a0a84e",
     "direction/math.js": "217874bc9d3ac4cd96e4fd2595ec6f9cd0398308bcee86263ea8a4a53761e5c6",
     "direction/motion.js": "22ef7d3917d6609b63453decf54f6e892826dbcb0bc9e1325c1a5044b14a9f62",
     "direction/timing.js": "7438382e6d0afb492211d88db27f4841fea68493c540ee0a4f2a3beee1f0817c",
     "environment/atmosphere.js": "801a153d5deb3ee353b9e5243bd727cc8023bb2b313d300c0234103012e4e9cc",
-    "environment/facilities.js": "cdd10a2434897fe61e775cb4628d41c125d12f454ded60b5c5d0504980e7309f",
+    "environment/facilities.js": "dd64806cd7334fd06912e98c57fd8ebf056b7ecc17e2af00bb7a4ec1d3eddee1",
     "environment/geography.js": "0663b0eb89b927e3e442ec927c101e40eaf2ad1f3317621e2509cd438adb79aa",
     "environment/waves.js": "9b013903d5d6d7cb9f4eba5b171694e6fbbfd982b5f6f513e3af08a0f508a21c",
     "tests/browser.mjs": "210bb1081800d48c8d48104c316f1d4ebb8943faed0351bca17986180665bf36",
-    "tests/production.test.mjs": "f621968ddd8804a658a2df101e2244af77fed58f9ddd6ecf140b881880d3b0e9",
+    "tests/production.test.mjs": "3b8a8639a0f998aa18e6072801d405f200b0ae0a9b98ad36738c52784c1f3a46",
     "tools/assemble_review_fixes.py": "d8dd8a980b480711a68aa499ff25740e7c2fa0eb1aa239c7e8fbc213589d84ee",
     "tools/finish.py": "5b661fa84d73452bbe0a7cb464f3027510b167838a2517080fe3026b13ab69f4",
     "tools/prepare_audio.py": "1ab767e663a5d077895096bd8639741ce41c1497db047c8372e7a40c492fd4c1",
