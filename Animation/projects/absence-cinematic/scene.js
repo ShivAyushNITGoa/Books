@@ -1,6 +1,8 @@
 /* Reference-informed storybook stickfigure animation: layered canvas, perspective sets and editorial cuts. */
 import {drawRoomDetails, drawScarcityLab} from './world-details.js';
 import {shotFor, foreground, grade} from './direction.js';
+import {drawStickFigure} from './stick-figures.js';
+import {openingA, openingB, noticingB, texting, handoff, boundaryA, listeningB} from './acting.js';
 const canvas=document.querySelector('#c');canvas.width=1080;canvas.height=1920;
 const c=canvas.getContext('2d',{alpha:false});
 await document.fonts.load('700 32px NotoDeva');await document.fonts.ready;
@@ -13,56 +15,9 @@ function C(x,y,r,color){E(x,y,r,r,color)}
 function L(x,y,X,Y,color=P.line,w=3){c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
 function poly(points,color){c.fillStyle=color;c.beginPath();c.moveTo(...points[0]);for(let i=1;i<points.length;i++)c.lineTo(...points[i]);c.closePath();c.fill()}
 function curve(points,color,w){c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(...points[0]);for(let i=1;i<points.length;i++)c.lineTo(...points[i]);c.stroke()}
-// One rig for every appearance: A (clean-shaven charcoal) and B (stubble olive).
-// Coordinates are relative to hip; hand endpoints are exposed to scene-level choreography.
+// All shots use the same articulated stick-figure rig and shared prop painters.
 function person(x,y,who,opt={}){
- c.save();c.translate(x,y);let sc=opt.scale||1;c.scale(sc,sc);if(opt.flip)c.scale(-1,1);
- const A=who==='A',ink='#19191c',shirt=A?'#414c50':'#85825b';
- let phase=opt.walk||0,sw=Math.sin(phase)*(opt.moving?22:0),sit=typeof opt.sit==='number'?clamp(opt.sit):(opt.sit?1:0);
- E(0,5,44,7,'#15131b55');
- // Lower the upper body onto the seat but keep the feet planted on the floor.
- let seatDrop=18*sit,stepBounce=opt.moving?Math.abs(Math.sin(phase))*2:0;
- c.translate(0,seatDrop-stepBounce);
- const lk=[mix(-13+sw,9,sit),mix(-45,-72,sit)],lf=[mix(-17+sw,9,sit),-3-seatDrop+stepBounce],rk=[mix(13-sw,38,sit),mix(-45,-72,sit)],rf=[mix(17-sw,38,sit),-3-seatDrop+stepBounce];
- // Simple flexible black stick limbs and oval shoes, as in the reference.
- curve([[-11,-99],lk,lf],ink,18);curve([[11,-99],rk,rf],ink,18);curve([[-11,-99],lk,lf],A?'#30363a':'#44483c',13);curve([[11,-99],rk,rf],A?'#343b3e':'#4a4d40',13);E(lf[0]-4,lf[1],15,7,ink);E(rf[0]+4,rf[1],15,7,ink);E(lf[0]-5,lf[1]-1.5,8,2,A?'#56585b':'#6f6852');E(rf[0]+3,rf[1]-1.5,8,2,A?'#56585b':'#6f6852');
- // A rounded, tapered shirt and oval hem give the reference's compact costume silhouette.
- let cloth=c.createLinearGradient(-33,-160,34,-160);cloth.addColorStop(0,A?'#283136':'#555a3a');cloth.addColorStop(.34,A?'#586a6c':'#9c9b70');cloth.addColorStop(.7,shirt);cloth.addColorStop(1,A?'#303b3d':'#626745');
- c.fillStyle=ink;c.beginPath();c.moveTo(-19,-204);c.bezierCurveTo(-31,-201,-33,-181,-34,-130);c.bezierCurveTo(-37,-102,-28,-91,0,-91);c.bezierCurveTo(28,-91,37,-102,34,-130);c.bezierCurveTo(33,-181,31,-201,19,-204);c.closePath();c.fill();
- c.fillStyle=cloth;c.beginPath();c.moveTo(-18,-200);c.bezierCurveTo(-27,-196,-29,-175,-30,-130);c.bezierCurveTo(-32,-106,-25,-96,0,-96);c.bezierCurveTo(25,-96,32,-106,30,-130);c.bezierCurveTo(29,-175,27,-196,18,-200);c.closePath();c.fill();
- E(0,-99,27,7,A?'#394749':'#717451');c.strokeStyle=ink;c.lineWidth=2;c.beginPath();c.ellipse(0,-99,27,7,0,0,Math.PI);c.stroke();
- poly([[-15,-200],[0,-184],[15,-200],[8,-204],[-8,-204]],'#e9d7ba');L(0,-184,0,-112,'#dfd3b780',1.1);for(let i=0;i<3;i++)C(0,-173+i*17,1.5,'#e3d2ac');
-
- let left=opt.L?[...opt.L]:[-46+(opt.moving?sw*.6:0),-113],right=opt.R?[...opt.R]:[46-(opt.moving?sw*.6:0),-113];
- if(opt.speaking){let f=(frameTime+(A?.2:1.1))%3.4,beat=ramp(f,.2,.8)*(1-ramp(f,2,2.9)),g=Math.sin(frameTime*3.1+(A?0:.8));if(A){right[0]+=beat*13+g*3;right[1]-=beat*18}else{left[0]-=beat*13+g*3;left[1]-=beat*18}}
- function hand(x,y){C(x,y,8,ink);C(x,y,6.2,A?'#c99b7f':'#b98569');L(x-3,y+1,x+3,y+1,'#9b6d5c',.8)}
- function arm(side,pt){let sx=side*25,sy=-191,ex=mix(sx,pt[0],.5)+side*12,ey=mix(sy,pt[1],.53)+12;c.strokeStyle=ink;c.lineWidth=13;c.lineCap='round';c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(ex,ey,pt[0],pt[1]);c.stroke();c.strokeStyle=A?'#a97e68':'#9e705c';c.lineWidth=8;c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(ex,ey,pt[0],pt[1]);c.stroke();c.strokeStyle=shirt;c.lineWidth=12;c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(sx+side*9,sy+12,mix(sx,pt[0],.27),mix(sy,pt[1],.27));c.stroke();hand(pt[0],pt[1]);}
- arm(-1,left);arm(1,right);
- // Large, warm ivory circular head, bold contours and minimal brows/eyes.
- R(-10,-215,20,23,'#9d715d',5);R(-7,-214,14,19,A?'#c99b7f':'#b98569',4);c.save();c.translate(0,-241);c.scale(.82,.88);c.rotate((opt.moving?.04*Math.sin(phase):.035*Math.sin(frameTime*1.7+(A?0:1.5))));
- E(2,3,48,47,'#16111855');E(0,0,48,47,ink);let face=c.createRadialGradient(-16,-18,2,0,1,65);face.addColorStop(0,A?'#e0b394':'#ce9d7e');face.addColorStop(.68,A?'#cd9a7b':'#bc886c');face.addColorStop(1,'#9f6e59');E(-44,4,6,10,'#ae7d66');E(44,4,6,10,'#ae7d66');E(0,0,45,44,face);
- // Short black hair in distinct silhouettes, not a borrowed monk costume.
- c.fillStyle=ink;c.beginPath();c.ellipse(0,-12,45,32,0,Math.PI,Math.PI*2);c.lineTo(43,-5);if(A)c.quadraticCurveTo(20,-14,9,-24);else c.quadraticCurveTo(20,-13,6,-18);c.quadraticCurveTo(-12,-8,-44,-6);c.closePath();c.fill();
- c.strokeStyle='#6e6862';c.lineWidth=2;c.beginPath();c.moveTo(-29,-25);c.quadraticCurveTo(-10,-38,13,-33);c.stroke();
- let look=opt.look||0,down=opt.prop==='phone'?2:0,sad=opt.mood==='sad',neutral=opt.mood==='neutral';
- // Eyebrows and lids are independent so reactions can move from attentive to doubtful.
- c.strokeStyle='#423d3b';c.lineWidth=3;c.lineCap='round';
- c.beginPath();if(sad){c.moveTo(-29,-12);c.quadraticCurveTo(-22,-17,-12,-13);c.moveTo(12,-13);c.quadraticCurveTo(22,-17,29,-12)}else{c.moveTo(-29,-13);c.quadraticCurveTo(-20,-16,-11,-13);c.moveTo(11,-13);c.quadraticCurveTo(20,-16,29,-13)}c.stroke();
- const blink=opt.blink||((frameTime+(A?0:1.25))%4.6<.11);
- function eye(ex){
-   if(blink){L(ex-8,1,ex+8,1,'#514c49',2.5);return}
-   c.strokeStyle='#686661';c.lineWidth=2.4;c.beginPath();c.ellipse(ex,0,8.5,9,0,0,Math.PI*2);c.stroke();
-   C(ex+look*.45,2+down,3.4,'#575653');
-   if(neutral||opt.prop==='phone'){R(ex-9,-8,18,7,A?'#ce9c7e':'#bd896e');L(ex-9,-1,ex+9,-1,'#5a5551',2.4)}
- }
- eye(-19);eye(19);c.strokeStyle='#986b58';c.lineWidth=2;c.beginPath();c.moveTo(2,4);c.quadraticCurveTo(5,13,0,14);c.stroke();
- if(!A)for(let j=0;j<11;j++){let xx=(j-5)*4.1;C(xx,29+Math.abs(j-5)*.32,1,'#827565')}
- if(opt.speaking){let h=2+7*Math.abs(Math.sin(frameTime*6.7+(A?0:1)));E(0,22,8,h,ink);if(h>5)E(0,25,5,2,'#d48c83')}
- else{c.strokeStyle='#514a46';c.lineWidth=2.2;c.beginPath();if(sad)c.arc(0,30,8,Math.PI*1.15,Math.PI*1.85);else if(neutral){c.moveTo(-7,21);c.lineTo(7,21)}else c.arc(0,15,9,Math.PI*.18,Math.PI*.82);c.stroke()}c.restore();
- if(opt.prop==='phone'){phone(right[0],right[1]-18,opt.notify);hand(right[0],right[1])}
- if(opt.prop==='book'){book(left[0],left[1]-7);hand(left[0]-19,left[1]+1);hand(right[0],right[1])}
- if(opt.prop==='file'){file(right[0]+13,right[1]-15);hand(right[0],right[1])}
- c.restore()
+ drawStickFigure(c,x,y,who,opt,frameTime,{phone,book,file});
 }
 function phone(x,y,notify=false){R(x-11,y-22,22,45,'#161c20',4);R(x-8.5,y-17,17,33,'#d6dfd6',2);R(x-4,y-20,8,2,'#899b9c',1);if(notify){R(x-6,y-8,12,7,'#d5ae74',2)}else{L(x-5,y-6,x+5,y-6,'#a5b4ad',1);L(x-5,y-1,x+3,y-1,'#a5b4ad',1)}}
 function book(x,y){R(x-23,y-15,46,30,'#755442',2);R(x-20,y-13,40,26,'#e9d8b8',1);L(x,y-12,x,y+11,'#bca98a',1);for(let j=0;j<3;j++){L(x-16,y-7+j*5,x-4,y-7+j*5,'#c0aa8d',1);L(x+4,y-7+j*5,x+16,y-7+j*5,'#c0aa8d',1)}}
@@ -166,22 +121,22 @@ const timeline=[
 const captions={scarcity:'SCARCITY EFFECT',valuing:'याद करना ≠ कद्र करना',convenience:'सुविधा या भावना?',behaviour:'शब्द नहीं, व्यवहार देखिए',life:'अपनी प्राथमिकताओं को महत्व दीजिए',mutual:'प्रयास दोनों तरफ से होना चाहिए',question:'आपकी जरूरत है या आपकी आदत?'};
 function caption(s,alpha){c.save();c.globalAlpha=alpha;R(28,818,484,66,'#211b1bdc',9);c.font='700 26px NotoDeva, sans-serif';c.fillStyle='#f5e9d4';c.textAlign='center';c.textBaseline='middle';c.fillText(s,270,853,442);c.restore()}
 function roomPair(u,mode){living();if(mode==='opening'){
- person(190,735,'A',{sit:true,speaking:u>0.4&&u<3.8,L:[-45,-115],R:[65,-150+8*Math.sin(u*2)],look:3,mood:u>4?'sad':undefined,blink:Math.sin(u*1.7)>0.995});
- person(345,735,'B',{sit:true,prop:'phone',mood:'neutral',R:[12,-146+3*Math.sin(u*2)],L:[-5,-146],look:-2,blink:Math.sin(u*1.9)>0.996});
+ person(190,735,'A',openingA(u));
+ person(345,735,'B',openingB(u));
  }else if(mode==='leaving'){
  let k=ramp(u,.3,1.0),walk=ramp(u,1.0,4.4);if(walk<.99)person(190-260*walk,735,'A',{sit:1-k,moving:walk>0,walk:u*8,mood:'sad',look:walk>0?-3:3});
- person(345,735,'B',{sit:true,prop:'phone',mood:'neutral',R:[12,-146],L:[-5,-146],look:u>5?-3:0});
- }else if(mode==='empty')person(345,735,'B',{sit:true,prop:'phone',mood:'neutral',R:[12,-146],look:-3});}
+ person(345,735,'B',noticingB(u));
+ }else if(mode==='empty')person(345,735,'B',noticingB(sceneId==='empty'?u+5.1:u));}
 function drawScene(id,u,d){let q,cut;
  switch(id){
  case 'taken':roomPair(u,'opening');break;
- case 'message':if(u<2.5){workroom();person(265,785,'A',{prop:'phone',R:[8,-155],L:[-3+4*Math.sin(u*5),-150],look:2});}else if(u<5.7){living();bigPhone(275,460,1.18,true);clock(450,180,(u-2.5)*2);person(420,750,'B',{sit:true,prop:'phone',R:[5,-145],look:-3,scale:.65});}else{workroom();worker(u);phone(390,662,false);clock(445,170,u*.4)}break;
+ case 'message':if(u<2.5){workroom();person(265,785,'A',texting(u));}else if(u<5.7){living();bigPhone(275,460,1.18,true);clock(450,180,(u-2.5)*2);person(420,750,'B',{sit:true,prop:'phone',R:[5,-145],look:-3,scale:.65});}else{workroom();worker(u);phone(390,662,false);clock(445,170,u*.4)}break;
  case 'absence':roomPair(u,u<5.1?'leaving':'empty');break;
  case 'scarcity':drawScarcityLab(c,u);break;
  case 'constant':if(u<2.7){cafe();talkB(390,760,{sit:true,time:u});person(150,760,'A',{sit:true,look:3});}else if(u<5.4){office();person(184,766,'A',{R:[75,-150],look:3});person(320,766,'B',{prop:'file',R:[-56,-145],look:-3});}else{workroom();person(260,778,'A',{prop:'phone',R:[10,-150],L:[-5,-150]});thought(415,390,'phone')}break;
  case 'cafe':cafe();person(140,760,'A',{sit:true,speaking:u<2.8,R:[68,-150+8*Math.sin(u*2)],look:3,mood:'sad'});person(398,760,'B',{sit:true,prop:'phone',R:[10,-150],look:-2});break;
- case 'initiate':if(u<1.7){workroom();person(260,782,'A',{prop:'phone',R:[10,-150],L:[-6+4*Math.sin(u*6),-151]});}else if(u<3.3){cafe();talkB(390,760,{sit:true,time:u});person(140,760,'A',{sit:true,look:3});}else{office();person(180,765,'A',{R:[75,-150]});person(320,765,'B',{prop:'file',R:[-55,-150]})}break;
- case 'habit':office();q=ramp(u,.3,1.2);person(180,765,'A',{R:[mix(35,75,q),-147],mood:u>2?'sad':undefined,look:3});let bx=320+130*ramp(u,2.7,4);person(bx,765,'B',{R:[-62,-147],look:-3,mood:'neutral',moving:u>2.7,walk:u*9});if(u<3.0){file(mix(bx-49,268,ramp(u,1,2)),603);C(u<1.5?bx-62:255,618,6,'#19191c')}break;
+ case 'initiate':if(u<1.7){workroom();person(260,782,'A',texting(u));}else if(u<3.3){cafe();talkB(390,760,{sit:true,time:u});person(140,760,'A',{sit:true,look:3});}else{office();person(180,765,'A',{R:[75,-150]});person(320,765,'B',{prop:'file',R:[-55,-150]})}break;
+ case 'habit':{office();let p=handoff(u);person(p.ax,765,'A',p.A);person(p.bx,765,'B',p.B);if(p.showFile){file(p.fileX,p.fileY);C(p.fileX-13,618,5,'#201d20')}break;}
  case 'busy':workroom();worker(u);phone(390,662,u>1);break;
  case 'empty':roomPair(u,'empty');break;
  case 'difference':abstract();R(266,180,8,510,'#c8a978');person(150,745,'A',{scale:.72,look:3});talkB(230,745,{scale:.72,time:u});person(350,745,'A',{scale:.72,mood:'sad',look:3});person(430,745,'B',{scale:.72,prop:'file',R:[-60,-140],look:-3});label('?',270,340,40,'#e0c291');break;
@@ -189,7 +144,7 @@ function drawScene(id,u,d){let q,cut;
  case 'convenience':office();person(345,770,'B',{prop:'phone',R:[10,-155],look:-2});file(205,657);if(u>1&&u<3.5)thought(140,390,u<2?'file':u<2.8?'heart':'phone',.9);break;
  case 'needs':abstract();person(130,755,'A',{mood:'sad',look:3,scale:.95});person(396,755,'B',{L:[-80,-175],look:-3,scale:.95});if(u>.2)eyeIcon(205,285);if(u>1.6)handIcon(275,285);if(u>3)clock(345,285,u*.3);L(270,410,270,700,'#b89d7455',3);break;
  case 'behaviour':cafe();person(145,760,'A',{sit:true,look:3,mood:'neutral'});q=ramp(u,.2,1.4);if(u<1.3)person(470-70*q,760,'B',{sit:ramp(u,.8,1.3),moving:u<.8,walk:u*8,look:-3,mood:'neutral'});else if(u>3.4)person(400,760,'B',{sit:true,L:[-75,-142],look:-3,mood:'neutral'});else talkB(400,760,{sit:true,time:u,look:-3});break;
- case 'boundaries':cafe();talkA(140,760,{sit:true,time:u});person(400,760,'B',{sit:true,look:-3});break;
+ case 'boundaries':cafe();person(140,760,'A',boundaryA(u));person(400,760,'B',listeningB(u));break;
  case 'pattern':cut=Math.floor(u/2.55)%3;office();person(185,765,'A',{R:cut===1?[60,-155]:[70,-147],look:3,mood:cut===2?'sad':undefined});person(320,765,'B',{prop:cut!==1?'file':'phone',R:cut!==1?[-55,-147]:[15,-150],look:cut===1?0:-3});break;
  case 'nogames':workroom();worker(u,u>4.1);if(u<=4.1)phone(390,662,u>1);break;
  case 'time':workroom();worker(u,u>4.6);if(u<=4.6)phone(390,662,u>1&&u<4);clock(455,200,u*.5);break;

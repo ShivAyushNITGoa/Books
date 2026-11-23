@@ -5,7 +5,7 @@ import { SHOTS, shotFor } from './direction.js';
 const durations={taken:8.1,message:8.5,absence:7.5,scarcity:3.9,constant:8,
  cafe:4,initiate:5,habit:4.4,busy:3.8,empty:1.9,difference:2.6,valuing:4.1,
  convenience:4,needs:7.3,behaviour:5.4,boundaries:3.2,pattern:7.6,nogames:6.7,
- time:6,life:4.5,mutual:5.3,worth:5.3,question:9.5,loop:6.9};
+ time:6,life:4.5,mutual:5.3,worth:5.8,question:9.5,loop:6.9};
 assert.deepEqual(Object.keys(SHOTS),Object.keys(durations));
 let count=0;
 for (const [scene,shots] of Object.entries(SHOTS)) {
