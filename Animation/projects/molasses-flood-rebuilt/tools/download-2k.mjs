@@ -3,9 +3,11 @@
  * Download page for the 2K narrated master, meant to be opened inside
  * Arena's authenticated Live Preview (workspace URLs 403 elsewhere).
  *
- * Flow mirrors the reference UI: "Prepare download" streams the file into
- * the page with a real byte progress bar, then "Save MP4 to your device"
- * hands the in-memory blob to the browser's save dialog.
+ * Flow: "Prepare download" streams the file into the page with a real byte
+ * progress bar. Saving offers three strategies because preview iframes may
+ * restrict scripted downloads: a direct attachment link, the prepared in-
+ * memory blob, and a top-frame navigation to the attachment URL (the
+ * server always answers with Content-Disposition: attachment).
  */
 import http from 'node:http';
 import {createReadStream, statSync} from 'node:fs';
@@ -30,15 +32,18 @@ const HTML = `<!doctype html>
   .project{color:#9fb4dd;font-size:15px;margin:0}
   .spec{color:#cfdcff;font-size:17px;margin:6px 0 14px;font-variant-numeric:tabular-nums}
   .note{color:#8fa3c9;font-size:13px;margin:0 0 18px}
-  button{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:600 15px system-ui;
-         cursor:pointer;background:#7ee0b8;color:#0c1830}
-  button:disabled{opacity:.45;cursor:default}
-  button.secondary{background:#2b3d63;color:#dce7ff;margin-top:8px}
+  .btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:600 15px system-ui;
+       cursor:pointer;background:#7ee0b8;color:#0c1830;text-decoration:none;margin:6px 6px 0 0}
+  .btn:disabled,.btn.off{opacity:.45;cursor:default;pointer-events:none}
+  .btn.secondary{background:#2b3d63;color:#dce7ff}
+  .btn.tertiary{background:#3d5178;color:#dce7ff}
   .bar{height:10px;background:#0b1324;border-radius:99px;overflow:hidden;margin:16px 0 8px;display:none}
   .bar i{display:block;height:100%;width:0;background:#4ea1ff;transition:width .15s linear}
   #status{min-height:1.4em;color:#9fd7ff;font-size:14px;font-variant-numeric:tabular-nums}
   #ready{display:none;margin-top:14px;color:#7ee0b8;font-weight:600}
-  code{color:#ffd9a0}
+  #fallbacks{display:none;margin-top:10px;padding:12px 14px;background:#0e1730;border:1px dashed #3d5178;border-radius:10px}
+  #fallbacks p{margin:0 0 6px;color:#ffd9a0;font-size:13px;font-weight:600}
+  #fallbacks .hint{color:#8fa3c9;font-weight:400}
 </style>
 <main>
   <h1>Your finished 2K video</h1>
@@ -47,12 +52,20 @@ const HTML = `<!doctype html>
   <p class="note">Use this page inside Arena's Live Preview panel.
      Public workspace URLs require authentication and will not work when
      copied into a separate tab.</p>
-  <button id="go">Prepare download</button>
+  <button id="go" class="btn">Prepare download</button>
   <div class="bar" id="bar"><i id="fill"></i></div>
   <div id="status"></div>
-  <div id="ready">Ready. Click &ldquo;Save MP4 to your device&rdquo; below.
-    <br><button class="secondary" id="save">Save MP4 to your device</button>
-    <br><button class="secondary" id="again">Prepare again</button>
+  <div id="ready">
+    Ready. Click &ldquo;Save MP4 to your device&rdquo; below.
+    <div><a id="save" class="btn" href="/video" download="${name}">Save MP4 to your device</a></div>
+    <div id="fallbacks">
+      <p>Nothing started?</p>
+      <p class="hint">Your browser or the preview sandbox may block direct
+         saves. Use a backup:</p>
+      <button id="saveBlob" class="btn secondary">Save the prepared copy</button>
+      <button id="saveTop" class="btn tertiary">Download via top frame</button>
+      <button id="saveTab" class="btn secondary">Open in new tab</button>
+    </div>
   </div>
 </main>
 <script>
@@ -61,11 +74,40 @@ let blob=null;
 const go=document.getElementById('go'),bar=document.getElementById('bar'),
       fill=document.getElementById('fill'),status=document.getElementById('status'),
       ready=document.getElementById('ready'),save=document.getElementById('save'),
-      again=document.getElementById('again');
-function reset(){blob=null;bar.style.display='none';fill.style.width='0';
-  status.textContent='';ready.style.display='none';go.disabled=false;go.textContent='Prepare download';}
+      fallbacks=document.getElementById('fallbacks'),
+      saveBlob=document.getElementById('saveBlob'),saveTop=document.getElementById('saveTop'),
+      saveTab=document.getElementById('saveTab');
+
+function anchorDownload(href){
+  const a=document.createElement('a');
+  a.href=href;a.download=FILE;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>a.remove(),60000);
+}
+function tell(msg){status.textContent=msg;fallbacks.style.display='block';}
+
+save.addEventListener('click',()=>{
+  setTimeout(()=>tell('If the save did not start, use a backup below.'),1200);
+});
+saveBlob.addEventListener('click',()=>{
+  if(!blob){tell('Prepare the download first.');return;}
+  anchorDownload(URL.createObjectURL(blob));
+  tell('Sent the prepared copy to your downloads.');
+});
+saveTop.addEventListener('click',()=>{
+  try{
+    window.top.location.href='/video';
+    tell('Asked the top frame to download /video.');
+  }catch(e){
+    tell('Top-frame navigation blocked: '+e.message);
+  }
+});
+saveTab.addEventListener('click',()=>{window.open('/video','_blank','noopener');});
+
 go.onclick=async()=>{
   go.disabled=true;go.textContent='Preparing…';ready.style.display='none';
+  fallbacks.style.display='none';
   bar.style.display='block';fill.style.width='0';
   try{
     const res=await fetch('/video',{cache:'no-store'});
@@ -86,16 +128,8 @@ go.onclick=async()=>{
     ready.style.display='block';
     go.textContent='Prepare again';
     go.disabled=false;
-  }catch(e){status.textContent='Transfer failed: '+e.message;go.disabled=false;go.textContent='Retry prepare';}
+  }catch(e){tell('Transfer failed: '+e.message);go.disabled=false;go.textContent='Retry prepare';}
 };
-save.onclick=()=>{
-  if(!blob)return;
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=FILE;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-};
-again.onclick=reset;
 </script>`;
 
 const server = http.createServer((req, res) => {
