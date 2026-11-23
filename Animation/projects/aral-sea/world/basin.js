@@ -1,62 +1,43 @@
-import {T,group,box,ball,segment,material} from '../engine/geometry.js';
-import {groundTexture,flowParticles} from './common.js';
+import {T,group,ball,segment,batch} from '../engine/geometry.js';
+import {flowParticles,groundTexture} from './common.js';
 import {mapState} from '../direction/timeline.js';
-import {roundedRoute} from '../../../engine/production/rounded-route.js';
-import {seedRandom} from '../engine/math.js';
-// Authored, generalized north-up coastlines: NOT survey polygons or satellite data.
-export const COAST_1960=[[-3,-10],[-1.6,-9.7],[-.8,-8.7],[.1,-9.4],[1,-8.8],[2.2,-9.4],[3.1,-8.8],[4.8,-9.2],[5.5,-8],[5.2,-6.8],[6.5,-6.1],[6.6,-4],[7,-2],[6.9,1],[6.2,3.6],[5.7,5.4],[4.4,7.5],[2.8,9.3],[.8,10],[-1.4,9.6],[-3.4,8.7],[-4.8,7],[-5.6,4.6],[-5.5,1.8],[-5.9,-.7],[-5.6,-3.2],[-4.8,-5],[-5.4,-6.2],[-4.7,-7.2],[-4.6,-9],[-3,-10]];
-const NORTH=[[-3.5,-8.9],[-2.2,-9],[-1.2,-8.2],[0,-8.8],[1.4,-8.1],[2.4,-8.6],[4.2,-8.4],[4.5,-7.1],[3.5,-6.6],[2.8,-5.5],[1.3,-5.2],[.3,-6.2],[-1.6,-6.6],[-3.2,-7.3]];
-const SOUTH89=[[-4.7,-4.8],[-3.1,-5.6],[-1.2,-4.8],[1.4,-5.3],[4.9,-5.5],[5.8,-3.8],[6,-1],[5.5,2],[4.5,5.1],[2.9,7.4],[1,8.7],[-1,8.9],[-3,7.9],[-4.1,6],[-4.7,3.4],[-4.6,.5],[-5,-2.3]];
-const WEST=[[-4.5,-4.2],[-3.7,-4.5],[-3.1,-3],[-3.2,-1],[-3.4,1.5],[-3.6,4],[-3.3,6.5],[-2.8,7.8],[-3.8,7.4],[-4.4,5.5],[-4.6,2.8],[-4.5,0],[-4.8,-2]];
-const EAST2000=[[-1.8,-4.5],[.2,-4.7],[3.8,-4.3],[4.7,-2.7],[4.6,.2],[3.6,3.4],[2.1,5.8],[.8,7.1],[-.9,6.7],[-1.5,4.4],[-1.3,1.5],[-1.8,-1.5]];
-export const BASINS={
- 1960:[COAST_1960],
- 1975:[COAST_1960.map(([x,z])=>[x*.9+.15,z*.91])],
- 1989:[NORTH,SOUTH89],
- 2000:[NORTH.map(([x,z])=>[x*.88,z*.95-.2]),WEST,EAST2000],
- 2014:[NORTH.map(([x,z])=>[x*.94+.1,z*.98]),WEST.map(([x,z])=>[x*.94-.2,z*.91])],
-};
-function polygon(parent,pts,color,y=.07){
- const shape=new T.Shape();pts.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
- const mesh=new T.Mesh(new T.ShapeGeometry(shape),new T.MeshStandardMaterial({color,roughness:.4,metalness:.2}));mesh.rotation.x=-Math.PI/2;mesh.position.y=y;parent.add(mesh);return mesh;
+import {getGeography,getAtlas,projectGeo,geographicShape} from '../maps/geography.js';
+
+function fill(parent,poly,color,y=.08,salt=false){
+ const m=new T.Mesh(new T.ShapeGeometry(geographicShape(poly)),new T.MeshBasicMaterial({color,map:salt?groundTexture('salt'):null,side:T.DoubleSide}));
+ m.rotation.x=-Math.PI/2;m.position.y=y;parent.add(m);return m;
 }
-function line(parent,pts,color,dashed=false){
- const geo=new T.BufferGeometry().setFromPoints([...pts,pts[0]].map(([x,z])=>new T.Vector3(x,.13,z)));
- const mat=dashed?new T.LineDashedMaterial({color,dashSize:.25,gapSize:.18,transparent:true,opacity:.85}):new T.LineBasicMaterial({color,transparent:true,opacity:.7});
- const l=new T.Line(geo,mat);if(dashed)l.computeLineDistances();parent.add(l);return l;
+function edge(parent,points,color,height=.14,dashed=false){
+ const geometry=new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(...projectGeo(p,height))));
+ const mat=dashed?new T.LineDashedMaterial({color,dashSize:.19,gapSize:.11,depthWrite:false}):new T.LineBasicMaterial({color,transparent:true,opacity:.86,depthWrite:false});
+ const line=new T.Line(geometry,mat);if(dashed)line.computeLineDistances();parent.add(line);
 }
-export function buildBasin(parent,n){
- const root=group(parent),ground=new T.Mesh(new T.PlaneGeometry(90,70),new T.MeshStandardMaterial({color:0xd0b78a,map:groundTexture('sand'),roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;root.add(ground);
- polygon(root,COAST_1960,0xe5d4ab,0);line(root,COAST_1960,0xebc274,true);
- // Static micro-relief, salt ridges and farm patches remain registered at every date.
- const rng=seedRandom(1960),ridges=group(root);
- for(let i=0;i<70;i++){
-  const x=-17+rng()*6,z=(rng()-.5)*33;const pts=[];for(let j=0;j<14;j++)pts.push([x+Math.sin(j*.7+i)*.25,z+j*.4]);line(ridges,pts,0x9f8b67);
- }
- for(let i=0;i<55;i++){const b=box(root,i%3?0xa29f65:0xb2aa72,[10+rng()*9,.015,-13+rng()*27],[.3+rng()*.6,.02,.5+rng()*1.2]);b.rotation.y=-.16;}
- const states={};
- for(const [year,polys] of Object.entries(BASINS)){
-  const g=group(root);g.name='basin-'+year;
-  for(const pts of polys){polygon(g,pts,year==='1960'?0x286780:0x327d8b);line(g,pts,0x82bebc);}
-  // Kok-Aral island / former peninsula: same land marker, not a random blob.
-  if(+year<=1975){polygon(g,[[-4.5,-6],[-3,-6.5],[-1.6,-5.9],[-1.8,-5],[-3,-4.7]],0xc6b790,.18);polygon(g,[[0,1.2],[.7,1],[1.1,2.7],[.4,3.5],[-.1,2.8]],0xc7b68e,.18);}
+export function buildBasin(parent,n,{regional=false}={}){
+ const root=group(parent),data=getGeography();
+ const [west,south,east,north]=data.bounds,center=projectGeo([(west+east)/2,(south+north)/2]);
+ const [x0,,z0]=projectGeo([west,north]),[x1,,z1]=projectGeo([east,south]);
+ const plane=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),new T.MeshBasicMaterial({map:getAtlas()}));plane.rotation.x=-Math.PI/2;plane.position.set(center[0],-.12,center[2]);root.add(plane);
+ const salt=group(root);for(const p of data.historic){fill(salt,p,0xe2d6b7,.015);edge(root,p.outer,0xf9c86f,.16,true);}
+ const states={};for(const [year,polys] of Object.entries(data.states)){
+  const g=group(root);g.name=`geographic-water-${year}`;
+  for(const p of polys){fill(g,p,+year===1960?0x255d77:0x357d8f);edge(g,p.outer,0xa0d1cf);for(const h of p.holes||[])edge(g,h,0xa0d1cf);}
   states[year]=g;
  }
- const rivers=[[[16,.2,17],[11,.2,14],[8,.2,12],[4,.2,11],[1,.2,9.4]],[[19,.2,-14],[14,.2,-13],[10,.2,-10],[7,.2,-9],[4,.2,-7.4]]];
- for(const p of rivers){const curve=roundedRoute(T,p,{bend:.6});root.add(new T.Mesh(new T.TubeGeometry(curve,60,.11,7,false),material(0x4c929a)));}
- const flow=flowParticles(root,rivers,100);
- const branches=[[[8,.2,12],[11,.2,7],[15,.2,7],[15,.2,2]],[[10,.2,-10],[13,.2,-6],[17,.2,-6],[17,.2,-1]]];
- const branchMesh=group(root);for(const p of branches){const curve=roundedRoute(T,p,{bend:.45});branchMesh.add(new T.Mesh(new T.TubeGeometry(curve,48,.065,6,false),material(0x699da1)));}
- const diversion=flowParticles(root,branches,95),reduced=flowParticles(root,rivers,20);
- const evpArray=new Float32Array(160*3),evpGeo=new T.BufferGeometry();evpGeo.setAttribute('position',new T.BufferAttribute(evpArray,3));
- const evp=new T.Points(evpGeo,new T.PointsMaterial({color:0xe8f4e0,size:.07,transparent:true,opacity:.6,depthWrite:false}));root.add(evp);
- // An unobtrusive scan sweeps only the reconstructed model, not claimed sensor data.
- const scan=new T.Mesh(new T.PlaneGeometry(17,.2),new T.MeshBasicMaterial({color:0xb9d8ba,transparent:true,opacity:.08,depthWrite:false}));scan.rotation.x=-Math.PI/2;scan.position.y=.24;root.add(scan);
- return {root,states,update(t,shot){const state=mapState(shot,t,n);for(const [y,g] of Object.entries(states))g.visible=+y===state.year;
-  flow.update(t);diversion.update(t);reduced.update(t);
-  const diverted=state.year!==1960;flow.points.visible=!diverted;diversion.points.visible=diverted;reduced.points.visible=diverted;branchMesh.visible=diverted;
-  evp.visible=!!state.evaporation;
-  for(let i=0;i<160;i++){evpArray[i*3]=Math.sin(i*73.1)*4;evpArray[i*3+1]=((t*.5+i*.17)%4)+.2;evpArray[i*3+2]=Math.cos(i*41.3)*7;}evpGeo.attributes.position.needsUpdate=true;
-  scan.position.z=(t*.65%24)-12;return {year:state.year,reconstruction:true,basins:BASINS[state.year].length};
+ const riverPaths=data.rivers.filter(r=>r.name.includes('Darya')).flatMap(r=>r.lines).filter(l=>l.length>2).map(l=>l.map(p=>projectGeo(p,.2)));
+ const flow=flowParticles(root,riverPaths,150);flow.points.material.size=regional?.19:.075;
+ const marks=group(root);for(const p of data.places.filter(p=>['port','city'].includes(p.kind))){const point=projectGeo(p.coordinates);ball(marks,0x6b4435,[point[0],.22,point[2]],.075);}
+ batch(marks);
+ const evaporation=new Float32Array(140*3),geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(evaporation,3));
+ const mist=new T.Points(geo,new T.PointsMaterial({color:0xf4ead5,size:.08,transparent:true,opacity:.48,depthWrite:false}));root.add(mist);
+ const labels=[...data.places.map(p=>({...p,position:projectGeo(p.coordinates,.4)})),
+  {name:'Amu Darya',kind:'river',position:projectGeo([62.15,41.8],.4)},
+  {name:'Syr Darya',kind:'river',position:projectGeo([65.35,45.05],.4)},
+  {name:'North Aral',kind:'basin',position:projectGeo([60.55,46.55],.4)},
+  {name:'South Aral',kind:'basin',position:projectGeo([59.7,44.7],.4)}];
+ return {root,states,actors:[],update(t,shot){
+  const state=mapState(shot,t,n);for(const [y,g] of Object.entries(states))g.visible=+y===state.year;flow.update(t);
+  mist.visible=!!state.evaporation&&!regional;
+  for(let i=0;i<140;i++){const p=projectGeo([59.5+Math.sin(i*73.1)*.8,45+Math.cos(i*41.3)*1.2]);evaporation[i*3]=p[0];evaporation[i*3+1]=((t*.9+i*.21)%4)+.25;evaporation[i*3+2]=p[2];}geo.attributes.position.needsUpdate=true;
+  return {year:state.year,reconstruction:true,regional,geographicLabels:state.year<1989?[...labels.filter(l=>l.kind!=='basin'),{name:'ARAL SEA',kind:'basin',position:projectGeo([59.8,45.1],.4)}]:labels,historicVertices:data.historic.reduce((s,p)=>s+p.outer.length,0),riverFeatures:data.rivers.length,modernBorders:true,basins:data.states[state.year].length};
  }};
 }

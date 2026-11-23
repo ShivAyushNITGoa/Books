@@ -1,8 +1,11 @@
 # The Ocean That Suddenly Started Disappearing
 
-Separate Aral Sea film: **complete 5:10.792 interactive preview build**, 37 shots,
-six 3D sites, the revised voice-04 narration and 70 licensed external SFX cues.
-**No full video render/export has started.** Live preview is the next review gate.
+Separate Aral Sea film: **complete 5:10.792 interactive preview build**, **revision 2: 133 shots**,
+**17 scene setups**, the revised voice-04 narration and 70 licensed external SFX cues.
+**No full video render/export has started.** The updated live preview is the review gate.
+
+**Current revision:** faster multi-view edit; no shot exceeds **2.67 seconds**.
+See [REVISION_2.md](REVISION_2.md) and the detailed [source guide](SOURCE_GUIDE.md).
 Carrington's frozen runtime and delivery remain untouched.
 
 ## Preview
@@ -22,9 +25,10 @@ GPU playback; no claim of universal real-time 2K performance is made.
 
 ## Visual build
 
-- Motivated one-way camera moves and editorial cuts; no repeating orbit/pendulum.
-- Same reconstructed north-up basin view at **1960, 1975, 1989, 2000, 2014**, with
-  persistent historic outline, current tracers, evaporation and later fragmentation.
+- 133 frame-quantized shots, 42 camera corridors, max 64 frames per shot, adjacent setup changes; faster one-way movement, clean cuts, no repeating orbit/pendulum.
+- Nine additional modeled inserts: wreck ribs, factory, river, cotton harvest, dry delta, laboratory, resident home, fishing/net and spillway machinery.
+- Five brief identically registered basin comparisons at **1960, 1975, 1989, 2000, 2014**, intercut with moving basin-detail and regional views.
+- Real 572-point Natural Earth late-1950s shoreline, 13 river features, contemporary boundary context, geographic labels and a 3072×2048 regional atlas. Dated retreat states remain illustrative reconstructions.
 - Detailed joined-hull fishing boats, cabins, rails, rigging, nets, propeller/rudder,
   rust details, port crane, moorings, crates, shed and supported dimensional cast.
 - Connected canals, branches and cotton rows; lifting sluice, handwheels, operator
@@ -38,8 +42,9 @@ GPU playback; no claim of universal real-time 2K performance is made.
 
 `DIRECTION.md` records story, camera, art, sound, accuracy and acceptance decisions.
 `production.json` records the project contract and blocked full-export status.
-The generalized basin contours are **illustrative reconstructions**, not exact
-survey data or historical satellite photos. 1960 predates Landsat. No exact area
+The historic reference now comes from the actual Natural Earth late-1950s
+shoreline. Intermediate dated water states are **illustrative reconstructions**,
+not exact dated survey data or satellite photos. 1960 predates Landsat. No exact area
 percentages are derived from these polygons. 2014 eastern drying does not imply
 the whole sea disappeared permanently; the picture explicitly notes later wet-year
 returns and partial North Aral recovery. Sites and dam are compressed educational
@@ -103,10 +108,11 @@ node Animation/projects/aral-sea/tools/browser-check.mjs
 ```
 
 This runs a private ephemeral QA server, not the user-facing live preview. It
-checks 201 states, ten pixel-identical return seeks, 36 short temporal frames,
+checks every shot start/midpoint/end plus regular samples (489 states in revision 2), ten pixel-identical return seeks, 36 short temporal frames,
 audio-driven playback, both soundtrack sources, caption control, all map dates,
 nonfinite transforms, sampled camera containment, and a real native 2K frame.
-See `delivery/preview-qa.json` for recorded results, review scope and limits.
+See `delivery/revision-2/preview-qa.json` for current results, scope and limits;
+root-level `delivery/preview-qa.json` is preserved historical revision-1 evidence.
 Full native capture files/logs remain in ignored `Animation/output/aral-sea/`;
 small review sheets and the browser report are retained in delivery.
 
@@ -114,11 +120,21 @@ Runtime inputs are snapshotted with the reusable SHA256 kit:
 
 ```sh
 node Animation/tools/production/provenance.mjs verify \
- Animation/projects/aral-sea/preview-inputs.json \
- Animation/projects/aral-sea/delivery/preview-source.json
+ Animation/projects/aral-sea/preview-inputs-v2.json \
+ Animation/projects/aral-sea/delivery/revision-2/preview-source.json
 ```
 
 The snapshot was recorded after the successful browser pass, not claimed as a
 start/end in-run guard. Any later runtime edit requires a new named snapshot
 and corresponding checks. No full-video exporter has been run. Review the live
 preview and follow the user's next direction before starting an expensive export.
+
+
+## Current source / geography build
+
+[Source guide](SOURCE_GUIDE.md) maps every camera, map, scene, mechanism and QA
+file. `delivery/revision-2/shot-plan.json` lists all 133 shots and exact frame
+boundaries. `tools/build_geography.py` reproducibly builds the small local dataset
+and atlas from pinned public-domain Git blobs. Raw global inputs stay ignored.
+Install `tools/requirements-geography.txt` before rebuilding; the live preview
+needs no Python, Shapely, GitHub API or external map service.

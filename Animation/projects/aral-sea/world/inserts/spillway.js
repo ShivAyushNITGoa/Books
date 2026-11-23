@@ -1,0 +1,20 @@
+import {T,group,box,ball,tube,segment,batch,material} from '../../engine/geometry.js';
+import {terrain,water,flowParticles} from '../common.js';
+import {handwheel,gear} from '../details/machinery.js';
+import {Actor} from '../../cast/actor.js';
+export function buildSpillway(parent){
+ const root=group(parent);terrain(root);const fixed=group(root);
+ const reservoir=water(root,100,70,0,-37);reservoir.position.y=1.75;
+ for(const x of [-5,5])box(fixed,0x999e85,[x,1.25,0],[6,2.5,5]);
+ for(const x of [-2,2])box(fixed,0x8a9682,[x,2,1],[.7,4,6]);
+ box(fixed,0xb6b397,[0,4.1,0],[5.2,.3,3]);
+ for(const z of [-1.3,1.3]){segment(fixed,0x657b69,[-2.6,5,z],[2.6,5,z],.036);for(const x of [-2.5,0,2.5])segment(fixed,0x657b69,[x,4.25,z],[x,5,z],.035);}
+ const gate=box(root,0x59796b,[0,2,-.2],[3.4,2.8,.2]);segment(fixed,0x6c7e6d,[0,1.8,-.2],[0,6,-.2],.055);
+ const wheel=handwheel(root,[0,5.5,-.2],.6),drive=gear(root,[1.1,5.5,-.2],.45);
+ const chute=box(fixed,0xa0aa91,[0,.45,7],[3.4,.25,12]);chute.rotation.x=.15;
+ const stream=water(root,3.1,14,0,7);stream.position.y=.85;stream.rotation.x=-Math.PI/2+.13;
+ const paths=[];for(let i=0;i<17;i++)paths.push([[-1.4+i*.175,1.75,-2],[-1.4+i*.175,1.7,.3],[-1.4+i*.175,.8,7],[-1.4+i*.175,.24,14]]);
+ const flow=flowParticles(root,paths,250);batch(fixed);
+ const keeper=new Actor(root,{id:'spillway-keeper',color:0x96965c,hat:'police',hair:0x4c4030,route:[[0,-1,0,4.25],[311,-1,0,4.25]],facing:Math.PI,actions:[{start:0,end:311,kind:'work'}]});
+ return {root,actors:[keeper],update(t){keeper.update(t);wheel.rotation.z=t*.5;drive.rotation.z=-t*.66;gate.position.y=2+Math.sin(t*.2)*.1;flow.update(t);return {connectedSpillway:true,gearTeeth:12,flowParticles:250};}};
+}

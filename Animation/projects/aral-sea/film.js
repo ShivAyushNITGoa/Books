@@ -1,11 +1,8 @@
 import {T} from './engine/geometry.js';
 import {buildShots,shotAt,cameraAt} from './direction/timeline.js';
-import {buildHarbour} from './world/harbour.js';
-import {buildIrrigation} from './world/irrigation.js';
-import {buildVillage} from './world/village.js';
-import {buildBasin} from './world/basin.js';
-import {buildDam} from './world/dam.js';
-import {buildOrbit,loadOrbitAssets} from './world/orbit.js';
+import {buildWorld} from './world/index.js';
+import {loadOrbitAssets} from './world/orbit.js';
+import {loadGeography} from './maps/geography.js';
 import {overlay} from './ui/overlay.js';
 const query=new URLSearchParams(location.search),W=Number(query.get('width')||1280),H=W*9/16;
 if(!Number.isInteger(W)||W%32||W<320||W>2560)throw Error('16:9 native width must be a multiple of 32 in 320…2560');
@@ -20,14 +17,12 @@ function render(t){
  time=Math.min(n.duration,Math.max(0,Number(t)));const shot=shotAt(shots,time),state=cameraAt(shot,time);
  for(const [name,site] of Object.entries(world))site.root.visible=name===shot.scene;
  const detail=world[shot.scene].update(time,shot);
- const orbit=shot.scene==='orbit';scene.background.set(orbit?0x071622:shot.scene==='map'?0xc2b28f:0xb2c8c7);scene.fog.color.copy(scene.background);scene.fog.near=orbit?160:shot.scene==='map'?100:60;scene.fog.far=orbit?500:165;
+ const orbit=shot.scene==='orbit',mapFamily=['map','map-detail','regional'].includes(shot.scene),interior=['factory','laboratory','home'].includes(shot.scene);scene.background.set(orbit?0x071622:mapFamily?0xc2b28f:interior?0xaba48d:0xb2c8c7);scene.fog.color.copy(scene.background);scene.fog.near=orbit?160:mapFamily?300:60;scene.fog.far=orbit?500:mapFamily?600:165;
  if(shot.scene==='village'&&detail.storm>.5){scene.background.set(0xc5b08d);scene.fog.color.copy(scene.background);scene.fog.near=22;scene.fog.far=93;}
  camera.position.fromArray(state.position);camera.lookAt(...state.target);camera.fov=state.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();scene.updateMatrixWorld(true);renderer.render(scene,camera);ctx.drawImage(renderer.domElement,0,0,W,H);
- // Tiny film-dip at motivated scene cuts instead of flying through structures.
- const age=time-shot.start,remaining=shot.end-time;const dip=shot.index>0&&age<.16?.18*(1-age/.16):remaining<.12&&shot.index<shots.length-1?.12*(1-remaining/.12):0;
- if(dip>0){ctx.fillStyle=`rgba(14,29,32,${dip})`;ctx.fillRect(0,0,W,H);}
- const ui=overlay(ctx,W,H,time,n,shot,detail,cc);
- window.frameInfo={t:time,shot:shot.id,scene:shot.scene,native:[W,H],camera:state.position,target:state.target,...ui,...detail,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+ // Clean rapid cuts: no repeated black/dark dip every two seconds.
+ const ui=overlay(ctx,W,H,time,n,shot,detail,cc,camera);
+ window.frameInfo={t:time,shot:shot.id,beatId:shot.beatId,comparison:shot.comparison,shotDuration:shot.end-shot.start,scene:shot.scene,native:[W,H],camera:state.position,target:state.target,...ui,...detail,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
   actors:(world[shot.scene].actors||[]).filter(a=>a.root.visible).map(a=>a.telemetry)};
  seek.value=time;document.querySelector('#clock').textContent=`${clock(time)} / ${clock(n.duration+.5)}`;
  document.querySelector('#chapters').value=shot.index;
@@ -56,8 +51,8 @@ function tick(){if(!playing)return;render(audio.currentTime);raf=requestAnimatio
 async function toggle(){if(playing){stop();return;}if(time>=n.duration-.05)time=0;audio.currentTime=time;await audio.play();playing=true;play.textContent='Pause';play.setAttribute('aria-label','Pause film');raf=requestAnimationFrame(tick);}
 async function boot(){
  const response=await fetch('narration.json');if(!response.ok)throw Error('Narration timeline missing');n=await response.json();shots=buildShots(n);
- await Promise.all([document.fonts.load('550 27px Film'),document.fonts.load('650 31px Film'),loadOrbitAssets()]);
- world={harbour:buildHarbour(scene,n),irrigation:buildIrrigation(scene,n),village:buildVillage(scene,n),map:buildBasin(scene,n),dam:buildDam(scene,n),orbit:buildOrbit(scene)};
+ await Promise.all([document.fonts.load('550 27px Film'),document.fonts.load('650 31px Film'),loadOrbitAssets(),loadGeography()]);
+ world=buildWorld(scene,n);
  const chapters=document.querySelector('#chapters');chapters.replaceChildren();shots.forEach(s=>{const opt=document.createElement('option');opt.value=s.index;opt.textContent=`${clock(s.start)} · ${s.id.replaceAll('-',' ')}`;chapters.append(opt);});
  chapters.onchange=()=>{time=shots[Number(chapters.value)].start+.2;audio.currentTime=time;render(time);};
  seek.max=n.duration;seek.oninput=()=>{render(Number(seek.value));audio.currentTime=time;};

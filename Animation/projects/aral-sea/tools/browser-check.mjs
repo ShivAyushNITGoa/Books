@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import {chromium} from 'playwright';
+import {frameIssues,validatePreviewReport} from './validate-preview-report.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {serve,ROOT} from '../../../tools/server.mjs';
-const out=path.join(ROOT,'output/aral-sea/preview-qa');await fs.mkdir(out,{recursive:true});
+const out=path.join(ROOT,'output/aral-sea/revision-2/preflight');await fs.mkdir(out,{recursive:true});
 const web=await serve({port:0,entry:'/projects/aral-sea/index.html'});
 const report={errors:[],issues:[],samples:[],seeks:[],screenshots:[],scope:'Automated sampled-state, seek and controls checks plus representative stills; not every-frame visual approval or full human audio listening.'};
 let browser;
@@ -21,14 +22,15 @@ try{
  for(const t of [...times].sort((a,b)=>a-b)){
   const frame=await page.evaluate(t=>{window.setT(t);return {...window.frameInfo,issues:window.inspectWorld().issues};},t);
   report.samples.push(frame);if(report.samples.length%40===0)console.log('Checked',report.samples.length,'states');
-  if(frame.scene==='harbour'&&frame.water===0&&frame.swimmingFishVisible)report.issues.push({t,error:'swimming fish visible on dry seabed'});
-  if(['desert-bow','ship-graveyard','no-natural-disaster','sea-became-memory'].includes(frame.shot)&&!frame.remoteDesert)report.issues.push({t,error:'opening/ending not remote desert'});
-  if(frame.issues.length)report.issues.push({t,issues:frame.issues});
-  if(frame.captionBox&&(frame.captionBox.rows>2||frame.captionBox.y<585||frame.captionBox.y+frame.captionBox.h>696))report.issues.push({t,error:'caption safe area',box:frame.captionBox});
+  report.issues.push(...frameIssues(frame));
  }
- const representatives=[1.8,13,35,45,57,72,80,98,109,125,134,146,156,159,166,178,186,192,208,216,222,232,246,252,264,272,283,295,307];
+ const representatives=[...new Set([
+ ...shots.filter((s,i)=>!shots.slice(0,i).some(p=>p.scene===s.scene)).map(s=>(s.start+s.end)/2),
+ ...shots.filter(s=>s.comparison).map(s=>(s.start+s.end)/2),
+ ...shots.filter((s,i)=>!shots.slice(0,i).some(p=>p.beatId===s.beatId)).map(s=>(s.start+s.end)/2)
+ ])].sort((a,b)=>a-b);
  for(const [i,t] of representatives.entries()){
-  await page.evaluate(t=>window.setT(t),t);const file=`${String(i).padStart(2,'0')}-${t}.png`;
+  await page.evaluate(t=>window.setT(t),t);const file=`${String(i).padStart(2,'0')}-${t.toFixed(3)}.png`;
   await fs.writeFile(path.join(out,file),Buffer.from(await page.evaluate(()=>document.querySelector('#film').toDataURL('image/png').split(',')[1]),'base64'));report.screenshots.push({t,file});
  }
  report.motion=[];
@@ -60,10 +62,13 @@ try{
  if(JSON.stringify(report.mapYears)!==JSON.stringify([1960,1975,1989,2000,2014]))report.issues.push({error:'missing map date'});
  // Real native 2K render of one representative frame, not an upscaled raster.
  await page.goto(`http://127.0.0.1:${web.port}/projects/aral-sea/index.html?width=2560`,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.renderSafe||window.renderError,null,{timeout:120000});
- report.native2k=await page.evaluate(()=>{window.setT(57);return window.frameInfo.native;});if(JSON.stringify(report.native2k)!=='[2560,1440]')report.issues.push({error:'2K raster'});
+ report.native2k=await page.evaluate(()=>{window.setT(41.4);return window.frameInfo.native;});if(JSON.stringify(report.native2k)!=='[2560,1440]')report.issues.push({error:'2K raster'});
  await page.evaluate(()=>{document.querySelector('#film').style.width='2560px';document.querySelector('#film').style.height='1440px';});
- await fs.writeFile(path.join(out,'native-2k-harbour.png'),Buffer.from(await page.evaluate(()=>document.querySelector('#film').toDataURL('image/png').split(',')[1]),'base64'));
- report.sampleCount=report.samples.length;report.success=report.errors.length===0&&report.issues.length===0;
+ await fs.writeFile(path.join(out,'native-2k-map.png'),Buffer.from(await page.evaluate(()=>document.querySelector('#film').toDataURL('image/png').split(',')[1]),'base64'));
+ report.shotCount=shots.length;report.sceneCount=new Set(shots.map(s=>s.scene)).size;report.maxShotSeconds=Math.max(...shots.map(s=>s.end-s.start));
+ if(report.maxShotSeconds>3)report.issues.push({error:'shot exceeds three seconds'});
+ for(let i=1;i<shots.length;i++)if(shots[i].scene===shots[i-1].scene)report.issues.push({error:'adjacent scene held',index:i});
+ report.sampleCount=report.samples.length;Object.assign(report,validatePreviewReport(report));
  await fs.writeFile(path.join(out,'browser-report.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({samples:report.sampleCount,errors:report.errors,issues:report.issues,seeks:report.seeks,play:report.play,native2k:report.native2k,success:report.success},null,2));
  if(!report.success)process.exitCode=1;

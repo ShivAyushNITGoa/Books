@@ -42,7 +42,7 @@ export function buildHarbour(parent,n){
  const grit=dust(root,550,7);
  return {root,actors,hero,sea,update(t,shot){
   const state=harbourState(shot,t,n),wet=state.water;
-  const remoteDesert=['desert-bow','ship-graveyard','no-natural-disaster','sea-became-memory'].includes(shot.id);
+  const remoteDesert=['desert-bow','ship-graveyard','no-natural-disaster','sea-became-memory'].includes(shot.beatId||shot.id);
   fixed.visible=!remoteDesert;hullShadow.visible=wet<.01;
   sea.position.z=-49-(1-wet)*100;sea.material.opacity=wet>.01?.9:0;sea.visible=wet>.01;
   hero.position.y=wet>0?-.5*wet+Math.sin(t*1.1)*.025*wet:-.04;

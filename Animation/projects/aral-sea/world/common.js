@@ -1,7 +1,9 @@
 import {T,group,box,ball,tube,segment,batch,material} from '../engine/geometry.js';
 import {seedRandom} from '../engine/math.js';
 export const SEAT={top:.62,hip:.76,torso:1.11,head:1.93,ankleZ:.37};
+const groundTextures=new Map();
 export function groundTexture(kind='sand'){
+ if(groundTextures.has(kind))return groundTextures.get(kind);
  const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d'),r=seedRandom(kind==='salt'?52:91);
  x.fillStyle=kind==='salt'?'#c7b99a':'#bd9f72';x.fillRect(0,0,1024,1024);
  for(let i=0;i<18000;i++){const a=r()*1024,b=r()*1024;x.fillStyle=`rgba(${r()>.5?'255,246,213':'86,64,43'},${r()*.13})`;x.fillRect(a,b,r()*3+1,r()*2+1);}
@@ -10,7 +12,7 @@ export function groundTexture(kind='sand'){
   for(let j=0;j<7;j++){const v=j/6*Math.PI*2,rr=rad*(.7+r()*.5);const xx=a+Math.cos(v)*rr,yy=b+Math.sin(v)*rr;if(j)x.lineTo(xx,yy);else x.moveTo(xx,yy);}
   x.strokeStyle='rgba(109,87,61,.23)';x.lineWidth=1+r()*2;x.stroke();
  }
- const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.repeat.set(12,12);texture.anisotropy=4;return texture;
+ const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.repeat.set(12,12);texture.anisotropy=4;groundTextures.set(kind,texture);return texture;
 }
 export function terrain(parent,kind='sand',size=180){
  const m=new T.Mesh(new T.PlaneGeometry(size,size),new T.MeshStandardMaterial({color:0xffffff,map:groundTexture(kind),roughness:1}));m.rotation.x=-Math.PI/2;m.position.y=-.08;parent.add(m);

@@ -1,0 +1,124 @@
+# Revision 2 source guide
+
+This is an executable scene/camera/geographic rebuild, not just a faster player.
+The audio files and browser playback rate are unchanged.
+
+## 1. Editorial model and camera depth
+
+| File | Responsibility |
+|---|---|
+| `direction/beats.js` | 37 semantic narration beats, linked to the original 76 paragraphs |
+| `direction/timeline.js` | Deterministic 133-shot editor, integer-frame coverage, 64-frame ceiling, setup alternation, semantic water/date state |
+| `direction/lenses.js` | 42 actual camera corridors across 16 moving scene types; eye-in/out, independent aim-in/out and lens angle |
+| `delivery/revision-2/shot-plan.json` | Inspectable generated plan: exact start/end frame, beat, site, lens and comparison flag for every shot |
+
+For a beat of `F` frames, the editor makes `ceil(F / 64)` shots and partitions
+its integer frame interval evenly. No 64-frame shot can exceed 2.666667 seconds
+at 24 fps. Beat boundaries are rounded once to the existing final narration's
+frame grid; coverage is contiguous from frame 0 through frame 7,459. There are
+no gaps/overlaps and no browser playbackRate trick.
+
+Motion within each shot uses `v(u) = 0.7u + 0.3u²(3−2u)`. Its derivative is
+positive on the entire interval, so eye and aim move in one direction without
+pendulum reversal or a start/stop at every frame. The smallest average moving
+camera travel is 1.55 scene units/sec; median is 3.69 versus the prior build's
+0.65 for its moving shots. Scene units/scale differ, so this is a path-travel
+metric, not a promise of a particular perceived optical-speed multiplier.
+Small visit-index corridor offsets add viewpoints without random state. Clean
+cuts replace repeated dark dips. Interior corridors stay inside full room shells.
+
+Five short map comparison shots intentionally hold the same north-up camera at
+1960, 1975, 1989, 2000 and 2014. They are the only fixed cameras. Dynamic basin
+and regional-map views supply the other map coverage. Separate setups can depict
+the same place from a different scale; 17 setups does not mean 17 unique cities.
+
+## 2. Actual geographic maps, not decorative invented coastlines
+
+| File | Responsibility |
+|---|---|
+| `tools/build_geography.py` | Fetch four pinned Natural Earth Git blobs, select/clip regional geometry, create historical reconstructions and 3K atlas |
+| `tools/requirements-geography.txt` | Explicit NumPy/Pillow/Shapely build dependencies |
+| `assets/maps/geography.json` | 572-point late-1950s shoreline, 13 river features, 12 country contexts, port/city coordinates, water-state polygons and dating caveat |
+| `assets/maps/central-asia-atlas-3k.jpg` | 3072×2048 local atlas with real hydrography, modern boundaries, graticule and illustrative shading |
+| `assets/maps/provenance.json` | Natural Earth public-domain source blobs, build output sizes and SHA256s |
+| `maps/geography.js` | Shared geographic projection/inverse, data/texture loading, true polygon holes |
+| `maps/annotations.js` | Camera-projected labels with viewport/legend/caption collision exclusion; no fake north arrow on oblique views |
+| `world/basin.js` | Same geographic data drives registered basin, moving detail and regional setups, with stable water states and flow particles |
+
+Projection is local equirectangular, origin 60°E / 45.2°N, longitude scaled by
+cos(45.2°), 6.4 scene units per latitude degree. It is consistently used for every
+shore vertex, river, city marker, label and atlas plane. It is not an equal-area
+map and no lake area/volume/discharge is computed from it.
+
+The real historic Natural Earth feature is dated **late 1950s**, used as the
+approximate 1960 comparison reference. The 1975 and 1989 extents use erosion/
+clipping of the historic shoreline; 2000 blends reconstructed eastern extent
+with remaining-water geography; 2014 is a qualitative eastern-dry pattern using
+undated Natural Earth remaining-water polygons. These are **not exact dated
+satellite observations**. Modern administrative boundaries are contextual, not
+Soviet-era boundaries. Procedural shading is not measured elevation or a DEM.
+Source date and limitations are visible in the film and preserved in the data.
+
+Rebuild from repository root (raw global datasets stay in ignored output):
+
+```sh
+python3 -m pip install -r Animation/projects/aral-sea/tools/requirements-geography.txt
+python3 Animation/projects/aral-sea/tools/build_geography.py
+```
+
+`gh` is used only to acquire pinned public blobs when the ignored cache is absent.
+The final preview itself loads only bundled same-origin files, with no APIs.
+
+## 3. Scene graph and deeper modeled inserts
+
+`world/index.js` explicitly creates all 17 setups. All updates are functions of
+absolute film time and semantic beat: arbitrary forward/back seeking cannot
+accumulate water, pose, conveyor or particle state.
+
+| New file in `world/inserts/` | Actual modeled content |
+|---|---|
+| `wreck.js` | Open twelve-rib hull section, joined keel/stringers, stranded hull, anchor/18 chain links, discarded planks and grit |
+| `factory.js` | Full building interior, 31 conveyor rollers, fish moving along the belt, supported operator, packing tables/crates, storage and pipework; empty/idle during collapse |
+| `river.js` | 61-point meandering channel ribbon, connected branch channels, bridge/piles/rails, two detailed pumps, surveyor and moving current |
+| `cotton.js` | 140 modeled plants with branched stems, leaves and multi-lobed bolls, five watered furrows, supported path, picker and woven baskets |
+| `delta.js` | Five branching dry-channel reliefs, exposed outlet/pump, salt crystals, dead reeds and drifting dust |
+| `laboratory.js` | Enclosed room, real atlas wall map, sample storage, microscope foot/arm/stage/objective/eyepiece, jars/tray/crystals and researcher |
+| `resident-home.js` | Full room, windows/curtains, floor boards, tableware, kettle/cupboard, supported furniture, resident and dust |
+| `fishing.js` | Working boat/deck-supported fisher, 31-thread suspended net with float/weight lines, attached rigging and fish movement |
+| `spillway.js` | Retaining water, joined piers/platform, twelve-tooth drive gear, handwheel/stem, lifting gate, sloped chute/current and supported keeper |
+
+`world/details/architecture.js` supplies complete floor/wall/ceiling/window
+shells, framed atlases, shelves and leg-supported work surfaces.
+`world/details/machinery.js` supplies built-up pumps, cooling fins, multi-spoke
+handwheels, gear teeth and woven baskets. These are reusable physical assemblies,
+not screen-space icons. Existing harbour, cotton/canal complex, settlement,
+dam and orbital models remain and are intercut with these inserts.
+
+## 4. Runtime, validation and preserved evidence
+
+- `film.js`: loads all geographic/planet assets before exposing `renderSafe`,
+  switches explicit scene roots, evaluates absolute-time camera/world state and
+  composites native 16:9 picture/captions. No change to narration tempo or SFX.
+- `ui/overlay.js`: short beat-level headings, unchanged narration captions, map
+  date/reference notes and projected geographic labels.
+- `tests/aral-film.test.mjs` (under `Animation/tests/`): duration ceiling,
+  alternation, camera movement, geographic projection/provenance, preserved
+  sound hashes, real module resolution and scene-scoped checker regressions.
+- `tools/browser-check.mjs`: start/middle/end of all shots plus regular samples,
+  seek identity, short temporal samples, controls, native 2K and map registration.
+- `tools/validate-preview-report.mjs`: reusable validation of captured runtime
+  states. Revision-1's harbour-only `remoteDesert` property must not be required
+  on new wreck/delta builders; its correction is explicitly recorded, not hidden.
+- `tools/smoke-v2.mjs`: one real browser state and native still for every setup.
+- `delivery/revision-2/`: current named evidence and source snapshot. Existing
+  `delivery/preview-qa.json`, `browser-report.json`, `preview-source.json` and
+  original review sheets remain revision-1 evidence, not current pass claims.
+
+## Limits / next gate
+
+Models and extents remain educational reconstructions, not historical portraits,
+photogrammetry or hydraulic simulation. Fast cuts are deliberately much quicker
+than revision 1. Captions remain pause/weight estimates. Human review samples
+native frames and reduced contact/motion sheets, not every native frame or a
+full-length audio approval. No full video export has started. Review the updated
+live preview before deciding whether the new pace should be rendered.
