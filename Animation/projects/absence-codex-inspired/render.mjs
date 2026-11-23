@@ -29,7 +29,7 @@ const stills=process.argv.includes('--stills'),benchmark=process.argv.includes('
 const output=path.join(outDir,'absence-codex-inspired-1080.mp4'),temp=path.join(outDir,'render.part.mp4');
 const audio=path.join(here,'media/mix_full.wav');
 const bin=execFileSync('python3',['-c','import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())'],{encoding:'utf8'}).trim();
-const web=await serve({port:0});let browser,encoder,done;
+const web=await serve({port:0,entry:'/projects/absence-codex-inspired/preview.html'});let browser,encoder,done;
 try {
   browser=await chromium.launch({executablePath:await chromiumPkg.executablePath(),headless:true,args:[...chromiumPkg.args,'--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
   const page=await browser.newPage({viewport:{width:720,height:1280}}),errors=[];

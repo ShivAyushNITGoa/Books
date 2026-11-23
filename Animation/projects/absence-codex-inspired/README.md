@@ -2,7 +2,7 @@
 
 A reference-informed reworking of the previous performed stickfigure story. See [REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md) for sampled visual observations, editorial mapping, and limitations. The original reference video is not redistributed here.
 
-The existing 24-scene visual structure, two recurring Indian male characters, Hindi voice-05 narration at 1.15×, concept overlays, and audio mix remain. This version uses larger expressive round heads and flexible black limbs, simplified bodies, outlined sets, perspective floorboards and side walls, and selected closer shots. These are rendered as layered, shaded canvas illustrations; they are not 3D geometry. Talking mouths are procedural, not word-synchronized. Scene timing is approximate, not transcript-aligned.
+The existing 24-scene visual structure, two recurring Indian male characters, Hindi voice-05 narration at 1.15×, concept overlays, and audio mix remain. This version uses larger expressive round heads and flexible black limbs, simplified bodies, outlined sets, perspective floorboards, receding ceiling beams, distinctive locations and selected closer shots. A separate illustrated laboratory with two changing jars provides a visual scarcity insert. The rig adds outlined/half-lidded eyes, more distinct expressions, curved arms and bent seated legs. These are rendered as layered, shaded canvas illustrations; they are not 3D geometry. Talking mouths are procedural, not word-synchronized. Scene timing is approximate, not transcript-aligned.
 
 ## Reproduce
 
@@ -19,4 +19,4 @@ node Animation/projects/absence-codex-inspired/render.mjs
 python3 Animation/projects/absence-codex-inspired/qa.py
 ```
 
-Native 1080×1920, 30 fps benchmark: 30 frames in 10.847 seconds, estimated 24.2 minutes, zero browser errors. Source first and last canvas frames were equal. Media and output are ignored derivatives.
+Native 1080×1920, 30 fps benchmark: 30 frames in 11.091 seconds, estimated 24.8 minutes, zero browser errors. Source first and last canvas frames were equal. Media and output are ignored derivatives.

@@ -1,4 +1,5 @@
 /* Reference-informed storybook stickfigure animation: layered canvas, perspective sets and editorial cuts. */
+import {drawRoomDetails, drawScarcityLab} from './world-details.js';
 const canvas=document.querySelector('#c');canvas.width=1080;canvas.height=1920;
 const c=canvas.getContext('2d',{alpha:false});
 await document.fonts.load('700 32px NotoDeva');await document.fonts.ready;
@@ -18,16 +19,23 @@ function person(x,y,who,opt={}){
  const A=who==='A',ink='#19191c',shirt=A?'#414c50':'#85825b';
  let phase=opt.walk||0,sw=Math.sin(phase)*(opt.moving?22:0),sit=typeof opt.sit==='number'?clamp(opt.sit):(opt.sit?1:0);
  E(0,5,44,7,'#15131b55');
- const lk=[mix(-13+sw,27,sit),mix(-45,-56,sit)],lf=[mix(-17+sw,27,sit),-3],rk=[mix(13-sw,48,sit),mix(-45,-58,sit)],rf=[mix(17-sw,48,sit),-3];
+ // Lower the upper body onto the seat but keep the feet planted on the floor.
+ let seatDrop=18*sit,stepBounce=opt.moving?Math.abs(Math.sin(phase))*2:0;
+ c.translate(0,seatDrop-stepBounce);
+ const lk=[mix(-13+sw,9,sit),mix(-45,-72,sit)],lf=[mix(-17+sw,9,sit),-3-seatDrop+stepBounce],rk=[mix(13-sw,38,sit),mix(-45,-72,sit)],rf=[mix(17-sw,38,sit),-3-seatDrop+stepBounce];
  // Simple flexible black stick limbs and oval shoes, as in the reference.
- curve([[-9,-99],lk,lf],ink,8);curve([[9,-99],rk,rf],ink,8);E(lf[0]-4,lf[1],14,5,ink);E(rf[0]+4,rf[1],14,5,ink);
- // Compact rounded tunic with a shallow side-light; clothes identify A and B.
- R(-30,-205,60,111,ink,21);let cloth=c.createLinearGradient(-27,0,27,0);cloth.addColorStop(0,A?'#30383d':'#575c3b');cloth.addColorStop(.45,shirt);cloth.addColorStop(1,A?'#596b70':'#a5a479');R(-27,-202,54,105,cloth,19);
- L(0,-185,0,-105,'#e8d5a888',1);for(let i=0;i<4;i++)C(0,-177+i*16,1.6,'#ddca9e');poly([[-13,-199],[0,-186],[13,-199],[8,-203],[-8,-203]],'#e8d5b5');
+ curve([[-9,-99],lk,lf],ink,8);curve([[9,-99],rk,rf],ink,8);E(lf[0]-4,lf[1],14,6,ink);E(rf[0]+4,rf[1],14,6,ink);E(lf[0]-5,lf[1]-1.5,8,2,A?'#56585b':'#6f6852');E(rf[0]+3,rf[1]-1.5,8,2,A?'#56585b':'#6f6852');
+ // A rounded, tapered shirt and oval hem give the reference's compact costume silhouette.
+ let cloth=c.createLinearGradient(-33,-160,34,-160);cloth.addColorStop(0,A?'#283136':'#555a3a');cloth.addColorStop(.34,A?'#586a6c':'#9c9b70');cloth.addColorStop(.7,shirt);cloth.addColorStop(1,A?'#303b3d':'#626745');
+ c.fillStyle=ink;c.beginPath();c.moveTo(-19,-204);c.bezierCurveTo(-31,-201,-33,-181,-34,-130);c.bezierCurveTo(-37,-102,-28,-91,0,-91);c.bezierCurveTo(28,-91,37,-102,34,-130);c.bezierCurveTo(33,-181,31,-201,19,-204);c.closePath();c.fill();
+ c.fillStyle=cloth;c.beginPath();c.moveTo(-18,-200);c.bezierCurveTo(-27,-196,-29,-175,-30,-130);c.bezierCurveTo(-32,-106,-25,-96,0,-96);c.bezierCurveTo(25,-96,32,-106,30,-130);c.bezierCurveTo(29,-175,27,-196,18,-200);c.closePath();c.fill();
+ E(0,-99,27,7,A?'#394749':'#717451');c.strokeStyle=ink;c.lineWidth=2;c.beginPath();c.ellipse(0,-99,27,7,0,0,Math.PI);c.stroke();
+ poly([[-15,-200],[0,-184],[15,-200],[8,-204],[-8,-204]],'#e9d7ba');L(0,-184,0,-112,'#dfd3b780',1.1);for(let i=0;i<3;i++)C(0,-173+i*17,1.5,'#e3d2ac');
+
  let left=opt.L?[...opt.L]:[-46+(opt.moving?sw*.6:0),-113],right=opt.R?[...opt.R]:[46-(opt.moving?sw*.6:0),-113];
  if(opt.speaking){let f=(frameTime+(A?.2:1.1))%3.4,beat=ramp(f,.2,.8)*(1-ramp(f,2,2.9)),g=Math.sin(frameTime*3.1+(A?0:.8));if(A){right[0]+=beat*13+g*3;right[1]-=beat*18}else{left[0]-=beat*13+g*3;left[1]-=beat*18}}
  function hand(x,y){C(x,y,7.2,ink)}
- function arm(side,pt){let sx=side*24,sy=-190,ex=mix(sx,pt[0],.55)+side*8,ey=mix(sy,pt[1],.53)+7;curve([[sx,sy],[ex,ey],[pt[0],pt[1]]],ink,8);hand(pt[0],pt[1]);}
+ function arm(side,pt){let sx=side*25,sy=-191,ex=mix(sx,pt[0],.5)+side*12,ey=mix(sy,pt[1],.53)+12;c.strokeStyle=ink;c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(ex,ey,pt[0],pt[1]);c.stroke();hand(pt[0],pt[1]);}
  arm(-1,left);arm(1,right);
  // Large, warm ivory circular head, bold contours and minimal brows/eyes.
  c.save();c.translate(0,-244);c.rotate((opt.moving?.04*Math.sin(phase):.035*Math.sin(frameTime*1.7+(A?0:1.5))));
@@ -35,12 +43,21 @@ function person(x,y,who,opt={}){
  // Short black hair in distinct silhouettes, not a borrowed monk costume.
  c.fillStyle=ink;c.beginPath();c.ellipse(0,-12,45,32,0,Math.PI,Math.PI*2);c.lineTo(43,-5);if(A)c.quadraticCurveTo(20,-14,9,-24);else c.quadraticCurveTo(20,-13,6,-18);c.quadraticCurveTo(-12,-8,-44,-6);c.closePath();c.fill();
  c.strokeStyle='#6e6862';c.lineWidth=2;c.beginPath();c.moveTo(-29,-25);c.quadraticCurveTo(-10,-38,13,-33);c.stroke();
- let look=opt.look||0,down=opt.prop==='phone'?3:0,sad=opt.mood==='sad',neutral=opt.mood==='neutral';
- L(-27,-9-(sad?3:0),-11,-10+(sad?2:0),ink,2.6);L(11,-10+(sad?2:0),27,-9-(sad?3:0),ink,2.6);
- if(opt.blink||((frameTime+(A?0:1.25))%4.6<.11)){L(-27,1,-12,1,ink,2);L(12,1,27,1,ink,2)}else{
- E(-20,1,8,7,'#fffdf3');E(20,1,8,7,'#fffdf3');C(-20+look*.45,1+down,3.4,ink);C(20+look*.45,1+down,3.4,ink);C(-19+look*.45,down,1,'#fff');C(21+look*.45,down,1,'#fff');}
- if(!A)for(let j=0;j<13;j++){let xx=(j-6)*4;C(xx,26+Math.abs(j-6)*.35,1.1,'#786455')}
- if(opt.speaking){let h=2+6*Math.abs(Math.sin(frameTime*7+(A?0:1)));E(0,20,7,h,ink);if(h>4)E(0,23,4,1.5,'#d68880')}else{c.strokeStyle=ink;c.lineWidth=2;c.beginPath();if(sad)c.arc(0,26,8,Math.PI*1.15,Math.PI*1.85);else if(neutral){c.moveTo(-7,20);c.lineTo(7,20)}else c.arc(0,13,9,Math.PI*.18,Math.PI*.82);c.stroke()}c.restore();
+ let look=opt.look||0,down=opt.prop==='phone'?2:0,sad=opt.mood==='sad',neutral=opt.mood==='neutral';
+ // Eyebrows and lids are independent so reactions can move from attentive to doubtful.
+ c.strokeStyle='#423d3b';c.lineWidth=3;c.lineCap='round';
+ c.beginPath();if(sad){c.moveTo(-29,-12);c.quadraticCurveTo(-22,-17,-12,-13);c.moveTo(12,-13);c.quadraticCurveTo(22,-17,29,-12)}else{c.moveTo(-29,-13);c.quadraticCurveTo(-20,-16,-11,-13);c.moveTo(11,-13);c.quadraticCurveTo(20,-16,29,-13)}c.stroke();
+ const blink=opt.blink||((frameTime+(A?0:1.25))%4.6<.11);
+ function eye(ex){
+   if(blink){L(ex-8,1,ex+8,1,'#514c49',2.5);return}
+   c.strokeStyle='#686661';c.lineWidth=2.4;c.beginPath();c.ellipse(ex,0,8.5,9,0,0,Math.PI*2);c.stroke();
+   C(ex+look*.45,2+down,3.4,'#575653');
+   if(neutral||opt.prop==='phone'){R(ex-9,-8,18,7,'#f2dfc7');L(ex-9,-1,ex+9,-1,'#5a5551',2.4)}
+ }
+ eye(-19);eye(19);
+ if(!A)for(let j=0;j<11;j++){let xx=(j-5)*4.1;C(xx,29+Math.abs(j-5)*.32,1,'#827565')}
+ if(opt.speaking){let h=2+7*Math.abs(Math.sin(frameTime*6.7+(A?0:1)));E(0,22,8,h,ink);if(h>5)E(0,25,5,2,'#d48c83')}
+ else{c.strokeStyle='#514a46';c.lineWidth=2.2;c.beginPath();if(sad)c.arc(0,30,8,Math.PI*1.15,Math.PI*1.85);else if(neutral){c.moveTo(-7,21);c.lineTo(7,21)}else c.arc(0,15,9,Math.PI*.18,Math.PI*.82);c.stroke()}c.restore();
  if(opt.prop==='phone'){phone(right[0],right[1]-18,opt.notify);hand(right[0],right[1])}
  if(opt.prop==='book'){book(left[0],left[1]-7);hand(left[0]-19,left[1]+1);hand(right[0],right[1])}
  if(opt.prop==='file'){file(right[0]+13,right[1]-15);hand(right[0],right[1])}
@@ -84,26 +101,26 @@ function drapes(x,y,h){R(x-13,y-4,16,h,'#392a2d',5);R(x-10,y,8,h-7,'#725159',4);
 function pottery(x,y){E(x,y,17,4,'#281d1d55');R(x-12,y-24,24,24,'#ac795c',7);R(x-8,y-28,16,7,'#d2a17c',3);L(x-7,y-12,x+7,y-12,'#e0b58f88',1)}
 function wallClock(x,y){C(x,y,24,'#2c2524');C(x,y,21,'#c7a67c');C(x,y,17,'#56423a');for(let i=0;i<12;i++){let a=i*Math.PI/6;C(x+14*Math.sin(a),y-14*Math.cos(a),.9,'#e5d3b1')}L(x,y,x+8,y-4,'#f0dfc1',1.5);L(x,y,x-3,y-10,'#f0dfc1',1.8)}
 function living(){
- wall('#54343b');window3(30,145,165,220,'#a88e7b');drapes(30,145,220);drapes(203,145,220);frame(335,150);
+ wall('#54343b');drawRoomDetails(c,'living');window3(30,145,165,220,'#a88e7b');drapes(30,145,220);drapes(203,145,220);frame(335,150);
  R(318,248,178,10,'#322729',2);books(328,248,5);pottery(445,247);R(467,218,16,29,'#8e9e87',3);
  panel(218,150,88,72,'#927c68','#3c2c2b');L(228,201,293,201,'#d9b99588',2);C(245,172,8,'#d4b080');poly([[229,195],[249,174],[267,194],[279,182],[295,195]],'#6c786d');
  floor(695);rug(270,785,420);sofa(75,640,385);table(270,770,170);cup(225,770);book(300,757);plant(505,700,.8);lamp(35,690);
 }
 function workroom(){
- wall('#493b3a');window3(45,140,165,205,'#aa8f76');drapes(45,140,205);frame(340,150);wallClock(275,195);
+ wall('#405152');drawRoomDetails(c,'workroom');window3(45,140,165,205,'#aa8f76');drapes(45,140,205);frame(340,150);wallClock(275,195);
  R(322,321,174,11,'#302727',2);books(333,321,7);pottery(466,320);
  panel(26,408,117,116,'#65564b','#332b29');for(let j=0;j<3;j++){R(35,425+j*28,96,6,'#44372f');for(let k=0;k<6;k++){R(40+k*14,405+j*28,10,20,['#ac795c','#8b8d6e','#bf9a69','#6e7c76'][k%4],1);L(42+k*14,410+j*28,48+k*14,410+j*28,'#ddc4a077',1)}}
  floor(695);rug(270,798,410);table(275,685,355);R(205,599,130,77,'#282a2b',4);R(211,605,118,62,'#9fa9a1');R(215,609,110,54,'#869d9a');L(225,617,289,617,'#c8d6ca88',2);L(225,624,312,624,'#c8d6ca66',2);R(255,676,30,7,'#373333');R(225,680,100,7,'#ddd1b6',2);cup(143,685);lamp(430,685);plant(490,695,.7);
 }
 function cafe(){
- wall('#6e4841');window3(35,145,180,240,'#bd9e7c');window3(325,145,180,240,'#bf9f7c');drapes(35,145,240);drapes(505,145,240);
+ wall('#805046');drawRoomDetails(c,'cafe');window3(35,145,180,240,'#bd9e7c');window3(325,145,180,240,'#bf9f7c');drapes(35,145,240);drapes(505,145,240);
  panel(225,165,90,120,'#3c3934','#b5956f');for(let j=0;j<5;j++)L(242,191+j*17,297-(j%2)*15,191+j*17,'#d2c2a377',2);C(270,177,3,'#dec79e');
  for(let x of [125,420]){L(x,28,x,95,'#302726',4);E(x,99,28,11,'#302726');E(x,102,23,8,'#aa8155');C(x,105,6,'#e3c893')}
  R(14,450,105,10,'#352727');books(22,450,5);pottery(103,449);R(420,447,105,10,'#352727');pottery(445,446);books(465,446,4);
  floor(695);rug(272,797,400);chair(132,702);chair(411,702);E(272,690,107,21,'#553d32');E(272,685,101,16,'#af8863');L(272,690,272,786,'#40302b',12);E(272,787,55,9,'#40302b');cup(237,685);cup(302,685);plant(510,695,.65);
 }
 function office(){
- wall('#5c4740');window3(345,130,160,225,'#a99b85');drapes(505,130,225);
+ wall('#42585b');drawRoomDetails(c,'office');window3(345,130,160,225,'#a99b85');drapes(505,130,225);
  R(25,155,178,11,'#342a29',2);books(31,155,9);pottery(174,154);frame(230,150);
  panel(33,272,144,180,'#55463d','#302729');for(let j=0;j<3;j++){R(39,315+j*43,132,6,'#302729');books(44,315+j*43,8)}
  panel(200,270,117,103,'#9e7857','#4d3830');for(let j=0;j<3;j++){let x=210+j*33,y=285+(j%2)*13;R(x,y,24,32,'#e0c49c',2);C(x+12,y+2,2,'#805c4f');L(x+4,y+10,x+19,y+10,'#a78d72',1);L(x+4,y+16,x+17,y+16,'#a78d72',1)}
@@ -159,7 +176,7 @@ function drawScene(id,u,d){let q,cut;
  case 'taken':roomPair(u,'opening');break;
  case 'message':if(u<2.5){workroom();person(265,785,'A',{prop:'phone',R:[8,-155],L:[-3+4*Math.sin(u*5),-150],look:2});}else if(u<5.7){living();bigPhone(275,460,1.18,true);clock(450,180,(u-2.5)*2);person(420,750,'B',{sit:true,prop:'phone',R:[5,-145],look:-3,scale:.65});}else{workroom();worker(u);phone(390,662,false);clock(445,170,u*.4)}break;
  case 'absence':roomPair(u,u<5.1?'leaving':'empty');break;
- case 'scarcity':abstract();for(let j=0;j<7;j++){let remain=u<.8+j*.36||j===3;if(remain){let x=120+j*50;R(x,455,32,52,'#b98f58',5);R(x+5,460,22,39,'#d7b478',3)}}E(270,542,180,12,'#1c191b');break;
+ case 'scarcity':drawScarcityLab(c,u);break;
  case 'constant':if(u<2.7){cafe();talkB(390,760,{sit:true,time:u});person(150,760,'A',{sit:true,look:3});}else if(u<5.4){office();person(184,766,'A',{R:[75,-150],look:3});person(320,766,'B',{prop:'file',R:[-56,-145],look:-3});}else{workroom();person(260,778,'A',{prop:'phone',R:[10,-150],L:[-5,-150]});thought(415,390,'phone')}break;
  case 'cafe':cafe();person(140,760,'A',{sit:true,speaking:u<2.8,R:[68,-150+8*Math.sin(u*2)],look:3,mood:'sad'});person(398,760,'B',{sit:true,prop:'phone',R:[10,-150],look:-2});break;
  case 'initiate':if(u<1.7){workroom();person(260,782,'A',{prop:'phone',R:[10,-150],L:[-6+4*Math.sin(u*6),-151]});}else if(u<3.3){cafe();talkB(390,760,{sit:true,time:u});person(140,760,'A',{sit:true,look:3});}else{office();person(180,765,'A',{R:[75,-150]});person(320,765,'B',{prop:'file',R:[-55,-150]})}break;
@@ -185,7 +202,7 @@ function render(t){frameTime=t;t=Math.max(0,Math.min(133.999999,t));let ch=timel
  // Controlled 2D push or lateral pan; last frame matches first without a fade.
  // Reference-like editorial shot changes: wide establishing view, then selected
  // dialogue/prop inserts. Opening and ending remain locked for an exact loop.
- let locked=id==='loop'||id==='taken';let beat=Math.floor(u/2.3),cuts=new Set(['message','constant','initiate','valuing','behaviour','boundaries','pattern','mutual','life','time','nogames','habit','cafe']);
+ let locked=id==='loop'||(id==='taken'&&u<2.3);let beat=Math.floor(u/2.3),cuts=new Set(['taken','message','constant','initiate','valuing','behaviour','boundaries','pattern','mutual','life','time','nogames','habit','cafe']);
  let close=!locked&&cuts.has(id)&&beat%2===1;let target=close?1.48:1.04,cam=locked?1:mix(1,target,ramp(u%2.3,0,.18));
  let focusRight=['cafe','initiate','valuing','behaviour'].includes(id);let fx=close?(focusRight?335:205):270,fy=close?585:480;fx=Math.max(270/cam,Math.min(540-270/cam,fx));fy=Math.max(480/cam,Math.min(960-480/cam,fy));
  c.save();c.translate(270,480);c.scale(cam,cam);c.translate(-fx,-fy);drawScene(id,u,d);c.restore();
