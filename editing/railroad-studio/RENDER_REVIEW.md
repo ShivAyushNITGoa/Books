@@ -18,7 +18,7 @@ Technical verification proves delivery integrity, not source likeness. The openi
 
 The full sequence was enabled for review at the user’s explicit request after the earlier opening-only repair. This does not change the rejected/unapproved artistic status.
 
-Large generated media stays outside Git history. The MP4, verification JSON and comparison ZIP are published as assets of the clearly labeled GitHub review prerelease. See `publication.json` for the release link.
+The user requested the full rendered movie in GitHub. Release-asset upload failed, so a single verified delivery bundle is tracked under `editing/railroad-studio/delivery/` as an explicit exception; all intermediate frames/caches remain ignored. See `publication.json` for the movie link and SHA-256 values.
 
 Live preview: `/` plays the finished MP4, `/render-review` displays comparison sheets, `/reference` retains the original sequential analysis, and `/reconstruction` is the deterministic 3D editor.
 

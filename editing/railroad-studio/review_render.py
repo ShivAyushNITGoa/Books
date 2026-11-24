@@ -78,10 +78,14 @@ def main():
               'notes': notes, 'visualApproval': False}
     (EVIDENCE / 'comparison.json').write_text(json.dumps(report, indent=2)+'\n')
     with zipfile.ZipFile(OUT / 'railroad-review-sheets.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+        def add(file, name):
+            entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(entry, file.read_bytes())
         for file in sorted(EVIDENCE.glob('review-*.jpg')):
-            archive.write(file, file.name)
-        archive.write(EVIDENCE / 'comparison.json', 'comparison.json')
-        archive.write(EVIDENCE / 'poster.jpg', 'poster.jpg')
+            add(file, file.name)
+        add(EVIDENCE / 'comparison.json', 'comparison.json')
+        add(EVIDENCE / 'poster.jpg', 'poster.jpg')
     lines = ['# Full rendered railroad review', '',
              '**Delivery:** full exported review draft, not an exact or approved recreation.', '',
              '## Verified media facts', '',
@@ -95,7 +99,7 @@ def main():
              '## Limits and visual findings', '',
              'Technical verification proves delivery integrity, not source likeness. The opening uses an articulated mesh repair; later characters still use graphic artwork rigs. Exact lens, action, staging, texture and dissolve matching remain incomplete. No proposed pixel-overlay tolerance has been certified.', '',
              'The full sequence was enabled for review at the user’s explicit request after the earlier opening-only repair. This does not change the rejected/unapproved artistic status.', '',
-             'Large generated media stays outside Git history. The MP4, verification JSON and comparison ZIP are published as assets of the clearly labeled GitHub review prerelease. See `publication.json` for the release link.', '',
+             'The user requested the full rendered movie in GitHub. Release-asset upload failed, so a single verified delivery bundle is tracked under `editing/railroad-studio/delivery/` as an explicit exception; all intermediate frames/caches remain ignored. See `publication.json` for the movie link and SHA-256 values.', '',
              'Live preview: `/` plays the finished MP4, `/render-review` displays comparison sheets, `/reference` retains the original sequential analysis, and `/reconstruction` is the deterministic 3D editor.', '',
              '## Per-beat source comparison', '']
     for scene in plan['scenes']:

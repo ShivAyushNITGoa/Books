@@ -166,3 +166,32 @@ test("reference workbench serves source, plan and exact ranges, not old remakes 
     server.close();
   }
 });
+
+test("tracked delivery is hash-verified and restores a clean-output checkout without downloads", async () => {
+  const { ensureDeliveryBundle, mediaPath, DELIVERY } = await import(
+    "./delivery.mjs"
+  );
+  const os = await import("node:os");
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "railroad-clean-output-"));
+  try {
+    assert.equal(ensureDeliveryBundle({ outputRoot: temp }), true);
+    assert.equal(
+      mediaPath("railroad-reconstruction.mp4", { outputRoot: temp }),
+      path.join(DELIVERY, "railroad-reconstruction.mp4"),
+    );
+    const files = fs.readdirSync(path.join(temp, "render-review"));
+    assert.equal(
+      files.filter((name) => /^review-0[1-8]\.jpg$/.test(name)).length,
+      8,
+    );
+    assert.ok(files.includes("poster.jpg"));
+    const evidence = JSON.parse(
+      fs.readFileSync(path.join(temp, "render-review/comparison.json")),
+    );
+    assert.equal(evidence.reviewWindows.length, 64);
+    assert.equal(evidence.visualApproval, false);
+    assert.equal(Object.keys(evidence.notes).length, 32);
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});

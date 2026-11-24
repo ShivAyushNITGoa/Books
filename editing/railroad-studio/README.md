@@ -25,17 +25,19 @@ Open **port 3002** (server binds to `0.0.0.0`):
 
 The main player has a single `<video>` element. Switching to the original replaces that player's media and explicitly changes its label, preventing doubled audio. Both mobile and desktop preserve 9:16 rather than stretching the picture. The main player does not build/render a WebGL scene during MP4 playback.
 
-## Retrieve the published movie on a fresh checkout
+## Self-contained GitHub delivery
 
-Large generated videos, source frame samples and toolchains remain ignored instead of entering Git history. The full MP4, verification JSON and comparison-sheet ZIP are GitHub **review prerelease assets**. `publication.json` records the repository, current working branch, release link and movie hash.
+The requested full movie and its verification/comparison bundle are tracked in **`editing/railroad-studio/delivery/`**. GitHub's release-upload endpoint failed, so this is a deliberate, single-artifact exception to the normal ignored-output rule. All frame datasets, render intermediates and toolchains remain ignored. No unrelated generated movies were added.
 
-With GitHub CLI available:
+After cloning/pulling this branch, `npm ci` and `npm run dev` are enough for full-MP4 playback: no Python, FFmpeg, Chromium or GitHub credentials are needed. At startup, the server verifies the bundled movie and comparison-ZIP hashes and safely restores the eight comparison sheets from that ZIP into ignored output. `publication.json` records the direct GitHub movie link and hashes.
+
+Optional explicit bundle verification/restoration:
 
 ```sh
 node editing/railroad-studio/fetch_render.mjs
 ```
 
-This downloads assets into `output/railroad-remake/` and validates the MP4 SHA-256 before you run the preview. Alternatively, download `railroad-reconstruction.mp4` and its verification JSON from the release into that folder. The main player works without Python, source frame extraction or Chromium when the published MP4 is already downloaded.
+The server prefers a locally regenerated completed movie if present; otherwise it serves the tracked bundle. The original reference remains the separately labeled tracked source video, never a fallback for a missing reconstruction.
 
 ## Rebuild media / source evidence
 

@@ -1,0 +1,12 @@
+{
+  "kind": "new reconstruction draft, not source footage",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "frames": 1958,
+  "duration": 65.258186,
+  "audio": "original AAC stream copied without re-encoding",
+  "renderSeconds": 1910.067,
+  "browserErrors": [],
+  "encoderLog": "[swscaler @ 0x7ff2000e6b40] deprecated pixel format used, make sure you did set range correctly\n"
+}

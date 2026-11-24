@@ -1,0 +1,21 @@
+{
+  "status": "technical delivery checks passed; artistic fidelity not approved",
+  "file": "output/railroad-remake/railroad-reconstruction.mp4",
+  "width": 540,
+  "height": 960,
+  "frames": 1958,
+  "frameRate": "30",
+  "duration": 65.266667,
+  "originalDuration": 65.258186,
+  "originalAACPayloadIdentical": true,
+  "audio": {
+    "sha256": "b325605afa140a790dbc9dcc745b0e402f60fcd9d38186ea801df9dc44f72877",
+    "packets": 2809
+  },
+  "distinctOneSecondPictureChecks": 66,
+  "limitations": [
+    "Review draft at 540\u00d7960, not source 720\u00d71280.",
+    "Not a pixel-perfect recreation; camera/style/action matching remains a visual review task.",
+    "64 continuous review windows are not 64 original hard cuts."
+  ]
+}

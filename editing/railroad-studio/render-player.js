@@ -100,9 +100,9 @@ async function check() {
     const publication = await fetch("/publication.json");
     if (publication.ok) {
       const p = await publication.json();
-      if (p.releaseURL) {
+      if (p.downloadURL || p.releaseURL) {
         $("release").hidden = false;
-        $("release").href = p.releaseURL;
+        $("release").href = p.downloadURL || p.releaseURL;
       }
     }
   } catch (e) {

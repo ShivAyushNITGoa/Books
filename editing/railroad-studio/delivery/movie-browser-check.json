@@ -1,0 +1,277 @@
+{
+  "scope": "Actual full rendered MP4 playback and delivery; not artistic fidelity",
+  "checks": [
+    "Root is the complete 540×960 rendered MP4, not original footage, a 1.83s clip, or a WebGL loop",
+    "All 64 rendered review windows can be sought, including the final reaction",
+    "Actual H.264/AAC movie playback advances without media errors",
+    "Original/new comparison uses one mutually exclusive player with explicit labeling and no doubled audio",
+    "Desktop/mobile preserve native 9:16 and mobile has no horizontal overflow",
+    "Published MP4 supports byte-range seeking and its download link is available"
+  ],
+  "windows": [
+    {
+      "id": "01",
+      "time": 0.4575
+    },
+    {
+      "id": "02",
+      "time": 1.3725
+    },
+    {
+      "id": "03",
+      "time": 2.315
+    },
+    {
+      "id": "04",
+      "time": 3.285
+    },
+    {
+      "id": "05",
+      "time": 4.67
+    },
+    {
+      "id": "06",
+      "time": 6.47
+    },
+    {
+      "id": "07",
+      "time": 7.645
+    },
+    {
+      "id": "08",
+      "time": 8.195
+    },
+    {
+      "id": "09",
+      "time": 9.2775
+    },
+    {
+      "id": "10",
+      "time": 10.8925
+    },
+    {
+      "id": "11",
+      "time": 12.149999
+    },
+    {
+      "id": "12",
+      "time": 13.05
+    },
+    {
+      "id": "13",
+      "time": 14.0425
+    },
+    {
+      "id": "14",
+      "time": 15.1275
+    },
+    {
+      "id": "15",
+      "time": 16.052499
+    },
+    {
+      "id": "16",
+      "time": 16.8175
+    },
+    {
+      "id": "17",
+      "time": 17.75
+    },
+    {
+      "id": "18",
+      "time": 18.85
+    },
+    {
+      "id": "19",
+      "time": 19.9675
+    },
+    {
+      "id": "20",
+      "time": 21.1025
+    },
+    {
+      "id": "21",
+      "time": 22.285
+    },
+    {
+      "id": "22",
+      "time": 23.515
+    },
+    {
+      "id": "23",
+      "time": 24.64
+    },
+    {
+      "id": "24",
+      "time": 25.66
+    },
+    {
+      "id": "25",
+      "time": 26.76
+    },
+    {
+      "id": "26",
+      "time": 27.94
+    },
+    {
+      "id": "27",
+      "time": 29.19
+    },
+    {
+      "id": "28",
+      "time": 30.51
+    },
+    {
+      "id": "29",
+      "time": 31.76
+    },
+    {
+      "id": "30",
+      "time": 32.939999
+    },
+    {
+      "id": "31",
+      "time": 34.165
+    },
+    {
+      "id": "32",
+      "time": 35.435
+    },
+    {
+      "id": "33",
+      "time": 36.6275
+    },
+    {
+      "id": "34",
+      "time": 37.7425
+    },
+    {
+      "id": "35",
+      "time": 38.9175
+    },
+    {
+      "id": "36",
+      "time": 40.1525
+    },
+    {
+      "id": "37",
+      "time": 41.235
+    },
+    {
+      "id": "38",
+      "time": 42.165
+    },
+    {
+      "id": "39",
+      "time": 42.99
+    },
+    {
+      "id": "40",
+      "time": 43.71
+    },
+    {
+      "id": "41",
+      "time": 44.46
+    },
+    {
+      "id": "42",
+      "time": 45.24
+    },
+    {
+      "id": "43",
+      "time": 46.215
+    },
+    {
+      "id": "44",
+      "time": 47.385
+    },
+    {
+      "id": "45",
+      "time": 48.46
+    },
+    {
+      "id": "46",
+      "time": 49.44
+    },
+    {
+      "id": "47",
+      "time": 50.315
+    },
+    {
+      "id": "48",
+      "time": 51.085
+    },
+    {
+      "id": "49",
+      "time": 52.2025
+    },
+    {
+      "id": "50",
+      "time": 53.6675
+    },
+    {
+      "id": "51",
+      "time": 54.8
+    },
+    {
+      "id": "52",
+      "time": 55.6
+    },
+    {
+      "id": "53",
+      "time": 56.457499
+    },
+    {
+      "id": "54",
+      "time": 57.3725
+    },
+    {
+      "id": "55",
+      "time": 58.2225
+    },
+    {
+      "id": "56",
+      "time": 59.0075
+    },
+    {
+      "id": "57",
+      "time": 59.942499
+    },
+    {
+      "id": "58",
+      "time": 61.0275
+    },
+    {
+      "id": "59",
+      "time": 61.927499
+    },
+    {
+      "id": "60",
+      "time": 62.6425
+    },
+    {
+      "id": "61",
+      "time": 63.35
+    },
+    {
+      "id": "62",
+      "time": 64.05
+    },
+    {
+      "id": "63",
+      "time": 64.614546
+    },
+    {
+      "id": "64",
+      "time": 65.043639
+    }
+  ],
+  "media": {
+    "width": 540,
+    "height": 960,
+    "duration": 65.266667,
+    "error": null
+  },
+  "errors": [],
+  "status": "passed"
+}

@@ -13,7 +13,8 @@
     "status": "completed and decoded/verified",
     "duration": 65.266667,
     "movieSHA256": "98dec78ba5144a2b01736c4746987783ced3c3df6f3f428c872c151acf415f22",
-    "browserPlayback": "passed"
+    "browserPlayback": "passed",
+    "delivery": "tracked self-contained delivery bundle; verified hashes in publication.json"
   },
   "visualApproval": false,
   "overlayTolerancesCertified": false,

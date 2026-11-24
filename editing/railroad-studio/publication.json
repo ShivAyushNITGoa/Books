@@ -1,12 +1,15 @@
 {
   "repository": "ShivAyushNITGoa/Books",
   "branch": "arena/ff207b7a-books",
-  "releaseTag": "railroad-review-2026-11-23",
-  "state": "complete verified local movie; GitHub review asset publication pending",
+  "state": "verified complete review delivered in current Git branch; release upload endpoint unavailable",
   "releaseURL": null,
   "movieSHA256": "98dec78ba5144a2b01736c4746987783ced3c3df6f3f428c872c151acf415f22",
   "duration": 65.266667,
   "width": 540,
   "height": 960,
-  "visualApproval": false
+  "visualApproval": false,
+  "deliveryPath": "editing/railroad-studio/delivery",
+  "downloadURL": "https://github.com/ShivAyushNITGoa/Books/blob/arena/ff207b7a-books/editing/railroad-studio/delivery/railroad-reconstruction.mp4?raw=true",
+  "reviewArchiveSHA256": "75023a743ce720d3c5a44a2d576136e8e983b34df81b7505bd1c0ff4b8ef2007",
+  "generatedAssetException": "The user explicitly requested the full rendered video in GitHub. Release upload failed; this single verified delivery bundle is tracked so the checkout is self-contained. All caches and frame datasets remain ignored."
 }

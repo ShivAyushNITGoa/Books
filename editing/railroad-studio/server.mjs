@@ -1,4 +1,5 @@
 import http from "node:http";
+import { mediaPath, ensureDeliveryBundle } from "./delivery.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -66,9 +67,9 @@ export function fileFor(url) {
   if (url === "/word-timings.json")
     return path.join(ROOT, "production/word-timings.json");
   if (url === "/reconstruction.mp4")
-    return path.join(OUT, "railroad-reconstruction.mp4");
+    return mediaPath("railroad-reconstruction.mp4");
   if (url === "/render-verification.json")
-    return path.join(OUT, "railroad-reconstruction.verification.json");
+    return mediaPath("railroad-reconstruction.verification.json");
   if (url === "/render-review.json")
     return path.join(OUT, "render-review/comparison.json");
   if (url === "/render-poster.jpg")
@@ -92,6 +93,7 @@ export function fileFor(url) {
   return null;
 }
 export function serve(port = 3002) {
+  ensureDeliveryBundle();
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
       if (!["GET", "HEAD"].includes(req.method)) {
