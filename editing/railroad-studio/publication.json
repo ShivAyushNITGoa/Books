@@ -2,6 +2,11 @@
   "repository": "ShivAyushNITGoa/Books",
   "branch": "arena/ff207b7a-books",
   "releaseTag": "railroad-review-2026-11-23",
-  "state": "full rendered review export in progress; visual fidelity not approved",
-  "releaseURL": null
+  "state": "complete verified local movie; GitHub review asset publication pending",
+  "releaseURL": null,
+  "movieSHA256": "98dec78ba5144a2b01736c4746987783ced3c3df6f3f428c872c151acf415f22",
+  "duration": 65.266667,
+  "width": 540,
+  "height": 960,
+  "visualApproval": false
 }

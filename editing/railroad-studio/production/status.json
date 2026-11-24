@@ -1,16 +1,19 @@
 {
-  "state": "full timeline enabled for rendered review at explicit user request; export in progress; visual fidelity not approved",
+  "state": "full rendered review complete and technically verified; source comparison documented; visual fidelity not approved",
   "sourceDuration": 65.258186,
   "newPictureImplementation": "articulated opening repair plus later graphic artwork rigs in connected Three.js geography",
   "sourcePicturesUsedAsAnimation": false,
-  "audio": "original mixed AAC retained unchanged; preview plays a hardware-clock-limited decoded 0\u20131.83s excerpt",
+  "audio": "all 2809 original mixed AAC packet payloads byte-identical in completed MP4",
   "reviewWindows": 64,
   "export": {
     "width": 540,
     "height": 960,
     "frameRate": 30,
     "frames": 1958,
-    "status": "full movie export in progress"
+    "status": "completed and decoded/verified",
+    "duration": 65.266667,
+    "movieSHA256": "98dec78ba5144a2b01736c4746987783ced3c3df6f3f428c872c151acf415f22",
+    "browserPlayback": "passed"
   },
   "visualApproval": false,
   "overlayTolerancesCertified": false,
@@ -387,6 +390,16 @@
     "handToGripErrorMax": "less than 1e-8 world units",
     "sawEdgeToRailSurfaceError": 0.0005,
     "javascriptPageErrors": 0,
+    "visualApproval": false
+  },
+  "fullReview": {
+    "sourceExportComparisons": 64,
+    "chronologicalSheets": 8,
+    "perBeatVisualNotes": 32,
+    "allExportFramesDecoded": 1958,
+    "sourceAACPayloadIdentical": true,
+    "nativeBrowserWindowsSought": 64,
+    "browserErrors": [],
     "visualApproval": false
   }
 }
