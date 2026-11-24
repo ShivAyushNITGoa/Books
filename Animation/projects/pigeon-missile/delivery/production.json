@@ -1,0 +1,825 @@
+{
+  "file": "pigeon-missile-narrated-720p.mp4",
+  "sha256": "53ae5e647addfa2a906036ccbc755f5bfd3819ab3c01366275f8246e1cc880b9",
+  "bytes": 18282097,
+  "title": "The US Military Tried Using Pigeons to Guide Missiles",
+  "durationSeconds": 100.07246,
+  "frames": 2402,
+  "speed": 1.15,
+  "speedNote": "Whole programme delivered at 1.15x: narration atempo=1.15, picture sampled every 1.15 narration seconds per frame",
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "videoCodec": "H.264",
+  "audioCodec": "AAC mono 48kHz",
+  "integratedLufs": -16.72,
+  "truePeakDbtp": -1.3,
+  "fullFileDecode": "passed",
+  "unexpectedBlackIntervals": 0,
+  "pictureUnchangedDuringMux": true,
+  "encodedFeatureChecks": [
+    {
+      "time": 6,
+      "feature": "pigeon missile on the hook flight",
+      "visibleFeaturePixels": 667,
+      "passed": true
+    },
+    {
+      "time": 58,
+      "feature": "nose-cone target screen",
+      "visibleFeaturePixels": 279,
+      "passed": true
+    },
+    {
+      "time": 110,
+      "feature": "parking-lot pigeon",
+      "visibleFeaturePixels": 1622,
+      "passed": true
+    }
+  ],
+  "scriptWords": 309,
+  "scriptPreserved": true,
+  "voice": "voice-04 (user-selected; whole programme delivered at 1.15x original pace)",
+  "cameraAudit": {
+    "frames": 2762,
+    "issues": [],
+    "settledBounds": [],
+    "maximumOrientationStep": 3.0615344557922715,
+    "maximumPositionStep": 7.24132546167666,
+    "minimumTerrainClearance": 5.193514591368585,
+    "bearingRanges": {
+      "w0": 22.48737710655966,
+      "w1": 33.30483862244518,
+      "w2": 0.9990762518250151,
+      "w3": 40.91836700375503,
+      "w4": 8.870590582439407,
+      "w5": 57.61011677917208,
+      "w6": 20.243563277115555,
+      "w7": 15.69200707134548,
+      "w8": 60.07844706968647,
+      "w9": 11.267038271154165,
+      "w10": 20.204500459649356
+    },
+    "repeatedOrbits": false
+  },
+  "cameraTraceSha256": "a952c22d5f19fe8fcda19d8906285ad222c87ceb42c1ce242d88886e68dfe439",
+  "renderAssembly": "Full deterministic export",
+  "captions": {
+    "count": 47,
+    "language": "English",
+    "method": "Measured speech activity plus word weights; not forced aligned",
+    "activeWordHighlight": "Per-word spans inside each cue; the spoken word is tinted amber"
+  },
+  "foley": {
+    "description": "Project Pigeon foley (CC0/unlicense): runway wind and drone, bomb whooshes and impacts, lab peck ticks, screen hum, signal blips and fin clanks, launch engine, cancellation stamp, parking-lot coos and bell (narration clock).",
+    "duration": 115.08333333333333,
+    "speed": 1.15,
+    "sources": {
+      "brown": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/Sound-Effects-main/brown.wav",
+      "swosh": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/Sound-Effects-main/swosh.wav",
+      "cracker1": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/sound-cc0-main/cracker1.wav",
+      "cracker2": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/sound-cc0-main/cracker2.wav",
+      "metal1": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/sound-cc0-main/metal1.wav",
+      "steel1": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/sound-cc0-main/steel1.wav",
+      "machinehum": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/Sound-Effects-main/machinehum.wav",
+      "engine": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/Sound-Effects-main/engine.wav",
+      "bell1": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/sound-cc0-main/bell1.wav",
+      "switch": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/sound-cc0-main/switch1.wav",
+      "blip1": "/home/user/Books/Animation/output/bulbous-bow/sfx-src/Sound-Effects-main/blip1.wav"
+    },
+    "licenses": {
+      "github.com/code4fukui/sound-cc0": "Unlicense (public domain)",
+      "github.com/mrbid/Sound-Effects": "Unlicense (public domain)"
+    },
+    "events": [
+      {
+        "source": "brown",
+        "start": 1.0,
+        "gain": 0.05,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 5.0,
+        "gain": 0.05,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 9.0,
+        "gain": 0.05,
+        "samples": 96000
+      },
+      {
+        "source": "swosh",
+        "start": 2.0,
+        "gain": 0.1,
+        "samples": 96000
+      },
+      {
+        "source": "engine",
+        "start": 3.5,
+        "gain": 0.05,
+        "samples": 143818
+      },
+      {
+        "source": "engine",
+        "start": 6.5,
+        "gain": 0.05,
+        "samples": 143818
+      },
+      {
+        "source": "engine",
+        "start": 9.5,
+        "gain": 0.05,
+        "samples": 143818
+      },
+      {
+        "source": "engine",
+        "start": 12.5,
+        "gain": 0.05,
+        "samples": 24000
+      },
+      {
+        "source": "swosh",
+        "start": 9.5,
+        "gain": 0.08,
+        "samples": 96000
+      },
+      {
+        "source": "blip1",
+        "start": 12.6,
+        "gain": 0.06,
+        "samples": 7293
+      },
+      {
+        "source": "brown",
+        "start": 14.5,
+        "gain": 0.04,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 17.0,
+        "gain": 0.04,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 19.5,
+        "gain": 0.04,
+        "samples": 48000
+      },
+      {
+        "source": "swosh",
+        "start": 15.6,
+        "gain": 0.09,
+        "samples": 96000
+      },
+      {
+        "source": "cracker2",
+        "start": 17.1,
+        "gain": 0.07,
+        "samples": 29063
+      },
+      {
+        "source": "cracker2",
+        "start": 18.4,
+        "gain": 0.06,
+        "samples": 29063
+      },
+      {
+        "source": "cracker1",
+        "start": 19.9,
+        "gain": 0.05,
+        "samples": 29163
+      },
+      {
+        "source": "swosh",
+        "start": 25.0,
+        "gain": 0.07,
+        "samples": 96000
+      },
+      {
+        "source": "blip1",
+        "start": 26.9,
+        "gain": 0.06,
+        "samples": 7292
+      },
+      {
+        "source": "brown",
+        "start": 29.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 33.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 37.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 41.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "switch",
+        "start": 30.5,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 31.25,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 32.0,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 32.75,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 33.5,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 34.25,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 35.0,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 35.75,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 36.5,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 37.25,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 38.0,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 38.75,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 39.5,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 40.25,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 41.0,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 41.75,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 42.5,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 43.25,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 44.0,
+        "gain": 0.07,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 44.75,
+        "gain": 0.07,
+        "samples": 12000
+      },
+      {
+        "source": "swosh",
+        "start": 44.5,
+        "gain": 0.06,
+        "samples": 96000
+      },
+      {
+        "source": "swosh",
+        "start": 47.5,
+        "gain": 0.08,
+        "samples": 96000
+      },
+      {
+        "source": "machinehum",
+        "start": 48.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "machinehum",
+        "start": 51.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "machinehum",
+        "start": 54.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "machinehum",
+        "start": 57.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "machinehum",
+        "start": 60.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "machinehum",
+        "start": 63.5,
+        "gain": 0.03,
+        "samples": 48000
+      },
+      {
+        "source": "switch",
+        "start": 49.5,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 50.6,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 51.7,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 52.8,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 53.9,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 55.0,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 56.1,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 57.2,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 58.3,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 59.4,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 60.5,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 61.6,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 62.7,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 63.8,
+        "gain": 0.06,
+        "samples": 9599
+      },
+      {
+        "source": "blip1",
+        "start": 57.0,
+        "gain": 0.07,
+        "samples": 7293
+      },
+      {
+        "source": "metal1",
+        "start": 58.0,
+        "gain": 0.05,
+        "samples": 23068
+      },
+      {
+        "source": "blip1",
+        "start": 59.0,
+        "gain": 0.06,
+        "samples": 7293
+      },
+      {
+        "source": "blip1",
+        "start": 61.0,
+        "gain": 0.07,
+        "samples": 7293
+      },
+      {
+        "source": "steel1",
+        "start": 62.0,
+        "gain": 0.05,
+        "samples": 52797
+      },
+      {
+        "source": "blip1",
+        "start": 63.0,
+        "gain": 0.06,
+        "samples": 7293
+      },
+      {
+        "source": "swosh",
+        "start": 65.5,
+        "gain": 0.07,
+        "samples": 96000
+      },
+      {
+        "source": "switch",
+        "start": 67.0,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 67.9,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 68.8,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 69.7,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 70.6,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 71.5,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 72.4,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 73.3,
+        "gain": 0.06,
+        "samples": 18460
+      },
+      {
+        "source": "blip1",
+        "start": 72.0,
+        "gain": 0.06,
+        "samples": 7293
+      },
+      {
+        "source": "swosh",
+        "start": 76.2,
+        "gain": 0.07,
+        "samples": 96000
+      },
+      {
+        "source": "metal1",
+        "start": 78.5,
+        "gain": 0.05,
+        "samples": 23067
+      },
+      {
+        "source": "engine",
+        "start": 81.6,
+        "gain": 0.07,
+        "samples": 143818
+      },
+      {
+        "source": "engine",
+        "start": 84.2,
+        "gain": 0.07,
+        "samples": 143818
+      },
+      {
+        "source": "engine",
+        "start": 86.8,
+        "gain": 0.07,
+        "samples": 143818
+      },
+      {
+        "source": "engine",
+        "start": 89.4,
+        "gain": 0.07,
+        "samples": 143818
+      },
+      {
+        "source": "engine",
+        "start": 92.0,
+        "gain": 0.07,
+        "samples": 96000
+      },
+      {
+        "source": "swosh",
+        "start": 81.5,
+        "gain": 0.11,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 84.0,
+        "gain": 0.05,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 87.5,
+        "gain": 0.05,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 91.0,
+        "gain": 0.05,
+        "samples": 96000
+      },
+      {
+        "source": "swosh",
+        "start": 88.0,
+        "gain": 0.07,
+        "samples": 96000
+      },
+      {
+        "source": "swosh",
+        "start": 92.0,
+        "gain": 0.06,
+        "samples": 96000
+      },
+      {
+        "source": "swosh",
+        "start": 95.5,
+        "gain": 0.07,
+        "samples": 96000
+      },
+      {
+        "source": "cracker1",
+        "start": 97.4,
+        "gain": 0.1,
+        "samples": 29163
+      },
+      {
+        "source": "metal1",
+        "start": 98.6,
+        "gain": 0.06,
+        "samples": 23067
+      },
+      {
+        "source": "blip1",
+        "start": 99.5,
+        "gain": 0.07,
+        "samples": 7293
+      },
+      {
+        "source": "blip1",
+        "start": 100.2,
+        "gain": 0.06,
+        "samples": 7293
+      },
+      {
+        "source": "swosh",
+        "start": 102.5,
+        "gain": 0.07,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 103.0,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 107.5,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "brown",
+        "start": 112.0,
+        "gain": 0.03,
+        "samples": 96000
+      },
+      {
+        "source": "coo",
+        "start": 108.5,
+        "gain": 0.09,
+        "samples": 50399
+      },
+      {
+        "source": "switch",
+        "start": 110.0,
+        "gain": 0.05,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 110.9,
+        "gain": 0.05,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 111.8,
+        "gain": 0.05,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 112.7,
+        "gain": 0.05,
+        "samples": 18460
+      },
+      {
+        "source": "switch",
+        "start": 113.6,
+        "gain": 0.05,
+        "samples": 18460
+      },
+      {
+        "source": "coo",
+        "start": 111.5,
+        "gain": 0.08,
+        "samples": 50399
+      },
+      {
+        "source": "bell1",
+        "start": 113.5,
+        "gain": 0.05,
+        "samples": 124000
+      }
+    ]
+  },
+  "scientificScope": "Stylised retelling of the historical Project Pigeon (Skinner, 1944). The nose-cone cutaway and signal lines are explanatory illustrations, not blueprints or measured performance.",
+  "environments": [
+    "airfield runway and hangars",
+    "bombing range",
+    "Skinner training lab and cages",
+    "exhibition hangar nose-cone cutaway",
+    "three pigeon compartments",
+    "engineer desk",
+    "launch-pad demonstration",
+    "cancellation corner",
+    "modern parking lot"
+  ],
+  "world": "One continuous World War Two airfield plain: runway, range, lab, hangar, pad and the modern parking lot share a single heightfield; the camera travels one-way between them with no rolling or pendulum moves.",
+  "reviewRevision": "First delivery: captions-only overlay, one-way professional rails (no roll, no pendulum), 1.15x delivery speed, external CC0 foley bed.",
+  "worldStatistics": {
+    "worldWidthMeters": 3000,
+    "sharedLandAndSeabed": true,
+    "runwayLengthMeters": 560,
+    "rangeRadiusMeters": 30,
+    "huts": 0,
+    "cast": 5,
+    "pigeonCompartments": 3,
+    "trainingCages": 3,
+    "parkedAircraft": 3,
+    "lotCars": 3,
+    "worldSets": 7,
+    "repeatedOrbitController": false
+  },
+  "reviewLimits": {
+    "manualAudioListening": false,
+    "everyFramePerceptuallyReviewed": false,
+    "referenceParityClaimed": false,
+    "checks": "All 2762 authored narration-time poses (2402 delivered frames at 1.15x), complete encoded-file decode and representative visual samples"
+  },
+  "sourceSha256": {
+    "index.html": "2d761467cfb9617de55716d154289f3c0a2b13b1c33abeb6912f4e1ae69a28dd",
+    "speed.js": "b8690910dd4fe98cb875a4051cb0745cd59f346083846784a4dbe40a922f7e2e",
+    "script.txt": "7df8784a84243c7697b15a6f93fffc837b0ff86b72e4223c7c5b7c3f66478375",
+    "narration.json": "f39ff4b44cf27ff0049802dffd7969acc812a4bfbe1202cfc652175bebffbacf",
+    "world.js": "9a461b33a1d52ff970188b831852f9ebc1e89d1d0f43af658b3978d9bc92232e",
+    "film.js": "8c6c7eacc0f1d1ee12486e4f9e6b8304da50e56de59962bc62bb16a9769d8840",
+    "environment/geography.js": "e9408b72c6a050c68750112e5c20ad902b91c56454906e88485115114d07b445",
+    "environment/atmosphere.js": "557efa245a9fd89acd4da0a459377ded986518cc23ae3115401b8b6ce28a55ca",
+    "environment/props.js": "70e3269cc25d9d8fe38eebe151bafaabd08f916bb92b95299b327bebf3fccdfd",
+    "direction/timing.js": "d88f1fbe20e12ebc479a5d21fbb304c01548556ee99dd3f96e12c599ce59e346",
+    "direction/choreography.js": "b9b52a079e23e4eaf2e0b9d7618d28cbf580e1aab711a26b742b8c89de5aa0db",
+    "direction/camera.js": "302a74d230ea3daa3029a48bc2168fb2bd0fe78d867c37a04f0bd3018d552151",
+    "direction/math.js": "217874bc9d3ac4cd96e4fd2595ec6f9cd0398308bcee86263ea8a4a53761e5c6",
+    "direction/motion.js": "27b5bf279d4dd770f0663823796f0ca68c0108788c5e28ef5475a7ac6df7e948",
+    "ui/overlay.js": "c30ea7402136d609a9147916e7f88d99058218b58c70de7d08dfd7c75691182c",
+    "tools/prepare_audio.py": "6cc046410f22a2f73acda3f48286a602f51c22b4128b3e423cba687eef349c12",
+    "tools/render.mjs": "1078f74d77e2933dea8e31946d301e109004c271eb696c1f6b6d03cb5997f4d1",
+    "tools/finish.py": "0c6e6bd69071008c3310f7cbfd5b2b544b8eaff737ffac3087e7b768b0252fd7",
+    "tools/mix_foley.py": "d2aaa127731ed6ac5d70669779b96e95c77fcca37a82dd520941e2fbd6683beb",
+    "tests/production.test.mjs": "696fda74b2f20f8e571b73baef9a38de869eff7f1eff0a42292b059f47dca6eb",
+    "tests/browser.mjs": "8ba59e404699cfc991d1431e569518c4d84f40bc05a4150936d2e161aecc9a29",
+    "assets/drawing.js": "e748b14b3d7688c46777481a362d9f5957c077c01df91c88661886bd2cb19841",
+    "audio/takes.json": "1bbc4fe9a493325aeaddc0f3d428b2d684329a75f10954dd252973b2c52ff506",
+    "audio/amplitude.json": "ff822701e75fa9e3d68ec3e7ebab3f81d3608fc3e211895ecd3cf47bd4abaec4",
+    "audio/foley.json": "a38c09bb018cfece5eca7d17f37fadfb6a32f93af798742249c3180c612b7bf8"
+  },
+  "voiceoverSha256": "50ab0e2e0d468e27f8c57e814b1210208b5a2cd6751b9d303c8acb76171a244e"
+}
