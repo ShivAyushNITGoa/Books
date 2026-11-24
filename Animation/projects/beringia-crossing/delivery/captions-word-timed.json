@@ -1,0 +1,9234 @@
+{
+  "words": [
+    {
+      "text": "Twenty",
+      "start": 0.0,
+      "end": 0.38,
+      "index": 0
+    },
+    {
+      "text": "thousand",
+      "start": 0.38,
+      "end": 0.7,
+      "index": 1
+    },
+    {
+      "text": "years",
+      "start": 0.7,
+      "end": 0.92,
+      "index": 2
+    },
+    {
+      "text": "ago,",
+      "start": 0.92,
+      "end": 1.2,
+      "index": 3
+    },
+    {
+      "text": "there",
+      "start": 1.2,
+      "end": 1.63,
+      "index": 4
+    },
+    {
+      "text": "was",
+      "start": 1.63,
+      "end": 1.75,
+      "index": 5
+    },
+    {
+      "text": "no",
+      "start": 1.75,
+      "end": 2.01,
+      "index": 6
+    },
+    {
+      "text": "United",
+      "start": 2.01,
+      "end": 2.44,
+      "index": 7
+    },
+    {
+      "text": "States.",
+      "start": 2.44,
+      "end": 2.98,
+      "index": 8
+    },
+    {
+      "text": "No",
+      "start": 3.16,
+      "end": 3.35,
+      "index": 9
+    },
+    {
+      "text": "Canada.",
+      "start": 3.35,
+      "end": 3.84,
+      "index": 10
+    },
+    {
+      "text": "No",
+      "start": 4.07,
+      "end": 4.22,
+      "index": 11
+    },
+    {
+      "text": "Mexico.",
+      "start": 4.22,
+      "end": 4.77,
+      "index": 12
+    },
+    {
+      "text": "In",
+      "start": 4.98,
+      "end": 5.1,
+      "index": 13
+    },
+    {
+      "text": "fact,",
+      "start": 5.1,
+      "end": 5.64,
+      "index": 14
+    },
+    {
+      "text": "if",
+      "start": 5.77,
+      "end": 5.92,
+      "index": 15
+    },
+    {
+      "text": "you",
+      "start": 5.92,
+      "end": 6.09,
+      "index": 16
+    },
+    {
+      "text": "stood",
+      "start": 6.09,
+      "end": 6.36,
+      "index": 17
+    },
+    {
+      "text": "where",
+      "start": 6.36,
+      "end": 6.61,
+      "index": 18
+    },
+    {
+      "text": "Alaska",
+      "start": 6.61,
+      "end": 6.97,
+      "index": 19
+    },
+    {
+      "text": "is",
+      "start": 6.97,
+      "end": 7.16,
+      "index": 20
+    },
+    {
+      "text": "today",
+      "start": 7.16,
+      "end": 7.71,
+      "index": 21
+    },
+    {
+      "text": "and",
+      "start": 7.71,
+      "end": 7.92,
+      "index": 22
+    },
+    {
+      "text": "looked",
+      "start": 7.92,
+      "end": 8.12,
+      "index": 23
+    },
+    {
+      "text": "west,",
+      "start": 8.12,
+      "end": 8.63,
+      "index": 24
+    },
+    {
+      "text": "you",
+      "start": 8.83,
+      "end": 8.99,
+      "index": 25
+    },
+    {
+      "text": "could",
+      "start": 8.99,
+      "end": 9.27,
+      "index": 26
+    },
+    {
+      "text": "see",
+      "start": 9.27,
+      "end": 9.52,
+      "index": 27
+    },
+    {
+      "text": "Siberia.",
+      "start": 9.52,
+      "end": 10.18,
+      "index": 28
+    },
+    {
+      "text": "And",
+      "start": 10.47,
+      "end": 10.62,
+      "index": 29
+    },
+    {
+      "text": "between",
+      "start": 10.62,
+      "end": 10.94,
+      "index": 30
+    },
+    {
+      "text": "them?",
+      "start": 10.94,
+      "end": 11.15,
+      "index": 31
+    },
+    {
+      "text": "A",
+      "start": 11.49,
+      "end": 11.58,
+      "index": 32
+    },
+    {
+      "text": "massive",
+      "start": 11.58,
+      "end": 12.12,
+      "index": 33
+    },
+    {
+      "text": "stretch",
+      "start": 12.12,
+      "end": 12.46,
+      "index": 34
+    },
+    {
+      "text": "of",
+      "start": 12.46,
+      "end": 12.53,
+      "index": 35
+    },
+    {
+      "text": "land.",
+      "start": 12.53,
+      "end": 12.96,
+      "index": 36
+    },
+    {
+      "text": "No",
+      "start": 13.23,
+      "end": 13.42,
+      "index": 37
+    },
+    {
+      "text": "airport.",
+      "start": 13.42,
+      "end": 13.93,
+      "index": 38
+    },
+    {
+      "text": "No",
+      "start": 14.14,
+      "end": 14.33,
+      "index": 39
+    },
+    {
+      "text": "bridge.",
+      "start": 14.33,
+      "end": 14.77,
+      "index": 40
+    },
+    {
+      "text": "No",
+      "start": 15.02,
+      "end": 15.29,
+      "index": 41
+    },
+    {
+      "text": "welcome",
+      "start": 15.29,
+      "end": 15.65,
+      "index": 42
+    },
+    {
+      "text": "sign.",
+      "start": 15.65,
+      "end": 16.06,
+      "index": 43
+    },
+    {
+      "text": "Just",
+      "start": 16.33,
+      "end": 16.59,
+      "index": 44
+    },
+    {
+      "text": "frozen",
+      "start": 16.59,
+      "end": 16.99,
+      "index": 45
+    },
+    {
+      "text": "wilderness,",
+      "start": 16.99,
+      "end": 17.62,
+      "index": 46
+    },
+    {
+      "text": "enormous",
+      "start": 17.81,
+      "end": 18.33,
+      "index": 47
+    },
+    {
+      "text": "animals,",
+      "start": 18.33,
+      "end": 18.83,
+      "index": 48
+    },
+    {
+      "text": "and",
+      "start": 19.08,
+      "end": 19.23,
+      "index": 49
+    },
+    {
+      "text": "one",
+      "start": 19.23,
+      "end": 19.4,
+      "index": 50
+    },
+    {
+      "text": "of",
+      "start": 19.4,
+      "end": 19.48,
+      "index": 51
+    },
+    {
+      "text": "the",
+      "start": 19.48,
+      "end": 19.55,
+      "index": 52
+    },
+    {
+      "text": "strangest",
+      "start": 19.55,
+      "end": 20.26,
+      "index": 53
+    },
+    {
+      "text": "geographical",
+      "start": 20.26,
+      "end": 20.87,
+      "index": 54
+    },
+    {
+      "text": "accidents",
+      "start": 20.87,
+      "end": 21.37,
+      "index": 55
+    },
+    {
+      "text": "in",
+      "start": 21.37,
+      "end": 21.47,
+      "index": 56
+    },
+    {
+      "text": "human",
+      "start": 21.47,
+      "end": 21.81,
+      "index": 57
+    },
+    {
+      "text": "history.",
+      "start": 21.81,
+      "end": 22.34,
+      "index": 58
+    },
+    {
+      "text": "But",
+      "start": 22.556522,
+      "end": 22.646522,
+      "index": 59
+    },
+    {
+      "text": "here's",
+      "start": 22.646522,
+      "end": 22.866522,
+      "index": 60
+    },
+    {
+      "text": "the",
+      "start": 22.866522,
+      "end": 22.976522,
+      "index": 61
+    },
+    {
+      "text": "interesting",
+      "start": 22.976522,
+      "end": 23.376522,
+      "index": 62
+    },
+    {
+      "text": "part.",
+      "start": 23.376522,
+      "end": 23.726522,
+      "index": 63
+    },
+    {
+      "text": "Our",
+      "start": 24.106522,
+      "end": 24.326522,
+      "index": 64
+    },
+    {
+      "text": "ancestors",
+      "start": 24.326522,
+      "end": 24.866522,
+      "index": 65
+    },
+    {
+      "text": "didn't",
+      "start": 24.866522,
+      "end": 25.076522,
+      "index": 66
+    },
+    {
+      "text": "cross",
+      "start": 25.076522,
+      "end": 25.366522,
+      "index": 67
+    },
+    {
+      "text": "this",
+      "start": 25.366522,
+      "end": 25.546522,
+      "index": 68
+    },
+    {
+      "text": "land",
+      "start": 25.546522,
+      "end": 25.806522,
+      "index": 69
+    },
+    {
+      "text": "because",
+      "start": 25.806522,
+      "end": 26.086522,
+      "index": 70
+    },
+    {
+      "text": "they",
+      "start": 26.086522,
+      "end": 26.186522,
+      "index": 71
+    },
+    {
+      "text": "had",
+      "start": 26.186522,
+      "end": 26.346522,
+      "index": 72
+    },
+    {
+      "text": "discovered",
+      "start": 26.346522,
+      "end": 26.856522,
+      "index": 73
+    },
+    {
+      "text": "a",
+      "start": 26.856522,
+      "end": 26.906522,
+      "index": 74
+    },
+    {
+      "text": "new",
+      "start": 26.906522,
+      "end": 27.246522,
+      "index": 75
+    },
+    {
+      "text": "continent.",
+      "start": 27.246522,
+      "end": 27.786522,
+      "index": 76
+    },
+    {
+      "text": "They",
+      "start": 28.136522,
+      "end": 28.326522,
+      "index": 77
+    },
+    {
+      "text": "were",
+      "start": 28.326522,
+      "end": 28.426522,
+      "index": 78
+    },
+    {
+      "text": "following",
+      "start": 28.426522,
+      "end": 28.806522,
+      "index": 79
+    },
+    {
+      "text": "food.",
+      "start": 28.806522,
+      "end": 29.296522,
+      "index": 80
+    },
+    {
+      "text": "And",
+      "start": 29.566522,
+      "end": 29.836522,
+      "index": 81
+    },
+    {
+      "text": "that",
+      "start": 29.836522,
+      "end": 30.096522,
+      "index": 82
+    },
+    {
+      "text": "simple",
+      "start": 30.096522,
+      "end": 30.446522,
+      "index": 83
+    },
+    {
+      "text": "decision",
+      "start": 30.446522,
+      "end": 30.876522,
+      "index": 84
+    },
+    {
+      "text": "would",
+      "start": 30.876522,
+      "end": 31.056522,
+      "index": 85
+    },
+    {
+      "text": "eventually",
+      "start": 31.056522,
+      "end": 31.516522,
+      "index": 86
+    },
+    {
+      "text": "take",
+      "start": 31.516522,
+      "end": 31.736522,
+      "index": 87
+    },
+    {
+      "text": "humans",
+      "start": 31.736522,
+      "end": 32.176522,
+      "index": 88
+    },
+    {
+      "text": "into",
+      "start": 32.176522,
+      "end": 32.386522,
+      "index": 89
+    },
+    {
+      "text": "an",
+      "start": 32.386522,
+      "end": 32.466522,
+      "index": 90
+    },
+    {
+      "text": "entirely",
+      "start": 32.466522,
+      "end": 33.056522,
+      "index": 91
+    },
+    {
+      "text": "unknown",
+      "start": 33.056522,
+      "end": 33.406522,
+      "index": 92
+    },
+    {
+      "text": "world.",
+      "start": 33.406522,
+      "end": 33.876522,
+      "index": 93
+    },
+    {
+      "text": "So,",
+      "start": 34.446522,
+      "end": 34.776522,
+      "index": 94
+    },
+    {
+      "text": "how",
+      "start": 35.096522,
+      "end": 35.276522,
+      "index": 95
+    },
+    {
+      "text": "did",
+      "start": 35.276522,
+      "end": 35.386522,
+      "index": 96
+    },
+    {
+      "text": "it",
+      "start": 35.386522,
+      "end": 35.486522,
+      "index": 97
+    },
+    {
+      "text": "happen?",
+      "start": 35.486522,
+      "end": 35.856522,
+      "index": 98
+    },
+    {
+      "text": "Let's",
+      "start": 36.146522,
+      "end": 36.346522,
+      "index": 99
+    },
+    {
+      "text": "go",
+      "start": 36.346522,
+      "end": 36.486522,
+      "index": 100
+    },
+    {
+      "text": "back",
+      "start": 36.486522,
+      "end": 36.676522,
+      "index": 101
+    },
+    {
+      "text": "to",
+      "start": 36.676522,
+      "end": 36.766522,
+      "index": 102
+    },
+    {
+      "text": "the",
+      "start": 36.766522,
+      "end": 36.866522,
+      "index": 103
+    },
+    {
+      "text": "Ice",
+      "start": 36.866522,
+      "end": 37.096522,
+      "index": 104
+    },
+    {
+      "text": "Age.",
+      "start": 37.096522,
+      "end": 37.476522,
+      "index": 105
+    },
+    {
+      "text": "Around",
+      "start": 37.796522,
+      "end": 38.146522,
+      "index": 106
+    },
+    {
+      "text": "twenty",
+      "start": 38.146522,
+      "end": 38.466522,
+      "index": 107
+    },
+    {
+      "text": "thousand",
+      "start": 38.466522,
+      "end": 38.846522,
+      "index": 108
+    },
+    {
+      "text": "years",
+      "start": 38.846522,
+      "end": 39.036522,
+      "index": 109
+    },
+    {
+      "text": "ago,",
+      "start": 39.036522,
+      "end": 39.376522,
+      "index": 110
+    },
+    {
+      "text": "Earth",
+      "start": 39.656522,
+      "end": 39.956522,
+      "index": 111
+    },
+    {
+      "text": "looked",
+      "start": 39.956522,
+      "end": 40.196522,
+      "index": 112
+    },
+    {
+      "text": "very",
+      "start": 40.196522,
+      "end": 40.506522,
+      "index": 113
+    },
+    {
+      "text": "different.",
+      "start": 40.506522,
+      "end": 41.016522,
+      "index": 114
+    },
+    {
+      "text": "Huge",
+      "start": 41.296522,
+      "end": 41.656522,
+      "index": 115
+    },
+    {
+      "text": "glaciers",
+      "start": 41.656522,
+      "end": 42.256522,
+      "index": 116
+    },
+    {
+      "text": "covered",
+      "start": 42.256522,
+      "end": 42.536522,
+      "index": 117
+    },
+    {
+      "text": "enormous",
+      "start": 42.536522,
+      "end": 42.976522,
+      "index": 118
+    },
+    {
+      "text": "parts",
+      "start": 42.976522,
+      "end": 43.326522,
+      "index": 119
+    },
+    {
+      "text": "of",
+      "start": 43.326522,
+      "end": 43.396522,
+      "index": 120
+    },
+    {
+      "text": "North",
+      "start": 43.396522,
+      "end": 43.616522,
+      "index": 121
+    },
+    {
+      "text": "America",
+      "start": 43.616522,
+      "end": 44.196522,
+      "index": 122
+    },
+    {
+      "text": "and",
+      "start": 44.196522,
+      "end": 44.376522,
+      "index": 123
+    },
+    {
+      "text": "northern",
+      "start": 44.376522,
+      "end": 44.686522,
+      "index": 124
+    },
+    {
+      "text": "Europe.",
+      "start": 44.686522,
+      "end": 45.136522,
+      "index": 125
+    },
+    {
+      "text": "Some",
+      "start": 45.366522,
+      "end": 45.566522,
+      "index": 126
+    },
+    {
+      "text": "of",
+      "start": 45.566522,
+      "end": 45.666522,
+      "index": 127
+    },
+    {
+      "text": "these",
+      "start": 45.666522,
+      "end": 45.896522,
+      "index": 128
+    },
+    {
+      "text": "ice",
+      "start": 45.896522,
+      "end": 46.116522,
+      "index": 129
+    },
+    {
+      "text": "sheets",
+      "start": 46.116522,
+      "end": 46.456522,
+      "index": 130
+    },
+    {
+      "text": "were",
+      "start": 46.456522,
+      "end": 46.576522,
+      "index": 131
+    },
+    {
+      "text": "thousands",
+      "start": 46.576522,
+      "end": 47.116522,
+      "index": 132
+    },
+    {
+      "text": "of",
+      "start": 47.116522,
+      "end": 47.186522,
+      "index": 133
+    },
+    {
+      "text": "metres",
+      "start": 47.186522,
+      "end": 47.536522,
+      "index": 134
+    },
+    {
+      "text": "thick.",
+      "start": 47.536522,
+      "end": 47.826522,
+      "index": 135
+    },
+    {
+      "text": "And",
+      "start": 48.408696,
+      "end": 48.749938,
+      "index": 136
+    },
+    {
+      "text": "because",
+      "start": 48.749938,
+      "end": 49.09118,
+      "index": 137
+    },
+    {
+      "text": "so",
+      "start": 49.09118,
+      "end": 49.432423,
+      "index": 138
+    },
+    {
+      "text": "much",
+      "start": 49.432423,
+      "end": 49.773665,
+      "index": 139
+    },
+    {
+      "text": "of",
+      "start": 49.773665,
+      "end": 50.114907,
+      "index": 140
+    },
+    {
+      "text": "Earth's",
+      "start": 50.114907,
+      "end": 50.456149,
+      "index": 141
+    },
+    {
+      "text": "water",
+      "start": 50.456149,
+      "end": 50.797392,
+      "index": 142
+    },
+    {
+      "text": "was",
+      "start": 50.797392,
+      "end": 51.138634,
+      "index": 143
+    },
+    {
+      "text": "locked",
+      "start": 51.138634,
+      "end": 51.479876,
+      "index": 144
+    },
+    {
+      "text": "inside",
+      "start": 51.479876,
+      "end": 51.821118,
+      "index": 145
+    },
+    {
+      "text": "them,",
+      "start": 51.821118,
+      "end": 52.162361,
+      "index": 146
+    },
+    {
+      "text": "sea",
+      "start": 52.162361,
+      "end": 52.503603,
+      "index": 147
+    },
+    {
+      "text": "levels",
+      "start": 52.503603,
+      "end": 52.844845,
+      "index": 148
+    },
+    {
+      "text": "dropped",
+      "start": 52.844845,
+      "end": 53.186087,
+      "index": 149
+    },
+    {
+      "text": "dramatically.",
+      "start": 53.186087,
+      "end": 53.527329,
+      "index": 150
+    },
+    {
+      "text": "In",
+      "start": 53.527329,
+      "end": 53.868572,
+      "index": 151
+    },
+    {
+      "text": "some",
+      "start": 53.868572,
+      "end": 54.209814,
+      "index": 152
+    },
+    {
+      "text": "places,",
+      "start": 54.209814,
+      "end": 54.551056,
+      "index": 153
+    },
+    {
+      "text": "the",
+      "start": 54.551056,
+      "end": 54.892298,
+      "index": 154
+    },
+    {
+      "text": "ocean",
+      "start": 54.892298,
+      "end": 55.233541,
+      "index": 155
+    },
+    {
+      "text": "retreated",
+      "start": 55.233541,
+      "end": 55.574783,
+      "index": 156
+    },
+    {
+      "text": "by",
+      "start": 55.574783,
+      "end": 55.916025,
+      "index": 157
+    },
+    {
+      "text": "more",
+      "start": 55.916025,
+      "end": 56.257267,
+      "index": 158
+    },
+    {
+      "text": "than",
+      "start": 56.257267,
+      "end": 56.598509,
+      "index": 159
+    },
+    {
+      "text": "one",
+      "start": 56.598509,
+      "end": 56.939752,
+      "index": 160
+    },
+    {
+      "text": "hundred",
+      "start": 56.939752,
+      "end": 57.280994,
+      "index": 161
+    },
+    {
+      "text": "metres.",
+      "start": 57.280994,
+      "end": 57.622236,
+      "index": 162
+    },
+    {
+      "text": "And",
+      "start": 57.622236,
+      "end": 57.963478,
+      "index": 163
+    },
+    {
+      "text": "something",
+      "start": 57.963478,
+      "end": 58.304721,
+      "index": 164
+    },
+    {
+      "text": "unexpected",
+      "start": 58.304721,
+      "end": 58.645963,
+      "index": 165
+    },
+    {
+      "text": "appeared.",
+      "start": 58.645963,
+      "end": 58.987205,
+      "index": 166
+    },
+    {
+      "text": "Between",
+      "start": 58.987205,
+      "end": 59.328447,
+      "index": 167
+    },
+    {
+      "text": "northeastern",
+      "start": 59.328447,
+      "end": 59.66969,
+      "index": 168
+    },
+    {
+      "text": "Asia",
+      "start": 59.66969,
+      "end": 60.010932,
+      "index": 169
+    },
+    {
+      "text": "and",
+      "start": 60.010932,
+      "end": 60.352174,
+      "index": 170
+    },
+    {
+      "text": "Alaska,",
+      "start": 60.352174,
+      "end": 60.693416,
+      "index": 171
+    },
+    {
+      "text": "a",
+      "start": 60.693416,
+      "end": 61.034658,
+      "index": 172
+    },
+    {
+      "text": "vast",
+      "start": 61.034658,
+      "end": 61.375901,
+      "index": 173
+    },
+    {
+      "text": "stretch",
+      "start": 61.375901,
+      "end": 61.717143,
+      "index": 174
+    },
+    {
+      "text": "of",
+      "start": 61.717143,
+      "end": 62.058385,
+      "index": 175
+    },
+    {
+      "text": "land",
+      "start": 62.058385,
+      "end": 62.399627,
+      "index": 176
+    },
+    {
+      "text": "emerged",
+      "start": 62.399627,
+      "end": 62.74087,
+      "index": 177
+    },
+    {
+      "text": "from",
+      "start": 62.74087,
+      "end": 63.082112,
+      "index": 178
+    },
+    {
+      "text": "the",
+      "start": 63.082112,
+      "end": 63.423354,
+      "index": 179
+    },
+    {
+      "text": "sea.",
+      "start": 63.423354,
+      "end": 63.764596,
+      "index": 180
+    },
+    {
+      "text": "Scientists",
+      "start": 63.764596,
+      "end": 64.105839,
+      "index": 181
+    },
+    {
+      "text": "call",
+      "start": 64.105839,
+      "end": 64.447081,
+      "index": 182
+    },
+    {
+      "text": "this",
+      "start": 64.447081,
+      "end": 64.788323,
+      "index": 183
+    },
+    {
+      "text": "region",
+      "start": 64.788323,
+      "end": 65.129565,
+      "index": 184
+    },
+    {
+      "text": "Beringia.",
+      "start": 65.129565,
+      "end": 65.470807,
+      "index": 185
+    },
+    {
+      "text": "Today,",
+      "start": 65.470807,
+      "end": 65.81205,
+      "index": 186
+    },
+    {
+      "text": "it",
+      "start": 65.81205,
+      "end": 66.153292,
+      "index": 187
+    },
+    {
+      "text": "lies",
+      "start": 66.153292,
+      "end": 66.494534,
+      "index": 188
+    },
+    {
+      "text": "beneath",
+      "start": 66.494534,
+      "end": 66.835776,
+      "index": 189
+    },
+    {
+      "text": "the",
+      "start": 66.835776,
+      "end": 67.177019,
+      "index": 190
+    },
+    {
+      "text": "Bering",
+      "start": 67.177019,
+      "end": 67.518261,
+      "index": 191
+    },
+    {
+      "text": "Strait.",
+      "start": 67.518261,
+      "end": 67.859503,
+      "index": 192
+    },
+    {
+      "text": "But",
+      "start": 67.859503,
+      "end": 68.200745,
+      "index": 193
+    },
+    {
+      "text": "during",
+      "start": 68.200745,
+      "end": 68.541987,
+      "index": 194
+    },
+    {
+      "text": "the",
+      "start": 68.541987,
+      "end": 68.88323,
+      "index": 195
+    },
+    {
+      "text": "Ice",
+      "start": 68.88323,
+      "end": 69.224472,
+      "index": 196
+    },
+    {
+      "text": "Age,",
+      "start": 69.224472,
+      "end": 69.565714,
+      "index": 197
+    },
+    {
+      "text": "it",
+      "start": 69.565714,
+      "end": 69.906956,
+      "index": 198
+    },
+    {
+      "text": "was",
+      "start": 69.906956,
+      "end": 70.248199,
+      "index": 199
+    },
+    {
+      "text": "a",
+      "start": 70.248199,
+      "end": 70.589441,
+      "index": 200
+    },
+    {
+      "text": "real",
+      "start": 70.589441,
+      "end": 70.930683,
+      "index": 201
+    },
+    {
+      "text": "landscape",
+      "start": 70.930683,
+      "end": 71.271925,
+      "index": 202
+    },
+    {
+      "text": "connecting",
+      "start": 71.271925,
+      "end": 71.613168,
+      "index": 203
+    },
+    {
+      "text": "two",
+      "start": 71.613168,
+      "end": 71.95441,
+      "index": 204
+    },
+    {
+      "text": "continents.",
+      "start": 71.95441,
+      "end": 72.295652,
+      "index": 205
+    },
+    {
+      "text": "Basically,",
+      "start": 72.513043,
+      "end": 72.871304,
+      "index": 206
+    },
+    {
+      "text": "the",
+      "start": 72.871304,
+      "end": 73.229565,
+      "index": 207
+    },
+    {
+      "text": "ocean",
+      "start": 73.229565,
+      "end": 73.587826,
+      "index": 208
+    },
+    {
+      "text": "had",
+      "start": 73.587826,
+      "end": 73.946087,
+      "index": 209
+    },
+    {
+      "text": "accidentally",
+      "start": 73.946087,
+      "end": 74.304347,
+      "index": 210
+    },
+    {
+      "text": "built",
+      "start": 74.304347,
+      "end": 74.662608,
+      "index": 211
+    },
+    {
+      "text": "a",
+      "start": 74.662608,
+      "end": 75.020869,
+      "index": 212
+    },
+    {
+      "text": "giant",
+      "start": 75.020869,
+      "end": 75.37913,
+      "index": 213
+    },
+    {
+      "text": "land",
+      "start": 75.37913,
+      "end": 75.737391,
+      "index": 214
+    },
+    {
+      "text": "bridge.",
+      "start": 75.737391,
+      "end": 76.095652,
+      "index": 215
+    },
+    {
+      "text": "And",
+      "start": 76.095652,
+      "end": 76.453913,
+      "index": 216
+    },
+    {
+      "text": "nobody",
+      "start": 76.453913,
+      "end": 76.812174,
+      "index": 217
+    },
+    {
+      "text": "had",
+      "start": 76.812174,
+      "end": 77.170435,
+      "index": 218
+    },
+    {
+      "text": "to",
+      "start": 77.170435,
+      "end": 77.528695,
+      "index": 219
+    },
+    {
+      "text": "pay",
+      "start": 77.528695,
+      "end": 77.886956,
+      "index": 220
+    },
+    {
+      "text": "a",
+      "start": 77.886956,
+      "end": 78.245217,
+      "index": 221
+    },
+    {
+      "text": "toll.",
+      "start": 78.245217,
+      "end": 78.603478,
+      "index": 222
+    },
+    {
+      "text": "But",
+      "start": 78.603478,
+      "end": 78.961739,
+      "index": 223
+    },
+    {
+      "text": "there",
+      "start": 78.961739,
+      "end": 79.32,
+      "index": 224
+    },
+    {
+      "text": "was",
+      "start": 79.32,
+      "end": 79.678261,
+      "index": 225
+    },
+    {
+      "text": "one",
+      "start": 79.678261,
+      "end": 80.036522,
+      "index": 226
+    },
+    {
+      "text": "small",
+      "start": 80.036522,
+      "end": 80.394783,
+      "index": 227
+    },
+    {
+      "text": "problem.",
+      "start": 80.394783,
+      "end": 80.753043,
+      "index": 228
+    },
+    {
+      "text": "It",
+      "start": 80.753043,
+      "end": 81.111304,
+      "index": 229
+    },
+    {
+      "text": "was",
+      "start": 81.111304,
+      "end": 81.469565,
+      "index": 230
+    },
+    {
+      "text": "absolutely",
+      "start": 81.469565,
+      "end": 81.827826,
+      "index": 231
+    },
+    {
+      "text": "freezing.",
+      "start": 81.827826,
+      "end": 82.186087,
+      "index": 232
+    },
+    {
+      "text": "And",
+      "start": 82.186087,
+      "end": 82.544348,
+      "index": 233
+    },
+    {
+      "text": "yet,",
+      "start": 82.544348,
+      "end": 82.902609,
+      "index": 234
+    },
+    {
+      "text": "this",
+      "start": 82.902609,
+      "end": 83.26087,
+      "index": 235
+    },
+    {
+      "text": "wasn't",
+      "start": 83.26087,
+      "end": 83.619131,
+      "index": 236
+    },
+    {
+      "text": "an",
+      "start": 83.619131,
+      "end": 83.977391,
+      "index": 237
+    },
+    {
+      "text": "empty",
+      "start": 83.977391,
+      "end": 84.335652,
+      "index": 238
+    },
+    {
+      "text": "white",
+      "start": 84.335652,
+      "end": 84.693913,
+      "index": 239
+    },
+    {
+      "text": "desert.",
+      "start": 84.693913,
+      "end": 85.052174,
+      "index": 240
+    },
+    {
+      "text": "Beringia",
+      "start": 85.052174,
+      "end": 85.410435,
+      "index": 241
+    },
+    {
+      "text": "supported",
+      "start": 85.410435,
+      "end": 85.768696,
+      "index": 242
+    },
+    {
+      "text": "grasses,",
+      "start": 85.768696,
+      "end": 86.126957,
+      "index": 243
+    },
+    {
+      "text": "shrubs,",
+      "start": 86.126957,
+      "end": 86.485218,
+      "index": 244
+    },
+    {
+      "text": "and",
+      "start": 86.485218,
+      "end": 86.843479,
+      "index": 245
+    },
+    {
+      "text": "animals",
+      "start": 86.843479,
+      "end": 87.201739,
+      "index": 246
+    },
+    {
+      "text": "adapted",
+      "start": 87.201739,
+      "end": 87.56,
+      "index": 247
+    },
+    {
+      "text": "to",
+      "start": 87.56,
+      "end": 87.918261,
+      "index": 248
+    },
+    {
+      "text": "the",
+      "start": 87.918261,
+      "end": 88.276522,
+      "index": 249
+    },
+    {
+      "text": "cold.",
+      "start": 88.276522,
+      "end": 88.634783,
+      "index": 250
+    },
+    {
+      "text": "Mammoths",
+      "start": 88.852174,
+      "end": 89.200696,
+      "index": 251
+    },
+    {
+      "text": "wandered",
+      "start": 89.200696,
+      "end": 89.549217,
+      "index": 252
+    },
+    {
+      "text": "across",
+      "start": 89.549217,
+      "end": 89.897739,
+      "index": 253
+    },
+    {
+      "text": "its",
+      "start": 89.897739,
+      "end": 90.246261,
+      "index": 254
+    },
+    {
+      "text": "plains.",
+      "start": 90.246261,
+      "end": 90.594783,
+      "index": 255
+    },
+    {
+      "text": "Wild",
+      "start": 90.594783,
+      "end": 90.943304,
+      "index": 256
+    },
+    {
+      "text": "horses",
+      "start": 90.943304,
+      "end": 91.291826,
+      "index": 257
+    },
+    {
+      "text": "grazed",
+      "start": 91.291826,
+      "end": 91.640348,
+      "index": 258
+    },
+    {
+      "text": "in",
+      "start": 91.640348,
+      "end": 91.98887,
+      "index": 259
+    },
+    {
+      "text": "the",
+      "start": 91.98887,
+      "end": 92.337391,
+      "index": 260
+    },
+    {
+      "text": "open",
+      "start": 92.337391,
+      "end": 92.685913,
+      "index": 261
+    },
+    {
+      "text": "landscape.",
+      "start": 92.685913,
+      "end": 93.034435,
+      "index": 262
+    },
+    {
+      "text": "Bison",
+      "start": 93.034435,
+      "end": 93.382957,
+      "index": 263
+    },
+    {
+      "text": "moved",
+      "start": 93.382957,
+      "end": 93.731478,
+      "index": 264
+    },
+    {
+      "text": "in",
+      "start": 93.731478,
+      "end": 94.08,
+      "index": 265
+    },
+    {
+      "text": "herds.",
+      "start": 94.08,
+      "end": 94.428522,
+      "index": 266
+    },
+    {
+      "text": "And",
+      "start": 94.428522,
+      "end": 94.777044,
+      "index": 267
+    },
+    {
+      "text": "predators",
+      "start": 94.777044,
+      "end": 95.125565,
+      "index": 268
+    },
+    {
+      "text": "followed",
+      "start": 95.125565,
+      "end": 95.474087,
+      "index": 269
+    },
+    {
+      "text": "them.",
+      "start": 95.474087,
+      "end": 95.822609,
+      "index": 270
+    },
+    {
+      "text": "It",
+      "start": 95.822609,
+      "end": 96.171131,
+      "index": 271
+    },
+    {
+      "text": "was",
+      "start": 96.171131,
+      "end": 96.519652,
+      "index": 272
+    },
+    {
+      "text": "a",
+      "start": 96.519652,
+      "end": 96.868174,
+      "index": 273
+    },
+    {
+      "text": "dangerous",
+      "start": 96.868174,
+      "end": 97.216696,
+      "index": 274
+    },
+    {
+      "text": "place.",
+      "start": 97.216696,
+      "end": 97.565218,
+      "index": 275
+    },
+    {
+      "text": "But",
+      "start": 97.565218,
+      "end": 97.913739,
+      "index": 276
+    },
+    {
+      "text": "for",
+      "start": 97.913739,
+      "end": 98.262261,
+      "index": 277
+    },
+    {
+      "text": "a",
+      "start": 98.262261,
+      "end": 98.610783,
+      "index": 278
+    },
+    {
+      "text": "group",
+      "start": 98.610783,
+      "end": 98.959304,
+      "index": 279
+    },
+    {
+      "text": "of",
+      "start": 98.959304,
+      "end": 99.307826,
+      "index": 280
+    },
+    {
+      "text": "hungry",
+      "start": 99.307826,
+      "end": 99.656348,
+      "index": 281
+    },
+    {
+      "text": "humans,",
+      "start": 99.656348,
+      "end": 100.00487,
+      "index": 282
+    },
+    {
+      "text": "it",
+      "start": 100.00487,
+      "end": 100.353391,
+      "index": 283
+    },
+    {
+      "text": "was",
+      "start": 100.353391,
+      "end": 100.701913,
+      "index": 284
+    },
+    {
+      "text": "also",
+      "start": 100.701913,
+      "end": 101.050435,
+      "index": 285
+    },
+    {
+      "text": "full",
+      "start": 101.050435,
+      "end": 101.398957,
+      "index": 286
+    },
+    {
+      "text": "of",
+      "start": 101.398957,
+      "end": 101.747478,
+      "index": 287
+    },
+    {
+      "text": "opportunity.",
+      "start": 101.747478,
+      "end": 102.096,
+      "index": 288
+    },
+    {
+      "text": "Now,",
+      "start": 102.096,
+      "end": 102.444522,
+      "index": 289
+    },
+    {
+      "text": "imagine",
+      "start": 102.444522,
+      "end": 102.793044,
+      "index": 290
+    },
+    {
+      "text": "a",
+      "start": 102.793044,
+      "end": 103.141565,
+      "index": 291
+    },
+    {
+      "text": "small",
+      "start": 103.141565,
+      "end": 103.490087,
+      "index": 292
+    },
+    {
+      "text": "group",
+      "start": 103.490087,
+      "end": 103.838609,
+      "index": 293
+    },
+    {
+      "text": "of",
+      "start": 103.838609,
+      "end": 104.187131,
+      "index": 294
+    },
+    {
+      "text": "prehistoric",
+      "start": 104.187131,
+      "end": 104.535652,
+      "index": 295
+    },
+    {
+      "text": "hunter-gatherers",
+      "start": 104.535652,
+      "end": 104.884174,
+      "index": 296
+    },
+    {
+      "text": "living",
+      "start": 104.884174,
+      "end": 105.232696,
+      "index": 297
+    },
+    {
+      "text": "in",
+      "start": 105.232696,
+      "end": 105.581218,
+      "index": 298
+    },
+    {
+      "text": "northeastern",
+      "start": 105.581218,
+      "end": 105.929739,
+      "index": 299
+    },
+    {
+      "text": "Asia.",
+      "start": 105.929739,
+      "end": 106.278261,
+      "index": 300
+    },
+    {
+      "text": "They",
+      "start": 106.495652,
+      "end": 106.83288,
+      "index": 301
+    },
+    {
+      "text": "don't",
+      "start": 106.83288,
+      "end": 107.170109,
+      "index": 302
+    },
+    {
+      "text": "have",
+      "start": 107.170109,
+      "end": 107.507337,
+      "index": 303
+    },
+    {
+      "text": "supermarkets.",
+      "start": 107.507337,
+      "end": 107.844565,
+      "index": 304
+    },
+    {
+      "text": "They",
+      "start": 107.844565,
+      "end": 108.181793,
+      "index": 305
+    },
+    {
+      "text": "don't",
+      "start": 108.181793,
+      "end": 108.519022,
+      "index": 306
+    },
+    {
+      "text": "have",
+      "start": 108.519022,
+      "end": 108.85625,
+      "index": 307
+    },
+    {
+      "text": "refrigerators.",
+      "start": 108.85625,
+      "end": 109.193478,
+      "index": 308
+    },
+    {
+      "text": "And",
+      "start": 109.193478,
+      "end": 109.530706,
+      "index": 309
+    },
+    {
+      "text": "if",
+      "start": 109.530706,
+      "end": 109.867935,
+      "index": 310
+    },
+    {
+      "text": "dinner",
+      "start": 109.867935,
+      "end": 110.205163,
+      "index": 311
+    },
+    {
+      "text": "doesn't",
+      "start": 110.205163,
+      "end": 110.542391,
+      "index": 312
+    },
+    {
+      "text": "appear,",
+      "start": 110.542391,
+      "end": 110.879619,
+      "index": 313
+    },
+    {
+      "text": "nobody",
+      "start": 110.879619,
+      "end": 111.216848,
+      "index": 314
+    },
+    {
+      "text": "is",
+      "start": 111.216848,
+      "end": 111.554076,
+      "index": 315
+    },
+    {
+      "text": "ordering",
+      "start": 111.554076,
+      "end": 111.891304,
+      "index": 316
+    },
+    {
+      "text": "pizza.",
+      "start": 111.891304,
+      "end": 112.228533,
+      "index": 317
+    },
+    {
+      "text": "They",
+      "start": 112.228533,
+      "end": 112.565761,
+      "index": 318
+    },
+    {
+      "text": "survive",
+      "start": 112.565761,
+      "end": 112.902989,
+      "index": 319
+    },
+    {
+      "text": "by",
+      "start": 112.902989,
+      "end": 113.240217,
+      "index": 320
+    },
+    {
+      "text": "hunting",
+      "start": 113.240217,
+      "end": 113.577446,
+      "index": 321
+    },
+    {
+      "text": "animals,",
+      "start": 113.577446,
+      "end": 113.914674,
+      "index": 322
+    },
+    {
+      "text": "gathering",
+      "start": 113.914674,
+      "end": 114.251902,
+      "index": 323
+    },
+    {
+      "text": "plants,",
+      "start": 114.251902,
+      "end": 114.58913,
+      "index": 324
+    },
+    {
+      "text": "fishing,",
+      "start": 114.58913,
+      "end": 114.926359,
+      "index": 325
+    },
+    {
+      "text": "and",
+      "start": 114.926359,
+      "end": 115.263587,
+      "index": 326
+    },
+    {
+      "text": "moving",
+      "start": 115.263587,
+      "end": 115.600815,
+      "index": 327
+    },
+    {
+      "text": "when",
+      "start": 115.600815,
+      "end": 115.938043,
+      "index": 328
+    },
+    {
+      "text": "resources",
+      "start": 115.938043,
+      "end": 116.275272,
+      "index": 329
+    },
+    {
+      "text": "become",
+      "start": 116.275272,
+      "end": 116.6125,
+      "index": 330
+    },
+    {
+      "text": "scarce.",
+      "start": 116.6125,
+      "end": 116.949728,
+      "index": 331
+    },
+    {
+      "text": "Their",
+      "start": 116.949728,
+      "end": 117.286957,
+      "index": 332
+    },
+    {
+      "text": "lives",
+      "start": 117.286957,
+      "end": 117.624185,
+      "index": 333
+    },
+    {
+      "text": "depend",
+      "start": 117.624185,
+      "end": 117.961413,
+      "index": 334
+    },
+    {
+      "text": "on",
+      "start": 117.961413,
+      "end": 118.298641,
+      "index": 335
+    },
+    {
+      "text": "understanding",
+      "start": 118.298641,
+      "end": 118.63587,
+      "index": 336
+    },
+    {
+      "text": "the",
+      "start": 118.63587,
+      "end": 118.973098,
+      "index": 337
+    },
+    {
+      "text": "land.",
+      "start": 118.973098,
+      "end": 119.310326,
+      "index": 338
+    },
+    {
+      "text": "Where",
+      "start": 119.310326,
+      "end": 119.647554,
+      "index": 339
+    },
+    {
+      "text": "do",
+      "start": 119.647554,
+      "end": 119.984783,
+      "index": 340
+    },
+    {
+      "text": "animals",
+      "start": 119.984783,
+      "end": 120.322011,
+      "index": 341
+    },
+    {
+      "text": "migrate?",
+      "start": 120.322011,
+      "end": 120.659239,
+      "index": 342
+    },
+    {
+      "text": "Where",
+      "start": 120.659239,
+      "end": 120.996467,
+      "index": 343
+    },
+    {
+      "text": "can",
+      "start": 120.996467,
+      "end": 121.333696,
+      "index": 344
+    },
+    {
+      "text": "they",
+      "start": 121.333696,
+      "end": 121.670924,
+      "index": 345
+    },
+    {
+      "text": "find",
+      "start": 121.670924,
+      "end": 122.008152,
+      "index": 346
+    },
+    {
+      "text": "water?",
+      "start": 122.008152,
+      "end": 122.34538,
+      "index": 347
+    },
+    {
+      "text": "Where",
+      "start": 122.34538,
+      "end": 122.682609,
+      "index": 348
+    },
+    {
+      "text": "can",
+      "start": 122.682609,
+      "end": 123.019837,
+      "index": 349
+    },
+    {
+      "text": "they",
+      "start": 123.019837,
+      "end": 123.357065,
+      "index": 350
+    },
+    {
+      "text": "shelter",
+      "start": 123.357065,
+      "end": 123.694294,
+      "index": 351
+    },
+    {
+      "text": "from",
+      "start": 123.694294,
+      "end": 124.031522,
+      "index": 352
+    },
+    {
+      "text": "the",
+      "start": 124.031522,
+      "end": 124.36875,
+      "index": 353
+    },
+    {
+      "text": "wind?",
+      "start": 124.36875,
+      "end": 124.705978,
+      "index": 354
+    },
+    {
+      "text": "And",
+      "start": 124.705978,
+      "end": 125.043207,
+      "index": 355
+    },
+    {
+      "text": "when",
+      "start": 125.043207,
+      "end": 125.380435,
+      "index": 356
+    },
+    {
+      "text": "the",
+      "start": 125.380435,
+      "end": 125.717663,
+      "index": 357
+    },
+    {
+      "text": "seasons",
+      "start": 125.717663,
+      "end": 126.054891,
+      "index": 358
+    },
+    {
+      "text": "change,",
+      "start": 126.054891,
+      "end": 126.39212,
+      "index": 359
+    },
+    {
+      "text": "where",
+      "start": 126.39212,
+      "end": 126.729348,
+      "index": 360
+    },
+    {
+      "text": "should",
+      "start": 126.729348,
+      "end": 127.066576,
+      "index": 361
+    },
+    {
+      "text": "they",
+      "start": 127.066576,
+      "end": 127.403804,
+      "index": 362
+    },
+    {
+      "text": "go",
+      "start": 127.403804,
+      "end": 127.741033,
+      "index": 363
+    },
+    {
+      "text": "next?",
+      "start": 127.741033,
+      "end": 128.078261,
+      "index": 364
+    },
+    {
+      "text": "Their",
+      "start": 128.295652,
+      "end": 128.659782,
+      "index": 365
+    },
+    {
+      "text": "greatest",
+      "start": 128.659782,
+      "end": 129.023913,
+      "index": 366
+    },
+    {
+      "text": "survival",
+      "start": 129.023913,
+      "end": 129.388043,
+      "index": 367
+    },
+    {
+      "text": "technology",
+      "start": 129.388043,
+      "end": 129.752174,
+      "index": 368
+    },
+    {
+      "text": "isn't",
+      "start": 129.752174,
+      "end": 130.116304,
+      "index": 369
+    },
+    {
+      "text": "a",
+      "start": 130.116304,
+      "end": 130.480435,
+      "index": 370
+    },
+    {
+      "text": "smartphone.",
+      "start": 130.480435,
+      "end": 130.844565,
+      "index": 371
+    },
+    {
+      "text": "It's",
+      "start": 130.844565,
+      "end": 131.208696,
+      "index": 372
+    },
+    {
+      "text": "knowing",
+      "start": 131.208696,
+      "end": 131.572826,
+      "index": 373
+    },
+    {
+      "text": "where",
+      "start": 131.572826,
+      "end": 131.936956,
+      "index": 374
+    },
+    {
+      "text": "the",
+      "start": 131.936956,
+      "end": 132.301087,
+      "index": 375
+    },
+    {
+      "text": "next",
+      "start": 132.301087,
+      "end": 132.665217,
+      "index": 376
+    },
+    {
+      "text": "meal",
+      "start": 132.665217,
+      "end": 133.029348,
+      "index": 377
+    },
+    {
+      "text": "is",
+      "start": 133.029348,
+      "end": 133.393478,
+      "index": 378
+    },
+    {
+      "text": "hiding.",
+      "start": 133.393478,
+      "end": 133.757609,
+      "index": 379
+    },
+    {
+      "text": "Over",
+      "start": 133.757609,
+      "end": 134.121739,
+      "index": 380
+    },
+    {
+      "text": "generations,",
+      "start": 134.121739,
+      "end": 134.48587,
+      "index": 381
+    },
+    {
+      "text": "human",
+      "start": 134.48587,
+      "end": 134.85,
+      "index": 382
+    },
+    {
+      "text": "groups",
+      "start": 134.85,
+      "end": 135.21413,
+      "index": 383
+    },
+    {
+      "text": "spread",
+      "start": 135.21413,
+      "end": 135.578261,
+      "index": 384
+    },
+    {
+      "text": "through",
+      "start": 135.578261,
+      "end": 135.942391,
+      "index": 385
+    },
+    {
+      "text": "northern",
+      "start": 135.942391,
+      "end": 136.306522,
+      "index": 386
+    },
+    {
+      "text": "Asia",
+      "start": 136.306522,
+      "end": 136.670652,
+      "index": 387
+    },
+    {
+      "text": "and",
+      "start": 136.670652,
+      "end": 137.034783,
+      "index": 388
+    },
+    {
+      "text": "into",
+      "start": 137.034783,
+      "end": 137.398913,
+      "index": 389
+    },
+    {
+      "text": "Beringia.",
+      "start": 137.398913,
+      "end": 137.763044,
+      "index": 390
+    },
+    {
+      "text": "We",
+      "start": 137.763044,
+      "end": 138.127174,
+      "index": 391
+    },
+    {
+      "text": "don't",
+      "start": 138.127174,
+      "end": 138.491305,
+      "index": 392
+    },
+    {
+      "text": "know",
+      "start": 138.491305,
+      "end": 138.855435,
+      "index": 393
+    },
+    {
+      "text": "exactly",
+      "start": 138.855435,
+      "end": 139.219565,
+      "index": 394
+    },
+    {
+      "text": "what",
+      "start": 139.219565,
+      "end": 139.583696,
+      "index": 395
+    },
+    {
+      "text": "every",
+      "start": 139.583696,
+      "end": 139.947826,
+      "index": 396
+    },
+    {
+      "text": "journey",
+      "start": 139.947826,
+      "end": 140.311957,
+      "index": 397
+    },
+    {
+      "text": "looked",
+      "start": 140.311957,
+      "end": 140.676087,
+      "index": 398
+    },
+    {
+      "text": "like.",
+      "start": 140.676087,
+      "end": 141.040218,
+      "index": 399
+    },
+    {
+      "text": "There",
+      "start": 141.040218,
+      "end": 141.404348,
+      "index": 400
+    },
+    {
+      "text": "probably",
+      "start": 141.404348,
+      "end": 141.768479,
+      "index": 401
+    },
+    {
+      "text": "wasn't",
+      "start": 141.768479,
+      "end": 142.132609,
+      "index": 402
+    },
+    {
+      "text": "one",
+      "start": 142.132609,
+      "end": 142.496739,
+      "index": 403
+    },
+    {
+      "text": "dramatic",
+      "start": 142.496739,
+      "end": 142.86087,
+      "index": 404
+    },
+    {
+      "text": "expedition",
+      "start": 142.86087,
+      "end": 143.225,
+      "index": 405
+    },
+    {
+      "text": "with",
+      "start": 143.225,
+      "end": 143.589131,
+      "index": 406
+    },
+    {
+      "text": "a",
+      "start": 143.589131,
+      "end": 143.953261,
+      "index": 407
+    },
+    {
+      "text": "leader",
+      "start": 143.953261,
+      "end": 144.317392,
+      "index": 408
+    },
+    {
+      "text": "announcing,",
+      "start": 144.317392,
+      "end": 144.681522,
+      "index": 409
+    },
+    {
+      "text": "everyone,",
+      "start": 144.681522,
+      "end": 145.045653,
+      "index": 410
+    },
+    {
+      "text": "we're",
+      "start": 145.045653,
+      "end": 145.409783,
+      "index": 411
+    },
+    {
+      "text": "going",
+      "start": 145.409783,
+      "end": 145.773913,
+      "index": 412
+    },
+    {
+      "text": "to",
+      "start": 145.773913,
+      "end": 146.138044,
+      "index": 413
+    },
+    {
+      "text": "discover",
+      "start": 146.138044,
+      "end": 146.502174,
+      "index": 414
+    },
+    {
+      "text": "America.",
+      "start": 146.502174,
+      "end": 146.866305,
+      "index": 415
+    },
+    {
+      "text": "Instead,",
+      "start": 146.866305,
+      "end": 147.230435,
+      "index": 416
+    },
+    {
+      "text": "migration",
+      "start": 147.230435,
+      "end": 147.594566,
+      "index": 417
+    },
+    {
+      "text": "likely",
+      "start": 147.594566,
+      "end": 147.958696,
+      "index": 418
+    },
+    {
+      "text": "happened",
+      "start": 147.958696,
+      "end": 148.322827,
+      "index": 419
+    },
+    {
+      "text": "gradually.",
+      "start": 148.322827,
+      "end": 148.686957,
+      "index": 420
+    },
+    {
+      "text": "Small",
+      "start": 148.904348,
+      "end": 149.259609,
+      "index": 421
+    },
+    {
+      "text": "groups",
+      "start": 149.259609,
+      "end": 149.614871,
+      "index": 422
+    },
+    {
+      "text": "moved.",
+      "start": 149.614871,
+      "end": 149.970132,
+      "index": 423
+    },
+    {
+      "text": "Families",
+      "start": 149.970132,
+      "end": 150.325394,
+      "index": 424
+    },
+    {
+      "text": "grew.",
+      "start": 150.325394,
+      "end": 150.680655,
+      "index": 425
+    },
+    {
+      "text": "Other",
+      "start": 150.680655,
+      "end": 151.035917,
+      "index": 426
+    },
+    {
+      "text": "groups",
+      "start": 151.035917,
+      "end": 151.391178,
+      "index": 427
+    },
+    {
+      "text": "followed.",
+      "start": 151.391178,
+      "end": 151.74644,
+      "index": 428
+    },
+    {
+      "text": "And",
+      "start": 151.74644,
+      "end": 152.101701,
+      "index": 429
+    },
+    {
+      "text": "eventually,",
+      "start": 152.101701,
+      "end": 152.456963,
+      "index": 430
+    },
+    {
+      "text": "people",
+      "start": 152.456963,
+      "end": 152.812224,
+      "index": 431
+    },
+    {
+      "text": "occupied",
+      "start": 152.812224,
+      "end": 153.167486,
+      "index": 432
+    },
+    {
+      "text": "different",
+      "start": 153.167486,
+      "end": 153.522747,
+      "index": 433
+    },
+    {
+      "text": "parts",
+      "start": 153.522747,
+      "end": 153.878009,
+      "index": 434
+    },
+    {
+      "text": "of",
+      "start": 153.878009,
+      "end": 154.23327,
+      "index": 435
+    },
+    {
+      "text": "Beringia.",
+      "start": 154.23327,
+      "end": 154.588532,
+      "index": 436
+    },
+    {
+      "text": "Some",
+      "start": 154.588532,
+      "end": 154.943793,
+      "index": 437
+    },
+    {
+      "text": "may",
+      "start": 154.943793,
+      "end": 155.299055,
+      "index": 438
+    },
+    {
+      "text": "have",
+      "start": 155.299055,
+      "end": 155.654316,
+      "index": 439
+    },
+    {
+      "text": "stayed",
+      "start": 155.654316,
+      "end": 156.009578,
+      "index": 440
+    },
+    {
+      "text": "there",
+      "start": 156.009578,
+      "end": 156.364839,
+      "index": 441
+    },
+    {
+      "text": "for",
+      "start": 156.364839,
+      "end": 156.720101,
+      "index": 442
+    },
+    {
+      "text": "generations.",
+      "start": 156.720101,
+      "end": 157.075362,
+      "index": 443
+    },
+    {
+      "text": "This",
+      "start": 157.075362,
+      "end": 157.430624,
+      "index": 444
+    },
+    {
+      "text": "was",
+      "start": 157.430624,
+      "end": 157.785885,
+      "index": 445
+    },
+    {
+      "text": "no",
+      "start": 157.785885,
+      "end": 158.141147,
+      "index": 446
+    },
+    {
+      "text": "quick",
+      "start": 158.141147,
+      "end": 158.496408,
+      "index": 447
+    },
+    {
+      "text": "walk",
+      "start": 158.496408,
+      "end": 158.85167,
+      "index": 448
+    },
+    {
+      "text": "across",
+      "start": 158.85167,
+      "end": 159.206931,
+      "index": 449
+    },
+    {
+      "text": "a",
+      "start": 159.206931,
+      "end": 159.562193,
+      "index": 450
+    },
+    {
+      "text": "bridge.",
+      "start": 159.562193,
+      "end": 159.917454,
+      "index": 451
+    },
+    {
+      "text": "It",
+      "start": 159.917454,
+      "end": 160.272716,
+      "index": 452
+    },
+    {
+      "text": "was",
+      "start": 160.272716,
+      "end": 160.627977,
+      "index": 453
+    },
+    {
+      "text": "a",
+      "start": 160.627977,
+      "end": 160.983239,
+      "index": 454
+    },
+    {
+      "text": "long",
+      "start": 160.983239,
+      "end": 161.3385,
+      "index": 455
+    },
+    {
+      "text": "human",
+      "start": 161.3385,
+      "end": 161.693762,
+      "index": 456
+    },
+    {
+      "text": "story",
+      "start": 161.693762,
+      "end": 162.049023,
+      "index": 457
+    },
+    {
+      "text": "shaped",
+      "start": 162.049023,
+      "end": 162.404285,
+      "index": 458
+    },
+    {
+      "text": "by",
+      "start": 162.404285,
+      "end": 162.759546,
+      "index": 459
+    },
+    {
+      "text": "climate,",
+      "start": 162.759546,
+      "end": 163.114808,
+      "index": 460
+    },
+    {
+      "text": "food,",
+      "start": 163.114808,
+      "end": 163.470069,
+      "index": 461
+    },
+    {
+      "text": "movement",
+      "start": 163.470069,
+      "end": 163.825331,
+      "index": 462
+    },
+    {
+      "text": "and",
+      "start": 163.825331,
+      "end": 164.180592,
+      "index": 463
+    },
+    {
+      "text": "survival.",
+      "start": 164.180592,
+      "end": 164.535854,
+      "index": 464
+    },
+    {
+      "text": "But",
+      "start": 164.535854,
+      "end": 164.891115,
+      "index": 465
+    },
+    {
+      "text": "eventually,",
+      "start": 164.891115,
+      "end": 165.246377,
+      "index": 466
+    },
+    {
+      "text": "the",
+      "start": 165.246377,
+      "end": 165.601638,
+      "index": 467
+    },
+    {
+      "text": "landscape",
+      "start": 165.601638,
+      "end": 165.9569,
+      "index": 468
+    },
+    {
+      "text": "to",
+      "start": 165.9569,
+      "end": 166.312161,
+      "index": 469
+    },
+    {
+      "text": "the",
+      "start": 166.312161,
+      "end": 166.667423,
+      "index": 470
+    },
+    {
+      "text": "south",
+      "start": 166.667423,
+      "end": 167.022684,
+      "index": 471
+    },
+    {
+      "text": "began",
+      "start": 167.022684,
+      "end": 167.377946,
+      "index": 472
+    },
+    {
+      "text": "to",
+      "start": 167.377946,
+      "end": 167.733207,
+      "index": 473
+    },
+    {
+      "text": "matter.",
+      "start": 167.733207,
+      "end": 168.088469,
+      "index": 474
+    },
+    {
+      "text": "Because",
+      "start": 168.088469,
+      "end": 168.44373,
+      "index": 475
+    },
+    {
+      "text": "beyond",
+      "start": 168.44373,
+      "end": 168.798992,
+      "index": 476
+    },
+    {
+      "text": "Alaska",
+      "start": 168.798992,
+      "end": 169.154253,
+      "index": 477
+    },
+    {
+      "text": "lay",
+      "start": 169.154253,
+      "end": 169.509515,
+      "index": 478
+    },
+    {
+      "text": "an",
+      "start": 169.509515,
+      "end": 169.864776,
+      "index": 479
+    },
+    {
+      "text": "enormous",
+      "start": 169.864776,
+      "end": 170.220038,
+      "index": 480
+    },
+    {
+      "text": "world.",
+      "start": 170.220038,
+      "end": 170.575299,
+      "index": 481
+    },
+    {
+      "text": "A",
+      "start": 170.575299,
+      "end": 170.930561,
+      "index": 482
+    },
+    {
+      "text": "world",
+      "start": 170.930561,
+      "end": 171.285822,
+      "index": 483
+    },
+    {
+      "text": "that",
+      "start": 171.285822,
+      "end": 171.641084,
+      "index": 484
+    },
+    {
+      "text": "humans",
+      "start": 171.641084,
+      "end": 171.996345,
+      "index": 485
+    },
+    {
+      "text": "had",
+      "start": 171.996345,
+      "end": 172.351607,
+      "index": 486
+    },
+    {
+      "text": "not",
+      "start": 172.351607,
+      "end": 172.706868,
+      "index": 487
+    },
+    {
+      "text": "yet",
+      "start": 172.706868,
+      "end": 173.06213,
+      "index": 488
+    },
+    {
+      "text": "explored.",
+      "start": 173.06213,
+      "end": 173.417391,
+      "index": 489
+    },
+    {
+      "text": "There",
+      "start": 173.634783,
+      "end": 173.992547,
+      "index": 490
+    },
+    {
+      "text": "was",
+      "start": 173.992547,
+      "end": 174.350311,
+      "index": 491
+    },
+    {
+      "text": "just",
+      "start": 174.350311,
+      "end": 174.708075,
+      "index": 492
+    },
+    {
+      "text": "one",
+      "start": 174.708075,
+      "end": 175.065839,
+      "index": 493
+    },
+    {
+      "text": "obstacle.",
+      "start": 175.065839,
+      "end": 175.423603,
+      "index": 494
+    },
+    {
+      "text": "Actually,",
+      "start": 175.423603,
+      "end": 175.781367,
+      "index": 495
+    },
+    {
+      "text": "two",
+      "start": 175.781367,
+      "end": 176.139131,
+      "index": 496
+    },
+    {
+      "text": "enormous",
+      "start": 176.139131,
+      "end": 176.496895,
+      "index": 497
+    },
+    {
+      "text": "obstacles.",
+      "start": 176.496895,
+      "end": 176.854659,
+      "index": 498
+    },
+    {
+      "text": "The",
+      "start": 176.854659,
+      "end": 177.212423,
+      "index": 499
+    },
+    {
+      "text": "Laurentide",
+      "start": 177.212423,
+      "end": 177.570187,
+      "index": 500
+    },
+    {
+      "text": "Ice",
+      "start": 177.570187,
+      "end": 177.927951,
+      "index": 501
+    },
+    {
+      "text": "Sheet",
+      "start": 177.927951,
+      "end": 178.285715,
+      "index": 502
+    },
+    {
+      "text": "and",
+      "start": 178.285715,
+      "end": 178.643479,
+      "index": 503
+    },
+    {
+      "text": "the",
+      "start": 178.643479,
+      "end": 179.001243,
+      "index": 504
+    },
+    {
+      "text": "Cordilleran",
+      "start": 179.001243,
+      "end": 179.359007,
+      "index": 505
+    },
+    {
+      "text": "Ice",
+      "start": 179.359007,
+      "end": 179.716771,
+      "index": 506
+    },
+    {
+      "text": "Sheet.",
+      "start": 179.716771,
+      "end": 180.074535,
+      "index": 507
+    },
+    {
+      "text": "These",
+      "start": 180.074535,
+      "end": 180.432299,
+      "index": 508
+    },
+    {
+      "text": "giant",
+      "start": 180.432299,
+      "end": 180.790063,
+      "index": 509
+    },
+    {
+      "text": "glaciers",
+      "start": 180.790063,
+      "end": 181.147827,
+      "index": 510
+    },
+    {
+      "text": "covered",
+      "start": 181.147827,
+      "end": 181.50559,
+      "index": 511
+    },
+    {
+      "text": "huge",
+      "start": 181.50559,
+      "end": 181.863354,
+      "index": 512
+    },
+    {
+      "text": "areas",
+      "start": 181.863354,
+      "end": 182.221118,
+      "index": 513
+    },
+    {
+      "text": "of",
+      "start": 182.221118,
+      "end": 182.578882,
+      "index": 514
+    },
+    {
+      "text": "northern",
+      "start": 182.578882,
+      "end": 182.936646,
+      "index": 515
+    },
+    {
+      "text": "North",
+      "start": 182.936646,
+      "end": 183.29441,
+      "index": 516
+    },
+    {
+      "text": "America.",
+      "start": 183.29441,
+      "end": 183.652174,
+      "index": 517
+    },
+    {
+      "text": "And",
+      "start": 183.652174,
+      "end": 184.009938,
+      "index": 518
+    },
+    {
+      "text": "in",
+      "start": 184.009938,
+      "end": 184.367702,
+      "index": 519
+    },
+    {
+      "text": "some",
+      "start": 184.367702,
+      "end": 184.725466,
+      "index": 520
+    },
+    {
+      "text": "periods,",
+      "start": 184.725466,
+      "end": 185.08323,
+      "index": 521
+    },
+    {
+      "text": "they",
+      "start": 185.08323,
+      "end": 185.440994,
+      "index": 522
+    },
+    {
+      "text": "joined",
+      "start": 185.440994,
+      "end": 185.798758,
+      "index": 523
+    },
+    {
+      "text": "together,",
+      "start": 185.798758,
+      "end": 186.156522,
+      "index": 524
+    },
+    {
+      "text": "blocking",
+      "start": 186.156522,
+      "end": 186.514286,
+      "index": 525
+    },
+    {
+      "text": "the",
+      "start": 186.514286,
+      "end": 186.87205,
+      "index": 526
+    },
+    {
+      "text": "route",
+      "start": 186.87205,
+      "end": 187.229814,
+      "index": 527
+    },
+    {
+      "text": "south",
+      "start": 187.229814,
+      "end": 187.587578,
+      "index": 528
+    },
+    {
+      "text": "through",
+      "start": 187.587578,
+      "end": 187.945342,
+      "index": 529
+    },
+    {
+      "text": "the",
+      "start": 187.945342,
+      "end": 188.303106,
+      "index": 530
+    },
+    {
+      "text": "interior.",
+      "start": 188.303106,
+      "end": 188.66087,
+      "index": 531
+    },
+    {
+      "text": "So",
+      "start": 188.878261,
+      "end": 189.193478,
+      "index": 532
+    },
+    {
+      "text": "imagine",
+      "start": 189.193478,
+      "end": 189.508696,
+      "index": 533
+    },
+    {
+      "text": "reaching",
+      "start": 189.508696,
+      "end": 189.823913,
+      "index": 534
+    },
+    {
+      "text": "the",
+      "start": 189.823913,
+      "end": 190.139131,
+      "index": 535
+    },
+    {
+      "text": "gateway",
+      "start": 190.139131,
+      "end": 190.454348,
+      "index": 536
+    },
+    {
+      "text": "to",
+      "start": 190.454348,
+      "end": 190.769565,
+      "index": 537
+    },
+    {
+      "text": "an",
+      "start": 190.769565,
+      "end": 191.084783,
+      "index": 538
+    },
+    {
+      "text": "entirely",
+      "start": 191.084783,
+      "end": 191.4,
+      "index": 539
+    },
+    {
+      "text": "new",
+      "start": 191.4,
+      "end": 191.715217,
+      "index": 540
+    },
+    {
+      "text": "continent,",
+      "start": 191.715217,
+      "end": 192.030435,
+      "index": 541
+    },
+    {
+      "text": "only",
+      "start": 192.030435,
+      "end": 192.345652,
+      "index": 542
+    },
+    {
+      "text": "to",
+      "start": 192.345652,
+      "end": 192.66087,
+      "index": 543
+    },
+    {
+      "text": "discover",
+      "start": 192.66087,
+      "end": 192.976087,
+      "index": 544
+    },
+    {
+      "text": "that",
+      "start": 192.976087,
+      "end": 193.291304,
+      "index": 545
+    },
+    {
+      "text": "someone",
+      "start": 193.291304,
+      "end": 193.606522,
+      "index": 546
+    },
+    {
+      "text": "has",
+      "start": 193.606522,
+      "end": 193.921739,
+      "index": 547
+    },
+    {
+      "text": "parked",
+      "start": 193.921739,
+      "end": 194.236957,
+      "index": 548
+    },
+    {
+      "text": "two",
+      "start": 194.236957,
+      "end": 194.552174,
+      "index": 549
+    },
+    {
+      "text": "gigantic",
+      "start": 194.552174,
+      "end": 194.867391,
+      "index": 550
+    },
+    {
+      "text": "glaciers",
+      "start": 194.867391,
+      "end": 195.182609,
+      "index": 551
+    },
+    {
+      "text": "in",
+      "start": 195.182609,
+      "end": 195.497826,
+      "index": 552
+    },
+    {
+      "text": "front",
+      "start": 195.497826,
+      "end": 195.813043,
+      "index": 553
+    },
+    {
+      "text": "of",
+      "start": 195.813043,
+      "end": 196.128261,
+      "index": 554
+    },
+    {
+      "text": "it.",
+      "start": 196.128261,
+      "end": 196.443478,
+      "index": 555
+    },
+    {
+      "text": "Not",
+      "start": 196.443478,
+      "end": 196.758696,
+      "index": 556
+    },
+    {
+      "text": "exactly",
+      "start": 196.758696,
+      "end": 197.073913,
+      "index": 557
+    },
+    {
+      "text": "ideal",
+      "start": 197.073913,
+      "end": 197.38913,
+      "index": 558
+    },
+    {
+      "text": "travel",
+      "start": 197.38913,
+      "end": 197.704348,
+      "index": 559
+    },
+    {
+      "text": "conditions.",
+      "start": 197.704348,
+      "end": 198.019565,
+      "index": 560
+    },
+    {
+      "text": "For",
+      "start": 198.019565,
+      "end": 198.334783,
+      "index": 561
+    },
+    {
+      "text": "a",
+      "start": 198.334783,
+      "end": 198.65,
+      "index": 562
+    },
+    {
+      "text": "long",
+      "start": 198.65,
+      "end": 198.965217,
+      "index": 563
+    },
+    {
+      "text": "time,",
+      "start": 198.965217,
+      "end": 199.280435,
+      "index": 564
+    },
+    {
+      "text": "scientists",
+      "start": 199.280435,
+      "end": 199.595652,
+      "index": 565
+    },
+    {
+      "text": "believed",
+      "start": 199.595652,
+      "end": 199.910869,
+      "index": 566
+    },
+    {
+      "text": "that",
+      "start": 199.910869,
+      "end": 200.226087,
+      "index": 567
+    },
+    {
+      "text": "early",
+      "start": 200.226087,
+      "end": 200.541304,
+      "index": 568
+    },
+    {
+      "text": "Americans",
+      "start": 200.541304,
+      "end": 200.856522,
+      "index": 569
+    },
+    {
+      "text": "travelled",
+      "start": 200.856522,
+      "end": 201.171739,
+      "index": 570
+    },
+    {
+      "text": "south",
+      "start": 201.171739,
+      "end": 201.486956,
+      "index": 571
+    },
+    {
+      "text": "through",
+      "start": 201.486956,
+      "end": 201.802174,
+      "index": 572
+    },
+    {
+      "text": "an",
+      "start": 201.802174,
+      "end": 202.117391,
+      "index": 573
+    },
+    {
+      "text": "ice-free",
+      "start": 202.117391,
+      "end": 202.432609,
+      "index": 574
+    },
+    {
+      "text": "corridor",
+      "start": 202.432609,
+      "end": 202.747826,
+      "index": 575
+    },
+    {
+      "text": "between",
+      "start": 202.747826,
+      "end": 203.063043,
+      "index": 576
+    },
+    {
+      "text": "these",
+      "start": 203.063043,
+      "end": 203.378261,
+      "index": 577
+    },
+    {
+      "text": "glaciers.",
+      "start": 203.378261,
+      "end": 203.693478,
+      "index": 578
+    },
+    {
+      "text": "But",
+      "start": 203.693478,
+      "end": 204.008695,
+      "index": 579
+    },
+    {
+      "text": "there",
+      "start": 204.008695,
+      "end": 204.323913,
+      "index": 580
+    },
+    {
+      "text": "was",
+      "start": 204.323913,
+      "end": 204.63913,
+      "index": 581
+    },
+    {
+      "text": "a",
+      "start": 204.63913,
+      "end": 204.954348,
+      "index": 582
+    },
+    {
+      "text": "problem.",
+      "start": 204.954348,
+      "end": 205.269565,
+      "index": 583
+    },
+    {
+      "text": "Even",
+      "start": 205.486957,
+      "end": 205.805056,
+      "index": 584
+    },
+    {
+      "text": "when",
+      "start": 205.805056,
+      "end": 206.123155,
+      "index": 585
+    },
+    {
+      "text": "parts",
+      "start": 206.123155,
+      "end": 206.441254,
+      "index": 586
+    },
+    {
+      "text": "of",
+      "start": 206.441254,
+      "end": 206.759353,
+      "index": 587
+    },
+    {
+      "text": "that",
+      "start": 206.759353,
+      "end": 207.077452,
+      "index": 588
+    },
+    {
+      "text": "corridor",
+      "start": 207.077452,
+      "end": 207.395551,
+      "index": 589
+    },
+    {
+      "text": "began",
+      "start": 207.395551,
+      "end": 207.71365,
+      "index": 590
+    },
+    {
+      "text": "opening,",
+      "start": 207.71365,
+      "end": 208.03175,
+      "index": 591
+    },
+    {
+      "text": "it",
+      "start": 208.03175,
+      "end": 208.349849,
+      "index": 592
+    },
+    {
+      "text": "may",
+      "start": 208.349849,
+      "end": 208.667948,
+      "index": 593
+    },
+    {
+      "text": "not",
+      "start": 208.667948,
+      "end": 208.986047,
+      "index": 594
+    },
+    {
+      "text": "have",
+      "start": 208.986047,
+      "end": 209.304146,
+      "index": 595
+    },
+    {
+      "text": "immediately",
+      "start": 209.304146,
+      "end": 209.622245,
+      "index": 596
+    },
+    {
+      "text": "contained",
+      "start": 209.622245,
+      "end": 209.940344,
+      "index": 597
+    },
+    {
+      "text": "enough",
+      "start": 209.940344,
+      "end": 210.258443,
+      "index": 598
+    },
+    {
+      "text": "food",
+      "start": 210.258443,
+      "end": 210.576542,
+      "index": 599
+    },
+    {
+      "text": "and",
+      "start": 210.576542,
+      "end": 210.894641,
+      "index": 600
+    },
+    {
+      "text": "vegetation",
+      "start": 210.894641,
+      "end": 211.21274,
+      "index": 601
+    },
+    {
+      "text": "to",
+      "start": 211.21274,
+      "end": 211.530839,
+      "index": 602
+    },
+    {
+      "text": "support",
+      "start": 211.530839,
+      "end": 211.848938,
+      "index": 603
+    },
+    {
+      "text": "people",
+      "start": 211.848938,
+      "end": 212.167037,
+      "index": 604
+    },
+    {
+      "text": "travelling",
+      "start": 212.167037,
+      "end": 212.485137,
+      "index": 605
+    },
+    {
+      "text": "through",
+      "start": 212.485137,
+      "end": 212.803236,
+      "index": 606
+    },
+    {
+      "text": "it.",
+      "start": 212.803236,
+      "end": 213.121335,
+      "index": 607
+    },
+    {
+      "text": "An",
+      "start": 213.121335,
+      "end": 213.439434,
+      "index": 608
+    },
+    {
+      "text": "open",
+      "start": 213.439434,
+      "end": 213.757533,
+      "index": 609
+    },
+    {
+      "text": "route",
+      "start": 213.757533,
+      "end": 214.075632,
+      "index": 610
+    },
+    {
+      "text": "isn't",
+      "start": 214.075632,
+      "end": 214.393731,
+      "index": 611
+    },
+    {
+      "text": "necessarily",
+      "start": 214.393731,
+      "end": 214.71183,
+      "index": 612
+    },
+    {
+      "text": "a",
+      "start": 214.71183,
+      "end": 215.029929,
+      "index": 613
+    },
+    {
+      "text": "usable",
+      "start": 215.029929,
+      "end": 215.348028,
+      "index": 614
+    },
+    {
+      "text": "route.",
+      "start": 215.348028,
+      "end": 215.666127,
+      "index": 615
+    },
+    {
+      "text": "And",
+      "start": 215.666127,
+      "end": 215.984226,
+      "index": 616
+    },
+    {
+      "text": "this",
+      "start": 215.984226,
+      "end": 216.302325,
+      "index": 617
+    },
+    {
+      "text": "is",
+      "start": 216.302325,
+      "end": 216.620424,
+      "index": 618
+    },
+    {
+      "text": "where",
+      "start": 216.620424,
+      "end": 216.938524,
+      "index": 619
+    },
+    {
+      "text": "another",
+      "start": 216.938524,
+      "end": 217.256623,
+      "index": 620
+    },
+    {
+      "text": "possibility",
+      "start": 217.256623,
+      "end": 217.574722,
+      "index": 621
+    },
+    {
+      "text": "becomes",
+      "start": 217.574722,
+      "end": 217.892821,
+      "index": 622
+    },
+    {
+      "text": "important.",
+      "start": 217.892821,
+      "end": 218.21092,
+      "index": 623
+    },
+    {
+      "text": "The",
+      "start": 218.21092,
+      "end": 218.529019,
+      "index": 624
+    },
+    {
+      "text": "Pacific",
+      "start": 218.529019,
+      "end": 218.847118,
+      "index": 625
+    },
+    {
+      "text": "coast.",
+      "start": 218.847118,
+      "end": 219.165217,
+      "index": 626
+    },
+    {
+      "text": "Some",
+      "start": 219.382609,
+      "end": 219.712021,
+      "index": 627
+    },
+    {
+      "text": "researchers",
+      "start": 219.712021,
+      "end": 220.041433,
+      "index": 628
+    },
+    {
+      "text": "think",
+      "start": 220.041433,
+      "end": 220.370844,
+      "index": 629
+    },
+    {
+      "text": "early",
+      "start": 220.370844,
+      "end": 220.700256,
+      "index": 630
+    },
+    {
+      "text": "people",
+      "start": 220.700256,
+      "end": 221.029668,
+      "index": 631
+    },
+    {
+      "text": "may",
+      "start": 221.029668,
+      "end": 221.35908,
+      "index": 632
+    },
+    {
+      "text": "have",
+      "start": 221.35908,
+      "end": 221.688491,
+      "index": 633
+    },
+    {
+      "text": "travelled",
+      "start": 221.688491,
+      "end": 222.017903,
+      "index": 634
+    },
+    {
+      "text": "south",
+      "start": 222.017903,
+      "end": 222.347315,
+      "index": 635
+    },
+    {
+      "text": "along",
+      "start": 222.347315,
+      "end": 222.676727,
+      "index": 636
+    },
+    {
+      "text": "the",
+      "start": 222.676727,
+      "end": 223.006138,
+      "index": 637
+    },
+    {
+      "text": "Pacific",
+      "start": 223.006138,
+      "end": 223.33555,
+      "index": 638
+    },
+    {
+      "text": "coastline.",
+      "start": 223.33555,
+      "end": 223.664962,
+      "index": 639
+    },
+    {
+      "text": "They",
+      "start": 223.664962,
+      "end": 223.994374,
+      "index": 640
+    },
+    {
+      "text": "could",
+      "start": 223.994374,
+      "end": 224.323785,
+      "index": 641
+    },
+    {
+      "text": "have",
+      "start": 224.323785,
+      "end": 224.653197,
+      "index": 642
+    },
+    {
+      "text": "used",
+      "start": 224.653197,
+      "end": 224.982609,
+      "index": 643
+    },
+    {
+      "text": "coastal",
+      "start": 224.982609,
+      "end": 225.312021,
+      "index": 644
+    },
+    {
+      "text": "resources,",
+      "start": 225.312021,
+      "end": 225.641433,
+      "index": 645
+    },
+    {
+      "text": "including",
+      "start": 225.641433,
+      "end": 225.970844,
+      "index": 646
+    },
+    {
+      "text": "fish,",
+      "start": 225.970844,
+      "end": 226.300256,
+      "index": 647
+    },
+    {
+      "text": "shellfish",
+      "start": 226.300256,
+      "end": 226.629668,
+      "index": 648
+    },
+    {
+      "text": "and",
+      "start": 226.629668,
+      "end": 226.95908,
+      "index": 649
+    },
+    {
+      "text": "marine",
+      "start": 226.95908,
+      "end": 227.288491,
+      "index": 650
+    },
+    {
+      "text": "animals.",
+      "start": 227.288491,
+      "end": 227.617903,
+      "index": 651
+    },
+    {
+      "text": "They",
+      "start": 227.617903,
+      "end": 227.947315,
+      "index": 652
+    },
+    {
+      "text": "may",
+      "start": 227.947315,
+      "end": 228.276727,
+      "index": 653
+    },
+    {
+      "text": "have",
+      "start": 228.276727,
+      "end": 228.606138,
+      "index": 654
+    },
+    {
+      "text": "travelled",
+      "start": 228.606138,
+      "end": 228.93555,
+      "index": 655
+    },
+    {
+      "text": "on",
+      "start": 228.93555,
+      "end": 229.264962,
+      "index": 656
+    },
+    {
+      "text": "foot,",
+      "start": 229.264962,
+      "end": 229.594374,
+      "index": 657
+    },
+    {
+      "text": "by",
+      "start": 229.594374,
+      "end": 229.923785,
+      "index": 658
+    },
+    {
+      "text": "watercraft,",
+      "start": 229.923785,
+      "end": 230.253197,
+      "index": 659
+    },
+    {
+      "text": "or",
+      "start": 230.253197,
+      "end": 230.582609,
+      "index": 660
+    },
+    {
+      "text": "a",
+      "start": 230.582609,
+      "end": 230.912021,
+      "index": 661
+    },
+    {
+      "text": "combination",
+      "start": 230.912021,
+      "end": 231.241433,
+      "index": 662
+    },
+    {
+      "text": "of",
+      "start": 231.241433,
+      "end": 231.570844,
+      "index": 663
+    },
+    {
+      "text": "both.",
+      "start": 231.570844,
+      "end": 231.900256,
+      "index": 664
+    },
+    {
+      "text": "But",
+      "start": 231.900256,
+      "end": 232.229668,
+      "index": 665
+    },
+    {
+      "text": "here's",
+      "start": 232.229668,
+      "end": 232.55908,
+      "index": 666
+    },
+    {
+      "text": "the",
+      "start": 232.55908,
+      "end": 232.888491,
+      "index": 667
+    },
+    {
+      "text": "catch.",
+      "start": 232.888491,
+      "end": 233.217903,
+      "index": 668
+    },
+    {
+      "text": "We",
+      "start": 233.217903,
+      "end": 233.547315,
+      "index": 669
+    },
+    {
+      "text": "don't",
+      "start": 233.547315,
+      "end": 233.876727,
+      "index": 670
+    },
+    {
+      "text": "have",
+      "start": 233.876727,
+      "end": 234.206138,
+      "index": 671
+    },
+    {
+      "text": "a",
+      "start": 234.206138,
+      "end": 234.53555,
+      "index": 672
+    },
+    {
+      "text": "complete",
+      "start": 234.53555,
+      "end": 234.864962,
+      "index": 673
+    },
+    {
+      "text": "record",
+      "start": 234.864962,
+      "end": 235.194374,
+      "index": 674
+    },
+    {
+      "text": "of",
+      "start": 235.194374,
+      "end": 235.523785,
+      "index": 675
+    },
+    {
+      "text": "their",
+      "start": 235.523785,
+      "end": 235.853197,
+      "index": 676
+    },
+    {
+      "text": "journey.",
+      "start": 235.853197,
+      "end": 236.182609,
+      "index": 677
+    },
+    {
+      "text": "Much",
+      "start": 236.4,
+      "end": 236.673227,
+      "index": 678
+    },
+    {
+      "text": "of",
+      "start": 236.673227,
+      "end": 236.946453,
+      "index": 679
+    },
+    {
+      "text": "the",
+      "start": 236.946453,
+      "end": 237.21968,
+      "index": 680
+    },
+    {
+      "text": "ancient",
+      "start": 237.21968,
+      "end": 237.492906,
+      "index": 681
+    },
+    {
+      "text": "coastline",
+      "start": 237.492906,
+      "end": 237.766133,
+      "index": 682
+    },
+    {
+      "text": "is",
+      "start": 237.766133,
+      "end": 238.039359,
+      "index": 683
+    },
+    {
+      "text": "now",
+      "start": 238.039359,
+      "end": 238.312586,
+      "index": 684
+    },
+    {
+      "text": "underwater",
+      "start": 238.312586,
+      "end": 238.585812,
+      "index": 685
+    },
+    {
+      "text": "because",
+      "start": 238.585812,
+      "end": 238.859039,
+      "index": 686
+    },
+    {
+      "text": "sea",
+      "start": 238.859039,
+      "end": 239.132265,
+      "index": 687
+    },
+    {
+      "text": "levels",
+      "start": 239.132265,
+      "end": 239.405492,
+      "index": 688
+    },
+    {
+      "text": "rose",
+      "start": 239.405492,
+      "end": 239.678719,
+      "index": 689
+    },
+    {
+      "text": "after",
+      "start": 239.678719,
+      "end": 239.951945,
+      "index": 690
+    },
+    {
+      "text": "the",
+      "start": 239.951945,
+      "end": 240.225172,
+      "index": 691
+    },
+    {
+      "text": "Ice",
+      "start": 240.225172,
+      "end": 240.498398,
+      "index": 692
+    },
+    {
+      "text": "Age.",
+      "start": 240.498398,
+      "end": 240.771625,
+      "index": 693
+    },
+    {
+      "text": "So",
+      "start": 240.771625,
+      "end": 241.044851,
+      "index": 694
+    },
+    {
+      "text": "some",
+      "start": 241.044851,
+      "end": 241.318078,
+      "index": 695
+    },
+    {
+      "text": "of",
+      "start": 241.318078,
+      "end": 241.591304,
+      "index": 696
+    },
+    {
+      "text": "the",
+      "start": 241.591304,
+      "end": 241.864531,
+      "index": 697
+    },
+    {
+      "text": "places",
+      "start": 241.864531,
+      "end": 242.137757,
+      "index": 698
+    },
+    {
+      "text": "where",
+      "start": 242.137757,
+      "end": 242.410984,
+      "index": 699
+    },
+    {
+      "text": "these",
+      "start": 242.410984,
+      "end": 242.684211,
+      "index": 700
+    },
+    {
+      "text": "people",
+      "start": 242.684211,
+      "end": 242.957437,
+      "index": 701
+    },
+    {
+      "text": "might",
+      "start": 242.957437,
+      "end": 243.230664,
+      "index": 702
+    },
+    {
+      "text": "have",
+      "start": 243.230664,
+      "end": 243.50389,
+      "index": 703
+    },
+    {
+      "text": "lived",
+      "start": 243.50389,
+      "end": 243.777117,
+      "index": 704
+    },
+    {
+      "text": "are",
+      "start": 243.777117,
+      "end": 244.050343,
+      "index": 705
+    },
+    {
+      "text": "hidden",
+      "start": 244.050343,
+      "end": 244.32357,
+      "index": 706
+    },
+    {
+      "text": "beneath",
+      "start": 244.32357,
+      "end": 244.596796,
+      "index": 707
+    },
+    {
+      "text": "the",
+      "start": 244.596796,
+      "end": 244.870023,
+      "index": 708
+    },
+    {
+      "text": "ocean.",
+      "start": 244.870023,
+      "end": 245.143249,
+      "index": 709
+    },
+    {
+      "text": "In",
+      "start": 245.143249,
+      "end": 245.416476,
+      "index": 710
+    },
+    {
+      "text": "other",
+      "start": 245.416476,
+      "end": 245.689702,
+      "index": 711
+    },
+    {
+      "text": "words,",
+      "start": 245.689702,
+      "end": 245.962929,
+      "index": 712
+    },
+    {
+      "text": "the",
+      "start": 245.962929,
+      "end": 246.236156,
+      "index": 713
+    },
+    {
+      "text": "evidence",
+      "start": 246.236156,
+      "end": 246.509382,
+      "index": 714
+    },
+    {
+      "text": "for",
+      "start": 246.509382,
+      "end": 246.782609,
+      "index": 715
+    },
+    {
+      "text": "their",
+      "start": 246.782609,
+      "end": 247.055835,
+      "index": 716
+    },
+    {
+      "text": "journey",
+      "start": 247.055835,
+      "end": 247.329062,
+      "index": 717
+    },
+    {
+      "text": "may",
+      "start": 247.329062,
+      "end": 247.602288,
+      "index": 718
+    },
+    {
+      "text": "be",
+      "start": 247.602288,
+      "end": 247.875515,
+      "index": 719
+    },
+    {
+      "text": "sitting",
+      "start": 247.875515,
+      "end": 248.148741,
+      "index": 720
+    },
+    {
+      "text": "on",
+      "start": 248.148741,
+      "end": 248.421968,
+      "index": 721
+    },
+    {
+      "text": "the",
+      "start": 248.421968,
+      "end": 248.695194,
+      "index": 722
+    },
+    {
+      "text": "bottom",
+      "start": 248.695194,
+      "end": 248.968421,
+      "index": 723
+    },
+    {
+      "text": "of",
+      "start": 248.968421,
+      "end": 249.241648,
+      "index": 724
+    },
+    {
+      "text": "the",
+      "start": 249.241648,
+      "end": 249.514874,
+      "index": 725
+    },
+    {
+      "text": "Pacific.",
+      "start": 249.514874,
+      "end": 249.788101,
+      "index": 726
+    },
+    {
+      "text": "And",
+      "start": 249.788101,
+      "end": 250.061327,
+      "index": 727
+    },
+    {
+      "text": "that",
+      "start": 250.061327,
+      "end": 250.334554,
+      "index": 728
+    },
+    {
+      "text": "means",
+      "start": 250.334554,
+      "end": 250.60778,
+      "index": 729
+    },
+    {
+      "text": "the",
+      "start": 250.60778,
+      "end": 250.881007,
+      "index": 730
+    },
+    {
+      "text": "exact",
+      "start": 250.881007,
+      "end": 251.154233,
+      "index": 731
+    },
+    {
+      "text": "route",
+      "start": 251.154233,
+      "end": 251.42746,
+      "index": 732
+    },
+    {
+      "text": "remains",
+      "start": 251.42746,
+      "end": 251.700686,
+      "index": 733
+    },
+    {
+      "text": "debated.",
+      "start": 251.700686,
+      "end": 251.973913,
+      "index": 734
+    },
+    {
+      "text": "But",
+      "start": 252.191304,
+      "end": 252.47224,
+      "index": 735
+    },
+    {
+      "text": "one",
+      "start": 252.47224,
+      "end": 252.753177,
+      "index": 736
+    },
+    {
+      "text": "thing",
+      "start": 252.753177,
+      "end": 253.034113,
+      "index": 737
+    },
+    {
+      "text": "is",
+      "start": 253.034113,
+      "end": 253.31505,
+      "index": 738
+    },
+    {
+      "text": "clear.",
+      "start": 253.31505,
+      "end": 253.595986,
+      "index": 739
+    },
+    {
+      "text": "Humans",
+      "start": 253.595986,
+      "end": 253.876923,
+      "index": 740
+    },
+    {
+      "text": "eventually",
+      "start": 253.876923,
+      "end": 254.157859,
+      "index": 741
+    },
+    {
+      "text": "made",
+      "start": 254.157859,
+      "end": 254.438796,
+      "index": 742
+    },
+    {
+      "text": "it",
+      "start": 254.438796,
+      "end": 254.719732,
+      "index": 743
+    },
+    {
+      "text": "south",
+      "start": 254.719732,
+      "end": 255.000669,
+      "index": 744
+    },
+    {
+      "text": "of",
+      "start": 255.000669,
+      "end": 255.281605,
+      "index": 745
+    },
+    {
+      "text": "the",
+      "start": 255.281605,
+      "end": 255.562542,
+      "index": 746
+    },
+    {
+      "text": "great",
+      "start": 255.562542,
+      "end": 255.843478,
+      "index": 747
+    },
+    {
+      "text": "northern",
+      "start": 255.843478,
+      "end": 256.124414,
+      "index": 748
+    },
+    {
+      "text": "ice",
+      "start": 256.124414,
+      "end": 256.405351,
+      "index": 749
+    },
+    {
+      "text": "sheets.",
+      "start": 256.405351,
+      "end": 256.686287,
+      "index": 750
+    },
+    {
+      "text": "And",
+      "start": 256.686287,
+      "end": 256.967224,
+      "index": 751
+    },
+    {
+      "text": "once",
+      "start": 256.967224,
+      "end": 257.24816,
+      "index": 752
+    },
+    {
+      "text": "they",
+      "start": 257.24816,
+      "end": 257.529097,
+      "index": 753
+    },
+    {
+      "text": "did,",
+      "start": 257.529097,
+      "end": 257.810033,
+      "index": 754
+    },
+    {
+      "text": "an",
+      "start": 257.810033,
+      "end": 258.09097,
+      "index": 755
+    },
+    {
+      "text": "enormous",
+      "start": 258.09097,
+      "end": 258.371906,
+      "index": 756
+    },
+    {
+      "text": "new",
+      "start": 258.371906,
+      "end": 258.652843,
+      "index": 757
+    },
+    {
+      "text": "landscape",
+      "start": 258.652843,
+      "end": 258.933779,
+      "index": 758
+    },
+    {
+      "text": "opened",
+      "start": 258.933779,
+      "end": 259.214716,
+      "index": 759
+    },
+    {
+      "text": "before",
+      "start": 259.214716,
+      "end": 259.495652,
+      "index": 760
+    },
+    {
+      "text": "them.",
+      "start": 259.495652,
+      "end": 259.776588,
+      "index": 761
+    },
+    {
+      "text": "North",
+      "start": 259.776588,
+      "end": 260.057525,
+      "index": 762
+    },
+    {
+      "text": "America",
+      "start": 260.057525,
+      "end": 260.338461,
+      "index": 763
+    },
+    {
+      "text": "during",
+      "start": 260.338461,
+      "end": 260.619398,
+      "index": 764
+    },
+    {
+      "text": "the",
+      "start": 260.619398,
+      "end": 260.900334,
+      "index": 765
+    },
+    {
+      "text": "Ice",
+      "start": 260.900334,
+      "end": 261.181271,
+      "index": 766
+    },
+    {
+      "text": "Age",
+      "start": 261.181271,
+      "end": 261.462207,
+      "index": 767
+    },
+    {
+      "text": "was",
+      "start": 261.462207,
+      "end": 261.743144,
+      "index": 768
+    },
+    {
+      "text": "not",
+      "start": 261.743144,
+      "end": 262.02408,
+      "index": 769
+    },
+    {
+      "text": "the",
+      "start": 262.02408,
+      "end": 262.305017,
+      "index": 770
+    },
+    {
+      "text": "world",
+      "start": 262.305017,
+      "end": 262.585953,
+      "index": 771
+    },
+    {
+      "text": "we",
+      "start": 262.585953,
+      "end": 262.86689,
+      "index": 772
+    },
+    {
+      "text": "know",
+      "start": 262.86689,
+      "end": 263.147826,
+      "index": 773
+    },
+    {
+      "text": "today.",
+      "start": 263.147826,
+      "end": 263.428762,
+      "index": 774
+    },
+    {
+      "text": "It",
+      "start": 263.428762,
+      "end": 263.709699,
+      "index": 775
+    },
+    {
+      "text": "was",
+      "start": 263.709699,
+      "end": 263.990635,
+      "index": 776
+    },
+    {
+      "text": "home",
+      "start": 263.990635,
+      "end": 264.271572,
+      "index": 777
+    },
+    {
+      "text": "to",
+      "start": 264.271572,
+      "end": 264.552508,
+      "index": 778
+    },
+    {
+      "text": "animals",
+      "start": 264.552508,
+      "end": 264.833445,
+      "index": 779
+    },
+    {
+      "text": "that",
+      "start": 264.833445,
+      "end": 265.114381,
+      "index": 780
+    },
+    {
+      "text": "look",
+      "start": 265.114381,
+      "end": 265.395318,
+      "index": 781
+    },
+    {
+      "text": "almost",
+      "start": 265.395318,
+      "end": 265.676254,
+      "index": 782
+    },
+    {
+      "text": "impossible",
+      "start": 265.676254,
+      "end": 265.957191,
+      "index": 783
+    },
+    {
+      "text": "by",
+      "start": 265.957191,
+      "end": 266.238127,
+      "index": 784
+    },
+    {
+      "text": "modern",
+      "start": 266.238127,
+      "end": 266.519064,
+      "index": 785
+    },
+    {
+      "text": "standards.",
+      "start": 266.519064,
+      "end": 266.8,
+      "index": 786
+    },
+    {
+      "text": "Woolly",
+      "start": 267.017391,
+      "end": 267.366215,
+      "index": 787
+    },
+    {
+      "text": "mammoths.",
+      "start": 267.366215,
+      "end": 267.715039,
+      "index": 788
+    },
+    {
+      "text": "Giant",
+      "start": 267.715039,
+      "end": 268.063863,
+      "index": 789
+    },
+    {
+      "text": "ground",
+      "start": 268.063863,
+      "end": 268.412687,
+      "index": 790
+    },
+    {
+      "text": "sloths.",
+      "start": 268.412687,
+      "end": 268.761511,
+      "index": 791
+    },
+    {
+      "text": "Enormous",
+      "start": 268.761511,
+      "end": 269.110335,
+      "index": 792
+    },
+    {
+      "text": "bison.",
+      "start": 269.110335,
+      "end": 269.459159,
+      "index": 793
+    },
+    {
+      "text": "Camels.",
+      "start": 269.459159,
+      "end": 269.807983,
+      "index": 794
+    },
+    {
+      "text": "And",
+      "start": 269.807983,
+      "end": 270.156807,
+      "index": 795
+    },
+    {
+      "text": "predators",
+      "start": 270.156807,
+      "end": 270.505631,
+      "index": 796
+    },
+    {
+      "text": "like",
+      "start": 270.505631,
+      "end": 270.854454,
+      "index": 797
+    },
+    {
+      "text": "saber-toothed",
+      "start": 270.854454,
+      "end": 271.203278,
+      "index": 798
+    },
+    {
+      "text": "cats",
+      "start": 271.203278,
+      "end": 271.552102,
+      "index": 799
+    },
+    {
+      "text": "and",
+      "start": 271.552102,
+      "end": 271.900926,
+      "index": 800
+    },
+    {
+      "text": "dire",
+      "start": 271.900926,
+      "end": 272.24975,
+      "index": 801
+    },
+    {
+      "text": "wolves.",
+      "start": 272.24975,
+      "end": 272.598574,
+      "index": 802
+    },
+    {
+      "text": "Imagine",
+      "start": 272.598574,
+      "end": 272.947398,
+      "index": 803
+    },
+    {
+      "text": "going",
+      "start": 272.947398,
+      "end": 273.296222,
+      "index": 804
+    },
+    {
+      "text": "outside",
+      "start": 273.296222,
+      "end": 273.645046,
+      "index": 805
+    },
+    {
+      "text": "to",
+      "start": 273.645046,
+      "end": 273.99387,
+      "index": 806
+    },
+    {
+      "text": "collect",
+      "start": 273.99387,
+      "end": 274.342694,
+      "index": 807
+    },
+    {
+      "text": "firewood,",
+      "start": 274.342694,
+      "end": 274.691518,
+      "index": 808
+    },
+    {
+      "text": "and",
+      "start": 274.691518,
+      "end": 275.040342,
+      "index": 809
+    },
+    {
+      "text": "discovering",
+      "start": 275.040342,
+      "end": 275.389166,
+      "index": 810
+    },
+    {
+      "text": "that",
+      "start": 275.389166,
+      "end": 275.73799,
+      "index": 811
+    },
+    {
+      "text": "your",
+      "start": 275.73799,
+      "end": 276.086814,
+      "index": 812
+    },
+    {
+      "text": "neighbour",
+      "start": 276.086814,
+      "end": 276.435638,
+      "index": 813
+    },
+    {
+      "text": "is",
+      "start": 276.435638,
+      "end": 276.784462,
+      "index": 814
+    },
+    {
+      "text": "a",
+      "start": 276.784462,
+      "end": 277.133286,
+      "index": 815
+    },
+    {
+      "text": "mammoth",
+      "start": 277.133286,
+      "end": 277.48211,
+      "index": 816
+    },
+    {
+      "text": "the",
+      "start": 277.48211,
+      "end": 277.830933,
+      "index": 817
+    },
+    {
+      "text": "size",
+      "start": 277.830933,
+      "end": 278.179757,
+      "index": 818
+    },
+    {
+      "text": "of",
+      "start": 278.179757,
+      "end": 278.528581,
+      "index": 819
+    },
+    {
+      "text": "a",
+      "start": 278.528581,
+      "end": 278.877405,
+      "index": 820
+    },
+    {
+      "text": "building.",
+      "start": 278.877405,
+      "end": 279.226229,
+      "index": 821
+    },
+    {
+      "text": "You",
+      "start": 279.226229,
+      "end": 279.575053,
+      "index": 822
+    },
+    {
+      "text": "might",
+      "start": 279.575053,
+      "end": 279.923877,
+      "index": 823
+    },
+    {
+      "text": "decide",
+      "start": 279.923877,
+      "end": 280.272701,
+      "index": 824
+    },
+    {
+      "text": "to",
+      "start": 280.272701,
+      "end": 280.621525,
+      "index": 825
+    },
+    {
+      "text": "collect",
+      "start": 280.621525,
+      "end": 280.970349,
+      "index": 826
+    },
+    {
+      "text": "firewood",
+      "start": 280.970349,
+      "end": 281.319173,
+      "index": 827
+    },
+    {
+      "text": "somewhere",
+      "start": 281.319173,
+      "end": 281.667997,
+      "index": 828
+    },
+    {
+      "text": "else.",
+      "start": 281.667997,
+      "end": 282.016821,
+      "index": 829
+    },
+    {
+      "text": "But",
+      "start": 282.016821,
+      "end": 282.365645,
+      "index": 830
+    },
+    {
+      "text": "these",
+      "start": 282.365645,
+      "end": 282.714469,
+      "index": 831
+    },
+    {
+      "text": "animals",
+      "start": 282.714469,
+      "end": 283.063293,
+      "index": 832
+    },
+    {
+      "text": "weren't",
+      "start": 283.063293,
+      "end": 283.412117,
+      "index": 833
+    },
+    {
+      "text": "just",
+      "start": 283.412117,
+      "end": 283.760941,
+      "index": 834
+    },
+    {
+      "text": "impressive.",
+      "start": 283.760941,
+      "end": 284.109765,
+      "index": 835
+    },
+    {
+      "text": "They",
+      "start": 284.109765,
+      "end": 284.458589,
+      "index": 836
+    },
+    {
+      "text": "were",
+      "start": 284.458589,
+      "end": 284.807412,
+      "index": 837
+    },
+    {
+      "text": "part",
+      "start": 284.807412,
+      "end": 285.156236,
+      "index": 838
+    },
+    {
+      "text": "of",
+      "start": 285.156236,
+      "end": 285.50506,
+      "index": 839
+    },
+    {
+      "text": "the",
+      "start": 285.50506,
+      "end": 285.853884,
+      "index": 840
+    },
+    {
+      "text": "ecosystem",
+      "start": 285.853884,
+      "end": 286.202708,
+      "index": 841
+    },
+    {
+      "text": "that",
+      "start": 286.202708,
+      "end": 286.551532,
+      "index": 842
+    },
+    {
+      "text": "early",
+      "start": 286.551532,
+      "end": 286.900356,
+      "index": 843
+    },
+    {
+      "text": "humans",
+      "start": 286.900356,
+      "end": 287.24918,
+      "index": 844
+    },
+    {
+      "text": "had",
+      "start": 287.24918,
+      "end": 287.598004,
+      "index": 845
+    },
+    {
+      "text": "to",
+      "start": 287.598004,
+      "end": 287.946828,
+      "index": 846
+    },
+    {
+      "text": "understand.",
+      "start": 287.946828,
+      "end": 288.295652,
+      "index": 847
+    },
+    {
+      "text": "People",
+      "start": 288.513043,
+      "end": 288.902457,
+      "index": 848
+    },
+    {
+      "text": "hunted",
+      "start": 288.902457,
+      "end": 289.291871,
+      "index": 849
+    },
+    {
+      "text": "animals,",
+      "start": 289.291871,
+      "end": 289.681285,
+      "index": 850
+    },
+    {
+      "text": "scavenged",
+      "start": 289.681285,
+      "end": 290.070699,
+      "index": 851
+    },
+    {
+      "text": "carcasses,",
+      "start": 290.070699,
+      "end": 290.460113,
+      "index": 852
+    },
+    {
+      "text": "gathered",
+      "start": 290.460113,
+      "end": 290.849527,
+      "index": 853
+    },
+    {
+      "text": "plants",
+      "start": 290.849527,
+      "end": 291.238941,
+      "index": 854
+    },
+    {
+      "text": "and",
+      "start": 291.238941,
+      "end": 291.628355,
+      "index": 855
+    },
+    {
+      "text": "adapted",
+      "start": 291.628355,
+      "end": 292.017769,
+      "index": 856
+    },
+    {
+      "text": "to",
+      "start": 292.017769,
+      "end": 292.407183,
+      "index": 857
+    },
+    {
+      "text": "different",
+      "start": 292.407183,
+      "end": 292.796597,
+      "index": 858
+    },
+    {
+      "text": "environments.",
+      "start": 292.796597,
+      "end": 293.186011,
+      "index": 859
+    },
+    {
+      "text": "And",
+      "start": 293.186011,
+      "end": 293.575425,
+      "index": 860
+    },
+    {
+      "text": "as",
+      "start": 293.575425,
+      "end": 293.964839,
+      "index": 861
+    },
+    {
+      "text": "they",
+      "start": 293.964839,
+      "end": 294.354253,
+      "index": 862
+    },
+    {
+      "text": "travelled",
+      "start": 294.354253,
+      "end": 294.743667,
+      "index": 863
+    },
+    {
+      "text": "farther",
+      "start": 294.743667,
+      "end": 295.133081,
+      "index": 864
+    },
+    {
+      "text": "south,",
+      "start": 295.133081,
+      "end": 295.522495,
+      "index": 865
+    },
+    {
+      "text": "the",
+      "start": 295.522495,
+      "end": 295.911909,
+      "index": 866
+    },
+    {
+      "text": "landscape",
+      "start": 295.911909,
+      "end": 296.301323,
+      "index": 867
+    },
+    {
+      "text": "kept",
+      "start": 296.301323,
+      "end": 296.690737,
+      "index": 868
+    },
+    {
+      "text": "changing.",
+      "start": 296.690737,
+      "end": 297.080151,
+      "index": 869
+    },
+    {
+      "text": "Frozen",
+      "start": 297.080151,
+      "end": 297.469565,
+      "index": 870
+    },
+    {
+      "text": "grasslands",
+      "start": 297.469565,
+      "end": 297.858979,
+      "index": 871
+    },
+    {
+      "text": "gave",
+      "start": 297.858979,
+      "end": 298.248393,
+      "index": 872
+    },
+    {
+      "text": "way",
+      "start": 298.248393,
+      "end": 298.637807,
+      "index": 873
+    },
+    {
+      "text": "to",
+      "start": 298.637807,
+      "end": 299.027221,
+      "index": 874
+    },
+    {
+      "text": "forests.",
+      "start": 299.027221,
+      "end": 299.416635,
+      "index": 875
+    },
+    {
+      "text": "Forests",
+      "start": 299.416635,
+      "end": 299.806049,
+      "index": 876
+    },
+    {
+      "text": "gave",
+      "start": 299.806049,
+      "end": 300.195463,
+      "index": 877
+    },
+    {
+      "text": "way",
+      "start": 300.195463,
+      "end": 300.584877,
+      "index": 878
+    },
+    {
+      "text": "to",
+      "start": 300.584877,
+      "end": 300.974291,
+      "index": 879
+    },
+    {
+      "text": "open",
+      "start": 300.974291,
+      "end": 301.363705,
+      "index": 880
+    },
+    {
+      "text": "plains.",
+      "start": 301.363705,
+      "end": 301.753119,
+      "index": 881
+    },
+    {
+      "text": "Rivers",
+      "start": 301.753119,
+      "end": 302.142533,
+      "index": 882
+    },
+    {
+      "text": "cut",
+      "start": 302.142533,
+      "end": 302.531947,
+      "index": 883
+    },
+    {
+      "text": "through",
+      "start": 302.531947,
+      "end": 302.921361,
+      "index": 884
+    },
+    {
+      "text": "valleys.",
+      "start": 302.921361,
+      "end": 303.310775,
+      "index": 885
+    },
+    {
+      "text": "And",
+      "start": 303.310775,
+      "end": 303.700189,
+      "index": 886
+    },
+    {
+      "text": "eventually,",
+      "start": 303.700189,
+      "end": 304.089603,
+      "index": 887
+    },
+    {
+      "text": "people",
+      "start": 304.089603,
+      "end": 304.479017,
+      "index": 888
+    },
+    {
+      "text": "reached",
+      "start": 304.479017,
+      "end": 304.868431,
+      "index": 889
+    },
+    {
+      "text": "places",
+      "start": 304.868431,
+      "end": 305.257845,
+      "index": 890
+    },
+    {
+      "text": "with",
+      "start": 305.257845,
+      "end": 305.647259,
+      "index": 891
+    },
+    {
+      "text": "warmer",
+      "start": 305.647259,
+      "end": 306.036673,
+      "index": 892
+    },
+    {
+      "text": "climates.",
+      "start": 306.036673,
+      "end": 306.426087,
+      "index": 893
+    },
+    {
+      "text": "Different",
+      "start": 306.643478,
+      "end": 306.999034,
+      "index": 894
+    },
+    {
+      "text": "groups",
+      "start": 306.999034,
+      "end": 307.354589,
+      "index": 895
+    },
+    {
+      "text": "moved",
+      "start": 307.354589,
+      "end": 307.710145,
+      "index": 896
+    },
+    {
+      "text": "in",
+      "start": 307.710145,
+      "end": 308.0657,
+      "index": 897
+    },
+    {
+      "text": "different",
+      "start": 308.0657,
+      "end": 308.421256,
+      "index": 898
+    },
+    {
+      "text": "directions.",
+      "start": 308.421256,
+      "end": 308.776811,
+      "index": 899
+    },
+    {
+      "text": "Some",
+      "start": 308.776811,
+      "end": 309.132367,
+      "index": 900
+    },
+    {
+      "text": "travelled",
+      "start": 309.132367,
+      "end": 309.487922,
+      "index": 901
+    },
+    {
+      "text": "inland.",
+      "start": 309.487922,
+      "end": 309.843478,
+      "index": 902
+    },
+    {
+      "text": "Others",
+      "start": 309.843478,
+      "end": 310.199034,
+      "index": 903
+    },
+    {
+      "text": "followed",
+      "start": 310.199034,
+      "end": 310.554589,
+      "index": 904
+    },
+    {
+      "text": "coastlines",
+      "start": 310.554589,
+      "end": 310.910145,
+      "index": 905
+    },
+    {
+      "text": "and",
+      "start": 310.910145,
+      "end": 311.2657,
+      "index": 906
+    },
+    {
+      "text": "river",
+      "start": 311.2657,
+      "end": 311.621256,
+      "index": 907
+    },
+    {
+      "text": "systems.",
+      "start": 311.621256,
+      "end": 311.976811,
+      "index": 908
+    },
+    {
+      "text": "Over",
+      "start": 311.976811,
+      "end": 312.332367,
+      "index": 909
+    },
+    {
+      "text": "many",
+      "start": 312.332367,
+      "end": 312.687922,
+      "index": 910
+    },
+    {
+      "text": "generations,",
+      "start": 312.687922,
+      "end": 313.043478,
+      "index": 911
+    },
+    {
+      "text": "humans",
+      "start": 313.043478,
+      "end": 313.399034,
+      "index": 912
+    },
+    {
+      "text": "spread",
+      "start": 313.399034,
+      "end": 313.754589,
+      "index": 913
+    },
+    {
+      "text": "across",
+      "start": 313.754589,
+      "end": 314.110145,
+      "index": 914
+    },
+    {
+      "text": "the",
+      "start": 314.110145,
+      "end": 314.4657,
+      "index": 915
+    },
+    {
+      "text": "Americas.",
+      "start": 314.4657,
+      "end": 314.821256,
+      "index": 916
+    },
+    {
+      "text": "And",
+      "start": 314.821256,
+      "end": 315.176811,
+      "index": 917
+    },
+    {
+      "text": "they",
+      "start": 315.176811,
+      "end": 315.532367,
+      "index": 918
+    },
+    {
+      "text": "didn't",
+      "start": 315.532367,
+      "end": 315.887922,
+      "index": 919
+    },
+    {
+      "text": "simply",
+      "start": 315.887922,
+      "end": 316.243478,
+      "index": 920
+    },
+    {
+      "text": "survive",
+      "start": 316.243478,
+      "end": 316.599034,
+      "index": 921
+    },
+    {
+      "text": "in",
+      "start": 316.599034,
+      "end": 316.954589,
+      "index": 922
+    },
+    {
+      "text": "one",
+      "start": 316.954589,
+      "end": 317.310145,
+      "index": 923
+    },
+    {
+      "text": "kind",
+      "start": 317.310145,
+      "end": 317.6657,
+      "index": 924
+    },
+    {
+      "text": "of",
+      "start": 317.6657,
+      "end": 318.021256,
+      "index": 925
+    },
+    {
+      "text": "environment.",
+      "start": 318.021256,
+      "end": 318.376811,
+      "index": 926
+    },
+    {
+      "text": "They",
+      "start": 318.376811,
+      "end": 318.732367,
+      "index": 927
+    },
+    {
+      "text": "adapted",
+      "start": 318.732367,
+      "end": 319.087922,
+      "index": 928
+    },
+    {
+      "text": "to",
+      "start": 319.087922,
+      "end": 319.443478,
+      "index": 929
+    },
+    {
+      "text": "deserts,",
+      "start": 319.443478,
+      "end": 319.799034,
+      "index": 930
+    },
+    {
+      "text": "mountains,",
+      "start": 319.799034,
+      "end": 320.154589,
+      "index": 931
+    },
+    {
+      "text": "forests,",
+      "start": 320.154589,
+      "end": 320.510145,
+      "index": 932
+    },
+    {
+      "text": "grasslands",
+      "start": 320.510145,
+      "end": 320.8657,
+      "index": 933
+    },
+    {
+      "text": "and",
+      "start": 320.8657,
+      "end": 321.221256,
+      "index": 934
+    },
+    {
+      "text": "coastlines.",
+      "start": 321.221256,
+      "end": 321.576811,
+      "index": 935
+    },
+    {
+      "text": "The",
+      "start": 321.576811,
+      "end": 321.932367,
+      "index": 936
+    },
+    {
+      "text": "same",
+      "start": 321.932367,
+      "end": 322.287922,
+      "index": 937
+    },
+    {
+      "text": "species",
+      "start": 322.287922,
+      "end": 322.643478,
+      "index": 938
+    },
+    {
+      "text": "that",
+      "start": 322.643478,
+      "end": 322.999034,
+      "index": 939
+    },
+    {
+      "text": "had",
+      "start": 322.999034,
+      "end": 323.354589,
+      "index": 940
+    },
+    {
+      "text": "learned",
+      "start": 323.354589,
+      "end": 323.710145,
+      "index": 941
+    },
+    {
+      "text": "to",
+      "start": 323.710145,
+      "end": 324.0657,
+      "index": 942
+    },
+    {
+      "text": "survive",
+      "start": 324.0657,
+      "end": 324.421256,
+      "index": 943
+    },
+    {
+      "text": "in",
+      "start": 324.421256,
+      "end": 324.776811,
+      "index": 944
+    },
+    {
+      "text": "the",
+      "start": 324.776811,
+      "end": 325.132367,
+      "index": 945
+    },
+    {
+      "text": "cold",
+      "start": 325.132367,
+      "end": 325.487922,
+      "index": 946
+    },
+    {
+      "text": "north",
+      "start": 325.487922,
+      "end": 325.843478,
+      "index": 947
+    },
+    {
+      "text": "was",
+      "start": 325.843478,
+      "end": 326.199034,
+      "index": 948
+    },
+    {
+      "text": "now",
+      "start": 326.199034,
+      "end": 326.554589,
+      "index": 949
+    },
+    {
+      "text": "living",
+      "start": 326.554589,
+      "end": 326.910145,
+      "index": 950
+    },
+    {
+      "text": "in",
+      "start": 326.910145,
+      "end": 327.2657,
+      "index": 951
+    },
+    {
+      "text": "an",
+      "start": 327.2657,
+      "end": 327.621256,
+      "index": 952
+    },
+    {
+      "text": "extraordinary",
+      "start": 327.621256,
+      "end": 327.976811,
+      "index": 953
+    },
+    {
+      "text": "range",
+      "start": 327.976811,
+      "end": 328.332367,
+      "index": 954
+    },
+    {
+      "text": "of",
+      "start": 328.332367,
+      "end": 328.687922,
+      "index": 955
+    },
+    {
+      "text": "habitats.",
+      "start": 328.687922,
+      "end": 329.043478,
+      "index": 956
+    },
+    {
+      "text": "But",
+      "start": 329.26087,
+      "end": 329.617392,
+      "index": 957
+    },
+    {
+      "text": "the",
+      "start": 329.617392,
+      "end": 329.973913,
+      "index": 958
+    },
+    {
+      "text": "most",
+      "start": 329.973913,
+      "end": 330.330435,
+      "index": 959
+    },
+    {
+      "text": "remarkable",
+      "start": 330.330435,
+      "end": 330.686957,
+      "index": 960
+    },
+    {
+      "text": "evidence",
+      "start": 330.686957,
+      "end": 331.043479,
+      "index": 961
+    },
+    {
+      "text": "of",
+      "start": 331.043479,
+      "end": 331.4,
+      "index": 962
+    },
+    {
+      "text": "this",
+      "start": 331.4,
+      "end": 331.756522,
+      "index": 963
+    },
+    {
+      "text": "journey",
+      "start": 331.756522,
+      "end": 332.113044,
+      "index": 964
+    },
+    {
+      "text": "comes",
+      "start": 332.113044,
+      "end": 332.469566,
+      "index": 965
+    },
+    {
+      "text": "from",
+      "start": 332.469566,
+      "end": 332.826087,
+      "index": 966
+    },
+    {
+      "text": "something",
+      "start": 332.826087,
+      "end": 333.182609,
+      "index": 967
+    },
+    {
+      "text": "surprisingly",
+      "start": 333.182609,
+      "end": 333.539131,
+      "index": 968
+    },
+    {
+      "text": "ordinary.",
+      "start": 333.539131,
+      "end": 333.895653,
+      "index": 969
+    },
+    {
+      "text": "Footprints.",
+      "start": 333.895653,
+      "end": 334.252174,
+      "index": 970
+    },
+    {
+      "text": "In",
+      "start": 334.252174,
+      "end": 334.608696,
+      "index": 971
+    },
+    {
+      "text": "New",
+      "start": 334.608696,
+      "end": 334.965218,
+      "index": 972
+    },
+    {
+      "text": "Mexico,",
+      "start": 334.965218,
+      "end": 335.321739,
+      "index": 973
+    },
+    {
+      "text": "in",
+      "start": 335.321739,
+      "end": 335.678261,
+      "index": 974
+    },
+    {
+      "text": "a",
+      "start": 335.678261,
+      "end": 336.034783,
+      "index": 975
+    },
+    {
+      "text": "place",
+      "start": 336.034783,
+      "end": 336.391305,
+      "index": 976
+    },
+    {
+      "text": "now",
+      "start": 336.391305,
+      "end": 336.747826,
+      "index": 977
+    },
+    {
+      "text": "known",
+      "start": 336.747826,
+      "end": 337.104348,
+      "index": 978
+    },
+    {
+      "text": "as",
+      "start": 337.104348,
+      "end": 337.46087,
+      "index": 979
+    },
+    {
+      "text": "White",
+      "start": 337.46087,
+      "end": 337.817392,
+      "index": 980
+    },
+    {
+      "text": "Sands",
+      "start": 337.817392,
+      "end": 338.173913,
+      "index": 981
+    },
+    {
+      "text": "National",
+      "start": 338.173913,
+      "end": 338.530435,
+      "index": 982
+    },
+    {
+      "text": "Park,",
+      "start": 338.530435,
+      "end": 338.886957,
+      "index": 983
+    },
+    {
+      "text": "scientists",
+      "start": 338.886957,
+      "end": 339.243479,
+      "index": 984
+    },
+    {
+      "text": "discovered",
+      "start": 339.243479,
+      "end": 339.6,
+      "index": 985
+    },
+    {
+      "text": "something",
+      "start": 339.6,
+      "end": 339.956522,
+      "index": 986
+    },
+    {
+      "text": "extraordinary.",
+      "start": 339.956522,
+      "end": 340.313044,
+      "index": 987
+    },
+    {
+      "text": "Ancient",
+      "start": 340.313044,
+      "end": 340.669566,
+      "index": 988
+    },
+    {
+      "text": "human",
+      "start": 340.669566,
+      "end": 341.026087,
+      "index": 989
+    },
+    {
+      "text": "footprints",
+      "start": 341.026087,
+      "end": 341.382609,
+      "index": 990
+    },
+    {
+      "text": "preserved",
+      "start": 341.382609,
+      "end": 341.739131,
+      "index": 991
+    },
+    {
+      "text": "in",
+      "start": 341.739131,
+      "end": 342.095652,
+      "index": 992
+    },
+    {
+      "text": "the",
+      "start": 342.095652,
+      "end": 342.452174,
+      "index": 993
+    },
+    {
+      "text": "ground.",
+      "start": 342.452174,
+      "end": 342.808696,
+      "index": 994
+    },
+    {
+      "text": "Not",
+      "start": 342.808696,
+      "end": 343.165218,
+      "index": 995
+    },
+    {
+      "text": "just",
+      "start": 343.165218,
+      "end": 343.521739,
+      "index": 996
+    },
+    {
+      "text": "one",
+      "start": 343.521739,
+      "end": 343.878261,
+      "index": 997
+    },
+    {
+      "text": "or",
+      "start": 343.878261,
+      "end": 344.234783,
+      "index": 998
+    },
+    {
+      "text": "two.",
+      "start": 344.234783,
+      "end": 344.591305,
+      "index": 999
+    },
+    {
+      "text": "Thousands",
+      "start": 344.591305,
+      "end": 344.947826,
+      "index": 1000
+    },
+    {
+      "text": "of",
+      "start": 344.947826,
+      "end": 345.304348,
+      "index": 1001
+    },
+    {
+      "text": "footprints",
+      "start": 345.304348,
+      "end": 345.66087,
+      "index": 1002
+    },
+    {
+      "text": "and",
+      "start": 345.66087,
+      "end": 346.017392,
+      "index": 1003
+    },
+    {
+      "text": "animal",
+      "start": 346.017392,
+      "end": 346.373913,
+      "index": 1004
+    },
+    {
+      "text": "tracks.",
+      "start": 346.373913,
+      "end": 346.730435,
+      "index": 1005
+    },
+    {
+      "text": "And",
+      "start": 346.947826,
+      "end": 347.262829,
+      "index": 1006
+    },
+    {
+      "text": "some",
+      "start": 347.262829,
+      "end": 347.577832,
+      "index": 1007
+    },
+    {
+      "text": "of",
+      "start": 347.577832,
+      "end": 347.892835,
+      "index": 1008
+    },
+    {
+      "text": "these",
+      "start": 347.892835,
+      "end": 348.207838,
+      "index": 1009
+    },
+    {
+      "text": "footprints",
+      "start": 348.207838,
+      "end": 348.522841,
+      "index": 1010
+    },
+    {
+      "text": "were",
+      "start": 348.522841,
+      "end": 348.837844,
+      "index": 1011
+    },
+    {
+      "text": "made",
+      "start": 348.837844,
+      "end": 349.152847,
+      "index": 1012
+    },
+    {
+      "text": "between",
+      "start": 349.152847,
+      "end": 349.46785,
+      "index": 1013
+    },
+    {
+      "text": "approximately",
+      "start": 349.46785,
+      "end": 349.782854,
+      "index": 1014
+    },
+    {
+      "text": "twenty",
+      "start": 349.782854,
+      "end": 350.097857,
+      "index": 1015
+    },
+    {
+      "text": "three",
+      "start": 350.097857,
+      "end": 350.41286,
+      "index": 1016
+    },
+    {
+      "text": "thousand",
+      "start": 350.41286,
+      "end": 350.727863,
+      "index": 1017
+    },
+    {
+      "text": "and",
+      "start": 350.727863,
+      "end": 351.042866,
+      "index": 1018
+    },
+    {
+      "text": "twenty",
+      "start": 351.042866,
+      "end": 351.357869,
+      "index": 1019
+    },
+    {
+      "text": "one",
+      "start": 351.357869,
+      "end": 351.672872,
+      "index": 1020
+    },
+    {
+      "text": "thousand",
+      "start": 351.672872,
+      "end": 351.987875,
+      "index": 1021
+    },
+    {
+      "text": "years",
+      "start": 351.987875,
+      "end": 352.302878,
+      "index": 1022
+    },
+    {
+      "text": "ago.",
+      "start": 352.302878,
+      "end": 352.617881,
+      "index": 1023
+    },
+    {
+      "text": "Think",
+      "start": 352.617881,
+      "end": 352.932884,
+      "index": 1024
+    },
+    {
+      "text": "about",
+      "start": 352.932884,
+      "end": 353.247887,
+      "index": 1025
+    },
+    {
+      "text": "that.",
+      "start": 353.247887,
+      "end": 353.56289,
+      "index": 1026
+    },
+    {
+      "text": "Someone",
+      "start": 353.56289,
+      "end": 353.877893,
+      "index": 1027
+    },
+    {
+      "text": "walked",
+      "start": 353.877893,
+      "end": 354.192896,
+      "index": 1028
+    },
+    {
+      "text": "across",
+      "start": 354.192896,
+      "end": 354.507899,
+      "index": 1029
+    },
+    {
+      "text": "this",
+      "start": 354.507899,
+      "end": 354.822902,
+      "index": 1030
+    },
+    {
+      "text": "landscape",
+      "start": 354.822902,
+      "end": 355.137905,
+      "index": 1031
+    },
+    {
+      "text": "more",
+      "start": 355.137905,
+      "end": 355.452909,
+      "index": 1032
+    },
+    {
+      "text": "than",
+      "start": 355.452909,
+      "end": 355.767912,
+      "index": 1033
+    },
+    {
+      "text": "twenty",
+      "start": 355.767912,
+      "end": 356.082915,
+      "index": 1034
+    },
+    {
+      "text": "thousand",
+      "start": 356.082915,
+      "end": 356.397918,
+      "index": 1035
+    },
+    {
+      "text": "years",
+      "start": 356.397918,
+      "end": 356.712921,
+      "index": 1036
+    },
+    {
+      "text": "ago.",
+      "start": 356.712921,
+      "end": 357.027924,
+      "index": 1037
+    },
+    {
+      "text": "Perhaps",
+      "start": 357.027924,
+      "end": 357.342927,
+      "index": 1038
+    },
+    {
+      "text": "a",
+      "start": 357.342927,
+      "end": 357.65793,
+      "index": 1039
+    },
+    {
+      "text": "teenager.",
+      "start": 357.65793,
+      "end": 357.972933,
+      "index": 1040
+    },
+    {
+      "text": "Perhaps",
+      "start": 357.972933,
+      "end": 358.287936,
+      "index": 1041
+    },
+    {
+      "text": "a",
+      "start": 358.287936,
+      "end": 358.602939,
+      "index": 1042
+    },
+    {
+      "text": "parent",
+      "start": 358.602939,
+      "end": 358.917942,
+      "index": 1043
+    },
+    {
+      "text": "carrying",
+      "start": 358.917942,
+      "end": 359.232945,
+      "index": 1044
+    },
+    {
+      "text": "a",
+      "start": 359.232945,
+      "end": 359.547948,
+      "index": 1045
+    },
+    {
+      "text": "child.",
+      "start": 359.547948,
+      "end": 359.862951,
+      "index": 1046
+    },
+    {
+      "text": "Perhaps",
+      "start": 359.862951,
+      "end": 360.177954,
+      "index": 1047
+    },
+    {
+      "text": "someone",
+      "start": 360.177954,
+      "end": 360.492957,
+      "index": 1048
+    },
+    {
+      "text": "simply",
+      "start": 360.492957,
+      "end": 360.80796,
+      "index": 1049
+    },
+    {
+      "text": "walking",
+      "start": 360.80796,
+      "end": 361.122964,
+      "index": 1050
+    },
+    {
+      "text": "near",
+      "start": 361.122964,
+      "end": 361.437967,
+      "index": 1051
+    },
+    {
+      "text": "a",
+      "start": 361.437967,
+      "end": 361.75297,
+      "index": 1052
+    },
+    {
+      "text": "lake.",
+      "start": 361.75297,
+      "end": 362.067973,
+      "index": 1053
+    },
+    {
+      "text": "They",
+      "start": 362.067973,
+      "end": 362.382976,
+      "index": 1054
+    },
+    {
+      "text": "had",
+      "start": 362.382976,
+      "end": 362.697979,
+      "index": 1055
+    },
+    {
+      "text": "no",
+      "start": 362.697979,
+      "end": 363.012982,
+      "index": 1056
+    },
+    {
+      "text": "idea",
+      "start": 363.012982,
+      "end": 363.327985,
+      "index": 1057
+    },
+    {
+      "text": "that",
+      "start": 363.327985,
+      "end": 363.642988,
+      "index": 1058
+    },
+    {
+      "text": "one",
+      "start": 363.642988,
+      "end": 363.957991,
+      "index": 1059
+    },
+    {
+      "text": "day,",
+      "start": 363.957991,
+      "end": 364.272994,
+      "index": 1060
+    },
+    {
+      "text": "scientists",
+      "start": 364.272994,
+      "end": 364.587997,
+      "index": 1061
+    },
+    {
+      "text": "would",
+      "start": 364.587997,
+      "end": 364.903,
+      "index": 1062
+    },
+    {
+      "text": "uncover",
+      "start": 364.903,
+      "end": 365.218003,
+      "index": 1063
+    },
+    {
+      "text": "their",
+      "start": 365.218003,
+      "end": 365.533006,
+      "index": 1064
+    },
+    {
+      "text": "footprints",
+      "start": 365.533006,
+      "end": 365.848009,
+      "index": 1065
+    },
+    {
+      "text": "and",
+      "start": 365.848009,
+      "end": 366.163012,
+      "index": 1066
+    },
+    {
+      "text": "use",
+      "start": 366.163012,
+      "end": 366.478015,
+      "index": 1067
+    },
+    {
+      "text": "them",
+      "start": 366.478015,
+      "end": 366.793019,
+      "index": 1068
+    },
+    {
+      "text": "to",
+      "start": 366.793019,
+      "end": 367.108022,
+      "index": 1069
+    },
+    {
+      "text": "understand",
+      "start": 367.108022,
+      "end": 367.423025,
+      "index": 1070
+    },
+    {
+      "text": "the",
+      "start": 367.423025,
+      "end": 367.738028,
+      "index": 1071
+    },
+    {
+      "text": "history",
+      "start": 367.738028,
+      "end": 368.053031,
+      "index": 1072
+    },
+    {
+      "text": "of",
+      "start": 368.053031,
+      "end": 368.368034,
+      "index": 1073
+    },
+    {
+      "text": "an",
+      "start": 368.368034,
+      "end": 368.683037,
+      "index": 1074
+    },
+    {
+      "text": "entire",
+      "start": 368.683037,
+      "end": 368.99804,
+      "index": 1075
+    },
+    {
+      "text": "continent.",
+      "start": 368.99804,
+      "end": 369.313043,
+      "index": 1076
+    },
+    {
+      "text": "Some",
+      "start": 369.530435,
+      "end": 369.830031,
+      "index": 1077
+    },
+    {
+      "text": "of",
+      "start": 369.830031,
+      "end": 370.129626,
+      "index": 1078
+    },
+    {
+      "text": "the",
+      "start": 370.129626,
+      "end": 370.429222,
+      "index": 1079
+    },
+    {
+      "text": "tracks",
+      "start": 370.429222,
+      "end": 370.728817,
+      "index": 1080
+    },
+    {
+      "text": "belonged",
+      "start": 370.728817,
+      "end": 371.028413,
+      "index": 1081
+    },
+    {
+      "text": "to",
+      "start": 371.028413,
+      "end": 371.328008,
+      "index": 1082
+    },
+    {
+      "text": "children",
+      "start": 371.328008,
+      "end": 371.627604,
+      "index": 1083
+    },
+    {
+      "text": "and",
+      "start": 371.627604,
+      "end": 371.927199,
+      "index": 1084
+    },
+    {
+      "text": "teenagers.",
+      "start": 371.927199,
+      "end": 372.226795,
+      "index": 1085
+    },
+    {
+      "text": "Imagine",
+      "start": 372.226795,
+      "end": 372.52639,
+      "index": 1086
+    },
+    {
+      "text": "a",
+      "start": 372.52639,
+      "end": 372.825986,
+      "index": 1087
+    },
+    {
+      "text": "group",
+      "start": 372.825986,
+      "end": 373.125582,
+      "index": 1088
+    },
+    {
+      "text": "of",
+      "start": 373.125582,
+      "end": 373.425177,
+      "index": 1089
+    },
+    {
+      "text": "young",
+      "start": 373.425177,
+      "end": 373.724773,
+      "index": 1090
+    },
+    {
+      "text": "people",
+      "start": 373.724773,
+      "end": 374.024368,
+      "index": 1091
+    },
+    {
+      "text": "walking",
+      "start": 374.024368,
+      "end": 374.323964,
+      "index": 1092
+    },
+    {
+      "text": "along",
+      "start": 374.323964,
+      "end": 374.623559,
+      "index": 1093
+    },
+    {
+      "text": "the",
+      "start": 374.623559,
+      "end": 374.923155,
+      "index": 1094
+    },
+    {
+      "text": "edge",
+      "start": 374.923155,
+      "end": 375.22275,
+      "index": 1095
+    },
+    {
+      "text": "of",
+      "start": 375.22275,
+      "end": 375.522346,
+      "index": 1096
+    },
+    {
+      "text": "an",
+      "start": 375.522346,
+      "end": 375.821941,
+      "index": 1097
+    },
+    {
+      "text": "ancient",
+      "start": 375.821941,
+      "end": 376.121537,
+      "index": 1098
+    },
+    {
+      "text": "lake.",
+      "start": 376.121537,
+      "end": 376.421133,
+      "index": 1099
+    },
+    {
+      "text": "One",
+      "start": 376.421133,
+      "end": 376.720728,
+      "index": 1100
+    },
+    {
+      "text": "person",
+      "start": 376.720728,
+      "end": 377.020324,
+      "index": 1101
+    },
+    {
+      "text": "moves",
+      "start": 377.020324,
+      "end": 377.319919,
+      "index": 1102
+    },
+    {
+      "text": "ahead.",
+      "start": 377.319919,
+      "end": 377.619515,
+      "index": 1103
+    },
+    {
+      "text": "Another",
+      "start": 377.619515,
+      "end": 377.91911,
+      "index": 1104
+    },
+    {
+      "text": "follows.",
+      "start": 377.91911,
+      "end": 378.218706,
+      "index": 1105
+    },
+    {
+      "text": "Someone",
+      "start": 378.218706,
+      "end": 378.518301,
+      "index": 1106
+    },
+    {
+      "text": "steps",
+      "start": 378.518301,
+      "end": 378.817897,
+      "index": 1107
+    },
+    {
+      "text": "into",
+      "start": 378.817897,
+      "end": 379.117492,
+      "index": 1108
+    },
+    {
+      "text": "the",
+      "start": 379.117492,
+      "end": 379.417088,
+      "index": 1109
+    },
+    {
+      "text": "mud.",
+      "start": 379.417088,
+      "end": 379.716684,
+      "index": 1110
+    },
+    {
+      "text": "And",
+      "start": 379.716684,
+      "end": 380.016279,
+      "index": 1111
+    },
+    {
+      "text": "somewhere",
+      "start": 380.016279,
+      "end": 380.315875,
+      "index": 1112
+    },
+    {
+      "text": "nearby,",
+      "start": 380.315875,
+      "end": 380.61547,
+      "index": 1113
+    },
+    {
+      "text": "enormous",
+      "start": 380.61547,
+      "end": 380.915066,
+      "index": 1114
+    },
+    {
+      "text": "Ice",
+      "start": 380.915066,
+      "end": 381.214661,
+      "index": 1115
+    },
+    {
+      "text": "Age",
+      "start": 381.214661,
+      "end": 381.514257,
+      "index": 1116
+    },
+    {
+      "text": "animals",
+      "start": 381.514257,
+      "end": 381.813852,
+      "index": 1117
+    },
+    {
+      "text": "leave",
+      "start": 381.813852,
+      "end": 382.113448,
+      "index": 1118
+    },
+    {
+      "text": "their",
+      "start": 382.113448,
+      "end": 382.413044,
+      "index": 1119
+    },
+    {
+      "text": "own",
+      "start": 382.413044,
+      "end": 382.712639,
+      "index": 1120
+    },
+    {
+      "text": "tracks.",
+      "start": 382.712639,
+      "end": 383.012235,
+      "index": 1121
+    },
+    {
+      "text": "It",
+      "start": 383.012235,
+      "end": 383.31183,
+      "index": 1122
+    },
+    {
+      "text": "is",
+      "start": 383.31183,
+      "end": 383.611426,
+      "index": 1123
+    },
+    {
+      "text": "an",
+      "start": 383.611426,
+      "end": 383.911021,
+      "index": 1124
+    },
+    {
+      "text": "ordinary",
+      "start": 383.911021,
+      "end": 384.210617,
+      "index": 1125
+    },
+    {
+      "text": "moment",
+      "start": 384.210617,
+      "end": 384.510212,
+      "index": 1126
+    },
+    {
+      "text": "from",
+      "start": 384.510212,
+      "end": 384.809808,
+      "index": 1127
+    },
+    {
+      "text": "an",
+      "start": 384.809808,
+      "end": 385.109403,
+      "index": 1128
+    },
+    {
+      "text": "extraordinary",
+      "start": 385.109403,
+      "end": 385.408999,
+      "index": 1129
+    },
+    {
+      "text": "world.",
+      "start": 385.408999,
+      "end": 385.708595,
+      "index": 1130
+    },
+    {
+      "text": "But",
+      "start": 385.708595,
+      "end": 386.00819,
+      "index": 1131
+    },
+    {
+      "text": "these",
+      "start": 386.00819,
+      "end": 386.307786,
+      "index": 1132
+    },
+    {
+      "text": "footprints",
+      "start": 386.307786,
+      "end": 386.607381,
+      "index": 1133
+    },
+    {
+      "text": "tell",
+      "start": 386.607381,
+      "end": 386.906977,
+      "index": 1134
+    },
+    {
+      "text": "us",
+      "start": 386.906977,
+      "end": 387.206572,
+      "index": 1135
+    },
+    {
+      "text": "something",
+      "start": 387.206572,
+      "end": 387.506168,
+      "index": 1136
+    },
+    {
+      "text": "important.",
+      "start": 387.506168,
+      "end": 387.805763,
+      "index": 1137
+    },
+    {
+      "text": "Humans",
+      "start": 387.805763,
+      "end": 388.105359,
+      "index": 1138
+    },
+    {
+      "text": "were",
+      "start": 388.105359,
+      "end": 388.404954,
+      "index": 1139
+    },
+    {
+      "text": "already",
+      "start": 388.404954,
+      "end": 388.70455,
+      "index": 1140
+    },
+    {
+      "text": "living",
+      "start": 388.70455,
+      "end": 389.004146,
+      "index": 1141
+    },
+    {
+      "text": "far",
+      "start": 389.004146,
+      "end": 389.303741,
+      "index": 1142
+    },
+    {
+      "text": "south",
+      "start": 389.303741,
+      "end": 389.603337,
+      "index": 1143
+    },
+    {
+      "text": "of",
+      "start": 389.603337,
+      "end": 389.902932,
+      "index": 1144
+    },
+    {
+      "text": "the",
+      "start": 389.902932,
+      "end": 390.202528,
+      "index": 1145
+    },
+    {
+      "text": "northern",
+      "start": 390.202528,
+      "end": 390.502123,
+      "index": 1146
+    },
+    {
+      "text": "ice",
+      "start": 390.502123,
+      "end": 390.801719,
+      "index": 1147
+    },
+    {
+      "text": "sheets",
+      "start": 390.801719,
+      "end": 391.101314,
+      "index": 1148
+    },
+    {
+      "text": "during",
+      "start": 391.101314,
+      "end": 391.40091,
+      "index": 1149
+    },
+    {
+      "text": "the",
+      "start": 391.40091,
+      "end": 391.700505,
+      "index": 1150
+    },
+    {
+      "text": "Ice",
+      "start": 391.700505,
+      "end": 392.000101,
+      "index": 1151
+    },
+    {
+      "text": "Age.",
+      "start": 392.000101,
+      "end": 392.299697,
+      "index": 1152
+    },
+    {
+      "text": "And",
+      "start": 392.299697,
+      "end": 392.599292,
+      "index": 1153
+    },
+    {
+      "text": "they",
+      "start": 392.599292,
+      "end": 392.898888,
+      "index": 1154
+    },
+    {
+      "text": "were",
+      "start": 392.898888,
+      "end": 393.198483,
+      "index": 1155
+    },
+    {
+      "text": "there",
+      "start": 393.198483,
+      "end": 393.498079,
+      "index": 1156
+    },
+    {
+      "text": "much",
+      "start": 393.498079,
+      "end": 393.797674,
+      "index": 1157
+    },
+    {
+      "text": "earlier",
+      "start": 393.797674,
+      "end": 394.09727,
+      "index": 1158
+    },
+    {
+      "text": "than",
+      "start": 394.09727,
+      "end": 394.396865,
+      "index": 1159
+    },
+    {
+      "text": "scientists",
+      "start": 394.396865,
+      "end": 394.696461,
+      "index": 1160
+    },
+    {
+      "text": "once",
+      "start": 394.696461,
+      "end": 394.996056,
+      "index": 1161
+    },
+    {
+      "text": "believed.",
+      "start": 394.996056,
+      "end": 395.295652,
+      "index": 1162
+    },
+    {
+      "text": "For",
+      "start": 395.513043,
+      "end": 395.833603,
+      "index": 1163
+    },
+    {
+      "text": "much",
+      "start": 395.833603,
+      "end": 396.154163,
+      "index": 1164
+    },
+    {
+      "text": "of",
+      "start": 396.154163,
+      "end": 396.474723,
+      "index": 1165
+    },
+    {
+      "text": "the",
+      "start": 396.474723,
+      "end": 396.795283,
+      "index": 1166
+    },
+    {
+      "text": "twentieth",
+      "start": 396.795283,
+      "end": 397.115843,
+      "index": 1167
+    },
+    {
+      "text": "century,",
+      "start": 397.115843,
+      "end": 397.436403,
+      "index": 1168
+    },
+    {
+      "text": "the",
+      "start": 397.436403,
+      "end": 397.756963,
+      "index": 1169
+    },
+    {
+      "text": "Clovis",
+      "start": 397.756963,
+      "end": 398.077524,
+      "index": 1170
+    },
+    {
+      "text": "people,",
+      "start": 398.077524,
+      "end": 398.398084,
+      "index": 1171
+    },
+    {
+      "text": "associated",
+      "start": 398.398084,
+      "end": 398.718644,
+      "index": 1172
+    },
+    {
+      "text": "with",
+      "start": 398.718644,
+      "end": 399.039204,
+      "index": 1173
+    },
+    {
+      "text": "archaeological",
+      "start": 399.039204,
+      "end": 399.359764,
+      "index": 1174
+    },
+    {
+      "text": "sites",
+      "start": 399.359764,
+      "end": 399.680324,
+      "index": 1175
+    },
+    {
+      "text": "around",
+      "start": 399.680324,
+      "end": 400.000884,
+      "index": 1176
+    },
+    {
+      "text": "thirteen",
+      "start": 400.000884,
+      "end": 400.321444,
+      "index": 1177
+    },
+    {
+      "text": "thousand",
+      "start": 400.321444,
+      "end": 400.642004,
+      "index": 1178
+    },
+    {
+      "text": "years",
+      "start": 400.642004,
+      "end": 400.962564,
+      "index": 1179
+    },
+    {
+      "text": "ago,",
+      "start": 400.962564,
+      "end": 401.283124,
+      "index": 1180
+    },
+    {
+      "text": "were",
+      "start": 401.283124,
+      "end": 401.603684,
+      "index": 1181
+    },
+    {
+      "text": "widely",
+      "start": 401.603684,
+      "end": 401.924244,
+      "index": 1182
+    },
+    {
+      "text": "considered",
+      "start": 401.924244,
+      "end": 402.244804,
+      "index": 1183
+    },
+    {
+      "text": "the",
+      "start": 402.244804,
+      "end": 402.565364,
+      "index": 1184
+    },
+    {
+      "text": "earliest",
+      "start": 402.565364,
+      "end": 402.885925,
+      "index": 1185
+    },
+    {
+      "text": "inhabitants",
+      "start": 402.885925,
+      "end": 403.206485,
+      "index": 1186
+    },
+    {
+      "text": "of",
+      "start": 403.206485,
+      "end": 403.527045,
+      "index": 1187
+    },
+    {
+      "text": "the",
+      "start": 403.527045,
+      "end": 403.847605,
+      "index": 1188
+    },
+    {
+      "text": "Americas.",
+      "start": 403.847605,
+      "end": 404.168165,
+      "index": 1189
+    },
+    {
+      "text": "But",
+      "start": 404.168165,
+      "end": 404.488725,
+      "index": 1190
+    },
+    {
+      "text": "discoveries",
+      "start": 404.488725,
+      "end": 404.809285,
+      "index": 1191
+    },
+    {
+      "text": "like",
+      "start": 404.809285,
+      "end": 405.129845,
+      "index": 1192
+    },
+    {
+      "text": "White",
+      "start": 405.129845,
+      "end": 405.450405,
+      "index": 1193
+    },
+    {
+      "text": "Sands",
+      "start": 405.450405,
+      "end": 405.770965,
+      "index": 1194
+    },
+    {
+      "text": "showed",
+      "start": 405.770965,
+      "end": 406.091525,
+      "index": 1195
+    },
+    {
+      "text": "that",
+      "start": 406.091525,
+      "end": 406.412085,
+      "index": 1196
+    },
+    {
+      "text": "the",
+      "start": 406.412085,
+      "end": 406.732645,
+      "index": 1197
+    },
+    {
+      "text": "story",
+      "start": 406.732645,
+      "end": 407.053205,
+      "index": 1198
+    },
+    {
+      "text": "was",
+      "start": 407.053205,
+      "end": 407.373766,
+      "index": 1199
+    },
+    {
+      "text": "much",
+      "start": 407.373766,
+      "end": 407.694326,
+      "index": 1200
+    },
+    {
+      "text": "older.",
+      "start": 407.694326,
+      "end": 408.014886,
+      "index": 1201
+    },
+    {
+      "text": "Humans",
+      "start": 408.014886,
+      "end": 408.335446,
+      "index": 1202
+    },
+    {
+      "text": "were",
+      "start": 408.335446,
+      "end": 408.656006,
+      "index": 1203
+    },
+    {
+      "text": "in",
+      "start": 408.656006,
+      "end": 408.976566,
+      "index": 1204
+    },
+    {
+      "text": "North",
+      "start": 408.976566,
+      "end": 409.297126,
+      "index": 1205
+    },
+    {
+      "text": "America",
+      "start": 409.297126,
+      "end": 409.617686,
+      "index": 1206
+    },
+    {
+      "text": "thousands",
+      "start": 409.617686,
+      "end": 409.938246,
+      "index": 1207
+    },
+    {
+      "text": "of",
+      "start": 409.938246,
+      "end": 410.258806,
+      "index": 1208
+    },
+    {
+      "text": "years",
+      "start": 410.258806,
+      "end": 410.579366,
+      "index": 1209
+    },
+    {
+      "text": "before",
+      "start": 410.579366,
+      "end": 410.899926,
+      "index": 1210
+    },
+    {
+      "text": "that.",
+      "start": 410.899926,
+      "end": 411.220486,
+      "index": 1211
+    },
+    {
+      "text": "And",
+      "start": 411.220486,
+      "end": 411.541046,
+      "index": 1212
+    },
+    {
+      "text": "they",
+      "start": 411.541046,
+      "end": 411.861606,
+      "index": 1213
+    },
+    {
+      "text": "were",
+      "start": 411.861606,
+      "end": 412.182167,
+      "index": 1214
+    },
+    {
+      "text": "sharing",
+      "start": 412.182167,
+      "end": 412.502727,
+      "index": 1215
+    },
+    {
+      "text": "the",
+      "start": 412.502727,
+      "end": 412.823287,
+      "index": 1216
+    },
+    {
+      "text": "landscape",
+      "start": 412.823287,
+      "end": 413.143847,
+      "index": 1217
+    },
+    {
+      "text": "with",
+      "start": 413.143847,
+      "end": 413.464407,
+      "index": 1218
+    },
+    {
+      "text": "Ice",
+      "start": 413.464407,
+      "end": 413.784967,
+      "index": 1219
+    },
+    {
+      "text": "Age",
+      "start": 413.784967,
+      "end": 414.105527,
+      "index": 1220
+    },
+    {
+      "text": "megafauna.",
+      "start": 414.105527,
+      "end": 414.426087,
+      "index": 1221
+    },
+    {
+      "text": "As",
+      "start": 414.643478,
+      "end": 415.023657,
+      "index": 1222
+    },
+    {
+      "text": "thousands",
+      "start": 415.023657,
+      "end": 415.403836,
+      "index": 1223
+    },
+    {
+      "text": "of",
+      "start": 415.403836,
+      "end": 415.784015,
+      "index": 1224
+    },
+    {
+      "text": "years",
+      "start": 415.784015,
+      "end": 416.164194,
+      "index": 1225
+    },
+    {
+      "text": "passed,",
+      "start": 416.164194,
+      "end": 416.544373,
+      "index": 1226
+    },
+    {
+      "text": "human",
+      "start": 416.544373,
+      "end": 416.924552,
+      "index": 1227
+    },
+    {
+      "text": "communities",
+      "start": 416.924552,
+      "end": 417.304731,
+      "index": 1228
+    },
+    {
+      "text": "became",
+      "start": 417.304731,
+      "end": 417.68491,
+      "index": 1229
+    },
+    {
+      "text": "established",
+      "start": 417.68491,
+      "end": 418.065089,
+      "index": 1230
+    },
+    {
+      "text": "across",
+      "start": 418.065089,
+      "end": 418.445268,
+      "index": 1231
+    },
+    {
+      "text": "the",
+      "start": 418.445268,
+      "end": 418.825447,
+      "index": 1232
+    },
+    {
+      "text": "Americas.",
+      "start": 418.825447,
+      "end": 419.205626,
+      "index": 1233
+    },
+    {
+      "text": "They",
+      "start": 419.205626,
+      "end": 419.585805,
+      "index": 1234
+    },
+    {
+      "text": "developed",
+      "start": 419.585805,
+      "end": 419.965984,
+      "index": 1235
+    },
+    {
+      "text": "different",
+      "start": 419.965984,
+      "end": 420.346163,
+      "index": 1236
+    },
+    {
+      "text": "ways",
+      "start": 420.346163,
+      "end": 420.726342,
+      "index": 1237
+    },
+    {
+      "text": "of",
+      "start": 420.726342,
+      "end": 421.106521,
+      "index": 1238
+    },
+    {
+      "text": "living",
+      "start": 421.106521,
+      "end": 421.486701,
+      "index": 1239
+    },
+    {
+      "text": "depending",
+      "start": 421.486701,
+      "end": 421.86688,
+      "index": 1240
+    },
+    {
+      "text": "on",
+      "start": 421.86688,
+      "end": 422.247059,
+      "index": 1241
+    },
+    {
+      "text": "where",
+      "start": 422.247059,
+      "end": 422.627238,
+      "index": 1242
+    },
+    {
+      "text": "they",
+      "start": 422.627238,
+      "end": 423.007417,
+      "index": 1243
+    },
+    {
+      "text": "settled.",
+      "start": 423.007417,
+      "end": 423.387596,
+      "index": 1244
+    },
+    {
+      "text": "In",
+      "start": 423.387596,
+      "end": 423.767775,
+      "index": 1245
+    },
+    {
+      "text": "some",
+      "start": 423.767775,
+      "end": 424.147954,
+      "index": 1246
+    },
+    {
+      "text": "regions,",
+      "start": 424.147954,
+      "end": 424.528133,
+      "index": 1247
+    },
+    {
+      "text": "people",
+      "start": 424.528133,
+      "end": 424.908312,
+      "index": 1248
+    },
+    {
+      "text": "hunted",
+      "start": 424.908312,
+      "end": 425.288491,
+      "index": 1249
+    },
+    {
+      "text": "large",
+      "start": 425.288491,
+      "end": 425.66867,
+      "index": 1250
+    },
+    {
+      "text": "animals",
+      "start": 425.66867,
+      "end": 426.048849,
+      "index": 1251
+    },
+    {
+      "text": "across",
+      "start": 426.048849,
+      "end": 426.429028,
+      "index": 1252
+    },
+    {
+      "text": "open",
+      "start": 426.429028,
+      "end": 426.809207,
+      "index": 1253
+    },
+    {
+      "text": "grasslands.",
+      "start": 426.809207,
+      "end": 427.189386,
+      "index": 1254
+    },
+    {
+      "text": "In",
+      "start": 427.189386,
+      "end": 427.569565,
+      "index": 1255
+    },
+    {
+      "text": "others,",
+      "start": 427.569565,
+      "end": 427.949744,
+      "index": 1256
+    },
+    {
+      "text": "they",
+      "start": 427.949744,
+      "end": 428.329923,
+      "index": 1257
+    },
+    {
+      "text": "relied",
+      "start": 428.329923,
+      "end": 428.710102,
+      "index": 1258
+    },
+    {
+      "text": "heavily",
+      "start": 428.710102,
+      "end": 429.090281,
+      "index": 1259
+    },
+    {
+      "text": "on",
+      "start": 429.090281,
+      "end": 429.47046,
+      "index": 1260
+    },
+    {
+      "text": "fishing,",
+      "start": 429.47046,
+      "end": 429.850639,
+      "index": 1261
+    },
+    {
+      "text": "shellfish,",
+      "start": 429.850639,
+      "end": 430.230818,
+      "index": 1262
+    },
+    {
+      "text": "and",
+      "start": 430.230818,
+      "end": 430.610997,
+      "index": 1263
+    },
+    {
+      "text": "coastal",
+      "start": 430.610997,
+      "end": 430.991176,
+      "index": 1264
+    },
+    {
+      "text": "resources.",
+      "start": 430.991176,
+      "end": 431.371355,
+      "index": 1265
+    },
+    {
+      "text": "Some",
+      "start": 431.371355,
+      "end": 431.751534,
+      "index": 1266
+    },
+    {
+      "text": "communities",
+      "start": 431.751534,
+      "end": 432.131713,
+      "index": 1267
+    },
+    {
+      "text": "lived",
+      "start": 432.131713,
+      "end": 432.511892,
+      "index": 1268
+    },
+    {
+      "text": "in",
+      "start": 432.511892,
+      "end": 432.892071,
+      "index": 1269
+    },
+    {
+      "text": "forests.",
+      "start": 432.892071,
+      "end": 433.27225,
+      "index": 1270
+    },
+    {
+      "text": "Others",
+      "start": 433.27225,
+      "end": 433.652429,
+      "index": 1271
+    },
+    {
+      "text": "adapted",
+      "start": 433.652429,
+      "end": 434.032609,
+      "index": 1272
+    },
+    {
+      "text": "to",
+      "start": 434.032609,
+      "end": 434.412788,
+      "index": 1273
+    },
+    {
+      "text": "dry",
+      "start": 434.412788,
+      "end": 434.792967,
+      "index": 1274
+    },
+    {
+      "text": "deserts",
+      "start": 434.792967,
+      "end": 435.173146,
+      "index": 1275
+    },
+    {
+      "text": "and",
+      "start": 435.173146,
+      "end": 435.553325,
+      "index": 1276
+    },
+    {
+      "text": "high",
+      "start": 435.553325,
+      "end": 435.933504,
+      "index": 1277
+    },
+    {
+      "text": "mountain",
+      "start": 435.933504,
+      "end": 436.313683,
+      "index": 1278
+    },
+    {
+      "text": "environments.",
+      "start": 436.313683,
+      "end": 436.693862,
+      "index": 1279
+    },
+    {
+      "text": "They",
+      "start": 436.693862,
+      "end": 437.074041,
+      "index": 1280
+    },
+    {
+      "text": "developed",
+      "start": 437.074041,
+      "end": 437.45422,
+      "index": 1281
+    },
+    {
+      "text": "tools,",
+      "start": 437.45422,
+      "end": 437.834399,
+      "index": 1282
+    },
+    {
+      "text": "clothing,",
+      "start": 437.834399,
+      "end": 438.214578,
+      "index": 1283
+    },
+    {
+      "text": "shelters",
+      "start": 438.214578,
+      "end": 438.594757,
+      "index": 1284
+    },
+    {
+      "text": "and",
+      "start": 438.594757,
+      "end": 438.974936,
+      "index": 1285
+    },
+    {
+      "text": "ways",
+      "start": 438.974936,
+      "end": 439.355115,
+      "index": 1286
+    },
+    {
+      "text": "of",
+      "start": 439.355115,
+      "end": 439.735294,
+      "index": 1287
+    },
+    {
+      "text": "sharing",
+      "start": 439.735294,
+      "end": 440.115473,
+      "index": 1288
+    },
+    {
+      "text": "knowledge.",
+      "start": 440.115473,
+      "end": 440.495652,
+      "index": 1289
+    },
+    {
+      "text": "And",
+      "start": 440.713043,
+      "end": 441.045052,
+      "index": 1290
+    },
+    {
+      "text": "perhaps",
+      "start": 441.045052,
+      "end": 441.37706,
+      "index": 1291
+    },
+    {
+      "text": "most",
+      "start": 441.37706,
+      "end": 441.709069,
+      "index": 1292
+    },
+    {
+      "text": "importantly,",
+      "start": 441.709069,
+      "end": 442.041078,
+      "index": 1293
+    },
+    {
+      "text": "they",
+      "start": 442.041078,
+      "end": 442.373086,
+      "index": 1294
+    },
+    {
+      "text": "learned",
+      "start": 442.373086,
+      "end": 442.705095,
+      "index": 1295
+    },
+    {
+      "text": "how",
+      "start": 442.705095,
+      "end": 443.037104,
+      "index": 1296
+    },
+    {
+      "text": "to",
+      "start": 443.037104,
+      "end": 443.369112,
+      "index": 1297
+    },
+    {
+      "text": "survive",
+      "start": 443.369112,
+      "end": 443.701121,
+      "index": 1298
+    },
+    {
+      "text": "in",
+      "start": 443.701121,
+      "end": 444.03313,
+      "index": 1299
+    },
+    {
+      "text": "places",
+      "start": 444.03313,
+      "end": 444.365138,
+      "index": 1300
+    },
+    {
+      "text": "their",
+      "start": 444.365138,
+      "end": 444.697147,
+      "index": 1301
+    },
+    {
+      "text": "ancestors",
+      "start": 444.697147,
+      "end": 445.029156,
+      "index": 1302
+    },
+    {
+      "text": "had",
+      "start": 445.029156,
+      "end": 445.361164,
+      "index": 1303
+    },
+    {
+      "text": "never",
+      "start": 445.361164,
+      "end": 445.693173,
+      "index": 1304
+    },
+    {
+      "text": "seen.",
+      "start": 445.693173,
+      "end": 446.025182,
+      "index": 1305
+    },
+    {
+      "text": "The",
+      "start": 446.025182,
+      "end": 446.35719,
+      "index": 1306
+    },
+    {
+      "text": "people",
+      "start": 446.35719,
+      "end": 446.689199,
+      "index": 1307
+    },
+    {
+      "text": "who",
+      "start": 446.689199,
+      "end": 447.021208,
+      "index": 1308
+    },
+    {
+      "text": "once",
+      "start": 447.021208,
+      "end": 447.353216,
+      "index": 1309
+    },
+    {
+      "text": "travelled",
+      "start": 447.353216,
+      "end": 447.685225,
+      "index": 1310
+    },
+    {
+      "text": "across",
+      "start": 447.685225,
+      "end": 448.017234,
+      "index": 1311
+    },
+    {
+      "text": "frozen",
+      "start": 448.017234,
+      "end": 448.349242,
+      "index": 1312
+    },
+    {
+      "text": "grasslands",
+      "start": 448.349242,
+      "end": 448.681251,
+      "index": 1313
+    },
+    {
+      "text": "were",
+      "start": 448.681251,
+      "end": 449.01326,
+      "index": 1314
+    },
+    {
+      "text": "now",
+      "start": 449.01326,
+      "end": 449.345268,
+      "index": 1315
+    },
+    {
+      "text": "living",
+      "start": 449.345268,
+      "end": 449.677277,
+      "index": 1316
+    },
+    {
+      "text": "in",
+      "start": 449.677277,
+      "end": 450.009285,
+      "index": 1317
+    },
+    {
+      "text": "environments",
+      "start": 450.009285,
+      "end": 450.341294,
+      "index": 1318
+    },
+    {
+      "text": "where",
+      "start": 450.341294,
+      "end": 450.673303,
+      "index": 1319
+    },
+    {
+      "text": "the",
+      "start": 450.673303,
+      "end": 451.005311,
+      "index": 1320
+    },
+    {
+      "text": "biggest",
+      "start": 451.005311,
+      "end": 451.33732,
+      "index": 1321
+    },
+    {
+      "text": "problem",
+      "start": 451.33732,
+      "end": 451.669329,
+      "index": 1322
+    },
+    {
+      "text": "might",
+      "start": 451.669329,
+      "end": 452.001337,
+      "index": 1323
+    },
+    {
+      "text": "be",
+      "start": 452.001337,
+      "end": 452.333346,
+      "index": 1324
+    },
+    {
+      "text": "finding",
+      "start": 452.333346,
+      "end": 452.665355,
+      "index": 1325
+    },
+    {
+      "text": "shade",
+      "start": 452.665355,
+      "end": 452.997363,
+      "index": 1326
+    },
+    {
+      "text": "instead",
+      "start": 452.997363,
+      "end": 453.329372,
+      "index": 1327
+    },
+    {
+      "text": "of",
+      "start": 453.329372,
+      "end": 453.661381,
+      "index": 1328
+    },
+    {
+      "text": "avoiding",
+      "start": 453.661381,
+      "end": 453.993389,
+      "index": 1329
+    },
+    {
+      "text": "frostbite.",
+      "start": 453.993389,
+      "end": 454.325398,
+      "index": 1330
+    },
+    {
+      "text": "But",
+      "start": 454.325398,
+      "end": 454.657407,
+      "index": 1331
+    },
+    {
+      "text": "their",
+      "start": 454.657407,
+      "end": 454.989415,
+      "index": 1332
+    },
+    {
+      "text": "world",
+      "start": 454.989415,
+      "end": 455.321424,
+      "index": 1333
+    },
+    {
+      "text": "was",
+      "start": 455.321424,
+      "end": 455.653433,
+      "index": 1334
+    },
+    {
+      "text": "never",
+      "start": 455.653433,
+      "end": 455.985441,
+      "index": 1335
+    },
+    {
+      "text": "completely",
+      "start": 455.985441,
+      "end": 456.31745,
+      "index": 1336
+    },
+    {
+      "text": "stable.",
+      "start": 456.31745,
+      "end": 456.649459,
+      "index": 1337
+    },
+    {
+      "text": "The",
+      "start": 456.649459,
+      "end": 456.981467,
+      "index": 1338
+    },
+    {
+      "text": "climate",
+      "start": 456.981467,
+      "end": 457.313476,
+      "index": 1339
+    },
+    {
+      "text": "continued",
+      "start": 457.313476,
+      "end": 457.645485,
+      "index": 1340
+    },
+    {
+      "text": "changing.",
+      "start": 457.645485,
+      "end": 457.977493,
+      "index": 1341
+    },
+    {
+      "text": "Glaciers",
+      "start": 457.977493,
+      "end": 458.309502,
+      "index": 1342
+    },
+    {
+      "text": "retreated.",
+      "start": 458.309502,
+      "end": 458.641511,
+      "index": 1343
+    },
+    {
+      "text": "Sea",
+      "start": 458.641511,
+      "end": 458.973519,
+      "index": 1344
+    },
+    {
+      "text": "levels",
+      "start": 458.973519,
+      "end": 459.305528,
+      "index": 1345
+    },
+    {
+      "text": "rose.",
+      "start": 459.305528,
+      "end": 459.637537,
+      "index": 1346
+    },
+    {
+      "text": "The",
+      "start": 459.637537,
+      "end": 459.969545,
+      "index": 1347
+    },
+    {
+      "text": "old",
+      "start": 459.969545,
+      "end": 460.301554,
+      "index": 1348
+    },
+    {
+      "text": "Bering",
+      "start": 460.301554,
+      "end": 460.633563,
+      "index": 1349
+    },
+    {
+      "text": "land",
+      "start": 460.633563,
+      "end": 460.965571,
+      "index": 1350
+    },
+    {
+      "text": "connection",
+      "start": 460.965571,
+      "end": 461.29758,
+      "index": 1351
+    },
+    {
+      "text": "gradually",
+      "start": 461.29758,
+      "end": 461.629589,
+      "index": 1352
+    },
+    {
+      "text": "disappeared",
+      "start": 461.629589,
+      "end": 461.961597,
+      "index": 1353
+    },
+    {
+      "text": "beneath",
+      "start": 461.961597,
+      "end": 462.293606,
+      "index": 1354
+    },
+    {
+      "text": "the",
+      "start": 462.293606,
+      "end": 462.625615,
+      "index": 1355
+    },
+    {
+      "text": "ocean.",
+      "start": 462.625615,
+      "end": 462.957623,
+      "index": 1356
+    },
+    {
+      "text": "Today,",
+      "start": 462.957623,
+      "end": 463.289632,
+      "index": 1357
+    },
+    {
+      "text": "the",
+      "start": 463.289632,
+      "end": 463.621641,
+      "index": 1358
+    },
+    {
+      "text": "Bering",
+      "start": 463.621641,
+      "end": 463.953649,
+      "index": 1359
+    },
+    {
+      "text": "Strait",
+      "start": 463.953649,
+      "end": 464.285658,
+      "index": 1360
+    },
+    {
+      "text": "separates",
+      "start": 464.285658,
+      "end": 464.617667,
+      "index": 1361
+    },
+    {
+      "text": "Russia",
+      "start": 464.617667,
+      "end": 464.949675,
+      "index": 1362
+    },
+    {
+      "text": "and",
+      "start": 464.949675,
+      "end": 465.281684,
+      "index": 1363
+    },
+    {
+      "text": "Alaska.",
+      "start": 465.281684,
+      "end": 465.613693,
+      "index": 1364
+    },
+    {
+      "text": "Cold",
+      "start": 465.613693,
+      "end": 465.945701,
+      "index": 1365
+    },
+    {
+      "text": "ocean",
+      "start": 465.945701,
+      "end": 466.27771,
+      "index": 1366
+    },
+    {
+      "text": "water",
+      "start": 466.27771,
+      "end": 466.609719,
+      "index": 1367
+    },
+    {
+      "text": "flows",
+      "start": 466.609719,
+      "end": 466.941727,
+      "index": 1368
+    },
+    {
+      "text": "between",
+      "start": 466.941727,
+      "end": 467.273736,
+      "index": 1369
+    },
+    {
+      "text": "them.",
+      "start": 467.273736,
+      "end": 467.605745,
+      "index": 1370
+    },
+    {
+      "text": "Ships",
+      "start": 467.605745,
+      "end": 467.937753,
+      "index": 1371
+    },
+    {
+      "text": "pass",
+      "start": 467.937753,
+      "end": 468.269762,
+      "index": 1372
+    },
+    {
+      "text": "through.",
+      "start": 468.269762,
+      "end": 468.60177,
+      "index": 1373
+    },
+    {
+      "text": "And",
+      "start": 468.60177,
+      "end": 468.933779,
+      "index": 1374
+    },
+    {
+      "text": "from",
+      "start": 468.933779,
+      "end": 469.265788,
+      "index": 1375
+    },
+    {
+      "text": "the",
+      "start": 469.265788,
+      "end": 469.597796,
+      "index": 1376
+    },
+    {
+      "text": "air,",
+      "start": 469.597796,
+      "end": 469.929805,
+      "index": 1377
+    },
+    {
+      "text": "it",
+      "start": 469.929805,
+      "end": 470.261814,
+      "index": 1378
+    },
+    {
+      "text": "looks",
+      "start": 470.261814,
+      "end": 470.593822,
+      "index": 1379
+    },
+    {
+      "text": "like",
+      "start": 470.593822,
+      "end": 470.925831,
+      "index": 1380
+    },
+    {
+      "text": "an",
+      "start": 470.925831,
+      "end": 471.25784,
+      "index": 1381
+    },
+    {
+      "text": "ordinary",
+      "start": 471.25784,
+      "end": 471.589848,
+      "index": 1382
+    },
+    {
+      "text": "stretch",
+      "start": 471.589848,
+      "end": 471.921857,
+      "index": 1383
+    },
+    {
+      "text": "of",
+      "start": 471.921857,
+      "end": 472.253866,
+      "index": 1384
+    },
+    {
+      "text": "sea.",
+      "start": 472.253866,
+      "end": 472.585874,
+      "index": 1385
+    },
+    {
+      "text": "But",
+      "start": 472.585874,
+      "end": 472.917883,
+      "index": 1386
+    },
+    {
+      "text": "during",
+      "start": 472.917883,
+      "end": 473.249892,
+      "index": 1387
+    },
+    {
+      "text": "the",
+      "start": 473.249892,
+      "end": 473.5819,
+      "index": 1388
+    },
+    {
+      "text": "Ice",
+      "start": 473.5819,
+      "end": 473.913909,
+      "index": 1389
+    },
+    {
+      "text": "Age,",
+      "start": 473.913909,
+      "end": 474.245918,
+      "index": 1390
+    },
+    {
+      "text": "this",
+      "start": 474.245918,
+      "end": 474.577926,
+      "index": 1391
+    },
+    {
+      "text": "was",
+      "start": 474.577926,
+      "end": 474.909935,
+      "index": 1392
+    },
+    {
+      "text": "a",
+      "start": 474.909935,
+      "end": 475.241944,
+      "index": 1393
+    },
+    {
+      "text": "very",
+      "start": 475.241944,
+      "end": 475.573952,
+      "index": 1394
+    },
+    {
+      "text": "different",
+      "start": 475.573952,
+      "end": 475.905961,
+      "index": 1395
+    },
+    {
+      "text": "place.",
+      "start": 475.905961,
+      "end": 476.23797,
+      "index": 1396
+    },
+    {
+      "text": "Where",
+      "start": 476.23797,
+      "end": 476.569978,
+      "index": 1397
+    },
+    {
+      "text": "ocean",
+      "start": 476.569978,
+      "end": 476.901987,
+      "index": 1398
+    },
+    {
+      "text": "waves",
+      "start": 476.901987,
+      "end": 477.233996,
+      "index": 1399
+    },
+    {
+      "text": "now",
+      "start": 477.233996,
+      "end": 477.566004,
+      "index": 1400
+    },
+    {
+      "text": "move,",
+      "start": 477.566004,
+      "end": 477.898013,
+      "index": 1401
+    },
+    {
+      "text": "ancient",
+      "start": 477.898013,
+      "end": 478.230022,
+      "index": 1402
+    },
+    {
+      "text": "animals",
+      "start": 478.230022,
+      "end": 478.56203,
+      "index": 1403
+    },
+    {
+      "text": "once",
+      "start": 478.56203,
+      "end": 478.894039,
+      "index": 1404
+    },
+    {
+      "text": "walked.",
+      "start": 478.894039,
+      "end": 479.226048,
+      "index": 1405
+    },
+    {
+      "text": "Where",
+      "start": 479.226048,
+      "end": 479.558056,
+      "index": 1406
+    },
+    {
+      "text": "ships",
+      "start": 479.558056,
+      "end": 479.890065,
+      "index": 1407
+    },
+    {
+      "text": "now",
+      "start": 479.890065,
+      "end": 480.222074,
+      "index": 1408
+    },
+    {
+      "text": "travel,",
+      "start": 480.222074,
+      "end": 480.554082,
+      "index": 1409
+    },
+    {
+      "text": "human",
+      "start": 480.554082,
+      "end": 480.886091,
+      "index": 1410
+    },
+    {
+      "text": "families",
+      "start": 480.886091,
+      "end": 481.2181,
+      "index": 1411
+    },
+    {
+      "text": "once",
+      "start": 481.2181,
+      "end": 481.550108,
+      "index": 1412
+    },
+    {
+      "text": "crossed",
+      "start": 481.550108,
+      "end": 481.882117,
+      "index": 1413
+    },
+    {
+      "text": "an",
+      "start": 481.882117,
+      "end": 482.214126,
+      "index": 1414
+    },
+    {
+      "text": "enormous",
+      "start": 482.214126,
+      "end": 482.546134,
+      "index": 1415
+    },
+    {
+      "text": "landscape.",
+      "start": 482.546134,
+      "end": 482.878143,
+      "index": 1416
+    },
+    {
+      "text": "They",
+      "start": 482.878143,
+      "end": 483.210152,
+      "index": 1417
+    },
+    {
+      "text": "weren't",
+      "start": 483.210152,
+      "end": 483.54216,
+      "index": 1418
+    },
+    {
+      "text": "searching",
+      "start": 483.54216,
+      "end": 483.874169,
+      "index": 1419
+    },
+    {
+      "text": "for",
+      "start": 483.874169,
+      "end": 484.206178,
+      "index": 1420
+    },
+    {
+      "text": "a",
+      "start": 484.206178,
+      "end": 484.538186,
+      "index": 1421
+    },
+    {
+      "text": "new",
+      "start": 484.538186,
+      "end": 484.870195,
+      "index": 1422
+    },
+    {
+      "text": "country.",
+      "start": 484.870195,
+      "end": 485.202204,
+      "index": 1423
+    },
+    {
+      "text": "They",
+      "start": 485.202204,
+      "end": 485.534212,
+      "index": 1424
+    },
+    {
+      "text": "weren't",
+      "start": 485.534212,
+      "end": 485.866221,
+      "index": 1425
+    },
+    {
+      "text": "trying",
+      "start": 485.866221,
+      "end": 486.19823,
+      "index": 1426
+    },
+    {
+      "text": "to",
+      "start": 486.19823,
+      "end": 486.530238,
+      "index": 1427
+    },
+    {
+      "text": "make",
+      "start": 486.530238,
+      "end": 486.862247,
+      "index": 1428
+    },
+    {
+      "text": "history.",
+      "start": 486.862247,
+      "end": 487.194255,
+      "index": 1429
+    },
+    {
+      "text": "They",
+      "start": 487.194255,
+      "end": 487.526264,
+      "index": 1430
+    },
+    {
+      "text": "were",
+      "start": 487.526264,
+      "end": 487.858273,
+      "index": 1431
+    },
+    {
+      "text": "following",
+      "start": 487.858273,
+      "end": 488.190281,
+      "index": 1432
+    },
+    {
+      "text": "animals,",
+      "start": 488.190281,
+      "end": 488.52229,
+      "index": 1433
+    },
+    {
+      "text": "finding",
+      "start": 488.52229,
+      "end": 488.854299,
+      "index": 1434
+    },
+    {
+      "text": "food,",
+      "start": 488.854299,
+      "end": 489.186307,
+      "index": 1435
+    },
+    {
+      "text": "raising",
+      "start": 489.186307,
+      "end": 489.518316,
+      "index": 1436
+    },
+    {
+      "text": "children,",
+      "start": 489.518316,
+      "end": 489.850325,
+      "index": 1437
+    },
+    {
+      "text": "and",
+      "start": 489.850325,
+      "end": 490.182333,
+      "index": 1438
+    },
+    {
+      "text": "moving",
+      "start": 490.182333,
+      "end": 490.514342,
+      "index": 1439
+    },
+    {
+      "text": "wherever",
+      "start": 490.514342,
+      "end": 490.846351,
+      "index": 1440
+    },
+    {
+      "text": "life",
+      "start": 490.846351,
+      "end": 491.178359,
+      "index": 1441
+    },
+    {
+      "text": "allowed",
+      "start": 491.178359,
+      "end": 491.510368,
+      "index": 1442
+    },
+    {
+      "text": "them",
+      "start": 491.510368,
+      "end": 491.842377,
+      "index": 1443
+    },
+    {
+      "text": "to",
+      "start": 491.842377,
+      "end": 492.174385,
+      "index": 1444
+    },
+    {
+      "text": "go.",
+      "start": 492.174385,
+      "end": 492.506394,
+      "index": 1445
+    },
+    {
+      "text": "And",
+      "start": 492.506394,
+      "end": 492.838403,
+      "index": 1446
+    },
+    {
+      "text": "step",
+      "start": 492.838403,
+      "end": 493.170411,
+      "index": 1447
+    },
+    {
+      "text": "by",
+      "start": 493.170411,
+      "end": 493.50242,
+      "index": 1448
+    },
+    {
+      "text": "step,",
+      "start": 493.50242,
+      "end": 493.834429,
+      "index": 1449
+    },
+    {
+      "text": "generation",
+      "start": 493.834429,
+      "end": 494.166437,
+      "index": 1450
+    },
+    {
+      "text": "after",
+      "start": 494.166437,
+      "end": 494.498446,
+      "index": 1451
+    },
+    {
+      "text": "generation,",
+      "start": 494.498446,
+      "end": 494.830455,
+      "index": 1452
+    },
+    {
+      "text": "their",
+      "start": 494.830455,
+      "end": 495.162463,
+      "index": 1453
+    },
+    {
+      "text": "descendants",
+      "start": 495.162463,
+      "end": 495.494472,
+      "index": 1454
+    },
+    {
+      "text": "spread",
+      "start": 495.494472,
+      "end": 495.826481,
+      "index": 1455
+    },
+    {
+      "text": "across",
+      "start": 495.826481,
+      "end": 496.158489,
+      "index": 1456
+    },
+    {
+      "text": "an",
+      "start": 496.158489,
+      "end": 496.490498,
+      "index": 1457
+    },
+    {
+      "text": "entire",
+      "start": 496.490498,
+      "end": 496.822507,
+      "index": 1458
+    },
+    {
+      "text": "continent.",
+      "start": 496.822507,
+      "end": 497.154515,
+      "index": 1459
+    },
+    {
+      "text": "The",
+      "start": 497.154515,
+      "end": 497.486524,
+      "index": 1460
+    },
+    {
+      "text": "most",
+      "start": 497.486524,
+      "end": 497.818533,
+      "index": 1461
+    },
+    {
+      "text": "extraordinary",
+      "start": 497.818533,
+      "end": 498.150541,
+      "index": 1462
+    },
+    {
+      "text": "part?",
+      "start": 498.150541,
+      "end": 498.48255,
+      "index": 1463
+    },
+    {
+      "text": "Those",
+      "start": 498.48255,
+      "end": 498.814559,
+      "index": 1464
+    },
+    {
+      "text": "first",
+      "start": 498.814559,
+      "end": 499.146567,
+      "index": 1465
+    },
+    {
+      "text": "travellers",
+      "start": 499.146567,
+      "end": 499.478576,
+      "index": 1466
+    },
+    {
+      "text": "could",
+      "start": 499.478576,
+      "end": 499.810585,
+      "index": 1467
+    },
+    {
+      "text": "never",
+      "start": 499.810585,
+      "end": 500.142593,
+      "index": 1468
+    },
+    {
+      "text": "have",
+      "start": 500.142593,
+      "end": 500.474602,
+      "index": 1469
+    },
+    {
+      "text": "imagined",
+      "start": 500.474602,
+      "end": 500.806611,
+      "index": 1470
+    },
+    {
+      "text": "what",
+      "start": 500.806611,
+      "end": 501.138619,
+      "index": 1471
+    },
+    {
+      "text": "lay",
+      "start": 501.138619,
+      "end": 501.470628,
+      "index": 1472
+    },
+    {
+      "text": "ahead.",
+      "start": 501.470628,
+      "end": 501.802637,
+      "index": 1473
+    },
+    {
+      "text": "No",
+      "start": 501.802637,
+      "end": 502.134645,
+      "index": 1474
+    },
+    {
+      "text": "cities.",
+      "start": 502.134645,
+      "end": 502.466654,
+      "index": 1475
+    },
+    {
+      "text": "No",
+      "start": 502.466654,
+      "end": 502.798663,
+      "index": 1476
+    },
+    {
+      "text": "roads.",
+      "start": 502.798663,
+      "end": 503.130671,
+      "index": 1477
+    },
+    {
+      "text": "No",
+      "start": 503.130671,
+      "end": 503.46268,
+      "index": 1478
+    },
+    {
+      "text": "borders.",
+      "start": 503.46268,
+      "end": 503.794689,
+      "index": 1479
+    },
+    {
+      "text": "Just",
+      "start": 503.794689,
+      "end": 504.126697,
+      "index": 1480
+    },
+    {
+      "text": "an",
+      "start": 504.126697,
+      "end": 504.458706,
+      "index": 1481
+    },
+    {
+      "text": "unknown",
+      "start": 504.458706,
+      "end": 504.790715,
+      "index": 1482
+    },
+    {
+      "text": "world,",
+      "start": 504.790715,
+      "end": 505.122723,
+      "index": 1483
+    },
+    {
+      "text": "and",
+      "start": 505.122723,
+      "end": 505.454732,
+      "index": 1484
+    },
+    {
+      "text": "a",
+      "start": 505.454732,
+      "end": 505.78674,
+      "index": 1485
+    },
+    {
+      "text": "trail",
+      "start": 505.78674,
+      "end": 506.118749,
+      "index": 1486
+    },
+    {
+      "text": "of",
+      "start": 506.118749,
+      "end": 506.450758,
+      "index": 1487
+    },
+    {
+      "text": "footprints",
+      "start": 506.450758,
+      "end": 506.782766,
+      "index": 1488
+    },
+    {
+      "text": "leading",
+      "start": 506.782766,
+      "end": 507.114775,
+      "index": 1489
+    },
+    {
+      "text": "into",
+      "start": 507.114775,
+      "end": 507.446784,
+      "index": 1490
+    },
+    {
+      "text": "it.",
+      "start": 507.446784,
+      "end": 507.778792,
+      "index": 1491
+    },
+    {
+      "text": "Sometimes,",
+      "start": 507.778792,
+      "end": 508.110801,
+      "index": 1492
+    },
+    {
+      "text": "the",
+      "start": 508.110801,
+      "end": 508.44281,
+      "index": 1493
+    },
+    {
+      "text": "biggest",
+      "start": 508.44281,
+      "end": 508.774818,
+      "index": 1494
+    },
+    {
+      "text": "journeys",
+      "start": 508.774818,
+      "end": 509.106827,
+      "index": 1495
+    },
+    {
+      "text": "in",
+      "start": 509.106827,
+      "end": 509.438836,
+      "index": 1496
+    },
+    {
+      "text": "human",
+      "start": 509.438836,
+      "end": 509.770844,
+      "index": 1497
+    },
+    {
+      "text": "history",
+      "start": 509.770844,
+      "end": 510.102853,
+      "index": 1498
+    },
+    {
+      "text": "don't",
+      "start": 510.102853,
+      "end": 510.434862,
+      "index": 1499
+    },
+    {
+      "text": "begin",
+      "start": 510.434862,
+      "end": 510.76687,
+      "index": 1500
+    },
+    {
+      "text": "with",
+      "start": 510.76687,
+      "end": 511.098879,
+      "index": 1501
+    },
+    {
+      "text": "a",
+      "start": 511.098879,
+      "end": 511.430888,
+      "index": 1502
+    },
+    {
+      "text": "grand",
+      "start": 511.430888,
+      "end": 511.762896,
+      "index": 1503
+    },
+    {
+      "text": "plan.",
+      "start": 511.762896,
+      "end": 512.094905,
+      "index": 1504
+    },
+    {
+      "text": "They",
+      "start": 512.094905,
+      "end": 512.426914,
+      "index": 1505
+    },
+    {
+      "text": "begin",
+      "start": 512.426914,
+      "end": 512.758922,
+      "index": 1506
+    },
+    {
+      "text": "with",
+      "start": 512.758922,
+      "end": 513.090931,
+      "index": 1507
+    },
+    {
+      "text": "one",
+      "start": 513.090931,
+      "end": 513.42294,
+      "index": 1508
+    },
+    {
+      "text": "small",
+      "start": 513.42294,
+      "end": 513.754948,
+      "index": 1509
+    },
+    {
+      "text": "step.",
+      "start": 513.754948,
+      "end": 514.086957,
+      "index": 1510
+    }
+  ],
+  "captions": [
+    {
+      "text": "Twenty thousand years ago, there was no United States. No Canada. No Mexico. In fact, if you stood where Alaska is today and looked west, you could see Siberia. And between them? A massive stretch of land. No airport. No bridge. No welcome sign. Just frozen wilderness, enormous animals, and one of the strangest geographical accidents in human history.",
+      "start": 0.0,
+      "displayEnd": 22.33913,
+      "wordStart": 0,
+      "wordEnd": 58
+    },
+    {
+      "text": "But here's the interesting part. Our ancestors didn't cross this land because they had discovered a new continent. They were following food. And that simple decision would eventually take humans into an entirely unknown world. So, how did it happen? Let's go back to the Ice Age. Around twenty thousand years ago, Earth looked very different. Huge glaciers covered enormous parts of North America and northern Europe. Some of these ice sheets were thousands of metres thick.",
+      "start": 22.556522,
+      "displayEnd": 48.191304,
+      "wordStart": 59,
+      "wordEnd": 135
+    },
+    {
+      "text": "And because so much of Earth's water was locked inside them, sea levels dropped dramatically. In some places, the ocean retreated by more than one hundred metres. And something unexpected appeared. Between northeastern Asia and Alaska, a vast stretch of land emerged from the sea. Scientists call this region Beringia. Today, it lies beneath the Bering Strait. But during the Ice Age, it was a real landscape connecting two continents.",
+      "start": 48.408696,
+      "displayEnd": 72.295652,
+      "wordStart": 136,
+      "wordEnd": 205
+    },
+    {
+      "text": "Basically, the ocean had accidentally built a giant land bridge. And nobody had to pay a toll. But there was one small problem. It was absolutely freezing. And yet, this wasn't an empty white desert. Beringia supported grasses, shrubs, and animals adapted to the cold.",
+      "start": 72.513043,
+      "displayEnd": 88.634783,
+      "wordStart": 206,
+      "wordEnd": 250
+    },
+    {
+      "text": "Mammoths wandered across its plains. Wild horses grazed in the open landscape. Bison moved in herds. And predators followed them. It was a dangerous place. But for a group of hungry humans, it was also full of opportunity. Now, imagine a small group of prehistoric hunter-gatherers living in northeastern Asia.",
+      "start": 88.852174,
+      "displayEnd": 106.278261,
+      "wordStart": 251,
+      "wordEnd": 300
+    },
+    {
+      "text": "They don't have supermarkets. They don't have refrigerators. And if dinner doesn't appear, nobody is ordering pizza. They survive by hunting animals, gathering plants, fishing, and moving when resources become scarce. Their lives depend on understanding the land. Where do animals migrate? Where can they find water? Where can they shelter from the wind? And when the seasons change, where should they go next?",
+      "start": 106.495652,
+      "displayEnd": 128.078261,
+      "wordStart": 301,
+      "wordEnd": 364
+    },
+    {
+      "text": "Their greatest survival technology isn't a smartphone. It's knowing where the next meal is hiding. Over generations, human groups spread through northern Asia and into Beringia. We don't know exactly what every journey looked like. There probably wasn't one dramatic expedition with a leader announcing, everyone, we're going to discover America. Instead, migration likely happened gradually.",
+      "start": 128.295652,
+      "displayEnd": 148.686957,
+      "wordStart": 365,
+      "wordEnd": 420
+    },
+    {
+      "text": "Small groups moved. Families grew. Other groups followed. And eventually, people occupied different parts of Beringia. Some may have stayed there for generations. This was no quick walk across a bridge. It was a long human story shaped by climate, food, movement and survival. But eventually, the landscape to the south began to matter. Because beyond Alaska lay an enormous world. A world that humans had not yet explored.",
+      "start": 148.904348,
+      "displayEnd": 173.417391,
+      "wordStart": 421,
+      "wordEnd": 489
+    },
+    {
+      "text": "There was just one obstacle. Actually, two enormous obstacles. The Laurentide Ice Sheet and the Cordilleran Ice Sheet. These giant glaciers covered huge areas of northern North America. And in some periods, they joined together, blocking the route south through the interior.",
+      "start": 173.634783,
+      "displayEnd": 188.66087,
+      "wordStart": 490,
+      "wordEnd": 531
+    },
+    {
+      "text": "So imagine reaching the gateway to an entirely new continent, only to discover that someone has parked two gigantic glaciers in front of it. Not exactly ideal travel conditions. For a long time, scientists believed that early Americans travelled south through an ice-free corridor between these glaciers. But there was a problem.",
+      "start": 188.878261,
+      "displayEnd": 205.269565,
+      "wordStart": 532,
+      "wordEnd": 583
+    },
+    {
+      "text": "Even when parts of that corridor began opening, it may not have immediately contained enough food and vegetation to support people travelling through it. An open route isn't necessarily a usable route. And this is where another possibility becomes important. The Pacific coast.",
+      "start": 205.486957,
+      "displayEnd": 219.165217,
+      "wordStart": 584,
+      "wordEnd": 626
+    },
+    {
+      "text": "Some researchers think early people may have travelled south along the Pacific coastline. They could have used coastal resources, including fish, shellfish and marine animals. They may have travelled on foot, by watercraft, or a combination of both. But here's the catch. We don't have a complete record of their journey.",
+      "start": 219.382609,
+      "displayEnd": 236.182609,
+      "wordStart": 627,
+      "wordEnd": 677
+    },
+    {
+      "text": "Much of the ancient coastline is now underwater because sea levels rose after the Ice Age. So some of the places where these people might have lived are hidden beneath the ocean. In other words, the evidence for their journey may be sitting on the bottom of the Pacific. And that means the exact route remains debated.",
+      "start": 236.4,
+      "displayEnd": 251.973913,
+      "wordStart": 678,
+      "wordEnd": 734
+    },
+    {
+      "text": "But one thing is clear. Humans eventually made it south of the great northern ice sheets. And once they did, an enormous new landscape opened before them. North America during the Ice Age was not the world we know today. It was home to animals that look almost impossible by modern standards.",
+      "start": 252.191304,
+      "displayEnd": 266.8,
+      "wordStart": 735,
+      "wordEnd": 786
+    },
+    {
+      "text": "Woolly mammoths. Giant ground sloths. Enormous bison. Camels. And predators like saber-toothed cats and dire wolves. Imagine going outside to collect firewood, and discovering that your neighbour is a mammoth the size of a building. You might decide to collect firewood somewhere else. But these animals weren't just impressive. They were part of the ecosystem that early humans had to understand.",
+      "start": 267.017391,
+      "displayEnd": 288.295652,
+      "wordStart": 787,
+      "wordEnd": 847
+    },
+    {
+      "text": "People hunted animals, scavenged carcasses, gathered plants and adapted to different environments. And as they travelled farther south, the landscape kept changing. Frozen grasslands gave way to forests. Forests gave way to open plains. Rivers cut through valleys. And eventually, people reached places with warmer climates.",
+      "start": 288.513043,
+      "displayEnd": 306.426087,
+      "wordStart": 848,
+      "wordEnd": 893
+    },
+    {
+      "text": "Different groups moved in different directions. Some travelled inland. Others followed coastlines and river systems. Over many generations, humans spread across the Americas. And they didn't simply survive in one kind of environment. They adapted to deserts, mountains, forests, grasslands and coastlines. The same species that had learned to survive in the cold north was now living in an extraordinary range of habitats.",
+      "start": 306.643478,
+      "displayEnd": 329.043478,
+      "wordStart": 894,
+      "wordEnd": 956
+    },
+    {
+      "text": "But the most remarkable evidence of this journey comes from something surprisingly ordinary. Footprints. In New Mexico, in a place now known as White Sands National Park, scientists discovered something extraordinary. Ancient human footprints preserved in the ground. Not just one or two. Thousands of footprints and animal tracks.",
+      "start": 329.26087,
+      "displayEnd": 346.730435,
+      "wordStart": 957,
+      "wordEnd": 1005
+    },
+    {
+      "text": "And some of these footprints were made between approximately twenty three thousand and twenty one thousand years ago. Think about that. Someone walked across this landscape more than twenty thousand years ago. Perhaps a teenager. Perhaps a parent carrying a child. Perhaps someone simply walking near a lake. They had no idea that one day, scientists would uncover their footprints and use them to understand the history of an entire continent.",
+      "start": 346.947826,
+      "displayEnd": 369.313043,
+      "wordStart": 1006,
+      "wordEnd": 1076
+    },
+    {
+      "text": "Some of the tracks belonged to children and teenagers. Imagine a group of young people walking along the edge of an ancient lake. One person moves ahead. Another follows. Someone steps into the mud. And somewhere nearby, enormous Ice Age animals leave their own tracks. It is an ordinary moment from an extraordinary world. But these footprints tell us something important. Humans were already living far south of the northern ice sheets during the Ice Age. And they were there much earlier than scientists once believed.",
+      "start": 369.530435,
+      "displayEnd": 395.295652,
+      "wordStart": 1077,
+      "wordEnd": 1162
+    },
+    {
+      "text": "For much of the twentieth century, the Clovis people, associated with archaeological sites around thirteen thousand years ago, were widely considered the earliest inhabitants of the Americas. But discoveries like White Sands showed that the story was much older. Humans were in North America thousands of years before that. And they were sharing the landscape with Ice Age megafauna.",
+      "start": 395.513043,
+      "displayEnd": 414.426087,
+      "wordStart": 1163,
+      "wordEnd": 1221
+    },
+    {
+      "text": "As thousands of years passed, human communities became established across the Americas. They developed different ways of living depending on where they settled. In some regions, people hunted large animals across open grasslands. In others, they relied heavily on fishing, shellfish, and coastal resources. Some communities lived in forests. Others adapted to dry deserts and high mountain environments. They developed tools, clothing, shelters and ways of sharing knowledge.",
+      "start": 414.643478,
+      "displayEnd": 440.495652,
+      "wordStart": 1222,
+      "wordEnd": 1289
+    },
+    {
+      "text": "And perhaps most importantly, they learned how to survive in places their ancestors had never seen. The people who once travelled across frozen grasslands were now living in environments where the biggest problem might be finding shade instead of avoiding frostbite. But their world was never completely stable. The climate continued changing. Glaciers retreated. Sea levels rose. The old Bering land connection gradually disappeared beneath the ocean. Today, the Bering Strait separates Russia and Alaska. Cold ocean water flows between them. Ships pass through. And from the air, it looks like an ordinary stretch of sea. But during the Ice Age, this was a very different place. Where ocean waves now move, ancient animals once walked. Where ships now travel, human families once crossed an enormous landscape. They weren't searching for a new country. They weren't trying to make history. They were following animals, finding food, raising children, and moving wherever life allowed them to go. And step by step, generation after generation, their descendants spread across an entire continent. The most extraordinary part? Those first travellers could never have imagined what lay ahead. No cities. No roads. No borders. Just an unknown world, and a trail of footprints leading into it. Sometimes, the biggest journeys in human history don't begin with a grand plan. They begin with one small step.",
+      "start": 440.713043,
+      "displayEnd": 514.086957,
+      "wordStart": 1290,
+      "wordEnd": 1510
+    }
+  ],
+  "narrationSha256": "d8b32e0abaf9ecdf28fd1246ef36f162698883e13384f27228b92e0aedeb3858"
+}
