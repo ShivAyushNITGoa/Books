@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Railroad · Full rendered review</title>
+    <link rel="stylesheet" href="/render-player.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <span class="eyebrow">RAILROAD / FULL MOVIE REVIEW</span>
+        <h1>Why Perfect Railroads Don’t Work</h1>
+        <p>
+          Rendered reconstruction · original mixed soundtrack · visual review
+          draft
+        </p>
+      </div>
+      <nav>
+        <a href="/reference">Original analysis</a
+        ><a href="/reconstruction">3D scene editor</a
+        ><a
+          id="github"
+          href="https://github.com/ShivAyushNITGoa/Books/tree/arena/ff207b7a-books"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="screen-column">
+        <div class="toolbar">
+          <span id="badge">NEW RECONSTRUCTION · RENDERED MP4</span
+          ><select id="mode" aria-label="Video picture source">
+            <option value="new">Rendered reconstruction</option>
+            <option value="original">
+              Original reference — not the reconstruction
+            </option>
+          </select>
+        </div>
+        <div class="screen">
+          <video
+            id="movie"
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="Full rendered reconstruction review movie"
+          ></video>
+          <div id="waiting">
+            <b>Preparing the full rendered video</b>
+            <p>
+              The completed MP4 will appear here once export finishes. No
+              original footage is substituted while waiting.
+            </p>
+            <button id="retry">Check again</button>
+          </div>
+        </div>
+        <div class="under">
+          <span id="time">0.00 / 65.26 s</span
+          ><span id="status" role="status">Checking completed render…</span
+          ><a
+            id="download"
+            href="/reconstruction.mp4"
+            download="railroad-reconstruction.mp4"
+            hidden
+            >Download MP4 ↓</a
+          >
+        </div>
+        <p class="notice">
+          <strong>Review draft, not an exact recreation.</strong> This is the
+          full exported animation, not a live WebGL capture or the original
+          reference. Camera, character and staging differences remain.
+          <a href="/render-review">Read the render review</a>.
+        </p>
+      </section>
+      <aside>
+        <section class="card">
+          <span class="eyebrow">DELIVERY CHECKS</span>
+          <h2>Full timeline. Original mix.</h2>
+          <dl>
+            <div>
+              <dt>Coverage</dt>
+              <dd>32 beats · 64 review windows</dd>
+            </div>
+            <div>
+              <dt>Picture</dt>
+              <dd id="dimensions">Awaiting metadata</dd>
+            </div>
+            <div>
+              <dt>Duration</dt>
+              <dd id="duration">65.26 seconds planned</dd>
+            </div>
+            <div>
+              <dt>Soundtrack</dt>
+              <dd id="audio-check">Awaiting final payload verification</dd>
+            </div>
+          </dl>
+          <a id="release" hidden target="_blank" rel="noopener"
+            >GitHub movie download ↗</a
+          >
+        </section>
+        <section class="card">
+          <div class="list-heading">
+            <h2>Jump to a review window</h2>
+            <span>64</span>
+          </div>
+          <div id="windows" aria-label="64 source-linked review windows"></div>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      Original reference and newly rendered animation are always labeled
+      separately. Technical verification does not certify artistic fidelity.
+    </footer>
+    <script type="module" src="/render-player.js"></script>
+  </body>
+</html>

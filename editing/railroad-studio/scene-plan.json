@@ -1,0 +1,2094 @@
+{
+  "schemaVersion": 1,
+  "state": "fresh reference planning; no remake camera transforms",
+  "sourceDuration": 65.258186,
+  "sourceRate": 30,
+  "observationalBeats": 32,
+  "reviewWindows": 64,
+  "notes": [
+    "Beats may share one source camera move. This is not a claim that the reference has 32 or 64 hard cuts.",
+    "Only observed image evidence sets framing and action; 3D coordinates/lenses are unsolved and must not be invented as measurements."
+  ],
+  "scenes": [
+    {
+      "id": "saw",
+      "number": 1,
+      "start": 0,
+      "end": 1.83,
+      "title": "Sawing the gap",
+      "location": "cliff-worksite",
+      "observedAction": "Engineer leans over the running rail and strokes a frame saw; sparks at steel contact. A locomotive waits directly behind.",
+      "cameraAndComposition": "Low rail-axis perspective; engineer large left of centre; rail converges into locomotive headlamp.",
+      "characterPerformance": "Engineer: closed-eye concentration, tilted head and bent knees; hands attached to the saw grip.",
+      "requiredDetails": "Striped cap, dotted red neckerchief, turquoise jacket, suspenders/belt, pale sleepers, mixed rounded ballast, cactus silhouette, poles/wires, black smoke, red pilot.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "source beginning",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "01",
+          "start": 0.0,
+          "end": 0.915,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "02",
+          "start": 0.915,
+          "end": 1.83,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 0.06,
+          "sourceIndex": 0,
+          "actualPTS": 0.03333333333333333,
+          "frameUrl": "/frames/0000.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 0.61,
+          "sourceIndex": 17,
+          "actualPTS": 0.6,
+          "frameUrl": "/frames/0017.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 1.22,
+          "sourceIndex": 35,
+          "actualPTS": 1.2,
+          "frameUrl": "/frames/0035.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 1.77,
+          "sourceIndex": 52,
+          "actualPTS": 1.7666666666666666,
+          "frameUrl": "/frames/0052.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/saw.jpg",
+      "sourceNarration": "He sawed gaps into a railroad every"
+    },
+    {
+      "id": "rail-length",
+      "number": 2,
+      "start": 1.83,
+      "end": 3.77,
+      "title": "Thirty-nine-foot rail",
+      "location": "cliff-worksite",
+      "observedAction": "Engineer straightens while the camera reveals the length of the rail and the train passes close to the route.",
+      "cameraAndComposition": "Pull/orbit along the same track; preserve the source rail direction and foreground train wipe.",
+      "characterPerformance": "Engineer becomes pleased; stance changes from working crouch to standing.",
+      "requiredDetails": "39-foot rail-length evidence belongs to the track; cliff remains red/orange; locomotive scale and travel must be solved before camera animation.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "03",
+          "start": 1.83,
+          "end": 2.8,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "04",
+          "start": 2.8,
+          "end": 3.77,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 1.89,
+          "sourceIndex": 55,
+          "actualPTS": 1.8666666666666667,
+          "frameUrl": "/frames/0055.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 2.476667,
+          "sourceIndex": 73,
+          "actualPTS": 2.466666666666667,
+          "frameUrl": "/frames/0073.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 3.123333,
+          "sourceIndex": 92,
+          "actualPTS": 3.1,
+          "frameUrl": "/frames/0092.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 3.71,
+          "sourceIndex": 110,
+          "actualPTS": 3.7,
+          "frameUrl": "/frames/0110.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/rail-length.jpg",
+      "sourceNarration": "every 39 feet. You see, two"
+    },
+    {
+      "id": "bridge-race",
+      "number": 3,
+      "start": 3.77,
+      "end": 7.37,
+      "title": "Two unfinished bridge fronts",
+      "location": "canyon-construction",
+      "observedAction": "Camera reveals competing work fronts and large suspended construction structures over a deep blue void.",
+      "cameraAndComposition": "Large-scale moving reveal, then approach the near crane/work front; unfinished tips and depth both readable.",
+      "characterPerformance": "Workers tiny relative to structure; crane operator and suspended load support scale.",
+      "requiredDetails": "Two rival routes, actual incomplete ends, tall lattice supports, hoist cables, hanging timber, blue atmospheric depth; no floating complete rail webs across missing deck.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "05",
+          "start": 3.77,
+          "end": 5.57,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "06",
+          "start": 5.57,
+          "end": 7.37,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 3.83,
+          "sourceIndex": 113,
+          "actualPTS": 3.8,
+          "frameUrl": "/frames/0113.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 4.97,
+          "sourceIndex": 148,
+          "actualPTS": 4.966666666666667,
+          "frameUrl": "/frames/0148.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 6.17,
+          "sourceIndex": 184,
+          "actualPTS": 6.166666666666667,
+          "frameUrl": "/frames/0184.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 7.31,
+          "sourceIndex": 218,
+          "actualPTS": 7.3,
+          "frameUrl": "/frames/0218.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/bridge-race.jpg",
+      "sourceNarration": "two companies are racing to build a railroad along a canyon so deep"
+    },
+    {
+      "id": "beam-worker",
+      "number": 4,
+      "start": 7.37,
+      "end": 8.47,
+      "title": "Worker above the abyss",
+      "location": "canyon-construction",
+      "observedAction": "A worker occupies the end of a narrow projecting beam; camera reveals the fall beneath him.",
+      "cameraAndComposition": "Travel toward beam tip, then pitch down into the canyon. Timber/bolts occupy foreground.",
+      "characterPerformance": "Worker attends to footing and the void rather than staring at the lens.",
+      "requiredDetails": "The beam must be attached to the same scaffold; hanging line/load, fasteners and canyon wall parallax establish depth.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "07",
+          "start": 7.37,
+          "end": 7.92,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "08",
+          "start": 7.92,
+          "end": 8.47,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 7.43,
+          "sourceIndex": 221,
+          "actualPTS": 7.4,
+          "frameUrl": "/frames/0221.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 7.736667,
+          "sourceIndex": 231,
+          "actualPTS": 7.733333333333333,
+          "frameUrl": "/frames/0231.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 8.103333,
+          "sourceIndex": 242,
+          "actualPTS": 8.1,
+          "frameUrl": "/frames/0242.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 8.41,
+          "sourceIndex": 251,
+          "actualPTS": 8.4,
+          "frameUrl": "/frames/0251.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/beam-worker.jpg",
+      "sourceNarration": "deep you can't see the bottom."
+    },
+    {
+      "id": "contract",
+      "number": 5,
+      "start": 8.47,
+      "end": 11.7,
+      "title": "Winner takes the contract",
+      "location": "station",
+      "observedAction": "Fly across the plateau into the station/hall; reveal a top-hatted magnate in front of a pyramid of gold bars and money bags beneath FIRST LINE IN GETS IT ALL!.",
+      "cameraAndComposition": "Exterior approach resolves into a treasure-display portrait: magnate right of centre, money bag on a small foreground table, gold pyramid behind; banner overhead.",
+      "characterPerformance": "Top-hatted magnate smiles/winks with open arms; do not replace him with a clerk sitting behind a generic desk.",
+      "requiredDetails": "Gold bar pyramid, dollar-marked sacks, small table and open chest at left, red carpet, vast arched glass/iron station roof, clock and exact banner lettering.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "09",
+          "start": 8.47,
+          "end": 10.085,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "10",
+          "start": 10.085,
+          "end": 11.7,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 8.53,
+          "sourceIndex": 254,
+          "actualPTS": 8.5,
+          "frameUrl": "/frames/0254.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 9.546667,
+          "sourceIndex": 285,
+          "actualPTS": 9.533333333333333,
+          "frameUrl": "/frames/0285.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 10.623333,
+          "sourceIndex": 317,
+          "actualPTS": 10.6,
+          "frameUrl": "/frames/0317.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 11.64,
+          "sourceIndex": 348,
+          "actualPTS": 11.633333333333333,
+          "frameUrl": "/frames/0348.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/contract.jpg",
+      "sourceNarration": "And whoever finishes first gets the whole country's business. He's"
+    },
+    {
+      "id": "crew",
+      "number": 6,
+      "start": 11.7,
+      "end": 13.5,
+      "title": "Young engineer and older crew",
+      "location": "crew-beam",
+      "observedAction": "Engineer and three older men sit on a timber over a safety net. They are distinct people, not repeated passengers.",
+      "cameraAndComposition": "Oblique group portrait: engineer on screen right, older workers to the left; cliff recedes behind, void beneath.",
+      "characterPerformance": "Engineer confident, one hand raised in the reference action; elders have individual expressions, hats, ages and leg poses.",
+      "requiredDetails": "One elder has a full grey/white beard, distinct workwear/lunch or book props; hips contact timber, knees bend, feet dangle; no guardrail crossing faces.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "11",
+          "start": 11.7,
+          "end": 12.6,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "12",
+          "start": 12.6,
+          "end": 13.5,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 11.76,
+          "sourceIndex": 351,
+          "actualPTS": 11.733333333333333,
+          "frameUrl": "/frames/0351.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 12.3,
+          "sourceIndex": 368,
+          "actualPTS": 12.3,
+          "frameUrl": "/frames/0368.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 12.9,
+          "sourceIndex": 386,
+          "actualPTS": 12.9,
+          "frameUrl": "/frames/0386.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 13.44,
+          "sourceIndex": 402,
+          "actualPTS": 13.433333333333334,
+          "frameUrl": "/frames/0402.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/crew.jpg",
+      "sourceNarration": "He's the youngest engineer on the job. And"
+    },
+    {
+      "id": "inspection",
+      "number": 7,
+      "start": 13.5,
+      "end": 15.67,
+      "title": "Boss notices the opening",
+      "location": "cliff-worksite",
+      "observedAction": "Boss stands over the joint and leans his head/body down to inspect it; engineer remains behind. A literal finger being inserted is not established by the sampled images.",
+      "cameraAndComposition": "Move from a readable standing boss to rail-height inspection while keeping the same physical joint.",
+      "characterPerformance": "Boss curious then suspicious; rounded eyes become an irritated squint as the head and torso lean. Cane and hands follow observed source poses, not invented reaching.",
+      "requiredDetails": "Bowler, yellow waistcoat, white collar, bow tie, coat, watch chain and cane; finger-width opening, fishplates and bolts.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "13",
+          "start": 13.5,
+          "end": 14.585,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "14",
+          "start": 14.585,
+          "end": 15.67,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 13.56,
+          "sourceIndex": 405,
+          "actualPTS": 13.533333333333333,
+          "frameUrl": "/frames/0405.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 14.223333,
+          "sourceIndex": 425,
+          "actualPTS": 14.2,
+          "frameUrl": "/frames/0425.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 14.946667,
+          "sourceIndex": 447,
+          "actualPTS": 14.933333333333334,
+          "frameUrl": "/frames/0447.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 15.61,
+          "sourceIndex": 467,
+          "actualPTS": 15.6,
+          "frameUrl": "/frames/0467.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/inspection.jpg",
+      "sourceNarration": "And when his boss sees a finger -wide gap between every"
+    },
+    {
+      "id": "finger",
+      "number": 8,
+      "start": 15.67,
+      "end": 17.2,
+      "title": "A finger-width objection",
+      "location": "cliff-worksite",
+      "observedAction": "Boss rises from inspection and objects to the joint; finger-width is the narrated comparison, not proof of an on-screen finger insertion.",
+      "cameraAndComposition": "Continue the inspection move, then lift framing; no reset to a second enlarged rail model.",
+      "characterPerformance": "Boss changes suspicion to irritation; engineer remains calm.",
+      "requiredDetails": "Clearance stays consistent; ballast, sleepers, poles and cliff persist through the camera orbit. Do not add a finger insertion merely because the narration says finger-wide.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "15",
+          "start": 15.67,
+          "end": 16.435,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "16",
+          "start": 16.435,
+          "end": 17.2,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 15.73,
+          "sourceIndex": 470,
+          "actualPTS": 15.7,
+          "frameUrl": "/frames/0470.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 16.18,
+          "sourceIndex": 484,
+          "actualPTS": 16.166666666666668,
+          "frameUrl": "/frames/0484.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 16.69,
+          "sourceIndex": 499,
+          "actualPTS": 16.666666666666668,
+          "frameUrl": "/frames/0499.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 17.14,
+          "sourceIndex": 513,
+          "actualPTS": 17.133333333333333,
+          "frameUrl": "/frames/0513.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/finger.jpg",
+      "sourceNarration": "every single rail, his face"
+    },
+    {
+      "id": "rage",
+      "number": 9,
+      "start": 17.2,
+      "end": 19.4,
+      "title": "Purple-faced anger",
+      "location": "cliff-worksite",
+      "observedAction": "Boss turns purple, gestures angrily and emits cartoon steam beside the head.",
+      "cameraAndComposition": "Medium portrait with recognizable cliff/poles; source is a flat-faced cartoon, not a bulging-eyed sculpt.",
+      "characterPerformance": "Compressed/slanted brows, sharp open mouth on speech, angry arm gesture; face returns from purple later.",
+      "requiredDetails": "Bowler silhouette, gold chain and yellow waistcoat retained; steam puffs emerge near ears/hat without covering the face.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "17",
+          "start": 17.2,
+          "end": 18.3,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "18",
+          "start": 18.3,
+          "end": 19.4,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 17.26,
+          "sourceIndex": 516,
+          "actualPTS": 17.233333333333334,
+          "frameUrl": "/frames/0516.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 17.933333,
+          "sourceIndex": 537,
+          "actualPTS": 17.933333333333334,
+          "frameUrl": "/frames/0537.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 18.666667,
+          "sourceIndex": 559,
+          "actualPTS": 18.666666666666668,
+          "frameUrl": "/frames/0559.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 19.34,
+          "sourceIndex": 579,
+          "actualPTS": 19.333333333333332,
+          "frameUrl": "/frames/0579.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/rage.jpg",
+      "sourceNarration": "face goes purple. You're wrecking my railroad!"
+    },
+    {
+      "id": "refusal",
+      "number": 10,
+      "start": 19.4,
+      "end": 21.67,
+      "title": "Engineer refuses",
+      "location": "cliff-worksite",
+      "observedAction": "Engineer answers the boss beside the same track opening.",
+      "cameraAndComposition": "Conversation two-shot/reverse attention; preserve source left/right relationships.",
+      "characterPerformance": "Engineer determined/calm; boss facing him. Eye lines follow the other speaker or joint, not a permanent camera target.",
+      "requiredDetails": "Maintain the physical joint, visible cane and surrounding cliff landmarks. Do not invent extra dialogue or signs.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "19",
+          "start": 19.4,
+          "end": 20.535,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "20",
+          "start": 20.535,
+          "end": 21.67,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 19.46,
+          "sourceIndex": 582,
+          "actualPTS": 19.433333333333334,
+          "frameUrl": "/frames/0582.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 20.156667,
+          "sourceIndex": 603,
+          "actualPTS": 20.133333333333333,
+          "frameUrl": "/frames/0603.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 20.913333,
+          "sourceIndex": 626,
+          "actualPTS": 20.9,
+          "frameUrl": "/frames/0626.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 21.61,
+          "sourceIndex": 647,
+          "actualPTS": 21.6,
+          "frameUrl": "/frames/0647.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/refusal.jpg",
+      "sourceNarration": "But he won't close a single one. The"
+    },
+    {
+      "id": "lay-rail",
+      "number": 11,
+      "start": 21.67,
+      "end": 24.13,
+      "title": "Competing line construction",
+      "location": "rival-bridge",
+      "observedAction": "Worker bends to lower/place a rail; crane rigging and top-hatted owner appear on the structure.",
+      "cameraAndComposition": "Camera follows work-front rail action, keeping suspended rail and worker hands legible.",
+      "characterPerformance": "Navy workwear worker attends to the rail; owner stands above/near completed structure.",
+      "requiredDetails": "Crane tower/boom, cables, hooks, actual load lowering, lamps, deck planks and unfinished approach matching the reference stage.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "21",
+          "start": 21.67,
+          "end": 22.9,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "22",
+          "start": 22.9,
+          "end": 24.13,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 21.73,
+          "sourceIndex": 650,
+          "actualPTS": 21.7,
+          "frameUrl": "/frames/0650.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 22.49,
+          "sourceIndex": 673,
+          "actualPTS": 22.466666666666665,
+          "frameUrl": "/frames/0673.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 23.31,
+          "sourceIndex": 698,
+          "actualPTS": 23.3,
+          "frameUrl": "/frames/0698.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 24.07,
+          "sourceIndex": 721,
+          "actualPTS": 24.066666666666666,
+          "frameUrl": "/frames/0721.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/lay-rail.jpg",
+      "sourceNarration": "The other company lays their rails end -to -end, perfectly"
+    },
+    {
+      "id": "flush-joint",
+      "number": 12,
+      "start": 24.13,
+      "end": 26.17,
+      "title": "Perfect end-to-end rail",
+      "location": "rival-bridge",
+      "observedAction": "Rail-level camera passes the flush steel ends, then widens to the proud top-hatted owner and construction crew. Any hammer/weld spark event remains unconfirmed in these four samples.",
+      "cameraAndComposition": "Very low glide along aligned steel ends, then reveal worker/owner.",
+      "characterPerformance": "Owner proud, gesturing toward the completed line. Only add specific tool strikes after confirming them in adjacent original frames.",
+      "requiredDetails": "No expansion opening on this line, rail profile, end contact, fasteners, timber, flags/rigging. Do not invent welding as a decorative activity.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "23",
+          "start": 24.13,
+          "end": 25.15,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "24",
+          "start": 25.15,
+          "end": 26.17,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 24.19,
+          "sourceIndex": 724,
+          "actualPTS": 24.166666666666668,
+          "frameUrl": "/frames/0724.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 24.81,
+          "sourceIndex": 743,
+          "actualPTS": 24.8,
+          "frameUrl": "/frames/0743.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 25.49,
+          "sourceIndex": 763,
+          "actualPTS": 25.466666666666665,
+          "frameUrl": "/frames/0763.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 26.11,
+          "sourceIndex": 782,
+          "actualPTS": 26.1,
+          "frameUrl": "/frames/0782.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/flush-joint.jpg",
+      "sourceNarration": "perfectly smooth and finishes first. Their"
+    },
+    {
+      "id": "luxury",
+      "number": 13,
+      "start": 26.17,
+      "end": 28.53,
+      "title": "Smooth luxury carriage",
+      "location": "luxury-carriage",
+      "observedAction": "Push from rich carriage/window into the interior; relaxed passenger sits holding a white cup.",
+      "cameraAndComposition": "Window-to-interior push; medium/full seated figure rather than an extreme head crop.",
+      "characterPerformance": "Top-hatted passenger smiling with closed happy eyes, crossed/rested thin legs; both hands support cup/saucer.",
+      "requiredDetails": "Purple/dark coat and watch chain; tall red tufted chair, blue carpet, wood panelling, brass wall lamps, curtains, gold trim, round side table with small red object.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "25",
+          "start": 26.17,
+          "end": 27.35,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "26",
+          "start": 27.35,
+          "end": 28.53,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 26.23,
+          "sourceIndex": 785,
+          "actualPTS": 26.2,
+          "frameUrl": "/frames/0785.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 26.956667,
+          "sourceIndex": 807,
+          "actualPTS": 26.933333333333334,
+          "frameUrl": "/frames/0807.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 27.743333,
+          "sourceIndex": 831,
+          "actualPTS": 27.733333333333334,
+          "frameUrl": "/frames/0831.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 28.47,
+          "sourceIndex": 853,
+          "actualPTS": 28.466666666666665,
+          "frameUrl": "/frames/0853.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/luxury.jpg",
+      "sourceNarration": "Their trains glide across the canyon without a sound."
+    },
+    {
+      "id": "rattling",
+      "number": 14,
+      "start": 28.53,
+      "end": 31.17,
+      "title": "Rattling wooden coach",
+      "location": "local-carriage",
+      "observedAction": "Through an arched coach window, a bowler passenger jolts with a blue enamel mug; drops/splashes move with the rattle.",
+      "cameraAndComposition": "Exterior medium window portrait; keep arch, sill and coach wall in frame.",
+      "characterPerformance": "Wide concentric dizzy eyes, moustache/goatee, anxious mouth; head/body/mug oscillations have related but non-identical timing.",
+      "requiredDetails": "Brown wood grain, arched opening, interior slatted bench, luggage rack/panelling, yellow/brown clothing and blue mug. Not the luxury passenger with another hat.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "27",
+          "start": 28.53,
+          "end": 29.85,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "28",
+          "start": 29.85,
+          "end": 31.17,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 28.59,
+          "sourceIndex": 856,
+          "actualPTS": 28.566666666666666,
+          "frameUrl": "/frames/0856.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 29.41,
+          "sourceIndex": 881,
+          "actualPTS": 29.4,
+          "frameUrl": "/frames/0881.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 30.29,
+          "sourceIndex": 907,
+          "actualPTS": 30.266666666666666,
+          "frameUrl": "/frames/0907.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 31.11,
+          "sourceIndex": 932,
+          "actualPTS": 31.1,
+          "frameUrl": "/frames/0932.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/rattling.jpg",
+      "sourceNarration": "sound. While his go clickety -clack over every gap."
+    },
+    {
+      "id": "newspaper",
+      "number": 15,
+      "start": 31.17,
+      "end": 33.53,
+      "title": "Clickety Clack headline",
+      "location": "station",
+      "observedAction": "Reader holds a designed newspaper, then lowers it to reveal reaction.",
+      "cameraAndComposition": "Frontal push under the glass-and-iron station roof; keep headline and train drawing readable.",
+      "characterPerformance": "Bowler reader looks over paper, brows changing with the news; hands hold opposite paper edges.",
+      "requiredDetails": "The Red Mesa Herald / THE CLICKETY CLACK LINE!, thin columns, drawn locomotive, timber boards, tiled concourse, rich train behind, luggage and bystanders.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "29",
+          "start": 31.17,
+          "end": 32.35,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "30",
+          "start": 32.35,
+          "end": 33.53,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 31.23,
+          "sourceIndex": 935,
+          "actualPTS": 31.2,
+          "frameUrl": "/frames/0935.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 31.956667,
+          "sourceIndex": 957,
+          "actualPTS": 31.933333333333334,
+          "frameUrl": "/frames/0957.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 32.743333,
+          "sourceIndex": 981,
+          "actualPTS": 32.733333333333334,
+          "frameUrl": "/frames/0981.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 33.47,
+          "sourceIndex": 1003,
+          "actualPTS": 33.46666666666667,
+          "frameUrl": "/frames/1003.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/newspaper.jpg",
+      "sourceNarration": "The newspapers start calling it the clickety -clack line,"
+    },
+    {
+      "id": "passenger-switch",
+      "number": 16,
+      "start": 33.53,
+      "end": 36.07,
+      "title": "Passengers change services",
+      "location": "station",
+      "observedAction": "People migrate across the concourse under station signage toward the successful quiet service.",
+      "cameraAndComposition": "Lateral pan/travel through station circulation; match source crowd direction and roof/masonry scale.",
+      "characterPerformance": "Multiple distinct passengers, walking cycles with grounded feet and service-directed attention.",
+      "requiredDetails": "ALL ABOARD! sign, luggage, brick arches, roof shadow pattern, platforms and train positions. No empty-floor substitute.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "31",
+          "start": 33.53,
+          "end": 34.8,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "32",
+          "start": 34.8,
+          "end": 36.07,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 33.59,
+          "sourceIndex": 1006,
+          "actualPTS": 33.56666666666667,
+          "frameUrl": "/frames/1006.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 34.376667,
+          "sourceIndex": 1030,
+          "actualPTS": 34.36666666666667,
+          "frameUrl": "/frames/1030.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 35.223333,
+          "sourceIndex": 1055,
+          "actualPTS": 35.2,
+          "frameUrl": "/frames/1055.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 36.01,
+          "sourceIndex": 1079,
+          "actualPTS": 36.0,
+          "frameUrl": "/frames/1079.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/passenger-switch.jpg",
+      "sourceNarration": "line, and everyone switches to the quiet trains. Then"
+    },
+    {
+      "id": "calendar",
+      "number": 17,
+      "start": 36.07,
+      "end": 38.3,
+      "title": "Return to the worksite",
+      "location": "cliff-worksite",
+      "observedAction": "Reveal the green open toolbox/workbench, calendar, thermometer and blue flag, then contextualize the engineer.",
+      "cameraAndComposition": "Establish the prop cluster before moving toward the joint.",
+      "characterPerformance": "Engineer watches the rail with confidence, not a fixed audience-facing smile.",
+      "requiredDetails": "Green hinged workbox, calendar and red header, thermometer, blue cloth flag, orange cliff and dense rounded ballast. Calendar text/year must be read from original, not invented.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "33",
+          "start": 36.07,
+          "end": 37.185,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "34",
+          "start": 37.185,
+          "end": 38.3,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 36.13,
+          "sourceIndex": 1082,
+          "actualPTS": 36.1,
+          "frameUrl": "/frames/1082.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 36.813333,
+          "sourceIndex": 1103,
+          "actualPTS": 36.8,
+          "frameUrl": "/frames/1103.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 37.556667,
+          "sourceIndex": 1125,
+          "actualPTS": 37.53333333333333,
+          "frameUrl": "/frames/1125.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 38.24,
+          "sourceIndex": 1146,
+          "actualPTS": 38.233333333333334,
+          "frameUrl": "/frames/1146.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/calendar.jpg",
+      "sourceNarration": "Then summer comes, and something weird happens."
+    },
+    {
+      "id": "thermal-shrink",
+      "number": 18,
+      "start": 38.3,
+      "end": 40.77,
+      "title": "Summer clearance shrinks",
+      "location": "physical-joint",
+      "observedAction": "Heat is emphasized with purple/yellow along steel as the actual opening shrinks.",
+      "cameraAndComposition": "Camera pushes into the same joint; maintain fishplate, bolt and rail-section scale.",
+      "characterPerformance": "Engineer need not fill macro frame; reaction remains available in the wider worksite.",
+      "requiredDetails": "Bolted fishplate, dense ballast, sleepers and prop-cluster background. Heat colours are a source cartoon effect, not a replacement rail material.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "35",
+          "start": 38.3,
+          "end": 39.535,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "36",
+          "start": 39.535,
+          "end": 40.77,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 38.36,
+          "sourceIndex": 1149,
+          "actualPTS": 38.333333333333336,
+          "frameUrl": "/frames/1149.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 39.123333,
+          "sourceIndex": 1172,
+          "actualPTS": 39.1,
+          "frameUrl": "/frames/1172.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 39.946667,
+          "sourceIndex": 1197,
+          "actualPTS": 39.93333333333333,
+          "frameUrl": "/frames/1197.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 40.71,
+          "sourceIndex": 1220,
+          "actualPTS": 40.7,
+          "frameUrl": "/frames/1220.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/thermal-shrink.jpg",
+      "sourceNarration": "happens. His gaps start shrinking. In May,"
+    },
+    {
+      "id": "may-coin",
+      "number": 19,
+      "start": 40.77,
+      "end": 42.63,
+      "title": "May coin measurement",
+      "location": "physical-joint",
+      "observedAction": "Calipers and a coin demonstrate the remaining May opening.",
+      "cameraAndComposition": "Tight side/oblique macro: measurement jaws and opening are the focal plane; calendar/flag behind.",
+      "characterPerformance": "Visible tool movement is motivated and ends in contact with the correct rail ends.",
+      "requiredDetails": "Metal ruler with etched graduations, jaws, narrow coin on edge, MAY calendar. Do not turn the coin into an oversized decorative cylinder.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "37",
+          "start": 40.77,
+          "end": 41.7,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "38",
+          "start": 41.7,
+          "end": 42.63,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 40.83,
+          "sourceIndex": 1223,
+          "actualPTS": 40.8,
+          "frameUrl": "/frames/1223.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 41.39,
+          "sourceIndex": 1240,
+          "actualPTS": 41.36666666666667,
+          "frameUrl": "/frames/1240.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 42.01,
+          "sourceIndex": 1259,
+          "actualPTS": 42.0,
+          "frameUrl": "/frames/1259.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 42.57,
+          "sourceIndex": 1276,
+          "actualPTS": 42.56666666666667,
+          "frameUrl": "/frames/1276.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/may-coin.jpg",
+      "sourceNarration": "you can fit a coin in them. By July,"
+    },
+    {
+      "id": "july-paper",
+      "number": 20,
+      "start": 42.63,
+      "end": 44.07,
+      "title": "July paper measurement",
+      "location": "physical-joint",
+      "observedAction": "Calipers lift; pliers/gripper introduce a thin sheet into the smaller July clearance.",
+      "cameraAndComposition": "Continue close-up geography; no framing reset at a manufactured sub-shot boundary.",
+      "characterPerformance": "Tool handling is subtle and precisely timed to the soundtrack.",
+      "requiredDetails": "JULY calendar, thin paper, black pliers/gripper, fishplate/bolts, flag and grain in sleepers. Paper thickness and clearance visibly differ from May.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "39",
+          "start": 42.63,
+          "end": 43.35,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "40",
+          "start": 43.35,
+          "end": 44.07,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 42.69,
+          "sourceIndex": 1279,
+          "actualPTS": 42.666666666666664,
+          "frameUrl": "/frames/1279.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 43.11,
+          "sourceIndex": 1292,
+          "actualPTS": 43.1,
+          "frameUrl": "/frames/1292.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 43.59,
+          "sourceIndex": 1306,
+          "actualPTS": 43.56666666666667,
+          "frameUrl": "/frames/1306.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 44.01,
+          "sourceIndex": 1319,
+          "actualPTS": 44.0,
+          "frameUrl": "/frames/1319.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/july-paper.jpg",
+      "sourceNarration": "barely a sheet of paper. And"
+    },
+    {
+      "id": "boss-pleased",
+      "number": 21,
+      "start": 44.07,
+      "end": 45.63,
+      "title": "Boss is pleased",
+      "location": "cliff-worksite",
+      "observedAction": "Camera returns to engineer and boss at the heated joint; boss appears pleased.",
+      "cameraAndComposition": "Close two-person composition with boss behind/right and engineer foreground/left, as source.",
+      "characterPerformance": "Boss pleased; engineer dry/skeptical. Source faces are graphic white discs with line eyes/mouths.",
+      "requiredDetails": "Yellow waistcoat, gold chain/buttons, bow tie, cane with gold knob, green box/calendar behind, purple/yellow rail foreground.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "41",
+          "start": 44.07,
+          "end": 44.85,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "42",
+          "start": 44.85,
+          "end": 45.63,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 44.13,
+          "sourceIndex": 1322,
+          "actualPTS": 44.1,
+          "frameUrl": "/frames/1322.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 44.59,
+          "sourceIndex": 1336,
+          "actualPTS": 44.56666666666667,
+          "frameUrl": "/frames/1336.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 45.11,
+          "sourceIndex": 1352,
+          "actualPTS": 45.1,
+          "frameUrl": "/frames/1352.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 45.57,
+          "sourceIndex": 1366,
+          "actualPTS": 45.56666666666667,
+          "frameUrl": "/frames/1366.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/boss-pleased.jpg",
+      "sourceNarration": "And his boss is thrilled."
+    },
+    {
+      "id": "taunt",
+      "number": 22,
+      "start": 45.63,
+      "end": 47.97,
+      "title": "Even your gaps",
+      "location": "cliff-worksite",
+      "observedAction": "Boss leans in to taunt the engineer while pointing/using the cane near the track.",
+      "cameraAndComposition": "Continue two-shot and lean, keeping faces and cane inside frame.",
+      "characterPerformance": "Engineer side-eye/sweat/unimpressed; boss smug speaking mouth. Expressions change separately.",
+      "requiredDetails": "Cane and hand contact, waistcoat chain, striped cap, red neckerchief, same joint and toolbox; no abrupt facial/body direction flip.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "43",
+          "start": 45.63,
+          "end": 46.8,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "44",
+          "start": 46.8,
+          "end": 47.97,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 45.69,
+          "sourceIndex": 1369,
+          "actualPTS": 45.666666666666664,
+          "frameUrl": "/frames/1369.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 46.41,
+          "sourceIndex": 1391,
+          "actualPTS": 46.4,
+          "frameUrl": "/frames/1391.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 47.19,
+          "sourceIndex": 1414,
+          "actualPTS": 47.166666666666664,
+          "frameUrl": "/frames/1414.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 47.91,
+          "sourceIndex": 1436,
+          "actualPTS": 47.9,
+          "frameUrl": "/frames/1436.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/taunt.jpg",
+      "sourceNarration": "See? Even your gaps know you were wrong. Meanwhile,"
+    },
+    {
+      "id": "hot-rival",
+      "number": 23,
+      "start": 47.97,
+      "end": 49.93,
+      "title": "Compressed rival track",
+      "location": "rival-bridge",
+      "observedAction": "Travel along the rival line as heating/compression becomes apparent.",
+      "cameraAndComposition": "Low rail-axis perspective, long deck and ornamented railing/lamps converge in depth.",
+      "characterPerformance": "Tiny distant owner is a destination, not a foreground talking head.",
+      "requiredDetails": "Reddish timber, rail shine, stress colours, regular sleepers, ornamental railings and lamps. The bridge location must match the earlier construction.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "45",
+          "start": 47.97,
+          "end": 48.95,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "46",
+          "start": 48.95,
+          "end": 49.93,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 48.03,
+          "sourceIndex": 1439,
+          "actualPTS": 48.0,
+          "frameUrl": "/frames/1439.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 48.623333,
+          "sourceIndex": 1457,
+          "actualPTS": 48.6,
+          "frameUrl": "/frames/1457.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 49.276667,
+          "sourceIndex": 1477,
+          "actualPTS": 49.266666666666666,
+          "frameUrl": "/frames/1477.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 49.87,
+          "sourceIndex": 1495,
+          "actualPTS": 49.86666666666667,
+          "frameUrl": "/frames/1495.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/hot-rival.jpg",
+      "sourceNarration": "Meanwhile, on the perfect railroad, the rails"
+    },
+    {
+      "id": "groaning",
+      "number": 24,
+      "start": 49.93,
+      "end": 51.47,
+      "title": "Track begins to protest",
+      "location": "rival-bridge",
+      "observedAction": "Groan/stress builds at rail level as purple/yellow heat emphasis travels along otherwise still-aligned steel.",
+      "cameraAndComposition": "Skim the rail and keep an unobstructed track axis.",
+      "characterPerformance": "Dramatic object action before the owner\u2019s relaxed reaction.",
+      "requiredDetails": "Source-timed groan/sparks, hot rails, deck detail. Do not introduce an early large S-buckle before the approaching-train beat.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "47",
+          "start": 49.93,
+          "end": 50.7,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "48",
+          "start": 50.7,
+          "end": 51.47,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 49.99,
+          "sourceIndex": 1498,
+          "actualPTS": 49.96666666666667,
+          "frameUrl": "/frames/1498.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 50.443333,
+          "sourceIndex": 1512,
+          "actualPTS": 50.43333333333333,
+          "frameUrl": "/frames/1512.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 50.956667,
+          "sourceIndex": 1527,
+          "actualPTS": 50.93333333333333,
+          "frameUrl": "/frames/1527.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 51.41,
+          "sourceIndex": 1541,
+          "actualPTS": 51.4,
+          "frameUrl": "/frames/1541.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/groaning.jpg",
+      "sourceNarration": "rails have started groaning in the afternoon"
+    },
+    {
+      "id": "parasol",
+      "number": 25,
+      "start": 51.47,
+      "end": 54.4,
+      "title": "Owner relaxes under parasol",
+      "location": "rival-bridge-resort",
+      "observedAction": "Approach the top-hatted owner reclining under a striped umbrella beside drinks; at the end he startles, throws up his arms and the hat lifts before the next dissolve.",
+      "cameraAndComposition": "Track approach resolves into a readable chair/owner/umbrella composition.",
+      "characterPerformance": "Owner initially relaxed with smiling closed eyes and a sweat bead, crossed thin legs and rested hands; changes to round shock eyes/open mouth/raised hands near 54.33 s.",
+      "requiredDetails": "Black/dark gold-buttoned coat with chain, yellow/black deckchair fabric, orange/navy striped parasol with tip ornaments, orange round table and two vessels.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "49",
+          "start": 51.47,
+          "end": 52.935,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "50",
+          "start": 52.935,
+          "end": 54.4,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 51.53,
+          "sourceIndex": 1544,
+          "actualPTS": 51.5,
+          "frameUrl": "/frames/1544.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 52.446667,
+          "sourceIndex": 1572,
+          "actualPTS": 52.43333333333333,
+          "frameUrl": "/frames/1572.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 53.423333,
+          "sourceIndex": 1601,
+          "actualPTS": 53.4,
+          "frameUrl": "/frames/1601.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 54.34,
+          "sourceIndex": 1629,
+          "actualPTS": 54.333333333333336,
+          "frameUrl": "/frames/1629.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/parasol.jpg",
+      "sourceNarration": "afternoon sun, pushing against each other like they want to get out. On"
+    },
+    {
+      "id": "engineer-happy",
+      "number": 26,
+      "start": 54.4,
+      "end": 56.0,
+      "title": "Engineer knows why",
+      "location": "cliff-worksite",
+      "observedAction": "Return to satisfied engineer before the last clearance closes.",
+      "cameraAndComposition": "Close portrait at recognizable cliff worksite; preserve face scale from the source.",
+      "characterPerformance": "Happy/knowing wide eyes followed by satisfied closed eyes; do not replace with continuous heat panic.",
+      "requiredDetails": "Cap stripe direction, flat white face, red scarf dots, turquoise clothes, suspenders, ballast and worksite landmarks.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "51",
+          "start": 54.4,
+          "end": 55.2,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "52",
+          "start": 55.2,
+          "end": 56.0,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 54.46,
+          "sourceIndex": 1632,
+          "actualPTS": 54.43333333333333,
+          "frameUrl": "/frames/1632.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 54.933333,
+          "sourceIndex": 1647,
+          "actualPTS": 54.93333333333333,
+          "frameUrl": "/frames/1647.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 55.466667,
+          "sourceIndex": 1663,
+          "actualPTS": 55.46666666666667,
+          "frameUrl": "/frames/1663.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 55.94,
+          "sourceIndex": 1677,
+          "actualPTS": 55.93333333333333,
+          "frameUrl": "/frames/1677.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/engineer-happy.jpg",
+      "sourceNarration": "On the hottest day anyone can remember,"
+    },
+    {
+      "id": "last-gap",
+      "number": 27,
+      "start": 56.0,
+      "end": 57.83,
+      "title": "Last opening closes",
+      "location": "physical-joint",
+      "observedAction": "Camera descends toward the final clearance; heat/steam accents accompany closure.",
+      "cameraAndComposition": "From engineer toward ground-level joint; no huge face filling the frame during the descent.",
+      "characterPerformance": "Engineer\u2019s nearby pose remains physically coherent during the move.",
+      "requiredDetails": "The same actual joint; no interpenetration; fishplate/bolts and background orientation retained.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "53",
+          "start": 56.0,
+          "end": 56.915,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "54",
+          "start": 56.915,
+          "end": 57.83,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 56.06,
+          "sourceIndex": 1680,
+          "actualPTS": 56.03333333333333,
+          "frameUrl": "/frames/1680.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 56.61,
+          "sourceIndex": 1697,
+          "actualPTS": 56.6,
+          "frameUrl": "/frames/1697.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 57.22,
+          "sourceIndex": 1715,
+          "actualPTS": 57.2,
+          "frameUrl": "/frames/1715.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 57.77,
+          "sourceIndex": 1732,
+          "actualPTS": 57.766666666666666,
+          "frameUrl": "/frames/1732.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/last-gap.jpg",
+      "sourceNarration": "remember, his gaps finally close. Rail"
+    },
+    {
+      "id": "contact",
+      "number": 28,
+      "start": 57.83,
+      "end": 59.4,
+      "title": "Rails touch safely",
+      "location": "cliff-worksite",
+      "observedAction": "Touching rail ends resolve, then widen to the engineer sitting cross-legged in a relaxed pose beside/on the sleeper area along the cliff and telegraph route.",
+      "cameraAndComposition": "Lift/pull back along the original route with recognizable landmarks.",
+      "characterPerformance": "Engineer sits cross-legged with contented closed eyes; do not leave him standing in a generic neutral pose.",
+      "requiredDetails": "Final contact, pale sleepers, rounded gravel, workbox and wires. Do not invent a new rail design for the ending.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "55",
+          "start": 57.83,
+          "end": 58.615,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "56",
+          "start": 58.615,
+          "end": 59.4,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 57.89,
+          "sourceIndex": 1735,
+          "actualPTS": 57.86666666666667,
+          "frameUrl": "/frames/1735.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 58.353333,
+          "sourceIndex": 1749,
+          "actualPTS": 58.333333333333336,
+          "frameUrl": "/frames/1749.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 58.876667,
+          "sourceIndex": 1765,
+          "actualPTS": 58.86666666666667,
+          "frameUrl": "/frames/1765.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 59.34,
+          "sourceIndex": 1779,
+          "actualPTS": 59.333333333333336,
+          "frameUrl": "/frames/1779.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/contact.jpg",
+      "sourceNarration": "Rail -touching rail."
+    },
+    {
+      "id": "sunset-bridges",
+      "number": 29,
+      "start": 59.4,
+      "end": 61.57,
+      "title": "Sunset bridge approach",
+      "location": "canyon-wide",
+      "observedAction": "Two arch/truss bridges span the canyon in warm late light; a steam train approaches.",
+      "cameraAndComposition": "Wide establishing angle then move toward the rival track and oncoming locomotive.",
+      "characterPerformance": "People become small relative to the bridge again.",
+      "requiredDetails": "Blue/purple canyon depth, warm rim light, long shadows, both routes, actual arches/trusses, locomotive smoke and approach direction.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "57",
+          "start": 59.4,
+          "end": 60.485,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "58",
+          "start": 60.485,
+          "end": 61.57,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 59.46,
+          "sourceIndex": 1782,
+          "actualPTS": 59.43333333333333,
+          "frameUrl": "/frames/1782.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 60.123333,
+          "sourceIndex": 1802,
+          "actualPTS": 60.1,
+          "frameUrl": "/frames/1802.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 60.846667,
+          "sourceIndex": 1824,
+          "actualPTS": 60.833333333333336,
+          "frameUrl": "/frames/1824.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 61.51,
+          "sourceIndex": 1844,
+          "actualPTS": 61.5,
+          "frameUrl": "/frames/1844.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/sunset-bridges.jpg",
+      "sourceNarration": "And halfway across the canyon, the perfect railroad"
+    },
+    {
+      "id": "buckle",
+      "number": 30,
+      "start": 61.57,
+      "end": 63.0,
+      "title": "Locomotive meets S-buckle",
+      "location": "rival-bridge",
+      "observedAction": "Rails kick sideways into a strong S ahead of the head-on locomotive; sparks and fasteners fly.",
+      "cameraAndComposition": "Low/head-on approach with S-shape readable before the locomotive covers it.",
+      "characterPerformance": "Locomotive is the moving hazard; supporting characters are not the focal plane.",
+      "requiredDetails": "Both rails preserve spacing locally; sleepers follow deformation, rail connections remain plausible; camera stays outside boiler/coaches.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "59",
+          "start": 61.57,
+          "end": 62.285,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "60",
+          "start": 62.285,
+          "end": 63.0,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 61.63,
+          "sourceIndex": 1847,
+          "actualPTS": 61.6,
+          "frameUrl": "/frames/1847.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 62.046667,
+          "sourceIndex": 1860,
+          "actualPTS": 62.03333333333333,
+          "frameUrl": "/frames/1860.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 62.523333,
+          "sourceIndex": 1874,
+          "actualPTS": 62.5,
+          "frameUrl": "/frames/1874.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 62.94,
+          "sourceIndex": 1887,
+          "actualPTS": 62.93333333333333,
+          "frameUrl": "/frames/1887.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/buckle.jpg",
+      "sourceNarration": "railroad kicks sideways like a snake,"
+    },
+    {
+      "id": "fall",
+      "number": 31,
+      "start": 63.0,
+      "end": 64.4,
+      "title": "Train tips over the bridge",
+      "location": "rival-bridge",
+      "observedAction": "Side/wide view: locomotive nose falls vertically; coupled coaches hang in a chain. Bright fire erupts before this beat ends (already visible by 64.333 s).",
+      "cameraAndComposition": "Side view clears the trestle enough to read the nose-down silhouette and coach chain.",
+      "characterPerformance": "Train rotates nose-down about the transverse axis, not a sideways roll.",
+      "requiredDetails": "Bridge depth, couplers/pivots, separate coach motion, smoke, wheel silhouette and fall timing. No entire train teleporting under an intact opaque deck.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "61",
+          "start": 63.0,
+          "end": 63.7,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "62",
+          "start": 63.7,
+          "end": 64.4,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 63.06,
+          "sourceIndex": 1890,
+          "actualPTS": 63.03333333333333,
+          "frameUrl": "/frames/1890.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 63.466667,
+          "sourceIndex": 1903,
+          "actualPTS": 63.46666666666667,
+          "frameUrl": "/frames/1903.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 63.933333,
+          "sourceIndex": 1917,
+          "actualPTS": 63.93333333333333,
+          "frameUrl": "/frames/1917.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 64.34,
+          "sourceIndex": 1929,
+          "actualPTS": 64.33333333333333,
+          "frameUrl": "/frames/1929.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/fall.jpg",
+      "sourceNarration": "snake, right as a train rolls"
+    },
+    {
+      "id": "explosion",
+      "number": 32,
+      "start": 64.4,
+      "end": 65.258186,
+      "title": "Explosion and final reaction",
+      "location": "reaction-platform",
+      "observedAction": "Continue the already-started fireball into the final foreground reaction; boss\u2019s hat flies off. The explosion does not begin only at this beat boundary.",
+      "cameraAndComposition": "Foreground two-person reaction on wooden platform with explosion centered behind and source-like warm lighting.",
+      "characterPerformance": "Round shock eyes and O mouths; boss bare head after hat lift; engineer remains visible beside him.",
+      "requiredDetails": "Boss left/engineer right, wooden boards, railings, large luminous fireball with darker mushroom smoke, falling sparks; not a few low-poly orange balls.",
+      "boundaryConfidence": "provisional visual annotation; validate original PTS and transition frames",
+      "transitionIn": {
+        "type": "unresolved; inspect adjacent original frames",
+        "confidence": "provisional"
+      },
+      "productionStatus": "not started",
+      "fidelityStatus": "unreviewed",
+      "reviewWindows": [
+        {
+          "id": "63",
+          "start": 64.4,
+          "end": 64.829093,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        },
+        {
+          "id": "64",
+          "start": 64.829093,
+          "end": 65.258186,
+          "meaning": "coverage/review window, not a mandatory hard cut"
+        }
+      ],
+      "samples": [
+        {
+          "label": "entry",
+          "requestedTime": 64.46,
+          "sourceIndex": 1932,
+          "actualPTS": 64.43333333333334,
+          "frameUrl": "/frames/1932.jpg"
+        },
+        {
+          "label": "action-a",
+          "requestedTime": 64.686062,
+          "sourceIndex": 1939,
+          "actualPTS": 64.66666666666667,
+          "frameUrl": "/frames/1939.jpg"
+        },
+        {
+          "label": "action-b",
+          "requestedTime": 64.972124,
+          "sourceIndex": 1948,
+          "actualPTS": 64.96666666666667,
+          "frameUrl": "/frames/1948.jpg"
+        },
+        {
+          "label": "exit",
+          "requestedTime": 65.198186,
+          "sourceIndex": 1954,
+          "actualPTS": 65.16666666666667,
+          "frameUrl": "/frames/1954.jpg"
+        }
+      ],
+      "contactSheetUrl": "/analysis/explosion.jpg",
+      "sourceNarration": "rolls onto it."
+    }
+  ]
+}

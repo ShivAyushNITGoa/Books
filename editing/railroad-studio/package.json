@@ -1,0 +1,27 @@
+{
+  "name": "railroad-reconstruction-studio",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Fresh full-timeline railroad reconstruction draft and separate verified original-reference workbench",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test tests.mjs",
+    "test:browser": "node check_workbench.mjs",
+    "test:production": "node check_production.mjs --all",
+    "test:delivery": "node check_delivery.mjs",
+    "render": "node render_production.mjs",
+    "test:movie": "node check_movie.mjs"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "153.0.0",
+    "playwright-core": "1.65.1"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "three": "0.187.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

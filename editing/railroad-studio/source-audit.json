@@ -1,0 +1,35 @@
+{
+  "state": "fresh source audit; no remake frames",
+  "source": "Why Perfect Railroads Don't Work.mp4",
+  "sourceSHA256": "0720647c6e632b51f155c91c2c90f2baf68ab0f04f53e944427d6d8d14768866",
+  "sourceDuration": 65.258186,
+  "width": 720,
+  "height": 1280,
+  "sourceFPS": "30",
+  "decodedPictures": 1955,
+  "firstPicturePTS": 0.03333333333333333,
+  "lastPicturePTS": 65.16666666666667,
+  "preservedPixelHashesReverified": 1955,
+  "samplingHz": 60,
+  "inspectionSamples": 3916,
+  "heldSamples": 1961,
+  "distinctSourcePictures": 1955,
+  "sequentialSheets": 17,
+  "observationalBeats": 32,
+  "reviewWindows": 64,
+  "detailedSourceSamples": 128,
+  "originalMixedAudio": {
+    "sha256": "b325605afa140a790dbc9dcc745b0e402f60fcd9d38186ea801df9dc44f72877",
+    "packets": 2809
+  },
+  "extractedMixedAudio": {
+    "sha256": "b325605afa140a790dbc9dcc745b0e402f60fcd9d38186ea801df9dc44f72877",
+    "packets": 2809
+  },
+  "audioPayloadIdentical": true,
+  "limitations": [
+    "30 fps cannot supply 60 different source pictures each second. 60 Hz holds are explicit.",
+    "Boundary annotations and camera descriptions are human visual estimates; exact lenses/3D transforms are not recoverable from these measurements.",
+    "Source samples are reference evidence, never claimed as newly recreated imagery."
+  ]
+}

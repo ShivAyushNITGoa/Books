@@ -1,0 +1,26 @@
+{
+  "scope": "railroad only; separate decoy project and original source untouched",
+  "removed_old_project": true,
+  "removed_generated_versions": [
+    "character-direction-v3",
+    "character-direction-v4",
+    "continuous-fixes",
+    "continuous-review",
+    "continuous-tail",
+    "crew-final",
+    "crew-final2",
+    "crew-final3",
+    "crew-final4",
+    "depth-pass-fix",
+    "picture.mp4.partial.mp4",
+    "preview-audit",
+    "review",
+    "test.mp4"
+  ],
+  "preserved": [
+    "original repository MP4",
+    "output/railroad-remake/audio",
+    "output/railroad-remake/reference"
+  ],
+  "new_project_status": "reference analysis and planning only; no new remake exists"
+}

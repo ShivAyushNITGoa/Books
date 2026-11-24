@@ -3,3 +3,7 @@
 /audio/
 __pycache__/
 node_modules/
+
+# Downloaded toolchains, ASR models, and disposable Python environments.
+.cache/
+.venv/

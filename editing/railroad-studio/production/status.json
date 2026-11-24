@@ -1,0 +1,392 @@
+{
+  "state": "full timeline enabled for rendered review at explicit user request; export in progress; visual fidelity not approved",
+  "sourceDuration": 65.258186,
+  "newPictureImplementation": "articulated opening repair plus later graphic artwork rigs in connected Three.js geography",
+  "sourcePicturesUsedAsAnimation": false,
+  "audio": "original mixed AAC retained unchanged; preview plays a hardware-clock-limited decoded 0\u20131.83s excerpt",
+  "reviewWindows": 64,
+  "export": {
+    "width": 540,
+    "height": 960,
+    "frameRate": 30,
+    "frames": 1958,
+    "status": "full movie export in progress"
+  },
+  "visualApproval": false,
+  "overlayTolerancesCertified": false,
+  "limitations": [
+    "Full review rendering is explicitly requested by the user after rejecting the draft. This authorizes delivery for review, not artistic approval.",
+    "Approximate graphic shapes, staging, textures and camera/lens coordinates.",
+    "Original dissolves not fully rebuilt.",
+    "Hand/prop contacts and animation detail still require visual refinement.",
+    "Narrative eye lines and profile/back variants exist; graphic silhouettes often remain frontal.",
+    "64 continuous windows, not 64 asserted source cuts."
+  ],
+  "beats": [
+    {
+      "id": "saw",
+      "start": 0,
+      "end": 1.83,
+      "windows": [
+        "01",
+        "02"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "rail-length",
+      "start": 1.83,
+      "end": 3.77,
+      "windows": [
+        "03",
+        "04"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "bridge-race",
+      "start": 3.77,
+      "end": 7.37,
+      "windows": [
+        "05",
+        "06"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "beam-worker",
+      "start": 7.37,
+      "end": 8.47,
+      "windows": [
+        "07",
+        "08"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "contract",
+      "start": 8.47,
+      "end": 11.7,
+      "windows": [
+        "09",
+        "10"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "crew",
+      "start": 11.7,
+      "end": 13.5,
+      "windows": [
+        "11",
+        "12"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "inspection",
+      "start": 13.5,
+      "end": 15.67,
+      "windows": [
+        "13",
+        "14"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "finger",
+      "start": 15.67,
+      "end": 17.2,
+      "windows": [
+        "15",
+        "16"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "rage",
+      "start": 17.2,
+      "end": 19.4,
+      "windows": [
+        "17",
+        "18"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "refusal",
+      "start": 19.4,
+      "end": 21.67,
+      "windows": [
+        "19",
+        "20"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "lay-rail",
+      "start": 21.67,
+      "end": 24.13,
+      "windows": [
+        "21",
+        "22"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "flush-joint",
+      "start": 24.13,
+      "end": 26.17,
+      "windows": [
+        "23",
+        "24"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "luxury",
+      "start": 26.17,
+      "end": 28.53,
+      "windows": [
+        "25",
+        "26"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "rattling",
+      "start": 28.53,
+      "end": 31.17,
+      "windows": [
+        "27",
+        "28"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "newspaper",
+      "start": 31.17,
+      "end": 33.53,
+      "windows": [
+        "29",
+        "30"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "passenger-switch",
+      "start": 33.53,
+      "end": 36.07,
+      "windows": [
+        "31",
+        "32"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "calendar",
+      "start": 36.07,
+      "end": 38.3,
+      "windows": [
+        "33",
+        "34"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "thermal-shrink",
+      "start": 38.3,
+      "end": 40.77,
+      "windows": [
+        "35",
+        "36"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "may-coin",
+      "start": 40.77,
+      "end": 42.63,
+      "windows": [
+        "37",
+        "38"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "july-paper",
+      "start": 42.63,
+      "end": 44.07,
+      "windows": [
+        "39",
+        "40"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "boss-pleased",
+      "start": 44.07,
+      "end": 45.63,
+      "windows": [
+        "41",
+        "42"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "taunt",
+      "start": 45.63,
+      "end": 47.97,
+      "windows": [
+        "43",
+        "44"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "hot-rival",
+      "start": 47.97,
+      "end": 49.93,
+      "windows": [
+        "45",
+        "46"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "groaning",
+      "start": 49.93,
+      "end": 51.47,
+      "windows": [
+        "47",
+        "48"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "parasol",
+      "start": 51.47,
+      "end": 54.4,
+      "windows": [
+        "49",
+        "50"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "engineer-happy",
+      "start": 54.4,
+      "end": 56.0,
+      "windows": [
+        "51",
+        "52"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "last-gap",
+      "start": 56.0,
+      "end": 57.83,
+      "windows": [
+        "53",
+        "54"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "contact",
+      "start": 57.83,
+      "end": 59.4,
+      "windows": [
+        "55",
+        "56"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "sunset-bridges",
+      "start": 59.4,
+      "end": 61.57,
+      "windows": [
+        "57",
+        "58"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "buckle",
+      "start": 61.57,
+      "end": 63.0,
+      "windows": [
+        "59",
+        "60"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "fall",
+      "start": 63.0,
+      "end": 64.4,
+      "windows": [
+        "61",
+        "62"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    },
+    {
+      "id": "explosion",
+      "start": 64.4,
+      "end": 65.258186,
+      "windows": [
+        "63",
+        "64"
+      ],
+      "implementation": "enabled in full rendered review; source matching not approved",
+      "fidelity": "not approved"
+    }
+  ],
+  "enabledPreview": {
+    "start": 0,
+    "end": 65.258186,
+    "mainPlayer": "full exported MP4, not live WebGL",
+    "optionalOpeningProof": "/reconstruction?opening=1"
+  },
+  "technicalGate": {
+    "openingFramesChecked": 55,
+    "handToGripErrorMax": "less than 1e-8 world units",
+    "sawEdgeToRailSurfaceError": 0.0005,
+    "javascriptPageErrors": 0,
+    "visualApproval": false
+  }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Railroad · Source/export review</title>
+    <link rel="stylesheet" href="/render-player.css" />
+    <style>
+      main {
+        display: block;
+        max-width: 1040px;
+      }
+      .pages {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0;
+      }
+      .pages button.active {
+        border-color: #dbb673;
+        color: #f5d69b;
+      }
+      #sheet {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      article {
+        border-top: 1px solid #344449;
+        padding: 16px 0;
+      }
+      article p {
+        line-height: 1.7;
+        color: #b1c4ca;
+      }
+      #summary {
+        line-height: 1.8;
+        color: #b1c4ca;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <span class="eyebrow">ORIGINAL REFERENCE / ACTUAL RENDERED FRAMES</span>
+        <h1>Full-video comparison review</h1>
+        <p>
+          64 midpoint comparisons · eight chronological sheets · no artistic
+          approval
+        </p>
+      </div>
+      <nav>
+        <a href="/">Full rendered movie</a
+        ><a href="/reference">Source workbench</a
+        ><a href="/RENDER_REVIEW.md">Written review</a>
+      </nav>
+    </header>
+    <main>
+      <p id="summary">
+        Waiting for completed render verification and comparison sheets…
+      </p>
+      <div class="pages" id="pages"></div>
+      <img
+        id="sheet"
+        hidden
+        alt="Chronological sheet with original source on the left and newly rendered draft on the right"
+      />
+      <section id="notes"></section>
+    </main>
+    <script type="module">
+      const $ = (id) => document.getElementById(id);
+      try {
+        const response = await fetch("/render-review.json");
+        if (!response.ok) throw Error("Comparison report not ready");
+        const report = await response.json();
+        const v = report.verification;
+        $("summary").textContent =
+          `Actual export: ${v.width}×${v.height}, ${v.frames} frames, ${v.duration.toFixed(3)} seconds. All ${v.audio.packets} original AAC packet payloads are identical. Each pair below is ORIGINAL (left) versus RENDERED DRAFT (right), sampled at the same requested time. Visual source matching is not approved.`;
+        function show(i) {
+          $("sheet").src =
+            `/render-review/review-${String(i).padStart(2, "0")}.jpg`;
+          $("sheet").hidden = false;
+          document
+            .querySelectorAll("#pages button")
+            .forEach((b, j) => b.classList.toggle("active", j === i - 1));
+        }
+        for (let i = 1; i <= 8; i++) {
+          const b = document.createElement("button");
+          b.textContent = `${String((i - 1) * 8 + 1).padStart(2, "0")}–${String(i * 8).padStart(2, "0")}`;
+          b.onclick = () => show(i);
+          $("pages").appendChild(b);
+        }
+        show(1);
+        for (const [beat, note] of Object.entries(report.notes)) {
+          const article = document.createElement("article"),
+            h = document.createElement("h2"),
+            p = document.createElement("p");
+          h.textContent = beat;
+          p.textContent = note;
+          article.append(h, p);
+          $("notes").appendChild(article);
+        }
+        window.reviewReady = true;
+      } catch (e) {
+        $("summary").textContent =
+          e.message + ". Finish export and run review_render.py.";
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Railroad — Original Reference & Clean Rebuild Plan</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">R / 01</span>
+        <div>
+          <h1>Railroad reconstruction</h1>
+          <p>ORIGINAL REFERENCE · CLEAN-START PREPRODUCTION</p>
+        </div>
+      </div>
+      <a class="plan-link" href="/PLAN.md" target="_blank" rel="noopener"
+        >Read entire production plan ↗</a
+      >
+    </header>
+    <div class="notice">
+      <b>Original-reference workbench — not the reconstruction.</b
+      ><span
+        >This workspace shows only the original video, its extracted audio,
+        sampled source pictures and the source-linked plan. Rejected versions
+        have been removed.
+        <a href="/reconstruction">Open the new reconstruction ↗</a></span
+      >
+    </div>
+    <section class="metrics" aria-label="Verified original source">
+      <div><b id="pictures">—</b><span>original pictures</span></div>
+      <div><b id="samples">—</b><span>samples at 60 Hz</span></div>
+      <div><b>32 / 64</b><span>visual beats / review windows</span></div>
+      <div>
+        <b id="audio-check">Checking</b><span>original AAC payload</span>
+      </div>
+      <div><b>1.83 s</b><span>opening repair under review</span></div>
+    </section>
+    <main>
+      <nav aria-label="Original visual beats">
+        <div class="section-label">
+          01 — SOURCE SEQUENCE <span>32 beats</span>
+        </div>
+        <ol id="scene-list"></ol>
+      </nav>
+      <section class="player-column">
+        <div class="section-label">
+          02 — ORIGINAL VIDEO <span>not a remake</span>
+        </div>
+        <div class="video-wrap">
+          <video
+            id="reference"
+            src="/source.mp4"
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="Original reference video, not a recreated video"
+          ></video
+          ><span class="source-tag">ORIGINAL SOURCE</span>
+        </div>
+        <div class="frame-controls">
+          <button id="previous" aria-label="Previous original frame">
+            ← Frame</button
+          ><span id="frame-label">Load original picture…</span
+          ><button id="next" aria-label="Next original frame">Frame →</button>
+        </div>
+        <label class="loop"
+          ><input id="loop" type="checkbox" /> Loop selected source beat</label
+        >
+        <div class="audio-card">
+          <div class="section-label">EXTRACTED ORIGINAL MIX</div>
+          <p>Narration, music and effects. AAC stream copy; no remix.</p>
+          <audio
+            id="audio"
+            src="/original-audio.m4a"
+            controls
+            preload="none"
+          ></audio
+          ><a href="/original-audio.m4a" download
+            >Download verified extracted audio ↓</a
+          >
+        </div>
+      </section>
+      <section class="details">
+        <div class="section-label">03 — OBSERVATION & BUILD REQUIREMENTS</div>
+        <div class="beat-heading">
+          <span id="scene-number" class="eyebrow"></span>
+          <h2 id="scene-title">Loading source analysis…</h2>
+          <p id="scene-time"></p>
+        </div>
+        <div class="pills">
+          <span id="location"></span
+          ><span>REJECTED DRAFT · OPENING REPAIR</span>
+        </div>
+        <div class="tabs">
+          <button class="active" data-panel="observations">
+            Source observations</button
+          ><button data-panel="workflow">Production gates</button>
+        </div>
+        <div id="observations">
+          <article>
+            <h3>What actually happens</h3>
+            <p id="action"></p>
+          </article>
+          <article>
+            <h3>Camera & composition to match</h3>
+            <p id="camera"></p>
+          </article>
+          <article>
+            <h3>Character performance</h3>
+            <p id="acting"></p>
+          </article>
+          <article>
+            <h3>Indispensable details</h3>
+            <p id="details"></p>
+          </article>
+          <article class="narration">
+            <h3>
+              Soundtrack context
+              <small>ASR timing aid, not an edit boundary</small>
+            </h3>
+            <p id="narration"></p>
+          </article>
+          <div class="sample-header">
+            <h3>Four original samples</h3>
+            <span>Click to seek · exact source PTS</span>
+          </div>
+          <div id="sample-list"></div>
+          <p class="small-print">
+            Beat boundaries are visual annotations, not proven hard cuts. Source
+            camera/lens transforms remain unsolved. Samples are evidence, not
+            newly generated artwork.
+          </p>
+        </div>
+        <div id="workflow" hidden>
+          <h3>Build in this order</h3>
+          <ol class="workflow-list">
+            <li class="done">
+              <b>Source baseline</b
+              ><span
+                >Reset, verified audio/pictures, source-linked analysis and
+                plan.</span
+              >
+            </li>
+            <li>
+              <b>Composition & transition annotations</b
+              ><span
+                >Horizon, rail axis, subject boxes, action contacts,
+                cut/dissolve boundaries.</span
+              >
+            </li>
+            <li>
+              <b>Character style and pose proof</b
+              ><span
+                >Graphic white faces, thin ink limbs, source costumes;
+                front/profile/back and seated/bending tests.</span
+              >
+            </li>
+            <li>
+              <b>Opening 1.83-second vertical slice</b
+              ><span
+                >Engineer, saw contact, rail bed, cliff and locomotive. Pass the
+                source comparison before expanding.</span
+              >
+            </li>
+            <li>
+              <b>Whole-film layout / encoded animatic</b
+              ><span
+                >64 continuous camera/action segments, coherent world and
+                original audio.</span
+              >
+            </li>
+            <li>
+              <b>Assets, acting and mechanics</b
+              ><span
+                >Source-specific stations/carriages, props, performances,
+                joint/buckle and coupled fall.</span
+              >
+            </li>
+            <li>
+              <b>Lighting / effects / visual review</b
+              ><span
+                >Check actual moving source-aligned clips, not only mathematical
+                tests.</span
+              >
+            </li>
+            <li>
+              <b>Final render and unchanged-AAC mux</b
+              ><span
+                >Only after visual gates; decode and verify the completed
+                movie.</span
+              >
+            </li>
+          </ol>
+          <a class="plan-link" href="/PLAN.md" target="_blank"
+            >Open detailed plan and full scene register ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Source: Why Perfect Railroads Don't Work.mp4</span
+      ><span id="baseline">Verifying baseline…</span>
+    </footer>
+    <script type="module" src="/workbench.js"></script>
+  </body>
+</html>

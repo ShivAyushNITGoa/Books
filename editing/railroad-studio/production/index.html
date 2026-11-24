@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Railroad — New Reconstruction</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #11191c;
+        color: #e8e5d9;
+        font: 14px system-ui;
+      }
+      header {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        border-bottom: 1px solid #354044;
+      }
+      header b {
+        font-size: 18px;
+      }
+      a {
+        color: #d9b575;
+      }
+      header small {
+        display: block;
+        color: #aebbbd;
+        margin-top: 4px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(300px, 1fr) 330px;
+        gap: 24px;
+        padding: 24px;
+        max-width: 1450px;
+        margin: auto;
+      }
+      .stage {
+        display: flex;
+        justify-content: center;
+        min-height: 440px;
+        background: #080e11;
+        border: 1px solid #354044;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      #picture {
+        position: relative;
+        aspect-ratio: 9/16;
+        width: min(520px, calc((100dvh - 220px) * 9 / 16), 100%);
+        flex: none;
+        max-width: 100%;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 69%;
+        text-align: center;
+        font: bold clamp(18px, 3vw, 33px) Arial;
+        color: white;
+        -webkit-text-stroke: 5px #111;
+        paint-order: stroke fill;
+        text-shadow: 1px 3px #111;
+        pointer-events: none;
+      }
+      #status {
+        color: #c9aa6b;
+      }
+      select {
+        max-width: 100%;
+        min-width: 0;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        background: #253238;
+        border: 1px solid #48595e;
+        border-radius: 5px;
+        padding: 9px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      button:hover {
+        background: #36474d;
+      }
+      input {
+        accent-color: #dfb977;
+        width: 100%;
+      }
+      .controls {
+        padding: 12px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .controls input {
+        flex: 1;
+      }
+      .panel {
+        background: #1b272b;
+        border: 1px solid #354044;
+        border-radius: 8px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .panel h2 {
+        font: 600 16px system-ui;
+        margin: 0 0 12px;
+      }
+      .panel p {
+        line-height: 1.6;
+        color: #b6c2c3;
+      }
+      .beats {
+        max-height: 340px;
+        overflow: auto;
+        display: grid;
+        gap: 5px;
+      }
+      .beats button {
+        text-align: left;
+        font-size: 12px;
+      }
+      .beats button.active {
+        border-color: #dcba78;
+        color: #edce8b;
+      }
+      .meta {
+        font-variant-numeric: tabular-nums;
+        color: #b5c3c5;
+        font-size: 12px;
+      }
+      #reference {
+        display: none;
+        width: 100%;
+        height: 100%;
+      }
+      .source #reference {
+        display: block;
+      }
+      .source canvas,
+      .source #caption {
+        display: none;
+      }
+      #error {
+        color: #ffa390;
+        white-space: pre-wrap;
+      }
+      .export header,
+      .export aside,
+      .export .controls {
+        display: none;
+      }
+      .export main {
+        padding: 0;
+        display: block;
+      }
+      .export .stage {
+        border: 0;
+        border-radius: 0;
+      }
+      .export #picture {
+        max-height: none;
+        max-width: none;
+        width: 100vw;
+        height: 100vh;
+      }
+      .export #caption {
+        font-size: calc(100vw * 0.064);
+      }
+      @media (max-width: 800px) {
+        header {
+          padding: 12px;
+          height: auto;
+        }
+        main {
+          grid-template-columns: 1fr;
+          padding: 12px;
+          gap: 10px;
+        }
+        #picture {
+          width: min(100%, calc(72dvh * 9 / 16));
+        }
+        aside {
+          order: 2;
+        }
+        .beats {
+          max-height: 180px;
+        }
+        header small {
+          max-width: 250px;
+          font-size: 10px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.js",
+          "three/webgpu": "/vendor/three.webgpu.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <b>Why Perfect Railroads Don’t Work</b
+        ><small>New 3D reconstruction · full review draft · not approved</small>
+      </div>
+      <a href="/">Rendered movie ↗</a>
+    </header>
+    <main>
+      <section>
+        <div class="stage">
+          <div id="picture">
+            <canvas id="canvas"></canvas>
+            <div id="caption"></div>
+            <video
+              id="reference"
+              src="/source.mp4"
+              playsinline
+              muted
+              preload="metadata"
+            ></video>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="play">Play</button
+          ><input
+            id="seek"
+            type="range"
+            min="0"
+            max="65.258186"
+            step="0.033333"
+            value="0"
+            aria-label="Timeline"
+          /><span id="time" class="meta">00.00 / 65.26</span>
+        </div>
+        <div id="status" class="meta">Loading new scene geometry…</div>
+        <pre id="error"></pre>
+      </section>
+      <aside>
+        <div class="panel">
+          <h2>Full timeline · review draft</h2>
+          <select id="view" aria-label="Picture source">
+            <option value="new">New reconstruction</option>
+            <option value="source">
+              Original reference — not the recreation
+            </option>
+          </select>
+          <p id="disclosure">
+            The full draft was rejected for visual errors. Export is stopped.
+            Only the opening repair is enabled: articulated character, real
+            saw/hand contact and revised framing. Remaining scenes are blocked
+            until this section is visually reviewed.
+          </p>
+          <label class="meta"
+            >Preview resolution
+            <select id="quality">
+              <option value="360">360 × 640</option>
+              <option value="540">540 × 960</option>
+              <option value="720">720 × 1280</option>
+            </select></label
+          >
+        </div>
+        <div class="panel">
+          <h2 id="shot">Opening</h2>
+          <p id="action"></p>
+          <span class="meta" id="window"></span>
+        </div>
+        <div class="panel">
+          <h2>32 beats · 64 review windows</h2>
+          <div id="beats" class="beats"></div>
+        </div>
+        <div class="panel">
+          <h2>Soundtrack</h2>
+          <p>
+            Original AAC extraction, unchanged. No replacement narrator or added
+            music.
+          </p>
+          <a href="/reconstruction.mp4" id="download" hidden
+            >Download reconstruction MP4</a
+          >
+        </div>
+      </aside>
+    </main>
+    <audio id="audio" src="/original-audio.m4a" preload="auto"></audio>
+    <script type="module" src="/production/app.js"></script>
+  </body>
+</html>
