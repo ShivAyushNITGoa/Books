@@ -141,8 +141,9 @@ export function buildVillage(scene, k, spec, seed) {
   const group = new T.Group();
   scene.add(group);
   const windowMat = new T.MeshPhongMaterial({color: '#7a6a45', emissive: '#000000', shininess: 8});
-  for (let i = 0; i < 7; i++) {
-    const a = hash(seed, i) * Math.PI * 2, r = 16 + hash(seed + 1, i) * 52;
+  const huts = 14;
+  for (let i = 0; i < huts; i++) {
+    const a = hash(seed, i) * Math.PI * 2, r = 14 + hash(seed + 1, i) * 70;
     const hx = spec.x + Math.cos(a) * r, hz = spec.z + Math.sin(a) * r * 1.05;
     const hy = heightAt(hx, hz);
     const hut = new T.Group();
@@ -157,7 +158,7 @@ export function buildVillage(scene, k, spec, seed) {
     for (let f = 0; f < 6; f++) k.box(hut, -4.2 + f * 1.7, 0.6, -5.6, 0.18, 1.2, 0.18, k.M.wood);
   }
   return {
-    group, windowMat,
+    group, windowMat, huts,
     update(state) {
       const n = state.env.night;
       windowMat.emissive.setRGB(0.85 * n, 0.66 * n, 0.28 * n);
@@ -190,6 +191,41 @@ export function buildCattle(scene, k, spec, seed) {
         if (!h.lies) continue;
         h.g.rotation.z = u * Math.PI * 0.48;
         h.g.position.y = h.baseY + u * 0.5;
+      }
+    },
+  };
+}
+
+/** A small flock crossing the morning sky (chapter 8). */
+export function buildBirds(scene, k) {
+  const group = new T.Group(); scene.add(group);
+  const mat = k.material('#2c3a33');
+  const birds = [];
+  for (let i = 0; i < 6; i++) {
+    const g = new T.Group();
+    const wl = k.box(g, -0.9, 0, 0, 1.7, 0.12, 0.3, mat); wl.rotation.z = 0.5;
+    const wr = k.box(g, 0.9, 0, 0, 1.7, 0.12, 0.3, mat); wr.rotation.z = -0.5;
+    g.scale.setScalar(1.6 + hash(i, 11) * 0.9);
+    group.add(g);
+    birds.push({g, lane: i, phase: hash(i, 13) * 6.28});
+  }
+  return {
+    group,
+    update(state) {
+      const t = state.t;
+      const on = t > 80.3 && t < 97.8;
+      group.visible = on;
+      if (!on) return;
+      const u = (t - 80.3) / 17.5;
+      for (const b of birds) {
+        const x = -520 + u * 900 + b.lane * 26;
+        const z = -260 - b.lane * 46 + Math.sin(u * 5 + b.phase) * 30;
+        const y = 165 + b.lane * 9 + Math.sin(u * 8 + b.phase) * 7;
+        b.g.position.set(x, y, z);
+        b.g.rotation.y = -0.45;
+        const flap = Math.sin(t * 7 + b.phase) * 0.45;
+        b.g.children[0].rotation.z = 0.5 + flap;
+        b.g.children[1].rotation.z = -0.5 - flap;
       }
     },
   };

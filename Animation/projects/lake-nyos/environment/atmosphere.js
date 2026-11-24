@@ -35,7 +35,12 @@ export function buildAtmosphere(scene) {
     fragmentShader: `varying vec3 v;uniform vec3 tint;uniform float dark;void main(){vec3 n=normalize(v);float h=smoothstep(-.03,.8,n.y);
       vec3 c=mix(vec3(.77,.84,.77),vec3(.26,.55,.69),h);
       float cloud=sin(n.x*22.+sin(n.z*18.))*sin(n.z*27.);c=mix(c,vec3(.9,.9,.8),smoothstep(.72,.98,cloud)*smoothstep(.1,.3,n.y)*.45);
+      float puff=sin(n.x*7.3+1.7)*sin(n.z*9.1-.6)+.35*sin(n.x*15.)*sin(n.z*13.+2.);c=mix(c,vec3(.96,.97,.95),smoothstep(.55,.95,puff)*smoothstep(.2,.55,n.y)*.6);
       c*=tint; c=mix(c,c*vec3(.12,.16,.30),dark);
+      float star=step(.9978,fract(sin(dot(floor(n*300.),vec3(12.9898,78.233,45.164)))*43758.5453));
+      c+=vec3(star)*dark*smoothstep(.08,.4,n.y)*.85;
+      float moon=smoothstep(.99915,.99955,dot(n,normalize(vec3(-.42,.46,-.78))));
+      c=mix(c,vec3(.93,.93,.85),moon*max(dark,.3)*.92);
       gl_FragColor=vec4(c,1.);}`,
   })); scene.add(sky);
   return {

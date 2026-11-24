@@ -3,7 +3,7 @@ import {drawingKit, canvasTexture} from './assets/drawing.js';
 import {buildGeography, heightAt, VILLAGE_SW, VILLAGE_NE, SECTION, BOTTLE, PIPES} from './environment/geography.js';
 import {buildAtmosphere} from './environment/atmosphere.js';
 import {buildWater} from './environment/waves.js';
-import {buildSection, buildBottle, buildPipes, buildVillage, buildCattle} from './environment/props.js';
+import {buildSection, buildBottle, buildPipes, buildVillage, buildCattle, buildBirds} from './environment/props.js';
 import {buildCloud} from './environment/cloud.js';
 import {drawPerson} from '../black-box-rebuilt/world.js';
 
@@ -47,12 +47,13 @@ export function buildWorld(scene) {
   const cattle = buildCattle(scene, k, VILLAGE_NE, 83);
   const cloud = buildCloud(scene);
   const people = buildCast(scene, k);
+  const birds = buildBirds(scene, k);
   return {
-    atmosphere, geography, water, section, bottle, pipes, villageSW, villageNE, cattle, cloud, people,
+    atmosphere, geography, water, section, bottle, pipes, villageSW, villageNE, cattle, cloud, people, birds,
     staticRoots: [section.group, villageSW.group, villageNE.group],
     stats: {
       ...geography.stats, water: water.stats,
-      huts: 14, cattle: cattle.herd.length, pipes: 3, cloudPuffs: cloud.puffs.length,
+      huts: villageSW.huts + villageNE.huts, cattle: cattle.herd.length, pipes: 3, cloudPuffs: cloud.puffs.length,
       sectionWidthMeters: SECTION.width, sectionHeightMeters: SECTION.height,
       bottleHeightMeters: 34, cast: people.length,
       repeatedOrbitController: false,
@@ -65,6 +66,7 @@ export function buildWorld(scene) {
       villageNE.update(state);
       cattle.update(state);
       cloud.update(state);
+      birds.update(state);
       for (const person of people) {
         drawPerson(person, state.t, camera.position);
         person.plane.rotation.y = Math.atan2(camera.position.x - person.x, camera.position.z - person.z);

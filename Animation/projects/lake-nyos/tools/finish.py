@@ -32,11 +32,11 @@ def main():
         if not all(math.isfinite(v) for v in f['camera']+f['rotation']):raise ValueError('Nonfinite pose')
     final=P/'delivery/lake-nyos-narrated-720p.mp4'
     part=final.with_name('.lake-nyos.part.mp4')
-    foley=P/'audio/foley-absent.flac'
+    foley=P/'audio/foley.flac'
     inputs=['-i',str(clean),'-i',str(P/'delivery/voiceover.flac')]
     if foley.exists():inputs+=['-i',str(foley)]
     if foley.exists():
-        maps=['-map','0:v:0','-map','[a]','-filter_complex',f'[1:a][2:a]amix=inputs=2:duration=first:normalize=0,atempo={SPEED}[a]']
+        maps=['-map','0:v:0','-map','[a]','-filter_complex',f'[1:a][2:a]amix=inputs=2:duration=first:normalize=0,atempo={SPEED},loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000[a]']
     else:
         maps=['-map','0:v:0','-map','1:a:0','-filter:a',f'atempo={SPEED},loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000']
     run('-y','-v','error',*inputs,*maps,

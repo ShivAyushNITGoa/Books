@@ -1,6 +1,6 @@
 import * as T from '../../../engine/vendor/three.module.js';
 import {WATER_RADIUS} from './geography.js';
-import {hash} from '../direction/math.js';
+import {hash, ramp} from '../direction/math.js';
 
 /** The lake surface: a gently breathing disc, never an ocean swell. */
 export function buildWater(scene) {
@@ -19,6 +19,17 @@ export function buildWater(scene) {
   for (let i = 0; i < 90; i++) {
     const a = hash(i, 3) * Math.PI * 2, r = Math.sqrt(hash(i, 5)) * (WATER_RADIUS - 14);
     sparkle.push({x: Math.cos(a) * r, z: Math.sin(a) * r * 1.06, phase: hash(i, 7) * 6.28});
+  }
+  const rings = [];
+  for (let i = 0; i < 3; i++) {
+    const rg = new T.RingGeometry(0.94, 1, 56);
+    rg.rotateX(-Math.PI / 2);
+    const rm = new T.MeshBasicMaterial({color: '#d8efe9', transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false});
+    const ring = new T.Mesh(rg, rm);
+    ring.position.y = 0.35;
+    ring.visible = false;
+    scene.add(ring);
+    rings.push({ring, rm, phase: i / 3});
   }
   return {
     water,
@@ -41,6 +52,14 @@ export function buildWater(scene) {
         0.435 * (1 - dark) + 0.17 * dark,
         0.49 * (1 - dark) + 0.2 * dark);
       material.opacity = 0.94 - 0.06 * dark + 0.04 * dawn;
+      const erupt = ramp(54.5, 56.5, t) * (1 - ramp(66.5, 69, t));
+      for (const r of rings) {
+        const u = (((t - 54.5) / 2.6 + r.phase) % 1 + 1) % 1;
+        const rad = 10 + u * 150;
+        r.ring.scale.set(rad, 1, rad);
+        r.rm.opacity = erupt * (1 - u) * 0.45;
+        r.ring.visible = erupt > 0.01 && u > 0.02;
+      }
     },
   };
 }

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build the project-local foley bed from external CC0/Unlicense one-shots.
+"""Build the Lake Nyos foley bed from external CC0/Unlicense one-shots.
 
 Sources live outside Git under Animation/output/bulbous-bow/sfx-src (downloaded
 from github.com/code4fukui/sound-cc0 and github.com/mrbid/Sound-Effects, both
-released into the public domain under the Unlicense). Two synth cues (pond
-plops and underwater bubbles) complement the recorded material. Output:
-audio/foley.flac plus a manifest in audio/foley.json, both on the authored
-narration clock; the 1.2x programme speed is applied later by finish.py.
+released into the public domain under the Unlicense). Two synth cues (water
+plops and gas bubbles) complement the recorded material. Output: audio/foley.flac
+plus a manifest in audio/foley.json, both on the authored narration clock; the
+programme speed (1.15x) is applied later by finish.py.
 """
-import array, json, math, os, re, shutil, subprocess, wave
+import array, json, math, os, re, shutil, subprocess
 from pathlib import Path
 
 P = Path(__file__).resolve().parents[1]
@@ -17,20 +17,19 @@ FF = os.environ.get('FFMPEG_PATH') or shutil.which('ffmpeg') or str(
     R / 'psychology-of-human-attraction/node_modules/ffmpeg-static/ffmpeg')
 SRC = R / 'Animation/output/bulbous-bow/sfx-src'
 RATE = 48000
-DURATION = 205.25
+DURATION = json.loads((P / 'narration.json').read_text())['duration']
 SPEED = float(re.search(r'SPEED\s*=\s*([0-9.]+)', (P / 'speed.js').read_text()).group(1))
 
 SOURCES = {
-    'steel1': SRC / 'sound-cc0-main/steel1.wav',
-    'metal1': SRC / 'sound-cc0-main/metal1.wav',
+    'brown': SRC / 'Sound-Effects-main/brown.wav',
+    'swosh': SRC / 'Sound-Effects-main/swosh.wav',
     'cracker1': SRC / 'sound-cc0-main/cracker1.wav',
     'cracker2': SRC / 'sound-cc0-main/cracker2.wav',
-    'bell1': SRC / 'sound-cc0-main/bell1.wav',
-    'engine': SRC / 'Sound-Effects-main/engine.wav',
-    'machine': SRC / 'Sound-Effects-main/machine.wav',
+    'metal1': SRC / 'sound-cc0-main/metal1.wav',
+    'steel1': SRC / 'sound-cc0-main/steel1.wav',
     'machinehum': SRC / 'Sound-Effects-main/machinehum.wav',
-    'swosh': SRC / 'Sound-Effects-main/swosh.wav',
-    'brown': SRC / 'Sound-Effects-main/brown.wav',
+    'engine': SRC / 'Sound-Effects-main/engine.wav',
+    'bell1': SRC / 'sound-cc0-main/bell1.wav',
 }
 LICENSES = {
     'github.com/code4fukui/sound-cc0': 'Unlicense (public domain)',
@@ -41,37 +40,48 @@ LICENSES = {
 # optional loop end (exclusive, narration seconds) so beds never leak into
 # scenes where they do not belong.
 EVENTS = [
-    # Dry dock inspection
-    (2.0, 'steel1', 0.10, None, None), (8.5, 'cracker1', 0.09, None, None),
-    (14.0, 'metal1', 0.10, None, None), (20.5, 'steel1', 0.08, None, None),
-    (24.5, 'swosh', 0.10, None, None),
-    # Underway: engine and sea bed, stopped at the descent
-    (30.0, 'engine', 0.05, 4.2, 63.5), (30.0, 'brown', 0.05, 5.5, 63.5),
-    (41.0, 'swosh', 0.09, None, None), (55.0, 'metal1', 0.06, None, None),
-    # Below the waterline
-    (64.5, 'brown', 0.07, 4.2, 85.0), (66.0, 'swosh', 0.11, None, None),
-    (74.0, 'cracker2', 0.05, None, None),
-    (70.0, 'bubble', 0.05, 2.7, 85.0), (76.0, 'bubble', 0.045, 3.1, 85.0),
-    # Interference explanation
-    (88.0, 'swosh', 0.08, None, None), (97.0, 'swosh', 0.07, None, None),
-    # Ripple pond (synth plops on each source drop)
-    (106.0, 'swosh', 0.07, None, None),
-    (107.5, 'plop', 0.09, None, None), (111.0, 'plop', 0.09, None, None),
-    (114.5, 'plop', 0.09, None, None), (117.8, 'plop', 0.08, None, None),
-    # Outdoor design basin machinery
-    (121.0, 'machine', 0.05, 5.8, 156.5), (124.0, 'machinehum', 0.04, 5.0, 156.5),
-    (133.0, 'swosh', 0.07, None, None), (146.0, 'metal1', 0.06, None, None),
-    # Naval laboratory tow carriage
-    (158.0, 'machine', 0.06, 4.0, 175.5),
-    (160.5, 'steel1', 0.08, None, None), (168.0, 'metal1', 0.07, None, None),
-    (172.5, 'cracker1', 0.06, None, None),
-    # Cargo terminal
-    (178.0, 'steel1', 0.11, None, None), (179.5, 'engine', 0.05, 3.0, 186.5),
-    (181.5, 'metal1', 0.09, None, None), (184.0, 'cracker1', 0.08, None, None),
-    # Final voyage
-    (187.5, 'swosh', 0.10, None, None), (189.0, 'engine', 0.05, 4.5, 204.0),
-    (189.0, 'brown', 0.04, 4.5, 204.0), (196.5, 'bell1', 0.07, None, None),
-    (203.0, 'swosh', 0.06, None, None),
+    # Ch1 night village: soft night-air bed, then the lake transit
+    (0.8, 'brown', 0.05, 6.0, 16.4),
+    (17.3, 'swosh', 0.08, None, None),
+    # Ch2 crater lake: water laps
+    (22.5, 'plop', 0.06, None, None),
+    (25.8, 'plop', 0.05, None, None),
+    # Ch3-4 cross-section: leak bubbles and deep pressure bed
+    (28.0, 'swosh', 0.07, None, None),
+    (30.0, 'bubble', 0.05, 2.8, 35.5),
+    (36.8, 'bubble', 0.05, 2.5, 47.0),
+    (37.0, 'brown', 0.04, 4.2, 47.0),
+    (41.0, 'metal1', 0.05, None, None),
+    # Ch5 sealed bottle: fizz, then the cap pops and gas rushes
+    (48.5, 'plop', 0.07, None, None),
+    (51.0, 'bubble', 0.05, 1.6, 53.0),
+    (53.15, 'cracker1', 0.12, None, None),
+    (53.3, 'swosh', 0.10, None, None),
+    # Ch6 eruption: pop, rumble bed, surge, churning water
+    (54.7, 'cracker2', 0.09, None, None),
+    (55.0, 'brown', 0.11, 3.6, 68.6),
+    (56.3, 'swosh', 0.10, None, None),
+    (57.5, 'bubble', 0.055, 2.2, 66.0),
+    (60.5, 'swosh', 0.08, None, None),
+    # Ch7 valley roll: the cloud moving downhill
+    (69.7, 'swosh', 0.11, None, None),
+    (70.5, 'brown', 0.10, 4.4, 80.2),
+    (74.5, 'swosh', 0.08, None, None),
+    # Ch8 morning after: quiet breeze and a memorial bell
+    (81.0, 'brown', 0.03, 5.5, 90.0),
+    (84.5, 'bell1', 0.06, None, None),
+    (90.0, 'plop', 0.04, None, None),
+    # Ch9 degassing pipes: machinery hum and metal work
+    (96.8, 'swosh', 0.08, None, None),
+    (98.5, 'machinehum', 0.05, 5.2, 114.2),
+    (103.5, 'engine', 0.04, 4.6, 114.2),
+    (106.5, 'metal1', 0.06, None, None),
+    (111.5, 'steel1', 0.05, None, None),
+    # Ch10 final: swell, low wind, closing bell
+    (115.6, 'swosh', 0.08, None, None),
+    (118.5, 'brown', 0.04, 4.6, 126.8),
+    (121.5, 'bell1', 0.07, None, None),
+    (126.0, 'swosh', 0.05, None, None),
 ]
 
 
@@ -163,10 +173,12 @@ def main():
                     '-ac', '1', '-i', str(pcm), str(flac)], check=True)
     pcm.unlink()
     manifest = {
-        'seed': 'bulbous-bow-foley-v1',
-        'description': 'External public-domain one-shots plus two synth cues under the narration; '
-                       'mixed on the narration clock, sped with the programme by finish.py at '
-                       f'{SPEED}x. No music.',
+        'seed': 'lake-nyos-foley-v1',
+        'description': 'External public-domain one-shots plus two synth cues (water plops, gas '
+                       'bubbles) under the narration: night wind, lake laps, leak bubbles, the '
+                       'bottle pop, eruption rumble, valley roll, morning bell and degassing '
+                       f'machinery. Mixed on the narration clock, sped with the programme by '
+                       f'finish.py at {SPEED}x. No music.',
         'sources': LICENSES,
         'events': placed,
         'normalizationPeak': 0.12,

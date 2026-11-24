@@ -1,19 +1,19 @@
 {
   "file": "lake-nyos-narrated-720p.mp4",
-  "sha256": "7ce6c468d65ebf96b0c470ab005dec15c20b03d09a6694151b6dc5738ffa0d74",
-  "bytes": 25801179,
+  "sha256": "ac2a3f2df01c150d0aa2663e0a256315e3c37a42e44246244aae82bd1f5f624c",
+  "bytes": 23877703,
   "title": "One Night, a Lake Killed 1,700 People",
-  "durationSeconds": 127.45833,
-  "frames": 3059,
-  "speed": 1.0,
-  "speedNote": "Picture and narration delivered at 1.0x; the 1.2x fast pace is baked into the voice-04 takes.",
+  "durationSeconds": 110.83333,
+  "frames": 2660,
+  "speed": 1.15,
+  "speedNote": "Whole programme delivered at 1.15x: narration atempo=1.15, picture sampled every 1.15 narration seconds per frame",
   "width": 720,
   "height": 1280,
   "fps": 24,
   "videoCodec": "H.264",
   "audioCodec": "AAC mono 48kHz",
-  "integratedLufs": -16.86,
-  "truePeakDbtp": -1.1,
+  "integratedLufs": -16.94,
+  "truePeakDbtp": -1.05,
   "fullFileDecode": "passed",
   "unexpectedBlackIntervals": 0,
   "pictureUnchangedDuringMux": true,
@@ -21,19 +21,19 @@
     {
       "time": 43,
       "feature": "section-wall water bands",
-      "visibleFeaturePixels": 8984,
+      "visibleFeaturePixels": 9173,
       "passed": true
     },
     {
       "time": 50,
       "feature": "gold bottle with red cap",
-      "visibleFeaturePixels": 2124,
+      "visibleFeaturePixels": 2072,
       "passed": true
     },
     {
       "time": 63,
       "feature": "CO2 plume over the lake",
-      "visibleFeaturePixels": 15263,
+      "visibleFeaturePixels": 15303,
       "passed": true
     }
   ],
@@ -54,7 +54,7 @@
     },
     "repeatedOrbits": false
   },
-  "cameraTraceSha256": "4c8cbe4a4cf26c2109ce5e0ae31c1492684f6828708b82cf87f5cd8339b6dcac",
+  "cameraTraceSha256": "736227f4dddce9cdb3e854584df1e18c3cb4d63831c34c187e936afccec98d93",
   "renderAssembly": "Full deterministic export",
   "captions": {
     "count": 56,
@@ -62,7 +62,282 @@
     "method": "Measured speech activity plus word weights; not forced aligned",
     "activeWordHighlight": "Per-word spans inside each cue; the spoken word is tinted amber"
   },
-  "foley": null,
+  "foley": {
+    "seed": "lake-nyos-foley-v1",
+    "description": "External public-domain one-shots plus two synth cues (water plops, gas bubbles) under the narration: night wind, lake laps, leak bubbles, the bottle pop, eruption rumble, valley roll, morning bell and degassing machinery. Mixed on the narration clock, sped with the programme by finish.py at 1.15x. No music.",
+    "sources": {
+      "github.com/code4fukui/sound-cc0": "Unlicense (public domain)",
+      "github.com/mrbid/Sound-Effects": "Unlicense (public domain)"
+    },
+    "events": [
+      {
+        "start": 0.8,
+        "source": "brown",
+        "gain": 0.05,
+        "loopStepSeconds": 6.0,
+        "loopEndSeconds": 16.4,
+        "repetitions": 3
+      },
+      {
+        "start": 17.3,
+        "source": "swosh",
+        "gain": 0.08,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 22.5,
+        "source": "plop",
+        "gain": 0.06,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 25.8,
+        "source": "plop",
+        "gain": 0.05,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 28.0,
+        "source": "swosh",
+        "gain": 0.07,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 30.0,
+        "source": "bubble",
+        "gain": 0.05,
+        "loopStepSeconds": 2.8,
+        "loopEndSeconds": 35.5,
+        "repetitions": 2
+      },
+      {
+        "start": 36.8,
+        "source": "bubble",
+        "gain": 0.05,
+        "loopStepSeconds": 2.5,
+        "loopEndSeconds": 47.0,
+        "repetitions": 5
+      },
+      {
+        "start": 37.0,
+        "source": "brown",
+        "gain": 0.04,
+        "loopStepSeconds": 4.2,
+        "loopEndSeconds": 47.0,
+        "repetitions": 3
+      },
+      {
+        "start": 41.0,
+        "source": "metal1",
+        "gain": 0.05,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 48.5,
+        "source": "plop",
+        "gain": 0.07,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 51.0,
+        "source": "bubble",
+        "gain": 0.05,
+        "loopStepSeconds": 1.6,
+        "loopEndSeconds": 53.0,
+        "repetitions": 2
+      },
+      {
+        "start": 53.15,
+        "source": "cracker1",
+        "gain": 0.12,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 53.3,
+        "source": "swosh",
+        "gain": 0.1,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 54.7,
+        "source": "cracker2",
+        "gain": 0.09,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 55.0,
+        "source": "brown",
+        "gain": 0.11,
+        "loopStepSeconds": 3.6,
+        "loopEndSeconds": 68.6,
+        "repetitions": 4
+      },
+      {
+        "start": 56.3,
+        "source": "swosh",
+        "gain": 0.1,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 57.5,
+        "source": "bubble",
+        "gain": 0.055,
+        "loopStepSeconds": 2.2,
+        "loopEndSeconds": 66.0,
+        "repetitions": 4
+      },
+      {
+        "start": 60.5,
+        "source": "swosh",
+        "gain": 0.08,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 69.7,
+        "source": "swosh",
+        "gain": 0.11,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 70.5,
+        "source": "brown",
+        "gain": 0.1,
+        "loopStepSeconds": 4.4,
+        "loopEndSeconds": 80.2,
+        "repetitions": 3
+      },
+      {
+        "start": 74.5,
+        "source": "swosh",
+        "gain": 0.08,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 81.0,
+        "source": "brown",
+        "gain": 0.03,
+        "loopStepSeconds": 5.5,
+        "loopEndSeconds": 90.0,
+        "repetitions": 2
+      },
+      {
+        "start": 84.5,
+        "source": "bell1",
+        "gain": 0.06,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 90.0,
+        "source": "plop",
+        "gain": 0.04,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 96.8,
+        "source": "swosh",
+        "gain": 0.08,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 98.5,
+        "source": "machinehum",
+        "gain": 0.05,
+        "loopStepSeconds": 5.2,
+        "loopEndSeconds": 114.2,
+        "repetitions": 4
+      },
+      {
+        "start": 103.5,
+        "source": "engine",
+        "gain": 0.04,
+        "loopStepSeconds": 4.6,
+        "loopEndSeconds": 114.2,
+        "repetitions": 3
+      },
+      {
+        "start": 106.5,
+        "source": "metal1",
+        "gain": 0.06,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 111.5,
+        "source": "steel1",
+        "gain": 0.05,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 115.6,
+        "source": "swosh",
+        "gain": 0.08,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 118.5,
+        "source": "brown",
+        "gain": 0.04,
+        "loopStepSeconds": 4.6,
+        "loopEndSeconds": 126.8,
+        "repetitions": 2
+      },
+      {
+        "start": 121.5,
+        "source": "bell1",
+        "gain": 0.07,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      },
+      {
+        "start": 126.0,
+        "source": "swosh",
+        "gain": 0.05,
+        "loopStepSeconds": null,
+        "loopEndSeconds": null,
+        "repetitions": 1
+      }
+    ],
+    "normalizationPeak": 0.12,
+    "flacSha256": "bace515e9bc9c44ef0d31620a071ca8e187229bc808575f3801a297917eedbc6"
+  },
   "scientificScope": "Illustrative limnic-overturn and CO2-release visuals; the dispersion panel is explicitly labelled not a dispersion model. No CFD and no measured emission estimates.",
   "environments": [
     "night village",
@@ -89,7 +364,7 @@
       "waterRadiusMeters": 272,
       "swellAmplitudeMeters": 0.14
     },
-    "huts": 14,
+    "huts": 28,
     "cattle": 5,
     "pipes": 3,
     "cloudPuffs": 120,
@@ -103,23 +378,23 @@
     "manualAudioListening": false,
     "everyFramePerceptuallyReviewed": false,
     "referenceParityClaimed": false,
-    "checks": "All 3059 authored narration-time poses (3059 delivered frames at 1.0x), complete encoded-file decode and representative visual samples"
+    "checks": "All 3059 authored narration-time poses (2660 delivered frames at 1.15x), complete encoded-file decode and representative visual samples"
   },
   "sourceSha256": {
-    "speed.js": "a89fe6f3243f1271796007693ca22a8daaadc997c5f736fed32a15567d6199f0",
+    "speed.js": "b8690910dd4fe98cb875a4051cb0745cd59f346083846784a4dbe40a922f7e2e",
     "index.html": "d358b209da5eb7e21829e2a5b31d0171a13a98bcfc5317b799eb3be17d613da0",
     "script.txt": "bd906a4dda28b2de5c34a3b8b12b2918588d9748f10c6774b352bf66171f8a50",
     "narration.json": "0de59c539b0581edd414d87a9701f7b142cabc0c16c481e2f07fdfa5960f19fe",
-    "world.js": "55e6501e1667c17d531dff30e6ea34e3715eeca58a5ca59efede03ca845d9189",
+    "world.js": "0f07cb790cfbe230cc5ca8d037c62ef1e6140be6396f6de4688089ab215402d0",
     "film.js": "268fb03fc61978b59c01101bafc90d4041db3d563d69b46e5fa0c2d472bd3240",
     "tools/assemble_review_fixes.py": "d8dd8a980b480711a68aa499ff25740e7c2fa0eb1aa239c7e8fbc213589d84ee",
-    "tools/finish.py": "e58ecfcf35d9d99ae950ebf81db2d9cc66281e870611f00724b5a452d2779614",
+    "tools/finish.py": "4eafac8d4113a9bb20afedc1cdc89a636d178d4112fcb6b5b69fdb5fb79ad8e4",
     "tools/prepare_audio.py": "3074d313c6fb52626ce5f77f0eee69b3e9ffe31217833c0794a8843ca4b5d047",
     "tools/render.mjs": "704f63bcb8062166f164fb2e2c0022d760e435c6092f2c78dc002b8b59d76f74",
-    "tools/mix_foley.py": "802126ec57c7eac91a01c3fe9c34586c9a4743d0b326c15162d2085648c9e95a",
-    "tests/browser.mjs": "e54218b0199277a7c5e47e92d24c56179f5290cb1cbe647650d04929009db911",
-    "tests/production.test.mjs": "7a8191c3af8b79211f56e10882b47a138d3107340445dc072e59ad6ea8b01b99",
-    "ui/overlay.js": "8ea85cad04eaecb724bbd4a514c3450bf0cae8a869c916c1dc82e5fb3c2d8f34",
+    "tools/mix_foley.py": "efe9272d6f1e7e0e83bc24995641f51296d81c60f1670939dfc68f85657558e1",
+    "tests/browser.mjs": "6b28c613b93bd6f72a3d4acb6e48c161a5bcf623cb36861a93ecf374d452172c",
+    "tests/production.test.mjs": "ba59466445531df6b5ebb1934c1d6805b9575dac8ab650ae7cf80ed0da9281a3",
+    "ui/overlay.js": "c30ea7402136d609a9147916e7f88d99058218b58c70de7d08dfd7c75691182c",
     "direction/camera.js": "40764ca4ac9155feef335cc8ea8ca166bc5f62d8e4c655faa3b3a8370593b509",
     "direction/choreography.js": "7cc719a44d9739f41cc92ea718c79f3b65499ab3419243682146569773acbd07",
     "direction/math.js": "217874bc9d3ac4cd96e4fd2595ec6f9cd0398308bcee86263ea8a4a53761e5c6",
@@ -127,11 +402,12 @@
     "direction/timing.js": "ba706fcd726f7e30b9acc2508745dcebeef95b1acaca219eca902383e8c45a15",
     "audio/takes.json": "4e3cf6751e44f2b8c4fb9e1bac96850e0f7311c78aefb34aa91899126f22552a",
     "audio/amplitude.json": "9aa419d63fdd8f96da0a387a290d78eabbc4fec3023f304f3c7148d704b3aa36",
+    "audio/foley.json": "e927f934c897488f6f69816a444a19b0c3f3a0de26c56dc2aef8da2955f0dafd",
     "assets/drawing.js": "e748b14b3d7688c46777481a362d9f5957c077c01df91c88661886bd2cb19841",
     "environment/geography.js": "0f07504511068013b46cd977d2eebe1e11dad7eea4af9cc4ed17d9fcb85da072",
-    "environment/atmosphere.js": "3c70f35c2cd7da95df913d90bf25b63e27434de5db5b6722b170e5b19d290eb6",
-    "environment/waves.js": "ed4aca23acb7e89312711216801709bc97bc4b6fb99e72686b5130e2c257ac99",
-    "environment/props.js": "6884ebd47ef548106599512d144db43b065dc368afca006cd04b071b0505df32",
+    "environment/atmosphere.js": "52199a6c5342aa701406909704d783acd5d8b66ca0df7738b815f5557d3c7083",
+    "environment/waves.js": "0ea12048da7b11c4835747decd0daf482f8f4594fc0e429711ac70316c0e729e",
+    "environment/props.js": "a2473e8b2bf16433eda67779bb89bf445ec169e52569bd818a13ba8f24b53e60",
     "environment/cloud.js": "e8ab8a8fc3fde77a7c590b50b9ae344c26e370a9499da17dd9bb3f4abcda0fcb"
   },
   "voiceoverSha256": "3dc6e656bd6381a3e5b95cdd55a56080f6889e744a01f2880d524ea882511885"

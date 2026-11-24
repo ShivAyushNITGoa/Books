@@ -39,7 +39,7 @@ try{
  }
  await page.evaluate(()=>window.setCaptions(false));await page.evaluate(()=>window.setCaptions(true));
  const stats=await page.evaluate(()=>window.worldStats);
- assert.equal(stats.huts,14);assert.equal(stats.cattle,5);assert.equal(stats.pipes,3);
+ assert.equal(stats.huts,28);assert.equal(stats.cattle,5);assert.equal(stats.pipes,3);
  assert.equal(stats.cloudPuffs,120);assert.equal(stats.sectionWidthMeters,340);
  assert.equal(stats.bottleHeightMeters,34);assert.equal(stats.cast,5);
  assert.ok(stats.sharedLandAndSeabed);assert.ok(stats.lakeBedDepthMeters>50&&stats.lakeBedDepthMeters<66);

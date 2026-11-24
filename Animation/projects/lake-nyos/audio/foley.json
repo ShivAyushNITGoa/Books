@@ -1,0 +1,276 @@
+{
+  "seed": "lake-nyos-foley-v1",
+  "description": "External public-domain one-shots plus two synth cues (water plops, gas bubbles) under the narration: night wind, lake laps, leak bubbles, the bottle pop, eruption rumble, valley roll, morning bell and degassing machinery. Mixed on the narration clock, sped with the programme by finish.py at 1.15x. No music.",
+  "sources": {
+    "github.com/code4fukui/sound-cc0": "Unlicense (public domain)",
+    "github.com/mrbid/Sound-Effects": "Unlicense (public domain)"
+  },
+  "events": [
+    {
+      "start": 0.8,
+      "source": "brown",
+      "gain": 0.05,
+      "loopStepSeconds": 6.0,
+      "loopEndSeconds": 16.4,
+      "repetitions": 3
+    },
+    {
+      "start": 17.3,
+      "source": "swosh",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 22.5,
+      "source": "plop",
+      "gain": 0.06,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 25.8,
+      "source": "plop",
+      "gain": 0.05,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 28.0,
+      "source": "swosh",
+      "gain": 0.07,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 30.0,
+      "source": "bubble",
+      "gain": 0.05,
+      "loopStepSeconds": 2.8,
+      "loopEndSeconds": 35.5,
+      "repetitions": 2
+    },
+    {
+      "start": 36.8,
+      "source": "bubble",
+      "gain": 0.05,
+      "loopStepSeconds": 2.5,
+      "loopEndSeconds": 47.0,
+      "repetitions": 5
+    },
+    {
+      "start": 37.0,
+      "source": "brown",
+      "gain": 0.04,
+      "loopStepSeconds": 4.2,
+      "loopEndSeconds": 47.0,
+      "repetitions": 3
+    },
+    {
+      "start": 41.0,
+      "source": "metal1",
+      "gain": 0.05,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 48.5,
+      "source": "plop",
+      "gain": 0.07,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 51.0,
+      "source": "bubble",
+      "gain": 0.05,
+      "loopStepSeconds": 1.6,
+      "loopEndSeconds": 53.0,
+      "repetitions": 2
+    },
+    {
+      "start": 53.15,
+      "source": "cracker1",
+      "gain": 0.12,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 53.3,
+      "source": "swosh",
+      "gain": 0.1,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 54.7,
+      "source": "cracker2",
+      "gain": 0.09,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 55.0,
+      "source": "brown",
+      "gain": 0.11,
+      "loopStepSeconds": 3.6,
+      "loopEndSeconds": 68.6,
+      "repetitions": 4
+    },
+    {
+      "start": 56.3,
+      "source": "swosh",
+      "gain": 0.1,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 57.5,
+      "source": "bubble",
+      "gain": 0.055,
+      "loopStepSeconds": 2.2,
+      "loopEndSeconds": 66.0,
+      "repetitions": 4
+    },
+    {
+      "start": 60.5,
+      "source": "swosh",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 69.7,
+      "source": "swosh",
+      "gain": 0.11,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 70.5,
+      "source": "brown",
+      "gain": 0.1,
+      "loopStepSeconds": 4.4,
+      "loopEndSeconds": 80.2,
+      "repetitions": 3
+    },
+    {
+      "start": 74.5,
+      "source": "swosh",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 81.0,
+      "source": "brown",
+      "gain": 0.03,
+      "loopStepSeconds": 5.5,
+      "loopEndSeconds": 90.0,
+      "repetitions": 2
+    },
+    {
+      "start": 84.5,
+      "source": "bell1",
+      "gain": 0.06,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 90.0,
+      "source": "plop",
+      "gain": 0.04,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 96.8,
+      "source": "swosh",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 98.5,
+      "source": "machinehum",
+      "gain": 0.05,
+      "loopStepSeconds": 5.2,
+      "loopEndSeconds": 114.2,
+      "repetitions": 4
+    },
+    {
+      "start": 103.5,
+      "source": "engine",
+      "gain": 0.04,
+      "loopStepSeconds": 4.6,
+      "loopEndSeconds": 114.2,
+      "repetitions": 3
+    },
+    {
+      "start": 106.5,
+      "source": "metal1",
+      "gain": 0.06,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 111.5,
+      "source": "steel1",
+      "gain": 0.05,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 115.6,
+      "source": "swosh",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 118.5,
+      "source": "brown",
+      "gain": 0.04,
+      "loopStepSeconds": 4.6,
+      "loopEndSeconds": 126.8,
+      "repetitions": 2
+    },
+    {
+      "start": 121.5,
+      "source": "bell1",
+      "gain": 0.07,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 126.0,
+      "source": "swosh",
+      "gain": 0.05,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    }
+  ],
+  "normalizationPeak": 0.12,
+  "flacSha256": "bace515e9bc9c44ef0d31620a071ca8e187229bc808575f3801a297917eedbc6"
+}

@@ -150,11 +150,11 @@ test('scene state carries time-of-day and overlay schedule', () => {
   }
 });
 
-test('1.0x delivery speed is wired through player, renderer and finalizer', async () => {
+test('1.15x delivery speed is wired through player, renderer and finalizer', async () => {
   const {SPEED, toVideoTime, videoFrames} = await import('../speed.js');
-  assert.equal(SPEED, 1.0);
-  assert.equal(videoFrames(3059), 3059);
-  assert.equal(Math.round(toVideoTime(127.45833333333333) * 100) / 100, 127.46);
+  assert.equal(SPEED, 1.15);
+  assert.equal(videoFrames(3059), 2660);
+  assert.equal(Math.round(toVideoTime(127.45833333333333) * 100) / 100, 110.83);
   const film = readFileSync(file('film.js'), 'utf8');
   assert.match(film, /audio\.playbackRate = SPEED/);
   assert.match(film, /time \/ SPEED/);
