@@ -19,8 +19,10 @@ code, licensed media, binaries or dependencies were imported into this toolkit.
   inventory, batch identity, substantive note fields and totals. Optional source
   root additionally hashes bytes. This detects accounting drift, **not** correctness
   of review prose/classification, licensing, upstream behavior or creative quality.
-- [Progress](progress.json): **742 reviewed / 53,490 source entries pending**;
+- Coverage **at this historical checkpoint**: **742 reviewed / 53,490 source entries pending**;
   **1 expanded / 5 unexpanded** baseline submodules; `allSourceReviewed: false`.
+  [Live progress](progress.json) and the [renewed 5,000-file campaign](VOICE_IMPORT_REVIEW.md)
+  include subsequent reviews; this batch's 500-file identity/counts remain unchanged.
 
 Selection explicitly prioritizes the smallest eligible files from 18 named package
 candidates (`src/`, `.ts/.tsx`, nonempty, previously unreviewed), ordered by size then

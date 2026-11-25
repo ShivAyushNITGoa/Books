@@ -15,14 +15,20 @@ Observed 2026-11-25. The original landscape study compared 30 repositories using
 | Asset paths excluded by extension policy | 13,248 | Original 13,244 plus 4 child assets; not visually reviewed |
 | Ordinary source/text entries | 54,190 | Includes implementation, manifests, lockfiles, generated text and docs |
 | Symlink blob targets | 42 | Need containment/target assessment, not execution/following |
-| Fully recorded semantic path reviews | 742 | Previous 242 plus 500 new Remotion source boundaries; classes disclosed separately |
-| Remaining source entries | 53,490 | Expanded source denominator 54,232 minus 742 reviewed |
+| Fully recorded semantic path reviews | 826 | Previous 742 plus 84 narration/transcript source boundaries; classes disclosed separately |
+| Remaining source entries | 53,406 | Expanded source denominator 54,232 minus 826 reviewed |
 | Submodule references still unexpanded | 5 | 1 of the original 6 now expanded and text-scope complete |
 | Additional discovery-only repositories | 3 | Outside the original trees and coverage denominator |
 
 The original 67,379 blobs have 2,782,567,311 bytes of reported upstream sizes, **including excluded assets**. This is not the amount downloaded. The ledger stores metadata, not a source mirror. Existing targeted landscape evidence covers 75 fetched source/license files, but those are **not automatically promoted** into this stricter per-file semantic-review ledger.
 
 The first bounded repository, [`iart-ai/motion-skills`](reviews/iart-ai--motion-skills.json), has all eight non-media files reviewed statically and two GIFs excluded. This means its pinned text scope is complete; it does **not** mean that the many separately linked skill packs have been audited. No upstream tool was executed or performance/visual/audio behavior certified.
+
+## Renewed request: 5,000 additional source files plus one child
+
+[First 84 real reviews and findings](VOICE_IMPORT_REVIEW.md) are published in the [resumable pinned campaign](campaigns/additional-5000.json). **84 / 5,000 reviewed; 4,916 still pending; 0 / 1 additional submodules complete.** Queue selection/fetch/byte verification are never source review. Current source subtotal is 826 overall, not 5,742. The [campaign verifier](review_campaign.py) reconstructs the selection against the pinned inventory and baseline identities, counts only actual new semantic notes, separates source classes and requires real child text completion. `requestComplete` remains false. No implicit scope narrowing, automatic review generation or upstream execution.
+
+Run `python3 Animations/research/audit/review_campaign.py --next 20` from Books to resume. No source cache is required for metadata status; `--source-root .cache/campaign5000/source` additionally rehashes the actually reviewed cached texts and fails on missing/corrupt/symlink paths. The five remaining Blender pins were reconciled locally ([evidence](evidence/submodule-recheck-5000.json)); declared host access remains blocked. Earlier search results were not repeated or presented as new queries.
 
 ## Files and reproducibility
 

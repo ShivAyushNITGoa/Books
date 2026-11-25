@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "campaignId": "additional-5000",
+  "requestedSourceFiles": 5000,
+  "reviewedSourceFiles": 84,
+  "sourceFilesRemaining": 4916,
+  "sourceClasses": {
+    "implementation-source": 69,
+    "type-declaration-source": 5,
+    "re-export-source": 7,
+    "constant-source": 3
+  },
+  "reviewedDistinctBlobs": 84,
+  "reviewedSourceBytes": 168093,
+  "selectedSourceBytes": 20621287,
+  "cachedReviewedBytesVerified": false,
+  "requestedAdditionalSubmodules": 1,
+  "additionalTextCompleteSubmodules": 0,
+  "additionalSubmodulesRemaining": 1,
+  "requestComplete": false,
+  "nextPending": [
+    {
+      "ordinal": 5,
+      "path": "packages/elevenlabs/src/test/elevenlabs-transcript-to-captions.test.ts",
+      "gitObject": "4152504afb6c30695fee0eb0884b754c28a68be1",
+      "bytes": 1015
+    },
+    {
+      "ordinal": 10,
+      "path": "packages/openai-whisper/src/test/foreign-api.test.ts",
+      "gitObject": "491482ba0623043fd43da3125683074db15861c8",
+      "bytes": 7691
+    },
+    {
+      "ordinal": 11,
+      "path": "packages/openai-whisper/src/test/get-and-convert.test.ts",
+      "gitObject": "e52a234edb9815bd8f7525eb472eea307eb127aa",
+      "bytes": 2463
+    },
+    {
+      "ordinal": 12,
+      "path": "packages/openai-whisper/src/test/issue-50069.test.ts",
+      "gitObject": "77edd530c532f66ca2b390fc4c7830ebb3dfc4bf",
+      "bytes": 1605
+    },
+    {
+      "ordinal": 13,
+      "path": "packages/openai-whisper/src/test/output.ts",
+      "gitObject": "954a75899ba0e942d8cd512ae974a72b135cdce6",
+      "bytes": 36696
+    },
+    {
+      "ordinal": 14,
+      "path": "packages/openai-whisper/src/test/partial-word.test.ts",
+      "gitObject": "49417f90f6795f4bd07ff5d6d229b5a9e93cf508",
+      "bytes": 1413
+    },
+    {
+      "ordinal": 15,
+      "path": "packages/openai-whisper/src/test/pranav-testcase.test.ts",
+      "gitObject": "f33755d971a1c66cb7f387fed8e9f3e304e79b40",
+      "bytes": 19954
+    },
+    {
+      "ordinal": 16,
+      "path": "packages/openai-whisper/src/test/regressions.test.ts",
+      "gitObject": "2863b693659e49e9aa3e685a577cdc21336461eb",
+      "bytes": 2605
+    },
+    {
+      "ordinal": 17,
+      "path": "packages/openai-whisper/src/test/special-chars.test.ts",
+      "gitObject": "db258708fd4cb7eff549f8c1896cb45fa27454c1",
+      "bytes": 2153
+    },
+    {
+      "ordinal": 24,
+      "path": "packages/install-whisper-cpp/src/test/convert-to-captions.test.ts",
+      "gitObject": "3322b5c2b580be7cce219ec821aabc5bc55aa717",
+      "bytes": 22216
+    },
+    {
+      "ordinal": 25,
+      "path": "packages/install-whisper-cpp/src/test/download.test.ts",
+      "gitObject": "5cc8d630f64bb394034a5d8fc1bd77f07af7d0f4",
+      "bytes": 4441
+    },
+    {
+      "ordinal": 26,
+      "path": "packages/install-whisper-cpp/src/test/example-payload.ts",
+      "gitObject": "2aaf0fc28ac040ecde2a33281cd7f55e9715f110",
+      "bytes": 69950
+    },
+    {
+      "ordinal": 27,
+      "path": "packages/install-whisper-cpp/src/test/install-whisper-cpp.test.ts",
+      "gitObject": "2b4499faebec9a8df70482145d5c9671e3aa5ade",
+      "bytes": 1248
+    },
+    {
+      "ordinal": 67,
+      "path": "packages/whisper-webgpu/src/test/transcribe.test.ts",
+      "gitObject": "ae9b33b47697fb0f0f995da099315fcd806bf180",
+      "bytes": 27757
+    },
+    {
+      "ordinal": 77,
+      "path": "packages/captions/src/test/ensure-max-characters.test.ts",
+      "gitObject": "7da62b4420c12a8d8398451dbaa3d9ae6eae7adc",
+      "bytes": 3115
+    },
+    {
+      "ordinal": 78,
+      "path": "packages/captions/src/test/srt.test.ts",
+      "gitObject": "fa4c2ff82b30324025ae4004e14ffe2bc3eb5ade",
+      "bytes": 2598
+    },
+    {
+      "ordinal": 79,
+      "path": "packages/captions/src/test/tiktok.test.ts",
+      "gitObject": "78caffda6c6cd227f641280cec709f4b473f157d",
+      "bytes": 5547
+    },
+    {
+      "ordinal": 80,
+      "path": "packages/captions/src/test/vtt.test.ts",
+      "gitObject": "c440d801289bc513f7cf0299101b5148f1f36d05",
+      "bytes": 6290
+    },
+    {
+      "ordinal": 99,
+      "path": "packages/media-utils/src/test/get-audio-data-cache.test.ts",
+      "gitObject": "05bdf6d249bf7edd11b5aa99b12492b6f127457d",
+      "bytes": 1824
+    },
+    {
+      "ordinal": 100,
+      "path": "packages/media-utils/src/test/get-visualization.test.ts",
+      "gitObject": "ea331efa7be5672917355b5e7d6a4baa40ca26b4",
+      "bytes": 1320
+    }
+  ],
+  "limits": "Queue selection, fetched bytes and metadata verification are not semantic review. Prose/classification truth, rights, runtime, generated dependencies/models and human acceptance remain separate. New child counts require pinned expanded and text-complete child evidence, not parent references. No automatic downloads/execution or reviews."
+}

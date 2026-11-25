@@ -1,8 +1,12 @@
 # Deep synthesis: building a better film from both codebases
 
-## New static evidence: Remotion boundaries
+## New static evidence: voice/transcript imports (84 of 5,000)
 
-The [500-file boundary review](../research/audit/REMOTION_BOUNDARIES_REVIEW.md) adds pinned per-file contracts/risks without installing another engine. Preserve exclusive temporary/output ownership, real cancellation, parsed URL origins, finite media bounds, distinct presentation/decode clocks and browser-state restoration. Types, wrappers, fixture names, codec-support probes and nonempty output files are not runtime or audiovisual acceptance. Existing provider-neutral script-only audio preparation remains advisory: generation, decode, measured alignment and listening still need execution and approval. No upstream license, model, voice consent or media rights are inferred from a test key. The additional child is still blocked; 53,490 source entries and five gitlinks remain pending.
+The [84-file review](../research/audit/VOICE_IMPORT_REVIEW.md) distinguishes permissive provider-format recognition, timed caption cues, repaired ASR endpoints and display-split tokens from **measured script-matched words**. Require fresh owned process outputs (not shared `tmp.json`), exact model hashes/rights, committed cache transactions, explicit input sample clocks/channels and actual abort/resource cleanup. Shared model-host overrides are not isolated providers. No Whisper/TTS/model execution or audio-import adapter is delivered; script-only remains staged planning with real generation/decode/alignment/listening still pending. Current target is **84/5,000 new reviews and 0/1 additional child completions**, not exhaustive completion. The resumable verifier preserves this distinction instead of counting queue entries as work done.
+
+## Previous static evidence: Remotion boundaries
+
+The [500-file boundary review](../research/audit/REMOTION_BOUNDARIES_REVIEW.md) adds pinned per-file contracts/risks without installing another engine. Preserve exclusive temporary/output ownership, real cancellation, parsed URL origins, finite media bounds, distinct presentation/decode clocks and browser-state restoration. Types, wrappers, fixture names, codec-support probes and nonempty output files are not runtime or audiovisual acceptance. Existing provider-neutral script-only audio preparation remains advisory: generation, decode, measured alignment and listening still need execution and approval. No upstream license, model, voice consent or media rights are inferred from a test key. At that earlier checkpoint, 53,490 source entries and five gitlinks remained pending; use the current campaign and ledger for live coverage. The additional child is still blocked.
 
 ## 1. What is actually different?
 

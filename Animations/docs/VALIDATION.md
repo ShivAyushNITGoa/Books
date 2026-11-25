@@ -2,7 +2,15 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
-## Additional 500-source-boundary checkpoint
+## Active 5,000-source-file + one-child request: first 84 reviewed
+
+- Full `npm run check`: **93 JavaScript / 30 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Eight new campaign test methods exercise pinned selection, duplicates/stale/unknown/prior paths, count/identity drift, review membership/deletion, malformed source classes/hashes, cache corruption/symlinks, bounds and separate child expansion/text-completion requirements. This is local accounting validation, not proof of prose or upstream runtime.
+- [Actual tranche](../research/audit/VOICE_IMPORT_REVIEW.md): **84 reviewed source paths / 84 distinct blobs / 168,093 verified bytes**, individually read and annotated. Split: 69 implementation boundaries, 7 re-exports, 5 type declarations, 3 constants/data. No upstream tests or fixture files counted. All 84 cached texts were independently rehashed via source-root verification ([executed checkpoint evidence](evidence/voice-import-campaign.json)).
+- [Pinned campaign status](../research/audit/campaigns/additional-5000-progress.json): **84/5,000 source files complete, 4,916 source files remaining; 0/1 additional submodules complete**. The queue is metadata, not 5,000 downloads/reviews. Overall ledger: **826 reviewed / 53,406 pending**, one previous expanded child and five unexpanded. Both `allSourceReviewed` and campaign `requestComplete` remain false.
+- [Child blocker reconciliation](../research/audit/evidence/submodule-recheck-5000.json) matches all five exact Blender pins. No new host access, mirror, child tree/review or GitHub search was claimed; existing exact-pin search evidence was reused as historical evidence, not repeated.
+- No active render/planner code changed. Browser/pipeline evidence below was **not rerun** for this research/tooling/docs checkpoint. No model/voice acquisition, ASR/TTS execution, measured alignment, native/WASM/GPU behavior, licensing or human listening acceptance is implied.
+
+## Previous additional 500-source-boundary checkpoint
 
 - Full `npm run check`: **93 JavaScript / 22 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**, now also running the research ledger and 500-batch metadata verifier. Six new Python test methods cover identity/count/class drift, duplicate/stale/unknown/empty inputs, missing/placeholder reviews, cache-byte corruption, path traversal/symlinks and honest submodule status.
 - [500-file static evidence](../research/audit/REMOTION_BOUNDARIES_REVIEW.md): **500 paths / 493 distinct blobs / 189,017 verified bytes**. Each full source text was read; source byte length, Git blob SHA1 and SHA256 rechecked with `review_batch.py --source-root`. Split: 265 implementation boundaries, 45 re-exports, 29 types, 20 constants, 104 test sources, 4 test support, 33 fixtures. No upstream execution, new Remotion adapter or acquired test media.

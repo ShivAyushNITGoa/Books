@@ -12,7 +12,7 @@ This is not a drag-and-drop desktop editor or an automatic guarantee of referenc
 
 ## Latest source-review checkpoint
 
-[500 additional pinned Remotion source boundaries](research/audit/REMOTION_BOUNDARIES_REVIEW.md) are statically reviewed with per-path hashes/contracts/risks: 265 implementation boundaries, 45 re-exports, 29 types, 20 constants, 104 tests, 4 test-support files and 33 fixtures. No upstream execution or Remotion adapter is claimed. Audit total: **742 reviewed / 53,490 pending**. The requested extra submodule remains blocked (**0 new child completions**); five Blender gitlinks need authorized exact-pin access. This is not exhaustive completion.
+The renewed **5,000-source-file + 1-submodule request is in progress**: [84 new narration/transcript source boundaries reviewed](research/audit/VOICE_IMPORT_REVIEW.md), **4,916 queued source files remaining, 0 additional child completions**. A pinned resumable queue does not count as 5,000 reviews. Overall: **826 reviewed / 53,406 pending**, five unexpanded Blender gitlinks blocked on authorized exact-pin access. Earlier [500-file Remotion review](research/audit/REMOTION_BOUNDARIES_REVIEW.md) remains a separate completed static checkpoint. No upstream runtime, models/voices, ASR/TTS service or new renderer adapter was executed.
 
 ## Use with Claude, Gemini, ChatGPT or another assistant
 

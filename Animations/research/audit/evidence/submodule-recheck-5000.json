@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-25",
+  "request": "additional5000sourceFiles-plus1submodule",
+  "parentRepository": "blender/blender",
+  "parentCommit": "755ada6b3da7acc305a6c06bc0ace9cd8c8cc60f",
+  "remainingGitlinks": [
+    {
+      "path": "lib/linux_arm64",
+      "gitObject": "a430aec2e47b565acc15e7c879bb67980e732e93",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    },
+    {
+      "path": "lib/linux_x64",
+      "gitObject": "bd0e2baa6748315282b8b95749d421c4b2ed8b4c",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    },
+    {
+      "path": "lib/macos_arm64",
+      "gitObject": "3cc5e2a51c1f8d839b8fcdcd3ef3552950b37da5",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    },
+    {
+      "path": "lib/windows_arm64",
+      "gitObject": "41506a7eea58329f080a957b252b75b347e6eb23",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    },
+    {
+      "path": "lib/windows_x64",
+      "gitObject": "877c39f494ea17402a1d9ce8cc078bddb754cc74",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    }
+  ],
+  "status": "blocked",
+  "reason": "Declared projects.blender.org origins remain outside this session allowed outbound hosts. Current allowed hosts are GitHub/codeload/API, npm and PyPI; no authorization change or exact-pin mirror/archive established.",
+  "localPinReconciliationPassed": true,
+  "originalOriginAccessAttempted": false,
+  "newGitHubSearchPerformedThisRequest": false,
+  "priorExactPinSearchEvidence": "evidence/submodule-recheck-500.json",
+  "priorSearchLimits": "Zero indexed matches for each pin, discovery only, not proof that no mirror exists. Not repeated or described as a new search.",
+  "childTreesObtained": 0,
+  "additionalSubmodulesCompleted": 0,
+  "requirement": "Authorized exact-pin child tree/blob bytes with original-origin and licensing provenance; complete inventory and real text review, separate binary/runtime scope. Do not replace with a different default branch or a parent declaration."
+}

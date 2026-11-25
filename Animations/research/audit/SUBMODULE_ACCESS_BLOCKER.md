@@ -35,3 +35,7 @@ This is a blocked part of the user's acceptance criteria, not a completed substi
 ## Rechecked during the additional 500-source-boundary batch
 
 On 2026-11-25, GitHub commit search for each of the five exact pins returned zero indexed matches ([queries/results](evidence/submodule-recheck-500.json)). Search-index absence does not prove origin/mirror absence. No direct blocked-host request, child download/inventory/review or new child completion occurred. Current complete source review count is 742; the source increase does not close any Blender gitlink.
+
+## Renewed 5,000-source-file request
+
+[Local reconciliation](evidence/submodule-recheck-5000.json) confirms the same five gitlinks at the pinned Blender parent. No network-policy change, exact-pin archive or proven mirror was established. Original-host access, child bytes/inventory/review and additional child completions remain zero for this request. Earlier GitHub commit-search results are referenced, not rerun or misrepresented as fresh discovery. The expanded source target does not authorize bypassing host restrictions or marking a different default branch as equivalent.

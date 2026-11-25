@@ -107,8 +107,12 @@ class ReviewBatchTests(unittest.TestCase):
         self.assertTrue(all(q['searchStatus'] == 'completed' and q['totalCount'] == 0
                             for q in evidence['queries']))
         progress = BATCH.load(BATCH.HERE / 'progress.json')
-        self.assertEqual(progress['semanticReviewed'], 742)
-        self.assertEqual(progress['sourceEntriesPending'], 53490)
+        # The historical checkpoint remains valid as later source reviews land.
+        self.assertGreaterEqual(progress['semanticReviewed'], 742)
+        self.assertLessEqual(progress['sourceEntriesPending'], 53490)
+        self.assertEqual(progress['semanticReviewed'] + progress['sourceEntriesPending'],
+                         progress['counts']['content-review-required'] +
+                         progress['counts']['symlink-target-review-required'])
         self.assertEqual(progress['expandedSubmodules'], 1)
         self.assertEqual(progress['unexpandedSubmodules'], 5)
         self.assertIs(progress['allSourceReviewed'], False)
