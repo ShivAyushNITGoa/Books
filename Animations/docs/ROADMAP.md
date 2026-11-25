@@ -22,7 +22,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 | R1 | Original 30-repository targeted comparison | [Landscape](research/2026-11-25-code-video-landscape.md), not exhaustive semantic review |
 | R2 | Complete pinned path inventory for original 30 repositories | [Ledger](../research/audit/README.md): 67,379 blobs plus 6 unexpanded submodule references |
 | R3 | First bounded whole-text repository review | motion-skills: 8 source files reviewed, 2 media files excluded; separate linked packs not covered |
-| R4 | Additional implementation-path batches | 4 JavaScript utility files plus 21 Hmzbo install/render/shader/preflight/metadata files; remaining files pending |
+| R4 | Additional implementation-path batches | 4 JavaScript utility files plus 30 Hmzbo install/render/shader/Manim/preflight/metadata files; remaining files pending |
 
 ## Pending implementation, in order
 
@@ -36,7 +36,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 
 ## Pending exhaustive research
 
-Current exact progress is machine-readable in [progress.json](../research/audit/progress.json): **33 semantically reviewed files; 54,102 source entries pending; 6 unexpanded submodule references.** The three additional candidates (PixiJS, Reanimate, Rive) are discovery-only and not in that denominator.
+Current exact progress is machine-readable in [progress.json](../research/audit/progress.json): **42 semantically reviewed files; 54,093 source entries pending; 6 unexpanded submodule references.** The three additional candidates (PixiJS, Reanimate, Rive) are discovery-only and not in that denominator.
 
 Next batches should finish bounded production-path reviews before expanding scope: remaining JavaScript skill templates/references, remaining Hmzbo preflights/export internals and small character/production repositories. For each file retain role, contract, risks, reuse and verification notes tied to its pinned commit/object. Review linked dependencies and submodule contents separately. Large trees require subsystem batches; no inventory or automated summary can mark them understood.
 
@@ -44,4 +44,4 @@ No upstream project has been executed as part of this static audit. Preserve med
 
 ## Publication state
 
-GitHub connectivity recovered; commits through `046182a` were successfully pushed and remote-verified before this Canvas-migration checkpoint. An initial push for this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.
+GitHub connectivity recovered; commits through `7abb576` (guided workbench and Canvas migration included) were successfully pushed and remote-verified before this Manim source-review checkpoint. An initial push for this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.

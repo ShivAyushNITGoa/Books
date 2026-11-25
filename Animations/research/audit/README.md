@@ -15,8 +15,8 @@ Observed 2026-11-25. The original landscape study compared 30 repositories using
 | Asset paths excluded by extension policy | 13,244 | Not downloaded/viewed as part of exhaustive text review |
 | Ordinary content entries requiring review | 54,093 | Includes first-party, third-party, lockfiles, generated text, fixtures and docs |
 | Symlink blob targets requiring review | 42 | Need containment/target assessment, not execution/following |
-| Fully recorded semantic source-file reviews | 33 | Complete static reading with individual role/contract/risk/reuse/verification notes |
-| Remaining source entries | 54,102 | 54,093 + 42 − 33; plus unresolved submodule scope |
+| Fully recorded semantic source-file reviews | 42 | Complete static reading with individual role/contract/risk/reuse/verification notes |
+| Remaining source entries | 54,093 | 54,093 + 42 − 42; plus unresolved submodule scope |
 | Additional discovery-only repositories | 3 | Not included in the 30 trees or coverage denominator |
 
 The 67,379 blobs have 2,782,567,311 bytes of reported upstream sizes, **including excluded assets**. This is not the amount downloaded. The ledger stores metadata, not a source mirror. Existing targeted landscape evidence covers 75 fetched source/license files, but those are **not automatically promoted** into this stricter per-file semantic-review ledger.
@@ -119,6 +119,20 @@ All eleven pinned files under `Hmzbo/animation-skills/skills/oss/wgpu-shaders/` 
 - Exact direct Cargo pins are useful, but no transitive lock/toolchain pin is provided here. License note points at upstream terms; no shader/dependency rights or installed build is thereby certified.
 - Pure-time shader design is useful, but complete loop seams, cross-driver pixel identity, color-space treatment and hardware speed require actual tests.
 
+## Fifth batch: complete pinned Manim skill subtree (9 additional files)
+
+Nine further pinned Manim files were fetched as Git blobs, byte-identity verified and read in full. Together with the previously reviewed `scripts/stitch.py`, **all ten text/source files in this specific Manim subtree** now have individual [semantic notes](reviews/Hmzbo--animation-skills.json). The rest of Hmzbo and the actual Manim engine/transitive dependencies are not thereby reviewed. No upstream code, installer, uv environment or renderer was executed.
+
+- Preflight may provision unpinned Manim/managed Python over the network; it is not read-only/offline discovery. Optional LaTeX/FFmpeg checks ignore exit codes and do not render MathTex or test required converters. Successful import is not production readiness.
+- Default drafts/finals use 15/60 fps while root uses canonical 30 fps; v1 excludes narration. Auto-proceed creative tiers cannot replace root final approvals or per-request preview choice.
+- Useful content rules preserve the exact topic, state the problem, show the method and reuse core explanatory geometry. Numerical density/font/beat/pan heuristics need current camera/aspect and actual bounds, not universal enforcement.
+- Camera examples cache runtime width/height, while the canvas example hardcodes 7.11 for a margin and only displays a clean-workspace boolean. These are demonstrations, not machine-enforced layout acceptance.
+- Catalog version claims are not checked by provisioning; spring graphs have no explicit seed and traced paths have history. Section markers are equated with player chapters without showing save-section flags or probing MP4 metadata.
+- Troubleshooting has an always-false PyAV decode branch, inconsistent output paths, unsafe unpinned network installer recipes, and no actual selector to force the stitch fallback. Previously reviewed fallback drops audio.
+- The subtree supplies an MIT notice; engine/toolchain/fonts/media licenses still require their own inventory. No copied implementation or new available Manim backend is inferred from this review.
+
+These are static findings and integration constraints, not upstream exploit reproductions or runtime failures observed locally. The source-backed review recommends retaining the tested native Canvas lane for its bounded vocabulary while keeping semantic Manim integration proposed until its own conformance tests exist.
+
 ## Continuing in bounded batches
 
 1. Small skill/production repositories: record every text file, execution path, license and mismatch before calling that repository's source scope complete.
@@ -127,4 +141,4 @@ All eleven pinned files under `Hmzbo/animation-skills/skills/oss/wgpu-shaders/` 
 4. Large trees (Blender, Remotion, HyperFrames): subsystem batches; no shortcut from a README review to whole-repository completion.
 5. Extra candidates: fetch complete pinned trees and licensing before adding them to the denominator. Currently PixiJS, Reanimate and Rive are discovery-only.
 
-Direct GitHub transport initially failed with EOF/TLS; connectivity later recovered. Eleven new shader-subsystem blobs were fetched through `gh api` and their exact Git blob identities checked before source reading. No full new clone/source archive, upstream installation or execution is claimed. The durable ledger preserves the unfinished scope and original pins.
+Direct GitHub transport initially failed with EOF/TLS; connectivity later recovered. Eleven shader-subsystem blobs and nine additional Manim blobs were fetched through `gh api` and their exact Git blob identities checked before source reading. No full new clone/source archive, upstream installation or execution is claimed. The durable ledger preserves the unfinished scope and original pins.

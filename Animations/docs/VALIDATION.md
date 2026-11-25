@@ -2,6 +2,13 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Pinned Manim skill source-review checkpoint
+
+- Added nine verified-Git-blob semantic records; all ten files in this pinned Manim skill subtree now have full static notes, including previously reviewed stitching. This does not cover the external Manim engine or the whole Hmzbo repository.
+- Verified coverage: **42 semantic reviews / 54,093 pending source entries / 6 unexpanded submodules**. Inventory counts are unchanged. All source references remain tied to original commits/object IDs.
+- No upstream preflight, dependency provisioner, Manim/LaTeX command or scene was run. Import readiness, speculative chapter/API behavior, rendering quality and inherited audio/stitch risks are not converted into runtime certification.
+- Full checks remain **73 JS / 11 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Actual workbench, generated Canvas migration, native Canvas preview modes, original dimensional migration, root preview-audio and synthetic-final pipelines were rerun successfully after these checkpoints. This keeps runtime evidence distinct from the static upstream review.
+
 ## Native Canvas draft migration checkpoint
 
 - Full check: **73 JavaScript / 11 Python / 730 immutable source hashes / 282 historical exclusions / 2 curated assets PASS**. Four new Canvas migration regressions cover explicit consent, effective shot selection/requirements, homogeneous-backend refusal, unsupported appearance/language/dimension, no asset/voice/word/approval imports, no dimensional rig and exclusive CLI creation.

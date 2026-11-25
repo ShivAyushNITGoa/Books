@@ -105,6 +105,12 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - Canvas generator supplies only absolute-time vector placeholders/exact shot intervals and an `UNAUTHORED DRAFT` label. No dimensional actor/set, imported media, voice/estimated words, semantic story generation or approvals. Normalized source intent and unmet requirements are preserved.
 - Four new unit/CLI regressions and actual two-shot 150-frame diagnostic pass browser inspection/seek pixels/render/decode QA; final-gate rejection remains. The test's explicit silent mode does not overwrite preserved per-request `ask` intent.
 
+## Complete pinned Manim skill subtree review (2026-11-25)
+
+- Nine further files were fetched through GitHub Git blobs, verified by Git object identity and read completely, with per-file SHA256/role/contract/risk/reuse/verification notes. Together with the prior stitch review, this closes only the ten-file Manim skill subtree, not the Manim engine or whole upstream repository.
+- Durable review flags unpinned/provisioning preflight, optional-tool false readiness, fps/no-audio mismatches, non-enforced layout heuristics, unverified chapter/API claims, history/randomness and inert/ambiguous troubleshooting recipes. No upstream code/installer/engine or media was executed/imported into the active runtime.
+- Audit now records 42 semantic files with 54,093 source entries plus six submodules still pending. The native Canvas implementation remains independent; Manim remains proposed.
+
 ## Licensing boundary
 
 No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.
