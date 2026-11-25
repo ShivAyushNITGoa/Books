@@ -111,6 +111,12 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - Durable review flags unpinned/provisioning preflight, optional-tool false readiness, fps/no-audio mismatches, non-enforced layout heuristics, unverified chapter/API claims, history/randomness and inert/ambiguous troubleshooting recipes. No upstream code/installer/engine or media was executed/imported into the active runtime.
 - Audit now records 42 semantic files with 54,093 source entries plus six submodules still pending. The native Canvas implementation remains independent; Manim remains proposed.
 
+## Original bounded vector paths and arrow helpers (2026-11-25)
+
+- Original `engine/canvas/paths.js` adds bounded straight-segment geometry, pixel-length reveal, closing/fill rules, duplicate-segment safety, pure clocks and aspect-aware arrow construction. No external SVG engine, brush assets or third-party code imported.
+- Active Canvas validator/adapter enforces aggregate budgets, finite geometry and full-fill semantics; actual revealed bounds drive drawing/inspection, and fully hidden paths cannot count as subject marks. Frame callbacks receive output size for derived geometry. Zero-length line shapes are now explicitly rejected.
+- Seven pure regressions and actual pixel/seek/encode/failure checks; source-authored `examples/vector-path-demo` reuses the same geometry for pulse and trace. It is not a creative approval or narration. Existing source snapshots and required-media catalog remain unchanged.
+
 ## Licensing boundary
 
 No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.

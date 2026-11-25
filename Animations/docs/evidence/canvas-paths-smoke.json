@@ -1,0 +1,53 @@
+{
+  "at": "2026-11-25T17:38:14.640Z",
+  "passed": true,
+  "kind": "Actual bounded path rendering/pixel/encode diagnostics, not semantic diagram generation, brush simulation or creative acceptance",
+  "dimensions": [
+    160,
+    284
+  ],
+  "framesEncoded": 30,
+  "allFrameInspections": true,
+  "fullDecodeQAPassed": true,
+  "partialAndFullPathPixels": true,
+  "filledPolygonPixels": true,
+  "aspectAwareArrowRendered": true,
+  "actualSeekPixelsEqual": true,
+  "invalidRevealRejected": true,
+  "previousOutputPreserved": true,
+  "hiddenPathCannotSatisfySubjectMark": true,
+  "pixels": {
+    "hidden": [
+      23,
+      63,
+      95,
+      255
+    ],
+    "partialVertical": [
+      23,
+      63,
+      95,
+      255
+    ],
+    "horizontal": [
+      244,
+      201,
+      93,
+      255
+    ],
+    "vertical": [
+      244,
+      201,
+      93,
+      255
+    ],
+    "polygon": [
+      47,
+      158,
+      154,
+      255
+    ],
+    "actualSeekPixelsEqual": true
+  },
+  "warnings": []
+}

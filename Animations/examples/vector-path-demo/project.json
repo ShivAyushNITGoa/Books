@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "vector-path-demo",
+  "style": "canvas-2d",
+  "fps": 30,
+  "width": 360,
+  "height": 640,
+  "durationFrames": 150,
+  "voice": null,
+  "words": null,
+  "shots": [
+    {
+      "id": "signal-flow",
+      "startFrame": 0,
+      "endFrame": 150,
+      "allowStill": false
+    }
+  ]
+}

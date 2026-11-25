@@ -1,6 +1,6 @@
 # Native 2D vector lane
 
-The first actual 2D production adapter is now implemented in `engine/canvas/`. It uses native Canvas, **not** a flattened dimensional character. The supported initial treatment is authored **minimal/technical vectors**, with English/Latin headings and circle, rectangle, line and single-line text primitives. It is not a sketch brush, painterly simulator, rig importer, automatic diagram engine or general SVG/HTML renderer.
+The first actual 2D production adapter is now implemented in `engine/canvas/`. It uses native Canvas, **not** a flattened dimensional character. The supported initial treatment is authored **minimal/technical vectors**, with English/Latin headings and circle, rectangle, line, bounded straight-segment paths/polygons and single-line text primitives. See [path/reveal/arrow authoring](CANVAS_PATHS.md). It is not a sketch brush, painterly simulator, rig importer, automatic diagram engine or general SVG/HTML renderer.
 
 From `Animations/`:
 
@@ -71,4 +71,4 @@ Final renders still require all existing fresh ordered approvals and real voice/
 node tools/restricted-runtime.mjs tests/canvas-pipeline.mjs
 ```
 
-The manifest allows the same even 160–3840 sides / 30 fps / ten-minute bounds as root dimensional projects. These are structural limits, **not** maximum-size/performance certification. No real narrated film, human listening, all-language shaping, subjective appearance, cross-driver pixel equality or creative reference acceptance is claimed by this test. Brush/rig/path/import/animation tooling, richer 2D authoring, workers and UI remain pending.
+The manifest allows the same even 160–3840 sides / 30 fps / ten-minute bounds as root dimensional projects. These are structural limits, **not** maximum-size/performance certification. No real narrated film, human listening, all-language shaping, subjective appearance, cross-driver pixel equality or creative reference acceptance is claimed by this test. Curved paths, brush/rig/import tooling, richer 2D authoring, workers and direct scene editing remain pending. A separate planning workbench already edits intent/shot declarations.

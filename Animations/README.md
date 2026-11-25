@@ -86,6 +86,10 @@ npm run animations -- qa projects/my-film --preview
 
 For restricted Linux x64 environments where browser/codec downloads are blocked, see [docs/INSTALL.md](docs/INSTALL.md). The helper uses locked npm packages plus a PyPI FFmpeg wheel; no executables are versioned.
 
+### Author vector routes and diagrams
+
+Native 2D now supports [bounded paths, polygons, stroke reveals and arrow helpers](docs/CANVAS_PATHS.md). `examples/vector-path-demo` is a source-authored pulse/route example, not an approved film or automatic diagram generator. Curves, SVG, sketch/painterly brushes and richer rigs remain unsupported.
+
 ## Finish a real narrated film
 
 Follow the [nine-gate production procedure](docs/WORKFLOW.md). Approvals are attributed review records, not a claim that the software can decide artistic quality. Each binds source/evidence hashes; changes require reapproval. No approvals are supplied for the demo.
@@ -110,7 +114,7 @@ A final render validates the real voice’s duration, approved script/word text 
 | [`docs/SYNTHESIS.md`](docs/SYNTHESIS.md) | Deep comparison, design decisions, migration and residual risks |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | Topic → script → visual bible → look → storyboard → preview → voice → build → delivery |
 | [`docs/CONTRACT.md`](docs/CONTRACT.md) | Root project schema, runtime adapter, timing, evidence and command contracts |
-| `engine/canvas/`, `templates/canvas-2d/` | Native seekable 2D circle/rect/line/Latin-text backend and unapproved minimal-vector starter |
+| `engine/canvas/`, `templates/canvas-2d/` | Native seekable 2D primitives/paths/reveals/Latin text and unapproved minimal-vector starter |
 | `engine/dimensional/` | Adapted Books actor, geometry, gait, math and isolated seating constants |
 | `engine/browser/adapter.js` | Common browser capture, inspection, cues, determinism and measured-caption bridge |
 | `engine/{timing,rounded-route}.js` | Reusable Books production timing and route helpers |

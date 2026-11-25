@@ -2,6 +2,12 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Native path-authoring checkpoint
+
+- Full check: **80 JavaScript / 11 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Seven new pure regressions cover per-path/frame point bounds, finite geometry, closure/fill/reveal semantics, pixel-length/aspect math, duplicate/closing segments, pure clocks and short-arrow geometry.
+- Actual [path smoke](evidence/canvas-paths-smoke.json): **PASS**, 160x284 / 30 frames. Exact background/stroke/polygon pixels, partial/full reveal, actual seek equality, all-frame encode and full-decode silent preview QA. Invalid reveal preserves previous video; zero-reveal subject-only paths cannot satisfy marks.
+- This is technical bounded-vector evidence, not automatic layout, imported SVG, handwriting/brush simulation, cross-driver/full-size performance, reference likeness or human creative acceptance. Other appearances remain blocked; final approval/audio rules are unchanged.
+
 ## Pinned Manim skill source-review checkpoint
 
 - Added nine verified-Git-blob semantic records; all ten files in this pinned Manim skill subtree now have full static notes, including previously reviewed stitching. This does not cover the external Manim engine or the whole Hmzbo repository.
