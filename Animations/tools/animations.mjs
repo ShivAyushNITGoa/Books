@@ -12,6 +12,7 @@ import {migrateIntent} from './migrate-intent.mjs';
 import {agentContext} from './agent-context.mjs';
 import {verifyAssetCatalog} from './assets.mjs';
 const help=`Animations — combined production toolkit
+  workbench [--port 3334]                   local guided planner/shot editor; no writes/render
   context [<folder>]                       read-only provider-neutral agent context (JSON)
   assets --verify                          verify curated media provenance/size/hashes
   plan <answers.json> | --questions | --interactive  guided advisory workflow selector
@@ -36,7 +37,12 @@ const args=process.argv.slice(2),command=args.shift();
 function option(key){const i=args.indexOf('--'+key);return i<0?undefined:args[i+1];}
 try{
  if(!command||['help','--help','-h'].includes(command))console.log(help);
- else if(command==='context'){
+ else if(command==='workbench'){
+  if(!(args.length===0||(args.length===2&&args[0]==='--port')))throw Error('Use workbench [--port 3334]');
+  const port=Number(option('port')||3334);if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid port');
+  const {servePlanner}=await import('./planner-server.mjs');const server=await servePlanner({port,host:'0.0.0.0'});console.log(`Animations workbench: http://0.0.0.0:${server.port}`);
+  for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close().then(()=>process.exit(0)));
+ }else if(command==='context'){
   if(args.length>1||(args[0]&&args[0].startsWith('--')))throw Error('Use context [<project-folder>]');
   console.log(JSON.stringify(await agentContext(args[0]),null,2));
  }else if(command==='assets'){

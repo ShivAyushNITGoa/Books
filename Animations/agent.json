@@ -3,16 +3,55 @@
   "kind": "local-coding-agent-entrypoint",
   "name": "Books Animations",
   "workingDirectory": "Animations",
-  "instructions": ["AGENTS.md", "README.md", "docs/AI_AGENTS.md", "docs/CONTRACT.md", "docs/WORKFLOW.md"],
+  "instructions": [
+    "AGENTS.md",
+    "README.md",
+    "docs/AI_AGENTS.md",
+    "docs/CONTRACT.md",
+    "docs/WORKFLOW.md"
+  ],
   "discovery": {
-    "context": ["node", "tools/animations.mjs", "context"],
-    "questions": ["node", "tools/animations.mjs", "plan", "--questions"],
-    "capabilities": ["node", "tools/animations.mjs", "capabilities"]
+    "context": [
+      "node",
+      "tools/animations.mjs",
+      "context"
+    ],
+    "questions": [
+      "node",
+      "tools/animations.mjs",
+      "plan",
+      "--questions"
+    ],
+    "capabilities": [
+      "node",
+      "tools/animations.mjs",
+      "capabilities"
+    ],
+    "workbench": [
+      "node",
+      "tools/animations.mjs",
+      "workbench",
+      "--port",
+      "3334"
+    ]
   },
   "checks": {
-    "standard": ["npm", "run", "check"],
-    "browser": ["npm", "run", "test:browser"],
-    "assets": ["node", "tools/animations.mjs", "assets", "--verify"]
+    "standard": [
+      "npm",
+      "run",
+      "check"
+    ],
+    "browser": [
+      "npm",
+      "run",
+      "test:browser"
+    ],
+    "assets": [
+      "node",
+      "tools/animations.mjs",
+      "assets",
+      "--verify"
+    ]
   },
   "handoffTemplate": "docs/agent-handoff.example.json",
   "roadmap": "docs/ROADMAP.md",

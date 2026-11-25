@@ -39,6 +39,8 @@ It does not decode speech, emit media bytes, run shell instructions from scenes,
 
 These discovery commands use Node built-ins only. Browser/render/QA/doctor commands load the production dependencies lazily and require the installation below. This lets an AI client inspect the task without needing a browser, Python model or provider account first.
 
+A human-friendly [guided workbench](WORKBENCH.md) uses the same contracts: `node tools/animations.mjs workbench --port 3334` from `Animations/`. Download its intent/handoff JSON for any capable assistant; no model/provider is called by the UI.
+
 ## Normal execution (from `Animations/`)
 
 1. Read [INSTALL.md](INSTALL.md); install pinned dependencies deliberately (`npm ci`, provision Chromium/FFmpeg, optional Python sound environment). No command auto-installs an AI provider.

@@ -34,7 +34,7 @@ Copy [example-answers.json](example-answers.json), edit it, and run the last com
 | Resources | CPU, integrated GPU, dedicated GPU, remote worker; quality; offline requirement | A high-end style choice cannot manufacture hardware or network access |
 | Rights | Cleared or pending | A rendering capability is not permission to use an asset or voice |
 
-The first release has one main value per axis. A future UI should allow shot-level overrides and multiple content/tone tags with a dominant choice; that richer model is specified below, not implemented in the planner.
+The CLI planner has one main value per axis. The [planning workbench](../WORKBENCH.md) now supports independent shot-level overrides through intent v1. Multiple tags per axis, scene-level visual editing and a drag-and-drop timeline remain future work.
 
 ## From answers to work
 

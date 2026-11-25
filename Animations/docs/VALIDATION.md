@@ -2,6 +2,13 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Guided workbench checkpoint
+
+- Full check: **69 JavaScript / 11 Python tests / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**.
+- Four new unit/actual HTTP regressions cover exact shot edits, retained metadata, pending approval/privacy state, resolver identity, route isolation, origin/header/content-type restrictions, malformed JSON and 256 KiB sized/chunked-body rejection.
+- Actual [browser smoke](evidence/workbench-smoke.json): **PASS**. Seventeen fields, two independent shots, linked frame boundaries, unsupported backend preservation, per-request audio and import/download round trips. Invalid/currently unvalidated exports are disabled and duration changes do not silently retime shots. HTML-like user text stays inert; no external requests/localStorage writes in the fixture; 390 px viewport has no horizontal overflow.
+- This milestone adds planning only: no project writes, media imports, scene rendering or approvals. It does not certify all browsers, full accessibility or creative acceptance.
+
 ## Provider-neutral agents, required media and native 2D checkpoint
 
 - Full check: **65 JavaScript / 11 Python tests**, all **730 immutable source hashes / 282 historical exclusions**, and both curated asset identities pass. Isolated discovery tests copy only local tools/registry/metadata—no npm packages, browser, model or provider keys—and execute JSON context/capability/question commands successfully. These are CLI interoperability tests, not real Claude/Gemini/ChatGPT product certification.

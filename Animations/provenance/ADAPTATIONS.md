@@ -92,6 +92,13 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - Original `engine/canvas/` vector contract/adapter and explicit `canvas-2d` starter. Native circle/rect/line/English text, bounded geometry/shape counts, exact timeline IDs, full-frame state reset, marks, clipping warnings and common captions/audio/host QA. No flattened 3D cast, upstream Canvas engine or brush/rig/image importer. Dimensional remains default; draft migration stays dimensional-only.
 - Actual low-resolution two-shot/four-audio-mode pipeline and failure regressions, plus actual curated PNG/WAV decoding. Synthetic tones are not speech and no human approvals or universal AI/model/runtime certification are invented.
 
+## Guided planning workbench (2026-11-25)
+
+- Original static `ui/` form/shot editor, pure editing helpers and Node-only planning server. Reuses canonical questions, strict planner, capability registry and intent resolver; no frontend library, provider SDK, third-party assets or media introduced.
+- Explicit JSON imports/downloads, per-request audio, independent shot overrides, integer boundaries, blockers/warnings and portable handoff. Current revision checks avoid stale export evidence; unvalidated/invalid edits disable downloads. No automatic retiming, localStorage, project writes, rendering, asset import or human approvals.
+- Explicit route allowlist, no repository/project mount, same-origin/custom-header JSON POST, bounded bodies/timeouts and self-only script/style/connect CSP. No iframe-blocking header, so normal preview embedding remains possible.
+- Four unit/HTTP regressions and actual desktop/mobile browser editing/import/export negative fixtures pass. UI screenshots remain ignored diagnostics; only non-media result evidence is retained.
+
 ## Licensing boundary
 
 No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.

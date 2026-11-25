@@ -22,6 +22,14 @@ node tools/animations.mjs context examples/dimensional-demo
 
 [`agent.json`](agent.json) lists instructions, commands and the portable handoff template. This is shared-file/CLI interoperability, not an embedded provider router or a claim every AI product was tested. Real tools, supported backends, rights, QA and human approvals are still required.
 
+## Guided planning workbench
+
+```sh
+node tools/animations.mjs workbench --port 3334
+```
+
+Open the exposed port for the [guided web workbench](docs/WORKBENCH.md): all 17 independent planning fields, a shot board with exact frame boundaries/overrides, capability warnings and JSON/AI-handoff import/export. Node-only, no AI key or frontend build step. It does **not** create projects, render, upload media or approve anything. Download before closing; plans are not persisted automatically.
+
 ## Guided planning and expanded research
 
 Choose style, dimension, pace, tone, presentation, voice and resource constraints independently with the [universal toolkit planner and specification](docs/universal/README.md):
@@ -55,7 +63,7 @@ npm run demo
 
 Open port 3333. The server binds to `0.0.0.0` and uses relative browser URLs, including dependencies. It serves only the project and explicit runtime mounts, not the full repository.
 
-The demo displays an initialized still at time zero. To scrub, use the browser console: `animations.draw(2)`; the same function is used by export. This release intentionally has no timeline UI or automatic playback loop.
+The demo displays an initialized still at time zero. To scrub, use the browser console: `animations.draw(2)`; the same function is used by export. The scene preview has no timeline scrubber or automatic playback loop. The separate planning workbench now edits intent/shot declarations; it is not a media editor.
 
 ### Make a project
 

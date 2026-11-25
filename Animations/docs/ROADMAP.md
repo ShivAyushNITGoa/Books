@@ -17,6 +17,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 | P9 | Provider-neutral AI discovery and shared instructions | Node-only `context`, `agent.json`, Claude/Gemini/Copilot pointers, isolated no-dependency CLI tests; not product-by-product model certification |
 | P10 | Required-media inclusion policy and integrity | Curated PNG/WAV diagnostics, provenance/rights/hashes/budgets, same-origin asset mount, shared asset fingerprints and negative tests |
 | P11 | First native 2D backend | [Minimal/technical vector contract](CANVAS_2D.md); actual 2-shot/4-audio-mode pipeline and failure cases. Broader brushes/rigs/languages remain pending |
+| P12 | Guided planning UI and shot-level declaration editing | [Workbench](WORKBENCH.md), 4 unit/HTTP regressions and actual browser import/export/independent-shot/audio/failure checks; no render/project-write/approval endpoints |
 | R1 | Original 30-repository targeted comparison | [Landscape](research/2026-11-25-code-video-landscape.md), not exhaustive semantic review |
 | R2 | Complete pinned path inventory for original 30 repositories | [Ledger](../research/audit/README.md): 67,379 blobs plus 6 unexpanded submodule references |
 | R3 | First bounded whole-text repository review | motion-skills: 8 source files reviewed, 2 media files excluded; separate linked packs not covered |
@@ -29,7 +30,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 3. **Soundtrack acceptance and optional asset import.** Procedural non-speech preview routing/mastering now works and has real synthetic checks. Human listening, authored sound fit and any future rights-cleared external-track import remain separate; do not change final narration gates casually.
 4. **Richer characters and motion.** Expressions, hands, turns, stairs/support contact, mouth cues and identity continuity; visual reference fixtures plus human acceptance. Finite matrices are not contact proof.
 5. **Optional Blender/DCC adapter and resumable workers.** Environment pins, safe local control, source/asset/dependency hashes, bounded workers/backpressure, exact chunk boundaries and decode-verified recovery. Benchmark representative scenes before estimating production throughput.
-6. **Guided UI and shot-level editing.** Reuse validated intent/resolver; display unavailable capabilities and give users independent choices. No drag-and-drop timeline/web wizard currently exists.
+6. **Richer guided editing.** The Node-only planning workbench now shares the strict intent/resolver and edits independent shot declarations, exact intervals and backend choices. A scene/media scrubber, visual timeline, asset library and direct authored scene editing remain pending; no hidden rendering or approval action is added.
 7. **Creative/runtime acceptance.** Resolve existing cropped demo sign, review gait/contact/occlusion, test delivery geometry and multilingual shaping/alignment, and watch/listen to an actual authorized narrated film. Synthetic tests are not substitutes.
 
 ## Pending exhaustive research
@@ -42,4 +43,4 @@ No upstream project has been executed as part of this static audit. Preserve med
 
 ## Publication state
 
-GitHub connectivity recovered; commits through `1b4c95e` were successfully pushed and remote-verified before this provider/media/native-2D checkpoint. An initial push for this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.
+GitHub connectivity recovered; commits through `49df1f7` were successfully pushed and remote-verified before this guided-workbench checkpoint. An initial push for this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.

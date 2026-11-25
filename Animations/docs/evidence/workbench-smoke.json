@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-25T17:25:32.884Z",
+  "passed": true,
+  "kind": "Actual browser planning/edit/import/export diagnostics; no generation/render/media import or approval",
+  "fields": 17,
+  "shots": 2,
+  "exactBoundaryEditing": true,
+  "independentShotOverrides": true,
+  "unavailableBackendPreserved": true,
+  "previewAskDefault": true,
+  "silentChoiceRoundTripped": true,
+  "durationChangeRequiresExplicitRetime": true,
+  "invalidExportsDisabled": true,
+  "intentAndHandoffDownloaded": true,
+  "importRoundTrip": true,
+  "invalidImportRejected": true,
+  "noHTMLInjectionFromBrief": true,
+  "noExternalRequests": true,
+  "noLocalStoragePersistence": true,
+  "mobileNoHorizontalOverflow": true,
+  "humanApprovalGranted": false
+}

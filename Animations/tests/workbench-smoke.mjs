@@ -1,0 +1,42 @@
+// Actual browser edits/imports/downloads; no film render or human approval implied.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {chromium} from 'playwright';
+import {ROOT} from '../tools/server.mjs';
+import {servePlanner} from '../tools/planner-server.mjs';
+import {validateIntent} from '../tools/intent.mjs';
+let browser,server;const errors=[],external=[];let result;
+try{
+ server=await servePlanner();const base='http://127.0.0.1:'+server.port;
+ browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',req=>{if(req.url().startsWith('http')&&!req.url().startsWith(base+'/'))external.push(req.url());});
+ await page.goto(base);const valid=()=>page.waitForFunction(()=>document.querySelector('#validation-status').textContent.startsWith('Contract valid')&&!document.querySelector('#download-intent').disabled);
+ await valid();assert.equal(await page.locator('#answer-previewAudio').inputValue(),'ask');
+ await page.locator('#intent-id').fill('workbench-fixture');await page.locator('#audience').fill('<img src=x onerror="window.injected=true">');
+ await page.locator('#answer-durationSeconds').fill('5');await page.locator('#fit-shots').click();await page.locator('#add-shot').click();await valid();
+ assert.equal(await page.locator('.shot').count(),2);
+ await page.getByLabel('Shot 1 end frame',{exact:true}).fill('50');await page.getByLabel('Shot 1 ID',{exact:true}).fill('hook');await valid();
+ await page.locator('[data-shot="1"] summary').click();await page.getByLabel('Shot 2 Spatial dimension',{exact:true}).selectOption('2d');await page.getByLabel('Shot 2 Appearance',{exact:true}).selectOption('minimal');
+ await page.getByLabel('Shot 2 backend',{exact:true}).selectOption('manim');await valid();assert.match(await page.locator('#results').textContent(),/proposed-integration/);
+ await page.getByLabel('Shot 2 backend',{exact:true}).selectOption('canvas-2d');await page.locator('#answer-previewAudio').selectOption('silent');await valid();
+ assert.equal(await page.locator('#answer-dimension').inputValue(),'3d');assert.equal(await page.locator('#answer-visualStyle').inputValue(),'stylized');
+ const download=async selector=>{const [d]=await Promise.all([page.waitForEvent('download'),page.locator(selector).click()]);return {name:d.suggestedFilename(),value:JSON.parse(await fs.readFile(await d.path(),'utf8'))};};
+ const saved=await download('#download-intent');validateIntent(saved.value);assert.equal(saved.name,'workbench-fixture.intent.json');assert.equal(saved.value.shots[0].id,'hook');assert.equal(saved.value.shots[0].endFrame,50);assert.equal(saved.value.shots[1].startFrame,50);assert.equal(saved.value.shots[1].overrides.dimension,'2d');assert.equal(saved.value.shots[1].backend,'canvas-2d');assert.equal(saved.value.answers.previewAudio,'silent');
+ const handoff=await download('#download-handoff');assert.equal(handoff.value.humanApprovalGranted,false);assert.equal(handoff.value.privacyReviewRequired,true);
+ const resolved=await download('#download-resolution');assert.equal(resolved.value.shots[1].selectedBackend.id,'canvas-2d');
+ await page.locator('#answer-durationSeconds').fill('6');await page.waitForFunction(()=>document.querySelector('#validation-status').className==='error');assert(await page.locator('#download-intent').isDisabled());
+ await page.locator('#fit-shots').click();await valid();
+ page.once('dialog',d=>d.accept());await page.locator('#reset').click();await valid();assert.equal(await page.locator('.shot').count(),1);
+ await page.locator('#import-file').setInputFiles({name:saved.name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved.value))});await valid();assert.equal(await page.locator('.shot').count(),2);assert.equal(await page.locator('#intent-id').inputValue(),'workbench-fixture');assert.equal(await page.locator('#answer-previewAudio').inputValue(),'silent');
+ await page.locator('#import-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{invalid')});await page.waitForFunction(()=>document.querySelector('#validation-status').className==='error');assert(await page.locator('#download-intent').isDisabled());
+ await page.locator('#import-file').setInputFiles({name:saved.name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved.value))});await valid();
+ assert.equal(await page.evaluate(()=>Boolean(window.injected)),false);assert.equal(await page.locator('img').count(),0);assert.equal(await page.evaluate(()=>localStorage.length),0);
+ await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await fs.mkdir(path.join(ROOT,'.cache'),{recursive:true});await page.screenshot({path:path.join(ROOT,'.cache/workbench-mobile.png'),fullPage:true});
+ await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:path.join(ROOT,'.cache/workbench-desktop.png'),fullPage:true});
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ result={passed:true,kind:'Actual browser planning/edit/import/export diagnostics; no generation/render/media import or approval',fields:17,shots:2,exactBoundaryEditing:true,independentShotOverrides:true,unavailableBackendPreserved:true,previewAskDefault:true,silentChoiceRoundTripped:true,durationChangeRequiresExplicitRetime:true,invalidExportsDisabled:true,intentAndHandoffDownloaded:true,importRoundTrip:true,invalidImportRejected:true,noHTMLInjectionFromBrief:true,noExternalRequests:true,noLocalStoragePersistence:true,mobileNoHorizontalOverflow:true,humanApprovalGranted:false};
+}finally{if(browser)await browser.close();if(server)await server.close();}
+await fs.writeFile(path.join(ROOT,'docs/evidence/workbench-smoke.json'),JSON.stringify({at:new Date().toISOString(),...result},null,2)+'\n');console.log(JSON.stringify(result,null,2));
