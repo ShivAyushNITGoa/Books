@@ -21,7 +21,8 @@ MEDIA = frozenset(('.mp3', '.mp4', '.wav', '.flac', '.ogg', '.webm', '.png', '.j
 
 
 def selected(name):
-    return name.startswith('Animations/') or name in POINTERS
+    # Published delivery artifacts must never recursively enter their own rebuild.
+    return (name.startswith('Animations/') and not name.startswith('Animations/bundles/')) or name in POINTERS
 
 
 def check_name(name):

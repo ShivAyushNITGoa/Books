@@ -43,5 +43,8 @@ __pycache__/
 .env
 .env.*
 
-# Portable delivery archives/checksums are reproducible artifacts, not source.
-/bundles/
+# Keep scratch builds ignored; explicitly publish only the requested verified bundle.
+/bundles/*
+!/bundles/Books-Animation-Agent-Portable.zip
+!/bundles/Books-Animation-Agent-Portable.zip.sha256
+!/bundles/Books-Animation-Agent-Portable.validation.json

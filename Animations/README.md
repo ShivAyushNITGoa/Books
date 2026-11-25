@@ -20,7 +20,7 @@ From the original Books checkout, after committing intentional changes:
 python3 Animations/tools/package-agent-bundle.py --output Animations/bundles/Books-Animation-Agent.zip
 ```
 
-The builder is offline, deterministic for the same committed payload/toolchain, and refuses existing output. Generated ZIPs/checksums stay ignored. Extracted execution does not require Git; dependency installation remains explicit.
+The builder is offline, deterministic for the same committed payload/toolchain, and refuses existing output. Scratch builds stay ignored; the explicitly requested [verified portable ZIP](bundles/Books-Animation-Agent-Portable.zip), [checksum](bundles/Books-Animation-Agent-Portable.zip.sha256) and [validation report](bundles/Books-Animation-Agent-Portable.validation.json) are published. The ZIP is pinned to source commit `9b02182c064877c1cb4395c764f1881231cf6936`; later packaging/publication changes are separate. Published bundles are excluded from rebuild inputs to prevent recursion. Extracted execution does not require Git; dependency installation remains explicit.
 
 ## Animation automation skill
 

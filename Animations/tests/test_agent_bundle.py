@@ -46,7 +46,8 @@ class AgentBundleTests(unittest.TestCase):
     def test_explicit_toolkit_scope_not_entire_media_repo(self):
         for name in ('Animations/engine/canvas/adapter.js', 'Animations/sources/books/source.js', 'Animations/research/audit/progress.json', 'AGENTS.md', '.github/copilot-instructions.md'):
             self.assertTrue(B.selected(name))
-        for name in ('Animation/private.mp4', 'downloads/secret.wav', 'external/code', '.git/config', 'CODE_REVIEW.md'):
+        for name in ('Animation/private.mp4', 'downloads/secret.wav', 'external/code', '.git/config', 'CODE_REVIEW.md',
+                     'Animations/bundles/Books-Animation-Agent-Portable.zip', 'Animations/bundles/result.validation.json'):
             self.assertFalse(B.selected(name))
 
     def test_fail_closed_paths_projects_dependencies_private_media_and_models(self):
