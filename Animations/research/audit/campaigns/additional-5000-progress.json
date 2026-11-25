@@ -2,16 +2,17 @@
   "passed": true,
   "campaignId": "additional-5000",
   "requestedSourceFiles": 5000,
-  "reviewedSourceFiles": 84,
-  "sourceFilesRemaining": 4916,
+  "reviewedSourceFiles": 110,
+  "sourceFilesRemaining": 4890,
   "sourceClasses": {
-    "implementation-source": 69,
+    "implementation-source": 77,
     "type-declaration-source": 5,
-    "re-export-source": 7,
+    "re-export-source": 9,
+    "test-source": 16,
     "constant-source": 3
   },
-  "reviewedDistinctBlobs": 84,
-  "reviewedSourceBytes": 168093,
+  "reviewedDistinctBlobs": 110,
+  "reviewedSourceBytes": 234656,
   "selectedSourceBytes": 20621287,
   "cachedReviewedBytesVerified": false,
   "requestedAdditionalSubmodules": 1,
@@ -20,40 +21,10 @@
   "requestComplete": false,
   "nextPending": [
     {
-      "ordinal": 5,
-      "path": "packages/elevenlabs/src/test/elevenlabs-transcript-to-captions.test.ts",
-      "gitObject": "4152504afb6c30695fee0eb0884b754c28a68be1",
-      "bytes": 1015
-    },
-    {
-      "ordinal": 10,
-      "path": "packages/openai-whisper/src/test/foreign-api.test.ts",
-      "gitObject": "491482ba0623043fd43da3125683074db15861c8",
-      "bytes": 7691
-    },
-    {
-      "ordinal": 11,
-      "path": "packages/openai-whisper/src/test/get-and-convert.test.ts",
-      "gitObject": "e52a234edb9815bd8f7525eb472eea307eb127aa",
-      "bytes": 2463
-    },
-    {
-      "ordinal": 12,
-      "path": "packages/openai-whisper/src/test/issue-50069.test.ts",
-      "gitObject": "77edd530c532f66ca2b390fc4c7830ebb3dfc4bf",
-      "bytes": 1605
-    },
-    {
       "ordinal": 13,
       "path": "packages/openai-whisper/src/test/output.ts",
       "gitObject": "954a75899ba0e942d8cd512ae974a72b135cdce6",
       "bytes": 36696
-    },
-    {
-      "ordinal": 14,
-      "path": "packages/openai-whisper/src/test/partial-word.test.ts",
-      "gitObject": "49417f90f6795f4bd07ff5d6d229b5a9e93cf508",
-      "bytes": 1413
     },
     {
       "ordinal": 15,
@@ -62,28 +33,10 @@
       "bytes": 19954
     },
     {
-      "ordinal": 16,
-      "path": "packages/openai-whisper/src/test/regressions.test.ts",
-      "gitObject": "2863b693659e49e9aa3e685a577cdc21336461eb",
-      "bytes": 2605
-    },
-    {
-      "ordinal": 17,
-      "path": "packages/openai-whisper/src/test/special-chars.test.ts",
-      "gitObject": "db258708fd4cb7eff549f8c1896cb45fa27454c1",
-      "bytes": 2153
-    },
-    {
       "ordinal": 24,
       "path": "packages/install-whisper-cpp/src/test/convert-to-captions.test.ts",
       "gitObject": "3322b5c2b580be7cce219ec821aabc5bc55aa717",
       "bytes": 22216
-    },
-    {
-      "ordinal": 25,
-      "path": "packages/install-whisper-cpp/src/test/download.test.ts",
-      "gitObject": "5cc8d630f64bb394034a5d8fc1bd77f07af7d0f4",
-      "bytes": 4441
     },
     {
       "ordinal": 26,
@@ -92,40 +45,10 @@
       "bytes": 69950
     },
     {
-      "ordinal": 27,
-      "path": "packages/install-whisper-cpp/src/test/install-whisper-cpp.test.ts",
-      "gitObject": "2b4499faebec9a8df70482145d5c9671e3aa5ade",
-      "bytes": 1248
-    },
-    {
       "ordinal": 67,
       "path": "packages/whisper-webgpu/src/test/transcribe.test.ts",
       "gitObject": "ae9b33b47697fb0f0f995da099315fcd806bf180",
       "bytes": 27757
-    },
-    {
-      "ordinal": 77,
-      "path": "packages/captions/src/test/ensure-max-characters.test.ts",
-      "gitObject": "7da62b4420c12a8d8398451dbaa3d9ae6eae7adc",
-      "bytes": 3115
-    },
-    {
-      "ordinal": 78,
-      "path": "packages/captions/src/test/srt.test.ts",
-      "gitObject": "fa4c2ff82b30324025ae4004e14ffe2bc3eb5ade",
-      "bytes": 2598
-    },
-    {
-      "ordinal": 79,
-      "path": "packages/captions/src/test/tiktok.test.ts",
-      "gitObject": "78caffda6c6cd227f641280cec709f4b473f157d",
-      "bytes": 5547
-    },
-    {
-      "ordinal": 80,
-      "path": "packages/captions/src/test/vtt.test.ts",
-      "gitObject": "c440d801289bc513f7cf0299101b5148f1f36d05",
-      "bytes": 6290
     },
     {
       "ordinal": 99,
@@ -138,6 +61,84 @@
       "path": "packages/media-utils/src/test/get-visualization.test.ts",
       "gitObject": "ea331efa7be5672917355b5e7d6a4baa40ca26b4",
       "bytes": 1320
+    },
+    {
+      "ordinal": 101,
+      "path": "packages/media-utils/src/test/get-waveform-portion.test.ts",
+      "gitObject": "5bc4e739ecdea3e42c547fed61fd897ab6d5e9e1",
+      "bytes": 1254
+    },
+    {
+      "ordinal": 119,
+      "path": "packages/core/src/AbsoluteFill.tsx",
+      "gitObject": "74a3a601c4ae33e60872ad9b7591500923ea766a",
+      "bytes": 5230
+    },
+    {
+      "ordinal": 120,
+      "path": "packages/core/src/AbsoluteFillElement.tsx",
+      "gitObject": "0bfa7fcd4d1de2bfd7788a8adc801372b0aa7be3",
+      "bytes": 2986
+    },
+    {
+      "ordinal": 121,
+      "path": "packages/core/src/Artifact.tsx",
+      "gitObject": "42a940c23fcd5f289fb3a4ded7a80ae7b4276035",
+      "bytes": 2215
+    },
+    {
+      "ordinal": 122,
+      "path": "packages/core/src/Composition.tsx",
+      "gitObject": "f04d7b63ff67f3828af1c0ea28e067f5dfbe87a1",
+      "bytes": 9450
+    },
+    {
+      "ordinal": 123,
+      "path": "packages/core/src/CompositionErrorBoundary.tsx",
+      "gitObject": "1288a5825d634d5cad0a9d843b98af54496d5c4c",
+      "bytes": 3017
+    },
+    {
+      "ordinal": 124,
+      "path": "packages/core/src/CompositionManager.tsx",
+      "gitObject": "7da26b6541904aa8e5a4e805f3bea433a5a14988",
+      "bytes": 5623
+    },
+    {
+      "ordinal": 125,
+      "path": "packages/core/src/CompositionManagerContext.tsx",
+      "gitObject": "c2b6de86bcd3f0438bd56e3fa578f4e101a6242c",
+      "bytes": 2202
+    },
+    {
+      "ordinal": 126,
+      "path": "packages/core/src/CompositionManagerProvider.tsx",
+      "gitObject": "e26dac0dac42b205b18735fe3aa74a8f9b4236cf",
+      "bytes": 5583
+    },
+    {
+      "ordinal": 127,
+      "path": "packages/core/src/CompositionRegistryProvider.tsx",
+      "gitObject": "94f04a8998b0dadf2da8a1efa5d281f7a4427fca",
+      "bytes": 6354
+    },
+    {
+      "ordinal": 128,
+      "path": "packages/core/src/EditorProps.tsx",
+      "gitObject": "075a35b40e3aac69fa3dd8fdfe695f5361305081",
+      "bytes": 1641
+    },
+    {
+      "ordinal": 129,
+      "path": "packages/core/src/Folder.tsx",
+      "gitObject": "333fef593f37a416b9fc23f7e18bbd48e6083e2b",
+      "bytes": 2135
+    },
+    {
+      "ordinal": 130,
+      "path": "packages/core/src/HtmlInCanvas.tsx",
+      "gitObject": "0b98ea1b8dd8b3844628dd9263e27cbdf54d16bd",
+      "bytes": 38835
     }
   ],
   "limits": "Queue selection, fetched bytes and metadata verification are not semantic review. Prose/classification truth, rights, runtime, generated dependencies/models and human acceptance remain separate. New child counts require pinned expanded and text-complete child evidence, not parent references. No automatic downloads/execution or reviews."

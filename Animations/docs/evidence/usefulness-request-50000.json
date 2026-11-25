@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-25",
+  "scope": "26 new static source reviews and usefulness accounting under50,000-file request; request not complete.",
+  "fullCheck": {
+    "command": "npm --prefix Animations run check",
+    "passed": true,
+    "javascriptTests": 93,
+    "pythonTests": 38,
+    "immutableHashes": 730,
+    "historicalExclusions": 282,
+    "curatedAssets": 2,
+    "researchLedger": true,
+    "allThreeTrancheManifests": true,
+    "campaign5000": true,
+    "request50000AndUsefulness": true
+  },
+  "newSourceByteProof": {
+    "passed": true,
+    "batch": "utility-tranche-26",
+    "files": 26,
+    "distinctBlobs": 26,
+    "sourceBytes": 66563,
+    "sourceClasses": {
+      "test-source": 16,
+      "implementation-source": 8,
+      "re-export-source": 2
+    },
+    "cachedBytesVerified": true,
+    "limits": "Metadata consistency is not proof of review prose, source classification semantics, rights, runtime or submodule completion. Optional cache hashing proves only supplied bytes match pinned objects. No upstream execution."
+  },
+  "allRequiredPathExport": {
+    "requiredSourceTextEntries": 54232,
+    "statusCounts": {
+      "pending": 53380,
+      "semantic-reviewed": 852
+    },
+    "bytes": 15392935,
+    "sha256": "ba9de4cc60bbddc91674fe3643a01ea4c6bdf7da01f9aa72992442cd2e6c46b9",
+    "versioned": false,
+    "path": ".cache/research-findings-all.jsonl",
+    "limits": "Metadata/prose projection only, not54,232 source reads. Pending utility is null. Exact authored historical prose projected, not fresh semantic review."
+  },
+  "upstreamExecuted": false,
+  "browserAndPipelinesRerun": false,
+  "additionalSubmodulesCompleted": 0,
+  "limits": "No50,000-file completion, automatic utility judgement, license clearance, model/voice/media/provider/telemetry acquisition/execution, credential reuse or human creative/listening acceptance."
+}

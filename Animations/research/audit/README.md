@@ -15,8 +15,8 @@ Observed 2026-11-25. The original landscape study compared 30 repositories using
 | Asset paths excluded by extension policy | 13,248 | Original 13,244 plus 4 child assets; not visually reviewed |
 | Ordinary source/text entries | 54,190 | Includes implementation, manifests, lockfiles, generated text and docs |
 | Symlink blob targets | 42 | Need containment/target assessment, not execution/following |
-| Fully recorded semantic path reviews | 826 | Previous 742 plus 84 narration/transcript source boundaries; classes disclosed separately |
-| Remaining source entries | 53,406 | Expanded source denominator 54,232 minus 826 reviewed |
+| Fully recorded semantic path reviews | 852 | Previous 826 plus 26 caption/preload/font/licensing source boundaries; usefulness limits recorded |
+| Remaining source entries | 53,380 | Expanded source/text denominator 54,232 minus 852 reviewed |
 | Submodule references still unexpanded | 5 | 1 of the original 6 now expanded and text-scope complete |
 | Additional discovery-only repositories | 3 | Outside the original trees and coverage denominator |
 
@@ -24,9 +24,15 @@ The original 67,379 blobs have 2,782,567,311 bytes of reported upstream sizes, *
 
 The first bounded repository, [`iart-ai/motion-skills`](reviews/iart-ai--motion-skills.json), has all eight non-media files reviewed statically and two GIFs excluded. This means its pinned text scope is complete; it does **not** mean that the many separately linked skill packs have been audited. No upstream tool was executed or performance/visual/audio behavior certified.
 
-## Renewed request: 5,000 additional source files plus one child
+## Latest request: 50,000 source files and per-file usefulness
 
-[First 84 real reviews and findings](VOICE_IMPORT_REVIEW.md) are published in the [resumable pinned campaign](campaigns/additional-5000.json). **84 / 5,000 reviewed; 4,916 still pending; 0 / 1 additional submodules complete.** Queue selection/fetch/byte verification are never source review. Current source subtotal is 826 overall, not 5,742. The [campaign verifier](review_campaign.py) reconstructs the selection against the pinned inventory and baseline identities, counts only actual new semantic notes, separates source classes and requires real child text completion. `requestComplete` remains false. No implicit scope narrowing, automatic review generation or upstream execution.
+[Usefulness register and exact findings](USEFULNESS.md) now project every recorded authored reuse/risk/verification note: **852 reviewed source/text paths**, including **26 new files** with explicit useful/unsuitable/required-change decisions. **53,380 unread entries have no judgment**, not an invented useful/useless score. `findings.py records --include-pending` exposes all 54,232 required paths without duplicating inventory in Git. The new target has 49,974 source reviews still outstanding; under the declared nonempty regular code-extension heuristic only 39,592 new candidate paths were available at request baseline. Additional inspection/pinned scope is needed to establish enough code; docs/data/unknown formats are not silently promoted to source. [Live request accounting](requests/additional-50000-progress.json).
+
+The earlier 5,000-file queue continues as a subqueue at **110 / 5,000 reviewed, 4,890 pending**. The 84-file tranche remains immutable evidence, not a cap on the live queue. Additional child completion remains zero; five Blender gitlinks are still blocked.
+
+## Previous request checkpoint: 5,000 additional source files plus one child
+
+[First 84 real reviews and findings](VOICE_IMPORT_REVIEW.md) are published in the [resumable pinned campaign](campaigns/additional-5000.json). At that checkpoint: **84 / 5,000 reviewed; 4,916 pending; 0 / 1 additional submodules complete.** Queue selection/fetch/byte verification are never source review. Source subtotal at that checkpoint was 826 overall, not 5,742; use live progress for subsequent additions. The [campaign verifier](review_campaign.py) reconstructs the selection against the pinned inventory and baseline identities, counts only actual new semantic notes, separates source classes and requires real child text completion. `requestComplete` remains false. No implicit scope narrowing, automatic review generation or upstream execution.
 
 Run `python3 Animations/research/audit/review_campaign.py --next 20` from Books to resume. No source cache is required for metadata status; `--source-root .cache/campaign5000/source` additionally rehashes the actually reviewed cached texts and fails on missing/corrupt/symlink paths. The five remaining Blender pins were reconciled locally ([evidence](evidence/submodule-recheck-5000.json)); declared host access remains blocked. Earlier search results were not repeated or presented as new queries.
 

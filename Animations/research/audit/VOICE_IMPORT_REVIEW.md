@@ -5,8 +5,12 @@
 **The renewed request is not complete.** This checkpoint adds **84** actual
 semantic source-path reviews, not 5,000. The pinned queue has **4,916 pending
 source paths** and the requested additional submodule is still blocked (**0 new
-child completions**). Overall ledger: **826 reviewed / 53,406 pending**, one
+child completions**). Overall ledger at this historical 84-file checkpoint: **826 reviewed / 53,406 pending**, one
 previously expanded child and five unexpanded references, `allSourceReviewed: false`.
+
+Subsequent reviews are tracked in the [usefulness register](USEFULNESS.md) and
+live campaign. This report preserves its original 84-file evidence/counts; the
+live 5,000-file queue can advance beyond 84 without rewriting that evidence.
 
 ## Evidence, selection and limits
 

@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "requestId": "additional-50000",
+  "requestedAdditionalSourceFiles": 50000,
+  "baselineReviewed": 826,
+  "newCodeCandidateSourceReviews": 26,
+  "newOtherTextReviewsNotCreditedAsSource": 0,
+  "requestedSourceReviewsRemaining": 49974,
+  "requestSourceCountComplete": false,
+  "knownNewCodeCandidatesAtRequestBaseline": 39592,
+  "extraCandidatesNeededToReachTargetUnderHeuristic": 10408,
+  "codeCandidateHeuristic": "Explicit nonempty regular code-extension blobs, including tests/types/generated/vendor paths. This is inventory triage, not content proof or complete language detection. Unknown formats may contain more code. No automatic usefulness judgement.",
+  "overallReviewedSourceTextEntries": 852,
+  "overallPendingSourceTextEntries": 53380,
+  "requiredSourceTextEntries": 54232,
+  "totalPathCategories": {
+    "other-or-ambiguous-format": 5331,
+    "manifest-or-data-extension-candidate": 3196,
+    "documentation-extension-candidate": 5244,
+    "code-extension-candidate": 40352,
+    "empty-or-unknown-size": 67,
+    "symlink-target": 42
+  },
+  "pendingPathCategories": {
+    "other-or-ambiguous-format": 5320,
+    "manifest-or-data-extension-candidate": 3164,
+    "documentation-extension-candidate": 5221,
+    "code-extension-candidate": 39566,
+    "empty-or-unknown-size": 67,
+    "symlink-target": 42
+  },
+  "reviewedWithAuthoredStructuredUtility": 26,
+  "reviewedWithExistingReuseRiskProseOnly": 826,
+  "unreadWithNoUtilityJudgement": 53380,
+  "authoredUtilityDecisions": {
+    "test-idea-only": 14,
+    "adapt": 5,
+    "reference-only": 4,
+    "avoid-direct-reuse": 3
+  },
+  "reviewedUtilityProjectionSHA256": "78ed559a3bd11a0d5c7be4bea0b17b34e698d5c6207360e91c3f341eb67214f7",
+  "expandedSubmodules": 1,
+  "unexpandedSubmodules": 5,
+  "allSourceReviewed": false,
+  "limits": "No50,000-file review claimed. Reproduces existing authored reuse/risk/verification prose and new explicit utility decisions, not a fresh reread of prior sources. Unknown/unread entries have null utility, not useful/useless labels. Source-candidate counts are extension heuristics, not semantic review or corpus completeness. Hash/structure cannot prove prose/classification truth, rights, runtime or human acceptance; no upstream execution."
+}

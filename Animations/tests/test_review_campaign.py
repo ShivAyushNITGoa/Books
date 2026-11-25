@@ -54,18 +54,20 @@ class ReviewCampaignTests(unittest.TestCase):
     def test_real_status_is_partial_and_separate_from_fetched_bytes(self):
         r = CAMPAIGN.verify_campaign(next_limit=3)
         self.assertTrue(r['passed'])
-        self.assertEqual(r['reviewedSourceFiles'], 84)
-        self.assertEqual(r['sourceFilesRemaining'], 4916)
+        # The immutable 84-file tranche remains evidence, not a cap on the live queue.
+        self.assertGreaterEqual(r['reviewedSourceFiles'], 84)
+        self.assertEqual(r['sourceFilesRemaining'], 5000 - r['reviewedSourceFiles'])
         self.assertEqual(r['requestedSourceFiles'], 5000)
-        self.assertEqual(r['reviewedDistinctBlobs'], 84)
-        self.assertEqual(r['reviewedSourceBytes'], 168093)
+        self.assertGreaterEqual(r['reviewedDistinctBlobs'], 84)
+        self.assertLessEqual(r['reviewedDistinctBlobs'], r['reviewedSourceFiles'])
+        self.assertGreaterEqual(r['reviewedSourceBytes'], 168093)
         self.assertEqual(r['selectedSourceBytes'], 20621287)
         self.assertFalse(r['requestComplete'])
         self.assertFalse(r['cachedReviewedBytesVerified'])
         self.assertEqual(r['additionalTextCompleteSubmodules'], 0)
         self.assertEqual(r['additionalSubmodulesRemaining'], 1)
-        self.assertEqual(r['nextPending'][0]['ordinal'], 5)
-        self.assertEqual(sum(r['sourceClasses'].values()), 84)
+        self.assertTrue(r['nextPending'])
+        self.assertEqual(sum(r['sourceClasses'].values()), r['reviewedSourceFiles'])
         recorded = CAMPAIGN.load(CAMPAIGN.HERE / 'campaigns/additional-5000-progress.json')
         self.assertEqual({k: v for k, v in recorded.items() if k != 'nextPending'},
                          {k: v for k, v in r.items() if k != 'nextPending'})
@@ -96,9 +98,10 @@ class ReviewCampaignTests(unittest.TestCase):
     def test_review_deletion_returns_to_pending_not_auto_complete(self):
         reviews = copy.deepcopy(self.reviews)
         reviews['files'].pop(0)
+        before = self.check()
         result = self.check(reviews=reviews)
-        self.assertEqual(result['reviewedSourceFiles'], 83)
-        self.assertEqual(result['sourceFilesRemaining'], 4917)
+        self.assertEqual(result['reviewedSourceFiles'], before['reviewedSourceFiles'] - 1)
+        self.assertEqual(result['sourceFilesRemaining'], before['sourceFilesRemaining'] + 1)
         self.assertFalse(result['requestComplete'])
 
     def test_review_membership_hash_and_category_required(self):

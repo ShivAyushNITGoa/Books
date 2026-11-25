@@ -17,7 +17,7 @@
     "demo": "node tools/animations.mjs serve examples/dimensional-demo --port 3333",
     "test:browser": "node tools/browser-smoke.mjs",
     "verify:assets": "node tools/animations.mjs assets --verify",
-    "verify:research": "python3 research/audit/audit.py verify && python3 research/audit/review_batch.py && python3 research/audit/review_batch.py --manifest evidence/voice-import-tranche-84.json && python3 research/audit/review_campaign.py"
+    "verify:research": "python3 research/audit/audit.py verify && python3 research/audit/review_batch.py && python3 research/audit/review_batch.py --manifest evidence/voice-import-tranche-84.json && python3 research/audit/review_campaign.py && python3 research/audit/review_batch.py --manifest evidence/utility-tranche-26.json && python3 research/audit/findings.py summary"
   },
   "dependencies": {
     "@fontsource/poppins": "5.3.0",

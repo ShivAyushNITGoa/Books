@@ -12,7 +12,7 @@ This is not a drag-and-drop desktop editor or an automatic guarantee of referenc
 
 ## Latest source-review checkpoint
 
-The renewed **5,000-source-file + 1-submodule request is in progress**: [84 new narration/transcript source boundaries reviewed](research/audit/VOICE_IMPORT_REVIEW.md), **4,916 queued source files remaining, 0 additional child completions**. A pinned resumable queue does not count as 5,000 reviews. Overall: **826 reviewed / 53,406 pending**, five unexpanded Blender gitlinks blocked on authorized exact-pin access. Earlier [500-file Remotion review](research/audit/REMOTION_BOUNDARIES_REVIEW.md) remains a separate completed static checkpoint. No upstream runtime, models/voices, ASR/TTS service or new renderer adapter was executed.
+The **50,000-source-file request is not complete**. [Usefulness register and findings](research/audit/USEFULNESS.md): **26 new source files reviewed**, **852 source/text reviews overall**, **53,380 pending entries with no usefulness judgment**. Every actual reviewed file has a queryable authored reuse/risk record; the new 26 also have explicit useful/unsuitable/required-change decisions. Inventory, downloads, wrappers and old reviews are not counted as 50,000 new implementations. The earlier 5,000-file queue is now 110 reviewed / 4,890 pending; no additional submodule is complete. No upstream execution, model/voice downloads, provider upload, telemetry or credentials were used.
 
 ## Use with Claude, Gemini, ChatGPT or another assistant
 
