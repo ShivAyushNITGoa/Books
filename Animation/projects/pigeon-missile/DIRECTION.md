@@ -181,3 +181,28 @@ Its globally filtered eyeline also anticipated the journey to the lot.
   camera poses**, no shader/runtime errors, collision/crop/orbit checks green.
   Review images were sampled as decoded RGB, not through the cached image viewer.
   This changes the interactive source; the old delivery MP4 remains superseded.
+
+
+## Completed Full HD delivery
+
+- `delivery/pigeon-missile-narrated-1080p.mp4`: 1080×1920, 24 fps,
+  2,402 frames, 100.07246 seconds, 91,180,404 bytes.
+- SHA-256: `b1b8e2a04266e723c2843687baeda66a868267d4813d65a9b9d9bac63516a22f`.
+- Frozen scene/camera source: `4ac0d445850913588f09598529ab0554d86e0e95`.
+  Native software render completed in full; no upscaling, missing chapters,
+  changed narration, or changed camera timing.
+- Selected voice-04 and 111-event CC0 foley mix retained, 1.15× delivery pace;
+  measured −16.72 LUFS and −1.3 dBTP. All 47 accelerated captions retained.
+- Full 2,402-frame decode passed; no black intervals; mux preserves the
+  distribution picture bitstream. Encoded regional checks passed for the
+  hook missile (3,055 pixels), teal screen (310), corrected cancellation mark
+  (1,397), and hero pigeon (1,320), measured in 360×640 RGB probe space.
+- The initial 107,647,280-byte mux exceeded GitHub's 100 MiB Git limit.
+  Release creation/upload did not complete, so no release link is claimed.
+  The native render master is retained under the ignored local output directory.
+  Distribution uses a second high-quality H.264 encode, `preset=slow, crf=18`,
+  at the same native dimensions and frame rate. All-frame SSIM against the
+  first encoded render master is **0.992949**, compared over 2,402 frames.
+  This additional lossy generation is recorded in `delivery/production.json`.
+- `delivery/index.html` now plays/downloads this Full HD file. The older 720p
+  file is retained for history but is no longer the player source.

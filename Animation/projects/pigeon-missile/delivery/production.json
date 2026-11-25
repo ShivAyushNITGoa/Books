@@ -1,14 +1,14 @@
 {
-  "file": "pigeon-missile-narrated-720p.mp4",
-  "sha256": "53ae5e647addfa2a906036ccbc755f5bfd3819ab3c01366275f8246e1cc880b9",
-  "bytes": 18282097,
+  "file": "pigeon-missile-narrated-1080p.mp4",
+  "sha256": "b1b8e2a04266e723c2843687baeda66a868267d4813d65a9b9d9bac63516a22f",
+  "bytes": 91180404,
   "title": "The US Military Tried Using Pigeons to Guide Missiles",
   "durationSeconds": 100.07246,
   "frames": 2402,
   "speed": 1.15,
   "speedNote": "Whole programme delivered at 1.15x: narration atempo=1.15, picture sampled every 1.15 narration seconds per frame",
-  "width": 720,
-  "height": 1280,
+  "width": 1080,
+  "height": 1920,
   "fps": 24,
   "videoCodec": "H.264",
   "audioCodec": "AAC mono 48kHz",
@@ -21,20 +21,268 @@
     {
       "time": 6,
       "feature": "pigeon missile on the hook flight",
-      "visibleFeaturePixels": 667,
+      "visibleFeaturePixels": 3055,
       "passed": true
     },
     {
       "time": 58,
       "feature": "nose-cone target screen",
-      "visibleFeaturePixels": 279,
+      "visibleFeaturePixels": 310,
+      "passed": true
+    },
+    {
+      "time": 99.5,
+      "feature": "cancellation mark at the corrected electronics passage",
+      "visibleFeaturePixels": 1397,
       "passed": true
     },
     {
       "time": 110,
       "feature": "parking-lot pigeon",
-      "visibleFeaturePixels": 1622,
+      "visibleFeaturePixels": 1320,
       "passed": true
+    }
+  ],
+  "depthTestedVisibilityChecks": [
+    {
+      "time": 6,
+      "results": [
+        {
+          "name": "missile",
+          "pixels": 2056,
+          "bounds": [
+            136,
+            290,
+            237,
+            340
+          ]
+        }
+      ]
+    },
+    {
+      "time": 36,
+      "results": [
+        {
+          "name": "pigeon",
+          "pixels": 774,
+          "bounds": [
+            156,
+            310,
+            192,
+            353
+          ]
+        }
+      ]
+    },
+    {
+      "time": 51,
+      "results": [
+        {
+          "name": "guidance-screen",
+          "pixels": 435,
+          "bounds": [
+            198,
+            301,
+            223,
+            319
+          ]
+        }
+      ]
+    },
+    {
+      "time": 70,
+      "results": [
+        {
+          "name": "pigeon",
+          "pixels": 390,
+          "bounds": [
+            207,
+            304,
+            238,
+            327
+          ]
+        },
+        {
+          "name": "pigeon",
+          "pixels": 411,
+          "bounds": [
+            150,
+            305,
+            181,
+            331
+          ]
+        },
+        {
+          "name": "pigeon",
+          "pixels": 431,
+          "bounds": [
+            92,
+            306,
+            124,
+            333
+          ]
+        }
+      ]
+    },
+    {
+      "time": 94.6,
+      "results": [
+        {
+          "name": "electronic-guidance-unit",
+          "pixels": 4600,
+          "bounds": [
+            126,
+            245,
+            223,
+            373
+          ]
+        },
+        {
+          "name": "cancel-pigeon-crate",
+          "pixels": 2336,
+          "bounds": [
+            211,
+            275,
+            281,
+            337
+          ]
+        }
+      ]
+    },
+    {
+      "time": 96,
+      "results": [
+        {
+          "name": "electronic-guidance-unit",
+          "pixels": 4655,
+          "bounds": [
+            121,
+            261,
+            220,
+            367
+          ]
+        },
+        {
+          "name": "cancel-pigeon-crate",
+          "pixels": 2565,
+          "bounds": [
+            226,
+            286,
+            299,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "time": 98.2,
+      "results": [
+        {
+          "name": "electronic-guidance-unit",
+          "pixels": 6109,
+          "bounds": [
+            79,
+            246,
+            189,
+            375
+          ]
+        },
+        {
+          "name": "cancel-pigeon-crate",
+          "pixels": 3365,
+          "bounds": [
+            206,
+            287,
+            288,
+            353
+          ]
+        }
+      ]
+    },
+    {
+      "time": 99.5,
+      "results": [
+        {
+          "name": "electronic-guidance-unit",
+          "pixels": 6936,
+          "bounds": [
+            58,
+            247,
+            171,
+            376
+          ]
+        },
+        {
+          "name": "cancel-pigeon-crate",
+          "pixels": 4715,
+          "bounds": [
+            200,
+            284,
+            287,
+            359
+          ]
+        },
+        {
+          "name": "cancellation-stamp",
+          "pixels": 858,
+          "bounds": [
+            223,
+            303,
+            280,
+            351
+          ]
+        }
+      ]
+    },
+    {
+      "time": 100.3,
+      "results": [
+        {
+          "name": "electronic-guidance-unit",
+          "pixels": 8222,
+          "bounds": [
+            45,
+            217,
+            165,
+            381
+          ]
+        },
+        {
+          "name": "cancel-pigeon-crate",
+          "pixels": 6721,
+          "bounds": [
+            201,
+            282,
+            298,
+            370
+          ]
+        },
+        {
+          "name": "cancellation-stamp",
+          "pixels": 1061,
+          "bounds": [
+            222,
+            310,
+            288,
+            362
+          ]
+        }
+      ]
+    },
+    {
+      "time": 110,
+      "results": [
+        {
+          "name": "hero-pigeon",
+          "pixels": 4014,
+          "bounds": [
+            147,
+            219,
+            214,
+            315
+          ]
+        }
+      ]
     }
   ],
   "scriptWords": 309,
@@ -44,26 +292,46 @@
     "frames": 2762,
     "issues": [],
     "settledBounds": [],
-    "maximumOrientationStep": 3.0615344557922715,
-    "maximumPositionStep": 7.24132546167666,
-    "minimumTerrainClearance": 5.193514591368585,
+    "maximumOrientationStep": 3.0954275393128765,
+    "maximumPositionStep": 8.54414312874966,
+    "minimumTerrainClearance": 5.138716312953967,
     "bearingRanges": {
-      "w0": 22.48737710655966,
-      "w1": 33.30483862244518,
-      "w2": 0.9990762518250151,
-      "w3": 40.91836700375503,
-      "w4": 8.870590582439407,
-      "w5": 57.61011677917208,
-      "w6": 20.243563277115555,
-      "w7": 15.69200707134548,
-      "w8": 60.07844706968647,
-      "w9": 11.267038271154165,
-      "w10": 20.204500459649356
+      "w0": 18.73742447696805,
+      "w1": 21.665353492595273,
+      "w2": 5.586322516590941,
+      "w3": 50.900538572611886,
+      "w4": 14.481113962623793,
+      "w5": 38.6447701553552,
+      "w6": 18.265010598019796,
+      "w7": 18.4095680495695,
+      "w8": 34.14479666832839,
+      "w9": 23.166674423533056,
+      "w10": 17.292479949788838
     },
     "repeatedOrbits": false
   },
-  "cameraTraceSha256": "a952c22d5f19fe8fcda19d8906285ad222c87ceb42c1ce242d88886e68dfe439",
-  "renderAssembly": "Full deterministic export",
+  "cameraTraceSha256": "264d824195372ab4effdb3abc905cb5b8b5e50c4148980ec0ba57b5e01ecedb6",
+  "renderAssembly": {
+    "nativeRender": {
+      "sourceCommit": "4ac0d445850913588f09598529ab0554d86e0e95",
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "frames": 2402,
+      "masterSha256": "6f49e4abd3757d1aea521c490e368d8536c06ea8684718f3ade04af5b103835f",
+      "masterBytes": 105384895
+    },
+    "distributionEncode": {
+      "codec": "libx264",
+      "preset": "slow",
+      "crf": 18,
+      "resized": false,
+      "purpose": "Efficient full-resolution delivery below the Git file-size limit after release asset upload failed",
+      "additionalLossyGeneration": true,
+      "ssimAllVersusRenderMaster": 0.992949,
+      "comparedFrames": 2402
+    }
+  },
   "captions": {
     "count": 47,
     "language": "English",
@@ -773,18 +1041,27 @@
     "modern parking lot"
   ],
   "world": "One continuous World War Two airfield plain: runway, range, lab, hangar, pad and the modern parking lot share a single heightfield; the camera travels one-way between them with no rolling or pendulum moves.",
-  "reviewRevision": "First delivery: captions-only overlay, one-way professional rails (no roll, no pendulum), 1.15x delivery speed, external CC0 foley bed.",
+  "reviewRevision": "World and direction overhaul: native 1080x1920, bounded foothill skyline, vertex-coloured terrain, focus-following soft shadows, open wire cages, rebuilt feathered pigeons, unobstructed target screen, 64 trees, 6 aircraft, 11 cast, 7 lot cars, richer laboratory / hangar / launch / office sets, tighter portrait rails. Electronics-sentence camera re-staged north of the hangar, sentence-length eyeline hold, detailed analog cabinet and visible cancellation stamp. Original voice and foley retained.",
   "worldStatistics": {
     "worldWidthMeters": 3000,
     "sharedLandAndSeabed": true,
     "runwayLengthMeters": 560,
     "rangeRadiusMeters": 30,
-    "huts": 0,
-    "cast": 5,
+    "groundSegments": 40000,
+    "dressingTrees": 64,
+    "extraAircraft": 3,
+    "extraCars": 5,
+    "perimeterFenceMeters": 1144,
+    "staticDressingBatches": 32,
+    "grassTufts": 2987,
+    "landscapeStones": 320,
+    "workshopPracticalLamps": 3,
+    "huts": 3,
+    "cast": 11,
     "pigeonCompartments": 3,
     "trainingCages": 3,
-    "parkedAircraft": 3,
-    "lotCars": 3,
+    "parkedAircraft": 6,
+    "lotCars": 7,
     "worldSets": 7,
     "repeatedOrbitController": false
   },
@@ -795,28 +1072,32 @@
     "checks": "All 2762 authored narration-time poses (2402 delivered frames at 1.15x), complete encoded-file decode and representative visual samples"
   },
   "sourceSha256": {
-    "index.html": "2d761467cfb9617de55716d154289f3c0a2b13b1c33abeb6912f4e1ae69a28dd",
+    "index.html": "fcf46303525c0d54f8ab5abd43935c8a91ebbdf5d5a52dddad36ee9aeeb17426",
     "speed.js": "b8690910dd4fe98cb875a4051cb0745cd59f346083846784a4dbe40a922f7e2e",
     "script.txt": "7df8784a84243c7697b15a6f93fffc837b0ff86b72e4223c7c5b7c3f66478375",
     "narration.json": "f39ff4b44cf27ff0049802dffd7969acc812a4bfbe1202cfc652175bebffbacf",
-    "world.js": "9a461b33a1d52ff970188b831852f9ebc1e89d1d0f43af658b3978d9bc92232e",
-    "film.js": "8c6c7eacc0f1d1ee12486e4f9e6b8304da50e56de59962bc62bb16a9769d8840",
-    "environment/geography.js": "e9408b72c6a050c68750112e5c20ad902b91c56454906e88485115114d07b445",
-    "environment/atmosphere.js": "557efa245a9fd89acd4da0a459377ded986518cc23ae3115401b8b6ce28a55ca",
-    "environment/props.js": "70e3269cc25d9d8fe38eebe151bafaabd08f916bb92b95299b327bebf3fccdfd",
+    "world.js": "d72c51610bdf6256f9871bd1219baef1bed8103b8d8c5948c846b2677345724b",
+    "film.js": "c46273e19d61084c21310f00a314173ac9805cfe495cf978e53bc24adf7bf632",
+    "environment/geography.js": "f3771a73b8b70cb2c588628d6fb7b0e1cbe41eb03a52b7e40621727b5dfb7a93",
+    "environment/atmosphere.js": "74a5f0a3b1b4d5a6176333af91b6c8378d9473cc154d6b64eb188c6957c1d8f6",
+    "environment/props.js": "926a0c2efd68e910b733c5b0ab04ce56ab8709e590f1ba08c0d7d13507051cea",
+    "environment/set-dressing.js": "fd46f61e313465427967ae0060f28712ba0365554c6849cdd5d8e344beaa20c8",
+    "environment/surfaces.js": "d360f857877ab37a028bd1fd4e0d6ad3275ec945f978251456a3fcbab0a517f8",
+    "environment/landscape-detail.js": "10a6d74291cb290062b46bb4626c7db31c690847b7847b2c2eb730dfd73978c0",
     "direction/timing.js": "d88f1fbe20e12ebc479a5d21fbb304c01548556ee99dd3f96e12c599ce59e346",
-    "direction/choreography.js": "b9b52a079e23e4eaf2e0b9d7618d28cbf580e1aab711a26b742b8c89de5aa0db",
-    "direction/camera.js": "302a74d230ea3daa3029a48bc2168fb2bd0fe78d867c37a04f0bd3018d552151",
+    "direction/choreography.js": "a1f662ea1a31a48a2abcc06908e582f4304011337322725bf5d7e9bb134407f0",
+    "direction/camera.js": "4c1fc33d7a74b94aa12bbefb80f9ca6763fce3f327958e7597263c3a07584d2f",
     "direction/math.js": "217874bc9d3ac4cd96e4fd2595ec6f9cd0398308bcee86263ea8a4a53761e5c6",
     "direction/motion.js": "27b5bf279d4dd770f0663823796f0ca68c0108788c5e28ef5475a7ac6df7e948",
     "ui/overlay.js": "c30ea7402136d609a9147916e7f88d99058218b58c70de7d08dfd7c75691182c",
     "tools/prepare_audio.py": "6cc046410f22a2f73acda3f48286a602f51c22b4128b3e423cba687eef349c12",
-    "tools/render.mjs": "1078f74d77e2933dea8e31946d301e109004c271eb696c1f6b6d03cb5997f4d1",
-    "tools/finish.py": "0c6e6bd69071008c3310f7cbfd5b2b544b8eaff737ffac3087e7b768b0252fd7",
+    "tools/render.mjs": "76b46312c806350931e2aedf0abb6cf693d81ce65c513db67f5600f65306d492",
+    "tools/finish.py": "d5321317b98cbf56389f467450e9878401b8bc5ee74cf526bcc91e8f12afa930",
     "tools/mix_foley.py": "d2aaa127731ed6ac5d70669779b96e95c77fcca37a82dd520941e2fbd6683beb",
-    "tests/production.test.mjs": "696fda74b2f20f8e571b73baef9a38de869eff7f1eff0a42292b059f47dca6eb",
-    "tests/browser.mjs": "8ba59e404699cfc991d1431e569518c4d84f40bc05a4150936d2e161aecc9a29",
-    "assets/drawing.js": "e748b14b3d7688c46777481a362d9f5957c077c01df91c88661886bd2cb19841",
+    "tests/production.test.mjs": "f92f9c0409dd5cbadb12f4ca42c7230c4ed0adeb15f4a3f837ba7124b726e521",
+    "tests/browser.mjs": "9cb8920c0e40643b090bc173dbfd534294aa8ad591d86204c4ca26ecfce6362d",
+    "tests/visibility.mjs": "d65310adf06da35a89bbfe553150f1e95f5017dcab0587ae8c669cf9f830142c",
+    "assets/drawing.js": "c27c6079c9e3916a3d6689ed9013a521eba58574d317751dbf1884cea69b914b",
     "audio/takes.json": "1bbc4fe9a493325aeaddc0f3d428b2d684329a75f10954dd252973b2c52ff506",
     "audio/amplitude.json": "ff822701e75fa9e3d68ec3e7ebab3f81d3608fc3e211895ecd3cf47bd4abaec4",
     "audio/foley.json": "a38c09bb018cfece5eca7d17f37fadfb6a32f93af798742249c3180c612b7bf8"

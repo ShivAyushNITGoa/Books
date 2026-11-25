@@ -56,6 +56,7 @@ def main():
     for t,x,y,w,h,pred,need,name in [
             (6,130,280,110,70,'olive',250,'pigeon missile on the hook flight'),
             (58,228,295,44,32,'teal',200,'nose-cone target screen'),
+            (99.5,218,300,70,62,'redstamp',120,'cancellation mark at the corrected electronics passage'),
             (110,140,215,85,110,'duskpigeon',500,'parking-lot pigeon')]:
         vt=t/SPEED
         image=subprocess.run([FF,'-v','error','-ss',str(vt),'-i',str(part),'-frames:v','1',
@@ -66,6 +67,7 @@ def main():
             for xx in range(x,x+w):
                 i=(yy*360+xx)*3;r,g,b=image[i:i+3]
                 if pred=='teal':visible+=int(g>200 and b>185 and g-r>60)
+                elif pred=='redstamp':visible+=int(r>110 and r>g*1.4 and r>b*1.4)
                 elif pred=='olive':
                     gb,gr=g-b,g-r
                     visible+=int(r+g+b<500 and 15<gb<55 and 4<gr<48 and r>50)
@@ -79,10 +81,10 @@ def main():
     if abs(float(levels['input_i'])+16)>1 or float(levels['input_tp'])>-.5:raise ValueError('Voice levels out of bounds')
     os.replace(part,final)
     run('-y','-v','error','-ss',str(58/SPEED),'-i',final,'-frames:v','1',P/'delivery/poster.jpg')
-    times=[t/SPEED for t in [0,4,8,12,16,19,24,27,31,36,41,45,49,53,58,62,67,71,75,78,83,87,91,96,99,104,107,110,113]]
+    times=[t/SPEED for t in [0,4,8,12,16,19,24,27,31,36,41,45,49,53,58,62,67,71,75,78,83,87,91,96,99,99.5,100.3,105.4,107,110,113]]
     for i,t in enumerate(times):
         run('-y','-v','error','-ss',t,'-i',final,'-frames:v','1','-vf','scale=270:480',output/f'final-review-{i:02d}.jpg')
-    run('-y','-v','error','-pattern_type','glob','-i',str(output/'final-review-*.jpg'),'-vf','tile=7x4','-frames:v','1',output/'final-contact-sheet.jpg')
+    run('-y','-v','error','-pattern_type','glob','-i',str(output/'final-review-*.jpg'),'-vf','tile=7x5','-frames:v','1',output/'final-contact-sheet.jpg')
     sources=[p for p in P.rglob('*') if p.is_file() and p.suffix in {'.js','.mjs','.py','.html','.txt','.json'} and 'delivery' not in p.parts]
     manifest={
         'file':final.name,'sha256':digest(final),'bytes':final.stat().st_size,
@@ -101,7 +103,7 @@ def main():
         'scientificScope':'Stylised retelling of the historical Project Pigeon (Skinner, 1944). The nose-cone cutaway and signal lines are explanatory illustrations, not blueprints or measured performance.',
         'environments':['airfield runway and hangars','bombing range','Skinner training lab and cages','exhibition hangar nose-cone cutaway','three pigeon compartments','engineer desk','launch-pad demonstration','cancellation corner','modern parking lot'],
         'world':'One continuous World War Two airfield plain: runway, range, lab, hangar, pad and the modern parking lot share a single heightfield; the camera travels one-way between them with no rolling or pendulum moves.',
-        'reviewRevision':'World and direction overhaul: native 1080x1920, bounded foothill skyline, vertex-coloured terrain, focus-following soft shadows, open wire cages, rebuilt feathered pigeons, unobstructed target screen, 64 trees, 6 aircraft, 11 cast, 7 lot cars, richer laboratory / hangar / launch / office sets, tighter portrait rails. Original voice and foley retained.',
+        'reviewRevision':'World and direction overhaul: native 1080x1920, bounded foothill skyline, vertex-coloured terrain, focus-following soft shadows, open wire cages, rebuilt feathered pigeons, unobstructed target screen, 64 trees, 6 aircraft, 11 cast, 7 lot cars, richer laboratory / hangar / launch / office sets, tighter portrait rails. Electronics-sentence camera re-staged north of the hangar, sentence-length eyeline hold, detailed analog cabinet and visible cancellation stamp. Original voice and foley retained.',
         'worldStatistics':json.loads((output/'browser-test.json').read_text())['stats'] if (output/'browser-test.json').exists() else None,
         'reviewLimits':{'manualAudioListening':False,'everyFramePerceptuallyReviewed':False,'referenceParityClaimed':False,'checks':f'All {n["frames"]} authored narration-time poses ({expected_frames} delivered frames at {SPEED}x), complete encoded-file decode and representative visual samples'},
         'sourceSha256':{str(p.relative_to(P)):digest(p) for p in sources},
