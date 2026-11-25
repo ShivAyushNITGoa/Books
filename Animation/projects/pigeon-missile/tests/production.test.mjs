@@ -4,6 +4,7 @@ import {readFileSync, existsSync} from 'node:fs';
 import * as T from '../../../engine/vendor/three.module.js';
 import {stateAt, KEYS, DURATION, FPS, CHAPTERS, BEARING_WINDOWS} from '../direction/choreography.js';
 import {setCamera, focusPoints, projectedEnvelope} from '../direction/camera.js';
+import {conformRect, conformDisc} from '../environment/props.js';
 import {heightAt, SETS, SOLIDS} from '../environment/geography.js';
 const file = name => new URL('../' + name, import.meta.url);
 const narration = JSON.parse(readFileSync(file('narration.json'), 'utf8'));
@@ -163,4 +164,41 @@ test('1.15x delivery speed is wired through player, renderer and finalizer', asy
   const overlay = readFileSync(file('ui/overlay.js'), 'utf8');
   assert.match(overlay, /isActive \? '#ffd97a'/);
   assert.match(overlay, /const spans = weights\.map/);
+});
+
+
+test('surface meshes are placed at their authored world coordinates, not the origin', () => {
+  for (const [geometry,x,z] of [
+    [conformRect(-230,260,560,44),-230,260],
+    [conformRect(515,515,84,64),515,515],
+    [conformDisc(450,-50,30),450,-50],
+  ]) {
+    geometry.computeBoundingBox(); const center=new T.Vector3();geometry.boundingBox.getCenter(center);
+    assert.ok(Math.abs(center.x-x)<.001 && Math.abs(center.z-z)<.001);
+    const pos=geometry.attributes.position;
+    for(let i=0;i<pos.count;i++)assert.ok(Math.abs(pos.getY(i)-heightAt(pos.getX(i),pos.getZ(i)))<.5);
+    geometry.dispose();
+  }
+});
+
+test('foothills leave a skyline instead of enclosing the camera in a mountain bowl', () => {
+  for(const [x,z] of [[1700,1700],[-1700,1700],[1700,-1700],[-1700,-1700]])
+    assert.ok(heightAt(x,z)<180);
+});
+
+test('native Full HD delivery is the renderer and finalizer default', () => {
+  const render=readFileSync(file('tools/render.mjs'),'utf8');
+  const finish=readFileSync(file('tools/finish.py'),'utf8');
+  assert.match(render,/Number\(o.width\|\|1080\)/);
+  assert.match(finish,/'1080x1920'/);assert.match(finish,/'width':1080,'height':1920/);
+});
+
+
+test('filtered camera keeps the horizon level throughout the full take', () => {
+  const camera=new T.PerspectiveCamera(46,9/16,.15,13000);
+  for(let t=0;t<DURATION;t+=1/24){
+    setCamera(camera,stateAt(t));
+    const right=new T.Vector3(1,0,0).applyQuaternion(camera.quaternion);
+    assert.ok(Math.abs(right.y)<.0001,`unintended camera roll at ${t}: ${right.y}`);
+  }
 });

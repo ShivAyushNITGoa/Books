@@ -40,6 +40,10 @@
     }
     button:focus-visible, input:focus-visible { outline: 3px solid #ffb36c; }
     input { flex: 1; min-width: 40px; accent-color: #eb9150; }
+    .review-controls { display: flex; gap: 12px; padding: 10px 12px; background: #20343c; }
+    .review-controls label { display: grid; gap: 5px; flex: 1; color: #b5cbc3; font-size: 11px; }
+    select { min-width: 0; width: 100%; color: #ecedd8; background: #182a32; border: 1px solid #526c72; border-radius: 5px; padding: 7px 5px; }
+    select:focus-visible { outline: 3px solid #ffb36c; }
     small { display: block; padding: 10px; color: #b5cbc3; line-height: 1.5; }
   </style>
 </head>
@@ -52,6 +56,24 @@
       <button id="cc" type="button" aria-label="Toggle English captions">CC</button>
       <span id="clock">0:00</span>
     </nav>
+    <div class="review-controls" aria-label="Preview review controls">
+      <label>Inspect a scene
+        <select id="shot" aria-label="Jump to a scene">
+          <option value="0">Opening flight</option><option value="18">Bombing range</option>
+          <option value="26">Laboratory exterior</option><option value="36">Training close-up</option>
+          <option value="51">Guidance screen</option><option value="70">Three pigeon bays</option>
+          <option value="78">Engineer desk</option><option value="88">Demonstration flight</option>
+          <option value="98">Cancellation desk</option><option value="105">Parking lot</option>
+          <option value="110">Hero pigeon</option>
+        </select>
+      </label>
+      <label>Picture quality
+        <select id="quality" aria-label="Preview resolution">
+          <option value="540">540p · lighter</option><option value="720">720p · balanced</option>
+          <option value="1080">1080p · Full HD</option>
+        </select>
+      </label>
+    </div>
     <small>Full supplied script · Energetic male narrator at 1.15× · No rolling or pendulum cameras<br>The nose-cone cutaway and signal lines are explanatory illustrations, not blueprints.</small>
     <audio id="vo" src="delivery/voiceover.flac" preload="auto"></audio>
   </main>

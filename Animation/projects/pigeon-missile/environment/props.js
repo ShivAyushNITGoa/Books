@@ -1,6 +1,7 @@
 import * as T from '../../../engine/vendor/three.module.js';
 import {hash, ramp} from '../direction/math.js';
 import {heightAt, SETS} from './geography.js';
+import {surface} from './surfaces.js';
 import {missilePath1, demoPath} from '../direction/choreography.js';
 
 const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -9,25 +10,25 @@ const own = (color, opts = {}) => new T.MeshPhongMaterial({color, shininess: 14,
 
 /* ---------------------------------------------------------------- helpers */
 
-function conformRect(x, z, w, d, seg = 24, lift = 0.2) {
+export function conformRect(x, z, w, d, seg = 24, lift = 0.2) {
   const g = new T.PlaneGeometry(w, d, seg, Math.max(4, Math.round(seg * d / w)));
   g.rotateX(-Math.PI / 2);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const wx = x + p.getX(i), wz = z + p.getZ(i);
-    p.setY(i, heightAt(wx, wz) + lift);
+    p.setXYZ(i, wx, heightAt(wx, wz) + lift, wz);
   }
   g.computeVertexNormals();
   return g;
 }
 
-function conformDisc(x, z, r, lift = 0.22) {
+export function conformDisc(x, z, r, lift = 0.22) {
   const g = new T.CircleGeometry(r, 40);
   g.rotateX(-Math.PI / 2);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const wx = x + p.getX(i), wz = z + p.getZ(i);
-    p.setY(i, heightAt(wx, wz) + lift);
+    p.setXYZ(i, wx, heightAt(wx, wz) + lift, wz);
   }
   g.computeVertexNormals();
   return g;
@@ -35,37 +36,48 @@ function conformDisc(x, z, r, lift = 0.22) {
 
 /** Grey city pigeon; returns {group, head} so callers can animate the peck. */
 export function makePigeon(k, scale = 1) {
-  const g = new T.Group();
-  const body = k.mesh(g, new T.SphereGeometry(1, 12, 10), k.material('#828b9a'), 0, 1.05, 0);
-  body.scale.set(0.62, 0.6, 0.95);
-  const head = new T.Group();
-  head.position.set(0, 1.62, -0.62);
-  g.add(head);
-  const skull = k.mesh(head, new T.SphereGeometry(0.34, 10, 8), k.material('#767f8e'), 0, 0, 0);
-  const beak = k.mesh(head, new T.ConeGeometry(0.1, 0.34, 6), k.material('#e8a865'), 0, -0.04, -0.36);
+  const g = new T.Group(); g.name = 'pigeon';
+  const body = k.ball(g, 0, 1.05, 0, .62, .65, .95, k.material('#828b9a'));
+  k.ball(g, 0, 1.47, -.4, .38, .55, .4, k.material('#547f7a'));
+  k.ball(g, 0, 1.67, -.5, .33, .22, .34, k.material('#726c8d'));
+  const head = new T.Group(); head.position.set(0, 1.82, -.62); g.add(head);
+  k.mesh(head, new T.SphereGeometry(.34, 20, 14), k.material('#767f8e'));
+  const beak = k.mesh(head, new T.ConeGeometry(.09, .4, 10), k.material('#b8aa8d'), 0, -.04, -.36);
   beak.rotation.x = -Math.PI / 2;
-  for (const sx of [-1, 1]) k.mesh(head, new T.SphereGeometry(0.05, 6, 6), k.material('#20242a'), sx * 0.16, 0.06, -0.24);
-  const tail = k.box(g, 0, 1.0, 0.95, 0.5, 0.14, 0.85, k.material('#6d7686'));
-  tail.rotation.x = 0.35;
-  for (const sx of [-1, 1]) {
-    const wing = k.box(g, sx * 0.5, 1.1, 0.05, 0.16, 0.5, 1.1, k.material('#6d7686'));
-    wing.rotation.z = sx * 0.18;
+  k.ball(head,0,.03,-.32,.1,.06,.13,k.material('#d7d7c7'));
+  for (const sx of [-1,1]) {
+    k.ball(head,sx*.25,.07,-.15,.08,.08,.05,k.material('#cb8b39'));
+    k.ball(head,sx*.284,.07,-.17,.033,.043,.033,k.material('#111a20'));
   }
-  for (const sx of [-1, 1]) k.box(g, sx * 0.2, 0.28, 0, 0.08, 0.55, 0.08, k.material('#c96f4a'));
+  const tail=k.box(g,0,.98,1.02,.52,.13,.9,k.material('#536070'));tail.rotation.x=.28;
+  const wings=[];
+  for(const sx of [-1,1]) {
+    const wing=new T.Group();wing.position.set(sx*.48,1.18,.07);g.add(wing);
+    const feather=k.ball(wing,0,0,.06,.18,.45,.77,k.material('#9ba4ae'));
+    feather.rotation.x=-.22;
+    for(const z of [.15,.42])k.box(wing,sx*.13,0,z,.07,.57,.12,k.material('#3e4b5d'));
+    wing.rotation.z=sx*.18;wings.push(wing);
+    k.rod(g,[sx*.2,.6,.05],[sx*.2,.13,-.06],.045,k.material('#b86858'));
+    for(let toe=-1;toe<=1;toe++)k.rod(g,[sx*.2,.12,-.06],[sx*.2+toe*.1,.1,-.34],.025,k.material('#c87861'));
+  }
   g.scale.setScalar(scale);
-  return {group: g, head, wings: [g.children[3], g.children[4]]};
+  return {group:g, head, wings};
 }
 
 /** V-1-shaped pilotless missile with a glowing glass nose (a pigeon inside). */
 function makeMissile(k) {
-  const g = new T.Group();
-  const body = k.mesh(g, new T.CapsuleGeometry(1.9, 15, 6, 12), k.material('#5e6a55'), 0, 0, 0);
+  const g = new T.Group(); g.name = 'missile';
+  const body = k.mesh(g, new T.CapsuleGeometry(1.9, 15, 8, 20), k.material('#5e6a55'), 1, 0, 0);
   body.rotation.z = Math.PI / 2;
-  const dome = k.mesh(g, new T.SphereGeometry(2.1, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), own('#bfe3dd', {transparent: true, opacity: 0.55}), -9.6, 0, 0);
-  dome.rotation.z = -Math.PI / 2;
-  const glow = k.mesh(g, new T.SphereGeometry(1.1, 10, 8), own('#ffd97a', {emissive: new T.Color('#ffd97a')}), -9.2, 0, 0);
-  const bird = makePigeon(k, 0.5); bird.group.position.set(-9.0, -0.7, 0); bird.group.rotation.y = Math.PI / 2;
+  const dome = k.mesh(g, new T.SphereGeometry(2.1, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), own('#bfe3dd', {transparent: true, opacity: 0.38, depthWrite: false}), -8.2, 0, 0);
+  dome.rotation.z = Math.PI / 2;
+  const glow = k.mesh(g, new T.SphereGeometry(1.1, 10, 8), own('#ffd97a', {emissive: new T.Color('#ffd97a'), transparent: true, opacity: .12, depthWrite: false}), -9.2, 0, 0);
+  const bird = makePigeon(k, 0.9); bird.group.position.set(-9.5, -1.0, 0); bird.group.rotation.y = Math.PI / 2;
   g.add(bird.group);
+  for (const x of [-6, 3.5, 7]) {
+    const band=k.mesh(g,new T.TorusGeometry(1.92,.045,6,32),k.material('#a3ab98'),x,0,0);
+    band.rotation.y=Math.PI/2;
+  }
   const wing = k.box(g, 0.5, -0.2, 0, 5.5, 0.35, 13, k.material('#54604b'));
   const finV = k.box(g, 8.4, 1.8, 0, 3.2, 3.4, 0.35, k.material('#54604b'));
   const finH = k.box(g, 8.4, 0, 0, 3.2, 0.35, 5.4, k.material('#54604b'));
@@ -78,7 +90,8 @@ function makeMissile(k) {
 export function buildAirfield(scene, k) {
   const group = new T.Group(); scene.add(group);
   const R = SETS.runway;
-  const strip = new T.Mesh(conformRect(R.x, R.z, R.length, R.width, 40, 0.25), k.material('#4d5158'));
+  const strip = new T.Mesh(conformRect(R.x, R.z, R.length, R.width, 40, 0.25), surface('asphalt', 36, 3));
+  strip.receiveShadow = true;
   strip.name = 'runway'; group.add(strip);
   for (let i = -8; i <= 8; i++) {
     const x = R.x + i * 32;
@@ -89,7 +102,7 @@ export function buildAirfield(scene, k) {
   for (const h of SETS.hangars) {
     const y = heightAt(h.x, h.z);
     if (h.w > 40) {
-      const shell = k.mesh(group, new T.CylinderGeometry(h.d / 2, h.d / 2, h.w, 18, 1, false, 0, Math.PI), k.material('#6d7765'), h.x, y, h.z);
+      const shell = k.mesh(group, new T.CylinderGeometry(h.d / 2, h.d / 2, h.w, 24, 1, false, 0, Math.PI), k.material('#6d7765'), h.x, y, h.z);
       shell.rotation.z = Math.PI / 2;
       shell.material.side = T.DoubleSide;
       k.box(group, h.x, y + 0.1, h.z - h.d / 2 + 0.4, h.w, h.h * 0.4, 0.8, k.material('#59634f'));
@@ -143,8 +156,8 @@ export function buildRange(scene, k) {
   const group = new T.Group(); scene.add(group);
   const R = SETS.range;
   const rings = [[30, '#d8d2c0'], [19, '#c8503c'], [9, '#d8d2c0'], [3.5, '#22262a']];
-  for (const [r, color] of rings) {
-    const disc = new T.Mesh(conformDisc(R.x, R.z, r, 0.3), k.material(color));
+  for (const [index, [r, color]] of rings.entries()) {
+    const disc = new T.Mesh(conformDisc(R.x, R.z, r, 0.3 + index * .025), k.material(color));
     group.add(disc);
   }
   // Miss markers: craters scattered NE of the bullseye
@@ -205,6 +218,8 @@ export function buildRange(scene, k) {
 export function buildLab(scene, k) {
   const group = new T.Group(); scene.add(group);
   const L = SETS.lab, y = heightAt(L.x, L.z);
+  const porchFloor=new T.Mesh(conformRect(L.x,L.z+12,56,14,30,.24),surface('timber',4,1));
+  porchFloor.receiveShadow=true;group.add(porchFloor);
   k.box(group, L.x, y + L.h / 2, L.z, L.w, L.h, L.d, k.material('#b9ad8f'));
   const roof = k.mesh(group, new T.ConeGeometry(L.w * 0.62, 6, 4), k.material('#7c6a52'), L.x, y + L.h + 2.8, L.z);
   roof.rotation.y = Math.PI / 4;
@@ -225,18 +240,25 @@ export function buildLab(scene, k) {
     const cx = L.x + 2 + (i - 1) * 18, cz = L.z + 12;
     const cy = heightAt(cx, cz) + 0.4;
     const cage = new T.Group(); cage.position.set(cx, cy, cz); group.add(cage);
-    // wire frame
-    for (const [ox, oz, w, d] of [[-3.4, 0, 0.25, 5], [3.4, 0, 0.25, 5], [0, -2.4, 7, 0.25], [0, 2.4, 7, 0.25]]) {
-      k.box(cage, ox, 3, oz, w, 6, d, k.material('#9aa2a6'));
+    cage.name = 'training-cage';
+    // Real open wire construction, not opaque six-metre side panels.
+    for(const x of [-3.4,3.4])for(const z of [-2.4,2.4])
+      k.rod(cage,[x,.3,z],[x,6,z],.085,k.material('#a5afb0'));
+    for(const yy of [.4,3,6]) {
+      for(const x of [-3.4,3.4])k.rod(cage,[x,yy,-2.4],[x,yy,2.4],.055,k.material('#a5afb0'));
+      for(const z of [-2.4,2.4])k.rod(cage,[-3.4,yy,z],[3.4,yy,z],.055,k.material('#a5afb0'));
     }
-    k.box(cage, 0, 6.1, 0, 7.2, 0.3, 5.2, k.material('#8b9296'));
+    for(let x=-2.8;x<3.3;x+=.7)for(const z of [-2.4,2.4])
+      k.rod(cage,[x,.4,z],[x,6,z],.018,k.material('#7d8b8c'));
+    k.box(cage,0,.25,0,7.2,.3,5.2,k.material('#68756a'));
+    k.box(cage,0,6.1,0,7.2,.18,5.2,k.material('#8b9296'));
     // target card at the back of the cage
     k.box(cage, 0, 3.4, -2.2, 3.6, 3.6, 0.2, k.material('#efe8d6'));
     k.mesh(cage, new T.CircleGeometry(1.2, 24), k.material('#c8503c'), 0, 3.4, -2.05);
     k.mesh(cage, new T.CircleGeometry(0.45, 18), k.material('#22262a'), 0, 3.4, -2.0);
     // perch + pigeon + seed bowl
     k.box(cage, 0, 1.1, 0.6, 5, 0.25, 0.3, k.material('#8a6f4c'));
-    const p = makePigeon(k, 0.75);
+    const p = makePigeon(k, 1.15);
     p.group.position.set(0, 1.2, 0.6);
     p.group.rotation.y = Math.PI; // facing the card
     cage.add(p.group);
@@ -262,16 +284,18 @@ export function buildLab(scene, k) {
 export function buildHangar(scene, k) {
   const group = new T.Group(); scene.add(group);
   const H = SETS.hangar, y = heightAt(H.x, H.z);
+  const apron=new T.Mesh(conformRect(H.x,H.z-5,65,60,32,.24),surface('concrete',3,3));
+  apron.receiveShadow=true;group.add(apron);
   // Walls: back (south), sides; north face open for the cutaway view
   k.box(group, H.x, y + 5, H.z + H.d / 2, H.w, 10, 1.4, k.material('#87907a'));
   k.box(group, H.x - H.w / 2, y + 5, H.z, 1.4, 10, H.d, k.material('#7d8671'));
   k.box(group, H.x + H.w / 2, y + 5, H.z, 1.4, 10, H.d, k.material('#7d8671'));
-  const roof = k.mesh(group, new T.CylinderGeometry(H.d / 2 + 1, H.d / 2 + 1, H.w, 16, 1, false, 0, Math.PI), k.material('#69735f'), H.x, y + 10, H.z);
+  const roof = k.mesh(group, new T.CylinderGeometry(H.d / 2 + 1, H.d / 2 + 1, H.w, 28, 1, false, 0, Math.PI), k.material('#69735f'), H.x, y + 10, H.z);
   roof.rotation.z = Math.PI / 2; roof.material.side = T.DoubleSide;
   // Nose-cone cutaway exhibit (BackSide shell = looks sliced from the north)
   const C = SETS.cone, cy = y + C.y;
   const shellMat = own('#98a19a', {side: T.BackSide});
-  const shell = k.mesh(group, new T.ConeGeometry(5.6, 27, 22, 1, true), shellMat, C.x, cy, C.z);
+  const shell = k.mesh(group, new T.ConeGeometry(5.6, 27, 32, 1, true), shellMat, C.x, cy, C.z);
   shell.rotation.z = Math.PI / 2; // tip west
   // interior floor rail
   k.box(group, C.x + 1, cy - 4.4, C.z, 24, 0.5, 6.5, k.material('#5f6a63'));
@@ -279,14 +303,19 @@ export function buildHangar(scene, k) {
   // The screen faces NORTH toward the camera rail so the cutaway chapter sees
   // its glowing face the whole way through.
   const screen = k.mesh(group, new T.PlaneGeometry(5.4, 4.2), own('#2f8f85', {emissive: new T.Color('#2fd8c0')}), C.x - 8.2, cy + 0.4, C.z);
+  screen.name = 'guidance-screen';
   screen.rotation.y = Math.PI;
-  const frame = k.box(group, C.x - 8.4, cy + 0.4, C.z, 0.4, 5.2, 6.4, k.material('#455049'));
+  const frame = k.box(group, C.x - 8.2, cy + 0.4, C.z + .3, 6.4, 5.2, 0.4, k.material('#455049'));
+  // White target reticle sits just in front of the luminous screen.
+  const reticle=k.mesh(group,new T.TorusGeometry(.95,.035,6,40),own('#d9f6e9',{emissive:new T.Color('#b6e8cf')}),C.x-8.2,cy+.4,C.z-.025);
+  for(const [dx,dy,w,h] of [[0,0,2.8,.04],[0,0,.04,2.8]])
+    k.box(group,C.x-8.2+dx,cy+.4+dy,C.z-.03,w,h,.015,k.material('#d6e6cf'));
   // three pigeon compartments
   const birds = [];
   for (let i = 0; i < 3; i++) {
     const bx = C.x - 3.5 + i * 5.6;
     k.box(group, bx, cy - 3.9, C.z, 4.6, 0.4, 5.4, k.material('#6a756d'));
-    const p = makePigeon(k, 0.85);
+    const p = makePigeon(k, 1.25);
     p.group.position.set(bx, cy - 3.7, C.z);
     p.group.rotation.y = Math.PI / 2; // face the screen (west)
     group.add(p.group);
@@ -347,6 +376,13 @@ export function buildPad(scene, k) {
   const missile = makeMissile(k);
   missile.group.visible = false;
   group.add(missile.group);
+  // Layered, deterministic vapour wake: expands and fades with age. This
+  // follows the actual flight trajectory rather than hovering at the launch pad.
+  const wake=[];
+  for(let i=0;i<16;i++) {
+    const p=k.mesh(group,new T.SphereGeometry(1,10,8),own('#dde2d8',{transparent:true,opacity:.1,depthWrite:false}),0,-100,0);
+    p.castShadow=false;p.receiveShadow=false;wake.push(p);
+  }
   // The hook-flight pigeon missile that chases down the runway in chapters 1–2
   const hook = makeMissile(k);
   hook.group.visible = false;
@@ -371,6 +407,15 @@ export function buildPad(scene, k) {
         hook.group.lookAt(x2, y2, z2);
         hook.group.rotateY(-Math.PI / 2);
       }
+      wake.forEach((p,i)=>{
+        const active=hookFlying||(t>82.2&&t<94.6);p.visible=active;
+        if(!active)return;
+        const lag=.18+i*.12,at=t-lag;
+        const position=hookFlying?missilePath1(at):demoPath(at);
+        p.position.set(position[0]+9,position[1]-.3+Math.sin(i*2.4)*i*.09,position[2]+Math.cos(i*1.7)*i*.08);
+        p.scale.set(1+i*.15,.65+i*.11,.65+i*.11);
+        p.material.opacity=.22*(1-i/16);p.visible=at>(hookFlying?0:81.6);
+      });
       const flying = t > 81.4 && t < 94.6;
       missile.group.visible = flying;
       if (flying) {
@@ -428,9 +473,11 @@ export function buildCancel(scene, k) {
 export function buildLot(scene, k) {
   const group = new T.Group(); scene.add(group);
   const L = SETS.lot, y = heightAt(L.x, L.z);
+  const asphalt=new T.Mesh(conformRect(L.x,L.z,L.w+10,L.d+6,40,.25),surface('asphalt',8,6));
+  asphalt.receiveShadow=true;group.add(asphalt);
   // stall stripes
   for (let i = -3; i <= 3; i++) {
-    k.box(group, L.x + i * 11, y + 0.3, L.z, 0.5, 0.06, L.d - 8, k.material('#e7e3d4'));
+    group.add(new T.Mesh(conformRect(L.x+i*11,L.z,.5,L.d-8,2,.34),k.material('#e7e3d4')));
   }
   // cars
   const car = (x, z, rot, body) => {
@@ -450,8 +497,14 @@ export function buildLot(scene, k) {
   const px = L.x - 32, pz = L.z - 26, py = heightAt(px, pz);
   k.mesh(group, new T.CylinderGeometry(0.3, 0.4, 14, 8), k.material('#8f949b'), px, py + 7, pz);
   const lamp = k.box(group, px + 1.4, py + 14, pz, 2.6, 0.7, 1.4, own('#dfe3e6', {emissive: new T.Color('#ffe9b0')}));
+  for (const [ox, oz, size] of [[-7, 4, .9], [8, -5, 1], [-12, -7, .8], [5, 9, .85]]) {
+    const p = makePigeon(k, size);
+    p.group.position.set(L.x + ox, heightAt(L.x + ox, L.z + oz) + .3, L.z + oz);
+    p.group.rotation.y = ox * .3; group.add(p.group);
+  }
   // hero pigeon + seeds
-  const hero = makePigeon(k, 1.5);
+  const hero = makePigeon(k, 1.8);
+  hero.group.name = 'hero-pigeon';
   hero.group.position.set(SETS.pigeon.x, y + 0.3, SETS.pigeon.z);
   hero.group.rotation.y = -2.5;
   group.add(hero.group);
@@ -483,7 +536,7 @@ export function buildLot(scene, k) {
 export function buildFlock(scene, k) {
   const group = new T.Group(); scene.add(group);
   const birds = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 14; i++) {
     const p = makePigeon(k, 1.1 + hash(i, 61) * 0.5);
     group.add(p.group);
     birds.push({g: p.group, wings: p.wings, lane: i, phase: hash(i, 62) * Math.PI * 2});

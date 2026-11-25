@@ -22,6 +22,9 @@ export function drawingKit() {
   function mesh(parent, geometry, mat, x = 0, y = 0, z = 0, scale = [1, 1, 1]) {
     const object = new T.Mesh(geometry, mat);
     object.position.set(x, y, z); object.scale.set(...scale); parent.add(object);
+    // Every helper mesh casts and receives the key-light shadow (billboards,
+    // blob shadows and labels opt out right after creation).
+    object.castShadow = true; object.receiveShadow = true;
     return object;
   }
   const box = (p, x, y, z, w, h, d, m) => mesh(p, cube, m, x, y, z, [w, h, d]);
@@ -40,7 +43,7 @@ export function drawingKit() {
       c.fillText(text, 512, c.canvas.height / 2, 965);
     });
     const plane = mesh(parent, new T.PlaneGeometry(width, height), new T.MeshBasicMaterial({map: texture, side: T.DoubleSide}), x, y, z);
-    plane.rotation.y = yaw;
+    plane.rotation.y = yaw; plane.castShadow = false; plane.receiveShadow = false;
     return plane;
   }
   const M = Object.fromEntries(Object.entries({

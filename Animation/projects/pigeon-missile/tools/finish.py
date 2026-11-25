@@ -20,7 +20,7 @@ def picture_hash(p):
 def main():
     n=json.loads((P/'narration.json').read_text())
     output=R/'Animation/output/pigeon-missile'
-    clean=output/'pigeon-missile-clean-720p.mp4'
+    clean=output/'pigeon-missile-clean-1080p.mp4'
     trace=json.loads(clean.with_suffix('.camera.json').read_text())
     audit=json.loads(clean.with_suffix('.audit.json').read_text())
     if audit['issues'] or audit['settledBounds'] or audit['repeatedOrbits']:raise ValueError('Camera audit failed')
@@ -30,7 +30,7 @@ def main():
         if abs(f['time']-i*SPEED/n['fps'])>1e-5:raise ValueError('Non-contiguous camera trace')
         if not f['continuousTake'] or f['orbitController']:raise ValueError('Wrong camera rig')
         if not all(math.isfinite(v) for v in f['camera']+f['rotation']):raise ValueError('Nonfinite pose')
-    final=P/'delivery/pigeon-missile-narrated-720p.mp4'
+    final=P/'delivery/pigeon-missile-narrated-1080p.mp4'
     part=final.with_name('.pigeon-missile.part.mp4')
     foley=P/'audio/foley.flac'
     inputs=['-i',str(clean),'-i',str(P/'delivery/voiceover.flac')]
@@ -45,16 +45,18 @@ def main():
     probe=run('-i',part,'-map','0:v:0','-map','0:a:0','-xerror',
               '-vf','blackdetect=d=0.1:pix_th=0.025','-progress','pipe:1','-f','null','-')
     if int(re.findall(r'^frame=(\d+)$',probe.stdout,re.M)[-1])!=expected_frames:raise ValueError('Incorrect frame count')
-    if '720x1280' not in probe.stderr or '24 fps' not in probe.stderr:raise ValueError('Wrong picture dimensions/rate')
+    if '1080x1920' not in probe.stderr or '24 fps' not in probe.stderr:raise ValueError('Wrong picture dimensions/rate')
     if '48000 Hz, mono' not in probe.stderr or 'Audio: aac' not in probe.stderr:raise ValueError('Wrong audio stream')
     if 'black_start:' in probe.stderr:raise ValueError('Unexpected black interval')
     if picture_hash(part)!=picture_hash(clean):raise ValueError('Pictures changed in mux')
+    browser_review=json.loads((output/'browser-test.json').read_text())
+    if browser_review['errors'] or not browser_review.get('visibility'):raise ValueError('Browser visibility review missing or failed')
     feature_checks=[]
     # Rects are in the 360x640 probe space (frames are scaled before sampling).
     for t,x,y,w,h,pred,need,name in [
-            (6,100,260,160,120,'olive',12,'pigeon missile on the hook flight'),
-            (58,222,287,37,33,'teal',60,'nose-cone target screen'),
-            (110,130,250,100,100,'duskpigeon',80,'parking-lot pigeon')]:
+            (6,130,280,110,70,'olive',250,'pigeon missile on the hook flight'),
+            (58,228,295,44,32,'teal',200,'nose-cone target screen'),
+            (110,140,215,85,110,'duskpigeon',500,'parking-lot pigeon')]:
         vt=t/SPEED
         image=subprocess.run([FF,'-v','error','-ss',str(vt),'-i',str(part),'-frames:v','1',
                               '-vf','scale=360:640','-pix_fmt','rgb24','-f','rawvideo','-'],
@@ -86,10 +88,11 @@ def main():
         'file':final.name,'sha256':digest(final),'bytes':final.stat().st_size,
         'title':n['title'],'durationSeconds':round(n['duration']/SPEED,5),'frames':expected_frames,
         'speed':SPEED,'speedNote':('Picture and narration delivered at 1.0x; the 1.2x fast pace is baked into the voice-04 takes.' if SPEED==1.0 else f'Whole programme delivered at {SPEED}x: narration atempo={SPEED}, picture sampled every {SPEED} narration seconds per frame'),
-        'width':720,'height':1280,'fps':24,'videoCodec':'H.264','audioCodec':'AAC mono 48kHz',
+        'width':1080,'height':1920,'fps':24,'videoCodec':'H.264','audioCodec':'AAC mono 48kHz',
         'integratedLufs':float(levels['input_i']),'truePeakDbtp':float(levels['input_tp']),
         'fullFileDecode':'passed','unexpectedBlackIntervals':0,'pictureUnchangedDuringMux':True,
         'encodedFeatureChecks':feature_checks,
+        'depthTestedVisibilityChecks':browser_review['visibility'],
         'scriptWords':309,'scriptPreserved':True,'voice':'voice-04 (user-selected; whole programme delivered at 1.15x original pace)',
         'cameraAudit':audit,'cameraTraceSha256':digest(clean.with_suffix('.camera.json')),
         'renderAssembly':json.loads(clean.with_suffix('.assembly.json').read_text()) if clean.with_suffix('.assembly.json').exists() else 'Full deterministic export',
@@ -98,7 +101,7 @@ def main():
         'scientificScope':'Stylised retelling of the historical Project Pigeon (Skinner, 1944). The nose-cone cutaway and signal lines are explanatory illustrations, not blueprints or measured performance.',
         'environments':['airfield runway and hangars','bombing range','Skinner training lab and cages','exhibition hangar nose-cone cutaway','three pigeon compartments','engineer desk','launch-pad demonstration','cancellation corner','modern parking lot'],
         'world':'One continuous World War Two airfield plain: runway, range, lab, hangar, pad and the modern parking lot share a single heightfield; the camera travels one-way between them with no rolling or pendulum moves.',
-        'reviewRevision':'First delivery: captions-only overlay, one-way professional rails (no roll, no pendulum), 1.15x delivery speed, external CC0 foley bed.',
+        'reviewRevision':'World and direction overhaul: native 1080x1920, bounded foothill skyline, vertex-coloured terrain, focus-following soft shadows, open wire cages, rebuilt feathered pigeons, unobstructed target screen, 64 trees, 6 aircraft, 11 cast, 7 lot cars, richer laboratory / hangar / launch / office sets, tighter portrait rails. Original voice and foley retained.',
         'worldStatistics':json.loads((output/'browser-test.json').read_text())['stats'] if (output/'browser-test.json').exists() else None,
         'reviewLimits':{'manualAudioListening':False,'everyFramePerceptuallyReviewed':False,'referenceParityClaimed':False,'checks':f'All {n["frames"]} authored narration-time poses ({expected_frames} delivered frames at {SPEED}x), complete encoded-file decode and representative visual samples'},
         'sourceSha256':{str(p.relative_to(P)):digest(p) for p in sources},

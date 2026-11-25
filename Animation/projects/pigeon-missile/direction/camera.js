@@ -4,22 +4,22 @@ import {stateAt, DURATION, FOCUS_WINDOWS} from './choreography.js';
 const WIDTH = 720, HEIGHT = 1280, ASPECT = WIDTH / HEIGHT;
 const FPS = 24, RATE = 60;
 const TAN_Y = Math.tan(46 * Math.PI / 360), TAN_X = TAN_Y * ASPECT;
-// Portrait aspect makes the horizontal frame NARROW: a wide lake feature needs
+// Portrait aspect makes the horizontal frame NARROW: a wide scene feature needs
 // the camera much farther back than a landscape shot would. Sizes below are the
 // protected slice of each feature; the dolly pulls back until the slice fits.
 const FOCUS_SIZE = {
-  missile: [18, 8, 18],
-  range: [44, 6, 44],
-  lab: [34, 14, 26],
-  training: [15, 9, 10],
-  nosecone: [26, 12, 14],
-  signals: [24, 10, 12],
-  bays: [18, 10, 12],
-  engineer: [9, 9, 8],
-  demo: [24, 12, 24],
-  cancel: [13, 9, 9],
-  lot: [40, 14, 40],
-  pigeon: [5, 4, 5],
+  missile: [14, 7, 14],
+  range: [26, 5, 26],
+  lab: [30, 12, 22],
+  training: [5, 4, 4],
+  nosecone: [20, 10, 12],
+  signals: [20, 10, 12],
+  bays: [12, 6, 8],
+  engineer: [6, 6, 5],
+  demo: [18, 10, 18],
+  cancel: [6, 5, 6],
+  lot: [24, 10, 24],
+  pigeon: [4, 3.5, 4],
 };
 const FOVEDGE = 0.94;
 
@@ -84,12 +84,13 @@ for (let i = 0; i <= Math.ceil(DURATION * RATE); i++) {
   RAW.push({eye: state.eye.slice(), q, focus: state.focus, weight: state.focusWeight, kind: state.focusKind});
 }
 
-const SIGMA = 0.70, RADIUS = Math.ceil(SIGMA * RATE * 3);
-function gaussAt(getter, comps, index) {
+const SIGMA = 0.82, RADIUS = Math.ceil(SIGMA * RATE * 3);
+function gaussAt(getter, comps, index, sigma = SIGMA) {
+  const radius = Math.ceil(sigma * RATE * 3);
   let wsum = 0; const acc = new Array(comps).fill(0);
-  for (let j = -RADIUS; j <= RADIUS; j++) {
+  for (let j = -radius; j <= radius; j++) {
     const k = Math.max(0, Math.min(RAW.length - 1, index + j));
-    const w = Math.exp(-0.5 * (j / (SIGMA * RATE)) ** 2);
+    const w = Math.exp(-0.5 * (j / (sigma * RATE)) ** 2);
     const v = getter(RAW[k]);
     for (let c = 0; c < comps; c++) acc[c] += v[c] * w;
     wsum += w;
@@ -98,8 +99,13 @@ function gaussAt(getter, comps, index) {
 }
 const eyeTrack = RAW.map((_, i) => gaussAt(r => r.eye, 3, i));
 const quatTrack = RAW.map((_, i) => {
-  const s = gaussAt(r => [r.q.x, r.q.y, r.q.z, r.q.w], 4, i);
+  const s = gaussAt(r => [r.q.x, r.q.y, r.q.z, r.q.w], 4, i, 1.02);
   const q = new T.Quaternion(s[0], s[1], s[2], s[3]).normalize();
+  // Quaternion averaging may introduce roll even when every authored key is
+  // level. Reconstruct from the filtered direction and a fixed world up.
+  const forward = new T.Vector3(0, 0, -1).applyQuaternion(q);
+  const level = new T.Matrix4().lookAt(new T.Vector3(), forward, new T.Vector3(0, 1, 0));
+  q.setFromRotationMatrix(level);
   return [q.x, q.y, q.z, q.w];
 });
 // Full-fit portrait dolly, Gaussian-smoothed in time; the focus weight is
@@ -155,9 +161,11 @@ function sampleScalar(values, time) {
   return values[a] * (1 - u) + values[b] * u;
 }
 function sampleVec(values, time, comps) {
-  const out = [];
-  for (let c = 0; c < comps; c++) out.push(sampleScalar(values.map(v => v[c]), time));
-  return out;
+  // Interpolate the two neighbouring samples directly: no per-frame 7,000
+  // element allocations, which previously caused GC judder in live playback.
+  const index = Math.max(0, Math.min(values.length - 1, time * RATE));
+  const a = Math.floor(index), b = Math.min(values.length - 1, a + 1), u = index - a;
+  return Array.from({length: comps}, (_, c) => values[a][c] * (1-u) + values[b][c] * u);
 }
 
 export function setCamera(camera, state) {

@@ -38,7 +38,8 @@ function render(t) {
   const state = stateAt(time); setCamera(camera, state);
   const underwater = world.update(state, camera);
   renderer.render(scene, camera);
-  try { renderer.getContext().finish(); } catch (e) { /* no GL sync */ }
+  // drawImage synchronizes the WebGL canvas; an extra gl.finish() here stalls
+  // every animation frame and makes the live camera noticeably judder.
   ctx.drawImage(renderer.domElement, 0, 0, WIDTH, HEIGHT);
   drawOverlay(ctx, WIDTH, state, camera, narration, cc);
   window.frameInfo = telemetry(state, underwater);
@@ -107,6 +108,13 @@ function playback() {
     render(time);
   };
   document.querySelector('#cc').onclick = () => { cc = !cc; render(time); };
+  const shots=document.querySelector('#shot');
+  shots.onchange=()=>{time=Number(shots.value);audio.currentTime=time;render(time);};
+  const quality=document.querySelector('#quality');quality.value=String(WIDTH);
+  quality.onchange=()=>{
+    const url=new URL(location.href);url.searchParams.set('width',quality.value);
+    url.searchParams.set('t',String(time));location.assign(url);
+  };
   function tick() {
     if (!playing) return; render(audio.currentTime);
     if (audio.ended || time >= DURATION - 0.05) { playing = false; audio.pause(); button.textContent = 'Play'; }
@@ -121,11 +129,15 @@ async function init() {
     renderer.setSize(WIDTH, HEIGHT, false); renderer.setPixelRatio(1);
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.02;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
     world = buildWorld(scene);
     window.__dbg = {scene, camera, renderer, world};
     window.setT = render; window.setCaptions = enabled => { cc = enabled; render(time); };
     window.auditCamera = auditCamera; window.worldStats = world.stats; window.filmDuration = DURATION;
-    render(0); playback(); window.renderSafe = true;
+    const initialTime=Number(query.get('t')||0);
+    render(Number.isFinite(initialTime)?initialTime:0); playback();
+    document.querySelector('#vo').currentTime=time;
+    window.renderSafe = true;
   } catch (error) { window.renderError = error.stack; console.error(error); }
 }
 init();

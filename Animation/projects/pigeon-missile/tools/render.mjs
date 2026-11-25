@@ -11,10 +11,10 @@ import {formatSrt} from '../../../engine/project.js';
 import {SPEED} from '../speed.js';
 const {values:o}=parseArgs({options:Object.fromEntries(['out','width','fps','start','end','still','review','captions'].map(k=>[k,{type:'string'}]))});
 const timeline=JSON.parse(await readFile(path.join(ROOT,'projects/pigeon-missile/narration.json'),'utf8'));
-const width=Number(o.width||720),height=width*16/9,fps=Number(o.fps||24),start=Number(o.start||0),end=Number(o.end||timeline.duration),still=o.still==null?null:Number(o.still);
+const width=Number(o.width||1080),height=width*16/9,fps=Number(o.fps||24),start=Number(o.start||0),end=Number(o.end||timeline.duration),still=o.still==null?null:Number(o.still);
 if(!Number.isInteger(width)||width<180||width>2160||width%18!==0||!Number.isInteger(fps)||fps<1||fps>60||start<0||end>timeline.duration||end<=start||still!==null&&(!Number.isFinite(still)||still<0||still>timeline.duration))throw Error('Invalid output dimensions/timing; width must be divisible by 18 (e.g. 540, 720, 1080)');
-const file=path.resolve(ROOT,o.out||`output/pigeon-missile/${still===null?'pigeon-missile-clean-720p.mp4':'review.png'}`);if(!file.startsWith(path.join(ROOT,'output')+path.sep))throw Error('Render into Animation/output/');
-const temporary=file+`.${process.pid}.part${still===null?'.mp4':'.png'}`,web=await serve({port:0});let browser,encoder,done;
+const file=path.resolve(ROOT,o.out||`output/pigeon-missile/${still===null?'pigeon-missile-clean-1080p.mp4':'review.png'}`);if(!file.startsWith(path.join(ROOT,'output')+path.sep))throw Error('Render into Animation/output/');
+const temporary=file+`.${process.pid}.part${still===null?'.mp4':'.png'}`,web=await serve({port:0,host:'127.0.0.1'});let browser,encoder,done;
 try{
  const args=['--no-sandbox','--enable-unsafe-swiftshader'];if(process.env.CHROMIUM_PATH==='/tmp/chromium'||process.env.CHROMIUM_SINGLE_PROCESS==='1')args.push('--single-process','--no-zygote','--in-process-gpu','--use-gl=angle','--use-angle=swiftshader');
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args});const page=await browser.newPage();const browserErrors=[];page.on('pageerror',e=>browserErrors.push(e.message));page.on('console',m=>{if(m.type()==='error')browserErrors.push(m.text())});
