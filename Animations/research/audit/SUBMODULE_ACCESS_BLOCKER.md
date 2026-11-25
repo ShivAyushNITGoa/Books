@@ -31,3 +31,7 @@ Obtain authorized access to a declared origin, or an archive of one exact pinned
 5. Recompute progress; claim completion only for the verified reviewed scope. Platform/runtime/binary acceptance remains separately evidenced.
 
 This is a blocked part of the user's acceptance criteria, not a completed substitute submodule.
+
+## Rechecked during the additional 500-source-boundary batch
+
+On 2026-11-25, GitHub commit search for each of the five exact pins returned zero indexed matches ([queries/results](evidence/submodule-recheck-500.json)). Search-index absence does not prove origin/mirror absence. No direct blocked-host request, child download/inventory/review or new child completion occurred. Current complete source review count is 742; the source increase does not close any Blender gitlink.

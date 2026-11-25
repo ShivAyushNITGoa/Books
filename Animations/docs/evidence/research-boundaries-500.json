@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-25",
+  "scope": "Additional 500 Remotion source-boundary review; audit-only changes, no active rendering/planner code changes.",
+  "fullCheck": {
+    "command": "npm --prefix Animations run check",
+    "passed": true,
+    "javascriptTests": 93,
+    "pythonTests": 22,
+    "immutableHashes": 730,
+    "historicalExclusions": 282,
+    "curatedAssets": 2,
+    "researchLedger": true,
+    "researchBatchMetadata": true
+  },
+  "batchBytes": {
+    "passed": true,
+    "batch": "remotion-boundaries-500",
+    "files": 500,
+    "distinctBlobs": 493,
+    "sourceBytes": 189017,
+    "sourceClasses": {
+      "re-export-source": 45,
+      "constant-source": 20,
+      "implementation-source": 265,
+      "type-declaration-source": 29,
+      "test-source": 104,
+      "test-support": 4,
+      "fixture-source": 33
+    },
+    "cachedBytesVerified": true,
+    "limits": "Metadata consistency is not proof of review prose, source classification semantics, rights, runtime or submodule completion. Optional cache hashing proves only supplied bytes match pinned objects. No upstream execution."
+  },
+  "upstreamExecuted": false,
+  "browserAndPipelinesRerun": false,
+  "additionalSubmodulesCompleted": 0,
+  "limits": "Browser/pipeline evidence remains from preceding checkpoint. No upstream execution, media/TTS acquisition, license clearance, human creative/listening acceptance or requested additional child completion."
+}

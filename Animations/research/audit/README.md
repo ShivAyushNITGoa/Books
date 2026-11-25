@@ -15,8 +15,8 @@ Observed 2026-11-25. The original landscape study compared 30 repositories using
 | Asset paths excluded by extension policy | 13,248 | Original 13,244 plus 4 child assets; not visually reviewed |
 | Ordinary source/text entries | 54,190 | Includes implementation, manifests, lockfiles, generated text and docs |
 | Symlink blob targets | 42 | Need containment/target assessment, not execution/following |
-| Fully recorded semantic path reviews | 242 | Previous 142 plus 100 new Revideo TypeScript source/test/declaration paths |
-| Remaining source entries | 53,990 | Expanded source denominator 54,232 minus 242 reviewed |
+| Fully recorded semantic path reviews | 742 | Previous 242 plus 500 new Remotion source boundaries; classes disclosed separately |
+| Remaining source entries | 53,490 | Expanded source denominator 54,232 minus 742 reviewed |
 | Submodule references still unexpanded | 5 | 1 of the original 6 now expanded and text-scope complete |
 | Additional discovery-only repositories | 3 | Outside the original trees and coverage denominator |
 
@@ -32,7 +32,8 @@ The first bounded repository, [`iart-ai/motion-skills`](reviews/iart-ai--motion-
 - [`progress.json`](progress.json): generated coverage report; regenerate after review additions.
 - [`submodules.json`](submodules.json) and `submodule-inventories/*.jsonl`: explicit parent-commit/path/gitlink to complete pinned child-tree identities; original baseline is never rebuilt just to close a gitlink.
 - [Previous Revideo examples batch](REVIDEO_EXAMPLES_REVIEW.md): 100 records (97 child, 3 parent), exact method/counts and cross-file findings.
-- [New Revideo runtime batch](REVIDEO_RUNTIME_REVIEW.md): another 100 TypeScript source/test/declaration paths, 137,376 verified bytes and cross-file findings.
+- [500 Remotion source boundaries](REMOTION_BOUNDARIES_REVIEW.md): 493 distinct blobs / 189,017 verified bytes; implementation, wrapper, type, constant, test and fixture counts kept distinct. No upstream execution or additional completed child.
+- [Revideo runtime batch](REVIDEO_RUNTIME_REVIEW.md): another 100 TypeScript source/test/declaration paths, 137,376 verified bytes and cross-file findings.
 - [Additional submodule access blocker](SUBMODULE_ACCESS_BLOCKER.md): all five remaining origins outside the allowed network; no additional child falsely marked complete.
 - [`additional-discovery.json`](additional-discovery.json): three new candidates separated from inventoried/audited repositories.
 - [`audit.py`](audit.py): stdlib-only inventory builder and integrity/coverage verifier. Does not download or execute upstream files.

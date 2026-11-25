@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-25",
+  "checkpoint": "additional-500-source-files",
+  "method": "GitHub commit search for each exact remaining Blender gitlink SHA. Search index results are discovery only, not proof of original-host absence or child contents. Declared origins remain outside allowed outbound hosts.",
+  "queries": [
+    {
+      "path": "lib/linux_arm64",
+      "commit": "a430aec2e47b565acc15e7c879bb67980e732e93",
+      "searchStatus": "completed",
+      "totalCount": 0,
+      "incompleteResults": false,
+      "matches": []
+    },
+    {
+      "path": "lib/linux_x64",
+      "commit": "bd0e2baa6748315282b8b95749d421c4b2ed8b4c",
+      "searchStatus": "completed",
+      "totalCount": 0,
+      "incompleteResults": false,
+      "matches": []
+    },
+    {
+      "path": "lib/macos_arm64",
+      "commit": "3cc5e2a51c1f8d839b8fcdcd3ef3552950b37da5",
+      "searchStatus": "completed",
+      "totalCount": 0,
+      "incompleteResults": false,
+      "matches": []
+    },
+    {
+      "path": "lib/windows_arm64",
+      "commit": "41506a7eea58329f080a957b252b75b347e6eb23",
+      "searchStatus": "completed",
+      "totalCount": 0,
+      "incompleteResults": false,
+      "matches": []
+    },
+    {
+      "path": "lib/windows_x64",
+      "commit": "877c39f494ea17402a1d9ce8cc078bddb754cc74",
+      "searchStatus": "completed",
+      "totalCount": 0,
+      "incompleteResults": false,
+      "matches": []
+    }
+  ],
+  "submodulesCompletedThisCheckpoint": 0,
+  "originalOriginAccessAttempted": false,
+  "completionRequirement": "Authorized child bytes at exact gitlink revision with independently verified complete tree/blob identities. No substitution of unrelated mirror/default branch."
+}

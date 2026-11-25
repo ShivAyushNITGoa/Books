@@ -2,7 +2,15 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
-## Additional 100-source-file and script-only checkpoint
+## Additional 500-source-boundary checkpoint
+
+- Full `npm run check`: **93 JavaScript / 22 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**, now also running the research ledger and 500-batch metadata verifier. Six new Python test methods cover identity/count/class drift, duplicate/stale/unknown/empty inputs, missing/placeholder reviews, cache-byte corruption, path traversal/symlinks and honest submodule status.
+- [500-file static evidence](../research/audit/REMOTION_BOUNDARIES_REVIEW.md): **500 paths / 493 distinct blobs / 189,017 verified bytes**. Each full source text was read; source byte length, Git blob SHA1 and SHA256 rechecked with `review_batch.py --source-root`. Split: 265 implementation boundaries, 45 re-exports, 29 types, 20 constants, 104 test sources, 4 test support, 33 fixtures. No upstream execution, new Remotion adapter or acquired test media.
+- Ledger: **742 reviewed / 53,490 pending / 1 expanded / 5 unexpanded**, `allSourceReviewed: false`. Additional submodule acceptance is **not met**. [Exact-pin GitHub searches](../research/audit/evidence/submodule-recheck-500.json) returned no indexed match for each remaining child; blocked declared origins were not accessed. Search absence is not proof of mirror absence.
+- No active planner/render code changed in this batch. Existing browser/pipeline evidence below belongs to the earlier checkpoint and was **not rerun** for this documentation/audit-only change. No actual TTS, narration, alignment or listening acceptance is implied.
+- Metadata-only checks do not prove semantic prose, classification, original source reading, licensing or runtime safety. Optional byte hashing validates supplied cache content only. See the detailed report for known limits and source-local findings.
+
+## Previous additional 100-source-file and script-only checkpoint
 
 - Full `npm run check`: **93 JavaScript / 16 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Three new script-only planner/intent/handoff tests and two durable source-batch/submodule-blocker integrity tests.
 - [New pinned runtime review](../research/audit/REVIDEO_RUNTIME_REVIEW.md): **100 additional TypeScript source/test/declaration paths**, 100 distinct blobs, **137,376 verified bytes**; disjoint from the earlier examples checkpoint. Individual contracts/risks/reuse/hashes retained. Upstream tests/source were read, not executed; no copied engine implementation, service call or audio acquisition.

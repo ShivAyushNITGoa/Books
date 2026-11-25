@@ -1,5 +1,9 @@
 # Deep synthesis: building a better film from both codebases
 
+## New static evidence: Remotion boundaries
+
+The [500-file boundary review](../research/audit/REMOTION_BOUNDARIES_REVIEW.md) adds pinned per-file contracts/risks without installing another engine. Preserve exclusive temporary/output ownership, real cancellation, parsed URL origins, finite media bounds, distinct presentation/decode clocks and browser-state restoration. Types, wrappers, fixture names, codec-support probes and nonempty output files are not runtime or audiovisual acceptance. Existing provider-neutral script-only audio preparation remains advisory: generation, decode, measured alignment and listening still need execution and approval. No upstream license, model, voice consent or media rights are inferred from a test key. The additional child is still blocked; 53,490 source entries and five gitlinks remain pending.
+
 ## 1. What is actually different?
 
 Books is a collection of authored productions plus several evolving engines. 3D Video Studio is closer to a reusable shot-building kit with an explicit creative approval process. The important difference is not simply “one has better animation.” They optimize different levels of filmmaking.

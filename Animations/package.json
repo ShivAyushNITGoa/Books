@@ -13,10 +13,11 @@
     "test": "node --test tests/*.test.mjs",
     "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'",
     "verify:sources": "node tools/verify-sources.mjs",
-    "check": "npm test && npm run test:python && npm run verify:sources && npm run verify:assets",
+    "check": "npm test && npm run test:python && npm run verify:sources && npm run verify:assets && npm run verify:research",
     "demo": "node tools/animations.mjs serve examples/dimensional-demo --port 3333",
     "test:browser": "node tools/browser-smoke.mjs",
-    "verify:assets": "node tools/animations.mjs assets --verify"
+    "verify:assets": "node tools/animations.mjs assets --verify",
+    "verify:research": "python3 research/audit/audit.py verify && python3 research/audit/review_batch.py"
   },
   "dependencies": {
     "@fontsource/poppins": "5.3.0",

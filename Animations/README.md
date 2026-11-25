@@ -10,6 +10,10 @@ This is not a drag-and-drop desktop editor or an automatic guarantee of referenc
 
 > **Rights:** neither source repository supplied a blanket license covering all first-party material. See [LICENSE_STATUS.md](LICENSE_STATUS.md). Inclusion in Books does not grant otherwise-missing redistribution rights; attribution and license notices are preserved.
 
+## Latest source-review checkpoint
+
+[500 additional pinned Remotion source boundaries](research/audit/REMOTION_BOUNDARIES_REVIEW.md) are statically reviewed with per-path hashes/contracts/risks: 265 implementation boundaries, 45 re-exports, 29 types, 20 constants, 104 tests, 4 test-support files and 33 fixtures. No upstream execution or Remotion adapter is claimed. Audit total: **742 reviewed / 53,490 pending**. The requested extra submodule remains blocked (**0 new child completions**); five Blender gitlinks need authorized exact-pin access. This is not exhaustive completion.
+
 ## Use with Claude, Gemini, ChatGPT or another assistant
 
 The toolkit is **AI-provider-neutral**: local files and one standard CLI, with no mandatory provider SDK/API key. Read [AI agent setup and starter prompt](docs/AI_AGENTS.md); `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and Copilot instructions point to shared contracts rather than competing workflows. Chat-only assistants can propose edits but cannot claim they ran local tests.
