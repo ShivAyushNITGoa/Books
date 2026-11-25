@@ -3,6 +3,6 @@
 <style>@font-face{font-family:Cap;src:url('/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2')}html,body{margin:0;background:#111}canvas{display:block;max-width:100%;max-height:100vh;width:auto;height:auto;margin:auto}</style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","engine/":"/_engine/src/"}}</script></head>
 <body><canvas id="out" width="1080" height="1920"></canvas><script type="module">
-try {const p=await (await fetch('./project.json')).json();window.__animationsProject=p;const c=document.getElementById('out');c.width=p.width;c.height=p.height;await import('./film.js');const {installAdapter}=await import('/engine/browser/adapter.js');await installAdapter(p);}
+try {const p=await (await fetch('./project.json')).json();window.__animationsProject=p;const c=document.getElementById('out');c.width=p.width;c.height=p.height;await import('./film.js');const {installAdapter}=await import('/engine/browser/adapter.js');await installAdapter(p);if(new URLSearchParams(location.search).get('capture')!=='1'){const {installPlayer}=await import('/engine/browser/player.js');installPlayer(p);}}
 catch(e){window.animationsError=String(e.stack||e);console.error(e);document.body.insertAdjacentText('beforeend',String(e));}
 </script></body></html>

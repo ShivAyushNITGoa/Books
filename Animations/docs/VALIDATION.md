@@ -2,6 +2,14 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Visual frame-player checkpoint
+
+- Full check: **84 JavaScript / 11 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Four new controller tests cover canonical integer frames, bounded terminal time, explicit play/pause/restart, seek cancellation, disposal and draw-error shutdown.
+- Actual [player browser smoke](evidence/player-smoke.json): Canvas and dimensional controls, shot jumps, frame stepping/seek, invalid seek, playback/pause/restart, inspection summary, narrow viewport and export capture isolation **PASS**. Same-context canvas bytes are unchanged when DOM controls are removed; no cross-context pixel identity is claimed.
+- Actual native-path encode/seek/pixel QA, narrated-preview pipeline and synthetic-final pipeline rerun successfully after capture URL integration. Their refreshed evidence records remain synthetic technical diagnostics, not human speech/listening/creative acceptance.
+- The source-authored `vector-path-demo` itself now passes actual all-frame inspection: **150 frames, no failures/warnings, same-browser seek capture equality**. This is inspection, not a rendered-film or human approval claim.
+- Interactive viewer has **no audio playback**, render/write/approval endpoints, or timeline/media editing. Requested audio still uses the per-request export modes.
+
 ## Native path-authoring checkpoint
 
 - Full check: **80 JavaScript / 11 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Seven new pure regressions cover per-path/frame point bounds, finite geometry, closure/fill/reveal semantics, pixel-length/aspect math, duplicate/closing segments, pure clocks and short-arrow geometry.

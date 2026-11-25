@@ -22,7 +22,7 @@ export async function withBrowser(dir,fn){
   server=await serve(dir);
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  await page.goto(`http://127.0.0.1:${server.port}/`,{waitUntil:'networkidle'});
+  await page.goto(`http://127.0.0.1:${server.port}/?capture=1`,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>window.animationsReady||window.animationsError,{},{timeout:180000});
   const failure=await page.evaluate(()=>window.animationsError);if(failure)throw Error(failure);
   const project=validateProject(await json(path.join(dir,'project.json')));

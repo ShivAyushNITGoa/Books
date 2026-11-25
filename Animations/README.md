@@ -145,3 +145,7 @@ npm run animations -- inspect examples/dimensional-demo --all
 See [docs/VALIDATION.md](docs/VALIDATION.md) for actual test evidence and limits. A machine PASS is not human creative acceptance. Preview QA permits silence only for the selected silent mode; audio previews and finals require matching audio streams. No preview grants final approval.
 
 Upstream originals remain unchanged under `sources/`. Active fixes and integration changes are listed in [provenance/ADAPTATIONS.md](provenance/ADAPTATIONS.md). Never invoke historical `film.mjs` or setup scripts as a substitute for the root CLI’s safety and approval checks.
+
+### Visual frame controls
+
+Active Canvas and dimensional templates include an initially paused [visual-only frame/shot player](docs/PLAYER.md): seek, step, jump to shots and inspect. It does not play sound, render files or approve work; use the per-request rendered preview modes for audio.

@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-25T17:48:05.790Z",
+  "passed": true,
+  "kind": "Actual visual-only Canvas/Three controls and capture-isolation diagnostics, not audio playback, frame-rate performance, QA approval or human acceptance",
+  "initiallyPaused": true,
+  "integerSeekAndStep": true,
+  "shotJump": true,
+  "terminalFrameBounded": true,
+  "invalidFrameRejected": true,
+  "explicitPlayPauseRestart": true,
+  "drawFailureStopsPlayback": true,
+  "inspectionSummaryNoApproval": true,
+  "mobileNoHorizontalOverflow": true,
+  "canvasAndDimensionalControls": true,
+  "captureModeHasNoControls": true,
+  "controlsDoNotChangeCanvasPixels": true,
+  "audioPlaybackImplemented": false
+}

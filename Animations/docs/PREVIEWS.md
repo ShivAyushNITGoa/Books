@@ -24,6 +24,10 @@ npm run animations -- qa projects/my-film --preview --audio soundtrack
 
 Omitting `--audio` on a non-final render keeps the existing silent behavior. A workflow/agent should still confirm intent before choosing an unspecified preview mode. The planner's `previewAudio: ask` deliberately leaves that decision open; it does not launch a render.
 
+## Interactive visual-only inspection
+
+The active Canvas and dimensional templates include a paused [frame/shot player](PLAYER.md). Its Play button is **visual-only** and cannot play narration or sound. Use rendered preview modes above for requested audio; interactive inspection does not grant QA or approvals.
+
 ## Current audio requirements
 
 The `narration` and `mix` modes use the supported root audio pipeline, not a historical CLI:

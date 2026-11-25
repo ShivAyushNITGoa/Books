@@ -120,3 +120,7 @@ The original setup scripts, worksheets and specialized look tools remain availab
 ## Licensing boundary
 
 No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.
+
+## Visual player (original active code)
+
+`engine/browser/{playback,player}.js` are original pure-clock/DOM visual preview controls, not copied upstream player code. Active templates and two source-authored examples opt in after adapter installation; root capture uses `?capture=1` to omit controls. Four controller tests plus actual Canvas/3D browser diagnostics cover bounded seeking/playback and presentation isolation. No audio playback, project mutation, render launch or approval capability is added. See [scope/evidence](../docs/PLAYER.md).
