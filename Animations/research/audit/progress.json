@@ -22,8 +22,8 @@
     "symlink-target-review-required": 42,
     "submodule-unexpanded": 6
   },
-  "semanticReviewed": 142,
-  "sourceEntriesPending": 54090,
+  "semanticReviewed": 242,
+  "sourceEntriesPending": 53990,
   "allSourceReviewed": false,
   "repositories": {
     "thuann-vn/claude-3d-animated-shorts": {
@@ -93,7 +93,7 @@
       "content-review-required": 804,
       "asset-excluded-by-path-policy": 28,
       "submodule-unexpanded": 1,
-      "semanticReviewed": 3
+      "semanticReviewed": 103
     },
     "ManimCommunity/manim": {
       "content-review-required": 1162,

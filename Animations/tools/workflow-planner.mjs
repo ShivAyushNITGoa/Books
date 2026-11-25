@@ -92,6 +92,7 @@ export function planWorkflow(input){
   if(a.previewAudio==='ask') previewRequires.push('confirm preview audio choice with user');
   if(a.previewAudio==='with-audio'){
     previewRequires.push('selected audio sources and sync/listening review');
+    if(a.audioInput==='script-only')previewRequires.push('approved actual script and voice selection','explicitly authorized TTS output, decoded/listened and configured as clean voice','measured/corrected alignment of actual generated narration');
     if(a.narration!=='none'&&a.audioInput!=='full-mix') previewRequires.push('consented narration','measured/corrected words for narration sync');
   }
   if(a.captions!=='none') previewRequires.push('selected captions; label any estimated silent-preview timing');
@@ -119,7 +120,7 @@ export function planWorkflow(input){
       {step:2,gate:'script',action:'Write the script with tone and beat changes. Choose text review, silent motion feedback or an audio preview according to this request.'},
       {step:3,gate:'visual-bible',action:'Define style, spatial treatment, palette, typography, actor identity, camera and asset/license ledger independently.'},
       {step:4,gate:'look',action:'Review representative stills/materials and legibility. A still is not a rendered script-feedback preview.'},
-      {step:5,gate:'storyboard',action:'Map beats to shots, backend, camera, actors, diagrams, dependencies and intended sound. Resolve audio intake (supplied full mix, VO only, separate stems, recording, generation, online/library, procedural or hybrid); preserve source timing and rights. Prepare audio/word timing if requested for this preview; label estimated timing in silent blocking.'},
+      {step:5,gate:'storyboard',action:'Map beats to shots, backend, camera, actors, diagrams, dependencies and intended sound. Resolve audio intake (supplied full mix, VO only, separate stems, script only with no supplied audio and authorized AI narration generation, recording, online/library, procedural or hybrid); preserve source timing and rights. Prepare audio/word timing if requested for this preview; label estimated timing in silent blocking.'},
       {step:6,gate:'preview',action:previewAction},
       {step:7,gate:'voice',action:'Approve the final consented performance and corrected measured word boundaries. Retime and reapprove stale preview/earlier gates after any changes.'},
       {step:8,gate:'build',action:'Freeze source/assets/settings hashes; inspect seek determinism, contacts and heavy frames; authorize full render with existing ordered gates.'},

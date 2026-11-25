@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-25T18:00:13.953Z",
+  "at": "2026-11-25T18:16:33.060Z",
   "passed": true,
   "kind": "Actual browser planning/edit/import/export diagnostics; no generation/render/media import or approval",
   "fields": 21,
@@ -19,6 +19,9 @@
   "audioChoicesRoundTripped": true,
   "onlineOfflineConflictShown": true,
   "fullMixImportLimitShown": true,
+  "scriptOnlyPlanAndHandoff": true,
+  "scriptOnlyIntentRoundTrip": true,
+  "scriptOnlySilentAndAudiblePlans": true,
   "noExternalRequests": true,
   "noLocalStoragePersistence": true,
   "mobileNoHorizontalOverflow": true,

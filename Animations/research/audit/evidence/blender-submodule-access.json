@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-25",
+  "parentRepository": "blender/blender",
+  "parentCommit": "755ada6b3da7acc305a6c06bc0ace9cd8c8cc60f",
+  "originDeclaration": {
+    "path": ".gitmodules",
+    "gitObject": "29ec1f2635c49748b9b6348685edae18b8cbfc9c",
+    "bytes": 740,
+    "sha256": "d36ff548f543bf12ecdd0e969ed8c9b42097f2af3f5ed92b0b0fbdec0820eeca",
+    "text": "[submodule \"lib/linux_x64\"]\n\tupdate = none\n\tpath = lib/linux_x64\n\turl = https://projects.blender.org/blender/lib-linux_x64.git\n\tbranch = main\n[submodule \"lib/linux_arm64\"]\n\tupdate = none\n\tpath = lib/linux_arm64\n\turl = https://projects.blender.org/blender/lib-linux_arm64.git\n\tbranch = main\n[submodule \"lib/macos_arm64\"]\n\tupdate = none\n\tpath = lib/macos_arm64\n\turl = https://projects.blender.org/blender/lib-macos_arm64.git\n\tbranch = main\n[submodule \"lib/windows_x64\"]\n\tupdate = none\n\tpath = lib/windows_x64\n\turl = https://projects.blender.org/blender/lib-windows_x64.git\n\tbranch = main\n[submodule \"lib/windows_arm64\"]\n\tupdate = none\n\tpath = lib/windows_arm64\n\turl = https://projects.blender.org/blender/lib-windows_arm64.git\n\tbranch = main\n",
+    "verification": "Fetched GitHub pinned content API; byte length, Git blob SHA1 and SHA256 checked. Not counted in the 100-path Revideo batch or semantic ledger."
+  },
+  "gitlinks": [
+    {
+      "path": "lib/linux_arm64",
+      "gitObject": "a430aec2e47b565acc15e7c879bb67980e732e93",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    },
+    {
+      "path": "lib/linux_x64",
+      "gitObject": "bd0e2baa6748315282b8b95749d421c4b2ed8b4c",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    },
+    {
+      "path": "lib/macos_arm64",
+      "gitObject": "3cc5e2a51c1f8d839b8fcdcd3ef3552950b37da5",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    },
+    {
+      "path": "lib/windows_arm64",
+      "gitObject": "41506a7eea58329f080a957b252b75b347e6eb23",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    },
+    {
+      "path": "lib/windows_x64",
+      "gitObject": "877c39f494ea17402a1d9ce8cc078bddb754cc74",
+      "bytes": null,
+      "mode": "160000",
+      "type": "commit",
+      "scope": "submodule-unexpanded"
+    }
+  ],
+  "blocker": "All child origins are projects.blender.org, outside session allowed outbound hosts. No exact-pin GitHub mirror was established. No child tree/blob retrieval, inventory, semantic review or execution is claimed.",
+  "completedThisCheckpoint": 0,
+  "remediation": "Provide authorized archive(s) at exact gitlink commit with verifiable tree/blob identities, or allow access to the declared origin in a future environment. Do not substitute an unrelated mirror/default branch."
+}

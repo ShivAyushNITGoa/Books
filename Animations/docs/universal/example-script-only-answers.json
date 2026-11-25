@@ -1,0 +1,23 @@
+{
+  "contentType": "explainer",
+  "dimension": "3d",
+  "visualStyle": "stylized",
+  "pace": "medium",
+  "tone": "friendly",
+  "presentation": "character",
+  "durationSeconds": 60,
+  "aspect": "vertical",
+  "language": "en",
+  "previewAudio": "with-audio",
+  "narration": "synthetic",
+  "captions": "burned",
+  "sound": "voice-sfx",
+  "hardware": "integrated-gpu",
+  "quality": "standard",
+  "offline": "yes",
+  "rights": "pending",
+  "audioInput": "script-only",
+  "voiceSource": "generate",
+  "effectsSource": "none",
+  "musicSource": "none"
+}

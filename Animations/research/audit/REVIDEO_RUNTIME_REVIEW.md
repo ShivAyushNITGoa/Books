@@ -1,0 +1,37 @@
+# Revideo runtime: additional 100-path semantic review
+
+Date: 2026-11-25. Repository `midrender/revideo`, immutable commit `b5de67a009a55aa2768a1e178b0446b2479a0b4e`.
+
+This is **another 100 paths**, disjoint from the previous 100-path examples checkpoint. Each pinned blob was fetched through GitHub, byte-length/Git-blob-SHA1/SHA256 verified, decoded as UTF-8 and completely read across ten bounded text chunks plus one complete exporter blob. Every path has an individual role, contract, risks, reuse recommendation and verification statement in [the semantic ledger](reviews/midrender--revideo.json). Exact identities and hashes are in [batch evidence](evidence/revideo-runtime-batch.json). Source cache is ignored, not an upstream code mirror committed to Books.
+
+## Exact composition and limits
+
+- 100 distinct blobs, **137,376 verified bytes**.
+- 74 implementation files, 12 export barrels, 12 test sources, 2 TypeScript declaration files: **100 TypeScript source/declaration/test paths**. One diagnostic Markdown help blob was also read but is not counted. This is a 100-source-path checkpoint, not a claim of 100 independent algorithms or 100 implementation files.
+- Core decorators/events/flow/threading/signals/transitions/tweening/media/plugin/utils, public app/core entry points, settings/clock facades, the 2D `Audio` component and FFmpeg exporter client.
+- Export barrels were read in full and reviewed as API surfaces only. Re-exporting a module does **not** mark the target reviewed. Test bodies were read, **not executed**. Source risks below are static analysis, not reproduced runtime bugs.
+- No upstream dependency installation, import, build, render, playback, provider call or listening occurred. `Audio` inherits unreviewed `Media`; the parent player/exporter/scene implementations and external dependencies remain separate pending scope. No source was copied into the active renderer, and no blanket license clearance is inferred.
+
+## Cross-file conclusions for this toolkit
+
+| Area / pinned paths | Source-backed observation | Adaptation decision |
+|---|---|---|
+| `flow/scheduling.ts`, `flow/join.ts`, `threading/Thread.ts`, `app/PlaybackStatus.ts` | Logical thread time preserves fractional scheduling offsets while fixed time advances by frames; seconds-to-frames uses ceil. Joining chooses max/all or min/completed-child time. | Preserve our explicit integer 30fps authored boundaries and independently measured word times. A precise generator clock is not sample-accurate audio alignment. |
+| `flow/any.ts`, `flow/join.ts`, `flow/sequence.ts` | `any` does not cancel remaining tasks itself; empty any joins have no completion; sequence waits after the last start as well. Unknown task handles are filtered. | Validate owned/nonempty tasks and explicitly cancel losers. Do not infer scene duration from names such as “sequence.” |
+| `flow/loopFor.ts`, `tweening/spring.ts`, `tweening/tween.ts` | Whole loop iterations may overrun duration. Springs lack a runtime cap and allow parameter combinations that need not settle; tween duration lacks finite/nonnegative validation here. | Keep strict finite bounds and frame budgets. Never estimate generated speech length from animation task duration or text length. |
+| `threading/Thread.ts`, `threading/threads.ts`, `utils/useThread.ts` | Thread context push/next/pop is not protected by finally. Generator cancellation calls return before cancellation state changes. Context stacks are global rather than async-local. | Generation/decoding/alignment jobs need isolated ownership, cancellation and finally cleanup, not shared scene scheduler state. |
+| `signals/ComputedContext.ts`, `signals/SignalContext.ts`, `signals/createComputedAsync.ts`, `signals/DependencyContext.ts` | Computation failures can log and return cached/undefined values; async bridge intentionally carries prior values while pending. Promise registry is static and aggregate rejection lacks a cancellation policy. | Explicitly distinguish planned/pending/generated/decoded/aligned/reviewed states. A stale cache, initial fallback or failed service call must never become claimed speech or accepted render evidence. |
+| `2d/src/lib/components/Audio.ts` | Creates cross-origin anonymous audio, collects readiness/play promises, uses exact paused seek and only corrects running drift above 0.3 seconds. Adds ended listener during seek path; pool lifetime is not cleaned here. | Real browser playback, autoplay/CORS, repeated seeks, node cleanup and sync require tests. This code does not implement audio in our visual frame player, and is not a TTS engine. |
+| `transitions/useTransition.ts` and concrete fades/slides/zooms | Teardown closure unsubscribes hooks, but callers invoke it on normal completion only. Zoom scaling divides by requested area size. | Use exception/cancellation-safe lifecycle and positive finite geometry; test arbitrary seeking and interrupted transitions. |
+| `tweening/interpolationFunctions.ts`, `utils/range.ts`, `utils/capitalize.ts` | Text interpolation works on code units; mismatched arrays jump. Range is eager with no count cap; capitalization fails on empty strings. | Validate schema/ranges and bound allocations. Do not assume multilingual grapheme correctness or safe arbitrary user data interpolation. |
+| `exporter/FFmpegExporter.ts` | HMR acknowledgments match method only, not request/job ID; audio/merge fetch calls do not check HTTP status. `generateAudio` submits asset-processing metadata; it is not a demonstrated script-to-speech service. | Use owned job IDs, timeout/abort and checked status. Decoder/alignment evidence must come from actual returned bytes. |
+| `plugin/*`, export barrels, `vite-env.d.ts` | Exporter registration and static event typing declare interfaces, not installed/validated execution or IPC containment. | Keep capability declarations separate from runtime tests; validate paths/bytes/messages and pin optional adapters. |
+| `utils/createRefMap.ts`, `decorators/decorate.ts`, `decorators/lazy.ts` | Map proxy native method receivers need tests; decorator return descriptors are ignored; lazy factory uses lexically captured this and a target-level cache. | Do not wholesale copy abstractions. Small helpers can carry lifetime/receiver assumptions; implement/test the needed contract deliberately. |
+
+## Coverage and unfinished request
+
+After this batch: **242 semantic-reviewed paths**, **53,990 source entries pending**; global `allSourceReviewed` remains false. The previous examples child remains text-scope complete, but its excluded media/dependency/runtime limits remain unchanged.
+
+The requested **additional submodule is not completed**. All five remaining baseline gitlinks point to Blender platform library repositories on a host outside this session's allowed network. See [pinned blocker evidence](SUBMODULE_ACCESS_BLOCKER.md). Reading the parent `.gitmodules`, searching for mirrors or recording a gitlink is not reviewing the child repository. No unrelated repository is substituted, no default branch is used as a pin, and submodule progress remains **1 expanded / 5 unexpanded**.
+
+The active improvement prompted by this review is an explicit provider-neutral **script-only → AI narration preparation** plan and portable UI handoff, documented in [audio intake](../../docs/AUDIO_INTAKE.md#script-only-no-audio-supplied). This is not a bundled TTS executor or a successful generated film. Tests of our planner/UI do not validate upstream runtime behavior or real speech/listening acceptance.

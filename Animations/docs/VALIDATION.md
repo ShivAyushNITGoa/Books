@@ -2,6 +2,15 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Additional 100-source-file and script-only checkpoint
+
+- Full `npm run check`: **93 JavaScript / 16 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Three new script-only planner/intent/handoff tests and two durable source-batch/submodule-blocker integrity tests.
+- [New pinned runtime review](../research/audit/REVIDEO_RUNTIME_REVIEW.md): **100 additional TypeScript source/test/declaration paths**, 100 distinct blobs, **137,376 verified bytes**; disjoint from the earlier examples checkpoint. Individual contracts/risks/reuse/hashes retained. Upstream tests/source were read, not executed; no copied engine implementation, service call or audio acquisition.
+- Offline audit: **242 reviews / 53,990 pending / 1 previously expanded child / 5 unexpanded**, `allSourceReviewed: false`. The requested **additional submodule remains unfinished** because declared Blender origins are outside the allowed network; [exact pins and resumption blocker](../research/audit/SUBMODULE_ACCESS_BLOCKER.md). Parent `.gitmodules` review is not child completion.
+- Actual [workbench browser diagnostic](evidence/workbench-smoke.json) PASS: script-only option, seven-stage preparation/handoff, intent import/export round-trip, silent versus audible preparation, existing source conflicts, 21 questions, mobile bounds, no external requests or localStorage persistence. No script existence, actual audio generation, measured alignment or approval is claimed.
+- Fresh restricted-runtime **preview-pipeline, final-pipeline, canvas-pipeline, migration-smoke, canvas-migration-smoke and player-smoke all PASS** after active planner/runtime fingerprint changes. These are synthetic diagnostic renders, not speech/creative/listening acceptance.
+- The [script-only preparation](AUDIO_INTAKE.md#script-only-no-audio-supplied) is provider-neutral planning/portable handoff. TTS/provider execution, arbitrary imported stems/masters and visual-player audio remain unimplemented. No actual narration was generated or aligned by this checkpoint; final voice/word/ordered approval requirements are unchanged.
+
 ## 100-file/submodule and audio-intake checkpoint
 
 - Full `npm run check`: **90 JavaScript / 14 Python / 730 immutable source hashes / 282 historical exclusions / 2 curated assets PASS**. Six new audio-intake regressions and three new submodule integrity/closure regressions. Node-only discovery still works without provider keys or npm engines.

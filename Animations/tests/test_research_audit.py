@@ -125,6 +125,46 @@ class ResearchAuditTests(unittest.TestCase):
             extra.unlink(); file.unlink(); file.symlink_to(out / 'inventories/owner--repo.jsonl')
             with self.assertRaises(ValueError): audit.verify(out)
 
+    def test_runtime_batch_is_100_distinct_pinned_source_paths(self):
+        base = pathlib.Path(SPEC.origin).parent
+        batch = audit.load(base / 'evidence/revideo-runtime-batch.json')
+        reviews = audit.load(base / 'reviews/midrender--revideo.json')['files']
+        notes = {n['path']: n for n in reviews}
+        paths = batch['paths']
+        self.assertEqual(batch['files'], 100)
+        self.assertEqual(len(paths), 100)
+        self.assertEqual(len({p['path'] for p in paths}), 100)
+        self.assertEqual(len({p['gitObject'] for p in paths}), batch['distinctBlobs'])
+        self.assertEqual(sum(p['bytes'] for p in paths), batch['bytes'])
+        self.assertEqual(sum(batch['composition'].values()), 100)
+        for item in paths:
+            self.assertTrue(item['path'].endswith('.ts'))
+            note = notes[item['path']]
+            self.assertEqual(note['repository'], batch['repository'])
+            self.assertEqual(note['commit'], batch['commit'])
+            for key in ['gitObject', 'bytes', 'sha256']:
+                self.assertEqual(note[key], item[key])
+            self.assertRegex(note['sha256'], r'^[0-9a-f]{64}$')
+        # Parent scaffold notes are intentionally outside the new runtime set.
+        self.assertNotIn('.gitmodules', {p['path'] for p in paths})
+        self.assertNotIn('packages/create/index.js', {p['path'] for p in paths})
+
+    def test_submodule_access_blocker_does_not_claim_expansion(self):
+        import hashlib
+        base = pathlib.Path(SPEC.origin).parent
+        evidence = audit.load(base / 'evidence/blender-submodule-access.json')
+        declaration = evidence['originDeclaration']
+        data = declaration['text'].encode()
+        self.assertEqual(len(data), declaration['bytes'])
+        self.assertEqual(audit.digest(data), declaration['sha256'])
+        self.assertEqual(hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest(), declaration['gitObject'])
+        inventory = [json.loads(line) for line in (base / 'inventories/blender--blender.jsonl').read_text().splitlines()]
+        self.assertEqual(evidence['gitlinks'], [r for r in inventory if r['type'] == 'commit'])
+        self.assertEqual(len(evidence['gitlinks']), 5)
+        self.assertEqual(evidence['completedThisCheckpoint'], 0)
+        expanded = audit.load(base / 'submodules.json')['expansions']
+        self.assertFalse(any(c['parentRepository'] == 'blender/blender' for c in expanded))
+
     def test_real_inventory_is_consistent_but_not_complete(self):
         r = audit.verify()
         self.assertEqual(r['repositoriesInventoried'],30)

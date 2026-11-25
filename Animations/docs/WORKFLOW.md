@@ -97,3 +97,7 @@ Human review must separately confirm: factual accuracy and rights; intended styl
 ## Per-request audio source intake
 
 For both previews and video production, ask whether the user supplies a full mix, VO only, separate VO/SFX/music/ambience stems, or wants recording, generation, rights-cleared internet/library audio, procedural sound or a hybrid. Preserve originals, source timing, transcript, consent and licensing; never double mix a supplied master. The shared CLI/workbench has 21 questions and [explicit audio intake](AUDIO_INTAKE.md) with unresolved choices and actual import limits. It does not automatically call providers/download audio or implement master/external-stem mixing; unsupported requests remain blockers. Preview audio remains per request and final voice/word/approval gates are unchanged.
+
+## Script-only production input
+
+When the user supplies only a script and wants AI-generated narration, select `script-only` / `generate` / `synthetic` in intake. See the [seven-stage preparation](AUDIO_INTAKE.md#script-only-no-audio-supplied). Approve text and selected authorized voice, explicitly run optional TTS with available tools, decode/listen to actual outputs, align and manually correct measured words, then conform shots/captions. A silent blocking preview can precede generation when requested; an audible preview cannot use promised or placeholder voice. Final approvals remain unchanged.

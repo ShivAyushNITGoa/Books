@@ -49,3 +49,9 @@ No upstream project has been executed as part of this static audit. Preserve med
 ## Publication state
 
 GitHub connectivity recovered; commits through `cfaa3b2` were successfully pushed and remote-verified before this 100-file/submodule and audio-intake checkpoint. An initial push for this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.
+
+## Latest additional runtime batch and script-only preparation
+
+Another **100 TypeScript source/test/declaration paths** in the pinned Revideo core/audio/export client have semantic notes: [findings](../research/audit/REVIDEO_RUNTIME_REVIEW.md). Current ledger is 242 reviewed / 53,990 source entries pending. An additional submodule was **not completed**: five Blender platform gitlinks are hosted outside the session's outbound allowlist. [Pinned blocker/resumption requirements](../research/audit/SUBMODULE_ACCESS_BLOCKER.md). Never substitute inventory or parent-reference analysis for a child review.
+
+Explicit `script-only` intake now covers no supplied audio and AI narration from an actual approved script, with staged voice authorization, optional generation, output decode/listening, measured alignment, conform and review. CLI/workbench/intent/handoff preserve it. TTS execution/provider adapters, actual speech/alignment/listening acceptance, master/external-stem imports and visual-player audio remain pending; [audio preparation](AUDIO_INTAKE.md#script-only-no-audio-supplied) is planning, not a submitted job. Final gates are unchanged.
