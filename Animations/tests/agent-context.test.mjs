@@ -15,7 +15,8 @@ test('provider-neutral context reports actual capabilities/coverage without gran
  a.questions[0].question='Changed copy';assert.notEqual((await agentContext()).questions[0].question,'Changed copy');
  const p=await agentContext('examples/dimensional-demo');assert.equal(p.project.config.style,'dimensional');assert(p.project.sourceFiles.includes('film.js'));
  assert(p.project.gates.every(g=>g.state==='pending'));assert(!JSON.stringify(p.project).includes('reviewer'));
- await assert.rejects(agentContext('../Animation'),/Outside allowed mount/);
+ // The parent exists in both a full checkout and a portable extraction; no legacy sibling dependency.
+ await assert.rejects(agentContext('..'),/Outside allowed mount/);
 });
 test('agent manifest and provider entrypoints point to existing shared instructions',async()=>{
  const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'agent.json'),'utf8'));
