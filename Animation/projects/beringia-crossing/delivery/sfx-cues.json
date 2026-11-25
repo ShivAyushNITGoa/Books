@@ -1,0 +1,654 @@
+{
+  "duration": 514.304348,
+  "sampleRate": 48000,
+  "samples": 24686609,
+  "externalCueCount": 80,
+  "cues": [
+    {
+      "source": "wind.ogg",
+      "start": 0,
+      "end": 22.556522,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": true,
+      "reason": "cold ice-age wind over frozen landscapes"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 0,
+      "end": 0.5425,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 22.556522,
+      "end": 72.513043,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": true,
+      "reason": "open grassland wind across Beringia"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 22.556522,
+      "end": 48.408696,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "rivers and shoreline water on the land bridge"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 72.513043,
+      "end": 106.495652,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": true,
+      "reason": "cold ice-age wind over frozen landscapes"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 72.513043,
+      "end": 73.055543,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 88.852174,
+      "end": 106.495652,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": true,
+      "reason": "open plains wind over grazing herds"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 89.352174,
+      "end": 89.791674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "wood.wav",
+      "start": 89.852174,
+      "end": 90.437174,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "camp construction and tool handling"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 90.952174,
+      "end": 91.391674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "wood-touch.wav",
+      "start": 91.852174,
+      "end": 91.979674,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "small camp equipment touches"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 92.552174,
+      "end": 92.991674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 94.152174,
+      "end": 94.591674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 95.752174,
+      "end": 96.191674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 97.352174,
+      "end": 97.791674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 98.952174,
+      "end": 99.391674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 100.552174,
+      "end": 100.991674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 102.152174,
+      "end": 102.591674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 103.752174,
+      "end": 104.191674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 105.352174,
+      "end": 105.791674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 106.495652,
+      "end": 173.634783,
+      "rmsTargetDbBeforeDucking": -39,
+      "filteredLowPass550Hz": true,
+      "reason": "open grassland wind across Beringia"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 106.495652,
+      "end": 148.904348,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "rivers and shoreline water on the land bridge"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 106.952174,
+      "end": 107.391674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "wood.wav",
+      "start": 108.495652,
+      "end": 109.080652,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "camp construction and tool handling"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 108.552174,
+      "end": 108.991674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 110.152174,
+      "end": 110.591674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 111.752174,
+      "end": 112.191674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 113.352174,
+      "end": 113.791674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 114.952174,
+      "end": 115.391674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 116.552174,
+      "end": 116.991674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 118.152174,
+      "end": 118.591674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 119.752174,
+      "end": 120.191674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 121.352174,
+      "end": 121.791674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 122.952174,
+      "end": 123.391674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 124.552174,
+      "end": 124.991674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 126.152174,
+      "end": 126.591674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "fabric.wav",
+      "start": 127.752174,
+      "end": 128.191674,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "clothing and hides moving in camp wind"
+    },
+    {
+      "source": "wood.wav",
+      "start": 150.404348,
+      "end": 150.989348,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "camp construction and tool handling"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 173.634783,
+      "end": 219.382609,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": true,
+      "reason": "open grassland wind across Beringia"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 173.634783,
+      "end": 205.486957,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": true,
+      "reason": "glacial wind over the ice sheets"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 173.634783,
+      "end": 174.177283,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 205.486957,
+      "end": 219.382609,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": false,
+      "reason": "rivers and shoreline water on the land bridge"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 219.382609,
+      "end": 252.191304,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": true,
+      "reason": "cold ice-age wind over frozen landscapes"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 219.382609,
+      "end": 236.4,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": true,
+      "reason": "glacial wind over the ice sheets"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 219.382609,
+      "end": 219.925109,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "waterfall.ogg",
+      "start": 237.4,
+      "end": 281.034667,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "meltwater flow through the ice-free corridor"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 252.191304,
+      "end": 288.513043,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "ancient Pacific coastline surf and shore"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 252.691304,
+      "end": 255.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "splash.wav",
+      "start": 254.191304,
+      "end": 254.864304,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "water entry / coastal activity"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 255.691304,
+      "end": 258.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 258.691304,
+      "end": 261.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 261.691304,
+      "end": 264.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 264.691304,
+      "end": 267.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 267.017391,
+      "end": 306.643478,
+      "rmsTargetDbBeforeDucking": -36,
+      "filteredLowPass550Hz": true,
+      "reason": "open plains wind over grazing herds"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 267.691304,
+      "end": 270.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "splash.wav",
+      "start": 270.017391,
+      "end": 270.690391,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "water entry / coastal activity"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 270.691304,
+      "end": 273.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 273.691304,
+      "end": 276.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 276.691304,
+      "end": 279.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 279.691304,
+      "end": 282.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 282.691304,
+      "end": 285.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "rowing.ogg",
+      "start": 285.691304,
+      "end": 288.802721,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "early watercraft rowing along the coast"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 288.513043,
+      "end": 329.26087,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": true,
+      "reason": "open plains wind over grazing herds"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 306.643478,
+      "end": 307.185978,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "scan.wav",
+      "start": 306.643478,
+      "end": 307.483978,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial map/spread scan reveal"
+    },
+    {
+      "source": "wood.wav",
+      "start": 330.26087,
+      "end": 330.84587,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "camp construction and tool handling"
+    },
+    {
+      "source": "wood-touch.wav",
+      "start": 331.76087,
+      "end": 331.88837,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "small camp equipment touches"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 369.530435,
+      "end": 395.513043,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "ancient Pacific coastline surf and shore"
+    },
+    {
+      "source": "scan.wav",
+      "start": 369.530435,
+      "end": 370.370935,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial map/spread scan reveal"
+    },
+    {
+      "source": "splash.wav",
+      "start": 371.030435,
+      "end": 371.703435,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "water entry / coastal activity"
+    },
+    {
+      "source": "wood.wav",
+      "start": 371.530435,
+      "end": 372.115435,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "camp construction and tool handling"
+    },
+    {
+      "source": "wood-touch.wav",
+      "start": 372.530435,
+      "end": 372.657935,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": false,
+      "reason": "small camp equipment touches"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 395.513043,
+      "end": 440.713043,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": true,
+      "reason": "cold ice-age wind over frozen landscapes"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 395.513043,
+      "end": 414.643478,
+      "rmsTargetDbBeforeDucking": -35,
+      "filteredLowPass550Hz": true,
+      "reason": "glacial wind over the ice sheets"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 395.513043,
+      "end": 396.055543,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "splash.wav",
+      "start": 397.513043,
+      "end": 398.186043,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": false,
+      "reason": "water entry / coastal activity"
+    },
+    {
+      "source": "wind.ogg",
+      "start": 414.643478,
+      "end": 514.304348,
+      "rmsTargetDbBeforeDucking": -34,
+      "filteredLowPass550Hz": true,
+      "reason": "cold ice-age wind over frozen landscapes"
+    },
+    {
+      "source": "water-lapping.ogg",
+      "start": 414.643478,
+      "end": 514.304348,
+      "rmsTargetDbBeforeDucking": -33,
+      "filteredLowPass550Hz": false,
+      "reason": "cold ocean water in the modern Bering Strait"
+    },
+    {
+      "source": "whoosh.wav",
+      "start": 440.713043,
+      "end": 441.255543,
+      "rmsTargetDbBeforeDucking": -37,
+      "filteredLowPass550Hz": false,
+      "reason": "restrained editorial camera scale transition"
+    },
+    {
+      "source": "scan.wav",
+      "start": 440.713043,
+      "end": 441.553543,
+      "rmsTargetDbBeforeDucking": -38,
+      "filteredLowPass550Hz": false,
+      "reason": "editorial map/spread scan reveal"
+    }
+  ],
+  "narrationSha256": "d8b32e0abaf9ecdf28fd1246ef36f162698883e13384f27228b92e0aedeb3858",
+  "narrationTempoChangedByMix": false,
+  "music": false,
+  "ducking": "Actual VO RMS, smoothed release, up to 9.9 dB attenuation; explicit low-gain SFX first",
+  "processing": "External assets decoded mono 48k; RMS normalization per cue; trims, loop crossfades, fades, selected wind low-pass, gain and speech ducking; mix-only peak limiter",
+  "attribution": "See audio/external/CREDITS.md and source-pinned sources.json"
+}
