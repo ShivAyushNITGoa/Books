@@ -2,7 +2,17 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
-## Results
+## Universal planner and audit checkpoint
+
+The expanded planning/research change was tested separately on 2026-11-25:
+
+- `npm run check`: **32 JavaScript tests and 11 Python tests passed**, plus all **730 immutable source hashes / 282 exclusions**. This includes the prior regressions plus seven planner tests and six audit-ledger tests.
+- Planner tests cover independent axes, every selectable enum, actual/proposed routing, strict input validation, calibrated arithmetic, per-request preview selection, missing-audio-source/rights blockers, language/offline/caption warnings, an interactive seventeen-question session with retry, and real root/direct CLI invocation against the answer fixture.
+- Audit tests cover inventory-versus-review separation, submodules, changed hashes/extra files, incomplete trees/pin mismatch, stale/missing review notes, media falsely counted as source review, and verification against the actual thirty-tree inventory.
+- `python3 research/audit/audit.py verify`: coverage integrity passes; **12 semantic file reviews**, **54,123 source entries pending**, **6 unexpanded submodule references**. This is not exhaustive semantic completion.
+- No upstream script/package was executed, no backend was installed, no new browser/media render or listening review was performed for this extension. Historical runtime results below were not rerun or promoted into fresh production acceptance.
+
+## Original integration results (historical checkpoint)
 
 | Check | Actual result | Evidence / limits |
 |---|---|---|

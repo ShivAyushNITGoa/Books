@@ -48,6 +48,14 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - Root README, synthesis, workflow, contract, install, validation and license-status documents describe the supported combined system.
 - `docs/reviews/`: historical Books/studio review reports and their non-media analysis evidence were copied from the completed review workspace. Markdown links were rebased to this repository’s immutable snapshots/evidence; recorded JSON hashes/results remain historical. Their harnesses may assume original Books directory placement and are **not** root regression commands. Do not treat their old project pass counts as new combined-engine test counts.
 
+## Universal planning / expanded research checkpoint (2026-11-25)
+
+- `tools/workflow-planner.mjs`: original advisory questionnaire, strict answer validation, explainable backend routing and resource arithmetic. Root CLI exposes `plan`; no renderer, dependency, approval or source snapshot is replaced.
+- `docs/universal/`: independent selection axes, per-request silent/audio preview choice, actual/proposed capability boundaries, processor/resource guidance, future adapter/worker contracts and implementation order.
+- `research/audit/`: pinned metadata inventories of thirty external trees, separate manually written semantic notes, coverage verifier and three discovery-only candidates. Inventory is not a source mirror or evidence all files were read. No upstream implementation/media/dependency tree imported into active code.
+- `tests/workflow-planner.test.mjs` and `tests/test_research_audit.py`: offline planning and ledger regressions, separate from upstream runtime/visual certification.
+- Root README, workflow and planner follow the clarified per-request choice: silent or with audio; ask if unspecified. There is no permanent ban on silent feedback. Silent capture remains implemented; a dedicated audiovisual preview command is still an open integration task.
+
 ## Licensing boundary
 
 No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.

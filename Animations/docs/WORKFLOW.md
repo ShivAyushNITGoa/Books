@@ -42,15 +42,11 @@ Record for each shot: start/end frame, speaker/action, camera motive, readable r
 
 ## 6. Preview
 
-**Inputs:** silent animatic export, full temporal and spatial viewing, geometry QA.
+**Inputs:** the preview format requested for this review: **silent or with audio**, with full temporal/spatial viewing and geometry QA. Ask if unspecified; a previous choice is not a permanent rule. Silent animatics are valid feedback when chosen. When narration is requested, use consented speech and corrected measured words, not a buzz or silence. Label estimated timing in silent blocking.
 
-```sh
-npm run animations -- inspect projects/my-film --all
-npm run animations -- render projects/my-film
-npm run animations -- qa projects/my-film --preview
-```
+**Current capabilities:** default root `render` creates a silent preview and `qa --preview` permits missing audio, suitable when silent feedback is chosen. A dedicated audiovisual preview command remains to be implemented; see the [universal toolkit direction](universal/README.md). Do not substitute silent output when audio was requested. Ordered approvals and final voice/QA requirements remain unchanged.
 
-Check identity consistency, gait/sliding/contact, object permanence, pacing, motivated camera attention, cut/dissolve readability and terminal hold. An intentional static shot must have `allowStill: true`; that flag is not a blanket waiver of blank-frame failures. Record warnings with decisions. Approving a preview does not approve a final voice or mix.
+Run `npm run animations -- inspect projects/my-film --all` for technical scene inspection separately. For audio previews also listen for intelligibility and sync. For either mode check selected captions, identity consistency, gait/sliding/contact, object permanence, pacing, motivated camera attention, cut/dissolve readability and terminal hold. An intentional static shot must have `allowStill: true`; that flag is not a blanket waiver of blank-frame failures. Record warnings with decisions. Approving a preview does not approve a final voice or mix.
 
 ## 7. Voice
 

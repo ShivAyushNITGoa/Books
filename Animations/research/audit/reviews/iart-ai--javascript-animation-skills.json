@@ -1,0 +1,58 @@
+{
+  "reviewDate": "2026-11-25",
+  "method": "Complete static reading of these four utilities only; remaining repository files are pending. No upstream execution.",
+  "files": [
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "path": "skills/javascript-animation/scripts/asset-audit.mjs",
+      "gitObject": "8d6a4748cb5fd0e51a12deedb885d5c445541b01",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/javascript-animation-skills/blob/060f7467a6e5ae5b57c90c9cb1b3508c13b88e49/skills/javascript-animation/scripts/asset-audit.mjs",
+      "role": "Regex resource detector plus short browser network observation intended to identify non-procedural assets in standalone HTML.",
+      "contract": "Scans tags, CSS URLs/imports, network-like calls, asset suffixes and long base64-like strings; observes requests for 1.5 seconds after file load, excluding URLs prefixed with page URL.",
+      "risks": "Live-check exceptions only warn and can still report CLEAN/exit zero when static hits are absent: missing browser or page failure is fail-open. Regexes can miss obfuscation/delayed loads and flag comments; startsWith(self) is not exact URL identity. Opens arbitrary page code without request blocking; no cleanup finally.",
+      "reuse": "Use findings as heuristic diagnostics, never proof of zero assets or a security boundary. Production audit must fail on incomplete live observation, use explicit request policy and dependency/asset manifests.",
+      "verification": "Entire raw source read. No upstream page or browser executed. The fail-open result follows from catch warning and subsequent empty-array success branch."
+    },
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "path": "skills/javascript-animation/scripts/layout-check.mjs",
+      "gitObject": "522ebacdf1023df0f9c8627ef143674d490ca4df",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/javascript-animation-skills/blob/060f7467a6e5ae5b57c90c9cb1b3508c13b88e49/skills/javascript-animation/scripts/layout-check.mjs",
+      "role": "Samples declared canvas layout boxes and reports text-text or partial text-keep intersections.",
+      "contract": "Requires draw(frame), FRAMES/FPS and LAYOUT registration. Defaults to 0.1 second samples and four-pixel minimum overlap; allows text fully inside keep box. Compares axis-aligned caller-provided boxes.",
+      "risks": "No interval/threshold/frame validation; EVERY zero or negative can loop indefinitely. onScreen uses an arbitrary x<100000 bound instead of viewport. Empty layouts can pass; missing layout on only some frames is skipped. Relies on accurate registration and misses between-sample clipping, transformed glyph extents, reading time and unregistered objects.",
+      "reuse": "Adapt declared semantic keep-outs with strict finite/schema/viewport checks and required-coverage validation. Supplement with actual pixels and full-frame boundary tests; do not call CLEAN general legibility acceptance.",
+      "verification": "Entire raw source read. No browser run, collision fixture, pixel review or performance measurement performed. Infinite-loop concern is static reasoning from the sample loop."
+    },
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "path": "skills/javascript-animation/scripts/render.mjs",
+      "gitObject": "7d9bdc4a48671bfffcb3ef987d82699c8af7c023",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/javascript-animation-skills/blob/060f7467a6e5ae5b57c90c9cb1b3508c13b88e49/skills/javascript-animation/scripts/render.mjs",
+      "role": "Browser canvas exporter supporting selected stills, contact sheets and H.264 MP4, with optional offline Web Audio score and cue sidecars.",
+      "contract": "Page must expose draw(frame), FRAMES and FPS, and may expose SCORE/CUES. Loads file URL with ?render, streams JPEG frames to ffmpeg with drain/exit backpressure; score is stereo 48 kHz PCM then AAC muxed.",
+      "risks": "Truthiness checks do not validate finite integer frames/fps/dimensions. Zero/negative sheet interval can hang; out-of-range stills unvalidated. No explicit fonts/assets readiness, seed proof, try/finally or output ownership/overwrite guards. Browser page errors only warn. Silent output allowed without SCORE; score is not narration. WAV peak normalization is not loudness QA and entire score uses memory/base64.",
+      "reuse": "Useful explicit draw(frame) and encoder-backpressure patterns. Retain strict root validation, contained outputs, measured narration, approvals, full decode and loudness QA; do not adopt this CLI as a replacement.",
+      "verification": "Both raw-source chunks read fully at pinned commit. No browser/ffmpeg/Web Audio run; buffer/mux/determinism claims are static inspection only."
+    },
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "path": "skills/soundtrack/scripts/sync-check.mjs",
+      "gitObject": "f236613cf3a25f4de9ee37e6d29b2228611df9fc",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/javascript-animation-skills/blob/060f7467a6e5ae5b57c90c9cb1b3508c13b88e49/skills/soundtrack/scripts/sync-check.mjs",
+      "role": "Heuristic audiovisual accent diagnostic matching visual cut/cue times to strong audio-energy onsets and reporting loudness jumps.",
+      "contract": "Decodes 64x64 grayscale video and 12 kHz mono PCM into memory; uses nominal fps, detail/motion cut heuristics or cue JSON, 10 ms RMS rises, nearest onsets and six-dB jump rule. Excludes opening second and final 0.6 second.",
+      "risks": "Zero eligible events yields 0/0 summary and exit success, not evidence of sync. No cue schema/range or tolerance validation, speech/word alignment, LUFS/true-peak check or listening. Whole decoded streams and spread min/max limit long-video scalability; nominal fps assumes constant frame rate. Not every narrative cut should land on a music transient.",
+      "reuse": "Optional diagnostic for deliberately music-accented shots only. Require explicit no-events/incomplete states and streaming/bounded analysis; use measured words for narration sync and independent sound QA/human listening.",
+      "verification": "Entire raw source read. No media decoding, onset validation, auditory review or runtime benchmarking performed. Existing root QA remains authoritative."
+    }
+  ]
+}

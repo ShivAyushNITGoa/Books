@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-25",
+  "status": "discovery-only",
+  "note": "These repositories extend the candidate landscape but are not part of the 30-repository complete tree inventory. GitHub discovery pages were read; licenses, source trees and implementation files have not been semantically audited here. They are not counted as reviewed or installed.",
+  "repositories": [
+    {
+      "repository": "pixijs/pixijs",
+      "observedCommit": "16011d73d81678fa8c48f256ad36de7db7f90ce9",
+      "url": "https://github.com/pixijs/pixijs/tree/16011d73d81678fa8c48f256ad36de7db7f90ce9",
+      "candidateRole": "2D rendering backend, not a complete narrated film pipeline",
+      "inventoryStatus": "pending",
+      "semanticReviewStatus": "pending"
+    },
+    {
+      "repository": "reanimate/reanimate",
+      "observedCommit": "583ee9f426bb96ac15996772a6fd7ccf0caf08a7",
+      "url": "https://github.com/reanimate/reanimate/tree/583ee9f426bb96ac15996772a6fd7ccf0caf08a7",
+      "candidateRole": "Declarative Haskell/SVG animation candidate",
+      "inventoryStatus": "pending",
+      "semanticReviewStatus": "pending"
+    },
+    {
+      "repository": "rive-app/rive-runtime",
+      "observedCommit": "bb93e6a44047d55ad62a4aecea3a93385cc87795",
+      "url": "https://github.com/rive-app/rive-runtime/tree/bb93e6a44047d55ad62a4aecea3a93385cc87795",
+      "candidateRole": "Interactive animation runtime; authoring and export workflow require separate assessment",
+      "inventoryStatus": "pending",
+      "semanticReviewStatus": "pending"
+    }
+  ]
+}

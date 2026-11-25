@@ -1,0 +1,110 @@
+{
+  "reviewDate": "2026-11-25",
+  "method": "Complete static source reading; no upstream execution. Fetch extraction may normalize formatting; inventory Git object identifies upstream bytes, not an assertion of locally archived source.",
+  "files": [
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "LICENSE",
+      "gitObject": "a61b911146037f2ef312f67e9b45de6c99b7f870",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/LICENSE",
+      "role": "MIT permission and warranty terms for this repository, attributed to iart-ai.",
+      "contract": "Reuse requires retaining the copyright and permission notice in substantial copies.",
+      "risks": "Does not license remote fonts, GSAP distributions, linked repositories or user assets.",
+      "reuse": "Retain the notice with any adapted hub utility; inspect each external component separately.",
+      "verification": "Static reading only; not a legal determination of every dependency or asset right."
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "README.md",
+      "gitObject": "eb4179796a45778e4d21369bd75718b05ced47e2",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/README.md",
+      "role": "Discovery hub advertising nineteen packs and fifty-six skills, linking independently maintained repositories.",
+      "contract": "Installation and skill selection instructions describe other repositories rather than bundling those implementations here.",
+      "risks": "Counts and marketing claims are not runtime certification; remote instructions and dependency licenses can change.",
+      "reuse": "Useful taxonomy and discovery pointers for JavaScript/WebGL specialists; do not treat the hub as a complete filmmaking engine.",
+      "verification": "Full document read at pinned commit; linked skill packs require separate inventories and semantic reviews."
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "showcase.html",
+      "gitObject": "3c373e4688aebd7bfcdd5ec310d07481c6b8da9d",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/showcase.html",
+      "role": "Six-scene kinetic typography showcase with CSS perspective and GSAP animation, not volumetric character animation.",
+      "contract": "Loads GSAP 3.12.5 from CDN and Google Fonts, starts an approximately nine-second finite master timeline plus ambient infinite blob tweens.",
+      "risks": "Random stagger is unseeded; replay restarts master but not ambient tweens. No query-time seek harness, narration, caption timing or production gates.",
+      "reuse": "Adapt typography/layout patterns only after replacing remote dependencies with pinned local assets, seeded order and explicit absolute-time state.",
+      "verification": "All three extracted source chunks read. No browser run, screenshot comparison, performance or accessibility certification performed."
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "tools/showcase-to-gif.mjs",
+      "gitObject": "d9e3d686a2542b4ad2c45471fe93089e5b86d671",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/tools/showcase-to-gif.mjs",
+      "role": "Playwright screenshot sequence and ffmpeg palette-based GIF exporter for the included HTML showcase.",
+      "contract": "Waits for GSAP/fonts, pauses global timeline and seeks absolute times; derives finite child duration with eight-second fallback and ten-second cap.",
+      "risks": "Positional parsing includes flag values; numeric arguments lack validation. No try/finally cleanup. CDN availability and unseeded animation undermine deterministic claims.",
+      "reuse": "Keep the absolute-time capture and palette ideas; replace parser, readiness, source fingerprinting, output containment and failure cleanup before integration.",
+      "verification": "Source read only. Playwright, ffmpeg, seek equivalence and GIF output were not executed or validated."
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "tools/verify/README.md",
+      "gitObject": "3b0a78352725fab6bba6f4969abe4f29ef6f5487",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/tools/verify/README.md",
+      "role": "Explains a lightweight HTML screenshot evidence loop and heavier encoded-video inspection loop.",
+      "contract": "Assumes an authored query-time seek harness for HTML and ffmpeg/ffprobe for media checks.",
+      "risks": "Examples use scripts/ paths but hub stores tools/verify/. Codec and duration assertion language exceeds the actual probe implementation.",
+      "reuse": "Use tiered verification as workflow guidance; document exact checks and add narration/listening plus delivery gates.",
+      "verification": "Full document read and compared statically against all three shell utilities; no command execution performed."
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "tools/verify/contact-sheet.sh",
+      "gitObject": "d0032c4d920b8e3369898bb754f96c8ed8afe0d9",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/tools/verify/contact-sheet.sh",
+      "role": "Creates a horizontal ffmpeg stack of input frames, or copies the single input directly.",
+      "contract": "Requires at least one frame and equal input heights; writes to supplied output, using ffmpeg overwrite mode.",
+      "risks": "No automatic visual quality assessment, scalable grid, input-order validation or overwrite protection; very wide sheets are hard to inspect.",
+      "reuse": "Optional diagnostic concept only; use bounded layout, explicit ordering, output containment and human review in production.",
+      "verification": "Entire shell source read; no ffmpeg run, image inspection or shell portability test performed. Uses Bash arrays."
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "tools/verify/probe-mp4.sh",
+      "gitObject": "5e9d0b3ea4ed5cf8d3471ea2f9c6159276a09273",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/tools/verify/probe-mp4.sh",
+      "role": "Prints dimensions, codec, nominal frame rate and container duration from ffprobe, with optional dimensions/rate assertions.",
+      "contract": "Uses first video stream and r_frame_rate; rate difference must be strictly less than 0.5. Non-H264 codec only produces a warning.",
+      "risks": "Duration is not asserted. No full decode, audio existence, measured words, frame count, pixel format, VFR or listening checks; spec OK is narrow.",
+      "reuse": "Use as an informative probe, not final QA. Keep existing root toolkit strict encoded-file and audio checks.",
+      "verification": "Entire source read including direct raw fetch; compared assertions with README claims. No fixture or real-video run performed."
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "tools/verify/seek-shot.sh",
+      "gitObject": "2020ad13d269aa5b41708ee02d7eabc40b9c3a2d",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/tools/verify/seek-shot.sh",
+      "role": "Calls Playwright CLI to screenshot a local HTML file at requested query-string times.",
+      "contract": "Page must implement ?t=N pause/seek itself. Defaults to times zero, 1.5 and three seconds, with fixed 600 ms screenshot wait.",
+      "risks": "Included showcase lacks that harness. Unpinned npx may fetch code; stderr suppressed; no ready signal, viewport or numeric/path validation. Time-derived filenames can collide or escape intended naming.",
+      "reuse": "Adopt explicit seek/readiness contract instead; pin browser tooling, contain outputs and fail on page errors before using screenshots as evidence.",
+      "verification": "Entire source read and contract compared to showcase. No npx invocation, browser launch or deterministic-frame test performed."
+    }
+  ]
+}

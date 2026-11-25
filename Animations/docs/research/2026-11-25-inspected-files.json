@@ -1,0 +1,605 @@
+{
+  "scope": "Pinned additional targeted text documents beyond 30 README files; presence in this list means fetched and available for targeted static review, not a whole-file semantic certification",
+  "files": [
+    {
+      "repository": "thuann-vn/claude-3d-animated-shorts",
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "path": "SKILL.md",
+      "sha256": "d19884eba2f8fbcff3c71224c4304a1d526a83049a6fd2e496ea780fc0fd237b",
+      "bytes": 6645,
+      "url": "https://github.com/thuann-vn/claude-3d-animated-shorts/blob/f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/SKILL.md"
+    },
+    {
+      "repository": "thuann-vn/claude-3d-animated-shorts",
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "path": "engine/stickrig.js",
+      "sha256": "6a9b4960c45d266299f05d3e31ed303238295f8a98c7ac1a8d976345876507a3",
+      "bytes": 64136,
+      "url": "https://github.com/thuann-vn/claude-3d-animated-shorts/blob/f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/engine/stickrig.js"
+    },
+    {
+      "repository": "thuann-vn/claude-3d-animated-shorts",
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "path": "engine/render.cjs",
+      "sha256": "0c4979a8c2c41c86ac1bf1aca90af51d1adaf3623923e8dffaea5230832009fa",
+      "bytes": 2981,
+      "url": "https://github.com/thuann-vn/claude-3d-animated-shorts/blob/f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/engine/render.cjs"
+    },
+    {
+      "repository": "thuann-vn/claude-3d-animated-shorts",
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "path": "engine/package.json",
+      "sha256": "7f08d2104d65701bf3238959b76cdcfff5bc6cabbcfa2fa11949946765385e9d",
+      "bytes": 462,
+      "url": "https://github.com/thuann-vn/claude-3d-animated-shorts/blob/f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/engine/package.json"
+    },
+    {
+      "repository": "thuann-vn/claude-3d-animated-shorts",
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "path": "scripts/fetch-assets.sh",
+      "sha256": "fb5655a2dc8b934c7a9d8d1d583db0dc9f39e9b831475952b7b6b20f7444b2e9",
+      "bytes": 2041,
+      "url": "https://github.com/thuann-vn/claude-3d-animated-shorts/blob/f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/scripts/fetch-assets.sh"
+    },
+    {
+      "repository": "thuann-vn/claude-3d-animated-shorts",
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "path": "LICENSE",
+      "sha256": "5aa041dbc6ceedf8e34e1c318d1cb7f8a8af73866e8bec36eca8526f1a069bf8",
+      "bytes": 1441,
+      "url": "https://github.com/thuann-vn/claude-3d-animated-shorts/blob/f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/LICENSE"
+    },
+    {
+      "repository": "kodlaciz/yumurta-stili",
+      "commit": "0f66ed74c46b4626108ad9817a521627af881a8c",
+      "path": "SKILL.md",
+      "sha256": "bb5645a43683e4dcee2720bb0337294ef9f66b7f54196d55c8f4564799e90fb4",
+      "bytes": 19392,
+      "url": "https://github.com/kodlaciz/yumurta-stili/blob/0f66ed74c46b4626108ad9817a521627af881a8c/SKILL.md"
+    },
+    {
+      "repository": "kodlaciz/yumurta-stili",
+      "commit": "0f66ed74c46b4626108ad9817a521627af881a8c",
+      "path": "engine/render.mjs",
+      "sha256": "096714a88b2282e9d8a32c072308562494c9db59b10a0e4089cd2e9dc8647e36",
+      "bytes": 5062,
+      "url": "https://github.com/kodlaciz/yumurta-stili/blob/0f66ed74c46b4626108ad9817a521627af881a8c/engine/render.mjs"
+    },
+    {
+      "repository": "kodlaciz/yumurta-stili",
+      "commit": "0f66ed74c46b4626108ad9817a521627af881a8c",
+      "path": "engine/src/toon.js",
+      "sha256": "5ec5cc86f9ad0575f0ea192290a21ea5b772340937cd0893a86630a0ff1e76ec",
+      "bytes": 35646,
+      "url": "https://github.com/kodlaciz/yumurta-stili/blob/0f66ed74c46b4626108ad9817a521627af881a8c/engine/src/toon.js"
+    },
+    {
+      "repository": "kodlaciz/yumurta-stili",
+      "commit": "0f66ed74c46b4626108ad9817a521627af881a8c",
+      "path": "tools/zarf.py",
+      "sha256": "83d07f8e7276c683e39159796863581a2ef95fa92994fbfc47390fda74136ccf",
+      "bytes": 827,
+      "url": "https://github.com/kodlaciz/yumurta-stili/blob/0f66ed74c46b4626108ad9817a521627af881a8c/tools/zarf.py"
+    },
+    {
+      "repository": "kodlaciz/yumurta-stili",
+      "commit": "0f66ed74c46b4626108ad9817a521627af881a8c",
+      "path": "LICENSE",
+      "sha256": "5077f4a027883df36e520b5fc5ab6975f2f7e6e64ced1aae2040de6da18de9c5",
+      "bytes": 1067,
+      "url": "https://github.com/kodlaciz/yumurta-stili/blob/0f66ed74c46b4626108ad9817a521627af881a8c/LICENSE"
+    },
+    {
+      "repository": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "path": "skills/zach-d-films/SKILL.md",
+      "sha256": "eeda3e4a59e4f8cd5e873465303a84bd04ff8c6c3aef3aa5be16af94feee5744",
+      "bytes": 7045,
+      "url": "https://github.com/artemnovitckii/claude-animation-skills/blob/86f70106c9aeae1334184467da5776c533ada3bc/skills/zach-d-films/SKILL.md"
+    },
+    {
+      "repository": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "path": "kit/words.py",
+      "sha256": "94720c23ecd2ea4afaa3d1a18fb9ea764652a8e7abc9bd1d3ae0e9ccaf584d02",
+      "bytes": 3960,
+      "url": "https://github.com/artemnovitckii/claude-animation-skills/blob/86f70106c9aeae1334184467da5776c533ada3bc/kit/words.py"
+    },
+    {
+      "repository": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "path": "kit/setup.sh",
+      "sha256": "2835a54ef56c1a1002414246faa3d396f8bcd575f731b7dea6474296ddf4a594",
+      "bytes": 2623,
+      "url": "https://github.com/artemnovitckii/claude-animation-skills/blob/86f70106c9aeae1334184467da5776c533ada3bc/kit/setup.sh"
+    },
+    {
+      "repository": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "path": "LICENSE",
+      "sha256": "87111395ddb9252e4a9eb039a1bea0439571e069cdf497fd519737b4d3168d66",
+      "bytes": 1176,
+      "url": "https://github.com/artemnovitckii/claude-animation-skills/blob/86f70106c9aeae1334184467da5776c533ada3bc/LICENSE"
+    },
+    {
+      "repository": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "path": "LICENSE",
+      "sha256": "7d25ae95b305b884c08ce898e53b58d2e180ff0119e5d203d8b4ae30420f3b33",
+      "bytes": 1068,
+      "url": "https://github.com/JohnHeibel/ClaudeAnimationBase/blob/0ac8bf2b31942376cb6b8c4074715595d512acd2/LICENSE"
+    },
+    {
+      "repository": "buildwithhanif/claude-animation-skill",
+      "commit": "4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b",
+      "path": "plugins/claude-animation/skills/claude-animation/lib/film.mjs",
+      "sha256": "2c999da159b476d3b735cfbd78c010d501b9f03f198bca14b61fe2eaa977c937",
+      "bytes": 7248,
+      "url": "https://github.com/buildwithhanif/claude-animation-skill/blob/4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b/plugins/claude-animation/skills/claude-animation/lib/film.mjs"
+    },
+    {
+      "repository": "buildwithhanif/claude-animation-skill",
+      "commit": "4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b",
+      "path": "plugins/claude-animation/skills/claude-animation/lib/rigs/bean.mjs",
+      "sha256": "75c4dd4c9c8866c62c57ecdf6b02fffb622e0f9c05c41b66be99a4e330436f32",
+      "bytes": 9244,
+      "url": "https://github.com/buildwithhanif/claude-animation-skill/blob/4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b/plugins/claude-animation/skills/claude-animation/lib/rigs/bean.mjs"
+    },
+    {
+      "repository": "buildwithhanif/claude-animation-skill",
+      "commit": "4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b",
+      "path": "LICENSE",
+      "sha256": "22613aa5bd8808d19a66479717a0a88dd3e0dd199e0b48bed3fadb9ee327280b",
+      "bytes": 1080,
+      "url": "https://github.com/buildwithhanif/claude-animation-skill/blob/4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b/LICENSE"
+    },
+    {
+      "repository": "lemomo-ai/lemo-opuscar",
+      "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+      "path": "DIRECTOR.md",
+      "sha256": "82e1b46e0ef3b1f241e68a06df4311d409cde94ee8a902fa4780793e0155590c",
+      "bytes": 13679,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/blob/8ca0dd805e214bcc1d30714cd5b9d21cc02a454b/DIRECTOR.md"
+    },
+    {
+      "repository": "lemomo-ai/lemo-opuscar",
+      "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+      "path": "TECHNIQUE.md",
+      "sha256": "fb9904545be887d1ada6e618528b05e52d1d5cef7e684a21042a3b5c5877fe11",
+      "bytes": 14422,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/blob/8ca0dd805e214bcc1d30714cd5b9d21cc02a454b/TECHNIQUE.md"
+    },
+    {
+      "repository": "lemomo-ai/lemo-opuscar",
+      "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+      "path": "core/render/video.mjs",
+      "sha256": "128ef01b864d4e642900f9de575c03532cd2747c3b5a860ac8cd20bb607c08bd",
+      "bytes": 8156,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/blob/8ca0dd805e214bcc1d30714cd5b9d21cc02a454b/core/render/video.mjs"
+    },
+    {
+      "repository": "lemomo-ai/lemo-opuscar",
+      "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+      "path": "core/render/readcheck.mjs",
+      "sha256": "d567acf7dd1b4bdcb5a98586d823050f91c3c243af601bfd9218436c69f675bf",
+      "bytes": 5426,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/blob/8ca0dd805e214bcc1d30714cd5b9d21cc02a454b/core/render/readcheck.mjs"
+    },
+    {
+      "repository": "lemomo-ai/lemo-opuscar",
+      "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+      "path": "LICENSE",
+      "sha256": "07768caf240de25886f48e8053e384f2a7db40f331138671883d7b65f6758da7",
+      "bytes": 8317,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/blob/8ca0dd805e214bcc1d30714cd5b9d21cc02a454b/LICENSE"
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "path": "plugin/skills/brief2mp4/SKILL.md",
+      "sha256": "3e7294cf968ef5fcf80c66d3bc736e84db9926c260dec57d63df11499f649ae0",
+      "bytes": 29784,
+      "url": "https://github.com/qualixar/brief2mp4/blob/641682e3b808b6e3ee75619770572fdb5a94b5bc/plugin/skills/brief2mp4/SKILL.md"
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "path": "plugin/skills/brief2mp4/scripts/film.py",
+      "sha256": "bb2b80d10f6e2f5ab62c0cd3608d0d63f986d70b2cbf9c87f98d208876aebc66",
+      "bytes": 16706,
+      "url": "https://github.com/qualixar/brief2mp4/blob/641682e3b808b6e3ee75619770572fdb5a94b5bc/plugin/skills/brief2mp4/scripts/film.py"
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "path": "plugin/skills/brief2mp4/scripts/film_render.py",
+      "sha256": "36127fb2259968da45cc75e99c80fdab84f99fe92987fd025246c55a8d065445",
+      "bytes": 6331,
+      "url": "https://github.com/qualixar/brief2mp4/blob/641682e3b808b6e3ee75619770572fdb5a94b5bc/plugin/skills/brief2mp4/scripts/film_render.py"
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "path": "plugin/skills/brief2mp4/characters/render.js",
+      "sha256": "b54b1f6a9d406588c6d518296986f5e53fc2ed03b50eaa548782fedeaf107cf5",
+      "bytes": 13664,
+      "url": "https://github.com/qualixar/brief2mp4/blob/641682e3b808b6e3ee75619770572fdb5a94b5bc/plugin/skills/brief2mp4/characters/render.js"
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "path": "LICENSE",
+      "sha256": "e425366bcaefc61dc46f66782e7ee390239e446338381e3b62ef3d72854e4f2f",
+      "bytes": 1078,
+      "url": "https://github.com/qualixar/brief2mp4/blob/641682e3b808b6e3ee75619770572fdb5a94b5bc/LICENSE"
+    },
+    {
+      "repository": "yoruuuchan/create-blender-story-video",
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "path": "skills/create-blender-story-video/SKILL.md",
+      "sha256": "4e08dac1f097d91332b4ce0c61cbb91669996b434c3f699c7a82e1daecef0df4",
+      "bytes": 11043,
+      "url": "https://github.com/yoruuuchan/create-blender-story-video/blob/ac5a9d56f147cf449df5028e7da1a51a6e624f2d/skills/create-blender-story-video/SKILL.md"
+    },
+    {
+      "repository": "yoruuuchan/create-blender-story-video",
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "path": "skills/create-blender-story-video/scripts/render_supervisor.py",
+      "sha256": "15ab6853a359266a04fec655b27741e6c7dc5154ac768e866d0997aa8dc469b3",
+      "bytes": 24923,
+      "url": "https://github.com/yoruuuchan/create-blender-story-video/blob/ac5a9d56f147cf449df5028e7da1a51a6e624f2d/skills/create-blender-story-video/scripts/render_supervisor.py"
+    },
+    {
+      "repository": "yoruuuchan/create-blender-story-video",
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "path": "skills/create-blender-story-video/scripts/verify_media.py",
+      "sha256": "7ebf82492b92054bc4351cf2f9193d3854023330830b52dcc31c2643d9de4be8",
+      "bytes": 2037,
+      "url": "https://github.com/yoruuuchan/create-blender-story-video/blob/ac5a9d56f147cf449df5028e7da1a51a6e624f2d/skills/create-blender-story-video/scripts/verify_media.py"
+    },
+    {
+      "repository": "yoruuuchan/create-blender-story-video",
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "path": "skills/create-blender-story-video/scripts/production.py",
+      "sha256": "dc5006381f6ababa28e4b61e96c72a670244f94c0ff4cbce6bd02ec8788e5151",
+      "bytes": 21528,
+      "url": "https://github.com/yoruuuchan/create-blender-story-video/blob/ac5a9d56f147cf449df5028e7da1a51a6e624f2d/skills/create-blender-story-video/scripts/production.py"
+    },
+    {
+      "repository": "yoruuuchan/create-blender-story-video",
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "path": "LICENSE",
+      "sha256": "895613bf20f52f20bd4564ca55bc0de057cf9e1b909e2069e616e5f13c0b9952",
+      "bytes": 1067,
+      "url": "https://github.com/yoruuuchan/create-blender-story-video/blob/ac5a9d56f147cf449df5028e7da1a51a6e624f2d/LICENSE"
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "commit": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
+      "path": "skills/dcc/blender/scenario-blender-rigging/SKILL.md",
+      "sha256": "63b4522bffd878d4333577392880c72b2a786cb5f99b13ebe272bffccb548344",
+      "bytes": 20815,
+      "url": "https://github.com/scenario-labs/skills/blob/3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b/skills/dcc/blender/scenario-blender-rigging/SKILL.md"
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "commit": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
+      "path": "skills/dcc/blender/scenario-blender-animation/SKILL.md",
+      "sha256": "ddfd6ab0de644cd6d86919e11752616bddbcb18948410daf71c1e8dc77fec747",
+      "bytes": 20853,
+      "url": "https://github.com/scenario-labs/skills/blob/3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b/skills/dcc/blender/scenario-blender-animation/SKILL.md"
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "commit": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
+      "path": "skills/dcc/blender/scenario-blender-previs-storyboard/SKILL.md",
+      "sha256": "6cd8d335f2c98d05d2a03f1440224531c8ac082ad1b21ac5ab513d926b261d22",
+      "bytes": 20154,
+      "url": "https://github.com/scenario-labs/skills/blob/3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b/skills/dcc/blender/scenario-blender-previs-storyboard/SKILL.md"
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "commit": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
+      "path": "LICENSE",
+      "sha256": "26f54ae8c2f3d1fb0e3f810a599e6fb51852d1f176b97578961826be3bb98cef",
+      "bytes": 1070,
+      "url": "https://github.com/scenario-labs/skills/blob/3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b/LICENSE"
+    },
+    {
+      "repository": "ahujasid/mcp-for-blender",
+      "commit": "a5a8acf2c6ae44a73670e0caf34663f16456d645",
+      "path": "LICENSE",
+      "sha256": "049501fd54d27852507853a5b88094ca1c6ff97404418a5032f3310eecc9cde6",
+      "bytes": 1071,
+      "url": "https://github.com/ahujasid/mcp-for-blender/blob/a5a8acf2c6ae44a73670e0caf34663f16456d645/LICENSE"
+    },
+    {
+      "repository": "remotion-dev/remotion",
+      "commit": "0e28fd7c83df8a06e13fbe17048e6187df60f516",
+      "path": "LICENSE.md",
+      "sha256": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09",
+      "bytes": 2849,
+      "url": "https://github.com/remotion-dev/remotion/blob/0e28fd7c83df8a06e13fbe17048e6187df60f516/LICENSE.md"
+    },
+    {
+      "repository": "remotion-dev/skills",
+      "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+      "path": "skills/remotion-best-practices/SKILL.md",
+      "sha256": "b65ec262485151a7d105dd73e4ecea9e27e058c2d2d97be0f68531fbda75cb29",
+      "bytes": 4391,
+      "url": "https://github.com/remotion-dev/skills/blob/a3f4098a2afd0e13f6a6f8c8760e275f75457ea9/skills/remotion-best-practices/SKILL.md"
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "81869faaa769c3a1f720ac6adcf59d3201a58046",
+      "path": "LICENSE",
+      "sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+      "bytes": 10763,
+      "url": "https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/LICENSE"
+    },
+    {
+      "repository": "motion-canvas/motion-canvas",
+      "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "path": "LICENSE",
+      "sha256": "b3f12201916c5d478263cd210cf17f3d0c007d03bd574e0b77cac6307953068e",
+      "bytes": 1070,
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/LICENSE"
+    },
+    {
+      "repository": "midrender/revideo",
+      "commit": "b5de67a009a55aa2768a1e178b0446b2479a0b4e",
+      "path": "LICENSE",
+      "sha256": "b3f12201916c5d478263cd210cf17f3d0c007d03bd574e0b77cac6307953068e",
+      "bytes": 1070,
+      "url": "https://github.com/midrender/revideo/blob/b5de67a009a55aa2768a1e178b0446b2479a0b4e/LICENSE"
+    },
+    {
+      "repository": "ManimCommunity/manim",
+      "commit": "37056b0e6e23df7be1f7087a98eb2fb5c81737f2",
+      "path": "LICENSE",
+      "sha256": "c6a922fc1cfaed7ac0f87aa1dc77ebf5a3c8d1ccc5ab01da33153f0d013bf019",
+      "bytes": 1072,
+      "url": "https://github.com/ManimCommunity/manim/blob/37056b0e6e23df7be1f7087a98eb2fb5c81737f2/LICENSE"
+    },
+    {
+      "repository": "ManimCommunity/manim",
+      "commit": "37056b0e6e23df7be1f7087a98eb2fb5c81737f2",
+      "path": "LICENSE.community",
+      "sha256": "78e87bb648bdf08c827dd398a11e29cbdf74c3203969d3738dba3eb09d5c2022",
+      "bytes": 1088,
+      "url": "https://github.com/ManimCommunity/manim/blob/37056b0e6e23df7be1f7087a98eb2fb5c81737f2/LICENSE.community"
+    },
+    {
+      "repository": "theatre-js/theatre",
+      "commit": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+      "path": "LICENSE",
+      "sha256": "32a36fa187169c24228aaf6889371e7ffb4273d327ef37e340994e7ca157879b",
+      "bytes": 45927,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/LICENSE"
+    },
+    {
+      "repository": "pixiv/three-vrm",
+      "commit": "f0a0e13ebcb7a70230bb1768dcafc8dbe84ad672",
+      "path": "LICENSE",
+      "sha256": "279ec82987aec7e72ecb9850bb704a87e352d577bc7581454c30f3551a88ea92",
+      "bytes": 1072,
+      "url": "https://github.com/pixiv/three-vrm/blob/f0a0e13ebcb7a70230bb1768dcafc8dbe84ad672/LICENSE"
+    },
+    {
+      "repository": "pmndrs/react-three-fiber",
+      "commit": "d74622ea8ed717f7212d7e19d65ff3e325508389",
+      "path": "LICENSE",
+      "sha256": "9c35b5de7b7493a707fffe4eb23bd2f7f449153c1911f7c6eefb4e591fd5349a",
+      "bytes": 1072,
+      "url": "https://github.com/pmndrs/react-three-fiber/blob/d74622ea8ed717f7212d7e19d65ff3e325508389/LICENSE"
+    },
+    {
+      "repository": "DanielSWolf/rhubarb-lip-sync",
+      "commit": "9b9573cd21b253c9ba58739bbd1aa0b50b991bff",
+      "path": "LICENSE.md",
+      "sha256": "c9a10d99959990ec6802c5e2d519fb23665affa7ba32abbdea5b251ee5f93af6",
+      "bytes": 27808,
+      "url": "https://github.com/DanielSWolf/rhubarb-lip-sync/blob/9b9573cd21b253c9ba58739bbd1aa0b50b991bff/LICENSE.md"
+    },
+    {
+      "repository": "m-bain/whisperX",
+      "commit": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+      "path": "LICENSE",
+      "sha256": "cddc25bce26226b4a04ed12839d9006b7a4403da9020ef6428ef7282a6567441",
+      "bytes": 1297,
+      "url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/LICENSE"
+    },
+    {
+      "repository": "kaomei/stickman-video-director",
+      "commit": "10287822ba47579321068da1b93801face9160dd",
+      "path": "LICENSE",
+      "sha256": "39db520f9483ddb84418c21d59547f39da00083bf2dae1039166299d64f715c3",
+      "bytes": 1093,
+      "url": "https://github.com/kaomei/stickman-video-director/blob/10287822ba47579321068da1b93801face9160dd/LICENSE"
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "path": "LICENSE",
+      "sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+      "bytes": 1064,
+      "url": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/LICENSE"
+    },
+    {
+      "repository": "Hmzbo/animation-skills",
+      "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+      "path": "skills/oss/motion-canvas/SKILL.md",
+      "sha256": "002de0b30766c8c1a5916a79885b252b6c49487c7d49e7034243a122cdc5811c",
+      "bytes": 8455,
+      "url": "https://github.com/Hmzbo/animation-skills/blob/42dd41ec0b700999d2d013f19affa3c72333f265/skills/oss/motion-canvas/SKILL.md"
+    },
+    {
+      "repository": "Hmzbo/animation-skills",
+      "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+      "path": "skills/oss/threejs/SKILL.md",
+      "sha256": "f30592db58602c013654e70ceb2868a0ee44800edb164c47fa163a98c4ddd6ca",
+      "bytes": 7022,
+      "url": "https://github.com/Hmzbo/animation-skills/blob/42dd41ec0b700999d2d013f19affa3c72333f265/skills/oss/threejs/SKILL.md"
+    },
+    {
+      "repository": "Hmzbo/animation-skills",
+      "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+      "path": "LICENSE",
+      "sha256": "2c9fa172868a0d63eb5c03352a4b8a159515fdf7c8bce8644c8a79d711c56d3a",
+      "bytes": 1079,
+      "url": "https://github.com/Hmzbo/animation-skills/blob/42dd41ec0b700999d2d013f19affa3c72333f265/LICENSE"
+    },
+    {
+      "repository": "zhuyansen/awesome-claude-video-skills",
+      "commit": "963ea9fad228f022866c394ed695d6f09f00625e",
+      "path": "LICENSE",
+      "sha256": "61c757039cd4d216eb6eaafadad6b13dc594b221fdcca96afc5bbe2cbab08dcd",
+      "bytes": 344,
+      "url": "https://github.com/zhuyansen/awesome-claude-video-skills/blob/963ea9fad228f022866c394ed695d6f09f00625e/LICENSE"
+    },
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "path": "LICENSE",
+      "sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+      "bytes": 1064,
+      "url": "https://github.com/iart-ai/javascript-animation-skills/blob/060f7467a6e5ae5b57c90c9cb1b3508c13b88e49/LICENSE"
+    },
+    {
+      "repository": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "path": "LICENSE",
+      "sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+      "bytes": 1064,
+      "url": "https://github.com/iart-ai/webgl-animation-skills/blob/0041933813688c357804f7b13dcb85095c5a3210/LICENSE"
+    },
+    {
+      "repository": "ManimCommunity/manim-voiceover",
+      "commit": "3dc0d95d2f1d9d0937872b3dd68c7b38c4dfc96a",
+      "path": "LICENSE",
+      "sha256": "71ed6936079871afa2986d8ebf137a35bd36322ca02a090654ca375756b39a27",
+      "bytes": 1088,
+      "url": "https://github.com/ManimCommunity/manim-voiceover/blob/3dc0d95d2f1d9d0937872b3dd68c7b38c4dfc96a/LICENSE"
+    },
+    {
+      "repository": "blender/blender",
+      "commit": "755ada6b3da7acc305a6c06bc0ace9cd8c8cc60f",
+      "path": "COPYING",
+      "sha256": "19e6f4b541772f9d7b98a52bdbca3ebd5ef9e404956a9a6de68bfc3c1a178387",
+      "bytes": 302,
+      "url": "https://github.com/blender/blender/blob/755ada6b3da7acc305a6c06bc0ace9cd8c8cc60f/COPYING"
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "81869faaa769c3a1f720ac6adcf59d3201a58046",
+      "path": "packages/core/src/runtime/adapters/three.ts",
+      "sha256": "39a10556087cb4911408c02e285adf8e43a4b681bd3e936cb817cdf266c9e76a",
+      "bytes": 4937,
+      "url": "https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/packages/core/src/runtime/adapters/three.ts"
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "81869faaa769c3a1f720ac6adcf59d3201a58046",
+      "path": "packages/core/src/runtime/adapters/three.test.ts",
+      "sha256": "472fda5cb0c38887bd3cfe1dff3447eb7c7cd85f08605a9afd290f2b45fed7f7",
+      "bytes": 1977,
+      "url": "https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/packages/core/src/runtime/adapters/three.test.ts"
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "81869faaa769c3a1f720ac6adcf59d3201a58046",
+      "path": "skills/hyperframes/SKILL.md",
+      "sha256": "6c67ce2bea9d0078b80aeebbf9fdf10f261b541d4e18d04eef9622db81aa9c8e",
+      "bytes": 7722,
+      "url": "https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/hyperframes/SKILL.md"
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "81869faaa769c3a1f720ac6adcf59d3201a58046",
+      "path": "skills/hyperframes/references/sound.md",
+      "sha256": "0e7cf882b5aef638ca66dc2989a1fba1b7ea61772d2307a3acb502090cb72e7c",
+      "bytes": 3651,
+      "url": "https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/hyperframes/references/sound.md"
+    },
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "path": "skills/javascript-animation/SKILL.md",
+      "sha256": "e793b8c561de063356ca1e206113b7de1c1cd6b9bbbbcf2a80d7faeaaa6d4da9",
+      "bytes": 9088,
+      "url": "https://github.com/iart-ai/javascript-animation-skills/blob/060f7467a6e5ae5b57c90c9cb1b3508c13b88e49/skills/javascript-animation/SKILL.md"
+    },
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "path": "skills/soundtrack/SKILL.md",
+      "sha256": "d98e18833695a076ceb8cc0d0f652433afaf7b9646d0a2650201655d1d9791a3",
+      "bytes": 4862,
+      "url": "https://github.com/iart-ai/javascript-animation-skills/blob/060f7467a6e5ae5b57c90c9cb1b3508c13b88e49/skills/soundtrack/SKILL.md"
+    },
+    {
+      "repository": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "path": "skills/threejs-animation/SKILL.md",
+      "sha256": "5d9e36ae05b4d9fee1d665d147c37b5e726252c7935c74f692e513ed36e11a45",
+      "bytes": 13610,
+      "url": "https://github.com/iart-ai/webgl-animation-skills/blob/0041933813688c357804f7b13dcb85095c5a3210/skills/threejs-animation/SKILL.md"
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "path": "plugin/skills/brief2mp4/scripts/film_voice.py",
+      "sha256": "ed24196422e98c951b3332e2798775e6bf710f015eb2717b4be4233f9e437f7c",
+      "bytes": 5753,
+      "url": "https://github.com/qualixar/brief2mp4/blob/641682e3b808b6e3ee75619770572fdb5a94b5bc/plugin/skills/brief2mp4/scripts/film_voice.py"
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "path": "tests/test_film_voice.py",
+      "sha256": "cce226b6f53d5853439c6ffb0739839d99dc8f7fb6801adaad176d47aa2d01e1",
+      "bytes": 7568,
+      "url": "https://github.com/qualixar/brief2mp4/blob/641682e3b808b6e3ee75619770572fdb5a94b5bc/tests/test_film_voice.py"
+    },
+    {
+      "repository": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "path": "ANIMATION_GUIDE.md",
+      "sha256": "f638e1fb3876f587e39ec11a20e2df3aac91421c926d82c2743768642caab990",
+      "bytes": 36029,
+      "url": "https://github.com/JohnHeibel/ClaudeAnimationBase/blob/0ac8bf2b31942376cb6b8c4074715595d512acd2/ANIMATION_GUIDE.md"
+    },
+    {
+      "repository": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "path": "render.mjs",
+      "sha256": "1151ad59ad0c7bbe59e4e273465689d81d41f896d6bafc8981b527d110b77fe6",
+      "bytes": 11754,
+      "url": "https://github.com/JohnHeibel/ClaudeAnimationBase/blob/0ac8bf2b31942376cb6b8c4074715595d512acd2/render.mjs"
+    },
+    {
+      "repository": "Hmzbo/animation-skills",
+      "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+      "path": "skills/oss/wgpu-shaders/SKILL.md",
+      "sha256": "4b7c57e25a45d9c429f416ad1177e9ff24c2cc0344a0dc0b0ea7560885680422",
+      "bytes": 7574,
+      "url": "https://github.com/Hmzbo/animation-skills/blob/42dd41ec0b700999d2d013f19affa3c72333f265/skills/oss/wgpu-shaders/SKILL.md"
+    },
+    {
+      "repository": "Hmzbo/animation-skills",
+      "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+      "path": "skills/source-available/remotion/SKILL.md",
+      "sha256": "99e19f7249b6ab42ac038f28f7e13686e122f91c8ab2d54a53701eb49eafc159",
+      "bytes": 6848,
+      "url": "https://github.com/Hmzbo/animation-skills/blob/42dd41ec0b700999d2d013f19affa3c72333f265/skills/source-available/remotion/SKILL.md"
+    },
+    {
+      "repository": "Hmzbo/animation-skills",
+      "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+      "path": "skills/proprietary-free/gsap-motion/SKILL.md",
+      "sha256": "4cffa6f353cae1ac4559abd9ff8aa112cb19737fed7f94349f68edaf6b98af9e",
+      "bytes": 6947,
+      "url": "https://github.com/Hmzbo/animation-skills/blob/42dd41ec0b700999d2d013f19affa3c72333f265/skills/proprietary-free/gsap-motion/SKILL.md"
+    }
+  ]
+}

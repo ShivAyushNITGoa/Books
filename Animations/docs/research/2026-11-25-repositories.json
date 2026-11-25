@@ -1,0 +1,879 @@
+{
+  "researched_on": "2026-11-25",
+  "scope": "30 repositories screened using pinned metadata, README and complete Git tree listings; 75 additional targeted code, skill and license documents retrieved for static inspection. Not a complete code/security audit. No upstream installation, model download, execution, rendering, listening or measured performance benchmark was performed.",
+  "policy": "No upstream media or implementation files imported into active Animations runtime. Cached fetched text is outside deliverable. Repository metadata and hashes are research evidence, not a license grant.",
+  "repositories": [
+    {
+      "full_name": "thuann-vn/claude-3d-animated-shorts",
+      "html_url": "https://github.com/thuann-vn/claude-3d-animated-shorts",
+      "description": "Claude skill: vertical 3D animated story Shorts (three.js) in the RicksClips style \u2014 real 3D characters, office/home sets, no AI video",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-11-10T09:30:42Z",
+      "pushed_at": "2026-11-12T08:39:02Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "size": 4057,
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 326,
+      "readme_sha256": "6d2c84d38385371781e67b317b21277c6d6e463763b2235c5b7eb13606bd9e63",
+      "readme_bytes": 3868,
+      "readme_url": "https://github.com/thuann-vn/claude-3d-animated-shorts/blob/f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/README.md",
+      "reviewed_license_note": "MIT code/docs; separate asset licenses, including fetched rig assets",
+      "targeted_inspected_files": [
+        "SKILL.md",
+        "engine/stickrig.js",
+        "engine/render.cjs",
+        "engine/package.json",
+        "scripts/fetch-assets.sh",
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "kodlaciz/yumurta-stili",
+      "html_url": "https://github.com/kodlaciz/yumurta-stili",
+      "description": "3B d\u00fcnyada 2B yumurta kafal\u0131 karakterler: Claude ile koddan, \u00f6l\u00e7\u00fclm\u00fc\u015f stil. three.js + Canvas 2D, Remotion yok.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-11-21T18:56:50Z",
+      "pushed_at": "2026-11-21T18:57:03Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 12239,
+      "commit": "0f66ed74c46b4626108ad9817a521627af881a8c",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 78,
+      "readme_sha256": "2152b4a4f639063f46da28bebb4a4345dbb21974fbcfecdb3e2bfd57acf21dce",
+      "readme_bytes": 9441,
+      "readme_url": "https://github.com/kodlaciz/yumurta-stili/blob/0f66ed74c46b4626108ad9817a521627af881a8c/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "SKILL.md",
+        "engine/render.mjs",
+        "engine/src/toon.js",
+        "tools/zarf.py",
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "artemnovitckii/claude-animation-skills",
+      "html_url": "https://github.com/artemnovitckii/claude-animation-skills",
+      "description": "Eleven Claude Code skills that make animations for reels, no footage needed: low-poly, Minecraft-style voxel, 3D cartoon explainer, Kurzgesagt-style space, Dan Koe line art, stick figure, minimal line art, 3D map route, exploded view, line graph.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-11-01T02:53:31Z",
+      "pushed_at": "2026-11-17T10:15:03Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "size": 2443,
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 111,
+      "readme_sha256": "358712b5ea3be1b34e33a8f47cfbd61e1d88f69af8c6e3d426ef6e509a904fe9",
+      "readme_bytes": 7503,
+      "readme_url": "https://github.com/artemnovitckii/claude-animation-skills/blob/86f70106c9aeae1334184467da5776c533ada3bc/README.md",
+      "reviewed_license_note": "MIT source; font OFL notices; downloaded tools/models retain their own terms",
+      "targeted_inspected_files": [
+        "skills/zach-d-films/SKILL.md",
+        "kit/words.py",
+        "kit/setup.sh",
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "JohnHeibel/ClaudeAnimationBase",
+      "html_url": "https://github.com/JohnHeibel/ClaudeAnimationBase",
+      "description": "A starter kit for animating hand-painted cartoons with Claude: p5.js + p5.brush, the Clawd character, 31 acted emotions and a guide for the model",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-09-23T20:27:00Z",
+      "pushed_at": "2026-09-24T07:41:21Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 8183,
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 21,
+      "readme_sha256": "c383c6bf64add0bdd38c0244616faa4adf859e1aae93cb93223a8de822924801",
+      "readme_bytes": 3786,
+      "readme_url": "https://github.com/JohnHeibel/ClaudeAnimationBase/blob/0ac8bf2b31942376cb6b8c4074715595d512acd2/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE",
+        "ANIMATION_GUIDE.md",
+        "render.mjs"
+      ]
+    },
+    {
+      "full_name": "JohnHeibel/PDoomVideo",
+      "html_url": "https://github.com/JohnHeibel/PDoomVideo",
+      "description": "Source code for the Claude Opus 5.5 music video for I'm Upping My P(doom)",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-09-22T23:32:19Z",
+      "pushed_at": "2026-09-25T15:11:03Z",
+      "license": null,
+      "size": 3577,
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 30,
+      "readme_sha256": "30a612a163c5ebc0aab69154c15aa3a887c677f46e065d11ba88e944ad213526",
+      "readme_bytes": 2777,
+      "readme_url": "https://github.com/JohnHeibel/PDoomVideo/blob/fa546a38092e75f2b079e6a86d6abc54dd525d17/README.md",
+      "reviewed_license_note": "No top-level license detected; prefer separately MIT-licensed ClaudeAnimationBase for reuse",
+      "targeted_inspected_files": []
+    },
+    {
+      "full_name": "buildwithhanif/claude-animation-skill",
+      "html_url": "https://github.com/buildwithhanif/claude-animation-skill",
+      "description": "Hand-drawn 2D animation written as code: detail bible, a detailed ant rig, brush/watercolour pen, frame-matched recreation loop, synthesised sound. Node canvas + ffmpeg.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-09-23T10:44:48Z",
+      "pushed_at": "2026-09-23T16:49:40Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 2605,
+      "commit": "4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 68,
+      "readme_sha256": "0a30e0f53125594f2f915476c4a3b7c01fbae9c2976071d7aa39226b71857388",
+      "readme_bytes": 6838,
+      "readme_url": "https://github.com/buildwithhanif/claude-animation-skill/blob/4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "plugins/claude-animation/skills/claude-animation/lib/film.mjs",
+        "plugins/claude-animation/skills/claude-animation/lib/rigs/bean.mjs",
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "lemomo-ai/lemo-opuscar",
+      "html_url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "description": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. \u00b7 \u4e00\u5957\u7528\u4ee3\u7801\u505a\u7247\u7684\u98ce\u683c\u5de5\u5177\u7bb1\uff1a99 \u79cd\u73b0\u6210\u98ce\u683c\uff0c\u4e5f\u80fd\u505a\u51fa\u4f60\u81ea\u5df1\u7684",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-09-26T10:10:41Z",
+      "pushed_at": "2026-11-23T04:53:40Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "size": 216416,
+      "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 4666,
+      "readme_sha256": "6911e2e3bc850db6282ef5c9f1bbc4de4d49cdd222f56cc46763d885f0447e87",
+      "readme_bytes": 99304,
+      "readme_url": "https://github.com/lemomo-ai/lemo-opuscar/blob/8ca0dd805e214bcc1d30714cd5b9d21cc02a454b/README.md",
+      "reviewed_license_note": "Mixed: MIT project code, CC BY-NC 4.0 Markdown/prompt docs, CC BY 4.0 project contributions to demos; explicit asset/voice/mascot exclusions and additional commercial terms",
+      "targeted_inspected_files": [
+        "DIRECTOR.md",
+        "TECHNIQUE.md",
+        "core/render/video.mjs",
+        "core/render/readcheck.mjs",
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "qualixar/brief2mp4",
+      "html_url": "https://github.com/qualixar/brief2mp4",
+      "description": "Claude Code and Codex skill: turn a written brief into a finished, checked MP4. Motion graphics, explainer videos and documentaries, YouTube Shorts, 3D and Blender animation, 82 art forms, talking characters. Also installs brief2motion for animated websites. Free, MIT.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-11-14T11:57:20Z",
+      "pushed_at": "2026-11-24T08:27:08Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 34830,
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 572,
+      "readme_sha256": "1ddc2f3a4d0b4fffb8b196bc25581ab18515b1365511ce37c1f713eb5160459a",
+      "readme_bytes": 39754,
+      "readme_url": "https://github.com/qualixar/brief2mp4/blob/641682e3b808b6e3ee75619770572fdb5a94b5bc/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "plugin/skills/brief2mp4/SKILL.md",
+        "plugin/skills/brief2mp4/scripts/film.py",
+        "plugin/skills/brief2mp4/scripts/film_render.py",
+        "plugin/skills/brief2mp4/characters/render.js",
+        "LICENSE",
+        "plugin/skills/brief2mp4/scripts/film_voice.py",
+        "tests/test_film_voice.py"
+      ]
+    },
+    {
+      "full_name": "yoruuuchan/create-blender-story-video",
+      "html_url": "https://github.com/yoruuuchan/create-blender-story-video",
+      "description": "Agent Skill for resilient Blender story-video production, monitoring, Resolve editing, and verified 4K delivery",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-07-30T02:53:01Z",
+      "pushed_at": "2026-11-24T09:01:57Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 14172,
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 55,
+      "readme_sha256": "68a52bb71e8c9d207de7d0a82c9a6be11e659c028e1e11d95d501ac03f5550dd",
+      "readme_bytes": 11270,
+      "readme_url": "https://github.com/yoruuuchan/create-blender-story-video/blob/ac5a9d56f147cf449df5028e7da1a51a6e624f2d/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "skills/create-blender-story-video/SKILL.md",
+        "skills/create-blender-story-video/scripts/render_supervisor.py",
+        "skills/create-blender-story-video/scripts/verify_media.py",
+        "skills/create-blender-story-video/scripts/production.py",
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "scenario-labs/skills",
+      "html_url": "https://github.com/scenario-labs/skills",
+      "description": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-08-12T10:08:49Z",
+      "pushed_at": "2026-11-25T07:16:19Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 49866,
+      "commit": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 2828,
+      "readme_sha256": "fa5cab9e731969aea961e1eefd64548ac5f2b2cae269c7a9348686a6a93a4b47",
+      "readme_bytes": 71081,
+      "readme_url": "https://github.com/scenario-labs/skills/blob/3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "skills/dcc/blender/scenario-blender-rigging/SKILL.md",
+        "skills/dcc/blender/scenario-blender-animation/SKILL.md",
+        "skills/dcc/blender/scenario-blender-previs-storyboard/SKILL.md",
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "ahujasid/mcp-for-blender",
+      "html_url": "https://github.com/ahujasid/mcp-for-blender",
+      "description": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2025-03-07T09:58:58Z",
+      "pushed_at": "2026-11-18T10:27:07Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 2706,
+      "commit": "a5a8acf2c6ae44a73670e0caf34663f16456d645",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 111,
+      "readme_sha256": "58d30e2ae5c708cabb72f2a2acd66b0437cb605bde08afa66ce25787febcf15d",
+      "readme_bytes": 39908,
+      "readme_url": "https://github.com/ahujasid/mcp-for-blender/blob/a5a8acf2c6ae44a73670e0caf34663f16456d645/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "remotion-dev/remotion",
+      "html_url": "https://github.com/remotion-dev/remotion",
+      "description": "\ud83c\udfa5      Make videos programmatically with React",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2020-06-23T19:49:10Z",
+      "pushed_at": "2026-11-25T15:21:10Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "size": 4480607,
+      "commit": "0e28fd7c83df8a06e13fbe17048e6187df60f516",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 16440,
+      "readme_sha256": "2206827db004f0d2404fdb0c816bd9a7d6431846176e75b37971bd48090556dd",
+      "readme_bytes": 4626,
+      "readme_url": "https://github.com/remotion-dev/remotion/blob/0e28fd7c83df8a06e13fbe17048e6187df60f516/README.md",
+      "reviewed_license_note": "Custom Remotion License; source-available, with eligibility limits and paid company licensing",
+      "targeted_inspected_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "full_name": "remotion-dev/skills",
+      "html_url": "https://github.com/remotion-dev/skills",
+      "description": "Agent Skills",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-01-19T09:58:43Z",
+      "pushed_at": "2026-11-24T17:19:19Z",
+      "license": null,
+      "size": 680,
+      "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 412,
+      "readme_sha256": "a3bc3d18bccdcc2a6f39365fda88cd062cb8809ab889600030411eefbf3b68ac",
+      "readme_bytes": 3734,
+      "readme_url": "https://github.com/remotion-dev/skills/blob/a3f4098a2afd0e13f6a6f8c8760e275f75457ea9/README.md",
+      "reviewed_license_note": "No root blanket license found in inspected tree; do not infer copying permission from public availability or framework license",
+      "targeted_inspected_files": [
+        "skills/remotion-best-practices/SKILL.md"
+      ]
+    },
+    {
+      "full_name": "heygen-com/hyperframes",
+      "html_url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-03-10T01:51:06Z",
+      "pushed_at": "2026-11-25T15:37:59Z",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "size": 558684,
+      "commit": "81869faaa769c3a1f720ac6adcf59d3201a58046",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 12475,
+      "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2",
+      "readme_bytes": 36233,
+      "readme_url": "https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/README.md",
+      "reviewed_license_note": "Apache-2.0",
+      "targeted_inspected_files": [
+        "LICENSE",
+        "packages/core/src/runtime/adapters/three.ts",
+        "packages/core/src/runtime/adapters/three.test.ts",
+        "skills/hyperframes/SKILL.md",
+        "skills/hyperframes/references/sound.md"
+      ]
+    },
+    {
+      "full_name": "motion-canvas/motion-canvas",
+      "html_url": "https://github.com/motion-canvas/motion-canvas",
+      "description": "Visualize Your Ideas With Code",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2022-08-03T16:30:14Z",
+      "pushed_at": "2026-07-02T20:01:32Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 11047,
+      "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 1242,
+      "readme_sha256": "9895daa20be79849a312b5cb5b9ed36db2d1a6dfe9731b5e53a67b222abe9cd9",
+      "readme_bytes": 5266,
+      "readme_url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "midrender/revideo",
+      "html_url": "https://github.com/midrender/revideo",
+      "description": "Create Videos with Code",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2024-03-11T10:04:04Z",
+      "pushed_at": "2026-07-15T22:43:55Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 22463,
+      "commit": "b5de67a009a55aa2768a1e178b0446b2479a0b4e",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 957,
+      "readme_sha256": "583e1dcb418fd2cd5d13b5d90dcde1be52f3ba86e32220d07bfeac8852b0a0b8",
+      "readme_bytes": 3685,
+      "readme_url": "https://github.com/midrender/revideo/blob/b5de67a009a55aa2768a1e178b0446b2479a0b4e/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "ManimCommunity/manim",
+      "html_url": "https://github.com/ManimCommunity/manim",
+      "description": "A community-maintained Python framework for creating mathematical animations. ",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2020-05-19T02:37:13Z",
+      "pushed_at": "2026-11-24T23:18:18Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 51343,
+      "commit": "37056b0e6e23df7be1f7087a98eb2fb5c81737f2",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 1611,
+      "readme_sha256": "41cac8aeb33a726c1b0a70d10233ee06d9cd73c6df0bace8145637d75c5fc283",
+      "readme_bytes": 8378,
+      "readme_url": "https://github.com/ManimCommunity/manim/blob/37056b0e6e23df7be1f7087a98eb2fb5c81737f2/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE",
+        "LICENSE.community"
+      ]
+    },
+    {
+      "full_name": "theatre-js/theatre",
+      "html_url": "https://github.com/theatre-js/theatre",
+      "description": "Motion design editor for the web",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2013-12-23T11:02:52Z",
+      "pushed_at": "2024-08-14T13:20:18Z",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "size": 27636,
+      "commit": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 1325,
+      "readme_sha256": "a5b6be8fec45220609f12ca629884dbb6567bd545cd4ad849d90ad49fdc564f2",
+      "readme_bytes": 5032,
+      "readme_url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/README.md",
+      "reviewed_license_note": "Apache-2.0",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "pixiv/three-vrm",
+      "html_url": "https://github.com/pixiv/three-vrm",
+      "description": "Use VRM on Three.js",
+      "default_branch": "dev",
+      "archived": false,
+      "created_at": "2019-06-04T08:25:28Z",
+      "pushed_at": "2026-11-24T08:30:55Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 128211,
+      "commit": "f0a0e13ebcb7a70230bb1768dcafc8dbe84ad672",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 571,
+      "readme_sha256": "09cd85c8a6d8b2616bd43b190ed78fd34dbc5b35cd9b1d93b196c976a09c804d",
+      "readme_bytes": 4455,
+      "readme_url": "https://github.com/pixiv/three-vrm/blob/f0a0e13ebcb7a70230bb1768dcafc8dbe84ad672/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "pmndrs/react-three-fiber",
+      "html_url": "https://github.com/pmndrs/react-three-fiber",
+      "description": "\ud83c\udde8\ud83c\udded A React renderer for Three.js",
+      "default_branch": "master",
+      "archived": false,
+      "created_at": "2019-02-25T14:31:51Z",
+      "pushed_at": "2026-10-21T15:24:39Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 31505,
+      "commit": "d74622ea8ed717f7212d7e19d65ff3e325508389",
+      "readme_path": "readme.md",
+      "tree_truncated": false,
+      "tree_paths": 274,
+      "readme_sha256": "29c7319a41a30b95319e68d540672efaa31a2c3bd44bad6ef2e48b93d00d4ab6",
+      "readme_bytes": 14301,
+      "readme_url": "https://github.com/pmndrs/react-three-fiber/blob/d74622ea8ed717f7212d7e19d65ff3e325508389/readme.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "DanielSWolf/rhubarb-lip-sync",
+      "html_url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "description": "Rhubarb Lip Sync is a command-line tool that automatically creates 2D mouth animation from voice recordings. You can use it for characters in computer games, in animated cartoons, or in any other project that requires animating mouths based on existing recordings.",
+      "default_branch": "master",
+      "archived": false,
+      "created_at": "2015-10-19T19:23:32Z",
+      "pushed_at": "2026-06-16T08:00:38Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "size": 120528,
+      "commit": "9b9573cd21b253c9ba58739bbd1aa0b50b991bff",
+      "readme_path": "README.adoc",
+      "tree_truncated": false,
+      "tree_paths": 5658,
+      "readme_sha256": "3c7dcb74008ca9eb96f5f258ca4f82e9a49ed9614d93f89bc98bd27ac3a22b43",
+      "readme_bytes": 23164,
+      "readme_url": "https://github.com/DanielSWolf/rhubarb-lip-sync/blob/9b9573cd21b253c9ba58739bbd1aa0b50b991bff/README.adoc",
+      "reviewed_license_note": "MIT implementation plus separate permissive dependency notices",
+      "targeted_inspected_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "full_name": "m-bain/whisperX",
+      "html_url": "https://github.com/m-bain/whisperX",
+      "description": "WhisperX:  Automatic Speech Recognition with Word-level Timestamps (& Diarization)",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2022-12-09T02:34:23Z",
+      "pushed_at": "2026-11-21T12:32:21Z",
+      "license": {
+        "key": "bsd-2-clause",
+        "name": "BSD 2-Clause \"Simplified\" License",
+        "spdx_id": "BSD-2-Clause",
+        "url": "https://api.github.com/licenses/bsd-2-clause",
+        "node_id": "MDc6TGljZW5zZTQ="
+      },
+      "size": 42007,
+      "commit": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 43,
+      "readme_sha256": "cd84507e53e25c5acedd228c8c32856897f22d6fe3499aec33c200ba79a456f5",
+      "readme_bytes": 16328,
+      "readme_url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/README.md",
+      "reviewed_license_note": "BSD-2-Clause",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "kaomei/stickman-video-director",
+      "html_url": "https://github.com/kaomei/stickman-video-director",
+      "description": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-08-03T07:44:33Z",
+      "pushed_at": "2026-11-24T05:48:03Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 777123,
+      "commit": "10287822ba47579321068da1b93801face9160dd",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 2530,
+      "readme_sha256": "0fa34cf5277a1d55d0ba352ccf037f5894bba4288e7b4132110c3853dd9ac7d5",
+      "readme_bytes": 57876,
+      "readme_url": "https://github.com/kaomei/stickman-video-director/blob/10287822ba47579321068da1b93801face9160dd/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "iart-ai/motion-skills",
+      "html_url": "https://github.com/iart-ai/motion-skills",
+      "description": "56 open-source skills that teach your AI coding agent to make motion graphics, animation & video \u2014 kinetic typography, data-viz, explainers, TikTok/Reels, WebGL, Manim. 19 installable packs. By iart.ai, the AI motion agent.",
+      "default_branch": "master",
+      "archived": false,
+      "created_at": "2026-06-22T12:40:08Z",
+      "pushed_at": "2026-11-18T06:14:33Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 5044,
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 12,
+      "readme_sha256": "f81311fa9d529664b3f8caae9ca5d2b5b290dc6b100b03245d33826f303b05c9",
+      "readme_bytes": 8306,
+      "readme_url": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "Hmzbo/animation-skills",
+      "html_url": "https://github.com/Hmzbo/animation-skills",
+      "description": "Monorepo of Agent Skills that turn AI coding agents into an animation studio: Manim, Motion Canvas, Three.js, wgpu, Remotion, GSAP - code-driven motion graphics rendered to MP4",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-08-22T21:13:20Z",
+      "pushed_at": "2026-10-08T17:57:48Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 107,
+      "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 100,
+      "readme_sha256": "ae4975b12ecf2252f7f8c9110285ebdfb2b5fc59da62b4d216f4defb73278ebb",
+      "readme_bytes": 3184,
+      "readme_url": "https://github.com/Hmzbo/animation-skills/blob/42dd41ec0b700999d2d013f19affa3c72333f265/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "skills/oss/motion-canvas/SKILL.md",
+        "skills/oss/threejs/SKILL.md",
+        "LICENSE",
+        "skills/oss/wgpu-shaders/SKILL.md",
+        "skills/source-available/remotion/SKILL.md",
+        "skills/proprietary-free/gsap-motion/SKILL.md"
+      ]
+    },
+    {
+      "full_name": "zhuyansen/awesome-claude-video-skills",
+      "html_url": "https://github.com/zhuyansen/awesome-claude-video-skills",
+      "description": "Open-source skills and toolkits that let Claude Code, Codex and other coding agents make video. 180 repos by type, each security-graded. English / \u4e2d\u6587.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-09-27T04:06:05Z",
+      "pushed_at": "2026-11-24T19:09:42Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "size": 43744,
+      "commit": "963ea9fad228f022866c394ed695d6f09f00625e",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 378,
+      "readme_sha256": "ea56ff96ab2147a189f2e8f76a9314f53fdb0858aefb1b12f45604bb5f78d05d",
+      "readme_bytes": 191265,
+      "readme_url": "https://github.com/zhuyansen/awesome-claude-video-skills/blob/963ea9fad228f022866c394ed695d6f09f00625e/README.md",
+      "reviewed_license_note": "Discovery index; NOASSERTION metadata is not a positive license grant; linked repos independently reviewed",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "iart-ai/javascript-animation-skills",
+      "html_url": "https://github.com/iart-ai/javascript-animation-skills",
+      "description": "Every frame drawn in JavaScript \u2014 the Opus 5.5-style animation technique as agent skills: hand-drawn canvas animation, zero image assets, code-synthesized soundtrack, A/V sync check.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-09-23T09:38:46Z",
+      "pushed_at": "2026-11-11T16:16:21Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 8995,
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 47,
+      "readme_sha256": "361ac2193e5a250fbb0f8630701b41a9dc6bd2b438e9c27cd83e71bf71da3699",
+      "readme_bytes": 9376,
+      "readme_url": "https://github.com/iart-ai/javascript-animation-skills/blob/060f7467a6e5ae5b57c90c9cb1b3508c13b88e49/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE",
+        "skills/javascript-animation/SKILL.md",
+        "skills/soundtrack/SKILL.md"
+      ]
+    },
+    {
+      "full_name": "iart-ai/webgl-animation-skills",
+      "html_url": "https://github.com/iart-ai/webgl-animation-skills",
+      "description": "3D motion / WebGL skills for Claude Code \u2014 Three.js, GLSL shaders, particle systems, GPU render troubleshooting, and AI video direction, off the core 2D/Lottie path.",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2026-06-22T02:56:13Z",
+      "pushed_at": "2026-11-11T16:15:53Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 12845,
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 29,
+      "readme_sha256": "abceb47831f95d62a2a3d617a102afc08053a41657c53ec2a97a216ca5982eb9",
+      "readme_bytes": 6013,
+      "readme_url": "https://github.com/iart-ai/webgl-animation-skills/blob/0041933813688c357804f7b13dcb85095c5a3210/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE",
+        "skills/threejs-animation/SKILL.md"
+      ]
+    },
+    {
+      "full_name": "ManimCommunity/manim-voiceover",
+      "html_url": "https://github.com/ManimCommunity/manim-voiceover",
+      "description": "Manim plugin for all things voiceover",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2022-10-13T09:50:48Z",
+      "pushed_at": "2026-06-15T04:48:13Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "size": 1108,
+      "commit": "3dc0d95d2f1d9d0937872b3dd68c7b38c4dfc96a",
+      "readme_path": "README.md",
+      "tree_truncated": false,
+      "tree_paths": 125,
+      "readme_sha256": "c892c4135087c9adc3a97104c4bc1bdaade6b243cb85305c398f4cc4a8d74704",
+      "readme_bytes": 2847,
+      "readme_url": "https://github.com/ManimCommunity/manim-voiceover/blob/3dc0d95d2f1d9d0937872b3dd68c7b38c4dfc96a/README.md",
+      "reviewed_license_note": "MIT",
+      "targeted_inspected_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "full_name": "blender/blender",
+      "html_url": "https://github.com/blender/blender",
+      "description": "Official mirror of Blender",
+      "default_branch": "main",
+      "archived": false,
+      "created_at": "2019-10-09T12:47:28Z",
+      "pushed_at": "2026-11-25T15:28:52Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "size": 1458333,
+      "commit": "755ada6b3da7acc305a6c06bc0ace9cd8c8cc60f",
+      "readme_path": ".github/README.md",
+      "tree_truncated": false,
+      "tree_paths": 22364,
+      "readme_sha256": "addaad6ff1577c1c13ac15b3ed486c8180108975e3524c142d83e5999292029d",
+      "readme_bytes": 1568,
+      "readme_url": "https://github.com/blender/blender/blob/755ada6b3da7acc305a6c06bc0ace9cd8c8cc60f/.github/README.md",
+      "reviewed_license_note": "GNU GPL per COPYING; consult referenced full GPL text for exact terms",
+      "targeted_inspected_files": [
+        "COPYING"
+      ]
+    }
+  ]
+}

@@ -9,3 +9,5 @@
 - Keep absolute-time updates seekable. Ground actors to the actual support surface; test gait, contacts and opaque occlusion. Finite geometry is not proof of visual acceptance.
 - Final render requires fresh ordered approvals and real voice/word evidence. Delivery additionally requires fresh machine QA plus human review. Never fake approvals or use estimated words as measured timing.
 - Run npm run check and optional npm run test:browser. Browser tests, codec QA, reference comparison, listening and human acceptance are separate evidence types; report exactly what ran.
+
+- Preview audio is a per-request choice: silent feedback and previews with audio are both valid. Follow the current request and ask if unspecified; do not infer a permanent preference from a past preview. Do not substitute silence for requested audio. Final-render voice/approval/QA requirements remain unchanged.

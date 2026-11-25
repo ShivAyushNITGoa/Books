@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "policy": "Every pinned blob and submodule reference recorded. Asset exclusion is a path policy, not content verification. No file is semantically reviewed merely because it was inventoried. Submodule contents require their own pinned inventories.",
+  "repositories": [
+    {
+      "repository": "thuann-vn/claude-3d-animated-shorts",
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "inventory": "inventories/thuann-vn--claude-3d-animated-shorts.jsonl",
+      "inventorySHA256": "161fbaf4484983c9be4aea829b78f7d933da0b189fc7976303d3c1ec0e82c15c",
+      "upstreamTreeSHA256": "b9f1e56dd81a4158fde64a68b152fa7c3f3ec6d0d5b4120f250c61f197c7d0ae",
+      "entries": 309,
+      "blobs": 309,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 56,
+        "asset-excluded-by-path-policy": 253
+      },
+      "licenseMetadata": "NOASSERTION",
+      "treeComplete": true
+    },
+    {
+      "repository": "kodlaciz/yumurta-stili",
+      "commit": "0f66ed74c46b4626108ad9817a521627af881a8c",
+      "inventory": "inventories/kodlaciz--yumurta-stili.jsonl",
+      "inventorySHA256": "090fafe592da6ddda15a0e759eb64796c09c836564f010d841a68b1e82c63139",
+      "upstreamTreeSHA256": "fb00d2d8d66c9fcb433d6252c5b2e93ddcbfcbeba51cfab4682f78c4c25b05ac",
+      "entries": 66,
+      "blobs": 66,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 59,
+        "asset-excluded-by-path-policy": 7
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "inventory": "inventories/artemnovitckii--claude-animation-skills.jsonl",
+      "inventorySHA256": "53a8d7a819d60ff46787fa2b720fc80e139f6b55ffb1857c79ff2b58920c80d9",
+      "upstreamTreeSHA256": "37d1b178487a6808627a8b8901025fad02e473837695bac1cd29040d9e0a7e1a",
+      "entries": 87,
+      "blobs": 87,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 72,
+        "asset-excluded-by-path-policy": 15
+      },
+      "licenseMetadata": "NOASSERTION",
+      "treeComplete": true
+    },
+    {
+      "repository": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "inventory": "inventories/JohnHeibel--ClaudeAnimationBase.jsonl",
+      "inventorySHA256": "910d6dc14703585f36a303c6a822484a003f94459016b20ede62d28bad08b338",
+      "upstreamTreeSHA256": "9d644c84c5e463f173dc2da6331764d519f77db638163858db26ec86a23254fe",
+      "entries": 18,
+      "blobs": 18,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 15,
+        "asset-excluded-by-path-policy": 3
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "JohnHeibel/PDoomVideo",
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "inventory": "inventories/JohnHeibel--PDoomVideo.jsonl",
+      "inventorySHA256": "7cb5f55281d36ddb75ac31071a55268c4d5a42cd96df0e29fc24766a9059e32f",
+      "upstreamTreeSHA256": "e452e4b5b503f19bf85fefefb64b5c2cc7f195530b42cd36e10d8e7c3e74b28f",
+      "entries": 26,
+      "blobs": 26,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 25,
+        "asset-excluded-by-path-policy": 1
+      },
+      "licenseMetadata": null,
+      "treeComplete": true
+    },
+    {
+      "repository": "buildwithhanif/claude-animation-skill",
+      "commit": "4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b",
+      "inventory": "inventories/buildwithhanif--claude-animation-skill.jsonl",
+      "inventorySHA256": "73267168d59be5f2356c5764831c1de83be68ef686061c3dff7d6355b9b7aaa9",
+      "upstreamTreeSHA256": "6b869c968a2efa29a1b3b87644e1d1aaa72ec4cbae88b71a234f349ba84ee44d",
+      "entries": 51,
+      "blobs": 51,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 43,
+        "asset-excluded-by-path-policy": 8
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "lemomo-ai/lemo-opuscar",
+      "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+      "inventory": "inventories/lemomo-ai--lemo-opuscar.jsonl",
+      "inventorySHA256": "be8c251676f8556b6f274115048e54470b761aa6d1cde530fe9ffc4a32ada114",
+      "upstreamTreeSHA256": "db43e305b52282f7bd02c5a80479e117bef9a4c2c9ea17ddaef28b9f8f4745b4",
+      "entries": 3944,
+      "blobs": 3944,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 2882,
+        "asset-excluded-by-path-policy": 1062
+      },
+      "licenseMetadata": "NOASSERTION",
+      "treeComplete": true
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "inventory": "inventories/qualixar--brief2mp4.jsonl",
+      "inventorySHA256": "52244730c17cf10187a25a3fb9ff860ce184871ae578c605e843b6c5d5d14e9d",
+      "upstreamTreeSHA256": "05d1f970431d215c733e8c8dae44f1831ccb8752f76527c1e25609df8da77480",
+      "entries": 516,
+      "blobs": 516,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 381,
+        "asset-excluded-by-path-policy": 135
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "yoruuuchan/create-blender-story-video",
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "inventory": "inventories/yoruuuchan--create-blender-story-video.jsonl",
+      "inventorySHA256": "507025649489981b3fde5cab01461aa8f7a6a40c71e8da0718a780be276bf830",
+      "upstreamTreeSHA256": "5227a126cb65065a952dc94b60afccc8baebd0183a9dbfe31b748b96244d433c",
+      "entries": 40,
+      "blobs": 40,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 37,
+        "asset-excluded-by-path-policy": 3
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "commit": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
+      "inventory": "inventories/scenario-labs--skills.jsonl",
+      "inventorySHA256": "403b91d061fba60c7738c515a9132ca9de9d96e86ae41d1532b139b70159a13f",
+      "upstreamTreeSHA256": "ce7f38f38d33ef56cbb59d6d97ce568d9cc067bbe13fa989274f54222ec2e06b",
+      "entries": 2125,
+      "blobs": 2125,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 2025,
+        "symlink-target-review-required": 8,
+        "asset-excluded-by-path-policy": 92
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "ahujasid/mcp-for-blender",
+      "commit": "a5a8acf2c6ae44a73670e0caf34663f16456d645",
+      "inventory": "inventories/ahujasid--mcp-for-blender.jsonl",
+      "inventorySHA256": "97e7495a67c0b2a747282a3ef8340727010dd45f9b79b215d5f00a984281b5c8",
+      "upstreamTreeSHA256": "8e31b01d1d70d29677a98ac5101be2daab9e979c5b464a86922d75e83de86e74",
+      "entries": 90,
+      "blobs": 90,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 82,
+        "asset-excluded-by-path-policy": 8
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "remotion-dev/remotion",
+      "commit": "0e28fd7c83df8a06e13fbe17048e6187df60f516",
+      "inventory": "inventories/remotion-dev--remotion.jsonl",
+      "inventorySHA256": "d2770605a3b411ff3cfcd77251cd5b5449a0d21696da9db93b720758adc653f1",
+      "upstreamTreeSHA256": "9cc35526c52f131f6bc2f7e785c81c7be587e0af583e70e25e7b4faa74a06aee",
+      "entries": 14849,
+      "blobs": 14849,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 13666,
+        "symlink-target-review-required": 30,
+        "asset-excluded-by-path-policy": 1153
+      },
+      "licenseMetadata": "NOASSERTION",
+      "treeComplete": true
+    },
+    {
+      "repository": "remotion-dev/skills",
+      "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+      "inventory": "inventories/remotion-dev--skills.jsonl",
+      "inventorySHA256": "b7dab25cacf5bbc20143ef699ed7c1289b0eb46d9a44d1c425da46f17c9ffa2f",
+      "upstreamTreeSHA256": "66d161baf8ff5c10f8a25b45f3dcf6ecdf52f8b7d9a6f71e8ca73218e29fc40a",
+      "entries": 271,
+      "blobs": 271,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 242,
+        "asset-excluded-by-path-policy": 29
+      },
+      "licenseMetadata": null,
+      "treeComplete": true
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "81869faaa769c3a1f720ac6adcf59d3201a58046",
+      "inventory": "inventories/heygen-com--hyperframes.jsonl",
+      "inventorySHA256": "4002005529a9a4b2b1065dae3526395b291c649df8ec6d705d89597c9fae8b57",
+      "upstreamTreeSHA256": "bb1a189f08a9db3a56cf1d7bd31e1b841aab5e264e5bfa3106901182085a3054",
+      "entries": 10919,
+      "blobs": 10919,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 10040,
+        "asset-excluded-by-path-policy": 877,
+        "symlink-target-review-required": 2
+      },
+      "licenseMetadata": "Apache-2.0",
+      "treeComplete": true
+    },
+    {
+      "repository": "motion-canvas/motion-canvas",
+      "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "inventory": "inventories/motion-canvas--motion-canvas.jsonl",
+      "inventorySHA256": "4534c814f556c1b555087d2095ea7bceb27f6beaa8fa5644bfc752700f950bf8",
+      "upstreamTreeSHA256": "915fb612f1ef61156187966693d640e949788d593c21e2c66b1e513000d28474",
+      "entries": 1059,
+      "blobs": 1059,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 1035,
+        "asset-excluded-by-path-policy": 24
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "midrender/revideo",
+      "commit": "b5de67a009a55aa2768a1e178b0446b2479a0b4e",
+      "inventory": "inventories/midrender--revideo.jsonl",
+      "inventorySHA256": "ad901a1a63b53f1144e91294c3f30ede2f8fa611382c0e13586a2d8ab4e37f9e",
+      "upstreamTreeSHA256": "540a2e9bbf23725486ecbdd5109afbef4c5cd8a03f3208faa9a975f3ee614d88",
+      "entries": 833,
+      "blobs": 832,
+      "submodules": 1,
+      "scopes": {
+        "content-review-required": 804,
+        "asset-excluded-by-path-policy": 28,
+        "submodule-unexpanded": 1
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "ManimCommunity/manim",
+      "commit": "37056b0e6e23df7be1f7087a98eb2fb5c81737f2",
+      "inventory": "inventories/ManimCommunity--manim.jsonl",
+      "inventorySHA256": "8dfb8d250bacecadb067dd94d3aef53c9341fadabd5184ba2850bd64ed707382",
+      "upstreamTreeSHA256": "6b6d207932db1a68b588d79b6432b702d7239d4acaa454ade93f5f0c35f31f87",
+      "entries": 1460,
+      "blobs": 1460,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 1162,
+        "asset-excluded-by-path-policy": 297,
+        "symlink-target-review-required": 1
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "theatre-js/theatre",
+      "commit": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+      "inventory": "inventories/theatre-js--theatre.jsonl",
+      "inventorySHA256": "2b938d3800daa9d2142ca4cb5c41805cf5fe83bda2457872edc5dfbb5d8d2230",
+      "upstreamTreeSHA256": "71cd585e9d1bd14ddaf3458db21b505ea3008c1997b83dcf76aed1d80a801008",
+      "entries": 1029,
+      "blobs": 1029,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 1000,
+        "asset-excluded-by-path-policy": 29
+      },
+      "licenseMetadata": "Apache-2.0",
+      "treeComplete": true
+    },
+    {
+      "repository": "pixiv/three-vrm",
+      "commit": "f0a0e13ebcb7a70230bb1768dcafc8dbe84ad672",
+      "inventory": "inventories/pixiv--three-vrm.jsonl",
+      "inventorySHA256": "dec04375ffd351a1524116e7b45d97598af022159be7cd1644c51a7b737b18c7",
+      "upstreamTreeSHA256": "6c1976c49190e74300ece84f33579f02b39cccd67b96d552f5528217fe451853",
+      "entries": 478,
+      "blobs": 478,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 435,
+        "asset-excluded-by-path-policy": 43
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "pmndrs/react-three-fiber",
+      "commit": "d74622ea8ed717f7212d7e19d65ff3e325508389",
+      "inventory": "inventories/pmndrs--react-three-fiber.jsonl",
+      "inventorySHA256": "60b78f587c19224296f51a9952d9c1d6e58db464e8bd1fb4f0615d26b0e1e873",
+      "upstreamTreeSHA256": "27f3886fb83dc3cf84d8d81f96a1fb74bda32b1ad2ef6805b5e1c8a8bb1e7ab7",
+      "entries": 228,
+      "blobs": 228,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 182,
+        "asset-excluded-by-path-policy": 46
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "DanielSWolf/rhubarb-lip-sync",
+      "commit": "9b9573cd21b253c9ba58739bbd1aa0b50b991bff",
+      "inventory": "inventories/DanielSWolf--rhubarb-lip-sync.jsonl",
+      "inventorySHA256": "1360b8d36fb491e077193ebb93780230c37624de5e1483b11a84c9f572f50553",
+      "upstreamTreeSHA256": "5f0ed3dd9add967504f0d911d555442640e7c64c9be34e43fa67bce3b9442083",
+      "entries": 5152,
+      "blobs": 5152,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 4954,
+        "asset-excluded-by-path-policy": 198
+      },
+      "licenseMetadata": "NOASSERTION",
+      "treeComplete": true
+    },
+    {
+      "repository": "m-bain/whisperX",
+      "commit": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+      "inventory": "inventories/m-bain--whisperX.jsonl",
+      "inventorySHA256": "02fd40b76ad84770de63a78be3988907fa66dcfc0697ae7634bf9e3081168335",
+      "upstreamTreeSHA256": "2c03b3184f0fa18f027a4b02eb96a98e48361ee5b383f01605999a16d095105a",
+      "entries": 36,
+      "blobs": 36,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 33,
+        "asset-excluded-by-path-policy": 3
+      },
+      "licenseMetadata": "BSD-2-Clause",
+      "treeComplete": true
+    },
+    {
+      "repository": "kaomei/stickman-video-director",
+      "commit": "10287822ba47579321068da1b93801face9160dd",
+      "inventory": "inventories/kaomei--stickman-video-director.jsonl",
+      "inventorySHA256": "47d7671ca01b1e4a103aa35fddfd161d3eed3b21b31a763e794a13c83de3aea2",
+      "upstreamTreeSHA256": "f338ef135a1149b3f9f6980375f8605403438663b1d255d17eb027264fea17bc",
+      "entries": 2207,
+      "blobs": 2207,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 674,
+        "asset-excluded-by-path-policy": 1533
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "inventory": "inventories/iart-ai--motion-skills.jsonl",
+      "inventorySHA256": "eeb8ec8dd898fbd6b049370f6940a8417f603b765170dde49f5185085f6c6093",
+      "upstreamTreeSHA256": "3ae32bcba34e657bc7d1ec67c9305610a1482dc2f28aacac34cdec764523e778",
+      "entries": 10,
+      "blobs": 10,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 8,
+        "asset-excluded-by-path-policy": 2
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "Hmzbo/animation-skills",
+      "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+      "inventory": "inventories/Hmzbo--animation-skills.jsonl",
+      "inventorySHA256": "4a7c1a908906de586f95424795b6525f6bfec28a61a41ae2652b7f2a629af413",
+      "upstreamTreeSHA256": "90955c8e6f223567b0a4ab59db3e8fc7e635ee91c5815d0cf147b1deea6b0f64",
+      "entries": 67,
+      "blobs": 67,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 67
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "zhuyansen/awesome-claude-video-skills",
+      "commit": "963ea9fad228f022866c394ed695d6f09f00625e",
+      "inventory": "inventories/zhuyansen--awesome-claude-video-skills.jsonl",
+      "inventorySHA256": "2a482d170cf6ddd007417538661cefb751eff63abc5ea050288aa32770ac3948",
+      "upstreamTreeSHA256": "ddf2b8b9e87e29803c10b8e561cb97763518d836df13f9118d049e1806eeb80c",
+      "entries": 373,
+      "blobs": 373,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 7,
+        "asset-excluded-by-path-policy": 366
+      },
+      "licenseMetadata": "NOASSERTION",
+      "treeComplete": true
+    },
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "inventory": "inventories/iart-ai--javascript-animation-skills.jsonl",
+      "inventorySHA256": "883ab2eb674c58f3d25e514993a43f21ac521b17ca4a913adce9f3e73eaba671",
+      "upstreamTreeSHA256": "a9068827cebf740d429a4aa104a18d2872d7589db48ff95a464693a983c2f1ea",
+      "entries": 30,
+      "blobs": 30,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 28,
+        "asset-excluded-by-path-policy": 2
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "inventory": "inventories/iart-ai--webgl-animation-skills.jsonl",
+      "inventorySHA256": "9c877d4f2d84a474b7999a1c9e8d76d6e1a94449787be7cb07cb9197421c451e",
+      "upstreamTreeSHA256": "950a10535773baa40892318e23f0346e782e3bde815e5b48ff7ba27be859d286",
+      "entries": 20,
+      "blobs": 20,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 19,
+        "asset-excluded-by-path-policy": 1
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "ManimCommunity/manim-voiceover",
+      "commit": "3dc0d95d2f1d9d0937872b3dd68c7b38c4dfc96a",
+      "inventory": "inventories/ManimCommunity--manim-voiceover.jsonl",
+      "inventorySHA256": "80efc5c9a42dab385bd87353315bfc1e89d2fed027860b1a6d8d983780523e31",
+      "upstreamTreeSHA256": "bc50b719b830d7a3f936349d5252910ce8a9ffa47f2ebbdbc7c83cc189262cc1",
+      "entries": 102,
+      "blobs": 102,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 92,
+        "asset-excluded-by-path-policy": 10
+      },
+      "licenseMetadata": "MIT",
+      "treeComplete": true
+    },
+    {
+      "repository": "blender/blender",
+      "commit": "755ada6b3da7acc305a6c06bc0ace9cd8c8cc60f",
+      "inventory": "inventories/blender--blender.jsonl",
+      "inventorySHA256": "c243a45953393252e7dbdce064b70b93217f6d89af91e2ff71df07e74314fb84",
+      "upstreamTreeSHA256": "e06bd8037a1c8828e378f8f8217034289c38cc2c62d9b79e94a7447c99620289",
+      "entries": 20990,
+      "blobs": 20985,
+      "submodules": 5,
+      "scopes": {
+        "content-review-required": 13968,
+        "symlink-target-review-required": 1,
+        "asset-excluded-by-path-policy": 7016,
+        "submodule-unexpanded": 5
+      },
+      "licenseMetadata": "NOASSERTION",
+      "treeComplete": true
+    }
+  ]
+}

@@ -10,6 +10,19 @@ This is not a drag-and-drop desktop editor or an automatic guarantee of referenc
 
 > **Rights:** neither source repository supplied a blanket license covering all first-party material. See [LICENSE_STATUS.md](LICENSE_STATUS.md). Inclusion in Books does not grant otherwise-missing redistribution rights; attribution and license notices are preserved.
 
+## Guided planning and expanded research
+
+Choose style, dimension, pace, tone, presentation, voice and resource constraints independently with the [universal toolkit planner and specification](docs/universal/README.md):
+
+```sh
+npm run animations -- plan --interactive
+npm run animations -- plan docs/universal/example-answers.json
+```
+
+This returns an advisory workflow, not generated scenes or approvals. It labels proposed integrations separately from the existing engine. The [exhaustive research ledger](research/audit/README.md) records every path in 30 pinned trees and separately tracks actual per-file reviews; the exhaustive semantic audit is **not finished**.
+
+**Preview choice is per request:** silent feedback previews and previews with audio are both valid. Follow the current request; ask if unspecified rather than assuming a permanent preference. Default `render` supports silent previews. A dedicated audiovisual preview command remains an implementation gap; do not substitute silence or a buzz for requested narration. Final-render voice/QA requirements are unchanged.
+
 ## Start here
 
 Requires Node **22.17+**, Python **3.11+**, system **FFmpeg + ffprobe** on PATH, and a Playwright-compatible Chromium with its system libraries. Python audio/analysis packages are optional until final sound assembly.

@@ -5,7 +5,9 @@ import {ROOT,serve} from './server.mjs';
 import {schema,GATES} from './contracts.mjs';
 import {loadProject,approve,readApprovals,fingerprint} from './projects.mjs';
 import {inspectProject,render,qa,execute} from './production.mjs';
+import {runPlanner} from './workflow-planner.mjs';
 const help=`Animations — combined production toolkit
+  plan <answers.json> | --questions | --interactive  guided advisory workflow selector
   init <id> [--style dimensional|studio]     create a source-only project
   validate <folder>                         validate timebase, paths, shots
   serve <folder> [--port 3333]               preview, bound to 0.0.0.0
@@ -22,6 +24,7 @@ const args=process.argv.slice(2),command=args.shift();
 function option(key){const i=args.indexOf('--'+key);return i<0?undefined:args[i+1];}
 try{
  if(!command||['help','--help','-h'].includes(command))console.log(help);
+ else if(command==='plan') console.log(JSON.stringify(await runPlanner(args),null,2));
  else if(command==='doctor'){
   for(const [cmd,a] of [['node',['--version']],['ffmpeg',['-version']],['ffprobe',['-version']],['python3',['--version']]]){const r=await execute(cmd,a);console.log((r.stdout.toString()||r.stderr).split('\n')[0]);}
   const {chromium}=await import('playwright');console.log('Chromium:',process.env.CHROMIUM_PATH||chromium.executablePath());

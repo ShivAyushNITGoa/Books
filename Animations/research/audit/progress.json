@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "repositoriesInventoried": 30,
+  "entries": 67385,
+  "counts": {
+    "content-review-required": 54093,
+    "asset-excluded-by-path-policy": 13244,
+    "symlink-target-review-required": 42,
+    "submodule-unexpanded": 6
+  },
+  "semanticReviewed": 12,
+  "sourceEntriesPending": 54123,
+  "allSourceReviewed": false,
+  "repositories": {
+    "thuann-vn/claude-3d-animated-shorts": {
+      "content-review-required": 56,
+      "asset-excluded-by-path-policy": 253
+    },
+    "kodlaciz/yumurta-stili": {
+      "content-review-required": 59,
+      "asset-excluded-by-path-policy": 7
+    },
+    "artemnovitckii/claude-animation-skills": {
+      "content-review-required": 72,
+      "asset-excluded-by-path-policy": 15
+    },
+    "JohnHeibel/ClaudeAnimationBase": {
+      "content-review-required": 15,
+      "asset-excluded-by-path-policy": 3
+    },
+    "JohnHeibel/PDoomVideo": {
+      "content-review-required": 25,
+      "asset-excluded-by-path-policy": 1
+    },
+    "buildwithhanif/claude-animation-skill": {
+      "content-review-required": 43,
+      "asset-excluded-by-path-policy": 8
+    },
+    "lemomo-ai/lemo-opuscar": {
+      "content-review-required": 2882,
+      "asset-excluded-by-path-policy": 1062
+    },
+    "qualixar/brief2mp4": {
+      "content-review-required": 381,
+      "asset-excluded-by-path-policy": 135
+    },
+    "yoruuuchan/create-blender-story-video": {
+      "content-review-required": 37,
+      "asset-excluded-by-path-policy": 3
+    },
+    "scenario-labs/skills": {
+      "content-review-required": 2025,
+      "symlink-target-review-required": 8,
+      "asset-excluded-by-path-policy": 92
+    },
+    "ahujasid/mcp-for-blender": {
+      "content-review-required": 82,
+      "asset-excluded-by-path-policy": 8
+    },
+    "remotion-dev/remotion": {
+      "content-review-required": 13666,
+      "symlink-target-review-required": 30,
+      "asset-excluded-by-path-policy": 1153
+    },
+    "remotion-dev/skills": {
+      "content-review-required": 242,
+      "asset-excluded-by-path-policy": 29
+    },
+    "heygen-com/hyperframes": {
+      "content-review-required": 10040,
+      "asset-excluded-by-path-policy": 877,
+      "symlink-target-review-required": 2
+    },
+    "motion-canvas/motion-canvas": {
+      "content-review-required": 1035,
+      "asset-excluded-by-path-policy": 24
+    },
+    "midrender/revideo": {
+      "content-review-required": 804,
+      "asset-excluded-by-path-policy": 28,
+      "submodule-unexpanded": 1
+    },
+    "ManimCommunity/manim": {
+      "content-review-required": 1162,
+      "asset-excluded-by-path-policy": 297,
+      "symlink-target-review-required": 1
+    },
+    "theatre-js/theatre": {
+      "content-review-required": 1000,
+      "asset-excluded-by-path-policy": 29
+    },
+    "pixiv/three-vrm": {
+      "content-review-required": 435,
+      "asset-excluded-by-path-policy": 43
+    },
+    "pmndrs/react-three-fiber": {
+      "content-review-required": 182,
+      "asset-excluded-by-path-policy": 46
+    },
+    "DanielSWolf/rhubarb-lip-sync": {
+      "content-review-required": 4954,
+      "asset-excluded-by-path-policy": 198
+    },
+    "m-bain/whisperX": {
+      "content-review-required": 33,
+      "asset-excluded-by-path-policy": 3
+    },
+    "kaomei/stickman-video-director": {
+      "content-review-required": 674,
+      "asset-excluded-by-path-policy": 1533
+    },
+    "iart-ai/motion-skills": {
+      "content-review-required": 8,
+      "asset-excluded-by-path-policy": 2,
+      "semanticReviewed": 8
+    },
+    "Hmzbo/animation-skills": {
+      "content-review-required": 67
+    },
+    "zhuyansen/awesome-claude-video-skills": {
+      "content-review-required": 7,
+      "asset-excluded-by-path-policy": 366
+    },
+    "iart-ai/javascript-animation-skills": {
+      "content-review-required": 28,
+      "asset-excluded-by-path-policy": 2,
+      "semanticReviewed": 4
+    },
+    "iart-ai/webgl-animation-skills": {
+      "content-review-required": 19,
+      "asset-excluded-by-path-policy": 1
+    },
+    "ManimCommunity/manim-voiceover": {
+      "content-review-required": 92,
+      "asset-excluded-by-path-policy": 10
+    },
+    "blender/blender": {
+      "content-review-required": 13968,
+      "symlink-target-review-required": 1,
+      "asset-excluded-by-path-policy": 7016,
+      "submodule-unexpanded": 5
+    }
+  },
+  "limits": "Structural/hash checks cannot prove the truth of review prose. Upstream media is excluded, not visually reviewed. Unexpanded submodules remain open scope."
+}
