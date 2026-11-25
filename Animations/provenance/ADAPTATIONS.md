@@ -89,7 +89,7 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - Shared root/toolkit AGENTS instructions, Claude/Gemini/Copilot pointers, original `agent.json`, read-only `context` and portable handoff template. No provider SDK/key/hosted-model dependency added. Production imports are lazy so discovery works without npm packages. Optional context hashes approval sources but does not emit media/evidence/reviewer contents or grant approvals.
 - The user explicitly permitted required repository media. Historical snapshots/exclusions remain unchanged. Active `.gitignore` permits curated media only in `assets/fixtures/`; original PNG color blocks/WAV sync clicks (96,287 bytes total) have exact hashes, provenance and limited use in the catalog. No third-party/private recording imported or license grant for inherited material implied.
 - Original asset verifier/generator and same-origin `/_assets/` mount. Curated bytes participate in runtime fingerprints. Missing/changed/uncataloged/oversized/pending-rights/symlink assets fail verification; checks do not substitute for legal review.
-- Original `engine/canvas/` vector contract/adapter and explicit `canvas-2d` starter. Native circle/rect/line/English text, bounded geometry/shape counts, exact timeline IDs, full-frame state reset, marks, clipping warnings and common captions/audio/host QA. No flattened 3D cast, upstream Canvas engine or brush/rig/image importer. Dimensional remains default; draft migration stays dimensional-only.
+- Original `engine/canvas/` vector contract/adapter and explicit `canvas-2d` starter. Native circle/rect/line/English text, bounded geometry/shape counts, exact timeline IDs, full-frame state reset, marks, clipping warnings and common captions/audio/host QA. No flattened 3D cast, upstream Canvas engine or brush/rig/image importer. Dimensional remains default; at that checkpoint migration was dimensional-only, subsequently extended below.
 - Actual low-resolution two-shot/four-audio-mode pipeline and failure regressions, plus actual curated PNG/WAV decoding. Synthetic tones are not speech and no human approvals or universal AI/model/runtime certification are invented.
 
 ## Guided planning workbench (2026-11-25)
@@ -98,6 +98,12 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - Explicit JSON imports/downloads, per-request audio, independent shot overrides, integer boundaries, blockers/warnings and portable handoff. Current revision checks avoid stale export evidence; unvalidated/invalid edits disable downloads. No automatic retiming, localStorage, project writes, rendering, asset import or human approvals.
 - Explicit route allowlist, no repository/project mount, same-origin/custom-header JSON POST, bounded bodies/timeouts and self-only script/style/connect CSP. No iframe-blocking header, so normal preview embedding remains possible.
 - Four unit/HTTP regressions and actual desktop/mobile browser editing/import/export negative fixtures pass. UI screenshots remain ignored diagnostics; only non-media result evidence is retained.
+
+## Native Canvas draft migration (2026-11-25)
+
+- Original migration extension chooses the requested homogeneous root renderer explicitly: 3D stylized dimensional or 2D minimal/technical Canvas, English only. Mixed backends, incompatible effective overrides, unsupported languages/appearances/bounds fail before creation.
+- Canvas generator supplies only absolute-time vector placeholders/exact shot intervals and an `UNAUTHORED DRAFT` label. No dimensional actor/set, imported media, voice/estimated words, semantic story generation or approvals. Normalized source intent and unmet requirements are preserved.
+- Four new unit/CLI regressions and actual two-shot 150-frame diagnostic pass browser inspection/seek pixels/render/decode QA; final-gate rejection remains. The test's explicit silent mode does not overwrite preserved per-request `ask` intent.
 
 ## Licensing boundary
 

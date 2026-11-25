@@ -92,7 +92,7 @@
         "Normalized opaque-output geometry; no HDR/alpha export, color-managed wide-gamut or multisample capture certification",
         "English/Latin font contract only; broader language/shaping and real narration alignment/listening remain unaccepted",
         "Actual tests use 160x284 synthetic scenes/tones, not maximum-size/duration performance or creative acceptance",
-        "Intent migration remains dimensional-only; author canvas-2d scenes or initialize its explicit template",
+        "Explicit migrate --draft now creates homogeneous minimal/technical English Canvas placeholders; mixed-renderer migration and semantic scene authorship remain unsupported",
         "Final rendering uses the same strict real-voice/word and human-approval gates; preview tests grant no approval"
       ]
     },

@@ -18,6 +18,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 | P10 | Required-media inclusion policy and integrity | Curated PNG/WAV diagnostics, provenance/rights/hashes/budgets, same-origin asset mount, shared asset fingerprints and negative tests |
 | P11 | First native 2D backend | [Minimal/technical vector contract](CANVAS_2D.md); actual 2-shot/4-audio-mode pipeline and failure cases. Broader brushes/rigs/languages remain pending |
 | P12 | Guided planning UI and shot-level declaration editing | [Workbench](WORKBENCH.md), 4 unit/HTTP regressions and actual browser import/export/independent-shot/audio/failure checks; no render/project-write/approval endpoints |
+| P13 | Explicit native Canvas draft migration | [Scope/safety](MIGRATION.md), 4 additional regressions and actual 150-frame generated-draft browser/render/decode QA; mixed renderers remain refused |
 | R1 | Original 30-repository targeted comparison | [Landscape](research/2026-11-25-code-video-landscape.md), not exhaustive semantic review |
 | R2 | Complete pinned path inventory for original 30 repositories | [Ledger](../research/audit/README.md): 67,379 blobs plus 6 unexpanded submodule references |
 | R3 | First bounded whole-text repository review | motion-skills: 8 source files reviewed, 2 media files excluded; separate linked packs not covered |
@@ -25,7 +26,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 
 ## Pending implementation, in order
 
-1. **Broader draft lanes and adapter-specific proofs.** Explicit dimensional/stylized/English draft creation is implemented; it preserves requirements but does not author them. A backend-neutral browser identity/method/capture/seek boundary is now enforced and tested. The first bounded native 2D vector lane now passes actual diagnostics. Next expand brushes/rigs/styles/languages and detailed resource/visual tests before broadening migration. Keep `project.json` and approvals strict; declarations/drafts are not acceptance.
+1. **Broader draft lanes and adapter-specific proofs.** Explicit English dimensional/stylized and Canvas/minimal-technical homogeneous draft creation is implemented; it preserves requirements but does not author them. A backend-neutral browser identity/method/capture/seek boundary is now enforced and tested. The first bounded native 2D vector lane now passes actual diagnostics. Next expand brushes/rigs/styles/languages and detailed resource/visual tests before broadening migration. Keep `project.json` and approvals strict; declarations/drafts are not acceptance.
 2. **Expand 2D diagram/type authoring.** Native vector primitives now implement readiness, exact shots, finite geometry, pure-time seeking, captions and the shared preview modes. Next add deliberate path/diagram/type/brush/rig tooling, language/alpha/color proofs and representative performance tests. Optional upstream engines still need safety/license review; no renderer is installed solely because it appeared in the landscape.
 3. **Soundtrack acceptance and optional asset import.** Procedural non-speech preview routing/mastering now works and has real synthetic checks. Human listening, authored sound fit and any future rights-cleared external-track import remain separate; do not change final narration gates casually.
 4. **Richer characters and motion.** Expressions, hands, turns, stairs/support contact, mouth cues and identity continuity; visual reference fixtures plus human acceptance. Finite matrices are not contact proof.
@@ -43,4 +44,4 @@ No upstream project has been executed as part of this static audit. Preserve med
 
 ## Publication state
 
-GitHub connectivity recovered; commits through `49df1f7` were successfully pushed and remote-verified before this guided-workbench checkpoint. An initial push for this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.
+GitHub connectivity recovered; commits through `046182a` were successfully pushed and remote-verified before this Canvas-migration checkpoint. An initial push for this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.

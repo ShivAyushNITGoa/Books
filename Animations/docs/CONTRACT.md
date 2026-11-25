@@ -78,4 +78,4 @@ Supplementary `studio/tools` metrics are separate diagnostics, not the root QA g
 
 ## Separate planning contracts
 
-`plan`, `capabilities` and `intent` remain planning-only. Explicit `migrate <intent.json> --draft` creates a source-only dimensional/stylized/English scaffold with preserved requirements and exact frame intervals, no asset imports, an empty script and no approvals. Unsupported choices and existing destinations are refused. See [intent](INTENT.md) and [migration](MIGRATION.md). No arbitrary scene authorship or final acceptance is implied. Runtime fingerprints include capability declarations.
+`plan`, `capabilities` and `intent` remain planning-only. Explicit `migrate <intent.json> --draft` creates a source-only English dimensional/stylized or Canvas/minimal-technical scaffold with preserved requirements and exact frame intervals, no asset imports, an empty script and no approvals. Unsupported choices and existing destinations are refused. See [intent](INTENT.md) and [migration](MIGRATION.md). No arbitrary scene authorship or final acceptance is implied. Runtime fingerprints include capability declarations.

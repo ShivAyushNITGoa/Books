@@ -109,7 +109,7 @@ answers → validated intent → capability resolver → editable shot plan
 
 The [v1 production intent contract](../INTENT.md) now validates audience/goal, global answers, contiguous integer-frame shots, independent shot overrides, explicit backend choices, asset declarations/rights and acceptance criteria. `npm run animations -- intent docs/universal/example-intent.json` resolves it without rendering. Detailed camera/action/style-token/voice-asset authorship remains open; scoped explicit draft scaffolding is now available. Keep duration ownership in one timeline; do not introduce independent floating-point clocks per adapter.
 
-Planner answers, production intent and executable `project.json` remain separate contracts. Explicit [draft migration](../MIGRATION.md) now creates an unapproved source-only dimensional/stylized/English scaffold, preserving unresolved requirements. Arbitrary intent-to-authored-scene generation is not implemented. Do not loosen validators or treat migration as approval.
+Planner answers, production intent and executable `project.json` remain separate contracts. Explicit [draft migration](../MIGRATION.md) now creates an unapproved source-only English dimensional/stylized or Canvas/minimal-technical scaffold, preserving unresolved requirements. Arbitrary intent-to-authored-scene generation is not implemented. Do not loosen validators or treat migration as approval.
 
 ### 2. Capability registry (v1 declarations implemented; adapter proofs pending)
 
@@ -139,7 +139,7 @@ Retain existing root contract/hash/finite-geometry/full-decode/audio tests. Add 
 ## Implementation order and exit criteria
 
 1. **Selectable preview audio — implemented:** silent, narration-only, full mix and non-speech soundtrack modes pass real synthetic browser/mixer/codec/QA tests, including empty/invalid sound rejection. Actual speech/listening acceptance remains separate.
-2. **Intent/capability contracts and scoped draft migration — implemented:** strict intent/registry, explicit backend preservation and dimensional/stylized/English draft generation now pass tests. Broader adapters/styles/languages, semantic content authorship and detailed performance proofs remain open.
+2. **Intent/capability contracts and scoped draft migration — implemented:** strict intent/registry, explicit backend preservation and English dimensional/stylized or Canvas/minimal-technical draft generation now pass tests. Broader adapters/styles/languages, semantic content authorship and detailed performance proofs remain open.
 3. **2D diagram/type specialist:** integrate one backend at a time with fixed dependencies, readiness, absolute-time behavior, conformance and narrated fixtures. Avoid installing every researched tool at once.
 4. **Actor depth:** richer rigs, expressions, turns, hands, mouth cues and stairs/contacts; use reference scenes and human acceptance rather than just finite-number tests.
 5. **DCC and chunk workers:** optional Blender adapter with pinned environment, source-bound recovery and representative measured budgets.

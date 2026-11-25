@@ -19,7 +19,7 @@ Both commands print JSON. Neither command installs a backend, downloads assets, 
 | Production intent v1 | Audience/goal, global answers, per-shot overrides, chosen backends, asset declarations and acceptance criteria | `intent` validates/resolves declared choices and reports blockers |
 | Existing `project.json` v1 | Executable scene, dimensions, integer shots, real voice/words and supported runtime style | Existing `validate`, `render`, `qa` and ordered gates remain authoritative |
 
-There is now a separate **explicit draft migration** for supported dimensional/stylized/English intent via `migrate <intent.json> --draft`. See [migration scope and safety](MIGRATION.md). It creates placeholder source files and preserves unresolved requirements, not arbitrary authored scenes or approvals. Never rename an intent document to `project.json`; use the strict generated manifest and author the draft before approval.
+There is now a separate **explicit draft migration** for supported English dimensional/stylized or Canvas/minimal-technical intent via `migrate <intent.json> --draft`. See [migration scope and safety](MIGRATION.md). It creates placeholder source files and preserves unresolved requirements, not arbitrary authored scenes or approvals. Never rename an intent document to `project.json`; use the strict generated manifest and author the draft before approval.
 
 ## Intent fields
 
@@ -77,7 +77,7 @@ Registry data is source-controlled and included in runtime fingerprints alongsid
 
 ## Exit criteria still open
 
-- Extend explicit draft migration beyond the supported dimensional/stylized/English lane, with deliberate authorship and per-adapter proofs; do not infer creative approval.
+- Extend explicit draft migration beyond the supported English dimensional/stylized or Canvas/minimal-technical lane, with deliberate authorship and per-adapter proofs; do not infer creative approval.
 - Add per-backend adapter schemas, capability-specific runtime fixtures, font/language evidence and resource measurements as real integrations arrive.
 - Resolve/author unsupported combinations, expand the first bounded native 2D lane and build the UI. Non-speech preview support is implemented for both available root lanes.
 - Maintain the [work queue](ROADMAP.md) and [separate exhaustive audit ledger](../research/audit/README.md). Contract validation is not semantic source review.

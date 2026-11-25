@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "canvas-draft",
+  "audience": "General viewers learning how a mechanism works",
+  "goal": "Author a minimal two-shot vector explanation; this is an unapproved scaffold request",
+  "answers": {
+    "contentType": "explainer",
+    "dimension": "2d",
+    "visualStyle": "minimal",
+    "pace": "medium",
+    "tone": "friendly",
+    "presentation": "character",
+    "durationSeconds": 5,
+    "aspect": "vertical",
+    "language": "en",
+    "previewAudio": "ask",
+    "narration": "recording",
+    "captions": "burned",
+    "sound": "voice-sfx",
+    "hardware": "integrated-gpu",
+    "quality": "standard",
+    "offline": "yes",
+    "rights": "pending"
+  },
+  "assets": [],
+  "shots": [
+    {
+      "id": "opening",
+      "startFrame": 0,
+      "endFrame": 75,
+      "acceptance": [
+        "Replace demonstration action with the authored opening"
+      ],
+      "backend": "canvas-2d"
+    },
+    {
+      "id": "payoff",
+      "startFrame": 75,
+      "endFrame": 150,
+      "acceptance": [
+        "Replace demonstration action with an understandable payoff"
+      ],
+      "backend": "canvas-2d",
+      "overrides": {
+        "visualStyle": "technical"
+      }
+    }
+  ]
+}

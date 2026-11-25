@@ -18,7 +18,7 @@ const help=`Animations — combined production toolkit
   plan <answers.json> | --questions | --interactive  guided advisory workflow selector
   capabilities                             list declared backends and evidence/limits
   intent <intent.json>                      validate/resolve advisory shot-level intent
-  migrate <intent.json> --draft             create an unapproved dimensional draft
+  migrate <intent.json> --draft             create an unapproved dimensional or Canvas draft
   init <id> [--style dimensional|studio|canvas-2d]     create a source-only project
   validate <folder>                         validate timebase, paths, shots
   serve <folder> [--port 3333]               preview, bound to 0.0.0.0

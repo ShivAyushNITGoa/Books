@@ -45,7 +45,7 @@ A human-friendly [guided workbench](WORKBENCH.md) uses the same contracts: `node
 
 1. Read [INSTALL.md](INSTALL.md); install pinned dependencies deliberately (`npm ci`, provision Chromium/FFmpeg, optional Python sound environment). No command auto-installs an AI provider.
 2. Gather independent selections via `plan --questions` or `plan --interactive`; resolve/validate intent with `intent`.
-3. For supported dimensional/stylized/English requests, explicit `migrate <intent.json> --draft` supplies **unapproved placeholders**; otherwise author/adapt a scene deliberately. Never substitute a proposed backend or unsupported style silently.
+3. For supported English dimensional/stylized or Canvas/minimal-technical requests, explicit `migrate <intent.json> --draft` supplies **unapproved placeholders**; otherwise author/adapt a scene deliberately. Never substitute a proposed backend or unsupported style silently.
 4. Use `validate`, `serve`, `inspect`, `render` and `qa`. Preview audio is per request: `silent`, `narration`, `mix` or `soundtrack`. Ask when unresolved; silent preview does not require narration. Soundtrack means non-speech only. Final voice/word/gate requirements are unchanged.
 5. Run `npm run check`; real browser, codec, listening and human creative acceptance are separate. Record commands and whether they passed, failed or were not run. Never claim a synthetic tone is real speech.
 6. Follow [WORKFLOW.md](WORKFLOW.md). An assistant cannot sign as a human reviewer or invent consent/evidence. Get explicit real human decisions for the ordered approvals.

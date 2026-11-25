@@ -2,6 +2,12 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Native Canvas draft migration checkpoint
+
+- Full check: **73 JavaScript / 11 Python / 730 immutable source hashes / 282 historical exclusions / 2 curated assets PASS**. Four new Canvas migration regressions cover explicit consent, effective shot selection/requirements, homogeneous-backend refusal, unsupported appearance/language/dimension, no asset/voice/word/approval imports, no dimensional rig and exclusive CLI creation.
+- Actual [generated Canvas draft browser/encode/decode QA](evidence/canvas-migration-smoke.json): **PASS**, 2 shots / 150 frames, six boundary/middle samples, same-browser seek pixels equal, all-frame inspections and full video decode QA, no scene warnings. Requested 1080x1920 is deliberately downsampled to 160x284 for this diagnostic, not certified at full resolution.
+- Source intent still leaves audio at `ask`; the test explicitly selects silent diagnostic export without changing that request. No fake script/voice/words/assets/approvals; final rendering still refuses the topic gate. This does not certify semantic authorship, human approval or unsupported mixed-renderer composition.
+
 ## Guided workbench checkpoint
 
 - Full check: **69 JavaScript / 11 Python tests / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**.

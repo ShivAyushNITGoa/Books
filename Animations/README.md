@@ -41,7 +41,7 @@ npm run animations -- capabilities
 npm run animations -- intent docs/universal/example-intent.json
 ```
 
-These return advisory workflows and [validated shot-level intent/capability declarations](docs/INTENT.md), not approvals. Explicit [draft migration](docs/MIGRATION.md) can create an unapproved dimensional scaffold for supported selections; it does not author the requested story. Proposed integrations remain labeled separately. The [exhaustive research ledger](research/audit/README.md) records each path and actual per-file coverage; the semantic audit is **not finished**. See the [work queue](docs/ROADMAP.md).
+These return advisory workflows and [validated shot-level intent/capability declarations](docs/INTENT.md), not approvals. Explicit [draft migration](docs/MIGRATION.md) can create an unapproved dimensional or native Canvas scaffold for supported selections; it does not author the requested story. Proposed integrations remain labeled separately. The [exhaustive research ledger](research/audit/README.md) records each path and actual per-file coverage; the semantic audit is **not finished**. See the [work queue](docs/ROADMAP.md).
 
 **Preview choice is per request:** silent feedback and previews with audio are both valid; ask if unspecified. Use `--audio silent|narration|mix|soundtrack` for silence, voice-only, narrated full mix or non-speech music/SFX. See [preview modes](docs/PREVIEWS.md). Final-render voice/approval/QA requirements remain unchanged.
 

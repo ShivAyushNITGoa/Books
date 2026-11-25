@@ -14,7 +14,7 @@ npm run animations -- render projects/my-vector-film --audio silent
 npm run animations -- qa projects/my-vector-film --preview --audio silent
 ```
 
-`init` supplies a five-second, **unapproved technical demo**. Its script is empty, its voice/words null, and no approvals are created. Replace the topic, script, bible, action and storyboard before production review. `migrate --draft` is still dimensional-only; it will not silently convert an intent to 2D.
+`init` supplies a five-second, **unapproved technical demo**. Its script is empty, its voice/words null, and no approvals are created. Replace the topic, script, bible, action and storyboard before production review. Explicit [`migrate --draft`](MIGRATION.md) now also supports homogeneous Canvas/minimal-technical/English intents while preserving unresolved requirements. It refuses mixed renderers or unsupported choices rather than silently converting them.
 
 ## Author a scene
 
