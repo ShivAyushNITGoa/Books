@@ -42,3 +42,6 @@ __pycache__/
 # Provider credentials and private environment files never belong in a handoff.
 .env
 .env.*
+
+# Portable delivery archives/checksums are reproducible artifacts, not source.
+/bundles/

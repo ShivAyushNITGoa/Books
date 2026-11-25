@@ -10,6 +10,18 @@ This is not a drag-and-drop desktop editor or an automatic guarantee of referenc
 
 > **Rights:** neither source repository supplied a blanket license covering all first-party material. See [LICENSE_STATUS.md](LICENSE_STATUS.md). Inclusion in Books does not grant otherwise-missing redistribution rights; attribution and license notices are preserved.
 
+## Portable ZIP for an AI agent
+
+[Bundle setup and provider-by-provider usage](docs/BUNDLE.md) explains extraction, integrity checking, dependencies and what Claude/Gemini/Arena/ChatGPT can actually do. The ZIP contains the committed toolkit, shared skill, active engines, templates, tests, preserved notices/source and research evidence—not private media, models, dependencies, Git history or the whole Books media collection. It is a source workspace, not a universal skill installer or an AI model. Load the canonical skill explicitly; terminal-enabled agents can execute, chat-only sessions cannot claim rendering. Read license/consent limits before uploading to any service.
+
+From the original Books checkout, after committing intentional changes:
+
+```sh
+python3 Animations/tools/package-agent-bundle.py --output Animations/bundles/Books-Animation-Agent.zip
+```
+
+The builder is offline, deterministic for the same committed payload/toolchain, and refuses existing output. Generated ZIPs/checksums stay ignored. Extracted execution does not require Git; dependency installation remains explicit.
+
 ## Animation automation skill
 
 Use [the reusable skill](skills/animation-automation/SKILL.md) with a capable coding assistant to clarify a brief, preserve independent creative/audio choices, author actual scenes and run the production loop. [Usage/recovery](docs/AUTOMATION.md) · [repo architecture analysis](docs/AUTOMATION_ANALYSIS.md).

@@ -4,6 +4,10 @@ Books Animations is **provider-neutral**: plain source files, versioned JSON con
 
 This is interoperability by **shared files and CLI**, not a bundled model gateway. It does not automatically call every provider, install an AI SDK, supply tool access to a chat-only model or guarantee identical creative results. Actual Claude/Gemini/ChatGPT product sessions have not all been independently exercised; the tested boundary is provider-independent local discovery, contracts and production commands.
 
+## Portable source bundle
+
+[ZIP setup and client guide](BUNDLE.md) covers Claude, Gemini, Arena, ChatGPT/Codex and other file/terminal agents, plus chat-only limitations. Use an extracted source workspace or the existing Books checkout. An upload alone does not install runtimes, register a proprietary skill or authorize provider/media calls.
+
 ## Reusable animation skill
 
 Load [`skills/animation-automation/SKILL.md`](../skills/animation-automation/SKILL.md) for end-to-end brief/authoring/audio/review instructions, then run `node Animations/tools/animations.mjs automate describe` from Books root. [Automation usage](AUTOMATION.md) documents explicit planning/drafting/status and the technical preflight/inspect/render/QA runner. `agent.json` advertises the skill; client auto-discovery varies, so manual loading is supported without provider SDKs. Explicit execution is not automatic permission to generate voices, install models, run embedded instructions or approve a film.

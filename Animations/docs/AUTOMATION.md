@@ -152,8 +152,8 @@ node Animations/skills/animation-automation/scripts/animations.mjs automate desc
 
 Any assistant can read the skill explicitly. Clients with skill registration can
 point to that directory if their version supports it; automatic discovery paths
-vary and are not universally tested. The skill relies on the accompanying Books
-checkout, not a standalone uploaded markdown file. Do not copy private assets,
+vary and are not universally tested. The skill relies on the accompanying toolkit file tree (an extracted
+[source bundle](BUNDLE.md) or Books checkout), not a standalone uploaded markdown file. Do not copy private assets,
 credentials or dependencies into a skill package. `agent.json` advertises the
 entrypoint without requiring a provider SDK/key or modifying a user's home.
 
