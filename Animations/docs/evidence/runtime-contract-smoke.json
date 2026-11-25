@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-25T16:48:21.247Z",
+  "passed": true,
+  "kind": "Actual browser protocol fixtures, not a new production renderer",
+  "diagnosticGeometry": [
+    160,
+    284
+  ],
+  "wrongVersionRejected": true,
+  "missingMethodRejected": true,
+  "productionCallbackNotInvokedForMalformedAdapter": true,
+  "emptySnapshotsWithStatefulPixelsRejected": true,
+  "pureTimePixelsAccepted": true,
+  "sampledFrames": [
+    0,
+    14,
+    29
+  ],
+  "seekCaptureBytes": 2213
+}

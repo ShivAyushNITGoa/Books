@@ -13,6 +13,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 | P5 | Versioned intent, shot overrides and explicit capability registry | [Intent contract](INTENT.md); strict validation and no silent backend/dimension substitution |
 | P6 | Explicit dimensional/stylized/English draft migration | [Migration scope](MIGRATION.md); six tests plus actual [browser smoke](evidence/migration-smoke.json); placeholders are not authored content/approvals |
 | P7 | Non-speech music/SFX soundtrack previews | `--audio soundtrack`; actual empty/unknown sound rejection, no fake voice/words, unchanged final gates |
+| P8 | Browser-adapter conformance seam | Host version/style/duration/dimensions/method checks plus captured-pixel seek evidence; real malformed/stateful fixtures rejected. Not a 2D production adapter |
 | R1 | Original 30-repository targeted comparison | [Landscape](research/2026-11-25-code-video-landscape.md), not exhaustive semantic review |
 | R2 | Complete pinned path inventory for original 30 repositories | [Ledger](../research/audit/README.md): 67,379 blobs plus 6 unexpanded submodule references |
 | R3 | First bounded whole-text repository review | motion-skills: 8 source files reviewed, 2 media files excluded; separate linked packs not covered |
@@ -20,7 +21,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 
 ## Pending implementation, in order
 
-1. **Broader draft lanes and adapter-specific proofs.** Explicit dimensional/stylized/English draft creation is implemented; it preserves requirements but does not author them. Next integrate the first 2D lane, broader style/language support and detailed resource/visual tests before expanding migration. Keep `project.json` and approvals strict; declarations/drafts are not acceptance.
+1. **Broader draft lanes and adapter-specific proofs.** Explicit dimensional/stylized/English draft creation is implemented; it preserves requirements but does not author them. A backend-neutral browser identity/method/capture/seek boundary is now enforced and tested. Next integrate the first actual 2D lane, broader style/language support and detailed resource/visual tests before expanding migration. Keep `project.json` and approvals strict; declarations/drafts are not acceptance.
 2. **First 2D diagram/type adapter.** Select one backend after safety/license review. Implement readiness, absolute-time seeking, seeded randomness, geometry/color/alpha/frame conformance, captions/audio ownership and narrated/silent fixtures. No renderer should be installed solely because it appeared in the landscape.
 3. **Soundtrack acceptance and optional asset import.** Procedural non-speech preview routing/mastering now works and has real synthetic checks. Human listening, authored sound fit and any future rights-cleared external-track import remain separate; do not change final narration gates casually.
 4. **Richer characters and motion.** Expressions, hands, turns, stairs/support contact, mouth cues and identity continuity; visual reference fixtures plus human acceptance. Finite matrices are not contact proof.
@@ -32,10 +33,10 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 
 Current exact progress is machine-readable in [progress.json](../research/audit/progress.json): **33 semantically reviewed files; 54,102 source entries pending; 6 unexpanded submodule references.** The three additional candidates (PixiJS, Reanimate, Rive) are discovery-only and not in that denominator.
 
-Next batches should finish bounded production-path reviews before expanding scope: remaining JavaScript skill templates/references, Hmzbo preflights/shader/export internals and small character/production repositories. For each file retain role, contract, risks, reuse and verification notes tied to its pinned commit/object. Review linked dependencies and submodule contents separately. Large trees require subsystem batches; no inventory or automated summary can mark them understood.
+Next batches should finish bounded production-path reviews before expanding scope: remaining JavaScript skill templates/references, remaining Hmzbo preflights/export internals and small character/production repositories. For each file retain role, contract, risks, reuse and verification notes tied to its pinned commit/object. Review linked dependencies and submodule contents separately. Large trees require subsystem batches; no inventory or automated summary can mark them understood.
 
 No upstream project has been executed as part of this static audit. Preserve media/binary exclusions, source rights and the distinction between actual tests, static review and human acceptance.
 
 ## Publication state
 
-GitHub connectivity recovered; commits through `4ac4e4b` were successfully pushed and verified before this checkpoint, and the initial push in this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.
+GitHub connectivity recovered; commits through `d0a0758` (draft migration, soundtrack previews and 33 semantic reviews) were successfully pushed and remote-verified before the browser protocol checkpoint. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.

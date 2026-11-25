@@ -2,6 +2,13 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Browser-adapter protocol checkpoint
+
+- Full check: **54 JavaScript tests / 11 Python tests / 730 immutable hashes / 282 exclusions PASS**. Four new unit regressions cover runtime version/style/duration/dimensions/methods, structural JPEG rejection, finite snapshots and actual seek-pixel equality even with empty snapshots.
+- Actual [protocol browser smoke](evidence/runtime-contract-smoke.json): **PASS**. Wrong version and missing capture method failed before the production callback. A stateful canvas fixture with constant empty actor snapshots was rejected for changed pixels. An absolute-time fixture passed at 160x284. These test-only canvases are not a registered/installed 2D production adapter.
+- Migration browser smoke and actual preview/final render pipelines re-run under the stricter host checks: **PASS**. Migration still passes same-browser seek pixels and refuses final approval bypass.
+- This change invalidates prior runtime fingerprints intentionally. Same-browser sampled pixel equality is stronger than transform-only sampling, but not all-frame, cross-hardware, language, creative or listening acceptance.
+
 ## Scoped migration / soundtrack checkpoint
 
 - `npm run check`: **50 JavaScript tests, 11 Python tests**, all **730 immutable source hashes / 282 exclusions** pass. Six added migration tests cover explicit consent, strict lane/style/language/duration refusal, timeline preservation, no fake speech/assets/approvals, existing destination/symlink preservation, early unsupported rejection and real CLI usage.

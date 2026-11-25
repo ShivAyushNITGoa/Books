@@ -78,6 +78,12 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - Six migration unit/CLI regressions and actual downsampled browser smoke; expanded preview integration exercises music/SFX without voice/words, empty/unknown sound rejection and existing final regression.
 - Eleven more Hmzbo shader-subsystem files statically reviewed with verified upstream Git blob identity; no upstream script/compiler/shader was run or integrated.
 
+## Browser adapter conformance seam (2026-11-25)
+
+- Original `tools/runtime-contract.mjs` plus host integration: validate actual browser adapter identity/methods/canvas size against the reloaded strict manifest; reject malformed JPEG payloads before encoding; compare both finite nested snapshots and actual JPEG bytes after out-of-order seeking.
+- Four pure regression tests plus real temporary browser fixtures reject wrong version, missing API methods and hidden pixel state with empty snapshots. Existing migration/preview/final pipelines pass again.
+- No new backend is registered; test-only Canvas fixtures do not claim 2D production readiness. JPEG marker checks do not replace codec decoding/spec QA. Pixel equality is sampled/same-browser, not a cross-device determinism guarantee.
+
 ## Licensing boundary
 
 No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.

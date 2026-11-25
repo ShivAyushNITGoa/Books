@@ -40,17 +40,19 @@ Dimensional rig route keys are `[seconds, x, z, y?]`. The inherited sampler uses
 
 ## Browser adapter
 
-After the page loads, await `window.animationsReady`; a failed import/initialization sets `window.animationsError`.
+After the page loads, await `window.animationsReady`; a failed import/initialization sets `window.animationsError`. Readiness alone is insufficient: the host reloads/validates the project manifest and checks adapter version **1**, matching style/duration/canvas dimensions, and all five required functions before invoking production callbacks. This backend-neutral protocol does not make proposed backends available.
 
 ```js
 animations.draw(t, samples = 1);       // pure-time seek; 0 <= t < duration
 animations.capture(t, samples = 1);    // JPEG data URL for actual canvas output
 animations.inspect(frame);            // {frame, checks>0, marks, failures:[], warnings:[]}
 animations.cues();                    // studio audio cue manifest
-animations.snapshot(frame);          // actor transforms for out-of-order seek test
+animations.snapshot(frame);          // nested arrays of finite state/scalars for seek tests
 ```
 
-The adapter checks runtime/project dimensions and shot boundaries, finite world matrices/camera, active subject marks, studio geometry QA and browser readiness. `allowNoMarks` is an explicit per-shot exception for inserts with no subjects; use sparingly and explain it. It does not prove aesthetic framing, accurate grounding, collision-free limbs or every object’s support.
+Inspection now compares both finite snapshots and actual JPEG bytes before/after a seek to zero at a diagnostic frame. Empty snapshots may be valid for non-character inserts but never bypass pixel equality. This is same-browser sampled seek evidence, not cross-driver or all-frame reproducibility. JPEG capture payloads are structurally checked/bounded before encoder writes; FFmpeg and separate decode QA still own actual codec/spec validation. See [browser protocol smoke](evidence/runtime-contract-smoke.json).
+
+The current Three.js adapter additionally checks runtime/project dimensions and shot boundaries, finite world matrices/camera, active subject marks, studio geometry QA and browser readiness. `allowNoMarks` is an explicit per-shot exception for inserts with no subjects; use sparingly and explain it. It does not prove aesthetic framing, accurate grounding, collision-free limbs or every object’s support.
 
 The Books actor is rendered on the normal world layer so it participates in real depth/occlusion, rather than being pasted over foreground walls. Studio characters keep their specialized layers/shader contracts. Future rigs must explicitly bridge any `headWorld`, head-radius or character-layer APIs needed by supplementary studio look metrics.
 

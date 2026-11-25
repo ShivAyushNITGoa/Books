@@ -4,7 +4,8 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {chromium} from 'playwright';
 import {serve,ROOT} from './server.mjs';
-import {frameRange,validateInspection} from './contracts.mjs';
+import {frameRange,validateInspection,validateProject} from './contracts.mjs';
+import {RUNTIME_METHODS,validateRuntimeDescriptor,validateCapture,validateSeekEvidence} from './runtime-contract.mjs';
 import {renderAudioMode,audioContract} from './render-options.mjs';
 import {fingerprint,hash,json,requireApprovals,voiceEvidence} from './projects.mjs';
 export function execute(command,args,{max=32*1024*1024}={}){
@@ -24,6 +25,12 @@ export async function withBrowser(dir,fn){
   await page.goto(`http://127.0.0.1:${server.port}/`,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>window.animationsReady||window.animationsError,{},{timeout:180000});
   const failure=await page.evaluate(()=>window.animationsError);if(failure)throw Error(failure);
+  const project=validateProject(await json(path.join(dir,'project.json')));
+  const descriptor=await page.evaluate(methods=>{
+   const a=window.animations,c=document.getElementById('out');
+   return a?{version:a.version,style:a.style,duration:a.duration,width:c?.width,height:c?.height,methods:Object.fromEntries(methods.map(name=>[name,typeof a[name]==='function']))}:null;
+  },RUNTIME_METHODS);
+  validateRuntimeDescriptor(descriptor,project);
   const result=await fn(page);if(errors.length)throw Error('Browser errors: '+errors.join('\n'));return result;
  }finally{try{if(browser)await browser.close();}finally{if(server)await server.close();}}
 }
@@ -32,12 +39,13 @@ export async function inspectProject(dir,p,{all=false}={}){
   const frames=all?Array.from({length:p.durationFrames},(_,i)=>i):[...new Set(p.shots.flatMap(s=>[s.startFrame,Math.floor((s.startFrame+s.endFrame-1)/2),s.endFrame-1]))];
   const rows=[];
   for(const frame of frames){const r=await page.evaluate(f=>window.animations.inspect(f),frame);validateInspection(r,frame);rows.push(r);}
-  // Out-of-order evaluation must yield the same character transforms.
-  const f=Math.floor(p.durationFrames*.6),first=await page.evaluate(f=>window.animations.snapshot(f),f);
-  await page.evaluate(()=>window.animations.snapshot(0));
-  const second=await page.evaluate(f=>window.animations.snapshot(f),f);
-  if(JSON.stringify(first)!==JSON.stringify(second))throw Error('Animation is not seek deterministic');
-  return {passed:true,frames:rows,scope:all?'all-frames':'shot start/middle/end',deterministic:true};
+  // Evaluate the same frame before/after a seek to zero: transforms alone can
+  // be empty or miss material/camera/text/state changes in future adapters.
+  const f=Math.floor(p.durationFrames*.6);
+  const collect=frame=>page.evaluate(({frame,fps})=>({snapshot:window.animations.snapshot(frame),capture:window.animations.capture(frame/fps,1)}),{frame,fps:p.fps});
+  const first=await collect(f);await collect(0);const second=await collect(f);
+  const seek=validateSeekEvidence(first,second);
+  return {passed:true,frames:rows,scope:all?'all-frames':'shot start/middle/end',...seek};
  });
 }
 export async function render(dir,p,{final=false,overwrite=false,previewAudio='silent'}={}){
@@ -64,8 +72,8 @@ export async function render(dir,p,{final=false,overwrite=false,previewAudio='si
     if(encoderError)throw encoderError;
     const r=await page.evaluate(f=>window.animations.inspect(f),i);validateInspection(r,i);inspections.push(r);
     const data=await page.evaluate(t=>window.animations.capture(t,1),t);
-    if(typeof data!=='string'||!data.startsWith('data:image/jpeg;base64,'))throw Error('Invalid capture');
-    if(!enc.stdin.write(Buffer.from(data.split(',')[1],'base64')))await Promise.race([once(enc.stdin,'drain'),encoderDone.then(()=>{throw Error('Encoder closed early');})]);
+    const bytes=validateCapture(data);
+    if(!enc.stdin.write(bytes))await Promise.race([once(enc.stdin,'drain'),encoderDone.then(()=>{throw Error('Encoder closed early');})]);
    }
    enc.stdin.end();await encoderDone;
    return {inspections,cues:await page.evaluate(()=>window.animations.cues())};
