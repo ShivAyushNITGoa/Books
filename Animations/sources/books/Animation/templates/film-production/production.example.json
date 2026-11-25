@@ -1,0 +1,39 @@
+{
+  "status": "TEMPLATE_NOT_A_DELIVERY_REPORT",
+  "note": "Copy to the new project, replace examples with current approved requirements; do not inherit Carrington settings by default.",
+  "title": "New film",
+  "script": "script.txt",
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "nativeFramebufferAndOverlay": true,
+    "qualityPolicy": "Choose capture and codec quality for this brief, never upscale an old export or starve bitrate to fit Git"
+  },
+  "narration": {
+    "approvedVoice": null,
+    "originalTakePaths": [],
+    "originalTakeSha256": {},
+    "originalsFirstTempoFactor": 1,
+    "completeScriptRequired": true,
+    "manualListeningScope": "NOT_REVIEWED"
+  },
+  "camera": {
+    "brief": "FILL_IN latest movement/restraint and continuity requirements",
+    "checks": ["orientation", "scale transitions", "terrain", "doorways", "actual subject visibility"]
+  },
+  "review": {
+    "nativeStills": "NOT_RUN",
+    "temporalPreflight": "NOT_RUN",
+    "browserAndSeekChecks": "NOT_RUN",
+    "finalDecodeAndAudioMeasurements": "NOT_RUN",
+    "compressedFileVisualReview": "NOT_RUN",
+    "knownLimits": []
+  },
+  "delivery": {
+    "actualFinalFile": null,
+    "sha256": null,
+    "publicUrl": null,
+    "recipientAccessConfirmed": false
+  }
+}

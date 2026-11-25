@@ -1,0 +1,35 @@
+{
+  "atlas": [
+    8192,
+    4096
+  ],
+  "clouds": [
+    4096,
+    2048
+  ],
+  "coastline": "Natural Earth 1:50m land and lakes; public domain",
+  "sourceRepository": "https://github.com/nvkelso/natural-earth-vector",
+  "sourceBlobs": {
+    "land": "c412c52b5286ba727dcb7047ecd6080bcbeb8298",
+    "lakes": "5ddced58279ea13ae5023929f135bb7ecfd12d95"
+  },
+  "artNote": "Original procedural biome colour, illustrative relief and clouds; NOT satellite imagery or measured elevation",
+  "files": {
+    "land-mask.png": {
+      "bytes": 194468,
+      "sha256": "f799df1371cb0d8fbc88a40e001e13b5134457d0ed7e49e2435af57b2cd17968"
+    },
+    "surface-8k.jpg": {
+      "bytes": 3778056,
+      "sha256": "ddb4e789f1e9eeb122ae6d8995c1705cafdee9f53cf4d2a74f90433577d46e1e"
+    },
+    "relief-8k.jpg": {
+      "bytes": 1288328,
+      "sha256": "906037b7eb2861d73dc053ec91059564f2c2077ac1d7bd03c40937b2cdbae450"
+    },
+    "clouds-4k.png": {
+      "bytes": 2041185,
+      "sha256": "6995fb425b59d55d7afc4bc6d3829d346858cf92b18bffd997b5f9e95bf23a4b"
+    }
+  }
+}

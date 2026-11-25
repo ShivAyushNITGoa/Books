@@ -1,0 +1,541 @@
+{
+  "title": "The Ocean That Suddenly Started Disappearing",
+  "voice": "voice-04",
+  "tagsSpoken": false,
+  "nativeEmotionTagSupport": false,
+  "method": "Punctuation-guided synthesis plus explicit editorial pauses. Emotion tags are retained as direction, not a supported synthesis parameter. No per-emotion speed or pitch processing.",
+  "paragraphs": [
+    {
+      "paragraph": 0,
+      "text": "A fishing boat is sitting in the middle of a desert.",
+      "tag": "SHOCKED, MYSTERIOUS",
+      "activeDirection": "SHOCKED, MYSTERIOUS",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 1,
+      "text": "Not beside a beach. Not in a dried-up river.",
+      "tag": null,
+      "activeDirection": "SHOCKED, MYSTERIOUS",
+      "pauseBeforeSecondsAtFinalTempo": 0.6
+    },
+    {
+      "paragraph": 2,
+      "text": "In the middle of a desert, surrounded by sand for miles.",
+      "tag": "EMPHATIC",
+      "activeDirection": "EMPHATIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 3,
+      "text": "And it's not alone.",
+      "tag": "CURIOUS, BUILDING TENSION",
+      "activeDirection": "CURIOUS, BUILDING TENSION",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 4,
+      "text": "Hundreds of ships are scattered across what used to be the bottom of a giant sea. Some are rusting. Some are half-buried. And some look as if they were abandoned in the middle of a voyage.",
+      "tag": null,
+      "activeDirection": "CURIOUS, BUILDING TENSION",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 5,
+      "text": "But here's the terrifying part.",
+      "tag": "LOWER VOICE, SUSPENSEFUL",
+      "activeDirection": "LOWER VOICE, SUSPENSEFUL",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 6,
+      "text": "This sea didn't disappear because of an asteroid, an earthquake, or some mysterious natural disaster.",
+      "tag": null,
+      "activeDirection": "LOWER VOICE, SUSPENSEFUL",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 7,
+      "text": "It disappeared because people diverted the rivers that kept it alive.",
+      "tag": "EMPHATIC",
+      "activeDirection": "EMPHATIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 8,
+      "text": "And the place where this happened was once home to one of the largest lakes on Earth.",
+      "tag": null,
+      "activeDirection": "EMPHATIC",
+      "pauseBeforeSecondsAtFinalTempo": 0.6
+    },
+    {
+      "paragraph": 9,
+      "text": "It was called the Aral Sea.",
+      "tag": "REVEAL, DRAMATIC",
+      "activeDirection": "REVEAL, DRAMATIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 10,
+      "text": "Back in the 1960s, the Aral Sea was enormous. It stretched across Kazakhstan and Uzbekistan in Central Asia and was the fourth-largest inland lake in the world.",
+      "tag": "ENERGETIC, STORYTELLING",
+      "activeDirection": "ENERGETIC, STORYTELLING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 11,
+      "text": "Its waters supported fishing towns, busy ports, and entire communities.",
+      "tag": null,
+      "activeDirection": "ENERGETIC, STORYTELLING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 12,
+      "text": "Around 60,000 people worked in its fishing industry. Ships carried fish to processing factories. Harbours were full of activity. And for people living in this dry region, the sea was a lifeline.",
+      "tag": null,
+      "activeDirection": "ENERGETIC, STORYTELLING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 13,
+      "text": "But far away from the coastline, a massive experiment was already underway.",
+      "tag": "SHIFT TO SERIOUS, BUILDING TENSION",
+      "activeDirection": "SHIFT TO SERIOUS, BUILDING TENSION",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 14,
+      "text": "The Soviet Union wanted to turn the dry lands of Central Asia into enormous agricultural fields.",
+      "tag": null,
+      "activeDirection": "SHIFT TO SERIOUS, BUILDING TENSION",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 15,
+      "text": "And one crop was especially important.",
+      "tag": null,
+      "activeDirection": "SHIFT TO SERIOUS, BUILDING TENSION",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 16,
+      "text": "Cotton.",
+      "tag": "EMPHASIZE",
+      "activeDirection": "EMPHASIZE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 17,
+      "text": "The plan was simple: bring water into the desert, grow more cotton, and turn the region into an agricultural powerhouse.",
+      "tag": "BRISK, EXPLANATORY",
+      "activeDirection": "BRISK, EXPLANATORY",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 18,
+      "text": "But there was one problem.",
+      "tag": null,
+      "activeDirection": "BRISK, EXPLANATORY",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 19,
+      "text": "There wasn't enough water.",
+      "tag": "PAUSE, EMPHASIS",
+      "activeDirection": "PAUSE, EMPHASIS",
+      "pauseBeforeSecondsAtFinalTempo": 0.55
+    },
+    {
+      "paragraph": 20,
+      "text": "So engineers began redirecting the two great rivers that fed the Aral Sea: the Amu Darya and the Syr Darya.",
+      "tag": null,
+      "activeDirection": "PAUSE, EMPHASIS",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 21,
+      "text": "They built canals, dams, and irrigation systems, sending enormous amounts of river water toward farmland instead of the lake.",
+      "tag": null,
+      "activeDirection": "PAUSE, EMPHASIS",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 22,
+      "text": "At first, the plan seemed to work.",
+      "tag": "SLIGHTLY FASTER",
+      "activeDirection": "SLIGHTLY FASTER",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 23,
+      "text": "The desert began producing crops.",
+      "tag": null,
+      "activeDirection": "SLIGHTLY FASTER",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 24,
+      "text": "But something was happening at the other end of the system.",
+      "tag": "SHIFT TO DARKER TONE",
+      "activeDirection": "SHIFT TO DARKER TONE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 25,
+      "text": "The Aral Sea was no longer receiving the water it needed.",
+      "tag": null,
+      "activeDirection": "SHIFT TO DARKER TONE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 26,
+      "text": "And because it was surrounded by dry land, water was constantly evaporating.",
+      "tag": null,
+      "activeDirection": "SHIFT TO DARKER TONE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 27,
+      "text": "Normally, the rivers replaced what the sun took away.",
+      "tag": null,
+      "activeDirection": "SHIFT TO DARKER TONE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 28,
+      "text": "Now, the rivers were being diverted.",
+      "tag": "PAUSE",
+      "activeDirection": "PAUSE",
+      "pauseBeforeSecondsAtFinalTempo": 0.55
+    },
+    {
+      "paragraph": 29,
+      "text": "The sea was losing water faster than it could recover.",
+      "tag": "EMPHATIC, SLOWER",
+      "activeDirection": "EMPHATIC, SLOWER",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 30,
+      "text": "And slowly, the shoreline began moving backwards.",
+      "tag": null,
+      "activeDirection": "EMPHATIC, SLOWER",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 31,
+      "text": "At first, it was easy to ignore.",
+      "tag": "BUILDING URGENCY",
+      "activeDirection": "BUILDING URGENCY",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 32,
+      "text": "A fishing boat had to travel a little farther to reach the water. Then the harbour became too shallow. Then the boats couldn't leave at all.",
+      "tag": null,
+      "activeDirection": "BUILDING URGENCY",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 33,
+      "text": "But the water kept retreating.",
+      "tag": null,
+      "activeDirection": "BUILDING URGENCY",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 34,
+      "text": "By the late 1970s, the fishing catch had collapsed. By the early 1980s, the commercial fishing industry had effectively disappeared.",
+      "tag": null,
+      "activeDirection": "BUILDING URGENCY",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 35,
+      "text": "Imagine being a fisherman whose workplace is slowly moving away from him.",
+      "tag": "EMOTIONAL, PAUSE BETWEEN SENTENCES",
+      "activeDirection": "EMOTIONAL, PAUSE BETWEEN SENTENCES",
+      "pauseBeforeSecondsAtFinalTempo": 0.55
+    },
+    {
+      "paragraph": 36,
+      "text": "One year, your boat is floating beside the harbour.",
+      "tag": null,
+      "activeDirection": "EMOTIONAL, PAUSE BETWEEN SENTENCES",
+      "pauseBeforeSecondsAtFinalTempo": 0.4
+    },
+    {
+      "paragraph": 37,
+      "text": "A few years later, it's sitting on dry ground.",
+      "tag": null,
+      "activeDirection": "EMOTIONAL, PAUSE BETWEEN SENTENCES",
+      "pauseBeforeSecondsAtFinalTempo": 0.4
+    },
+    {
+      "paragraph": 38,
+      "text": "And the sea is still getting smaller.",
+      "tag": "LOW, GRAVE",
+      "activeDirection": "LOW, GRAVE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 39,
+      "text": "By the late 1980s, the Aral Sea had split into two separate bodies of water: the North Aral Sea and the much larger South Aral Sea.",
+      "tag": "FAST, DRAMATIC",
+      "activeDirection": "FAST, DRAMATIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 40,
+      "text": "The communities around it were left with a disaster that was becoming impossible to hide.",
+      "tag": null,
+      "activeDirection": "FAST, DRAMATIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 41,
+      "text": "Then came another problem.",
+      "tag": "SHIFT TO ALARMING",
+      "activeDirection": "SHIFT TO ALARMING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 42,
+      "text": "As the water disappeared, it exposed the lakebed.",
+      "tag": null,
+      "activeDirection": "SHIFT TO ALARMING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 43,
+      "text": "And this wasn't ordinary beach sand.",
+      "tag": null,
+      "activeDirection": "SHIFT TO ALARMING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 44,
+      "text": "The exposed ground contained salt and residues of agricultural chemicals that had entered the water over decades.",
+      "tag": null,
+      "activeDirection": "SHIFT TO ALARMING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 45,
+      "text": "Strong winds began lifting this material into the air, carrying dusty clouds across nearby settlements and farmland.",
+      "tag": null,
+      "activeDirection": "SHIFT TO ALARMING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 46,
+      "text": "The sea had once helped moderate the local climate.",
+      "tag": "LOW, SERIOUS",
+      "activeDirection": "LOW, SERIOUS",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 47,
+      "text": "Now, without that huge body of water, the region experienced harsher temperature extremes.",
+      "tag": null,
+      "activeDirection": "LOW, SERIOUS",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 48,
+      "text": "The disaster was no longer just about lost fishing boats.",
+      "tag": null,
+      "activeDirection": "LOW, SERIOUS",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 49,
+      "text": "It was affecting the land, the air, agriculture, and the people who lived there.",
+      "tag": null,
+      "activeDirection": "LOW, SERIOUS",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 50,
+      "text": "And then satellites revealed just how extreme the damage had become.",
+      "tag": "BUILDING SUSPENSE",
+      "activeDirection": "BUILDING SUSPENSE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 51,
+      "text": "When scientists compared images from space, the transformation was shocking.",
+      "tag": null,
+      "activeDirection": "BUILDING SUSPENSE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 52,
+      "text": "The blue shape that once covered a huge area had broken into scattered patches.",
+      "tag": null,
+      "activeDirection": "BUILDING SUSPENSE",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 53,
+      "text": "And in the summer of 2014, something extraordinary happened.",
+      "tag": "PAUSE, DRAMATIC REVEAL",
+      "activeDirection": "PAUSE, DRAMATIC REVEAL",
+      "pauseBeforeSecondsAtFinalTempo": 0.55
+    },
+    {
+      "paragraph": 54,
+      "text": "The eastern part of the South Aral Sea completely dried up.",
+      "tag": "EMPHATIC",
+      "activeDirection": "EMPHATIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 55,
+      "text": "A section of what had once been the fourth-largest lake on Earth had become desert.",
+      "tag": null,
+      "activeDirection": "EMPHATIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 56,
+      "text": "But the story didn't end there.",
+      "tag": "SHIFT, HOPEFUL BUT RESTRAINED",
+      "activeDirection": "SHIFT, HOPEFUL BUT RESTRAINED",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 57,
+      "text": "In the north, Kazakhstan tried something different.",
+      "tag": null,
+      "activeDirection": "SHIFT, HOPEFUL BUT RESTRAINED",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 58,
+      "text": "Instead of attempting to refill the entire Aral Sea, the country focused on saving the smaller northern section.",
+      "tag": null,
+      "activeDirection": "SHIFT, HOPEFUL BUT RESTRAINED",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 59,
+      "text": "With support from the World Bank, it built the Kok-Aral Dam.",
+      "tag": null,
+      "activeDirection": "SHIFT, HOPEFUL BUT RESTRAINED",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 60,
+      "text": "The idea was to stop the North Aral Sea's water from draining away into the much larger southern basin.",
+      "tag": null,
+      "activeDirection": "SHIFT, HOPEFUL BUT RESTRAINED",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 61,
+      "text": "And this time, the plan actually worked.",
+      "tag": "SLIGHTLY UPBEAT",
+      "activeDirection": "SLIGHTLY UPBEAT",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 62,
+      "text": "Water levels rose in the North Aral Sea. Salinity fell. Fish began returning, and parts of the fishing industry recovered.",
+      "tag": null,
+      "activeDirection": "SLIGHTLY UPBEAT",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 63,
+      "text": "It wasn't a full restoration.",
+      "tag": "CALM, REALISTIC",
+      "activeDirection": "CALM, REALISTIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 64,
+      "text": "The southern Aral Sea remained devastated, and much of its former seabed was still desert.",
+      "tag": null,
+      "activeDirection": "CALM, REALISTIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 65,
+      "text": "But it proved that at least one part of the disaster could be reversed.",
+      "tag": null,
+      "activeDirection": "CALM, REALISTIC",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 66,
+      "text": "Today, the Aral Sea is a warning visible even from space.",
+      "tag": "REFLECTIVE, SLOWING DOWN",
+      "activeDirection": "REFLECTIVE, SLOWING DOWN",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 67,
+      "text": "A place where a giant lake was slowly sacrificed to grow crops in the desert.",
+      "tag": null,
+      "activeDirection": "REFLECTIVE, SLOWING DOWN",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 68,
+      "text": "And the strangest part?",
+      "tag": null,
+      "activeDirection": "REFLECTIVE, SLOWING DOWN",
+      "pauseBeforeSecondsAtFinalTempo": 0.6
+    },
+    {
+      "paragraph": 69,
+      "text": "Nobody needed to drain the sea with a giant machine.",
+      "tag": "EMPHATIC, CONTROLLED",
+      "activeDirection": "EMPHATIC, CONTROLLED",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 70,
+      "text": "Nobody needed to destroy it with explosives.",
+      "tag": null,
+      "activeDirection": "EMPHATIC, CONTROLLED",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 71,
+      "text": "All it took was diverting the rivers that kept it alive.",
+      "tag": null,
+      "activeDirection": "EMPHATIC, CONTROLLED",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 72,
+      "text": "The water didn't vanish overnight.",
+      "tag": "VERY SLOW, FINAL BUILD",
+      "activeDirection": "VERY SLOW, FINAL BUILD",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 73,
+      "text": "It disappeared one canal, one irrigation project, and one year at a time.",
+      "tag": null,
+      "activeDirection": "VERY SLOW, FINAL BUILD",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    },
+    {
+      "paragraph": 74,
+      "text": "Until one day, ships were left stranded in the desert.",
+      "tag": "QUIET, POWERFUL ENDING",
+      "activeDirection": "QUIET, POWERFUL ENDING",
+      "pauseBeforeSecondsAtFinalTempo": 1.6
+    },
+    {
+      "paragraph": 75,
+      "text": "And a sea became a memory.",
+      "tag": null,
+      "activeDirection": "QUIET, POWERFUL ENDING",
+      "pauseBeforeSecondsAtFinalTempo": 0
+    }
+  ]
+}

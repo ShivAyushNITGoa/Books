@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-25T10:39:45.437Z",
+  "passed": true,
+  "kind": "actual headless browser; no human aesthetic approval",
+  "version": 1,
+  "style": "dimensional",
+  "shots": 1,
+  "dimensions": [
+    360,
+    640
+  ],
+  "actors": [
+    "actor:engineer"
+  ],
+  "badGeometry": 0,
+  "inspection": [
+    {
+      "frame": 0,
+      "checks": 150,
+      "marks": 1,
+      "failures": [],
+      "warnings": [
+        "sign \"IDEAS INTO MOTION\": cut by the frame edge (x 60-122%, y 14-23%)"
+      ]
+    },
+    {
+      "frame": 74,
+      "checks": 150,
+      "marks": 1,
+      "failures": [],
+      "warnings": [
+        "sign \"IDEAS INTO MOTION\": cut by the frame edge (x 60-129%, y 10-20%)"
+      ]
+    },
+    {
+      "frame": 149,
+      "checks": 150,
+      "marks": 1,
+      "failures": [],
+      "warnings": [
+        "sign \"IDEAS INTO MOTION\": cut by the frame edge (x 60-137%, y 4-16%)"
+      ]
+    }
+  ],
+  "seekDeterministic": true,
+  "invalidRangeRejected": true,
+  "jpegBytes": 86255
+}

@@ -1,0 +1,46 @@
+{
+  "title": "The Ocean That Suddenly Started Disappearing",
+  "project": "aral-sea",
+  "state": "revision-7-scene-specific-camera-no-map-rotation",
+  "aspect": "16:9",
+  "fps": 24,
+  "duration": 310.7916666666667,
+  "framesIfExportedAt24fps": 7459,
+  "previewRaster": [
+    1280,
+    720
+  ],
+  "nativeExportRasterTested": [
+    2560,
+    1440
+  ],
+  "voice": "voice-04",
+  "narrationTempo": 1.2,
+  "tempoMethod": "originals-first assembly and editorial pauses, then one pitch-preserving atempo=1.2 pass",
+  "sound": "70 licensed external SFX cues, narration-ducked; no music; separate unchanged narration and mix",
+  "shotCount": 151,
+  "sceneCount": 23,
+  "coastlineRegistrationYears": [
+    1960,
+    1975,
+    1989,
+    2000,
+    2014
+  ],
+  "coastlineCaveat": "Actual Natural Earth late-1950s reference shoreline; later dated water extents reconstructed, not exact dated satellite imagery. Modern borders are geographic context.",
+  "fullVideoExportStarted": false,
+  "fullVideoExportGate": "Live preview must be opened before any full video rendering; await user's next direction after review",
+  "protectedProject": "Do not modify Carrington runtime or approved delivery",
+  "revision": 7,
+  "cameraCorridors": 176,
+  "maxShotFrames": 56,
+  "maxShotSeconds": 2.3333333333333335,
+  "comparisonAnchorCount": 5,
+  "currentEvidence": "delivery/revision-2/preview-qa.json",
+  "sourceGuide": "SOURCE_GUIDE.md",
+  "captionMode": "acoustic-word-highlight",
+  "captionWords": 893,
+  "captionPhrases": 144,
+  "captionAlignmentMethod": "PocketSphinx exact-transcript acoustic forced alignment on final clean 1.2x narration, independently per take",
+  "captionCaveat": "Word boundaries are acoustic estimates. Number/compound display tokens span their spoken expansion. No full-length human timing approval claimed."
+}

@@ -1,0 +1,99 @@
+{
+  "file": "carrington-event-narrated-landscape-2k.mp4",
+  "bytes": 301930355,
+  "sha256": "a8b58cd9c450af246316b0133c9d47d2a0461071f40dca19b977e7b2560a8bf6",
+  "width": 2560,
+  "height": 1440,
+  "fps": 24.0,
+  "decodedFrames": 6793,
+  "adjacentFramePairs": 6792,
+  "analysisResolution": [
+    640,
+    360
+  ],
+  "allFrameAtlasPages": 38,
+  "framesPerAtlas": 180,
+  "overviewFrames": 114,
+  "overviewStepFrames": 60,
+  "adjacentMAD": {
+    "n": 6792,
+    "min": 0.06204427083333333,
+    "median": 4.053266059027777,
+    "p95": 14.249995225694441,
+    "max": 54.175503472222225
+  },
+  "environmentProxyTranslationPixels": {
+    "n": 5720,
+    "min": 0.004289874212831635,
+    "median": 1.4982739884352734,
+    "p95": 14.291603069083692,
+    "max": 51.57184675513182
+  },
+  "reliableProxyPairs": 5720,
+  "largeChangeCandidates": [
+    {
+      "frame": 129,
+      "seconds": 5.375
+    },
+    {
+      "frame": 141,
+      "seconds": 5.875
+    },
+    {
+      "frame": 171,
+      "seconds": 7.125
+    },
+    {
+      "frame": 567,
+      "seconds": 23.625
+    },
+    {
+      "frame": 2610,
+      "seconds": 108.75
+    },
+    {
+      "frame": 2611,
+      "seconds": 108.79166666666667
+    },
+    {
+      "frame": 2613,
+      "seconds": 108.875
+    },
+    {
+      "frame": 4981,
+      "seconds": 207.54166666666666
+    },
+    {
+      "frame": 4982,
+      "seconds": 207.58333333333334
+    },
+    {
+      "frame": 5071,
+      "seconds": 211.29166666666666
+    },
+    {
+      "frame": 5072,
+      "seconds": 211.33333333333334
+    },
+    {
+      "frame": 5073,
+      "seconds": 211.375
+    },
+    {
+      "frame": 6139,
+      "seconds": 255.79166666666666
+    },
+    {
+      "frame": 6149,
+      "seconds": 256.2083333333333
+    }
+  ],
+  "nearBlackFrames": [],
+  "caveats": [
+    "Native 2560\u00d71440 file analysed at aspect-correct 640\u00d7360.",
+    "Feature flow includes parallax, moving objects and screen graphics; not a recovered 3D camera.",
+    "No direct speed-ratio comparison to distorted portrait-reference diagnostic images is claimed.",
+    "Thresholded image-change candidates are prompts for review, not cut detection certification.",
+    "Every frame has a diagnostic and atlas thumbnail; not every-frame native-resolution human inspection."
+  ]
+}

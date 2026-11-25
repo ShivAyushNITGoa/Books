@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-25T10:35:45.880Z",
+  "passed": true,
+  "kind": "actual synthetic audio/video final-path plumbing, NOT speech or aesthetic acceptance",
+  "frames": 30,
+  "dimensions": [
+    160,
+    284
+  ],
+  "finalVideoHash": "acba68d2fcfec81e2cacc11aa424fd3fb56a07608825d54697f66000af13c602",
+  "mixerAndMux": true,
+  "orderedTestGates": true,
+  "qaPassed": true,
+  "tamperRejected": true,
+  "loudness": {
+    "input_i": "-14.05",
+    "input_tp": "-11.16",
+    "input_lra": "0.00",
+    "input_thresh": "-24.05",
+    "output_i": "-14.05",
+    "output_tp": "-11.11",
+    "output_lra": "0.00",
+    "output_thresh": "-24.05",
+    "normalization_type": "linear",
+    "target_offset": "0.05"
+  }
+}

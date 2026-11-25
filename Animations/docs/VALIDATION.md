@@ -1,0 +1,61 @@
+# Combined-system validation — 2026-11-25
+
+These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
+
+## Results
+
+| Check | Actual result | Evidence / limits |
+|---|---|---|
+| Root JS regressions | **25 passed** | `npm test`: project timing, unsafe paths, word bounds, empty QA evidence, terminal freeze, intentional stills, IK degeneracy/bone lengths, distance-driven stance, seekable route state, rounded route endpoints, original-tempo timing, actual HTTP GET/HEAD/ranges/methods/traversal/symlink containment, ordered/fresh approvals and script-word identity |
+| Python alignment regressions | **5 passed** | `npm run test:python`; actual alignment function extracted through AST, no ASR/model/media needed; exact match, wrong script, missing boundaries, low coverage and syntax |
+| Source archive identity | **730 verified; 282 excluded** | `npm run verify:sources`: exact source path sets, SHA256s and byte sizes; see `provenance/sources.json` |
+| Active syntax/JSON | **44 JS, 16 Python, 14 JSON passed** | [`evidence/syntax.json`](evidence/syntax.json); excludes generated output, review data and caches |
+| Actual combined browser | **PASS** | [`evidence/browser-smoke.json`](evidence/browser-smoke.json); a Books actor is in the studio scene, no nonfinite geometry, first/middle/last frame inspections, active marks, nonempty actual JPEG capture, invalid QA range rejection and out-of-order actor-transform equality |
+| Actual demo H.264 render | **150 frames, 30 fps, 360×640, five seconds** | [`evidence/demo-render.json`](evidence/demo-render.json); all 150 frame scene inspections passed, encoder exited successfully; a real MP4 was generated locally but deliberately excluded from Git |
+| Actual demo preview decode QA | **PASS** | [`evidence/demo-preview-qa.json`](evidence/demo-preview-qa.json); exact decoded count/specs, no detected blank or unapproved freeze; no audio expected in preview |
+| Actual synthetic final-path integration | **PASS** | [`evidence/synthetic-final-pipeline.json`](evidence/synthetic-final-pipeline.json); temporary 30-frame rotating-cube scene plus oscillator audio, test-only ordered gate records, real Python mix, real AAC mux, final codec/decode/audio QA, and rejection of tampered final video |
+| Missing approval rejection | **PASS** | Demo `render --final` exited 1 with `Missing or stale approval: topic`; no final demo authorization or fake human approval supplied |
+| Original Books production | **Unchanged** | Original checkout `git ls-files --modified` remained empty; combined work was initially validated in isolation; it is now a regular `Animations/` folder in Books, with no nested Git repository |
+| Publication layout | **Books branch, not a separate repository** | Per the user's revised request, `Animations/` is a regular folder on `arena/ee0ab61f-books`; no new GitHub repository is needed. See [GITHUB_PUBLISH.md](GITHUB_PUBLISH.md) |
+
+## Actual runtime used
+
+- Node 22.22.3, Python 3.11.2.
+- Root locked Three 0.187.0 and Playwright 1.55.1.
+- npm-installed Chromium 158.0.0 with bundled Linux libraries via the explicit restricted-runtime helper; software GPU.
+- PyPI `imageio-ffmpeg==0.6.0` supplied the FFmpeg 7.0.2 executable; locked npm ffprobe platform package supplied ffprobe.
+- Python audio dependencies: NumPy 2.4.6, SciPy 1.17.1, Pillow 13.0.0.
+- No external ASR model downloaded, no real narration generated/recorded, no user/reference media imported.
+
+Browser checks use actual rendering, not Canvas/WebGL stubs. Unit/alignment checks deliberately avoid needing a browser/model; their narrower scope is explicit. The earlier historical reviews used additional diagnostic stubs as documented in those reports; their counts are not added to the 30 root regressions.
+
+## Known demo warnings / what was not accepted
+
+- The decorative background sign `IDEAS INTO MOTION` is partially cropped by the narrow portrait framing. Scene inspection reports this warning across the 150-frame technical demo. It is **not** a waived delivery criterion or an approved look. Reframe/resize it before using the starter as a finished production.
+- A representative actual decoded frame was inspected in the build workspace: the dimensional actor, attached facial features, studio room/ceiling/lights, furniture and captions are present. That observation is not a full-resolution human creative acceptance, complete contact/collision review or reference-quality judgment.
+- The actor’s route/gait is inherited eased piecewise straight travel. Turns, stairs, uneven supports, planted feet and arm/prop contact still need project-specific review. Matrix finiteness and a straight-line gait regression cannot certify all contacts.
+- Preview is silent. Its PASS is **not** an audio-delivery PASS.
+- The synthetic final-path fixture validates mixer/encoder/gate/QA plumbing only. Its oscillator is not speech; its word labels and automated test-gate records are explicitly not measured human narration or human creative approval. The fixture and all its output/approvals are removed after the test.
+- No chosen-topic narrated film, human listening pass, new real-voice alignment, external reference comparison, multi-shot production acceptance, 1080×1920 dimensional performance certification, complete alternate-studio browser film pass, or cross-machine pixel determinism claim is made.
+- Supplementary active studio comparison/video/ASR helpers received targeted source hardening and syntax checks. They have not all received full end-to-end media certification. Historical unchanged originals are retained for audit, not advertised as fixed.
+- The server is for trusted local authoring and preview access, not public authenticated hosting.
+- Source licensing remains unresolved for blanket redistribution. Parent-repository inclusion is not a grant of rights.
+
+## Reproduce
+
+```sh
+npm ci
+npm run check
+# Normal provisioned machine:
+npm run test:browser
+npm run animations -- render examples/dimensional-demo --overwrite
+npm run animations -- qa examples/dimensional-demo --preview
+
+# Restricted Linux x64 machine after the setup in INSTALL.md:
+node tools/restricted-runtime.mjs tools/browser-smoke.mjs
+node tools/restricted-runtime.mjs tools/animations.mjs render examples/dimensional-demo --overwrite
+node tools/restricted-runtime.mjs tools/animations.mjs qa examples/dimensional-demo --preview
+node tools/restricted-runtime.mjs tests/final-pipeline.mjs
+```
+
+Regenerated diagnostic evidence may change timestamps and GPU/codec-dependent pixels. Validate the current source fingerprint; do not treat a copied report as fresh approval. Root fingerprints include project source, active engine/runtime/tools and npm lock, not these descriptive documents or generated output. The toolkit is packaged as a regular folder in the existing Books branch; no new-repository creation permission is required.

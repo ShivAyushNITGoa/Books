@@ -1,0 +1,30 @@
+{
+  "license": "Natural Earth public domain",
+  "sourceRepository": "https://github.com/nvkelso/natural-earth-vector",
+  "sourceGitBlobs": {
+    "historic": "778a7bc53d05a6fb17c013489ff71f4ca10d60b3",
+    "lakes": "e48ec603e0943b62f8c81960fb990bb6bab4a4a8",
+    "rivers": "6f9d88ea3498448c7f29f458ce42a771a36bd6be",
+    "countries": "9d99f26dc470fcdbd08b062c813005acbdf73ccb"
+  },
+  "historicSourceDate": "late 1950s",
+  "historicOuterVertices": 572,
+  "regionalRivers": 13,
+  "countryContextCount": 12,
+  "atlas": [
+    3072,
+    2048
+  ],
+  "historicalWaterExtentCaveat": "Natural Earth late-1950s shoreline and regional geography; 1975/1989/2000 reconstructed, 2014 pattern uses undated Natural Earth remaining-water geometry as illustration. Not exact satellite-derived dated measurements. Modern boundaries are context only.",
+  "relief": "Procedural shading, not measured elevation",
+  "outputs": {
+    "geography.json": {
+      "bytes": 249536,
+      "sha256": "3f080771e9f690f51c98730d3b0b36f2ed7d47c5f33bb8a1d3ab268c0bd4b696"
+    },
+    "central-asia-atlas-3k.jpg": {
+      "bytes": 655763,
+      "sha256": "1d82eb0b175da02b5b0d57d885e37264c57f99dc9d61a3ebdaeac03e5fa1ec66"
+    }
+  }
+}

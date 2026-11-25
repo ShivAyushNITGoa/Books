@@ -1,0 +1,6 @@
+# Optional procedural audio / look and reference analysis. Not needed for stdlib timing tests.
+numpy==2.4.6
+scipy==1.17.1
+pillow==13.0.0
+# Optional ASR is deliberately a separate user installation, not an automatic 500MB download.
+# Install sherpa-onnx and verify a Parakeet model manually before invoking studio/kit/words.py.

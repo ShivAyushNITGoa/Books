@@ -1,0 +1,656 @@
+{
+  "repository": "https://github.com/codewithsiddique-04/3d-video-studio",
+  "commit": "f26f4d7f38cf2629072e5d93bf4a867d3b57fb75",
+  "treeTruncated": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24d6cb14fa75ebbc47ad529a87e5eadd87a23fb2",
+      "size": 165,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/24d6cb14fa75ebbc47ad529a87e5eadd87a23fb2",
+      "status": "fetched",
+      "sha256": "920a7e10947564485629f125b1dca3603c0d51473feb25884ad863ad1db454b0"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d497f46fc01511c646de2ad980a44bec982a9080",
+      "size": 144,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/d497f46fc01511c646de2ad980a44bec982a9080",
+      "status": "fetched",
+      "sha256": "0601c85e3d6f83a173ac73ab37e674586af49f24bbdff98ac19b5137204f89a6"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f6c8e7a499fae666c425229730096a1639391b7",
+      "size": 6163,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/8f6c8e7a499fae666c425229730096a1639391b7",
+      "status": "fetched",
+      "sha256": "d22dce92b11f0294946d351d94096a9ab64294232e23ae212beb6d85c5f63659"
+    },
+    {
+      "path": "SKILL.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2903e5f95191139e6eefc0165aae885edfd4f79b",
+      "size": 21942,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/2903e5f95191139e6eefc0165aae885edfd4f79b",
+      "status": "fetched",
+      "sha256": "c8a30e5b4b46b4060ee8d8ed9a59426029ff0588ab67a384ae889cf287b896f5"
+    },
+    {
+      "path": "engine/API.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2c693fe37a5562aa80d7bf732ba4fbecb73d3cb",
+      "size": 36152,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/e2c693fe37a5562aa80d7bf732ba4fbecb73d3cb",
+      "status": "fetched",
+      "sha256": "9850522e8aacdb63008a874b1e94afc6b8c4e1c6d147faff63af23e7356aee5f"
+    },
+    {
+      "path": "engine/audio/LICENSE-third-party.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c434309dfc775349170e6ba03910a2f45300c64d",
+      "size": 1362,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/c434309dfc775349170e6ba03910a2f45300c64d",
+      "status": "fetched",
+      "sha256": "3367ed55d1ca084c05fd3fce26e8c69dc81b51b791f50da31a0d4bf7346f79ba"
+    },
+    {
+      "path": "engine/audio/dsp.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e2364848d8deb2ff5917acaf3d7c5ec4e2ca71b",
+      "size": 11551,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/6e2364848d8deb2ff5917acaf3d7c5ec4e2ca71b",
+      "status": "fetched",
+      "sha256": "7d34cc3ee8b18de3624efa5c9238ceda37d80340642e9802a552015986207c23"
+    },
+    {
+      "path": "engine/audio/instruments.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8eb801b6d73e21398e35ce8daf9809ae83e734b",
+      "size": 13205,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/c8eb801b6d73e21398e35ce8daf9809ae83e734b",
+      "status": "fetched",
+      "sha256": "e48bf4beb137f39608435cba88e385bc06580411c68763e3d1b8aa6eae90b927"
+    },
+    {
+      "path": "engine/audio/mix.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcb65c55cdca2dc3bdd33c7e81700bdcfe46c130",
+      "size": 7155,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/dcb65c55cdca2dc3bdd33c7e81700bdcfe46c130",
+      "status": "fetched",
+      "sha256": "4e224ac82bfdfb18fe4a2e56cabae0ca9042bfa86aa662663d2987d5331906c5"
+    },
+    {
+      "path": "engine/audio/score.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfe332a54f9ae275b132ecff76e91146a77cef31",
+      "size": 5096,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/cfe332a54f9ae275b132ecff76e91146a77cef31",
+      "status": "fetched",
+      "sha256": "db0412cc4d08a6e46dc98c99a49025b1fe96545a089169752e82085c896bdd71"
+    },
+    {
+      "path": "engine/audio/sfx_core.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ba8c1358741667d0c59215bee4a0482ce0fa0c6",
+      "size": 25782,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/6ba8c1358741667d0c59215bee4a0482ce0fa0c6",
+      "status": "fetched",
+      "sha256": "1323485a845af9c1cdffdabb4b9508685364fffada94634687c2a6e430ee1bad"
+    },
+    {
+      "path": "engine/audio/sfx_lib.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fe22d4272f733588ec1a00431af418f4b3d6f2e",
+      "size": 19654,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/2fe22d4272f733588ec1a00431af418f4b3d6f2e",
+      "status": "fetched",
+      "sha256": "9c1cc366bef858d8ac0e9a3511519df611f9811450d5c32b93d01b62ee6d0e6f"
+    },
+    {
+      "path": "engine/cast.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbc623f647e53a07d765a14f5bedf7f06164bc39",
+      "size": 4090,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/dbc623f647e53a07d765a14f5bedf7f06164bc39",
+      "status": "fetched",
+      "sha256": "ce6306d8f0030e52e6dced872e978279e8aa54fdd2d44f28716583eaa4581e9c"
+    },
+    {
+      "path": "engine/film.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d3da16f35b54027b5e843eed834c52bd86ae578",
+      "size": 13415,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/3d3da16f35b54027b5e843eed834c52bd86ae578",
+      "status": "fetched",
+      "sha256": "0c385f5c0299bb16410af5d13578fb13cf8959d031c590cf0b58bb21579aa936"
+    },
+    {
+      "path": "engine/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1de7ed18f422e8e651faa48736c57eb6e9227669",
+      "size": 926,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/1de7ed18f422e8e651faa48736c57eb6e9227669",
+      "status": "fetched",
+      "sha256": "d19819134dfd73a768b09eca41daf5d54c90f1f0ffda3e9d2d49d525731080a8"
+    },
+    {
+      "path": "engine/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d58bef919de1ad75389e2a434b7e4e929f01f567",
+      "size": 276,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/d58bef919de1ad75389e2a434b7e4e929f01f567",
+      "status": "fetched",
+      "sha256": "78207a691fee5c28bccc0e207b43f3edcc0370ffbba2c888cf34019e6b3880d5"
+    },
+    {
+      "path": "engine/registry.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db72c3b84ad7b1ca5e37399b2c473b9ec62b0e77",
+      "size": 607,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/db72c3b84ad7b1ca5e37399b2c473b9ec62b0e77",
+      "status": "fetched",
+      "sha256": "c04f4051e49e5cd88bf14c4512b14d2c49b48454a93195da68f76575defab1ee"
+    },
+    {
+      "path": "engine/src/captions.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb4617deb9f95bfccf2646073bce8faa05eb06ef",
+      "size": 2732,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/cb4617deb9f95bfccf2646073bce8faa05eb06ef",
+      "status": "fetched",
+      "sha256": "8c50c8f050beff0b5b8676623c0a98b3f0e7a06b7df363c692382a4ee420410d"
+    },
+    {
+      "path": "engine/src/cars.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16ac6b1c3810214d57c1025d02f05260709c9e54",
+      "size": 62651,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/16ac6b1c3810214d57c1025d02f05260709c9e54",
+      "status": "fetched",
+      "sha256": "b74d562947f5a52c8f6e2c0469e7dff8eb5d6a23417b9dfeed84e58b97e0a028"
+    },
+    {
+      "path": "engine/src/chars.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3e1b62d9e9cc29df51189dafef985ba878b8d0a",
+      "size": 78893,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/b3e1b62d9e9cc29df51189dafef985ba878b8d0a",
+      "status": "fetched",
+      "sha256": "1efca3b541b2f4e72c70af1b96aaf4bb5907baa6e07cac661d1471b8663dfbbf"
+    },
+    {
+      "path": "engine/src/core.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce7e6a6092a14566abf4a496e745f9f5ef44a867",
+      "size": 54422,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/ce7e6a6092a14566abf4a496e745f9f5ef44a867",
+      "status": "fetched",
+      "sha256": "bb02d777913fb19bf2bad8c00b1e7711d61839c901b27a843aeb1dd83e73c372"
+    },
+    {
+      "path": "engine/src/fx.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe3f042439c344f32ffdaa6b0c232072a33c227b",
+      "size": 3822,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/fe3f042439c344f32ffdaa6b0c232072a33c227b",
+      "status": "fetched",
+      "sha256": "c18e90fe24a98a5fe67b22be1f1f6bcae158292b19bc2fa3f2f068e950eeb942"
+    },
+    {
+      "path": "engine/src/lookcheck.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51b56293ae5fa0202c313084a4729e854f738a1d",
+      "size": 5729,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/51b56293ae5fa0202c313084a4729e854f738a1d",
+      "status": "fetched",
+      "sha256": "e160d07dbfac27566c9372dc79e4cda1ba4cf74a828f399bc5437d560960b25a"
+    },
+    {
+      "path": "engine/src/materials.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ca321ccfebaa1f35bf06b229de3632fc69fa2e3",
+      "size": 8579,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/1ca321ccfebaa1f35bf06b229de3632fc69fa2e3",
+      "status": "fetched",
+      "sha256": "8b0c6455ab97ccdaa9b3f04c0c658e4decf72441c93d696957d548615bc3ac96"
+    },
+    {
+      "path": "engine/src/props.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2f0af099cc9e5861d5d48ba8935bfcc25ad89e6",
+      "size": 24512,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/a2f0af099cc9e5861d5d48ba8935bfcc25ad89e6",
+      "status": "fetched",
+      "sha256": "5fecb41f53d7661a05994951c11033162325d5195065344b35b88b960413f229"
+    },
+    {
+      "path": "engine/src/scenery.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36205f07c4ad7edf54bb8ec9d76d1834b8fca766",
+      "size": 14794,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/36205f07c4ad7edf54bb8ec9d76d1834b8fca766",
+      "status": "fetched",
+      "sha256": "4aa3e7084dd0057cdb5f64a4e40f58342414c454bc111e7e6280b1e83ee13b30"
+    },
+    {
+      "path": "engine/src/sets/highway.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e2f13b3c21876dc1948a019b7e4ee22b8818d23",
+      "size": 5029,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/1e2f13b3c21876dc1948a019b7e4ee22b8818d23",
+      "status": "fetched",
+      "sha256": "9c162b0e1bcfac82e88d2112e1554ad152b5db2ded0be6ace89ff09e67c65ecb"
+    },
+    {
+      "path": "engine/src/sets/house.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84730a5714fa3b9395982852e9380c41382019fb",
+      "size": 12809,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/84730a5714fa3b9395982852e9380c41382019fb",
+      "status": "fetched",
+      "sha256": "18eb906efdafb198ff5ed4d2c66dab763a7ea6cd07291379f1e5edf2f18d8155"
+    },
+    {
+      "path": "engine/src/sets/room.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1297a427d0f150fa47adb468068b3f2e74ec7092",
+      "size": 10557,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/1297a427d0f150fa47adb468068b3f2e74ec7092",
+      "status": "fetched",
+      "sha256": "2a438e787abde7d8a6be04d72ba44966487ba72dc2cdfaad5002a3f9ebc673c1"
+    },
+    {
+      "path": "engine/src/stage.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e52b4ca77f7f77c1a67379cf32b67944f645103",
+      "size": 9831,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/0e52b4ca77f7f77c1a67379cf32b67944f645103",
+      "status": "fetched",
+      "sha256": "a2a9259774a0972d936304ce63d6c1a0058400270d02439def014eda3eea5702"
+    },
+    {
+      "path": "engine/src/transitions.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d06464c18b0e553c657ea99b8327e1b767c6385",
+      "size": 4840,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/3d06464c18b0e553c657ea99b8327e1b767c6385",
+      "status": "fetched",
+      "sha256": "2a6d1d2fb3d76ec06e1f08bc503e1998ab0836aa814647a2815198d487285f3d"
+    },
+    {
+      "path": "engine/src/variety.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8531cb0153bc0fe4fafdd5bf57f9f98380479fd",
+      "size": 9533,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/c8531cb0153bc0fe4fafdd5bf57f9f98380479fd",
+      "status": "fetched",
+      "sha256": "5abf6ae607f7d699f70ca46b733540ef75e8a3d7592a8a73ff07099f56288943"
+    },
+    {
+      "path": "engine/template/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb88ce66d5c98bb192ee66c6db576de6b2705aff",
+      "size": 604,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/eb88ce66d5c98bb192ee66c6db576de6b2705aff",
+      "status": "fetched",
+      "sha256": "9e62b2ba7570e78e26413983f06256299d5edc9f30a25bc0e6fdbf1c7c9ee429"
+    },
+    {
+      "path": "engine/template/lookdev.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8361d1c3daeb8dbe6ef5c4759c0e43a736f0a5d1",
+      "size": 606,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/8361d1c3daeb8dbe6ef5c4759c0e43a736f0a5d1",
+      "status": "fetched",
+      "sha256": "2f59515cf6c2ec70951c66b21e4ae944eaf2c4446de2350aa71a55e1a766d91e"
+    },
+    {
+      "path": "engine/template/lookdev.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fdb9632b818142ec6904a35629157fb1cd74b28",
+      "size": 8973,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/6fdb9632b818142ec6904a35629157fb1cd74b28",
+      "status": "fetched",
+      "sha256": "d2d70c6179829cd304244a8c5e8b3a23e083fad73e44deed9390a1e41f31b971"
+    },
+    {
+      "path": "engine/template/sets.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "050bf5182866db4600cd4dfb0b9e330dc378ecbc",
+      "size": 11746,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/050bf5182866db4600cd4dfb0b9e330dc378ecbc",
+      "status": "fetched",
+      "sha256": "6346833d54d598df68d0e9925a1cb01036d942fb8f2aa026cf9ea99a7d942196"
+    },
+    {
+      "path": "engine/template/video.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28c0bfd89a7309dedb62384ff68b83bc5ec3b003",
+      "size": 10524,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/28c0bfd89a7309dedb62384ff68b83bc5ec3b003",
+      "status": "fetched",
+      "sha256": "ef6bf13f98d757e4c2fb605424eddb4c0e17aec5bf9368820af553be9e1c87c5"
+    },
+    {
+      "path": "kit/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a7afb1d49ad6b995a6ff84ffc485fdc1a3df177",
+      "size": 217,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/5a7afb1d49ad6b995a6ff84ffc485fdc1a3df177",
+      "status": "fetched",
+      "sha256": "b9089aa876cdfd9ef6571dc558ba9867c2ad24a943ef56cc38756aad00a2087f"
+    },
+    {
+      "path": "kit/words.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b157bffd0e70fac8e4638722b71b8ffa100cd9f7",
+      "size": 5060,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/b157bffd0e70fac8e4638722b71b8ffa100cd9f7",
+      "status": "fetched",
+      "sha256": "2067ca5cd20fe32c7f4875e1bb01d4336411ed22253006e5c2f3780901564d43"
+    },
+    {
+      "path": "look/example_look_sheet.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f668c61288b7a038af151482f4d22a3d58068b4",
+      "size": 230138,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/5f668c61288b7a038af151482f4d22a3d58068b4",
+      "status": "excluded-media"
+    },
+    {
+      "path": "look/setup-types.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c039e234df873460a400ba5b1e0bd06854ab7ce",
+      "size": 5114,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/4c039e234df873460a400ba5b1e0bd06854ab7ce",
+      "status": "fetched",
+      "sha256": "9bd851b1458689951340a5f05ce582f22212d2186b06a7947daae04235c60ab5"
+    },
+    {
+      "path": "look/style-guide.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbd1009c2c56ef84d4a39ff61e1fffaceb45a993",
+      "size": 8073,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/bbd1009c2c56ef84d4a39ff61e1fffaceb45a993",
+      "status": "fetched",
+      "sha256": "ab4ba51faa3e920a71d1850ca41cc081a491bf65b2e43f25ead094d790281f13"
+    },
+    {
+      "path": "look/targets.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d7960d813da966cfde46d70d6e608bd8e1b81d9",
+      "size": 1253,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/1d7960d813da966cfde46d70d6e608bd8e1b81d9",
+      "status": "fetched",
+      "sha256": "79c27b61684ba21fec154fee6d9dcdb82b08744b0c870d4f70ddeca022b08001"
+    },
+    {
+      "path": "look/visual-bible.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89a8ca8e1d1aada68fdaa98557f69e8784642e96",
+      "size": 4186,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/89a8ca8e1d1aada68fdaa98557f69e8784642e96",
+      "status": "fetched",
+      "sha256": "cd1c624a30ac263c46239422bd7183c7feebdc576ac127a40fb49e10b24faec9"
+    },
+    {
+      "path": "setup.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26a141655fbe4a16d6f37f117947d4a9f8d6e88e",
+      "size": 2132,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/26a141655fbe4a16d6f37f117947d4a9f8d6e88e",
+      "status": "fetched",
+      "sha256": "5cbc83bc399266c2de018ca1c291c94aabd6875c2750ec9481e8f74a0684bc0c"
+    },
+    {
+      "path": "story/examples/cashier.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dff0df9ec727fb9f1dcff15dd22d8c4186992e4",
+      "size": 8527,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/4dff0df9ec727fb9f1dcff15dd22d8c4186992e4",
+      "status": "fetched",
+      "sha256": "dfa738ad6d579087e256d7d2c65b7f65b75e98b575583fe7cef4bbd703250b50"
+    },
+    {
+      "path": "story/examples/cashier/profile.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11aaf450d1004e2843b45a679caeb5c866e8f6af",
+      "size": 127613,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/11aaf450d1004e2843b45a679caeb5c866e8f6af",
+      "status": "fetched",
+      "sha256": "9eb5dc7ec979d884088dd43155f9657fb09ebc86a962363920b92fc89e33ba8b"
+    },
+    {
+      "path": "story/examples/dashcam.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "489638cfc53f411b4d6230317c7d22add71e75f5",
+      "size": 12031,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/489638cfc53f411b4d6230317c7d22add71e75f5",
+      "status": "fetched",
+      "sha256": "9ff5d84b8b0a7c3b64bc8b41aa638e65c54a10af70dfeaa9bce0579870097179"
+    },
+    {
+      "path": "story/examples/dashcam/profile.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbb2242f9eb5dae70f27a30e6cd34ac0d6ddd0d6",
+      "size": 132803,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/bbb2242f9eb5dae70f27a30e6cd34ac0d6ddd0d6",
+      "status": "fetched",
+      "sha256": "404500e545434c1cdb72cf587408b9b60800b3a2bf9169f3b899904c2b062885"
+    },
+    {
+      "path": "story/formula.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a2541ff42c5e8ca34ea9fdde4a12b89a0adcab6",
+      "size": 7076,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/6a2541ff42c5e8ca34ea9fdde4a12b89a0adcab6",
+      "status": "fetched",
+      "sha256": "dfef6bfdaaa4da00d6d80c6dcd5017e353efd779316e52e8e9c3ef576fe6e0e1"
+    },
+    {
+      "path": "story/hook-rules.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f320a2539f5965fc9820b12fcaacdb92718d586d",
+      "size": 2689,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/f320a2539f5965fc9820b12fcaacdb92718d586d",
+      "status": "fetched",
+      "sha256": "938ba909a703ae3cf4589c8407852ebed996ad2d792c81c5d6db2ab4cca04f2a"
+    },
+    {
+      "path": "story/rig-check.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a51026015973f452ab7708b1d4339fb4ff03dc91",
+      "size": 6440,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/a51026015973f452ab7708b1d4339fb4ff03dc91",
+      "status": "fetched",
+      "sha256": "5d4d74739da07e491c036048c0cb745da171a8115793d5c2425c1b04970ed544"
+    },
+    {
+      "path": "story/script-check.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec709d7f61b4efc1761d88834ac113acf94976c0",
+      "size": 2063,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/ec709d7f61b4efc1761d88834ac113acf94976c0",
+      "status": "fetched",
+      "sha256": "3afcfb5c68e4ba3c2fb341854ea4f9d93f9b5dc452be8d92143afa7e56b849c7"
+    },
+    {
+      "path": "story/script-template.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7344284c5217ac2294cbc6e1b4884aa866b0e89c",
+      "size": 2573,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/7344284c5217ac2294cbc6e1b4884aa866b0e89c",
+      "status": "fetched",
+      "sha256": "0c592d7bea747279cabed4218a5e01f92c0cdcf74e86f84b4d5bc780fb1923fd"
+    },
+    {
+      "path": "story/title-formula.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe2287156c320fc0dfd5f0765b5ab13bbd7abdeb",
+      "size": 1034,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/fe2287156c320fc0dfd5f0765b5ab13bbd7abdeb",
+      "status": "fetched",
+      "sha256": "f4e7f5d82146a78d0e8ee830555af214b9a0faebaf72f52a0bb079adf01934f8"
+    },
+    {
+      "path": "story/topic-bank.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b1c1d039670aef01c9ac050c61554946eefd253",
+      "size": 3155,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/5b1c1d039670aef01c9ac050c61554946eefd253",
+      "status": "fetched",
+      "sha256": "fd0dbcdf89fb1f44d3d078a2087bcdb270f219f92873f0254648f00034fb2611"
+    },
+    {
+      "path": "story/voice-cartesia.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c1b56b29b919197673ad1d5661cbe1dbc01f2e3",
+      "size": 4777,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/3c1b56b29b919197673ad1d5661cbe1dbc01f2e3",
+      "status": "fetched",
+      "sha256": "f02d40c7bfe1ceaee5af34488f7db3d757ebc5e7e75d598a695b4331da9b98bd"
+    },
+    {
+      "path": "tools/analyze_ref.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c29ba60e761fd886eccaa97bb465c3d0e39df02c",
+      "size": 8943,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/c29ba60e761fd886eccaa97bb465c3d0e39df02c",
+      "status": "fetched",
+      "sha256": "2c4835cb484d6042b13b8fc5e2d22970c8c245a3760677b90506900abe6046ab"
+    },
+    {
+      "path": "tools/compare_video.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba450beda20d0fc323bc7b683132318e29106748",
+      "size": 13263,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/ba450beda20d0fc323bc7b683132318e29106748",
+      "status": "fetched",
+      "sha256": "d023a375c4676059c11143a605c344dc6d8b79d6d3c7a6d15f075d5520b4943b"
+    },
+    {
+      "path": "tools/look_score.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "238f69247e81843560c4154b44275e859d737513",
+      "size": 7083,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/238f69247e81843560c4154b44275e859d737513",
+      "status": "fetched",
+      "sha256": "79e5648b04ba76127af6e6f8b881b1c7af4e7391daa0ab1b0d543b6a7edfa295"
+    },
+    {
+      "path": "tools/ref_profile.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2609fd8943b78b294fb090cc1504a564edb8a66e",
+      "size": 2276,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/2609fd8943b78b294fb090cc1504a564edb8a66e",
+      "status": "fetched",
+      "sha256": "cc622d6216a63afb8a9f161f81f42646571309ffa909be38395c9aa5e8f280c6"
+    },
+    {
+      "path": "tools/rig_check.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e0aa9fb054d1cfaa87965e5137c69d5a58886b4",
+      "size": 2711,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/0e0aa9fb054d1cfaa87965e5137c69d5a58886b4",
+      "status": "fetched",
+      "sha256": "80a7a22454ff7715200007fa9e9221a87efcb22bb53ba28f74a7e375e30bb358"
+    },
+    {
+      "path": "tools/sbs_sheet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8851bf159f6fa312c72e9ad5d5f7c9d64aa5e6cc",
+      "size": 1215,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/8851bf159f6fa312c72e9ad5d5f7c9d64aa5e6cc",
+      "status": "fetched",
+      "sha256": "71ee3955c78bb0e898f8fd132243e6a2eedfe426d061eb512bd9238893a7d478"
+    },
+    {
+      "path": "tools/video_qa.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e9fbc0743ec161720dfeb96f67e7d401e0e898d",
+      "size": 6501,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/4e9fbc0743ec161720dfeb96f67e7d401e0e898d",
+      "status": "fetched",
+      "sha256": "22a0d49e8bc1f8522202fdc929ce386f1773e1d0cc7aefb76aeaadd81d4b037f"
+    },
+    {
+      "path": "tools/vidmetrics.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5d37c189373c2c53402fbd438b756ed876e40e9",
+      "size": 38230,
+      "url": "https://api.github.com/repos/codewithsiddique-04/3d-video-studio/git/blobs/f5d37c189373c2c53402fbd438b756ed876e40e9",
+      "status": "fetched",
+      "sha256": "63569c1e4a56f8d24412e1e1e8132811f803e1f2d4d40fc4ef4751c0e8f2e0b6"
+    }
+  ]
+}

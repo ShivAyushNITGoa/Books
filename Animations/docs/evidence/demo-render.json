@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "mode": "preview",
+  "video": "output/preview.mp4",
+  "videoHash": "5d203fda01c976cc03fbe9afdc29faa6dc09eb11b4216a9edee9c0cbfaa1ba6e",
+  "fingerprint": "502355318b6a5dd77580009b1b85fc6f86670cb87e58b15219b9a4b31cf22a98",
+  "frames": 150,
+  "fps": 30,
+  "createdAt": "2026-11-25T10:38:58.701Z",
+  "sceneChecks": "Every frame passed root inspection",
+  "warningCount": 150,
+  "representativeWarnings": [
+    {
+      "frame": 0,
+      "message": "sign \"IDEAS INTO MOTION\": cut by the frame edge (x 60-122%, y 14-23%)"
+    },
+    {
+      "frame": 1,
+      "message": "sign \"IDEAS INTO MOTION\": cut by the frame edge (x 60-122%, y 14-23%)"
+    },
+    {
+      "frame": 148,
+      "message": "sign \"IDEAS INTO MOTION\": cut by the frame edge (x 60-137%, y 4-16%)"
+    },
+    {
+      "frame": 149,
+      "message": "sign \"IDEAS INTO MOTION\": cut by the frame edge (x 60-137%, y 4-16%)"
+    }
+  ]
+}

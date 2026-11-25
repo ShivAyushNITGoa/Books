@@ -1,0 +1,747 @@
+{
+  "tempoFactor": 1.2,
+  "timing": "Current chapter-relative, already retimed; no second tempo operation",
+  "seed": 1859,
+  "music": false,
+  "events": [
+    {
+      "start": 8.98,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 9.26,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 9.54,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 9.5415,
+      "kind": "spark",
+      "duration": 0.12,
+      "gain": 0.006
+    },
+    {
+      "start": 9.82,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 10.1,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 10.38,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 10.66,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 10.94,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 11.22,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 11.5,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 11.864,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 12.144,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 12.424,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 12.704,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 12.984,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 13.348,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 13.628,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 13.908,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 14.188,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 14.552,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 14.832,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 15.112,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 15.392,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 15.756,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 16.036,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 16.316,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 16.596,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 16.96,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 17.24,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 17.52,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 17.8,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 18.164,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 18.444,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 18.724,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 19.004,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 19.284,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 19.648,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 19.928,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 20.208,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 20.488,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 20.852,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 21.132,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 21.412,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 39.383333,
+      "kind": "paper",
+      "duration": 0.45,
+      "gain": 0.0045
+    },
+    {
+      "start": 43.803333,
+      "kind": "paper",
+      "duration": 0.45,
+      "gain": 0.0045
+    },
+    {
+      "start": 48.223333,
+      "kind": "paper",
+      "duration": 0.45,
+      "gain": 0.0045
+    },
+    {
+      "start": 61.563004,
+      "kind": "rumble",
+      "duration": 1.8,
+      "gain": 0.006
+    },
+    {
+      "start": 68.928846,
+      "kind": "rumble",
+      "duration": 1.8,
+      "gain": 0.006
+    },
+    {
+      "start": 73.848351,
+      "kind": "shore",
+      "duration": 23.991667,
+      "gain": 0.007
+    },
+    {
+      "start": 76.347351,
+      "kind": "rigging",
+      "duration": 0.6,
+      "gain": 0.004
+    },
+    {
+      "start": 80.447351,
+      "kind": "rigging",
+      "duration": 0.6,
+      "gain": 0.004
+    },
+    {
+      "start": 85.777351,
+      "kind": "rigging",
+      "duration": 0.6,
+      "gain": 0.004
+    },
+    {
+      "start": 89.877351,
+      "kind": "rigging",
+      "duration": 0.6,
+      "gain": 0.004
+    },
+    {
+      "start": 93.977351,
+      "kind": "rigging",
+      "duration": 0.6,
+      "gain": 0.004
+    },
+    {
+      "start": 111.148184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 111.428184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 111.708184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 111.912851,
+      "kind": "spark",
+      "duration": 0.12,
+      "gain": 0.006
+    },
+    {
+      "start": 111.988184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 112.352184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 112.632184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 112.868684,
+      "kind": "spark",
+      "duration": 0.12,
+      "gain": 0.006
+    },
+    {
+      "start": 112.912184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 113.192184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 113.556184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 113.836184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 114.116184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 114.396184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 114.760184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 115.040184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 115.320184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 115.600184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 115.880184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 116.244184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 116.524184,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 117.913279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 118.277279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 118.641279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 118.921279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 119.201279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 119.481279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 119.845279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 120.125279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 120.405279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 120.685279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 121.049279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 121.329279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 121.609279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 121.889279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 122.253279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 122.533279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 122.813279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 123.093279,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 135.948787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 136.312787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 136.592787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 136.956787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 137.236787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 137.516787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 137.796787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 138.160787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 138.440787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 138.720787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 139.000787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 139.280787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 139.644787,
+      "kind": "key",
+      "duration": 0.075,
+      "gain": 0.009
+    },
+    {
+      "start": 160.661441,
+      "kind": "hum",
+      "duration": 5,
+      "gain": 0.003
+    },
+    {
+      "start": 209.109713,
+      "kind": "tap",
+      "duration": 0.06,
+      "gain": 0.005
+    },
+    {
+      "start": 212.294098,
+      "kind": "hum",
+      "duration": 5,
+      "gain": 0.003
+    },
+    {
+      "start": 220.537098,
+      "kind": "diesel",
+      "duration": 1.4,
+      "gain": 0.005
+    },
+    {
+      "start": 222.747098,
+      "kind": "diesel",
+      "duration": 1.4,
+      "gain": 0.005
+    },
+    {
+      "start": 229.941597,
+      "kind": "traffic",
+      "duration": 1.5,
+      "gain": 0.004
+    },
+    {
+      "start": 233.941597,
+      "kind": "traffic",
+      "duration": 1.5,
+      "gain": 0.004
+    },
+    {
+      "start": 237.941597,
+      "kind": "traffic",
+      "duration": 1.5,
+      "gain": 0.004
+    },
+    {
+      "start": 247.028265,
+      "kind": "alert",
+      "duration": 0.24,
+      "gain": 0.006
+    },
+    {
+      "start": 249.434931,
+      "kind": "alert",
+      "duration": 0.24,
+      "gain": 0.006
+    },
+    {
+      "start": 253.044931,
+      "kind": "alert",
+      "duration": 0.24,
+      "gain": 0.006
+    },
+    {
+      "start": 268.960764,
+      "kind": "shore",
+      "duration": 13.580903,
+      "gain": 0.007
+    },
+    {
+      "start": 270.210472,
+      "kind": "rigging",
+      "duration": 0.6,
+      "gain": 0.004
+    },
+    {
+      "start": 274.310472,
+      "kind": "rigging",
+      "duration": 0.6,
+      "gain": 0.004
+    },
+    {
+      "start": 278.410472,
+      "kind": "rigging",
+      "duration": 0.6,
+      "gain": 0.004
+    }
+  ],
+  "speechDucking": {
+    "threshold": 0.02,
+    "ratio": 8,
+    "attackMs": 5,
+    "releaseMs": 200
+  },
+  "note": "Quiet original procedural Foley; space rumble is non-diegetic, not sound propagating through vacuum."
+}

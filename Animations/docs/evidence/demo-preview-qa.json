@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "mode": "preview",
+  "createdAt": "2026-11-25T10:38:59.691Z",
+  "video": "output/preview.mp4",
+  "videoHash": "5d203fda01c976cc03fbe9afdc29faa6dc09eb11b4216a9edee9c0cbfaa1ba6e",
+  "fingerprint": "502355318b6a5dd77580009b1b85fc6f86670cb87e58b15219b9a4b31cf22a98",
+  "failures": [],
+  "warnings": [
+    "Low-resolution blank/freeze checks do not certify composition, contact, identity, readability or reference similarity"
+  ],
+  "loudness": null,
+  "decodedFrames": 150,
+  "specs": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 360,
+        "height": 640,
+        "coded_width": 368,
+        "coded_height": 640,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "9:16",
+        "pix_fmt": "yuv420p",
+        "level": 30,
+        "chroma_location": "center",
+        "field_order": "progressive",
+        "refs": 4,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 76800,
+        "duration": "5.000000",
+        "bit_rate": "2112664",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "150",
+        "nb_read_frames": "150",
+        "extradata_size": 48,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.3.100 libx264"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/home/user/Books/Animations/examples/dimensional-demo/output/preview.mp4",
+      "nb_streams": 1,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "5.000000",
+      "size": "1323107",
+      "bit_rate": "2116971",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.1.100"
+      }
+    }
+  }
+}

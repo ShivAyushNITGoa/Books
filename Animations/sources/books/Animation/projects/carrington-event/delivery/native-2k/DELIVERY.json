@@ -1,0 +1,21 @@
+{
+  "file": "carrington-event-narrated-landscape-2k.mp4",
+  "url": null,
+  "bytes": 301930355,
+  "sha256": "a8b58cd9c450af246316b0133c9d47d2a0461071f40dca19b977e7b2560a8bf6",
+  "pictureSourceCommit": "8595c5e",
+  "native": [
+    2560,
+    1440
+  ],
+  "fps": 24,
+  "frames": 6793,
+  "durationSeconds": 283.0416666666667,
+  "voice": "voice-04",
+  "originalsFirstTempo": 1.2,
+  "review": "REVIEW.md",
+  "publication": "Arena file-viewer artifact; full-quality binary intentionally not tracked in Git",
+  "historical720p": "../carrington-event-narrated-landscape-720p.mp4",
+  "artifactPath": "Animation/output/carrington-event/delivery/carrington-event-narrated-landscape-2k.mp4",
+  "releaseUpload": "FAILED: asset upload endpoint returned EOF; empty draft removed; no public release URL available"
+}

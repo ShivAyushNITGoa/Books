@@ -1,0 +1,7563 @@
+{
+  "version": 1,
+  "voice": "voice-04",
+  "tempo": 1.2,
+  "duration": 310.7916666666667,
+  "narrationSha256": "78cd50abc230e0bfe9ad083ed8751452dd3b8bd71e87ef6e8a531c54f9327f24",
+  "method": "PocketSphinx exact-transcript acoustic forced alignment on final clean 1.2x narration, independently per take",
+  "alignerVersion": "5.1.1",
+  "analysisSampleRate": 16000,
+  "frameSeconds": 0.01,
+  "caveat": "Word boundaries are acoustic estimates. Number/compound display tokens span their spoken expansion. No full-length human timing approval claimed.",
+  "words": [
+    {
+      "index": 0,
+      "text": "A",
+      "start": 0.401667,
+      "end": 0.471667,
+      "take": 1
+    },
+    {
+      "index": 1,
+      "text": "fishing",
+      "start": 0.471667,
+      "end": 0.821667,
+      "take": 1
+    },
+    {
+      "index": 2,
+      "text": "boat",
+      "start": 0.821667,
+      "end": 1.141667,
+      "take": 1
+    },
+    {
+      "index": 3,
+      "text": "is",
+      "start": 1.141667,
+      "end": 1.301667,
+      "take": 1
+    },
+    {
+      "index": 4,
+      "text": "sitting",
+      "start": 1.301667,
+      "end": 1.661667,
+      "take": 1
+    },
+    {
+      "index": 5,
+      "text": "in",
+      "start": 1.661667,
+      "end": 1.761667,
+      "take": 1
+    },
+    {
+      "index": 6,
+      "text": "the",
+      "start": 1.761667,
+      "end": 1.821667,
+      "take": 1
+    },
+    {
+      "index": 7,
+      "text": "middle",
+      "start": 1.821667,
+      "end": 2.191667,
+      "take": 1
+    },
+    {
+      "index": 8,
+      "text": "of",
+      "start": 2.191667,
+      "end": 2.291667,
+      "take": 1
+    },
+    {
+      "index": 9,
+      "text": "a",
+      "start": 2.291667,
+      "end": 2.341667,
+      "take": 1
+    },
+    {
+      "index": 10,
+      "text": "desert.",
+      "start": 2.341667,
+      "end": 2.701667,
+      "take": 1
+    },
+    {
+      "index": 11,
+      "text": "Not",
+      "start": 3.001667,
+      "end": 3.251667,
+      "take": 1
+    },
+    {
+      "index": 12,
+      "text": "beside",
+      "start": 3.871667,
+      "end": 4.211667,
+      "take": 1
+    },
+    {
+      "index": 13,
+      "text": "a",
+      "start": 4.211667,
+      "end": 4.251667,
+      "take": 1
+    },
+    {
+      "index": 14,
+      "text": "beach.",
+      "start": 4.251667,
+      "end": 4.651667,
+      "take": 1
+    },
+    {
+      "index": 15,
+      "text": "Not",
+      "start": 4.921667,
+      "end": 5.191667,
+      "take": 1
+    },
+    {
+      "index": 16,
+      "text": "in",
+      "start": 5.421667,
+      "end": 5.541667,
+      "take": 1
+    },
+    {
+      "index": 17,
+      "text": "a",
+      "start": 5.541667,
+      "end": 5.601667,
+      "take": 1
+    },
+    {
+      "index": 18,
+      "text": "dried-up",
+      "start": 5.601667,
+      "end": 5.981667,
+      "take": 1
+    },
+    {
+      "index": 19,
+      "text": "river.",
+      "start": 5.981667,
+      "end": 6.311667,
+      "take": 1
+    },
+    {
+      "index": 20,
+      "text": "In",
+      "start": 6.571667,
+      "end": 6.671667,
+      "take": 1
+    },
+    {
+      "index": 21,
+      "text": "the",
+      "start": 6.671667,
+      "end": 6.751667,
+      "take": 1
+    },
+    {
+      "index": 22,
+      "text": "middle",
+      "start": 6.751667,
+      "end": 7.011667,
+      "take": 1
+    },
+    {
+      "index": 23,
+      "text": "of",
+      "start": 7.011667,
+      "end": 7.101667,
+      "take": 1
+    },
+    {
+      "index": 24,
+      "text": "a",
+      "start": 7.101667,
+      "end": 7.151667,
+      "take": 1
+    },
+    {
+      "index": 25,
+      "text": "desert,",
+      "start": 7.151667,
+      "end": 7.601667,
+      "take": 1
+    },
+    {
+      "index": 26,
+      "text": "surrounded",
+      "start": 7.801667,
+      "end": 8.291667,
+      "take": 1
+    },
+    {
+      "index": 27,
+      "text": "by",
+      "start": 8.291667,
+      "end": 8.431667,
+      "take": 1
+    },
+    {
+      "index": 28,
+      "text": "sand",
+      "start": 8.431667,
+      "end": 8.941667,
+      "take": 1
+    },
+    {
+      "index": 29,
+      "text": "for",
+      "start": 9.151667,
+      "end": 9.331667,
+      "take": 1
+    },
+    {
+      "index": 30,
+      "text": "miles.",
+      "start": 9.331667,
+      "end": 9.951667,
+      "take": 1
+    },
+    {
+      "index": 31,
+      "text": "And",
+      "start": 10.201667,
+      "end": 10.601667,
+      "take": 1
+    },
+    {
+      "index": 32,
+      "text": "it's",
+      "start": 10.601667,
+      "end": 10.791667,
+      "take": 1
+    },
+    {
+      "index": 33,
+      "text": "not",
+      "start": 10.791667,
+      "end": 10.951667,
+      "take": 1
+    },
+    {
+      "index": 34,
+      "text": "alone.",
+      "start": 10.951667,
+      "end": 11.321667,
+      "take": 1
+    },
+    {
+      "index": 35,
+      "text": "Hundreds",
+      "start": 11.521667,
+      "end": 11.831667,
+      "take": 1
+    },
+    {
+      "index": 36,
+      "text": "of",
+      "start": 11.831667,
+      "end": 11.911667,
+      "take": 1
+    },
+    {
+      "index": 37,
+      "text": "ships",
+      "start": 11.911667,
+      "end": 12.221667,
+      "take": 1
+    },
+    {
+      "index": 38,
+      "text": "are",
+      "start": 12.221667,
+      "end": 12.291667,
+      "take": 1
+    },
+    {
+      "index": 39,
+      "text": "scattered",
+      "start": 12.291667,
+      "end": 12.701667,
+      "take": 1
+    },
+    {
+      "index": 40,
+      "text": "across",
+      "start": 12.701667,
+      "end": 13.061667,
+      "take": 1
+    },
+    {
+      "index": 41,
+      "text": "what",
+      "start": 13.061667,
+      "end": 13.201667,
+      "take": 1
+    },
+    {
+      "index": 42,
+      "text": "used",
+      "start": 13.201667,
+      "end": 13.431667,
+      "take": 1
+    },
+    {
+      "index": 43,
+      "text": "to",
+      "start": 13.431667,
+      "end": 13.491667,
+      "take": 1
+    },
+    {
+      "index": 44,
+      "text": "be",
+      "start": 13.491667,
+      "end": 13.611667,
+      "take": 1
+    },
+    {
+      "index": 45,
+      "text": "the",
+      "start": 13.611667,
+      "end": 13.681667,
+      "take": 1
+    },
+    {
+      "index": 46,
+      "text": "bottom",
+      "start": 13.681667,
+      "end": 14.021667,
+      "take": 1
+    },
+    {
+      "index": 47,
+      "text": "of",
+      "start": 14.021667,
+      "end": 14.091667,
+      "take": 1
+    },
+    {
+      "index": 48,
+      "text": "a",
+      "start": 14.091667,
+      "end": 14.161667,
+      "take": 1
+    },
+    {
+      "index": 49,
+      "text": "giant",
+      "start": 14.161667,
+      "end": 14.531667,
+      "take": 1
+    },
+    {
+      "index": 50,
+      "text": "sea.",
+      "start": 14.531667,
+      "end": 14.871667,
+      "take": 1
+    },
+    {
+      "index": 51,
+      "text": "Some",
+      "start": 15.101667,
+      "end": 15.281667,
+      "take": 1
+    },
+    {
+      "index": 52,
+      "text": "are",
+      "start": 15.281667,
+      "end": 15.361667,
+      "take": 1
+    },
+    {
+      "index": 53,
+      "text": "rusting.",
+      "start": 15.361667,
+      "end": 15.801667,
+      "take": 1
+    },
+    {
+      "index": 54,
+      "text": "Some",
+      "start": 16.021667,
+      "end": 16.291667,
+      "take": 1
+    },
+    {
+      "index": 55,
+      "text": "are",
+      "start": 16.291667,
+      "end": 16.441667,
+      "take": 1
+    },
+    {
+      "index": 56,
+      "text": "half-buried.",
+      "start": 16.441667,
+      "end": 17.061667,
+      "take": 1
+    },
+    {
+      "index": 57,
+      "text": "And",
+      "start": 17.261667,
+      "end": 17.471667,
+      "take": 1
+    },
+    {
+      "index": 58,
+      "text": "some",
+      "start": 17.471667,
+      "end": 17.921667,
+      "take": 1
+    },
+    {
+      "index": 59,
+      "text": "look",
+      "start": 18.171667,
+      "end": 18.421667,
+      "take": 1
+    },
+    {
+      "index": 60,
+      "text": "as",
+      "start": 18.421667,
+      "end": 18.591667,
+      "take": 1
+    },
+    {
+      "index": 61,
+      "text": "if",
+      "start": 18.591667,
+      "end": 18.691667,
+      "take": 1
+    },
+    {
+      "index": 62,
+      "text": "they",
+      "start": 18.691667,
+      "end": 18.801667,
+      "take": 1
+    },
+    {
+      "index": 63,
+      "text": "were",
+      "start": 18.801667,
+      "end": 18.961667,
+      "take": 1
+    },
+    {
+      "index": 64,
+      "text": "abandoned",
+      "start": 18.961667,
+      "end": 19.471667,
+      "take": 1
+    },
+    {
+      "index": 65,
+      "text": "in",
+      "start": 19.691667,
+      "end": 19.801667,
+      "take": 1
+    },
+    {
+      "index": 66,
+      "text": "the",
+      "start": 19.801667,
+      "end": 19.871667,
+      "take": 1
+    },
+    {
+      "index": 67,
+      "text": "middle",
+      "start": 19.871667,
+      "end": 20.161667,
+      "take": 1
+    },
+    {
+      "index": 68,
+      "text": "of",
+      "start": 20.161667,
+      "end": 20.241667,
+      "take": 1
+    },
+    {
+      "index": 69,
+      "text": "a",
+      "start": 20.241667,
+      "end": 20.281667,
+      "take": 1
+    },
+    {
+      "index": 70,
+      "text": "voyage.",
+      "start": 20.281667,
+      "end": 20.781667,
+      "take": 1
+    },
+    {
+      "index": 71,
+      "text": "But",
+      "start": 21.081667,
+      "end": 21.221667,
+      "take": 1
+    },
+    {
+      "index": 72,
+      "text": "here's",
+      "start": 21.221667,
+      "end": 21.521667,
+      "take": 1
+    },
+    {
+      "index": 73,
+      "text": "the",
+      "start": 21.521667,
+      "end": 21.611667,
+      "take": 1
+    },
+    {
+      "index": 74,
+      "text": "terrifying",
+      "start": 21.611667,
+      "end": 22.191667,
+      "take": 1
+    },
+    {
+      "index": 75,
+      "text": "part.",
+      "start": 22.191667,
+      "end": 22.511667,
+      "take": 1
+    },
+    {
+      "index": 76,
+      "text": "This",
+      "start": 22.791667,
+      "end": 23.071667,
+      "take": 1
+    },
+    {
+      "index": 77,
+      "text": "sea",
+      "start": 23.071667,
+      "end": 23.291667,
+      "take": 1
+    },
+    {
+      "index": 78,
+      "text": "didn't",
+      "start": 23.291667,
+      "end": 23.541667,
+      "take": 1
+    },
+    {
+      "index": 79,
+      "text": "disappear",
+      "start": 23.541667,
+      "end": 24.071667,
+      "take": 1
+    },
+    {
+      "index": 80,
+      "text": "because",
+      "start": 24.071667,
+      "end": 24.411667,
+      "take": 1
+    },
+    {
+      "index": 81,
+      "text": "of",
+      "start": 24.411667,
+      "end": 24.481667,
+      "take": 1
+    },
+    {
+      "index": 82,
+      "text": "an",
+      "start": 24.481667,
+      "end": 24.581667,
+      "take": 1
+    },
+    {
+      "index": 83,
+      "text": "asteroid,",
+      "start": 24.581667,
+      "end": 25.171667,
+      "take": 1
+    },
+    {
+      "index": 84,
+      "text": "an",
+      "start": 25.301667,
+      "end": 25.471667,
+      "take": 1
+    },
+    {
+      "index": 85,
+      "text": "earthquake,",
+      "start": 25.471667,
+      "end": 26.151667,
+      "take": 1
+    },
+    {
+      "index": 86,
+      "text": "or",
+      "start": 26.151667,
+      "end": 26.311667,
+      "take": 1
+    },
+    {
+      "index": 87,
+      "text": "some",
+      "start": 26.311667,
+      "end": 26.561667,
+      "take": 1
+    },
+    {
+      "index": 88,
+      "text": "mysterious",
+      "start": 26.561667,
+      "end": 27.131667,
+      "take": 1
+    },
+    {
+      "index": 89,
+      "text": "natural",
+      "start": 27.131667,
+      "end": 27.441667,
+      "take": 1
+    },
+    {
+      "index": 90,
+      "text": "disaster.",
+      "start": 27.441667,
+      "end": 27.971667,
+      "take": 1
+    },
+    {
+      "index": 91,
+      "text": "It",
+      "start": 28.301667,
+      "end": 28.401667,
+      "take": 1
+    },
+    {
+      "index": 92,
+      "text": "disappeared",
+      "start": 28.401667,
+      "end": 29.041667,
+      "take": 1
+    },
+    {
+      "index": 93,
+      "text": "because",
+      "start": 29.211667,
+      "end": 29.511667,
+      "take": 1
+    },
+    {
+      "index": 94,
+      "text": "people",
+      "start": 29.511667,
+      "end": 29.811667,
+      "take": 1
+    },
+    {
+      "index": 95,
+      "text": "diverted",
+      "start": 29.811667,
+      "end": 30.271667,
+      "take": 1
+    },
+    {
+      "index": 96,
+      "text": "the",
+      "start": 30.271667,
+      "end": 30.351667,
+      "take": 1
+    },
+    {
+      "index": 97,
+      "text": "rivers",
+      "start": 30.351667,
+      "end": 30.761667,
+      "take": 1
+    },
+    {
+      "index": 98,
+      "text": "that",
+      "start": 30.761667,
+      "end": 30.971667,
+      "take": 1
+    },
+    {
+      "index": 99,
+      "text": "kept",
+      "start": 30.971667,
+      "end": 31.221667,
+      "take": 1
+    },
+    {
+      "index": 100,
+      "text": "it",
+      "start": 31.221667,
+      "end": 31.281667,
+      "take": 1
+    },
+    {
+      "index": 101,
+      "text": "alive.",
+      "start": 31.281667,
+      "end": 31.751667,
+      "take": 1
+    },
+    {
+      "index": 102,
+      "text": "And",
+      "start": 32.621667,
+      "end": 32.771667,
+      "take": 1
+    },
+    {
+      "index": 103,
+      "text": "the",
+      "start": 32.771667,
+      "end": 32.831667,
+      "take": 1
+    },
+    {
+      "index": 104,
+      "text": "place",
+      "start": 32.831667,
+      "end": 33.151667,
+      "take": 1
+    },
+    {
+      "index": 105,
+      "text": "where",
+      "start": 33.151667,
+      "end": 33.291667,
+      "take": 1
+    },
+    {
+      "index": 106,
+      "text": "this",
+      "start": 33.291667,
+      "end": 33.461667,
+      "take": 1
+    },
+    {
+      "index": 107,
+      "text": "happened",
+      "start": 33.461667,
+      "end": 33.861667,
+      "take": 1
+    },
+    {
+      "index": 108,
+      "text": "was",
+      "start": 34.041667,
+      "end": 34.201667,
+      "take": 1
+    },
+    {
+      "index": 109,
+      "text": "once",
+      "start": 34.201667,
+      "end": 34.441667,
+      "take": 1
+    },
+    {
+      "index": 110,
+      "text": "home",
+      "start": 34.441667,
+      "end": 34.751667,
+      "take": 1
+    },
+    {
+      "index": 111,
+      "text": "to",
+      "start": 34.751667,
+      "end": 34.841667,
+      "take": 1
+    },
+    {
+      "index": 112,
+      "text": "one",
+      "start": 34.841667,
+      "end": 34.981667,
+      "take": 1
+    },
+    {
+      "index": 113,
+      "text": "of",
+      "start": 34.981667,
+      "end": 35.061667,
+      "take": 1
+    },
+    {
+      "index": 114,
+      "text": "the",
+      "start": 35.061667,
+      "end": 35.131667,
+      "take": 1
+    },
+    {
+      "index": 115,
+      "text": "largest",
+      "start": 35.131667,
+      "end": 35.661667,
+      "take": 1
+    },
+    {
+      "index": 116,
+      "text": "lakes",
+      "start": 35.661667,
+      "end": 36.041667,
+      "take": 1
+    },
+    {
+      "index": 117,
+      "text": "on",
+      "start": 36.041667,
+      "end": 36.241667,
+      "take": 1
+    },
+    {
+      "index": 118,
+      "text": "Earth.",
+      "start": 36.241667,
+      "end": 36.641667,
+      "take": 1
+    },
+    {
+      "index": 119,
+      "text": "It",
+      "start": 36.831667,
+      "end": 36.991667,
+      "take": 1
+    },
+    {
+      "index": 120,
+      "text": "was",
+      "start": 36.991667,
+      "end": 37.161667,
+      "take": 1
+    },
+    {
+      "index": 121,
+      "text": "called",
+      "start": 37.161667,
+      "end": 37.571667,
+      "take": 1
+    },
+    {
+      "index": 122,
+      "text": "the",
+      "start": 38.771667,
+      "end": 38.941667,
+      "take": 1
+    },
+    {
+      "index": 123,
+      "text": "Aral",
+      "start": 38.941667,
+      "end": 39.281667,
+      "take": 1
+    },
+    {
+      "index": 124,
+      "text": "Sea.",
+      "start": 39.281667,
+      "end": 39.661667,
+      "take": 1
+    },
+    {
+      "index": 125,
+      "text": "Back",
+      "start": 40.083628,
+      "end": 40.493628,
+      "take": 2
+    },
+    {
+      "index": 126,
+      "text": "in",
+      "start": 40.493628,
+      "end": 40.553628,
+      "take": 2
+    },
+    {
+      "index": 127,
+      "text": "the",
+      "start": 40.553628,
+      "end": 40.623628,
+      "take": 2
+    },
+    {
+      "index": 128,
+      "text": "1960s,",
+      "start": 40.623628,
+      "end": 41.553628,
+      "take": 2
+    },
+    {
+      "index": 129,
+      "text": "the",
+      "start": 41.733628,
+      "end": 41.893628,
+      "take": 2
+    },
+    {
+      "index": 130,
+      "text": "Aral",
+      "start": 41.893628,
+      "end": 42.183628,
+      "take": 2
+    },
+    {
+      "index": 131,
+      "text": "Sea",
+      "start": 42.183628,
+      "end": 42.513628,
+      "take": 2
+    },
+    {
+      "index": 132,
+      "text": "was",
+      "start": 42.513628,
+      "end": 42.813628,
+      "take": 2
+    },
+    {
+      "index": 133,
+      "text": "enormous.",
+      "start": 42.813628,
+      "end": 43.433628,
+      "take": 2
+    },
+    {
+      "index": 134,
+      "text": "It",
+      "start": 43.693628,
+      "end": 43.783628,
+      "take": 2
+    },
+    {
+      "index": 135,
+      "text": "stretched",
+      "start": 43.783628,
+      "end": 44.163628,
+      "take": 2
+    },
+    {
+      "index": 136,
+      "text": "across",
+      "start": 44.163628,
+      "end": 44.483628,
+      "take": 2
+    },
+    {
+      "index": 137,
+      "text": "Kazakhstan",
+      "start": 44.483628,
+      "end": 45.113628,
+      "take": 2
+    },
+    {
+      "index": 138,
+      "text": "and",
+      "start": 45.113628,
+      "end": 45.243628,
+      "take": 2
+    },
+    {
+      "index": 139,
+      "text": "Uzbekistan",
+      "start": 45.243628,
+      "end": 45.933628,
+      "take": 2
+    },
+    {
+      "index": 140,
+      "text": "in",
+      "start": 45.933628,
+      "end": 46.003628,
+      "take": 2
+    },
+    {
+      "index": 141,
+      "text": "Central",
+      "start": 46.003628,
+      "end": 46.393628,
+      "take": 2
+    },
+    {
+      "index": 142,
+      "text": "Asia",
+      "start": 46.393628,
+      "end": 46.683628,
+      "take": 2
+    },
+    {
+      "index": 143,
+      "text": "and",
+      "start": 46.823628,
+      "end": 46.983628,
+      "take": 2
+    },
+    {
+      "index": 144,
+      "text": "was",
+      "start": 46.983628,
+      "end": 47.143628,
+      "take": 2
+    },
+    {
+      "index": 145,
+      "text": "the",
+      "start": 47.143628,
+      "end": 47.213628,
+      "take": 2
+    },
+    {
+      "index": 146,
+      "text": "fourth-largest",
+      "start": 47.213628,
+      "end": 48.013628,
+      "take": 2
+    },
+    {
+      "index": 147,
+      "text": "inland",
+      "start": 48.013628,
+      "end": 48.403628,
+      "take": 2
+    },
+    {
+      "index": 148,
+      "text": "lake",
+      "start": 48.403628,
+      "end": 48.833628,
+      "take": 2
+    },
+    {
+      "index": 149,
+      "text": "in",
+      "start": 48.833628,
+      "end": 48.943628,
+      "take": 2
+    },
+    {
+      "index": 150,
+      "text": "the",
+      "start": 48.943628,
+      "end": 49.003628,
+      "take": 2
+    },
+    {
+      "index": 151,
+      "text": "world.",
+      "start": 49.003628,
+      "end": 49.483628,
+      "take": 2
+    },
+    {
+      "index": 152,
+      "text": "Its",
+      "start": 49.773628,
+      "end": 49.943628,
+      "take": 2
+    },
+    {
+      "index": 153,
+      "text": "waters",
+      "start": 49.943628,
+      "end": 50.443628,
+      "take": 2
+    },
+    {
+      "index": 154,
+      "text": "supported",
+      "start": 50.443628,
+      "end": 50.873628,
+      "take": 2
+    },
+    {
+      "index": 155,
+      "text": "fishing",
+      "start": 50.873628,
+      "end": 51.233628,
+      "take": 2
+    },
+    {
+      "index": 156,
+      "text": "towns,",
+      "start": 51.233628,
+      "end": 51.643628,
+      "take": 2
+    },
+    {
+      "index": 157,
+      "text": "busy",
+      "start": 51.643628,
+      "end": 51.973628,
+      "take": 2
+    },
+    {
+      "index": 158,
+      "text": "ports,",
+      "start": 51.973628,
+      "end": 52.383628,
+      "take": 2
+    },
+    {
+      "index": 159,
+      "text": "and",
+      "start": 52.533628,
+      "end": 52.693628,
+      "take": 2
+    },
+    {
+      "index": 160,
+      "text": "entire",
+      "start": 52.693628,
+      "end": 53.103628,
+      "take": 2
+    },
+    {
+      "index": 161,
+      "text": "communities.",
+      "start": 53.103628,
+      "end": 53.723628,
+      "take": 2
+    },
+    {
+      "index": 162,
+      "text": "Around",
+      "start": 54.053628,
+      "end": 54.343628,
+      "take": 2
+    },
+    {
+      "index": 163,
+      "text": "60,000",
+      "start": 54.343628,
+      "end": 55.043628,
+      "take": 2
+    },
+    {
+      "index": 164,
+      "text": "people",
+      "start": 55.043628,
+      "end": 55.533628,
+      "take": 2
+    },
+    {
+      "index": 165,
+      "text": "worked",
+      "start": 55.533628,
+      "end": 55.893628,
+      "take": 2
+    },
+    {
+      "index": 166,
+      "text": "in",
+      "start": 55.893628,
+      "end": 56.013628,
+      "take": 2
+    },
+    {
+      "index": 167,
+      "text": "its",
+      "start": 56.013628,
+      "end": 56.173628,
+      "take": 2
+    },
+    {
+      "index": 168,
+      "text": "fishing",
+      "start": 56.173628,
+      "end": 56.483628,
+      "take": 2
+    },
+    {
+      "index": 169,
+      "text": "industry.",
+      "start": 56.483628,
+      "end": 56.903628,
+      "take": 2
+    },
+    {
+      "index": 170,
+      "text": "Ships",
+      "start": 57.143628,
+      "end": 57.443628,
+      "take": 2
+    },
+    {
+      "index": 171,
+      "text": "carried",
+      "start": 57.443628,
+      "end": 57.723628,
+      "take": 2
+    },
+    {
+      "index": 172,
+      "text": "fish",
+      "start": 57.723628,
+      "end": 58.103628,
+      "take": 2
+    },
+    {
+      "index": 173,
+      "text": "to",
+      "start": 58.103628,
+      "end": 58.293628,
+      "take": 2
+    },
+    {
+      "index": 174,
+      "text": "processing",
+      "start": 58.293628,
+      "end": 58.833628,
+      "take": 2
+    },
+    {
+      "index": 175,
+      "text": "factories.",
+      "start": 58.833628,
+      "end": 59.343628,
+      "take": 2
+    },
+    {
+      "index": 176,
+      "text": "Harbours",
+      "start": 59.553628,
+      "end": 60.023628,
+      "take": 2
+    },
+    {
+      "index": 177,
+      "text": "were",
+      "start": 60.183628,
+      "end": 60.323628,
+      "take": 2
+    },
+    {
+      "index": 178,
+      "text": "full",
+      "start": 60.323628,
+      "end": 60.593628,
+      "take": 2
+    },
+    {
+      "index": 179,
+      "text": "of",
+      "start": 60.593628,
+      "end": 60.683628,
+      "take": 2
+    },
+    {
+      "index": 180,
+      "text": "activity.",
+      "start": 60.683628,
+      "end": 61.113628,
+      "take": 2
+    },
+    {
+      "index": 181,
+      "text": "And",
+      "start": 61.373628,
+      "end": 61.553628,
+      "take": 2
+    },
+    {
+      "index": 182,
+      "text": "for",
+      "start": 61.553628,
+      "end": 61.703628,
+      "take": 2
+    },
+    {
+      "index": 183,
+      "text": "people",
+      "start": 61.703628,
+      "end": 62.013628,
+      "take": 2
+    },
+    {
+      "index": 184,
+      "text": "living",
+      "start": 62.013628,
+      "end": 62.283628,
+      "take": 2
+    },
+    {
+      "index": 185,
+      "text": "in",
+      "start": 62.283628,
+      "end": 62.373628,
+      "take": 2
+    },
+    {
+      "index": 186,
+      "text": "this",
+      "start": 62.373628,
+      "end": 62.543628,
+      "take": 2
+    },
+    {
+      "index": 187,
+      "text": "dry",
+      "start": 62.543628,
+      "end": 62.803628,
+      "take": 2
+    },
+    {
+      "index": 188,
+      "text": "region,",
+      "start": 62.803628,
+      "end": 63.193628,
+      "take": 2
+    },
+    {
+      "index": 189,
+      "text": "the",
+      "start": 63.443628,
+      "end": 63.523628,
+      "take": 2
+    },
+    {
+      "index": 190,
+      "text": "sea",
+      "start": 63.523628,
+      "end": 64.083628,
+      "take": 2
+    },
+    {
+      "index": 191,
+      "text": "was",
+      "start": 64.083628,
+      "end": 64.253628,
+      "take": 2
+    },
+    {
+      "index": 192,
+      "text": "a",
+      "start": 64.253628,
+      "end": 64.283628,
+      "take": 2
+    },
+    {
+      "index": 193,
+      "text": "lifeline.",
+      "start": 64.283628,
+      "end": 64.843628,
+      "take": 2
+    },
+    {
+      "index": 194,
+      "text": "But",
+      "start": 65.073628,
+      "end": 65.253628,
+      "take": 2
+    },
+    {
+      "index": 195,
+      "text": "far",
+      "start": 65.253628,
+      "end": 65.653628,
+      "take": 2
+    },
+    {
+      "index": 196,
+      "text": "away",
+      "start": 65.653628,
+      "end": 65.903628,
+      "take": 2
+    },
+    {
+      "index": 197,
+      "text": "from",
+      "start": 65.903628,
+      "end": 66.083628,
+      "take": 2
+    },
+    {
+      "index": 198,
+      "text": "the",
+      "start": 66.083628,
+      "end": 66.153628,
+      "take": 2
+    },
+    {
+      "index": 199,
+      "text": "coastline,",
+      "start": 66.153628,
+      "end": 66.723628,
+      "take": 2
+    },
+    {
+      "index": 200,
+      "text": "a",
+      "start": 66.953628,
+      "end": 67.043628,
+      "take": 2
+    },
+    {
+      "index": 201,
+      "text": "massive",
+      "start": 67.043628,
+      "end": 67.443628,
+      "take": 2
+    },
+    {
+      "index": 202,
+      "text": "experiment",
+      "start": 67.443628,
+      "end": 67.983628,
+      "take": 2
+    },
+    {
+      "index": 203,
+      "text": "was",
+      "start": 68.153628,
+      "end": 68.363628,
+      "take": 2
+    },
+    {
+      "index": 204,
+      "text": "already",
+      "start": 68.363628,
+      "end": 68.903628,
+      "take": 2
+    },
+    {
+      "index": 205,
+      "text": "underway.",
+      "start": 68.903628,
+      "end": 69.413628,
+      "take": 2
+    },
+    {
+      "index": 206,
+      "text": "The",
+      "start": 69.663628,
+      "end": 69.763628,
+      "take": 2
+    },
+    {
+      "index": 207,
+      "text": "Soviet",
+      "start": 69.763628,
+      "end": 70.163628,
+      "take": 2
+    },
+    {
+      "index": 208,
+      "text": "Union",
+      "start": 70.163628,
+      "end": 70.453628,
+      "take": 2
+    },
+    {
+      "index": 209,
+      "text": "wanted",
+      "start": 70.453628,
+      "end": 70.783628,
+      "take": 2
+    },
+    {
+      "index": 210,
+      "text": "to",
+      "start": 70.783628,
+      "end": 70.873628,
+      "take": 2
+    },
+    {
+      "index": 211,
+      "text": "turn",
+      "start": 70.873628,
+      "end": 71.133628,
+      "take": 2
+    },
+    {
+      "index": 212,
+      "text": "the",
+      "start": 71.133628,
+      "end": 71.223628,
+      "take": 2
+    },
+    {
+      "index": 213,
+      "text": "dry",
+      "start": 71.223628,
+      "end": 71.493628,
+      "take": 2
+    },
+    {
+      "index": 214,
+      "text": "lands",
+      "start": 71.493628,
+      "end": 71.823628,
+      "take": 2
+    },
+    {
+      "index": 215,
+      "text": "of",
+      "start": 71.823628,
+      "end": 71.883628,
+      "take": 2
+    },
+    {
+      "index": 216,
+      "text": "Central",
+      "start": 71.883628,
+      "end": 72.283628,
+      "take": 2
+    },
+    {
+      "index": 217,
+      "text": "Asia",
+      "start": 72.283628,
+      "end": 72.583628,
+      "take": 2
+    },
+    {
+      "index": 218,
+      "text": "into",
+      "start": 72.743628,
+      "end": 73.033628,
+      "take": 2
+    },
+    {
+      "index": 219,
+      "text": "enormous",
+      "start": 73.033628,
+      "end": 73.523628,
+      "take": 2
+    },
+    {
+      "index": 220,
+      "text": "agricultural",
+      "start": 73.523628,
+      "end": 74.133628,
+      "take": 2
+    },
+    {
+      "index": 221,
+      "text": "fields.",
+      "start": 74.133628,
+      "end": 74.643628,
+      "take": 2
+    },
+    {
+      "index": 222,
+      "text": "And",
+      "start": 74.923628,
+      "end": 75.083628,
+      "take": 2
+    },
+    {
+      "index": 223,
+      "text": "one",
+      "start": 75.083628,
+      "end": 75.303628,
+      "take": 2
+    },
+    {
+      "index": 224,
+      "text": "crop",
+      "start": 75.303628,
+      "end": 75.613628,
+      "take": 2
+    },
+    {
+      "index": 225,
+      "text": "was",
+      "start": 75.613628,
+      "end": 75.793628,
+      "take": 2
+    },
+    {
+      "index": 226,
+      "text": "especially",
+      "start": 75.793628,
+      "end": 76.283628,
+      "take": 2
+    },
+    {
+      "index": 227,
+      "text": "important.",
+      "start": 76.283628,
+      "end": 76.803628,
+      "take": 2
+    },
+    {
+      "index": 228,
+      "text": "Cotton.",
+      "start": 77.023628,
+      "end": 77.473628,
+      "take": 2
+    },
+    {
+      "index": 229,
+      "text": "The",
+      "start": 77.793628,
+      "end": 77.873628,
+      "take": 2
+    },
+    {
+      "index": 230,
+      "text": "plan",
+      "start": 77.873628,
+      "end": 78.133628,
+      "take": 2
+    },
+    {
+      "index": 231,
+      "text": "was",
+      "start": 78.133628,
+      "end": 78.273628,
+      "take": 2
+    },
+    {
+      "index": 232,
+      "text": "simple:",
+      "start": 78.273628,
+      "end": 78.653628,
+      "take": 2
+    },
+    {
+      "index": 233,
+      "text": "bring",
+      "start": 78.933628,
+      "end": 79.163628,
+      "take": 2
+    },
+    {
+      "index": 234,
+      "text": "water",
+      "start": 79.163628,
+      "end": 79.533628,
+      "take": 2
+    },
+    {
+      "index": 235,
+      "text": "into",
+      "start": 79.533628,
+      "end": 79.743628,
+      "take": 2
+    },
+    {
+      "index": 236,
+      "text": "the",
+      "start": 79.743628,
+      "end": 79.833628,
+      "take": 2
+    },
+    {
+      "index": 237,
+      "text": "desert,",
+      "start": 79.833628,
+      "end": 80.243628,
+      "take": 2
+    },
+    {
+      "index": 238,
+      "text": "grow",
+      "start": 80.533628,
+      "end": 80.743628,
+      "take": 2
+    },
+    {
+      "index": 239,
+      "text": "more",
+      "start": 80.743628,
+      "end": 80.973628,
+      "take": 2
+    },
+    {
+      "index": 240,
+      "text": "cotton,",
+      "start": 80.973628,
+      "end": 81.413628,
+      "take": 2
+    },
+    {
+      "index": 241,
+      "text": "and",
+      "start": 81.713628,
+      "end": 81.883628,
+      "take": 2
+    },
+    {
+      "index": 242,
+      "text": "turn",
+      "start": 81.883628,
+      "end": 82.103628,
+      "take": 2
+    },
+    {
+      "index": 243,
+      "text": "the",
+      "start": 82.103628,
+      "end": 82.193628,
+      "take": 2
+    },
+    {
+      "index": 244,
+      "text": "region",
+      "start": 82.193628,
+      "end": 82.573628,
+      "take": 2
+    },
+    {
+      "index": 245,
+      "text": "into",
+      "start": 82.763628,
+      "end": 83.013628,
+      "take": 2
+    },
+    {
+      "index": 246,
+      "text": "an",
+      "start": 83.013628,
+      "end": 83.113628,
+      "take": 2
+    },
+    {
+      "index": 247,
+      "text": "agricultural",
+      "start": 83.113628,
+      "end": 83.813628,
+      "take": 2
+    },
+    {
+      "index": 248,
+      "text": "powerhouse.",
+      "start": 83.813628,
+      "end": 84.493628,
+      "take": 2
+    },
+    {
+      "index": 249,
+      "text": "But",
+      "start": 84.803628,
+      "end": 84.933628,
+      "take": 2
+    },
+    {
+      "index": 250,
+      "text": "there",
+      "start": 84.933628,
+      "end": 85.023628,
+      "take": 2
+    },
+    {
+      "index": 251,
+      "text": "was",
+      "start": 85.023628,
+      "end": 85.203628,
+      "take": 2
+    },
+    {
+      "index": 252,
+      "text": "one",
+      "start": 85.203628,
+      "end": 85.413628,
+      "take": 2
+    },
+    {
+      "index": 253,
+      "text": "problem.",
+      "start": 85.413628,
+      "end": 85.813628,
+      "take": 2
+    },
+    {
+      "index": 254,
+      "text": "There",
+      "start": 86.653628,
+      "end": 86.763628,
+      "take": 2
+    },
+    {
+      "index": 255,
+      "text": "wasn't",
+      "start": 86.763628,
+      "end": 87.323628,
+      "take": 2
+    },
+    {
+      "index": 256,
+      "text": "enough",
+      "start": 87.323628,
+      "end": 87.653628,
+      "take": 2
+    },
+    {
+      "index": 257,
+      "text": "water.",
+      "start": 87.653628,
+      "end": 88.103628,
+      "take": 2
+    },
+    {
+      "index": 258,
+      "text": "So",
+      "start": 88.594861,
+      "end": 88.864861,
+      "take": 3
+    },
+    {
+      "index": 259,
+      "text": "engineers",
+      "start": 88.864861,
+      "end": 89.394861,
+      "take": 3
+    },
+    {
+      "index": 260,
+      "text": "began",
+      "start": 89.394861,
+      "end": 89.684861,
+      "take": 3
+    },
+    {
+      "index": 261,
+      "text": "redirecting",
+      "start": 89.684861,
+      "end": 90.274861,
+      "take": 3
+    },
+    {
+      "index": 262,
+      "text": "the",
+      "start": 90.274861,
+      "end": 90.364861,
+      "take": 3
+    },
+    {
+      "index": 263,
+      "text": "two",
+      "start": 90.364861,
+      "end": 90.564861,
+      "take": 3
+    },
+    {
+      "index": 264,
+      "text": "great",
+      "start": 90.564861,
+      "end": 90.874861,
+      "take": 3
+    },
+    {
+      "index": 265,
+      "text": "rivers",
+      "start": 90.874861,
+      "end": 91.244861,
+      "take": 3
+    },
+    {
+      "index": 266,
+      "text": "that",
+      "start": 91.244861,
+      "end": 91.374861,
+      "take": 3
+    },
+    {
+      "index": 267,
+      "text": "fed",
+      "start": 91.374861,
+      "end": 91.644861,
+      "take": 3
+    },
+    {
+      "index": 268,
+      "text": "the",
+      "start": 91.644861,
+      "end": 91.774861,
+      "take": 3
+    },
+    {
+      "index": 269,
+      "text": "Aral",
+      "start": 91.774861,
+      "end": 92.054861,
+      "take": 3
+    },
+    {
+      "index": 270,
+      "text": "Sea:",
+      "start": 92.054861,
+      "end": 92.394861,
+      "take": 3
+    },
+    {
+      "index": 271,
+      "text": "the",
+      "start": 92.584861,
+      "end": 92.724861,
+      "take": 3
+    },
+    {
+      "index": 272,
+      "text": "Amu",
+      "start": 92.724861,
+      "end": 93.034861,
+      "take": 3
+    },
+    {
+      "index": 273,
+      "text": "Darya",
+      "start": 93.034861,
+      "end": 93.424861,
+      "take": 3
+    },
+    {
+      "index": 274,
+      "text": "and",
+      "start": 93.664861,
+      "end": 93.824861,
+      "take": 3
+    },
+    {
+      "index": 275,
+      "text": "the",
+      "start": 93.824861,
+      "end": 93.884861,
+      "take": 3
+    },
+    {
+      "index": 276,
+      "text": "Syr",
+      "start": 93.884861,
+      "end": 94.194861,
+      "take": 3
+    },
+    {
+      "index": 277,
+      "text": "Darya.",
+      "start": 94.194861,
+      "end": 94.544861,
+      "take": 3
+    },
+    {
+      "index": 278,
+      "text": "They",
+      "start": 94.874861,
+      "end": 95.004861,
+      "take": 3
+    },
+    {
+      "index": 279,
+      "text": "built",
+      "start": 95.004861,
+      "end": 95.244861,
+      "take": 3
+    },
+    {
+      "index": 280,
+      "text": "canals,",
+      "start": 95.244861,
+      "end": 95.934861,
+      "take": 3
+    },
+    {
+      "index": 281,
+      "text": "dams,",
+      "start": 95.934861,
+      "end": 96.364861,
+      "take": 3
+    },
+    {
+      "index": 282,
+      "text": "and",
+      "start": 96.504861,
+      "end": 96.744861,
+      "take": 3
+    },
+    {
+      "index": 283,
+      "text": "irrigation",
+      "start": 96.744861,
+      "end": 97.244861,
+      "take": 3
+    },
+    {
+      "index": 284,
+      "text": "systems,",
+      "start": 97.244861,
+      "end": 97.704861,
+      "take": 3
+    },
+    {
+      "index": 285,
+      "text": "sending",
+      "start": 97.894861,
+      "end": 98.234861,
+      "take": 3
+    },
+    {
+      "index": 286,
+      "text": "enormous",
+      "start": 98.234861,
+      "end": 98.774861,
+      "take": 3
+    },
+    {
+      "index": 287,
+      "text": "amounts",
+      "start": 98.774861,
+      "end": 99.074861,
+      "take": 3
+    },
+    {
+      "index": 288,
+      "text": "of",
+      "start": 99.074861,
+      "end": 99.204861,
+      "take": 3
+    },
+    {
+      "index": 289,
+      "text": "river",
+      "start": 99.204861,
+      "end": 99.424861,
+      "take": 3
+    },
+    {
+      "index": 290,
+      "text": "water",
+      "start": 99.424861,
+      "end": 99.714861,
+      "take": 3
+    },
+    {
+      "index": 291,
+      "text": "toward",
+      "start": 99.714861,
+      "end": 99.944861,
+      "take": 3
+    },
+    {
+      "index": 292,
+      "text": "farmland",
+      "start": 99.944861,
+      "end": 100.494861,
+      "take": 3
+    },
+    {
+      "index": 293,
+      "text": "instead",
+      "start": 100.694861,
+      "end": 101.014861,
+      "take": 3
+    },
+    {
+      "index": 294,
+      "text": "of",
+      "start": 101.014861,
+      "end": 101.094861,
+      "take": 3
+    },
+    {
+      "index": 295,
+      "text": "the",
+      "start": 101.094861,
+      "end": 101.154861,
+      "take": 3
+    },
+    {
+      "index": 296,
+      "text": "lake.",
+      "start": 101.154861,
+      "end": 101.514861,
+      "take": 3
+    },
+    {
+      "index": 297,
+      "text": "At",
+      "start": 101.774861,
+      "end": 101.914861,
+      "take": 3
+    },
+    {
+      "index": 298,
+      "text": "first,",
+      "start": 101.914861,
+      "end": 102.334861,
+      "take": 3
+    },
+    {
+      "index": 299,
+      "text": "the",
+      "start": 102.474861,
+      "end": 102.574861,
+      "take": 3
+    },
+    {
+      "index": 300,
+      "text": "plan",
+      "start": 102.574861,
+      "end": 102.874861,
+      "take": 3
+    },
+    {
+      "index": 301,
+      "text": "seemed",
+      "start": 102.874861,
+      "end": 103.134861,
+      "take": 3
+    },
+    {
+      "index": 302,
+      "text": "to",
+      "start": 103.134861,
+      "end": 103.224861,
+      "take": 3
+    },
+    {
+      "index": 303,
+      "text": "work.",
+      "start": 103.224861,
+      "end": 103.574861,
+      "take": 3
+    },
+    {
+      "index": 304,
+      "text": "The",
+      "start": 103.844861,
+      "end": 103.954861,
+      "take": 3
+    },
+    {
+      "index": 305,
+      "text": "desert",
+      "start": 103.954861,
+      "end": 104.364861,
+      "take": 3
+    },
+    {
+      "index": 306,
+      "text": "began",
+      "start": 104.364861,
+      "end": 104.794861,
+      "take": 3
+    },
+    {
+      "index": 307,
+      "text": "producing",
+      "start": 104.794861,
+      "end": 105.214861,
+      "take": 3
+    },
+    {
+      "index": 308,
+      "text": "crops.",
+      "start": 105.214861,
+      "end": 105.654861,
+      "take": 3
+    },
+    {
+      "index": 309,
+      "text": "But",
+      "start": 105.944861,
+      "end": 106.114861,
+      "take": 3
+    },
+    {
+      "index": 310,
+      "text": "something",
+      "start": 106.114861,
+      "end": 106.524861,
+      "take": 3
+    },
+    {
+      "index": 311,
+      "text": "was",
+      "start": 106.524861,
+      "end": 106.694861,
+      "take": 3
+    },
+    {
+      "index": 312,
+      "text": "happening",
+      "start": 106.694861,
+      "end": 107.174861,
+      "take": 3
+    },
+    {
+      "index": 313,
+      "text": "at",
+      "start": 107.174861,
+      "end": 107.344861,
+      "take": 3
+    },
+    {
+      "index": 314,
+      "text": "the",
+      "start": 107.344861,
+      "end": 107.494861,
+      "take": 3
+    },
+    {
+      "index": 315,
+      "text": "other",
+      "start": 107.494861,
+      "end": 107.754861,
+      "take": 3
+    },
+    {
+      "index": 316,
+      "text": "end",
+      "start": 107.754861,
+      "end": 107.934861,
+      "take": 3
+    },
+    {
+      "index": 317,
+      "text": "of",
+      "start": 107.934861,
+      "end": 108.004861,
+      "take": 3
+    },
+    {
+      "index": 318,
+      "text": "the",
+      "start": 108.004861,
+      "end": 108.094861,
+      "take": 3
+    },
+    {
+      "index": 319,
+      "text": "system.",
+      "start": 108.094861,
+      "end": 108.524861,
+      "take": 3
+    },
+    {
+      "index": 320,
+      "text": "The",
+      "start": 108.784861,
+      "end": 108.934861,
+      "take": 3
+    },
+    {
+      "index": 321,
+      "text": "Aral",
+      "start": 108.934861,
+      "end": 109.214861,
+      "take": 3
+    },
+    {
+      "index": 322,
+      "text": "Sea",
+      "start": 109.214861,
+      "end": 109.604861,
+      "take": 3
+    },
+    {
+      "index": 323,
+      "text": "was",
+      "start": 109.794861,
+      "end": 109.994861,
+      "take": 3
+    },
+    {
+      "index": 324,
+      "text": "no",
+      "start": 109.994861,
+      "end": 110.144861,
+      "take": 3
+    },
+    {
+      "index": 325,
+      "text": "longer",
+      "start": 110.144861,
+      "end": 110.494861,
+      "take": 3
+    },
+    {
+      "index": 326,
+      "text": "receiving",
+      "start": 110.494861,
+      "end": 110.964861,
+      "take": 3
+    },
+    {
+      "index": 327,
+      "text": "the",
+      "start": 110.964861,
+      "end": 111.034861,
+      "take": 3
+    },
+    {
+      "index": 328,
+      "text": "water",
+      "start": 111.034861,
+      "end": 111.374861,
+      "take": 3
+    },
+    {
+      "index": 329,
+      "text": "it",
+      "start": 111.374861,
+      "end": 111.454861,
+      "take": 3
+    },
+    {
+      "index": 330,
+      "text": "needed.",
+      "start": 111.454861,
+      "end": 111.854861,
+      "take": 3
+    },
+    {
+      "index": 331,
+      "text": "And",
+      "start": 112.094861,
+      "end": 112.224861,
+      "take": 3
+    },
+    {
+      "index": 332,
+      "text": "because",
+      "start": 112.224861,
+      "end": 112.514861,
+      "take": 3
+    },
+    {
+      "index": 333,
+      "text": "it",
+      "start": 112.514861,
+      "end": 112.574861,
+      "take": 3
+    },
+    {
+      "index": 334,
+      "text": "was",
+      "start": 112.574861,
+      "end": 112.704861,
+      "take": 3
+    },
+    {
+      "index": 335,
+      "text": "surrounded",
+      "start": 112.704861,
+      "end": 113.094861,
+      "take": 3
+    },
+    {
+      "index": 336,
+      "text": "by",
+      "start": 113.094861,
+      "end": 113.214861,
+      "take": 3
+    },
+    {
+      "index": 337,
+      "text": "dry",
+      "start": 113.214861,
+      "end": 113.474861,
+      "take": 3
+    },
+    {
+      "index": 338,
+      "text": "land,",
+      "start": 113.474861,
+      "end": 113.844861,
+      "take": 3
+    },
+    {
+      "index": 339,
+      "text": "water",
+      "start": 114.044861,
+      "end": 114.394861,
+      "take": 3
+    },
+    {
+      "index": 340,
+      "text": "was",
+      "start": 114.394861,
+      "end": 114.614861,
+      "take": 3
+    },
+    {
+      "index": 341,
+      "text": "constantly",
+      "start": 114.614861,
+      "end": 115.124861,
+      "take": 3
+    },
+    {
+      "index": 342,
+      "text": "evaporating.",
+      "start": 115.124861,
+      "end": 115.694861,
+      "take": 3
+    },
+    {
+      "index": 343,
+      "text": "Normally,",
+      "start": 116.004861,
+      "end": 116.484861,
+      "take": 3
+    },
+    {
+      "index": 344,
+      "text": "the",
+      "start": 116.484861,
+      "end": 116.734861,
+      "take": 3
+    },
+    {
+      "index": 345,
+      "text": "rivers",
+      "start": 116.734861,
+      "end": 117.104861,
+      "take": 3
+    },
+    {
+      "index": 346,
+      "text": "replaced",
+      "start": 117.104861,
+      "end": 117.574861,
+      "take": 3
+    },
+    {
+      "index": 347,
+      "text": "what",
+      "start": 117.574861,
+      "end": 117.684861,
+      "take": 3
+    },
+    {
+      "index": 348,
+      "text": "the",
+      "start": 117.684861,
+      "end": 117.764861,
+      "take": 3
+    },
+    {
+      "index": 349,
+      "text": "sun",
+      "start": 117.764861,
+      "end": 118.064861,
+      "take": 3
+    },
+    {
+      "index": 350,
+      "text": "took",
+      "start": 118.064861,
+      "end": 118.234861,
+      "take": 3
+    },
+    {
+      "index": 351,
+      "text": "away.",
+      "start": 118.234861,
+      "end": 118.574861,
+      "take": 3
+    },
+    {
+      "index": 352,
+      "text": "Now,",
+      "start": 119.404861,
+      "end": 119.844861,
+      "take": 3
+    },
+    {
+      "index": 353,
+      "text": "the",
+      "start": 120.104861,
+      "end": 120.274861,
+      "take": 3
+    },
+    {
+      "index": 354,
+      "text": "rivers",
+      "start": 120.274861,
+      "end": 120.774861,
+      "take": 3
+    },
+    {
+      "index": 355,
+      "text": "were",
+      "start": 121.134861,
+      "end": 121.234861,
+      "take": 3
+    },
+    {
+      "index": 356,
+      "text": "being",
+      "start": 121.234861,
+      "end": 121.524861,
+      "take": 3
+    },
+    {
+      "index": 357,
+      "text": "diverted.",
+      "start": 121.524861,
+      "end": 122.114861,
+      "take": 3
+    },
+    {
+      "index": 358,
+      "text": "The",
+      "start": 122.414861,
+      "end": 122.534861,
+      "take": 3
+    },
+    {
+      "index": 359,
+      "text": "sea",
+      "start": 122.534861,
+      "end": 122.914861,
+      "take": 3
+    },
+    {
+      "index": 360,
+      "text": "was",
+      "start": 123.094861,
+      "end": 123.274861,
+      "take": 3
+    },
+    {
+      "index": 361,
+      "text": "losing",
+      "start": 123.274861,
+      "end": 123.624861,
+      "take": 3
+    },
+    {
+      "index": 362,
+      "text": "water",
+      "start": 123.624861,
+      "end": 124.064861,
+      "take": 3
+    },
+    {
+      "index": 363,
+      "text": "faster",
+      "start": 124.574861,
+      "end": 125.144861,
+      "take": 3
+    },
+    {
+      "index": 364,
+      "text": "than",
+      "start": 125.374861,
+      "end": 125.524861,
+      "take": 3
+    },
+    {
+      "index": 365,
+      "text": "it",
+      "start": 125.524861,
+      "end": 125.644861,
+      "take": 3
+    },
+    {
+      "index": 366,
+      "text": "could",
+      "start": 125.644861,
+      "end": 125.794861,
+      "take": 3
+    },
+    {
+      "index": 367,
+      "text": "recover.",
+      "start": 125.794861,
+      "end": 126.324861,
+      "take": 3
+    },
+    {
+      "index": 368,
+      "text": "And",
+      "start": 126.574861,
+      "end": 126.694861,
+      "take": 3
+    },
+    {
+      "index": 369,
+      "text": "slowly,",
+      "start": 126.694861,
+      "end": 127.194861,
+      "take": 3
+    },
+    {
+      "index": 370,
+      "text": "the",
+      "start": 127.374861,
+      "end": 127.474861,
+      "take": 3
+    },
+    {
+      "index": 371,
+      "text": "shoreline",
+      "start": 127.474861,
+      "end": 128.044861,
+      "take": 3
+    },
+    {
+      "index": 372,
+      "text": "began",
+      "start": 128.044861,
+      "end": 128.394861,
+      "take": 3
+    },
+    {
+      "index": 373,
+      "text": "moving",
+      "start": 128.394861,
+      "end": 128.694861,
+      "take": 3
+    },
+    {
+      "index": 374,
+      "text": "backwards.",
+      "start": 128.694861,
+      "end": 129.264861,
+      "take": 3
+    },
+    {
+      "index": 375,
+      "text": "At",
+      "start": 129.534861,
+      "end": 129.674861,
+      "take": 3
+    },
+    {
+      "index": 376,
+      "text": "first,",
+      "start": 129.674861,
+      "end": 130.044861,
+      "take": 3
+    },
+    {
+      "index": 377,
+      "text": "it",
+      "start": 130.304861,
+      "end": 130.464861,
+      "take": 3
+    },
+    {
+      "index": 378,
+      "text": "was",
+      "start": 130.464861,
+      "end": 130.644861,
+      "take": 3
+    },
+    {
+      "index": 379,
+      "text": "easy",
+      "start": 130.644861,
+      "end": 130.954861,
+      "take": 3
+    },
+    {
+      "index": 380,
+      "text": "to",
+      "start": 130.954861,
+      "end": 131.104861,
+      "take": 3
+    },
+    {
+      "index": 381,
+      "text": "ignore.",
+      "start": 131.104861,
+      "end": 131.554861,
+      "take": 3
+    },
+    {
+      "index": 382,
+      "text": "A",
+      "start": 131.854861,
+      "end": 131.914861,
+      "take": 3
+    },
+    {
+      "index": 383,
+      "text": "fishing",
+      "start": 131.914861,
+      "end": 132.294861,
+      "take": 3
+    },
+    {
+      "index": 384,
+      "text": "boat",
+      "start": 132.294861,
+      "end": 132.524861,
+      "take": 3
+    },
+    {
+      "index": 385,
+      "text": "had",
+      "start": 132.674861,
+      "end": 132.804861,
+      "take": 3
+    },
+    {
+      "index": 386,
+      "text": "to",
+      "start": 132.804861,
+      "end": 132.894861,
+      "take": 3
+    },
+    {
+      "index": 387,
+      "text": "travel",
+      "start": 132.894861,
+      "end": 133.284861,
+      "take": 3
+    },
+    {
+      "index": 388,
+      "text": "a",
+      "start": 133.284861,
+      "end": 133.324861,
+      "take": 3
+    },
+    {
+      "index": 389,
+      "text": "little",
+      "start": 133.324861,
+      "end": 133.554861,
+      "take": 3
+    },
+    {
+      "index": 390,
+      "text": "farther",
+      "start": 133.554861,
+      "end": 133.924861,
+      "take": 3
+    },
+    {
+      "index": 391,
+      "text": "to",
+      "start": 133.924861,
+      "end": 134.034861,
+      "take": 3
+    },
+    {
+      "index": 392,
+      "text": "reach",
+      "start": 134.034861,
+      "end": 134.284861,
+      "take": 3
+    },
+    {
+      "index": 393,
+      "text": "the",
+      "start": 134.284861,
+      "end": 134.354861,
+      "take": 3
+    },
+    {
+      "index": 394,
+      "text": "water.",
+      "start": 134.354861,
+      "end": 134.724861,
+      "take": 3
+    },
+    {
+      "index": 395,
+      "text": "Then",
+      "start": 134.974861,
+      "end": 135.224861,
+      "take": 3
+    },
+    {
+      "index": 396,
+      "text": "the",
+      "start": 135.364861,
+      "end": 135.464861,
+      "take": 3
+    },
+    {
+      "index": 397,
+      "text": "harbour",
+      "start": 135.464861,
+      "end": 135.794861,
+      "take": 3
+    },
+    {
+      "index": 398,
+      "text": "became",
+      "start": 135.794861,
+      "end": 136.134861,
+      "take": 3
+    },
+    {
+      "index": 399,
+      "text": "too",
+      "start": 136.134861,
+      "end": 136.314861,
+      "take": 3
+    },
+    {
+      "index": 400,
+      "text": "shallow.",
+      "start": 136.314861,
+      "end": 136.724861,
+      "take": 3
+    },
+    {
+      "index": 401,
+      "text": "Then",
+      "start": 136.974861,
+      "end": 137.234861,
+      "take": 3
+    },
+    {
+      "index": 402,
+      "text": "the",
+      "start": 137.464861,
+      "end": 137.544861,
+      "take": 3
+    },
+    {
+      "index": 403,
+      "text": "boats",
+      "start": 137.544861,
+      "end": 137.834861,
+      "take": 3
+    },
+    {
+      "index": 404,
+      "text": "couldn't",
+      "start": 137.834861,
+      "end": 138.144861,
+      "take": 3
+    },
+    {
+      "index": 405,
+      "text": "leave",
+      "start": 138.144861,
+      "end": 138.374861,
+      "take": 3
+    },
+    {
+      "index": 406,
+      "text": "at",
+      "start": 138.374861,
+      "end": 138.464861,
+      "take": 3
+    },
+    {
+      "index": 407,
+      "text": "all.",
+      "start": 138.464861,
+      "end": 138.684861,
+      "take": 3
+    },
+    {
+      "index": 408,
+      "text": "But",
+      "start": 139.062327,
+      "end": 139.282327,
+      "take": 4
+    },
+    {
+      "index": 409,
+      "text": "the",
+      "start": 139.282327,
+      "end": 139.362327,
+      "take": 4
+    },
+    {
+      "index": 410,
+      "text": "water",
+      "start": 139.362327,
+      "end": 139.722327,
+      "take": 4
+    },
+    {
+      "index": 411,
+      "text": "kept",
+      "start": 139.722327,
+      "end": 140.182327,
+      "take": 4
+    },
+    {
+      "index": 412,
+      "text": "retreating.",
+      "start": 140.182327,
+      "end": 140.722327,
+      "take": 4
+    },
+    {
+      "index": 413,
+      "text": "By",
+      "start": 141.002327,
+      "end": 141.142327,
+      "take": 4
+    },
+    {
+      "index": 414,
+      "text": "the",
+      "start": 141.142327,
+      "end": 141.232327,
+      "take": 4
+    },
+    {
+      "index": 415,
+      "text": "late",
+      "start": 141.232327,
+      "end": 141.452327,
+      "take": 4
+    },
+    {
+      "index": 416,
+      "text": "1970s,",
+      "start": 141.452327,
+      "end": 142.292327,
+      "take": 4
+    },
+    {
+      "index": 417,
+      "text": "the",
+      "start": 142.472327,
+      "end": 142.602327,
+      "take": 4
+    },
+    {
+      "index": 418,
+      "text": "fishing",
+      "start": 142.602327,
+      "end": 142.932327,
+      "take": 4
+    },
+    {
+      "index": 419,
+      "text": "catch",
+      "start": 142.932327,
+      "end": 143.242327,
+      "take": 4
+    },
+    {
+      "index": 420,
+      "text": "had",
+      "start": 143.242327,
+      "end": 143.392327,
+      "take": 4
+    },
+    {
+      "index": 421,
+      "text": "collapsed.",
+      "start": 143.392327,
+      "end": 143.962327,
+      "take": 4
+    },
+    {
+      "index": 422,
+      "text": "By",
+      "start": 144.202327,
+      "end": 144.412327,
+      "take": 4
+    },
+    {
+      "index": 423,
+      "text": "the",
+      "start": 144.412327,
+      "end": 144.562327,
+      "take": 4
+    },
+    {
+      "index": 424,
+      "text": "early",
+      "start": 144.562327,
+      "end": 144.752327,
+      "take": 4
+    },
+    {
+      "index": 425,
+      "text": "1980s,",
+      "start": 144.752327,
+      "end": 145.492327,
+      "take": 4
+    },
+    {
+      "index": 426,
+      "text": "the",
+      "start": 145.662327,
+      "end": 145.782327,
+      "take": 4
+    },
+    {
+      "index": 427,
+      "text": "commercial",
+      "start": 145.782327,
+      "end": 146.192327,
+      "take": 4
+    },
+    {
+      "index": 428,
+      "text": "fishing",
+      "start": 146.192327,
+      "end": 146.522327,
+      "take": 4
+    },
+    {
+      "index": 429,
+      "text": "industry",
+      "start": 146.522327,
+      "end": 146.982327,
+      "take": 4
+    },
+    {
+      "index": 430,
+      "text": "had",
+      "start": 147.132327,
+      "end": 147.252327,
+      "take": 4
+    },
+    {
+      "index": 431,
+      "text": "effectively",
+      "start": 147.252327,
+      "end": 147.762327,
+      "take": 4
+    },
+    {
+      "index": 432,
+      "text": "disappeared.",
+      "start": 147.762327,
+      "end": 148.412327,
+      "take": 4
+    },
+    {
+      "index": 433,
+      "text": "Imagine",
+      "start": 149.252327,
+      "end": 149.792327,
+      "take": 4
+    },
+    {
+      "index": 434,
+      "text": "being",
+      "start": 149.792327,
+      "end": 150.032327,
+      "take": 4
+    },
+    {
+      "index": 435,
+      "text": "a",
+      "start": 150.032327,
+      "end": 150.082327,
+      "take": 4
+    },
+    {
+      "index": 436,
+      "text": "fisherman",
+      "start": 150.082327,
+      "end": 150.582327,
+      "take": 4
+    },
+    {
+      "index": 437,
+      "text": "whose",
+      "start": 150.862327,
+      "end": 151.032327,
+      "take": 4
+    },
+    {
+      "index": 438,
+      "text": "workplace",
+      "start": 151.032327,
+      "end": 151.482327,
+      "take": 4
+    },
+    {
+      "index": 439,
+      "text": "is",
+      "start": 151.482327,
+      "end": 151.562327,
+      "take": 4
+    },
+    {
+      "index": 440,
+      "text": "slowly",
+      "start": 151.562327,
+      "end": 151.972327,
+      "take": 4
+    },
+    {
+      "index": 441,
+      "text": "moving",
+      "start": 151.972327,
+      "end": 152.342327,
+      "take": 4
+    },
+    {
+      "index": 442,
+      "text": "away",
+      "start": 152.342327,
+      "end": 152.562327,
+      "take": 4
+    },
+    {
+      "index": 443,
+      "text": "from",
+      "start": 152.562327,
+      "end": 152.752327,
+      "take": 4
+    },
+    {
+      "index": 444,
+      "text": "him.",
+      "start": 152.752327,
+      "end": 152.972327,
+      "take": 4
+    },
+    {
+      "index": 445,
+      "text": "One",
+      "start": 153.262327,
+      "end": 153.532327,
+      "take": 4
+    },
+    {
+      "index": 446,
+      "text": "year,",
+      "start": 153.532327,
+      "end": 153.852327,
+      "take": 4
+    },
+    {
+      "index": 447,
+      "text": "your",
+      "start": 154.392327,
+      "end": 154.522327,
+      "take": 4
+    },
+    {
+      "index": 448,
+      "text": "boat",
+      "start": 154.522327,
+      "end": 154.772327,
+      "take": 4
+    },
+    {
+      "index": 449,
+      "text": "is",
+      "start": 154.772327,
+      "end": 154.922327,
+      "take": 4
+    },
+    {
+      "index": 450,
+      "text": "floating",
+      "start": 154.922327,
+      "end": 155.232327,
+      "take": 4
+    },
+    {
+      "index": 451,
+      "text": "beside",
+      "start": 155.232327,
+      "end": 155.552327,
+      "take": 4
+    },
+    {
+      "index": 452,
+      "text": "the",
+      "start": 155.552327,
+      "end": 155.652327,
+      "take": 4
+    },
+    {
+      "index": 453,
+      "text": "harbour.",
+      "start": 155.652327,
+      "end": 156.042327,
+      "take": 4
+    },
+    {
+      "index": 454,
+      "text": "A",
+      "start": 156.342327,
+      "end": 156.422327,
+      "take": 4
+    },
+    {
+      "index": 455,
+      "text": "few",
+      "start": 156.422327,
+      "end": 156.672327,
+      "take": 4
+    },
+    {
+      "index": 456,
+      "text": "years",
+      "start": 156.672327,
+      "end": 156.972327,
+      "take": 4
+    },
+    {
+      "index": 457,
+      "text": "later,",
+      "start": 156.972327,
+      "end": 157.372327,
+      "take": 4
+    },
+    {
+      "index": 458,
+      "text": "it's",
+      "start": 158.092327,
+      "end": 158.482327,
+      "take": 4
+    },
+    {
+      "index": 459,
+      "text": "sitting",
+      "start": 158.812327,
+      "end": 159.252327,
+      "take": 4
+    },
+    {
+      "index": 460,
+      "text": "on",
+      "start": 159.442327,
+      "end": 159.652327,
+      "take": 4
+    },
+    {
+      "index": 461,
+      "text": "dry",
+      "start": 159.652327,
+      "end": 159.922327,
+      "take": 4
+    },
+    {
+      "index": 462,
+      "text": "ground.",
+      "start": 159.922327,
+      "end": 160.392327,
+      "take": 4
+    },
+    {
+      "index": 463,
+      "text": "And",
+      "start": 160.532327,
+      "end": 160.652327,
+      "take": 4
+    },
+    {
+      "index": 464,
+      "text": "the",
+      "start": 160.652327,
+      "end": 160.712327,
+      "take": 4
+    },
+    {
+      "index": 465,
+      "text": "sea",
+      "start": 160.712327,
+      "end": 160.962327,
+      "take": 4
+    },
+    {
+      "index": 466,
+      "text": "is",
+      "start": 160.962327,
+      "end": 161.082327,
+      "take": 4
+    },
+    {
+      "index": 467,
+      "text": "still",
+      "start": 161.082327,
+      "end": 161.382327,
+      "take": 4
+    },
+    {
+      "index": 468,
+      "text": "getting",
+      "start": 161.382327,
+      "end": 161.632327,
+      "take": 4
+    },
+    {
+      "index": 469,
+      "text": "smaller.",
+      "start": 161.632327,
+      "end": 162.082327,
+      "take": 4
+    },
+    {
+      "index": 470,
+      "text": "By",
+      "start": 162.432327,
+      "end": 162.542327,
+      "take": 4
+    },
+    {
+      "index": 471,
+      "text": "the",
+      "start": 162.542327,
+      "end": 162.632327,
+      "take": 4
+    },
+    {
+      "index": 472,
+      "text": "late",
+      "start": 162.632327,
+      "end": 162.862327,
+      "take": 4
+    },
+    {
+      "index": 473,
+      "text": "1980s,",
+      "start": 162.862327,
+      "end": 163.722327,
+      "take": 4
+    },
+    {
+      "index": 474,
+      "text": "the",
+      "start": 163.922327,
+      "end": 164.092327,
+      "take": 4
+    },
+    {
+      "index": 475,
+      "text": "Aral",
+      "start": 164.092327,
+      "end": 164.322327,
+      "take": 4
+    },
+    {
+      "index": 476,
+      "text": "Sea",
+      "start": 164.322327,
+      "end": 164.572327,
+      "take": 4
+    },
+    {
+      "index": 477,
+      "text": "had",
+      "start": 164.572327,
+      "end": 164.762327,
+      "take": 4
+    },
+    {
+      "index": 478,
+      "text": "split",
+      "start": 164.762327,
+      "end": 165.162327,
+      "take": 4
+    },
+    {
+      "index": 479,
+      "text": "into",
+      "start": 165.362327,
+      "end": 165.572327,
+      "take": 4
+    },
+    {
+      "index": 480,
+      "text": "two",
+      "start": 165.572327,
+      "end": 165.812327,
+      "take": 4
+    },
+    {
+      "index": 481,
+      "text": "separate",
+      "start": 165.812327,
+      "end": 166.202327,
+      "take": 4
+    },
+    {
+      "index": 482,
+      "text": "bodies",
+      "start": 166.202327,
+      "end": 166.592327,
+      "take": 4
+    },
+    {
+      "index": 483,
+      "text": "of",
+      "start": 166.592327,
+      "end": 166.702327,
+      "take": 4
+    },
+    {
+      "index": 484,
+      "text": "water:",
+      "start": 166.702327,
+      "end": 167.072327,
+      "take": 4
+    },
+    {
+      "index": 485,
+      "text": "the",
+      "start": 167.262327,
+      "end": 167.352327,
+      "take": 4
+    },
+    {
+      "index": 486,
+      "text": "North",
+      "start": 167.352327,
+      "end": 167.672327,
+      "take": 4
+    },
+    {
+      "index": 487,
+      "text": "Aral",
+      "start": 167.672327,
+      "end": 167.892327,
+      "take": 4
+    },
+    {
+      "index": 488,
+      "text": "Sea",
+      "start": 167.892327,
+      "end": 168.232327,
+      "take": 4
+    },
+    {
+      "index": 489,
+      "text": "and",
+      "start": 168.442327,
+      "end": 168.552327,
+      "take": 4
+    },
+    {
+      "index": 490,
+      "text": "the",
+      "start": 168.552327,
+      "end": 168.612327,
+      "take": 4
+    },
+    {
+      "index": 491,
+      "text": "much",
+      "start": 168.612327,
+      "end": 168.882327,
+      "take": 4
+    },
+    {
+      "index": 492,
+      "text": "larger",
+      "start": 168.882327,
+      "end": 169.332327,
+      "take": 4
+    },
+    {
+      "index": 493,
+      "text": "South",
+      "start": 169.462327,
+      "end": 169.822327,
+      "take": 4
+    },
+    {
+      "index": 494,
+      "text": "Aral",
+      "start": 169.822327,
+      "end": 170.072327,
+      "take": 4
+    },
+    {
+      "index": 495,
+      "text": "Sea.",
+      "start": 170.072327,
+      "end": 170.402327,
+      "take": 4
+    },
+    {
+      "index": 496,
+      "text": "The",
+      "start": 170.712327,
+      "end": 170.792327,
+      "take": 4
+    },
+    {
+      "index": 497,
+      "text": "communities",
+      "start": 170.792327,
+      "end": 171.372327,
+      "take": 4
+    },
+    {
+      "index": 498,
+      "text": "around",
+      "start": 171.372327,
+      "end": 171.682327,
+      "take": 4
+    },
+    {
+      "index": 499,
+      "text": "it",
+      "start": 171.682327,
+      "end": 171.942327,
+      "take": 4
+    },
+    {
+      "index": 500,
+      "text": "were",
+      "start": 171.942327,
+      "end": 172.102327,
+      "take": 4
+    },
+    {
+      "index": 501,
+      "text": "left",
+      "start": 172.102327,
+      "end": 172.462327,
+      "take": 4
+    },
+    {
+      "index": 502,
+      "text": "with",
+      "start": 172.462327,
+      "end": 172.622327,
+      "take": 4
+    },
+    {
+      "index": 503,
+      "text": "a",
+      "start": 172.622327,
+      "end": 172.672327,
+      "take": 4
+    },
+    {
+      "index": 504,
+      "text": "disaster",
+      "start": 172.672327,
+      "end": 173.362327,
+      "take": 4
+    },
+    {
+      "index": 505,
+      "text": "that",
+      "start": 173.362327,
+      "end": 173.512327,
+      "take": 4
+    },
+    {
+      "index": 506,
+      "text": "was",
+      "start": 173.512327,
+      "end": 173.642327,
+      "take": 4
+    },
+    {
+      "index": 507,
+      "text": "becoming",
+      "start": 173.642327,
+      "end": 174.052327,
+      "take": 4
+    },
+    {
+      "index": 508,
+      "text": "impossible",
+      "start": 174.052327,
+      "end": 174.652327,
+      "take": 4
+    },
+    {
+      "index": 509,
+      "text": "to",
+      "start": 174.652327,
+      "end": 174.762327,
+      "take": 4
+    },
+    {
+      "index": 510,
+      "text": "hide.",
+      "start": 174.762327,
+      "end": 175.142327,
+      "take": 4
+    },
+    {
+      "index": 511,
+      "text": "Then",
+      "start": 175.640973,
+      "end": 175.940973,
+      "take": 5
+    },
+    {
+      "index": 512,
+      "text": "came",
+      "start": 175.940973,
+      "end": 176.280973,
+      "take": 5
+    },
+    {
+      "index": 513,
+      "text": "another",
+      "start": 176.280973,
+      "end": 176.670973,
+      "take": 5
+    },
+    {
+      "index": 514,
+      "text": "problem.",
+      "start": 176.670973,
+      "end": 177.090973,
+      "take": 5
+    },
+    {
+      "index": 515,
+      "text": "As",
+      "start": 177.400973,
+      "end": 177.550973,
+      "take": 5
+    },
+    {
+      "index": 516,
+      "text": "the",
+      "start": 177.550973,
+      "end": 177.630973,
+      "take": 5
+    },
+    {
+      "index": 517,
+      "text": "water",
+      "start": 177.630973,
+      "end": 177.920973,
+      "take": 5
+    },
+    {
+      "index": 518,
+      "text": "disappeared,",
+      "start": 177.920973,
+      "end": 178.520973,
+      "take": 5
+    },
+    {
+      "index": 519,
+      "text": "it",
+      "start": 178.790973,
+      "end": 178.880973,
+      "take": 5
+    },
+    {
+      "index": 520,
+      "text": "exposed",
+      "start": 178.880973,
+      "end": 179.510973,
+      "take": 5
+    },
+    {
+      "index": 521,
+      "text": "the",
+      "start": 179.800973,
+      "end": 179.890973,
+      "take": 5
+    },
+    {
+      "index": 522,
+      "text": "lakebed.",
+      "start": 179.890973,
+      "end": 180.390973,
+      "take": 5
+    },
+    {
+      "index": 523,
+      "text": "And",
+      "start": 180.690973,
+      "end": 180.920973,
+      "take": 5
+    },
+    {
+      "index": 524,
+      "text": "this",
+      "start": 180.920973,
+      "end": 181.260973,
+      "take": 5
+    },
+    {
+      "index": 525,
+      "text": "wasn't",
+      "start": 181.260973,
+      "end": 181.740973,
+      "take": 5
+    },
+    {
+      "index": 526,
+      "text": "ordinary",
+      "start": 181.740973,
+      "end": 182.260973,
+      "take": 5
+    },
+    {
+      "index": 527,
+      "text": "beach",
+      "start": 182.260973,
+      "end": 182.570973,
+      "take": 5
+    },
+    {
+      "index": 528,
+      "text": "sand.",
+      "start": 182.570973,
+      "end": 182.860973,
+      "take": 5
+    },
+    {
+      "index": 529,
+      "text": "The",
+      "start": 183.070973,
+      "end": 183.190973,
+      "take": 5
+    },
+    {
+      "index": 530,
+      "text": "exposed",
+      "start": 183.190973,
+      "end": 183.700973,
+      "take": 5
+    },
+    {
+      "index": 531,
+      "text": "ground",
+      "start": 183.700973,
+      "end": 184.090973,
+      "take": 5
+    },
+    {
+      "index": 532,
+      "text": "contained",
+      "start": 184.090973,
+      "end": 184.560973,
+      "take": 5
+    },
+    {
+      "index": 533,
+      "text": "salt",
+      "start": 184.560973,
+      "end": 184.980973,
+      "take": 5
+    },
+    {
+      "index": 534,
+      "text": "and",
+      "start": 185.190973,
+      "end": 185.320973,
+      "take": 5
+    },
+    {
+      "index": 535,
+      "text": "residues",
+      "start": 185.320973,
+      "end": 185.890973,
+      "take": 5
+    },
+    {
+      "index": 536,
+      "text": "of",
+      "start": 185.890973,
+      "end": 186.020973,
+      "take": 5
+    },
+    {
+      "index": 537,
+      "text": "agricultural",
+      "start": 186.020973,
+      "end": 186.810973,
+      "take": 5
+    },
+    {
+      "index": 538,
+      "text": "chemicals",
+      "start": 186.810973,
+      "end": 187.370973,
+      "take": 5
+    },
+    {
+      "index": 539,
+      "text": "that",
+      "start": 187.530973,
+      "end": 187.660973,
+      "take": 5
+    },
+    {
+      "index": 540,
+      "text": "had",
+      "start": 187.660973,
+      "end": 187.850973,
+      "take": 5
+    },
+    {
+      "index": 541,
+      "text": "entered",
+      "start": 187.850973,
+      "end": 188.130973,
+      "take": 5
+    },
+    {
+      "index": 542,
+      "text": "the",
+      "start": 188.130973,
+      "end": 188.200973,
+      "take": 5
+    },
+    {
+      "index": 543,
+      "text": "water",
+      "start": 188.200973,
+      "end": 188.540973,
+      "take": 5
+    },
+    {
+      "index": 544,
+      "text": "over",
+      "start": 188.540973,
+      "end": 188.750973,
+      "take": 5
+    },
+    {
+      "index": 545,
+      "text": "decades.",
+      "start": 188.750973,
+      "end": 189.370973,
+      "take": 5
+    },
+    {
+      "index": 546,
+      "text": "Strong",
+      "start": 189.680973,
+      "end": 190.110973,
+      "take": 5
+    },
+    {
+      "index": 547,
+      "text": "winds",
+      "start": 190.110973,
+      "end": 190.470973,
+      "take": 5
+    },
+    {
+      "index": 548,
+      "text": "began",
+      "start": 190.470973,
+      "end": 190.770973,
+      "take": 5
+    },
+    {
+      "index": 549,
+      "text": "lifting",
+      "start": 190.770973,
+      "end": 191.160973,
+      "take": 5
+    },
+    {
+      "index": 550,
+      "text": "this",
+      "start": 191.160973,
+      "end": 191.320973,
+      "take": 5
+    },
+    {
+      "index": 551,
+      "text": "material",
+      "start": 191.320973,
+      "end": 191.790973,
+      "take": 5
+    },
+    {
+      "index": 552,
+      "text": "into",
+      "start": 191.790973,
+      "end": 191.960973,
+      "take": 5
+    },
+    {
+      "index": 553,
+      "text": "the",
+      "start": 191.960973,
+      "end": 192.110973,
+      "take": 5
+    },
+    {
+      "index": 554,
+      "text": "air,",
+      "start": 192.110973,
+      "end": 192.400973,
+      "take": 5
+    },
+    {
+      "index": 555,
+      "text": "carrying",
+      "start": 192.600973,
+      "end": 193.040973,
+      "take": 5
+    },
+    {
+      "index": 556,
+      "text": "dusty",
+      "start": 193.040973,
+      "end": 193.350973,
+      "take": 5
+    },
+    {
+      "index": 557,
+      "text": "clouds",
+      "start": 193.350973,
+      "end": 193.830973,
+      "take": 5
+    },
+    {
+      "index": 558,
+      "text": "across",
+      "start": 193.990973,
+      "end": 194.370973,
+      "take": 5
+    },
+    {
+      "index": 559,
+      "text": "nearby",
+      "start": 194.370973,
+      "end": 194.720973,
+      "take": 5
+    },
+    {
+      "index": 560,
+      "text": "settlements",
+      "start": 194.720973,
+      "end": 195.260973,
+      "take": 5
+    },
+    {
+      "index": 561,
+      "text": "and",
+      "start": 195.260973,
+      "end": 195.410973,
+      "take": 5
+    },
+    {
+      "index": 562,
+      "text": "farmland.",
+      "start": 195.410973,
+      "end": 195.960973,
+      "take": 5
+    },
+    {
+      "index": 563,
+      "text": "The",
+      "start": 196.170973,
+      "end": 196.280973,
+      "take": 5
+    },
+    {
+      "index": 564,
+      "text": "sea",
+      "start": 196.280973,
+      "end": 196.540973,
+      "take": 5
+    },
+    {
+      "index": 565,
+      "text": "had",
+      "start": 196.540973,
+      "end": 196.690973,
+      "take": 5
+    },
+    {
+      "index": 566,
+      "text": "once",
+      "start": 196.690973,
+      "end": 196.970973,
+      "take": 5
+    },
+    {
+      "index": 567,
+      "text": "helped",
+      "start": 196.970973,
+      "end": 197.220973,
+      "take": 5
+    },
+    {
+      "index": 568,
+      "text": "moderate",
+      "start": 197.220973,
+      "end": 197.740973,
+      "take": 5
+    },
+    {
+      "index": 569,
+      "text": "the",
+      "start": 197.740973,
+      "end": 197.800973,
+      "take": 5
+    },
+    {
+      "index": 570,
+      "text": "local",
+      "start": 197.800973,
+      "end": 198.120973,
+      "take": 5
+    },
+    {
+      "index": 571,
+      "text": "climate.",
+      "start": 198.120973,
+      "end": 198.500973,
+      "take": 5
+    },
+    {
+      "index": 572,
+      "text": "Now,",
+      "start": 198.770973,
+      "end": 199.120973,
+      "take": 5
+    },
+    {
+      "index": 573,
+      "text": "without",
+      "start": 199.120973,
+      "end": 199.480973,
+      "take": 5
+    },
+    {
+      "index": 574,
+      "text": "that",
+      "start": 199.480973,
+      "end": 199.650973,
+      "take": 5
+    },
+    {
+      "index": 575,
+      "text": "huge",
+      "start": 199.650973,
+      "end": 199.990973,
+      "take": 5
+    },
+    {
+      "index": 576,
+      "text": "body",
+      "start": 199.990973,
+      "end": 200.250973,
+      "take": 5
+    },
+    {
+      "index": 577,
+      "text": "of",
+      "start": 200.250973,
+      "end": 200.360973,
+      "take": 5
+    },
+    {
+      "index": 578,
+      "text": "water,",
+      "start": 200.360973,
+      "end": 200.740973,
+      "take": 5
+    },
+    {
+      "index": 579,
+      "text": "the",
+      "start": 200.950973,
+      "end": 201.030973,
+      "take": 5
+    },
+    {
+      "index": 580,
+      "text": "region",
+      "start": 201.030973,
+      "end": 201.340973,
+      "take": 5
+    },
+    {
+      "index": 581,
+      "text": "experienced",
+      "start": 201.340973,
+      "end": 202.090973,
+      "take": 5
+    },
+    {
+      "index": 582,
+      "text": "harsher",
+      "start": 202.090973,
+      "end": 202.470973,
+      "take": 5
+    },
+    {
+      "index": 583,
+      "text": "temperature",
+      "start": 202.470973,
+      "end": 202.870973,
+      "take": 5
+    },
+    {
+      "index": 584,
+      "text": "extremes.",
+      "start": 202.870973,
+      "end": 203.390973,
+      "take": 5
+    },
+    {
+      "index": 585,
+      "text": "The",
+      "start": 203.720973,
+      "end": 203.830973,
+      "take": 5
+    },
+    {
+      "index": 586,
+      "text": "disaster",
+      "start": 203.830973,
+      "end": 204.410973,
+      "take": 5
+    },
+    {
+      "index": 587,
+      "text": "was",
+      "start": 204.580973,
+      "end": 204.730973,
+      "take": 5
+    },
+    {
+      "index": 588,
+      "text": "no",
+      "start": 204.730973,
+      "end": 204.830973,
+      "take": 5
+    },
+    {
+      "index": 589,
+      "text": "longer",
+      "start": 204.830973,
+      "end": 205.230973,
+      "take": 5
+    },
+    {
+      "index": 590,
+      "text": "just",
+      "start": 205.230973,
+      "end": 205.530973,
+      "take": 5
+    },
+    {
+      "index": 591,
+      "text": "about",
+      "start": 205.530973,
+      "end": 205.780973,
+      "take": 5
+    },
+    {
+      "index": 592,
+      "text": "lost",
+      "start": 205.780973,
+      "end": 206.120973,
+      "take": 5
+    },
+    {
+      "index": 593,
+      "text": "fishing",
+      "start": 206.120973,
+      "end": 206.420973,
+      "take": 5
+    },
+    {
+      "index": 594,
+      "text": "boats.",
+      "start": 206.420973,
+      "end": 206.780973,
+      "take": 5
+    },
+    {
+      "index": 595,
+      "text": "It",
+      "start": 207.080973,
+      "end": 207.170973,
+      "take": 5
+    },
+    {
+      "index": 596,
+      "text": "was",
+      "start": 207.170973,
+      "end": 207.330973,
+      "take": 5
+    },
+    {
+      "index": 597,
+      "text": "affecting",
+      "start": 207.330973,
+      "end": 207.720973,
+      "take": 5
+    },
+    {
+      "index": 598,
+      "text": "the",
+      "start": 207.720973,
+      "end": 207.780973,
+      "take": 5
+    },
+    {
+      "index": 599,
+      "text": "land,",
+      "start": 207.780973,
+      "end": 208.230973,
+      "take": 5
+    },
+    {
+      "index": 600,
+      "text": "the",
+      "start": 208.420973,
+      "end": 208.600973,
+      "take": 5
+    },
+    {
+      "index": 601,
+      "text": "air,",
+      "start": 208.600973,
+      "end": 208.940973,
+      "take": 5
+    },
+    {
+      "index": 602,
+      "text": "agriculture,",
+      "start": 209.210973,
+      "end": 209.850973,
+      "take": 5
+    },
+    {
+      "index": 603,
+      "text": "and",
+      "start": 210.070973,
+      "end": 210.230973,
+      "take": 5
+    },
+    {
+      "index": 604,
+      "text": "the",
+      "start": 210.230973,
+      "end": 210.290973,
+      "take": 5
+    },
+    {
+      "index": 605,
+      "text": "people",
+      "start": 210.290973,
+      "end": 210.610973,
+      "take": 5
+    },
+    {
+      "index": 606,
+      "text": "who",
+      "start": 210.610973,
+      "end": 210.740973,
+      "take": 5
+    },
+    {
+      "index": 607,
+      "text": "lived",
+      "start": 210.740973,
+      "end": 210.990973,
+      "take": 5
+    },
+    {
+      "index": 608,
+      "text": "there.",
+      "start": 210.990973,
+      "end": 211.230973,
+      "take": 5
+    },
+    {
+      "index": 609,
+      "text": "And",
+      "start": 211.540973,
+      "end": 211.720973,
+      "take": 5
+    },
+    {
+      "index": 610,
+      "text": "then",
+      "start": 211.720973,
+      "end": 211.890973,
+      "take": 5
+    },
+    {
+      "index": 611,
+      "text": "satellites",
+      "start": 211.890973,
+      "end": 212.410973,
+      "take": 5
+    },
+    {
+      "index": 612,
+      "text": "revealed",
+      "start": 212.410973,
+      "end": 212.760973,
+      "take": 5
+    },
+    {
+      "index": 613,
+      "text": "just",
+      "start": 212.760973,
+      "end": 213.110973,
+      "take": 5
+    },
+    {
+      "index": 614,
+      "text": "how",
+      "start": 213.110973,
+      "end": 213.290973,
+      "take": 5
+    },
+    {
+      "index": 615,
+      "text": "extreme",
+      "start": 213.290973,
+      "end": 213.780973,
+      "take": 5
+    },
+    {
+      "index": 616,
+      "text": "the",
+      "start": 213.780973,
+      "end": 213.860973,
+      "take": 5
+    },
+    {
+      "index": 617,
+      "text": "damage",
+      "start": 213.860973,
+      "end": 214.280973,
+      "take": 5
+    },
+    {
+      "index": 618,
+      "text": "had",
+      "start": 214.280973,
+      "end": 214.400973,
+      "take": 5
+    },
+    {
+      "index": 619,
+      "text": "become.",
+      "start": 214.400973,
+      "end": 214.880973,
+      "take": 5
+    },
+    {
+      "index": 620,
+      "text": "When",
+      "start": 215.150973,
+      "end": 215.270973,
+      "take": 5
+    },
+    {
+      "index": 621,
+      "text": "scientists",
+      "start": 215.270973,
+      "end": 215.880973,
+      "take": 5
+    },
+    {
+      "index": 622,
+      "text": "compared",
+      "start": 215.880973,
+      "end": 216.300973,
+      "take": 5
+    },
+    {
+      "index": 623,
+      "text": "images",
+      "start": 216.300973,
+      "end": 216.730973,
+      "take": 5
+    },
+    {
+      "index": 624,
+      "text": "from",
+      "start": 216.730973,
+      "end": 216.890973,
+      "take": 5
+    },
+    {
+      "index": 625,
+      "text": "space,",
+      "start": 216.890973,
+      "end": 217.410973,
+      "take": 5
+    },
+    {
+      "index": 626,
+      "text": "the",
+      "start": 217.950973,
+      "end": 218.040973,
+      "take": 5
+    },
+    {
+      "index": 627,
+      "text": "transformation",
+      "start": 218.040973,
+      "end": 218.910973,
+      "take": 5
+    },
+    {
+      "index": 628,
+      "text": "was",
+      "start": 219.240973,
+      "end": 219.370973,
+      "take": 5
+    },
+    {
+      "index": 629,
+      "text": "shocking.",
+      "start": 219.370973,
+      "end": 219.880973,
+      "take": 5
+    },
+    {
+      "index": 630,
+      "text": "The",
+      "start": 220.305243,
+      "end": 220.475243,
+      "take": 6
+    },
+    {
+      "index": 631,
+      "text": "blue",
+      "start": 220.475243,
+      "end": 220.755243,
+      "take": 6
+    },
+    {
+      "index": 632,
+      "text": "shape",
+      "start": 220.755243,
+      "end": 221.155243,
+      "take": 6
+    },
+    {
+      "index": 633,
+      "text": "that",
+      "start": 221.155243,
+      "end": 221.335243,
+      "take": 6
+    },
+    {
+      "index": 634,
+      "text": "once",
+      "start": 221.335243,
+      "end": 221.635243,
+      "take": 6
+    },
+    {
+      "index": 635,
+      "text": "covered",
+      "start": 221.635243,
+      "end": 221.965243,
+      "take": 6
+    },
+    {
+      "index": 636,
+      "text": "a",
+      "start": 221.965243,
+      "end": 222.015243,
+      "take": 6
+    },
+    {
+      "index": 637,
+      "text": "huge",
+      "start": 222.015243,
+      "end": 222.445243,
+      "take": 6
+    },
+    {
+      "index": 638,
+      "text": "area",
+      "start": 222.445243,
+      "end": 222.815243,
+      "take": 6
+    },
+    {
+      "index": 639,
+      "text": "had",
+      "start": 223.055243,
+      "end": 223.185243,
+      "take": 6
+    },
+    {
+      "index": 640,
+      "text": "broken",
+      "start": 223.185243,
+      "end": 223.605243,
+      "take": 6
+    },
+    {
+      "index": 641,
+      "text": "into",
+      "start": 223.605243,
+      "end": 223.855243,
+      "take": 6
+    },
+    {
+      "index": 642,
+      "text": "scattered",
+      "start": 223.855243,
+      "end": 224.285243,
+      "take": 6
+    },
+    {
+      "index": 643,
+      "text": "patches.",
+      "start": 224.285243,
+      "end": 224.755243,
+      "take": 6
+    },
+    {
+      "index": 644,
+      "text": "And",
+      "start": 225.605243,
+      "end": 225.755243,
+      "take": 6
+    },
+    {
+      "index": 645,
+      "text": "in",
+      "start": 225.755243,
+      "end": 225.855243,
+      "take": 6
+    },
+    {
+      "index": 646,
+      "text": "the",
+      "start": 225.855243,
+      "end": 225.945243,
+      "take": 6
+    },
+    {
+      "index": 647,
+      "text": "summer",
+      "start": 225.945243,
+      "end": 226.345243,
+      "take": 6
+    },
+    {
+      "index": 648,
+      "text": "of",
+      "start": 226.345243,
+      "end": 226.475243,
+      "take": 6
+    },
+    {
+      "index": 649,
+      "text": "2014,",
+      "start": 226.475243,
+      "end": 227.165243,
+      "take": 6
+    },
+    {
+      "index": 650,
+      "text": "something",
+      "start": 227.415243,
+      "end": 228.075243,
+      "take": 6
+    },
+    {
+      "index": 651,
+      "text": "extraordinary",
+      "start": 228.625243,
+      "end": 229.145243,
+      "take": 6
+    },
+    {
+      "index": 652,
+      "text": "happened.",
+      "start": 229.345243,
+      "end": 229.865243,
+      "take": 6
+    },
+    {
+      "index": 653,
+      "text": "The",
+      "start": 230.995243,
+      "end": 231.165243,
+      "take": 6
+    },
+    {
+      "index": 654,
+      "text": "eastern",
+      "start": 231.165243,
+      "end": 231.515243,
+      "take": 6
+    },
+    {
+      "index": 655,
+      "text": "part",
+      "start": 231.515243,
+      "end": 231.855243,
+      "take": 6
+    },
+    {
+      "index": 656,
+      "text": "of",
+      "start": 231.855243,
+      "end": 231.955243,
+      "take": 6
+    },
+    {
+      "index": 657,
+      "text": "the",
+      "start": 231.955243,
+      "end": 232.035243,
+      "take": 6
+    },
+    {
+      "index": 658,
+      "text": "South",
+      "start": 232.035243,
+      "end": 232.385243,
+      "take": 6
+    },
+    {
+      "index": 659,
+      "text": "Aral",
+      "start": 232.385243,
+      "end": 232.615243,
+      "take": 6
+    },
+    {
+      "index": 660,
+      "text": "Sea",
+      "start": 232.615243,
+      "end": 232.905243,
+      "take": 6
+    },
+    {
+      "index": 661,
+      "text": "completely",
+      "start": 233.085243,
+      "end": 233.665243,
+      "take": 6
+    },
+    {
+      "index": 662,
+      "text": "dried",
+      "start": 233.665243,
+      "end": 233.955243,
+      "take": 6
+    },
+    {
+      "index": 663,
+      "text": "up.",
+      "start": 233.955243,
+      "end": 234.355243,
+      "take": 6
+    },
+    {
+      "index": 664,
+      "text": "A",
+      "start": 234.355243,
+      "end": 234.435243,
+      "take": 6
+    },
+    {
+      "index": 665,
+      "text": "section",
+      "start": 234.435243,
+      "end": 234.895243,
+      "take": 6
+    },
+    {
+      "index": 666,
+      "text": "of",
+      "start": 234.895243,
+      "end": 235.025243,
+      "take": 6
+    },
+    {
+      "index": 667,
+      "text": "what",
+      "start": 235.025243,
+      "end": 235.175243,
+      "take": 6
+    },
+    {
+      "index": 668,
+      "text": "had",
+      "start": 235.175243,
+      "end": 235.285243,
+      "take": 6
+    },
+    {
+      "index": 669,
+      "text": "once",
+      "start": 235.285243,
+      "end": 235.545243,
+      "take": 6
+    },
+    {
+      "index": 670,
+      "text": "been",
+      "start": 235.545243,
+      "end": 235.715243,
+      "take": 6
+    },
+    {
+      "index": 671,
+      "text": "the",
+      "start": 235.715243,
+      "end": 235.795243,
+      "take": 6
+    },
+    {
+      "index": 672,
+      "text": "fourth-largest",
+      "start": 235.795243,
+      "end": 236.545243,
+      "take": 6
+    },
+    {
+      "index": 673,
+      "text": "lake",
+      "start": 236.545243,
+      "end": 236.775243,
+      "take": 6
+    },
+    {
+      "index": 674,
+      "text": "on",
+      "start": 236.775243,
+      "end": 236.985243,
+      "take": 6
+    },
+    {
+      "index": 675,
+      "text": "Earth",
+      "start": 236.985243,
+      "end": 237.345243,
+      "take": 6
+    },
+    {
+      "index": 676,
+      "text": "had",
+      "start": 237.525243,
+      "end": 237.685243,
+      "take": 6
+    },
+    {
+      "index": 677,
+      "text": "become",
+      "start": 237.685243,
+      "end": 237.995243,
+      "take": 6
+    },
+    {
+      "index": 678,
+      "text": "desert.",
+      "start": 237.995243,
+      "end": 238.385243,
+      "take": 6
+    },
+    {
+      "index": 679,
+      "text": "But",
+      "start": 238.615243,
+      "end": 238.805243,
+      "take": 6
+    },
+    {
+      "index": 680,
+      "text": "the",
+      "start": 238.805243,
+      "end": 238.905243,
+      "take": 6
+    },
+    {
+      "index": 681,
+      "text": "story",
+      "start": 238.905243,
+      "end": 239.305243,
+      "take": 6
+    },
+    {
+      "index": 682,
+      "text": "didn't",
+      "start": 239.305243,
+      "end": 239.655243,
+      "take": 6
+    },
+    {
+      "index": 683,
+      "text": "end",
+      "start": 239.655243,
+      "end": 239.895243,
+      "take": 6
+    },
+    {
+      "index": 684,
+      "text": "there.",
+      "start": 239.895243,
+      "end": 240.225243,
+      "take": 6
+    },
+    {
+      "index": 685,
+      "text": "In",
+      "start": 240.465243,
+      "end": 240.575243,
+      "take": 6
+    },
+    {
+      "index": 686,
+      "text": "the",
+      "start": 240.575243,
+      "end": 240.655243,
+      "take": 6
+    },
+    {
+      "index": 687,
+      "text": "north,",
+      "start": 240.655243,
+      "end": 241.025243,
+      "take": 6
+    },
+    {
+      "index": 688,
+      "text": "Kazakhstan",
+      "start": 241.025243,
+      "end": 241.685243,
+      "take": 6
+    },
+    {
+      "index": 689,
+      "text": "tried",
+      "start": 241.685243,
+      "end": 241.915243,
+      "take": 6
+    },
+    {
+      "index": 690,
+      "text": "something",
+      "start": 241.915243,
+      "end": 242.265243,
+      "take": 6
+    },
+    {
+      "index": 691,
+      "text": "different.",
+      "start": 242.265243,
+      "end": 242.655243,
+      "take": 6
+    },
+    {
+      "index": 692,
+      "text": "Instead",
+      "start": 242.855243,
+      "end": 243.215243,
+      "take": 6
+    },
+    {
+      "index": 693,
+      "text": "of",
+      "start": 243.215243,
+      "end": 243.295243,
+      "take": 6
+    },
+    {
+      "index": 694,
+      "text": "attempting",
+      "start": 243.295243,
+      "end": 243.735243,
+      "take": 6
+    },
+    {
+      "index": 695,
+      "text": "to",
+      "start": 243.735243,
+      "end": 243.825243,
+      "take": 6
+    },
+    {
+      "index": 696,
+      "text": "refill",
+      "start": 243.825243,
+      "end": 244.215243,
+      "take": 6
+    },
+    {
+      "index": 697,
+      "text": "the",
+      "start": 244.215243,
+      "end": 244.315243,
+      "take": 6
+    },
+    {
+      "index": 698,
+      "text": "entire",
+      "start": 244.315243,
+      "end": 244.805243,
+      "take": 6
+    },
+    {
+      "index": 699,
+      "text": "Aral",
+      "start": 244.805243,
+      "end": 245.055243,
+      "take": 6
+    },
+    {
+      "index": 700,
+      "text": "Sea,",
+      "start": 245.055243,
+      "end": 245.435243,
+      "take": 6
+    },
+    {
+      "index": 701,
+      "text": "the",
+      "start": 245.695243,
+      "end": 245.785243,
+      "take": 6
+    },
+    {
+      "index": 702,
+      "text": "country",
+      "start": 245.785243,
+      "end": 246.105243,
+      "take": 6
+    },
+    {
+      "index": 703,
+      "text": "focused",
+      "start": 246.105243,
+      "end": 246.515243,
+      "take": 6
+    },
+    {
+      "index": 704,
+      "text": "on",
+      "start": 246.515243,
+      "end": 246.615243,
+      "take": 6
+    },
+    {
+      "index": 705,
+      "text": "saving",
+      "start": 246.615243,
+      "end": 247.015243,
+      "take": 6
+    },
+    {
+      "index": 706,
+      "text": "the",
+      "start": 247.015243,
+      "end": 247.095243,
+      "take": 6
+    },
+    {
+      "index": 707,
+      "text": "smaller",
+      "start": 247.095243,
+      "end": 247.685243,
+      "take": 6
+    },
+    {
+      "index": 708,
+      "text": "northern",
+      "start": 247.685243,
+      "end": 248.055243,
+      "take": 6
+    },
+    {
+      "index": 709,
+      "text": "section.",
+      "start": 248.055243,
+      "end": 248.465243,
+      "take": 6
+    },
+    {
+      "index": 710,
+      "text": "With",
+      "start": 248.785243,
+      "end": 248.955243,
+      "take": 6
+    },
+    {
+      "index": 711,
+      "text": "support",
+      "start": 248.955243,
+      "end": 249.415243,
+      "take": 6
+    },
+    {
+      "index": 712,
+      "text": "from",
+      "start": 249.415243,
+      "end": 249.605243,
+      "take": 6
+    },
+    {
+      "index": 713,
+      "text": "the",
+      "start": 249.605243,
+      "end": 249.675243,
+      "take": 6
+    },
+    {
+      "index": 714,
+      "text": "World",
+      "start": 249.675243,
+      "end": 249.965243,
+      "take": 6
+    },
+    {
+      "index": 715,
+      "text": "Bank,",
+      "start": 249.965243,
+      "end": 250.375243,
+      "take": 6
+    },
+    {
+      "index": 716,
+      "text": "it",
+      "start": 250.585243,
+      "end": 250.705243,
+      "take": 6
+    },
+    {
+      "index": 717,
+      "text": "built",
+      "start": 250.705243,
+      "end": 251.005243,
+      "take": 6
+    },
+    {
+      "index": 718,
+      "text": "the",
+      "start": 251.005243,
+      "end": 251.105243,
+      "take": 6
+    },
+    {
+      "index": 719,
+      "text": "Kok-Aral",
+      "start": 251.105243,
+      "end": 251.665243,
+      "take": 6
+    },
+    {
+      "index": 720,
+      "text": "Dam.",
+      "start": 251.665243,
+      "end": 252.055243,
+      "take": 6
+    },
+    {
+      "index": 721,
+      "text": "The",
+      "start": 252.255243,
+      "end": 252.395243,
+      "take": 6
+    },
+    {
+      "index": 722,
+      "text": "idea",
+      "start": 252.395243,
+      "end": 252.705243,
+      "take": 6
+    },
+    {
+      "index": 723,
+      "text": "was",
+      "start": 252.705243,
+      "end": 252.925243,
+      "take": 6
+    },
+    {
+      "index": 724,
+      "text": "to",
+      "start": 252.925243,
+      "end": 253.015243,
+      "take": 6
+    },
+    {
+      "index": 725,
+      "text": "stop",
+      "start": 253.015243,
+      "end": 253.305243,
+      "take": 6
+    },
+    {
+      "index": 726,
+      "text": "the",
+      "start": 253.305243,
+      "end": 253.395243,
+      "take": 6
+    },
+    {
+      "index": 727,
+      "text": "North",
+      "start": 253.395243,
+      "end": 253.695243,
+      "take": 6
+    },
+    {
+      "index": 728,
+      "text": "Aral",
+      "start": 253.695243,
+      "end": 253.945243,
+      "take": 6
+    },
+    {
+      "index": 729,
+      "text": "Sea's",
+      "start": 253.945243,
+      "end": 254.245243,
+      "take": 6
+    },
+    {
+      "index": 730,
+      "text": "water",
+      "start": 254.245243,
+      "end": 254.595243,
+      "take": 6
+    },
+    {
+      "index": 731,
+      "text": "from",
+      "start": 254.595243,
+      "end": 254.775243,
+      "take": 6
+    },
+    {
+      "index": 732,
+      "text": "draining",
+      "start": 254.775243,
+      "end": 255.085243,
+      "take": 6
+    },
+    {
+      "index": 733,
+      "text": "away",
+      "start": 255.085243,
+      "end": 255.495243,
+      "take": 6
+    },
+    {
+      "index": 734,
+      "text": "into",
+      "start": 255.495243,
+      "end": 255.675243,
+      "take": 6
+    },
+    {
+      "index": 735,
+      "text": "the",
+      "start": 255.675243,
+      "end": 255.745243,
+      "take": 6
+    },
+    {
+      "index": 736,
+      "text": "much",
+      "start": 255.745243,
+      "end": 256.025243,
+      "take": 6
+    },
+    {
+      "index": 737,
+      "text": "larger",
+      "start": 256.025243,
+      "end": 256.385243,
+      "take": 6
+    },
+    {
+      "index": 738,
+      "text": "southern",
+      "start": 256.385243,
+      "end": 256.715243,
+      "take": 6
+    },
+    {
+      "index": 739,
+      "text": "basin.",
+      "start": 256.715243,
+      "end": 257.105243,
+      "take": 6
+    },
+    {
+      "index": 740,
+      "text": "And",
+      "start": 257.395243,
+      "end": 257.545243,
+      "take": 6
+    },
+    {
+      "index": 741,
+      "text": "this",
+      "start": 257.545243,
+      "end": 257.735243,
+      "take": 6
+    },
+    {
+      "index": 742,
+      "text": "time,",
+      "start": 257.735243,
+      "end": 257.995243,
+      "take": 6
+    },
+    {
+      "index": 743,
+      "text": "the",
+      "start": 258.265243,
+      "end": 258.355243,
+      "take": 6
+    },
+    {
+      "index": 744,
+      "text": "plan",
+      "start": 258.355243,
+      "end": 258.755243,
+      "take": 6
+    },
+    {
+      "index": 745,
+      "text": "actually",
+      "start": 258.755243,
+      "end": 259.235243,
+      "take": 6
+    },
+    {
+      "index": 746,
+      "text": "worked.",
+      "start": 259.235243,
+      "end": 259.645243,
+      "take": 6
+    },
+    {
+      "index": 747,
+      "text": "Water",
+      "start": 260.176718,
+      "end": 260.476718,
+      "take": 7
+    },
+    {
+      "index": 748,
+      "text": "levels",
+      "start": 260.476718,
+      "end": 260.846718,
+      "take": 7
+    },
+    {
+      "index": 749,
+      "text": "rose",
+      "start": 260.846718,
+      "end": 261.306718,
+      "take": 7
+    },
+    {
+      "index": 750,
+      "text": "in",
+      "start": 261.306718,
+      "end": 261.386718,
+      "take": 7
+    },
+    {
+      "index": 751,
+      "text": "the",
+      "start": 261.386718,
+      "end": 261.456718,
+      "take": 7
+    },
+    {
+      "index": 752,
+      "text": "North",
+      "start": 261.456718,
+      "end": 261.746718,
+      "take": 7
+    },
+    {
+      "index": 753,
+      "text": "Aral",
+      "start": 261.746718,
+      "end": 262.016718,
+      "take": 7
+    },
+    {
+      "index": 754,
+      "text": "Sea.",
+      "start": 262.016718,
+      "end": 262.346718,
+      "take": 7
+    },
+    {
+      "index": 755,
+      "text": "Salinity",
+      "start": 262.646718,
+      "end": 263.116718,
+      "take": 7
+    },
+    {
+      "index": 756,
+      "text": "fell.",
+      "start": 263.116718,
+      "end": 263.536718,
+      "take": 7
+    },
+    {
+      "index": 757,
+      "text": "Fish",
+      "start": 263.806718,
+      "end": 264.126718,
+      "take": 7
+    },
+    {
+      "index": 758,
+      "text": "began",
+      "start": 264.126718,
+      "end": 264.426718,
+      "take": 7
+    },
+    {
+      "index": 759,
+      "text": "returning,",
+      "start": 264.426718,
+      "end": 264.896718,
+      "take": 7
+    },
+    {
+      "index": 760,
+      "text": "and",
+      "start": 265.126718,
+      "end": 265.266718,
+      "take": 7
+    },
+    {
+      "index": 761,
+      "text": "parts",
+      "start": 265.266718,
+      "end": 265.576718,
+      "take": 7
+    },
+    {
+      "index": 762,
+      "text": "of",
+      "start": 265.576718,
+      "end": 265.636718,
+      "take": 7
+    },
+    {
+      "index": 763,
+      "text": "the",
+      "start": 265.636718,
+      "end": 265.716718,
+      "take": 7
+    },
+    {
+      "index": 764,
+      "text": "fishing",
+      "start": 265.716718,
+      "end": 266.046718,
+      "take": 7
+    },
+    {
+      "index": 765,
+      "text": "industry",
+      "start": 266.046718,
+      "end": 266.426718,
+      "take": 7
+    },
+    {
+      "index": 766,
+      "text": "recovered.",
+      "start": 266.426718,
+      "end": 266.896718,
+      "take": 7
+    },
+    {
+      "index": 767,
+      "text": "It",
+      "start": 267.226718,
+      "end": 267.326718,
+      "take": 7
+    },
+    {
+      "index": 768,
+      "text": "wasn't",
+      "start": 267.326718,
+      "end": 267.636718,
+      "take": 7
+    },
+    {
+      "index": 769,
+      "text": "a",
+      "start": 267.636718,
+      "end": 267.676718,
+      "take": 7
+    },
+    {
+      "index": 770,
+      "text": "full",
+      "start": 267.676718,
+      "end": 267.956718,
+      "take": 7
+    },
+    {
+      "index": 771,
+      "text": "restoration.",
+      "start": 267.956718,
+      "end": 268.636718,
+      "take": 7
+    },
+    {
+      "index": 772,
+      "text": "The",
+      "start": 268.936718,
+      "end": 269.026718,
+      "take": 7
+    },
+    {
+      "index": 773,
+      "text": "southern",
+      "start": 269.026718,
+      "end": 269.406718,
+      "take": 7
+    },
+    {
+      "index": 774,
+      "text": "Aral",
+      "start": 269.406718,
+      "end": 269.696718,
+      "take": 7
+    },
+    {
+      "index": 775,
+      "text": "Sea",
+      "start": 269.696718,
+      "end": 269.976718,
+      "take": 7
+    },
+    {
+      "index": 776,
+      "text": "remained",
+      "start": 269.976718,
+      "end": 270.356718,
+      "take": 7
+    },
+    {
+      "index": 777,
+      "text": "devastated,",
+      "start": 270.356718,
+      "end": 270.936718,
+      "take": 7
+    },
+    {
+      "index": 778,
+      "text": "and",
+      "start": 271.196718,
+      "end": 271.346718,
+      "take": 7
+    },
+    {
+      "index": 779,
+      "text": "much",
+      "start": 271.346718,
+      "end": 271.576718,
+      "take": 7
+    },
+    {
+      "index": 780,
+      "text": "of",
+      "start": 271.576718,
+      "end": 271.646718,
+      "take": 7
+    },
+    {
+      "index": 781,
+      "text": "its",
+      "start": 271.646718,
+      "end": 271.796718,
+      "take": 7
+    },
+    {
+      "index": 782,
+      "text": "former",
+      "start": 271.796718,
+      "end": 272.066718,
+      "take": 7
+    },
+    {
+      "index": 783,
+      "text": "seabed",
+      "start": 272.066718,
+      "end": 272.506718,
+      "take": 7
+    },
+    {
+      "index": 784,
+      "text": "was",
+      "start": 272.506718,
+      "end": 272.656718,
+      "take": 7
+    },
+    {
+      "index": 785,
+      "text": "still",
+      "start": 272.656718,
+      "end": 272.956718,
+      "take": 7
+    },
+    {
+      "index": 786,
+      "text": "desert.",
+      "start": 272.956718,
+      "end": 273.346718,
+      "take": 7
+    },
+    {
+      "index": 787,
+      "text": "But",
+      "start": 273.566718,
+      "end": 273.706718,
+      "take": 7
+    },
+    {
+      "index": 788,
+      "text": "it",
+      "start": 273.706718,
+      "end": 273.796718,
+      "take": 7
+    },
+    {
+      "index": 789,
+      "text": "proved",
+      "start": 273.796718,
+      "end": 274.186718,
+      "take": 7
+    },
+    {
+      "index": 790,
+      "text": "that",
+      "start": 274.186718,
+      "end": 274.486718,
+      "take": 7
+    },
+    {
+      "index": 791,
+      "text": "at",
+      "start": 274.486718,
+      "end": 274.556718,
+      "take": 7
+    },
+    {
+      "index": 792,
+      "text": "least",
+      "start": 274.556718,
+      "end": 274.786718,
+      "take": 7
+    },
+    {
+      "index": 793,
+      "text": "one",
+      "start": 274.786718,
+      "end": 274.996718,
+      "take": 7
+    },
+    {
+      "index": 794,
+      "text": "part",
+      "start": 274.996718,
+      "end": 275.316718,
+      "take": 7
+    },
+    {
+      "index": 795,
+      "text": "of",
+      "start": 275.316718,
+      "end": 275.396718,
+      "take": 7
+    },
+    {
+      "index": 796,
+      "text": "the",
+      "start": 275.396718,
+      "end": 275.486718,
+      "take": 7
+    },
+    {
+      "index": 797,
+      "text": "disaster",
+      "start": 275.486718,
+      "end": 275.996718,
+      "take": 7
+    },
+    {
+      "index": 798,
+      "text": "could",
+      "start": 275.996718,
+      "end": 276.196718,
+      "take": 7
+    },
+    {
+      "index": 799,
+      "text": "be",
+      "start": 276.196718,
+      "end": 276.356718,
+      "take": 7
+    },
+    {
+      "index": 800,
+      "text": "reversed.",
+      "start": 276.356718,
+      "end": 276.876718,
+      "take": 7
+    },
+    {
+      "index": 801,
+      "text": "Today,",
+      "start": 277.136718,
+      "end": 277.576718,
+      "take": 7
+    },
+    {
+      "index": 802,
+      "text": "the",
+      "start": 277.756718,
+      "end": 277.906718,
+      "take": 7
+    },
+    {
+      "index": 803,
+      "text": "Aral",
+      "start": 277.906718,
+      "end": 278.206718,
+      "take": 7
+    },
+    {
+      "index": 804,
+      "text": "Sea",
+      "start": 278.206718,
+      "end": 278.636718,
+      "take": 7
+    },
+    {
+      "index": 805,
+      "text": "is",
+      "start": 278.636718,
+      "end": 278.756718,
+      "take": 7
+    },
+    {
+      "index": 806,
+      "text": "a",
+      "start": 278.756718,
+      "end": 278.796718,
+      "take": 7
+    },
+    {
+      "index": 807,
+      "text": "warning",
+      "start": 278.796718,
+      "end": 279.186718,
+      "take": 7
+    },
+    {
+      "index": 808,
+      "text": "visible",
+      "start": 279.186718,
+      "end": 279.786718,
+      "take": 7
+    },
+    {
+      "index": 809,
+      "text": "even",
+      "start": 279.786718,
+      "end": 280.106718,
+      "take": 7
+    },
+    {
+      "index": 810,
+      "text": "from",
+      "start": 280.106718,
+      "end": 280.276718,
+      "take": 7
+    },
+    {
+      "index": 811,
+      "text": "space.",
+      "start": 280.276718,
+      "end": 280.816718,
+      "take": 7
+    },
+    {
+      "index": 812,
+      "text": "A",
+      "start": 281.146718,
+      "end": 281.216718,
+      "take": 7
+    },
+    {
+      "index": 813,
+      "text": "place",
+      "start": 281.216718,
+      "end": 281.526718,
+      "take": 7
+    },
+    {
+      "index": 814,
+      "text": "where",
+      "start": 281.526718,
+      "end": 281.676718,
+      "take": 7
+    },
+    {
+      "index": 815,
+      "text": "a",
+      "start": 281.676718,
+      "end": 281.716718,
+      "take": 7
+    },
+    {
+      "index": 816,
+      "text": "giant",
+      "start": 281.716718,
+      "end": 282.106718,
+      "take": 7
+    },
+    {
+      "index": 817,
+      "text": "lake",
+      "start": 282.106718,
+      "end": 282.406718,
+      "take": 7
+    },
+    {
+      "index": 818,
+      "text": "was",
+      "start": 282.406718,
+      "end": 282.526718,
+      "take": 7
+    },
+    {
+      "index": 819,
+      "text": "slowly",
+      "start": 282.526718,
+      "end": 282.906718,
+      "take": 7
+    },
+    {
+      "index": 820,
+      "text": "sacrificed",
+      "start": 282.906718,
+      "end": 283.716718,
+      "take": 7
+    },
+    {
+      "index": 821,
+      "text": "to",
+      "start": 283.716718,
+      "end": 283.826718,
+      "take": 7
+    },
+    {
+      "index": 822,
+      "text": "grow",
+      "start": 283.826718,
+      "end": 284.026718,
+      "take": 7
+    },
+    {
+      "index": 823,
+      "text": "crops",
+      "start": 284.026718,
+      "end": 284.416718,
+      "take": 7
+    },
+    {
+      "index": 824,
+      "text": "in",
+      "start": 284.416718,
+      "end": 284.486718,
+      "take": 7
+    },
+    {
+      "index": 825,
+      "text": "the",
+      "start": 284.486718,
+      "end": 284.556718,
+      "take": 7
+    },
+    {
+      "index": 826,
+      "text": "desert.",
+      "start": 284.556718,
+      "end": 284.926718,
+      "take": 7
+    },
+    {
+      "index": 827,
+      "text": "And",
+      "start": 285.836718,
+      "end": 285.946718,
+      "take": 7
+    },
+    {
+      "index": 828,
+      "text": "the",
+      "start": 285.946718,
+      "end": 286.006718,
+      "take": 7
+    },
+    {
+      "index": 829,
+      "text": "strangest",
+      "start": 286.006718,
+      "end": 286.416718,
+      "take": 7
+    },
+    {
+      "index": 830,
+      "text": "part?",
+      "start": 286.416718,
+      "end": 286.646718,
+      "take": 7
+    },
+    {
+      "index": 831,
+      "text": "Nobody",
+      "start": 286.966718,
+      "end": 287.386718,
+      "take": 7
+    },
+    {
+      "index": 832,
+      "text": "needed",
+      "start": 287.386718,
+      "end": 287.716718,
+      "take": 7
+    },
+    {
+      "index": 833,
+      "text": "to",
+      "start": 287.716718,
+      "end": 287.806718,
+      "take": 7
+    },
+    {
+      "index": 834,
+      "text": "drain",
+      "start": 287.806718,
+      "end": 288.086718,
+      "take": 7
+    },
+    {
+      "index": 835,
+      "text": "the",
+      "start": 288.086718,
+      "end": 288.166718,
+      "take": 7
+    },
+    {
+      "index": 836,
+      "text": "sea",
+      "start": 288.166718,
+      "end": 288.436718,
+      "take": 7
+    },
+    {
+      "index": 837,
+      "text": "with",
+      "start": 288.436718,
+      "end": 288.606718,
+      "take": 7
+    },
+    {
+      "index": 838,
+      "text": "a",
+      "start": 288.606718,
+      "end": 288.646718,
+      "take": 7
+    },
+    {
+      "index": 839,
+      "text": "giant",
+      "start": 288.646718,
+      "end": 289.036718,
+      "take": 7
+    },
+    {
+      "index": 840,
+      "text": "machine.",
+      "start": 289.036718,
+      "end": 289.486718,
+      "take": 7
+    },
+    {
+      "index": 841,
+      "text": "Nobody",
+      "start": 289.726718,
+      "end": 290.186718,
+      "take": 7
+    },
+    {
+      "index": 842,
+      "text": "needed",
+      "start": 290.186718,
+      "end": 290.446718,
+      "take": 7
+    },
+    {
+      "index": 843,
+      "text": "to",
+      "start": 290.446718,
+      "end": 290.536718,
+      "take": 7
+    },
+    {
+      "index": 844,
+      "text": "destroy",
+      "start": 290.536718,
+      "end": 290.936718,
+      "take": 7
+    },
+    {
+      "index": 845,
+      "text": "it",
+      "start": 290.936718,
+      "end": 291.056718,
+      "take": 7
+    },
+    {
+      "index": 846,
+      "text": "with",
+      "start": 291.056718,
+      "end": 291.206718,
+      "take": 7
+    },
+    {
+      "index": 847,
+      "text": "explosives.",
+      "start": 291.206718,
+      "end": 291.856718,
+      "take": 7
+    },
+    {
+      "index": 848,
+      "text": "All",
+      "start": 292.106718,
+      "end": 292.376718,
+      "take": 7
+    },
+    {
+      "index": 849,
+      "text": "it",
+      "start": 292.376718,
+      "end": 292.466718,
+      "take": 7
+    },
+    {
+      "index": 850,
+      "text": "took",
+      "start": 292.466718,
+      "end": 292.946718,
+      "take": 7
+    },
+    {
+      "index": 851,
+      "text": "was",
+      "start": 292.946718,
+      "end": 293.126718,
+      "take": 7
+    },
+    {
+      "index": 852,
+      "text": "diverting",
+      "start": 293.126718,
+      "end": 293.566718,
+      "take": 7
+    },
+    {
+      "index": 853,
+      "text": "the",
+      "start": 293.566718,
+      "end": 293.636718,
+      "take": 7
+    },
+    {
+      "index": 854,
+      "text": "rivers",
+      "start": 293.636718,
+      "end": 294.106718,
+      "take": 7
+    },
+    {
+      "index": 855,
+      "text": "that",
+      "start": 294.106718,
+      "end": 294.336718,
+      "take": 7
+    },
+    {
+      "index": 856,
+      "text": "kept",
+      "start": 294.336718,
+      "end": 294.606718,
+      "take": 7
+    },
+    {
+      "index": 857,
+      "text": "it",
+      "start": 294.606718,
+      "end": 294.666718,
+      "take": 7
+    },
+    {
+      "index": 858,
+      "text": "alive.",
+      "start": 294.666718,
+      "end": 295.056718,
+      "take": 7
+    },
+    {
+      "index": 859,
+      "text": "The",
+      "start": 295.326718,
+      "end": 295.416718,
+      "take": 7
+    },
+    {
+      "index": 860,
+      "text": "water",
+      "start": 295.416718,
+      "end": 295.746718,
+      "take": 7
+    },
+    {
+      "index": 861,
+      "text": "didn't",
+      "start": 295.746718,
+      "end": 296.016718,
+      "take": 7
+    },
+    {
+      "index": 862,
+      "text": "vanish",
+      "start": 296.016718,
+      "end": 296.456718,
+      "take": 7
+    },
+    {
+      "index": 863,
+      "text": "overnight.",
+      "start": 296.456718,
+      "end": 297.006718,
+      "take": 7
+    },
+    {
+      "index": 864,
+      "text": "It",
+      "start": 297.226718,
+      "end": 297.356718,
+      "take": 7
+    },
+    {
+      "index": 865,
+      "text": "disappeared",
+      "start": 297.356718,
+      "end": 297.936718,
+      "take": 7
+    },
+    {
+      "index": 866,
+      "text": "one",
+      "start": 297.936718,
+      "end": 298.246718,
+      "take": 7
+    },
+    {
+      "index": 867,
+      "text": "canal,",
+      "start": 298.246718,
+      "end": 298.696718,
+      "take": 7
+    },
+    {
+      "index": 868,
+      "text": "one",
+      "start": 298.906718,
+      "end": 299.156718,
+      "take": 7
+    },
+    {
+      "index": 869,
+      "text": "irrigation",
+      "start": 299.156718,
+      "end": 299.776718,
+      "take": 7
+    },
+    {
+      "index": 870,
+      "text": "project,",
+      "start": 299.776718,
+      "end": 300.326718,
+      "take": 7
+    },
+    {
+      "index": 871,
+      "text": "and",
+      "start": 300.926718,
+      "end": 301.296718,
+      "take": 7
+    },
+    {
+      "index": 872,
+      "text": "one",
+      "start": 301.776718,
+      "end": 302.016718,
+      "take": 7
+    },
+    {
+      "index": 873,
+      "text": "year",
+      "start": 302.016718,
+      "end": 302.366718,
+      "take": 7
+    },
+    {
+      "index": 874,
+      "text": "at",
+      "start": 302.366718,
+      "end": 302.596718,
+      "take": 7
+    },
+    {
+      "index": 875,
+      "text": "a",
+      "start": 302.596718,
+      "end": 302.656718,
+      "take": 7
+    },
+    {
+      "index": 876,
+      "text": "time.",
+      "start": 302.656718,
+      "end": 302.996718,
+      "take": 7
+    },
+    {
+      "index": 877,
+      "text": "Until",
+      "start": 304.926718,
+      "end": 305.236718,
+      "take": 7
+    },
+    {
+      "index": 878,
+      "text": "one",
+      "start": 305.236718,
+      "end": 305.426718,
+      "take": 7
+    },
+    {
+      "index": 879,
+      "text": "day,",
+      "start": 305.426718,
+      "end": 305.646718,
+      "take": 7
+    },
+    {
+      "index": 880,
+      "text": "ships",
+      "start": 305.866718,
+      "end": 306.166718,
+      "take": 7
+    },
+    {
+      "index": 881,
+      "text": "were",
+      "start": 306.166718,
+      "end": 306.296718,
+      "take": 7
+    },
+    {
+      "index": 882,
+      "text": "left",
+      "start": 306.296718,
+      "end": 306.536718,
+      "take": 7
+    },
+    {
+      "index": 883,
+      "text": "stranded",
+      "start": 306.536718,
+      "end": 307.196718,
+      "take": 7
+    },
+    {
+      "index": 884,
+      "text": "in",
+      "start": 307.196718,
+      "end": 307.276718,
+      "take": 7
+    },
+    {
+      "index": 885,
+      "text": "the",
+      "start": 307.276718,
+      "end": 307.346718,
+      "take": 7
+    },
+    {
+      "index": 886,
+      "text": "desert.",
+      "start": 307.346718,
+      "end": 307.766718,
+      "take": 7
+    },
+    {
+      "index": 887,
+      "text": "And",
+      "start": 308.026718,
+      "end": 308.196718,
+      "take": 7
+    },
+    {
+      "index": 888,
+      "text": "a",
+      "start": 308.196718,
+      "end": 308.266718,
+      "take": 7
+    },
+    {
+      "index": 889,
+      "text": "sea",
+      "start": 308.266718,
+      "end": 308.776718,
+      "take": 7
+    },
+    {
+      "index": 890,
+      "text": "became",
+      "start": 308.776718,
+      "end": 309.286718,
+      "take": 7
+    },
+    {
+      "index": 891,
+      "text": "a",
+      "start": 309.286718,
+      "end": 309.336718,
+      "take": 7
+    },
+    {
+      "index": 892,
+      "text": "memory.",
+      "start": 309.336718,
+      "end": 309.786718,
+      "take": 7
+    }
+  ],
+  "captions": [
+    {
+      "index": 0,
+      "start": 0.401667,
+      "end": 2.191667,
+      "wordStart": 0,
+      "wordEnd": 8,
+      "text": "A fishing boat is sitting in the middle",
+      "displayEnd": 2.191667
+    },
+    {
+      "index": 1,
+      "start": 2.191667,
+      "end": 2.701667,
+      "wordStart": 8,
+      "wordEnd": 11,
+      "text": "of a desert.",
+      "displayEnd": 2.901667
+    },
+    {
+      "index": 2,
+      "start": 3.001667,
+      "end": 3.251667,
+      "wordStart": 11,
+      "wordEnd": 12,
+      "text": "Not",
+      "displayEnd": 3.451667
+    },
+    {
+      "index": 3,
+      "start": 3.871667,
+      "end": 4.651667,
+      "wordStart": 12,
+      "wordEnd": 15,
+      "text": "beside a beach.",
+      "displayEnd": 4.851667
+    },
+    {
+      "index": 4,
+      "start": 4.921667,
+      "end": 6.311667,
+      "wordStart": 15,
+      "wordEnd": 20,
+      "text": "Not in a dried-up river.",
+      "displayEnd": 6.511667
+    },
+    {
+      "index": 5,
+      "start": 6.571667,
+      "end": 8.431667,
+      "wordStart": 20,
+      "wordEnd": 28,
+      "text": "In the middle of a desert, surrounded by",
+      "displayEnd": 8.431667
+    },
+    {
+      "index": 6,
+      "start": 8.431667,
+      "end": 9.951667,
+      "wordStart": 28,
+      "wordEnd": 31,
+      "text": "sand for miles.",
+      "displayEnd": 10.151667
+    },
+    {
+      "index": 7,
+      "start": 10.201667,
+      "end": 11.321667,
+      "wordStart": 31,
+      "wordEnd": 35,
+      "text": "And it's not alone.",
+      "displayEnd": 11.521667
+    },
+    {
+      "index": 8,
+      "start": 11.521667,
+      "end": 13.431667,
+      "wordStart": 35,
+      "wordEnd": 43,
+      "text": "Hundreds of ships are scattered across what used",
+      "displayEnd": 13.431667
+    },
+    {
+      "index": 9,
+      "start": 13.431667,
+      "end": 14.871667,
+      "wordStart": 43,
+      "wordEnd": 51,
+      "text": "to be the bottom of a giant sea.",
+      "displayEnd": 15.071667
+    },
+    {
+      "index": 10,
+      "start": 15.101667,
+      "end": 15.801667,
+      "wordStart": 51,
+      "wordEnd": 54,
+      "text": "Some are rusting.",
+      "displayEnd": 16.001667
+    },
+    {
+      "index": 11,
+      "start": 16.021667,
+      "end": 17.061667,
+      "wordStart": 54,
+      "wordEnd": 57,
+      "text": "Some are half-buried.",
+      "displayEnd": 17.261667
+    },
+    {
+      "index": 12,
+      "start": 17.261667,
+      "end": 19.471667,
+      "wordStart": 57,
+      "wordEnd": 65,
+      "text": "And some look as if they were abandoned",
+      "displayEnd": 19.671667
+    },
+    {
+      "index": 13,
+      "start": 19.691667,
+      "end": 20.781667,
+      "wordStart": 65,
+      "wordEnd": 71,
+      "text": "in the middle of a voyage.",
+      "displayEnd": 20.981667
+    },
+    {
+      "index": 14,
+      "start": 21.081667,
+      "end": 22.511667,
+      "wordStart": 71,
+      "wordEnd": 76,
+      "text": "But here's the terrifying part.",
+      "displayEnd": 22.711667
+    },
+    {
+      "index": 15,
+      "start": 22.791667,
+      "end": 25.171667,
+      "wordStart": 76,
+      "wordEnd": 84,
+      "text": "This sea didn't disappear because of an asteroid,",
+      "displayEnd": 25.301667
+    },
+    {
+      "index": 16,
+      "start": 25.301667,
+      "end": 27.971667,
+      "wordStart": 84,
+      "wordEnd": 91,
+      "text": "an earthquake, or some mysterious natural disaster.",
+      "displayEnd": 28.171667
+    },
+    {
+      "index": 17,
+      "start": 28.301667,
+      "end": 30.971667,
+      "wordStart": 91,
+      "wordEnd": 99,
+      "text": "It disappeared because people diverted the rivers that",
+      "displayEnd": 30.971667
+    },
+    {
+      "index": 18,
+      "start": 30.971667,
+      "end": 31.751667,
+      "wordStart": 99,
+      "wordEnd": 102,
+      "text": "kept it alive.",
+      "displayEnd": 31.951667
+    },
+    {
+      "index": 19,
+      "start": 32.621667,
+      "end": 34.441667,
+      "wordStart": 102,
+      "wordEnd": 110,
+      "text": "And the place where this happened was once",
+      "displayEnd": 34.441667
+    },
+    {
+      "index": 20,
+      "start": 34.441667,
+      "end": 36.241667,
+      "wordStart": 110,
+      "wordEnd": 118,
+      "text": "home to one of the largest lakes on",
+      "displayEnd": 36.241667
+    },
+    {
+      "index": 21,
+      "start": 36.241667,
+      "end": 37.571667,
+      "wordStart": 118,
+      "wordEnd": 122,
+      "text": "Earth. It was called",
+      "displayEnd": 37.771667
+    },
+    {
+      "index": 22,
+      "start": 38.771667,
+      "end": 39.661667,
+      "wordStart": 122,
+      "wordEnd": 125,
+      "text": "the Aral Sea.",
+      "displayEnd": 39.861667
+    },
+    {
+      "index": 23,
+      "start": 40.083628,
+      "end": 42.813628,
+      "wordStart": 125,
+      "wordEnd": 133,
+      "text": "Back in the 1960s, the Aral Sea was",
+      "displayEnd": 42.813628
+    },
+    {
+      "index": 24,
+      "start": 42.813628,
+      "end": 46.003628,
+      "wordStart": 133,
+      "wordEnd": 141,
+      "text": "enormous. It stretched across Kazakhstan and Uzbekistan in",
+      "displayEnd": 46.003628
+    },
+    {
+      "index": 25,
+      "start": 46.003628,
+      "end": 48.833628,
+      "wordStart": 141,
+      "wordEnd": 149,
+      "text": "Central Asia and was the fourth-largest inland lake",
+      "displayEnd": 48.833628
+    },
+    {
+      "index": 26,
+      "start": 48.833628,
+      "end": 49.483628,
+      "wordStart": 149,
+      "wordEnd": 152,
+      "text": "in the world.",
+      "displayEnd": 49.683628
+    },
+    {
+      "index": 27,
+      "start": 49.773628,
+      "end": 52.693628,
+      "wordStart": 152,
+      "wordEnd": 160,
+      "text": "Its waters supported fishing towns, busy ports, and",
+      "displayEnd": 52.693628
+    },
+    {
+      "index": 28,
+      "start": 52.693628,
+      "end": 56.173628,
+      "wordStart": 160,
+      "wordEnd": 168,
+      "text": "entire communities. Around 60,000 people worked in its",
+      "displayEnd": 56.173628
+    },
+    {
+      "index": 29,
+      "start": 56.173628,
+      "end": 59.343628,
+      "wordStart": 168,
+      "wordEnd": 176,
+      "text": "fishing industry. Ships carried fish to processing factories.",
+      "displayEnd": 59.543628
+    },
+    {
+      "index": 30,
+      "start": 59.553628,
+      "end": 61.113628,
+      "wordStart": 176,
+      "wordEnd": 181,
+      "text": "Harbours were full of activity.",
+      "displayEnd": 61.313628
+    },
+    {
+      "index": 31,
+      "start": 61.373628,
+      "end": 63.193628,
+      "wordStart": 181,
+      "wordEnd": 189,
+      "text": "And for people living in this dry region,",
+      "displayEnd": 63.393628
+    },
+    {
+      "index": 32,
+      "start": 63.443628,
+      "end": 64.843628,
+      "wordStart": 189,
+      "wordEnd": 194,
+      "text": "the sea was a lifeline.",
+      "displayEnd": 65.043628
+    },
+    {
+      "index": 33,
+      "start": 65.073628,
+      "end": 67.443628,
+      "wordStart": 194,
+      "wordEnd": 202,
+      "text": "But far away from the coastline, a massive",
+      "displayEnd": 67.443628
+    },
+    {
+      "index": 34,
+      "start": 67.443628,
+      "end": 69.413628,
+      "wordStart": 202,
+      "wordEnd": 206,
+      "text": "experiment was already underway.",
+      "displayEnd": 69.613628
+    },
+    {
+      "index": 35,
+      "start": 69.663628,
+      "end": 71.493628,
+      "wordStart": 206,
+      "wordEnd": 214,
+      "text": "The Soviet Union wanted to turn the dry",
+      "displayEnd": 71.493628
+    },
+    {
+      "index": 36,
+      "start": 71.493628,
+      "end": 74.643628,
+      "wordStart": 214,
+      "wordEnd": 222,
+      "text": "lands of Central Asia into enormous agricultural fields.",
+      "displayEnd": 74.843628
+    },
+    {
+      "index": 37,
+      "start": 74.923628,
+      "end": 76.803628,
+      "wordStart": 222,
+      "wordEnd": 228,
+      "text": "And one crop was especially important.",
+      "displayEnd": 77.003628
+    },
+    {
+      "index": 38,
+      "start": 77.023628,
+      "end": 79.743628,
+      "wordStart": 228,
+      "wordEnd": 236,
+      "text": "Cotton. The plan was simple: bring water into",
+      "displayEnd": 79.743628
+    },
+    {
+      "index": 39,
+      "start": 79.743628,
+      "end": 82.193628,
+      "wordStart": 236,
+      "wordEnd": 244,
+      "text": "the desert, grow more cotton, and turn the",
+      "displayEnd": 82.193628
+    },
+    {
+      "index": 40,
+      "start": 82.193628,
+      "end": 84.493628,
+      "wordStart": 244,
+      "wordEnd": 249,
+      "text": "region into an agricultural powerhouse.",
+      "displayEnd": 84.693628
+    },
+    {
+      "index": 41,
+      "start": 84.803628,
+      "end": 85.813628,
+      "wordStart": 249,
+      "wordEnd": 254,
+      "text": "But there was one problem.",
+      "displayEnd": 86.013628
+    },
+    {
+      "index": 42,
+      "start": 86.653628,
+      "end": 88.103628,
+      "wordStart": 254,
+      "wordEnd": 258,
+      "text": "There wasn't enough water.",
+      "displayEnd": 88.303628
+    },
+    {
+      "index": 43,
+      "start": 88.594861,
+      "end": 91.244861,
+      "wordStart": 258,
+      "wordEnd": 266,
+      "text": "So engineers began redirecting the two great rivers",
+      "displayEnd": 91.244861
+    },
+    {
+      "index": 44,
+      "start": 91.244861,
+      "end": 93.424861,
+      "wordStart": 266,
+      "wordEnd": 274,
+      "text": "that fed the Aral Sea: the Amu Darya",
+      "displayEnd": 93.624861
+    },
+    {
+      "index": 45,
+      "start": 93.664861,
+      "end": 94.544861,
+      "wordStart": 274,
+      "wordEnd": 278,
+      "text": "and the Syr Darya.",
+      "displayEnd": 94.744861
+    },
+    {
+      "index": 46,
+      "start": 94.874861,
+      "end": 98.234861,
+      "wordStart": 278,
+      "wordEnd": 286,
+      "text": "They built canals, dams, and irrigation systems, sending",
+      "displayEnd": 98.234861
+    },
+    {
+      "index": 47,
+      "start": 98.234861,
+      "end": 101.014861,
+      "wordStart": 286,
+      "wordEnd": 294,
+      "text": "enormous amounts of river water toward farmland instead",
+      "displayEnd": 101.014861
+    },
+    {
+      "index": 48,
+      "start": 101.014861,
+      "end": 101.514861,
+      "wordStart": 294,
+      "wordEnd": 297,
+      "text": "of the lake.",
+      "displayEnd": 101.714861
+    },
+    {
+      "index": 49,
+      "start": 101.774861,
+      "end": 103.574861,
+      "wordStart": 297,
+      "wordEnd": 304,
+      "text": "At first, the plan seemed to work.",
+      "displayEnd": 103.774861
+    },
+    {
+      "index": 50,
+      "start": 103.844861,
+      "end": 105.654861,
+      "wordStart": 304,
+      "wordEnd": 309,
+      "text": "The desert began producing crops.",
+      "displayEnd": 105.854861
+    },
+    {
+      "index": 51,
+      "start": 105.944861,
+      "end": 107.934861,
+      "wordStart": 309,
+      "wordEnd": 317,
+      "text": "But something was happening at the other end",
+      "displayEnd": 107.934861
+    },
+    {
+      "index": 52,
+      "start": 107.934861,
+      "end": 108.524861,
+      "wordStart": 317,
+      "wordEnd": 320,
+      "text": "of the system.",
+      "displayEnd": 108.724861
+    },
+    {
+      "index": 53,
+      "start": 108.784861,
+      "end": 111.034861,
+      "wordStart": 320,
+      "wordEnd": 328,
+      "text": "The Aral Sea was no longer receiving the",
+      "displayEnd": 111.034861
+    },
+    {
+      "index": 54,
+      "start": 111.034861,
+      "end": 111.854861,
+      "wordStart": 328,
+      "wordEnd": 331,
+      "text": "water it needed.",
+      "displayEnd": 112.054861
+    },
+    {
+      "index": 55,
+      "start": 112.094861,
+      "end": 113.844861,
+      "wordStart": 331,
+      "wordEnd": 339,
+      "text": "And because it was surrounded by dry land,",
+      "displayEnd": 114.044861
+    },
+    {
+      "index": 56,
+      "start": 114.044861,
+      "end": 115.694861,
+      "wordStart": 339,
+      "wordEnd": 343,
+      "text": "water was constantly evaporating.",
+      "displayEnd": 115.894861
+    },
+    {
+      "index": 57,
+      "start": 116.004861,
+      "end": 118.234861,
+      "wordStart": 343,
+      "wordEnd": 351,
+      "text": "Normally, the rivers replaced what the sun took",
+      "displayEnd": 118.234861
+    },
+    {
+      "index": 58,
+      "start": 118.234861,
+      "end": 118.574861,
+      "wordStart": 351,
+      "wordEnd": 352,
+      "text": "away.",
+      "displayEnd": 118.774861
+    },
+    {
+      "index": 59,
+      "start": 119.404861,
+      "end": 122.114861,
+      "wordStart": 352,
+      "wordEnd": 358,
+      "text": "Now, the rivers were being diverted.",
+      "displayEnd": 122.314861
+    },
+    {
+      "index": 60,
+      "start": 122.414861,
+      "end": 124.064861,
+      "wordStart": 358,
+      "wordEnd": 363,
+      "text": "The sea was losing water",
+      "displayEnd": 124.264861
+    },
+    {
+      "index": 61,
+      "start": 124.574861,
+      "end": 126.324861,
+      "wordStart": 363,
+      "wordEnd": 368,
+      "text": "faster than it could recover.",
+      "displayEnd": 126.524861
+    },
+    {
+      "index": 62,
+      "start": 126.574861,
+      "end": 129.264861,
+      "wordStart": 368,
+      "wordEnd": 375,
+      "text": "And slowly, the shoreline began moving backwards.",
+      "displayEnd": 129.464861
+    },
+    {
+      "index": 63,
+      "start": 129.534861,
+      "end": 131.554861,
+      "wordStart": 375,
+      "wordEnd": 382,
+      "text": "At first, it was easy to ignore.",
+      "displayEnd": 131.754861
+    },
+    {
+      "index": 64,
+      "start": 131.854861,
+      "end": 133.554861,
+      "wordStart": 382,
+      "wordEnd": 390,
+      "text": "A fishing boat had to travel a little",
+      "displayEnd": 133.554861
+    },
+    {
+      "index": 65,
+      "start": 133.554861,
+      "end": 134.724861,
+      "wordStart": 390,
+      "wordEnd": 395,
+      "text": "farther to reach the water.",
+      "displayEnd": 134.924861
+    },
+    {
+      "index": 66,
+      "start": 134.974861,
+      "end": 136.724861,
+      "wordStart": 395,
+      "wordEnd": 401,
+      "text": "Then the harbour became too shallow.",
+      "displayEnd": 136.924861
+    },
+    {
+      "index": 67,
+      "start": 136.974861,
+      "end": 138.684861,
+      "wordStart": 401,
+      "wordEnd": 408,
+      "text": "Then the boats couldn't leave at all.",
+      "displayEnd": 138.884861
+    },
+    {
+      "index": 68,
+      "start": 139.062327,
+      "end": 140.722327,
+      "wordStart": 408,
+      "wordEnd": 413,
+      "text": "But the water kept retreating.",
+      "displayEnd": 140.922327
+    },
+    {
+      "index": 69,
+      "start": 141.002327,
+      "end": 143.392327,
+      "wordStart": 413,
+      "wordEnd": 421,
+      "text": "By the late 1970s, the fishing catch had",
+      "displayEnd": 143.392327
+    },
+    {
+      "index": 70,
+      "start": 143.392327,
+      "end": 146.522327,
+      "wordStart": 421,
+      "wordEnd": 429,
+      "text": "collapsed. By the early 1980s, the commercial fishing",
+      "displayEnd": 146.522327
+    },
+    {
+      "index": 71,
+      "start": 146.522327,
+      "end": 148.412327,
+      "wordStart": 429,
+      "wordEnd": 433,
+      "text": "industry had effectively disappeared.",
+      "displayEnd": 148.612327
+    },
+    {
+      "index": 72,
+      "start": 149.252327,
+      "end": 151.972327,
+      "wordStart": 433,
+      "wordEnd": 441,
+      "text": "Imagine being a fisherman whose workplace is slowly",
+      "displayEnd": 151.972327
+    },
+    {
+      "index": 73,
+      "start": 151.972327,
+      "end": 152.972327,
+      "wordStart": 441,
+      "wordEnd": 445,
+      "text": "moving away from him.",
+      "displayEnd": 153.172327
+    },
+    {
+      "index": 74,
+      "start": 153.262327,
+      "end": 153.852327,
+      "wordStart": 445,
+      "wordEnd": 447,
+      "text": "One year,",
+      "displayEnd": 154.052327
+    },
+    {
+      "index": 75,
+      "start": 154.392327,
+      "end": 156.042327,
+      "wordStart": 447,
+      "wordEnd": 454,
+      "text": "your boat is floating beside the harbour.",
+      "displayEnd": 156.242327
+    },
+    {
+      "index": 76,
+      "start": 156.342327,
+      "end": 157.372327,
+      "wordStart": 454,
+      "wordEnd": 458,
+      "text": "A few years later,",
+      "displayEnd": 157.572327
+    },
+    {
+      "index": 77,
+      "start": 158.092327,
+      "end": 160.392327,
+      "wordStart": 458,
+      "wordEnd": 463,
+      "text": "it's sitting on dry ground.",
+      "displayEnd": 160.532327
+    },
+    {
+      "index": 78,
+      "start": 160.532327,
+      "end": 162.082327,
+      "wordStart": 463,
+      "wordEnd": 470,
+      "text": "And the sea is still getting smaller.",
+      "displayEnd": 162.282327
+    },
+    {
+      "index": 79,
+      "start": 162.432327,
+      "end": 164.762327,
+      "wordStart": 470,
+      "wordEnd": 478,
+      "text": "By the late 1980s, the Aral Sea had",
+      "displayEnd": 164.762327
+    },
+    {
+      "index": 80,
+      "start": 164.762327,
+      "end": 167.352327,
+      "wordStart": 478,
+      "wordEnd": 486,
+      "text": "split into two separate bodies of water: the",
+      "displayEnd": 167.352327
+    },
+    {
+      "index": 81,
+      "start": 167.352327,
+      "end": 169.822327,
+      "wordStart": 486,
+      "wordEnd": 494,
+      "text": "North Aral Sea and the much larger South",
+      "displayEnd": 169.822327
+    },
+    {
+      "index": 82,
+      "start": 169.822327,
+      "end": 172.462327,
+      "wordStart": 494,
+      "wordEnd": 502,
+      "text": "Aral Sea. The communities around it were left",
+      "displayEnd": 172.462327
+    },
+    {
+      "index": 83,
+      "start": 172.462327,
+      "end": 174.762327,
+      "wordStart": 502,
+      "wordEnd": 510,
+      "text": "with a disaster that was becoming impossible to",
+      "displayEnd": 174.762327
+    },
+    {
+      "index": 84,
+      "start": 174.762327,
+      "end": 175.142327,
+      "wordStart": 510,
+      "wordEnd": 511,
+      "text": "hide.",
+      "displayEnd": 175.342327
+    },
+    {
+      "index": 85,
+      "start": 175.640973,
+      "end": 177.090973,
+      "wordStart": 511,
+      "wordEnd": 515,
+      "text": "Then came another problem.",
+      "displayEnd": 177.290973
+    },
+    {
+      "index": 86,
+      "start": 177.400973,
+      "end": 180.390973,
+      "wordStart": 515,
+      "wordEnd": 523,
+      "text": "As the water disappeared, it exposed the lakebed.",
+      "displayEnd": 180.590973
+    },
+    {
+      "index": 87,
+      "start": 180.690973,
+      "end": 182.860973,
+      "wordStart": 523,
+      "wordEnd": 529,
+      "text": "And this wasn't ordinary beach sand.",
+      "displayEnd": 183.060973
+    },
+    {
+      "index": 88,
+      "start": 183.070973,
+      "end": 186.020973,
+      "wordStart": 529,
+      "wordEnd": 537,
+      "text": "The exposed ground contained salt and residues of",
+      "displayEnd": 186.020973
+    },
+    {
+      "index": 89,
+      "start": 186.020973,
+      "end": 188.750973,
+      "wordStart": 537,
+      "wordEnd": 545,
+      "text": "agricultural chemicals that had entered the water over",
+      "displayEnd": 188.750973
+    },
+    {
+      "index": 90,
+      "start": 188.750973,
+      "end": 191.960973,
+      "wordStart": 545,
+      "wordEnd": 553,
+      "text": "decades. Strong winds began lifting this material into",
+      "displayEnd": 191.960973
+    },
+    {
+      "index": 91,
+      "start": 191.960973,
+      "end": 195.260973,
+      "wordStart": 553,
+      "wordEnd": 561,
+      "text": "the air, carrying dusty clouds across nearby settlements",
+      "displayEnd": 195.260973
+    },
+    {
+      "index": 92,
+      "start": 195.260973,
+      "end": 197.740973,
+      "wordStart": 561,
+      "wordEnd": 569,
+      "text": "and farmland. The sea had once helped moderate",
+      "displayEnd": 197.740973
+    },
+    {
+      "index": 93,
+      "start": 197.740973,
+      "end": 198.500973,
+      "wordStart": 569,
+      "wordEnd": 572,
+      "text": "the local climate.",
+      "displayEnd": 198.700973
+    },
+    {
+      "index": 94,
+      "start": 198.770973,
+      "end": 201.030973,
+      "wordStart": 572,
+      "wordEnd": 580,
+      "text": "Now, without that huge body of water, the",
+      "displayEnd": 201.030973
+    },
+    {
+      "index": 95,
+      "start": 201.030973,
+      "end": 203.390973,
+      "wordStart": 580,
+      "wordEnd": 585,
+      "text": "region experienced harsher temperature extremes.",
+      "displayEnd": 203.590973
+    },
+    {
+      "index": 96,
+      "start": 203.720973,
+      "end": 206.120973,
+      "wordStart": 585,
+      "wordEnd": 593,
+      "text": "The disaster was no longer just about lost",
+      "displayEnd": 206.120973
+    },
+    {
+      "index": 97,
+      "start": 206.120973,
+      "end": 208.600973,
+      "wordStart": 593,
+      "wordEnd": 601,
+      "text": "fishing boats. It was affecting the land, the",
+      "displayEnd": 208.600973
+    },
+    {
+      "index": 98,
+      "start": 208.600973,
+      "end": 211.230973,
+      "wordStart": 601,
+      "wordEnd": 609,
+      "text": "air, agriculture, and the people who lived there.",
+      "displayEnd": 211.430973
+    },
+    {
+      "index": 99,
+      "start": 211.540973,
+      "end": 213.860973,
+      "wordStart": 609,
+      "wordEnd": 617,
+      "text": "And then satellites revealed just how extreme the",
+      "displayEnd": 213.860973
+    },
+    {
+      "index": 100,
+      "start": 213.860973,
+      "end": 214.880973,
+      "wordStart": 617,
+      "wordEnd": 620,
+      "text": "damage had become.",
+      "displayEnd": 215.080973
+    },
+    {
+      "index": 101,
+      "start": 215.150973,
+      "end": 217.410973,
+      "wordStart": 620,
+      "wordEnd": 626,
+      "text": "When scientists compared images from space,",
+      "displayEnd": 217.610973
+    },
+    {
+      "index": 102,
+      "start": 217.950973,
+      "end": 219.880973,
+      "wordStart": 626,
+      "wordEnd": 630,
+      "text": "the transformation was shocking.",
+      "displayEnd": 220.080973
+    },
+    {
+      "index": 103,
+      "start": 220.305243,
+      "end": 222.445243,
+      "wordStart": 630,
+      "wordEnd": 638,
+      "text": "The blue shape that once covered a huge",
+      "displayEnd": 222.445243
+    },
+    {
+      "index": 104,
+      "start": 222.445243,
+      "end": 224.755243,
+      "wordStart": 638,
+      "wordEnd": 644,
+      "text": "area had broken into scattered patches.",
+      "displayEnd": 224.955243
+    },
+    {
+      "index": 105,
+      "start": 225.605243,
+      "end": 228.075243,
+      "wordStart": 644,
+      "wordEnd": 651,
+      "text": "And in the summer of 2014, something",
+      "displayEnd": 228.275243
+    },
+    {
+      "index": 106,
+      "start": 228.625243,
+      "end": 229.865243,
+      "wordStart": 651,
+      "wordEnd": 653,
+      "text": "extraordinary happened.",
+      "displayEnd": 230.065243
+    },
+    {
+      "index": 107,
+      "start": 230.995243,
+      "end": 232.905243,
+      "wordStart": 653,
+      "wordEnd": 661,
+      "text": "The eastern part of the South Aral Sea",
+      "displayEnd": 233.085243
+    },
+    {
+      "index": 108,
+      "start": 233.085243,
+      "end": 234.355243,
+      "wordStart": 661,
+      "wordEnd": 664,
+      "text": "completely dried up.",
+      "displayEnd": 234.355243
+    },
+    {
+      "index": 109,
+      "start": 234.355243,
+      "end": 235.795243,
+      "wordStart": 664,
+      "wordEnd": 672,
+      "text": "A section of what had once been the",
+      "displayEnd": 235.795243
+    },
+    {
+      "index": 110,
+      "start": 235.795243,
+      "end": 238.385243,
+      "wordStart": 672,
+      "wordEnd": 679,
+      "text": "fourth-largest lake on Earth had become desert.",
+      "displayEnd": 238.585243
+    },
+    {
+      "index": 111,
+      "start": 238.615243,
+      "end": 240.225243,
+      "wordStart": 679,
+      "wordEnd": 685,
+      "text": "But the story didn't end there.",
+      "displayEnd": 240.425243
+    },
+    {
+      "index": 112,
+      "start": 240.465243,
+      "end": 242.655243,
+      "wordStart": 685,
+      "wordEnd": 692,
+      "text": "In the north, Kazakhstan tried something different.",
+      "displayEnd": 242.855243
+    },
+    {
+      "index": 113,
+      "start": 242.855243,
+      "end": 245.055243,
+      "wordStart": 692,
+      "wordEnd": 700,
+      "text": "Instead of attempting to refill the entire Aral",
+      "displayEnd": 245.055243
+    },
+    {
+      "index": 114,
+      "start": 245.055243,
+      "end": 247.685243,
+      "wordStart": 700,
+      "wordEnd": 708,
+      "text": "Sea, the country focused on saving the smaller",
+      "displayEnd": 247.685243
+    },
+    {
+      "index": 115,
+      "start": 247.685243,
+      "end": 250.375243,
+      "wordStart": 708,
+      "wordEnd": 716,
+      "text": "northern section. With support from the World Bank,",
+      "displayEnd": 250.575243
+    },
+    {
+      "index": 116,
+      "start": 250.585243,
+      "end": 252.055243,
+      "wordStart": 716,
+      "wordEnd": 721,
+      "text": "it built the Kok-Aral Dam.",
+      "displayEnd": 252.255243
+    },
+    {
+      "index": 117,
+      "start": 252.255243,
+      "end": 253.945243,
+      "wordStart": 721,
+      "wordEnd": 729,
+      "text": "The idea was to stop the North Aral",
+      "displayEnd": 253.945243
+    },
+    {
+      "index": 118,
+      "start": 253.945243,
+      "end": 256.025243,
+      "wordStart": 729,
+      "wordEnd": 737,
+      "text": "Sea's water from draining away into the much",
+      "displayEnd": 256.025243
+    },
+    {
+      "index": 119,
+      "start": 256.025243,
+      "end": 257.105243,
+      "wordStart": 737,
+      "wordEnd": 740,
+      "text": "larger southern basin.",
+      "displayEnd": 257.305243
+    },
+    {
+      "index": 120,
+      "start": 257.395243,
+      "end": 259.645243,
+      "wordStart": 740,
+      "wordEnd": 747,
+      "text": "And this time, the plan actually worked.",
+      "displayEnd": 259.845243
+    },
+    {
+      "index": 121,
+      "start": 260.176718,
+      "end": 262.346718,
+      "wordStart": 747,
+      "wordEnd": 755,
+      "text": "Water levels rose in the North Aral Sea.",
+      "displayEnd": 262.546718
+    },
+    {
+      "index": 122,
+      "start": 262.646718,
+      "end": 265.636718,
+      "wordStart": 755,
+      "wordEnd": 763,
+      "text": "Salinity fell. Fish began returning, and parts of",
+      "displayEnd": 265.636718
+    },
+    {
+      "index": 123,
+      "start": 265.636718,
+      "end": 266.896718,
+      "wordStart": 763,
+      "wordEnd": 767,
+      "text": "the fishing industry recovered.",
+      "displayEnd": 267.096718
+    },
+    {
+      "index": 124,
+      "start": 267.226718,
+      "end": 268.636718,
+      "wordStart": 767,
+      "wordEnd": 772,
+      "text": "It wasn't a full restoration.",
+      "displayEnd": 268.836718
+    },
+    {
+      "index": 125,
+      "start": 268.936718,
+      "end": 271.576718,
+      "wordStart": 772,
+      "wordEnd": 780,
+      "text": "The southern Aral Sea remained devastated, and much",
+      "displayEnd": 271.576718
+    },
+    {
+      "index": 126,
+      "start": 271.576718,
+      "end": 273.346718,
+      "wordStart": 780,
+      "wordEnd": 787,
+      "text": "of its former seabed was still desert.",
+      "displayEnd": 273.546718
+    },
+    {
+      "index": 127,
+      "start": 273.566718,
+      "end": 275.316718,
+      "wordStart": 787,
+      "wordEnd": 795,
+      "text": "But it proved that at least one part",
+      "displayEnd": 275.316718
+    },
+    {
+      "index": 128,
+      "start": 275.316718,
+      "end": 276.876718,
+      "wordStart": 795,
+      "wordEnd": 801,
+      "text": "of the disaster could be reversed.",
+      "displayEnd": 277.076718
+    },
+    {
+      "index": 129,
+      "start": 277.136718,
+      "end": 279.786718,
+      "wordStart": 801,
+      "wordEnd": 809,
+      "text": "Today, the Aral Sea is a warning visible",
+      "displayEnd": 279.786718
+    },
+    {
+      "index": 130,
+      "start": 279.786718,
+      "end": 280.816718,
+      "wordStart": 809,
+      "wordEnd": 812,
+      "text": "even from space.",
+      "displayEnd": 281.016718
+    },
+    {
+      "index": 131,
+      "start": 281.146718,
+      "end": 282.906718,
+      "wordStart": 812,
+      "wordEnd": 820,
+      "text": "A place where a giant lake was slowly",
+      "displayEnd": 282.906718
+    },
+    {
+      "index": 132,
+      "start": 282.906718,
+      "end": 284.926718,
+      "wordStart": 820,
+      "wordEnd": 827,
+      "text": "sacrificed to grow crops in the desert.",
+      "displayEnd": 285.126718
+    },
+    {
+      "index": 133,
+      "start": 285.836718,
+      "end": 286.646718,
+      "wordStart": 827,
+      "wordEnd": 831,
+      "text": "And the strangest part?",
+      "displayEnd": 286.846718
+    },
+    {
+      "index": 134,
+      "start": 286.966718,
+      "end": 288.646718,
+      "wordStart": 831,
+      "wordEnd": 839,
+      "text": "Nobody needed to drain the sea with a",
+      "displayEnd": 288.646718
+    },
+    {
+      "index": 135,
+      "start": 288.646718,
+      "end": 291.206718,
+      "wordStart": 839,
+      "wordEnd": 847,
+      "text": "giant machine. Nobody needed to destroy it with",
+      "displayEnd": 291.206718
+    },
+    {
+      "index": 136,
+      "start": 291.206718,
+      "end": 294.106718,
+      "wordStart": 847,
+      "wordEnd": 855,
+      "text": "explosives. All it took was diverting the rivers",
+      "displayEnd": 294.106718
+    },
+    {
+      "index": 137,
+      "start": 294.106718,
+      "end": 295.056718,
+      "wordStart": 855,
+      "wordEnd": 859,
+      "text": "that kept it alive.",
+      "displayEnd": 295.256718
+    },
+    {
+      "index": 138,
+      "start": 295.326718,
+      "end": 297.006718,
+      "wordStart": 859,
+      "wordEnd": 864,
+      "text": "The water didn't vanish overnight.",
+      "displayEnd": 297.206718
+    },
+    {
+      "index": 139,
+      "start": 297.226718,
+      "end": 300.326718,
+      "wordStart": 864,
+      "wordEnd": 871,
+      "text": "It disappeared one canal, one irrigation project,",
+      "displayEnd": 300.526718
+    },
+    {
+      "index": 140,
+      "start": 300.926718,
+      "end": 301.296718,
+      "wordStart": 871,
+      "wordEnd": 872,
+      "text": "and",
+      "displayEnd": 301.496718
+    },
+    {
+      "index": 141,
+      "start": 301.776718,
+      "end": 302.996718,
+      "wordStart": 872,
+      "wordEnd": 877,
+      "text": "one year at a time.",
+      "displayEnd": 303.196718
+    },
+    {
+      "index": 142,
+      "start": 304.926718,
+      "end": 307.276718,
+      "wordStart": 877,
+      "wordEnd": 885,
+      "text": "Until one day, ships were left stranded in",
+      "displayEnd": 307.276718
+    },
+    {
+      "index": 143,
+      "start": 307.276718,
+      "end": 309.786718,
+      "wordStart": 885,
+      "wordEnd": 893,
+      "text": "the desert. And a sea became a memory.",
+      "displayEnd": 309.986718
+    }
+  ]
+}

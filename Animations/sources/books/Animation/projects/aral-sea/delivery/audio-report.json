@@ -1,0 +1,66 @@
+{
+  "title": "The Ocean That Suddenly Started Disappearing",
+  "voice": "voice-04",
+  "tempo": {
+    "factor": 1.2,
+    "filter": "atempo=1.2",
+    "pitchPreserved": true,
+    "originalDurationWithEditorialPauses": 372.93,
+    "source": "Seven directed original MP3 takes; originals-first assembly; one tempo pass",
+    "framePaddingSeconds": 0.01666666666665151
+  },
+  "duration": 310.7916666666667,
+  "frames": 7459,
+  "paragraphs": 76,
+  "captions": 134,
+  "editorialPauseCount": 10,
+  "nativeEmotionTagSupport": false,
+  "tagsSpoken": false,
+  "inputs": [
+    {
+      "file": "directed-original-01.mp3",
+      "sha256": "0b336fceaae804e364d4185c0e557cf10140c0a9343487c3ece403f4af7b714d"
+    },
+    {
+      "file": "directed-original-02.mp3",
+      "sha256": "2ce6f15dcccbc3ca07c5ae3823e4a45ae4b6b51071a8f16f0224a3bce3e0c2ce"
+    },
+    {
+      "file": "directed-original-03.mp3",
+      "sha256": "a0b5f6dab7d2648d8c641d864809634b5eced1c3e508d07577e4aa5a24ed3ab9"
+    },
+    {
+      "file": "directed-original-04.mp3",
+      "sha256": "488a121606d86d01282d1124673fffe907d6583f222c9fd072eb38e50f3efb57"
+    },
+    {
+      "file": "directed-original-05.mp3",
+      "sha256": "ac13e3ec0436a9581dd2a86f6c6c771a810f849cf45b4069da9e348aa9ee099a"
+    },
+    {
+      "file": "directed-original-06.mp3",
+      "sha256": "52e123be894f66b8804727152a42c5ae30e4021533cfb48d4643eabbb47ec735"
+    },
+    {
+      "file": "directed-original-07.mp3",
+      "sha256": "872e1145ce1cb4f544465578c550a2b7d692ddb974217c8a4ffca079617b4097"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "delivery/voiceover.flac",
+      "sha256": "78cd50abc230e0bfe9ad083ed8751452dd3b8bd71e87ef6e8a531c54f9327f24",
+      "bytes": 30049590
+    },
+    {
+      "file": "delivery/aral-sea-directed-voice04-1.2x.mp3",
+      "sha256": "3f63bb2e9287924eebbb6dd7141e7805098c544f22a65636a94e563a1b1d1540",
+      "bytes": 7460565
+    }
+  ],
+  "limitations": [
+    "Emotion delivery is punctuation-guided, not tag-controlled.",
+    "Caption/paragraph boundaries use measured pauses and word weights, not phonetic forced alignment.",
+    "Technical checks are not a claim of human full-length listening approval."
+  ]
+}

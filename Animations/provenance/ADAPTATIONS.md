@@ -1,0 +1,53 @@
+# Provenance and active adaptation ledger
+
+## Pinned inputs / immutable archive
+
+| Origin | Commit | Included | Excluded |
+|---|---|---:|---:|
+| `ShivAyushNITGoa/Books` | `653206fdd3e351fd42a7bbf4c3fe1ea4567dd848` | 666 text/source files | 281 media/binary assets |
+| `codewithsiddique-04/3d-video-studio` | `f26f4d7f38cf2629072e5d93bf4a867d3b57fb75` | 64 text/source files | 1 JPEG |
+
+Full relative paths, sizes, SHA256s and exclusion statuses are in `sources.json`. `npm run verify:sources` checks the exact 730-file source set, bytes/hashes and excluded-path absence. Books files came from the checked-out tracked tree at that commit; studio files came from a complete verified GitHub blob tree pinned to its commit. No repository history, dependency tree, model, archive, media or credential file is included. UTF-8 source embedded in a `.js`/HTML file remains source, not an imported standalone asset.
+
+`sources/` files are byte-identical and historical. New fixes belong in active code. Existing Books production source, frozen originals and manifests in the original checkout have not been changed.
+
+## Active code derived from Books
+
+- `engine/dimensional/{actor,motion,geometry,math}.js`: extracted from `Animation/projects/aral-sea/{cast,engine}/`. Updated relative imports, moved the seating constants out of project-world code, and changed geometry to import root npm `three` instead of vendored r170.
+- `engine/dimensional/constants.js`: exact seating proportions isolated from Aral `world/common.js`.
+- `engine/dimensional/math.js`: strengthened degenerate two-bone IK forward/pole fallbacks for coincident endpoints and parallel poles; regression tests verify finite results and segment lengths.
+- `engine/{rounded-route,timing}.js`: original reusable Books production helpers; kept separate from project-specific actor routes.
+- Root export/server design reuses Books' principles (containment, deterministic capture, source identity, encoder backpressure, temp ownership), not an unmodified incompatible classroom/story CLI.
+
+This does not migrate every bespoke actor or prove every original gait/contact is correct. The inherited piecewise route/gait is for authored support surfaces; curved turns, stairs and ground contacts need project-specific review.
+
+## Active code derived from 3D Video Studio
+
+`studio/` begins as a non-media copy of the 64-file snapshot, **except `engine/film.mjs` is deliberately omitted from the active tree**. The original remains in `sources/studio/engine/film.mjs` for audit; the supported replacement is root `tools/animations.mjs` and `tools/production.mjs`.
+
+Changes relative to the immutable studio snapshot:
+
+- `engine/src/core.js`: dimensional projects can explicitly select manifest dimensions before import; studio treatment retains canonical 1080×1920. Added measured-caption setter and strict finite/ordered/in-bounds/positive-step QA ranges. Existing cast, cars, props, sets, stage, depth passes and shot API otherwise retain their original contracts.
+- `engine/src/captions.js`: normalized caption drawing to the 1080×1920 design grid so dimensional preview dimensions scale properly.
+- `kit/words.py`: require sufficient alignment coverage and matched boundary words instead of extrapolating outside the recording; validate bounded positive ordered intervals before writing output.
+- `tools/video_qa.py`: include terminal frozen runs and return nonzero for known reported failures/spec/audio absence. Root QA remains the supported general pipeline; this helper is supplementary/historically formatted.
+- `tools/vidmetrics.py`: reject non-30fps references instead of applying a hidden wrong timebase.
+- `tools/compare_video.py`: missing required dissolves/captions fail; detail ratio defaults tightened.
+- `engine/audio/mix.py`: reject unknown/wrong-kind sound cues, invalid cue ranges, silent/nonfinite voice and silent/nonfinite master before writing delivery. The inherited procedural library/score/ducking/limiter and its notice are retained.
+
+The original setup scripts, worksheets and specialized look tools remain available, but root documentation takes precedence over their historical `film.mjs`/setup instructions. Do not imply that every supplementary reference metric has become a mandatory calibrated acceptance test.
+
+## New integration / procedures
+
+- `engine/browser/adapter.js`: shared capture, scene inspection, marks, source-sized canvas, measured caption, sound-cue and seek-test contract.
+- `templates/dimensional/` / `examples/dimensional-demo/`: Books actor placed in the studio's shared dressed set, with motivated camera movement and explicit technical-demo status. `sets.js` starts from studio's reusable hero-set template.
+- `tools/{contracts,projects,server,production,animations}.mjs`: strict root schema, ordered source/evidence-bound approvals, mounted realpath-contained server, actual browser capture, owned-temp audio assembly, encoding, fresh-video QA.
+- `tools/browser-smoke.mjs`: actual browser integration evidence, not mocked geometry or human acceptance.
+- `tools/restricted-runtime.mjs`: explicit optional Linux x64 dependency locator for npm/PyPI-only build environments; no binaries committed.
+- `tests/`: timing, paths/ranges/HTTP, gate freshness, words, IK/foot distance and terminal freeze regressions.
+- Root README, synthesis, workflow, contract, install, validation and license-status documents describe the supported combined system.
+- `docs/reviews/`: historical Books/studio review reports and their non-media analysis evidence were copied from the completed review workspace. Markdown links were rebased to this repository’s immutable snapshots/evidence; recorded JSON hashes/results remain historical. Their harnesses may assume original Books directory placement and are **not** root regression commands. Do not treat their old project pass counts as new combined-engine test counts.
+
+## Licensing boundary
+
+No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.

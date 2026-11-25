@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "active runtime, tools, templates, examples and tests; output/review/caches excluded",
+  "counts": {
+    "js": 44,
+    "python": 16,
+    "json": 14
+  },
+  "changedStudioFiles": [
+    "studio/kit/words.py",
+    "studio/engine/audio/mix.py",
+    "studio/engine/src/captions.js",
+    "studio/engine/src/core.js",
+    "studio/tools/compare_video.py",
+    "studio/tools/video_qa.py",
+    "studio/tools/vidmetrics.py"
+  ]
+}

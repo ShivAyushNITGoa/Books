@@ -1,0 +1,14 @@
+{
+  "mode": "isolated production serve() with doubles",
+  "requestedPaths": [
+    "/%2e%2e/private-note.txt",
+    "/_engine/%2e%2e/private-note.txt"
+  ],
+  "resolvedReadPaths": [
+    "/test/private-note.txt",
+    "/test/private-note.txt"
+  ],
+  "escapedRoots": true,
+  "malformedUriThrown": "URIError",
+  "networkOrPrivateFilesAccessed": false
+}

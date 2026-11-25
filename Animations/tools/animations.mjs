@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {ROOT,serve} from './server.mjs';
+import {schema,GATES} from './contracts.mjs';
+import {loadProject,approve,readApprovals,fingerprint} from './projects.mjs';
+import {inspectProject,render,qa,execute} from './production.mjs';
+const help=`Animations — combined production toolkit
+  init <id> [--style dimensional|studio]     create a source-only project
+  validate <folder>                         validate timebase, paths, shots
+  serve <folder> [--port 3333]               preview, bound to 0.0.0.0
+  inspect <folder> [--all]                   scene checks + seek determinism
+  render <folder> [--final] [--overwrite]    real capture; final requires approvals
+  qa <folder> [--preview]                    decode, timing, blank/freeze, audio QA
+  status <folder>                           show current approval freshness
+  approve <folder> <gate> --reviewer NAME --evidence relative/file.md
+  doctor                                    check dependencies
+Gates: ${GATES.join(', ')}
+Default render is a SILENT PREVIEW, never a finished narrated film.
+`;
+const args=process.argv.slice(2),command=args.shift();
+function option(key){const i=args.indexOf('--'+key);return i<0?undefined:args[i+1];}
+try{
+ if(!command||['help','--help','-h'].includes(command))console.log(help);
+ else if(command==='doctor'){
+  for(const [cmd,a] of [['node',['--version']],['ffmpeg',['-version']],['ffprobe',['-version']],['python3',['--version']]]){const r=await execute(cmd,a);console.log((r.stdout.toString()||r.stderr).split('\n')[0]);}
+  const {chromium}=await import('playwright');console.log('Chromium:',process.env.CHROMIUM_PATH||chromium.executablePath());
+  console.log('Install browser explicitly: npx playwright install chromium. Optional audio: python3 -m pip install -r requirements.txt');
+ }else if(command==='init'){
+  const id=args[0],style=option('style')||'dimensional';
+  if(!/^[a-z0-9][a-z0-9-]{0,63}$/.test(id||'')||!['dimensional','studio'].includes(style))throw Error('Use a lowercase id and supported style');
+  const dir=path.join(ROOT,'projects',id);await fs.mkdir(path.join(ROOT,'projects'),{recursive:true});await fs.mkdir(dir); // never overwrite
+  await fs.cp(path.join(ROOT,'templates/dimensional'),dir,{recursive:true});
+  const p={...schema(),id,style};
+  if(style==='studio'){
+   await fs.copyFile(path.join(ROOT,'studio/engine/template/video.js'),path.join(dir,'film.js'));
+   await fs.copyFile(path.join(ROOT,'studio/engine/template/sets.js'),path.join(dir,'sets.js'));
+   await fs.writeFile(path.join(dir,'visual-bible.md'),'# Studio style\nExplicit alternate treatment: sprite-faced stylized cast. The default starter demonstrates a highway crash, not the dimensional engineer. Replace this bible and storyboard before approval.\n');
+   await fs.writeFile(path.join(dir,'storyboard.json'),JSON.stringify([{shot:'opening',startFrame:0,endFrame:150,action:'Brake check and highway collision',camera:'Interior to exterior fly-out',status:'starter; rewrite for chosen story'}],null,2));
+  }
+  await fs.writeFile(path.join(dir,'project.json'),JSON.stringify(p,null,2)+'\n');console.log('Created',path.relative(ROOT,dir));
+ }else{
+  const {dir,config:p}=await loadProject(args[0]);
+  if(command==='validate')console.log('PASS',p.id,p.durationFrames+' frames at '+p.fps+' fps');
+  else if(command==='serve'){
+   const port=Number(option('port')||3333);if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid port');
+   const s=await serve(dir,{port,host:'0.0.0.0'});console.log(`Animations preview: http://0.0.0.0:${s.port}`);
+   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>s.close().then(()=>process.exit(0)));
+  }else if(command==='inspect')console.log(JSON.stringify(await inspectProject(dir,p,{all:args.includes('--all')}),null,2));
+  else if(command==='render')console.log(JSON.stringify(await render(dir,p,{final:args.includes('--final'),overwrite:args.includes('--overwrite')}),null,2));
+  else if(command==='qa')console.log(JSON.stringify(await qa(dir,p,{mode:args.includes('--preview')?'preview':'final'}),null,2));
+  else if(command==='approve')console.log(JSON.stringify(await approve(dir,p,args[1],option('reviewer'),option('evidence')),null,2));
+  else if(command==='status'){
+   const state=await readApprovals(dir);for(const gate of GATES){const r=state[gate];console.log(gate,r?r.fingerprint===await fingerprint(dir,p,gate)?'approved (fingerprint fresh; evidence revalidated at use)':'STALE':'pending');}
+  }else throw Error('Unknown command. Run npm run animations -- help');
+ }
+}catch(e){console.error('FAIL:',e.message);process.exitCode=1;}

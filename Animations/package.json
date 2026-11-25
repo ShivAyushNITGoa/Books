@@ -1,0 +1,29 @@
+{
+  "name": "animations-combined-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Dimensional animation engine plus staged studio production, with strict contracts and source provenance",
+  "scripts": {
+    "animations": "node tools/animations.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "verify:sources": "node tools/verify-sources.mjs",
+    "check": "npm test && npm run test:python && npm run verify:sources",
+    "demo": "node tools/animations.mjs serve examples/dimensional-demo --port 3333",
+    "test:browser": "node tools/browser-smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "5.3.0",
+    "playwright": "1.55.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "@sparticuz/chromium": "158.0.0"
+  }
+}

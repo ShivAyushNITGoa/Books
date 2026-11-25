@@ -1,0 +1,413 @@
+{
+  "environment": {
+    "numpy": "2.4.6"
+  },
+  "sounds": [
+    {
+      "name": "brake_squeal",
+      "kind": "event",
+      "passed": true,
+      "samples": 43200
+    },
+    {
+      "name": "tyre_screech",
+      "kind": "event",
+      "passed": true,
+      "samples": 57600
+    },
+    {
+      "name": "crunch",
+      "kind": "event",
+      "passed": true,
+      "samples": 96000
+    },
+    {
+      "name": "glass_tinkle",
+      "kind": "event",
+      "passed": true,
+      "samples": 48000
+    },
+    {
+      "name": "horn",
+      "kind": "event",
+      "passed": true,
+      "samples": 26400
+    },
+    {
+      "name": "horn_short",
+      "kind": "event",
+      "passed": true,
+      "samples": 24000
+    },
+    {
+      "name": "engine_pass",
+      "kind": "event",
+      "passed": true,
+      "samples": 115200
+    },
+    {
+      "name": "engine_rev",
+      "kind": "event",
+      "passed": true,
+      "samples": 48000
+    },
+    {
+      "name": "car_door",
+      "kind": "event",
+      "passed": true,
+      "samples": 28800
+    },
+    {
+      "name": "seatbelt",
+      "kind": "event",
+      "passed": true,
+      "samples": 12000
+    },
+    {
+      "name": "cash_register",
+      "kind": "event",
+      "passed": true,
+      "samples": 72000
+    },
+    {
+      "name": "coins",
+      "kind": "event",
+      "passed": true,
+      "samples": 38400
+    },
+    {
+      "name": "paper_flutter",
+      "kind": "event",
+      "passed": true,
+      "samples": 57600
+    },
+    {
+      "name": "cash_burst",
+      "kind": "event",
+      "passed": true,
+      "samples": 86400
+    },
+    {
+      "name": "paper_burst",
+      "kind": "event",
+      "passed": true,
+      "samples": 76800
+    },
+    {
+      "name": "phone_ring",
+      "kind": "event",
+      "passed": true,
+      "samples": 153600
+    },
+    {
+      "name": "stamp",
+      "kind": "event",
+      "passed": true,
+      "samples": 16800
+    },
+    {
+      "name": "keyboard",
+      "kind": "event",
+      "passed": true,
+      "samples": 57600
+    },
+    {
+      "name": "oof",
+      "kind": "event",
+      "passed": true,
+      "samples": 17833
+    },
+    {
+      "name": "groan",
+      "kind": "event",
+      "passed": true,
+      "samples": 43200
+    },
+    {
+      "name": "neck_crack",
+      "kind": "event",
+      "passed": true,
+      "samples": 14400
+    },
+    {
+      "name": "chomp",
+      "kind": "event",
+      "passed": true,
+      "samples": 14400
+    },
+    {
+      "name": "sip",
+      "kind": "event",
+      "passed": true,
+      "samples": 33600
+    },
+    {
+      "name": "tap",
+      "kind": "event",
+      "passed": true,
+      "samples": 19200
+    },
+    {
+      "name": "knock",
+      "kind": "event",
+      "passed": true,
+      "samples": 28800
+    },
+    {
+      "name": "camera_beep",
+      "kind": "event",
+      "passed": true,
+      "samples": 24000
+    },
+    {
+      "name": "rewind",
+      "kind": "event",
+      "passed": true,
+      "samples": 28800
+    },
+    {
+      "name": "wiper",
+      "kind": "event",
+      "passed": true,
+      "samples": 43200
+    },
+    {
+      "name": "whoosh",
+      "kind": "event",
+      "passed": true,
+      "samples": 28800
+    },
+    {
+      "name": "whoosh_soft",
+      "kind": "event",
+      "passed": true,
+      "samples": 33600
+    },
+    {
+      "name": "record_scratch",
+      "kind": "event",
+      "passed": true,
+      "samples": 20160
+    },
+    {
+      "name": "pop",
+      "kind": "event",
+      "passed": true,
+      "samples": 5760
+    },
+    {
+      "name": "boing",
+      "kind": "event",
+      "passed": true,
+      "samples": 33600
+    },
+    {
+      "name": "ding",
+      "kind": "event",
+      "passed": true,
+      "samples": 86400
+    },
+    {
+      "name": "thud",
+      "kind": "event",
+      "passed": true,
+      "samples": 19200
+    },
+    {
+      "name": "day",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    },
+    {
+      "name": "road",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    },
+    {
+      "name": "night",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    },
+    {
+      "name": "rain",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    },
+    {
+      "name": "rain_car",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    },
+    {
+      "name": "car",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    },
+    {
+      "name": "room",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    },
+    {
+      "name": "tv",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    },
+    {
+      "name": "none",
+      "kind": "bed",
+      "passed": true,
+      "samples": 144000
+    }
+  ],
+  "profiles": [
+    {
+      "name": "cashier",
+      "frames": 1732,
+      "fps": 30.0,
+      "arrays": 10,
+      "setups": 23,
+      "summaryDifferences": {}
+    },
+    {
+      "name": "dashcam",
+      "frames": 1867,
+      "fps": 30.0,
+      "arrays": 10,
+      "setups": 20,
+      "summaryDifferences": {}
+    }
+  ],
+  "observations": {
+    "unmatchedTail": {
+      "audioDuration": 0.4,
+      "words": [
+        {
+          "w": "hello",
+          "s": 0.1,
+          "e": 0.4
+        },
+        {
+          "w": "extra",
+          "s": 0.4,
+          "e": 0.7
+        },
+        {
+          "w": "tail",
+          "s": 0.7,
+          "e": 1.0
+        },
+        {
+          "w": "words",
+          "s": 1.0,
+          "e": 0.4
+        }
+      ],
+      "invalidIntervals": [
+        {
+          "w": "extra",
+          "s": 0.4,
+          "e": 0.7
+        },
+        {
+          "w": "tail",
+          "s": 0.7,
+          "e": 1.0
+        },
+        {
+          "w": "words",
+          "s": 1.0,
+          "e": 0.4
+        }
+      ]
+    },
+    "unmatchedHead": [
+      [
+        "first",
+        0.0
+      ],
+      [
+        "middle",
+        0.0
+      ],
+      [
+        "last",
+        0.1
+      ]
+    ],
+    "limiter": [
+      {
+        "kind": "impulse",
+        "outputTruePeakDb": -1.50000000000042,
+        "requestedCeilingDb": -1.5,
+        "finite": true
+      },
+      {
+        "kind": "sine",
+        "outputTruePeakDb": -1.5000000000000235,
+        "requestedCeilingDb": -1.5,
+        "finite": true
+      },
+      {
+        "kind": "noise",
+        "outputTruePeakDb": -1.4987052679450816,
+        "requestedCeilingDb": -1.5,
+        "finite": true
+      }
+    ],
+    "comparisonOmissions": {
+      "referenceDissolves": 9,
+      "ourDissolves": 0,
+      "dissolveRows": [],
+      "captionRows": [
+        [
+          "caption found",
+          "yes",
+          "no",
+          "WARN",
+          "no white outlined caption found at 60-80% of the height"
+        ]
+      ]
+    },
+    "fpsConvention": {
+      "inputFrames": 60,
+      "inputFps": 60,
+      "expectedSeconds": 1,
+      "reportedSeconds": 2.0
+    },
+    "videoQaExit": {
+      "exitCode": 0,
+      "failLinePrinted": true,
+      "blackReported": true,
+      "terminalFreezeDetected": false,
+      "summary": [
+        "NONE",
+        "FRAMES 20; black [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; unplanned white []; frozen spans >=12f []",
+        "POPS (unplanned frame-diff spikes > 3x local median): []",
+        "FAIL blended frame at cut: f8 (0.27 s), 1 frame(s) at 50% of the next shot; keep motion-blur sub-frames inside one shot",
+        "BLENDED CUT FRAMES 1 (FAIL)"
+      ]
+    },
+    "syntheticCut": [
+      {
+        "kind": "cut",
+        "f": 10,
+        "shot": 10,
+        "t": 0.333
+      }
+    ]
+  },
+  "scoreFinite": [
+    "day",
+    "night",
+    "rain"
+  ]
+}
