@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import readline from 'node:readline/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {backend} from './capabilities.mjs';
 
 export const QUESTIONS = Object.freeze([
   {key:'contentType', question:'What are you making?', choices:['explainer','lesson','story','comedy','podcast','product-demo','documentary','music-visual','social-short']},
@@ -58,6 +59,7 @@ export function planWorkflow(input){
   else if(a.presentation==='diagram' && ['lesson','explainer'].includes(a.contentType)) primary={id:'manim',status:'proposed-integration',reason:'Semantic diagrams and equation animation; narration/bookmark integration must be implemented and tested.'};
   else if(a.visualStyle==='kinetic-type'||a.presentation==='typography') primary={id:'html-motion',status:'proposed-integration',reason:'Local HTML/Canvas timeline for type, graphics and layout. No production-ready adapter is installed by this planner.'};
   else primary={id:'canvas-2d',status:'proposed-integration',reason:'2D paths, illustration and sketch/painterly animation need a dedicated seekable backend; not emulated by flattening the 3D actor.'};
+  const declaration=backend(primary.id);primary={...primary,status:declaration.status,capability:declaration};
   if(a.presentation==='diagram' && primary.id!=='manim') specialists.push('Optional Manim/Canvas diagram insert rendered to the shared shot contract.');
   if(a.presentation==='character') specialists.push('Rig, pose, gait/contact, expression and identity review; mouth-cue tooling is optional and not integrated.');
   if(a.presentation==='screen') specialists.push('Record screen with redacted private data, readable UI framing and explicit recording rights.');

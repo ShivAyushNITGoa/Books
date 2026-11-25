@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "backends": [
+    {
+      "id": "dimensional-three",
+      "label": "Root Three.js dimensional renderer",
+      "status": "available-with-authored-scene",
+      "dimensions": ["3d"],
+      "timebaseFPS": 30,
+      "limits": {"maxDurationFrames": 18000, "minSide": 160, "maxSide": 3840, "evenSides": true},
+      "previewAudio": ["silent", "narration", "mix"],
+      "dependencies": ["Node 22+", "locked npm Three.js/Playwright", "Chromium", "FFmpeg/ffprobe", "Python 3.11+ and pinned audio requirements for audio modes"],
+      "evidence": ["docs/evidence/browser-smoke.json", "docs/evidence/preview-audio-pipeline.json", "docs/evidence/synthetic-final-pipeline.json"],
+      "limitations": ["Requires authored film.js and a validated existing project.json; intent validation does not generate them", "Basic synthetic fixtures and a low-resolution demo do not certify all resolutions, styles, languages, rigs or hardware", "Narration and mix preview modes currently require configured voice and measured words", "No non-speech-only preview path, arbitrary rig importer, automatic acting or render farm", "Inherited source redistribution rights are not globally cleared"]
+    },
+    {
+      "id": "layered-three",
+      "label": "Authored layered illustration / studio alternate",
+      "status": "manual-adaptation-required",
+      "dimensions": ["2.5d"],
+      "timebaseFPS": 30,
+      "limits": null,
+      "previewAudio": [],
+      "dependencies": [],
+      "evidence": [],
+      "limitations": ["Existing studio alternate is not a universal parallax importer; adapt scene/material/camera contracts and test before production"]
+    },
+    {
+      "id": "canvas-2d",
+      "label": "2D paths, sketch and painterly animation",
+      "status": "proposed-integration",
+      "dimensions": ["2d"],
+      "timebaseFPS": 30,
+      "limits": null,
+      "previewAudio": [],
+      "dependencies": [],
+      "evidence": [],
+      "limitations": ["Backend is not implemented; no shader/brush/font/language performance or deterministic export certification"]
+    },
+    {
+      "id": "manim",
+      "label": "Semantic diagrams and mathematical animation",
+      "status": "proposed-integration",
+      "dimensions": ["2d"],
+      "timebaseFPS": 30,
+      "limits": null,
+      "previewAudio": [],
+      "dependencies": [],
+      "evidence": [],
+      "limitations": ["Candidate integration, not an installed adapter; upstream 3D features are not thereby supported by this proposed 2D lane", "Measure voice/bookmark synchronization and frame/clip conformance explicitly"]
+    },
+    {
+      "id": "html-motion",
+      "label": "HTML / Canvas typography and layout motion",
+      "status": "proposed-integration",
+      "dimensions": ["2d"],
+      "timebaseFPS": 30,
+      "limits": null,
+      "previewAudio": [],
+      "dependencies": [],
+      "evidence": [],
+      "limitations": ["No installed root HTML-motion adapter; font readiness, seeded state, layout and encoded audio remain to be integrated/tested"]
+    },
+    {
+      "id": "blender",
+      "label": "DCC complex or photoreal 3D workflow",
+      "status": "proposed-integration",
+      "dimensions": ["3d"],
+      "timebaseFPS": 30,
+      "limits": null,
+      "previewAudio": [],
+      "dependencies": [],
+      "evidence": [],
+      "limitations": ["No root Blender adapter or worker exists; installed Blender and per-asset licenses would require separate verification"]
+    },
+    {
+      "id": "shot-compositor",
+      "label": "Mixed-backend film conformance and assembly",
+      "status": "proposed-integration",
+      "dimensions": ["hybrid"],
+      "timebaseFPS": 30,
+      "limits": null,
+      "previewAudio": [],
+      "dependencies": [],
+      "evidence": [],
+      "limitations": ["No general multi-backend compositor exists; shot handles, color/alpha/audio and cache identities need an explicit contract"]
+    },
+    {
+      "id": "live-action-editor",
+      "label": "External filming / footage / interview editor",
+      "status": "external-workflow",
+      "dimensions": ["live-action"],
+      "timebaseFPS": 30,
+      "limits": null,
+      "previewAudio": [],
+      "dependencies": [],
+      "evidence": [],
+      "limitations": ["Root toolkit is not a nonlinear footage editor; consent, footage rights, recording and external edit/conformance are separate tasks"]
+    }
+  ]
+}

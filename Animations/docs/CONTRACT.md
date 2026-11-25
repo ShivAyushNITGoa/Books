@@ -72,3 +72,7 @@ Final and audio-preview mixing use active studio audio code: root decodes voice 
 QA fails nonzero on changed/missing video, stale sources, wrong codec/geometry/timing/count/pixel format, blank frames, unapproved >=0.5 s freezes, missing selected audio, unexpected audio in a silent preview, audio specification mismatch or out-of-spec loudness/true peak. Explicit `qa --preview --audio silent|narration|mix` also asserts the requested mode. Old metadata without `audioMode` is interpreted as silent preview/full-mix final, never as authority to bypass current fingerprints. The low-resolution detector does not replace full-resolution watching. Audio target remains -14 LUFS/-1.5 dBTP; acceptance range is -18 to -11 LUFS, true peak <=-0.8 dBTP, plus human listening.
 
 Supplementary `studio/tools` metrics are separate diagnostics, not the root QA gate. Historical CLIs under `sources/` bypass the root protections and should not be presented as equivalent production commands.
+
+## Separate planning contracts
+
+`plan`, `capabilities` and `intent` validate planning declarations, not executable scenes or approvals. [Intent v1](INTENT.md) adds audience/goal, independent shot overrides, asset rights and explicit backend selection. The resolver preserves unsupported dimensions/backends and reports blockers instead of substituting. No automatic intent-to-project migration is implemented. Runtime fingerprints also include source-controlled capability declarations.

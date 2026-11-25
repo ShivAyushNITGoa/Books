@@ -7,8 +7,12 @@ import {loadProject,approve,readApprovals,fingerprint} from './projects.mjs';
 import {inspectProject,render,qa,execute} from './production.mjs';
 import {runPlanner} from './workflow-planner.mjs';
 import {parseRenderOptions,PREVIEW_AUDIO_MODES} from './render-options.mjs';
+import {capabilities} from './capabilities.mjs';
+import {resolveIntent} from './intent.mjs';
 const help=`Animations — combined production toolkit
   plan <answers.json> | --questions | --interactive  guided advisory workflow selector
+  capabilities                             list declared backends and evidence/limits
+  intent <intent.json>                      validate/resolve advisory shot-level intent
   init <id> [--style dimensional|studio]     create a source-only project
   validate <folder>                         validate timebase, paths, shots
   serve <folder> [--port 3333]               preview, bound to 0.0.0.0
@@ -28,7 +32,13 @@ function option(key){const i=args.indexOf('--'+key);return i<0?undefined:args[i+
 try{
  if(!command||['help','--help','-h'].includes(command))console.log(help);
  else if(command==='plan') console.log(JSON.stringify(await runPlanner(args),null,2));
- else if(command==='doctor'){
+ else if(command==='capabilities'){
+  if(args.length)throw Error('capabilities takes no arguments');
+  console.log(JSON.stringify(capabilities(),null,2));
+ }else if(command==='intent'){
+  if(args.length!==1)throw Error('Use intent <intent.json>');
+  console.log(JSON.stringify(resolveIntent(JSON.parse(await fs.readFile(args[0],'utf8'))),null,2));
+ }else if(command==='doctor'){
   for(const [cmd,a] of [['node',['--version']],['ffmpeg',['-version']],['ffprobe',['-version']],['python3',['--version']]]){const r=await execute(cmd,a);console.log((r.stdout.toString()||r.stderr).split('\n')[0]);}
   const {chromium}=await import('playwright');console.log('Chromium:',process.env.CHROMIUM_PATH||chromium.executablePath());
   console.log('Install browser explicitly: npx playwright install chromium. Optional audio: python3 -m pip install -r requirements.txt');

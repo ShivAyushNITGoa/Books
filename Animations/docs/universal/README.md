@@ -104,15 +104,17 @@ answers → validated intent → capability resolver → editable shot plan
                     QA evidence → human approval
 ```
 
-### 1. Intent and shot model (proposed)
+### 1. Intent and shot model (v1 planning contract implemented)
 
-A future versioned `production-intent.json` should contain global selections, audience/learning goal, language, resource/privacy/rights constraints and shot overrides. Each shot needs stable ID, integer start/end frame, content function, renderer, spatial treatment, style tokens, camera, action, asset references, voice/word references, sound/caption intentions and acceptance checks. Keep duration ownership in one timeline. Do not duplicate a second independent floating-point clock in every adapter.
+The [v1 production intent contract](../INTENT.md) now validates audience/goal, global answers, contiguous integer-frame shots, independent shot overrides, explicit backend choices, asset declarations/rights and acceptance criteria. `npm run animations -- intent docs/universal/example-intent.json` resolves it without rendering. Detailed camera/action/style-token/voice-asset authoring and migration to executable scenes remain open. Keep duration ownership in one timeline; do not introduce independent floating-point clocks per adapter.
 
-The current planner answer format is **not yet** this production schema. Migration into existing `project.json` must be explicit and tested; do not loosen existing contract validators to accept arbitrary fields.
+Planner answers, production intent and executable `project.json` are separate contracts. Automatic intent-to-project migration is **not implemented**; it must be deliberate and tested. Do not loosen existing project validators to accept intent fields or treat contract validity as approval.
 
-### 2. Capability manifests (proposed)
+### 2. Capability registry (v1 declarations implemented; adapter proofs pending)
 
-Each backend must declare supported dimensions, effects/material constraints, typography/shaping/languages, seek behavior, alpha/color convention, audio/caption responsibilities, runtime/dependency pins, hardware requirements, license notices and **tested** limits. Distinguish `proposed`, `implemented`, `tested` and `accepted-for-this-build`. A recommendation is not availability; a unit test is not visual acceptance.
+[`capabilities/backends.json`](../../capabilities/backends.json) now records eight backend declarations with actual/proposed status, dimensions, timebase, known limits, implemented audio modes, dependencies, evidence paths and limitations. The planner uses this registry and the intent resolver reports incompatibilities without substitution. Detailed per-adapter language/material/color/performance proofs remain pending.
+
+As integrations arrive, each backend must declare supported dimensions, effects/material constraints, typography/shaping/languages, seek behavior, alpha/color convention, audio/caption responsibilities, runtime/dependency pins, hardware requirements, license notices and **tested** limits. Distinguish `proposed`, `implemented`, `tested` and `accepted-for-this-build`. A recommendation is not availability; a unit test is not visual acceptance.
 
 The resolver must explain unsupported combinations, offer explicit alternatives and ask before substitutions. Never silently replace a requested volumetric actor with a sprite, or a recording with synthetic speech.
 
@@ -136,7 +138,7 @@ Retain existing root contract/hash/finite-geometry/full-decode/audio tests. Add 
 ## Implementation order and exit criteria
 
 1. **Selectable preview audio — implemented for silent/narration/full mix:** explicit root preview selection, missing-audio rejection and synthetic real-browser/mixer/QA tests now pass. See [preview evidence](../evidence/preview-audio-pipeline.json). Non-speech-only audio previews and real-language human listening acceptance remain open.
-2. **Versioned intent/capability contract:** implement schema and migration; snapshot resolver explanations, unsupported combinations and dimension-preservation tests.
+2. **Versioned intent/capability declarations — implemented; migration pending:** strict v1 intent/registry, shot overrides, resolver explanations and dimension-preservation/unsupported-combination tests now pass. Automatic migration to authored executable scenes, adapter-specific proofs and benchmarks remain open.
 3. **2D diagram/type specialist:** integrate one backend at a time with fixed dependencies, readiness, absolute-time behavior, conformance and narrated fixtures. Avoid installing every researched tool at once.
 4. **Actor depth:** richer rigs, expressions, turns, hands, mouth cues and stairs/contacts; use reference scenes and human acceptance rather than just finite-number tests.
 5. **DCC and chunk workers:** optional Blender adapter with pinned environment, source-bound recovery and representative measured budgets.

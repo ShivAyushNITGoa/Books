@@ -63,6 +63,13 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - `tools/projects.mjs`: voice evidence wording now applies to preview/final audio; runtime fingerprints include active `studio/engine/audio` code and pinned Python requirements. Existing runtime approvals/QA become stale intentionally.
 - `tests/preview-audio.test.mjs`, `tests/preview-pipeline.mjs`, `docs/PREVIEWS.md`: new unit/preflight/CLI tests, optional real synthetic integration and usage/limits. No upstream implementation or private media imported.
 
+## Versioned intent / capability declarations (2026-11-25)
+
+- `capabilities/backends.json`, `tools/capabilities.mjs`: original v1 registry and strict validation for eight actual/proposed lanes, explicit dimensions/limits/dependencies/audio modes/evidence and limitations. No upstream backend is installed by declaring it.
+- `tools/intent.mjs`: original v1 audience/goal/asset/shot/override validation and explanatory resolver. Explicit backend/dimension mismatches are reported, not silently replaced; contract validity never grants rendering or approval.
+- Root CLI exposes `capabilities` and `intent`; planner primary recommendations include the authoritative declaration. Runtime fingerprints now include capability source data.
+- `tests/intent.test.mjs`, `docs/INTENT.md`, source-only example intent: schema/asset/interval/enum/limits/rights/no-substitution and actual CLI tests. Intent-to-project migration, detailed adapter proofs and new renderers remain pending.
+
 ## Licensing boundary
 
 No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.

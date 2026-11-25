@@ -17,9 +17,11 @@ Choose style, dimension, pace, tone, presentation, voice and resource constraint
 ```sh
 npm run animations -- plan --interactive
 npm run animations -- plan docs/universal/example-answers.json
+npm run animations -- capabilities
+npm run animations -- intent docs/universal/example-intent.json
 ```
 
-This returns an advisory workflow, not generated scenes or approvals. It labels proposed integrations separately from the existing engine. The [exhaustive research ledger](research/audit/README.md) records every path in 30 pinned trees and separately tracks actual per-file reviews; the exhaustive semantic audit is **not finished**. See the [implementation/audit work queue](docs/ROADMAP.md) for completed checkpoints, open tasks and exit criteria.
+These return advisory workflows and [validated shot-level intent/capability declarations](docs/INTENT.md), not generated scenes or approvals. It labels proposed integrations separately from the existing engine. The [exhaustive research ledger](research/audit/README.md) records every path in 30 pinned trees and separately tracks actual per-file reviews; the exhaustive semantic audit is **not finished**. See the [implementation/audit work queue](docs/ROADMAP.md) for completed checkpoints, open tasks and exit criteria.
 
 **Preview choice is per request:** silent feedback and previews with audio are both valid; ask if unspecified. Root rendering supports `--audio silent|narration|mix` for previews. See [preview modes and requirements](docs/PREVIEWS.md). Do not substitute silence or a buzz for requested narration. Final-render voice/approval/QA requirements are unchanged.
 

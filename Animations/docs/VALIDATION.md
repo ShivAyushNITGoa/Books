@@ -2,6 +2,12 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Intent / capability checkpoint
+
+- `npm run check`: **44 JavaScript tests, 11 Python tests**, all **730 source hashes / 282 exclusions** pass after adding six intent/capability tests.
+- Registry v1 validates eight lanes, copy-safe declarations and actual evidence-file paths. Intent tests cover strict schema/enum/interval/asset/rights rules, per-shot overrides, exact explicit backend preservation, unavailable integrations, non-speech audio limits and the root CLI.
+- Registry data is declarative: existing synthetic evidence does not prove every style, language, hardware or scene. No automatic scene generation/migration, extra backend installation or production approval is claimed.
+
 ## Selectable preview audio checkpoint
 
 Executed on 2026-11-25 after the planner checkpoint below:

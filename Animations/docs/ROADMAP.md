@@ -10,6 +10,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 | P2 | Per-request preview audio choice, with silence remaining valid | Planner and root `render --audio silent\|narration\|mix`; [usage](PREVIEWS.md) |
 | P3 | Narrated preview capture/mixer/mux/QA without granting final approval | [Real synthetic preview test](evidence/preview-audio-pipeline.json), missing audio/silent voice/source/duration/overwrite/cleanup rejection |
 | P4 | Final approval/codec/mixer regression after preview integration | [Real synthetic final test](evidence/synthetic-final-pipeline.json); test-only gates removed, not human acceptance |
+| P5 | Versioned intent, shot overrides and explicit capability registry | [Intent contract](INTENT.md); six tests cover schema, assets, unsupported combinations, declaration evidence and CLI; automatic project migration remains pending |
 | R1 | Original 30-repository targeted comparison | [Landscape](research/2026-11-25-code-video-landscape.md), not exhaustive semantic review |
 | R2 | Complete pinned path inventory for original 30 repositories | [Ledger](../research/audit/README.md): 67,379 blobs plus 6 unexpanded submodule references |
 | R3 | First bounded whole-text repository review | motion-skills: 8 source files reviewed, 2 media files excluded; separate linked packs not covered |
@@ -17,7 +18,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 
 ## Pending implementation, in order
 
-1. **Versioned production intent and capability manifests.** Turn the current advisory answer model into a separately validated intent schema with shot overrides and explicitly declared/tested backend capabilities. Explain unsupported combinations and require consent for substitutions. Keep existing `project.json` strict; test migrations and unsupported dimensions/effects/languages.
+1. **Intent-to-project migration and adapter-specific proofs.** V1 intent validation, shot overrides and declared capability registry are implemented. Next create deliberate migration into authored scenes, preserve unsupported selections as issues, test style/dimension/language constraints and measure per-backend resource limits. Keep `project.json` and all approval gates strict; declarations are not blanket runtime certification.
 2. **First 2D diagram/type adapter.** Select one backend after safety/license review. Implement readiness, absolute-time seeking, seeded randomness, geometry/color/alpha/frame conformance, captions/audio ownership and narrated/silent fixtures. No renderer should be installed solely because it appeared in the landscape.
 3. **Non-speech audio preview path.** Music/SFX-only feedback without voice is a valid preference, but the current root mixer still requires narration. Implement explicit non-speech routing/mastering rather than fabricated speech; test empty/silent sound and missing requested audio. Do not change final narration gates casually.
 4. **Richer characters and motion.** Expressions, hands, turns, stairs/support contact, mouth cues and identity continuity; visual reference fixtures plus human acceptance. Finite matrices are not contact proof.

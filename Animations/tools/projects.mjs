@@ -25,7 +25,7 @@ export async function fingerprint(dir,config,gate='build'){
  const selected=scopes[gate]||await files(dir);const items=[];
  for(const rel of selected){if(!rel)throw Error('Missing voice/words assignment');const file=await resolveInside(dir,rel);items.push([rel,hash(await fs.readFile(file))]);}
  if(['look','preview','build','delivery'].includes(gate)){
-  for(const base of ['engine','studio/engine/src','studio/engine/audio','tools'])for(const rel of await files(path.join(ROOT,base)))items.push([base+'/'+rel,hash(await fs.readFile(path.join(ROOT,base,rel)))]);
+  for(const base of ['engine','studio/engine/src','studio/engine/audio','capabilities','tools'])for(const rel of await files(path.join(ROOT,base)))items.push([base+'/'+rel,hash(await fs.readFile(path.join(ROOT,base,rel)))]);
   for(const lock of ['package-lock.json','requirements.txt'])items.push([lock,hash(await fs.readFile(path.join(ROOT,lock)))]);
  }
  return hash(JSON.stringify(items));

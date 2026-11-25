@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "mechanism-explainer",
+  "audience": "General viewers learning how a mechanism works",
+  "goal": "Connect an observed action to an understandable causal diagram",
+  "answers": {
+    "contentType": "explainer",
+    "dimension": "3d",
+    "visualStyle": "technical",
+    "pace": "medium",
+    "tone": "friendly",
+    "presentation": "character",
+    "durationSeconds": 60,
+    "aspect": "vertical",
+    "language": "en",
+    "previewAudio": "ask",
+    "narration": "recording",
+    "captions": "burned",
+    "sound": "voice-sfx",
+    "hardware": "integrated-gpu",
+    "quality": "standard",
+    "offline": "yes",
+    "rights": "pending"
+  },
+  "assets": [],
+  "shots": [
+    {
+      "id": "introduce-mechanism",
+      "startFrame": 0,
+      "endFrame": 900,
+      "backend": "dimensional-three",
+      "overrides": {},
+      "assets": [],
+      "acceptance": ["Maintain actor identity and visible support contact", "Keep mechanism labels readable during the selected preview"]
+    },
+    {
+      "id": "explain-cause",
+      "startFrame": 900,
+      "endFrame": 1800,
+      "overrides": {"dimension": "2d", "presentation": "diagram", "visualStyle": "minimal"},
+      "assets": [],
+      "acceptance": ["Use a sourced, fact-checked causal diagram", "Conform diagram frames to the shared 30 fps timeline"]
+    }
+  ]
+}
