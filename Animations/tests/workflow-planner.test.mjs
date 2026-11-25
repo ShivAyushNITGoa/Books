@@ -26,7 +26,7 @@ test('capability routing labels external and unimplemented backends',()=>{
   [{dimension:'2.5d'},'layered-three','manual-adaptation-required'],
   [{dimension:'2d',presentation:'diagram'},'manim','proposed-integration'],
   [{dimension:'2d',visualStyle:'kinetic-type'},'html-motion','proposed-integration'],
-  [{dimension:'2d',visualStyle:'sketch'},'canvas-2d','proposed-integration'],
+  [{dimension:'2d',visualStyle:'sketch'},'canvas-2d','available-with-authored-scene'],
   [{dimension:'live-action'},'live-action-editor','external-workflow']]){
   const p=planWorkflow({...base,...overrides});assert.equal(p.selections.primary.id,id);assert.equal(p.selections.primary.status,status);assert.equal(p.readiness.canRenderAutomatically,false);
  }

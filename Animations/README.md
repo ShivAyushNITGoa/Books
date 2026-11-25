@@ -4,11 +4,23 @@
 
 The integration is real: the default film creates a Books-derived volumetric, two-bone-IK character **inside a studio-dressed 3D world**, rendered by the studio compositor. One root CLI handles project creation, preview, inspection, approvals, frame capture, procedural audio assembly, encoding and delivery QA.
 
-This is not a drag-and-drop desktop editor or an automatic guarantee of reference-quality films. It is an editable JavaScript/Python studio for an author or coding agent. No voice, reference media, fonts, browser binaries, ASR models or rendered videos are committed.
+This is not a drag-and-drop desktop editor or an automatic guarantee of reference-quality films. It is an editable JavaScript/Python studio for an author or coding agent. No private voice, uncleared reference media, browser binaries, ASR models or disposable rendered videos are committed. Required rights-cleared media is now permitted through the [curated catalog](docs/MEDIA.md); two tiny original diagnostic assets are included.
 
 > **Location:** this toolkit lives in `Books/Animations/` on branch `arena/ee0ab61f-books`, as a regular folder—not a submodule or separate GitHub repository. Run the commands below from this folder.
 
 > **Rights:** neither source repository supplied a blanket license covering all first-party material. See [LICENSE_STATUS.md](LICENSE_STATUS.md). Inclusion in Books does not grant otherwise-missing redistribution rights; attribution and license notices are preserved.
+
+## Use with Claude, Gemini, ChatGPT or another assistant
+
+The toolkit is **AI-provider-neutral**: local files and one standard CLI, with no mandatory provider SDK/API key. Read [AI agent setup and starter prompt](docs/AI_AGENTS.md); `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and Copilot instructions point to shared contracts rather than competing workflows. Chat-only assistants can propose edits but cannot claim they ran local tests.
+
+```sh
+# Read-only JSON discovery; Node built-ins only, even before npm ci:
+node tools/animations.mjs context
+node tools/animations.mjs context examples/dimensional-demo
+```
+
+[`agent.json`](agent.json) lists instructions, commands and the portable handoff template. This is shared-file/CLI interoperability, not an embedded provider router or a claim every AI product was tested. Real tools, supported backends, rights, QA and human approvals are still required.
 
 ## Guided planning and expanded research
 
@@ -61,6 +73,7 @@ npm run animations -- qa projects/my-film --preview
 - Default new project: dimensional actor, 1080×1920, 30 fps, five seconds.
 - Included `examples/dimensional-demo`: 360×640 to keep software-GPU validation practical. It is a technical integration, not an approved film.
 - `init alternate --style studio`: explicit alternate sprite-faced studio treatment, 1080×1920. Its starter is the upstream five-second highway scene; rewrite the topic/script/bible/cast/storyboard before approval. Do not confuse it with the dimensional visual direction.
+- `init vector-film --style canvas-2d`: [native minimal/technical 2D vectors](docs/CANVAS_2D.md), not flattened 3D or a general sketch/painterly backend. The explicit starter has an empty script and no voice/approvals.
 - All edits use integer project frames and a canonical **30 fps** timebase. Normalize references explicitly rather than treating a 60 fps frame as 1/30 second.
 
 For restricted Linux x64 environments where browser/codec downloads are blocked, see [docs/INSTALL.md](docs/INSTALL.md). The helper uses locked npm packages plus a PyPI FFmpeg wheel; no executables are versioned.
@@ -89,12 +102,15 @@ A final render validates the real voice’s duration, approved script/word text 
 | [`docs/SYNTHESIS.md`](docs/SYNTHESIS.md) | Deep comparison, design decisions, migration and residual risks |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | Topic → script → visual bible → look → storyboard → preview → voice → build → delivery |
 | [`docs/CONTRACT.md`](docs/CONTRACT.md) | Root project schema, runtime adapter, timing, evidence and command contracts |
+| `engine/canvas/`, `templates/canvas-2d/` | Native seekable 2D circle/rect/line/Latin-text backend and unapproved minimal-vector starter |
 | `engine/dimensional/` | Adapted Books actor, geometry, gait, math and isolated seating constants |
 | `engine/browser/adapter.js` | Common browser capture, inspection, cues, determinism and measured-caption bridge |
 | `engine/{timing,rounded-route}.js` | Reusable Books production timing and route helpers |
 | `studio/engine/src/` | Reusable stage, rooms, roads, cars, props, alternate cast, postprocessing, captions and geometric QA |
 | `studio/engine/audio/` | Procedural sound library, score, voice ducking, mastering and inherited MIT notice |
 | `studio/{story,look,tools,kit}/` | Creative worksheets, visual guidance, reference/look analysis and optional ASR |
+| `assets/` | Curated, cataloged required media; exact hashes/provenance/usage and tiny image/sync diagnostics |
+| `agent.json`, `docs/AI_AGENTS.md` | Provider-neutral discovery, shared instructions and portable handoff |
 | `tools/` | Supported CLI, hardened HTTP server, approvals, export, codec/pixel/audio QA, source verification |
 | `templates/dimensional/` | Editable integrated project starter and dressed set |
 | `examples/dimensional-demo/` | Source-only executable five-second integrated scene |
@@ -104,7 +120,7 @@ A final render validates the real voice’s duration, approved script/word text 
 | `provenance/` | Source URLs/commits, per-file hashes, exclusions, adaptation notes |
 | `docs/reviews/` | The completed source reviews that informed this synthesis; historical evidence, not new-film approval |
 
-**730 source files retained; 282 media/binary assets excluded.** Source snapshots include old manifests and QA records for context. Many historical projects cannot render without their deliberately omitted assets. Do not run them as if they were the supported combined pipeline.
+**730 immutable source files retained; 282 media/binary assets excluded from those historical imports.** The new active curated-media policy does not rewrite snapshots or auto-import these omitted files. Source snapshots include old manifests and QA records for context. Many historical projects cannot render without their deliberately omitted assets. Do not run them as if they were the supported combined pipeline.
 
 ## Validation and boundaries
 

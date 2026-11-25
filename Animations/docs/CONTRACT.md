@@ -19,9 +19,9 @@
 }
 ```
 
-Validation is implemented in `tools/contracts.mjs`, not delegated to a historical schema. IDs are lowercase slugs. Dimensions are even, 160–3840. Studio treatment requires 1080×1920 because its inherited composition/metrics assume that format. Dimensional treatment can use other sizes; captions scale from the 1080×1920 design grid. All films use 30 fps, at most ten minutes, with positive safe integer frame counts. Runtime times are `frame / fps`, never accumulated floating-point deltas.
+Validation is implemented in `tools/contracts.mjs`, not delegated to a historical schema. IDs are lowercase slugs. Dimensions are even, 160–3840. Studio treatment requires 1080×1920 because its inherited composition/metrics assume that format. Dimensional and explicit `canvas-2d` treatments can use other sizes; captions scale from the 1080×1920 design grid. All films use 30 fps, at most ten minutes, with positive safe integer frame counts. Runtime times are `frame / fps`, never accumulated floating-point deltas.
 
-Shots cover `[0,durationFrames)` without gaps/overlaps, unique IDs and exact integer boundaries. Studio runtime shot seconds must equal the manifest boundaries; mismatches fail during adapter installation. The terminal frame is `durationFrames-1`, not the duration endpoint.
+Shots cover `[0,durationFrames)` without gaps/overlaps, unique IDs and exact integer boundaries. Three runtime shot seconds and Canvas integer shot intervals must equal the manifest boundaries; mismatches fail during adapter installation. The terminal frame is `durationFrames-1`, not the duration endpoint.
 
 `voice` and `words` are project-relative paths without hidden/dot-parent/backslash/root segments. The server and project loader additionally verify realpaths to reject symlink escapes. Media paths are not a declaration of permission to publish media. Final voice must decode to audio and agree with the timeline within .25 seconds.
 
@@ -29,7 +29,8 @@ Measured words are `[ {"w":"Hello", "s":0.15, "e":0.45} ]` in seconds. They must
 
 ## Authoring files
 
-- `film.js`: imports root `three`, `engine/` studio modules and optional `/engine/dimensional/actor.js`; constructs stages and absolute-time updates; calls `run()`.
+- For native `canvas-2d`, `film.js` exports a bounded vector scene consumed by `/engine/canvas/adapter.js`; see [2D contract](CANVAS_2D.md). It uses the same host API/QA/gates without Three.js.
+- `film.js` in Three treatments: imports root `three`, `engine/` studio modules and optional `/engine/dimensional/actor.js`; constructs stages and absolute-time updates; calls `run()`.
 - `sets.js`: the same reusable set builder used for look approval and final shots.
 - `index.html`: import map and output canvas; loads project, sets size, imports film and installs the root adapter.
 - `topic.md`, `script.json`, `visual-bible.md`, `cast.json`, `storyboard.json`: editable creative source, not inferred approvals.
@@ -59,7 +60,7 @@ The Books actor is rendered on the normal world layer so it participates in real
 ## HTTP contract
 
 - GET/HEAD only, malformed URI caught, private/dot/backslash/NUL segments rejected.
-- Exact mounts: project root, `/engine/`, `/_engine/`, root `three` and Poppins dependency directories.
+- Exact mounts: project root, curated `/_assets/`, `/engine/`, `/_engine/`, root `three` and Poppins dependency directories.
 - Realpath containment per mount; symlinks escaping a mount rejected.
 - Single byte ranges and suffix ranges, 416 for malformed/outside ranges; content type and nosniff headers.
 - CLI preview binds `0.0.0.0` for proxied browser access. Root export’s private server uses loopback internally; browser-facing modules never request a separate localhost backend.

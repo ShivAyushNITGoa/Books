@@ -34,6 +34,8 @@ The `narration` and `mix` modes use the supported root audio pipeline, not a his
 4. The Python mixer rejects silent/nonfinite voice and produces normalized 48 kHz stereo audio; FFmpeg muxes AAC with H.264 video. Audio previews therefore need the same Python audio dependencies as final mixing.
 5. Run preview QA and actually watch/listen. Text identity and finite word bounds do not prove the boundaries are accurate or that narration sounds good. A buzz/test tone must never be presented as speech.
 
+Both available authored lanes (Three and native Canvas) use the same mode/export/QA contract.
+
 Music/SFX-only previews **without a narration track** are now supported explicitly with `--audio soundtrack`. The root mixer uses no fake voice or word files and no speech ducking. It applies a documented -20 LUFS reference for relative cue gain staging, then masters the actual combined soundtrack to the existing target/limiter. Authored `cfg.music`, `cfg.sound` and shot `bed` settings determine content; choose `bed: none` and `music: {on:false}` for no default ambience/score. Empty/silent soundtracks and invalid cues fail instead of silently succeeding. No narration is generated or implied.
 
 ## Output identity and failure handling

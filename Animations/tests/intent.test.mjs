@@ -61,3 +61,11 @@ test('root CLI lists capabilities and resolves fixture without loading an engine
   const r=spawnSync(process.execPath,['tools/animations.mjs',...args],{cwd,encoding:'utf8'});assert.equal(r.status,1);
  }
 });
+
+test('native 2D availability never silently certifies unsupported styles or languages',()=>{
+ const input=clone();input.answers={...input.answers,dimension:'2d',visualStyle:'minimal',presentation:'character',rights:'cleared',previewAudio:'silent'};
+ for(const s of input.shots){s.backend='canvas-2d';s.overrides={};}
+ let r=resolveIntent(input);assert(r.shots.every(s=>s.selectedBackend.status==='available-with-authored-scene'&&s.blockers.length===0));
+ input.answers.visualStyle='sketch';r=resolveIntent(input);assert(r.shots.every(s=>s.selections.visualStyle==='sketch'&&s.blockers.some(b=>b.includes('appearance'))));
+ input.answers.visualStyle='technical';input.answers.language='hi-IN';r=resolveIntent(input);assert(r.shots.every(s=>s.blockers.some(b=>b.includes('language'))));
+});

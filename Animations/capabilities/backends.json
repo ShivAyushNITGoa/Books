@@ -59,18 +59,41 @@
     },
     {
       "id": "canvas-2d",
-      "label": "2D paths, sketch and painterly animation",
-      "status": "proposed-integration",
+      "label": "Native 2D vector primitives",
+      "status": "available-with-authored-scene",
       "dimensions": [
         "2d"
       ],
       "timebaseFPS": 30,
-      "limits": null,
-      "previewAudio": [],
-      "dependencies": [],
-      "evidence": [],
+      "limits": {
+        "maxDurationFrames": 18000,
+        "minSide": 160,
+        "maxSide": 3840,
+        "evenSides": true
+      },
+      "previewAudio": [
+        "silent",
+        "narration",
+        "mix",
+        "soundtrack"
+      ],
+      "dependencies": [
+        "Node 22+",
+        "locked npm Playwright and Poppins Latin font",
+        "Chromium native Canvas 2D",
+        "FFmpeg/ffprobe",
+        "Python 3.11+ and pinned audio requirements for audio modes"
+      ],
+      "evidence": [
+        "docs/evidence/canvas-pipeline.json"
+      ],
       "limitations": [
-        "Backend is not implemented; no shader/brush/font/language performance or deterministic export certification"
+        "Authored minimal/technical vector scenes only: circle, rectangle, line and single-line Latin text; no imported rigs, paths/brush simulation, painterly style or automatic diagrams",
+        "Normalized opaque-output geometry; no HDR/alpha export, color-managed wide-gamut or multisample capture certification",
+        "English/Latin font contract only; broader language/shaping and real narration alignment/listening remain unaccepted",
+        "Actual tests use 160x284 synthetic scenes/tones, not maximum-size/duration performance or creative acceptance",
+        "Intent migration remains dimensional-only; author canvas-2d scenes or initialize its explicit template",
+        "Final rendering uses the same strict real-voice/word and human-approval gates; preview tests grant no approval"
       ]
     },
     {

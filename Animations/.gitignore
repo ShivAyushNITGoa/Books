@@ -21,6 +21,24 @@ __pycache__/
 *.ttf
 *.woff2
 *.onnx
-# Historical source manifests/locks are explicitly staged; dependencies/media are not.
+# Required, reviewed repository media belongs only in the curated catalog.
+# Never negate project output/review/private-media exclusions wholesale.
+!/assets/fixtures/**/*.png
+!/assets/fixtures/**/*.jpg
+!/assets/fixtures/**/*.jpeg
+!/assets/fixtures/**/*.svg
+!/assets/fixtures/**/*.wav
+!/assets/fixtures/**/*.mp3
+!/assets/fixtures/**/*.flac
+!/assets/fixtures/**/*.ogg
+!/assets/fixtures/**/*.mp4
+!/assets/fixtures/**/*.webm
+!/assets/fixtures/**/*.ttf
+!/assets/fixtures/**/*.woff2
+# Historical source manifests/locks remain pinned; models/dependencies stay external.
 *.log
 .cache/
+
+# Provider credentials and private environment files never belong in a handoff.
+.env
+.env.*

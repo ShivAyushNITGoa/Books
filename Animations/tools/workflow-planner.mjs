@@ -58,8 +58,10 @@ export function planWorkflow(input){
   else if(a.dimension==='2.5d') primary={id:'layered-three',status:'manual-adaptation-required',reason:'Author layered planes and camera depth; current studio alternate supplies sprite-faced characters, not a universal parallax importer.'};
   else if(a.presentation==='diagram' && ['lesson','explainer'].includes(a.contentType)) primary={id:'manim',status:'proposed-integration',reason:'Semantic diagrams and equation animation; narration/bookmark integration must be implemented and tested.'};
   else if(a.visualStyle==='kinetic-type'||a.presentation==='typography') primary={id:'html-motion',status:'proposed-integration',reason:'Local HTML/Canvas timeline for type, graphics and layout. No production-ready adapter is installed by this planner.'};
-  else primary={id:'canvas-2d',status:'proposed-integration',reason:'2D paths, illustration and sketch/painterly animation need a dedicated seekable backend; not emulated by flattening the 3D actor.'};
+  else primary={id:'canvas-2d',status:'available-with-authored-scene',reason:'Native seekable 2D circle/rect/line/text vector backend for authored minimal/technical scenes; not a flattened 3D actor or a brush/character generator.'};
   const declaration=backend(primary.id);primary={...primary,status:declaration.status,capability:declaration};
+  if(primary.id==='canvas-2d'&&!['minimal','technical'].includes(a.visualStyle)) blockers.push('Canvas appearance '+a.visualStyle+' needs additional authoring/backend work; current tested lane is minimal/technical vectors, not a silent style substitution.');
+  if(primary.id==='canvas-2d'&&a.language!=='en') blockers.push('Canvas language/font contract currently supports English only; requested shaping and coverage need implementation/tests.');
   if(a.presentation==='diagram' && primary.id!=='manim') specialists.push('Optional Manim/Canvas diagram insert rendered to the shared shot contract.');
   if(a.presentation==='character') specialists.push('Rig, pose, gait/contact, expression and identity review; mouth-cue tooling is optional and not integrated.');
   if(a.presentation==='screen') specialists.push('Record screen with redacted private data, readable UI framing and explicit recording rights.');

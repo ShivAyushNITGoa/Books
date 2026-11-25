@@ -45,9 +45,11 @@ Books is a collection of authored productions plus several evolving engines. 3D 
 | Timing | Books pure timing/retime helpers | Canonical integer 30 fps, exact frame boundaries, unchanged-original retime rule |
 | Export | Books cleanup/backpressure/temp-output patterns | New root encoder lifecycle: awaited backpressure, error/close handling, explicit overwrite, owned temp cleanup, input fingerprint |
 | QA | Both: scene marks, reference/look metrics, codec/audio checks | Separate geometry, pixels, specification, sound and human acceptance; machine failure exits nonzero |
-| Reproducibility | Books lock and provenance discipline | Root npm lock; pinned source commits; SHA256/byte manifest; no media/dependencies/models in Git |
+| Reproducibility | Books lock and provenance discipline | Root npm lock; pinned source commits; SHA256/byte manifests; required curated media permitted, private media/dependencies/models excluded |
 
 ## 3. The actual combined architecture
+
+The original combined default below remains the dimensional lane. A subsequently added [native 2D vector adapter](CANVAS_2D.md) shares the host/export/QA/gates without flattening that actor; it supports a bounded minimal/technical shape vocabulary, not all illustration styles. [Provider-neutral agent instructions](AI_AGENTS.md) apply to both lanes.
 
 ```text
                           scripts / review decisions

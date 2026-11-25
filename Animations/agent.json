@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-coding-agent-entrypoint",
+  "name": "Books Animations",
+  "workingDirectory": "Animations",
+  "instructions": ["AGENTS.md", "README.md", "docs/AI_AGENTS.md", "docs/CONTRACT.md", "docs/WORKFLOW.md"],
+  "discovery": {
+    "context": ["node", "tools/animations.mjs", "context"],
+    "questions": ["node", "tools/animations.mjs", "plan", "--questions"],
+    "capabilities": ["node", "tools/animations.mjs", "capabilities"]
+  },
+  "checks": {
+    "standard": ["npm", "run", "check"],
+    "browser": ["npm", "run", "test:browser"],
+    "assets": ["node", "tools/animations.mjs", "assets", "--verify"]
+  },
+  "handoffTemplate": "docs/agent-handoff.example.json",
+  "roadmap": "docs/ROADMAP.md",
+  "mediaPolicy": "docs/MEDIA.md",
+  "requiredProvider": null,
+  "requiredAPIKeys": [],
+  "automaticDownloads": false,
+  "automaticExecution": false,
+  "automaticHumanApproval": false
+}

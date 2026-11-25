@@ -84,6 +84,14 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - Four pure regression tests plus real temporary browser fixtures reject wrong version, missing API methods and hidden pixel state with empty snapshots. Existing migration/preview/final pipelines pass again.
 - No new backend is registered; test-only Canvas fixtures do not claim 2D production readiness. JPEG marker checks do not replace codec decoding/spec QA. Pixel equality is sampled/same-browser, not a cross-device determinism guarantee.
 
+## Provider-neutral discovery, required media and native 2D (2026-11-25)
+
+- Shared root/toolkit AGENTS instructions, Claude/Gemini/Copilot pointers, original `agent.json`, read-only `context` and portable handoff template. No provider SDK/key/hosted-model dependency added. Production imports are lazy so discovery works without npm packages. Optional context hashes approval sources but does not emit media/evidence/reviewer contents or grant approvals.
+- The user explicitly permitted required repository media. Historical snapshots/exclusions remain unchanged. Active `.gitignore` permits curated media only in `assets/fixtures/`; original PNG color blocks/WAV sync clicks (96,287 bytes total) have exact hashes, provenance and limited use in the catalog. No third-party/private recording imported or license grant for inherited material implied.
+- Original asset verifier/generator and same-origin `/_assets/` mount. Curated bytes participate in runtime fingerprints. Missing/changed/uncataloged/oversized/pending-rights/symlink assets fail verification; checks do not substitute for legal review.
+- Original `engine/canvas/` vector contract/adapter and explicit `canvas-2d` starter. Native circle/rect/line/English text, bounded geometry/shape counts, exact timeline IDs, full-frame state reset, marks, clipping warnings and common captions/audio/host QA. No flattened 3D cast, upstream Canvas engine or brush/rig/image importer. Dimensional remains default; draft migration stays dimensional-only.
+- Actual low-resolution two-shot/four-audio-mode pipeline and failure regressions, plus actual curated PNG/WAV decoding. Synthetic tones are not speech and no human approvals or universal AI/model/runtime certification are invented.
+
 ## Licensing boundary
 
 No global MIT relicense has been applied. See `LICENSE_STATUS.md`, the retained Three vendor notice and studio audio `LICENSE-third-party.txt`. Inclusion in the parent Books repository is not a grant of rights. Obtain permission before public redistribution or replace any source not covered by existing rights.

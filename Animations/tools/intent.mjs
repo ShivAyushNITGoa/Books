@@ -54,6 +54,8 @@ export function resolveIntent(value){
   if(intent.answers.previewAudio==='with-audio'&&intent.answers.narration==='none'&&!selected.previewAudio.includes('soundtrack'))failures.push('Selected backend has no implemented non-speech-only soundtrack preview');
   const needsAppearanceWork=selected.id==='dimensional-three'&&!['stylized','technical','minimal'].includes(answers.visualStyle);
   if(needsAppearanceWork)failures.push('Requested 3D appearance needs authored materials/line rendering and its own tests; default treatment must not be substituted silently');
+  if(selected.id==='canvas-2d'&&!['minimal','technical'].includes(answers.visualStyle))failures.push('Requested 2D appearance is unsupported by the tested minimal/technical vector lane; no substitute was made');
+  if(selected.id==='canvas-2d'&&answers.language!=='en')failures.push('Requested Canvas language/font/shaping is unsupported by the current English-only contract');
   for(const f of failures)blockers.push(s.id+': '+f);
   return {id:s.id,startFrame:s.startFrame,endFrame:s.endFrame,selections:{contentType:answers.contentType,dimension:answers.dimension,visualStyle:answers.visualStyle,pace:answers.pace,tone:answers.tone,presentation:answers.presentation},recommendation,selectedBackend:selected,selectionSource:s.backend?'explicit':'recommended',substituted:false,blockers:failures,assets:s.assets,acceptance:s.acceptance};
  });

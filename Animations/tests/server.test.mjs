@@ -22,5 +22,8 @@ test('actual HTTP server isolates mounts, realpaths, methods and byte ranges',as
   assert.equal((await request(port,'/','GET',{range:'bytes=-2'})).body,'ef');
   for(const range of ['bytes=99-','bytes=3-1','bytes=-0','nope','bytes=0-1,3-4'])assert.equal((await request(port,'/','GET',{range})).code,416);
   assert.equal((await request(port,'/_engine/src/core.js')).code,200);
+  const image=await request(port,'/_assets/fixtures/color-target.png');assert.equal(image.code,200);assert.equal(image.headers['content-type'],'image/png');assert.equal(Number(image.headers['content-length']),243);
+  const sound=await request(port,'/_assets/fixtures/sync-marker.wav','GET',{range:'bytes=0-3'});assert.equal(sound.code,206);assert.equal(sound.body,'RIFF');assert.equal(sound.headers['content-type'],'audio/wav');
+  assert.equal((await request(port,'/_assets/%2e%2e/agent.json')).code,404);
  }finally{if(server)await server.close();await fs.rm(tmp,{recursive:true,force:true});}
 });

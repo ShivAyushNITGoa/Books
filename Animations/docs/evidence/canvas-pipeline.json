@@ -1,0 +1,53 @@
+{
+  "at": "2026-11-25T17:18:00.910Z",
+  "passed": true,
+  "kind": "Actual native 2D/codec/mixer and curated-media decoding diagnostics; synthetic tone is NOT speech, listening/creative acceptance or final approval",
+  "dimensions": [
+    160,
+    284
+  ],
+  "shots": 2,
+  "sampledFrames": [
+    0,
+    7,
+    14,
+    15,
+    22,
+    29
+  ],
+  "actualSeekPixelsEqual": true,
+  "inspectionWarnings": [],
+  "previewModesPassed": [
+    "silent",
+    "soundtrack",
+    "narration",
+    "mix"
+  ],
+  "measuredSpeechAccepted": false,
+  "emptySoundtrackRejected": true,
+  "previousOutputPreserved": true,
+  "timelineMismatchRejected": true,
+  "nonfiniteShapeRejected": true,
+  "outsideSubjectRejected": true,
+  "missingSubjectsRejected": true,
+  "finalGateStillRequired": true,
+  "noApprovalsCreated": true,
+  "media": {
+    "pngDimensions": [
+      96,
+      96
+    ],
+    "pngCorner": [
+      23,
+      63,
+      95,
+      255
+    ],
+    "wavChannels": 1,
+    "wavSamples": 48000,
+    "wavRate": 48000,
+    "wavPeak": 0.13183996081352234,
+    "invalidTime": true,
+    "invalidFrame": true
+  }
+}

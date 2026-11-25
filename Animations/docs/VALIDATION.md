@@ -2,6 +2,16 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Provider-neutral agents, required media and native 2D checkpoint
+
+- Full check: **65 JavaScript / 11 Python tests**, all **730 immutable source hashes / 282 historical exclusions**, and both curated asset identities pass. Isolated discovery tests copy only local tools/registry/metadata—no npm packages, browser, model or provider keys—and execute JSON context/capability/question commands successfully. These are CLI interoperability tests, not real Claude/Gemini/ChatGPT product certification.
+- Catalog tests reject unsafe/duplicate paths, pending rights, missing basis/hash/size, modified/missing/uncataloged media and symlinks. The same-origin server serves the PNG/WAV with MIME/ranges and rejects mount traversal. Current originals total **96,287 bytes**; private recordings and disposable exports remain ignored.
+- Actual [Canvas pipeline](evidence/canvas-pipeline.json): **PASS**, 2 native vector shots, 30 frames at 160x284; six boundary/middle inspections, no scene warnings, same-browser seek pixels equal. Silent, SFX-only soundtrack, synthetic-tone narration and full-mix exports all passed separate decode/spec/audio QA.
+- Actual negative browser cases reject timeline mismatches, nonfinite vectors, wholly outside subjects and missing subject marks; empty soundtrack preserves previous output. Final rendering refuses missing topic approval and no approvals are created. Resolver tests preserve unsupported sketch/other-language requests as blockers.
+- The browser actually decoded the committed 96x96 PNG to known RGB pixels and the WAV to 48,000 mono samples at 48 kHz. These are image/sync diagnostics, **not speech, listening acceptance or approved art**. Native shape primitives do not yet import external image/audio tracks.
+- Native Canvas, existing dimensional preview/final pipelines, browser-protocol negative fixtures and explicit migration smoke were rerun under the new shared-asset fingerprints: PASS.
+- New shared assets join runtime fingerprints intentionally, invalidating old approvals/QA. Full-size/long-duration performance, brush/rig/image imports, language shaping, cross-driver determinism and human creative acceptance remain untested/unimplemented as documented.
+
 ## Browser-adapter protocol checkpoint
 
 - Full check: **54 JavaScript tests / 11 Python tests / 730 immutable hashes / 282 exclusions PASS**. Four new unit regressions cover runtime version/style/duration/dimensions/methods, structural JPEG rejection, finite snapshots and actual seek-pixel equality even with empty snapshots.

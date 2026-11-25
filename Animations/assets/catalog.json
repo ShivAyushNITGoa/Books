@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "color-target",
+      "path": "fixtures/color-target.png",
+      "kind": "image",
+      "bytes": 243,
+      "sha256": "2bb0050d761b7cbee13421563d806d830c560a8946f89b18bfd6aedbe94f3dd3",
+      "purpose": "Decode/color/layout diagnostic only; no visual acceptance or reference likeness implied.",
+      "source": "tools/generate-fixture-assets.py (original procedural bytes; no external samples)",
+      "rights": {
+        "status": "cleared",
+        "license": "UNLICENSED",
+        "basis": "Project-authored geometric blocks/integer waveform; no imported third-party media or personal recording.",
+        "allowedUse": "Repository-local diagnostics. No blanket redistribution license or human creative approval is granted."
+      }
+    },
+    {
+      "id": "sync-marker",
+      "path": "fixtures/sync-marker.wav",
+      "kind": "audio",
+      "bytes": 96044,
+      "sha256": "21841e52dfd1ee8675b8c8d7b49b442990e79e7bd8e5cbf8e93bf9dbac6a2aad",
+      "purpose": "One-second sync/decode diagnostic with two short clicks; never label as narration or music.",
+      "source": "tools/generate-fixture-assets.py (original procedural bytes; no external samples)",
+      "rights": {
+        "status": "cleared",
+        "license": "UNLICENSED",
+        "basis": "Project-authored geometric blocks/integer waveform; no imported third-party media or personal recording.",
+        "allowedUse": "Repository-local diagnostics. No blanket redistribution license or human creative approval is granted."
+      }
+    }
+  ]
+}

@@ -56,7 +56,8 @@ The first release has one main value per axis. A future UI should allow shot-lev
 |---|---|---|
 | Stylized volumetric actor/explainer | `dimensional-three` | Existing backend, authored scene required; default materials/rig only |
 | Layered illustration/sprite depth | `layered-three` | Manual adaptation; studio alternate is not a universal parallax importer |
-| 2D sketches, vector characters, painterly illustration | `canvas-2d` | Proposed backend; not implemented by flattening the 3D character |
+| Minimal/technical 2D vectors | `canvas-2d` | Implemented native circle/rect/line/Latin-text lane; [contract and real diagnostic](../CANVAS_2D.md) |
+| 2D sketches, vector characters, painterly illustration | `canvas-2d` plus future brush/rig work | Unsupported appearance remains blocked; the current vector starter is not a substitute |
 | Semantic maths/technical diagrams | `manim` | Proposed specialist integration; voiceover/bookmark ideas researched |
 | Typography and layout-heavy motion | `html-motion` | Proposed specialist integration; seek/readiness/audio adapter still needed |
 | Complex/premium or photoreal 3D | `blender` | Proposed DCC workflow/worker; no Blender adapter installed |
@@ -150,4 +151,4 @@ Retain existing root contract/hash/finite-geometry/full-decode/audio tests. Add 
 - [Audit method and exact progress](../../research/audit/README.md): complete pinned path inventory and separately recorded per-file semantic reviews.
 - [Motion-skills first bounded audit](../../research/audit/reviews/iart-ai--motion-skills.json): all eight non-media files reviewed statically; two GIFs excluded. The hub links many separate packs—it does not contain all those implementations.
 
-No upstream project was installed or executed for this extension. No third-party source/media/dependency tree was imported into the active engine. Research metadata and this original planner/specification do not change inherited source licensing. See [LICENSE_STATUS](../../LICENSE_STATUS.md).
+No upstream project was installed or executed for this extension. No third-party source/media/dependency tree was imported into the active engine by that research extension. Subsequent original Canvas and cataloged-media work is documented separately in the [work queue](../ROADMAP.md). Research metadata and this original planner/specification do not change inherited source licensing. See [LICENSE_STATUS](../../LICENSE_STATUS.md).

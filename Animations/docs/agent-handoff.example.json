@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "kind": "human-readable-agent-handoff",
+  "task": "Replace this example with the actual authorized task; this file does not authorize execution",
+  "project": null,
+  "requirements": {
+    "audience": null,
+    "appearance": null,
+    "dimension": null,
+    "pace": null,
+    "tone": null,
+    "previewAudio": "ask"
+  },
+  "changedPaths": [],
+  "checks": [],
+  "checkFormat": {"command": "exact command that was actually run", "outcome": "passed | failed | not-run", "evidencePath": null, "limits": "What this result does not establish"},
+  "blockers": [],
+  "nextAction": "Read the canonical instructions and obtain the real task; do not execute this template",
+  "approvalsStillRequired": ["topic", "script", "visual-bible", "look", "storyboard", "preview", "voice", "build", "delivery"],
+  "humanApprovalGranted": false,
+  "containsSecretsOrMediaBytes": false
+}

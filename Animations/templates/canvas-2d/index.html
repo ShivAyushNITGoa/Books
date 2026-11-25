@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Animations vector preview</title>
+<style>@font-face{font-family:Cap;src:url('/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2');font-weight:800}html,body{margin:0;background:#111}canvas{display:block;max-width:100%;max-height:100vh;width:auto;height:auto;margin:auto}</style></head>
+<body><canvas id="out"></canvas><script type="module">
+try{const response=await fetch('./project.json');if(!response.ok)throw Error('Missing project');const p=await response.json();const c=document.getElementById('out');c.width=p.width;c.height=p.height;const {scene}=await import('./film.js');const {installCanvasAdapter}=await import('/engine/canvas/adapter.js');await installCanvasAdapter(p,scene);}
+catch(e){window.animationsError=String(e.stack||e);console.error(e);document.body.insertAdjacentText('beforeend',String(e));}
+</script></body></html>

@@ -4,7 +4,7 @@ import {realpath,stat} from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 export const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.woff2':'font/woff2','.ttf':'font/ttf','.wav':'audio/wav','.mp3':'audio/mpeg','.flac':'audio/flac','.ogg':'audio/ogg','.png':'image/png','.jpg':'image/jpeg','.srt':'text/plain'};
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.woff2':'font/woff2','.ttf':'font/ttf','.wav':'audio/wav','.mp3':'audio/mpeg','.flac':'audio/flac','.ogg':'audio/ogg','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.mp4':'video/mp4','.webm':'video/webm','.srt':'text/plain'};
 export function safeRequest(raw){
  let s;try{s=decodeURIComponent(raw.split('?')[0]);}catch{throw Error('Malformed URI');}
  if(!s.startsWith('/')||s.includes('\\')||s.includes('\0')||s.split('/').some(p=>p==='..'||p.startsWith('.')))throw Error('Private or traversing path');
@@ -17,7 +17,7 @@ export async function resolveInside(base,name){
 }
 export async function serve(project,{port=0,host='127.0.0.1'}={}){
  project=await realpath(project);
- const mounts=[['/_engine/',path.join(ROOT,'studio/engine')],['/engine/',path.join(ROOT,'engine')],['/node_modules/three/',path.join(ROOT,'node_modules/three')],['/node_modules/@fontsource/poppins/',path.join(ROOT,'node_modules/@fontsource/poppins')]];
+ const mounts=[['/_assets/',path.join(ROOT,'assets')],['/_engine/',path.join(ROOT,'studio/engine')],['/engine/',path.join(ROOT,'engine')],['/node_modules/three/',path.join(ROOT,'node_modules/three')],['/node_modules/@fontsource/poppins/',path.join(ROOT,'node_modules/@fontsource/poppins')]];
  const server=http.createServer(async(req,res)=>{
   try{
    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}

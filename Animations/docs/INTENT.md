@@ -50,7 +50,7 @@ Unknown fields, invalid enum choices, missing audience/goal, invalid paths, dupl
 `resolveIntent` returns normalized intent, delivery settings, independent effective shot selections, recommendation, selected backend, source of selection, capability declaration and blockers.
 
 - **No silent substitution:** explicit backend remains selected even when incompatible. A requested 2D shot using the 3D-only root lane gets a dimension blocker, not a flattened actor or an automatic engine switch.
-- **Recommended is not implemented:** choosing Manim/Blender/Canvas produces a proposed-integration blocker, not installation or scene generation.
+- **Recommended is not necessarily implemented:** Manim/Blender remain proposed integrations. Native Canvas now supports authored minimal/technical English vectors; unsupported Canvas appearances/languages receive explicit blockers. No resolver installs anything or generates approved scenes.
 - **Authored is not accepted:** even the available root Three lane still needs authored scene/material/camera work and fresh runtime/human evidence.
 - **Limits are explicit:** the actual root project limit is ten minutes at 30 fps, even though planning accepts requests up to one hour. The resolver reports the incompatibility instead of changing duration.
 - **Appearance is not dimension:** unsupported 3D sketch/painterly/typography treatments require their own materials/line rendering and tests. The default treatment is not silently substituted.
@@ -79,5 +79,5 @@ Registry data is source-controlled and included in runtime fingerprints alongsid
 
 - Extend explicit draft migration beyond the supported dimensional/stylized/English lane, with deliberate authorship and per-adapter proofs; do not infer creative approval.
 - Add per-backend adapter schemas, capability-specific runtime fixtures, font/language evidence and resource measurements as real integrations arrive.
-- Resolve/author unsupported combinations, implement the first 2D lane and then build the UI. Non-speech preview support is now implemented for the dimensional root lane.
+- Resolve/author unsupported combinations, expand the first bounded native 2D lane and build the UI. Non-speech preview support is implemented for both available root lanes.
 - Maintain the [work queue](ROADMAP.md) and [separate exhaustive audit ledger](../research/audit/README.md). Contract validation is not semantic source review.

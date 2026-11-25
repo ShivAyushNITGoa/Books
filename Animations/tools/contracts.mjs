@@ -3,7 +3,7 @@ const fail=m=>{throw new Error(m);};
 export function validateProject(p){
  if(!p||p.schemaVersion!==1)fail('Unsupported project schema');
  if(!/^[a-z0-9][a-z0-9-]{0,63}$/.test(p.id))fail('Invalid project id');
- if(!['dimensional','studio'].includes(p.style))fail('Unknown style');
+ if(!['dimensional','studio','canvas-2d'].includes(p.style))fail('Unknown style');
  for(const k of ['fps','width','height','durationFrames'])if(!Number.isSafeInteger(p[k])||p[k]<=0)fail('Invalid '+k);
  if(p.fps!==30)fail('Canonical timebase is 30 fps; normalize references explicitly');
  if(p.width%2||p.height%2||p.width<160||p.height<160||p.width>3840||p.height>3840)fail('Invalid output dimensions');
