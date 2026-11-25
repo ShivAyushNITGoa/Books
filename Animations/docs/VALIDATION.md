@@ -2,6 +2,12 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Animation skill and strict technical automation
+
+- Full `npm --prefix Animations run check`: **110 JavaScript / 46 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Seventeen new JS tests cover requirement/audio preservation, unsupported draft lanes, explicit options, Node-only discovery, ordered execution, false/partial/mismatched evidence, source/artifact mutation, lock/symlink/output safety, exclusive drafting, failure exit codes, rerun freshness and skill discoverability. Test doubles are explicitly not render evidence.
+- Actual `node tools/restricted-runtime.mjs tests/automation-pipeline.mjs` from `Animations/`: **PASS**. Native Canvas 160×284 / 30-frame silent and procedural-soundtrack runs, plus dimensional 160×284 / 30-frame silent run, through the actual CLI/Chromium/FFmpeg pipeline. All-frame scene inspection, sampled seek pixel/state equality and decoded QA passed. Existing-output refusal, malformed-timeline stop-before-export, previous-output preservation, lock release and final-without-human-gates rejection passed. [Recorded evidence](evidence/automation-pipeline.json).
+- New [skill/runner](AUTOMATION.md) does not execute AI providers/TTS/ASR, acquire assets/models, invent measured speech, create approvals or claim human listening/visual/delivery acceptance. Synthetic technical fixtures were removed; no private narration or rendered binaries committed. Historical source/research coverage is unchanged. Older checkpoints below describe their own earlier executed scope, not current counts.
+
 ## Active 50,000-source-file request: usefulness register and 26 new reviews
 
 - Full `npm run check`: **93 JavaScript / 38 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Eight new findings-test methods cover incomplete target/source-candidate counts, exact per-file prose reproduction, null unread judgments, full required-path export, executable/empty/ambiguous taxonomy, invalid utility/schema/baseline/request membership and tranche identity/no credential copying. Existing queue tests now distinguish immutable 84-file evidence from later live progress.

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "scope": "Reusable animation skill, architecture analysis and strict orchestration of existing production functions. No new reviewed-source credit.",
+  "standardCheck": {
+    "command": "npm --prefix Animations run check",
+    "exitCode": 0,
+    "javascriptPassed": 110,
+    "pythonPassed": 46,
+    "newAutomationJavaScriptTests": 17,
+    "immutableSourceHashes": 730,
+    "historicalExclusions": 282,
+    "curatedAssets": 2
+  },
+  "actualRuntimeCheck": {
+    "command": "node tools/restricted-runtime.mjs tests/automation-pipeline.mjs",
+    "cwd": "Animations/",
+    "exitCode": 0,
+    "evidence": "automation-pipeline.json",
+    "backends": [
+      "canvas-2d",
+      "dimensional"
+    ],
+    "previewModes": {
+      "canvas-2d": [
+        "silent",
+        "soundtrack"
+      ],
+      "dimensional": [
+        "silent"
+      ]
+    },
+    "dimensions": [
+      160,
+      284
+    ],
+    "framesPerRun": 30,
+    "humanApprovalsCreated": false
+  },
+  "localMarkdownLinksChecked": true,
+  "sourceIdentity": {
+    "Animations/tools/automation.mjs": "0f33a33daa39caa3708640718667b61ddb38e2095fdd46b63575e4250f8c7931",
+    "Animations/tools/animations.mjs": "16da2867f2f22c7d6ead4984edafa763377a8d73b440f646c7e90a12b55c1844",
+    "Animations/skills/animation-automation/SKILL.md": "827e9e0bc15e3f42c2d6fc1cc540f3dfa60810d9cba50cfb7ea1c5965404ddee"
+  },
+  "limits": "Offline/control-flow tests and synthetic actual browser/codec execution are separate. No provider/TTS/ASR/model/media acquisition, actual speech alignment, listening, creative/rights approval, autonomous arbitrary story generation or final user-film delivery. No new runtime dependencies or immutable/legacy production edits."
+}

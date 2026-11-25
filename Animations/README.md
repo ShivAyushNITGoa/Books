@@ -10,6 +10,22 @@ This is not a drag-and-drop desktop editor or an automatic guarantee of referenc
 
 > **Rights:** neither source repository supplied a blanket license covering all first-party material. See [LICENSE_STATUS.md](LICENSE_STATUS.md). Inclusion in Books does not grant otherwise-missing redistribution rights; attribution and license notices are preserved.
 
+## Animation automation skill
+
+Use [the reusable skill](skills/animation-automation/SKILL.md) with a capable coding assistant to clarify a brief, preserve independent creative/audio choices, author actual scenes and run the production loop. [Usage/recovery](docs/AUTOMATION.md) · [repo architecture analysis](docs/AUTOMATION_ANALYSIS.md).
+
+```sh
+# From Animations/:
+node tools/animations.mjs automate describe
+node tools/animations.mjs automate plan docs/universal/example-canvas-intent.json
+# After authoring a project and confirming this preview's audio:
+node tools/animations.mjs automate run projects/my-film --preview --audio silent
+# After actual voice and fresh ordered human gates through build:
+node tools/animations.mjs automate run projects/my-film --final
+```
+
+The runner automates **preflight → every-frame inspection/seek check → render → full-decode/spec/audio QA**, with local per-run journals, explicit overwrite and fail-fast behavior. Preview audio is required explicitly; no permanent silent default. The skill is not a model/TTS gateway: scripts/scenes still need authorship, optional audio generation needs authorization/tools, and human approvals/delivery are never fabricated. Read-only discovery/planning still works before npm dependencies are installed.
+
 ## Latest source-review checkpoint
 
 **What is worth using in this bundle?** [Practical source selection](research/audit/BUNDLE_SELECTION.md): 12 source-backed contracts/concepts/test selections mapped to existing modules; all 54,232 required source/text entries filtered into inspect-first/support/defer/hold. The 1,850 inspect-first paths include 1,544 unread candidates, not certified useful code. No bulk source import or new backend is implied.

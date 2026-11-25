@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-animation-automation-smoke",
+  "startedAt": "2026-11-25T19:16:14.281Z",
+  "passed": true,
+  "dimensional": {
+    "passed": true,
+    "backend": "dimensional",
+    "frames": 30,
+    "geometry": [
+      160,
+      284
+    ],
+    "audioMode": "silent",
+    "allFrameInspection": true,
+    "seekPixelsEqual": true,
+    "fullDecodeQAPassed": true,
+    "authoredUserFilm": false
+  },
+  "backend": "canvas-2d",
+  "geometry": [
+    160,
+    284
+  ],
+  "frames": 30,
+  "actualCLIExecution": true,
+  "inspection": "all frames plus sampled pixel/state seek equality",
+  "previewModesPassed": [
+    "silent",
+    "soundtrack"
+  ],
+  "fullDecodeQAPassed": true,
+  "explicitOverwriteRequired": true,
+  "failedInspectionStopsBeforeExport": true,
+  "priorOutputPreservedOnPreflightAndInspectionFailure": true,
+  "finalWithoutHumanGatesRejected": true,
+  "approvalsCreated": false,
+  "lockReleased": true,
+  "limits": "Technical synthetic vector, dimensional actor and procedural non-speech audio fixtures only. No natural-language scene generation, speech/TTS/ASR, user-media import, listening, visual acceptance, human approval or final delivery. Temporary project/artifacts removed after verification.",
+  "finishedAt": "2026-11-25T19:17:58.460Z",
+  "canvasRunJournals": 5,
+  "totalRunJournals": 6
+}

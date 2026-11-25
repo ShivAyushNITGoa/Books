@@ -13,6 +13,7 @@ import {agentContext} from './agent-context.mjs';
 import {verifyAssetCatalog} from './assets.mjs';
 const help=`Animations — combined production toolkit
   workbench [--port 3334]                   local guided planner/shot editor; no writes/render
+  automate [describe|plan|draft|status|run]  reusable skill workflow; use automate describe
   context [<folder>]                       read-only provider-neutral agent context (JSON)
   assets --verify                          verify curated media provenance/size/hashes
   plan <answers.json> | --questions | --interactive  guided advisory workflow selector
@@ -42,6 +43,9 @@ try{
   const port=Number(option('port')||3334);if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid port');
   const {servePlanner}=await import('./planner-server.mjs');const server=await servePlanner({port,host:'0.0.0.0'});console.log(`Animations workbench: http://0.0.0.0:${server.port}`);
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close().then(()=>process.exit(0)));
+ }else if(command==='automate'){
+  const {runAutomation}=await import('./automation.mjs');
+  console.log(JSON.stringify(await runAutomation(args),null,2));
  }else if(command==='context'){
   if(args.length>1||(args[0]&&args[0].startsWith('--')))throw Error('Use context [<project-folder>]');
   console.log(JSON.stringify(await agentContext(args[0]),null,2));
@@ -101,4 +105,4 @@ try{
    const state=await readApprovals(dir);for(const gate of GATES){const r=state[gate];console.log(gate,r?r.fingerprint===await fingerprint(dir,p,gate)?'approved (fingerprint fresh; evidence revalidated at use)':'STALE':'pending');}
   }else throw Error('Unknown command. Run npm run animations -- help');
  }
-}catch(e){console.error('FAIL:',e.message);process.exitCode=1;}
+}catch(e){if(e.report)console.log(JSON.stringify(e.report,null,2));console.error('FAIL:',e.message);process.exitCode=1;}

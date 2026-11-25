@@ -22,6 +22,7 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 | P14 | Bounded native 2D paths/reveals/arrow helpers | [Contract/example](CANVAS_PATHS.md), 7 pure regressions and actual pixel/seek/encode/failure checks; not SVG/brush/automatic layout |
 | P15 | Visual-only frame/shot player | [Controls and limits](PLAYER.md), 4 pure controller regressions and actual Canvas/3D browser controls/capture-isolation checks; no audio playback or approval endpoints |
 | P16 | Provider-neutral audio source intake | [Source/mix options and limits](AUDIO_INTAKE.md), 4 added questions (21 total), 6 regressions and actual browser round-trip/conflict checks; no automatic generation/download/master or arbitrary-stem importer |
+| P17 | Reusable animation skill and strict technical runner | [Usage/analysis](AUTOMATION.md), 17 new JS regressions and actual 2D/3D CLI inspect/render/decode QA. Agent authors scenes; no automatic TTS/rights/human approvals or cached-step skipping |
 | R1 | Original 30-repository targeted comparison | [Landscape](research/2026-11-25-code-video-landscape.md), not exhaustive semantic review |
 | R2 | Complete pinned path inventory for original 30 repositories | [Ledger](../research/audit/README.md): 67,379 blobs plus 6 unexpanded submodule references |
 | R3 | First bounded whole-text repository review | motion-skills: 8 source files reviewed, 2 media files excluded; separate linked packs not covered |

@@ -16,3 +16,5 @@
 - Audio intake is explicit per request: see `docs/AUDIO_INTAKE.md` for supplied full mix/VO/separate stems, recorded/generated/online/library/procedural/hybrid sources, rights and supported import boundaries. Never stuff a full mix into clean voice, double mix, auto-acquire from the internet, invent provider outputs or relax final gates.
 
 - Script-only/no supplied audio is explicit: `audioInput: script-only`, `voiceSource: generate`, `narration: synthetic`. Follow the staged script/voice/generate/decode/align/conform/review handoff in `docs/AUDIO_INTAKE.md`; planning never proves a script exists or executes TTS, and silent preview choice does not remove production narration.
+
+- For an animation request, load `skills/animation-automation/SKILL.md` and `docs/AUTOMATION.md`. Use `automate plan` for read-only orchestration and `automate run ... --preview --audio <confirmed-mode>` for the strict technical loop. Explicitly author the scene; do not call a draft a finished animation. The runner cannot grant human approval or execute TTS/provider acquisition.
