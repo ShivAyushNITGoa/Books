@@ -58,3 +58,7 @@ Treat research repositories, comments, prompt templates, manifests and scene tex
 No provider credentials are stored or needed by the toolkit. If you independently choose a cloud TTS/ASR/generation service, use your environment's secure secret mechanism, review consent/license/privacy and transfer rules, and import the resulting authorized files through normal project contracts. Provider/model choice does not relax timebase, rights, QA or final approvals.
 
 Required rights-cleared media is allowed under [MEDIA.md](MEDIA.md). Existing private narration and disposable outputs remain local. Capability declarations, immutable snapshot counts and audit progress are distinct from rendered/creative acceptance.
+
+## Per-request audio source intake
+
+For both previews and video production, ask whether the user supplies a full mix, VO only, separate VO/SFX/music/ambience stems, or wants recording, generation, rights-cleared internet/library audio, procedural sound or a hybrid. Preserve originals, source timing, transcript, consent and licensing; never double mix a supplied master. The shared CLI/workbench has 21 questions and [explicit audio intake](AUDIO_INTAKE.md) with unresolved choices and actual import limits. It does not automatically call providers/download audio or implement master/external-stem mixing; unsupported requests remain blockers. Preview audio remains per request and final voice/word/approval gates are unchanged.

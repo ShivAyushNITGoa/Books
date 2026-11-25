@@ -14,7 +14,7 @@ npm run animations -- plan --interactive
 npm run animations -- plan docs/universal/example-answers.json
 ```
 
-The interactive command asks seventeen questions in order. File mode takes the same answers as strict JSON. `previewAudio` accepts `silent`, `with-audio` or `ask`. Older files omitting it default to `ask`, never to an assumed permanent preference. It rejects unknown fields and invalid values. Both return an **advisory JSON plan**, without installing dependencies, rendering media, making network calls, writing approvals or modifying a project. Interactive mode needs an open terminal; use file mode in automation.
+The interactive command asks twenty-one questions in order. File mode takes the same answers as strict JSON. `previewAudio` accepts `silent`, `with-audio` or `ask`. Older files omitting it default to `ask`, never to an assumed permanent preference. It rejects unknown fields and invalid values. Both return an **advisory JSON plan**, without installing dependencies, rendering media, making network calls, writing approvals or modifying a project. Interactive mode needs an open terminal; use file mode in automation.
 
 Copy [example-answers.json](example-answers.json), edit it, and run the last command. Do not pass the answer file to `render`: it is not a `project.json`. The current engine's `project.style = dimensional|studio` is a legacy starter choice; it does not encode the independent appearance and dimension selections below.
 
@@ -30,6 +30,7 @@ Copy [example-answers.json](example-answers.json), edit it, and run the last com
 | Presentation | Character, diagram, typography, screen, interview, mixed | One film may change presentation shot by shot |
 | Delivery | Length, vertical/landscape/square, language, caption mode | Delivery geometry does not dictate narrative tone |
 | Preview audio | Silent, with audio, or ask | Chosen for each review, independently of final narration |
+| Audio source intake | Supplied full mix, VO only, separate stems, creation, hybrid or none; independent provided/record/generate/internet/library/procedural origins | Source acquisition is not a preview preference or an implemented importer; [details](../AUDIO_INTAKE.md) |
 | Voice/sound | Recording/synthetic/none, voice-only/SFX/music | Music alone is not a substitute when narration was requested |
 | Resources | CPU, integrated GPU, dedicated GPU, remote worker; quality; offline requirement | A high-end style choice cannot manufacture hardware or network access |
 | Rights | Cleared or pending | A rendering capability is not permission to use an asset or voice |

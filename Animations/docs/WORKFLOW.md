@@ -93,3 +93,7 @@ Human review must separately confirm: factual accuracy and rights; intended styl
 - Look/preview/build/delivery conservatively bind all project source, active engine, studio runtime, root tools and npm lock.
 - Generated MP4/WAV/stems/review screenshots are not source and must not enter Git.
 - A source filename that looks historical does not confer approval. New films require new decisions.
+
+## Per-request audio source intake
+
+For both previews and video production, ask whether the user supplies a full mix, VO only, separate VO/SFX/music/ambience stems, or wants recording, generation, rights-cleared internet/library audio, procedural sound or a hybrid. Preserve originals, source timing, transcript, consent and licensing; never double mix a supplied master. The shared CLI/workbench has 21 questions and [explicit audio intake](AUDIO_INTAKE.md) with unresolved choices and actual import limits. It does not automatically call providers/download audio or implement master/external-stem mixing; unsupported requests remain blockers. Preview audio remains per request and final voice/word/approval gates are unchanged.

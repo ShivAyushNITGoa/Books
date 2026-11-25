@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "expansions": [
+    {
+      "parentRepository": "midrender/revideo",
+      "parentCommit": "b5de67a009a55aa2768a1e178b0446b2479a0b4e",
+      "parentPath": "packages/create/examples",
+      "repository": "redotvideo/examples",
+      "url": "https://github.com/redotvideo/examples",
+      "commit": "25dd6b1763a97549b2c3bbe03bdfdf7201d803bb",
+      "inventory": "submodule-inventories/redotvideo--examples.jsonl",
+      "inventorySHA256": "d0758ee6d68cfb8a16454fe996ad8aa7e5874ac46d4cf9534699ac04a81234c8",
+      "upstreamTreeSHA256": "81e57604682a34baf42d18ac79134bac03727228f0028cc5d5deba146a88b055",
+      "treeComplete": true,
+      "entries": 101,
+      "blobs": 101,
+      "submodules": 0,
+      "scopes": {
+        "content-review-required": 97,
+        "asset-excluded-by-path-policy": 4
+      },
+      "originEvidence": "Pinned parent .gitmodules and mode-160000 reference; complete GitHub recursive child tree; no submodule checkout or upstream execution.",
+      "licenseStatus": "No LICENSE file in pinned child tree; parent MIT package metadata does not establish a blanket grant for child examples or external assets."
+    }
+  ]
+}

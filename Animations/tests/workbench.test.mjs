@@ -29,7 +29,7 @@ test('actual workbench HTTP endpoints share strict planning/resolver semantics a
  const post=(route,value,extra={})=>fetch(base+route,{method:'POST',headers:{Origin:base,'Content-Type':'application/json','X-Animations-UI':'1',...extra},body:JSON.stringify(value)});
  try{
   const home=await fetch(base+'/');assert.equal(home.status,200);assert.match(await home.text(),/Planning workbench/);assert(!home.headers.get('x-frame-options'));assert.match(home.headers.get('content-security-policy'),/script-src 'self'/);
-  const schema=await (await fetch(base+'/api/schema')).json();assert.equal(schema.questions.length,17);assert.equal(schema.defaults.previewAudio,'ask');assert.equal(schema.defaults.rights,'pending');
+  const schema=await (await fetch(base+'/api/schema')).json();assert.equal(schema.questions.length,21);assert.equal(schema.defaults.previewAudio,'ask');assert.equal(schema.defaults.rights,'pending');
   for(const p of ['/app.js','/model.js','/style.css'])assert.equal((await fetch(base+p)).status,200);
   for(const p of ['/project.json','/projects/private/project.json','/tools/animations.mjs','/.git/config','/api/execute','/api/render','/api/approve'])assert([400,404].includes((await fetch(base+p)).status),p);
   assert.equal((await fetch(base+'/app.js',{method:'HEAD'})).headers.get('content-type'),'text/javascript; charset=utf-8');

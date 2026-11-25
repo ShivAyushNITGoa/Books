@@ -1,0 +1,318 @@
+{
+  "repository": "redotvideo/examples",
+  "commit": "25dd6b1763a97549b2c3bbe03bdfdf7201d803bb",
+  "method": "Full lock JSON parse; all 1321 package records projected/read by distinct record with membership retained; registry URLs/integrity flags checked, no tarballs/install/scripts/vulnerability scan executed.",
+  "files": {
+    "github-stars-celebration/package-lock.json": {
+      "lockfileVersion": 3,
+      "root": {
+        "name": "github-stars-celebration",
+        "version": "0.0.0",
+        "dependencies": {
+          "@revideo/2d": "^0.4.2",
+          "@revideo/core": "^0.4.2",
+          "@revideo/ffmpeg": "^0.4.2",
+          "@revideo/renderer": "^0.4.2",
+          "@revideo/vite-plugin": "^0.4.2"
+        },
+        "devDependencies": {
+          "@revideo/cli": "^0.4.2",
+          "@revideo/ui": "^0.4.2",
+          "typescript": "^5.2.2",
+          "vite": "^4.5"
+        }
+      },
+      "packages": 343,
+      "fieldKeys": [
+        "bin",
+        "cpu",
+        "dependencies",
+        "dev",
+        "devDependencies",
+        "devOptional",
+        "engines",
+        "funding",
+        "hasInstallScript",
+        "integrity",
+        "name",
+        "optional",
+        "optionalDependencies",
+        "os",
+        "peerDependencies",
+        "peerDependenciesMeta",
+        "resolved",
+        "version"
+      ],
+      "installScripts": [
+        "node_modules/@ffmpeg-installer/darwin-arm64",
+        "node_modules/@ffmpeg-installer/darwin-x64",
+        "node_modules/@ffmpeg-installer/linux-arm",
+        "node_modules/@ffmpeg-installer/linux-arm64",
+        "node_modules/@ffmpeg-installer/linux-ia32",
+        "node_modules/@ffmpeg-installer/linux-x64",
+        "node_modules/@ffprobe-installer/darwin-arm64",
+        "node_modules/@ffprobe-installer/darwin-x64",
+        "node_modules/@ffprobe-installer/linux-arm",
+        "node_modules/@ffprobe-installer/linux-arm64",
+        "node_modules/@ffprobe-installer/linux-ia32",
+        "node_modules/@ffprobe-installer/linux-x64",
+        "node_modules/@revideo/telemetry",
+        "node_modules/esbuild",
+        "node_modules/ffmpeg-static",
+        "node_modules/fsevents",
+        "node_modules/puppeteer"
+      ],
+      "missingIntegrity": [],
+      "hosts": {
+        "registry.npmjs.org": 343
+      },
+      "revideo": {
+        "node_modules/@revideo/2d": "0.4.2",
+        "node_modules/@revideo/cli": "0.4.2",
+        "node_modules/@revideo/core": "0.4.2",
+        "node_modules/@revideo/ffmpeg": "0.4.2",
+        "node_modules/@revideo/renderer": "0.4.2",
+        "node_modules/@revideo/telemetry": "0.4.2",
+        "node_modules/@revideo/ui": "0.4.2",
+        "node_modules/@revideo/vite-plugin": "0.4.2"
+      }
+    },
+    "parallelized-aws-lambda/revideo-project/package-lock.json": {
+      "lockfileVersion": 3,
+      "root": {
+        "name": "test-revideo-project",
+        "version": "0.0.0",
+        "dependencies": {
+          "@revideo/2d": "0.4.2",
+          "@revideo/core": "0.4.2",
+          "@revideo/ffmpeg": "0.4.2",
+          "@revideo/renderer": "0.4.2",
+          "@revideo/vite-plugin": "0.4.2",
+          "@sparticuz/chromium": "^123.0.1",
+          "aws-lambda": "^1.0.7",
+          "aws-sdk": "^2.1642.0",
+          "ffmpeg-static": "^5.2.0"
+        },
+        "devDependencies": {
+          "@revideo/cli": "^0.4.2",
+          "@revideo/ui": "0.4.2",
+          "typescript": "^5.2.2",
+          "vite": "^4.5"
+        }
+      },
+      "packages": 374,
+      "fieldKeys": [
+        "bin",
+        "cpu",
+        "dependencies",
+        "deprecated",
+        "dev",
+        "devDependencies",
+        "devOptional",
+        "engines",
+        "funding",
+        "hasInstallScript",
+        "integrity",
+        "name",
+        "optional",
+        "optionalDependencies",
+        "os",
+        "peerDependencies",
+        "peerDependenciesMeta",
+        "resolved",
+        "version"
+      ],
+      "installScripts": [
+        "node_modules/@ffmpeg-installer/darwin-arm64",
+        "node_modules/@ffmpeg-installer/darwin-x64",
+        "node_modules/@ffmpeg-installer/linux-arm",
+        "node_modules/@ffmpeg-installer/linux-arm64",
+        "node_modules/@ffmpeg-installer/linux-ia32",
+        "node_modules/@ffmpeg-installer/linux-x64",
+        "node_modules/@ffprobe-installer/darwin-arm64",
+        "node_modules/@ffprobe-installer/darwin-x64",
+        "node_modules/@ffprobe-installer/linux-arm",
+        "node_modules/@ffprobe-installer/linux-arm64",
+        "node_modules/@ffprobe-installer/linux-ia32",
+        "node_modules/@ffprobe-installer/linux-x64",
+        "node_modules/@revideo/telemetry",
+        "node_modules/aws-sdk",
+        "node_modules/esbuild",
+        "node_modules/ffmpeg-static",
+        "node_modules/fsevents",
+        "node_modules/puppeteer"
+      ],
+      "missingIntegrity": [],
+      "hosts": {
+        "registry.npmjs.org": 374
+      },
+      "revideo": {
+        "node_modules/@revideo/2d": "0.4.2",
+        "node_modules/@revideo/cli": "0.4.2",
+        "node_modules/@revideo/core": "0.4.2",
+        "node_modules/@revideo/ffmpeg": "0.4.2",
+        "node_modules/@revideo/renderer": "0.4.2",
+        "node_modules/@revideo/telemetry": "0.4.2",
+        "node_modules/@revideo/ui": "0.4.2",
+        "node_modules/@revideo/vite-plugin": "0.4.2"
+      }
+    },
+    "three-js-example/package-lock.json": {
+      "lockfileVersion": 3,
+      "root": {
+        "name": "3d-testing",
+        "version": "0.0.0",
+        "dependencies": {
+          "@revideo/2d": "0.5.9",
+          "@revideo/core": "0.5.9",
+          "@revideo/ffmpeg": "0.5.9",
+          "@revideo/renderer": "0.5.9",
+          "three": "^0.167.1"
+        },
+        "devDependencies": {
+          "@revideo/ui": "0.5.9",
+          "@revideo/vite-plugin": "0.5.9",
+          "@types/three": "^0.167.1",
+          "typescript": "5.5.4",
+          "vite": "^4.0.0"
+        }
+      },
+      "packages": 246,
+      "fieldKeys": [
+        "bin",
+        "cpu",
+        "dependencies",
+        "dev",
+        "devDependencies",
+        "devOptional",
+        "engines",
+        "funding",
+        "hasInstallScript",
+        "integrity",
+        "name",
+        "optional",
+        "optionalDependencies",
+        "os",
+        "peerDependencies",
+        "peerDependenciesMeta",
+        "resolved",
+        "version"
+      ],
+      "installScripts": [
+        "node_modules/@ffmpeg-installer/darwin-arm64",
+        "node_modules/@ffmpeg-installer/darwin-x64",
+        "node_modules/@ffmpeg-installer/linux-arm",
+        "node_modules/@ffmpeg-installer/linux-arm64",
+        "node_modules/@ffmpeg-installer/linux-ia32",
+        "node_modules/@ffmpeg-installer/linux-x64",
+        "node_modules/@ffprobe-installer/darwin-arm64",
+        "node_modules/@ffprobe-installer/darwin-x64",
+        "node_modules/@ffprobe-installer/linux-arm",
+        "node_modules/@ffprobe-installer/linux-arm64",
+        "node_modules/@ffprobe-installer/linux-ia32",
+        "node_modules/@ffprobe-installer/linux-x64",
+        "node_modules/@revideo/telemetry",
+        "node_modules/esbuild",
+        "node_modules/fsevents",
+        "node_modules/puppeteer"
+      ],
+      "missingIntegrity": [],
+      "hosts": {
+        "registry.npmjs.org": 246
+      },
+      "revideo": {
+        "node_modules/@revideo/2d": "0.5.9",
+        "node_modules/@revideo/core": "0.5.9",
+        "node_modules/@revideo/core/node_modules/chroma-js": "2.4.2",
+        "node_modules/@revideo/ffmpeg": "0.5.9",
+        "node_modules/@revideo/renderer": "0.5.9",
+        "node_modules/@revideo/telemetry": "0.5.9",
+        "node_modules/@revideo/ui": "0.5.9",
+        "node_modules/@revideo/vite-plugin": "0.5.9"
+      }
+    },
+    "youtube-shorts/package-lock.json": {
+      "lockfileVersion": 3,
+      "root": {
+        "name": "revideo",
+        "version": "0.0.0",
+        "dependencies": {
+          "@deepgram/sdk": "^3.3.1",
+          "@revideo/2d": "0.5.9",
+          "@revideo/cli": "0.5.9",
+          "@revideo/core": "0.5.9",
+          "@revideo/ffmpeg": "0.5.9",
+          "@revideo/renderer": "0.5.9",
+          "@revideo/vite-plugin": "0.5.9",
+          "dotenv": "^16.4.5",
+          "express": "^4.19.2",
+          "openai": "^4.40.2",
+          "uuid": "^9.0.1"
+        },
+        "devDependencies": {
+          "@revideo/ui": "0.5.9",
+          "@types/uuid": "^9.0.8",
+          "typescript": "5.5.4",
+          "vite": "^4.5"
+        }
+      },
+      "packages": 358,
+      "fieldKeys": [
+        "bin",
+        "cpu",
+        "dependencies",
+        "dev",
+        "devDependencies",
+        "devOptional",
+        "engines",
+        "funding",
+        "hasInstallScript",
+        "integrity",
+        "name",
+        "optional",
+        "optionalDependencies",
+        "os",
+        "peerDependencies",
+        "peerDependenciesMeta",
+        "resolved",
+        "version"
+      ],
+      "installScripts": [
+        "node_modules/@ffmpeg-installer/darwin-arm64",
+        "node_modules/@ffmpeg-installer/darwin-x64",
+        "node_modules/@ffmpeg-installer/linux-arm",
+        "node_modules/@ffmpeg-installer/linux-arm64",
+        "node_modules/@ffmpeg-installer/linux-ia32",
+        "node_modules/@ffmpeg-installer/linux-x64",
+        "node_modules/@ffprobe-installer/darwin-arm64",
+        "node_modules/@ffprobe-installer/darwin-x64",
+        "node_modules/@ffprobe-installer/linux-arm",
+        "node_modules/@ffprobe-installer/linux-arm64",
+        "node_modules/@ffprobe-installer/linux-ia32",
+        "node_modules/@ffprobe-installer/linux-x64",
+        "node_modules/@revideo/telemetry",
+        "node_modules/bufferutil",
+        "node_modules/es5-ext",
+        "node_modules/esbuild",
+        "node_modules/fsevents",
+        "node_modules/puppeteer",
+        "node_modules/utf-8-validate"
+      ],
+      "missingIntegrity": [],
+      "hosts": {
+        "registry.npmjs.org": 358
+      },
+      "revideo": {
+        "node_modules/@revideo/2d": "0.5.9",
+        "node_modules/@revideo/cli": "0.5.9",
+        "node_modules/@revideo/cli/node_modules/commander": "12.0.0",
+        "node_modules/@revideo/core": "0.5.9",
+        "node_modules/@revideo/ffmpeg": "0.5.9",
+        "node_modules/@revideo/renderer": "0.5.9",
+        "node_modules/@revideo/telemetry": "0.5.9",
+        "node_modules/@revideo/ui": "0.5.9",
+        "node_modules/@revideo/vite-plugin": "0.5.9"
+      }
+    }
+  }
+}

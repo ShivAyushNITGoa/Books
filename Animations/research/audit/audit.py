@@ -95,6 +95,39 @@ def verify(base=HERE):
         counts.update(scopes)
     actual = {'inventories/' + p.name for p in (base / 'inventories').iterdir()}
     if actual != expected: raise ValueError('Unexpected/missing inventory')
+    baseline_entries = len(index)
+    expansions = load(base / 'submodules.json') if (base / 'submodules.json').exists() else {'schemaVersion': 1, 'expansions': []}
+    if expansions.get('schemaVersion') != 1: raise ValueError('Invalid submodule schema')
+    expanded = set(); child_names = set(); children = []
+    for child in expansions['expansions']:
+        parent_key = (child['parentRepository'], child['parentPath'])
+        if parent_key not in index or parent_key in expanded: raise ValueError('Unknown/duplicate parent submodule')
+        parent, ref = index[parent_key]
+        if ref['type'] != 'commit' or child['parentCommit'] != parent['commit'] or child['commit'] != ref['gitObject']:
+            raise ValueError('Submodule pin does not match parent')
+        name = 'submodule-inventories/' + slug(child['repository']) + '.jsonl'
+        if child['repository'] in repo_counts or name in child_names or child['inventory'] != name or not child['treeComplete']:
+            raise ValueError('Duplicate/unsafe/incomplete child inventory')
+        if child['url'] != 'https://github.com/' + child['repository']: raise ValueError('Invalid child origin')
+        file = base / name
+        if file.is_symlink(): raise ValueError('Symlink child inventory')
+        data = file.read_bytes()
+        if digest(data) != child['inventorySHA256']: raise ValueError('Changed child inventory')
+        rows = [json.loads(x) for x in data.decode().splitlines()]
+        scopes = collections.Counter(r['scope'] for r in rows)
+        if len(rows) != child['entries'] or dict(scopes) != child['scopes']: raise ValueError('Child count drift')
+        if sum(r['type'] == 'blob' for r in rows) != child['blobs'] or sum(r['type'] == 'commit' for r in rows) != child['submodules']:
+            raise ValueError('Child type count drift')
+        repo_counts[child['repository']] = collections.Counter(scopes)
+        for r in rows:
+            key = (child['repository'], r['path']); path = pathlib.PurePosixPath(r['path'])
+            if path.is_absolute() or '..' in path.parts or r['type'] not in ('blob', 'commit') or not re.fullmatch('[0-9a-f]{40}', r['gitObject']):
+                raise ValueError('Unsafe child entry')
+            if key in index or scope(r) != r['scope']: raise ValueError('Duplicate or wrong child scope')
+            index[key] = (child, r)
+        counts.update(scopes); expanded.add(parent_key); child_names.add(name); children.append(child)
+    actual_children = {'submodule-inventories/' + p.name for p in (base / 'submodule-inventories').iterdir()} if (base / 'submodule-inventories').exists() else set()
+    if actual_children != child_names: raise ValueError('Unexpected/missing child inventory')
     reviewed = set()
     for f in sorted((base / 'reviews').glob('*.json')):
         if f.is_symlink(): raise ValueError('Symlink review')
@@ -113,11 +146,22 @@ def verify(base=HERE):
             if evidence != f"https://github.com/{key[0]}/blob/{repo['commit']}/{key[1]}": raise ValueError('Unpinned/mismatched evidence')
             reviewed.add(key); repo_counts[key[0]]['semanticReviewed'] += 1
     pending = counts['content-review-required'] + counts['symlink-target-review-required'] - len(reviewed)
-    return {'passed': True, 'repositoriesInventoried': len(manifest['repositories']), 'entries': len(index),
+    child_progress = []
+    for child in children:
+        c = repo_counts[child['repository']]
+        left = c['content-review-required'] + c['symlink-target-review-required'] - c['semanticReviewed']
+        # Complete means pinned text scope only; excluded media/dependencies never become certified.
+        child_progress.append({'repository': child['repository'], 'parentRepository': child['parentRepository'],
+                               'parentPath': child['parentPath'], 'commit': child['commit'], 'sourceEntriesPending': left,
+                               'semanticReviewed': c['semanticReviewed'], 'textScopeComplete': left == 0 and child['submodules'] == 0})
+    unexpanded = counts['submodule-unexpanded'] - len(expanded)
+    return {'passed': True, 'baselineEntries': baseline_entries, 'expandedSubmodules': len(expanded),
+            'unexpandedSubmodules': unexpanded, 'submoduleProgress': child_progress,
+            'repositoriesInventoried': len(manifest['repositories']), 'entries': len(index),
             'counts': dict(counts), 'semanticReviewed': len(reviewed), 'sourceEntriesPending': pending,
-            'allSourceReviewed': pending == 0 and counts['submodule-unexpanded'] == 0,
+            'allSourceReviewed': pending == 0 and unexpanded == 0,
             'repositories': {k: dict(v) for k, v in repo_counts.items()},
-            'limits': 'Structural/hash checks cannot prove the truth of review prose. Upstream media is excluded, not visually reviewed. Unexpanded submodules remain open scope.'}
+            'limits': 'Structural/hash checks cannot prove the truth of review prose. Upstream media is excluded, not visually reviewed. Expanded submodule text coverage is computed from pinned child entries/reviews, not a declaration. Excluded media and external dependencies are not certified; remaining submodules stay open scope.'}
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('command', choices=['build', 'verify']); p.add_argument('--cache', type=pathlib.Path)

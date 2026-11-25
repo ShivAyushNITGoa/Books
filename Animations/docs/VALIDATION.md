@@ -2,6 +2,15 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## 100-file/submodule and audio-intake checkpoint
+
+- Full `npm run check`: **90 JavaScript / 14 Python / 730 immutable source hashes / 282 historical exclusions / 2 curated assets PASS**. Six new audio-intake regressions and three new submodule integrity/closure regressions. Node-only discovery still works without provider keys or npm engines.
+- [Static batch identity/evidence](../research/audit/evidence/revideo-batch.json): **100 new semantic source/text path records** (97 child + 3 parent; 67 distinct blobs, 669,345 source bytes verified). One existing Revideo gitlink expanded and its complete non-media text scope reviewed; four child media assets excluded, no upstream installs/builds/provider calls/cloud/render execution. [Exact method/findings](../research/audit/REVIDEO_EXAMPLES_REVIEW.md).
+- Offline audit verifier: **142 reviews / 54,090 pending / 1 expanded text-complete submodule / 5 unexpanded**. Added child source entries increase the denominator; this is not a 100-entry reduction of original pending work. Structural validity is not proof of review prose or runtime quality.
+- Actual [workbench browser smoke](evidence/workbench-smoke.json) **PASS**, 21 fields, legacy audio defaults at ask, independent origin edits, intent/handoff import/export round trip, online/offline conflict, full-mix import limitation, narrow viewport, no network requests outside the local workbench and no approvals.
+- Actual `tests/{preview-pipeline,final-pipeline,canvas-pipeline,migration-smoke,canvas-migration-smoke,player-smoke}.mjs` all rerun through `tools/restricted-runtime.mjs`: **PASS**. These verify synthetic plumbing/existing render modes and draft/player regressions, not new external-master/stem imports, audio generation, recorded speech or human listening.
+- Provider-neutral audio source planning does **not** implement automatic acquisition, TTS/SFX service calls, microphone recording, arbitrary external-stem mixing or premixed-master passthrough. Full final voice/word/fresh approval requirements unchanged.
+
 ## Visual frame-player checkpoint
 
 - Full check: **84 JavaScript / 11 Python / 730 immutable hashes / 282 historical exclusions / 2 curated assets PASS**. Four new controller tests cover canonical integer frames, bounded terminal time, explicit play/pause/restart, seek cancellation, disposal and draw-error shutdown.

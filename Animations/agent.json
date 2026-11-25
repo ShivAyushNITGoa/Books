@@ -60,5 +60,6 @@
   "requiredAPIKeys": [],
   "automaticDownloads": false,
   "automaticExecution": false,
-  "automaticHumanApproval": false
+  "automaticHumanApproval": false,
+  "audioIntakePolicy": "docs/AUDIO_INTAKE.md"
 }

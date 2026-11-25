@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-25",
+  "kind": "Pinned static source-text review batch; not upstream runtime certification",
+  "additionalReviewedPaths": 100,
+  "distinctGitBlobs": 67,
+  "verifiedSourceBytes": 669345,
+  "parentReviewedPaths": 3,
+  "childReviewedPaths": 97,
+  "childExcludedMediaPaths": 4,
+  "childNestedSubmodules": 0,
+  "childSymlinks": 0,
+  "baselineSemanticReviewsBefore": 42,
+  "semanticReviewsAfter": 142,
+  "expandedTextCompleteSubmodules": 1,
+  "unexpandedSubmodulesRemaining": 5,
+  "sourceEntriesPending": 54090,
+  "originalInventoriesUnchanged": true,
+  "upstreamExecution": false,
+  "upstreamMediaDownloaded": false,
+  "dependencyImplementationsReviewedByThisBatch": false,
+  "method": "Pinned GitHub blobs decoded; every source byte length/Git SHA1/SHA256 checked against per-file notes. 96 non-lock texts read fully; four entire locks parsed and all distinct package-record projections read with membership retained. Ledger structure/coverage verified separately. Source cache ignored, not mirrored into Books."
+}

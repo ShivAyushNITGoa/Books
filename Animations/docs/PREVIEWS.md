@@ -32,7 +32,7 @@ The active Canvas and dimensional templates include a paused [frame/shot player]
 
 The `narration` and `mix` modes use the supported root audio pipeline, not a historical CLI:
 
-1. Assign real, consented `voice` and corrected measured `words` paths in `project.json`. Files stay local and media is not committed.
+1. Assign real, consented `voice` and corrected measured `words` paths in `project.json`. Private recordings stay local; required rights-cleared media may be included only under [MEDIA.md](MEDIA.md).
 2. Word text must match the script; estimated words are rejected for these audio modes. Audio duration must match the timeline within 0.25 seconds. These checks run before browser capture.
 3. Root captures the scene and captions derived from those words. `narration` explicitly disables authored events, beds and score; `mix` retains them. If the scene has music disabled and no cues, a full mix may contain only voice.
 4. The Python mixer rejects silent/nonfinite voice and produces normalized 48 kHz stereo audio; FFmpeg muxes AAC with H.264 video. Audio previews therefore need the same Python audio dependencies as final mixing.
@@ -73,3 +73,7 @@ node tests/preview-pipeline.mjs
 ```
 
 The executed test used 30 frames at 160×284 with a synthetic tone. It covers silence without voice, music-only and SFX-only soundtracks without voice/word files, empty/invalid soundtrack rejection, narration-only and full-mix paths, different decoded music content, missing voice/audio, stale sources, wrong expected audio mode, duration mismatch, silent voice, overwrite protection, preservation of prior output and scratch cleanup. Its tone and word label are **plumbing fixtures, not real speech or human audiovisual acceptance**. The fixture, all media and test project files are removed afterward; only [non-media evidence](evidence/preview-audio-pipeline.json) is retained.
+
+## Per-request audio source intake
+
+For both previews and video production, ask whether the user supplies a full mix, VO only, separate VO/SFX/music/ambience stems, or wants recording, generation, rights-cleared internet/library audio, procedural sound or a hybrid. Preserve originals, source timing, transcript, consent and licensing; never double mix a supplied master. The shared CLI/workbench has 21 questions and [explicit audio intake](AUDIO_INTAKE.md) with unresolved choices and actual import limits. It does not automatically call providers/download audio or implement master/external-stem mixing; unsupported requests remain blockers. Preview audio remains per request and final voice/word/approval gates are unchanged.

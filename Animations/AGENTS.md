@@ -12,3 +12,5 @@
 - Run npm run check and optional npm run test:browser. Browser tests, codec QA, reference comparison, listening and human acceptance are separate evidence types; report exactly what ran.
 
 - Preview audio is a per-request choice: silent feedback and previews with audio are both valid. Follow the current request and ask if unspecified; do not infer a permanent preference from a past preview. Do not substitute silence for requested audio. Final-render voice/approval/QA requirements remain unchanged.
+
+- Audio intake is explicit per request: see `docs/AUDIO_INTAKE.md` for supplied full mix/VO/separate stems, recorded/generated/online/library/procedural/hybrid sources, rights and supported import boundaries. Never stuff a full mix into clean voice, double mix, auto-acquire from the internet, invent provider outputs or relax final gates.

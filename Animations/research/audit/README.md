@@ -8,18 +8,19 @@ Observed 2026-11-25. The original landscape study compared 30 repositories using
 
 | Measure | Count | Meaning |
 |---|---:|---|
-| Pinned repository trees inventoried | 30 | Every returned tree explicitly reports `truncated: false` |
-| Blob files recorded | 67,379 | Paths, Git object IDs, modes and sizes; not all downloaded/read |
-| Submodule references recorded | 6 | Pinned references; their child trees are **not** expanded |
-| Total ledger entries | 67,385 | Blobs plus submodules |
-| Asset paths excluded by extension policy | 13,244 | Not downloaded/viewed as part of exhaustive text review |
-| Ordinary content entries requiring review | 54,093 | Includes first-party, third-party, lockfiles, generated text, fixtures and docs |
-| Symlink blob targets requiring review | 42 | Need containment/target assessment, not execution/following |
-| Fully recorded semantic source-file reviews | 42 | Complete static reading with individual role/contract/risk/reuse/verification notes |
-| Remaining source entries | 54,093 | 54,093 + 42 − 42; plus unresolved submodule scope |
-| Additional discovery-only repositories | 3 | Not included in the 30 trees or coverage denominator |
+| Original pinned repository trees inventoried | 30 | Historical baseline unchanged; every tree explicitly reports `truncated: false` |
+| Original baseline entries | 67,385 | 67,379 blobs plus 6 gitlinks; original pins/inventories unchanged |
+| Expanded submodule trees | 1 | Revideo examples: 101 child blobs; 97 text paths reviewed, 4 media excluded |
+| Expanded ledger entries | 67,486 | Original baseline plus the child's 101 blobs |
+| Asset paths excluded by extension policy | 13,248 | Original 13,244 plus 4 child assets; not visually reviewed |
+| Ordinary source/text entries | 54,190 | Includes implementation, manifests, lockfiles, generated text and docs |
+| Symlink blob targets | 42 | Need containment/target assessment, not execution/following |
+| Fully recorded semantic path reviews | 142 | 42 previous + 100 in this batch (97 child, 3 parent) |
+| Remaining source entries | 54,090 | Expanded source denominator 54,232 minus 142 reviewed |
+| Submodule references still unexpanded | 5 | 1 of the original 6 now expanded and text-scope complete |
+| Additional discovery-only repositories | 3 | Outside the original trees and coverage denominator |
 
-The 67,379 blobs have 2,782,567,311 bytes of reported upstream sizes, **including excluded assets**. This is not the amount downloaded. The ledger stores metadata, not a source mirror. Existing targeted landscape evidence covers 75 fetched source/license files, but those are **not automatically promoted** into this stricter per-file semantic-review ledger.
+The original 67,379 blobs have 2,782,567,311 bytes of reported upstream sizes, **including excluded assets**. This is not the amount downloaded. The ledger stores metadata, not a source mirror. Existing targeted landscape evidence covers 75 fetched source/license files, but those are **not automatically promoted** into this stricter per-file semantic-review ledger.
 
 The first bounded repository, [`iart-ai/motion-skills`](reviews/iart-ai--motion-skills.json), has all eight non-media files reviewed statically and two GIFs excluded. This means its pinned text scope is complete; it does **not** mean that the many separately linked skill packs have been audited. No upstream tool was executed or performance/visual/audio behavior certified.
 
@@ -29,6 +30,8 @@ The first bounded repository, [`iart-ai/motion-skills`](reviews/iart-ai--motion-
 - `inventories/*.jsonl`: one compact JSON row per blob or submodule reference. A row includes path, Git object, size, mode, type and conservative scope. Review absence means **pending**, never implicitly reviewed.
 - `reviews/*.json`: manually written substantive per-file records, pinned to both repository commit and file Git object.
 - [`progress.json`](progress.json): generated coverage report; regenerate after review additions.
+- [`submodules.json`](submodules.json) and `submodule-inventories/*.jsonl`: explicit parent-commit/path/gitlink to complete pinned child-tree identities; original baseline is never rebuilt just to close a gitlink.
+- [Revideo batch synthesis](REVIDEO_EXAMPLES_REVIEW.md): 100 additional records, exact method/counts and cross-file findings.
 - [`additional-discovery.json`](additional-discovery.json): three new candidates separated from inventoried/audited repositories.
 - [`audit.py`](audit.py): stdlib-only inventory builder and integrity/coverage verifier. Does not download or execute upstream files.
 
@@ -56,7 +59,7 @@ Path classification is conservative and imperfect: extensionless binary/LFS poin
 
 **No blanket vendor/generated exclusion currently reduces the denominator.** Vendored source, generated text, snapshots, docs and manifests remain pending until identified and assessed. Do not infer “dependency” solely from a folder name and mark it reviewed. A later source-family deduplication step may link identical Git objects, but must retain each path's context and explicit coverage rationale. Never run untrusted scripts merely to inventory them.
 
-Submodule references are open scope. Full-tree completion requires recursively pinning/inventorying permitted child repositories or an explicit user-approved scope decision. Git symlinks require reading their blob target, checking whether it leaves the repository and avoiding automatic traversal. The verifier will not report `allSourceReviewed: true` while pending source or submodule entries remain.
+Five submodule references remain open scope. Revideo examples is now pinned/inventoried and its 97-file non-media text scope reviewed. Remaining full-tree completion requires recursively pinning/inventorying permitted child repositories or an explicit user-approved scope decision. Git symlinks require reading their blob target, checking whether it leaves the repository and avoiding automatic traversal. The verifier will not report `allSourceReviewed: true` while pending source or unexpanded submodule entries remain. The historical scope label `submodule-unexpanded` in raw inventories/counts describes original gitlinks; use computed `expandedSubmodules`, `unexpandedSubmodules` and `submoduleProgress` for current closure. Expansion is not automatically semantic review.
 
 ## Per-file semantic protocol
 
@@ -132,6 +135,12 @@ Nine further pinned Manim files were fetched as Git blobs, byte-identity verifie
 - The subtree supplies an MIT notice; engine/toolchain/fonts/media licenses still require their own inventory. No copied implementation or new available Manim backend is inferred from this review.
 
 These are static findings and integration constraints, not upstream exploit reproductions or runtime failures observed locally. The source-backed review recommends retaining the tested native Canvas lane for its bounded vocabulary while keeping semantic Manim integration proposed until its own conformance tests exist.
+
+## Sixth batch: 100 additional paths and one submodule text scope
+
+[Detailed synthesis and exact file composition](REVIDEO_EXAMPLES_REVIEW.md). The existing Revideo examples gitlink resolves to `redotvideo/examples` at `25dd6b1763a97549b2c3bbe03bdfdf7201d803bb`: **all 97 child non-media entries** now have pinned byte/blob-verified per-file notes, plus the parent `.gitmodules`, scaffolder and package manifest (**100 new records**). Repeated configs/wrappers count by path with contextual review (67 distinct Git blobs), not 100 independent algorithms. Four package locks were parsed completely and all package records read in a dependency/engine/platform/install-script projection; this is review of lock data, not review of dependency implementations.
+
+One of six submodule references is now expanded/text-complete; five remain unexpanded. Four child media assets stay explicitly excluded. No upstream install/build/cloud/provider/render code was executed. Missing child license, stale locks, malformed Rive syntax, unsafe public cloud defaults, swallowed upload failures, a false token-privacy claim, broken streaming assumptions and unproven VO container/timing all limit reuse. No production adapter is marked available from this static batch.
 
 ## Continuing in bounded batches
 

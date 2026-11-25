@@ -1,0 +1,51 @@
+{
+  "reviewDate": "2026-11-25",
+  "method": "Static per-file semantic review, verified pinned blobs; repeated configs/wrappers read in each path context; locks exhaustively parsed/projected, not installed. No upstream execution.",
+  "files": [
+    {
+      "repository": "midrender/revideo",
+      "commit": "b5de67a009a55aa2768a1e178b0446b2479a0b4e",
+      "path": ".gitmodules",
+      "gitObject": "a8c87a9e98342dffde8a97788477448786c54041",
+      "bytes": 118,
+      "sha256": "636211bce126e99288a6ef421850352065f6b4fbe89a5a11370cb50de96f2ead",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/midrender/revideo/blob/b5de67a009a55aa2768a1e178b0446b2479a0b4e/.gitmodules",
+      "role": "Parent declaration of examples submodule origin.",
+      "contract": "Maps packages/create/examples to HTTPS redotvideo/examples; exact child revision comes from the separately inventoried gitlink, not this URL.",
+      "risks": "Following a default branch or recursively executing submodule code would lose the pinned identity; upstream rename/URL does not grant child media/source licensing.",
+      "reuse": "Keep origin plus immutable gitlink/tree and review child contents independently; no git submodule was added to Books.",
+      "verification": "Complete pinned UTF-8 text read; fetched byte length, SHA256 and Git blob SHA1 verified. Static analysis only: no upstream imports, dependency installs, network asset downloads, builds, renders or listening performed."
+    },
+    {
+      "repository": "midrender/revideo",
+      "commit": "b5de67a009a55aa2768a1e178b0446b2479a0b4e",
+      "path": "packages/create/index.js",
+      "gitObject": "1b43e929c5a1169a4b57966bf9d7d7a4299c38bc",
+      "bytes": 6983,
+      "sha256": "e3c990bfabecde80c2632fc7fabbaddca169abe6e0321d306350ede5f855a3ed",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/midrender/revideo/blob/b5de67a009a55aa2768a1e178b0446b2479a0b4e/packages/create/index.js",
+      "role": "Interactive copier for eleven Revideo starter families.",
+      "contract": "Validates package name and target directory emptiness, chooses a listed template, recursively copies using statSync, sends telemetry, best-effort renames package.json and prints package-manager instructions.",
+      "risks": "Copy follows symlinks with no cycle/containment/race/rollback policy; no cancellation check for missing starter, atomic exclusive ownership or telemetry consent. Swallowed manifest errors can report success. Allows arbitrary user destination.",
+      "reuse": "Keep explicit template selection and empty-target intent but implement contained exclusive writes, symlink rejection, cancellation, license/asset manifests and opt-in telemetry; do not run upstream installer.",
+      "verification": "Complete pinned UTF-8 text read; fetched byte length, SHA256 and Git blob SHA1 verified. Static analysis only: no upstream imports, dependency installs, network asset downloads, builds, renders or listening performed."
+    },
+    {
+      "repository": "midrender/revideo",
+      "commit": "b5de67a009a55aa2768a1e178b0446b2479a0b4e",
+      "path": "packages/create/package.json",
+      "gitObject": "6463d01fe16baf4fc58f9bf7b7183d9bb608f90a",
+      "bytes": 813,
+      "sha256": "d516c59dd488ac97528f6b952f5a7b8d545c07bb9c2a0dad24166c3679e50dee",
+      "status": "semantic-reviewed",
+      "evidenceURL": "https://github.com/midrender/revideo/blob/b5de67a009a55aa2768a1e178b0446b2479a0b4e/packages/create/package.json",
+      "role": "Scaffolder package publishing/dependency boundary.",
+      "contract": "MIT-labeled @revideo/create 0.11.0 ESM CLI publishes index.js and examples, depends on telemetry/minimist/prompts; kleur import is not a direct dependency.",
+      "risks": "Published child examples and external assets do not automatically inherit this package license. Missing direct kleur can depend on hoisting; lifecycle/telemetry dependency behavior not audited.",
+      "reuse": "Keep dependency/publish-manifest audit concept; explicitly declare every import and establish child/asset rights before any reuse.",
+      "verification": "Complete pinned UTF-8 text read; fetched byte length, SHA256 and Git blob SHA1 verified. Static analysis only: no upstream imports, dependency installs, network asset downloads, builds, renders or listening performed."
+    }
+  ]
+}

@@ -149,3 +149,7 @@ Upstream originals remain unchanged under `sources/`. Active fixes and integrati
 ### Visual frame controls
 
 Active Canvas and dimensional templates include an initially paused [visual-only frame/shot player](docs/PLAYER.md): seek, step, jump to shots and inspect. It does not play sound, render files or approve work; use the per-request rendered preview modes for audio.
+
+## Per-request audio source intake
+
+For both previews and video production, ask whether the user supplies a full mix, VO only, separate VO/SFX/music/ambience stems, or wants recording, generation, rights-cleared internet/library audio, procedural sound or a hybrid. Preserve originals, source timing, transcript, consent and licensing; never double mix a supplied master. The shared CLI/workbench has 21 questions and [explicit audio intake](docs/AUDIO_INTAKE.md) with unresolved choices and actual import limits. It does not automatically call providers/download audio or implement master/external-stem mixing; unsupported requests remain blockers. Preview audio remains per request and final voice/word/approval gates are unchanged.

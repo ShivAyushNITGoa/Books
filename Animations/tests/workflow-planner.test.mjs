@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {PassThrough,Writable} from 'node:stream';
 import {QUESTIONS,validateAnswers,planWorkflow,runPlanner} from '../tools/workflow-planner.mjs';
-const base={contentType:'explainer',dimension:'3d',visualStyle:'stylized',pace:'medium',tone:'friendly',presentation:'character',durationSeconds:60,aspect:'vertical',language:'en',previewAudio:'with-audio',narration:'recording',captions:'burned',sound:'voice-sfx',hardware:'integrated-gpu',quality:'standard',offline:'yes',rights:'pending'};
+const base={contentType:'explainer',dimension:'3d',visualStyle:'stylized',pace:'medium',tone:'friendly',presentation:'character',durationSeconds:60,aspect:'vertical',language:'en',previewAudio:'with-audio',audioInput:'ask',voiceSource:'ask',effectsSource:'ask',musicSource:'ask',narration:'recording',captions:'burned',sound:'voice-sfx',hardware:'integrated-gpu',quality:'standard',offline:'yes',rights:'pending'};
 test('planner keeps independent selections and never grants production approval',()=>{
  const input=structuredClone(base),p=planWorkflow(input);
  assert.deepEqual(input,base);assert.equal(p.selections.primary.id,'dimensional-three');
@@ -79,7 +79,7 @@ test('interactive questionnaire asks every question and retries an invalid choic
  }finally{input.end();output.end();}
 });
 test('root CLI exposes questions and fixture plan without project initialization',async()=>{
- const q=await runPlanner(['--questions']);assert.equal(q.questions.length,17);
+ const q=await runPlanner(['--questions']);assert.equal(q.questions.length,21);
  await assert.rejects(runPlanner([]),/Use plan/);await assert.rejects(runPlanner(['--bogus']),/Use plan/);
  const cwd=fileURLToPath(new URL('..',import.meta.url));
  for(const [args,expected] of [

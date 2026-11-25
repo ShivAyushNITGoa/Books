@@ -2,8 +2,8 @@ import {frameCount,fitShots,splitLastShot,editBoundary,removeShot,newIntent,hand
 const $=s=>document.querySelector(s),node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const overrideKeys=['contentType','dimension','visualStyle','pace','tone','presentation'];
 let schema,intent,resolved,plan,revision=0,timer;
-const labels={contentType:'Content type',dimension:'Spatial dimension',visualStyle:'Appearance',pace:'Editorial pace',tone:'Tone',presentation:'Presentation',durationSeconds:'Duration (seconds)',aspect:'Delivery shape',language:'Language tag',previewAudio:'Audio for this preview',narration:'Narration source',captions:'Captions',sound:'Sound design',hardware:'Render machine',quality:'Finish target',offline:'Offline requirement',rights:'Rights review'};
-const groups={look:['contentType','dimension','visualStyle','pace','tone','presentation'],sound:['language','previewAudio','narration','captions','sound'],resource:['durationSeconds','aspect','hardware','quality','offline','rights']};
+const labels={contentType:'Content type',dimension:'Spatial dimension',visualStyle:'Appearance',pace:'Editorial pace',tone:'Tone',presentation:'Presentation',durationSeconds:'Duration (seconds)',aspect:'Delivery shape',language:'Language tag',previewAudio:'Audio for this preview',narration:'Narration source',audioInput:'Audio supplied / to create',voiceSource:'VO / dialogue origin',effectsSource:'SFX / ambience origin',musicSource:'Music origin',captions:'Captions',sound:'Sound design',hardware:'Render machine',quality:'Finish target',offline:'Offline requirement',rights:'Rights review'};
+const groups={look:['contentType','dimension','visualStyle','pace','tone','presentation'],sound:['language','previewAudio','narration','audioInput','voiceSource','effectsSource','musicSource','captions','sound'],resource:['durationSeconds','aspect','hardware','quality','offline','rights']};
 async function api(url,value){const r=await fetch(url,value===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Animations-UI':'1'},body:JSON.stringify(value)});const data=await r.json();if(!r.ok)throw Error(data.error||'Planning request failed');return data;}
 function select(options,value){const e=node('select');for(const [v,label] of options){const o=node('option',label);o.value=v;e.append(o);}e.value=value;return e;}
 function disableExports(){for(const b of document.querySelectorAll('.export-actions button'))b.disabled=true;resolved=null;plan=null;}
@@ -43,6 +43,7 @@ function renderResults(){
  const out=$('#results'),d=plan.delivery;out.replaceChildren();const badges=node('div',undefined,'badges');for(const t of [d.width+' × '+d.height,d.frames+' frames',d.fps+' fps',d.conformedSeconds+' sec','preview: '+intent.answers.previewAudio])badges.append(node('span',t,'badge'));out.append(badges);
  out.append(panel('Selected workflow',[plan.selections.primary.label||plan.selections.primary.id,plan.selections.primary.reason]));
  const routes=panel('Shot routing',[]);for(const s of resolved.shots)routes.append(node('div',s.id+' · ['+s.startFrame+', '+s.endFrame+') → '+s.selectedBackend.id+' · '+s.selectedBackend.status+' · '+s.selections.dimension+' / '+s.selections.visualStyle,'route'));out.append(routes);
+ out.append(panel('Audio intake',[plan.audio.input+' · '+plan.audio.mixPolicy,...plan.audio.tracks.map(t=>t.role+' / '+t.origin+' — '+t.steps),...plan.audio.checks,plan.audio.execution],true));
  out.append(panel('Blockers',resolved.blockers.length?resolved.blockers:['None at declaration level. Authorship, dependencies, rights evidence and approval still need review.'],true));
  out.append(panel('Warnings',resolved.warnings.length?resolved.warnings:['No extra declaration warnings.'],true));
  const r=plan.resources;out.append(panel('Processor & resource plan',[r.deviceNote,'Start with '+r.workersToStart+' worker. One RGBA frame: '+(r.residentRGBAFrameBytes/1048576).toFixed(2)+' MiB. '+r.memoryCaveat,r.benchmark?r.benchmark.estimatedRenderSeconds+' seconds from supplied calibration. '+r.benchmark.basis:'No render-time benchmark supplied. '+r.benchmarkInstructions,...r.processorStages]));
@@ -71,7 +72,7 @@ $('#import-file').addEventListener('change',async e=>{
  const file=e.target.files[0];if(!file||!schema)return;const before=++revision;clearTimeout(timer);disableExports();
  try{
   if(file.size>schema.limits.maxBodyBytes)throw Error('Import exceeds 256 KiB');const value=JSON.parse(await file.text());let imported;
-  if(value.schemaVersion===1&&Array.isArray(value.shots)){const r=await api('/api/intent',value);imported=r.intent;}else{await api('/api/plan',value);imported=newIntent(value);if(imported.answers.previewAudio===undefined)imported.answers.previewAudio='ask';}
+  if(value.schemaVersion===1&&Array.isArray(value.shots)){const r=await api('/api/intent',value);imported=r.intent;}else{const p=await api('/api/plan',value);imported=newIntent(p.answers);}
   if(imported.shots.length>100)throw Error('Workbench editor is limited to 100 shots; use the CLI for larger intents');
   if(before!==revision)return;intent=imported;renderForm();schedule();
  }catch(error){if(before===revision)showError(error);}finally{e.target.value='';}

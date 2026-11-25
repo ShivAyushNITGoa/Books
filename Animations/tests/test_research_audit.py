@@ -74,6 +74,57 @@ class ResearchAuditTests(unittest.TestCase):
             (folder / 'bad.json').write_text(json.dumps({'files':[note]}))
             with self.assertRaises(ValueError): audit.verify(out)
 
+    def expand(self, out):
+        folder = out / 'submodule-inventories'; folder.mkdir()
+        row = {'path':'child.ts','gitObject':'1'*40,'bytes':12,'mode':'100644','type':'blob','scope':'content-review-required'}
+        data = (json.dumps(row)+'\n').encode()
+        (folder / 'child--repo.jsonl').write_bytes(data)
+        record = {'parentRepository':'owner/repo','parentCommit':'a'*40,'parentPath':'external/child',
+                  'repository':'child/repo','url':'https://github.com/child/repo','commit':'e'*40,
+                  'inventory':'submodule-inventories/child--repo.jsonl','inventorySHA256':audit.digest(data),
+                  'treeComplete':True,'entries':1,'blobs':1,'submodules':0,'scopes':{'content-review-required':1}}
+        (out / 'submodules.json').write_text(json.dumps({'schemaVersion':1,'expansions':[record]}))
+        return record
+
+    def test_submodule_expansion_adds_scope_without_claiming_review(self):
+        with tempfile.TemporaryDirectory() as d:
+            _, out = self.fixture(d); self.expand(out); r = audit.verify(out)
+            self.assertEqual(r['baselineEntries'],5); self.assertEqual(r['entries'],6)
+            self.assertEqual(r['expandedSubmodules'],1); self.assertEqual(r['unexpandedSubmodules'],0)
+            self.assertEqual(r['sourceEntriesPending'],4)
+            self.assertFalse(r['submoduleProgress'][0]['textScopeComplete'])
+            notes = out / 'reviews'; notes.mkdir()
+            note = dict(repository='child/repo',commit='e'*40,path='child.ts',gitObject='1'*40,
+                        status='semantic-reviewed',evidenceURL='https://github.com/child/repo/blob/'+('e'*40)+'/child.ts')
+            for field in audit.REVIEW_FIELDS: note[field] = 'Temporary substantive fixture note; not an actual upstream finding.'
+            (notes / 'child.json').write_text(json.dumps({'files':[note]}))
+            r = audit.verify(out)
+            self.assertTrue(r['submoduleProgress'][0]['textScopeComplete'])
+            self.assertFalse(r['allSourceReviewed'])  # Parent source entries remain pending.
+
+    def test_submodule_wrong_pin_origin_duplicate_and_traversal_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            _, out = self.fixture(d); original = self.expand(out)
+            for key, value in [('commit','2'*40),('parentCommit','3'*40),('parentPath','code.py'),
+                               ('repository','../escape'),('url','https://evil.example/repo'),
+                               ('treeComplete',False),('inventory','../escape')]:
+                changed = {**original,key:value}
+                (out / 'submodules.json').write_text(json.dumps({'schemaVersion':1,'expansions':[changed]}))
+                with self.assertRaises(ValueError): audit.verify(out)
+            (out / 'submodules.json').write_text(json.dumps({'schemaVersion':1,'expansions':[original,original]}))
+            with self.assertRaises(ValueError): audit.verify(out)
+
+    def test_submodule_inventory_integrity_and_unexpected_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            _, out = self.fixture(d); self.expand(out)
+            file = out / 'submodule-inventories/child--repo.jsonl'; data = file.read_bytes()
+            file.write_bytes(data+b'\n')
+            with self.assertRaises(ValueError): audit.verify(out)
+            file.write_bytes(data); extra = file.parent / 'extra.jsonl'; extra.write_text('')
+            with self.assertRaises(ValueError): audit.verify(out)
+            extra.unlink(); file.unlink(); file.symlink_to(out / 'inventories/owner--repo.jsonl')
+            with self.assertRaises(ValueError): audit.verify(out)
+
     def test_real_inventory_is_consistent_but_not_complete(self):
         r = audit.verify()
         self.assertEqual(r['repositoriesInventoried'],30)

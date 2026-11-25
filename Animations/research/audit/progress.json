@@ -1,15 +1,29 @@
 {
   "passed": true,
+  "baselineEntries": 67385,
+  "expandedSubmodules": 1,
+  "unexpandedSubmodules": 5,
+  "submoduleProgress": [
+    {
+      "repository": "redotvideo/examples",
+      "parentRepository": "midrender/revideo",
+      "parentPath": "packages/create/examples",
+      "commit": "25dd6b1763a97549b2c3bbe03bdfdf7201d803bb",
+      "sourceEntriesPending": 0,
+      "semanticReviewed": 97,
+      "textScopeComplete": true
+    }
+  ],
   "repositoriesInventoried": 30,
-  "entries": 67385,
+  "entries": 67486,
   "counts": {
-    "content-review-required": 54093,
-    "asset-excluded-by-path-policy": 13244,
+    "content-review-required": 54190,
+    "asset-excluded-by-path-policy": 13248,
     "symlink-target-review-required": 42,
     "submodule-unexpanded": 6
   },
-  "semanticReviewed": 42,
-  "sourceEntriesPending": 54093,
+  "semanticReviewed": 142,
+  "sourceEntriesPending": 54090,
   "allSourceReviewed": false,
   "repositories": {
     "thuann-vn/claude-3d-animated-shorts": {
@@ -78,7 +92,8 @@
     "midrender/revideo": {
       "content-review-required": 804,
       "asset-excluded-by-path-policy": 28,
-      "submodule-unexpanded": 1
+      "submodule-unexpanded": 1,
+      "semanticReviewed": 3
     },
     "ManimCommunity/manim": {
       "content-review-required": 1162,
@@ -140,7 +155,12 @@
       "symlink-target-review-required": 1,
       "asset-excluded-by-path-policy": 7016,
       "submodule-unexpanded": 5
+    },
+    "redotvideo/examples": {
+      "content-review-required": 97,
+      "asset-excluded-by-path-policy": 4,
+      "semanticReviewed": 97
     }
   },
-  "limits": "Structural/hash checks cannot prove the truth of review prose. Upstream media is excluded, not visually reviewed. Unexpanded submodules remain open scope."
+  "limits": "Structural/hash checks cannot prove the truth of review prose. Upstream media is excluded, not visually reviewed. Expanded submodule text coverage is computed from pinned child entries/reviews, not a declaration. Excluded media and external dependencies are not certified; remaining submodules stay open scope."
 }

@@ -4,6 +4,7 @@ import readline from 'node:readline/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {backend} from './capabilities.mjs';
+import {AUDIO_QUESTIONS,audioDefaults,planAudio} from './audio-plan.mjs';
 
 export const QUESTIONS = Object.freeze([
   {key:'contentType', question:'What are you making?', choices:['explainer','lesson','story','comedy','podcast','product-demo','documentary','music-visual','social-short']},
@@ -17,6 +18,7 @@ export const QUESTIONS = Object.freeze([
   {key:'language', question:'Narration language tag, for example en or hi-IN?', type:'language'},
   {key:'previewAudio', question:'For this preview, do you want silence or audio? Choose ask if undecided.', choices:['silent','with-audio','ask']},
   {key:'narration', question:'Narration source, if needed? Independent of this preview audio choice.', choices:['recording','synthetic','none']},
+  ...AUDIO_QUESTIONS,
   {key:'captions', question:'Caption delivery?', choices:['burned','sidecar','both','none']},
   {key:'sound', question:'Sound design beyond voice?', choices:['voice-only','voice-sfx','voice-music-sfx']},
   {key:'hardware', question:'Available render machine? These are planning tiers, not benchmarks.', choices:['cpu-only','integrated-gpu','dedicated-gpu','remote-worker']},
@@ -30,7 +32,7 @@ function object(value){return value !== null && typeof value === 'object' && !Ar
 export function validateAnswers(input){
   if(!object(input)) throw Error('Answers must be a JSON object');
   // Older answer files leave the preview choice unresolved, never inherit a global policy.
-  input={...input,previewAudio:own(input,'previewAudio')?input.previewAudio:'ask'};
+  input=audioDefaults({...input,previewAudio:own(input,'previewAudio')?input.previewAudio:'ask'});
   for(const k of Object.keys(input)) if(!questionKeys.has(k) && k!=='calibration') throw Error('Unknown answer: '+k);
   for(const q of QUESTIONS){
     if(!own(input,q.key)) throw Error('Missing answer: '+q.key);
@@ -49,7 +51,8 @@ export function validateAnswers(input){
 const resolutions = {vertical:[1080,1920],landscape:[1920,1080],square:[1080,1080]};
 export function planWorkflow(input){
   const a=validateAnswers(input);
-  const blockers=[],warnings=[],specialists=[];
+  const audio=planAudio(a);
+  const blockers=[...audio.blockers],warnings=[...audio.warnings],specialists=[];
   let primary;
   if(a.dimension==='live-action') primary={id:'live-action-editor',status:'external-workflow',reason:'Footage logging, consent, transcript editing and compositing; current renderer is not a nonlinear film editor.'};
   else if(a.dimension==='hybrid') primary={id:'shot-compositor',status:'proposed-integration',reason:'Route individual shots to 2D, 3D or footage backends, then conform frame, color and audio contracts.'};
@@ -70,7 +73,7 @@ export function planWorkflow(input){
   if(a.visualStyle==='photoreal' && a.dimension!=='3d' && a.dimension!=='live-action') warnings.push('Photoreal appearance needs suitable cleared imagery or footage; a dimension choice alone cannot create it.');
   if(a.visualStyle==='painterly') warnings.push('Brush simulation may dominate CPU time; bake deterministic stroke states and benchmark representative frames.');
   if(a.previewAudio==='ask') warnings.push('Confirm whether this preview should be silent or with audio before rendering; do not infer a permanent preference.');
-  if(a.previewAudio==='with-audio' && a.narration==='none' && a.sound==='voice-only') blockers.push('Audio preview requested but no narration or non-speech sound selected. Choose an audio source or request a silent preview.');
+  if(a.previewAudio==='with-audio' && a.narration==='none' && a.sound==='voice-only' && a.audioInput!=='full-mix') blockers.push('Audio preview requested but no narration or non-speech sound selected. Choose an audio source or request a silent preview.');
   if(a.rights!=='cleared') blockers.push('Rights review pending: inherited sources have no blanket redistribution grant; separately check fonts, characters, footage, code, music and narration.');
   if(a.offline==='yes' && a.narration==='synthetic') warnings.push('Synthetic voice must use a consented, licensed local model already available on the machine, or switch to recorded narration. No cloud provider is assumed.');
   if(a.offline==='yes') warnings.push('Prefetch and pin permitted dependencies/assets explicitly. The planner never downloads them; offline=yes is a requirement, not proof of offline readiness.');
@@ -89,7 +92,7 @@ export function planWorkflow(input){
   if(a.previewAudio==='ask') previewRequires.push('confirm preview audio choice with user');
   if(a.previewAudio==='with-audio'){
     previewRequires.push('selected audio sources and sync/listening review');
-    if(a.narration!=='none') previewRequires.push('consented narration','measured/corrected words for narration sync');
+    if(a.narration!=='none'&&a.audioInput!=='full-mix') previewRequires.push('consented narration','measured/corrected words for narration sync');
   }
   if(a.captions!=='none') previewRequires.push('selected captions; label any estimated silent-preview timing');
   const previewAction=a.previewAudio==='silent'
@@ -101,6 +104,7 @@ export function planWorkflow(input){
   return {
     schemaVersion:1,kind:'advisory-workflow-plan',answers:a,
     execution:'No rendering, installation, service call, source modification or approval is performed.',
+    audio,
     selections:{primary,specialists,style:a.visualStyle,dimension:a.dimension,tone:a.tone,contentType:a.contentType},
     delivery:{fps,width,height,frames,requestedSeconds:a.durationSeconds,conformedSeconds:frames/fps,preview:{width:previewWidth,height:previewHeight,audio:a.previewAudio,requires:previewRequires},captionRequest:a.captions},
     editorial:{pace:a.pace,...pace,roughShotRange,rule:'Shot ranges are authoring heuristics, not quotas. Resolve script, word timing and reading holds before locking cuts; comedy/seriousness are independent of speed.'},
@@ -115,7 +119,7 @@ export function planWorkflow(input){
       {step:2,gate:'script',action:'Write the script with tone and beat changes. Choose text review, silent motion feedback or an audio preview according to this request.'},
       {step:3,gate:'visual-bible',action:'Define style, spatial treatment, palette, typography, actor identity, camera and asset/license ledger independently.'},
       {step:4,gate:'look',action:'Review representative stills/materials and legibility. A still is not a rendered script-feedback preview.'},
-      {step:5,gate:'storyboard',action:'Map beats to shots, backend, camera, actors, diagrams, dependencies and intended sound. Prepare audio/word timing if requested for this preview; label estimated timing in silent blocking.'},
+      {step:5,gate:'storyboard',action:'Map beats to shots, backend, camera, actors, diagrams, dependencies and intended sound. Resolve audio intake (supplied full mix, VO only, separate stems, recording, generation, online/library, procedural or hybrid); preserve source timing and rights. Prepare audio/word timing if requested for this preview; label estimated timing in silent blocking.'},
       {step:6,gate:'preview',action:previewAction},
       {step:7,gate:'voice',action:'Approve the final consented performance and corrected measured word boundaries. Retime and reapprove stale preview/earlier gates after any changes.'},
       {step:8,gate:'build',action:'Freeze source/assets/settings hashes; inspect seek determinism, contacts and heavy frames; authorize full render with existing ordered gates.'},

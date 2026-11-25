@@ -12,7 +12,7 @@ Open the exposed port. The CLI binds `0.0.0.0`, serves only explicit UI routes a
 
 ## What it does
 
-- Shows all **17 canonical questions** from the same planner used by the CLI, grouped into independent appearance/dimension/content/pace/tone/presentation, sound and resource choices.
+- Shows all **21 canonical questions** from the same planner used by the CLI, grouped into independent appearance/dimension/content/pace/tone/presentation, sound and resource choices.
 - Starts with `previewAudio: ask` and rights pending. Do not infer a permanent audio preference. No sound/media service is invoked.
 - Edits an intent brief and a bounded **100-shot UI board**. The core intent/CLI contract supports up to 1000; larger intents need the CLI rather than this editor.
 - Splits the last shot, explicitly distributes shots evenly, removes a shot while extending a neighbor, and edits linked integer frame boundaries. Shot IDs, acceptance criteria, asset references and six independent shot overrides remain editable. Backend status remains visible; a proposed engine is never installed or silently substituted.
@@ -49,3 +49,5 @@ node tests/workbench-smoke.mjs
 ```
 
 The editor is form/shot based, not a drag-and-drop nonlinear timeline, asset browser or media player. Those remain separate future work.
+
+Audio intake now includes full mix, VO only, separate stems, creation/hybrid/none plus independent voice/effects/music origins. [Audio intake limits](AUDIO_INTAKE.md) explain why source selection does not install a downloader/generator or make arbitrary imported stems renderable. Choices, unresolved asks and blockers survive exported intent/answers/handoff. Older answer imports receive explicit `ask` defaults.

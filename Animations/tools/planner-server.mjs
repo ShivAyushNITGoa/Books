@@ -3,7 +3,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {ROOT,safeRequest} from './server.mjs';
-import {QUESTIONS,planWorkflow} from './workflow-planner.mjs';
+import {QUESTIONS,planWorkflow,validateAnswers} from './workflow-planner.mjs';
 import {capabilities} from './capabilities.mjs';
 import {resolveIntent} from './intent.mjs';
 const MAX_BODY=256*1024;
@@ -25,7 +25,7 @@ function sameOrigin(req){
  try{const origin=new URL(req.headers.origin);return ['http:','https:'].includes(origin.protocol)&&origin.host===req.headers.host&&req.headers['x-animations-ui']==='1'&&req.headers['sec-fetch-site']!=='cross-site';}catch{return false;}
 }
 export async function servePlanner({port=0,host='127.0.0.1'}={}){
- const defaults=JSON.parse(await fs.readFile(path.join(ROOT,'docs/universal/example-answers.json'),'utf8'));
+ const defaults=validateAnswers(JSON.parse(await fs.readFile(path.join(ROOT,'docs/universal/example-answers.json'),'utf8')));
  const server=http.createServer(async(req,res)=>{
   try{
    const name=safeRequest(req.url);

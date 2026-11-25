@@ -15,7 +15,7 @@ export function validateIntent(value){
  for(const a of assets){
   keys(a,['id','kind','path','rights','notes'],'asset');
   if(!slug(a.id)||assetIds.has(a.id))throw Error('Duplicate/invalid asset id');assetIds.add(a.id);
-  if(!['voice','font','model','image','footage','music','sfx','data'].includes(a.kind)||!safeRelative(a.path)||!['cleared','pending'].includes(a.rights))throw Error('Invalid asset declaration');
+  if(!['voice','audio-mix','ambience','font','model','image','footage','music','sfx','data'].includes(a.kind)||!safeRelative(a.path)||!['cleared','pending'].includes(a.rights))throw Error('Invalid asset declaration');
   text(a.notes,'asset notes');
  }
  if(!Array.isArray(value.shots)||!value.shots.length||value.shots.length>1000)throw Error('Intent needs 1–1000 shots');
@@ -59,5 +59,5 @@ export function resolveIntent(value){
   for(const f of failures)blockers.push(s.id+': '+f);
   return {id:s.id,startFrame:s.startFrame,endFrame:s.endFrame,selections:{contentType:answers.contentType,dimension:answers.dimension,visualStyle:answers.visualStyle,pace:answers.pace,tone:answers.tone,presentation:answers.presentation},recommendation,selectedBackend:selected,selectionSource:s.backend?'explicit':'recommended',substituted:false,blockers:failures,assets:s.assets,acceptance:s.acceptance};
  });
- return {schemaVersion:1,kind:'resolved-production-intent',intent,delivery:globalPlan.delivery,shots,blockers,warnings,readiness:{contractValid:true,requiresAuthoredProject:true,canRenderAutomatically:false,productionApproved:false},limits:'Validation checks declarations, not asset existence/consent, installed dependencies, scene quality or runtime performance. No project generation, installation, service call, render or approval occurs.'};
+ return {schemaVersion:1,kind:'resolved-production-intent',intent,delivery:globalPlan.delivery,audio:globalPlan.audio,shots,blockers,warnings,readiness:{contractValid:true,requiresAuthoredProject:true,canRenderAutomatically:false,productionApproved:false},limits:'Validation checks declarations, not asset existence/consent, installed dependencies, scene quality or runtime performance. No project generation, installation, service call, render or approval occurs.'};
 }

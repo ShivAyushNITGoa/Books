@@ -29,7 +29,8 @@ See the complete [example](universal/example-intent.json). The validator is `too
 - `id`: lowercase slug, up to 64 characters.
 - `audience` and `goal`: nonempty statements of who the film is for and what it should achieve.
 - `answers`: the existing strict planner answer object. `previewAudio` is `silent|with-audio|ask`; omission in older files becomes `ask`. Global fps is fixed at 30; requested duration rounds to integer frames.
-- `assets`: optional array, default empty. Entries have a unique slug `id`, `kind` (`voice|font|model|image|footage|music|sfx|data`), safe project-relative `path`, `rights: cleared|pending` and nonempty `notes`. These are declarations, **not** downloaded assets, filesystem validation or legal clearance.
+- Optional audio answers `audioInput`, `voiceSource`, `effectsSource`, `musicSource` default independently to `ask` for old files; see [audio source intake](AUDIO_INTAKE.md). The resolver returns the advisory `audio` plan and merges its blockers/warnings. No generation/download/master or external-stem import occurs.
+- `assets`: optional array, default empty. Entries have a unique slug `id`, `kind` (`voice|audio-mix|ambience|font|model|image|footage|music|sfx|data`), safe project-relative `path`, `rights: cleared|pending` and nonempty `notes`. These are declarations, **not** downloaded assets, filesystem validation or legal clearance.
 - `shots`: 1–1000 ordered entries covering the complete integer-frame timeline without gaps/overlap.
 
 Each shot contains:
