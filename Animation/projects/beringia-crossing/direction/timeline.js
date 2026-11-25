@@ -1,32 +1,33 @@
 import {BEATS} from './beats.js';
 import {lensFor} from './lenses.js';
-// "HOW HUMANS CROSSED INTO AN UNKNOWN WORLD" — fast pace, smooth & professional.
-// Faster than the Aral Sea edit: shorter shots (40 frames ≈ 1.67 s) and more
-// of each corridor's travel is used (SPEED_SCALE .9), so the camera genuinely
-// moves. The monotonic smoothstep easing keeps every move smooth — no rolling
-// (the render loop uses lookAt, roll is always zero) and no pendulum (each
-// corridor is a one-way move that never reverses within a shot).
-export const FPS=24,MAX_SHOT_FRAMES=40,SPEED_SCALE=.9;
+// "HOW HUMANS CROSSED INTO AN UNKNOWN WORLD" — medium pace, smooth & professional.
+// Medium pace: longer shots (56 frames ≈ 2.33 s) with calmer camera travel
+// (SPEED_SCALE .55), so each shot breathes and the camera movement is smooth
+// and filmic rather than rapid. The monotonic smoothstep easing keeps every
+// move smooth — no rolling (the render loop uses lookAt, roll is always zero)
+// and no pendulum (each corridor is a one-way linear move that never reverses
+// and never revolves around a point).
+export const FPS=24,MAX_SHOT_FRAMES=56,SPEED_SCALE=.55;
 export const MAP_CAMERA={position:[0,40,1.001],target:[0,0,1],fov:43};
 // Map scenes use a fixed aim so the camera never rotates over the map.
-// 16 unique scenes distributed across all beats so no scene repeats in a
+// 21 unique scenes distributed across all beats so no scene repeats in a
 // clustered way — each beat opens with its thematic primary scene, and the
 // remaining shots cycle through the broader pool for variety.
 const coverage={
- 'frozen-opening':['frozen-earth','tundra-dusk','snowstorm'],
+ 'frozen-opening':['frozen-earth','tundra-fog','tundra-night'],
  'the-land-between':['beringia','glacial-valley','prehistoric-forest'],
- 'following-food':['mammoth-plains','river-crossing','coastal-cliffs'],
- 'back-to-ice-age':['frozen-earth','ice-sheets','tundra-dusk'],
- 'glaciers-and-seas':['ice-sheets','glacial-valley','ice-corridor'],
+ 'following-food':['mammoth-plains','river-crossing','volcanic-steppe'],
+ 'back-to-ice-age':['frozen-earth','ice-sheets','tundra-fog'],
+ 'glaciers-and-seas':['ice-sheets','glacial-valley','glacial-cave'],
  'beringia-emerges':['beringia','coastline','prehistoric-forest'],
  'giant-land-bridge':['beringia','mammoth-plains','river-crossing'],
  'not-empty-desert':['mammoth-plains','coastal-cliffs','snowstorm'],
- 'hunter-gatherers':['beringia','prehistoric-forest','glacial-valley'],
+ 'hunter-gatherers':['beringia','prehistoric-forest','glacial-cave'],
  'understanding-land':['beringia','frozen-earth','river-crossing'],
  'the-migration':['mammoth-plains','coastal-cliffs','tundra-dusk'],
  'two-obstacles':['ice-sheets','ice-corridor','glacial-valley'],
  'ice-free-corridor':['ice-corridor','ice-sheets','frozen-earth'],
- 'pacific-coast':['coastline','coastal-cliffs','kelp-forest'],
+ 'pacific-coast':['coastline','coastal-fjord','kelp-forest'],
  'underwater-secrets':['kelp-forest','coastline','glacial-valley'],
  'land-of-giants':['mammoth-plains','prehistoric-forest','snowstorm'],
  'landscape-and-spread':['americas-spread','coastal-cliffs','tundra-dusk'],
@@ -34,8 +35,8 @@ const coverage={
  'older-than-believed':['footprints','americas-spread','coastal-cliffs'],
  'world-they-built':['americas-spread','prehistoric-forest','snowstorm'],
  'climate-shifts':['ice-sheets','tundra-dusk','glacial-valley'],
- 'bering-strait-today':['bering-strait','coastline','coastal-cliffs'],
- 'one-small-step':['bering-strait','frozen-earth','snowstorm'],
+ 'bering-strait-today':['bering-strait','coastline','coastal-fjord'],
+ 'one-small-step':['bering-strait','frozen-earth','tundra-night'],
 };
 export function buildShots(n){
  const shots=[],visits={};let lastScene;

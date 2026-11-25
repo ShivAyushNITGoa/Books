@@ -14,6 +14,11 @@ import {buildCoastalCliffs} from './coastal-cliffs.js';
 import {buildPrehistoricForest} from './prehistoric-forest.js';
 import {buildSnowstorm} from './snowstorm.js';
 import {buildRiverCrossing} from './river-crossing.js';
+import {buildTundraNight} from './tundra-night.js';
+import {buildVolcanicSteppe} from './volcanic-steppe.js';
+import {buildCoastalFjord} from './coastal-fjord.js';
+import {buildTundraFog} from './tundra-fog.js';
+import {buildGlacialCave} from './glacial-cave.js';
 /** Build all scene setups; film.js toggles visibility per shot. */
 export function buildWorld(scene,n){
  return {
@@ -33,5 +38,10 @@ export function buildWorld(scene,n){
   'prehistoric-forest':buildPrehistoricForest(scene,n),
   snowstorm:buildSnowstorm(scene,n),
   'river-crossing':buildRiverCrossing(scene,n),
+  'tundra-night':buildTundraNight(scene,n),
+  'volcanic-steppe':buildVolcanicSteppe(scene,n),
+  'coastal-fjord':buildCoastalFjord(scene,n),
+  'tundra-fog':buildTundraFog(scene,n),
+  'glacial-cave':buildGlacialCave(scene,n),
  };
 }

@@ -21,9 +21,9 @@ function render(t){
  for(const [name,site] of Object.entries(world))site.root.visible=name===shot.scene;
  const detail=world[shot.scene].update(time,shot);
  const underwater=shot.scene==='kelp-forest',mapFamily=shot.scene==='americas-spread';
- const sceneBg=shot.scene==='tundra-dusk'?0x2a2440:shot.scene==='snowstorm'?0xb8c4cc:shot.scene==='glacial-valley'?0x6a8aa0:shot.scene==='coastal-cliffs'?0x4a6a7a:shot.scene==='prehistoric-forest'?0x1a2a22:shot.scene==='river-crossing'?0x4a6a5a:0x9aa8b0;
+ const sceneBg=shot.scene==='tundra-dusk'?0x2a2440:shot.scene==='snowstorm'?0xb8c4cc:shot.scene==='glacial-valley'?0x6a8aa0:shot.scene==='coastal-cliffs'?0x4a6a7a:shot.scene==='prehistoric-forest'?0x1a2a22:shot.scene==='river-crossing'?0x4a6a5a:shot.scene==='tundra-night'?0x0a0a1a:shot.scene==='volcanic-steppe'?0x1a1a22:shot.scene==='coastal-fjord'?0x2a3a4a:shot.scene==='tundra-fog'?0xb8c0c8:shot.scene==='glacial-cave'?0x1a2a3a:0x9aa8b0;
  scene.background.set(underwater?0x0a2a35:mapFamily?0x2d5a6a:sceneBg);scene.fog.color.copy(scene.background);
- scene.fog.near=underwater?120:mapFamily?300:60;scene.fog.far=underwater?400:mapFamily?600:165;
+ scene.fog.near=underwater?120:mapFamily?300:shot.scene==='glacial-cave'?40:60;scene.fog.far=underwater?400:mapFamily?600:shot.scene==='glacial-cave'?120:165;
  camera.position.fromArray(state.position);camera.lookAt(...state.target);camera.fov=state.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();scene.updateMatrixWorld(true);updateAllWater(time,camera);renderer.render(scene,camera);ctx.drawImage(renderer.domElement,0,0,W,H);
  const ui=overlay(ctx,W,H,time,n,shot,detail,cc,camera);
  window.frameInfo={t:time,shot:shot.id,beatId:shot.beatId,comparison:shot.comparison,shotDuration:shot.end-shot.start,scene:shot.scene,native:[W,H],camera:state.position,target:state.target,...ui,...detail,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,actors:(world[shot.scene].actors||[]).filter(a=>a.root.visible).map(a=>a.telemetry)};
