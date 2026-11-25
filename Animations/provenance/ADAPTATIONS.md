@@ -54,7 +54,7 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - `docs/universal/`: independent selection axes, per-request silent/audio preview choice, actual/proposed capability boundaries, processor/resource guidance, future adapter/worker contracts and implementation order.
 - `research/audit/`: pinned metadata inventories of thirty external trees, separate manually written semantic notes, coverage verifier and three discovery-only candidates. Inventory is not a source mirror or evidence all files were read. No upstream implementation/media/dependency tree imported into active code.
 - `tests/workflow-planner.test.mjs` and `tests/test_research_audit.py`: offline planning and ledger regressions, separate from upstream runtime/visual certification.
-- Root README, workflow and planner follow per-request preview choice: silent or with audio; ask if unspecified. Silent/narration/full-mix previews are now implemented and tested in the supported root pipeline; sound-only previews without narration remain pending.
+- Root README, workflow and planner follow per-request preview choice: silent or with audio; ask if unspecified. Silent/narration/full-mix previews are now implemented and tested in the supported root pipeline; non-speech soundtrack preview support was subsequently added below.
 
 ## Selectable root preview audio (2026-11-25)
 
@@ -68,7 +68,15 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - `capabilities/backends.json`, `tools/capabilities.mjs`: original v1 registry and strict validation for eight actual/proposed lanes, explicit dimensions/limits/dependencies/audio modes/evidence and limitations. No upstream backend is installed by declaring it.
 - `tools/intent.mjs`: original v1 audience/goal/asset/shot/override validation and explanatory resolver. Explicit backend/dimension mismatches are reported, not silently replaced; contract validity never grants rendering or approval.
 - Root CLI exposes `capabilities` and `intent`; planner primary recommendations include the authoritative declaration. Runtime fingerprints now include capability source data.
-- `tests/intent.test.mjs`, `docs/INTENT.md`, source-only example intent: schema/asset/interval/enum/limits/rights/no-substitution and actual CLI tests. Intent-to-project migration, detailed adapter proofs and new renderers remain pending.
+- `tests/intent.test.mjs`, `docs/INTENT.md`, source-only example intent: schema/asset/interval/enum/limits/rights/no-substitution and actual CLI tests. Scoped explicit draft migration was subsequently added below; detailed adapter proofs and new renderers remain pending.
+
+## Scoped draft migration / non-speech preview (2026-11-25)
+
+- `tools/migrate-intent.mjs`: original explicit draft planner/generator for dimensional/stylized/English requests. Exact frame boundaries and normalized intent are retained; unsupported choices/existing destinations refused. No asset/media import, fabricated words, automatic approval or semantic scene authorship.
+- `studio/engine/audio/mix.py`: active mixer adds explicit non-voice processing for preview soundtracks, fixed documented reference gain staging and no speech ducking. Default/final voice validation is unchanged; empty/nonfinite mix still fails. Immutable `sources/` copies are untouched.
+- Root CLI/render/options/QA/capability/intent contracts now accept preview-only `soundtrack`; final rendering still cannot be downgraded or authorized by preview options.
+- Six migration unit/CLI regressions and actual downsampled browser smoke; expanded preview integration exercises music/SFX without voice/words, empty/unknown sound rejection and existing final regression.
+- Eleven more Hmzbo shader-subsystem files statically reviewed with verified upstream Git blob identity; no upstream script/compiler/shader was run or integrated.
 
 ## Licensing boundary
 

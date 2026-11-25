@@ -1,6 +1,6 @@
-# Preview modes: silent, narration-only or full mix
+# Preview modes: silent, narration, full mix or non-speech soundtrack
 
-Preview audio is selected **for each request**. Silent feedback is valid; audio is not mandatory. Ask when the user has not specified. Neither preview mode is a final delivery or an approval.
+Preview audio is selected **for each request**. Silent feedback is valid; audio is not mandatory. Ask when the user has not specified. No preview mode is a final delivery or an approval.
 
 Run these commands from `Animations/` against an authored project:
 
@@ -16,13 +16,17 @@ npm run animations -- qa projects/my-film --preview --audio narration
 # Narration plus the scene's procedural music/SFX/ambience settings.
 npm run animations -- render projects/my-film --audio mix --overwrite
 npm run animations -- qa projects/my-film --preview --audio mix
+
+# Authored music/SFX/ambience without voice or word files.
+npm run animations -- render projects/my-film --audio soundtrack --overwrite
+npm run animations -- qa projects/my-film --preview --audio soundtrack
 ```
 
 Omitting `--audio` on a non-final render keeps the existing silent behavior. A workflow/agent should still confirm intent before choosing an unspecified preview mode. The planner's `previewAudio: ask` deliberately leaves that decision open; it does not launch a render.
 
 ## Current audio requirements
 
-Both `narration` and `mix` modes use the supported root audio pipeline, not a historical CLI:
+The `narration` and `mix` modes use the supported root audio pipeline, not a historical CLI:
 
 1. Assign real, consented `voice` and corrected measured `words` paths in `project.json`. Files stay local and media is not committed.
 2. Word text must match the script; estimated words are rejected for these audio modes. Audio duration must match the timeline within 0.25 seconds. These checks run before browser capture.
@@ -30,12 +34,12 @@ Both `narration` and `mix` modes use the supported root audio pipeline, not a hi
 4. The Python mixer rejects silent/nonfinite voice and produces normalized 48 kHz stereo audio; FFmpeg muxes AAC with H.264 video. Audio previews therefore need the same Python audio dependencies as final mixing.
 5. Run preview QA and actually watch/listen. Text identity and finite word bounds do not prove the boundaries are accurate or that narration sounds good. A buzz/test tone must never be presented as speech.
 
-Music/SFX-only previews **without a narration track** are a valid user preference but are not implemented by this first root audio-preview path. The planner may describe that intention; do not fabricate narration to satisfy the current mixer. Implement a dedicated non-speech path or use an explicitly agreed external workflow.
+Music/SFX-only previews **without a narration track** are now supported explicitly with `--audio soundtrack`. The root mixer uses no fake voice or word files and no speech ducking. It applies a documented -20 LUFS reference for relative cue gain staging, then masters the actual combined soundtrack to the existing target/limiter. Authored `cfg.music`, `cfg.sound` and shot `bed` settings determine content; choose `bed: none` and `music: {on:false}` for no default ambience/score. Empty/silent soundtracks and invalid cues fail instead of silently succeeding. No narration is generated or implied.
 
 ## Output identity and failure handling
 
 - All preview variants use `output/preview.mp4` and `output/preview.render.json`. Switching modes requires explicit `--overwrite` when output exists. Back up an earlier preview outside the output name if both versions are needed.
-- Metadata records `mode: preview` and `audioMode: silent|narration|mix`, original scene `cues` and actual `audioCues` (`null` for silent).
+- Metadata records `mode: preview` and `audioMode: silent|narration|mix|soundtrack`, original scene `cues` and actual `audioCues` (`null` for silent).
 - Source fingerprints include active audio/mixer code as well as project/runtime/tools, npm lock and pinned Python requirements. Changed voice, words or sound code makes existing QA/approvals stale. This extension intentionally invalidates old runtime fingerprints.
 - QA checks metadata/stream consistency: a selected audio mode must have AAC/48 kHz/stereo; selected silence must not unexpectedly contain audio. `qa --preview --audio ...` additionally checks the requested selection, not merely the recorded mode. Existing video decode/spec/blank/freeze checks and audio loudness/true-peak checks remain active.
 - Pre-extension records without `audioMode` are interpreted as silent preview or full-mix final according to their recorded mode; they still need fresh source identity. Metadata is local evidence, not a signed security boundary.
@@ -62,4 +66,4 @@ node tools/restricted-runtime.mjs tests/preview-pipeline.mjs
 node tests/preview-pipeline.mjs
 ```
 
-The executed test used 30 frames at 160×284 with a synthetic tone. It covers silence without voice, narration-only and full-mix paths, different decoded music content, missing voice/audio, stale sources, wrong expected audio mode, duration mismatch, silent voice, overwrite protection, preservation of prior output and scratch cleanup. Its tone and word label are **plumbing fixtures, not real speech or human audiovisual acceptance**. The fixture, all media and test project files are removed afterward; only [non-media evidence](evidence/preview-audio-pipeline.json) is retained.
+The executed test used 30 frames at 160×284 with a synthetic tone. It covers silence without voice, music-only and SFX-only soundtracks without voice/word files, empty/invalid soundtrack rejection, narration-only and full-mix paths, different decoded music content, missing voice/audio, stale sources, wrong expected audio mode, duration mismatch, silent voice, overwrite protection, preservation of prior output and scratch cleanup. Its tone and word label are **plumbing fixtures, not real speech or human audiovisual acceptance**. The fixture, all media and test project files are removed afterward; only [non-media evidence](evidence/preview-audio-pipeline.json) is retained.

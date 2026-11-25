@@ -19,7 +19,7 @@ Both commands print JSON. Neither command installs a backend, downloads assets, 
 | Production intent v1 | Audience/goal, global answers, per-shot overrides, chosen backends, asset declarations and acceptance criteria | `intent` validates/resolves declared choices and reports blockers |
 | Existing `project.json` v1 | Executable scene, dimensions, integer shots, real voice/words and supported runtime style | Existing `validate`, `render`, `qa` and ordered gates remain authoritative |
 
-There is **no automatic intent-to-project migration yet**. Do not rename an intent document to `project.json` or put arbitrary new fields into the existing project validator. Future migration must create authored files deliberately, preserve every unsupported selection as an explicit issue, and never convert a proposed backend into an installed one by changing a label.
+There is now a separate **explicit draft migration** for supported dimensional/stylized/English intent via `migrate <intent.json> --draft`. See [migration scope and safety](MIGRATION.md). It creates placeholder source files and preserves unresolved requirements, not arbitrary authored scenes or approvals. Never rename an intent document to `project.json`; use the strict generated manifest and author the draft before approval.
 
 ## Intent fields
 
@@ -54,7 +54,7 @@ Unknown fields, invalid enum choices, missing audience/goal, invalid paths, dupl
 - **Authored is not accepted:** even the available root Three lane still needs authored scene/material/camera work and fresh runtime/human evidence.
 - **Limits are explicit:** the actual root project limit is ten minutes at 30 fps, even though planning accepts requests up to one hour. The resolver reports the incompatibility instead of changing duration.
 - **Appearance is not dimension:** unsupported 3D sketch/painterly/typography treatments require their own materials/line rendering and tests. The default treatment is not silently substituted.
-- **Audio remains per request:** silent feedback does not need narration. Non-speech-only audio is representable but blocked as an unimplemented current root path. `ask` remains a user decision, not an inherited permanent preference.
+- **Audio remains per request:** silent feedback needs no narration. The dimensional root lane now supports non-speech `soundtrack` previews as well as narration/mix; other lanes must declare/test their own support. `ask` remains a user decision, not a permanent preference.
 - **Rights are separate:** global/asset pending rights remain blockers. Checking a `cleared` field is not evidence of consent or an approval record.
 
 `readiness.canRenderAutomatically` and `productionApproved` are always false. The command does not possess authored scene files or production evidence. It cannot certify local installed packages, language shaping/voice support, asset existence, correctness, visual quality or performance.
@@ -77,7 +77,7 @@ Registry data is source-controlled and included in runtime fingerprints alongsid
 
 ## Exit criteria still open
 
-- Implement and test a deliberate migration from compatible intent shots into an authored executable project; do not infer creative approval.
+- Extend explicit draft migration beyond the supported dimensional/stylized/English lane, with deliberate authorship and per-adapter proofs; do not infer creative approval.
 - Add per-backend adapter schemas, capability-specific runtime fixtures, font/language evidence and resource measurements as real integrations arrive.
-- Resolve/author unsupported combinations with the user, implement the first 2D lane, add non-speech audio and then build the UI on these contracts.
+- Resolve/author unsupported combinations, implement the first 2D lane and then build the UI. Non-speech preview support is now implemented for the dimensional root lane.
 - Maintain the [work queue](ROADMAP.md) and [separate exhaustive audit ledger](../research/audit/README.md). Contract validation is not semantic source review.

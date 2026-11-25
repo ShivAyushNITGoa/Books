@@ -44,7 +44,7 @@ export async function render(dir,p,{final=false,overwrite=false,previewAudio='si
  const audioMode=renderAudioMode({final,previewAudio});
  if(final)await requireApprovals(dir,p,'build');
  const before=await fingerprint(dir,p);let voice;
- if(audioMode!=='silent'){voice=(await voiceEvidence(dir,p)).file;
+ if(['narration','mix'].includes(audioMode)){voice=(await voiceEvidence(dir,p)).file;
   const probe=JSON.parse((await execute('ffprobe',['-v','error','-show_streams','-show_format','-of','json',voice])).stdout);
   const audio=probe.streams.find(s=>s.codec_type==='audio');if(!audio||!Number.isFinite(Number(probe.format.duration))||Math.abs(Number(probe.format.duration)-p.durationFrames/p.fps)>.25)throw Error('Voice duration differs from locked timeline by more than .25s');
  }
@@ -75,9 +75,11 @@ export async function render(dir,p,{final=false,overwrite=false,previewAudio='si
   if(audioMode!=='silent'){
    const audioDir=path.join(tmp,'audio');await fs.mkdir(audioDir);
    const mixed=path.join(audioDir,'mix.wav');await fs.writeFile(path.join(audioDir,'cues.json'),JSON.stringify(audioCues));
-   await fs.copyFile(await (await import('./server.mjs')).resolveInside(dir,p.words),path.join(audioDir,'vo.words.json'));
-   await execute('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',voice,'-ar','48000','-ac','2',path.join(audioDir,'vo.wav')]);
-   await execute(process.env.PYTHON||'python3',[path.join(ROOT,'studio/engine/audio/mix.py'),tmp]);
+   if(audioMode!=='soundtrack'){
+    await fs.copyFile(await (await import('./server.mjs')).resolveInside(dir,p.words),path.join(audioDir,'vo.words.json'));
+    await execute('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',voice,'-ar','48000','-ac','2',path.join(audioDir,'vo.wav')]);
+   }
+   await execute(process.env.PYTHON||'python3',[path.join(ROOT,'studio/engine/audio/mix.py'),tmp,...(audioMode==='soundtrack'?['--without-voice']:[])]);
    await execute('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',raw,'-i',mixed,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-t',String(p.durationFrames/p.fps),'-movflags','+faststart',mux]);candidate=mux;
   }
   if(before!==await fingerprint(dir,p))throw Error('Sources changed during render; output discarded');

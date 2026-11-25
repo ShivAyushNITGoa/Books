@@ -22,7 +22,7 @@ export function validateCapabilities(value){
   strings(b.dimensions,'dimensions');if(b.dimensions.some(d=>!dimensions.includes(d)))throw Error('Invalid backend dimension');
   for(const key of ['previewAudio','dependencies','evidence'])strings(b[key],key,{empty:true});
   strings(b.limitations,'limitations');
-  if(b.previewAudio.some(a=>!['silent','narration','mix'].includes(a))||b.evidence.some(p=>!safeRelative(p)))throw Error('Invalid backend audio/evidence declaration');
+  if(b.previewAudio.some(a=>!['silent','narration','mix','soundtrack'].includes(a))||b.evidence.some(p=>!safeRelative(p)))throw Error('Invalid backend audio/evidence declaration');
   if(b.limits!==null){
    keys(b.limits,['maxDurationFrames','minSide','maxSide','evenSides'],'backend limits');
    if(!Number.isSafeInteger(b.limits.maxDurationFrames)||b.limits.maxDurationFrames<1||!Number.isSafeInteger(b.limits.minSide)||!Number.isSafeInteger(b.limits.maxSide)||b.limits.minSide<1||b.limits.maxSide<b.limits.minSide||typeof b.limits.evenSides!=='boolean')throw Error('Invalid backend limits');

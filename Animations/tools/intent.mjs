@@ -51,7 +51,7 @@ export function resolveIntent(value){
    if(frames>limits.maxDurationFrames)failures.push('Full timeline exceeds selected backend duration limit');
    if([width,height].some(x=>x<limits.minSide||x>limits.maxSide||(limits.evenSides&&x%2)))failures.push('Delivery geometry exceeds selected backend limits');
   }
-  if(intent.answers.previewAudio==='with-audio'&&intent.answers.narration==='none')failures.push('Current root audio preview modes require narration; requested non-speech-only sound needs a separate implementation');
+  if(intent.answers.previewAudio==='with-audio'&&intent.answers.narration==='none'&&!selected.previewAudio.includes('soundtrack'))failures.push('Selected backend has no implemented non-speech-only soundtrack preview');
   const needsAppearanceWork=selected.id==='dimensional-three'&&!['stylized','technical','minimal'].includes(answers.visualStyle);
   if(needsAppearanceWork)failures.push('Requested 3D appearance needs authored materials/line rendering and its own tests; default treatment must not be substituted silently');
   for(const f of failures)blockers.push(s.id+': '+f);

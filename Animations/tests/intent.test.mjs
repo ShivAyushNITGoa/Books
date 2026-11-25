@@ -46,6 +46,8 @@ test('resolver reports real duration, rights and non-speech audio limits without
  const input=clone();input.answers.durationSeconds=3600;input.answers.rights='cleared';input.answers.previewAudio='with-audio';input.answers.narration='none';input.shots[1].endFrame=108000;
  input.assets=[{id:'facts',kind:'data',path:'data/facts.json',rights:'pending',notes:'Source and permission review still required; file presence is not checked here.'}];input.shots[0].assets=['facts'];
  const p=resolveIntent(input);assert.ok(p.blockers.some(s=>s.includes('Asset rights pending: facts')));assert.ok(p.blockers.some(s=>s.includes('duration limit')));assert.ok(p.blockers.some(s=>s.includes('non-speech-only')));
+ const threeOnly=structuredClone(input);threeOnly.shots=[{...threeOnly.shots[0],endFrame:108000}];
+ assert.ok(!resolveIntent(threeOnly).blockers.some(s=>s.includes('non-speech-only')));
  input.assets[0].rights='cleared';input.answers.previewAudio='silent';
  assert.ok(!resolveIntent(input).blockers.some(s=>s.includes('non-speech-only')));
  input.assets.push({...input.assets[0]});assert.throws(()=>validateIntent(input),/asset id/);

@@ -48,7 +48,7 @@ The first release has one main value per axis. A future UI should allow shot-lev
 8. **Build:** Freeze source and dependency identities, validate seek determinism, inspect heavy frames, contacts and text, and approve full rendering. A plan alone cannot satisfy this gate.
 9. **Delivery:** Render/mix, full-decode and audio QA, watch/listen end-to-end, fact/rights/accessibility review, then a named human approves this exact build.
 
-**Current capability boundary:** root `render --audio silent|narration|mix` now supports silent feedback and narrated previews with/without authored sound. See [preview usage and actual test limits](../PREVIEWS.md). Both root audio modes currently require configured narration and measured words; music/SFX-only previews without voice remain pending. The planner can represent that preference but does not claim the root mixer implements it. Ask when the choice is unresolved; do not substitute silence for requested audio. Final voice/QA gates are unchanged.
+**Current capability boundary:** root `render --audio silent|narration|mix|soundtrack` supports silent feedback, voice-only, narrated full mix or non-speech music/SFX. Narration/mix require measured speech/words; soundtrack does not create or require them. See [preview usage/tests](../PREVIEWS.md). Ask if unresolved; never substitute silence for requested audio. Final voice/QA gates are unchanged.
 
 ## Backend selection: recommended is not installed
 
@@ -106,9 +106,9 @@ answers → validated intent → capability resolver → editable shot plan
 
 ### 1. Intent and shot model (v1 planning contract implemented)
 
-The [v1 production intent contract](../INTENT.md) now validates audience/goal, global answers, contiguous integer-frame shots, independent shot overrides, explicit backend choices, asset declarations/rights and acceptance criteria. `npm run animations -- intent docs/universal/example-intent.json` resolves it without rendering. Detailed camera/action/style-token/voice-asset authoring and migration to executable scenes remain open. Keep duration ownership in one timeline; do not introduce independent floating-point clocks per adapter.
+The [v1 production intent contract](../INTENT.md) now validates audience/goal, global answers, contiguous integer-frame shots, independent shot overrides, explicit backend choices, asset declarations/rights and acceptance criteria. `npm run animations -- intent docs/universal/example-intent.json` resolves it without rendering. Detailed camera/action/style-token/voice-asset authorship remains open; scoped explicit draft scaffolding is now available. Keep duration ownership in one timeline; do not introduce independent floating-point clocks per adapter.
 
-Planner answers, production intent and executable `project.json` are separate contracts. Automatic intent-to-project migration is **not implemented**; it must be deliberate and tested. Do not loosen existing project validators to accept intent fields or treat contract validity as approval.
+Planner answers, production intent and executable `project.json` remain separate contracts. Explicit [draft migration](../MIGRATION.md) now creates an unapproved source-only dimensional/stylized/English scaffold, preserving unresolved requirements. Arbitrary intent-to-authored-scene generation is not implemented. Do not loosen validators or treat migration as approval.
 
 ### 2. Capability registry (v1 declarations implemented; adapter proofs pending)
 
@@ -137,8 +137,8 @@ Retain existing root contract/hash/finite-geometry/full-decode/audio tests. Add 
 
 ## Implementation order and exit criteria
 
-1. **Selectable preview audio — implemented for silent/narration/full mix:** explicit root preview selection, missing-audio rejection and synthetic real-browser/mixer/QA tests now pass. See [preview evidence](../evidence/preview-audio-pipeline.json). Non-speech-only audio previews and real-language human listening acceptance remain open.
-2. **Versioned intent/capability declarations — implemented; migration pending:** strict v1 intent/registry, shot overrides, resolver explanations and dimension-preservation/unsupported-combination tests now pass. Automatic migration to authored executable scenes, adapter-specific proofs and benchmarks remain open.
+1. **Selectable preview audio — implemented:** silent, narration-only, full mix and non-speech soundtrack modes pass real synthetic browser/mixer/codec/QA tests, including empty/invalid sound rejection. Actual speech/listening acceptance remains separate.
+2. **Intent/capability contracts and scoped draft migration — implemented:** strict intent/registry, explicit backend preservation and dimensional/stylized/English draft generation now pass tests. Broader adapters/styles/languages, semantic content authorship and detailed performance proofs remain open.
 3. **2D diagram/type specialist:** integrate one backend at a time with fixed dependencies, readiness, absolute-time behavior, conformance and narrated fixtures. Avoid installing every researched tool at once.
 4. **Actor depth:** richer rigs, expressions, turns, hands, mouth cues and stairs/contacts; use reference scenes and human acceptance rather than just finite-number tests.
 5. **DCC and chunk workers:** optional Blender adapter with pinned environment, source-bound recovery and representative measured budgets.

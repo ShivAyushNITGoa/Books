@@ -15,8 +15,8 @@ Observed 2026-11-25. The original landscape study compared 30 repositories using
 | Asset paths excluded by extension policy | 13,244 | Not downloaded/viewed as part of exhaustive text review |
 | Ordinary content entries requiring review | 54,093 | Includes first-party, third-party, lockfiles, generated text, fixtures and docs |
 | Symlink blob targets requiring review | 42 | Need containment/target assessment, not execution/following |
-| Fully recorded semantic source-file reviews | 22 | Complete static reading with individual role/contract/risk/reuse/verification notes |
-| Remaining source entries | 54,113 | 54,093 + 42 − 22; plus unresolved submodule scope |
+| Fully recorded semantic source-file reviews | 33 | Complete static reading with individual role/contract/risk/reuse/verification notes |
+| Remaining source entries | 54,102 | 54,093 + 42 − 33; plus unresolved submodule scope |
 | Additional discovery-only repositories | 3 | Not included in the 30 trees or coverage denominator |
 
 The 67,379 blobs have 2,782,567,311 bytes of reported upstream sizes, **including excluded assets**. This is not the amount downloaded. The ledger stores metadata, not a source mirror. Existing targeted landscape evidence covers 75 fetched source/license files, but those are **not automatically promoted** into this stricter per-file semantic-review ledger.
@@ -108,6 +108,17 @@ Ten more complete files were read and individually recorded in [Hmzbo notes](rev
 
 These findings reinforce retaining the contained root server, owned output directories, validated integer frames, explicit completion/identity, real audio mux and separate final QA. Their static nature is explicit in every note; no exploit, upstream render or upstream performance certification is claimed.
 
+## Fourth batch: complete wgpu skill subtree (11 files)
+
+All eleven pinned files under `Hmzbo/animation-skills/skills/oss/wgpu-shaders/` were retrieved as Git blobs, verified against their blob IDs and read fully. Individual notes/SHA256s are appended to [Hmzbo review records](reviews/Hmzbo--animation-skills.json). The rest of that repository remains pending. No Rust toolchain, shader or upstream preflight was executed.
+
+- The Rust host uses explicit GPU submission and aligned readback, but logs end-of-run validation errors without failing the process; mapping callback results are discarded. Numeric/resource bounds, output ownership/stale-frame identity, cancellation and encoded/audio QA remain missing.
+- Zero frames, invalid fps or dimensions are not contract-validated. Reused frame directories can retain prior frames. CLI defaults are 1280x720 while skill delivery language generally promises 1080p60.
+- The SDF example and API recipe use reversed `smoothstep` edges despite the same subsystem explicitly warning they are undefined/driver-dependent. Upstream “render-verified” wording is not a portability proof.
+- The preflight ignores nonzero subprocess return codes and leaves its minimum-version argument unused. It can label a failing executable as ok if it emits text.
+- Exact direct Cargo pins are useful, but no transitive lock/toolchain pin is provided here. License note points at upstream terms; no shader/dependency rights or installed build is thereby certified.
+- Pure-time shader design is useful, but complete loop seams, cross-driver pixel identity, color-space treatment and hardware speed require actual tests.
+
 ## Continuing in bounded batches
 
 1. Small skill/production repositories: record every text file, execution path, license and mismatch before calling that repository's source scope complete.
@@ -116,4 +127,4 @@ These findings reinforce retaining the contained root server, owned output direc
 4. Large trees (Blender, Remotion, HyperFrames): subsystem batches; no shortcut from a README review to whole-repository completion.
 5. Extra candidates: fetch complete pinned trees and licensing before adding them to the denominator. Currently PixiJS, Reanimate and Rive are discovery-only.
 
-Direct sandbox GitHub API transport failed with EOF/TLS during expansion; page fetching still worked. No full new clone or source archive was successfully pulled. The durable ledger allows later continuation without concealing this limitation or restarting the completed inventory work.
+Direct GitHub transport initially failed with EOF/TLS; connectivity later recovered. Eleven new shader-subsystem blobs were fetched through `gh api` and their exact Git blob identities checked before source reading. No full new clone/source archive, upstream installation or execution is claimed. The durable ledger preserves the unfinished scope and original pins.

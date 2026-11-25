@@ -21,9 +21,9 @@ npm run animations -- capabilities
 npm run animations -- intent docs/universal/example-intent.json
 ```
 
-These return advisory workflows and [validated shot-level intent/capability declarations](docs/INTENT.md), not generated scenes or approvals. It labels proposed integrations separately from the existing engine. The [exhaustive research ledger](research/audit/README.md) records every path in 30 pinned trees and separately tracks actual per-file reviews; the exhaustive semantic audit is **not finished**. See the [implementation/audit work queue](docs/ROADMAP.md) for completed checkpoints, open tasks and exit criteria.
+These return advisory workflows and [validated shot-level intent/capability declarations](docs/INTENT.md), not approvals. Explicit [draft migration](docs/MIGRATION.md) can create an unapproved dimensional scaffold for supported selections; it does not author the requested story. Proposed integrations remain labeled separately. The [exhaustive research ledger](research/audit/README.md) records each path and actual per-file coverage; the semantic audit is **not finished**. See the [work queue](docs/ROADMAP.md).
 
-**Preview choice is per request:** silent feedback and previews with audio are both valid; ask if unspecified. Root rendering supports `--audio silent|narration|mix` for previews. See [preview modes and requirements](docs/PREVIEWS.md). Do not substitute silence or a buzz for requested narration. Final-render voice/approval/QA requirements are unchanged.
+**Preview choice is per request:** silent feedback and previews with audio are both valid; ask if unspecified. Use `--audio silent|narration|mix|soundtrack` for silence, voice-only, narrated full mix or non-speech music/SFX. See [preview modes](docs/PREVIEWS.md). Final-render voice/approval/QA requirements remain unchanged.
 
 ## Start here
 
@@ -56,7 +56,7 @@ npm run animations -- render projects/my-film
 npm run animations -- qa projects/my-film --preview
 ```
 
-`render` defaults to a **silent preview**, not a final delivery. Use `--audio narration` for voice-only feedback or `--audio mix` for narration plus authored sound/music. Both audio modes require the configured voice, corrected measured words and Python audio dependencies; non-speech-only previews remain a pending capability. `--overwrite` is required to replace an existing named output. `inspect --all` and renders check every frame; normal inspection samples shot start/middle/end plus a seek-determinism comparison.
+`render` defaults to a **silent preview**, not final delivery. `--audio narration` uses voice-only; `--audio mix` adds authored sound/music; `--audio soundtrack` renders music/SFX/ambience without requiring voice or word files. Narration/mix require configured voice and corrected measured words; all non-silent modes use Python audio dependencies. `--overwrite` is required for existing named output. All-frame render inspections and separate QA remain mandatory.
 
 - Default new project: dimensional actor, 1080×1920, 30 fps, five seconds.
 - Included `examples/dimensional-demo`: 360×640 to keep software-GPU validation practical. It is a technical integration, not an approved film.

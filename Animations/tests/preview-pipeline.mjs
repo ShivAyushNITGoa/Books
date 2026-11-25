@@ -22,10 +22,26 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x4a697e);
 const camera=new THREE.PerspectiveCamera(45,160/284,.1,100);camera.position.set(0,0,4);
 const cube=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.8),new THREE.MeshNormalMaterial());scene.add(cube);
 const stage={scene,camera,paint:false,mood:{},moodName:'day'};
-run({shots:[{start:0,end:1,stage,marks:{cube:{get:()=>cube.position.clone(),size:1}},update(t){cube.rotation.set(t*2,t*3,0);}}],music:{on:true,bpm:112,seed:7}});
+run({shots:[{start:0,end:1,stage,bed:'none',marks:{cube:{get:()=>cube.position.clone(),size:1}},update(t){cube.rotation.set(t*2,t*3,0);}}],music:{on:true,bpm:112,seed:7}});
 `);
  const silent=await render(dir,p);assert.equal(silent.audioMode,'silent');
  const silentQA=await qa(dir,p,{mode:'preview',expectedAudio:'silent'});assert(silentQA.passed);assert.equal(silentQA.loudness,null);
+ // Music-only and SFX-only previews must work without any narration/word files.
+ const musicFilm=await fs.readFile(path.join(dir,'film.js'),'utf8');
+ const soundtrack=await render(dir,p,{previewAudio:'soundtrack',overwrite:true});
+ const soundtrackQA=await qa(dir,p,{mode:'preview',expectedAudio:'soundtrack'});assert(soundtrackQA.passed);assert(soundtrackQA.loudness);
+ assert.equal(soundtrack.audioMode,'soundtrack');assert.equal(p.voice,null);assert.equal(p.words,null);
+ assert(!(await fs.readdir(dir)).some(n=>n.endsWith('.wav')||n==='words.json'));
+ const noSoundFilm=musicFilm.replace('music:{on:true,bpm:112,seed:7}', 'music:{on:false}');
+ await put('film.js',noSoundFilm);
+ await assert.rejects(render(dir,p,{previewAudio:'soundtrack',overwrite:true}),/Silent\/nonfinite mix/);
+ assert.equal(hash(await fs.readFile(target)),soundtrack.videoHash);
+ await put('film.js',noSoundFilm.replace('music:{on:false}', "music:{on:false},sound:[[0.1,'boing']]"));
+ const sfx=await render(dir,p,{previewAudio:'soundtrack',overwrite:true});
+ const sfxQA=await qa(dir,p,{mode:'preview',expectedAudio:'soundtrack'});assert(sfxQA.passed);assert.equal(sfx.audioCues.events[0].name,'boing');
+ await put('film.js',noSoundFilm.replace('music:{on:false}', "music:{on:false},sound:[[0.1,'not-a-sound']]"));
+ await assert.rejects(render(dir,p,{previewAudio:'soundtrack',overwrite:true}),/Unknown\/wrong-kind event/);
+ assert.equal(hash(await fs.readFile(target)),sfx.videoHash);await put('film.js',musicFilm);
  await assert.rejects(render(dir,p,{previewAudio:'narration',overwrite:true}),/real voice path/);
  await assert.rejects(render(dir,p,{final:true}),/Missing or stale approval: topic/);
  p.voice='fixture.wav';p.words='words.json';
@@ -58,7 +74,7 @@ run({shots:[{start:0,end:1,stage,marks:{cube:{get:()=>cube.position.clone(),size
  assert.equal(hash(await fs.readFile(target)),mixed.videoHash);await put(p.voice,voiceBytes);
  assert(!(await fs.readdir(path.join(dir,'output'))).some(n=>n.startsWith('.render-')),'Owned scratch directories must be cleaned');
  await assert.rejects(fs.stat(path.join(dir,'.approvals.json')),/ENOENT/);
- result={passed:true,kind:'Synthetic browser/codec/mixer plumbing only, NOT measured speech, visual/listening acceptance or production approval',frames:30,dimensions:[160,284],silentWithoutVoice:true,narrationOnly:true,fullMix:true,distinctMixedAudio:true,missingVoiceRejected:true,requestedAudioMissingRejected:true,wrongAudioSelectionRejected:true,staleSourcesRejected:true,durationMismatchRejected:true,silentVoiceRejected:true,overwriteGuard:true,previousOutputPreservedOnFailure:true,scratchCleanup:true,noApprovalsCreated:true,finalGateStillRequired:true,narrationLoudness:narrationQA.loudness,mixLoudness:mixQA.loudness};
+ result={passed:true,kind:'Synthetic browser/codec/mixer plumbing only, NOT measured speech, visual/listening acceptance or production approval',frames:30,dimensions:[160,284],silentWithoutVoice:true,musicWithoutVoice:true,sfxWithoutVoice:true,emptySoundtrackRejected:true,unknownSoundRejected:true,narrationOnly:true,fullMix:true,distinctMixedAudio:true,missingVoiceRejected:true,requestedAudioMissingRejected:true,wrongAudioSelectionRejected:true,staleSourcesRejected:true,durationMismatchRejected:true,silentVoiceRejected:true,overwriteGuard:true,previousOutputPreservedOnFailure:true,scratchCleanup:true,noApprovalsCreated:true,finalGateStillRequired:true,narrationLoudness:narrationQA.loudness,mixLoudness:mixQA.loudness};
 }finally{await fs.rm(dir,{recursive:true,force:true});}
 await fs.writeFile(path.join(ROOT,'docs/evidence/preview-audio-pipeline.json'),JSON.stringify({at:new Date().toISOString(),...result},null,2)+'\n');
 console.log(JSON.stringify(result,null,2));

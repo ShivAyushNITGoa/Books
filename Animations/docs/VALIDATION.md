@@ -2,6 +2,14 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Scoped migration / soundtrack checkpoint
+
+- `npm run check`: **50 JavaScript tests, 11 Python tests**, all **730 immutable source hashes / 282 exclusions** pass. Six added migration tests cover explicit consent, strict lane/style/language/duration refusal, timeline preservation, no fake speech/assets/approvals, existing destination/symlink preservation, early unsupported rejection and real CLI usage.
+- Actual [migration browser smoke](evidence/migration-smoke.json): **PASS**, two shots / six boundary-middle samples, real out-of-order pixel equality, no scene-inspection warnings, final gate rejection. Requested geometry was 1080x1920; the diagnostic explicitly downsampled to 160x284. Not full-film/performance/creative acceptance.
+- Expanded actual [preview pipeline](evidence/preview-audio-pipeline.json): **PASS** for music-only and SFX-only soundtracks without any voice/word files, empty soundtrack/unknown cue rejection, plus existing silent/narrated/mix paths and source/audio/failure checks. The no-sound fixture explicitly disables implicit ambience (`bed: none`) as well as music.
+- Actual [synthetic final path](evidence/synthetic-final-pipeline.json) re-run: **PASS**, with strict voice, ordered test-only gates and tamper rejection unchanged. No human approval or real listening acceptance is borrowed from this fixture.
+- Static audit now records **33 semantic source reviews / 54,102 pending source entries / 6 unexpanded submodules**. Eleven complete shader-subtree files were byte-identity verified and read, not built or run.
+
 ## Intent / capability checkpoint
 
 - `npm run check`: **44 JavaScript tests, 11 Python tests**, all **730 source hashes / 282 exclusions** pass after adding six intent/capability tests.

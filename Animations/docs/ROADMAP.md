@@ -10,17 +10,19 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 | P2 | Per-request preview audio choice, with silence remaining valid | Planner and root `render --audio silent\|narration\|mix`; [usage](PREVIEWS.md) |
 | P3 | Narrated preview capture/mixer/mux/QA without granting final approval | [Real synthetic preview test](evidence/preview-audio-pipeline.json), missing audio/silent voice/source/duration/overwrite/cleanup rejection |
 | P4 | Final approval/codec/mixer regression after preview integration | [Real synthetic final test](evidence/synthetic-final-pipeline.json); test-only gates removed, not human acceptance |
-| P5 | Versioned intent, shot overrides and explicit capability registry | [Intent contract](INTENT.md); six tests cover schema, assets, unsupported combinations, declaration evidence and CLI; automatic project migration remains pending |
+| P5 | Versioned intent, shot overrides and explicit capability registry | [Intent contract](INTENT.md); strict validation and no silent backend/dimension substitution |
+| P6 | Explicit dimensional/stylized/English draft migration | [Migration scope](MIGRATION.md); six tests plus actual [browser smoke](evidence/migration-smoke.json); placeholders are not authored content/approvals |
+| P7 | Non-speech music/SFX soundtrack previews | `--audio soundtrack`; actual empty/unknown sound rejection, no fake voice/words, unchanged final gates |
 | R1 | Original 30-repository targeted comparison | [Landscape](research/2026-11-25-code-video-landscape.md), not exhaustive semantic review |
 | R2 | Complete pinned path inventory for original 30 repositories | [Ledger](../research/audit/README.md): 67,379 blobs plus 6 unexpanded submodule references |
 | R3 | First bounded whole-text repository review | motion-skills: 8 source files reviewed, 2 media files excluded; separate linked packs not covered |
-| R4 | Additional implementation-path batches | 4 JavaScript utility files plus 10 Hmzbo install/render/preflight/metadata files; remaining files pending |
+| R4 | Additional implementation-path batches | 4 JavaScript utility files plus 21 Hmzbo install/render/shader/preflight/metadata files; remaining files pending |
 
 ## Pending implementation, in order
 
-1. **Intent-to-project migration and adapter-specific proofs.** V1 intent validation, shot overrides and declared capability registry are implemented. Next create deliberate migration into authored scenes, preserve unsupported selections as issues, test style/dimension/language constraints and measure per-backend resource limits. Keep `project.json` and all approval gates strict; declarations are not blanket runtime certification.
+1. **Broader draft lanes and adapter-specific proofs.** Explicit dimensional/stylized/English draft creation is implemented; it preserves requirements but does not author them. Next integrate the first 2D lane, broader style/language support and detailed resource/visual tests before expanding migration. Keep `project.json` and approvals strict; declarations/drafts are not acceptance.
 2. **First 2D diagram/type adapter.** Select one backend after safety/license review. Implement readiness, absolute-time seeking, seeded randomness, geometry/color/alpha/frame conformance, captions/audio ownership and narrated/silent fixtures. No renderer should be installed solely because it appeared in the landscape.
-3. **Non-speech audio preview path.** Music/SFX-only feedback without voice is a valid preference, but the current root mixer still requires narration. Implement explicit non-speech routing/mastering rather than fabricated speech; test empty/silent sound and missing requested audio. Do not change final narration gates casually.
+3. **Soundtrack acceptance and optional asset import.** Procedural non-speech preview routing/mastering now works and has real synthetic checks. Human listening, authored sound fit and any future rights-cleared external-track import remain separate; do not change final narration gates casually.
 4. **Richer characters and motion.** Expressions, hands, turns, stairs/support contact, mouth cues and identity continuity; visual reference fixtures plus human acceptance. Finite matrices are not contact proof.
 5. **Optional Blender/DCC adapter and resumable workers.** Environment pins, safe local control, source/asset/dependency hashes, bounded workers/backpressure, exact chunk boundaries and decode-verified recovery. Benchmark representative scenes before estimating production throughput.
 6. **Guided UI and shot-level editing.** Reuse validated intent/resolver; display unavailable capabilities and give users independent choices. No drag-and-drop timeline/web wizard currently exists.
@@ -28,12 +30,12 @@ Updated 2026-11-25. This is a durable continuation queue, not a claim that every
 
 ## Pending exhaustive research
 
-Current exact progress is machine-readable in [progress.json](../research/audit/progress.json): **22 semantically reviewed files; 54,113 source entries pending; 6 unexpanded submodule references.** The three additional candidates (PixiJS, Reanimate, Rive) are discovery-only and not in that denominator.
+Current exact progress is machine-readable in [progress.json](../research/audit/progress.json): **33 semantically reviewed files; 54,102 source entries pending; 6 unexpanded submodule references.** The three additional candidates (PixiJS, Reanimate, Rive) are discovery-only and not in that denominator.
 
 Next batches should finish bounded production-path reviews before expanding scope: remaining JavaScript skill templates/references, Hmzbo preflights/shader/export internals and small character/production repositories. For each file retain role, contract, risks, reuse and verification notes tied to its pinned commit/object. Review linked dependencies and submodule contents separately. Large trees require subsystem batches; no inventory or automated summary can mark them understood.
 
 No upstream project has been executed as part of this static audit. Preserve media/binary exclusions, source rights and the distinction between actual tests, static review and human acceptance.
 
-## Publication blocker
+## Publication state
 
-The planner/audit update was committed locally as `3cbd35f`. Direct GitHub pushes failed with `gnutls_handshake() failed: The TLS connection was non-properly terminated`, including an HTTP/1.1 retry. This is a transport failure, not a reported authentication failure. Later local commits must also be pushed to **only the current branch** when connectivity works. Never report publication as successful until `git push` succeeds; local commits and workspace changes remain saved in Arena.
+GitHub connectivity recovered; commits through `4ac4e4b` were successfully pushed and verified before this checkpoint, and the initial push in this work session reported up to date. The earlier TLS failures are no longer a current blocker. Publish later work to **only the current branch** and verify the remote hash before reporting success. Unrelated root review files remain untouched/untracked.

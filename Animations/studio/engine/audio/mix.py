@@ -13,7 +13,7 @@
 # - beds: integrated level relative to the voice, faded in/out at shot edges;
 # - music: about 9.5 LU under the voice, ducked another 5 dB while words are spoken (keyed by the word times);
 # - master: gain to -14 LUFS, then a 4x-oversampled look-ahead limiter at -1.5 dBTP.
-import json, os, sys, time
+import argparse, json, os, sys, time
 import numpy as np
 from scipy import ndimage, signal
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -65,15 +65,19 @@ def limiter(x, ceil_db=CEIL, look=0.003, rel=0.08):
     return x * out[None, :], out
 
 
-def main(proj):
+def main(proj, without_voice=False):
     A = os.path.join(proj, "audio")
     cues = json.load(open(os.path.join(A, "cues.json"), encoding="utf-8"))
     dur = float(cues["dur"]); n = ns(dur)
-    words = json.load(open(os.path.join(A, "vo.words.json"), encoding="utf-8"))
-    words = words["words"] if isinstance(words, dict) else words
-    voice = load_voice(os.path.join(A, "vo.wav"), n)
-    if not np.isfinite(voice).all() or not np.isfinite(integrated(voice)):
-        raise ValueError("Voice is silent or nonfinite")
+    if without_voice:
+        # Deliberately non-speech preview. No fake speech/word files or speech ducking.
+        words, voice = [], np.zeros((2, n))
+    else:
+        words = json.load(open(os.path.join(A, "vo.words.json"), encoding="utf-8"))
+        words = words["words"] if isinstance(words, dict) else words
+        voice = load_voice(os.path.join(A, "vo.wav"), n)
+        if not np.isfinite(voice).all() or not np.isfinite(integrated(voice)):
+            raise ValueError("Voice is silent or nonfinite")
     for b in cues["beds"]:
         if b["kind"] not in L.SOUNDS or L.SOUNDS[b["kind"]][2] != "bed":
             raise ValueError("Unknown/wrong-kind bed: " + b["kind"])
@@ -82,8 +86,10 @@ def main(proj):
         if e["name"] not in L.SOUNDS or L.SOUNDS[e["name"]][2] != "event":
             raise ValueError("Unknown/wrong-kind event: " + e["name"])
         if not (0 <= e["t"] < dur): raise ValueError("Invalid event time")
-    Lv = integrated(voice)
-    log(f"voice {Lv:.1f} LUFS, {dur:.2f} s, {len(cues['events'])} events, {len(cues['beds'])} beds")
+    # Non-speech sources share a fixed gain-staging reference, NOT measured voice.
+    Lv = -20.0 if without_voice else integrated(voice)
+    mode = "soundtrack (no voice; reference level)" if without_voice else "voice"
+    log(f"{mode} {Lv:.1f} LUFS, {dur:.2f} s, {len(cues['events'])} events, {len(cues['beds'])} beds")
     sfx = np.zeros((2, n)); rows = []
     # beds: render each span (plus 0.4 s fades), level relative to the voice
     for i, b in enumerate(cues["beds"]):
@@ -139,4 +145,8 @@ def main(proj):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser(description="Mix authored audio; non-speech mode is preview-only in the root CLI")
+    parser.add_argument("project")
+    parser.add_argument("--without-voice", action="store_true")
+    args = parser.parse_args()
+    main(args.project, without_voice=args.without_voice)

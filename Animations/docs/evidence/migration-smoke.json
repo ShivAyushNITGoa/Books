@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-25T16:45:28.347Z",
+  "passed": true,
+  "kind": "Actual browser test of unapproved draft placeholders, not scene authorship or human acceptance",
+  "sourceRequestedGeometry": [
+    1080,
+    1920
+  ],
+  "diagnosticGeometry": [
+    160,
+    284
+  ],
+  "shots": 2,
+  "sampledFrames": [
+    0,
+    37,
+    74,
+    75,
+    112,
+    149
+  ],
+  "actualSeekPixelsEqual": true,
+  "jpegBytes": 17011,
+  "finalGateRequired": true,
+  "approvalsCreated": false,
+  "warnings": []
+}

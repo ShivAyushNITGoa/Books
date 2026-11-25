@@ -11,15 +11,15 @@ import {schema} from '../tools/contracts.mjs';
 const aac={codec_name:'aac',sample_rate:'48000',channels:2};
 test('preview choices never disable final mix or allow malformed flags',()=>{
  assert.equal(renderAudioMode(),'silent');
- for(const previewAudio of ['silent','narration','mix'])assert.equal(renderAudioMode({previewAudio}),previewAudio);
+ for(const previewAudio of ['silent','narration','mix','soundtrack'])assert.equal(renderAudioMode({previewAudio}),previewAudio);
  assert.equal(renderAudioMode({final:true}),'mix');
- for(const previewAudio of ['narration','mix','ask',null])assert.throws(()=>renderAudioMode({final:true,previewAudio}));
+ for(const previewAudio of ['narration','mix','soundtrack','ask',null])assert.throws(()=>renderAudioMode({final:true,previewAudio}));
  assert.deepEqual(parseRenderOptions(['--audio','narration','--overwrite']),{final:false,overwrite:true,previewAudio:'narration'});
  assert.deepEqual(parseRenderOptions(['--final']),{final:true,overwrite:false,previewAudio:'silent'});
  for(const flags of [['--audio'],['--audio','ask'],['--audio','silent','--final'],['--final','--audio','mix'],['--overwrite','--overwrite'],['--unexpected']])assert.throws(()=>parseRenderOptions(flags));
 });
 test('QA requires audio exactly when selected, including legacy records',()=>{
- for(const audioMode of ['narration','mix']){
+ for(const audioMode of ['narration','mix','soundtrack']){
   assert.deepEqual(audioContract('preview',{mode:'preview',audioMode},aac).failures,[]);
   assert.ok(audioContract('preview',{mode:'preview',audioMode},undefined).failures.includes('Required audio missing'));
  }
