@@ -17,7 +17,7 @@ const FOCUS_SIZE = {
   bays: [12, 6, 8],
   engineer: [6, 6, 5],
   demo: [18, 10, 18],
-  cancel: [6, 5, 6],
+  cancel: [5.8, 3.5, 3.5],
   lot: [24, 10, 24],
   pigeon: [4, 3.5, 4],
 };
@@ -81,7 +81,7 @@ for (let i = 0; i <= Math.ceil(DURATION * RATE); i++) {
     new T.Vector3(...state.eye), new T.Vector3(...state.aim), new T.Vector3(0, 1, 0));
   const q = new T.Quaternion().setFromRotationMatrix(matrix);
   if (RAW.length && RAW.at(-1).q.dot(q) < 0) q.set(-q.x, -q.y, -q.z, -q.w);
-  RAW.push({eye: state.eye.slice(), q, focus: state.focus, weight: state.focusWeight, kind: state.focusKind});
+  RAW.push({eye: state.eye.slice(), aim:state.aim.slice(), q, focus: state.focus, weight: state.focusWeight, kind: state.focusKind});
 }
 
 const SIGMA = 0.82, RADIUS = Math.ceil(SIGMA * RATE * 3);
@@ -101,6 +101,15 @@ const eyeTrack = RAW.map((_, i) => gaussAt(r => r.eye, 3, i));
 const quatTrack = RAW.map((_, i) => {
   const s = gaussAt(r => [r.q.x, r.q.y, r.q.z, r.q.w], 4, i, 1.02);
   const q = new T.Quaternion(s[0], s[1], s[2], s[3]).normalize();
+  // An explanatory close-up must not aim at its NEXT destination. Re-anchor
+  // the office eyeline to the smoothed eye until the sentence finishes, then
+  // release it continuously before the forward journey to the lot.
+  const t=i/RATE,hold=.95*ramp(93.6,94.6,t)*(1-ramp(100.45,103.2,t));
+  if(hold>0){
+    const locked=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(
+      new T.Vector3(...eyeTrack[Math.min(i,Math.round(100.4*RATE))]),new T.Vector3(...RAW[Math.min(i,Math.round(100.4*RATE))].aim),new T.Vector3(0,1,0)));
+    q.slerp(locked,hold);
+  }
   // Quaternion averaging may introduce roll even when every authored key is
   // level. Reconstruct from the filtered direction and a fixed world up.
   const forward = new T.Vector3(0, 0, -1).applyQuaternion(q);

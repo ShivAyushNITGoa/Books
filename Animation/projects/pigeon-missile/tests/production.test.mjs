@@ -202,3 +202,20 @@ test('filtered camera keeps the horizon level throughout the full take', () => {
     assert.ok(Math.abs(right.y)<.0001,`unintended camera roll at ${t}: ${right.y}`);
   }
 });
+
+
+test('electronics sentence keeps a clear north-side eyeline instead of looking through the hangar', () => {
+  const camera=new T.PerspectiveCamera(46,9/16,.15,13000);
+  const target=new T.Vector3(159.8,7,-108);
+  const hangar=new T.Box3(new T.Vector3(124,-100,-96),new T.Vector3(176,19,-64));
+  for(let t=94.6;t<=100.46;t+=1/24){
+    setCamera(camera,stateAt(t));
+    assert.ok(camera.position.z<-118,`office camera on wrong side at ${t}`);
+    const toTarget=target.clone().sub(camera.position);
+    const ray=new T.Ray(camera.position.clone(),toTarget.clone().normalize());
+    const hit=ray.intersectBox(hangar,new T.Vector3());
+    assert.ok(!hit||hit.distanceTo(camera.position)>toTarget.length(),`hangar blocks electronics at ${t}`);
+    const projected=target.clone().project(camera);
+    assert.ok(Math.abs(projected.x)<.72&&Math.abs(projected.y)<.55,`electronics drifts out of frame at ${t}`);
+  }
+});

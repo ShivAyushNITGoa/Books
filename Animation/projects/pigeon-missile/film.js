@@ -109,6 +109,8 @@ function playback() {
   };
   document.querySelector('#cc').onclick = () => { cc = !cc; render(time); };
   const shots=document.querySelector('#shot');
+  const nearest=[...shots.options].filter(o=>Number(o.value)<=time).at(-1);
+  if(nearest)shots.value=nearest.value;
   shots.onchange=()=>{time=Number(shots.value);audio.currentTime=time;render(time);};
   const quality=document.querySelector('#quality');quality.value=String(WIDTH);
   quality.onchange=()=>{

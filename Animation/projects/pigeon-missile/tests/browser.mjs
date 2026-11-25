@@ -16,7 +16,7 @@ try{
  assert.equal(await page.evaluate(()=>window.renderError),undefined);
  const audit=await page.evaluate(()=>window.auditCamera());
  assert.equal(audit.issues.length,0);assert.equal(audit.settledBounds.length,0);assert.equal(audit.repeatedOrbits,false);
- for(const t of [0,4,8,12,16,19,24,27,31,36,41,45,49,51,53,58,62,67,71,75,78,83,87,91,96,99,104,107,110,113]){
+ for(const t of [0,4,8,12,16,19,24,27,31,36,41,45,49,51,53,58,62,67,71,75,78,83,87,91,94.6,95.2,96,97,98.2,99,99.5,100.3,101.5,103,105.4,107,110,113]){
   const frame=await page.evaluate(t=>{window.setT(t);return window.frameInfo},t);
   assert.equal(frame.time,t);assert.ok(frame.drawCalls>0&&frame.triangles>0);
   assert.ok(frame.terrainClearance>.7,`camera must clear terrain at ${t}s; clearance=${frame.terrainClearance}`);samples.push(frame);
@@ -43,10 +43,15 @@ try{
  assert.equal(await page.locator('#quality option').count(),3);
  await page.evaluate(()=>window.setCaptions(false));await page.evaluate(()=>window.setCaptions(true));
  const visibility=[];
- for(const [t,need] of [[6,1500],[36,550],[51,250],[70,200],[110,2500]]) {
+ for(const [t,need] of [[6,1500],[36,550],[51,250],[70,200],[94.6,1200],[96,1500],[98.2,2000],[99.5,500],[100.3,650],[110,2500]]) {
    const mask=await page.evaluate(measureVisibility,t);visibility.push(mask);
-   assert.equal(mask.results.length,t===70?3:1,`intended subject count at ${t}s`);
+   const expected=t===70||t===99.5||t===100.3?3:t>=94.5&&t<=100.5?2:1;
+   assert.equal(mask.results.length,expected,`intended subject count at ${t}s`);
    for(const r of mask.results)assert.ok(r.pixels>need,`${r.name} depth-tested visibility at ${t}s: ${r.pixels} > ${need}`);
+ }
+ for(const [t,expected] of [[98.4,false],[99.2,true]]) {
+   const shown=await page.evaluate(t=>{window.setT(t);return window.__dbg.scene.getObjectByName('cancellation-stamp').visible;},t);
+   assert.equal(shown,expected,`stamp must follow the spoken cancellation cue at ${t}s`);
  }
  const stats=await page.evaluate(()=>window.worldStats);
  assert.equal(stats.pigeonCompartments,3);assert.equal(stats.trainingCages,3);

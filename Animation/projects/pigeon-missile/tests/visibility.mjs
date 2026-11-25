@@ -14,6 +14,8 @@ export async function measureVisibility(time) {
         time >= 30 && time < 45 && name === 'pigeon' && nearFocus ||
         time >= 47 && time < 64 && name === 'guidance-screen' ||
         time >= 66 && time < 75 && name === 'pigeon' && nearFocus ||
+        time >= 94.5 && time <= 100.5 && ['electronic-guidance-unit','cancel-pigeon-crate'].includes(name) ||
+        time >= 99.2 && time <= 100.5 && name === 'cancellation-stamp' ||
         time >= 108 && name === 'hero-pigeon') targets.push(object);
   });
   const saved = [];

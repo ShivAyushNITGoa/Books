@@ -2,6 +2,7 @@ import * as T from '../../../engine/vendor/three.module.js';
 import {hash, ramp} from '../direction/math.js';
 import {heightAt, SETS} from './geography.js';
 import {surface} from './surfaces.js';
+import {canvasTexture} from '../assets/drawing.js';
 import {missilePath1, demoPath} from '../direction/choreography.js';
 
 const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -441,29 +442,98 @@ export function buildPad(scene, k) {
 /* ---------------------------------------------------- cancellation corner */
 
 export function buildCancel(scene, k) {
-  const group = new T.Group(); scene.add(group);
+  const group = new T.Group(); group.name='cancellation-office';scene.add(group);
   const D = SETS.cancelDesk, y = heightAt(D.x, D.z);
-  k.box(group, D.x, y + 1.4, D.z, 8, 0.4, 4.5, k.material('#8a6f4c'));
-  for (const [ox, oz] of [[-3.6, -1.8], [3.6, -1.8], [-3.6, 1.8], [3.6, 1.8]]) k.box(group, D.x + ox, y + 0.7, D.z + oz, 0.4, 1.4, 0.4, k.material('#6f583c'));
-  // pigeon crate
-  const crate = new T.Group(); crate.position.set(D.x - 2.4, y, D.z); group.add(crate);
-  for (let i = 0; i < 4; i++) k.box(crate, 0, 0.5 + i * 0.75, 0, 3.6, 0.6, 2.8, k.material(i % 2 ? '#9a7b52' : '#8a6f4c'));
-  // the electronics unit that replaced the birds
-  k.box(group, D.x + 3.4, y + 1.5, D.z, 3.2, 2.6, 2.4, k.material('#3d4750'));
-  k.mesh(group, new T.CylinderGeometry(0.08, 0.08, 5, 6), k.material('#b9b4a4'), D.x + 4.4, y + 5.2, D.z);
-  const dial = k.mesh(group, new T.CircleGeometry(0.4, 16), own('#7ee0a8', {emissive: new T.Color('#7ee0a8'), emissiveIntensity: 0.7}), D.x + 3.4, y + 1.8, D.z + 1.25);
-  // red cancellation cross over the crate (no words — a stamp mark)
-  const x1 = k.box(group, D.x - 2.4, y + 2.1, D.z + 1.5, 4.6, 0.55, 0.3, k.material('#c8402f'));
-  const x2 = k.box(group, D.x - 2.4, y + 2.1, D.z + 1.52, 4.6, 0.55, 0.3, k.material('#c8402f'));
-  x1.rotation.z = 0.7; x2.rotation.z = -0.7;
-  x1.visible = x2.visible = false;
+  const wood=surface('timber',1,1),steel=k.material('#596a64'),dark=k.material('#283633');
+  const brass=k.material('#bc9b5f'),paper=k.material('#e5dbc1');
+  k.box(group,D.x,y+1.45,D.z,11,.4,5.4,wood);
+  for(const ox of [-4.6,4.6])for(const oz of [-2.1,2.1]){
+    k.box(group,D.x+ox,y+.7,D.z+oz,.4,1.4,.4,dark);
+    k.box(group,D.x+ox,y+.2,D.z+oz,.7,.25,.7,steel);
+  }
+  k.rod(group,[D.x-4.5,y+.6,D.z],[D.x+4.5,y+.6,D.z],.1,dark);
+  // A readable, camera-facing analog guidance cabinet: chassis, dial glass,
+  // engraved scales, knobs, ventilation, handles, tubes and physical wiring.
+  const unit=new T.Group();unit.name='electronic-guidance-unit';
+  unit.position.set(D.x+2.8,y+1.66,D.z);group.add(unit);
+  k.box(unit,0,1.4,0,3.8,2.8,2.8,steel);
+  k.box(unit,0,1.4,-1.43,3.5,2.5,.12,k.material('#78867b'));
+  const needles=[];
+  for(const x of [-.82,.82]){
+    const bezel=k.mesh(unit,new T.TorusGeometry(.56,.065,8,40),brass,x,1.85,-1.54);
+    const face=k.mesh(unit,new T.CircleGeometry(.49,40),paper,x,1.85,-1.56);face.rotation.y=Math.PI;
+    for(let i=0;i<13;i++){
+      const angle=-Math.PI*.8+i*Math.PI*1.6/12;
+      k.rod(unit,[x+Math.sin(angle)*.39,1.85+Math.cos(angle)*.39,-1.58],
+        [x+Math.sin(angle)*.46,1.85+Math.cos(angle)*.46,-1.58],.012,dark);
+    }
+    const needle=new T.Group();needle.position.set(x,1.85,-1.6);unit.add(needle);
+    k.rod(needle,[0,0,0],[0,.39,0],.015,k.material('#a74d36'));needles.push(needle);
+    k.ball(unit,x,1.85,-1.63,.055,.055,.025,dark);
+  }
+  for(let i=0;i<5;i++){
+    const knob=k.mesh(unit,new T.CylinderGeometry(.17,.17,.23,20),dark,-1.3+i*.65,.55,-1.65);knob.rotation.x=Math.PI/2;
+    k.box(unit,-1.3+i*.65,.65,-1.79,.025,.09,.015,paper);
+  }
+  for(const x of [-1.65,1.65]){
+    k.rod(unit,[x,.7,-1.6],[x,2.2,-1.6],.055,brass);
+    for(const yy of [.25,2.55])k.ball(unit,x,yy,-1.53,.04,.04,.025,brass);
+  }
+  // Side vents and valve covers avoid the former featureless rectangular box.
+  for(let i=0;i<8;i++)k.box(unit,1.93,.55+i*.23,.1,.035,.075,1.8,dark);
+  const valveMat=own('#b9b49b',{transparent:true,opacity:.42,depthWrite:false});
+  const warm=own('#efb363',{emissive:new T.Color('#dd8d3f'),emissiveIntensity:.5});
+  for(let i=0;i<3;i++){
+    k.mesh(unit,new T.CylinderGeometry(.28,.28,.18,20),dark,-1+i*.85,2.94,.5);
+    k.mesh(unit,new T.CapsuleGeometry(.23,.65,8,16),valveMat,-1+i*.85,3.4,.5);
+    k.mesh(unit,new T.CylinderGeometry(.075,.075,.58,10),warm,-1+i*.85,3.35,.5);
+  }
+  // The awning's practical task light illuminates the instrument face, not
+  // the back of the cabinet. Keep it local so neighbouring chapters are stable.
+  const task=new T.SpotLight('#ffe6bd',150,32,Math.PI/3,.8,2);
+  task.position.set(D.x+3,y+9,D.z-7);task.target.position.set(D.x+2.8,y+3.1,D.z);
+  group.add(task,task.target);
+  k.rod(group,[D.x+3,y+8,D.z-5],[D.x+3,y+9,D.z-7],.07,dark);
+  k.mesh(group,new T.ConeGeometry(.65,.6,24,1,true),steel,D.x+3,y+9,D.z-7);
+  k.ball(group,D.x+3,y+8.8,D.z-7,.23,.12,.23,warm);
+  const indicator=k.mesh(unit,new T.CircleGeometry(.11,20),own('#85d2a0',{emissive:new T.Color('#7ebf8d'),emissiveIntensity:.8}),1.25,2.45,-1.55);
+  indicator.rotation.y=Math.PI;
+  k.rod(unit,[1.2,2.8,1],[1.2,6.3,1],.045,brass);
+  for(let i=0;i<2;i++){
+    const cable=new T.CatmullRomCurve3([new T.Vector3(1.9,.6,.6+i*.3),new T.Vector3(3,.3,1+i*.3),new T.Vector3(3,-1,1.4+i*.3),new T.Vector3(1,-1.3,2)]);
+    k.mesh(unit,new T.TubeGeometry(cable,24,.045,6,false),dark);
+  }
+  // Open pigeon carrier sits ON the desk. The front faces the north camera,
+  // rather than putting the stamp and instrument dial on the hidden back.
+  const crate=new T.Group();crate.name='cancel-pigeon-crate';
+  crate.position.set(D.x-2.9,y+1.66,D.z);group.add(crate);
+  k.box(crate,0,.12,0,3.6,.24,2.8,wood);
+  for(const x of [-1.7,1.7])for(const z of [-1.3,1.3])k.box(crate,x,1.5,z,.18,3,.18,wood);
+  for(const yy of [.65,1.55,2.5]){
+    for(const x of [-1.7,1.7])k.box(crate,x,yy,0,.14,.22,2.8,wood);
+    k.box(crate,0,yy,1.3,3.6,.22,.15,wood);
+  }
+  for(let x=-1.5;x<=1.5;x+=.5)k.box(crate,x,3,0,.32,.18,2.8,wood);
+  for(const x of [-1.2,-.6,0,.6,1.2])k.rod(crate,[x,.3,-1.3],[x,2.9,-1.3],.025,steel);
+  const bird=makePigeon(k,.85);bird.group.position.set(.3,.26,0);bird.group.rotation.y=-.25;crate.add(bird.group);
+  const stamp=new T.Group();stamp.name='cancellation-stamp';stamp.position.set(0,1.5,-1.4);crate.add(stamp);
+  for(const angle of [-.65,.65])k.box(stamp,0,0,0,3.3,.32,.08,k.material('#c84f3a')).rotation.z=angle;
+  // A small plotted circuit sheet gives the working desk a narrative purpose.
+  const diagram=canvasTexture(1024,768,c=>{
+    c.fillStyle='#ded6b8';c.fillRect(0,0,1024,768);c.strokeStyle='#697b70';c.lineWidth=3;
+    for(let x=90;x<950;x+=170){c.strokeRect(x,190,90,110);c.beginPath();c.moveTo(x+90,245);c.lineTo(x+170,245);c.stroke();}
+    c.strokeStyle='#8c9c8f';c.lineWidth=1;for(let x=40;x<1024;x+=40){c.beginPath();c.moveTo(x,390);c.lineTo(x,720);c.stroke();}
+    c.strokeStyle='#537362';c.lineWidth=4;c.beginPath();for(let x=50;x<980;x++){const y=540+Math.sin(x*.035)*70*Math.exp(-x/450);if(x===50)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();
+  });
+  const sheet=k.mesh(group,new T.PlaneGeometry(2.3,1.7),new T.MeshPhongMaterial({map:diagram,side:T.DoubleSide}),D.x-.1,y+1.67,D.z-1.3);sheet.rotation.x=-Math.PI/2;
   return {
     group,
     update(state) {
-      const u = ramp(96.2, 98.6, state.t);
-      x1.visible = x2.visible = u > 0.01;
-      x1.scale.setScalar(Math.max(0.01, u));
-      x2.scale.setScalar(Math.max(0.01, u));
+      const t=state.t;
+      needles.forEach((n,i)=>{n.rotation.z=-.45+i*.5+Math.sin(t*.8+i)*.08;});
+      const u=ramp(98.45,99.15,t);stamp.visible=u>.001;stamp.scale.setScalar(Math.max(.001,u));
+      bird.head.rotation.x=.12+Math.sin(t*1.7)*.08;
+      warm.emissiveIntensity=.5+.15*Math.sin(t*.65);
     },
   };
 }

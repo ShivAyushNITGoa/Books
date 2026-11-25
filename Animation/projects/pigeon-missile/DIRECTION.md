@@ -146,3 +146,38 @@ render. The new interactive preview always uses the current source world.
   information overlay inside the picture.
 - Validation: 14 production tests and 30 browser poses at native 1080×1920, all
   2,762 camera poses, object-ID visibility checks, no shader/runtime errors.
+
+
+## Electronic guidance sentence — directed replacement
+
+The chapter-eight sentence runs from narration time 94.602354 to 100.462354
+(about 82.26–87.36 s in the 1.15× video). The former camera was south/east of
+the hangar and could look through its shell toward a desk on the far side.
+Its globally filtered eyeline also anticipated the journey to the lot.
+
+- Return flight now starts earlier, while still aloft, and arrives **north of
+  the office** before the sentence begins. The electronics and pigeon carrier
+  are both visible at 94.6 s. The demo's protected settled window ends at 89.6 s;
+  the missile still follows its original trajectory during the return move.
+- Eyeline is anchored to the smoothed office camera during the explanation,
+  then released over 2.75 s. The outgoing crane rises above the hangar before
+  travelling forward, instead of flying through its wall or looking backward.
+  Lot establishing coverage now settles at 105.4 s; hero-pigeon timing is unchanged.
+- A camera-facing analog cabinet replaces the featureless radio block: two
+  animated needles, engraved dial scales, five rotary controls, handles, screws,
+  side vents, three glass valves, antenna, tubes and routed leads. The local task
+  light illuminates its face. These are explanatory period-style props, not a
+  reconstruction of any particular historical guidance circuit.
+- The carrier now sits on the desk instead of intersecting it. Open timber slats
+  and wire reveal a living pigeon. Its cancellation cross faces the **north**
+  camera and animates at 98.45–99.15 s, with "cancelled in 1944", rather than
+  appearing early on the hidden back. A plotted technical sheet completes the desk.
+- Regression protection: per-frame camera-side, projected electronics-centre and
+  hangar ray-intersection tests for the entire spoken sentence; depth-tested ID
+  masks at 94.6, 96, 98.2, 99.5 and 100.3 s; stamp timing assertions. At native
+  Full HD (masks normalized to 360×640), the electronics unit has 4,600–8,222
+  visible pixels, the carrier 2,336–6,721, and the completed cross 858–1,061.
+- Latest validation: **15 production tests, 38 Full HD browser poses, all 2,762
+  camera poses**, no shader/runtime errors, collision/crop/orbit checks green.
+  Review images were sampled as decoded RGB, not through the cached image viewer.
+  This changes the interactive source; the old delivery MP4 remains superseded.
