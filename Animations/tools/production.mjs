@@ -5,6 +5,7 @@ import {once} from 'node:events';
 import {chromium} from 'playwright';
 import {serve,ROOT} from './server.mjs';
 import {frameRange,validateInspection} from './contracts.mjs';
+import {renderAudioMode,audioContract} from './render-options.mjs';
 import {fingerprint,hash,json,requireApprovals,voiceEvidence} from './projects.mjs';
 export function execute(command,args,{max=32*1024*1024}={}){
  return new Promise((resolve,reject)=>{
@@ -39,10 +40,11 @@ export async function inspectProject(dir,p,{all=false}={}){
   return {passed:true,frames:rows,scope:all?'all-frames':'shot start/middle/end',deterministic:true};
  });
 }
-export async function render(dir,p,{final=false,overwrite=false}={}){
+export async function render(dir,p,{final=false,overwrite=false,previewAudio='silent'}={}){
+ const audioMode=renderAudioMode({final,previewAudio});
  if(final)await requireApprovals(dir,p,'build');
  const before=await fingerprint(dir,p);let voice;
- if(final){voice=(await voiceEvidence(dir,p)).file;
+ if(audioMode!=='silent'){voice=(await voiceEvidence(dir,p)).file;
   const probe=JSON.parse((await execute('ffprobe',['-v','error','-show_streams','-show_format','-of','json',voice])).stdout);
   const audio=probe.streams.find(s=>s.codec_type==='audio');if(!audio||!Number.isFinite(Number(probe.format.duration))||Math.abs(Number(probe.format.duration)-p.durationFrames/p.fps)>.25)throw Error('Voice duration differs from locked timeline by more than .25s');
  }
@@ -68,10 +70,11 @@ export async function render(dir,p,{final=false,overwrite=false}={}){
    enc.stdin.end();await encoderDone;
    return {inspections,cues:await page.evaluate(()=>window.animations.cues())};
   });
+  const audioCues=audioMode==='silent'?null:audioMode==='narration'?{...result.cues,events:[],beds:[],music:{on:false}}:result.cues;
   let candidate=raw;
-  if(final){
+  if(audioMode!=='silent'){
    const audioDir=path.join(tmp,'audio');await fs.mkdir(audioDir);
-   const mixed=path.join(audioDir,'mix.wav');await fs.writeFile(path.join(audioDir,'cues.json'),JSON.stringify(result.cues));
+   const mixed=path.join(audioDir,'mix.wav');await fs.writeFile(path.join(audioDir,'cues.json'),JSON.stringify(audioCues));
    await fs.copyFile(await (await import('./server.mjs')).resolveInside(dir,p.words),path.join(audioDir,'vo.words.json'));
    await execute('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',voice,'-ar','48000','-ac','2',path.join(audioDir,'vo.wav')]);
    await execute(process.env.PYTHON||'python3',[path.join(ROOT,'studio/engine/audio/mix.py'),tmp]);
@@ -80,7 +83,7 @@ export async function render(dir,p,{final=false,overwrite=false}={}){
   if(before!==await fingerprint(dir,p))throw Error('Sources changed during render; output discarded');
   if(!overwrite){try{await fs.stat(target);throw Error('Output created concurrently; refusing overwrite');}catch(e){if(e.code!=='ENOENT')throw e;}}
   await fs.rename(candidate,target);
-  const report={passed:true,mode,video:path.relative(dir,target).split(path.sep).join('/'),videoHash:hash(await fs.readFile(target)),fingerprint:before,frames:p.durationFrames,fps:p.fps,createdAt:new Date().toISOString(),warnings:result.inspections.flatMap(r=>r.warnings.map(w=>({frame:r.frame,message:w}))),cues:result.cues};
+  const report={passed:true,mode,audioMode,video:path.relative(dir,target).split(path.sep).join('/'),videoHash:hash(await fs.readFile(target)),fingerprint:before,frames:p.durationFrames,fps:p.fps,createdAt:new Date().toISOString(),warnings:result.inspections.flatMap(r=>r.warnings.map(w=>({frame:r.frame,message:w}))),cues:result.cues,audioCues};
   await fs.writeFile(path.join(output,mode+'.render.json'),JSON.stringify(report,null,2)+'\n');return report;
  }finally{if(enc&&enc.exitCode===null){enc.stdin.destroy();enc.kill('SIGKILL');if(encoderDone)await encoderDone.catch(()=>{});}await fs.rm(tmp,{recursive:true,force:true});}
 }
@@ -100,7 +103,7 @@ export function pixelChecks(buffer,p){
  warnings.push('Low-resolution blank/freeze checks do not certify composition, contact, identity, readability or reference similarity');
  return {failures,warnings,decodedFrames:count};
 }
-export async function qa(dir,p,{mode='final'}={}){
+export async function qa(dir,p,{mode='final',expectedAudio}={}){
  if(!['final','preview'].includes(mode))throw Error('Unknown QA mode');
  const record=await json(path.join(dir,'output',mode+'.render.json')),video=path.join(dir,'output',mode+'.mp4');
  const failures=[],warnings=[];
@@ -109,8 +112,7 @@ export async function qa(dir,p,{mode='final'}={}){
  const probe=JSON.parse((await execute('ffprobe',['-v','error','-count_frames','-show_streams','-show_format','-of','json',video])).stdout);
  const v=probe.streams.find(s=>s.codec_type==='video'),a=probe.streams.find(s=>s.codec_type==='audio');
  const fps=v?.avg_frame_rate?.split('/').map(Number);if(!v||v.codec_name!=='h264'||v.width!==p.width||v.height!==p.height||!fps||fps[0]/fps[1]!==p.fps||Number(v.nb_read_frames)!==p.durationFrames||v.pix_fmt!=='yuv420p'||Math.abs(Number(probe.format.duration)-p.durationFrames/p.fps)>.1)failures.push('Video specification mismatch');
- if(mode==='final'&&!a)failures.push('Final audio missing');
- if(mode==='final'&&a&&(a.codec_name!=='aac'||Number(a.sample_rate)!==48000||a.channels!==2))failures.push('Final audio specification mismatch');
+ const audio=audioContract(mode,record,a,{expectedAudio});failures.push(...audio.failures);
  const decoded=await execute('ffmpeg',['-hide_banner','-loglevel','error','-i',video,'-vf','scale=32:56,format=gray','-f','rawvideo','pipe:1']);
  const pixels=pixelChecks(decoded.stdout,p);failures.push(...pixels.failures);warnings.push(...pixels.warnings);
  let loudness=null;
@@ -118,7 +120,7 @@ export async function qa(dir,p,{mode='final'}={}){
   const loud=await execute('ffmpeg',['-hide_banner','-nostats','-i',video,'-vn','-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-']);
   const m=loud.stderr.match(/\{[^{}]*"input_i"[^{}]*\}/);if(!m)failures.push('No loudness evidence');else{loudness=JSON.parse(m[0]);const i=Number(loudness.input_i),tp=Number(loudness.input_tp);if(!Number.isFinite(i)||!Number.isFinite(tp)||i < -18||i > -11||tp > -.8)failures.push('Silent or out-of-spec loudness/true peak');}
  }
- const report={passed:failures.length===0,mode,createdAt:new Date().toISOString(),video:record.video,videoHash,fingerprint:await fingerprint(dir,p),failures,warnings,loudness,decodedFrames:pixels.decodedFrames,specs:probe};
+ const report={passed:failures.length===0,mode,audioMode:audio.audioMode,createdAt:new Date().toISOString(),video:record.video,videoHash,fingerprint:await fingerprint(dir,p),failures,warnings,loudness,decodedFrames:pixels.decodedFrames,specs:probe};
  await fs.mkdir(path.join(dir,'review'),{recursive:true});await fs.writeFile(path.join(dir,'review/qa.json'),JSON.stringify(report,null,2)+'\n');
  if(!report.passed)throw Error('QA failed: '+failures.join('; '));return report;
 }

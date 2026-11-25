@@ -6,19 +6,22 @@ import {schema,GATES} from './contracts.mjs';
 import {loadProject,approve,readApprovals,fingerprint} from './projects.mjs';
 import {inspectProject,render,qa,execute} from './production.mjs';
 import {runPlanner} from './workflow-planner.mjs';
+import {parseRenderOptions,PREVIEW_AUDIO_MODES} from './render-options.mjs';
 const help=`Animations — combined production toolkit
   plan <answers.json> | --questions | --interactive  guided advisory workflow selector
   init <id> [--style dimensional|studio]     create a source-only project
   validate <folder>                         validate timebase, paths, shots
   serve <folder> [--port 3333]               preview, bound to 0.0.0.0
   inspect <folder> [--all]                   scene checks + seek determinism
-  render <folder> [--final] [--overwrite]    real capture; final requires approvals
-  qa <folder> [--preview]                    decode, timing, blank/freeze, audio QA
+  render <folder> [--audio silent|narration|mix] [--overwrite]
+  render <folder> --final [--overwrite]      full mix; final requires approvals
+  qa <folder> [--preview] [--audio silent|narration|mix]  spec/decode/audio QA
   status <folder>                           show current approval freshness
   approve <folder> <gate> --reviewer NAME --evidence relative/file.md
   doctor                                    check dependencies
 Gates: ${GATES.join(', ')}
-Default render is a SILENT PREVIEW, never a finished narrated film.
+Default render is a SILENT PREVIEW; select --audio narration or mix for audio feedback.
+Preview audio is chosen per request. Previews never count as final approval.
 `;
 const args=process.argv.slice(2),command=args.shift();
 function option(key){const i=args.indexOf('--'+key);return i<0?undefined:args[i+1];}
@@ -50,8 +53,12 @@ try{
    const s=await serve(dir,{port,host:'0.0.0.0'});console.log(`Animations preview: http://0.0.0.0:${s.port}`);
    for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>s.close().then(()=>process.exit(0)));
   }else if(command==='inspect')console.log(JSON.stringify(await inspectProject(dir,p,{all:args.includes('--all')}),null,2));
-  else if(command==='render')console.log(JSON.stringify(await render(dir,p,{final:args.includes('--final'),overwrite:args.includes('--overwrite')}),null,2));
-  else if(command==='qa')console.log(JSON.stringify(await qa(dir,p,{mode:args.includes('--preview')?'preview':'final'}),null,2));
+  else if(command==='render')console.log(JSON.stringify(await render(dir,p,parseRenderOptions(args.slice(1))),null,2));
+  else if(command==='qa'){
+   const expectedAudio=option('audio');
+   if(args.includes('--audio')&&!PREVIEW_AUDIO_MODES.includes(expectedAudio))throw Error('--audio requires silent, narration or mix');
+   console.log(JSON.stringify(await qa(dir,p,{mode:args.includes('--preview')?'preview':'final',expectedAudio}),null,2));
+  }
   else if(command==='approve')console.log(JSON.stringify(await approve(dir,p,args[1],option('reviewer'),option('evidence')),null,2));
   else if(command==='status'){
    const state=await readApprovals(dir);for(const gate of GATES){const r=state[gate];console.log(gate,r?r.fingerprint===await fingerprint(dir,p,gate)?'approved (fingerprint fresh; evidence revalidated at use)':'STALE':'pending');}

@@ -48,7 +48,7 @@ The first release has one main value per axis. A future UI should allow shot-lev
 8. **Build:** Freeze source and dependency identities, validate seek determinism, inspect heavy frames, contacts and text, and approve full rendering. A plan alone cannot satisfy this gate.
 9. **Delivery:** Render/mix, full-decode and audio QA, watch/listen end-to-end, fact/rights/accessibility review, then a named human approves this exact build.
 
-**Current capability boundary:** root `render` defaults to silent preview and `qa --preview` permits silence, suitable for requested silent feedback. A dedicated audiovisual preview command remains an implementation gap; do not substitute silent output when audio is requested. The planner records the current choice and asks when unresolved; missing narration alone does not block silent feedback. Audio previews may use narration and/or deliberately selected SFX/music. Final voice/QA gates are unchanged. No new preview was rendered for this research.
+**Current capability boundary:** root `render --audio silent|narration|mix` now supports silent feedback and narrated previews with/without authored sound. See [preview usage and actual test limits](../PREVIEWS.md). Both root audio modes currently require configured narration and measured words; music/SFX-only previews without voice remain pending. The planner can represent that preference but does not claim the root mixer implements it. Ask when the choice is unresolved; do not substitute silence for requested audio. Final voice/QA gates are unchanged.
 
 ## Backend selection: recommended is not installed
 
@@ -135,7 +135,7 @@ Retain existing root contract/hash/finite-geometry/full-decode/audio tests. Add 
 
 ## Implementation order and exit criteria
 
-1. **Selectable preview audio:** retain silent feedback previews and add an explicit audiovisual path. Follow the choice for each request, asking if unspecified. Audio previews must contain the requested sound; require consented speech/measured words when narration is requested. Test silent mode without narration, unresolved-choice handoff, missing requested audio, timing, mux, stale hashes and listening handoff.
+1. **Selectable preview audio — implemented for silent/narration/full mix:** explicit root preview selection, missing-audio rejection and synthetic real-browser/mixer/QA tests now pass. See [preview evidence](../evidence/preview-audio-pipeline.json). Non-speech-only audio previews and real-language human listening acceptance remain open.
 2. **Versioned intent/capability contract:** implement schema and migration; snapshot resolver explanations, unsupported combinations and dimension-preservation tests.
 3. **2D diagram/type specialist:** integrate one backend at a time with fixed dependencies, readiness, absolute-time behavior, conformance and narrated fixtures. Avoid installing every researched tool at once.
 4. **Actor depth:** richer rigs, expressions, turns, hands, mouth cues and stairs/contacts; use reference scenes and human acceptance rather than just finite-number tests.

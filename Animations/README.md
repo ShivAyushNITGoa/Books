@@ -19,9 +19,9 @@ npm run animations -- plan --interactive
 npm run animations -- plan docs/universal/example-answers.json
 ```
 
-This returns an advisory workflow, not generated scenes or approvals. It labels proposed integrations separately from the existing engine. The [exhaustive research ledger](research/audit/README.md) records every path in 30 pinned trees and separately tracks actual per-file reviews; the exhaustive semantic audit is **not finished**.
+This returns an advisory workflow, not generated scenes or approvals. It labels proposed integrations separately from the existing engine. The [exhaustive research ledger](research/audit/README.md) records every path in 30 pinned trees and separately tracks actual per-file reviews; the exhaustive semantic audit is **not finished**. See the [implementation/audit work queue](docs/ROADMAP.md) for completed checkpoints, open tasks and exit criteria.
 
-**Preview choice is per request:** silent feedback previews and previews with audio are both valid. Follow the current request; ask if unspecified rather than assuming a permanent preference. Default `render` supports silent previews. A dedicated audiovisual preview command remains an implementation gap; do not substitute silence or a buzz for requested narration. Final-render voice/QA requirements are unchanged.
+**Preview choice is per request:** silent feedback and previews with audio are both valid; ask if unspecified. Root rendering supports `--audio silent|narration|mix` for previews. See [preview modes and requirements](docs/PREVIEWS.md). Do not substitute silence or a buzz for requested narration. Final-render voice/approval/QA requirements are unchanged.
 
 ## Start here
 
@@ -54,7 +54,7 @@ npm run animations -- render projects/my-film
 npm run animations -- qa projects/my-film --preview
 ```
 
-`render` defaults to an explicitly **silent preview**, not a final delivery. `--overwrite` is required to replace an existing named output. `inspect --all` and renders check every frame; the normal inspection samples each shot’s first/middle/last frame plus a seek-determinism comparison.
+`render` defaults to a **silent preview**, not a final delivery. Use `--audio narration` for voice-only feedback or `--audio mix` for narration plus authored sound/music. Both audio modes require the configured voice, corrected measured words and Python audio dependencies; non-speech-only previews remain a pending capability. `--overwrite` is required to replace an existing named output. `inspect --all` and renders check every frame; normal inspection samples shot start/middle/end plus a seek-determinism comparison.
 
 - Default new project: dimensional actor, 1080×1920, 30 fps, five seconds.
 - Included `examples/dimensional-demo`: 360×640 to keep software-GPU validation practical. It is a technical integration, not an approved film.
@@ -112,6 +112,6 @@ npm run test:browser             # actual browser integration; needs installed C
 npm run animations -- inspect examples/dimensional-demo --all
 ```
 
-See [docs/VALIDATION.md](docs/VALIDATION.md) for what actually ran in the build environment and what did not. A machine PASS is not human creative acceptance. Preview QA permits missing audio by design; final QA does not.
+See [docs/VALIDATION.md](docs/VALIDATION.md) for actual test evidence and limits. A machine PASS is not human creative acceptance. Preview QA permits silence only for the selected silent mode; audio previews and finals require matching audio streams. No preview grants final approval.
 
 Upstream originals remain unchanged under `sources/`. Active fixes and integration changes are listed in [provenance/ADAPTATIONS.md](provenance/ADAPTATIONS.md). Never invoke historical `film.mjs` or setup scripts as a substitute for the root CLI’s safety and approval checks.

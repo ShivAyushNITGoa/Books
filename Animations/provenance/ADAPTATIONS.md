@@ -54,7 +54,14 @@ The original setup scripts, worksheets and specialized look tools remain availab
 - `docs/universal/`: independent selection axes, per-request silent/audio preview choice, actual/proposed capability boundaries, processor/resource guidance, future adapter/worker contracts and implementation order.
 - `research/audit/`: pinned metadata inventories of thirty external trees, separate manually written semantic notes, coverage verifier and three discovery-only candidates. Inventory is not a source mirror or evidence all files were read. No upstream implementation/media/dependency tree imported into active code.
 - `tests/workflow-planner.test.mjs` and `tests/test_research_audit.py`: offline planning and ledger regressions, separate from upstream runtime/visual certification.
-- Root README, workflow and planner follow the clarified per-request choice: silent or with audio; ask if unspecified. There is no permanent ban on silent feedback. Silent capture remains implemented; a dedicated audiovisual preview command is still an open integration task.
+- Root README, workflow and planner follow per-request preview choice: silent or with audio; ask if unspecified. Silent/narration/full-mix previews are now implemented and tested in the supported root pipeline; sound-only previews without narration remain pending.
+
+## Selectable root preview audio (2026-11-25)
+
+- `tools/render-options.mjs`: explicit silent/narration/mix preview selection, strict render option parsing and shared metadata/stream consistency checks. Final renders cannot be downgraded through preview options.
+- `tools/production.mjs`: narrated previews share the validated root capture/mixer/mux path without claiming final approval. Metadata records actual audio cues and audio mode; QA checks requested audio, missing audio and unexpected audio in silent output.
+- `tools/projects.mjs`: voice evidence wording now applies to preview/final audio; runtime fingerprints include active `studio/engine/audio` code and pinned Python requirements. Existing runtime approvals/QA become stale intentionally.
+- `tests/preview-audio.test.mjs`, `tests/preview-pipeline.mjs`, `docs/PREVIEWS.md`: new unit/preflight/CLI tests, optional real synthetic integration and usage/limits. No upstream implementation or private media imported.
 
 ## Licensing boundary
 

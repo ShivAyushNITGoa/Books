@@ -2,6 +2,17 @@
 
 These are tests of the **new root toolkit**, distinct from the historical source reviews. Results below were actually executed in the build workspace. No historical production approval was borrowed for the new demo.
 
+## Selectable preview audio checkpoint
+
+Executed on 2026-11-25 after the planner checkpoint below:
+
+- `npm run check`: **38 JavaScript tests, 11 Python tests**, all **730 source hashes / 282 exclusions** pass. Six new tests cover strict preview flags, audio/metadata contracts, early missing/estimated word rejection, unchanged final-gate requirements and root CLI errors.
+- Actual Chromium/software-GPU/FFmpeg/Python mixer integration: **PASS** for silent preview without voice, narration-only and full mix. See [preview-audio-pipeline.json](evidence/preview-audio-pipeline.json). Checks include missing/stripped audio, stale sources, wrong requested mode, mismatched duration, silent voice, overwrite guards, preservation of previous output and scratch cleanup. No preview approval was manufactured.
+- Re-ran actual [synthetic final integration](evidence/synthetic-final-pipeline.json): **PASS**, including ordered test-only gates, full decode/mix/AAC QA and media-tamper rejection. Its isolated test approvals were removed.
+- Re-ran actual [browser smoke](evidence/browser-smoke.json): **PASS**, including out-of-order seek and actual canvas capture; the pre-existing cropped-sign warning remains unresolved.
+- Audit ledger additionally passes with **22 semantic file reviews / 54,113 pending source entries / 6 unexpanded submodules** after ten pinned Hmzbo production/installation-file reviews; upstream scripts were not executed.
+- Fixtures use synthetic tone/word labels, not measured speech. No real-voice listening, aesthetic acceptance, full-HD performance or production delivery is certified. Non-speech-only audio previews remain pending.
+
 ## Universal planner and audit checkpoint
 
 The expanded planning/research change was tested separately on 2026-11-25:

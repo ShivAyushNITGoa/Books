@@ -15,8 +15,8 @@ Observed 2026-11-25. The original landscape study compared 30 repositories using
 | Asset paths excluded by extension policy | 13,244 | Not downloaded/viewed as part of exhaustive text review |
 | Ordinary content entries requiring review | 54,093 | Includes first-party, third-party, lockfiles, generated text, fixtures and docs |
 | Symlink blob targets requiring review | 42 | Need containment/target assessment, not execution/following |
-| Fully recorded semantic source-file reviews | 12 | Complete static reading with individual role/contract/risk/reuse/verification notes |
-| Remaining source entries | 54,123 | 54,093 + 42 − 12; plus unresolved submodule scope |
+| Fully recorded semantic source-file reviews | 22 | Complete static reading with individual role/contract/risk/reuse/verification notes |
+| Remaining source entries | 54,113 | 54,093 + 42 − 22; plus unresolved submodule scope |
 | Additional discovery-only repositories | 3 | Not included in the 30 trees or coverage denominator |
 
 The 67,379 blobs have 2,782,567,311 bytes of reported upstream sizes, **including excluded assets**. This is not the amount downloaded. The ledger stores metadata, not a source mirror. Existing targeted landscape evidence covers 75 fetched source/license files, but those are **not automatically promoted** into this stricter per-file semantic-review ledger.
@@ -93,6 +93,20 @@ Four complete utility sources were read in [`iart-ai/javascript-animation-skills
 - **Sync check:** no eligible visual events can return success with a 0/0 report. Energy onsets are not measured speech alignment or universal editorial rules. Whole decoded buffers and spread extrema also limit long-video scalability.
 
 These are implementation-path observations, not executed reproductions. They directly motivate explicit incomplete states, bounded sampling, strict numeric validation and distinct narration/sound/visual acceptance in the universal adapter specification.
+
+## Third batch: Hmzbo production/installation paths (partial repository)
+
+Ten more complete files were read and individually recorded in [Hmzbo notes](reviews/Hmzbo--animation-skills.json). No upstream script was executed. Important source-level findings:
+
+- Installer deletes existing destinations recursively and trusts frontmatter names without safe-basename/containment checks. Do not auto-install these skill directories.
+- Root license is MIT while npm metadata says ISC; skill-specific third-party engine terms remain separate. Resolve inconsistencies before redistribution.
+- Structural checker validates selected fields/file presence, not all links, renderer behavior, safe names or license compatibility.
+- Three renderer serves decoded paths without realpath containment, reuses occupied ports without identity checks and removes existing frame output. Timeout can still print a complete message; numeric metadata/readiness/error coverage is insufficient for root adoption.
+- Motion Canvas driver treats a responding fixed port as the intended editor and infers completion from output counts. A nonzero partial export at timeout can be reported complete. Failures before its cleanup scope can leave modified settings or child processes.
+- Manim stitcher's PyAV fallback encodes only video, dropping narration. Rate/timestamp conformance, safe concat-list escaping and full-decode QA are not established by its success message.
+- Preflights do not prove project/browser/exporter availability; the Motion Canvas ffmpeg fallback is assumed rather than verified.
+
+These findings reinforce retaining the contained root server, owned output directories, validated integer frames, explicit completion/identity, real audio mux and separate final QA. Their static nature is explicit in every note; no exploit, upstream render or upstream performance certification is claimed.
 
 ## Continuing in bounded batches
 

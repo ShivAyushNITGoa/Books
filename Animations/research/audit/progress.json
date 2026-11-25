@@ -8,8 +8,8 @@
     "symlink-target-review-required": 42,
     "submodule-unexpanded": 6
   },
-  "semanticReviewed": 12,
-  "sourceEntriesPending": 54123,
+  "semanticReviewed": 22,
+  "sourceEntriesPending": 54113,
   "allSourceReviewed": false,
   "repositories": {
     "thuann-vn/claude-3d-animated-shorts": {
@@ -115,7 +115,8 @@
       "semanticReviewed": 8
     },
     "Hmzbo/animation-skills": {
-      "content-review-required": 67
+      "content-review-required": 67,
+      "semanticReviewed": 10
     },
     "zhuyansen/awesome-claude-video-skills": {
       "content-review-required": 7,

@@ -25,13 +25,13 @@ export async function fingerprint(dir,config,gate='build'){
  const selected=scopes[gate]||await files(dir);const items=[];
  for(const rel of selected){if(!rel)throw Error('Missing voice/words assignment');const file=await resolveInside(dir,rel);items.push([rel,hash(await fs.readFile(file))]);}
  if(['look','preview','build','delivery'].includes(gate)){
-  for(const base of ['engine','studio/engine/src','tools'])for(const rel of await files(path.join(ROOT,base)))items.push([base+'/'+rel,hash(await fs.readFile(path.join(ROOT,base,rel)))]);
-  items.push(['package-lock.json',hash(await fs.readFile(path.join(ROOT,'package-lock.json')))]);
+  for(const base of ['engine','studio/engine/src','studio/engine/audio','tools'])for(const rel of await files(path.join(ROOT,base)))items.push([base+'/'+rel,hash(await fs.readFile(path.join(ROOT,base,rel)))]);
+  for(const lock of ['package-lock.json','requirements.txt'])items.push([lock,hash(await fs.readFile(path.join(ROOT,lock)))]);
  }
  return hash(JSON.stringify(items));
 }
 export async function voiceEvidence(dir,p){
- if(!p.voice||!p.words)throw Error('Final render requires a real voice path and measured word times');
+ if(!p.voice||!p.words)throw Error('Audio rendering requires a real voice path and measured word times');
  const vf=await resolveInside(dir,p.voice);if(!(await fs.stat(vf)).size)throw Error('Voice is empty');
  const words=validateWords(await json(await resolveInside(dir,p.words)),p.durationFrames/p.fps);
  const script=await json(path.join(dir,'script.json'));if(!Array.isArray(script)||script.some(s=>typeof s!=='string'))throw Error('Script must be an array of sentences');
