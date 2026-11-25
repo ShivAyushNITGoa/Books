@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "policy": "bundle/policy.json",
+  "requiredSourceTextEntries": 54232,
+  "semanticReviewed": 852,
+  "pendingNoUtilityJudgement": 53380,
+  "tiers": {
+    "inspect-first": 1850,
+    "support": 6431,
+    "defer": 40629,
+    "hold": 5322
+  },
+  "inspectFirstReviewed": 306,
+  "inspectFirstPending": 1544,
+  "lanes": {
+    "audio-sync": 160,
+    "character-rig": 210,
+    "character-sync": 85,
+    "codec-effects-reference": 889,
+    "deterministic-timeline": 42,
+    "external-authoring": 29,
+    "format-safety": 5322,
+    "graphics-text": 190,
+    "infrastructure-agent-surfaces": 1484,
+    "outside-current-focus": 34305,
+    "production-checks": 20,
+    "render-media": 2453,
+    "rights-provenance": 158,
+    "semantic-animation": 221,
+    "vendored-dependencies": 4840,
+    "workflow-reference": 3824
+  },
+  "uniqueBlobObjects": 52290,
+  "identicalBlobPathsBeyondFirst": 1942,
+  "repositories": {
+    "DanielSWolf/rhubarb-lip-sync": {
+      "inspect-first": 39,
+      "support": 78,
+      "defer": 3616,
+      "hold": 1221
+    },
+    "Hmzbo/animation-skills": {
+      "inspect-first": 7,
+      "support": 7,
+      "defer": 52,
+      "hold": 1
+    },
+    "JohnHeibel/ClaudeAnimationBase": {
+      "inspect-first": 0,
+      "support": 7,
+      "defer": 7,
+      "hold": 1
+    },
+    "JohnHeibel/PDoomVideo": {
+      "inspect-first": 0,
+      "support": 0,
+      "defer": 24,
+      "hold": 1
+    },
+    "ManimCommunity/manim": {
+      "inspect-first": 0,
+      "support": 223,
+      "defer": 342,
+      "hold": 598
+    },
+    "ManimCommunity/manim-voiceover": {
+      "inspect-first": 23,
+      "support": 1,
+      "defer": 55,
+      "hold": 13
+    },
+    "ahujasid/mcp-for-blender": {
+      "inspect-first": 0,
+      "support": 31,
+      "defer": 45,
+      "hold": 6
+    },
+    "artemnovitckii/claude-animation-skills": {
+      "inspect-first": 0,
+      "support": 55,
+      "defer": 9,
+      "hold": 8
+    },
+    "blender/blender": {
+      "inspect-first": 0,
+      "support": 96,
+      "defer": 11707,
+      "hold": 2166
+    },
+    "buildwithhanif/claude-animation-skill": {
+      "inspect-first": 0,
+      "support": 31,
+      "defer": 11,
+      "hold": 1
+    },
+    "heygen-com/hyperframes": {
+      "inspect-first": 292,
+      "support": 1538,
+      "defer": 8095,
+      "hold": 117
+    },
+    "iart-ai/javascript-animation-skills": {
+      "inspect-first": 4,
+      "support": 1,
+      "defer": 22,
+      "hold": 1
+    },
+    "iart-ai/motion-skills": {
+      "inspect-first": 4,
+      "support": 2,
+      "defer": 2,
+      "hold": 0
+    },
+    "iart-ai/webgl-animation-skills": {
+      "inspect-first": 3,
+      "support": 2,
+      "defer": 11,
+      "hold": 3
+    },
+    "kaomei/stickman-video-director": {
+      "inspect-first": 0,
+      "support": 495,
+      "defer": 66,
+      "hold": 113
+    },
+    "kodlaciz/yumurta-stili": {
+      "inspect-first": 0,
+      "support": 22,
+      "defer": 34,
+      "hold": 3
+    },
+    "lemomo-ai/lemo-opuscar": {
+      "inspect-first": 0,
+      "support": 46,
+      "defer": 2365,
+      "hold": 471
+    },
+    "m-bain/whisperX": {
+      "inspect-first": 17,
+      "support": 1,
+      "defer": 12,
+      "hold": 3
+    },
+    "midrender/revideo": {
+      "inspect-first": 268,
+      "support": 57,
+      "defer": 466,
+      "hold": 13
+    },
+    "motion-canvas/motion-canvas": {
+      "inspect-first": 288,
+      "support": 63,
+      "defer": 618,
+      "hold": 66
+    },
+    "pixiv/three-vrm": {
+      "inspect-first": 0,
+      "support": 145,
+      "defer": 271,
+      "hold": 19
+    },
+    "pmndrs/react-three-fiber": {
+      "inspect-first": 0,
+      "support": 1,
+      "defer": 166,
+      "hold": 15
+    },
+    "qualixar/brief2mp4": {
+      "inspect-first": 0,
+      "support": 256,
+      "defer": 116,
+      "hold": 9
+    },
+    "redotvideo/examples": {
+      "inspect-first": 0,
+      "support": 0,
+      "defer": 91,
+      "hold": 6
+    },
+    "remotion-dev/remotion": {
+      "inspect-first": 905,
+      "support": 1316,
+      "defer": 11152,
+      "hold": 323
+    },
+    "remotion-dev/skills": {
+      "inspect-first": 0,
+      "support": 230,
+      "defer": 8,
+      "hold": 4
+    },
+    "scenario-labs/skills": {
+      "inspect-first": 0,
+      "support": 1621,
+      "defer": 326,
+      "hold": 86
+    },
+    "theatre-js/theatre": {
+      "inspect-first": 0,
+      "support": 56,
+      "defer": 893,
+      "hold": 51
+    },
+    "thuann-vn/claude-3d-animated-shorts": {
+      "inspect-first": 0,
+      "support": 21,
+      "defer": 34,
+      "hold": 1
+    },
+    "yoruuuchan/create-blender-story-video": {
+      "inspect-first": 0,
+      "support": 26,
+      "defer": 9,
+      "hold": 2
+    },
+    "zhuyansen/awesome-claude-video-skills": {
+      "inspect-first": 0,
+      "support": 3,
+      "defer": 4,
+      "hold": 0
+    }
+  },
+  "shortlistSelections": 12,
+  "projectionSHA256": "40347cdd3424e0230c64bd82aca3c7ddd079a3839c6966783075eaa51c342e55",
+  "limits": "Every inventory identity is routed, not read. Duplicate blob identity is not proof of interchangeable licenses/context. Inspect-first means relevance candidate, not safe/useful/ready. Existing authored utility stays intact and unread utility remains null. No new source reviews, source imports, execution, rights approvals or deletion."
+}

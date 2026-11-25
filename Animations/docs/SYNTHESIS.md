@@ -1,5 +1,9 @@
 # Deep synthesis: building a better film from both codebases
 
+## Repo-specific source selection
+
+[Practical bundle selection](../research/audit/BUNDLE_SELECTION.md) maps 12 existing source-backed findings to active audio/contracts/render/assets/QA modules. Prioritize narration timing validation, font/media readiness, owned exporter lifecycle and audio-preserving assembly. Keep optional codec/viseme/rig engines behind adapters and whole editors/vendor/cloud/style galleries out of the default payload. Reproducible path triage reduces 54,232 required inventory entries to 1,850 inspect-first paths (306 reviewed / 1,544 unread candidates), 6,431 support, 40,629 defer and 5,322 holds; it does not change review credit or certify utility of unread paths.
+
 ## New usefulness register: 26 more source files; 50,000 target still open
 
 The [usefulness register](../research/audit/USEFULNESS.md) exposes exact reuse/risk/verification prose for all 852 actual reviews and explicit useful/unsuitable/required-change decisions for the 26 new caption/preload/font/licensing boundaries. Useful patterns: font load/render-readiness accounting, stable idempotency across retries, finite deadline/body-cleanup concepts and subtitle text/unit roundtrips. Unsuitable direct reuse: implicit provider uploads outside CI, unawaited async rejection assertions, production telemetry/account tests with credential-like literals, brittle network-message matching and suffixes/capability probes mistaken for actual readiness or rights. No upstream tests/services/fonts/models were executed/acquired and no key-like values were used/copied into notes. The 53,380 pending source/text entries remain unknown, not automatically scored; current pinned code-candidate scope is below 50,000 under the explicit heuristic. Independent creative choices, script-only planning, per-request audio and final voice/approval gates remain unchanged.

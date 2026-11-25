@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "scope": "Repo-specific source selection and offline inventory relevance triage only; no new source reviews, upstream execution or runtime implementation.",
+  "command": "npm --prefix Animations run check",
+  "exitCode": 0,
+  "tests": {
+    "javascriptPassed": 93,
+    "pythonPassed": 46,
+    "newBundleFilterTests": 8
+  },
+  "sourceAndAssetVerifiers": "Existing immutable-source, exclusion, curated-asset and research checks passed as part of check; no upstream execution.",
+  "fullProjection": {
+    "command": "python3 Animations/research/audit/bundle_filter.py records",
+    "requiredIdentities": 54232,
+    "bytes": 42358133,
+    "exportSHA256": "c1ed1ecb5c7f5fd1f693a6becdb7fa4b79e912308f75ab4ea795ec12eb296226",
+    "canonicalProjectionSHA256": "40347cdd3424e0230c64bd82aca3c7ddd079a3839c6966783075eaa51c342e55",
+    "tierCountsVerified": true,
+    "pendingUtilityAlwaysNull": true
+  },
+  "artifacts": {
+    "bundle_filter.py": "c7c6b3f0d4588761f9fb16c1eedcc425240201b225f51855b046efa985bfd22e",
+    "bundle/policy.json": "3e0630bdae23e877171a729a1ecd9c2915a87755d891c56bf850288d18307fb8",
+    "bundle/shortlist.json": "c402daa01adafac775aa033b64a81e258b98edaed84ff556745dc66bef4910df",
+    "bundle/summary.json": "41e8cf0875d91ad3d0c9b3ea333868591b018ae594affce4e9d3dd36e59c4b82",
+    "BUNDLE_SELECTION.md": "524e35807e230992da4f25eb85b7390efaa655bdaee786032d2030449328e829"
+  },
+  "reviewLedgerUnchanged": {
+    "reviewed": 852,
+    "pending": 53380,
+    "additional50000Credited": 26,
+    "additional50000Outstanding": 49974
+  },
+  "limits": "No browser/render/listening/codec/provider/model/ASR/TTS execution, rights approval, additional child expansion or human artifact acceptance. Hashes and tests validate projection/accounting, not semantic truth of unread sources."
+}

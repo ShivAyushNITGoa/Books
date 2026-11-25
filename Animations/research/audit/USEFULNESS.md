@@ -1,5 +1,7 @@
 # What is useful, unsuitable, or still unknown
 
+**For the practical repo-specific shortlist, start with [BUNDLE_SELECTION.md](BUNDLE_SELECTION.md):** 12 source-backed selections mapped to active modules, what not to import, and a reproducible priority filter over all 54,232 paths. The 1,850 inspect-first paths are relevance candidates, not 1,850 confirmed useful implementations. This page preserves the detailed review evidence/accounting.
+
 **The 50,000-source-file request is not complete.** This is an evidence-backed
 usefulness register and continuation checkpoint, not a claim to have read 50,000
 files. No usefulness verdict is assigned to unread files.

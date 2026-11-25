@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "basis": "Curated decisions from existing authored semantic reviews, not fresh rereads or runtime certification. Adapt concepts/contracts/tests, not wholesale source imports. Targets already exist; no runtime behavior is implemented by this research selection.",
+  "selections": [
+    {
+      "id": "narration-import",
+      "priority": 1,
+      "decision": "adapt-contract",
+      "title": "Normalize supplied/generated narration without pretending segment timing is word alignment",
+      "sources": [
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/openai-whisper/src/openai-whisper-api-to-captions.ts"
+        },
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/elevenlabs/src/elevenlabs-transcript-to-captions.ts"
+        }
+      ],
+      "targets": [
+        "tools/audio-plan.mjs",
+        "tools/contracts.mjs",
+        "tools/production.mjs",
+        "docs/AUDIO_INTAKE.md"
+      ],
+      "usefulForThisBundle": "Both reviewed adapters expose useful seconds-to-milliseconds and transcript-normalization boundaries. Use one provider-neutral output shape for supplied VO, aligned generated narration and script-only handoff.",
+      "doNotCopyAs": "Not a ready TTS/ASR implementation. Keep provider credentials/execution optional and outside planning; reject segment-only data when measured words are required. Preserve exact approved text and audio linkage.",
+      "acceptance": "Reject nonfinite, zero-length, negative, overlapping, unordered and out-of-media words; exact approved text consumption and provenance; decode actual audio and listen. Script-only remains advisory until a real executor and reviewed audio exist."
+    },
+    {
+      "id": "font-readiness",
+      "priority": 1,
+      "decision": "adapt-concept",
+      "title": "Gate capture on explicit cleared font readiness",
+      "sources": [
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/fonts/src/load-font.ts"
+        },
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/fonts/src/get-font-format.ts"
+        }
+      ],
+      "targets": [
+        "engine/browser",
+        "tools/production.mjs",
+        "tools/assets.mjs"
+      ],
+      "usefulForThisBundle": "Async font loading can change layout/captions between preview and capture. Explicit readiness tracking is useful for production text.",
+      "doNotCopyAs": "A font suffix is not authenticity, license clearance, glyph coverage or deterministic metrics. Do not copy signed URLs into diagnostics; own cleanup, abort and failure rollback.",
+      "acceptance": "Test delayed/failed loads, multilingual glyphs, repeated capture, redacted failures, cancellation and stable measured layout against the actual pinned fonts."
+    },
+    {
+      "id": "export-lifecycle",
+      "priority": 1,
+      "decision": "adapt-concept",
+      "title": "Correlate renderer/exporter jobs and bound their lifecycle",
+      "sources": [
+        {
+          "repository": "midrender/revideo",
+          "path": "packages/core/src/exporter/FFmpegExporter.ts"
+        }
+      ],
+      "targets": [
+        "tools/production.mjs",
+        "tools/server.mjs",
+        "tools/contracts.mjs"
+      ],
+      "usefulForThisBundle": "The reviewed same-origin frame/audio bridge is relevant to a future optional exporter adapter and works with remote preview origins in principle.",
+      "doNotCopyAs": "Method-name-only acknowledgments, unchecked HTTP errors and missing timeout/abort cleanup are unsafe. A generateAudio method name is not evidence of script-to-speech generation.",
+      "acceptance": "Unique job/request IDs, bounded payloads and deadline, wrong-job reply isolation, abort/unsubscribe/finally cleanup, checked response statuses and verified decoded artifact; no mandatory Vite/provider runtime."
+    },
+    {
+      "id": "owned-temp-output",
+      "priority": 1,
+      "decision": "avoid-implementation",
+      "title": "Use exclusive owned temp directories, never delete a collision",
+      "sources": [
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/renderer/src/tmp-dir.ts"
+        }
+      ],
+      "targets": [
+        "tools/production.mjs",
+        "tools/restricted-runtime.mjs"
+      ],
+      "usefulForThisBundle": "This reviewed negative example identifies a concrete output-safety regression to guard against in any new adapter.",
+      "doNotCopyAs": "Do not reuse recursive deletion of a pre-existing randomized path or caller-controlled prefix. Use exclusive fs.mkdtemp with a validated fixed prefix, atomic publication and job-owned cleanup.",
+      "acceptance": "Pre-existing paths survive, traversal/prefix injection fails, concurrent jobs cannot share outputs and cancellation only removes current-job artifacts."
+    },
+    {
+      "id": "audio-ranges",
+      "priority": 1,
+      "decision": "adapt-contract",
+      "title": "Keep bounded, sample-accurate narration ranges and explicit cancellation",
+      "sources": [
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/media-utils/src/get-partial-audio-data.ts"
+        }
+      ],
+      "targets": [
+        "tools/audio-plan.mjs",
+        "tools/production.mjs",
+        "tools/contracts.mjs"
+      ],
+      "usefulForThisBundle": "Range/channel/sample-rate bookkeeping can support VO extraction and future stem-aware work without treating a full mix as clean voice.",
+      "doNotCopyAs": "The reviewed path can return partial data after abort; do not promote that to successful extraction. Decoder dependencies and all audio execution remain separate verification work.",
+      "acceptance": "Distinguish abort from success; validate range/channel/rate, cap allocation, preserve absolute sample time and gaps; sample-accurate boundary and iterator-cleanup tests."
+    },
+    {
+      "id": "asset-audit",
+      "priority": 1,
+      "decision": "test-idea",
+      "title": "Make asset/network checks fail on incomplete inspection",
+      "sources": [
+        {
+          "repository": "iart-ai/javascript-animation-skills",
+          "path": "skills/javascript-animation/scripts/asset-audit.mjs"
+        }
+      ],
+      "targets": [
+        "tools/assets.mjs",
+        "tools/production.mjs",
+        "tools/restricted-runtime.mjs"
+      ],
+      "usefulForThisBundle": "Static asset inventory plus actual request observation is a useful diagnostic combination for local, rights-controlled renders.",
+      "doNotCopyAs": "Not a security boundary or clean bill of health: reviewed exceptions can warn and still succeed, regexes miss dynamic loads, and opening code can initiate network requests.",
+      "acceptance": "Explicit asset manifest/request policy; reject incomplete observation, block unapproved requests, enforce output containment and cleanup; test delayed/obfuscated requests and absent browser."
+    },
+    {
+      "id": "qa-diagnostics",
+      "priority": 1,
+      "decision": "test-idea",
+      "title": "Use probes and contact sheets as diagnostics, not final QA",
+      "sources": [
+        {
+          "repository": "iart-ai/motion-skills",
+          "path": "tools/verify/probe-mp4.sh"
+        },
+        {
+          "repository": "iart-ai/motion-skills",
+          "path": "tools/verify/contact-sheet.sh"
+        }
+      ],
+      "targets": [
+        "tools/production.mjs",
+        "docs/WORKFLOW.md"
+      ],
+      "usefulForThisBundle": "Probe summaries and bounded ordered contact sheets help inspect geometry, cadence and shot continuity after actual encoding.",
+      "doNotCopyAs": "The reviewed probe does not assert duration/full decode/audio and only warns on codec; horizontal contact sheets do not assess visual quality or protect overwrites.",
+      "acceptance": "Keep strict root encoded-file/audio/approval gates; check codec, rate, dimensions, duration/frame count, full decode and requested audio; bounded ordered grids plus actual human visual/listening review."
+    },
+    {
+      "id": "music-accent-check",
+      "priority": 2,
+      "decision": "diagnostic-only",
+      "title": "Optional onset-versus-cut diagnostic for music-accented shots",
+      "sources": [
+        {
+          "repository": "iart-ai/javascript-animation-skills",
+          "path": "skills/soundtrack/scripts/sync-check.mjs"
+        }
+      ],
+      "targets": [
+        "tools/production.mjs",
+        "docs/AUDIO_INTAKE.md"
+      ],
+      "usefulForThisBundle": "Can inspire an opt-in diagnostic for deliberately accent-synchronized visuals, not a universal pacing rule.",
+      "doNotCopyAs": "Not narration alignment, loudness acceptance or listening. Zero eligible events must not mean success; whole-stream in-memory decoding and nominal fps limit long/VFR inputs.",
+      "acceptance": "Explicit no-events/incomplete state, bounded/streamed analysis and variable-frame-rate timestamps; measured words for speech; keep expressive pacing independent of music beats."
+    },
+    {
+      "id": "safe-stitching",
+      "priority": 1,
+      "decision": "avoid-implementation",
+      "title": "Preserve narration through all assembly/fallback paths",
+      "sources": [
+        {
+          "repository": "Hmzbo/animation-skills",
+          "path": "skills/oss/manim/scripts/stitch.py"
+        }
+      ],
+      "targets": [
+        "tools/production.mjs",
+        "tools/contracts.mjs"
+      ],
+      "usefulForThisBundle": "The reviewed fallback losing audio is a useful regression scenario for supplied full mix/VO/stems and optional engine exporters.",
+      "doNotCopyAs": "Do not use this stitcher as narrated final assembler. Its PyAV fallback is video-only; concat escaping, stream compatibility, timestamp conformance and overwrite safety are insufficient.",
+      "acceptance": "Audio preservation and explicit remix policy through every fallback; escape concat paths, preflight streams, normalize timeline, own temporary output and fully decode final AV artifact."
+    },
+    {
+      "id": "codec-clocks",
+      "priority": 2,
+      "decision": "test-idea",
+      "title": "Preserve decoding versus presentation clocks in future codec adapters",
+      "sources": [
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/webcodecs/src/convert-encoded-chunk.ts"
+        }
+      ],
+      "targets": [
+        "tools/production.mjs",
+        "tools/contracts.mjs"
+      ],
+      "usefulForThisBundle": "Useful boundary warning if direct WebCodecs or alternate export adapters are added.",
+      "doNotCopyAs": "Do not set DTS equal to PTS for arbitrary reordered video or use unchecked generic casts as media validation. Not needed as a new codec backend now.",
+      "acceptance": "Reordered-frame fixtures with distinct timestamps, validated sample type and decoded duration/ordering; do not regress the existing renderer to pursue this optional backend."
+    },
+    {
+      "id": "retry-idempotency",
+      "priority": 2,
+      "decision": "adapt-concept",
+      "title": "Reuse per-event retry identity, not licensing telemetry",
+      "sources": [
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/licensing/src/register-usage-event.ts"
+        }
+      ],
+      "targets": [
+        "tools/production.mjs",
+        "tools/contracts.mjs"
+      ],
+      "usefulForThisBundle": "A stable idempotency identity across retries is useful for any future paid generation/export job to avoid duplicate side effects.",
+      "doNotCopyAs": "Do not add upstream licensing/account telemetry. Reviewed timeout excludes response body and status/abort semantics need repair; telemetry is never rights clearance.",
+      "acceptance": "Stable key within retries, distinct key for new jobs, one full-operation deadline, caller cancellation, checked HTTP status/body and no credential/private-text logging."
+    },
+    {
+      "id": "preload-ownership",
+      "priority": 2,
+      "decision": "adapt-concept",
+      "title": "Separate speculative preload ownership from actual media readiness",
+      "sources": [
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/preload/src/preload-asset.ts"
+        },
+        {
+          "repository": "remotion-dev/remotion",
+          "path": "packages/preload/src/resolve-redirect.ts"
+        }
+      ],
+      "targets": [
+        "engine/browser",
+        "tools/production.mjs",
+        "tools/assets.mjs"
+      ],
+      "usefulForThisBundle": "Owned preload handles and redirect handling are useful lifecycle references when extending preview assets.",
+      "doNotCopyAs": "Cleanup is not fetch completion/abort, and a header timeout is not a full-operation deadline. No automatic internet acquisition or rights approval from a successful preload.",
+      "acceptance": "Approved origins/redirect policy, full deadline, cancellation, byte and format validation, reference-counted cleanup and real decode/readiness evidence for capture."
+    }
+  ]
+}

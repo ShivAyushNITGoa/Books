@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "id": "books-animation-bundle-fit",
+  "scope": "All required source/text entries in pinned audit, not excluded media/gitlinks; relevance triage only, never semantic review, rights clearance or import permission.",
+  "tiers": {
+    "inspect-first": "Directly related source candidate to inspect before adapting; not confirmed useful/working.",
+    "support": "Supporting test/type/documentation/legal or optional capability reference; not default bundle payload.",
+    "defer": "Outside immediate bundle work, duplicated surfaces, infrastructure, examples or unrelated internals; not a claim of uselessness.",
+    "hold": "Unsafe-to-follow path or ambiguous/asset-like format; inspect explicitly before source/asset use."
+  },
+  "routes": [
+    {
+      "repository": "remotion-dev/remotion",
+      "lane": "audio-sync",
+      "tier": "inspect-first",
+      "prefixes": [
+        "packages/captions/src/",
+        "packages/elevenlabs/src/",
+        "packages/openai-whisper/src/",
+        "packages/install-whisper-cpp/src/",
+        "packages/whisper-web/src/",
+        "packages/whisper-webgpu/src/",
+        "packages/media-utils/src/"
+      ],
+      "reason": "Narration preparation, measured-timing import and bounded audio decode are current bundle gaps; inspect contracts, do not auto-install providers/models."
+    },
+    {
+      "repository": "remotion-dev/remotion",
+      "lane": "render-media",
+      "tier": "inspect-first",
+      "prefixes": [
+        "packages/renderer/src/",
+        "packages/media/src/",
+        "packages/core/src/",
+        "packages/player/src/",
+        "packages/preload/src/"
+      ],
+      "reason": "Frame/render/media lifecycle and per-request preview planning are central; retain owned output, real abort and full decode gates."
+    },
+    {
+      "repository": "remotion-dev/remotion",
+      "lane": "graphics-text",
+      "tier": "inspect-first",
+      "prefixes": [
+        "packages/fonts/src/",
+        "packages/layout-utils/src/",
+        "packages/paths/src/",
+        "packages/shapes/src/",
+        "packages/animation-utils/src/",
+        "packages/transitions/src/"
+      ],
+      "reason": "Reusable bounded geometry, font readiness and layout contracts can extend native 2D/3D authoring without replacing independent creative choices."
+    },
+    {
+      "repository": "remotion-dev/remotion",
+      "lane": "codec-effects-reference",
+      "tier": "support",
+      "prefixes": [
+        "packages/media-parser/src/",
+        "packages/webcodecs/src/",
+        "packages/effects/src/",
+        "packages/noise/src/",
+        "packages/sfx/src/"
+      ],
+      "reason": "Useful supporting codec/GPU/effect research; low-level parsing/shaders are not needed as a wholesale copied backend."
+    },
+    {
+      "repository": "m-bain/whisperX",
+      "lane": "audio-sync",
+      "tier": "inspect-first",
+      "prefixes": [
+        "whisperx/"
+      ],
+      "reason": "Potential forced-alignment and waveform boundaries; source remains unread, models/dependencies/rights and actual alignment need separate review."
+    },
+    {
+      "repository": "ManimCommunity/manim-voiceover",
+      "lane": "audio-sync",
+      "tier": "inspect-first",
+      "prefixes": [
+        "src/manim_voiceover/"
+      ],
+      "reason": "Potential provider-neutral service, narration tracker and bookmark contracts; optional execution and consent required, not an installed TTS executor."
+    },
+    {
+      "repository": "midrender/revideo",
+      "lane": "render-media",
+      "tier": "inspect-first",
+      "prefixes": [
+        "packages/core/src/",
+        "packages/2d/src/",
+        "packages/ffmpeg/",
+        "packages/renderer/"
+      ],
+      "reason": "Timeline/export/audio and scene primitives are candidate adapter research; do not bundle their complete editors, services or incompatible scene runtimes."
+    },
+    {
+      "repository": "motion-canvas/motion-canvas",
+      "lane": "render-media",
+      "tier": "inspect-first",
+      "prefixes": [
+        "packages/core/src/",
+        "packages/2d/src/",
+        "packages/ffmpeg/",
+        "packages/renderer/"
+      ],
+      "reason": "Timeline/export/audio and scene primitives are candidate adapter research; do not bundle their complete editors, services or incompatible scene runtimes."
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "lane": "render-media",
+      "tier": "inspect-first",
+      "prefixes": [
+        "packages/engine/src/",
+        "packages/producer/src/",
+        "packages/player/src/"
+      ],
+      "reason": "Potential deterministic playback/capture/production boundaries, not proof of compatibility with the root renderer."
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "packages/core/src/",
+        "packages/parsers/src/",
+        "packages/lint/src/",
+        "skills/media-use/"
+      ],
+      "reason": "Supporting contracts/media guidance; APIs and instructions are advisory until actual source/rights/runtime review."
+    },
+    {
+      "repository": "DanielSWolf/rhubarb-lip-sync",
+      "lane": "character-sync",
+      "tier": "inspect-first",
+      "prefixes": [
+        "rhubarb/src/animation/",
+        "rhubarb/src/time/",
+        "rhubarb/src/exporters/"
+      ],
+      "reason": "Potential viseme timing/output contracts; phoneme/viseme cues are not narration word alignment and need a rig-specific adapter."
+    },
+    {
+      "repository": "DanielSWolf/rhubarb-lip-sync",
+      "lane": "character-sync",
+      "tier": "support",
+      "prefixes": [
+        "rhubarb/src/audio/",
+        "rhubarb/src/recognition/",
+        "rhubarb/tests/"
+      ],
+      "reason": "Supporting recognizer/audio and timeline test research; vendored speech engines are deferred, not copied."
+    },
+    {
+      "repository": "pixiv/three-vrm",
+      "lane": "character-rig",
+      "tier": "support",
+      "prefixes": [
+        "packages/three-vrm-core/src/",
+        "packages/three-vrm-animation/src/",
+        "packages/three-vrm-springbone/src/",
+        "packages/three-vrm-node-constraint/src/"
+      ],
+      "reason": "Optional humanoid/expression/constraint research, not a replacement for the current dimensional character or cleared avatar assets."
+    },
+    {
+      "repository": "theatre-js/theatre",
+      "lane": "deterministic-timeline",
+      "tier": "support",
+      "prefixes": [
+        "packages/core/src/"
+      ],
+      "reason": "Optional sequence interpolation/playback reference; full editor/runtime is unnecessary for the present source-authored bundle."
+    },
+    {
+      "repository": "ManimCommunity/manim",
+      "lane": "semantic-animation",
+      "tier": "support",
+      "prefixes": [
+        "manim/"
+      ],
+      "reason": "Optional math/text/vector engine adapter research; do not translate a source-path match into a working renderer."
+    },
+    {
+      "repository": "blender/blender",
+      "lane": "character-rig",
+      "tier": "support",
+      "prefixes": [
+        "source/blender/animrig/",
+        "scripts/modules/bpy_extras/"
+      ],
+      "reason": "Targeted native rig/authoring references only; use installed Blender as an external tool rather than vendor its engine/build tree."
+    },
+    {
+      "repository": "ahujasid/mcp-for-blender",
+      "lane": "external-authoring",
+      "tier": "support",
+      "prefixes": [
+        "src/",
+        "integrations/"
+      ],
+      "reason": "Optional authoring bridge; agent-triggered execution/security needs review, no MCP service is made mandatory."
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "lane": "production-checks",
+      "tier": "inspect-first",
+      "prefixes": [
+        "tools/"
+      ],
+      "reason": "Capture/probe/asset/sync/preflight ideas for stricter local QA; existing reviewed defects mean candidates are not ready-to-copy or final acceptance."
+    },
+    {
+      "repository": "iart-ai/javascript-animation-skills",
+      "lane": "production-checks",
+      "tier": "inspect-first",
+      "prefixes": [
+        "skills/javascript-animation/scripts/",
+        "skills/soundtrack/scripts/"
+      ],
+      "reason": "Capture/probe/asset/sync/preflight ideas for stricter local QA; existing reviewed defects mean candidates are not ready-to-copy or final acceptance."
+    },
+    {
+      "repository": "iart-ai/webgl-animation-skills",
+      "lane": "production-checks",
+      "tier": "inspect-first",
+      "prefixes": [
+        "scripts/"
+      ],
+      "reason": "Capture/probe/asset/sync/preflight ideas for stricter local QA; existing reviewed defects mean candidates are not ready-to-copy or final acceptance."
+    },
+    {
+      "repository": "Hmzbo/animation-skills",
+      "lane": "production-checks",
+      "tier": "inspect-first",
+      "prefixes": [
+        "skills/oss/manim/scripts/",
+        "skills/oss/motion-canvas/scripts/",
+        "skills/oss/threejs/scripts/",
+        "skills/oss/wgpu-shaders/scripts/"
+      ],
+      "reason": "Capture/probe/asset/sync/preflight ideas for stricter local QA; existing reviewed defects mean candidates are not ready-to-copy or final acceptance."
+    },
+    {
+      "repository": "thuann-vn/claude-3d-animated-shorts",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "engine/",
+        "tools/"
+      ],
+      "reason": "Selective authored production/style/brief workflow reference; keep existing root contracts and independent appearance/dimension/pace/content/tone rather than inherit a whole opinionated bundle."
+    },
+    {
+      "repository": "kodlaciz/yumurta-stili",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "engine/",
+        "tools/"
+      ],
+      "reason": "Selective authored production/style/brief workflow reference; keep existing root contracts and independent appearance/dimension/pace/content/tone rather than inherit a whole opinionated bundle."
+    },
+    {
+      "repository": "JohnHeibel/ClaudeAnimationBase",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "src/"
+      ],
+      "reason": "Selective authored production/style/brief workflow reference; keep existing root contracts and independent appearance/dimension/pace/content/tone rather than inherit a whole opinionated bundle."
+    },
+    {
+      "repository": "lemomo-ai/lemo-opuscar",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "core/",
+        "tools/"
+      ],
+      "reason": "Selective authored production/style/brief workflow reference; keep existing root contracts and independent appearance/dimension/pace/content/tone rather than inherit a whole opinionated bundle."
+    },
+    {
+      "repository": "qualixar/brief2mp4",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "plugin/skills/brief2mp4/"
+      ],
+      "reason": "Selective authored production/style/brief workflow reference; keep existing root contracts and independent appearance/dimension/pace/content/tone rather than inherit a whole opinionated bundle."
+    },
+    {
+      "repository": "artemnovitckii/claude-animation-skills",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "skills/",
+        "plugins/",
+        "data/"
+      ],
+      "reason": "Optional discovery/authoring guidance; not reviewed runtime, universal visual style or permission to execute instructions."
+    },
+    {
+      "repository": "buildwithhanif/claude-animation-skill",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "skills/",
+        "plugins/",
+        "data/"
+      ],
+      "reason": "Optional discovery/authoring guidance; not reviewed runtime, universal visual style or permission to execute instructions."
+    },
+    {
+      "repository": "yoruuuchan/create-blender-story-video",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "skills/",
+        "plugins/",
+        "data/"
+      ],
+      "reason": "Optional discovery/authoring guidance; not reviewed runtime, universal visual style or permission to execute instructions."
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "skills/",
+        "plugins/",
+        "data/"
+      ],
+      "reason": "Optional discovery/authoring guidance; not reviewed runtime, universal visual style or permission to execute instructions."
+    },
+    {
+      "repository": "remotion-dev/skills",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "skills/",
+        "plugins/",
+        "data/"
+      ],
+      "reason": "Optional discovery/authoring guidance; not reviewed runtime, universal visual style or permission to execute instructions."
+    },
+    {
+      "repository": "kaomei/stickman-video-director",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "skills/",
+        "plugins/",
+        "data/"
+      ],
+      "reason": "Optional discovery/authoring guidance; not reviewed runtime, universal visual style or permission to execute instructions."
+    },
+    {
+      "repository": "zhuyansen/awesome-claude-video-skills",
+      "lane": "workflow-reference",
+      "tier": "support",
+      "prefixes": [
+        "skills/",
+        "plugins/",
+        "data/"
+      ],
+      "reason": "Optional discovery/authoring guidance; not reviewed runtime, universal visual style or permission to execute instructions."
+    }
+  ],
+  "defaultTier": "defer",
+  "defaultReason": "No immediate match to the current source-authored animation/narration/render bundle; retain inventory and inspect later only for a concrete feature.",
+  "limits": "Rules inspect path metadata, existing review classes and authored utility only. Pending files are candidates, never confirmed useful. Supporting legal evidence remains required. No deletion, execution, automatic download or new reviewed-file credit."
+}

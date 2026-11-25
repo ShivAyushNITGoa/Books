@@ -24,6 +24,10 @@ The original 67,379 blobs have 2,782,567,311 bytes of reported upstream sizes, *
 
 The first bounded repository, [`iart-ai/motion-skills`](reviews/iart-ai--motion-skills.json), has all eight non-media files reviewed statically and two GIFs excluded. This means its pinned text scope is complete; it does **not** mean that the many separately linked skill packs have been audited. No upstream tool was executed or performance/visual/audio behavior certified.
 
+## Repo-specific bundle filter
+
+Start with [BUNDLE_SELECTION.md](BUNDLE_SELECTION.md): **12 source-backed adopt/adapt/test selections**, mapped to existing bundle modules, plus offline relevance triage for all **54,232** required source/text entries. The first-inspection tier is **1,850 paths** (306 reviewed / 1,544 unreviewed candidates), with **6,431 supporting**, **40,629 deferred** and **5,322 format/symlink holds**. These are priority buckets, not usefulness verdicts or new review credit. `bundle_filter.py verify` checks the reproducible summary; `records --tier inspect-first` exports exact paths/pins/reasons and preserved authored findings. Unread utility remains null.
+
 ## Latest request: 50,000 source files and per-file usefulness
 
 [Usefulness register and exact findings](USEFULNESS.md) now project every recorded authored reuse/risk/verification note: **852 reviewed source/text paths**, including **26 new files** with explicit useful/unsuitable/required-change decisions. **53,380 unread entries have no judgment**, not an invented useful/useless score. `findings.py records --include-pending` exposes all 54,232 required paths without duplicating inventory in Git. The new target has 49,974 source reviews still outstanding; under the declared nonempty regular code-extension heuristic only 39,592 new candidate paths were available at request baseline. Additional inspection/pinned scope is needed to establish enough code; docs/data/unknown formats are not silently promoted to source. [Live request accounting](requests/additional-50000-progress.json).

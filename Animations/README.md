@@ -12,6 +12,8 @@ This is not a drag-and-drop desktop editor or an automatic guarantee of referenc
 
 ## Latest source-review checkpoint
 
+**What is worth using in this bundle?** [Practical source selection](research/audit/BUNDLE_SELECTION.md): 12 source-backed contracts/concepts/test selections mapped to existing modules; all 54,232 required source/text entries filtered into inspect-first/support/defer/hold. The 1,850 inspect-first paths include 1,544 unread candidates, not certified useful code. No bulk source import or new backend is implied.
+
 The **50,000-source-file request is not complete**. [Usefulness register and findings](research/audit/USEFULNESS.md): **26 new source files reviewed**, **852 source/text reviews overall**, **53,380 pending entries with no usefulness judgment**. Every actual reviewed file has a queryable authored reuse/risk record; the new 26 also have explicit useful/unsuitable/required-change decisions. Inventory, downloads, wrappers and old reviews are not counted as 50,000 new implementations. The earlier 5,000-file queue is now 110 reviewed / 4,890 pending; no additional submodule is complete. No upstream execution, model/voice downloads, provider upload, telemetry or credentials were used.
 
 ## Use with Claude, Gemini, ChatGPT or another assistant
