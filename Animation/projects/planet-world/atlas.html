@@ -6,20 +6,19 @@
   <link rel="stylesheet" href="./style.css">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
-  <header class="topbar"><a class="brand" href="./index.html" aria-label="Planet World home"><span class="brand-mark">◈</span><div><strong>PLANET WORLD</strong><small>WORLD BUILDING PROJECT</small></div></a><span class="top-status"><i></i> STAGE 01 / ORBITAL ATLAS</span></header>
+  <header class="topbar"><a class="brand" href="./index.html" aria-label="Planet World home"><span class="brand-mark">◈</span><div><strong>PLANET WORLD</strong><small>WORLD BUILDING PROJECT</small></div></a><span class="top-status"><i></i> THE WORLD / ORBITAL ATLAS</span></header>
   <main class="layout">
     <section class="viewport" aria-label="Interactive planet view">
       <div id="scene" class="scene"><div id="loading" class="loading">Preparing your planet…</div><div id="markers" class="markers"></div></div>
-      <div class="view-heading"><div class="eyebrow"><span class="dot"></span> YOUR WORLD, FROM ABOVE</div><h1>A planet of<br><em>possibilities.</em></h1><p>Start with a world. Make it yours, one place at a time.</p></div>
+      <div class="view-heading"><div class="eyebrow"><span class="dot"></span> A DIFFERENT PERSPECTIVE</div><h1>See the world<br><em>from above.</em></h1><p>Orbit the planet. Save a place. Imagine what comes next.</p></div>
       <div class="view-bottom"><div class="view-instructions"><span class="crosshair">✣</span><span><b>EXPLORE THE PLANET</b><br>Drag to orbit <span>·</span> Scroll to zoom</span></div><div class="view-controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-view" aria-label="Reset view" title="Reset view">⌂</button></div></div>
       <div class="view-label"><span>◌</span> EARTH-LIKE WORLD <b>/</b> ORBITAL VIEW</div>
     </section>
     <aside class="sidebar"><div class="side-scroll">
-      <div class="side-title"><div><div class="eyebrow">THE WORLD ATLAS <span class="faint">/ 01</span></div><h2>Places to build</h2></div><span class="count" id="count">00</span></div>
-      <p class="intro">Every great world starts somewhere. Mark locations on your planet to plan what comes next.</p>
-      <a class="region-link" href="./legacy-coast.html?start=river"><span class="region-link-icon">↗</span><span><small>LEGACY SURFACE</small><b>Visit the previous river world</b><em>Forest, bridge &amp; village · Original saves</em></span><span class="region-link-arrow">→</span></a>
-      <a class="region-link coast-link" href="./coast.html"><span class="region-link-icon">≈</span><span><small>CONNECTED SURFACE · NEW</small><b>Explore the archipelago</b><em>Thirteen islands · One continuous sea</em></span><span class="region-link-arrow">→</span></a>
-      <a class="region-link solar-link" href="./solar.html"><span class="region-link-icon">✦</span><span><small>BEYOND THE PLANET</small><b>Explore the solar system</b><em>Eight planets · Illustrated scale</em></span><span class="region-link-arrow">→</span></a>
+      <div class="side-title"><div><div class="eyebrow">THE WORLD ATLAS <span class="faint">/ 01</span></div><h2>Your atlas</h2></div><span class="count" id="count">00</span></div>
+      <p class="intro">A space for your ideas. Choose a place on the globe and make it yours.</p>
+      <a class="region-link coast-link" href="./coast.html"><span class="region-link-icon">≈</span><span><small>CONNECTED SURFACE</small><b>Explore the archipelago</b><em>Thirteen islands · One continuous sea</em></span><span class="region-link-arrow">↗</span></a>
+      <div class="atlas-links"><a href="./solar.html">✦ &nbsp; Solar system <span>↗</span></a><a href="./legacy-coast.html?start=river">⌁ &nbsp; Previous world <span>↗</span></a></div>
       <div class="section-head"><span>YOUR LOCATIONS</span><span id="place-count"></span></div>
       <div id="places" class="places"></div>
       <button id="add" class="add-button"><span>＋</span> Add a location <span class="arrow">↗</span></button>
@@ -36,7 +35,7 @@
       <div class="divider"></div><div class="section-head"><span>YOUR WORLD DATA</span></div>
       <p class="data-note">Saved in this browser. Export a copy to keep or move your atlas.</p><div class="data-actions"><button id="export">↓ &nbsp; Export JSON</button><button id="import">↑ &nbsp; Import JSON</button><input id="file" type="file" accept="application/json,.json" hidden></div><p id="message" class="message" role="status"></p>
       <div class="section-head"><span>FULL-WORLD BACKUP</span></div><p class="data-note">Back up the atlas, legacy regions, and archipelago objects and saved places. Import replaces the included datasets; close other world tabs first.</p><div class="data-actions"><button id="world-export">↓ &nbsp; Export world</button><button id="world-import">↑ &nbsp; Import world</button><input id="world-file" type="file" accept="application/json,.json" hidden></div><p id="world-message" class="message" role="status"></p>
-    </div><div class="side-footer"><span>✦</span><div><b>Just the beginning</b><small>Surface regions and living worlds come next.</small></div><span class="footer-arrow">↗</span></div></aside>
+    </div><div class="side-footer"><span>✦</span><div><b>Keep exploring</b><small>Return to the islands whenever you like.</small></div><span class="footer-arrow">↗</span></div></aside>
   </main>
   <script type="module" src="./main.js"></script>
 <script type="module" src="./pwa.js"></script></body></html>

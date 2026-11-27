@@ -1,6 +1,7 @@
 import {canTravel,canSail} from './terrain.js';
+import {bounds} from './collision.js';
 class Heap{constructor(){this.a=[]}push(v){const a=this.a;a.push(v);let i=a.length-1;while(i){const p=(i-1)>>1;if(a[p].f<=v.f)break;a[i]=a[p];i=p}a[i]=v}pop(){const a=this.a,first=a[0],v=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let c=i*2+1;if(c+1<a.length&&a[c+1].f<a[c].f)c++;if(a[c].f>=v.f)break;a[i]=a[c];i=c}a[i]=v}return first}get length(){return this.a.length}}
-export function colliderIndex(colliders,size=24){const m=new Map();for(const c of colliders){const k=`${Math.floor(c.x/size)},${Math.floor(c.z/size)}`;if(!m.has(k))m.set(k,[]);m.get(k).push(c);}return(x,z)=>{const a=[],ix=Math.floor(x/size),iz=Math.floor(z/size);for(let i=ix-2;i<=ix+2;i++)for(let j=iz-2;j<=iz+2;j++){const b=m.get(`${i},${j}`);if(b)a.push(...b)}return a;};}
+export function colliderIndex(colliders,size=24){const m=new Map();for(const c of colliders){const b=bounds(c);for(let x=Math.floor(b.minX/size);x<=Math.floor(b.maxX/size);x++)for(let z=Math.floor(b.minZ/size);z<=Math.floor(b.maxZ/size);z++){const k=`${x},${z}`;if(!m.has(k))m.set(k,[]);m.get(k).push(c);}}return(x,z)=>{const a=[],seen=new Set(),ix=Math.floor(x/size),iz=Math.floor(z/size);for(let i=ix-1;i<=ix+1;i++)for(let j=iz-1;j<=iz+1;j++){const b=m.get(`${i},${j}`);if(b)for(const c of b)if(!seen.has(c)){seen.add(c);a.push(c)}}return a;};}
 export function segmentClear(a,b,clear,spacing=4){const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/spacing));for(let i=0;i<=n;i++){const t=i/n;if(!clear(a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t))return false;}return true;}
 function route(start,goal,clear,step,maxNodes){
  if(!clear(start.x,start.z)||!clear(goal.x,goal.z))return null;

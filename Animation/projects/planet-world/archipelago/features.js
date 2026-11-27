@@ -1,11 +1,13 @@
 import * as T from '../assets/vendor/three.module.js';
 import {ISLANDS,heightAt,islandInfluence,noise} from './world.js';
 import {DOCKS} from './terrain.js';
+import {createBuilding,HOUSE_STYLES} from './buildings.js';
+import {CIVIC_DISTRICTS,SERVICES} from './civic.js';
 const cube=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(1,1,6),cyl=new T.CylinderGeometry(1,1,1,8),ball=new T.IcosahedronGeometry(1,1);
 const palette={wall:'#d2c2a4',white:'#e6e1d0',dark:'#35443d',roof:'#894f44',timber:'#705b46',glass:'#87aeb3',road:'#a9a79a',stone:'#898c7b',rust:'#a65d44',sand:'#ccaa75',green:'#668b5c',snow:'#e4efed',metal:'#7b8991',blue:'#4f7880',red:'#ca7858',gold:'#d5b677',lava:'#f58439'};
 const materials=Object.fromEntries(Object.entries(palette).map(([k,color])=>[k,new T.MeshStandardMaterial({color,roughness:.9,flatShading:true})]));
 export function createIslandFeatures(scene){
- const colliders=[],groups=[];
+ const colliders=[],groups=[],buildings=[];
  for(const island of ISLANDS){const g=new T.Group();scene.add(g);groups.push(g);
   const at=(x,z)=>heightAt(island.x+x,island.z+z);
   function part(geom,mat,x,z,y,w,h,d,rotation=0){const m=new T.Mesh(geom,materials[mat]);m.position.set(island.x+x,at(x,z)+y,island.z+z);m.scale.set(w,h,d);m.rotation.y=rotation;g.add(m);return m;}
@@ -13,18 +15,13 @@ export function createIslandFeatures(scene){
   const column=(m,x,z,y,r,h)=>part(cyl,m,x,z,y,r,h,r);
   const roadMaterial={erangel:'road',miramar:'sand',sanhok:'stone',vikendi:'road',taego:'sand',rondo:'stone',deston:'dark',paramo:'stone',karakin:'sand',haven:'dark',livik:'stone',nusa:'sand',aftermath:'stone'}[island.id];
   function road(x,z,w,d){box(roadMaterial,x,z,.13,w,.22,d);}
-  function house(x,z,w=16,d=12,h=8,wall='wall',roof='roof'){
-   box(wall,x,z,h/2,w,h,d);part(cone,roof,x,z,h+2,w*.8,4,d*.8,Math.PI/4);
-   box('timber',x,z+d/2+.09,2.2,3,4.6,.22);box('dark',x,z+d/2+.22,2.2,2.35,4.1,.13);box('gold',x+.8,z+d/2+.3,2,.18,.18,.12);
-   box('stone',x,z+d/2+1,.15,4,.3,2);box('timber',x,z+d/2+.32,4.8,3.8,.25,.55);
-   for(const side of [-1,1]){const wx=x+side*w*.28;box('timber',wx,z+d/2+.1,h*.6,2.9,2.5,.2);box('glass',wx,z+d/2+.23,h*.6,2.4,2,.1);box('white',wx,z+d/2+.3,h*.6,.1,2,.1);box('white',wx,z+d/2+.3,h*.6,2.4,.1,.1);box('timber',wx,z+d/2+.4,h*.6-1.35,3.2,.18,.7);}
-   box('timber',x,z,h,w+.3,.3,d+.3);if(island.id==='erangel'||island.id==='vikendi'){box('stone',x+w*.25,z-d*.25,h+3,1.8,5,1.8);box('dark',x+w*.25,z-d*.25,h+5.5,2,.3,2);}
-   colliders.push({x:island.x+x,z:island.z+z,radius:Math.min(w,d)*.48});
+  function house(x,z,w=16,d=12,h=8,wall='wall',roof='roof',style=HOUSE_STYLES[island.id],label='Home'){
+   const building=createBuilding(g,{x:island.x+x,z:island.z+z,y:at(x,z),w,d,h,wall,roof,style,label});colliders.push(...building.colliders);buildings.push({...building.info,island:island.id});return building;
   }
   function crate(x,z,m='timber'){box(m,x,z,.7,1.4,1.4,1.4);}
   function wall(x,z,w,h,d,m='stone'){box(m,x,z,h/2,w,h,d);}
   function treeRow(){const kinds=(island.id==='vikendi'||island.id==='livik')?'pine':(island.id==='sanhok'||island.id==='nusa')?'tropical':island.id==='miramar'||island.id==='karakin'?'dry':'forest';const count=kinds==='dry'?240:kinds==='tropical'?1000:650,positions=[];
-   for(let i=0;i<count*3&&positions.length<count;i++){const a=noise(i*.7,island.x*.02)*Math.PI*2,r=170+noise(i*.43,island.z*.02)*Math.min(island.rx,island.rz)*.72,x=Math.cos(a)*r,z=Math.sin(a)*r;if(islandInfluence(island,island.x+x,island.z+z)>.85||Math.hypot(x+400,z+120)<90||Math.hypot(x-400,z-120)<90||Math.abs(x)<18&&z>0)continue;const y=at(x,z);if(y<5)continue;positions.push({x:island.x+x,z:island.z+z,y,h:7+noise(i*.3,91)*9});colliders.push({x:island.x+x,z:island.z+z,radius:.7});}
+   for(let i=0;i<count*3&&positions.length<count;i++){const a=noise(i*.7,island.x*.02)*Math.PI*2,r=170+noise(i*.43,island.z*.02)*Math.min(island.rx,island.rz)*.72,x=Math.cos(a)*r,z=Math.sin(a)*r;if(islandInfluence(island,island.x+x,island.z+z)>.85||Math.hypot(x+400,z+120)<90||Math.hypot(x-400,z-120)<90||Math.abs(x)<18&&z>0||(['erangel','deston'].includes(island.id)&&Math.hypot(x-260,z+260)<260))continue;const y=at(x,z);if(y<5)continue;positions.push({x:island.x+x,z:island.z+z,y,h:7+noise(i*.3,91)*9});colliders.push({x:island.x+x,z:island.z+z,radius:.7});}
    const trunk=new T.InstancedMesh(cyl,materials.timber,positions.length),leaves=new T.InstancedMesh(kinds==='pine'||kinds==='tropical'||kinds==='dry'?cone:ball,materials[kinds==='pine'?'dark':'green'],positions.length),o=new T.Object3D();trunk.userData.forestIsland=island.id;leaves.userData.forestIsland=island.id;
    positions.forEach((p,i)=>{o.position.set(p.x,p.y+p.h*.35,p.z);o.scale.set(kinds==='dry'?.4:.6,p.h*.7,kinds==='dry'?.4:.6);o.rotation.set(0,0,0);o.updateMatrix();trunk.setMatrixAt(i,o.matrix);o.position.y=p.y+p.h*.8;o.scale.set(p.h*(kinds==='tropical'?.48:kinds==='dry'?.16:.3),p.h*(kinds==='pine'?.65:kinds==='tropical'?.18:kinds==='dry'?.5:.3),p.h*(kinds==='tropical'?.48:kinds==='dry'?.16:.3));o.updateMatrix();leaves.setMatrixAt(i,o.matrix);});trunk.computeBoundingSphere();leaves.computeBoundingSphere();g.add(trunk,leaves);
   }
@@ -70,7 +67,7 @@ export function createIslandFeatures(scene){
   // island a reason to explore beyond its village square.
   const huts={erangel:['white','roof'],miramar:['sand','red'],sanhok:['timber','green'],vikendi:['timber','dark'],taego:['white','dark'],rondo:['white','roof'],deston:['metal','blue'],paramo:['stone','metal'],karakin:['sand','sand'],haven:['metal','rust'],livik:['timber','dark'],nusa:['white','blue'],aftermath:['stone','rust']};
   const [walls,roof]=huts[island.id];
-  for(const [sx,sz] of [[-400,-120],[400,120]]){house(sx,sz,19,13,8,walls,roof);house(sx+30,sz+20,12,10,6,walls,roof);for(const xx of [-8,0,8])crate(sx+xx,sz+24,island.id==='haven'?'blue':'timber');}
+  for(const [sx,sz] of [[-400,-120],[400,120]]){house(sx,sz,19,13,8,walls,roof);house(sx+(island.id==='livik'&&sx>0?-30:30),sz+20,12,10,6,walls,roof);for(const xx of [-8,0,8])crate(sx+xx,sz+24,island.id==='haven'?'blue':'timber');}
   if(island.id==='miramar'||island.id==='karakin'){for(const [sx,sz] of [[-400,-150],[400,90]]){column('sand',sx,sz,8,5,16);part(cone,'roof',sx,sz,18,7,4,7);}}
   if(island.id==='vikendi'){for(const [sx,sz] of [[-400,-150],[400,90]]){column('timber',sx,sz,10,2,20);part(cone,'snow',sx,sz,21,5,6,5);}}
   if(island.id==='sanhok'||island.id==='rondo'){for(const [sx,sz] of [[-400,-150],[400,90]]){for(const dx of [-9,9])column('red',sx+dx,sz,5,1,10);box('dark',sx,sz,10,24,1,4);}}
@@ -93,9 +90,19 @@ export function createIslandFeatures(scene){
    case 'aftermath': wall(-430,-145,28,8,3,'stone');wall(-442,-137,3,14,16,'rust');break;
    case 'haven': for(const dx of [-12,12])column('rust',-430+dx,-145,12,3,24);box('metal',-430,-145,2,28,4,18);break;
   }
+  const city=CIVIC_DISTRICTS.find(c=>c.id===island.id);
+  if(city){
+   const cx=260,cz=-260;
+   // Graded civic avenue, cross streets, a planted square and exterior lighting.
+   box('road',cx,cz,.12,20,.24,290);box('road',cx,cz-50,.13,210,.25,14);box('road',cx,cz+40,.13,210,.25,14);
+   box('stone',cx,cz+65,.25,36,.35,28);column('blue',cx,cz+65,.6,5,1.2);column('stone',cx,cz+65,2,1.5,4);
+   for(const zz of [-110,-50,10,70,110])for(const xx of [-15,15]){column('dark',cx+xx,cz+zz,3,.18,6);box('gold',cx+xx,cz+zz,6.3,.9,.8,.9);}
+   for(const service of SERVICES)house(cx+service.dx,cz+service.dz,service.w,service.d,8,service.wall,service.roof,service.style,`${city.name} ${service.name}`);
+   for(const [dx,dz] of [[-125,-100],[125,-100],[-125,5],[125,5],[-125,100],[125,100]])house(cx+dx,cz+dz,19,14,7,island.id==='deston'?'metal':'white',island.id==='deston'?'blue':'roof',HOUSE_STYLES[island.id],`${city.name} home`);
+  }
   // Paths follow the heightfield and link the settlement to its one sea pier.
   const dock=DOCKS[island.id];for(let z=145;z<dock.landZ-island.z;z+=10){const xx=0,zz=island.z+z,h=heightAt(island.x,zz);if(h<2)break;const path=new T.Mesh(cube,materials[roadMaterial]);path.position.set(island.x,h+.1,zz);path.scale.set(8,.18,10.5);g.add(path);}
   treeRow();
  }
- return {colliders,groups};
+ return {colliders,groups,buildings};
 }

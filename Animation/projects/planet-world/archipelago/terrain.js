@@ -1,3 +1,4 @@
+import {blocks} from './collision.js';
 import {ISLANDS,LIMIT,heightAt,isWater,isInside,islandAt} from './world.js';
 export {heightAt,islandAt};
 export const WORLD_LIMIT=LIMIT;
@@ -10,7 +11,7 @@ export function dockAt(x,z){return Object.values(DOCKS).find(d=>Math.abs(x-d.x)<
 export function dockHeight(x,z){const d=dockAt(x,z);if(!d)return null;const t=Math.max(0,Math.min(1,(z-d.landZ)/Math.max(1,d.z-d.landZ)));return d.landY*(1-t)+1.2*t;}
 export function walkingHeight(x,z){return dockHeight(x,z)??(isWater(x,z)?.1:heightAt(x,z));}
 export function isSwimming(x,z){return !dockAt(x,z)&&isWater(x,z);}
-export function canTravel(x,z,colliders=[]){return isInside(x,z)&&!colliders.some(c=>Math.abs(c.x-x)<c.radius+1&&Math.abs(c.z-z)<c.radius+1&&Math.hypot(x-c.x,z-c.z)<c.radius+.6);}
+export function canTravel(x,z,colliders=[]){return isInside(x,z)&&!colliders.some(c=>Math.abs(c.x-x)<c.radius+1&&Math.abs(c.z-z)<c.radius+1&&blocks(c,x,z));}
 export function canWalk(x,z,colliders=[]){return canTravel(x,z,colliders)&&!isSwimming(x,z);}
 export function canSail(x,z){if(!isInside(x,z)||Math.abs(x)>LIMIT-8||Math.abs(z)>LIMIT-8)return false;for(const [dx,dz] of [[0,0],[4,0],[-4,0],[0,4],[0,-4]])if(heightAt(x+dx,z+dz)>-1)return false;return true;}
 export function nearbyDock(x,z,distance=40){return Object.values(DOCKS).find(d=>Math.hypot(x-d.x,z-d.z)<distance)||null;}
