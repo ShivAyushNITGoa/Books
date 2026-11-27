@@ -13,12 +13,13 @@ test('project builds and bundles the API from an isolated Vercel root',async()=>
  try{
   await cp(project,temp,{recursive:true,filter:source=>!/(?:^|\/)(?:output|tests)(?:\/|$)/.test(source)});
   await promisify(execFile)(process.execPath,['vercel-build.mjs'],{cwd:temp});
-  for(const file of ['index.html','atlas.html','coast.html','legacy-coast.html','solar.html','manifest.webmanifest','service-worker.js','pwa.js','assets/icons/icon-192.png','assets/icons/icon-512.png','assets/preview/river.jpg','assets/vendor/three.module.js','assets/fonts/Inter.ttf','assets/earth/surface-8k.jpg','connected/multiplayer.js','archipelago/preview.html','archipelago/preview.js','archipelago/world.js','archipelago/features.js','archipelago/buildings.js','archipelago/themed-sites.js','archipelago/civic.js','archipelago/collision.js','archipelago/map-gestures.js','assets/preview/archipelago-editorial.jpg','archipelago/map.js','archipelago/main.js','archipelago/navigation.js','archipelago/storage.js','archipelago/terrain.js','archipelago/chunks.js','archipelago/docks.js','archipelago/editor.js'])await access(path.join(temp,'output',file));
+  for(const file of ['index.html','battle.html','battle/client.js','battle/maps.js','battle/style.css','atlas.html','coast.html','legacy-coast.html','solar.html','manifest.webmanifest','service-worker.js','pwa.js','assets/icons/icon-192.png','assets/icons/icon-512.png','assets/preview/river.jpg','assets/vendor/three.module.js','assets/fonts/Inter.ttf','assets/earth/surface-8k.jpg','connected/multiplayer.js','archipelago/preview.html','archipelago/preview.js','archipelago/world.js','archipelago/features.js','archipelago/buildings.js','archipelago/hamlet-layout.js','archipelago/themed-sites.js','archipelago/civic.js','archipelago/collision.js','archipelago/map-gestures.js','assets/preview/archipelago-editorial.jpg','archipelago/map.js','archipelago/main.js','archipelago/navigation.js','archipelago/storage.js','archipelago/terrain.js','archipelago/chunks.js','archipelago/docks.js','archipelago/editor.js'])await access(path.join(temp,'output',file));
   for(const privatePath of ['api','server','tests','vercel.json'])await assert.rejects(access(path.join(temp,'output',privatePath)));
   const oldUrl=process.env.UPSTASH_REDIS_REST_URL,oldToken=process.env.UPSTASH_REDIS_REST_TOKEN;delete process.env.UPSTASH_REDIS_REST_URL;delete process.env.UPSTASH_REDIS_REST_TOKEN;
   let api;try{api=await import(new URL(`file://${path.join(temp,'api/world.js')}`));}finally{if(oldUrl!==undefined)process.env.UPSTASH_REDIS_REST_URL=oldUrl;if(oldToken!==undefined)process.env.UPSTASH_REDIS_REST_TOKEN=oldToken;}
   const res={setHeader(){},end(body){this.body=JSON.parse(body)}};
   await api.default({method:'POST'},res);assert.equal(res.statusCode,503);assert.match(res.body.error,/not configured/i);
+  const battle=await import(new URL(`file://${path.join(temp,'api/battle.js')}`));const battleRes={setHeader(){},end(body){this.body=JSON.parse(body)}};await battle.default({method:'POST'},battleRes);assert.equal(battleRes.statusCode,503);assert.match(battleRes.body.error,/dedicated match server/i);
   const atlas=await readFile(path.join(temp,'output','atlas.html'),'utf8');assert.match(atlas,/main\.js/);
  }finally{await rm(temp,{recursive:true,force:true});}
 });
@@ -34,7 +35,7 @@ test('PWA shell includes the public game assets and excludes online API data',as
    else if(/\.(?:html|js|css|ttf|jpg|png|svg|webmanifest)$/.test(name)&&name!=='service-worker.js')publicFiles.push(name);
   }
  }
- for(const dir of ['assets','coast','connected','archipelago'])await collect(path.join(project,dir),dir+'/');
+ for(const dir of ['assets','coast','connected','archipelago','battle'])await collect(path.join(project,dir),dir+'/');
  for(const entry of await readdir(project,{withFileTypes:true}))if(entry.isFile()&&/\.(?:html|js|css|webmanifest)$/.test(entry.name)&&entry.name!=='service-worker.js')publicFiles.push(entry.name);
  assert.deepEqual(files.sort(),publicFiles.sort());assert.ok(files.every(f=>!f.startsWith('api/')&&!f.startsWith('server/')));
  const manifest=JSON.parse(await readFile(path.join(project,'manifest.webmanifest'),'utf8'));

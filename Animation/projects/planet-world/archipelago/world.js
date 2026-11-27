@@ -1,3 +1,4 @@
+import {hamletOffsets} from './hamlet-layout.js';
 // Original, compact island interpretations, not PUBG map data or a replica.
 // World coordinates, terrain and map rendering all use this shared definition.
 export const LIMIT=6500;
@@ -25,7 +26,7 @@ const COASTS={erangel:[.17,.08,1.2,.16],miramar:[.12,.13,2.6,.13],sanhok:[.21,.0
 export function islandInfluence(island,x,z){const nx=(x-island.x)/island.rx,nz=(z-island.z)/island.rz,a=Math.atan2(nz,nx),dist=Math.hypot(nx,nz),[a1,a2,notch,depth]=COASTS[island.id],difference=Math.atan2(Math.sin(a-notch),Math.cos(a-notch)),edge=1+a1*Math.sin(2*a+island.x*.002)+a2*Math.cos(5*a+island.z*.003)-depth*Math.exp(-difference*difference/.16);return dist/edge;}
 export function islandAt(x,z){let nearest=null,distance=Infinity;for(const island of ISLANDS){if(Math.abs(x-island.x)>island.rx*1.4||Math.abs(z-island.z)>island.rz*1.4)continue;const d=islandInfluence(island,x,z);if(d<distance){distance=d;nearest=island;}}return distance<1.08?nearest:null;}
 export function heightAt(x,z){const island=islandAt(x,z);if(!island)return -18;const d=islandInfluence(island,x,z),edge=smooth(clamp((1.05-d)/.22,0,1));if(edge===0)return -18;
- const dx=x-island.x,dz=z-island.z,clearance=Math.min(Math.hypot(dx,dz)-200,Math.hypot(dx+400,dz+120)-65,Math.hypot(dx-400,dz-120)-65,(['erangel','deston'].includes(island.id)?Math.hypot(dx-260,dz+260)-255:Infinity)),flat=smooth(clamp(clearance/180,0,1));const hills=noise(x/260,z/260)*30+noise(x/85,z/85)*7;
+ const dx=x-island.x,dz=z-island.z,[hamletA,hamletB]=hamletOffsets(island.id),clearance=Math.min(Math.hypot(dx-hamletA.x,dz-hamletA.z)-85,Math.hypot(dx-hamletB.x,dz-hamletB.z)-85,Math.hypot(dx,dz)-200,Math.hypot(dx+400,dz+120)-65,Math.hypot(dx-400,dz-120)-65,(['erangel','deston'].includes(island.id)?Math.hypot(dx-260,dz+260)-255:Infinity)),flat=smooth(clamp(clearance/180,0,1));const hills=noise(x/260,z/260)*30+noise(x/85,z/85)*7;
  let elev=8+hills*flat;
  if(island.id==='vikendi'||island.id==='livik')elev+=flat*noise(x/450,z/450)*35;
  if(island.id==='miramar'||island.id==='karakin')elev+=flat*noise(x/340,z/340)*22;
