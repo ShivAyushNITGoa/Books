@@ -1,9 +1,10 @@
 // Only public app assets are cached. Shared rooms and other API requests always use the network.
-const CACHE='planet-world-shell-v6';
+const CACHE='planet-world-shell-v7';
 const FILES=[
   "archipelago/preview.html",
   "archipelago/preview.js",
   "archipelago/world.js",
+  "archipelago/themed-sites.js",
   "archipelago/buildings.js",
   "archipelago/civic.js",
   "archipelago/collision.js",
