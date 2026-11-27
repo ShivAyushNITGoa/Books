@@ -1,42 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1119"><title>Planet World · Orbital atlas</title>
-  <link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b26">
+  <meta name="description" content="Explore an illustrated world from the river to the coast, make it your own, and wander with friends.">
+  <title>Planet World — A little world, wide open</title>
+  <link rel="stylesheet" href="./landing.css">
 </head>
 <body>
-  <header class="topbar"><div class="brand"><span class="brand-mark">◈</span><div><strong>PLANET WORLD</strong><small>WORLD BUILDING PROJECT</small></div></div><span class="top-status"><i></i> STAGE 01 / ORBITAL ATLAS</span></header>
-  <main class="layout">
-    <section class="viewport" aria-label="Interactive planet view">
-      <div id="scene" class="scene"><div id="loading" class="loading">Preparing your planet…</div><div id="markers" class="markers"></div></div>
-      <div class="view-heading"><div class="eyebrow"><span class="dot"></span> YOUR WORLD, FROM ABOVE</div><h1>A planet of<br><em>possibilities.</em></h1><p>Start with a world. Make it yours, one place at a time.</p></div>
-      <div class="view-bottom"><div class="view-instructions"><span class="crosshair">✣</span><span><b>EXPLORE THE PLANET</b><br>Drag to orbit <span>·</span> Scroll to zoom</span></div><div class="view-controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-view" aria-label="Reset view" title="Reset view">⌂</button></div></div>
-      <div class="view-label"><span>◌</span> EARTH-LIKE WORLD <b>/</b> ORBITAL VIEW</div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a href="./index.html" class="brand" aria-label="Planet World home"><span class="brand-icon">✳</span><span>PLANET <strong>WORLD</strong><small>AN EXPLORATION PROJECT</small></span></a>
+    <nav aria-label="Main navigation"><a href="#discover">Discover</a><a href="#how-to">How to play</a><a href="./atlas.html">Orbital atlas <span aria-hidden="true">↗</span></a></nav>
+    <a class="header-cta" href="./coast.html?start=river">Enter the world <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="overline"><span class="status-dot"></span> YOUR NEXT LITTLE ADVENTURE <span class="overline-line"></span> 01 / 03</div>
+        <h1 id="hero-title">A little world,<br><em>wide open.</em></h1>
+        <p>Leave the familiar behind. Follow the river, find the coast, and make your own way through a world made for wandering.</p>
+        <div class="hero-actions"><a class="button button-primary" href="./coast.html?start=river">Start exploring <span aria-hidden="true">↗</span></a><a class="text-link" href="#discover">Take a look around <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-foot"><span class="mini-compass" aria-hidden="true">✳</span><span>NO RIGHT WAY TO WANDER<br><strong>Just pick a direction.</strong></span></div>
+      </div>
+      <div class="hero-art"><img src="./assets/preview/river.jpg" alt="The river bridge leading towards a forest village in Planet World"><div class="art-top"><span>FIELD NOTE / 001</span><span>✳ &nbsp; PLANET WORLD</span></div><div class="art-bottom"><div><span>YOUR JOURNEY BEGINS HERE</span><strong>The river crossing</strong></div><div class="art-mark" aria-hidden="true">↗</div></div></div>
     </section>
-    <aside class="sidebar"><div class="side-scroll">
-      <div class="side-title"><div><div class="eyebrow">THE WORLD ATLAS <span class="faint">/ 01</span></div><h2>Places to build</h2></div><span class="count" id="count">00</span></div>
-      <p class="intro">Every great world starts somewhere. Mark locations on your planet to plan what comes next.</p>
-      <a class="region-link" href="./coast.html?start=river"><span class="region-link-icon">↗</span><span><small>CONNECTED SURFACE</small><b>Start at the river basin</b><em>Forest, bridge &amp; village · Walk to the coast</em></span><span class="region-link-arrow">→</span></a>
-      <a class="region-link coast-link" href="./coast.html"><span class="region-link-icon">≈</span><span><small>CONNECTED SURFACE · NEW</small><b>Explore river to coast</b><em>One landscape · Village, mountains &amp; harbour</em></span><span class="region-link-arrow">→</span></a>
-      <a class="region-link solar-link" href="./solar.html"><span class="region-link-icon">✦</span><span><small>BEYOND THE PLANET</small><b>Explore the solar system</b><em>Eight planets · Illustrated scale</em></span><span class="region-link-arrow">→</span></a>
-      <div class="section-head"><span>YOUR LOCATIONS</span><span id="place-count"></span></div>
-      <div id="places" class="places"></div>
-      <button id="add" class="add-button"><span>＋</span> Add a location <span class="arrow">↗</span></button>
-      <div id="pick-hint" class="pick-hint" hidden>Click anywhere on the planet to place your location. <button id="cancel-pick">Cancel</button></div>
-      <form id="editor" class="editor" hidden><div class="section-head"><span id="editor-title">EDIT LOCATION</span><button type="button" id="close-editor" aria-label="Close editor">×</button></div>
-        <label>Name<input id="name" maxlength="60" required></label>
-        <label>Landscape<select id="kind"><option>Forest</option><option>Mountains</option><option>Ocean</option><option>City</option><option>Village</option><option>River</option><option>Other</option></select></label>
-        <div class="coords"><label>Latitude<input id="lat" type="number" min="-90" max="90" step="any" required></label><label>Longitude<input id="lon" type="number" min="-180" max="180" step="any" required></label></div>
-        <div class="form-actions"><button type="submit" class="save">Save location</button><button type="button" id="delete" class="delete">Delete</button></div>
-      </form>
-      <div class="divider"></div><div class="section-head"><span>WORLD SETTINGS</span></div>
-      <label class="setting"><span><b>Cloud cover</b><small>Atmospheric layer</small></span><input type="checkbox" id="clouds" checked></label>
-      <label class="setting"><span><b>Rotate planet</b><small>Slow orbital drift</small></span><input type="checkbox" id="rotate"></label>
-      <div class="divider"></div><div class="section-head"><span>YOUR WORLD DATA</span></div>
-      <p class="data-note">Saved in this browser. Export a copy to keep or move your atlas.</p><div class="data-actions"><button id="export">↓ &nbsp; Export JSON</button><button id="import">↑ &nbsp; Import JSON</button><input id="file" type="file" accept="application/json,.json" hidden></div><p id="message" class="message" role="status"></p>
-      <div class="section-head"><span>FULL-WORLD BACKUP</span></div><p class="data-note">Back up the atlas, both regions’ objects and settings, and saved places. Import replaces all six datasets; close other world tabs first.</p><div class="data-actions"><button id="world-export">↓ &nbsp; Export world</button><button id="world-import">↑ &nbsp; Import world</button><input id="world-file" type="file" accept="application/json,.json" hidden></div><p id="world-message" class="message" role="status"></p>
-    </div><div class="side-footer"><span>✦</span><div><b>Just the beginning</b><small>Surface regions and living worlds come next.</small></div><span class="footer-arrow">↗</span></div></aside>
+    <div class="ticker"><div class="wrap ticker-inner"><span>AN ILLUSTRATED WORLD TO EXPLORE</span><span>✳</span><span>WALK &nbsp; / &nbsp; SAIL &nbsp; / &nbsp; FLY</span><span>✳</span><span>BETTER WITH FRIENDS</span><span>✳</span><span>TAKE THE SCENIC ROUTE</span></div></div>
+    <section class="discover wrap" id="discover" aria-labelledby="discover-title">
+      <div class="section-top"><div><div class="section-label"><span>01</span> &nbsp; / &nbsp; FIND YOUR WAY</div><h2 id="discover-title">Where will you <em>go?</em></h2></div><p>There’s a whole landscape waiting. Start with a place, or find your own path along the way.</p></div>
+      <div class="cards">
+        <a class="place-card" href="./coast.html?start=river"><div class="card-image"><img src="./assets/preview/river.jpg" alt="" loading="lazy"><span class="card-index">01 / RIVER BASIN</span><span class="round-arrow" aria-hidden="true">↗</span></div><div class="card-title"><div><span>FOREST · VILLAGE · BRIDGE</span><h3>Follow the river</h3></div><span aria-hidden="true">↗</span></div><p>Begin among the trees, cross the bridge, and see where the trail takes you.</p></a>
+        <a class="place-card" href="./coast.html"><div class="card-image"><img src="./assets/preview/coast.jpg" alt="" loading="lazy"><span class="card-index">02 / THE COAST</span><span class="round-arrow" aria-hidden="true">↗</span></div><div class="card-title"><div><span>HARBOUR · BEACH · ISLAND</span><h3>Find the sea</h3></div><span aria-hidden="true">↗</span></div><p>Wander the shoreline, visit the harbour, or take a boat out to the island.</p></a>
+        <a class="place-card" href="./atlas.html"><div class="card-image"><img src="./assets/preview/atlas.jpg" alt="" loading="lazy"><span class="card-index">03 / ORBITAL ATLAS</span><span class="round-arrow" aria-hidden="true">↗</span></div><div class="card-title"><div><span>PLANET · PLACES · PERSPECTIVE</span><h3>See the bigger picture</h3></div><span aria-hidden="true">↗</span></div><p>Orbit the planet, mark places of your own, and explore the solar system.</p></a>
+      </div>
+    </section>
+    <section class="how" id="how-to"><div class="wrap how-grid"><div class="how-heading"><div class="section-label"><span>02</span> &nbsp; / &nbsp; A WORLD OF YOUR OWN</div><h2>Set your own <em>pace.</em></h2><p>No checklist. No rush. Just a place to explore, create and get a little lost.</p><a class="button button-dark" href="./coast.html?start=river">Step inside <span aria-hidden="true">↗</span></a></div><div class="steps"><div class="step"><span>01</span><div><h3>Make yourself at home</h3><p>Style your explorer and switch to third person to see your look.</p></div><span class="step-icon" aria-hidden="true">✳</span></div><div class="step"><span>02</span><div><h3>Follow your curiosity</h3><p>Walk, swim, sail or fly. Use the map to choose your next destination.</p></div><span class="step-icon" aria-hidden="true">⌁</span></div><div class="step"><span>03</span><div><h3>Bring a friend along</h3><p>Join the same online room to see, wave to and chat with up to nine others. Online play requires a configured server.</p></div><span class="step-icon" aria-hidden="true">♡</span></div></div></div></section>
+    <section class="last-call wrap"><div><div class="section-label"><span>✳</span> &nbsp; / &nbsp; THE WORLD IS WAITING</div><h2>Ready when <em>you are.</em></h2><p>One world, plenty of ways to explore it.</p></div><a class="button button-primary" href="./coast.html?start=river">Enter Planet World <span aria-hidden="true">↗</span></a></section>
   </main>
-  <script type="module" src="./main.js"></script>
-</body></html>
+  <footer><div class="wrap footer-inner"><a href="./index.html" class="footer-brand"><span>✳</span> PLANET WORLD</a><p>An illustrated world-building prototype. Made for wandering.</p><div><a href="./atlas.html">Atlas</a><a href="./solar.html">Solar system</a><a href="#main">Back to top ↑</a></div></div></footer>
+</body>
+</html>

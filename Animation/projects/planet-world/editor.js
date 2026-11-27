@@ -1,4 +1,4 @@
-import * as T from '../../engine/vendor/three.module.js';
+import * as T from './assets/vendor/three.module.js';
 import {canPlace,heightAt} from './terrain.js';
 import {OBJECT_KEY,validateObjects} from './world-data.js';
 

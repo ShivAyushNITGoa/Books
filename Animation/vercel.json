@@ -3,9 +3,6 @@
   "buildCommand": "node projects/planet-world/vercel-build.mjs",
   "installCommand": "",
   "outputDirectory": "output/planet-world-vercel",
-  "redirects": [
-    { "source": "/", "destination": "/projects/planet-world/index.html", "permanent": false }
-  ],
   "headers": [
     { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
   ]

@@ -1,4 +1,4 @@
-import * as THREE from '../../engine/vendor/three.module.js';
+import * as THREE from './assets/vendor/three.module.js';
 import {defaults,STORAGE_KEY,validateAtlas,latLonToXYZ,xyzToLatLon} from './data.js';
 import {readBackup,validateBackup,restoreBackup} from './backup.js';
 const $=id=>document.getElementById(id), sceneEl=$('scene'), markerLayer=$('markers'), msg=$('message');
@@ -8,7 +8,7 @@ function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(atlas));r
 const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(38,1,.01,200);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;sceneEl.prepend(renderer.domElement);
 scene.add(new THREE.AmbientLight(0x8fb0d0,.5));const sun=new THREE.DirectionalLight(0xfff4df,2.8);sun.position.set(4,2,5);scene.add(sun);
 const globe=new THREE.Group();scene.add(globe);
-const loader=new THREE.TextureLoader(),asset=name=>new URL('../carrington-event/assets/earth/'+name,import.meta.url).href;
+const loader=new THREE.TextureLoader(),asset=name=>new URL('./assets/earth/'+name,import.meta.url).href;
 let surface,clouds;let yaw=.55,pitch=.2,distance=3.55,drag=null;
 function setCamera(){camera.position.set(distance*Math.cos(pitch)*Math.cos(yaw),distance*Math.sin(pitch),distance*Math.cos(pitch)*Math.sin(yaw));camera.lookAt(0,0,0);camera.updateMatrixWorld();}
 function resize(){const w=sceneEl.clientWidth,h=sceneEl.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(sceneEl);resize();setCamera();

@@ -1,4 +1,4 @@
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../assets/vendor/three.module.js';
 import {EXTENT,shoreX,forestCells,forestCellVisible,landingNear,hash,PIER_Z,ISLAND,HARBOUR_LANDING} from './terrain.js';
 import {riverCenter as riverCenterMap} from '../terrain.js';
 import {heightAt,walkingHeight,canWalk,canTravel,canSail,isSwimming,DOCKS,connectedCoastTrees,isRiverWater,onTrail,RIVER_X,RIVER_Z,RIVER_WEST,RIVER_EAST,COAST_WEST,CHANNEL_Z,WORLD_LIMIT} from '../connected/terrain.js';import {stickVector,clampAxes,movementStickAxes} from '../connected/analog.js';import {explorationPlaces} from '../connected/exploration.js';

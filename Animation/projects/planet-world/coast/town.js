@@ -1,4 +1,4 @@
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../assets/vendor/three.module.js';
 import {BUILDINGS,COMMUNITY,COMMUNITY_FURNITURE,GUIDE,PIER_Z,PIER_START,PIER_END,pierHeight,heightAt} from './terrain.js';
 const mat=(color,opts={})=>new T.MeshStandardMaterial({color,roughness:.9,...opts});
 const stone=mat('#c0b59c'),wood=mat('#826446'),dark=mat('#333e3d'),roof=mat('#895e4c'),glass=mat('#6b9099',{emissive:'#7c6844',emissiveIntensity:0});

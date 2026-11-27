@@ -1,4 +1,4 @@
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../assets/vendor/three.module.js';
 import * as terrain from '../terrain.js';
 import {makeBridge,makeVillage,makeLife} from '../settlement.js';
 import {RIVER_X,RIVER_Z,RIVER_WEST,RIVER_EAST,COAST_WEST,CHANNEL_Z,heightAt,onTrail,transitionTrees} from './terrain.js';

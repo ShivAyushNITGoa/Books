@@ -1,4 +1,4 @@
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../assets/vendor/three.module.js';
 import {WAYSTATIONS} from './waystations.js';
 import {heightAt} from './terrain.js';
 // Shared materials and geometries keep the static landmarks lightweight.

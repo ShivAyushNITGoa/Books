@@ -1,4 +1,4 @@
-import * as T from '../../engine/vendor/three.module.js';
+import * as T from './assets/vendor/three.module.js';
 import {BUILDINGS,BRIDGE_START,BRIDGE_END,BRIDGE_HALF_WIDTH,bridgeHeight,heightAt} from './terrain.js';
 const wood=new T.MeshStandardMaterial({color:'#765339',roughness:1}),lightWood=new T.MeshStandardMaterial({color:'#ac8660',roughness:1}),roofMat=new T.MeshStandardMaterial({color:'#62533d',roughness:1});
 function box(parent,w,h,d,x,y,z,mat){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m;}

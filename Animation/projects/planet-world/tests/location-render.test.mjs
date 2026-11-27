@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as THREE from '../../../engine/vendor/three.module.js';
+import * as THREE from '../assets/vendor/three.module.js';
 import {LOCATIONS} from '../connected/locations.js';
 import {createLocations} from '../connected/location-render.js';
 import {DETAIL_TYPES} from '../connected/location-details.js';

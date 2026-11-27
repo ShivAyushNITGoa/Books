@@ -1,4 +1,4 @@
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../assets/vendor/three.module.js';
 import {locationsWithin} from './locations.js';
 import {heightAt} from './terrain.js';
 import {addLocationDetails} from './location-details.js';

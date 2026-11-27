@@ -1,4 +1,4 @@
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../assets/vendor/three.module.js';
 import {ISLAND,HUT,heightAt,islandPierHeight} from './terrain.js';
 const wood=new T.MeshStandardMaterial({color:'#96724f',roughness:1}),dark=new T.MeshStandardMaterial({color:'#684c38',roughness:1}),wall=new T.MeshStandardMaterial({color:'#c6b498',roughness:1}),leaf=new T.MeshStandardMaterial({color:'#80965d',roughness:1});
 function box(parent,x,y,z,w,h,d,mat){const o=new T.Mesh(new T.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);parent.add(o);return o;}

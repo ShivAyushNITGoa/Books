@@ -1,4 +1,4 @@
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../assets/vendor/three.module.js';
 import {heightAt,isRiverWater,climateAt,terrainColor,expansionBlend} from './terrain.js';
 import {hash} from '../terrain.js';
 import {nearWaystation} from './waystations.js';

@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "buildCommand": "node vercel-build.mjs",
+  "installCommand": "",
+  "outputDirectory": "output",
+  "headers": [
+    { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ]
+}

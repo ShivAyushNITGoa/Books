@@ -1,4 +1,4 @@
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../assets/vendor/three.module.js';
 import {validateAvatar} from './avatar-config.js';
 const sphere=new T.SphereGeometry(1,20,14),boxGeo=new T.BoxGeometry(1,1,1),cylinder=new T.CylinderGeometry(1,1,1,12);
 export function createExplorer(style,{label=false}={}){
