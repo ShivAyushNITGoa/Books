@@ -50,6 +50,10 @@ export function createBuilding(scene,{x,z,y,w=16,d=12,h=7,wall='white',roof='roo
  }
  // A recognisable civic symbol above the entrance; no external text assets.
  if(['school','hospital','market','library'].includes(style)){box('paper',0,5.4,front+.35,Math.min(7,w*.4),1.5,.25);if(style==='hospital'){box('red',0,5.4,front+.5,1.8,.4,.1);box('red',0,5.4,front+.5,.4,1.2,.1);}else{box(style==='school'?'blue':style==='market'?'green':'gold',0,5.4,front+.52,Math.min(5,w*.3),.6,.1);}}
+ // Merge each building's repeated boxes/roof into a small number of GPU batches.
+ // Collisions stay as separate exact descriptors; mesh transforms remain local to the building.
+ const batches=new Map();for(const mesh of [...root.children]){mesh.updateMatrix();let group=batches.get(mesh.geometry);if(!group){group=new Map();batches.set(mesh.geometry,group);}if(!group.has(mesh.material))group.set(mesh.material,[]);group.get(mesh.material).push(mesh.matrix.clone());root.remove(mesh);}
+ for(const [geometry,materials] of batches)for(const [material,matrices] of materials){const mesh=new T.InstancedMesh(geometry,material,matrices.length);matrices.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));mesh.computeBoundingSphere();root.add(mesh);}
  root.userData.building={style,label,x,z,w,d,entrance:{x,z:z+front+3}};
  return {root,colliders,info:root.userData.building};
 }
