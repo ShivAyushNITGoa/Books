@@ -1,9 +1,18 @@
 {
   "version": 2,
+  "framework": null,
   "buildCommand": "node projects/planet-world/vercel-build.mjs",
   "installCommand": "",
   "outputDirectory": "output/planet-world-vercel",
   "headers": [
-    { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }

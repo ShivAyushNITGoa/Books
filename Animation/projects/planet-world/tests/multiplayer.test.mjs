@@ -30,7 +30,7 @@ test('Vercel configuration fails closed and Redis errors do not fall back to mem
 
 test('Vercel project root serves the landing page and bundles its own API',async()=>{
  const {readFile,access}=await import('node:fs/promises');const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
- assert.equal(config.outputDirectory,'output');assert.equal(config.buildCommand,'node vercel-build.mjs');
+ assert.equal(config.framework,null);assert.equal(config.outputDirectory,'output');assert.equal(config.buildCommand,'node vercel-build.mjs');
  const landing=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.match(landing,/coast\.html\?start=river/);assert.match(landing,/atlas\.html/);
  for(const path of ['../api/world.js','../server/world-api.mjs','../assets/vendor/three.module.js','../assets/fonts/Inter.ttf','../assets/earth/surface-8k.jpg'])await access(new URL(path,import.meta.url));
  const api=await import('../api/world.js');assert.equal(typeof api.default,'function');
