@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {EXTENT,RIVER_HALF,heightAt,riverCenter,riverDistance,treePlan,canWalk} from '../terrain.js';
+test('heightfield is finite and river channel follows its winding centre',()=>{for(let x=-EXTENT;x<=EXTENT;x+=5){const z=riverCenter(x);assert.equal(riverDistance(x,z),0);assert.equal(heightAt(x,z),-1.8);assert.ok(heightAt(x,z+RIVER_HALF+20)>0);}});
+test('trees are deterministic, grounded and outside river and spawn',()=>{const a=treePlan(),b=treePlan();assert.ok(a.length>500);assert.deepEqual(a,b);for(const t of a){assert.equal(t.y,heightAt(t.x,t.z));assert.ok(riverDistance(t.x,t.z)>=RIVER_HALF+7);assert.ok(Math.hypot(t.x,t.z+38)>=16);}});
+test('movement respects banks, region boundaries and tree trunks',()=>{assert.ok(canWalk(0,-38));assert.ok(!canWalk(10,riverCenter(10)));assert.ok(!canWalk(EXTENT,0));assert.ok(!canWalk(0,-38,[{x:0,z:-38,radius:1}]));});

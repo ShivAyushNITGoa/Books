@@ -1,0 +1,3 @@
+import {WORLD_LIMIT} from './terrain.js';
+export const BOOKMARK_KEY='planet-world-bookmarks-v1';
+export function validateBookmarks(data){if(!data||data.version!==1||!Array.isArray(data.places)||data.places.length>100)throw Error('Expected version 1 and at most 100 saved places.');const ids=new Set();return{version:1,places:data.places.map(p=>{if(!p||typeof p.id!=='string'||!p.id.trim()||p.id.length>100||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.trim().length>60||!Number.isFinite(p.x)||!Number.isFinite(p.z)||Math.abs(p.x)>WORLD_LIMIT||Math.abs(p.z)>WORLD_LIMIT)throw Error('Invalid saved place.');ids.add(p.id);return{id:p.id,name:p.name.trim(),x:p.x,z:p.z};})};}

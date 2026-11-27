@@ -1,0 +1,81 @@
+import * as T from '../../../engine/vendor/three.module.js';
+import {LOCATIONS} from './locations.js';
+import {heightAt} from './terrain.js';
+
+// Twenty hand-composed clusters share lightweight geometry; none changes the terrain surface.
+export function createLocations(scene){
+ const colors={wood:'#765945',woodLight:'#a8845c',darkWood:'#493c34',stone:'#a5a69a',darkStone:'#686e68',roof:'#526c60',terracotta:'#a76450',metal:'#aab6b0',glass:'#91c4c0',soil:'#7e5b42',leaf:'#688c5c',leafLight:'#9aaf6a',flower:'#e0b86b',red:'#bb6858',cream:'#d6c6a2',water:'#6c9c9e'};
+ const mats=Object.fromEntries(Object.entries(colors).map(([k,color])=>[k,new T.MeshStandardMaterial({color,roughness:.85,flatShading:true})]));
+ const cube=new T.BoxGeometry(1,1,1),cylinder=new T.CylinderGeometry(1,1,1,10),cone=new T.ConeGeometry(1,1,8),orb=new T.IcosahedronGeometry(1,1),sphere=new T.SphereGeometry(1,16,10),signGeometry=new T.PlaneGeometry(1,1);const animations=[];
+ function make(site){const group=new T.Group();group.position.set(site.x,site.y,site.z);let objects=0;const ground=(x,z)=>heightAt(site.x+x,site.z+z)-site.y;
+  function mesh(geo,mat,x,y,z,sx,sy,sz,rot=0,parent=group,relative=true){const m=new T.Mesh(geo,mats[mat]||mat);m.position.set(x,(relative?ground(x,z):0)+y,z);m.scale.set(sx,sy,sz);m.rotation.y=rot;parent.add(m);objects++;return m;}
+  const box=(mat,x,y,z,sx,sy,sz,r=0)=>mesh(cube,mat,x,y,z,sx,sy,sz,r);
+  const cyl=(mat,x,y,z,r,h,rz=r)=>mesh(cylinder,mat,x,y,z,r,h,rz);
+  const ball=(mat,x,y,z,r,sy=r,sz=r)=>mesh(orb,mat,x,y,z,r,sy,sz);
+  function post(x,z,h=3){box('wood',x,h/2,z,.35,h,.35);}
+  function bench(x,z){box('woodLight',x,.8,z,3,.2,1);for(const dx of [-1.1,1.1])box('wood',x+dx,.4,z,.18,.8,.8);box('wood',x,1.4,z-.45,3,.9,.12);}
+  function crate(x,z){box('woodLight',x,.6,z,1.2,1.2,1.2);box('darkWood',x,.65,z-.61,1.2,.12,.06);}
+  function path(){for(let x=14;x<=60;x+=4)box('stone',x,.09,0,3.5,.2,2.7);}
+  function fence(x,z,length,alongX=true){const n=Math.round(length/4);for(let i=0;i<=n;i++){const a=-length/2+i*length/n,xx=x+(alongX?a:0),zz=z+(alongX?0:a);box('wood',xx,.75,zz,.22,1.5,.22);if(i<n)box('woodLight',xx+(alongX?length/n/2:0),.95,zz+(alongX?0:length/n/2),alongX?length/n:.12,.12,alongX?.12:length/n);}}
+  function building(x,z,w=11,d=9,h=5,wall='woodLight',roof='roof'){box('stone',x,.18,z,w+.8,.36,d+.8);box(wall,x,h/2,z,w,h,d);mesh(cone,roof,x,h+2,z,Math.max(w,d)*.82,4,Math.max(w,d)*.82,Math.PI/4);box('darkWood',x+w/2+.04,1.5,z,.13,3,2);for(const dz of [-1.1,1.1])box('cream',x+w/2+.12,1.6,z+dz,.15,3.2,.12);box('woodLight',x+w/2+1,.25,z,2,.5,3);for(const dz of [-d*.3,d*.3]){box('glass',x+w/2+.08,3,z+dz,.12,1.5,1.5);box('darkWood',x+w/2+.14,3,z+dz,.12,.12,1.6);box('darkWood',x+w/2+.14,3,z+dz,.12,1.6,.12);}box('darkStone',x-3,h+2,z+2,1,3,1);}
+  function tree(x,z,fruit=false){cyl('wood',x,2,z,.38,4);ball('leaf',x,5.4,z,2.8,2.2,2.5);ball('leafLight',x-1.1,6,z,1.6);if(fruit)for(const [dx,dy,dz] of [[1.4,5,1],[-1,5.5,1.4],[.5,6,-1.2],[-1.6,5,-.4]])ball('red',x+dx,dy,z+dz,.3);}
+  function bed(x,z,plants='leaf'){box('soil',x,.15,z,8,.3,4);for(let a=-3;a<=3;a+=2)for(let b=-1;b<=1;b+=2){cyl(plants,x+a,.5,z+b,.35,.7);ball(plants==='leaf'?'flower':'leafLight',x+a,.9,z+b,.22);}}
+  function lantern(x,z){post(x,z,2.5);box('metal',x,2.7,z,.7,.55,.7);box('cream',x,2.72,z,.48,.35,.72);box('roof',x,3.05,z,.85,.15,.85);}
+  function turbine(x,z,height=24){cyl('cream',x,height/2,z,.65,height);cyl('metal',x,height,z,1.2,2,1.2);const mastTop=new T.Group();mastTop.position.set(x,ground(x,z)+height,z);mastTop.rotation.y=Math.PI/2;group.add(mastTop);const hub=new T.Group();hub.position.z=.9;mastTop.add(hub);for(let i=0;i<3;i++){const a=i*Math.PI*2/3,blade=new T.Mesh(cube,mats.cream);blade.position.set(Math.sin(a)*5,Math.cos(a)*5,0);blade.rotation.z=-a;blade.scale.set(.55,10,.18);hub.add(blade);objects++;}const cap=new T.Mesh(orb,mats.metal);cap.scale.set(.8,.8,.8);hub.add(cap);animations.push({hub,phase:site.x*.0001+x*.07});}
+  function sign(){const x=48,z=-10;box('wood',x,1.5,z,.3,3,.3);box('darkWood',x,2.6,z,.28,1.7,6.4);const c=document.createElement('canvas');c.width=768;c.height=200;const ctx=c.getContext('2d');ctx.fillStyle='#243a31';ctx.fillRect(0,0,768,200);ctx.strokeStyle='#b9caa7';ctx.lineWidth=8;ctx.strokeRect(5,5,758,190);ctx.textAlign='center';ctx.fillStyle='#f1ead8';ctx.font='bold 45px sans-serif';ctx.fillText(site.name,384,88,700);ctx.fillStyle='#b6d5bd';ctx.font='27px sans-serif';ctx.fillText('CONNECTED LANDSCAPE',384,145,700);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const mat=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});mesh(signGeometry,mat,x+.16,2.6,z,6.1,1.5,1,Math.PI/2);}
+  path();sign();bench(35,10);lantern(29,-10);
+  if(site.type==='farm'){
+   building(0,0,13,11,6,'woodLight','terracotta');for(const z of [-30,-23,-16,16,23,30])bed(-20,z);for(const x of [-35,-27,-19]){crate(x,10);}fence(-20,-36,36);fence(-20,36,36);cyl('wood',-34,3,4,.9,6);const wheel=new T.Group();wheel.position.set(-34,ground(-34,4)+6.5,5);group.add(wheel);for(let i=0;i<4;i++){const b=new T.Mesh(cube,mats.cream);b.position.set(0,3,0);b.scale.set(.65,6,.12);const pivot=new T.Group();pivot.rotation.z=i*Math.PI/2;pivot.add(b);wheel.add(pivot);objects++;}animations.push({hub:wheel,phase:0});box('water',12,.5,-16,4,.6,2);fence(0,-34,48);
+  }else if(site.type==='garden'){
+   cyl('stone',0,.4,0,6,.8);cyl('water',0,.85,0,4.7,.18);cyl('stone',0,1.4,0,.75,2);ball('cream',0,2.8,0,.5);for(const x of [-26,-14,14,26])for(const z of [-20,20])bed(x,z,'flower');for(const z of [-30,30]){bench(-8,z);lantern(8,z);}for(const x of [-28,28])for(const z of [-30,30])tree(x,z);for(const x of [-17,-7])for(const z of [-5,5])post(x,z,4);for(const z of [-5,5])box('woodLight',-12,4,z,11,.3,.4);for(const x of [-16,-12,-8])box('woodLight',x,4.2,0,.25,.2,11);
+  }else if(site.type==='ruins'){
+   for(const x of [-9,0,9])for(const z of [-8,8]){cyl('stone',x,3,z,.9,6);cyl('cream',x,6.2,z,1.2,.4);}box('stone',0,6.6,-8,20,.8,1.5);box('stone',-4.5,6.6,8,11,.8,1.5);for(const [x,z] of [[-25,-18],[-22,-15],[-20,17],[18,16],[21,18],[-6,22]])box('darkStone',x,.5,z,3,1,2,.2);for(const x of [-26,-22,-18])box('stone',x,.3,0,3,.6,13);tree(-32,23);tree(-32,-23);
+  }else if(site.type==='camp'){
+   cyl('darkStone',0,.15,0,4,.3);for(let i=0;i<12;i++){const a=i*Math.PI/6;ball('stone',Math.cos(a)*3,.5,Math.sin(a)*3,.6,.4,.6);}for(const a of [-.6,.6])box('wood',0,.5,0,3.5,.45,.45,a);ball('terracotta',0,1.1,0,.7,1.2,.7);for(const [x,z] of [[-17,-14],[-17,14],[5,-20]]){mesh(cone,'cream',x,2,z,6,4,5,Math.PI/4);box('darkWood',x+4.2,1,z,.15,2,1.5);}bench(12,14);bench(12,-14);for(const [x,z] of [[-28,-26],[-30,25],[-13,30],[5,30],[8,-31]])tree(x,z);crate(-26,3);crate(-24,4);
+  }else if(site.type==='observatory'){
+   cyl('stone',0,3,0,7,6);mesh(sphere,'roof',0,6,0,7,3.5,7);box('darkWood',7.05,2,0,.15,4,2.4);for(const z of [-4,4])box('glass',7.07,4,z,.12,1.5,1.5);cyl('metal',-19,2,9,.4,4);const telescope=box('darkStone',-19,4.2,9,1.8,1.8,8,.4);telescope.rotation.x=-.35;box('metal',-19,4.2,13,2.2,2.2,.6,.4);for(const z of [-16,16])lantern(15,z);crate(-16,-14);
+  }else if(site.type==='windfarm'){
+   turbine(0,0);turbine(-28,-25,28);turbine(-26,26,27);building(16,-27,9,7,4,'stone','roof');for(const x of [-32,-24,-16,-8,0,8,16])box('metal',x,.25,38,5,.5,2);fence(-8,-39,60);
+  }else if(site.type==='orchard'){
+   building(0,0,10,8,4,'woodLight','roof');for(const x of [-33,-21,-9,9,21])for(const z of [-27,27])tree(x,z,true);for(const x of [-26,-22,-18])crate(x,3);for(const z of [-8,-4,0,4,8]){box('wood',20,1,z,4,.18,3);ball('red',20,1.5,z,.45);}fence(-5,-36,60);fence(-5,36,60);
+  }else if(site.type==='quarry'){
+   for(const x of [-8,0,8])for(const z of [-7,0,7])box('stone',x,1,z,6,2,6);for(const x of [-26,-17,-8,1,10])box('darkStone',x,.65,-24,6,1.3,4);post(-20,16,8);post(-8,16,8);box('wood',-14,8,16,13,.45,.45);cyl('metal',-14,6.5,16,1.3,.4);box('metal',-14,4,16,.1,5,.1);box('stone',-14,1.2,16,4,2.4,3);crate(14,-18);crate(17,-18);
+  }else if(site.type==='research'){
+   building(0,0,14,10,5,'cream','roof');for(const x of [-22,-18,-14])box('wood',x,.5,15,4,1,12);for(const x of [-24,-16])for(const z of [10,20])post(x,z,1);for(const x of [-25,-20,-15]){cyl('metal',x,.7,-15,.8,1.4);box('glass',x,1.6,-15,.5,.4,.5);}box('woodLight',-18,1.2,0,6,.2,3);for(const x of [-20,-16])box('metal',x,1.5,0,.5,.4,.6);lantern(12,14);
+  }else if(site.type==='monastery'){
+   for(const x of [-5,5])for(const z of [-5,5])post(x,z,5);mesh(cone,'terracotta',0,6.5,0,10,3,10,Math.PI/4);cyl('stone',0,.4,0,7,.8);for(const z of [-8,8]){post(23,z,5);box('terracotta',23,5.2,z,1.2,.4,2);}box('wood',23,4.8,0,.5,.4,17);for(const x of [-24,-12,12,24])for(const z of [-25,25])bed(x,z,'flower');for(const z of [-17,17]){lantern(10,z);bench(-20,z);}for(const z of [-34,34])tree(-30,z);
+  }else if(site.type==='market'){
+   // Central fountain, produce stalls, cloth awnings and a market storehouse.
+   cyl('stone',0,.35,0,5,.7);cyl('water',0,.75,0,4.1,.15);cyl('stone',0,1.5,0,.7,2);ball('cream',0,2.9,0,.55);
+   building(-24,0,12,10,5,'cream','terracotta');for(const z of [-26,-17,17,26]){for(const x of [4,12])post(x,z,3);box('woodLight',8,1.1,z,8,.3,4);box('roof',8,3.2,z,9,.3,5);for(const x of [5,7,9,11]){crate(x,z);ball((x+z)%3?'red':'flower',x,1.8,z,.35);}}for(const z of [-33,33]){bench(-8,z);lantern(16,z);}fence(-9,-36,30);
+  }else if(site.type==='mill'){
+   // Water is nearby; the raised channel and wheel are decorative rather than fluid simulation.
+   building(0,0,13,11,6,'woodLight','roof');const wheelRoot=new T.Group();wheelRoot.position.set(-2,ground(-2,8)+4,8);group.add(wheelRoot);for(let i=0;i<8;i++){const a=i*Math.PI/4,pivot=new T.Group();pivot.rotation.z=a;const spoke=new T.Mesh(cube,mats.darkWood);spoke.position.y=2;spoke.scale.set(.3,4,.3);pivot.add(spoke);const paddle=new T.Mesh(cube,mats.woodLight);paddle.position.y=4;paddle.scale.set(2,.55,.8);pivot.add(paddle);wheelRoot.add(pivot);objects+=2;}animations.push({hub:wheelRoot,phase:0});box('water',-10,.3,11,25,.3,4);box('wood',-10,.55,8.8,25,.65,.25);box('wood',-10,.55,13.2,25,.65,.25);for(const x of [-20,-16,-12]){cyl('cream',x,.65,-14,.8,1.3);crate(x,-17);}fence(-10,-25,45);tree(-32,25);
+  }else if(site.type==='vineyard'){
+   building(0,0,14,10,5,'terracotta','roof');for(const z of [-30,-22,-14,14,22,30]){for(const x of [-36,-28,-20,-12]){post(x,z,2.4);box('woodLight',x+4,1.8,z,8,.15,.15);ball('leaf',x+3,1.5,z,2,.7,.65);ball('red',x+3,1.2,z,.3);} }for(const z of [-5,-1,3,7]){cyl('wood',-21,1,z,1,2);box('metal',-21,1,z,2.1,.1,.1);}fence(-23,-35,36);fence(-23,35,36);
+  }else if(site.type==='railway'){
+   // A static historic train, with platform, wheels, lamps and parallel rails.
+   for(const z of [-4,4])box('metal',0,.35,z,74,.3,.25);for(const x of Array.from({length:19},(_,i)=>-36+i*4))box('wood',x,.15,0,1,.3,10);
+   box('darkStone',0,2.5,0,13,4,7);cyl('darkStone',-5,3,0,3,8,3);box('roof',3,5,0,8,.5,7);box('glass',6.55,3.7,0,.12,2,3);cyl('metal',-5,5.5,0,.65,3);for(const x of [-5,0,5])for(const z of [-3.7,3.7]){const w=cyl('darkWood',x,1,z,1.2,.4);w.rotation.x=Math.PI/2;}for(const x of [-24,20]){box('woodLight',x,2.2,0,12,3.7,6);box('roof',x,4.3,0,13,.5,7);for(const dz of [-3.05,3.05])for(const dx of [-3,3])box('glass',x+dx,2.8,dz,2,1.2,.12);for(const dx of [-4,4])for(const dz of [-3.5,3.5]){const w=cyl('darkWood',x+dx,1,dz,.9,.4);w.rotation.x=Math.PI/2;}}
+   box('stone',-4,.7,-15,75,1.4,12);for(const x of [-30,-10,10,30]){bench(x,-16);lantern(x,-19);}building(-30,25,10,8,4,'cream','roof');
+  }else if(site.type==='amphitheatre'){
+   cyl('stone',0,.3,0,9,.6);box('wood',-13,.6,0,10,1.2,17);for(const z of [-8,8]){cyl('stone',-17,3,z,.65,6);ball('cream',-17,6.3,z,.5);}for(let ring=0;ring<4;ring++){const radius=15+ring*5;for(let i=-4;i<=4;i++){const a=i*Math.PI/12,x=Math.cos(a)*radius,z=Math.sin(a)*radius;box('stone',x,ring*.38+.35,z,4.2,.7,3.4,-a);}}for(const z of [-28,28]){lantern(10,z);tree(-25,z);}
+  }else if(site.type==='pottery'){
+   building(0,0,12,10,5,'terracotta','roof');for(const z of [-18,18]){cyl('terracotta',-20,2,z,4,4);mesh(cone,'darkStone',-20,5,z,4,2,4);box('darkWood',-15.95,1.2,z,.12,2,2);for(const dx of [-5,0,5])for(const dz of [-4,0,4]){cyl('terracotta',dx,0.55,z+dz,.45,1.1);cyl('darkStone',dx,1.12,z+dz,.36,.06);}}
+   for(const z of [-30,30]){post(14,z,3);post(24,z,3);box('woodLight',19,2,z,10,.3,2);for(const x of [15,17,19,21,23])cyl('terracotta',x,2.55,z,.4,1);}crate(-30,0);bench(16,-12);
+  }else if(site.type==='glasshouse'){
+   const glassMat=new T.MeshStandardMaterial({color:'#a7d9d0',transparent:true,opacity:.42,roughness:.28,side:T.DoubleSide,depthWrite:false});
+   for(const z of [-9,9])for(const x of [-14,-7,0,7,14])post(x,z,6);for(const z of [-9,9])box('metal',0,6,z,29,.25,.25);for(const x of [-14,14])box('metal',x,6,0,.25,.25,18);for(const z of [-9,9])mesh(cube,glassMat,0,3,z,28,5.8,.12);for(const x of [-14,14])mesh(cube,glassMat,x,3,0,.12,5.8,18);mesh(cube,glassMat,0,6.2,0,28,.2,18);for(const z of [-5,0,5])for(const x of [-9,0,9])bed(x,z,'leaf');for(const z of [-24,24]){bed(-10,z,'flower');bed(2,z,'flower');}box('water',-27,.55,0,5,.7,3);crate(19,-17);
+  }else if(site.type==='birdhide'){
+   // A dry-ground viewing platform close to water, no claim of climbing or wildlife AI.
+   for(const x of [-7,7])for(const z of [-6,6])post(x,z,5);box('woodLight',0,2.8,0,16,.5,14);box('roof',0,6,0,18,.5,16);for(const z of [-6,6])box('wood',0,4,z,15,.3,.3);bench(-1,-3);box('metal',4,4,3,2,.5,.8);cyl('metal',4,3,3,.2,2);for(const x of [-29,-23,-17]){box('woodLight',x,.3,12,5,.6,4);post(x,10,1);post(x,14,1);}for(const z of [-25,25]){tree(-27,z);lantern(14,z);}
+  }else if(site.type==='weather'){
+   building(0,0,10,8,4,'cream','roof');for(const x of [-24,-20])for(const z of [-5,5])post(x,z,12);for(const z of [-5,5])for(const h of [3,6,9,12])box('metal',-22,h,z,5,.2,.2);box('metal',-22,12,0,5,.3,12);
+   const vane=new T.Group();vane.position.set(-22,ground(-22,0)+13,0);group.add(vane);for(let i=0;i<3;i++){const a=i*Math.PI*2/3,pivot=new T.Group();pivot.rotation.z=a;const b=new T.Mesh(cube,mats.cream);b.position.y=2;b.scale.set(.4,4,.15);pivot.add(b);vane.add(pivot);objects++;}animations.push({hub:vane,phase:1});for(const z of [-23,-17,-11,11,17,23]){cyl('metal',10,1,z,.22,2);ball('cream',10,2.2,z,.6);}
+  }else if(site.type==='plaza'){
+   for(let x=-24;x<=24;x+=6)for(let z=-24;z<=24;z+=6)box('stone',x,.08,z,5.8,.16,5.8);cyl('cream',0,.45,0,7,.9);cyl('water',0,.94,0,5.7,.12);cyl('stone',0,2,0,.9,3);ball('cream',0,3.8,0,.8);for(const z of [-31,31])for(const x of [-25,-15,-5,5,15,25]){cyl('stone',x,2.8,z,.6,5.6);cyl('cream',x,5.8,z,1,.35);}for(const z of [-20,20]){bench(10,z);lantern(20,z);bed(-15,z,'flower');}for(const z of [-36,36])tree(-33,z);
+  }
+  group.visible=false;scene.add(group);return {site,group,objects};
+ }
+ const items=LOCATIONS.map(make);return {update(x,z){for(const {site,group} of items)group.visible=Math.abs(site.x-x)<1500&&Math.abs(site.z-z)<1500;},tick(time){for(const {hub,phase} of animations)hub.rotation.z=time*.45+phase;},counts(){return items.map(i=>({id:i.site.id,objects:i.objects}));}};
+}
