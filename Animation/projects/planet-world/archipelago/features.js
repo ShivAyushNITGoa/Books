@@ -1,5 +1,6 @@
 import * as T from '../assets/vendor/three.module.js';
 import {ISLANDS,heightAt,islandInfluence,noise} from './world.js';
+import {DOCKS} from './terrain.js';
 const cube=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(1,1,6),cyl=new T.CylinderGeometry(1,1,1,8),ball=new T.IcosahedronGeometry(1,1);
 const palette={wall:'#d2c2a4',white:'#e6e1d0',dark:'#35443d',roof:'#894f44',timber:'#705b46',glass:'#87aeb3',road:'#a9a79a',stone:'#898c7b',rust:'#a65d44',sand:'#ccaa75',green:'#668b5c',snow:'#e4efed',metal:'#7b8991',blue:'#4f7880',red:'#ca7858',gold:'#d5b677',lava:'#f58439'};
 const materials=Object.fromEntries(Object.entries(palette).map(([k,color])=>[k,new T.MeshStandardMaterial({color,roughness:.9,flatShading:true})]));
@@ -10,16 +11,28 @@ export function createIslandFeatures(scene){
   function part(geom,mat,x,z,y,w,h,d,rotation=0){const m=new T.Mesh(geom,materials[mat]);m.position.set(island.x+x,at(x,z)+y,island.z+z);m.scale.set(w,h,d);m.rotation.y=rotation;g.add(m);return m;}
   const box=(m,x,z,y,w,h,d,r=0)=>part(cube,m,x,z,y,w,h,d,r);
   const column=(m,x,z,y,r,h)=>part(cyl,m,x,z,y,r,h,r);
-  function road(x,z,w,d){box('road',x,z,.13,w,.22,d);}
-  function house(x,z,w=16,d=12,h=8,wall='wall',roof='roof'){box(wall,x,z,h/2,w,h,d);part(cone,roof,x,z,h+2,w*.8,4,d*.8,Math.PI/4);box('dark',x,z+d/2+.07,2.2,2.3,4.4,.18);for(const side of [-1,1]){box('glass',x+side*w*.28,z+d/2+.08,h*.6,2.4,2,.18);box('dark',x+side*w*.28,z+d/2+.19,h*.6,.12,2,.15);}colliders.push({x:island.x+x,z:island.z+z,radius:Math.min(w,d)*.48});}
+  const roadMaterial={erangel:'road',miramar:'sand',sanhok:'stone',vikendi:'road',taego:'sand',rondo:'stone',deston:'dark',paramo:'stone',karakin:'sand',haven:'dark',livik:'stone',nusa:'sand',aftermath:'stone'}[island.id];
+  function road(x,z,w,d){box(roadMaterial,x,z,.13,w,.22,d);}
+  function house(x,z,w=16,d=12,h=8,wall='wall',roof='roof'){
+   box(wall,x,z,h/2,w,h,d);part(cone,roof,x,z,h+2,w*.8,4,d*.8,Math.PI/4);
+   box('timber',x,z+d/2+.09,2.2,3,4.6,.22);box('dark',x,z+d/2+.22,2.2,2.35,4.1,.13);box('gold',x+.8,z+d/2+.3,2,.18,.18,.12);
+   box('stone',x,z+d/2+1,.15,4,.3,2);box('timber',x,z+d/2+.32,4.8,3.8,.25,.55);
+   for(const side of [-1,1]){const wx=x+side*w*.28;box('timber',wx,z+d/2+.1,h*.6,2.9,2.5,.2);box('glass',wx,z+d/2+.23,h*.6,2.4,2,.1);box('white',wx,z+d/2+.3,h*.6,.1,2,.1);box('white',wx,z+d/2+.3,h*.6,2.4,.1,.1);box('timber',wx,z+d/2+.4,h*.6-1.35,3.2,.18,.7);}
+   box('timber',x,z,h,w+.3,.3,d+.3);if(island.id==='erangel'||island.id==='vikendi'){box('stone',x+w*.25,z-d*.25,h+3,1.8,5,1.8);box('dark',x+w*.25,z-d*.25,h+5.5,2,.3,2);}
+   colliders.push({x:island.x+x,z:island.z+z,radius:Math.min(w,d)*.48});
+  }
   function crate(x,z,m='timber'){box(m,x,z,.7,1.4,1.4,1.4);}
   function wall(x,z,w,h,d,m='stone'){box(m,x,z,h/2,w,h,d);}
-  function treeRow(){const kinds=island.id==='vikendi'?'pine':island.id==='sanhok'?'tropical':island.id==='miramar'||island.id==='karakin'?'dry':'forest';const count=kinds==='dry'?70:240,positions=[];
-   for(let i=0;i<count*3&&positions.length<count;i++){const a=noise(i*.7,island.x*.02)*Math.PI*2,r=170+noise(i*.43,island.z*.02)*Math.min(island.rx,island.rz)*.72,x=Math.cos(a)*r,z=Math.sin(a)*r;if(islandInfluence(island,island.x+x,island.z+z)>.85)continue;const y=at(x,z);if(y<5)continue;positions.push({x:island.x+x,z:island.z+z,y,h:7+noise(i*.3,91)*9});}
-   const trunk=new T.InstancedMesh(cyl,materials.timber,positions.length),leaves=new T.InstancedMesh(kinds==='pine'?cone:ball,materials[kinds==='pine'?'dark':kinds==='dry'?'green':'green'],positions.length),o=new T.Object3D();
-   positions.forEach((p,i)=>{o.position.set(p.x,p.y+p.h*.35,p.z);o.scale.set(kinds==='dry'?.4:.6,p.h*.7,kinds==='dry'?.4:.6);o.rotation.set(0,0,0);o.updateMatrix();trunk.setMatrixAt(i,o.matrix);o.position.y=p.y+p.h*.8;o.scale.set(p.h*.3,p.h*(kinds==='pine'?.65:.3),p.h*.3);o.updateMatrix();leaves.setMatrixAt(i,o.matrix);});trunk.computeBoundingSphere();leaves.computeBoundingSphere();g.add(trunk,leaves);
+  function treeRow(){const kinds=(island.id==='vikendi'||island.id==='livik')?'pine':(island.id==='sanhok'||island.id==='nusa')?'tropical':island.id==='miramar'||island.id==='karakin'?'dry':'forest';const count=kinds==='dry'?240:kinds==='tropical'?1000:650,positions=[];
+   for(let i=0;i<count*3&&positions.length<count;i++){const a=noise(i*.7,island.x*.02)*Math.PI*2,r=170+noise(i*.43,island.z*.02)*Math.min(island.rx,island.rz)*.72,x=Math.cos(a)*r,z=Math.sin(a)*r;if(islandInfluence(island,island.x+x,island.z+z)>.85||Math.hypot(x+400,z+120)<90||Math.hypot(x-400,z-120)<90||Math.abs(x)<18&&z>0)continue;const y=at(x,z);if(y<5)continue;positions.push({x:island.x+x,z:island.z+z,y,h:7+noise(i*.3,91)*9});colliders.push({x:island.x+x,z:island.z+z,radius:.7});}
+   const trunk=new T.InstancedMesh(cyl,materials.timber,positions.length),leaves=new T.InstancedMesh(kinds==='pine'||kinds==='tropical'||kinds==='dry'?cone:ball,materials[kinds==='pine'?'dark':'green'],positions.length),o=new T.Object3D();trunk.userData.forestIsland=island.id;leaves.userData.forestIsland=island.id;
+   positions.forEach((p,i)=>{o.position.set(p.x,p.y+p.h*.35,p.z);o.scale.set(kinds==='dry'?.4:.6,p.h*.7,kinds==='dry'?.4:.6);o.rotation.set(0,0,0);o.updateMatrix();trunk.setMatrixAt(i,o.matrix);o.position.y=p.y+p.h*.8;o.scale.set(p.h*(kinds==='tropical'?.48:kinds==='dry'?.16:.3),p.h*(kinds==='pine'?.65:kinds==='tropical'?.18:kinds==='dry'?.5:.3),p.h*(kinds==='tropical'?.48:kinds==='dry'?.16:.3));o.updateMatrix();leaves.setMatrixAt(i,o.matrix);});trunk.computeBoundingSphere();leaves.computeBoundingSphere();g.add(trunk,leaves);
   }
   road(0,65,17,160);road(0,0,190,14);
+  if(['erangel','vikendi','deston','haven','aftermath'].includes(island.id))for(let zz=5;zz<140;zz+=20)box('white',0,zz,.27,.3,.06,8);
+  for(const zz of [25,80,125])for(const xx of [-11,11]){column('dark',xx,zz,2.2,.12,4.4);box('gold',xx,zz,4.5,.7,.7,.7);}
+  for(const xx of [-25,25]){box('timber',xx,95,.6,3,.2,1);for(const dx of [-1,1])box('timber',xx+dx,95,.3,.2,.6,.8);}
+
   switch(island.id){
    case 'erangel': // village square, church and farm sheds
     house(0,-25,23,17,10,'wall','roof');for(const [x,z] of [[-70,-35],[-42,30],[42,35],[73,-35]])house(x,z,15,12,7,'white','roof');
@@ -40,9 +53,48 @@ export function createIslandFeatures(scene){
     for(let j=0;j<16;j++){const a=j*Math.PI/8,x=-260+Math.cos(a)*145,z=-180+Math.sin(a)*145;column('dark',x,z,2,4,4);part(ball,j%2?'lava':'rust',x,z,5,3,2,3);}for(const [x,z] of [[0,0],[-42,25],[42,25]])house(x,z,15,12,6,'stone','metal');for(const x of [-18,18]){column('metal',x,48,5,.5,10);box('red',x,48,10,3,1,1);}break;
    case 'karakin': // fortified ochre citadel with towers
     wall(0,-38,70,9,3,'sand');wall(-35,-10,3,9,56,'sand');wall(35,-10,3,9,56,'sand');for(const x of [-35,35])for(const z of [-38,18]){wall(x,z,9,17,9,'sand');box('gold',x,z,17,11,1,11);}house(0,-8,24,17,7,'sand','red');for(const x of [-14,14])crate(x,35);break;
+   case 'livik': // northern cabins and a stone waterfall overlook
+    for(const [x,z] of [[0,-25],[-45,-10],[45,-10],[-42,40],[42,40]])house(x,z,17,12,7,'timber','dark');
+    wall(-65,-50,24,18,3,'stone');box('blue',-65,-47,8,18,16,.4);box('white',-65,-46.6,2,20,1,1);for(const xx of [-78,-52])column('stone',xx,-45,9,2,18);break;
+   case 'nusa': // resort cottages, palm-lined square and observation wheel
+    for(const [x,z] of [[-55,-30],[-20,-35],[20,-35],[55,-30]])house(x,z,16,12,7,'white',x<0?'blue':'red');
+    part(new T.TorusGeometry(16,.45,8,48),'metal',0,-5,18,1,1,1);for(let j=0;j<12;j++){const a=j*Math.PI/6;box('gold',Math.sin(a)*16,-5,18+Math.cos(a)*16,2.4,2.4,2.4);const spoke=box('metal',0,-5,18,.5,32,.5);spoke.rotation.z=a;}
+    for(const xx of [-12,12])wall(xx,-5,2,25,2,'metal');break;
+   case 'aftermath': // broken settlement and rescue tower
+    house(-50,-25,18,13,7,'stone','rust');house(45,25,18,13,7,'stone','dark');wall(0,-25,30,4,3,'stone');wall(-14,-32,3,10,18,'stone');wall(14,-32,3,7,18,'stone');
+    for(const xx of [-9,9])for(const zz of [-55,-42])wall(xx,zz,2,25,2,'metal');box('red',0,-48,25,22,2,17);for(const xx of [-65,-45,45,65])crate(xx,60,'rust');break;
    case 'haven': // industrial loading yard, cranes and smokestacks
     for(const x of [-52,0,52]){box('metal',x,-25,8,30,16,22);box('dark',x,-13.9,5,10,10,.2);for(const z of [25,36,47])box(x===0?'red':'blue',x,z,2,22,4,8);}for(const x of [-65,65]){column('rust',x,-60,16,3,32);box('metal',x,-60,33,7,2,7);}for(const x of [-80,80]){wall(x,65,2,25,2,'metal');box('gold',x+(x<0?17:-17),65,24,36,2,2);box('metal',x+(x<0?34:-34),65,15,.5,18,.5);}break;
   }
+  // Secondary destinations sit away from the central landmark, giving each
+  // island a reason to explore beyond its village square.
+  const huts={erangel:['white','roof'],miramar:['sand','red'],sanhok:['timber','green'],vikendi:['timber','dark'],taego:['white','dark'],rondo:['white','roof'],deston:['metal','blue'],paramo:['stone','metal'],karakin:['sand','sand'],haven:['metal','rust'],livik:['timber','dark'],nusa:['white','blue'],aftermath:['stone','rust']};
+  const [walls,roof]=huts[island.id];
+  for(const [sx,sz] of [[-400,-120],[400,120]]){house(sx,sz,19,13,8,walls,roof);house(sx+30,sz+20,12,10,6,walls,roof);for(const xx of [-8,0,8])crate(sx+xx,sz+24,island.id==='haven'?'blue':'timber');}
+  if(island.id==='miramar'||island.id==='karakin'){for(const [sx,sz] of [[-400,-150],[400,90]]){column('sand',sx,sz,8,5,16);part(cone,'roof',sx,sz,18,7,4,7);}}
+  if(island.id==='vikendi'){for(const [sx,sz] of [[-400,-150],[400,90]]){column('timber',sx,sz,10,2,20);part(cone,'snow',sx,sz,21,5,6,5);}}
+  if(island.id==='sanhok'||island.id==='rondo'){for(const [sx,sz] of [[-400,-150],[400,90]]){for(const dx of [-9,9])column('red',sx+dx,sz,5,1,10);box('dark',sx,sz,10,24,1,4);}}
+  if(island.id==='deston'||island.id==='haven'){for(const [sx,sz] of [[-400,-150],[400,90]]){column('metal',sx,sz,16,2,32);box('gold',sx+12,sz,32,26,1,2);}}
+  if(island.id==='erangel'||island.id==='taego'){for(const [sx,sz] of [[-400,-150],[400,90]])for(let row=0;row<5;row++)box(row%2?'gold':'green',sx,sz+row*6,.2,35,.3,4);}
+  if(island.id==='paramo'){for(const [sx,sz] of [[-400,-150],[400,90]]){column('metal',sx,sz,7,1,14);box('red',sx,sz,15,4,2,4);}}
+  // Hand-composed secondary structures for each region.
+  switch(island.id){
+   case 'erangel': column('white',-435,-145,12,4,24);part(cone,'roof',-435,-145,26,6,5,6);box('timber',-435,-151,17,1,18,1);box('timber',-435,-151,17,18,1,1);break;
+   case 'miramar': for(const dx of [-5,5])for(const dz of [-5,5])column('timber',-430+dx,-145+dz,8,.6,16);column('blue',-430,-145,17,7,5);break;
+   case 'sanhok': for(const dx of [-12,12])for(const dz of [-7,7])column('timber',-430+dx,-145+dz,4,.8,8);box('timber',-430,-145,8,28,1,18);part(cone,'green',-430,-145,14,22,8,15,Math.PI/4);break;
+   case 'vikendi': column('stone',-435,-145,6,8,12);part(ball,'snow',-435,-145,14,8,6,8);break;
+   case 'taego': column('timber',-430,-150,7,1,14);box('dark',-430,-150,13,14,1,4);box('red',-430,-150,7,1,12,2);break;
+   case 'rondo': for(const dx of [-16,16])column('red',-430+dx,-145,7,1.4,14);box('dark',-430,-145,14,40,2,5);box('gold',-430,-145,16,45,1,6);break;
+   case 'deston': box('metal',-435,-145,18,16,36,18);for(let y=5;y<34;y+=6)box('glass',-435,-135.9,y,13,3,.2);break;
+   case 'paramo': column('dark',-435,-145,3,12,6);part(ball,'lava',-435,-145,6,8,2,8);break;
+   case 'karakin': for(const dx of [-16,16])column('sand',-430+dx,-145,8,4,16);wall(-430,-145,32,7,3,'sand');break;
+   case 'livik': column('stone',-430,-145,7,5,14);part(cone,'dark',-430,-145,16,7,5,7);break;
+   case 'nusa': for(const dx of [-9,9])column('white',-430+dx,-145,6,1,12);box('blue',-430,-145,12,24,1,4);break;
+   case 'aftermath': wall(-430,-145,28,8,3,'stone');wall(-442,-137,3,14,16,'rust');break;
+   case 'haven': for(const dx of [-12,12])column('rust',-430+dx,-145,12,3,24);box('metal',-430,-145,2,28,4,18);break;
+  }
+  // Paths follow the heightfield and link the settlement to its one sea pier.
+  const dock=DOCKS[island.id];for(let z=145;z<dock.landZ-island.z;z+=10){const xx=0,zz=island.z+z,h=heightAt(island.x,zz);if(h<2)break;const path=new T.Mesh(cube,materials[roadMaterial]);path.position.set(island.x,h+.1,zz);path.scale.set(8,.18,10.5);g.add(path);}
   treeRow();
  }
  return {colliders,groups};

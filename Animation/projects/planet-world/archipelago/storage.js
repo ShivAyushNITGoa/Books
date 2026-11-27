@@ -1,0 +1,6 @@
+import {LIMIT,isInside} from './world.js';
+import {canWalk,dockAt,heightAt} from './terrain.js';
+export const OBJECT_KEY='planet-world-archipelago-objects-v1';
+export const PLACE_KEY='planet-world-archipelago-places-v1';
+export function validateObjects(d){if(!d||d.version!==1||!Array.isArray(d.objects)||d.objects.length>120)throw Error('Expected at most 120 objects.');const ids=new Set();return {version:1,objects:d.objects.map(o=>{if(!o||typeof o.id!=='string'||!o.id.trim()||o.id.length>100||ids.has(o.id)||!['palm','rock','bench','lantern'].includes(o.type)||!Number.isFinite(o.x)||!Number.isFinite(o.z)||!canWalk(o.x,o.z)||dockAt(o.x,o.z)||heightAt(o.x,o.z)<=1||!Number.isFinite(o.rotation??0)||(o.rotation??0)<0||(o.rotation??0)>=360)throw Error('Invalid object.');ids.add(o.id);return {id:o.id,type:o.type,x:o.x,z:o.z,rotation:o.rotation??0};})};}
+export function validatePlaces(data){if(!Array.isArray(data)||data.length>100)throw Error('Expected at most 100 places.');const ids=new Set();return data.map(p=>{if(!p||typeof p.id!=='string'||!p.id.trim()||p.id.length>100||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.trim().length>60||!isInside(p.x,p.z))throw Error('Invalid archipelago place.');ids.add(p.id);return {id:p.id,name:p.name.trim(),x:p.x,z:p.z};});}

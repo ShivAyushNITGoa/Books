@@ -4,8 +4,8 @@ import * as T from '../assets/vendor/three.module.js';
 import {ISLANDS,LIMIT,START,heightAt,islandAt,isWater,isInside,noise} from '../archipelago/world.js';
 import {createIslandFeatures} from '../archipelago/features.js';
 
-test('the compact prototype contains ten distinct PC map-inspired islands',()=>{
- assert.deepEqual(ISLANDS.map(i=>i.name).sort(),['Deston','Erangel','Haven','Karakin','Miramar','Paramo','Rondo','Sanhok','Taego','Vikendi'].sort());
+test('the compact prototype contains PC and mobile battle royale map-inspired islands',()=>{
+ assert.deepEqual(ISLANDS.map(i=>i.name).sort(),['Deston','Erangel','Haven','Karakin','Miramar','Paramo','Rondo','Sanhok','Taego','Vikendi','Livik','Nusa','Aftermath'].sort());
  assert.equal(new Set(ISLANDS.map(i=>i.id)).size,ISLANDS.length);
  assert.equal(new Set(ISLANDS.map(i=>i.feature)).size,ISLANDS.length);
  for(const island of ISLANDS){assert.equal(islandAt(island.x,island.z),island);assert.ok(heightAt(island.x,island.z)>0);assert.ok(isInside(island.x,island.z));}
@@ -46,4 +46,11 @@ test('the sampled ocean forms one connected body around the islands',()=>{
  assert.ok(water[0]);seen[0]=1;queue.push(0);
  for(let head=0;head<queue.length;head++){const i=queue[head],x=i%n,z=Math.floor(i/n);for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,nz=z+dz;if(nx<0||nz<0||nx>=n||nz>=n)continue;const j=nz*n+nx;if(water[j]&&!seen[j]){seen[j]=1;queue.push(j);}}}
  assert.equal(queue.length,water.reduce((sum,v)=>sum+v,0));
+});
+
+test('every island has a walkable pier and a safe sea route to Erangel',async()=>{
+ const {DOCKS,canSail,canWalk}=await import('../archipelago/terrain.js');
+ const {sailingRoute,segmentClear,walkingRoute}=await import('../archipelago/navigation.js');
+ const {colliders}=createIslandFeatures(new T.Scene());
+ for(const i of ISLANDS){const dock=DOCKS[i.id],village={x:i.x,z:i.z+105};assert.ok(canSail(dock.x,dock.z),i.id);assert.ok(canWalk(dock.x,dock.z,colliders),i.id);assert.ok(canWalk(village.x,village.z,colliders),i.id);assert.ok(walkingRoute(village,dock,colliders),`${i.id} pier walk`);if(i.id==='erangel')continue;const path=sailingRoute(DOCKS.erangel,dock);assert.ok(path,`${i.id} sea route`);let p=DOCKS.erangel;for(const q of path){assert.ok(segmentClear(p,q,canSail,5),`${i.id} route clearance`);p=q;}assert.equal(p.x,dock.x);assert.equal(p.z,dock.z);}
 });

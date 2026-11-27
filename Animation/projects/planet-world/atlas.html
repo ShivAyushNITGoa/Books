@@ -17,8 +17,8 @@
     <aside class="sidebar"><div class="side-scroll">
       <div class="side-title"><div><div class="eyebrow">THE WORLD ATLAS <span class="faint">/ 01</span></div><h2>Places to build</h2></div><span class="count" id="count">00</span></div>
       <p class="intro">Every great world starts somewhere. Mark locations on your planet to plan what comes next.</p>
-      <a class="region-link" href="./coast.html?start=river"><span class="region-link-icon">↗</span><span><small>CONNECTED SURFACE</small><b>Start at the river basin</b><em>Forest, bridge &amp; village · Walk to the coast</em></span><span class="region-link-arrow">→</span></a>
-      <a class="region-link coast-link" href="./coast.html"><span class="region-link-icon">≈</span><span><small>CONNECTED SURFACE · NEW</small><b>Explore river to coast</b><em>One landscape · Village, mountains &amp; harbour</em></span><span class="region-link-arrow">→</span></a>
+      <a class="region-link" href="./legacy-coast.html?start=river"><span class="region-link-icon">↗</span><span><small>LEGACY SURFACE</small><b>Visit the previous river world</b><em>Forest, bridge &amp; village · Original saves</em></span><span class="region-link-arrow">→</span></a>
+      <a class="region-link coast-link" href="./coast.html"><span class="region-link-icon">≈</span><span><small>CONNECTED SURFACE · NEW</small><b>Explore the archipelago</b><em>Thirteen islands · One continuous sea</em></span><span class="region-link-arrow">→</span></a>
       <a class="region-link solar-link" href="./solar.html"><span class="region-link-icon">✦</span><span><small>BEYOND THE PLANET</small><b>Explore the solar system</b><em>Eight planets · Illustrated scale</em></span><span class="region-link-arrow">→</span></a>
       <div class="section-head"><span>YOUR LOCATIONS</span><span id="place-count"></span></div>
       <div id="places" class="places"></div>
@@ -35,7 +35,7 @@
       <label class="setting"><span><b>Rotate planet</b><small>Slow orbital drift</small></span><input type="checkbox" id="rotate"></label>
       <div class="divider"></div><div class="section-head"><span>YOUR WORLD DATA</span></div>
       <p class="data-note">Saved in this browser. Export a copy to keep or move your atlas.</p><div class="data-actions"><button id="export">↓ &nbsp; Export JSON</button><button id="import">↑ &nbsp; Import JSON</button><input id="file" type="file" accept="application/json,.json" hidden></div><p id="message" class="message" role="status"></p>
-      <div class="section-head"><span>FULL-WORLD BACKUP</span></div><p class="data-note">Back up the atlas, both regions’ objects and settings, and saved places. Import replaces all six datasets; close other world tabs first.</p><div class="data-actions"><button id="world-export">↓ &nbsp; Export world</button><button id="world-import">↑ &nbsp; Import world</button><input id="world-file" type="file" accept="application/json,.json" hidden></div><p id="world-message" class="message" role="status"></p>
+      <div class="section-head"><span>FULL-WORLD BACKUP</span></div><p class="data-note">Back up the atlas, legacy regions, and archipelago objects and saved places. Import replaces the included datasets; close other world tabs first.</p><div class="data-actions"><button id="world-export">↓ &nbsp; Export world</button><button id="world-import">↑ &nbsp; Import world</button><input id="world-file" type="file" accept="application/json,.json" hidden></div><p id="world-message" class="message" role="status"></p>
     </div><div class="side-footer"><span>✦</span><div><b>Just the beginning</b><small>Surface regions and living worlds come next.</small></div><span class="footer-arrow">↗</span></div></aside>
   </main>
   <script type="module" src="./main.js"></script>
