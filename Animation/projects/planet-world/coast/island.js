@@ -10,6 +10,8 @@ export function buildIsland(scene){const group=new T.Group();scene.add(group);co
  for(const side of [-1,1]){const panel=box(root,0,5.1,side*3.25,13,.3,7.5,wood);panel.rotation.x=side*.32;}
  // A pair of low planter beds makes the small outpost readable from the island jetty.
  for(const z of [-4,4]){box(root,-8,.55,z,2.2,1.1,1.4,wood);for(let i=0;i<3;i++){const plant=new T.Mesh(new T.IcosahedronGeometry(.55,1),leaf);plant.position.set(-8.6+i*.6,1.35,z);root.add(plant);}}
+ // Field equipment and a shaded work area sit beside the outpost.
+ for(const x of [8,13])for(const z of [-9,-4])box(root,x,1.5,z,.25,3,.25,wood);box(root,10.5,3.1,-6.5,6,.25,6,wood);box(root,10.5,1,-6.5,4,.2,2,dark);for(const x of [9,12])box(root,x,.5,-6.5,.2,1,.2,wood);for(const x of [9.5,11.5]){box(root,x,1.2,-6.5,.7,.3,.8,wall);box(root,x,1.4,-6.5,.5,.1,.5,dark);}for(const z of [4,6,8]){box(root,9,.6,z,1.2,1.2,1.2,wood);box(root,9,1.25,z,1.3,.1,1.3,dark);}box(root,-3,.8,9,4,.2,1,wood);for(const x of [-4.4,-1.6])box(root,x,.4,9,.2,.8,.8,dark);
  // Roof-mounted navigation beacon stays within the existing outpost footprint.
  const tower=new T.Mesh(new T.CylinderGeometry(1.4,1.8,5,16),new T.MeshStandardMaterial({color:'#e7e0d2',roughness:.85}));tower.position.set(0,7.8,0);root.add(tower);
  const stripe=new T.Mesh(new T.CylinderGeometry(1.54,1.58,.6,16),new T.MeshStandardMaterial({color:'#a75143',roughness:.8}));stripe.position.set(0,7.6,0);root.add(stripe);

@@ -105,7 +105,7 @@ The destination menu contains **1,070 designed locations**. Search by name, regi
 
 The new sites occupy 40 named regions across the existing finite 400 × 400 km surface, 25 sites per region. They are real streamed 3D environments, not just map pins, but they are **procedurally placed and composed from 25 shared design families**, not 1,000 individually hand-sculpted locations. The families include farms, gardens, ruins, camps, observatories, wind and solar fields, orchards, quarries, research stations, railways, theatres, pottery yards, glasshouses and hamlets. Regional colours and deterministic layouts vary. Their field notes, signs and selectable destinations identify each site.
 
-All 1,070 designed locations now also include added building details, approach paving, a covered information court, lanterns, planting and type-specific garden, workshop or display furnishings, with local variations. The 24 older waystations have additional approach and rest details. These are stylised exteriors: the shared elements remain visibly reusable and the smaller props are decorative. Only nearby locations are instantiated; a spatial index keeps vegetation clearing and streaming local. Terrain itself was **not enlarged or reshaped** in this update, so geography remains connected to earlier saves, subject to the existing movement and flight limits.
+All 1,070 designed locations include building details, approach paving, a covered information court, lanterns, planting and an additional type-specific work or display scene. Each has a physical interpretation board describing its place and terrain. The 30 existing location types have tailored sets of props: for example an orchard cart and fruit crates, a quarry workbench, a market produce stall, or instruments at research sites. Layouts, palettes and details remain reusable, not individually hand-modelled. The original village, coastal town and island outpost also have additional exterior architectural and working details. The 24 older waystations have additional approach and rest details. These are stylised exteriors: the shared elements remain visibly reusable and the smaller props are decorative. Only nearby locations are instantiated; a spatial index keeps vegetation clearing and streaming local. Terrain itself was **not enlarged or reshaped** in this update, so geography remains connected to earlier saves, subject to the existing movement and flight limits.
 
 ### Earlier places
 
@@ -134,6 +134,10 @@ The second set of ten additions includes:
 - **Sunstone Plaza:** fountain, colonnades, paving and planted borders.
 
 The additional fifty sites are real selectable environments rather than map-only survey points; they use the ten reusable design families described above. Central structures have simple collision footprints. Smaller furnishings, fences, plants, paths and secondary props are decorative and can be walked through; buildings do not have functional interiors. These are composed environments, not photorealistic or fully simulated settlements.
+
+## Expanded world map
+
+Use **Expand world map** beneath the small map to open a larger, square map of the entire connected 400 × 400 km surface. Select a marker or an open map point; the selected destination is shared with the normal destination menu. **Zoom in** centres on that selection, and **Full world** restores the overview. The map has buttons to start a guided flight or walking/sailing journey, and can be closed with the close button or Escape. Terrain is sampled and approximate; at whole-world scale markers may overlap, so zoom in to choose more precisely. Search and the destination menu remain available as alternatives to pointer-based map selection. Flight and ground navigation retain their existing terrain, range and obstruction limits.
 
 ## Controls and storage
 

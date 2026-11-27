@@ -24,6 +24,17 @@ export function createWaystations(scene){
  for(const dz of [-13,13]){const py=localY(-10,dz);part(g,cylinder,stone,-10,py+.35,dz,1,.7,1);part(g,sphere,roof,-10,py+1.45,dz,1.3,1.1,1.3);}
  for(const dx of [-4,0,4]){const py=localY(dx,14);part(g,box,wood,dx,py+.7,14,.2,1.4,.2);part(g,box,wood,dx+2,py+1,14,4,.12,.12);}
  const ty=localY(-8,-8);part(g,box,wood,-8,ty+1,-8,4,.2,2);for(const dx of [-1.5,1.5])part(g,box,wood,-8+dx,ty+.5,-8,.18,1,.18);part(g,box,metal,-8,ty+1.2,-8,1,.15,.8);part(g,cylinder,stone,-10,ty+.55,-10,.65,1.1,.65);
+ // Give each landmark family a recognisable piece of field equipment.
+ const a=localY(-14,0);if(s.type==='tower'){
+  for(const z of [-1,1])part(g,box,wood,-14,a+2.5,z,.16,5,.16);for(let y=.5;y<=4.5;y+=.7)part(g,box,wood,-14,a+y,0,.16,.12,2.1);
+  part(g,cylinder,metal,-13,a+1.2,4,.2,2.4,.2);part(g,box,dark,-13,a+2.5,4,2,.45,.7);
+ }else if(s.type==='shelter'){
+  for(const x of [-16,-12])part(g,box,wood,x,a+1,0,.2,2,.2);part(g,box,wood,-14,a+2,0,4.2,.2,.2);part(g,cylinder,metal,-14,a+.8,0,.5,1,.5);for(const x of [-16,-12])part(g,box,stone,x,a+.25,3,1,.5,1);
+ }else if(s.type==='cairn'){
+  for(let i=0;i<6;i++){const angle=i*Math.PI/3;part(g,cylinder,stone,-14+Math.cos(angle)*2.8,a+.3,Math.sin(angle)*2.8,.45,.6,.45);}part(g,cylinder,stone,-14,a+.75,0,1,1.5,1);part(g,box,metal,-14,a+1.55,0,1.3,.1,1.3);
+ }else{
+  part(g,cylinder,metal,-14,a+1.25,0,.18,2.5,.18);const scope=part(g,box,dark,-14,a+2.7,0,1,1,4,.25);scope.rotation.x=-.3;part(g,box,wood,-14,a+1,-5,5,.2,2);for(const x of [-16,-12])part(g,box,wood,x,a+.5,-5,.18,1,.18);
+ }
  g.visible=false;scene.add(g);return {station:s,group:g};});
  return {update(x,z){for(const {station:s,group:g} of items)g.visible=Math.abs(s.x-x)<1600&&Math.abs(s.z-z)<1600;}};
 }

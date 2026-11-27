@@ -25,6 +25,10 @@ export function makeVillage(scene){
   for(const x of [-b.w/2,b.w/2]){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute([x,3.8,-b.d/2,x,3.8,b.d/2,x,6.0,0],3));geo.computeVertexNormals();h.add(new T.Mesh(geo,new T.MeshStandardMaterial({color:'#977650',side:T.DoubleSide})));}
   for(let z=-b.d/2-.9;z<b.d/2+1;z+=1.3)box(h,b.w+1,.12,.08,0,3.95,z,wood);
   box(h,3,.18,1.2,0,.09,-b.d/2-.65,wood);
+  // Window frames, planters and porch details remain decorative, keeping the
+  // existing village collision and continuous walking path unchanged.
+  for(const x of [-3.4,3.4]){box(h,1.75,.12,.25,x,1.45,-b.d/2-.18,wood);box(h,.1,1.4,.18,x,2.2,-b.d/2-.19,wood);box(h,1.6,.1,.18,x,2.2,-b.d/2-.19,wood);box(h,1.8,.5,.5,x,.55,-b.d/2-.45,wood);for(const dx of [-.5,0,.5]){const plant=new T.Mesh(new T.IcosahedronGeometry(.3,0),new T.MeshStandardMaterial({color:k%2?'#a9b670':'#7d9d62'}));plant.position.set(x+dx,.96,-b.d/2-.45);h.add(plant);}}
+  for(const x of [-5,5])box(h,.2,2.5,.2,x,1.25,-b.d/2-.75,wood);box(h,b.w,.18,.3,0,2.55,-b.d/2-.75,lightWood);box(h,3,.2,.9,4.1,.8,b.d/2+.7,lightWood);for(const x of [3,5.2])box(h,.16,.8,.7,x,.4,b.d/2+.7,wood);
  }
  // Sandy courtyard and river-to-village path follow the graded ground.
  const vertices=[],indices=[];for(let i=0;i<=72;i++){const z=36+i;for(const x of [-2.5,2.5])vertices.push(x,heightAt(x,z)+.035,z);if(i<72){const a=i*2;indices.push(a,a+2,a+1,a+1,a+2,a+3);}}const pathGeo=new T.BufferGeometry();pathGeo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));pathGeo.setIndex(indices);pathGeo.computeVertexNormals();root.add(new T.Mesh(pathGeo,new T.MeshStandardMaterial({color:'#a28a60',roughness:1,side:T.DoubleSide})));

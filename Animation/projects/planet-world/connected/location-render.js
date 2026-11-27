@@ -1,6 +1,7 @@
 import * as T from '../../../engine/vendor/three.module.js';
 import {locationsWithin} from './locations.js';
 import {heightAt} from './terrain.js';
+import {addLocationDetails} from './location-details.js';
 
 // The original twenty sites and five regions of ten shared design families sit on the same heightfield.
 export function createLocations(scene){
@@ -122,7 +123,11 @@ export function createLocations(scene){
   if(seed%3===0){for(const z of [edge-5,edge+5]){cyl('stone',-24,.7,z,.8,1.4);ball('leafLight',-24,2,z,1.4);}}
   else if(seed%3===1){for(const x of [-22,-19,-16]){cyl('wood',x,.7,edge,.65,1.4);box('metal',x,.9,edge,1.35,.1,.12);}}
   else{for(const x of [-23,-19,-15]){cyl('terracotta',x,.5,edge,.55,1);ball('flower',x,1.2,edge,.6);}}
-  scene.add(group);return {site,group,objects,animations};
+  const detail=addLocationDetails(site,{box,cyl,ball,post,bench,lantern});
+  // An actual local interpretation board, not just another generic sign.
+  const boardX=39,boardZ=side*15;post(boardX,boardZ,2.8);box('darkWood',boardX,2.6,boardZ,.28,1.7,6.5);
+  const board=document.createElement('canvas');board.width=1024;board.height=256;const ctx=board.getContext('2d');ctx.fillStyle='#e1d7b8';ctx.fillRect(0,0,1024,256);ctx.strokeStyle='#496656';ctx.lineWidth=9;ctx.strokeRect(5,5,1014,246);ctx.fillStyle='#254337';ctx.font='bold 39px sans-serif';ctx.textAlign='left';ctx.fillText(site.name,40,64,940);ctx.font='28px sans-serif';const words=site.description.split(' ');let line='',yy=117;for(const word of words){const next=line?`${line} ${word}`:word;if(next.length>52){ctx.fillText(line,40,yy,940);line=word;yy+=38;}else line=next;}if(line)ctx.fillText(line,40,yy,940);ctx.fillStyle='#637d6d';ctx.font='24px sans-serif';ctx.fillText(`${site.biome.toUpperCase()}  •  ${Math.round(site.y)} M`,40,225,940);const boardTexture=new T.CanvasTexture(board);boardTexture.colorSpace=T.SRGBColorSpace;const boardMaterial=new T.MeshBasicMaterial({map:boardTexture,side:T.DoubleSide});boardMaterial.userData.siteOwned=true;mesh(signGeometry,boardMaterial,boardX+.24,2.6,boardZ,6.2,1.55,1,Math.PI/2);
+  scene.add(group);return {site,group,objects,animations,detail};
  }
- const loaded=new Map();return {update(x,z){for(const site of locationsWithin(x,z,1500))if(!loaded.has(site.id))loaded.set(site.id,make(site));for(const [id,item] of loaded){const {site}=item;if(Math.abs(site.x-x)>1500||Math.abs(site.z-z)>1500){scene.remove(item.group);const owned=new Set();item.group.traverse(o=>{if(o.material?.userData?.siteOwned)owned.add(o.material);});for(const material of owned){material.map?.dispose();material.dispose();}loaded.delete(id);}}},tick(time){for(const item of loaded.values())for(const {hub,phase} of item.animations)hub.rotation.z=time*.45+phase;},counts(){return [...loaded.values()].map(i=>({id:i.site.id,objects:i.objects}));}};
+ const loaded=new Map();return {update(x,z){for(const site of locationsWithin(x,z,1500))if(!loaded.has(site.id))loaded.set(site.id,make(site));for(const [id,item] of loaded){const {site}=item;if(Math.abs(site.x-x)>1500||Math.abs(site.z-z)>1500){scene.remove(item.group);const owned=new Set();item.group.traverse(o=>{if(o.material?.userData?.siteOwned)owned.add(o.material);});for(const material of owned){material.map?.dispose();material.dispose();}loaded.delete(id);}}},tick(time){for(const item of loaded.values())for(const {hub,phase} of item.animations)hub.rotation.z=time*.45+phase;},counts(){return [...loaded.values()].map(i=>({id:i.site.id,objects:i.objects,detail:i.detail}));}};
 }

@@ -20,6 +20,9 @@ export function buildTown(scene){const root=new T.Group();scene.add(root);
  }else{box(root,b.x,y+b.h/2,b.z,b.w,b.h,b.d,c);box(root,b.x+b.w/2+.08,y+1.4,b.z,.16,2.8,2.4,wood);}box(root,b.x,y+b.h+.22,b.z,b.w+1,.45,b.d+1,roof);
   for(let floor=0;floor<Math.floor((b.h-1)/3);floor++)for(let k=-2;k<=2;k++){if(floor===0&&k===0)continue;windows.push({x:b.x+b.w/2+.11,y:y+1.9+floor*3,z:b.z+k*3.5});}
   box(root,b.x+b.w/2+.1,y+3.5,b.z,.35,.2,b.d,wood);
+  // Framed windows, cornices and planters add street-level architectural detail.
+  box(root,b.x,y+b.h-.2,b.z,b.w+1,.25,b.d+1,stone);for(const z of [-7,7]){box(root,b.x+b.w/2+.2,y+.6,b.z+z,.6,.9,2,wood);for(const dz of [-.6,0,.6])box(root,b.x+b.w/2+.2,y+1.15,b.z+z+dz,.5,.5,.35,mat('#79905f'));}
+  if(b!==COMMUNITY){for(const z of [-4,4])box(root,b.x+b.w/2+.2,y+2,b.z+z,.25,2,2,stone);box(root,b.x+b.w/2+.5,y+3.2,b.z,1.3,.25,3.5,roof);}
  }
  const ws=new T.InstancedMesh(cube,glass,windows.length),d=new T.Object3D();for(let i=0;i<windows.length;i++){const p=windows[i];d.position.set(p.x,p.y,p.z);d.scale.set(.12,1.65,1.6);d.updateMatrix();ws.setMatrixAt(i,d.matrix);}ws.computeBoundingSphere();root.add(ws);
  // Timber deck with supports reaching below water, quay railing and access path.
