@@ -135,6 +135,14 @@ The second set of ten additions includes:
 
 The additional fifty sites are real selectable environments rather than map-only survey points; they use the ten reusable design families described above. Central structures have simple collision footprints. Smaller furnishings, fences, plants, paths and secondary props are decorative and can be walked through; buildings do not have functional interiors. These are composed environments, not photorealistic or fully simulated settlements.
 
+## Install and play fullscreen
+
+Planet World is an installable progressive web app. On a supported browser, choose **Install app** on the landing page, or use the browser’s install/Add to Home Screen menu. On iPhone or iPad use Safari’s **Share → Add to Home Screen**. Installation and browser support vary by device. The installed app launches in a standalone window; some operating systems retain their own status bar.
+
+The connected surface fills the available viewport edge-to-edge, with the map, movement stick and world menu overlaid. Open **World menu** for avatar styling, online rooms, navigation and world settings; close it for an unobstructed view. On browsers supporting the Fullscreen API, the **Fullscreen** button requests device/browser fullscreen and toggles back; a user gesture is required and browsers or embedded previews can deny the request. Escape normally exits fullscreen. Installing the PWA does not itself force browser fullscreen or a particular orientation.
+
+After the app has loaded online and its service worker has finished installing, the landing page, atlas, solar system and single-player surface can be opened offline on that device. The browser may evict cached files, and a first visit requires a connection. Your local avatar and edits stay in browser storage; room joining, presence and chat always require the network and configured shared Redis. The service worker only caches public app files, never `/api/world` or its responses. Local service workers require localhost or HTTPS; Vercel uses HTTPS.
+
 ## Explorer and online rooms
 
 In the connected surface, **Show my explorer** switches between first-person and a following third-person camera. **Customize explorer** changes the display name, skin, hair, jacket and trousers colours, hair style, headwear and backpack. The stylised 3D avatar has walking and waving animation; style is saved locally in this browser, not included in world backups. The third-person camera is not collision-aware and can clip through scenery. The virtual-stick directions are unchanged.

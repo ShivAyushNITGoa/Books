@@ -1,0 +1,86 @@
+// Only public app assets are cached. Shared rooms and other API requests always use the network.
+const CACHE='planet-world-shell-v1';
+const FILES=[
+  "assets/earth/clouds-4k.png",
+  "assets/earth/relief-8k.jpg",
+  "assets/earth/surface-8k.jpg",
+  "assets/fonts/Inter.ttf",
+  "assets/icons/apple-touch-icon.png",
+  "assets/icons/icon-192.png",
+  "assets/icons/icon-512.png",
+  "assets/icons/icon.svg",
+  "assets/preview/atlas.jpg",
+  "assets/preview/coast.jpg",
+  "assets/preview/river.jpg",
+  "assets/vendor/three.module.js",
+  "atlas.html",
+  "backup.js",
+  "coast.html",
+  "coast/data.js",
+  "coast/editor.js",
+  "coast/interaction.js",
+  "coast/island.js",
+  "coast/main.js",
+  "coast/style.css",
+  "coast/terrain.js",
+  "coast/town.js",
+  "coast/weather.js",
+  "connected/analog.js",
+  "connected/avatar-config.js",
+  "connected/avatar.js",
+  "connected/bookmarks.js",
+  "connected/chunks.js",
+  "connected/detail.js",
+  "connected/districts.js",
+  "connected/expansion-sites.js",
+  "connected/exploration.js",
+  "connected/flight.js",
+  "connected/game-ui.js",
+  "connected/gangways.js",
+  "connected/location-details.js",
+  "connected/location-render.js",
+  "connected/locations.js",
+  "connected/multiplayer.js",
+  "connected/navigation.js",
+  "connected/river.js",
+  "connected/speeds.js",
+  "connected/terrain.js",
+  "connected/waystation-render.js",
+  "connected/waystations.js",
+  "connected/world-map.js",
+  "data.js",
+  "editor.js",
+  "index.html",
+  "landing.css",
+  "main.js",
+  "manifest.webmanifest",
+  "pwa.js",
+  "settlement.js",
+  "solar-data.js",
+  "solar.css",
+  "solar.html",
+  "solar.js",
+  "style.css",
+  "surface.css",
+  "surface.html",
+  "surface.js",
+  "terrain.js",
+  "world-data.js"
+];
+const base=new URL('./',self.location.href);
+const urls=FILES.map(file=>new URL(file,base).href);
+const allowed=new Set(urls);
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(urls))));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('planet-world-shell-')&&name!==CACHE)await caches.delete(name);await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{
+ const request=event.request;if(request.method!=='GET')return;
+ const url=new URL(request.url);if(url.origin!==base.origin)return;
+ let key=new URL(url.pathname,url.origin).href;
+ if(url.pathname===base.pathname)key=new URL('index.html',base).href;
+ if(!allowed.has(key))return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  try{const response=await fetch(request);if(response.ok)await cache.put(key,response.clone());return response;}
+  catch{const cached=await cache.match(key);return cached||Response.error();}
+ })());
+});

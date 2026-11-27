@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#142b26">
   <meta name="description" content="Explore an illustrated world from the river to the coast, make it your own, and wander with friends.">
   <title>Planet World — A little world, wide open</title>
   <link rel="stylesheet" href="./landing.css">
-</head>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a href="./index.html" class="brand" aria-label="Planet World home"><span class="brand-icon">✳</span><span>PLANET <strong>WORLD</strong><small>AN EXPLORATION PROJECT</small></span></a>
-    <nav aria-label="Main navigation"><a href="#discover">Discover</a><a href="#how-to">How to play</a><a href="./atlas.html">Orbital atlas <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="#discover">Discover</a><a href="#how-to">How to play</a><a href="./atlas.html">Orbital atlas <span aria-hidden="true">↗</span></a><button id="install-app" type="button">Install app <span aria-hidden="true">↗</span></button></nav>
     <a class="header-cta" href="./coast.html?start=river">Enter the world <span aria-hidden="true">↗</span></a>
   </header>
   <main id="main">
@@ -38,6 +38,7 @@
     <section class="how" id="how-to"><div class="wrap how-grid"><div class="how-heading"><div class="section-label"><span>02</span> &nbsp; / &nbsp; A WORLD OF YOUR OWN</div><h2>Set your own <em>pace.</em></h2><p>No checklist. No rush. Just a place to explore, create and get a little lost.</p><a class="button button-dark" href="./coast.html?start=river">Step inside <span aria-hidden="true">↗</span></a></div><div class="steps"><div class="step"><span>01</span><div><h3>Make yourself at home</h3><p>Style your explorer and switch to third person to see your look.</p></div><span class="step-icon" aria-hidden="true">✳</span></div><div class="step"><span>02</span><div><h3>Follow your curiosity</h3><p>Walk, swim, sail or fly. Use the map to choose your next destination.</p></div><span class="step-icon" aria-hidden="true">⌁</span></div><div class="step"><span>03</span><div><h3>Bring a friend along</h3><p>Join the same online room to see, wave to and chat with up to nine others. Online play requires a configured server.</p></div><span class="step-icon" aria-hidden="true">♡</span></div></div></div></section>
     <section class="last-call wrap"><div><div class="section-label"><span>✳</span> &nbsp; / &nbsp; THE WORLD IS WAITING</div><h2>Ready when <em>you are.</em></h2><p>One world, plenty of ways to explore it.</p></div><a class="button button-primary" href="./coast.html?start=river">Enter Planet World <span aria-hidden="true">↗</span></a></section>
   </main>
-  <footer><div class="wrap footer-inner"><a href="./index.html" class="footer-brand"><span>✳</span> PLANET WORLD</a><p>An illustrated world-building prototype. Made for wandering.</p><div><a href="./atlas.html">Atlas</a><a href="./solar.html">Solar system</a><a href="#main">Back to top ↑</a></div></div></footer>
-</body>
+  <dialog id="install-dialog" aria-labelledby="install-title"><div class="install-dialog-content"><div class="section-label">✳ &nbsp; / &nbsp; TAKE THE WORLD WITH YOU</div><h2 id="install-title">Install Planet World</h2><p>Use your browser’s install option to add Planet World to your device. On iPhone or iPad, tap Share in Safari, then choose <strong>Add to Home Screen</strong>.</p><p>After the app has loaded online once, the world can be explored offline. Online rooms need a connection.</p><button id="close-install" type="button">Got it</button></div></dialog>
+  <footer><div class="wrap footer-inner"><a href="./index.html" class="footer-brand"><span>✳</span> PLANET WORLD</a><p>An illustrated world-building prototype. Made for wandering.</p><div><a href="./atlas.html">Atlas</a><a href="./solar.html">Solar system</a><button type="button" id="install-app-mobile">Install</button><a href="#main">Back to top ↑</a></div></div></footer>
+<script type="module" src="./pwa.js"></script></body>
 </html>
