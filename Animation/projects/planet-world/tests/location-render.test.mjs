@@ -11,11 +11,11 @@ test('every designed site builds detailed geometry, streams and unloads',()=>{
  const previous=globalThis.document;
  globalThis.document={createElement(name){assert.equal(name,'canvas');return {getContext(){return {fillRect(){},strokeRect(){},fillText(){}};}};}};
  try{
-  const scene=new THREE.Scene(),renderer=createLocations(scene),seen=new Set();
+  const scene=new THREE.Scene(),renderer=createLocations(scene),seen=new Set(),signatures=new Set();
   for(const site of LOCATIONS){
    renderer.update(site.destination.x,site.destination.z);
    const current=renderer.counts(),item=current.find(v=>v.id===site.id);
-   assert.ok(item&&item.objects>=85,`${site.name}: missing composed details`);assert.equal(item.detail,site.type);seen.add(item.detail);
+   assert.ok(item&&item.objects>=85,`${site.name}: missing composed details`);assert.equal(item.detail,site.type);seen.add(item.detail);assert.equal(item.signature,site.design.signature);assert.ok(!signatures.has(item.signature),`duplicate layout for ${site.name}`);signatures.add(item.signature);
    assert.ok(current.length<=4,`${site.name}: too many simultaneous sites`);
    renderer.tick(100);
   }

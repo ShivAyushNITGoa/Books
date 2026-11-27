@@ -18,7 +18,7 @@ export function createLocations(scene){
   function crate(x,z){box('woodLight',x,.6,z,1.2,1.2,1.2);box('darkWood',x,.65,z-.61,1.2,.12,.06);}
   function path(){for(let x=14;x<=60;x+=4)box('stone',x,.09,0,3.5,.2,2.7);}
   function fence(x,z,length,alongX=true){const n=Math.round(length/4);for(let i=0;i<=n;i++){const a=-length/2+i*length/n,xx=x+(alongX?a:0),zz=z+(alongX?0:a);box('wood',xx,.75,zz,.22,1.5,.22);if(i<n)box('woodLight',xx+(alongX?length/n/2:0),.95,zz+(alongX?0:length/n/2),alongX?length/n:.12,.12,alongX?.12:length/n);}}
-  function building(x,z,w=11,d=9,h=5,wall='woodLight',roof='roof'){box('stone',x,.18,z,w+.8,.36,d+.8);box(wall,x,h/2,z,w,h,d);mesh(cone,roof,x,h+2,z,Math.max(w,d)*.82,4,Math.max(w,d)*.82,Math.PI/4);box('darkWood',x+w/2+.04,1.5,z,.13,3,2);for(const dz of [-1.1,1.1])box('cream',x+w/2+.12,1.6,z+dz,.15,3.2,.12);box('woodLight',x+w/2+1,.25,z,2,.5,3);for(const dz of [-d*.3,d*.3]){box('glass',x+w/2+.08,3,z+dz,.12,1.5,1.5);box('darkWood',x+w/2+.14,3,z+dz,.12,.12,1.6);box('darkWood',x+w/2+.14,3,z+dz,.12,1.6,.12);}box('darkStone',x-3,h+2,z+2,1,3,1);box('metal',x+w/2+.14,1.5,z+.65,.12,.22,.22);for(const dz of [-d*.3,d*.3]){box('cream',x+w/2+.2,2.2,z+dz,.3,.18,1.9);box('wood',x+w/2+.16,3.8,z+dz,.22,.18,1.9);}box('darkWood',x,h-.12,z,w+.5,.25,d+.5);}
+  function building(x,z,w=11,d=9,h=5,wall='woodLight',roof='roof'){const design=site.design;w*=.82+design.silhouette*.08;d*=.86+design.court*.06;h*=.86+design.landmark*.07;wall=['woodLight','cream','stone','woodLight','cream'][design.palette];roof=['blueRoof','sandRoof','oliveRoof','purpleRoof','redRoof'][design.palette];box('stone',x,.18,z,w+.8,.36,d+.8);box(wall,x,h/2,z,w,h,d);if(design.landmark===0)mesh(cone,roof,x,h+2,z,Math.max(w,d)*.82,4,Math.max(w,d)*.82,Math.PI/4);else if(design.landmark===1){box(roof,x,h+.35,z,w+1,.7,d+1);box('cream',x,h+1,z,w*.7,.5,d*.7);}else if(design.landmark===2){mesh(cone,roof,x,h+2.5,z,Math.max(w,d)*.75,5,Math.max(w,d)*.75,0);cyl('cream',x,h+5,z,.45,1);}else if(design.landmark===3){box(roof,x,h+.5,z,w+1,1,d+1);box(roof,x,h+1.5,z,w*.65,1,d*.7);}else{mesh(cone,roof,x,h+1.4,z,Math.max(w,d)*.9,2.8,Math.max(w,d)*.9,Math.PI/8);box('cream',x,h+3.1,z,1,.7,1);}box('darkWood',x+w/2+.04,1.5,z,.13,3,2);for(const dz of [-1.1,1.1])box('cream',x+w/2+.12,1.6,z+dz,.15,3.2,.12);box('woodLight',x+w/2+1,.25,z,2,.5,3);for(const dz of [-d*.3,d*.3]){box('glass',x+w/2+.08,3,z+dz,.12,1.5,1.5);box('darkWood',x+w/2+.14,3,z+dz,.12,.12,1.6);box('darkWood',x+w/2+.14,3,z+dz,.12,1.6,.12);}box('darkStone',x-3,h+2,z+2,1,3,1);box('metal',x+w/2+.14,1.5,z+.65,.12,.22,.22);for(const dz of [-d*.3,d*.3]){box('cream',x+w/2+.2,2.2,z+dz,.3,.18,1.9);box('wood',x+w/2+.16,3.8,z+dz,.22,.18,1.9);}box('darkWood',x,h-.12,z,w+.5,.25,d+.5);}
   function tree(x,z,fruit=false){cyl('wood',x,2,z,.38,4);ball('leaf',x,5.4,z,2.8,2.2,2.5);ball('leafLight',x-1.1,6,z,1.6);if(fruit)for(const [dx,dy,dz] of [[1.4,5,1],[-1,5.5,1.4],[.5,6,-1.2],[-1.6,5,-.4]])ball('red',x+dx,dy,z+dz,.3);}
   function bed(x,z,plants='leaf'){box('soil',x,.15,z,8,.3,4);for(let a=-3;a<=3;a+=2)for(let b=-1;b<=1;b+=2){cyl(plants,x+a,.5,z+b,.35,.7);ball(plants==='leaf'?'flower':'leafLight',x+a,.9,z+b,.22);}}
   function lantern(x,z){post(x,z,2.5);box('metal',x,2.7,z,.7,.55,.7);box('cream',x,2.72,z,.48,.35,.72);box('roof',x,3.05,z,.85,.15,.85);}
@@ -123,11 +123,33 @@ export function createLocations(scene){
   if(seed%3===0){for(const z of [edge-5,edge+5]){cyl('stone',-24,.7,z,.8,1.4);ball('leafLight',-24,2,z,1.4);}}
   else if(seed%3===1){for(const x of [-22,-19,-16]){cyl('wood',x,.7,edge,.65,1.4);box('metal',x,.9,edge,1.35,.1,.12);}}
   else{for(const x of [-23,-19,-15]){cyl('terracotta',x,.5,edge,.55,1);ball('flower',x,1.2,edge,.6);}}
+  // Each stable site ID selects a unique five-part design: prominent landmark,
+  // paving, colour, vegetation and silhouette. These are real geometry, not just a name.
+  const design=site.design,accent=['blueRoof','sandRoof','oliveRoof','purpleRoof','redRoof'][design.palette];
+  const lx=34,lz=side*18,h=6+design.silhouette*2;
+  if(design.landmark===0){cyl('stone',lx,1,lz,2.6,2);cyl(accent,lx,1+h/2,lz,1.1,h);ball('cream',lx,h+2,lz,1.1);}
+  else if(design.landmark===1){for(const dz of [-3,3]){cyl('stone',lx,h/2,lz+dz,.8,h);cyl('cream',lx,h+.2,lz+dz,1.1,.4);}box(accent,lx,h+.6,lz,1.6,.8,8);}
+  else if(design.landmark===2){for(const dx of [-2.5,2.5])for(const dz of [-2.5,2.5])post(lx+dx,lz+dz,h);box(accent,lx,h+.3,lz,7,.6,7);bench(lx,lz);}
+  else if(design.landmark===3){for(let i=0;i<4;i++)box(i%2?'stone':accent,lx,i*.8+.4,lz,8-i*1.3,.8,8-i*1.3);cyl('cream',lx,3.2+h/2,lz,.8,h);}
+  else{cyl('stone',lx,.6,lz,2,1.2);for(let i=0;i<3;i++){const o=box(i===1?'metal':accent,lx,2+i*h/3,lz,1.7,h/3,1.7,i*.55);o.rotation.z=(i-1)*.18;}ball('cream',lx,h+2,lz,.7);}
+  const cx=-37,cz=side*34;
+  if(design.court===0){for(let i=0;i<10;i++){const a=i*Math.PI/5;box('stone',cx+Math.cos(a)*7,.1,cz+Math.sin(a)*7,3,.2,1.4,-a);}}
+  else if(design.court===1){for(let i=0;i<4;i++)box(i%2?'stone':'cream',cx-i*2,.12+i*.18,cz,2.5,.25+i*.36,13-i*2);}
+  else if(design.court===2){box('stone',cx,.12,cz,15,.2,3);box('cream',cx,.14,cz,3,.24,15);}
+  else if(design.court===3){for(const z of [-5,0,5]){post(cx-4,cz+z,4);post(cx+4,cz+z,4);}box(accent,cx,4.2,cz,10,.35,12);}
+  else{for(const z of [-4,0,4]){box('soil',cx,.18,cz+z,12,.36,2);for(const x of [-4,0,4])ball('flower',cx+x,.8,cz+z,.35);}}
+  for(let i=0;i<3;i++){const px=cx-8+i*8,pz=cz+side*9;
+   if(design.planting===0){cyl('terracotta',px,.5,pz,.7,1);ball('flower',px,1.3,pz,.8);}
+   else if(design.planting===1)tree(px,pz,true);
+   else if(design.planting===2)ball('leafLight',px,.8,pz,1.5,.9,1.2);
+   else if(design.planting===3){cyl('stone',px,.7,pz,.8,1.4);ball(accent,px,1.7,pz,.5);}
+   else lantern(px,pz);
+  }
   const detail=addLocationDetails(site,{box,cyl,ball,post,bench,lantern});
   // An actual local interpretation board, not just another generic sign.
-  const boardX=39,boardZ=side*15;post(boardX,boardZ,2.8);box('darkWood',boardX,2.6,boardZ,.28,1.7,6.5);
+  const boardX=43,boardZ=side*32;post(boardX,boardZ,2.8);box('darkWood',boardX,2.6,boardZ,.28,1.7,6.5);
   const board=document.createElement('canvas');board.width=1024;board.height=256;const ctx=board.getContext('2d');ctx.fillStyle='#e1d7b8';ctx.fillRect(0,0,1024,256);ctx.strokeStyle='#496656';ctx.lineWidth=9;ctx.strokeRect(5,5,1014,246);ctx.fillStyle='#254337';ctx.font='bold 39px sans-serif';ctx.textAlign='left';ctx.fillText(site.name,40,64,940);ctx.font='28px sans-serif';const words=site.description.split(' ');let line='',yy=117;for(const word of words){const next=line?`${line} ${word}`:word;if(next.length>52){ctx.fillText(line,40,yy,940);line=word;yy+=38;}else line=next;}if(line)ctx.fillText(line,40,yy,940);ctx.fillStyle='#637d6d';ctx.font='24px sans-serif';ctx.fillText(`${site.biome.toUpperCase()}  •  ${Math.round(site.y)} M`,40,225,940);const boardTexture=new T.CanvasTexture(board);boardTexture.colorSpace=T.SRGBColorSpace;const boardMaterial=new T.MeshBasicMaterial({map:boardTexture,side:T.DoubleSide});boardMaterial.userData.siteOwned=true;mesh(signGeometry,boardMaterial,boardX+.24,2.6,boardZ,6.2,1.55,1,Math.PI/2);
-  scene.add(group);return {site,group,objects,animations,detail};
+  scene.add(group);return {site,group,objects,animations,detail,signature:design.signature};
  }
- const loaded=new Map();return {update(x,z){for(const site of locationsWithin(x,z,1500))if(!loaded.has(site.id))loaded.set(site.id,make(site));for(const [id,item] of loaded){const {site}=item;if(Math.abs(site.x-x)>1500||Math.abs(site.z-z)>1500){scene.remove(item.group);const owned=new Set();item.group.traverse(o=>{if(o.material?.userData?.siteOwned)owned.add(o.material);});for(const material of owned){material.map?.dispose();material.dispose();}loaded.delete(id);}}},tick(time){for(const item of loaded.values())for(const {hub,phase} of item.animations)hub.rotation.z=time*.45+phase;},counts(){return [...loaded.values()].map(i=>({id:i.site.id,objects:i.objects,detail:i.detail}));}};
+ const loaded=new Map();return {update(x,z){for(const site of locationsWithin(x,z,1500))if(!loaded.has(site.id))loaded.set(site.id,make(site));for(const [id,item] of loaded){const {site}=item;if(Math.abs(site.x-x)>1500||Math.abs(site.z-z)>1500){scene.remove(item.group);const owned=new Set();item.group.traverse(o=>{if(o.material?.userData?.siteOwned)owned.add(o.material);});for(const material of owned){material.map?.dispose();material.dispose();}loaded.delete(id);}}},tick(time){for(const item of loaded.values())for(const {hub,phase} of item.animations)hub.rotation.z=time*.45+phase;},counts(){return [...loaded.values()].map(i=>({id:i.site.id,objects:i.objects,detail:i.detail,signature:i.signature}));}};
 }

@@ -3,18 +3,18 @@ import {serve} from '../../../tools/server.mjs';
 import {DEFAULT_AVATAR,validateAvatar} from '../connected/avatar-config.js';
 import {memoryStore,STALE_MS,redisStore} from '../server/world-store.mjs';
 import {createWorldHandler,configuredStore} from '../server/world-api.mjs';
-const player={x:0,y:5,z:0,yaw:0,avatar:DEFAULT_AVATAR,action:'none',message:'',messageId:''};
+const player={username:'guest0',x:0,y:5,z:0,yaw:0,avatar:DEFAULT_AVATAR,action:'none',message:'',messageId:''};
 test('avatar styles validate and migrate earlier styles',()=>{const old={...DEFAULT_AVATAR};delete old.hairStyle;assert.equal(validateAvatar(old).hairStyle,'short');for(const bad of [{...old,name:'  '},{...old,skin:'javascript:alert(1)'},{...old,hat:'untrusted'},{...old,hairStyle:'unknown'}])assert.throws(()=>validateAvatar(bad));});
 test('room capacity, authenticated updates, chat and expiry',async()=>{
  let now=100000;const web=await serve({port:0,worldHandler:createWorldHandler(memoryStore(()=>now))});const url=`http://127.0.0.1:${web.port}/api/world`;
  async function post(data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});return {status:r.status,data:await r.json()};}
  try{
-  const joins=await Promise.all(Array.from({length:11},()=>post({op:'join',room:'friends',player})));assert.equal(joins.filter(j=>j.status===200).length,10);assert.equal(joins.filter(j=>j.status===409).length,1);
-  const {id,token}=joins[0].data;assert.equal(joins[0].data.players[0].token,undefined);assert.equal((await post({op:'join',room:'other',player})).status,200);
+  const joins=await Promise.all(Array.from({length:11},(_,i)=>post({op:'join',room:'friends',player:{...player,username:'guest'+i}})));assert.equal(joins.filter(j=>j.status===200).length,10);assert.equal(joins.filter(j=>j.status===409).length,1);
+  const {id,token}=joins[0].data;assert.equal((await post({op:'join',room:'friends',player:{...player,username:'GUEST0'}})).status,409);assert.match((await post({op:'join',room:'friends',player:{...player,username:'GUEST0'}})).data.error,/username/i);assert.equal((await post({op:'join',room:'friends',player:{...player,username:'bad name'}})).status,400);assert.equal(joins[0].data.players[0].token,undefined);assert.equal((await post({op:'join',room:'other',player})).status,200);
   assert.equal((await post({op:'update',room:'friends',id,token:'a'.repeat(48),player})).status,401);
   const payload={...player,x:123,z:-55,action:'wave',message:'Hello!',messageId:'message-1'};
   const update=await post({op:'update',room:'friends',id,token,player:payload});assert.equal(update.status,200);assert.equal(update.data.players.find(p=>p.id===id).message,'Hello!');assert.equal(update.data.players.find(p=>p.id===id).x,123);
-  assert.equal((await post({op:'update',room:'friends',id,token,player:{...payload,x:200001}})).status,400);
+  assert.equal((await post({op:'update',room:'friends',id,token,player:{...payload,x:200001}})).status,400);assert.equal((await post({op:'update',room:'friends',id,token,player:{...payload,username:'impostor'}})).status,401);
   assert.equal((await post({op:'join',room:'../escape',player})).status,400);
   assert.equal((await post({op:'join',room:'friends',player:{...player,message:'x'.repeat(121)}})).status,400);
   assert.equal((await post({op:'join',room:'friends',player:{...player,name:'x'.repeat(5000)}})).status,400);

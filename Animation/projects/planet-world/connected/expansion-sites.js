@@ -1,6 +1,6 @@
 // Forty named regions, each with 25 walkable, composed exterior sites. The
-// templates are deliberately shared: a thousand names are not a thousand
-// individually sculpted assets. Anchors are deterministic and terrain placement
+// locations use shared thematic building blocks, with unique site-specific
+// architectural compositions rather than individually sculpted assets. Anchors are deterministic and terrain placement
 // is performed by locations.js without modifying the underlying heightfield.
 const northSouth=['North','High','Middle','South','Outer'];
 const regionNames=['Ashwood','Bracken','Cloudfall','Dunewood','Elderbrook','Foxglove','Glenmere','Hawthorn'];

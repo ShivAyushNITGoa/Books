@@ -2,6 +2,7 @@ import {heightAt,canWalk,biomeAt,WORLD_LIMIT} from './terrain.js';
 import {WAYSTATIONS} from './waystations.js';
 import {districtDefinitions} from './districts.js';
 import {expansionDefinitions} from './expansion-sites.js';
+import {locationDesign} from './unique-sites.js';
 // Each entry has a different, intentionally composed environment, rather than a survey coordinate.
 const definitions=[
  ['Terrace Farm','farm',-2800,-1500,'A small hillside farm with rows of crops, a barn, water trough and windmill.'],
@@ -33,9 +34,9 @@ function choose(ax,az,index,type){for(let ring=0;ring<=60;ring++){const n=ring?M
 // local even as the catalogue grows. Exact distance checks remain with callers.
 function makeIndex(size=1000){const buckets=new Map(),key=(x,z)=>`${x},${z}`;return {add(site){const k=key(Math.floor(site.x/size),Math.floor(site.z/size));if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(site);},within(x,z,r){const out=[];for(let ix=Math.floor((x-r)/size);ix<=Math.floor((x+r)/size);ix++)for(let iz=Math.floor((z-r)/size);iz<=Math.floor((z+r)/size);iz++){const b=buckets.get(key(ix,iz));if(b)for(const s of b)if(Math.abs(s.x-x)<=r&&Math.abs(s.z-z)<=r)out.push(s);}return out;}};}
 const index=makeIndex();
-export const LOCATIONS=Object.freeze(definitions.map(([name,type,ax,az,description,variant=0,region=''],i)=>{const {x,z}=choose(ax,az,index,type);const site=Object.freeze({id:`location:${i+1}`,name,type,x,z,y:heightAt(x,z),destination:Object.freeze({x:x+65,z}),biome:biomeAt(x,z),description,variant,region});index.add(site);return site;}));
+export const LOCATIONS=Object.freeze(definitions.map(([name,type,ax,az,description,variant=0,region=''],i)=>{const {x,z}=choose(ax,az,index,type);const site=Object.freeze({id:`location:${i+1}`,name,type,x,z,y:heightAt(x,z),destination:Object.freeze({x:x+65,z}),biome:biomeAt(x,z),description,variant,region,design:locationDesign(`location:${i+1}`)});index.add(site);return site;}));
 export function locationsWithin(x,z,distance){return index.within(x,z,distance);}
 export function nearLocation(x,z,distance=80){return locationsWithin(x,z,distance).some(s=>Math.hypot(s.x-x,s.z-z)<distance);}
 // The central structures are solid; smaller furnishings are decorative.
 export function locationColliders(){return LOCATIONS.map(s=>({x:s.x,z:s.z,radius:s.type==='windfarm'?4:s.type==='camp'?4:7}));}
-export function locationNotes(s){return `${s.name}: ${s.description} ${s.biome} terrain, approximately ${Math.round(s.y)} metres above sea level. Coordinates ${s.x}, ${s.z} metres.`;}
+export function locationNotes(s){return `${s.name}: ${s.description} Its local landmarks include a ${s.design.description}. ${s.biome} terrain, approximately ${Math.round(s.y)} metres above sea level. Coordinates ${s.x}, ${s.z} metres.`;}
