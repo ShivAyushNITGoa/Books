@@ -1,5 +1,6 @@
 import {heightAt,canWalk,biomeAt,WORLD_LIMIT} from './terrain.js';
 import {WAYSTATIONS} from './waystations.js';
+import {districtDefinitions} from './districts.js';
 // Each entry has a different, intentionally composed environment, rather than a survey coordinate.
 const definitions=[
  ['Terrace Farm','farm',-2800,-1500,'A small hillside farm with rows of crops, a barn, water trough and windmill.'],
@@ -23,11 +24,12 @@ const definitions=[
  ['Ridge Weather Station','weather',16500,-7000,'A field weather station with instrument masts, a turning wind vane and a control hut.'],
  ['Sunstone Plaza','plaza',18000,3000,'An open stone plaza with a fountain, colonnades, benches and planted borders.']
 ];
+definitions.push(...districtDefinitions());
 function suitable(x,z){const y=heightAt(x,z);if(y<6||y>90||!canWalk(x+65,z))return false;for(const [dx,dz] of [[0,0],[-40,-40],[-40,40],[40,-40],[40,40],[65,0],[-55,0],[0,55],[0,-55]]){const h=heightAt(x+dx,z+dz);if(h<3||Math.abs(h-y)>7)return false;}return true;}
 export function waterNear(x,z){for(const r of [90,150,220,300])for(let i=0;i<16;i++){const a=i*Math.PI/8;if(heightAt(x+Math.cos(a)*r,z+Math.sin(a)*r)<.5)return true;}return false;}
-function choose(ax,az,already,type){for(let ring=0;ring<=36;ring++){const n=ring?Math.max(8,ring*8):1;for(let i=0;i<n;i++){const a=i*Math.PI*2/n,x=Math.round(ax+ring*75*Math.cos(a)),z=Math.round(az+ring*75*Math.sin(a));if(Math.abs(x)>WORLD_LIMIT-150||Math.abs(z)>WORLD_LIMIT-150||Math.hypot(x,z)<1800||WAYSTATIONS.some(s=>Math.hypot(x-s.x,z-s.z)<250)||already.some(s=>Math.hypot(x-s.x,z-s.z)<400))continue;if(suitable(x,z)&&(!['mill','birdhide'].includes(type)||waterNear(x,z)))return{x,z};}}throw Error(`Cannot place location near ${ax}, ${az}`);}
+function choose(ax,az,already,type){for(let ring=0;ring<=60;ring++){const n=ring?Math.max(8,ring*8):1;for(let i=0;i<n;i++){const a=i*Math.PI*2/n,x=Math.round(ax+ring*75*Math.cos(a)),z=Math.round(az+ring*75*Math.sin(a));if(Math.abs(x)>WORLD_LIMIT-150||Math.abs(z)>WORLD_LIMIT-150||Math.hypot(x,z)<1800||WAYSTATIONS.some(s=>Math.hypot(x-s.x,z-s.z)<250)||already.some(s=>Math.hypot(x-s.x,z-s.z)<400))continue;if(suitable(x,z)&&(!['mill','birdhide'].includes(type)||waterNear(x,z)))return{x,z};}}throw Error(`Cannot place location near ${ax}, ${az}`);}
 const placed=[];
-export const LOCATIONS=Object.freeze(definitions.map(([name,type,ax,az,description],i)=>{const {x,z}=choose(ax,az,placed,type);const site=Object.freeze({id:`location:${i+1}`,name,type,x,z,y:heightAt(x,z),destination:Object.freeze({x:x+65,z}),biome:biomeAt(x,z),description});placed.push(site);return site;}));
+export const LOCATIONS=Object.freeze(definitions.map(([name,type,ax,az,description,variant=0],i)=>{const {x,z}=choose(ax,az,placed,type);const site=Object.freeze({id:`location:${i+1}`,name,type,x,z,y:heightAt(x,z),destination:Object.freeze({x:x+65,z}),biome:biomeAt(x,z),description,variant});placed.push(site);return site;}));
 export function nearLocation(x,z,distance=80){return LOCATIONS.some(s=>Math.abs(s.x-x)<distance&&Math.abs(s.z-z)<distance&&Math.hypot(s.x-x,s.z-z)<distance);}
 // The central structures are solid; smaller furnishings are decorative.
 export function locationColliders(){return LOCATIONS.map(s=>({x:s.x,z:s.z,radius:s.type==='windfarm'?4:s.type==='camp'?4:7}));}
