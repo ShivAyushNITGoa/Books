@@ -19,6 +19,11 @@ export function createWaystations(scene){
  const ly=localY(8,-1);part(g,cylinder,wood,8,ly+.75,-1,.13,1.5,.13);part(g,box,metal,8,ly+1.65,-1,.6,.55,.6);part(g,box,roof,8,ly+1.98,-1,.7,.12,.7);
  if(s.type==='shelter'||s.type==='observatory'){const cy=localY(-7,3);part(g,box,wood,-7,cy+.5,3,1.2,1,1.2);part(g,box,metal,-7,cy+1.02,3,1.2,.08,1.2);}
  if(s.type==='tower'){for(const y of [3,5])part(g,box,wood,0,y,2.15,4.3,.16,.16);}
+ // Grounded approach pavers and small field court enrich all older landmarks.
+ for(let dx=12;dx<=22;dx+=2){const py=localY(dx,0);part(g,box,stone,dx,py+.08,0,1.6,.16,2);}
+ for(const dz of [-13,13]){const py=localY(-10,dz);part(g,cylinder,stone,-10,py+.35,dz,1,.7,1);part(g,sphere,roof,-10,py+1.45,dz,1.3,1.1,1.3);}
+ for(const dx of [-4,0,4]){const py=localY(dx,14);part(g,box,wood,dx,py+.7,14,.2,1.4,.2);part(g,box,wood,dx+2,py+1,14,4,.12,.12);}
+ const ty=localY(-8,-8);part(g,box,wood,-8,ty+1,-8,4,.2,2);for(const dx of [-1.5,1.5])part(g,box,wood,-8+dx,ty+.5,-8,.18,1,.18);part(g,box,metal,-8,ty+1.2,-8,1,.15,.8);part(g,cylinder,stone,-10,ty+.55,-10,.65,1.1,.65);
  g.visible=false;scene.add(g);return {station:s,group:g};});
  return {update(x,z){for(const {station:s,group:g} of items)g.visible=Math.abs(s.x-x)<1600&&Math.abs(s.z-z)<1600;}};
 }

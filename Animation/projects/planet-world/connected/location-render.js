@@ -1,5 +1,5 @@
 import * as T from '../../../engine/vendor/three.module.js';
-import {LOCATIONS} from './locations.js';
+import {locationsWithin} from './locations.js';
 import {heightAt} from './terrain.js';
 
 // The original twenty sites and five regions of ten shared design families sit on the same heightfield.
@@ -17,7 +17,7 @@ export function createLocations(scene){
   function crate(x,z){box('woodLight',x,.6,z,1.2,1.2,1.2);box('darkWood',x,.65,z-.61,1.2,.12,.06);}
   function path(){for(let x=14;x<=60;x+=4)box('stone',x,.09,0,3.5,.2,2.7);}
   function fence(x,z,length,alongX=true){const n=Math.round(length/4);for(let i=0;i<=n;i++){const a=-length/2+i*length/n,xx=x+(alongX?a:0),zz=z+(alongX?0:a);box('wood',xx,.75,zz,.22,1.5,.22);if(i<n)box('woodLight',xx+(alongX?length/n/2:0),.95,zz+(alongX?0:length/n/2),alongX?length/n:.12,.12,alongX?.12:length/n);}}
-  function building(x,z,w=11,d=9,h=5,wall='woodLight',roof='roof'){box('stone',x,.18,z,w+.8,.36,d+.8);box(wall,x,h/2,z,w,h,d);mesh(cone,roof,x,h+2,z,Math.max(w,d)*.82,4,Math.max(w,d)*.82,Math.PI/4);box('darkWood',x+w/2+.04,1.5,z,.13,3,2);for(const dz of [-1.1,1.1])box('cream',x+w/2+.12,1.6,z+dz,.15,3.2,.12);box('woodLight',x+w/2+1,.25,z,2,.5,3);for(const dz of [-d*.3,d*.3]){box('glass',x+w/2+.08,3,z+dz,.12,1.5,1.5);box('darkWood',x+w/2+.14,3,z+dz,.12,.12,1.6);box('darkWood',x+w/2+.14,3,z+dz,.12,1.6,.12);}box('darkStone',x-3,h+2,z+2,1,3,1);}
+  function building(x,z,w=11,d=9,h=5,wall='woodLight',roof='roof'){box('stone',x,.18,z,w+.8,.36,d+.8);box(wall,x,h/2,z,w,h,d);mesh(cone,roof,x,h+2,z,Math.max(w,d)*.82,4,Math.max(w,d)*.82,Math.PI/4);box('darkWood',x+w/2+.04,1.5,z,.13,3,2);for(const dz of [-1.1,1.1])box('cream',x+w/2+.12,1.6,z+dz,.15,3.2,.12);box('woodLight',x+w/2+1,.25,z,2,.5,3);for(const dz of [-d*.3,d*.3]){box('glass',x+w/2+.08,3,z+dz,.12,1.5,1.5);box('darkWood',x+w/2+.14,3,z+dz,.12,.12,1.6);box('darkWood',x+w/2+.14,3,z+dz,.12,1.6,.12);}box('darkStone',x-3,h+2,z+2,1,3,1);box('metal',x+w/2+.14,1.5,z+.65,.12,.22,.22);for(const dz of [-d*.3,d*.3]){box('cream',x+w/2+.2,2.2,z+dz,.3,.18,1.9);box('wood',x+w/2+.16,3.8,z+dz,.22,.18,1.9);}box('darkWood',x,h-.12,z,w+.5,.25,d+.5);}
   function tree(x,z,fruit=false){cyl('wood',x,2,z,.38,4);ball('leaf',x,5.4,z,2.8,2.2,2.5);ball('leafLight',x-1.1,6,z,1.6);if(fruit)for(const [dx,dy,dz] of [[1.4,5,1],[-1,5.5,1.4],[.5,6,-1.2],[-1.6,5,-.4]])ball('red',x+dx,dy,z+dz,.3);}
   function bed(x,z,plants='leaf'){box('soil',x,.15,z,8,.3,4);for(let a=-3;a<=3;a+=2)for(let b=-1;b<=1;b+=2){cyl(plants,x+a,.5,z+b,.35,.7);ball(plants==='leaf'?'flower':'leafLight',x+a,.9,z+b,.22);}}
   function lantern(x,z){post(x,z,2.5);box('metal',x,2.7,z,.7,.55,.7);box('cream',x,2.72,z,.48,.35,.72);box('roof',x,3.05,z,.85,.15,.85);}
@@ -96,7 +96,33 @@ export function createLocations(scene){
   }else if(site.type==='nursery'){
    const transparent=new T.MeshStandardMaterial({color:'#a7d9d0',transparent:true,opacity:.42,roughness:.28,side:T.DoubleSide,depthWrite:false});transparent.userData.siteOwned=true;for(const z of [-8,8])for(const x of [-12,0,12])post(x,z,5);for(const z of [-8,8]){box('metal',0,5,z,25,.25,.25);mesh(cube,transparent,0,2.5,z,24,4.8,.1);}for(const x of [-12,12])mesh(cube,transparent,x,2.5,0,.1,4.8,16);mesh(cube,transparent,0,5.2,0,24,.2,16);for(const z of [-4,0,4])for(const x of [-8,0,8])bed(x,z,'leaf');for(const z of [-25,25]){bed(-15,z,'flower');bed(-4,z,'flower');}box('water',-23,.5,0,4,.6,2);crate(16,18);
   }
+  // A layered forecourt and thematic work/display area extend every design,
+  // including the earlier 70. Layout, materials and vegetation vary by site.
+  const seed=Number(site.id.split(':')[1]),side=seed%2?1:-1,edge=side*42;
+  for(let i=0;i<6;i++){const px=22+i*5;box(i%2?'cream':'stone',px,.12,side*4,2,.18,.3);}
+  for(const x of [18,32]){cyl('terracotta',x,.45,edge,.65,.9);ball(seed%3?'flower':'leafLight',x,1.2,edge,.8,1,.8);}
+  // A covered information table anchors a distinct side court.
+  for(const x of [10,18])for(const z of [edge-3,edge+3])post(x,z,3.4);
+  box(regionalRoof,14,3.6,edge,10,.35,8);box('woodLight',14,1,edge,6,.2,2.5);
+  for(const x of [12,14,16]){box('cream',x,1.15,edge,.9,.1,1.3);box('darkWood',x,1.22,edge,.6,.05,.08);}
+  lantern(24,edge);bench(2,edge);tree(-36,-edge,seed%3===0);
+  const cultivation=['farm','garden','orchard','vineyard','glasshouse','nursery','communityfarm','monastery'];
+  const industry=['windfarm','solarfield','quarry','railway','depot','pottery','weather','research','fieldlab','observatory'];
+  if(cultivation.includes(site.type)){
+   for(const x of [4,14,24]){box('soil',x,.25,-edge,7,.5,3);for(const dx of [-2,0,2]){cyl('leaf',x+dx,.75,-edge,.3,1);ball('flower',x+dx,1.3,-edge,.28);}}
+   box('water',-4,.6,-edge,4,.7,2);crate(-10,-edge);crate(-12,-edge+2);
+  }else if(industry.includes(site.type)){
+   for(const x of [5,10,15]){crate(x,-edge);cyl('metal',x+1,1,-edge+2,.55,2);}
+   for(const x of [22,28])post(x,-edge,4);box('woodLight',25,3.7,-edge,7,.3,1);box('metal',25,2.1,-edge,5,2.5,.16);for(const x of [23,25,27])ball('cream',x,2.3,-edge+.15,.3);
+  }else{
+   for(const x of [4,14,24]){cyl('stone',x,.4,-edge,2,.8);ball(x===14?regionalRoof:'flower',x,1.7,-edge,.9,1.5,.9);}
+   bench(-5,-edge);lantern(31,-edge);for(const x of [0,8,16,24])box('stone',x,.09,-edge+side*4,6,.18,1.4);
+  }
+  // Regional accents create recognisable variations without allocating assets globally.
+  if(seed%3===0){for(const z of [edge-5,edge+5]){cyl('stone',-24,.7,z,.8,1.4);ball('leafLight',-24,2,z,1.4);}}
+  else if(seed%3===1){for(const x of [-22,-19,-16]){cyl('wood',x,.7,edge,.65,1.4);box('metal',x,.9,edge,1.35,.1,.12);}}
+  else{for(const x of [-23,-19,-15]){cyl('terracotta',x,.5,edge,.55,1);ball('flower',x,1.2,edge,.6);}}
   scene.add(group);return {site,group,objects,animations};
  }
- const loaded=new Map();return {update(x,z){for(const site of LOCATIONS){const nearby=Math.abs(site.x-x)<1500&&Math.abs(site.z-z)<1500,item=loaded.get(site.id);if(nearby&&!item)loaded.set(site.id,make(site));else if(!nearby&&item){scene.remove(item.group);const owned=new Set();item.group.traverse(o=>{if(o.material?.userData?.siteOwned)owned.add(o.material);});for(const material of owned){material.map?.dispose();material.dispose();}loaded.delete(site.id);}}},tick(time){for(const item of loaded.values())for(const {hub,phase} of item.animations)hub.rotation.z=time*.45+phase;},counts(){return [...loaded.values()].map(i=>({id:i.site.id,objects:i.objects}));}};
+ const loaded=new Map();return {update(x,z){for(const site of locationsWithin(x,z,1500))if(!loaded.has(site.id))loaded.set(site.id,make(site));for(const [id,item] of loaded){const {site}=item;if(Math.abs(site.x-x)>1500||Math.abs(site.z-z)>1500){scene.remove(item.group);const owned=new Set();item.group.traverse(o=>{if(o.material?.userData?.siteOwned)owned.add(o.material);});for(const material of owned){material.map?.dispose();material.dispose();}loaded.delete(id);}}},tick(time){for(const item of loaded.values())for(const {hub,phase} of item.animations)hub.rotation.z=time*.45+phase;},counts(){return [...loaded.values()].map(i=>({id:i.site.id,objects:i.objects}));}};
 }
