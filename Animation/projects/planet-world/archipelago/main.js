@@ -8,6 +8,8 @@ import {createDocks} from './docks.js';
 import {walkingRoute,sailingRoute,colliderIndex,routeDistance,segmentClear} from './navigation.js';
 import {createEditor} from './editor.js';
 import {PLACE_KEY,validatePlaces} from './storage.js';
+import {QUEST_KEY,QUESTIONS,defaultQuest,validateQuest,currentQuestion,answerQuestion} from './field-quest.js';
+import {CHECKPOINT_KEY,validateCheckpoint,restoreCheckpoint} from './checkpoint.js';
 import {JOURNAL_KEY,validateJournal,recordVisit,discoverableIsland} from './journal.js';
 import {TRAIL_KEY,TRAILS,STAMP_RADIUS,defaultTrails,validateTrails,currentStop,canStamp,stampTrail,selectTrail,restartTrail} from './trails.js';
 import {bindMapGestures} from './map-gestures.js';
@@ -48,7 +50,7 @@ let ownExplorer=createExplorer(avatarStyle);scene.add(ownExplorer.root);
 const gameUI=setupGameUI({onMenuChange:()=>cameraUpdate()});
 function avatarFoot(){return aboard?1.3:flying?flyY-1.7:walkingHeight(x,z);}
 for(const field of ['name','skin','hair','shirt','pants','hat'])$('avatar-'+field).value=avatarStyle[field];$('avatar-backpack').checked=avatarStyle.backpack;$('avatar-hair-style').value=avatarStyle.hairStyle;
-function updateAvatar(){try{avatarStyle=validateAvatar({name:$('avatar-name').value,skin:$('avatar-skin').value,hair:$('avatar-hair').value,shirt:$('avatar-shirt').value,pants:$('avatar-pants').value,hairStyle:$('avatar-hair-style').value,hat:$('avatar-hat').value,backpack:$('avatar-backpack').checked});$('avatar-error').textContent='';try{localStorage.setItem(AVATAR_KEY,JSON.stringify(avatarStyle));}catch{}ownExplorer.dispose();ownExplorer=createExplorer(avatarStyle);scene.add(ownExplorer.root);cameraUpdate();}catch{$('avatar-error').textContent='Enter a display name of 1–20 characters.';}}
+function updateAvatar(){try{avatarStyle=validateAvatar({name:$('avatar-name').value,skin:$('avatar-skin').value,hair:$('avatar-hair').value,shirt:$('avatar-shirt').value,pants:$('avatar-pants').value,hairStyle:$('avatar-hair-style').value,hat:$('avatar-hat').value,backpack:$('avatar-backpack').checked});$('avatar-error').textContent='';try{localStorage.setItem(AVATAR_KEY,JSON.stringify(avatarStyle));}catch{$('avatar-error').textContent='Explorer style could not be saved; it will last only for this session.';}ownExplorer.dispose();ownExplorer=createExplorer(avatarStyle);scene.add(ownExplorer.root);cameraUpdate();}catch{$('avatar-error').textContent='Enter a display name of 1–20 characters.';}}
 for(const field of ['name','skin','hair','shirt','pants','hat','backpack','hair-style'])$('avatar-'+field).addEventListener('input',updateAvatar);
 $('avatar-view').onclick=()=>{thirdPerson=!thirdPerson;$('avatar-view').setAttribute('aria-pressed',String(thirdPerson));$('avatar-view').textContent=thirdPerson?'Use first-person view':'Show my explorer · third person';cameraUpdate();};
 function colliders(){return [...features.colliders,...(editor?editor.colliders():[])];}
@@ -62,28 +64,44 @@ const select=$('destination');function renderDestinations(){const selected=selec
 function syncMapChoices(){const dropdown=$('map-destination');dropdown.replaceChildren();for(const [id,p] of Object.entries(destinations)){const o=document.createElement('option');o.value=id;o.textContent=p.name;dropdown.append(o);}if(destinations[select.value])dropdown.value=select.value;}
 $('map-destination').onchange=e=>{const id=e.target.value;$('location-search').value='';renderDestinations();select.value=id;stopNavigation('Destination selected.');const p=destinations[select.value];if(p){expandedCenter={x:p.x,z:p.z};expandedZoom=['city','school','hospital','market','library','theme','hamlet'].includes(p.kind)?16:4;}drawMaps();};
 $('location-search').oninput=renderDestinations;renderDestinations();select.value='island:erangel';
+// The field quest is an optional local observation activity.
+let quest=defaultQuest(),questCanSave=true,questRaw=null;
+try{questRaw=localStorage.getItem(QUEST_KEY);if(questRaw!==null)quest=validateQuest(JSON.parse(questRaw));}catch{questCanSave=false;$('quest-message').textContent='Stored field quest could not be read; changes last only for this session.';}
+function renderQuest(){
+ const q=currentQuestion(quest);$('quest-progress').textContent=`${quest.completed.length} / ${QUESTIONS.length} observations`; $('quest-question').textContent=q?q.question:'Field quest complete · Observer badge earned!';
+ $('quest-answer').disabled=!q;$('quest-hint').disabled=!q;$('quest-target').disabled=!q;$('quest-hint-text').textContent='';
+ $('quest-choices').replaceChildren(...(q?q.choices:[]).map((choice,index)=>{const label=document.createElement('label'),radio=document.createElement('input');radio.type='radio';radio.name='quest-choice';radio.value=String(index);label.append(radio,document.createTextNode(choice));return label;}));
+}
+$('quest-hint').onclick=()=>{const q=currentQuestion(quest);if(q)$('quest-hint-text').textContent=q.hint;};
+$('quest-target').onclick=()=>{const q=currentQuestion(quest);if(!q)return;$('location-search').value='';renderDestinations();select.value=q.destination;stopNavigation('Field quest place selected. Choose a travel mode.');drawMaps();gameUI.selectTab('navigate');};
+$('quest-answer').onclick=()=>{const q=currentQuestion(quest),choice=document.querySelector('input[name="quest-choice"]:checked');if(!q)return;if(!choice){$('quest-message').textContent='Choose an answer first.';return;}try{const result=answerQuestion(quest,Number(choice.value),destinations[q.destination],{x,z,flying,aboard,swimming:!flying&&!aboard&&isSwimming(x,z)});if(!result.correct){$('quest-message').textContent='Not quite. Read the field notes and try again.';return;}quest=result.state;if(questCanSave)try{if(localStorage.getItem(QUEST_KEY)!==questRaw)throw Error('changed');questRaw=JSON.stringify(quest);localStorage.setItem(QUEST_KEY,questRaw);}catch{questCanSave=false;}renderQuest();$('quest-message').textContent=questCanSave?(currentQuestion(quest)?'Correct! The next observation is ready.':'Correct! Observer badge earned.'):'Correct, but progress lasts only for this session.';}catch(err){$('quest-message').textContent=err.message;}};
+renderQuest();
 // Trails retain progress on this device and never replace unreadable data.
-let trailState=defaultTrails(),trailCanSave=true;
-try{const raw=localStorage.getItem(TRAIL_KEY);if(raw!==null)trailState=validateTrails(JSON.parse(raw));}catch{trailCanSave=false;$('trail-message').textContent='Stored trail progress could not be read; progress lasts only for this session.';}
-function saveTrails(){if(trailCanSave)try{localStorage.setItem(TRAIL_KEY,JSON.stringify(trailState));}catch{trailCanSave=false;$('trail-message').textContent='Could not save trail progress; changes last only for this session.';}}
+let trailState=defaultTrails(),trailCanSave=true,trailRaw=null;
+try{trailRaw=localStorage.getItem(TRAIL_KEY);if(trailRaw!==null)trailState=validateTrails(JSON.parse(trailRaw));}catch{trailCanSave=false;$('trail-message').textContent='Stored trail progress could not be read; progress lasts only for this session.';}
+function saveTrails(){if(trailCanSave)try{if(localStorage.getItem(TRAIL_KEY)!==trailRaw)throw Error('changed');const raw=JSON.stringify(trailState);localStorage.setItem(TRAIL_KEY,raw);trailRaw=raw;}catch{trailCanSave=false;$('trail-message').textContent='Could not save trail progress, or another tab changed it; changes last only for this session. Reload or restore a backup.';}}
 for(const trail of TRAILS){const option=document.createElement('option');option.value=trail.id;option.textContent=trail.name;$('trail-choice').append(option);}
 function updateTrailPosition(){
  const point=destinations[currentStop(trailState)],player={x,z,flying,aboard,swimming:!flying&&!aboard&&isSwimming(x,z)},distance=point?Math.round(Math.hypot(point.x-x,point.z-z)):0,ready=canStamp(trailState,point,player);
- $('trail-stamp').disabled=!ready;
+ $('trail-stamp').disabled=!ready;$('objective-stamp').hidden=!ready;
+ const trail=TRAILS.find(t=>t.id===trailState.active);$('objective-title').textContent=trail.name;$('objective-next').textContent=point?point.name:'Trail complete';$('objective-distance').textContent=point?(ready?'Ready to stamp':`${distance} m · ${flying?'flying':aboard?'aboard':player.swimming?'swimming':'on foot'}`):'Badge earned';
  const message=!point?'Trail complete. Restart to play again.':ready?'You are at the stop. Stamp it now.':flying?'Land on clear ground to stamp.':aboard?'Leave the boat and approach on foot.':player.swimming?'Reach land on foot to stamp.':`${distance} m to next stop · reach within ${STAMP_RADIUS} m on foot.`;
  if($('trail-distance').textContent!==message)$('trail-distance').textContent=message;
 }
 function renderTrail(){
- const trail=TRAILS.find(t=>t.id===trailState.active),progress=trailState.progress[trail.id];$('trail-choice').value=trail.id;$('trail-description').textContent=trail.description;$('trail-progress').textContent=`${progress.next} / ${trail.stops.length} stops`;$('trail-badges').textContent=`${TRAILS.filter(t=>trailState.progress[t.id].earned).length} / ${TRAILS.length} badges`;
- $('trail-stops').replaceChildren(...trail.stops.map((id,index)=>{const li=document.createElement('li');li.textContent=destinations[id].name;li.dataset.state=index<progress.next?'done':index===progress.next?'current':'upcoming';return li;}));$('trail-target').disabled=!currentStop(trailState);updateTrailPosition();
+ const trail=TRAILS.find(t=>t.id===trailState.active),progress=trailState.progress[trail.id];$('trail-choice').value=trail.id;$('trail-description').textContent=trail.description;$('trail-progress').textContent=`${trail.stops.filter(id=>progress.completed.includes(id)).length} / ${trail.stops.length} stops`;$('trail-badges').textContent=`${TRAILS.filter(t=>trailState.progress[t.id].earned).length} / ${TRAILS.length} badges`;
+ $('badge-shelf').replaceChildren(...TRAILS.map(t=>{const badge=document.createElement('span');badge.dataset.earned=String(trailState.progress[t.id].earned);badge.textContent=`${trailState.progress[t.id].earned?'★':'○'} ${t.name}`;return badge;}));
+ $('trail-stops').replaceChildren(...trail.stops.map((id,index)=>{const li=document.createElement('li');li.textContent=destinations[id].name;li.dataset.state=progress.completed.includes(id)?'done':id===currentStop(trailState)?'current':'upcoming';return li;}));$('trail-target').disabled=!currentStop(trailState);updateTrailPosition();
 }
 $('trail-choice').onchange=e=>{trailState=selectTrail(trailState,e.target.value);saveTrails();renderTrail();};
 $('trail-target').onclick=()=>{const id=currentStop(trailState);if(!id)return;$('location-search').value='';renderDestinations();select.value=id;stopNavigation('Trail stop selected. Choose walk, sail or fly.');drawMaps();gameUI.selectTab('navigate');};
 $('trail-stamp').onclick=()=>{const id=currentStop(trailState),player={x,z,flying,aboard,swimming:!flying&&!aboard&&isSwimming(x,z)};if(!canStamp(trailState,destinations[id],player))return;trailState=stampTrail(trailState,destinations[id],player);saveTrails();if(trailCanSave)$('trail-message').textContent=currentStop(trailState)?'Stop stamped! Your next stop is ready.':'Trail completed! Badge earned.';renderTrail();};
+$('objective-stamp').onclick=()=>$('trail-stamp').click();
+$('objective-open').onclick=()=>{if($('game-panel').hidden)$('game-menu').click();gameUI.selectTab('trails');};
 $('trail-restart').onclick=()=>{if(!confirm('Restart this trail? Your earned badge will be kept.'))return;trailState=restartTrail(trailState);saveTrails();if(trailCanSave)$('trail-message').textContent='Trail restarted. Earned badges are kept.';renderTrail();};
 renderTrail();
-let journal={version:1,visited:[]},journalCanSave=true;
-try{const raw=localStorage.getItem(JOURNAL_KEY);if(raw!==null)journal=validateJournal(JSON.parse(raw));}catch{journalCanSave=false;$('journal-status').textContent='Stored journal could not be read; new visits last only for this session.';}
+let journal={version:1,visited:[]},journalCanSave=true,journalRaw=null;
+try{journalRaw=localStorage.getItem(JOURNAL_KEY);if(journalRaw!==null)journal=validateJournal(JSON.parse(journalRaw));}catch{journalCanSave=false;$('journal-status').textContent='Stored journal could not be read; new visits last only for this session.';}
 function renderJournal(){
  $('journal-count').textContent=`${journal.visited.length} / ${ISLANDS.length}`;
  $('journal-list').replaceChildren(...ISLANDS.map(island=>{const li=document.createElement('li'),button=document.createElement('button'),visited=journal.visited.includes(island.id);button.type='button';button.textContent=`${visited?'✓':'○'} ${island.name} · ${visited?'visited':'not visited'}`;button.dataset.journalIsland=island.id;button.onclick=()=>{$('location-search').value='';renderDestinations();select.value=`island:${island.id}`;stopNavigation(`Selected ${island.name}. Choose a travel mode.`);drawMaps();};li.append(button);return li;}));
@@ -91,7 +109,7 @@ function renderJournal(){
 function discoverIsland(island){
  if(!island||journal.visited.includes(island.id))return;
  journal=recordVisit(journal,island.id);
- if(journalCanSave)try{localStorage.setItem(JOURNAL_KEY,JSON.stringify(journal));}catch{journalCanSave=false;$('journal-status').textContent='Could not save journal; new visits last only for this session.';}
+ if(journalCanSave)try{if(localStorage.getItem(JOURNAL_KEY)!==journalRaw)throw Error('changed');const raw=JSON.stringify(journal);localStorage.setItem(JOURNAL_KEY,raw);journalRaw=raw;}catch{journalCanSave=false;$('journal-status').textContent='Could not save journal, or another tab changed it; new visits last only for this session. Reload or restore a backup.';}
  renderJournal();
 }
 renderJournal();
@@ -143,6 +161,25 @@ function advanceFlight(dt){if(!flightTask)return;const task=flightTask,speed=Num
 $('takeoff').onclick=()=>{takeOff();cameraUpdate();};$('land-camera').onclick=landing;$('fly-destination').onclick=startFlight;$('map-fly').onclick=()=>{$('world-map-dialog').close();startFlight();};$('flight-speed').oninput=e=>{$('flight-speed-value').textContent=`${e.target.value} m/s`;drawMaps();};
 $('quick-view').onclick=()=>$('avatar-view').click();$('quick-flight').onclick=()=>flying?landing():takeOff();$('quick-boat').onclick=()=>aboard?$('leave-boat').click():$('board-boat').click();$('quick-stop').onclick=()=>stopNavigation();$('quick-level').onclick=()=>{pitch=0;cameraUpdate();};
 editor=createEditor({scene,host,camera,ground:terrain.groundMeshes,trees:features.colliders,getPlayer:()=>({x,z}),onChanged:()=>{mapDirty=true;if(nav||flightTask)stopNavigation('World changed; choose a journey again.');},status,placementAllowed:(a,b)=>!dockAt(a,b)&&heightAt(a,b)>1&&canWalk(a,b,nearbyColliders(a,b)),groundHeight:heightAt});
+// Checkpoints are restored only after the editor has loaded its colliders.
+let checkpointRaw=null,checkpointWritable=true;
+function checkpointNotice(message){status.textContent=message;$('checkpoint-status').textContent=message;}
+try{
+ checkpointRaw=localStorage.getItem(CHECKPOINT_KEY);
+ if(checkpointRaw!==null){const saved=restoreCheckpoint(JSON.parse(checkpointRaw),colliders());if(saved){x=saved.x;z=saved.z;yaw=saved.yaw;pitch=saved.pitch;flying=saved.flying;aboard=saved.aboard;flyY=saved.flyY;mooring=saved.boat;eyeY=walkingHeight(x,z)+1.7;if(saved.adjusted)checkpointNotice('Saved position was unsafe; returned to a safe starting point.');}}
+}catch{checkpointWritable=false;checkpointNotice('Saved position could not be read. It was not changed; restore a backup or replace it below.');$('checkpoint-recover').hidden=false;}
+function saveCheckpoint(){
+ if(!checkpointWritable)return;
+ try{
+  if(localStorage.getItem(CHECKPOINT_KEY)!==checkpointRaw){checkpointWritable=false;checkpointNotice('Position changed in another tab. Reload before saving again.');return;}
+  const data=validateCheckpoint({version:1,mode:aboard?'boat':flying?'flight':'foot',x,z,yaw,pitch,flyY,boat:mooring}),raw=JSON.stringify(data);
+  if(raw!==checkpointRaw){localStorage.setItem(CHECKPOINT_KEY,raw);checkpointRaw=raw;}
+ }catch{checkpointWritable=false;checkpointNotice('Could not save position; this journey will not resume after reload.');}
+}
+$('checkpoint-recover').onclick=()=>{if(!confirm('Replace the unreadable saved position with your current position? Other saved data will not be changed.'))return;try{localStorage.removeItem(CHECKPOINT_KEY);checkpointRaw=null;checkpointWritable=true;saveCheckpoint();if(checkpointWritable){$('checkpoint-recover').hidden=true;checkpointNotice('Current position saved.');}}catch{checkpointWritable=false;checkpointNotice('Could not replace the saved position.');}};
+window.addEventListener('pagehide',saveCheckpoint);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCheckpoint();});
+window.addEventListener('storage',e=>{if(e.key===CHECKPOINT_KEY&&e.newValue!==checkpointRaw){checkpointWritable=false;checkpointNotice('Position changed in another tab. Reload before saving again.');}});
 const keys=new Set(['w','a','s','d','r','f','shift','arrowup','arrowdown','arrowleft','arrowright']);window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if($('world-map-dialog').open||e.target.matches('input,button,select,textarea')||!keys.has(k))return;e.preventDefault();if(nav||flightTask)stopNavigation('Manual controls active.');held.add(k);});window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{held.clear();touchHeld.clear();turnHeld.clear();resetSticks();});
 host.addEventListener('pointerdown',e=>{host.focus({preventScroll:true});if(editor.isPlacing())return;drag={x:e.clientX,y:e.clientY};host.setPointerCapture(e.pointerId);});host.addEventListener('pointermove',e=>{if(!drag)return;if(nav||flightTask)stopNavigation('Manual controls active.');yaw-=(e.clientX-drag.x)*.0035*controlConfig.lookSensitivity;pitch=Math.max(-1.15,Math.min(1.15,pitch-(e.clientY-drag.y)*.0035*controlConfig.lookSensitivity));drag={x:e.clientX,y:e.clientY};cameraUpdate();});for(const type of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(type,()=>{drag=null;});
 host.addEventListener('wheel',e=>{if(!flying)return;e.preventDefault();if(flightTask)stopNavigation('Manual controls active.');flyY=Math.max(floor(x,z),Math.min(650,flyY-Math.sign(e.deltaY)*12));cameraUpdate();},{passive:false});
@@ -168,7 +205,7 @@ $('control-reset').onclick=()=>{controlConfig={...DEFAULT_CONTROLS};applyControl
 modeUI();applyLight();terrain.update(x,z);terrain.tick();cameraUpdate();$('loading').hidden=true;
 // Render the overview after the first visible frame, once the UI is responsive.
 setTimeout(()=>{if(!overviewReady){renderOverhead(overview,{left:-LIMIT,top:-LIMIT,span:2*LIMIT});overviewReady=true;drawMaps();}},100);
-let last=performance.now(),saveTimer=0;function animate(now){const dt=Math.min((now-last)/1000,.05),startX=x,startZ=z;last=now;const turn=(turnHeld.has('right')?1:0)-(turnHeld.has('left')?1:0);if(turn){yaw+=turn*1.4*dt;cameraUpdate();}if(nav)advanceNavigation(dt);if(flightTask)advanceFlight(dt);if(settings.cycle){settings.hour=(settings.hour+dt*24/180)%24;saveTimer+=dt;if(saveTimer>4){applyLight();saveSettings();saveTimer=0;}}
+let last=performance.now(),saveTimer=0,checkpointTimer=0;function animate(now){const dt=Math.min((now-last)/1000,.05),startX=x,startZ=z;last=now;checkpointTimer+=dt;if(checkpointTimer>=5){saveCheckpoint();checkpointTimer=0;}const turn=(turnHeld.has('right')?1:0)-(turnHeld.has('left')?1:0);if(turn){yaw+=turn*1.4*dt;cameraUpdate();}if(nav)advanceNavigation(dt);if(flightTask)advanceFlight(dt);if(settings.cycle){settings.hour=(settings.hour+dt*24/180)%24;saveTimer+=dt;if(saveTimer>4){applyLight();saveSettings();saveTimer=0;}}
  const stick=configuredStickAxes(sticks.move,controlConfig),axes=clampAxes((held.has('w')||held.has('arrowup')||touchHeld.has('forward')?1:0)-(held.has('s')||held.has('arrowdown')||touchHeld.has('back')?1:0)+stick.forward,(held.has('d')||held.has('arrowright')||touchHeld.has('right')?1:0)-(held.has('a')||held.has('arrowleft')||touchHeld.has('left')?1:0)+stick.right),f=axes.forward,r=axes.right,v=(held.has('r')||touchHeld.has('rise')?1:0)-(held.has('f')||touchHeld.has('descend')?1:0);
  if(f||r||(flying&&v)){if(flying){const speed=manualFlightSpeed(Number($('flight-speed').value),held.has('shift'));flyY=Math.max(floor(x,z),Math.min(650,flyY+v*speed*.6*dt));const nx=x+(Math.sin(yaw)*f+Math.cos(yaw)*r)*speed*dt,nz=z+(Math.cos(yaw)*f-Math.sin(yaw)*r)*speed*dt;if(segmentClear({x,z},{x:nx,z:nz},(a,b)=>Math.abs(a)<=LIMIT&&Math.abs(b)<=LIMIT&&floor(a,b)<=flyY,10)){x=nx;z=nz;}else status.textContent='Terrain or world edge ahead.';}else if(aboard){yaw+=r*1.2*dt;const speed=boatSpeed(held.has('shift')),nx=x+Math.sin(yaw)*f*speed*dt,nz=z+Math.cos(yaw)*f*speed*dt;if(canSail(nx,nz)){x=nx;z=nz;status.textContent='';}else if(f)status.textContent='Shallow water or world edge ahead.';}else{const speed=Math.hypot(sticks.move.x,sticks.move.y)>0?stickGroundSpeed(isSwimming(x,z)):groundSpeed(isSwimming(x,z),held.has('shift')),dx=(Math.sin(yaw)*f+Math.cos(yaw)*r)*speed*dt,dz=(Math.cos(yaw)*f-Math.sin(yaw)*r)*speed*dt;if(canTravel(x+dx,z+dz,nearbyColliders(x+dx,z+dz))){x+=dx;z+=dz;status.textContent=isSwimming(x,z)?'Swimming. Move toward land to walk.':'';}else if(canTravel(x+dx,z,nearbyColliders(x+dx,z)))x+=dx;else if(canTravel(x,z+dz,nearbyColliders(x,z+dz)))z+=dz;else status.textContent='Building, tree or world edge ahead.';}cameraUpdate();}
  const actual=dt>0?Math.hypot(x-startX,z-startZ)/dt:0;$('move-speed').textContent=`${actual.toFixed(1)} m/s`;if(!aboard&&!flying){const y=walkingHeight(x,z)+1.7;if(Math.abs(y-eyeY)>.001){eyeY+=(y-eyeY)*Math.min(1,dt*8);cameraUpdate();}}ownExplorer.animate(now/1000,actual,'none');terrain.tick();rain.update(now/1000,settings.weather,camera);waterUniforms.time.value=now/1000;sky.position.copy(camera.position);renderer.render(scene,camera);requestAnimationFrame(animate);}requestAnimationFrame(animate);

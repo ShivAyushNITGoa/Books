@@ -1,11 +1,14 @@
 // Cache the public solo exploration shell.
-const CACHE='planet-world-shell-v31';
+const CACHE='planet-world-shell-v32';
 const FILES=[
   "archipelago/preview.html",
   "archipelago/preview.js",
   "archipelago/world.js",
   "archipelago/hamlet-layout.js",
   "archipelago/journal.js",
+  "archipelago/checkpoint.js",
+  "archipelago/field-quest.js",
+  "archipelago/boot.js",
   "archipelago/trails.js",
   "archipelago/themed-sites.js",
   "archipelago/buildings.js",
@@ -97,16 +100,17 @@ const urls=FILES.map(file=>new URL(file,base).href);
 const allowed=new Set(urls);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(urls))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('planet-world-shell-')&&name!==CACHE)await caches.delete(name);await self.clients.claim();})()));
-self.addEventListener('message',event=>{if(event.data==='planet-world-cache-version'&&event.ports[0])event.ports[0].postMessage(CACHE);});
+self.addEventListener('message',event=>{
+ if(event.data!=='planet-world-cache-version'||!event.ports[0])return;
+ event.waitUntil((async()=>{const present=await caches.has(CACHE);if(!present){event.ports[0].postMessage(null);return;}const cache=await caches.open(CACHE);for(const url of urls)if(!await cache.match(url)){event.ports[0].postMessage(null);return;}event.ports[0].postMessage(CACHE);})().catch(()=>event.ports[0].postMessage(null)));
+});
+// Cache-first keeps a controlled page on one installed release rather than mixing
+// assets from a newer deployment. An absent entry may still be fetched online.
 self.addEventListener('fetch',event=>{
  const request=event.request;if(request.method!=='GET')return;
  const url=new URL(request.url);if(url.origin!==base.origin)return;
  let key=new URL(url.pathname,url.origin).href;
  if(url.pathname===base.pathname)key=new URL('index.html',base).href;
  if(!allowed.has(key))return;
- event.respondWith((async()=>{
-  const cache=await caches.open(CACHE);
-  try{const response=await fetch(request);if(response.ok)await cache.put(key,response.clone());return response;}
-  catch{const cached=await cache.match(key);return cached||Response.error();}
- })());
+ event.respondWith((async()=>{const cache=await caches.open(CACHE),cached=await cache.match(key);if(cached)return cached;try{return await fetch(request);}catch{return Response.error();}})());
 });
