@@ -58,7 +58,7 @@ test('eliminated spectators can follow only surviving teammates and inherit thei
  const f=fixture(),a=f.join('Alpha',1,'squad'),b=f.join('Bravo',1,'squad'),c=f.join('Charlie',1,'squad'),d=f.join('Delta',2,'squad');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),[p,q,r,enemy]=room.players;
  Object.assign(p,{x:-90,z:-90,alive:false});Object.assign(q,{x:80,z:10});Object.assign(r,{x:-90,z:0});Object.assign(enemy,{x:80,z:20});
  let state=f.send(a);assert.equal(state.spectate.targetId,b.id);assert.equal(state.spectate.choices,2);assert.equal(state.players.find(x=>x.id===d.id).x,80);
- state=f.send(a,null,'spectate-next');assert.equal(state.spectate.targetId,c.id);assert.equal(state.players.find(x=>x.id===d.id).x,undefined);
+ state=f.engine.update({room:'alpha',id:a.id,token:a.token,action:'spectate-select',spectateTarget:c.id});assert.equal(state.spectate.targetId,c.id);assert.throws(()=>f.engine.update({room:'alpha',id:a.id,token:a.token,action:'spectate-select',spectateTarget:d.id}),/no longer available/);assert.equal(state.players.find(x=>x.id===d.id).x,undefined);
  state=f.engine.update({room:'alpha',id:a.id,token:a.token,spectateId:d.id});assert.equal(state.spectate.targetId,c.id);assert.equal(state.players.find(x=>x.id===d.id).x,undefined);
  r.alive=false;state=f.send(a);assert.equal(state.spectate.targetId,b.id);q.alive=false;state=f.send(a);assert.equal(state.spectate.targetId,null);assert.equal(state.players.find(x=>x.id===d.id).x,undefined);assert.equal(state.loot.length,0);assert.throws(()=>f.send(d,null,'spectate-next'),/only available/);
 });
@@ -268,4 +268,8 @@ test('stackable supply drops split exact quantities and partial pickups conserve
 
 test('supply split drops reject stale amounts and preserve inventory under ground-item limit',()=>{
  const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),p=room.players[0];p.medkits=2;const drop=amount=>f.engine.update({room:'alpha',id:a.id,token:a.token,action:'drop-medkit',dropAmount:amount});assert.throws(()=>drop(3),/Not enough/);assert.equal(p.medkits,2);while(room.loot.length<128)room.loot.push({id:room.nextLootId++,type:'medkit',amount:1,x:0,z:0,available:true});assert.throws(()=>drop(2),/Too many/);assert.equal(p.medkits,2);assert.equal(room.loot.length,128);
+});
+
+test('bleedout takes precedence over a revive due at the same instant, independent of roster order',()=>{
+ for(const downedFirst of [true,false]){const f=fixture(),one=f.join('Alpha',1,'duo'),two=f.join('Bravo',1,'duo'),enemy=f.join('Charlie',2,'duo');f.send(one,null,'start');const r=f.engine.rooms.get('alpha'),downed=r.players[downedFirst?0:1],reviver=r.players[downedFirst?1:0];Object.assign(downed,{x:80,z:0,downed:true,health:0,bleedUntil:f.now+1000});Object.assign(reviver,{x:80,z:2,reviveTarget:downed.id,reviveEnds:f.now+1000});f.step(1000);assert.equal(downed.alive,false);assert.equal(reviver.revives,0);assert.equal(reviver.reviveTarget,null);assert.equal(r.phase,'active');}
 });
