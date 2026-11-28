@@ -58,6 +58,10 @@ Set the Vercel **Root Directory** to `Animation/projects/planet-world`. The incl
 
 The atlas and solar views reuse Carrington's illustrative Natural Earth-derived/procedural Earth artwork, not photographic imagery or measured elevation; see `../carrington-event/assets/earth/CREDITS.md` and `provenance.json`. The archipelago uses original procedural terrain and simple Three.js geometry. The landing-page hero is an AI-generated concept illustration, not a gameplay screenshot; the destination cards show app views. No official PUBG map files or textures are included. The old standalone `archipelago/preview.html` remains an optional, non-playable design study; the main surface is `coast.html`.
 
+## World roadmap
+
+See [WORLD_TODO.md](WORLD_TODO.md) for the current world analysis, prioritized solo-game improvements and verification criteria.
+
 ## Tests
 
 From `Animation/`:
