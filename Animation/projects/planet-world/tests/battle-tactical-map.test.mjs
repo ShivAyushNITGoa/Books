@@ -5,7 +5,7 @@ import {mapProjection,panMap,friendlyMapPlayers} from '../battle/tactical-map.js
 
 test('north-up map projection maps world bounds, centers and zoom consistently',()=>{
  const p=mapProjection(660);assert.equal(p.x(-BOUNDS),0);assert.equal(p.x(BOUNDS),660);assert.equal(p.z(-BOUNDS),0);assert.equal(p.z(BOUNDS),660);assert.equal(p.x(0),330);assert.equal(p.z(0),330);
- const z=mapProjection(660,2,25,-10);assert.equal(z.x(25),330);assert.equal(z.z(-10),330);assert.ok(z.x(26)>330);assert.ok(z.z(-11)<330);assert.equal(z.scale,p.scale*2);
+ const z=mapProjection(660,2,25,-10);assert.equal(z.x(25),330);assert.equal(z.z(-10),330);assert.ok(z.x(26)>330);assert.ok(z.z(-11)<330);assert.equal(z.scale,p.scale*2);for(const point of [-115,-50,0,40,115]){assert.ok(Math.abs(z.worldX(z.x(point))-point)<1e-9);assert.ok(Math.abs(z.worldZ(z.z(point))-point)<1e-9);}
 });
 
 test('map pan clamps at map edges and resets to center at full view',()=>{

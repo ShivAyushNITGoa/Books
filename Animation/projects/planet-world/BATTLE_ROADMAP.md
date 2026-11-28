@@ -52,9 +52,9 @@ This document separates **implemented prototype behavior** from work that is not
 
 ## 7. UI, mobile and accessibility
 
-**Implemented:** HUD, a fixed-slot inventory and nearby-item selector, squad roster, team-only directional pings, minimap/zone and an expanded north-up tactical map with zoom/pan and team-only markers, touch movement and actions, match messages/results, configurable look sensitivity and render scale stored locally. Ping is a simplified server-computed point 30 m ahead, not a full map-marker tool.
+**Implemented:** HUD, a fixed-slot inventory and nearby-item selector, squad roster, team-only directional pings, minimap/zone and an expanded north-up tactical map with zoom/pan and server-validated team ping placement, touch movement and actions, match messages/results, configurable look sensitivity and render scale stored locally. Directional ping is a server-computed point 30 m ahead; map pings use a selected or typed in-bounds coordinate, share its cooldown and expire after ten seconds.
 
-**Remaining:** a more extensive inventory, interactive map pings and customizable control layout, controller/remapping, subtitles, color/visibility settings, training and onboarding. The current events are text, not a full kill-feed or subtitle system.
+**Remaining:** a more extensive inventory, richer map marker types and customizable control layout, controller/remapping, subtitles, color/visibility settings, training and onboarding. The current events are text, not a full kill-feed or subtitle system.
 
 **Gate:** keyboard, touch, controller, screen-reader and contrast reviews; physical-device usability testing and accessible defaults.
 
