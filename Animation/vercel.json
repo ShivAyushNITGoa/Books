@@ -6,15 +6,6 @@
   "outputDirectory": "output/planet-world-vercel",
   "headers": [
     {
-      "source": "/api/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        }
-      ]
-    },
-    {
       "source": "/service-worker.js",
       "headers": [
         {

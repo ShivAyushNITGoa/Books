@@ -66,7 +66,7 @@ jobs:
           echo "FFMPEG_PATH=$ENCODER" >> "$GITHUB_ENV"
           "$BROWSER" --version
           "$ENCODER" -version
-      - name: Battle prototype desktop and mobile browser smoke test
+      - name: Planet World solo desktop and mobile browser smoke test
         run: npm --prefix Animation/projects/planet-world run test:browser
       - name: Real English speech and portrait/landscape export tests
         working-directory: Animation
