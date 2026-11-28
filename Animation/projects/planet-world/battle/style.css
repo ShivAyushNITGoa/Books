@@ -11,3 +11,7 @@
 
 #zone-key{position:absolute;right:18px;top:230px;background:#102920dc;color:#e8e8ca;padding:4px 6px;font-size:8px;letter-spacing:.05em;pointer-events:none}@media(max-width:800px){#zone-key{right:10px;top:168px;font-size:7px;padding:3px 4px}}
 @media(max-width:800px){#flight-status{left:10px;transform:none;max-width:calc(100vw - 130px);white-space:normal}#flight-action{top:210px}}
+
+#spectator{position:absolute;top:130px;left:50%;transform:translateX(-50%);background:#102920ed;border:1px solid #a6c8aa;padding:8px 10px;display:flex;gap:12px;align-items:center;font-size:11px;white-space:nowrap}#spectate-next{min-height:36px}#standings{list-style:none;text-align:left;padding:0;font-size:11px;line-height:1.5}#standings li{border-bottom:1px solid #405b4b;padding:8px 0}#history-panel{font-size:10px;color:#cde4c3;margin:12px 0}#history-panel summary{cursor:pointer;font-weight:800;letter-spacing:.1em}@media(max-width:800px){#spectator{top:157px;left:10px;transform:none;max-width:calc(100vw - 130px);white-space:normal;font-size:9px}}
+
+#hit-confirm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffd48d;font-size:30px;text-shadow:0 1px 4px #000;opacity:0;pointer-events:none;transition:opacity .12s}#hit-confirm.visible{opacity:1}

@@ -4,17 +4,17 @@ This document separates **implemented prototype behavior** from work that is not
 
 ## 1. Match lifecycle
 
-**Implemented:** explicit per-player readiness, host start, cancellable five-second countdown, solo/duo/squad team limits, a fixed aircraft route with manual/automatic jumping and parachute deployment, steerable descent and collision-safe ground landing, fixed loot, a fixed-slot inventory with selected pickups, equipment and item/death drops, four server-generated nested zone phases with moving centers, current/next indicators and timed damage, health/armor, weapon knockdowns, interrupted four-second revives, bleedout, team wipe, match-only results and host return to room. Zone damage eliminates knocked players immediately; vehicle destruction eliminates its occupant. Revives restore 35 health, and teammates cannot damage one another. Results and stats disappear on room reset or process restart.
+**Implemented:** explicit per-player readiness, host start, cancellable five-second countdown, solo/duo/squad team limits, a fixed aircraft route with manual/automatic jumping and parachute deployment, steerable descent and collision-safe ground landing, three room-selected loot presets, a fixed-slot inventory with selected pickups, equipment and item/death drops, four server-generated nested zone phases with moving centers, current/next indicators and timed damage, health/armor, weapon knockdowns, interrupted four-second revives, bleedout, team wipe, team placements, player results, a ten-match in-memory room history, teammate-only spectating and host return to room. Zone damage eliminates knocked players immediately; vehicle destruction eliminates its occupant. Revives restore 35 health, and teammates cannot damage one another. The bounded room history survives rematches but disappears when the room expires or the process restarts; it is not an account history. Knocked players see a bleedout or incoming-revive countdown.
 
-**Remaining:** variable aircraft routes, realistic flight/wind, animated freefall, rooftop landing and airborne combat; a broader inventory with additional equipment, attachment slots, adjustable stack splitting and an extensible backpack; configurable/randomized loot and playtested zone pacing; a spectator camera with privacy-safe visibility; complete rankings, detailed result history and a lobby flow for disconnected or departed players. Knockdowns and revives need animation, feedback and balance playtests.
+**Remaining:** variable aircraft routes, realistic flight/wind, animated freefall, rooftop landing and airborne combat; a broader inventory with additional equipment, attachment slots, adjustable stack splitting and an extensible backpack; randomized loot, more configuration and playtested zone pacing; more spectator options and physical-device validation; persistent cross-room rankings, detailed account result history and a lobby flow for disconnected or departed players. Knockdowns and revives need animation, feedback and balance playtests.
 
 **Gate:** automated full-match tests for every team mode and interrupted or simultaneous transitions; physical-device inventory usability and browser/device tests for spectators; physical-device flight controls and landing tests; balance and exploit testing across multiple match sizes. The current tests cover a simulated aircraft-to-combat win, isolated ground-combat fixtures and browser landing and inventory, readiness/countdown, duo limits, revives, team wipe, results and eight-player HTTP smoke—not the missing systems.
 
 ## 2. Combat and movement
 
-**Implemented:** server-authoritative horizontal hitscan, cover, two weapons, ammunition, 1.4/1.9-second reloads, simplified armor and healing, a third-person camera with basic cover avoidance, and on-screen/touch controls. This is not ballistic simulation; there is no latency compensation or weapon animation system.
+**Implemented:** server-authoritative horizontal hitscan, cover, two weapons, ammunition, 1.4/1.9-second reloads, simplified armor and healing, a third-person camera with basic cover avoidance, and on-screen/touch controls and a private server-confirmed hit marker. This is not ballistic simulation; there is no latency compensation or weapon animation system.
 
-**Remaining:** attachments, fire modes, aiming and recoil, projectile trajectories, throwables, stance/jump/vault/climb/lean, animation state and camera/cover edge-case handling, audio/visual hit feedback and balance. Each must be server-validated and produce consistent animation without making the client authoritative.
+**Remaining:** attachments, fire modes, aiming and recoil, projectile trajectories, throwables, stance/jump/vault/climb/lean, animation state and camera/cover edge-case handling, additional audio/visual hit feedback and balance. Each must be server-validated and produce consistent animation without making the client authoritative.
 
 **Gate:** hit, timing and collision tests at all stances; network latency/jitter tests; movement and animation reviews on physical devices; measured balance playtests.
 
@@ -60,7 +60,7 @@ This document separates **implemented prototype behavior** from work that is not
 
 ## 8. Accounts and live operations
 
-**Implemented:** guest rooms and ephemeral match statistics only.
+**Implemented:** guest rooms and ephemeral, room-scoped match history only.
 
 **Remaining:** secure accounts, consent/privacy and friends, parties, durable stats/history, support, moderation, analytics, tested backups and incident response. Rankings, seasons and cosmetics are optional future product decisions, not implemented.
 
