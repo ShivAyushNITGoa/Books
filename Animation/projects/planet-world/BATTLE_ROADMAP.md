@@ -4,11 +4,11 @@ This document separates **implemented prototype behavior** from work that is not
 
 ## 1. Match lifecycle
 
-**Implemented:** explicit per-player readiness, host start, cancellable five-second countdown, solo/duo/squad team limits, a fixed aircraft route with manual/automatic jumping and parachute deployment, steerable descent and collision-safe ground landing, fixed loot, medkit drops, shrinking zone, health/armor, weapon knockdowns, interrupted four-second revives, bleedout, team wipe, match-only results and host return to room. Zone damage eliminates knocked players immediately; vehicle destruction eliminates its occupant. Revives restore 35 health, and teammates cannot damage one another. Results and stats disappear on room reset or process restart.
+**Implemented:** explicit per-player readiness, host start, cancellable five-second countdown, solo/duo/squad team limits, a fixed aircraft route with manual/automatic jumping and parachute deployment, steerable descent and collision-safe ground landing, fixed loot, a fixed-slot inventory with selected pickups, equipment and item/death drops, shrinking zone, health/armor, weapon knockdowns, interrupted four-second revives, bleedout, team wipe, match-only results and host return to room. Zone damage eliminates knocked players immediately; vehicle destruction eliminates its occupant. Revives restore 35 health, and teammates cannot damage one another. Results and stats disappear on room reset or process restart.
 
-**Remaining:** variable aircraft routes, realistic flight/wind, animated freefall, rooftop landing and airborne combat; a real inventory with item selection, stacks, equipment slots and general drops; configurable/randomized loot and paced zone phases; a spectator camera with privacy-safe visibility; complete rankings, detailed result history and a lobby flow for disconnected or departed players. Knockdowns and revives need animation, feedback and balance playtests.
+**Remaining:** variable aircraft routes, realistic flight/wind, animated freefall, rooftop landing and airborne combat; a broader inventory with additional equipment, attachment slots, adjustable stack splitting and an extensible backpack; configurable/randomized loot and paced zone phases; a spectator camera with privacy-safe visibility; complete rankings, detailed result history and a lobby flow for disconnected or departed players. Knockdowns and revives need animation, feedback and balance playtests.
 
-**Gate:** automated full-match tests for every team mode and interrupted or simultaneous transitions; browser/device tests for inventory and spectators; physical-device flight controls and landing tests; balance and exploit testing across multiple match sizes. The current tests cover a simulated aircraft-to-combat win, isolated ground-combat fixtures and browser landing, readiness/countdown, duo limits, revives, team wipe, results and eight-player HTTP smoke—not the missing systems.
+**Gate:** automated full-match tests for every team mode and interrupted or simultaneous transitions; physical-device inventory usability and browser/device tests for spectators; physical-device flight controls and landing tests; balance and exploit testing across multiple match sizes. The current tests cover a simulated aircraft-to-combat win, isolated ground-combat fixtures and browser landing and inventory, readiness/countdown, duo limits, revives, team wipe, results and eight-player HTTP smoke—not the missing systems.
 
 ## 2. Combat and movement
 
@@ -52,9 +52,9 @@ This document separates **implemented prototype behavior** from work that is not
 
 ## 7. UI, mobile and accessibility
 
-**Implemented:** HUD, squad roster, team-only directional pings, minimap/zone, touch movement and actions, match messages/results, configurable look sensitivity and render scale stored locally. Ping is a simplified server-computed point 30 m ahead, not a full map-marker tool.
+**Implemented:** HUD, a fixed-slot inventory and nearby-item selector, squad roster, team-only directional pings, minimap/zone, touch movement and actions, match messages/results, configurable look sensitivity and render scale stored locally. Ping is a simplified server-computed point 30 m ahead, not a full map-marker tool.
 
-**Remaining:** a full inventory and tactical map, customizable control layout, controller/remapping, subtitles, color/visibility settings, training and onboarding. The current events are text, not a full kill-feed or subtitle system.
+**Remaining:** a more extensive inventory, tactical map and customizable control layout, controller/remapping, subtitles, color/visibility settings, training and onboarding. The current events are text, not a full kill-feed or subtitle system.
 
 **Gate:** keyboard, touch, controller, screen-reader and contrast reviews; physical-device usability testing and accessible defaults.
 
