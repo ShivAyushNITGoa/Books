@@ -19,3 +19,7 @@
 #hud.aiming .crosshair{transform:translate(-50%,-50%) scale(.65)}#aim-mobile[aria-pressed=true]{background:#cde4c3;color:#173428}
 
 .mode-desktop{position:absolute;bottom:174px;left:20px;min-height:38px;z-index:4}@media(max-width:800px){.mode-desktop{display:none}}@media(min-width:801px) and (hover:none) and (pointer:coarse){.mode-desktop{display:none}}
+
+.throw-desktop{position:absolute;bottom:218px;left:20px;min-height:38px;z-index:4}@media(max-width:800px){.throw-desktop{display:none}}@media(min-width:801px) and (hover:none) and (pointer:coarse){.throw-desktop{display:none}}
+
+@media(max-width:800px) and (max-height:650px){.action-grid{grid-template-columns:repeat(3,48px);gap:4px}.action-grid button{min-height:38px}.action-grid .fire{min-height:42px}.stick{width:90px;height:90px}}

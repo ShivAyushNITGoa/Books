@@ -122,3 +122,42 @@ test('fire mode changes are restricted, survive weapon switching, and reset on r
 test('held automatic fire stops during reload and at zero ammunition',()=>{
  const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo');f.send(a,null,'start');const p=f.engine.rooms.get('alpha').players[0],control={forward:0,strafe:0,yaw:0,trigger:true};Object.assign(p,{x:80,z:0,weapon:'rifle'});p.owned.rifle=true;p.ammo.rifle=2;p.reserve.rifle=0;f.send(a,control);for(let i=0;i<20;i++){if(i%4===0)f.send(a,control);f.step(50);}assert.equal(p.shots,2);assert.equal(p.ammo.rifle,0);p.reserve.rifle=12;f.send(a,control,'reload');const shots=p.shots;for(let i=0;i<30;i++){if(i%4===0)f.send(a,control);f.step(50);}assert.equal(p.shots,shots);assert.ok(p.reloadEnds);for(let i=0;i<12;i++){if(i%4===0)f.send(a,control);f.step(50);}assert.ok(p.shots>shots);assert.ok(p.ammo.rifle>=0);
 });
+
+test('grenades are capacity-limited inventory items with authoritative throw and drops',()=>{
+ const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo'),c=f.join('Charlie');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),p=room.players[0],loot=room.loot.find(l=>l.type==='grenade');Object.assign(p,{x:loot.x,z:loot.z});itemAction(f,a,'pickup',loot.id);assert.equal(p.grenades,1);f.send(a,null,'drop-grenade');assert.equal(p.grenades,0);const drop=room.loot.find(l=>l.type==='grenade'&&l.x===p.x&&l.z===p.z);itemAction(f,a,'pickup',drop.id);p.grenades=2;assert.throws(()=>f.send(a,null,'pickup'),/Invalid loot/);const extra=room.loot.find(l=>l.type==='grenade');Object.assign(extra,{x:p.x,z:p.z});assert.throws(()=>itemAction(f,a,'pickup',extra.id),/No room/);Object.assign(p,{x:80,z:0,yaw:0});const s=f.send(a,null,'throw');assert.equal(p.grenades,1);assert.equal(s.self.inventory.grenades,1);assert.equal(s.projectiles.length,1);assert.deepEqual(Object.keys(s.projectiles[0]).sort(),['id','x','y','z']);assert.throws(()=>f.send(a,null,'throw'),/Wait/);assert.equal(p.grenades,1);f.engine.update({room:'alpha',id:a.id,token:a.token,projectiles:[{x:999}],grenades:9});assert.equal(p.grenades,1);f.step(800);p.vehicle=0;assert.throws(()=>f.send(a,null,'throw'),/driving/);assert.equal(p.grenades,1);p.vehicle=null;p.airState='canopy';f.send(a,null,'throw');assert.equal(p.grenades,1);
+});
+
+test('explosions wait for fuse, respect cover and friendly fire, and are visibility filtered',()=>{
+ const f=fixture(),a=f.join('Alpha',1,'squad'),friend=f.join('Bravo',1,'squad'),enemy=f.join('Charlie',2,'squad'),far=f.join('Delta',2,'squad');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),[p,ally,q,r]=room.players;Object.assign(p,{x:-50,z:9,grenades:1,yaw:0});Object.assign(ally,{x:-49,z:9});Object.assign(q,{x:-50,z:15});Object.assign(r,{x:90,z:90});f.send(a,null,'throw');assert.equal(f.send(far).projectiles.length,0);const g=room.grenades[0];Object.assign(g,{vx:0,vz:0,vy:0,y:.25});for(let i=0;i<59;i++){if(i%10===0){f.send(a);f.send(friend);f.send(enemy);f.send(far);}f.step(50);}assert.equal(room.grenades.length,1);assert.equal(q.health,100);f.step(50);assert.equal(room.grenades.length,0);assert.equal(ally.health,100);assert.equal(p.health,100);assert.equal(q.health,100,'solid cover blocks blast');assert.equal(r.health,100);assert.equal(f.send(far).explosions.length,0);assert.equal(f.send(a).explosions.length,1);f.step(650);assert.equal(f.send(a).explosions.length,0);
+});
+
+test('grenade blast damages enemies, honors armor, awards hits and can knock down',()=>{
+ const f=fixture(),a=f.join('Alpha',1,'duo'),b=f.join('Bravo',2,'duo'),c=f.join('Charlie',2,'duo');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),[p,q,ally]=room.players;Object.assign(p,{x:80,z:0,grenades:1,yaw:0});Object.assign(q,{x:80,z:10,armor:20,plate:10,health:85});Object.assign(ally,{x:90,z:20});f.send(a,null,'throw');const g=room.grenades[0];Object.assign(g,{x:80,z:10,y:.25,vx:0,vy:0,vz:0});for(let i=0;i<60;i++){if(i%10===0){f.send(a);f.send(b);f.send(c);}f.step(50);}assert.equal(q.downed,true);assert.equal(q.alive,true);assert.equal(q.armor,0);assert.equal(q.plate,0);assert.equal(p.hitSeq,1);assert.equal(p.damageDealt,85);assert.equal(room.phase,'active');
+});
+
+test('simultaneous opposing explosions resolve as a draw, including if an owner dies first',()=>{
+ const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),[p,q]=room.players;Object.assign(p,{x:80,z:0,grenades:1,health:1});Object.assign(q,{x:80,z:1,grenades:1,health:1});f.send(a,null,'throw');f.send(b,null,'throw');for(const g of room.grenades)Object.assign(g,{x:80,z:.5,y:.25,vx:0,vy:0,vz:0});for(let i=0;i<60;i++){if(i%10===0){f.send(a);f.send(b);}f.step(50);}assert.equal(room.phase,'finished');assert.equal(room.winner,null);assert.equal(p.alive,false);assert.equal(q.alive,false);assert.equal(p.kills,1);assert.equal(q.kills,1);
+});
+
+test('remaining grenades drop on elimination, while airborne departures drop none',()=>{
+ const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo'),c=f.join('Charlie');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),[p,q]=room.players;Object.assign(p,{x:80,z:0});Object.assign(q,{x:80,z:10,health:1,grenades:2});f.send(a,{forward:0,strafe:0,yaw:0},'fire');assert.equal(q.grenades,0);assert.equal(room.loot.filter(l=>l.type==='grenade'&&l.x===80&&l.z===10).length,2);
+ const airborne=room.players[2],before=room.loot.length;Object.assign(airborne,{airState:'canopy',grenades:2});f.engine.leave({room:'alpha',id:c.id,token:c.token});assert.equal(airborne.grenades,0);assert.equal(room.loot.length,before);
+});
+
+test('a live grenade remains attributed after its owner leaves while the match continues',()=>{
+ const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo'),c=f.join('Charlie');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),[p,q,r]=room.players;Object.assign(p,{x:80,z:0,grenades:1});Object.assign(q,{x:80,z:10,health:1});Object.assign(r,{x:-80,z:0});f.send(a,null,'throw');const g=room.grenades[0];Object.assign(g,{x:80,z:10,y:.25,vx:0,vy:0,vz:0});f.engine.leave({room:'alpha',id:a.id,token:a.token});assert.equal(room.phase,'active');for(let i=0;i<60;i++){if(i%10===0){f.send(b);f.send(c);}f.step(50);}assert.equal(q.alive,false);assert.equal(p.kills,1);assert.equal(room.phase,'finished');assert.equal(room.history[0].results.find(x=>x.name==='Alpha').kills,1);
+});
+
+test('grenade action and projectile limits preserve inventory under invalid requests',()=>{
+ const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),p=room.players[0];assert.throws(()=>f.send(a,null,'throw'),/No grenades/);p.grenades=1;p.reloadEnds=f.now+1000;assert.throws(()=>f.send(a,null,'throw'),/reloading/);p.reloadEnds=0;p.reviveTarget=b.id;assert.throws(()=>f.send(a,null,'throw'),/reviving/);p.reviveTarget=null;for(let i=0;i<32;i++)room.grenades.push({});assert.throws(()=>f.send(a,null,'throw'),/Too many/);assert.equal(p.grenades,1);room.grenades=[];p.downed=true;f.send(a,null,'throw');assert.equal(p.grenades,1);
+});
+
+test('grenade simulation does not run for time before it was thrown',()=>{
+ const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),p=room.players[0];Object.assign(p,{x:80,z:0,grenades:1,yaw:0});f.step(500); // normal room tick
+ // Move the last tick backward to represent a delayed simulation update; throw at current time.
+ room.lastTick=f.now-900;f.send(a,null,'throw');const g=room.grenades[0];f.engine.tick();assert.ok(Math.abs(g.z)<1e-6);assert.ok(Math.abs(g.y-1.5)<1e-6);f.step(50);assert.ok(g.z>0);
+});
+
+test('rematch removes active grenades and resets inventory and projectile identifiers',()=>{
+ const f=fixture(),a=f.join('Alpha'),b=f.join('Bravo');f.send(a,null,'start');const room=f.engine.rooms.get('alpha'),p=room.players[0];Object.assign(p,{x:80,z:0,grenades:2});f.send(a,null,'throw');assert.equal(room.grenades.length,1);f.engine.leave({room:'alpha',id:b.id,token:b.token});assert.equal(room.phase,'finished');assert.equal(f.send(a).projectiles.length,0);f.send(a,null,'rematch');assert.equal(room.grenades.length,0);assert.equal(room.explosions.length,0);assert.equal(room.nextGrenadeId,0);assert.equal(p.grenades,0);
+});
