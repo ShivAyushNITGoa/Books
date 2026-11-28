@@ -33,6 +33,10 @@ jobs:
           fi
       - name: Dependency-free unit and server tests
         run: npm --prefix Animation test
+      - name: Planet World tests and static build
+        run: |
+          npm --prefix Animation/projects/planet-world test
+          npm --prefix Animation/projects/planet-world run build
   story-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -62,6 +66,8 @@ jobs:
           echo "FFMPEG_PATH=$ENCODER" >> "$GITHUB_ENV"
           "$BROWSER" --version
           "$ENCODER" -version
+      - name: Battle prototype desktop and mobile browser smoke test
+        run: npm --prefix Animation/projects/planet-world run test:browser
       - name: Real English speech and portrait/landscape export tests
         working-directory: Animation
         env:
