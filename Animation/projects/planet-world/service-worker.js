@@ -1,9 +1,10 @@
 // Only public app assets are cached. Shared rooms and other API requests always use the network.
-const CACHE='planet-world-shell-v23';
+const CACHE='planet-world-shell-v24';
 const FILES=[
   "battle.html",
   "battle/client.js",
   "battle/maps.js",
+  "battle/tactical-map.js",
   "battle/style.css",
   "archipelago/preview.html",
   "archipelago/preview.js",
