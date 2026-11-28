@@ -36,9 +36,9 @@ This document separates **implemented prototype behavior** from work that is not
 
 ## 5. Vehicles and interactions
 
-**Implemented:** server-controlled one-seat land vehicles with simple movement, fuel consumption and refuelling, damage/destruction and safe exit checks; a limited medkit drop. They are not realistic physics or multi-passenger vehicles.
+**Implemented:** server-controlled one-seat land vehicles with simple movement, fuel consumption and refuelling, damage/destruction and player/vehicle collision blocking with clearance checks for entry and exit; a limited medkit drop. Foot players do not collide with other foot players, wrecks are non-solid, and collisions do not cause impact damage. They are not realistic physics or multi-passenger vehicles.
 
-**Remaining:** multi-seat handling, collision forces, recovery, boats/water physics, synchronized doors/windows/containers and consistent interaction/collision for environmental props.
+**Remaining:** multi-seat handling, realistic collision forces and recovery, boats/water physics, synchronized doors/windows/containers and consistent interaction/collision for environmental props.
 
 **Gate:** multi-occupant, collision, exit, disconnect, destruction, refuel and recovery tests under packet loss, plus real-device controls/playtests.
 
