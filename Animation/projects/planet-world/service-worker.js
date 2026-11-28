@@ -1,11 +1,12 @@
 // Cache the public solo exploration shell.
-const CACHE='planet-world-shell-v30';
+const CACHE='planet-world-shell-v31';
 const FILES=[
   "archipelago/preview.html",
   "archipelago/preview.js",
   "archipelago/world.js",
   "archipelago/hamlet-layout.js",
   "archipelago/journal.js",
+  "archipelago/trails.js",
   "archipelago/themed-sites.js",
   "archipelago/buildings.js",
   "archipelago/civic.js",
@@ -96,6 +97,7 @@ const urls=FILES.map(file=>new URL(file,base).href);
 const allowed=new Set(urls);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(urls))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('planet-world-shell-')&&name!==CACHE)await caches.delete(name);await self.clients.claim();})()));
+self.addEventListener('message',event=>{if(event.data==='planet-world-cache-version'&&event.ports[0])event.ports[0].postMessage(CACHE);});
 self.addEventListener('fetch',event=>{
  const request=event.request;if(request.method!=='GET')return;
  const url=new URL(request.url);if(url.origin!==base.origin)return;
