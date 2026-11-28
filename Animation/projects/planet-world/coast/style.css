@@ -60,3 +60,5 @@
 @media(max-height:580px) and (orientation:landscape){.objective-hud{top:calc(60px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:40vw;max-height:calc(100dvh - 90px);overflow:auto}}
 
 @media(max-width:700px){.map-side #map-travel-advice{display:block;grid-column:1/-1;font-size:10px;line-height:1.35;margin:0}}
+
+.projects-panel .project-actions{display:grid;gap:6px;margin:8px 0}.projects-panel .project-actions button{min-height:40px;text-align:left}.projects-panel #project-rewards{padding-left:20px;line-height:1.5}.projects-panel #project-storage-status{font-size:10px;color:#e9d5a3}
