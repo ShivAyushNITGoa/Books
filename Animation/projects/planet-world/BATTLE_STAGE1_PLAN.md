@@ -6,6 +6,12 @@ Deliver a more reliable, better-balanced **2–8 player, single-process prototyp
 
 All quantities and targets below marked *proposed* are design defaults to validate, not established balance facts. Revisit them after baseline testing. Any change to the approved scope should be recorded with its rationale and tests.
 
+## Implementation status (27 November 2026)
+
+**In progress; Stage 1 is not complete.** The baseline below describes the behavior when this plan was written. Implemented since then: deterministic public-interface match scenarios for both maps, every mode and 2/4/8 players, selected lifecycle and team revive flows; quantity drops and partial pickups for supplies; ground-death drops that preserve inventory even when the manual item pool is full; eight diagonal/cardinal routes and a bounded safety-checked landing search. Tests sweep all routes on both maps with two opposing winds and exercise an injected no-safe-candidate failure. If that finite search finds no candidate, the player is eliminated; airborne eliminations do not drop inventory.
+
+Still required: the backpack and additional attachment design and implementation, path-aware balanced loot distribution, remaining lifecycle/simultaneous-transition and retry/conservation coverage, spectator/lobby improvements and HTTP/browser matrix, measured baseline and human balance playtests including physical mobile. Existing fixed inventory, equipment and spectator flows remain prototypes. Automated browser emulation is not physical-device or human validation. No balance or Stage 1 completion claim is made.
+
 ## Current baseline, verified against the repository
 
 - The match engine (`server/battle-engine.mjs`) is authoritative, ticks at 20 Hz and uses approximately 250 ms client HTTP polling. Inputs expire after 800 ms; sessions expire after more than 30 seconds without activity. A tick catches up at most one second of simulation after a stall, while wall-clock timers continue.

@@ -6,7 +6,7 @@ import {createBattleEngine} from '../server/battle-engine.mjs';
 
 test('all server routes are distinct, bounded and cross the arena center',()=>{
  const seen=new Set();for(let i=0;i<FLIGHT_ROUTES.length;i++){const route=chooseFlightRoute(()=>i);seen.add(JSON.stringify(route));for(const key of ['startX','startZ','endX','endZ'])assert.ok(Math.abs(route[key])<BOUNDS);const first=sampleFlight(route,0),mid=sampleFlight(route,.5),end=sampleFlight(route,1);assert.equal(first.x,route.startX);assert.equal(first.z,route.startZ);assert.equal(mid.x,0);assert.equal(mid.z,0);assert.equal(end.x,route.endX);assert.equal(end.z,route.endZ);assert.equal(sampleFlight(route,-2).progress,0);assert.equal(sampleFlight(route,2).progress,1);}
- assert.equal(seen.size,4);assert.throws(()=>chooseFlightRoute(()=>-1),/Invalid/);assert.throws(()=>chooseFlightRoute(()=>4),/Invalid/);assert.throws(()=>chooseFlightRoute(()=>.5),/Invalid/);
+ assert.equal(seen.size,8);assert.throws(()=>chooseFlightRoute(()=>-1),/Invalid/);assert.throws(()=>chooseFlightRoute(()=>8),/Invalid/);assert.throws(()=>chooseFlightRoute(()=>.5),/Invalid/);
 });
 
 test('route is shared, server-selected and changes on a new match',()=>{

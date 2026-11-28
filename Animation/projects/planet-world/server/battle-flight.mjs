@@ -1,12 +1,16 @@
 import {randomInt} from 'node:crypto';
 
-// Each route crosses the arena diagonally, starting and ending safely inside its edges.
+// Each route crosses the arena, starting and ending safely inside its edges.
 // Direction is server-selected once per match, and is shared with all clients.
 export const FLIGHT_ROUTES=Object.freeze([
  Object.freeze({startX:-100,startZ:-100,endX:100,endZ:100}),
  Object.freeze({startX:100,startZ:-100,endX:-100,endZ:100}),
  Object.freeze({startX:100,startZ:100,endX:-100,endZ:-100}),
- Object.freeze({startX:-100,startZ:100,endX:100,endZ:-100})
+ Object.freeze({startX:-100,startZ:100,endX:100,endZ:-100}),
+ Object.freeze({startX:-100,startZ:0,endX:100,endZ:0}),
+ Object.freeze({startX:100,startZ:0,endX:-100,endZ:0}),
+ Object.freeze({startX:0,startZ:-100,endX:0,endZ:100}),
+ Object.freeze({startX:0,startZ:100,endX:0,endZ:-100})
 ]);
 export function chooseFlightRoute(pick=()=>randomInt(FLIGHT_ROUTES.length)){
  const index=pick();
