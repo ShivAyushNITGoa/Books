@@ -1,0 +1,75 @@
+# Battle mode: staged status and acceptance gates
+
+This document separates **implemented prototype behavior** from work that is not yet done. The battle arena is separate from the exploration archipelago and its existing guest-room API. Battle currently supports up to **eight**, not ten, players, on one continuously running server; exploration's ten-player ~1.4-second guest updates are a different, non-authoritative system. There are no official PUBG assets or faithful reproductions here.
+
+## 1. Match lifecycle
+
+**Implemented:** explicit per-player readiness, host start, cancellable five-second countdown, solo/duo/squad team limits, ground spawning, fixed loot, medkit drops, shrinking zone, health/armor, weapon knockdowns, interrupted four-second revives, bleedout, team wipe, match-only results and host return to room. Zone damage eliminates knocked players immediately; vehicle destruction eliminates its occupant. Revives restore 35 health, and teammates cannot damage one another. Results and stats disappear on room reset or process restart.
+
+**Remaining:** aircraft route and jumping/parachute/landing simulation; a real inventory with item selection, stacks, equipment slots and general drops; configurable/randomized loot and paced zone phases; a spectator camera with privacy-safe visibility; complete rankings, detailed result history and a lobby flow for disconnected or departed players. Knockdowns and revives need animation, feedback and balance playtests.
+
+**Gate:** automated full-match tests for every team mode and interrupted or simultaneous transitions; browser/device tests for landing, inventory and spectators; balance and exploit testing across multiple match sizes. The current tests cover a two-player combat win, readiness/countdown, duo limits, revives, team wipe, results and eight-player HTTP smoke—not the missing systems.
+
+## 2. Combat and movement
+
+**Implemented:** server-authoritative horizontal hitscan, cover, two weapons, ammunition, 1.4/1.9-second reloads, simplified armor and healing, a third-person camera with basic cover avoidance, and on-screen/touch controls. This is not ballistic simulation; there is no latency compensation or weapon animation system.
+
+**Remaining:** attachments, fire modes, aiming and recoil, projectile trajectories, throwables, stance/jump/vault/climb/lean, animation state and camera/cover edge-case handling, audio/visual hit feedback and balance. Each must be server-validated and produce consistent animation without making the client authoritative.
+
+**Gate:** hit, timing and collision tests at all stances; network latency/jitter tests; movement and animation reviews on physical devices; measured balance playtests.
+
+## 3. Multiplayer and security
+
+**Implemented:** a single-process 20 Hz authoritative simulation, ~250 ms HTTP client polling, per-tab reconnect while the same session remains alive (30-second expiry), optional room passwords, token hashing, input validation, basic direct-IP and session limits, coarse visibility filtering, liveness and optional protected aggregate metrics. Reload/navigation sends a zero-movement update; explicit leave clears the per-tab token. Passwords and tokens still need TLS and can be exposed to same-origin scripts or shared-browser users.
+
+**Remaining:** a tested low-latency real-time transport with interpolation, prediction/reconciliation and lag handling; authenticated identity, matchmaking, regions, durable reconnection/session recovery, multi-instance routing/state ownership, moderation/reporting and comprehensive anti-cheat. Doors and weather are not simulated. Direct-IP limits are unsuitable behind an unconfigured shared reverse proxy.
+
+**Gate:** authenticated integration tests, threat modeling and independent security review, latency/packet-loss and distributed failure tests, load/soak tests, regional deployment, observability/alerts and runbooks. An eight-player local HTTP smoke is not an internet-scale load test.
+
+## 4. Maps and environments
+
+**Implemented:** two original 230 m square flat arenas, static rectangular building cover, map-specific solid barricades, decorative trees, roads and a matching cover minimap. Exploration has separate stylized islands, hamlets and interiors; those maps are not battle arenas.
+
+**Remaining:** larger combat-designed terrain, multi-storey playable buildings, roofs, functional doors/windows/stairs/fences, bridges and water crossings, cover and collision audits, landmarks, terrain/map consistency and original authored assets. Current arena buildings are solid boxes and decorative trees do not block bullets or players. Faithful PUBG map reproductions would require reliable references and appropriate rights; they are not claimed here.
+
+**Gate:** collision/navigation tests across every structure and crossing, map-vs-world coordinate checks, spatial/audio sightline reviews, performance budgets and playtests on each original map.
+
+## 5. Vehicles and interactions
+
+**Implemented:** server-controlled one-seat land vehicles with simple movement, fuel consumption and refuelling, damage/destruction and safe exit checks; a limited medkit drop. They are not realistic physics or multi-passenger vehicles.
+
+**Remaining:** multi-seat handling, collision forces, recovery, boats/water physics, synchronized doors/windows/containers and consistent interaction/collision for environmental props.
+
+**Gate:** multi-occupant, collision, exit, disconnect, destruction, refuel and recovery tests under packet loss, plus real-device controls/playtests.
+
+## 6. Visuals, animation and sound
+
+**Implemented:** original stylized geometry, basic animated avatars and an optional low-resolution rendering setting. No third-party official game assets are included.
+
+**Remaining:** authored original models/materials/terrain, physically consistent lighting and weather, water/effects, full character rigs and weapon/vehicle animation, spatial sound, audio mixing, music and accessibility controls.
+
+**Gate:** asset provenance, reproducible visual/audio review and frame-time/memory budgets on representative hardware.
+
+## 7. UI, mobile and accessibility
+
+**Implemented:** HUD, squad roster, team-only directional pings, minimap/zone, touch movement and actions, match messages/results, configurable look sensitivity and render scale stored locally. Ping is a simplified server-computed point 30 m ahead, not a full map-marker tool.
+
+**Remaining:** a full inventory and tactical map, customizable control layout, controller/remapping, subtitles, color/visibility settings, training and onboarding. The current events are text, not a full kill-feed or subtitle system.
+
+**Gate:** keyboard, touch, controller, screen-reader and contrast reviews; physical-device usability testing and accessible defaults.
+
+## 8. Accounts and live operations
+
+**Implemented:** guest rooms and ephemeral match statistics only.
+
+**Remaining:** secure accounts, consent/privacy and friends, parties, durable stats/history, support, moderation, analytics, tested backups and incident response. Rankings, seasons and cosmetics are optional future product decisions, not implemented.
+
+**Gate:** legal/privacy review, security and abuse review, data retention/deletion and restore tests, support and operations staffing before public launch.
+
+## 9. Performance and production quality
+
+**Implemented:** local unit/integration tests, an eight-player HTTP test, reproducible two-browser desktop/mobile smoke, CI tests/build, basic metrics and visibility filtering. CI runs a hosted browser; it is not a physical device.
+
+**Remaining:** low-end device profiling, streaming and LOD, asset/memory budgets, network and device matrix, soak/security/usability tests, playtesting and production deployment/rollback capacity planning and cost ownership.
+
+**Gate:** measured targets and signed-off testing per deployment region and device class; a build alone is not proof of production readiness. See `BATTLE_OPERATIONS.md` for current deployment constraints.
