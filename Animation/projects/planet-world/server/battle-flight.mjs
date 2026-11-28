@@ -17,3 +17,15 @@ export function sampleFlight(route,progress){
  const t=Math.max(0,Math.min(1,progress));
  return {...route,x:route.startX+(route.endX-route.startX)*t,z:route.startZ+(route.endZ-route.startZ)*t,progress:t};
 }
+
+// Wind is a constant per-match drift vector, pointing toward the named compass direction.
+// x increases east and z increases south, matching the minimap. Speeds are m/s.
+export const WINDS=Object.freeze(['N','NE','E','SE','S','SW','W','NW'].map((direction,index)=>{
+ const angle=index*Math.PI/4;
+ return Object.freeze({direction,x:2*Math.sin(angle),z:-2*Math.cos(angle),speed:2});
+}));
+export function chooseWind(pick=()=>randomInt(WINDS.length)){
+ const index=pick();
+ if(!Number.isInteger(index)||index<0||index>=WINDS.length)throw new Error('Invalid wind selection.');
+ return {...WINDS[index]};
+}
