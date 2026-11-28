@@ -17,3 +17,5 @@
 #hit-confirm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffd48d;font-size:30px;text-shadow:0 1px 4px #000;opacity:0;pointer-events:none;transition:opacity .12s}#hit-confirm.visible{opacity:1}
 
 #hud.aiming .crosshair{transform:translate(-50%,-50%) scale(.65)}#aim-mobile[aria-pressed=true]{background:#cde4c3;color:#173428}
+
+.mode-desktop{position:absolute;bottom:174px;left:20px;min-height:38px;z-index:4}@media(max-width:800px){.mode-desktop{display:none}}@media(min-width:801px) and (hover:none) and (pointer:coarse){.mode-desktop{display:none}}
