@@ -1,3 +1,4 @@
+import {BEACONS,BEACON_OFFSET} from './beacons.js';
 import {rectCollider} from './collision.js';
 import {PROJECTS} from './projects.js';
 import {DEVICES} from './devices.js';
@@ -14,5 +15,6 @@ export function activitySolids(destinations){
  for(const device of DEVICES){const point=destinations[device.destination];add(point.x+DISPLAY_OFFSET,point.z,3.6,1.8,'device',device.id);}
  for(const k of KITCHENS)add(k.x+DISPLAY_OFFSET,k.z,3,1.5,'kitchen',k.id);
  for(const garden of GARDENS)for(let i=0;i<6;i++)add(garden.x+(i%3-1)*4,garden.z+GARDEN_BED_OFFSET+(Math.floor(i/3)-.5)*4,2.5,2.5,'garden-bed',`${garden.id}:${i}`);
+ for(const b of BEACONS)add(b.x+BEACON_OFFSET,b.z,2.4,2.4,'beacon',b.id);
  return colliders;
 }

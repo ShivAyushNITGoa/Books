@@ -119,9 +119,15 @@ Harvested garden crops now go into a shared pantry (up to 99 of each). Visit a c
 
 Pantry, recipe book and kitchen displays share the garden save and full-world backup, so ingredient consumption and recipe progress are saved together. Existing version 1 gardens migrate without losing beds or harvest badges; past harvests do not create pantry items retroactively. Damaged, unavailable or externally changed data is not overwritten, and the interface warns when changes are session-only.
 
+## Erangel beacon trail
+
+Four old signal beacons stand near Tidewater River, Birchwater Pond, Shellwind Beach and Goldenflower Meadow. Open **World menu → Beacon trail** to plan a journey, or tap a beacon or the nearby action on foot. Clear its debris, fit a lens, align its direction vane using the site clue, then light the signal. Work through the four sites in any order; wrong directions can be retried and there is no timer. Restored beacons shine and unlock local field notes; restore all four for the **Erangel Signal Keeper** badge. The beacons are solid, with walkable approaches.
+
+Progress is saved on this device and included in full-world backups. An older backup that lacks beacon progress leaves current progress intact. If storage is damaged, unavailable or changed in another tab, the game warns that progress is session-only. The glowing signals are visual indicators, not simulated navigation lights.
+
 ## Install and offline use
 
-Use the browser's Install/Add to Home Screen option (on iPhone/iPad, Safari Share → Add to Home Screen). Fullscreen can be requested with the HUD button where supported; browser and OS chrome vary. First open the app online on a secure origin (HTTPS or localhost) and leave it open until the install dialog or the Trails panel reports that offline assets are ready. Close older game tabs if an update is waiting. After that, the world, trails, projects, devices, scavenger hunt, fishing, gardens, kitchens, deliveries, wildlife, Erangel stories, map, atlas and solar system can load offline on that same device and browser. Offline availability depends on browser cache/storage and may be lost if site data is cleared or evicted; no cloud sync is provided. Online and offline play use the same single-player game; there is no online room service or cloud account.
+Use the browser's Install/Add to Home Screen option (on iPhone/iPad, Safari Share → Add to Home Screen). Fullscreen can be requested with the HUD button where supported; browser and OS chrome vary. First open the app online on a secure origin (HTTPS or localhost) and leave it open until the install dialog or the Trails panel reports that offline assets are ready. Close older game tabs if an update is waiting. After that, the world, trails, projects, devices, scavenger hunt, fishing, gardens, kitchens, deliveries, wildlife, Erangel stories, beacon trail, map, atlas and solar system can load offline on that same device and browser. Offline availability depends on browser cache/storage and may be lost if site data is cleared or evicted; no cloud sync is provided. Online and offline play use the same single-player game; there is no online room service or cloud account.
 
 ## Run locally
 
