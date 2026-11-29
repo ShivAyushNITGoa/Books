@@ -1,0 +1,316 @@
+{
+  "seed": "bulbous-bow-foley-v1",
+  "description": "External public-domain one-shots plus two synth cues under the narration; mixed on the narration clock, sped with the programme by finish.py at 1.2x. No music.",
+  "sources": {
+    "github.com/code4fukui/sound-cc0": "Unlicense (public domain)",
+    "github.com/mrbid/Sound-Effects": "Unlicense (public domain)"
+  },
+  "events": [
+    {
+      "start": 2.0,
+      "source": "steel1",
+      "gain": 0.1,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 8.5,
+      "source": "cracker1",
+      "gain": 0.09,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 14.0,
+      "source": "metal1",
+      "gain": 0.1,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 20.5,
+      "source": "steel1",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 24.5,
+      "source": "swosh",
+      "gain": 0.1,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 30.0,
+      "source": "engine",
+      "gain": 0.05,
+      "loopStepSeconds": 4.2,
+      "loopEndSeconds": 63.5,
+      "repetitions": 8
+    },
+    {
+      "start": 30.0,
+      "source": "brown",
+      "gain": 0.05,
+      "loopStepSeconds": 5.5,
+      "loopEndSeconds": 63.5,
+      "repetitions": 7
+    },
+    {
+      "start": 41.0,
+      "source": "swosh",
+      "gain": 0.09,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 55.0,
+      "source": "metal1",
+      "gain": 0.06,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 64.5,
+      "source": "brown",
+      "gain": 0.07,
+      "loopStepSeconds": 4.2,
+      "loopEndSeconds": 85.0,
+      "repetitions": 5
+    },
+    {
+      "start": 66.0,
+      "source": "swosh",
+      "gain": 0.11,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 74.0,
+      "source": "cracker2",
+      "gain": 0.05,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 70.0,
+      "source": "bubble",
+      "gain": 0.05,
+      "loopStepSeconds": 2.7,
+      "loopEndSeconds": 85.0,
+      "repetitions": 6
+    },
+    {
+      "start": 76.0,
+      "source": "bubble",
+      "gain": 0.045,
+      "loopStepSeconds": 3.1,
+      "loopEndSeconds": 85.0,
+      "repetitions": 3
+    },
+    {
+      "start": 88.0,
+      "source": "swosh",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 97.0,
+      "source": "swosh",
+      "gain": 0.07,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 106.0,
+      "source": "swosh",
+      "gain": 0.07,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 107.5,
+      "source": "plop",
+      "gain": 0.09,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 111.0,
+      "source": "plop",
+      "gain": 0.09,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 114.5,
+      "source": "plop",
+      "gain": 0.09,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 117.8,
+      "source": "plop",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 121.0,
+      "source": "machine",
+      "gain": 0.05,
+      "loopStepSeconds": 5.8,
+      "loopEndSeconds": 156.5,
+      "repetitions": 7
+    },
+    {
+      "start": 124.0,
+      "source": "machinehum",
+      "gain": 0.04,
+      "loopStepSeconds": 5.0,
+      "loopEndSeconds": 156.5,
+      "repetitions": 7
+    },
+    {
+      "start": 133.0,
+      "source": "swosh",
+      "gain": 0.07,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 146.0,
+      "source": "metal1",
+      "gain": 0.06,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 158.0,
+      "source": "machine",
+      "gain": 0.06,
+      "loopStepSeconds": 4.0,
+      "loopEndSeconds": 175.5,
+      "repetitions": 5
+    },
+    {
+      "start": 160.5,
+      "source": "steel1",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 168.0,
+      "source": "metal1",
+      "gain": 0.07,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 172.5,
+      "source": "cracker1",
+      "gain": 0.06,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 178.0,
+      "source": "steel1",
+      "gain": 0.11,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 179.5,
+      "source": "engine",
+      "gain": 0.05,
+      "loopStepSeconds": 3.0,
+      "loopEndSeconds": 186.5,
+      "repetitions": 3
+    },
+    {
+      "start": 181.5,
+      "source": "metal1",
+      "gain": 0.09,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 184.0,
+      "source": "cracker1",
+      "gain": 0.08,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 187.5,
+      "source": "swosh",
+      "gain": 0.1,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 189.0,
+      "source": "engine",
+      "gain": 0.05,
+      "loopStepSeconds": 4.5,
+      "loopEndSeconds": 204.0,
+      "repetitions": 4
+    },
+    {
+      "start": 189.0,
+      "source": "brown",
+      "gain": 0.04,
+      "loopStepSeconds": 4.5,
+      "loopEndSeconds": 204.0,
+      "repetitions": 4
+    },
+    {
+      "start": 196.5,
+      "source": "bell1",
+      "gain": 0.07,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    },
+    {
+      "start": 203.0,
+      "source": "swosh",
+      "gain": 0.06,
+      "loopStepSeconds": null,
+      "loopEndSeconds": null,
+      "repetitions": 1
+    }
+  ],
+  "normalizationPeak": 0.12,
+  "flacSha256": "56744b9038832069c4669f26315ae4de01ab4ca212a7d2fc03326061404bdf6c"
+}

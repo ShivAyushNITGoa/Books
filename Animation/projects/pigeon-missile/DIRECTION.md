@@ -1,0 +1,208 @@
+# Project Pigeon — direction notes
+
+Cue transcription (direction only, never spoken). Spoken text lives in script.txt/takes.json exactly.
+
+| Time | Cue |
+|---|---|
+| Ch1 open | [SHOCKED, PLAYFUL] |
+| after "…straight into its target." | [PAUSE] |
+| Ch2 | [STORYTELLING] |
+| after "…control a missile?" | [BEAT] |
+| Ch3 | [FAST, FUNNY] |
+| Ch4 | [BUILDING EXCITEMENT] |
+| after "…on course." | [PAUSE] |
+| Ch5 | [PAUSE] pacing beat before "three" |
+| Ch6 | [PLAYFUL] |
+| Ch7 | [DRAMATIC] |
+| Ch9 | [ENDING, WITTY] |
+
+## Visual direction
+
+- Continuous WWII-era world: airfield, bombing range, Skinner's training lab, exhibition
+  hangar with nose-cone cutaway, launch pad, cancellation desk corner, modern parking lot —
+  one heightfield, camera travels between them one-way.
+- Fast, professional pace: short settled beats (4–9 s), crisp transit legs, no barrel-roll,
+  no pendulum sway, no orbiting. Smooth Gaussian-aimed one-way rails only.
+- Captions-only overlay (no panels/labels); word highlight `#ffd97a`.
+- Tone: playful, dry, a little absurd — light palette by day, warm dusk for the cancellation,
+  ordinary modern parking lot for the punchline.
+
+
+## Visual rebuild — Full HD revision
+
+### Production design
+
+- **Native 1080 × 1920, 24 fps**. This is a new geometric render, not an upscale
+  of the earlier 720p file. Narration, caption timing, the 1.15× delivery rate,
+  and the existing 111-event CC0 foley bed are unchanged.
+- The terrain now has 40,000 cells, height/noise-based vertex colours and bounded
+  foothills. The old quadratic perimeter rose over two kilometres at the corners,
+  blocking the skyline; it now remains below 180 m.
+- Focus-following 2048² PCF shadows, a layered-cloud sky with a sun halo, correct
+  shader colour conversion, and daylight-to-golden-hour lighting.
+- High-resolution deterministic asphalt, concrete and timber textures. The runway,
+  target and lot are now **actually located at their authored world coordinates**:
+  the previous conforming-plane helpers sampled the correct height but left their
+  horizontal geometry at the origin. Regression tests cover both dimensions.
+- Airfield: six parked aircraft including a transport; tower, windsock, water tower,
+  fuel farm, three barracks, runway threshold/edge markings, 1,144 m of perimeter
+  fence and a 64-tree shelter belt. Static dressing is batched into 32 material
+  batches; the aircraft and acting rigs remain real 3D geometry.
+- Range: raised concentric target layers (no coplanar flicker), craters and dust,
+  sandbag revetments, ammunition crates, bomb trolleys and scattered metal.
+- Laboratory: glazed window mullions, chimney, gutter/downpipe and rain barrel,
+  timber porch, chalk diagram, storage crates, seed bowls and perches. The cages
+  are now **open wire frameworks**, replacing the opaque panels which hid birds.
+- Hangar: arch trusses, uprights, concrete apron, cutaway ribs, wiring, instrument
+  connectors, crates and filing cabinet. The display frame is correctly behind
+  the luminous target, not through it. A target reticle is mounted on the screen.
+- Desks: papers, typewriter, rotary phone, chair and filing cabinets. Cancellation
+  corner has an awning, a staff car, a radio and the stamped crate.
+- Launch: braced service gantry, access ladder, blast deflector, hose, trolley and
+  sandbag protection. Flight aims are evaluated from the missile path functions.
+- Ending: seven lot cars, a sidewalk/curb, joints, hedge, more lamps, small litter
+  and four secondary ground birds. The hero remains isolated at its seed patch.
+- Eleven cast members. Pigeons rebuilt with smooth bodies, shaped wings, two dark
+  wing bars, iridescent neck colours, cere, amber eyes and articulated heads/feet.
+  The missile's glass nose and nose joint no longer cover the bird with an opaque
+  glowing ball. Explanatory proportions are deliberately exaggerated for clarity.
+
+### Shot design
+
+All times below are narration-clock seconds; divide by 1.15 for the delivered video.
+
+| Beat | Revised staging |
+|---|---|
+| 0–13.3 | Low three-quarter chase, six metres above the missile, tracking actual flight coordinates. |
+| 15–21 | Lower, tighter range coverage, rather than a distant aerial view of grass. |
+| 24.8–28.4 | Approach the lab façade and porch from the east. |
+| 30.6–45 | One westward lateral move with the middle cage as the training close-up; no reversal along the porch. |
+| 49–64.1 | Clear north-flank cutaway rail; screen at left of the device, all three birds and steering conduit readable. |
+| 66.2–74.3 | A separate tighter compartment rail; the three birds are substantially larger in frame. |
+| 76.1–80.1 | Engineer desk vignette with bird, radio and tools. |
+| 82.4–93.6 | Lower companion flight, staying on one side of the missile's sight-line. |
+| 95.6–100.4 | Closer cancellation vignette outside the hangar, then a spread re-aim through the transit. |
+| 103.2–107 | Establish the populated lot; smaller protected framing volume avoids the old excessive pullback. |
+| 108–113.9 | Push toward the seed patch and larger, more detailed hero pigeon. |
+
+The Gaussian rig uses σ = 0.82 s and protected portrait envelopes; no roll keys or
+turntable controller. All 2,762 authored poses clear buildings and terrain, and
+settled frames keep the protected subject inside caption-safe framing. The office
+bearing window starts at 96.4 s, after the inbound travel leg.
+
+### Reproduction and checks
+
+From `Animation/`:
+
+```sh
+node --test projects/pigeon-missile/tests/production.test.mjs
+node projects/pigeon-missile/tests/browser.mjs
+node projects/pigeon-missile/tools/render.mjs --width 1080 \
+  --out output/pigeon-missile/pigeon-missile-clean-1080p.mp4
+python3 projects/pigeon-missile/tools/finish.py
+```
+
+The local headless environment also needs `CHROMIUM_PATH`, `LD_LIBRARY_PATH` and
+`FFMPEG_PATH` when those executables are not on the normal system paths. The
+renderer's internal HTTP server is loopback-only; public playback is started only
+after the export and delivery validation finish.
+
+Validation includes 14 source/camera tests, 30 browser poses, shader/runtime error
+checks, intended-subject pixel checks, and **depth-tested object-ID passes** for
+the opening flight, the training bird, screen, three compartments and hero pigeon.
+The finalizer decodes the entire encoded MP4, checks all 2,402 delivered frames,
+1080×1920 / 24 fps / AAC audio, black intervals, regional RGB feature content,
+loudness and bitstream-identical video muxing. Visual samples use canvas/raw RGB
+pixels rather than an image viewer cache. This does not claim frame-by-frame
+human aesthetic review or parity with an external reference film.
+
+
+## Deeper live-preview revision
+
+This source revision supersedes the interrupted Full HD export; no completed
+1080p narrated delivery is claimed for it. The delivery/720p movie is the older
+render. The new interactive preview always uses the current source world.
+
+- Orientation is now filtered separately (1.02 s versus 0.82 s for translation),
+  and reconstructed with fixed world-up. This removes unintended roll caused by
+  averaging quaternions during long re-aims. A new every-frame regression test
+  checks the horizontal camera axis. Peak authored orientation step is now
+  approximately 2.75° at 24 Hz versus 3.08° in the preceding live revision.
+- Direct neighbouring-sample interpolation replaces seven full track-array
+  allocations per camera update. Removed the redundant blocking `gl.finish()`
+  before the canvas copy. These reduce avoidable main-thread/driver stalls;
+  actual playback frame rate still depends on the viewer's GPU and quality.
+- The training and engineer rails move closer. Depth-tested training bird area
+  rose from roughly 356 to 697 pixels in the 360×640 review space, while retaining
+  the target, open cage and seed bowl context.
+- 2,987 instanced grass tufts, 320 stones, neutral tiled turf detail, soft foundation
+  contact patches, suspended enamel lamps, vent grilles, pressure gauges, copper
+  tubing and a laboratory bench with jars, notebook and task lamp.
+- Missile wakes are deterministic and follow the actual historical trajectory
+  samples. Sunset light direction interpolates continuously instead of switching
+  vectors at dusk = 0.5. Close-up shadow coverage narrows smoothly for finer detail.
+- Outside the picture, the preview has scene-jump and 540/720/1080 quality controls.
+  Resolution changes preserve the current narration time; captions remain the only
+  information overlay inside the picture.
+- Validation: 14 production tests and 30 browser poses at native 1080×1920, all
+  2,762 camera poses, object-ID visibility checks, no shader/runtime errors.
+
+
+## Electronic guidance sentence — directed replacement
+
+The chapter-eight sentence runs from narration time 94.602354 to 100.462354
+(about 82.26–87.36 s in the 1.15× video). The former camera was south/east of
+the hangar and could look through its shell toward a desk on the far side.
+Its globally filtered eyeline also anticipated the journey to the lot.
+
+- Return flight now starts earlier, while still aloft, and arrives **north of
+  the office** before the sentence begins. The electronics and pigeon carrier
+  are both visible at 94.6 s. The demo's protected settled window ends at 89.6 s;
+  the missile still follows its original trajectory during the return move.
+- Eyeline is anchored to the smoothed office camera during the explanation,
+  then released over 2.75 s. The outgoing crane rises above the hangar before
+  travelling forward, instead of flying through its wall or looking backward.
+  Lot establishing coverage now settles at 105.4 s; hero-pigeon timing is unchanged.
+- A camera-facing analog cabinet replaces the featureless radio block: two
+  animated needles, engraved dial scales, five rotary controls, handles, screws,
+  side vents, three glass valves, antenna, tubes and routed leads. The local task
+  light illuminates its face. These are explanatory period-style props, not a
+  reconstruction of any particular historical guidance circuit.
+- The carrier now sits on the desk instead of intersecting it. Open timber slats
+  and wire reveal a living pigeon. Its cancellation cross faces the **north**
+  camera and animates at 98.45–99.15 s, with "cancelled in 1944", rather than
+  appearing early on the hidden back. A plotted technical sheet completes the desk.
+- Regression protection: per-frame camera-side, projected electronics-centre and
+  hangar ray-intersection tests for the entire spoken sentence; depth-tested ID
+  masks at 94.6, 96, 98.2, 99.5 and 100.3 s; stamp timing assertions. At native
+  Full HD (masks normalized to 360×640), the electronics unit has 4,600–8,222
+  visible pixels, the carrier 2,336–6,721, and the completed cross 858–1,061.
+- Latest validation: **15 production tests, 38 Full HD browser poses, all 2,762
+  camera poses**, no shader/runtime errors, collision/crop/orbit checks green.
+  Review images were sampled as decoded RGB, not through the cached image viewer.
+  This changes the interactive source; the old delivery MP4 remains superseded.
+
+
+## Completed Full HD delivery
+
+- `delivery/pigeon-missile-narrated-1080p.mp4`: 1080×1920, 24 fps,
+  2,402 frames, 100.07246 seconds, 91,180,404 bytes.
+- SHA-256: `b1b8e2a04266e723c2843687baeda66a868267d4813d65a9b9d9bac63516a22f`.
+- Frozen scene/camera source: `4ac0d445850913588f09598529ab0554d86e0e95`.
+  Native software render completed in full; no upscaling, missing chapters,
+  changed narration, or changed camera timing.
+- Selected voice-04 and 111-event CC0 foley mix retained, 1.15× delivery pace;
+  measured −16.72 LUFS and −1.3 dBTP. All 47 accelerated captions retained.
+- Full 2,402-frame decode passed; no black intervals; mux preserves the
+  distribution picture bitstream. Encoded regional checks passed for the
+  hook missile (3,055 pixels), teal screen (310), corrected cancellation mark
+  (1,397), and hero pigeon (1,320), measured in 360×640 RGB probe space.
+- The initial 107,647,280-byte mux exceeded GitHub's 100 MiB Git limit.
+  Release creation/upload did not complete, so no release link is claimed.
+  The native render master is retained under the ignored local output directory.
+  Distribution uses a second high-quality H.264 encode, `preset=slow, crf=18`,
+  at the same native dimensions and frame rate. All-frame SSIM against the
+  first encoded render master is **0.992949**, compared over 2,402 frames.
+  This additional lossy generation is recorded in `delivery/production.json`.
+- `delivery/index.html` now plays/downloads this Full HD file. The older 720p
+  file is retained for history but is no longer the player source.

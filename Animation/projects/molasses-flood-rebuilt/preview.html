@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molasses Flood — Preview Studio (pre-render)</title>
+<style>
+@font-face{font-family:Film;src:url('../../engine/fonts/Inter.ttf');font-weight:100 900}
+*{box-sizing:border-box}
+audio{display:none}
+body{margin:0;min-height:100vh;background:#14201d;color:#f0e0bf;font:13px system-ui;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#1c2c29;border-bottom:1px solid #3a5148;flex-wrap:wrap}
+header h1{font:600 15px system-ui;margin:0;letter-spacing:.4px}
+header h1 span{color:#d2af6e}
+.chip{padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;letter-spacing:.4px;background:#304a42;border:1px solid #3a5148}
+.chip.ok{background:#1f4d33;border-color:#3f7a55;color:#9fe0b5}
+.chip.err{background:#5a2320;border-color:#8a4038;color:#ffb3a8}
+.chip.warn{background:#55431c;border-color:#8a7434;color:#f0d795}
+header .links{margin-left:auto;display:flex;gap:12px;font-size:12px}
+a{color:#e6bf7d}
+select{background:#24352f;color:#f0e0bf;border:1px solid #3a5148;border-radius:4px;padding:3px 4px;font-size:12px}
+label.set{display:flex;align-items:center;gap:5px;font-size:12px;color:#b9c9bf}
+main{display:grid;grid-template-columns:minmax(320px,1fr) 400px;gap:12px;padding:12px;min-height:0}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.stage{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+.screen{flex:1;display:flex;gap:12px;justify-content:center;align-items:flex-start;min-height:0;background:#0e1614;border:1px solid #3a5148;border-radius:8px;padding:10px;overflow:auto}
+#film{max-width:100%;max-height:62vh;width:auto;height:auto;display:block;background:#000;border-radius:4px}
+#ref{display:none;max-width:100%;max-height:62vh;width:auto;height:auto;background:#000;border-radius:4px}
+.screen.ab #ref{display:block}
+.transport{display:flex;gap:7px;align-items:center;flex-wrap:wrap;background:#1c2c29;border:1px solid #3a5148;border-radius:8px;padding:8px 10px}
+button{padding:6px 11px;border:1px solid #9f9472;border-radius:5px;background:#566756;color:#fff0d1;cursor:pointer;font-size:13px}
+button:hover{background:#67795f}
+button:disabled{opacity:.45;cursor:default}
+button.mini{padding:3px 7px;font-size:11px}
+button.on{background:#8a6d2b;border-color:#d2af6e;color:#fff6e0}
+#seek{flex:1;min-width:140px;accent-color:#d2af6e}
+#clock{font-variant-numeric:tabular-nums;color:#d2af6e;font-weight:600}
+#tc{font-variant-numeric:tabular-nums;color:#b9c9bf;font-size:12px}
+.help{font-size:11px;color:#8fa89a;margin-left:auto}
+.help kbd{background:#24352f;border:1px solid #3a5148;border-radius:3px;padding:0 4px;font-size:10px}
+#tlwrap{position:relative;background:#1c2c29;border:1px solid #3a5148;border-radius:8px;padding:8px 10px 6px}
+#tl{display:block;width:100%;height:92px;cursor:crosshair;touch-action:none}
+#tltip{position:absolute;top:4px;pointer-events:none;background:#0e1614ee;border:1px solid #9f9472;border-radius:4px;padding:2px 7px;font-size:11px;display:none;white-space:nowrap;z-index:5}
+aside{display:flex;flex-direction:column;min-height:0;background:#1c2c29;border:1px solid #3a5148;border-radius:8px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#3a5148}
+.tabs button{border-radius:0;border:none;background:#24352f;padding:7px 4px;font-size:12px}
+.tabs button.on{background:#8a6d2b;color:#fff6e0}
+.panel{padding:11px 12px;overflow:auto;flex:1;min-height:0;display:none}
+.panel.on{display:block}
+.panel h3{margin:2px 0 9px;font-size:12px;letter-spacing:.8px;color:#d2af6e;text-transform:uppercase}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:3px 8px;font-size:12px}
+.kv dt{color:#8fa89a}.kv dd{margin:0;font-variant-numeric:tabular-nums;word-break:break-word}
+.meter{display:block;height:7px;background:#24352f;border-radius:4px;overflow:hidden;margin-top:3px}
+.meter i{display:block;height:100%;background:#d2af6e;width:0}
+.meter i.hot{background:#e07a6a}
+table.beats{width:100%;border-collapse:collapse;font-size:11.5px}
+table.beats th{position:sticky;top:-11px;background:#1c2c29;text-align:left;color:#8fa89a;padding:4px 5px;border-bottom:1px solid #3a5148}
+table.beats td{padding:3px 5px;border-bottom:1px solid #24352f;vertical-align:top}
+table.beats tr{cursor:pointer}
+table.beats tr:hover td{background:#24352f}
+table.beats tr.cur td{background:#3a3420;color:#ffe9b8}
+table.beats td.id{color:#d2af6e;font-weight:600;white-space:nowrap}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.row label{font-size:12px;color:#b9c9bf;display:flex;gap:5px;align-items:center}
+input[type=number]{width:88px;background:#24352f;color:#f0e0bf;border:1px solid #3a5148;border-radius:4px;padding:4px 6px;font-size:12px}
+input[type=text]{flex:1;background:#24352f;color:#f0e0bf;border:1px solid #3a5148;border-radius:4px;padding:4px 6px;font-size:12px;min-width:60px}
+pre.cmd{background:#0e1614;border:1px solid #3a5148;border-radius:6px;padding:9px;font-size:11px;line-height:1.55;white-space:pre-wrap;word-break:break-all;color:#cfe6d5;margin:7px 0;max-height:150px;overflow:auto}
+details{margin-top:8px;font-size:12px;color:#b9c9bf}
+details pre{background:#0e1614;border:1px solid #3a5148;border-radius:6px;padding:8px;font-size:10.5px;white-space:pre-wrap;word-break:break-all}
+.status{display:flex;gap:14px;padding:5px 14px;background:#1c2c29;border-top:1px solid #3a5148;font-size:11.5px;color:#8fa89a;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.status b{color:#f0e0bf;font-weight:600}
+#sheet{width:100%;border:1px solid #3a5148;border-radius:6px;margin-top:8px;display:none}
+.flash{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);background:#1f4d33;border:1px solid #3f7a55;color:#9fe0b5;padding:7px 16px;border-radius:6px;font-size:12.5px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.flash.show{opacity:1}
+.note{font-size:11.5px;color:#8fa89a;line-height:1.5;margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>MOLTANK <span>· Preview Studio</span></h1>
+  <span class="chip warn" id="chip">BOOTING</span>
+  <span class="chip" id="chipAudio">audio —</span>
+  <label class="set">Width
+    <select id="setWidth"><option value="360">360 (draft)</option><option value="540">540</option><option value="720" selected>720 (delivery)</option><option value="1080">1080</option></select>
+  </label>
+  <label class="set">AA
+    <select id="setAA"><option value="on" selected>on</option><option value="off">off</option></select>
+  </label>
+  <label class="set">Captions
+    <select id="setCap"><option value="on" selected>on</option><option value="off">off</option></select>
+  </label>
+  <div class="links">
+    <a href="index.html">simple player</a>
+    <a href="delivery/molasses-flood-rebuilt-narrated-720p.mp4">delivered mp4</a>
+    <a href="README.md">README</a>
+    <a href="SUGGESTIONS.md">suggestions</a>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="screen" id="screen">
+      <canvas id="film" aria-label="Live WebGL preview of the Great Molasses Flood rebuild"></canvas>
+      <video id="ref" muted playsinline preload="none"></video>
+    </div>
+
+    <div class="transport">
+      <button id="stepPrev" title="Previous frame">⏮ frame</button>
+      <button id="play">Play</button>
+      <button id="stepNext" title="Next frame">frame ⏭</button>
+      <button id="beatPrev" title="Previous beat (,)">◀ beat</button>
+      <button id="beatNext" title="Next beat (.)">beat ▶</button>
+      <input id="seek" type="range" min="0" max="222.667" step=".001" value="0" aria-label="Film timeline">
+      <span id="clock">0:00</span>
+      <span id="tc">00:00:00 · f0/5344</span>
+      <button id="cc" aria-label="Toggle captions">CC</button>
+      <label class="set">Rate
+        <select id="rate"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1">1×</option><option value="1.2" selected>1.2×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      </label>
+      <span class="help"><kbd>space</kbd> <kbd>←</kbd><kbd>→</kbd> frame <kbd>⇧</kbd>1s <kbd>,</kbd><kbd>.</kbd> beat <kbd>i</kbd><kbd>o</kbd><kbd>x</kbd> loop <kbd>s</kbd> still <kbd>c</kbd> CC</span>
+    </div>
+
+    <div id="tlwrap">
+      <canvas id="tl"></canvas>
+      <div id="tltip"></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="tabs">
+      <button data-tab="telemetry" class="on">Telemetry</button>
+      <button data-tab="beats">Beats</button>
+      <button data-tab="audit">Audit</button>
+      <button data-tab="capture">Capture</button>
+      <button data-tab="render">Render</button>
+      <button data-tab="compare">Compare</button>
+    </div>
+
+    <div class="panel on" id="tab-telemetry">
+      <h3>Live frame info</h3>
+      <dl class="kv">
+        <dt>Beat</dt><dd id="tBeat">—</dd>
+        <dt>Action</dt><dd id="tAction">—</dd>
+        <dt>Narrative phase</dt><dd id="tPhase">—</dd>
+        <dt>Camera pos</dt><dd id="tCam">—</dd>
+        <dt>Camera speed</dt><dd><span id="tSpeed">—</span><span class="meter"><i id="tSpeedBar"></i></span></dd>
+        <dt>Draw calls</dt><dd id="tDraw">—</dd>
+        <dt>Triangles</dt><dd id="tTris">—</dd>
+        <dt>Actors updated</dt><dd id="tActors">—</dd>
+        <dt>Flood front</dt><dd id="tFlood">—</dd>
+        <dt>Tank failure</dt><dd id="tRail">—</dd>
+        <dt>Render cost</dt><dd id="tCost">—</dd>
+      </dl>
+      <p class="note">Values come from <code>window.frameInfo</code>, written by the unchanged <code>film.js</code> runtime on every rendered frame — the same code path <code>render.mjs</code> will export.</p>
+    </div>
+
+    <div class="panel" id="tab-beats">
+      <h3>41 beats · click to seek</h3>
+      <div class="row">
+        <button class="mini" id="loopBeat">Loop current beat</button>
+        <button class="mini" id="cmdBeat">Send current beat to Render tab</button>
+      </div>
+      <table class="beats"><thead><tr><th>id</th><th>label</th><th>s</th><th>e</th></tr></thead><tbody id="beatRows"></tbody></table>
+    </div>
+
+    <div class="panel" id="tab-audit">
+      <h3>Pre-render checks</h3>
+      <div class="row">
+        <button id="runAudit">Run camera audit</button>
+        <button id="runInspect">Inspect world @ now</button>
+      </div>
+      <pre class="cmd" id="auditOut">Camera audit and world inspection run live in this page — no Playwright, no ffmpeg. They are the same gates <code>render.mjs</code> enforces before capturing a single frame.</pre>
+      <h3>Fast camera regions (&gt; 9 u/s)</h3>
+      <div class="note">Measured from the same <code>cameraSpeed()</code> the audit uses. These are candidates for smoothing — see <a href="SUGGESTIONS.md">suggestions</a>.</div>
+      <table class="beats"><thead><tr><th>from</th><th>to</th><th>peak</th><th>frames</th><th></th></tr></thead><tbody id="fastRows"><tr><td colspan="5">scanning…</td></tr></tbody></table>
+      <div class="note" id="fastSummary"></div>
+    </div>
+
+    <div class="panel" id="tab-capture">
+      <h3>Capture without rendering</h3>
+      <div class="row">
+        <button id="grabStill">Still PNG @ now</button>
+        <button id="grabSheet">Beat contact sheet (41)</button>
+      </div>
+      <div class="note">Still grabs the composited canvas exactly as <code>render.mjs --still</code> would. The contact sheet uses the same per-beat sample times as <code>render.mjs --review</code>, so it previews the review frames before any export.</div>
+      <div class="note" id="capStatus"></div>
+      <img id="sheet" alt="Beat contact sheet">
+      <div class="row"><button class="mini" id="dlSheet" style="display:none">Download sheet PNG</button></div>
+    </div>
+
+    <div class="panel" id="tab-render">
+      <h3>Range → render command</h3>
+      <div class="row">
+        <label>start <input type="number" id="rStart" step="0.001" min="0" max="222.667" value="0"></label>
+        <label>end <input type="number" id="rEnd" step="0.001" min="0" max="222.667" value="222.667"></label>
+      </div>
+      <div class="row">
+        <button class="mini" id="useLoop">Use loop</button>
+        <button class="mini" id="useBeat">Use current beat</button>
+        <button class="mini" id="useAll">Full film</button>
+      </div>
+      <div class="row">
+        <label>width <select id="rWidth"><option>360</option><option>540</option><option selected>720</option><option>1080</option></select></label>
+        <label>aa <select id="rAA"><option selected>on</option><option>off</option></select></label>
+        <label>captions <select id="rCap"><option selected>on</option><option>off</option></select></label>
+      </div>
+      <div class="row"><input type="text" id="rOut" value="output/molasses-flood-rebuilt/preview-range.mp4"></div>
+      <div class="row">
+        <button id="genRange">Range render</button>
+        <button class="mini" id="genStill" title="Uses the start field as the still time">Still</button>
+        <button class="mini" id="genReview">Review sheet</button>
+      </div>
+      <pre class="cmd" id="cmdOut">Pick a range and generate the exact command (run from the repository root). Width must be divisible by 18 — 360/540/720/1080 are.</pre>
+      <div class="row"><button class="mini" id="copyCmd">Copy command</button></div>
+      <details>
+        <summary>Full export pipeline (after you are happy with the preview)</summary>
+        <pre id="cmdPipeline"></pre>
+      </details>
+    </div>
+
+    <div class="panel" id="tab-compare">
+      <h3>A/B vs delivered export</h3>
+      <div class="row">
+        <label><input type="checkbox" id="refOn"> Show delivered mp4 beside preview</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="refAudio"> Reference audio (mutes preview VO)</label>
+      </div>
+      <div class="note">The reference is <code>delivery/molasses-flood-rebuilt-narrated-720p.mp4</code> (75.8 MB, streamed with range requests). It is kept in lockstep with the preview clock; drift is corrected automatically. Visual compare only unless reference audio is enabled.</div>
+      <dl class="kv"><dt>Sync offset</dt><dd id="tSync">—</dd></dl>
+    </div>
+  </aside>
+</main>
+
+<div class="status">
+  <span>render <b id="sRender">booting…</b></span>
+  <span>audio <b id="sAudio">—</b></span>
+  <span>canvas <b id="sCanvas">—</b></span>
+  <span>loop <b id="sLoop">off</b></span>
+  <span>draws <b id="sDraw">—</b></span>
+  <span>tris <b id="sTris">—</b></span>
+</div>
+
+<audio id="vo" src="../molasses-flood/delivery/voiceover.flac" preload="metadata"></audio>
+<div class="flash" id="flash"></div>
+
+<script type="module" src="film.js"></script>
+<script type="module" src="preview.js"></script>
+</body>
+</html>
