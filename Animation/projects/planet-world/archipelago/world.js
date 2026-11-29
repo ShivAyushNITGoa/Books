@@ -1,4 +1,5 @@
 import {hamletOffsets} from './hamlet-layout.js';
+import {ERANGEL_RIDGE,ERANGEL_POND} from './erangel-geography.js';
 // Original, compact island interpretations, not PUBG map data or a replica.
 // World coordinates, terrain and map rendering all use this shared definition.
 export const LIMIT=6500;
@@ -15,7 +16,12 @@ const mix=(a,b,t)=>a+(b-a)*t;
 const hash=(x,z)=>{let n=Math.sin(x*127.1+z*311.7)*43758.5453123;return n-Math.floor(n)};
 export function noise(x,z){const ix=Math.floor(x),iz=Math.floor(z),fx=smooth(x-ix),fz=smooth(z-iz);return mix(mix(hash(ix,iz),hash(ix+1,iz),fx),mix(hash(ix,iz+1),hash(ix+1,iz+1),fx),fz);}
 const COASTS={erangel:[.17,.08,1.2,.16],miramar:[.12,.13,2.6,.13],sanhok:[.21,.07,-1.1,.18],vikendi:[.12,.12,.4,.2],taego:[.17,.08,-2.1,.13],rondo:[.10,.17,2.2,.17],deston:[.18,.09,-.4,.18],paramo:[.08,.14,1.5,.1],karakin:[.15,.08,-2.8,.2],haven:[.13,.09,.7,.2],livik:[.17,.08,1.1,.13],nusa:[.15,.06,-.6,.18],aftermath:[.12,.1,2.3,.16]};
-export function islandInfluence(island,x,z){const nx=(x-island.x)/island.rx,nz=(z-island.z)/island.rz,a=Math.atan2(nz,nx),dist=Math.hypot(nx,nz),[a1,a2,notch,depth]=COASTS[island.id],difference=Math.atan2(Math.sin(a-notch),Math.cos(a-notch)),edge=1+a1*Math.sin(2*a+island.x*.002)+a2*Math.cos(5*a+island.z*.003)-depth*Math.exp(-difference*difference/.16);return dist/edge;}
+function originalInfluence(island,x,z){const nx=(x-island.x)/island.rx,nz=(z-island.z)/island.rz,a=Math.atan2(nz,nx),dist=Math.hypot(nx,nz),[a1,a2,notch,depth]=COASTS[island.id],difference=Math.atan2(Math.sin(a-notch),Math.cos(a-notch)),edge=1+a1*Math.sin(2*a+island.x*.002)+a2*Math.cos(5*a+island.z*.003)-depth*Math.exp(-difference*difference/.16);return dist/edge;}
+export function islandInfluence(island,x,z){const original=originalInfluence(island,x,z);if(island.id!=='erangel'||!Number.isFinite(original))return original;
+ // Expand the northwest shore while leaving the village, existing sites and south pier intact.
+ const nx=(x-island.x)/island.rx,nz=(z-island.z)/island.rz,a=Math.atan2(nz,nx),west=Math.max(0,-Math.cos(a)),north=Math.max(0,-Math.sin(a)),northSide=smooth(clamp((-nz+.2)/.5,0,1));
+ const scale=1+.32*west*west*northSide+.22*north*north,weight=smooth(clamp((original-.80)/.25,0,1));return mix(original,original/scale,weight);
+}
 // Legacy coast footprints are retained only to validate/restore old saved data.
 const RETIRED_ISLANDS=Object.freeze([
  {id:'rondo',x:3000,z:0,rx:1050,rz:900},{id:'deston',x:-3000,z:3000,rx:1050,rz:950},
@@ -24,12 +30,20 @@ const RETIRED_ISLANDS=Object.freeze([
  {id:'nusa',x:4800,z:1500,rx:650,rz:600},{id:'aftermath',x:-4800,z:1700,rx:650,rz:600}
 ]);
 export function isRetiredIslandArea(x,z){return Number.isFinite(x)&&Number.isFinite(z)&&RETIRED_ISLANDS.some(i=>islandInfluence(i,x,z)<1.08);}
-export function islandAt(x,z){let nearest=null,distance=Infinity;for(const island of ISLANDS){if(Math.abs(x-island.x)>island.rx*1.4||Math.abs(z-island.z)>island.rz*1.4)continue;const d=islandInfluence(island,x,z);if(d<distance){distance=d;nearest=island;}}return distance<1.08?nearest:null;}
+export function islandAt(x,z){let nearest=null,distance=Infinity;for(const island of ISLANDS){if(Math.abs(x-island.x)>island.rx*(island.id==='erangel'?1.8:1.4)||Math.abs(z-island.z)>island.rz*(island.id==='erangel'?1.8:1.4))continue;const d=islandInfluence(island,x,z);if(d<distance){distance=d;nearest=island;}}return distance<1.08?nearest:null;}
 export function heightAt(x,z){const island=islandAt(x,z);if(!island)return -18;const d=islandInfluence(island,x,z),edge=smooth(clamp((1.05-d)/.22,0,1));if(edge===0)return -18;
  const dx=x-island.x,dz=z-island.z,[hamletA,hamletB]=hamletOffsets(island.id),clearance=Math.min(Math.hypot(dx-hamletA.x,dz-hamletA.z)-85,Math.hypot(dx-hamletB.x,dz-hamletB.z)-85,Math.hypot(dx,dz)-200,Math.hypot(dx+400,dz+120)-65,Math.hypot(dx-400,dz-120)-65,(['erangel','deston'].includes(island.id)?Math.hypot(dx-260,dz+260)-255:Infinity)),flat=smooth(clamp(clearance/180,0,1));const hills=noise(x/260,z/260)*30+noise(x/85,z/85)*7;
  let elev=8+hills*flat;
  if(island.id==='vikendi'||island.id==='livik')elev+=flat*noise(x/450,z/450)*35;
  if(island.id==='miramar'||island.id==='karakin')elev+=flat*noise(x/340,z/340)*22;
+ if(island.id==='erangel'){
+  // These features are faded in at the former outer shore, never at old settlements.
+  const rim=smooth(clamp((originalInfluence(island,x,z)-.82)/.23,0,1));
+  const ridge=Math.hypot((x-ERANGEL_RIDGE.x)/ERANGEL_RIDGE.radius,(z-ERANGEL_RIDGE.z)/(ERANGEL_RIDGE.radius*.8));
+  elev+=rim*48*smooth(clamp(1-ridge,0,1));
+  const pond=Math.hypot(x-ERANGEL_POND.x,z-ERANGEL_POND.z),basin=1-smooth(clamp((pond-ERANGEL_POND.radius)/(ERANGEL_POND.bank-ERANGEL_POND.radius),0,1));
+  elev=mix(elev,-10,rim*basin);
+ }
  if(island.id==='paramo'){const r=Math.hypot(dx+260,dz+180);elev+=flat*Math.max(0,1-Math.abs(r-190)/190)*115;}
  return mix(-18,elev,edge);
 }

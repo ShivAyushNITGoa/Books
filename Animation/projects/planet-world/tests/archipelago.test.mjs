@@ -40,12 +40,14 @@ test('relief map samples the same terrain and fills the requested resolution',as
  assert.throws(()=>drawReliefMap({width:1,height:1,getContext:()=>ctx},{span:0}));
 });
 
-test('the sampled ocean forms one connected body around the islands',()=>{
+test('the sampled ocean forms one connected body, apart from the enclosed Birchwater pond',async()=>{
+ const {ERANGEL_POND}=await import('../archipelago/erangel-geography.js');
  const step=100,n=2*LIMIT/step+1,water=new Uint8Array(n*n),seen=new Uint8Array(n*n),queue=[];
  for(let z=0;z<n;z++)for(let x=0;x<n;x++)water[z*n+x]=isWater(-LIMIT+x*step,-LIMIT+z*step)?1:0;
  assert.ok(water[0]);seen[0]=1;queue.push(0);
  for(let head=0;head<queue.length;head++){const i=queue[head],x=i%n,z=Math.floor(i/n);for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,nz=z+dz;if(nx<0||nz<0||nx>=n||nz>=n)continue;const j=nz*n+nx;if(water[j]&&!seen[j]){seen[j]=1;queue.push(j);}}}
- assert.equal(queue.length,water.reduce((sum,v)=>sum+v,0));
+ const isolated=[];for(let i=0;i<water.length;i++)if(water[i]&&!seen[i])isolated.push({x:-LIMIT+(i%n)*step,z:-LIMIT+Math.floor(i/n)*step});
+ assert.ok(isolated.length>0);assert.ok(isolated.every(p=>Math.hypot(p.x-ERANGEL_POND.x,p.z-ERANGEL_POND.z)<ERANGEL_POND.bank));
 });
 
 test('every island has a walkable pier and a safe sea route to Erangel',async()=>{

@@ -45,6 +45,10 @@ Open **World menu → Projects** to plan a journey to one of three glowing works
 
 Each step is saved locally, including in full-world exports; older backups leave existing project progress alone. A corrupt, unavailable or externally changed save is not overwritten: the interface warns that new progress is session-only. A full-world backup reads saved storage, not unsaved session-only progress. Avoid editing in multiple tabs, and export regularly.
 
+## Erangel's expanded geography
+
+Erangel's northwestern coast extends beyond the original settlements. Explore **Pinecrest Ridge**, **Birchwater Pond** and **Westwind Headland** for distinct woodland, shore and rocky coastal scenery. Find them in the destination search or the zoomed world map, plan a walk or flight, and open Field notes nearby. The pond is an enclosed basin using the same sea-level water rendering and swimming rules as the ocean, not a separate freshwater simulation. These places do not add new saved objectives; existing progress is unchanged.
+
 ## Erangel stories: first island slice
 
 Open **World menu → Erangel stories** to find seven optional exhibits: arrange the seasonal display at the village exchange, sort seeds at the western outpost, answer a school map question, arrange a waterwheel model at the eastern outpost, plan the garden at Creekside homes, sort seeds in Meadow hamlet, and align the dials at the windmill fields. Approach on foot to use the nearby button or tap the exhibit; plan a journey to each location from the menu. Clues and hints are always available, wrong answers can be retried, and no timer or ingredients are required. Collected stories change the display and add field notes. Attempts reset on reload, but completed stories persist locally and are included in full-world backups; older backups without stories preserve current progress. Damaged, unavailable or externally changed storage is not overwritten, and a warning explains when progress is session-only. This is the first seven-exhibit slice, not the complete island redesign; see [Erangel design](./ERANGEL_ISLAND_DESIGN.md) for the remaining proposals.
