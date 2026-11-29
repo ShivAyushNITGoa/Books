@@ -2,6 +2,7 @@ import * as T from '../assets/vendor/three.module.js';
 import {ISLANDS,heightAt,islandInfluence,noise} from './world.js';
 import {DOCKS} from './terrain.js';
 import {createBuilding,HOUSE_STYLES} from './buildings.js';
+import {rectCollider} from './collision.js';
 import {commercialFor} from './commercial.js';
 import {CIVIC_DISTRICTS,SERVICES} from './civic.js';
 import {THEMED_SITES,createThemedSite} from './themed-sites.js';
@@ -16,7 +17,16 @@ export function createIslandFeatures(scene){
  const colliders=[],groups=[],buildings=[],stats={},hamlets=[],homes=[],businesses=[];
  for(const island of ISLANDS){const g=new T.Group();scene.add(g);groups.push(g);stats[island.id]={trees:0,details:0,newHomes:0};
   const at=(x,z)=>heightAt(island.x+x,island.z+z);
-  function part(geom,mat,x,z,y,w,h,d,rotation=0){const m=new T.Mesh(geom,materials[mat]);m.position.set(island.x+x,at(x,z)+y,island.z+z);m.scale.set(w,h,d);m.rotation.y=rotation;g.add(m);return m;}
+  function part(geom,mat,x,z,y,w,h,d,rotation=0){const m=new T.Mesh(geom,materials[mat]);m.position.set(island.x+x,at(x,z)+y,island.z+z);m.scale.set(w,h,d);m.rotation.y=rotation;g.add(m);
+   // Real ground-level structures, walls, posts, counters and crates need
+   // footprints even when their meshes are later batched. Do not block on
+   // overhead roofs, road/ground markings or decorative vegetation/crops.
+   const bottom=y-h/2,top=y+h/2,structural=['timber','stone','white','dark','sand','metal','blue','red','rust','wall'].includes(mat);
+   if(bottom<1.5&&top>.55&&(h>.3||(geom===cube&&bottom>=.4&&Math.min(w,d)>.45))){
+    if(geom===cube&&structural){const c=rectCollider(island.x+x,island.z+z,w,d,rotation);c.kind='structure';colliders.push(c);m.userData.solid=true;}
+    else if(geom===cyl&&w>=.1){colliders.push({x:island.x+x,z:island.z+z,radius:w,kind:'post'});m.userData.solid=true;}
+   }
+   return m;}
   const box=(m,x,z,y,w,h,d,r=0)=>part(cube,m,x,z,y,w,h,d,r);
   const column=(m,x,z,y,r,h)=>part(cyl,m,x,z,y,r,h,r);
   const roadMaterial={erangel:'road',miramar:'sand',sanhok:'stone',vikendi:'road',taego:'sand',rondo:'stone',deston:'dark',paramo:'stone',karakin:'sand',haven:'dark',livik:'stone',nusa:'sand',aftermath:'stone'}[island.id];
@@ -204,7 +214,7 @@ export function createIslandFeatures(scene){
    }
    batchNewMeshes(batchStart,hamlet.id);
   }
-  // Small non-solid landscape details are batched by material and geometry.
+  // Landscape details are batched; rocks and barrels keep collision footprints.
   // They keep the walking lanes and each home's doorstep free.
   function scenery(){
    const instances=new Map(),dummy=new T.Object3D();
@@ -214,16 +224,16 @@ export function createIslandFeatures(scene){
     const a=noise(n*.71+7,island.z*.013)*Math.PI*2,r=105+noise(n*.34+3,island.x*.017)*Math.min(island.rx,island.rz)*.8,px=Math.cos(a)*r,pz=Math.sin(a)*r;
     if(island.id==='erangel'&&roadDistance(island.x+px,island.z+pz)<9||islandInfluence(island,island.x+px,island.z+pz)>.88||at(px,pz)<5||Math.abs(px)<25&&pz>0||nearBuilding(px,pz,7)||nearTheme(px,pz,35)||nearHamlet(px,pz,100)||Math.hypot(px+400,pz+120)<85||Math.hypot(px-400,pz-120)<85||(['erangel','deston'].includes(island.id)&&Math.hypot(px-260,pz+260)<250))continue;
     const variant=n%5,scale=.65+noise(n*.4,48)*1.1,rot=noise(n*.2,23)*Math.PI*2;
-    if(variant<2)add(ball,dry?'sand':cold?'snow':'stone',px,pz,scale*.35,scale*1.2,scale*.7,scale,rot);
+    if(variant<2){add(ball,dry?'sand':cold?'snow':'stone',px,pz,scale*.35,scale*1.2,scale*.7,scale,rot);colliders.push({x:island.x+px,z:island.z+pz,radius:scale,kind:'rock'});}
     else if(variant===2)add(cone,dry?'green':cold?'dark':'green',px,pz,scale*.8,scale*.65,scale*1.6,scale*.65,rot);
     else if(variant===3)add(ball,dry?'gold':cold?'dark':'green',px,pz,scale*.45,scale*1.3,scale*.8,scale*1.1,rot);
-    else add(cyl,industrial?'rust':tropical?'timber':dry?'sand':'timber',px,pz,scale*.45,scale*.55,scale*.9,scale*.55,rot);
+    else{add(cyl,industrial?'rust':tropical?'timber':dry?'sand':'timber',px,pz,scale*.45,scale*.55,scale*.9,scale*.55,rot);colliders.push({x:island.x+px,z:island.z+pz,radius:scale*.55,kind:'barrel'});}
    }
    for(const b of buildings.filter(b=>b.island===island.id&&b.label.includes('neighbourhood'))){
     const px=b.x-island.x+b.w/2+2,pz=b.z-island.z-1;
-    add(cyl,industrial?'rust':dry?'sand':'timber',px,pz,.65,.6,1.3,.6);
+    add(cyl,industrial?'rust':dry?'sand':'timber',px,pz,.65,.6,1.3,.6);colliders.push({x:island.x+px,z:island.z+pz,radius:.6,kind:'barrel'});
     add(ball,tropical?'green':cold?'snow':dry?'gold':'green',px+2,pz-2,.45,1.1,.9,1.1);
-    add(cube,industrial?'metal':'timber',px,pz+3,1,.12,2,.12);
+    add(cube,industrial?'metal':'timber',px,pz+3,1,.12,2,.12);colliders.push({x:island.x+px,z:island.z+pz+3,radius:.1,kind:'post'});
     add(cube,industrial?'blue':dry?'rust':tropical?'gold':'red',px,pz+3,2.1,.55,.6,.5);
     add(cube,dry?'sand':cold?'stone':'timber',px-2,pz-4,.25,1.8,.5,1.1);
     add(ball,tropical?'gold':dry?'green':cold?'snow':'green',px-2,pz-4,.65,1.5,.55,.8);

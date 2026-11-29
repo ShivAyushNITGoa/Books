@@ -30,7 +30,7 @@ export function createThemedSite(scene,site){
  const batches=new Map(),colliders=[],dummy=new T.Object3D(),wx=site.centerX,wz=site.centerZ;
  function part(geom,mat,x,z,y,sx,sy,sz,rotation=0,solid=false,tilt=0){
   const ground=heightAt(wx+x,wz+z);dummy.position.set(wx+x,ground+y,wz+z);dummy.rotation.set(0,rotation,tilt);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();let byMat=batches.get(geom);if(!byMat){byMat=new Map();batches.set(geom,byMat);}if(!byMat.has(mat))byMat.set(mat,[]);byMat.get(mat).push(dummy.matrix.clone());
-  if(solid)colliders.push(geom===cyl||geom===ball?{x:wx+x,z:wz+z,radius:Math.max(sx,sz)}:rectCollider(wx+x,wz+z,sx,sz));
+  if(solid&&y-sy/2<1.6&&y+sy/2>.25)colliders.push(geom===cyl||geom===ball?{x:wx+x,z:wz+z,radius:Math.max(sx,sz)}:rectCollider(wx+x,wz+z,sx,sz));
  }
  const box=(mat,x,z,y,w,h,d,solid=false)=>part(cube,mat,x,z,y,w,h,d,0,solid),pole=(mat,x,z,h,r=.35)=>part(cyl,mat,x,z,h/2,r,h,r,0,true);
  function pile(mat,x,z){for(const [dx,dz,y] of [[0,0,.65],[1.4,0,.65],[.7,0,1.9]])box(mat,x+dx,z+dz,y,1.2,1.2,1.2,true);}
@@ -49,10 +49,10 @@ export function createThemedSite(scene,site){
  const west=site.index===0;
  switch(site.island.id){
  case 'erangel': if(west){tower(-5,3,'white');box('timber',-5,6.6,11,.55,8,.5);box('timber',-5,6.65,11,8,.55,.5);pile('gold',8,4);box('gold',8,-5,.25,8,.4,5);}else{for(const x of [-10,-5,5,10])for(const z of [-5,4,11]){tree(x,z,'leaf',5);part(ball,'red',x+.7,z,3.6,.6,.6,.6);}market(0,5,'red');}break;
- case 'miramar': if(west){for(const x of [-10,-4,2,8])for(const z of [-4,5]){box('dark',x,z,1,4,.25,4);box('blue',x,z,1.2,3.8,.2,3.8);pole('metal',x,z,1,.3);}pile('metal',11,10);mast(-12,9);}else{tank(-7,3,'blue');shelter(6,5,'sand');box('stone',-7,10,.45,6,.8,2,true);pile('sand',8,-6);}break;
- case 'sanhok': if(west){arch('stone');for(const x of [-9,9]){lantern(x,-6);lantern(x,8);}box('stone',0,8,.5,9,1,6);part(ball,'green',-10,5,1.2,3,2,3);tree(12,9,'palm');}else{beds('green');shelter(0,13,'green');for(const x of [-13,13])tree(x,-7,'palm');}break;
+ case 'miramar': if(west){for(const x of [-10,-4,2,8])for(const z of [-4,5]){box('dark',x,z,1,4,.25,4,true);box('blue',x,z,1.2,3.8,.2,3.8);pole('metal',x,z,1,.3);}pile('metal',11,10);mast(-12,9);}else{tank(-7,3,'blue');shelter(6,5,'sand');box('stone',-7,10,.45,6,.8,2,true);pile('sand',8,-6);}break;
+ case 'sanhok': if(west){arch('stone');for(const x of [-9,9]){lantern(x,-6);lantern(x,8);}box('stone',0,8,.5,9,1,6,true);part(ball,'green',-10,5,1.2,3,2,3);tree(12,9,'palm');}else{beds('green');shelter(0,13,'green');for(const x of [-13,13])tree(x,-7,'palm');}break;
  case 'vikendi': if(west){tower(0,3,'timber');for(const x of [-10,10]){pole('red',x,-7,3,.3);box('white',x,-7,3,2,.6,.4);}pile('wood',11,7);}else{shelter(-5,5,'snow');pile('wood',8,5);for(let j=0;j<6;j++)part(ball,j%2?'stone':'snow',7+Math.cos(j*Math.PI/3)*2,-5+Math.sin(j*Math.PI/3)*2,.3,.8,.5,.8);box('rust',7,-5,.25,2,.3,2);}break;
- case 'taego': if(west){beds('gold');part(torus,'timber',11,3,3,2.5,2.5,2.5);box('wood',11,3,3,.25,4.6,.25);box('wood',11,3,3,4.6,.25,.25);box('water',10,5,.2,4,.25,14);pile('wood',-13,10);}else{shelter(0,3,'dark');for(const x of [-11,-8,8,11])for(const z of [-5,5])part(cyl,'gold',x,z,.8,2,1.6,2,0,true);pile('wood',10,10);}break;
+ case 'taego': if(west){beds('gold');part(torus,'timber',11,3,3,2.5,2.5,2.5);box('wood',11,3,3,.25,4.6,.25,true);box('wood',11,3,3,4.6,.25,.25);box('water',10,5,.2,4,.25,14);pile('wood',-13,10);}else{shelter(0,3,'dark');for(const x of [-11,-8,8,11])for(const z of [-5,5])part(cyl,'gold',x,z,.8,2,1.6,2,0,true);pile('wood',10,10);}break;
  case 'rondo': if(west){beds('green');shelter(0,13,'dark');for(const x of [-13,13])lantern(x,-6);}else{arch('red');for(const x of [-10,10]){lantern(x,-6);lantern(x,9);box('stone',x,2,.4,3,.8,9);part(ball,'green',x,2,1.2,2.5,1.5,5);}bench(0,10);}break;
  case 'deston': if(west){for(const x of [-8,0,8]){box('metal',x,2,2.2,4,4.4,5,true);box('dark',x,2,4.8,3,.6,3);for(const z of [-1,1,3])pole('white',x,z,5,.3);}arch('metal');}else{container(-8,2,'blue');container(7,4,'rust');container(7,4,'red',1);for(const x of [-13,13])pole('gold',x,9,9,.7);box('gold',0,9,9,28,.7,1);pile('wood',-7,10);}break;
  case 'paramo': if(west){mast(-9,3);shelter(4,5,'red');for(const x of [-12,10]){pole('metal',x,-6,3,.4);box('white',x,-6,3.3,2,.7,1);}}else{shelter(-5,6,'white');for(const [x,z] of [[5,-4],[9,2],[5,9],[12,8]]){part(ball,'stone',x,z,.8,2.3,1.5,2,0,true);box('gold',x,z,1.7,.8,.2,.8);}mast(-11,-4);}break;

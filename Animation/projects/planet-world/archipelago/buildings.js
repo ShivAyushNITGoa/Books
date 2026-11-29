@@ -21,14 +21,14 @@ export function createBuilding(scene,{x,z,y,w=16,d=12,h=7,wall='white',roof='roo
  else{const r=new T.Mesh(roofGeo,mats[roof]||mats.roof);r.position.set(0,h+2,0);r.scale.set(w*.77,4,d*.77);r.rotation.y=Math.PI/4;root.add(r);}
  box('timber',0,h,0,w+.6,.25,d+.6);box('wood',-door/2+.12,2.2,front+.15,.25,4.4,.3);box('wood',door/2-.12,2.2,front+.15,.25,4.4,.3);box('wood',0,4.45,front+.15,door,.25,.3);
  // Open door leaf is against the outside wall, never across the doorway.
- box('timber',-door/2-1.1,2,front+.4,2.1,4,.12);box('stone',0,.12,front+1,door+1,.24,2);
+ box('timber',-door/2-1.1,2,front+.4,2.1,4,.12,true);box('stone',0,.12,front+1,door+1,.24,2);
  for(const sign of [-1,1]){const px=sign*(door/2+piece/2);box('timber',px,h*.61,front+.25,Math.min(2.9,piece*.7),2.3,.16);box('glass',px,h*.61,front+.35,Math.min(2.5,piece*.62),1.9,.08);box('paper',px,h*.61,front+.42,.08,1.9,.08);}
  const ix=side-1.8,iz=back+1.6;
  const furnishing=(mat,px,py,pz,sx,sy,sz)=>box(mat,px,py,pz,sx,sy,sz,true);
  const bookcase=(px,pz)=>{furnishing('wood',px,1.7,pz,2.2,3.4,.7);for(let k=0;k<3;k++){box('paper',px,1+k*.8,pz+.38,1.9,.07,.08);for(let j=-3;j<=3;j++)box(['red','green','blue','gold'][Math.abs(j+k)%4],px+j*.25,1.3+k*.8,pz+.4,.18,.5,.2);}};
  const table=(px,pz,sx=2.8,sz=1.7)=>{furnishing('wood',px,.8,pz,sx,.2,sz);for(const dx of [-sx*.38,sx*.38])for(const dz of [-sz*.35,sz*.35])box('timber',px+dx,.4,pz+dz,.15,.8,.15);};
  const bed=(px,pz)=>{furnishing('wood',px,.35,pz,2.2,.6,3.3);box('paper',px,.75,pz,2.05,.25,3.1);box(style==='hospital'?'blue':'fabric',px,.91,pz+.45,2.04,.1,2.1);box('paper',px,.96,pz-1.1,1.4,.18,.5);};
- const chair=(px,pz)=>{box('wood',px,.5,pz,.85,.15,.8);box('timber',px,.8,pz-.35,.85,.75,.1);for(const dx of [-.32,.32])for(const dz of [-.3,.3])box('timber',px+dx,.25,pz+dz,.1,.5,.1);};
+ const chair=(px,pz)=>{box('wood',px,.5,pz,.85,.15,.8,true);box('timber',px,.8,pz-.35,.85,.75,.1);for(const dx of [-.32,.32])for(const dz of [-.3,.3])box('timber',px+dx,.25,pz+dz,.1,.5,.1);};
  box('lamp',0,h-.35,0,1,.2,1);box('paper',0,h*.65,back+.27,Math.min(3,w*.25),1.3,.12);box('green',0,h*.65,back+.35,Math.min(2.7,w*.22),1,.08);
  if(style==='school'){
   box('dark',0,2.4,back+.28,w*.42,2,.15);box('gold',0,1.3,back+.4,w*.42,.18,.22);

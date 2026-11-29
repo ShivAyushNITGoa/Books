@@ -1,6 +1,8 @@
 import * as T from '../assets/vendor/three.module.js';
 import {DOCKS,canSail} from './terrain.js';
 import {EXTRA_BOAT} from './erangel-vehicles.js';
+import {rectCollider} from './collision.js';
+import {segmentClear} from './navigation.js';
 // Extra boats reset each session; the active boat retains the existing checkpoint format.
 export const BOAT_SPOTS=Object.freeze([
  Object.freeze({...EXTRA_BOAT,id:'beach',color:'#b86d51'}),
@@ -19,3 +21,6 @@ export function createWatercraft(color='#915643'){
  // The logical mooring is at the stern, so the hull sits beyond the pier.
  for(const part of root.children)part.position.z+=2.5;return root;
 }
+// Hull coordinates are relative to the stern pivot, extending forward to +5.5.
+export function boatCollider(mooring){const yaw=DOCKS[mooring.name]?0:mooring.yaw;return {...rectCollider(mooring.x+Math.sin(yaw)*2.8,mooring.z+Math.cos(yaw)*2.8,2.6,5.4,yaw),kind:'boat'};}
+export function boatExit(mooring,clearWithoutBoat,clearWithBoat){const yaw=DOCKS[mooring.name]?0:mooring.yaw,sn=Math.sin(yaw),cs=Math.cos(yaw);for(const [side,forward] of [[0,-1.7],[-2.8,0],[2.8,0],[-2.8,2.5],[2.8,2.5],[0,-3]]){const p={x:mooring.x+cs*side+sn*forward,z:mooring.z-sn*side+cs*forward};if(clearWithBoat(p.x,p.z)&&segmentClear(mooring,p,clearWithoutBoat,.3))return p;}return null;}

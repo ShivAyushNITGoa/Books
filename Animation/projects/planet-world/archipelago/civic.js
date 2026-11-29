@@ -7,4 +7,4 @@ export const SERVICES=Object.freeze([
  {id:'market',name:'Market',dx:-65,dz:40,w:40,d:28,style:'market',wall:'sand',roof:'green'},
  {id:'library',name:'Library',dx:65,dz:40,w:40,d:28,style:'library',wall:'wall',roof:'dark'}
 ]);
-export function civicPlaces(){return CIVIC_DISTRICTS.flatMap(city=>[{id:`city:${city.id}`,name:`${city.name} · civic square`,x:city.x,z:city.z+60,island:city.island,kind:'city'},...SERVICES.map(s=>({id:`${s.id}:${city.id}`,name:`${city.name} · ${s.name}`,x:city.x+s.dx,z:city.z+s.dz+s.d/2+3,island:city.island,kind:s.id}))]);}
+export function civicPlaces(){return CIVIC_DISTRICTS.flatMap(city=>[{id:`city:${city.id}`,name:`${city.name} · civic square`,x:city.x,z:city.z+55,island:city.island,kind:'city'},...SERVICES.map(s=>({id:`${s.id}:${city.id}`,name:`${city.name} · ${s.name}`,x:city.x+s.dx,z:city.z+s.dz+s.d/2+3,island:city.island,kind:s.id}))]);}

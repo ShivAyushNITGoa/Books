@@ -1,4 +1,4 @@
-// Circle and axis-aligned rectangle colliders share bounding radii for indexing.
-export function rectCollider(x,z,w,d){return {x,z,radius:Math.hypot(w,d)/2,halfX:w/2,halfZ:d/2};}
-export function blocks(c,x,z,margin=.6){if(Number.isFinite(c.halfX)&&Number.isFinite(c.halfZ)){const dx=Math.max(0,Math.abs(x-c.x)-c.halfX),dz=Math.max(0,Math.abs(z-c.z)-c.halfZ);return Math.hypot(dx,dz)<margin;}return Math.hypot(x-c.x,z-c.z)<c.radius+margin;}
-export function bounds(c){return {minX:c.x-(c.halfX??c.radius),maxX:c.x+(c.halfX??c.radius),minZ:c.z-(c.halfZ??c.radius),maxZ:c.z+(c.halfZ??c.radius)};}
+// Circles, axis-aligned and rotated rectangles share bounding radii for indexing.
+export function rectCollider(x,z,w,d,rotation=0){return {x,z,radius:Math.hypot(w,d)/2,halfX:w/2,halfZ:d/2,...(rotation?{rotation}: {})};}
+export function blocks(c,x,z,margin=.6){if(Number.isFinite(c.halfX)&&Number.isFinite(c.halfZ)){const a=c.rotation||0,cs=Math.cos(a),sn=Math.sin(a),wx=x-c.x,wz=z-c.z,dx=Math.max(0,Math.abs(wx*cs-wz*sn)-c.halfX),dz=Math.max(0,Math.abs(wx*sn+wz*cs)-c.halfZ);return Math.hypot(dx,dz)<margin;}return Math.hypot(x-c.x,z-c.z)<c.radius+margin;}
+export function bounds(c){if(Number.isFinite(c.halfX)&&Number.isFinite(c.halfZ)){const a=c.rotation||0,cs=Math.abs(Math.cos(a)),sn=Math.abs(Math.sin(a)),rx=c.halfX*cs+c.halfZ*sn,rz=c.halfX*sn+c.halfZ*cs;return {minX:c.x-rx,maxX:c.x+rx,minZ:c.z-rz,maxZ:c.z+rz};}return {minX:c.x-c.radius,maxX:c.x+c.radius,minZ:c.z-c.radius,maxZ:c.z+c.radius};}
