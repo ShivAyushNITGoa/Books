@@ -30,8 +30,13 @@ export const MISSIONS=Object.freeze(definitions.map(d=>Object.freeze({id:d.id,na
  Object.freeze({id:'deliver',kind:'action',destination:`site:${d.id}:1`,label:d.last[0],prompt:d.last[1]})
 ])})));
 const byId=id=>MISSIONS.find(m=>m.id===id);
-export const defaultMissions=()=>({version:1,progress:Object.fromEntries(MISSIONS.map(m=>[m.id,0]))});
-export function validateMissions(data){if(!data||data.version!==1||!data.progress||typeof data.progress!=='object'||Array.isArray(data.progress)||Object.keys(data.progress).length!==MISSIONS.length||MISSIONS.some(m=>!Object.hasOwn(data.progress,m.id)||!Number.isInteger(data.progress[m.id])||data.progress[m.id]<0||data.progress[m.id]>m.steps.length))throw Error('Invalid island mission progress.');return {version:1,progress:Object.fromEntries(MISSIONS.map(m=>[m.id,data.progress[m.id]]))};}
+export const defaultMissions=()=>({version:2,progress:Object.fromEntries(MISSIONS.map(m=>[m.id,0])),earned:Object.fromEntries(MISSIONS.map(m=>[m.id,false]))});
+export function validateMissions(data){
+ if(!data||![1,2].includes(data.version)||!data.progress||typeof data.progress!=='object'||Array.isArray(data.progress)||Object.keys(data.progress).length!==MISSIONS.length||MISSIONS.some(m=>!Object.hasOwn(data.progress,m.id)||!Number.isInteger(data.progress[m.id])||data.progress[m.id]<0||data.progress[m.id]>m.steps.length))throw Error('Invalid island mission progress.');
+ if(data.version===2&&(!data.earned||typeof data.earned!=='object'||Array.isArray(data.earned)||Object.keys(data.earned).length!==MISSIONS.length||MISSIONS.some(m=>!Object.hasOwn(data.earned,m.id)||typeof data.earned[m.id]!=='boolean'||(data.progress[m.id]===m.steps.length&&!data.earned[m.id]))))throw Error('Invalid island mission rewards.');
+ return {version:2,progress:Object.fromEntries(MISSIONS.map(m=>[m.id,data.progress[m.id]])),earned:Object.fromEntries(MISSIONS.map(m=>[m.id,data.version===1?data.progress[m.id]===m.steps.length:data.earned[m.id]]))};
+}
+export function restartMission(data,id){const state=validateMissions(data),mission=byId(id);if(!mission)throw Error('Unknown island mission.');if(!state.earned[id]||state.progress[id]!==mission.steps.length)throw Error('Finish the mission before replaying it.');state.progress[id]=0;return state;}
 export function missionStep(data,id){const state=validateMissions(data),mission=byId(id);if(!mission)throw Error('Unknown island mission.');return mission.steps[state.progress[id]]??null;}
 export function missionReady(data,id,point,player,unlocked){const step=missionStep(data,id);return !!(unlocked&&step&&point&&player&&[point.x,point.z,player.x,player.z].every(Number.isFinite)&&!player.flying&&!player.aboard&&!player.swimming&&Math.hypot(point.x-player.x,point.z-player.z)<=MISSION_RADIUS);}
 // A sequence attempt is temporary and is reset by an error, changing missions,
@@ -43,5 +48,5 @@ export function workMission(data,id,point,player,unlocked,choice,attempt=[]){con
   if(choice!==step.order[attempt.length])return {state,attempt:[],correct:false,advanced:false,completed:false};
   const next=[...attempt,choice];if(next.length<step.order.length)return {state,attempt:next,correct:true,advanced:false,completed:false};
  }
- state.progress[id]++;return {state,attempt:[],correct:true,advanced:true,completed:state.progress[id]===mission.steps.length};
+ state.progress[id]++;const completed=state.progress[id]===mission.steps.length;if(completed)state.earned[id]=true;return {state,attempt:[],correct:true,advanced:true,completed};
 }

@@ -96,3 +96,6 @@
  .archipelago-page .touch-controls .turn-controls{display:none}
  .archipelago-page .bottom-info{display:none}
 }
+
+/* Tracked objectives live inside the existing scrollable mobile HUD. */
+.objective-hud #mission-tracker:not([hidden]){display:grid;gap:3px;border-top:1px solid #73977f;padding-top:5px}.objective-hud #mission-hud-title{color:#8eebd9}.objective-hud #level-hud-bearing{color:#f2dc9d}.objective-hud #level-hud-bearing:empty{display:none}
