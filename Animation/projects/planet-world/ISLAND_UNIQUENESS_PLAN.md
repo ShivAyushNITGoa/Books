@@ -20,7 +20,7 @@ In each list, **C** = central landmark, **W/E** = outposts, **H0/H1** = existing
 
 ### Erangel — working coast and community
 
-Detailed first-island design: [Erangel: detailed solo-island design](./ERANGEL_ISLAND_DESIGN.md). The village exchange, western seed ledger, school map exhibit, eastern water model and Creekside garden plan have been implemented as a first slice; the other concepts remain proposals.
+Detailed first-island design: [Erangel: detailed solo-island design](./ERANGEL_ISLAND_DESIGN.md). The village exchange, western seed ledger, school map exhibit, eastern water model, Creekside garden plan, Meadow seed trays and windmill dials have been implemented as a first slice; the other concepts remain proposals.
 
 - **C · Hilltop village:** a hilltop grain exchange with a turning wind vane and stone terrace; arrange a illustrated seasonal harvest display.
 - **W · Field edge outpost:** a seed barn with drying racks and a farm ledger; match seed packets to field signs.

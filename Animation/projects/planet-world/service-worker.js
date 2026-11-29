@@ -1,5 +1,5 @@
 // Cache the public solo exploration shell.
-const CACHE='planet-world-shell-v45';
+const CACHE='planet-world-shell-v46';
 const FILES=[
   "archipelago/preview.html",
   "archipelago/preview.js",

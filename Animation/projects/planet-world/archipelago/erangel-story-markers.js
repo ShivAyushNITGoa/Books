@@ -18,9 +18,17 @@ export function createErangelStoryMarkers(scene,stories){
    // Planter display and neighbourhood noticeboard, separate from the playable gardens.
    part(group,box,wood,0,.65,0,4,1.3,1.8);part(group,box,wood,0,2.25,-.7,4.2,1.8,.2);part(group,box,paper,0,2.25,-.56,3.7,1.35,.08);
    for(let i=-1;i<=1;i++){part(group,box,stone,i*1.3,.25,1.5,1,.45,.8);part(complete,ball,[gold,green,blue][i+1],i*1.3,.75,1.5,.38,.45,.38);}
+  }else if(s.id==='meadow'){
+   // Three labelled seed trays and flowers create a small communal sorting table.
+   part(group,box,wood,0,.7,0,4.6,1.3,2);for(let i=-1;i<=1;i++){part(group,box,stone,i*1.3,1.4,0,1.1,.25,.9);part(complete,ball,[green,gold,blue][i+1],i*1.3,1.67,0,.3,.22,.3);}for(const x of [-2.4,2.4]){part(group,box,green,x,.8,.4,.1,1.6,.1);part(group,ball,gold,x,1.65,.4,.3,.25,.3);}
+  }else if(s.id==='mill'){
+   // A tabletop mechanism, distinct from the nearby lens and bird.
+   part(group,box,stone,0,.3,0,5,.6,2.4);part(group,box,wood,0,1,0,4.4,.85,1.6);part(group,box,wood,0,2.3,-.65,4.4,1.9,.2);
+   const dials=[];for(let i=-1;i<=1;i++){const dial=new T.Group();dial.position.set(i*1.2,2.3,-.48);group.add(dial);part(dial,new T.TorusGeometry(.4,.09,6,12),gold,0,0,0,1,1,1);part(dial,box,wood,0,.14,.03,.08,.5,.08);dials.push(dial);part(complete,ball,green,i*1.2,1.65,-.45,.2,.2,.2);}group.userData.dials=dials;
+   const vane=new T.Group();vane.position.set(0,4,-.6);group.add(vane);for(let i=0;i<4;i++){const blade=part(vane,box,wood,0,.65,0,.2,1.3,.1);blade.rotation.z=i*Math.PI/2;blade.position.set(-Math.sin(i*Math.PI/2)*.65,Math.cos(i*Math.PI/2)*.65,0);}group.userData.vane=vane;
   }else{
    part(group,box,wood,0,1.15,0,3.2,2.2,.3);part(group,box,paper,0,1.35,.2,2.75,1.55,.1);part(group,box,green,-.7,1.5,.27,.5,.35,.08);part(group,box,blue,.7,1,.27,.7,.2,.08);part(complete,ball,gold,0,1.5,.34,.22,.22,.12);
   }markers.set(s.id,{group,complete});
  }
- return {markers,update(state){for(const s of stories)markers.get(s.id).complete.visible=state.completed.includes(s.id);},animate(time,reduced=false){const marker=markers.get('waterwheel');if(marker?.group.userData.wheel)marker.group.userData.wheel.rotation.z=marker.complete.visible&&!reduced?time*.5:0;}};
+ return {markers,setMill(values){const dials=markers.get('mill')?.group.userData.dials;if(dials&&Array.isArray(values))dials.forEach((dial,i)=>{dial.rotation.z=(values[i]??0)*Math.PI*2/3;});},update(state){for(const s of stories)markers.get(s.id).complete.visible=state.completed.includes(s.id);},animate(time,reduced=false){const marker=markers.get('waterwheel');if(marker?.group.userData.wheel)marker.group.userData.wheel.rotation.z=marker.complete.visible&&!reduced?time*.5:0;const mill=markers.get('mill');if(mill?.group.userData.vane)mill.group.userData.vane.rotation.z=mill.complete.visible&&!reduced?time*.3:0;}};
 }
