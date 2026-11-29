@@ -4,10 +4,11 @@ import {fileURLToPath} from 'node:url';
 import {realpath,stat} from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 export const ROOT=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
-const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.mp4':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.srt':'text/plain; charset=utf-8','.ttf':'font/ttf','.jpg':'image/jpeg','.png':'image/png','.md':'text/plain; charset=utf-8'};
+const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.mp4':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.srt':'text/plain; charset=utf-8','.ttf':'font/ttf','.jpg':'image/jpeg','.png':'image/png','.md':'text/plain; charset=utf-8'};
 export async function localFile(name,base=ROOT){const absolute=path.resolve(base,name),actual=await realpath(absolute);if(actual!==ROOT&&!actual.startsWith(ROOT+path.sep))throw new Error('Path outside Animation');return actual}
-export async function serve({port=3333,entry='/engine/index.html',root=ROOT}={}){
+export async function serve({port=3333,entry='/engine/index.html',root=ROOT,worldHandler=null}={}){
  const server=http.createServer(async(req,res)=>{
+  if(worldHandler&&new URL(req.url,'http://local').pathname==='/api/world'){await worldHandler(req,res);return;}
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return}
   try{
    const url=new URL(req.url,'http://local');

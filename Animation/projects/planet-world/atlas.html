@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1119"><title>Planet World · Orbital atlas</title>
+  <link rel="stylesheet" href="./style.css">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+<body>
+  <header class="topbar"><a class="brand" href="./index.html" aria-label="Planet World home"><span class="brand-mark">◈</span><div><strong>PLANET WORLD</strong><small>WORLD BUILDING PROJECT</small></div></a><span class="top-status"><i></i> THE WORLD / ORBITAL ATLAS</span></header>
+  <main class="layout">
+    <section class="viewport" aria-label="Interactive planet view">
+      <div id="scene" class="scene"><div id="loading" class="loading">Preparing your planet…</div><div id="markers" class="markers"></div></div>
+      <div class="view-heading"><div class="eyebrow"><span class="dot"></span> A DIFFERENT PERSPECTIVE</div><h1>See the world<br><em>from above.</em></h1><p>Orbit the planet. Save a place. Imagine what comes next.</p></div>
+      <div class="view-bottom"><div class="view-instructions"><span class="crosshair">✣</span><span><b>EXPLORE THE PLANET</b><br>Drag to orbit <span>·</span> Scroll to zoom</span></div><div class="view-controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-view" aria-label="Reset view" title="Reset view">⌂</button></div></div>
+      <div class="view-label"><span>◌</span> EARTH-LIKE WORLD <b>/</b> ORBITAL VIEW</div>
+    </section>
+    <aside class="sidebar"><div class="side-scroll">
+      <div class="side-title"><div><div class="eyebrow">THE WORLD ATLAS <span class="faint">/ 01</span></div><h2>Your atlas</h2></div><span class="count" id="count">00</span></div>
+      <p class="intro">A space for your ideas. Choose a place on the globe and make it yours.</p>
+      <a class="region-link coast-link" href="./coast.html"><span class="region-link-icon">≈</span><span><small>CONNECTED SURFACE</small><b>Explore the archipelago</b><em>Thirteen islands · One continuous sea</em></span><span class="region-link-arrow">↗</span></a>
+      <div class="atlas-links"><a href="./solar.html">✦ &nbsp; Solar system <span>↗</span></a><a href="./legacy-coast.html?start=river">⌁ &nbsp; Previous world <span>↗</span></a></div>
+      <div class="section-head"><span>YOUR LOCATIONS</span><span id="place-count"></span></div>
+      <div id="places" class="places"></div>
+      <button id="add" class="add-button"><span>＋</span> Add a location <span class="arrow">↗</span></button>
+      <div id="pick-hint" class="pick-hint" hidden>Click anywhere on the planet to place your location. <button id="cancel-pick">Cancel</button></div>
+      <form id="editor" class="editor" hidden><div class="section-head"><span id="editor-title">EDIT LOCATION</span><button type="button" id="close-editor" aria-label="Close editor">×</button></div>
+        <label>Name<input id="name" maxlength="60" required></label>
+        <label>Landscape<select id="kind"><option>Forest</option><option>Mountains</option><option>Ocean</option><option>City</option><option>Village</option><option>River</option><option>Other</option></select></label>
+        <div class="coords"><label>Latitude<input id="lat" type="number" min="-90" max="90" step="any" required></label><label>Longitude<input id="lon" type="number" min="-180" max="180" step="any" required></label></div>
+        <div class="form-actions"><button type="submit" class="save">Save location</button><button type="button" id="delete" class="delete">Delete</button></div>
+      </form>
+      <div class="divider"></div><div class="section-head"><span>WORLD SETTINGS</span></div>
+      <label class="setting"><span><b>Cloud cover</b><small>Atmospheric layer</small></span><input type="checkbox" id="clouds" checked></label>
+      <label class="setting"><span><b>Rotate planet</b><small>Slow orbital drift</small></span><input type="checkbox" id="rotate"></label>
+      <div class="divider"></div><div class="section-head"><span>YOUR WORLD DATA</span></div>
+      <p class="data-note">Saved in this browser. Export a copy to keep or move your atlas.</p><div class="data-actions"><button id="export">↓ &nbsp; Export JSON</button><button id="import">↑ &nbsp; Import JSON</button><input id="file" type="file" accept="application/json,.json" hidden></div><p id="message" class="message" role="status"></p>
+      <div class="section-head"><span>FULL-WORLD BACKUP</span></div><p class="data-note">Back up the atlas, legacy regions, and archipelago objects, saved places, journal, trails, field quest, island projects, device puzzles, lost lantern progress, fish journal, gardens and kitchen pantry, deliveries, wildlife field guide, checkpoint, avatar and controls. Import replaces the included datasets; close other world tabs first.</p><div class="data-actions"><button id="world-export">↓ &nbsp; Export world</button><button id="world-import">↑ &nbsp; Import world</button><input id="world-file" type="file" accept="application/json,.json" hidden></div><p id="world-message" class="message" role="status"></p>
+    </div><div class="side-footer"><span>✦</span><div><b>Keep exploring</b><small>Return to the islands whenever you like.</small></div><span class="footer-arrow">↗</span></div></aside>
+  </main>
+  <script type="module" src="./main.js"></script>
+<script type="module" src="./pwa.js"></script></body></html>
