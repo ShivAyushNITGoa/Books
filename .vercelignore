@@ -1,0 +1,12 @@
+# The root Vercel project publishes Planet World only.
+/*
+!/vercel.json
+!/Animation/
+/Animation/*
+!/Animation/projects/
+/Animation/projects/*
+!/Animation/projects/planet-world/
+!/Animation/projects/planet-world/**
+/Animation/projects/planet-world/output/
+/Animation/projects/planet-world/tests/
+/Animation/projects/planet-world/serve.mjs

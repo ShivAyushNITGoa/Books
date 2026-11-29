@@ -39,3 +39,19 @@ test('PWA shell includes all solo assets and excludes online API data',async()=>
  assert.deepEqual(manifest.icons.map(i=>i.sizes),['192x192','512x512']);
  const config=JSON.parse(await readFile(path.join(project,'vercel.json'),'utf8'));assert.ok(config.headers.some(h=>h.source==='/service-worker.js'&&h.headers.some(x=>x.key==='Cache-Control'&&x.value.includes('no-cache'))));
 });
+
+// Importing the repository itself in Vercel must work without manually setting a
+// nested Root Directory. Build a minimal copy just like that Git integration.
+test('repository-root Vercel config builds the same standalone public site',async()=>{
+ const root=fileURLToPath(new URL('../../../..',import.meta.url));
+ const config=JSON.parse(await readFile(path.join(root,'vercel.json'),'utf8'));
+ assert.equal(config.framework,null);assert.equal(config.installCommand,'');
+ assert.equal(config.outputDirectory,'Animation/projects/planet-world/output');
+ assert.ok(config.headers.some(h=>h.source==='/service-worker.js'&&h.headers.some(x=>x.key==='Cache-Control'&&x.value.includes('no-cache'))));
+ const temp=await mkdtemp(path.join(tmpdir(),'planet-world-root-deploy-'));
+ try{const destination=path.join(temp,'Animation/projects/planet-world');await cp(project,destination,{recursive:true,filter:source=>!/(?:^|\/)(?:output|tests)(?:\/|$)/.test(source)});await promisify(execFile)('sh',['-c',config.buildCommand],{cwd:temp});const out=path.join(temp,config.outputDirectory);
+  for(const file of ['index.html','coast.html','service-worker.js','archipelago/main.js','archipelago/quest-solids.js','assets/vendor/three.module.js'])await access(path.join(out,file));
+  const worker=await readFile(path.join(out,'service-worker.js'),'utf8');const files=JSON.parse(worker.match(/const FILES=(\[[\s\S]*?\]);/)[1]);for(const file of files)await access(path.join(out,file));
+  for(const file of ['tests','vercel.json','serve.mjs'])await assert.rejects(access(path.join(out,file)));
+ }finally{await rm(temp,{recursive:true,force:true});}
+});

@@ -135,7 +135,7 @@ Open the displayed URL or the Arena preview. All runtime Three.js, font and Eart
 
 ## Vercel deployment
 
-Set the Vercel **Root Directory** to `Animation/projects/planet-world`. The included `vercel.json` runs `node vercel-build.mjs` and publishes the static `output/` directory. No multiplayer backend or Redis configuration is needed. A Git push does not itself prove a deployment is live; check Vercel's deployment status and logs.
+Import this repository in Vercel with the **Root Directory** left at the repository root. The root `vercel.json` builds and publishes the standalone Planet World site; no install command, backend, environment variables or Redis configuration is needed. Alternatively, an existing Vercel project can use `Animation/projects/planet-world` as its Root Directory; its local `vercel.json` builds the same site. Both configurations disable caching of the service worker so updates can be discovered. A Git push does not itself prove a deployment is live; check Vercel's deployment status and logs.
 
 ## Assets and scope
 
