@@ -44,8 +44,27 @@ The workflow log is `projects/nancy-island/review/r07-2k-render-workflow.log`, a
 
 [Live render progress / final player](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/output/index.html) · [unchanged R07 live scene](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-r07-clear-boarding).
 
-## Render-start checkpoint
+## Render-start checkpoint (historical)
 
 Fresh export binding: `eed5a9c34d2d195b075725c89590621864b6c3bcb6476c708fb756fefc1d64d7`. All 18 scene tests, 915 actual-browser vessel frames, 71 native captures / 18 deterministic pixel seeks, the complete narration playthrough / 71 paragraph seeks / all 252 worker caption cues / 28 SFX, and all 5,296 geometric camera poses passed. The fresh 48 kHz stereo mix has 28 effects, zero clipped samples and no new voice/music. Actual native frame rendering has started (not merely queued): 33 / 5,296 frames at this checkpoint. No final MP4 is available yet.
 
 The sandbox uses software graphics and native 2K rendering is slow; the progress page reports a frame-derived estimate that can vary by scene. The render continues as a background process; it must not be stopped just because this response ends. Completion is reported by the workflow's final machine checks, not this checkpoint.
+
+## Completed and opened
+
+The workflow exited successfully after rendering every native frame and passing all final checks. The session monitor continuously observed the job, then independently streamed and verified the final MP4 SHA-256 before starting the rendered-video preview server. The actual MP4 was also opened in the file viewer.
+
+- **File:** `projects/nancy-island/output/nancy-island-revision-07-2k-145-review.mp4`.
+- **Resolution/rate/count:** native 1440 × 2560, portrait 9:16, 30 fps, exactly 5,296 decoded frames; no upscaling.
+- **Duration:** 176.533333 s (2:56.53).
+- **Size:** 205,888,608 bytes (~205.9 MB).
+- **SHA-256:** `639c4a61dc3e26fc97db4f504b403436524be8d9c0113d1679323aaa1fc33e5a`.
+- **Source binding:** `eed5a9c34d2d195b075725c89590621864b6c3bcb6476c708fb756fefc1d64d7`. All locked input hashes still match after rendering.
+- **Codec:** H.264/yuv420p video and 48 kHz stereo AAC; original voice × 1.45 once, player 1×, 28 original procedural SFX, no music.
+- **Full decode:** passed. All 5,296 downsampled decoded frames checked; zero blank frames.
+- **Encoded audio measurement:** integrated input loudness −19.34 LUFS, true peak −5.51 dBTP. These are the encoded file's measured input values, not the loudnorm filter's hypothetical normalized output.
+- **Browser:** actual MP4 playback advanced, 21 seek samples passed, normal end reached, HTTP byte ranges returned 206 with the expected byte count, no mobile overflow or browser errors.
+
+[Open rendered video preview](https://3343-ioqi76dt2s4hvxhrk0z1b.e2b.app/) · [Download the MP4](https://3343-ioqi76dt2s4hvxhrk0z1b.e2b.app/nancy-island-revision-07-2k-145-review.mp4).
+
+These are technical export results, not human listening/production approval or certified linguistic caption synchronization. Exact source/caption/voice bytes are preserved from the requested current version. The video, poster, mix/QA reports and private voice remain ignored rather than being published to Git.
