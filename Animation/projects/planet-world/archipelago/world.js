@@ -55,6 +55,9 @@ export function heightAt(x,z){const island=islandAt(x,z);if(!island)return -18;c
  }
  return height;
 }
+// Height on the same 5 m triangle grid used by streamed terrain. This keeps
+// feet and ground vehicles on the rendered surface between mesh vertices.
+export function surfaceHeight(x,z){const a=Math.floor(x/5)*5,b=Math.floor(z/5)*5,u=(x-a)/5,v=(z-b)/5,A=heightAt(a,b),B=heightAt(a,b+5),C=heightAt(a+5,b),D=heightAt(a+5,b+5);return u+v<=1?A*(1-u-v)+B*v+C*u:B*(1-u)+C*(1-v)+D*(u+v-1);}
 const SHADES={erangel:['#627f57','#7d9663','#8b9a68'],miramar:['#a78156','#bc9969','#c9a876'],sanhok:['#386d49','#4f8656','#65935b'],vikendi:['#c4d2cf','#d5e2df','#aabfbb'],taego:['#8e9e67','#a1af78','#b3b680'],rondo:['#68875c','#78996a','#8ea77b'],deston:['#708b7b','#849e8d','#98a798'],paramo:['#6e645d','#82766a','#958679'],karakin:['#a9875d','#c1a375','#cdb083'],haven:['#6b7d78','#778782','#89928b'],livik:['#668864','#7b9c75','#96ad83'],nusa:['#568d6c','#6ba47b','#8bb58a'],aftermath:['#786d61','#998675','#ac9a86']};
 export function colorAt(x,z,height=heightAt(x,z)){const i=islandAt(x,z);if(!i||height<0)return '#285b6a';if(height<5)return i.shore;if(i.id==='erangel'&&Math.hypot(x-ERANGEL_BEACH.x,z-ERANGEL_BEACH.z)<ERANGEL_BEACH.radius&&height<25)return i.shore;if(i.id==='erangel'&&Math.hypot(x-ERANGEL_MOUNTAIN.x,z-ERANGEL_MOUNTAIN.z)<ERANGEL_MOUNTAIN.radius&&height>52)return '#808982';if(height>85&&i.id==='vikendi')return '#eef5f2';if(height>75&&i.id==='paramo')return '#514b48';const n=noise(x/145,z/145);return SHADES[i.id][n<.34?0:n<.67?1:2];}
 export function isWater(x,z){return heightAt(x,z)<.5;}

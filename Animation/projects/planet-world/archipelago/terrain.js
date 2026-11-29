@@ -1,5 +1,5 @@
 import {blocks} from './collision.js';
-import {ISLANDS,LIMIT,heightAt,isWater,isInside,islandAt} from './world.js';
+import {ISLANDS,LIMIT,heightAt,surfaceHeight,isWater,isInside,islandAt} from './world.js';
 export {heightAt,islandAt};
 export const WORLD_LIMIT=LIMIT;
 // Each pier is placed along the southern coast, at the first deep water.
@@ -9,7 +9,7 @@ export const DOCKS=Object.freeze(Object.fromEntries(ISLANDS.map(i=>{
 })));
 export function dockAt(x,z){return Object.values(DOCKS).find(d=>Math.abs(x-d.x)<=3&&z>=d.landZ-5&&z<=d.z+4)||null;}
 export function dockHeight(x,z){const d=dockAt(x,z);if(!d)return null;const t=Math.max(0,Math.min(1,(z-d.landZ)/Math.max(1,d.z-d.landZ)));return d.landY*(1-t)+1.2*t;}
-export function walkingHeight(x,z){return dockHeight(x,z)??(isWater(x,z)?.1:heightAt(x,z));}
+export function walkingHeight(x,z){return dockHeight(x,z)??(isWater(x,z)?.1:surfaceHeight(x,z));}
 export function isSwimming(x,z){return !dockAt(x,z)&&isWater(x,z);}
 export function canTravel(x,z,colliders=[]){return isInside(x,z)&&!colliders.some(c=>Math.abs(c.x-x)<c.radius+1&&Math.abs(c.z-z)<c.radius+1&&blocks(c,x,z));}
 export function canWalk(x,z,colliders=[]){return canTravel(x,z,colliders)&&!isSwimming(x,z);}

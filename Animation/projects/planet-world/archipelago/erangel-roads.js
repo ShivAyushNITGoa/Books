@@ -1,5 +1,5 @@
 import * as T from '../assets/vendor/three.module.js';
-import {heightAt} from './world.js';
+import {surfaceHeight} from './world.js';
 // Main village cross-street and two neighbourhood lanes connect to the
 // hamlets, outposts, civic avenue, themed sites and the existing pier path.
 // Branching at local streets rather than one hub avoids a star-shaped junction.
@@ -21,7 +21,7 @@ export const ERANGEL_ROADS=Object.freeze(anchors.map(rounded));
 export function roadDistance(x,z){let best=Infinity;for(const path of ERANGEL_ROADS)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],dx=b.x-a.x,dz=b.z-a.z,den=dx*dx+dz*dz,t=den?Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/den)):0;best=Math.min(best,Math.hypot(x-a.x-t*dx,z-a.z-t*dz));}return best;}
 // Use the same interpolated 5 m terrain triangles the player sees. The narrow,
 // finely sampled ribbons follow that surface and have clean diagonal edges.
-export function terrainSurface(x,z){const a=Math.floor(x/5)*5,b=Math.floor(z/5)*5,u=(x-a)/5,v=(z-b)/5,A=heightAt(a,b),B=heightAt(a,b+5),C=heightAt(a+5,b),D=heightAt(a+5,b+5);return u+v<=1?A*(1-u-v)+B*v+C*u:B*(1-u)+C*(1-v)+D*(u+v-1);}
+export const terrainSurface=surfaceHeight;
 export function createErangelRoads(material){const vertices=[],indices=[],half=4.5,columns=6;
  function vertex(x,z){vertices.push(x,terrainSurface(x,z)+.24,z);return vertices.length/3-1;}
  for(const path of ERANGEL_ROADS){const samples=[];for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],length=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(1,Math.ceil(length/2));for(let j=0;j<n;j++){const t=j/n;samples.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t});}}samples.push(path.at(-1));
