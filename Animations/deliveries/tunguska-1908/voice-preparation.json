@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "tunguska-voice-preparation",
+  "voiceId": "voice-03",
+  "selection": "User selected masculine voice in audition 03",
+  "syntheticSpeech": true,
+  "scriptStageDirectionsSpoken": false,
+  "titleSpoken": false,
+  "parts": [
+    {
+      "path": "voice-original-01.wav",
+      "sha256": "3052ee393f744aa3f05a4545a74458725ef8787ef4b26f542794a49813900364",
+      "sourceSamples": 963840,
+      "sourceDuration": 40.16,
+      "assemblyStartSample": 0,
+      "assemblyStartSeconds": 0.0
+    },
+    {
+      "path": "voice-original-02.wav",
+      "sha256": "b620f94b5fd7bdc3931f8c4f4ec166b4a91ca4196e64d5a7874be341ba467f93",
+      "sourceSamples": 822720,
+      "sourceDuration": 34.28,
+      "assemblyStartSample": 970560,
+      "assemblyStartSeconds": 40.44
+    },
+    {
+      "path": "voice-original-03.wav",
+      "sha256": "b1f10e74a4631aec126f54e6ffcf2d73bee8a29414340826d9e18565029efada",
+      "sourceSamples": 1061760,
+      "sourceDuration": 44.24,
+      "assemblyStartSample": 1800000,
+      "assemblyStartSeconds": 75.0
+    },
+    {
+      "path": "voice-original-04.wav",
+      "sha256": "6a84788ecce612a61e96c3d3a8ff075c375d19b4f6e30d805c9ee53f71c52ce4",
+      "sourceSamples": 588480,
+      "sourceDuration": 24.52,
+      "assemblyStartSample": 2868480,
+      "assemblyStartSeconds": 119.52
+    }
+  ],
+  "joinSilenceSeconds": 0.28,
+  "originalAssembly": {
+    "path": "tunguska-voice-original-assembled.wav",
+    "sha256": "15a148804ce3cb2a84e147c20f988789753bc3c30babe5db8bdc5b24c08c8378",
+    "samples": 3456960,
+    "rate": 24000,
+    "durationSeconds": 144.04
+  },
+  "retime": {
+    "input": "tunguska-voice-original-assembled.wav",
+    "output": "tunguska-voice-1.15x.wav",
+    "sha256": "3487476087e6a6bdc2092dcfb775da11693cfdef96c040b3a76650dfde229064",
+    "filter": "atempo=1.15",
+    "pitchPreserving": true,
+    "appliedFromOriginalOnce": true,
+    "samples": 6012044,
+    "rate": 48000,
+    "channels": 2,
+    "durationSeconds": 125.25091666666667,
+    "idealDurationSeconds": 125.25217391304348,
+    "sampleAlgorithmDifferenceSeconds": -0.0012572463768094622
+  },
+  "mp3": {
+    "path": "tunguska-voice-1.15x.mp3",
+    "sha256": "25e046f6236104381d5d65aa9c0b88dcbee174a6e2e50861179613d06bdd1683"
+  },
+  "actualInputLoudness": {
+    "input_i": "-19.07",
+    "input_tp": "-4.48",
+    "input_lra": "4.10",
+    "input_thresh": "-29.61",
+    "output_i": "-14.19",
+    "output_tp": "-1.50",
+    "output_lra": "3.80",
+    "output_thresh": "-24.71",
+    "normalization_type": "dynamic",
+    "target_offset": "0.19"
+  },
+  "allFilesFullDecodePassed": true,
+  "humanListeningAccepted": false,
+  "measuredWordsAvailable": false,
+  "alignmentDownloadPermission": false,
+  "videoDeliveryApproved": false,
+  "limits": "Generated speech is real; no word timings, ASR/aligner installation or human approvals were invented. Numerical audio QA is not listening or caption alignment.",
+  "listeningMaster": {
+    "wav": "tunguska-VO-1.15x-master.wav",
+    "mp3": "tunguska-VO-1.15x.mp3",
+    "durationSeconds": 125.25091666666667,
+    "gainDb": 3,
+    "tempoAppliedAgain": false,
+    "loudness": {
+      "input_i": "-16.07",
+      "input_tp": "-1.48",
+      "input_lra": "4.10",
+      "input_thresh": "-26.62",
+      "output_i": "-14.19",
+      "output_tp": "-1.50",
+      "output_lra": "3.80",
+      "output_thresh": "-24.71",
+      "normalization_type": "dynamic",
+      "target_offset": "0.19"
+    },
+    "fullDecodePassed": true,
+    "sha256Wav": "c2d4668ab900f1d6a1ca658d280e26d7d9aa7e7fedf806da922bd99e8f34eb4c",
+    "sha256Mp3": "3feac7f05d3181086128c0ffdd9ca7a097b3ae4b0ac1126f34d8f3dd2e8b4baa"
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "kind": "lake-karachay-deep-detail-revision-02",
+  "selectedVoice": "voice-03",
+  "activeOriginalRateFactor": 1.1,
+  "rateReplacesPrevious1_20x": true,
+  "compoundRetime": false,
+  "pitchPreserving": true,
+  "originalAssemblySeconds": 104.68,
+  "activeAudio": {
+    "schemaVersion": 1,
+    "kind": "active-review-audio",
+    "voiceId": "voice-03",
+    "effectiveRateFactor": 1.1,
+    "additionalRateFactor": 1.1,
+    "rateMeaning": "1.10x from the ORIGINAL generated Lake Karachay recording; replaces 1.20x, not compounded",
+    "wav": "karachay-VO-1.10x-master.wav",
+    "mp3": "karachay-VO-1.10x.mp3",
+    "masterSHA256": "dca13e7ed6e1a309a542cf9ecb72741b3b70712e4c928396fd0d9864b11165f3",
+    "audioSHA256": "4296547a5325ce018886fcb91b5173f6c5636884fee35a7b599aedb1989cdbed",
+    "durationSeconds": 95.17695833333333,
+    "samples": 4568494,
+    "sampleRate": 48000,
+    "channels": 2,
+    "durationFrames": 2856,
+    "playerRate": 1,
+    "measuredWordAligned": false,
+    "renderAuthorized": false,
+    "report": "voice-preparation-1.10x.json"
+  },
+  "originalAndPreviousAudioPreserved": true,
+  "spokenParagraphs": 25,
+  "scriptStageDirectionsSpoken": false,
+  "visualShots": 30,
+  "sequences": 12,
+  "format": "vertical-9:16-cinematic-2D",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "maximumShapesPerFrame": 313,
+  "allFramesInspected": 2856,
+  "warningFrames": 0,
+  "failureFrames": 0,
+  "actualRuntimeCaptures": 90,
+  "all30MidpointSeekPixelsEqual": true,
+  "projectTestsPassed": 9,
+  "toolkitCheckPassed": true,
+  "sourceBinding": "67f37a6dfd73ee58174c5a0ffa676d9922c585e74ea972c840ded3a4d8b1b2f7",
+  "sourceSHA256": {
+    "film.js": "3260b5d020b7404d760dcccc7efa3bc40b678b43d6390f53a7ec4f869f789d1f",
+    "drawing.js": "6c65684e3a67f0dabdef2acbe1323e7d81869f431d6194865f0694a25ade719f",
+    "direction-math.js": "fd79f40c04c87c9ccdbda26225c7e9871556a62f51c3679da820b505512f0154",
+    "shot-plan.js": "f0d09ef7543ae6d91fbb88503fee0c3ea3abaa4bb893ce275169b8b37de7862a",
+    "project.json": "2e7fb74704ef7edcfe3950a74b2ba3a9492e056e00ae09f622988306a46ab61f",
+    "script.json": "929ee27d045946fb26af87984757b907caf4edc8abbfeeada0f866039631caf4",
+    "audio-settings.json": "bf73087cb860a1884ec374b4e066bea62c1dc7e7ee6bca65886a460392204c15",
+    "preview.js": "8571c28a8a84aceec6815c0ddd0257da6780a361572f6c91754e3e36f5e62216"
+  },
+  "browserReview": {
+    "passed": true,
+    "kind": "lake-karachay-live-narrated-preview-browser-check",
+    "voice": "voice-03",
+    "fullNarrationParagraphs": 25,
+    "sourceBinding": "67f37a6dfd73ee58174c5a0ffa676d9922c585e74ea972c840ded3a4d8b1b2f7",
+    "audioSHA256": "4296547a5325ce018886fcb91b5173f6c5636884fee35a7b599aedb1989cdbed",
+    "actualMP3Decode": {
+      "seconds": 95.17693877551021,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.0747476906537266,
+      "sampledPeak": 0.5756316184997559
+    },
+    "noAutoplay": true,
+    "playerRate": 1,
+    "effectiveOriginalRate": 1.1,
+    "all30ShotSeeksPassed": [
+      "01a",
+      "01b",
+      "01c",
+      "02a",
+      "02b",
+      "03a",
+      "03b",
+      "04a",
+      "04b",
+      "04c",
+      "05a",
+      "05b",
+      "06a",
+      "06b",
+      "07a",
+      "07b",
+      "08a",
+      "08b",
+      "08c",
+      "09a",
+      "09b",
+      "09c",
+      "10a",
+      "10b",
+      "11a",
+      "11b",
+      "11c",
+      "12a",
+      "12b",
+      "12c"
+    ],
+    "terminalFrame": 2855,
+    "playbackPauseRestartPassed": true,
+    "secondSpeedupPrevented": true,
+    "mobile": {
+      "overflow": false,
+      "canvasWidth": 313.328125
+    },
+    "directionBoard": {
+      "cards": 30,
+      "detailNotes": 30,
+      "images": 30,
+      "overflow": false
+    },
+    "browserErrors": [],
+    "externalRequests": [],
+    "writeRequests": [],
+    "videoEncoded": false,
+    "measuredWordAligned": false,
+    "humanListeningAccepted": false,
+    "humanApproved": false
+  },
+  "fullRealTimePlaythrough": {
+    "passed": true,
+    "kind": "full-real-time-lake-karachay-VO-playthrough",
+    "wallSeconds": 95.395,
+    "state": {
+      "time": 95.176958,
+      "duration": 95.17695833333333,
+      "frame": 2855,
+      "shot": "12c",
+      "playing": false,
+      "ended": true,
+      "playbackRate": 1,
+      "voice": "voice-03",
+      "effectiveRate": 1.1,
+      "shotCount": 30,
+      "frames": 2856,
+      "audioSHA256": "4296547a5325ce018886fcb91b5173f6c5636884fee35a7b599aedb1989cdbed",
+      "sourceBinding": "67f37a6dfd73ee58174c5a0ffa676d9922c585e74ea972c840ded3a4d8b1b2f7",
+      "stats": {
+        "paints": 2855,
+        "duplicatesAvoided": 2859,
+        "maxPaintMs": 36.899999998509884,
+        "maxDrawGapMs": 225.69999999925494
+      },
+      "measuredWordAligned": false,
+      "renderAuthorized": false
+    },
+    "metrics": {
+      "shots": [
+        "01a",
+        "01b",
+        "01c",
+        "02a",
+        "02b",
+        "03a",
+        "03b",
+        "04a",
+        "04b",
+        "04c",
+        "05a",
+        "05b",
+        "06a",
+        "06b",
+        "07a",
+        "07b",
+        "08a",
+        "08b",
+        "08c",
+        "09a",
+        "09b",
+        "09c",
+        "10a",
+        "10b",
+        "11a",
+        "11b",
+        "11c",
+        "12a",
+        "12b",
+        "12c"
+      ],
+      "draws": 2854,
+      "maxMappingErrorSeconds": 0
+    },
+    "muted": false,
+    "volume": 1,
+    "browserErrors": [],
+    "videoEncoded": false,
+    "humanListeningAccepted": false,
+    "humanApproved": false,
+    "limits": "Actual decode/playback and sampled audio-clock/Canvas mapping only. Does not certify editorial phrase matching, intelligibility or device-independent frame display."
+  },
+  "livePreviewPort": 3338,
+  "directionBoard": "direction.html",
+  "readyForLiveReview": true,
+  "videoEncoded": false,
+  "renderingOnHold": true,
+  "renderAuthorized": false,
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "humanApproved": false,
+  "factualQualificationNotes": "../../docs/productions/lake-karachay/source-qualifications.md",
+  "limits": "Source/audio/geometry/playback checks do not certify phrase alignment, historical dose measurement, human listening or production approval.",
+  "visualRevision": 2,
+  "audioUnchangedAndHashVerified": true,
+  "scriptUnchangedAndHashVerified": true,
+  "allShotBoundariesUnchangedAndHashVerified": true,
+  "cameraTracksDeepened": [
+    "06a",
+    "08b",
+    "10a",
+    "11c"
+  ],
+  "all30ShotsHaveAddedMaterialDetail": true,
+  "midpointShapeComparison": [
+    {
+      "id": "01a",
+      "frame": 47,
+      "beforeShapes": 173,
+      "afterShapes": 229,
+      "change": 56
+    },
+    {
+      "id": "01b",
+      "frame": 132,
+      "beforeShapes": 197,
+      "afterShapes": 258,
+      "change": 61
+    },
+    {
+      "id": "01c",
+      "frame": 209,
+      "beforeShapes": 118,
+      "afterShapes": 124,
+      "change": 6
+    },
+    {
+      "id": "02a",
+      "frame": 274,
+      "beforeShapes": 172,
+      "afterShapes": 228,
+      "change": 56
+    },
+    {
+      "id": "02b",
+      "frame": 339,
+      "beforeShapes": 77,
+      "afterShapes": 79,
+      "change": 2
+    },
+    {
+      "id": "03a",
+      "frame": 419,
+      "beforeShapes": 212,
+      "afterShapes": 254,
+      "change": 42
+    },
+    {
+      "id": "03b",
+      "frame": 525,
+      "beforeShapes": 176,
+      "afterShapes": 261,
+      "change": 85
+    },
+    {
+      "id": "04a",
+      "frame": 659,
+      "beforeShapes": 164,
+      "afterShapes": 249,
+      "change": 85
+    },
+    {
+      "id": "04b",
+      "frame": 778,
+      "beforeShapes": 70,
+      "afterShapes": 94,
+      "change": 24
+    },
+    {
+      "id": "04c",
+      "frame": 868,
+      "beforeShapes": 94,
+      "afterShapes": 118,
+      "change": 24
+    },
+    {
+      "id": "05a",
+      "frame": 956,
+      "beforeShapes": 127,
+      "afterShapes": 172,
+      "change": 45
+    },
+    {
+      "id": "05b",
+      "frame": 1049,
+      "beforeShapes": 133,
+      "afterShapes": 172,
+      "change": 39
+    },
+    {
+      "id": "06a",
+      "frame": 1135,
+      "beforeShapes": 142,
+      "afterShapes": 178,
+      "change": 36
+    },
+    {
+      "id": "06b",
+      "frame": 1277,
+      "beforeShapes": 116,
+      "afterShapes": 124,
+      "change": 8
+    },
+    {
+      "id": "07a",
+      "frame": 1427,
+      "beforeShapes": 184,
+      "afterShapes": 252,
+      "change": 68
+    },
+    {
+      "id": "07b",
+      "frame": 1512,
+      "beforeShapes": 84,
+      "afterShapes": 91,
+      "change": 7
+    },
+    {
+      "id": "08a",
+      "frame": 1595,
+      "beforeShapes": 92,
+      "afterShapes": 115,
+      "change": 23
+    },
+    {
+      "id": "08b",
+      "frame": 1691,
+      "beforeShapes": 150,
+      "afterShapes": 168,
+      "change": 18
+    },
+    {
+      "id": "08c",
+      "frame": 1790,
+      "beforeShapes": 253,
+      "afterShapes": 300,
+      "change": 47
+    },
+    {
+      "id": "09a",
+      "frame": 1904,
+      "beforeShapes": 253,
+      "afterShapes": 295,
+      "change": 42
+    },
+    {
+      "id": "09b",
+      "frame": 1991,
+      "beforeShapes": 98,
+      "afterShapes": 137,
+      "change": 39
+    },
+    {
+      "id": "09c",
+      "frame": 2052,
+      "beforeShapes": 124,
+      "afterShapes": 192,
+      "change": 68
+    },
+    {
+      "id": "10a",
+      "frame": 2125,
+      "beforeShapes": 177,
+      "afterShapes": 287,
+      "change": 110
+    },
+    {
+      "id": "10b",
+      "frame": 2237,
+      "beforeShapes": 148,
+      "afterShapes": 280,
+      "change": 132
+    },
+    {
+      "id": "11a",
+      "frame": 2367,
+      "beforeShapes": 150,
+      "afterShapes": 281,
+      "change": 131
+    },
+    {
+      "id": "11b",
+      "frame": 2484,
+      "beforeShapes": 149,
+      "afterShapes": 282,
+      "change": 133
+    },
+    {
+      "id": "11c",
+      "frame": 2563,
+      "beforeShapes": 148,
+      "afterShapes": 277,
+      "change": 129
+    },
+    {
+      "id": "12a",
+      "frame": 2624,
+      "beforeShapes": 148,
+      "afterShapes": 279,
+      "change": 131
+    },
+    {
+      "id": "12b",
+      "frame": 2705,
+      "beforeShapes": 257,
+      "afterShapes": 306,
+      "change": 49
+    },
+    {
+      "id": "12c",
+      "frame": 2798,
+      "beforeShapes": 258,
+      "afterShapes": 307,
+      "change": 49
+    }
+  ],
+  "detailDirection": "detail-direction.json",
+  "detailDirectionSHA256": "b591d05b738664bb2269afbd2c7307f43451347955b133505654c21ab1533503",
+  "detailNotes": "../../docs/productions/lake-karachay/detail-revision-02.md",
+  "geometryShapeBudget": 500,
+  "toolkitCheckScope": "Previously passing toolkit suite; renderer/library code unchanged. Fresh project and browser checks cover this detail pass."
+}

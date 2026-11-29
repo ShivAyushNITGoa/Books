@@ -1,0 +1,16 @@
+{
+  "kind": "lake-karachay-camera-motion-policy",
+  "revision": 4,
+  "interpolation": "C1 monotone cubic for pan and log-zoom; shared absolute-frame tracks for contiguous views of the same plate",
+  "sharedTracks": [
+    {"id":"shore-approach","shots":["01a","01b"],"start":{"cx":0.47,"cy":0.50,"zoom":1.02,"rollDeg":0},"end":{"cx":0.52,"cy":0.58,"zoom":1.17,"rollDeg":0}},
+    {"id":"mayak-truck","shots":["03b","04a"],"start":{"cx":0.45,"cy":0.50,"zoom":1.04,"rollDeg":0},"end":{"cx":0.54,"cy":0.48,"zoom":1.13,"rollDeg":0}},
+    {"id":"into-sediment","shots":["05a","05b","06a"],"start":{"cx":0.44,"cy":0.50,"zoom":1.04,"rollDeg":0},"end":{"cx":0.52,"cy":0.61,"zoom":1.50,"rollDeg":0}},
+    {"id":"regional-spread","shots":["08c","09a"],"start":{"cx":0.44,"cy":0.50,"zoom":1.12,"rollDeg":0},"end":{"cx":0.50,"cy":0.50,"zoom":1.00,"rollDeg":0}},
+    {"id":"containment-to-stewardship","shots":["09b","09c","10a","10b","11a","11b","11c","12a"],"start":{"cx":0.50,"cy":0.50,"zoom":1.04,"rollDeg":0},"end":{"cx":0.50,"cy":0.61,"zoom":1.40,"rollDeg":0}},
+    {"id":"final-pullback","shots":["12b","12c"],"start":{"cx":0.50,"cy":0.53,"zoom":1.14,"rollDeg":0},"end":{"cx":0.53,"cy":0.48,"zoom":1.00,"rollDeg":0}}
+  ],
+  "cutPolicy": "Different composition plates retain editorial hard cuts. Do not promise a single continuous take across all 30 shots, interpolate unrelated geography, or conceal a cut with a fake zoom transition.",
+  "audioAndShotTimesUnchanged": true,
+  "renderAuthorized": false
+}

@@ -1,0 +1,81 @@
+{
+  "kind": "completed-current-version-review-render",
+  "revision": 4,
+  "renderCompleted": true,
+  "renderMonitoredToProcessExit": true,
+  "rendererExitCode": 0,
+  "videoCreated": true,
+  "finalProductionApproved": false,
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "approvalGatesUnchanged": true,
+  "artifact": "../../projects/tunguska-1908/output/tunguska-revision-04-review.mp4",
+  "videoSHA256": "f897326057f09a7fcc580ad3cf287fe75ec1f92da9f09ab05f566113cbe7fa68",
+  "bytes": 9933546,
+  "seconds": 113.86666666666666,
+  "frames": 3416,
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "sfxEvents": 18,
+  "effectiveNarrationRate": 1.265,
+  "audioMixMatchesPreviewDefaultLevels": true,
+  "elapsedRenderSeconds": 344.548,
+  "fullDecodePassed": true,
+  "encodedAudioInputLUFS": "-17.49",
+  "encodedTruePeakDbTP": "-2.66",
+  "browserCheck": {
+    "passed": true,
+    "kind": "rendered-MP4-browser-check",
+    "metadata": {
+      "duration": 113.866667,
+      "width": 540,
+      "height": 960,
+      "paused": true,
+      "muted": false,
+      "volume": 1,
+      "source": "http://127.0.0.1:3337/tunguska-revision-04-review.mp4"
+    },
+    "httpByteRanges": {
+      "status": 206,
+      "bytes": 100,
+      "range": "bytes 0-99/9933546"
+    },
+    "realPlaybackAdvanced": true,
+    "seekFrames": [
+      {
+        "time": 32.5,
+        "min": 15.333333333333334,
+        "max": 162,
+        "mean": 42.33288323045075,
+        "readyState": 4
+      },
+      {
+        "time": 57.2,
+        "min": 17.333333333333332,
+        "max": 170.66666666666666,
+        "mean": 50.287615740740165,
+        "readyState": 4
+      },
+      {
+        "time": 88.1,
+        "min": 30.666666666666668,
+        "max": 188.33333333333334,
+        "mean": 58.2127700617292,
+        "readyState": 4
+      }
+    ],
+    "normalEndReached": true,
+    "mobile": {
+      "overflow": false,
+      "videoWidth": 341.8125
+    },
+    "browserErrors": [],
+    "videoSHA256": "f897326057f09a7fcc580ad3cf287fe75ec1f92da9f09ab05f566113cbe7fa68",
+    "productionApproved": false,
+    "humanListeningAccepted": false
+  },
+  "renderReport": "../../projects/tunguska-1908/output/revision-04-render-report.json",
+  "livePreviewPort": 3337,
+  "scope": "User-requested encoded review of the current version. No fabricated measured words or production approvals."
+}

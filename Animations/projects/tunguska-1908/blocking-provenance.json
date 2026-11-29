@@ -1,0 +1,11 @@
+{
+  "kind": "estimated-visual-blocking",
+  "durationFrames": 3416,
+  "fps": 30,
+  "method": "Retained editorial phrase associations from the 1.15x review, then matched nearby observed PCM quiet intervals after the user-requested additional 1.10x speed-up. Pictures lead the selected pause endpoint by 120 ms. Phrase associations remain inferred, NOT recognized/measured words. Frame boundaries rounded to 30 fps; phrase association remains an estimate.",
+  "designSHA256": "3e3e43d4da823a4e15c34a9b7d175f4ee9d244a2021882de6cf3af6a5cba9be9",
+  "scriptSHA256": "c4badc520f07451798dbe97ff69f710da4b60fdf43eb84ef4c96fbff1477797f",
+  "voiceModified": false,
+  "wordFileCreated": false,
+  "humanApproved": false
+}

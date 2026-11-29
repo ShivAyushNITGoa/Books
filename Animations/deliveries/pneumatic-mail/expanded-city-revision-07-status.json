@@ -1,0 +1,147 @@
+{
+  "kind": "pneumatic-mail-expanded-city-glitch-fixes-revision-07-live-review",
+  "revision": 7,
+  "visualRevision": 7,
+  "visualTreatment": "three-webgl-continuous-city",
+  "sourceBinding": "ee7027e762b804ff027153afeaef94e183afb5713957a1158d070cb91a411612",
+  "validationState": "complete: project/toolkit/spatial/raster/player/audio-tail/full-playback gates passed; 27 of 28 SFX windows sampled by visual ticks, all 28 scheduled effects completed",
+  "worldCount": 1,
+  "persistentWorld": true,
+  "cameraTracks": 1,
+  "cityExtent": {
+    "minX": -96,
+    "maxX": 128,
+    "minZ": -78,
+    "maxZ": 44,
+    "width": 224,
+    "depth": 122
+  },
+  "postalOfficeSeparation": 48,
+  "peopleAndTaskPropScalesUnchanged": true,
+  "additionalRearBuildings": 72,
+  "canalBridges": 3,
+  "crossStreets": 8,
+  "projectTestsPassed": 47,
+  "activePersistentWorldTestsPassed": 13,
+  "audioTailLifecycleTestsPassed": 5,
+  "voice": "voice-09",
+  "audioSHA256": "df328aafbdf5e6747a9e10923cfe9f8e017e9aea418f8749f378d626e60b704d",
+  "masterSHA256": "0f8491319ebd60e04a5c68a59843eed1d2860d2ff0794fe0c6745991736b92b6",
+  "audioRateFromOriginal": 1.1,
+  "playerRate": 1,
+  "audioSeconds": 106.033125,
+  "frames": 3181,
+  "width": 540,
+  "height": 960,
+  "timelineFPS": 30,
+  "shots": 48,
+  "soundEffectEvents": 28,
+  "fullScriptParagraphs": 34,
+  "previewURL": "https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?visual=city-r7",
+  "implementationRecord": "../../docs/productions/pneumatic-mail/EXPANDED-CITY-GLITCH-FIXES-R07.md",
+  "naturalAudioEndPolicy": {
+    "alreadyStartedTailLimitSeconds": 0.16,
+    "voiceOrVisualTimelineExtended": false,
+    "manualPauseSeekStopImmediately": true,
+    "futureSoundsStartedAtEnd": false
+  },
+  "renderAuthorized": false,
+  "videoEncoded": false,
+  "humanApproved": false,
+  "humanListeningAccepted": false,
+  "measuredWordAligned": false,
+  "reportSHA256": {
+    "audio-tail-check.json": "5f598deac3060a829b01775c35aadb3aea5d04fafc6e565b609563a0e757f3ee",
+    "scene-inspection.json": "b84cdad3e4e0a5b3ba75eac0cc68c0994c8fbd625f3a2e063eb259d03f25b4e8",
+    "browser-check.json": "f527a35b431629116ec89f296fd89709cdbd11df1e379a7a453e98c72ca9df70",
+    "sfx-browser-check.json": "c4b5b94a3cf4d969ae46da095544cec28bd9e38eb603238a59dcc2bd2989ca14",
+    "presentation-check.json": "3660a20e1ad6493649c9d39ba9c71cce7f9b1d5ac69e9306481585acb239122b",
+    "playthrough-check.json": "e96be61cd93b6812f663279fbb228ff65135e5a78fb633ac8d27faa1537391b8",
+    "sfx-mix-check.json": "84ded0d927ce523b8707d08b3f18cd95d86fd72bdc65296a63220a2908e30079"
+  },
+  "toolkitNodeTestsPassed": 110,
+  "completeToolkitCheckPassed": true,
+  "spatialAudit": {
+    "frames": 3181,
+    "warningFrames": 0,
+    "failureFrames": 0,
+    "scope": "Persistent root, finite transforms, supported feet, IK contacts, camera obstacle clearance, exact mechanism linkage and nonempty frustum; five native rasters per beat (not full encoded QA). Whole-city bounds intentionally do not fit a portrait view."
+  },
+  "nativeRasterCaptures": 240,
+  "pixelDeterministicSeeks": 48,
+  "worldRootPersistent": true,
+  "geometryVisibilityChangesForCamera": false,
+  "worldCuts": 0,
+  "sameTrackedCarrierAndEnvelope": true,
+  "preservedByteIdentically": [
+    "project.json",
+    "script.json",
+    "audio-settings.json",
+    "sfx-plan.json",
+    "voice09 master WAV and MP3"
+  ],
+  "beatBoundariesUnchanged": true,
+  "protectedReferenceUnchanged": "Animation/projects/carrington-event",
+  "identifiedGlitchesAddressed": [
+    "Coplanar soil/service-floor surfaces separated; trench floor no longer overlaps old gallery floor",
+    "Utility posts/postboxes moved away from principal terminal/exhibit sightlines; pole colliders added",
+    "Dense route-derived camera anchors maintain carrier framing through exposed tunnel ranges",
+    "Wide city views use expanded depth instead of mostly blank sky",
+    "Final air-plant view receives an additional hold",
+    "Natural audio end drains only already-started scheduled tails <=160ms; manual cancellation remains immediate"
+  ],
+  "audioTailValidation": {
+    "freshPlayerTrials": 6,
+    "allFinalWhooshAndLidCompletionsPassed": true,
+    "deterministicLifecycleTests": 5,
+    "previousR06FailureRetainedInRollback": true,
+    "cancelledFutureSourcesFalselyMarkedComplete": false,
+    "observationWallWaitIsNotMeasuredSoundTailDuration": true
+  },
+  "fullPlayback": {
+    "wallSeconds": 107.261,
+    "pictureSubmissions": 572,
+    "averagePictureSubmissionsPerSecond": 5.332786380884012,
+    "maxDrawGapMs": 1057.7000000029802,
+    "all48BeatsVisited": true,
+    "sampledSFXWindowsVisited": 27,
+    "allSoundEventWindowsSampled": false,
+    "all28ScheduledSFXCompleted": true,
+    "resyncs": 0,
+    "browserErrors": [],
+    "maxSampledFrameRequestMappingErrorSeconds": 0,
+    "GPUDisplayedFrameRateMeasured": false
+  },
+  "presentation": {
+    "directWebGL": true,
+    "livePictureReadbackCopies": 0,
+    "softwareAutoPlaybackDimensions": [
+      270,
+      480
+    ],
+    "nativePausedAndCaptureDimensions": [
+      540,
+      960
+    ],
+    "qualityControlsPassed": true,
+    "desktopMobileHUDAlignmentPassed": true,
+    "contextLossStopsAudioAndReportsError": true
+  },
+  "audioDiagnostic": {
+    "samplePeak": 0.601412626000498,
+    "clippedSamples": 0,
+    "noAudioMixFileWritten": true
+  },
+  "livePreviewProcess": "pneumatic-mail-expanded-city-gli-9b23390f",
+  "rollback": "projects/pneumatic-mail/review/revision-06/",
+  "limits": [
+    "Illustrative city layout, machinery, canal and freight scenery, not surveyed historical geography or measured speeds.",
+    "Software Auto uses 270x480 while playing; paused/captured picture is native 540x960. Larger world remains software-frame-rate limited; hardware presentation/native 30fps unmeasured.",
+    "240 rasters are samples, not full all-frame encoded image QA or complete rigid-body collision simulation.",
+    "Closed structures/elbows can naturally occlude subjects.",
+    "Audio-tail checks are six fresh browser trials plus lifecycle tests and full playback; not human listening or proof for every device.",
+    "Observed browser wall waits include painting/automation latency and are not measurements of audible tail duration.",
+    "Visual ticks sampled 27 of 28 SFX windows (phone-tap window missed by visual sampling); independent audio scheduling completed all 28.",
+    "No word-level alignment, human aesthetic approval or encoded video."
+  ]
+}

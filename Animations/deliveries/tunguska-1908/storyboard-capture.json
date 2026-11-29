@@ -1,0 +1,91 @@
+{
+  "kind": "concept-keyframes-not-a-film",
+  "cards": [
+    {
+      "shot": "01-forest",
+      "conceptFrame": 168,
+      "estimatedTimelineSeconds": 5.6,
+      "file": "01-forest.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "02-crater",
+      "conceptFrame": 468,
+      "estimatedTimelineSeconds": 15.6,
+      "file": "02-crater.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "03-map",
+      "conceptFrame": 734,
+      "estimatedTimelineSeconds": 24.466666666666665,
+      "file": "03-map.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "04-witness",
+      "conceptFrame": 960,
+      "estimatedTimelineSeconds": 32,
+      "file": "04-witness.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "05-shockwave",
+      "conceptFrame": 1186,
+      "estimatedTimelineSeconds": 39.53333333333333,
+      "file": "05-shockwave.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "06-area",
+      "conceptFrame": 1474,
+      "estimatedTimelineSeconds": 49.13333333333333,
+      "file": "06-area.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "07-stripped",
+      "conceptFrame": 1808,
+      "estimatedTimelineSeconds": 60.266666666666666,
+      "file": "07-stripped.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "08-search",
+      "conceptFrame": 2205,
+      "estimatedTimelineSeconds": 73.5,
+      "file": "08-search.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "09-airburst",
+      "conceptFrame": 2802,
+      "estimatedTimelineSeconds": 93.4,
+      "file": "09-airburst.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "10-name",
+      "conceptFrame": 3236,
+      "estimatedTimelineSeconds": 107.86666666666666,
+      "file": "10-name.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "11-scale",
+      "conceptFrame": 3464,
+      "estimatedTimelineSeconds": 115.46666666666667,
+      "file": "11-scale.png",
+      "warningCount": 0
+    },
+    {
+      "shot": "12-city",
+      "conceptFrame": 3675,
+      "estimatedTimelineSeconds": 122.5,
+      "file": "12-city.png",
+      "warningCount": 0
+    }
+  ],
+  "wordAligned": false,
+  "humanApproved": false
+}

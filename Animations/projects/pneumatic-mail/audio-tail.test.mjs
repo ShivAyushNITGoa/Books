@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ReviewSFX} from './review-sfx.js';
+function fixture(){const s=new ReviewSFX({defaultEnabled:true,defaultLevel:.65},{},{volume:1},()=>[],10);s.ctx={currentTime:10};return s;}
+function source(s,id,start,end){const item={id,startContext:start,endContext:end,cancelled:false,node:{stops:0,disconnects:0,stop(){this.stops++;},disconnect(){this.disconnects++;}},gain:{disconnect(){}}};s.sources.push(item);return item;}
+test('natural finish drains only already-started tails within 160ms, without inventing completion',()=>{const s=fixture(),tail=source(s,'last-whoosh',9.5,10.09),future=source(s,'future',10.02,10.12),long=source(s,'long',9.9,10.4);s.finish();assert.deepEqual(s.sources,[tail]);assert.equal(tail.cancelled,false);assert.equal(tail.node.stops,0);assert.equal(future.cancelled,true);assert.equal(long.cancelled,true);assert.deepEqual([...s.completedEvents],[]);assert.equal(s.finishing,true);});
+test('natural finish is idempotent across pause then ended media events',()=>{const s=fixture(),tail=source(s,'tail',9,10.08);s.finish();s.finish();assert.equal(tail.node.stops,0);assert.equal(s.sources.length,1);});
+test('manual pause, seek or close cancels a draining tail immediately',()=>{const s=fixture(),tail=source(s,'tail',9,10.08);s.finish();s.stop();assert.equal(tail.cancelled,true);assert.equal(tail.node.stops,1);assert.equal(s.sources.length,0);assert.equal(s.finishing,false);assert(!s.completedEvents.has('tail'));});
+test('already-ended context schedules are recorded; future/cancelled work is never passed off as heard',()=>{const s=fixture();source(s,'elapsed',9,9.99);source(s,'future',11,11.05);s.finish();assert.deepEqual([...s.completedEvents],['elapsed']);assert.equal(s.sources.length,0);});
+test('finish before an AudioContext exists is safe and cannot autoplay',()=>{const s=new ReviewSFX({defaultEnabled:true,defaultLevel:.65},{},{},()=>[],10);s.finish();assert.equal(s.ctx,null);assert.equal(s.sources.length,0);});

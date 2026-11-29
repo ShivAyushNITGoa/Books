@@ -1,0 +1,453 @@
+{
+  "kind": "inferred-editorial-pause-associations",
+  "audioSHA256": "0f8491319ebd60e04a5c68a59843eed1d2860d2ff0794fe0c6745991736b92b6",
+  "quietThresholdRMS": 0.008,
+  "minimumQuietSeconds": 0.1,
+  "quietIntervals": [
+    [
+      1.57,
+      2.22
+    ],
+    [
+      3.49,
+      3.95
+    ],
+    [
+      5.26,
+      5.63
+    ],
+    [
+      7.11,
+      7.49
+    ],
+    [
+      8.26,
+      8.58
+    ],
+    [
+      9.19,
+      9.47
+    ],
+    [
+      9.98,
+      10.49
+    ],
+    [
+      12.64,
+      12.74
+    ],
+    [
+      13.620000000000001,
+      14.17
+    ],
+    [
+      14.8,
+      15.16
+    ],
+    [
+      16.17,
+      16.67
+    ],
+    [
+      18.650000000000002,
+      19.04
+    ],
+    [
+      20.51,
+      20.96
+    ],
+    [
+      22.42,
+      22.87
+    ],
+    [
+      24.63,
+      24.76
+    ],
+    [
+      28.13,
+      28.63
+    ],
+    [
+      28.94,
+      29.04
+    ],
+    [
+      31.54,
+      31.970000000000002
+    ],
+    [
+      32.24,
+      32.480000000000004
+    ],
+    [
+      33.39,
+      33.68
+    ],
+    [
+      35.52,
+      36.19
+    ],
+    [
+      36.69,
+      36.84
+    ],
+    [
+      38.230000000000004,
+      38.550000000000004
+    ],
+    [
+      40.79,
+      41.300000000000004
+    ],
+    [
+      42.26,
+      42.74
+    ],
+    [
+      43.68,
+      43.85
+    ],
+    [
+      46.96,
+      47.46
+    ],
+    [
+      49.57,
+      49.980000000000004
+    ],
+    [
+      51.04,
+      51.36
+    ],
+    [
+      52.300000000000004,
+      52.84
+    ],
+    [
+      54.33,
+      54.68
+    ],
+    [
+      57.22,
+      57.49
+    ],
+    [
+      58.82,
+      59.25
+    ],
+    [
+      60.120000000000005,
+      60.44
+    ],
+    [
+      61.59,
+      61.84
+    ],
+    [
+      62.31,
+      62.57
+    ],
+    [
+      63.940000000000005,
+      64.43
+    ],
+    [
+      66.16,
+      66.59
+    ],
+    [
+      67.7,
+      67.94
+    ],
+    [
+      68.56,
+      68.9
+    ],
+    [
+      70.26,
+      70.37
+    ],
+    [
+      70.99,
+      71.78
+    ],
+    [
+      73.10000000000001,
+      73.60000000000001
+    ],
+    [
+      74.55,
+      74.99
+    ],
+    [
+      75.96000000000001,
+      76.3
+    ],
+    [
+      78.52,
+      78.89
+    ],
+    [
+      79.85000000000001,
+      80.23
+    ],
+    [
+      82.68,
+      83.21000000000001
+    ],
+    [
+      85.67,
+      86.14
+    ],
+    [
+      86.64,
+      86.95
+    ],
+    [
+      91.28,
+      91.77
+    ],
+    [
+      92.94,
+      93.45
+    ],
+    [
+      95.88,
+      96.4
+    ],
+    [
+      97.48,
+      97.79
+    ],
+    [
+      99.94,
+      100.04
+    ],
+    [
+      101.07000000000001,
+      101.5
+    ],
+    [
+      103.11,
+      103.51
+    ],
+    [
+      104.51,
+      104.83
+    ],
+    [
+      105.86,
+      106.033125
+    ]
+  ],
+  "paragraphAssociations": [
+    {
+      "scriptIndex": 0,
+      "startSeconds": 0.0,
+      "endSeconds": 2.165,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 1,
+      "startSeconds": 2.165,
+      "endSeconds": 7.4350000000000005,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 2,
+      "startSeconds": 7.4350000000000005,
+      "endSeconds": 9.415000000000001,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 3,
+      "startSeconds": 9.415000000000001,
+      "endSeconds": 14.115,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 4,
+      "startSeconds": 14.115,
+      "endSeconds": 16.615000000000002,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 5,
+      "startSeconds": 16.615000000000002,
+      "endSeconds": 18.985,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 6,
+      "startSeconds": 18.985,
+      "endSeconds": 20.905,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 7,
+      "startSeconds": 20.905,
+      "endSeconds": 22.815,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 8,
+      "startSeconds": 22.815,
+      "endSeconds": 28.575,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 9,
+      "startSeconds": 28.575,
+      "endSeconds": 31.915000000000003,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 10,
+      "startSeconds": 31.915000000000003,
+      "endSeconds": 35.77272727272727,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 11,
+      "startSeconds": 36.154545454545456,
+      "endSeconds": 38.495000000000005,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 12,
+      "startSeconds": 38.495000000000005,
+      "endSeconds": 41.245000000000005,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 13,
+      "startSeconds": 41.245000000000005,
+      "endSeconds": 43.795,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 14,
+      "startSeconds": 43.795,
+      "endSeconds": 47.405,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 15,
+      "startSeconds": 47.405,
+      "endSeconds": 49.925000000000004,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 16,
+      "startSeconds": 49.925000000000004,
+      "endSeconds": 52.785000000000004,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 17,
+      "startSeconds": 52.785000000000004,
+      "endSeconds": 54.625,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 18,
+      "startSeconds": 54.625,
+      "endSeconds": 59.195,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 19,
+      "startSeconds": 59.195,
+      "endSeconds": 64.375,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 20,
+      "startSeconds": 64.375,
+      "endSeconds": 66.535,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 21,
+      "startSeconds": 66.535,
+      "endSeconds": 68.845,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 22,
+      "startSeconds": 68.845,
+      "endSeconds": 71.34545454545454,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 23,
+      "startSeconds": 71.72727272727273,
+      "endSeconds": 73.545,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 24,
+      "startSeconds": 73.545,
+      "endSeconds": 78.835,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 25,
+      "startSeconds": 78.835,
+      "endSeconds": 83.155,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 26,
+      "startSeconds": 83.155,
+      "endSeconds": 86.085,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 27,
+      "startSeconds": 86.085,
+      "endSeconds": 91.71499999999999,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 28,
+      "startSeconds": 91.71499999999999,
+      "endSeconds": 93.395,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 29,
+      "startSeconds": 93.395,
+      "endSeconds": 96.345,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 30,
+      "startSeconds": 96.345,
+      "endSeconds": 99.985,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 31,
+      "startSeconds": 99.985,
+      "endSeconds": 103.455,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 32,
+      "startSeconds": 103.455,
+      "endSeconds": 104.77499999999999,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    },
+    {
+      "scriptIndex": 33,
+      "startSeconds": 104.77499999999999,
+      "endSeconds": 106.033125,
+      "method": "known clip + ordered nearby quiet intervals fitted to character-weighted expectations; not recognized words"
+    }
+  ],
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "limits": "Amplitude intervals measured; all text associations and beat boundaries estimated, constrained by known generated clip joins."
+}

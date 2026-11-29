@@ -1,0 +1,54 @@
+{
+  "kind": "nancy-island-source-notes",
+  "sources": [
+    {
+      "url": "https://nancyisland.ca/about-us/historic-background/",
+      "status": "fetched-chunks-0-and-1",
+      "publisher": "Nancy Island Historic Site",
+      "use": "Primary project reference for vessel construction, battle, escape, island formation and recovery chronology.",
+      "facts": [
+        "Nancy constructed in Detroit in 1789 under John Richardson; originally a fur-trade schooner.",
+        "Approximate dimensions: 80 feet long, 22 feet beam, 8 feet hold depth. Oak lower structure, red cedar upper timbers; historical description mentions capacity for 350 barrels.",
+        "Trading cargo included food, clothing, blankets, tools and furs; pressed into British military service in 1812.",
+        "Moved approximately 3 kilometres upriver near a blockhouse under Lieutenant Miller Worsley.",
+        "August 14, 1814: Niagara, Tigress and Scorpion arrived near the river mouth. Bombardment was from the bay across the narrow strip of land, not all three full-sized warships sailing upriver alongside Nancy.",
+        "The small defending force included sailors, Anishinaabe-Ojibwe allies and French Canadian voyageurs, not only uniformed British infantry.",
+        "Worsley intended to destroy Nancy rather than allow capture; a hit ignited the blockhouse before demolition was completed, and the schooner burned to the waterline and sank.",
+        "Survivors reached Fort Mackinac after a journey by paddle and oar; a later raid captured Tigress and then Scorpion with an augmented raiding force.",
+        "River currents deposited sand and silt around the wreck; an island formed.",
+        "Snider located the hull on July 1, 1911, visible just beneath the water. Interest renewed after a 1924 round-shot find; rediscovered in summer 1925.",
+        "In 1928 the surviving hull was raised and placed on the island. Museum opened August 14, 1928, 114 years after the battle."
+      ],
+      "caveats": [
+        "The user script places the choice to destroy Nancy after the fire begins; this source describes intent before a direct hit prevented completed demolition. Preserve narration but avoid inventing a second successful scuttling explosion or an exact reenactment of disputed ordering.",
+        "The script says defenders fought for several hours; this source describes a swift, one-sided clash and does not establish that duration. Do not encode invented clock times.",
+        "The hook saying nobody could see it for over a century is rhetorical: the hull was located in 1911, less than a century after 1814. Do not display a literal unbroken 114-year concealment counter.",
+        "Do not reproduce this page's description of Grand Portage as near Sault Ste. Marie; route geography requires a separate map reference.",
+        "No exact date for the Scorpion capture will be placed on screen without independent checking; narration only establishes the sequence."
+      ],
+      "imageryCopied": false
+    },
+    {
+      "url": "https://www.usni.org/magazines/naval-history-magazine/2012/november/reliving-war-1812-nancy-island-historic-site",
+      "status": "user-supplied-not-yet-verified",
+      "use": "Secondary cross-check requested before detailed battle choreography."
+    },
+    {
+      "url": "https://ero.ontario.ca/public/2018-04/WBPP_ParkPlanning_BackgroundInfo.pdf",
+      "status": "user-supplied-not-yet-verified",
+      "use": "Historical and site-layout cross-check."
+    }
+  ],
+  "referenceImagePolicy": "User supplied illustrative links, not verified plans of Nancy. Do not treat generic schooner imagery as an accurate portrait or silently copy it.",
+  "scriptPolicy": "Preserve all supplied wording; flag historical qualifications rather than silently rewriting narration.",
+  "visualAccuracyRules": [
+    "Use an early Great Lakes two-masted wooden schooner, not a pirate galleon, steamship or ocean liner.",
+    "Keep the attacking squadron in the bay; smaller shore parties and bombardment discover and threaten the hidden river anchorage.",
+    "Non-graphic battle; show crew escaping before the wreck's final descent.",
+    "Burn away sails, rigging and upper hull. Only charred lower hull and timbers survive underwater.",
+    "Sediment is transported and deposited over years; the ship does not physically inflate into an island.",
+    "1911 and 1925 discovery views must be river-edge or shallow-water exposures, not a fully intact ship sealed under a solid island core.",
+    "1928 recovery physically lifts surviving supported hull timbers from water to a separate island display position.",
+    "The modern protected remains are the recovered hull, not a magically restored complete ship or an intact wreck still below the island."
+  ]
+}

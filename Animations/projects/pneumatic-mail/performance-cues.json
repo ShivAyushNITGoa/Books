@@ -1,0 +1,32 @@
+[
+  {
+    "beforeParagraph": 0,
+    "cue": "PLAYFUL, MYSTERIOUS",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 6,
+    "cue": "PAUSE",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 11,
+    "cue": "EXCITED",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 17,
+    "cue": "BUILDING",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 23,
+    "cue": "PAUSE, FUNNY",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 29,
+    "cue": "WARM, REFLECTIVE",
+    "spoken": false
+  }
+]

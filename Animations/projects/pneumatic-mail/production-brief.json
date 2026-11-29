@@ -1,0 +1,61 @@
+{
+  "kind": "pneumatic-mail-production-brief",
+  "scriptSelection": "Second complete script in the user message, starting Imagine dropping a letter into a pipe…; first draft superseded",
+  "title": "THE CITIES THAT DELIVERED MAIL THROUGH UNDERGROUND TUBES",
+  "format": "9:16 vertical / 540x960 / 30fps",
+  "appearance": "Detailed perspective 3D, physically directed task contacts, corrected framing and direct WebGL live presentation",
+  "voiceId": "voice-09",
+  "voiceSelection": "User explicitly selected in audition battle 09; battles04–08 were skipped/auto-assigned, not approved selections",
+  "voicePerformance": "Playful, curious male voice; exact supplied spoken text, no added stage-direction words",
+  "rateFromOriginal": 1.1,
+  "rateMethod": "atempo=1.10 once from the new original voice09 assembly, never from voice03 or an already sped-up recording",
+  "nativeOriginalSampleRate": 44100,
+  "playerRate": 1,
+  "preservedEarlierClips": "voice-original-01.wav through voice-original-03.wav are unused voice03 takes, retained separately; not active",
+  "durationSeconds": 106.033125,
+  "paragraphs": 34,
+  "visualBeats": 48,
+  "sfxEvents": 28,
+  "music": false,
+  "unspokenCues": [
+    {
+      "beforeParagraph": 0,
+      "cue": "PLAYFUL, MYSTERIOUS",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 6,
+      "cue": "PAUSE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 11,
+      "cue": "EXCITED",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 17,
+      "cue": "BUILDING",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 23,
+      "cue": "PAUSE, FUNNY",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 29,
+      "cue": "WARM, REFLECTIVE",
+      "spoken": false
+    }
+  ],
+  "preview": "Narration + restrained SFX, no autoplay; separate SFX toggle and level",
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "renderAuthorized": false,
+  "videoEncoded": false,
+  "sourceRights": "Original authored reconstruction and local procedural effects; references used only for factual research, no downloaded archive imagery. Existing toolkit licensing limits remain.",
+  "visualRevision": 4,
+  "originalVoiceAndTimingPreserved": true,
+  "referenceAnalysis": "../../docs/productions/pneumatic-mail/carrington-analysis-r3.json"
+}

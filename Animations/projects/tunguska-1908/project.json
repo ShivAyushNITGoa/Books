@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "tunguska-1908",
+  "style": "canvas-2d",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "durationFrames": 3416,
+  "voice": null,
+  "words": null,
+  "shots": [
+    {
+      "id": "01a",
+      "startFrame": 0,
+      "endFrame": 135
+    },
+    {
+      "id": "01b",
+      "startFrame": 135,
+      "endFrame": 215
+    },
+    {
+      "id": "02a",
+      "startFrame": 215,
+      "endFrame": 315
+    },
+    {
+      "id": "02b",
+      "startFrame": 315,
+      "endFrame": 439
+    },
+    {
+      "id": "02c",
+      "startFrame": 439,
+      "endFrame": 563
+    },
+    {
+      "id": "03a",
+      "startFrame": 563,
+      "endFrame": 644
+    },
+    {
+      "id": "04a",
+      "startFrame": 644,
+      "endFrame": 791
+    },
+    {
+      "id": "04b",
+      "startFrame": 791,
+      "endFrame": 883
+    },
+    {
+      "id": "04c",
+      "startFrame": 883,
+      "endFrame": 962
+    },
+    {
+      "id": "05a",
+      "startFrame": 962,
+      "endFrame": 1003
+    },
+    {
+      "id": "05b",
+      "startFrame": 1003,
+      "endFrame": 1081
+    },
+    {
+      "id": "05c",
+      "startFrame": 1081,
+      "endFrame": 1173
+    },
+    {
+      "id": "06a",
+      "startFrame": 1173,
+      "endFrame": 1308
+    },
+    {
+      "id": "06b",
+      "startFrame": 1308,
+      "endFrame": 1519
+    },
+    {
+      "id": "07a",
+      "startFrame": 1519,
+      "endFrame": 1685
+    },
+    {
+      "id": "07b",
+      "startFrame": 1685,
+      "endFrame": 1781
+    },
+    {
+      "id": "08a",
+      "startFrame": 1781,
+      "endFrame": 1924
+    },
+    {
+      "id": "08b",
+      "startFrame": 1924,
+      "endFrame": 2043
+    },
+    {
+      "id": "08c",
+      "startFrame": 2043,
+      "endFrame": 2243
+    },
+    {
+      "id": "09a",
+      "startFrame": 2243,
+      "endFrame": 2345
+    },
+    {
+      "id": "09b",
+      "startFrame": 2345,
+      "endFrame": 2569
+    },
+    {
+      "id": "09c",
+      "startFrame": 2569,
+      "endFrame": 2708
+    },
+    {
+      "id": "09d",
+      "startFrame": 2708,
+      "endFrame": 2837
+    },
+    {
+      "id": "10a",
+      "startFrame": 2837,
+      "endFrame": 2917
+    },
+    {
+      "id": "11a",
+      "startFrame": 2917,
+      "endFrame": 3094
+    },
+    {
+      "id": "11b",
+      "startFrame": 3094,
+      "endFrame": 3227
+    },
+    {
+      "id": "12a",
+      "startFrame": 3227,
+      "endFrame": 3353
+    },
+    {
+      "id": "12b",
+      "startFrame": 3353,
+      "endFrame": 3416
+    }
+  ]
+}

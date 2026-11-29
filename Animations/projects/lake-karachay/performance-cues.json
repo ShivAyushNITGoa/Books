@@ -1,0 +1,27 @@
+{
+  "kind": "nonspoken-user-direction-notes",
+  "notes": [
+    {
+      "beforeParagraph": 0,
+      "cue": "SHOCKED, MYSTERIOUS"
+    },
+    {
+      "beforeParagraph": 3,
+      "cue": "PAUSE"
+    },
+    {
+      "beforeParagraph": 9,
+      "cue": "BUILDING TENSION"
+    },
+    {
+      "beforeParagraph": 16,
+      "cue": "PAUSE"
+    },
+    {
+      "beforeParagraph": 20,
+      "cue": "LOW, EMPHATIC"
+    }
+  ],
+  "spoken": false,
+  "performanceHumanVerified": false
+}

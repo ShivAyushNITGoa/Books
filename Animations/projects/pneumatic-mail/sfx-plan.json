@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "kind": "original-procedural-preview-sound-effects",
+  "project": "pneumatic-mail",
+  "assets": {
+    "paper": {
+      "url": "review/sfx/paper.wav",
+      "sha256": "c3be352ac30a3a785ef7a52da1344847103e2032c87fc72ac0abb0f7e44c1dbf",
+      "durationSeconds": 1.2,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.72
+    },
+    "air-whoosh": {
+      "url": "review/sfx/air-whoosh.wav",
+      "sha256": "76ca9d33baafc0a4df7e5cc9fe740d81e5530e8130bac4ade8d2c51ce774a7a9",
+      "durationSeconds": 1.7,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.72
+    },
+    "latch": {
+      "url": "review/sfx/latch.wav",
+      "sha256": "485c8eb1c26a587978a47b27da1b560595078e8189868ea1198c8151c0e51be4",
+      "durationSeconds": 0.45,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.72
+    },
+    "compressor": {
+      "url": "review/sfx/compressor.wav",
+      "sha256": "bdda1c7b5c41eb3babb9155abc9f0fd9e18b9fe827b1865f243e06ab0abb1dad",
+      "durationSeconds": 6,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.72
+    },
+    "street-carts": {
+      "url": "review/sfx/street-carts.wav",
+      "sha256": "f42a123e2f57908cb723d04a247551468a9edb5957ea1aef6655548d62a9b145",
+      "durationSeconds": 4,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.72
+    },
+    "spanner": {
+      "url": "review/sfx/spanner.wav",
+      "sha256": "6214fa547a7d8636a418a922f20d6732b4b36c611e85bd39b8b911dbc43cf9bb",
+      "durationSeconds": 0.65,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.72
+    },
+    "tap": {
+      "url": "review/sfx/tap.wav",
+      "sha256": "ccdd2e1e07884b8c9155945d5280a28a1bc8d6746c70325864e99ace4457ae71",
+      "durationSeconds": 0.18,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.72
+    }
+  },
+  "events": [
+    {
+      "id": "opening-paper",
+      "asset": "paper",
+      "shot": "001",
+      "progress": 0,
+      "gainDb": -27,
+      "endShot": "001"
+    },
+    {
+      "id": "first-whoosh",
+      "asset": "air-whoosh",
+      "shot": "002",
+      "progress": 0.05,
+      "gainDb": -26,
+      "endShot": "003"
+    },
+    {
+      "id": "first-arrival",
+      "asset": "latch",
+      "shot": "004",
+      "progress": 0.15,
+      "gainDb": -26,
+      "endShot": "004"
+    },
+    {
+      "id": "important-whoosh",
+      "asset": "air-whoosh",
+      "shot": "007",
+      "progress": 0.05,
+      "gainDb": -28,
+      "endShot": "007"
+    },
+    {
+      "id": "mechanism-air",
+      "asset": "air-whoosh",
+      "shot": "010",
+      "progress": 0,
+      "gainDb": -31,
+      "endShot": "011"
+    },
+    {
+      "id": "load-paper",
+      "asset": "paper",
+      "shot": "014",
+      "progress": 0.02,
+      "gainDb": -28,
+      "endShot": "014"
+    },
+    {
+      "id": "air-machine",
+      "asset": "compressor",
+      "shot": "015",
+      "progress": 0,
+      "gainDb": -34,
+      "endShot": "015"
+    },
+    {
+      "id": "launch-rush",
+      "asset": "air-whoosh",
+      "shot": "016",
+      "progress": 0,
+      "gainDb": -25,
+      "endShot": "016"
+    },
+    {
+      "id": "counter-paper",
+      "asset": "paper",
+      "shot": "017",
+      "progress": 0,
+      "gainDb": -30,
+      "endShot": "017"
+    },
+    {
+      "id": "dark-rush",
+      "asset": "air-whoosh",
+      "shot": "018",
+      "progress": 0,
+      "gainDb": -28,
+      "endShot": "018"
+    },
+    {
+      "id": "crowded-street",
+      "asset": "street-carts",
+      "shot": "020",
+      "progress": 0,
+      "gainDb": -35,
+      "endShot": "021"
+    },
+    {
+      "id": "pencil-paper",
+      "asset": "paper",
+      "shot": "022",
+      "progress": 0,
+      "gainDb": -31,
+      "endShot": "022"
+    },
+    {
+      "id": "under-street",
+      "asset": "air-whoosh",
+      "shot": "023",
+      "progress": 0,
+      "gainDb": -29,
+      "endShot": "023"
+    },
+    {
+      "id": "paris-paper",
+      "asset": "paper",
+      "shot": "024",
+      "progress": 0,
+      "gainDb": -33,
+      "endShot": "024"
+    },
+    {
+      "id": "station-arrival",
+      "asset": "latch",
+      "shot": "027",
+      "progress": 0.08,
+      "gainDb": -28,
+      "endShot": "027"
+    },
+    {
+      "id": "sorting-paper",
+      "asset": "paper",
+      "shot": "028",
+      "progress": 0,
+      "gainDb": -28,
+      "endShot": "028"
+    },
+    {
+      "id": "onward-rush",
+      "asset": "air-whoosh",
+      "shot": "029",
+      "progress": 0.15,
+      "gainDb": -29,
+      "endShot": "029"
+    },
+    {
+      "id": "cylinder-rush",
+      "asset": "air-whoosh",
+      "shot": "032",
+      "progress": 0,
+      "gainDb": -29,
+      "endShot": "032"
+    },
+    {
+      "id": "jam-thud",
+      "asset": "latch",
+      "shot": "034",
+      "progress": 0,
+      "gainDb": -28,
+      "endShot": "034"
+    },
+    {
+      "id": "joint-repair",
+      "asset": "spanner",
+      "shot": "035",
+      "progress": 0.1,
+      "gainDb": -29,
+      "endShot": "035"
+    },
+    {
+      "id": "plant-rumble",
+      "asset": "compressor",
+      "shot": "036",
+      "progress": 0,
+      "gainDb": -35,
+      "endShot": "036"
+    },
+    {
+      "id": "passing-van",
+      "asset": "street-carts",
+      "shot": "039",
+      "progress": 0,
+      "gainDb": -36,
+      "endShot": "039"
+    },
+    {
+      "id": "closing-valve",
+      "asset": "spanner",
+      "shot": "042",
+      "progress": 0.15,
+      "gainDb": -31,
+      "endShot": "042"
+    },
+    {
+      "id": "phone-tap",
+      "asset": "tap",
+      "shot": "043",
+      "progress": 0.4,
+      "gainDb": -30,
+      "endShot": "043"
+    },
+    {
+      "id": "final-pipe",
+      "asset": "spanner",
+      "shot": "046",
+      "progress": 0,
+      "gainDb": -32,
+      "endShot": "046"
+    },
+    {
+      "id": "last-air",
+      "asset": "compressor",
+      "shot": "047",
+      "progress": 0,
+      "gainDb": -35,
+      "endShot": "047"
+    },
+    {
+      "id": "final-whoosh",
+      "asset": "air-whoosh",
+      "shot": "048",
+      "progress": 0,
+      "gainDb": -28,
+      "endShot": "048"
+    },
+    {
+      "id": "final-lid",
+      "asset": "latch",
+      "shot": "048",
+      "progress": 0.6,
+      "gainDb": -29,
+      "endShot": "048"
+    }
+  ],
+  "defaultEnabled": true,
+  "defaultLevel": 0.65,
+  "voiceUnmodified": true,
+  "noMusic": true,
+  "historicalRecording": false,
+  "rights": "Original local seeded noise/oscillator synthesis. No downloaded recordings.",
+  "mixIntent": "Restrained, playful paper/latch/air rush, blower, period street texture, service-tool and modern tap. Illustrative not recorded history.",
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "renderAuthorized": false
+}

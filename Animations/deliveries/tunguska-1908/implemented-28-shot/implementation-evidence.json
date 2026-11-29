@@ -1,0 +1,509 @@
+{
+  "kind": "revision-04-original-sound-effects-preview",
+  "revision": 4,
+  "readyForLiveReview": true,
+  "readyForNarratedRender": false,
+  "renderAuthorized": false,
+  "renderingOnHold": true,
+  "notifyUserBeforeRendering": true,
+  "videoEncodingInvoked": false,
+  "videoFilesCreated": 0,
+  "measuredWordAligned": false,
+  "humanApproved": false,
+  "renderBinding": "f90c1231845edc7cbdb3c80b9876edf59999afe9a3dff42dd8055a7ffa057f89",
+  "renderSourceSHA256": {
+    "film.js": "97d26a1bb6dbc2cbb716fdef743202092d23dcb76ac467c05eb99abeeaa58a8a",
+    "direction-math.js": "fd79f40c04c87c9ccdbda26225c7e9871556a62f51c3679da820b505512f0154",
+    "shot-plan.js": "833318117ed9187063000983525e3370b147b2265e3dab5ed215707755c14b97",
+    "project.json": "afe94c41a4c69a8ffeb1a482a1206279057a9f5d3f40ecd937bd65f99055e357",
+    "script.json": "c4badc520f07451798dbe97ff69f710da4b60fdf43eb84ef4c96fbff1477797f",
+    "editorial-cues.json": "6e20cfc4aa5a85f7631224fe8b082592e810be7776199ee6e42fe3c815166183",
+    "audio-settings.json": "d28a88ab6a596253cd4586e44fc33c99d4ab784dc4acceeeb6643c40ec1b1a39",
+    "sfx-plan.json": "6b91b57a3bd60b3a2cd59f9be40bff8673835a9c07f249181be79e378f660301",
+    "review-sfx.js": "a601110cb7ed3d500ccb3d7700b6e8d21528483bee78e0396735705c933d54f6"
+  },
+  "audio": {
+    "voiceId": "voice-03",
+    "additionalRateFactor": 1.1,
+    "effectiveRateFactor": 1.265,
+    "wav": "tunguska-VO-current-plus-1.10x-master.wav",
+    "mp3": "tunguska-VO-current-plus-1.10x.mp3",
+    "masterSHA256": "e8abd3ce4bf0032a94e5a98097a4279d668156e13c8b45a2037dcd860e827aa8",
+    "audioSHA256": "008baef05439089c248013448d67784679a1e09a384f7fa8830cb219c1c69c6f",
+    "durationSeconds": 113.856,
+    "samples": 5465088,
+    "sampleRate": 48000,
+    "channels": 2,
+    "schemaVersion": 1,
+    "kind": "active-review-audio",
+    "report": "voice-preparation-current-plus-1.10x.json",
+    "durationFrames": 3416,
+    "playerRate": 1,
+    "measuredWordAligned": false,
+    "renderAuthorized": false
+  },
+  "previousAudioFilesPreservedAndHashVerified": true,
+  "pauseObservations": {
+    "kind": "measured-amplitude-pauses-not-words",
+    "audioSHA256": "e8abd3ce4bf0032a94e5a98097a4279d668156e13c8b45a2037dcd860e827aa8",
+    "rmsWindowSeconds": 0.01,
+    "rmsQuietThreshold": 0.008,
+    "minimumQuietSeconds": 0.14,
+    "quietIntervals": [
+      [
+        0.0,
+        0.37
+      ],
+      [
+        0.94,
+        1.13
+      ],
+      [
+        4.35,
+        4.62
+      ],
+      [
+        6.67,
+        7.28
+      ],
+      [
+        8.39,
+        8.96
+      ],
+      [
+        10.22,
+        10.62
+      ],
+      [
+        11.77,
+        12.11
+      ],
+      [
+        14.12,
+        14.75
+      ],
+      [
+        16.67,
+        17.01
+      ],
+      [
+        17.96,
+        18.89
+      ],
+      [
+        21.06,
+        21.58
+      ],
+      [
+        26.18,
+        26.5
+      ],
+      [
+        29.06,
+        29.55
+      ],
+      [
+        29.81,
+        30.03
+      ],
+      [
+        31.45,
+        32.2
+      ],
+      [
+        33.22,
+        33.54
+      ],
+      [
+        35.88,
+        36.15
+      ],
+      [
+        38.46,
+        39.22
+      ],
+      [
+        41.12,
+        41.38
+      ],
+      [
+        42.14,
+        42.33
+      ],
+      [
+        43.08,
+        43.73
+      ],
+      [
+        47.43,
+        47.76
+      ],
+      [
+        49.87,
+        50.74
+      ],
+      [
+        51.59,
+        51.91
+      ],
+      [
+        53.61,
+        54.24
+      ],
+      [
+        55.82,
+        56.27
+      ],
+      [
+        58.69,
+        59.5
+      ],
+      [
+        60.41,
+        60.62
+      ],
+      [
+        61.73,
+        62.35
+      ],
+      [
+        63.41,
+        64.25
+      ],
+      [
+        66.54,
+        67.23
+      ],
+      [
+        67.53,
+        68.23
+      ],
+      [
+        69.37,
+        70.09
+      ],
+      [
+        70.43,
+        71.13
+      ],
+      [
+        72.37,
+        72.53
+      ],
+      [
+        73.94,
+        74.89
+      ],
+      [
+        77.42,
+        78.29
+      ],
+      [
+        80.07,
+        80.36
+      ],
+      [
+        81.26,
+        81.61
+      ],
+      [
+        84.98,
+        85.77
+      ],
+      [
+        89.58,
+        90.38
+      ],
+      [
+        94.02,
+        94.69
+      ],
+      [
+        96.85,
+        97.34
+      ],
+      [
+        98.46,
+        98.98
+      ],
+      [
+        102.89,
+        103.24
+      ],
+      [
+        107.27,
+        107.7
+      ],
+      [
+        111.22,
+        111.88
+      ],
+      [
+        112.82,
+        112.97
+      ],
+      [
+        113.62,
+        113.856
+      ]
+    ],
+    "selectedPauseAssociations": 27,
+    "scriptPhraseAssociation": "editorial inference; unverified by speech recognition or human listening",
+    "visualLeadSeconds": 0.12,
+    "measuredWordAligned": false,
+    "humanApproved": false
+  },
+  "projectTestsPassed": 22,
+  "toolkitCheckPassed": true,
+  "allFrameInspection": {
+    "passed": true,
+    "frames": 3416,
+    "warningFrames": 0,
+    "failures": 0,
+    "report": "../../../projects/tunguska-1908/review/timing/all-frame-inspection-r3.json"
+  },
+  "maximumShapes": 445,
+  "shapeBudget": 500,
+  "browserReview": {
+    "passed": true,
+    "kind": "pre-render-listening-workspace-browser-check",
+    "shots": 28,
+    "actualMP3Decode": {
+      "duration": 113.85598639455782,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.1023397294750425,
+      "sampledPeak": 0.8167288303375244
+    },
+    "sourceAudioSHA256": "008baef05439089c248013448d67784679a1e09a384f7fa8830cb219c1c69c6f",
+    "effectiveRate": 1.265,
+    "additionalRate": 1.1,
+    "durationSeconds": 113.856,
+    "durationFrames": 3416,
+    "renderBinding": "f90c1231845edc7cbdb3c80b9876edf59999afe9a3dff42dd8055a7ffa057f89",
+    "noAutoplay": true,
+    "audioClockAdvances": true,
+    "visualClockFollowsAudio": true,
+    "playbackPerformance": {
+      "paintedFrames": 12,
+      "duplicatePaintsAvoided": 17,
+      "lastPaintMs": 6,
+      "maxPaintMs": 11.699999999254942
+    },
+    "playerRateOne": true,
+    "secondSpeedupPrevented": true,
+    "markDraftAndPersist": true,
+    "invalidCueRejected": true,
+    "mismatchedSourceImportRejected": true,
+    "downloadIsUnapprovedDraft": true,
+    "resetAndUndo": true,
+    "terminalFrameReachable": true,
+    "mobileOverflow": false,
+    "externalRequests": [],
+    "writeRequests": [],
+    "browserErrors": [],
+    "videoEncodingInvoked": false,
+    "humanListeningAccepted": false,
+    "measuredWordAligned": false,
+    "humanApproved": false
+  },
+  "realTimePlaythrough": {
+    "passed": true,
+    "kind": "real-time-pre-render-VO-playthrough",
+    "wallSeconds": 114.099,
+    "voiceDurationSeconds": 113.856,
+    "effectiveRate": 1.265,
+    "additionalRate": 1.1,
+    "playerRate": 1,
+    "shotsVisited": [
+      "01a",
+      "01b",
+      "02a",
+      "02b",
+      "02c",
+      "03a",
+      "04a",
+      "04b",
+      "04c",
+      "05a",
+      "05b",
+      "05c",
+      "06a",
+      "06b",
+      "07a",
+      "07b",
+      "08a",
+      "08b",
+      "08c",
+      "09a",
+      "09b",
+      "09c",
+      "09d",
+      "10a",
+      "11a",
+      "11b",
+      "12a",
+      "12b"
+    ],
+    "canvasDrawCalls": 3415,
+    "playerPerformance": {
+      "paintedFrames": 3416,
+      "duplicatePaintsAvoided": 3421,
+      "lastPaintMs": 4.199999999254942,
+      "maxPaintMs": 23.199999999254942
+    },
+    "maxAudioToCanvasMappingErrorSeconds": 0,
+    "maxDrawGapMs": 52.30000000074506,
+    "lastCanvasFrame": 3415,
+    "audioEndedNormally": true,
+    "muted": false,
+    "volume": 0.85,
+    "browserErrors": [],
+    "videoEncodingInvoked": false,
+    "measuredWordAligned": false,
+    "humanListeningAccepted": false,
+    "humanApproved": false,
+    "limits": "Real HTML audio decode/playback and audio-clock-to-Canvas mapping only. Browser frame display can skip under load. Correctness of provisional phrase timing, intelligibility, facts and creative quality still require human listening/review."
+  },
+  "runtimeCaptures": 84,
+  "all28MidpointSeekPixelsEqual": true,
+  "detailNotes": "../../docs/productions/tunguska-1908/revision-04.md",
+  "limits": "Pause-to-phrase associations are editorial estimates, not measured words. Technical checks are not human listening, factual/rights or creative approval.",
+  "soundEffects": {
+    "events": 18,
+    "assets": 8,
+    "plan": "../../projects/tunguska-1908/sfx-plan.json",
+    "originalProcedural": true,
+    "noMusic": true,
+    "historicalRecording": false,
+    "narrationUnmodified": true,
+    "browserCheck": {
+      "passed": true,
+      "kind": "actual-browser-procedural-SFX-preview-check",
+      "noAutoplay": true,
+      "decodedAssets": 8,
+      "initialOutputPeak": 9.069528459804133e-05,
+      "pauseStopsAllEffects": true,
+      "voiceOnlyToggle": true,
+      "zeroLevelMutesEffectsOnly": true,
+      "glassSeekPlaysCorrespondingEffect": true,
+      "glassOutputPeak": 0.004931498784571886,
+      "restartCancelsScheduledEffects": true,
+      "narrationSHA256": "008baef05439089c248013448d67784679a1e09a384f7fa8830cb219c1c69c6f",
+      "renderBinding": "f90c1231845edc7cbdb3c80b9876edf59999afe9a3dff42dd8055a7ffa057f89",
+      "browserErrors": [],
+      "videoEncoded": false,
+      "humanListeningAccepted": false
+    },
+    "diagnosticMixCheck": {
+      "passed": true,
+      "kind": "diagnostic-summed-PCM-preview-mix-check",
+      "narrationSHA256": "e8abd3ce4bf0032a94e5a98097a4279d668156e13c8b45a2037dcd860e827aa8",
+      "defaultVoiceLevel": 0.85,
+      "defaultSFXLevel": 0.65,
+      "estimatedMixSamplePeak": 0.713970959186554,
+      "sfxOnlySamplePeak": 0.03324594721198082,
+      "estimatedMixRMS": 0.08971266448497772,
+      "events": [
+        {
+          "id": "forest-air-opening",
+          "startSeconds": 0.0,
+          "endSeconds": 4.8
+        },
+        {
+          "id": "opening-fireball",
+          "startSeconds": 0.72,
+          "endSeconds": 3.82
+        },
+        {
+          "id": "opening-airburst",
+          "startSeconds": 5.0333,
+          "endSeconds": 7.7333
+        },
+        {
+          "id": "opening-timber",
+          "startSeconds": 5.5667,
+          "endSeconds": 7.3667
+        },
+        {
+          "id": "witness-air",
+          "startSeconds": 21.4667,
+          "endSeconds": 26.2667
+        },
+        {
+          "id": "witness-fireball",
+          "startSeconds": 22.1037,
+          "endSeconds": 25.2037
+        },
+        {
+          "id": "explosion-after-flash",
+          "startSeconds": 29.486,
+          "endSeconds": 32.186
+        },
+        {
+          "id": "ground-vibration",
+          "startSeconds": 32.1077,
+          "endSeconds": 34.4077
+        },
+        {
+          "id": "remote-glass-crack",
+          "startSeconds": 33.6153,
+          "endSeconds": 34.9653
+        },
+        {
+          "id": "forest-pressure-front",
+          "startSeconds": 36.248,
+          "endSeconds": 39.348
+        },
+        {
+          "id": "forest-timber-breaks",
+          "startSeconds": 37.0147,
+          "endSeconds": 38.8147
+        },
+        {
+          "id": "investigation-page",
+          "startSeconds": 39.235,
+          "endSeconds": 39.985
+        },
+        {
+          "id": "standing-forest-air",
+          "startSeconds": 50.6333,
+          "endSeconds": 55.4333
+        },
+        {
+          "id": "search-notebook",
+          "startSeconds": 59.5097,
+          "endSeconds": 60.2597
+        },
+        {
+          "id": "entry-air-rush",
+          "startSeconds": 79.2867,
+          "endSeconds": 82.3867
+        },
+        {
+          "id": "aloft-fracture",
+          "startSeconds": 86.6063,
+          "endSeconds": 89.0063
+        },
+        {
+          "id": "aloft-pressure-release",
+          "startSeconds": 90.3957,
+          "endSeconds": 93.0957
+        },
+        {
+          "id": "distant-timber-response",
+          "startSeconds": 92.1157,
+          "endSeconds": 93.9157
+        }
+      ],
+      "clippedSamples": 0,
+      "noAudioMixFileWritten": true,
+      "noVideoEncoding": true,
+      "humanListeningAccepted": false,
+      "limits": "Diagnostic linear-resampled sample-domain sum. Not a true-peak/loudness certification, not measured words or human sound-design review."
+    },
+    "separateVolumeAndDisableControls": true,
+    "followsListeningCueEdits": true
+  },
+  "visualInspectionCarriedForward": "Geometry, cameras and frame timeline are unchanged from verified revision 03; no claim of a new all-frame visual inspection."
+}

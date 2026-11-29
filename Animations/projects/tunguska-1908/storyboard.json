@@ -1,0 +1,1058 @@
+{
+  "kind": "implemented-28-shot-visual-blocking",
+  "estimated": true,
+  "measuredWordAligned": false,
+  "sourceDesign": "../../docs/productions/tunguska-1908/direction-plan.json",
+  "shots": [
+    {
+      "id": "01a",
+      "directionId": "01A",
+      "startFrame": 0,
+      "endFrame": 135,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.53,
+            "zoom": 1.03,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.7,
+            "cx": 0.53,
+            "cy": 0.48,
+            "zoom": 1.1,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.55,
+            "cy": 0.47,
+            "zoom": 1.12,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Start with still air, a dark foreground branch and a connected forest behind it. Reveal the fireball as a small moving source; trees remain upright until the event reaches the next beat.",
+      "transition": "Cut on the growing light, not on an arbitrary musical beat.",
+      "cueIn": "One morning",
+      "cueOut": "above Siberia"
+    },
+    {
+      "id": "01b",
+      "directionId": "01B",
+      "startFrame": 135,
+      "endFrame": 215,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.58,
+            "zoom": 1.14,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.28,
+            "cx": 0.5,
+            "cy": 0.58,
+            "zoom": 1.14,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.72,
+            "cx": 0.52,
+            "cy": 0.59,
+            "zoom": 1.2,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.59,
+            "zoom": 1.2,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "The forked trunk gives scale. Let a broad illumination edge sweep across the canopy, followed by one collective outward fall. A fine dust veil exposes negative space where crowns stood.",
+      "transition": "Hard cut to the quiet, intact ground evidence in 02A.",
+      "cueIn": "so violently",
+      "cueOut": "knocked flat."
+    },
+    {
+      "id": "02a",
+      "directionId": "02A",
+      "startFrame": 215,
+      "endFrame": 315,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.61,
+            "zoom": 1.3,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.65,
+            "cx": 0.53,
+            "cy": 0.61,
+            "zoom": 1.16,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.53,
+            "cy": 0.61,
+            "zoom": 1.16,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Reveal an unbroken surface beneath fallen trunks. A dashed expected-impact outline may appear briefly as a clearly labeled question, then clear away; the actual ground never changes.",
+      "transition": "A matched lateral cut continues the same survey direction.",
+      "cueIn": "But here's the strange part.",
+      "cueOut": "There was no giant crater."
+    },
+    {
+      "id": "02b",
+      "directionId": "02B",
+      "startFrame": 315,
+      "endFrame": 439,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.46,
+            "cy": 0.6,
+            "zoom": 1.25,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.7,
+            "cx": 0.57,
+            "cy": 0.6,
+            "zoom": 1.25,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.57,
+            "cy": 0.59,
+            "zoom": 1.19,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Pass fallen branches and ordinary stones without discovering a giant foreign boulder. End on an empty survey rectangle rather than an animated object teleport.",
+      "transition": "Hold the empty composition into the next line; no decorative wipe.",
+      "cueIn": "No mountain of debris.",
+      "cueOut": "the object that caused it."
+    },
+    {
+      "id": "02c",
+      "directionId": "02C",
+      "startFrame": 439,
+      "endFrame": 563,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.59,
+            "zoom": 1.26,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.8,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.02,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.02,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Pull back to show the unsettling contrast: a vast disturbed forest without an obvious hole. Use no literal fist, crime cartoon or supernatural portal.",
+      "transition": "The empty sky becomes the pale field of a map/date card.",
+      "cueIn": "It was as if something had punched the Earth",
+      "cueOut": "and then disappeared."
+    },
+    {
+      "id": "03a",
+      "directionId": "03A",
+      "startFrame": 563,
+      "endFrame": 644,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.0,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.35,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.0,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.85,
+            "cx": 0.6,
+            "cy": 0.43,
+            "zoom": 1.26,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.6,
+            "cy": 0.43,
+            "zoom": 1.26,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Place the date, then reveal a location marker. A small regional crop grows into the frame and resolves to the forest horizon; avoid a spinning globe.",
+      "transition": "Match dissolve from locator terrain to the dawn ridge; keep the date briefly screen-locked.",
+      "cueIn": "It happened on June 30, 1908.",
+      "cueOut": "1908."
+    },
+    {
+      "id": "04a",
+      "directionId": "04A",
+      "startFrame": 644,
+      "endFrame": 791,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.43,
+            "cy": 0.46,
+            "zoom": 1.08,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.75,
+            "cx": 0.58,
+            "cy": 0.43,
+            "zoom": 1.13,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.6,
+            "cy": 0.43,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Track the luminous head with lead room to the right. Let the ridge drift slowly and foreground treetops drift faster, creating 2D multiplane depth.",
+      "transition": "Cut to the ground observer angle without reversing travel.",
+      "cueIn": "People in a remote part of Siberia saw",
+      "cueOut": "racing across the sky."
+    },
+    {
+      "id": "04b",
+      "directionId": "04B",
+      "startFrame": 791,
+      "endFrame": 883,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.47,
+            "zoom": 1.16,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.55,
+            "cx": 0.5,
+            "cy": 0.44,
+            "zoom": 1.18,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.44,
+            "zoom": 1.18,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Show reflected light catching trunk edges before the sky warms. Use one localized cream bloom, not an all-white screen or a series of flashes.",
+      "transition": "The light tail carries into 04C; do not insert a second flash.",
+      "cueIn": "Some witnesses described",
+      "cueOut": "brighter than the Sun."
+    },
+    {
+      "id": "04c",
+      "directionId": "04C",
+      "startFrame": 883,
+      "endFrame": 962,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.46,
+            "zoom": 1.0,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.75,
+            "cx": 0.5,
+            "cy": 0.46,
+            "zoom": 1.03,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.46,
+            "zoom": 1.03,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Show the distant bright source expanding once above the horizon; cut before the full causal cross-section. The detailed explanation remains a later reveal.",
+      "transition": "Cut low to ground vibration; picture establishes cause before response.",
+      "cueIn": "Then came",
+      "cueOut": "an enormous explosion."
+    },
+    {
+      "id": "05a",
+      "directionId": "05A",
+      "startFrame": 962,
+      "endFrame": 1003,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.49,
+            "cy": 0.64,
+            "zoom": 1.3,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.25,
+            "cx": 0.492,
+            "cy": 0.641,
+            "zoom": 1.3,
+            "rollDeg": 0.12
+          },
+          {
+            "u": 0.5,
+            "cx": 0.49,
+            "cy": 0.64,
+            "zoom": 1.3,
+            "rollDeg": -0.08
+          },
+          {
+            "u": 1,
+            "cx": 0.49,
+            "cy": 0.64,
+            "zoom": 1.3,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "A pebble and pine needles jitter subtly while the planted trunk stays attached to the ground. Camera displacement is short and damped, not handheld chaos.",
+      "transition": "Hard cut to the remote-window consequence.",
+      "cueIn": "The ground shook.",
+      "cueOut": "The ground shook."
+    },
+    {
+      "id": "05b",
+      "directionId": "05B",
+      "startFrame": 1003,
+      "endFrame": 1081,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.1,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.1,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "One diagonal crack branches into a few large panes; shards fall downward into an empty interior. Label this as a remote consequence, not the centre of the blast.",
+      "transition": "Match the pressure direction through the window to the next forest plane.",
+      "cueIn": "Windows shattered",
+      "cueOut": "hundreds of kilometres away,"
+    },
+    {
+      "id": "05c",
+      "directionId": "05C",
+      "startFrame": 1081,
+      "endFrame": 1173,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.43,
+            "cy": 0.57,
+            "zoom": 1.08,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.8,
+            "cx": 0.58,
+            "cy": 0.57,
+            "zoom": 1.08,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.58,
+            "cy": 0.57,
+            "zoom": 1.08,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "A single translucent pressure front crosses the ground. Each tree starts to rotate only as the front reaches it; crowns collide/overlap plausibly and settle into a directional mat.",
+      "transition": "Match cut a fallen trunk diagonal into an expedition survey line.",
+      "cueIn": "and a powerful shockwave",
+      "cueOut": "through the forest."
+    },
+    {
+      "id": "06a",
+      "directionId": "06A",
+      "startFrame": 1173,
+      "endFrame": 1308,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.66,
+            "zoom": 1.24,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.7,
+            "cx": 0.52,
+            "cy": 0.53,
+            "zoom": 1.09,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.51,
+            "zoom": 1.06,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Follow a fallen trunk into a large field of downed trees. A notebook edge can establish investigation without inventing a named historical person or a claimed dated expedition scene.",
+      "transition": "Graphic morph into the explicitly overhead footprint.",
+      "cueIn": "When scientists eventually reached the region,",
+      "cueOut": "something unbelievable."
+    },
+    {
+      "id": "06b",
+      "directionId": "06B",
+      "startFrame": 1308,
+      "endFrame": 1519,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.22,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.65,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.0,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.0,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Reveal an irregular amber footprint with radial trunk marks, then bring in ~2,000 km\u00b2. If a comparison is required, use an explicitly equivalent-area grid, not a named city skyline masquerading as a scale map.",
+      "transition": "Dive only into the highlighted centre region, not a random spot.",
+      "cueIn": "Trees had been knocked down",
+      "cueOut": "many major cities."
+    },
+    {
+      "id": "07a",
+      "directionId": "07A",
+      "startFrame": 1519,
+      "endFrame": 1685,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.44,
+            "cy": 0.52,
+            "zoom": 1.14,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.7,
+            "cx": 0.54,
+            "cy": 0.52,
+            "zoom": 1.14,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.55,
+            "cy": 0.52,
+            "zoom": 1.14,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Track past an occluding trunk to uncover several bare vertical survivors amid fallen crowns. Slow the motion near the ellipsis rather than cutting immediately.",
+      "transition": "Cut in on a recognizable branch stub of the selected trunk.",
+      "cueIn": "And near the centre,",
+      "cueOut": "Some trees were still standing..."
+    },
+    {
+      "id": "07b",
+      "directionId": "07B",
+      "startFrame": 1685,
+      "endFrame": 1781,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.58,
+            "zoom": 1.34,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.8,
+            "cx": 0.52,
+            "cy": 0.43,
+            "zoom": 1.34,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.43,
+            "zoom": 1.34,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Inspect broken branch stubs and a localized exposed surface. Use a small diagram inset or restrained highlight, not a replay of bark explosively peeling from every tree.",
+      "transition": "Trunk texture match-cuts into a field notebook line.",
+      "cueIn": "But their branches and bark",
+      "cueOut": "stripped away."
+    },
+    {
+      "id": "08a",
+      "directionId": "08A",
+      "startFrame": 1781,
+      "endFrame": 1924,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.61,
+            "zoom": 1.18,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.7,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.1,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.1,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "A simple sketch of an expected incoming rock leads to the real empty ground beyond it. The sketch is visibly an investigative expectation, not a recovered artifact.",
+      "transition": "Straight cut; do not use a spinning magnifier wipe.",
+      "cueIn": "So naturally, the first question was:",
+      "cueOut": "Where was the meteorite?"
+    },
+    {
+      "id": "08b",
+      "directionId": "08B",
+      "startFrame": 1924,
+      "endFrame": 2043,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.59,
+            "zoom": 1.1,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.75,
+            "cx": 0.51,
+            "cy": 0.59,
+            "zoom": 1.1,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.51,
+            "cy": 0.59,
+            "zoom": 1.1,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "A survey line sweeps over the intact ground once. At Nothing, stop the survey movement and leave the empty ground visible. No big red cross or slapstick bounce.",
+      "transition": "Hard cut to a different detail scale for the second negative beat.",
+      "cueIn": "Scientists searched for a massive impact crater.",
+      "cueOut": "Nothing."
+    },
+    {
+      "id": "08c",
+      "directionId": "08C",
+      "startFrame": 2043,
+      "endFrame": 2243,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.62,
+            "zoom": 1.22,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.45,
+            "cx": 0.5,
+            "cy": 0.62,
+            "zoom": 1.22,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.16,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "End the second search on ordinary ground material. An empty evidence bracket closes with no object inside; the camera then gives the sky a little more space, preparing the reveal without a literal criminal character.",
+      "transition": "Motivated upward tilt continues directly into 09A.",
+      "cueIn": "They searched for the giant rock.",
+      "cueOut": "the perfect crime."
+    },
+    {
+      "id": "09a",
+      "directionId": "09A",
+      "startFrame": 2243,
+      "endFrame": 2345,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.61,
+            "zoom": 1.15,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.72,
+            "cx": 0.5,
+            "cy": 0.4,
+            "zoom": 1.08,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.4,
+            "zoom": 1.08,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Continue the previous ground-to-sky attention shift. The top of the frame opens and a small highlighted altitude region appears above the same forest; do not reveal a second incoming asteroid.",
+      "transition": "The live illustration resolves into a clean side-view diagram; a visible graphic transition signals the abstraction.",
+      "cueIn": "But the explanation",
+      "cueOut": "above their heads."
+    },
+    {
+      "id": "09b",
+      "directionId": "09B",
+      "startFrame": 2345,
+      "endFrame": 2569,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.46,
+            "cy": 0.38,
+            "zoom": 1.06,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.7,
+            "cx": 0.54,
+            "cy": 0.45,
+            "zoom": 1.13,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.54,
+            "cy": 0.45,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Show the body entering denser atmospheric layers. A short guide labels the leading explanation and a height bracket labels several kilometres above ground. Keep the bracket qualitative until sourced values are intentionally selected.",
+      "transition": "Continue within the same diagram into 09C.",
+      "cueIn": "Scientists now believe a space rock, probably an asteroid,",
+      "cueOut": "above the ground."
+    },
+    {
+      "id": "09c",
+      "directionId": "09C",
+      "startFrame": 2569,
+      "endFrame": 2708,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.44,
+            "zoom": 1.14,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.65,
+            "cx": 0.52,
+            "cy": 0.44,
+            "zoom": 1.3,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.44,
+            "zoom": 1.3,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Compress the illustrated air ahead of the body, then split it into a small set of fragments and a dissipating hot cloud. The large intact silhouette disappears aloft; do not simply dissolve a rock without showing the mechanism.",
+      "transition": "Pull back within the same plate, not a dissolve to an unrelated blast icon.",
+      "cueIn": "The intense pressure and heat",
+      "cueOut": "before reaching the surface."
+    },
+    {
+      "id": "09d",
+      "directionId": "09D",
+      "startFrame": 2708,
+      "endFrame": 2837,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.44,
+            "zoom": 1.28,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.6,
+            "cx": 0.5,
+            "cy": 0.52,
+            "zoom": 1.0,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.52,
+            "zoom": 1.0,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Show one pressure envelope leaving the aloft source and reaching the forest. Trees respond in spatial order. The resulting overhead footprint shows radial fall and a nuanced central region, not a crater.",
+      "transition": "Match the source point/footprint into the Tunguska title lockup.",
+      "cueIn": "The explosion released an enormous shockwave",
+      "cueOut": "flattened the forest below."
+    },
+    {
+      "id": "10a",
+      "directionId": "10A",
+      "startFrame": 2837,
+      "endFrame": 2917,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.0,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.7,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.035,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.035,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Resolve the overhead pattern into a readable Tunguska Event title. Let the title settle while a few diagram marks fade, leaving the cause/pattern recognizable.",
+      "transition": "Match the small source marker into a close scale view of the object.",
+      "cueIn": "This became known as",
+      "cueOut": "the Tunguska Event."
+    },
+    {
+      "id": "11a",
+      "directionId": "11A",
+      "startFrame": 2917,
+      "endFrame": 3094,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.48,
+            "zoom": 1.18,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.45,
+            "cx": 0.5,
+            "cy": 0.48,
+            "zoom": 1.3,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.0,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Reveal a small irregular body, then a 100 m reference strip and the estimated 50\u2013100 m diameter label. Avoid inflating the rock to planet scale for drama.",
+      "transition": "Keep the dimension bracket while introducing a visibly separate damage-scale panel.",
+      "cueIn": "And the most terrifying part?",
+      "cueOut": "50 to 100 metres wide."
+    },
+    {
+      "id": "11b",
+      "directionId": "11B",
+      "startFrame": 3094,
+      "endFrame": 3227,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1.1,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.7,
+            "cx": 0.5,
+            "cy": 0.52,
+            "zoom": 1.0,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.52,
+            "zoom": 1.0,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Shrink the object into a labeled left/top inset. Reveal the broad forest footprint in a larger panel with an explicit different-scale divider. Let the visual contrast, not a numerical counter, carry the consequence.",
+      "transition": "Dissolve the forest canopy silhouette into an imagined city roofline with a visible hypothetical qualifier.",
+      "cueIn": "Imagine something that small",
+      "cueOut": "an entire forest."
+    },
+    {
+      "id": "12a",
+      "directionId": "12A",
+      "startFrame": 3227,
+      "endFrame": 3353,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.06,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.75,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.06,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.06,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "A restrained silhouette dissolve changes canopy peaks into generic rooflines. Keep the light source aloft and add HYPOTHETICAL as soon as the city appears.",
+      "transition": "Continue the same slow pullback into 12B.",
+      "cueIn": "And if it had exploded above a major city",
+      "cueOut": "instead of remote Siberia..."
+    },
+    {
+      "id": "12b",
+      "directionId": "12B",
+      "startFrame": 3353,
+      "endFrame": 3416,
+      "camera": {
+        "space": "sequence-local oversized 2D composition plate",
+        "interpolation": "bounded smoothstep between keys; no accumulated delta",
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.5,
+            "cy": 0.53,
+            "zoom": 1.06,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.85,
+            "cx": 0.5,
+            "cy": 0.49,
+            "zoom": 0.96,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.5,
+            "cy": 0.49,
+            "zoom": 0.96,
+            "rollDeg": 0
+          }
+        ]
+      },
+      "action": "Widen gently to make the city feel exposed under a large sky. Do not stage another ground explosion. End with the source and skyline still legible; reserve room for a brief factual/source end note if desired.",
+      "transition": "Only after speech/tail ends: a gentle fade to the dark palette, not a premature black screen.",
+      "cueIn": "This story could have been",
+      "cueOut": "very different."
+    }
+  ]
+}

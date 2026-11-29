@@ -1,0 +1,439 @@
+{
+  "paragraphs": 34,
+  "beats": [
+    {
+      "beatId": "p00-b1",
+      "paragraphIndex": 0,
+      "charStart": 0,
+      "charEnd": 38,
+      "text": "Imagine dropping a letter into a pipe…",
+      "mode": "drop",
+      "kind": "dispatch"
+    },
+    {
+      "beatId": "p01-b1",
+      "paragraphIndex": 1,
+      "charStart": 0,
+      "charEnd": 38,
+      "text": "…and having it disappear underground, ",
+      "mode": "descend",
+      "kind": "cutaway"
+    },
+    {
+      "beatId": "p01-b2",
+      "paragraphIndex": 1,
+      "charStart": 38,
+      "charEnd": 69,
+      "text": "travel beneath an entire city, ",
+      "mode": "cross-city",
+      "kind": "cutaway"
+    },
+    {
+      "beatId": "p01-b3",
+      "paragraphIndex": 1,
+      "charStart": 69,
+      "charEnd": 104,
+      "text": "and pop out at another post office.",
+      "mode": "pop-out",
+      "kind": "receiver"
+    },
+    {
+      "beatId": "p02-b1",
+      "paragraphIndex": 2,
+      "charStart": 0,
+      "charEnd": 17,
+      "text": "No delivery boy. ",
+      "mode": "no-boy",
+      "kind": "alternatives"
+    },
+    {
+      "beatId": "p02-b2",
+      "paragraphIndex": 2,
+      "charStart": 17,
+      "charEnd": 40,
+      "text": "No bicycle. No traffic.",
+      "mode": "no-bike",
+      "kind": "alternatives"
+    },
+    {
+      "beatId": "p03-b1",
+      "paragraphIndex": 3,
+      "charStart": 0,
+      "charEnd": 91,
+      "text": "Just a letter getting launched through a tunnel like it has somewhere VERY important to be.",
+      "mode": "important",
+      "kind": "tube"
+    },
+    {
+      "beatId": "p04-b1",
+      "paragraphIndex": 4,
+      "charStart": 0,
+      "charEnd": 51,
+      "text": "And believe it or not, this wasn't science fiction.",
+      "mode": "not-fiction",
+      "kind": "evidence"
+    },
+    {
+      "beatId": "p05-b1",
+      "paragraphIndex": 5,
+      "charStart": 0,
+      "charEnd": 53,
+      "text": "Some of the world's biggest cities actually did this.",
+      "mode": "three-cities",
+      "kind": "cities"
+    },
+    {
+      "beatId": "p06-b1",
+      "paragraphIndex": 6,
+      "charStart": 0,
+      "charEnd": 40,
+      "text": "It was called the pneumatic mail system.",
+      "mode": "name",
+      "kind": "mechanism"
+    },
+    {
+      "beatId": "p07-b1",
+      "paragraphIndex": 7,
+      "charStart": 0,
+      "charEnd": 37,
+      "text": "And the idea was surprisingly simple.",
+      "mode": "simple",
+      "kind": "mechanism"
+    },
+    {
+      "beatId": "p08-b1",
+      "paragraphIndex": 8,
+      "charStart": 0,
+      "charEnd": 20,
+      "text": "Cities like London, ",
+      "mode": "london",
+      "kind": "cities"
+    },
+    {
+      "beatId": "p08-b2",
+      "paragraphIndex": 8,
+      "charStart": 20,
+      "charEnd": 120,
+      "text": "Paris and New York built networks of underground tubes connecting post offices and sorting stations.",
+      "mode": "paris-ny",
+      "kind": "cities"
+    },
+    {
+      "beatId": "p09-b1",
+      "paragraphIndex": 9,
+      "charStart": 0,
+      "charEnd": 69,
+      "text": "Workers placed letters inside small metal containers called carriers.",
+      "mode": "load",
+      "kind": "dispatch"
+    },
+    {
+      "beatId": "p10-b1",
+      "paragraphIndex": 10,
+      "charStart": 0,
+      "charEnd": 28,
+      "text": "Then, using compressed air, ",
+      "mode": "compress",
+      "kind": "compressor"
+    },
+    {
+      "beatId": "p10-b2",
+      "paragraphIndex": 10,
+      "charStart": 28,
+      "charEnd": 80,
+      "text": "they sent those containers racing through the pipes.",
+      "mode": "launch",
+      "kind": "tube"
+    },
+    {
+      "beatId": "p11-b1",
+      "paragraphIndex": 11,
+      "charStart": 0,
+      "charEnd": 53,
+      "text": "One moment, your letter was sitting in a post office…",
+      "mode": "counter",
+      "kind": "dispatch"
+    },
+    {
+      "beatId": "p12-b1",
+      "paragraphIndex": 12,
+      "charStart": 0,
+      "charEnd": 67,
+      "text": "The next, it was shooting through the darkness beneath the streets!",
+      "mode": "dark-race",
+      "kind": "tube"
+    },
+    {
+      "beatId": "p13-b1",
+      "paragraphIndex": 13,
+      "charStart": 0,
+      "charEnd": 31,
+      "text": "And why go to all this trouble?",
+      "mode": "why",
+      "kind": "street"
+    },
+    {
+      "beatId": "p14-b1",
+      "paragraphIndex": 14,
+      "charStart": 0,
+      "charEnd": 51,
+      "text": "Because cities were growing, streets were crowded, ",
+      "mode": "growth",
+      "kind": "street"
+    },
+    {
+      "beatId": "p14-b2",
+      "paragraphIndex": 14,
+      "charStart": 51,
+      "charEnd": 114,
+      "text": "and urgent messages couldn't always wait for ordinary delivery.",
+      "mode": "urgent",
+      "kind": "street"
+    },
+    {
+      "beatId": "p15-b1",
+      "paragraphIndex": 15,
+      "charStart": 0,
+      "charEnd": 52,
+      "text": "So engineers came up with a rather unusual solution:",
+      "mode": "engineer",
+      "kind": "blueprint"
+    },
+    {
+      "beatId": "p16-b1",
+      "paragraphIndex": 16,
+      "charStart": 0,
+      "charEnd": 58,
+      "text": "If the streets were too slow, why not use the underground?",
+      "mode": "below",
+      "kind": "cutaway"
+    },
+    {
+      "beatId": "p17-b1",
+      "paragraphIndex": 17,
+      "charStart": 0,
+      "charEnd": 35,
+      "text": "Paris took the idea especially far.",
+      "mode": "paris-scale",
+      "kind": "map"
+    },
+    {
+      "beatId": "p18-b1",
+      "paragraphIndex": 18,
+      "charStart": 0,
+      "charEnd": 71,
+      "text": "Its pneumatic network eventually stretched for hundreds of kilometres, ",
+      "mode": "hundreds",
+      "kind": "map"
+    },
+    {
+      "beatId": "p18-b2",
+      "paragraphIndex": 18,
+      "charStart": 71,
+      "charEnd": 107,
+      "text": "connecting stations across the city.",
+      "mode": "stations",
+      "kind": "map"
+    },
+    {
+      "beatId": "p19-b1",
+      "paragraphIndex": 19,
+      "charStart": 0,
+      "charEnd": 58,
+      "text": "A carrier would arrive, workers would remove the letters, ",
+      "mode": "arrive",
+      "kind": "sorting"
+    },
+    {
+      "beatId": "p19-b2",
+      "paragraphIndex": 19,
+      "charStart": 58,
+      "charEnd": 69,
+      "text": "sort them, ",
+      "mode": "sort",
+      "kind": "sorting"
+    },
+    {
+      "beatId": "p19-b3",
+      "paragraphIndex": 19,
+      "charStart": 69,
+      "charEnd": 111,
+      "text": "and send them onward through another tube.",
+      "mode": "onward",
+      "kind": "sorting"
+    },
+    {
+      "beatId": "p20-b1",
+      "paragraphIndex": 20,
+      "charStart": 0,
+      "charEnd": 50,
+      "text": "It was basically an underground messaging network.",
+      "mode": "network",
+      "kind": "map"
+    },
+    {
+      "beatId": "p21-b1",
+      "paragraphIndex": 21,
+      "charStart": 0,
+      "charEnd": 37,
+      "text": "Except there was no Wi-Fi, no screen…",
+      "mode": "no-wifi",
+      "kind": "analogy"
+    },
+    {
+      "beatId": "p22-b1",
+      "paragraphIndex": 22,
+      "charStart": 0,
+      "charEnd": 59,
+      "text": "…and your inbox was a metal cylinder flying through a pipe.",
+      "mode": "inbox",
+      "kind": "tube"
+    },
+    {
+      "beatId": "p23-b1",
+      "paragraphIndex": 23,
+      "charStart": 0,
+      "charEnd": 29,
+      "text": "Of course, it wasn't perfect.",
+      "mode": "imperfect",
+      "kind": "jam"
+    },
+    {
+      "beatId": "p24-b1",
+      "paragraphIndex": 24,
+      "charStart": 0,
+      "charEnd": 26,
+      "text": "Carriers could get stuck. ",
+      "mode": "stuck",
+      "kind": "jam"
+    },
+    {
+      "beatId": "p24-b2",
+      "paragraphIndex": 24,
+      "charStart": 26,
+      "charEnd": 48,
+      "text": "Pipes needed repairs. ",
+      "mode": "repair",
+      "kind": "repair"
+    },
+    {
+      "beatId": "p24-b3",
+      "paragraphIndex": 24,
+      "charStart": 48,
+      "charEnd": 105,
+      "text": "And the whole operation depended on powerful air systems.",
+      "mode": "air-plant",
+      "kind": "compressor"
+    },
+    {
+      "beatId": "p25-b1",
+      "paragraphIndex": 25,
+      "charStart": 0,
+      "charEnd": 94,
+      "text": "So, occasionally, your urgent letter might have had a little underground adventure of its own.",
+      "mode": "adventure",
+      "kind": "jam"
+    },
+    {
+      "beatId": "p26-b1",
+      "paragraphIndex": 26,
+      "charStart": 0,
+      "charEnd": 68,
+      "text": "But the system worked well enough to serve major cities for decades.",
+      "mode": "decades",
+      "kind": "decades"
+    },
+    {
+      "beatId": "p27-b1",
+      "paragraphIndex": 27,
+      "charStart": 0,
+      "charEnd": 28,
+      "text": "Eventually, motor vehicles, ",
+      "mode": "motor",
+      "kind": "replacement"
+    },
+    {
+      "beatId": "p27-b2",
+      "paragraphIndex": 27,
+      "charStart": 28,
+      "charEnd": 53,
+      "text": "improved postal services ",
+      "mode": "services",
+      "kind": "replacement"
+    },
+    {
+      "beatId": "p27-b3",
+      "paragraphIndex": 27,
+      "charStart": 53,
+      "charEnd": 113,
+      "text": "and modern communication made these networks less practical.",
+      "mode": "communications",
+      "kind": "replacement"
+    },
+    {
+      "beatId": "p28-b1",
+      "paragraphIndex": 28,
+      "charStart": 0,
+      "charEnd": 29,
+      "text": "One by one, they disappeared.",
+      "mode": "close",
+      "kind": "closure"
+    },
+    {
+      "beatId": "p29-b1",
+      "paragraphIndex": 29,
+      "charStart": 0,
+      "charEnd": 59,
+      "text": "Today, we send messages across the world with a single tap.",
+      "mode": "tap",
+      "kind": "phone"
+    },
+    {
+      "beatId": "p30-b1",
+      "paragraphIndex": 30,
+      "charStart": 0,
+      "charEnd": 29,
+      "text": "But more than a century ago, ",
+      "mode": "century",
+      "kind": "comparison"
+    },
+    {
+      "beatId": "p30-b2",
+      "paragraphIndex": 30,
+      "charStart": 29,
+      "charEnd": 111,
+      "text": "engineers had already found a way to send messages almost instantly across a city.",
+      "mode": "across-city",
+      "kind": "cutaway"
+    },
+    {
+      "beatId": "p31-b1",
+      "paragraphIndex": 31,
+      "charStart": 0,
+      "charEnd": 43,
+      "text": "They just needed a few kilometres of pipes…",
+      "mode": "pipes",
+      "kind": "pipe-build"
+    },
+    {
+      "beatId": "p32-b1",
+      "paragraphIndex": 32,
+      "charStart": 0,
+      "charEnd": 24,
+      "text": "A lot of compressed air…",
+      "mode": "air-finale",
+      "kind": "compressor"
+    },
+    {
+      "beatId": "p33-b1",
+      "paragraphIndex": 33,
+      "charStart": 0,
+      "charEnd": 29,
+      "text": "And a very determined letter.",
+      "mode": "determined",
+      "kind": "final"
+    }
+  ],
+  "exactTextPartition": true,
+  "measuredWordAligned": false
+}

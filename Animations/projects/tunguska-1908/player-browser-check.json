@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "shotNavigation": 28,
+  "playbackAdvances": true,
+  "terminalNavigation": true,
+  "inspectionMessage": "Frame 2806: 137 checks · 2 subject marks · 0 failures · 0 warnings. Inspection is not creative acceptance or approval.",
+  "mobileOverflow": false,
+  "audioPlayed": false,
+  "browserErrors": [],
+  "scope": "Visual-only authoring player; estimated timing, not a narrated preview or approval"
+}

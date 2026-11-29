@@ -1,0 +1,35 @@
+{
+  "kind": "great-smog-1952-visual-research-notes",
+  "sources": [
+    {
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/the-great-smog-of-1952/",
+      "retrieved": "2026-11-25",
+      "publisher": "London Museum",
+      "read": true,
+      "takeaways": ["5–9 December 1952; coal heating, factories and power stations contributed smoke.", "Abandoned cars, bus cancellations and penetration into homes are documented.", "Around 4,000 immediate deaths; estimated 12,000 including later deaths.", "1956 Clean Air Act and subsequent gradual changes; not an instant end to pollution."],
+      "visualUse": "Period street, coal fires, indoor infiltration, qualified death estimates and gradual policy change. No museum photographs copied: page images have separate rights and dates, including 1956 photographs that should not be mislabelled as 1952."
+    },
+    {
+      "url": "https://www.britannica.com/event/Great-Smog-of-London",
+      "retrieved": "2026-11-25",
+      "publisher": "Encyclopaedia Britannica",
+      "read": "introductory first chunk and search extract",
+      "takeaways": ["High pressure trapped cold air under warmer air, preventing dispersion.", "SO2, other pollutants, sulfate particles and diluted acidic droplets damaged respiratory tracts.", "Initial estimated toll differs from later estimated total."],
+      "visualUse": "Warm-over-cold atmospheric section and labelled schematic chemistry. Do not show moisture as the sole reactant in a balanced acid-formation equation."
+    },
+    {
+      "url": "https://historyandpolicy.org/policy-papers/papers/clearing-the-air-can-the-1956-clean-air-act-inform-new-legislation/",
+      "retrieved": "2026-11-25",
+      "publisher": "History & Policy",
+      "author": "Stephen Mosley",
+      "read": "first chunk including executive summary",
+      "takeaways": ["Smoke-control areas and grants supported cleaner technologies.", "Implementation was slow, not completed everywhere in 1956; another Act followed in 1968."],
+      "visualUse": "A multi-year transition, residual smoke and no overnight clean-city wipe."
+    }
+  ],
+  "scriptPolicy": "Preserve all 65 supplied narration paragraphs verbatim. Title is visual; performance cues are unspoken. Factual nuances are handled by persistent on-screen qualifications, not unrequested rewrites.",
+  "visualCautions": ["12,000 is a later estimated total, not a five-day live death counter.", "Weather inversion is diagrammatic, not a literal lid or exact measured atmospheric layer.", "Chemistry is simplified aqueous oxidation; no false SO2 + H2O = H2SO4 balanced equation.", "No invented daily mortality series, exact pollutant concentrations or sourced-looking fake document.", "Period-inspired bus, not a post-1952 Routemaster; two-stack illustrative power station, not a four-stack 1955 Battersea reconstruction.", "Cattle effects remain reported and non-graphic. No invented individual victim, distress recording or medical monitor."],
+  "assetRights": "All current film assets are original code-authored vector geometry and locally synthesized SFX. No archival images/audio or generated historical photographs are included.",
+  "measuredWordAligned": false,
+  "humanApproved": false
+}

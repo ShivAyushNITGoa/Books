@@ -1,0 +1,80 @@
+{
+  "kind": "tunguska-review-materials",
+  "voiceDurationSeconds": 113.856,
+  "retimeFactor": 1.265,
+  "videoCreated": true,
+  "measuredWordsAvailable": false,
+  "alignmentModelDownloaded": false,
+  "storyboardConceptFrames": 12,
+  "allPlanningFramesInspected": 3758,
+  "conceptWarningFrames": 49,
+  "conceptWarningOccurrences": 49,
+  "files": {
+    "tunguska-VO-1.15x.mp3": {
+      "bytes": 3007340,
+      "sha256": "3feac7f05d3181086128c0ffdd9ca7a097b3ae4b0ac1126f34d8f3dd2e8b4baa"
+    },
+    "tunguska-VO-1.15x-master.wav": {
+      "bytes": 24048254,
+      "sha256": "c2d4668ab900f1d6a1ca658d280e26d7d9aa7e7fedf806da922bd99e8f34eb4c"
+    },
+    "tunguska-storyboard.jpg": {
+      "bytes": 672889,
+      "sha256": "cb9414cb7eb37f85475f62d48444938abc05e566e67ec1f10f9e476b1abcfb14"
+    },
+    "voice-preparation.json": {
+      "bytes": 3641,
+      "sha256": "c91d6918fbfad8b2c8880847892c6a2309bad1e5fddc67ac4871180653cadba2"
+    },
+    "tunguska-VO-current-plus-1.10x.mp3": {
+      "bytes": 2733740,
+      "sha256": "008baef05439089c248013448d67784679a1e09a384f7fa8830cb219c1c69c6f"
+    },
+    "tunguska-VO-current-plus-1.10x-master.wav": {
+      "bytes": 21860430,
+      "sha256": "e8abd3ce4bf0032a94e5a98097a4279d668156e13c8b45a2037dcd860e827aa8"
+    },
+    "voice-preparation-current-plus-1.10x.json": {
+      "bytes": 1387,
+      "sha256": "d792bc335585a8e0cc9595674fc26530c691f1d6975c3938043d40a865b91a9e"
+    }
+  },
+  "currentVisualImplementation": {
+    "shots": 28,
+    "frames": 3416,
+    "fps": 30,
+    "durationSeconds": 113.86666666666666,
+    "allFrameInspectionPassed": true,
+    "warningFrames": 0,
+    "warningOccurrences": 0,
+    "all28MidpointSeekPixelsEqual": true,
+    "estimatedTiming": true,
+    "measuredWordAligned": false,
+    "encodedVideoCreated": true,
+    "captures": "implemented-28-shot/capture-report.json",
+    "overview": "implemented-28-shot/runtime-28-shot-key.jpg",
+    "inspection": "implemented-28-shot/all-frame-inspection.json"
+  },
+  "preRenderReview": {
+    "ready": true,
+    "entry": "timing-review.html",
+    "audioPresent": true,
+    "shotTimingEstimated": true,
+    "reviewCueEditsAreLocalDrafts": true,
+    "renderingOnHold": false,
+    "renderAuthorized": false,
+    "statusFile": "pre-render-review-status.json",
+    "videoCreated": true,
+    "initialCueMethod": "pause-fitted-editorial-estimate",
+    "supersededBy": "rendered-review-status.json"
+  },
+  "currentRevision": 4,
+  "revisionStatus": "revision-04-status.json",
+  "additionalRateFactor": 1.1,
+  "soundEffectsAdded": true,
+  "soundEffectEvents": 18,
+  "encodedReviewCreated": true,
+  "renderedReviewStatus": "rendered-review-status.json",
+  "renderedVideo": "../../projects/tunguska-1908/output/tunguska-revision-04-review.mp4",
+  "renderedVideoSHA256": "f897326057f09a7fcc580ad3cf287fe75ec1f92da9f09ab05f566113cbe7fa68"
+}

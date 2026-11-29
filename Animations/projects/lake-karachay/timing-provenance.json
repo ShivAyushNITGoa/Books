@@ -1,0 +1,347 @@
+{
+  "kind": "inferred-editorial-pause-associations",
+  "audioSHA256": "dca13e7ed6e1a309a542cf9ecb72741b3b70712e4c928396fd0d9864b11165f3",
+  "quietThresholdRMS": 0.008,
+  "minimumQuietSeconds": 0.12,
+  "quietIntervals": [
+    [
+      0.0,
+      0.25
+    ],
+    [
+      1.9,
+      2.12
+    ],
+    [
+      4.61,
+      5.03
+    ],
+    [
+      6.18,
+      6.4
+    ],
+    [
+      7.75,
+      8.44
+    ],
+    [
+      9.32,
+      10.06
+    ],
+    [
+      11.93,
+      12.78
+    ],
+    [
+      14.6,
+      15.45
+    ],
+    [
+      16.4,
+      16.61
+    ],
+    [
+      19.24,
+      19.85
+    ],
+    [
+      20.41,
+      20.68
+    ],
+    [
+      22.34,
+      22.53
+    ],
+    [
+      23.71,
+      24.33
+    ],
+    [
+      27.11,
+      27.79
+    ],
+    [
+      29.66,
+      30.29
+    ],
+    [
+      31.24,
+      31.37
+    ],
+    [
+      32.64,
+      32.76
+    ],
+    [
+      32.84,
+      33.84
+    ],
+    [
+      38.82,
+      39.37
+    ],
+    [
+      39.47,
+      39.6
+    ],
+    [
+      45.85,
+      46.01
+    ],
+    [
+      46.36,
+      46.82
+    ],
+    [
+      48.53,
+      49.39
+    ],
+    [
+      49.49,
+      49.73
+    ],
+    [
+      50.96,
+      51.66
+    ],
+    [
+      52.79,
+      53.04
+    ],
+    [
+      54.37,
+      54.94
+    ],
+    [
+      60.69,
+      61.53
+    ],
+    [
+      61.93,
+      62.18
+    ],
+    [
+      64.82,
+      65.81
+    ],
+    [
+      66.76,
+      67.32
+    ],
+    [
+      67.35,
+      67.55
+    ],
+    [
+      69.63,
+      69.77
+    ],
+    [
+      71.72,
+      72.15
+    ],
+    [
+      72.21,
+      72.38
+    ],
+    [
+      72.85,
+      73.1
+    ],
+    [
+      76.31,
+      77.2
+    ],
+    [
+      78.07,
+      78.3
+    ],
+    [
+      80.35,
+      80.84
+    ],
+    [
+      80.85,
+      81.21
+    ],
+    [
+      84.57,
+      85.01
+    ],
+    [
+      85.95,
+      86.09
+    ],
+    [
+      86.1,
+      87.12
+    ],
+    [
+      88.23,
+      89.06
+    ],
+    [
+      90.93,
+      91.49
+    ],
+    [
+      94.92,
+      95.17695833333333
+    ]
+  ],
+  "paragraphAssociations": [
+    {
+      "scriptIndex": 0,
+      "startSeconds": 0.0,
+      "endSeconds": 8.34,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 1,
+      "startSeconds": 8.34,
+      "endSeconds": 9.96,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 2,
+      "startSeconds": 9.96,
+      "endSeconds": 12.68,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 3,
+      "startSeconds": 12.68,
+      "endSeconds": 15.35,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 4,
+      "startSeconds": 15.35,
+      "endSeconds": 19.75,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 5,
+      "startSeconds": 19.75,
+      "endSeconds": 24.229999999999997,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 6,
+      "startSeconds": 24.229999999999997,
+      "endSeconds": 27.689999999999998,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 7,
+      "startSeconds": 27.689999999999998,
+      "endSeconds": 30.189999999999998,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 8,
+      "startSeconds": 30.189999999999998,
+      "endSeconds": 33.2,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 9,
+      "startSeconds": 33.58181818181818,
+      "endSeconds": 39.269999999999996,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 10,
+      "startSeconds": 39.269999999999996,
+      "endSeconds": 45.91,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 11,
+      "startSeconds": 45.91,
+      "endSeconds": 49.29,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 12,
+      "startSeconds": 49.29,
+      "endSeconds": 51.559999999999995,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 13,
+      "startSeconds": 51.559999999999995,
+      "endSeconds": 54.839999999999996,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 14,
+      "startSeconds": 54.839999999999996,
+      "endSeconds": 61.43,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 15,
+      "startSeconds": 61.43,
+      "endSeconds": 65.14545454545454,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 16,
+      "startSeconds": 65.52727272727272,
+      "endSeconds": 67.22,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 17,
+      "startSeconds": 67.22,
+      "endSeconds": 72.05000000000001,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 18,
+      "startSeconds": 72.05000000000001,
+      "endSeconds": 77.10000000000001,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 19,
+      "startSeconds": 77.10000000000001,
+      "endSeconds": 80.74000000000001,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 20,
+      "startSeconds": 80.74000000000001,
+      "endSeconds": 84.91000000000001,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 21,
+      "startSeconds": 84.91000000000001,
+      "endSeconds": 85.99000000000001,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 22,
+      "startSeconds": 85.99000000000001,
+      "endSeconds": 88.96000000000001,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 23,
+      "startSeconds": 88.96000000000001,
+      "endSeconds": 91.39,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 24,
+      "startSeconds": 91.39,
+      "endSeconds": 95.16363636363636,
+      "method": "known-clip-boundary + character-weighted, ordered nearby-PCM-pause association; NOT recognized words"
+    }
+  ],
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "limits": "Quiet intervals are measured amplitude; sentence labels and shot subdivisions are inferred. Known generated clip assembly boundaries constrain the estimates."
+}

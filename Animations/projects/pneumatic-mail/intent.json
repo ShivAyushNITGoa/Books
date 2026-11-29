@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "id": "pneumatic-mail",
+  "audience": "General viewers of short-form history and engineering explainers",
+  "goal": "Perspective 3D pneumatic film upgraded using Carrington production lessons, preserving exact narration and beat timeline; live preview before any export",
+  "answers": {
+    "contentType": "explainer",
+    "dimension": "3d",
+    "visualStyle": "technical",
+    "pace": "fast",
+    "tone": "funny",
+    "presentation": "diagram",
+    "durationSeconds": 106.033125,
+    "aspect": "vertical",
+    "language": "en",
+    "previewAudio": "with-audio",
+    "narration": "synthetic",
+    "audioInput": "script-only",
+    "voiceSource": "generate",
+    "effectsSource": "procedural",
+    "musicSource": "none",
+    "captions": "none",
+    "sound": "voice-sfx",
+    "hardware": "cpu-only",
+    "quality": "standard",
+    "offline": "no",
+    "rights": "pending"
+  },
+  "assets": [],
+  "shots": [
+    {
+      "id": "001",
+      "startFrame": 0,
+      "endFrame": 65,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Follow the envelope down from a hand into the receiving mouth; reveal the open carrier underneath. DEPTH REVISION: Cutaway postal room: back plaster and recessed mullioned windows, floor tiles, dimensional clerk with cap and uniform, four-legged counter, brass-rimmed terminal and shaded cylinder; foreground counter edge occludes the appropriate lower parts.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "002",
+      "startFrame": 65,
+      "endFrame": 120,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Track the carrier down a vertical pipe below the street strata. DEPTH REVISION: Raised city block with solid facades, pavement, road markings and period carriage; exploded road/soil strata, exposed service gallery, inner-wall pipe and small moving carrier below.",
+        "Exaggerated depth and speed for legibility. Fast transport between stations, not literal instant door-to-door delivery.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "003",
+      "startFrame": 120,
+      "endFrame": 170,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Pan through the cutaway route under buildings; street traffic stays above. DEPTH REVISION: Raised city block with solid facades, pavement, road markings and period carriage; exploded road/soil strata, exposed service gallery, inner-wall pipe and small moving carrier below.",
+        "Exaggerated depth and speed for legibility. Fast transport between stations, not literal instant door-to-door delivery.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "004",
+      "startFrame": 170,
+      "endFrame": 223,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Follow the arriving cylinder into the padded receiving basket at a second station. DEPTH REVISION: Receiving room with open terminal, flanged pipe, roller cradle and clerk. Carrier depth and cap thickness remain legible against the counter.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "005",
+      "startFrame": 223,
+      "endFrame": 251,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Show a messenger silhouette in a separate above-ground comparison panel. DEPTH REVISION: Dimensional messenger, assembled cycle rims/frame and horse cart above a separate carrier pipe. Comparison marks refer to the tube leg only.",
+        "No street courier only for this station-to-station leg. Last-mile workers remained; pneumatic systems still exist in buildings today.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "006",
+      "startFrame": 251,
+      "endFrame": 282,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Add a bicycle and road carriage; cross out these alternatives for the tube leg only. DEPTH REVISION: Dimensional messenger, assembled cycle rims/frame and horse cart above a separate carrier pipe. Comparison marks refer to the tube leg only.",
+        "No street courier only for this station-to-station leg. Last-mile workers remained; pneumatic systems still exist in buildings today.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "007",
+      "startFrame": 282,
+      "endFrame": 423,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Accelerate a sealed, brass-banded carrier along the tube with streamline parallax. DEPTH REVISION: Oblique cutaway cylinder in a brick/service gallery; visible inner pipe wall, brass joint rings, suspended fixtures, support saddles and background/foreground parallax. Solid carrier catches directional light.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "008",
+      "startFrame": 423,
+      "endFrame": 498,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Fold a fanciful star card away to reveal a stamped physical letter and a real engineering-era terminal. DEPTH REVISION: A thick framed letter on a dimensional display bench with carrier, materials and contact shadows; original illustration, not invented photographic archive evidence.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "009",
+      "startFrame": 498,
+      "endFrame": 570,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Reveal three architectural vignettes: London clock tower, Paris mansard roof, New York early skyline. DEPTH REVISION: Three isolated raised architectural vignettes: clock-tower London, mansard/cornice Paris and stepped early New York skyline; separate local pipe sections, never an intercity route.",
+        "Separate systems and eras; London small message tubes are not electric Mail Rail or large pneumatic railway cars.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "010",
+      "startFrame": 570,
+      "endFrame": 627,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Reveal a cutaway carrier inside a straight pipe; the title is supported by real mechanical geometry. DEPTH REVISION: Bench-mounted open-wall pipe, real thickness at cut edges, carrier cross-section, folded letter solids, bands and end cap. Air markers sit inside the exposed channel.",
+        "Simplified pressure-difference explanation. Historical systems used pressure and/or suction; no claimed universal piston layout.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "011",
+      "startFrame": 627,
+      "endFrame": 684,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Show one sealed cylinder separating upstream air from downstream air. DEPTH REVISION: Bench-mounted open-wall pipe, real thickness at cut edges, carrier cross-section, folded letter solids, bands and end cap. Air markers sit inside the exposed channel.",
+        "Simplified pressure-difference explanation. Historical systems used pressure and/or suction; no claimed universal piston layout.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "012",
+      "startFrame": 684,
+      "endFrame": 730,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Emphasize the clock tower and a tube joining two London postal buildings. DEPTH REVISION: Three isolated raised architectural vignettes: clock-tower London, mansard/cornice Paris and stepped early New York skyline; separate local pipe sections, never an intercity route.",
+        "Separate systems and eras; London small message tubes are not electric Mail Rail or large pneumatic railway cars.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "013",
+      "startFrame": 730,
+      "endFrame": 857,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Move emphasis to Paris then New York vignettes, with separate local links, never an intercity pipe. DEPTH REVISION: Three isolated raised architectural vignettes: clock-tower London, mansard/cornice Paris and stepped early New York skyline; separate local pipe sections, never an intercity route.",
+        "Separate systems and eras; London small message tubes are not electric Mail Rail or large pneumatic railway cars.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "014",
+      "startFrame": 857,
+      "endFrame": 957,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A worker guides a stack into an open carrier; the cap slides into its locking ring. DEPTH REVISION: Cutaway postal room: back plaster and recessed mullioned windows, floor tiles, dimensional clerk with cap and uniform, four-legged counter, brass-rimmed terminal and shaded cylinder; foreground counter edge occludes the appropriate lower parts.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "015",
+      "startFrame": 957,
+      "endFrame": 1006,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A flywheel, piston and reservoir feed a valve; arrows show compressed-air flow. DEPTH REVISION: Depth-lit flywheel/rim/spokes, moving crank and piston, bolted housing, vertical air reservoir, distinct control valves and single-needle pressure dial; actual base and support feet.",
+        "Simplified pressure-difference explanation. Historical systems used pressure and/or suction; no claimed universal piston layout.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "016",
+      "startFrame": 1006,
+      "endFrame": 1085,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Release the cylinder into the horizontal tube with a restrained air rush. DEPTH REVISION: Oblique cutaway cylinder in a brick/service gallery; visible inner pipe wall, brass joint rings, suspended fixtures, support saddles and background/foreground parallax. Solid carrier catches directional light.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "017",
+      "startFrame": 1085,
+      "endFrame": 1155,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Show the addressed letter beside a tube terminal, clock and sorting shelf. DEPTH REVISION: Cutaway postal room: back plaster and recessed mullioned windows, floor tiles, dimensional clerk with cap and uniform, four-legged counter, brass-rimmed terminal and shaded cylinder; foreground counter edge occludes the appropriate lower parts.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "018",
+      "startFrame": 1155,
+      "endFrame": 1237,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Follow the carrier past bolted pipe sections in a dark underground service gallery. DEPTH REVISION: Oblique cutaway cylinder in a brick/service gallery; visible inner pipe wall, brass joint rings, suspended fixtures, support saddles and background/foreground parallax. Solid carrier catches directional light.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "019",
+      "startFrame": 1237,
+      "endFrame": 1314,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Pull from a post-office doorway into a crowded street; a waiting message is foregrounded. DEPTH REVISION: Raised road and pavement, dense building blocks with windows/cornices, articulated carriage silhouettes, foreground clerk and urgent physical letter; scale is illustrative.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "020",
+      "startFrame": 1314,
+      "endFrame": 1365,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Add more building silhouettes and a dense line of period carts. DEPTH REVISION: Raised road and pavement, dense building blocks with windows/cornices, articulated carriage silhouettes, foreground clerk and urgent physical letter; scale is illustrative.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "021",
+      "startFrame": 1365,
+      "endFrame": 1422,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Hold the sealed urgent letter against a ticking clock while the carts crawl. DEPTH REVISION: Raised road and pavement, dense building blocks with windows/cornices, articulated carriage silhouettes, foreground clerk and urgent physical letter; scale is illustrative.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "022",
+      "startFrame": 1422,
+      "endFrame": 1498,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A drafting hand draws a route from sorting office A to B on graph paper. DEPTH REVISION: An oblique drafting table with paper thickness, graph lines, two raised endpoint models, a drawn route, ruler and pencil; not a fabricated archival document.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "023",
+      "startFrame": 1498,
+      "endFrame": 1584,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Tilt down through the road to reveal an unobstructed tube beneath the carriage wheels. DEPTH REVISION: Raised city block with solid facades, pavement, road markings and period carriage; exploded road/soil strata, exposed service gallery, inner-wall pipe and small moving carrier below.",
+        "Exaggerated depth and speed for legibility. Fast transport between stations, not literal instant door-to-door delivery.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "024",
+      "startFrame": 1584,
+      "endFrame": 1639,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A schematic Seine ribbon and neighborhood blocks resolve around the first linked stations. DEPTH REVISION: Raised Paris tabletop network with street strips, river ribbon, extruded station nodes, multiple human-transfer links and physical carrier. All links remain schematic, not a surveyed map.",
+        "Paris: hundreds of kilometres supported; routes are schematic, not a surveyed historical map. Human sorting at stations.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "025",
+      "startFrame": 1639,
+      "endFrame": 1721,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Branch the drawn network outward across Paris; never imply that the entire route is a single straight tube. DEPTH REVISION: Raised Paris tabletop network with street strips, river ribbon, extruded station nodes, multiple human-transfer links and physical carrier. All links remain schematic, not a surveyed map.",
+        "Paris: hundreds of kilometres supported; routes are schematic, not a surveyed historical map. Human sorting at stations.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "026",
+      "startFrame": 1721,
+      "endFrame": 1776,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Light the station nodes one after another; show a carrier moving along one link at a time. DEPTH REVISION: Raised Paris tabletop network with street strips, river ribbon, extruded station nodes, multiple human-transfer links and physical carrier. All links remain schematic, not a surveyed map.",
+        "Paris: hundreds of kilometres supported; routes are schematic, not a surveyed historical map. Human sorting at stations.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "027",
+      "startFrame": 1776,
+      "endFrame": 1843,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A metal carrier rolls into a cradle, its lid opens and a worker lifts out the letters. DEPTH REVISION: Recessed eight-cell pigeonholes, letter bundles, human clerk, roller cradle, loaded/open solid carrier, separate incoming/outgoing pipe. Explicit XYZ surfaces support every prop.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "028",
+      "startFrame": 1843,
+      "endFrame": 1876,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Letters fan into labeled pigeonholes; a new bundle is selected for the next connection. DEPTH REVISION: Recessed eight-cell pigeonholes, letter bundles, human clerk, roller cradle, loaded/open solid carrier, separate incoming/outgoing pipe. Explicit XYZ surfaces support every prop.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "029",
+      "startFrame": 1876,
+      "endFrame": 1931,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "The chosen bundle enters another carrier and moves toward a different outgoing pipe. DEPTH REVISION: Recessed eight-cell pigeonholes, letter bundles, human clerk, roller cradle, loaded/open solid carrier, separate incoming/outgoing pipe. Explicit XYZ surfaces support every prop.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "030",
+      "startFrame": 1931,
+      "endFrame": 1996,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Trace a physical path through station nodes, with pauses at each transfer. DEPTH REVISION: Raised Paris tabletop network with street strips, river ribbon, extruded station nodes, multiple human-transfer links and physical carrier. All links remain schematic, not a surveyed map.",
+        "Paris: hundreds of kilometres supported; routes are schematic, not a surveyed historical map. Human sorting at stations.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "031",
+      "startFrame": 1996,
+      "endFrame": 2065,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Cross out a small wireless icon and a screen in a clearly marked modern comparison inset. DEPTH REVISION: Raised modern screen and wireless comparison objects on a display board; physical cutaway carrier sits in front, and comparison marks remain unambiguous.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "032",
+      "startFrame": 2065,
+      "endFrame": 2152,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A cutaway window briefly reveals folded letters inside the travelling carrier; not floating digital data. DEPTH REVISION: Oblique cutaway cylinder in a brick/service gallery; visible inner pipe wall, brass joint rings, suspended fixtures, support saddles and background/foreground parallax. Solid carrier catches directional light.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "033",
+      "startFrame": 2152,
+      "endFrame": 2206,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "The carrier approaches a curved tube joint with a loose maintenance bracket. DEPTH REVISION: Carrier visibly stops at a bent, obstructed pipe joint. Gallery columns, open-wall pipe, flanges and service parts stay dimensional; no claim that pressure magically clears the obstruction.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "034",
+      "startFrame": 2206,
+      "endFrame": 2252,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Stop the carrier visibly at the bend; air streamlines continue, but no magical self-routing occurs. DEPTH REVISION: Carrier visibly stops at a bent, obstructed pipe joint. Gallery columns, open-wall pipe, flanges and service parts stay dimensional; no claim that pressure magically clears the obstruction.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "035",
+      "startFrame": 2252,
+      "endFrame": 2295,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A worker opens a service hatch and uses a spanner at the bolted flange. DEPTH REVISION: Service room with worker, exposed flanged joint, open hatch/removed cover, hand tool and spare fasteners on a supported work surface.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "036",
+      "startFrame": 2295,
+      "endFrame": 2365,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Return to the belt-driven blower, pressure dial and valve; motion depends on the machinery. DEPTH REVISION: Depth-lit flywheel/rim/spokes, moving crank and piston, bolted housing, vertical air reservoir, distinct control valves and single-needle pressure dial; actual base and support feet.",
+        "Simplified pressure-difference explanation. Historical systems used pressure and/or suction; no claimed universal piston layout.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "037",
+      "startFrame": 2365,
+      "endFrame": 2495,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Use a playful route-loop annotation beside the stalled cylinder; a spanner points to the actual maintenance need, not a historical route claim. DEPTH REVISION: Carrier visibly stops at a bent, obstructed pipe joint. Gallery columns, open-wall pipe, flanges and service parts stay dimensional; no claim that pressure magically clears the obstruction.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "038",
+      "startFrame": 2495,
+      "endFrame": 2583,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Calendar leaves turn while three postal stations continue exchanging physical carriers. DEPTH REVISION: Three solid postal buildings linked by a foreground tube beneath a thick calendar display; physical carrier motion and support surfaces remain visible.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "039",
+      "startFrame": 2583,
+      "endFrame": 2631,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A postal motor van drives above the quiet tube. DEPTH REVISION: Period postal van, mail-sorting table with bundles, or thick telephone/fax-like equipment above the quiet carrier pipe; options change per narration beat.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "040",
+      "startFrame": 2631,
+      "endFrame": 2677,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A sorted mail tray and dispatch timetable replace the narrow carrier capacity. DEPTH REVISION: Period postal van, mail-sorting table with bundles, or thick telephone/fax-like equipment above the quiet carrier pipe; options change per narration beat.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "041",
+      "startFrame": 2677,
+      "endFrame": 2751,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A telephone receiver and fax-like page appear as alternatives, not literal data travelling through tubes. DEPTH REVISION: Period postal van, mail-sorting table with bundles, or thick telephone/fax-like equipment above the quiet carrier pipe; options change per narration beat.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "042",
+      "startFrame": 2751,
+      "endFrame": 2802,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Extinguish local postal-network nodes and close a valve; qualify that modern building systems still exist. DEPTH REVISION: The same raised local network model is progressively deactivated; neighboring structures remain, and captions distinguish modern building systems from closed postal networks.",
+        "No street courier only for this station-to-station leg. Last-mile workers remained; pneumatic systems still exist in buildings today.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "043",
+      "startFrame": 2802,
+      "endFrame": 2890,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "A finger taps an unbranded phone; a message bubble crosses a simplified world diagram. DEPTH REVISION: Solid unbranded phone body/screen, dimensional tapping hand and low-poly globe on a supported modern display; modern metaphor is distinct from historical physical transport.",
+        "No street courier only for this station-to-station leg. Last-mile workers remained; pneumatic systems still exist in buildings today.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "044",
+      "startFrame": 2890,
+      "endFrame": 2931,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Match the phone bubble to a paper envelope at a historical tube terminal. DEPTH REVISION: Solid phone and paper envelope share a comparison display; foreground carrier section makes the difference between digital messaging and physical transit explicit.",
+        "No street courier only for this station-to-station leg. Last-mile workers remained; pneumatic systems still exist in buildings today.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "045",
+      "startFrame": 2931,
+      "endFrame": 3000,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Follow the same envelope inside its sealed carrier between two stations; full delivery was not literally instantaneous. DEPTH REVISION: Raised city block with solid facades, pavement, road markings and period carriage; exploded road/soil strata, exposed service gallery, inner-wall pipe and small moving carrier below.",
+        "Exaggerated depth and speed for legibility. Fast transport between stations, not literal instant door-to-door delivery.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "046",
+      "startFrame": 3000,
+      "endFrame": 3104,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Bolt together repeated pipe sections into a compact city cutaway. DEPTH REVISION: Separated hollow pipe sections with visible wall thickness, gaskets/bolt rings, support saddles and spare fasteners assemble into one coherent bench-level run.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "047",
+      "startFrame": 3104,
+      "endFrame": 3143,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "Let the pressure dial rise safely as the piston feeds the final dispatch. DEPTH REVISION: Depth-lit flywheel/rim/spokes, moving crank and piston, bolted housing, vertical air reservoir, distinct control valves and single-needle pressure dial; actual base and support feet.",
+        "Simplified pressure-difference explanation. Historical systems used pressure and/or suction; no claimed universal piston layout.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    },
+    {
+      "id": "048",
+      "startFrame": 3143,
+      "endFrame": 3181,
+      "backend": "canvas-2d",
+      "acceptance": [
+        "The hero carrier arrives in its basket; a worker opens it to reveal the stamped envelope. Finish on the physical message, not a generic end card. DEPTH REVISION: Return to the same dimensional receiving-room plate; carrier arrives, cap moves aside, physical envelope lifts out. Keep the hero letter readable, not hidden behind the header.",
+        "Illustrative city-local postal network, not an exact route map, common design or measured speed.",
+        "Genuine XYZ surfaces, face lighting, depth ordering and near/far layers; no narration or shot-time change."
+      ]
+    }
+  ],
+  "activePictureBackend": "three-webgl-perspective",
+  "projectDescriptorCompatibility": "canvas-2d container only"
+}

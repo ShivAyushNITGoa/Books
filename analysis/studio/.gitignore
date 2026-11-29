@@ -1,0 +1,4 @@
+# Re-creatable diagnostic dependencies, never source deliverables.
+.venv/
+runtime/node_modules/
+__pycache__/

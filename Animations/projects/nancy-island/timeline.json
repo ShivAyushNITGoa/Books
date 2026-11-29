@@ -1,0 +1,836 @@
+[
+  {
+    "id": "001",
+    "paragraph": 1,
+    "text": "A ship was attacked, burned, and sunk in a river.",
+    "startFrame": 0,
+    "endFrame": 131,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "A ship was attacked, burned, and sunk in a",
+      "river."
+    ]
+  },
+  {
+    "id": "002",
+    "paragraph": 2,
+    "text": "For more than a century, nobody could see it.",
+    "startFrame": 131,
+    "endFrame": 211,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "For more than a century, nobody could see",
+      "it."
+    ]
+  },
+  {
+    "id": "003",
+    "paragraph": 3,
+    "text": "But something strange happened while it was lying underwater…",
+    "startFrame": 211,
+    "endFrame": 311,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "But something strange happened while it was",
+      "lying underwater…"
+    ]
+  },
+  {
+    "id": "004",
+    "paragraph": 4,
+    "text": "The river slowly buried it beneath sand and mud.",
+    "startFrame": 311,
+    "endFrame": 401,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The river slowly buried it beneath sand and",
+      "mud."
+    ]
+  },
+  {
+    "id": "005",
+    "paragraph": 5,
+    "text": "And eventually, an island formed right over the wreck.",
+    "startFrame": 401,
+    "endFrame": 511,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And eventually, an island formed right over",
+      "the wreck."
+    ]
+  },
+  {
+    "id": "006",
+    "paragraph": 6,
+    "text": "This isn't a fictional pirate story.",
+    "startFrame": 511,
+    "endFrame": 586,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "This isn't a fictional pirate story."
+    ]
+  },
+  {
+    "id": "007",
+    "paragraph": 7,
+    "text": "It's the story of a real ship called the Nancy.",
+    "startFrame": 586,
+    "endFrame": 690,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "It's the story of a real ship called the",
+      "Nancy."
+    ]
+  },
+  {
+    "id": "008",
+    "paragraph": 8,
+    "text": "Back in 1789, the Nancy was built in Detroit.",
+    "startFrame": 690,
+    "endFrame": 784,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Back in 1789, the Nancy was built in",
+      "Detroit."
+    ]
+  },
+  {
+    "id": "009",
+    "paragraph": 9,
+    "text": "She wasn't originally a warship.",
+    "startFrame": 784,
+    "endFrame": 843,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "She wasn't originally a warship."
+    ]
+  },
+  {
+    "id": "010",
+    "paragraph": 10,
+    "text": "She was a trading vessel, carrying supplies, clothing, tools, and other goods across the Great Lakes of North America.",
+    "startFrame": 843,
+    "endFrame": 1060,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "She was a trading vessel, carrying",
+      "supplies, clothing, tools, and other goods",
+      "across the Great Lakes of North America."
+    ]
+  },
+  {
+    "id": "011",
+    "paragraph": 11,
+    "text": "For years, she travelled between remote trading posts, bringing supplies in and carrying valuable furs back.",
+    "startFrame": 1060,
+    "endFrame": 1235,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "For years, she travelled between remote",
+      "trading posts, bringing supplies in and",
+      "carrying valuable furs back."
+    ]
+  },
+  {
+    "id": "012",
+    "paragraph": 12,
+    "text": "But in 1812, war broke out between Britain and the United States.",
+    "startFrame": 1235,
+    "endFrame": 1355,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "But in 1812, war broke out between Britain",
+      "and the United States."
+    ]
+  },
+  {
+    "id": "013",
+    "paragraph": 13,
+    "text": "And suddenly, an ordinary trading ship became extremely important.",
+    "startFrame": 1355,
+    "endFrame": 1473,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And suddenly, an ordinary trading ship",
+      "became extremely important."
+    ]
+  },
+  {
+    "id": "014",
+    "paragraph": 14,
+    "text": "The British began using the Nancy as a supply vessel, transporting food and military equipment to isolated forts.",
+    "startFrame": 1473,
+    "endFrame": 1651,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The British began using the Nancy as a",
+      "supply vessel, transporting food and",
+      "military equipment to isolated forts."
+    ]
+  },
+  {
+    "id": "015",
+    "paragraph": 15,
+    "text": "By 1814, she was one of the last British vessels operating in the upper Great Lakes.",
+    "startFrame": 1651,
+    "endFrame": 1813,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "By 1814, she was one of the last British",
+      "vessels operating in the upper Great Lakes."
+    ]
+  },
+  {
+    "id": "016",
+    "paragraph": 16,
+    "text": "And the Americans knew it.",
+    "startFrame": 1813,
+    "endFrame": 1875,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And the Americans knew it."
+    ]
+  },
+  {
+    "id": "017",
+    "paragraph": 17,
+    "text": "In August 1814, three American ships arrived near the mouth of the Nottawasaga River.",
+    "startFrame": 1875,
+    "endFrame": 2018,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "In August 1814, three American ships",
+      "arrived near the mouth of the Nottawasaga",
+      "River."
+    ]
+  },
+  {
+    "id": "018",
+    "paragraph": 18,
+    "text": "They were searching for the Nancy.",
+    "startFrame": 2018,
+    "endFrame": 2086,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "They were searching for the Nancy."
+    ]
+  },
+  {
+    "id": "019",
+    "paragraph": 19,
+    "text": "But her commander, Lieutenant Miller Worsley, had hidden the ship several kilometres upriver, near a small wooden blockhouse.",
+    "startFrame": 2086,
+    "endFrame": 2278,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "But her commander, Lieutenant Miller",
+      "Worsley, had hidden the ship several",
+      "kilometres upriver, near a small wooden",
+      "blockhouse."
+    ]
+  },
+  {
+    "id": "020",
+    "paragraph": 20,
+    "text": "Unfortunately, the Americans eventually discovered her position.",
+    "startFrame": 2278,
+    "endFrame": 2383,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Unfortunately, the Americans eventually",
+      "discovered her position."
+    ]
+  },
+  {
+    "id": "021",
+    "paragraph": 21,
+    "text": "And they weren't arriving for a friendly visit.",
+    "startFrame": 2383,
+    "endFrame": 2454,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And they weren't arriving for a friendly",
+      "visit."
+    ]
+  },
+  {
+    "id": "022",
+    "paragraph": 22,
+    "text": "Three heavily armed ships brought hundreds of soldiers and overwhelming firepower.",
+    "startFrame": 2454,
+    "endFrame": 2548,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Three heavily armed ships brought hundreds",
+      "of soldiers and overwhelming firepower."
+    ]
+  },
+  {
+    "id": "023",
+    "paragraph": 23,
+    "text": "Worsley's force was dramatically outnumbered.",
+    "startFrame": 2548,
+    "endFrame": 2624,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Worsley's force was dramatically",
+      "outnumbered."
+    ]
+  },
+  {
+    "id": "024",
+    "paragraph": 24,
+    "text": "For several hours, the defenders fought back.",
+    "startFrame": 2624,
+    "endFrame": 2703,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "For several hours, the defenders fought",
+      "back."
+    ]
+  },
+  {
+    "id": "025",
+    "paragraph": 25,
+    "text": "But the American bombardment continued.",
+    "startFrame": 2703,
+    "endFrame": 2747,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "But the American bombardment continued."
+    ]
+  },
+  {
+    "id": "026",
+    "paragraph": 26,
+    "text": "Then, a shell struck the British position.",
+    "startFrame": 2747,
+    "endFrame": 2826,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Then, a shell struck the British position."
+    ]
+  },
+  {
+    "id": "027",
+    "paragraph": 27,
+    "text": "The blockhouse exploded into flames, and the fire spread to the Nancy.",
+    "startFrame": 2826,
+    "endFrame": 2961,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The blockhouse exploded into flames, and",
+      "the fire spread to the Nancy."
+    ]
+  },
+  {
+    "id": "028",
+    "paragraph": 28,
+    "text": "The ship was burning.",
+    "startFrame": 2961,
+    "endFrame": 2995,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The ship was burning."
+    ]
+  },
+  {
+    "id": "029",
+    "paragraph": 29,
+    "text": "And Worsley faced a terrible choice.",
+    "startFrame": 2995,
+    "endFrame": 3058,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And Worsley faced a terrible choice."
+    ]
+  },
+  {
+    "id": "030",
+    "paragraph": 30,
+    "text": "Let the Americans capture the Nancy…",
+    "startFrame": 3058,
+    "endFrame": 3123,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Let the Americans capture the Nancy…"
+    ]
+  },
+  {
+    "id": "031",
+    "paragraph": 31,
+    "text": "Or destroy her himself.",
+    "startFrame": 3123,
+    "endFrame": 3159,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Or destroy her himself."
+    ]
+  },
+  {
+    "id": "032",
+    "paragraph": 32,
+    "text": "He chose to destroy the ship.",
+    "startFrame": 3159,
+    "endFrame": 3245,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "He chose to destroy the ship."
+    ]
+  },
+  {
+    "id": "033",
+    "paragraph": 33,
+    "text": "The wooden schooner burned down to the waterline and sank into the river.",
+    "startFrame": 3245,
+    "endFrame": 3363,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The wooden schooner burned down to the",
+      "waterline and sank into the river."
+    ]
+  },
+  {
+    "id": "034",
+    "paragraph": 34,
+    "text": "The Americans had won the immediate battle.",
+    "startFrame": 3363,
+    "endFrame": 3407,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The Americans had won the immediate battle."
+    ]
+  },
+  {
+    "id": "035",
+    "paragraph": 35,
+    "text": "But they hadn't captured the Nancy.",
+    "startFrame": 3407,
+    "endFrame": 3483,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "But they hadn't captured the Nancy."
+    ]
+  },
+  {
+    "id": "036",
+    "paragraph": 36,
+    "text": "And they hadn't caught her surviving crew.",
+    "startFrame": 3483,
+    "endFrame": 3547,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And they hadn't caught her surviving crew."
+    ]
+  },
+  {
+    "id": "037",
+    "paragraph": 37,
+    "text": "Now here's where the story gets even stranger.",
+    "startFrame": 3547,
+    "endFrame": 3653,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Now here's where the story gets even",
+      "stranger."
+    ]
+  },
+  {
+    "id": "038",
+    "paragraph": 38,
+    "text": "Worsley and his surviving men escaped through the surrounding wilderness.",
+    "startFrame": 3653,
+    "endFrame": 3735,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Worsley and his surviving men escaped",
+      "through the surrounding wilderness."
+    ]
+  },
+  {
+    "id": "039",
+    "paragraph": 39,
+    "text": "Their destination was Fort Mackinac, hundreds of kilometres away.",
+    "startFrame": 3735,
+    "endFrame": 3837,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Their destination was Fort Mackinac,",
+      "hundreds of kilometres away."
+    ]
+  },
+  {
+    "id": "040",
+    "paragraph": 40,
+    "text": "They travelled by small boats, paddling and rowing across the waterways while American ships were still searching for them.",
+    "startFrame": 3837,
+    "endFrame": 4013,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "They travelled by small boats, paddling and",
+      "rowing across the waterways while American",
+      "ships were still searching for them."
+    ]
+  },
+  {
+    "id": "041",
+    "paragraph": 41,
+    "text": "And they made it.",
+    "startFrame": 4013,
+    "endFrame": 4060,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And they made it."
+    ]
+  },
+  {
+    "id": "042",
+    "paragraph": 42,
+    "text": "But Worsley wasn't finished.",
+    "startFrame": 4060,
+    "endFrame": 4117,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "But Worsley wasn't finished."
+    ]
+  },
+  {
+    "id": "043",
+    "paragraph": 43,
+    "text": "A few days later, he led a surprise attack against the very American ships that had helped destroy his own vessel.",
+    "startFrame": 4117,
+    "endFrame": 4298,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "A few days later, he led a surprise attack",
+      "against the very American ships that had",
+      "helped destroy his own vessel."
+    ]
+  },
+  {
+    "id": "044",
+    "paragraph": 44,
+    "text": "First, his men captured the Tigress.",
+    "startFrame": 4298,
+    "endFrame": 4373,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "First, his men captured the Tigress."
+    ]
+  },
+  {
+    "id": "045",
+    "paragraph": 45,
+    "text": "Then they managed to seize the Scorpion as well.",
+    "startFrame": 4373,
+    "endFrame": 4456,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Then they managed to seize the Scorpion as",
+      "well."
+    ]
+  },
+  {
+    "id": "046",
+    "paragraph": 46,
+    "text": "Two enemy ships.",
+    "startFrame": 4456,
+    "endFrame": 4507,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Two enemy ships."
+    ]
+  },
+  {
+    "id": "047",
+    "paragraph": 47,
+    "text": "Captured by the crew of a ship that had already been destroyed.",
+    "startFrame": 4507,
+    "endFrame": 4614,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Captured by the crew of a ship that had",
+      "already been destroyed."
+    ]
+  },
+  {
+    "id": "048",
+    "paragraph": 48,
+    "text": "Meanwhile, back at the Nottawasaga River, the Nancy was disappearing.",
+    "startFrame": 4614,
+    "endFrame": 4737,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Meanwhile, back at the Nottawasaga River,",
+      "the Nancy was disappearing."
+    ]
+  },
+  {
+    "id": "049",
+    "paragraph": 49,
+    "text": "Her charred wooden hull lay beneath the water.",
+    "startFrame": 4737,
+    "endFrame": 4813,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Her charred wooden hull lay beneath the",
+      "water."
+    ]
+  },
+  {
+    "id": "050",
+    "paragraph": 50,
+    "text": "The currents carried sand and silt around it.",
+    "startFrame": 4813,
+    "endFrame": 4889,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The currents carried sand and silt around",
+      "it."
+    ]
+  },
+  {
+    "id": "051",
+    "paragraph": 51,
+    "text": "Year after year, more sediment accumulated.",
+    "startFrame": 4889,
+    "endFrame": 4972,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Year after year, more sediment accumulated."
+    ]
+  },
+  {
+    "id": "052",
+    "paragraph": 52,
+    "text": "The wreck became buried.",
+    "startFrame": 4972,
+    "endFrame": 5015,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The wreck became buried."
+    ]
+  },
+  {
+    "id": "053",
+    "paragraph": 53,
+    "text": "And gradually, an island formed above it.",
+    "startFrame": 5015,
+    "endFrame": 5105,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And gradually, an island formed above it."
+    ]
+  },
+  {
+    "id": "054",
+    "paragraph": 54,
+    "text": "The ship had quite literally become part of the land.",
+    "startFrame": 5105,
+    "endFrame": 5210,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The ship had quite literally become part of",
+      "the land."
+    ]
+  },
+  {
+    "id": "055",
+    "paragraph": 55,
+    "text": "More than a century passed.",
+    "startFrame": 5210,
+    "endFrame": 5266,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "More than a century passed."
+    ]
+  },
+  {
+    "id": "056",
+    "paragraph": 56,
+    "text": "The island remained.",
+    "startFrame": 5266,
+    "endFrame": 5310,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "The island remained."
+    ]
+  },
+  {
+    "id": "057",
+    "paragraph": 57,
+    "text": "But the ship beneath it was almost forgotten.",
+    "startFrame": 5310,
+    "endFrame": 5386,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "But the ship beneath it was almost",
+      "forgotten."
+    ]
+  },
+  {
+    "id": "058",
+    "paragraph": 58,
+    "text": "Then, in 1911, a local marine enthusiast named C. J. H. Snider located the remains beneath the water.",
+    "startFrame": 5386,
+    "endFrame": 5589,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Then, in 1911, a local marine enthusiast",
+      "named C. J. H. Snider located the remains",
+      "beneath the water."
+    ]
+  },
+  {
+    "id": "059",
+    "paragraph": 59,
+    "text": "Interest in the wreck grew, and in the 1920s, efforts began to uncover it.",
+    "startFrame": 5589,
+    "endFrame": 5748,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Interest in the wreck grew, and in the",
+      "1920s, efforts began to uncover it."
+    ]
+  },
+  {
+    "id": "060",
+    "paragraph": 60,
+    "text": "In 1925, the remains were rediscovered.",
+    "startFrame": 5748,
+    "endFrame": 5805,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "In 1925, the remains were rediscovered."
+    ]
+  },
+  {
+    "id": "061",
+    "paragraph": 61,
+    "text": "And three years later, the historic wooden hull was raised and placed on the island.",
+    "startFrame": 5805,
+    "endFrame": 5967,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And three years later, the historic wooden",
+      "hull was raised and placed on the island."
+    ]
+  },
+  {
+    "id": "062",
+    "paragraph": 62,
+    "text": "On August 14, 1928, exactly 114 years after the battle, the Nancy Island Museum officially opened.",
+    "startFrame": 5967,
+    "endFrame": 6158,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "On August 14, 1928, exactly 114 years after",
+      "the battle, the Nancy Island Museum",
+      "officially opened."
+    ]
+  },
+  {
+    "id": "063",
+    "paragraph": 63,
+    "text": "Today, the island is a historic site in Wasaga Beach, Ontario.",
+    "startFrame": 6158,
+    "endFrame": 6279,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Today, the island is a historic site in",
+      "Wasaga Beach, Ontario."
+    ]
+  },
+  {
+    "id": "064",
+    "paragraph": 64,
+    "text": "And the remains of the Nancy are preserved there, protected as a reminder of a remarkable chapter in the War of 1812.",
+    "startFrame": 6279,
+    "endFrame": 6508,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And the remains of the Nancy are preserved",
+      "there, protected as a reminder of a",
+      "remarkable chapter in the War of 1812."
+    ]
+  },
+  {
+    "id": "065",
+    "paragraph": 65,
+    "text": "A trading ship became a wartime supply vessel.",
+    "startFrame": 6508,
+    "endFrame": 6576,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "A trading ship became a wartime supply",
+      "vessel."
+    ]
+  },
+  {
+    "id": "066",
+    "paragraph": 66,
+    "text": "It was burned in battle.",
+    "startFrame": 6576,
+    "endFrame": 6629,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "It was burned in battle."
+    ]
+  },
+  {
+    "id": "067",
+    "paragraph": 67,
+    "text": "Buried beneath a river.",
+    "startFrame": 6629,
+    "endFrame": 6681,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Buried beneath a river."
+    ]
+  },
+  {
+    "id": "068",
+    "paragraph": 68,
+    "text": "And an island slowly formed above it.",
+    "startFrame": 6681,
+    "endFrame": 6771,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "And an island slowly formed above it."
+    ]
+  },
+  {
+    "id": "069",
+    "paragraph": 69,
+    "text": "Sometimes, a ship's final destination isn't the bottom of the ocean.",
+    "startFrame": 6771,
+    "endFrame": 6886,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Sometimes, a ship's final destination isn't",
+      "the bottom of the ocean."
+    ]
+  },
+  {
+    "id": "070",
+    "paragraph": 70,
+    "text": "Sometimes…",
+    "startFrame": 6886,
+    "endFrame": 6913,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "Sometimes…"
+    ]
+  },
+  {
+    "id": "071",
+    "paragraph": 71,
+    "text": "It's becoming part of the land itself.",
+    "startFrame": 6913,
+    "endFrame": 6982,
+    "timing": "editorial-duration-weighted/nearby-measured-quiet-window; not word alignment",
+    "captionPages": [
+      "It's becoming part of the land itself."
+    ]
+  }
+]

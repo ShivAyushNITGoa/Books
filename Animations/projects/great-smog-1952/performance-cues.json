@@ -1,0 +1,67 @@
+[
+  {
+    "beforeParagraph": 0,
+    "cue": "CALM, MYSTERIOUS",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 5,
+    "cue": "PAUSE",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 9,
+    "cue": "TRANSITION",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 17,
+    "cue": "BUILDING TENSION",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 26,
+    "cue": "PAUSE",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 27,
+    "cue": "FASTER, URGENT",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 36,
+    "cue": "LOW, SERIOUS",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 40,
+    "cue": "PAUSE",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 41,
+    "cue": "EMOTIONAL, SLOW",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 48,
+    "cue": "DRAMATIC REVEAL",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 52,
+    "cue": "PAUSE",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 54,
+    "cue": "TRANSITION, HOPEFUL",
+    "spoken": false
+  },
+  {
+    "beforeParagraph": 58,
+    "cue": "LOW, REFLECTIVE",
+    "spoken": false
+  }
+]

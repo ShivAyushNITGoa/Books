@@ -1,0 +1,20 @@
+{
+  "voiceId": "voice-03",
+  "additionalRateFactor": 1.1,
+  "effectiveRateFactor": 1.265,
+  "wav": "tunguska-VO-current-plus-1.10x-master.wav",
+  "mp3": "tunguska-VO-current-plus-1.10x.mp3",
+  "masterSHA256": "e8abd3ce4bf0032a94e5a98097a4279d668156e13c8b45a2037dcd860e827aa8",
+  "audioSHA256": "008baef05439089c248013448d67784679a1e09a384f7fa8830cb219c1c69c6f",
+  "durationSeconds": 113.856,
+  "samples": 5465088,
+  "sampleRate": 48000,
+  "channels": 2,
+  "schemaVersion": 1,
+  "kind": "active-review-audio",
+  "report": "voice-preparation-current-plus-1.10x.json",
+  "durationFrames": 3416,
+  "playerRate": 1,
+  "measuredWordAligned": false,
+  "renderAuthorized": false
+}

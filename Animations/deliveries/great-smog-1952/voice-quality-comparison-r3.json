@@ -1,0 +1,255 @@
+{
+  "kind": "great-smog-voice-processing-comparison-revision-03",
+  "technicalChecksPassed": true,
+  "perceptualRepairVerified": false,
+  "sourceOriginal": "smog-voice-original-assembled.wav",
+  "sourceSHA256": "7e8dbe5dc1d379b02bf1a467c52f073bd9fcd727a2a32ea15ce9a206aa7a8026",
+  "activeAudio": {
+    "schemaVersion": 1,
+    "kind": "active-review-audio",
+    "voiceId": "voice-03",
+    "effectiveRateFactor": 1.1,
+    "additionalRateFactor": 1.1,
+    "rateMeaning": "Same original recording, tempo=1.10 and pitch=1 in one Rubber Band pass; no compound speed-up. Lossless preview. Perceptual quality requires user comparison.",
+    "wav": "smog-VO-1.10x-quality-r3-master.wav",
+    "mp3": "smog-VO-1.10x-quality-r3.mp3",
+    "masterSHA256": "4e65c8295fd4f8c8c121fe61a756484fbab0869cfe85b856fe7cb784f0f7bde7",
+    "audioSHA256": "2be5db04ef936a1908fbdfcc4638d28dbbd25fcdaf9e5c2c88b4efdee4569c34",
+    "durationSeconds": 246.68141666666668,
+    "samples": 11840708,
+    "sampleRate": 48000,
+    "channels": 2,
+    "durationFrames": 7401,
+    "playerRate": 1,
+    "measuredWordAligned": false,
+    "renderAuthorized": false,
+    "processingRevision": 3,
+    "processingFilter": "rubberband=tempo=1.10:pitch=1:transients=mixed:detector=soft:phase=laminar:window=standard:smoothing=on:formant=preserved:pitchq=quality:channels=together",
+    "preview": {
+      "file": "smog-VO-1.10x-quality-r3.flac",
+      "sha256": "2ffcc0e2707c40f4bc8945c26c0c29f685fd0ffbc75a1e2bb13503b58abf0678",
+      "mime": "audio/flac",
+      "label": "Alternative processing \u00b7 lossless"
+    },
+    "comparison": {
+      "file": "smog-VO-1.10x.mp3",
+      "sha256": "0adc187e8aab28aa74613d5131ca66a9aa172cbf54de1064cd565c41bcc20d18",
+      "mime": "audio/mpeg",
+      "label": "Previous processing \u00b7 MP3",
+      "durationSeconds": 246.68141666666668
+    }
+  },
+  "priorAudio": {
+    "schemaVersion": 1,
+    "kind": "active-review-audio",
+    "voiceId": "voice-03",
+    "effectiveRateFactor": 1.1,
+    "additionalRateFactor": 1.1,
+    "rateMeaning": "Pitch-preserving 1.10x of this project ORIGINAL generated voice, applied once",
+    "wav": "smog-VO-1.10x-master.wav",
+    "mp3": "smog-VO-1.10x.mp3",
+    "masterSHA256": "96c15ed5d54e31958a473aecc0fc6c83c80d6b4902336a443e475914ab0e8058",
+    "audioSHA256": "0adc187e8aab28aa74613d5131ca66a9aa172cbf54de1064cd565c41bcc20d18",
+    "durationSeconds": 246.68141666666668,
+    "samples": 11840708,
+    "sampleRate": 48000,
+    "channels": 2,
+    "durationFrames": 7401,
+    "playerRate": 1,
+    "measuredWordAligned": false,
+    "renderAuthorized": false
+  },
+  "sameOriginalVoiceRecording": true,
+  "scriptUnchanged": true,
+  "rateFromOriginal": 1.1,
+  "pitchScale": 1,
+  "appliedFromOriginalOnce": true,
+  "newSpeechGenerated": false,
+  "newModelDownload": false,
+  "noDenoisingEQCompressionOrLimiter": true,
+  "sampleRate": 48000,
+  "channels": 2,
+  "samples": 11840708,
+  "untrimmedSamples": 11834164,
+  "terminalSilenceTrimSamples": 0,
+  "terminalSilencePadSamples": 6544,
+  "removedTailPeak": 0,
+  "samplePeak": 0.63397216796875,
+  "clippedSamples": 0,
+  "allFilesFullDecodePassed": true,
+  "losslessFLACPCMMatchesMaster": true,
+  "inputLoudness": {
+    "input_i": "-20.83",
+    "input_tp": "-3.96",
+    "input_lra": "4.00",
+    "input_thresh": "-31.34",
+    "output_i": "-14.36",
+    "output_tp": "-1.50",
+    "output_lra": "4.10",
+    "output_thresh": "-24.89",
+    "normalization_type": "dynamic",
+    "target_offset": "0.36"
+  },
+  "envelopeTimingDiagnostic": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 10.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9311348638345304
+    },
+    {
+      "startSeconds": 10.0,
+      "endSeconds": 20.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.931674406082556
+    },
+    {
+      "startSeconds": 20.0,
+      "endSeconds": 30.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9284458045930595
+    },
+    {
+      "startSeconds": 30.0,
+      "endSeconds": 40.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9248873906769257
+    },
+    {
+      "startSeconds": 40.0,
+      "endSeconds": 50.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.928047320110569
+    },
+    {
+      "startSeconds": 50.0,
+      "endSeconds": 60.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9117627775916092
+    },
+    {
+      "startSeconds": 60.0,
+      "endSeconds": 70.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9276895578947558
+    },
+    {
+      "startSeconds": 70.0,
+      "endSeconds": 80.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9260746129509065
+    },
+    {
+      "startSeconds": 80.0,
+      "endSeconds": 90.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9189481181368081
+    },
+    {
+      "startSeconds": 90.0,
+      "endSeconds": 100.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9286371802960305
+    },
+    {
+      "startSeconds": 100.0,
+      "endSeconds": 110.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9275661400893325
+    },
+    {
+      "startSeconds": 110.0,
+      "endSeconds": 120.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9202149135160466
+    },
+    {
+      "startSeconds": 120.0,
+      "endSeconds": 130.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9366431300404386
+    },
+    {
+      "startSeconds": 130.0,
+      "endSeconds": 140.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9159075773631197
+    },
+    {
+      "startSeconds": 140.0,
+      "endSeconds": 150.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9460512101323295
+    },
+    {
+      "startSeconds": 150.0,
+      "endSeconds": 160.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9359857899256003
+    },
+    {
+      "startSeconds": 160.0,
+      "endSeconds": 170.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9530368970225453
+    },
+    {
+      "startSeconds": 170.0,
+      "endSeconds": 180.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9167415638272731
+    },
+    {
+      "startSeconds": 180.0,
+      "endSeconds": 190.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9443482577108409
+    },
+    {
+      "startSeconds": 190.0,
+      "endSeconds": 200.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9027107097099812
+    },
+    {
+      "startSeconds": 200.0,
+      "endSeconds": 210.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.8969952649460131
+    },
+    {
+      "startSeconds": 210.0,
+      "endSeconds": 220.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9464678965450444
+    },
+    {
+      "startSeconds": 220.0,
+      "endSeconds": 230.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9260671290939644
+    },
+    {
+      "startSeconds": 230.0,
+      "endSeconds": 240.0,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9310785236355723
+    },
+    {
+      "startSeconds": 240.0,
+      "endSeconds": 246.68,
+      "bestEnvelopeLagSeconds": 0.0,
+      "correlation": 0.9078706422328069
+    }
+  ],
+  "maxEnvelopeLagSeconds": 0.0,
+  "durationAndShotBoundariesPreserved": true,
+  "humanListeningAccepted": false,
+  "limits": [
+    "Alternative processing may reduce some time-stretch/codec artifacts but cannot repair poor pronunciation or inconsistent timbre already present in generated speech. No quality improvement is certified by signal metrics.",
+    "Envelope correlation is a coarse timing diagnostic, not recognized words, phoneme alignment or listening acceptance.",
+    "Upsampling to 48kHz does not restore frequencies absent from the original 24kHz generated voice."
+  ],
+  "intermediateUntrimmedSHA256": "61114256fbb99f95c2c4a1c07e6da9d9ece74f07e47248585cbf852f60701b09",
+  "intermediateUntrimmedRemovedAfterValidation": true
+}

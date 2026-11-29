@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "Direction-document browser check, not camera rendering/film approval",
+  "desktop": {
+    "shots": 28,
+    "panels": 28,
+    "sequences": 12,
+    "overflow": false,
+    "links": true
+  },
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  "guideToggleWorks": true,
+  "browserErrors": [],
+  "externalNetworkRequests": [],
+  "compositionStudiesCaptured": 28,
+  "humanApproved": false
+}

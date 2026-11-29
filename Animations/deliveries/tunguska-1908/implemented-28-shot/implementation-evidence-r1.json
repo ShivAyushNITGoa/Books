@@ -1,0 +1,38 @@
+{
+  "kind": "implemented-28-shot-visual-blocking-evidence",
+  "renderSourceSHA256": {
+    "film.js": "90e80c34a43676c1c4179a4a25bda58a904d409a1767231545d872855fa2f056",
+    "direction-math.js": "fd79f40c04c87c9ccdbda26225c7e9871556a62f51c3679da820b505512f0154",
+    "shot-plan.js": "b4cd07419bd0a827b4d825b3f4a5a5120ee4bbd2728cff3a0694690823700c53",
+    "project.json": "aa6d52f33c0027841f7d74f73d2b9090ffda691e9c656aac97b82972f8889259",
+    "index.html": "3f621c9244f6e9cbb98f4d304ab8866024307e5390803404c5770d10201f2a86"
+  },
+  "scriptSHA256": "c4badc520f07451798dbe97ff69f710da4b60fdf43eb84ef4c96fbff1477797f",
+  "allFrameInspection": {
+    "passed": true,
+    "frames": 3758,
+    "warningFrames": 0,
+    "warningOccurrences": 0,
+    "sameBrowserSeekStateAndPixels": true
+  },
+  "boundaryCaptures": 84,
+  "all28MidpointSeekPixelsEqual": true,
+  "maxShapesPerFrame": 259,
+  "projectUnitTestsPassed": 7,
+  "toolkitJSUnitTestsPassed": 110,
+  "toolkitPythonUnitTestsPassed": 54,
+  "toolkitCheckPassed": true,
+  "wordTiming": "absent; blocking is explicitly estimated",
+  "encodedVideoCreated": false,
+  "humanApproved": false,
+  "voice": {
+    "tunguska-VO-1.15x.mp3": {
+      "unchanged": true,
+      "sha256": "3feac7f05d3181086128c0ffdd9ca7a097b3ae4b0ac1126f34d8f3dd2e8b4baa"
+    },
+    "tunguska-VO-1.15x-master.wav": {
+      "unchanged": true,
+      "sha256": "c2d4668ab900f1d6a1ca658d280e26d7d9aa7e7fedf806da922bd99e8f34eb4c"
+    }
+  }
+}

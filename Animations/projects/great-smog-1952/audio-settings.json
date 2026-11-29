@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "active-review-audio",
+  "voiceId": "voice-03",
+  "effectiveRateFactor": 1.1,
+  "additionalRateFactor": 1.1,
+  "rateMeaning": "Pitch-preserving 1.10x of this project ORIGINAL generated voice, applied once",
+  "wav": "smog-VO-1.10x-master.wav",
+  "mp3": "smog-VO-1.10x.mp3",
+  "masterSHA256": "96c15ed5d54e31958a473aecc0fc6c83c80d6b4902336a443e475914ab0e8058",
+  "audioSHA256": "0adc187e8aab28aa74613d5131ca66a9aa172cbf54de1064cd565c41bcc20d18",
+  "durationSeconds": 246.68141666666668,
+  "samples": 11840708,
+  "sampleRate": 48000,
+  "channels": 2,
+  "durationFrames": 7401,
+  "playerRate": 1,
+  "measuredWordAligned": false,
+  "renderAuthorized": false
+}

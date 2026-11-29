@@ -1,0 +1,128 @@
+{
+  "kind": "great-pneumatic-full-voice-preparation",
+  "syntheticSpeech": true,
+  "voiceId": "voice-09",
+  "samePreviouslySelectedVoice": true,
+  "scriptSHA256": "88f9e73dc00d3382969979886912e92374b77ad1a7aa6dee2c74817556578a4a",
+  "scriptStageDirectionsSpoken": false,
+  "paragraphs": 34,
+  "parts": [
+    {
+      "path": "voice09-original-01.wav",
+      "sha256": "1524cd851b39a316a9df350bc603f3e61ba8f102d4428f565b39dd1902a0531a",
+      "samples": 1735335,
+      "durationSeconds": 39.35,
+      "assemblyStartSample": 0,
+      "assemblyStartSeconds": 0.0,
+      "scriptIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "text": "Imagine dropping a letter into a pipe\u2026\n\n\u2026and having it disappear underground, travel beneath an entire city, and pop out at another post office.\n\nNo delivery boy. No bicycle. No traffic.\n\nJust a letter getting launched through a tunnel like it has somewhere VERY important to be.\n\nAnd believe it or not, this wasn't science fiction.\n\nSome of the world's biggest cities actually did this.\n\nIt was called the pneumatic mail system.\n\nAnd the idea was surprisingly simple.\n\nCities like London, Paris and New York built networks of underground tubes connecting post offices and sorting stations.\n\nWorkers placed letters inside small metal containers called carriers.\n\nThen, using compressed air, they sent those containers racing through the pipes."
+    },
+    {
+      "path": "voice09-original-02.wav",
+      "sha256": "9cba075a43a020b25bfc039989ae50ee5fc3072a2a25cae0ba8e76800bb8a5e7",
+      "samples": 1707111,
+      "durationSeconds": 38.71,
+      "assemblyStartSample": 1753857,
+      "assemblyStartSeconds": 39.77,
+      "scriptIndices": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "text": "One moment, your letter was sitting in a post office\u2026\n\nThe next, it was shooting through the darkness beneath the streets!\n\nAnd why go to all this trouble?\n\nBecause cities were growing, streets were crowded, and urgent messages couldn't always wait for ordinary delivery.\n\nSo engineers came up with a rather unusual solution:\n\nIf the streets were too slow, why not use the underground?\n\nParis took the idea especially far.\n\nIts pneumatic network eventually stretched for hundreds of kilometres, connecting stations across the city.\n\nA carrier would arrive, workers would remove the letters, sort them, and send them onward through another tube.\n\nIt was basically an underground messaging network.\n\nExcept there was no Wi-Fi, no screen\u2026\n\n\u2026and your inbox was a metal cylinder flying through a pipe."
+    },
+    {
+      "path": "voice09-original-03.wav",
+      "sha256": "91ba90b6d1a0f18decae3bd7a2e870b0d0248f26b5344696b18e865843785bd7",
+      "samples": 1664775,
+      "durationSeconds": 37.75,
+      "assemblyStartSample": 3479490,
+      "assemblyStartSeconds": 78.9,
+      "scriptIndices": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "text": "Of course, it wasn't perfect.\n\nCarriers could get stuck. Pipes needed repairs. And the whole operation depended on powerful air systems.\n\nSo, occasionally, your urgent letter might have had a little underground adventure of its own.\n\nBut the system worked well enough to serve major cities for decades.\n\nEventually, motor vehicles, improved postal services and modern communication made these networks less practical.\n\nOne by one, they disappeared.\n\nToday, we send messages across the world with a single tap.\n\nBut more than a century ago, engineers had already found a way to send messages almost instantly across a city.\n\nThey just needed a few kilometres of pipes\u2026\n\nA lot of compressed air\u2026\n\nAnd a very determined letter."
+    }
+  ],
+  "joinSilenceSecondsOriginal": 0.42,
+  "originalAssembly": {
+    "path": "pneumatic-voice09-original-assembled.wav",
+    "sha256": "92aa743618735a77834c777f0d78fb5de7309af4ad750eda0ec520644c48a196",
+    "samples": 5144265,
+    "sampleRate": 44100,
+    "durationSeconds": 116.65
+  },
+  "retime": {
+    "filter": "atempo=1.10",
+    "appliedFromOriginalOnce": true,
+    "pitchPreserving": true
+  },
+  "activeAudio": {
+    "schemaVersion": 1,
+    "kind": "active-review-audio",
+    "voiceId": "voice-09",
+    "effectiveRateFactor": 1.1,
+    "additionalRateFactor": 1.1,
+    "rateMeaning": "Pitch-preserving 1.10x of this project ORIGINAL generated voice, applied once",
+    "wav": "pneumatic-VO-1.10x-master.wav",
+    "mp3": "pneumatic-VO-1.10x.mp3",
+    "masterSHA256": "0f8491319ebd60e04a5c68a59843eed1d2860d2ff0794fe0c6745991736b92b6",
+    "audioSHA256": "df328aafbdf5e6747a9e10923cfe9f8e017e9aea418f8749f378d626e60b704d",
+    "durationSeconds": 106.033125,
+    "samples": 5089590,
+    "sampleRate": 48000,
+    "channels": 2,
+    "durationFrames": 3181,
+    "playerRate": 1,
+    "measuredWordAligned": false,
+    "renderAuthorized": false
+  },
+  "actualInputLoudness": {
+    "input_i": "-19.15",
+    "input_tp": "-4.51",
+    "input_lra": "2.20",
+    "input_thresh": "-29.62",
+    "output_i": "-14.93",
+    "output_tp": "-1.50",
+    "output_lra": "2.00",
+    "output_thresh": "-25.41",
+    "normalization_type": "dynamic",
+    "target_offset": "0.93"
+  },
+  "allFilesFullDecodePassed": true,
+  "newModelDownload": false,
+  "humanListeningAccepted": false,
+  "measuredWordAligned": false,
+  "videoEncoded": false
+}

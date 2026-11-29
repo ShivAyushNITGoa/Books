@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "kind": "original-procedural-preview-sound-effects",
+  "sampleRate": 24000,
+  "assets": {
+    "wind": {
+      "url": "review/timing/sfx/wind.wav",
+      "sha256": "9dc038e60c7dd4412e5418a0588617362fa20c9efc1ba41e0ef33973efd823df",
+      "durationSeconds": 4.8,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.85,
+      "rms": 0.1256678774169482
+    },
+    "pass": {
+      "url": "review/timing/sfx/pass.wav",
+      "sha256": "a3f9148a01842ad99fa492c9a7909107e2d7ae4866c3f9039b29db1d2e5b9e7c",
+      "durationSeconds": 3.1,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.85,
+      "rms": 0.11753649455062237
+    },
+    "boom": {
+      "url": "review/timing/sfx/boom.wav",
+      "sha256": "5442c4f19e739936bfb3a7c21f904ec8d62a6bc6436d6d4d2c260b2deb5b0d2e",
+      "durationSeconds": 2.7,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.85,
+      "rms": 0.08601979360282966
+    },
+    "rumble": {
+      "url": "review/timing/sfx/rumble.wav",
+      "sha256": "91316da59f1d301f016b890c9f532ba21946606a8685ac2d1de2c8f9845f10f3",
+      "durationSeconds": 2.3,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.85,
+      "rms": 0.12242003171480022
+    },
+    "wood": {
+      "url": "review/timing/sfx/wood.wav",
+      "sha256": "5c2f20c6d7ac09907c85107cdb436debdf24c27efb769c5277c63c3285fda2c4",
+      "durationSeconds": 1.8,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.85,
+      "rms": 0.06771720224997242
+    },
+    "glass": {
+      "url": "review/timing/sfx/glass.wav",
+      "sha256": "189c7918117943f0e8a728b98c62b4a8245792f17bec58c7943bdd595521c3df",
+      "durationSeconds": 1.35,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.85,
+      "rms": 0.08839202225479588
+    },
+    "paper": {
+      "url": "review/timing/sfx/paper.wav",
+      "sha256": "66c00a13dc9fa0b9faf3918278003370ceda8658527c9e717e43e1c661f9c240",
+      "durationSeconds": 0.75,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.85,
+      "rms": 0.1103754489461966
+    },
+    "fracture": {
+      "url": "review/timing/sfx/fracture.wav",
+      "sha256": "e47cf0850751007b3a05fcc0f28594ec40e80e20d1be8bf053ce693244549f23",
+      "durationSeconds": 2.4,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.85,
+      "rms": 0.12057355724831938
+    }
+  },
+  "events": [
+    {
+      "id": "forest-air-opening",
+      "asset": "wind",
+      "shot": "01a",
+      "progress": 0,
+      "gainDb": -34
+    },
+    {
+      "id": "opening-fireball",
+      "asset": "pass",
+      "shot": "01a",
+      "progress": 0.16,
+      "gainDb": -24
+    },
+    {
+      "id": "opening-airburst",
+      "asset": "boom",
+      "shot": "01b",
+      "progress": 0.2,
+      "gainDb": -23
+    },
+    {
+      "id": "opening-timber",
+      "asset": "wood",
+      "shot": "01b",
+      "progress": 0.4,
+      "gainDb": -27
+    },
+    {
+      "id": "witness-air",
+      "asset": "wind",
+      "shot": "04a",
+      "progress": 0,
+      "gainDb": -36
+    },
+    {
+      "id": "witness-fireball",
+      "asset": "pass",
+      "shot": "04a",
+      "progress": 0.13,
+      "gainDb": -27
+    },
+    {
+      "id": "explosion-after-flash",
+      "asset": "boom",
+      "shot": "04c",
+      "progress": 0.02,
+      "gainDb": -24
+    },
+    {
+      "id": "ground-vibration",
+      "asset": "rumble",
+      "shot": "05a",
+      "progress": 0.03,
+      "gainDb": -27
+    },
+    {
+      "id": "remote-glass-crack",
+      "asset": "glass",
+      "shot": "05b",
+      "progress": 0.07,
+      "gainDb": -26
+    },
+    {
+      "id": "forest-pressure-front",
+      "asset": "pass",
+      "shot": "05c",
+      "progress": 0.07,
+      "gainDb": -28
+    },
+    {
+      "id": "forest-timber-breaks",
+      "asset": "wood",
+      "shot": "05c",
+      "progress": 0.32,
+      "gainDb": -26
+    },
+    {
+      "id": "investigation-page",
+      "asset": "paper",
+      "shot": "06a",
+      "progress": 0.03,
+      "gainDb": -33
+    },
+    {
+      "id": "standing-forest-air",
+      "asset": "wind",
+      "shot": "07a",
+      "progress": 0,
+      "gainDb": -37
+    },
+    {
+      "id": "search-notebook",
+      "asset": "paper",
+      "shot": "08a",
+      "progress": 0.03,
+      "gainDb": -34
+    },
+    {
+      "id": "entry-air-rush",
+      "asset": "pass",
+      "shot": "09b",
+      "progress": 0.15,
+      "gainDb": -29
+    },
+    {
+      "id": "aloft-fracture",
+      "asset": "fracture",
+      "shot": "09c",
+      "progress": 0.21,
+      "gainDb": -28
+    },
+    {
+      "id": "aloft-pressure-release",
+      "asset": "boom",
+      "shot": "09d",
+      "progress": 0.03,
+      "gainDb": -25
+    },
+    {
+      "id": "distant-timber-response",
+      "asset": "wood",
+      "shot": "09d",
+      "progress": 0.43,
+      "gainDb": -30
+    }
+  ],
+  "defaultLevel": 0.65,
+  "defaultEnabled": true,
+  "voiceUnmodified": true,
+  "noMusic": true,
+  "historicalRecording": false,
+  "rights": "Original locally synthesized noise/oscillator effects; no downloaded samples, models or third-party recordings.",
+  "mixIntent": "Restrained narrative sound design, not a scientific propagation model. No second destruction event over the hypothetical city. Effects follow scene-local progress, with real-second tails, and stop on pause/seek.",
+  "renderAuthorized": false,
+  "humanListeningAccepted": false
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "user-supplied-script",
+  "title": "THE SHIP THAT BECAME AN ISLAND",
+  "source": "script-source.md",
+  "sourceSHA256": "e6cb9c49e6638cdddc56b6d351d7f7bedb0c58a97bfe5eed8daeeff9337abbeb",
+  "spokenScriptSHA256": "2ecc6963a727217a502df9cdc3a9c46d17f146aed72a525db5a5f29566ff7463",
+  "paragraphs": 71,
+  "words": 649,
+  "performanceCues": [
+    {
+      "beforeParagraph": 1,
+      "cue": "CURIOUS, PLAYFUL",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 8,
+      "cue": "PAUSE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 8,
+      "cue": "STORYTELLING",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 17,
+      "cue": "PAUSE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 17,
+      "cue": "BUILDING TENSION",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 28,
+      "cue": "PAUSE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 28,
+      "cue": "DRAMATIC",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 37,
+      "cue": "PAUSE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 37,
+      "cue": "CURIOUS",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 48,
+      "cue": "PAUSE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 48,
+      "cue": "LOWER, MYSTERIOUS",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 55,
+      "cue": "PAUSE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 55,
+      "cue": "REVEAL",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 63,
+      "cue": "PAUSE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 63,
+      "cue": "WARM, REFLECTIVE",
+      "spoken": false
+    },
+    {
+      "beforeParagraph": 69,
+      "cue": "FINAL BEAT",
+      "spoken": false
+    }
+  ],
+  "titleSpoken": false,
+  "performanceCuesSpoken": false,
+  "wordingEdited": false,
+  "formattingOnly": "Markdown emphasis removed from spoken paragraphs; Unicode ellipses retained.",
+  "measuredWordAligned": false
+}

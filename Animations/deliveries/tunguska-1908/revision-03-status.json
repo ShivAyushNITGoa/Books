@@ -1,0 +1,370 @@
+{
+  "kind": "revision-03-material-detail-and-current-audio-additional-speed",
+  "revision": 3,
+  "readyForLiveReview": true,
+  "readyForNarratedRender": false,
+  "renderAuthorized": false,
+  "renderingOnHold": true,
+  "notifyUserBeforeRendering": true,
+  "videoEncodingInvoked": false,
+  "videoFilesCreated": 0,
+  "measuredWordAligned": false,
+  "humanApproved": false,
+  "renderBinding": "ff59bfe81a4c614e0074030a15b9364590378398ec44af9acc4a9402469c2b15",
+  "renderSourceSHA256": {
+    "film.js": "97d26a1bb6dbc2cbb716fdef743202092d23dcb76ac467c05eb99abeeaa58a8a",
+    "direction-math.js": "fd79f40c04c87c9ccdbda26225c7e9871556a62f51c3679da820b505512f0154",
+    "shot-plan.js": "833318117ed9187063000983525e3370b147b2265e3dab5ed215707755c14b97",
+    "project.json": "afe94c41a4c69a8ffeb1a482a1206279057a9f5d3f40ecd937bd65f99055e357",
+    "script.json": "c4badc520f07451798dbe97ff69f710da4b60fdf43eb84ef4c96fbff1477797f",
+    "editorial-cues.json": "6e20cfc4aa5a85f7631224fe8b082592e810be7776199ee6e42fe3c815166183",
+    "audio-settings.json": "d28a88ab6a596253cd4586e44fc33c99d4ab784dc4acceeeb6643c40ec1b1a39"
+  },
+  "audio": {
+    "voiceId": "voice-03",
+    "additionalRateFactor": 1.1,
+    "effectiveRateFactor": 1.265,
+    "wav": "tunguska-VO-current-plus-1.10x-master.wav",
+    "mp3": "tunguska-VO-current-plus-1.10x.mp3",
+    "masterSHA256": "e8abd3ce4bf0032a94e5a98097a4279d668156e13c8b45a2037dcd860e827aa8",
+    "audioSHA256": "008baef05439089c248013448d67784679a1e09a384f7fa8830cb219c1c69c6f",
+    "durationSeconds": 113.856,
+    "samples": 5465088,
+    "sampleRate": 48000,
+    "channels": 2,
+    "schemaVersion": 1,
+    "kind": "active-review-audio",
+    "report": "voice-preparation-current-plus-1.10x.json",
+    "durationFrames": 3416,
+    "playerRate": 1,
+    "measuredWordAligned": false,
+    "renderAuthorized": false
+  },
+  "previousAudioFilesPreservedAndHashVerified": true,
+  "pauseObservations": {
+    "kind": "measured-amplitude-pauses-not-words",
+    "audioSHA256": "e8abd3ce4bf0032a94e5a98097a4279d668156e13c8b45a2037dcd860e827aa8",
+    "rmsWindowSeconds": 0.01,
+    "rmsQuietThreshold": 0.008,
+    "minimumQuietSeconds": 0.14,
+    "quietIntervals": [
+      [
+        0.0,
+        0.37
+      ],
+      [
+        0.94,
+        1.13
+      ],
+      [
+        4.35,
+        4.62
+      ],
+      [
+        6.67,
+        7.28
+      ],
+      [
+        8.39,
+        8.96
+      ],
+      [
+        10.22,
+        10.62
+      ],
+      [
+        11.77,
+        12.11
+      ],
+      [
+        14.12,
+        14.75
+      ],
+      [
+        16.67,
+        17.01
+      ],
+      [
+        17.96,
+        18.89
+      ],
+      [
+        21.06,
+        21.58
+      ],
+      [
+        26.18,
+        26.5
+      ],
+      [
+        29.06,
+        29.55
+      ],
+      [
+        29.81,
+        30.03
+      ],
+      [
+        31.45,
+        32.2
+      ],
+      [
+        33.22,
+        33.54
+      ],
+      [
+        35.88,
+        36.15
+      ],
+      [
+        38.46,
+        39.22
+      ],
+      [
+        41.12,
+        41.38
+      ],
+      [
+        42.14,
+        42.33
+      ],
+      [
+        43.08,
+        43.73
+      ],
+      [
+        47.43,
+        47.76
+      ],
+      [
+        49.87,
+        50.74
+      ],
+      [
+        51.59,
+        51.91
+      ],
+      [
+        53.61,
+        54.24
+      ],
+      [
+        55.82,
+        56.27
+      ],
+      [
+        58.69,
+        59.5
+      ],
+      [
+        60.41,
+        60.62
+      ],
+      [
+        61.73,
+        62.35
+      ],
+      [
+        63.41,
+        64.25
+      ],
+      [
+        66.54,
+        67.23
+      ],
+      [
+        67.53,
+        68.23
+      ],
+      [
+        69.37,
+        70.09
+      ],
+      [
+        70.43,
+        71.13
+      ],
+      [
+        72.37,
+        72.53
+      ],
+      [
+        73.94,
+        74.89
+      ],
+      [
+        77.42,
+        78.29
+      ],
+      [
+        80.07,
+        80.36
+      ],
+      [
+        81.26,
+        81.61
+      ],
+      [
+        84.98,
+        85.77
+      ],
+      [
+        89.58,
+        90.38
+      ],
+      [
+        94.02,
+        94.69
+      ],
+      [
+        96.85,
+        97.34
+      ],
+      [
+        98.46,
+        98.98
+      ],
+      [
+        102.89,
+        103.24
+      ],
+      [
+        107.27,
+        107.7
+      ],
+      [
+        111.22,
+        111.88
+      ],
+      [
+        112.82,
+        112.97
+      ],
+      [
+        113.62,
+        113.856
+      ]
+    ],
+    "selectedPauseAssociations": 27,
+    "scriptPhraseAssociation": "editorial inference; unverified by speech recognition or human listening",
+    "visualLeadSeconds": 0.12,
+    "measuredWordAligned": false,
+    "humanApproved": false
+  },
+  "projectTestsPassed": 16,
+  "toolkitCheckPassed": true,
+  "allFrameInspection": {
+    "passed": true,
+    "frames": 3416,
+    "warningFrames": 0,
+    "failures": 0,
+    "report": "../../../projects/tunguska-1908/review/timing/all-frame-inspection-r3.json"
+  },
+  "maximumShapes": 445,
+  "shapeBudget": 500,
+  "browserReview": {
+    "passed": true,
+    "kind": "pre-render-listening-workspace-browser-check",
+    "shots": 28,
+    "actualMP3Decode": {
+      "duration": 113.85598639455782,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.1023397294750425,
+      "sampledPeak": 0.8167288303375244
+    },
+    "sourceAudioSHA256": "008baef05439089c248013448d67784679a1e09a384f7fa8830cb219c1c69c6f",
+    "effectiveRate": 1.265,
+    "additionalRate": 1.1,
+    "durationSeconds": 113.856,
+    "durationFrames": 3416,
+    "renderBinding": "ff59bfe81a4c614e0074030a15b9364590378398ec44af9acc4a9402469c2b15",
+    "noAutoplay": true,
+    "audioClockAdvances": true,
+    "visualClockFollowsAudio": true,
+    "playbackPerformance": {
+      "paintedFrames": 12,
+      "duplicatePaintsAvoided": 17,
+      "lastPaintMs": 5.900000002235174,
+      "maxPaintMs": 15.900000002235174
+    },
+    "playerRateOne": true,
+    "secondSpeedupPrevented": true,
+    "markDraftAndPersist": true,
+    "invalidCueRejected": true,
+    "mismatchedSourceImportRejected": true,
+    "downloadIsUnapprovedDraft": true,
+    "resetAndUndo": true,
+    "terminalFrameReachable": true,
+    "mobileOverflow": false,
+    "externalRequests": [],
+    "writeRequests": [],
+    "browserErrors": [],
+    "videoEncodingInvoked": false,
+    "humanListeningAccepted": false,
+    "measuredWordAligned": false,
+    "humanApproved": false
+  },
+  "realTimePlaythrough": {
+    "passed": true,
+    "kind": "real-time-pre-render-VO-playthrough",
+    "wallSeconds": 113.992,
+    "voiceDurationSeconds": 113.856,
+    "effectiveRate": 1.265,
+    "additionalRate": 1.1,
+    "playerRate": 1,
+    "shotsVisited": [
+      "01a",
+      "01b",
+      "02a",
+      "02b",
+      "02c",
+      "03a",
+      "04a",
+      "04b",
+      "04c",
+      "05a",
+      "05b",
+      "05c",
+      "06a",
+      "06b",
+      "07a",
+      "07b",
+      "08a",
+      "08b",
+      "08c",
+      "09a",
+      "09b",
+      "09c",
+      "09d",
+      "10a",
+      "11a",
+      "11b",
+      "12a",
+      "12b"
+    ],
+    "canvasDrawCalls": 3415,
+    "playerPerformance": {
+      "paintedFrames": 3416,
+      "duplicatePaintsAvoided": 3418,
+      "lastPaintMs": 2.300000000745058,
+      "maxPaintMs": 31.600000001490116
+    },
+    "maxAudioToCanvasMappingErrorSeconds": 0,
+    "maxDrawGapMs": 44.899999998509884,
+    "lastCanvasFrame": 3415,
+    "audioEndedNormally": true,
+    "muted": false,
+    "volume": 0.85,
+    "browserErrors": [],
+    "videoEncodingInvoked": false,
+    "measuredWordAligned": false,
+    "humanListeningAccepted": false,
+    "humanApproved": false,
+    "limits": "Real HTML audio decode/playback and audio-clock-to-Canvas mapping only. Browser frame display can skip under load. Correctness of provisional phrase timing, intelligibility, facts and creative quality still require human listening/review."
+  },
+  "runtimeCaptures": 84,
+  "all28MidpointSeekPixelsEqual": true,
+  "detailNotes": "../../docs/productions/tunguska-1908/revision-03.md",
+  "limits": "Pause-to-phrase associations are editorial estimates, not measured words. Technical checks are not human listening, factual/rights or creative approval."
+}

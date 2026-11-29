@@ -1,0 +1,109 @@
+{
+  "kind": "pneumatic-mail-continuous-world-revision-05-live-review",
+  "revision": 5,
+  "visualRevision": 5,
+  "visualTreatment": "three-webgl-continuous-city",
+  "sourceBinding": "95063af036a38b460e407c4d609b623e7b3cbbebaa0f64b6ceb9ff88249af468",
+  "validationState": "complete: all source-bound gates passed",
+  "projectTestsPassed": 38,
+  "newContinuousWorldTestsPassed": 9,
+  "toolkitNodeTestsPassed": 110,
+  "completeToolkitCheckPassed": true,
+  "worldCount": 1,
+  "persistentWorld": true,
+  "cameraTracks": 1,
+  "beatCount": 48,
+  "voice": "voice-09",
+  "audioSHA256": "df328aafbdf5e6747a9e10923cfe9f8e017e9aea418f8749f378d626e60b704d",
+  "audioRateFromOriginal": 1.1,
+  "playerRate": 1,
+  "audioSeconds": 106.033125,
+  "frames": 3181,
+  "width": 540,
+  "height": 960,
+  "timelineFPS": 30,
+  "soundEffectEvents": 28,
+  "fullScriptParagraphs": 34,
+  "videoEncoded": false,
+  "renderAuthorized": false,
+  "humanApproved": false,
+  "humanListeningAccepted": false,
+  "measuredWordAligned": false,
+  "previewURL": "https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?visual=continuous-r5",
+  "implementationRecord": "../../docs/productions/pneumatic-mail/CONTINUOUS-WORLD-R05.md",
+  "limits": [
+    "Illustrative sectional city and exhibit context, not surveyed historical geography.",
+    "Closed bends/risers and architecture can naturally occlude subjects.",
+    "Software Auto plays at 270x480; paused/captured picture is 540x960; native 30fps/hardware presentation not certified.",
+    "Software-browser full run submitted about 6.18 pictures/s; not a native 30fps or hardware-GPU presentation certificate.",
+    "240 rasters are samples, not all-frame encoded image QA.",
+    "Spatial gates do not certify complete carrier/elbow rigid-body collision, every occlusion, editorial phrase matching or human aesthetic/listening approval."
+  ],
+  "reportSHA256": {
+    "scene-inspection.json": "863a121333522cf9bd1690ff2c74ec4307b9caca8bade5da3de75c4586ca9aab",
+    "browser-check.json": "c4d65cf92c50938342f8c2f1f9410031476f040a807331d669ee17079327d518",
+    "sfx-browser-check.json": "46a3cb68ef45f87fea0a342e42d4a500297f757b776eef97584a343c255f5628",
+    "presentation-check.json": "17e79db432e1e1b36e1552044481fcf8fbf9ca7c8f0caa5e83be4b512b5cd839",
+    "playthrough-check.json": "fce6494589fa6a2d09c34bb8493cceadc890682409f3651b0b4b4f8f10545636",
+    "sfx-mix-check.json": "84ded0d927ce523b8707d08b3f18cd95d86fd72bdc65296a63220a2908e30079"
+  },
+  "masterSHA256": "0f8491319ebd60e04a5c68a59843eed1d2860d2ff0794fe0c6745991736b92b6",
+  "spatialAudit": {
+    "frames": 3181,
+    "warningFrames": 0,
+    "failureFrames": 0,
+    "scope": "Persistent root, finite transforms, supported feet, IK contacts, camera obstacle clearance, exact mechanism linkage and nonempty frustum; five native rasters per beat (not full encoded QA). Whole-city bounds intentionally do not fit a portrait view."
+  },
+  "nativeRasterCaptures": 240,
+  "pixelDeterministicSeeks": 48,
+  "worldRootPersistent": true,
+  "worldRootCount": 1,
+  "geometryVisibilityChangesForCamera": false,
+  "worldCuts": 0,
+  "sameTrackedCarrierAndEnvelope": true,
+  "preservedByteIdentically": [
+    "project.json",
+    "script.json",
+    "audio-settings.json",
+    "sfx-plan.json",
+    "selected voice09 master WAV and MP3"
+  ],
+  "beatBoundariesUnchanged": true,
+  "protectedReferenceUnchanged": "Animation/projects/carrington-event",
+  "fullPlayback": {
+    "wallSeconds": 106.396,
+    "pictureSubmissions": 657,
+    "averagePictureSubmissionsPerSecond": 6.17504417459303,
+    "maxDrawGapMs": 873.1999999955297,
+    "all48BeatsVisited": true,
+    "sampledSFXWindowsVisited": 28,
+    "all28ScheduledSFXCompleted": true,
+    "resyncs": 1,
+    "browserErrors": [],
+    "maxSampledFrameRequestMappingErrorSeconds": 0,
+    "GPUDisplayedFrameRateMeasured": false
+  },
+  "presentation": {
+    "directWebGL": true,
+    "livePictureReadbackCopies": 0,
+    "softwareAutoPlaybackDimensions": [
+      270,
+      480
+    ],
+    "nativePausedAndCaptureDimensions": [
+      540,
+      960
+    ],
+    "qualityControlsPassed": true,
+    "desktopMobileHUDAlignmentPassed": true,
+    "contextLossStopsAudioAndReportsError": true
+  },
+  "audioDiagnostic": {
+    "samplePeak": 0.601412626000498,
+    "clippedSamples": 0,
+    "noAudioMixFileWritten": true
+  },
+  "livePreviewProcess": "pneumatic-mail-continuous-detail-454ba675",
+  "rollback": "projects/pneumatic-mail/review/revision-04/",
+  "testScope": "38 project tests = 9 active continuous-world tests + 29 existing/explicitly archived component and production tests; complete toolkit check includes 110 Node tests."
+}

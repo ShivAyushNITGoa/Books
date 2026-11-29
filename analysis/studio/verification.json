@@ -1,0 +1,24 @@
+{
+  "coverage": {
+    "passed": true,
+    "upstreamBlobs": 65,
+    "fetchedFiles": 64,
+    "ledgerFiles": 64,
+    "excludedMedia": 1,
+    "errors": []
+  },
+  "syntax": {
+    "passed": true,
+    "counts": {
+      "otherText": 19,
+      "python": 15,
+      "javascript": 20,
+      "json": 7,
+      "importMaps": 2,
+      "html": 2,
+      "shell": 1
+    },
+    "engineLockMatchesManifest": true,
+    "errors": []
+  }
+}

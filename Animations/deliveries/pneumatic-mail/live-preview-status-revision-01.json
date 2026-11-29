@@ -1,0 +1,141 @@
+{
+  "kind": "pneumatic-mail-playful-male-voice09-live-review",
+  "passed": true,
+  "scriptVersion": "Second revised user script, not concatenation of both drafts",
+  "voice": "voice-09",
+  "voiceExplicitlySelectedByUser": true,
+  "voiceSelectionBattle": "09",
+  "supersededAuditionsNotTreatedAsUserChoices": [
+    "04",
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "fullNarrationParagraphs": 34,
+  "exactTextStoryBeats": 48,
+  "shots": 48,
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "durationFrames": 3181,
+  "audio": {
+    "schemaVersion": 1,
+    "kind": "active-review-audio",
+    "voiceId": "voice-09",
+    "effectiveRateFactor": 1.1,
+    "additionalRateFactor": 1.1,
+    "rateMeaning": "Pitch-preserving 1.10x of this project ORIGINAL generated voice, applied once",
+    "wav": "pneumatic-VO-1.10x-master.wav",
+    "mp3": "pneumatic-VO-1.10x.mp3",
+    "masterSHA256": "0f8491319ebd60e04a5c68a59843eed1d2860d2ff0794fe0c6745991736b92b6",
+    "audioSHA256": "df328aafbdf5e6747a9e10923cfe9f8e017e9aea418f8749f378d626e60b704d",
+    "durationSeconds": 106.033125,
+    "samples": 5089590,
+    "sampleRate": 48000,
+    "channels": 2,
+    "durationFrames": 3181,
+    "playerRate": 1,
+    "measuredWordAligned": false,
+    "renderAuthorized": false
+  },
+  "sourceBinding": "93d45199127d718dbc6c2a691d58467f603987d12c0b81b96b38494e416e2742",
+  "sourceSHA256": {
+    "film.js": "5a631388dcaa026289bdd0f4aeb58e7c3a830f3e07418dc5e3ae630de5647398",
+    "drawing.js": "0b32ab2a45770052582b4924d8cfdc2745d97a8e2f32282daa38a560081cb88a",
+    "direction-math.js": "a5025e2d307c99c7602d829b535c7badaecbd794d3fc988e14df3a731ef6541b",
+    "shot-plan.js": "2bb618f45f500935bf906f9405a3fd45ecc60de293f453be9560c2212584ecd5",
+    "project.json": "a1123211eb6df0f8b46c5a3676a4615b9c459064b716f0af129d613b01e22cf0",
+    "script.json": "88f9e73dc00d3382969979886912e92374b77ad1a7aa6dee2c74817556578a4a",
+    "audio-settings.json": "7296d2822eb25681c25a42e693f239f01cc6c184afd0ef85911ab82dd134ee73",
+    "preview.js": "f8d2b0be1699ad31b24da0438dfb178f441d7e3e43556792d6b26d5baea3b61a",
+    "sfx-plan.json": "165dfb6ee22281942507894e6afe5c11715d7f76c0bca8d9d73ceeef5941ff69",
+    "review-sfx.js": "139281abac3212eedafb8126101ccf3d9c7c0d6b597a6fd5e9f61122d4c64c99",
+    "camera-continuity.json": "8fa8ff9fd4fbd56ae7d7d2a6fe5ca9e77410f445ee963bbc4d6483d7f68cb013",
+    "story-coverage.json": "f5df2181b7caca29f5505815e5fe9db4ca1651167d389ba3ac09a36dec3f4b4a",
+    "index.html": "4d004510fcdffad046d3089855ee14c2b40250d6764f4bf181461020a5c06e73",
+    "timing-provenance.json": "ba89406ecc60e56793f620a85bd5b1f79cc877d016d52faf286ed4b2e20f7307"
+  },
+  "cameraTracks": 35,
+  "continuousSamePlateJoins": 13,
+  "minimumShotFrames": 28,
+  "projectNodeTestsPassed": 9,
+  "nativeShapeBudgetMaximum": 202,
+  "browserAllFrameInspection": {
+    "passed": true,
+    "inspectedFrames": 3181,
+    "warningFrames": 0,
+    "failureFrames": 0,
+    "runtimeCaptures": 144,
+    "deterministicPixelSeeks": 48
+  },
+  "livePlayerBrowserCheck": {
+    "passed": true,
+    "actualNarrationDecode": {
+      "seconds": 106.03310657596371,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.07290310205649257,
+      "sampledPeak": 0.5770118832588196
+    },
+    "shotSeeks": 48,
+    "mobile": {
+      "overflow": false,
+      "canvasWidth": 313.328125
+    },
+    "directionBoard": {
+      "cards": 48,
+      "images": 48,
+      "overflow": false
+    },
+    "noAutoplay": true,
+    "secondSpeedupPrevented": true,
+    "browserErrors": []
+  },
+  "soundEffects": {
+    "assets": 7,
+    "events": 28,
+    "level": 0.65,
+    "actualOutputPassed": true,
+    "voiceOnlyTogglePassed": true,
+    "masterMutePassed": true,
+    "PCMmixPeak": 0.601412626000498,
+    "effectsOnlyPeak": 0.026316503154080097,
+    "clippedSamples": 0,
+    "noMusic": true
+  },
+  "fullRealTimePlayback": {
+    "passed": true,
+    "wallSeconds": 106.261,
+    "shotsVisited": 48,
+    "soundEventWindowsVisited": 28,
+    "paints": 3180,
+    "maxAudioClockMappingErrorSeconds": 0,
+    "normalEndReached": true,
+    "muted": false,
+    "browserErrors": []
+  },
+  "originalVoice03ClipsRetainedButNotActive": true,
+  "newModelDownload": false,
+  "livePreview": "https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/",
+  "directionBoard": "https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/direction.html",
+  "videoEncoded": false,
+  "renderAuthorized": false,
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "humanApproved": false,
+  "limits": [
+    "Actual source/codec/native/browser/playback checks are technical evidence, not human creative or listening approval.",
+    "34 exact paragraphs sent to TTS; no recognized-word transcript or guaranteed pronunciation/intelligibility claim.",
+    "Quiet intervals are measured; paragraph/beat timings are editorial estimates constrained by generated clip joins.",
+    "Routes, architecture, carrier dimensions and pressure machinery are illustrative reconstructions; city designs differed.",
+    "Previous Great Smog render authorization is not authorization to encode this new film."
+  ],
+  "nextAction": "Review the selected playful male voice09, scene coverage, camera motion and SFX in the live portrait preview before any requested video export.",
+  "toolkitRegression": {
+    "command": "npm run check",
+    "passed": true,
+    "exitCode": 0,
+    "scope": "Root Node tests, Python tests, pinned source verification, asset verification and research-ledger verification. Does not grant listening/creative approval."
+  }
+}

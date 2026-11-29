@@ -1,0 +1,50 @@
+{
+  "kind": "pneumatic-mail-factual-research",
+  "sources": [
+    {
+      "url": "https://www.postalmuseum.org/blog/the-pneumatic-railway/",
+      "publisher": "The Postal Museum, London",
+      "read": "Article chunk 0, main history section",
+      "takeaways": [
+        "Small-diameter message tubes at the Central Telegraph Office in 1853; postal-building connections by 1869.",
+        "Keep message-carrier tubes distinct from the much larger experimental pneumatic railway and later electric Mail Rail.",
+        "Street congestion motivated underground alternatives; costs and failures mattered."
+      ],
+      "visualUse": "London clock-tower vignette plus small carrier pipes, never electric tube trains."
+    },
+    {
+      "url": "https://postalmuseum.si.edu/object/npm_0.269514.1",
+      "publisher": "Smithsonian National Postal Museum",
+      "read": "Complete object page",
+      "takeaways": [
+        "Metal New York carrier; service began1897 and was suspended1953, never reinstated.",
+        "Physical carriers linked postal stations; a portion across Brooklyn Bridge was above ground.",
+        "Automobiles, rental cost and inflexible infrastructure contributed to obsolescence."
+      ],
+      "visualUse": "Metal cylinder with sealed bands and letters inside. Routes schematic, not every tube under streets. No added capacity or speed claims."
+    },
+    {
+      "url": "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/la-poste-pneumatique-et-souterraine-de-paris/",
+      "publisher": "Paris ZigZag, Cyrielle Didier",
+      "read": "Chunk0 includes full historical article; secondary source with Musée de la Poste collection illustrations",
+      "takeaways": [
+        "Paris local network grew to hundreds of kilometres; cited467km and around130offices in1934.",
+        "Physical mail and telegrams travelled in carriers; pumps and compressed air, transfer stations and last-mile human delivery.",
+        "Public Paris service closed30March1984; modern pneumatic systems continue in settings such as banks/hospitals."
+      ],
+      "visualUse": "Keep the script’s hundreds-of-kilometres wording; do not add unneeded exact quantities. Schematic local network, manual sorting, no intercity or household-pipe claim."
+    }
+  ],
+  "scriptQualifications": [
+    "No delivery boy means the tube leg, not a courier-free end-to-end service.",
+    "London, Paris and New York had distinct designs and eras; mixed-city visuals are clearly separated.",
+    "Pressure and/or suction drove carriers; machinery and sealed carrier diagrams are explanatory, not a universal blueprint.",
+    "Almost instantly is rhetorical; on-screen footnote clarifies fast station transit, not instant door-to-door.",
+    "City networks closed over different years; tubes did not disappear from every modern application.",
+    "Carrier material/size varied. Generic metal cylinder follows the supplied script and New York object, not a claim about every Paris carrier."
+  ],
+  "copyrightMediaDownloaded": false,
+  "addedSpokenHistoricalClaims": false,
+  "historicalRoutesSchematic": true,
+  "uncertainty": "Script is preserved, not replaced with a fully qualified academic narration; visual captions/monitor notes carry key limits."
+}

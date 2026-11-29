@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "lake-karachay",
+  "style": "canvas-2d",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "durationFrames": 2856,
+  "voice": null,
+  "words": null,
+  "shots": [
+    {
+      "id": "01a",
+      "startFrame": 0,
+      "endFrame": 95
+    },
+    {
+      "id": "01b",
+      "startFrame": 95,
+      "endFrame": 170
+    },
+    {
+      "id": "01c",
+      "startFrame": 170,
+      "endFrame": 250
+    },
+    {
+      "id": "02a",
+      "startFrame": 250,
+      "endFrame": 299
+    },
+    {
+      "id": "02b",
+      "startFrame": 299,
+      "endFrame": 380
+    },
+    {
+      "id": "03a",
+      "startFrame": 380,
+      "endFrame": 460
+    },
+    {
+      "id": "03b",
+      "startFrame": 460,
+      "endFrame": 592
+    },
+    {
+      "id": "04a",
+      "startFrame": 592,
+      "endFrame": 727
+    },
+    {
+      "id": "04b",
+      "startFrame": 727,
+      "endFrame": 831
+    },
+    {
+      "id": "04c",
+      "startFrame": 831,
+      "endFrame": 906
+    },
+    {
+      "id": "05a",
+      "startFrame": 906,
+      "endFrame": 1007
+    },
+    {
+      "id": "05b",
+      "startFrame": 1007,
+      "endFrame": 1093
+    },
+    {
+      "id": "06a",
+      "startFrame": 1093,
+      "endFrame": 1178
+    },
+    {
+      "id": "06b",
+      "startFrame": 1178,
+      "endFrame": 1377
+    },
+    {
+      "id": "07a",
+      "startFrame": 1377,
+      "endFrame": 1479
+    },
+    {
+      "id": "07b",
+      "startFrame": 1479,
+      "endFrame": 1547
+    },
+    {
+      "id": "08a",
+      "startFrame": 1547,
+      "endFrame": 1645
+    },
+    {
+      "id": "08b",
+      "startFrame": 1645,
+      "endFrame": 1738
+    },
+    {
+      "id": "08c",
+      "startFrame": 1738,
+      "endFrame": 1843
+    },
+    {
+      "id": "09a",
+      "startFrame": 1843,
+      "endFrame": 1966
+    },
+    {
+      "id": "09b",
+      "startFrame": 1966,
+      "endFrame": 2017
+    },
+    {
+      "id": "09c",
+      "startFrame": 2017,
+      "endFrame": 2089
+    },
+    {
+      "id": "10a",
+      "startFrame": 2089,
+      "endFrame": 2162
+    },
+    {
+      "id": "10b",
+      "startFrame": 2162,
+      "endFrame": 2313
+    },
+    {
+      "id": "11a",
+      "startFrame": 2313,
+      "endFrame": 2422
+    },
+    {
+      "id": "11b",
+      "startFrame": 2422,
+      "endFrame": 2547
+    },
+    {
+      "id": "11c",
+      "startFrame": 2547,
+      "endFrame": 2580
+    },
+    {
+      "id": "12a",
+      "startFrame": 2580,
+      "endFrame": 2669
+    },
+    {
+      "id": "12b",
+      "startFrame": 2669,
+      "endFrame": 2742
+    },
+    {
+      "id": "12c",
+      "startFrame": 2742,
+      "endFrame": 2856
+    }
+  ]
+}

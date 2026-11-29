@@ -1,0 +1,519 @@
+{
+  "repository": "https://github.com/codewithsiddique-04/3d-video-studio",
+  "commit": "f26f4d7f38cf2629072e5d93bf4a867d3b57fb75",
+  "scope": "Per-file purpose, contracts, data and risk review; not a claim that every branch was executed or every line formally verified. Hash verification and syntax checks are independent structural evidence.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "920a7e10947564485629f125b1dca3603c0d51473feb25884ad863ad1db454b0",
+      "bytes": 165,
+      "lines": 8,
+      "status": "reviewed",
+      "review": "LF normalization protects SKILL frontmatter; selected media/font/archive suffixes are binary. This is Git metadata, not a comprehensive media-fetch filter."
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "0601c85e3d6f83a173ac73ab37e674586af49f24bbdff98ac19b5137204f89a6",
+      "bytes": 144,
+      "lines": 12,
+      "status": "reviewed",
+      "review": "Excludes dependencies, generated renders/reviews/checks, WAV/MP4, Python bytecode, kit venv/models and locks except engine lock. No source code executes here; review snapshot deliberately has no generated source-side dependencies."
+    },
+    {
+      "path": "README.md",
+      "sha256": "d22dce92b11f0294946d351d94096a9ab64294232e23ae212beb6d85c5f63659",
+      "bytes": 6163,
+      "lines": 124,
+      "status": "reviewed",
+      "review": "Installation and skill entrypoint, local free renderer plus user-provided Cartesia voice, staged approval/review loop. Public examples are analysis notes/profiles, not complete movie sources; private reference frames must be supplied separately. No root LICENSE file accompanies the first-party code."
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "c8a30e5b4b46b4060ee8d8ed9a59426029ff0588ab67a384ae889cf287b896f5",
+      "bytes": 21942,
+      "lines": 278,
+      "status": "reviewed",
+      "review": "Nine human approval gates from reference/topic through script, visual bible, look sheet, storyboard, preview, voice/timing, full build and final delivery. Requires reference honesty, continuity/carry checks and voice before final render. These are agent instructions, not a state machine enforced by film.mjs; detail target 0.7 and universal pace rule require judgement against cashier's slower measured reference."
+    },
+    {
+      "path": "engine/API.md",
+      "sha256": "9850522e8aacdb63008a874b1e94afc6b8c4e1c6d147faff63af23e7356aee5f",
+      "bytes": 36152,
+      "lines": 384,
+      "status": "reviewed",
+      "review": "Cross-checked shot/update purity, marks/text registration, motion/face/dissolve/voice QA, material/layer contracts, sets/cast, cue/mix API and timing helpers against implementation. Most QA depends on author-supplied metadata. Referenced completed cars_watching_the_road project is absent. Automatic numeric look scoring cannot certify legibility or visual taste."
+    },
+    {
+      "path": "engine/audio/LICENSE-third-party.txt",
+      "sha256": "3367ed55d1ca084c05fd3fce26e8c69dc81b51b791f50da31a0d4bf7346f79ba",
+      "bytes": 1362,
+      "lines": 19,
+      "status": "reviewed",
+      "review": "MIT notice for inherited DSP/instrument/SFX code, with original author/year. Distinguishes new mix/score/SFX library. Other copied/adapted tools point to this notice too; it does not explicitly license all first-party studio code."
+    },
+    {
+      "path": "engine/audio/dsp.py",
+      "sha256": "7d34cc3ee8b18de3624efa5c9238ceda37d80340642e9802a552015986207c23",
+      "bytes": 11551,
+      "lines": 351,
+      "status": "reviewed",
+      "review": "48 kHz sample/time helpers, filtering, seeded noise, envelopes, STFT shaping, modal synthesis, panning/widening, loudness/true-peak/LRA and WAV I/O. integrated returns -inf for silence. Helpers assume valid lengths/frequencies; numeric tests cover downstream registered sounds and limiter, not a listening evaluation or full standards certification."
+    },
+    {
+      "path": "engine/audio/instruments.py",
+      "sha256": "e48bf4beb137f39608435cba88e385bc06580411c68763e3d1b8aa6eae90b927",
+      "bytes": 13205,
+      "lines": 292,
+      "status": "reviewed",
+      "review": "Additive/modal percussion, glock/vibes/music box, breath/flute and whistle control tracks, pluck and detuned stereo pads. Whistle sorts nonempty notes and interpolates pitch through rests; pad expects nonempty pitches and sufficiently long envelope. Score path tested in three moods; unused inherited instrument branches are source-reviewed, not all executed."
+    },
+    {
+      "path": "engine/audio/mix.py",
+      "sha256": "4e224ac82bfdfb18fe4a2e56cabae0ca9042bfa86aa662663d2987d5331906c5",
+      "bytes": 7155,
+      "lines": 130,
+      "status": "reviewed",
+      "review": "Loads/resamples/downmixes/pads or truncates voice, derives ducking from words, levels beds/events relative to voice, synthesizes score, applies master gain and oversampled limiter, writes mix/stems/report. Unknown names skipped rather than rejected; no finite/silent master preflight or voice-duration guard. Stems are intentionally before shared limiter. Three synthetic peak controls are essentially at -1.5 dBTP, not evidence of a gross limiter failure."
+    },
+    {
+      "path": "engine/audio/score.py",
+      "sha256": "db0412cc4d08a6e46dc98c99a49025b1fe96545a089169752e82085c896bdd71",
+      "bytes": 5096,
+      "lines": 89,
+      "status": "reviewed",
+      "review": "Seeded D-minor comedy motif and mood-based instrument arrangement; stops mute around turns and final tag changes harmony. Places/crops voices on exact output sample grid. Day/night/rain synthetic 4 s scores all finite; composed quality and actual voice balance remain unlistened."
+    },
+    {
+      "path": "engine/audio/sfx_core.py",
+      "sha256": "1323485a845af9c1cdffdabb4b9508685364fffada94634687c2a6e430ee1bad",
+      "bytes": 25782,
+      "lines": 571,
+      "status": "reviewed",
+      "review": "Inherited stick-slip/creak, modal metal/wood, water bubbles/flow, additive source-formant voices/crowds, birds/crickets/breeze and park effects. stick_slip docstring says tuple but actually returns impulse array, consistent with creak callers. Registered downstream sounds pass; bridge-specific inherited effects not all runtime-tested."
+    },
+    {
+      "path": "engine/audio/sfx_lib.py",
+      "sha256": "9c1cc366bef858d8ac0e9a3511519df611f9811450d5c32b93d01b62ee6d0e6f",
+      "bytes": 19654,
+      "lines": 440,
+      "status": "reviewed",
+      "review": "Registry of 35 events and 9 beds including none, wrapping procedural car/office/body/comedy/rain generators. render dispatch signatures differ for beds/events; options are trusted. All 44 names rendered to finite stereo arrays with seed 42 and 3 s beds. This tests synthesis arithmetic without writing/playing media."
+    },
+    {
+      "path": "engine/cast.mjs",
+      "sha256": "ce6306d8f0030e52e6dced872e978279e8aa54fdd2d44f28716583eaa4581e9c",
+      "bytes": 4090,
+      "lines": 56,
+      "status": "reviewed",
+      "review": "new/show/reroll/register CLI stores cast in project and recent signatures in engine registry. Defaults seeded from project/time; register mutates shared registry, no dedupe/locking. Unknown reroll keys exit 1, malformed/missing CLI data otherwise throw. Did not execute a mutating registration in the source snapshot."
+    },
+    {
+      "path": "engine/film.mjs",
+      "sha256": "0c385f5c0299bb16410af5d13578fb13cf8959d031c590cf0b58bb21579aa936",
+      "bytes": 13415,
+      "lines": 174,
+      "status": "reviewed",
+      "review": "Local HTTP to Playwright to Canvas JPEG; still/sheet/render/check/cues/lookcheck/eval modes. H264 output is silent pending separate mix/mux. Confirmed serve root escape and uncaught URIError with isolated request handler; empty QA ranges succeed, low look scores advisory. Browser startup outside finally and unhandled child/pipe errors are source-traced reliability risks. Independent segment rounding can drift."
+    },
+    {
+      "path": "engine/package-lock.json",
+      "sha256": "d19819134dfd73a768b09eca41daf5d54c90f1f0ffda3e9d2d49d525731080a8",
+      "bytes": 926,
+      "lines": 29,
+      "status": "reviewed",
+      "review": "Lock v3 has root plus only Poppins 5.3.0 and Three 0.187.0 packages; dependency versions match manifest, npm URLs and SRI present, MIT/OFL metadata. Reviewed as data, not npm-vulnerability audit or verification of every downloaded dependency source."
+    },
+    {
+      "path": "engine/package.json",
+      "sha256": "78207a691fee5c28bccc0e207b43f3edcc0370ffbba2c888cf34019e6b3880d5",
+      "bytes": 276,
+      "lines": 10,
+      "status": "reviewed",
+      "review": "Private ES-module engine with exact Three 0.187.0 and Poppins 5.3.0. No test/build/lint scripts. Isolated probe uses matching Three math/geometry; no engine npm install or source change."
+    },
+    {
+      "path": "engine/registry.json",
+      "sha256": "c04f4051e49e5cd88bf14c4512b14d2c49b48454a93195da68f76575defab1ee",
+      "bytes": 607,
+      "lines": 31,
+      "status": "reviewed",
+      "review": "Single prior video record with date, ocean palette and 20 role/hair-or-car/hue signatures. This provides look-avoidance hints, not full projects, provenance proof, or persistent approval state."
+    },
+    {
+      "path": "engine/src/captions.js",
+      "sha256": "8c50c8f050beff0b5b8676623c0a98b3f0e7a06b7df363c692382a4ee420410d",
+      "bytes": 2732,
+      "lines": 46,
+      "status": "reviewed",
+      "review": "Groups word times into short caption cards, derives sentence/word timing and creates estimateWords preview fallback. Caption text held between cards including gaps and first card starts at zero intentionally. Depends on sorted valid words/punctuation; malformed ASR output can propagate into cuts/captions. No actual font-width/OCR QA here."
+    },
+    {
+      "path": "engine/src/cars.js",
+      "sha256": "b74d562947f5a52c8f6e2c0469e7dff8eb5d6a23417b9dfeed84e58b97e0a028",
+      "bytes": 62651,
+      "lines": 652,
+      "status": "reviewed",
+      "review": "Profile-spec geometry split into open lower cabin and greenhouse, window holes/glass layer, crowned roof, wheel/trim/light detail, steer-hand anchors, modern/old interiors and 8 generated silhouettes plus skins. All 24 type/interior combinations with combined skins finite under real Three; finite vertices do not prove no intersections, correct normals, all anchor contacts or interior visibility."
+    },
+    {
+      "path": "engine/src/chars.js",
+      "sha256": "1efca3b541b2f4e72c70af1b96aaf4bb5907baa6e07cac661d1471b8663dfbbf",
+      "bytes": 78893,
+      "lines": 871,
+      "status": "reviewed",
+      "review": "Canvas head shape/hair/accessories, view-dependent face, ink/stencil masks, shader cloth and layered garments, rebuilt tube limbs, expression/blink/pop/word-vowel flaps and stand/sit/sitOn poses. 84 hair/build combinations and 19 outfits finite. Not a skeletal/finger rig; no pixel-level head clipping, shader compilation or font correctness established by stub Canvas."
+    },
+    {
+      "path": "engine/src/core.js",
+      "sha256": "bb02d777913fb19bf2bad8c00b1e7711d61839c901b27a843aeb1dd83e73c372",
+      "bytes": 54422,
+      "lines": 700,
+      "status": "reviewed",
+      "review": "Renderer and post-process targets/shaders, time tables/Hermite camera, depth/ID ink/paint/AO/bloom/DOF, world/character/glass layering, caption compositing, shot+dissolve/motion-blur dispatch, cue export and geometric QA. Subsamples constrained to current shot span. QA depends on marks/readables and valid ranges; reversed/outside/NaN checks reproduced empty. GPU pixels and shader paths not exercised."
+    },
+    {
+      "path": "engine/src/fx.js",
+      "sha256": "c18e90fe24a98a5fe67b22be1f1f6bcae158292b19bc2fa3f2f068e950eeb942",
+      "bytes": 3822,
+      "lines": 55,
+      "status": "reviewed",
+      "review": "Reusable puff pool, deterministic time-sampled tyre smoke/skids and seeded ballistic debris, with material helpers. Pools assume caller begin/add/end discipline/capacity and correct analytic motion. Source/control flow traced; no rendered plume/particle coverage assessment."
+    },
+    {
+      "path": "engine/src/lookcheck.js",
+      "sha256": "e160d07dbfac27566c9372dc79e4cda1ba4cf74a828f399bc5437d560960b25a",
+      "bytes": 5729,
+      "lines": 80,
+      "status": "reviewed",
+      "review": "Scene half of house-look heuristic: draw at time, infer indoor/studio, raycast solids/depth regions, inspect coat/ink/light/DOF and projected heads. Visibility/depth sampling approximates what matters, not semantic set classification or readable text. Consumed by film and pixel scorer; source-reviewed without pixel scoring on source media."
+    },
+    {
+      "path": "engine/src/materials.js",
+      "sha256": "8b0c6455ab97ccdaa9b3f04c0c658e4decf72441c93d696957d548615bc3ac96",
+      "bytes": 8579,
+      "lines": 108,
+      "status": "reviewed",
+      "review": "Shared material palette, rounded boxes and canvas texture generators; lacquer upgrades eligible standard materials to clear-coated physical materials with matte/cutout/glow exceptions and floor treatment. Ground generators are procedural. Shared material/resource behavior and shader-driven look require real visual validation; builders exercise construction only."
+    },
+    {
+      "path": "engine/src/props.js",
+      "sha256": "5fecb41f53d7661a05994951c11033162325d5195065344b35b88b960413f229",
+      "bytes": 24512,
+      "lines": 288,
+      "status": "reviewed",
+      "review": "32 registered props plus pendant/readable/draw helpers; measured label sizing, panels/screens, furniture surface anchors, cash instancing and outdoor/story pieces. All registered builders finite when supplied required text/panel dimensions. Labels only checked when registered; procedural portraits are schematic, not exact character renderings. Geometry/texture drawing contracts traced."
+    },
+    {
+      "path": "engine/src/scenery.js",
+      "sha256": "4aa3e7084dd0057cdb5f64a4e40f58342414c454bc111e7e6280b1e83ee13b30",
+      "bytes": 14794,
+      "lines": 175,
+      "status": "reviewed",
+      "review": "Seeded lumpy tree variants cached by kind, merged/instanced forest/bush/grass/house rows, guardrails/power poles/wires and single-tree/bush wrappers. Forest retries avoid zones with bounded skip; grass scales excluded instances to zero. Default house/highway use these in scene probes. Not every count/range/seed invalid-input branch tested."
+    },
+    {
+      "path": "engine/src/sets/highway.js",
+      "sha256": "9c162b0e1bcfac82e88d2112e1554ad152b5db2ded0be6ace89ff09e67c65ecb",
+      "bytes": 5029,
+      "lines": 61,
+      "status": "reviewed",
+      "review": "Road lanes/asphalt/shoulder, optional noise wall, foliage/house/rails/tufts/power-line dressing with configurable extent and wet lighting. Coordinate contract lanes along x, shoulder +z. Reduced-dressing highway finite in probe; full environmental pixel density and low-angle rail occlusion require rendered review."
+    },
+    {
+      "path": "engine/src/sets/house.js",
+      "sha256": "18eb906efdafb198ff5ed4d2c66dab763a7ea6cd07291379f1e5edf2f18d8155",
+      "bytes": 12809,
+      "lines": 142,
+      "status": "reviewed",
+      "review": "Parametric facade, roof variants, garage/porch/windows/lights, lawn/road/driveway, returned world anchors and optional surroundings. All four roof variants finite including default surrounds. Solid house body is not a traversable interior; anchors and dimensions are authored staging aids, not automatic physical contact constraints."
+    },
+    {
+      "path": "engine/src/sets/room.js",
+      "sha256": "2a438e787abde7d8a6be04d72ba44966487ba72dc2cdfaad5002a3f9ebc673c1",
+      "bytes": 10557,
+      "lines": 112,
+      "status": "reviewed",
+      "review": "Window-cut shell, procedural outside view, floor/ceiling, seeded colours, five dressing kinds and world-space at/items anchors. Tested office/kitchen/living/shop/empty finite. Actual default ceiling true contradicts header comment saying no ceiling; explicit office kind gets carpet, omitted kind defaults office but chooses wood before spread. Low-priority default/documentation drift."
+    },
+    {
+      "path": "engine/src/stage.js",
+      "sha256": "a2a9259774a0972d936304ce63d6c1a0058400270d02439def014eda3eea5702",
+      "bytes": 9831,
+      "lines": 130,
+      "status": "reviewed",
+      "review": "Day/dusk/night/rain palettes, procedural clouds/wisps/stars/sky/environment, sun/hemi/shadow setup, follow/frame hooks and practical lamp helper. Integrates world paint and character tint. Template construction executed with renderer/PMREM stub; atmosphere/shadow/GPU lighting not validated."
+    },
+    {
+      "path": "engine/src/transitions.js",
+      "sha256": "2a6d1d2fb3d76ec06e1f08bc503e1998ab0836aa814647a2815198d487285f3d",
+      "bytes": 4840,
+      "lines": 78,
+      "status": "reviewed",
+      "review": "Canvas cash/paper artwork and seeded screen-space bursts rendered in their own Three scene; cover/scatter animation masks shot switch. Pure progress-driven transforms support seeking. Artistic complete-cover assumptions need pixels, and cue metadata does not validate all in-world transition coverage."
+    },
+    {
+      "path": "engine/src/variety.js",
+      "sha256": "5abf6ae607f7d699f70ca46b733540ef75e8a3d7592a8a73ff07099f56288943",
+      "bytes": 9533,
+      "lines": 97,
+      "status": "reviewed",
+      "review": "Palette/role/build/hair/outfit/car selection, hue signatures and recent shape avoidance. Deterministic for fixed seed and inputs; bounded retry search can relax shape avoidance and ultimately accept repeats. This is best-effort diversity, not a uniqueness guarantee. Invalid palette is not proactively validated."
+    },
+    {
+      "path": "engine/template/index.html",
+      "sha256": "9e62b2ba7570e78e26413983f06256299d5edc9f30a25bc0e6fdbf1c7c9ee429",
+      "bytes": 604,
+      "lines": 16,
+      "status": "reviewed",
+      "review": "Video Canvas and import map routes engine/Three/addons to local film server, loads video module and Poppins font. Structural HTML/import-map parse checked; module path depends on served project copy, not opening file directly."
+    },
+    {
+      "path": "engine/template/lookdev.html",
+      "sha256": "2f59515cf6c2ec70951c66b21e4ae944eaf2c4446de2350aa71a55e1a766d91e",
+      "bytes": 606,
+      "lines": 16,
+      "status": "reviewed",
+      "review": "Look-sheet bootstrap mirrors video import map/fonts and selects lookdev module. Intended CLI --page lookdev.html; structural parse only, no browser screenshot or font fetch run."
+    },
+    {
+      "path": "engine/template/lookdev.js",
+      "sha256": "d2d70c6179829cd304244a8c5e8b3a23e083fad73e44deed9390a1e41f31b971",
+      "bytes": 8973,
+      "lines": 110,
+      "status": "reviewed",
+      "review": "Reads cast or generated fallback, shows lineup/lead expression cards, hero set wide/medium/prop close and hero car in independent timed shots. Imports shared sets for approval reuse. No final story required; source tracing plus shared builder execution, not full cast-sheet visual acceptance."
+    },
+    {
+      "path": "engine/template/sets.js",
+      "sha256": "6346833d54d598df68d0e9925a1cb01036d942fb8f2aa026cf9ea99a7d942196",
+      "bytes": 11746,
+      "lines": 105,
+      "status": "reviewed",
+      "review": "LOOK/withLook mood override and heroSet worked lobby: layered walls/sign/portraits/pegboard/poster/clock, terrazzo/emblem/ceiling, furniture/pendants and lacquer. Shares set definition between lookdev and video by contract; current video template is highway, not a completed lobby narrative."
+    },
+    {
+      "path": "engine/template/video.js",
+      "sha256": "ef6bf13f98d757e4c2fb605424eddb4c0e17aec5bf9368820af553be9e1c87c5",
+      "bytes": 10524,
+      "lines": 140,
+      "status": "reviewed",
+      "review": "Five-second analytic brake-check opener, cars/drivers/traffic/highway, precomputed motion/camera keys and effects. Real production module executed under VM doubles. Returning from post-impact t=4.5 to t=1 restores bumper yaw; suspected state leak disproved because Euler.set resets all axes. Not a full 60 s finished movie or approved real voice production."
+    },
+    {
+      "path": "kit/package.json",
+      "sha256": "b9089aa876cdfd9ef6571dc558ba9867c2ad24a943ef56cc38756aad00a2087f",
+      "bytes": 217,
+      "lines": 8,
+      "status": "reviewed",
+      "review": "Private kit pins Playwright 1.49.1, no committed kit lock and no scripts. Browser download is setup responsibility; source snapshot carries neither browser nor installed dependencies."
+    },
+    {
+      "path": "kit/words.py",
+      "sha256": "2067ca5cd20fe32c7f4875e1bb01d4336411ed22253006e5c2f3780901564d43",
+      "bytes": 5060,
+      "lines": 128,
+      "status": "reviewed",
+      "review": "FFmpeg decode to mono 16 kHz, Parakeet chunking at quiet positions, subword assembly, normalized SequenceMatcher alignment and JSON writer. One matching word suffices; unmatched boundary words extrapolate without bounds. Actual main writer under mocked decode/ASR reproduced out-of-audio and reversed end/start intervals. No model/media run."
+    },
+    {
+      "path": "look/setup-types.md",
+      "sha256": "9bd851b1458689951340a5f05ce582f22212d2186b06a7947daae04235c60ab5",
+      "bytes": 5114,
+      "lines": 58,
+      "status": "reviewed",
+      "review": "Reference-derived per-shot framing, camera speed/detail inventory, effect timing, expressions and colour-act targets. Supports tailored staging instead of universal aesthetic claims. Source metrics have fixed-30-fps assumptions and human measurements differ from automatic setup segmentation; use profile-only review warning when frames absent."
+    },
+    {
+      "path": "look/style-guide.md",
+      "sha256": "ab4ba51faa3e920a71d1850ca41cc081a491bf65b2e43f25ead094d790281f13",
+      "bytes": 8073,
+      "lines": 130,
+      "status": "reviewed",
+      "review": "Specifies gloss, warm ink, visible practical lights, depth, layered dense dressing, complementary colour and matte characters. Maps to LOOK, lacquer, DOF and numeric look score but explicitly still requires eye review. Pixel proxies do not enforce every descriptive demand."
+    },
+    {
+      "path": "look/targets.json",
+      "sha256": "79c27b61684ba21fec154fee6d9dcdb82b08744b0c870d4f70ddeca022b08001",
+      "bytes": 1253,
+      "lines": 86,
+      "status": "reviewed",
+      "review": "Scoring interval/span data for indoor, outdoor and studio plus mood overrides, provenance notes. Indoor ranges measured from few frames, outdoor estimated; studio only head metric. Vignette exists as measured metric but not directly in pixel score mapping; light score partly handled in film scene half."
+    },
+    {
+      "path": "look/visual-bible.md",
+      "sha256": "cd1c624a30ac263c46239422bd7183c7feebdc576ac127a40fb49e10b24faec9",
+      "bytes": 4186,
+      "lines": 71,
+      "status": "reviewed",
+      "review": "Pre-build approval template lists concrete cast palette/expressions, every set/interior, exact gag text and timed prop usage, graphics and asset cost/source. Not executable/schema-enforced; useful design handoff, no generated project bible tracked."
+    },
+    {
+      "path": "setup.sh",
+      "sha256": "5cbc83bc399266c2de018ca1c291c94aabd6875c2750ec9481e8f74a0684bc0c",
+      "bytes": 2132,
+      "lines": 42,
+      "status": "reviewed",
+      "review": "Checks ffmpeg/npm/Python, installs engine and pinned Playwright/browser, unpinned Python stack and large model. bash syntax checked, not executed. Model directory existence can mistake partial extraction for complete install, download has no checksum, no actual Node-major check despite wording. npm install rather than ci and no Python lock reduce reproducibility."
+    },
+    {
+      "path": "story/examples/cashier.md",
+      "sha256": "dfa738ad6d579087e256d7d2c65b7f65b75e98b575583fe7cef4bbd703250b50",
+      "bytes": 8527,
+      "lines": 74,
+      "status": "reviewed",
+      "review": "Human reference breakdown: 57.7 s/200 words/3.46 wps, 23 automatically measured setups versus 19 narrative table rows, continuous moves/dissolves, 4 colour acts, 3 lip-sync lines and procedure reveal. Explicit departures from original 12-beat invention formula; note slower pace conflicts with universal 3.5 lower gate. Private frames absent intentionally."
+    },
+    {
+      "path": "story/examples/cashier/profile.json",
+      "sha256": "9eb5dc7ec979d884088dd43155f9657fb09ebc86a962363920b92fc89e33ba8b",
+      "bytes": 127613,
+      "lines": 1,
+      "status": "reviewed",
+      "review": "All 1732-frame x10 per-frame arrays and 23 contiguous raw setups checked, summary recomputed for saved acts (duration/setup count/still seconds/frame-diff checks match). JSON structural data deeply checked; numeric arrays are measurements, not viewable evidence of scene content. Contains author-local source path and references to omitted frame files."
+    },
+    {
+      "path": "story/examples/dashcam.md",
+      "sha256": "9ff5d84b8b0a7c3b64bc8b41aa638e65c54a10af70dfeaa9bce0579870097179",
+      "bytes": 12031,
+      "lines": 111,
+      "status": "reviewed",
+      "review": "Human reference breakdown: 62.2 s/238 words/17 sentences, 19 narrative setups/7 hard cuts, framing/prop/expression/edit rules. Intro corrected 7-10f dissolves and 16f reveal coexist with older table's 15/22/26f values; use measured profile plus explicit reconciliation, not both as authoritative truth. Private frames intentionally missing."
+    },
+    {
+      "path": "story/examples/dashcam/profile.json",
+      "sha256": "404500e545434c1cdb72cf587408b9b60800b3a2bf9169f3b899904c2b062885",
+      "bytes": 132803,
+      "lines": 1,
+      "status": "reviewed",
+      "review": "All 1867-frame x10 per-frame arrays and 20 contiguous raw setups checked; selected saved summary fields exactly recompute. Automatic setup count 20 differs from narrative 19, not corrupt arrays. Segmentation may count camera changes differently. Media paths/source path are metadata, not downloaded assets."
+    },
+    {
+      "path": "story/formula.md",
+      "sha256": "dfef6bfdaaa4da00d6d80c6dcd5017e353efd779316e52e8e9c3ef576fe6e0e1",
+      "bytes": 7076,
+      "lines": 89,
+      "status": "reviewed",
+      "review": "Twelve-beat fake comic origin framework inferred from dashcam, with word/time allocation, loophole rise/downfall, two turns, silent winner and tag. Explicitly hypothesis from one reference, not law; cashier documents alternate structure. Some rigid prose/reference-count claims lag newer examples."
+    },
+    {
+      "path": "story/hook-rules.md",
+      "sha256": "938ba909a703ae3cf4589c8407852ebed996ad2d792c81c5d6db2ab4cca04f2a",
+      "bytes": 2689,
+      "lines": 39,
+      "status": "reviewed",
+      "review": "First-five-second action/result/no-invention hook checklist and six alternative openings. Manual script/camera constraints; examples include hands-led starts and role-led text, so evaluate intent rather than literal face/He rule. Not automatically validated by rig checker."
+    },
+    {
+      "path": "story/rig-check.md",
+      "sha256": "5d4d74739da07e491c036048c0cb745da171a8115793d5c2425c1b04970ed544",
+      "bytes": 6440,
+      "lines": 80,
+      "status": "reviewed",
+      "review": "Can/cannot rig inventory, substitution table, per-row staging validation and story-object versus gag-prop carry/reset reasoning. Correctly explains lack of finger/contact/inverted-body rig. Distinguishes continuous continuity from plausible off-screen time-jump changes; lint only flags language, humans decide staging."
+    },
+    {
+      "path": "story/script-check.md",
+      "sha256": "3afcfb5c68e4ba3c2fb341854ea4f9d93f9b5dc452be8d92143afa7e56b849c7",
+      "bytes": 2063,
+      "lines": 31,
+      "status": "reviewed",
+      "review": "11-point draft score (rewrite below 10), hard rejection rules, 225-245 words/16-19 sentences and manual rig adjudication. No scorer implementation beyond trigger lint; real examples differ in structure/length. Fiction framing and non-instructional treatment are explicit creative constraints."
+    },
+    {
+      "path": "story/script-template.md",
+      "sha256": "0c592d7bea747279cabed4218a5e01f92c0cdcf74e86f84b4d5bc780fb1923fd",
+      "bytes": 2573,
+      "lines": 33,
+      "status": "reviewed",
+      "review": "Sentence-level fill-in template for 12 beats, target word counts and deadpan reveal/tag wording. JSON output expected as array of sentences; wording rules and story quality remain human duties. Template is a reusable pattern, not a supplied complete project script."
+    },
+    {
+      "path": "story/title-formula.md",
+      "sha256": "f4e7f5d82146a78d0e8ee830555af214b9a0faebaf72f52a0bb079adf01934f8",
+      "bytes": 1034,
+      "lines": 18,
+      "status": "reviewed",
+      "review": "Behaviour-question title patterns conceal invention until tag, with a 4-7-word preference and no question mark/emoji/clickbait. Manual editorial guidance, not a programmatic schema. Connects title to reveal picture and answer."
+    },
+    {
+      "path": "story/topic-bank.md",
+      "sha256": "fd0dbcdf89fb1f44d3d078a2087bcdb270f219f92873f0254648f00034fb2611",
+      "bytes": 3155,
+      "lines": 35,
+      "status": "reviewed",
+      "review": "Four-part everyday-countermeasure/reveal/escalation test, fictional-origin caveat and 12 ideas with reference/idea status. No checked/scripted/made implementations besides one reference designation; not evidence those projects exist."
+    },
+    {
+      "path": "story/voice-cartesia.md",
+      "sha256": "f02d40c7bfe1ceaee5af34488f7db3d757ebc5e7e75d598a695b4331da9b98bd",
+      "bytes": 4777,
+      "lines": 91,
+      "status": "reviewed",
+      "review": "User-generated emotion-block voice handoff, external Cartesia syntax guidance, numbered-file concat/gap example, word timing and pace workflow. Not a Cartesia integration/client and third-party support claims not internet-validated here. Shell concat assumes filenames without quotes and suitable silence format; needs user-supplied real voice."
+    },
+    {
+      "path": "tools/analyze_ref.py",
+      "sha256": "2c4835cb484d6042b13b8fc5e2d22970c8c245a3760677b90506900abe6046ab",
+      "bytes": 8943,
+      "lines": 175,
+      "status": "reviewed",
+      "review": "Independent quick reference analysis: ffprobe/duration, 10fps frame scan, 30fps transitions, levels/silence, captions, quiet-chunk ASR and summary/sheets. Different metrics/sampling from vidmetrics explain some narrative drift. Model/browser/media not run; all external tools/decode return checks and timebase assumptions source-traced."
+    },
+    {
+      "path": "tools/compare_video.py",
+      "sha256": "d023a375c4676059c11143a605c344dc6d8b79d6d3c7a6d15f075d5520b4943b",
+      "bytes": 13263,
+      "lines": 230,
+      "status": "reviewed",
+      "review": "Build/load profiles, summarize whole or ranged comparisons, judge thresholds and proportional-runtime pair sheets. Actual FAIL exits nonzero, unlike video_qa. Source plus data-only judge probe confirms missing dissolves produce no row, missing captions only WARN. 0.5/0.7 detail fail/warn split differs from workflow requirement to reach 0.7; no semantic beat matching."
+    },
+    {
+      "path": "tools/look_score.py",
+      "sha256": "79e5648b04ba76127af6e6f8b881b1c7af4e7391daa0ab1b0d543b6a7edfa295",
+      "bytes": 7083,
+      "lines": 127,
+      "status": "reviewed",
+      "review": "Image metrics at 1080w (saturation, dark line pixels, empty tiles, highlight proxy, vignette, optional sharp/blur regions and head percentiles), interval scores and CLI. Missing metrics omitted, not fail-closed; measured vignette not directly scored. Only source-review/parse, no source image measurement due media exclusion."
+    },
+    {
+      "path": "tools/ref_profile.py",
+      "sha256": "cc622d6216a63afb8a9f161f81f42646571309ffa909be38395c9aa5e8f280c6",
+      "bytes": 2276,
+      "lines": 41,
+      "status": "reviewed",
+      "review": "CLI wraps vidmetrics.build_profile with optional words/acts and prints stored metric summary. Produces frames/transitions/beats and packed profile; no range/fps/act-order validation in wrapper. Profile integrity checked from JSON without re-decoding reference media."
+    },
+    {
+      "path": "tools/rig_check.py",
+      "sha256": "80a7a22454ff7715200007fa9e9221a87efcb22bb53ba28f74a7e375e30bb358",
+      "bytes": 2711,
+      "lines": 42,
+      "status": "reviewed",
+      "review": "Eight regex groups flag limb attire, pockets, fine-hand actions, floor/inverted moves, contact, costume and hair/makeup. Correctly exits 1 on any hit and 2 on no args. Approximate English lint with false positives/negatives; no note-aware exemptions or semantic understanding. Not the full 11-point script scorer."
+    },
+    {
+      "path": "tools/sbs_sheet.py",
+      "sha256": "71ee3955c78bb0e898f8fd132243e6a2eedfe426d061eb512bd9238893a7d478",
+      "bytes": 1215,
+      "lines": 33,
+      "status": "reviewed",
+      "review": "Top-level CLI lays out ours/reference rows at equal height with gaps and saves JPEG. Assumes supplied rows, valid --h and flag ordering; unrecognized/missing options can throw. Straight PIL assembly source reviewed, no actual input media opened."
+    },
+    {
+      "path": "tools/video_qa.py",
+      "sha256": "22a0d49e8bc1f8522202fdc929ce386f1773e1d0cc7aefb76aeaadd81d4b037f",
+      "bytes": 6501,
+      "lines": 98,
+      "status": "reviewed",
+      "review": "Top-level FFprobe/FFmpeg small-frame QA, planned-event masks, luma/sat/diff/pop/freeze/black/white/blend analysis, reports/npz/sheets. In-memory full CLI probe with mocked codecs confirms FAIL text exits 0, no-audio specs line reduces to NONE, all-black terminal freeze not flushed. Raw decode assumes 30fps and captures all frames in RAM; no OCR."
+    },
+    {
+      "path": "tools/vidmetrics.py",
+      "sha256": "63569c1e4a56f8d24412e1e1e8132811f803e1f2d4d40fc4ef4751c0e8f2e0b6",
+      "bytes": 38230,
+      "lines": 816,
+      "status": "reviewed",
+      "review": "Shared measurement core: decode/probe, FFT patch similarity camera estimation, cut/blend/dissolve/gradual segmentation, captions/sharpness, per-act/shot summaries, profile serialization and sheet helpers. Real JSON profile summaries and synthetic cut tested. Constant FPS=30 used despite preserving input fps and not resampling; 60 frames at 60fps summarized as 2 s. Heuristics not ground-truth camera tracking/OCR."
+    }
+  ]
+}

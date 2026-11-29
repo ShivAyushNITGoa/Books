@@ -1,0 +1,355 @@
+{
+  "kind": "revision-02-timing-and-scene-detail-review",
+  "revision": 2,
+  "readyForLiveReview": true,
+  "readyForNarratedRender": false,
+  "renderAuthorized": false,
+  "renderingOnHold": true,
+  "notifyUserBeforeRendering": true,
+  "videoEncodingInvoked": false,
+  "videoFilesCreated": 0,
+  "measuredWordAligned": false,
+  "humanApproved": false,
+  "renderBinding": "a5c294da53df68bdc338b8a338f00f43af7c91d73b15d9c53a6175a20ccf37da",
+  "renderSourceSHA256": {
+    "film.js": "d153a8d9ed2902147dd68bd10a9d439c8cd87efab9d9e1c5dd3d54399921cfee",
+    "direction-math.js": "fd79f40c04c87c9ccdbda26225c7e9871556a62f51c3679da820b505512f0154",
+    "shot-plan.js": "c3c30082ae2484679e879e686d47bf44a55db9b9ba5b8d53e5dd8ef5093295a6",
+    "project.json": "543586c69eb480d9aa6234c7e37cb956851c8a6ea40445d610db1b9f6b10f034",
+    "script.json": "c4badc520f07451798dbe97ff69f710da4b60fdf43eb84ef4c96fbff1477797f",
+    "index.html": "a537ae0cab6888b3270dc74d93c21e05290b549edbbb6c844a814f344c92385b",
+    "timing-review.html": "41e9da44afbf8dd59c80848a2290276219f4b6ed6ea5a119e34e11e04205bd53",
+    "timing-review.js": "4999f0838be4915d960cbd77ec87a1964781a0dccc9a0ae661476d616644fd80",
+    "cue-review-model.js": "3192761364f656f2e0749e91f89473608f301b549c9c325dd8f0c324d2e50a50",
+    "editorial-cues.json": "97a2a58b2403571871d8ca6a65164f5360b6195405edf5e02efc03f42fa905f0",
+    "prepare-review.py": "471b9c126f0f2545b919fc6f9e8aa05c0c971eed6e0e6081d9f8a66e5bf2497b",
+    "build-blocking.py": "316420521cf50c76b58b6b874640a5aa233594781108a56519bbd7edec87adb5",
+    "analyze-pause-cues.py": "b4fd24351115849c93498867def4c3ac6c8fcbcd29d1fc9655cd4c1d380adc52"
+  },
+  "audio": {
+    "mp3SHA256": "3feac7f05d3181086128c0ffdd9ca7a097b3ae4b0ac1126f34d8f3dd2e8b4baa",
+    "masterSHA256": "c2d4668ab900f1d6a1ca658d280e26d7d9aa7e7fedf806da922bd99e8f34eb4c",
+    "unchanged": true,
+    "existingRate": 1.15,
+    "playerRate": 1
+  },
+  "timingRevision": {
+    "kind": "pause-fitted-editorial-timing-revision",
+    "previousMethod": "Character-weighted estimated allocation with fixed shot floors",
+    "newMethod": "Observed quiet interval endpoints, editor-inferred phrase association, 120 ms visual lead, rounded to 30 fps. Not word alignment.",
+    "maximumAdvanceSeconds": 3.6667,
+    "maximumLaterSeconds": 1.3333,
+    "shots": [
+      {
+        "id": "01a",
+        "cueIn": "One morning",
+        "previousStartSeconds": 0.0,
+        "newStartSeconds": 0.0,
+        "changeSeconds": 0.0
+      },
+      {
+        "id": "01b",
+        "cueIn": "so violently",
+        "previousStartSeconds": 3.6333,
+        "newStartSeconds": 4.9667,
+        "changeSeconds": 1.3333
+      },
+      {
+        "id": "02a",
+        "cueIn": "But here's the strange part.",
+        "previousStartSeconds": 7.6333,
+        "newStartSeconds": 7.9,
+        "changeSeconds": 0.2667
+      },
+      {
+        "id": "02b",
+        "cueIn": "No mountain of debris.",
+        "previousStartSeconds": 11.7,
+        "newStartSeconds": 11.5667,
+        "changeSeconds": -0.1333
+      },
+      {
+        "id": "02c",
+        "cueIn": "It was as if something had punched the Earth",
+        "previousStartSeconds": 16.4,
+        "newStartSeconds": 16.1,
+        "changeSeconds": -0.3
+      },
+      {
+        "id": "03a",
+        "cueIn": "It happened on June 30, 1908.",
+        "previousStartSeconds": 21.0333,
+        "newStartSeconds": 20.6667,
+        "changeSeconds": -0.3667
+      },
+      {
+        "id": "04a",
+        "cueIn": "People in a remote part of Siberia saw",
+        "previousStartSeconds": 24.0,
+        "newStartSeconds": 23.6,
+        "changeSeconds": -0.4
+      },
+      {
+        "id": "04b",
+        "cueIn": "Some witnesses described",
+        "previousStartSeconds": 29.3,
+        "newStartSeconds": 29.0333,
+        "changeSeconds": -0.2667
+      },
+      {
+        "id": "04c",
+        "cueIn": "Then came",
+        "previousStartSeconds": 33.3667,
+        "newStartSeconds": 32.3667,
+        "changeSeconds": -1.0
+      },
+      {
+        "id": "05a",
+        "cueIn": "The ground shook.",
+        "previousStartSeconds": 36.4667,
+        "newStartSeconds": 35.3,
+        "changeSeconds": -1.1667
+      },
+      {
+        "id": "05b",
+        "cueIn": "Windows shattered",
+        "previousStartSeconds": 38.9667,
+        "newStartSeconds": 36.7667,
+        "changeSeconds": -2.2
+      },
+      {
+        "id": "05c",
+        "cueIn": "and a powerful shockwave",
+        "previousStartSeconds": 42.6667,
+        "newStartSeconds": 39.6333,
+        "changeSeconds": -3.0333
+      },
+      {
+        "id": "06a",
+        "cueIn": "When scientists eventually reached the region,",
+        "previousStartSeconds": 46.5,
+        "newStartSeconds": 43.0333,
+        "changeSeconds": -3.4667
+      },
+      {
+        "id": "06b",
+        "cueIn": "Trees had been knocked down",
+        "previousStartSeconds": 51.6333,
+        "newStartSeconds": 47.9667,
+        "changeSeconds": -3.6667
+      },
+      {
+        "id": "07a",
+        "cueIn": "And near the centre,",
+        "previousStartSeconds": 58.0667,
+        "newStartSeconds": 55.7,
+        "changeSeconds": -2.3667
+      },
+      {
+        "id": "07b",
+        "cueIn": "But their branches and bark",
+        "previousStartSeconds": 63.4667,
+        "newStartSeconds": 61.7667,
+        "changeSeconds": -1.7
+      },
+      {
+        "id": "08a",
+        "cueIn": "So naturally, the first question was:",
+        "previousStartSeconds": 67.3667,
+        "newStartSeconds": 65.3333,
+        "changeSeconds": -2.0333
+      },
+      {
+        "id": "08b",
+        "cueIn": "Scientists searched for a massive impact crater.",
+        "previousStartSeconds": 71.7,
+        "newStartSeconds": 70.5333,
+        "changeSeconds": -1.1667
+      },
+      {
+        "id": "08c",
+        "cueIn": "They searched for the giant rock.",
+        "previousStartSeconds": 75.8333,
+        "newStartSeconds": 74.9333,
+        "changeSeconds": -0.9
+      },
+      {
+        "id": "09a",
+        "cueIn": "But the explanation",
+        "previousStartSeconds": 82.0,
+        "newStartSeconds": 82.2667,
+        "changeSeconds": 0.2667
+      },
+      {
+        "id": "09b",
+        "cueIn": "Scientists now believe a space rock, probably an asteroid,",
+        "previousStartSeconds": 85.9,
+        "newStartSeconds": 86.0,
+        "changeSeconds": 0.1
+      },
+      {
+        "id": "09c",
+        "cueIn": "The intense pressure and heat",
+        "previousStartSeconds": 93.2667,
+        "newStartSeconds": 94.2333,
+        "changeSeconds": 0.9667
+      },
+      {
+        "id": "09d",
+        "cueIn": "The explosion released an enormous shockwave",
+        "previousStartSeconds": 98.4667,
+        "newStartSeconds": 99.3,
+        "changeSeconds": 0.8333
+      },
+      {
+        "id": "10a",
+        "cueIn": "This became known as",
+        "previousStartSeconds": 103.4333,
+        "newStartSeconds": 104.0333,
+        "changeSeconds": 0.6
+      },
+      {
+        "id": "11a",
+        "cueIn": "And the most terrifying part?",
+        "previousStartSeconds": 106.8667,
+        "newStartSeconds": 106.9333,
+        "changeSeconds": 0.0667
+      },
+      {
+        "id": "11b",
+        "cueIn": "Imagine something that small",
+        "previousStartSeconds": 112.2667,
+        "newStartSeconds": 113.4333,
+        "changeSeconds": 1.1667
+      },
+      {
+        "id": "12a",
+        "cueIn": "And if it had exploded above a major city",
+        "previousStartSeconds": 117.0667,
+        "newStartSeconds": 118.3333,
+        "changeSeconds": 1.2667
+      },
+      {
+        "id": "12b",
+        "cueIn": "This story could have been",
+        "previousStartSeconds": 121.7333,
+        "newStartSeconds": 122.9333,
+        "changeSeconds": 1.2
+      }
+    ],
+    "measuredWordAligned": false,
+    "humanApproved": false,
+    "voiceModified": false,
+    "renderStarted": false
+  },
+  "allFrameInspection": {
+    "frames": 3758,
+    "warnings": 0,
+    "failures": 0,
+    "seekStateAndPixels": true
+  },
+  "maxShapesPerFrame": 339,
+  "projectUnitTestsPassed": 16,
+  "toolkitJSUnitTestsPassed": 110,
+  "toolkitPythonUnitTestsPassed": 54,
+  "toolkitFullCheckPassed": true,
+  "browserReview": {
+    "passed": true,
+    "kind": "pre-render-listening-workspace-browser-check",
+    "shots": 28,
+    "actualMP3Decode": {
+      "duration": 125.25090702947846,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.10190452519287992,
+      "sampledPeak": 0.8135783672332764
+    },
+    "sourceAudioSHA256": "3feac7f05d3181086128c0ffdd9ca7a097b3ae4b0ac1126f34d8f3dd2e8b4baa",
+    "renderBinding": "a5c294da53df68bdc338b8a338f00f43af7c91d73b15d9c53a6175a20ccf37da",
+    "noAutoplay": true,
+    "audioClockAdvances": true,
+    "visualClockFollowsAudio": true,
+    "playbackPerformance": {
+      "paintedFrames": 12,
+      "duplicatePaintsAvoided": 17,
+      "lastPaintMs": 6.899999998509884,
+      "maxPaintMs": 15
+    },
+    "playerRateOne": true,
+    "secondSpeedupPrevented": true,
+    "markDraftAndPersist": true,
+    "invalidCueRejected": true,
+    "mismatchedSourceImportRejected": true,
+    "downloadIsUnapprovedDraft": true,
+    "resetAndUndo": true,
+    "terminalFrameReachable": true,
+    "mobileOverflow": false,
+    "externalRequests": [],
+    "writeRequests": [],
+    "browserErrors": [],
+    "videoEncodingInvoked": false,
+    "humanListeningAccepted": false,
+    "measuredWordAligned": false,
+    "humanApproved": false
+  },
+  "realTimePlaythrough": {
+    "passed": true,
+    "kind": "real-time-pre-render-VO-playthrough",
+    "wallSeconds": 125.393,
+    "voiceDurationSeconds": 125.25091666666667,
+    "playerRate": 1,
+    "shotsVisited": [
+      "01a",
+      "01b",
+      "02a",
+      "02b",
+      "02c",
+      "03a",
+      "04a",
+      "04b",
+      "04c",
+      "05a",
+      "05b",
+      "05c",
+      "06a",
+      "06b",
+      "07a",
+      "07b",
+      "08a",
+      "08b",
+      "08c",
+      "09a",
+      "09b",
+      "09c",
+      "09d",
+      "10a",
+      "11a",
+      "11b",
+      "12a",
+      "12b"
+    ],
+    "canvasDrawCalls": 3757,
+    "playerPerformance": {
+      "paintedFrames": 3758,
+      "duplicatePaintsAvoided": 3763,
+      "lastPaintMs": 2.199999999254942,
+      "maxPaintMs": 13.200000002980232
+    },
+    "maxAudioToCanvasMappingErrorSeconds": 0,
+    "maxDrawGapMs": 51.600000001490116,
+    "lastCanvasFrame": 3757,
+    "audioEndedNormally": true,
+    "muted": false,
+    "volume": 0.85,
+    "browserErrors": [],
+    "videoEncodingInvoked": false,
+    "measuredWordAligned": false,
+    "humanListeningAccepted": false,
+    "humanApproved": false,
+    "limits": "Real HTML audio decode/playback and audio-clock-to-Canvas mapping only. Browser frame display can skip under load. Correctness of provisional phrase timing, intelligibility, facts and creative quality still require human listening/review."
+  },
+  "runtimeCaptures": 84,
+  "all28MidpointSeekPixelsEqual": true,
+  "detailNotes": "../../docs/productions/tunguska-1908/revision-02.md",
+  "limits": "Pause-to-phrase associations remain editorial estimates, not measured words. Browser clock mapping/performance and scene geometry checks are not human listening, factual, rights or creative acceptance."
+}

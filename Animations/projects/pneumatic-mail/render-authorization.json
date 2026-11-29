@@ -1,0 +1,19 @@
+{
+  "kind": "explicit-user-requested-review-export",
+  "revision": 8,
+  "authorized": true,
+  "request": "render thid version",
+  "scope": "Render the current caption-only version: captions centered in the lower-middle with white outlined lettering, no scene labels or other text. Keep the revised camera, full narration and all 28 SFX unchanged. Monitor and present the finished MP4.",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "frames": 3181,
+  "voice": "voice-09",
+  "narrationRateFromOriginal": 1.1,
+  "playerRate": 1,
+  "productionApproved": false,
+  "humanListeningAccepted": false,
+  "measuredWordAligned": false,
+  "approvalGatesUnchanged": true,
+  "captionPlacement": "lower-middle centered"
+}

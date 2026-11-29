@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "active-review-audio",
+  "voiceId": "voice-03",
+  "effectiveRateFactor": 1.1,
+  "additionalRateFactor": 1.1,
+  "rateMeaning": "1.10x from the ORIGINAL generated Lake Karachay recording; replaces 1.20x, not compounded",
+  "wav": "karachay-VO-1.10x-master.wav",
+  "mp3": "karachay-VO-1.10x.mp3",
+  "masterSHA256": "dca13e7ed6e1a309a542cf9ecb72741b3b70712e4c928396fd0d9864b11165f3",
+  "audioSHA256": "4296547a5325ce018886fcb91b5173f6c5636884fee35a7b599aedb1989cdbed",
+  "durationSeconds": 95.17695833333333,
+  "samples": 4568494,
+  "sampleRate": 48000,
+  "channels": 2,
+  "durationFrames": 2856,
+  "playerRate": 1,
+  "measuredWordAligned": false,
+  "renderAuthorized": false,
+  "report": "voice-preparation-1.10x.json"
+}

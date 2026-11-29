@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "sequences": 12,
+  "subshots": 28,
+  "scriptParagraphsCovered": 34,
+  "scriptParagraphsTotal": 34,
+  "allCueFragmentsInSuppliedScript": true,
+  "cameraKeysBoundedAndOrdered": true,
+  "legacyBlockingReplaced": false,
+  "rendererImplemented": false,
+  "wordAligned": false,
+  "voiceChanged": false,
+  "humanApproved": false,
+  "limits": "Design/schema/coverage checks only; no camera rendering, visual acceptance, timing, asset/rights clearance or approval implied."
+}

@@ -1,0 +1,13 @@
+// Real-time full-VO browser playback with actual audio clock, not a listening approval.
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';import {chromium} from 'playwright';
+const dir=path.dirname(fileURLToPath(import.meta.url));const plan=JSON.parse(await fs.readFile(path.join(dir,'sfx-plan.json'),'utf8'));const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+try{
+ const page=await browser.newPage({viewport:{width:1500,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:3338/');await page.waitForFunction(()=>window.reviewReady||window.reviewError);if(await page.evaluate(()=>window.reviewError))throw Error(await page.evaluate(()=>window.reviewError));
+ await page.evaluate(()=>{window.playthrough={shots:[],draws:0,maxMappingErrorSeconds:0};const draw=window.animations.draw;window.animations.draw=(t,...rest)=>{const s=window.lakeReview.state(),p=window.playthrough;p.draws++;if(!p.shots.includes(s.shot))p.shots.push(s.shot);p.maxMappingErrorSeconds=Math.max(p.maxMappingErrorSeconds,Math.abs(t-s.frame/30));return draw(t,...rest);};});
+ const begin=Date.now();await page.getByRole('button',{name:'Play VO + visuals',exact:true}).click();await page.waitForFunction(()=>document.getElementById('vo').ended,{},{timeout:125000});
+ const wallSeconds=(Date.now()-begin)/1000;const result=await page.evaluate(()=>({state:window.lakeReview.state(),metrics:window.playthrough,muted:document.getElementById('vo').muted,volume:document.getElementById('vo').volume}));
+ if(result.state.soundEffects.eventsVisited.length!==plan.events.length||result.state.soundEffects.scheduledSources!==0||result.state.soundEffects.decodedAssets!==Object.keys(plan.assets).length||!result.state.soundEffects.enabled||!result.state.ended||result.metrics.shots.length!==30||result.state.frame!==result.state.frames-1||result.muted||wallSeconds<result.state.duration*.95||errors.length)throw Error(JSON.stringify({wallSeconds,...result,errors}));
+ const report={passed:true,soundEventCount:plan.events.length,allSoundEventWindowsVisited:true,kind:'full-real-time-lake-karachay-VO-playthrough',wallSeconds,...result,browserErrors:errors,videoEncoded:false,humanListeningAccepted:false,humanApproved:false,limits:'Actual decode/playback and sampled audio-clock/Canvas mapping only. Does not certify editorial phrase matching, intelligibility or device-independent frame display.'};
+ await fs.writeFile(path.join(dir,'review/playthrough-check.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+}finally{await browser.close();}

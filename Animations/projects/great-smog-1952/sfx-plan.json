@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "kind": "original-procedural-preview-sound-effects",
+  "project": "great-smog-1952",
+  "assets": {
+    "shore-wind": {
+      "url": "review/sfx/shore-wind.wav",
+      "sha256": "41404bbedbd9afd5499bd284312898815c7a0b7051070b116977317a3450d358",
+      "durationSeconds": 8.0,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.10941278945153428
+    },
+    "industrial-hum": {
+      "url": "review/sfx/industrial-hum.wav",
+      "sha256": "24cb1d14cf3a1e3a38f8433c1f985d15d29d266aa2448aebd0fe050672616383",
+      "durationSeconds": 7.2,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.20031680846209157
+    },
+    "dry-gust": {
+      "url": "review/sfx/dry-gust.wav",
+      "sha256": "9ed3fa0def0e1b1ff4be3f8175a2afa8ff8a3b750f25f1e1511f3a5426cc2b0f",
+      "durationSeconds": 6.5,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.11904540181255693
+    },
+    "paper": {
+      "url": "review/sfx/paper.wav",
+      "sha256": "70f50f80bae5f260efd765a002d212206740ff4c7d5d394bb15dd5726c947b75",
+      "durationSeconds": 0.65,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.09424993059177818
+    },
+    "footsteps": {
+      "url": "review/sfx/footsteps.wav",
+      "sha256": "935d3bad5cf5faaf8c6c841a152d7bc28842253311aa6b04fe0156ba757d18f2",
+      "durationSeconds": 4.5,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.048051186845202105
+    },
+    "coal-fire": {
+      "url": "review/sfx/coal-fire.wav",
+      "sha256": "52667eb4ea62517a67243b71852e024cf7b1cb095b369b5b90e56aaedafac056",
+      "durationSeconds": 6.0,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.11044077285441632
+    },
+    "bus-idle": {
+      "url": "review/sfx/bus-idle.wav",
+      "sha256": "8b27a8baf0f545c76a7c1aef7442556ca04ee56e4c32d75c6097e6b1cd520b48",
+      "durationSeconds": 5.8,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.17342278524734184
+    }
+  },
+  "events": [
+    {
+      "id": "river-air",
+      "asset": "shore-wind",
+      "shot": "001",
+      "progress": 0,
+      "gainDb": -36,
+      "endShot": "004",
+      "startMode": "morning",
+      "endMode": "different"
+    },
+    {
+      "id": "ordinary-fog-air",
+      "asset": "shore-wind",
+      "shot": "003",
+      "progress": 0.15,
+      "gainDb": -40,
+      "endShot": "004",
+      "startMode": "fog",
+      "endMode": "different"
+    },
+    {
+      "id": "empty-street-steps",
+      "asset": "footsteps",
+      "shot": "009",
+      "progress": 0.05,
+      "gainDb": -33,
+      "endShot": "011",
+      "startMode": "first-loss",
+      "endMode": "question"
+    },
+    {
+      "id": "date-paper",
+      "asset": "paper",
+      "shot": "015",
+      "progress": 0.03,
+      "gainDb": -31,
+      "endShot": "016",
+      "startMode": "rewind",
+      "endMode": "rewind"
+    },
+    {
+      "id": "home-fire",
+      "asset": "coal-fire",
+      "shot": "017",
+      "progress": 0.1,
+      "gainDb": -33,
+      "endShot": "020",
+      "startMode": "cold",
+      "endMode": "coal-home"
+    },
+    {
+      "id": "hearth-crackle",
+      "asset": "coal-fire",
+      "shot": "019",
+      "progress": 0.1,
+      "gainDb": -35,
+      "endShot": "020",
+      "startMode": "coal-home",
+      "endMode": "coal-home"
+    },
+    {
+      "id": "distant-power",
+      "asset": "industrial-hum",
+      "shot": "021",
+      "progress": 0.08,
+      "gainDb": -35,
+      "endShot": "023",
+      "startMode": "factory-running",
+      "endMode": "emitting-stacks"
+    },
+    {
+      "id": "rooftop-wind",
+      "asset": "shore-wind",
+      "shot": "024",
+      "progress": 0.1,
+      "gainDb": -38,
+      "endShot": "028",
+      "startMode": "normal-life",
+      "endMode": "trap-warning"
+    },
+    {
+      "id": "weather-wind",
+      "asset": "dry-gust",
+      "shot": "029",
+      "progress": 0.06,
+      "gainDb": -39,
+      "endShot": "029",
+      "startMode": "weather-system",
+      "endMode": "weather-system"
+    },
+    {
+      "id": "road-idle",
+      "asset": "bus-idle",
+      "shot": "041",
+      "progress": 0.05,
+      "gainDb": -35,
+      "endShot": "044",
+      "startMode": "few-metres",
+      "endMode": "bus-stop"
+    },
+    {
+      "id": "road-footsteps",
+      "asset": "footsteps",
+      "shot": "042",
+      "progress": 0.1,
+      "gainDb": -35,
+      "endShot": "044",
+      "startMode": "abandoned",
+      "endMode": "bus-stop"
+    },
+    {
+      "id": "lost-footsteps",
+      "asset": "footsteps",
+      "shot": "045",
+      "progress": 0.05,
+      "gainDb": -33,
+      "endShot": "046",
+      "startMode": "lost-way",
+      "endMode": "lost-way"
+    },
+    {
+      "id": "doorway-wind",
+      "asset": "shore-wind",
+      "shot": "047",
+      "progress": 0.1,
+      "gainDb": -40,
+      "endShot": "049",
+      "startMode": "not-outside",
+      "endMode": "home-smog"
+    },
+    {
+      "id": "business-steps",
+      "asset": "footsteps",
+      "shot": "062",
+      "progress": 0.05,
+      "gainDb": -38,
+      "endShot": "064",
+      "startMode": "business-continues",
+      "endMode": "business-continues"
+    },
+    {
+      "id": "ward-steps",
+      "asset": "footsteps",
+      "shot": "065",
+      "progress": 0.05,
+      "gainDb": -40,
+      "endShot": "067",
+      "startMode": "hospital-arrivals",
+      "endMode": "cardiovascular-loss"
+    },
+    {
+      "id": "hall-air",
+      "asset": "shore-wind",
+      "shot": "068",
+      "progress": 0.05,
+      "gainDb": -41,
+      "endShot": "069",
+      "startMode": "animal-impact",
+      "endMode": "cattle-reported"
+    },
+    {
+      "id": "weather-turn",
+      "asset": "dry-gust",
+      "shot": "070",
+      "progress": 0.05,
+      "gainDb": -34,
+      "endShot": "071",
+      "startMode": "weather-turn",
+      "endMode": "fog-lifts"
+    },
+    {
+      "id": "clearing-wind",
+      "asset": "shore-wind",
+      "shot": "071",
+      "progress": 0.05,
+      "gainDb": -37,
+      "endShot": "072",
+      "startMode": "fog-lifts",
+      "endMode": "see-again"
+    },
+    {
+      "id": "first-ledger",
+      "asset": "paper",
+      "shot": "074",
+      "progress": 0.05,
+      "gainDb": -33,
+      "endShot": "076",
+      "startMode": "initial-estimate",
+      "endMode": "four-thousand"
+    },
+    {
+      "id": "later-research",
+      "asset": "paper",
+      "shot": "077",
+      "progress": 0.05,
+      "gainDb": -35,
+      "endShot": "077",
+      "startMode": "later-research",
+      "endMode": "later-research"
+    },
+    {
+      "id": "estimate-page",
+      "asset": "paper",
+      "shot": "080",
+      "progress": 0.05,
+      "gainDb": -33,
+      "endShot": "080",
+      "startMode": "total-estimate",
+      "endMode": "total-estimate"
+    },
+    {
+      "id": "act-page",
+      "asset": "paper",
+      "shot": "087",
+      "progress": 0.05,
+      "gainDb": -30,
+      "endShot": "088",
+      "startMode": "act-1956",
+      "endMode": "act-1956"
+    },
+    {
+      "id": "cleaner-air",
+      "asset": "shore-wind",
+      "shot": "089",
+      "progress": 0.1,
+      "gainDb": -41,
+      "endShot": "093",
+      "startMode": "smoke-controls",
+      "endMode": "not-instant"
+    },
+    {
+      "id": "ordinary-fire",
+      "asset": "coal-fire",
+      "shot": "097",
+      "progress": 0.05,
+      "gainDb": -39,
+      "endShot": "098",
+      "startMode": "ordinary-sources",
+      "endMode": "many-fires"
+    },
+    {
+      "id": "final-river",
+      "asset": "shore-wind",
+      "shot": "103",
+      "progress": 0.05,
+      "gainDb": -40,
+      "endShot": "105",
+      "startMode": "normal-fog-recall",
+      "endMode": "final-disaster"
+    }
+  ],
+  "defaultEnabled": true,
+  "defaultLevel": 0.65,
+  "voiceUnmodified": true,
+  "noMusic": true,
+  "historicalRecording": false,
+  "rights": "Original local noise/oscillator synthesis; no downloaded recordings.",
+  "mixIntent": "Restrained river wind, domestic coal fire, period traffic texture, footsteps and paper. No coughing, screams, cattle distress, medical monitor, explosions or trailer stingers. Effects are illustrative, not historical evidence.",
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "renderAuthorized": false,
+  "visualRevision": 2,
+  "semanticBindings": true,
+  "originalAssetBytesUnchanged": true
+}

@@ -1,0 +1,358 @@
+{
+  "projects": [
+    {
+      "path": "Animation/examples/conversation/project.json",
+      "validator": "classroom-v1",
+      "valid": true
+    },
+    {
+      "path": "Animation/examples/curiosity/project.json",
+      "validator": "classroom-v1",
+      "valid": true
+    },
+    {
+      "path": "Animation/story/examples/railway/story.json",
+      "validator": "story-v1",
+      "valid": true
+    },
+    {
+      "path": "Animation/story/examples/space-garden/story.json",
+      "validator": "story-v1",
+      "valid": true
+    }
+  ],
+  "subtitles": [
+    {
+      "path": "Animation/locked/source/public/demo/classroom-scarcity-30s-v2.srt",
+      "parsedCues": 38,
+      "valid": true
+    },
+    {
+      "path": "Animation/locked/source/public/demo/stickworld-scarcity-30s.srt",
+      "parsedCues": 37,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/alexandria/captions.srt",
+      "parsedCues": 15,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/alexandria/delivery/captions.srt",
+      "parsedCues": 15,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/aral-sea/delivery/captions.srt",
+      "parsedCues": 134,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/black-box-journey/delivery/captions.srt",
+      "parsedCues": 26,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/black-box-locations/delivery/captions.srt",
+      "parsedCues": 26,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/black-box-rebuilt/delivery/captions.srt",
+      "parsedCues": 26,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/black-box/delivery/captions.srt",
+      "parsedCues": 26,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/bulbous-bow/delivery/captions.srt",
+      "parsedCues": 83,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/carrington-event/delivery/captions.srt",
+      "parsedCues": 108,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/carrington-event/delivery/native-2k/captions.srt",
+      "parsedCues": 108,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/molasses-flood-rebuilt/delivery/captions.srt",
+      "parsedCues": 85,
+      "valid": true
+    },
+    {
+      "path": "Animation/projects/molasses-flood/delivery/captions.srt",
+      "parsedCues": 85,
+      "valid": true
+    },
+    {
+      "path": "Animation/story/demos/railway.srt",
+      "parsedCues": 22,
+      "valid": true
+    },
+    {
+      "path": "Animation/story/demos/space-garden.srt",
+      "parsedCues": 10,
+      "valid": true
+    },
+    {
+      "path": "psychology-of-human-attraction/public/demo/classroom-scarcity-30s-v2.srt",
+      "parsedCues": 38,
+      "valid": true
+    },
+    {
+      "path": "psychology-of-human-attraction/public/demo/classroom-scarcity-30s.srt",
+      "parsedCues": 37,
+      "valid": true
+    },
+    {
+      "path": "psychology-of-human-attraction/public/demo/scarcity-attraction-30s-en.srt",
+      "parsedCues": 37,
+      "valid": true
+    },
+    {
+      "path": "psychology-of-human-attraction/public/demo/scarcity-attraction-30s-shorts-9x16.srt",
+      "parsedCues": 37,
+      "valid": true
+    },
+    {
+      "path": "psychology-of-human-attraction/public/demo/stickworld-scarcity-30s.srt",
+      "parsedCues": 37,
+      "valid": true
+    },
+    {
+      "path": "psychology-of-human-attraction/public/demo/talk-to-society-demo-30s.srt",
+      "parsedCues": 34,
+      "valid": true
+    }
+  ],
+  "timelines": [
+    {
+      "path": "Animation/projects/aral-sea/narration.json",
+      "duration": 310.7916666666667,
+      "fps": 24,
+      "frames": 7459,
+      "frameDurationDelta": 0,
+      "captions": 134,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/beringia-crossing/narration.json",
+      "duration": 514.304348,
+      "fps": 24,
+      "frames": 12343,
+      "frameDurationDelta": 0.3043519999991986,
+      "captions": 0,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/black-box-journey/narration.json",
+      "duration": 65.04166666666667,
+      "fps": 24,
+      "frames": 1561,
+      "frameDurationDelta": 0,
+      "captions": 26,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/black-box-locations/narration.json",
+      "duration": 65.04166666666667,
+      "fps": 24,
+      "frames": 1561,
+      "frameDurationDelta": 0,
+      "captions": 26,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/black-box-rebuilt/narration.json",
+      "duration": 65.04166666666667,
+      "fps": 24,
+      "frames": 1561,
+      "frameDurationDelta": 0,
+      "captions": 26,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/black-box/timeline.json",
+      "duration": 65.04166666666667,
+      "fps": 24,
+      "frames": 1561,
+      "frameDurationDelta": 0,
+      "captions": 26,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/bulbous-bow/narration.json",
+      "duration": 205.25,
+      "fps": 24,
+      "frames": 4926,
+      "frameDurationDelta": 0,
+      "captions": 83,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/carrington-event/narration.json",
+      "duration": 283.0416666666667,
+      "fps": 24,
+      "frames": 6793,
+      "frameDurationDelta": 0,
+      "captions": 108,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/molasses-flood-rebuilt/narration.json",
+      "duration": 222.66666666666666,
+      "fps": 24,
+      "frames": 5344,
+      "frameDurationDelta": 0,
+      "captions": 85,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    },
+    {
+      "path": "Animation/projects/molasses-flood/narration.json",
+      "duration": 222.66666666666666,
+      "fps": 24,
+      "frames": 5344,
+      "frameDurationDelta": 0,
+      "captions": 85,
+      "invalidCaptionIntervals": 0,
+      "captionOverlaps": 0
+    }
+  ],
+  "cameraTraces": [
+    {
+      "path": "Animation/projects/black-box-journey/delivery/camera-trace.json",
+      "frames": 1561,
+      "nonfinite": 0,
+      "nonincreasing": 0,
+      "maxPositionStep": 26.860316901722925
+    },
+    {
+      "path": "Animation/projects/black-box-locations/delivery/camera-trace.json",
+      "frames": 1561,
+      "nonfinite": 0,
+      "nonincreasing": 0,
+      "maxPositionStep": 52.13846986672576
+    },
+    {
+      "path": "Animation/projects/black-box-rebuilt/delivery/camera-trace.json",
+      "frames": 1561,
+      "nonfinite": 0,
+      "nonincreasing": 0,
+      "maxPositionStep": 0.4838483900471559
+    },
+    {
+      "path": "Animation/projects/black-box/delivery/camera-trace.json",
+      "frames": 1561,
+      "nonfinite": 0,
+      "nonincreasing": 0,
+      "maxPositionStep": 0.2707469684959683
+    }
+  ],
+  "actorSupport": [
+    {
+      "site": "fish-market",
+      "actor": "market-vendor",
+      "t": 280,
+      "rootY": 0.8,
+      "feet": [
+        {
+          "bottomY": 0.8000000011920929,
+          "x": 1.555,
+          "z": 0.935,
+          "supportY": -0.08000000000000021,
+          "verticalGap": 0.8800000011920931
+        },
+        {
+          "bottomY": 0.8000000011920929,
+          "x": 1.2449999999999999,
+          "z": 0.9349999999999999,
+          "supportY": -0.08000000000000021,
+          "verticalGap": 0.8800000011920931
+        }
+      ]
+    },
+    {
+      "site": "fish-market",
+      "actor": "market-buyer",
+      "t": 280,
+      "rootY": 0.8,
+      "feet": [
+        {
+          "bottomY": 0.8000000011920929,
+          "x": 1.335,
+          "z": 2.845,
+          "supportY": -0.08000000000000064,
+          "verticalGap": 0.8800000011920935
+        },
+        {
+          "bottomY": 0.8000000011920929,
+          "x": 1.335,
+          "z": 3.1550000000000002,
+          "supportY": -0.0800000000000007,
+          "verticalGap": 0.8800000011920937
+        }
+      ]
+    },
+    {
+      "site": "ground-station",
+      "actor": "ground-tech",
+      "t": 280,
+      "rootY": 0.7,
+      "feet": [
+        {
+          "bottomY": 0.7000000011920928,
+          "x": 1.555,
+          "z": -3.065,
+          "supportY": -0.07999999999999932,
+          "verticalGap": 0.7800000011920921
+        },
+        {
+          "bottomY": 0.7000000011920928,
+          "x": 1.2449999999999999,
+          "z": -3.065,
+          "supportY": -0.07999999999999932,
+          "verticalGap": 0.7800000011920921
+        }
+      ]
+    },
+    {
+      "site": "canal-tree",
+      "actor": "canal-walker",
+      "t": 280,
+      "rootY": 0.8,
+      "feet": [
+        {
+          "bottomY": 0.8000000011920929,
+          "x": 1.355,
+          "z": 4.534999999999999,
+          "supportY": 0.15000000596046448,
+          "verticalGap": 0.6499999952316284
+        },
+        {
+          "bottomY": 0.8000000011920929,
+          "x": 1.045,
+          "z": 4.534999999999999,
+          "supportY": 0.15000000596046448,
+          "verticalGap": 0.6499999952316284
+        }
+      ]
+    }
+  ]
+}

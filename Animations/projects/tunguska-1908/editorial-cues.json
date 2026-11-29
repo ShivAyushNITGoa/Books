@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "kind": "pause-fitted-editorial-cues",
+  "audioSHA256": "e8abd3ce4bf0032a94e5a98097a4279d668156e13c8b45a2037dcd860e827aa8",
+  "origin": "pause-fitted-estimate",
+  "visualLeadSeconds": 0.12,
+  "measuredWordAligned": false,
+  "humanApproved": false,
+  "method": "Retained editorial phrase associations from the 1.15x review, then matched nearby observed PCM quiet intervals after the user-requested additional 1.10x speed-up. Pictures lead the selected pause endpoint by 120 ms. Phrase associations remain inferred, NOT recognized/measured words.",
+  "cues": [
+    {
+      "id": "01a",
+      "startSeconds": 0,
+      "quietInterval": null
+    },
+    {
+      "id": "01b",
+      "quietInterval": [
+        4.35,
+        4.62
+      ],
+      "previousQuietInterval": [
+        4.8,
+        5.08
+      ]
+    },
+    {
+      "id": "02a",
+      "quietInterval": [
+        6.67,
+        7.28
+      ],
+      "previousQuietInterval": [
+        7.33,
+        8.02
+      ]
+    },
+    {
+      "id": "02b",
+      "quietInterval": [
+        10.22,
+        10.62
+      ],
+      "previousQuietInterval": [
+        11.23,
+        11.68
+      ]
+    },
+    {
+      "id": "02c",
+      "quietInterval": [
+        14.12,
+        14.75
+      ],
+      "previousQuietInterval": [
+        15.53,
+        16.23
+      ]
+    },
+    {
+      "id": "03a",
+      "quietInterval": [
+        17.96,
+        18.89
+      ],
+      "previousQuietInterval": [
+        19.75,
+        20.78
+      ]
+    },
+    {
+      "id": "04a",
+      "quietInterval": [
+        21.06,
+        21.58
+      ],
+      "previousQuietInterval": [
+        23.14,
+        23.73
+      ]
+    },
+    {
+      "id": "04b",
+      "quietInterval": [
+        26.18,
+        26.5
+      ],
+      "previousQuietInterval": [
+        28.79,
+        29.15
+      ]
+    },
+    {
+      "id": "04c",
+      "quietInterval": [
+        29.06,
+        29.55
+      ],
+      "previousQuietInterval": [
+        31.94,
+        32.5
+      ]
+    },
+    {
+      "id": "05a",
+      "quietInterval": [
+        31.45,
+        32.2
+      ],
+      "previousQuietInterval": [
+        34.58,
+        35.43
+      ]
+    },
+    {
+      "id": "05b",
+      "quietInterval": [
+        33.22,
+        33.54
+      ],
+      "previousQuietInterval": [
+        36.54,
+        36.89
+      ]
+    },
+    {
+      "id": "05c",
+      "quietInterval": [
+        35.88,
+        36.15
+      ],
+      "previousQuietInterval": [
+        39.46,
+        39.75
+      ]
+    },
+    {
+      "id": "06a",
+      "quietInterval": [
+        38.46,
+        39.22
+      ],
+      "previousQuietInterval": [
+        42.29,
+        43.15
+      ]
+    },
+    {
+      "id": "06b",
+      "quietInterval": [
+        43.08,
+        43.73
+      ],
+      "previousQuietInterval": [
+        47.38,
+        48.1
+      ]
+    },
+    {
+      "id": "07a",
+      "quietInterval": [
+        49.87,
+        50.74
+      ],
+      "previousQuietInterval": [
+        54.84,
+        55.81
+      ]
+    },
+    {
+      "id": "07b",
+      "quietInterval": [
+        55.82,
+        56.27
+      ],
+      "previousQuietInterval": [
+        61.4,
+        61.9
+      ]
+    },
+    {
+      "id": "08a",
+      "quietInterval": [
+        58.69,
+        59.5
+      ],
+      "previousQuietInterval": [
+        64.54,
+        65.46
+      ]
+    },
+    {
+      "id": "08b",
+      "quietInterval": [
+        63.41,
+        64.25
+      ],
+      "previousQuietInterval": [
+        69.74,
+        70.67
+      ]
+    },
+    {
+      "id": "08c",
+      "quietInterval": [
+        67.53,
+        68.23
+      ],
+      "previousQuietInterval": [
+        74.27,
+        75.05
+      ]
+    },
+    {
+      "id": "09a",
+      "quietInterval": [
+        73.94,
+        74.89
+      ],
+      "previousQuietInterval": [
+        81.32,
+        82.38
+      ]
+    },
+    {
+      "id": "09b",
+      "quietInterval": [
+        77.42,
+        78.29
+      ],
+      "previousQuietInterval": [
+        85.15,
+        86.12
+      ]
+    },
+    {
+      "id": "09c",
+      "quietInterval": [
+        84.98,
+        85.77
+      ],
+      "previousQuietInterval": [
+        93.47,
+        94.34
+      ]
+    },
+    {
+      "id": "09d",
+      "quietInterval": [
+        89.58,
+        90.38
+      ],
+      "previousQuietInterval": [
+        98.52,
+        99.42
+      ]
+    },
+    {
+      "id": "10a",
+      "quietInterval": [
+        94.02,
+        94.69
+      ],
+      "previousQuietInterval": [
+        103.4,
+        104.16
+      ]
+    },
+    {
+      "id": "11a",
+      "quietInterval": [
+        96.85,
+        97.34
+      ],
+      "previousQuietInterval": [
+        106.53,
+        107.06
+      ]
+    },
+    {
+      "id": "11b",
+      "quietInterval": [
+        102.89,
+        103.24
+      ],
+      "previousQuietInterval": [
+        113.17,
+        113.57
+      ]
+    },
+    {
+      "id": "12a",
+      "quietInterval": [
+        107.27,
+        107.7
+      ],
+      "previousQuietInterval": [
+        118.0,
+        118.47
+      ]
+    },
+    {
+      "id": "12b",
+      "quietInterval": [
+        111.22,
+        111.88
+      ],
+      "previousQuietInterval": [
+        122.34,
+        123.07
+      ]
+    }
+  ],
+  "previousEditorialSHA256": "97a2a58b2403571871d8ca6a65164f5360b6195405edf5e02efc03f42fa905f0",
+  "additionalAudioRateFactor": 1.1,
+  "effectiveAudioRateFactor": 1.265
+}

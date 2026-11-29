@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "kind": "original-procedural-preview-sound-effects",
+  "project": "lake-karachay",
+  "assets": {
+    "shore-wind": {
+      "url": "review/sfx/shore-wind.wav",
+      "sha256": "a02558997382dfb148442dedd9e1b5288f2093ec5553511746aa98fb6e7f581d",
+      "durationSeconds": 6.8,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.13168932089452434
+    },
+    "water-lap": {
+      "url": "review/sfx/water-lap.wav",
+      "sha256": "14d434e526191633e7c5640b7f6e369afa13463b947792555a44a13adc314326",
+      "durationSeconds": 4.8,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.08515218396937778
+    },
+    "industrial-hum": {
+      "url": "review/sfx/industrial-hum.wav",
+      "sha256": "a768a358a3e4bbb7f27bb175a943908fbf0211f8f624eac077ef0d99721ece79",
+      "durationSeconds": 7.2,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.1932413149366741
+    },
+    "liquid-flow": {
+      "url": "review/sfx/liquid-flow.wav",
+      "sha256": "ca23735f7a70d6bb738949dd3d13d9e132dea135bcdd51c21621fb9a36b8f269",
+      "durationSeconds": 3.4,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.13878769203024263
+    },
+    "dry-gust": {
+      "url": "review/sfx/dry-gust.wav",
+      "sha256": "00a07342ef9c8ec46438a9c9d6ba7d12f4837e29ed3e9f6561f2f89d7dfad434",
+      "durationSeconds": 5.3,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.12141921270998937
+    },
+    "gravel": {
+      "url": "review/sfx/gravel.wav",
+      "sha256": "83c82d78ea2237a310b148eebb254251e03bd134db536eb843e57152f9f2ad52",
+      "durationSeconds": 2.8,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.0699278847686062
+    },
+    "block-set": {
+      "url": "review/sfx/block-set.wav",
+      "sha256": "8612f7352d6790ccb775ab8d70ce69d1e09ece2601a4f4cc0910fe0247e3bf95",
+      "durationSeconds": 1.25,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.05335069687984795
+    },
+    "paper": {
+      "url": "review/sfx/paper.wav",
+      "sha256": "0ced6392a4e930e7a1b100e5f69acee769ae5017367988b5f7b70554327cb8ab",
+      "durationSeconds": 0.65,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.10275783114049808
+    },
+    "relay": {
+      "url": "review/sfx/relay.wav",
+      "sha256": "413098f29b5a051ce234308bb72f2f43cbc9e05a9acf74b4082c30e0df1d6b69",
+      "durationSeconds": 0.35,
+      "sampleRate": 24000,
+      "channels": 2,
+      "peak": 0.82,
+      "rms": 0.04813515781307999
+    }
+  },
+  "events": [
+    {
+      "id": "opening-shore-air",
+      "asset": "shore-wind",
+      "shot": "01a",
+      "progress": 0,
+      "gainDb": -35,
+      "endShot": "01b"
+    },
+    {
+      "id": "opening-water-laps",
+      "asset": "water-lap",
+      "shot": "01a",
+      "progress": 0.1,
+      "gainDb": -33,
+      "endShot": "01b"
+    },
+    {
+      "id": "quiet-lake-air",
+      "asset": "shore-wind",
+      "shot": "02a",
+      "progress": 0,
+      "gainDb": -38,
+      "endShot": "02a"
+    },
+    {
+      "id": "coldwar-file-tab",
+      "asset": "paper",
+      "shot": "03b",
+      "progress": 0.02,
+      "gainDb": -34,
+      "endShot": "03b"
+    },
+    {
+      "id": "distant-plant-motor",
+      "asset": "industrial-hum",
+      "shot": "03b",
+      "progress": 0.05,
+      "gainDb": -33,
+      "endShot": "04a"
+    },
+    {
+      "id": "pipe-rack-contact",
+      "asset": "relay",
+      "shot": "04a",
+      "progress": 0.38,
+      "gainDb": -35,
+      "endShot": "04a"
+    },
+    {
+      "id": "vessel-liquid",
+      "asset": "liquid-flow",
+      "shot": "04b",
+      "progress": 0.08,
+      "gainDb": -31,
+      "endShot": "04b"
+    },
+    {
+      "id": "storage-route-contact",
+      "asset": "relay",
+      "shot": "04c",
+      "progress": 0.15,
+      "gainDb": -34,
+      "endShot": "04c"
+    },
+    {
+      "id": "outfall-flow",
+      "asset": "liquid-flow",
+      "shot": "05a",
+      "progress": 0.05,
+      "gainDb": -28,
+      "endShot": "05a"
+    },
+    {
+      "id": "water-section-lap",
+      "asset": "water-lap",
+      "shot": "05b",
+      "progress": 0.02,
+      "gainDb": -36,
+      "endShot": "05b"
+    },
+    {
+      "id": "instrument-contact",
+      "asset": "relay",
+      "shot": "06b",
+      "progress": 0.03,
+      "gainDb": -30,
+      "endShot": "06b"
+    },
+    {
+      "id": "danger-shore-air",
+      "asset": "shore-wind",
+      "shot": "07a",
+      "progress": 0.02,
+      "gainDb": -38,
+      "endShot": "07a"
+    },
+    {
+      "id": "drying-bed-wind",
+      "asset": "dry-gust",
+      "shot": "08a",
+      "progress": 0.04,
+      "gainDb": -35,
+      "endShot": "08c"
+    },
+    {
+      "id": "sediment-dust-gust",
+      "asset": "dry-gust",
+      "shot": "08b",
+      "progress": 0.09,
+      "gainDb": -29,
+      "endShot": "08c"
+    },
+    {
+      "id": "regional-air",
+      "asset": "shore-wind",
+      "shot": "09a",
+      "progress": 0.04,
+      "gainDb": -39,
+      "endShot": "09a"
+    },
+    {
+      "id": "first-gravel-fill",
+      "asset": "gravel",
+      "shot": "09c",
+      "progress": 0.05,
+      "gainDb": -28,
+      "endShot": "09c"
+    },
+    {
+      "id": "fine-gravel-fill",
+      "asset": "gravel",
+      "shot": "09c",
+      "progress": 0.52,
+      "gainDb": -33,
+      "endShot": "09c"
+    },
+    {
+      "id": "first-block-contact",
+      "asset": "block-set",
+      "shot": "10a",
+      "progress": 0.14,
+      "gainDb": -26,
+      "endShot": "10a"
+    },
+    {
+      "id": "second-block-contact",
+      "asset": "block-set",
+      "shot": "10a",
+      "progress": 0.46,
+      "gainDb": -29,
+      "endShot": "10a"
+    },
+    {
+      "id": "last-block-contact",
+      "asset": "block-set",
+      "shot": "10a",
+      "progress": 0.82,
+      "gainDb": -30,
+      "endShot": "10a"
+    },
+    {
+      "id": "cover-gravel-settle",
+      "asset": "gravel",
+      "shot": "10b",
+      "progress": 0.1,
+      "gainDb": -34,
+      "endShot": "10b"
+    },
+    {
+      "id": "monitoring-contact",
+      "asset": "relay",
+      "shot": "12a",
+      "progress": 0.05,
+      "gainDb": -37,
+      "endShot": "12a"
+    },
+    {
+      "id": "final-open-air",
+      "asset": "shore-wind",
+      "shot": "12c",
+      "progress": 0,
+      "gainDb": -40,
+      "endShot": "12c"
+    }
+  ],
+  "defaultEnabled": true,
+  "defaultLevel": 0.65,
+  "voiceUnmodified": true,
+  "noMusic": true,
+  "historicalRecording": false,
+  "radiationMeasurementAudio": false,
+  "rights": "Original locally synthesized noise/oscillator assets. No downloaded samples or historical recordings.",
+  "mixIntent": "Restrained environmental/industrial/construction design beneath narration. Radiation remains silent: no Geiger-rate simulation, radioactive glow sound, bomb blast, explosion or trailer stinger. Contact sounds are illustrative, not site recordings. Every event is bounded to its relevant shot or contiguous shot range.",
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "renderAuthorized": false
+}

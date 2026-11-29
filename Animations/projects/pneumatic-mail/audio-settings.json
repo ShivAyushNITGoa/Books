@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "active-review-audio",
+  "voiceId": "voice-09",
+  "effectiveRateFactor": 1.1,
+  "additionalRateFactor": 1.1,
+  "rateMeaning": "Pitch-preserving 1.10x of this project ORIGINAL generated voice, applied once",
+  "wav": "pneumatic-VO-1.10x-master.wav",
+  "mp3": "pneumatic-VO-1.10x.mp3",
+  "masterSHA256": "0f8491319ebd60e04a5c68a59843eed1d2860d2ff0794fe0c6745991736b92b6",
+  "audioSHA256": "df328aafbdf5e6747a9e10923cfe9f8e017e9aea418f8749f378d626e60b704d",
+  "durationSeconds": 106.033125,
+  "samples": 5089590,
+  "sampleRate": 48000,
+  "channels": 2,
+  "durationFrames": 3181,
+  "playerRate": 1,
+  "measuredWordAligned": false,
+  "renderAuthorized": false
+}

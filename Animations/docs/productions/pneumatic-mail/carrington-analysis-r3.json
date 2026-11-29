@@ -1,0 +1,74 @@
+{
+  "kind": "carrington-reference-analysis",
+  "referenceBranch": "arena/f575cde5-books",
+  "fetchedCommit": "653206fdd3e351fd42a7bbf4c3fe1ea4567dd848",
+  "pull": "git pull --ff-only origin arena/f575cde5-books: Already up to date. Current session branch unchanged.",
+  "referenceTreeMatchesWorkingTree": true,
+  "readFiles": {
+    "film.js": "d034c35b7f326ef028dd851ed32c3be8d1c84441de5b520a3d06bbc1c3cf6347",
+    "direction/camera.js": "2b488f2487c3a49b6b3c2e5174db8dbfe82762ee90ee906854166659b7524dfd",
+    "direction/shots.js": "dce45e96734bca71efb8be02a04d7e1f4efd935f3376959901503130edb60bb0",
+    "world/common.js": "a76e8e4f2336cf9ba17161e78456202b74cfdd2bf1b8ea24a79573e50c6cd2a3",
+    "world/architecture.js": "44df16e2b9b14c35fa52c9122b893b7d79a60db2c6d31fc4bc1c7dd506fc8857",
+    "world/index.js": "b9e915fcb26ff9f3e71a587fb8725ee7c0844d5f9f5a180b5a43144f256dd69a",
+    "engine/geometry.js": "ccb1580b15a7cb678d1fd9e40cea41b09d8713004734d7477e7d58fd94913963",
+    "cast/actor.js": "8b2748b7c0aa09641fbb84480ff6ba43d03d53f04e64a950720a5ff8f2b5a493",
+    "cast/motion.js": "9225406a5b093c457cdc1578c4bc3bac1c4957f1a1acdb5cb1a408c1fd6f8c2a",
+    "IMPROVEMENT_HISTORY.md": "c7048316e88ca6d880a04172045de84b922db9a40f72b74d59051383cb03d9fb",
+    "README.md": "e00a75240e059e227404cdb6e541e0a9742d7dcc14c5ebf6b26a34172a50c792",
+    "tests/production.test.mjs": "97ef11ad8c71831ec5436eb8fb5d0d178a5619f281842bc4777ce11c2063cec2"
+  },
+  "findings": [
+    {
+      "reference": "film.js",
+      "mechanism": "PerspectiveCamera + real WebGL depth buffer, ACES color mapping, key/fill/hemisphere lighting; audio currentTime is master",
+      "currentWeakness": "Orthographic projected faces needed painter-order workarounds and looked like separate tabletop plates",
+      "application": "Real WebGL renderer and PerspectiveCamera, same HTML VO clock, 540x960 composite with much smaller editorial bars."
+    },
+    {
+      "reference": "cast/actor.js; cast/motion.js",
+      "mechanism": "Rounded head/torso, attached face features and hair cap/curls, analytical two-bone IK, task contacts; gait derives from actual root distance",
+      "currentWeakness": "Faceted box-like clerk, envelopes moved independently from hands",
+      "application": "Rounded postal clerk rig with targeted arm IK, real foot-floor support, hand-held letter and reach checks. No fake stationary walking."
+    },
+    {
+      "reference": "world/architecture.js",
+      "mechanism": "Opaque complete roof/four walls, real window/door apertures, fixed envelope, no camera-dependent vanishing wall",
+      "currentWeakness": "Open stage-room interpretation",
+      "application": "Enclosed period postal office and machinery/modern rooms. Place lens in clear aisle; doorway or editorial cut rather than passing through walls."
+    },
+    {
+      "reference": "direction/camera.js; direction/shots.js",
+      "mechanism": "Independent world eye/aim anchors, bounded tangents, logarithmic distance for large-scale transfers; no alternating sine orbit",
+      "currentWeakness": "Small shared viewport zoom with little genuine camera bearing/depth change",
+      "application": "Per-set authored 3D eye/aim tracks, moving side dolly/height changes/macros for carriers and valves. Same-plate camera remains continuous across 13 joins; intentional cuts between sets remain."
+    },
+    {
+      "reference": "world/common.js; engine/geometry.js",
+      "mechanism": "Material/geometry caches, static opaque batching, labels separate from dynamic rigs, supporting furniture and real terminal positions",
+      "currentWeakness": "Every projected face consumed the 500-shape adapter budget; pipe connections were schematic image-space segments",
+      "application": "MeshStandardMaterial metal/wood/brick palette, static mesh batching, shared exact pipe ports, curved routes with preserved endpoints, inner pipe walls/caps."
+    },
+    {
+      "reference": "tests/production.test.mjs; film.js inspect",
+      "mechanism": "All-frame transforms, camera safety, hand reach, foot contacts, table-clearance tests, not just finite vertices",
+      "currentWeakness": "Shape-contract passes did not prove contact/3D sightline validity",
+      "application": "New native and actual-WebGL tests for contacts, scene shells, frusta/hero marks, eye/aim continuity, camera envelopes, endpoint and deterministic seeking."
+    }
+  ],
+  "notCopied": [
+    "Carrington voice-04 / 1.2x rate",
+    "landscape aspect / 24fps / 2K export settings",
+    "solar/ship/Earth assets or historical scenes",
+    "prior human approval/QA evidence",
+    "protected Animation files or immutable sources"
+  ],
+  "constraintsPreserved": [
+    "Selected playful voice09 byte-for-byte",
+    "Second full script / 34 paragraphs",
+    "1.10x original / 3181 frames / 30fps",
+    "48 beat timings and 28 SFX events",
+    "No new model or speech generation",
+    "No encoded export authorization for this project"
+  ]
+}

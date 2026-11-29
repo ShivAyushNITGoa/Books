@@ -1,0 +1,209 @@
+{
+  "kind": "pause-fitted-editorial-timing-revision",
+  "previousMethod": "Character-weighted estimated allocation with fixed shot floors",
+  "newMethod": "Observed quiet interval endpoints, editor-inferred phrase association, 120 ms visual lead, rounded to 30 fps. Not word alignment.",
+  "maximumAdvanceSeconds": 3.6667,
+  "maximumLaterSeconds": 1.3333,
+  "shots": [
+    {
+      "id": "01a",
+      "cueIn": "One morning",
+      "previousStartSeconds": 0.0,
+      "newStartSeconds": 0.0,
+      "changeSeconds": 0.0
+    },
+    {
+      "id": "01b",
+      "cueIn": "so violently",
+      "previousStartSeconds": 3.6333,
+      "newStartSeconds": 4.9667,
+      "changeSeconds": 1.3333
+    },
+    {
+      "id": "02a",
+      "cueIn": "But here's the strange part.",
+      "previousStartSeconds": 7.6333,
+      "newStartSeconds": 7.9,
+      "changeSeconds": 0.2667
+    },
+    {
+      "id": "02b",
+      "cueIn": "No mountain of debris.",
+      "previousStartSeconds": 11.7,
+      "newStartSeconds": 11.5667,
+      "changeSeconds": -0.1333
+    },
+    {
+      "id": "02c",
+      "cueIn": "It was as if something had punched the Earth",
+      "previousStartSeconds": 16.4,
+      "newStartSeconds": 16.1,
+      "changeSeconds": -0.3
+    },
+    {
+      "id": "03a",
+      "cueIn": "It happened on June 30, 1908.",
+      "previousStartSeconds": 21.0333,
+      "newStartSeconds": 20.6667,
+      "changeSeconds": -0.3667
+    },
+    {
+      "id": "04a",
+      "cueIn": "People in a remote part of Siberia saw",
+      "previousStartSeconds": 24.0,
+      "newStartSeconds": 23.6,
+      "changeSeconds": -0.4
+    },
+    {
+      "id": "04b",
+      "cueIn": "Some witnesses described",
+      "previousStartSeconds": 29.3,
+      "newStartSeconds": 29.0333,
+      "changeSeconds": -0.2667
+    },
+    {
+      "id": "04c",
+      "cueIn": "Then came",
+      "previousStartSeconds": 33.3667,
+      "newStartSeconds": 32.3667,
+      "changeSeconds": -1.0
+    },
+    {
+      "id": "05a",
+      "cueIn": "The ground shook.",
+      "previousStartSeconds": 36.4667,
+      "newStartSeconds": 35.3,
+      "changeSeconds": -1.1667
+    },
+    {
+      "id": "05b",
+      "cueIn": "Windows shattered",
+      "previousStartSeconds": 38.9667,
+      "newStartSeconds": 36.7667,
+      "changeSeconds": -2.2
+    },
+    {
+      "id": "05c",
+      "cueIn": "and a powerful shockwave",
+      "previousStartSeconds": 42.6667,
+      "newStartSeconds": 39.6333,
+      "changeSeconds": -3.0333
+    },
+    {
+      "id": "06a",
+      "cueIn": "When scientists eventually reached the region,",
+      "previousStartSeconds": 46.5,
+      "newStartSeconds": 43.0333,
+      "changeSeconds": -3.4667
+    },
+    {
+      "id": "06b",
+      "cueIn": "Trees had been knocked down",
+      "previousStartSeconds": 51.6333,
+      "newStartSeconds": 47.9667,
+      "changeSeconds": -3.6667
+    },
+    {
+      "id": "07a",
+      "cueIn": "And near the centre,",
+      "previousStartSeconds": 58.0667,
+      "newStartSeconds": 55.7,
+      "changeSeconds": -2.3667
+    },
+    {
+      "id": "07b",
+      "cueIn": "But their branches and bark",
+      "previousStartSeconds": 63.4667,
+      "newStartSeconds": 61.7667,
+      "changeSeconds": -1.7
+    },
+    {
+      "id": "08a",
+      "cueIn": "So naturally, the first question was:",
+      "previousStartSeconds": 67.3667,
+      "newStartSeconds": 65.3333,
+      "changeSeconds": -2.0333
+    },
+    {
+      "id": "08b",
+      "cueIn": "Scientists searched for a massive impact crater.",
+      "previousStartSeconds": 71.7,
+      "newStartSeconds": 70.5333,
+      "changeSeconds": -1.1667
+    },
+    {
+      "id": "08c",
+      "cueIn": "They searched for the giant rock.",
+      "previousStartSeconds": 75.8333,
+      "newStartSeconds": 74.9333,
+      "changeSeconds": -0.9
+    },
+    {
+      "id": "09a",
+      "cueIn": "But the explanation",
+      "previousStartSeconds": 82.0,
+      "newStartSeconds": 82.2667,
+      "changeSeconds": 0.2667
+    },
+    {
+      "id": "09b",
+      "cueIn": "Scientists now believe a space rock, probably an asteroid,",
+      "previousStartSeconds": 85.9,
+      "newStartSeconds": 86.0,
+      "changeSeconds": 0.1
+    },
+    {
+      "id": "09c",
+      "cueIn": "The intense pressure and heat",
+      "previousStartSeconds": 93.2667,
+      "newStartSeconds": 94.2333,
+      "changeSeconds": 0.9667
+    },
+    {
+      "id": "09d",
+      "cueIn": "The explosion released an enormous shockwave",
+      "previousStartSeconds": 98.4667,
+      "newStartSeconds": 99.3,
+      "changeSeconds": 0.8333
+    },
+    {
+      "id": "10a",
+      "cueIn": "This became known as",
+      "previousStartSeconds": 103.4333,
+      "newStartSeconds": 104.0333,
+      "changeSeconds": 0.6
+    },
+    {
+      "id": "11a",
+      "cueIn": "And the most terrifying part?",
+      "previousStartSeconds": 106.8667,
+      "newStartSeconds": 106.9333,
+      "changeSeconds": 0.0667
+    },
+    {
+      "id": "11b",
+      "cueIn": "Imagine something that small",
+      "previousStartSeconds": 112.2667,
+      "newStartSeconds": 113.4333,
+      "changeSeconds": 1.1667
+    },
+    {
+      "id": "12a",
+      "cueIn": "And if it had exploded above a major city",
+      "previousStartSeconds": 117.0667,
+      "newStartSeconds": 118.3333,
+      "changeSeconds": 1.2667
+    },
+    {
+      "id": "12b",
+      "cueIn": "This story could have been",
+      "previousStartSeconds": 121.7333,
+      "newStartSeconds": 122.9333,
+      "changeSeconds": 1.2
+    }
+  ],
+  "measuredWordAligned": false,
+  "humanApproved": false,
+  "voiceModified": false,
+  "renderStarted": false
+}

@@ -1,0 +1,854 @@
+{
+  "kind": "editorial-pause-associations",
+  "audioSHA256": "96c15ed5d54e31958a473aecc0fc6c83c80d6b4902336a443e475914ab0e8058",
+  "quietThresholdRMS": 0.008,
+  "minimumQuietSeconds": 0.12,
+  "quietIntervals": [
+    [
+      0.0,
+      0.26
+    ],
+    [
+      2.74,
+      3.18
+    ],
+    [
+      3.69,
+      4.28
+    ],
+    [
+      5.01,
+      5.3
+    ],
+    [
+      6.42,
+      6.92
+    ],
+    [
+      9.42,
+      9.77
+    ],
+    [
+      12.66,
+      13.15
+    ],
+    [
+      15.57,
+      16.38
+    ],
+    [
+      16.85,
+      17.29
+    ],
+    [
+      18.44,
+      18.98
+    ],
+    [
+      20.39,
+      20.67
+    ],
+    [
+      22.26,
+      22.95
+    ],
+    [
+      24.0,
+      24.71
+    ],
+    [
+      26.67,
+      27.3
+    ],
+    [
+      28.49,
+      28.66
+    ],
+    [
+      29.79,
+      30.59
+    ],
+    [
+      32.31,
+      32.65
+    ],
+    [
+      34.45,
+      34.61
+    ],
+    [
+      35.72,
+      36.45
+    ],
+    [
+      37.99,
+      38.22
+    ],
+    [
+      38.55,
+      38.69
+    ],
+    [
+      39.61,
+      40.29
+    ],
+    [
+      43.45,
+      43.91
+    ],
+    [
+      44.93,
+      45.2
+    ],
+    [
+      46.71,
+      47.06
+    ],
+    [
+      49.28,
+      50.03
+    ],
+    [
+      51.72,
+      52.24
+    ],
+    [
+      55.97,
+      56.44
+    ],
+    [
+      57.55,
+      58.23
+    ],
+    [
+      59.98,
+      60.11
+    ],
+    [
+      60.91,
+      61.53
+    ],
+    [
+      63.54,
+      64.41
+    ],
+    [
+      67.18,
+      67.66
+    ],
+    [
+      67.67,
+      67.81
+    ],
+    [
+      71.11,
+      71.64
+    ],
+    [
+      71.73,
+      71.85
+    ],
+    [
+      72.4,
+      72.55
+    ],
+    [
+      76.21,
+      76.79
+    ],
+    [
+      78.53,
+      79.11
+    ],
+    [
+      81.61,
+      82.1
+    ],
+    [
+      84.89,
+      85.15
+    ],
+    [
+      87.21,
+      87.97
+    ],
+    [
+      90.01,
+      90.63
+    ],
+    [
+      91.09,
+      91.21
+    ],
+    [
+      92.67,
+      93.15
+    ],
+    [
+      94.3,
+      95.15
+    ],
+    [
+      99.37,
+      99.87
+    ],
+    [
+      101.37,
+      101.69
+    ],
+    [
+      102.69,
+      103.33
+    ],
+    [
+      107.25,
+      108.09
+    ],
+    [
+      109.96,
+      110.52
+    ],
+    [
+      113.62,
+      113.74
+    ],
+    [
+      116.09,
+      116.54
+    ],
+    [
+      117.62,
+      118.03
+    ],
+    [
+      119.26,
+      119.63
+    ],
+    [
+      122.4,
+      122.53
+    ],
+    [
+      123.72,
+      124.73
+    ],
+    [
+      129.01,
+      129.74
+    ],
+    [
+      131.72,
+      131.97
+    ],
+    [
+      133.6,
+      134.24
+    ],
+    [
+      137.25,
+      137.85
+    ],
+    [
+      140.51,
+      141.45
+    ],
+    [
+      143.23,
+      143.62
+    ],
+    [
+      146.67,
+      147.75
+    ],
+    [
+      148.73,
+      148.89
+    ],
+    [
+      150.44,
+      151.03
+    ],
+    [
+      154.02,
+      154.65
+    ],
+    [
+      155.84,
+      156.45
+    ],
+    [
+      159.2,
+      160.28
+    ],
+    [
+      160.59,
+      160.91
+    ],
+    [
+      161.73,
+      162.1
+    ],
+    [
+      163.52,
+      164.25
+    ],
+    [
+      165.57,
+      166.33
+    ],
+    [
+      167.62,
+      168.7
+    ],
+    [
+      170.48,
+      171.45
+    ],
+    [
+      172.03,
+      172.3
+    ],
+    [
+      176.75,
+      177.59
+    ],
+    [
+      178.59,
+      178.76
+    ],
+    [
+      180.28,
+      181.05
+    ],
+    [
+      183.96,
+      184.75
+    ],
+    [
+      187.69,
+      187.83
+    ],
+    [
+      188.54,
+      189.48
+    ],
+    [
+      190.01,
+      190.75
+    ],
+    [
+      192.14,
+      192.3
+    ],
+    [
+      193.05,
+      193.29
+    ],
+    [
+      194.58,
+      194.77
+    ],
+    [
+      195.78,
+      195.92
+    ],
+    [
+      196.81,
+      197.72
+    ],
+    [
+      198.43,
+      198.58
+    ],
+    [
+      201.97,
+      202.74
+    ],
+    [
+      203.83,
+      204.08
+    ],
+    [
+      205.96,
+      206.66
+    ],
+    [
+      208.31,
+      208.48
+    ],
+    [
+      210.67,
+      210.79
+    ],
+    [
+      210.89,
+      211.64
+    ],
+    [
+      212.82,
+      213.25
+    ],
+    [
+      214.75,
+      214.88
+    ],
+    [
+      214.9,
+      215.89
+    ],
+    [
+      217.41,
+      217.62
+    ],
+    [
+      220.42,
+      220.57
+    ],
+    [
+      222.66,
+      223.29
+    ],
+    [
+      225.83,
+      226.53
+    ],
+    [
+      228.0,
+      228.51
+    ],
+    [
+      229.71,
+      230.24
+    ],
+    [
+      233.13,
+      233.61
+    ],
+    [
+      235.21,
+      236.08
+    ],
+    [
+      237.17,
+      237.6
+    ],
+    [
+      238.78,
+      238.91
+    ],
+    [
+      238.92,
+      239.65
+    ],
+    [
+      242.1,
+      242.66
+    ],
+    [
+      243.39,
+      243.51
+    ],
+    [
+      246.2,
+      246.68141666666668
+    ]
+  ],
+  "paragraphAssociations": [
+    {
+      "scriptIndex": 0,
+      "startSeconds": 0.0,
+      "endSeconds": 5.22,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 1,
+      "startSeconds": 5.22,
+      "endSeconds": 6.84,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 2,
+      "startSeconds": 6.84,
+      "endSeconds": 9.69,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 3,
+      "startSeconds": 9.69,
+      "endSeconds": 17.21,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 4,
+      "startSeconds": 17.21,
+      "endSeconds": 20.590000000000003,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 5,
+      "startSeconds": 20.590000000000003,
+      "endSeconds": 22.87,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 6,
+      "startSeconds": 22.87,
+      "endSeconds": 24.630000000000003,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 7,
+      "startSeconds": 24.630000000000003,
+      "endSeconds": 28.580000000000002,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 8,
+      "startSeconds": 28.580000000000002,
+      "endSeconds": 30.51,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 9,
+      "startSeconds": 30.51,
+      "endSeconds": 34.53,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 10,
+      "startSeconds": 34.53,
+      "endSeconds": 38.61,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 11,
+      "startSeconds": 38.61,
+      "endSeconds": 43.83,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 12,
+      "startSeconds": 43.83,
+      "endSeconds": 49.95,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 13,
+      "startSeconds": 49.95,
+      "endSeconds": 52.160000000000004,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 14,
+      "startSeconds": 52.160000000000004,
+      "endSeconds": 56.36,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 15,
+      "startSeconds": 56.36,
+      "endSeconds": 58.15,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 16,
+      "startSeconds": 58.15,
+      "endSeconds": 61.45,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 17,
+      "startSeconds": 61.45,
+      "endSeconds": 63.781818181818174,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 18,
+      "startSeconds": 64.16363636363636,
+      "endSeconds": 67.58,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 19,
+      "startSeconds": 67.58,
+      "endSeconds": 71.56,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 20,
+      "startSeconds": 71.56,
+      "endSeconds": 76.71000000000001,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 21,
+      "startSeconds": 76.71000000000001,
+      "endSeconds": 79.03,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 22,
+      "startSeconds": 79.03,
+      "endSeconds": 82.02,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 23,
+      "startSeconds": 82.02,
+      "endSeconds": 85.07000000000001,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 24,
+      "startSeconds": 85.07000000000001,
+      "endSeconds": 87.89,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 25,
+      "startSeconds": 87.89,
+      "endSeconds": 91.13,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 26,
+      "startSeconds": 91.13,
+      "endSeconds": 93.07000000000001,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 27,
+      "startSeconds": 93.07000000000001,
+      "endSeconds": 95.07000000000001,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 28,
+      "startSeconds": 95.07000000000001,
+      "endSeconds": 99.79,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 29,
+      "startSeconds": 99.79,
+      "endSeconds": 101.61,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 30,
+      "startSeconds": 101.61,
+      "endSeconds": 108.01,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 31,
+      "startSeconds": 108.01,
+      "endSeconds": 110.44,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 32,
+      "startSeconds": 110.44,
+      "endSeconds": 116.46000000000001,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 33,
+      "startSeconds": 116.46000000000001,
+      "endSeconds": 117.95,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 34,
+      "startSeconds": 117.95,
+      "endSeconds": 119.55,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 35,
+      "startSeconds": 119.55,
+      "endSeconds": 124.09090909090908,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 36,
+      "startSeconds": 124.47272727272725,
+      "endSeconds": 129.66,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 37,
+      "startSeconds": 129.66,
+      "endSeconds": 134.16,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 38,
+      "startSeconds": 134.16,
+      "endSeconds": 137.76999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 39,
+      "startSeconds": 137.76999999999998,
+      "endSeconds": 141.36999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 40,
+      "startSeconds": 141.36999999999998,
+      "endSeconds": 148.80999999999997,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 41,
+      "startSeconds": 148.80999999999997,
+      "endSeconds": 150.95,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 42,
+      "startSeconds": 150.95,
+      "endSeconds": 156.36999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 43,
+      "startSeconds": 156.36999999999998,
+      "endSeconds": 160.82999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 44,
+      "startSeconds": 160.82999999999998,
+      "endSeconds": 164.17,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 45,
+      "startSeconds": 164.17,
+      "endSeconds": 166.25,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 46,
+      "startSeconds": 166.25,
+      "endSeconds": 168.61999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 47,
+      "startSeconds": 168.61999999999998,
+      "endSeconds": 170.79999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 48,
+      "startSeconds": 171.1818181818182,
+      "endSeconds": 177.51,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 49,
+      "startSeconds": 177.51,
+      "endSeconds": 180.97,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 50,
+      "startSeconds": 180.97,
+      "endSeconds": 184.67,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 51,
+      "startSeconds": 184.67,
+      "endSeconds": 187.75,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 52,
+      "startSeconds": 187.75,
+      "endSeconds": 189.39999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 53,
+      "startSeconds": 189.39999999999998,
+      "endSeconds": 197.64,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 54,
+      "startSeconds": 197.64,
+      "endSeconds": 202.66,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 55,
+      "startSeconds": 202.66,
+      "endSeconds": 206.57999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 56,
+      "startSeconds": 206.57999999999998,
+      "endSeconds": 210.70999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 57,
+      "startSeconds": 210.70999999999998,
+      "endSeconds": 215.25454545454545,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 58,
+      "startSeconds": 215.6363636363636,
+      "endSeconds": 223.20999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 59,
+      "startSeconds": 223.20999999999998,
+      "endSeconds": 226.45,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 60,
+      "startSeconds": 226.45,
+      "endSeconds": 228.42999999999998,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 61,
+      "startSeconds": 228.42999999999998,
+      "endSeconds": 230.16,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 62,
+      "startSeconds": 230.16,
+      "endSeconds": 236.0,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 63,
+      "startSeconds": 236.0,
+      "endSeconds": 239.57,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    },
+    {
+      "scriptIndex": 64,
+      "startSeconds": 239.57,
+      "endSeconds": 246.68141666666668,
+      "method": "Known clip boundary + character-weighted ordered PCM pause association; NOT recognized words"
+    }
+  ],
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "limits": "Amplitude is measured; paragraph-to-pause association is inferred, not ASR or verified word alignment. Known generated-clip boundaries constrain estimates.",
+  "revision": 2,
+  "visualSubdivisionMethod": "Every paragraph is partitioned into exact-text story beats, within the existing inferred paragraph interval. Long beats get motivated inserts <=3.6s (qualified estimate holds <=4.2s). This does not measure words.",
+  "voiceRateUnchanged": 1.1
+}

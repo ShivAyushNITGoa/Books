@@ -1,0 +1,1249 @@
+{
+  "kind": "lake-karachay-continuous-camera-revision-04",
+  "selectedVoice": "voice-03",
+  "activeOriginalRateFactor": 1.1,
+  "rateReplacesPrevious1_20x": true,
+  "compoundRetime": false,
+  "pitchPreserving": true,
+  "originalAssemblySeconds": 104.68,
+  "activeAudio": {
+    "schemaVersion": 1,
+    "kind": "active-review-audio",
+    "voiceId": "voice-03",
+    "effectiveRateFactor": 1.1,
+    "additionalRateFactor": 1.1,
+    "rateMeaning": "1.10x from the ORIGINAL generated Lake Karachay recording; replaces 1.20x, not compounded",
+    "wav": "karachay-VO-1.10x-master.wav",
+    "mp3": "karachay-VO-1.10x.mp3",
+    "masterSHA256": "dca13e7ed6e1a309a542cf9ecb72741b3b70712e4c928396fd0d9864b11165f3",
+    "audioSHA256": "4296547a5325ce018886fcb91b5173f6c5636884fee35a7b599aedb1989cdbed",
+    "durationSeconds": 95.17695833333333,
+    "samples": 4568494,
+    "sampleRate": 48000,
+    "channels": 2,
+    "durationFrames": 2856,
+    "playerRate": 1,
+    "measuredWordAligned": false,
+    "renderAuthorized": false,
+    "report": "voice-preparation-1.10x.json"
+  },
+  "originalAndPreviousAudioPreserved": true,
+  "spokenParagraphs": 25,
+  "scriptStageDirectionsSpoken": false,
+  "visualShots": 30,
+  "sequences": 12,
+  "format": "vertical-9:16-cinematic-2D",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "maximumShapesPerFrame": 313,
+  "allFramesInspected": 2856,
+  "warningFrames": 0,
+  "failureFrames": 0,
+  "actualRuntimeCaptures": 90,
+  "all30MidpointSeekPixelsEqual": true,
+  "projectTestsPassed": 21,
+  "toolkitCheckPassed": true,
+  "sourceBinding": "bfc8f4fdbb866056255568138ca5e5c224e4a94bfe37fc2227141f66bde1bb0b",
+  "sourceSHA256": {
+    "film.js": "5076e5edad38d5c4b648a49a0329c00570ad2e8a428782fe2971c5518196c25f",
+    "drawing.js": "6c65684e3a67f0dabdef2acbe1323e7d81869f431d6194865f0694a25ade719f",
+    "direction-math.js": "a5025e2d307c99c7602d829b535c7badaecbd794d3fc988e14df3a731ef6541b",
+    "shot-plan.js": "61331b498fe482f74c8d146ded6cd69741e38772d5f36cae86f20fba71d6a57b",
+    "project.json": "2e7fb74704ef7edcfe3950a74b2ba3a9492e056e00ae09f622988306a46ab61f",
+    "script.json": "929ee27d045946fb26af87984757b907caf4edc8abbfeeada0f866039631caf4",
+    "audio-settings.json": "bf73087cb860a1884ec374b4e066bea62c1dc7e7ee6bca65886a460392204c15",
+    "preview.js": "e6e04dfd7a55c891218f2293d3e7d5eb1ced8f4cf03d92805ee9afb5ca605f9b",
+    "sfx-plan.json": "5f8f6142857fd86ee4c38ab3ad5520a3bc436aca37f74855335a63a2d12eeb5d",
+    "review-sfx.js": "139281abac3212eedafb8126101ccf3d9c7c0d6b597a6fd5e9f61122d4c64c99",
+    "camera-continuity.json": "bb47ba07f3edc647f26eaaa468ba8e01d760c24babf3d99898844453185fc83d"
+  },
+  "browserReview": {
+    "passed": true,
+    "kind": "lake-karachay-live-narrated-preview-browser-check",
+    "voice": "voice-03",
+    "fullNarrationParagraphs": 25,
+    "sourceBinding": "bfc8f4fdbb866056255568138ca5e5c224e4a94bfe37fc2227141f66bde1bb0b",
+    "audioSHA256": "4296547a5325ce018886fcb91b5173f6c5636884fee35a7b599aedb1989cdbed",
+    "actualMP3Decode": {
+      "seconds": 95.17693877551021,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.0747476906537266,
+      "sampledPeak": 0.5756316184997559
+    },
+    "noAutoplay": true,
+    "playerRate": 1,
+    "effectiveOriginalRate": 1.1,
+    "all30ShotSeeksPassed": [
+      "01a",
+      "01b",
+      "01c",
+      "02a",
+      "02b",
+      "03a",
+      "03b",
+      "04a",
+      "04b",
+      "04c",
+      "05a",
+      "05b",
+      "06a",
+      "06b",
+      "07a",
+      "07b",
+      "08a",
+      "08b",
+      "08c",
+      "09a",
+      "09b",
+      "09c",
+      "10a",
+      "10b",
+      "11a",
+      "11b",
+      "11c",
+      "12a",
+      "12b",
+      "12c"
+    ],
+    "terminalFrame": 2855,
+    "playbackPauseRestartPassed": true,
+    "secondSpeedupPrevented": true,
+    "mobile": {
+      "overflow": false,
+      "canvasWidth": 313.328125
+    },
+    "directionBoard": {
+      "cards": 30,
+      "detailNotes": 30,
+      "images": 30,
+      "overflow": false
+    },
+    "browserErrors": [],
+    "externalRequests": [],
+    "writeRequests": [],
+    "videoEncoded": false,
+    "measuredWordAligned": false,
+    "humanListeningAccepted": false,
+    "humanApproved": false
+  },
+  "fullRealTimePlaythrough": {
+    "passed": true,
+    "soundEventCount": 23,
+    "allSoundEventWindowsVisited": true,
+    "kind": "full-real-time-lake-karachay-VO-playthrough",
+    "wallSeconds": 95.446,
+    "state": {
+      "time": 95.176958,
+      "duration": 95.17695833333333,
+      "frame": 2855,
+      "shot": "12c",
+      "playing": false,
+      "ended": true,
+      "playbackRate": 1,
+      "voice": "voice-03",
+      "effectiveRate": 1.1,
+      "shotCount": 30,
+      "frames": 2856,
+      "audioSHA256": "4296547a5325ce018886fcb91b5173f6c5636884fee35a7b599aedb1989cdbed",
+      "sourceBinding": "bfc8f4fdbb866056255568138ca5e5c224e4a94bfe37fc2227141f66bde1bb0b",
+      "soundEffects": {
+        "enabled": true,
+        "level": 0.65,
+        "contextState": "running",
+        "decodedAssets": 9,
+        "scheduledSources": 0,
+        "activeEvents": [],
+        "eventsVisited": [
+          "opening-shore-air",
+          "opening-water-laps",
+          "quiet-lake-air",
+          "coldwar-file-tab",
+          "distant-plant-motor",
+          "pipe-rack-contact",
+          "vessel-liquid",
+          "storage-route-contact",
+          "outfall-flow",
+          "water-section-lap",
+          "instrument-contact",
+          "danger-shore-air",
+          "drying-bed-wind",
+          "sediment-dust-gust",
+          "regional-air",
+          "first-gravel-fill",
+          "fine-gravel-fill",
+          "first-block-contact",
+          "second-block-contact",
+          "last-block-contact",
+          "cover-gravel-settle",
+          "monitoring-contact",
+          "final-open-air"
+        ],
+        "starts": 23,
+        "stops": 3,
+        "resyncs": 0,
+        "outputSamplePeak": 0,
+        "voiceUnmodified": true
+      },
+      "stats": {
+        "paints": 2856,
+        "duplicatesAvoided": 2859,
+        "maxPaintMs": 23.300000000745058,
+        "maxDrawGapMs": 88.09999999776483
+      },
+      "measuredWordAligned": false,
+      "renderAuthorized": false
+    },
+    "metrics": {
+      "shots": [
+        "01a",
+        "01b",
+        "01c",
+        "02a",
+        "02b",
+        "03a",
+        "03b",
+        "04a",
+        "04b",
+        "04c",
+        "05a",
+        "05b",
+        "06a",
+        "06b",
+        "07a",
+        "07b",
+        "08a",
+        "08b",
+        "08c",
+        "09a",
+        "09b",
+        "09c",
+        "10a",
+        "10b",
+        "11a",
+        "11b",
+        "11c",
+        "12a",
+        "12b",
+        "12c"
+      ],
+      "draws": 2855,
+      "maxMappingErrorSeconds": 0
+    },
+    "muted": false,
+    "volume": 1,
+    "browserErrors": [],
+    "videoEncoded": false,
+    "humanListeningAccepted": false,
+    "humanApproved": false,
+    "limits": "Actual decode/playback and sampled audio-clock/Canvas mapping only. Does not certify editorial phrase matching, intelligibility or device-independent frame display."
+  },
+  "livePreviewPort": 3338,
+  "directionBoard": "direction.html",
+  "readyForLiveReview": true,
+  "videoEncoded": false,
+  "renderingOnHold": true,
+  "renderAuthorized": false,
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false,
+  "humanApproved": false,
+  "factualQualificationNotes": "../../docs/productions/lake-karachay/source-qualifications.md",
+  "limits": "Source/audio/geometry/playback checks do not certify phrase alignment, historical dose measurement, human listening or production approval.",
+  "visualRevision": 4,
+  "audioUnchangedAndHashVerified": true,
+  "scriptUnchangedAndHashVerified": true,
+  "allShotBoundariesUnchangedAndHashVerified": true,
+  "cameraTracksDeepened": "Superseded by six continuous shared tracks; see camera-continuity.json",
+  "all30ShotsHaveAddedMaterialDetail": true,
+  "midpointShapeComparison": [
+    {
+      "id": "01a",
+      "frame": 47,
+      "beforeDetailShapes": 173,
+      "currentShapes": 250,
+      "change": 77
+    },
+    {
+      "id": "01b",
+      "frame": 132,
+      "beforeDetailShapes": 197,
+      "currentShapes": 255,
+      "change": 58
+    },
+    {
+      "id": "01c",
+      "frame": 209,
+      "beforeDetailShapes": 118,
+      "currentShapes": 124,
+      "change": 6
+    },
+    {
+      "id": "02a",
+      "frame": 274,
+      "beforeDetailShapes": 172,
+      "currentShapes": 230,
+      "change": 58
+    },
+    {
+      "id": "02b",
+      "frame": 339,
+      "beforeDetailShapes": 77,
+      "currentShapes": 79,
+      "change": 2
+    },
+    {
+      "id": "03a",
+      "frame": 419,
+      "beforeDetailShapes": 212,
+      "currentShapes": 254,
+      "change": 42
+    },
+    {
+      "id": "03b",
+      "frame": 525,
+      "beforeDetailShapes": 176,
+      "currentShapes": 258,
+      "change": 82
+    },
+    {
+      "id": "04a",
+      "frame": 659,
+      "beforeDetailShapes": 164,
+      "currentShapes": 246,
+      "change": 82
+    },
+    {
+      "id": "04b",
+      "frame": 778,
+      "beforeDetailShapes": 70,
+      "currentShapes": 94,
+      "change": 24
+    },
+    {
+      "id": "04c",
+      "frame": 868,
+      "beforeDetailShapes": 94,
+      "currentShapes": 118,
+      "change": 24
+    },
+    {
+      "id": "05a",
+      "frame": 956,
+      "beforeDetailShapes": 127,
+      "currentShapes": 171,
+      "change": 44
+    },
+    {
+      "id": "05b",
+      "frame": 1049,
+      "beforeDetailShapes": 133,
+      "currentShapes": 169,
+      "change": 36
+    },
+    {
+      "id": "06a",
+      "frame": 1135,
+      "beforeDetailShapes": 142,
+      "currentShapes": 179,
+      "change": 37
+    },
+    {
+      "id": "06b",
+      "frame": 1277,
+      "beforeDetailShapes": 116,
+      "currentShapes": 124,
+      "change": 8
+    },
+    {
+      "id": "07a",
+      "frame": 1427,
+      "beforeDetailShapes": 184,
+      "currentShapes": 254,
+      "change": 70
+    },
+    {
+      "id": "07b",
+      "frame": 1512,
+      "beforeDetailShapes": 84,
+      "currentShapes": 91,
+      "change": 7
+    },
+    {
+      "id": "08a",
+      "frame": 1595,
+      "beforeDetailShapes": 92,
+      "currentShapes": 115,
+      "change": 23
+    },
+    {
+      "id": "08b",
+      "frame": 1691,
+      "beforeDetailShapes": 150,
+      "currentShapes": 171,
+      "change": 21
+    },
+    {
+      "id": "08c",
+      "frame": 1790,
+      "beforeDetailShapes": 253,
+      "currentShapes": 300,
+      "change": 47
+    },
+    {
+      "id": "09a",
+      "frame": 1904,
+      "beforeDetailShapes": 253,
+      "currentShapes": 295,
+      "change": 42
+    },
+    {
+      "id": "09b",
+      "frame": 1991,
+      "beforeDetailShapes": 98,
+      "currentShapes": 137,
+      "change": 39
+    },
+    {
+      "id": "09c",
+      "frame": 2052,
+      "beforeDetailShapes": 124,
+      "currentShapes": 193,
+      "change": 69
+    },
+    {
+      "id": "10a",
+      "frame": 2125,
+      "beforeDetailShapes": 177,
+      "currentShapes": 288,
+      "change": 111
+    },
+    {
+      "id": "10b",
+      "frame": 2237,
+      "beforeDetailShapes": 148,
+      "currentShapes": 278,
+      "change": 130
+    },
+    {
+      "id": "11a",
+      "frame": 2367,
+      "beforeDetailShapes": 150,
+      "currentShapes": 278,
+      "change": 128
+    },
+    {
+      "id": "11b",
+      "frame": 2484,
+      "beforeDetailShapes": 149,
+      "currentShapes": 277,
+      "change": 128
+    },
+    {
+      "id": "11c",
+      "frame": 2563,
+      "beforeDetailShapes": 148,
+      "currentShapes": 274,
+      "change": 126
+    },
+    {
+      "id": "12a",
+      "frame": 2624,
+      "beforeDetailShapes": 148,
+      "currentShapes": 272,
+      "change": 124
+    },
+    {
+      "id": "12b",
+      "frame": 2705,
+      "beforeDetailShapes": 257,
+      "currentShapes": 306,
+      "change": 49
+    },
+    {
+      "id": "12c",
+      "frame": 2798,
+      "beforeDetailShapes": 258,
+      "currentShapes": 313,
+      "change": 55
+    }
+  ],
+  "detailDirection": "detail-direction.json",
+  "detailDirectionSHA256": "1c40ab80a727b3a9bcd7c6b816198463a612e27262ae75a2123640e3d3a1bce3",
+  "detailNotes": "../../docs/productions/lake-karachay/detail-revision-02.md",
+  "geometryShapeBudget": 500,
+  "toolkitCheckScope": "Previously passing toolkit suite; renderer/library code unchanged. Fresh project and browser checks cover this detail pass.",
+  "soundRevision": 3,
+  "visualsAndCamerasUnchangedAndHashVerified": false,
+  "allFrameInspectionCarriedFromDetailRevision02": false,
+  "soundEffects": {
+    "events": 23,
+    "originalAssets": 9,
+    "plan": "sfx-plan.json",
+    "planSHA256": "5f8f6142857fd86ee4c38ab3ad5520a3bc436aca37f74855335a63a2d12eeb5d",
+    "defaultLevel": 0.65,
+    "noMusic": true,
+    "noHistoricalRecordings": true,
+    "noRadiationMeasurementAudio": true,
+    "separateControls": true,
+    "browserOutputCheck": {
+      "passed": true,
+      "kind": "actual-lake-karachay-SFX-output-browser-check",
+      "decodedAssets": 9,
+      "noAutoplay": true,
+      "actualOutputObserved": true,
+      "blockContactOutputPeak": 0.0069335391744971275,
+      "voiceOnlyToggle": true,
+      "independentSFXLevelZero": true,
+      "masterMuteAlsoMutesEffects": true,
+      "pausedSeekRestartStopSources": true,
+      "voiceSHA256": "4296547a5325ce018886fcb91b5173f6c5636884fee35a7b599aedb1989cdbed",
+      "sourceBinding": "bfc8f4fdbb866056255568138ca5e5c224e4a94bfe37fc2227141f66bde1bb0b",
+      "browserErrors": [],
+      "videoEncoded": false,
+      "humanListeningAccepted": false
+    },
+    "diagnosticPCMCheck": {
+      "passed": true,
+      "kind": "lake-karachay-diagnostic-preview-PCM-sum",
+      "narrationSHA256": "dca13e7ed6e1a309a542cf9ecb72741b3b70712e4c928396fd0d9864b11165f3",
+      "defaultVoiceVolume": 1,
+      "defaultSFXLevel": 0.65,
+      "samplePeak": 0.5981306510787001,
+      "effectsOnlySamplePeak": 0.02122250875704135,
+      "mixRMS": 0.0770922804256155,
+      "clippedSamples": 0,
+      "events": [
+        {
+          "id": "opening-shore-air",
+          "startSeconds": 0.0,
+          "endSeconds": 5.666666666666667,
+          "endShot": "01b"
+        },
+        {
+          "id": "opening-water-laps",
+          "startSeconds": 0.31666666666666665,
+          "endSeconds": 5.116666666666666,
+          "endShot": "01b"
+        },
+        {
+          "id": "quiet-lake-air",
+          "startSeconds": 8.333333333333334,
+          "endSeconds": 9.966666666666667,
+          "endShot": "02a"
+        },
+        {
+          "id": "coldwar-file-tab",
+          "startSeconds": 15.421333333333333,
+          "endSeconds": 16.07133333333333,
+          "endShot": "03b"
+        },
+        {
+          "id": "distant-plant-motor",
+          "startSeconds": 15.553333333333335,
+          "endSeconds": 22.753333333333334,
+          "endShot": "04a"
+        },
+        {
+          "id": "pipe-rack-contact",
+          "startSeconds": 21.44333333333333,
+          "endSeconds": 21.793333333333333,
+          "endShot": "04a"
+        },
+        {
+          "id": "vessel-liquid",
+          "startSeconds": 24.51066666666667,
+          "endSeconds": 27.7,
+          "endShot": "04b"
+        },
+        {
+          "id": "storage-route-contact",
+          "startSeconds": 28.075,
+          "endSeconds": 28.425,
+          "endShot": "04c"
+        },
+        {
+          "id": "outfall-flow",
+          "startSeconds": 30.368333333333332,
+          "endSeconds": 33.56666666666667,
+          "endShot": "05a"
+        },
+        {
+          "id": "water-section-lap",
+          "startSeconds": 33.624,
+          "endSeconds": 36.43333333333333,
+          "endShot": "05b"
+        },
+        {
+          "id": "instrument-contact",
+          "startSeconds": 39.46566666666667,
+          "endSeconds": 39.815666666666665,
+          "endShot": "06b"
+        },
+        {
+          "id": "danger-shore-air",
+          "startSeconds": 45.967999999999996,
+          "endSeconds": 49.3,
+          "endShot": "07a"
+        },
+        {
+          "id": "drying-bed-wind",
+          "startSeconds": 51.69733333333333,
+          "endSeconds": 56.99733333333333,
+          "endShot": "08c"
+        },
+        {
+          "id": "sediment-dust-gust",
+          "startSeconds": 55.11233333333333,
+          "endSeconds": 60.412333333333336,
+          "endShot": "08c"
+        },
+        {
+          "id": "regional-air",
+          "startSeconds": 61.59733333333334,
+          "endSeconds": 65.53333333333333,
+          "endShot": "09a"
+        },
+        {
+          "id": "first-gravel-fill",
+          "startSeconds": 67.35333333333332,
+          "endSeconds": 69.63333333333334,
+          "endShot": "09c"
+        },
+        {
+          "id": "fine-gravel-fill",
+          "startSeconds": 68.48133333333334,
+          "endSeconds": 69.63333333333334,
+          "endShot": "09c"
+        },
+        {
+          "id": "first-block-contact",
+          "startSeconds": 69.97399999999999,
+          "endSeconds": 71.224,
+          "endShot": "10a"
+        },
+        {
+          "id": "second-block-contact",
+          "startSeconds": 70.75266666666667,
+          "endSeconds": 72.00266666666667,
+          "endShot": "10a"
+        },
+        {
+          "id": "last-block-contact",
+          "startSeconds": 71.62866666666667,
+          "endSeconds": 72.06666666666666,
+          "endShot": "10a"
+        },
+        {
+          "id": "cover-gravel-settle",
+          "startSeconds": 72.57,
+          "endSeconds": 75.37,
+          "endShot": "10b"
+        },
+        {
+          "id": "monitoring-contact",
+          "startSeconds": 86.14833333333333,
+          "endSeconds": 86.49833333333333,
+          "endShot": "12a"
+        },
+        {
+          "id": "final-open-air",
+          "startSeconds": 91.4,
+          "endSeconds": 95.17695833333333,
+          "endShot": "12c"
+        }
+      ],
+      "noAudioMixFileWritten": true,
+      "noVideoEncoded": true,
+      "humanListeningAccepted": false,
+      "limits": "Default-level sample-domain diagnostic, not a true-peak/loudness certification or human sound-design approval. Assets are resampled locally with FFmpeg; browser resampling can differ slightly."
+    },
+    "all23EventWindowsVisited": true
+  },
+  "soundNotes": "../../docs/productions/lake-karachay/sound-design-revision-03.md",
+  "cameraRevision": 4,
+  "freshAllFrameBrowserInspection": true,
+  "materialArtworkRetained": true,
+  "cameraTracksChanged": true,
+  "cameraCorrection": {
+    "policy": "camera-continuity.json",
+    "beforeInternalPauseShots": 30,
+    "afterInternalPauseShots": 0,
+    "sharedTracks": 6,
+    "continuousSamePlateJoins": 13,
+    "otherEditorialCutsRetained": 16,
+    "maximumSharedJoinSpeedRatio": 1.0000000000007114,
+    "actualRenderedGeometryBrowserCheck": {
+      "passed": true,
+      "kind": "actual-rendered-camera-continuity-browser-check",
+      "sharedJoins": 13,
+      "renderedFrameProbes": 52,
+      "maximumVertexError": 0,
+      "checks": [
+        {
+          "track": "shore-approach",
+          "from": "01a",
+          "to": "01b",
+          "samples": [
+            {
+              "frame": 93,
+              "zoom": 1.0999930220313952,
+              "expectedVertex": [
+                0.5628876352510086,
+                0.5636268399634635
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 94,
+              "zoom": 1.1008864040106376,
+              "expectedVertex": [
+                0.5627270018148455,
+                0.5633397815333172
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 95,
+              "zoom": 1.1017805115684474,
+              "expectedVertex": [
+                0.5625660659731689,
+                0.5630522148527392
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 96,
+              "zoom": 1.1026753452941178,
+              "expectedVertex": [
+                0.5624048273407265,
+                0.5627641392855072
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "mayak-truck",
+          "from": "03b",
+          "to": "04a",
+          "samples": [
+            {
+              "frame": 590,
+              "zoom": 1.0830521470946355,
+              "expectedVertex": [
+                0.24121960366189385,
+                0.5370212467949548
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 591,
+              "zoom": 1.0833901321212227,
+              "expectedVertex": [
+                0.24102887862272074,
+                0.5370572372823494
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 592,
+              "zoom": 1.0837282226218434,
+              "expectedVertex": [
+                0.24083805974706615,
+                0.5370932466272954
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 593,
+              "zoom": 1.0840664186294122,
+              "expectedVertex": [
+                0.24064714699493742,
+                0.5371292748380573
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "into-sediment",
+          "from": "05a",
+          "to": "05b",
+          "samples": [
+            {
+              "frame": 1005,
+              "zoom": 1.1888836897505064,
+              "expectedVertex": [
+                0.2375693206945736,
+                0.5878348147392612
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1006,
+              "zoom": 1.1904914991486515,
+              "expectedVertex": [
+                0.23698598379673863,
+                0.587639503350611
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1007,
+              "zoom": 1.192101482898319,
+              "expectedVertex": [
+                0.23640154908541897,
+                0.5874435030545911
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1008,
+              "zoom": 1.1937136439400347,
+              "expectedVertex": [
+                0.23581601465818297,
+                0.5872468123450931
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "into-sediment",
+          "from": "05b",
+          "to": "06a",
+          "samples": [
+            {
+              "frame": 1091,
+              "zoom": 1.335412121641016,
+              "expectedVertex": [
+                0.18318830292772414,
+                0.5683597957840036
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1092,
+              "zoom": 1.3372180915420935,
+              "expectedVertex": [
+                0.1825032686494,
+                0.5680994349866142
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1093,
+              "zoom": 1.3390265037808067,
+              "expectedVertex": [
+                0.18181696095037148,
+                0.5678382449581498
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1094,
+              "zoom": 1.3408373616600968,
+              "expectedVertex": [
+                0.18112937763922973,
+                0.5675762239319321
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "regional-spread",
+          "from": "08c",
+          "to": "09a",
+          "samples": [
+            {
+              "frame": 1841,
+              "zoom": 1.0638627820941071,
+              "expectedVertex": [
+                0.5525009209638532,
+                0.5332457119404409
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1842,
+              "zoom": 1.0633317861496048,
+              "expectedVertex": [
+                0.5522920297081825,
+                0.5332291183171751
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1843,
+              "zoom": 1.0628010552361737,
+              "expectedVertex": [
+                0.5520833338973071,
+                0.5332125329761304
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 1844,
+              "zoom": 1.062270589221532,
+              "expectedVertex": [
+                0.5518748333881656,
+                0.5331959559131729
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "containment-to-stewardship",
+          "from": "09b",
+          "to": "09c",
+          "samples": [
+            {
+              "frame": 2015,
+              "zoom": 1.0618036713900798,
+              "expectedVertex": [
+                0.24438059762831413,
+                0.6008811802975333
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2016,
+              "zoom": 1.0622533716625489,
+              "expectedVertex": [
+                0.24427233645160862,
+                0.6008157135142695
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2017,
+              "zoom": 1.0627032623942716,
+              "expectedVertex": [
+                0.2441640294236013,
+                0.6007501731819903
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2018,
+              "zoom": 1.0631533436659129,
+              "expectedVertex": [
+                0.2440556765248728,
+                0.6006845592501384
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "containment-to-stewardship",
+          "from": "09c",
+          "to": "10a",
+          "samples": [
+            {
+              "frame": 2087,
+              "zoom": 1.0946737510259692,
+              "expectedVertex": [
+                0.236467430308563,
+                0.5959765347080083
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2088,
+              "zoom": 1.0951373725949705,
+              "expectedVertex": [
+                0.2363558177086182,
+                0.5959056413889188
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2089,
+              "zoom": 1.0956011905192409,
+              "expectedVertex": [
+                0.23624415783796052,
+                0.5958346708040303
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2090,
+              "zoom": 1.096065204881942,
+              "expectedVertex": [
+                0.23613245067656954,
+                0.5957636229006111
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "containment-to-stewardship",
+          "from": "10a",
+          "to": "10b",
+          "samples": [
+            {
+              "frame": 2160,
+              "zoom": 1.1290393580743658,
+              "expectedVertex": [
+                0.22819422861172675,
+                0.5905949544173376
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2161,
+              "zoom": 1.129517534332967,
+              "expectedVertex": [
+                0.22807911210502646,
+                0.5905182801819614
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2162,
+              "zoom": 1.1299959131111106,
+              "expectedVertex": [
+                0.2279639468436215,
+                0.5904415247493745
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2163,
+              "zoom": 1.1304744944945688,
+              "expectedVertex": [
+                0.22784873280686307,
+                0.590364688064552
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "containment-to-stewardship",
+          "from": "10b",
+          "to": "11a",
+          "samples": [
+            {
+              "frame": 2311,
+              "zoom": 1.2035865171097684,
+              "expectedVertex": [
+                0.21024769032542612,
+                0.5780659588180919
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2312,
+              "zoom": 1.2040962659449514,
+              "expectedVertex": [
+                0.21012497301325242,
+                0.5779763822594349
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2313,
+              "zoom": 1.204606230671449,
+              "expectedVertex": [
+                0.2100022037272438,
+                0.5778867158220253
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2314,
+              "zoom": 1.2051164113806958,
+              "expectedVertex": [
+                0.20987938244538804,
+                0.5777969594457983
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "containment-to-stewardship",
+          "from": "11a",
+          "to": "11b",
+          "samples": [
+            {
+              "frame": 2420,
+              "zoom": 1.260439289175535,
+              "expectedVertex": [
+                0.19656091186514899,
+                0.5677602825273441
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2421,
+              "zoom": 1.2609731165741829,
+              "expectedVertex": [
+                0.1964323978617708,
+                0.5676605482458091
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2422,
+              "zoom": 1.2615071700620155,
+              "expectedVertex": [
+                0.19630382942951477,
+                0.5675607173299879
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2423,
+              "zoom": 1.2620414497347874,
+              "expectedVertex": [
+                0.196175206545329,
+                0.5674607897159161
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "containment-to-stewardship",
+          "from": "11b",
+          "to": "11c",
+          "samples": [
+            {
+              "frame": 2545,
+              "zoom": 1.3289507282389448,
+              "expectedVertex": [
+                0.18006741727580958,
+                0.5545238951558034
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2546,
+              "zoom": 1.329513571936598,
+              "expectedVertex": [
+                0.17993191786711527,
+                0.5544115739625904
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2547,
+              "zoom": 1.3300766540125606,
+              "expectedVertex": [
+                0.17979636107105024,
+                0.5542991478476054
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2548,
+              "zoom": 1.330639974567792,
+              "expectedVertex": [
+                0.17966074686330938,
+                0.5541866167421218
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "containment-to-stewardship",
+          "from": "11c",
+          "to": "12a",
+          "samples": [
+            {
+              "frame": 2578,
+              "zoom": 1.347650986595996,
+              "expectedVertex": [
+                0.17556550322688985,
+                0.5507615204951157
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2579,
+              "zoom": 1.3482217503183251,
+              "expectedVertex": [
+                0.17542809714558838,
+                0.5506457003800134
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2580,
+              "zoom": 1.3487927557732913,
+              "expectedVertex": [
+                0.17529063286939284,
+                0.5505297730542476
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2581,
+              "zoom": 1.349364003063274,
+              "expectedVertex": [
+                0.17515311037365625,
+                0.5504137384477806
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        },
+        {
+          "track": "final-pullback",
+          "from": "12b",
+          "to": "12c",
+          "samples": [
+            {
+              "frame": 2740,
+              "zoom": 1.0843840150663548,
+              "expectedVertex": [
+                0.5223402864399045,
+                0.5261942869875975
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2741,
+              "zoom": 1.0836203864699163,
+              "expectedVertex": [
+                0.5222109489364016,
+                0.5263651831127398
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2742,
+              "zoom": 1.082857295624519,
+              "expectedVertex": [
+                0.5220817825144692,
+                0.526535825556218
+              ],
+              "nearestRenderedVertexError": 0
+            },
+            {
+              "frame": 2743,
+              "zoom": 1.0820947421514762,
+              "expectedVertex": [
+                0.5219527869972934,
+                0.5267062145905719
+              ],
+              "nearestRenderedVertexError": 0
+            }
+          ]
+        }
+      ],
+      "limits": "Native scene geometry at source-frame cadence; does not remove editorial cuts between different plates or guarantee browser display FPS."
+    },
+    "method": "C1 monotone cubic pan / log-zoom plus absolute-frame shared tracks; no independent middle-key smoothsteps",
+    "notes": "../../docs/productions/lake-karachay/camera-revision-04.md"
+  },
+  "soundPlanAndAssetsUnchangedAndHashVerified": true
+}

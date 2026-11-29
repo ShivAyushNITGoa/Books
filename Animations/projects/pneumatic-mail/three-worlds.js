@@ -1,0 +1,109 @@
+// Original pneumatic-post worlds. Deterministic pose(t), physical units in metres.
+// Complete rooms are never removed/turned transparent based on camera position.
+import {THREE,C,mat,group,box,ball,tube,segment,poseSegment,ring,label,letter,capsule,pipe,routedPipe,roundedPath,table,room,building,batch,contactShadow} from './three-kit.js';
+import {PostalClerk} from './postal-rig.js';
+import {postalAction} from './postal-actions.js';
+import {enrichWorld} from './world-details.js';
+const sat=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=sat(x);return x*x*(3-2*x);},mix=(a,b,u)=>a+(b-a)*u;
+export const threeKinds=['dispatch','cutaway','receiver','alternatives','tube','evidence','cities','mechanism','compressor','street','blueprint','map','sorting','analogy','jam','repair','decades','replacement','closure','phone','comparison','pipe-build','final'];
+function base(kind){const root=new THREE.Group();root.name='world:'+kind;return {kind,root,actors:[],ports:[],hero:new THREE.Vector3(0,1.4,0),camera:{eye:[[2.7,2.85,5.15],[1.4,2.45,5.5]],aim:[[0,1.5,0],[.08,1.48,-.1]]},update(){},inspect(){return {};}};}
+function dial(p,pos,r=.23){const g=group(p,pos);const face=tube(g,C.paper,[0,0,0],r,.06);face.rotation.x=Math.PI/2;ring(g,C.brass,[0,0,.045],r,.026,'z');for(let i=0;i<=8;i++){const a=-2.5+i*.55;segment(g,C.ink,[Math.sin(a)*r*.72,Math.cos(a)*r*.72,.04],[Math.sin(a)*r*.9,Math.cos(a)*r*.9,.04],.006);}const needle=group(g,[0,0,.06],true);segment(needle,C.rust,[0,0,0],[0,r*.68,0],.01);ball(needle,C.iron,[0,0,.008],.025);return needle;}
+function benchCarrier(p,pos,cut=false){const g=capsule(p,{cut});g.position.fromArray(pos);for(const x of [-.35,.35]){const st=group(p,[pos[0]+x,pos[1]-.245,pos[2]]);box(st,C.iron,[0,0,0],[.09,.1,.35],true);for(const z of [-.15,.15]){const m=tube(st,C.brass,[0,.065,z],.055,.13);m.rotation.z=Math.PI/2;}}return g;}
+function terminal(p,x,z,{out=false}={}){box(p,C.teal,[x,1.37,z],[.54,.7,.5],true);pipe(p,[x,.3,z],[x,1.27,z],.16);box(p,C.iron,[x,.14,z],[.48,.22,.6]);const open=pipe(p,[x,1.62,z],[x+.42,1.62,z],.24);ring(p,C.brass,[x+.43,1.62,z],.245,.03);label(p,out?'OUT':'IN',[x,1.97,z+.27],.45,.18);return open;}
+function postalWorld(kind){const w=base(kind),p=w.root;room(p);table(p,{w:3.1,z:.06});
+ label(p,kind==='sorting'?'TRI • DÉPART':'POSTES • TÉLÉGRAPHES',[0,3.8,-5.85],4.2,.55);label(p,'POSTE PNEUMATIQUE',[0,3.11,-5.84],3.2,.34);
+ // Back pigeonhole cabinet and free-standing benches give the camera genuine depth.
+ box(p,C.wood,[0,1.75,-4.75],[4.6,2.4,.62]);for(let j=0;j<3;j++)for(let i=0;i<8;i++){const x=-2.03+i*.58,y=.94+j*.71;box(p,C.ink,[x,y,-4.41],[.49,.58,.02]);box(p,C.woodTop,[x,y-.27,-4.18],[.49,.04,.45]);for(let k=0;k<(i+j)%3+1;k++)box(p,C.paper,[x,y-.22+k*.035,-4.21],[.33,.026,.27]);}
+ for(const s of [-1,1]){table(p,{x:s*3.8,z:-2.5,w:1.3,d:.8,y:.86});terminal(p,s*3.9,-1.2,{out:s>0});pipe(p,[s*3.9,0,-1.2],[s*3.9,0,-5.5],.16);}
+ terminal(p,1.17,-.14,{out:true});terminal(p,-1.33,-.2);const incoming=[-1.33,.3,-.2],outgoing=[1.17,.3,-.14];w.ports=[incoming,outgoing];
+ const carrier=benchCarrier(p,[.18,1.36,-.15],true);carrier.userData.lid.position.x=-.67;
+ const actor=new PostalClerk(p,kind);actor.deskBounds={min:[-1.55,.98,-.50],max:[1.55,1.1,.62]};w.actors.push(actor);
+ const held=letter(p,{w:.28,dynamic:true}),stack=group(p,[-.92,1.16,-.45]);for(let k=0;k<5;k++){const l=letter(stack,{w:.37,standing:false});l.position.y=k*.018;}
+ label(p,'LETTRES',[-.92,1.28,-.31],.72,.18);
+ const clock=group(p,[-3.3,3.3,-5.8]);const hand=dial(clock,[0,0,0],.39);hand.rotation.z=-.75;
+ const post=box(p,C.brass,[2.2,.65,2],[.07,1.3,.07]);ring(p,C.brass,[2.2,1.31,2],.08,.02,'z');segment(p,C.rust,[2.2,1.25,2],[4.3,1.25,2],.035); // foreground queue rail
+ const finale=kind==='final',receiving=kind==='receiver'||kind==='sorting'||finale;
+ w.hero.set(.0,1.65,-.18);w.camera={eye:finale?[[1.8,2.35,4.4],[.8,2.1,4.3]]:[[2.55,2.65,5.1],[1.2,2.3,5.45]],aim:[[0,1.55,-.1],[.0,1.57,-.12]]};
+ w.lidObject=carrier.userData.lid;w.requiredObjects=[{name:'held envelope',object:held},{name:'clerk head',object:actor.head},{name:'carrier lid',object:carrier.userData.lid}];
+ let action;
+ w.update=(t,s,u)=>{
+  action=postalAction(kind,s.mode,u);actor.update(t,{root:[-.50,0,-.82],targets:[action.lidGrip,action.grip],look:.10-.18*smooth(u)});
+  held.visible=true;held.position.fromArray(action.paper);held.rotation.set(0,Math.PI/2,0);
+  carrier.position.set(.18,1.36,-.15);carrier.rotation.set(0,0,0);carrier.userData.lid.position.fromArray(action.cap);carrier.userData.lid.rotation.set(0,Math.PI,0);
+ };
+ w.inspect=()=>({heldLetterHandDistance:action?new THREE.Vector3(...action.grip).distanceTo(actor.hand(1)):0,lidHandDistance:action?new THREE.Vector3(.18,1.36,-.15).add(carrier.userData.lid.position).add(new THREE.Vector3(-.04,.04,-.16)).distanceTo(actor.hand(-1)):0,loadedLetterInsideBore:action?.loaded?Math.hypot(.11,.14)<.197:true,capClosed:action?.openness===0,carrierFloorClearance:carrier.position.y-.215-1.1,room:p.children.find(x=>x.userData.envelope)?.userData.envelope});return w;
+}
+
+function machinery(p,{roomSet=true}={}){if(roomSet)room(p,{w:14,d:18});box(p,C.iron,[0,.14,0],[3.5,.28,1.7],true);for(const x of [-1.25,1.25])for(const z of [-.55,.55])box(p,C.iron,[x,.3,z],[.23,.3,.28]);
+ const wheel=group(p,[-.7,1.15,.66],true);ring(wheel,C.iron,[0,0,0],.78,.075,'z');ring(wheel,C.brass,[0,0,.01],.64,.025,'z');for(let i=0;i<8;i++){const a=i/8*Math.PI*2;segment(wheel,C.iron,[0,0,0],[Math.cos(a)*.75,Math.sin(a)*.75,0],.036);}const axle=tube(wheel,C.brass,[0,0,0],.13,.3);axle.rotation.x=Math.PI/2;segment(wheel,C.brass,[0,0,.13],[.32,0,.13],.045);
+ box(p,C.teal,[-.7,.61,0],[.7,1,.68],true);const housing=tube(p,C.teal,[.8,1.15,.66],.35,1.1);housing.rotation.z=Math.PI/2;for(const x of [.28,1.33])ring(p,C.brass,[x,1.15,.66],.36,.035);
+ const crank=ball(p,C.brass,[0,0,0],.08);crank.userData.dynamic=true;const rod=segment(p,C.steel,[0,0,0],[1,0,0],.037);rod.userData.dynamic=true;const piston=box(p,C.steel,[1.3,1.15,.66],[.5,.08,.08]);piston.userData.dynamic=true;
+ const tank=tube(p,mat(C.teal,.3,.5),[1.48,1.2,-.85],.36,1.8);ball(p,C.teal,[1.48,2.1,-.85],[.36,.2,.36]);for(const y of [.45,1.9])ring(p,C.brass,[1.48,y,-.85],.36,.035,'y');const gauge=dial(p,[1.48,2.37,-.67],.22);
+ const airRoute=routedPipe(p,[[1.4,1.3,.66],[1.9,1.3,.66],[1.9,1.3,-.85],[1.48,1.3,-.85]],.065);routedPipe(p,[[1.48,1.8,-.85],[1.48,2.9,-.85],[-2.5,2.9,-.85],[-2.5,.1,-.85]],.09);
+ label(p,'AIR COMPRIMÉ',[0,3.55,-5.84],3.2,.5);return {wheel,crank,rod,piston,gauge,airRoute,update(t){const a=t*3;wheel.rotation.z=a;const x=-.7+Math.cos(a)*.32,y=1.15+Math.sin(a)*.32;crank.position.set(x,y,.79);const end=x+Math.sqrt(1.35**2-(y-1.15)**2-.13**2);poseSegment(rod,[x,y,.79],[end,1.15,.66],.037);piston.position.x=end+.23;gauge.rotation.z=-.4+.1*Math.sin(a);}};
+}
+function compressorWorld(){const w=base('compressor'),m=machinery(w.root);w.hero.set(0,1.3,0);w.camera={eye:[[5.8,4,8.1],[5.3,3.6,8.2]],aim:[[.35,1.5,0],[.4,1.5,.05]]};w.update=t=>m.update(t);w.inspect=()=>({airLineEndpoints:m.airRoute.mesh.userData.ports,crankRadius:.32,crankArmPinGap:new THREE.Vector3(.32,0,.13).applyEuler(m.wheel.rotation).add(m.wheel.position).distanceTo(m.crank.position),connectingRodLength:m.rod.scale.y,sliderRodEndGap:new THREE.Vector3().copy(m.rod.position).add(new THREE.Vector3(0,m.rod.scale.y/2,0).applyQuaternion(m.rod.quaternion)).distanceTo(new THREE.Vector3(m.piston.position.x-.23,1.15,.66))});return w;}
+function tubeWorld(kind){const w=base(kind),p=w.root;room(p);table(p,{w:4.2,d:1.2,y:.88});const y=1.46;pipe(p,[-2,y,0],[2,y,0],.32,{cut:true});for(const x of [-1.6,1.6]){box(p,C.iron,[x,1.01,0],[.25,.26,.7]);ring(p,C.brass,[x,y,0],.355,.035);}
+ const moving=capsule(p,{cut:kind==='mechanism'});w.primaryObject=moving;const arrows=group(p,[0,0,0],true);for(let i=0;i<6;i++){const g=group(arrows);box(g,C.cream,[0,0,0],[.18,.018,.025]);const a=box(g,C.cream,[.07,.04,0],[.12,.018,.025]);a.rotation.z=-.7;const b=box(g,C.cream,[.07,-.04,0],[.12,.018,.025]);b.rotation.z=.7;}
+ const annotation=kind==='jam'?'QUAND LE RÉSEAU SE BLOQUE':kind==='repair'?'ENTRETIEN DU RÉSEAU':'LA PRESSION FAIT LE TRAVAIL';label(p,annotation,[0,3.7,-5.84],4.6,.45);
+ const valve=group(p,[-1.55,2.12,0],true);segment(p,C.brass,[-1.55,1.75,0],[-1.55,2.1,0],.035);ring(valve,C.rust,[0,0,0],.2,.025,'y');for(const s of [-1,1])segment(valve,C.rust,[-.18,0,s*.06],[.18,0,s*.06],.015);
+ let tool,clerk;if(kind==='repair'){clerk=new PostalClerk(p,'mechanic');clerk.supportY=.55;w.actors.push(clerk);tool=group(p,[0,0,0],true);w.requiredObjects=[{name:'mechanic head',object:clerk.head},{name:'repair wrench',object:tool}];segment(tool,C.rust,[0,0,0],[.05,.05,.27],.045);box(tool,C.steel,[.05,.05,.32],[.15,.055,.12]);box(tool,C.ink,[.05,.08,.35],[.06,.015,.06]);pipe(p,[-.45,y,.0],[.45,y,0],.37,{cut:true});}
+ if(kind==='jam'){const ob=box(p,C.rust,[.5,y+.18,0],[.08,.19,.5]);ob.rotation.z=.25;}
+ w.hero.set(0,1.5,0);w.camera={eye:kind==='mechanism'?[[1.2,2.6,5.6],[.5,2.4,5.2]]:[[1.9,2.6,5.6],[.75,2.2,5.5]],aim:[[0,1.48,0],[.03,1.5,0]]};
+ w.update=(t,s,u)=>{let x=mix(-1.15,1.15,smooth(u));if(kind==='jam')x=-.1+.015*Math.sin(t*16);if(kind==='repair')x=.75;moving.position.set(x,y,0);w.hero.set(x,y,0);moving.rotation.set(0,0,0);moving.userData.lid.position.x=.55;valve.rotation.y=t*.5;
+  arrows.children.forEach((g,i)=>{g.position.set(-1.8+((i*.62+t*.8)%3.6),y,.285);g.visible=Math.abs(g.position.x-x)>.65;});
+  if(clerk){const angle=Math.sin(u*Math.PI)*.5,target=[-.30-(.05*Math.cos(angle)+.32*Math.sin(angle)),2.04,-.12-(-.05*Math.sin(angle)+.32*Math.cos(angle))];clerk.update(t,{root:[-.68,.55,-.95],targets:[[-1,1.84,-.49],target]});tool.position.fromArray(target);tool.rotation.set(0,angle,0);}
+ };if(kind==='repair')w.camera={eye:[[2.1,3.6,5.65],[1.2,3.4,5.7]],aim:[[0,1.82,0],[.05,1.82,0]]};w.inspect=()=>({toolHandDistance:tool?tool.position.distanceTo(clerk.hand(1)):0,pipeBore:.292,carrierRadius:.215,radialClearance:.077,axialEndpointBound:1.15,pressureMarkersInsideBore:true});return w;}
+function car(p,x,z,{motor=false}={}){
+ const g=group(p,[x,.14,z],true),wheels=[],legs=[];box(g,motor?C.teal:C.wood,[0,.55,0],[1.6,.32,.78],true);box(g,C.cream,[-.32,.95,0],[.82,.6,.72],true);box(g,C.ink,[-.32,1.31,0],[1,.12,.9]);
+ for(const xx of [-.55,.55])for(const zz of [-.43,.43]){const wheel=group(g,[xx,.3,zz]);const m=tube(wheel,C.iron,[0,0,0],.28,.09);m.rotation.x=Math.PI/2;ring(wheel,C.woodTop,[0,0,zz>0?.055:-.055],.22,.026,'z');for(let i=0;i<8;i++){const a=i*Math.PI/4;segment(wheel,C.woodTop,[0,0,zz>0?.055:-.055],[Math.cos(a)*.22,Math.sin(a)*.22,zz>0?.055:-.055],.012);}wheels.push(wheel);}
+ if(!motor){const horse=group(g,[1.75,0,0]);ball(horse,C.wood,[0,.81,0],[.61,.28,.24]);ball(horse,C.wood,[.43,1.13,0],[.18,.36,.17]);ball(horse,C.wood,[.53,1.4,0],[.24,.17,.14]);ball(horse,0x4f3b2b,[.7,1.35,0],[.13,.095,.12]);
+  for(const side of [-1,1]){ball(horse,C.wood,[.43,1.6,side*.09],[.05,.14,.035]);ball(horse,C.ink,[.57,1.46,side*.13],.018);segment(horse,C.ink,[.71,1.35,side*.105],[.4,1.24,side*.17],.012);}
+  for(let i=0;i<5;i++)ball(horse,C.ink,[.28,1.13+i*.065,0],[.075,.08,.15]);segment(horse,C.ink,[-.55,.9,0],[-.8,.48,0],.04);ring(horse,C.ink,[0,.81,0],.28,.02,'x');
+  for(const a of [-1,1])for(const b of [-1,1]){const limb=segment(horse,C.wood,[a*.36,.8,b*.16],[a*.4,.1,b*.18],.035),hoof=box(horse,C.ink,[a*.4,.07,b*.18],[.14,.14,.11],true);legs.push({a,b,limb,hoof});}
+  for(const side of [-1,1])segment(g,C.wood,[.75,.4,side*.25],[1.5,.5,side*.25],.035);
+ }
+ for(const wheel of wheels){batch(wheel);wheel.userData.dynamic=true;}for(const leg of legs){leg.limb.userData.dynamic=true;leg.hoof.userData.dynamic=true;}batch(g);g.userData.vehicle=true;g.userData.motor=motor;g.userData.poseTravel=distance=>{g.position.x=x+distance;for(const wheel of wheels)wheel.rotation.z=-distance/.28;const phase=distance/.6*Math.PI*2;for(const leg of legs){const q=phase+(leg.a===leg.b?0:Math.PI),xx=leg.a*.4+Math.cos(q)*.16,yy=.09+Math.max(0,Math.sin(q))*.09;leg.hoof.position.set(xx,yy,leg.b*.18);poseSegment(leg.limb,[leg.a*.36,.8,leg.b*.16],[xx,yy+.04,leg.b*.18],.035);}};g.userData.poseTravel(0);return g;
+}
+function cityBase(p,{cutaway=false,city='paris'}={}){box(p,C.soil,[0,cutaway?-1.1:-.22,0],[13,cutaway?2.2:.44,10]);box(p,C.stone,[0,.04,0],[13,.12,10]);box(p,C.iron,[0,.12,1],[13,.08,2.4]);for(let x=-6;x<6;x+=1.5)box(p,C.cream,[x,.165,1],[.6,.01,.025]);
+ for(const side of (cutaway?[-1]:[-1,1]))for(let i=0;i<4;i++){if(side>0&&(i===1||i===2))continue;const x=-4.8+i*3.1,z=side<0?-2.4:4;building(p,x,z,2.35,2.8+(i%3)*.55,2,{city,color:[C.brick,0xc2ad8b,0xaa7960,0x829c97][i]});}
+ for(const x of [-4.1,4.2]){segment(p,C.iron,[x,.12,-.38],[x,2.4,-.38],.035);box(p,C.cream,[x,2.45,-.38],[.25,.36,.25]);}
+}
+function cutawayWorld(kind){const w=base(kind),p=w.root;cityBase(p,{cutaway:true});
+ // Deliberately modeled sectional missing front soil strip: an editorial section, not a moving transparent city.
+ box(p,C.soil,[0,-2.7,0],[13,.7,10]);box(p,C.stone,[0,-1.65,2.8],[13,.13,1.8]);pipe(p,[-5,-1.12,3],[5,-1.12,3],.25,{cut:true});for(let x=-4;x<=4;x+=2){box(p,C.iron,[x,-1.48,3],[.1,.34,.58]);ring(p,C.brass,[x,-1.12,3],.27,.025);}
+ // Clear cut face of the front soil: original cityBase solid must stop behind the exposed gallery.
+ const soil=p.children[0];soil.scale.z=5.6;soil.position.z=-2.2;const pavement=p.children[1],road=p.children[2];pavement.scale.z=6.8;pavement.position.z=-1.6;road.scale.z=1.6;road.position.z=.8;
+ const carrier=capsule(p,{length:.8,radius:.17});w.primaryObject=carrier;const cart=car(p,-3,1);w.hero.set(0,-.55,2.8);w.camera={eye:[[4,3.7,12],[2.3,3.15,11.8]],aim:[[0,.0,1.9],[.3,-.05,2.0]]};
+ const travel=roundedPath([[-4.1,-1.12,3],[4.1,-1.12,3]]);w.update=(t,s,u)=>{const q=smooth(u),point=travel.getPoint(q);carrier.position.copy(point);w.hero.set(point.x,-.55,2.8);carrier.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),travel.getTangent(q));cart.userData.poseTravel(q*1.4);};w.inspect=()=>({sectionIsPermanent:true,carrierRadius:.17,pipeBore:.222,radialClearance:.052,localCityOnly:true});return w;}
+function streetWorld(kind){const w=base(kind),p=w.root;cityBase(p,{cutaway:kind==='alternatives'});const carts=[car(p,-3,1),car(p,.4,1),car(p,-1,-.3),car(p,2.1,2.1)];for(let i=0;i<6;i++){const a=group(p,[-4+i*1.4,0,-.5]);ball(a,C.cream,[0,1.2,0],.17);ball(a,C.teal,[0,.82,0],[.17,.29,.13]);for(const s of [-1,1])segment(a,C.ink,[s*.07,.65,0],[s*.08,.12,.03],.025);}
+ w.hero.set(0,1.1,1);w.camera={eye:[[2.2,3.7,8.3],[1.1,3.1,8.1]],aim:[[0,1.3,.8],[.3,1.2,.8]]};w.update=(t,s,u)=>{carts.forEach(g=>g.userData.poseTravel(u*.38));};if(kind==='alternatives'){
+ const soil=p.children[0],pavement=p.children[1];soil.scale.z=7.3;soil.position.z=-1.35;pavement.scale.z=7.8;pavement.position.z=-1.1;
+ box(p,C.stone,[0,-1.0,3.4],[13,.16,1.8]);pipe(p,[-4,-.55,3.4],[4,-.55,3.4],.23,{cut:true});
+ for(const x of [-3,-1,1,3])box(p,C.iron,[x,-.85,3.4],[.1,.24,.45]);
+ const c=capsule(p,{length:.7,radius:.16});w.primaryObject=c;
+ w.update=(t,s,u)=>{c.position.set(-2+4*u,-.55,3.4);w.hero.set(c.position.x,-.3,3.3);};
+ w.camera={eye:[[3.4,3.5,10.5],[2.3,3.1,10.3]],aim:[[0,.4,2.6],[.15,.35,2.7]]};
+ label(p,'TUBE LEG ONLY',[0,-.85,4.31],1.5,.18);
+ }return w;}
+function citiesWorld(){const w=base('cities'),p=w.root;const cities=['LONDON','PARIS','NEW YORK'];for(let i=0;i<3;i++){const g=group(p,[(i-1)*3.5,0,0]);box(g,C.stone,[0,-.15,0],[3.15,.3,3]);for(const j of [-1,1])building(g,j*.75,-.4,.95,i===2?3.6:2.4,1.4,{city:i===0?'london':i===1?'paris':'ny',color:i===1?C.wall:C.brick});if(i===0){box(g,C.woodTop,[0,1.9,.6],[.55,3.8,.55]);const clock=dial(g,[0,3.15,.91],.18);clock.rotation.z=.5;}pipe(g,[-1,-.48,1],[1,-.48,1],.12,{cut:true});label(g,cities[i],[0,.25,1.52],2.4,.4);}
+ w.camera={eye:[[5.5,5.9,23.5],[4.5,5.5,23.5]],aim:[[0,1.6,0],[.05,1.6,0]]};w.hero.set(0,1.4,0);w.update=()=>{};return w;}
+function mapWorld(kind){const w=base(kind),p=w.root;room(p,{h:9.2,d:14});table(p,{w:4.3,d:3,y:.84});box(p,0xc2c6af,[0,.92,0],[4.1,.05,2.85]);
+ const nodes=[[-1.6,1.03,-.9],[-.2,1.03,-1],[1.4,1.03,-.65],[-1.2,1.03,.85],[.1,1.03,.1],[1.45,1.03,.9]],edges=[[0,1],[1,2],[0,3],[0,4],[1,4],[2,4],[2,5],[3,4],[4,5]];const routes=[];
+ for(let x=-1.8;x<2;x+=.45)for(let z=-1.2;z<1.3;z+=.45){if(Math.hypot(x,z)<.3)continue;box(p,0xa7ac98,[x,.984,z],[.31,.075,.28]);}for(const [a,b]of edges){const path=routedPipe(p,[nodes[a],[nodes[a][0],1.03,nodes[b][2]],nodes[b]],.035);routes.push(path);}
+ nodes.forEach((n,i)=>{box(p,C.teal,[n[0],1.13,n[2]],[.31,.19,.26],true);label(p,String(i+1),[n[0],1.13,n[2]+.136],.16,.13);});const marker=ball(p,C.rust,[0,0,0],.075);marker.userData.dynamic=true;const title=kind==='blueprint'?'PLAN DU RÉSEAU':'PARIS • RÉSEAU LOCAL';label(p,title,[0,3.5,-5.84],4,.45);label(p,'ROUTES SCHÉMATIQUES',[0,1.16,1.45],2.8,.25);
+ w.hero.set(0,1,0);w.camera={eye:[[2.8,8.2,6.3],[1.7,8,6.4]],aim:[[0,.96,0],[.04,.96,.06]]};w.update=(t,s,u)=>{const path=routes[3].path;marker.position.copy(path.getPoint(smooth(u)));marker.position.y+=.12;};w.inspect=()=>({stations:nodes.length,edges:edges.length,routeEndpointsExact:routes.every((r,i)=>r.path.getPoint(0).distanceTo(new THREE.Vector3(...nodes[edges[i][0]]))<1e-7&&r.path.getPoint(1).distanceTo(new THREE.Vector3(...nodes[edges[i][1]]))<1e-7),schematic:true});return w;}
+function displayWorld(kind){const w=base(kind),p=w.root;room(p,{modern:kind==='phone'});table(p,{w:3.8,d:1.5,y:.9});
+ if(['phone','comparison'].includes(kind)){const phone=group(p,[kind==='comparison'?.75:0,1.63,.05],true);w.requiredObjects=[{name:'phone',object:phone}];phone.rotation.x=-.32;box(phone,C.ink,[0,0,0],[.72,1.25,.09],true);box(phone,C.glass,[0,.0,.05],[.64,1.06,.014],true);box(phone,C.paper,[0,.12,.06],[.44,.29,.012],true);segment(phone,C.teal,[-.2,.23,.075],[0,.10,.075],.01);segment(phone,C.teal,[0,.1,.075],[.2,.23,.075],.01);const tap=ring(phone,C.cream,[.15,-.25,.08],.1,.012,'z');tap.userData.dynamic=true;w.update=(t,s,u)=>{tap.scale.setScalar(.6+smooth(u)*1.6);tap.visible=u<.8;};batch(phone);if(kind==='comparison'){const carrier=benchCarrier(p,[-.75,1.19,0],true);w.requiredObjects.push({name:'comparison carrier',object:carrier});}label(p,'MESSAGE ENVOYÉ',[0,3.5,-5.84],3.4,.45);w.camera={eye:[[1.6,2.25,4],[.8,2,3.8]],aim:[[0,1.4,0],[.02,1.4,0]]};if(kind==='comparison')w.camera={eye:[[2,2.7,5.4],[1.2,2.4,5.2]],aim:[[0,1.5,0],[.02,1.5,0]]};}
+ else if(kind==='evidence'){box(p,C.wood,[0,1.72,0],[2,.1,1.65]);for(const x of [-.9,.9])box(p,C.wood,[x,1.25,-.5],[.1,.75,.1]);const plaque=label(p,'POSTE PNEUMATIQUE • PARIS',[0,2.18,.02],2.8,.43);plaque.rotation.x=-.16;benchCarrier(p,[0,1.19,.35],true);label(p,'RECONSTRUCTION / OBJETS ET RÉSEAUX HISTORIQUES',[0,3.5,-5.84],4.5,.4);}
+ else if(kind==='analogy'){benchCarrier(p,[0,1.19,.12],true);for(let i=0;i<3;i++){const l=letter(p,{w:.5});l.position.set(-1.1+i*.55,0.98,-.35);l.rotation.y=.15;}label(p,'MESSAGES PHYSIQUES',[0,3.5,-5.84],3.8,.45);}
+ else if(kind==='decades'){benchCarrier(p,[0,1.19,.1]);for(let i=0;i<4;i++){const g=group(p,[-1.35+i*.9,1.5,-.3]);box(g,C.paper,[0,0,0],[.62,.75,.04]);label(g,['1890','1910','1930','1950'][i],[0,0,.026],.54,.23);}label(p,'DES DÉCENNIES DE SERVICE',[0,3.5,-5.84],4,.45);}
+ else if(kind==='replacement'){
+  const vehicle=car(p,-.85,-.1,{motor:true});vehicle.scale.setScalar(.52);vehicle.position.y=.96;
+  box(p,C.iron,[.8,1.13,.05],[1.1,.35,.8],true);for(let i=0;i<10;i++){const k=box(p,C.paper,[.35+i*.095,1.33,.18],[.065,.06,.25],true);k.rotation.x=-.15;}const sheet=letter(p,{w:.7,dynamic:true});sheet.position.set(.8,1.4,-.13);label(p,'NOUVEAUX MOYENS DE COMMUNIQUER',[0,3.5,-5.84],4.5,.45);w.update=(t,s,u)=>{vehicle.userData.poseTravel(u*.15);sheet.position.y=1.4+.12*u;};
+ }else if(kind==='closure'){const c=benchCarrier(p,[0,1.19,.1]);c.userData.lid.position.x=.56;label(p,'SERVICE FERMÉ',[0,1.9,.1],2.3,.55);for(const x of [-1.5,1.5])segment(p,C.iron,[x,.95,-.5],[x,2.5,-.5],.025);label(p,'LES SYSTÈMES INTÉRIEURS CONTINUENT',[0,3.5,-5.84],4.5,.4);}
+ return w;}
+function pipeBuildWorld(){const w=base('pipe-build'),p=w.root;room(p,{d:16});table(p,{w:4.4,y:.8});const route=routedPipe(p,[[-1.9,1.5,.1],[-.9,1.5,.1],[-.9,2.2,.1],[.8,2.2,.1],[.8,1.4,.1],[1.9,1.4,.1]],.13);for(const x of [-1.65,1.5])box(p,C.iron,[x,1.07,.1],[.1,.48,.42]);const m=capsule(p,{length:.32,radius:.09});w.update=(t,s,u)=>{m.position.copy(route.path.getPoint(smooth(u)));m.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),route.path.getTangent(smooth(u)));};w.hero.set(0,1.8,.1);w.camera={eye:[[2.2,2.9,6.5],[1.1,2.7,6.2]],aim:[[0,1.8,0],[.08,1.8,.05]]};label(p,'DES TUYAUX. DES STATIONS. DE L’AIR.',[0,3.5,-5.84],4.6,.4);return w;}
+export function createWorld(kind){if(!threeKinds.includes(kind))throw Error('Unknown world '+kind);let w;if(['dispatch','receiver','sorting','final'].includes(kind))w=postalWorld(kind);else if(['tube','mechanism','jam','repair'].includes(kind))w=tubeWorld(kind);else if(kind==='compressor')w=compressorWorld();else if(kind==='cutaway')w=cutawayWorld(kind);else if(['street','alternatives'].includes(kind))w=streetWorld(kind);else if(kind==='cities')w=citiesWorld();else if(['map','blueprint'].includes(kind))w=mapWorld(kind);else if(kind==='pipe-build')w=pipeBuildWorld();else w=displayWorld(kind);enrichWorld(w);w.root.updateMatrixWorld(true);w.buildingBoxes=[];w.root.traverse(o=>{const b=o.userData.buildingEnvelope;if(b){const bounds=new THREE.Box3(new THREE.Vector3(-b.w/2,0,-b.d/2),new THREE.Vector3(b.w/2,b.h,b.d/2));bounds.applyMatrix4(o.matrixWorld);w.buildingBoxes.push(bounds);}});w.batching=batch(w.root);w.root.traverse(o=>{if(!o.isMesh)return;for(let a=o;a;a=a.parent)if(a.userData.dynamic){o.castShadow=false;break;}});return w;}
+// Reusable mechanism component for R05's single persistent city; legacy sets remain archived.
+export {machinery};

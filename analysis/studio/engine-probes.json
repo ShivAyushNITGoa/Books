@@ -1,0 +1,214 @@
+{
+  "environment": {
+    "three": "187",
+    "renderer": "stub",
+    "canvas": "stub"
+  },
+  "checks": [
+    {
+      "name": "cast deterministic in this Node process",
+      "passed": true
+    },
+    {
+      "name": "hairstyle x body-build finite geometry/standing pose",
+      "passed": true,
+      "cases": 84
+    },
+    {
+      "name": "all outfit seated construction finite",
+      "passed": true,
+      "cases": 19
+    },
+    {
+      "name": "all body types x interiors, combined skins finite",
+      "passed": true,
+      "cases": 24
+    },
+    {
+      "name": "registered prop construction finite with required text/dimensions",
+      "passed": true,
+      "cases": 32
+    },
+    {
+      "name": "set variants and reduced-dressing highway finite",
+      "passed": true,
+      "rooms": 5,
+      "houses": 4
+    },
+    {
+      "name": "template pre-impact bumper yaw restored after seek",
+      "passed": true
+    }
+  ],
+  "observations": {
+    "cars": [
+      {
+        "type": "coupe",
+        "interior": false,
+        "meshes": 236
+      },
+      {
+        "type": "coupe",
+        "interior": "modern",
+        "meshes": 333
+      },
+      {
+        "type": "coupe",
+        "interior": "old",
+        "meshes": 311
+      },
+      {
+        "type": "sedan",
+        "interior": false,
+        "meshes": 236
+      },
+      {
+        "type": "sedan",
+        "interior": "modern",
+        "meshes": 333
+      },
+      {
+        "type": "sedan",
+        "interior": "old",
+        "meshes": 311
+      },
+      {
+        "type": "hatch",
+        "interior": false,
+        "meshes": 248
+      },
+      {
+        "type": "hatch",
+        "interior": "modern",
+        "meshes": 345
+      },
+      {
+        "type": "hatch",
+        "interior": "old",
+        "meshes": 323
+      },
+      {
+        "type": "wagon",
+        "interior": false,
+        "meshes": 248
+      },
+      {
+        "type": "wagon",
+        "interior": "modern",
+        "meshes": 345
+      },
+      {
+        "type": "wagon",
+        "interior": "old",
+        "meshes": 323
+      },
+      {
+        "type": "sports",
+        "interior": false,
+        "meshes": 236
+      },
+      {
+        "type": "sports",
+        "interior": "modern",
+        "meshes": 333
+      },
+      {
+        "type": "sports",
+        "interior": "old",
+        "meshes": 311
+      },
+      {
+        "type": "suv",
+        "interior": false,
+        "meshes": 247
+      },
+      {
+        "type": "suv",
+        "interior": "modern",
+        "meshes": 344
+      },
+      {
+        "type": "suv",
+        "interior": "old",
+        "meshes": 322
+      },
+      {
+        "type": "van",
+        "interior": false,
+        "meshes": 247
+      },
+      {
+        "type": "van",
+        "interior": "modern",
+        "meshes": 344
+      },
+      {
+        "type": "van",
+        "interior": "old",
+        "meshes": 322
+      },
+      {
+        "type": "pickup",
+        "interior": false,
+        "meshes": 239
+      },
+      {
+        "type": "pickup",
+        "interior": "modern",
+        "meshes": 336
+      },
+      {
+        "type": "pickup",
+        "interior": "old",
+        "meshes": 314
+      }
+    ],
+    "emptyChecks": {
+      "reversed": [],
+      "outside": [],
+      "nanRange": []
+    },
+    "templateSeeks": [
+      {
+        "sequence": "fresh t=1",
+        "rearYaw": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "sequence": "post-impact t=4.5",
+        "rearYaw": [
+          0.08959350771516486,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "sequence": "return t=1",
+        "rearYaw": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "segmentQuantization": {
+      "fps": 30,
+      "boundaries": [
+        0,
+        0.05,
+        0.1
+      ],
+      "independentFrames": 4,
+      "wholeFrames": 3
+    }
+  }
+}

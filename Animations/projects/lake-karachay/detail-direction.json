@@ -1,0 +1,163 @@
+{
+  "kind": "lake-karachay-deeper-material-and-camera-direction",
+  "revision": 2,
+  "audioUnchanged": true,
+  "rateFromOriginal": 1.1,
+  "timingUnchanged": true,
+  "noSoundtrackAdded": true,
+  "renderAuthorized": false,
+  "shots": [
+    {
+      "id": "01a",
+      "kind": "lake",
+      "detailDirection": "Broken bank reflections, a damp shoreline band, individually faceted pebbles, grass tufts, reed leaves and a bolted weathered sign. Radiation remains invisible."
+    },
+    {
+      "id": "01b",
+      "kind": "shore",
+      "detailDirection": "Near-ground reed leaves and grass, boot seams/laces/tread, pebbles, post fasteners and broken bank reflections establish human-scale exposure context."
+    },
+    {
+      "id": "01c",
+      "kind": "exposure",
+      "detailDirection": "Crown, stepped clock bezel, readable quarter-hour positions and a mechanical needle. The arc stays incomplete and the risk qualification remains visible."
+    },
+    {
+      "id": "02a",
+      "kind": "lake-dark",
+      "detailDirection": "The same detailed shoreline is held in negative space; calm surface fragments and layered mist carry tension without an added effect or glow."
+    },
+    {
+      "id": "02b",
+      "kind": "no-bomb",
+      "detailDirection": "A restrained seam/highlight gives the cancelled editorial bomb icon material form without depicting a detonation or supplying weapon-process detail."
+    },
+    {
+      "id": "03a",
+      "kind": "locator",
+      "detailDirection": "Field parcels, small roof/chimney/window marks, a minor road and monitoring-style survey points. All remain visibly schematic."
+    },
+    {
+      "id": "03b",
+      "kind": "coldwar",
+      "detailDirection": "Roof vents, wall/weather marks, service ladders, pipe anchors, bolted flanges, chimney bands and a catwalk rail behind the foreground fence."
+    },
+    {
+      "id": "04a",
+      "kind": "plant",
+      "detailDirection": "Foreground fence ties move against a midground pipe rack with grounded anchors and flanges; ladders and vents articulate the distant buildings."
+    },
+    {
+      "id": "04b",
+      "kind": "waste",
+      "detailDirection": "Tank shell bands, feet, service ladder, a nonnumeric dial, a short branch tube and outlet flange; rising liquid is still the principal action."
+    },
+    {
+      "id": "04c",
+      "kind": "storage",
+      "detailDirection": "The detailed tank and outlet route remain distinct from the grey conceptual storage option; no invented engineering label or archival document is introduced."
+    },
+    {
+      "id": "05a",
+      "kind": "discharge",
+      "detailDirection": "A pipe connection flange, settling tracers, sediment laminae, grain scratches and lenticular mud deposits make the waste pathway legible."
+    },
+    {
+      "id": "05b",
+      "kind": "water",
+      "detailDirection": "Individual falling tracers read against finer sediment laminations, mud lenses and deeper mineral seams; no measured depth or concentration is implied."
+    },
+    {
+      "id": "06a",
+      "kind": "mud",
+      "detailDirection": "Closer 1.50x end framing exposes grain marks, interleaved mud bands and retained tracers; camera centre descends to y=.61."
+    },
+    {
+      "id": "06b",
+      "kind": "dose",
+      "detailDirection": "Instrument housing seam, probe lead, ventilation slots and a dial knob frame the unchanged large 5.6 Sv/h figure and persistent reported/localized qualifiers."
+    },
+    {
+      "id": "07a",
+      "kind": "danger",
+      "detailDirection": "Paired detailed boots, damp bank, warning barrier and weathered post add tactile scale without showing casualties or an exact death threshold."
+    },
+    {
+      "id": "07b",
+      "kind": "rewind",
+      "detailDirection": "Inset date-card rails and fasteners reinforce the explicit backwards chronological move from 1990s context to 1967."
+    },
+    {
+      "id": "08a",
+      "kind": "dry",
+      "detailDirection": "Fissure edges, desiccated sediment plates, faint former-water marks and small shore stones remain behind the receding ordinary-water outline."
+    },
+    {
+      "id": "08b",
+      "kind": "dust",
+      "detailDirection": "Lifted sediment flakes and intermittent particle wakes lead the eye into the wind. A slightly closer 1.22x rightward camera move follows the material."
+    },
+    {
+      "id": "08c",
+      "kind": "transport",
+      "detailDirection": "Tracers now travel from the lake to stable target positions instead of appearing everywhere at once. Field parcels and roof-scale marks support the regional scale break."
+    },
+    {
+      "id": "09a",
+      "kind": "beyond",
+      "detailDirection": "Target tracer locations persist after transport. Monitoring-style points, a minor road and field lines remain illustrative, not a surveyed fallout map."
+    },
+    {
+      "id": "09b",
+      "kind": "question",
+      "detailDirection": "Fine sediment strata, small grains and mud lenses keep the exposed basin material-readable during the pause before containment."
+    },
+    {
+      "id": "09c",
+      "kind": "rocks",
+      "detailDirection": "Each arriving rock has a light facet; selected rocks carry a fine fracture line. Grains and mud remain visible below the infill."
+    },
+    {
+      "id": "10a",
+      "kind": "blocks",
+      "detailDirection": "Hollow-block bevels, joint lips, chips and dry scratches stay readable as the shared containment camera keeps moving through the placement shot, without restarting its zoom."
+    },
+    {
+      "id": "10b",
+      "kind": "sealed",
+      "detailDirection": "Illustrative hollow courses, fine rock/soil skin, sparse vegetation and an exterior shoulder accompany the original cap. Monitoring-well screen ticks and head hardware connect surface to subsurface."
+    },
+    {
+      "id": "11a",
+      "kind": "completion",
+      "detailDirection": "2015 remains a backfilling milestone, not final decontamination. The fine cover texture, cap joints and monitoring hardware stay visible."
+    },
+    {
+      "id": "11b",
+      "kind": "memory",
+      "detailDirection": "A translucent ordinary-water ghost now fades over the retained waste section while the material below it stays in place."
+    },
+    {
+      "id": "11c",
+      "kind": "buried",
+      "detailDirection": "The shared containment camera continues downward toward retained sediment, with no shot-start zoom reset; material below the cover remains visible."
+    },
+    {
+      "id": "12a",
+      "kind": "truth",
+      "detailDirection": "Monitoring head fittings, a slender readout box and screened-well ticks support long-term stewardship, not a fictional imminent cap failure."
+    },
+    {
+      "id": "12b",
+      "kind": "can-bury",
+      "detailDirection": "The covered source gains a perimeter edge, cap joints and survey points; deposited external tracers stay at their stable target locations."
+    },
+    {
+      "id": "12c",
+      "kind": "cannot-erase",
+      "detailDirection": "A final schematic regional pullback keeps prior external tracers visible while route emphasis fades. Added parcels/roof details are illustrative, not evidence of a modern plume."
+    }
+  ],
+  "activeCameraRevision": 4,
+  "cameraNotes": "Camera revision 04 supersedes individual shot zoom endpoints where a shared track is now used; the numeric board and camera-continuity.json are authoritative."
+}

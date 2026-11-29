@@ -1,0 +1,1925 @@
+{
+  "policy": "C1 absolute-frame pan/log-zoom across connected composition; local actions complete promptly, camera never restarts at inserts.",
+  "tracks": [
+    {
+      "plate": "opening",
+      "shots": [
+        "001",
+        "002",
+        "003",
+        "004"
+      ],
+      "camera": {
+        "id": "track-001",
+        "startFrame": 0,
+        "endFrame": 291,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "visibility",
+      "shots": [
+        "005"
+      ],
+      "camera": {
+        "id": "track-002",
+        "startFrame": 291,
+        "endFrame": 352,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "road",
+      "shots": [
+        "006"
+      ],
+      "camera": {
+        "id": "track-003",
+        "startFrame": 352,
+        "endFrame": 390,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "rail",
+      "shots": [
+        "007"
+      ],
+      "camera": {
+        "id": "track-004",
+        "startFrame": 390,
+        "endFrame": 435,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "visibility",
+      "shots": [
+        "008"
+      ],
+      "camera": {
+        "id": "track-005",
+        "startFrame": 435,
+        "endFrame": 516,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "ward",
+      "shots": [
+        "009"
+      ],
+      "camera": {
+        "id": "track-006",
+        "startFrame": 516,
+        "endFrame": 618,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "loss-days",
+      "shots": [
+        "010"
+      ],
+      "camera": {
+        "id": "track-007",
+        "startFrame": 618,
+        "endFrame": 686,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.063698642683248,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "air-inspect",
+      "shots": [
+        "011",
+        "012",
+        "013"
+      ],
+      "camera": {
+        "id": "track-008",
+        "startFrame": 686,
+        "endFrame": 857,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "macro",
+      "shots": [
+        "014"
+      ],
+      "camera": {
+        "id": "track-009",
+        "startFrame": 857,
+        "endFrame": 915,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "date",
+      "shots": [
+        "015",
+        "016"
+      ],
+      "camera": {
+        "id": "track-010",
+        "startFrame": 915,
+        "endFrame": 1036,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "hearth",
+      "shots": [
+        "017",
+        "018",
+        "019",
+        "020"
+      ],
+      "camera": {
+        "id": "track-011",
+        "startFrame": 1036,
+        "endFrame": 1315,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "factory",
+      "shots": [
+        "021",
+        "022",
+        "023"
+      ],
+      "camera": {
+        "id": "track-012",
+        "startFrame": 1315,
+        "endFrame": 1498,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "road",
+      "shots": [
+        "024"
+      ],
+      "camera": {
+        "id": "track-013",
+        "startFrame": 1498,
+        "endFrame": 1565,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "roofs",
+      "shots": [
+        "025",
+        "026"
+      ],
+      "camera": {
+        "id": "track-014",
+        "startFrame": 1565,
+        "endFrame": 1691,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "road",
+      "shots": [
+        "027"
+      ],
+      "camera": {
+        "id": "track-015",
+        "startFrame": 1691,
+        "endFrame": 1744,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "inversion",
+      "shots": [
+        "028"
+      ],
+      "camera": {
+        "id": "track-016",
+        "startFrame": 1744,
+        "endFrame": 1844,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "weather",
+      "shots": [
+        "029"
+      ],
+      "camera": {
+        "id": "track-017",
+        "startFrame": 1844,
+        "endFrame": 1925,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "inversion",
+      "shots": [
+        "030"
+      ],
+      "camera": {
+        "id": "track-018",
+        "startFrame": 1925,
+        "endFrame": 2027,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "normal-air",
+      "shots": [
+        "031",
+        "032"
+      ],
+      "camera": {
+        "id": "track-019",
+        "startFrame": 2027,
+        "endFrame": 2147,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "inversion",
+      "shots": [
+        "033",
+        "034",
+        "035",
+        "036",
+        "037"
+      ],
+      "camera": {
+        "id": "track-020",
+        "startFrame": 2147,
+        "endFrame": 2552,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "macro",
+      "shots": [
+        "038"
+      ],
+      "camera": {
+        "id": "track-021",
+        "startFrame": 2552,
+        "endFrame": 2637,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "dense-city",
+      "shots": [
+        "039"
+      ],
+      "camera": {
+        "id": "track-022",
+        "startFrame": 2637,
+        "endFrame": 2734,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "visibility",
+      "shots": [
+        "040",
+        "041"
+      ],
+      "camera": {
+        "id": "track-023",
+        "startFrame": 2734,
+        "endFrame": 2852,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "road",
+      "shots": [
+        "042",
+        "043",
+        "044",
+        "045",
+        "046"
+      ],
+      "camera": {
+        "id": "track-024",
+        "startFrame": 2852,
+        "endFrame": 3240,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "room",
+      "shots": [
+        "047",
+        "048",
+        "049"
+      ],
+      "camera": {
+        "id": "track-025",
+        "startFrame": 3240,
+        "endFrame": 3428,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "theatre",
+      "shots": [
+        "050"
+      ],
+      "camera": {
+        "id": "track-026",
+        "startFrame": 3428,
+        "endFrame": 3461,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "ward",
+      "shots": [
+        "051"
+      ],
+      "camera": {
+        "id": "track-027",
+        "startFrame": 3461,
+        "endFrame": 3494,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "person",
+      "shots": [
+        "052"
+      ],
+      "camera": {
+        "id": "track-028",
+        "startFrame": 3494,
+        "endFrame": 3538,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "airway",
+      "shots": [
+        "053"
+      ],
+      "camera": {
+        "id": "track-029",
+        "startFrame": 3538,
+        "endFrame": 3586,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "heart",
+      "shots": [
+        "054"
+      ],
+      "camera": {
+        "id": "track-030",
+        "startFrame": 3586,
+        "endFrame": 3655,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "airway",
+      "shots": [
+        "055"
+      ],
+      "camera": {
+        "id": "track-031",
+        "startFrame": 3655,
+        "endFrame": 3734,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "macro",
+      "shots": [
+        "056",
+        "057",
+        "058",
+        "059",
+        "060"
+      ],
+      "camera": {
+        "id": "track-032",
+        "startFrame": 3734,
+        "endFrame": 4133,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "airway",
+      "shots": [
+        "061"
+      ],
+      "camera": {
+        "id": "track-033",
+        "startFrame": 4133,
+        "endFrame": 4241,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "road",
+      "shots": [
+        "062",
+        "063",
+        "064"
+      ],
+      "camera": {
+        "id": "track-034",
+        "startFrame": 4241,
+        "endFrame": 4464,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "ward",
+      "shots": [
+        "065"
+      ],
+      "camera": {
+        "id": "track-035",
+        "startFrame": 4464,
+        "endFrame": 4528,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "airway",
+      "shots": [
+        "066"
+      ],
+      "camera": {
+        "id": "track-036",
+        "startFrame": 4528,
+        "endFrame": 4610,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "heart",
+      "shots": [
+        "067"
+      ],
+      "camera": {
+        "id": "track-037",
+        "startFrame": 4610,
+        "endFrame": 4691,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "cattle",
+      "shots": [
+        "068",
+        "069"
+      ],
+      "camera": {
+        "id": "track-038",
+        "startFrame": 4691,
+        "endFrame": 4825,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "clearing",
+      "shots": [
+        "070",
+        "071",
+        "072"
+      ],
+      "camera": {
+        "id": "track-039",
+        "startFrame": 4825,
+        "endFrame": 5059,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "loss-days",
+      "shots": [
+        "073"
+      ],
+      "camera": {
+        "id": "track-040",
+        "startFrame": 5059,
+        "endFrame": 5135,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.063698642683248,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "ledger",
+      "shots": [
+        "074",
+        "075",
+        "076",
+        "077"
+      ],
+      "camera": {
+        "id": "track-041",
+        "startFrame": 5135,
+        "endFrame": 5429,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "months",
+      "shots": [
+        "078",
+        "079"
+      ],
+      "camera": {
+        "id": "track-042",
+        "startFrame": 5429,
+        "endFrame": 5540,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.063698642683248,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "ledger",
+      "shots": [
+        "080",
+        "081"
+      ],
+      "camera": {
+        "id": "track-043",
+        "startFrame": 5540,
+        "endFrame": 5682,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "months",
+      "shots": [
+        "082",
+        "083",
+        "084"
+      ],
+      "camera": {
+        "id": "track-044",
+        "startFrame": 5682,
+        "endFrame": 5929,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.063698642683248,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "policy",
+      "shots": [
+        "085",
+        "086",
+        "087",
+        "088"
+      ],
+      "camera": {
+        "id": "track-045",
+        "startFrame": 5929,
+        "endFrame": 6197,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "cleaner",
+      "shots": [
+        "089"
+      ],
+      "camera": {
+        "id": "track-046",
+        "startFrame": 6197,
+        "endFrame": 6243,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "hearth",
+      "shots": [
+        "090"
+      ],
+      "camera": {
+        "id": "track-047",
+        "startFrame": 6243,
+        "endFrame": 6274,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "factory",
+      "shots": [
+        "091"
+      ],
+      "camera": {
+        "id": "track-048",
+        "startFrame": 6274,
+        "endFrame": 6321,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "cleaner",
+      "shots": [
+        "092",
+        "093"
+      ],
+      "camera": {
+        "id": "track-049",
+        "startFrame": 6321,
+        "endFrame": 6469,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "sources",
+      "shots": [
+        "094",
+        "095"
+      ],
+      "camera": {
+        "id": "track-050",
+        "startFrame": 6469,
+        "endFrame": 6628,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "inversion",
+      "shots": [
+        "096"
+      ],
+      "camera": {
+        "id": "track-051",
+        "startFrame": 6628,
+        "endFrame": 6696,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "roofs",
+      "shots": [
+        "097",
+        "098",
+        "099"
+      ],
+      "camera": {
+        "id": "track-052",
+        "startFrame": 6696,
+        "endFrame": 6905,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "road",
+      "shots": [
+        "100",
+        "101"
+      ],
+      "camera": {
+        "id": "track-053",
+        "startFrame": 6905,
+        "endFrame": 7080,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "inversion",
+      "shots": [
+        "102"
+      ],
+      "camera": {
+        "id": "track-054",
+        "startFrame": 7080,
+        "endFrame": 7187,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.4952,
+            "cy": 0.5,
+            "zoom": 1.0888892337760627,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "plate": "final",
+      "shots": [
+        "103",
+        "104",
+        "105"
+      ],
+      "camera": {
+        "id": "track-055",
+        "startFrame": 7187,
+        "endFrame": 7401,
+        "keys": [
+          {
+            "u": 0,
+            "cx": 0.48,
+            "cy": 0.5,
+            "zoom": 1.13,
+            "rollDeg": 0
+          },
+          {
+            "u": 0.62,
+            "cx": 0.5048,
+            "cy": 0.5,
+            "zoom": 1.063698642683248,
+            "rollDeg": 0
+          },
+          {
+            "u": 1,
+            "cx": 0.52,
+            "cy": 0.5,
+            "zoom": 1.025,
+            "rollDeg": 0
+          }
+        ]
+      }
+    }
+  ]
+}

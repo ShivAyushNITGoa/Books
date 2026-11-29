@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "trackedFiles": 947,
+  "uniqueLedgerPaths": 947,
+  "currentHashesAndSizesChecked": 947,
+  "textFiles": 666,
+  "identityOnlyBinaryFiles": 281,
+  "reviewScriptsSyntaxChecked": [
+    "analysis/closure-audit.py",
+    "analysis/closure-data.mjs",
+    "analysis/review-js.mjs",
+    "analysis/review-projects.mjs",
+    "analysis/review-python.py",
+    "analysis/review-scenes.mjs",
+    "analysis/test-verify-coverage.py",
+    "analysis/verify-coverage.py"
+  ],
+  "issues": [],
+  "limits": [
+    "Verifies inventory/evidence consistency, not manual semantic review of each line.",
+    "Binary media, fonts and archive contents remain identity-only.",
+    "TS/TSX structural coverage is not a typecheck or Next build.",
+    "Known runtime and reference defects remain open in the five review reports."
+  ]
+}

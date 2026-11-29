@@ -1,0 +1,38 @@
+{
+  "voiceId": "voice-10",
+  "effectiveRateFactor": 1.1,
+  "playerRate": 1,
+  "durationSeconds": 232.73302083333334,
+  "sampleRate": 48000,
+  "channels": 2,
+  "master": "deliveries/nancy-island/nancy-VO-1.10x-master.wav",
+  "masterSHA256": "5204239644370d6de43ae1514348a4a7648f81d92d0b2b7eae9012ec300c3c35",
+  "audioURL": "review/nancy-VO-1.10x.mp3",
+  "audioSHA256": "89ad391f367dc9735f0ec896df0cca24abe20c50c1bb08fc7e7bfa7bf91c8892",
+  "originals": [
+    {
+      "file": "nancy-original-01.wav",
+      "sha256": "4fa7df1d3169678baf8e191a0a41faed216373b21336e57086a264b5b8220335",
+      "originalSamples": 4319722,
+      "processedSamples": 3927010,
+      "processing": "atempo=1.10 once, separately for exact known chunk-boundary anchors"
+    },
+    {
+      "file": "nancy-original-02.wav",
+      "sha256": "ae406323cc7dbe5b49e7c1870c2a6ab0964d9d05136d718db921034ae41dbafc",
+      "originalSamples": 3801668,
+      "processedSamples": 3455195,
+      "processing": "atempo=1.10 once, separately for exact known chunk-boundary anchors"
+    },
+    {
+      "file": "nancy-original-03.wav",
+      "sha256": "015d9cb7d5b9fc2bbbc0c2859df0f62407f74b305416b4e5276c61dc519ab158",
+      "originalSamples": 4168142,
+      "processedSamples": 3788980,
+      "processing": "atempo=1.10 once, separately for exact known chunk-boundary anchors"
+    }
+  ],
+  "processing": "Pitch-preserving atempo=1.10 applied once to each original clip; concatenated without further speed processing.",
+  "measuredWordAligned": false,
+  "humanListeningAccepted": false
+}

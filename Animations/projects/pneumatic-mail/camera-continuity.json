@@ -1,0 +1,775 @@
+{
+  "tracks": [
+    {
+      "id": "track-01",
+      "startFrame": 0,
+      "endFrame": 65,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-02",
+      "startFrame": 65,
+      "endFrame": 170,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-03",
+      "startFrame": 170,
+      "endFrame": 223,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-04",
+      "startFrame": 223,
+      "endFrame": 282,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-05",
+      "startFrame": 282,
+      "endFrame": 423,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-06",
+      "startFrame": 423,
+      "endFrame": 498,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-07",
+      "startFrame": 498,
+      "endFrame": 570,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-08",
+      "startFrame": 570,
+      "endFrame": 684,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-09",
+      "startFrame": 684,
+      "endFrame": 857,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-10",
+      "startFrame": 857,
+      "endFrame": 957,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-11",
+      "startFrame": 957,
+      "endFrame": 1006,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-12",
+      "startFrame": 1006,
+      "endFrame": 1085,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-13",
+      "startFrame": 1085,
+      "endFrame": 1155,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-14",
+      "startFrame": 1155,
+      "endFrame": 1237,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-15",
+      "startFrame": 1237,
+      "endFrame": 1422,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-16",
+      "startFrame": 1422,
+      "endFrame": 1498,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-17",
+      "startFrame": 1498,
+      "endFrame": 1584,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-18",
+      "startFrame": 1584,
+      "endFrame": 1776,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-19",
+      "startFrame": 1776,
+      "endFrame": 1931,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-20",
+      "startFrame": 1931,
+      "endFrame": 1996,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-21",
+      "startFrame": 1996,
+      "endFrame": 2065,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-22",
+      "startFrame": 2065,
+      "endFrame": 2152,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-23",
+      "startFrame": 2152,
+      "endFrame": 2252,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-24",
+      "startFrame": 2252,
+      "endFrame": 2295,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-25",
+      "startFrame": 2295,
+      "endFrame": 2365,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-26",
+      "startFrame": 2365,
+      "endFrame": 2495,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-27",
+      "startFrame": 2495,
+      "endFrame": 2583,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-28",
+      "startFrame": 2583,
+      "endFrame": 2751,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-29",
+      "startFrame": 2751,
+      "endFrame": 2802,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-30",
+      "startFrame": 2802,
+      "endFrame": 2890,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-31",
+      "startFrame": 2890,
+      "endFrame": 2931,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-32",
+      "startFrame": 2931,
+      "endFrame": 3000,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-33",
+      "startFrame": 3000,
+      "endFrame": 3104,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-34",
+      "startFrame": 3104,
+      "endFrame": 3143,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.486,
+          "cy": 0.505,
+          "zoom": 1.025,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.514,
+          "cy": 0.485,
+          "zoom": 1.105,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    },
+    {
+      "id": "track-35",
+      "startFrame": 3143,
+      "endFrame": 3181,
+      "keys": [
+        {
+          "u": 0,
+          "cx": 0.514,
+          "cy": 0.505,
+          "zoom": 1.105,
+          "rollDeg": 0
+        },
+        {
+          "u": 1,
+          "cx": 0.486,
+          "cy": 0.485,
+          "zoom": 1.025,
+          "rollDeg": 0
+        }
+      ],
+      "interpolation": "single absolute-frame pan/log-zoom; no per-shot stop or restart"
+    }
+  ],
+  "policy": "Continuous absolute-frame camera across connected shots, monotone log-zoom; no reset at shot boundaries."
+}
