@@ -1,0 +1,127 @@
+# Planet World
+
+Planet World is a browser-based, installable 3D exploration prototype with a playable archipelago, an orbital atlas and a solar-system view. It is not a full planet simulator or a photorealistic game.
+
+## The playable archipelago
+
+The main **coast.html** surface is a finite **13 × 13 km** world. Thirteen separately laid-out islands sit in one connected ocean. Each has its own terrain palette, central landmark, neighbourhood homes, two satellite settlements, denser regional vegetation and a southern pier. Each island now also has two named residential hamlets, with eight additional furnished, enterable homes apiece, walking lanes, gardens, market shelters and local-themed details. Terrain is gently graded around these neighbourhoods. Small rocks, shrubs, barrels, market shelters and other decorative props are non-solid. The forest-detail setting controls the draw distance for both trees and these landscape details. The islands are original, scaled-down interpretations inspired by:
+
+- PUBG: BATTLEGROUNDS' Erangel, Miramar, Sanhok, Vikendi, Karakin, Paramo, Taego, Deston and Rondo, plus the retired Haven;
+- PUBG Mobile's Livik and Nusa, plus the Livik-based Aftermath variant.
+
+These are **not the official PUBG maps**: the geography, scale, structures and object placements are fictional, simplified and not faithful reproductions. Event modes, Metro Royale, Arena and other non-battle-royale maps are not included. The world remains stylised and procedural. Homes have enterable, furnished single-storey interiors, with regional variants and collision around walls and major furnishings. Some decorative props and landmark structures have no collision. Snow, jungle, desert, urban, garden, industrial, resort and volcanic areas have distinct visual treatments, but this is not a photorealistic reconstruction or a combat game.
+
+Two civic districts on Erangel and Deston add a city square, homes, and enterable schools, hospitals, markets and libraries. Each island also has two new named, explorable themed sites, from Erangel’s windmill and orchard to Miramar’s solar station, Sanhok’s shrine, Vikendi’s snow station, Taego’s rice garden, Rondo’s tea garden, Deston’s substation, Paramo’s monitoring camp, Karakin’s well, Haven’s freight yard, Livik’s sawmill, Nusa’s market and Aftermath’s relief station. They are original fictional scenery, not official map recreations or simulated services; nearby Field notes describe them. Choose a destination by island, landmark, outpost, hamlet, themed site, pier or civic place, or enter coordinates. The civic buildings are exploratory scenery, not simulated services. **Walk / sail there** plans a physical route: it walks to the source pier, boards the boat there, sails through the shared sea, docks at the destination pier and walks onward. The boat must actually be at the source pier; **Boat recovery** is an explicitly instant shortcut for moving it there. The guide can also walk/swim locally; routes up to 3 km are supported and may be blocked by terrain or objects. An island shortcut explicitly teleports the player; normal guided movement does not. Manual boarding requires proximity, sailing requires deep water, and a nearby pier can be reached with assisted docking. Leaving a boat allows swimming. The archipelago saves a local checkpoint periodically and on page exit. It restores walking, swimming, flight or boat state when safe; unsafe positions fall back to clear ground near the starting village with a notice. Damaged checkpoints are left untouched until you explicitly replace them in Navigate or restore a backup. The separate legacy world still resets its position on reload.
+
+**Fly camera there** flies above the terrain, then hovers at the destination; Land camera returns to clear ground. Free flight is constrained to the square world and an altitude ceiling. Fast movement samples the terrain along its path, but neither the flight camera nor the third-person camera avoids roofs, trees or other scenery. The map point and coordinate actions may select water, where landing is not allowed.
+
+The expanded **1024 × 1024 world map** is a top-down rendering of the same generated terrain, island structures and vegetation, not a satellite photograph. Drag to pan, pinch or use the zoom buttons, and tap a marker or open coordinate; the place selector and My position shortcut make navigation easier on smaller screens. Civic, hamlet and themed-site markers and labels appear at closer zoom levels. Choose travel after selecting a destination. Land is also streamed at higher resolution around the player, so close-up terrain detail can differ slightly from the map's full-world terrain mesh. The smaller map follows the player or shows the whole archipelago; a teal diamond marks the active trail stop when it is in view (also shown on the expanded map). The world, labels and selectable positions use the same X/Z coordinates. User-placed objects are visible on the expanded map after it refreshes. Weather, sky and time of day are local to each browser.
+
+The previous 400 × 400 km connected landscape and its 1,070 sites remain separately available at **legacy-coast.html** (linked in the landing-page footer), so old coastal and river objects and old saved places can still be accessed. Its geometry and saved coordinates are not migrated into the new world. The standalone river view, orbital atlas and solar system also remain separate pages.
+
+## Controls, editing and storage
+
+- Drag the scene to look. Use WASD or arrows to move; hold Shift to move faster. On foot the movement stick moves forward on up and backward on down. Its horizontal default intentionally remains reversed: right moves left and left moves right. The optional directional pad and keyboard directions are not reversed. No RUN button is present.
+- Quick on-screen buttons toggle view, flight, boat boarding, camera level, turning and stopping guided travel. Flight and boarding obey the same restrictions as their menu actions.
+- Customize stick placement, size, dead zone, look sensitivity, axis reversal and visibility under **World menu → Controls**; choices persist locally. The directional pad has turn controls. During flight, R/F or the touch UP/DOWN controls change altitude.
+- Place, move, rotate, remove, export and import up to 120 palms, rocks, benches or lanterns under **World settings**. Placement checks land, the player, trees, central building collision footprints and other placed objects. Imported objects are validated but not checked against one another or other scenery. Edits are local to this browser. Existing saved objects and places retain their coordinates after world updates; newly added scenery can overlap them, so move an object or choose a nearby point if needed.
+- Save up to 100 named archipelago locations in the navigation panel. Archipelago objects and places have **new, separate localStorage keys**; old-world datasets are not overwritten. Avatar style, controls and sky settings are shared with the older surface. Browser storage can be unavailable or cleared; export backups.
+- The atlas **Export world** backup includes the atlas, legacy river/coast objects and settings, old saved places, and the archipelago objects, saved places, island journal, trail progress, field quest, island projects, device puzzles, lost lantern progress, fish journal, gardens and kitchen pantry, deliveries, wildlife field guide, checkpoint, avatar and controls. Import validates before replacing data. Older backups that lack newer archipelago fields leave those current datasets untouched. The archipelago object editor also has its own import/export. If another tab changes objects, this tab stops saving its edits and offers a session-only export; if saved places change elsewhere, this tab refuses stale edits. Close other tabs before editing or importing: these checks are best-effort, not atomic synchronization. The archipelago checkpoint, avatar and controls are included; the legacy world position is not. Close other tabs before restoring a backup.
+
+## Your explorer and island journal
+
+Use **Explorer** to customize the avatar or enable third-person view. The archipelago's **Island journal** records each island when you explore its land on foot; instant island shortcuts count, but flying over or sailing past does not. Open the journal in the World menu to see visited islands or select one as a destination. It is stored only in this browser and is included in full-world backups. If local storage fails, new discoveries remain available for the current session only. The previous connected landscape retains its own saved data; its interface does not include this archipelago journal.
+
+## Explorer trails
+
+In the archipelago, open **World menu → Trails** for five optional solo adventures: Homestead, Garden, Frontier, Northern Shores and Resilient Islands. Each has three ordered stops and an enduring badge. Select the next stop to open the navigation tools, then walk, sail or fly there. Land and approach within 40 metres on foot to stamp it; swimming, flying or being aboard cannot stamp. Island teleport shortcuts and assisted travel are allowed. Finish a trail for its badge, switch between trails at any time, or restart one while keeping its badge. No timer, account, combat, multiplayer or internet connection is required once offline assets have been installed. Trail progress is local to this browser and included in full-world backups; close other tabs before importing a backup. If browser storage is damaged or unavailable, the game warns you and changes last only for that session.
+
+## Field quest
+
+Open **World menu → Field quest** for three observation questions. Read nearby field notes, find each place on foot and select an answer; hints and destination selection are available. Incorrect answers can be retried, and completing all three earns an Observer badge. Progress is local and included in full-world backups. The game also shows the active trail, a camera-relative straight-line direction and an available stamp button outside the menu. Use **Plan next stop** to select the objective and open navigation. Direction is not a computed route; obstacles and water may lie between you and the stop. Navigation and the expanded map explain the current travel and boat-recovery constraints before choosing a mode. The Navigate tab contains a reopenable getting-started guide.
+
+## Island projects
+
+Open **World menu → Projects** to plan a journey to one of three glowing workstations: plant a sapling at Erangel's orchard, assemble a weather signal at Vikendi's snow station, or care for a young palm at Nusa's nursery. Within 12 metres on foot, a nearby-work button opens the project; choose actions in sequence, ask for hints and retry mistakes. The workstation changes as you progress, and completing a project adds a field note to the collection. These are simple illustrative activities, not simulated gardening or weather services. There are no timers or required journeys: assisted travel and instant island shortcuts remain available.
+
+Each step is saved locally, including in full-world exports; older backups leave existing project progress alone. A corrupt, unavailable or externally changed save is not overwritten: the interface warns that new progress is session-only. A full-world backup reads saved storage, not unsaved session-only progress. Avoid editing in multiple tabs, and export regularly.
+
+## Island devices
+
+In **World menu → Devices**, plan a visit to Miramar's solar relay, Paramo's survey compass, or the pattern stones at Rondo's moon gate and Karakin's oasis. Approach the glowing console on foot and use its nearby button. Flip linked switches to light all three relay lamps, or rotate three compass pointers to their indicated directions. At each pattern-stone console, press left, centre and right in the order described; a wrong press clears the current sequence. Progress lights show correct steps (the stones do not play audio). Each press changes the console in the 3D world and has a text description, so colour and precise pointing are not required. Hints and a reset are available; there is no timer. Restore each device to earn its field note and collect all four for the Island Tinkerer badge, then replay without losing notes. All travel options and island shortcuts are allowed.
+
+Existing two-device saves migrate without losing progress. Puzzle moves and notes save locally and are included in full-world backups. Older backups leave existing device progress alone. If storage is damaged, unavailable or changed in another tab, a warning explains that new moves are session-only; full-world export reads stored data, not unsaved session progress. Close other tabs before importing a backup.
+
+## The Lost Lantern
+
+Open **World menu → Lost lantern** and start the optional scavenger hunt. Search three island sites for a lens, wick and frame in any order; glowing objects can be tapped, or collected with the nearby button when on foot within 7 metres. Clues lead to each area, with optional hints and an exact-location navigation aid. Bring all three parts to the camp near Erangel village and assemble the lantern to unlock a portable light. Toggle it in the Lost lantern panel. The light switch starts off on each load; the reward remains unlocked. There is no timer, and instant shortcuts and guided travel are allowed.
+
+Progress is local and included in full-world backups. Older backups leave existing lantern progress unchanged. If storage is damaged, unavailable or changed elsewhere, the game warns that changes are session-only; a backup reads saved storage, not unsaved session changes. The light is illustrative, not a survival mechanic.
+
+## Pier fishing
+
+Visit **World menu → Fishing** to plan a trip to the fishing signs on the piers at Erangel, Miramar and Nusa. Approach the end of the pier on foot and tap the sign or the nearby button. Cast, then reel the fish closer; each reel raises line tension by two. Ease lowers tension by one, and tension above three loses the fish. There is no timer, so you can plan each move and retry freely. Each fish is automatically released; this is an illustrative minigame, not a realistic fishing simulation. Catch each pier's fish to fill the journal and earn the Waterside Explorer badge. Catches can be repeated.
+
+The fish journal and badge are local and included in full-world backups; older backups preserve existing catches. An unfinished cast is intentionally released when you leave the spot or reload. If storage is damaged, unavailable or changed in another tab, the game warns that new catches are session-only; world export reads saved data, not unsaved session changes.
+
+## Island gardens
+
+Choose **World menu → Gardens** to visit six editable beds at each of three gardens: the Erangel orchard, Sanhok growers and Nusa nursery. Stand within 12 metres on foot and tap a bed, or use the nearby button and labelled bed selector. Plant unlimited wildflowers, herbs or vegetables; water once for immediate growth, then leave plants as decoration, harvest them, or clear a bed. Harvest all three crops to earn the Island Gardener badge. There are no timers, and shortcuts are allowed.
+
+Your beds and harvest collection are saved locally and included in full-world backups. Older backups preserve current gardens. If storage is damaged, unavailable or changed in another tab, new changes are session-only; world export reads saved storage, not unsaved session changes.
+
+## Island deliveries
+
+Open **World menu → Deliveries** to accept one of three optional courier jobs, or approach and tap a pickup post. Pick up the crate on foot, then carry it to the destination on another island. The active objective and nearby action appear outside the menu; tap a post or use the button to pick up and deliver. Choose **Plan current stop** for navigation. Walking, boats, flight and instant shortcuts are all allowed, but pickup and delivery require being on foot. There is no timer. Completed jobs can be replayed; completing all three earns the Community Courier badge. Abandoning a job keeps earned records.
+
+The active job, carried cargo and completed record are saved locally and included in full-world backups; older backups leave delivery progress unchanged. If storage is damaged, unavailable or changed in another tab, the interface warns that changes last only for the current session. Full-world export reads stored data, not unsaved session changes.
+
+## Wildlife field guide
+
+Open **World menu → Wildlife** and track one of three stylised birds on Erangel, Vikendi or Sanhok. Plan its location, approach within 30 metres on foot and face towards it to record a sighting, using the nearby button or tapping the bird. The test uses horizontal camera direction only; it does not check vertical aim, obstacles or create a photograph. The **assisted sighting** button in the menu records nearby birds without camera aiming. Record all three to earn the Wildlife Observer badge. The birds stay on their perches and have a small idle animation, reduced when the browser requests reduced motion.
+
+Your sightings and active tracking save locally and are included in full-world backups; older backups leave them unchanged. If storage is damaged, unavailable or changed in another tab, the game warns that changes are session-only; world export reads saved storage, not unsaved session changes.
+
+## Camp kitchens
+
+Harvested garden crops now go into a shared pantry (up to 99 of each). Visit a camp kitchen near the Erangel orchard or Nusa nursery, then use **World menu → Gardens → Camp kitchens** to prepare herb tea, garden soup or a decorative wildflower bouquet. Recipes use the listed ingredients and display the latest creation at that kitchen; preparing all three earns the Camp Cook badge. There are no timers. These are fictional game interactions, not food or foraging advice.
+
+Pantry, recipe book and kitchen displays share the garden save and full-world backup, so ingredient consumption and recipe progress are saved together. Existing version 1 gardens migrate without losing beds or harvest badges; past harvests do not create pantry items retroactively. Damaged, unavailable or externally changed data is not overwritten, and the interface warns when changes are session-only.
+
+## Install and offline use
+
+Use the browser's Install/Add to Home Screen option (on iPhone/iPad, Safari Share → Add to Home Screen). Fullscreen can be requested with the HUD button where supported; browser and OS chrome vary. First open the app online on a secure origin (HTTPS or localhost) and leave it open until the install dialog or the Trails panel reports that offline assets are ready. Close older game tabs if an update is waiting. After that, the world, trails, projects, devices, scavenger hunt, fishing, gardens, kitchens, deliveries, wildlife, map, atlas and solar system can load offline on that same device and browser. Offline availability depends on browser cache/storage and may be lost if site data is cleared or evicted; no cloud sync is provided. Online and offline play use the same single-player game; there is no online room service or cloud account.
+
+## Run locally
+
+From `Animation/`:
+
+```sh
+node projects/planet-world/serve.mjs
+```
+
+Open the displayed URL or the Arena preview. All runtime Three.js, font and Earth artwork assets are local; a WebGL-capable modern browser is required.
+
+## Vercel deployment
+
+Set the Vercel **Root Directory** to `Animation/projects/planet-world`. The included `vercel.json` runs `node vercel-build.mjs` and publishes the static `output/` directory. No multiplayer backend or Redis configuration is needed. A Git push does not itself prove a deployment is live; check Vercel's deployment status and logs.
+
+## Assets and scope
+
+The atlas and solar views reuse Carrington's illustrative Natural Earth-derived/procedural Earth artwork, not photographic imagery or measured elevation; see `../carrington-event/assets/earth/CREDITS.md` and `provenance.json`. The archipelago uses original procedural terrain and simple Three.js geometry. The landing-page hero is an AI-generated concept illustration, not a gameplay screenshot; the destination cards show app views. No official PUBG map files or textures are included. The old standalone `archipelago/preview.html` remains an optional, non-playable design study; the main surface is `coast.html`.
+
+## World roadmap
+
+See [WORLD_TODO.md](WORLD_TODO.md) for the current world analysis, prioritized solo-game improvements and verification criteria.
+
+## Tests
+
+From `Animation/`:
+
+```sh
+node --test projects/planet-world/tests/*.test.mjs
+npm test
+npm run verify-lock
+# Optional, after npm ci and installing Chromium or setting CHROMIUM_PATH:
+npm --prefix projects/planet-world run test:browser
+```

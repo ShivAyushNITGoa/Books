@@ -1,0 +1,6 @@
+import {canPlace} from './terrain.js';
+export const OBJECT_KEY='planet-world-coast-objects-v1',SETTING_KEY='planet-world-coast-settings-v1';
+export const TYPES=['palm','rock','bench','lantern'];
+export function validateObjects(data){if(!data||data.version!==1||!Array.isArray(data.objects)||data.objects.length>120)throw Error('Expected version 1 and at most 120 objects.');const ids=new Set();return {version:1,objects:data.objects.map(o=>{if(!o||typeof o.id!=='string'||!o.id.trim()||o.id.length>100||ids.has(o.id)||!TYPES.includes(o.type)||typeof o.x!=='number'||typeof o.z!=='number'||!canPlace(o.x,o.z)||(o.rotation!==undefined&&(!Number.isFinite(o.rotation)||o.rotation<0||o.rotation>=360)))throw Error('Invalid object, type or placement.');ids.add(o.id);return{id:o.id,type:o.type,x:o.x,z:o.z,rotation:o.rotation??0};})};}
+export function validateSettings(data){if(!data||!Number.isFinite(data.hour)||data.hour<0||data.hour>=24||typeof data.cycle!=='boolean'||(data.weather!==undefined&&!['clear','mist','rain'].includes(data.weather))||(data.forestDetail!==undefined&&!['near','balanced','far'].includes(data.forestDetail)))throw Error('Invalid coastal settings.');return{hour:data.hour,cycle:data.cycle,weather:data.weather??'clear',forestDetail:data.forestDetail??'balanced'};}
+export function sunAmount(hour){return Math.max(0,Math.sin((hour-6)*Math.PI/12));}
