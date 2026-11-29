@@ -5,11 +5,13 @@ import {createBuilding,HOUSE_STYLES} from './buildings.js';
 import {CIVIC_DISTRICTS,SERVICES} from './civic.js';
 import {THEMED_SITES,createThemedSite} from './themed-sites.js';
 import {hamletPlaces} from './hamlet-layout.js';
+import {ERANGEL_HOME_DESIGNS,ERANGEL_HOME_PLOTS} from './erangel-homes.js';
+import {createPierPath} from './pier-path.js';
 const cube=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(1,1,6),cyl=new T.CylinderGeometry(1,1,1,8),ball=new T.IcosahedronGeometry(1,1);
 const palette={wall:'#d2c2a4',white:'#e6e1d0',dark:'#35443d',roof:'#894f44',timber:'#705b46',glass:'#87aeb3',road:'#a9a79a',stone:'#898c7b',rust:'#a65d44',sand:'#ccaa75',green:'#668b5c',snow:'#e4efed',metal:'#7b8991',blue:'#4f7880',red:'#ca7858',gold:'#d5b677',lava:'#f58439'};
 const materials=Object.fromEntries(Object.entries(palette).map(([k,color])=>[k,new T.MeshStandardMaterial({color,roughness:.9,flatShading:true})]));
 export function createIslandFeatures(scene){
- const colliders=[],groups=[],buildings=[],stats={},hamlets=[];
+ const colliders=[],groups=[],buildings=[],stats={},hamlets=[],homes=[];
  for(const island of ISLANDS){const g=new T.Group();scene.add(g);groups.push(g);stats[island.id]={trees:0,details:0,newHomes:0};
   const at=(x,z)=>heightAt(island.x+x,island.z+z);
   function part(geom,mat,x,z,y,w,h,d,rotation=0){const m=new T.Mesh(geom,materials[mat]);m.position.set(island.x+x,at(x,z)+y,island.z+z);m.scale.set(w,h,d);m.rotation.y=rotation;g.add(m);return m;}
@@ -123,6 +125,12 @@ export function createIslandFeatures(scene){
    if(y<5||!goalClear||!grounded||nearBuilding(px,pz,17))continue;
    house(px,pz,w,d,h,walls,roof,HOUSE_STYLES[island.id],`${island.name} neighbourhood home`);stats[island.id].newHomes++;
   }
+  // Four more individual designs around the village and outposts, on existing
+  // level land and away from the original destination points and story displays.
+  if(island.id==='erangel')for(const [index,plot] of ERANGEL_HOME_PLOTS.entries())if(plot.hamlet===undefined){
+   const design=ERANGEL_HOME_DESIGNS[index],built=house(plot.dx,plot.dz,14,11,7,design.wall,design.roof,`erangel-${design.id}`,`${island.name} · ${design.name}`);
+   homes.push({id:`home:erangel:${design.id}`,name:`Erangel · ${design.name}`,kind:'house',description:`An enterable ${design.name.toLowerCase()} near Erangel's village and outposts.`,island,x:built.info.entrance.x,z:built.info.entrance.z,style:built.info.style,centerX:built.info.x,centerZ:built.info.z});
+  }
   // Short footpaths connect the new homes without placing a road through them.
   for(const px of [-130,130])for(const pz of [-100,-50,0,50,100])road(px,pz+12,36,3);
   // New residential clusters use the same region-specific enterable houses.
@@ -133,6 +141,12 @@ export function createIslandFeatures(scene){
    for(const [row,dz] of [-30,30].entries())for(const [col,dx] of [-48,-16,16,48].entries()){
     const w=14+((col+row+hamlet.index)%3)*2,d=11+((col+row)%2)*2,h=6.5+((col+row)%3)*.5;
     house(cx+dx,cz+dz,w,d,h,walls,roof,HOUSE_STYLES[island.id],`${hamlet.name} home`);
+   }
+   // Individual homes in each Erangel hamlet. The plots sit
+   // on the existing graded neighborhood footprint, without moving old homes.
+   if(island.id==='erangel')for(const [index,plot] of ERANGEL_HOME_PLOTS.entries())if(plot.hamlet===hamlet.index){
+    const design=ERANGEL_HOME_DESIGNS[index],built=house(cx+plot.dx,cz+plot.dz,14,11,7,design.wall,design.roof,`erangel-${design.id}`,`${hamlet.name} · ${design.name}`);
+    homes.push({id:`home:erangel:${design.id}`,name:`Erangel · ${design.name}`,kind:'house',description:`An enterable ${design.name.toLowerCase()} in ${hamlet.name}.`,island,x:built.info.entrance.x,z:built.info.entrance.z,style:built.info.style,centerX:built.info.x,centerZ:built.info.z});
    }
    // Lanes are broken into small height-sampled sections for the coastline.
    for(const dz of [-19,43])for(let dx=-60;dx<=60;dx+=10)road(cx+dx,cz+dz,10.2,3.4);
@@ -198,8 +212,8 @@ export function createIslandFeatures(scene){
   }
   for(const site of sites){const result=createThemedSite(g,site);colliders.push(...result.colliders);}
   // Paths follow the heightfield and link the settlement to its one sea pier.
-  const dock=DOCKS[island.id];for(let z=145;z<dock.landZ-island.z;z+=10){const xx=0,zz=island.z+z,h=heightAt(island.x,zz);if(h<2)break;const path=new T.Mesh(cube,materials[roadMaterial]);path.position.set(island.x,h+.1,zz);path.scale.set(8,.18,10.5);g.add(path);}
+  const dock=DOCKS[island.id],path=createPierPath(island,dock,materials[roadMaterial]);if(path)g.add(path);
   treeRow();scenery();
  }
- return {colliders,groups,buildings,stats,sites:THEMED_SITES,hamlets};
+ return {colliders,groups,buildings,stats,sites:THEMED_SITES,hamlets,homes};
 }

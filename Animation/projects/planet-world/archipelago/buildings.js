@@ -1,19 +1,23 @@
 import * as T from '../assets/vendor/three.module.js';
 import {rectCollider} from './collision.js';
+import {ERANGEL_HOME_DESIGNS} from './erangel-homes.js';
 const cube=new T.BoxGeometry(1,1,1),roofGeo=new T.ConeGeometry(1,1,4);
+const gableShape=new T.Shape();gableShape.moveTo(-.5,0);gableShape.lineTo(0,1);gableShape.lineTo(.5,0);gableShape.closePath();const gableGeo=new T.ExtrudeGeometry(gableShape,{depth:1,bevelEnabled:false});gableGeo.translate(0,0,-.5);
 const colors={wall:'#d9ceba',white:'#eae5d7',sand:'#c6a678',timber:'#8b7152',stone:'#99968c',metal:'#9ca9a5',roof:'#985d50',dark:'#394c44',green:'#477853',blue:'#508c9a',red:'#b35746',rust:'#8d5546',gold:'#dcb975',glass:'#8ab9bc',paper:'#ede4ce',wood:'#ad8a61',fabric:'#719081',ink:'#334742',lamp:'#f3dc9e',pink:'#c3a3a0'};
 const mats=Object.fromEntries(Object.entries(colors).map(([name,color])=>[name,new T.MeshStandardMaterial({color,roughness:.9,flatShading:true,...(name==='lamp'?{emissive:'#b78a3b',emissiveIntensity:.45}:{})})]));
 export const HOUSE_STYLES=Object.freeze({erangel:'cottage',miramar:'desert',sanhok:'tropical',vikendi:'cabin',taego:'heritage',rondo:'heritage',deston:'industrial',paramo:'rescue',karakin:'desert',haven:'industrial',livik:'cabin',nusa:'tropical',aftermath:'rescue'});
 /** Open doorway, furnished single-storey interior, and exact wall/furniture footprints. */
 export function createBuilding(scene,{x,z,y,w=16,d=12,h=7,wall='white',roof='roof',style='cottage',label=''}){
- const root=new T.Group();root.position.set(x,y,z);scene.add(root);const colliders=[];
+ const root=new T.Group();root.position.set(x,y,z);scene.add(root);const colliders=[],design=ERANGEL_HOME_DESIGNS.find(d=>style===`erangel-${d.id}`);
  const box=(mat,px,py,pz,sx,sy,sz,solid=false)=>{const mesh=new T.Mesh(cube,mats[mat]||mats.wall);mesh.position.set(px,py,pz);mesh.scale.set(sx,sy,sz);root.add(mesh);if(solid)colliders.push(rectCollider(x+px,z+pz,sx,sz));return mesh;};
  const front=d/2,back=-d/2,side=w/2,t=.45,door=Math.min(4,w*.3),piece=(w-door)/2;
  // Three walls and a split front wall. The opening remains physically clear.
  box(wall,-side,h/2,0,t,h,d,true);box(wall,side,h/2,0,t,h,d,true);box(wall,0,h/2,back,w,h,t,true);
  box(wall,-(door+piece)/2,h/2,front,piece,h,t,true);box(wall,(door+piece)/2,h/2,front,piece,h,t,true);
  box(wall,0,(h+4.6)/2,front,door,h-4.6,t);box('wood',0,.07,0,w-.4,.14,d-.4);
- const r=new T.Mesh(roofGeo,mats[roof]||mats.roof);r.position.set(0,h+2,0);r.scale.set(w*.77,4,d*.77);r.rotation.y=Math.PI/4;root.add(r);
+ if(design?.roofShape==='gable'){const r=new T.Mesh(gableGeo,mats[roof]||mats.roof);r.position.set(0,h,0);r.scale.set(w+1,4,d+1);root.add(r);}
+ else if(design?.roofShape==='shed'){const r=box(roof,0,h+1.4,0,w+1,.6,d+1);r.rotation.z=.13;}
+ else{const r=new T.Mesh(roofGeo,mats[roof]||mats.roof);r.position.set(0,h+2,0);r.scale.set(w*.77,4,d*.77);r.rotation.y=Math.PI/4;root.add(r);}
  box('timber',0,h,0,w+.6,.25,d+.6);box('wood',-door/2+.12,2.2,front+.15,.25,4.4,.3);box('wood',door/2-.12,2.2,front+.15,.25,4.4,.3);box('wood',0,4.45,front+.15,door,.25,.3);
  // Open door leaf is against the outside wall, never across the doorway.
  box('timber',-door/2-1.1,2,front+.4,2.1,4,.12);box('stone',0,.12,front+1,door+1,.24,2);
@@ -47,6 +51,22 @@ export function createBuilding(scene,{x,z,y,w=16,d=12,h=7,wall='white',roof='roo
   if(style==='tropical'){box('green',0,2.2,back+.42,2.3,1.3,.1);box('gold',0,1.4,back+.45,2.5,.16,.4);}
   if(style==='heritage'){box('red',0,1.6,back+.4,2.6,2,.12);box('gold',0,1.6,back+.5,1.8,.1,.1);}
   if(style==='industrial'||style==='rescue'){box('metal',0,1.5,back+.55,3,3,1,true);box('gold',0,1.7,back+1.1,2,.12,.1);}
+ }
+ // Individual Erangel house designs retain the same accessible floor plan.
+ if(design){
+  const accent=design.accent;
+  for(const sideSign of [-1,1]){const px=sideSign*(door/2+piece/2);box(accent,px,h*.61,front+.48,Math.min(3.1,piece*.75),.18,.16);}
+  if(design.detail==='shutters')for(const sign of [-1,1])box('blue',sign*(side-1),h*.62,front+.3,.45,2.5,.2);
+  if(design.detail==='frame'){for(const xx of [-side+.4,0,side-.4])box('timber',xx,h/2,back+.28,.3,h,.25);for(const yy of [1.4,h*.55])box('timber',0,yy,front+.28,w,.24,.2);}
+  if(design.detail==='chimney')box('stone',-side+1.7,h+3,back+1.7,1.7,6,1.7);
+  if(design.detail==='porch'){for(const xx of [-side+1,side-1])box('wood',xx,2,front+1.5,.28,4,.28);box('gold',0,4.1,front+1,w+.2,.35,2.5);}
+  if(design.detail==='planters')for(const sign of [-1,1]){const xx=sign*(door/2+piece/2);box('wood',xx,2.5,front+.7,2.5,.45,.7);box('green',xx,2.85,front+.7,2.2,.4,.5);}
+  if(design.detail==='glass'){box('glass',side+.25,3,0,.16,3,d*.6);for(const zz of [-d*.25,0,d*.25])box('white',side+.36,3,zz,.15,3,.14);}
+  if(design.detail==='stripes')for(const yy of [1,2.5,4,5.5])box('white',0,yy,back+.24,w,.12,.12);
+  if(design.detail==='awning'){box('red',0,5.2,front+.9,w*.8,.25,1.6);for(const xx of [-3,-1,1,3])box('paper',xx,5.35,front+.9,.8,.1,1.5);}
+  if(design.detail==='tower'){box('stone',side-1.5,h+2,back+1.5,2.3,6,2.3);box('dark',side-1.5,h+5.2,back+1.5,3,.4,3);}
+  if(design.detail==='moss')for(const xx of [-w*.3,0,w*.3])box('green',xx,h+2.1,0,2.4,.3,2);
+  box(design.interior,0,2.5,back+.48,2.2,1.25,.18);box('gold',0,2.5,back+.6,1.5,.12,.1);
  }
  // A recognisable civic symbol above the entrance; no external text assets.
  if(['school','hospital','market','library'].includes(style)){box('paper',0,5.4,front+.35,Math.min(7,w*.4),1.5,.25);if(style==='hospital'){box('red',0,5.4,front+.5,1.8,.4,.1);box('red',0,5.4,front+.5,.4,1.2,.1);}else{box(style==='school'?'blue':style==='market'?'green':'gold',0,5.4,front+.52,Math.min(5,w*.3),.6,.1);}}
