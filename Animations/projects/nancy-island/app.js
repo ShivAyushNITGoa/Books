@@ -1,15 +1,16 @@
 import {THREE,C} from './geometry.js';
 import {createWorld,ease,mix} from './world.js';
 import {makeDirection} from './direction.js';
+import {captionAt} from './captions.js';
 const get=async n=>{const r=await fetch(n);if(!r.ok)throw Error(n+': '+r.status);return r.json();};
 try{
- const [project,timeline,audio]=await Promise.all(['project.json','timeline.json','audio-settings.json'].map(get));
- const captureMode=new URLSearchParams(location.search).has('capture'),out=document.getElementById('out'),ctx=out.getContext('2d');out.width=project.width;out.height=project.height;
+ const [project,timeline,audio,captionTrack]=await Promise.all(['project.json','timeline.json','audio-settings.json','caption-cues.json'].map(get));
+ const captureMode=new URLSearchParams(location.search).has('capture'),out=document.getElementById('out'),ctx=out.getContext('2d');out.width=project.width;out.height=project.height;ctx.setTransform(project.width/540,0,0,project.height/960,0,0);if(captureMode)out.style.width=project.width+'px';
  await document.fonts.ready;
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:captureMode});renderer.setPixelRatio(1);renderer.setSize(540,960,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.domElement.id='view';
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:captureMode});renderer.setPixelRatio(1);renderer.setSize(captureMode?project.width:540,captureMode?project.height:960,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.domElement.id='view';
  if(!captureMode){out.before(renderer.domElement);out.classList.add('overlay');}
  const w=createWorld(),camera=new THREE.PerspectiveCamera(46,540/960,.08,500),direction=makeDirection(timeline,project.durationFrames),vo=document.getElementById('vo');
- const waterColor=new THREE.Color(0xa8c1bd),nightColor=new THREE.Color(0x263d4a);let currentState,currentFrame=0,renderScale=1;
+ const waterColor=new THREE.Color(0xa8c1bd),nightColor=new THREE.Color(0x263d4a);let currentState,currentFrame=0,renderWidth=captureMode?project.width:540,renderHeight=captureMode?project.height:960;
  const gpu=renderer.getContext(),ext=gpu.getExtension('WEBGL_debug_renderer_info'),software=/swiftshader|llvmpipe/i.test(ext?gpu.getParameter(ext.UNMASKED_RENDERER_WEBGL):'');
  const clamp=f=>Math.max(0,Math.min(project.durationFrames-1,f));
  function pose(frame){
@@ -26,7 +27,7 @@ try{
   w.block.scale.y=1-.7*direction.phase(frame,27,34);w.blockFire.visible=p>=27&&p<=33;w.blockFire.scale.y=.8+.2*Math.sin(t*8);w.defenders.visible=p<35;
   const darkness=direction.phase(frame,42,44)*(1-direction.phase(frame,47,49));w.scene.background.copy(waterColor).lerp(nightColor,darkness);w.scene.fog.color.copy(w.scene.background);w.sun.intensity=mix(3.2,.65,darkness);w.sun.color.set(darkness>.5?0x9bb8dc:0xffdc9e);
   for(let i=0;i<3;i++){
-   const e=w.enemies[i];e.root.visible=p>=17&&p<=47;e.root.position.y=.05*Math.sin(t*.7+i);e.root.rotation.z=.012*Math.sin(t*.55+i);e.root.position.x=-15+i*16;e.root.position.z=65+(i%2)*15;
+   const e=w.enemies[i];e.root.visible=p>=17&&p<=47;e.root.position.y=.05*Math.sin(t*.7+i);e.root.rotation.z=.012*Math.sin(t*.55+i);e.root.position.x=-15+i*16;e.root.position.z=65+i*15;
   }
   for(let i=0;i<w.boats.length;i++){
    const b=w.boats[i];b.root.visible=p>=35&&p<=47;
@@ -42,19 +43,19 @@ try{
   w.wake.visible=p>=8&&p<=16;w.wake.position.copy(w.nancy.root.position);w.waterMat.uniforms.time.value=t;
   // Transparent water stays physically present even when the camera submerges.
   w.waterMat.uniforms.opacity.value=s.camera.eye[1]<0?.25:.77;
-  w.details.update(s,t,direction.phase,frame);w.story.update(s,t,direction.phase,frame);
-  camera.position.fromArray(s.camera.eye);camera.lookAt(new THREE.Vector3(...s.camera.aim));camera.updateMatrixWorld(true);w.scene.updateMatrixWorld(true);return s;
+  w.details.update(s,t,direction.phase,frame);w.story.update(s,t,direction.phase,frame);w.craft.update(s,t);
+  camera.position.fromArray(s.camera.eye);camera.lookAt(new THREE.Vector3(...s.camera.aim));camera.updateMatrixWorld(true);w.scene.updateMatrixWorld(true);w.waterExclusion.update();return s;
  }
  function caption(frame){
-  const s=timeline.find(s=>frame>=s.startFrame&&frame<s.endFrame)??timeline.at(-1),u=(frame-s.startFrame)/(s.endFrame-s.startFrame),page=s.captionPages[Math.min(s.captionPages.length-1,Math.floor(u*s.captionPages.length))];
-  const words=page.split(' '),lines=[''];for(const word of words){const j=lines.length-1;if((lines[j]+' '+word).trim().length>26&&lines[j])lines.push(word);else lines[j]=(lines[j]+' '+word).trim();}
-  ctx.save();ctx.textAlign='center';ctx.font='800 26px Cap, sans-serif';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.85)';ctx.lineWidth=4;ctx.lineJoin='round';ctx.shadowColor='#0008';ctx.shadowBlur=4;
-  const y=960*.82-(lines.length-1)*16;lines.forEach((l,i)=>{ctx.strokeText(l,270,y+i*32,480);ctx.fillText(l,270,y+i*32,480);});ctx.restore();
+  const cue=captionAt(captionTrack.cues,frame);if(!cue)return;
+  ctx.save();ctx.textAlign='center';ctx.font='800 30px Cap, sans-serif';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.9)';ctx.lineWidth=4;ctx.lineJoin='round';ctx.shadowColor='#0008';ctx.shadowBlur=4;
+  // Never accumulate/fade adjacent cues: 2–3 words total, one lower-middle line.
+  ctx.strokeText(cue.text,270,960*.82,468);ctx.fillText(cue.text,270,960*.82,468);ctx.restore();
  }
- function paint(frame,composite=captureMode,native=false){pose(frame);const scale=captureMode||native||!software||vo.paused?1:.5;if(scale!==renderScale){renderer.setSize(540*scale,960*scale,false);renderScale=scale;}renderer.render(w.scene,camera);ctx.clearRect(0,0,540,960);if(composite)ctx.drawImage(renderer.domElement,0,0,540,960);caption(frame);}
+ function paint(frame,composite=captureMode,native=false){pose(frame);const scale=captureMode||native||!software||vo.paused?1:.5;const width=(captureMode||native?project.width:540)*scale,height=(captureMode||native?project.height:960)*scale;if(width!==renderWidth||height!==renderHeight){renderer.setSize(width,height,false);renderWidth=width;renderHeight=height;}renderer.render(w.scene,camera);ctx.clearRect(0,0,540,960);if(composite)ctx.drawImage(renderer.domElement,0,0,540,960);caption(frame);}
  function draw(t,samples=1){if(!Number.isFinite(t)||t<0||t>=project.durationFrames/30||samples!==1)throw Error('Invalid frame time');paint(clamp(Math.floor(t*30+1e-4)));}
  function inspect(f){const s=pose(f),failures=[];let checks=0;w.scene.traverse(o=>{checks++;if(!o.matrixWorld.elements.every(Number.isFinite))failures.push('Nonfinite transform '+o.name);});if(s.recovery>0&&s.rigIntact)failures.push('Recovered vessel must remain a lower hull');return {frame:f,checks,failures,warnings:[],paragraph:s.paragraph,camera:s.camera,shipPosition:s.position,deposit:s.deposit,recovery:s.recovery,worldCount:1};}
- window.animations={version:1,style:project.style,duration:project.durationFrames/30,draw,inspect,snapshot(f){pose(f);const rows=[['frame',f],['camera',...camera.matrixWorld.elements]];w.root.traverse(o=>{if(o.isMesh)rows.push([o.name,...o.matrixWorld.elements,o.visible]);});return rows;},capture(t,samples=1){if(samples!==1)throw Error('one sample required');paint(clamp(Math.floor(t*30+1e-4)),true,true);const image=out.toDataURL('image/jpeg',.94);if(!captureMode)paint(currentFrame);return image;},cues(){return{dur:project.durationFrames/30,events:[],beds:[],music:{on:false}};},state(){return{frame:currentFrame,...currentState,softwareRenderer:software,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,details:w.details.stats,story:w.story.stats};}};
+ window.animations={version:1,style:project.style,duration:project.durationFrames/30,draw,inspect,snapshot(f){pose(f);const rows=[['frame',f],['camera',...camera.matrixWorld.elements]];w.root.traverse(o=>{if(o.isMesh)rows.push([o.name,...o.matrixWorld.elements,o.visible]);});return rows;},capture(t,samples=1){if(samples!==1)throw Error('one sample required');paint(clamp(Math.floor(t*30+1e-4)),true,true);const image=out.toDataURL('image/jpeg',.94);if(!captureMode)paint(currentFrame);return image;},cues(){return{dur:project.durationFrames/30,events:[],beds:[],music:{on:false}};},state(){return{frame:currentFrame,...currentState,softwareRenderer:software,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,details:w.details.stats,story:w.story.stats,craft:w.craft.stats,waterInteriors:w.waterExclusion.stats(),caption:captionAt(captionTrack.cues,currentFrame),renderWidth,renderHeight,exportWidth:project.width,exportHeight:project.height};}};
  paint(0);window.animationsReady=true;
  if(captureMode){document.body.classList.add('capture');}else{
   const audioBytes=await(await fetch(audio.audioURL)).arrayBuffer();const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',audioBytes))].map(b=>b.toString(16).padStart(2,'0')).join('');if(digest!==audio.audioSHA256)throw Error('Narration bytes changed');vo.src=URL.createObjectURL(new Blob([audioBytes],{type:'audio/mpeg'}));vo.playbackRate=1;vo.volume=1;let raf=null;const play=document.getElementById('play'),seek=document.getElementById('seek'),clock=document.getElementById('clock'),message=document.getElementById('message');

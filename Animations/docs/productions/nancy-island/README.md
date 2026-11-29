@@ -1,6 +1,6 @@
 # The Ship That Became an Island
 
-Current **R03 expanded-story and camera-directed 3D preview**, not an encoded video or approved production final. See [the current story/camera revision](STORY-AND-CAMERA-R03.md) and [the preceding detail pass](DEEP-DETAILS-R02.md).
+Current **R05 short-caption, directed-camera and dry-hull preview**, at 1.45× original narration. Exactly 2–3 words are shown per cue. All nine hulls exclude interior water; the river remains outside. See [R05 implementation, checks and timing limits](CAPTIONS-CAMERA-DRY-HULLS-R05.md). The 2K export remains paused; earlier speed/revision sections below are historical checkpoints.
 
 ## Creative implementation
 
@@ -73,3 +73,53 @@ Binding: `765511a0f66837d0aac282aad12cc50d66a50893e3b6b084835c3f0bba0849a2`. [Op
 Camera maximum angular step: 3.00685° → 1.31954°/frame; maximum eye step: 1.35458 → 1.08529 scene units/frame; total eye travel: 1119.78338 → 978.75180 scene units. These measurements do not imply human motion-comfort or full-pixel occlusion certification.
 
 Source binding: `fbb67cdeaed16d92ff8bbbb5667bd95cadd1ec5bea3b3f28f4783b4ef98adca5`. [Open R03](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-story-r3). No new MP4 export.
+
+## R04 native 2K workflow
+
+23 new craft-detail groups span the whole story: hull/working deck, dock, tools/cart, forest tracks, battery, escape/discovery boats, fort/prize decks, wreck/riverbed, island, archaeology, lifting hardware and conservation supports. Exact narration and timing, R03 camera direction, caption-only picture text and 28 SFX cues are unchanged.
+
+The user explicitly authorized rendering, then requested **2K**. The new target is **1440 × 2560, portrait 9:16, 30 fps, 6,982 frames**, rendered natively rather than upscaled. Twelve project tests lock that contract. The full workflow repeats native 2K raster/seeking and narration checks before rendering, then validates every source frame, encoded frame count, full decode, blankness, true peak and rendered-browser playback. `production-status.json` records the actual current stage; do not infer completion from this README.
+
+[Live scene](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-detail-r4) · [Render progress / finished player](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/output/index.html). The output page becomes the rendered player after successful encoding checks. Private media and generated outputs are not staged for Git.
+
+## Current 1.20× preview update
+
+Latest user request: “speed up it to 1.2x then open preview.” The 2K workflow is stopped, not running in the background. Original voice-10 clips were each processed once with pitch-preserving `atempo=1.20`; this is **not** 1.10 × 1.20, and browser playback stays at 1×. The complete 71 paragraphs now run **213.361833 seconds** over **6,401 frames at 30 fps**. Paragraphs, caption pages, scene/camera timing and SFX offsets were retimed together; timing remains editorial, not measured words. Native export configuration stays **1440 × 2560**. No MP4 has been completed.
+
+[Open current 1.20× preview](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-120-preview). Prior R02/R03/R04 1.10× durations and QA figures above are historical, not certification of the new speed version. The selected original audio and both older speed masters remain local and unchanged. Twelve project tests and the all-frame camera audit pass for the new timeline; the speed-preview report separately records its actual playback/seek/sample scope.
+
+## Current 1.35× original-speed preview
+
+Latest request supersedes the preceding speed checkpoint: “speed up to 1.35 of original then open preview.” Original voice-10 clips are now processed **once at pitch-preserving `atempo=1.35`**, not on top of 1.10× or 1.20×; browser playback is 1×. All 71 exact spoken paragraphs remain, with captions, scene/camera keys and 28 SFX offsets retimed together to **189.629750 seconds / 5,689 frames at 30 fps**. Timing remains editorial, not measured word alignment. Export configuration stays native portrait **1440 × 2560**, but the render is paused and no finished MP4 exists.
+
+[Open current 1.35× preview](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-135-preview). All 12 project tests and all-frame camera bounds pass on the new timeline. The speed-preview report records opening/end playback, all paragraph seeks and ten native sample captures; it is not a full narration playthrough or human listening approval. Earlier durations and bindings above are historical checkpoints.
+
+## Current 1.40× original-speed preview
+
+Latest request: “1.4x of original then open preview.” This supersedes the preceding speed checkpoints. Original voice-10 clips are each processed **once at pitch-preserving `atempo=1.40`**, never compounded on a prior processed master; browser playback is 1×. The exact 71 spoken paragraphs and caption pages are preserved. Scenes, camera keys and all 28 SFX offsets follow the regenerated editorial timeline: **182.886125 seconds / 5,487 frames at 30 fps**. Native export configuration remains **1440 × 2560**; the 2K render is paused and no finished MP4 exists. Twelve tests and all-frame camera bounds pass; separate speed-preview checks record their actual limited playback/seek/sample scope, not human listening approval or full narration playback.
+
+[Open current 1.40× preview](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-140-preview). Earlier durations, bindings and speed-specific QA above describe historical checkpoints only.
+
+## Current 1.45× original-speed matched preview
+
+Latest request: “1.45x of original then adjust visulas and other things to match. then open preview”. Original voice-10 is processed once with pitch-preserving `atempo=1.45`, never compounded on another processed master; player remains 1×. All 71 exact spoken paragraphs and caption pages remain. Current length: **176.516083 seconds / 5,296 frames at 30 fps**. All paragraph-driven actor/ship actions, burning/sinking, sediment, island growth, recovery/display, caption pages and 28 SFX start offsets follow the regenerated editorial timeline. This is not measured word alignment.
+
+Camera changes for the faster pace: the wood-party hold releases slightly earlier (20.55), the post-capture pullback is shorter (47), and the approach to rediscovery begins nearer the discovery side (57). This avoids increasing the camera motion limits: maximum eye step is 1.36515 units/frame, maximum turn 1.58448°/frame across all 5,296 poses. All 12 tests pass. A separate report records visual sample/seek checks, and the full browser playthrough report records its actual outcome.
+
+[Open current matched 1.45× preview](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-145-preview). Native **1440 × 2560** export configuration remains, but rendering is paused. No MP4 is completed; prior durations and bindings above are historical checkpoints.
+
+Completed current technical review: full 176.516083-second narration playthrough reached paragraph 71/frame 5295, all 28 SFX uniquely scheduled, no active sources at end, no browser errors and no mobile overflow. All 71 paragraph seeks and 13 native 1440 × 2560 sample captures passed. Samples covering captures/discovery were visually reviewed. Binding: `611cc71dd4d15885a61f905c4e358327b2169dd2dceef2859d22377f37cea21e`. No render, measured word alignment or human listening/production approval is claimed.
+
+## R05 current preview
+
+252 short cues preserve all 649 exact script words in order, with 2–3 words per cue and a minimum 300 ms hold. Cue changes are audio-clock driven and use actual PCM speech activity rather than equal page durations. **Word-perfect synchronization is not certified**: the timing is audio-assisted editorial alignment, not recognized words. No voice/script/speed changes were made in this revision.
+
+All nine hulls have transform-aware water exclusion. Bow/stern loft ends are closed and rowing boats have wooden interior soles. Water outside the hulls and above submerged hulls remains; hidden vessels leave no holes. Nine actual-geometry raster fixtures exercise the shader, plus source tests for scaling/rotation/visibility/submersion.
+
+Camera direction now gives the fleet an establishment hold, clears the mast from Worsley’s portrait, follows the actual rowing group while avoiding enemy sail volumes, and frames boarding from separate broadside views. Fifteen tests and all 5,296 geometric camera poses pass. The current status/reports record native raster and full narration results.
+
+[Open R05 preview](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-r05-dry-hulls). Pushed scope includes pending R04 details/speed/2K workflow source plus R05 corrections, **not private generated voice or ignored output media**. No MP4 export is running.
+
+## Completed R05 technical review
+
+Binding: `16ea5233e28fb0359d9b636ff77060fa9c5ad3eb42fb03ec3bada53a5c137c63`. All 15 project tests passed, as did the 110 JavaScript / 54 Python toolkit checks and all source/asset/research verifications. Nine actual-hull raster fixtures passed: dry interiors differ from the unmasked control, while sampled exterior water remains identical. Seven native 1440 × 2560 film samples and all 71 paragraph seeks passed. Fleet, rowing, portrait and boarding samples were visually reviewed. The full unchanged narration reached paragraph 71/frame 5295; all 28 SFX cues scheduled uniquely and drained at end, with no browser errors or mobile overflow. Runtime probing observed 251 distinct caption cues, a minimum of two and maximum of three words, with zero policy violations. Unit checks cover all 252 cues and every frame. This does not certify word-perfect linguistic synchronization or human listening acceptance. No MP4 export was run.

@@ -1,6 +1,8 @@
 import {THREE,C,mat,group,mesh,box,ball,rod,barrel,crate,tree,person,batch,sail} from './geometry.js';
 import {detailShip,addDeepDetails} from './deep-details.js';
 import {addStoryScenes} from './story-scenes.js';
+import {addCraftDetails} from './craft-details.js';
+import {HULL_WATER_UNIFORMS,HULL_WATER_CLIP,createWaterExclusion} from './water-exclusion.js';
 export const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 export const mix=(a,b,u)=>a+(b-a)*u;
 function width(z){return 1.65*Math.pow(Math.max(0,1-Math.pow((z+.25)/6.5,2)),.55);}
@@ -8,7 +10,9 @@ export function schooner(parent,{war=false}={}){
  const root=group(parent),lower=group(root),upper=group(root),rig=group(upper);lower.name='surviving-lower-hull';upper.name='combustible-upper-works';
  // Smooth longitudinally lofted hull; lower timbers survive the historical fire.
  const v=[],idx=[];for(let j=0;j<=28;j++){const z=-5.8+j*12/28,w=width(z);for(let k=0;k<=16;k++){const a=Math.PI*k/16;v.push(-w*Math.cos(a),.7-2.1*Math.sin(a),z);}}
- for(let j=0;j<28;j++)for(let k=0;k<16;k++){const a=j*17+k;idx.push(a,a+17,a+1,a+1,a+17,a+18);}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.setIndex(idx);geo.computeVertexNormals();
+ for(let j=0;j<28;j++)for(let k=0;k<16;k++){const a=j*17+k;idx.push(a,a+17,a+1,a+1,a+17,a+18);}// Close bow and stern, rather than leaving the loft as an open-ended tube.
+ for(const j of[0,28]){const center=v.length/3;v.push(0,.7,-5.8+j*12/28);for(let k=0;k<16;k++)idx.push(center,j*17+k,j*17+k+1);}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.setIndex(idx);geo.computeVertexNormals();
  const hullMaterial=new THREE.MeshStandardMaterial({color:C.wood,side:THREE.DoubleSide,roughness:.93});const hull=mesh(lower,geo,hullMaterial);hull.name='original-hull-shell';
  for(let z=-5.2;z<5.6;z+=.55){const w=width(z);for(let k=0;k<12;k++){const a=Math.PI*k/12,b=Math.PI*(k+1)/12;rod(lower,C.wood,[-w*Math.cos(a),.73-2.06*Math.sin(a),z],[-w*Math.cos(b),.73-2.06*Math.sin(b),z],.065);}}
  rod(lower,C.rail,[0,-1.45,-5.7],[0,-1.45,6.05],.14);
@@ -27,7 +31,12 @@ export function schooner(parent,{war=false}={}){
  rod(lower,C.iron,[-1.05,.1,4.3],[-1.05,-.8,4.3],.035);rod(lower,C.iron,[-1.4,-.5,4.3],[-.7,-.5,4.3],.035);
  detailShip(lower,upper);batch(lower);batch(upper);return {root,lower,upper,rig,hull,hullMaterial,guns};
 }
-function rowboat(parent,pos){const g=group(parent,pos),o=schooner(g);o.upper.visible=false;o.upper.clear();o.root.scale.set(.35,.25,.32);for(let i=0;i<3;i++){box(g,C.plank,[0,.12,-1+i*.9],[1,.09,.22]);person(g,[0,.1,-1+i*.9],0x7f7567).scale.setScalar(.46);}const oars=[];for(const x of[-1,1]){const a=group(g,[x*.45,.23,0]);a.userData.dynamic=true;rod(a,C.wood,[0,0,0],[x*1.45,0,0],.035);box(a,C.plank,[x*1.45,0,0],[.45,.05,.18]);oars.push(a);}batch(g);return{root:g,oars};}
+function rowboat(parent,pos){const g=group(parent,pos),o=schooner(g);o.upper.visible=false;o.upper.clear();o.root.scale.set(.35,.25,.32);
+ // A real wooden inner sole lies below the thwarts. Water is excluded by the
+ // transformed outer hull volume, not by painting a false floor over the river.
+ for(let z=-4.8;z<5;z+=.4)box(o.root,0x96734e,[0,-.72,z],[width(z)*1.25,.08,.37]);
+ for(const z of[-3.8,-1.8,.2,2.2,4.2])box(o.root,C.wood,[0,-.59,z],[width(z)*1.27,.12,.1]);
+ for(let i=0;i<3;i++){box(g,C.plank,[0,.12,-1+i*.9],[1,.09,.22]);person(g,[0,.1,-1+i*.9],0x7f7567).scale.setScalar(.46);}const oars=[];for(const x of[-1,1]){const a=group(g,[x*.45,.23,0]);a.userData.dynamic=true;rod(a,C.wood,[0,0,0],[x*1.45,0,0],.035);box(a,C.plank,[x*1.45,0,0],[.45,.05,.18]);oars.push(a);}batch(g);return{root:g,oars,hullRoot:o.root};}
 export function createWorld(){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xa8c1bd);scene.fog=new THREE.FogExp2(0xa8c1bd,.0045);scene.add(new THREE.HemisphereLight(0xe6ede0,0x314853,2.4));const sun=new THREE.DirectionalLight(0xffdc9e,3.2);sun.position.set(-40,60,35);scene.add(sun);const fill=new THREE.DirectionalLight(0x93c3de,.9);fill.position.set(25,8,-25);scene.add(fill);
  const root=group(scene);root.name='great-lakes-nancy-world';
@@ -42,7 +51,7 @@ export function createWorld(){
  for(let j=0;j<28;j++){const a=j/28*Math.PI*2;tree(shores,100*Math.sin(a),110*Math.cos(a),2.5);}
  batch(shores);
  const waterGeo=new THREE.PlaneGeometry(280,340,60,70);waterGeo.rotateX(-Math.PI/2);
- const waterMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0},opacity:{value:.77}},vertexShader:`uniform float time;varying vec3 p;varying float wave;void main(){p=position;wave=sin(position.x*.39+time*.7)*cos(position.z*.28-time*.35)*.065+sin(position.z*.9+time)*.018;vec3 q=position;q.y+=wave;gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}`,fragmentShader:`uniform float time;uniform float opacity;varying vec3 p;varying float wave;void main(){float streak=pow(max(0.,sin(p.x*1.4+p.z*.45+time*.6)),22.)*.12;vec3 c=mix(vec3(.12,.30,.31),vec3(.40,.61,.59),smoothstep(-.08,.08,wave));c+=streak;gl_FragColor=vec4(c,opacity);}`});const water=mesh(root,waterGeo,waterMat,[0,0,12]);water.renderOrder=3;
+ const waterMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0},opacity:{value:.77}},vertexShader:`uniform float time;varying vec3 p;varying float wave;varying vec3 surfaceWorld;void main(){p=position;wave=sin(position.x*.39+time*.7)*cos(position.z*.28-time*.35)*.065+sin(position.z*.9+time)*.018;vec3 q=position;q.y+=wave;surfaceWorld=(modelMatrix*vec4(q,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}`,fragmentShader:`${HULL_WATER_UNIFORMS}uniform float time;uniform float opacity;varying vec3 p;varying float wave;void main(){${HULL_WATER_CLIP}float streak=pow(max(0.,sin(p.x*1.4+p.z*.45+time*.6)),22.)*.12;vec3 c=mix(vec3(.12,.30,.31),vec3(.40,.61,.59),smoothstep(-.08,.08,wave));c+=streak;gl_FragColor=vec4(c,opacity);}`});const water=mesh(root,waterGeo,waterMat,[0,0,12]);water.renderOrder=3;
  // Construction/trade landing at the bay side.
  const port=group(root,[22,0,63]);box(port,0x78866b,[10,0,0],[26,2.4,35]);for(let i=0;i<30;i++)box(port,C.plank,[-6,.75,-7+i*.48],[13,.16,.44]);for(const z of[-6,0,6])for(const x of[-11,-5,0])rod(port,C.wood,[x,-3,z],[x,1.2,z],.16);
  for(let i=0;i<12;i++)crate(port,[-1+(i%3)*1.1,.9,-5+Math.floor(i/3)*1.1],.9);for(let i=0;i<6;i++)barrel(port,[1+(i%2),1,-2+i]);
@@ -53,7 +62,7 @@ export function createWorld(){
  const block=group(root,[-23,.9,-1]);for(let y=0;y<10;y++)for(const side of[-1,1]){rod(block,C.wood,[-2.5,.2+y*.25,side*2.2],[2.5,.2+y*.25,side*2.2],.16);rod(block,C.wood,[side*2.4,.2+y*.25,-2.4],[side*2.4,.2+y*.25,2.4],.16);}box(block,C.wood,[0,2.75,0],[5.8,.65,5.5]);const blockRoof=mesh(block,new THREE.ConeGeometry(4.5,2.5,4),C.rail,[0,4.3,0]);blockRoof.rotation.y=Math.PI/4;for(const x of[-1.2,0,1.2])box(block,0x272e2b,[x,2.7,2.8],[.6,.2,.025]);batch(block);
  const defenders=group(root,[-23,1,5]);for(let i=0;i<10;i++)person(defenders,[-3+(i%4)*1.6,0,Math.floor(i/4)*1.8],i%3===0?C.blue:i%3===1?0x75694f:0x916a53);batch(defenders);
  const nancy=schooner(root);nancy.root.name='nancy-single-tracked-vessel';
- const enemies=[];for(let i=0;i<3;i++){const e=schooner(root,{war:true});e.root.position.set(-15+i*16,0,65+i%2*15);e.root.rotation.y=Math.PI*.18;e.root.scale.setScalar(i===0?1.35:.95);enemies.push(e);}
+ const enemies=[];for(let i=0;i<3;i++){const e=schooner(root,{war:true});e.root.position.set(-15+i*16,0,65+i*15);e.root.rotation.y=Math.PI*.18;e.root.scale.setScalar(i===0?1.35:.95);enemies.push(e);}
  const boats=[];for(let i=0;i<4;i++)boats.push(rowboat(root,[i*2.7-4,0,23+i*3]));
  const island=group(root,[6,-.45,1]);const moundGeo=new THREE.SphereGeometry(1,40,20);const a=moundGeo.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i);a.setXYZ(i,x*(1+.06*Math.sin(z*9)),y,z*(1+.06*Math.cos(x*12)));}moundGeo.computeVertexNormals();mesh(island,moundGeo,C.sand).scale.set(12,2.2,16);const mound=island.children[0];const turf=mesh(island,new THREE.SphereGeometry(1,32,16),0x7e8963,[.6,.38,.3]);turf.scale.set(10.7,1.95,14.3);
  const vegetation=group(root,[6,1.4,1]);for(let i=0;i<20;i++){const x=-1.5+(i%5)*1.5,z=-11.5-Math.floor(i/5)*.55;const treeRoot=tree(vegetation,x,z,.35+(i%3)*.12);const sand=-.45+2.2*Math.sqrt(Math.max(0,1-(x/12)**2-(z/16)**2)),grass=-.07+1.95*Math.sqrt(Math.max(0,1-((x-.6)/10.7)**2-((z-.3)/14.3)**2));treeRoot.position.y=Math.max(sand,grass)-1.4;}batch(vegetation);
@@ -71,5 +80,5 @@ export function createWorld(){
  const blockFire=group(root,[-23,1,-1]);for(let i=0;i<12;i++){const m=mesh(blockFire,new THREE.ConeGeometry(.5,2.4,5),new THREE.MeshBasicMaterial({color:i%2?0xdd7b31:0xd7a94f}),[Math.sin(i*2.4)*1.8,2.5,Math.cos(i*2.4)*1.8]);}
  const wake=group(root);for(let i=0;i<30;i++){const m=box(wake,new THREE.MeshBasicMaterial({color:0xc8d9cc,transparent:true,opacity:.25,depthWrite:false}),[Math.sin(i)*2,.1,-i*.5],[.08,.025,.7]);m.rotation.y=i*.27;}batch(wake);
  const terrain=[mound,turf].map(m=>({mesh:m,base:m.geometry.attributes.position.array.slice()}));
- const world={scene,root,sun,water,waterMat,terrain,blockFire,supports,excavation,discoveryBoat,projectile,nancy,enemies,boats,island,vegetation,shelter,cradle,lifting,fire,flames,smoke,silt,wake,block,defenders,bed};world.details=addDeepDetails(world);world.story=addStoryScenes(world);return world;
+ const world={scene,root,sun,water,waterMat,terrain,blockFire,supports,excavation,discoveryBoat,projectile,nancy,enemies,boats,island,vegetation,shelter,cradle,lifting,fire,flames,smoke,silt,wake,block,defenders,bed};world.details=addDeepDetails(world);world.story=addStoryScenes(world);world.craft=addCraftDetails(world);world.waterExclusion=createWaterExclusion([nancy.root,...enemies.map(e=>e.root),...boats.map(b=>b.hullRoot),discoveryBoat.hullRoot],waterMat);return world;
 }

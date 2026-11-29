@@ -1,0 +1,23 @@
+{
+  "kind": "user-requested-review-export-authorization",
+  "authorized": true,
+  "revision": 5,
+  "userRequest": "add more deep details across the video and render then.",
+  "scope": "Prior request authorizes a native 2K render; export currently on hold while original voice is processed once at 1.45x and the 5296-frame matched visual/audio/caption preview is reviewed. Exact script, caption-only picture text, original SFX and no music remain.",
+  "previewBeforeRenderRequired": true,
+  "productionApproved": false,
+  "humanListeningAccepted": false,
+  "measuredWordAligned": false,
+  "publicationOfPrivateVoiceToGitAuthorized": false,
+  "additionalUserRequest": "render on 2K",
+  "resolution": {
+    "width": 1440,
+    "height": 2560,
+    "orientation": "portrait",
+    "nativeRendering": true,
+    "upscaled": false
+  },
+  "paused": true,
+  "pauseReason": "Latest request is to push and open the corrected caption/camera/dry-hull preview. No render is running.",
+  "latestUserRequest": "2\u20133 caption words at a time matched to VO, better camera, fix water inside other ships and boats, push all then open preview."
+}
