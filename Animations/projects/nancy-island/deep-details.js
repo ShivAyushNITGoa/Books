@@ -68,13 +68,19 @@ export function addDeepDetails(w){
  }
  for(const x of[-4.2,4.2])for(let z=-7;z<=7;z+=2){box(museum,0x81745c,[x,.2,z],[1.15,.035,.035]);ball(museum,0xd7bd81,[x,1.17,z],.045);}
  for(const g of Object.values(groups))batch(g);
- const boarders=w.enemies.slice(0,2).map((e,i)=>{const g=group(e.upper);g.userData.dynamic=true;g.name='r02-boarding-sailor';person(g,[0,0,0],C.blue).scale.setScalar(.65);return g;});
+ const boarders=w.enemies.slice(0,2).map((e,i)=>{const g=group(e.upper);g.userData.dynamic=true;g.name='r02-boarding-sailor';person(g,[0,0,0],C.blue).scale.setScalar(.65);
+  // Bridge the intentional water gap; never sink the boat into the ship to
+  // make the boarding actor appear attached. Local coordinates follow yaw/scale.
+  const gangway=group(e.upper);gangway.name='r07-boarding-gangway';gangway.userData.dynamic=true;
+  for(let j=0;j<9;j++){const u=j/8;box(gangway,C.plank,[3.6-2*u,.12+.7*u,-2.8],[.27,.075,.8]);}
+  for(const z of[-3.2,-2.4]){rod(gangway,C.rope,[3.6,.72,z],[1.6,1.42,z],.018);for(const x of[3.6,1.6]){const y=.12+(3.6-x)*.35;rod(gangway,C.wood,[x,y,z],[x,y+.6,z],.035);}}
+  return{root:g,gangway};});
  const siltBase=w.silt.geometry.attributes.position.array.slice();
  const stats={revision:2,categories:Object.keys(groups),shipFeatures:w.nancy.upper.userData.detailFeatures,lowerHullFeatures:w.nancy.lower.userData.detailFeatures,groups:Object.keys(groups).length,boardingActors:boarders.length,textMeshes:0};
  return{stats,groups,update(s,t,phase,frame){
   layers.visible=s.sink>.9&&s.recovery===0;layers.scale.y=Math.max(.001,s.deposit);layers.position.y=-4.6*(1-layers.scale.y);
   bottom.visible=s.sink>.4;wreck.visible=s.burn>.6;
   const v=w.silt.geometry.attributes.position;for(let i=0;i<v.count;i++){v.setX(i,siltBase[i*3]+Math.sin(t*.18+i)*.3);v.setY(i,((siltBase[i*3+1]-t*.22)%6+6)%6);v.setZ(i,siltBase[i*3+2]+Math.sin(t*.13+i)*.2);}v.needsUpdate=true;
-  boarders.forEach((g,i)=>{const p=i?45:44,u=phase(frame,p,p+1);g.visible=s.paragraph>=p&&s.paragraph<=47;g.position.set(1.5-u*.8,-.5+u*1.4,-2+u*1.2);});
+  boarders.forEach(({root:g,gangway},i)=>{const p=i?45:44,u=phase(frame,p,p+1),climb=Math.min(1,u/.7),walk=Math.max(0,(u-.7)/.3);g.visible=gangway.visible=s.paragraph>=p&&s.paragraph<=47;g.position.set(3.5-1.85*climb-.95*walk,.12+.72*climb+.06*walk,-2.8+1.5*walk);});
  }};
 }

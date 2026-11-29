@@ -1,6 +1,7 @@
 import {THREE,C} from './geometry.js';
 import {createWorld,ease,mix} from './world.js';
 import {makeDirection} from './direction.js';
+import {applyVesselMotion,worldVesselClearance} from './vessel-motion.js';
 import {captionAt,captionFrame} from './captions.js';
 import {createLiveCaptions} from './live-captions.js';
 const get=async n=>{const r=await fetch(n);if(!r.ok)throw Error(n+': '+r.status);return r.json();};
@@ -27,15 +28,6 @@ try{
   w.supports.visible=p>=60;w.cradle.visible=p===61;w.cradle.position.copy(w.nancy.root.position);w.lifting.visible=p>=60&&p<=62;
   w.block.scale.y=1-.7*direction.phase(frame,27,34);w.blockFire.visible=p>=27&&p<=33;w.blockFire.scale.y=.8+.2*Math.sin(t*8);w.defenders.visible=p<35;
   const darkness=direction.phase(frame,42,44)*(1-direction.phase(frame,47,49));w.scene.background.copy(waterColor).lerp(nightColor,darkness);w.scene.fog.color.copy(w.scene.background);w.sun.intensity=mix(3.2,.65,darkness);w.sun.color.set(darkness>.5?0x9bb8dc:0xffdc9e);
-  for(let i=0;i<3;i++){
-   const e=w.enemies[i];e.root.visible=p>=17&&p<=47;e.root.position.y=.05*Math.sin(t*.7+i);e.root.rotation.z=.012*Math.sin(t*.55+i);e.root.position.x=-15+i*16;e.root.position.z=65+i*15;
-  }
-  for(let i=0;i<w.boats.length;i++){
-   const b=w.boats[i];b.root.visible=p>=35&&p<=47;
-   const journey=direction.phase(frame,36,41);b.root.position.set(-4+i*2.6,.06*Math.sin(t*2+i),mix(14,64,journey)+i*1.8);
-   if(p>=43){const approach=direction.phase(frame,43,45);b.root.position.x=mix(-6+i*1.8,i<2?-15:1,approach);b.root.position.z=mix(54,(i<2?63:79)+(i%2)*1.5,approach);}
-   for(let j=0;j<b.oars.length;j++)b.oars[j].rotation.y=Math.sin(t*2.4+i)*.6*(j?1:-1);
-  }
   w.fire.visible=s.burn>.02&&s.burn<.99&&s.sink<.75;
   w.fire.position.set(s.position[0],s.position[1]+.8,s.position[2]);
   for(let i=0;i<w.flames.length;i++){const a=i*2.4,f=w.flames[i],height=(.7+Math.sin(t*7+i)*.3)*Math.min(1,s.burn*3);f.position.set(Math.sin(a)*.9,.4+height,Math.cos(a)*4.5);f.scale.set(.6,height*2.8,.7);}
@@ -44,7 +36,7 @@ try{
   w.wake.visible=p>=8&&p<=16;w.wake.position.copy(w.nancy.root.position);w.waterMat.uniforms.time.value=t;
   // Transparent water stays physically present even when the camera submerges.
   w.waterMat.uniforms.opacity.value=s.camera.eye[1]<0?.25:.77;
-  w.details.update(s,t,direction.phase,frame);w.story.update(s,t,direction.phase,frame);w.craft.update(s,t);
+  w.details.update(s,t,direction.phase,frame);w.story.update(s,t,direction.phase,frame);w.craft.update(s,t);applyVesselMotion(w,frame,direction);
   camera.position.fromArray(s.camera.eye);camera.lookAt(new THREE.Vector3(...s.camera.aim));camera.updateMatrixWorld(true);w.scene.updateMatrixWorld(true);w.waterExclusion.update();return s;
  }
  function caption(frame){
@@ -56,7 +48,7 @@ try{
  function paint(frame,composite=captureMode,native=false){const clockStart=performance.now(),mediaTime=vo.currentTime;pose(frame);const scale=captureMode||native||!software||vo.paused?1:.5;const width=(captureMode||native?project.width:540)*scale,height=(captureMode||native?project.height:960)*scale;if(width!==renderWidth||height!==renderHeight){renderer.setSize(width,height,false);renderWidth=width;renderHeight=height;}renderer.render(w.scene,camera);ctx.clearRect(0,0,540,960);if(composite)ctx.drawImage(renderer.domElement,0,0,540,960);currentCaptionFrame=captionFrame(frame,mediaTime,!vo.paused&&!vo.seeking&&vo.readyState>=3,captureMode||composite||native,project.durationFrames,performance.now()-clockStart);caption(currentCaptionFrame);}
  function draw(t,samples=1){if(!Number.isFinite(t)||t<0||t>=project.durationFrames/30||samples!==1)throw Error('Invalid frame time');paint(clamp(Math.floor(t*30+1e-4)));}
  function inspect(f){const s=pose(f),failures=[];let checks=0;w.scene.traverse(o=>{checks++;if(!o.matrixWorld.elements.every(Number.isFinite))failures.push('Nonfinite transform '+o.name);});if(s.recovery>0&&s.rigIntact)failures.push('Recovered vessel must remain a lower hull');return {frame:f,checks,failures,warnings:[],paragraph:s.paragraph,camera:s.camera,shipPosition:s.position,deposit:s.deposit,recovery:s.recovery,worldCount:1};}
- window.animations={version:1,style:project.style,duration:project.durationFrames/30,draw,inspect,snapshot(f){pose(f);const rows=[['frame',f],['camera',...camera.matrixWorld.elements]];w.root.traverse(o=>{if(o.isMesh)rows.push([o.name,...o.matrixWorld.elements,o.visible]);});return rows;},capture(t,samples=1){if(samples!==1)throw Error('one sample required');paint(clamp(Math.floor(t*30+1e-4)),true,true);const image=out.toDataURL('image/jpeg',.94);if(!captureMode)paint(currentFrame);return image;},cues(){return{dur:project.durationFrames/30,events:[],beds:[],music:{on:false}};},liveCaptionIDs(){return liveCaptions?.inspect()??[];},liveCaptionEvidence(){return liveCaptions?.status()??null;},state(){const displayedCaptionFrame=liveCaptions&&!vo.paused?clamp(Math.floor(vo.currentTime*30+1e-4)):currentCaptionFrame;return{frame:currentFrame,...currentState,softwareRenderer:software,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,details:w.details.stats,story:w.story.stats,craft:w.craft.stats,waterInteriors:w.waterExclusion.stats(),liveCaptionMode:Boolean(liveCaptions),captionFrame:displayedCaptionFrame,caption:captionAt(captionTrack.cues,displayedCaptionFrame),renderWidth,renderHeight,exportWidth:project.width,exportHeight:project.height};}};
+ window.animations={version:1,style:project.style,duration:project.durationFrames/30,draw,inspect,snapshot(f){pose(f);const rows=[['frame',f],['camera',...camera.matrixWorld.elements]];w.root.traverse(o=>{if(o.isMesh)rows.push([o.name,...o.matrixWorld.elements,o.visible]);});return rows;},capture(t,samples=1){if(samples!==1)throw Error('one sample required');paint(clamp(Math.floor(t*30+1e-4)),true,true);const image=out.toDataURL('image/jpeg',.94);if(!captureMode)paint(currentFrame);return image;},cues(){return{dur:project.durationFrames/30,events:[],beds:[],music:{on:false}};},vessels(){return worldVesselClearance(w);},liveCaptionIDs(){return liveCaptions?.inspect()??[];},liveCaptionEvidence(){return liveCaptions?.status()??null;},state(){const displayedCaptionFrame=liveCaptions&&!vo.paused?clamp(Math.floor(vo.currentTime*30+1e-4)):currentCaptionFrame;return{frame:currentFrame,...currentState,softwareRenderer:software,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,details:w.details.stats,story:w.story.stats,craft:w.craft.stats,waterInteriors:w.waterExclusion.stats(),liveCaptionMode:Boolean(liveCaptions),captionFrame:displayedCaptionFrame,caption:captionAt(captionTrack.cues,displayedCaptionFrame),renderWidth,renderHeight,exportWidth:project.width,exportHeight:project.height};}};
  paint(0);window.animationsReady=true;
  if(captureMode){document.body.classList.add('capture');}else{
   const audioBytes=await(await fetch(audio.audioURL)).arrayBuffer();const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',audioBytes))].map(b=>b.toString(16).padStart(2,'0')).join('');if(digest!==audio.audioSHA256)throw Error('Narration bytes changed');vo.src=URL.createObjectURL(new Blob([audioBytes],{type:'audio/mpeg'}));vo.playbackRate=1;vo.volume=1;let raf=null;const play=document.getElementById('play'),seek=document.getElementById('seek'),clock=document.getElementById('clock'),message=document.getElementById('message');

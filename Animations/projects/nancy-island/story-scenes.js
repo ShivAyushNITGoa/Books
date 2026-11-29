@@ -42,11 +42,6 @@ export function addStoryScenes(w){
    captain.visible=p>=19&&p<=32;officer.arms[1].rotation.x=-.8+.12*Math.sin(t*.8);
    retreat.visible=p>=35&&p<=38;escapees.forEach((a,i)=>{a.root.position.z=phase(frame,35,38)*12+i*.8;a.walk(t,1);});
    mackinac.visible=p>=38&&p<=47;arrival.visible=p>=41&&p<=43;arriving.root.position.x=mix(0,-5,phase(frame,41,42));arriving.walk(t,p===41?1:0);guard.arms[1].rotation.x=-.5;
-   for(let i=0;i<w.boats.length;i++){
-    const b=w.boats[i];if(p>=35&&p<=39)b.root.position.x=mix(-23+i*.6,-4+i*2.6,phase(frame,37,39));
-    if(p>=40&&p<42)b.root.position.x=mix(-4+i*2.6,-17.5+(i%2)*1.5,phase(frame,40,41));
-    if(p>=42&&p<=47){const u=i<2?phase(frame,42,44):phase(frame,43,45);b.root.position.x=mix(-17.5+(i%2)*1.5,i<2?-13.6:2.2,u);b.root.position.z=mix(64+i*.7,(i<2?63:79)+(i%2)*.8,u);}
-   }
    prizes.forEach(({root,watch},i)=>{root.visible=p>=43&&p<=47;const u=phase(frame,i?45:44,i?46:45);watch.arms.forEach(a=>a.rotation.x=-u*2.4);});
    discovery.visible=p>=58&&p<=60;poleBetween(pole,[.35,.62,-1.2],[2.5+.15*Math.sin(t),-3.25,-4.8]);
    uncover.visible=p>=59&&p<=61;digger.arms[0].rotation.x=-.7+.14*Math.sin(t*4);

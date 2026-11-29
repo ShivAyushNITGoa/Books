@@ -1,4 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';
+import {THREE} from './geometry.js';
+import {boatPose,applyVesselMotion,vesselClearance} from './vessel-motion.js';
 import {createWorld} from './world.js';import {makeDirection} from './direction.js';import {EVENTS} from './soundtrack.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL(n,import.meta.url))),script=read('script.json'),timeline=read('timeline.json'),p=read('project.json'),audio=read('audio-settings.json'),dir=makeDirection(timeline,p.durationFrames);
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -52,7 +54,7 @@ test('R05 excludes water inside all nine transformed hulls, closes loft ends, an
 test('R05 fleet establishment and rowing camera frame the actual story positions',async()=>{
  const{THREE}=await import('./geometry.js'),c=new THREE.PerspectiveCamera(46,540/960,.08,500);const check=(para,point,limit=.85)=>{const s=dir.state(dir.frame(para));c.position.fromArray(s.camera.eye);c.lookAt(new THREE.Vector3(...s.camera.aim));c.updateMatrixWorld(true);const q=new THREE.Vector3(...point).project(c);assert(Math.abs(q.x)<limit&&Math.abs(q.y)<.7&&q.z>0&&q.z<1,'unframed actor/fleet at '+para);};
  for(const point of[[-15,2,65],[1,2,80],[17,2,95]])check(17.3,point);
- for(const para of[38.25,38.5,38.75,39.25,39.5,39.75]){const f=dir.frame(para),u=dir.phase(f,37,39);for(let i=0;i<4;i++)check(para,[(-23+i*.6)*(1-u)+(-4+i*2.6)*u,.6,14+50*dir.phase(f,36,41)+i*1.8]);}
+ for(const para of[38.25,38.5,38.75,39.25,39.5,39.75]){const f=dir.frame(para);for(let i=0;i<4;i++){const q=boatPose(i,f,dir);check(para,[q.x,.6,q.z]);}}
  const w=createWorld();assert.equal(w.enemies[2].root.position.z,95,'third ship must not intersect the trade dock');w.root.updateMatrixWorld(true);for(const para of[38.25,38.5,38.75,39,39.25,39.5,39.75]){const f=dir.frame(para),eye=new THREE.Vector3(...dir.state(f).camera.eye),target=new THREE.Vector3(0,.6,14+50*dir.phase(f,36,41)+2.7),ray=new THREE.Ray(eye,target.clone().sub(eye).normalize());for(const ship of w.enemies){const hit=ray.intersectBox(new THREE.Box3().setFromObject(ship.upper),new THREE.Vector3());assert(!hit||hit.distanceTo(eye)>=target.distanceTo(eye),'enemy sail bounds occlude rowing at '+para);}}
 });
 
@@ -70,4 +72,18 @@ test('R06 live captions use the post-render audio clock, while captures and paus
  let end=0;for(const a of track.clauseAnchors){assert(a.startSeconds>=end);assert(a.endSeconds>a.startSeconds);assert(a.endSeconds<=audio.durationSeconds);end=a.endSeconds;}
  const second=track.clauseAnchors.find(a=>a.paragraph===2);assert(Math.abs(second.startSeconds*30-timeline[1].startFrame)>10,'caption phrases must not inherit the obsolete scene paragraph estimate');
  for(const c of track.cues){assert.equal(captionAt(track.cues,captionFrame(0,c.startFrame/30,true,false,p.durationFrames)).id,c.id);}
+});
+
+test('R07 all escape/boarding boat frames clear American hulls and other boats, with real alongside berths',()=>{
+ let frames=0,minShip=Infinity,minBoat=Infinity,previousBoats=null;
+ for(let f=Math.ceil(dir.frame(35));f<dir.frame(48);f++){frames++;const positions=Array.from({length:4},(_,i)=>boatPose(i,f,dir));if(previousBoats)positions.forEach((q,i)=>assert(Math.hypot(q.x-previousBoats[i].x,q.z-previousBoats[i].z)<2,'boat discontinuity at '+f));previousBoats=positions;for(const row of vesselClearance(f,dir)){assert(row.gap>=.35,JSON.stringify({frame:f,...row}));if(row.kind==='boat-ship')minShip=Math.min(minShip,row.gap);else minBoat=Math.min(minBoat,row.gap);}}
+ assert(frames>800);assert(minShip>1);assert(minBoat>1);
+ const w=createWorld();for(const f of[dir.frame(35),dir.frame(40.8),dir.frame(43.2),dir.frame(44),dir.frame(45),dir.frame(47.99)]){
+  applyVesselMotion(w,f,dir);const first=w.boats.map(b=>[...b.root.position.toArray(),...b.root.rotation.toArray()]);applyVesselMotion(w,0,dir);applyVesselMotion(w,f,dir);assert.deepEqual(w.boats.map(b=>[...b.root.position.toArray(),...b.root.rotation.toArray()]),first,'motion must be seek-deterministic');
+ }
+ for(let i=0;i<4;i++){const f=dir.frame(i<2?44:45);applyVesselMotion(w,f,dir);w.root.updateMatrixWorld(true);const ship=w.enemies[i<2?0:1].root;const q=ship.worldToLocal(w.boats[i].root.getWorldPosition(new (w.boats[i].root.position.constructor)()));assert(Math.abs(q.x-3.9)<.08);assert(Math.abs(q.z-(i%2?2.8:-2.8))<.08);assert(Math.abs(w.boats[i].root.rotation.y-ship.rotation.y)<1e-9);}
+});
+test('R07 boarders cross a gangway from the boat instead of emerging through the ship hull',()=>{
+ const camera=new THREE.PerspectiveCamera(46,540/960,.08,500);for(const para of[44,44.3,44.4,45,45.4,45.75]){const f=dir.frame(para),s=dir.state(f);camera.position.fromArray(s.camera.eye);camera.lookAt(new THREE.Vector3(...s.camera.aim));camera.updateMatrixWorld(true);for(let i=para>=45?2:0;i<(para>=45?4:2);i++){const b=boatPose(i,f,dir),q=new THREE.Vector3(b.x,.6,b.z).project(camera);assert(Math.abs(q.x)<.8&&Math.abs(q.y)<.7&&q.z>0&&q.z<1,'boarding boat outside shot at '+para);}}
+ const w=createWorld();for(const [i,p]of[[0,44],[1,45]]){const ship=w.enemies[i];const actor=ship.upper.children.find(g=>g.name==='r02-boarding-sailor'),gangway=ship.upper.children.find(g=>g.name==='r07-boarding-gangway');assert(actor&&gangway);for(const para of[p,p+.5,p+.99]){const f=dir.frame(para),s=dir.state(f);w.details.update(s,f/30,dir.phase,f);assert(actor.visible&&gangway.visible);if(para===p){assert(actor.position.x>3.4);assert(actor.position.y>0);}else assert(actor.position.y>=.4);}}
 });
