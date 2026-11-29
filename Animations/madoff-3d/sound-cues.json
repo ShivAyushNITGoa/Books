@@ -1,0 +1,1240 @@
+{
+  "duration": 95.7,
+  "sampleRate": 48000,
+  "channels": 2,
+  "tempo": 1.15,
+  "originalSynth": true,
+  "ducking": "RMS-guided with fast attack and slower release; narration un-gated",
+  "revealMutedBedAndFx": [
+    75.4141,
+    80.9678
+  ],
+  "voiceSha256": "19ac102a20e6048bc5af85de69bcfbb0587897274f4b5df7d4c9cb24ae90959b",
+  "mixPeak": 0.6778767704963684,
+  "events": [
+    {
+      "kind": "case",
+      "sourceTime": 5.5,
+      "start": 4.4519,
+      "duration": 0.42,
+      "gain": 0.1,
+      "pan": 0.3
+    },
+    {
+      "kind": "stamp",
+      "sourceTime": 7.2,
+      "start": 5.9302,
+      "duration": 0.23,
+      "gain": 0.14,
+      "pan": -0.05
+    },
+    {
+      "kind": "stamp",
+      "sourceTime": 8.0,
+      "start": 6.6259,
+      "duration": 0.23,
+      "gain": 0.14,
+      "pan": -0.05
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 15.8,
+      "start": 10.85,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.48
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 17.1,
+      "start": 11.9804,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.48
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 18.7,
+      "start": 13.0033,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.48
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 20.3,
+      "start": 14.3947,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.48
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 21.9,
+      "start": 15.6346,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.48
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 23.4,
+      "start": 16.7595,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.48
+    },
+    {
+      "kind": "cash",
+      "sourceTime": 18.1,
+      "start": 12.4816,
+      "duration": 0.33,
+      "gain": 0.075,
+      "pan": 0.12
+    },
+    {
+      "kind": "cash",
+      "sourceTime": 20.4,
+      "start": 14.4816,
+      "duration": 0.33,
+      "gain": 0.075,
+      "pan": 0.12
+    },
+    {
+      "kind": "cash",
+      "sourceTime": 23.4,
+      "start": 16.7595,
+      "duration": 0.33,
+      "gain": 0.075,
+      "pan": 0.12
+    },
+    {
+      "kind": "cash",
+      "sourceTime": 47.5,
+      "start": 35.6759,
+      "duration": 0.33,
+      "gain": 0.075,
+      "pan": 0.12
+    },
+    {
+      "kind": "cash",
+      "sourceTime": 51,
+      "start": 38.4617,
+      "duration": 0.33,
+      "gain": 0.075,
+      "pan": 0.12
+    },
+    {
+      "kind": "cash",
+      "sourceTime": 55,
+      "start": 41.6556,
+      "duration": 0.33,
+      "gain": 0.075,
+      "pan": 0.12
+    },
+    {
+      "kind": "cash",
+      "sourceTime": 60,
+      "start": 45.8629,
+      "duration": 0.33,
+      "gain": 0.075,
+      "pan": 0.12
+    },
+    {
+      "kind": "cash",
+      "sourceTime": 63,
+      "start": 48.3396,
+      "duration": 0.33,
+      "gain": 0.075,
+      "pan": 0.12
+    },
+    {
+      "kind": "paper",
+      "sourceTime": 39,
+      "start": 29.0608,
+      "duration": 0.46,
+      "gain": 0.065,
+      "pan": -0.22
+    },
+    {
+      "kind": "paper",
+      "sourceTime": 54.5,
+      "start": 41.2208,
+      "duration": 0.46,
+      "gain": 0.065,
+      "pan": -0.22
+    },
+    {
+      "kind": "paper",
+      "sourceTime": 56.2,
+      "start": 42.6991,
+      "duration": 0.46,
+      "gain": 0.065,
+      "pan": -0.22
+    },
+    {
+      "kind": "paper",
+      "sourceTime": 59,
+      "start": 44.9933,
+      "duration": 0.46,
+      "gain": 0.065,
+      "pan": -0.22
+    },
+    {
+      "kind": "paper",
+      "sourceTime": 62,
+      "start": 47.6021,
+      "duration": 0.46,
+      "gain": 0.065,
+      "pan": -0.22
+    },
+    {
+      "kind": "paper",
+      "sourceTime": 102.8,
+      "start": 74.8054,
+      "duration": 0.46,
+      "gain": 0.065,
+      "pan": -0.22
+    },
+    {
+      "kind": "paper",
+      "sourceTime": 105.2,
+      "start": 76.8924,
+      "duration": 0.46,
+      "gain": 0.065,
+      "pan": -0.22
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 34.0,
+      "start": 24.8939,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 36.0,
+      "start": 26.6104,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 38.0,
+      "start": 28.1912,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 40.0,
+      "start": 29.9304,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 42.0,
+      "start": 31.5088,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 44.0,
+      "start": 33.248,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 46.0,
+      "start": 34.3715,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 48.0,
+      "start": 36.1107,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 50.0,
+      "start": 37.8499,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 52.0,
+      "start": 39.0468,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 54.0,
+      "start": 40.786,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 56.0,
+      "start": 42.5252,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 58.0,
+      "start": 44.1237,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 60.0,
+      "start": 45.8629,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 62.0,
+      "start": 47.6021,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 64.0,
+      "start": 49.2092,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 66.0,
+      "start": 50.7543,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 68.0,
+      "start": 52.0687,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 70.0,
+      "start": 53.7967,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 72.0,
+      "start": 55.5359,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 74.0,
+      "start": 57.2751,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 76.0,
+      "start": 59.0143,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 78.0,
+      "start": 60.7535,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 80.0,
+      "start": 62.4927,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "tick",
+      "sourceTime": 82.0,
+      "start": 64.2318,
+      "duration": 0.075,
+      "gain": 0.02,
+      "pan": 0.18
+    },
+    {
+      "kind": "alarm",
+      "sourceTime": 68.3,
+      "start": 52.3184,
+      "duration": 0.55,
+      "gain": 0.045,
+      "pan": 0.24
+    },
+    {
+      "kind": "alarm",
+      "sourceTime": 70.3,
+      "start": 54.0576,
+      "duration": 0.55,
+      "gain": 0.045,
+      "pan": 0.24
+    },
+    {
+      "kind": "alarm",
+      "sourceTime": 72.3,
+      "start": 55.7968,
+      "duration": 0.55,
+      "gain": 0.045,
+      "pan": 0.24
+    },
+    {
+      "kind": "alarm",
+      "sourceTime": 74.3,
+      "start": 57.536,
+      "duration": 0.55,
+      "gain": 0.045,
+      "pan": 0.24
+    },
+    {
+      "kind": "alarm",
+      "sourceTime": 76.3,
+      "start": 59.2752,
+      "duration": 0.55,
+      "gain": 0.045,
+      "pan": 0.24
+    },
+    {
+      "kind": "alarm",
+      "sourceTime": 78.3,
+      "start": 61.0144,
+      "duration": 0.55,
+      "gain": 0.045,
+      "pan": 0.24
+    },
+    {
+      "kind": "alarm",
+      "sourceTime": 80.3,
+      "start": 62.7535,
+      "duration": 0.55,
+      "gain": 0.045,
+      "pan": 0.24
+    },
+    {
+      "kind": "alarm",
+      "sourceTime": 82.3,
+      "start": 64.4927,
+      "duration": 0.55,
+      "gain": 0.045,
+      "pan": 0.24
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 70.8,
+      "start": 54.4924,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 71.3,
+      "start": 54.9272,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 72.0,
+      "start": 55.5359,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 72.6,
+      "start": 56.0577,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 73.1,
+      "start": 56.4925,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 73.8,
+      "start": 57.1012,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 74.5,
+      "start": 57.7099,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 75.1,
+      "start": 58.2317,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 75.9,
+      "start": 58.9273,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": 0.45
+    },
+    {
+      "kind": "break",
+      "sourceTime": 79.6,
+      "start": 62.1448,
+      "duration": 0.85,
+      "gain": 0.1,
+      "pan": 0
+    },
+    {
+      "kind": "coin",
+      "sourceTime": 80.1,
+      "start": 62.5796,
+      "duration": 0.24,
+      "gain": 0.055,
+      "pan": -0.4
+    },
+    {
+      "kind": "coin",
+      "sourceTime": 80.4,
+      "start": 62.8405,
+      "duration": 0.24,
+      "gain": 0.055,
+      "pan": 0.2
+    },
+    {
+      "kind": "coin",
+      "sourceTime": 80.8,
+      "start": 63.1883,
+      "duration": 0.24,
+      "gain": 0.055,
+      "pan": -0.2
+    },
+    {
+      "kind": "coin",
+      "sourceTime": 81.2,
+      "start": 63.5362,
+      "duration": 0.24,
+      "gain": 0.055,
+      "pan": 0.4
+    },
+    {
+      "kind": "coin",
+      "sourceTime": 81.8,
+      "start": 64.0579,
+      "duration": 0.24,
+      "gain": 0.055,
+      "pan": 0
+    },
+    {
+      "kind": "door",
+      "sourceTime": 85.5,
+      "start": 67.0117,
+      "duration": 0.7,
+      "gain": 0.08,
+      "pan": -0.45
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 86.3,
+      "start": 67.7074,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": -0.4
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 86.9,
+      "start": 68.2291,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": -0.4
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 87.5,
+      "start": 68.7509,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": -0.4
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 88.1,
+      "start": 69.2726,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": -0.4
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 88.7,
+      "start": 69.5133,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": -0.4
+    },
+    {
+      "kind": "foot",
+      "sourceTime": 89.3,
+      "start": 70.0351,
+      "duration": 0.18,
+      "gain": 0.055,
+      "pan": -0.4
+    },
+    {
+      "kind": "cuff",
+      "sourceTime": 90.3,
+      "start": 70.9047,
+      "duration": 0.3,
+      "gain": 0.065,
+      "pan": -0.18
+    },
+    {
+      "kind": "break",
+      "sourceTime": 111.8,
+      "start": 82.4461,
+      "duration": 0.85,
+      "gain": 0.045,
+      "pan": 0
+    },
+    {
+      "kind": "key",
+      "sourceTime": 1.0,
+      "start": 0.8696,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 2.5,
+      "start": 2.174,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 4.0,
+      "start": 3.2876,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 5.5,
+      "start": 4.4519,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 7.0,
+      "start": 5.7563,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 8.5,
+      "start": 7.0607,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 10.0,
+      "start": 8.3651,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 11.5,
+      "start": 9.6695,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 13.0,
+      "start": 10.1589,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 14.5,
+      "start": 10.1589,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 16.0,
+      "start": 11.0239,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 17.5,
+      "start": 12.0816,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 19.0,
+      "start": 13.2642,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 20.5,
+      "start": 14.5686,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 22.0,
+      "start": 15.7216,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 23.5,
+      "start": 16.7595,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 25.0,
+      "start": 18.0395,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 26.5,
+      "start": 19.0885,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 28.0,
+      "start": 20.3929,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 29.5,
+      "start": 21.5637,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 31.0,
+      "start": 22.6603,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 32.5,
+      "start": 23.9647,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 34.0,
+      "start": 24.8939,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 35.5,
+      "start": 26.1756,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 37.0,
+      "start": 27.3216,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 38.5,
+      "start": 28.626,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 40.0,
+      "start": 29.9304,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 41.5,
+      "start": 31.2348,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 43.0,
+      "start": 32.3784,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 44.5,
+      "start": 33.5472,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 46.0,
+      "start": 34.3715,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 47.5,
+      "start": 35.6759,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 49.0,
+      "start": 36.9803,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 50.5,
+      "start": 38.2847,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 52.0,
+      "start": 39.0468,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 53.5,
+      "start": 40.3512,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 55.0,
+      "start": 41.6556,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 56.5,
+      "start": 42.96,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 58.0,
+      "start": 44.1237,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 59.5,
+      "start": 45.4281,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 61.0,
+      "start": 46.7325,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 62.5,
+      "start": 48.0369,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 64.0,
+      "start": 49.2092,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 65.5,
+      "start": 50.3195,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "key",
+      "sourceTime": 67.0,
+      "start": 51.6239,
+      "duration": 0.32,
+      "gain": 0.023,
+      "pan": -0.1
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 68.0,
+      "start": 52.0687,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 68.65,
+      "start": 52.6228,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 69.3,
+      "start": 53.188,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 69.95,
+      "start": 53.7532,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 70.6,
+      "start": 54.3185,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 71.25,
+      "start": 54.8837,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 71.9,
+      "start": 55.449,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 72.55,
+      "start": 56.0142,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 73.2,
+      "start": 56.5794,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 73.85,
+      "start": 57.1447,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 74.5,
+      "start": 57.7099,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 75.15,
+      "start": 58.2751,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 75.8,
+      "start": 58.8404,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 76.45,
+      "start": 59.4056,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 77.1,
+      "start": 59.9708,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 77.75,
+      "start": 60.5361,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 78.4,
+      "start": 61.1013,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 79.05,
+      "start": 61.6665,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 79.7,
+      "start": 62.2318,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 80.35,
+      "start": 62.797,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 81.0,
+      "start": 63.3623,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 81.65,
+      "start": 63.9275,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 82.3,
+      "start": 64.4927,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 82.95,
+      "start": 65.058,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 83.6,
+      "start": 65.6232,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 84.25,
+      "start": 66.1884,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    },
+    {
+      "kind": "pulse",
+      "sourceTime": 84.9,
+      "start": 66.5877,
+      "duration": 0.35,
+      "gain": 0.052,
+      "pan": 0
+    }
+  ]
+}

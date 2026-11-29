@@ -5,7 +5,8 @@ import {solveTwoBone,gaitAt} from './kinematics.mjs';
 const P=window.__animationsProject, scene=new THREE.Scene(), rand=rng(642008);
 const camera=new THREE.PerspectiveCamera(48,P.width/P.height,.08,400);
 const stage={scene,camera,mood:{paint:false},moodName:'night',frame(){}};
-renderer.shadowMap.enabled=false;scene.background=new THREE.Color(0x111d29);scene.fog=new THREE.FogExp2(0x172230,.013);
+renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+scene.background=new THREE.Color(0x111d29);scene.fog=new THREE.FogExp2(0x172230,.013);
 const hemi=new THREE.HemisphereLight(0xc3cfdf,0x443226,1.6);scene.add(hemi);
 const key=new THREE.DirectionalLight(0xffd49c,2.2);key.position.set(-4,9,12);scene.add(key);
 const goldLight=new THREE.PointLight(0xffc577,32,19,1.4);goldLight.position.set(-3,5,4);scene.add(goldLight);
@@ -222,6 +223,24 @@ for(let a of [.3,2.4,4.5]){const ar=shape(new THREE.ConeGeometry(.2,.5,5),mat(0x
 // Incoming and outgoing transfers are separate visible 3D routes, not implied profit.
 for(const x of [-2.6,2.6]){const pipe=cylinder(trim,x,0,0,.07,1.55,.07,mechanism);pipe.rotation.z=Math.PI/2;}
 const outgoing=shape(new THREE.ConeGeometry(.15,.42,8),mat(0xd4b66a),3.35,0,.04,1,1,1,mechanism);outgoing.rotation.z=-Math.PI/2;
+// A tabletop exhibit and two supported trays make the source and
+// destination of transfers legible.
+// The center stays open: this is a physical metaphor, not a trading model.
+const exhibitSupport=new THREE.Group();mechanism.add(exhibitSupport);
+// The loop is mounted on the desktop, not through the desk; side trays have
+// their own floor-to-tray pedestals. Positions account for the .92 scale.
+box(darkWood,0,-1.867,-.25,2.75,.14,.75,exhibitSupport);
+box(trim,0,-1.785,-.25,2.6,.035,.70,exhibitSupport);
+for(const side of [-1,1]){
+ box(trim,side*1.1,-1.57,-.14,.12,.42,.16,exhibitSupport);
+ const tray=new THREE.Group();tray.position.set(side*3.45,-.60,.08);exhibitSupport.add(tray);
+ box(darkWood,0,0,0,1.15,.12,.65,tray);box(trim,0,.08,.28,1.15,.10,.05,tray);
+ for(const x of [-.52,.52])box(trim,x,.08,0,.05,.10,.58,tray);
+ box(darkWood,side*3.45,-2.31,.08,.18,3.30,.18,exhibitSupport);
+ box(darkWood,side*3.45,-3.917,.08,.8,.10,.7,exhibitSupport);
+}
+// Pointers identify flow direction at the entry as well as the exit.
+const incoming=shape(new THREE.ConeGeometry(.15,.42,8),mat(0xd4b66a),-2.12,0,.04,1,1,1,mechanism);incoming.rotation.z=-Math.PI/2;
 const transfers=[];for(let i=0;i<9;i++){const c=cylinder(mat(0x9bd0a3,{emissive:0x204f32,emissiveIntensity:.3}),0,0,.15,.1,.05,.1,mechanism);c.rotation.x=Math.PI/2;transfers.push(c);}
 // Two investor silhouettes physically anchor the incoming and outgoing flows.
 const flowPeople=[];
@@ -320,8 +339,15 @@ function update(playTime,i){
  stacks.forEach((g,k)=>{g.visible=t<68&&t>5+k*.22;g.scale.setScalar(smooth((t-5-k*.22)/.8));});
  queue.forEach((q,k)=>{
   q.visible=(t>=15+k*.7&&t<30)||(t>=68&&t<85);const x=3.6+(k%2)*1.0,z=3+Math.floor(k/2)*1.45;
-  const rush=crisis?smooth((t-68-k*.25)/4):0;q.position.set(x,0,z-.6*rush);q.rotation.y=Math.PI;
-  q.userData.left.rotation.x=.18*Math.sin(t*2+k);q.userData.right.rotation.x=.15*Math.cos(t*2+k);walk(q,.6*rush,crisis&&rush>0&&rush<1);
+  // Customers enter the same office aisle one after another. On the return
+  // they surge forward, rather than appearing as a static backdrop.
+  const entry=smooth((t-(15+k*.7))/2.2),rush=crisis?smooth((t-68-k*.25)/4):0;
+  const distance=crisis?.6*rush:1.1*entry;
+  q.position.set(x,0,crisis?z-.6*rush:z+1.1*(1-entry));q.rotation.y=Math.PI;
+  const moving=crisis?(rush>0&&rush<1):(entry>0&&entry<1);
+  q.userData.left.rotation.x=moving?.18*Math.sin(distance*8+k):.025*Math.sin(t+k);
+  q.userData.right.rotation.x=moving?-.18*Math.sin(distance*8+k):-.025*Math.sin(t+k);
+  walk(q,distance,moving);
  });
  agents.forEach((a,k)=>{
   a.visible=t>=85&&t<102;const entrance=smooth((t-85-k*.75)/5);
