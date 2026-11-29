@@ -1,6 +1,6 @@
 {
   "kind": "nancy-short-caption-cues",
-  "revision": 5,
+  "revision": 6,
   "fps": 30,
   "voiceMasterSHA256": "734ee9830f367a703b1fa36a5b472b74619cb81b493157cfb8848ab0fdbafe6a",
   "rateFromOriginal": 1.45,
@@ -8,17 +8,941 @@
   "wordCount": 649,
   "maxWordsAtOnce": 3,
   "minWordsPerCue": 2,
-  "minCueFrames": 9,
-  "maxReadabilityShiftFrames": 2,
-  "method": "Editorial paragraph anchors + syllabic weights distributed over measured 10ms RMS speech activity, with nearby low-energy boundary snapping. No ASR/forced word alignment.",
+  "minCueFrames": 6,
+  "maxReadabilityShiftFrames": 0,
+  "method": "Global monotone punctuation-to-measured-pause segmentation per immutable VO clip; speech-only word-duration estimates within each short acoustic clause. Independent of scene/paragraph timing.",
+  "acousticPauseAnchored": true,
+  "usesSceneTimelineForTiming": false,
   "measuredWordAligned": false,
   "humanListeningAccepted": false,
-  "limits": "Audio-assisted timing estimates, not certified word-perfect sync. A supplied reviewed timed transcript can replace cue boundaries without modifying the voice. The single-word paragraph Sometimes… shares a cue with adjoining exact script words.",
+  "limits": "Measured pauses, inferred text correspondence and inferred word boundaries. Not ASR, phoneme forced alignment, word-perfect synchronization certification or listening approval.",
+  "clauseAnchors": [
+    {
+      "id": 0,
+      "paragraph": 1,
+      "text": "A ship was attacked,",
+      "startSeconds": 0.1,
+      "endSeconds": 0.88,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 1,
+      "paragraph": 1,
+      "text": "burned,",
+      "startSeconds": 1.12,
+      "endSeconds": 1.4,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 2,
+      "paragraph": 1,
+      "text": "and sunk in a river.",
+      "startSeconds": 1.62,
+      "endSeconds": 2.32,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 3,
+      "paragraph": 2,
+      "text": "For more than a century,",
+      "startSeconds": 2.55,
+      "endSeconds": 3.24,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 4,
+      "paragraph": 2,
+      "text": "nobody could see it.",
+      "startSeconds": 3.45,
+      "endSeconds": 4.19,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 5,
+      "paragraph": 3,
+      "text": "But something strange happened while it was lying underwater…",
+      "startSeconds": 4.44,
+      "endSeconds": 6.42,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 6,
+      "paragraph": 4,
+      "text": "The river slowly buried it beneath sand and mud.",
+      "startSeconds": 6.65,
+      "endSeconds": 8.69,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 7,
+      "paragraph": 5,
+      "text": "And eventually,",
+      "startSeconds": 8.95,
+      "endSeconds": 9.5,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 8,
+      "paragraph": 5,
+      "text": "an island formed right over the wreck.",
+      "startSeconds": 9.73,
+      "endSeconds": 11.06,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 9,
+      "paragraph": 6,
+      "text": "This isn't a fictional pirate story.",
+      "startSeconds": 11.3,
+      "endSeconds": 12.69,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 10,
+      "paragraph": 7,
+      "text": "It's the story of a real ship called the Nancy.",
+      "startSeconds": 12.99,
+      "endSeconds": 14.75,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 11,
+      "paragraph": 8,
+      "text": "Back in 1789,",
+      "startSeconds": 15.01,
+      "endSeconds": 16.06,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 12,
+      "paragraph": 8,
+      "text": "the Nancy was built in Detroit.",
+      "startSeconds": 16.33,
+      "endSeconds": 17.42,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 13,
+      "paragraph": 9,
+      "text": "She wasn't originally a warship.",
+      "startSeconds": 17.65,
+      "endSeconds": 18.81,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 14,
+      "paragraph": 10,
+      "text": "She was a trading vessel,",
+      "startSeconds": 18.98,
+      "endSeconds": 19.76,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 15,
+      "paragraph": 10,
+      "text": "carrying supplies,",
+      "startSeconds": 20.0,
+      "endSeconds": 20.74,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 16,
+      "paragraph": 10,
+      "text": "clothing,",
+      "startSeconds": 20.93,
+      "endSeconds": 21.3,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 17,
+      "paragraph": 10,
+      "text": "tools,",
+      "startSeconds": 21.49,
+      "endSeconds": 21.89,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 18,
+      "paragraph": 10,
+      "text": "and other goods across the Great Lakes of North America.",
+      "startSeconds": 22.14,
+      "endSeconds": 23.88,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 19,
+      "paragraph": 11,
+      "text": "For years,",
+      "startSeconds": 24.1,
+      "endSeconds": 24.55,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 20,
+      "paragraph": 11,
+      "text": "she travelled between remote trading posts,",
+      "startSeconds": 24.76,
+      "endSeconds": 26.3,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 21,
+      "paragraph": 11,
+      "text": "bringing supplies in and carrying valuable furs back.",
+      "startSeconds": 26.48,
+      "endSeconds": 28.57,
+      "measuredSpeechSpans": 2
+    },
+    {
+      "id": 22,
+      "paragraph": 12,
+      "text": "But in 1812,",
+      "startSeconds": 28.87,
+      "endSeconds": 29.82,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 23,
+      "paragraph": 12,
+      "text": "war broke out between Britain and the United States.",
+      "startSeconds": 30.02,
+      "endSeconds": 32.01,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 24,
+      "paragraph": 13,
+      "text": "And suddenly,",
+      "startSeconds": 32.32,
+      "endSeconds": 32.89,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 25,
+      "paragraph": 13,
+      "text": "an ordinary trading ship became extremely important.",
+      "startSeconds": 33.19,
+      "endSeconds": 35.31,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 26,
+      "paragraph": 14,
+      "text": "The British began using the Nancy as a supply vessel,",
+      "startSeconds": 35.62,
+      "endSeconds": 37.76,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 27,
+      "paragraph": 14,
+      "text": "transporting food and military equipment to isolated forts.",
+      "startSeconds": 37.98,
+      "endSeconds": 40.62,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 28,
+      "paragraph": 15,
+      "text": "By 1814,",
+      "startSeconds": 40.88,
+      "endSeconds": 41.73,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 29,
+      "paragraph": 15,
+      "text": "she was one of the last British vessels operating in the upper Great Lakes.",
+      "startSeconds": 41.94,
+      "endSeconds": 44.58,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 30,
+      "paragraph": 16,
+      "text": "And the Americans knew it.",
+      "startSeconds": 44.85,
+      "endSeconds": 45.9,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 31,
+      "paragraph": 17,
+      "text": "In August 1814,",
+      "startSeconds": 46.13,
+      "endSeconds": 47.36,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 32,
+      "paragraph": 17,
+      "text": "three American ships arrived near the mouth of the Nottawasaga River.",
+      "startSeconds": 47.61,
+      "endSeconds": 50.22,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 33,
+      "paragraph": 18,
+      "text": "They were searching for the Nancy.",
+      "startSeconds": 50.48,
+      "endSeconds": 51.48,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 34,
+      "paragraph": 19,
+      "text": "But her commander,",
+      "startSeconds": 51.84,
+      "endSeconds": 52.61,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 35,
+      "paragraph": 19,
+      "text": "Lieutenant Miller Worsley,",
+      "startSeconds": 52.93,
+      "endSeconds": 53.92,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 36,
+      "paragraph": 19,
+      "text": "had hidden the ship several kilometres upriver,",
+      "startSeconds": 54.21,
+      "endSeconds": 55.92,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 37,
+      "paragraph": 19,
+      "text": "near a small wooden blockhouse.",
+      "startSeconds": 56.2,
+      "endSeconds": 57.41,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 38,
+      "paragraph": 20,
+      "text": "Unfortunately,",
+      "startSeconds": 57.65,
+      "endSeconds": 58.28,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 39,
+      "paragraph": 20,
+      "text": "the Americans eventually discovered her position.",
+      "startSeconds": 58.47,
+      "endSeconds": 60.19,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 40,
+      "paragraph": 21,
+      "text": "And they weren't arriving for a friendly visit.",
+      "startSeconds": 60.36,
+      "endSeconds": 61.93,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 41,
+      "paragraph": 22,
+      "text": "Three heavily armed ships brought hundreds of soldiers and overwhelming firepower.",
+      "startSeconds": 62.15,
+      "endSeconds": 65.33,
+      "measuredSpeechSpans": 2
+    },
+    {
+      "id": 42,
+      "paragraph": 23,
+      "text": "Worsley's force was dramatically outnumbered.",
+      "startSeconds": 65.6,
+      "endSeconds": 67.33,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 43,
+      "paragraph": 24,
+      "text": "For several hours,",
+      "startSeconds": 67.6,
+      "endSeconds": 68.27,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 44,
+      "paragraph": 24,
+      "text": "the defenders fought back.",
+      "startSeconds": 68.46,
+      "endSeconds": 69.29,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 45,
+      "paragraph": 25,
+      "text": "But the American bombardment continued.",
+      "startSeconds": 69.46,
+      "endSeconds": 70.9,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 46,
+      "paragraph": 26,
+      "text": "Then,",
+      "startSeconds": 71.13,
+      "endSeconds": 71.41,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 47,
+      "paragraph": 26,
+      "text": "a shell struck the British position.",
+      "startSeconds": 71.66,
+      "endSeconds": 72.93,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 48,
+      "paragraph": 27,
+      "text": "The blockhouse exploded into flames,",
+      "startSeconds": 73.27,
+      "endSeconds": 74.85,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 49,
+      "paragraph": 27,
+      "text": "and the fire spread to the Nancy.",
+      "startSeconds": 75.1,
+      "endSeconds": 76.39,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 50,
+      "paragraph": 28,
+      "text": "The ship was burning.",
+      "startSeconds": 76.61,
+      "endSeconds": 77.28,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 51,
+      "paragraph": 29,
+      "text": "And Worsley faced a terrible choice.",
+      "startSeconds": 77.5,
+      "endSeconds": 78.91,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 52,
+      "paragraph": 30,
+      "text": "Let the Americans capture the Nancy…",
+      "startSeconds": 79.21,
+      "endSeconds": 80.61,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 53,
+      "paragraph": 31,
+      "text": "Or destroy her himself.",
+      "startSeconds": 80.9,
+      "endSeconds": 81.89,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 54,
+      "paragraph": 32,
+      "text": "He chose to destroy the ship.",
+      "startSeconds": 82.24,
+      "endSeconds": 83.21,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 55,
+      "paragraph": 33,
+      "text": "The wooden schooner burned down to the waterline and sank into the river.",
+      "startSeconds": 83.46,
+      "endSeconds": 85.93,
+      "measuredSpeechSpans": 2
+    },
+    {
+      "id": 56,
+      "paragraph": 34,
+      "text": "The Americans had won the immediate battle.",
+      "startSeconds": 86.16,
+      "endSeconds": 87.63,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 57,
+      "paragraph": 35,
+      "text": "But they hadn't captured the Nancy.",
+      "startSeconds": 87.83,
+      "endSeconds": 89.15,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 58,
+      "paragraph": 36,
+      "text": "And they hadn't caught her surviving crew.",
+      "startSeconds": 89.36,
+      "endSeconds": 90.75,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 59,
+      "paragraph": 37,
+      "text": "Now here's where the story gets even stranger.",
+      "startSeconds": 91.02,
+      "endSeconds": 92.6,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 60,
+      "paragraph": 38,
+      "text": "Worsley and his surviving men escaped through the surrounding wilderness.",
+      "startSeconds": 92.91,
+      "endSeconds": 95.32,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 61,
+      "paragraph": 39,
+      "text": "Their destination was Fort Mackinac,",
+      "startSeconds": 95.61,
+      "endSeconds": 96.95,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 62,
+      "paragraph": 39,
+      "text": "hundreds of kilometres away.",
+      "startSeconds": 97.22,
+      "endSeconds": 98.23,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 63,
+      "paragraph": 40,
+      "text": "They travelled by small boats,",
+      "startSeconds": 98.49,
+      "endSeconds": 99.6,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 64,
+      "paragraph": 40,
+      "text": "paddling and rowing across the waterways while American ships were still searching for them.",
+      "startSeconds": 99.86,
+      "endSeconds": 103.04,
+      "measuredSpeechSpans": 2
+    },
+    {
+      "id": 65,
+      "paragraph": 41,
+      "text": "And they made it.",
+      "startSeconds": 103.25,
+      "endSeconds": 104.03,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 66,
+      "paragraph": 42,
+      "text": "But Worsley wasn't finished.",
+      "startSeconds": 104.24,
+      "endSeconds": 105.18,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 67,
+      "paragraph": 43,
+      "text": "A few days later,",
+      "startSeconds": 105.43,
+      "endSeconds": 106.09,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 68,
+      "paragraph": 43,
+      "text": "he led a surprise attack against the very American ships that had helped destroy his own vessel.",
+      "startSeconds": 106.29,
+      "endSeconds": 109.35,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 69,
+      "paragraph": 44,
+      "text": "First,",
+      "startSeconds": 109.58,
+      "endSeconds": 109.81,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 70,
+      "paragraph": 44,
+      "text": "his men captured the Tigress.",
+      "startSeconds": 110.07,
+      "endSeconds": 111.18,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 71,
+      "paragraph": 45,
+      "text": "Then they managed to seize the Scorpion as well.",
+      "startSeconds": 111.42,
+      "endSeconds": 113.16,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 72,
+      "paragraph": 46,
+      "text": "Two enemy ships.",
+      "startSeconds": 113.4,
+      "endSeconds": 114.09,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 73,
+      "paragraph": 47,
+      "text": "Captured by the crew of a ship that had already been destroyed.",
+      "startSeconds": 114.44,
+      "endSeconds": 116.53,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 74,
+      "paragraph": 48,
+      "text": "Meanwhile,",
+      "startSeconds": 116.7,
+      "endSeconds": 117.12,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 75,
+      "paragraph": 48,
+      "text": "back at the Nottawasaga River,",
+      "startSeconds": 117.39,
+      "endSeconds": 118.45,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 76,
+      "paragraph": 48,
+      "text": "the Nancy was disappearing.",
+      "startSeconds": 118.72,
+      "endSeconds": 119.68,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 77,
+      "paragraph": 49,
+      "text": "Her charred wooden hull lay beneath the water.",
+      "startSeconds": 119.88,
+      "endSeconds": 121.5,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 78,
+      "paragraph": 50,
+      "text": "The currents carried sand and silt around it.",
+      "startSeconds": 121.69,
+      "endSeconds": 123.36,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 79,
+      "paragraph": 51,
+      "text": "Year after year,",
+      "startSeconds": 123.62,
+      "endSeconds": 124.27,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 80,
+      "paragraph": 51,
+      "text": "more sediment accumulated.",
+      "startSeconds": 124.55,
+      "endSeconds": 125.49,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 81,
+      "paragraph": 52,
+      "text": "The wreck became buried.",
+      "startSeconds": 125.71,
+      "endSeconds": 126.54,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 82,
+      "paragraph": 53,
+      "text": "And gradually,",
+      "startSeconds": 126.84,
+      "endSeconds": 127.35,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 83,
+      "paragraph": 53,
+      "text": "an island formed above it.",
+      "startSeconds": 127.56,
+      "endSeconds": 128.49,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 84,
+      "paragraph": 54,
+      "text": "The ship had quite literally become part of the land.",
+      "startSeconds": 128.7,
+      "endSeconds": 130.43,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 85,
+      "paragraph": 55,
+      "text": "More than a century passed.",
+      "startSeconds": 130.66,
+      "endSeconds": 131.62,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 86,
+      "paragraph": 56,
+      "text": "The island remained.",
+      "startSeconds": 131.85,
+      "endSeconds": 132.54,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 87,
+      "paragraph": 57,
+      "text": "But the ship beneath it was almost forgotten.",
+      "startSeconds": 132.77,
+      "endSeconds": 134.21,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 88,
+      "paragraph": 58,
+      "text": "Then,",
+      "startSeconds": 134.54,
+      "endSeconds": 134.78,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 89,
+      "paragraph": 58,
+      "text": "in 1911,",
+      "startSeconds": 134.99,
+      "endSeconds": 135.66,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 90,
+      "paragraph": 58,
+      "text": "a local marine enthusiast named C. J. H. Snider located the remains beneath the water.",
+      "startSeconds": 135.99,
+      "endSeconds": 140.39,
+      "measuredSpeechSpans": 3
+    },
+    {
+      "id": 91,
+      "paragraph": 59,
+      "text": "Interest in the wreck grew,",
+      "startSeconds": 140.62,
+      "endSeconds": 141.57,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 92,
+      "paragraph": 59,
+      "text": "and in the 1920s,",
+      "startSeconds": 141.8,
+      "endSeconds": 142.78,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 93,
+      "paragraph": 59,
+      "text": "efforts began to uncover it.",
+      "startSeconds": 143.03,
+      "endSeconds": 144.03,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 94,
+      "paragraph": 60,
+      "text": "In 1925,",
+      "startSeconds": 144.28,
+      "endSeconds": 145.25,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 95,
+      "paragraph": 60,
+      "text": "the remains were rediscovered.",
+      "startSeconds": 145.52,
+      "endSeconds": 146.53,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 96,
+      "paragraph": 61,
+      "text": "And three years later,",
+      "startSeconds": 146.79,
+      "endSeconds": 147.56,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 97,
+      "paragraph": 61,
+      "text": "the historic wooden hull was raised and placed on the island.",
+      "startSeconds": 147.74,
+      "endSeconds": 149.1,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 98,
+      "paragraph": 62,
+      "text": "On August 14,",
+      "startSeconds": 149.39,
+      "endSeconds": 150.22,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 99,
+      "paragraph": 62,
+      "text": "1928,",
+      "startSeconds": 150.51,
+      "endSeconds": 152.23,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 100,
+      "paragraph": 62,
+      "text": "exactly 114 years after the battle,",
+      "startSeconds": 152.51,
+      "endSeconds": 154.43,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 101,
+      "paragraph": 62,
+      "text": "the Nancy Island Museum officially opened.",
+      "startSeconds": 154.69,
+      "endSeconds": 156.39,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 102,
+      "paragraph": 63,
+      "text": "Today,",
+      "startSeconds": 156.64,
+      "endSeconds": 156.95,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 103,
+      "paragraph": 63,
+      "text": "the island is a historic site in Wasaga Beach,",
+      "startSeconds": 157.12,
+      "endSeconds": 158.98,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 104,
+      "paragraph": 63,
+      "text": "Ontario.",
+      "startSeconds": 159.1,
+      "endSeconds": 159.54,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 105,
+      "paragraph": 64,
+      "text": "And the remains of the Nancy are preserved there,",
+      "startSeconds": 159.82,
+      "endSeconds": 161.44,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 106,
+      "paragraph": 64,
+      "text": "protected as a reminder of a remarkable chapter in the War of 1812.",
+      "startSeconds": 161.73,
+      "endSeconds": 165.47,
+      "measuredSpeechSpans": 2
+    },
+    {
+      "id": 107,
+      "paragraph": 65,
+      "text": "A trading ship became a wartime supply vessel.",
+      "startSeconds": 165.77,
+      "endSeconds": 167.4,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 108,
+      "paragraph": 66,
+      "text": "It was burned in battle.",
+      "startSeconds": 167.62,
+      "endSeconds": 168.42,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 109,
+      "paragraph": 67,
+      "text": "Buried beneath a river.",
+      "startSeconds": 168.67,
+      "endSeconds": 169.41,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 110,
+      "paragraph": 68,
+      "text": "And an island slowly formed above it.",
+      "startSeconds": 169.69,
+      "endSeconds": 171.11,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 111,
+      "paragraph": 69,
+      "text": "Sometimes,",
+      "startSeconds": 171.41,
+      "endSeconds": 171.84,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 112,
+      "paragraph": 69,
+      "text": "a ship's final destination isn't the bottom of the ocean.",
+      "startSeconds": 172.04,
+      "endSeconds": 173.99,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 113,
+      "paragraph": 70,
+      "text": "Sometimes…",
+      "startSeconds": 174.26,
+      "endSeconds": 174.72,
+      "measuredSpeechSpans": 1
+    },
+    {
+      "id": 114,
+      "paragraph": 71,
+      "text": "It's becoming part of the land itself.",
+      "startSeconds": 175.04,
+      "endSeconds": 176.32,
+      "measuredSpeechSpans": 1
+    }
+  ],
   "cues": [
     {
       "id": "c001",
-      "startFrame": 0,
-      "endFrame": 23,
+      "startFrame": 3,
+      "endFrame": 16,
       "text": "A ship was",
       "paragraphs": [
         1
@@ -26,8 +950,8 @@
     },
     {
       "id": "c002",
-      "startFrame": 23,
-      "endFrame": 59,
+      "startFrame": 16,
+      "endFrame": 43,
       "text": "attacked, burned,",
       "paragraphs": [
         1
@@ -35,8 +959,8 @@
     },
     {
       "id": "c003",
-      "startFrame": 59,
-      "endFrame": 82,
+      "startFrame": 49,
+      "endFrame": 60,
       "text": "and sunk in",
       "paragraphs": [
         1
@@ -44,8 +968,8 @@
     },
     {
       "id": "c004",
-      "startFrame": 82,
-      "endFrame": 99,
+      "startFrame": 60,
+      "endFrame": 71,
       "text": "a river.",
       "paragraphs": [
         1
@@ -53,8 +977,8 @@
     },
     {
       "id": "c005",
-      "startFrame": 99,
-      "endFrame": 117,
+      "startFrame": 77,
+      "endFrame": 86,
       "text": "For more than",
       "paragraphs": [
         2
@@ -62,8 +986,8 @@
     },
     {
       "id": "c006",
-      "startFrame": 117,
-      "endFrame": 138,
+      "startFrame": 86,
+      "endFrame": 98,
       "text": "a century,",
       "paragraphs": [
         2
@@ -71,8 +995,8 @@
     },
     {
       "id": "c007",
-      "startFrame": 138,
-      "endFrame": 149,
+      "startFrame": 104,
+      "endFrame": 118,
       "text": "nobody could",
       "paragraphs": [
         2
@@ -80,8 +1004,8 @@
     },
     {
       "id": "c008",
-      "startFrame": 149,
-      "endFrame": 160,
+      "startFrame": 118,
+      "endFrame": 127,
       "text": "see it.",
       "paragraphs": [
         2
@@ -89,8 +1013,8 @@
     },
     {
       "id": "c009",
-      "startFrame": 160,
-      "endFrame": 180,
+      "startFrame": 133,
+      "endFrame": 152,
       "text": "But something strange",
       "paragraphs": [
         3
@@ -98,8 +1022,8 @@
     },
     {
       "id": "c010",
-      "startFrame": 180,
-      "endFrame": 209,
+      "startFrame": 152,
+      "endFrame": 172,
       "text": "happened while it",
       "paragraphs": [
         3
@@ -107,8 +1031,8 @@
     },
     {
       "id": "c011",
-      "startFrame": 209,
-      "endFrame": 230,
+      "startFrame": 172,
+      "endFrame": 194,
       "text": "was lying underwater…",
       "paragraphs": [
         3
@@ -116,8 +1040,8 @@
     },
     {
       "id": "c012",
-      "startFrame": 230,
-      "endFrame": 248,
+      "startFrame": 200,
+      "endFrame": 221,
       "text": "The river slowly",
       "paragraphs": [
         4
@@ -125,8 +1049,8 @@
     },
     {
       "id": "c013",
-      "startFrame": 248,
-      "endFrame": 274,
+      "startFrame": 221,
+      "endFrame": 245,
       "text": "buried it beneath",
       "paragraphs": [
         4
@@ -134,8 +1058,8 @@
     },
     {
       "id": "c014",
-      "startFrame": 274,
-      "endFrame": 291,
+      "startFrame": 245,
+      "endFrame": 262,
       "text": "sand and mud.",
       "paragraphs": [
         4
@@ -143,8 +1067,8 @@
     },
     {
       "id": "c015",
-      "startFrame": 291,
-      "endFrame": 317,
+      "startFrame": 269,
+      "endFrame": 286,
       "text": "And eventually,",
       "paragraphs": [
         5
@@ -152,8 +1076,8 @@
     },
     {
       "id": "c016",
-      "startFrame": 317,
-      "endFrame": 349,
+      "startFrame": 292,
+      "endFrame": 309,
       "text": "an island formed",
       "paragraphs": [
         5
@@ -161,8 +1085,8 @@
     },
     {
       "id": "c017",
-      "startFrame": 349,
-      "endFrame": 366,
+      "startFrame": 309,
+      "endFrame": 321,
       "text": "right over",
       "paragraphs": [
         5
@@ -170,8 +1094,8 @@
     },
     {
       "id": "c018",
-      "startFrame": 366,
-      "endFrame": 387,
+      "startFrame": 321,
+      "endFrame": 333,
       "text": "the wreck.",
       "paragraphs": [
         5
@@ -179,8 +1103,8 @@
     },
     {
       "id": "c019",
-      "startFrame": 387,
-      "endFrame": 410,
+      "startFrame": 339,
+      "endFrame": 353,
       "text": "This isn't a",
       "paragraphs": [
         6
@@ -188,8 +1112,8 @@
     },
     {
       "id": "c020",
-      "startFrame": 410,
-      "endFrame": 444,
+      "startFrame": 353,
+      "endFrame": 382,
       "text": "fictional pirate story.",
       "paragraphs": [
         6
@@ -197,8 +1121,8 @@
     },
     {
       "id": "c021",
-      "startFrame": 444,
-      "endFrame": 469,
+      "startFrame": 390,
+      "endFrame": 406,
       "text": "It's the story",
       "paragraphs": [
         7
@@ -206,8 +1130,8 @@
     },
     {
       "id": "c022",
-      "startFrame": 469,
-      "endFrame": 494,
+      "startFrame": 406,
+      "endFrame": 418,
       "text": "of a real",
       "paragraphs": [
         7
@@ -215,8 +1139,8 @@
     },
     {
       "id": "c023",
-      "startFrame": 494,
-      "endFrame": 509,
+      "startFrame": 418,
+      "endFrame": 431,
       "text": "ship called",
       "paragraphs": [
         7
@@ -224,8 +1148,8 @@
     },
     {
       "id": "c024",
-      "startFrame": 509,
-      "endFrame": 524,
+      "startFrame": 431,
+      "endFrame": 443,
       "text": "the Nancy.",
       "paragraphs": [
         7
@@ -233,8 +1157,8 @@
     },
     {
       "id": "c025",
-      "startFrame": 524,
-      "endFrame": 547,
+      "startFrame": 450,
+      "endFrame": 483,
       "text": "Back in 1789,",
       "paragraphs": [
         8
@@ -242,8 +1166,8 @@
     },
     {
       "id": "c026",
-      "startFrame": 547,
-      "endFrame": 574,
+      "startFrame": 490,
+      "endFrame": 506,
       "text": "the Nancy was",
       "paragraphs": [
         8
@@ -251,8 +1175,8 @@
     },
     {
       "id": "c027",
-      "startFrame": 574,
-      "endFrame": 596,
+      "startFrame": 506,
+      "endFrame": 524,
       "text": "built in Detroit.",
       "paragraphs": [
         8
@@ -260,8 +1184,8 @@
     },
     {
       "id": "c028",
-      "startFrame": 596,
-      "endFrame": 623,
+      "startFrame": 530,
+      "endFrame": 552,
       "text": "She wasn't originally",
       "paragraphs": [
         9
@@ -269,8 +1193,8 @@
     },
     {
       "id": "c029",
-      "startFrame": 623,
-      "endFrame": 640,
+      "startFrame": 552,
+      "endFrame": 565,
       "text": "a warship.",
       "paragraphs": [
         9
@@ -278,8 +1202,8 @@
     },
     {
       "id": "c030",
-      "startFrame": 640,
-      "endFrame": 666,
+      "startFrame": 569,
+      "endFrame": 580,
       "text": "She was a",
       "paragraphs": [
         10
@@ -287,8 +1211,8 @@
     },
     {
       "id": "c031",
-      "startFrame": 666,
-      "endFrame": 682,
+      "startFrame": 580,
+      "endFrame": 594,
       "text": "trading vessel,",
       "paragraphs": [
         10
@@ -296,8 +1220,8 @@
     },
     {
       "id": "c032",
-      "startFrame": 682,
-      "endFrame": 699,
+      "startFrame": 600,
+      "endFrame": 623,
       "text": "carrying supplies,",
       "paragraphs": [
         10
@@ -305,8 +1229,8 @@
     },
     {
       "id": "c033",
-      "startFrame": 699,
-      "endFrame": 713,
+      "startFrame": 628,
+      "endFrame": 658,
       "text": "clothing, tools,",
       "paragraphs": [
         10
@@ -314,8 +1238,8 @@
     },
     {
       "id": "c034",
-      "startFrame": 713,
-      "endFrame": 737,
+      "startFrame": 664,
+      "endFrame": 677,
       "text": "and other goods",
       "paragraphs": [
         10
@@ -323,8 +1247,8 @@
     },
     {
       "id": "c035",
-      "startFrame": 737,
-      "endFrame": 760,
+      "startFrame": 677,
+      "endFrame": 691,
       "text": "across the Great",
       "paragraphs": [
         10
@@ -332,8 +1256,8 @@
     },
     {
       "id": "c036",
-      "startFrame": 760,
-      "endFrame": 771,
+      "startFrame": 691,
+      "endFrame": 701,
       "text": "Lakes of",
       "paragraphs": [
         10
@@ -341,8 +1265,8 @@
     },
     {
       "id": "c037",
-      "startFrame": 771,
-      "endFrame": 794,
+      "startFrame": 701,
+      "endFrame": 717,
       "text": "North America.",
       "paragraphs": [
         10
@@ -350,8 +1274,8 @@
     },
     {
       "id": "c038",
-      "startFrame": 794,
-      "endFrame": 805,
+      "startFrame": 723,
+      "endFrame": 737,
       "text": "For years,",
       "paragraphs": [
         11
@@ -359,8 +1283,8 @@
     },
     {
       "id": "c039",
-      "startFrame": 805,
-      "endFrame": 838,
+      "startFrame": 743,
+      "endFrame": 766,
       "text": "she travelled between",
       "paragraphs": [
         11
@@ -368,8 +1292,8 @@
     },
     {
       "id": "c040",
-      "startFrame": 838,
-      "endFrame": 871,
+      "startFrame": 766,
+      "endFrame": 790,
       "text": "remote trading posts,",
       "paragraphs": [
         11
@@ -377,8 +1301,8 @@
     },
     {
       "id": "c041",
-      "startFrame": 871,
-      "endFrame": 894,
+      "startFrame": 794,
+      "endFrame": 821,
       "text": "bringing supplies in",
       "paragraphs": [
         11
@@ -386,8 +1310,8 @@
     },
     {
       "id": "c042",
-      "startFrame": 894,
-      "endFrame": 927,
+      "startFrame": 821,
+      "endFrame": 846,
       "text": "and carrying valuable",
       "paragraphs": [
         11
@@ -395,8 +1319,8 @@
     },
     {
       "id": "c043",
-      "startFrame": 927,
-      "endFrame": 936,
+      "startFrame": 846,
+      "endFrame": 858,
       "text": "furs back.",
       "paragraphs": [
         11
@@ -404,8 +1328,8 @@
     },
     {
       "id": "c044",
-      "startFrame": 936,
-      "endFrame": 952,
+      "startFrame": 866,
+      "endFrame": 896,
       "text": "But in 1812,",
       "paragraphs": [
         12
@@ -413,8 +1337,8 @@
     },
     {
       "id": "c045",
-      "startFrame": 952,
-      "endFrame": 976,
+      "startFrame": 901,
+      "endFrame": 914,
       "text": "war broke out",
       "paragraphs": [
         12
@@ -422,8 +1346,8 @@
     },
     {
       "id": "c046",
-      "startFrame": 976,
-      "endFrame": 1003,
+      "startFrame": 914,
+      "endFrame": 935,
       "text": "between Britain and",
       "paragraphs": [
         12
@@ -431,8 +1355,8 @@
     },
     {
       "id": "c047",
-      "startFrame": 1003,
-      "endFrame": 1026,
+      "startFrame": 935,
+      "endFrame": 961,
       "text": "the United States.",
       "paragraphs": [
         12
@@ -440,8 +1364,8 @@
     },
     {
       "id": "c048",
-      "startFrame": 1026,
-      "endFrame": 1045,
+      "startFrame": 970,
+      "endFrame": 988,
       "text": "And suddenly,",
       "paragraphs": [
         13
@@ -449,8 +1373,8 @@
     },
     {
       "id": "c049",
-      "startFrame": 1045,
-      "endFrame": 1081,
+      "startFrame": 996,
+      "endFrame": 1021,
       "text": "an ordinary trading",
       "paragraphs": [
         13
@@ -458,8 +1382,8 @@
     },
     {
       "id": "c050",
-      "startFrame": 1081,
-      "endFrame": 1093,
+      "startFrame": 1021,
+      "endFrame": 1034,
       "text": "ship became",
       "paragraphs": [
         13
@@ -467,8 +1391,8 @@
     },
     {
       "id": "c051",
-      "startFrame": 1093,
-      "endFrame": 1118,
+      "startFrame": 1034,
+      "endFrame": 1060,
       "text": "extremely important.",
       "paragraphs": [
         13
@@ -476,8 +1400,8 @@
     },
     {
       "id": "c052",
-      "startFrame": 1118,
-      "endFrame": 1140,
+      "startFrame": 1069,
+      "endFrame": 1089,
       "text": "The British began",
       "paragraphs": [
         14
@@ -485,26 +1409,26 @@
     },
     {
       "id": "c053",
-      "startFrame": 1140,
-      "endFrame": 1155,
-      "text": "using the",
+      "startFrame": 1089,
+      "endFrame": 1108,
+      "text": "using the Nancy",
       "paragraphs": [
         14
       ]
     },
     {
       "id": "c054",
-      "startFrame": 1155,
-      "endFrame": 1169,
-      "text": "Nancy as a",
+      "startFrame": 1108,
+      "endFrame": 1117,
+      "text": "as a",
       "paragraphs": [
         14
       ]
     },
     {
       "id": "c055",
-      "startFrame": 1169,
-      "endFrame": 1184,
+      "startFrame": 1117,
+      "endFrame": 1134,
       "text": "supply vessel,",
       "paragraphs": [
         14
@@ -512,8 +1436,8 @@
     },
     {
       "id": "c056",
-      "startFrame": 1184,
-      "endFrame": 1203,
+      "startFrame": 1139,
+      "endFrame": 1162,
       "text": "transporting food and",
       "paragraphs": [
         14
@@ -521,8 +1445,8 @@
     },
     {
       "id": "c057",
-      "startFrame": 1203,
-      "endFrame": 1234,
+      "startFrame": 1162,
+      "endFrame": 1196,
       "text": "military equipment to",
       "paragraphs": [
         14
@@ -530,8 +1454,8 @@
     },
     {
       "id": "c058",
-      "startFrame": 1234,
-      "endFrame": 1252,
+      "startFrame": 1196,
+      "endFrame": 1220,
       "text": "isolated forts.",
       "paragraphs": [
         14
@@ -539,8 +1463,8 @@
     },
     {
       "id": "c059",
-      "startFrame": 1252,
-      "endFrame": 1270,
+      "startFrame": 1226,
+      "endFrame": 1253,
       "text": "By 1814,",
       "paragraphs": [
         15
@@ -548,8 +1472,8 @@
     },
     {
       "id": "c060",
-      "startFrame": 1270,
-      "endFrame": 1289,
+      "startFrame": 1258,
+      "endFrame": 1269,
       "text": "she was one",
       "paragraphs": [
         15
@@ -557,8 +1481,8 @@
     },
     {
       "id": "c061",
-      "startFrame": 1289,
-      "endFrame": 1303,
+      "startFrame": 1269,
+      "endFrame": 1281,
       "text": "of the last",
       "paragraphs": [
         15
@@ -566,8 +1490,8 @@
     },
     {
       "id": "c062",
-      "startFrame": 1303,
-      "endFrame": 1337,
+      "startFrame": 1281,
+      "endFrame": 1310,
       "text": "British vessels operating",
       "paragraphs": [
         15
@@ -575,8 +1499,8 @@
     },
     {
       "id": "c063",
-      "startFrame": 1337,
-      "endFrame": 1362,
+      "startFrame": 1310,
+      "endFrame": 1325,
       "text": "in the upper",
       "paragraphs": [
         15
@@ -584,8 +1508,8 @@
     },
     {
       "id": "c064",
-      "startFrame": 1362,
-      "endFrame": 1379,
+      "startFrame": 1325,
+      "endFrame": 1338,
       "text": "Great Lakes.",
       "paragraphs": [
         15
@@ -593,8 +1517,8 @@
     },
     {
       "id": "c065",
-      "startFrame": 1379,
-      "endFrame": 1409,
+      "startFrame": 1346,
+      "endFrame": 1368,
       "text": "And the Americans",
       "paragraphs": [
         16
@@ -602,8 +1526,8 @@
     },
     {
       "id": "c066",
-      "startFrame": 1409,
-      "endFrame": 1423,
+      "startFrame": 1368,
+      "endFrame": 1378,
       "text": "knew it.",
       "paragraphs": [
         16
@@ -611,8 +1535,8 @@
     },
     {
       "id": "c067",
-      "startFrame": 1423,
-      "endFrame": 1446,
+      "startFrame": 1384,
+      "endFrame": 1422,
       "text": "In August 1814,",
       "paragraphs": [
         17
@@ -620,8 +1544,8 @@
     },
     {
       "id": "c068",
-      "startFrame": 1446,
-      "endFrame": 1469,
+      "startFrame": 1428,
+      "endFrame": 1450,
       "text": "three American ships",
       "paragraphs": [
         17
@@ -629,8 +1553,8 @@
     },
     {
       "id": "c069",
-      "startFrame": 1469,
-      "endFrame": 1488,
+      "startFrame": 1450,
+      "endFrame": 1470,
       "text": "arrived near the",
       "paragraphs": [
         17
@@ -638,8 +1562,8 @@
     },
     {
       "id": "c070",
-      "startFrame": 1488,
-      "endFrame": 1503,
+      "startFrame": 1470,
+      "endFrame": 1483,
       "text": "mouth of the",
       "paragraphs": [
         17
@@ -647,8 +1571,8 @@
     },
     {
       "id": "c071",
-      "startFrame": 1503,
-      "endFrame": 1531,
+      "startFrame": 1483,
+      "endFrame": 1508,
       "text": "Nottawasaga River.",
       "paragraphs": [
         17
@@ -656,8 +1580,8 @@
     },
     {
       "id": "c072",
-      "startFrame": 1531,
-      "endFrame": 1560,
+      "startFrame": 1514,
+      "endFrame": 1529,
       "text": "They were searching",
       "paragraphs": [
         18
@@ -665,8 +1589,8 @@
     },
     {
       "id": "c073",
-      "startFrame": 1560,
-      "endFrame": 1582,
+      "startFrame": 1529,
+      "endFrame": 1545,
       "text": "for the Nancy.",
       "paragraphs": [
         18
@@ -674,8 +1598,8 @@
     },
     {
       "id": "c074",
-      "startFrame": 1582,
-      "endFrame": 1607,
+      "startFrame": 1555,
+      "endFrame": 1579,
       "text": "But her commander,",
       "paragraphs": [
         19
@@ -683,8 +1607,8 @@
     },
     {
       "id": "c075",
-      "startFrame": 1607,
-      "endFrame": 1637,
+      "startFrame": 1588,
+      "endFrame": 1619,
       "text": "Lieutenant Miller Worsley,",
       "paragraphs": [
         19
@@ -692,8 +1616,8 @@
     },
     {
       "id": "c076",
-      "startFrame": 1637,
-      "endFrame": 1653,
+      "startFrame": 1626,
+      "endFrame": 1642,
       "text": "had hidden the",
       "paragraphs": [
         19
@@ -701,8 +1625,8 @@
     },
     {
       "id": "c077",
-      "startFrame": 1653,
-      "endFrame": 1666,
+      "startFrame": 1642,
+      "endFrame": 1655,
       "text": "ship several",
       "paragraphs": [
         19
@@ -710,8 +1634,8 @@
     },
     {
       "id": "c078",
-      "startFrame": 1666,
-      "endFrame": 1695,
+      "startFrame": 1655,
+      "endFrame": 1679,
       "text": "kilometres upriver,",
       "paragraphs": [
         19
@@ -719,8 +1643,8 @@
     },
     {
       "id": "c079",
-      "startFrame": 1695,
-      "endFrame": 1709,
+      "startFrame": 1686,
+      "endFrame": 1702,
       "text": "near a small",
       "paragraphs": [
         19
@@ -728,8 +1652,8 @@
     },
     {
       "id": "c080",
-      "startFrame": 1709,
-      "endFrame": 1727,
+      "startFrame": 1702,
+      "endFrame": 1723,
       "text": "wooden blockhouse.",
       "paragraphs": [
         19
@@ -737,8 +1661,8 @@
     },
     {
       "id": "c081",
-      "startFrame": 1727,
-      "endFrame": 1764,
+      "startFrame": 1730,
+      "endFrame": 1770,
       "text": "Unfortunately, the Americans",
       "paragraphs": [
         20
@@ -746,8 +1670,8 @@
     },
     {
       "id": "c082",
-      "startFrame": 1764,
-      "endFrame": 1784,
+      "startFrame": 1770,
+      "endFrame": 1793,
       "text": "eventually discovered",
       "paragraphs": [
         20
@@ -755,8 +1679,8 @@
     },
     {
       "id": "c083",
-      "startFrame": 1784,
-      "endFrame": 1796,
+      "startFrame": 1793,
+      "endFrame": 1807,
       "text": "her position.",
       "paragraphs": [
         20
@@ -764,8 +1688,8 @@
     },
     {
       "id": "c084",
-      "startFrame": 1796,
-      "endFrame": 1818,
+      "startFrame": 1811,
+      "endFrame": 1825,
       "text": "And they weren't",
       "paragraphs": [
         21
@@ -773,8 +1697,8 @@
     },
     {
       "id": "c085",
-      "startFrame": 1818,
-      "endFrame": 1839,
+      "startFrame": 1825,
+      "endFrame": 1843,
       "text": "arriving for a",
       "paragraphs": [
         21
@@ -782,8 +1706,8 @@
     },
     {
       "id": "c086",
-      "startFrame": 1839,
-      "endFrame": 1861,
+      "startFrame": 1843,
+      "endFrame": 1859,
       "text": "friendly visit.",
       "paragraphs": [
         21
@@ -791,8 +1715,8 @@
     },
     {
       "id": "c087",
-      "startFrame": 1861,
-      "endFrame": 1880,
+      "startFrame": 1864,
+      "endFrame": 1886,
       "text": "Three heavily armed",
       "paragraphs": [
         22
@@ -800,8 +1724,8 @@
     },
     {
       "id": "c088",
-      "startFrame": 1880,
-      "endFrame": 1893,
+      "startFrame": 1886,
+      "endFrame": 1908,
       "text": "ships brought hundreds",
       "paragraphs": [
         22
@@ -809,8 +1733,8 @@
     },
     {
       "id": "c089",
-      "startFrame": 1893,
-      "endFrame": 1909,
+      "startFrame": 1908,
+      "endFrame": 1930,
       "text": "of soldiers and",
       "paragraphs": [
         22
@@ -818,8 +1742,8 @@
     },
     {
       "id": "c090",
-      "startFrame": 1909,
-      "endFrame": 1927,
+      "startFrame": 1930,
+      "endFrame": 1961,
       "text": "overwhelming firepower.",
       "paragraphs": [
         22
@@ -827,8 +1751,8 @@
     },
     {
       "id": "c091",
-      "startFrame": 1927,
-      "endFrame": 1949,
+      "startFrame": 1968,
+      "endFrame": 1986,
       "text": "Worsley's force was",
       "paragraphs": [
         23
@@ -836,8 +1760,8 @@
     },
     {
       "id": "c092",
-      "startFrame": 1949,
-      "endFrame": 1990,
+      "startFrame": 1986,
+      "endFrame": 2021,
       "text": "dramatically outnumbered.",
       "paragraphs": [
         23
@@ -845,8 +1769,8 @@
     },
     {
       "id": "c093",
-      "startFrame": 1990,
-      "endFrame": 2016,
+      "startFrame": 2028,
+      "endFrame": 2049,
       "text": "For several hours,",
       "paragraphs": [
         24
@@ -854,8 +1778,8 @@
     },
     {
       "id": "c094",
-      "startFrame": 2016,
-      "endFrame": 2037,
+      "startFrame": 2054,
+      "endFrame": 2069,
       "text": "the defenders",
       "paragraphs": [
         24
@@ -863,8 +1787,8 @@
     },
     {
       "id": "c095",
-      "startFrame": 2037,
-      "endFrame": 2049,
+      "startFrame": 2069,
+      "endFrame": 2080,
       "text": "fought back.",
       "paragraphs": [
         24
@@ -872,8 +1796,8 @@
     },
     {
       "id": "c096",
-      "startFrame": 2049,
-      "endFrame": 2067,
+      "startFrame": 2084,
+      "endFrame": 2105,
       "text": "But the American",
       "paragraphs": [
         25
@@ -881,8 +1805,8 @@
     },
     {
       "id": "c097",
-      "startFrame": 2067,
-      "endFrame": 2083,
+      "startFrame": 2105,
+      "endFrame": 2128,
       "text": "bombardment continued.",
       "paragraphs": [
         25
@@ -890,8 +1814,8 @@
     },
     {
       "id": "c098",
-      "startFrame": 2083,
-      "endFrame": 2105,
+      "startFrame": 2134,
+      "endFrame": 2159,
       "text": "Then, a shell",
       "paragraphs": [
         26
@@ -899,8 +1823,8 @@
     },
     {
       "id": "c099",
-      "startFrame": 2105,
-      "endFrame": 2114,
+      "startFrame": 2159,
+      "endFrame": 2168,
       "text": "struck the",
       "paragraphs": [
         26
@@ -908,8 +1832,8 @@
     },
     {
       "id": "c100",
-      "startFrame": 2114,
-      "endFrame": 2143,
+      "startFrame": 2168,
+      "endFrame": 2189,
       "text": "British position.",
       "paragraphs": [
         26
@@ -917,8 +1841,8 @@
     },
     {
       "id": "c101",
-      "startFrame": 2143,
-      "endFrame": 2175,
+      "startFrame": 2198,
+      "endFrame": 2227,
       "text": "The blockhouse exploded",
       "paragraphs": [
         27
@@ -926,8 +1850,8 @@
     },
     {
       "id": "c102",
-      "startFrame": 2175,
-      "endFrame": 2201,
+      "startFrame": 2227,
+      "endFrame": 2247,
       "text": "into flames,",
       "paragraphs": [
         27
@@ -935,8 +1859,8 @@
     },
     {
       "id": "c103",
-      "startFrame": 2201,
-      "endFrame": 2219,
+      "startFrame": 2253,
+      "endFrame": 2268,
       "text": "and the fire",
       "paragraphs": [
         27
@@ -944,8 +1868,8 @@
     },
     {
       "id": "c104",
-      "startFrame": 2219,
-      "endFrame": 2231,
+      "startFrame": 2268,
+      "endFrame": 2279,
       "text": "spread to",
       "paragraphs": [
         27
@@ -953,8 +1877,8 @@
     },
     {
       "id": "c105",
-      "startFrame": 2231,
-      "endFrame": 2246,
+      "startFrame": 2279,
+      "endFrame": 2293,
       "text": "the Nancy.",
       "paragraphs": [
         27
@@ -962,8 +1886,8 @@
     },
     {
       "id": "c106",
-      "startFrame": 2246,
-      "endFrame": 2260,
+      "startFrame": 2298,
+      "endFrame": 2307,
       "text": "The ship",
       "paragraphs": [
         28
@@ -971,8 +1895,8 @@
     },
     {
       "id": "c107",
-      "startFrame": 2260,
-      "endFrame": 2272,
+      "startFrame": 2307,
+      "endFrame": 2319,
       "text": "was burning.",
       "paragraphs": [
         28
@@ -980,8 +1904,8 @@
     },
     {
       "id": "c108",
-      "startFrame": 2272,
-      "endFrame": 2292,
+      "startFrame": 2325,
+      "endFrame": 2347,
       "text": "And Worsley faced",
       "paragraphs": [
         29
@@ -989,8 +1913,8 @@
     },
     {
       "id": "c109",
-      "startFrame": 2292,
-      "endFrame": 2320,
+      "startFrame": 2347,
+      "endFrame": 2368,
       "text": "a terrible choice.",
       "paragraphs": [
         29
@@ -998,8 +1922,8 @@
     },
     {
       "id": "c110",
-      "startFrame": 2320,
-      "endFrame": 2348,
+      "startFrame": 2376,
+      "endFrame": 2399,
       "text": "Let the Americans",
       "paragraphs": [
         30
@@ -1007,8 +1931,8 @@
     },
     {
       "id": "c111",
-      "startFrame": 2348,
-      "endFrame": 2368,
+      "startFrame": 2399,
+      "endFrame": 2419,
       "text": "capture the Nancy…",
       "paragraphs": [
         30
@@ -1016,8 +1940,8 @@
     },
     {
       "id": "c112",
-      "startFrame": 2368,
-      "endFrame": 2383,
+      "startFrame": 2427,
+      "endFrame": 2442,
       "text": "Or destroy",
       "paragraphs": [
         31
@@ -1025,8 +1949,8 @@
     },
     {
       "id": "c113",
-      "startFrame": 2383,
-      "endFrame": 2395,
+      "startFrame": 2442,
+      "endFrame": 2458,
       "text": "her himself.",
       "paragraphs": [
         31
@@ -1034,8 +1958,8 @@
     },
     {
       "id": "c114",
-      "startFrame": 2395,
-      "endFrame": 2427,
+      "startFrame": 2467,
+      "endFrame": 2481,
       "text": "He chose to",
       "paragraphs": [
         32
@@ -1043,8 +1967,8 @@
     },
     {
       "id": "c115",
-      "startFrame": 2427,
-      "endFrame": 2461,
+      "startFrame": 2481,
+      "endFrame": 2497,
       "text": "destroy the ship.",
       "paragraphs": [
         32
@@ -1052,8 +1976,8 @@
     },
     {
       "id": "c116",
-      "startFrame": 2461,
-      "endFrame": 2484,
+      "startFrame": 2504,
+      "endFrame": 2522,
       "text": "The wooden schooner",
       "paragraphs": [
         33
@@ -1061,8 +1985,8 @@
     },
     {
       "id": "c117",
-      "startFrame": 2484,
-      "endFrame": 2509,
+      "startFrame": 2522,
+      "endFrame": 2534,
       "text": "burned down to",
       "paragraphs": [
         33
@@ -1070,8 +1994,8 @@
     },
     {
       "id": "c118",
-      "startFrame": 2509,
-      "endFrame": 2529,
+      "startFrame": 2534,
+      "endFrame": 2556,
       "text": "the waterline and",
       "paragraphs": [
         33
@@ -1079,8 +2003,8 @@
     },
     {
       "id": "c119",
-      "startFrame": 2529,
-      "endFrame": 2541,
+      "startFrame": 2556,
+      "endFrame": 2567,
       "text": "sank into",
       "paragraphs": [
         33
@@ -1088,8 +2012,8 @@
     },
     {
       "id": "c120",
-      "startFrame": 2541,
-      "endFrame": 2551,
+      "startFrame": 2567,
+      "endFrame": 2579,
       "text": "the river.",
       "paragraphs": [
         33
@@ -1097,26 +2021,26 @@
     },
     {
       "id": "c121",
-      "startFrame": 2551,
-      "endFrame": 2561,
-      "text": "The Americans",
+      "startFrame": 2585,
+      "endFrame": 2604,
+      "text": "The Americans had",
       "paragraphs": [
         34
       ]
     },
     {
       "id": "c122",
-      "startFrame": 2561,
-      "endFrame": 2570,
-      "text": "had won the",
+      "startFrame": 2604,
+      "endFrame": 2612,
+      "text": "won the",
       "paragraphs": [
         34
       ]
     },
     {
       "id": "c123",
-      "startFrame": 2570,
-      "endFrame": 2584,
+      "startFrame": 2612,
+      "endFrame": 2630,
       "text": "immediate battle.",
       "paragraphs": [
         34
@@ -1124,8 +2048,8 @@
     },
     {
       "id": "c124",
-      "startFrame": 2584,
-      "endFrame": 2603,
+      "startFrame": 2635,
+      "endFrame": 2649,
       "text": "But they hadn't",
       "paragraphs": [
         35
@@ -1133,8 +2057,8 @@
     },
     {
       "id": "c125",
-      "startFrame": 2603,
-      "endFrame": 2634,
+      "startFrame": 2649,
+      "endFrame": 2675,
       "text": "captured the Nancy.",
       "paragraphs": [
         35
@@ -1142,8 +2066,8 @@
     },
     {
       "id": "c126",
-      "startFrame": 2634,
-      "endFrame": 2652,
+      "startFrame": 2681,
+      "endFrame": 2696,
       "text": "And they hadn't",
       "paragraphs": [
         36
@@ -1151,8 +2075,8 @@
     },
     {
       "id": "c127",
-      "startFrame": 2652,
-      "endFrame": 2663,
+      "startFrame": 2696,
+      "endFrame": 2706,
       "text": "caught her",
       "paragraphs": [
         36
@@ -1160,8 +2084,8 @@
     },
     {
       "id": "c128",
-      "startFrame": 2663,
-      "endFrame": 2679,
+      "startFrame": 2706,
+      "endFrame": 2723,
       "text": "surviving crew.",
       "paragraphs": [
         36
@@ -1169,8 +2093,8 @@
     },
     {
       "id": "c129",
-      "startFrame": 2679,
-      "endFrame": 2707,
+      "startFrame": 2731,
+      "endFrame": 2747,
       "text": "Now here's where",
       "paragraphs": [
         37
@@ -1178,8 +2102,8 @@
     },
     {
       "id": "c130",
-      "startFrame": 2707,
-      "endFrame": 2748,
+      "startFrame": 2747,
+      "endFrame": 2763,
       "text": "the story gets",
       "paragraphs": [
         37
@@ -1187,8 +2111,8 @@
     },
     {
       "id": "c131",
-      "startFrame": 2748,
-      "endFrame": 2770,
+      "startFrame": 2763,
+      "endFrame": 2779,
       "text": "even stranger.",
       "paragraphs": [
         37
@@ -1196,8 +2120,8 @@
     },
     {
       "id": "c132",
-      "startFrame": 2770,
-      "endFrame": 2793,
+      "startFrame": 2787,
+      "endFrame": 2803,
       "text": "Worsley and his",
       "paragraphs": [
         38
@@ -1205,26 +2129,26 @@
     },
     {
       "id": "c133",
-      "startFrame": 2793,
-      "endFrame": 2802,
-      "text": "surviving men",
+      "startFrame": 2803,
+      "endFrame": 2829,
+      "text": "surviving men escaped",
       "paragraphs": [
         38
       ]
     },
     {
       "id": "c134",
-      "startFrame": 2802,
-      "endFrame": 2819,
-      "text": "escaped through the",
+      "startFrame": 2829,
+      "endFrame": 2838,
+      "text": "through the",
       "paragraphs": [
         38
       ]
     },
     {
       "id": "c135",
-      "startFrame": 2819,
-      "endFrame": 2833,
+      "startFrame": 2838,
+      "endFrame": 2861,
       "text": "surrounding wilderness.",
       "paragraphs": [
         38
@@ -1232,8 +2156,8 @@
     },
     {
       "id": "c136",
-      "startFrame": 2833,
-      "endFrame": 2856,
+      "startFrame": 2868,
+      "endFrame": 2891,
       "text": "Their destination was",
       "paragraphs": [
         39
@@ -1241,8 +2165,8 @@
     },
     {
       "id": "c137",
-      "startFrame": 2856,
-      "endFrame": 2877,
+      "startFrame": 2891,
+      "endFrame": 2909,
       "text": "Fort Mackinac,",
       "paragraphs": [
         39
@@ -1250,8 +2174,8 @@
     },
     {
       "id": "c138",
-      "startFrame": 2877,
-      "endFrame": 2891,
+      "startFrame": 2917,
+      "endFrame": 2928,
       "text": "hundreds of",
       "paragraphs": [
         39
@@ -1259,8 +2183,8 @@
     },
     {
       "id": "c139",
-      "startFrame": 2891,
-      "endFrame": 2910,
+      "startFrame": 2928,
+      "endFrame": 2948,
       "text": "kilometres away.",
       "paragraphs": [
         39
@@ -1268,8 +2192,8 @@
     },
     {
       "id": "c140",
-      "startFrame": 2910,
-      "endFrame": 2935,
+      "startFrame": 2955,
+      "endFrame": 2975,
       "text": "They travelled by",
       "paragraphs": [
         40
@@ -1277,8 +2201,8 @@
     },
     {
       "id": "c141",
-      "startFrame": 2935,
-      "endFrame": 2944,
+      "startFrame": 2975,
+      "endFrame": 2989,
       "text": "small boats,",
       "paragraphs": [
         40
@@ -1286,8 +2210,8 @@
     },
     {
       "id": "c142",
-      "startFrame": 2944,
-      "endFrame": 2967,
+      "startFrame": 2996,
+      "endFrame": 3014,
       "text": "paddling and rowing",
       "paragraphs": [
         40
@@ -1295,8 +2219,8 @@
     },
     {
       "id": "c143",
-      "startFrame": 2967,
-      "endFrame": 2985,
+      "startFrame": 3014,
+      "endFrame": 3036,
       "text": "across the waterways",
       "paragraphs": [
         40
@@ -1304,8 +2228,8 @@
     },
     {
       "id": "c144",
-      "startFrame": 2985,
-      "endFrame": 3013,
+      "startFrame": 3036,
+      "endFrame": 3067,
       "text": "while American ships",
       "paragraphs": [
         40
@@ -1313,8 +2237,8 @@
     },
     {
       "id": "c145",
-      "startFrame": 3013,
-      "endFrame": 3030,
+      "startFrame": 3067,
+      "endFrame": 3083,
       "text": "were still searching",
       "paragraphs": [
         40
@@ -1322,8 +2246,8 @@
     },
     {
       "id": "c146",
-      "startFrame": 3030,
-      "endFrame": 3043,
+      "startFrame": 3083,
+      "endFrame": 3092,
       "text": "for them.",
       "paragraphs": [
         40
@@ -1331,8 +2255,8 @@
     },
     {
       "id": "c147",
-      "startFrame": 3043,
-      "endFrame": 3067,
+      "startFrame": 3098,
+      "endFrame": 3109,
       "text": "And they",
       "paragraphs": [
         41
@@ -1340,8 +2264,8 @@
     },
     {
       "id": "c148",
-      "startFrame": 3067,
-      "endFrame": 3092,
+      "startFrame": 3109,
+      "endFrame": 3122,
       "text": "made it.",
       "paragraphs": [
         41
@@ -1349,8 +2273,8 @@
     },
     {
       "id": "c149",
-      "startFrame": 3092,
-      "endFrame": 3106,
+      "startFrame": 3127,
+      "endFrame": 3139,
       "text": "But Worsley",
       "paragraphs": [
         42
@@ -1358,8 +2282,8 @@
     },
     {
       "id": "c150",
-      "startFrame": 3106,
-      "endFrame": 3122,
+      "startFrame": 3139,
+      "endFrame": 3156,
       "text": "wasn't finished.",
       "paragraphs": [
         42
@@ -1367,8 +2291,8 @@
     },
     {
       "id": "c151",
-      "startFrame": 3122,
-      "endFrame": 3136,
+      "startFrame": 3163,
+      "endFrame": 3171,
       "text": "A few",
       "paragraphs": [
         43
@@ -1376,8 +2300,8 @@
     },
     {
       "id": "c152",
-      "startFrame": 3136,
-      "endFrame": 3146,
+      "startFrame": 3171,
+      "endFrame": 3184,
       "text": "days later,",
       "paragraphs": [
         43
@@ -1385,8 +2309,8 @@
     },
     {
       "id": "c153",
-      "startFrame": 3146,
-      "endFrame": 3166,
+      "startFrame": 3189,
+      "endFrame": 3200,
       "text": "he led a",
       "paragraphs": [
         43
@@ -1394,8 +2318,8 @@
     },
     {
       "id": "c154",
-      "startFrame": 3166,
-      "endFrame": 3191,
+      "startFrame": 3200,
+      "endFrame": 3220,
       "text": "surprise attack against",
       "paragraphs": [
         43
@@ -1403,8 +2327,8 @@
     },
     {
       "id": "c155",
-      "startFrame": 3191,
-      "endFrame": 3214,
+      "startFrame": 3220,
+      "endFrame": 3241,
       "text": "the very American",
       "paragraphs": [
         43
@@ -1412,8 +2336,8 @@
     },
     {
       "id": "c156",
-      "startFrame": 3214,
-      "endFrame": 3224,
+      "startFrame": 3241,
+      "endFrame": 3252,
       "text": "ships that had",
       "paragraphs": [
         43
@@ -1421,8 +2345,8 @@
     },
     {
       "id": "c157",
-      "startFrame": 3224,
-      "endFrame": 3244,
+      "startFrame": 3252,
+      "endFrame": 3271,
       "text": "helped destroy his",
       "paragraphs": [
         43
@@ -1430,8 +2354,8 @@
     },
     {
       "id": "c158",
-      "startFrame": 3244,
-      "endFrame": 3255,
+      "startFrame": 3271,
+      "endFrame": 3282,
       "text": "own vessel.",
       "paragraphs": [
         43
@@ -1439,8 +2363,8 @@
     },
     {
       "id": "c159",
-      "startFrame": 3255,
-      "endFrame": 3276,
+      "startFrame": 3287,
+      "endFrame": 3311,
       "text": "First, his men",
       "paragraphs": [
         44
@@ -1448,8 +2372,8 @@
     },
     {
       "id": "c160",
-      "startFrame": 3276,
-      "endFrame": 3317,
+      "startFrame": 3311,
+      "endFrame": 3336,
       "text": "captured the Tigress.",
       "paragraphs": [
         44
@@ -1457,8 +2381,8 @@
     },
     {
       "id": "c161",
-      "startFrame": 3317,
-      "endFrame": 3351,
+      "startFrame": 3343,
+      "endFrame": 3363,
       "text": "Then they managed",
       "paragraphs": [
         45
@@ -1466,8 +2390,8 @@
     },
     {
       "id": "c162",
-      "startFrame": 3351,
-      "endFrame": 3372,
+      "startFrame": 3363,
+      "endFrame": 3377,
       "text": "to seize the",
       "paragraphs": [
         45
@@ -1475,8 +2399,8 @@
     },
     {
       "id": "c163",
-      "startFrame": 3372,
-      "endFrame": 3397,
+      "startFrame": 3377,
+      "endFrame": 3396,
       "text": "Scorpion as well.",
       "paragraphs": [
         45
@@ -1484,8 +2408,8 @@
     },
     {
       "id": "c164",
-      "startFrame": 3397,
-      "endFrame": 3418,
+      "startFrame": 3402,
+      "endFrame": 3424,
       "text": "Two enemy ships.",
       "paragraphs": [
         46
@@ -1493,8 +2417,8 @@
     },
     {
       "id": "c165",
-      "startFrame": 3418,
-      "endFrame": 3448,
+      "startFrame": 3433,
+      "endFrame": 3452,
       "text": "Captured by the",
       "paragraphs": [
         47
@@ -1502,7 +2426,7 @@
     },
     {
       "id": "c166",
-      "startFrame": 3448,
+      "startFrame": 3452,
       "endFrame": 3463,
       "text": "crew of a",
       "paragraphs": [
@@ -1512,7 +2436,7 @@
     {
       "id": "c167",
       "startFrame": 3463,
-      "endFrame": 3478,
+      "endFrame": 3476,
       "text": "ship that had",
       "paragraphs": [
         47
@@ -1520,8 +2444,8 @@
     },
     {
       "id": "c168",
-      "startFrame": 3478,
-      "endFrame": 3499,
+      "startFrame": 3476,
+      "endFrame": 3497,
       "text": "already been destroyed.",
       "paragraphs": [
         47
@@ -1529,8 +2453,8 @@
     },
     {
       "id": "c169",
-      "startFrame": 3499,
-      "endFrame": 3528,
+      "startFrame": 3501,
+      "endFrame": 3530,
       "text": "Meanwhile, back at",
       "paragraphs": [
         48
@@ -1538,8 +2462,8 @@
     },
     {
       "id": "c170",
-      "startFrame": 3528,
-      "endFrame": 3561,
+      "startFrame": 3530,
+      "endFrame": 3555,
       "text": "the Nottawasaga River,",
       "paragraphs": [
         48
@@ -1547,8 +2471,8 @@
     },
     {
       "id": "c171",
-      "startFrame": 3561,
-      "endFrame": 3576,
+      "startFrame": 3562,
+      "endFrame": 3572,
       "text": "the Nancy",
       "paragraphs": [
         48
@@ -1556,8 +2480,8 @@
     },
     {
       "id": "c172",
-      "startFrame": 3576,
-      "endFrame": 3592,
+      "startFrame": 3572,
+      "endFrame": 3591,
       "text": "was disappearing.",
       "paragraphs": [
         48
@@ -1565,8 +2489,8 @@
     },
     {
       "id": "c173",
-      "startFrame": 3592,
-      "endFrame": 3615,
+      "startFrame": 3596,
+      "endFrame": 3616,
       "text": "Her charred wooden",
       "paragraphs": [
         49
@@ -1574,8 +2498,8 @@
     },
     {
       "id": "c174",
-      "startFrame": 3615,
-      "endFrame": 3634,
+      "startFrame": 3616,
+      "endFrame": 3632,
       "text": "hull lay beneath",
       "paragraphs": [
         49
@@ -1583,8 +2507,8 @@
     },
     {
       "id": "c175",
-      "startFrame": 3634,
-      "endFrame": 3652,
+      "startFrame": 3632,
+      "endFrame": 3646,
       "text": "the water.",
       "paragraphs": [
         49
@@ -1592,8 +2516,8 @@
     },
     {
       "id": "c176",
-      "startFrame": 3652,
-      "endFrame": 3673,
+      "startFrame": 3651,
+      "endFrame": 3674,
       "text": "The currents carried",
       "paragraphs": [
         50
@@ -1601,8 +2525,8 @@
     },
     {
       "id": "c177",
-      "startFrame": 3673,
-      "endFrame": 3691,
+      "startFrame": 3674,
+      "endFrame": 3687,
       "text": "sand and silt",
       "paragraphs": [
         50
@@ -1610,8 +2534,8 @@
     },
     {
       "id": "c178",
-      "startFrame": 3691,
-      "endFrame": 3708,
+      "startFrame": 3687,
+      "endFrame": 3702,
       "text": "around it.",
       "paragraphs": [
         50
@@ -1619,8 +2543,8 @@
     },
     {
       "id": "c179",
-      "startFrame": 3708,
-      "endFrame": 3728,
+      "startFrame": 3709,
+      "endFrame": 3729,
       "text": "Year after year,",
       "paragraphs": [
         51
@@ -1628,8 +2552,8 @@
     },
     {
       "id": "c180",
-      "startFrame": 3728,
-      "endFrame": 3770,
+      "startFrame": 3736,
+      "endFrame": 3766,
       "text": "more sediment accumulated.",
       "paragraphs": [
         51
@@ -1637,8 +2561,8 @@
     },
     {
       "id": "c181",
-      "startFrame": 3770,
-      "endFrame": 3783,
+      "startFrame": 3771,
+      "endFrame": 3782,
       "text": "The wreck",
       "paragraphs": [
         52
@@ -1646,8 +2570,8 @@
     },
     {
       "id": "c182",
-      "startFrame": 3783,
-      "endFrame": 3804,
+      "startFrame": 3782,
+      "endFrame": 3797,
       "text": "became buried.",
       "paragraphs": [
         52
@@ -1655,8 +2579,8 @@
     },
     {
       "id": "c183",
-      "startFrame": 3804,
-      "endFrame": 3829,
+      "startFrame": 3805,
+      "endFrame": 3822,
       "text": "And gradually,",
       "paragraphs": [
         53
@@ -1664,8 +2588,8 @@
     },
     {
       "id": "c184",
-      "startFrame": 3829,
-      "endFrame": 3851,
+      "startFrame": 3827,
+      "endFrame": 3844,
       "text": "an island formed",
       "paragraphs": [
         53
@@ -1673,8 +2597,8 @@
     },
     {
       "id": "c185",
-      "startFrame": 3851,
-      "endFrame": 3872,
+      "startFrame": 3844,
+      "endFrame": 3856,
       "text": "above it.",
       "paragraphs": [
         53
@@ -1682,8 +2606,8 @@
     },
     {
       "id": "c186",
-      "startFrame": 3872,
-      "endFrame": 3890,
+      "startFrame": 3861,
+      "endFrame": 3874,
       "text": "The ship had",
       "paragraphs": [
         54
@@ -1691,8 +2615,8 @@
     },
     {
       "id": "c187",
-      "startFrame": 3890,
-      "endFrame": 3924,
+      "startFrame": 3874,
+      "endFrame": 3898,
       "text": "quite literally become",
       "paragraphs": [
         54
@@ -1700,8 +2624,8 @@
     },
     {
       "id": "c188",
-      "startFrame": 3924,
-      "endFrame": 3938,
+      "startFrame": 3898,
+      "endFrame": 3905,
       "text": "part of",
       "paragraphs": [
         54
@@ -1709,8 +2633,8 @@
     },
     {
       "id": "c189",
-      "startFrame": 3938,
-      "endFrame": 3952,
+      "startFrame": 3905,
+      "endFrame": 3914,
       "text": "the land.",
       "paragraphs": [
         54
@@ -1718,8 +2642,8 @@
     },
     {
       "id": "c190",
-      "startFrame": 3952,
-      "endFrame": 3969,
+      "startFrame": 3920,
+      "endFrame": 3931,
       "text": "More than a",
       "paragraphs": [
         55
@@ -1727,8 +2651,8 @@
     },
     {
       "id": "c191",
-      "startFrame": 3969,
-      "endFrame": 3994,
+      "startFrame": 3931,
+      "endFrame": 3950,
       "text": "century passed.",
       "paragraphs": [
         55
@@ -1736,8 +2660,8 @@
     },
     {
       "id": "c192",
-      "startFrame": 3994,
-      "endFrame": 4027,
+      "startFrame": 3956,
+      "endFrame": 3977,
       "text": "The island remained.",
       "paragraphs": [
         56
@@ -1745,8 +2669,8 @@
     },
     {
       "id": "c193",
-      "startFrame": 4027,
-      "endFrame": 4049,
+      "startFrame": 3983,
+      "endFrame": 3996,
       "text": "But the ship",
       "paragraphs": [
         57
@@ -1754,8 +2678,8 @@
     },
     {
       "id": "c194",
-      "startFrame": 4049,
-      "endFrame": 4058,
+      "startFrame": 3996,
+      "endFrame": 4010,
       "text": "beneath it was",
       "paragraphs": [
         57
@@ -1763,8 +2687,8 @@
     },
     {
       "id": "c195",
-      "startFrame": 4058,
-      "endFrame": 4078,
+      "startFrame": 4010,
+      "endFrame": 4027,
       "text": "almost forgotten.",
       "paragraphs": [
         57
@@ -1772,8 +2696,8 @@
     },
     {
       "id": "c196",
-      "startFrame": 4078,
-      "endFrame": 4100,
+      "startFrame": 4036,
+      "endFrame": 4071,
       "text": "Then, in 1911,",
       "paragraphs": [
         58
@@ -1781,8 +2705,8 @@
     },
     {
       "id": "c197",
-      "startFrame": 4100,
-      "endFrame": 4129,
+      "startFrame": 4080,
+      "endFrame": 4103,
       "text": "a local marine",
       "paragraphs": [
         58
@@ -1790,8 +2714,8 @@
     },
     {
       "id": "c198",
-      "startFrame": 4129,
-      "endFrame": 4162,
+      "startFrame": 4103,
+      "endFrame": 4134,
       "text": "enthusiast named C.",
       "paragraphs": [
         58
@@ -1799,8 +2723,8 @@
     },
     {
       "id": "c199",
-      "startFrame": 4162,
-      "endFrame": 4176,
+      "startFrame": 4134,
+      "endFrame": 4144,
       "text": "J. H.",
       "paragraphs": [
         58
@@ -1808,8 +2732,8 @@
     },
     {
       "id": "c200",
-      "startFrame": 4176,
-      "endFrame": 4200,
+      "startFrame": 4144,
+      "endFrame": 4179,
       "text": "Snider located the",
       "paragraphs": [
         58
@@ -1817,8 +2741,8 @@
     },
     {
       "id": "c201",
-      "startFrame": 4200,
-      "endFrame": 4223,
+      "startFrame": 4179,
+      "endFrame": 4197,
       "text": "remains beneath",
       "paragraphs": [
         58
@@ -1826,8 +2750,8 @@
     },
     {
       "id": "c202",
-      "startFrame": 4223,
-      "endFrame": 4239,
+      "startFrame": 4197,
+      "endFrame": 4213,
       "text": "the water.",
       "paragraphs": [
         58
@@ -1835,8 +2759,8 @@
     },
     {
       "id": "c203",
-      "startFrame": 4239,
-      "endFrame": 4268,
+      "startFrame": 4219,
+      "endFrame": 4237,
       "text": "Interest in the",
       "paragraphs": [
         59
@@ -1844,8 +2768,8 @@
     },
     {
       "id": "c204",
-      "startFrame": 4268,
-      "endFrame": 4281,
+      "startFrame": 4237,
+      "endFrame": 4248,
       "text": "wreck grew,",
       "paragraphs": [
         59
@@ -1853,8 +2777,8 @@
     },
     {
       "id": "c205",
-      "startFrame": 4281,
-      "endFrame": 4299,
+      "startFrame": 4254,
+      "endFrame": 4263,
       "text": "and in",
       "paragraphs": [
         59
@@ -1862,8 +2786,8 @@
     },
     {
       "id": "c206",
-      "startFrame": 4299,
-      "endFrame": 4311,
+      "startFrame": 4263,
+      "endFrame": 4284,
       "text": "the 1920s,",
       "paragraphs": [
         59
@@ -1871,8 +2795,8 @@
     },
     {
       "id": "c207",
-      "startFrame": 4311,
-      "endFrame": 4342,
+      "startFrame": 4291,
+      "endFrame": 4308,
       "text": "efforts began to",
       "paragraphs": [
         59
@@ -1880,8 +2804,8 @@
     },
     {
       "id": "c208",
-      "startFrame": 4342,
-      "endFrame": 4360,
+      "startFrame": 4308,
+      "endFrame": 4322,
       "text": "uncover it.",
       "paragraphs": [
         59
@@ -1889,8 +2813,8 @@
     },
     {
       "id": "c209",
-      "startFrame": 4360,
-      "endFrame": 4374,
+      "startFrame": 4328,
+      "endFrame": 4359,
       "text": "In 1925,",
       "paragraphs": [
         60
@@ -1898,8 +2822,8 @@
     },
     {
       "id": "c210",
-      "startFrame": 4374,
-      "endFrame": 4384,
+      "startFrame": 4366,
+      "endFrame": 4376,
       "text": "the remains",
       "paragraphs": [
         60
@@ -1907,8 +2831,8 @@
     },
     {
       "id": "c211",
-      "startFrame": 4384,
-      "endFrame": 4402,
+      "startFrame": 4376,
+      "endFrame": 4397,
       "text": "were rediscovered.",
       "paragraphs": [
         60
@@ -1916,7 +2840,7 @@
     },
     {
       "id": "c212",
-      "startFrame": 4402,
+      "startFrame": 4404,
       "endFrame": 4413,
       "text": "And three",
       "paragraphs": [
@@ -1926,7 +2850,7 @@
     {
       "id": "c213",
       "startFrame": 4413,
-      "endFrame": 4426,
+      "endFrame": 4428,
       "text": "years later,",
       "paragraphs": [
         61
@@ -1934,8 +2858,8 @@
     },
     {
       "id": "c214",
-      "startFrame": 4426,
-      "endFrame": 4452,
+      "startFrame": 4432,
+      "endFrame": 4448,
       "text": "the historic wooden",
       "paragraphs": [
         61
@@ -1943,8 +2867,8 @@
     },
     {
       "id": "c215",
-      "startFrame": 4452,
-      "endFrame": 4469,
+      "startFrame": 4448,
+      "endFrame": 4456,
       "text": "hull was raised",
       "paragraphs": [
         61
@@ -1952,8 +2876,8 @@
     },
     {
       "id": "c216",
-      "startFrame": 4469,
-      "endFrame": 4493,
+      "startFrame": 4456,
+      "endFrame": 4464,
       "text": "and placed on",
       "paragraphs": [
         61
@@ -1961,8 +2885,8 @@
     },
     {
       "id": "c217",
-      "startFrame": 4493,
-      "endFrame": 4514,
+      "startFrame": 4464,
+      "endFrame": 4474,
       "text": "the island.",
       "paragraphs": [
         61
@@ -1970,8 +2894,8 @@
     },
     {
       "id": "c218",
-      "startFrame": 4514,
-      "endFrame": 4539,
+      "startFrame": 4482,
+      "endFrame": 4508,
       "text": "On August 14,",
       "paragraphs": [
         62
@@ -1979,8 +2903,8 @@
     },
     {
       "id": "c219",
-      "startFrame": 4539,
-      "endFrame": 4565,
+      "startFrame": 4515,
+      "endFrame": 4607,
       "text": "1928, exactly 114",
       "paragraphs": [
         62
@@ -1988,8 +2912,8 @@
     },
     {
       "id": "c220",
-      "startFrame": 4565,
-      "endFrame": 4586,
+      "startFrame": 4607,
+      "endFrame": 4619,
       "text": "years after",
       "paragraphs": [
         62
@@ -1997,8 +2921,8 @@
     },
     {
       "id": "c221",
-      "startFrame": 4586,
-      "endFrame": 4604,
+      "startFrame": 4619,
+      "endFrame": 4634,
       "text": "the battle,",
       "paragraphs": [
         62
@@ -2006,8 +2930,8 @@
     },
     {
       "id": "c222",
-      "startFrame": 4604,
-      "endFrame": 4628,
+      "startFrame": 4641,
+      "endFrame": 4658,
       "text": "the Nancy Island",
       "paragraphs": [
         62
@@ -2015,8 +2939,8 @@
     },
     {
       "id": "c223",
-      "startFrame": 4628,
-      "endFrame": 4671,
+      "startFrame": 4658,
+      "endFrame": 4693,
       "text": "Museum officially opened.",
       "paragraphs": [
         62
@@ -2024,44 +2948,44 @@
     },
     {
       "id": "c224",
-      "startFrame": 4671,
-      "endFrame": 4702,
-      "text": "Today, the island",
+      "startFrame": 4699,
+      "endFrame": 4718,
+      "text": "Today, the",
       "paragraphs": [
         63
       ]
     },
     {
       "id": "c225",
-      "startFrame": 4702,
-      "endFrame": 4729,
-      "text": "is a historic",
+      "startFrame": 4718,
+      "endFrame": 4733,
+      "text": "island is a",
       "paragraphs": [
         63
       ]
     },
     {
       "id": "c226",
-      "startFrame": 4729,
-      "endFrame": 4749,
-      "text": "site in Wasaga",
+      "startFrame": 4733,
+      "endFrame": 4753,
+      "text": "historic site in",
       "paragraphs": [
         63
       ]
     },
     {
       "id": "c227",
-      "startFrame": 4749,
-      "endFrame": 4771,
-      "text": "Beach, Ontario.",
+      "startFrame": 4753,
+      "endFrame": 4787,
+      "text": "Wasaga Beach, Ontario.",
       "paragraphs": [
         63
       ]
     },
     {
       "id": "c228",
-      "startFrame": 4771,
-      "endFrame": 4798,
+      "startFrame": 4795,
+      "endFrame": 4809,
       "text": "And the remains",
       "paragraphs": [
         64
@@ -2069,8 +2993,8 @@
     },
     {
       "id": "c229",
-      "startFrame": 4798,
-      "endFrame": 4815,
+      "startFrame": 4809,
+      "endFrame": 4824,
       "text": "of the Nancy",
       "paragraphs": [
         64
@@ -2078,8 +3002,8 @@
     },
     {
       "id": "c230",
-      "startFrame": 4815,
-      "endFrame": 4838,
+      "startFrame": 4824,
+      "endFrame": 4844,
       "text": "are preserved there,",
       "paragraphs": [
         64
@@ -2087,8 +3011,8 @@
     },
     {
       "id": "c231",
-      "startFrame": 4838,
-      "endFrame": 4869,
+      "startFrame": 4852,
+      "endFrame": 4876,
       "text": "protected as a",
       "paragraphs": [
         64
@@ -2096,8 +3020,8 @@
     },
     {
       "id": "c232",
-      "startFrame": 4869,
-      "endFrame": 4887,
+      "startFrame": 4876,
+      "endFrame": 4898,
       "text": "reminder of a",
       "paragraphs": [
         64
@@ -2105,8 +3029,8 @@
     },
     {
       "id": "c233",
-      "startFrame": 4887,
-      "endFrame": 4912,
+      "startFrame": 4898,
+      "endFrame": 4930,
       "text": "remarkable chapter in",
       "paragraphs": [
         64
@@ -2114,8 +3038,8 @@
     },
     {
       "id": "c234",
-      "startFrame": 4912,
-      "endFrame": 4924,
+      "startFrame": 4930,
+      "endFrame": 4945,
       "text": "the War",
       "paragraphs": [
         64
@@ -2123,8 +3047,8 @@
     },
     {
       "id": "c235",
-      "startFrame": 4924,
-      "endFrame": 4936,
+      "startFrame": 4945,
+      "endFrame": 4965,
       "text": "of 1812.",
       "paragraphs": [
         64
@@ -2132,8 +3056,8 @@
     },
     {
       "id": "c236",
-      "startFrame": 4936,
-      "endFrame": 4954,
+      "startFrame": 4973,
+      "endFrame": 4989,
       "text": "A trading ship",
       "paragraphs": [
         65
@@ -2141,8 +3065,8 @@
     },
     {
       "id": "c237",
-      "startFrame": 4954,
-      "endFrame": 4975,
+      "startFrame": 4989,
+      "endFrame": 5008,
       "text": "became a wartime",
       "paragraphs": [
         65
@@ -2150,8 +3074,8 @@
     },
     {
       "id": "c238",
-      "startFrame": 4975,
-      "endFrame": 4987,
+      "startFrame": 5008,
+      "endFrame": 5023,
       "text": "supply vessel.",
       "paragraphs": [
         65
@@ -2159,8 +3083,8 @@
     },
     {
       "id": "c239",
-      "startFrame": 4987,
-      "endFrame": 5009,
+      "startFrame": 5029,
+      "endFrame": 5041,
       "text": "It was burned",
       "paragraphs": [
         66
@@ -2168,8 +3092,8 @@
     },
     {
       "id": "c240",
-      "startFrame": 5009,
-      "endFrame": 5028,
+      "startFrame": 5041,
+      "endFrame": 5054,
       "text": "in battle.",
       "paragraphs": [
         66
@@ -2177,8 +3101,8 @@
     },
     {
       "id": "c241",
-      "startFrame": 5028,
-      "endFrame": 5059,
+      "startFrame": 5060,
+      "endFrame": 5073,
       "text": "Buried beneath",
       "paragraphs": [
         67
@@ -2186,8 +3110,8 @@
     },
     {
       "id": "c242",
-      "startFrame": 5059,
-      "endFrame": 5084,
+      "startFrame": 5073,
+      "endFrame": 5083,
       "text": "a river.",
       "paragraphs": [
         67
@@ -2195,8 +3119,8 @@
     },
     {
       "id": "c243",
-      "startFrame": 5084,
-      "endFrame": 5106,
+      "startFrame": 5091,
+      "endFrame": 5107,
       "text": "And an island",
       "paragraphs": [
         68
@@ -2204,8 +3128,8 @@
     },
     {
       "id": "c244",
-      "startFrame": 5106,
-      "endFrame": 5118,
+      "startFrame": 5107,
+      "endFrame": 5120,
       "text": "slowly formed",
       "paragraphs": [
         68
@@ -2213,8 +3137,8 @@
     },
     {
       "id": "c245",
-      "startFrame": 5118,
-      "endFrame": 5132,
+      "startFrame": 5120,
+      "endFrame": 5134,
       "text": "above it.",
       "paragraphs": [
         68
@@ -2222,8 +3146,8 @@
     },
     {
       "id": "c246",
-      "startFrame": 5132,
-      "endFrame": 5167,
+      "startFrame": 5142,
+      "endFrame": 5169,
       "text": "Sometimes, a ship's",
       "paragraphs": [
         69
@@ -2231,8 +3155,8 @@
     },
     {
       "id": "c247",
-      "startFrame": 5167,
-      "endFrame": 5193,
+      "startFrame": 5169,
+      "endFrame": 5195,
       "text": "final destination isn't",
       "paragraphs": [
         69
@@ -2240,8 +3164,8 @@
     },
     {
       "id": "c248",
-      "startFrame": 5193,
-      "endFrame": 5210,
+      "startFrame": 5195,
+      "endFrame": 5209,
       "text": "the bottom of",
       "paragraphs": [
         69
@@ -2249,8 +3173,8 @@
     },
     {
       "id": "c249",
-      "startFrame": 5210,
-      "endFrame": 5222,
+      "startFrame": 5209,
+      "endFrame": 5221,
       "text": "the ocean.",
       "paragraphs": [
         69
@@ -2258,8 +3182,8 @@
     },
     {
       "id": "c250",
-      "startFrame": 5222,
-      "endFrame": 5264,
+      "startFrame": 5228,
+      "endFrame": 5266,
       "text": "Sometimes… It's becoming",
       "paragraphs": [
         70,
@@ -2268,7 +3192,7 @@
     },
     {
       "id": "c251",
-      "startFrame": 5264,
+      "startFrame": 5266,
       "endFrame": 5278,
       "text": "part of the",
       "paragraphs": [
@@ -2278,7 +3202,7 @@
     {
       "id": "c252",
       "startFrame": 5278,
-      "endFrame": 5296,
+      "endFrame": 5291,
       "text": "land itself.",
       "paragraphs": [
         71

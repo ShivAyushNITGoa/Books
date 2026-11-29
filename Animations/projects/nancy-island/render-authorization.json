@@ -18,6 +18,6 @@
     "upscaled": false
   },
   "paused": true,
-  "pauseReason": "Latest request is to push and open the corrected caption/camera/dry-hull preview. No render is running.",
-  "latestUserRequest": "2\u20133 caption words at a time matched to VO, better camera, fix water inside other ships and boats, push all then open preview."
+  "pauseReason": "Caption synchronization correction preview requested; no export until preview review.",
+  "latestUserRequest": "caption not matching to audio - fix it; fix caption yourself"
 }

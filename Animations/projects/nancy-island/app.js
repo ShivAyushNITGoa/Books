@@ -1,16 +1,17 @@
 import {THREE,C} from './geometry.js';
 import {createWorld,ease,mix} from './world.js';
 import {makeDirection} from './direction.js';
-import {captionAt} from './captions.js';
+import {captionAt,captionFrame} from './captions.js';
+import {createLiveCaptions} from './live-captions.js';
 const get=async n=>{const r=await fetch(n);if(!r.ok)throw Error(n+': '+r.status);return r.json();};
 try{
  const [project,timeline,audio,captionTrack]=await Promise.all(['project.json','timeline.json','audio-settings.json','caption-cues.json'].map(get));
  const captureMode=new URLSearchParams(location.search).has('capture'),out=document.getElementById('out'),ctx=out.getContext('2d');out.width=project.width;out.height=project.height;ctx.setTransform(project.width/540,0,0,project.height/960,0,0);if(captureMode)out.style.width=project.width+'px';
- await document.fonts.ready;
+ await document.fonts.load('800 30px Cap');await document.fonts.ready;
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:captureMode});renderer.setPixelRatio(1);renderer.setSize(captureMode?project.width:540,captureMode?project.height:960,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.domElement.id='view';
  if(!captureMode){out.before(renderer.domElement);out.classList.add('overlay');}
  const w=createWorld(),camera=new THREE.PerspectiveCamera(46,540/960,.08,500),direction=makeDirection(timeline,project.durationFrames),vo=document.getElementById('vo');
- const waterColor=new THREE.Color(0xa8c1bd),nightColor=new THREE.Color(0x263d4a);let currentState,currentFrame=0,renderWidth=captureMode?project.width:540,renderHeight=captureMode?project.height:960;
+ const waterColor=new THREE.Color(0xa8c1bd),nightColor=new THREE.Color(0x263d4a);let liveCaptions=null;let currentState,currentFrame=0,currentCaptionFrame=0,renderWidth=captureMode?project.width:540,renderHeight=captureMode?project.height:960;
  const gpu=renderer.getContext(),ext=gpu.getExtension('WEBGL_debug_renderer_info'),software=/swiftshader|llvmpipe/i.test(ext?gpu.getParameter(ext.UNMASKED_RENDERER_WEBGL):'');
  const clamp=f=>Math.max(0,Math.min(project.durationFrames-1,f));
  function pose(frame){
@@ -52,20 +53,24 @@ try{
   // Never accumulate/fade adjacent cues: 2–3 words total, one lower-middle line.
   ctx.strokeText(cue.text,270,960*.82,468);ctx.fillText(cue.text,270,960*.82,468);ctx.restore();
  }
- function paint(frame,composite=captureMode,native=false){pose(frame);const scale=captureMode||native||!software||vo.paused?1:.5;const width=(captureMode||native?project.width:540)*scale,height=(captureMode||native?project.height:960)*scale;if(width!==renderWidth||height!==renderHeight){renderer.setSize(width,height,false);renderWidth=width;renderHeight=height;}renderer.render(w.scene,camera);ctx.clearRect(0,0,540,960);if(composite)ctx.drawImage(renderer.domElement,0,0,540,960);caption(frame);}
+ function paint(frame,composite=captureMode,native=false){const clockStart=performance.now(),mediaTime=vo.currentTime;pose(frame);const scale=captureMode||native||!software||vo.paused?1:.5;const width=(captureMode||native?project.width:540)*scale,height=(captureMode||native?project.height:960)*scale;if(width!==renderWidth||height!==renderHeight){renderer.setSize(width,height,false);renderWidth=width;renderHeight=height;}renderer.render(w.scene,camera);ctx.clearRect(0,0,540,960);if(composite)ctx.drawImage(renderer.domElement,0,0,540,960);currentCaptionFrame=captionFrame(frame,mediaTime,!vo.paused&&!vo.seeking&&vo.readyState>=3,captureMode||composite||native,project.durationFrames,performance.now()-clockStart);caption(currentCaptionFrame);}
  function draw(t,samples=1){if(!Number.isFinite(t)||t<0||t>=project.durationFrames/30||samples!==1)throw Error('Invalid frame time');paint(clamp(Math.floor(t*30+1e-4)));}
  function inspect(f){const s=pose(f),failures=[];let checks=0;w.scene.traverse(o=>{checks++;if(!o.matrixWorld.elements.every(Number.isFinite))failures.push('Nonfinite transform '+o.name);});if(s.recovery>0&&s.rigIntact)failures.push('Recovered vessel must remain a lower hull');return {frame:f,checks,failures,warnings:[],paragraph:s.paragraph,camera:s.camera,shipPosition:s.position,deposit:s.deposit,recovery:s.recovery,worldCount:1};}
- window.animations={version:1,style:project.style,duration:project.durationFrames/30,draw,inspect,snapshot(f){pose(f);const rows=[['frame',f],['camera',...camera.matrixWorld.elements]];w.root.traverse(o=>{if(o.isMesh)rows.push([o.name,...o.matrixWorld.elements,o.visible]);});return rows;},capture(t,samples=1){if(samples!==1)throw Error('one sample required');paint(clamp(Math.floor(t*30+1e-4)),true,true);const image=out.toDataURL('image/jpeg',.94);if(!captureMode)paint(currentFrame);return image;},cues(){return{dur:project.durationFrames/30,events:[],beds:[],music:{on:false}};},state(){return{frame:currentFrame,...currentState,softwareRenderer:software,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,details:w.details.stats,story:w.story.stats,craft:w.craft.stats,waterInteriors:w.waterExclusion.stats(),caption:captionAt(captionTrack.cues,currentFrame),renderWidth,renderHeight,exportWidth:project.width,exportHeight:project.height};}};
+ window.animations={version:1,style:project.style,duration:project.durationFrames/30,draw,inspect,snapshot(f){pose(f);const rows=[['frame',f],['camera',...camera.matrixWorld.elements]];w.root.traverse(o=>{if(o.isMesh)rows.push([o.name,...o.matrixWorld.elements,o.visible]);});return rows;},capture(t,samples=1){if(samples!==1)throw Error('one sample required');paint(clamp(Math.floor(t*30+1e-4)),true,true);const image=out.toDataURL('image/jpeg',.94);if(!captureMode)paint(currentFrame);return image;},cues(){return{dur:project.durationFrames/30,events:[],beds:[],music:{on:false}};},liveCaptionIDs(){return liveCaptions?.inspect()??[];},liveCaptionEvidence(){return liveCaptions?.status()??null;},state(){const displayedCaptionFrame=liveCaptions&&!vo.paused?clamp(Math.floor(vo.currentTime*30+1e-4)):currentCaptionFrame;return{frame:currentFrame,...currentState,softwareRenderer:software,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,details:w.details.stats,story:w.story.stats,craft:w.craft.stats,waterInteriors:w.waterExclusion.stats(),liveCaptionMode:Boolean(liveCaptions),captionFrame:displayedCaptionFrame,caption:captionAt(captionTrack.cues,displayedCaptionFrame),renderWidth,renderHeight,exportWidth:project.width,exportHeight:project.height};}};
  paint(0);window.animationsReady=true;
  if(captureMode){document.body.classList.add('capture');}else{
   const audioBytes=await(await fetch(audio.audioURL)).arrayBuffer();const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',audioBytes))].map(b=>b.toString(16).padStart(2,'0')).join('');if(digest!==audio.audioSHA256)throw Error('Narration bytes changed');vo.src=URL.createObjectURL(new Blob([audioBytes],{type:'audio/mpeg'}));vo.playbackRate=1;vo.volume=1;let raf=null;const play=document.getElementById('play'),seek=document.getElementById('seek'),clock=document.getElementById('clock'),message=document.getElementById('message');
+  liveCaptions=await createLiveCaptions({picture:out.parentElement,media:vo,cues:captionTrack.cues,durationSeconds:audio.durationSeconds});if(liveCaptions)out.style.visibility='hidden';
   const stamp=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
   const{Soundtrack}=await import('./soundtrack.js');const fx=new Soundtrack(vo,timeline,audio.durationSeconds);
-  function tick(){fx.tick();draw(Math.min(vo.currentTime,(project.durationFrames-1)/30));seek.value=vo.currentTime;clock.textContent=stamp(vo.currentTime)+' / '+stamp(audio.durationSeconds);if(!vo.paused)raf=requestAnimationFrame(tick);}
-  play.onclick=async()=>{try{if(vo.paused){await fx.prepare();await vo.play();play.textContent='Pause';tick();}else{vo.pause();fx.stop();play.textContent='Play';cancelAnimationFrame(raf);paint(currentFrame);}}catch(e){message.textContent=e.message;}};
-  const go=t=>{vo.pause();fx.stop();cancelAnimationFrame(raf);vo.currentTime=Math.max(0,Math.min(audio.durationSeconds,t));play.textContent='Play';draw(Math.min(Math.max(0,t),(project.durationFrames-1)/30));seek.value=vo.currentTime;clock.textContent=stamp(vo.currentTime)+' / '+stamp(audio.durationSeconds);};
+  // Web Audio look-ahead must not wait for a potentially slow graphics RAF.
+  // tick() is a no-op while paused/disabled; the page owns this timer's lifetime.
+  setInterval(()=>fx.tick(),25);
+  function tick(){liveCaptions?.sync();fx.tick();draw(Math.min(vo.currentTime,(project.durationFrames-1)/30));seek.value=vo.currentTime;clock.textContent=stamp(vo.currentTime)+' / '+stamp(audio.durationSeconds);if(!vo.paused)raf=requestAnimationFrame(tick);}
+  play.onclick=async()=>{try{if(vo.paused){await fx.prepare();await vo.play();liveCaptions?.sync(true);play.textContent='Pause';tick();}else{vo.pause();liveCaptions?.sync(true);fx.stop();play.textContent='Play';cancelAnimationFrame(raf);paint(currentFrame);}}catch(e){message.textContent=e.message;}};
+  const go=t=>{vo.pause();fx.stop();cancelAnimationFrame(raf);vo.currentTime=Math.max(0,Math.min(audio.durationSeconds,t));liveCaptions?.sync(true);play.textContent='Play';draw(Math.min(Math.max(0,t),(project.durationFrames-1)/30));seek.value=vo.currentTime;clock.textContent=stamp(vo.currentTime)+' / '+stamp(audio.durationSeconds);};
   seek.max=audio.durationSeconds;seek.oninput=()=>go(Number(seek.value));document.getElementById('start').onclick=()=>go(0);document.getElementById('sfx').onchange=e=>{fx.enabled=e.target.checked;if(!fx.enabled)fx.stop();};
-  vo.addEventListener('ended',()=>{fx.stop();play.textContent='Play';paint(project.durationFrames-1);});
+  vo.addEventListener('ended',()=>{liveCaptions?.sync(true);fx.stop();play.textContent='Play';paint(project.durationFrames-1);});
   const ready=()=>{play.disabled=false;clock.textContent='0:00 / '+stamp(audio.durationSeconds);message.textContent='';window.reviewReady=true;};
   vo.addEventListener('loadedmetadata',ready);if(vo.readyState>=1)ready();
   vo.addEventListener('error',()=>{message.textContent='Narration could not load.';});

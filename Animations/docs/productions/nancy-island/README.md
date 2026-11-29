@@ -1,6 +1,6 @@
 # The Ship That Became an Island
 
-Current **R05 short-caption, directed-camera and dry-hull preview**, at 1.45× original narration. Exactly 2–3 words are shown per cue. All nine hulls exclude interior water; the river remains outside. See [R05 implementation, checks and timing limits](CAPTIONS-CAMERA-DRY-HULLS-R05.md). The 2K export remains paused; earlier speed/revision sections below are historical checkpoints.
+Current **R06 caption-timing correction preview**, at the unchanged 1.45× original narration. The user rejected R05 caption synchronization; its technical tests were not proof of matching speech. R06 independently segments the audio into 115 acoustic clauses and paints live 2–3-word captions in a worker, without waiting for the 3D renderer. Word positions inside clauses are still inferred, **not recognized-word alignment or word-perfect sync certification**. See [R06 timing changes, independent display and evidence limits](CAPTION-TIMING-R06.md). R05's improved camera and nine dry hulls are preserved. The 2K export remains paused; all earlier revision/speed/results sections below are historical checkpoints.
 
 ## Creative implementation
 
@@ -123,3 +123,9 @@ Camera direction now gives the fleet an establishment hold, clears the mast from
 ## Completed R05 technical review
 
 Binding: `16ea5233e28fb0359d9b636ff77060fa9c5ad3eb42fb03ec3bada53a5c137c63`. All 15 project tests passed, as did the 110 JavaScript / 54 Python toolkit checks and all source/asset/research verifications. Nine actual-hull raster fixtures passed: dry interiors differ from the unmasked control, while sampled exterior water remains identical. Seven native 1440 × 2560 film samples and all 71 paragraph seeks passed. Fleet, rowing, portrait and boarding samples were visually reviewed. The full unchanged narration reached paragraph 71/frame 5295; all 28 SFX cues scheduled uniquely and drained at end, with no browser errors or mobile overflow. Runtime probing observed 251 distinct caption cues, a minimum of two and maximum of three words, with zero policy violations. Unit checks cover all 252 cues and every frame. This does not certify word-perfect linguistic synchronization or human listening acceptance. No MP4 export was run.
+
+## Completed R06 technical checks
+
+Source binding: `3377b8a56ac02324be6982f4cb037b56b13afaed5e0060f2bb487217ffe42a37`. Seven caption Python tests, 16 project scene/caption/SFX tests, and the toolkit's 110 JavaScript / 54 Python tests pass. The deliberate 180 ms graphics stall contains **4 independent worker samples**; all 11 caption-boundary seek checks pass. The final full 176.516083 s narration run ends normally at paragraph 71/frame 5295, with **all 252 caption IDs painted**, 5340 worker samples, zero wrong cue-interval selections, all 28 SFX scheduled and no active SFX at ending. All 71 visual paragraph seeks pass, no browser errors occur and the mobile layout has no overflow. The live worker caption placement/font was inspected in a browser screenshot. Voice/master/preview hashes and visual start/end frames are unchanged.
+
+These checks establish implementation behavior, **not linguistic word-timing accuracy**. The within-clause estimates still require semantic/listening review; no such acceptance is recorded. The final technical report supersedes the earlier failed SFX-callback regressions described above. R05 native hull/scene raster reports remain scoped to that revision. No native MP4 render or private-media publication was performed.

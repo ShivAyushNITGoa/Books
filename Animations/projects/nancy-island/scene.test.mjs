@@ -9,7 +9,7 @@ test('burial follows sinking; lifting moves surviving lower hull to the island, 
 test('one tracked vessel retains distinct lower/upper structure and persistent island/recovery/display objects',()=>{const w=createWorld();assert.equal(w.nancy.root.name,'nancy-single-tracked-vessel');assert(w.nancy.lower!==w.nancy.upper);assert.equal(w.enemies.length,3);assert.equal(w.boats.length,4);for(const k of['island','vegetation','shelter','cradle','lifting','block','silt'])assert(w[k].parent);let text=0;w.root.traverse(o=>{if(o.material?.map)text++;});assert.equal(text,0);});
 test('original procedural SFX cover the distinct phases, no music, with valid paragraph offsets',()=>{assert.equal(EVENTS.length,28);for(const[k,p,u]of EVENTS){assert(k&&p>=1&&p<=71&&u>=0&&u<1);}for(const k of ['cannon','fire','splash','oar','sand','rig'])assert(EVENTS.some(e=>e[0]===k));});
 test('look-ahead SFX scheduler starts each event once at normal and lightweight display cadence',async()=>{
- const{Soundtrack}=await import('./soundtrack.js');for(const dt of[1/60,.47]){const vo={currentTime:0,paused:false},fx=new Soundtrack(vo,timeline,audio.durationSeconds);let starts=0;fx.ctx={currentTime:0,createBufferSource:()=>({connect(){},disconnect(){},start(){starts++;},stop(){}})};fx.buffers={};fx.gain={};fx.nextTime=-.02;for(let t=0;t<audio.durationSeconds;t+=dt){vo.currentTime=t;fx.tick();}assert.equal(starts,28);assert.equal(fx.scheduledEvents.size,28);fx.stop();assert.equal(fx.sources.length,0);}
+ const{Soundtrack}=await import('./soundtrack.js');for(const dt of[1/60,.47,2.7]){const vo={currentTime:0,paused:false},fx=new Soundtrack(vo,timeline,audio.durationSeconds);let starts=0;fx.ctx={currentTime:0,createBufferSource:()=>({connect(){},disconnect(){},start(){starts++;},stop(){}})};fx.buffers={};fx.gain={};fx.nextTime=-.02;for(let t=0;t<audio.durationSeconds;t+=dt){vo.currentTime=t;fx.tick();}assert.equal(starts,28);assert.equal(fx.scheduledEvents.size,28);fx.stop();assert.equal(fx.sources.length,0);}
 });
 test('R02 detail spans eleven real scene zones and follows vessel, excavation and museum parents',()=>{
  const w=createWorld(),d=w.details;assert.equal(d.stats.groups,11);assert(d.stats.shipFeatures.length>=10);assert.equal(d.groups['broken-wreck-timbers'].parent,w.nancy.lower);assert.equal(d.groups['archaeology-tools'].parent,w.excavation);assert.equal(d.groups['museum-furniture'].parent,w.shelter);assert.equal(d.groups['island-ecology'].parent,w.vegetation);assert.equal(d.stats.boardingActors,2);
@@ -37,9 +37,9 @@ test('requested 2K export is native portrait 1440 by 2560 with 1.45x original na
  const a=read('render-authorization.json');assert(a.authorized);assert.equal(a.revision,5);assert.deepEqual([p.width,p.height,p.fps,p.durationFrames],[1440,2560,30,5296]);assert(a.resolution.nativeRendering);assert.equal(a.resolution.upscaled,false);assert.equal(audio.voiceId,'voice-10');assert.equal(audio.effectiveRateFactor,1.45);
 });
 
-test('R05 captions show exactly 2–3 exact-script words, with deterministic audio-frame lookup and no overlap',async()=>{
+test('R06 captions show exactly 2–3 exact-script words, with deterministic audio-frame lookup and no overlap',async()=>{
  const track=read('caption-cues.json'),{captionAt}=await import('./captions.js');assert.equal(track.voiceMasterSHA256,audio.masterSHA256);assert.equal(track.durationFrames,p.durationFrames);assert.equal(track.measuredWordAligned,false);assert.deepEqual(track.cues.flatMap(c=>c.text.split(' ')),script.join(' ').split(' '));let last=0;
- for(const c of track.cues){assert(c.startFrame>=last);assert(c.endFrame-c.startFrame>=9);assert(c.endFrame<=p.durationFrames);assert([2,3].includes(c.text.split(' ').length));assert.equal(captionAt(track.cues,c.startFrame).id,c.id);assert.equal(captionAt(track.cues,c.endFrame-1).id,c.id);last=c.endFrame;}
+ for(const c of track.cues){assert(c.startFrame>=last);assert(c.endFrame-c.startFrame>=track.minCueFrames);assert(c.endFrame<=p.durationFrames);assert([2,3].includes(c.text.split(' ').length));assert.equal(captionAt(track.cues,c.startFrame).id,c.id);assert.equal(captionAt(track.cues,c.endFrame-1).id,c.id);last=c.endFrame;}
  for(let f=0;f<p.durationFrames;f++){const c=captionAt(track.cues,f);if(c)assert(c.text.split(' ').length<=3);assert.deepEqual(captionAt(track.cues,f),c);}
  assert.equal(captionAt(track.cues,p.durationFrames),null);
 });
@@ -54,4 +54,20 @@ test('R05 fleet establishment and rowing camera frame the actual story positions
  for(const point of[[-15,2,65],[1,2,80],[17,2,95]])check(17.3,point);
  for(const para of[38.25,38.5,38.75,39.25,39.5,39.75]){const f=dir.frame(para),u=dir.phase(f,37,39);for(let i=0;i<4;i++)check(para,[(-23+i*.6)*(1-u)+(-4+i*2.6)*u,.6,14+50*dir.phase(f,36,41)+i*1.8]);}
  const w=createWorld();assert.equal(w.enemies[2].root.position.z,95,'third ship must not intersect the trade dock');w.root.updateMatrixWorld(true);for(const para of[38.25,38.5,38.75,39,39.25,39.5,39.75]){const f=dir.frame(para),eye=new THREE.Vector3(...dir.state(f).camera.eye),target=new THREE.Vector3(0,.6,14+50*dir.phase(f,36,41)+2.7),ray=new THREE.Ray(eye,target.clone().sub(eye).normalize());for(const ship of w.enemies){const hit=ray.intersectBox(new THREE.Box3().setFromObject(ship.upper),new THREE.Vector3());assert(!hit||hit.distanceTo(eye)>=target.distanceTo(eye),'enemy sail bounds occlude rowing at '+para);}}
+});
+
+test('R06 live captions use the post-render audio clock, while captures and pause/seeks stay deterministic',async()=>{
+ const {captionFrame,captionAt}=await import('./captions.js'),track=read('caption-cues.json');
+ assert.equal(track.revision,6);assert.equal(track.acousticPauseAnchored,true);assert.equal(track.usesSceneTimelineForTiming,false);assert.equal(track.minCueFrames,6);assert.equal(track.maxReadabilityShiftFrames,0);
+ assert.equal(captionFrame(30,1.4,true,false,p.durationFrames),42,'do not reuse stale scene time after WebGL rendering');
+ assert.equal(captionFrame(30,1,true,false,p.durationFrames,180),35,'task-stable media time needs render-duration compensation');
+ assert.equal(captionFrame(30,1,false,false,p.durationFrames,180),30,'do not extrapolate paused audio');
+ assert.equal(captionFrame(30,1,true,true,p.durationFrames,180),30,'do not extrapolate offline capture');
+ assert.equal(captionFrame(30,1.4,true,true,p.durationFrames),30,'offline capture must stay source-frame based');
+ assert.equal(captionFrame(30,1.4,false,false,p.durationFrames),30,'paused seek must stay source-frame based');
+ assert.equal(captionFrame(30,1000,true,false,p.durationFrames),p.durationFrames-1);
+ assert.deepEqual(track.clauseAnchors.flatMap(a=>a.text.split(' ')),script.join(' ').split(' '));
+ let end=0;for(const a of track.clauseAnchors){assert(a.startSeconds>=end);assert(a.endSeconds>a.startSeconds);assert(a.endSeconds<=audio.durationSeconds);end=a.endSeconds;}
+ const second=track.clauseAnchors.find(a=>a.paragraph===2);assert(Math.abs(second.startSeconds*30-timeline[1].startFrame)>10,'caption phrases must not inherit the obsolete scene paragraph estimate');
+ for(const c of track.cues){assert.equal(captionAt(track.cues,captionFrame(0,c.startFrame/30,true,false,p.durationFrames)).id,c.id);}
 });
