@@ -2,7 +2,9 @@
 
 A 95.7-second vertical interactive draft based on the supplied narration and eight-scene brief. One shared Three.js environment contains an Art Deco office, an opening in its back wall, glass doors and a skyline beyond the window. Characters, desk, money, statements, investors, moving circular transfer mechanism and agents are authored as 3D geometry. The opening is warmer, the reveal cooler and the crisis redder. The amount is presented as a client-statement total including fictitious gains, not an amount of cash stolen. Characters, buildings and events are stylized reenactments, not historical likenesses or documentary footage.
 
-- `film.js`, `project.json` and `storyboard.json`: seekable scene source and 26 retimed shot intervals. Walking is keyframed rather than simulated; feet, handcuffs, door motion, the exit path and the breaking ring have been adjusted for continuity. The cash-flow visualization routes coins around the ring rather than through its empty center.
+- `film.js`, `project.json` and `storyboard.json`: seekable scene source and 26 retimed shot intervals. Rounded procedural characters use fixed-length two-bone arms for the stamp and briefcase; walking investors and agents use distance-driven keyframed legs, not a physical simulation. The cash-flow visualization routes coins around the ring rather than through its empty center.
+- `CARRINGTON_STUDY.md`: reference folder inventory, sampled visual review, reusable production ideas, specific application to this video, and limitations.
+- `kinematics.mjs`, `test_kinematics.mjs` and `browser-check.mjs`: two-link solver, distance-based gait and targeted hand-contact, room-envelope and seeking regression checks.
 - `voice-source/01.mp3`–`08.mp3`: original generated narration clips in script order.
 - `exports/Madoff-narration.mp3`: narration accelerated **1.15×** using a pitch-preserving time stretch. Long low-level gaps were shortened; roughly 0.2 seconds of each detected gap remain for intelligibility, plus a brief closing tail.
 - `exports/Madoff-voice-music-sfx.mp3`: narration with the original procedural score and effects, edited and accelerated together. Score/effects are muted during part of the numerical reveal, while speech continues.
@@ -29,9 +31,12 @@ The project uses the extracted portable toolkit plus installed locked npm depend
 ```sh
 .venv/bin/python /path/to/madoff-3d/build_audio.py /path/to/madoff-3d/voice-source /path/to/scratch /path/to/ffmpeg
 .venv/bin/python /path/to/madoff-3d/pace_audio.py /path/to/scratch /path/to/madoff-3d /path/to/ffmpeg
+node --test /path/to/madoff-3d/test_kinematics.mjs
+python3 /path/to/madoff-3d/test_timing.py
+node tools/restricted-runtime.mjs projects/madoff-3d/browser-check.mjs
 node tools/animations.mjs serve projects/madoff-3d --port 42370
 ```
 
 The interactive preview plays the mix as the master clock, and offers playback, scrubbing and shot selection. Browser-facing paths are relative. The audio clock controls the visualization, which may skip frames on slower machines. Copy all the regenerated source, JSON and MP3 files into the runtime project after rebuilding the audio.
 
-The revised project passed schema validation and the toolkit's start/middle/end inspection of all 26 shots, including deterministic seeking; the inspection reported two composition/occlusion warnings. The `amount` shot is an intentional full-screen typographic insert over black, so its manifest explicitly has no spatial subject mark; this exception is not applied to the rest of the film. Preview play/pause, audio clock and shot seeking were exercised in a browser. This is a rough stylized preview: no full-frame strict QA, human listening, measured word alignment, physics simulation or creative approval is claimed.
+The revised project passed schema validation and browser sampling at the start/middle/end of all 26 shots, with zero sampled failures or warnings. Eight stamp and four handoff samples checked grip/reach, prop support and arm-centerline clearance from the desktop; the shot samples also checked camera points against major room-envelope boxes. The escort's sampled horizontal center-spacing also passed a basic proxy check; five nonsequential pixel seeks passed. The `amount` shot is an intentional full-screen typographic insert over black, so its manifest explicitly has no spatial subject mark; this exception is not applied to the rest of the film. Preview play/pause, audio clock and shot seeking were exercised in a browser. This is a rough stylized preview: no all-frame collision QA, limb-thickness clearance, human listening, measured word alignment, physics simulation or creative approval is claimed.

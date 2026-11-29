@@ -1,6 +1,7 @@
 // A continuous procedural 3D Art Deco noir world. All motion is absolute-time
 // based; no reference photos, image plates, external models or AI frames are used.
 import {THREE,run,rng,renderer} from 'engine/core.js';
+import {solveTwoBone,gaitAt} from './kinematics.mjs';
 const P=window.__animationsProject, scene=new THREE.Scene(), rand=rng(642008);
 const camera=new THREE.PerspectiveCamera(48,P.width/P.height,.08,400);
 const stage={scene,camera,mood:{paint:false},moodName:'night',frame(){}};
@@ -21,6 +22,8 @@ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 const lerp=(a,b,t)=>a+(b-a)*t;
 // Connected office interior, wall opening and skyline beyond the same window.
 box(floorMat,0,-.16,0,15,.32,17);
+// A real floor continues through the arrest doorway into the corridor.
+box(floorMat,-5.65,-.16,-10,2.15,.32,5);
 for(let x=-7;x<=7;x+=1.4)box(mat(0x7a6444,{metalness:.4}),x,.004,0,.018,.012,16);
 for(let z=-8;z<=8;z+=1.4)box(mat(0x7a6444,{metalness:.4}),0,.005,z,14,.012,.018);
 // Back wall has an actual opening, not a composited background.
@@ -29,6 +32,11 @@ box(wall,-7.05,3.3,-7.25,.9,6.6,.3);box(wall,-4.25,3.3,-7.25,.9,6.6,.3);box(wall
 box(wall,5.65,3.3,-7.25,3.7,6.6,.3);
 box(wall,0,.85,-7.25,7.7,1.7,.3);box(wall,0,6.05,-7.25,7.7,1.1,.3);
 box(wall,-7.35,3.3,0,.3,6.6,14);box(wall,7.35,3.3,0,.3,6.6,14);
+// Ceiling and an open front doorway keep the office an architectural space
+// instead of a roofless set, while leaving the authored camera corridor clear.
+box(mat(0x344345),0,6.72,0,15,.24,16.9);
+for(const x of [-7.02,7.02])box(wall,x,3.3,8.25,.65,6.6,.3);
+box(wall,0,6.17,8.25,13.5,.86,.3);
 for(let x of [-3.9,-1.95,0,1.95,3.9])box(trim,x,3.8,-7.06,.09,4.25,.12);
 for(let y of [1.75,3.8,5.9])box(trim,0,y,-7.06,7.95,.09,.12);
 box(glass,0,3.83,-7.13,7.72,4.0,.02);
@@ -43,7 +51,16 @@ box(trim,0,6.45,-7.02,14.5,.12,.14);box(trim,0,.4,-7.02,14.5,.10,.14);
 for(let x of [-7.12,7.12])for(let z of [-5,-1,3,7]){
  box(trim,x,3.2,z,.12,6.4,.14);box(trim,x,5.8,z,.32,.08,.5);
 }
-for(let z of [-4,1,6])box(trim,0,6.55,z,14,.08,.08);
+for(let z of [-4,1,6]){
+ box(trim,0,6.55,z,14,.08,.08);
+ // Suspended, supported practical fixtures provide warm highlights.
+ cylinder(trim,0,6.38,z,.035,.3,.035);box(mat(0xffe2b4,{emissive:0x8b633a,emissiveIntensity:.4}),0,6.18,z,1.15,.09,.33);
+}
+// Built-in shelving and books add parallax without entering the central aisle.
+for(const z of [-3.7,.3,4.3]){
+ box(darkWood,-7.08,2.1,z,.45,4.1,1.6);
+ for(let y=.45;y<4;y+=.55){box(trim,-6.82,y,z,.06,.035,1.48);for(let k=0;k<6;k++){const book=box(mat([0x695242,0x55645c,0x6a6048][k%3]),-6.79,y+.19,z-.63+k*.22,.09,.36,.18);book.rotation.x=(k%3-1)*.04;}}
+}
 // A door opening on the back-left (stylised glass panels and brass outlines).
 const door=new THREE.Group();door.position.set(-5.65,0,-7.0);scene.add(door);
 const doorPanels=[];
@@ -78,19 +95,29 @@ box(mat(0x5a4131),0,1.1,0,1.6,.22,1.3,chair);box(mat(0x49392e),0,1.8,-.52,1.55,1
 for(const x of [-.6,.6])for(const z of [-.45,.45])box(darkWood,x,.55,z,.12,1.1,.12,chair);
 // Lamp, briefcase and manipulable cash/office objects.
 const deskLamp=new THREE.Group();desk.add(deskLamp);
+// Supported blotter, pen holder and filing tray for a lived-in office.
+box(mat(0x344a3f),-.1,1.857,-.38,1.5,.018,1.45,deskLamp);
+cylinder(darkWood,-1.08,1.98,-.55,.12,.22,.12,deskLamp);
+for(let k=0;k<3;k++){const pen=cylinder(trim,-1.08+(k-1)*.045,2.18,-.55,.012,.35,.012,deskLamp);pen.rotation.z=(k-1)*.15;}
+box(darkWood,1.65,1.91,.60,.86,.09,.6,deskLamp);
+for(let k=0;k<3;k++)box(ivory,1.65,1.97+k*.018,.60,.7,.012,.48,deskLamp);
 cylinder(trim,-1.65,1.95,-.12,.33,.1,.33,deskLamp);cylinder(trim,-1.65,2.22,-.12,.05,.48,.05,deskLamp);
 const lamp=shape(new THREE.ConeGeometry(.4,.44,16),mat(0x297254,{emissive:0x113822,emissiveIntensity:.25}),-1.65,2.55,-.12,1,1,1,deskLamp);lamp.rotation.x=Math.PI;
 const briefcase=new THREE.Group();desk.add(briefcase);briefcase.position.set(1.2,1.92,.05);
 box(mat(0x523923),0,0,0,1.15,.3,.7,briefcase);box(trim,0,.12,.36,1,.035,.025,briefcase);
 box(trim,0,.21,0,.42,.08,.08,briefcase);
-const stamp=new THREE.Group();desk.add(stamp);stamp.position.set(.4,1.9,.54);
-box(darkWood,0,.06,0,.42,.12,.32,stamp);cylinder(darkWood,0,.22,0,.1,.28,.1,stamp);ball(deskTop,0,.39,0,.13,.13,.13,stamp);
+// Papers and stamp share measured support heights. The old stack protruded
+// through the stamp and the stamp moved with no hand touching it.
+const PAPER_TOP=1.9275, STAMP_BASE=PAPER_TOP+.002;
 const paperGroup=new THREE.Group();desk.add(paperGroup);
 for(let i=0;i<6;i++){
- const page=new THREE.Group();page.position.set(-.15+i*.06,1.89+i*.025,.5-i*.07);page.rotation.y=(i-2)*.08;paperGroup.add(page);
+ const page=new THREE.Group();page.position.set(-.15+i*.06,1.875+i*.009,-.45-i*.05);page.rotation.y=(i-2)*.035;paperGroup.add(page);
  box(ivory,0,0,0,.85,.015,1.1,page);
  for(let j=0;j<5;j++)box(mat(0x777b72),-.12,.01,-.32+j*.13,.48,.004,.012,page);
 }
+const ink=box(mat(0x983f32),.10,PAPER_TOP+.0008,-.65,.31,.001,.21,desk);
+const stamp=new THREE.Group();desk.add(stamp);stamp.position.set(.10,STAMP_BASE,-.65);
+box(darkWood,0,.06,0,.42,.12,.32,stamp);cylinder(darkWood,0,.22,0,.1,.28,.1,stamp);ball(deskTop,0,.39,0,.13,.13,.13,stamp);
 const cashMat=mat(0x8d9c6b),bandMat=mat(0xc9b37d);const stacks=[];
 for(let i=0;i<18;i++){
  const g=new THREE.Group();desk.add(g);box(cashMat,0,0,0,.47,.12,.22,g);box(bandMat,0,.065,0,.09,.01,.22,g);
@@ -100,37 +127,68 @@ for(let i=0;i<18;i++){
 const skin=mat(0xc8a78d),hair=mat(0xaab0a5),eye=mat(0x172126),suit=mat(0x202d35),shirt=mat(0xded8c5),tie=mat(0x8e473a),lens=mat(0x1c272b),blackShoe=mat(0x171b1e);
 function person(parent,{clothes=suit,older=false,seated=false}={}){
  const g=new THREE.Group();parent.add(g);
- const body=box(clothes,0,1.05,0,.88,1.05,.52,g);
- box(shirt,0,1.43,.275,.34,.28,.015,g);
- const necktie=box(tie,0,1.2,.29,.1,.46,.02,g);necktie.rotation.z=.04;
+ const body=ball(clothes,0,1.05,0,.45,.55,.29,g);
+ box(shirt,0,1.38,.274,.27,.31,.018,g);
+ const necktie=box(tie,0,1.19,.294,.09,.40,.024,g);necktie.rotation.z=.04;
+ for(const side of [-1,1]){const lapel=box(clothes,side*.18,1.40,.29,.12,.28,.025,g);lapel.rotation.z=side*.37;}
+ for(let y of [.9,1.06])ball(trim,0,y,.295,.018,.018,.012,g);
  cylinder(skin,0,1.72,0,.18,.25,.18,g);
  const head=ball(skin,0,2.02,0,.39,.49,.35,g);
- if(!older)ball(mat(0x342b26),0,2.36,-.03,.37,.16,.33,g);
- ball(skin,0,1.99,.33,.09,.13,.08,g);
+ if(!older){
+  const cap=shape(new THREE.SphereGeometry(1,24,12,0,Math.PI*2,0,1.1),mat(0x342b26),0,2.02,0,.40,.505,.36,g);
+ }else{
+  // Connected grey hair wraps the back and temples instead of detached spheres.
+  const crown=shape(new THREE.SphereGeometry(1,24,12,Math.PI,Math.PI,.55,1.38),hair,0,2.02,0,.425,.50,.357,g);
+ }
+ ball(skin,0,1.99,.33,.075,.105,.065,g);
  for(const side of [-1,1]){
   ball(skin,side*.37,2.02,0,.09,.15,.09,g);
   ball(eye,side*.15,2.1,.322,.046,.04,.035,g);
-  if(older){ball(hair,side*.29,2.25,-.03,.13,.2,.27,g);box(lens,side*.15,2.1,.355,.24,.025,.025,g);}
-  const arm=new THREE.Group();arm.position.set(side*.52,1.48,0);g.add(arm);
-  const sleeve=box(clothes,0,-.35,.04,.22,.7,.23,arm);sleeve.rotation.z=-side*.1;
-  ball(skin,0,-.73,.04,.13,.13,.12,arm);if(side<0)g.userData.left=arm;else g.userData.right=arm;
+  if(older){const frame=shape(new THREE.TorusGeometry(.09,.009,6,24),lens,side*.15,2.1,.357,1,.72,1,g);}
+  const arm=new THREE.Group();arm.position.set(side*.42,1.48,0);g.add(arm);
+  const sleeve=shape(new THREE.CapsuleGeometry(.12,.48,4,10),clothes,0,-.35,.04,1,1,1,arm);sleeve.rotation.z=-side*.07;
+  const hand=ball(skin,0,-.73,.04,.11,.12,.10,arm);
+  if(side<0)g.userData.left=arm;else {g.userData.right=arm;g.userData.rightHand=hand;}
   const leg=new THREE.Group();leg.position.set(side*.2,.7,0);g.add(leg);
   const trouser=box(clothes,0,-.35,0,.25,.7,.28,leg);const shoe=box(blackShoe,0,-.62,.12,.28,.16,.48,leg);
-  if(side<0)g.userData.legLeft={leg,trouser,shoe};else g.userData.legRight={leg,trouser,shoe};
+  const record={leg,trouser,shoe};
+  if(!seated){
+   leg.visible=false;record.upper=cylinder(clothes,0,0,0,.105,1,.105,g);record.lower=cylinder(clothes,0,0,0,.09,1,.09,g);
+   record.knee=ball(clothes,0,0,0,.11,.11,.11,g);record.foot=box(blackShoe,0,.08,.10,.25,.16,.43,g);
+  }
+  if(side<0)g.userData.legLeft=record;else g.userData.legRight=record;
  }
- const mouth=shape(new THREE.TorusGeometry(.12,.012,6,16,Math.PI),lens,0,1.83,.326,1,1,1,g);mouth.rotation.z=Math.PI;
- if(older){const bridge=box(lens,0,2.1,.355,.12,.02,.03,g);head.scale.x=.42;}
+ const mouth=shape(new THREE.TorusGeometry(.085,.009,6,16,Math.PI),lens,0,1.83,.326,1,.45,1,g);mouth.rotation.z=Math.PI;g.userData.mouth=mouth;
+ if(older){box(lens,0,2.1,.355,.12,.018,.025,g);head.scale.x=.42;}
+ if(!seated){const shadow=shape(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({color:0x080d0b,transparent:true,opacity:.21,depthWrite:false}),0,.008,0,1,1,1,g);shadow.rotation.x=-Math.PI/2;}
  return g;
 }
-function walk(g,phase,amount){
- g.userData.legLeft.leg.rotation.x=amount*Math.sin(phase);
- g.userData.legRight.leg.rotation.x=-amount*Math.sin(phase);
+// Gait is driven by distance travelled, not elapsed time. During stance the
+// shoe offsets root travel; during swing it lifts and moves forward.
+function walk(g,distance,moving){
+ for(const [side,key] of [[-1,'legLeft'],[1,'legRight']]){
+  const l=g.userData[key];if(!l.upper){l.leg.rotation.x=moving?side*.10*Math.sin(distance*9):0;continue;}
+  const {z,y}=gaitAt(distance,moving,side);
+  const hip=[side*.2,.7,0],ankle=[side*.2,y,z],ik=solveTwoBone(hip,ankle,.42,.42,[0,0,1]);
+  setLimb(l.upper,hip,ik.joint,.105);setLimb(l.lower,ik.joint,ik.end,.09);l.knee.position.fromArray(ik.joint);l.foot.position.set(ankle[0],ankle[1],ankle[2]+.10);
+ }
 }
 // The seated figure's feet stay at floor height as the character stands.
 function bossLegs(height){for(const side of ['legLeft','legRight']){const {leg,trouser,shoe}=boss.userData[side];const length=.7+height;leg.rotation.x=0;trouser.position.y=-length/2;trouser.scale.y=length;shoe.position.y=-length+.08;}}
 const boss=person(scene,{older:true,seated:true});boss.position.set(0,.53,-.9);
+// A two-bone task arm reaches the stamp. Both links keep fixed lengths, while
+// its hand target is the stamp grip; the stamp never animates by itself.
+const stampArm=new THREE.Group();boss.add(stampArm);
+const upperArm=cylinder(suit,0,0,0,.13,1,.13,stampArm),lowerArm=cylinder(suit,0,0,0,.11,1,.11,stampArm);
+const armElbow=ball(suit,0,0,0,.13,.13,.13,stampArm),gripHand=ball(skin,0,0,0,.115,.11,.11,stampArm);
+function setLimb(mesh,a,b,radius){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.sub(start),length=delta.length();mesh.position.copy(start).addScaledVector(delta,.5);mesh.scale.set(radius,length,radius);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());}
+let taskReachError=0,taskGripDistance=0;
 const investorMats=[mat(0x55545a),mat(0x6a594a),mat(0x3f5457),mat(0x605349),mat(0x343d4d)];
 const customer=person(scene,{clothes:investorMats[0]});customer.position.set(2,0,4.8);customer.rotation.y=Math.PI;
+const offerArm=new THREE.Group();customer.add(offerArm);
+const offerUpper=cylinder(investorMats[0],0,0,0,.12,1,.12,offerArm),offerLower=cylinder(investorMats[0],0,0,0,.10,1,.10,offerArm);
+const offerElbow=ball(investorMats[0],0,0,0,.12,.12,.12,offerArm),offerHand=ball(skin,0,0,0,.11,.11,.11,offerArm);
+let offerReachError=0,offerGripDistance=0;
 const queue=[];for(let i=0;i<7;i++){const q=person(scene,{clothes:investorMats[i%investorMats.length]});q.scale.setScalar(.9);queue.push(q);}
 const agents=[];for(let i=0;i<2;i++){const a=person(scene,{clothes:mat(0x202b35)});a.scale.setScalar(1.16);box(trim,.24,1.35,.28,.09,.13,.02,a);agents.push(a);}
 // Attach the restraint to the hand rig, so it follows both the arm and body.
@@ -169,7 +227,7 @@ const transfers=[];for(let i=0;i<9;i++){const c=cylinder(mat(0x9bd0a3,{emissive:
 const flowPeople=[];
 for(const side of [-1,1]){
  const g=new THREE.Group();mechanism.add(g);g.position.set(side*3.55,-.55,.05);g.scale.setScalar(.35);
- person(g,{clothes:investorMats[side<0?2:3]});flowPeople.push(g);
+ const actor=person(g,{clothes:investorMats[side<0?2:3]});walk(actor,0,false);flowPeople.push(g);
 }
 // Two pipe segments peel apart when withdrawals overwhelm the system.
 const fracture=new THREE.Group();mechanism.add(fracture);
@@ -204,14 +262,19 @@ const views={
  reputation:[[3,3.6,7],[1.4,3.2,5.8],[0,2,-1]],secret:[[-2,3.4,-3.4],[-1,3,-1.9],[0,1.9,.4]],emptytrade:[[-.7,2.8,-2.2],[-.7,2.65,-1.9],[-.65,2.27,.1]],
  scheme:[[0,5.4,12],[.4,5,10.5],[0,3.3,.8]],inflow:[[-1.3,4.9,12],[-.6,4.5,11],[0,3.5,1]],papers:[[2,4.5,8],[.3,4.4,6],[0,3,1]],outflow:[[1.5,4.8,12],[.3,4.6,11],[0,3.5,1]],growth:[[-1,5,11],[1,4.8,10],[0,3.3,1]],
  market:[[3.1,4.7,-2.0],[3.7,4.2,-3.6],[4,3.9,-6.8]],crisis:[[6,4.8,10],[4.2,4.2,8],[2,2,1]],run:[[-3,5,12],[-.5,4.8,10],[0,3.3,1]],
- confession:[[3.4,3.8,7],[1.6,3.3,5.8],[0,2,-1]],arrest:[[-6,3.5,5],[-5.5,3.3,3.8],[-1,1.9,-1.5]],exit:[[-5.5,3.6,4],[-5.0,3.4,2.5],[-3.7,1.9,-4.1]],
+ confession:[[3.4,3.8,7],[1.6,3.3,5.8],[0,2,-1]],arrest:[[-4.4,4.5,6],[-3.8,4.0,5],[-.8,2.0,-1.4]],exit:[[-5.5,3.6,4],[-1.5,3.7,2.5],[-3.7,1.9,-4.1]],
  accounts:[[1,4,7],[0,4,4],[0,3,0]],amount:[[0,4.5,6],[0,4,5],[0,3,0]],sentence:[[1,4,7],[0,4,6],[0,2,0]],
  empty:[[3.8,4,7],[2.5,3.8,6],[0,1.9,-1.3]],pullback:[[1,4,-10],[0,7,-23],[0,3,0]]
 };
+// Small, individually authored arcs replace generic camera wobble: the
+// portrait approaches, the queue tracks along the line, and the crisis dips.
+// These are shot cuts within one world, not a claim of continuous travel.
+const cameraArcs={office:[-.22,.12,0],handoff:[-.14,-.06,.12],stamp:[.10,.10,.08],investors:[.22,.10,0],queue:[-.16,.08,-.08],window:[.18,.12,0],market:[.10,-.08,0],crisis:[.18,-.14,0],arrest:[-.12,.10,0],exit:[-.12,.06,0],pullback:[.12,.20,0]};
 function update(playTime,i){
  const t=sourceTime(playTime),id=P.shots[i].id,[a,b]=bounds[i],u=Math.max(0,Math.min(1,(playTime-a)/(b-a))), crisis=t>=68&&t<85, night=t>=30;
- const [from,to,target]=views[id],move=smooth(u);camera.position.set(lerp(from[0],to[0],move)+.035*Math.sin(t*.35),lerp(from[1],to[1],move)+.035*Math.sin(t*.5),lerp(from[2],to[2],move));
- camera.fov=['scheme','inflow','outflow','growth','run'].includes(id)?65:48;camera.updateProjectionMatrix();
+ const [from,to,target]=views[id],move=smooth(u),arc=cameraArcs[id]||[0,0,0],arcWeight=4*move*(1-move);
+ camera.position.set(lerp(from[0],to[0],move)+arc[0]*arcWeight,lerp(from[1],to[1],move)+arc[1]*arcWeight,lerp(from[2],to[2],move)+arc[2]*arcWeight);
+ camera.fov=['scheme','inflow','outflow','growth','run'].includes(id)?65:id==='arrest'?55:48;camera.updateProjectionMatrix();
  // Follow the escort across the office rather than leaving the principal out of frame.
  if(id==='exit')camera.lookAt(lerp(-1.0,-5.2,move),2,lerp(-1.5,-7,move));else camera.lookAt(...target);
  camera.updateMatrixWorld();
@@ -220,24 +283,62 @@ function update(playTime,i){
  crisisScreens.forEach(o=>o.visible=crisis);
  boss.visible=t<102&&!['emptytrade','scheme','inflow','outflow','growth','run'].includes(id);chair.visible=true;paperGroup.visible=t<120;deskLamp.visible=t<120;
  if(id==='exit'){
-  const q=smooth(u);boss.position.set(-5.45*q,.65,lerp(-.9,-8.1,q));boss.rotation.y=Math.PI;bossLegs(.65);walk(boss,u*14,.16*Math.sin(Math.PI*u));
+  const q=smooth(u);boss.position.set(-5.45*q,.65,lerp(-.9,-8.1,q));boss.rotation.y=Math.atan2(-5.45,-7.2);bossLegs(.65);walk(boss,q*9,u>.01&&u<.99);
  }else{
   const standing=t>=85?smooth((t-88)/2):0;boss.position.set(0,.53+standing*.12,-.9);boss.rotation.y=t<85?.05*Math.sin(t*.5):-.15*standing;bossLegs(boss.position.y);
  }
- boss.userData.left.rotation.x=.2*Math.sin(t*.8);boss.userData.right.rotation.x=(t>=7&&t<9)?-.85*Math.sin((t-7)*Math.PI):.08*Math.sin(t*.7);
- customer.visible=t<15;customer.position.z=lerp(4.8,2.8,smooth((t-1)/4));customer.userData.right.rotation.x=t<7?-.9*smooth((t-2)/2):0;walk(customer,t*4,.15*Math.sin(Math.PI*smooth((t-1)/4)));
- briefcase.visible=t<28;briefcase.position.z=t<7?lerp(1.05,-.2,smooth((t-3)/3)):-.2;
- stamp.visible=t<15;stamp.position.y=1.9+((t>=7&&t<9)?.18*Math.abs(Math.sin((t-7)*Math.PI)):0);
+ boss.userData.mouth.scale.y=t>=68?.08:.45;
+ boss.userData.left.rotation.x=.12*Math.sin(t*.8);boss.userData.right.rotation.x=.08*Math.sin(t*.7);
+ const arrival=smooth((t-1)/4);customer.visible=t<15;customer.position.z=lerp(4.8,2.4,arrival);customer.userData.right.rotation.x=0;walk(customer,arrival*2.4,t>1&&t<5);
+ briefcase.visible=t<28;briefcase.position.z=lerp(1.05,.65,smooth((t-5.45)/1.1));
+ const offering=smooth((t-4.75)/.50)*(1-smooth((t-6.8)/.45));offerArm.visible=offering>.001;customer.userData.right.visible=!offerArm.visible;
+ if(offerArm.visible){
+  scene.updateMatrixWorld(true);
+  const rest=customer.worldToLocal(customer.userData.rightHand.getWorldPosition(new THREE.Vector3()));
+  const grip=customer.worldToLocal(briefcase.localToWorld(new THREE.Vector3(0,.22,0)));
+  const target=rest.lerp(grip,offering),shoulder=[.42,1.48,0],ik=solveTwoBone(shoulder,target.toArray(),.75,.75,[0,1,0]);
+  setLimb(offerUpper,shoulder,ik.joint,.12);setLimb(offerLower,ik.joint,ik.end,.10);offerElbow.position.fromArray(ik.joint);offerHand.position.fromArray(ik.end);
+  offerReachError=ik.reachError;offerGripDistance=offerHand.position.distanceTo(grip);
+ }else{offerReachError=0;offerGripDistance=0;}
+ stamp.visible=t<15;ink.visible=t>=7.2&&t<120;
+ const held=smooth((t-6.2)/.45)*(1-smooth((t-9.15)/.5));
+ const lift=smooth((t-6.75)/.3)*(1-smooth((t-8.55)/.35));
+ const press=Math.min(1,(1-smooth(Math.abs(t-7.2)/.22))+(1-smooth(Math.abs(t-8.0)/.22)));
+ stamp.position.y=STAMP_BASE+.14*lift*(1-press);
+ stampArm.visible=held>.001;boss.userData.right.visible=!stampArm.visible;
+ if(stampArm.visible){
+  // Convert the physical prop grip and the resting wrist into actor-local
+  // coordinates before solving; this survives boss rotation and camera seeks.
+  scene.updateMatrixWorld(true);
+  const rest=boss.worldToLocal(boss.userData.rightHand.getWorldPosition(new THREE.Vector3()));
+  const grip=boss.worldToLocal(stamp.localToWorld(new THREE.Vector3(.20,.39,0)));
+  const target=rest.lerp(grip,held),shoulder=[.42,1.48,0],ik=solveTwoBone(shoulder,target.toArray(),.59,.59,[.5,-1,0]);
+  setLimb(upperArm,shoulder,ik.joint,.13);setLimb(lowerArm,ik.joint,ik.end,.11);
+  armElbow.position.fromArray(ik.joint);gripHand.position.fromArray(ik.end);
+  taskReachError=ik.reachError;taskGripDistance=gripHand.position.distanceTo(grip);
+ }else{taskReachError=0;taskGripDistance=0;}
  stacks.forEach((g,k)=>{g.visible=t<68&&t>5+k*.22;g.scale.setScalar(smooth((t-5-k*.22)/.8));});
- queue.forEach((q,k)=>{q.visible=(t>=15+k*.7&&t<30)||(t>=68&&t<85);const x=3.6+(k%2)*1.0,z=3+Math.floor(k/2)*1.45;const stride=crisis?.32:.12;q.position.set(x+stride*Math.sin(t*1.4+k),0,z+stride*Math.sin(t*1.9+k));q.rotation.y=Math.PI;q.userData.left.rotation.x=.18*Math.sin(t*2+k);q.userData.right.rotation.x=.15*Math.cos(t*2+k);walk(q,t*3+k,crisis?.14:.06);});
+ queue.forEach((q,k)=>{
+  q.visible=(t>=15+k*.7&&t<30)||(t>=68&&t<85);const x=3.6+(k%2)*1.0,z=3+Math.floor(k/2)*1.45;
+  const rush=crisis?smooth((t-68-k*.25)/4):0;q.position.set(x,0,z-.6*rush);q.rotation.y=Math.PI;
+  q.userData.left.rotation.x=.18*Math.sin(t*2+k);q.userData.right.rotation.x=.15*Math.cos(t*2+k);walk(q,.6*rush,crisis&&rush>0&&rush<1);
+ });
  agents.forEach((a,k)=>{
-  a.visible=t>=85&&t<102;const entrance=smooth((t-85)/6);
-  if(id==='exit'){const q=smooth(u);a.position.set(lerp(-2.5+k*.8,-5.9+k*.5,q),0,lerp(-1.4+k*.5,-7.8+k*.5,q));a.rotation.y=Math.PI;walk(a,u*14+k,.16*Math.sin(Math.PI*u));}
-  else {a.position.set(lerp(-5.95+k*.6,-2.5+k*.8,entrance),0,lerp(-7.8,-1.4+k*.5,entrance));a.rotation.y=0;walk(a,t*3+k,.14*Math.sin(Math.PI*entrance));}
+  a.visible=t>=85&&t<102;const entrance=smooth((t-85-k*.75)/5);
+  const startX=-5.65,startZ=-7.8-k*1.6,endX=-2.75+k*1.4,endZ=-1.7+k*.2;
+  if(id==='exit'){
+   const q=smooth(u),destX=-5.65+(k-.5)*.3,destZ=-9.7+k*3.2,dx=destX-endX,dz=destZ-endZ,bow=k===1?-.65:0;
+   a.position.set(lerp(endX,destX,q)+bow*Math.sin(Math.PI*q),0,lerp(endZ,destZ,q));a.rotation.y=Math.atan2(dx+bow*Math.PI*Math.cos(Math.PI*q),dz);
+   // Integrate the curved path length so planted feet track actual root travel.
+   let distance=0;const steps=12;for(let j=0;j<steps;j++){const v=q*(j+.5)/steps;distance+=Math.hypot(dx+bow*Math.PI*Math.cos(Math.PI*v),dz)*q/steps;}
+   walk(a,distance,u>.01&&u<.99);
+  }else{
+   const dx=endX-startX,dz=endZ-startZ;a.position.set(lerp(startX,endX,entrance),0,lerp(startZ,endZ,entrance));a.rotation.y=Math.atan2(dx,dz);walk(a,Math.hypot(dx,dz)*entrance,entrance>0&&entrance<1);
+  }
   a.userData.left.rotation.x=t>=90&&id!=='exit'?-.9:.3*Math.sin(t*3+k);a.userData.right.rotation.x=-a.userData.left.rotation.x;
  });
  const opening=id==='exit'?1:(t>=85&&t<102?smooth((t-85)*1.2):0);
- for(const {side,panel} of doorPanels)panel.position.x=side*(.55+.5*opening);
+ for(const {side,panel} of doorPanels)panel.position.x=side*(.55+.75*opening);
  cuffs.visible=t>=90&&t<102;
  // Keep the opening portrait unobscured; the inactive screens are revealed from behind.
  monitors.visible=id==='secret'||id==='emptytrade';monitorScreens.forEach(c=>c.visible=false);
@@ -289,4 +390,14 @@ function overlay(ctx,playTime){
  }
  ctx.restore();
 }
+// Narrow interaction telemetry for regression tests; it does not claim that
+// every mesh in this stylised scene has physically simulated collisions.
+window.madoffTaskInspect=()=>{
+ scene.updateMatrixWorld(true);
+ const pos=(obj)=>obj.getWorldPosition(new THREE.Vector3()).toArray();
+ return {stampVisible:stamp.visible,handActive:stampArm.visible,gripDistance:taskGripDistance,reachError:taskReachError,stampBase:stamp.position.y,paperTop:PAPER_TOP,handAttached:stampArm.parent===boss,
+  stampArmPoints:[boss.localToWorld(new THREE.Vector3(.42,1.48,0)).toArray(),pos(armElbow),pos(gripHand)],
+  offerActive:offerArm.visible,offerReachError,offerGripDistance,offerArmPoints:[customer.localToWorld(new THREE.Vector3(.42,1.48,0)).toArray(),pos(offerElbow),pos(offerHand)],
+  camera:camera.position.toArray(),boss:boss.position.toArray(),agents:agents.map(a=>a.position.toArray())};
+};
 run({shots,overlay,captions:[],music:{on:false}});
