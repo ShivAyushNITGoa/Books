@@ -23,3 +23,11 @@ export function wavePose(x,z,time,yaw=0){const span=2,h=waveHeight(x,z,time),fro
 // Reduce climbing speed on steep terrain while preserving a small downhill gain.
 // This is traction assistance, not a slope prohibition, so existing routes work.
 export function slopeSpeedFactor(rise,distance=2){const slope=rise/Math.max(.01,distance);return slope>0?Math.max(.52,1-slope*.9):Math.min(1.1,1-slope*.15);}
+
+// Pull the third-person camera forward when its boom would cross a solid.
+// The extra gap keeps the camera's near plane from cutting through a wall.
+export function cameraBoom(start,yaw,clear,length=4.7){
+ const step=.15,dx=-Math.sin(yaw),dz=-Math.cos(yaw);let distance=0;
+ for(let d=step;d<=length;d+=step){if(!clear(start.x+dx*d,start.z+dz*d))return Math.max(0,d-step-.2);distance=d;}
+ return clear(start.x+dx*length,start.z+dz*length)?length:Math.max(0,distance-.2);
+}

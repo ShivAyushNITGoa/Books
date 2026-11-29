@@ -1,5 +1,6 @@
 import * as T from '../assets/vendor/three.module.js';
 import {heightAt} from './world.js';
+import {rectCollider} from './collision.js';
 import {ERANGEL_RIDGE,ERANGEL_POND,ERANGEL_GEOGRAPHY} from './erangel-geography.js';
 
 // Authored natural scenery. Each solid trunk or rock has a matching collider;
@@ -58,8 +59,8 @@ export function createErangelLandscape(parent){
  activeLandmark='nature:erangel:beach';
  // Beached rowboats are scenery only; the existing player boat remains at the pier.
  const beach=byId('beach'),hullGeo=new T.SphereGeometry(1,12,6,0,Math.PI*2,0,Math.PI/2),plankGeo=new T.BoxGeometry(1,1,1);
- for(const [dx,dz,material,angle] of [[25,12,mats.boat,.25],[-35,22,mats.boatBlue,-.3]]){const x=beach.x+dx,z=beach.z+dz,y=heightAt(x,z);const hull=new T.Mesh(hullGeo,material);hull.position.set(x,y+1.1,z);hull.scale.set(5,1.15,2.3);hull.rotation.set(Math.PI,angle,0);hull.userData.landmark=activeLandmark;hull.userData.sceneryBoat=true;group.add(hull);mesh(plankGeo,mats.bark,x,z,y+1.12,2,.2,3.4,angle);colliders.push({x,z,radius:3});}
- for(const [dx,dz] of [[-22,-8],[20,-12],[0,30]]){const x=beach.x+dx,z=beach.z+dz,y=heightAt(x,z);mesh(plankGeo,mats.bark,x,z,y+.35,4,.5,.5,.4);}
+ for(const [dx,dz,material,angle] of [[25,12,mats.boat,.25],[-35,22,mats.boatBlue,-.3]]){const x=beach.x+dx,z=beach.z+dz,y=heightAt(x,z);const hull=new T.Mesh(hullGeo,material);hull.position.set(x,y+1.1,z);hull.scale.set(5,1.15,2.3);hull.rotation.set(Math.PI,angle,0);hull.userData.landmark=activeLandmark;hull.userData.sceneryBoat=true;group.add(hull);mesh(plankGeo,mats.bark,x,z,y+1.12,2,.2,3.4,angle);colliders.push({...rectCollider(x,z,10,4.6,angle),kind:'scenery-boat'});}
+ for(const [dx,dz] of [[-22,-8],[20,-12],[0,30]]){const x=beach.x+dx,z=beach.z+dz,y=heightAt(x,z);mesh(plankGeo,mats.bark,x,z,y+.35,4,.5,.5,.4);colliders.push({...rectCollider(x,z,4,.5,.4),kind:'log'});}
  activeLandmark='nature:erangel:rock-field';
  // Tall isolated granite towers stand out against the eastern skyline.
  const stones=byId('rock-field');

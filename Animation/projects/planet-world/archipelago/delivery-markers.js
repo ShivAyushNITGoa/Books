@@ -1,6 +1,6 @@
 import * as T from '../assets/vendor/three.module.js';
 import {heightAt} from './terrain.js';
-// Non-solid delivery posts and cargo. The carried crate follows the explorer.
+// Delivery posts and stationary crates are solid; carried cargo follows the explorer.
 export function createDeliveryMarkers(scene,deliveries){
  const wood=new T.MeshStandardMaterial({color:'#966c48'}),dark=new T.MeshStandardMaterial({color:'#40594e'}),gold=new T.MeshStandardMaterial({color:'#f2d581',emissive:'#92712a',emissiveIntensity:.4}),cloth=new T.MeshStandardMaterial({color:'#b45e4f'}),cube=new T.BoxGeometry(1,1,1),ball=new T.IcosahedronGeometry(1,1),markers=new Map();
  function part(parent,geometry,material,x,y,z,sx,sy,sz){const mesh=new T.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;}

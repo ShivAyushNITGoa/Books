@@ -1,6 +1,6 @@
 import * as T from '../assets/vendor/three.module.js';
 import {walkingHeight} from './terrain.js';
-// Decorative, non-solid pier signs, catch markers and a bobber shown during a cast.
+// Pier sign posts are solid; catch markers and the bobber are decorative.
 export function createFishingMarkers(scene,spots){
  const wood=new T.MeshStandardMaterial({color:'#896a48'}),dark=new T.MeshStandardMaterial({color:'#344d4a'}),gold=new T.MeshStandardMaterial({color:'#f4d47c',emissive:'#8b6b23',emissiveIntensity:.4}),white=new T.MeshStandardMaterial({color:'#f4eee0'}),red=new T.MeshStandardMaterial({color:'#d76154'}),box=new T.BoxGeometry(1,1,1),sphere=new T.IcosahedronGeometry(1,1),markers=new Map();
  function part(group,geo,material,x,y,z,sx,sy,sz){const mesh=new T.Mesh(geo,material);mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);group.add(mesh);return mesh;}

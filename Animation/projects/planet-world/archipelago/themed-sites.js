@@ -66,7 +66,7 @@ export function createThemedSite(scene,site){
  // from its approach without obstructing the selected walking destination.
  pole('timber',4,-16,2.3,.25);box('wood',4,-16,2.5,2.5,.9,.25);
  const dry=['miramar','karakin'].includes(site.island.id),snow=['vikendi','livik'].includes(site.island.id),urban=['deston','haven','aftermath'].includes(site.island.id);
- for(const [x,z] of [[-17,-9],[17,-9],[-17,10],[17,10]]){part(ball,dry?'sand':snow?'snow':urban?'stone':'green',x,z,.4,1.2,.8,1);box(dry?'rust':urban?'metal':'timber',x+2,z,.28,1,.55,1);}
+ for(const [x,z] of [[-17,-9],[17,-9],[-17,10],[17,10]]){part(ball,dry?'sand':snow?'snow':urban?'stone':'green',x,z,.4,1.2,.8,1);box(dry?'rust':urban?'metal':'timber',x+2,z,.28,1,.55,1,true);}
  const group=new T.Group();group.userData.themedSite=site.id;scene.add(group);let count=0;
  for(const [geom,byMat] of batches)for(const [mat,matrices] of byMat){const mesh=new T.InstancedMesh(geom,mats[mat],matrices.length);matrices.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));mesh.computeBoundingSphere();group.add(mesh);count+=matrices.length;}
  return {group,colliders,count};

@@ -1,6 +1,6 @@
 import * as T from '../assets/vendor/three.module.js';
 import {heightAt} from './terrain.js';
-// Objects are decorative/non-solid; a matching accessible action appears nearby.
+// Grounded props have matching collision footprints; actions work from nearby.
 export function createLanternMarkers(scene,parts,camp){
  const wood=new T.MeshStandardMaterial({color:'#73583c'}),metal=new T.MeshStandardMaterial({color:'#a5ada4',metalness:.35,roughness:.55}),glow=new T.MeshStandardMaterial({color:'#f7d486',emissive:'#b88128',emissiveIntensity:.65}),cloth=new T.MeshStandardMaterial({color:'#ded2ad'}),box=new T.BoxGeometry(1,1,1),sphere=new T.IcosahedronGeometry(1,1),cyl=new T.CylinderGeometry(1,1,1,12),objects=new Map();
  function part(group,geo,mat,x,y,z,sx,sy,sz){const mesh=new T.Mesh(geo,mat);mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);group.add(mesh);return mesh;}

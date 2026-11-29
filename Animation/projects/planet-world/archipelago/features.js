@@ -225,17 +225,17 @@ export function createIslandFeatures(scene){
     if(island.id==='erangel'&&roadDistance(island.x+px,island.z+pz)<9||islandInfluence(island,island.x+px,island.z+pz)>.88||at(px,pz)<5||Math.abs(px)<25&&pz>0||nearBuilding(px,pz,7)||nearTheme(px,pz,35)||nearHamlet(px,pz,100)||Math.hypot(px+400,pz+120)<85||Math.hypot(px-400,pz-120)<85||(['erangel','deston'].includes(island.id)&&Math.hypot(px-260,pz+260)<250))continue;
     const variant=n%5,scale=.65+noise(n*.4,48)*1.1,rot=noise(n*.2,23)*Math.PI*2;
     if(variant<2){add(ball,dry?'sand':cold?'snow':'stone',px,pz,scale*.35,scale*1.2,scale*.7,scale,rot);colliders.push({x:island.x+px,z:island.z+pz,radius:scale,kind:'rock'});}
-    else if(variant===2)add(cone,dry?'green':cold?'dark':'green',px,pz,scale*.8,scale*.65,scale*1.6,scale*.65,rot);
-    else if(variant===3)add(ball,dry?'gold':cold?'dark':'green',px,pz,scale*.45,scale*1.3,scale*.8,scale*1.1,rot);
+    else if(variant===2){add(cone,dry?'green':cold?'dark':'green',px,pz,scale*.8,scale*.65,scale*1.6,scale*.65,rot);colliders.push({x:island.x+px,z:island.z+pz,radius:scale*.65,kind:'shrub'});}
+    else if(variant===3){add(ball,dry?'gold':cold?'dark':'green',px,pz,scale*.45,scale*1.3,scale*.8,scale*1.1,rot);colliders.push({x:island.x+px,z:island.z+pz,radius:scale,kind:'shrub'});}
     else{add(cyl,industrial?'rust':tropical?'timber':dry?'sand':'timber',px,pz,scale*.45,scale*.55,scale*.9,scale*.55,rot);colliders.push({x:island.x+px,z:island.z+pz,radius:scale*.55,kind:'barrel'});}
    }
    for(const b of buildings.filter(b=>b.island===island.id&&b.label.includes('neighbourhood'))){
     const px=b.x-island.x+b.w/2+2,pz=b.z-island.z-1;
     add(cyl,industrial?'rust':dry?'sand':'timber',px,pz,.65,.6,1.3,.6);colliders.push({x:island.x+px,z:island.z+pz,radius:.6,kind:'barrel'});
-    add(ball,tropical?'green':cold?'snow':dry?'gold':'green',px+2,pz-2,.45,1.1,.9,1.1);
+    add(ball,tropical?'green':cold?'snow':dry?'gold':'green',px+2,pz-2,.45,1.1,.9,1.1);colliders.push({x:island.x+px+2,z:island.z+pz-2,radius:.8,kind:'shrub'});
     add(cube,industrial?'metal':'timber',px,pz+3,1,.12,2,.12);colliders.push({x:island.x+px,z:island.z+pz+3,radius:.1,kind:'post'});
     add(cube,industrial?'blue':dry?'rust':tropical?'gold':'red',px,pz+3,2.1,.55,.6,.5);
-    add(cube,dry?'sand':cold?'stone':'timber',px-2,pz-4,.25,1.8,.5,1.1);
+    add(cube,dry?'sand':cold?'stone':'timber',px-2,pz-4,.25,1.8,.5,1.1);colliders.push({...rectCollider(island.x+px-2,island.z+pz-4,1.8,1.1),kind:'planter'});
     add(ball,tropical?'gold':dry?'green':cold?'snow':'green',px-2,pz-4,.65,1.5,.55,.8);
    }
    for(const [geom,byMat] of instances)for(const [mat,matrices] of byMat){const mesh=new T.InstancedMesh(geom,materials[mat],matrices.length);matrices.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));mesh.computeBoundingSphere();mesh.userData.forestIsland=island.id;g.add(mesh);}

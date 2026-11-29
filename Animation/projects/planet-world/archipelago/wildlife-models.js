@@ -1,6 +1,6 @@
 import * as T from '../assets/vendor/three.module.js';
 import {heightAt} from './terrain.js';
-// Small stylised, non-solid birds; they bob and move their wings on a fixed perch.
+// Small stylised birds bob and move their wings on a solid fixed perch.
 export function createWildlifeModels(scene,birds){
  const models=new Map(),bodyGeometry=new T.IcosahedronGeometry(1,1),wingGeometry=new T.ConeGeometry(1,1,5),perchGeometry=new T.CylinderGeometry(.5,.7,1,8),beakGeometry=new T.ConeGeometry(1,1,5),perch=new T.MeshStandardMaterial({color:'#80715b'}),beak=new T.MeshStandardMaterial({color:'#d6a85e'}),colors={meadow:'#a57d55',snow:'#dfdfd4',jungle:'#5e9b68'};
  for(const bird of birds){const root=new T.Group();root.position.set(bird.x,heightAt(bird.x,bird.z),bird.z);root.userData.wildlifeId=bird.id;scene.add(root);const stone=new T.Mesh(perchGeometry,perch);stone.position.y=.45;stone.scale.set(1.2,.9,1.2);root.add(stone);

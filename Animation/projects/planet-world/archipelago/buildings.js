@@ -89,9 +89,9 @@ export function createBuilding(scene,{x,z,y,w=16,d=12,h=7,wall='white',roof='roo
   const accent=design.accent;
   for(const sideSign of [-1,1]){const px=sideSign*(door/2+piece/2);box(accent,px,h*.61,front+.48,Math.min(3.1,piece*.75),.18,.16);}
   if(design.detail==='shutters')for(const sign of [-1,1])box('blue',sign*(side-1),h*.62,front+.3,.45,2.5,.2);
-  if(design.detail==='frame'){for(const xx of [-side+.4,0,side-.4])box('timber',xx,h/2,back+.28,.3,h,.25);for(const yy of [1.4,h*.55])box('timber',0,yy,front+.28,w,.24,.2);}
+  if(design.detail==='frame'){for(const xx of [-side+.4,0,side-.4])box('timber',xx,h/2,back+.28,.3,h,.25);for(const yy of [1.4,h*.55])for(const sign of [-1,1])box('timber',sign*(door+piece)/2,yy,front+.28,piece,.24,.2);}
   if(design.detail==='chimney')box('stone',-side+1.7,h+3,back+1.7,1.7,6,1.7);
-  if(design.detail==='porch'){for(const xx of [-side+1,side-1])box('wood',xx,2,front+1.5,.28,4,.28);box('gold',0,4.1,front+1,w+.2,.35,2.5);}
+  if(design.detail==='porch'){for(const xx of [-side+1,side-1])box('wood',xx,2,front+1.5,.28,4,.28,true);box('gold',0,4.1,front+1,w+.2,.35,2.5);}
   if(design.detail==='planters')for(const sign of [-1,1]){const xx=sign*(door/2+piece/2);box('wood',xx,2.5,front+.7,2.5,.45,.7);box('green',xx,2.85,front+.7,2.2,.4,.5);}
   if(design.detail==='glass'){box('glass',side+.25,3,0,.16,3,d*.6);for(const zz of [-d*.25,0,d*.25])box('white',side+.36,3,zz,.15,3,.14);}
   if(design.detail==='stripes')for(const yy of [1,2.5,4,5.5])box('white',0,yy,back+.24,w,.12,.12);
