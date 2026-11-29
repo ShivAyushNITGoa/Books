@@ -15,6 +15,6 @@ function route(start,goal,clear,step,maxNodes){
  // Simplify only when every intervening segment is clear.
  const out=[];let from=start;for(let i=0;i<path.length;){let j=path.length-1;while(j>i&&!segmentClear(from,path[j],clear,Math.min(step/4,.4)))j--;out.push(path[j]);from=path[j];i=j+1;}return out;
 }
-export function walkingRoute(start,goal,colliders=[]){if(Math.hypot(goal.x-start.x,goal.z-start.z)>3000)return null;const near=colliderIndex(colliders);return route(start,goal,(x,z)=>canTravel(x,z,near(x,z)),5,100000);}
-export function sailingRoute(start,goal){return route(start,goal,canSail,40,100000);}
+export function walkingRoute(start,goal,colliders=[],allowed=()=>true){if(Math.hypot(goal.x-start.x,goal.z-start.z)>3000)return null;const near=colliderIndex(colliders);return route(start,goal,(x,z)=>allowed(x,z)&&canTravel(x,z,near(x,z)),5,100000);}
+export function sailingRoute(start,goal,allowed=()=>true){return route(start,goal,(x,z)=>allowed(x,z)&&canSail(x,z),40,100000);}
 export function routeDistance(start,path){let p=start,total=0;for(const q of path){total+=Math.hypot(q.x-p.x,q.z-p.z);p=q;}return total;}

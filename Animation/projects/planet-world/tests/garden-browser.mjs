@@ -10,6 +10,8 @@ try{
  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--enable-unsafe-swiftshader',...(process.env.CHROMIUM_PATH?['--single-process','--no-zygote','--in-process-gpu','--use-gl=angle','--use-angle=swiftshader']:[])]});
   const context=await browser.newContext({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500}),page=await context.newPage(),errors=[];page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));
+  // Activity smoke tests start with all islands unlocked; progression is tested separately.
+  await page.goto(base+'index.html');await page.evaluate(()=>localStorage.setItem('planet-world-levels-v1',JSON.stringify({version:1,completed:5,step:0})));
   await page.goto(base+'coast.html');await page.waitForSelector('#loading',{state:'hidden',timeout:120000});
   await page.locator('#game-menu').click();await page.locator('[data-menu-tab="garden"]').click();assert.equal(await page.locator('#garden-plant').isDisabled(),true);await page.locator('#garden-target').click();assert.equal(await page.locator('#destination').inputValue(),'point');
   const visit=async(garden,offset=0)=>{const cp={version:1,mode:'foot',x:garden.x,z:garden.z+offset,yaw:0,pitch:offset?-0.35:-.04,flyY:80,boat:{x:DOCKS.erangel.x,z:DOCKS.erangel.z,yaw:0,name:'erangel'}};await page.evaluate(cp=>localStorage.setItem('planet-world-checkpoint-v1',JSON.stringify(cp)),cp);await page.reload();await page.waitForSelector('#loading',{state:'hidden',timeout:120000});};

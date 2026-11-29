@@ -39,7 +39,7 @@ async function checkOfflineCache(){
   const registration=await navigator.serviceWorker.ready;if(!registration.active)return;
   const channel=new MessageChannel();
   const version=await new Promise(resolve=>{const timer=setTimeout(()=>resolve(null),3000);channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);};registration.active.postMessage('planet-world-cache-version',[channel.port2]);});
-  channel.port1.close();offlineReady=version==='planet-world-shell-v58';updateConnection();
+  channel.port1.close();offlineReady=version==='planet-world-shell-v59';updateConnection();
  }catch{offlineReady=false;updateConnection();}
 }
 window.addEventListener('online',()=>{updateConnection();checkOfflineCache();});window.addEventListener('offline',()=>{updateConnection();checkOfflineCache();});navigator.serviceWorker?.addEventListener('controllerchange',()=>{offlineIssue='';checkOfflineCache();});window.addEventListener('focus',checkOfflineCache);updateConnection();checkOfflineCache();
