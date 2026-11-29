@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {serve} from '../../../tools/server.mjs';
+import {ISLANDS} from '../archipelago/world.js';
+import {commercialFor} from '../archipelago/commercial.js';
+import {DOCKS} from '../archipelago/terrain.js';
+const businesses=ISLANDS.flatMap(commercialFor),{chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),web=await serve({port:0});let browser;
+try{for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--enable-unsafe-swiftshader',...(process.env.CHROMIUM_PATH?['--single-process','--no-zygote','--in-process-gpu','--use-gl=angle','--use-angle=swiftshader']:[])]});
+ const context=await browser.newContext({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(60000);const base=`http://127.0.0.1:${web.port}/projects/planet-world/`;
+ const factory=businesses.find(b=>b.id==='business:erangel:millworks');const point={x:factory.island.x+factory.dx,z:factory.island.z+factory.dz+factory.d/2+3};
+ const checkpoint={version:1,mode:'foot',x:point.x,z:point.z,yaw:Math.PI,pitch:0,flyY:40,boat:{x:DOCKS.erangel.x,z:DOCKS.erangel.z,yaw:0,name:'erangel'}};
+ await page.goto(base+'index.html');await page.evaluate(checkpoint=>{localStorage.setItem('planet-world-checkpoint-v1',JSON.stringify(checkpoint));localStorage.setItem('planet-world-erangel-stories-v1',JSON.stringify({version:1,completed:['exchange','school']}));},checkpoint);
+ await page.goto(base+'coast.html');await page.waitForSelector('#loading',{state:'hidden',timeout:120000});await page.waitForFunction(()=>document.querySelector('#nearby-landmark').textContent.includes('Harvest Millworks'));
+ if(process.env.SCENE_SCREENSHOT&&viewport.width>=500)await page.screenshot({path:process.env.SCENE_SCREENSHOT});
+ await page.locator('#game-menu').click();await page.locator('#field-notes').click();assert.match(await page.locator('#field-note-text').textContent(),/processing floor/);await page.locator('#location-search').fill('Rice Processing');assert.equal(await page.locator('#destination option[value="business:taego:rice"]').count(),1);await page.locator('#location-search').fill('');await page.locator('#game-menu').click();
+ await page.locator('#game-map').click();for(const b of businesses){await page.locator('#map-destination').selectOption(b.id);assert.equal(await page.locator('#world-map-selected').textContent(),b.name);}await page.locator('#map-destination').selectOption(factory.id);const map=await page.locator('#world-map').boundingBox();await page.locator('#world-map').click({position:{x:map.width/2,y:map.height/2}});assert.equal(await page.locator('#destination').inputValue(),factory.id);await page.locator('#close-map').click();
+ await page.locator('#scene').focus();await page.keyboard.down('w');await page.waitForFunction(z=>{const m=document.querySelector('#position').textContent.match(/(-?\d+) m \/ (-?\d+) m/);return m&&Number(m[2])<z-3;},point.z,{timeout:60000});await page.keyboard.up('w');const pos=(await page.locator('#position').textContent()).match(/(-?\d+) m \/ (-?\d+) m/);assert.ok(Number(pos[2])<point.z-3,`entered factory: ${pos}`);
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('planet-world-erangel-stories-v1')).completed),['exchange','school']);
+ if(viewport.width>=500){await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:120000});await page.waitForFunction(()=>document.querySelector('#connection-status').textContent.includes('Offline assets ready.'),null,{timeout:30000});await context.setOffline(true);await page.evaluate(cp=>localStorage.setItem('planet-world-checkpoint-v1',JSON.stringify(cp)),checkpoint);await page.reload();await page.waitForSelector('#loading',{state:'hidden',timeout:120000});assert.match(await page.locator('#nearby-landmark').textContent(),/Harvest Millworks/);}
+ assert.deepEqual(errors,[]);await context.close();await browser.close();browser=null;console.log(`Commercial browser smoke passed: ${viewport.width}x${viewport.height}`);
+}}finally{if(browser)await browser.close();await web.close();}

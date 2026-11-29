@@ -15,7 +15,8 @@ export function createBuilding(scene,{x,z,y,w=16,d=12,h=7,wall='white',roof='roo
  box(wall,-side,h/2,0,t,h,d,true);box(wall,side,h/2,0,t,h,d,true);box(wall,0,h/2,back,w,h,t,true);
  box(wall,-(door+piece)/2,h/2,front,piece,h,t,true);box(wall,(door+piece)/2,h/2,front,piece,h,t,true);
  box(wall,0,(h+4.6)/2,front,door,h-4.6,t);box('wood',0,.07,0,w-.4,.14,d-.4);
- if(design?.roofShape==='gable'){const r=new T.Mesh(gableGeo,mats[roof]||mats.roof);r.position.set(0,h,0);r.scale.set(w+1,4,d+1);root.add(r);}
+ if(['factory','shop','cafe','workshop','warehouse'].includes(style)){box(roof,0,h+.3,0,w+1,.6,d+1);if(style==='factory'){box('metal',-w*.4,h+4,front-2,2.2,8,2.2);box('dark',-w*.4,h+8.1,front-2,2.8,.4,2.8);for(const xx of [-2,2])box('glass',xx,h+1,0,2,.8,d*.55);}}
+ else if(design?.roofShape==='gable'){const r=new T.Mesh(gableGeo,mats[roof]||mats.roof);r.position.set(0,h,0);r.scale.set(w+1,4,d+1);root.add(r);}
  else if(design?.roofShape==='shed'){const r=box(roof,0,h+1.4,0,w+1,.6,d+1);r.rotation.z=.13;}
  else{const r=new T.Mesh(roofGeo,mats[roof]||mats.roof);r.position.set(0,h+2,0);r.scale.set(w*.77,4,d*.77);r.rotation.y=Math.PI/4;root.add(r);}
  box('timber',0,h,0,w+.6,.25,d+.6);box('wood',-door/2+.12,2.2,front+.15,.25,4.4,.3);box('wood',door/2-.12,2.2,front+.15,.25,4.4,.3);box('wood',0,4.45,front+.15,door,.25,.3);
@@ -42,6 +43,37 @@ export function createBuilding(scene,{x,z,y,w=16,d=12,h=7,wall='white',roof='roo
  }else if(style==='library'){
   for(const px of [-w*.3,w*.3])for(const pz of [back+2,0])bookcase(px,pz);
   table(0,0,4,2);chair(-2.8,0);chair(2.8,0);box('paper',0,.95,0,1.2,.1,.8);
+ }else if(['shop','cafe','factory','workshop','warehouse'].includes(style)){
+  // Furniture sits beside the open central aisle, preserving the entrance.
+  if(style==='shop'){
+   for(const px of [-w*.32,w*.32]){furnishing('wood',px,1.3,0,2.2,2.6,d*.62);for(let j=-2;j<=2;j++)for(const yy of [.8,1.7,2.7])box(['red','green','gold','blue'][Math.abs(j+Math.round(yy))%4],px,yy,j*1.9,.7,.55,.6);}
+   furnishing('wood',-w*.25,1,back+1.8,4,2,1.5);box('dark',-w*.25,2.1,back+1.8,1,.25,.8);
+  }else if(style==='cafe'){
+   furnishing('wood',-w*.25,1,back+1.8,5,2,1.5);box('metal',-w*.25,2.1,back+1.8,1.1,.3,.8);
+   for(const px of [-w*.28,w*.28]){table(px,0,2.8,2);chair(px-1.8,0);chair(px+1.8,0);box('paper',px,1,0,.7,.15,.7);}
+  }else if(style==='factory'){
+   for(const px of [-w*.3,w*.3]){furnishing('metal',px,1.5,0,4,3,d*.55);box('dark',px,3.1,0,3.6,.25,d*.5);for(const zz of [-3,0,3]){box('gold',px,2,zz,4.1,.35,.35);box('dark',px,3.25,zz,1.8,.2,1.2);for(const dx of [-.55,0,.55])box(dx===0?'red':'green',px+dx,3.38,zz,.25,.1,.25);}}
+   for(const px of [-w*.3,w*.3]){furnishing('wood',px,1,back+2,2.5,2,2);box('gold',px,2.1,back+2,2,.2,1.5);}
+  }else if(style==='workshop'){
+   for(const px of [-w*.3,w*.3]){furnishing('wood',px,1,back+2,4,2,2);box('metal',px,2.1,back+2,3.8,.2,1.8);for(const dx of [-1,0,1])box('metal',px+dx,2.25,back+2,.4,.2,.9);}
+   furnishing('metal',-w*.33,1.5,1,2,3,4);box('red',-w*.33,3.1,1,1.8,.2,3.5);
+  }else{
+   for(const px of [-w*.3,w*.3])for(const zz of [back+2,0]){furnishing('wood',px,1,zz,3,2,2.4);box('gold',px,2.05,zz,2.4,.12,2);box('timber',px,2.7,zz,2.2,1.2,1.8);}
+  }
+  // A contrasting awning, pictogram and optional readable sign distinguish
+  // businesses from homes. Canvas signs are optional in headless geometry tests.
+  box(style==='factory'?'metal':roof,0,5.2,front+1,w*.8,.3,2);
+  if(style==='factory'){
+   for(const sx of [-1,1]){box('metal',sx*(side-.8),h/2,front+.26,.7,h,.35);box('dark',sx*(w*.32),3,front+.28,4.5,3.4,.18);for(const yy of [1.8,2.4,3,3.6,4.2])box('metal',sx*(w*.32),yy,front+.4,4.3,.12,.1);}
+  }else{
+   for(const sx of [-1,1]){box('glass',sx*w*.32,3.1,front+.48,3.4,3,.12);box('paper',sx*w*.32,3.1,front+.56,.12,3,.1);}
+   if(style==='shop'||style==='cafe')for(let stripe=-4;stripe<=4;stripe+=2)box('paper',stripe,5.38,front+1,.8,.08,1.9);
+  }
+  box('paper',0,6.15,front+.3,Math.min(w*.75,16),1.5,.2);
+  if(typeof document!=='undefined'){
+   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=64;const ctx=canvas.getContext('2d');ctx.fillStyle='#e8dfc9';ctx.fillRect(0,0,512,64);ctx.fillStyle='#24483a';ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,256,32,490);
+   const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;const sign=new T.Mesh(new T.PlaneGeometry(Math.min(w*.74,15.8),1.35),new T.MeshBasicMaterial({map:texture}));sign.position.set(0,6.15,front+.42);root.add(sign);
+  }
  }else{
   // Common kitchen, bed and dining area with region-specific accents.
   bed(-ix+1,iz+1);furnishing(style==='industrial'?'metal':'wood',ix-.3,1,iz,2.4,2,1.4);box('metal',ix-.3,2.05,iz,2.5,.1,1.4);box('paper',ix-.3,2.15,iz,.8,.12,.6);

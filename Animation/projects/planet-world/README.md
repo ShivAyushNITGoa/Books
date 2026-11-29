@@ -49,6 +49,10 @@ Each step is saved locally, including in full-world exports; older backups leave
 
 Erangel's northwestern coast extends beyond the original settlements. Across the island, explore **Pinecrest Ridge**, **Birchwater Pond**, **Westwind Headland**, **Northstone Arch**, **Chalkstone Bluff**, **Goldenflower Meadow**, **Fernwood Grove**, **Ravenpeak Mountain**, **Tidewater River**, **Shellwind Beach** and **Granite Sentinels** for distinct woodland, meadow, mountain, river, shore and rocky coastal scenery. Find them in the destination search or the zoomed world map, plan a walk or flight, and open Field notes nearby. The pond is an enclosed basin; Tidewater River is a short sea-level tidal channel connected to the ocean. Both use the same water rendering and swimming rules as the ocean, not a freshwater or flowing-water simulation. The rowboats on the sand are decorative; usable boats are moored in the water. These places do not add new saved objectives; existing progress is unchanged.
 
+## Commercial streets
+
+Each island has a small commercial street north of its central settlement: a factory, a supply shop, and a bakery, cafe, repair workshop or warehouse. The 15 named buildings have open doors and furnished, decorative interiors; factories and businesses do not yet manufacture or sell items. Find them in destination search or the world map, walk to their entrances, and use Field notes nearby to learn about each place. Erangel’s street meets the existing village roads. Buildings and furniture are solid; the central entrances stay clear. Existing saves and island progress are retained, though a saved position inside a newly solid wall may be moved to a safe start.
+
 ## Erangel roads and vehicles
 
 Erangel's village roads have smoother, terrain-following edges and a simpler connected layout. They join the civic avenue, both outposts, both hamlets, the windmill, the orchard and the existing pier path. The surface follows the shared terrain; guided walking still uses obstacle-aware navigation rather than following painted road lines, and player-placed objects can obstruct a route.

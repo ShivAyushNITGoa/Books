@@ -2,6 +2,7 @@ import * as T from '../assets/vendor/three.module.js';
 import {ISLANDS,heightAt,islandInfluence,noise} from './world.js';
 import {DOCKS} from './terrain.js';
 import {createBuilding,HOUSE_STYLES} from './buildings.js';
+import {commercialFor} from './commercial.js';
 import {CIVIC_DISTRICTS,SERVICES} from './civic.js';
 import {THEMED_SITES,createThemedSite} from './themed-sites.js';
 import {hamletPlaces} from './hamlet-layout.js';
@@ -12,7 +13,7 @@ const cube=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(1,1,6),cyl=new T.Cyl
 const palette={barklight:'#d6d2bf',oak:'#57804e',pine:'#365e49',birchleaf:'#91a969',autumn:'#b49756',wall:'#d2c2a4',white:'#e6e1d0',dark:'#35443d',roof:'#894f44',timber:'#705b46',glass:'#87aeb3',road:'#a9a79a',stone:'#898c7b',rust:'#a65d44',sand:'#ccaa75',green:'#668b5c',snow:'#e4efed',metal:'#7b8991',blue:'#4f7880',red:'#ca7858',gold:'#d5b677',lava:'#f58439'};
 const materials=Object.fromEntries(Object.entries(palette).map(([k,color])=>[k,new T.MeshStandardMaterial({color,roughness:.9,flatShading:true})]));
 export function createIslandFeatures(scene){
- const colliders=[],groups=[],buildings=[],stats={},hamlets=[],homes=[];
+ const colliders=[],groups=[],buildings=[],stats={},hamlets=[],homes=[],businesses=[];
  for(const island of ISLANDS){const g=new T.Group();scene.add(g);groups.push(g);stats[island.id]={trees:0,details:0,newHomes:0};
   const at=(x,z)=>heightAt(island.x+x,island.z+z);
   function part(geom,mat,x,z,y,w,h,d,rotation=0){const m=new T.Mesh(geom,materials[mat]);m.position.set(island.x+x,at(x,z)+y,island.z+z);m.scale.set(w,h,d);m.rotation.y=rotation;g.add(m);return m;}
@@ -143,6 +144,13 @@ export function createIslandFeatures(scene){
    const design=ERANGEL_HOME_DESIGNS[index],built=house(plot.dx,plot.dz,14,11,7,design.wall,design.roof,`erangel-${design.id}`,`${island.name} · ${design.name}`);
    homes.push({id:`home:erangel:${design.id}`,name:`Erangel · ${design.name}`,kind:'house',description:`An enterable ${design.name.toLowerCase()} near Erangel's village and outposts.`,island,x:built.info.entrance.x,z:built.info.entrance.z,style:built.info.style,centerX:built.info.x,centerZ:built.info.z});
   }
+  // A commercial street on the existing level village ground. Interiors are
+  // decorative, freely enterable spaces rather than an economy simulation.
+  for(const business of commercialFor(island)){
+   const built=house(business.dx,business.dz,business.w,business.d,business.h,business.wall,business.roof,business.style,business.sign);
+   businesses.push({...business,x:built.info.entrance.x,z:built.info.entrance.z,centerX:built.info.x,centerZ:built.info.z});
+  }
+  road(0,-135,225,8);
   // Short footpaths connect the new homes without placing a road through them.
   for(const px of [-130,130])for(const pz of [-100,-50,0,50,100])road(px,pz+12,36,3);
   // New residential clusters use the same region-specific enterable houses.
@@ -228,5 +236,5 @@ export function createIslandFeatures(scene){
   if(island.id==='erangel')g.add(createErangelRoads(materials.road));
   treeRow();scenery();
  }
- return {colliders,groups,buildings,stats,sites:THEMED_SITES,hamlets,homes};
+ return {colliders,groups,buildings,stats,sites:THEMED_SITES,hamlets,homes,businesses};
 }
