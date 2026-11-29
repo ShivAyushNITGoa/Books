@@ -2,183 +2,235 @@
   {
     "id": "office",
     "startFrame": 0,
-    "endFrame": 120,
+    "endFrame": 99,
+    "sourceStartFrame": 0,
+    "sourceEndFrame": 120,
     "visual": "Opening portrait establishes trust",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "handoff",
-    "startFrame": 120,
-    "endFrame": 210,
+    "startFrame": 99,
+    "endFrame": 173,
+    "sourceStartFrame": 120,
+    "sourceEndFrame": 210,
     "visual": "Investor slides a case of money across the desk",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "stamp",
-    "startFrame": 210,
-    "endFrame": 330,
+    "startFrame": 173,
+    "endFrame": 277,
+    "sourceStartFrame": 210,
+    "sourceEndFrame": 330,
     "visual": "Close on the stamp and documents",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "wealth",
-    "startFrame": 330,
-    "endFrame": 450,
+    "startFrame": 277,
+    "endFrame": 305,
+    "sourceStartFrame": 330,
+    "sourceEndFrame": 450,
     "visual": "Stacks rise beside the businessman",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "investors",
-    "startFrame": 450,
-    "endFrame": 600,
+    "startFrame": 305,
+    "endFrame": 424,
+    "sourceStartFrame": 450,
+    "sourceEndFrame": 600,
     "visual": "First investors approach the office",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "queue",
-    "startFrame": 600,
-    "endFrame": 750,
+    "startFrame": 424,
+    "endFrame": 541,
+    "sourceStartFrame": 600,
+    "sourceEndFrame": 750,
     "visual": "A longer line stretches through the room",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "window",
-    "startFrame": 750,
-    "endFrame": 1020,
+    "startFrame": 541,
+    "endFrame": 747,
+    "sourceStartFrame": 750,
+    "sourceEndFrame": 1020,
     "visual": "Move from the office toward the skyline",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "reputation",
-    "startFrame": 1020,
-    "endFrame": 1170,
+    "startFrame": 747,
+    "endFrame": 872,
+    "sourceStartFrame": 1020,
+    "sourceEndFrame": 1170,
     "visual": "Reputation: restrained portrait at the desk",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "secret",
-    "startFrame": 1170,
-    "endFrame": 1260,
+    "startFrame": 872,
+    "endFrame": 945,
+    "sourceStartFrame": 1170,
+    "sourceEndFrame": 1260,
     "visual": "Behind the desk: inactive screens",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "emptytrade",
-    "startFrame": 1260,
-    "endFrame": 1350,
+    "startFrame": 945,
+    "endFrame": 1006,
+    "sourceStartFrame": 1260,
+    "sourceEndFrame": 1350,
     "visual": "Push in to the empty trading display",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "scheme",
-    "startFrame": 1350,
-    "endFrame": 1500,
+    "startFrame": 1006,
+    "endFrame": 1135,
+    "sourceStartFrame": 1350,
+    "sourceEndFrame": 1500,
     "visual": "Circular mechanism introduced",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "inflow",
-    "startFrame": 1500,
-    "endFrame": 1620,
+    "startFrame": 1135,
+    "endFrame": 1224,
+    "sourceStartFrame": 1500,
+    "sourceEndFrame": 1620,
     "visual": "New money feeds the circular mechanism",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "papers",
-    "startFrame": 1620,
-    "endFrame": 1740,
+    "startFrame": 1224,
+    "endFrame": 1324,
+    "sourceStartFrame": 1620,
+    "sourceEndFrame": 1740,
     "visual": "Fabricated account pages advance into view",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "outflow",
-    "startFrame": 1740,
-    "endFrame": 1860,
+    "startFrame": 1324,
+    "endFrame": 1428,
+    "sourceStartFrame": 1740,
+    "sourceEndFrame": 1860,
     "visual": "Funds flow to earlier investors",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "growth",
-    "startFrame": 1860,
-    "endFrame": 2040,
+    "startFrame": 1428,
+    "endFrame": 1562,
+    "sourceStartFrame": 1860,
+    "sourceEndFrame": 2040,
     "visual": "Money continues around an empty center",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "market",
-    "startFrame": 2040,
-    "endFrame": 2160,
+    "startFrame": 1562,
+    "endFrame": 1666,
+    "sourceStartFrame": 2040,
+    "sourceEndFrame": 2160,
     "visual": "Market board falls in red",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "crisis",
-    "startFrame": 2160,
-    "endFrame": 2310,
+    "startFrame": 1666,
+    "endFrame": 1797,
+    "sourceStartFrame": 2160,
+    "sourceEndFrame": 2310,
     "visual": "Investors rush for their money",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "run",
-    "startFrame": 2310,
-    "endFrame": 2550,
+    "startFrame": 1797,
+    "endFrame": 1998,
+    "sourceStartFrame": 2310,
+    "sourceEndFrame": 2550,
     "visual": "The mechanism cracks and drains",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "confession",
-    "startFrame": 2550,
-    "endFrame": 2670,
+    "startFrame": 1998,
+    "endFrame": 2093,
+    "sourceStartFrame": 2550,
+    "sourceEndFrame": 2670,
     "visual": "A quiet confession at the desk",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "arrest",
-    "startFrame": 2670,
-    "endFrame": 2820,
+    "startFrame": 2093,
+    "endFrame": 2158,
+    "sourceStartFrame": 2670,
+    "sourceEndFrame": 2745,
     "visual": "Agents enter the office",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "exit",
-    "startFrame": 2820,
-    "endFrame": 3060,
+    "startFrame": 2158,
+    "endFrame": 2223,
+    "sourceStartFrame": 2745,
+    "sourceEndFrame": 3060,
     "visual": "The businessman is escorted to the door",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "accounts",
-    "startFrame": 3060,
-    "endFrame": 3210,
+    "startFrame": 2223,
+    "endFrame": 2354,
+    "sourceStartFrame": 3060,
+    "sourceEndFrame": 3210,
     "visual": "Client statements accumulate",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "amount",
-    "startFrame": 3210,
-    "endFrame": 3450,
+    "startFrame": 2354,
+    "endFrame": 2557,
+    "sourceStartFrame": 3210,
+    "sourceEndFrame": 3450,
     "visual": "Fictitious statement total fractures",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "sentence",
-    "startFrame": 3450,
-    "endFrame": 3600,
+    "startFrame": 2557,
+    "endFrame": 2620,
+    "sourceStartFrame": 3450,
+    "sourceEndFrame": 3600,
     "visual": "Sentence title in the office",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "empty",
-    "startFrame": 3600,
-    "endFrame": 3840,
+    "startFrame": 2620,
+    "endFrame": 2818,
+    "sourceStartFrame": 3600,
+    "sourceEndFrame": 3840,
     "visual": "Empty chair and bare desk",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   },
   {
     "id": "pullback",
-    "startFrame": 3840,
-    "endFrame": 4050,
+    "startFrame": 2818,
+    "endFrame": 2871,
+    "sourceStartFrame": 3840,
+    "sourceEndFrame": 4050,
     "visual": "Pull back through window toward the city",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "silence-edited and sped; word alignment is approximate"
   }
 ]

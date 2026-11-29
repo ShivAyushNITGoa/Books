@@ -5,165 +5,165 @@
   "fps": 30,
   "width": 540,
   "height": 960,
-  "durationFrames": 4050,
+  "durationFrames": 2871,
   "voice": null,
   "words": null,
   "shots": [
     {
       "id": "office",
       "startFrame": 0,
-      "endFrame": 120,
+      "endFrame": 99,
       "allowStill": false
     },
     {
       "id": "handoff",
-      "startFrame": 120,
-      "endFrame": 210,
+      "startFrame": 99,
+      "endFrame": 173,
       "allowStill": false
     },
     {
       "id": "stamp",
-      "startFrame": 210,
-      "endFrame": 330,
+      "startFrame": 173,
+      "endFrame": 277,
       "allowStill": false
     },
     {
       "id": "wealth",
-      "startFrame": 330,
-      "endFrame": 450,
+      "startFrame": 277,
+      "endFrame": 305,
       "allowStill": false
     },
     {
       "id": "investors",
-      "startFrame": 450,
-      "endFrame": 600,
+      "startFrame": 305,
+      "endFrame": 424,
       "allowStill": false
     },
     {
       "id": "queue",
-      "startFrame": 600,
-      "endFrame": 750,
+      "startFrame": 424,
+      "endFrame": 541,
       "allowStill": false
     },
     {
       "id": "window",
-      "startFrame": 750,
-      "endFrame": 1020,
+      "startFrame": 541,
+      "endFrame": 747,
       "allowStill": false
     },
     {
       "id": "reputation",
-      "startFrame": 1020,
-      "endFrame": 1170,
+      "startFrame": 747,
+      "endFrame": 872,
       "allowStill": false
     },
     {
       "id": "secret",
-      "startFrame": 1170,
-      "endFrame": 1260,
+      "startFrame": 872,
+      "endFrame": 945,
       "allowStill": false
     },
     {
       "id": "emptytrade",
-      "startFrame": 1260,
-      "endFrame": 1350,
+      "startFrame": 945,
+      "endFrame": 1006,
       "allowStill": false
     },
     {
       "id": "scheme",
-      "startFrame": 1350,
-      "endFrame": 1500,
+      "startFrame": 1006,
+      "endFrame": 1135,
       "allowStill": false
     },
     {
       "id": "inflow",
-      "startFrame": 1500,
-      "endFrame": 1620,
+      "startFrame": 1135,
+      "endFrame": 1224,
       "allowStill": false
     },
     {
       "id": "papers",
-      "startFrame": 1620,
-      "endFrame": 1740,
+      "startFrame": 1224,
+      "endFrame": 1324,
       "allowStill": false
     },
     {
       "id": "outflow",
-      "startFrame": 1740,
-      "endFrame": 1860,
+      "startFrame": 1324,
+      "endFrame": 1428,
       "allowStill": false
     },
     {
       "id": "growth",
-      "startFrame": 1860,
-      "endFrame": 2040,
+      "startFrame": 1428,
+      "endFrame": 1562,
       "allowStill": false
     },
     {
       "id": "market",
-      "startFrame": 2040,
-      "endFrame": 2160,
+      "startFrame": 1562,
+      "endFrame": 1666,
       "allowStill": false
     },
     {
       "id": "crisis",
-      "startFrame": 2160,
-      "endFrame": 2310,
+      "startFrame": 1666,
+      "endFrame": 1797,
       "allowStill": false
     },
     {
       "id": "run",
-      "startFrame": 2310,
-      "endFrame": 2550,
+      "startFrame": 1797,
+      "endFrame": 1998,
       "allowStill": false
     },
     {
       "id": "confession",
-      "startFrame": 2550,
-      "endFrame": 2670,
+      "startFrame": 1998,
+      "endFrame": 2093,
       "allowStill": false
     },
     {
       "id": "arrest",
-      "startFrame": 2670,
-      "endFrame": 2820,
+      "startFrame": 2093,
+      "endFrame": 2158,
       "allowStill": false
     },
     {
       "id": "exit",
-      "startFrame": 2820,
-      "endFrame": 3060,
+      "startFrame": 2158,
+      "endFrame": 2223,
       "allowStill": false
     },
     {
       "id": "accounts",
-      "startFrame": 3060,
-      "endFrame": 3210,
+      "startFrame": 2223,
+      "endFrame": 2354,
       "allowStill": false
     },
     {
       "id": "amount",
-      "startFrame": 3210,
-      "endFrame": 3450,
+      "startFrame": 2354,
+      "endFrame": 2557,
       "allowStill": false,
       "allowNoMarks": true
     },
     {
       "id": "sentence",
-      "startFrame": 3450,
-      "endFrame": 3600,
+      "startFrame": 2557,
+      "endFrame": 2620,
       "allowStill": false
     },
     {
       "id": "empty",
-      "startFrame": 3600,
-      "endFrame": 3840,
+      "startFrame": 2620,
+      "endFrame": 2818,
       "allowStill": false
     },
     {
       "id": "pullback",
-      "startFrame": 3840,
-      "endFrame": 4050,
+      "startFrame": 2818,
+      "endFrame": 2871,
       "allowStill": false
     }
   ]

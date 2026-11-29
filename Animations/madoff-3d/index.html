@@ -5,7 +5,7 @@ html,body{margin:0;background:#101a20;color:#f5e8d0;font:14px system-ui,sans-ser
 </style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","engine/":"/_engine/src/"}}</script></head>
 <body><main><h1>Bernie Madoff · interactive 3D draft</h1><canvas id="out" width="540" height="960"></canvas></main><script type="module">
 try {
- const p=await (await fetch('./project.json')).json();window.__animationsProject=p;
+ const [p,pace]=await Promise.all(['./project.json','./pace-map.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Could not load '+url);return r.json();}));window.__animationsProject=p;window.__madoffPace=pace;
  const c=document.getElementById('out');c.width=p.width;c.height=p.height;
  await import('./film.js');const {installAdapter}=await import('/engine/browser/adapter.js');await installAdapter(p);
  if(new URLSearchParams(location.search).get('capture')!=='1'){

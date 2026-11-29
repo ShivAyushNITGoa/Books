@@ -1,0 +1,170 @@
+{
+  "speed": 1.15,
+  "sourceEnd": 130.0,
+  "duration": 95.7,
+  "map": [
+    {
+      "newStart": 0.0,
+      "newEnd": 2.86409563,
+      "sourceStart": 0.0,
+      "sourceEnd": 3.293604166666667
+    },
+    {
+      "newStart": 2.86409563,
+      "newEnd": 3.99436745,
+      "sourceStart": 3.5129375,
+      "sourceEnd": 4.812708333333333
+    },
+    {
+      "newStart": 3.99436745,
+      "newEnd": 10.1588952,
+      "sourceStart": 4.9738541666666665,
+      "sourceEnd": 12.062833333333334
+    },
+    {
+      "newStart": 10.1588952,
+      "newEnd": 12.08156566,
+      "sourceStart": 15.005291666666666,
+      "sourceEnd": 17.216291666666667
+    },
+    {
+      "newStart": 12.08156566,
+      "newEnd": 14.7267231,
+      "sourceStart": 17.64,
+      "sourceEnd": 20.681833333333334
+    },
+    {
+      "newStart": 14.7267231,
+      "newEnd": 16.75945145,
+      "sourceStart": 20.855958333333334,
+      "sourceEnd": 23.193520833333334
+    },
+    {
+      "newStart": 16.75945145,
+      "newEnd": 18.15567384,
+      "sourceStart": 23.528020833333333,
+      "sourceEnd": 25.133625
+    },
+    {
+      "newStart": 18.15567384,
+      "newEnd": 20.93453123,
+      "sourceStart": 25.427270833333335,
+      "sourceEnd": 28.622854166666666
+    },
+    {
+      "newStart": 20.93453123,
+      "newEnd": 22.37104477,
+      "sourceStart": 28.776458333333334,
+      "sourceEnd": 30.428395833333333
+    },
+    {
+      "newStart": 22.37104477,
+      "newEnd": 24.89391567,
+      "sourceStart": 30.667333333333332,
+      "sourceEnd": 33.56854166666667
+    },
+    {
+      "newStart": 24.89391567,
+      "newEnd": 27.14146976,
+      "sourceStart": 34.02614583333333,
+      "sourceEnd": 36.61075
+    },
+    {
+      "newStart": 27.14146976,
+      "newEnd": 31.49403713,
+      "sourceStart": 36.792833333333334,
+      "sourceEnd": 41.798125
+    },
+    {
+      "newStart": 31.49403713,
+      "newEnd": 33.54721903,
+      "sourceStart": 41.983041666666665,
+      "sourceEnd": 44.344125
+    },
+    {
+      "newStart": 33.54721903,
+      "newEnd": 38.46165227,
+      "sourceStart": 45.0520625,
+      "sourceEnd": 50.70347916666667
+    },
+    {
+      "newStart": 38.46165227,
+      "newEnd": 42.97902565,
+      "sourceStart": 51.3270625,
+      "sourceEnd": 56.521875
+    },
+    {
+      "newStart": 42.97902565,
+      "newEnd": 48.20508123,
+      "sourceStart": 56.683625,
+      "sourceEnd": 62.693395833333334
+    },
+    {
+      "newStart": 48.20508123,
+      "newEnd": 49.8443549,
+      "sourceStart": 62.84535416666667,
+      "sourceEnd": 64.73045833333333
+    },
+    {
+      "newStart": 49.8443549,
+      "newEnd": 52.06871984,
+      "sourceStart": 64.9535625,
+      "sourceEnd": 67.5115
+    },
+    {
+      "newStart": 52.06871984,
+      "newEnd": 66.58771888,
+      "sourceStart": 68.01285416666667,
+      "sourceEnd": 84.70916666666666
+    },
+    {
+      "newStart": 66.58771888,
+      "newEnd": 69.51230559,
+      "sourceStart": 85.01245833333333,
+      "sourceEnd": 88.375625
+    },
+    {
+      "newStart": 69.51230559,
+      "newEnd": 71.95747472,
+      "sourceStart": 88.6988125,
+      "sourceEnd": 91.51066666666667
+    },
+    {
+      "newStart": 71.95747472,
+      "newEnd": 74.11265265,
+      "sourceStart": 91.84916666666666,
+      "sourceEnd": 94.32754166666666
+    },
+    {
+      "newStart": 74.11265265,
+      "newEnd": 78.89017932,
+      "sourceStart": 102.00341666666667,
+      "sourceEnd": 107.49739583333333
+    },
+    {
+      "newStart": 78.89017932,
+      "newEnd": 87.32035957,
+      "sourceStart": 107.71083333333333,
+      "sourceEnd": 117.40522916666667
+    },
+    {
+      "newStart": 87.32035957,
+      "newEnd": 89.28522341,
+      "sourceStart": 120.07579166666666,
+      "sourceEnd": 122.3353125
+    },
+    {
+      "newStart": 89.28522341,
+      "newEnd": 91.17160648,
+      "sourceStart": 122.49322916666667,
+      "sourceEnd": 124.6625
+    },
+    {
+      "newStart": 91.17160648,
+      "newEnd": 95.6673125,
+      "sourceStart": 124.83010416666667,
+      "sourceEnd": 130.0
+    }
+  ],
+  "removedSeconds": 19.986
+}
