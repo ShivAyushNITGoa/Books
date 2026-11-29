@@ -10,7 +10,14 @@ const observations=[
  ['What overlooks the Snow watch station?',['A market awning','A timber watchtower','A desert water tank'],1,'Look for the tall timber watchtower.'],
  ['What feature marks the Rice garden?',['A small waterwheel','A solar array','A snow marker'],0,'Look for the waterwheel beside the paddies.']
 ];
-export const LEVELS=Object.freeze(ISLANDS.map((island,i)=>Object.freeze({id:island.id,name:`Level ${i+1} · ${island.name}`,island,
+const rewards=[
+ ['Erangel Explorer','You explored the village, windmill fields and orchard of Erangel.'],
+ ['Miramar Explorer','You crossed the desert mission, solar station and water stop.'],
+ ['Sanhok Explorer','You discovered the jungle village, shrine and growers.'],
+ ['Vikendi Explorer','You reached the snow village, watch station and winter camp.'],
+ ['Taego Explorer','You explored the heritage village, rice garden and threshing yard.']
+];
+export const LEVELS=Object.freeze(ISLANDS.map((island,i)=>Object.freeze({id:island.id,name:`Level ${i+1} · ${island.name}`,island,reward:rewards[i][0],note:rewards[i][1],
  objectives:Object.freeze([
   Object.freeze({id:'arrival',destination:`island:${island.id}`,type:'visit',label:`Check in at ${island.name} village`}),
   Object.freeze({id:'observation',destination:`site:${island.id}:0`,type:'question',label:'Investigate the local landmark',question:observations[i][0],choices:Object.freeze(observations[i][1]),answer:observations[i][2],hint:observations[i][3]}),
