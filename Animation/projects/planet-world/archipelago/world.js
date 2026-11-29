@@ -1,5 +1,5 @@
 import {hamletOffsets} from './hamlet-layout.js';
-import {ERANGEL_RIDGE,ERANGEL_POND} from './erangel-geography.js';
+import {ERANGEL_RIDGE,ERANGEL_POND,ERANGEL_MOUNTAIN,ERANGEL_RIVER,ERANGEL_BEACH} from './erangel-geography.js';
 // Original, compact island interpretations, not PUBG map data or a replica.
 // World coordinates, terrain and map rendering all use this shared definition.
 export const LIMIT=6500;
@@ -31,6 +31,7 @@ const RETIRED_ISLANDS=Object.freeze([
 ]);
 export function isRetiredIslandArea(x,z){return Number.isFinite(x)&&Number.isFinite(z)&&RETIRED_ISLANDS.some(i=>islandInfluence(i,x,z)<1.08);}
 export function islandAt(x,z){let nearest=null,distance=Infinity;for(const island of ISLANDS){if(Math.abs(x-island.x)>island.rx*(island.id==='erangel'?1.8:1.4)||Math.abs(z-island.z)>island.rz*(island.id==='erangel'?1.8:1.4))continue;const d=islandInfluence(island,x,z);if(d<distance){distance=d;nearest=island;}}return distance<1.08?nearest:null;}
+function distanceToSegment(x,z,a,b){const vx=b.x-a.x,vz=b.z-a.z,t=clamp(((x-a.x)*vx+(z-a.z)*vz)/(vx*vx+vz*vz),0,1);return Math.hypot(x-a.x-t*vx,z-a.z-t*vz);}
 export function heightAt(x,z){const island=islandAt(x,z);if(!island)return -18;const d=islandInfluence(island,x,z),edge=smooth(clamp((1.05-d)/.22,0,1));if(edge===0)return -18;
  const dx=x-island.x,dz=z-island.z,[hamletA,hamletB]=hamletOffsets(island.id),clearance=Math.min(Math.hypot(dx-hamletA.x,dz-hamletA.z)-85,Math.hypot(dx-hamletB.x,dz-hamletB.z)-85,Math.hypot(dx,dz)-200,Math.hypot(dx+400,dz+120)-65,Math.hypot(dx-400,dz-120)-65,(['erangel','deston'].includes(island.id)?Math.hypot(dx-260,dz+260)-255:Infinity)),flat=smooth(clamp(clearance/180,0,1));const hills=noise(x/260,z/260)*30+noise(x/85,z/85)*7;
  let elev=8+hills*flat;
@@ -45,10 +46,17 @@ export function heightAt(x,z){const island=islandAt(x,z);if(!island)return -18;c
   elev=mix(elev,-10,rim*basin);
  }
  if(island.id==='paramo'){const r=Math.hypot(dx+260,dz+180);elev+=flat*Math.max(0,1-Math.abs(r-190)/190)*115;}
- return mix(-18,elev,edge);
+ let height=mix(-18,elev,edge);
+ if(island.id==='erangel'){
+  const mountain=Math.hypot(x-ERANGEL_MOUNTAIN.x,z-ERANGEL_MOUNTAIN.z);
+  if(mountain<ERANGEL_MOUNTAIN.radius)height+=80*smooth(1-mountain/ERANGEL_MOUNTAIN.radius);
+  // The channel is a sea-level tidal river; elsewhere terrain remains unchanged.
+  if(x>-4400&&x< -3900&&z> -3850&&z< -3550){let d=Infinity;for(let i=1;i<ERANGEL_RIVER.length;i++)d=Math.min(d,distanceToSegment(x,z,ERANGEL_RIVER[i-1],ERANGEL_RIVER[i]));const cut=1-smooth(clamp((d-24)/45,0,1));height=mix(height,Math.min(height,-4),cut);}
+ }
+ return height;
 }
 const SHADES={erangel:['#627f57','#7d9663','#8b9a68'],miramar:['#a78156','#bc9969','#c9a876'],sanhok:['#386d49','#4f8656','#65935b'],vikendi:['#c4d2cf','#d5e2df','#aabfbb'],taego:['#8e9e67','#a1af78','#b3b680'],rondo:['#68875c','#78996a','#8ea77b'],deston:['#708b7b','#849e8d','#98a798'],paramo:['#6e645d','#82766a','#958679'],karakin:['#a9875d','#c1a375','#cdb083'],haven:['#6b7d78','#778782','#89928b'],livik:['#668864','#7b9c75','#96ad83'],nusa:['#568d6c','#6ba47b','#8bb58a'],aftermath:['#786d61','#998675','#ac9a86']};
-export function colorAt(x,z,height=heightAt(x,z)){const i=islandAt(x,z);if(!i||height<0)return '#285b6a';if(height<5)return i.shore;if(height>85&&i.id==='vikendi')return '#eef5f2';if(height>75&&i.id==='paramo')return '#514b48';const n=noise(x/145,z/145);return SHADES[i.id][n<.34?0:n<.67?1:2];}
+export function colorAt(x,z,height=heightAt(x,z)){const i=islandAt(x,z);if(!i||height<0)return '#285b6a';if(height<5)return i.shore;if(i.id==='erangel'&&Math.hypot(x-ERANGEL_BEACH.x,z-ERANGEL_BEACH.z)<ERANGEL_BEACH.radius&&height<25)return i.shore;if(i.id==='erangel'&&Math.hypot(x-ERANGEL_MOUNTAIN.x,z-ERANGEL_MOUNTAIN.z)<ERANGEL_MOUNTAIN.radius&&height>52)return '#808982';if(height>85&&i.id==='vikendi')return '#eef5f2';if(height>75&&i.id==='paramo')return '#514b48';const n=noise(x/145,z/145);return SHADES[i.id][n<.34?0:n<.67?1:2];}
 export function isWater(x,z){return heightAt(x,z)<.5;}
 export function isInside(x,z){return Number.isFinite(x)&&Number.isFinite(z)&&Math.abs(x)<=LIMIT&&Math.abs(z)<=LIMIT;}
 export const START={x:ISLANDS[0].x,z:ISLANDS[0].z+105,yaw:Math.PI};

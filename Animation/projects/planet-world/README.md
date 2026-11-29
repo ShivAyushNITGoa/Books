@@ -47,7 +47,7 @@ Each step is saved locally, including in full-world exports; older backups leave
 
 ## Erangel's expanded geography
 
-Erangel's northwestern coast extends beyond the original settlements. Across the island, explore **Pinecrest Ridge**, **Birchwater Pond**, **Westwind Headland**, **Northstone Arch**, **Chalkstone Bluff**, **Goldenflower Meadow** and **Fernwood Grove** for distinct woodland, meadow, shore and rocky coastal scenery. Find them in the destination search or the zoomed world map, plan a walk or flight, and open Field notes nearby. The pond is an enclosed basin using the same sea-level water rendering and swimming rules as the ocean, not a separate freshwater simulation. These places do not add new saved objectives; existing progress is unchanged.
+Erangel's northwestern coast extends beyond the original settlements. Across the island, explore **Pinecrest Ridge**, **Birchwater Pond**, **Westwind Headland**, **Northstone Arch**, **Chalkstone Bluff**, **Goldenflower Meadow**, **Fernwood Grove**, **Ravenpeak Mountain**, **Tidewater River**, **Shellwind Beach** and **Granite Sentinels** for distinct woodland, meadow, mountain, river, shore and rocky coastal scenery. Find them in the destination search or the zoomed world map, plan a walk or flight, and open Field notes nearby. The pond is an enclosed basin; Tidewater River is a short sea-level tidal channel connected to the ocean. Both use the same water rendering and swimming rules as the ocean, not a freshwater or flowing-water simulation. The beach rowboats are decorative; the existing pier boat remains the usable vessel. These places do not add new saved objectives; existing progress is unchanged.
 
 ## Erangel stories: first island slice
 

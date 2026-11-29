@@ -6,7 +6,7 @@ import {ERANGEL_RIDGE,ERANGEL_POND,ERANGEL_GEOGRAPHY} from './erangel-geography.
 // reeds are deliberately decorative. All coordinates share the terrain height function.
 export function createErangelLandscape(parent){
  const group=new T.Group(),colliders=[];parent.add(group);
- const mats={stone:new T.MeshStandardMaterial({color:'#7c8580',roughness:1,flatShading:true}),bark:new T.MeshStandardMaterial({color:'#695746',roughness:1}),birch:new T.MeshStandardMaterial({color:'#dfdfcb',roughness:1}),pine:new T.MeshStandardMaterial({color:'#335d4b',roughness:1,flatShading:true}),leaf:new T.MeshStandardMaterial({color:'#80a565',roughness:1,flatShading:true}),reed:new T.MeshStandardMaterial({color:'#a09d5d',roughness:1}),chalk:new T.MeshStandardMaterial({color:'#d9d6be',roughness:1,flatShading:true}),moss:new T.MeshStandardMaterial({color:'#657c57',roughness:1,flatShading:true}),fern:new T.MeshStandardMaterial({color:'#43815c',roughness:1,flatShading:true}),gold:new T.MeshStandardMaterial({color:'#eac25f',roughness:1}),violet:new T.MeshStandardMaterial({color:'#ad8cbb',roughness:1})};
+ const mats={stone:new T.MeshStandardMaterial({color:'#7c8580',roughness:1,flatShading:true}),bark:new T.MeshStandardMaterial({color:'#695746',roughness:1}),birch:new T.MeshStandardMaterial({color:'#dfdfcb',roughness:1}),pine:new T.MeshStandardMaterial({color:'#335d4b',roughness:1,flatShading:true}),leaf:new T.MeshStandardMaterial({color:'#80a565',roughness:1,flatShading:true}),reed:new T.MeshStandardMaterial({color:'#a09d5d',roughness:1}),chalk:new T.MeshStandardMaterial({color:'#d9d6be',roughness:1,flatShading:true}),moss:new T.MeshStandardMaterial({color:'#657c57',roughness:1,flatShading:true}),fern:new T.MeshStandardMaterial({color:'#43815c',roughness:1,flatShading:true}),gold:new T.MeshStandardMaterial({color:'#eac25f',roughness:1}),violet:new T.MeshStandardMaterial({color:'#ad8cbb',roughness:1}),boat:new T.MeshStandardMaterial({color:'#9e553d',roughness:1,flatShading:true}),boatBlue:new T.MeshStandardMaterial({color:'#557d88',roughness:1,flatShading:true})};
  const rockGeo=new T.DodecahedronGeometry(1,0),trunkGeo=new T.CylinderGeometry(.6,.8,1,6),pineGeo=new T.ConeGeometry(1,1,7),leafGeo=new T.IcosahedronGeometry(1,0),reedGeo=new T.CylinderGeometry(.08,.12,1,4);
  let activeLandmark='';
  function mesh(geo,mat,x,z,y,sx,sy,sz,rotation=0){const m=new T.Mesh(geo,mat);m.userData.landmark=activeLandmark;m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.y=rotation;group.add(m);}
@@ -44,5 +44,26 @@ export function createErangelLandscape(parent){
  for(let i=0;i<14;i++){const a=i*Math.PI*2/14,r=45+(i%3)*13;tree(grove.x+Math.cos(a)*r,grove.z+Math.sin(a)*r,true,13+(i%4)*2);}
  for(const [dx,dz,s] of [[-24,-15,4],[30,-25,4],[-35,22,3],[26,32,3]]){const x=grove.x+dx,z=grove.z+dz,y=heightAt(x,z);mesh(rockGeo,mats.moss,x,z,y+s*.45,s*1.4,s,s);colliders.push({x,z,radius:s*.9});}
  const fernGeo=new T.ConeGeometry(1,1,5);for(let i=0;i<45;i++){const a=i*2.399,r=15+Math.sqrt(i/45)*63,x=grove.x+Math.cos(a)*r,z=grove.z+Math.sin(a)*r,y=heightAt(x,z);if(y>2)mesh(fernGeo,mats.fern,x,z,y+1.1,1.6,2.2,1.6,a);}
+ activeLandmark='nature:erangel:mountain';
+ // A high rocky summit, with a clear destination and conifers on its lower slopes.
+ const mountain=byId('mountain');
+ for(let i=0;i<18;i++){const a=i*Math.PI*2/18,r=90+(i%3)*12;tree(mountain.x+Math.cos(a)*r,mountain.z+Math.sin(a)*r,false,13+(i%4)*2);}
+ for(const [dx,dz,s] of [[-25,-18,6],[25,-22,7],[-34,22,5],[32,25,5],[0,39,4]])rock(mountain.x+dx,mountain.z+dz,s);
+ activeLandmark='nature:erangel:river';
+ // Willow-like trees, river stones and reeds mark the accessible southern bank.
+ const river=byId('river');
+ for(const [dx,dz,h] of [[-58,5,14],[-36,-2,16],[36,6,15],[72,8,13]])tree(river.x+dx,river.z+dz,true,h);
+ for(const [dx,dz,s] of [[-20,0,3],[25,17,4],[55,-5,3]])rock(river.x+dx,river.z+dz,s);
+ for(let i=0;i<24;i++){const x=river.x-72+i*6,z=river.z-18+(i%3)*2,y=heightAt(x,z);if(y>2)mesh(reedGeo,mats.reed,x,z,y+1,.7,2,.7);}
+ activeLandmark='nature:erangel:beach';
+ // Beached rowboats are scenery only; the existing player boat remains at the pier.
+ const beach=byId('beach'),hullGeo=new T.SphereGeometry(1,12,6,0,Math.PI*2,0,Math.PI/2),plankGeo=new T.BoxGeometry(1,1,1);
+ for(const [dx,dz,material,angle] of [[25,12,mats.boat,.25],[-35,22,mats.boatBlue,-.3]]){const x=beach.x+dx,z=beach.z+dz,y=heightAt(x,z);const hull=new T.Mesh(hullGeo,material);hull.position.set(x,y+1.1,z);hull.scale.set(5,1.15,2.3);hull.rotation.set(Math.PI,angle,0);hull.userData.landmark=activeLandmark;hull.userData.sceneryBoat=true;group.add(hull);mesh(plankGeo,mats.bark,x,z,y+1.12,2,.2,3.4,angle);colliders.push({x,z,radius:3});}
+ for(const [dx,dz] of [[-22,-8],[20,-12],[0,30]]){const x=beach.x+dx,z=beach.z+dz,y=heightAt(x,z);mesh(plankGeo,mats.bark,x,z,y+.35,4,.5,.5,.4);}
+ activeLandmark='nature:erangel:rock-field';
+ // Tall isolated granite towers stand out against the eastern skyline.
+ const stones=byId('rock-field');
+ for(const [dx,dz,sx,sy,sz] of [[-24,-22,6,18,6],[30,-18,7,24,6],[36,22,9,17,7],[-30,28,8,20,7],[5,43,5,13,6]]){const x=stones.x+dx,z=stones.z+dz,y=heightAt(x,z);mesh(rockGeo,mats.stone,x,z,y+sy*.45,sx,sy,sz,dx*.02);colliders.push({x,z,radius:sx*.8});}
+ for(const [dx,dz,s] of [[-50,0,4],[53,0,5],[-8,-45,4]])rock(stones.x+dx,stones.z+dz,s);
  return {group,colliders};
 }
