@@ -7,7 +7,10 @@ try {
  const page=await browser.newPage(), errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(process.env.MADOFF_PREVIEW_URL||'http://127.0.0.1:42370/',{waitUntil:'networkidle'});
- await page.waitForSelector('#play');await page.click('#play');
+ await page.waitForSelector('#play');
+ await page.click('#captions');if(await page.getAttribute('#captions','aria-pressed')!=='false')throw Error('Captions did not turn off');
+ await page.click('#captions');if(await page.getAttribute('#captions','aria-pressed')!=='true')throw Error('Captions did not turn on');
+ await page.click('#play');
  await page.waitForFunction(()=>parseFloat(document.querySelector('#time').textContent)>.3,null,{timeout:20000});
  const played=await page.locator('#time').textContent();await page.click('#play');
  const market=await page.locator('#shot option').evaluateAll(a=>a.find(x=>x.textContent==='market').value);

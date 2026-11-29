@@ -5,13 +5,13 @@ html,body{margin:0;background:#101a20;color:#f5e8d0;font:14px system-ui,sans-ser
 </style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","engine/":"/_engine/src/"}}</script></head>
 <body><main><h1>Bernie Madoff · interactive 3D draft</h1><canvas id="out" width="540" height="960"></canvas></main><script type="module">
 try {
- const [p,pace,sync]=await Promise.all(['./project.json','./pace-map.json','./sync-cues.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Could not load '+url);return r.json();}));window.__animationsProject=p;window.__madoffPace=pace;window.__madoffSync=sync;
+ const [p,pace,sync,captions]=await Promise.all(['./project.json','./pace-map.json','./sync-cues.json','./captions.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Could not load '+url);return r.json();}));window.__animationsProject=p;window.__madoffPace=pace;window.__madoffSync=sync;window.__madoffCaptions=captions;window.madoffCaptionsEnabled=true;
  const c=document.getElementById('out');c.width=p.width;c.height=p.height;
- await import('./film.js?v=vo-sync-4');const {installAdapter}=await import('/engine/browser/adapter.js');await installAdapter(p);
+ await import('./film.js?v=expanded-world-captions-1');const {installAdapter}=await import('/engine/browser/adapter.js');await installAdapter(p);
  if(new URLSearchParams(location.search).get('capture')!=='1'){
   const audio=new Audio('./exports/Madoff-voice-music-sfx.mp3?v=vo-sync-4');audio.preload='metadata';
   const root=document.createElement('section');root.id='controls';root.setAttribute('aria-label','Narrated interactive preview controls');
-  root.innerHTML='<div id="row"><button id="play" type="button">Play with audio</button><select id="shot" aria-label="Jump to story beat"></select><span id="time"></span></div><input id="seek" type="range" min="0" step="0.033333" aria-label="Seek preview"><div id="info">Continuous-camera 3D preview with narration, music and effects. Playback may skip frames on slower devices; timing is approximate.</div>';
+  root.innerHTML='<div id="row"><button id="play" type="button">Play with audio</button><button id="captions" type="button" aria-pressed="true">Captions on</button><select id="shot" aria-label="Jump to story beat"></select><span id="time"></span></div><input id="seek" type="range" min="0" step="0.033333" aria-label="Seek preview"><div id="info">Continuous-camera 3D preview with narration, music and effects. Captions and timing are approximate; playback may skip frames on slower devices.</div>';
   document.body.append(root);
   const play=root.querySelector('#play'),shot=root.querySelector('#shot'),seek=root.querySelector('#seek'),time=root.querySelector('#time'),info=root.querySelector('#info');
   seek.max=String(p.durationFrames/p.fps-.001);for(const s of p.shots){const o=document.createElement('option');o.value=String(s.startFrame/p.fps);o.textContent=s.id;shot.append(o);}
@@ -21,6 +21,7 @@ try {
   audio.addEventListener('play',()=>{play.textContent='Pause';cancelAnimationFrame(raf);tick();});audio.addEventListener('pause',()=>{play.textContent='Play with audio';cancelAnimationFrame(raf);draw(audio.currentTime);});audio.addEventListener('ended',()=>{play.textContent='Replay';draw(0);});
   audio.addEventListener('error',()=>{info.textContent='Audio could not be loaded. You can still seek the silent 3D scene.';});
   play.onclick=async()=>{if(audio.paused){if(audio.ended)audio.currentTime=0;try{await audio.play();}catch(e){info.textContent='Audio playback failed: '+e.message;}}else audio.pause();};
+  const captionsButton=root.querySelector('#captions');captionsButton.onclick=()=>{window.madoffCaptionsEnabled=!window.madoffCaptionsEnabled;captionsButton.setAttribute('aria-pressed',String(window.madoffCaptionsEnabled));captionsButton.textContent=window.madoffCaptionsEnabled?'Captions on':'Captions off';draw(audio.currentTime);};
   function jump(t){audio.currentTime=t;draw(t);}seek.oninput=()=>jump(Number(seek.value));shot.onchange=()=>jump(Number(shot.value));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});draw(0);
  }

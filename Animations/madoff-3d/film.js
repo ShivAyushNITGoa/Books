@@ -2,6 +2,7 @@
 // based; no reference photos, image plates, external models or AI frames are used.
 import {THREE,run,rng,renderer} from 'engine/core.js';
 import {solveTwoBone,gaitAt} from './kinematics.mjs';
+import {expandWorld} from './world-extension.mjs';
 const P=window.__animationsProject, scene=new THREE.Scene(), rand=rng(642008);
 // Approximate speech anchors come from recognition of the original takes and
 // are projected by pace-map onto the existing audio clock. They are not
@@ -88,12 +89,15 @@ for(let i=0;i<48;i++){
 }
 // A central tower provides an identifiable destination for the window-to-city
 // move; it is outside the camera corridor and belongs to the same city mesh.
-box(cityM[1],0,5,-22,2.2,10,2,city);
-for(let y=1.4;y<9.5;y+=1.35)for(const x of [-.75,-.38,0,.38,.75])windowPositions.push([x,y,-20.985]);
+box(cityM[1],-4.2,5,-22,2.2,10,2,city);
+for(let y=1.4;y<9.5;y+=1.35)for(const x of [-.75,-.38,0,.38,.75])windowPositions.push([x-4.2,y,-20.985]);
 const windows=new THREE.InstancedMesh(boxG,winM,windowPositions.length),windowDummy=new THREE.Object3D();
 windowPositions.forEach(([x,y,z],i)=>{windowDummy.position.set(x,y,z);windowDummy.scale.set(.16,.35,.025);windowDummy.updateMatrix();windows.setMatrixAt(i,windowDummy.matrix);});city.add(windows);
 // Sun-disc and atmospheric skyline depth (all geometry, not a plate).
 const disc=shape(new THREE.CircleGeometry(4,48),new THREE.MeshBasicMaterial({color:0x9e7a4d,transparent:true,opacity:.24}),0,9,-75,1,1,1,city);
+// The city boulevard and corridor are persistent, connected geometry. Traffic
+// is seekable and uses the same story clock as the rest of the world.
+const updateDistrict=expandWorld(THREE,scene);
 // Desk, drawer faces, hand lamp, ink stamp, papers, chair.
 const desk=new THREE.Group();desk.position.set(0,0,.7);scene.add(desk);
 box(darkWood,0,.85,0,4.6,1.7,2.3,desk);box(deskTop,0,1.76,0,5,.2,2.7,desk);
@@ -393,6 +397,7 @@ function cameraAt(time){
 window.madoffCameraAt=(time)=>{const p=cameraAt(time);return {position:p.position.toArray(),rotation:p.rotation.toArray(),fov:p.fov};};
 function update(playTime,i){
  const t=sourceTime(playTime),id=P.shots[i].id,role=shotRole[id]||id,[a,b]=bounds[i],u=Math.max(0,Math.min(1,(playTime-a)/(b-a)));
+ updateDistrict(t);
  const crisis=t>=cue('year_2008')-.6&&t<85,night=t>=cue('secret')-.5;
  const p=cameraAt(playTime);camera.position.copy(p.position);camera.quaternion.copy(p.rotation);camera.fov=p.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();
  marketBoard.visible=crisis;fallingBars.forEach((bar,k)=>bar.visible=t>=cue('market_crisis')+k*.32);
@@ -494,7 +499,7 @@ function update(playTime,i){
 }
 function subjectFor(id){
  if(id==='case_close')return new THREE.Vector3(1.2,2.14,1.4);
- if(id==='city_glide')return new THREE.Vector3(.25,4,-20.94);
+ if(id==='city_glide')return new THREE.Vector3(0,5.8,-31.55);
  if(id==='stamp_close')return new THREE.Vector3(.1,2.23,.05);
  if(id==='cash_close')return new THREE.Vector3(1.75,2.35,.3);
  if(id==='queue_close'||id==='withdrawal'||id==='crisis')return queue[0].position.clone().add(new THREE.Vector3(0,1.75,0));
@@ -539,8 +544,25 @@ function overlay(ctx,playTime){
  ctx.shadowBlur=0;if(sub){ctx.font=`600 ${Math.round(w*.019)}px sans-serif`;ctx.fillStyle='#efc790';ctx.fillText(sub,w/2,h*.55,w*.92);}
  if(text==='$64.8 BILLION'&&t>=cue('paper')-.3){ctx.strokeStyle='#131b22';ctx.lineWidth=w*.008;ctx.beginPath();ctx.moveTo(w*.43,h*.435);ctx.lineTo(w*.45,h*.47);ctx.lineTo(w*.43,h*.49);ctx.lineTo(w*.46,h*.52);ctx.stroke();}
  }
+ // Caption captions are on the playback clock, not the original action clock.
+ // Leave the middle free for titles and use a dark translucent backing so they
+ // remain legible over both bright paper and dark exterior views.
+ if(window.madoffCaptionsEnabled!==false){
+  const cap=window.__madoffCaptions.cues.find(c=>playTime>=c.start&&playTime<c.end);
+  if(cap){
+   ctx.font=`700 ${Math.round(w*.043)}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+   const max=w*.84,lines=[];let line='';
+   for(const word of cap.text.split(' ')){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>max){lines.push(line);line=word;}else line=next;}
+   if(line)lines.push(line);
+   const step=w*.055,boxH=lines.length*step+w*.035,top=h*.855-boxH/2;
+   ctx.fillStyle='rgba(4,9,13,.83)';ctx.fillRect(w*.045,top,w*.91,boxH);
+   ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=w*.006;ctx.fillStyle='#ffffff';
+   lines.forEach((value,i)=>ctx.fillText(value,w*.5,top+w*.0175+step*(i+.5),max));
+  }
+ }
  ctx.restore();
 }
+window.madoffCaptionAt=t=>window.__madoffCaptions.cues.find(c=>t>=c.start&&t<c.end)?.text||'';
 // Narrow interaction telemetry for regression tests; it does not claim that
 // every mesh in this stylised scene has physically simulated collisions.
 window.madoffSyncInspect=(playTime)=>{

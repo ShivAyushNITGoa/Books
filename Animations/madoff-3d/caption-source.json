@@ -1,0 +1,68 @@
+{
+  "method": "Phrase captions reconstructed from automatic PocketSphinx output, with obvious recognition errors corrected; source-clip timestamps are estimates. Neither text nor timing has been human-listened and approved.",
+  "clips": [
+    {"clip":1,"cues":[
+      [0.16,3.25,"Meet a man who discovered the perfect investment strategy."],
+      [3.58,4.74,"People gave him money."],
+      [5.05,6.18,"He gave them profits."],
+      [6.48,9.52,"And somehow, he never had to invest a single dollar."],
+      [9.92,12.00,"Sounds like the easiest job in the world."]
+    ]},
+    {"clip":2,"cues":[
+      [0.09,3.42,"Thousands of investors trusted him"],
+      [3.45,5.38,"with their savings, their fortunes,"],
+      [5.98,8.25,"and sometimes their entire life's wealth."],
+      [8.55,10.02,"But there was one little secret:"],
+      [10.48,13.50,"the profits weren't real. Neither were the investments."],
+      [13.80,15.42,"His name was Bernie Madoff,"],
+      [15.80,18.55,"and he was running one of the biggest financial frauds in history."]
+    ]},
+    {"clip":3,"cues":[
+      [0.12,2.62,"Madoff wasn't some random con artist."],
+      [2.90,5.00,"He was a respected Wall Street businessman"],
+      [5.37,7.78,"and former chairman of the Nasdaq stock market."],
+      [8.02,10.34,"His trick was surprisingly simple."]
+    ]},
+    {"clip":4,"cues":[
+      [0.10,1.94,"When new investors deposited money,"],
+      [2.16,4.02,"he used it to pay earlier investors"],
+      [4.09,5.72,"who wanted to withdraw their money."],
+      [6.35,8.70,"He also sent clients fake account statements"],
+      [8.78,11.35,"showing impressive investments and steady profits,"],
+      [11.76,13.95,"so everyone believed their money was growing."],
+      [14.20,16.25,"And because people kept hearing about"],
+      [16.25,17.60,"these amazing returns,"],
+      [17.92,19.55,"even more investors joined."],
+      [19.98,22.20,"The scheme kept expanding for years."]
+    ]},
+    {"clip":5,"cues":[
+      [0.08,1.82,"But this business had one weakness."],
+      [2.15,4.72,"It needed a constant supply of new money."],
+      [4.98,6.52,"And in 2008,"],
+      [6.68,8.75,"the global financial crisis hit."],
+      [9.04,10.18,"Investors panicked."],
+      [10.52,12.18,"Everyone wanted their money back."],
+      [12.42,14.45,"Suddenly, Madoff needed billions,"],
+      [14.72,16.65,"but there was nothing left to give them."]
+    ]},
+    {"clip":6,"cues":[
+      [0.08,1.78,"In December 2008,"],
+      [1.98,3.42,"he confessed to his family."],
+      [3.78,6.52,"The next day, FBI agents arrested him."],
+      [6.88,9.15,"Then came the unbelievable numbers."]
+    ]},
+    {"clip":7,"cues":[
+      [0.08,2.28,"The final account statements of his clients"],
+      [2.30,5.45,"showed a total of 64.8 billion dollars."],
+      [5.78,7.90,"But most of that money had never existed."],
+      [8.16,10.38,"It was simply made-up balances on paper."],
+      [10.65,11.90,"In 2009,"],
+      [12.18,15.35,"Madoff was sentenced to 150 years in prison."]
+    ]},
+    {"clip":8,"cues":[
+      [0.08,2.05,"He didn't build a company worth billions."],
+      [2.48,4.38,"He built an illusion worth billions."],
+      [4.86,7.65,"And for decades, the world believed it."]
+    ]}
+  ]
+}

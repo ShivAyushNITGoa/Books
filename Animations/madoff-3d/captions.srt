@@ -1,0 +1,187 @@
+1
+00:00:00,139 --> 00:00:02,826
+Meet a man who discovered the perfect investment strategy.
+
+2
+00:00:02,922 --> 00:00:03,931
+People gave him money.
+
+3
+00:00:04,061 --> 00:00:05,043
+He gave them profits.
+
+4
+00:00:05,304 --> 00:00:07,948
+And somehow, he never had to invest a single dollar.
+
+5
+00:00:08,296 --> 00:00:10,104
+Sounds like the easiest job in the world.
+
+6
+00:00:10,233 --> 00:00:12,760
+Thousands of investors trusted him
+
+7
+00:00:12,786 --> 00:00:14,464
+with their savings, their fortunes,
+
+8
+00:00:14,835 --> 00:00:16,759
+and sometimes their entire life's wealth.
+
+9
+00:00:16,779 --> 00:00:18,057
+But there was one little secret:
+
+10
+00:00:18,202 --> 00:00:20,828
+the profits weren't real. Neither were the investments.
+
+11
+00:00:20,955 --> 00:00:22,364
+His name was Bernie Madoff,
+
+12
+00:00:22,486 --> 00:00:24,878
+and he was running one of the biggest financial frauds in history.
+
+13
+00:00:24,976 --> 00:00:27,141
+Madoff wasn't some random con artist.
+
+14
+00:00:27,235 --> 00:00:29,061
+He was a respected Wall Street businessman
+
+15
+00:00:29,383 --> 00:00:31,478
+and former chairman of the Nasdaq stock market.
+
+16
+00:00:31,526 --> 00:00:33,544
+His trick was surprisingly simple.
+
+17
+00:00:33,589 --> 00:00:35,189
+When new investors deposited money,
+
+18
+00:00:35,380 --> 00:00:36,998
+he used it to pay earlier investors
+
+19
+00:00:37,059 --> 00:00:38,462
+who wanted to withdraw their money.
+
+20
+00:00:38,482 --> 00:00:40,525
+He also sent clients fake account statements
+
+21
+00:00:40,595 --> 00:00:42,830
+showing impressive investments and steady profits,
+
+22
+00:00:43,045 --> 00:00:44,950
+so everyone believed their money was growing.
+
+23
+00:00:45,167 --> 00:00:46,950
+And because people kept hearing about
+
+24
+00:00:46,950 --> 00:00:48,124
+these amazing returns,
+
+25
+00:00:48,270 --> 00:00:49,687
+even more investors joined.
+
+26
+00:00:49,867 --> 00:00:51,798
+The scheme kept expanding for years.
+
+27
+00:00:52,127 --> 00:00:53,640
+But this business had one weakness.
+
+28
+00:00:53,927 --> 00:00:56,162
+It needed a constant supply of new money.
+
+29
+00:00:56,388 --> 00:00:57,727
+And in 2008,
+
+30
+00:00:57,866 --> 00:00:59,666
+the global financial crisis hit.
+
+31
+00:00:59,919 --> 00:01:00,910
+Investors panicked.
+
+32
+00:01:01,206 --> 00:01:02,649
+Everyone wanted their money back.
+
+33
+00:01:02,858 --> 00:01:04,623
+Suddenly, Madoff needed billions,
+
+34
+00:01:04,858 --> 00:01:06,536
+but there was nothing left to give them.
+
+35
+00:01:06,646 --> 00:01:08,125
+In December 2008,
+
+36
+00:01:08,299 --> 00:01:09,512
+he confessed to his family.
+
+37
+00:01:09,583 --> 00:01:11,957
+The next day, FBI agents arrested him.
+
+38
+00:01:11,984 --> 00:01:13,958
+Then came the unbelievable numbers.
+
+39
+00:01:14,179 --> 00:01:16,092
+The final account statements of his clients
+
+40
+00:01:16,110 --> 00:01:18,849
+showed a total of 64.8 billion dollars.
+
+41
+00:01:18,950 --> 00:01:20,794
+But most of that money had never existed.
+
+42
+00:01:21,020 --> 00:01:22,950
+It was simply made-up balances on paper.
+
+43
+00:01:23,185 --> 00:01:24,272
+In 2009,
+
+44
+00:01:24,516 --> 00:01:27,272
+Madoff was sentenced to 150 years in prison.
+
+45
+00:01:27,324 --> 00:01:29,037
+He didn't build a company worth billions.
+
+46
+00:01:29,285 --> 00:01:30,926
+He built an illusion worth billions.
+
+47
+00:01:31,198 --> 00:01:33,624
+And for decades, the world believed it.

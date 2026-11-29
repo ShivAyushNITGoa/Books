@@ -4,7 +4,9 @@ A 95.7-second vertical interactive draft based on the supplied narration and eig
 
 - `film.js`, `project.json` and `storyboard.json`: seekable scene source and 44 narration-retimed story beats, preserving the 95.7-second, 1.15× narration. The camera moves continuously between the beat poses: position, quaternion orientation and field of view blend rather than cutting. The route turns back at the city window, moves around the desk and ends with a retreat through the window. Story inserts include the case handoff, fake statement, transfers, 2008 market drop, withdrawal requests and breaking mechanism. Rounded characters use fixed-length two-bone arms and distance-driven legs, not a physical simulation. Some props, actors and overlays are still staged by beat; continuous camera motion does not mean an uninterrupted naturalistic live-action take.
 - `CARRINGTON_STUDY.md`: reference folder inventory, sampled visual review, reusable production ideas, specific application to this video, and limitations.
-- `kinematics.mjs`, `test_kinematics.mjs`, `camera-check.mjs` and `browser-check.mjs`: two-link solver, distance-based gait, continuous-camera and targeted hand-contact, room-envelope and seeking regression checks.
+- `world-extension.mjs`: adds a physically connected, lit hallway beyond the arrest doors and a layered city district with rooftops, a bridge, boulevard, lamps and seekable traffic; the existing camera, voice and story timing are retained.
+- `caption-source.json`, `captions.json`, `captions.srt` and `build_captions.py`: 47 phrase captions reconstructed from automatic speech recognition, then projected from original clip offsets through the pace map. Captions are drawn in the scene and are on by default; the interactive preview has an on/off button. The SRT is a separate editable subtitle file. Text and timing are estimates, not a human-verified transcript; listen and correct both before publishing.
+- `kinematics.mjs`, `test_kinematics.mjs`, `camera-check.mjs`, `browser-check.mjs` and `caption-check.mjs`: two-link solver, distance-based gait, continuous-camera, targeted hand-contact, room-envelope, caption and seeking regression checks.
 - `voice-source/01.mp3`–`08.mp3`: original generated narration clips in script order.
 - `exports/Madoff-narration.mp3`: narration accelerated **1.15×** using a pitch-preserving time stretch. Long low-level gaps were shortened; roughly 0.2 seconds of each detected gap remain for intelligibility, plus a brief closing tail.
 - `exports/Madoff-voice-music-sfx.mp3`: the unchanged paced narration over a newly synthesized stereo score and action-timed Foley. Case, stamps, footsteps, cash, paper, ticking, alarms, pipeline break, coins, door and cuffs are mapped from the authored scene clock to the edited clock. A speech-sensitive duck reduces the bed under narration; music/effects fade out for part of the numerical reveal while speech continues. `design_sound.py` reproduces the mix, and `sound-cues.json` records its cue times and voice hash.
@@ -33,6 +35,7 @@ The project uses the extracted portable toolkit plus installed locked npm depend
 .venv/bin/python /path/to/madoff-3d/build_audio.py /path/to/madoff-3d/voice-source /path/to/scratch /path/to/ffmpeg
 .venv/bin/python /path/to/madoff-3d/pace_audio.py /path/to/scratch /path/to/madoff-3d /path/to/ffmpeg
 python3 /path/to/madoff-3d/sync_story.py
+python3 /path/to/madoff-3d/build_captions.py
 .venv/bin/python /path/to/madoff-3d/design_sound.py /path/to/scratch /path/to/madoff-3d /path/to/ffmpeg
 .venv/bin/python /path/to/madoff-3d/test_sound.py /path/to/scratch /path/to/madoff-3d
 node --test /path/to/madoff-3d/test_kinematics.mjs
@@ -40,6 +43,7 @@ python3 /path/to/madoff-3d/test_timing.py
 node tools/restricted-runtime.mjs projects/madoff-3d/browser-check.mjs
 node tools/restricted-runtime.mjs projects/madoff-3d/camera-check.mjs
 node tools/restricted-runtime.mjs projects/madoff-3d/sync-check.mjs
+node tools/restricted-runtime.mjs projects/madoff-3d/caption-check.mjs
 node tools/animations.mjs serve projects/madoff-3d --port 42370
 # In another terminal after the preview server starts:
 node tools/restricted-runtime.mjs projects/madoff-3d/ui-check.mjs
@@ -47,7 +51,7 @@ node tools/restricted-runtime.mjs projects/madoff-3d/ui-check.mjs
 
 For the authorized 2K draft, copy the project to `projects/madoff-2k/`, change only that copy's `project.json` width and height to 1440 and 2560, then run `node tools/restricted-runtime.mjs projects/madoff-2k/render-2k.mjs projects/madoff-2k/exports/Madoff-voice-music-sfx.mp3 /absolute/path/to/output.mp4`. The renderer uses every 30 fps timeline frame and refuses to overwrite a completed output.
 
-The interactive preview plays the mix as the master clock, and offers playback, scrubbing and shot selection. Browser-facing paths are relative. The audio clock controls the visualization, which may skip frames on slower machines. Copy all the regenerated source, JSON and MP3 files into the runtime project after rebuilding the audio.
+The interactive preview plays the mix as the master clock, and offers playback, scrubbing, shot selection and a caption toggle. Browser-facing paths are relative. The audio clock controls the visualization, which may skip frames on slower machines. Copy all the regenerated source, JSON and MP3 files into the runtime project after rebuilding the audio.
 
 The revised project passed schema validation and composition checks at one sample per story beat (the city is checked before its turn and the crisis after its pan). There was one sampled warning: the crisis pan moves the marked subject rapidly across the frame. The camera holds the market display before turning level toward investors; the move toward the broken scheme was also shortened. Camera position, orientation and field of view were tested for continuity around all 43 beat boundaries and their transition edges; camera points were sampled at all 2,871 frames against selected room-envelope, desk and central-tower boxes. The fastest sampled camera step was 0.31 m and turn 4.74 degrees per frame (down from 0.35 m and 6.36 degrees); these are still energetic moves, not a smoothness or full collision guarantee. Ten visual-state assertions and three effect-cue checks passed against the selected machine-estimated narration anchors, and selected cue frames were inspected. Eight stamp and four handoff samples checked grip/reach, support and arm-centerline clearance; sampled escort center-spacing and five nonsequential pixel seeks passed. The amount is a typographic reveal over a darkened image and has no spatial subject mark. Preview play/pause, audio clock and beat selection were exercised in a browser.
 
