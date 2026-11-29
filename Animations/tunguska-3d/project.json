@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "tunguska-3d",
+  "style": "dimensional",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "durationFrames": 3121,
+  "voice": null,
+  "words": null,
+  "shots": [
+    {
+      "id": "hook",
+      "startFrame": 0,
+      "endFrame": 222,
+      "allowStill": false
+    },
+    {
+      "id": "mystery",
+      "startFrame": 222,
+      "endFrame": 516,
+      "allowStill": false
+    },
+    {
+      "id": "date",
+      "startFrame": 516,
+      "endFrame": 624,
+      "allowStill": false
+    },
+    {
+      "id": "fireball",
+      "startFrame": 624,
+      "endFrame": 848,
+      "allowStill": false
+    },
+    {
+      "id": "village",
+      "startFrame": 848,
+      "endFrame": 963,
+      "allowStill": false
+    },
+    {
+      "id": "shockwave",
+      "startFrame": 963,
+      "endFrame": 1089,
+      "allowStill": false
+    },
+    {
+      "id": "expedition",
+      "startFrame": 1089,
+      "endFrame": 1285,
+      "allowStill": false
+    },
+    {
+      "id": "fallen",
+      "startFrame": 1285,
+      "endFrame": 1469,
+      "allowStill": false
+    },
+    {
+      "id": "stripped",
+      "startFrame": 1469,
+      "endFrame": 1648,
+      "allowStill": false
+    },
+    {
+      "id": "question",
+      "startFrame": 1648,
+      "endFrame": 1777,
+      "allowStill": false
+    },
+    {
+      "id": "search",
+      "startFrame": 1777,
+      "endFrame": 1939,
+      "allowStill": false
+    },
+    {
+      "id": "vanished",
+      "startFrame": 1939,
+      "endFrame": 2052,
+      "allowStill": false
+    },
+    {
+      "id": "space",
+      "startFrame": 2052,
+      "endFrame": 2290,
+      "allowStill": false
+    },
+    {
+      "id": "burst",
+      "startFrame": 2290,
+      "endFrame": 2448,
+      "allowStill": false
+    },
+    {
+      "id": "wave",
+      "startFrame": 2448,
+      "endFrame": 2580,
+      "allowStill": false
+    },
+    {
+      "id": "legacy",
+      "startFrame": 2580,
+      "endFrame": 2753,
+      "allowStill": false
+    },
+    {
+      "id": "size",
+      "startFrame": 2753,
+      "endFrame": 2959,
+      "allowStill": false
+    },
+    {
+      "id": "city",
+      "startFrame": 2959,
+      "endFrame": 3121,
+      "allowStill": false
+    }
+  ]
+}

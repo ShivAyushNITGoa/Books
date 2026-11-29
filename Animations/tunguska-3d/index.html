@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tunguska 3D preview</title>
+<style>
+@font-face{font-family:Cap;src:url('/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2')}
+html,body{margin:0;background:#0c1419;color:#f2f3ef;font-family:system-ui,sans-serif}
+canvas{display:block;max-width:100%;max-height:100vh;width:auto;height:auto;margin:auto}
+#narrated-screen{max-width:540px;margin:auto;text-align:center;padding:12px 12px 75px;box-sizing:border-box}
+#narrated-screen h1{font-size:16px;margin:6px 0 10px}
+#narrated-screen video{display:block;width:100%;max-height:82dvh;object-fit:contain;background:#000}
+#narrated-screen p{font-size:12px;color:#bfccd0;margin:9px 0}
+#preview-toggle{position:fixed;right:12px;top:12px;z-index:2000;border:1px solid #708e8a;border-radius:6px;background:#183b35;color:#fff;padding:10px 12px;font:600 12px system-ui;cursor:pointer}
+#preview-toggle:focus-visible{outline:3px solid #e4b979}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","engine/":"/_engine/src/"}}</script></head>
+<body><canvas id="out" width="1080" height="1920"></canvas><script type="module">
+try {
+ const p=await (await fetch('./project.json')).json();window.__animationsProject=p;
+ const c=document.getElementById('out');c.width=p.width;c.height=p.height;
+ await import('./film.js');const {installAdapter}=await import('/engine/browser/adapter.js');await installAdapter(p);
+ if(new URLSearchParams(location.search).get('capture')!=='1'){
+  const {installPlayer}=await import('/engine/browser/player.js');
+  const player=installPlayer(p);
+  // The reusable toolkit player is visual-only. When an actual narrated video
+  // is available, offer it separately through native browser controls.
+  const url='./output/Tunguska-3D-enhanced.mp4';
+  const available=await fetch(url,{method:'HEAD'}).then(r=>r.ok).catch(()=>false);
+  if(available){
+   const panel=document.createElement('section');panel.id='narrated-screen';panel.setAttribute('aria-label','Narrated video preview');
+   const heading=document.createElement('h1');heading.textContent='Tunguska · narrated 3D preview';
+   const video=document.createElement('video');video.src=url;video.controls=true;video.playsInline=true;video.preload='metadata';
+   const note=document.createElement('p');note.textContent='Narration is sped to 1.15×. Visuals are a stylized 3D reconstruction.';
+   panel.append(heading,video,note);document.body.append(panel);
+   const toggle=document.createElement('button');toggle.id='preview-toggle';toggle.type='button';document.body.append(toggle);
+   let showingVideo=true;
+   const show=()=>{panel.hidden=!showingVideo;c.style.display=showingVideo?'none':'block';const controls=document.getElementById('animations-player');if(controls)controls.style.display=showingVideo?'none':'';toggle.textContent=showingVideo?'Open interactive 3D scene':'Watch narrated video';toggle.setAttribute('aria-label',toggle.textContent);};
+   toggle.onclick=()=>{if(showingVideo)video.pause();else player.pause();showingVideo=!showingVideo;show();};show();
+  }
+ }
+} catch(e){window.animationsError=String(e.stack||e);console.error(e);document.body.insertAdjacentText('beforeend',String(e));}
+</script></body></html>

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "madoff-3d",
+  "style": "dimensional",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "durationFrames": 4050,
+  "voice": null,
+  "words": null,
+  "shots": [
+    {
+      "id": "office",
+      "startFrame": 0,
+      "endFrame": 120,
+      "allowStill": false
+    },
+    {
+      "id": "handoff",
+      "startFrame": 120,
+      "endFrame": 210,
+      "allowStill": false
+    },
+    {
+      "id": "stamp",
+      "startFrame": 210,
+      "endFrame": 330,
+      "allowStill": false
+    },
+    {
+      "id": "wealth",
+      "startFrame": 330,
+      "endFrame": 450,
+      "allowStill": false
+    },
+    {
+      "id": "investors",
+      "startFrame": 450,
+      "endFrame": 600,
+      "allowStill": false
+    },
+    {
+      "id": "queue",
+      "startFrame": 600,
+      "endFrame": 750,
+      "allowStill": false
+    },
+    {
+      "id": "window",
+      "startFrame": 750,
+      "endFrame": 1020,
+      "allowStill": false
+    },
+    {
+      "id": "reputation",
+      "startFrame": 1020,
+      "endFrame": 1170,
+      "allowStill": false
+    },
+    {
+      "id": "secret",
+      "startFrame": 1170,
+      "endFrame": 1260,
+      "allowStill": false
+    },
+    {
+      "id": "emptytrade",
+      "startFrame": 1260,
+      "endFrame": 1350,
+      "allowStill": false
+    },
+    {
+      "id": "scheme",
+      "startFrame": 1350,
+      "endFrame": 1500,
+      "allowStill": false
+    },
+    {
+      "id": "inflow",
+      "startFrame": 1500,
+      "endFrame": 1620,
+      "allowStill": false
+    },
+    {
+      "id": "papers",
+      "startFrame": 1620,
+      "endFrame": 1740,
+      "allowStill": false
+    },
+    {
+      "id": "outflow",
+      "startFrame": 1740,
+      "endFrame": 1860,
+      "allowStill": false
+    },
+    {
+      "id": "growth",
+      "startFrame": 1860,
+      "endFrame": 2040,
+      "allowStill": false
+    },
+    {
+      "id": "market",
+      "startFrame": 2040,
+      "endFrame": 2160,
+      "allowStill": false
+    },
+    {
+      "id": "crisis",
+      "startFrame": 2160,
+      "endFrame": 2310,
+      "allowStill": false
+    },
+    {
+      "id": "run",
+      "startFrame": 2310,
+      "endFrame": 2550,
+      "allowStill": false
+    },
+    {
+      "id": "confession",
+      "startFrame": 2550,
+      "endFrame": 2670,
+      "allowStill": false
+    },
+    {
+      "id": "arrest",
+      "startFrame": 2670,
+      "endFrame": 2820,
+      "allowStill": false
+    },
+    {
+      "id": "exit",
+      "startFrame": 2820,
+      "endFrame": 3060,
+      "allowStill": false
+    },
+    {
+      "id": "accounts",
+      "startFrame": 3060,
+      "endFrame": 3210,
+      "allowStill": false
+    },
+    {
+      "id": "amount",
+      "startFrame": 3210,
+      "endFrame": 3450,
+      "allowStill": false,
+      "allowNoMarks": true
+    },
+    {
+      "id": "sentence",
+      "startFrame": 3450,
+      "endFrame": 3600,
+      "allowStill": false
+    },
+    {
+      "id": "empty",
+      "startFrame": 3600,
+      "endFrame": 3840,
+      "allowStill": false
+    },
+    {
+      "id": "pullback",
+      "startFrame": 3840,
+      "endFrame": 4050,
+      "allowStill": false
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sourceCommit": "9b02182c064877c1cb4395c764f1881231cf6936",
+  "bytes": 8972894,
+  "sha256": "35b7c04ba6b488f8a06f748406dce26ddfb836402d333823b5de78416a9d0176",
+  "payloadFiles": 1087,
+  "payloadBytes": 38983391,
+  "archiveFiles": 1088,
+  "schemaVersion": 1,
+  "passed": true,
+  "date": "2026-11-25",
+  "archive": "Books-Animation-Agent-Portable.zip",
+  "checks": {
+    "zipCRC": "passed",
+    "archivePathsAndModes": "passed; no traversal/duplicate/symlink members",
+    "freshExtractionSHA256": "all payloads passed strict verification",
+    "reproducibleBuild": "two byte-identical builds of final snapshot",
+    "gitDirectoryInBundle": false,
+    "nodeOnlyDiscovery": "context, automate describe and automate plan passed before npm install",
+    "cleanExtractedNpmCi": "passed",
+    "cleanExtractedFullCheck": {
+      "command": "npm --prefix <extracted>/Animations run check",
+      "exitCode": 0,
+      "javascriptPassed": 110,
+      "pythonPassed": 54,
+      "immutableSourceHashes": 730,
+      "historicalExclusions": 282,
+      "curatedAssets": 2
+    },
+    "actualExtractedRuntime": {
+      "schemaVersion": 1,
+      "kind": "actual-animation-automation-smoke",
+      "startedAt": "2026-11-25T19:29:13.087Z",
+      "passed": true,
+      "dimensional": {
+        "passed": true,
+        "backend": "dimensional",
+        "frames": 30,
+        "geometry": [
+          160,
+          284
+        ],
+        "audioMode": "silent",
+        "allFrameInspection": true,
+        "seekPixelsEqual": true,
+        "fullDecodeQAPassed": true,
+        "authoredUserFilm": false
+      },
+      "backend": "canvas-2d",
+      "geometry": [
+        160,
+        284
+      ],
+      "frames": 30,
+      "actualCLIExecution": true,
+      "inspection": "all frames plus sampled pixel/state seek equality",
+      "previewModesPassed": [
+        "silent",
+        "soundtrack"
+      ],
+      "fullDecodeQAPassed": true,
+      "explicitOverwriteRequired": true,
+      "failedInspectionStopsBeforeExport": true,
+      "priorOutputPreservedOnPreflightAndInspectionFailure": true,
+      "finalWithoutHumanGatesRejected": true,
+      "approvalsCreated": false,
+      "canvasRunJournals": 5,
+      "totalRunJournals": 6,
+      "lockReleased": true,
+      "limits": "Technical synthetic vector, dimensional actor and procedural non-speech audio fixtures only. No natural-language scene generation, speech/TTS/ASR, user-media import, listening, visual acceptance, human approval or final delivery. Temporary project/artifacts removed after verification.",
+      "finishedAt": "2026-11-25T19:31:00.409Z"
+    }
+  },
+  "runtimeProvisioning": "npm dependencies installed separately into extracted workspace; browser/codecs/Python environment supplied by the existing explicitly configured restricted-runtime helper. Runtime binaries/dependencies/models are not bundled.",
+  "limits": "Not provider-product integration certification, offline runtime image, AI model, comprehensive secrets audit, signature, redistribution license, actual speech/TTS/ASR/alignment/listening, human approval or final user-film delivery."
+}

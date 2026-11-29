@@ -1,0 +1,128 @@
+[
+  {
+    "id": "hook",
+    "startFrame": 0,
+    "endFrame": 222,
+    "visual": "A fireball and the first shockwave",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "mystery",
+    "startFrame": 222,
+    "endFrame": 516,
+    "visual": "Devastation with no impact crater",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "date",
+    "startFrame": 516,
+    "endFrame": 624,
+    "visual": "Establish the taiga and date",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "fireball",
+    "startFrame": 624,
+    "endFrame": 848,
+    "visual": "Fireball crosses the sky",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "village",
+    "startFrame": 848,
+    "endFrame": 963,
+    "visual": "Witness village and flash",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "shockwave",
+    "startFrame": 963,
+    "endFrame": 1089,
+    "visual": "The shockwave moves across the forest",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "expedition",
+    "startFrame": 1089,
+    "endFrame": 1285,
+    "visual": "Investigators arrive among fallen trees",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "fallen",
+    "startFrame": 1285,
+    "endFrame": 1469,
+    "visual": "Wide view of devastated forest",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "stripped",
+    "startFrame": 1469,
+    "endFrame": 1648,
+    "visual": "Standing branchless trees near the centre",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "question",
+    "startFrame": 1648,
+    "endFrame": 1777,
+    "visual": "Researchers ask where the meteorite is",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "search",
+    "startFrame": 1777,
+    "endFrame": 1939,
+    "visual": "Search the ground for a crater",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "vanished",
+    "startFrame": 1939,
+    "endFrame": 2052,
+    "visual": "No giant rock at the centre",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "space",
+    "startFrame": 2052,
+    "endFrame": 2290,
+    "visual": "Rock enters the atmosphere",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "burst",
+    "startFrame": 2290,
+    "endFrame": 2448,
+    "visual": "Rock fragments above the ground",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "wave",
+    "startFrame": 2448,
+    "endFrame": 2580,
+    "visual": "Expanding pressure wave topples trees",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "legacy",
+    "startFrame": 2580,
+    "endFrame": 2753,
+    "visual": "The Tunguska Event",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "size",
+    "startFrame": 2753,
+    "endFrame": 2959,
+    "visual": "Estimated 50\u2013100 m object",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  },
+  {
+    "id": "city",
+    "startFrame": 2959,
+    "endFrame": 3121,
+    "visual": "Hypothetical city comparison",
+    "timing": "chapter-relative approximate blocking, not measured word alignment"
+  }
+]

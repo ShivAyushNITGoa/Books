@@ -1,0 +1,249 @@
+// A continuous procedural 3D Art Deco noir world. All motion is absolute-time
+// based; no reference photos, image plates, external models or AI frames are used.
+import {THREE,run,rng,renderer} from 'engine/core.js';
+const P=window.__animationsProject, scene=new THREE.Scene(), rand=rng(642008);
+const camera=new THREE.PerspectiveCamera(48,P.width/P.height,.08,400);
+const stage={scene,camera,mood:{paint:false},moodName:'night',frame(){}};
+renderer.shadowMap.enabled=false;scene.background=new THREE.Color(0x111d29);scene.fog=new THREE.FogExp2(0x172230,.013);
+const hemi=new THREE.HemisphereLight(0xc3cfdf,0x443226,1.6);scene.add(hemi);
+const key=new THREE.DirectionalLight(0xffd49c,2.2);key.position.set(-4,9,12);scene.add(key);
+const goldLight=new THREE.PointLight(0xffc577,32,19,1.4);goldLight.position.set(-3,5,4);scene.add(goldLight);
+const redLight=new THREE.PointLight(0xd82d26,0,28,1.2);redLight.position.set(3,5,1);scene.add(redLight);
+const blueLight=new THREE.PointLight(0x4686bc,5,24,1.3);blueLight.position.set(0,6,-4);scene.add(blueLight);
+const mat=(color,extra={})=>new THREE.MeshStandardMaterial({color,roughness:.7,...extra});
+const wall=mat(0x273b40), floorMat=mat(0x3d3029,{roughness:.35,metalness:.15}), trim=mat(0xc19a54,{metalness:.65,roughness:.32}), darkWood=mat(0x453127), deskTop=mat(0x61402c,{metalness:.15,roughness:.35}), black=mat(0x141d23), ivory=mat(0xd6c8a4), glass=new THREE.MeshPhysicalMaterial({color:0xb9d6d4,transparent:true,opacity:.12,roughness:.05,metalness:.05,side:THREE.DoubleSide,depthWrite:false});
+const boxG=new THREE.BoxGeometry(1,1,1),sphereG=new THREE.SphereGeometry(1,16,12),cylG=new THREE.CylinderGeometry(1,1,1,10);
+function shape(geometry,material,x,y,z,sx=1,sy=1,sz=1,parent=scene){const o=new THREE.Mesh(geometry,material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o;}
+function box(m,x,y,z,sx,sy,sz,parent=scene){return shape(boxG,m,x,y,z,sx,sy,sz,parent);}
+function ball(m,x,y,z,sx,sy,sz,parent=scene){return shape(sphereG,m,x,y,z,sx,sy,sz,parent);}
+function cylinder(m,x,y,z,sx,sy,sz,parent=scene){return shape(cylG,m,x,y,z,sx,sy,sz,parent);}
+const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+// Connected office interior, wall opening and skyline beyond the same window.
+box(floorMat,0,-.16,0,15,.32,17);
+for(let x=-7;x<=7;x+=1.4)box(mat(0x7a6444,{metalness:.4}),x,.004,0,.018,.012,16);
+for(let z=-8;z<=8;z+=1.4)box(mat(0x7a6444,{metalness:.4}),0,.005,z,14,.012,.018);
+// Back wall has an actual opening, not a composited background.
+// Split the back-left wall around a real doorway for the agents.
+box(wall,-7.05,3.3,-7.25,.9,6.6,.3);box(wall,-4.25,3.3,-7.25,.9,6.6,.3);box(wall,-5.65,5.5,-7.25,2.0,2.2,.3);
+box(wall,5.65,3.3,-7.25,3.7,6.6,.3);
+box(wall,0,.85,-7.25,7.7,1.7,.3);box(wall,0,6.05,-7.25,7.7,1.1,.3);
+box(wall,-7.35,3.3,0,.3,6.6,14);box(wall,7.35,3.3,0,.3,6.6,14);
+for(let x of [-3.9,-1.95,0,1.95,3.9])box(trim,x,3.8,-7.06,.09,4.25,.12);
+for(let y of [1.75,3.8,5.9])box(trim,0,y,-7.06,7.95,.09,.12);
+box(glass,0,3.83,-7.13,7.72,4.0,.02);
+// Exterior facade surrounds the actual opening; retreating through the window
+// reveals the office as one lit floor within the same building.
+const facade=mat(0x29383c),facadeGlass=mat(0x1d3035,{metalness:.25,roughness:.25});
+box(facade,0,13.5,-7.65,15,13.8,.35);box(facade,0,-2.5,-7.65,15,5,.35);
+for(let y of [8,10,12,14,16,18])for(let x of [-5.5,-3.7,-1.85,0,1.85,3.7,5.5])box(facadeGlass,x,y,-7.86,1.2,1.25,.035);
+for(let x of [-6.7,-5.8,5.8,6.7])box(trim,x,3.3,-7.06,.06,6.6,.1);
+box(trim,0,6.45,-7.02,14.5,.12,.14);box(trim,0,.4,-7.02,14.5,.10,.14);
+// Repeating Deco columns, wall ornaments, and brass ceiling strips.
+for(let x of [-7.12,7.12])for(let z of [-5,-1,3,7]){
+ box(trim,x,3.2,z,.12,6.4,.14);box(trim,x,5.8,z,.32,.08,.5);
+}
+for(let z of [-4,1,6])box(trim,0,6.55,z,14,.08,.08);
+// A door opening on the back-left (stylised glass panels and brass outlines).
+const door=new THREE.Group();door.position.set(-5.65,0,-7.0);scene.add(door);
+const doorPanels=[];
+for(const side of [-1,1]){
+ const panel=new THREE.Group();panel.position.x=side*.55;door.add(panel);doorPanels.push({side,panel});
+ box(glass,0,2.2,0,1.08,4.4,.05,panel);for(const x of [-.55,.55])box(trim,x,2.2,.05,.07,4.4,.08,panel);
+ for(const y of [.05,4.4])box(trim,0,y,.05,1.1,.07,.08,panel);box(trim,-side*.12,2.2,.1,.05,.55,.05,panel);
+}
+// City is physical geometry outside the window and shares the same 3D scene.
+const city=new THREE.Group();scene.add(city);const cityM=[mat(0x253643),mat(0x314450),mat(0x1c303a)],winM=new THREE.MeshBasicMaterial({color:0xf3cb88});
+const windowPositions=[];
+for(let i=0;i<48;i++){
+ let x=(rand()-.5)*40,z=-15-rand()*40,h=4+rand()*17,w=1.5+rand()*3;
+ // Clear a corridor for the retreating camera while retaining a city either side.
+ if(z>-27&&Math.abs(x)<5)x=x<0?-5-w:5+w;
+ box(cityM[i%3],x,h/2,z,w,h,w*.7,city);
+ for(let y=1;y<h-1;y+=1.5)for(let dx=-w*.28;dx<=w*.29;dx+=w*.28){
+  if(rand()<.52)windowPositions.push([x+dx,y,z+w*.36]);
+ }
+}
+const windows=new THREE.InstancedMesh(boxG,winM,windowPositions.length),windowDummy=new THREE.Object3D();
+windowPositions.forEach(([x,y,z],i)=>{windowDummy.position.set(x,y,z);windowDummy.scale.set(.16,.35,.025);windowDummy.updateMatrix();windows.setMatrixAt(i,windowDummy.matrix);});city.add(windows);
+// Sun-disc and atmospheric skyline depth (all geometry, not a plate).
+const disc=shape(new THREE.CircleGeometry(4,48),new THREE.MeshBasicMaterial({color:0x9e7a4d,transparent:true,opacity:.24}),0,9,-75,1,1,1,city);
+// Desk, drawer faces, hand lamp, ink stamp, papers, chair.
+const desk=new THREE.Group();desk.position.set(0,0,.7);scene.add(desk);
+box(darkWood,0,.85,0,4.6,1.7,2.3,desk);box(deskTop,0,1.76,0,5,.2,2.7,desk);
+box(trim,0,1.26,1.17,4.3,.05,.05,desk);box(trim,0,.3,1.17,4.3,.05,.05,desk);
+for(let x of [-1.35,0,1.35]){box(deskTop,x,.8,1.19,1.1,.7,.04,desk);cylinder(trim,x,1.02,1.22,.07,.06,.07,desk);}
+const chair=new THREE.Group();chair.position.set(0,0,-1.5);scene.add(chair);
+box(mat(0x5a4131),0,1.1,0,1.6,.22,1.3,chair);box(mat(0x49392e),0,1.8,-.52,1.55,1.55,.18,chair);
+for(const x of [-.6,.6])for(const z of [-.45,.45])box(darkWood,x,.55,z,.12,1.1,.12,chair);
+// Lamp, briefcase and manipulable cash/office objects.
+const deskLamp=new THREE.Group();desk.add(deskLamp);
+cylinder(trim,-1.65,1.95,-.12,.33,.1,.33,deskLamp);cylinder(trim,-1.65,2.22,-.12,.05,.48,.05,deskLamp);
+const lamp=shape(new THREE.ConeGeometry(.4,.44,16),mat(0x297254,{emissive:0x113822,emissiveIntensity:.25}),-1.65,2.55,-.12,1,1,1,deskLamp);lamp.rotation.x=Math.PI;
+const briefcase=new THREE.Group();desk.add(briefcase);briefcase.position.set(1.2,1.92,.05);
+box(mat(0x523923),0,0,0,1.15,.3,.7,briefcase);box(trim,0,.12,.36,1,.035,.025,briefcase);
+box(trim,0,.21,0,.42,.08,.08,briefcase);
+const stamp=new THREE.Group();desk.add(stamp);stamp.position.set(.4,1.9,.54);
+box(darkWood,0,.06,0,.42,.12,.32,stamp);cylinder(darkWood,0,.22,0,.1,.28,.1,stamp);ball(deskTop,0,.39,0,.13,.13,.13,stamp);
+const paperGroup=new THREE.Group();desk.add(paperGroup);
+for(let i=0;i<6;i++){
+ const page=new THREE.Group();page.position.set(-.15+i*.06,1.89+i*.025,.5-i*.07);page.rotation.y=(i-2)*.08;paperGroup.add(page);
+ box(ivory,0,0,0,.85,.015,1.1,page);
+ for(let j=0;j<5;j++)box(mat(0x777b72),-.12,.01,-.32+j*.13,.48,.004,.012,page);
+}
+const cashMat=mat(0x8d9c6b),bandMat=mat(0xc9b37d);const stacks=[];
+for(let i=0;i<18;i++){
+ const g=new THREE.Group();desk.add(g);box(cashMat,0,0,0,.47,.12,.22,g);box(bandMat,0,.065,0,.09,.01,.22,g);
+ g.position.set(1.3+(i%3)*.45,1.95+Math.floor(i/3)*.13,-.4);stacks.push(g);
+}
+// Dimensional human figures: older businessman, investors, and agents.
+const skin=mat(0xc8a78d),hair=mat(0xaab0a5),eye=mat(0x172126),suit=mat(0x202d35),shirt=mat(0xded8c5),tie=mat(0x8e473a),lens=mat(0x1c272b),blackShoe=mat(0x171b1e);
+function person(parent,{clothes=suit,older=false,seated=false}={}){
+ const g=new THREE.Group();parent.add(g);
+ const body=box(clothes,0,1.05,0,.88,1.05,.52,g);
+ box(shirt,0,1.43,.275,.34,.28,.015,g);
+ const necktie=box(tie,0,1.2,.29,.1,.46,.02,g);necktie.rotation.z=.04;
+ cylinder(skin,0,1.72,0,.18,.25,.18,g);
+ const head=ball(skin,0,2.02,0,.39,.49,.35,g);
+ if(!older)ball(mat(0x342b26),0,2.36,-.03,.37,.16,.33,g);
+ ball(skin,0,1.99,.33,.09,.13,.08,g);
+ for(const side of [-1,1]){
+  ball(skin,side*.37,2.02,0,.09,.15,.09,g);
+  ball(eye,side*.15,2.1,.322,.046,.04,.035,g);
+  if(older){ball(hair,side*.29,2.25,-.03,.13,.2,.27,g);box(lens,side*.15,2.1,.355,.24,.025,.025,g);}
+  const arm=new THREE.Group();arm.position.set(side*.52,1.48,0);g.add(arm);
+  const sleeve=box(clothes,0,-.35,.04,.22,.7,.23,arm);sleeve.rotation.z=-side*.1;
+  ball(skin,0,-.73,.04,.13,.13,.12,arm);if(side<0)g.userData.left=arm;else g.userData.right=arm;
+  if(!seated){box(clothes,side*.2,.35,0,.25,.7,.28,g);box(blackShoe,side*.2,.08,.12,.28,.16,.48,g);}
+ }
+ const mouth=shape(new THREE.TorusGeometry(.12,.012,6,16,Math.PI),lens,0,1.83,.326,1,1,1,g);mouth.rotation.z=Math.PI;
+ if(older){const bridge=box(lens,0,2.1,.355,.12,.02,.03,g);head.scale.x=.42;}
+ return g;
+}
+const boss=person(scene,{older:true,seated:true});boss.position.set(0,.53,-.9);
+const investorMats=[mat(0x55545a),mat(0x6a594a),mat(0x3f5457),mat(0x605349),mat(0x343d4d)];
+const customer=person(scene,{clothes:investorMats[0]});customer.position.set(2,0,4.8);customer.rotation.y=Math.PI;
+const queue=[];for(let i=0;i<7;i++){const q=person(scene,{clothes:investorMats[i%investorMats.length]});q.scale.setScalar(.9);queue.push(q);}
+const agents=[];for(let i=0;i<2;i++){const a=person(scene,{clothes:mat(0x202b35)});a.scale.setScalar(1.02);box(trim,.24,1.35,.28,.09,.13,.02,a);agents.push(a);}
+const cuffs=new THREE.Group();scene.add(cuffs);
+for(const x of [-.11,.11]){const c=shape(new THREE.TorusGeometry(.13,.025,8,20),mat(0xb0b7b8,{metalness:.75,roughness:.25}),x,0,0,1,1,1,cuffs);c.rotation.x=.45;}
+// Two actual 3D monitor objects; charts are geometry and go dark at the reveal.
+const monitors=new THREE.Group();scene.add(monitors);monitors.position.set(0,1.9,.15);
+const monitorScreens=[];
+for(let side of [-1,1]){
+ const g=new THREE.Group();g.position.set(side*.66,0,0);g.rotation.y=side*.18;monitors.add(g);
+ box(black,0,.37,0,1.05,.78,.08,g);box(mat(0x183139,{emissive:0x102c29,emissiveIntensity:.25}),0,.37,-.05,.96,.68,.02,g);
+ const chart=new THREE.Group();g.add(chart);
+ for(let i=0;i<8;i++){let h=.04+i*.04;box(mat(0x5bb88e,{emissive:0x1b4836}),-.38+i*.105,.1+h/2,-.067,.055,h,.02,chart);}
+ monitorScreens.push(chart);cylinder(black,0,-.08,0,.035,.25,.035,g);
+}
+const crisisScreens=[];for(let x of [-6.4,6.4]){
+ const g=new THREE.Group();g.position.set(x,4,-4.8);g.rotation.y=x<0?.45:-.45;scene.add(g);
+ box(black,0,0,0,1.7,1.25,.1,g);box(mat(0x621d22,{emissive:0x9f181c,emissiveIntensity:.7}),0,0,.065,1.55,1.1,.03,g);
+ for(let i=0;i<6;i++){const line=box(mat(0xe34b37,{emissive:0xad231c}),-.58+i*.2,.27-i*.11,.09,.2,.035,.02,g);line.rotation.z=-.4;}
+ crisisScreens.push(g);
+}
+// A 3D circular cash-flow machine occupies the same office, visible only in diagram shots.
+const mechanism=new THREE.Group();mechanism.position.set(0,3.65,1.1);scene.add(mechanism);
+const ring=shape(new THREE.TorusGeometry(1.75,.13,10,72),mat(0xb5a16e,{metalness:.6}),0,0,0,1,1,1,mechanism);
+const inner=shape(new THREE.TorusGeometry(1.45,.035,8,72),mat(0x648b83,{metalness:.5}),0,0,.05,1,1,1,mechanism);
+const mechanismCoins=[];for(let i=0;i<22;i++){
+ const coin=cylinder(mat(0xd9b460,{metalness:.65,roughness:.3}),0,0,0,.14,.055,.14,mechanism);coin.rotation.x=Math.PI/2;mechanismCoins.push(coin);
+}
+for(let a of [.3,2.4,4.5]){const ar=shape(new THREE.ConeGeometry(.2,.5,5),mat(0xd4b66a),Math.cos(a)*1.75,Math.sin(a)*1.75,.1,1,1,1,mechanism);ar.rotation.z=a;}
+// Incoming and outgoing transfers are separate visible 3D routes, not implied profit.
+for(const x of [-2.6,2.6]){const pipe=cylinder(trim,x,0,0,.07,1.55,.07,mechanism);pipe.rotation.z=Math.PI/2;}
+const outgoing=shape(new THREE.ConeGeometry(.15,.42,8),mat(0xd4b66a),3.35,0,.04,1,1,1,mechanism);outgoing.rotation.z=-Math.PI/2;
+const transfers=[];for(let i=0;i<9;i++){const c=cylinder(mat(0x9bd0a3,{emissive:0x204f32,emissiveIntensity:.3}),0,0,.15,.1,.05,.1,mechanism);c.rotation.x=Math.PI/2;transfers.push(c);}
+// Two investor silhouettes physically anchor the incoming and outgoing flows.
+const flowPeople=[];
+for(const side of [-1,1]){
+ const g=new THREE.Group();mechanism.add(g);g.position.set(side*3.55,-.55,.05);g.scale.setScalar(.35);
+ person(g,{clothes:investorMats[side<0?2:3]});flowPeople.push(g);
+}
+// Two pipe segments peel apart when withdrawals overwhelm the system.
+const fracture=new THREE.Group();mechanism.add(fracture);
+const brokenPieces=[];
+for(const side of [-1,1]){const arc=shape(new THREE.TorusGeometry(1.75,.14,10,32,Math.PI*.82),mat(0xb5a16e,{metalness:.6}),0,0,0,1,1,1,fracture);arc.rotation.z=side<0?Math.PI*.59:-Math.PI*.41;brokenPieces.push({arc,side,base:arc.rotation.z});}
+// A separate falling-market chart sits on the office side wall, still in this world.
+const marketBoard=new THREE.Group();marketBoard.position.set(4,3.9,-6.85);scene.add(marketBoard);
+box(black,0,0,0,3.7,2.5,.12,marketBoard);box(mat(0x36151b,{emissive:0x36090a,emissiveIntensity:.4}),0,0,.08,3.5,2.3,.03,marketBoard);
+const fallPoints=[[-1.45,.7],[-1,.45],[-.65,.55],[-.2,.02],[.15,.14],[.6,-.44],[1.12,-.38],[1.45,-.88]];
+for(let i=0;i<fallPoints.length-1;i++){const [x,y]=fallPoints[i],[xx,yy]=fallPoints[i+1],dx=xx-x,dy=yy-y;const bar=box(mat(0xe64b3a,{emissive:0x9b1915,emissiveIntensity:.7}),(x+xx)/2,(y+yy)/2,.12,Math.hypot(dx,dy),.07,.04,marketBoard);bar.rotation.z=Math.atan2(dy,dx);}
+// Loose account pages that visibly advance toward the lens, with no invented numbers.
+const flyingPages=[];
+for(let i=0;i<11;i++){
+ const p=new THREE.Group();scene.add(p);box(ivory,0,0,0,.83,1.1,.022,p);
+ for(let k=0;k<5;k++)box(mat(0x777f79),-.08,.3-k*.12,.018,.46,.018,.005,p);
+ for(let k=0;k<5;k++)box(mat(0x819876),-.26+k*.11,-.35+k*.05,.018,.06,.07+k*.035,.006,p);
+ flyingPages.push(p);
+}
+const bounds=P.shots.map(s=>[s.startFrame/30,s.endFrame/30]);
+const views={
+ office:[[6,4.8,10],[3.5,4,7.5],[0,1.9,0]],handoff:[[3.7,4.6,7],[2.8,4.2,5.7],[1,1.8,1]],stamp:[[3.5,3.8,6],[1.8,3.35,4.5],[.4,2,.9]],wealth:[[2.2,3.8,6],[.9,3.4,5],[.7,2,-.4]],
+ investors:[[6,4.8,11],[4,4.3,8.5],[0,1.8,1]],queue:[[6,4.8,10],[6.2,4.1,7.3],[2.7,1.8,3]],window:[[3,4.5,7],[.4,3.9,-5.4],[0,3,-20]],
+ reputation:[[3,3.6,7],[1.4,3.2,5.8],[0,2,-1]],secret:[[-2,3.4,-3.4],[-1,3,-1.9],[0,1.9,.4]],emptytrade:[[-.7,2.8,-1.8],[-.7,2.65,-1.25],[-.65,2.27,.1]],
+ scheme:[[0,5.4,12],[.4,5,10.5],[0,3.3,.8]],inflow:[[-1.3,4.9,12],[-.6,4.5,11],[0,3.5,1]],papers:[[2,4.5,8],[.3,4.4,6],[0,3,1]],outflow:[[1.5,4.8,12],[.3,4.6,11],[0,3.5,1]],growth:[[-1,5,11],[1,4.8,10],[0,3.3,1]],
+ market:[[3.1,4.7,-2.0],[3.7,4.2,-3.6],[4,3.9,-6.8]],crisis:[[6,4.8,10],[4.2,4.2,8],[2,2,1]],run:[[-3,5,12],[-.5,4.8,10],[0,3.3,1]],
+ confession:[[3.4,3.8,7],[1.6,3.3,5.8],[0,2,-1]],arrest:[[6,4.6,10],[4,4,7.5],[-1,2,-1]],exit:[[4.2,4.5,9],[1.5,4,6],[-4.2,2,-5]],
+ accounts:[[1,4,7],[0,4,4],[0,3,0]],amount:[[0,4.5,6],[0,4,5],[0,3,0]],sentence:[[1,4,7],[0,4,6],[0,2,0]],
+ empty:[[3.8,4,7],[2.5,3.8,6],[0,1.9,-1.3]],pullback:[[0,4,-7.5],[0,7,-23],[0,3,0]]
+};
+function update(t,i){
+ const id=P.shots[i].id,[a,b]=bounds[i],u=Math.max(0,Math.min(1,(t-a)/(b-a))), crisis=t>=68&&t<85, night=t>=30;
+ const [from,to,target]=views[id],move=smooth(u);camera.position.set(lerp(from[0],to[0],move)+.035*Math.sin(t*.35),lerp(from[1],to[1],move)+.035*Math.sin(t*.5),lerp(from[2],to[2],move));
+ camera.fov=['scheme','inflow','outflow','growth','run'].includes(id)?65:48;camera.updateProjectionMatrix();camera.lookAt(...target);camera.updateMatrixWorld();
+ marketBoard.visible=crisis;
+ hemi.intensity=night?.85:1.6;key.intensity=night?1.1:2.2;goldLight.intensity=night?7:32;blueLight.intensity=night?11:4;redLight.intensity=crisis?26*(.7+.3*Math.sin(t*5)):0;
+ crisisScreens.forEach(o=>o.visible=crisis);
+ boss.visible=t<102&&!['emptytrade','scheme','inflow','outflow','growth','run'].includes(id);chair.visible=true;paperGroup.visible=t<120;deskLamp.visible=t<120;
+ if(t<85){boss.position.set(0,.53,-.9);boss.rotation.y=.05*Math.sin(t*.5);}
+ else if(t<94){boss.position.set(0,.53+smooth((t-88)/2)*.38,-.9);boss.rotation.y=-.15*smooth((t-88)/2);}
+ else {let q=smooth((t-94)/8);boss.position.set(-4.4*q,.91,lerp(-.9,-5.9,q));boss.rotation.y=Math.PI;}
+ boss.userData.left.rotation.x=.2*Math.sin(t*.8);boss.userData.right.rotation.x=(t>=7&&t<9)?-.85*Math.sin((t-7)*Math.PI):.08*Math.sin(t*.7);
+ customer.visible=t<15;customer.position.z=lerp(4.8,2.8,smooth((t-1)/4));customer.userData.right.rotation.x=t<7?-.9*smooth((t-2)/2):0;
+ briefcase.visible=t<28;briefcase.position.z=t<7?lerp(1.05,-.2,smooth((t-3)/3)):-.2;
+ stamp.visible=t<15;stamp.position.y=1.9+((t>=7&&t<9)?.18*Math.abs(Math.sin((t-7)*Math.PI)):0);
+ stacks.forEach((g,k)=>{g.visible=t<68&&t>5+k*.22;g.scale.setScalar(t<8?smooth((t-5-k*.22)/.8):1);});
+ queue.forEach((q,k)=>{q.visible=(t>=15&&t<30)||(t>=68&&t<85);const x=3.6+(k%2)*1.0,z=3+Math.floor(k/2)*1.45;q.position.set(x+.12*Math.sin(t*1.4+k),0,z+.12*Math.sin(t*1.9+k));q.rotation.y=Math.PI;q.userData.left.rotation.x=.18*Math.sin(t*2+k);q.userData.right.rotation.x=.15*Math.cos(t*2+k);});
+ agents.forEach((a,k)=>{a.visible=t>=85&&t<102;let q=t<94?smooth((t-85)/6):1-smooth((t-94)/8);a.position.set(lerp(-5.5,-2.2+k*.9,q),0,lerp(-7.8,-1.2+k*.6,q));a.rotation.y=t>=94?Math.PI:0;a.userData.left.rotation.x=t>=90&&t<94?-.9:.3*Math.sin(t*3+k);a.userData.right.rotation.x=-a.userData.left.rotation.x;});
+ const opening=t>=85&&t<102?Math.min(smooth((t-85)*1.2),1-smooth((t-100)/2)):0;
+ for(const {side,panel} of doorPanels)panel.position.x=side*(.55+.5*opening);
+ cuffs.visible=t>=90&&t<102;if(cuffs.visible)cuffs.position.set(boss.position.x+.43,boss.position.y+1.1,boss.position.z+.25);
+ // Keep the opening portrait unobscured; the inactive screens are revealed from behind.
+ monitors.visible=id==='secret'||id==='emptytrade';monitorScreens.forEach(c=>c.visible=false);
+ const showMechanism=['scheme','inflow','papers','outflow','growth','run'].includes(id);mechanism.visible=showMechanism;
+ if(showMechanism){const broken=id==='run'?smooth((t-79)/3):0;mechanism.scale.setScalar(.92);ring.visible=broken<.01;inner.visible=broken<.3;fracture.visible=broken>.01;
+  brokenPieces.forEach(({arc,side,base})=>{arc.position.set(side*broken*.55,-broken*.55,.05);arc.rotation.z=base+side*broken*.38;});
+  mechanismCoins.forEach((c,k)=>{const ang=(k/22)*Math.PI*2-t*1.4;c.position.set(Math.cos(ang)*1.75,Math.sin(ang)*1.75-(id==='run'?broken*(k%4)*.45:0),.22);c.visible=!(id==='run'&&t>83+k*.06);});
+  transfers.forEach((c,k)=>{const q=((t*.18+k/9)%1+1)%1;c.position.set(-3.35+q*6.7,0,.3);c.visible=!(id==='run'&&t>80+k*.08);});}
+ flyingPages.forEach((p,k)=>{p.visible=(id==='papers'&&k<4)||(id==='accounts'||id==='amount');if(p.visible){let q=id==='papers'?((t-54)*.17+k*.2)%1:((t-102)*.2+k*.13)%1;p.position.set((k%4-1.5)*.7,2+(k%3)*.45,lerp(.5,4.4,q));p.rotation.set(.2*Math.sin(t+k),.2*Math.cos(t+k),.15*Math.sin(t*.6+k));p.scale.setScalar(.75+q*.8);}});
+}
+function subjectFor(id){
+ if(id==='window'||id==='pullback')return new THREE.Vector3(...views[id][2]);
+ if(id==='emptytrade')return new THREE.Vector3(-.65,2.27,.03);
+ if(id==='market')return new THREE.Vector3(4,3.9,-6.7);
+ if(['scheme','inflow','outflow','growth'].includes(id))return new THREE.Vector3(0,5.26,1.1);
+ if(id==='run')return brokenPieces[1].arc.localToWorld(new THREE.Vector3(1.75,0,.15));
+ if(id==='accounts'||id==='amount'){ 
+  const candidates=flyingPages.filter(p=>p.visible).map(p=>({p,proj:p.position.clone().project(camera),dist:p.position.distanceTo(camera.position)})).filter(x=>Math.abs(x.proj.x)<.9&&Math.abs(x.proj.y)<.9&&x.proj.z<1).sort((a,b)=>a.dist-b.dist);
+  if(candidates.length){const p=candidates[0].p.position;return p.clone().add(camera.position.clone().sub(p).normalize().multiplyScalar(.15));}
+ }
+ return new THREE.Vector3(0,2,-.8);
+}
+// The amount is an intentional full-frame 2D typography insert over black;
+// unlike every spatial shot, it has no 3D subject to mark.
+const shots=P.shots.map((s,i)=>({start:s.startFrame/30,end:s.endFrame/30,stage,type:'tracking',marks:s.id==='amount'?{}:{subject:{get:()=>subjectFor(s.id),size:1,caption:false}},update(t){update(t,i);}}));
+function overlay(ctx,t){
+ const w=P.width,h=P.height;ctx.save();
+ const vignette=ctx.createLinearGradient(0,0,0,h);vignette.addColorStop(0,'rgba(5,10,17,.16)');vignette.addColorStop(.5,'rgba(5,10,17,0)');vignette.addColorStop(1,'rgba(5,10,17,.36)');ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+ if(t>=107&&t<115){ctx.globalAlpha=.96*smooth((t-107)/.6);ctx.fillStyle='#040509';ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;}
+ let text='',sub='';if(t>=46&&t<54)text='PONZI SCHEME';if(t>=68&&t<76)text='2008';if(t>=107&&t<115){text='$64.8 BILLION';sub='CLIENT STATEMENTS · INCLUDES FICTITIOUS GAINS';}if(t>=115&&t<120)text='150 YEARS';if(t>=128)text='REAL STORIES.\nEXTRAORDINARY WORLDS.';
+ if(text){let a=1;if(t>=107&&t<115){a=smooth((t-107)/.4)*(1-smooth((t-114.4)/.6));}ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='rgba(255,180,70,.45)';ctx.shadowBlur=w*.045;ctx.fillStyle='#fff0cb';ctx.font=`800 ${Math.round(w*(text.includes('REAL STORIES')?.041:.075))}px sans-serif`;
+ const lines=text.split('\n');for(let k=0;k<lines.length;k++)ctx.fillText(lines[k],w/2,h*.48+k*w*.065,w*.9);
+ ctx.shadowBlur=0;if(sub){ctx.font=`600 ${Math.round(w*.019)}px sans-serif`;ctx.fillStyle='#efc790';ctx.fillText(sub,w/2,h*.55,w*.92);}
+ if(t>=111&&t<115){ctx.strokeStyle='#131b22';ctx.lineWidth=w*.008;ctx.beginPath();ctx.moveTo(w*.43,h*.435);ctx.lineTo(w*.45,h*.47);ctx.lineTo(w*.43,h*.49);ctx.lineTo(w*.46,h*.52);ctx.stroke();}
+ }
+ ctx.restore();
+}
+run({shots,overlay,captions:[],music:{on:false}});
