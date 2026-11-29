@@ -47,7 +47,7 @@ Each step is saved locally, including in full-world exports; older backups leave
 
 ## Erangel's expanded geography
 
-Erangel's northwestern coast extends beyond the original settlements. Explore **Pinecrest Ridge**, **Birchwater Pond** and **Westwind Headland** for distinct woodland, shore and rocky coastal scenery. Find them in the destination search or the zoomed world map, plan a walk or flight, and open Field notes nearby. The pond is an enclosed basin using the same sea-level water rendering and swimming rules as the ocean, not a separate freshwater simulation. These places do not add new saved objectives; existing progress is unchanged.
+Erangel's northwestern coast extends beyond the original settlements. Across the island, explore **Pinecrest Ridge**, **Birchwater Pond**, **Westwind Headland**, **Northstone Arch**, **Chalkstone Bluff**, **Goldenflower Meadow** and **Fernwood Grove** for distinct woodland, meadow, shore and rocky coastal scenery. Find them in the destination search or the zoomed world map, plan a walk or flight, and open Field notes nearby. The pond is an enclosed basin using the same sea-level water rendering and swimming rules as the ocean, not a separate freshwater simulation. These places do not add new saved objectives; existing progress is unchanged.
 
 ## Erangel stories: first island slice
 
