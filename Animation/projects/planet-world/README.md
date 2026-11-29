@@ -49,6 +49,14 @@ Each step is saved locally, including in full-world exports; older backups leave
 
 Erangel's northwestern coast extends beyond the original settlements. Across the island, explore **Pinecrest Ridge**, **Birchwater Pond**, **Westwind Headland**, **Northstone Arch**, **Chalkstone Bluff**, **Goldenflower Meadow**, **Fernwood Grove**, **Ravenpeak Mountain**, **Tidewater River**, **Shellwind Beach** and **Granite Sentinels** for distinct woodland, meadow, mountain, river, shore and rocky coastal scenery. Find them in the destination search or the zoomed world map, plan a walk or flight, and open Field notes nearby. The pond is an enclosed basin; Tidewater River is a short sea-level tidal channel connected to the ocean. Both use the same water rendering and swimming rules as the ocean, not a freshwater or flowing-water simulation. The beach rowboats are decorative; the existing pier boat remains the usable vessel. These places do not add new saved objectives; existing progress is unchanged.
 
+## Erangel roads and vehicles
+
+Erangel's village roads now join the civic avenue, both outposts, both hamlets, the windmill, the orchard and the existing pier path. The surface follows the shared terrain; guided walking still uses obstacle-aware navigation rather than following painted road lines, and player-placed objects can obstruct a route.
+
+A **Field jeep** and **Coastal buggy** start parked by the village. Approach within 6 metres and choose **Drive**; use W/S and A/D or the touch controls to move and steer, then choose **Park** to leave. They stay on clear, dry Erangel ground. Vehicles are local-session scenery and reset to their starting spots on reload; a checkpoint made while driving resumes the explorer on foot. Park before flying, guided navigation or on-foot activities.
+
+A second usable boat starts in the water off Shellwind Beach; swim within two metres and choose **Boat** to board. The active boat uses the existing saved checkpoint, while the extra boat's position resets on reload. The two rowboats on the sand remain decorative. Four batched Erangel forest types—oak, pine, birch and autumn-toned trees—add varied branching and layered canopies without changing the forest-detail control.
+
 ## Erangel home designs
 
 Ten additional furnished, enterable houses are spread across Erangel's village, outposts and two hamlets: Blue Gable Cottage, Timber Frame House, Brick Chimney House, Sun Porch Cottage, Garden Farmhouse, Glasshouse Cottage, Harbour Blue House, Artisan Rose House, Stone Tower House and Moss Roof Cottage. They have distinct roof shapes, colours and facade details. Search by name or choose their markers in the zoomed world map to plan a visit; nearby Field notes identify each home. They are scenery, not player-owned property or a separate saved activity.

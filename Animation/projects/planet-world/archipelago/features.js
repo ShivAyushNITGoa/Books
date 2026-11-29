@@ -7,8 +7,9 @@ import {THEMED_SITES,createThemedSite} from './themed-sites.js';
 import {hamletPlaces} from './hamlet-layout.js';
 import {ERANGEL_HOME_DESIGNS,ERANGEL_HOME_PLOTS} from './erangel-homes.js';
 import {createPierPath} from './pier-path.js';
+import {createErangelRoads,roadDistance} from './erangel-roads.js';
 const cube=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(1,1,6),cyl=new T.CylinderGeometry(1,1,1,8),ball=new T.IcosahedronGeometry(1,1);
-const palette={wall:'#d2c2a4',white:'#e6e1d0',dark:'#35443d',roof:'#894f44',timber:'#705b46',glass:'#87aeb3',road:'#a9a79a',stone:'#898c7b',rust:'#a65d44',sand:'#ccaa75',green:'#668b5c',snow:'#e4efed',metal:'#7b8991',blue:'#4f7880',red:'#ca7858',gold:'#d5b677',lava:'#f58439'};
+const palette={barklight:'#d6d2bf',oak:'#57804e',pine:'#365e49',birchleaf:'#91a969',autumn:'#b49756',wall:'#d2c2a4',white:'#e6e1d0',dark:'#35443d',roof:'#894f44',timber:'#705b46',glass:'#87aeb3',road:'#a9a79a',stone:'#898c7b',rust:'#a65d44',sand:'#ccaa75',green:'#668b5c',snow:'#e4efed',metal:'#7b8991',blue:'#4f7880',red:'#ca7858',gold:'#d5b677',lava:'#f58439'};
 const materials=Object.fromEntries(Object.entries(palette).map(([k,color])=>[k,new T.MeshStandardMaterial({color,roughness:.9,flatShading:true})]));
 export function createIslandFeatures(scene){
  const colliders=[],groups=[],buildings=[],stats={},hamlets=[],homes=[];
@@ -33,9 +34,20 @@ export function createIslandFeatures(scene){
   function nearTheme(x,z,padding=30){return sites.some(site=>Math.hypot(island.x+x-site.centerX,island.z+z-site.centerZ)<padding);}
   function nearBuilding(x,z,padding=0){return buildings.some(b=>b.island===island.id&&Math.abs(island.x+x-b.x)<b.w/2+padding&&z+island.z>b.z-b.d/2-padding&&z+island.z<b.z+b.d/2+padding+4);}
   function treeRow(){const kinds=(island.id==='vikendi'||island.id==='livik')?'pine':(island.id==='sanhok'||island.id==='nusa')?'tropical':island.id==='miramar'||island.id==='karakin'?'dry':'forest';const count=kinds==='dry'?520:kinds==='tropical'?1900:1350,positions=[];
-   for(let i=0;i<count*3&&positions.length<count;i++){const a=noise(i*.7,island.x*.02)*Math.PI*2,r=170+noise(i*.43,island.z*.02)*Math.min(island.rx,island.rz)*.72,x=Math.cos(a)*r,z=Math.sin(a)*r;if(islandInfluence(island,island.x+x,island.z+z)>.85||Math.hypot(x+400,z+120)<90||Math.hypot(x-400,z-120)<90||Math.abs(x)<18&&z>0||(['erangel','deston'].includes(island.id)&&Math.hypot(x-260,z+260)<260)||nearBuilding(x,z,10)||nearTheme(x,z,35)||nearHamlet(x,z,100))continue;const y=at(x,z);if(y<5)continue;positions.push({x:island.x+x,z:island.z+z,y,h:7+noise(i*.3,91)*9});colliders.push({x:island.x+x,z:island.z+z,radius:.7});}
+   for(let i=0;i<count*3&&positions.length<count;i++){const a=noise(i*.7,island.x*.02)*Math.PI*2,r=170+noise(i*.43,island.z*.02)*Math.min(island.rx,island.rz)*.72,x=Math.cos(a)*r,z=Math.sin(a)*r;if(island.id==='erangel'&&roadDistance(island.x+x,island.z+z)<10||islandInfluence(island,island.x+x,island.z+z)>.85||Math.hypot(x+400,z+120)<90||Math.hypot(x-400,z-120)<90||Math.abs(x)<18&&z>0||(['erangel','deston'].includes(island.id)&&Math.hypot(x-260,z+260)<260)||nearBuilding(x,z,10)||nearTheme(x,z,35)||nearHamlet(x,z,100))continue;const y=at(x,z);if(y<5)continue;positions.push({x:island.x+x,z:island.z+z,y,h:7+noise(i*.3,91)*9});colliders.push({x:island.x+x,z:island.z+z,radius:.7});}
    // Small street groves frame the neighbourhoods while leaving doorways clear.
-   for(const x of [-108,108])for(const z of [-117,-67,-17,33,83])if(!nearBuilding(x,z,9)&&at(x,z)>5){const y=at(x,z),h=7+noise(x*.02+island.x,z*.03+island.z)*5;positions.push({x:island.x+x,z:island.z+z,y,h});colliders.push({x:island.x+x,z:island.z+z,radius:.7});}
+   for(const x of [-108,108])for(const z of [-117,-67,-17,33,83])if(!(island.id==='erangel'&&roadDistance(island.x+x,island.z+z)<10)&&!nearBuilding(x,z,9)&&at(x,z)>5){const y=at(x,z),h=7+noise(x*.02+island.x,z*.03+island.z)*5;positions.push({x:island.x+x,z:island.z+z,y,h});colliders.push({x:island.x+x,z:island.z+z,radius:.7});}
+   if(island.id==='erangel'){
+    // Four regional species, each batched separately. Split canopies and
+    // branching trunks give a fuller silhouette without per-tree draw calls.
+    const species=[{name:'oak',leaf:'oak',bark:'timber',crown:ball},{name:'pine',leaf:'pine',bark:'timber',crown:cone},{name:'birch',leaf:'birchleaf',bark:'barklight',crown:ball},{name:'autumn',leaf:'autumn',bark:'timber',crown:ball}];
+    for(const [si,spec] of species.entries()){const set=positions.filter((p,i)=>i%4===si),trunks=new T.InstancedMesh(cyl,materials[spec.bark],set.length),crowns=new T.InstancedMesh(spec.crown,materials[spec.leaf],set.length),sides=new T.InstancedMesh(spec.crown,materials[spec.leaf],set.length*2),branches=new T.InstancedMesh(cyl,materials[spec.bark],set.length*2),o=new T.Object3D();
+     for(const mesh of [trunks,crowns,sides,branches]){mesh.userData.forestIsland=island.id;mesh.userData.treeType=spec.name;}
+     set.forEach((p,i)=>{const pine=spec.name==='pine',wide=p.h*(pine?.26:.28);o.rotation.set(0,0,0);o.position.set(p.x,p.y+p.h*.32,p.z);o.scale.set(pine?.5:.65,p.h*.64,pine?.5:.65);o.updateMatrix();trunks.setMatrixAt(i,o.matrix);o.position.set(p.x,p.y+p.h*(pine?.77:.75),p.z);o.scale.set(wide,p.h*(pine?.62:.28),wide);o.updateMatrix();crowns.setMatrixAt(i,o.matrix);
+      for(let side=0;side<2;side++){const sign=side?1:-1;o.position.set(p.x+sign*p.h*.14,p.y+p.h*(pine?.57:.68),p.z+(side?-.08:.08)*p.h);o.scale.set(p.h*(pine?.24:.19),p.h*(pine?.42:.19),p.h*(pine?.24:.19));o.rotation.set(0,0,0);o.updateMatrix();sides.setMatrixAt(i*2+side,o.matrix);o.position.set(p.x+sign*p.h*.07,p.y+p.h*.53,p.z);o.scale.set(.22,p.h*.3,.22);o.rotation.z=sign*.7;o.updateMatrix();branches.setMatrixAt(i*2+side,o.matrix);}});
+     for(const mesh of [trunks,crowns,sides,branches]){mesh.computeBoundingSphere();g.add(mesh);}}
+    stats[island.id].trees=positions.length;return;
+   }
    const trunk=new T.InstancedMesh(cyl,materials.timber,positions.length),leaves=new T.InstancedMesh(kinds==='pine'||kinds==='tropical'||kinds==='dry'?cone:ball,materials[kinds==='pine'?'dark':'green'],positions.length),o=new T.Object3D();trunk.userData.forestIsland=island.id;leaves.userData.forestIsland=island.id;
    positions.forEach((p,i)=>{o.position.set(p.x,p.y+p.h*.35,p.z);o.scale.set(kinds==='dry'?.4:.6,p.h*.7,kinds==='dry'?.4:.6);o.rotation.set(0,0,0);o.updateMatrix();trunk.setMatrixAt(i,o.matrix);o.position.y=p.y+p.h*.8;o.scale.set(p.h*(kinds==='tropical'?.48:kinds==='dry'?.16:.3),p.h*(kinds==='pine'?.65:kinds==='tropical'?.18:kinds==='dry'?.5:.3),p.h*(kinds==='tropical'?.48:kinds==='dry'?.16:.3));o.updateMatrix();leaves.setMatrixAt(i,o.matrix);});trunk.computeBoundingSphere();leaves.computeBoundingSphere();g.add(trunk,leaves);stats[island.id].trees=positions.length;
   }
@@ -192,7 +204,7 @@ export function createIslandFeatures(scene){
    const dry=island.id==='miramar'||island.id==='karakin',cold=island.id==='vikendi'||island.id==='livik',industrial=island.id==='deston'||island.id==='haven'||island.id==='aftermath',tropical=island.id==='nusa'||island.id==='sanhok';
    for(let n=0;n<460;n++){
     const a=noise(n*.71+7,island.z*.013)*Math.PI*2,r=105+noise(n*.34+3,island.x*.017)*Math.min(island.rx,island.rz)*.8,px=Math.cos(a)*r,pz=Math.sin(a)*r;
-    if(islandInfluence(island,island.x+px,island.z+pz)>.88||at(px,pz)<5||Math.abs(px)<25&&pz>0||nearBuilding(px,pz,7)||nearTheme(px,pz,35)||nearHamlet(px,pz,100)||Math.hypot(px+400,pz+120)<85||Math.hypot(px-400,pz-120)<85||(['erangel','deston'].includes(island.id)&&Math.hypot(px-260,pz+260)<250))continue;
+    if(island.id==='erangel'&&roadDistance(island.x+px,island.z+pz)<9||islandInfluence(island,island.x+px,island.z+pz)>.88||at(px,pz)<5||Math.abs(px)<25&&pz>0||nearBuilding(px,pz,7)||nearTheme(px,pz,35)||nearHamlet(px,pz,100)||Math.hypot(px+400,pz+120)<85||Math.hypot(px-400,pz-120)<85||(['erangel','deston'].includes(island.id)&&Math.hypot(px-260,pz+260)<250))continue;
     const variant=n%5,scale=.65+noise(n*.4,48)*1.1,rot=noise(n*.2,23)*Math.PI*2;
     if(variant<2)add(ball,dry?'sand':cold?'snow':'stone',px,pz,scale*.35,scale*1.2,scale*.7,scale,rot);
     else if(variant===2)add(cone,dry?'green':cold?'dark':'green',px,pz,scale*.8,scale*.65,scale*1.6,scale*.65,rot);
@@ -213,6 +225,7 @@ export function createIslandFeatures(scene){
   for(const site of sites){const result=createThemedSite(g,site);colliders.push(...result.colliders);}
   // Paths follow the heightfield and link the settlement to its one sea pier.
   const dock=DOCKS[island.id],path=createPierPath(island,dock,materials[roadMaterial]);if(path)g.add(path);
+  if(island.id==='erangel')g.add(createErangelRoads(materials.road));
   treeRow();scenery();
  }
  return {colliders,groups,buildings,stats,sites:THEMED_SITES,hamlets,homes};
