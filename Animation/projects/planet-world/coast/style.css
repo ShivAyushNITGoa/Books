@@ -57,7 +57,6 @@
 
 .objective-hud #objective-bearing{color:#f2dc9d}.objective-hud #objective-bearing:empty{display:none}.panel #travel-advice{padding:8px;border-left:2px solid #c5a76b;background:#1a352c;color:#d5e6d8;font-size:10px;line-height:1.5;margin:8px 0}.panel #travel-advice:empty{display:none}
 
-@media(max-height:580px) and (orientation:landscape){.objective-hud{top:calc(60px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:40vw;max-height:calc(100dvh - 90px);overflow:auto}}
 
 @media(max-width:700px){.map-side #map-travel-advice{display:block;grid-column:1/-1;font-size:10px;line-height:1.35;margin:0}}
 
@@ -78,3 +77,22 @@
 .kitchen-panel{border-top:1px solid #4d7461;margin-top:14px;padding-top:8px}.kitchen-panel label{display:block;margin-top:8px}.kitchen-panel button{min-height:44px;margin:6px 0}.kitchen-panel #kitchen-pantry,.kitchen-panel #kitchen-badge{color:#f0dfad}.kitchen-panel #kitchen-recipes{padding-left:20px;line-height:1.5}
 
 .erangel-panel #erangel-inputs{display:grid;gap:8px;margin:10px 0}.erangel-panel #erangel-inputs label{display:grid;gap:4px}.erangel-panel #erangel-inputs select{min-height:44px}.erangel-panel #erangel-rewards{padding-left:20px;line-height:1.5}.erangel-panel #erangel-storage-status{font-size:10px;color:#e9d5a3}.erangel-panel #erangel-hint-text{color:#f0dfad}
+
+/* Keep gameplay overlays at the edges on phones. Dialogs and the world menu
+   remain intentionally full-screen/overlay when the player opens them. */
+@media (max-width:700px), (max-height:580px) and (orientation:landscape){
+ .archipelago-page .objective-hud{top:calc(60px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:auto;transform:none;width:min(155px,calc(50vw - 20px - env(safe-area-inset-left)));max-width:none;max-height:min(240px,calc(42dvh - 60px - env(safe-area-inset-top)));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#9cbea1 #19382d}
+ .archipelago-page .objective-hud:focus-visible{outline:2px solid #f5de9d;outline-offset:2px}
+ .archipelago-page .objective-hud::-webkit-scrollbar{width:5px}
+ .archipelago-page .objective-hud::-webkit-scrollbar-thumb{background:#9cbea1;border-radius:4px}
+ .archipelago-page .fullscreen-status{left:auto;right:calc(10px + env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top));transform:none;max-width:min(155px,calc(50vw - 20px - env(safe-area-inset-right)));max-height:42px;overflow:auto;overscroll-behavior:contain;text-align:left}
+ .archipelago-page .status{left:auto;right:calc(10px + env(safe-area-inset-right));top:calc(108px + env(safe-area-inset-top));bottom:auto;max-width:min(155px,calc(50vw - 20px - env(safe-area-inset-right)));max-height:min(85px,20dvh);overflow:auto;overscroll-behavior:contain;background:#102b24e8;padding:5px 7px}
+ .archipelago-page .status:empty{display:none}
+}
+@media (max-height:580px) and (orientation:landscape){
+ .archipelago-page .objective-hud{max-height:max(64px,calc(40dvh - 60px - env(safe-area-inset-top)))}
+ .archipelago-page .analog-controls,.archipelago-page .touch-controls,.archipelago-page .quick-controls{bottom:calc(10px + env(safe-area-inset-bottom))}
+ /* The same turn buttons remain in Quick controls; omit the duplicate row. */
+ .archipelago-page .touch-controls .turn-controls{display:none}
+ .archipelago-page .bottom-info{display:none}
+}

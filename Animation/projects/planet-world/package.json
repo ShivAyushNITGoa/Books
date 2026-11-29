@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=20" },
-  "scripts": { "build": "node vercel-build.mjs", "test": "node --test tests/*.test.mjs", "test:browser": "node tests/solo-browser.mjs && node tests/garden-browser.mjs && node tests/delivery-browser.mjs && node tests/wildlife-browser.mjs && node tests/kitchen-browser.mjs && node tests/pattern-browser.mjs && node tests/erangel-browser.mjs && node tests/erangel-extended-browser.mjs && node tests/erangel-mill-browser.mjs && node tests/erangel-geography-browser.mjs && node tests/erangel-homes-browser.mjs && node tests/erangel-travel-browser.mjs" }
+  "scripts": { "build": "node vercel-build.mjs", "test": "node --test tests/*.test.mjs", "test:browser": "node tests/solo-browser.mjs && node tests/garden-browser.mjs && node tests/delivery-browser.mjs && node tests/wildlife-browser.mjs && node tests/kitchen-browser.mjs && node tests/pattern-browser.mjs && node tests/erangel-browser.mjs && node tests/erangel-extended-browser.mjs && node tests/erangel-mill-browser.mjs && node tests/erangel-geography-browser.mjs && node tests/erangel-homes-browser.mjs && node tests/erangel-travel-browser.mjs && node tests/mobile-hud-browser.mjs" }
 }
