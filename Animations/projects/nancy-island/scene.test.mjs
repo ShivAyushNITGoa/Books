@@ -36,7 +36,7 @@ test('R04 craft detail spans all eras, inherits actual hull/boat/era parents and
  for(const para of[1.5,8,10,20,26,28,33,38,41,44,45,49,51,54,58,60,61,64,68,71]){const a=pose(para);pose(2);assert.deepEqual(pose(para),a);}pose(10);assert(z['dock-joinery-and-moorings'].visible);assert(!z['submerged-ecology'].visible);pose(49);assert(!z['dock-joinery-and-moorings'].visible);assert(z['submerged-ecology'].visible);pose(64);assert(!z['submerged-ecology'].visible);assert(!z['wind-carried-embers'].visible);
 });
 test('requested 2K export is native portrait 1440 by 2560 with 1.45x original narration and locked frame timing',()=>{
- const a=read('render-authorization.json');assert(a.authorized);assert.equal(a.revision,5);assert.deepEqual([p.width,p.height,p.fps,p.durationFrames],[1440,2560,30,5296]);assert(a.resolution.nativeRendering);assert.equal(a.resolution.upscaled,false);assert.equal(audio.voiceId,'voice-10');assert.equal(audio.effectiveRateFactor,1.45);
+ const a=read('render-authorization.json');assert(a.authorized);assert.equal(a.revision,7);assert.deepEqual([p.width,p.height,p.fps,p.durationFrames],[1440,2560,30,5296]);assert(a.resolution.nativeRendering);assert.equal(a.resolution.upscaled,false);assert.equal(audio.voiceId,'voice-10');assert.equal(audio.effectiveRateFactor,1.45);
 });
 
 test('R06 captions show exactly 2–3 exact-script words, with deterministic audio-frame lookup and no overlap',async()=>{

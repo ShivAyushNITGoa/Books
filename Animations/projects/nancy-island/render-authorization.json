@@ -1,9 +1,9 @@
 {
   "kind": "user-requested-review-export-authorization",
   "authorized": true,
-  "revision": 5,
-  "userRequest": "add more deep details across the video and render then.",
-  "scope": "Prior request authorizes a native 2K render; export currently on hold while original voice is processed once at 1.45x and the 5296-frame matched visual/audio/caption preview is reviewed. Exact script, caption-only picture text, original SFX and no music remain.",
+  "revision": 7,
+  "userRequest": "render this version at 2K",
+  "scope": "Explicit user authorization to encode the current R07 preview at native 1440 x 2560 portrait, 30 fps. Preserve exact script, original voice x1.45 once/player 1, R06 caption cues and R07 boat/ship corrections. This is export permission, not human listening, exact-word sync or production-final approval.",
   "previewBeforeRenderRequired": true,
   "productionApproved": false,
   "humanListeningAccepted": false,
@@ -17,7 +17,8 @@
     "nativeRendering": true,
     "upscaled": false
   },
-  "paused": true,
-  "pauseReason": "R07 boat/ship intersection correction preview requested; render remains paused.",
-  "latestUserRequest": "boats are bearged into americal ships - fix it; push and updated preview."
+  "paused": false,
+  "pauseReason": null,
+  "latestUserRequest": "render this version at 2K",
+  "authorizedSourceCommit": "53fca10"
 }

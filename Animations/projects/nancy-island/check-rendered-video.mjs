@@ -4,7 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 const dir=path.dirname(fileURLToPath(import.meta.url));
-const report=JSON.parse(await fs.readFile(path.join(dir,'output/revision-05-render-report.json'),'utf8'));
+const report=JSON.parse(await fs.readFile(path.join(dir,'output/revision-07-render-report.json'),'utf8'));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1080}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -12,7 +12,7 @@ try{
  await page.waitForFunction(()=>document.getElementById('video').readyState>=1||document.getElementById('video').error,{},{timeout:30000});
  const initial=await page.evaluate(()=>{const v=document.getElementById('video');return {duration:v.duration,width:v.videoWidth,height:v.videoHeight,paused:v.paused,muted:v.muted,volume:v.volume,error:v.error?.message,source:v.currentSrc};});
  if(initial.error||Math.abs(initial.duration-report.durationSeconds)>.05||initial.width!==1440||initial.height!==2560||!initial.paused||initial.muted)throw Error('Invalid video metadata: '+JSON.stringify(initial));
- const ranges=await page.evaluate(async()=>{const r=await fetch('nancy-island-revision-05-2k-145-review.mp4',{headers:{Range:'bytes=0-99'}});return {status:r.status,bytes:(await r.arrayBuffer()).byteLength,range:r.headers.get('content-range')};});
+ const ranges=await page.evaluate(async()=>{const r=await fetch('nancy-island-revision-07-2k-145-review.mp4',{headers:{Range:'bytes=0-99'}});return {status:r.status,bytes:(await r.arrayBuffer()).byteLength,range:r.headers.get('content-range')};});
  if(ranges.status!==206||ranges.bytes!==100)throw Error('Range request failed');
  await page.getByRole('button',{name:'Play rendered video',exact:true}).click();
  await page.waitForFunction(()=>document.getElementById('video').currentTime>.5,{},{timeout:15000});
