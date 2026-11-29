@@ -15,7 +15,8 @@ const boxes=[
  ['back left',[-7.5,0,-7.4],[-6.6,6.6,-7.1]],['door right',[-4.7,0,-7.4],[-3.8,6.6,-7.1]],
  ['back right',[3.8,0,-7.4],[7.5,6.6,-7.1]],['window base',[-3.85,0,-7.4],[3.85,1.7,-7.1]],
  ['window lintel',[-3.85,5.5,-7.4],[3.85,6.6,-7.1]],['desk',[-2.5,0,-.65],[2.5,1.86,2.05]],
- ['central tower',[-1.1,0,-23],[1.1,10,-21]],
+ ['city tower',[-5.3,0,-23],[-3.1,10,-21]],
+ ['hall left',[-6.915,0,-15.15],[-6.745,6,-7.05]],['hall right',[-4.555,0,-15.15],[-4.385,6,-7.05]],
 ];
 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 const degrees=(a,b)=>2*Math.acos(Math.min(1,Math.abs(a.reduce((sum,v,i)=>sum+v*b[i],0))))*180/Math.PI;
