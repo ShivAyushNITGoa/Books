@@ -1,0 +1,257 @@
+{
+  "method": "PocketSphinx 5.0.4 automatic recognition on original generated clips, 16 kHz; selected phrase onset timestamps; mapped through existing edited atempo clock",
+  "accuracy": "Approximate, machine-estimated, not manually listened to or corrected; recognizer and time-stretch alignment may drift. Review before publication.",
+  "clipStarts": [
+    0,
+    15,
+    34,
+    45,
+    68,
+    85,
+    102,
+    120
+  ],
+  "clipSha256": {
+    "01": "dd5d59bc5053d4d0375be6e9783200e0459b039c7e0806e605da2e6637b295ff",
+    "02": "77c6203a37831460eb40e4e6ab180889a277b6b3eadf53b06c55f65a2a789c56",
+    "03": "082836cc1e550ea23adb6696bd61f88c850ac9fec8fc1fb22f126f6c9a877b63",
+    "04": "23cbadd52cb7954c139141e7112faad1e659d25a0c59e41220af4c4924c48bc7",
+    "05": "7966168b60e4068cdc5eb148528fe9f9f29fd3d880705196048cbc5535d7823b",
+    "06": "53c8ee3c452d0eb0be6248ed9fff8f23a3330e373081347183bfd9ebe9cb4ed4",
+    "07": "be3669c274868617b556c951395b32f5eaca7531e577e0495c3d728782ddd4ff",
+    "08": "6818b2cebc71c77623f4e5dc4a2bca39150f68d20d901d049d48c4d47d2f6b25"
+  },
+  "anchors": [
+    {
+      "id": "money",
+      "clip": 1,
+      "clipStart": 0,
+      "clipOffset": 4.35,
+      "phrase": "money"
+    },
+    {
+      "id": "profit",
+      "clip": 1,
+      "clipStart": 0,
+      "clipOffset": 5.59,
+      "phrase": "profits"
+    },
+    {
+      "id": "not_invested",
+      "clip": 1,
+      "clipStart": 0,
+      "clipOffset": 8.24,
+      "phrase": "invest"
+    },
+    {
+      "id": "thousands",
+      "clip": 2,
+      "clipStart": 15,
+      "clipOffset": 0.09,
+      "phrase": "thousands of investors"
+    },
+    {
+      "id": "trust",
+      "clip": 2,
+      "clipStart": 15,
+      "clipOffset": 2.84,
+      "phrase": "trusted"
+    },
+    {
+      "id": "secret",
+      "clip": 2,
+      "clipStart": 15,
+      "clipOffset": 8.96,
+      "phrase": "secret"
+    },
+    {
+      "id": "profits",
+      "clip": 2,
+      "clipStart": 15,
+      "clipOffset": 10.58,
+      "phrase": "profits"
+    },
+    {
+      "id": "name",
+      "clip": 2,
+      "clipStart": 15,
+      "clipOffset": 14.51,
+      "phrase": "Bernie Madoff"
+    },
+    {
+      "id": "wall_street",
+      "clip": 3,
+      "clipStart": 34,
+      "clipOffset": 3.82,
+      "phrase": "Wall Street"
+    },
+    {
+      "id": "nasdaq",
+      "clip": 3,
+      "clipStart": 34,
+      "clipOffset": 6.54,
+      "phrase": "NASDAQ"
+    },
+    {
+      "id": "deposit",
+      "clip": 4,
+      "clipStart": 45,
+      "clipOffset": 1.09,
+      "phrase": "deposited money"
+    },
+    {
+      "id": "payout",
+      "clip": 4,
+      "clipStart": 45,
+      "clipOffset": 2.87,
+      "phrase": "pay earlier investors"
+    },
+    {
+      "id": "statements",
+      "clip": 4,
+      "clipStart": 45,
+      "clipOffset": 7.64,
+      "phrase": "fake account statements"
+    },
+    {
+      "id": "growth",
+      "clip": 4,
+      "clipStart": 45,
+      "clipOffset": 13.51,
+      "phrase": "growing"
+    },
+    {
+      "id": "new_investors",
+      "clip": 4,
+      "clipStart": 45,
+      "clipOffset": 18.6,
+      "phrase": "more investors"
+    },
+    {
+      "id": "weakness",
+      "clip": 5,
+      "clipStart": 68,
+      "clipOffset": 1.28,
+      "phrase": "one weakness"
+    },
+    {
+      "id": "new_money",
+      "clip": 5,
+      "clipStart": 68,
+      "clipOffset": 3.92,
+      "phrase": "new money"
+    },
+    {
+      "id": "year_2008",
+      "clip": 5,
+      "clipStart": 68,
+      "clipOffset": 5.32,
+      "phrase": "two thousand and eight"
+    },
+    {
+      "id": "market_crisis",
+      "clip": 5,
+      "clipStart": 68,
+      "clipOffset": 6.77,
+      "phrase": "global financial crisis"
+    },
+    {
+      "id": "panic",
+      "clip": 5,
+      "clipStart": 68,
+      "clipOffset": 9.05,
+      "phrase": "investors panic"
+    },
+    {
+      "id": "withdrawals",
+      "clip": 5,
+      "clipStart": 68,
+      "clipOffset": 10.52,
+      "phrase": "everyone wanted their money back"
+    },
+    {
+      "id": "nothing_left",
+      "clip": 5,
+      "clipStart": 68,
+      "clipOffset": 15.43,
+      "phrase": "nothing left"
+    },
+    {
+      "id": "confessed",
+      "clip": 6,
+      "clipStart": 85,
+      "clipOffset": 2.13,
+      "phrase": "confessed"
+    },
+    {
+      "id": "fbi_agents",
+      "clip": 6,
+      "clipStart": 85,
+      "clipOffset": 4.72,
+      "phrase": "FBI agents"
+    },
+    {
+      "id": "arrested",
+      "clip": 6,
+      "clipStart": 85,
+      "clipOffset": 5.75,
+      "phrase": "arrested"
+    },
+    {
+      "id": "numbers",
+      "clip": 6,
+      "clipStart": 85,
+      "clipOffset": 7.74,
+      "phrase": "unbelievable numbers"
+    },
+    {
+      "id": "account_statements",
+      "clip": 7,
+      "clipStart": 102,
+      "clipOffset": 0.53,
+      "phrase": "account statements"
+    },
+    {
+      "id": "statement_total",
+      "clip": 7,
+      "clipStart": 102,
+      "clipOffset": 3.09,
+      "phrase": "sixty four point eight billion dollars"
+    },
+    {
+      "id": "never_existed",
+      "clip": 7,
+      "clipStart": 102,
+      "clipOffset": 7.03,
+      "phrase": "never existed"
+    },
+    {
+      "id": "paper",
+      "clip": 7,
+      "clipStart": 102,
+      "clipOffset": 9.96,
+      "phrase": "paper"
+    },
+    {
+      "id": "sentenced",
+      "clip": 7,
+      "clipStart": 102,
+      "clipOffset": 12.81,
+      "phrase": "sentenced"
+    },
+    {
+      "id": "years_150",
+      "clip": 7,
+      "clipStart": 102,
+      "clipOffset": 13.42,
+      "phrase": "one hundred and fifty years"
+    },
+    {
+      "id": "illusion",
+      "clip": 8,
+      "clipStart": 120,
+      "clipOffset": 3.11,
+      "phrase": "illusion"
+    }
+  ]
+}

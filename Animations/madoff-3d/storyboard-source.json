@@ -4,181 +4,307 @@
     "startFrame": 0,
     "endFrame": 120,
     "visual": "Opening portrait establishes trust",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "handoff",
     "startFrame": 120,
-    "endFrame": 210,
+    "endFrame": 166,
     "visual": "Investor slides a case of money across the desk",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "case_close",
+    "startFrame": 166,
+    "endFrame": 210,
+    "visual": "Insert: hand slides the briefcase across the desk",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "stamp",
     "startFrame": 210,
-    "endFrame": 330,
+    "endFrame": 236,
     "visual": "Close on the stamp and documents",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "stamp_close",
+    "startFrame": 236,
+    "endFrame": 330,
+    "visual": "Second stamp impact, a tighter desk-level angle",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "wealth",
     "startFrame": 330,
     "endFrame": 450,
     "visual": "Stacks rise beside the businessman",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "investors",
     "startFrame": 450,
-    "endFrame": 600,
+    "endFrame": 516,
     "visual": "First investors approach the office",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "cash_close",
+    "startFrame": 516,
+    "endFrame": 600,
+    "visual": "Cut to the apparently growing stacks of cash",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "queue",
     "startFrame": 600,
-    "endFrame": 750,
+    "endFrame": 675,
     "visual": "A longer line stretches through the room",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
-    "id": "window",
-    "startFrame": 750,
-    "endFrame": 1020,
-    "visual": "Move from the office toward the skyline",
-    "timing": "chapter-level estimate; no measured word alignment"
-  },
-  {
-    "id": "reputation",
-    "startFrame": 1020,
-    "endFrame": 1170,
-    "visual": "Reputation: restrained portrait at the desk",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "id": "queue_close",
+    "startFrame": 675,
+    "endFrame": 750,
+    "visual": "Track the waiting investors along the office aisle",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "secret",
-    "startFrame": 1170,
-    "endFrame": 1260,
+    "startFrame": 750,
+    "endFrame": 822,
     "visual": "Behind the desk: inactive screens",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "emptytrade",
-    "startFrame": 1260,
-    "endFrame": 1350,
+    "startFrame": 822,
+    "endFrame": 882,
     "visual": "Push in to the empty trading display",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "reputation",
+    "startFrame": 882,
+    "endFrame": 1020,
+    "visual": "Reputation: restrained portrait at the desk",
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "reputation_side",
+    "startFrame": 1020,
+    "endFrame": 1128,
+    "visual": "Side angle on the trusted businessman",
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "window",
+    "startFrame": 1128,
+    "endFrame": 1206,
+    "visual": "Move from the office toward the skyline",
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "city_glide",
+    "startFrame": 1206,
+    "endFrame": 1350,
+    "visual": "Continue the move through the window toward the physical skyline",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "scheme",
     "startFrame": 1350,
-    "endFrame": 1500,
+    "endFrame": 1380,
     "visual": "Circular mechanism introduced",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
-    "id": "inflow",
-    "startFrame": 1500,
-    "endFrame": 1620,
-    "visual": "New money feeds the circular mechanism",
-    "timing": "chapter-level estimate; no measured word alignment"
-  },
-  {
-    "id": "papers",
-    "startFrame": 1620,
-    "endFrame": 1740,
-    "visual": "Fabricated account pages advance into view",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "id": "deposit",
+    "startFrame": 1380,
+    "endFrame": 1422,
+    "visual": "New investor and incoming coins enter the loop",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "outflow",
-    "startFrame": 1740,
-    "endFrame": 1860,
+    "startFrame": 1422,
+    "endFrame": 1491,
     "visual": "Funds flow to earlier investors",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "payout",
+    "startFrame": 1491,
+    "endFrame": 1539,
+    "visual": "Follow the outgoing money to the earlier investor",
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "papers",
+    "startFrame": 1539,
+    "endFrame": 1602,
+    "visual": "Fabricated account pages advance into view",
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "ledger",
+    "startFrame": 1602,
+    "endFrame": 1683,
+    "visual": "Close on an account statement and its fabricated rising chart",
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "hollow",
+    "startFrame": 1683,
+    "endFrame": 1764,
+    "visual": "Push toward the empty center of the transfer loop",
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "inflow",
+    "startFrame": 1764,
+    "endFrame": 1830,
+    "visual": "New money feeds the circular mechanism",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "growth",
-    "startFrame": 1860,
-    "endFrame": 2040,
+    "startFrame": 1830,
+    "endFrame": 1899,
     "visual": "Money continues around an empty center",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "orbit",
+    "startFrame": 1899,
+    "endFrame": 2055,
+    "visual": "A closer orbit emphasizes the loop feeding itself",
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "supply",
+    "startFrame": 2055,
+    "endFrame": 2181,
+    "visual": "New deposits keep the loop running as the voice explains its dependence on fresh money",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "market",
-    "startFrame": 2040,
-    "endFrame": 2160,
+    "startFrame": 2181,
+    "endFrame": 2247,
     "visual": "Market board falls in red",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "market_detail",
+    "startFrame": 2247,
+    "endFrame": 2310,
+    "visual": "Close on the plunging market board",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "crisis",
-    "startFrame": 2160,
-    "endFrame": 2310,
+    "startFrame": 2310,
+    "endFrame": 2373,
     "visual": "Investors rush for their money",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "withdrawal",
+    "startFrame": 2373,
+    "endFrame": 2445,
+    "visual": "Investors crowd the desk with withdrawal requests",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "run",
-    "startFrame": 2310,
-    "endFrame": 2550,
+    "startFrame": 2445,
+    "endFrame": 2498,
     "visual": "The mechanism cracks and drains",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "fracture_detail",
+    "startFrame": 2498,
+    "endFrame": 2550,
+    "visual": "Cut closer as the loop breaks and coins fall",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "confession",
     "startFrame": 2550,
-    "endFrame": 2670,
+    "endFrame": 2610,
     "visual": "A quiet confession at the desk",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "confession_close",
+    "startFrame": 2610,
+    "endFrame": 2658,
+    "visual": "Restrained close portrait as the businessman begins to stand",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "arrest",
-    "startFrame": 2670,
-    "endFrame": 2745,
+    "startFrame": 2658,
+    "endFrame": 2769,
     "visual": "Agents enter the office",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "exit",
-    "startFrame": 2745,
+    "startFrame": 2769,
     "endFrame": 3060,
     "visual": "The businessman is escorted to the door",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "accounts",
     "startFrame": 3060,
-    "endFrame": 3210,
+    "endFrame": 3108,
     "visual": "Client statements accumulate",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "papers_close",
+    "startFrame": 3108,
+    "endFrame": 3153,
+    "visual": "Statements accumulate close to the lens",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "amount",
-    "startFrame": 3210,
-    "endFrame": 3450,
+    "startFrame": 3153,
+    "endFrame": 3414,
     "visual": "Fictitious statement total fractures",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "sentence",
-    "startFrame": 3450,
+    "startFrame": 3414,
     "endFrame": 3600,
     "visual": "Sentence title in the office",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "empty",
     "startFrame": 3600,
-    "endFrame": 3840,
+    "endFrame": 3720,
     "visual": "Empty chair and bare desk",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
+  },
+  {
+    "id": "empty_wide",
+    "startFrame": 3720,
+    "endFrame": 3840,
+    "visual": "A wider empty office prepares the final pullback",
+    "timing": "estimated from recognised narration cues; listening review required"
   },
   {
     "id": "pullback",
     "startFrame": 3840,
     "endFrame": 4050,
     "visual": "Pull back through window toward the city",
-    "timing": "chapter-level estimate; no measured word alignment"
+    "timing": "estimated from recognised narration cues; listening review required"
   }
 ]

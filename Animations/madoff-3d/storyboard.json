@@ -6,25 +6,43 @@
     "sourceStartFrame": 0,
     "sourceEndFrame": 120,
     "visual": "Opening portrait establishes trust",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "handoff",
     "startFrame": 99,
-    "endFrame": 173,
+    "endFrame": 134,
     "sourceStartFrame": 120,
-    "sourceEndFrame": 210,
+    "sourceEndFrame": 166,
     "visual": "Investor slides a case of money across the desk",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "case_close",
+    "startFrame": 134,
+    "endFrame": 173,
+    "sourceStartFrame": 166,
+    "sourceEndFrame": 210,
+    "visual": "Insert: hand slides the briefcase across the desk",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "stamp",
     "startFrame": 173,
-    "endFrame": 277,
+    "endFrame": 195,
     "sourceStartFrame": 210,
-    "sourceEndFrame": 330,
+    "sourceEndFrame": 236,
     "visual": "Close on the stamp and documents",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "stamp_close",
+    "startFrame": 195,
+    "endFrame": 277,
+    "sourceStartFrame": 236,
+    "sourceEndFrame": 330,
+    "visual": "Second stamp impact, a tighter desk-level angle",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "wealth",
@@ -33,196 +51,340 @@
     "sourceStartFrame": 330,
     "sourceEndFrame": 450,
     "visual": "Stacks rise beside the businessman",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "investors",
     "startFrame": 305,
-    "endFrame": 424,
+    "endFrame": 362,
     "sourceStartFrame": 450,
-    "sourceEndFrame": 600,
+    "sourceEndFrame": 516,
     "visual": "First investors approach the office",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "cash_close",
+    "startFrame": 362,
+    "endFrame": 424,
+    "sourceStartFrame": 516,
+    "sourceEndFrame": 600,
+    "visual": "Cut to the apparently growing stacks of cash",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "queue",
     "startFrame": 424,
-    "endFrame": 541,
+    "endFrame": 485,
     "sourceStartFrame": 600,
-    "sourceEndFrame": 750,
+    "sourceEndFrame": 675,
     "visual": "A longer line stretches through the room",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
-    "id": "window",
-    "startFrame": 541,
-    "endFrame": 747,
-    "sourceStartFrame": 750,
-    "sourceEndFrame": 1020,
-    "visual": "Move from the office toward the skyline",
-    "timing": "silence-edited and sped; word alignment is approximate"
-  },
-  {
-    "id": "reputation",
-    "startFrame": 747,
-    "endFrame": 872,
-    "sourceStartFrame": 1020,
-    "sourceEndFrame": 1170,
-    "visual": "Reputation: restrained portrait at the desk",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "id": "queue_close",
+    "startFrame": 485,
+    "endFrame": 541,
+    "sourceStartFrame": 675,
+    "sourceEndFrame": 750,
+    "visual": "Track the waiting investors along the office aisle",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "secret",
-    "startFrame": 872,
-    "endFrame": 945,
-    "sourceStartFrame": 1170,
-    "sourceEndFrame": 1260,
+    "startFrame": 541,
+    "endFrame": 596,
+    "sourceStartFrame": 750,
+    "sourceEndFrame": 822,
     "visual": "Behind the desk: inactive screens",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "emptytrade",
-    "startFrame": 945,
-    "endFrame": 1006,
-    "sourceStartFrame": 1260,
-    "sourceEndFrame": 1350,
+    "startFrame": 596,
+    "endFrame": 644,
+    "sourceStartFrame": 822,
+    "sourceEndFrame": 882,
     "visual": "Push in to the empty trading display",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "reputation",
+    "startFrame": 644,
+    "endFrame": 747,
+    "sourceStartFrame": 882,
+    "sourceEndFrame": 1020,
+    "visual": "Reputation: restrained portrait at the desk",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "reputation_side",
+    "startFrame": 747,
+    "endFrame": 835,
+    "sourceStartFrame": 1020,
+    "sourceEndFrame": 1128,
+    "visual": "Side angle on the trusted businessman",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "window",
+    "startFrame": 835,
+    "endFrame": 903,
+    "sourceStartFrame": 1128,
+    "sourceEndFrame": 1206,
+    "visual": "Move from the office toward the skyline",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "city_glide",
+    "startFrame": 903,
+    "endFrame": 1006,
+    "sourceStartFrame": 1206,
+    "sourceEndFrame": 1350,
+    "visual": "Continue the move through the window toward the physical skyline",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "scheme",
     "startFrame": 1006,
-    "endFrame": 1135,
+    "endFrame": 1031,
     "sourceStartFrame": 1350,
-    "sourceEndFrame": 1500,
+    "sourceEndFrame": 1380,
     "visual": "Circular mechanism introduced",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
-    "id": "inflow",
-    "startFrame": 1135,
-    "endFrame": 1224,
-    "sourceStartFrame": 1500,
-    "sourceEndFrame": 1620,
-    "visual": "New money feeds the circular mechanism",
-    "timing": "silence-edited and sped; word alignment is approximate"
-  },
-  {
-    "id": "papers",
-    "startFrame": 1224,
-    "endFrame": 1324,
-    "sourceStartFrame": 1620,
-    "sourceEndFrame": 1740,
-    "visual": "Fabricated account pages advance into view",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "id": "deposit",
+    "startFrame": 1031,
+    "endFrame": 1068,
+    "sourceStartFrame": 1380,
+    "sourceEndFrame": 1422,
+    "visual": "New investor and incoming coins enter the loop",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "outflow",
-    "startFrame": 1324,
-    "endFrame": 1428,
-    "sourceStartFrame": 1740,
-    "sourceEndFrame": 1860,
+    "startFrame": 1068,
+    "endFrame": 1128,
+    "sourceStartFrame": 1422,
+    "sourceEndFrame": 1491,
     "visual": "Funds flow to earlier investors",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "payout",
+    "startFrame": 1128,
+    "endFrame": 1154,
+    "sourceStartFrame": 1491,
+    "sourceEndFrame": 1539,
+    "visual": "Follow the outgoing money to the earlier investor",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "papers",
+    "startFrame": 1154,
+    "endFrame": 1208,
+    "sourceStartFrame": 1539,
+    "sourceEndFrame": 1602,
+    "visual": "Fabricated account pages advance into view",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "ledger",
+    "startFrame": 1208,
+    "endFrame": 1278,
+    "sourceStartFrame": 1602,
+    "sourceEndFrame": 1683,
+    "visual": "Close on an account statement and its fabricated rising chart",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "hollow",
+    "startFrame": 1278,
+    "endFrame": 1345,
+    "sourceStartFrame": 1683,
+    "sourceEndFrame": 1764,
+    "visual": "Push toward the empty center of the transfer loop",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "inflow",
+    "startFrame": 1345,
+    "endFrame": 1402,
+    "sourceStartFrame": 1764,
+    "sourceEndFrame": 1830,
+    "visual": "New money feeds the circular mechanism",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "growth",
-    "startFrame": 1428,
-    "endFrame": 1562,
-    "sourceStartFrame": 1860,
-    "sourceEndFrame": 2040,
+    "startFrame": 1402,
+    "endFrame": 1458,
+    "sourceStartFrame": 1830,
+    "sourceEndFrame": 1899,
     "visual": "Money continues around an empty center",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "orbit",
+    "startFrame": 1458,
+    "endFrame": 1575,
+    "sourceStartFrame": 1899,
+    "sourceEndFrame": 2055,
+    "visual": "A closer orbit emphasizes the loop feeding itself",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "supply",
+    "startFrame": 1575,
+    "endFrame": 1684,
+    "sourceStartFrame": 2055,
+    "sourceEndFrame": 2181,
+    "visual": "New deposits keep the loop running as the voice explains its dependence on fresh money",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "market",
-    "startFrame": 1562,
-    "endFrame": 1666,
-    "sourceStartFrame": 2040,
-    "sourceEndFrame": 2160,
+    "startFrame": 1684,
+    "endFrame": 1742,
+    "sourceStartFrame": 2181,
+    "sourceEndFrame": 2247,
     "visual": "Market board falls in red",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "market_detail",
+    "startFrame": 1742,
+    "endFrame": 1797,
+    "sourceStartFrame": 2247,
+    "sourceEndFrame": 2310,
+    "visual": "Close on the plunging market board",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "crisis",
-    "startFrame": 1666,
-    "endFrame": 1797,
-    "sourceStartFrame": 2160,
-    "sourceEndFrame": 2310,
+    "startFrame": 1797,
+    "endFrame": 1851,
+    "sourceStartFrame": 2310,
+    "sourceEndFrame": 2373,
     "visual": "Investors rush for their money",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "withdrawal",
+    "startFrame": 1851,
+    "endFrame": 1914,
+    "sourceStartFrame": 2373,
+    "sourceEndFrame": 2445,
+    "visual": "Investors crowd the desk with withdrawal requests",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "run",
-    "startFrame": 1797,
-    "endFrame": 1998,
-    "sourceStartFrame": 2310,
-    "sourceEndFrame": 2550,
+    "startFrame": 1914,
+    "endFrame": 1960,
+    "sourceStartFrame": 2445,
+    "sourceEndFrame": 2498,
     "visual": "The mechanism cracks and drains",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "fracture_detail",
+    "startFrame": 1960,
+    "endFrame": 1998,
+    "sourceStartFrame": 2498,
+    "sourceEndFrame": 2550,
+    "visual": "Cut closer as the loop breaks and coins fall",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "confession",
     "startFrame": 1998,
-    "endFrame": 2093,
+    "endFrame": 2049,
     "sourceStartFrame": 2550,
-    "sourceEndFrame": 2670,
+    "sourceEndFrame": 2610,
     "visual": "A quiet confession at the desk",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "confession_close",
+    "startFrame": 2049,
+    "endFrame": 2085,
+    "sourceStartFrame": 2610,
+    "sourceEndFrame": 2658,
+    "visual": "Restrained close portrait as the businessman begins to stand",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "arrest",
-    "startFrame": 2093,
-    "endFrame": 2158,
-    "sourceStartFrame": 2670,
-    "sourceEndFrame": 2745,
+    "startFrame": 2085,
+    "endFrame": 2170,
+    "sourceStartFrame": 2658,
+    "sourceEndFrame": 2769,
     "visual": "Agents enter the office",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "exit",
-    "startFrame": 2158,
+    "startFrame": 2170,
     "endFrame": 2223,
-    "sourceStartFrame": 2745,
+    "sourceStartFrame": 2769,
     "sourceEndFrame": 3060,
     "visual": "The businessman is escorted to the door",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "accounts",
     "startFrame": 2223,
-    "endFrame": 2354,
+    "endFrame": 2265,
     "sourceStartFrame": 3060,
-    "sourceEndFrame": 3210,
+    "sourceEndFrame": 3108,
     "visual": "Client statements accumulate",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "papers_close",
+    "startFrame": 2265,
+    "endFrame": 2304,
+    "sourceStartFrame": 3108,
+    "sourceEndFrame": 3153,
+    "visual": "Statements accumulate close to the lens",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "amount",
-    "startFrame": 2354,
-    "endFrame": 2557,
-    "sourceStartFrame": 3210,
-    "sourceEndFrame": 3450,
+    "startFrame": 2304,
+    "endFrame": 2526,
+    "sourceStartFrame": 3153,
+    "sourceEndFrame": 3414,
     "visual": "Fictitious statement total fractures",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "sentence",
-    "startFrame": 2557,
+    "startFrame": 2526,
     "endFrame": 2620,
-    "sourceStartFrame": 3450,
+    "sourceStartFrame": 3414,
     "sourceEndFrame": 3600,
     "visual": "Sentence title in the office",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "empty",
     "startFrame": 2620,
-    "endFrame": 2818,
+    "endFrame": 2718,
     "sourceStartFrame": 3600,
-    "sourceEndFrame": 3840,
+    "sourceEndFrame": 3720,
     "visual": "Empty chair and bare desk",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
+  },
+  {
+    "id": "empty_wide",
+    "startFrame": 2718,
+    "endFrame": 2818,
+    "sourceStartFrame": 3720,
+    "sourceEndFrame": 3840,
+    "visual": "A wider empty office prepares the final pullback",
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   },
   {
     "id": "pullback",
@@ -231,6 +393,6 @@
     "sourceStartFrame": 3840,
     "sourceEndFrame": 4050,
     "visual": "Pull back through window toward the city",
-    "timing": "silence-edited and sped; word alignment is approximate"
+    "timing": "machine-recognised narration anchors projected through the pause edit; human listening review required"
   }
 ]

@@ -1,0 +1,204 @@
+{
+  "method": "PocketSphinx 5.0.4 automatic recognition on original generated clips, 16 kHz; selected phrase onset timestamps; mapped through existing edited atempo clock",
+  "accuracy": "Approximate, machine-estimated, not manually listened to or corrected; recognizer and time-stretch alignment may drift. Review before publication.",
+  "anchors": {
+    "money": {
+      "source": 4.35,
+      "playback": 3.592,
+      "phrase": "money",
+      "clip": 1
+    },
+    "profit": {
+      "source": 5.59,
+      "playback": 4.53,
+      "phrase": "profits",
+      "clip": 1
+    },
+    "not_invested": {
+      "source": 8.24,
+      "playback": 6.835,
+      "phrase": "invest",
+      "clip": 1
+    },
+    "thousands": {
+      "source": 15.09,
+      "playback": 10.233,
+      "phrase": "thousands of investors",
+      "clip": 2
+    },
+    "trust": {
+      "source": 17.84,
+      "playback": 12.255,
+      "phrase": "trusted",
+      "clip": 2
+    },
+    "secret": {
+      "source": 23.96,
+      "playback": 17.135,
+      "phrase": "secret",
+      "clip": 2
+    },
+    "profits": {
+      "source": 25.58,
+      "playback": 18.288,
+      "phrase": "profits",
+      "clip": 2
+    },
+    "name": {
+      "source": 29.51,
+      "playback": 21.572,
+      "phrase": "Bernie Madoff",
+      "clip": 2
+    },
+    "wall_street": {
+      "source": 37.82,
+      "playback": 28.035,
+      "phrase": "Wall Street",
+      "clip": 3
+    },
+    "nasdaq": {
+      "source": 40.54,
+      "playback": 30.4,
+      "phrase": "NASDAQ",
+      "clip": 3
+    },
+    "deposit": {
+      "source": 46.09,
+      "playback": 34.45,
+      "phrase": "deposited money",
+      "clip": 4
+    },
+    "payout": {
+      "source": 47.87,
+      "playback": 35.998,
+      "phrase": "pay earlier investors",
+      "clip": 4
+    },
+    "statements": {
+      "source": 52.64,
+      "playback": 39.603,
+      "phrase": "fake account statements",
+      "clip": 4
+    },
+    "growth": {
+      "source": 58.51,
+      "playback": 44.567,
+      "phrase": "growing",
+      "clip": 4
+    },
+    "new_investors": {
+      "source": 63.6,
+      "playback": 48.861,
+      "phrase": "more investors",
+      "clip": 4
+    },
+    "weakness": {
+      "source": 69.28,
+      "playback": 53.171,
+      "phrase": "one weakness",
+      "clip": 5
+    },
+    "new_money": {
+      "source": 71.92,
+      "playback": 55.466,
+      "phrase": "new money",
+      "clip": 5
+    },
+    "year_2008": {
+      "source": 73.32,
+      "playback": 56.684,
+      "phrase": "two thousand and eight",
+      "clip": 5
+    },
+    "market_crisis": {
+      "source": 74.77,
+      "playback": 57.945,
+      "phrase": "global financial crisis",
+      "clip": 5
+    },
+    "panic": {
+      "source": 77.05,
+      "playback": 59.927,
+      "phrase": "investors panic",
+      "clip": 5
+    },
+    "withdrawals": {
+      "source": 78.52,
+      "playback": 61.206,
+      "phrase": "everyone wanted their money back",
+      "clip": 5
+    },
+    "nothing_left": {
+      "source": 83.43,
+      "playback": 65.475,
+      "phrase": "nothing left",
+      "clip": 5
+    },
+    "confessed": {
+      "source": 87.13,
+      "playback": 68.429,
+      "phrase": "confessed",
+      "clip": 6
+    },
+    "fbi_agents": {
+      "source": 89.72,
+      "playback": 70.4,
+      "phrase": "FBI agents",
+      "clip": 6
+    },
+    "arrested": {
+      "source": 90.75,
+      "playback": 71.296,
+      "phrase": "arrested",
+      "clip": 6
+    },
+    "numbers": {
+      "source": 92.74,
+      "playback": 72.732,
+      "phrase": "unbelievable numbers",
+      "clip": 6
+    },
+    "account_statements": {
+      "source": 102.53,
+      "playback": 74.571,
+      "phrase": "account statements",
+      "clip": 7
+    },
+    "statement_total": {
+      "source": 105.09,
+      "playback": 76.797,
+      "phrase": "sixty four point eight billion dollars",
+      "clip": 7
+    },
+    "never_existed": {
+      "source": 109.03,
+      "playback": 80.037,
+      "phrase": "never existed",
+      "clip": 7
+    },
+    "paper": {
+      "source": 111.96,
+      "playback": 82.585,
+      "phrase": "paper",
+      "clip": 7
+    },
+    "sentenced": {
+      "source": 114.81,
+      "playback": 85.064,
+      "phrase": "sentenced",
+      "clip": 7
+    },
+    "years_150": {
+      "source": 115.42,
+      "playback": 85.594,
+      "phrase": "one hundred and fifty years",
+      "clip": 7
+    },
+    "illusion": {
+      "source": 123.11,
+      "playback": 89.822,
+      "phrase": "illusion",
+      "clip": 8
+    }
+  }
+}

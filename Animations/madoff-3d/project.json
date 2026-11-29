@@ -18,12 +18,24 @@
     {
       "id": "handoff",
       "startFrame": 99,
+      "endFrame": 134,
+      "allowStill": false
+    },
+    {
+      "id": "case_close",
+      "startFrame": 134,
       "endFrame": 173,
       "allowStill": false
     },
     {
       "id": "stamp",
       "startFrame": 173,
+      "endFrame": 195,
+      "allowStill": false
+    },
+    {
+      "id": "stamp_close",
+      "startFrame": 195,
       "endFrame": 277,
       "allowStill": false
     },
@@ -36,127 +48,223 @@
     {
       "id": "investors",
       "startFrame": 305,
+      "endFrame": 362,
+      "allowStill": false
+    },
+    {
+      "id": "cash_close",
+      "startFrame": 362,
       "endFrame": 424,
       "allowStill": false
     },
     {
       "id": "queue",
       "startFrame": 424,
+      "endFrame": 485,
+      "allowStill": false
+    },
+    {
+      "id": "queue_close",
+      "startFrame": 485,
       "endFrame": 541,
       "allowStill": false
     },
     {
-      "id": "window",
-      "startFrame": 541,
-      "endFrame": 747,
-      "allowStill": false
-    },
-    {
-      "id": "reputation",
-      "startFrame": 747,
-      "endFrame": 872,
-      "allowStill": false
-    },
-    {
       "id": "secret",
-      "startFrame": 872,
-      "endFrame": 945,
+      "startFrame": 541,
+      "endFrame": 596,
       "allowStill": false
     },
     {
       "id": "emptytrade",
-      "startFrame": 945,
+      "startFrame": 596,
+      "endFrame": 644,
+      "allowStill": false
+    },
+    {
+      "id": "reputation",
+      "startFrame": 644,
+      "endFrame": 747,
+      "allowStill": false
+    },
+    {
+      "id": "reputation_side",
+      "startFrame": 747,
+      "endFrame": 835,
+      "allowStill": false
+    },
+    {
+      "id": "window",
+      "startFrame": 835,
+      "endFrame": 903,
+      "allowStill": false
+    },
+    {
+      "id": "city_glide",
+      "startFrame": 903,
       "endFrame": 1006,
       "allowStill": false
     },
     {
       "id": "scheme",
       "startFrame": 1006,
-      "endFrame": 1135,
+      "endFrame": 1031,
       "allowStill": false
     },
     {
-      "id": "inflow",
-      "startFrame": 1135,
-      "endFrame": 1224,
-      "allowStill": false
-    },
-    {
-      "id": "papers",
-      "startFrame": 1224,
-      "endFrame": 1324,
+      "id": "deposit",
+      "startFrame": 1031,
+      "endFrame": 1068,
       "allowStill": false
     },
     {
       "id": "outflow",
-      "startFrame": 1324,
-      "endFrame": 1428,
+      "startFrame": 1068,
+      "endFrame": 1128,
+      "allowStill": false
+    },
+    {
+      "id": "payout",
+      "startFrame": 1128,
+      "endFrame": 1154,
+      "allowStill": false
+    },
+    {
+      "id": "papers",
+      "startFrame": 1154,
+      "endFrame": 1208,
+      "allowStill": false
+    },
+    {
+      "id": "ledger",
+      "startFrame": 1208,
+      "endFrame": 1278,
+      "allowStill": false
+    },
+    {
+      "id": "hollow",
+      "startFrame": 1278,
+      "endFrame": 1345,
+      "allowStill": false
+    },
+    {
+      "id": "inflow",
+      "startFrame": 1345,
+      "endFrame": 1402,
       "allowStill": false
     },
     {
       "id": "growth",
-      "startFrame": 1428,
-      "endFrame": 1562,
+      "startFrame": 1402,
+      "endFrame": 1458,
+      "allowStill": false
+    },
+    {
+      "id": "orbit",
+      "startFrame": 1458,
+      "endFrame": 1575,
+      "allowStill": false
+    },
+    {
+      "id": "supply",
+      "startFrame": 1575,
+      "endFrame": 1684,
       "allowStill": false
     },
     {
       "id": "market",
-      "startFrame": 1562,
-      "endFrame": 1666,
+      "startFrame": 1684,
+      "endFrame": 1742,
       "allowStill": false
     },
     {
-      "id": "crisis",
-      "startFrame": 1666,
+      "id": "market_detail",
+      "startFrame": 1742,
       "endFrame": 1797,
       "allowStill": false
     },
     {
-      "id": "run",
+      "id": "crisis",
       "startFrame": 1797,
+      "endFrame": 1851,
+      "allowStill": false
+    },
+    {
+      "id": "withdrawal",
+      "startFrame": 1851,
+      "endFrame": 1914,
+      "allowStill": false
+    },
+    {
+      "id": "run",
+      "startFrame": 1914,
+      "endFrame": 1960,
+      "allowStill": false
+    },
+    {
+      "id": "fracture_detail",
+      "startFrame": 1960,
       "endFrame": 1998,
       "allowStill": false
     },
     {
       "id": "confession",
       "startFrame": 1998,
-      "endFrame": 2093,
+      "endFrame": 2049,
+      "allowStill": false
+    },
+    {
+      "id": "confession_close",
+      "startFrame": 2049,
+      "endFrame": 2085,
       "allowStill": false
     },
     {
       "id": "arrest",
-      "startFrame": 2093,
-      "endFrame": 2158,
+      "startFrame": 2085,
+      "endFrame": 2170,
       "allowStill": false
     },
     {
       "id": "exit",
-      "startFrame": 2158,
+      "startFrame": 2170,
       "endFrame": 2223,
       "allowStill": false
     },
     {
       "id": "accounts",
       "startFrame": 2223,
-      "endFrame": 2354,
+      "endFrame": 2265,
+      "allowStill": false
+    },
+    {
+      "id": "papers_close",
+      "startFrame": 2265,
+      "endFrame": 2304,
       "allowStill": false
     },
     {
       "id": "amount",
-      "startFrame": 2354,
-      "endFrame": 2557,
+      "startFrame": 2304,
+      "endFrame": 2526,
       "allowStill": false,
       "allowNoMarks": true
     },
     {
       "id": "sentence",
-      "startFrame": 2557,
+      "startFrame": 2526,
       "endFrame": 2620,
       "allowStill": false
     },
     {
       "id": "empty",
       "startFrame": 2620,
+      "endFrame": 2718,
+      "allowStill": false
+    },
+    {
+      "id": "empty_wide",
+      "startFrame": 2718,
       "endFrame": 2818,
       "allowStill": false
     },

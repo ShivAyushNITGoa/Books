@@ -5,13 +5,13 @@ html,body{margin:0;background:#101a20;color:#f5e8d0;font:14px system-ui,sans-ser
 </style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","engine/":"/_engine/src/"}}</script></head>
 <body><main><h1>Bernie Madoff · interactive 3D draft</h1><canvas id="out" width="540" height="960"></canvas></main><script type="module">
 try {
- const [p,pace]=await Promise.all(['./project.json','./pace-map.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Could not load '+url);return r.json();}));window.__animationsProject=p;window.__madoffPace=pace;
+ const [p,pace,sync]=await Promise.all(['./project.json','./pace-map.json','./sync-cues.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Could not load '+url);return r.json();}));window.__animationsProject=p;window.__madoffPace=pace;window.__madoffSync=sync;
  const c=document.getElementById('out');c.width=p.width;c.height=p.height;
- await import('./film.js?v=direction-sound-2');const {installAdapter}=await import('/engine/browser/adapter.js');await installAdapter(p);
+ await import('./film.js?v=vo-sync-4');const {installAdapter}=await import('/engine/browser/adapter.js');await installAdapter(p);
  if(new URLSearchParams(location.search).get('capture')!=='1'){
-  const audio=new Audio('./exports/Madoff-voice-music-sfx.mp3?v=direction-sound-2');audio.preload='metadata';
+  const audio=new Audio('./exports/Madoff-voice-music-sfx.mp3?v=vo-sync-4');audio.preload='metadata';
   const root=document.createElement('section');root.id='controls';root.setAttribute('aria-label','Narrated interactive preview controls');
-  root.innerHTML='<div id="row"><button id="play" type="button">Play with audio</button><select id="shot" aria-label="Jump to shot"></select><span id="time"></span></div><input id="seek" type="range" min="0" step="0.033333" aria-label="Seek preview"><div id="info">Live 3D scene with narration, music and effects. Playback may skip frames on slower devices; timing is approximate.</div>';
+  root.innerHTML='<div id="row"><button id="play" type="button">Play with audio</button><select id="shot" aria-label="Jump to story beat"></select><span id="time"></span></div><input id="seek" type="range" min="0" step="0.033333" aria-label="Seek preview"><div id="info">Continuous-camera 3D preview with narration, music and effects. Playback may skip frames on slower devices; timing is approximate.</div>';
   document.body.append(root);
   const play=root.querySelector('#play'),shot=root.querySelector('#shot'),seek=root.querySelector('#seek'),time=root.querySelector('#time'),info=root.querySelector('#info');
   seek.max=String(p.durationFrames/p.fps-.001);for(const s of p.shots){const o=document.createElement('option');o.value=String(s.startFrame/p.fps);o.textContent=s.id;shot.append(o);}

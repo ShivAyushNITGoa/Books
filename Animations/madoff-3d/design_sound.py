@@ -16,6 +16,8 @@ with wave.open(str(scratch/'narration-paced.wav'),'rb') as w:
  voice=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32768
 N=len(voice); duration=N/SR
 pace=json.loads((project/'pace-map.json').read_text()); segments=pace['map']
+speech=json.loads((project/'sync-cues.json').read_text())['anchors']
+def cue(name):return speech[name]['source']
 if abs(duration-pace['duration'])>1/SR: raise ValueError('Narration and pace-map duration differ')
 
 def mapped(old):
@@ -39,7 +41,7 @@ def bed(a,b,notes,gain):
   amp=gain/(i+1);phase=(i+1)*.37;left=np.sin(2*np.pi*f*x+phase)+.12*np.sin(2*np.pi*f*2*x)
   right=np.sin(2*np.pi*f*x+phase+.10)+.12*np.sin(2*np.pi*f*2*x+.11)
   music[lo:hi,0]+=amp*e*left;music[lo:hi,1]+=amp*e*right
-for args in [(0,34,[55,82.41,110],.018),(34,68,[49,73.42,98],.019),(68,85,[46.25,69.30,92.5],.027),(85,103.5,[41.20,61.74,82.4],.014),(110.1,120,[36.71,55,73.42],.012),(120,130,[41.2,61.74,82.4],.01)]:bed(*args)
+for args in [(0,25,[55,82.41,110],.018),(25,cue('year_2008')-.6,[49,73.42,98],.019),(cue('year_2008')-.6,85,[46.25,69.30,92.5],.027),(85,cue('statement_total')-.2,[41.20,61.74,82.4],.014),(cue('paper')-.24,120,[36.71,55,73.42],.012),(120,130,[41.2,61.74,82.4],.01)]:bed(*args)
 
 ledger=[]
 def add(old,kind,gain=.05,pan=0):
@@ -68,21 +70,21 @@ def add(old,kind,gain=.05,pan=0):
 add(5.50,'case',.10,.30)
 for t in [7.2,8.0]:add(t,'stamp',.14,-.05)
 for t in [15.8,17.1,18.7,20.3,21.9,23.4]:add(t,'foot',.055,.48)
-for t in [18.1,20.4,23.4,47.5,51,55,60,63]:add(t,'cash',.075,.12)
-for t in [39,54.5,56.2,59,62,102.8,105.2]:add(t,'paper',.065,-.22)
+for t in [18.1,20.4,23.4,cue('deposit'),cue('payout')+.3,60,63,69.6]:add(t,'cash',.075,.12)
+for t in [cue('profits'),cue('statements'),cue('statements')+1.4,102.8,104.0]:add(t,'paper',.065,-.22)
 for t in np.arange(34,84,2):add(float(t),'tick',.020,.18)
-for t in [68.3,70.3,72.3,74.3,76.3,78.3,80.3,82.3]:add(t,'alarm',.045,.24)
-for t in [70.8,71.3,72.0,72.6,73.1,73.8,74.5,75.1,75.9]:add(t,'foot',.055,.45)
-add(79.6,'break',.10,0)
-for t,pan in [(80.1,-.4),(80.4,.2),(80.8,-.2),(81.2,.4),(81.8,0)]:add(t,'coin',.055,pan)
-add(85.5,'door',.08,-.45)
-for t in [86.3,86.9,87.5,88.1,88.7,89.3]:add(t,'foot',.055,-.4)
-add(90.3,'cuff',.065,-.18);add(111.8,'break',.045,0)
+for t in np.arange(cue('year_2008')+.15,85,1.9):add(float(t),'alarm',.045,.24)
+for t in np.arange(cue('panic')+.2,cue('withdrawals')+3,.65):add(float(t),'foot',.055,.45)
+add(cue('nothing_left')-.18,'break',.10,0)
+for dt,pan in [(.1,-.4),(.4,.2),(.8,-.2),(1.1,.4)]:add(cue('nothing_left')+dt,'coin',.055,pan)
+add(cue('fbi_agents')+.1,'door',.08,-.45)
+for t in np.arange(cue('fbi_agents')+.25,92.3,.5):add(float(t),'foot',.055,-.4)
+add(cue('arrested')+.2,'cuff',.065,-.18);add(cue('paper')-.11,'break',.045,0)
 # A restrained pulse becomes more frequent in the collapse; later music is still.
-for t in np.arange(1,68,1.5):add(float(t),'key',.023,-.1)
-for t in np.arange(68,85,.65):add(float(t),'pulse',.052,0)
+for t in np.arange(1,cue('year_2008')-.6,1.5):add(float(t),'key',.023,-.1)
+for t in np.arange(cue('year_2008')-.6,85,.65):add(float(t),'pulse',.052,0)
 # Narrative reveal: silence everything except VO, with short fades at edges.
-start,end=mapped(103.5),mapped(110.1);mask=np.ones(N,dtype=np.float32)
+start,end=mapped(cue('statement_total')-.2),mapped(cue('paper')-.24);mask=np.ones(N,dtype=np.float32)
 lo,hi=round(start*SR),round(end*SR);mask[lo:hi]=0
 f=min(round(.08*SR),lo,N-hi);mask[lo-f:lo]=np.linspace(1,0,f);mask[hi:hi+f]=np.linspace(0,1,f)
 music*=mask[:,None];sfx*=mask[:,None]

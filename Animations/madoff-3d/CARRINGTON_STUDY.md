@@ -27,6 +27,22 @@ The queue now enters the existing aisle in staggered movement before returning f
 
 A new deterministic stereo score and synthesized Foley follow the existing source-to-edited time map, including stamps, case, cash, footsteps, alarm, fracture, door and cuffs. The score ducks under speech and drops out with effects for part of the amount reveal. Narration stays at the previously established 1.15× pacing. `sound-cues.json` documents approximate cue times; the synthesized sounds are not field recordings. Metering and PCM checks do not substitute for listening and creative approval.
 
+## Faster visual edit
+
+The 95.7-second soundtrack and source-time mapping remain unchanged, but the edit expands from 26 to 43 story beats. New close views isolate the moving case, stamp, cash, queue, incoming and outgoing transfers, market fall and breaking loop. An animated chart on a physical statement and investors' hand-attached withdrawal requests add story action; a new tower anchors the window-to-city move. Brief titles are kept off the tighter transfer and withdrawal views. The amount reveal and quiet ending retain breathing room. No new narration or image plates were generated.
+
+The follow-up continuous-camera pass blends position, orientation and lens between all beat poses, with a planned turn at the city window and an exterior pullback. The schematic loop also grows and recedes on the story clock. Beat-based visibility and the black amount overlay remain stylized editorial devices, so this is a continuously moving virtual camera rather than a promise of a seamless, fully simulated physical take. The current analytic camera check covers every output-frame camera point against selected architectural boxes and checks continuity at the beat and blend edges; it does not certify the near plane or every object.
+
+## Narration-sync follow-up
+
+An automatic PocketSphinx pass on the eight original voice clips supplied 33 selected approximate phrase onsets, mapped through the existing silence edit and 1.15× pace map. The new 44-beat arrangement shows the inactive screens during the false-profits line, the businessman during his name, the skyline during Wall Street/NASDAQ, incoming and outgoing funds in the narrated order, and the fake statement while it is discussed. The 2008 market fall, withdrawal rush, pipeline failure, agent entrance, statement total and sentence are now keyed closer to the recognized speech. The door/footsteps, market alarms, break, music and reveal silence were retimed too; the original paced narration was not changed. The camera still travels continuously between beats.
+
+This is machine-assisted, not verified word-level sync: recognition made mistakes and no one has listened through or corrected the timestamps. The anchor ledger stores the clip hashes, selected offsets, estimated playback positions and method; exact playback remains affected by time-stretch mapping. Tests check the resulting state at selected anchor points and inspect selected frames, not the semantic correctness of a full audio review.
+
+## Camera refinement for the 2K draft
+
+The market screen is held briefly before a level yaw-and-pitch turn toward the investors, rather than a near-180-degree quaternion whip that could roll the horizon. The run-to-fracture move travels a shorter path. All-frame analytic peaks decreased from 0.355 m and 6.365 degrees to 0.309 m and 4.737 degrees per frame, with no selected camera-point envelope collisions. One sampled crisis composition still triggered a rapid subject-movement warning; this is a fast pan, not a guarantee of perfect comfort or visual continuity. Scene visibility can still change on beat boundaries.
+
 ## Results and limits
 
 Three IK/gait tests and three timing tests pass. The toolkit schema validates 2,871 frames at 30 fps. The project browser checker samples the start/middle/end of 26 shots (78), eight stamp and four handoff positions, desktop centerline and major room-envelope camera-point clearance, approximate horizontal escort spacing, and five nonsequential pixel seeks. Those checks passed at the recorded revision with zero warnings. Five Carrington reference stills and selected Madoff task/shot stills were inspected. This is not complete per-frame collision, surface/limb-thickness, gait realism, audio-listening, final visual or user approval. The original supplied narration still includes the historical claims flagged in the project README. No video was rendered for this revision.

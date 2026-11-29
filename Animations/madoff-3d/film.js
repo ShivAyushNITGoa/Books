@@ -3,6 +3,10 @@
 import {THREE,run,rng,renderer} from 'engine/core.js';
 import {solveTwoBone,gaitAt} from './kinematics.mjs';
 const P=window.__animationsProject, scene=new THREE.Scene(), rand=rng(642008);
+// Approximate speech anchors come from recognition of the original takes and
+// are projected by pace-map onto the existing audio clock. They are not
+// manually verified word alignments.
+const speech=window.__madoffSync.anchors,cue=(id)=>speech[id].source;
 const camera=new THREE.PerspectiveCamera(48,P.width/P.height,.08,400);
 const stage={scene,camera,mood:{paint:false},moodName:'night',frame(){}};
 renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
@@ -82,6 +86,10 @@ for(let i=0;i<48;i++){
   if(rand()<.52)windowPositions.push([x+dx,y,z+w*.36]);
  }
 }
+// A central tower provides an identifiable destination for the window-to-city
+// move; it is outside the camera corridor and belongs to the same city mesh.
+box(cityM[1],0,5,-22,2.2,10,2,city);
+for(let y=1.4;y<9.5;y+=1.35)for(const x of [-.75,-.38,0,.38,.75])windowPositions.push([x,y,-20.985]);
 const windows=new THREE.InstancedMesh(boxG,winM,windowPositions.length),windowDummy=new THREE.Object3D();
 windowPositions.forEach(([x,y,z],i)=>{windowDummy.position.set(x,y,z);windowDummy.scale.set(.16,.35,.025);windowDummy.updateMatrix();windows.setMatrixAt(i,windowDummy.matrix);});city.add(windows);
 // Sun-disc and atmospheric skyline depth (all geometry, not a plate).
@@ -190,7 +198,14 @@ const offerArm=new THREE.Group();customer.add(offerArm);
 const offerUpper=cylinder(investorMats[0],0,0,0,.12,1,.12,offerArm),offerLower=cylinder(investorMats[0],0,0,0,.10,1,.10,offerArm);
 const offerElbow=ball(investorMats[0],0,0,0,.12,.12,.12,offerArm),offerHand=ball(skin,0,0,0,.11,.11,.11,offerArm);
 let offerReachError=0,offerGripDistance=0;
-const queue=[];for(let i=0;i<7;i++){const q=person(scene,{clothes:investorMats[i%investorMats.length]});q.scale.setScalar(.9);queue.push(q);}
+const queue=[];for(let i=0;i<7;i++){
+ const q=person(scene,{clothes:investorMats[i%investorMats.length]});q.scale.setScalar(.9);queue.push(q);
+ // The requests are attached to a sleeve/hand rig and appear only in the run.
+ const request=new THREE.Group();request.position.set(0,-.71,.13);q.userData.right.add(request);
+ box(ivory,0,-.13,.03,.40,.47,.018,request);
+ for(let j=0;j<3;j++)box(black,0,-.05-j*.09,.043,.24,.012,.005,request);
+ q.userData.request=request;
+}
 const agents=[];for(let i=0;i<2;i++){const a=person(scene,{clothes:mat(0x202b35)});a.scale.setScalar(1.16);box(trim,.24,1.35,.28,.09,.13,.02,a);agents.push(a);}
 // Attach the restraint to the hand rig, so it follows both the arm and body.
 const cuffs=new THREE.Group();boss.userData.right.add(cuffs);cuffs.position.set(0,-.68,.04);
@@ -266,6 +281,14 @@ for(let i=0;i<11;i++){
  for(let k=0;k<5;k++)box(mat(0x819876),-.26+k*.11,-.35+k*.05,.018,.06,.07+k*.035,.006,p);
  flyingPages.push(p);
 }
+// A desk-level statement insert makes the invented account growth visible.
+// It is schematic, without fabricated balances or an implied real trade.
+const ledger=new THREE.Group();scene.add(ledger);ledger.position.set(0,1.875,.38);
+box(ivory,0,0,0,1.7,.018,1.45,ledger);
+for(let j=0;j<4;j++)box(mat(0x788078),-.35,.012,-.50+j*.14,.7,.004,.012,ledger);
+const ledgerBars=[];for(let j=0;j<6;j++){
+ const bar=box(mat(0x519970),.04+j*.14,.015,.47,.085,.007,.05,ledger);ledgerBars.push(bar);
+}
 const bounds=P.shots.map(s=>[s.startFrame/P.fps,s.endFrame/P.fps]);
 // The audio editor preserves a mapping from fast playback time back to the
 // original authored action clock. This keeps events and overlays in sync even
@@ -276,37 +299,113 @@ function sourceTime(t){
  return pace.sourceEnd;
 }
 const views={
- office:[[6,4.8,10],[3.5,4,7.5],[0,1.9,0]],handoff:[[3.7,4.6,7],[2.8,4.2,5.7],[1,1.8,1]],stamp:[[3.5,3.8,6],[1.8,3.35,4.5],[.4,2,.9]],wealth:[[2.2,3.8,6],[.9,3.4,5],[.7,2,-.4]],
- investors:[[6,4.8,11],[4,4.3,8.5],[0,1.8,1]],queue:[[6,4.8,10],[6.2,4.1,7.3],[2.7,1.8,3]],window:[[3,4.5,7],[.4,3.9,-5.4],[0,3,-20]],
- reputation:[[3,3.6,7],[1.4,3.2,5.8],[0,2,-1]],secret:[[-2,3.4,-3.4],[-1,3,-1.9],[0,1.9,.4]],emptytrade:[[-.7,2.8,-2.2],[-.7,2.65,-1.9],[-.65,2.27,.1]],
- scheme:[[0,5.4,12],[.4,5,10.5],[0,3.3,.8]],inflow:[[-1.3,4.9,12],[-.6,4.5,11],[0,3.5,1]],papers:[[2,4.5,8],[.3,4.4,6],[0,3,1]],outflow:[[1.5,4.8,12],[.3,4.6,11],[0,3.5,1]],growth:[[-1,5,11],[1,4.8,10],[0,3.3,1]],
- market:[[3.1,4.7,-2.0],[3.7,4.2,-3.6],[4,3.9,-6.8]],crisis:[[6,4.8,10],[4.2,4.2,8],[2,2,1]],run:[[-3,5,12],[-.5,4.8,10],[0,3.3,1]],
- confession:[[3.4,3.8,7],[1.6,3.3,5.8],[0,2,-1]],arrest:[[-4.4,4.5,6],[-3.8,4.0,5],[-.8,2.0,-1.4]],exit:[[-5.5,3.6,4],[-1.5,3.7,2.5],[-3.7,1.9,-4.1]],
+ office:[[6,4.8,10],[3.5,4,7.5],[0,1.9,0]],handoff:[[3.7,4.6,7],[2.8,4.2,5.7],[1,1.8,1]],stamp:[[-1.15,3.25,4.25],[1.8,3.35,4.5],[.4,2,.9]],wealth:[[2.2,3.8,6],[.9,3.4,5],[.7,2,-.4]],
+ investors:[[.9,3.4,5],[5.4,4.1,8.4],[0,1.8,1]],queue:[[6,4.8,10],[6.2,4.1,7.3],[2.7,1.8,3]],window:[[3,4.5,7],[.4,3.9,-5.4],[0,3,-20]],
+ reputation:[[3,4.8,-.3],[1.4,3.2,5.8],[0,2,-1]],secret:[[5.45,3.7,6.6],[2.8,4,-1.6],[-.65,2.27,.1]],emptytrade:[[2.8,4,-1.6],[3,4.8,-.3],[-.65,2.27,.1]],
+ scheme:[[2.8,4.8,3.6],[2,4.9,7],[0,3.3,.8]],inflow:[[-1.3,4.9,12],[-.6,4.5,11],[0,3.5,1]],papers:[[2,4.5,8],[.3,4.4,6],[0,3,1]],outflow:[[-.6,4.5,8],[2.4,4.5,9],[2,3.5,1]],growth:[[-1,5,11],[1,4.8,10],[0,3.3,1]],
+ market:[[.9,4.45,8],[3.7,4.2,-3.6],[4,3.9,-6.8]],crisis:[[3.9,4,-4.7],[5.3,4,1.2],[3.8,1.8,3]],run:[[5.1,3.4,3],[-.5,4.8,9],[0,3.3,1]],
+ confession:[[3.4,3.8,7],[1.6,3.3,5.8],[0,2,-1]],arrest:[[1.1,3,4.4],[-3.8,4.0,5],[-5.65,2.1,-7.4]],exit:[[-5.5,3.6,4],[-1.5,3.7,2.5],[-3.7,1.9,-4.1]],
  accounts:[[1,4,7],[0,4,4],[0,3,0]],amount:[[0,4.5,6],[0,4,5],[0,3,0]],sentence:[[1,4,7],[0,4,6],[0,2,0]],
- empty:[[3.8,4,7],[2.5,3.8,6],[0,1.9,-1.3]],pullback:[[1,4,-10],[0,7,-23],[0,3,0]]
+ empty:[[3.8,4,7],[2.5,3.8,6],[0,1.9,-1.3]],pullback:[[3.6,4,-5.4],[2.8,6.5,-16],[0,2,-1.4]]
 };
-// Small, individually authored arcs replace generic camera wobble: the
-// portrait approaches, the queue tracks along the line, and the crisis dips.
-// These are shot cuts within one world, not a claim of continuous travel.
-const cameraArcs={office:[-.22,.12,0],handoff:[-.14,-.06,.12],stamp:[.10,.10,.08],investors:[.22,.10,0],queue:[-.16,.08,-.08],window:[.18,.12,0],market:[.10,-.08,0],crisis:[.18,-.14,0],arrest:[-.12,.10,0],exit:[-.12,.06,0],pullback:[.12,.20,0]};
+// Story inserts cut closer to the action without creating a second world. The
+// role table keeps visibility and motion tied to source time across the cuts.
+const shotRole={case_close:'handoff',stamp_close:'stamp',cash_close:'investors',queue_close:'queue',city_glide:'window',reputation_side:'reputation',hollow:'scheme',deposit:'inflow',ledger:'papers',payout:'outflow',orbit:'growth',supply:'inflow',market_detail:'market',withdrawal:'crisis',fracture_detail:'run',confession_close:'confession',papers_close:'accounts',empty_wide:'empty'};
+Object.assign(views,{
+ case_close:[[-1.8,3.8,5.3],[-1.15,3.25,4.25],[1.2,2.12,1.5]],
+ stamp_close:[[2.5,3.3,4.8],[1.65,2.95,3.9],[.1,2.15,.05]],
+ cash_close:[[4.8,3.5,5.1],[3.55,3.15,4.15],[1.75,2.35,.3]],
+ queue_close:[[6.15,4,8.0],[5.45,3.7,6.6],[3.9,1.85,3.3]],
+ city_glide:[[.4,3.9,-5.4],[2.8,4.8,3.6],[0,3.4,-24]],
+ reputation_side:[[-3.1,3.7,6.2],[-2.1,3.25,5],[0,2.3,-.9]],
+ hollow:[[0,4.5,10],[.35,4.25,8],[0,3.65,1.1]],
+ deposit:[[2,4.9,7],[-.6,4.5,8],[-2.5,3.65,1.1]],
+ ledger:[[2.6,4.2,4.9],[1.8,3.5,3.6],[0,1.88,.38]],
+ payout:[[3.6,4.4,9],[3.1,4.25,7.7],[2.5,3.65,1.1]],
+ orbit:[[-1,4.8,9],[.9,4.45,8],[0,3.65,1.1]],
+ supply:[[.9,4.45,8],[-1.4,4.65,8.5],[-1,3.65,1.1]],
+ market_detail:[[3.7,4.2,-3.6],[3.9,4,-4.7],[4,3.9,-6.85]],
+ withdrawal:[[5.5,3.4,.5],[5.1,3.1,.9],[3.6,1.7,2.4]],
+ fracture_detail:[[-1.1,4.9,9.5],[.4,4.4,8.2],[0,3.4,1.1]],
+ confession_close:[[2.2,3.5,5.6],[1.1,3.0,4.4],[0,2.35,-.9]],
+ papers_close:[[.3,4,5.6],[-.5,3.8,4.4],[0,3,1]],
+ empty_wide:[[3.3,4,3.8],[3.6,4,-5.4],[0,2,-1.4]]
+});
+// Camera poses are authored at narrative beats, but the lens no longer cuts
+// between them. Overlapping, ease-weighted physical camera trajectories and
+// quaternion turns keep position, orientation and field of view continuous,
+// even when the user seeks directly to any point on the audio clock.
+const cameraArcs={office:[-.22,.12,0],handoff:[-.14,-.06,.12],stamp:[.10,.10,.08],investors:[.22,.10,0],queue:[-.16,.08,-.08],secret:[1.8,1,0],window:[.18,.12,0],reputation:[3,0,0],market:[.10,-.08,0],crisis:[.18,-.14,0],arrest:[-.12,.10,0],exit:[-.12,.06,0],pullback:[.12,.20,0]};
+const poseCamera=new THREE.PerspectiveCamera();
+function authoredCamera(i,time){
+ const id=P.shots[i].id,role=shotRole[id]||id,[a,b]=bounds[i];
+ const u=Math.max(0,Math.min(1,(time-a)/(b-a))),move=smooth(u),[from,to,target]=views[id];
+ const arc=cameraArcs[id]||[0,0,0],weight=4*move*(1-move);
+ poseCamera.position.set(lerp(from[0],to[0],move)+arc[0]*weight,lerp(from[1],to[1],move)+arc[1]*weight,lerp(from[2],to[2],move)+arc[2]*weight);
+ if(id==='city_glide'){
+  // Look out to the skyline during the NASDAQ line, then reverse through the
+  // opening and travel around the right of the desk into the mechanism beat.
+  const outside=[.4,4,-8.1],q=u<.38?smooth(u/.38):smooth((u-.38)/.62);
+  const a=u<.38?from:outside,b=u<.38?outside:to;
+  poseCamera.position.set(lerp(a[0],b[0],q),lerp(a[1],b[1],q),lerp(a[2],b[2],q));
+  poseCamera.lookAt(...target);const outward=poseCamera.quaternion.clone();poseCamera.lookAt(0,3.3,1.1);
+  poseCamera.quaternion.copy(outward.slerp(poseCamera.quaternion,smooth((u-.36)/.64)));
+ }else if(id==='crisis'){
+  // Hold on the collapsing market at the start, then turn deliberately toward
+  // the people asking for withdrawals instead of whipping at the beat edge.
+  const pos=poseCamera.position,from=new THREE.Vector3(4,3.9,-6.8).sub(pos).normalize(),to=new THREE.Vector3(...target).sub(pos).normalize();
+  const yaw0=Math.atan2(from.x,from.z),yaw1=Math.atan2(to.x,to.z),delta=Math.atan2(Math.sin(yaw1-yaw0),Math.cos(yaw1-yaw0));
+  const pitch0=Math.asin(from.y),pitch1=Math.asin(to.y),w=smooth((u-.04)/.96),yaw=yaw0+delta*w,pitch=lerp(pitch0,pitch1,w);
+  poseCamera.lookAt(pos.x+Math.sin(yaw)*Math.cos(pitch),pos.y+Math.sin(pitch),pos.z+Math.cos(yaw)*Math.cos(pitch));
+ }else if(id==='arrest'){
+  // Anticipate the spoken "FBI agents" by turning to the real doorway, then
+  // follow the agents across the room toward the businessman.
+  const follow=smooth((u-.32)/.68);poseCamera.lookAt(lerp(-5.65,-1.8,follow),2.1,lerp(-7.4,-1.8,follow));
+ }else if(id==='exit')poseCamera.lookAt(lerp(-1,-5.2,move),2,lerp(-1.5,-7,move));else poseCamera.lookAt(...target);
+ return {position:poseCamera.position.clone(),rotation:poseCamera.quaternion.clone(),fov:['scheme','inflow','outflow','growth','run'].includes(role)?65:id==='arrest'?55:48};
+}
+function bridgeHalf(boundaryIndex){
+ return Math.min(.7,(bounds[boundaryIndex-1][1]-bounds[boundaryIndex-1][0])*.42,(bounds[boundaryIndex][1]-bounds[boundaryIndex][0])*.42);
+}
+function cameraAt(time){
+ const last=bounds.length-1;let i=bounds.findIndex(([a,b])=>time>=a&&time<b);if(i<0)i=time<0?0:last;
+ let boundary=-1;
+ if(i>0&&time<bounds[i][0]+bridgeHalf(i))boundary=i;
+ else if(i<last&&time>bounds[i][1]-bridgeHalf(i+1))boundary=i+1;
+ if(boundary<0)return authoredCamera(i,time);
+ const center=bounds[boundary][0],half=bridgeHalf(boundary),w=smooth((time-(center-half))/(2*half));
+ const left=authoredCamera(boundary-1,time),right=authoredCamera(boundary,time);
+ // Choose the turn's quaternion hemisphere once at the boundary. Rechoosing
+ // the shortest arc on every frame can flip a near-180-degree turn mid-move.
+ const lref=authoredCamera(boundary-1,center).rotation,rref=authoredCamera(boundary,center).rotation;
+ const negate=q=>q.set(-q.x,-q.y,-q.z,-q.w);
+ if(left.rotation.dot(lref)<0)negate(left.rotation);
+ if(right.rotation.dot(rref)<0)negate(right.rotation);
+ if(lref.dot(rref)<0)negate(right.rotation);
+ const dot=Math.max(-1,Math.min(1,left.rotation.dot(right.rotation))),angle=Math.acos(dot),den=Math.sin(angle);
+ const blend=angle<1e-6?left.rotation.clone():new THREE.Quaternion(
+  (left.rotation.x*Math.sin((1-w)*angle)+right.rotation.x*Math.sin(w*angle))/den,
+  (left.rotation.y*Math.sin((1-w)*angle)+right.rotation.y*Math.sin(w*angle))/den,
+  (left.rotation.z*Math.sin((1-w)*angle)+right.rotation.z*Math.sin(w*angle))/den,
+  (left.rotation.w*Math.sin((1-w)*angle)+right.rotation.w*Math.sin(w*angle))/den).normalize();
+ return {position:left.position.lerp(right.position,w),rotation:blend,fov:lerp(left.fov,right.fov,w)};
+}
+window.madoffCameraAt=(time)=>{const p=cameraAt(time);return {position:p.position.toArray(),rotation:p.rotation.toArray(),fov:p.fov};};
 function update(playTime,i){
- const t=sourceTime(playTime),id=P.shots[i].id,[a,b]=bounds[i],u=Math.max(0,Math.min(1,(playTime-a)/(b-a))), crisis=t>=68&&t<85, night=t>=30;
- const [from,to,target]=views[id],move=smooth(u),arc=cameraArcs[id]||[0,0,0],arcWeight=4*move*(1-move);
- camera.position.set(lerp(from[0],to[0],move)+arc[0]*arcWeight,lerp(from[1],to[1],move)+arc[1]*arcWeight,lerp(from[2],to[2],move)+arc[2]*arcWeight);
- camera.fov=['scheme','inflow','outflow','growth','run'].includes(id)?65:id==='arrest'?55:48;camera.updateProjectionMatrix();
- // Follow the escort across the office rather than leaving the principal out of frame.
- if(id==='exit')camera.lookAt(lerp(-1.0,-5.2,move),2,lerp(-1.5,-7,move));else camera.lookAt(...target);
- camera.updateMatrixWorld();
- marketBoard.visible=crisis;fallingBars.forEach((bar,k)=>bar.visible=t>=68+k*.45);
+ const t=sourceTime(playTime),id=P.shots[i].id,role=shotRole[id]||id,[a,b]=bounds[i],u=Math.max(0,Math.min(1,(playTime-a)/(b-a)));
+ const crisis=t>=cue('year_2008')-.6&&t<85,night=t>=cue('secret')-.5;
+ const p=cameraAt(playTime);camera.position.copy(p.position);camera.quaternion.copy(p.rotation);camera.fov=p.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();
+ marketBoard.visible=crisis;fallingBars.forEach((bar,k)=>bar.visible=t>=cue('market_crisis')+k*.32);
  hemi.intensity=night?.85:1.6;key.intensity=night?1.1:2.2;goldLight.intensity=night?7:32;blueLight.intensity=night?11:4;redLight.intensity=crisis?26*(.7+.3*Math.sin(t*5)):0;
  crisisScreens.forEach(o=>o.visible=crisis);
- boss.visible=t<102&&!['emptytrade','scheme','inflow','outflow','growth','run'].includes(id);chair.visible=true;paperGroup.visible=t<120;deskLamp.visible=t<120;
+ ledger.visible=id==='ledger';ledgerBars.forEach((bar,j)=>{const length=(.12+j*.085)*smooth((t-cue('statements')-.5-j*.11)/.5);bar.scale.z=length;bar.position.z=.47-length/2;});
+ boss.visible=t<102&&!['emptytrade','scheme','inflow','outflow','growth','run'].includes(role);chair.visible=true;paperGroup.visible=t<120&&id!=='ledger';deskLamp.visible=t<120;
  if(id==='exit'){
   const q=smooth(u);boss.position.set(-5.45*q,.65,lerp(-.9,-8.1,q));boss.rotation.y=Math.atan2(-5.45,-7.2);bossLegs(.65);walk(boss,q*9,u>.01&&u<.99);
  }else{
-  const standing=t>=85?smooth((t-88)/2):0;boss.position.set(0,.53+standing*.12,-.9);boss.rotation.y=t<85?.05*Math.sin(t*.5):-.15*standing;bossLegs(boss.position.y);
+  const standing=t>=cue('fbi_agents')?smooth((t-cue('arrested'))/1.2):0;boss.position.set(0,.53+standing*.12,-.9);boss.rotation.y=t<85?.05*Math.sin(t*.5):-.15*standing;bossLegs(boss.position.y);
  }
- boss.userData.mouth.scale.y=t>=68?.08:.45;
+ boss.userData.mouth.scale.y=crisis||t>=85?.08:.45;
  boss.userData.left.rotation.x=.12*Math.sin(t*.8);boss.userData.right.rotation.x=.08*Math.sin(t*.7);
  const arrival=smooth((t-1)/4);customer.visible=t<15;customer.position.z=lerp(4.8,2.4,arrival);customer.userData.right.rotation.x=0;walk(customer,arrival*2.4,t>1&&t<5);
  briefcase.visible=t<28;briefcase.position.z=lerp(1.05,.65,smooth((t-5.45)/1.1));
@@ -319,7 +418,7 @@ function update(playTime,i){
   setLimb(offerUpper,shoulder,ik.joint,.12);setLimb(offerLower,ik.joint,ik.end,.10);offerElbow.position.fromArray(ik.joint);offerHand.position.fromArray(ik.end);
   offerReachError=ik.reachError;offerGripDistance=offerHand.position.distanceTo(grip);
  }else{offerReachError=0;offerGripDistance=0;}
- stamp.visible=t<15;ink.visible=t>=7.2&&t<120;
+ stamp.visible=t<15;ink.visible=t>=7.2&&t<120&&id!=='ledger';
  const held=smooth((t-6.2)/.45)*(1-smooth((t-9.15)/.5));
  const lift=smooth((t-6.75)/.3)*(1-smooth((t-8.55)/.35));
  const press=Math.min(1,(1-smooth(Math.abs(t-7.2)/.22))+(1-smooth(Math.abs(t-8.0)/.22)));
@@ -336,21 +435,22 @@ function update(playTime,i){
   armElbow.position.fromArray(ik.joint);gripHand.position.fromArray(ik.end);
   taskReachError=ik.reachError;taskGripDistance=gripHand.position.distanceTo(grip);
  }else{taskReachError=0;taskGripDistance=0;}
- stacks.forEach((g,k)=>{g.visible=t<68&&t>5+k*.22;g.scale.setScalar(smooth((t-5-k*.22)/.8));});
+ stacks.forEach((g,k)=>{const drain=1-smooth((t-cue('withdrawals')-k*.04)/2.6);g.visible=t>5+k*.22&&drain>.001;g.scale.setScalar(smooth((t-5-k*.22)/.8)*drain);});
  queue.forEach((q,k)=>{
-  q.visible=(t>=15+k*.7&&t<30)||(t>=68&&t<85);const x=3.6+(k%2)*1.0,z=3+Math.floor(k/2)*1.45;
+  q.visible=(t>=15+k*.7&&t<25)||(t>=cue('panic')&&t<85);const x=3.6+(k%2)*1.0,z=3+Math.floor(k/2)*1.45;
   // Customers enter the same office aisle one after another. On the return
   // they surge forward, rather than appearing as a static backdrop.
-  const entry=smooth((t-(15+k*.7))/2.2),rush=crisis?smooth((t-68-k*.25)/4):0;
+  const entry=smooth((t-(15+k*.7))/2.2),rush=crisis?smooth((t-cue('panic')-k*.15)/3):0;
   const distance=crisis?.6*rush:1.1*entry;
   q.position.set(x,0,crisis?z-.6*rush:z+1.1*(1-entry));q.rotation.y=Math.PI;
   const moving=crisis?(rush>0&&rush<1):(entry>0&&entry<1);
   q.userData.left.rotation.x=moving?.18*Math.sin(distance*8+k):.025*Math.sin(t+k);
   q.userData.right.rotation.x=moving?-.18*Math.sin(distance*8+k):-.025*Math.sin(t+k);
+  q.userData.request.visible=crisis;
   walk(q,distance,moving);
  });
  agents.forEach((a,k)=>{
-  a.visible=t>=85&&t<102;const entrance=smooth((t-85-k*.75)/5);
+  a.visible=t>=cue('fbi_agents')&&t<102;const entrance=smooth((t-cue('fbi_agents')-k*.2)/2.2);
   const startX=-5.65,startZ=-7.8-k*1.6,endX=-2.75+k*1.4,endZ=-1.7+k*.2;
   if(id==='exit'){
    const q=smooth(u),destX=-5.65+(k-.5)*.3,destZ=-9.7+k*3.2,dx=destX-endX,dz=destZ-endZ,bow=k===1?-.65:0;
@@ -361,20 +461,25 @@ function update(playTime,i){
   }else{
    const dx=endX-startX,dz=endZ-startZ;a.position.set(lerp(startX,endX,entrance),0,lerp(startZ,endZ,entrance));a.rotation.y=Math.atan2(dx,dz);walk(a,Math.hypot(dx,dz)*entrance,entrance>0&&entrance<1);
   }
-  a.userData.left.rotation.x=t>=90&&id!=='exit'?-.9:.3*Math.sin(t*3+k);a.userData.right.rotation.x=-a.userData.left.rotation.x;
+  a.userData.left.rotation.x=t>=cue('arrested')&&id!=='exit'?-.9:.3*Math.sin(t*3+k);a.userData.right.rotation.x=-a.userData.left.rotation.x;
  });
- const opening=id==='exit'?1:(t>=85&&t<102?smooth((t-85)*1.2):0);
+ const opening=id==='exit'?1:(t>=cue('fbi_agents')-.35&&t<102?smooth((t-cue('fbi_agents')+.35)*1.2):0);
  for(const {side,panel} of doorPanels)panel.position.x=side*(.55+.75*opening);
- cuffs.visible=t>=90&&t<102;
+ cuffs.visible=t>=cue('arrested')&&t<102;
  // Keep the opening portrait unobscured; the inactive screens are revealed from behind.
  monitors.visible=id==='secret'||id==='emptytrade';monitorScreens.forEach(c=>c.visible=false);
- const showMechanism=['scheme','inflow','papers','outflow','growth','run'].includes(id);mechanism.visible=showMechanism;
- if(showMechanism){const broken=id==='run'?smooth((t-79)/3):0;mechanism.scale.setScalar(.92);ring.visible=broken<.01;inner.visible=broken<.3;fracture.visible=broken>.01;
+ // The schematic grows and recedes on the source clock, rather than popping
+ // on at a camera beat. It returns for the run and then peels apart.
+ const mechFade=smooth((t-44.2)/.8)*(1-smooth((t-cue('statements')+1.4)/.8))
+  +smooth((t-55.4)/.7)*(1-smooth((t-cue('year_2008')+1.3)/.7))
+  +smooth((t-cue('nothing_left')+2.6)/.7)*(1-smooth((t-84.35)/.65));
+ mechanism.visible=mechFade>.001;
+ if(mechanism.visible){const broken=smooth((t-cue('nothing_left')+.5)/1.2);mechanism.scale.setScalar(.92*mechFade);ring.visible=broken<.01;inner.visible=broken<.3;fracture.visible=broken>.01;
   brokenPieces.forEach(({arc,side,base})=>{arc.position.set(side*broken*.55,-broken*.55,0);arc.rotation.z=base+side*broken*.38;});
   ringArrows.forEach(({ar,angle})=>{ar.visible=broken<.08;ar.position.set(Math.cos(angle)*1.75,Math.sin(angle)*1.75,.1);});
   mechanismCoins.forEach((c,k)=>{
-   const drop=id==='run'?Math.max(0,t-79.2-k*.025):0;
-   const ang=(k/22)*Math.PI*2-Math.min(t,drop>0?79.2+k*.025:t)*1.4;
+   const drop=role==='run'?Math.max(0,t-cue('nothing_left')+.25-k*.025):0;
+   const ang=(k/22)*Math.PI*2-Math.min(t,drop>0?cue('nothing_left')-.25+k*.025:t)*1.4;
    // Ballistic descent ends on the office floor; it never falls through it.
    c.position.set(Math.cos(ang)*1.75,Math.max(-3.75,Math.sin(ang)*1.75-1.4*drop*drop),.22);c.visible=true;
   });
@@ -383,14 +488,26 @@ function update(playTime,i){
    if(q<.25)c.position.set(lerp(-3.35,-1.75,q/.25),0,.3);
    else if(q<.75){const angle=Math.PI*(1-(q-.25)/.5);c.position.set(1.75*Math.cos(angle),1.75*Math.sin(angle),.3);}
    else c.position.set(lerp(1.75,3.35,(q-.75)/.25),0,.3);
-   c.visible=!(id==='run'&&t>80+k*.08);
+   c.visible=!(role==='run'&&t>cue('nothing_left')-.1+k*.08);
   });}
- flyingPages.forEach((p,k)=>{p.visible=(id==='papers'&&k<4)||(id==='accounts'||id==='amount');if(p.visible){let q=id==='papers'?((t-54)*.17+k*.2)%1:((t-102)*.2+k*.13)%1;p.position.set((k%4-1.5)*.9,1.85+(k%3)*.8,lerp(.5,2.4,q));p.rotation.set(.12*Math.sin(t+k),.12*Math.cos(t+k),.1*Math.sin(t*.6+k));p.scale.setScalar(.65+q*.45);}});
+ flyingPages.forEach((p,k)=>{p.visible=(role==='papers'&&id!=='ledger'&&k<4)||(role==='accounts'||role==='amount');if(p.visible){let q=role==='papers'?((t-51.3)*.17+k*.2)%1:((t-102)*.2+k*.13)%1;p.position.set((k%4-1.5)*.9,1.85+(k%3)*.8,lerp(.5,2.4,q));p.rotation.set(.12*Math.sin(t+k),.12*Math.cos(t+k),.1*Math.sin(t*.6+k));p.scale.setScalar(.65+q*.45);}});
 }
 function subjectFor(id){
+ if(id==='case_close')return new THREE.Vector3(1.2,2.14,1.4);
+ if(id==='city_glide')return new THREE.Vector3(.25,4,-20.94);
+ if(id==='stamp_close')return new THREE.Vector3(.1,2.23,.05);
+ if(id==='cash_close')return new THREE.Vector3(1.75,2.35,.3);
+ if(id==='queue_close'||id==='withdrawal'||id==='crisis')return queue[0].position.clone().add(new THREE.Vector3(0,1.75,0));
+ if(id==='pullback')return new THREE.Vector3(0,2,-1.4);
+ if(id==='ledger')return new THREE.Vector3(0,1.9,.38);
+ if(id==='deposit')return new THREE.Vector3(-2.55,3.65,1.1);
+ if(id==='payout')return new THREE.Vector3(2.55,3.65,1.1);
+ if(id==='hollow'||id==='orbit')return new THREE.Vector3(0,3.65,1.1);
+ if(id==='confession_close'||id==='reputation'||id==='reputation_side')return boss.position.clone().add(new THREE.Vector3(0,2,0));
+ id=shotRole[id]||id;
  if(id==='window')return new THREE.Vector3(.8,4.5,-9);
- if(id==='pullback')return new THREE.Vector3(.8,4.5,-7);
- if(id==='arrest'||id==='exit')return boss.position.clone().add(new THREE.Vector3(0,2.0,0));
+ if(id==='arrest')return agents[0].position.clone().add(new THREE.Vector3(0,2.2,0));
+ if(id==='exit')return boss.position.clone().add(new THREE.Vector3(0,2.0,0));
  if(id==='secret'||id==='emptytrade')return new THREE.Vector3(-.65,2.27,.03);
  if(id==='market')return new THREE.Vector3(4,3.9,-6.7);
  if(['scheme','inflow','outflow','growth'].includes(id))return new THREE.Vector3(0,5.26,1.1);
@@ -401,23 +518,35 @@ function subjectFor(id){
  }
  return new THREE.Vector3(0,2,-.8);
 }
-// The amount is an intentional full-frame 2D typography insert over black;
-// unlike every spatial shot, it has no 3D subject to mark.
+// The amount beat is a typographic reveal over a darkened image, not a marked
+// 3D subject; the physical camera continues moving underneath it.
 const shots=P.shots.map((s,i)=>({start:s.startFrame/30,end:s.endFrame/30,stage,type:'tracking',marks:s.id==='amount'?{}:{subject:{get:()=>subjectFor(s.id),size:1,caption:false}},update(t){update(t,i);}}));
+function titleAt(t){
+ if(t>=128)return {text:'REAL STORIES.\nEXTRAORDINARY WORLDS.',sub:''};
+ if(t>=cue('years_150')&&t<120)return {text:'150 YEARS',sub:''};
+ if(t>=cue('statement_total')&&t<cue('paper')+.45)return {text:'$64.8 BILLION',sub:'CLIENT STATEMENTS · INCLUDES FICTITIOUS GAINS'};
+ if(t>=cue('year_2008')&&t<cue('panic'))return {text:'2008',sub:''};
+ if(t>=45.15&&t<46.5)return {text:'PONZI SCHEME',sub:''};
+ return {text:'',sub:''};
+}
 function overlay(ctx,playTime){
- const t=sourceTime(playTime);const w=P.width,h=P.height;ctx.save();
+ const t=sourceTime(playTime),amountStart=cue('statement_total'),amountEnd=cue('paper')+.45;const w=P.width,h=P.height;ctx.save();
  const vignette=ctx.createLinearGradient(0,0,0,h);vignette.addColorStop(0,'rgba(5,10,17,.16)');vignette.addColorStop(.5,'rgba(5,10,17,0)');vignette.addColorStop(1,'rgba(5,10,17,.36)');ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
- if(t>=107&&t<115){ctx.globalAlpha=.96*smooth((t-107)/.6);ctx.fillStyle='#040509';ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;}
- let text='',sub='';if(t>=46&&t<54)text='PONZI SCHEME';if(t>=68&&t<76)text='2008';if(t>=107&&t<115){text='$64.8 BILLION';sub='CLIENT STATEMENTS · INCLUDES FICTITIOUS GAINS';}if(t>=115&&t<120)text='150 YEARS';if(t>=128)text='REAL STORIES.\nEXTRAORDINARY WORLDS.';
- if(text){let a=1;if(t>=107&&t<115){a=smooth((t-107)/.4)*(1-smooth((t-114.4)/.6));}ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='rgba(255,180,70,.45)';ctx.shadowBlur=w*.045;ctx.fillStyle='#fff0cb';ctx.font=`800 ${Math.round(w*(text.includes('REAL STORIES')?.041:.075))}px sans-serif`;
+ if(t>=amountStart&&t<amountEnd+.5){ctx.globalAlpha=.96*smooth((t-amountStart)/.22)*(1-smooth((t-amountEnd)/.5));ctx.fillStyle='#040509';ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;}
+ const {text,sub}=titleAt(t);
+ if(text){let a=1;if(text==='$64.8 BILLION'){a=smooth((t-amountStart)/.22)*(1-smooth((t-(amountEnd-.4))/.4));}ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='rgba(255,180,70,.45)';ctx.shadowBlur=w*.045;ctx.fillStyle='#fff0cb';ctx.font=`800 ${Math.round(w*(text.includes('REAL STORIES')?.041:.075))}px sans-serif`;
  const lines=text.split('\n');for(let k=0;k<lines.length;k++)ctx.fillText(lines[k],w/2,h*.48+k*w*.065,w*.9);
  ctx.shadowBlur=0;if(sub){ctx.font=`600 ${Math.round(w*.019)}px sans-serif`;ctx.fillStyle='#efc790';ctx.fillText(sub,w/2,h*.55,w*.92);}
- if(t>=111&&t<115){ctx.strokeStyle='#131b22';ctx.lineWidth=w*.008;ctx.beginPath();ctx.moveTo(w*.43,h*.435);ctx.lineTo(w*.45,h*.47);ctx.lineTo(w*.43,h*.49);ctx.lineTo(w*.46,h*.52);ctx.stroke();}
+ if(text==='$64.8 BILLION'&&t>=cue('paper')-.3){ctx.strokeStyle='#131b22';ctx.lineWidth=w*.008;ctx.beginPath();ctx.moveTo(w*.43,h*.435);ctx.lineTo(w*.45,h*.47);ctx.lineTo(w*.43,h*.49);ctx.lineTo(w*.46,h*.52);ctx.stroke();}
  }
  ctx.restore();
 }
 // Narrow interaction telemetry for regression tests; it does not claim that
 // every mesh in this stylised scene has physically simulated collisions.
+window.madoffSyncInspect=(playTime)=>{
+ const t=sourceTime(playTime);return {sourceTime:t,title:titleAt(t),market:marketBoard.visible,monitors:monitors.visible,requests:queue.filter(q=>q.visible&&q.userData.request.visible).length,
+  agents:agents.filter(a=>a.visible).length,mechanism:mechanism.visible,fracture:mechanism.visible&&fracture.visible,ledger:ledger.visible};
+};
 window.madoffTaskInspect=()=>{
  scene.updateMatrixWorld(true);
  const pos=(obj)=>obj.getWorldPosition(new THREE.Vector3()).toArray();
