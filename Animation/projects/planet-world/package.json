@@ -1,0 +1,8 @@
+{
+  "name": "planet-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "build": "node vercel-build.mjs", "test": "node --test tests/*.test.mjs", "test:browser": "node tests/solo-browser.mjs && node tests/garden-browser.mjs && node tests/delivery-browser.mjs && node tests/wildlife-browser.mjs && node tests/kitchen-browser.mjs && node tests/pattern-browser.mjs && node tests/erangel-browser.mjs && node tests/erangel-extended-browser.mjs" }
+}

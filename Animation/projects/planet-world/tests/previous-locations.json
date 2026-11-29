@@ -1,0 +1,422 @@
+[
+  {
+    "id": "location:1",
+    "name": "Terrace Farm",
+    "x": -3077,
+    "z": -1385
+  },
+  {
+    "id": "location:2",
+    "name": "Meadow Botanical Garden",
+    "x": -2500,
+    "z": 2600
+  },
+  {
+    "id": "location:3",
+    "name": "Riverstone Ruins",
+    "x": -5000,
+    "z": -1400
+  },
+  {
+    "id": "location:4",
+    "name": "Woodland Camp",
+    "x": -3585,
+    "z": 1777
+  },
+  {
+    "id": "location:5",
+    "name": "Skywatch Observatory",
+    "x": -6500,
+    "z": -3700
+  },
+  {
+    "id": "location:6",
+    "name": "Windward Energy Field",
+    "x": 3900,
+    "z": 1500
+  },
+  {
+    "id": "location:7",
+    "name": "Orchard Commons",
+    "x": 4400,
+    "z": 4600
+  },
+  {
+    "id": "location:8",
+    "name": "Stonecutters Quarry",
+    "x": -7600,
+    "z": 2600
+  },
+  {
+    "id": "location:9",
+    "name": "Wetland Research Station",
+    "x": 7541,
+    "z": -4746
+  },
+  {
+    "id": "location:10",
+    "name": "Lantern Garden",
+    "x": 7800,
+    "z": 3025
+  },
+  {
+    "id": "location:11",
+    "name": "Mosswood Market",
+    "x": -10717,
+    "z": -5658
+  },
+  {
+    "id": "location:12",
+    "name": "Willow Watermill",
+    "x": -9747,
+    "z": 6553
+  },
+  {
+    "id": "location:13",
+    "name": "Golden Vineyards",
+    "x": 11000,
+    "z": 6500
+  },
+  {
+    "id": "location:14",
+    "name": "Heritage Railway Yard",
+    "x": -12500,
+    "z": 2000
+  },
+  {
+    "id": "location:15",
+    "name": "Stargazer Amphitheatre",
+    "x": 12931,
+    "z": -4090
+  },
+  {
+    "id": "location:16",
+    "name": "Potters Courtyard",
+    "x": -13675,
+    "z": -8500
+  },
+  {
+    "id": "location:17",
+    "name": "Glasshouse Conservatory",
+    "x": 14500,
+    "z": 8500
+  },
+  {
+    "id": "location:18",
+    "name": "Marsh Birdwatch Hide",
+    "x": -16000,
+    "z": 9000
+  },
+  {
+    "id": "location:19",
+    "name": "Ridge Weather Station",
+    "x": 16500,
+    "z": -7000
+  },
+  {
+    "id": "location:20",
+    "name": "Sunstone Plaza",
+    "x": 18000,
+    "z": 3000
+  },
+  {
+    "id": "location:21",
+    "name": "Cedar Hamlet",
+    "x": -40000,
+    "z": -28600
+  },
+  {
+    "id": "location:22",
+    "name": "Cedar Market Hall",
+    "x": -36500,
+    "z": -28525
+  },
+  {
+    "id": "location:23",
+    "name": "Cedar Rail Heritage Park",
+    "x": -33000,
+    "z": -28600
+  },
+  {
+    "id": "location:24",
+    "name": "Cedar Solar Field",
+    "x": -29987,
+    "z": -29170
+  },
+  {
+    "id": "location:25",
+    "name": "Cedar Open Air Theatre",
+    "x": -25426,
+    "z": -28426
+  },
+  {
+    "id": "location:26",
+    "name": "Cedar Field Laboratory",
+    "x": -40000,
+    "z": -23400
+  },
+  {
+    "id": "location:27",
+    "name": "Cedar Sculpture Garden",
+    "x": -36500,
+    "z": -23700
+  },
+  {
+    "id": "location:28",
+    "name": "Cedar Community Farm",
+    "x": -33000,
+    "z": -23400
+  },
+  {
+    "id": "location:29",
+    "name": "Cedar Clock Plaza",
+    "x": -30107,
+    "z": -22959
+  },
+  {
+    "id": "location:30",
+    "name": "Cedar Plant Conservatory",
+    "x": -26000,
+    "z": -23400
+  },
+  {
+    "id": "location:31",
+    "name": "Amber Hamlet",
+    "x": 28000,
+    "z": -32600
+  },
+  {
+    "id": "location:32",
+    "name": "Amber Market Hall",
+    "x": 31500,
+    "z": -32600
+  },
+  {
+    "id": "location:33",
+    "name": "Amber Rail Heritage Park",
+    "x": 35000,
+    "z": -32600
+  },
+  {
+    "id": "location:34",
+    "name": "Amber Solar Field",
+    "x": 38500,
+    "z": -32375
+  },
+  {
+    "id": "location:35",
+    "name": "Amber Open Air Theatre",
+    "x": 42000,
+    "z": -32600
+  },
+  {
+    "id": "location:36",
+    "name": "Amber Field Laboratory",
+    "x": 28375,
+    "z": -27400
+  },
+  {
+    "id": "location:37",
+    "name": "Amber Sculpture Garden",
+    "x": 31500,
+    "z": -27400
+  },
+  {
+    "id": "location:38",
+    "name": "Amber Community Farm",
+    "x": 35000,
+    "z": -27400
+  },
+  {
+    "id": "location:39",
+    "name": "Amber Clock Plaza",
+    "x": 38500,
+    "z": -27400
+  },
+  {
+    "id": "location:40",
+    "name": "Amber Plant Conservatory",
+    "x": 42000,
+    "z": -27400
+  },
+  {
+    "id": "location:41",
+    "name": "Fern Hamlet",
+    "x": -52000,
+    "z": 35400
+  },
+  {
+    "id": "location:42",
+    "name": "Fern Market Hall",
+    "x": -48500,
+    "z": 35400
+  },
+  {
+    "id": "location:43",
+    "name": "Fern Rail Heritage Park",
+    "x": -45000,
+    "z": 35400
+  },
+  {
+    "id": "location:44",
+    "name": "Fern Solar Field",
+    "x": -41500,
+    "z": 35400
+  },
+  {
+    "id": "location:45",
+    "name": "Fern Open Air Theatre",
+    "x": -38434,
+    "z": 35917
+  },
+  {
+    "id": "location:46",
+    "name": "Fern Field Laboratory",
+    "x": -52000,
+    "z": 40600
+  },
+  {
+    "id": "location:47",
+    "name": "Fern Sculpture Garden",
+    "x": -48500,
+    "z": 40600
+  },
+  {
+    "id": "location:48",
+    "name": "Fern Community Farm",
+    "x": -45000,
+    "z": 40600
+  },
+  {
+    "id": "location:49",
+    "name": "Fern Clock Plaza",
+    "x": -41500,
+    "z": 40750
+  },
+  {
+    "id": "location:50",
+    "name": "Fern Plant Conservatory",
+    "x": -38000,
+    "z": 40600
+  },
+  {
+    "id": "location:51",
+    "name": "Silver Hamlet",
+    "x": 45000,
+    "z": 31400
+  },
+  {
+    "id": "location:52",
+    "name": "Silver Market Hall",
+    "x": 48500,
+    "z": 31400
+  },
+  {
+    "id": "location:53",
+    "name": "Silver Rail Heritage Park",
+    "x": 52000,
+    "z": 31400
+  },
+  {
+    "id": "location:54",
+    "name": "Silver Solar Field",
+    "x": 55500,
+    "z": 31400
+  },
+  {
+    "id": "location:55",
+    "name": "Silver Open Air Theatre",
+    "x": 59000,
+    "z": 31400
+  },
+  {
+    "id": "location:56",
+    "name": "Silver Field Laboratory",
+    "x": 45000,
+    "z": 36600
+  },
+  {
+    "id": "location:57",
+    "name": "Silver Sculpture Garden",
+    "x": 48500,
+    "z": 36600
+  },
+  {
+    "id": "location:58",
+    "name": "Silver Community Farm",
+    "x": 52000,
+    "z": 36600
+  },
+  {
+    "id": "location:59",
+    "name": "Silver Clock Plaza",
+    "x": 55500,
+    "z": 36600
+  },
+  {
+    "id": "location:60",
+    "name": "Silver Plant Conservatory",
+    "x": 59075,
+    "z": 36600
+  },
+  {
+    "id": "location:61",
+    "name": "Sunward Hamlet",
+    "x": 60057,
+    "z": -43461
+  },
+  {
+    "id": "location:62",
+    "name": "Sunward Market Hall",
+    "x": 63500,
+    "z": -43600
+  },
+  {
+    "id": "location:63",
+    "name": "Sunward Rail Heritage Park",
+    "x": 67000,
+    "z": -43600
+  },
+  {
+    "id": "location:64",
+    "name": "Sunward Solar Field",
+    "x": 70500,
+    "z": -43600
+  },
+  {
+    "id": "location:65",
+    "name": "Sunward Open Air Theatre",
+    "x": 74000,
+    "z": -43600
+  },
+  {
+    "id": "location:66",
+    "name": "Sunward Field Laboratory",
+    "x": 60000,
+    "z": -38400
+  },
+  {
+    "id": "location:67",
+    "name": "Sunward Sculpture Garden",
+    "x": 63500,
+    "z": -38400
+  },
+  {
+    "id": "location:68",
+    "name": "Sunward Community Farm",
+    "x": 67000,
+    "z": -38400
+  },
+  {
+    "id": "location:69",
+    "name": "Sunward Clock Plaza",
+    "x": 70916,
+    "z": -38572
+  },
+  {
+    "id": "location:70",
+    "name": "Sunward Plant Conservatory",
+    "x": 74000,
+    "z": -38400
+  }
+]

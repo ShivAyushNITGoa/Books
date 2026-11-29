@@ -1,0 +1,16 @@
+import {canTravel,canSail} from './terrain.js';
+// A collision-aware grid search. The route is a sequence of physical positions, not teleports.
+class Heap{constructor(){this.a=[];}push(v){const a=this.a;a.push(v);let i=a.length-1;while(i){const p=(i-1)>>1;if(a[p].f<=v.f)break;a[i]=a[p];i=p;}a[i]=v;}pop(){const a=this.a,first=a[0],last=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let c=i*2+1;if(c+1<a.length&&a[c+1].f<a[c].f)c++;if(a[c].f>=last.f)break;a[i]=a[c];i=c;}a[i]=last;}return first;}get length(){return this.a.length;}}
+export function colliderIndex(colliders,size=16){const buckets=new Map();for(const o of colliders){const ix=Math.floor(o.x/size),iz=Math.floor(o.z/size),key=`${ix},${iz}`;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(o);}return (x,z)=>{const out=[],ix=Math.floor(x/size),iz=Math.floor(z/size);for(let i=ix-1;i<=ix+1;i++)for(let j=iz-1;j<=iz+1;j++){const b=buckets.get(`${i},${j}`);if(b)out.push(...b);}return out;};}
+function findGridRoute(start,goal,clear,{step=4,maxNodes=180000}={}){if(!Number.isFinite(step)||step<=0||!Number.isInteger(maxNodes)||maxNodes<1)throw Error('Invalid navigation options.');if(!clear(start.x,start.z)||!clear(goal.x,goal.z))return null;
+ const segment=(a,b)=>{const len=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(1,Math.ceil(len/1.5));for(let i=1;i<=n;i++)if(!clear(a.x+(b.x-a.x)*i/n,a.z+(b.z-a.z)*i/n))return false;return true;};
+ function anchor(p){const bx=Math.round(p.x/step),bz=Math.round(p.z/step),candidates=[];for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){const q={x:(bx+dx)*step,z:(bz+dz)*step};candidates.push(q);}candidates.sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z));return candidates.find(q=>clear(q.x,q.z)&&segment(p,q));}
+ const a=anchor(start),b=anchor(goal);if(!a||!b)return null;const key=(x,z)=>`${x},${z}`,open=new Heap(),cost=new Map(),prev=new Map(),cache=new Map();const id=key(a.x,a.z),end=key(b.x,b.z);cost.set(id,0);open.push({x:a.x,z:a.z,g:0,f:Math.hypot(a.x-b.x,a.z-b.z)});let visits=0,found=false;
+ const pass=(x,z)=>{const k=key(x,z);if(!cache.has(k))cache.set(k,clear(x,z));return cache.get(k);};
+ while(open.length&&visits++<maxNodes){const n=open.pop(),nk=key(n.x,n.z);if(n.g!==cost.get(nk))continue;if(nk===end){found=true;break;}for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const xx=n.x+dx*step,zz=n.z+dz*step,k=key(xx,zz);if(!pass(xx,zz)||!segment(n,{x:xx,z:zz}))continue;const g=n.g+step*(dx&&dz?Math.SQRT2:1);if(g>=(cost.get(k)??Infinity))continue;cost.set(k,g);prev.set(k,nk);open.push({x:xx,z:zz,g,f:g+Math.hypot(xx-b.x,zz-b.z)});}}
+ if(!found)return null;const path=[];for(let k=end;k!==id;k=prev.get(k)){const [x,z]=k.split(',').map(Number);path.push({x,z});}path.push(a);path.reverse();path.push({x:goal.x,z:goal.z});return path;
+}
+export function routeDistance(start,path){let p=start,total=0;for(const q of path){total+=Math.hypot(q.x-p.x,q.z-p.z);p=q;}return total;}
+
+export function findWalkingRoute(start,goal,colliders=[],options){if(Math.hypot(goal.x-start.x,goal.z-start.z)>5000)return null;const near=colliderIndex(colliders);return findGridRoute(start,goal,(x,z)=>canTravel(x,z,near(x,z)),options);}
+export function findSailingRoute(start,goal,options={step:8,maxNodes:50000}){return findGridRoute(start,goal,canSail,options);}

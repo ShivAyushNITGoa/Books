@@ -1,0 +1,3 @@
+# Preserve upstream runtime files and notices exactly as distributed.
+assets/vendor/** -text -whitespace linguist-vendored=true
+assets/fonts/** -text -whitespace linguist-vendored=true
