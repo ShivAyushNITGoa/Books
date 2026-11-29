@@ -17,7 +17,7 @@ try{
   w.nancy.root.position.fromArray(s.position);w.nancy.root.rotation.set(0,p>=8&&p<17?.12*Math.sin(t*.12):0,p>=8&&p<32?.018*Math.sin(t*.7):-.06*s.sink*(1-s.recovery));
   w.nancy.upper.visible=s.burn<.985;w.nancy.upper.scale.y=Math.max(.01,1-ease((s.burn-.15)/.85)*.95);w.nancy.hullMaterial.color.set(C.wood).lerp(new THREE.Color(C.char),s.burn);w.nancy.guns.visible=p>=12&&p<=33;
   w.island.scale.setScalar(Math.max(.001,s.deposit));w.vegetation.scale.setScalar(Math.max(.001,ease((s.deposit-.6)/.4)));w.vegetation.visible=s.deposit>.6;
-  const digging=direction.phase(frame,58,61);
+  const digging=direction.phase(frame,59,61);
   for(const {mesh,base} of w.terrain){const v=mesh.geometry.attributes.position;for(let i=0;i<v.count;i++){const x=base[i*3],y=base[i*3+1],z=base[i*3+2];const notch=ease((-.14-x)/.3)*(1-ease((Math.abs(z)-.38)/.22));v.setY(i,mix(y,Math.min(y,-2.6),notch*digging));}v.needsUpdate=true;}
   w.excavation.visible=p>=59&&p<=62;w.discoveryBoat.root.visible=p>=58&&p<=60;
   const flight=((frame/30)*.6)%1;w.projectile.visible=p>=24&&p<=26;w.projectile.position.set(mix(-15,-23,flight),1+Math.sin(flight*Math.PI)*18,mix(65,-1,flight));
@@ -42,7 +42,7 @@ try{
   w.wake.visible=p>=8&&p<=16;w.wake.position.copy(w.nancy.root.position);w.waterMat.uniforms.time.value=t;
   // Transparent water stays physically present even when the camera submerges.
   w.waterMat.uniforms.opacity.value=s.camera.eye[1]<0?.25:.77;
-  w.details.update(s,t,direction.phase,frame);
+  w.details.update(s,t,direction.phase,frame);w.story.update(s,t,direction.phase,frame);
   camera.position.fromArray(s.camera.eye);camera.lookAt(new THREE.Vector3(...s.camera.aim));camera.updateMatrixWorld(true);w.scene.updateMatrixWorld(true);return s;
  }
  function caption(frame){
@@ -54,7 +54,7 @@ try{
  function paint(frame,composite=captureMode,native=false){pose(frame);const scale=captureMode||native||!software||vo.paused?1:.5;if(scale!==renderScale){renderer.setSize(540*scale,960*scale,false);renderScale=scale;}renderer.render(w.scene,camera);ctx.clearRect(0,0,540,960);if(composite)ctx.drawImage(renderer.domElement,0,0,540,960);caption(frame);}
  function draw(t,samples=1){if(!Number.isFinite(t)||t<0||t>=project.durationFrames/30||samples!==1)throw Error('Invalid frame time');paint(clamp(Math.floor(t*30+1e-4)));}
  function inspect(f){const s=pose(f),failures=[];let checks=0;w.scene.traverse(o=>{checks++;if(!o.matrixWorld.elements.every(Number.isFinite))failures.push('Nonfinite transform '+o.name);});if(s.recovery>0&&s.rigIntact)failures.push('Recovered vessel must remain a lower hull');return {frame:f,checks,failures,warnings:[],paragraph:s.paragraph,camera:s.camera,shipPosition:s.position,deposit:s.deposit,recovery:s.recovery,worldCount:1};}
- window.animations={version:1,style:project.style,duration:project.durationFrames/30,draw,inspect,snapshot(f){pose(f);const rows=[['frame',f],['camera',...camera.matrixWorld.elements]];w.root.traverse(o=>{if(o.isMesh)rows.push([o.name,...o.matrixWorld.elements,o.visible]);});return rows;},capture(t,samples=1){if(samples!==1)throw Error('one sample required');paint(clamp(Math.floor(t*30+1e-4)),true,true);const image=out.toDataURL('image/jpeg',.94);if(!captureMode)paint(currentFrame);return image;},cues(){return{dur:project.durationFrames/30,events:[],beds:[],music:{on:false}};},state(){return{frame:currentFrame,...currentState,softwareRenderer:software,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,details:w.details.stats};}};
+ window.animations={version:1,style:project.style,duration:project.durationFrames/30,draw,inspect,snapshot(f){pose(f);const rows=[['frame',f],['camera',...camera.matrixWorld.elements]];w.root.traverse(o=>{if(o.isMesh)rows.push([o.name,...o.matrixWorld.elements,o.visible]);});return rows;},capture(t,samples=1){if(samples!==1)throw Error('one sample required');paint(clamp(Math.floor(t*30+1e-4)),true,true);const image=out.toDataURL('image/jpeg',.94);if(!captureMode)paint(currentFrame);return image;},cues(){return{dur:project.durationFrames/30,events:[],beds:[],music:{on:false}};},state(){return{frame:currentFrame,...currentState,softwareRenderer:software,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,details:w.details.stats,story:w.story.stats};}};
  paint(0);window.animationsReady=true;
  if(captureMode){document.body.classList.add('capture');}else{
   const audioBytes=await(await fetch(audio.audioURL)).arrayBuffer();const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',audioBytes))].map(b=>b.toString(16).padStart(2,'0')).join('');if(digest!==audio.audioSHA256)throw Error('Narration bytes changed');vo.src=URL.createObjectURL(new Blob([audioBytes],{type:'audio/mpeg'}));vo.playbackRate=1;vo.volume=1;let raf=null;const play=document.getElementById('play'),seek=document.getElementById('seek'),clock=document.getElementById('clock'),message=document.getElementById('message');

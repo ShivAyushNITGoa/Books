@@ -1,0 +1,579 @@
+{
+  "revision": 3,
+  "fullScriptParagraphs": 71,
+  "newStagedStoryActions": 13,
+  "namedStageGroups": 15,
+  "paragraphTimingUnchanged": true,
+  "measuredWordAligned": false,
+  "geography": "Illustrative compressed Great Lakes locations, not surveyed adjacency or voyage distance.",
+  "beats": [
+    {
+      "paragraph": 1,
+      "startFrame": 0,
+      "endFrame": 131,
+      "narration": "A ship was attacked, burned, and sunk in a river.",
+      "action": "Hook: burning vessel, surviving hull and island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 2,
+      "startFrame": 131,
+      "endFrame": 211,
+      "narration": "For more than a century, nobody could see it.",
+      "action": "Hook: burning vessel, surviving hull and island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 3,
+      "startFrame": 211,
+      "endFrame": 311,
+      "narration": "But something strange happened while it was lying underwater…",
+      "action": "Hook: burning vessel, surviving hull and island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 4,
+      "startFrame": 311,
+      "endFrame": 401,
+      "narration": "The river slowly buried it beneath sand and mud.",
+      "action": "Hook: burning vessel, surviving hull and island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 5,
+      "startFrame": 401,
+      "endFrame": 511,
+      "narration": "And eventually, an island formed right over the wreck.",
+      "action": "Hook: burning vessel, surviving hull and island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 6,
+      "startFrame": 511,
+      "endFrame": 586,
+      "narration": "This isn't a fictional pirate story.",
+      "action": "Hook: burning vessel, surviving hull and island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 7,
+      "startFrame": 586,
+      "endFrame": 690,
+      "narration": "It's the story of a real ship called the Nancy.",
+      "action": "Hook: burning vessel, surviving hull and island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 8,
+      "startFrame": 690,
+      "endFrame": 784,
+      "narration": "Back in 1789, the Nancy was built in Detroit.",
+      "action": "Shipwrights at the fitting-out slipway",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 9,
+      "startFrame": 784,
+      "endFrame": 843,
+      "narration": "She wasn't originally a warship.",
+      "action": "Shipwrights at the fitting-out slipway",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 10,
+      "startFrame": 843,
+      "endFrame": 1060,
+      "narration": "She was a trading vessel, carrying supplies, clothing, tools, and other goods across the Great Lakes of North America.",
+      "action": "Carried cargo, gangway loading and trade voyage",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 11,
+      "startFrame": 1060,
+      "endFrame": 1235,
+      "narration": "For years, she travelled between remote trading posts, bringing supplies in and carrying valuable furs back.",
+      "action": "Carried cargo, gangway loading and trade voyage",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 12,
+      "startFrame": 1235,
+      "endFrame": 1355,
+      "narration": "But in 1812, war broke out between Britain and the United States.",
+      "action": "Wartime provisions and departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 13,
+      "startFrame": 1355,
+      "endFrame": 1473,
+      "narration": "And suddenly, an ordinary trading ship became extremely important.",
+      "action": "Wartime provisions and departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 14,
+      "startFrame": 1473,
+      "endFrame": 1651,
+      "narration": "The British began using the Nancy as a supply vessel, transporting food and military equipment to isolated forts.",
+      "action": "Wartime provisions and departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 15,
+      "startFrame": 1651,
+      "endFrame": 1813,
+      "narration": "By 1814, she was one of the last British vessels operating in the upper Great Lakes.",
+      "action": "Wartime provisions and departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 16,
+      "startFrame": 1813,
+      "endFrame": 1875,
+      "narration": "And the Americans knew it.",
+      "action": "Wartime provisions and departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 17,
+      "startFrame": 1875,
+      "endFrame": 2018,
+      "narration": "In August 1814, three American ships arrived near the mouth of the Nottawasaga River.",
+      "action": "American squadron established offshore",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 18,
+      "startFrame": 2018,
+      "endFrame": 2086,
+      "narration": "They were searching for the Nancy.",
+      "action": "Wood-gathering party and concealed upriver anchorage",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 19,
+      "startFrame": 2086,
+      "endFrame": 2278,
+      "narration": "But her commander, Lieutenant Miller Worsley, had hidden the ship several kilometres upriver, near a small wooden blockhouse.",
+      "action": "Wood-gathering party and concealed upriver anchorage",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 20,
+      "startFrame": 2278,
+      "endFrame": 2383,
+      "narration": "Unfortunately, the Americans eventually discovered her position.",
+      "action": "Wood-gathering party and concealed upriver anchorage",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 21,
+      "startFrame": 2383,
+      "endFrame": 2454,
+      "narration": "And they weren't arriving for a friendly visit.",
+      "action": "Wood-gathering party and concealed upriver anchorage",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 22,
+      "startFrame": 2454,
+      "endFrame": 2548,
+      "narration": "Three heavily armed ships brought hundreds of soldiers and overwhelming firepower.",
+      "action": "Defensive battery and bombardment",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 23,
+      "startFrame": 2548,
+      "endFrame": 2624,
+      "narration": "Worsley's force was dramatically outnumbered.",
+      "action": "Defensive battery and bombardment",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 24,
+      "startFrame": 2624,
+      "endFrame": 2703,
+      "narration": "For several hours, the defenders fought back.",
+      "action": "Defensive battery and bombardment",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 25,
+      "startFrame": 2703,
+      "endFrame": 2747,
+      "narration": "But the American bombardment continued.",
+      "action": "Defensive battery and bombardment",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 26,
+      "startFrame": 2747,
+      "endFrame": 2826,
+      "narration": "Then, a shell struck the British position.",
+      "action": "Defensive battery and bombardment",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 27,
+      "startFrame": 2826,
+      "endFrame": 2961,
+      "narration": "The blockhouse exploded into flames, and the fire spread to the Nancy.",
+      "action": "Fire reaches the schooner",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 28,
+      "startFrame": 2961,
+      "endFrame": 2995,
+      "narration": "The ship was burning.",
+      "action": "Fire reaches the schooner",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 29,
+      "startFrame": 2995,
+      "endFrame": 3058,
+      "narration": "And Worsley faced a terrible choice.",
+      "action": "Worsley held in a decision portrait",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 30,
+      "startFrame": 3058,
+      "endFrame": 3123,
+      "narration": "Let the Americans capture the Nancy…",
+      "action": "Worsley held in a decision portrait",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 31,
+      "startFrame": 3123,
+      "endFrame": 3159,
+      "narration": "Or destroy her himself.",
+      "action": "Worsley held in a decision portrait",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 32,
+      "startFrame": 3159,
+      "endFrame": 3245,
+      "narration": "He chose to destroy the ship.",
+      "action": "Worsley held in a decision portrait",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 33,
+      "startFrame": 3245,
+      "endFrame": 3363,
+      "narration": "The wooden schooner burned down to the waterline and sank into the river.",
+      "action": "Nancy settles beneath the water",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 34,
+      "startFrame": 3363,
+      "endFrame": 3407,
+      "narration": "The Americans had won the immediate battle.",
+      "action": "Nancy settles beneath the water",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 35,
+      "startFrame": 3407,
+      "endFrame": 3483,
+      "narration": "But they hadn't captured the Nancy.",
+      "action": "Forest retreat and rowing-boat departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 36,
+      "startFrame": 3483,
+      "endFrame": 3547,
+      "narration": "And they hadn't caught her surviving crew.",
+      "action": "Forest retreat and rowing-boat departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 37,
+      "startFrame": 3547,
+      "endFrame": 3653,
+      "narration": "Now here's where the story gets even stranger.",
+      "action": "Forest retreat and rowing-boat departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 38,
+      "startFrame": 3653,
+      "endFrame": 3735,
+      "narration": "Worsley and his surviving men escaped through the surrounding wilderness.",
+      "action": "Forest retreat and rowing-boat departure",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 39,
+      "startFrame": 3735,
+      "endFrame": 3837,
+      "narration": "Their destination was Fort Mackinac, hundreds of kilometres away.",
+      "action": "Oar-powered journey",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 40,
+      "startFrame": 3837,
+      "endFrame": 4013,
+      "narration": "They travelled by small boats, paddling and rowing across the waterways while American ships were still searching for them.",
+      "action": "Oar-powered journey",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 41,
+      "startFrame": 4013,
+      "endFrame": 4060,
+      "narration": "And they made it.",
+      "action": "Fort Mackinac landing and arrival",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 42,
+      "startFrame": 4060,
+      "endFrame": 4117,
+      "narration": "But Worsley wasn't finished.",
+      "action": "Fort Mackinac landing and arrival",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 43,
+      "startFrame": 4117,
+      "endFrame": 4298,
+      "narration": "A few days later, he led a surprise attack against the very American ships that had helped destroy his own vessel.",
+      "action": "Tigress approach, boarding ladder and surrender gesture",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 44,
+      "startFrame": 4298,
+      "endFrame": 4373,
+      "narration": "First, his men captured the Tigress.",
+      "action": "Tigress approach, boarding ladder and surrender gesture",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 45,
+      "startFrame": 4373,
+      "endFrame": 4456,
+      "narration": "Then they managed to seize the Scorpion as well.",
+      "action": "Scorpion boarding and two prizes",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 46,
+      "startFrame": 4456,
+      "endFrame": 4507,
+      "narration": "Two enemy ships.",
+      "action": "Scorpion boarding and two prizes",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 47,
+      "startFrame": 4507,
+      "endFrame": 4614,
+      "narration": "Captured by the crew of a ship that had already been destroyed.",
+      "action": "Scorpion boarding and two prizes",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 48,
+      "startFrame": 4614,
+      "endFrame": 4737,
+      "narration": "Meanwhile, back at the Nottawasaga River, the Nancy was disappearing.",
+      "action": "Charred timbers, currents and sediment accumulation",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 49,
+      "startFrame": 4737,
+      "endFrame": 4813,
+      "narration": "Her charred wooden hull lay beneath the water.",
+      "action": "Charred timbers, currents and sediment accumulation",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 50,
+      "startFrame": 4813,
+      "endFrame": 4889,
+      "narration": "The currents carried sand and silt around it.",
+      "action": "Charred timbers, currents and sediment accumulation",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 51,
+      "startFrame": 4889,
+      "endFrame": 4972,
+      "narration": "Year after year, more sediment accumulated.",
+      "action": "Charred timbers, currents and sediment accumulation",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 52,
+      "startFrame": 4972,
+      "endFrame": 5015,
+      "narration": "The wreck became buried.",
+      "action": "Charred timbers, currents and sediment accumulation",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 53,
+      "startFrame": 5015,
+      "endFrame": 5105,
+      "narration": "And gradually, an island formed above it.",
+      "action": "Island growth and passage of time",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 54,
+      "startFrame": 5105,
+      "endFrame": 5210,
+      "narration": "The ship had quite literally become part of the land.",
+      "action": "Island growth and passage of time",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 55,
+      "startFrame": 5210,
+      "endFrame": 5266,
+      "narration": "More than a century passed.",
+      "action": "Island growth and passage of time",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 56,
+      "startFrame": 5266,
+      "endFrame": 5310,
+      "narration": "The island remained.",
+      "action": "Island growth and passage of time",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 57,
+      "startFrame": 5310,
+      "endFrame": 5386,
+      "narration": "But the ship beneath it was almost forgotten.",
+      "action": "Island growth and passage of time",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 58,
+      "startFrame": 5386,
+      "endFrame": 5589,
+      "narration": "Then, in 1911, a local marine enthusiast named C. J. H. Snider located the remains beneath the water.",
+      "action": "Snider probing from a boat off the riverbank",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 59,
+      "startFrame": 5589,
+      "endFrame": 5748,
+      "narration": "Interest in the wreck grew, and in the 1920s, efforts began to uncover it.",
+      "action": "Archaeological uncovering and brushed timbers",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 60,
+      "startFrame": 5748,
+      "endFrame": 5805,
+      "narration": "In 1925, the remains were rediscovered.",
+      "action": "Archaeological uncovering and brushed timbers",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 61,
+      "startFrame": 5805,
+      "endFrame": 5967,
+      "narration": "And three years later, the historic wooden hull was raised and placed on the island.",
+      "action": "Supported vertical lift, traverse and lowering",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 62,
+      "startFrame": 5967,
+      "endFrame": 6158,
+      "narration": "On August 14, 1928, exactly 114 years after the battle, the Nancy Island Museum officially opened.",
+      "action": "1928 museum opening with period visitors",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 63,
+      "startFrame": 6158,
+      "endFrame": 6279,
+      "narration": "Today, the island is a historic site in Wasaga Beach, Ontario.",
+      "action": "Protected remains and conservation task",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 64,
+      "startFrame": 6279,
+      "endFrame": 6508,
+      "narration": "And the remains of the Nancy are preserved there, protected as a reminder of a remarkable chapter in the War of 1812.",
+      "action": "Protected remains and conservation task",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 65,
+      "startFrame": 6508,
+      "endFrame": 6576,
+      "narration": "A trading ship became a wartime supply vessel.",
+      "action": "Recap on the real conserved timbers, then pullback to the island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 66,
+      "startFrame": 6576,
+      "endFrame": 6629,
+      "narration": "It was burned in battle.",
+      "action": "Recap on the real conserved timbers, then pullback to the island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 67,
+      "startFrame": 6629,
+      "endFrame": 6681,
+      "narration": "Buried beneath a river.",
+      "action": "Recap on the real conserved timbers, then pullback to the island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 68,
+      "startFrame": 6681,
+      "endFrame": 6771,
+      "narration": "And an island slowly formed above it.",
+      "action": "Recap on the real conserved timbers, then pullback to the island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 69,
+      "startFrame": 6771,
+      "endFrame": 6886,
+      "narration": "Sometimes, a ship's final destination isn't the bottom of the ocean.",
+      "action": "Recap on the real conserved timbers, then pullback to the island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 70,
+      "startFrame": 6886,
+      "endFrame": 6913,
+      "narration": "Sometimes…",
+      "action": "Recap on the real conserved timbers, then pullback to the island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    },
+    {
+      "paragraph": 71,
+      "startFrame": 6913,
+      "endFrame": 6982,
+      "narration": "It's becoming part of the land itself.",
+      "action": "Recap on the real conserved timbers, then pullback to the island",
+      "camera": "One globally interpolated absolute-frame eye/attention track; no paragraph reset."
+    }
+  ]
+}

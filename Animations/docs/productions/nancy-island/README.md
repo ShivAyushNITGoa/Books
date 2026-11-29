@@ -1,6 +1,6 @@
 # The Ship That Became an Island
 
-Current **R02 detailed narrated 3D preview**, not an encoded video or approved production final. See [the detail revision](DEEP-DETAILS-R02.md).
+Current **R03 expanded-story and camera-directed 3D preview**, not an encoded video or approved production final. See [the current story/camera revision](STORY-AND-CAMERA-R03.md) and [the preceding detail pass](DEEP-DETAILS-R02.md).
 
 ## Creative implementation
 
@@ -65,3 +65,11 @@ Source binding: `491e171e9071948206a143100d4e341d955d6f609135a52b17795094923742c
 Eight project tests, 71 native image/inspection samples, nine pixel-deterministic seeks, all 71 paragraph seeks, and full audio-clock playback to the final frame passed. All 28 SFX cues were uniquely scheduled in the full playthrough, with zero active sources at end, zero browser errors and no mobile overflow. Toolkit checks also passed (110 JavaScript / 54 Python tests plus source, asset and research verification).
 
 Binding: `765511a0f66837d0aac282aad12cc50d66a50893e3b6b084835c3f0bba0849a2`. [Open R02](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-detail-r2).
+
+## R03 current result
+
+13 additional staged story actions across 15 named groups, within the exact original 71-paragraph narration and unchanged timeline. Ten project tests, all 6,982 geometric camera poses, 71 native image/inspection samples, 18 pixel-deterministic seeks, all 71 paragraph seeks and a full browser audio-clock playthrough passed. All 28 sound cues scheduled once in that playthrough; no active sources at end, no browser errors and no mobile overflow. Toolkit checks: 110 JavaScript and 54 Python tests, plus source/asset/research verification.
+
+Camera maximum angular step: 3.00685° → 1.31954°/frame; maximum eye step: 1.35458 → 1.08529 scene units/frame; total eye travel: 1119.78338 → 978.75180 scene units. These measurements do not imply human motion-comfort or full-pixel occlusion certification.
+
+Source binding: `fbb67cdeaed16d92ff8bbbb5667bd95cadd1ec5bea3b3f28f4783b4ef98adca5`. [Open R03](https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-story-r3). No new MP4 export.

@@ -1,5 +1,6 @@
 import {THREE,C,mat,group,mesh,box,ball,rod,barrel,crate,tree,person,batch,sail} from './geometry.js';
 import {detailShip,addDeepDetails} from './deep-details.js';
+import {addStoryScenes} from './story-scenes.js';
 export const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 export const mix=(a,b,u)=>a+(b-a)*u;
 function width(z){return 1.65*Math.pow(Math.max(0,1-Math.pow((z+.25)/6.5,2)),.55);}
@@ -55,11 +56,11 @@ export function createWorld(){
  const enemies=[];for(let i=0;i<3;i++){const e=schooner(root,{war:true});e.root.position.set(-15+i*16,0,65+i%2*15);e.root.rotation.y=Math.PI*.18;e.root.scale.setScalar(i===0?1.35:.95);enemies.push(e);}
  const boats=[];for(let i=0;i<4;i++)boats.push(rowboat(root,[i*2.7-4,0,23+i*3]));
  const island=group(root,[6,-.45,1]);const moundGeo=new THREE.SphereGeometry(1,40,20);const a=moundGeo.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i);a.setXYZ(i,x*(1+.06*Math.sin(z*9)),y,z*(1+.06*Math.cos(x*12)));}moundGeo.computeVertexNormals();mesh(island,moundGeo,C.sand).scale.set(12,2.2,16);const mound=island.children[0];const turf=mesh(island,new THREE.SphereGeometry(1,32,16),0x7e8963,[.6,.38,.3]);turf.scale.set(10.7,1.95,14.3);
- const vegetation=group(root,[6,1.4,1]);for(let i=0;i<20;i++){const an=i*2.4,r=2+(i%4)*1.6;tree(vegetation,Math.abs(Math.cos(an))*r,Math.sin(an)*r*1.35,.35+(i%3)*.12);}batch(vegetation);
+ const vegetation=group(root,[6,1.4,1]);for(let i=0;i<20;i++){const x=-1.5+(i%5)*1.5,z=-11.5-Math.floor(i/5)*.55;const treeRoot=tree(vegetation,x,z,.35+(i%3)*.12);const sand=-.45+2.2*Math.sqrt(Math.max(0,1-(x/12)**2-(z/16)**2)),grass=-.07+1.95*Math.sqrt(Math.max(0,1-((x-.6)/10.7)**2-((z-.3)/14.3)**2));treeRoot.position.y=Math.max(sand,grass)-1.4;}batch(vegetation);
  const shelter=group(root,[6,1.7,1]);for(const x of[-4.2,4.2])for(const z of[-8,-4,0,4,8])rod(shelter,0xddd8bf,[x,0,z],[x,6.4,z],.09);for(const z of[-8,-4,0,4,8]){rod(shelter,C.wood,[-4.8,6.3,z],[0,8.1,z],.1);rod(shelter,C.wood,[0,8.1,z],[4.8,6.3,z],.1);}const roofMat=new THREE.MeshStandardMaterial({color:0x7d908c,transparent:true,opacity:.32,side:THREE.DoubleSide,depthWrite:false});for(const side of[-1,1]){const r=box(shelter,roofMat,[side*2.3,7.2,0],[5,.08,18]);r.rotation.z=-side*.36;}
  for(const x of[-4.2,4.2]){box(shelter,C.wood,[x,.1,0],[1.25,.15,18]);for(let z=-7;z<=7;z+=2){rod(shelter,C.iron,[x,.1,z],[x,1.1,z],.035);rod(shelter,C.iron,[x,1.1,z],[x,1.1,z+2],.025);}}batch(shelter);
  const excavation=group(root);for(let i=0;i<6;i++){person(excavation,[-3+i*1.2,1.6,8],i%2?0x8d7960:0x626d6c).scale.setScalar(.9);crate(excavation,[-2+i*1.3,1.5,10],.6);}batch(excavation);
- const discoveryBoat=rowboat(root,[-3,0,5]);
+ const discoveryBoat=rowboat(root,[-7.3,0,5]);
  const projectile=ball(root,C.iron,[0,0,0],.17);
  const supports=group(root,[6,1.7,1]);for(let z=-4;z<=4;z+=2)box(supports,C.wood,[0,.17,z],[3.4,.3,.34]);batch(supports);
  const cradle=group(root);for(let z=-4;z<=4;z+=2){box(cradle,C.wood,[0,-1.5,z],[4,.25,.3]);for(const x of[-2,2])rod(cradle,C.rope,[x,-1.5,z],[x,5.5,z],.035);}const lifting=group(root,[6,1.7,1]);for(const z of[-5,5]){for(const x of[-4.5,4.5])rod(lifting,C.wood,[x,0,z],[0,9,z],.16);rod(lifting,C.wood,[-4.5,0,z],[4.5,0,z],.14);}rod(lifting,C.wood,[0,9,-5],[0,9,5],.2);batch(lifting);
@@ -70,5 +71,5 @@ export function createWorld(){
  const blockFire=group(root,[-23,1,-1]);for(let i=0;i<12;i++){const m=mesh(blockFire,new THREE.ConeGeometry(.5,2.4,5),new THREE.MeshBasicMaterial({color:i%2?0xdd7b31:0xd7a94f}),[Math.sin(i*2.4)*1.8,2.5,Math.cos(i*2.4)*1.8]);}
  const wake=group(root);for(let i=0;i<30;i++){const m=box(wake,new THREE.MeshBasicMaterial({color:0xc8d9cc,transparent:true,opacity:.25,depthWrite:false}),[Math.sin(i)*2,.1,-i*.5],[.08,.025,.7]);m.rotation.y=i*.27;}batch(wake);
  const terrain=[mound,turf].map(m=>({mesh:m,base:m.geometry.attributes.position.array.slice()}));
- const world={scene,root,sun,water,waterMat,terrain,blockFire,supports,excavation,discoveryBoat,projectile,nancy,enemies,boats,island,vegetation,shelter,cradle,lifting,fire,flames,smoke,silt,wake,block,defenders,bed};world.details=addDeepDetails(world);return world;
+ const world={scene,root,sun,water,waterMat,terrain,blockFire,supports,excavation,discoveryBoat,projectile,nancy,enemies,boats,island,vegetation,shelter,cradle,lifting,fire,flames,smoke,silt,wake,block,defenders,bed};world.details=addDeepDetails(world);world.story=addStoryScenes(world);return world;
 }

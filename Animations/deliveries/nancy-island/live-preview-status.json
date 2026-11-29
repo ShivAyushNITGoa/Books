@@ -1,8 +1,8 @@
 {
-  "kind": "nancy-island-deep-details-r02-narrated-preview",
+  "kind": "nancy-island-expanded-story-and-camera-r03-narrated-preview",
   "id": "nancy-island",
   "title": "THE SHIP THAT BECAME AN ISLAND",
-  "phase": "ready for review: R02 detail, native images, deterministic seeks and full browser narration checks passed",
+  "phase": "ready for review: expanded story actions, revised camera, native raster/seeking and full browser narration checks passed",
   "width": 540,
   "height": 960,
   "fps": 30,
@@ -17,28 +17,45 @@
   "humanListeningAccepted": false,
   "productionApproved": false,
   "measuredWordAligned": false,
-  "historicalTiming": "Final frame timing awaits actual narration; no estimated timecodes presented as measured.",
+  "historicalTiming": "Editorial paragraph/caption timing against the selected narration; not measured word alignment.",
   "previousProjectsModified": false,
   "durationSeconds": 232.73302083333334,
-  "sourceBinding": "765511a0f66837d0aac282aad12cc50d66a50893e3b6b084835c3f0bba0849a2",
+  "sourceBinding": "fbb67cdeaed16d92ff8bbbb5667bd95cadd1ec5bea3b3f28f4783b4ef98adca5",
   "scriptParagraphs": 71,
   "unspokenCues": 16,
   "sfxEvents": 28,
   "music": false,
-  "previewURL": "https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-detail-r2",
-  "sceneTestsPassed": 8,
+  "previewURL": "https://3342-ioqi76dt2s4hvxhrk0z1b.e2b.app/?film=nancy-story-r3",
+  "sceneTestsPassed": 10,
   "nativeSampleImages": 71,
-  "pixelDeterministicSeekChecks": 9,
+  "pixelDeterministicSeekChecks": 18,
   "fullNarrationBrowserPlaybackPassed": true,
   "allParagraphSeeks": 71,
   "scheduledSFXThisPlayback": 28,
   "reportSHA256": {
-    "preview-check.json": "2296bca5d1006cb31729a044a74b7ed5864be63dc686a6ff1d06208f55f6c9a3",
-    "player-check.json": "ade10fc4c9ec3adc74c84d9b59ade54c61f6bb07013bc8dfb9afcca6fa5445c9"
+    "preview-check.json": "4869193ddc0b9448e76069fe28559a95bda7b92dc917467185c1180954ffc119",
+    "player-check.json": "95ebf878ab28731901b1ec20f925f22e1024630e2d703f98c901dc96caaf491b",
+    "camera-audit.json": "d51d1b1a3fc2d968d1cc2d3c972422453435782a8f241a4171b58c16fcad39be"
   },
-  "visualRevision": 2,
+  "visualRevision": 3,
   "toolkitJavaScriptTestsPassed": 110,
   "toolkitPythonTestsPassed": 54,
   "detailZones": 11,
-  "boardingActors": 2
+  "boardingActors": 2,
+  "newStagedStoryActions": 13,
+  "namedStoryStageGroups": 15,
+  "allFrameCameraAuditPassed": true,
+  "cameraMotion": {
+    "maxAngularStepDegrees": 1.3195440311732416,
+    "maxEyeStep": 1.0852915959175247,
+    "totalEyeTravel": 978.7517968812814,
+    "minFocus": 5.457006099808308
+  },
+  "previousCameraMotion": {
+    "maxAngularStepDegrees": 3.0068467782059893,
+    "maxEyeStep": 1.3545820415033354,
+    "totalEyeTravel": 1119.7833760761537,
+    "minFocus": 4.012401480664361
+  },
+  "cameraComparisonCommit": "0e091d5"
 }
