@@ -1,4 +1,5 @@
 import {makeDetailScenes} from './story-2d-details.js';
+import {makeClarityScenes,horizonModel} from './story-2d-clarity.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -44,7 +45,8 @@ const sequences=[
  [117.55,122.89,'spiral','GAS SPIRALS INWARD','ARTISTIC FLOW · NOT A SIMULATION'],
  [122.89,129.26,'hazards','A HOSTILE NEIGHBORHOOD','ILLUSTRATIVE DISPLAY · NO TELEMETRY'],
  [129.26,138.1,'quiet','A QUIET SUPERMASSIVE HOLE','CONDITIONS VARY'],
- [138.1,143.39,'fall','APPROACHING THE HORIZON','IMAGINED EXTERIOR'],
+ [138.1,141.28,'fall','THE IMPORTANT MOMENT','IMAGINED EXTERIOR'],
+ [141.28,143.39,'horizonMap','APPROACHING THE HORIZON','CROSS-SECTION · SCHEMATIC'],
  [143.39,154.04,'boundary','THE EVENT HORIZON','CAUSAL SCHEMATIC'],
  [154.04,164.73,'crossing','NOT A SOLID SURFACE','DIAGRAM · NOT AN INTERIOR VIEW'],
  [164.73,171.96,'crossing','CROSSING A BOUNDARY','DIAGRAM · NOT A CAMERA VIEW'],
@@ -135,7 +137,27 @@ function traveller(x,y,s,t,angle=0,stretch=1){withTransform(x,y,s,angle,()=>{let
  let g=ctx.createLinearGradient(-30,-42,32,35);g.addColorStop(0,'#f4f3e9');g.addColorStop(1,'#879e9f');round(-29,-38,58,75,20,g,'#45606a');round(-13,-23,27,19,4,'#3e6271');round(-9,-19,8,5,1,palette.orange);round(2,-19,8,5,1,palette.blue);path([[-21,12],[20,12]],'#8b9da0',2);
  ellipse(0,-63,31,33,'#dce8e2','#5d777d',3);ellipse(0,-65,25,21,'#112735');let vg=ctx.createLinearGradient(-20,-78,15,-52);vg.addColorStop(0,'#5c9cad');vg.addColorStop(.5,'#182c3d');vg.addColorStop(1,'#101a29');ellipse(0,-65,24,19,vg);path([[-16,-73],[-5,-77],[7,-77]],'rgba(255,255,255,.45)',2);ellipse(-29,-61,4,8,palette.gold);ellipse(29,-61,4,8,palette.gold);
  });}
-function ship(x,y,s,t,angle=0){withTransform(x,y,s,angle,()=>{ctx.lineJoin='round';ctx.shadowColor='rgba(81,191,216,.35)';ctx.shadowBlur=16;ctx.fillStyle='#1a3545';ctx.strokeStyle='#9dbabf';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-110,0);ctx.lineTo(-42,-20);ctx.lineTo(-8,-35);ctx.lineTo(63,-23);ctx.lineTo(105,0);ctx.lineTo(63,23);ctx.lineTo(-8,35);ctx.lineTo(-42,20);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;round(-47,-15,83,30,12,'#718b8f');ellipse(22,0,23,13,'#17394c','#c0d6d5',2);path([[-73,-17],[-105,-32],[-34,-30]],'#d6a673',3);path([[-73,17],[-105,32],[-34,30]],'#d6a673',3);for(const side of [-1,1]){round(-75,side*28-7,48,14,6,'#2a4a5b','#9fb5b4');ellipse(-76,side*28,5,4,palette.blue);for(let i=0;i<5;i++)path([[-68+i*9,side*34],[-74+i*9,side*43]],'#d19b6b',2);}ellipse(-102,0,5,6,palette.blue);});}
+// One recognizable craft is reused in the exterior and explanatory cutaways.
+// Separate painted layers suggest thickness; proportions are art-directed.
+function ship(x,y,s,t,angle=0){withTransform(x,y,s,angle,()=>{
+ ctx.lineJoin='round';ctx.lineCap='round';
+ for(const side of [-1,1]){
+  ctx.fillStyle='#253f4c';ctx.strokeStyle='#91acb0';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(-67,side*13);ctx.lineTo(-91,side*42);ctx.lineTo(-26,side*37);ctx.lineTo(10,side*21);ctx.closePath();ctx.fill();ctx.stroke();
+  path([[-81,side*38],[-29,side*33],[0,side*19]],'#c9956e',2);
+  let engine=ctx.createLinearGradient(0,side*19,0,side*38);engine.addColorStop(0,'#8ca6a4');engine.addColorStop(1,'#253b4b');round(-96,side*29-9,62,18,8,engine,'#adc3bd');
+  ellipse(-96,side*29,7,7,'#142b3b','#81c9dc',1);ellipse(-97,side*29,3.4,3.4,'#8ee7f2');
+  for(let i=0;i<4;i++)path([[-82+i*10,side*23],[-82+i*10,side*34]],'#365868',1);
+ }
+ ctx.shadowColor='rgba(81,191,216,.25)';ctx.shadowBlur=11;let hull=ctx.createLinearGradient(0,-36,0,37);hull.addColorStop(0,'#b4c7c3');hull.addColorStop(.3,'#6e9196');hull.addColorStop(.54,'#365a6b');hull.addColorStop(1,'#182e40');
+ ctx.beginPath();ctx.moveTo(-103,0);ctx.quadraticCurveTo(-78,-18,-44,-23);ctx.lineTo(-9,-36);ctx.quadraticCurveTo(50,-37,80,-19);ctx.lineTo(113,0);ctx.quadraticCurveTo(85,21,55,28);ctx.lineTo(-12,36);ctx.lineTo(-50,21);ctx.closePath();ctx.fillStyle=hull;ctx.fill();ctx.strokeStyle='#bdd2cd';ctx.lineWidth=1.8;ctx.stroke();ctx.shadowBlur=0;
+ ctx.fillStyle='rgba(17,40,55,.72)';ctx.beginPath();ctx.moveTo(-76,4);ctx.lineTo(-36,18);ctx.lineTo(18,27);ctx.lineTo(73,15);ctx.lineTo(99,2);ctx.lineTo(54,9);ctx.lineTo(-35,9);ctx.closePath();ctx.fill();
+ path([[-88,-3],[-47,-16],[-8,-27],[54,-23],[91,-10]],'rgba(247,237,210,.72)',1.5);path([[-78,10],[-41,20],[-7,27],[47,23]],'#8eb0b2',1);
+ for(let i=0;i<5;i++){path([[-55+i*10,-12],[-51+i*10,-3]],'#31586a',1.2);ellipse(-55+i*9,13,1,1,'#dcb28b');}
+ round(-47,-8,33,15,4,'#284d5b','#89a9a9');for(let i=0;i<3;i++)round(-41+i*9,-5,5,4,1,i===1?'#dba477':'#a9d9dc');
+ let canopy=ctx.createLinearGradient(4,-17,39,15);canopy.addColorStop(0,'#97c9cb');canopy.addColorStop(.32,'#24556a');canopy.addColorStop(1,'#0a1b2a');ellipse(26,-2,27,16,canopy,'#d0dbcf',1.6);
+ ellipse(21,-4,4,4,'#b9d2ce');round(17,0,8,7,3,'#91aca8');path([[8,-10],[22,-14],[34,-12]],'rgba(255,255,255,.6)',1.2);
+ path([[61,-12],[80,-8],[96,0]],'#d6b38d',2);ellipse(101,0,2.5,2.5,Math.sin(t*2)>0?'#ffdb9f':'#cd8a60');
+ });}
 function star(x,y,r,color=palette.cream){ctx.save();ctx.translate(x,y);glow(0,0,r*4,color,.15);ctx.fillStyle=color;ctx.beginPath();for(let i=0;i<8;i++){let a=i*PI/4-PI/2,q=i%2?r*.23:r;ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q);}ctx.closePath();ctx.fill();ctx.restore();}
 function clock(x,y,r,t,rate=1,color=palette.blue){ctx.save();glow(x,y,r*1.7,color,.08);ellipse(x,y,r,r,'#102330',color,3);for(let i=0;i<12;i++){let a=i*TAU/12;path([[x+Math.sin(a)*r*.8,y-Math.cos(a)*r*.8],[x+Math.sin(a)*r*.91,y-Math.cos(a)*r*.91]],color,i%3?2:4);}let a=t*rate*TAU/60;path([[x,y],[x+Math.sin(a)*r*.64,y-Math.cos(a)*r*.64]],palette.gold,4);ellipse(x,y,5,5,palette.cream);ctx.restore();}
 function panel(x,y,w,h){round(x,y,w,h,10,'rgba(5,13,22,.74)','rgba(139,185,193,.35)');}
@@ -172,7 +194,8 @@ function exterior(scene,t,shot){
  if(scene==='departure')arrow(500,480,320,440,palette.blue,2);
 }
 const details=makeDetailScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,star,galaxy,observer,infoBits});
-function sceneDraw(scene,t,u,shot){if(details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const clarity=makeClarityScenes({ctx,palette,PI,TAU,mix,clamp,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,observer,infoBits});
+function sceneDraw(scene,t,u,shot){if(clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}
@@ -228,4 +251,4 @@ seek.oninput=()=>{audio.currentTime=Number(seek.value);draw(Number(seek.value));
 captionButton.onclick=()=>{captionsOn=!captionsOn;captionButton.textContent=`Captions: ${captionsOn?'on':'off'}`;captionButton.setAttribute('aria-pressed',String(captionsOn));draw(Number(seek.value));};
 scoreButton.onclick=async()=>{let t=audio.currentTime,wasPlaying=!audio.paused;audio.pause();scoreOn=!scoreOn;scoreButton.textContent=`Score: ${scoreOn?'on':'off'}`;scoreButton.setAttribute('aria-pressed',String(scoreOn));audio.src=scoreOn?'./exports/black-hole-voice-score.mp3?v=2d01':'./exports/narration-full.mp3?v=2d01';audio.currentTime=t;if(wasPlaying)try{await audio.play();}catch(e){console.error('Playback failed',e);}else draw(t);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});
-window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);
+window.story2dHorizonModel=horizonModel;window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);
