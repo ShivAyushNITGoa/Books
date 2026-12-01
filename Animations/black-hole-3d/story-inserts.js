@@ -32,10 +32,6 @@ export function makeStoryInserts(renderer) {
  // Conceptual lensing: curvature grid is a pedagogical graphic, not spacetime itself.
  const lens=active('lens');part(lens,orb,black,[0,0,0],[1.3,1.3,1.3]);let lr=part(lens,ring,gold,[0,0,.03],[1.38,1.38,1.38]);
  for(let j=-7;j<=7;j++)for(const axis of [0,1]){let pts=[];for(let k=-40;k<=40;k++){let u=k*.18,v=j*.42,r=Math.sqrt(u*u+v*v),bend=.85*Math.exp(-r*.65);pts.push(axis?[v,u,-bend]:[u,v,-bend]);}line(lens,pts,0x4f9bb6,.48);}
- // Gas close-up: seeded point clouds in a thick, rotating disk around a dark sphere.
- const disk=active('disk');part(disk,orb,black,[0,0,0],[1.05,1.05,1.05]);const dust=[],colors=[];for(let i=0;i<4200;i++){let r=1.4+5.4*Math.pow(seeded(i+100),1.4),a=i*2.399963,y=(seeded(i+500)-.5)*.24*(r/2);dust.push(r*Math.cos(a),y,r*Math.sin(a));let hot=1-(r-1.4)/5.4;colors.push(1,.26+.53*hot,.08+.55*hot);}const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dust,3));dg.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));const diskDust=new THREE.Points(dg,new THREE.PointsMaterial({vertexColors:true,size:.075,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));disk.add(diskDust);
- // Broken spiral streamers give the disk structure without claiming fluid accuracy.
- for(let j=0;j<42;j++){let pts=[];const phase=seeded(j+301)*Math.PI*2,r0=1.35+seeded(j+312)*3.9;for(let k=0;k<=90;k++){const a=phase+k*.042,r=r0+k*.012;pts.push([r*Math.cos(a),.015*(j%4-2),r*Math.sin(a)]);}line(disk,pts,j%3?0xff9960:0xffdbb1,.18+seeded(j+9)*.28);}
  // Horizon causal diagram: arrows indicate future directions qualitatively.
  const horizon=active('horizon');part(horizon,orb,black,[0,0,0],[1.6,1.6,1.6]);for(let j=0;j<3;j++){let h=part(horizon,ring,basic(0x7fc9e7,.8),[0,0,0],[1.65,1.65,1.65]);h.rotation.set(j===1?Math.PI/2:0,j===2?Math.PI/2:0,0);}
  for(let j=0;j<14;j++){let a=j*Math.PI*2/14,dir=new THREE.Vector3(-Math.cos(a),-Math.sin(a),0),origin=new THREE.Vector3(Math.cos(a)*3.5,Math.sin(a)*3.5,0);horizon.add(new THREE.ArrowHelper(dir,origin,1.1,0xe7ad78,.22,.13));}
@@ -43,19 +39,8 @@ export function makeStoryInserts(renderer) {
  const clocks=active('clocks');const hands=[];for(const x of [-2.5,2.5]){part(clocks,orb,dark,[x,0,0],[1.45,1.45,.16]);part(clocks,ring,glow,[x,0,.19],[1.35,1.35,1]);for(let j=0;j<12;j++){let a=j*Math.PI/6;part(clocks,orb,glow,[x+1.16*Math.sin(a),1.16*Math.cos(a),.2],[.045,.045,.035]);}const hand=new THREE.Group();hand.position.set(x,0,.23);clocks.add(hand);part(hand,box,gold,[0,.42,0],[.07,.84,.04]);hands.push(hand);}for(let j=0;j<7;j++)part(clocks,orb,basic(0xffbd83),[-1.15+j*.38,-2,0],[.05,.05,.05]);
  // Unknown interior: wireframe forms mark limits of the theory only.
  const theory=active('theory');for(let j=0;j<9;j++){const rr=1+j*.25;const h=part(theory,ring,basic(j%2?0x66a8d0:0xe4aa79,.6),[0,0,0],[rr,rr,rr]);h.rotation.set(j*.38,j*.47,j*.12);}const nodes=[];for(let i=0;i<90;i++){let a=seeded(i+2)*Math.PI*2,b=seeded(i+20)*Math.PI*2,r=2.5+seeded(i+9)*2;nodes.push(r*Math.cos(a)*Math.sin(b),r*Math.cos(b),r*Math.sin(a)*Math.sin(b));}let ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(nodes,3));theory.add(new THREE.Points(ng,new THREE.PointsMaterial({color:0x85cbe6,size:.08})));
- // Imagined galaxies, stars and a planetary silhouette: not future predictions.
- const future=active('future');for(const [cx,cy,s,seed] of [[-2.3,.3,1.2,1],[1.8,-.4,.95,2]]){let p=[],col=[];for(let i=0;i<1600;i++){let r=2.4*Math.sqrt(seeded(i+seed*100)),a=r*2.2+(i%3)*Math.PI*2/3+(seeded(i+seed*200)-.5)*.8;p.push(cx+s*r*Math.cos(a),cy+s*r*Math.sin(a)*.5,(seeded(i+500)-.5)*.25);col.push(1,.65+seeded(i+30)*.3,.45+seeded(i+30)*.5);}let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));future.add(new THREE.Points(geo,new THREE.PointsMaterial({size:.06,vertexColors:true,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false})));}part(future,orb,dark,[3,-2,1],[.55,.55,.55]);
  // Information and evaporation: abstract packets, not a pair-production model.
  const info=active('info');part(info,orb,black,[0,0,0],[1.3,1.3,1.3]);part(info,ring,gold,[0,0,.05],[1.4,1.4,1.4]);const bits=[];for(let i=0;i<70;i++){let a=i*2.399963,r=1.8+seeded(i+8)*2.8;bits.push(part(info,new THREE.OctahedronGeometry(.065),i%3?glow:gold,[r*Math.cos(a),r*Math.sin(a),.5*(seeded(i)-.5)]));}
- // Telescope and lensed shadow: the disk is a stylized model, not a photograph.
- const observation=active('observation');part(observation,orb,black,[2,1,-2],[1.1,1.1,1.1]);let obring=part(observation,ring,gold,[2,1,-1.9],[1.2,1.2,1.2]);for(let i=0;i<18;i++){let a=i*Math.PI*2/18;line(observation,[[-3,-1,0],[-3+1.3*Math.cos(a),-1+1.3*Math.sin(a),-.3],[-3+.5*Math.cos(a),-1+.5*Math.sin(a),1]],0x7195a7,.8);}part(observation,ring,metal,[-3,-1,-.3],[1.3,1.3,1.3]);part(observation,orb,glow,[-3,-1,1],[.18,.18,.18]);part(observation,box,metal,[-3,-2.2,0],[.22,2.3,.22]);
- // Thruster visualizes a failed escape attempt only as a narrative schematic;
- // an engine alone is not evidence of an actual trajectory across a horizon.
- const engine=active('engine');part(engine,box,metal,[0,0,0],[3,2.0,2.7]);
- const cylinder=new THREE.CylinderGeometry(1,1,1,32);
- for(const x of [-.85,.85]){let pod=part(engine,cylinder,dark,[x,0,1.3],[.54,2.8,.54]);pod.rotation.x=Math.PI/2;let rim=part(engine,ring,metal,[x,0,2.75],[.52,.52,.52]);let nozzle=part(engine,orb,glow,[x,0,2.8],[.32,.32,.08]);for(let j=0;j<10;j++){let a=j*Math.PI/5;part(engine,box,copper,[x+.5*Math.cos(a),.5*Math.sin(a),1.6],[.05,.05,1.5]);}}
- for(let i=0;i<55;i++){let x=i%2?-.85:.85,z=3+seeded(i+51)*2.4;part(engine,orb,basic(i%3?0x81c9ee:0xffc68a,.65),[x+(seeded(i)-.5)*.6,(seeded(i+7)-.5)*.6,z],[.03,.03,.1]);}
- const station=active('station');part(station,box,metal,[0,0,0],[2.4,1.5,1.6]);part(station,box,dark,[0,.85,0],[1.7,.25,1.2]);for(const x of [-1,1]){part(station,box,metal,[x*1.6,0,0],[1,.13,.2]);part(station,box,dark,[x*3.15,0,0],[2.2,.12,1.5]);for(let j=0;j<9;j++)part(station,box,glow,[x*(2.12+j*.25),.07,0],[.015,.015,1.45]);for(let j=0;j<4;j++)part(station,box,metal,[x*3.15,.08,-.6+j*.4],[2.15,.02,.02]);}part(station,ring,metal,[0,0,1.05],[.65,.65,.65]);part(station,orb,glow,[0,0,1.1],[.18,.18,.08]);for(let j=0;j<16;j++){let a=j*Math.PI/8;line(station,[[0,1.2,0],[.7*Math.cos(a),2+.18*Math.sin(a),.7*Math.sin(a)]],0x80b2ce,.65);}
  const masses=active('masses');for(const [x,r] of [[-2,.56],[2,1.15]]){part(masses,orb,black,[x,0,0],[r,r,r]);part(masses,ring,x<0?gold:glow,[x,0,.05],[r,r,r]);let len=x<0?1:.4;for(const sign of [-1,1])masses.add(new THREE.ArrowHelper(new THREE.Vector3(0,sign,0),new THREE.Vector3(x,sign*(r+.13),0),len,x<0?0xffb77b:0x83d4f0,.18,.1));}
  // Build out the original cutaways with hardware and layered detail.
  // Decorative instrument readouts are not telemetry.
@@ -66,9 +51,6 @@ export function makeStoryInserts(renderer) {
   for(let j=0;j<8;j++){part(cockpit,box,metal,[side*(3.5+j*.10),.6,-1],[.025,2.5,.025]);}
   let brace=part(cockpit,box,metal,[side*3.4,-.05,-1.05],[.12,3.2,.12]);brace.rotation.z=side*.65;
  }
- for(let j=0;j<10;j++){part(engine,box,dark,[-1.25+j*.28,.99,-.3],[.19,.03,1.95]);part(engine,box,copper,[-1.25+j*.28,-1.01,-.3],[.025,.03,2.1]);}
- for(const side of [-1,1]){for(let j=0;j<7;j++)part(engine,box,metal,[side*1.51,-.72+j*.24,-.45],[.03,.08,1.7]);for(let j=0;j<5;j++)part(engine,orb,glow,[side*1.53,-.65+j*.32,.7],[.035,.035,.035]);}
- for(const side of [-1,1]){for(let j=0;j<6;j++){part(station,box,copper,[side*.85,-.62+j*.24,.83],[.17,.025,.03]);}for(let j=0;j<5;j++)part(station,orb,glow,[side*(2.2+j*.45),.10,.68],[.035,.035,.035]);}
  // Additional story cutaways, separate conceptual stages. Their perspective and
  // animation are art-directed; none purport to simulate an interior viewpoint.
  const pale=basic(0xa6dbec), warmLine=basic(0xffbf8b), dimLine=basic(0x365f79,.55);
@@ -110,17 +92,12 @@ export function makeStoryInserts(renderer) {
 
  const cinematic=createCinematicScenes({active,part,line,seeded,box,orb,ring,metal,dark,copper,glow,gold,black});
  const shots=[
-  [0.2,7.5,'cockpit','FLIGHT DECK','An imagined spacecraft interior'],
-  [12,17.8,'choice','THE SENSIBLE CHOICE?','Hypothetical turnaway · stylized exterior miniature'],
+  [2.4,4.4,'cockpit','FLIGHT DECK','An imagined spacecraft interior'],
   [77,84,'lens','GRAVITATIONAL LENSING','Conceptual grid · not a literal spacetime surface'],
   [90,96,'raypaths','HOW LENSING REDIRECTS LIGHT','Conceptual paths · not a computed source–observer alignment'],
-  [111,119,'disk','ACCRETION FLOW','Stylized hot gas · not a fluid simulation'],
-  [122,128.5,'hazard','A HOSTILE NEIGHBORHOOD','Illustrative ship and hot flow · not a trajectory simulation'],
   [145,153,'horizon','EVENT HORIZON','Schematic boundary · arrows show example inward paths'],
   [168,176,'causal','FUTURE LIGHT DIRECTIONS','Schwarzschild radial light-cone schematic · not an interior view'],
-  [181,188,'engine','NO ENGINE CAN REVERSE THE CROSSING','Illustrative propulsion · no simulated horizon escape'],
   [198.5,205.8,'control','THE DISTANT OBSERVER','Imagined control room · displays are illustrative'],
-  [210,216,'station','THE DISTANT OBSERVER','A relay receives signals · schematic timing'],
   [216,225,'redshift','RECEIVED LIGHT REDSHIFTS','Schematic wave train · spacing and color are illustrative'],
   [229.8,235.6,'onboard','ON BOARD','A local clock ticks normally · illustrative instrument'],
   [236,243,'clocks','TWO PERSPECTIVES','Illustrative clocks · not computed rates'],
@@ -132,7 +109,6 @@ export function makeStoryInserts(renderer) {
   [415,423,'galaxies','AN IMAGINED COSMIC FUTURE','Galaxies and stars · not a prediction'],
   [435,443,'access','WHICH LIGHT CAN REACH YOU?','Illustrative paths · bright can arrive; dim stop short'],
   [465,474,'state','A QUESTION ABOUT INFORMATION','State pattern is symbolic · fate of information is not shown'],
-  [475.8,484,'falling','WHAT HAPPENS TO INFORMATION?','Symbolic state and craft · the outcome is not shown'],
   [486,494,'info','HAWKING RADIATION','Symbolic packets · not a spectrum or particle simulation'],
   [494,499,'evaporation','A BLACK HOLE CAN EVAPORATE','Isolated-hole thought experiment · time and scale exaggerated'],
   [499,505,'question','WHERE DOES THE INFORMATION GO?','Open question · radiation symbols are illustrative'],
@@ -143,14 +119,10 @@ export function makeStoryInserts(renderer) {
   cam.position.set(0,1,12);cam.lookAt(0,0,0);cam.fov=42;cinematic.configure(shot[2],t,u,cam);
   if(shot[2]==='cockpit'){cam.position.set(.25*Math.sin(u*1.8),1.3,5.2-u*.5);cam.lookAt(0,-.25,-2);cam.fov=55;}
   if(shot[2]==='lens'){cam.position.set(2.1-u,2,11-u);cam.lookAt(0,0,0);}
-  if(shot[2]==='disk'){cam.position.set(8-u*1.5,4.1-u,9-u);cam.lookAt(0,0,0);diskDust.rotation.y=t*.06;}
   if(shot[2]==='horizon'){cam.position.set(0,0,12-u);cam.lookAt(0,0,0);}
-  if(shot[2]==='engine'){cam.position.set(4-u,2,9-u);cam.lookAt(0,0,0);}
-  if(shot[2]==='station'){cam.position.set(5-u,3,12-u);cam.lookAt(0,0,0);station.rotation.y=u*.35;}
   if(shot[2]==='masses'){cam.position.set(0,0,14-u);cam.lookAt(0,0,0);}
   if(shot[2]==='clocks'){cam.position.set(0,0,14-u*.7);cam.lookAt(0,0,0);hands[0].rotation.z=-t*.28;hands[1].rotation.z=-t*.19;}
   if(shot[2]==='theory'){cam.position.set(4*Math.sin(u*.4),2,12-u);cam.lookAt(0,0,0);theory.rotation.set(u*.35,u*.45,0);}
-  if(shot[2]==='future'){cam.position.set(u*.6,.5,13-u);cam.lookAt(0,0,0);}
   if(shot[2]==='info'){cam.position.set(0,0,12-u);cam.lookAt(0,0,0);bits.forEach((b,i)=>{b.rotation.y=t*.5+i;b.scale.setScalar(.75+.25*Math.sin(t*2+i));});}
   if(shot[2]==='raypaths'){cam.position.set(1.2-u*.8,1.1,14-u*1.2);cam.lookAt(0,0,0);rayCurve.forEach(({points,packet},i)=>{const q=((u*1.3+i*.4)%1)*90,idx=Math.min(89,Math.floor(q));packet.position.fromArray(points[idx]).lerp(new THREE.Vector3(...points[idx+1]),q-idx);packet.position.z=.12;});}
   if(shot[2]==='causal'){cam.position.set(0,.4,14-u);cam.lookAt(0,0,0);}
@@ -160,7 +132,6 @@ export function makeStoryInserts(renderer) {
   if(shot[2]==='access'){cam.position.set(1-u,1,14-u);cam.lookAt(0,0,0);}
   if(shot[2]==='state'){cam.position.set(.8-u*.6,1,14-u);cam.lookAt(0,0,0);stateBits.forEach((p,i)=>p.rotation.set(t*.16+i,t*.11+i*.2,0));}
   if(shot[2]==='question'){cam.position.set(2-u,1,13-u);cam.lookAt(0,0,0);qbits.forEach((p,i)=>{p.rotation.set(t*.14+i,t*.12+i,0);p.scale.setScalar(.8+.2*Math.sin(t*2+i));});}
-  if(shot[2]==='observation'){cam.position.set(0,1,14-u);cam.lookAt(0,0,0);}
   cam.updateProjectionMatrix();cam.updateMatrixWorld();if(draw){renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,cam);}return shot;
  }
  return {render,find,shots,pose(t){const s=render(t,false);return s?{scene:s[2],position:cam.position.toArray(),rotation:cam.quaternion.toArray(),fov:cam.fov,story:cinematic.inspect(s[2])}:null;}};

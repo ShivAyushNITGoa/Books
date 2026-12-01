@@ -13,24 +13,6 @@ export function createCinematicScenes({active,part,line,seeded,box,orb,ring,meta
  const sprite=document.createElement('canvas');sprite.width=sprite.height=64;const ctx=sprite.getContext('2d');
  const radial=ctx.createRadialGradient(32,32,0,32,32,32);radial.addColorStop(0,'rgba(255,255,255,1)');radial.addColorStop(.18,'rgba(255,255,255,.8)');radial.addColorStop(.48,'rgba(255,255,255,.13)');radial.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=radial;ctx.fillRect(0,0,64,64);const pointMap=new THREE.CanvasTexture(sprite);
  function pointCloud(parent,positions,colors,size,opacity=.8){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));const obj=new THREE.Points(geo,new THREE.PointsMaterial({map:pointMap,vertexColors:true,size,transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending}));parent.add(obj);return obj;}
- // A consistent imagined exploration craft with engine pods, radiator panels,
- // antennae, thruster bells, surface panels, lights and docking details.
- function makeCraft(parent){const craft=new THREE.Group();parent.add(craft);
-  part(craft,orb,white,[0,0,0],[.64,.45,1.9]);part(craft,orb,graphite,[0,.25,-.94],[.47,.27,.78]);part(craft,orb,mat(0x0a2539),[0,.43,-1.02],[.34,.12,.48]);
-  part(craft,box,metal,[0,-.16,.65],[.88,.32,1.75]);
-  for(const side of [-1,1]){
-   part(craft,box,metal,[side*.9,-.05,.35],[1.05,.13,.4]);let pod=part(craft,cylinder,graphite,[side*1.48,-.08,.48],[.31,2.5,.31]);pod.rotation.x=Math.PI/2;
-   for(const z of [-.75,1.7]){let cap=part(craft,cylinder,metal,[side*1.48,-.08,z],[.36,.13,.36]);cap.rotation.x=Math.PI/2;}
-   part(craft,ring,white,[side*1.48,-.08,1.80],[.31,.31,.31]);part(craft,orb,instrument,[side*1.48,-.08,1.84],[.18,.18,.06]);
-   for(let j=0;j<16;j++){const z=-.8+j*.16;part(craft,box,copper,[side*1.48,.25,z],[.43,.025,.025]);part(craft,box,metal,[side*2.05,-.13,z],[.44,.02,.022]);}
-   for(let j=0;j<8;j++)part(craft,box,white,[side*(.23+j*.09),.32,.18],[.025,.025,1.4]);
-   part(craft,box,graphite,[side*2.05,-.17,.43],[.6,.06,1.45]);part(craft,box,white,[side*2.35,-.16,.43],[.05,.04,1.5]);
-   part(craft,orb,side<0?orange:instrument,[side*2.35,-.10,-.17],[.06,.06,.06]);
-  }
-  part(craft,ring,metal,[0,0,1.88],[.45,.45,.45]);part(craft,cylinder,metal,[0,.67,.25],[.025,.65,.025]);part(craft,orb,instrument,[0,1,.25],[.055,.055,.055]);
-  for(let j=0;j<12;j++){part(craft,box,white,[-.4+j*.073,.47,.3],[.025,.026,.65]);}
-  return craft;
- }
  // Unlensed black silhouette and gas particle set: a deliberately stylized
  // miniature, not the Schwarzschild ray-traced background or a measured disk.
  function miniatureHole(parent,position,scale=1){const assembly=new THREE.Group();assembly.position.set(...position);assembly.scale.setScalar(scale);parent.add(assembly);
@@ -39,10 +21,6 @@ export function createCinematicScenes({active,part,line,seeded,box,orb,ring,meta
   const dust=pointCloud(assembly,p,c,.18,.8);for(let i=0;i<20;i++){const pts=[];let start=seeded(i+982)*6.28,rad=1.4+seeded(i+971)*2.5;for(let j=0;j<90;j++){let a=start+j*.045,r=rad+j*.012;pts.push([r*Math.cos(a),.025,r*Math.sin(a)]);}line(assembly,pts,i%2?0xffbc85:0xff713d,.28);}
   return {assembly,dust};
  }
- // The hypothetical decision to turn away, cut to a ship and disk miniature.
- const choice=active('choice');const choiceHole=miniatureHole(choice,[2.9,.1,-5],.72),choiceCraft=makeCraft(choice);choiceCraft.position.set(-2,.15,1);choiceCraft.scale.setScalar(.75);
- // Close exterior pass for the dangerous hot gas, separate from the main ray model.
- const hazard=active('hazard');const hazardHole=miniatureHole(hazard,[.9,-1.4,-6],1.16),hazardCraft=makeCraft(hazard);hazardCraft.position.set(-1.1,.1,1.3);hazardCraft.scale.setScalar(.82);
  // A ground/station control environment: console, wall monitors, a chair and
  // an imagined operator. Screen graphics are staged, not observed telemetry.
  const control=active('control');const screen=mat(0x0b2637),screenLight=mat(0x61bfdc),screenWarm=mat(0xf4aa76);
@@ -75,10 +53,6 @@ export function createCinematicScenes({active,part,line,seeded,box,orb,ring,meta
  const evaporation=active('evaporation'),holeIcon=new THREE.Group();evaporation.add(holeIcon);part(holeIcon,orb,black,[0,0,0],[1.25,1.25,1.25]);part(holeIcon,ring,gold,[0,0,.08],[1.33,1.33,1.33]);
  const quanta=[];for(let i=0;i<72;i++){const p=part(evaporation,new THREE.OctahedronGeometry(.035+seeded(i+45)*.04),i%2?glow:gold,[0,0,0]);quanta.push(p);}
  for(let j=0;j<4;j++)part(evaporation,ring,mat(0x5f9fbc,.28),[0,0,-.2],[1.8+j*.5,1.8+j*.5,1.8+j*.5]);
- // Schematic physical object approaches a black-hole icon; no claim about the
- // fate or recovery of its information is encoded in the animation.
- const falling=active('falling');const fallHole=miniatureHole(falling,[2.8,0,-4],.62);const probe=makeCraft(falling);probe.scale.setScalar(.50);probe.position.set(-2.7,0,0);
- const grid=new THREE.Group();falling.add(grid);for(let i=0;i<32;i++){const x=-2.2+(i%8)*.22,y=.95-Math.floor(i/8)*.22;part(grid,new THREE.OctahedronGeometry(.045),i%4?glow:gold,[x,y,1]);}
  // Substantially richer imagined cosmic-future scene: two 3-D particle
  // galaxies and a lit foreground planet. Orbits, times and colors are artistic.
  const galaxies=active('galaxies'),galaxyGroups=[];
@@ -95,21 +69,16 @@ export function createCinematicScenes({active,part,line,seeded,box,orb,ring,meta
  for(let j=0;j<55;j++){let x=(seeded(j+200)-.5)*14,z=(seeded(j+500)-.5)*9;part(observatory,orb,ground,[x,-2.02,z],[.15+seeded(j)*.3,.04,.12]);}
  const skyHole=miniatureHole(observatory,[2.5,2.2,-8],.37);skyHole.assembly.rotation.x=.28;
  return {configure(id,t,u,cam){
-  if(id==='choice'){cam.position.set(2.6-u*.7,2.0,12-u*.9);cam.lookAt(.2,.1,-1);choiceCraft.position.x=-2-.8*u;choiceCraft.rotation.set(.02,-.3+u*Math.PI,-.05);choiceHole.dust.rotation.y=t*.05;}
-  if(id==='hazard'){cam.position.set(3-u*.9,2.2,9-u*.8);cam.lookAt(-.2,0,-1);hazardCraft.rotation.set(.12,-.35+u*.25,-.08);hazardHole.dust.rotation.y=t*.05;}
   if(id==='control'){cam.position.set(2-u*.5,1.05,7.8-u*.8);cam.lookAt(0,.5,-2.2);cam.fov=48;}
   if(id==='onboard'){cam.position.set(1.3-u*.5,.5,9-u*.7);cam.lookAt(0,.05,0);onboardHand.rotation.z=-t*Math.PI/30;}
   if(id==='strand'){cam.position.set(2.4-u,1,12-u);cam.lookAt(0,0,0);const k=THREE.MathUtils.smoothstep(u,0,1);figure.scale.set(.8-.1*k,1.12+.6*k,.8-.1*k);figure.rotation.y=.12+u*.25;}
   if(id==='evaporation'){cam.position.set(1-u*.7,.6,12-u);cam.lookAt(0,0,0);const radius=1-.55*THREE.MathUtils.smoothstep(u,0,1);holeIcon.scale.setScalar(radius);quanta.forEach((p,i)=>{const a=i*2.399963,q=(((u*1.1+i*.137)%1)+1)%1,r=.65+3.5*q;p.position.set(r*Math.cos(a),r*Math.sin(a),.25*Math.sin(i));p.scale.setScalar(Math.sin(Math.PI*q));});}
-  if(id==='falling'){cam.position.set(2-u*.6,1.4,13-u);cam.lookAt(0,0,-1);probe.position.x=-2.7+.65*u;probe.rotation.y=-.35+u*.2;fallHole.dust.rotation.y=t*.05;grid.position.x=.65*u;grid.rotation.y=.1*Math.sin(u*Math.PI);}
   if(id==='galaxies'){cam.position.set(1.5-u,1.1,14-u);cam.lookAt(0,0,0);galaxyGroups[0].position.x=-2+u*.55;galaxyGroups[1].position.x=2-u*.55;galaxyGroups[0].rotation.z=.2+u*.12;galaxyGroups[1].rotation.z=-.32-u*.12;planet.rotation.y=u*.3;cityLights.scale.setScalar(THREE.MathUtils.smoothstep(u,.15,.55));}
   if(id==='observatory'){cam.position.set(1.2-u*.6,1.1,10-u*.8);cam.lookAt(0,0,-2);skyHole.dust.rotation.y=t*.05;}
  },inspect(id){
-  if(id==='choice')return {shipX:choiceCraft.position.x,shipYaw:choiceCraft.rotation.y};
   if(id==='onboard')return {hand:onboardHand.rotation.z};
   if(id==='strand')return {stretch:figure.scale.y};
   if(id==='evaporation')return {iconRadius:holeIcon.scale.x};
-  if(id==='falling')return {shipX:probe.position.x,stateX:grid.position.x};
   if(id==='galaxies')return {separation:galaxyGroups[1].position.x-galaxyGroups[0].position.x};
   return null;
  }};
