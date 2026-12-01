@@ -1,0 +1,11 @@
+{
+  "duration": 581.4278541666666,
+  "sampleRate": 48000,
+  "channels": 2,
+  "voiceSha256": "3c8e636ed90cdc7fcbcf76182cea2685b7c3cdf21669d5f8c2229c3fe98b18d8",
+  "voiceGain": 0.95,
+  "peak": 0.7490363000328815,
+  "effects": 31,
+  "method": "original synthesized score; RMS-smoothed music-only duck; no narration retiming",
+  "listenReview": "not human listened"
+}

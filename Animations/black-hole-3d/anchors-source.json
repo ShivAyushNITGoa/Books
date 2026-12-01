@@ -4,6 +4,7 @@
     {"id":"lensing", "clip":"03", "offset":1.0, "phrase":"stars around it begin to look distorted"},
     {"id":"disk", "clip":"04", "offset":7.0, "phrase":"accretion disk"},
     {"id":"horizon", "clip":"05", "offset":4.46, "phrase":"event horizon"},
+    {"id":"crossing", "clip":"05", "offset":26.7, "phrase":"you might cross it"},
     {"id":"observer", "clip":"06", "offset":27.0, "phrase":"someone watching from far away"},
     {"id":"redshift", "clip":"06", "offset":40.97, "phrase":"light coming from your spaceship"},
     {"id":"personal_time", "clip":"07", "offset":5.5, "phrase":"from your own perspective"},

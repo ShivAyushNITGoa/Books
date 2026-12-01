@@ -1,0 +1,613 @@
+{
+  "method": "Editorial beats chosen using approximate PocketSphinx word onsets in the original clips; neither transcript nor timing has been reviewed by listening. Text is concise visual explanation, not closed captions.",
+  "beats": [
+    {
+      "clip": "01",
+      "offset": 0.1,
+      "text": "A VERY BAD SPACE TRIP",
+      "view": "ship",
+      "start": 0.1,
+      "end": 3.75
+    },
+    {
+      "clip": "01",
+      "offset": 3.75,
+      "text": "ALONE AMONG THE STARS",
+      "view": "wide",
+      "start": 3.75,
+      "end": 9.7
+    },
+    {
+      "clip": "01",
+      "offset": 9.7,
+      "text": "A BLACK HOLE",
+      "view": "horizon",
+      "start": 9.7,
+      "end": 12.2
+    },
+    {
+      "clip": "01",
+      "offset": 12.2,
+      "text": "THE SENSIBLE CHOICE? LEAVE",
+      "view": "ship",
+      "start": 12.2,
+      "end": 20.5
+    },
+    {
+      "clip": "01",
+      "offset": 20.5,
+      "text": "CURIOSITY WINS",
+      "view": "ship",
+      "start": 20.5,
+      "end": 25.4
+    },
+    {
+      "clip": "01",
+      "offset": 25.4,
+      "text": "NO SURFACE. JUST DARKNESS.",
+      "view": "horizon",
+      "start": 25.4,
+      "end": 34.909
+    },
+    {
+      "clip": "02",
+      "offset": 1.6,
+      "text": "NOT SIMPLY EMPTY SPACE",
+      "view": "horizon",
+      "start": 34.909,
+      "end": 38.939
+    },
+    {
+      "clip": "02",
+      "offset": 5.63,
+      "text": "GRAVITY TRAPS EVEN LIGHT",
+      "view": "horizon",
+      "start": 38.939,
+      "end": 43.909
+    },
+    {
+      "clip": "02",
+      "offset": 10.6,
+      "text": "A ONE-WAY DOOR",
+      "view": "wide",
+      "start": 43.909,
+      "end": 49.509
+    },
+    {
+      "clip": "02",
+      "offset": 16.2,
+      "text": "WHAT HAPPENS INSIDE?",
+      "view": "ship",
+      "start": 49.509,
+      "end": 52.829
+    },
+    {
+      "clip": "02",
+      "offset": 19.52,
+      "text": "SPAGHETTI? SLOWED TIME?",
+      "view": "ship",
+      "start": 52.829,
+      "end": 58.309
+    },
+    {
+      "clip": "02",
+      "offset": 25.0,
+      "text": "AND THE INSURANCE?",
+      "view": "ship",
+      "start": 58.309,
+      "end": 66.519
+    },
+    {
+      "clip": "03",
+      "offset": 3.5,
+      "text": "THE STARS BEGIN TO BEND",
+      "view": "lens",
+      "start": 66.519,
+      "end": 72.019
+    },
+    {
+      "clip": "03",
+      "offset": 9.0,
+      "text": "RINGS AND ARCS",
+      "view": "lens",
+      "start": 72.019,
+      "end": 80.919
+    },
+    {
+      "clip": "03",
+      "offset": 17.9,
+      "text": "NO GLASS. JUST GRAVITY.",
+      "view": "lens",
+      "start": 80.919,
+      "end": 88.819
+    },
+    {
+      "clip": "03",
+      "offset": 25.8,
+      "text": "GRAVITATIONAL LENSING",
+      "view": "lens",
+      "start": 88.819,
+      "end": 96.719
+    },
+    {
+      "clip": "03",
+      "offset": 33.7,
+      "text": "A COSMIC FUNHOUSE MIRROR",
+      "view": "lens",
+      "start": 96.719,
+      "end": 108.6519
+    },
+    {
+      "clip": "04",
+      "offset": 2.2,
+      "text": "SUPERHEATED GAS",
+      "view": "disk",
+      "start": 108.6519,
+      "end": 112.9519
+    },
+    {
+      "clip": "04",
+      "offset": 6.5,
+      "text": "THE ACCRETION DISK",
+      "view": "disk",
+      "start": 112.9519,
+      "end": 118.9519
+    },
+    {
+      "clip": "04",
+      "offset": 12.5,
+      "text": "BRIGHT. VIOLENT. VERY HOT.",
+      "view": "disk",
+      "start": 118.9519,
+      "end": 129.2519
+    },
+    {
+      "clip": "04",
+      "offset": 22.8,
+      "text": "OUR EXAMPLE: A QUIET SUPERMASSIVE HOLE",
+      "view": "wide",
+      "start": 129.2519,
+      "end": 142.1079
+    },
+    {
+      "clip": "05",
+      "offset": 4.1,
+      "text": "THE EVENT HORIZON",
+      "view": "horizon",
+      "start": 142.1079,
+      "end": 147.6079
+    },
+    {
+      "clip": "05",
+      "offset": 9.6,
+      "text": "NO LIGHT. NO MATTER. NO ESCAPE.",
+      "view": "horizon",
+      "start": 147.6079,
+      "end": 154.0079
+    },
+    {
+      "clip": "05",
+      "offset": 16.0,
+      "text": "A BOUNDARY, NOT A SURFACE",
+      "view": "horizon",
+      "start": 154.0079,
+      "end": 164.7079
+    },
+    {
+      "clip": "05",
+      "offset": 26.7,
+      "text": "CROSSING NEED NOT FEEL SPECIAL",
+      "view": "ship",
+      "start": 164.7079,
+      "end": 169.3079
+    },
+    {
+      "clip": "05",
+      "offset": 31.3,
+      "text": "EVERY FUTURE PATH LEADS DEEPER",
+      "view": "horizon",
+      "start": 169.3079,
+      "end": 176.2234
+    },
+    {
+      "clip": "06",
+      "offset": 0.1,
+      "text": "NO ENGINE CAN GET YOU OUT",
+      "view": "ship",
+      "start": 176.2234,
+      "end": 191.9234
+    },
+    {
+      "clip": "06",
+      "offset": 15.8,
+      "text": "THE EXIT IS NO LONGER IN YOUR FUTURE",
+      "view": "horizon",
+      "start": 191.9234,
+      "end": 200.5234
+    },
+    {
+      "clip": "06",
+      "offset": 24.4,
+      "text": "A DISTANT OBSERVER",
+      "view": "observer",
+      "start": 200.5234,
+      "end": 212.0234
+    },
+    {
+      "clip": "06",
+      "offset": 35.9,
+      "text": "SIGNALS ARRIVE LATER",
+      "view": "observer",
+      "start": 212.0234,
+      "end": 217.0234
+    },
+    {
+      "clip": "06",
+      "offset": 40.9,
+      "text": "LIGHT REDSHIFTS AND FADES",
+      "view": "observer",
+      "start": 217.0234,
+      "end": 225.264
+    },
+    {
+      "clip": "07",
+      "offset": 0.1,
+      "text": "FROM FAR AWAY: YOU FADE",
+      "view": "observer",
+      "start": 225.264,
+      "end": 231.864
+    },
+    {
+      "clip": "07",
+      "offset": 6.7,
+      "text": "ON BOARD: YOUR CLOCK TICKS",
+      "view": "clock",
+      "start": 231.864,
+      "end": 242.364
+    },
+    {
+      "clip": "07",
+      "offset": 17.2,
+      "text": "CROSSING TAKES FINITE PROPER TIME",
+      "view": "clock",
+      "start": 242.364,
+      "end": 248.264
+    },
+    {
+      "clip": "07",
+      "offset": 23.1,
+      "text": "GENERAL RELATIVITY",
+      "view": "wide",
+      "start": 248.264,
+      "end": 258.364
+    },
+    {
+      "clip": "07",
+      "offset": 33.2,
+      "text": "NOT AN UNLIMITED VIEW OF THE FUTURE",
+      "view": "wide",
+      "start": 258.364,
+      "end": 274.6208
+    },
+    {
+      "clip": "08",
+      "offset": 3.4,
+      "text": "GRAVITY PULLS UNEVENLY",
+      "view": "tidal",
+      "start": 274.6208,
+      "end": 285.2208
+    },
+    {
+      "clip": "08",
+      "offset": 14.0,
+      "text": "TIDAL FORCE",
+      "view": "tidal",
+      "start": 285.2208,
+      "end": 289.5108
+    },
+    {
+      "clip": "08",
+      "offset": 18.29,
+      "text": "STRETCHED LENGTHWISE",
+      "view": "tidal",
+      "start": 289.5108,
+      "end": 295.2208
+    },
+    {
+      "clip": "08",
+      "offset": 24.0,
+      "text": "SQUEEZED SIDEWAYS",
+      "view": "tidal",
+      "start": 295.2208,
+      "end": 302.9908
+    },
+    {
+      "clip": "08",
+      "offset": 31.77,
+      "text": "SPAGHETTIFICATION",
+      "view": "tidal",
+      "start": 302.9908,
+      "end": 317.6885
+    },
+    {
+      "clip": "09",
+      "offset": 3.0,
+      "text": "SMALLER HOLE: STRONGER TIDES AT THE HORIZON",
+      "view": "compare",
+      "start": 317.6885,
+      "end": 324.1885
+    },
+    {
+      "clip": "09",
+      "offset": 9.5,
+      "text": "SUPERMASSIVE HOLE: WEAKER TIDES AT THE HORIZON",
+      "view": "compare",
+      "start": 324.1885,
+      "end": 333.9885
+    },
+    {
+      "clip": "09",
+      "offset": 19.3,
+      "text": "STILL NO WAY BACK",
+      "view": "horizon",
+      "start": 333.9885,
+      "end": 345.3885
+    },
+    {
+      "clip": "09",
+      "offset": 30.7,
+      "text": "DEEPER INSIDE: THE MAP ENDS",
+      "view": "concept",
+      "start": 345.3885,
+      "end": 357.3685
+    },
+    {
+      "clip": "09",
+      "offset": 42.68,
+      "text": "CLASSICAL GENERAL RELATIVITY: SINGULARITY",
+      "view": "concept",
+      "start": 357.3685,
+      "end": 358.7555
+    },
+    {
+      "clip": "10",
+      "offset": 0.1,
+      "text": "THE EQUATIONS BREAK DOWN",
+      "view": "concept",
+      "start": 358.7555,
+      "end": 369.0555
+    },
+    {
+      "clip": "10",
+      "offset": 10.4,
+      "text": "THE DEEPEST INTERIOR IS UNKNOWN",
+      "view": "concept",
+      "start": 369.0555,
+      "end": 380.1555
+    },
+    {
+      "clip": "10",
+      "offset": 21.5,
+      "text": "A THEORY OF QUANTUM GRAVITY IS NEEDED",
+      "view": "concept",
+      "start": 380.1555,
+      "end": 392.2555
+    },
+    {
+      "clip": "10",
+      "offset": 33.6,
+      "text": "WE DON'T KNOW YET",
+      "view": "concept",
+      "start": 392.2555,
+      "end": 404.8472
+    },
+    {
+      "clip": "11",
+      "offset": 0.1,
+      "text": "CAN YOU SEE THE ENTIRE FUTURE?",
+      "view": "future",
+      "start": 404.8472,
+      "end": 416.4472
+    },
+    {
+      "clip": "11",
+      "offset": 11.7,
+      "text": "STARS. GALAXIES. CIVILIZATIONS.",
+      "view": "future",
+      "start": 416.4472,
+      "end": 424.8472
+    },
+    {
+      "clip": "11",
+      "offset": 20.1,
+      "text": "IT'S NOT THAT SIMPLE",
+      "view": "future",
+      "start": 424.8472,
+      "end": 427.6143
+    },
+    {
+      "clip": "12",
+      "offset": 0.1,
+      "text": "NO GUARANTEED COSMIC FAST-FORWARD",
+      "view": "future",
+      "start": 427.6143,
+      "end": 434.0143
+    },
+    {
+      "clip": "12",
+      "offset": 6.5,
+      "text": "WHAT CAN THE LIGHT REACH?",
+      "view": "future",
+      "start": 434.0143,
+      "end": 449.0143
+    },
+    {
+      "clip": "12",
+      "offset": 21.5,
+      "text": "SOME MYSTERIES REMAIN UNSOLVED",
+      "view": "wide",
+      "start": 449.0143,
+      "end": 461.6119
+    },
+    {
+      "clip": "13",
+      "offset": 3.9,
+      "text": "THE INFORMATION PARADOX",
+      "view": "information",
+      "start": 461.6119,
+      "end": 466.3119
+    },
+    {
+      "clip": "13",
+      "offset": 8.6,
+      "text": "QUANTUM INFORMATION",
+      "view": "information",
+      "start": 466.3119,
+      "end": 475.6119
+    },
+    {
+      "clip": "13",
+      "offset": 17.9,
+      "text": "WHAT HAPPENS TO INFORMATION?",
+      "view": "information",
+      "start": 475.6119,
+      "end": 484.4119
+    },
+    {
+      "clip": "13",
+      "offset": 26.7,
+      "text": "STEPHEN HAWKING",
+      "view": "radiation",
+      "start": 484.4119,
+      "end": 489.3919
+    },
+    {
+      "clip": "13",
+      "offset": 31.68,
+      "text": "HAWKING RADIATION",
+      "view": "radiation",
+      "start": 489.3919,
+      "end": 491.2119
+    },
+    {
+      "clip": "13",
+      "offset": 33.5,
+      "text": "EVAPORATION: AN ENORMOUS TIMESCALE",
+      "view": "radiation",
+      "start": 491.2119,
+      "end": 496.2758
+    },
+    {
+      "clip": "14",
+      "offset": 0.1,
+      "text": "DOES INFORMATION VANISH?",
+      "view": "information",
+      "start": 496.2758,
+      "end": 502.7758
+    },
+    {
+      "clip": "14",
+      "offset": 6.6,
+      "text": "OR IS IT ENCODED IN RADIATION?",
+      "view": "radiation",
+      "start": 502.7758,
+      "end": 508.4758
+    },
+    {
+      "clip": "14",
+      "offset": 12.3,
+      "text": "A DEEP OPEN QUESTION",
+      "view": "concept",
+      "start": 508.4758,
+      "end": 514.6758
+    },
+    {
+      "clip": "14",
+      "offset": 18.5,
+      "text": "THE UNIVERSE STILL HAS SECRETS",
+      "view": "wide",
+      "start": 514.6758,
+      "end": 524.0469
+    },
+    {
+      "clip": "15",
+      "offset": 0.1,
+      "text": "FALLING INTO A BLACK HOLE",
+      "view": "wide",
+      "start": 524.0469,
+      "end": 527.3469
+    },
+    {
+      "clip": "15",
+      "offset": 3.4,
+      "text": "DISTORTED LIGHT",
+      "view": "lens",
+      "start": 527.3469,
+      "end": 531.2469
+    },
+    {
+      "clip": "15",
+      "offset": 7.3,
+      "text": "A BOUNDARY WITH NO EXIT",
+      "view": "horizon",
+      "start": 531.2469,
+      "end": 534.8469
+    },
+    {
+      "clip": "15",
+      "offset": 10.9,
+      "text": "TIME DEPENDS ON THE OBSERVER",
+      "view": "clock",
+      "start": 534.8469,
+      "end": 539.8469
+    },
+    {
+      "clip": "15",
+      "offset": 15.9,
+      "text": "TIDAL FORCES STRETCH",
+      "view": "tidal",
+      "start": 539.8469,
+      "end": 543.9469
+    },
+    {
+      "clip": "15",
+      "offset": 20.0,
+      "text": "THE LIMIT OF OUR PHYSICS",
+      "view": "concept",
+      "start": 543.9469,
+      "end": 553.1469
+    },
+    {
+      "clip": "15",
+      "offset": 29.2,
+      "text": "MUCH REMAINS UNKNOWN",
+      "view": "wide",
+      "start": 553.1469,
+      "end": 563.0469
+    },
+    {
+      "clip": "15",
+      "offset": 39.1,
+      "text": "THE HORIZON HIDES A MYSTERY",
+      "view": "horizon",
+      "start": 563.0469,
+      "end": 573.5469
+    },
+    {
+      "clip": "15",
+      "offset": 49.6,
+      "text": "YOU DON'T HAVE TO INVESTIGATE IT",
+      "view": "wide",
+      "start": 573.5469,
+      "end": 578.0469
+    },
+    {
+      "clip": "15",
+      "offset": 54.1,
+      "text": "100% NO-RETURN POLICY",
+      "view": "wide",
+      "start": 578.0469,
+      "end": 581.427854
+    }
+  ]
+}
