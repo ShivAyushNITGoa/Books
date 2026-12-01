@@ -307,62 +307,142 @@
     {
       "start": 0.2,
       "end": 7.5,
-      "scene": "Imagined flight deck"
+      "id": "cockpit",
+      "scene": "FLIGHT DECK",
+      "limitation": "An imagined spacecraft interior"
     },
     {
-      "start": 77,
-      "end": 84,
-      "scene": "Conceptual lensing grid"
+      "start": 77.0,
+      "end": 84.0,
+      "id": "lens",
+      "scene": "GRAVITATIONAL LENSING",
+      "limitation": "Conceptual grid \u00b7 not a literal spacetime surface"
     },
     {
-      "start": 111,
-      "end": 119,
-      "scene": "Stylized accretion flow"
+      "start": 90.0,
+      "end": 96.0,
+      "id": "raypaths",
+      "scene": "HOW LENSING REDIRECTS LIGHT",
+      "limitation": "Conceptual paths \u00b7 not a computed source\u2013observer alignment"
     },
     {
-      "start": 145,
-      "end": 153,
-      "scene": "Horizon boundary schematic"
+      "start": 111.0,
+      "end": 119.0,
+      "id": "disk",
+      "scene": "ACCRETION FLOW",
+      "limitation": "Stylized hot gas \u00b7 not a fluid simulation"
     },
     {
-      "start": 181,
-      "end": 188,
-      "scene": "Illustrative propulsion"
+      "start": 145.0,
+      "end": 153.0,
+      "id": "horizon",
+      "scene": "EVENT HORIZON",
+      "limitation": "Schematic boundary \u00b7 arrows show example inward paths"
     },
     {
-      "start": 210,
-      "end": 216,
-      "scene": "Distant observer relay"
+      "start": 168.0,
+      "end": 176.0,
+      "id": "causal",
+      "scene": "FUTURE LIGHT DIRECTIONS",
+      "limitation": "Schwarzschild radial light-cone schematic \u00b7 not an interior view"
     },
     {
-      "start": 236,
-      "end": 243,
-      "scene": "Clock comparison"
+      "start": 181.0,
+      "end": 188.0,
+      "id": "engine",
+      "scene": "NO ENGINE CAN REVERSE THE CROSSING",
+      "limitation": "Illustrative propulsion \u00b7 no simulated horizon escape"
     },
     {
-      "start": 320,
-      "end": 327,
-      "scene": "Mass and tides comparison"
+      "start": 210.0,
+      "end": 216.0,
+      "id": "station",
+      "scene": "THE DISTANT OBSERVER",
+      "limitation": "A relay receives signals \u00b7 schematic timing"
     },
     {
-      "start": 377,
-      "end": 385,
-      "scene": "Limits of theory"
+      "start": 216.0,
+      "end": 225.0,
+      "id": "redshift",
+      "scene": "RECEIVED LIGHT REDSHIFTS",
+      "limitation": "Schematic wave train \u00b7 spacing and color are illustrative"
     },
     {
-      "start": 415,
-      "end": 423,
-      "scene": "Imagined galaxy future"
+      "start": 236.0,
+      "end": 243.0,
+      "id": "clocks",
+      "scene": "TWO PERSPECTIVES",
+      "limitation": "Illustrative clocks \u00b7 not computed rates"
     },
     {
-      "start": 486,
-      "end": 494,
-      "scene": "Symbolic Hawking radiation"
+      "start": 290.0,
+      "end": 299.0,
+      "id": "tidal",
+      "scene": "TIDAL STRETCHING",
+      "limitation": "Schematic deformation \u00b7 not a biomechanical simulation"
     },
     {
-      "start": 556,
-      "end": 563,
-      "scene": "Telescope and simulated shadow"
+      "start": 320.0,
+      "end": 327.0,
+      "id": "masses",
+      "scene": "BLACK HOLE SIZE & TIDES",
+      "limitation": "Comparison is schematic \u00b7 horizon tidal scale depends on mass"
+    },
+    {
+      "start": 359.0,
+      "end": 368.0,
+      "id": "singular",
+      "scene": "THE CLASSICAL LIMIT",
+      "limitation": "Abstract mathematical motif \u00b7 not an observed interior"
+    },
+    {
+      "start": 377.0,
+      "end": 385.0,
+      "id": "theory",
+      "scene": "THEORY AT ITS LIMIT",
+      "limitation": "Abstract model \u00b7 the deepest interior is unknown"
+    },
+    {
+      "start": 415.0,
+      "end": 423.0,
+      "id": "future",
+      "scene": "AN IMAGINED COSMIC FUTURE",
+      "limitation": "Galaxies and stars \u00b7 not a prediction"
+    },
+    {
+      "start": 435.0,
+      "end": 443.0,
+      "id": "access",
+      "scene": "WHICH LIGHT CAN REACH YOU?",
+      "limitation": "Illustrative paths \u00b7 bright can arrive; dim stop short"
+    },
+    {
+      "start": 465.0,
+      "end": 474.0,
+      "id": "state",
+      "scene": "A QUESTION ABOUT INFORMATION",
+      "limitation": "State pattern is symbolic \u00b7 fate of information is not shown"
+    },
+    {
+      "start": 486.0,
+      "end": 494.0,
+      "id": "info",
+      "scene": "HAWKING RADIATION",
+      "limitation": "Symbolic packets \u00b7 not a spectrum or particle simulation"
+    },
+    {
+      "start": 499.0,
+      "end": 505.0,
+      "id": "question",
+      "scene": "WHERE DOES THE INFORMATION GO?",
+      "limitation": "Open question \u00b7 radiation symbols are illustrative"
+    },
+    {
+      "start": 556.0,
+      "end": 563.0,
+      "id": "observation",
+      "scene": "OBSERVATION & THEORY",
+      "limitation": "Stylized telescope and simulated shadow \u00b7 not a photograph"
     }
   ]
 }
