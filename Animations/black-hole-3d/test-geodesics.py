@@ -36,3 +36,11 @@ assert radial_null_speed(1., True)==0
 assert radial_null_speed(.8, True)<0
 assert all(radial_null_speed(r, False)<0 for r in (.8,1.,1.5))
 print('Schematic radial null directions: outside, horizon, inside passed.')
+# In geometric units, the Schwarzschild horizon is r_s=2M and the magnitude
+# of radial tidal acceleration per unit separation is 2M/r³. Thus at the
+# horizon and for a fixed body length the strength scales as M**-2.
+def horizon_radial_tide(mass):
+    radius=2*mass
+    return 2*mass/radius**3
+assert math.isclose(horizon_radial_tide(1)/horizon_radial_tide(10),100)
+print('Schwarzschild horizon tidal scaling: M^-2 passed (fixed separation).')

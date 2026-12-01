@@ -1,0 +1,126 @@
+{
+  "status": "Editorial timing based on unverified speech recognition; not captions or manually approved sync.",
+  "duration": 360,
+  "sequences": [
+    {
+      "start": 0,
+      "end": 8.8,
+      "narrative": "Peaceful space, ship working",
+      "visual": "Close exterior ship and stars; hole revealed as the camera turns."
+    },
+    {
+      "start": 8.8,
+      "end": 21,
+      "narrative": "A black hole; the sensible response would be to leave",
+      "visual": "Hole reveal followed by a smooth side pass of the ship."
+    },
+    {
+      "start": 21,
+      "end": 33.3,
+      "narrative": "Curiosity and the dark silhouette",
+      "visual": "Chase composition; labeled disk-dimmed shadow study."
+    },
+    {
+      "start": 33.3,
+      "end": 52,
+      "narrative": "Gravity traps light; what happens inside?",
+      "visual": "Ship, black-hole exterior and a second closer pass."
+    },
+    {
+      "start": 52,
+      "end": 63,
+      "narrative": "Stretching, time and other questions",
+      "visual": "Brief question titles over the continuous exterior scene."
+    },
+    {
+      "start": 63,
+      "end": 106.45,
+      "narrative": "Stars bend into arcs: gravitational lensing",
+      "visual": "Close background-star and shadow study; disk intentionally dimmed and labeled."
+    },
+    {
+      "start": 106.45,
+      "end": 138.01,
+      "narrative": "Superheated gas and an accretion disk",
+      "visual": "Disk brightness returns; an oblique fly-by with the ship."
+    },
+    {
+      "start": 138.01,
+      "end": 157,
+      "narrative": "The event horizon is not a solid surface",
+      "visual": "Ship and exterior model; explicitly distinguish shadow from horizon."
+    },
+    {
+      "start": 157,
+      "end": 196,
+      "narrative": "Crossing and the impossibility of escape",
+      "visual": "Labeled causal light-path schematic; no literal exterior crossing simulation."
+    },
+    {
+      "start": 196,
+      "end": 207,
+      "narrative": "A distant observer sees something different",
+      "visual": "Continuous camera move away from the ship toward the relay."
+    },
+    {
+      "start": 207,
+      "end": 229,
+      "narrative": "Remote signals delay, redden and fade",
+      "visual": "Distant relay, symbolic signal path and widening arrival intervals; not to scale."
+    },
+    {
+      "start": 229,
+      "end": 247,
+      "narrative": "The falling observer's own clock ticks normally",
+      "visual": "Continuous return toward the craft and an illustrative onboard-time dial."
+    },
+    {
+      "start": 247,
+      "end": 260,
+      "narrative": "Both perspectives; gravity and relative time",
+      "visual": "Qualitative comparison of received signal timing and onboard clock."
+    },
+    {
+      "start": 260,
+      "end": 271.22,
+      "narrative": "You cannot see the entire future of the universe",
+      "visual": "Ship in the continuous exterior world, with a short explanatory note."
+    },
+    {
+      "start": 271.22,
+      "end": 289.51,
+      "narrative": "Different parts of the body feel different gravitational pull",
+      "visual": "A labeled three-dimensional astronaut diagram shows radial tidal stretching and sideways compression."
+    },
+    {
+      "start": 289.51,
+      "end": 314.69,
+      "narrative": "Stretch lengthwise while squeezed sideways",
+      "visual": "The schematic figure deforms gradually and holds the tidal illustration; not a literal interior view."
+    },
+    {
+      "start": 314.69,
+      "end": 324.2,
+      "narrative": "A smaller black hole can have lethal tidal forces before the horizon",
+      "visual": "A labeled 3D mass comparison appears next to the ship; stronger relative tides for the smaller icon."
+    },
+    {
+      "start": 324.2,
+      "end": 343.7,
+      "narrative": "Supermassive holes can have weaker tides at the horizon, but crossing is not escape",
+      "visual": "The comparison emphasizes the larger icon and the inverse mass-squared horizon scaling."
+    },
+    {
+      "start": 343.7,
+      "end": 357.37,
+      "narrative": "Deeper inside, classical predictions become uncertain",
+      "visual": "Continuous exterior composition is overlaid with a labeled abstract coordinate motif, not an interior view."
+    },
+    {
+      "start": 357.37,
+      "end": 360,
+      "narrative": "Classical theory predicts a singularity",
+      "visual": "The theory limit is labeled; quantum-gravity behavior remains uncertain."
+    }
+  ]
+}
