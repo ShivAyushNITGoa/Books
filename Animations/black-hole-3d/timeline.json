@@ -1,67 +1,112 @@
 {
   "sampleRate": 48000,
-  "duration": 404.747167,
+  "duration": 581.427854,
   "clips": [
     {
       "clip": "01",
       "start": 0.0,
       "end": 33.309042,
-      "duration": 33.309042
+      "duration": 33.309042,
+      "sha256": "bbf9fa168015fe3114dababb19a15a04a9d1471c636c721e7867b7bc191b9738"
     },
     {
       "clip": "02",
       "start": 33.309042,
       "end": 63.018979,
-      "duration": 29.709937
+      "duration": 29.709937,
+      "sha256": "7c0fcfff101a6942bc536daec1fb75f22a70d20048040495b941ce0094577e20"
     },
     {
       "clip": "03",
       "start": 63.018979,
       "end": 106.451917,
-      "duration": 43.432938
+      "duration": 43.432938,
+      "sha256": "54a0bfc970ba96febd9cef01e4684ec32532963f3bac775ab86ced9630f5d2fc"
     },
     {
       "clip": "04",
       "start": 106.451917,
       "end": 138.007854,
-      "duration": 31.555937
+      "duration": 31.555937,
+      "sha256": "14de63a910aa56752bf354eaab808fd3434a981edc5a27e34f7999eba158770f"
     },
     {
       "clip": "05",
       "start": 138.007854,
       "end": 176.123417,
-      "duration": 38.115563
+      "duration": 38.115563,
+      "sha256": "f5fa92aec5014f5a7afa8962924906db57314195848ddfbfe336779133daca2b"
     },
     {
       "clip": "06",
       "start": 176.123417,
       "end": 225.163979,
-      "duration": 49.040563
+      "duration": 49.040563,
+      "sha256": "c736e21f48f773eeb8911b9cb1bbf960593f51db695b56683bd9700aad9d0916"
     },
     {
       "clip": "07",
       "start": 225.163979,
       "end": 271.220771,
-      "duration": 46.056792
+      "duration": 46.056792,
+      "sha256": "859331cd166cf41eb764d8eca369569d42d65700497acab7b056a4ce6696f580"
     },
     {
       "clip": "08",
       "start": 271.220771,
       "end": 314.688542,
-      "duration": 43.467771
+      "duration": 43.467771,
+      "sha256": "d348981a3ba757a7e53edea62220131d1befa9630a32b87265c53dd448599666"
     },
     {
       "clip": "09",
       "start": 314.688542,
       "end": 358.655542,
-      "duration": 43.967
+      "duration": 43.967,
+      "sha256": "4ffff87f34c27bf17bdb2b43094fc0c896a59189944d7e99abaea6835e3e3556"
     },
     {
       "clip": "10",
       "start": 358.655542,
       "end": 404.747167,
-      "duration": 46.091625
+      "duration": 46.091625,
+      "sha256": "f4711a8df6ac6bd40d7bd674780fea5fb530032a4fe2a0596c90e6c5e9c36b92"
+    },
+    {
+      "clip": "11",
+      "start": 404.747167,
+      "end": 427.514333,
+      "duration": 22.767167,
+      "sha256": "2b9d9ade7eeeae06b3fa87f589ae01a66bb84809035153e8398db6cc456b9dd2"
+    },
+    {
+      "clip": "12",
+      "start": 427.514333,
+      "end": 457.711896,
+      "duration": 30.197563,
+      "sha256": "2b9126e8d07eac1615e45776d87d4f4dbdef85c464790945c3498bca9721df74"
+    },
+    {
+      "clip": "13",
+      "start": 457.711896,
+      "end": 496.175771,
+      "duration": 38.463875,
+      "sha256": "1818fb9e76d538cfddf0ffa341e761cbd90bed0d791f4ee0962c58d8f57cf03c"
+    },
+    {
+      "clip": "14",
+      "start": 496.175771,
+      "end": 523.946854,
+      "duration": 27.771083,
+      "sha256": "2cb1f1dc7dd27f0fb0b91d50e61b6aeece93a00b89a6a1892a8d5b25639faa87"
+    },
+    {
+      "clip": "15",
+      "start": 523.946854,
+      "end": 581.427854,
+      "duration": 57.481,
+      "sha256": "b7ae3b41c7a5f9586b5e19c152dbbcc21a3d3683a464d711faf2369cd487862f"
     }
   ],
-  "status": "batch 1; remaining script not yet voiced"
+  "status": "full script voiced; audio still needs human listening review"
 }

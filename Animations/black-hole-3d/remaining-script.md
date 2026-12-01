@@ -1,6 +1,6 @@
-# Remaining narration — chapters 6–7 and ending
+# Second-batch narration — chapters 6–7 and ending
 
-The first batch ends with “the universe's least welcoming hole.” The following user-supplied text has not yet been voiced. Do not speak the bracketed chapter headings unless requested.
+The first batch ends with “the universe's least welcoming hole.” The following user-supplied text was voiced as clips 11–15. The chapter headings were not spoken.
 
 ## CHAPTER 6 — CAN YOU SEE THE FUTURE?
 

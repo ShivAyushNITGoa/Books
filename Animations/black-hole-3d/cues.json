@@ -1,0 +1,89 @@
+{
+  "method": "Selected approximate PocketSphinx 5.0.4 word/phrase onsets in original generated voice clips; not listened to or manually corrected. Clip timestamps project onto decoded concatenated audio clock. Recognition and MP3 playback may drift.",
+  "anchors": {
+    "lensing": {
+      "time": 64.019,
+      "clip": "03",
+      "offset": 1.0,
+      "phrase": "stars around it begin to look distorted"
+    },
+    "disk": {
+      "time": 113.452,
+      "clip": "04",
+      "offset": 7.0,
+      "phrase": "accretion disk"
+    },
+    "horizon": {
+      "time": 142.468,
+      "clip": "05",
+      "offset": 4.46,
+      "phrase": "event horizon"
+    },
+    "observer": {
+      "time": 203.123,
+      "clip": "06",
+      "offset": 27.0,
+      "phrase": "someone watching from far away"
+    },
+    "redshift": {
+      "time": 217.093,
+      "clip": "06",
+      "offset": 40.97,
+      "phrase": "light coming from your spaceship"
+    },
+    "personal_time": {
+      "time": 230.664,
+      "clip": "07",
+      "offset": 5.5,
+      "phrase": "from your own perspective"
+    },
+    "tidal": {
+      "time": 275.621,
+      "clip": "08",
+      "offset": 4.4,
+      "phrase": "gravity doesn't pull equally"
+    },
+    "stretch": {
+      "time": 289.511,
+      "clip": "08",
+      "offset": 18.29,
+      "phrase": "stretch you"
+    },
+    "singularity": {
+      "time": 357.369,
+      "clip": "09",
+      "offset": 42.68,
+      "phrase": "singularity"
+    },
+    "future": {
+      "time": 411.377,
+      "clip": "11",
+      "offset": 6.63,
+      "phrase": "future of the universe"
+    },
+    "light_reach": {
+      "time": 439.444,
+      "clip": "12",
+      "offset": 11.93,
+      "phrase": "light that can reach you"
+    },
+    "information": {
+      "time": 462.872,
+      "clip": "13",
+      "offset": 5.16,
+      "phrase": "information paradox"
+    },
+    "radiation": {
+      "time": 489.392,
+      "clip": "13",
+      "offset": 31.68,
+      "phrase": "Hawking radiation"
+    },
+    "uncertainty": {
+      "time": 501.106,
+      "clip": "14",
+      "offset": 4.93,
+      "phrase": "information vanish"
+    }
+  }
+}

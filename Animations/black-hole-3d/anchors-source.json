@@ -1,0 +1,19 @@
+{
+  "method": "Selected approximate PocketSphinx 5.0.4 word/phrase onsets in original generated voice clips; not listened to or manually corrected. Clip timestamps project onto decoded concatenated audio clock. Recognition and MP3 playback may drift.",
+  "anchors": [
+    {"id":"lensing", "clip":"03", "offset":1.0, "phrase":"stars around it begin to look distorted"},
+    {"id":"disk", "clip":"04", "offset":7.0, "phrase":"accretion disk"},
+    {"id":"horizon", "clip":"05", "offset":4.46, "phrase":"event horizon"},
+    {"id":"observer", "clip":"06", "offset":27.0, "phrase":"someone watching from far away"},
+    {"id":"redshift", "clip":"06", "offset":40.97, "phrase":"light coming from your spaceship"},
+    {"id":"personal_time", "clip":"07", "offset":5.5, "phrase":"from your own perspective"},
+    {"id":"tidal", "clip":"08", "offset":4.4, "phrase":"gravity doesn't pull equally"},
+    {"id":"stretch", "clip":"08", "offset":18.29, "phrase":"stretch you"},
+    {"id":"singularity", "clip":"09", "offset":42.68, "phrase":"singularity"},
+    {"id":"future", "clip":"11", "offset":6.63, "phrase":"future of the universe"},
+    {"id":"light_reach", "clip":"12", "offset":11.93, "phrase":"light that can reach you"},
+    {"id":"information", "clip":"13", "offset":5.16, "phrase":"information paradox"},
+    {"id":"radiation", "clip":"13", "offset":31.68, "phrase":"Hawking radiation"},
+    {"id":"uncertainty", "clip":"14", "offset":4.93, "phrase":"information vanish"}
+  ]
+}
