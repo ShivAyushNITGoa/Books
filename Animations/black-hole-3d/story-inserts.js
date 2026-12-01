@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {createCinematicScenes} from './cinematic-scenes.js';
+import {createStoryVignettes} from './story-vignettes.js';
 
 // Illustrative, independent cutaways: these are not additional geodesic or
 // hydrodynamic simulations. The exterior ray-traced scene remains separate.
@@ -91,12 +92,21 @@ export function makeStoryInserts(renderer) {
  const question=active('question');floorGrid(question,-2.8);part(question,orb,black,[0,0,0],[1.1,1.1,1.1]);part(question,ring,gold,[0,0,.1],[1.18,1.18,1.18]);const qbits=[];for(let i=0;i<120;i++){let a=i*2.399963,r=1.55+seeded(i+912)*2.2;let p=part(question,new THREE.OctahedronGeometry(.045+seeded(i)*.035),i%3?glow:gold,[r*Math.cos(a),r*Math.sin(a),.5*(seeded(i+17)-.5)]);qbits.push(p);}for(let r=1.7;r<3.8;r+=.7)part(question,ring,dimLine,[0,0,-.2],[r,r,r]);
 
  const cinematic=createCinematicScenes({active,part,line,seeded,box,orb,ring,metal,dark,copper,glow,gold,black});
+ const vignettes=createStoryVignettes({active,part,line,seeded,box,orb,ring,metal,dark,glow,gold,black});
  const shots=[
   [2.4,4.4,'cockpit','FLIGHT DECK','An imagined spacecraft interior'],
+  [43.1,46.7,'oneway','ONE-WAY BOUNDARY','Schematic analogy · arrows are not computed light paths'],
+  [52.7,54.3,'tidal','COULD YOU BE STRETCHED?','Preview of tidal forces · not a biomechanical simulation'],
+  [54.5,56.2,'clocks','WOULD TIME SLOW DOWN?','Two viewpoints · timing is illustrative'],
+  [56.4,58.1,'galaxies','COULD YOU SEE THE FUTURE?','Imagined possibility · not a prediction'],
+  [68.8,71.6,'raypaths','BENDING LIGHT','Schematic paths · not calculated source positions'],
   [77,84,'lens','GRAVITATIONAL LENSING','Conceptual grid · not a literal spacetime surface'],
   [90,96,'raypaths','HOW LENSING REDIRECTS LIGHT','Conceptual paths · not a computed source–observer alignment'],
+  [113.9,119.8,'gasflow','HOT GAS IN MOTION','Stylized flow · not a fluid or temperature simulation'],
   [145,153,'horizon','EVENT HORIZON','Schematic boundary · arrows show example inward paths'],
+  [153.6,159.3,'boundary','A BOUNDARY, NOT A WALL','Schematic crossing · not a physical interior view'],
   [168,176,'causal','FUTURE LIGHT DIRECTIONS','Schwarzschild radial light-cone schematic · not an interior view'],
+  [191.8,197.2,'futurepaths','NO FUTURE PATH LEADS OUT','Radial causal schematic · arrows are illustrative'],
   [198.5,205.8,'control','THE DISTANT OBSERVER','Imagined control room · displays are illustrative'],
   [216,225,'redshift','RECEIVED LIGHT REDSHIFTS','Schematic wave train · spacing and color are illustrative'],
   [229.8,235.6,'onboard','ON BOARD','A local clock ticks normally · illustrative instrument'],
@@ -104,6 +114,7 @@ export function makeStoryInserts(renderer) {
   [290,299,'tidal','TIDAL STRETCHING','Schematic deformation · not a biomechanical simulation'],
   [300,307,'strand','SPAGHETTIFICATION','Stylized deformation · not an interior view or biomechanics'],
   [320,327,'masses','BLACK HOLE SIZE & TIDES','Comparison is schematic · horizon tidal scale depends on mass'],
+  [341.2,345.1,'elevator','THE ELEVATOR ANALOGY','A metaphor · not a physical black-hole interior'],
   [359,368,'singular','THE CLASSICAL LIMIT','Abstract mathematical motif · not an observed interior'],
   [377,385,'theory','THEORY AT ITS LIMIT','Abstract model · the deepest interior is unknown'],
   [415,423,'galaxies','AN IMAGINED COSMIC FUTURE','Galaxies and stars · not a prediction'],
@@ -116,7 +127,7 @@ export function makeStoryInserts(renderer) {
  ];
  function find(t){return shots.find(s=>t>=s[0]&&t<s[1]);}
  function render(t,draw=true){let shot=find(t);if(!shot)return null;for(const g of Object.values(groups))g.visible=false;const g=groups[shot[2]];g.visible=true;const u=(t-shot[0])/(shot[1]-shot[0]);
-  cam.position.set(0,1,12);cam.lookAt(0,0,0);cam.fov=42;cinematic.configure(shot[2],t,u,cam);
+  cam.position.set(0,1,12);cam.lookAt(0,0,0);cam.fov=42;cinematic.configure(shot[2],t,u,cam);vignettes.configure(shot[2],t,u,cam);
   if(shot[2]==='cockpit'){cam.position.set(.25*Math.sin(u*1.8),1.3,5.2-u*.5);cam.lookAt(0,-.25,-2);cam.fov=55;}
   if(shot[2]==='lens'){cam.position.set(2.1-u,2,11-u);cam.lookAt(0,0,0);}
   if(shot[2]==='horizon'){cam.position.set(0,0,12-u);cam.lookAt(0,0,0);}
@@ -141,5 +152,5 @@ export function makeStoryInserts(renderer) {
   }
   cam.updateProjectionMatrix();cam.updateMatrixWorld();if(draw){renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,cam);}return shot;
  }
- return {render,find,shots,pose(t){const s=render(t,false);return s?{scene:s[2],angle:(s[1]-s[0]>=5 && t>=s[0]+(s[1]-s[0])*.52)?1:0,position:cam.position.toArray(),rotation:cam.quaternion.toArray(),fov:cam.fov,story:cinematic.inspect(s[2])}:null;}};
+ return {render,find,shots,pose(t){const s=render(t,false);return s?{scene:s[2],angle:(s[1]-s[0]>=5 && t>=s[0]+(s[1]-s[0])*.52)?1:0,position:cam.position.toArray(),rotation:cam.quaternion.toArray(),fov:cam.fov,story:vignettes.inspect(s[2])||cinematic.inspect(s[2])}:null;}};
 }
