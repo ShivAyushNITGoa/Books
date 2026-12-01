@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createCinematicScenes} from './cinematic-scenes.js';
 
 // Illustrative, independent cutaways: these are not additional geodesic or
 // hydrodynamic simulations. The exterior ray-traced scene remains separate.
@@ -107,31 +108,39 @@ export function makeStoryInserts(renderer) {
  part(state,orb,black,[2,0,0],[1.15,1.15,1.15]);part(state,ring,gold,[2,0,.1],[1.22,1.22,1.22]);for(let i=0;i<5;i++){let y=-.9+i*.45;state.add(new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(.2,y,.1),.43,0x78bed6,.1,.08));}
  const question=active('question');floorGrid(question,-2.8);part(question,orb,black,[0,0,0],[1.1,1.1,1.1]);part(question,ring,gold,[0,0,.1],[1.18,1.18,1.18]);const qbits=[];for(let i=0;i<120;i++){let a=i*2.399963,r=1.55+seeded(i+912)*2.2;let p=part(question,new THREE.OctahedronGeometry(.045+seeded(i)*.035),i%3?glow:gold,[r*Math.cos(a),r*Math.sin(a),.5*(seeded(i+17)-.5)]);qbits.push(p);}for(let r=1.7;r<3.8;r+=.7)part(question,ring,dimLine,[0,0,-.2],[r,r,r]);
 
+ const cinematic=createCinematicScenes({active,part,line,seeded,box,orb,ring,metal,dark,copper,glow,gold,black});
  const shots=[
   [0.2,7.5,'cockpit','FLIGHT DECK','An imagined spacecraft interior'],
+  [12,17.8,'choice','THE SENSIBLE CHOICE?','Hypothetical turnaway · stylized exterior miniature'],
   [77,84,'lens','GRAVITATIONAL LENSING','Conceptual grid · not a literal spacetime surface'],
   [90,96,'raypaths','HOW LENSING REDIRECTS LIGHT','Conceptual paths · not a computed source–observer alignment'],
   [111,119,'disk','ACCRETION FLOW','Stylized hot gas · not a fluid simulation'],
+  [122,128.5,'hazard','A HOSTILE NEIGHBORHOOD','Illustrative ship and hot flow · not a trajectory simulation'],
   [145,153,'horizon','EVENT HORIZON','Schematic boundary · arrows show example inward paths'],
   [168,176,'causal','FUTURE LIGHT DIRECTIONS','Schwarzschild radial light-cone schematic · not an interior view'],
   [181,188,'engine','NO ENGINE CAN REVERSE THE CROSSING','Illustrative propulsion · no simulated horizon escape'],
+  [198.5,205.8,'control','THE DISTANT OBSERVER','Imagined control room · displays are illustrative'],
   [210,216,'station','THE DISTANT OBSERVER','A relay receives signals · schematic timing'],
   [216,225,'redshift','RECEIVED LIGHT REDSHIFTS','Schematic wave train · spacing and color are illustrative'],
+  [229.8,235.6,'onboard','ON BOARD','A local clock ticks normally · illustrative instrument'],
   [236,243,'clocks','TWO PERSPECTIVES','Illustrative clocks · not computed rates'],
   [290,299,'tidal','TIDAL STRETCHING','Schematic deformation · not a biomechanical simulation'],
+  [300,307,'strand','SPAGHETTIFICATION','Stylized deformation · not an interior view or biomechanics'],
   [320,327,'masses','BLACK HOLE SIZE & TIDES','Comparison is schematic · horizon tidal scale depends on mass'],
   [359,368,'singular','THE CLASSICAL LIMIT','Abstract mathematical motif · not an observed interior'],
   [377,385,'theory','THEORY AT ITS LIMIT','Abstract model · the deepest interior is unknown'],
-  [415,423,'future','AN IMAGINED COSMIC FUTURE','Galaxies and stars · not a prediction'],
+  [415,423,'galaxies','AN IMAGINED COSMIC FUTURE','Galaxies and stars · not a prediction'],
   [435,443,'access','WHICH LIGHT CAN REACH YOU?','Illustrative paths · bright can arrive; dim stop short'],
   [465,474,'state','A QUESTION ABOUT INFORMATION','State pattern is symbolic · fate of information is not shown'],
+  [475.8,484,'falling','WHAT HAPPENS TO INFORMATION?','Symbolic state and craft · the outcome is not shown'],
   [486,494,'info','HAWKING RADIATION','Symbolic packets · not a spectrum or particle simulation'],
+  [494,499,'evaporation','A BLACK HOLE CAN EVAPORATE','Isolated-hole thought experiment · time and scale exaggerated'],
   [499,505,'question','WHERE DOES THE INFORMATION GO?','Open question · radiation symbols are illustrative'],
-  [556,563,'observation','OBSERVATION & THEORY','Stylized telescope and simulated shadow · not a photograph']
+  [556,563,'observatory','OBSERVATION & THEORY','Illustrative observatory and shadow · not a photograph or to scale']
  ];
  function find(t){return shots.find(s=>t>=s[0]&&t<s[1]);}
  function render(t,draw=true){let shot=find(t);if(!shot)return null;for(const g of Object.values(groups))g.visible=false;const g=groups[shot[2]];g.visible=true;const u=(t-shot[0])/(shot[1]-shot[0]);
-  cam.position.set(0,1,12);cam.lookAt(0,0,0);cam.fov=42;
+  cam.position.set(0,1,12);cam.lookAt(0,0,0);cam.fov=42;cinematic.configure(shot[2],t,u,cam);
   if(shot[2]==='cockpit'){cam.position.set(.25*Math.sin(u*1.8),1.3,5.2-u*.5);cam.lookAt(0,-.25,-2);cam.fov=55;}
   if(shot[2]==='lens'){cam.position.set(2.1-u,2,11-u);cam.lookAt(0,0,0);}
   if(shot[2]==='disk'){cam.position.set(8-u*1.5,4.1-u,9-u);cam.lookAt(0,0,0);diskDust.rotation.y=t*.06;}
@@ -145,7 +154,7 @@ export function makeStoryInserts(renderer) {
   if(shot[2]==='info'){cam.position.set(0,0,12-u);cam.lookAt(0,0,0);bits.forEach((b,i)=>{b.rotation.y=t*.5+i;b.scale.setScalar(.75+.25*Math.sin(t*2+i));});}
   if(shot[2]==='raypaths'){cam.position.set(1.2-u*.8,1.1,14-u*1.2);cam.lookAt(0,0,0);rayCurve.forEach(({points,packet},i)=>{const q=((u*1.3+i*.4)%1)*90,idx=Math.min(89,Math.floor(q));packet.position.fromArray(points[idx]).lerp(new THREE.Vector3(...points[idx+1]),q-idx);packet.position.z=.12;});}
   if(shot[2]==='causal'){cam.position.set(0,.4,14-u);cam.lookAt(0,0,0);}
-  if(shot[2]==='redshift'){cam.position.set(.8-u*.6,1,14-u*.8);cam.lookAt(0,0,0);waveParts.forEach((p,i)=>{p.position.x=-3.4+i*1.32+((u*1.6+i*.13)%1)*1.2;});}
+  if(shot[2]==='redshift'){cam.position.set(.8-u*.6,1,14-u*.8);cam.lookAt(0,0,0);waveParts.forEach((p,i)=>{const q=(u*1.6+i*.13)%1;p.position.x=-3.4+i*1.32+q*1.2;p.scale.setScalar(.07*Math.sin(Math.PI*q));});}
   if(shot[2]==='tidal'){cam.position.set(2-u,1,13-u);cam.lookAt(0,.1,0);const k=THREE.MathUtils.smoothstep(u,0,1);astronautCut.scale.set(1-.25*k,1+.48*k,1-.25*k);tideArrows.children[0].position.y=-2.25*(1+.12*k);tideArrows.children[2].position.y=2.25*(1+.12*k);}
   if(shot[2]==='singular'){cam.position.set(2.7-u,2.4,12-u);cam.lookAt(0,0,0);limit.scale.setScalar(.075+.025*Math.sin(u*Math.PI));}
   if(shot[2]==='access'){cam.position.set(1-u,1,14-u);cam.lookAt(0,0,0);}
@@ -154,5 +163,5 @@ export function makeStoryInserts(renderer) {
   if(shot[2]==='observation'){cam.position.set(0,1,14-u);cam.lookAt(0,0,0);}
   cam.updateProjectionMatrix();cam.updateMatrixWorld();if(draw){renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,cam);}return shot;
  }
- return {render,find,shots,pose(t){const s=render(t,false);return s?{scene:s[2],position:cam.position.toArray(),rotation:cam.quaternion.toArray(),fov:cam.fov}:null;}};
+ return {render,find,shots,pose(t){const s=render(t,false);return s?{scene:s[2],position:cam.position.toArray(),rotation:cam.quaternion.toArray(),fov:cam.fov,story:cinematic.inspect(s[2])}:null;}};
 }

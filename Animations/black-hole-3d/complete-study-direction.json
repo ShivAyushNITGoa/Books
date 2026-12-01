@@ -312,6 +312,13 @@
       "limitation": "An imagined spacecraft interior"
     },
     {
+      "start": 12.0,
+      "end": 17.8,
+      "id": "choice",
+      "scene": "THE SENSIBLE CHOICE?",
+      "limitation": "Hypothetical turnaway \u00b7 stylized exterior miniature"
+    },
+    {
       "start": 77.0,
       "end": 84.0,
       "id": "lens",
@@ -331,6 +338,13 @@
       "id": "disk",
       "scene": "ACCRETION FLOW",
       "limitation": "Stylized hot gas \u00b7 not a fluid simulation"
+    },
+    {
+      "start": 122.0,
+      "end": 128.5,
+      "id": "hazard",
+      "scene": "A HOSTILE NEIGHBORHOOD",
+      "limitation": "Illustrative ship and hot flow \u00b7 not a trajectory simulation"
     },
     {
       "start": 145.0,
@@ -354,6 +368,13 @@
       "limitation": "Illustrative propulsion \u00b7 no simulated horizon escape"
     },
     {
+      "start": 198.5,
+      "end": 205.8,
+      "id": "control",
+      "scene": "THE DISTANT OBSERVER",
+      "limitation": "Imagined control room \u00b7 displays are illustrative"
+    },
+    {
       "start": 210.0,
       "end": 216.0,
       "id": "station",
@@ -368,6 +389,13 @@
       "limitation": "Schematic wave train \u00b7 spacing and color are illustrative"
     },
     {
+      "start": 229.8,
+      "end": 235.6,
+      "id": "onboard",
+      "scene": "ON BOARD",
+      "limitation": "A local clock ticks normally \u00b7 illustrative instrument"
+    },
+    {
       "start": 236.0,
       "end": 243.0,
       "id": "clocks",
@@ -380,6 +408,13 @@
       "id": "tidal",
       "scene": "TIDAL STRETCHING",
       "limitation": "Schematic deformation \u00b7 not a biomechanical simulation"
+    },
+    {
+      "start": 300.0,
+      "end": 307.0,
+      "id": "strand",
+      "scene": "SPAGHETTIFICATION",
+      "limitation": "Stylized deformation \u00b7 not an interior view or biomechanics"
     },
     {
       "start": 320.0,
@@ -405,7 +440,7 @@
     {
       "start": 415.0,
       "end": 423.0,
-      "id": "future",
+      "id": "galaxies",
       "scene": "AN IMAGINED COSMIC FUTURE",
       "limitation": "Galaxies and stars \u00b7 not a prediction"
     },
@@ -424,11 +459,25 @@
       "limitation": "State pattern is symbolic \u00b7 fate of information is not shown"
     },
     {
+      "start": 475.8,
+      "end": 484.0,
+      "id": "falling",
+      "scene": "WHAT HAPPENS TO INFORMATION?",
+      "limitation": "Symbolic state and craft \u00b7 the outcome is not shown"
+    },
+    {
       "start": 486.0,
       "end": 494.0,
       "id": "info",
       "scene": "HAWKING RADIATION",
       "limitation": "Symbolic packets \u00b7 not a spectrum or particle simulation"
+    },
+    {
+      "start": 494.0,
+      "end": 499.0,
+      "id": "evaporation",
+      "scene": "A BLACK HOLE CAN EVAPORATE",
+      "limitation": "Isolated-hole thought experiment \u00b7 time and scale exaggerated"
     },
     {
       "start": 499.0,
@@ -440,9 +489,9 @@
     {
       "start": 556.0,
       "end": 563.0,
-      "id": "observation",
+      "id": "observatory",
       "scene": "OBSERVATION & THEORY",
-      "limitation": "Stylized telescope and simulated shadow \u00b7 not a photograph"
+      "limitation": "Illustrative observatory and shadow \u00b7 not a photograph or to scale"
     }
   ]
 }
