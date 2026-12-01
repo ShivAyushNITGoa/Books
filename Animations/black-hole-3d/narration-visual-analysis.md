@@ -55,6 +55,30 @@ The intended viewer is a non-specialist. The story uses a single recognizable sh
 | 543.98–565.46 | Physics has limits, but black holes are inferred and their shadows imaged. | Uncertainty, illustrative orbit, and a ground radio-array icon with a symbolic—not actual—shadow reconstruction. |
 | 565.46–581.428 | The final advice is not to investigate. | Exterior retreat, separate outside-the-horizon choice graphic, then exterior retreat. It is not an escape after crossing. |
 
+## Cue-level refinement: evidence, visual logic and limits
+
+The following refinements were selected against the **draft cue text**, not against a verified listen. Approximate cuts are used to distinguish individual claims that the broader table grouped together. A small number of original scene names were also redesigned rather than merely adding cuts. The animation favors explicit comparisons and recurring icons over an inferred physical camera shot.
+
+| Draft cue, seconds | Why it needs its own visual | Present treatment and qualification |
+|---|---|---|
+| 13.30–18.48 | The narrator proposes turning away before choosing to approach; depicting it as a real departure would break the story. | Left-pointing ship and arrow in a labeled counterfactual panel; exterior track resumes afterward. |
+| 33.39–43.10 | “Not empty” concerns gravitational influence; “even light” is a separate escape claim. | Illustrative orbit and grid first; separate radial matter/light diagram at 41.40. The graphic is not a measured orbit. |
+| 80.89–90.85 | Spacetime curvature, a bent light path and the name of lensing are related but not identical. | A grid metaphor bridges to a light-path diagram at 84.98 and an image-lensing motif at 88.17. Neither computes geodesics. |
+| 129.26–138.10 | The narration assumes a quiet example instead of claiming all massive holes are quiet. | Active surroundings compared with a quieter case, then a closer view with an explicit warning that quiet is not safe. |
+| 147.60–154.04 | “Not light, not matter” should make the one-way restriction tangible. | Two labeled examples use the established outside-left / inside-right radial convention. Arrows represent future directions rather than calculated trajectories. |
+| 210.17–222.35 | Apparent slowing, delayed signals, wavelength shift and diminishing image brightness are distinct ideas. | Equal-time markers crowd on an authored track; then pulse timing, longer wavelength and a dimming received image. Brightness meets the next fade model continuously at the edit, but is not a physical calculation. |
+| 246.41–248.30 | “Both” resolves an apparent contradiction between local and distant descriptions. | Side-by-side onboard clock and distant signal marks; neither is a synchronized numerical time-dilation calculation. |
+| 265.53–271.36 | The streaming joke should not imply outside light is universally blocked. | Crossed-out speculative screen; the limitation is which light can actually arrive, not a claim that all light is excluded. |
+| 310.20–314.79 | The pasta punchline could accidentally literalize the bodily deformation. | An explicitly labeled analogy pairs an exaggerated figure with a plate, not a physical transformation. |
+| 333.96–337.85 | Weaker horizon tides are not the same thing as safety or an escape route. | Conditional local crossing and no-return diagram appear together. This does not guarantee survival. |
+| 362.28–369.10 | A mathematical infinity is not an observed interior or a reliable quantum prediction. | Separate classical-limit and equations-fail panels with an explicit non-observation qualification. |
+| 384.66–393.28 | Three successive questions have different content and should not appear as an undifferentiated list. | Three cards reveal in draft-cue order, with the “we do not know” conclusion after 391.61. |
+| 436.41–440.16 | Three factors govern which light arrives: the hole, the trajectory, and arriving light. | Separate black-hole, traveller-path and light icons, followed by the earlier light-access diagram; no computed light cones. |
+| 502.82–505.38 | Possible encoding is posed as a question, not an established mechanism. | Radiation and a symbolic information grid separated by a question mark; colored dots are not a model of quantum states or Hawking photons. |
+| 519.74–524.04 | The spaceship is not a way to report a solution from inside. | Recalls the outside/inside horizon convention rather than implying a literal interior view; whether a particular theory resolves the paradox remains a separate research question. |
+
+**Continuity scope:** the moving exterior world, the earlier horizon-crossing model and other previously tested cutaway models retain their own absolute-time states. The equal-time markers are generated from an absolute-time decreasing-displacement function; the illustrative received-image opacity meets the next fade model at the cut. These schematic layouts change framing at edits and do not purport to be one continuous physical simulation. Semantic cue matching, sampled frames and software checks do not replace review of the full real-time edit.
+
 ## Scientific and editorial review flags
 
 - **Shadow vs. event horizon:** an observed shadow is not a photograph of the event horizon. Dashed horizons here are diagrams. The luminous disk and lens arcs are stylized; no black hole is required to have this appearance.
