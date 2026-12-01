@@ -79,6 +79,35 @@ for(let j=0;j<12;j++){
 mesh(box,dark,[0,-.50,.58],[.8,.16,.95]);
 for(let j=0;j<8;j++)mesh(box,trim,[-.32+j*.09,-.59,.58],[.035,.03,.85]);
 
+// Permanent external survey hardware, mounted to the same hull. It exists at
+// every time (not spawned on a cut); lights are illustrative, not measurements.
+const survey=new THREE.Group();survey.position.set(.52,.38,-.62);ship.add(survey);
+mesh(box,dark,[0,0,0],[.35,.16,.52],survey);
+mesh(box,metal,[0,.1,0],[.30,.05,.44],survey);
+mesh(cyl,metal,[0,.21,-.10],[.035,.24,.035],survey);
+mesh(sphere,black,[0,.36,-.1],[.15,.11,.15],survey);
+mesh(sphere,emissive,[0,.37,-.23],[.065,.055,.025],survey);
+for(let i=0;i<6;i++)mesh(box,copper,[(i-2.5)*.042,.14,.12],[.018,.02,.10],survey);
+
+// An escort survey instrument is part of the same exterior world for the
+// whole timeline. Its authored formation track is illustrative, not a free
+// spacecraft geodesic; it is not an additional black hole or interior view.
+const probe=new THREE.Group();world.add(probe);
+mesh(box,panels,[0,0,0],[.9,.55,.8],probe);
+mesh(sphere,metal,[0,0,-.43],[.38,.27,.24],probe);
+mesh(sphere,black,[0,.03,-.62],[.24,.16,.08],probe);
+mesh(sphere,emissive,[0,.03,-.70],[.10,.07,.02],probe);
+for(const side of [-1,1]){
+ mesh(box,metal,[side*.66,0,0],[.45,.055,.10],probe);
+ mesh(box,panels,[side*1.06,0,0],[.65,.04,.50],probe);
+ for(let i=0;i<4;i++)mesh(box,metal,[side*(.79+i*.17),.025,0],[.012,.015,.48],probe);
+ mesh(sphere,emissive,[side*1.38,.02,0],[.035,.035,.035],probe);
+}
+mesh(cyl,metal,[0,.48,.12],[.02,.65,.02],probe);
+mesh(sphere,emissive,[0,.82,.12],[.045,.045,.045],probe);
+mesh(torus,emissive,[0,0,.42],[.22,.22,.22],probe);
+mesh(sphere,emissive,[0,0,.43],[.10,.10,.025],probe);
+
 // A distant, stationary observer station shares the same coordinate world.
 // It is a narrative device rather than an exact satellite orbit simulation.
 const relay=new THREE.Group();relay.position.set(45,9,60);world.add(relay);
@@ -94,6 +123,16 @@ for(const side of [-1,1]){
  mesh(sphere,emissive,[side*5.2,.10,0],[.06,.06,.06],relay);
 }
 mesh(cyl,metal,[0,1.6,0],[.04,1.4,.04],relay);mesh(sphere,emissive,[0,2.35,0],[.08,.08,.08],relay);
+// The observer relay has a permanent communications truss and dishes; these
+// are the same hardware from every angle, not a separately modeled cutaway.
+mesh(box,metal,[0,-1.15,-.25],[.18,1.4,.18],relay);
+mesh(box,panels,[0,-1.9,-.25],[2.4,.18,.22],relay);
+for(const side of [-1,1]){
+ mesh(cyl,metal,[side*.85,-2.2,-.25],[.035,.65,.035],relay);
+ mesh(sphere,dark,[side*.85,-2.55,-.25],[.42,.16,.42],relay);
+ mesh(torus,copper,[side*.85,-2.67,-.25],[.40,.40,.40],relay).rotation.x=Math.PI/2;
+ mesh(sphere,emissive,[side*.85,-2.73,-.25],[.055,.055,.055],relay);
+}
 // A small schematic dial is attached to the ship as the narrative returns
 // to proper time; it is not a literal interior cockpit or a physical clock test.
 const clock3d=new THREE.Group();clock3d.position.set(0,1.05,.4);ship.add(clock3d);
@@ -406,6 +445,9 @@ const tmp=new THREE.Vector3(),look=new THREE.Vector3();
 const shot=(t,a,b,c,d)=>THREE.MathUtils.smoothstep(t,a,b)*(1-THREE.MathUtils.smoothstep(t,c,d));
 function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.min(1,t/60);
  const nextShip=t>540?shipFinal(t):t>480?shipNinth(t):t>420?shipEighth(t):t>360?shipSeventh(t):t>300?shipSixth(t):t>240?shipFifth(t):t>180?shipFourth(t):t>120?shipThird(t):t>60?shipNext(t):null;ship.position.copy(nextShip?nextShip.p:shipPath.getPoint(p));const tangent=nextShip?nextShip.v:shipPath.getTangent(p);ship.rotation.y=Math.atan2(tangent.x,tangent.z)+Math.PI;ship.rotation.z=.025*Math.sin(t*.15);
+ // Continuous formation motion: camera cuts do not restart or reposition it.
+ const formation=new THREE.Vector3(-6+0.3*Math.sin(t*.05),2.5+.15*Math.sin(t*.08),-2.5).applyAxisAngle(new THREE.Vector3(0,1,0),Math.atan2(ship.position.x,ship.position.z));
+ probe.position.copy(ship.position).add(formation);probe.rotation.y=Math.atan2(ship.position.x,ship.position.z)+.15*Math.sin(t*.08);
  // Place the schematic subject beside the craft, feet toward the origin.
  const lateral=new THREE.Vector3(ship.position.z,0,-ship.position.x).normalize();astronaut.position.copy(ship.position).addScaledVector(lateral,2.6+1.8*shot(t,273,278,309,316)+2*shot(t,540,542.5,544.5,547.5)).add(new THREE.Vector3(0,1.2,0));const radial=astronaut.position.clone().normalize();astronaut.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),radial);
  const recapTides=shot(t,540,542.5,544.5,547.5);const tidalReveal=Math.max(THREE.MathUtils.smoothstep(t,273,278)*(1-THREE.MathUtils.smoothstep(t,309,316)),recapTides),stretch=THREE.MathUtils.smoothstep(t,289,300);astronaut.scale.setScalar(tidalReveal);human.scale.set(1-.35*stretch,1+.8*stretch,1-.35*stretch);forceGroup.scale.setScalar(THREE.MathUtils.smoothstep(t,275,280));forceGroup.children[0].position.y=1.28*(1+.8*stretch);forceGroup.children[1].position.y=-1.30*(1+.8*stretch);forceGroup.children[2].position.x=1.28*(1-.35*stretch);forceGroup.children[3].position.x=-1.28*(1-.35*stretch);
@@ -425,7 +467,7 @@ function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.m
  const compare=shot(t,314,319,341,346);ship.updateMatrixWorld(true);const compareCenter=comparison.getWorldPosition(new THREE.Vector3());tmp.copy(camera.position).sub(compareCenter).normalize().multiplyScalar(8.8).add(compareCenter);camera.position.lerp(tmp,compare*.70);look.lerp(compareCenter,compare*.95);fov=THREE.MathUtils.lerp(fov,40,compare);
  const futureShot=shot(t,405,410,420,425);const futureCenter=ship.position.clone().add(new THREE.Vector3(0,2.8,0));tmp.copy(camera.position).sub(futureCenter).normalize().multiplyScalar(10).add(futureCenter);camera.position.lerp(tmp,futureShot*.60);look.lerp(futureCenter,futureShot*.9);fov=THREE.MathUtils.lerp(fov,40,futureShot);
  const accessShot=shot(t,429,434,449,454),infoShot=THREE.MathUtils.smoothstep(t,458,463)*(1-THREE.MathUtils.smoothstep(t,510,515));const schematicCenter=ship.position.clone().add(new THREE.Vector3(0,2.8,0));const guide=Math.max(accessShot,infoShot);tmp.copy(camera.position).sub(schematicCenter).normalize().multiplyScalar(10).add(schematicCenter);camera.position.lerp(tmp,guide*.52);look.lerp(schematicCenter,guide*.65);fov=THREE.MathUtils.lerp(fov,40,guide);
- const worldCut=applyWorldCut(t,camera,look,ship,astronaut,relay);if(worldCut)fov=worldCut.fov;
+ const worldCut=applyWorldCut(t,camera,look,ship,astronaut,relay,probe);if(worldCut)fov=worldCut.fov;
  camera.lookAt(look);camera.fov=fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();uni.cameraWorld.value.copy(camera.matrixWorld);uni.cameraPositionWorld.value.copy(camera.position);uni.tanHalfFov.value=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);uni.clock.value=t;
  // Rotate the illustrative figure around the radial axis to expose its
  // face and the transverse arrows to the camera, without changing 'up'.
@@ -441,7 +483,7 @@ function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.m
  let activeSignals=0;packets.forEach((packet,j)=>{const arrival=211+j*2.4+j*j*.3,emit=arrival-(11+j*.5),u=(t-emit)/(arrival-emit);packet.visible=u>0&&u<1;if(packet.visible){activeSignals++;packet.position.copy(shipFourth(emit).p).lerp(relay.position,u);packet.material.color.setRGB(1.,Math.max(.12,.8-j*.11),Math.max(.06,1-j*.18));packet.material.opacity=Math.min(1,u*4,(1-u)*5);}});
  const pa=signalLineGeometry.attributes.position;pa.setXYZ(0,...ship.position.toArray());pa.setXYZ(1,...relay.position.toArray());pa.needsUpdate=true;signalLineMaterial.opacity=.28*shot(t,205,209,226,231);signalLine.visible=signalLineMaterial.opacity>.001;
  if(render){const insert=inserts.find(t);if(insert){inserts.render(t);drawInsertTitle(insert);}else{renderer.setRenderTarget(target);renderer.clear();renderer.render(rayScene,screenCamera);renderer.setRenderTarget(null);renderer.clear();renderer.render(screenScene,screenCamera);renderer.clearDepth();renderer.render(world,camera);typography(t);}drawCaptions(t);}
- window.completeStudyInspect={time:t,worldShot:worldCut?.id||null,worldLayout:worldCut?.layout||null,insert:inserts.find(t)?.[2]||null,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,camera:camera.position.toArray(),rotation:camera.quaternion.toArray(),ship:ship.position.toArray(),shipYaw:ship.rotation.y,fov:camera.fov,diagramAlpha:fade(t,157,161,190,196),observer,aboard,activeSignals,side,lens,diskShot,shadowStudy:shot(t,22,25,32,35),relayScreen:relay.position.clone().project(camera).toArray(),shipScreen:ship.position.clone().project(camera).toArray(),astronaut:astronaut.position.toArray(),astronautUp:new THREE.Vector3(0,1,0).applyQuaternion(astronaut.quaternion).toArray(),astronautScreen:astronaut.position.clone().project(camera).toArray(),humanScale:human.scale.toArray(),tidalReveal,stretch,tidalShot,clockCompare:fade(t,247,250,257,260),compare,compareScreen:compareCenter.clone().project(camera).toArray(),unknown:THREE.MathUtils.smoothstep(t,344,350)*(1-THREE.MathUtils.smoothstep(t,400,405)),futureShot,theoryShot,accessShot,infoShot,radiation,evaporation,recapClock,recapTides,recapCausal:shot(t,530,531.5,534,535.5),schematicScreen:schematicCenter.clone().project(camera).toArray(),futureScreen:futureCenter.clone().project(camera).toArray()};}
+ window.completeStudyInspect={time:t,worldShot:worldCut?.id||null,worldLayout:worldCut?.layout||null,insert:inserts.find(t)?.[2]||null,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,camera:camera.position.toArray(),rotation:camera.quaternion.toArray(),ship:ship.position.toArray(),probe:probe.position.toArray(),shipYaw:ship.rotation.y,fov:camera.fov,diagramAlpha:fade(t,157,161,190,196),observer,aboard,activeSignals,side,lens,diskShot,shadowStudy:shot(t,22,25,32,35),relayScreen:relay.position.clone().project(camera).toArray(),shipScreen:ship.position.clone().project(camera).toArray(),astronaut:astronaut.position.toArray(),astronautUp:new THREE.Vector3(0,1,0).applyQuaternion(astronaut.quaternion).toArray(),astronautScreen:astronaut.position.clone().project(camera).toArray(),humanScale:human.scale.toArray(),tidalReveal,stretch,tidalShot,clockCompare:fade(t,247,250,257,260),compare,compareScreen:compareCenter.clone().project(camera).toArray(),unknown:THREE.MathUtils.smoothstep(t,344,350)*(1-THREE.MathUtils.smoothstep(t,400,405)),futureShot,theoryShot,accessShot,infoShot,radiation,evaporation,recapClock,recapTides,recapCausal:shot(t,530,531.5,534,535.5),schematicScreen:schematicCenter.clone().project(camera).toArray(),futureScreen:futureCenter.clone().project(camera).toArray()};}
 window.completeStudyPose=t=>{update(t,false);return window.completeStudyInspect;};
 const composite=document.createElement('canvas');composite.width=1280;composite.height=720;const cctx=composite.getContext('2d');
 window.completeStudyCapture=(t,quality=.92)=>{update(t);cctx.clearRect(0,0,1280,720);cctx.drawImage(canvas,0,0);cctx.drawImage(overlay,0,0);return composite.toDataURL('image/jpeg',quality);};

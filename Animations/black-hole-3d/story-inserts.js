@@ -132,7 +132,14 @@ export function makeStoryInserts(renderer) {
   if(shot[2]==='access'){cam.position.set(1-u,1,14-u);cam.lookAt(0,0,0);}
   if(shot[2]==='state'){cam.position.set(.8-u*.6,1,14-u);cam.lookAt(0,0,0);stateBits.forEach((p,i)=>p.rotation.set(t*.16+i,t*.11+i*.2,0));}
   if(shot[2]==='question'){cam.position.set(2-u,1,13-u);cam.lookAt(0,0,0);qbits.forEach((p,i)=>{p.rotation.set(t*.14+i,t*.12+i,0);p.scale.setScalar(.8+.2*Math.sin(t*2+i));});}
+  // A second editorial angle on the same conceptual model, without resetting
+  // its absolute-time animation. Labels remain visible in either composition.
+  if(shot[1]-shot[0]>=5 && u>=.52){
+   const aim=new THREE.Vector3(0,0,-10).applyQuaternion(cam.quaternion).add(cam.position);
+   const offset=new THREE.Vector3(1.25,.24,0).applyQuaternion(cam.quaternion);
+   cam.position.add(offset);cam.lookAt(aim);
+  }
   cam.updateProjectionMatrix();cam.updateMatrixWorld();if(draw){renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,cam);}return shot;
  }
- return {render,find,shots,pose(t){const s=render(t,false);return s?{scene:s[2],position:cam.position.toArray(),rotation:cam.quaternion.toArray(),fov:cam.fov,story:cinematic.inspect(s[2])}:null;}};
+ return {render,find,shots,pose(t){const s=render(t,false);return s?{scene:s[2],angle:(s[1]-s[0]>=5 && t>=s[0]+(s[1]-s[0])*.52)?1:0,position:cam.position.toArray(),rotation:cam.quaternion.toArray(),fov:cam.fov,story:cinematic.inspect(s[2])}:null;}};
 }

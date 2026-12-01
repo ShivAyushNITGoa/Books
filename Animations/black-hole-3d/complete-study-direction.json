@@ -312,149 +312,149 @@
       "limitation": "An imagined spacecraft interior"
     },
     {
-      "start": 77.0,
-      "end": 84.0,
+      "start": 77,
+      "end": 84,
       "id": "lens",
       "scene": "GRAVITATIONAL LENSING",
-      "limitation": "Conceptual grid \u00b7 not a literal spacetime surface"
+      "limitation": "Conceptual grid · not a literal spacetime surface"
     },
     {
-      "start": 90.0,
-      "end": 96.0,
+      "start": 90,
+      "end": 96,
       "id": "raypaths",
       "scene": "HOW LENSING REDIRECTS LIGHT",
-      "limitation": "Conceptual paths \u00b7 not a computed source\u2013observer alignment"
+      "limitation": "Conceptual paths · not a computed source–observer alignment"
     },
     {
-      "start": 145.0,
-      "end": 153.0,
+      "start": 145,
+      "end": 153,
       "id": "horizon",
       "scene": "EVENT HORIZON",
-      "limitation": "Schematic boundary \u00b7 arrows show example inward paths"
+      "limitation": "Schematic boundary · arrows show example inward paths"
     },
     {
-      "start": 168.0,
-      "end": 176.0,
+      "start": 168,
+      "end": 176,
       "id": "causal",
       "scene": "FUTURE LIGHT DIRECTIONS",
-      "limitation": "Schwarzschild radial light-cone schematic \u00b7 not an interior view"
+      "limitation": "Schwarzschild radial light-cone schematic · not an interior view"
     },
     {
       "start": 198.5,
       "end": 205.8,
       "id": "control",
       "scene": "THE DISTANT OBSERVER",
-      "limitation": "Imagined control room \u00b7 displays are illustrative"
+      "limitation": "Imagined control room · displays are illustrative"
     },
     {
-      "start": 216.0,
-      "end": 225.0,
+      "start": 216,
+      "end": 225,
       "id": "redshift",
       "scene": "RECEIVED LIGHT REDSHIFTS",
-      "limitation": "Schematic wave train \u00b7 spacing and color are illustrative"
+      "limitation": "Schematic wave train · spacing and color are illustrative"
     },
     {
       "start": 229.8,
       "end": 235.6,
       "id": "onboard",
       "scene": "ON BOARD",
-      "limitation": "A local clock ticks normally \u00b7 illustrative instrument"
+      "limitation": "A local clock ticks normally · illustrative instrument"
     },
     {
-      "start": 236.0,
-      "end": 243.0,
+      "start": 236,
+      "end": 243,
       "id": "clocks",
       "scene": "TWO PERSPECTIVES",
-      "limitation": "Illustrative clocks \u00b7 not computed rates"
+      "limitation": "Illustrative clocks · not computed rates"
     },
     {
-      "start": 290.0,
-      "end": 299.0,
+      "start": 290,
+      "end": 299,
       "id": "tidal",
       "scene": "TIDAL STRETCHING",
-      "limitation": "Schematic deformation \u00b7 not a biomechanical simulation"
+      "limitation": "Schematic deformation · not a biomechanical simulation"
     },
     {
-      "start": 300.0,
-      "end": 307.0,
+      "start": 300,
+      "end": 307,
       "id": "strand",
       "scene": "SPAGHETTIFICATION",
-      "limitation": "Stylized deformation \u00b7 not an interior view or biomechanics"
+      "limitation": "Stylized deformation · not an interior view or biomechanics"
     },
     {
-      "start": 320.0,
-      "end": 327.0,
+      "start": 320,
+      "end": 327,
       "id": "masses",
       "scene": "BLACK HOLE SIZE & TIDES",
-      "limitation": "Comparison is schematic \u00b7 horizon tidal scale depends on mass"
+      "limitation": "Comparison is schematic · horizon tidal scale depends on mass"
     },
     {
-      "start": 359.0,
-      "end": 368.0,
+      "start": 359,
+      "end": 368,
       "id": "singular",
       "scene": "THE CLASSICAL LIMIT",
-      "limitation": "Abstract mathematical motif \u00b7 not an observed interior"
+      "limitation": "Abstract mathematical motif · not an observed interior"
     },
     {
-      "start": 377.0,
-      "end": 385.0,
+      "start": 377,
+      "end": 385,
       "id": "theory",
       "scene": "THEORY AT ITS LIMIT",
-      "limitation": "Abstract model \u00b7 the deepest interior is unknown"
+      "limitation": "Abstract model · the deepest interior is unknown"
     },
     {
-      "start": 415.0,
-      "end": 423.0,
+      "start": 415,
+      "end": 423,
       "id": "galaxies",
       "scene": "AN IMAGINED COSMIC FUTURE",
-      "limitation": "Galaxies and stars \u00b7 not a prediction"
+      "limitation": "Galaxies and stars · not a prediction"
     },
     {
-      "start": 435.0,
-      "end": 443.0,
+      "start": 435,
+      "end": 443,
       "id": "access",
       "scene": "WHICH LIGHT CAN REACH YOU?",
-      "limitation": "Illustrative paths \u00b7 bright can arrive; dim stop short"
+      "limitation": "Illustrative paths · bright can arrive; dim stop short"
     },
     {
-      "start": 465.0,
-      "end": 474.0,
+      "start": 465,
+      "end": 474,
       "id": "state",
       "scene": "A QUESTION ABOUT INFORMATION",
-      "limitation": "State pattern is symbolic \u00b7 fate of information is not shown"
+      "limitation": "State pattern is symbolic · fate of information is not shown"
     },
     {
-      "start": 486.0,
-      "end": 494.0,
+      "start": 486,
+      "end": 494,
       "id": "info",
       "scene": "HAWKING RADIATION",
-      "limitation": "Symbolic packets \u00b7 not a spectrum or particle simulation"
+      "limitation": "Symbolic packets · not a spectrum or particle simulation"
     },
     {
-      "start": 494.0,
-      "end": 499.0,
+      "start": 494,
+      "end": 499,
       "id": "evaporation",
       "scene": "A BLACK HOLE CAN EVAPORATE",
-      "limitation": "Isolated-hole thought experiment \u00b7 time and scale exaggerated"
+      "limitation": "Isolated-hole thought experiment · time and scale exaggerated"
     },
     {
-      "start": 499.0,
-      "end": 505.0,
+      "start": 499,
+      "end": 505,
       "id": "question",
       "scene": "WHERE DOES THE INFORMATION GO?",
-      "limitation": "Open question \u00b7 radiation symbols are illustrative"
+      "limitation": "Open question · radiation symbols are illustrative"
     },
     {
-      "start": 556.0,
-      "end": 563.0,
+      "start": 556,
+      "end": 563,
       "id": "observatory",
       "scene": "OBSERVATION & THEORY",
-      "limitation": "Illustrative observatory and shadow \u00b7 not a photograph or to scale"
+      "limitation": "Illustrative observatory and shadow · not a photograph or to scale"
     }
   ],
   "worldCuts": [
     {
-      "start": 0.0,
+      "start": 0,
       "end": 2.4,
       "layout": "nose",
       "id": "world-1"
@@ -467,633 +467,1047 @@
     },
     {
       "start": 4.4,
-      "end": 6.2,
+      "end": 5.3,
       "layout": "side",
       "id": "world-3"
+    },
+    {
+      "start": 5.3,
+      "end": 6.2,
+      "layout": "sensor",
+      "id": "world-4"
     },
     {
       "start": 6.2,
       "end": 7.55,
       "layout": "hullDetail",
-      "id": "world-4"
+      "id": "world-5"
     },
     {
       "start": 7.55,
       "end": 9.7,
       "layout": "reveal",
-      "id": "world-5"
-    },
-    {
-      "start": 9.7,
-      "end": 12.0,
-      "layout": "hole",
       "id": "world-6"
     },
     {
-      "start": 12.0,
-      "end": 14.8,
-      "layout": "rear",
+      "start": 9.7,
+      "end": 12,
+      "layout": "hole",
       "id": "world-7"
     },
     {
-      "start": 14.8,
-      "end": 17.8,
-      "layout": "wide",
+      "start": 12,
+      "end": 13.456,
+      "layout": "rear",
       "id": "world-8"
     },
     {
-      "start": 17.8,
-      "end": 20.5,
-      "layout": "nose",
+      "start": 13.456,
+      "end": 14.8,
+      "layout": "docking",
       "id": "world-9"
     },
     {
-      "start": 20.5,
-      "end": 24.2,
-      "layout": "chase",
+      "start": 14.8,
+      "end": 16.36,
+      "layout": "wide",
       "id": "world-10"
     },
     {
-      "start": 24.2,
-      "end": 27.5,
-      "layout": "hole",
+      "start": 16.36,
+      "end": 17.8,
+      "layout": "highWide",
       "id": "world-11"
     },
     {
-      "start": 27.5,
-      "end": 31.4,
-      "layout": "hole2",
+      "start": 17.8,
+      "end": 19.204,
+      "layout": "nose",
       "id": "world-12"
+    },
+    {
+      "start": 19.204,
+      "end": 20.5,
+      "layout": "underside",
+      "id": "world-13"
+    },
+    {
+      "start": 20.5,
+      "end": 22.4,
+      "layout": "chase",
+      "id": "world-14"
+    },
+    {
+      "start": 22.4,
+      "end": 24.2,
+      "layout": "probe",
+      "id": "world-15"
+    },
+    {
+      "start": 24.2,
+      "end": 25.916,
+      "layout": "hole",
+      "id": "world-16"
+    },
+    {
+      "start": 25.916,
+      "end": 27.5,
+      "layout": "holeLow",
+      "id": "world-17"
+    },
+    {
+      "start": 27.5,
+      "end": 29.528,
+      "layout": "hole2",
+      "id": "world-18"
+    },
+    {
+      "start": 29.528,
+      "end": 31.4,
+      "layout": "holeHigh",
+      "id": "world-19"
     },
     {
       "start": 31.4,
       "end": 33.1,
       "layout": "side",
-      "id": "world-13"
+      "id": "world-20"
     },
     {
       "start": 33.1,
       "end": 34.8,
       "layout": "hullDetail",
-      "id": "world-14"
+      "id": "world-21"
     },
     {
       "start": 34.8,
-      "end": 38.2,
+      "end": 36.568,
       "layout": "wide",
-      "id": "world-15"
+      "id": "world-22"
+    },
+    {
+      "start": 36.568,
+      "end": 38.2,
+      "layout": "highWide",
+      "id": "world-23"
     },
     {
       "start": 38.2,
-      "end": 41.5,
+      "end": 39.916,
       "layout": "hole",
-      "id": "world-16"
+      "id": "world-24"
+    },
+    {
+      "start": 39.916,
+      "end": 41.5,
+      "layout": "holeLow",
+      "id": "world-25"
     },
     {
       "start": 41.5,
-      "end": 44.5,
+      "end": 43.06,
       "layout": "nose",
-      "id": "world-17"
+      "id": "world-26"
+    },
+    {
+      "start": 43.06,
+      "end": 44.5,
+      "layout": "underside",
+      "id": "world-27"
     },
     {
       "start": 44.5,
-      "end": 47.0,
+      "end": 45.8,
       "layout": "hole2",
-      "id": "world-18"
+      "id": "world-28"
     },
     {
-      "start": 47.0,
-      "end": 49.6,
+      "start": 45.8,
+      "end": 47,
+      "layout": "holeHigh",
+      "id": "world-29"
+    },
+    {
+      "start": 47,
+      "end": 48.352,
       "layout": "chase",
-      "id": "world-19"
+      "id": "world-30"
+    },
+    {
+      "start": 48.352,
+      "end": 49.6,
+      "layout": "nose",
+      "id": "world-31"
     },
     {
       "start": 49.6,
       "end": 51.2,
       "layout": "side",
-      "id": "world-20"
+      "id": "world-32"
     },
     {
       "start": 51.2,
       "end": 52.7,
       "layout": "hullDetail",
-      "id": "world-21"
-    },
-    {
-      "start": 52.7,
-      "end": 56.0,
-      "layout": "close",
-      "id": "world-22"
-    },
-    {
-      "start": 56.0,
-      "end": 59.5,
-      "layout": "wide",
-      "id": "world-23"
-    },
-    {
-      "start": 59.5,
-      "end": 63.0,
-      "layout": "top",
-      "id": "world-24"
-    },
-    {
-      "start": 63.0,
-      "end": 66.4,
-      "layout": "hole",
-      "id": "world-25"
-    },
-    {
-      "start": 66.4,
-      "end": 70.0,
-      "layout": "hole2",
-      "id": "world-26"
-    },
-    {
-      "start": 70.0,
-      "end": 73.3,
-      "layout": "reveal",
-      "id": "world-27"
-    },
-    {
-      "start": 73.3,
-      "end": 77.0,
-      "layout": "hole",
-      "id": "world-28"
-    },
-    {
-      "start": 84.0,
-      "end": 87.2,
-      "layout": "hole2",
-      "id": "world-29"
-    },
-    {
-      "start": 87.2,
-      "end": 90.0,
-      "layout": "hole",
-      "id": "world-30"
-    },
-    {
-      "start": 96.0,
-      "end": 100.0,
-      "layout": "reveal",
-      "id": "world-31"
-    },
-    {
-      "start": 100.0,
-      "end": 104.5,
-      "layout": "side",
-      "id": "world-32"
-    },
-    {
-      "start": 104.5,
-      "end": 108.0,
-      "layout": "hole2",
       "id": "world-33"
     },
     {
-      "start": 108.0,
-      "end": 111.0,
-      "layout": "reveal",
+      "start": 52.7,
+      "end": 54.416,
+      "layout": "close",
       "id": "world-34"
     },
     {
-      "start": 111.0,
+      "start": 54.416,
+      "end": 56,
+      "layout": "wing",
+      "id": "world-35"
+    },
+    {
+      "start": 56,
+      "end": 57.82,
+      "layout": "wide",
+      "id": "world-36"
+    },
+    {
+      "start": 57.82,
+      "end": 59.5,
+      "layout": "highWide",
+      "id": "world-37"
+    },
+    {
+      "start": 59.5,
+      "end": 61.32,
+      "layout": "top",
+      "id": "world-38"
+    },
+    {
+      "start": 61.32,
+      "end": 63,
+      "layout": "underside",
+      "id": "world-39"
+    },
+    {
+      "start": 63,
+      "end": 66.4,
+      "layout": "hole",
+      "id": "world-40"
+    },
+    {
+      "start": 66.4,
+      "end": 68.272,
+      "layout": "hole2",
+      "id": "world-41"
+    },
+    {
+      "start": 68.272,
+      "end": 70,
+      "layout": "holeHigh",
+      "id": "world-42"
+    },
+    {
+      "start": 70,
+      "end": 73.3,
+      "layout": "reveal",
+      "id": "world-43"
+    },
+    {
+      "start": 73.3,
+      "end": 75.224,
+      "layout": "hole",
+      "id": "world-44"
+    },
+    {
+      "start": 75.224,
+      "end": 77,
+      "layout": "holeLow",
+      "id": "world-45"
+    },
+    {
+      "start": 84,
+      "end": 87.2,
+      "layout": "hole2",
+      "id": "world-46"
+    },
+    {
+      "start": 87.2,
+      "end": 90,
+      "layout": "hole",
+      "id": "world-47"
+    },
+    {
+      "start": 96,
+      "end": 98.08,
+      "layout": "reveal",
+      "id": "world-48"
+    },
+    {
+      "start": 98.08,
+      "end": 100,
+      "layout": "highWide",
+      "id": "world-49"
+    },
+    {
+      "start": 100,
+      "end": 102.34,
+      "layout": "side",
+      "id": "world-50"
+    },
+    {
+      "start": 102.34,
+      "end": 104.5,
+      "layout": "wing",
+      "id": "world-51"
+    },
+    {
+      "start": 104.5,
+      "end": 106.32,
+      "layout": "hole2",
+      "id": "world-52"
+    },
+    {
+      "start": 106.32,
+      "end": 108,
+      "layout": "holeHigh",
+      "id": "world-53"
+    },
+    {
+      "start": 108,
+      "end": 111,
+      "layout": "reveal",
+      "id": "world-54"
+    },
+    {
+      "start": 111,
       "end": 114.2,
       "layout": "hole",
-      "id": "world-35"
+      "id": "world-55"
     },
     {
       "start": 114.2,
       "end": 117.6,
       "layout": "hole2",
-      "id": "world-36"
+      "id": "world-56"
     },
     {
       "start": 117.6,
-      "end": 119.0,
+      "end": 119,
       "layout": "reveal",
-      "id": "world-37"
+      "id": "world-57"
     },
     {
-      "start": 119.0,
-      "end": 122.0,
+      "start": 119,
+      "end": 122,
       "layout": "hole2",
-      "id": "world-38"
+      "id": "world-58"
     },
     {
-      "start": 122.0,
-      "end": 125.5,
+      "start": 122,
+      "end": 123.82,
       "layout": "side",
-      "id": "world-39"
+      "id": "world-59"
+    },
+    {
+      "start": 123.82,
+      "end": 125.5,
+      "layout": "wing",
+      "id": "world-60"
     },
     {
       "start": 125.5,
-      "end": 129.3,
+      "end": 127.4,
       "layout": "rear",
-      "id": "world-40"
+      "id": "world-61"
+    },
+    {
+      "start": 127.4,
+      "end": 129.3,
+      "layout": "probeReverse",
+      "id": "world-62"
     },
     {
       "start": 129.3,
       "end": 132.7,
       "layout": "wide",
-      "id": "world-41"
+      "id": "world-63"
     },
     {
       "start": 132.7,
       "end": 134.3,
       "layout": "hole2",
-      "id": "world-42"
-    },
-    {
-      "start": 134.3,
-      "end": 136.0,
-      "layout": "engineDetail",
-      "id": "world-43"
-    },
-    {
-      "start": 136.0,
-      "end": 139.0,
-      "layout": "chase",
-      "id": "world-44"
-    },
-    {
-      "start": 139.0,
-      "end": 142.0,
-      "layout": "nose",
-      "id": "world-45"
-    },
-    {
-      "start": 142.0,
-      "end": 145.0,
-      "layout": "reveal",
-      "id": "world-46"
-    },
-    {
-      "start": 153.0,
-      "end": 157.0,
-      "layout": "hole",
-      "id": "world-47"
-    },
-    {
-      "start": 157.0,
-      "end": 162.0,
-      "layout": "wide",
-      "id": "world-48"
-    },
-    {
-      "start": 162.0,
-      "end": 168.0,
-      "layout": "hole2",
-      "id": "world-49"
-    },
-    {
-      "start": 176.0,
-      "end": 181.0,
-      "layout": "chase",
-      "id": "world-50"
-    },
-    {
-      "start": 181.0,
-      "end": 184.0,
-      "layout": "engineDetail",
-      "id": "world-51"
-    },
-    {
-      "start": 184.0,
-      "end": 188.0,
-      "layout": "rear",
-      "id": "world-52"
-    },
-    {
-      "start": 188.0,
-      "end": 193.0,
-      "layout": "hole",
-      "id": "world-53"
-    },
-    {
-      "start": 193.0,
-      "end": 198.5,
-      "layout": "wide",
-      "id": "world-54"
-    },
-    {
-      "start": 205.8,
-      "end": 210.0,
-      "layout": "relay",
-      "id": "world-55"
-    },
-    {
-      "start": 210.0,
-      "end": 213.0,
-      "layout": "relay2",
-      "id": "world-56"
-    },
-    {
-      "start": 213.0,
-      "end": 216.0,
-      "layout": "relay",
-      "id": "world-57"
-    },
-    {
-      "start": 225.0,
-      "end": 229.8,
-      "layout": "relay",
-      "id": "world-58"
-    },
-    {
-      "start": 243.0,
-      "end": 247.0,
-      "layout": "close",
-      "id": "world-59"
-    },
-    {
-      "start": 247.0,
-      "end": 251.0,
-      "layout": "wide",
-      "id": "world-60"
-    },
-    {
-      "start": 251.0,
-      "end": 253.2,
-      "layout": "side",
-      "id": "world-61"
-    },
-    {
-      "start": 253.2,
-      "end": 255.0,
-      "layout": "antenna",
-      "id": "world-62"
-    },
-    {
-      "start": 255.0,
-      "end": 260.0,
-      "layout": "reveal",
-      "id": "world-63"
-    },
-    {
-      "start": 260.0,
-      "end": 264.0,
-      "layout": "hole",
       "id": "world-64"
     },
     {
-      "start": 264.0,
-      "end": 268.0,
-      "layout": "nose",
+      "start": 134.3,
+      "end": 136,
+      "layout": "engineDetail",
       "id": "world-65"
     },
     {
-      "start": 268.0,
-      "end": 271.22,
-      "layout": "wide",
+      "start": 136,
+      "end": 139,
+      "layout": "chase",
       "id": "world-66"
     },
     {
-      "start": 271.22,
-      "end": 276.0,
-      "layout": "side",
+      "start": 139,
+      "end": 142,
+      "layout": "nose",
       "id": "world-67"
     },
     {
-      "start": 276.0,
-      "end": 282.0,
-      "layout": "astronaut",
+      "start": 142,
+      "end": 145,
+      "layout": "reveal",
       "id": "world-68"
     },
     {
-      "start": 282.0,
-      "end": 287.0,
-      "layout": "astronaut2",
+      "start": 153,
+      "end": 155.08,
+      "layout": "hole",
       "id": "world-69"
     },
     {
-      "start": 287.0,
-      "end": 290.0,
-      "layout": "astronaut",
+      "start": 155.08,
+      "end": 157,
+      "layout": "holeLow",
       "id": "world-70"
     },
     {
-      "start": 307.0,
-      "end": 314.68,
-      "layout": "astronaut2",
+      "start": 157,
+      "end": 159.6,
+      "layout": "wide",
       "id": "world-71"
     },
     {
-      "start": 327.0,
-      "end": 332.0,
-      "layout": "comparison",
+      "start": 159.6,
+      "end": 162,
+      "layout": "highWide",
       "id": "world-72"
     },
     {
-      "start": 332.0,
-      "end": 338.0,
-      "layout": "comparison2",
+      "start": 162,
+      "end": 165.12,
+      "layout": "hole2",
       "id": "world-73"
     },
     {
-      "start": 338.0,
-      "end": 343.7,
-      "layout": "wide",
+      "start": 165.12,
+      "end": 168,
+      "layout": "holeHigh",
       "id": "world-74"
     },
     {
-      "start": 343.7,
-      "end": 349.0,
-      "layout": "hole2",
+      "start": 176,
+      "end": 178.6,
+      "layout": "chase",
       "id": "world-75"
     },
     {
-      "start": 349.0,
-      "end": 354.0,
-      "layout": "reveal",
+      "start": 178.6,
+      "end": 181,
+      "layout": "nose",
       "id": "world-76"
     },
     {
-      "start": 354.0,
-      "end": 359.0,
-      "layout": "hole",
+      "start": 181,
+      "end": 184,
+      "layout": "engineDetail",
       "id": "world-77"
     },
     {
-      "start": 368.0,
-      "end": 373.0,
-      "layout": "wide",
+      "start": 184,
+      "end": 186.08,
+      "layout": "rear",
       "id": "world-78"
     },
     {
-      "start": 373.0,
-      "end": 377.0,
-      "layout": "reveal",
+      "start": 186.08,
+      "end": 188,
+      "layout": "docking",
       "id": "world-79"
     },
     {
-      "start": 385.0,
-      "end": 390.0,
-      "layout": "side",
+      "start": 188,
+      "end": 190.6,
+      "layout": "hole",
       "id": "world-80"
     },
     {
-      "start": 390.0,
-      "end": 395.0,
-      "layout": "hole2",
+      "start": 190.6,
+      "end": 193,
+      "layout": "holeLow",
       "id": "world-81"
     },
     {
-      "start": 395.0,
-      "end": 400.0,
-      "layout": "close",
+      "start": 193,
+      "end": 195.86,
+      "layout": "wide",
       "id": "world-82"
     },
     {
-      "start": 400.0,
-      "end": 404.747,
-      "layout": "wide",
+      "start": 195.86,
+      "end": 198.5,
+      "layout": "highWide",
       "id": "world-83"
     },
     {
-      "start": 423.0,
-      "end": 429.0,
-      "layout": "reveal",
+      "start": 205.8,
+      "end": 207.984,
+      "layout": "relay",
       "id": "world-84"
     },
     {
-      "start": 429.0,
-      "end": 435.0,
-      "layout": "schematic",
+      "start": 207.984,
+      "end": 210,
+      "layout": "relay2",
       "id": "world-85"
     },
     {
-      "start": 443.0,
-      "end": 449.0,
-      "layout": "schematic2",
+      "start": 210,
+      "end": 213,
+      "layout": "relay2",
       "id": "world-86"
     },
     {
-      "start": 449.0,
-      "end": 454.0,
-      "layout": "wide",
+      "start": 213,
+      "end": 216,
+      "layout": "relay",
       "id": "world-87"
     },
     {
-      "start": 454.0,
-      "end": 459.0,
-      "layout": "hole2",
+      "start": 225,
+      "end": 227.496,
+      "layout": "relay",
       "id": "world-88"
     },
     {
-      "start": 474.0,
-      "end": 477.0,
-      "layout": "schematic",
+      "start": 227.496,
+      "end": 229.8,
+      "layout": "relay2",
       "id": "world-89"
     },
     {
-      "start": 477.0,
-      "end": 480.0,
-      "layout": "schematic2",
+      "start": 243,
+      "end": 245.08,
+      "layout": "close",
       "id": "world-90"
     },
     {
-      "start": 480.0,
-      "end": 484.0,
-      "layout": "reveal",
+      "start": 245.08,
+      "end": 247,
+      "layout": "wing",
       "id": "world-91"
     },
     {
-      "start": 505.0,
-      "end": 510.0,
-      "layout": "schematic",
+      "start": 247,
+      "end": 249.08,
+      "layout": "wide",
       "id": "world-92"
     },
     {
-      "start": 510.0,
-      "end": 515.0,
-      "layout": "wide",
+      "start": 249.08,
+      "end": 251,
+      "layout": "highWide",
       "id": "world-93"
     },
     {
-      "start": 515.0,
-      "end": 517.5,
+      "start": 251,
+      "end": 253.2,
       "layout": "side",
       "id": "world-94"
     },
     {
-      "start": 517.5,
-      "end": 520.0,
-      "layout": "engineDetail",
+      "start": 253.2,
+      "end": 255,
+      "layout": "antenna",
       "id": "world-95"
     },
     {
-      "start": 520.0,
-      "end": 523.946,
-      "layout": "rear",
+      "start": 255,
+      "end": 257.6,
+      "layout": "reveal",
       "id": "world-96"
     },
     {
-      "start": 523.946,
-      "end": 528.0,
-      "layout": "hole",
+      "start": 257.6,
+      "end": 260,
+      "layout": "highWide",
       "id": "world-97"
     },
     {
-      "start": 528.0,
-      "end": 531.0,
-      "layout": "reveal",
+      "start": 260,
+      "end": 262,
+      "layout": "hole",
       "id": "world-98"
     },
     {
-      "start": 535.5,
-      "end": 540.0,
-      "layout": "close",
+      "start": 262,
+      "end": 264,
+      "layout": "probe",
       "id": "world-99"
     },
     {
-      "start": 540.0,
-      "end": 543.0,
-      "layout": "astronaut",
+      "start": 264,
+      "end": 266.08,
+      "layout": "nose",
       "id": "world-100"
     },
     {
-      "start": 543.0,
-      "end": 546.0,
-      "layout": "astronaut2",
+      "start": 266.08,
+      "end": 268,
+      "layout": "underside",
       "id": "world-101"
     },
     {
-      "start": 546.0,
-      "end": 550.0,
+      "start": 268,
+      "end": 271.22,
       "layout": "wide",
       "id": "world-102"
     },
     {
-      "start": 550.0,
-      "end": 556.0,
-      "layout": "hole2",
+      "start": 271.22,
+      "end": 273.706,
+      "layout": "side",
       "id": "world-103"
     },
     {
-      "start": 563.0,
-      "end": 568.0,
-      "layout": "reveal",
+      "start": 273.706,
+      "end": 276,
+      "layout": "wing",
       "id": "world-104"
     },
     {
-      "start": 568.0,
-      "end": 572.0,
-      "layout": "side",
+      "start": 276,
+      "end": 279.12,
+      "layout": "astronaut",
       "id": "world-105"
     },
     {
-      "start": 572.0,
-      "end": 577.0,
-      "layout": "rear",
+      "start": 279.12,
+      "end": 282,
+      "layout": "astronaut2",
       "id": "world-106"
     },
     {
-      "start": 577.0,
-      "end": 581.427854,
-      "layout": "wide",
+      "start": 282,
+      "end": 284.6,
+      "layout": "astronaut2",
       "id": "world-107"
+    },
+    {
+      "start": 284.6,
+      "end": 287,
+      "layout": "astronaut",
+      "id": "world-108"
+    },
+    {
+      "start": 287,
+      "end": 290,
+      "layout": "astronaut",
+      "id": "world-109"
+    },
+    {
+      "start": 307,
+      "end": 310.994,
+      "layout": "astronaut2",
+      "id": "world-110"
+    },
+    {
+      "start": 310.994,
+      "end": 314.68,
+      "layout": "astronaut",
+      "id": "world-111"
+    },
+    {
+      "start": 327,
+      "end": 329.6,
+      "layout": "comparison",
+      "id": "world-112"
+    },
+    {
+      "start": 329.6,
+      "end": 332,
+      "layout": "comparison2",
+      "id": "world-113"
+    },
+    {
+      "start": 332,
+      "end": 335.12,
+      "layout": "comparison2",
+      "id": "world-114"
+    },
+    {
+      "start": 335.12,
+      "end": 338,
+      "layout": "comparison",
+      "id": "world-115"
+    },
+    {
+      "start": 338,
+      "end": 340.964,
+      "layout": "wide",
+      "id": "world-116"
+    },
+    {
+      "start": 340.964,
+      "end": 343.7,
+      "layout": "highWide",
+      "id": "world-117"
+    },
+    {
+      "start": 343.7,
+      "end": 346.456,
+      "layout": "hole2",
+      "id": "world-118"
+    },
+    {
+      "start": 346.456,
+      "end": 349,
+      "layout": "holeHigh",
+      "id": "world-119"
+    },
+    {
+      "start": 349,
+      "end": 351.6,
+      "layout": "reveal",
+      "id": "world-120"
+    },
+    {
+      "start": 351.6,
+      "end": 354,
+      "layout": "highWide",
+      "id": "world-121"
+    },
+    {
+      "start": 354,
+      "end": 356.6,
+      "layout": "hole",
+      "id": "world-122"
+    },
+    {
+      "start": 356.6,
+      "end": 359,
+      "layout": "holeLow",
+      "id": "world-123"
+    },
+    {
+      "start": 368,
+      "end": 370.5,
+      "layout": "wide",
+      "id": "world-124"
+    },
+    {
+      "start": 370.5,
+      "end": 373,
+      "layout": "probeReverse",
+      "id": "world-125"
+    },
+    {
+      "start": 373,
+      "end": 375.08,
+      "layout": "reveal",
+      "id": "world-126"
+    },
+    {
+      "start": 375.08,
+      "end": 377,
+      "layout": "highWide",
+      "id": "world-127"
+    },
+    {
+      "start": 385,
+      "end": 387.6,
+      "layout": "side",
+      "id": "world-128"
+    },
+    {
+      "start": 387.6,
+      "end": 390,
+      "layout": "wing",
+      "id": "world-129"
+    },
+    {
+      "start": 390,
+      "end": 392.6,
+      "layout": "hole2",
+      "id": "world-130"
+    },
+    {
+      "start": 392.6,
+      "end": 395,
+      "layout": "holeHigh",
+      "id": "world-131"
+    },
+    {
+      "start": 395,
+      "end": 397.6,
+      "layout": "close",
+      "id": "world-132"
+    },
+    {
+      "start": 397.6,
+      "end": 400,
+      "layout": "wing",
+      "id": "world-133"
+    },
+    {
+      "start": 400,
+      "end": 402.468,
+      "layout": "wide",
+      "id": "world-134"
+    },
+    {
+      "start": 402.468,
+      "end": 404.747,
+      "layout": "highWide",
+      "id": "world-135"
+    },
+    {
+      "start": 423,
+      "end": 426.12,
+      "layout": "reveal",
+      "id": "world-136"
+    },
+    {
+      "start": 426.12,
+      "end": 429,
+      "layout": "highWide",
+      "id": "world-137"
+    },
+    {
+      "start": 429,
+      "end": 432.12,
+      "layout": "schematic",
+      "id": "world-138"
+    },
+    {
+      "start": 432.12,
+      "end": 435,
+      "layout": "schematic2",
+      "id": "world-139"
+    },
+    {
+      "start": 443,
+      "end": 446.12,
+      "layout": "schematic2",
+      "id": "world-140"
+    },
+    {
+      "start": 446.12,
+      "end": 449,
+      "layout": "schematic",
+      "id": "world-141"
+    },
+    {
+      "start": 449,
+      "end": 451.6,
+      "layout": "wide",
+      "id": "world-142"
+    },
+    {
+      "start": 451.6,
+      "end": 454,
+      "layout": "highWide",
+      "id": "world-143"
+    },
+    {
+      "start": 454,
+      "end": 456.6,
+      "layout": "hole2",
+      "id": "world-144"
+    },
+    {
+      "start": 456.6,
+      "end": 459,
+      "layout": "holeHigh",
+      "id": "world-145"
+    },
+    {
+      "start": 474,
+      "end": 477,
+      "layout": "schematic",
+      "id": "world-146"
+    },
+    {
+      "start": 477,
+      "end": 480,
+      "layout": "schematic2",
+      "id": "world-147"
+    },
+    {
+      "start": 480,
+      "end": 482.08,
+      "layout": "reveal",
+      "id": "world-148"
+    },
+    {
+      "start": 482.08,
+      "end": 484,
+      "layout": "highWide",
+      "id": "world-149"
+    },
+    {
+      "start": 505,
+      "end": 507.6,
+      "layout": "schematic",
+      "id": "world-150"
+    },
+    {
+      "start": 507.6,
+      "end": 510,
+      "layout": "schematic2",
+      "id": "world-151"
+    },
+    {
+      "start": 510,
+      "end": 512.6,
+      "layout": "wide",
+      "id": "world-152"
+    },
+    {
+      "start": 512.6,
+      "end": 515,
+      "layout": "highWide",
+      "id": "world-153"
+    },
+    {
+      "start": 515,
+      "end": 517.5,
+      "layout": "side",
+      "id": "world-154"
+    },
+    {
+      "start": 517.5,
+      "end": 520,
+      "layout": "engineDetail",
+      "id": "world-155"
+    },
+    {
+      "start": 520,
+      "end": 522.052,
+      "layout": "rear",
+      "id": "world-156"
+    },
+    {
+      "start": 522.052,
+      "end": 523.946,
+      "layout": "docking",
+      "id": "world-157"
+    },
+    {
+      "start": 523.946,
+      "end": 526.054,
+      "layout": "hole",
+      "id": "world-158"
+    },
+    {
+      "start": 526.054,
+      "end": 528,
+      "layout": "holeLow",
+      "id": "world-159"
+    },
+    {
+      "start": 528,
+      "end": 531,
+      "layout": "reveal",
+      "id": "world-160"
+    },
+    {
+      "start": 535.5,
+      "end": 537.84,
+      "layout": "close",
+      "id": "world-161"
+    },
+    {
+      "start": 537.84,
+      "end": 540,
+      "layout": "wing",
+      "id": "world-162"
+    },
+    {
+      "start": 540,
+      "end": 543,
+      "layout": "astronaut",
+      "id": "world-163"
+    },
+    {
+      "start": 543,
+      "end": 546,
+      "layout": "astronaut2",
+      "id": "world-164"
+    },
+    {
+      "start": 546,
+      "end": 548.08,
+      "layout": "wide",
+      "id": "world-165"
+    },
+    {
+      "start": 548.08,
+      "end": 550,
+      "layout": "highWide",
+      "id": "world-166"
+    },
+    {
+      "start": 550,
+      "end": 553.12,
+      "layout": "hole2",
+      "id": "world-167"
+    },
+    {
+      "start": 553.12,
+      "end": 556,
+      "layout": "holeHigh",
+      "id": "world-168"
+    },
+    {
+      "start": 563,
+      "end": 565.6,
+      "layout": "reveal",
+      "id": "world-169"
+    },
+    {
+      "start": 565.6,
+      "end": 568,
+      "layout": "highWide",
+      "id": "world-170"
+    },
+    {
+      "start": 568,
+      "end": 570,
+      "layout": "side",
+      "id": "world-171"
+    },
+    {
+      "start": 570,
+      "end": 572,
+      "layout": "probe",
+      "id": "world-172"
+    },
+    {
+      "start": 572,
+      "end": 574.6,
+      "layout": "rear",
+      "id": "world-173"
+    },
+    {
+      "start": 574.6,
+      "end": 577,
+      "layout": "docking",
+      "id": "world-174"
+    },
+    {
+      "start": 577,
+      "end": 579.302,
+      "layout": "wide",
+      "id": "world-175"
+    },
+    {
+      "start": 579.302,
+      "end": 581.427854,
+      "layout": "highWide",
+      "id": "world-176"
     }
   ]
 }
