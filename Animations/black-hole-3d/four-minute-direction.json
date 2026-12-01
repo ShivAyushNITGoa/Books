@@ -1,0 +1,18 @@
+{
+  "status": "Editorial timing based on unverified speech recognition; not captions or manually approved sync.",
+  "duration": 240,
+  "sequences": [
+    {"start": 0, "end": 8.8, "narrative": "Peaceful space, ship working", "visual": "Close exterior ship and stars; hole revealed as the camera turns."},
+    {"start": 8.8, "end": 21, "narrative": "A black hole; the sensible response would be to leave", "visual": "Hole reveal followed by a smooth side pass of the ship."},
+    {"start": 21, "end": 33.3, "narrative": "Curiosity and the dark silhouette", "visual": "Chase composition; labeled disk-dimmed shadow study."},
+    {"start": 33.3, "end": 52, "narrative": "Gravity traps light; what happens inside?", "visual": "Ship, black-hole exterior and a second closer pass."},
+    {"start": 52, "end": 63, "narrative": "Stretching, time and other questions", "visual": "Brief question titles over the continuous exterior scene."},
+    {"start": 63, "end": 106.45, "narrative": "Stars bend into arcs: gravitational lensing", "visual": "Close background-star and shadow study; disk intentionally dimmed and labeled."},
+    {"start": 106.45, "end": 138.01, "narrative": "Superheated gas and an accretion disk", "visual": "Disk brightness returns; an oblique fly-by with the ship."},
+    {"start": 138.01, "end": 157, "narrative": "The event horizon is not a solid surface", "visual": "Ship and exterior model; explicitly distinguish shadow from horizon."},
+    {"start": 157, "end": 196, "narrative": "Crossing and the impossibility of escape", "visual": "Labeled causal light-path schematic; no literal exterior crossing simulation."},
+    {"start": 196, "end": 207, "narrative": "A distant observer sees something different", "visual": "Continuous camera move away from the ship toward the relay."},
+    {"start": 207, "end": 229, "narrative": "Remote signals delay, redden and fade", "visual": "Distant relay, symbolic signal path and widening arrival intervals; not to scale."},
+    {"start": 229, "end": 240, "narrative": "The falling observer's own clock ticks normally", "visual": "Continuous return toward the craft and an illustrative onboard-time dial."}
+  ]
+}
