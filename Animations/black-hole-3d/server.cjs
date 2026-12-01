@@ -6,7 +6,7 @@ const port=Number(process.env.PORT||42372);const types={'.html':'text/html; char
 http.createServer((req,res)=>{
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);return res.end();}
  let url;try{url=decodeURIComponent(new URL(req.url,'http://local').pathname);}catch{res.writeHead(400);return res.end();}
- let dir=root,relative=url==='/'?'index.html':url.slice(1);if(url.startsWith('/three/')){dir=three;relative=url.slice('/three/'.length);}
+ let dir=root,relative=url==='/'?(process.env.DEFAULT_PAGE||'index.html'):url.slice(1);if(url.startsWith('/three/')){dir=three;relative=url.slice('/three/'.length);}
  const file=path.resolve(dir,relative);if(!file.startsWith(path.resolve(dir)+path.sep)){res.writeHead(403);return res.end();}
  fs.stat(file,(err,st)=>{if(err||!st.isFile()){res.writeHead(404);return res.end('Not found');}let a=0,b=st.size-1,range=req.headers.range;
  if(range){const k=/^bytes=(\d*)-(\d*)$/.exec(range);if(!k||(!k[1]&&!k[2])){res.writeHead(416,{'Content-Range':`bytes */${st.size}`});return res.end();}if(!k[1])a=Math.max(0,st.size-Number(k[2]));else{a=Number(k[1]);if(k[2])b=Math.min(b,Number(k[2]));}if(a>b||a>=st.size){res.writeHead(416,{'Content-Range':`bytes */${st.size}`});return res.end();}}

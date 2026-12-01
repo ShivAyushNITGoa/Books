@@ -1,6 +1,20 @@
 # What would happen if you fell into a black hole? — landscape draft
 
-A **9:41**, 16:9 procedural Three.js interactive draft using the supplied narration. All 15 narration clips were generated in the same selected voice, in two batches (01–10 and 11–15). **No finished MP4 has been rendered.** The narration, music, visual timing and scientific wording have not been human-listened or approved.
+## New two-minute visual study (current direction)
+
+`two-minute.html` and `two-minute.js` contain the rebuilt **0:00–2:00** continuous-world preview, including the second minute's gravitational lensing and accretion-disk approach. `first-minute.html` and `first-minute.js` preserve the original 0:00–1:00 study. Both use the existing voice-and-score track, stopped at the respective preview endpoint. Use the seek bar to review the new minute; timing is still estimated and has not been human-listened. This is an interactive visual study, **not a video export**. Do not render until requested by the user.
+
+Start the current preview from the repository root with `PORT=42374 DEFAULT_PAGE=two-minute.html node Animations/black-hole-3d/server.cjs`. It uses the same Three.js dependency as the older preview. The full-screen background is computationally intensive: playback can skip frames, especially on software rendering. `check-two-minute.mjs` runs via the toolkit's restricted runtime and checks the first-minute poses against the preserved study, the 60-second seam, deterministic seeking, audio progress and 3,601 analytic camera samples. `test-geodesics.py` tests a few representative ray-capture cases against the Schwarzschild critical impact parameter. These are regression checks, not full physical validation or listening review.
+
+### Physical model and limitations
+
+The background shader integrates spatial null-geodesic trajectories for an idealized non-rotating Schwarzschild black hole, in units where the Schwarzschild radius is one. It includes gravitational deflection, photon capture, a thin equatorial disk outside the Schwarzschild ISCO at 3 radii, and **approximate** gravitational and Doppler brightness shifts. The ray integrator has a fixed 160-step limit: near-critical rays can remain unresolved and are treated as escaped, so the narrow photon ring, detailed light paths and colors are not precision results. The ray background is computed at 800×450 and upsampled under the 1280×720 3D foreground. Disk temperature, turbulent structures, opacity, sky and exposure are artistic simplifications, not radiative-transfer or magnetohydrodynamic simulations. The oversized spacecraft is composited without relativistic lensing or depth occlusion against the traced background; its scale, lighting and authored trajectory are illustrative rather than physically calculated. Camera and ship remain outside the horizon in these two minutes. No black-hole crossing or interior is depicted here.
+
+Latest automated two-minute check: 3,601 sampled 30 fps poses; maximum camera movement 0.1001 units and rotation 0.3795° per sample; smallest camera and ship radii 25.356 and 11.221 units; minimum camera-to-ship-center distance 6.352 units. At 60 seconds the position difference across ±10 microseconds was 0.0000381 units; original first-minute poses matched at five samples. This is not a check for near-plane/mesh intersections or continuous-time collisions.
+
+## Earlier full-script blocking draft (superseded visual direction)
+
+A **9:41**, 16:9 procedural Three.js interactive draft using the supplied narration. All 15 narration clips were generated in the same selected voice, in two batches (01–10 and 11–15). **No finished black-hole MP4 has been rendered.** The narration, music, visual timing and scientific wording have not been human-listened or approved.
 
 ## Project
 
