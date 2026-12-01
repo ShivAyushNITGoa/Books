@@ -1,0 +1,368 @@
+{
+  "status": "Editorial timing and captions are approximate and need listening review; narrated cutaways are illustrative or schematic.",
+  "duration": 581.427854,
+  "sequences": [
+    {
+      "start": 0,
+      "end": 8.8,
+      "narrative": "Peaceful space, ship working",
+      "visual": "Close exterior ship and stars; hole revealed as the camera turns."
+    },
+    {
+      "start": 8.8,
+      "end": 21,
+      "narrative": "A black hole; the sensible response would be to leave",
+      "visual": "Hole reveal followed by a smooth side pass of the ship."
+    },
+    {
+      "start": 21,
+      "end": 33.3,
+      "narrative": "Curiosity and the dark silhouette",
+      "visual": "Chase composition; labeled disk-dimmed shadow study."
+    },
+    {
+      "start": 33.3,
+      "end": 52,
+      "narrative": "Gravity traps light; what happens inside?",
+      "visual": "Ship, black-hole exterior and a second closer pass."
+    },
+    {
+      "start": 52,
+      "end": 63,
+      "narrative": "Stretching, time and other questions",
+      "visual": "Brief question titles over the continuous exterior scene."
+    },
+    {
+      "start": 63,
+      "end": 106.45,
+      "narrative": "Stars bend into arcs: gravitational lensing",
+      "visual": "Close background-star and shadow study; disk intentionally dimmed and labeled."
+    },
+    {
+      "start": 106.45,
+      "end": 138.01,
+      "narrative": "Superheated gas and an accretion disk",
+      "visual": "Disk brightness returns; an oblique fly-by with the ship."
+    },
+    {
+      "start": 138.01,
+      "end": 157,
+      "narrative": "The event horizon is not a solid surface",
+      "visual": "Ship and exterior model; explicitly distinguish shadow from horizon."
+    },
+    {
+      "start": 157,
+      "end": 196,
+      "narrative": "Crossing and the impossibility of escape",
+      "visual": "Labeled causal light-path schematic; no literal exterior crossing simulation."
+    },
+    {
+      "start": 196,
+      "end": 207,
+      "narrative": "A distant observer sees something different",
+      "visual": "Continuous camera move away from the ship toward the relay."
+    },
+    {
+      "start": 207,
+      "end": 229,
+      "narrative": "Remote signals delay, redden and fade",
+      "visual": "Distant relay, symbolic signal path and widening arrival intervals; not to scale."
+    },
+    {
+      "start": 229,
+      "end": 247,
+      "narrative": "The falling observer's own clock ticks normally",
+      "visual": "Continuous return toward the craft and an illustrative onboard-time dial."
+    },
+    {
+      "start": 247,
+      "end": 260,
+      "narrative": "Both perspectives; gravity and relative time",
+      "visual": "Qualitative comparison of received signal timing and onboard clock."
+    },
+    {
+      "start": 260,
+      "end": 271.22,
+      "narrative": "You cannot see the entire future of the universe",
+      "visual": "Ship in the continuous exterior world, with a short explanatory note."
+    },
+    {
+      "start": 271.22,
+      "end": 289.51,
+      "narrative": "Different parts of the body feel different gravitational pull",
+      "visual": "A labeled three-dimensional astronaut diagram shows radial tidal stretching and sideways compression."
+    },
+    {
+      "start": 289.51,
+      "end": 314.69,
+      "narrative": "Stretch lengthwise while squeezed sideways",
+      "visual": "The schematic figure deforms gradually and holds the tidal illustration; not a literal interior view."
+    },
+    {
+      "start": 314.69,
+      "end": 324.2,
+      "narrative": "A smaller black hole can have lethal tidal forces before the horizon",
+      "visual": "A labeled 3D mass comparison appears next to the ship; stronger relative tides for the smaller icon."
+    },
+    {
+      "start": 324.2,
+      "end": 343.7,
+      "narrative": "Supermassive holes can have weaker tides at the horizon, but crossing is not escape",
+      "visual": "The comparison emphasizes the larger icon and the inverse mass-squared horizon scaling."
+    },
+    {
+      "start": 343.7,
+      "end": 357.37,
+      "narrative": "Deeper inside, classical predictions become uncertain",
+      "visual": "Continuous exterior composition is overlaid with a labeled abstract coordinate motif, not an interior view."
+    },
+    {
+      "start": 357.37,
+      "end": 360,
+      "narrative": "Classical theory predicts a singularity",
+      "visual": "The theory limit is labeled; quantum-gravity behavior remains uncertain."
+    },
+    {
+      "start": 360,
+      "end": 367,
+      "narrative": "Classical description and divergent density",
+      "visual": "The abstract classical-theory limit continues; not a literal interior view."
+    },
+    {
+      "start": 367,
+      "end": 377,
+      "narrative": "The familiar equations cease to give reliable answers; the deepest interior is unknown",
+      "visual": "A labeled schematic fades from the singularity statement to the limit of classical equations."
+    },
+    {
+      "start": 377,
+      "end": 391,
+      "narrative": "Gravity and quantum mechanics need a better combined theory under extreme conditions",
+      "visual": "The continuous exterior shot carries an abstract coordinate motif, interlocking 3D theory symbols and a quantum-gravity limitation; these symbols are not a physical model."
+    },
+    {
+      "start": 391,
+      "end": 404.747167,
+      "narrative": "Could it be a point, something else, or a breakdown of our concepts? We do not know",
+      "visual": "The uncertainty title holds, then the schematic fades back to the ship."
+    },
+    {
+      "start": 404.747167,
+      "end": 415.8,
+      "narrative": "The idea that a falling observer sees the entire future of the universe",
+      "visual": "A ship-mounted 3D conceptual timeline introduces this imagined claim, not a prediction."
+    },
+    {
+      "start": 415.8,
+      "end": 420,
+      "narrative": "Imagine stars forming, galaxies colliding and civilizations rising and disappearing",
+      "visual": "The schematic timeline shows symbolic stars, galaxy and civilization icons, continuing into the next minute."
+    },
+    {
+      "start": 420,
+      "end": 424.8,
+      "narrative": "The imagined cosmic future, before final moments",
+      "visual": "The ship-mounted imagined timeline continues, then gently fades."
+    },
+    {
+      "start": 424.8,
+      "end": 433.8,
+      "narrative": "There is a problem: time distortion does not automatically yield unlimited future vision",
+      "visual": "The imagined timeline gives way to an explicit no-guaranteed-fast-forward title."
+    },
+    {
+      "start": 433.8,
+      "end": 449,
+      "narrative": "What can be observed depends on the black hole, trajectory, and light that can reach the observer",
+      "visual": "A ship-mounted qualitative 3D light-access schematic depicts possible signals; paths are not computed geodesics."
+    },
+    {
+      "start": 449,
+      "end": 457.711896,
+      "narrative": "No guaranteed cosmic fast-forward; some mysteries remain unsolved",
+      "visual": "The schematic recedes into the continuous exterior world as the next question approaches."
+    },
+    {
+      "start": 457.711896,
+      "end": 466.3,
+      "narrative": "Introduce the black hole information paradox",
+      "visual": "A ship-mounted geometric information pattern and horizon icon introduce the question, not a solution."
+    },
+    {
+      "start": 466.3,
+      "end": 475.6,
+      "narrative": "Quantum theory suggests information about a physical state does not simply disappear",
+      "visual": "The animated symbolic state pattern is explicitly labeled, not a literal depiction of information."
+    },
+    {
+      "start": 475.6,
+      "end": 480,
+      "narrative": "What happens to information describing something that falls in?",
+      "visual": "The pattern approaches a schematic horizon icon; the open question continues past the end of this preview."
+    },
+    {
+      "start": 480,
+      "end": 484.4,
+      "narrative": "What happens to the information, and what if the black hole disappears?",
+      "visual": "The symbolic state pattern approaches the horizon icon while the question continues; neither shows an answer."
+    },
+    {
+      "start": 484.4,
+      "end": 491.3,
+      "narrative": "Hawking showed black holes should lose energy through Hawking radiation",
+      "visual": "The same ship-mounted horizon icon emits symbolic packets; they are not a physical radiation spectrum or simulation."
+    },
+    {
+      "start": 491.3,
+      "end": 500.65,
+      "narrative": "Over extremely long times an isolated black hole could evaporate; what about what fell in?",
+      "visual": "The schematic icon shrinks on an exaggerated timescale while the exterior background remains unchanged."
+    },
+    {
+      "start": 500.65,
+      "end": 505.4,
+      "narrative": "Does the information vanish or is it encoded in radiation?",
+      "visual": "The open question remains on screen over the illustrative radiation symbols, without asserting an answer."
+    },
+    {
+      "start": 505.4,
+      "end": 513,
+      "narrative": "There has been major progress but foundational questions remain",
+      "visual": "The symbolic display continues then fades while the camera moves through the same exterior world."
+    },
+    {
+      "start": 513,
+      "end": 523.946854,
+      "narrative": "Black holes retain major mysteries and the ship cannot solve them",
+      "visual": "The camera returns to a clean ship and black-hole composition."
+    },
+    {
+      "start": 523.946854,
+      "end": 531.25,
+      "narrative": "Recap: falling toward a black hole and seeing distorted light",
+      "visual": "Continuous exterior lensing and a brief recap title."
+    },
+    {
+      "start": 531.25,
+      "end": 534.85,
+      "narrative": "Crossing a boundary from which nothing escapes",
+      "visual": "A short, labeled radial-causal schematic returns; the exterior ship does not literally cross."
+    },
+    {
+      "start": 534.85,
+      "end": 539.85,
+      "narrative": "Time behaves differently; the outcome depends on black-hole properties",
+      "visual": "A ship-mounted clock symbol accompanies a perspective recap, not a quantitative rate."
+    },
+    {
+      "start": 539.85,
+      "end": 540,
+      "narrative": "Tidal forces can stretch a falling observer",
+      "visual": "The tidal recap begins and continues after the preview endpoint."
+    },
+    {
+      "start": 540,
+      "end": 544,
+      "narrative": "Tidal forces could stretch a falling observer",
+      "visual": "The earlier schematic 3D astronaut and radial and transverse arrows briefly return in the same exterior world."
+    },
+    {
+      "start": 544,
+      "end": 549,
+      "narrative": "Eventually the description reaches a region where current understanding breaks down",
+      "visual": "The symbolic figure recedes and abstract interlocking theory forms return; no interior is simulated."
+    },
+    {
+      "start": 549,
+      "end": 555.75,
+      "narrative": "The strangest thing is how much is still unknown",
+      "visual": "The theory symbols fade over the continuously moving exterior view."
+    },
+    {
+      "start": 555.75,
+      "end": 563,
+      "narrative": "We have discovered black holes, measured effects, photographed shadows and developed theories",
+      "visual": "An explicitly simulated exterior lensing view is labeled, including the distinction between shadow and horizon; it is not a photograph."
+    },
+    {
+      "start": 563,
+      "end": 570.75,
+      "narrative": "The event horizon hides the ultimate mystery; remember a simple rule",
+      "visual": "The camera and ship continue through the exterior, with an uncertainty reminder."
+    },
+    {
+      "start": 570.75,
+      "end": 578.09,
+      "narrative": "When the universe gives you a giant black hole, you do not have to investigate",
+      "visual": "The exterior ship follows an outward authored path while the closing warning appears."
+    },
+    {
+      "start": 578.09,
+      "end": 581.427854,
+      "narrative": "Especially with a one-hundred-percent no-return policy",
+      "visual": "Closing title identifies the one-way boundary; ship remains outside and has not escaped from inside."
+    }
+  ],
+  "cutaways": [
+    {
+      "start": 0.2,
+      "end": 7.5,
+      "scene": "Imagined flight deck"
+    },
+    {
+      "start": 77,
+      "end": 84,
+      "scene": "Conceptual lensing grid"
+    },
+    {
+      "start": 111,
+      "end": 119,
+      "scene": "Stylized accretion flow"
+    },
+    {
+      "start": 145,
+      "end": 153,
+      "scene": "Horizon boundary schematic"
+    },
+    {
+      "start": 181,
+      "end": 188,
+      "scene": "Illustrative propulsion"
+    },
+    {
+      "start": 210,
+      "end": 216,
+      "scene": "Distant observer relay"
+    },
+    {
+      "start": 236,
+      "end": 243,
+      "scene": "Clock comparison"
+    },
+    {
+      "start": 320,
+      "end": 327,
+      "scene": "Mass and tides comparison"
+    },
+    {
+      "start": 377,
+      "end": 385,
+      "scene": "Limits of theory"
+    },
+    {
+      "start": 415,
+      "end": 423,
+      "scene": "Imagined galaxy future"
+    },
+    {
+      "start": 486,
+      "end": 494,
+      "scene": "Symbolic Hawking radiation"
+    },
+    {
+      "start": 556,
+      "end": 563,
+      "scene": "Telescope and simulated shadow"
+    }
+  ]
+}
