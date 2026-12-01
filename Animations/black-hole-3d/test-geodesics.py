@@ -28,3 +28,11 @@ assert trace(4.)[0]=='escape'
 print(f'Schwarzschild critical impact parameter: {critical:.6f} r_s')
 for b in (2.5,2.58,2.595,2.60,2.7,4.):print(f'b={b}: {trace(b)}')
 print('Near-critical rays and finite step sizes remain approximate.')
+# The chart uses Painlevé–Gullstrand radial coordinate speeds with r_s=c=1.
+def radial_null_speed(r, outgoing):
+    return -math.sqrt(1/r)+(1 if outgoing else -1)
+assert radial_null_speed(1.5, True)>0
+assert radial_null_speed(1., True)==0
+assert radial_null_speed(.8, True)<0
+assert all(radial_null_speed(r, False)<0 for r in (.8,1.,1.5))
+print('Schematic radial null directions: outside, horizon, inside passed.')
