@@ -1,5 +1,6 @@
 import {makeDetailScenes} from './story-2d-details.js';
 import {makeClarityScenes,horizonModel} from './story-2d-clarity.js';
+import {makeExplainScenes} from './story-2d-explain.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -99,7 +100,9 @@ const sequences=[
  [533.92,538.0,'clocks','TIME AND PERSPECTIVE','RECAP · ILLUSTRATIVE'],
  [538.0,543.98,'tides','TIDAL FORCES','RECAP · SCHEMATIC'],
  [543.98,554.82,'theory','THE LIMITS OF WHAT WE KNOW','RECAP · ABSTRACT'],
- [554.82,565.46,'observatory','WHAT WE CAN OBSERVE','TELESCOPE ARRAY · ILLUSTRATION'],
+ [554.82,558.62,'observatory','MEASURING THEIR EFFECTS','ORBITAL EVIDENCE · ILLUSTRATION'],
+ [558.62,562.11,'shadowObservation','IMAGING A SHADOW','SYMBOLIC · NOT TELESCOPE DATA'],
+ [562.11,565.46,'theory','THE MYSTERY REMAINS','RECAP · ABSTRACT'],
  [565.46,581.427854,'departure','SOME THINGS ARE BETTER LEFT UNEXPLORED','ARTISTIC EXTERIOR · NOT AN ESCAPE FROM INSIDE']
 ].map(([start,end,scene,title,note],index)=>({start,end,scene,title,note,index}));
 for(let i=0;i<sequences.length;i++){if(sequences[i].end<=sequences[i].start||i&&sequences[i].start!==sequences[i-1].end)throw Error('Invalid 2.5D story sequence');}
@@ -195,7 +198,8 @@ function exterior(scene,t,shot){
 }
 const details=makeDetailScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,star,galaxy,observer,infoBits});
 const clarity=makeClarityScenes({ctx,palette,PI,TAU,mix,clamp,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,observer,infoBits});
-function sceneDraw(scene,t,u,shot){if(clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const explain=makeExplainScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,galaxy,observer,panel});
+function sceneDraw(scene,t,u,shot){if(explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}
