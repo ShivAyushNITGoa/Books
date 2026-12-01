@@ -1,6 +1,7 @@
 import {makeDetailScenes} from './story-2d-details.js';
 import {makeClarityScenes,horizonModel} from './story-2d-clarity.js';
 import {makeExplainScenes} from './story-2d-explain.js';
+import {makeNarrativeScenes} from './story-2d-narrative.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -39,7 +40,8 @@ const sequences=[
  [78.92,80.89,'noglass','EXCEPT THERE IS NO GLASS','SCHEMATIC LENSING ANALOGY'],
  [80.89,90.85,'lens','GRAVITATIONAL LENSING','SCHEMATIC · NOT RAY-TRACED'],
  [90.85,96.73,'light','ONE SOURCE, MULTIPLE PATHS','ILLUSTRATIVE ALIGNMENT'],
- [96.73,106.55,'window','A STRANGE VIEW','IMAGINED VIEW · NOT RAY-TRACED'],
+ [96.73,99.07,'window','A STRANGE VIEW','IMAGINED VIEW · NOT RAY-TRACED'],
+ [99.07,106.55,'warpedWindow','THE FUNHOUSE VIEW','IMAGINED · NOT RAY-TRACED'],
  [106.55,108.69,'approach','GETTING CLOSER','IMAGINED EXTERIOR'],
  [108.69,114.21,'disk','THE ACCRETION DISK','STYLIZED GAS'],
  [114.21,117.55,'gas','FAST, HOT GAS','ILLUSTRATION · NOT FLUID SIMULATION'],
@@ -49,28 +51,36 @@ const sequences=[
  [138.1,141.28,'fall','THE IMPORTANT MOMENT','IMAGINED EXTERIOR'],
  [141.28,143.39,'horizonMap','APPROACHING THE HORIZON','CROSS-SECTION · SCHEMATIC'],
  [143.39,154.04,'boundary','THE EVENT HORIZON','CAUSAL SCHEMATIC'],
- [154.04,164.73,'crossing','NOT A SOLID SURFACE','DIAGRAM · NOT AN INTERIOR VIEW'],
+ [154.04,156.81,'crossing','NOT A SOLID SURFACE','DIAGRAM · NOT AN INTERIOR VIEW'],
+ [156.81,164.73,'surfaceContrast','NOT A COSMIC WALL','COMPARISON · SCHEMATIC'],
  [164.73,171.96,'crossing','CROSSING A BOUNDARY','DIAGRAM · NOT A CAMERA VIEW'],
  [171.96,176.24,'causal','EVERY FUTURE PATH LEADS IN','RADIAL CAUSAL SCHEMATIC'],
- [176.24,186.43,'engines','NO ENGINE CAN REVERSE IT','CAUSAL SCHEMATIC'],
+ [176.24,182.17,'engines','NO ENGINE CAN REVERSE IT','CAUSAL SCHEMATIC'],
+ [182.17,185.08,'rocketFull','ENGINES AT FULL POWER','INSIDE HORIZON · SCHEMATIC'],
+ [185.08,186.43,'turnAround','TURNING AROUND','INSIDE HORIZON · SCHEMATIC'],
  [186.43,191.91,'complaint','A VERY STRONGLY WORDED COMPLAINT','METAPHOR · NOT A PHYSICAL VIEW'],
  [191.91,198.05,'causal','NO FUTURE EXIT','RADIAL CAUSAL SCHEMATIC'],
  [198.05,210.17,'observer','THE DISTANT OBSERVER','TWO PERSPECTIVES · ILLUSTRATIVE'],
  [210.17,214.36,'slowing','MOTION APPEARS TO SLOW','DISTANT VIEW · SCHEMATIC'],
  [214.36,217,'signals','SIGNALS ARRIVE LATER','SCHEMATIC · NOT COMPUTED'],
- [217,225.28,'redshift','REDSHIFT AND FADING','SCHEMATIC · NOT QUANTITATIVE'],
- [225.28,230.5,'observer','A DISTANT VIEW','ILLUSTRATIVE OBSERVATION'],
- [230.5,242.34,'localclock','YOUR CLOCK KEEPS TICKING','LOCAL PROPER TIME · SCHEMATIC'],
+ [217,222.35,'redshift','REDSHIFT','SCHEMATIC · NOT QUANTITATIVE'],
+ [222.35,225.28,'fadeObserver','FADING FROM VIEW','DISTANT VIEW · SCHEMATIC'],
+ [225.28,230.5,'stallView','A DISTANT VIEW','ILLUSTRATIVE OBSERVATION'],
+ [230.5,237.05,'localclock','YOUR CLOCK KEEPS TICKING','LOCAL PROPER TIME · SCHEMATIC'],
+ [237.05,242.34,'fastforward','NO COSMIC FAST-FORWARD','METAPHOR · NOT AN INTERIOR VIEW'],
  [242.34,248.3,'crossing','FINITE LOCAL TIME','SCHEMATIC · NOT A CAMERA VIEW'],
  [248.3,258.4,'clocks','BOTH PERSPECTIVES MATTER','ILLUSTRATIVE CLOCKS'],
  [258.4,271.36,'futurelimit','NOT A COSMIC FAST-FORWARD','LIGHT ACCESS · SCHEMATIC'],
  [271.36,274.64,'fall','DEEPER IN THE STORY','ILLUSTRATION · NOT AN INTERIOR VIEW'],
  [274.64,279.02,'gradient','GRAVITY IS NOT UNIFORM','TIDAL DIFFERENCE · SCHEMATIC'],
- [279.02,287.9,'gradient','GRAVITY IS NOT UNIFORM','TIDAL DIFFERENCE · SCHEMATIC'],
+ [279.02,284.49,'gradient','GRAVITY IS NOT UNIFORM','TIDAL DIFFERENCE · SCHEMATIC'],
+ [284.49,287.9,'tidalNaming','WHAT IS A TIDAL FORCE?','RELATIVE PULL · SCHEMATIC'],
  [287.9,300,'tides','STRETCHED AND SQUEEZED','SCHEMATIC · NOT BIOMECHANICS'],
  [300,314.79,'stretch','SPAGHETTIFICATION','EXAGGERATED ILLUSTRATION'],
- [314.79,323.01,'massSmall','SMALLER BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
- [323.01,333.96,'massLarge','SUPERMASSIVE BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
+ [314.79,320.26,'massSmall','SMALLER BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
+ [320.26,323.01,'tidesBefore','TIDES BEFORE THE HORIZON','SCHEMATIC · CONDITIONS VARY'],
+ [323.01,328.75,'massLarge','SUPERMASSIVE BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
+ [328.75,333.96,'tidesCross','CROSSING IN WEAKER TIDES','SCHEMATIC · CONDITIONS VARY'],
  [333.96,341.29,'causal','THE EXIT IS STILL LOST','CAUSAL SCHEMATIC'],
  [341.29,345.4,'elevator','AN UNCOMFORTABLE ANALOGY','METAPHOR · NOT AN INTERIOR VIEW'],
  [345.4,349.93,'unknown','WHERE OUR MODEL ENDS','CLASSICAL DESCRIPTION · SCHEMATIC'],
@@ -93,7 +103,7 @@ const sequences=[
  [491.24,499.14,'evaporation','AN ISOLATED HOLE CAN EVAPORATE','EXAGGERATED TIMESCALE'],
  [499.14,502.82,'information','WHERE DOES THE INFORMATION GO?','UNRESOLVED · SYMBOLIC'],
  [502.82,505.38,'encoded','INFORMATION IN THE RADIATION?','OPEN QUESTION · SYMBOLIC'],
- [505.38,511.42,'information','THE PARADOX REMAINS','UNRESOLVED · SYMBOLIC'],
+ [505.38,511.42,'research','PROGRESS AND OPEN QUESTIONS','RESEARCH · SYMBOLIC'],
  [511.42,524.04,'theory','THE MYSTERY REMAINS','THEORY STILL DEVELOPING'],
  [524.04,530.8,'lens','A DISTORTED UNIVERSE','RECAP · SCHEMATIC'],
  [530.8,533.92,'boundary','A ONE-WAY BOUNDARY','RECAP · SCHEMATIC'],
@@ -103,7 +113,9 @@ const sequences=[
  [554.82,558.62,'observatory','MEASURING THEIR EFFECTS','ORBITAL EVIDENCE · ILLUSTRATION'],
  [558.62,562.11,'shadowObservation','IMAGING A SHADOW','SYMBOLIC · NOT TELESCOPE DATA'],
  [562.11,565.46,'theory','THE MYSTERY REMAINS','RECAP · ABSTRACT'],
- [565.46,581.427854,'departure','SOME THINGS ARE BETTER LEFT UNEXPLORED','ARTISTIC EXTERIOR · NOT AN ESCAPE FROM INSIDE']
+ [565.46,570.75,'departure','REMEMBER THE RULE','ARTISTIC EXTERIOR · NOT AN ESCAPE FROM INSIDE'],
+ [570.75,575.47,'chooseAway','YOU DO NOT HAVE TO INVESTIGATE','EXTERIOR THOUGHT EXPERIMENT'],
+ [575.47,581.427854,'departure','SOME THINGS ARE BETTER LEFT UNEXPLORED','ARTISTIC EXTERIOR · NOT AN ESCAPE FROM INSIDE']
 ].map(([start,end,scene,title,note],index)=>({start,end,scene,title,note,index}));
 for(let i=0;i<sequences.length;i++){if(sequences[i].end<=sequences[i].start||i&&sequences[i].start!==sequences[i-1].end)throw Error('Invalid 2.5D story sequence');}
 const palette={ink:'#08111b',night:'#050914',cream:'#f5ead4',muted:'#9bb1bb',blue:'#89d4e1',gold:'#f6bf84',orange:'#eb8051',red:'#c95843'};
@@ -199,7 +211,8 @@ function exterior(scene,t,shot){
 const details=makeDetailScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,star,galaxy,observer,infoBits});
 const clarity=makeClarityScenes({ctx,palette,PI,TAU,mix,clamp,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,observer,infoBits});
 const explain=makeExplainScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,galaxy,observer,panel});
-function sceneDraw(scene,t,u,shot){if(explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const narrative=makeNarrativeScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,clock,panel,star,galaxy,observer,infoBits,horizonModel});
+function sceneDraw(scene,t,u,shot){if(narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}

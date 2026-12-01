@@ -1,0 +1,67 @@
+# Narration-to-visual analysis — 2.5D working study
+
+## What was analyzed and what remains uncertain
+
+The source is the full 581.428-second narration clock plus the 205 cues in `caption-draft.json`. The first ten clips were reconstructed from unverified recognition; later clips use the supplied script, with approximate automatic alignment. The following is an **editorial analysis of a provisional transcript**, not a human-verified transcript or word-level sync. The original narration, length and pace have not been changed. Review by listening is still required, especially around short jokes, phrase boundaries and sound mix. Times below are approximate seconds on that clock.
+
+The intended viewer is a non-specialist. The story uses a single recognizable ship, a continuous exterior trajectory, and clearly labeled cutaways when the explanation stops being an exterior camera view. Repetition of the same object in a diagram means an explanatory analogy, not a second physical ship. Hard cuts change compositions but the time-driven exterior world does not reset. The horizon crossing, turning ship, distant fading and imagined montage also use absolute-time animation within their respective schematic sections.
+
+## Analysis and visual plan
+
+| Narration interval | What the viewer needs to understand | Visual decision / status |
+|---|---|---|
+| 0–9.6 | A person and a working ship in quiet space encounter something unexpected. | Traveller, ship and then reveal in separate exterior cuts; shared world track. |
+| 9.6–24.17 | Turning away is sensible, but curiosity motivates the approach. | Choice comparison followed by the ongoing exterior approach. |
+| 24.17–33.39 | The object looks dark; darkness is not itself a surface. | Disk-isolated shadow with explicit shadow-versus-horizon caveat. |
+| 33.39–43.1 | Gravity, light and the black hole are related. | Conceptual grid and dark object; not a calculation of spacetime. |
+| 43.1–49.53 | The story introduces a one-way boundary before the detailed explanation. | Contrasting future-directed radial signal directions, then return to the approach. |
+| 49.53–58.35 | Questions preview tides, time and the future. | Brief explanatory teasers, not claims that the future can actually be watched. |
+| 58.35–63.11 | Insurance is a joke and the story begins. | An invented policy and a cockpit; neither is a real document or an interior observation. |
+| 63.11–69.31 | A traveller sees the surroundings become strange. | Cockpit, then one source and an artistic multiple-image/arcs comparison. |
+| 69.31–74.79 | Apparent arcs arise from curved light paths. | Animated source-to-observer paths and a separate stylized image. |
+| 74.79–80.89 | A glass lens is an analogy, not a component of the hole. | Glass symbol appears and is then removed. |
+| 80.89–96.73 | Gravity changes light paths and the apparent locations of background sources. | Lensing paths and source/observer comparison; paths are not computed geodesics. |
+| 96.73–106.55 | The funhouse-mirror joke is about a distorted view. | Cockpit window changes to an authored field of stretched star images around the same hole. |
+| 106.55–114.21 | A glowing accretion disk is gas surrounding some holes. | Exterior approach followed by layered disk with a callout. The hole is not always surrounded by such a disk. |
+| 114.21–122.89 | Gas can move quickly, heat and spiral inward. | Animated orbital layers and inward-moving markers; not a fluid or temperature simulation. |
+| 122.89–138.1 | Surrounding gas and radiation may be hazardous; a quiet supermassive example is assumed. | Ship hazard display followed by a quieter environment. The display is not telemetry and quiet does not mean safe. |
+| 138.1–154.04 | The event horizon is the boundary from which escape to the exterior is no longer possible. | Non-rotating cross-section, then a radial strip. The dashed line is a diagram marker, not the visible shadow. |
+| 154.04–164.73 | The horizon is not a solid wall. | Ship crosses the radial diagram; a labeled counterfactual wall contrasts collision with a boundary. Tides or radiation may still be dangerous. |
+| 164.73–171.96 | Local crossing need not produce a special impact; crossing does not allow return. | The same authored ship reaches the boundary at the cue and continues through it while a local clock ticks. |
+| 171.96–182.17 | The restriction is about possible future paths, not engine strength. | Before/after radial signal comparison and thrust illustration, not a full light-cone calculation. |
+| 182.17–186.43 | Firing rockets and turning around are separate attempted actions. | A ship fires and rotates while its schematic inward coordinate continues across the cut. |
+| 186.43–198.05 | The complaint is comic relief; the exit remains unavailable. | Clearly labeled complaint metaphor followed by the radial causal diagram. |
+| 198.05–217 | A distant friend receives a different sequence of signals. | Two viewpoints; apparent slowing; evenly spaced emitted pulses compared with increasingly separated arrivals. |
+| 217–230.5 | The received light redshifts and fades; the distant image can appear to stall. | Wavelength graphic followed by a fading imagined received image, with a reminder that the shadow is not the horizon. It is not a local freeze. |
+| 230.5–242.34 | The falling traveller's clock remains normal locally; there is no automatic cosmic fast-forward. | Onboard figure and clock, then a crossed-out remote-control metaphor. |
+| 242.34–258.4 | The traveller can cross in finite proper time; the perspectives refer to different observations. | Radial crossing replay, then local clock and distant signal comparison. No numerical time-dilation curve is asserted. |
+| 258.4–271.36 | The entire cosmic future is not automatically visible. | A reachable-light schematic and an explicitly non-predictive future motif. |
+| 271.36–284.49 | The gravitational field differs across the traveller's body. | Imagined falling shot, then larger pull arrow on the side nearer the hole. |
+| 284.49–300 | The difference is a tidal force; it can stretch radially and compress sideways. | Named force difference, then before/after figure and directional arrows. |
+| 300–314.79 | Spaghettification names an extreme tidal effect, not a literal pasta transformation. | Deliberately exaggerated deformation with a schematic label. |
+| 314.79–323.01 | In a sufficiently small hole, dangerous tides can occur before the horizon. | Mass comparison followed by a stretched figure still outside a dashed boundary. |
+| 323.01–333.96 | At a sufficiently massive quiet hole, horizon tides can be much weaker. | The other mass comparison followed by an undistorted schematic figure crossing. Conditions vary and survival is not promised. |
+| 333.96–345.4 | Weaker local tides do not restore an exit; the elevator line is a metaphor. | Return to causal diagram, then a visibly burning building with a moving elevator. |
+| 345.4–369.1 | The simple classical description reaches a singular limit where its equations stop giving a reliable complete description. | Abstract converging marks and an explicit classical-model/unknown panel; contraction continues through the editorial cut. |
+| 369.1–404.9 | Quantum gravity and the deepest interior remain unsettled; admitting uncertainty is part of science. | Gravity and quantum motifs, questions, and a labeled falling illustration; not a simulated interior. |
+| 404.9–424.86 | The idea of seeing cosmic history is introduced as an imagined scenario. | Future motif followed by an absolute-time triptych of forming stars, merging galaxies and a fading imagined city. It is not an actual future view or prediction. |
+| 424.86–448.97 | Visibility depends on the traveller's trajectory and light that actually arrives. | Arriving and not-yet-arriving light are contrasted; neither path is a computed causal diagram. |
+| 448.97–466.26 | Some questions remain, including the black-hole information paradox. | Abstract future and physical-state/object motifs; avoids presenting the paradox as already solved. |
+| 466.26–480.59 | Information describes a system; what happens when the system falls in? | A symbolic object/state card returns as the same orange object moving toward a horizon icon. It is not a quantum-state model. |
+| 480.59–499.14 | Hawking radiation predicts slow energy loss and possible evaporation over enormous times. | Unknown endpoint, radiating icon and shrinking isolated-hole diagram with an exaggerated timeline. |
+| 499.14–511.42 | Is information lost or somehow encoded? Research has progressed but questions remain. | Radiation and information question; separate research-progress scene, without asserting a specific mechanism or complete resolution. |
+| 511.42–524.04 | The theory remains incomplete and the ship is not a practical research shortcut. | Gravity/quantum uncertainty motif; no claim that a physical interior has been observed. |
+| 524.04–543.98 | Recap: distorted appearance, boundary, time and tides. | Fast returns to earlier explanatory visual language. Cut points are only approximately aligned. |
+| 543.98–565.46 | Physics has limits, but black holes are inferred and their shadows imaged. | Uncertainty, illustrative orbit, and a ground radio-array icon with a symbolic—not actual—shadow reconstruction. |
+| 565.46–581.428 | The final advice is not to investigate. | Exterior retreat, separate outside-the-horizon choice graphic, then exterior retreat. It is not an escape after crossing. |
+
+## Scientific and editorial review flags
+
+- **Shadow vs. event horizon:** an observed shadow is not a photograph of the event horizon. Dashed horizons here are diagrams. The luminous disk and lens arcs are stylized; no black hole is required to have this appearance.
+- **No return:** the one-way explanation uses an idealized classical non-rotating black hole and a radial causal schematic. The narration's absolute “100%” wording and dynamical/quantum qualifications still need scientific review.
+- **Crossing and hazards:** absence of a solid surface does not mean absence of tidal, radiation or environmental danger. The supermassive-hole comparison is conditional; mass, spin, surroundings and trajectory matter.
+- **Distant vs. local time:** delay, redshift and fading depend on the observer, source trajectory and emission; the picture does not compute them. A fading distant image does not mean the traveller experiences a local freeze. Redshift need not remain in the visible band.
+- **Tidal-force arrows:** these are qualitative relative-force illustrations, not a measurement, computed stress field or biomechanics. The near/far comparison is not to scale.
+- **Singularity and quantum theory:** the classical singularity is not an observed object; quantum-gravity behavior is unknown. The montage does not establish an interior view or an unlimited future view.
+- **Information and evaporation:** the toy object and colored particles are symbols, not a quantum state, a Hawking-pair mechanism, a computed spectrum or proof of information recovery. Evaporation rate and endpoint are not modeled; the scientific status of the paradox should be reviewed rather than reduced to a settled slogan.
+- **Timing and wording:** captions and edit points are approximate and must be compared to the audio by a human. Some narration uses jokes or simplified absolutes; scientific and editorial approval remains outstanding. No finished black-hole video should be rendered until the user authorizes it.
