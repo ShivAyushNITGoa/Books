@@ -2,13 +2,27 @@
 // an interior camera, measured signals, quantum states or computed light cones.
 // Each animation is a deterministic function of the original narration clock.
 import {observerLesson} from './story-2d-learning.js';
-import {quantumCards,informationStory} from './story-2d-reasoning.js';
-import {knowledgeState} from './story-2d-comparisons.js';
+import {quantumCards,informationStory,tidalStory} from './story-2d-reasoning.js';
+import {knowledgeState,comparisonSchedule} from './story-2d-comparisons.js';
+import {distantView} from './story-2d-narrative.js';
+import {singularityProgress} from './story-2d-explain.js';
 const sat=x=>Math.max(0,Math.min(1,x));
 const mix=(a,b,q)=>a+(b-a)*q;
 const phase=x=>((x%1)+1)%1;
+// Shared across the actual scene boundary, not a second contracting object.
+export function classicalDiagramState(t){
+ return {radius:24+34*(1-singularityProgress(t)),x:435,y:320};
+}
+// A schematic received image; radius, opacity and position are not GR data.
+export function fadeDiagramState(t){
+ const v=distantView(t);return {x:500+(v.x-370)*2,opacity:v.opacity,horizon:800};
+}
+// A replay of the explanation rather than a second physical encounter.
+export function recapTidalState(t){
+ const q=sat((t-538)/(543.98-538));return tidalStory(287.9+q*12.1);
+}
 
-export function makeFinalDesign({ctx,palette:P,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,observer}) {
+export function makeFinalDesign({ctx,palette:P,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,observer,clock}) {
  const text=(s,x,y,size=14,color=P.cream,align='center')=>label(s,x,y,size,color,align,650);
  const note=s=>text(s,640,530,11,P.muted);
  function dot(x,y,color=P.blue,r=4){glow(x,y,r*5,color,.14);ellipse(x,y,r,r,color);}
@@ -107,6 +121,73 @@ export function makeFinalDesign({ctx,palette:P,PI,TAU,path,ellipse,round,label,g
   note('SYMBOLIC STATES · NOT A QUANTUM-STATE REPRESENTATION');
  }
 
+ // Follow the same left-side friend and right-side infalling image used in
+ // the signal/redshift scenes. An apparent stall is not a local freeze.
+ function fading(t){
+  const s=fadeDiagramState(t);
+  round(155,245,645,165,4,'rgba(73,144,157,.07)');
+  round(800,245,310,165,4,'rgba(202,125,82,.06)');
+  dashed([[800,195],[800,440]]);
+  text('DISTANT FRIEND',250,208,14,P.blue);text('HORIZON MARKER',800,186,12,P.gold);
+  observer(250,320,.55,t);
+  ctx.save();ctx.globalAlpha=s.opacity;ship(s.x,320,.62,t);ctx.restore();
+  text('RECEIVED IMAGE',s.x,278,12,P.gold);
+  arrow(s.x-75,400,330,400,P.blue,2);
+  const q=phase((t-222.35)*.17);dot(mix(s.x-75,330,q),400,P.gold,4);
+  text(t>=225.28?'IMAGE CAN APPEAR TO STALL':'RECEIVED IMAGE BECOMES FAINTER',640,468,14,P.cream);
+  note('DISTANT IMAGE · APPARENT STALL IS NOT A LOCAL FREEZE');
+ }
+
+ // One continuous symbolic contraction for both classical-limit shots. This
+ // is an idealized graphic of a model's limit, not an image of a singularity.
+ function classical(t){
+  const m=classicalDiagramState(t),cx=m.x,cy=m.y,r=m.radius;
+  for(let i=0;i<12;i++){
+   const a=i*TAU/12,x1=cx+Math.cos(a)*190,y1=cy+Math.sin(a)*125;
+   arrow(x1,y1,cx+Math.cos(a)*(r+10),cy+Math.sin(a)*(r+10)*.7,i%2?P.blue:P.gold,1.5);
+  }
+  glow(cx,cy,180,'rgba(225,140,90,.12)');ellipse(cx,cy,r,r,'#03070d',P.gold,2);
+  text('CLASSICAL MODEL',435,470,14,P.gold);
+  text(t>=362.28?'DENSITY → ∞':'CONTRACTION IN THE MODEL',435,495,13,P.cream);
+  text('EQUATIONS REACH',860,260,18,P.cream);text('THEIR LIMIT',860,285,18,P.cream);
+  path([[760,310],[960,310]],P.blue,2,.7);
+  text('WHAT REPLACES THEM?',860,345,14,P.blue);
+  text('THE DEEPEST INTERIOR IS UNKNOWN',860,370,12,P.muted);
+  note('IDEALIZED CLASSICAL MODEL · NOT AN OBSERVATION');
+ }
+
+ // Re-establish the same friend-left / traveller-right geography as the
+ // earlier observer section while keeping its signal schedule illustrative.
+ function recapClocks(t){
+  const elapsed=sat((t-533.92)/(538-533.92))*7;
+  observer(250,260,.55,t);traveller(1000,260,.54,t);clock(1090,260,37,t,1,P.blue);
+  text('DISTANT FRIEND',250,205,14,P.gold);text('YOUR CLOCK',1040,205,14,P.blue);
+  arrow(910,270,365,270,P.blue,2);
+  const x=300,w=680,scale=7;
+  text('LOCAL TICKS / SENT',x,335,12,P.blue,'left');
+  text('SAME SIGNALS RECEIVED',x,420,12,P.gold,'left');
+  for(const [y,times,color] of [[365,comparisonSchedule.emitted,P.blue],[450,comparisonSchedule.received,P.gold]]){
+   path([[x,y],[x+w,y]],P.muted,2,.5);
+   times.forEach((v,i)=>{const px=x+w*v/scale,on=v<=elapsed;path([[px,y-8],[px,y+8]],on?color:'#49606a',3,.9);if(on)dot(px,y,color,3);});
+  }
+  note('ILLUSTRATIVE SCHEDULE · NOT A CLOCK-RATE CALCULATION');
+ }
+
+ // Same feet-toward-centre orientation and stretch/squeeze language as the
+ // original tidal explanation, replayed over the recap interval.
+ function recapTides(t){
+  const m=recapTidalState(t),cx=640,cy=320;
+  ctx.save();ctx.globalAlpha=.18;traveller(cx,cy,1.1,t,-PI/2);ctx.restore();
+  ctx.save();ctx.translate(cx,cy);ctx.scale(m.stretch,m.compression);traveller(0,0,1.1,t,-PI/2);ctx.restore();
+  const span=120*m.stretch;
+  arrow(cx-span-18,cy,cx-span-90,cy,P.gold,3.5);arrow(cx+span+18,cy,cx+span+90,cy,P.gold,3.5);
+  arrow(cx,185,cx,238,P.blue,3);arrow(cx,460,cx,407,P.blue,3);
+  text('STRETCH',250,305,16,P.gold);text('LENGTHWISE',250,330,12,P.cream);
+  text('SQUEEZE',1030,305,16,P.blue);text('SIDEWAYS',1030,330,12,P.cream);
+  text('IF TIDES BECOME STRONG · TOWARD THE HOLE →',640,490,12,P.muted);
+  note('EXAGGERATED SCHEMATIC · NOT BIOMECHANICS');
+ }
+
  function knowledge(t){
   const m=knowledgeState(t);
   const items=[{x:265,title:'EVIDENCE',sub:'STELLAR MOTION',color:P.blue,level:m.evidence},
@@ -129,6 +210,10 @@ export function makeFinalDesign({ctx,palette:P,PI,TAU,path,ellipse,round,label,g
   case 'quantumGap':quantum(t);return true;
   case 'stateQuestion':physicalState(t);return true;
   case 'knowledgeMap':knowledge(t);return true;
+  case 'fadeObserver':case 'stallView':fading(t);return true;
+  case 'singularity':case 'classicalBreakdown':classical(t);return true;
+  case 'clocks':if(t>=533.92&&t<538){recapClocks(t);return true;}return false;
+  case 'tides':if(t>=538&&t<543.98){recapTides(t);return true;}return false;
   default:return false;
  }}};
 }

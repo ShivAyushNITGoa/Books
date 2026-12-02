@@ -186,3 +186,14 @@ Scope: the 581.428-second player, 115 contiguous intervals, 205 **provisional** 
 A timeline-wide camera review found that planned marker changes caused teaching diagrams to jump even when the same explanation continued. The foreground now uses a gentle absolute-time camera for educational diagrams; narrative exterior/cockpit shots retain cuts. The star planes no longer shift at arbitrary editorial markers. The 197 numbers are planned editorial markers, **not a claim of 197 visible camera cuts**. Marker-midpoint text-bound checks are crop smoke tests; they are not a complete overlap, contrast, comprehension or accessibility audit. Tests also exercise five final-design scene dispatches, 76 instructional camera seams, the opening reveal, signal orientation, and playback/control regression.
 
 Still required: human listening and correction of captions, cue timing, voice and score; a science/editorial review of narration, especially absolute horizon statements, information and evaporation; and creative review at playback speed. Illustrative paths, colors, trajectories and diagrams remain non-quantitative. No video was rendered.
+
+
+## Additional continuity and recap polish
+
+A further review found three visual discontinuities in the earlier pass, without changing the audio or the provisional cue clock:
+
+- **Distant reception (222.35–230.50):** the fading-image shot previously placed the distant friend on the opposite side from the preceding observer and redshift diagrams. It now maintains the same left-side friend/right-side inward direction. The shared authored `distantView` opacity and position remain continuous at the fade/stall edit; the apparent stall is not a local freeze.
+- **Classical limit (349.93–369.10):** the previous symbolic object changed size and position when the explanation moved into its breakdown shot. Both intervals now use one absolute-time contraction model and one composition, with the infinity notation introduced only at the drafted breakdown cue. The symbol is an idealized model limit, not an observed interior or a quantum-gravity result.
+- **Recap (533.92–543.98):** the signal comparison retains the observer geography and illustrative emission/reception schedule; the tidal reminder reuses the earlier body orientation, relative stretch/squeeze arrows and exaggerated deformation, rather than switching visual conventions. It is an explanatory replay, not another physical encounter.
+
+Browser regression now exercises 11 final-design scene dispatches, the models that actually drive both revised seams, 197 sampled label-bound and opaque label-overlap checks, and existing playback/continuity checks. The overlap smoke test intentionally excludes title and caption areas, translucent labels and unsampled times; it is not an accessibility or human-comprehension audit. Visual timing and caption text still require a human listen, and the scientific simplifications still need review. No video was rendered.

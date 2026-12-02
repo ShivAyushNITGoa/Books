@@ -258,7 +258,7 @@ const learning=makeLearningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,g
 const comparisons=makeComparisonScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,star,observer,clock,panel});
 const artDirection=makeArtDirection({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,clock});
 const wideDesign=makeWideDesign({ctx,palette,PI,TAU,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,observer});
-const finalDesign=makeFinalDesign({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,observer});
+const finalDesign=makeFinalDesign({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,observer,clock});
 function sceneDraw(scene,t,u,shot){if(scene==='lens'&&t>=524&&artDirection.draw('lensingLesson',t))return;if(finalDesign.draw(scene,t,u,shot)||wideDesign.draw(scene,t,u,shot)||artDirection.draw(scene,t,u,shot)||comparisons.draw(scene,t,u,shot)||learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
