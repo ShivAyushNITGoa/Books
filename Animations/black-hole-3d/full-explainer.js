@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import {makeStoryInserts} from './story-inserts.js';
 import {applyWorldCut,worldCutList} from './world-cuts.js';
 import {makeExplainer3D} from './explainer-3d-scenes.js?v=teaching-1';
-import {makeFullExplainer} from './full-explainer-scenes.js?v=1';
+import {makeFullExplainer} from './full-explainer-scenes.js?v=2';
+import {makeNarrativeScenes} from './narrative-scenes.js?v=2';
 window.completeStudyWorldCuts=worldCutList;
 
 // First-minute visual study. World scale: Schwarzschild radius r_s = 1.
@@ -13,7 +14,7 @@ const DURATION=581.427854; // original source timeline
 const START=0, END=DURATION;
 const canvas=document.querySelector('#film'),overlay=document.querySelector('#overlay');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(1280,720,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;renderer.autoClear=false;
-const lesson=makeExplainer3D(renderer),fullLesson=makeFullExplainer(renderer);window.demoLesson=lesson;window.fullLesson=fullLesson;
+const lesson=makeExplainer3D(renderer),fullLesson=makeFullExplainer(renderer),story=makeNarrativeScenes(renderer);window.demoLesson=lesson;window.fullLesson=fullLesson;window.narrativeScenes=story;
 const camera=new THREE.PerspectiveCamera(44,16/9,.025,1000),world=new THREE.Scene();
 world.add(new THREE.HemisphereLight(0xa5c5ec,0x171521,1.1));
 const key=new THREE.DirectionalLight(0xbad7fb,2.0);key.position.set(4,8,12);world.add(key);
@@ -534,14 +535,15 @@ function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.m
  const theoryShot=Math.max(shot(t,376,380,390,394),shot(t,546,548,552,555));theory.position.copy(new THREE.Vector3(-2.3,.45,-10).applyQuaternion(camera.quaternion).add(camera.position));theory.quaternion.copy(camera.quaternion);theory.scale.setScalar(theoryShot);theory.children[0].rotation.set((t-376)*.09,(t-376)*.13,.2);theory.children[1].rotation.set((t-376)*-.11,(t-376)*.08,-.2);
  let activeSignals=0;packets.forEach((packet,j)=>{const arrival=211+j*2.4+j*j*.3,emit=arrival-(11+j*.5),u=(t-emit)/(arrival-emit);packet.visible=u>0&&u<1;if(packet.visible){activeSignals++;packet.position.copy(shipFourth(emit).p).lerp(relay.position,u);packet.material.color.setRGB(1.,Math.max(.12,.8-j*.11),Math.max(.06,1-j*.18));packet.material.opacity=Math.min(1,u*4,(1-u)*5);}});
  const pa=signalLineGeometry.attributes.position;pa.setXYZ(0,...ship.position.toArray());pa.setXYZ(1,...relay.position.toArray());pa.needsUpdate=true;signalLineMaterial.opacity=.28*shot(t,205,209,226,231);signalLine.visible=signalLineMaterial.opacity>.001;
- const legacyIds=new Set(['control','onboard','strand','singular','theory','galaxies','state','observatory']);
+ const legacyIds=new Set(['cockpit','oneway','tidal','clocks','elevator','control','onboard','strand','singular','theory','galaxies','state','info','evaporation','question','observatory']);
  const legacy=inserts.find(t),legacyActive=legacy&&legacyIds.has(legacy[2]);
  if(render){
   // The minute and the later models are independent conceptual cutaways.
   // Recap lensing reuses the same animated paths, not a new simulation.
   const recapLens=t>=524.04&&t<530.06,lessonTime=recapLens?90.85+(t-524.04)*.9:t;
-  const fullTeaching=!legacyActive&&fullLesson.render(t),teaching=!legacyActive&&!fullTeaching&&lesson.render(lessonTime);
-  if(legacyActive){inserts.render(t);ctx.clearRect(0,0,1280,720);ctx.save();ctx.fillStyle='#a9c6d3';ctx.font='500 13px system-ui';ctx.textAlign='left';ctx.fillText(({control:'DISTANT OBSERVER · IMAGINED',onboard:'LOCAL CLOCK · ILLUSTRATIVE',strand:'TIDAL DEFORMATION · SCHEMATIC',singular:'CLASSICAL MODEL · NOT AN OBSERVED INTERIOR',theory:'THE DEEPEST INTERIOR IS UNKNOWN',galaxies:'IMAGINED COSMIC FUTURE · NOT A PREDICTION',state:'PHYSICAL STATE · SYMBOLIC',observatory:'OBSERVATION · IMAGINED COMPOSITE'})[legacy[2]],45,65);ctx.restore();}
+  const storyTeaching=!legacyActive&&story.render(t),fullTeaching=!legacyActive&&!storyTeaching&&fullLesson.render(t),teaching=!legacyActive&&!storyTeaching&&!fullTeaching&&lesson.render(lessonTime);
+  if(legacyActive){inserts.render(t);ctx.clearRect(0,0,1280,720);ctx.save();ctx.fillStyle='#a9c6d3';ctx.font='500 13px system-ui';ctx.textAlign='left';ctx.fillText(({cockpit:'FLIGHT DECK · IMAGINED',oneway:'ONE-WAY BOUNDARY · SCHEMATIC',tidal:'TIDAL FORCES · SCHEMATIC',clocks:'TWO CLOCKS · ILLUSTRATIVE',elevator:'A METAPHOR · NOT A BLACK-HOLE INTERIOR',info:'HAWKING RADIATION · SYMBOLIC',evaporation:'ISOLATED HOLE · TIME EXAGGERATED',question:'INFORMATION · OPEN QUESTION',control:'DISTANT OBSERVER · IMAGINED',onboard:'LOCAL CLOCK · ILLUSTRATIVE',strand:'TIDAL DEFORMATION · SCHEMATIC',singular:'CLASSICAL MODEL · NOT AN OBSERVED INTERIOR',theory:'THE DEEPEST INTERIOR IS UNKNOWN',galaxies:'IMAGINED COSMIC FUTURE · NOT A PREDICTION',state:'PHYSICAL STATE · SYMBOLIC',observatory:'OBSERVATION · IMAGINED COMPOSITE'})[legacy[2]],45,65);ctx.restore();}
+  else if(storyTeaching){ctx.clearRect(0,0,1280,720);story.labels(ctx,t);}
   else if(fullTeaching){ctx.clearRect(0,0,1280,720);fullLesson.labels(ctx,t);}
   else if(teaching){ctx.clearRect(0,0,1280,720);lesson.labels(ctx,lessonTime);}
   else{renderer.setRenderTarget(target);renderer.clear();renderer.render(rayScene,screenCamera);renderer.setRenderTarget(null);renderer.clear();renderer.render(screenScene,screenCamera);renderer.clearDepth();renderer.render(world,camera);ctx.clearRect(0,0,1280,720);
@@ -550,7 +552,7 @@ function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.m
   }
   drawCaptions(t);
  }
- window.completeStudyInspect={time:t,worldShot:worldCut?.id||null,worldLayout:worldCut?.layout||null,insert:inserts.find(t)?.[2]||null,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,camera:camera.position.toArray(),rotation:camera.quaternion.toArray(),ship:ship.position.toArray(),probe:probe.position.toArray(),traveller:traveller.position.toArray(),shipYaw:ship.rotation.y,shipRoll:ship.rotation.z,shipVisible:ship.visible,teaching:(legacyActive?'insert-'+legacy[2]:null)||fullLesson.mode(t)||((t>=524.04&&t<530.06)?'recap-lensing':lesson.mode(t))||'exterior',fov:camera.fov,diagramAlpha:fade(t,157,161,190,196),observer,aboard,activeSignals,side,lens,diskShot,shadowStudy:shot(t,22,25,32,35),relayScreen:relay.position.clone().project(camera).toArray(),shipScreen:ship.position.clone().project(camera).toArray(),astronaut:astronaut.position.toArray(),astronautUp:new THREE.Vector3(0,1,0).applyQuaternion(astronaut.quaternion).toArray(),astronautScreen:astronaut.position.clone().project(camera).toArray(),humanScale:human.scale.toArray(),tidalReveal,stretch,tidalShot,clockCompare:fade(t,247,250,257,260),compare,compareScreen:compareCenter.clone().project(camera).toArray(),unknown:THREE.MathUtils.smoothstep(t,344,350)*(1-THREE.MathUtils.smoothstep(t,400,405)),futureShot,theoryShot,accessShot,infoShot,radiation,evaporation,recapClock,recapTides,recapCausal:shot(t,530,531.5,534,535.5),schematicScreen:schematicCenter.clone().project(camera).toArray(),futureScreen:futureCenter.clone().project(camera).toArray()};}
+ window.completeStudyInspect={time:t,worldShot:worldCut?.id||null,worldLayout:worldCut?.layout||null,insert:inserts.find(t)?.[2]||null,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,camera:camera.position.toArray(),rotation:camera.quaternion.toArray(),ship:ship.position.toArray(),probe:probe.position.toArray(),traveller:traveller.position.toArray(),shipYaw:ship.rotation.y,shipRoll:ship.rotation.z,shipVisible:ship.visible,teaching:(legacyActive?'insert-'+legacy[2]:null)||(story.mode(t)?'story-'+story.mode(t):null)||fullLesson.mode(t)||((t>=524.04&&t<530.06)?'recap-lensing':lesson.mode(t))||'exterior',fov:camera.fov,diagramAlpha:fade(t,157,161,190,196),observer,aboard,activeSignals,side,lens,diskShot,shadowStudy:shot(t,22,25,32,35),relayScreen:relay.position.clone().project(camera).toArray(),shipScreen:ship.position.clone().project(camera).toArray(),astronaut:astronaut.position.toArray(),astronautUp:new THREE.Vector3(0,1,0).applyQuaternion(astronaut.quaternion).toArray(),astronautScreen:astronaut.position.clone().project(camera).toArray(),humanScale:human.scale.toArray(),tidalReveal,stretch,tidalShot,clockCompare:fade(t,247,250,257,260),compare,compareScreen:compareCenter.clone().project(camera).toArray(),unknown:THREE.MathUtils.smoothstep(t,344,350)*(1-THREE.MathUtils.smoothstep(t,400,405)),futureShot,theoryShot,accessShot,infoShot,radiation,evaporation,recapClock,recapTides,recapCausal:shot(t,530,531.5,534,535.5),schematicScreen:schematicCenter.clone().project(camera).toArray(),futureScreen:futureCenter.clone().project(camera).toArray()};}
 window.completeStudyPose=t=>{update(t,false);return window.completeStudyInspect;};
 const composite=document.createElement('canvas');composite.width=1280;composite.height=720;const cctx=composite.getContext('2d');
 window.completeStudyCapture=(t,quality=.92)=>{update(t);cctx.clearRect(0,0,1280,720);cctx.drawImage(canvas,0,0);cctx.drawImage(overlay,0,0);return composite.toDataURL('image/jpeg',quality);};

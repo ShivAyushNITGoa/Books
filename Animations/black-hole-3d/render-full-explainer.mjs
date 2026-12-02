@@ -11,7 +11,7 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 const toolkit=process.env.ANIMATION_TOOLKIT||path.resolve(root,'../work/tunguska/runtime/Books-Animation-Agent/Animations');
 const {chromium}=createRequire(path.join(toolkit,'package.json'))('playwright');
 if(!process.env.FFMPEG_PATH)throw Error('Set FFMPEG_PATH to an FFmpeg executable');
-const fps=24,duration=581.427854,frames=Math.ceil(duration*fps),base=process.env.BLACK_HOLE_PREVIEW_URL||'http://127.0.0.1:42393';
+const fps=24,duration=581.427854,frames=Math.ceil(duration*fps),base=process.env.BLACK_HOLE_PREVIEW_URL||'http://127.0.0.1:42394';
 const target=path.resolve(process.argv[2]||path.join(root,'exports/black-hole-3d-full-draft.mp4'));
 const benchmark=Number(process.env.BENCHMARK_FRAMES||0);const total=benchmark||frames;
 const partial=target+'.partial.mp4';
