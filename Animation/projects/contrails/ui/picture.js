@@ -18,6 +18,7 @@ export function picture(ctx,narration){
  else if(d.phase==='mix'){pill('Warm exhaust',38,180,orange);pill('Cold air',345,180,blue);}
  else if(d.id==='contrail-name'&&t<55.1){pill('CONTRAILS',38,110,blue);}
  else if(d.id==='hours-in-the-sky'){const a=(t-62.254)*Math.PI*2;ctx.strokeStyle=cream;ctx.lineWidth=2;ctx.beginPath();ctx.arc(65,112,23,0,Math.PI*2);ctx.moveTo(65,112);ctx.lineTo(65+Math.sin(a)*17,112-Math.cos(a)*17);ctx.moveTo(65,112);ctx.lineTo(65+Math.sin(a/12)*11,112-Math.cos(a/12)*11);ctx.stroke();}
+ else if(d.scene==='moisture'){text('Air moisture',270,225,20,cream,650,'center');text('Dry',157,390,15,orange,650,'center');text('Humid',365,390,15,blue,650,'center');}
  else if(d.phase==='sublimate'){pill('Dry air',38,110,orange);}
  else if(d.phase==='deposit'||d.phase==='grow'){pill('Humid air',38,110,blue);}
  else if(d.scene==='compare'){pill('Dry air',38,264,orange);pill('Humid air',38,551,blue);ctx.strokeStyle='rgba(215,240,248,.19)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(38,499);ctx.lineTo(474,499);ctx.stroke();}

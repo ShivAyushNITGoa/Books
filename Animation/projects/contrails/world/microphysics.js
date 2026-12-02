@@ -6,6 +6,7 @@ export function microphysics(){
  const coldAir=new T.InstancedMesh(atom,material(0x7abbd6,.5),80);scene.add(coldAir);
  const iceGeometry=new T.CylinderGeometry(.32,.32,.12,6);iceGeometry.rotateX(Math.PI/2);const crystals=new T.InstancedMesh(iceGeometry,material(0xb4ecfb,.24,.15),240);scene.add(crystals);
  const hero=icePlate(scene,2.7);hero.position.set(0,-.1,0);const droplet=ball(scene,new T.MeshPhysicalMaterial({color:0xbde7ee,roughness:.09,metalness:.1,transparent:true,opacity:.48,depthWrite:false,clearcoat:1}),[0,0,0],.001);const nucleus=ball(scene,0x68848e,[0,0,.12],.07);
+ const liquidLight=new T.PointLight(0xe2f5ff,0,18);liquidLight.position.set(-3,4,6);scene.add(liquidLight);
  const lattice=new T.Group();scene.add(lattice);const nodes=[];for(let row=-3;row<=3;row++)for(let c=-3;c<=3;c++){if(Math.abs(row+c)>4)continue;const x=c*.25+row*.125,y=row*.216;nodes.push(ball(lattice,0xe3f9ff,[x,y,.17],.026));}lattice.visible=false;
  const lines=new T.Group();scene.add(lines);for(const side of[-1,1])for(let j=0;j<5;j++){const curve=new T.CatmullRomCurve3([new T.Vector3(side*8,-2+j*.9,-2),new T.Vector3(side*4,-1.8+j*.8,-1.5),new T.Vector3(side*.8,-1.3+j*.6,-1)]);mesh(lines,new T.TubeGeometry(curve,30,.008,4,false),new T.MeshBasicMaterial({color:side<0?0xa26e50:0x397a9c}));}
  const iceCloud=contrail(scene,{length:30,spread:.95,strength:0});iceCloud.root.position.set(0,0,-6);iceCloud.root.visible=false;iceCloud.material.uniforms.engineOffset.value=1.25;iceCloud.material.uniforms.whiteness.value=.8;
@@ -20,7 +21,7 @@ export function microphysics(){
  const freeze=smooth(43.9,45.6,t),dryness=smooth(70.4,72.566,t),growth=smooth(77.256,78.052,t);let size=2.7;
  if(mix||stream)size=.001;if(nucleate)size=.001+2.8*freeze;if(dry)size=2.8*(1-dryness)+.001;if(humid)size=2.05+growth*1.1;
  hero.scale.setScalar(size);hero.rotation.set(.07,Math.sin(t*.21)*.15,t*.03);hero.visible=!(mix||stream);lattice.visible=nucleate||humid;lattice.scale.setScalar(size);lattice.rotation.copy(hero.rotation);const latticeCount=nucleate?Math.floor(nodes.length*freeze):humid?Math.floor(nodes.length*(.58+.42*growth)):0;nodes.forEach((node,i)=>node.visible=i<latticeCount);
- const drop=smooth(42.696,43.55,t)*(1-smooth(44.0,45.1,t));droplet.scale.setScalar(nucleate?drop*1.55+.001:.001);nucleus.visible=nucleate;warm.intensity=mix?22:1;lines.visible=mix;
+ const drop=smooth(42.696,43.55,t)*(1-smooth(44.0,45.1,t));droplet.scale.setScalar(nucleate?drop*1.55+.001:.001);nucleus.visible=nucleate;liquidLight.intensity=nucleate?18:0;warm.intensity=mix?22:1;lines.visible=mix;
  for(let i=0;i<N;i++){const a=i*2.399,u=(i/N+t*.135)%1,fade=Math.sin(u*Math.PI)**2;let x,y,z,sc;
  if(mix){const curl=smooth(.3,.8,u);x=-8+u*13.5;y=Math.sin(a+u*6)*(1.3+(i%5)*.3)*(1-curl*.35);z=-1.3+Math.cos(a+u*4)*1.6;sc=Math.pow(Math.sin(u*Math.PI),.45)*.82;}
  else if(nucleate||humid){const r=(1-u)*(6+(i%5)*.3)+.45;x=Math.cos(a)*r;y=Math.sin(a)*r*.75;z=Math.cos(i*.3)*2.3*(1-u);sc=fade*(nucleate?.65:.8);}
