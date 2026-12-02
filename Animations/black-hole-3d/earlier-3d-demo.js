@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {makeStoryInserts} from './story-inserts.js';
 import {applyWorldCut,worldCutList} from './world-cuts.js';
+import {makeExplainer3D} from './explainer-3d-scenes.js?v=teaching-1';
 window.completeStudyWorldCuts=worldCutList;
 
 // First-minute visual study. World scale: Schwarzschild radius r_s = 1.
@@ -11,6 +12,7 @@ const DURATION=581.427854; // original source timeline
 const START=62.89, END=122.89;
 const canvas=document.querySelector('#film'),overlay=document.querySelector('#overlay');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(1280,720,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;renderer.autoClear=false;
+const lesson=makeExplainer3D(renderer);window.demoLesson=lesson;
 const camera=new THREE.PerspectiveCamera(44,16/9,.025,1000),world=new THREE.Scene();
 world.add(new THREE.HemisphereLight(0xa5c5ec,0x171521,1.1));
 const key=new THREE.DirectionalLight(0xbad7fb,2.0);key.position.set(4,8,12);world.add(key);
@@ -530,11 +532,11 @@ function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.m
  let activeSignals=0;packets.forEach((packet,j)=>{const arrival=211+j*2.4+j*j*.3,emit=arrival-(11+j*.5),u=(t-emit)/(arrival-emit);packet.visible=u>0&&u<1;if(packet.visible){activeSignals++;packet.position.copy(shipFourth(emit).p).lerp(relay.position,u);packet.material.color.setRGB(1.,Math.max(.12,.8-j*.11),Math.max(.06,1-j*.18));packet.material.opacity=Math.min(1,u*4,(1-u)*5);}});
  const pa=signalLineGeometry.attributes.position;pa.setXYZ(0,...ship.position.toArray());pa.setXYZ(1,...relay.position.toArray());pa.needsUpdate=true;signalLineMaterial.opacity=.28*shot(t,205,209,226,231);signalLine.visible=signalLineMaterial.opacity>.001;
  if(render){
-  // A single short schematic explains the hidden geometry. The rest is the
-  // earlier relativistic exterior, rather than repeated cutaway slides.
-  const insert=t>=90&&t<96?inserts.find(t):null;
-  if(insert){inserts.render(t);ctx.clearRect(0,0,1280,720);ctx.save();ctx.font='600 17px system-ui';ctx.textAlign='center';ctx.fillStyle='#f5ce99';ctx.fillText('ONE DISTANT STAR',355,285);ctx.fillStyle='#9ed8eb';ctx.fillText('OBSERVER',920,285);ctx.font='500 13px system-ui';ctx.fillStyle='#acbac5';ctx.fillText('Illustrative paths — not calculated rays',640,490);ctx.restore();}
-  else{renderer.setRenderTarget(target);renderer.clear();renderer.render(rayScene,screenCamera);renderer.setRenderTarget(null);renderer.clear();renderer.render(screenScene,screenCamera);renderer.clearDepth();renderer.render(world,camera);ctx.clearRect(0,0,1280,720);}
+  const teaching=lesson.render(t);
+  if(teaching){ctx.clearRect(0,0,1280,720);lesson.labels(ctx,t);}
+  else{renderer.setRenderTarget(target);renderer.clear();renderer.render(rayScene,screenCamera);renderer.setRenderTarget(null);renderer.clear();renderer.render(screenScene,screenCamera);renderer.clearDepth();renderer.render(world,camera);ctx.clearRect(0,0,1280,720);
+   if(t>=111.82&&t<114.21){ctx.save();ctx.font='600 17px system-ui';ctx.textAlign='center';ctx.fillStyle='#f9dfb8';ctx.fillText('ACCRETION DISK · HOT GAS',640,150);ctx.restore();}
+  }
   drawCaptions(t);
  }
  window.completeStudyInspect={time:t,worldShot:worldCut?.id||null,worldLayout:worldCut?.layout||null,insert:inserts.find(t)?.[2]||null,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,camera:camera.position.toArray(),rotation:camera.quaternion.toArray(),ship:ship.position.toArray(),probe:probe.position.toArray(),traveller:traveller.position.toArray(),shipYaw:ship.rotation.y,shipRoll:ship.rotation.z,shipVisible:ship.visible,fov:camera.fov,diagramAlpha:fade(t,157,161,190,196),observer,aboard,activeSignals,side,lens,diskShot,shadowStudy:shot(t,22,25,32,35),relayScreen:relay.position.clone().project(camera).toArray(),shipScreen:ship.position.clone().project(camera).toArray(),astronaut:astronaut.position.toArray(),astronautUp:new THREE.Vector3(0,1,0).applyQuaternion(astronaut.quaternion).toArray(),astronautScreen:astronaut.position.clone().project(camera).toArray(),humanScale:human.scale.toArray(),tidalReveal,stretch,tidalShot,clockCompare:fade(t,247,250,257,260),compare,compareScreen:compareCenter.clone().project(camera).toArray(),unknown:THREE.MathUtils.smoothstep(t,344,350)*(1-THREE.MathUtils.smoothstep(t,400,405)),futureShot,theoryShot,accessShot,infoShot,radiation,evaporation,recapClock,recapTides,recapCausal:shot(t,530,531.5,534,535.5),schematicScreen:schematicCenter.clone().project(camera).toArray(),futureScreen:futureCenter.clone().project(camera).toArray()};}
@@ -542,7 +544,7 @@ window.completeStudyPose=t=>{update(t,false);return window.completeStudyInspect;
 const composite=document.createElement('canvas');composite.width=1280;composite.height=720;const cctx=composite.getContext('2d');
 window.completeStudyCapture=(t,quality=.92)=>{update(t);cctx.clearRect(0,0,1280,720);cctx.drawImage(canvas,0,0);cctx.drawImage(overlay,0,0);return composite.toDataURL('image/jpeg',quality);};
 const audio=new Audio('./exports/black-hole-voice-score-sfx.mp3?v=sfx01'),play=document.querySelector('#play'),seek=document.querySelector('#seek'),time=document.querySelector('#time');audio.preload='metadata';window.completeStudyAudio=audio;
-function draw(t){t=Math.max(START,Math.min(END,t));update(t);seek.value=t-START;const n=Math.floor(t-START);time.textContent=`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')} / 1:00`;window.demoState={time:t,relative:t-START,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,mode:t>=90&&t<96?'light-paths':t>=108.69?'disk':'exterior'};return window.demoState;}
+function draw(t){t=Math.max(START,Math.min(END,t));update(t);seek.value=t-START;const n=Math.floor(t-START);time.textContent=`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')} / 1:00`;window.demoState={time:t,relative:t-START,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,mode:lesson.mode(t)||(t>=108.69?'disk':'exterior')};return window.demoState;}
 let raf;function tick(){if(audio.ended||audio.currentTime>=END-.01){audio.pause();audio.currentTime=END;draw(END);return;}draw(audio.currentTime);if(!audio.paused)raf=requestAnimationFrame(tick);}
 play.onclick=async()=>{if(audio.paused){if(audio.currentTime<START||audio.currentTime>=END-.05)audio.currentTime=START;try{await audio.play();}catch(e){play.textContent='Play';console.error(e);}}else audio.pause();};
 audio.onplay=()=>{play.textContent='Pause';cancelAnimationFrame(raf);tick();};audio.onpause=()=>{play.textContent='Play';cancelAnimationFrame(raf);draw(audio.currentTime);};seek.oninput=()=>{audio.currentTime=START+Number(seek.value);draw(audio.currentTime);};document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});
