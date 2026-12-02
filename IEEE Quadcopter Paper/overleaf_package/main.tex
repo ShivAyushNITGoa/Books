@@ -29,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-This paper describes the assembly and configuration of a quadcopter based on a Pixhawk flight controller and outlines an approach for evaluating its flight behavior and electrical power consumption. The reported platform uses four brushless motors, electronic speed controllers, a global navigation satellite system receiver, and an ArduPilot-based control system. The proposed evaluation uses onboard flight logs to characterize electrical energy, estimated position-hold dispersion, and vibration. Radio failsafe behavior is to be assessed separately through propeller-free bench testing. The project report describes flight testing in stabilization, position-hold, and return-to-launch modes; however, supporting flight logs and independently verified quantitative measurements were not available for this draft. Therefore, aircraft mass, propulsion margin, battery capability, and performance results remain to be verified before submission.
+This paper describes the assembly and configuration of a quadcopter based on a Pixhawk flight controller and outlines an approach for evaluating its flight behavior and electrical power consumption. The reported platform uses four brushless motors, electronic speed controllers, a global navigation satellite system receiver, and an ArduPilot-based control system. The proposed evaluation uses onboard flight logs to characterize electrical energy, estimated position-hold dispersion, and vibration. Potential applications include flight-control education and, conditional on additional payload validation, environmental sensing and aerial imaging. Radio failsafe behavior is to be assessed separately through propeller-free bench testing. The project report describes flight testing in stabilization, position-hold, and return-to-launch modes; however, supporting flight logs and independently verified quantitative measurements were not available for this draft. Therefore, aircraft mass, propulsion margin, battery capability, and performance results remain to be verified before submission.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -257,8 +257,50 @@ The reported platform is suitable for studying the integration of flight-control
 
 Position-hold dispersion derived from the onboard navigation estimate is affected by sensor and estimator errors. Likewise, electrical energy estimates depend on calibrated voltage and current measurements. Results from a limited number of flights would apply only to the tested aircraft and conditions; they would not establish general reliability or comparative superiority.
 
+\section{Potential Applications and Research Directions}
+The following applications are proposed uses, not demonstrations of the present aircraft. Flight-control and energy research is the nearest-term option because the reported flight controller may already provide useful logs; the additional sensing and imaging applications require payloads and validation not documented in the project report. Neither a measured payload capacity nor a safe flight envelope has been established.
+
+\begin{table}[htbp]
+\caption{Proposed Applications and Evidence Requirements}
+\label{tab:applications}
+\centering
+\begin{tabular}{p{0.24\columnwidth}p{0.26\columnwidth}p{0.38\columnwidth}}
+\hline
+\textbf{Application} & \textbf{Additional system} & \textbf{Required evidence} \\
+\hline
+Control and energy & Logs and calibrated power monitor & Flight-level tracking, energy and vibration records \\
+Education & Simulator and instructional materials & Learning objectives and approved assessment \\
+Environmental sensing & Sensor, logger, mount and reference & Calibrated comparison and payload margin \\
+Visual inspection & Camera and secure mount & Image quality, authorization and repeatability \\
+Vegetation or coastal study & Imaging and ground survey & Independent ground validation and uncertainty \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Flight-Control and Engineering Education}
+The baseline research application is to characterize onboard-estimated position-hold dispersion, attitude response, vibration, and electrical energy using the methods in the preceding sections. Existing logs, if available and valid, can be analyzed before planning new flights. Educational activities could use a simulator, followed by analysis of authentic flight logs, to teach control, navigation, and system integration. A study claiming improved learning would additionally require a defined assessment, participant consent, and applicable institutional review. A Pixhawk/F450 platform for atmospheric-physics learning has already been described in \cite{suparta}; the educational use alone is not claimed as novel.
+
+\subsection{Environmental Monitoring as a Future Extension}
+A possible extension is a temperature, relative-humidity, and pressure sensor with a data logger and ground reference. Suparta \cite{suparta} used a BME280-equipped Pixhawk platform for atmospheric education, while Thalman \cite{thalman} compared low-cost meteorological sensors with a reference instrument on a different aircraft. These studies motivate, but do not validate, a sensor package on the present quadcopter.
+
+A defensible study could ask how sensor placement and environmental conditions affect agreement with a reference instrument. Before any approved airborne study, the full package mass, center of gravity, power draw, wiring, mounting, propulsion margin, and data synchronization must be assessed. Bench co-location with a calibrated reference should precede flight. Temperature bias and response time, rotor airflow, solar radiation, electronic heating, and changing weather must be considered. Ground comparison cannot by itself validate conditions at another altitude. Bias and root-mean-square error can be calculated for paired, time-aligned observations:
+\begin{equation}
+\mathrm{Bias}=\frac{1}{N}\sum_{i=1}^{N}(x_i-y_i),\quad
+\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_i-y_i)^2},
+\label{eq:sensorerror}
+\end{equation}
+where $x_i$ and $y_i$ are comparable sensor and reference readings. Summaries should include uncertainty and repeated independent test sessions; no sensor experiment has yet been performed for this paper.
+
+\subsection{Imaging, Vegetation, and Coastal Surveys}
+A securely mounted camera could support a controlled visual-inspection or site-documentation study after payload and operational validation. A vegetation study could use RGB imagery to examine visible canopy cover, supported by ground observations. Standard normalized difference vegetation index (NDVI), however, requires red and near-infrared reflectance, not ordinary RGB images alone. Multispectral vegetation studies also require radiometric calibration and appropriate quality control \cite{multispectral}. A sensor-derived index is not by itself a diagnosis of plant disease.
+
+Repeated imagery could also support research on an authorized coastal test site, but quantitative shoreline analysis requires appropriate georeferencing, independent checkpoints, uncertainty analysis, and consistent tide and environmental records. Lin \textit{et al.} \cite{coastal} found that image-based coastal reconstruction is challenged by low-texture surfaces; their results were obtained with a different, specialized system and do not establish the accuracy of this aircraft. No camera, mapping payload, agricultural survey, or coastal mission is verified in the supplied report.
+
+\subsection{Safety and Operational Scope}
+The aircraft should not be presented as ready for delivery, pesticide spraying, rescue operations, or energized power-line inspection. Those tasks require substantially different equipment, operating procedures, and validation. Any new flight or payload integration is conditional on a documented airworthiness and thrust-margin assessment, suitable supervision, site authorization, and current applicable rules. In India, registration, pilot certification, airspace restrictions, and any research exemptions must be verified for the actual operator, aircraft, site, and mission \cite{pibdrone}.
+
 \section{Conclusion}
-This paper presents the reported configuration and a proposed evaluation procedure for a Pixhawk-based quadcopter. The project report provides an assembly and configuration narrative, but the quantitative results required for an experimental conference paper remain unavailable. Future completion of the study requires verified component specifications, measured all-up mass, calibrated power measurements, flight logs, and documented propeller-free failsafe tests. Conclusions about payload, endurance, or autonomous flight performance must be based on those measurements rather than assumed values.
+This paper presents the reported configuration and a proposed evaluation procedure for a Pixhawk-based quadcopter. The project report provides an assembly and configuration narrative, but the quantitative results required for an experimental conference paper remain unavailable. Future completion of the study requires verified component specifications, measured all-up mass, calibrated power measurements, flight logs, and documented propeller-free failsafe tests. Flight-control education and environmental sensing are plausible research directions; imaging and field surveys require additional hardware and validation. Conclusions about payload, endurance, or autonomous flight performance must be based on those measurements rather than assumed values.
 
 \section*{Acknowledgment}
 [Insert funding, permissions, and applicable acknowledgments. Follow the conference's anonymous-review rules. This draft was prepared with AI assistance through Arena.ai Agent Mode; identify the applicable sections and level of use as required by IEEE and the target conference. Confirm that the conference permits such use.]
@@ -286,6 +328,14 @@ This paper presents the reported configuration and a proposed evaluation procedu
 \bibitem{vibration} ArduPilot, ``Measuring vibration.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-measuring-vibration.html}. [Accessed: Dec. 2, 2026].
 
 \bibitem{failsafe} ArduPilot, ``Radio failsafe.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/radio-failsafe.html}. [Accessed: Dec. 2, 2026].
+
+\bibitem{thalman} R. Thalman, ``Development and testing of a rocket-based sensor for atmospheric sensing using an unmanned aerial system,'' \textit{Sensors}, vol. 24, no. 6, Art. no. 1768, 2024, doi: 10.3390/s24061768.
+
+\bibitem{multispectral} ``Vegetation monitoring using multispectral sensors: best practices and lessons learned from high latitudes,'' doi: 10.1139/juvs-2018-0018. [Online]. Available: \url{https://cdnsciencepub.com/doi/pdf/10.1139/juvs-2018-0018}.
+
+\bibitem{coastal} Y.-C. Lin \textit{et al.}, ``Evaluation of UAV LiDAR for mapping coastal environments,'' \textit{Remote Sensing}, vol. 11, no. 24, Art. no. 2893, 2019, doi: 10.3390/rs11242893.
+
+\bibitem{pibdrone} Press Information Bureau, Government of India, ``India's drone ecosystem: From policy to public service transformation,'' Feb. 17, 2026. [Online]. Available: \url{https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026217793801.pdf}. [Accessed: Dec. 2, 2026].
 \end{thebibliography}
 
 \end{document}

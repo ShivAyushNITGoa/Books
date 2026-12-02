@@ -17,5 +17,7 @@ Prepared 2 December 2026. WORKING DRAFT, NOT READY FOR SUBMISSION.
 9. Check page limits, references, image resolution and PDF requirements. Do not
    submit an incomplete draft or promise tests that have not been performed.
 10. Keep original data and all attempted tests, including aborts and failures.
+11. Application section describes proposed uses, not completed demonstrations.
+    Adapt it to the conference scope and remove unrelated applications if needed.
 
 This environment did not have a LaTeX compiler, so compilation is not verified.
