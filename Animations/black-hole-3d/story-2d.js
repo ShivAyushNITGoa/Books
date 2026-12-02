@@ -4,6 +4,7 @@ import {makeExplainScenes} from './story-2d-explain.js';
 import {makeNarrativeScenes} from './story-2d-narrative.js';
 import {makeBeatScenes} from './story-2d-beats.js';
 import {makeReasoningScenes} from './story-2d-reasoning.js';
+import {makeLearningScenes} from './story-2d-learning.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -36,21 +37,21 @@ const sequences=[
  [58.35,61.93,'policy','WHAT ABOUT INSURANCE?','AN IMAGINED POLICY · METAPHOR'],
  [61.93,63.11,'cockpit','THE JOURNEY BEGINS','IMAGINED INTERIOR'],
  [63.11,66.53,'window','APPROACHING THE HOLE','IMAGINED VIEW · NOT RAY-TRACED'],
- [66.53,69.31,'lens','THE STARS DISTORT','SCHEMATIC · NOT RAY-TRACED'],
- [69.31,71.6,'light','LIGHT TAKES A CURVED PATH','SCHEMATIC · NOT COMPUTED GEODESICS'],
- [71.6,74.79,'lens','RINGS AND ARCS','SCHEMATIC · NOT RAY-TRACED'],
+ [66.53,69.31,'lensingLesson','THE STARS DISTORT','SCHEMATIC · NOT RAY-TRACED'],
+ [69.31,71.6,'lensingLesson','LIGHT TAKES A CURVED PATH','SCHEMATIC · NOT COMPUTED GEODESICS'],
+ [71.6,74.79,'lensingLesson','RINGS AND ARCS','SCHEMATIC · NOT RAY-TRACED'],
  [74.79,78.92,'glass','LIKE A GLASS LENS','ANALOGY · NO ACTUAL GLASS'],
  [78.92,80.89,'noglass','EXCEPT THERE IS NO GLASS','SCHEMATIC LENSING ANALOGY'],
  [80.89,84.98,'curvedSpace','GRAVITY BENDS SPACETIME','GRID IS A METAPHOR'],
  [84.98,88.17,'light','LIGHT PATHS CURVE','SCHEMATIC · NOT COMPUTED'],
  [88.17,90.85,'lens','GRAVITATIONAL LENSING','SCHEMATIC · NOT RAY-TRACED'],
- [90.85,96.73,'light','ONE SOURCE, MULTIPLE PATHS','ILLUSTRATIVE ALIGNMENT'],
+ [90.85,96.73,'lensingLesson','ONE SOURCE, MULTIPLE PATHS','ILLUSTRATIVE ALIGNMENT'],
  [96.73,99.07,'window','A STRANGE VIEW','IMAGINED VIEW · NOT RAY-TRACED'],
  [99.07,106.55,'warpedWindow','THE FUNHOUSE VIEW','IMAGINED · NOT RAY-TRACED'],
  [106.55,108.69,'approach','GETTING CLOSER','IMAGINED EXTERIOR'],
  [108.69,114.21,'disk','THE ACCRETION DISK','STYLIZED GAS'],
- [114.21,117.55,'gas','FAST, HOT GAS','ILLUSTRATION · NOT FLUID SIMULATION'],
- [117.55,122.89,'spiral','GAS SPIRALS INWARD','ARTISTIC FLOW · NOT A SIMULATION'],
+ [114.21,117.55,'gasLesson','FAST, HOT GAS','ILLUSTRATION · NOT FLUID SIMULATION'],
+ [117.55,122.89,'gasLesson','GAS SPIRALS INWARD','ARTISTIC FLOW · NOT A SIMULATION'],
  [122.89,129.26,'hazards','A HOSTILE NEIGHBORHOOD','ILLUSTRATIVE DISPLAY · NO TELEMETRY'],
  [129.26,132.49,'quietChoice','A QUIET SUPERMASSIVE HOLE','COMPARISON · CONDITIONS VARY'],
  [132.49,138.1,'quietRisk','A QUIETER ENVIRONMENT','ILLUSTRATION · CONDITIONS VARY'],
@@ -67,7 +68,7 @@ const sequences=[
  [185.08,186.43,'turnAround','TURNING AROUND','INSIDE HORIZON · SCHEMATIC'],
  [186.43,191.91,'complaint','A VERY STRONGLY WORDED COMPLAINT','METAPHOR · NOT A PHYSICAL VIEW'],
  [191.91,198.05,'causal','NO FUTURE EXIT','RADIAL CAUSAL SCHEMATIC'],
- [198.05,210.17,'observer','THE DISTANT OBSERVER','TWO PERSPECTIVES · ILLUSTRATIVE'],
+ [198.05,210.17,'observerLesson','THE DISTANT OBSERVER','TWO PERSPECTIVES · ILLUSTRATIVE'],
  [210.17,214.36,'slowing','MOTION APPEARS TO SLOW','DISTANT VIEW · SCHEMATIC'],
  [214.36,217,'signals','SIGNALS ARRIVE LATER','SCHEMATIC · NOT COMPUTED'],
  [217,219.32,'redshift','REDSHIFT','SCHEMATIC · NOT QUANTITATIVE'],
@@ -79,7 +80,7 @@ const sequences=[
  [242.34,246.41,'crossing','FINITE LOCAL TIME','SCHEMATIC · NOT A CAMERA VIEW'],
  [246.41,248.3,'bothViews','BOTH PERSPECTIVES','ILLUSTRATIVE · NOT QUANTITATIVE'],
  [248.3,258.4,'clocks','BOTH PERSPECTIVES MATTER','ILLUSTRATIVE CLOCKS'],
- [258.4,265.53,'futurelimit','NOT A COSMIC FAST-FORWARD','LIGHT ACCESS · SCHEMATIC'],
+ [258.4,265.53,'lightWindow','NOT A COSMIC FAST-FORWARD','LIGHT ACCESS · SCHEMATIC'],
  [265.53,271.36,'futureNotStream','NO SUBSCRIPTION TO THE FUTURE','METAPHOR · NOT A PREDICTION'],
  [271.36,274.64,'fall','DEEPER IN THE STORY','ILLUSTRATION · NOT AN INTERIOR VIEW'],
  [274.64,279.02,'bodyGradient','GRAVITY IS NOT UNIFORM','TIDAL DIFFERENCE · SCHEMATIC'],
@@ -105,15 +106,15 @@ const sequences=[
  [398.96,404.9,'fall','STILL FALLING','ILLUSTRATION · NOT AN INTERIOR VIEW'],
  [404.9,416.44,'future','THE COSMIC-FAST-FORWARD IDEA','IMAGINED · NOT A PREDICTION'],
  [416.44,424.86,'galaxies','AN IMAGINED COSMIC FUTURE','NOT A PREDICTION'],
- [424.86,433.21,'lightaccess','WHAT CAN REACH YOU?','CONCEPTUAL LIGHT ACCESS'],
- [433.21,436.41,'lightaccess','ONLY LIGHT THAT CAN ARRIVE','SCHEMATIC · NOT COMPUTED'],
+ [424.86,433.21,'lightWindow','WHAT CAN REACH YOU?','CONCEPTUAL LIGHT ACCESS'],
+ [433.21,436.41,'lightWindow','ONLY LIGHT THAT CAN ARRIVE','SCHEMATIC · NOT COMPUTED'],
  [436.41,440.16,'whatMatters','WHAT CAN YOU OBSERVE?','CONCEPTUAL · NOT COMPUTED'],
- [440.16,448.97,'lightaccess','ONLY LIGHT THAT CAN ARRIVE','SCHEMATIC · NOT COMPUTED'],
+ [440.16,448.97,'lightWindow','ONLY LIGHT THAT CAN ARRIVE','SCHEMATIC · NOT COMPUTED'],
  [448.97,457.79,'future','NO GUARANTEED FAST-FORWARD','ILLUSTRATIVE'],
  [457.79,466.26,'paradoxChain','THE INFORMATION PARADOX','SYMBOLIC GRAPHIC'],
  [466.26,475.63,'stateQuestion','A PHYSICAL STATE','SYMBOLIC · NOT A QUANTUM MODEL'],
- [475.63,480.59,'informationfall','WHAT HAPPENS TO INFORMATION?','STATE & HORIZON ICON · SYMBOLIC'],
- [480.59,484.38,'information','IF THE HOLE DISAPPEARS?','OPEN QUESTION · SYMBOLIC'],
+ [475.63,480.59,'fallingState','WHAT HAPPENS TO INFORMATION?','STATE & BOUNDARY · SYMBOLIC'],
+ [480.59,484.38,'endpointQuestion','IF THE HOLE DISAPPEARS?','OPEN QUESTION · SYMBOLIC'],
  [484.38,491.24,'hawking','HAWKING RADIATION','SEMICLASSICAL PREDICTION · SYMBOLIC'],
  [491.24,499.14,'evaporation','AN ISOLATED HOLE CAN EVAPORATE','EXAGGERATED TIMESCALE'],
  [499.14,502.82,'paradoxChain','WHERE DOES THE INFORMATION GO?','UNRESOLVED · SYMBOLIC'],
@@ -230,7 +231,8 @@ const explain=makeExplainScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,
 const narrative=makeNarrativeScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,clock,panel,star,galaxy,observer,infoBits,horizonModel});
 const beatScenes=makeBeatScenes({ctx,palette,PI,TAU,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,clock,panel,star,galaxy,observer,infoBits});
 const reasoning=makeReasoningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,star,observer});
-function sceneDraw(scene,t,u,shot){if(reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const learning=makeLearningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,observer,panel});
+function sceneDraw(scene,t,u,shot){if(learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}
