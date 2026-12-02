@@ -6,6 +6,7 @@ import {makeBeatScenes} from './story-2d-beats.js';
 import {makeReasoningScenes} from './story-2d-reasoning.js';
 import {makeLearningScenes} from './story-2d-learning.js';
 import {makeComparisonScenes} from './story-2d-comparisons.js';
+import {makeArtDirection} from './story-2d-art-direction.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -234,7 +235,8 @@ const beatScenes=makeBeatScenes({ctx,palette,PI,TAU,hash,path,ellipse,round,labe
 const reasoning=makeReasoningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,star,observer});
 const learning=makeLearningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,observer,panel});
 const comparisons=makeComparisonScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,star,observer,clock,panel});
-function sceneDraw(scene,t,u,shot){if(comparisons.draw(scene,t,u,shot)||learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const artDirection=makeArtDirection({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,clock});
+function sceneDraw(scene,t,u,shot){if(artDirection.draw(scene,t,u,shot)||comparisons.draw(scene,t,u,shot)||learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}

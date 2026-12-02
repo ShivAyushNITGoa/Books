@@ -124,6 +124,19 @@ This pass revisited the draft at sentence transitions where a viewer could confu
 
 The comparison schedule and figure locations are absolute-time editorial models; frame changes and smooth positions across cuts do not establish physical realism or comprehension. The separate replay of a schematic clock is deliberate, not a claim that the traveller's clock resets. Human listening, scientific review and approval of the voice/mix and cue timing remain necessary before export.
 
+## Graphic-design refinement
+
+The latest visual pass retains the same approximate cues and explanatory models but changes the visual hierarchy in the sections below. The redesigned scenes use procedural gradients, path drawing, existing layered spacecraft/traveller art and the existing animated background; they do not use image plates or a physical 3D renderer.
+
+| Approximate narration | Visual design change | Explanation preserved |
+|---|---|---|
+| 66.53–74.79 and 90.85–96.73 | An open composition replaces the nested panels: colored curved rays join a single source to the spacecraft, and matching colored arcs appear in a circular illustrative viewfinder. | Path and image positions are not calculated; the viewfinder is not a telescope image. |
+| 141.28–147.60, 154.04–156.81, 164.73–171.96 | A large dashed cross-section establishes the boundary, followed by a high-contrast radial ribbon with one moving spacecraft. The large type distinguishes outside, inside and inward direction. | The dashed line is not a physical wall, the dark shadow is not the horizon, and the same absolute-time horizon model drives the crossing. Crossing safely remains conditional. |
+| 274.64–310.20 | An enlarged traveller is related to two contrasting arrows and a bracket; the next shot retains the body orientation and uses simultaneous stretch/squeeze arrows rather than separate cards. | Arrows are qualitative, deformation is exaggerated, and the figure is not a biomechanics simulation. The existing time-based deformation is unchanged. |
+| 484.38–499.14 | A stronger single black-hole silhouette, outward moving symbolic particles and a simple mass bar replace the framed dashboard. | The continuous authored shrink model persists across the edit. Radiation, timescale, mass bar and endpoint are not quantitative predictions. |
+
+These designs were visually inspected at representative still times and checked in the interactive player. The tests verify deterministic output, sample animation and the presence of contrasting accent colors; they do **not** verify accessibility for every viewer, visual comprehension, full-timeline playback quality or scientific correctness. Captions and narration timing still require a human listen and correction.
+
 ## Scientific and editorial review flags
 
 - **Shadow vs. event horizon:** an observed shadow is not a photograph of the event horizon. Dashed horizons here are diagrams. The luminous disk and lens arcs are stylized; no black hole is required to have this appearance.
