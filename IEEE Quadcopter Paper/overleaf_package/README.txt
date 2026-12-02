@@ -7,9 +7,12 @@ Prepared 2 December 2026. WORKING DRAFT, NOT READY FOR SUBMISSION.
 4. Fill in actual author and conference details and replace every placeholder.
 5. Replace the missing-data table with genuine measured results, and verify the
    flight controller, motor, battery, mass, motor order, and failsafe claims.
-6. Three original diagrams are based on the supplied project report and ArduPilot
-   documentation. reported_aircraft.png is reproduced from page 5 of the supplied
-   PDF: confirm image ownership, publication permission, and any anonymity rules.
+6. The motor layout is an original drawing based on the official ArduPilot
+   standard Quad-X diagram, not the erroneous report diagram. Verify actual
+   frame type, motor functions, output assignments and direction props-off.
+   reported_aircraft.png is from page 5 of the report: confirm photo ownership,
+   publication permission, and anonymity rules. The Python figure generator
+   is optional; matplotlib is not required to compile the paper.
 7. The thrust-to-weight table is an illustrative calculation from a vendor
    listing and reported mass, not experimental data or proof of flight safety.
 8. Follow the target conference's submission and AI-use policies. IEEE requires

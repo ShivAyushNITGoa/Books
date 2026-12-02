@@ -53,7 +53,28 @@ These studies motivate a measurement-based evaluation, but their results should 
 The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs) rated at 35~A, and 1045 propellers. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. The exact manufacturer and operating limits of each part require verification.
 
 
-Fig.~\ref{fig:aircraft} reproduces the top-view photograph supplied in the project report. Fig.~\ref{fig:motors} depicts the standard ArduPilot Quad-X layout \cite{motorlayout}; its application to this aircraft depends on the selected frame and output assignments. Motor-test letters indicate test order and are not the same as motor output numbers.
+Fig.~\ref{fig:aircraft} reproduces the top-view photograph supplied in the project report; it is not evidence of correct motor wiring or rotation. The motor numbering in the supplied report may be incorrect and is not used as the reference. Instead, Fig.~\ref{fig:motors} and Table~\ref{tab:motororder} show the standard ArduPilot Quad-X layout \cite{motorlayout}. This is the expected configuration only if the installed firmware uses the standard Quad-X frame and matching motor-function assignments; other Quad-X variants can use different mappings. The installed configuration has not been verified.
+
+\begin{table}[htbp]
+\caption{Standard ArduPilot Quad-X Motor Layout}
+\label{tab:motororder}
+\centering
+\begin{tabular}{lccc}
+\hline
+\textbf{Position} & \textbf{Motor} & \textbf{Rotation} & \textbf{Test} \\
+\hline
+Front right & 1 & CCW & A \\
+Rear right & 4 & CW & B \\
+Rear left & 2 & CCW & C \\
+Front left & 3 & CW & D \\
+\hline
+\end{tabular}
+
+\vspace{1mm}
+\footnotesize Rotation is viewed from above. Letters denote Mission Planner motor-test order, not motor numbers \cite{motorlayout}.
+\end{table}
+
+Motor numbers are flight-controller motor functions, not necessarily physical output pin numbers: the latter depend on the actual output assignments. With \emph{all propellers removed}, use the Mission Planner motor test to verify that each letter activates the expected motor and that its rotation direction matches the figure. Check frame type, output mapping, and controller orientation if the results differ. Confirm the correct propeller type and orientation separately before any authorized flight; matching motor rotation alone does not establish airworthiness.
 
 \begin{figure}[htbp]
 \centering
@@ -65,7 +86,7 @@ Fig.~\ref{fig:aircraft} reproduces the top-view photograph supplied in the proje
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.90\columnwidth]{figures/quad_x_motor_layout.pdf}
-\caption{Standard Quad-X motor positions, rotation directions viewed from above, and Mission Planner test letters. Verify the actual frame and output configuration \cite{motorlayout}.}
+\caption{Original diagram of the standard ArduPilot Quad-X layout, based on \cite{motorlayout}: motor numbers, rotation directions viewed from above, and Mission Planner motor-test letters. Verify the installed frame and output assignments with propellers removed.}
 \label{fig:motors}
 \end{figure}
 
