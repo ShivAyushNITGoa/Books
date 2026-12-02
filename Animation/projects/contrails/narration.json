@@ -1,0 +1,621 @@
+{
+  "title": "The Cloud Artist",
+  "voiceId": "voice-19",
+  "speed": 1,
+  "pitchPreserved": true,
+  "width": 1440,
+  "height": 2560,
+  "fps": 24,
+  "duration": 96.31425,
+  "audio": "assets/narration.mp3",
+  "losslessMix": "assets/narration-master.flac",
+  "losslessMasterSha256": "c2ce104d378b2d15ce1952cb8571d5fd7f8f4119aa3ccec3cd3e3278cf13ff67",
+  "takes": [
+    {
+      "file": "assets/voice/01-hook.wav",
+      "start": 0,
+      "duration": 24.439020833333334,
+      "sha256": "7cb42c3c4416318e43894c941055ebd92f0f3700431032d5953b68794b4fe47f"
+    },
+    {
+      "file": "assets/voice/02-crystals.wav",
+      "start": 24.739020833333335,
+      "duration": 32.57760416666667,
+      "sha256": "6fb6ef71270a5751705a055deffb00c0d80ebb8a3f75e1dff5561b9a613076f9"
+    },
+    {
+      "file": "assets/voice/03-moisture.wav",
+      "start": 57.616625,
+      "duration": 23.069041666666667,
+      "sha256": "c29ea3b8f39d180582ea8f96b431a528863944c2676b505c32c1bd020ccf64fd"
+    },
+    {
+      "file": "assets/voice/04-cloud-artist.wav",
+      "start": 80.98566666666666,
+      "duration": 14.628583333333333,
+      "sha256": "80638116d045fda8812dc87fed86a2688e0d2926d20828aad433f4cc888a7f59"
+    }
+  ],
+  "phrases": [
+    {
+      "start": 0,
+      "end": 1.99,
+      "text": "Have you ever looked up at the sky and wondered\u2026"
+    },
+    {
+      "start": 2.307,
+      "end": 5.481,
+      "text": "Why is that airplane drawing a giant white line behind it?"
+    },
+    {
+      "start": 5.867,
+      "end": 6.846,
+      "text": "Is it leaking smoke?"
+    },
+    {
+      "start": 7.215,
+      "end": 8.313,
+      "text": "Is its engine broken?"
+    },
+    {
+      "start": 8.671,
+      "end": 11.178,
+      "text": "Or is the pilot just bored and doodling in the sky?"
+    },
+    {
+      "start": 11.541,
+      "end": 11.929,
+      "text": "Well\u2026"
+    },
+    {
+      "start": 12.372,
+      "end": 13.514,
+      "text": "here\u2019s the crazy part."
+    },
+    {
+      "start": 13.824,
+      "end": 15.417,
+      "text": "That white line isn\u2019t smoke."
+    },
+    {
+      "start": 15.781,
+      "end": 17.034,
+      "text": "It\u2019s actually a CLOUD!"
+    },
+    {
+      "start": 17.432,
+      "end": 17.861,
+      "text": "Yes!"
+    },
+    {
+      "start": 18.196,
+      "end": 21.482,
+      "text": "An airplane can literally create a cloud just by flying!"
+    },
+    {
+      "start": 21.866,
+      "end": 22.398,
+      "text": "But how?"
+    },
+    {
+      "start": 22.785,
+      "end": 24.439,
+      "text": "Here\u2019s where things get interesting."
+    },
+    {
+      "start": 24.739,
+      "end": 25.982,
+      "text": "High above the ground,"
+    },
+    {
+      "start": 26.26,
+      "end": 28.319,
+      "text": "the air is unbelievably cold."
+    },
+    {
+      "start": 28.71,
+      "end": 31.786,
+      "text": "Sometimes colder than minus 40 degrees Celsius!"
+    },
+    {
+      "start": 32.345,
+      "end": 32.749,
+      "text": "Now,"
+    },
+    {
+      "start": 32.986,
+      "end": 34.692,
+      "text": "when a jet engine burns fuel,"
+    },
+    {
+      "start": 35.042,
+      "end": 37.635,
+      "text": "it releases hot exhaust containing water vapour."
+    },
+    {
+      "start": 37.89,
+      "end": 42.389,
+      "text": "And when that warm, moist exhaust mixes with the freezing air outside,"
+    },
+    {
+      "start": 42.696,
+      "end": 45.6,
+      "text": "the water vapour quickly forms tiny ice crystals."
+    },
+    {
+      "start": 45.965,
+      "end": 48.366,
+      "text": "Millions of these tiny crystals come together\u2026"
+    },
+    {
+      "start": 48.769,
+      "end": 49.803,
+      "text": "And BOOM!"
+    },
+    {
+      "start": 50.144,
+      "end": 52.59,
+      "text": "A long white trail appears behind the airplane."
+    },
+    {
+      "start": 52.995,
+      "end": 54.797,
+      "text": "Scientists call these contrails,"
+    },
+    {
+      "start": 55.191,
+      "end": 57.108,
+      "text": "short for condensation trails."
+    },
+    {
+      "start": 57.7986,
+      "end": 58.2936,
+      "text": "But wait\u2026"
+    },
+    {
+      "start": 58.8386,
+      "end": 61.8816,
+      "text": "Have you noticed that some trails disappear almost immediately,"
+    },
+    {
+      "start": 62.2536,
+      "end": 64.3326,
+      "text": "while others stay in the sky for hours?"
+    },
+    {
+      "start": 64.6676,
+      "end": 65.5636,
+      "text": "Here\u2019s the secret."
+    },
+    {
+      "start": 65.9546,
+      "end": 69.1566,
+      "text": "It all depends on how much moisture is in the surrounding air."
+    },
+    {
+      "start": 69.4636,
+      "end": 70.5576,
+      "text": "If the air is dry,"
+    },
+    {
+      "start": 70.8936,
+      "end": 72.5656,
+      "text": "the ice crystals disappear quickly."
+    },
+    {
+      "start": 72.8456,
+      "end": 74.5346,
+      "text": "But if the air is humid enough,"
+    },
+    {
+      "start": 74.9256,
+      "end": 76.9016,
+      "text": "those ice crystals can stick around,"
+    },
+    {
+      "start": 77.2556,
+      "end": 77.6746,
+      "text": "grow,"
+    },
+    {
+      "start": 78.0516,
+      "end": 80.4956,
+      "text": "and spread out into enormous thin clouds."
+    },
+    {
+      "start": 81.1707,
+      "end": 85.0177,
+      "text": "So the next time you see an airplane drawing a white line across the sky\u2026"
+    },
+    {
+      "start": 85.8677,
+      "end": 86.4197,
+      "text": "Remember,"
+    },
+    {
+      "start": 86.5997,
+      "end": 88.7087,
+      "text": "that plane isn\u2019t leaving a trail of smoke."
+    },
+    {
+      "start": 89.0697,
+      "end": 90.9137,
+      "text": "It\u2019s basically making its own cloud!"
+    },
+    {
+      "start": 91.2697,
+      "end": 92.5537,
+      "text": "And somewhere up there,"
+    },
+    {
+      "start": 92.8717,
+      "end": 95.4327,
+      "text": "the pilot is accidentally becoming a cloud artist!"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "end": 0.9747,
+      "text": "Have you ever looked up"
+    },
+    {
+      "start": 0.9747,
+      "end": 1.99,
+      "text": "at the sky and wondered\u2026"
+    },
+    {
+      "start": 2.307,
+      "end": 3.8671,
+      "text": "Why is that airplane drawing"
+    },
+    {
+      "start": 3.8671,
+      "end": 5.2658,
+      "text": "a giant white line behind"
+    },
+    {
+      "start": 5.2658,
+      "end": 5.481,
+      "text": "it?"
+    },
+    {
+      "start": 5.867,
+      "end": 6.846,
+      "text": "Is it leaking smoke?"
+    },
+    {
+      "start": 7.215,
+      "end": 8.313,
+      "text": "Is its engine broken?"
+    },
+    {
+      "start": 8.671,
+      "end": 9.6834,
+      "text": "Or is the pilot just"
+    },
+    {
+      "start": 9.6834,
+      "end": 10.9369,
+      "text": "bored and doodling in the"
+    },
+    {
+      "start": 10.9369,
+      "end": 11.178,
+      "text": "sky?"
+    },
+    {
+      "start": 11.541,
+      "end": 11.929,
+      "text": "Well\u2026"
+    },
+    {
+      "start": 12.372,
+      "end": 13.514,
+      "text": "here\u2019s the crazy part."
+    },
+    {
+      "start": 13.824,
+      "end": 15.417,
+      "text": "That white line isn\u2019t smoke."
+    },
+    {
+      "start": 15.781,
+      "end": 17.034,
+      "text": "It\u2019s actually a CLOUD!"
+    },
+    {
+      "start": 17.432,
+      "end": 17.861,
+      "text": "Yes!"
+    },
+    {
+      "start": 18.196,
+      "end": 20.0984,
+      "text": "An airplane can literally create"
+    },
+    {
+      "start": 20.0984,
+      "end": 21.482,
+      "text": "a cloud just by flying!"
+    },
+    {
+      "start": 21.866,
+      "end": 22.398,
+      "text": "But how?"
+    },
+    {
+      "start": 22.785,
+      "end": 24.439,
+      "text": "Here\u2019s where things get interesting."
+    },
+    {
+      "start": 24.739,
+      "end": 25.982,
+      "text": "High above the ground,"
+    },
+    {
+      "start": 26.26,
+      "end": 28.319,
+      "text": "the air is unbelievably cold."
+    },
+    {
+      "start": 28.71,
+      "end": 30.6966,
+      "text": "Sometimes colder than minus 40"
+    },
+    {
+      "start": 30.6966,
+      "end": 31.786,
+      "text": "degrees Celsius!"
+    },
+    {
+      "start": 32.345,
+      "end": 32.749,
+      "text": "Now,"
+    },
+    {
+      "start": 32.986,
+      "end": 34.3508,
+      "text": "when a jet engine burns"
+    },
+    {
+      "start": 34.3508,
+      "end": 34.692,
+      "text": "fuel,"
+    },
+    {
+      "start": 35.042,
+      "end": 36.8941,
+      "text": "it releases hot exhaust containing"
+    },
+    {
+      "start": 36.8941,
+      "end": 37.635,
+      "text": "water vapour."
+    },
+    {
+      "start": 37.89,
+      "end": 39.5375,
+      "text": "And when that warm, moist"
+    },
+    {
+      "start": 39.5375,
+      "end": 41.5652,
+      "text": "exhaust mixes with the freezing"
+    },
+    {
+      "start": 41.5652,
+      "end": 42.389,
+      "text": "air outside,"
+    },
+    {
+      "start": 42.696,
+      "end": 44.4965,
+      "text": "the water vapour quickly forms"
+    },
+    {
+      "start": 44.4965,
+      "end": 45.6,
+      "text": "tiny ice crystals."
+    },
+    {
+      "start": 45.965,
+      "end": 47.5997,
+      "text": "Millions of these tiny crystals"
+    },
+    {
+      "start": 47.5997,
+      "end": 48.366,
+      "text": "come together\u2026"
+    },
+    {
+      "start": 48.769,
+      "end": 49.803,
+      "text": "And BOOM!"
+    },
+    {
+      "start": 50.144,
+      "end": 51.5199,
+      "text": "A long white trail appears"
+    },
+    {
+      "start": 51.5199,
+      "end": 52.59,
+      "text": "behind the airplane."
+    },
+    {
+      "start": 52.995,
+      "end": 54.797,
+      "text": "Scientists call these contrails,"
+    },
+    {
+      "start": 55.191,
+      "end": 57.108,
+      "text": "short for condensation trails."
+    },
+    {
+      "start": 57.7986,
+      "end": 58.2936,
+      "text": "But wait\u2026"
+    },
+    {
+      "start": 58.8386,
+      "end": 60.1224,
+      "text": "Have you noticed that some"
+    },
+    {
+      "start": 60.1224,
+      "end": 61.8816,
+      "text": "trails disappear almost immediately,"
+    },
+    {
+      "start": 62.2536,
+      "end": 63.553,
+      "text": "while others stay in the"
+    },
+    {
+      "start": 63.553,
+      "end": 64.3326,
+      "text": "sky for hours?"
+    },
+    {
+      "start": 64.6676,
+      "end": 65.5636,
+      "text": "Here\u2019s the secret."
+    },
+    {
+      "start": 65.9546,
+      "end": 67.0728,
+      "text": "It all depends on how"
+    },
+    {
+      "start": 67.0728,
+      "end": 68.2926,
+      "text": "much moisture is in the"
+    },
+    {
+      "start": 68.2926,
+      "end": 69.1566,
+      "text": "surrounding air."
+    },
+    {
+      "start": 69.4636,
+      "end": 70.5576,
+      "text": "If the air is dry,"
+    },
+    {
+      "start": 70.8936,
+      "end": 72.5656,
+      "text": "the ice crystals disappear quickly."
+    },
+    {
+      "start": 72.8456,
+      "end": 73.7957,
+      "text": "But if the air is"
+    },
+    {
+      "start": 73.7957,
+      "end": 74.5346,
+      "text": "humid enough,"
+    },
+    {
+      "start": 74.9256,
+      "end": 76.4744,
+      "text": "those ice crystals can stick"
+    },
+    {
+      "start": 76.4744,
+      "end": 76.9016,
+      "text": "around,"
+    },
+    {
+      "start": 77.2556,
+      "end": 77.6746,
+      "text": "grow,"
+    },
+    {
+      "start": 78.0516,
+      "end": 79.7391,
+      "text": "and spread out into enormous"
+    },
+    {
+      "start": 79.7391,
+      "end": 80.4956,
+      "text": "thin clouds."
+    },
+    {
+      "start": 81.1707,
+      "end": 82.2624,
+      "text": "So the next time you"
+    },
+    {
+      "start": 82.2624,
+      "end": 83.6141,
+      "text": "see an airplane drawing a"
+    },
+    {
+      "start": 83.6141,
+      "end": 85.0177,
+      "text": "white line across the sky\u2026"
+    },
+    {
+      "start": 85.8677,
+      "end": 86.4197,
+      "text": "Remember,"
+    },
+    {
+      "start": 86.5997,
+      "end": 87.924,
+      "text": "that plane isn\u2019t leaving a"
+    },
+    {
+      "start": 87.924,
+      "end": 88.7087,
+      "text": "trail of smoke."
+    },
+    {
+      "start": 89.0697,
+      "end": 90.5648,
+      "text": "It\u2019s basically making its own"
+    },
+    {
+      "start": 90.5648,
+      "end": 90.9137,
+      "text": "cloud!"
+    },
+    {
+      "start": 91.2697,
+      "end": 92.5537,
+      "text": "And somewhere up there,"
+    },
+    {
+      "start": 92.8717,
+      "end": 94.6292,
+      "text": "the pilot is accidentally becoming"
+    },
+    {
+      "start": 94.6292,
+      "end": 95.4327,
+      "text": "a cloud artist!"
+    }
+  ],
+  "foley": [
+    {
+      "time": 15.76,
+      "kind": "reveal",
+      "gain": 0.075
+    },
+    {
+      "time": 48.769020833333336,
+      "kind": "ice",
+      "gain": 0.075
+    },
+    {
+      "time": 89.06566666666666,
+      "kind": "reveal",
+      "gain": 0.06
+    }
+  ],
+  "timingMethod": "Measured clause pauses; proportional short-caption subdivision. Not forced word alignment. Review required."
+}
