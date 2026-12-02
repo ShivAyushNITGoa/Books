@@ -146,41 +146,45 @@ export function makeWideDesign({ctx,palette:P,PI,TAU,hash,path,ellipse,round,lab
  // Reception and emission are two events for each pulse. Motion and the
  // numerical schedule are editorial; source signal timing remains unchanged.
  function signals(t){
-  ship(245,270,.62,t);observer(1030,270,.55,t);
-  text('YOU SEND',245,206,15,P.blue);
-  text('FRIEND RECEIVES',1030,206,15,P.gold);
-  path([[330,270],[950,270]],P.muted,2,.55);
+  // Keep the same left-to-right geography as the preceding observer shot:
+  // the friend is farther out on the left, the ship is nearer the hole.
+  observer(230,270,.55,t);ship(1040,270,.62,t);
+  text('FRIEND RECEIVES',230,206,15,P.gold);
+  text('YOU SEND',1040,206,15,P.blue);
+  arrow(950,270,330,270,P.muted,2);
   const {emit,arrival}=signalTiming;
   arrival.forEach((a,i)=>{
    const q=(t-emit[i])/(a-emit[i]);
-   if(q>=0&&q<=1)dot(mix(330,950,q),270,i%2?P.blue:P.gold,5);
+   if(q>=0&&q<=1)dot(mix(950,330,q),270,i%2?P.blue:P.gold,5);
   });
-  text('EVENLY SPACED EMISSIONS',205,361,12,P.blue,'left');
-  text('WIDENING ARRIVAL GAPS',720,361,12,P.gold,'left');
+  text('WIDENING ARRIVAL GAPS',180,361,12,P.gold,'left');
+  text('EVENLY SPACED EMISSIONS',760,361,12,P.blue,'left');
   const marks=signalLayout(t);
-  progressLine(205,400,300,marks.emitted,marks.emittedCount,P.blue);
-  progressLine(720,400,300,marks.received,marks.receivedCount,P.gold);
+  progressLine(180,400,300,marks.received,marks.receivedCount,P.gold);
+  progressLine(760,400,300,marks.emitted,marks.emittedCount,P.blue);
   note('ILLUSTRATIVE PULSES · PROPAGATION IS NOT CALCULATED');
  }
 
  // Wave spacing and brightness are independent visual properties. The image
  // opacity meets the existing distantView() model at the next editorial cut.
  function redshift(t){
-  ship(220,235,.48,t);observer(1030,235,.48,t);
-  text('EMITTED',220,198,13,P.blue);
-  text('RECEIVED',1030,198,13,P.gold);
+  observer(235,235,.48,t);ship(1040,235,.48,t);
+  text('RECEIVED FAR AWAY',235,198,13,P.gold);
+  text('EMITTED NEAR THE HOLE',1040,198,13,P.blue);
   for(let row=0;row<2;row++){
-   const x0=row?690:190,w=row?250:260,cycles=row?3:7;
+   const x0=row?705:175,w=row?260:250,cycles=row?7:3;
    const pts=[];for(let i=0;i<=160;i++){
-    const q=i/160;pts.push([x0+q*w,325+30*Math.sin(q*cycles*TAU-t*2)]);
+    const q=i/160;pts.push([x0+q*w,325+30*Math.sin(q*cycles*TAU+t*2)]);
    }
-   path(pts,row?P.orange:P.blue,3,.95);
+   path(pts,row?P.blue:P.orange,3,.95);
   }
-  arrow(495,325,625,325,P.muted,2);
-  text('SHORTER WAVELENGTH',320,397,13,P.blue);
-  text('LONGER WAVELENGTH',815,397,13,P.orange);
-  ctx.save();ctx.globalAlpha=receivedBrightness(t);ship(1030,395,.40,t,PI);ctx.restore();
-  text('FADING IMAGE',1030,458,12,P.muted);
+  arrow(640,325,515,325,P.muted,2);
+  text('LONGER WAVELENGTH',300,397,13,P.orange);
+  text('SHORTER WAVELENGTH',835,397,13,P.blue);
+  if(t>=219.32){
+   ctx.save();ctx.globalAlpha=receivedBrightness(t);ship(300,449,.40,t,PI);ctx.restore();
+   text('FADING IMAGE',300,493,12,P.muted);
+  }
   note('WAVE COLOR AND BRIGHTNESS ARE SYMBOLIC · NOT A SPECTRUM');
  }
 
@@ -320,7 +324,7 @@ export function makeWideDesign({ctx,palette:P,PI,TAU,hash,path,ellipse,round,lab
   case 'gasLesson':gas(t);return true;
   case 'slowing':slowing(t);return true;
   case 'signals':signals(t);return true;
-  case 'redshiftFainter':redshift(t);return true;
+  case 'redshift':case 'redshiftFainter':redshift(t);return true;
   case 'massComparison':mass(t);return true;
   case 'classicalBreakdown':classical(t);return true;
   case 'questions':questions(t);return true;

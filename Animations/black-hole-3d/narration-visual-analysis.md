@@ -165,3 +165,24 @@ This pass extends the open-layout visual system beyond the previously redesigned
 | 554.82–562.58 | A stellar-orbit indicator and radio-array diagram distinguish gravitational evidence from shadow reconstruction, with the shadow differentiated from the horizon. | Symbolic visualizations, not telescope data or measured orbits. |
 
 Representative stills were inspected across all nine chapters; automated checks exercise 14 new dispatches and labels, 14 in-shot frame pairs, chapter-tint continuity and signal-mark ordering, in addition to the full player regression. Animation/frame differences do not prove that a scene is understandable or physically accurate. The first ten clips' caption text and all cue timings remain provisional; human listening, creative and scientific review are still required. No video was rendered.
+
+
+## Final end-to-end editorial and continuity review
+
+Scope: the 581.428-second player, 115 contiguous intervals, 205 **provisional** caption cues, existing visual/story models, sampled stills from all nine chapters and full-player regression. This is an editorial review against the available draft captions, not a human listening pass, scientific peer review or a guarantee of word-level sync. The first ten clips' captions are reconstructed and may be wrong. No narration or score has been altered.
+
+| Chapter | Narrative job and final-review disposition |
+|---|---|
+| 01 · Approach | An isolated traveller sees something unexpected. The hole was visible in the first frame before the reveal; it is now withheld until the drafted “see it” beat. The opening and closing choice remain explicitly exterior counterfactuals. |
+| 02 · Light & gas | One source, curved paths and apparent arcs teach lensing; a tracked parcel illustrates gas moving inward. These remain authored paths, not ray tracing or a fluid simulation. |
+| 03 · Horizon | The cross-section and radial ribbon distinguish the horizon from the shadow and a solid wall. Future-directed example paths now share an open outside-left/inward-right design and explicit axes; they are not computed light cones. |
+| 04 · Two perspectives | The friend stays on the outside/left and the spacecraft nearer the horizon/right throughout the observer, signal and redshift graphics; arrows and animated pulse direction now agree. Redshift and fading share the same visual layout across their cut. Both timelines are illustrative and their origins are separately aligned. |
+| 05 · Tides | Nearer/farther pull and exaggerated stretch/squeeze retain a common body axis; the small/large mass comparison remains conditional and not to scale. |
+| 06 · Unknown | General relativity, quantum physics and the unresolved connection use a progressive open comparison, rather than suggesting an observed interior or a solved theory. |
+| 07 · Future | The imagined montage is separated from a conditional signal-arrival example. The graphic does not claim that all late signals are inaccessible or that the traveller can view the whole future. |
+| 08 · Information | Distinguishable symbolic states lead to the closed-system question, followed by the black-hole and Hawking/evaporation concepts. The graphics do not assert a recovery mechanism or evaporation endpoint. |
+| 09 · Recap | The lensing recap reuses the established one-source/two-path diagram; the evidence/models/unknown summary uses matching open compositions. The exterior retreat is a thought experiment, not escape from inside the horizon. |
+
+A timeline-wide camera review found that planned marker changes caused teaching diagrams to jump even when the same explanation continued. The foreground now uses a gentle absolute-time camera for educational diagrams; narrative exterior/cockpit shots retain cuts. The star planes no longer shift at arbitrary editorial markers. The 197 numbers are planned editorial markers, **not a claim of 197 visible camera cuts**. Marker-midpoint text-bound checks are crop smoke tests; they are not a complete overlap, contrast, comprehension or accessibility audit. Tests also exercise five final-design scene dispatches, 76 instructional camera seams, the opening reveal, signal orientation, and playback/control regression.
+
+Still required: human listening and correction of captions, cue timing, voice and score; a science/editorial review of narration, especially absolute horizon statements, information and evaporation; and creative review at playback speed. Illustrative paths, colors, trajectories and diagrams remain non-quantitative. No video was rendered.

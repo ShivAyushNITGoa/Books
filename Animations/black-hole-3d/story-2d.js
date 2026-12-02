@@ -8,6 +8,7 @@ import {makeLearningScenes} from './story-2d-learning.js';
 import {makeComparisonScenes} from './story-2d-comparisons.js';
 import {makeArtDirection} from './story-2d-art-direction.js';
 import {makeWideDesign} from './story-2d-wide-design.js';
+import {makeFinalDesign} from './story-2d-final-design.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -166,7 +167,7 @@ function atmosphereAt(t){
 }
 function background(t,shot){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060b17');g.addColorStop(.55,'#101b29');g.addColorStop(1,'#070c14');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const [r,green,b]=atmosphereAt(t);glow(970,170,490,`rgba(${r},${green},${b},.20)`);glow(150,510,400,`rgba(${r},${green},${b},.12)`);
  // Three independently moving painted star planes provide real 2.5D parallax.
- for(let layer=0;layer<3;layer++){ctx.save();let drift=(t*(.6+layer*.8)+shot.variant*7*layer)%W;ctx.translate(-drift*.16,Math.sin(t*.015+layer)*2*layer);for(let i=0;i<95+layer*25;i++){let x=hash(i+layer*941)*1440-70,y=hash(i+layer*313+700)*720,r=(.45+hash(i+layer*99)*1.15)*(1+layer*.22);ctx.globalAlpha=.17+hash(i+110)*.6;ellipse(x,y,r,r,layer===2?'#f2d7b7':'#a7c8da');}ctx.restore();}
+ for(let layer=0;layer<3;layer++){ctx.save();let drift=(t*(.6+layer*.8))%W;ctx.translate(-drift*.16,Math.sin(t*.015+layer)*2*layer);for(let i=0;i<95+layer*25;i++){let x=hash(i+layer*941)*1440-70,y=hash(i+layer*313+700)*720,r=(.45+hash(i+layer*99)*1.15)*(1+layer*.22);ctx.globalAlpha=.17+hash(i+110)*.6;ellipse(x,y,r,r,layer===2?'#f2d7b7':'#a7c8da');}ctx.restore();}
 }
 function hole(x,y,s,t,{disk=true}={}){withTransform(x,y,s,0,()=>{
  if(disk){glow(0,0,250,'rgba(238,122,63,.17)');
@@ -229,6 +230,9 @@ function worldAt(t){
  const approach=smooth(0,138,t),depart=smooth(565,581.427854,t);
  return {hole:{x:960,y:300},traveller:{x:mix(mix(340,650,approach),360,depart),y:mix(315,300,approach)},ship:{x:mix(mix(220,520,approach),245,depart),y:mix(475,450,approach)}};
 }
+// Withhold the visual reveal until the narrated encounter; the world track
+// remains continuous, only the object is withheld by the opening edit.
+function exteriorHoleVisible(scene,t){return !(t<7.67&&(scene==='drift'||scene==='ship'));}
 function exterior(scene,t,shot){
  const world=worldAt(t),shift=[0,-60,60][shot.variant]+5*Math.sin(t*.08);
  let anchor=world.traveller,center={x:350,y:305},zoom=1;
@@ -237,7 +241,7 @@ function exterior(scene,t,shot){
  if(scene==='departure'){anchor=world.traveller;center={x:340,y:305};zoom=1;}
  const at=(p,depth)=>({x:center.x+(p.x-anchor.x)*zoom+shift*depth,y:center.y+(p.y-anchor.y)*zoom});
  const h=at(world.hole,.16),a=at(world.traveller,.85),v=at(world.ship,.55);
- hole(h.x,h.y,zoom,t,{disk:scene!=='shadow'});
+ if(exteriorHoleVisible(scene,t))hole(h.x,h.y,zoom,t,{disk:scene!=='shadow'});
  if(scene!=='shadow'){
   if(scene!=='ship')traveller(a.x,a.y,1.55*zoom,t,-.18);
   if(scene!=='reveal')ship(v.x,v.y,1.0*zoom,t,.06);
@@ -254,7 +258,8 @@ const learning=makeLearningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,g
 const comparisons=makeComparisonScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,star,observer,clock,panel});
 const artDirection=makeArtDirection({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,clock});
 const wideDesign=makeWideDesign({ctx,palette,PI,TAU,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,observer});
-function sceneDraw(scene,t,u,shot){if(wideDesign.draw(scene,t,u,shot)||artDirection.draw(scene,t,u,shot)||comparisons.draw(scene,t,u,shot)||learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const finalDesign=makeFinalDesign({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,observer});
+function sceneDraw(scene,t,u,shot){if(scene==='lens'&&t>=524&&artDirection.draw('lensingLesson',t))return;if(finalDesign.draw(scene,t,u,shot)||wideDesign.draw(scene,t,u,shot)||artDirection.draw(scene,t,u,shot)||comparisons.draw(scene,t,u,shot)||learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}
@@ -285,9 +290,17 @@ function sceneDraw(scene,t,u,shot){if(wideDesign.draw(scene,t,u,shot)||artDirect
  }
 }
 
-// Editorial cuts are separate from the continuously time-evaluated layers.
-// Each long beat has two or more angles; opening cuts are especially frequent.
+// Editorial markers are separate from the continuously time-evaluated layers.
+// Cinematic scenes use these for cuts; explanatory layouts can hold steady.
 function shotAt(t,sequence){const duration=sequence.end-sequence.start,limit=sequence.start<63?2.2:4.4;let count=Math.max(1,Math.ceil(duration/limit));let i=Math.min(count-1,Math.floor((t-sequence.start)/duration*count));return {id:`${sequence.index}-${i}`,index:i,count,variant:(sequence.index+i)%3,progress:clamp(((t-sequence.start)/duration*count)-i,0,1)};}
+// Explanation layouts have one stable absolute-time framing across editorial
+// markers; arbitrary cuts must not move a boundary or swap positions while a
+// diagram is being read. Exterior and cockpit shots retain their camera cuts.
+const cinematicScenes=new Set(['drift','stars','ship','reveal','shadow','approach','fall','departure','cockpit','window','warpedWindow','disk']);
+function cameraAt(t,scene,shot){
+ if(cinematicScenes.has(scene))return {pan:[-28,42,-38][shot.variant],zoom:[1,1.10,.92][shot.variant]+.008*shot.progress};
+ return {pan:5*Math.sin(t*.11),zoom:.99+.006*Math.sin(t*.09)};
+}
 function chapter(t){return t<63?'01 / THE APPROACH':t<138?'02 / LIGHT & GAS':t<198?'03 / THE HORIZON':t<271?'04 / TWO PERSPECTIVES':t<345?'05 / TIDAL FORCES':t<405?'06 / THE UNKNOWN':t<458?'07 / THE FUTURE':t<524?'08 / INFORMATION':'09 / RECAP';}
 function titleCard(sequence,t){ctx.save();let alpha=Math.min(1,(t-sequence.start)*3+.15);ctx.globalAlpha=alpha;ctx.font='700 17px system-ui,sans-serif';const titleWidth=ctx.measureText(sequence.title).width;ctx.font='650 11px system-ui,sans-serif';const noteWidth=ctx.measureText(sequence.note).width;round(42,38,Math.min(800,32+Math.max(titleWidth,noteWidth)),69,4,'rgba(4,11,19,.84)');round(42,38,3,69,1,palette.gold);label(sequence.title,58,65,17,palette.cream,'left',700);label(sequence.note,58,89,11,palette.muted,'left',650);ctx.restore();}
 function caption(t){if(!captionsOn)return;let c=captions.find(c=>t>=c.start&&t<c.end);if(!c)return;ctx.save();ctx.font='600 27px system-ui,sans-serif';let lines=[''];for(const word of c.text.split(/\s+/)){let i=lines.length-1,n=(lines[i]+' '+word).trim();if(ctx.measureText(n).width>940&&lines[i])lines.push(word);else lines[i]=n;}let w=Math.min(1000,Math.max(...lines.map(l=>ctx.measureText(l).width))+36),h=lines.length*35+18,y=H-h-40;round((W-w)/2,y,w,h,3,'rgba(3,8,14,.90)');lines.forEach((l,i)=>label(l,640,y+30+i*35,27,'#fff','center',600));ctx.restore();}
@@ -295,9 +308,9 @@ function describe(t){t=clamp(t,0,DURATION);const sequence=sequences.find(s=>t>=s
 function draw(t){t=clamp(t,0,DURATION);let sequence=sequences.find(s=>t>=s.start&&t<s.end)||sequences.at(-1),u=clamp((t-sequence.start)/(sequence.end-sequence.start),0,1),shot=shotAt(Math.min(t,sequence.end-1e-8),sequence);
  ctx.clearRect(0,0,W,H);background(t,shot);
  // Multiplane camera: a small deterministic pan/dolly on the foreground plane;
- // the background planes have their own slower time offsets. A new shot is a
- // deliberate hard cut in framing, not a reset of scene time.
- ctx.save();let pan=[-28,42,-38][shot.variant],zoom=[1.00,1.10,.92][shot.variant]+.008*shot.progress;ctx.translate(W/2+pan,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);sceneDraw(sequence.scene,t,u,shot);ctx.restore();
+ // the background planes have their own slower time offsets. Cinematic shots
+ // can cut; educational diagrams hold a stable time-driven frame.
+ ctx.save();let {pan,zoom}=cameraAt(t,sequence.scene,shot);ctx.translate(W/2+pan,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);sceneDraw(sequence.scene,t,u,shot);ctx.restore();
  ctx.save();let vignette=ctx.createRadialGradient(640,320,180,640,320,790);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);ctx.restore();
  titleCard(sequence,t);label(chapter(t),1230,59,12,'rgba(204,220,219,.72)','right',600);caption(t);
  seek.value=t;timeEl.textContent=`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')} / 9:41`;
@@ -310,4 +323,4 @@ seek.oninput=()=>{audio.currentTime=Number(seek.value);draw(Number(seek.value));
 captionButton.onclick=()=>{captionsOn=!captionsOn;captionButton.textContent=`Captions: ${captionsOn?'on':'off'}`;captionButton.setAttribute('aria-pressed',String(captionsOn));draw(Number(seek.value));};
 scoreButton.onclick=async()=>{let t=audio.currentTime,wasPlaying=!audio.paused;audio.pause();scoreOn=!scoreOn;scoreButton.textContent=`Score: ${scoreOn?'on':'off'}`;scoreButton.setAttribute('aria-pressed',String(scoreOn));audio.src=scoreOn?'./exports/black-hole-voice-score.mp3?v=2d01':'./exports/narration-full.mp3?v=2d01';audio.currentTime=t;if(wasPlaying)try{await audio.play();}catch(e){console.error('Playback failed',e);}else draw(t);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});
-window.story2dAtmosphere=atmosphereAt;window.story2dHorizonModel=horizonModel;window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);
+window.story2dCamera=t=>{const d=describe(t),s=sequences[d.sequence];return cameraAt(t,s.scene,shotAt(Math.min(t,s.end-1e-8),s));};window.story2dExteriorHoleVisible=exteriorHoleVisible;window.story2dAtmosphere=atmosphereAt;window.story2dHorizonModel=horizonModel;window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);
