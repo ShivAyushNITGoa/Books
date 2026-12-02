@@ -1,0 +1,35 @@
+# Full 3D explainer — editorial and science notes
+
+The full draft reuses the original 581.428-second mix and provisional caption cues. It combines the earlier 3D Schwarzschild exterior, the one-minute teaching scenes, selected older authored 3D vignettes, and new 3D conceptual cutaways. It is an interactive timed draft, not a replacement for the old MP4. On-screen labels are short; captions can be toggled and need human verification.
+
+## Visual plan (approximate original audio clock)
+
+| Time | Narration | Visual decision |
+|---|---|---|
+| 0–63 | Approach and black hole | exterior and selective fixed-attitude ship shots |
+| 63–123 | Lensing and gas | same enhanced minute: one source/two routes and gas parcel |
+| 129–138 | A relatively quiet hole | editorially dimmed disk, not a model of actual changes in accretion |
+| 141–198 | Horizon | animated traveller crossing a marked boundary followed by illustrative inward future directions; not an interior camera view or a complete light-cone calculation |
+| 198–258 | Two observers | imagined remote station, light sent to the friend, stretched waves and symbolic received/local clocks, then onboard clock |
+| 258–271, 425–449 | Future light | only signals that arrive can be seen; the paths and positions are illustrative rather than computed geodesics |
+| 275–315 | Tides | different pull at feet and head, radial stretch and sideways compression; brief authored astronaut cutaway |
+| 315–338 | Mass and tides | conceptual small/large comparison; not to scale |
+| 345–399 | Classical limit | abstract symbols, older limit motif and theory cutaway; not an observed singularity or a model of quantum gravity |
+| 415–423 | Imagined future | imagined galaxies and civilization, explicitly not a prediction |
+| 458–520 | Information | symbolic physical states, Hawking radiation and exaggerated isolated-hole evaporation, with no proposed resolution depicted as established fact |
+| 524–565 | Recap and observation | return to the individual concepts, then imagined telescope composite—not a real image |
+
+A few exterior bridge/ending shots remain; they are not intended to portray the interior, a physically calculated crossing, or an escape from inside the horizon. All moving figures, paths, scales, timings and colors in conceptual scenes are pedagogical, not measured quantities. The directional boundary diagram is not a coordinate chart, and its inward paths are qualitative examples rather than proofs that every imaginable line was calculated. Clocks illustrate local time versus arriving signals, not a general formula for all observers. The ship is shown only in brief approach/story beats and moves on fixed-attitude straight tracks.
+
+## Research behind the decisions
+
+- [NASA's plunge visualization and explanation](https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/) describes finite infaller time, delayed/reddened/fading signals to a distant observer, and weaker horizon tidal effects for a larger hole. Its example is model-dependent; our images are not NASA's simulation.
+- [Astronomy: tidal forces](https://www.astronomy.com/science/ask-astro-why-are-small-black-holes-more-dangerous-than-big-ones/) explains that tidal difference depends on mass and distance; for equal body lengths, the horizon gradient of an ideal nonrotating hole decreases as mass increases. A large hole is not safe everywhere or for all trajectories.
+- [APS: the information paradox](https://physics.aps.org/articles/v19/159) and [APS: where the field stands](https://physics.aps.org/articles/v19/162) discuss Hawking radiation and ongoing disagreement about how information is recovered; the graphic does not imply the paradox is conclusively resolved or that an everyday stellar hole evaporates on a human timescale.
+- NASA and multimedia-learning references for lensing, gas and explanatory timing are in `one-minute-explainer-research.md`. Learning benefits have not been tested with the intended audience.
+
+## Production limitations
+
+The animation is not precision general-relativistic rendering or a fluid, radiation, biomechanics, or quantum-gravity simulation. The ray-integrated exterior uses a finite-step idealized Schwarzschild model with art-directed emission and camera; the foreground objects are not lensed or physically occluded. Some 3D teaching cutaways deliberately use sparse diagrammatic compositions rather than photorealism, and transitions are editorial cuts. Narration, provisional caption text/timing, audio mix, exact scientific wording and age suitability need a human listening/science review. Browser playback may stutter with software rendering.
+
+`render-full-explainer.mjs` can produce a **new** 1280×720/24 fps MP4 from the interactive frames and unchanged mixed audio; it never overwrites an existing destination. It needs Playwright, Chromium, FFmpeg and the running preview. A 60-frame mixed-scene software-rendering benchmark took about 81 seconds while a playback test was also running, implying several hours for the full 13,955 frames on this sandbox; this is an estimate, not a full export. No new MP4 has been rendered or checked. The existing `black-hole-2k-draft.mp4` remains the prior 2.5D export.

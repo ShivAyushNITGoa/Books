@@ -22,3 +22,7 @@ The previous revision largely removed the ship but held on the black hole: a str
 | 114.21–122.89 | moving, heating and spiraling gas | a separate 3D artistic flat-disk cutaway tracks one parcel, adds a trail and a short heating cue; timescale deliberately exaggerated |
 
 The glass and black-hole diagrams share an editorial layout; they are distinct explanatory models. The background black circle in conceptual diagrams is a symbol, not a surface or a horizon measurement. Arcs and apparent images are not computed from the source/observer configuration. The foreground spacecraft is authored, oversize, and not physically occluded or lensed. Caption draft, scientific wording, mix, pacing and real learner comprehension require human review. The unchanged narration is not a newly recorded deeper script; the added detail is conveyed visually and in the optional explanatory notes.
+
+
+## Follow-up polish
+The two route tubes now have arrowheads indicating source-to-observer travel; a subtle angled camera adds depth to the schematic, without suggesting the drawn paths are computed. The gas caveat was moved away from the caption area. These changes are also shared by the full-length interactive draft.
