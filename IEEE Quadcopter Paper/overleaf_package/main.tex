@@ -35,16 +35,21 @@ quadcopter, Pixhawk, ArduPilot, flight testing, energy consumption, position hol
 \end{IEEEkeywords}
 
 \section{Introduction}
-Quadcopters are widely used as experimental platforms because they combine vertical takeoff and landing with configurable flight control and sensing. Their operation requires the coordinated control of attitude and position under changing environmental and power conditions. A survey of multirotor position and attitude control is presented in \cite{nascimento}.
+Small multirotors offer an accessible platform for studying flight control, but an assembled aircraft cannot be characterized solely by its component list or configuration screens. Measurements of electrical energy and position behavior depend on flight condition, sensor calibration, and the estimation method; receiver configuration also affects whether a lost control link is recognized. These dependencies matter for educational and research aircraft, whose components and operating conditions can differ substantially from the vehicles used to develop published models \cite{nascimento,rodrigues}.
 
-The project report describes the assembly and configuration of an X-configuration quadcopter using a Pixhawk flight controller, ArduPilot firmware, and Mission Planner. The report and project presentation are the primary sources for the aircraft description; supplied Mission Planner screenshots provide limited corroboration of software status. Specifications, identity linkage, and reported flight tests have not been independently verified. The supplied project report describes mechanical assembly, electrical wiring, sensor calibration, radio configuration, and preliminary flight testing. However, it does not provide the raw logs and verified measurements needed to substantiate quantitative performance or payload claims.
+The technical problem addressed here is how to characterize a particular reported Pixhawk-based Quad-X aircraft using a limited, auditable set of measurements without conflating estimated position with true positioning accuracy or a bench failsafe indication with airborne recovery. The proposed study asks: \emph{(1) What electrical energy and onboard-estimated horizontal position dispersion are observed during predefined, independently repeated position-hold intervals? (2) What receiver and flight-controller indications are observed during a propeller-free loss-of-link check?} These are platform-specific descriptive questions, not hypotheses of superiority over another aircraft.
 
-The contribution of this draft is a documented platform description and a proposed, reproducible evaluation protocol for this specific aircraft. The planned measurements are electrical power and energy, estimated position-hold dispersion, vibration, and propeller-free bench verification of radio failsafe behavior. This is a design-and-methods draft, not an experimental performance claim; its suitability for a particular conference depends on the venue and on the eventual evidence. Assembly of a Pixhawk-based quadcopter alone is not claimed as a novel contribution: a previous study has already described an F450 and Pixhawk 2.4.8 platform for atmospheric-physics education \cite{suparta}.
+To address them, this paper brings together a sourced platform description, the standard ArduPilot motor-function mapping, and a proposed protocol for calibrated power measurements, log segmentation, flight-level reporting, and propeller-free failsafe checks. Existing measurement and setup methods are applicable in principle; the task is to adapt their instrumentation, conditions, and reporting to the installed vehicle, not to replace or claim incompatibility with any testing standard. The report and photographs supply preliminary configuration evidence, while flight logs and verified quantitative results remain unavailable. Thus the protocol is proposed rather than validated, and assembly or metric selection alone is not claimed as a novel control or measurement method. Whether a venue accepts this scope depends on its contribution requirements.
 
-\section{Related Work}
-Multirotor control research covers both classical and advanced approaches to position and attitude regulation \cite{nascimento}. Suparta \cite{suparta} described a Pixhawk-based quadcopter with atmospheric sensing for educational use. Experimental characterization of power consumption has also been used to compare physical quadcopter configurations \cite{wozniak}. Chang \textit{et al.} combined propulsion experiments, simulation, and flight testing for a variable-pitch quadrotor \cite{chang}; that architecture is different from the fixed-pitch aircraft considered here.
+\section{Related Work and Methodological Context}
+\subsection{Platform and Flight-Control Studies}
+Nascimento and Saska survey multirotor position and attitude control \cite{nascimento}; control-law comparisons require defined dynamics and test conditions rather than hardware identity alone. Suparta describes a Pixhawk 2.4.8/F450 platform for atmospheric-physics education \cite{suparta}, establishing that a similar assembly and educational context already exist. The present work therefore does not claim novelty in constructing a Pixhawk quadcopter; its intended contribution is a documented, vehicle-specific evaluation plan whose value remains to be tested with measurements.
 
-These studies motivate a measurement-based evaluation, but their results should not be directly attributed to this aircraft. Differences in mass, propulsion, sensors, controller settings, and test conditions must be considered when comparing results.
+\subsection{Energy Measurement and Experimental Design}
+Rodrigues \textit{et al.} publish a dataset from a DJI Matrice 100 with synchronized position, wind and electrical measurements across flight conditions; the authors caution against extrapolating to other aircraft or outside the tested ranges \cite{rodrigues}. Wo\'{z}niak \textit{et al.} experimentally compare energy and acoustic behavior of a different sub-250-g quadcopter configuration \cite{wozniak}. These studies show the value of recording the vehicle configuration and conditions, but their datasets and results cannot establish the consumption of the present aircraft. Here the proposed outcome is measured electrical energy over a defined interval, not a transferable delivery-energy model or a claim about propulsion efficiency.
+
+\subsection{Position and Safety Evidence}
+Czy\.{z}a \textit{et al.} compared an RTK-equipped aircraft's onboard pose estimates with independent tachometric measurements under hover and trajectory scenarios \cite{czyza}. This supports using an independent reference for absolute positioning claims; it does not establish the accuracy of the reported M8N-equipped aircraft. Without such a reference, the present protocol is limited to dispersion of the onboard position estimate around its own segment centroid. ArduPilot's radio-failsafe documentation distinguishes receiver loss indication and response by vehicle state \cite{failsafe}; a screenshot or disarmed check alone cannot demonstrate an airborne outcome. These complementary methods can be applied to the present platform after its hardware, configuration, and measurement conditions are verified.
 
 \section{System Description}
 \subsection{Airframe and Propulsion}
@@ -284,11 +289,15 @@ This paper presents the reported configuration and a proposed evaluation procedu
 
 \bibitem{nascimento} T. P. Nascimento and M. Saska, ``Position and attitude control of multi-rotor aerial vehicles: A survey,'' \textit{Annual Reviews in Control}, vol. 48, pp. 129--146, 2019, doi: 10.1016/j.arcontrol.2019.08.004.
 
+\bibitem{rodrigues} T. A. Rodrigues \textit{et al.}, ``In-flight positional and energy use data set of a DJI Matrice 100 quadcopter for small package delivery,'' \textit{Scientific Data}, vol. 8, Art. no. 155, 2021, doi: 10.1038/s41597-021-00930-x.
+
 \bibitem{suparta} W. Suparta, ``Developing quadcopter using Pixhawk 2.4.8 for enhancing atmospheric physics learning,'' \textit{International Journal of Electronics and Telecommunications}, vol. 71, no. 2, pp. 427--435, 2025, doi: 10.24425/ijet.2025.153589.
 
 \bibitem{wozniak} M. Wo\'{z}niak, P. Bury, and A. Kierzkowski, ``Experimental evaluation of energy consumption and acoustic emissions in sub-250 g quadcopters with added tubular propeller enclosures,'' \textit{Aerospace}, vol. 13, no. 2, Art. no. 182, 2026, doi: 10.3390/aerospace13020182.
 
-\bibitem{chang} C.-W. Chang, S. Chen, C.-Y. Wen, and B. Li, ``An actuator allocation method for a variable-pitch propeller system of quadrotor-based UAVs,'' \textit{Sensors}, vol. 20, no. 19, Art. no. 5651, 2020, doi: 10.3390/s20195651.
+\bibitem{czyza} S. Czy\.{z}a, K. Szuniewicz, K. Kowalczyk, A. Dumalski, M. Ogrodniczak, and \L. Zieleniewicz, ``Assessment of accuracy in unmanned aerial vehicle (UAV) pose estimation with the real-time kinematic (RTK) method on the example of DJI Matrice 300 RTK,'' \textit{Sensors}, vol. 23, no. 4, Art. no. 2092, 2023, doi: 10.3390/s23042092.
+
+\bibitem{failsafe} ArduPilot, ``Radio failsafe.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/radio-failsafe.html}. [Accessed: Dec. 2, 2026].
 
 \bibitem{motorlayout} ArduPilot, ``Connect ESCs and motors.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/connect-escs-and-motors.html}. [Accessed: Dec. 2, 2026].
 
@@ -303,8 +312,6 @@ This paper presents the reported configuration and a proposed evaluation procedu
 \bibitem{logs} ArduPilot, ``Downloading and analyzing data logs in Mission Planner.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-downloading-and-analyzing-data-logs-in-mission-planner.html}. [Accessed: Dec. 2, 2026].
 
 \bibitem{vibration} ArduPilot, ``Measuring vibration.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-measuring-vibration.html}. [Accessed: Dec. 2, 2026].
-
-\bibitem{failsafe} ArduPilot, ``Radio failsafe.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/radio-failsafe.html}. [Accessed: Dec. 2, 2026].
 
 \bibitem{greene} B. R. Greene, A. R. Segales, T. M. Bell, E. A. Pillar-Little, and P. B. Chilson, ``Environmental and sensor integration influences on temperature measurements by rotary-wing unmanned aircraft systems,'' \textit{Sensors}, vol. 19, no. 6, Art. no. 1470, 2019, doi: 10.3390/s19061470.
 

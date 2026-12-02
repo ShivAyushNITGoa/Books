@@ -50,12 +50,32 @@ were invented. Suitability and page limit depend on the chosen conference.
   scenario and redundant empty flight-data template were removed to focus on
   measurable results rather than speculative performance.
 
+## Response to the supplied analysis report
+
+The introduction now states two concrete, platform-specific questions and
+identifies the proposed measurements. Related work is organized around control,
+energy measurement, positioning and failsafe evidence, comparing methods and
+limitations rather than merely listing papers. We added the Rodrigues dataset
+and Czyża positioning study after checking the full papers and metadata. The
+research gap is the uncharacterized *specific aircraft*, not a claim that no
+similar study or applicable standard exists. The report audited only 3 of the
+references; do not treat it as a complete bibliography or journal audit.
+
+These writing improvements cannot supply evidence, establish methodological
+novelty or guarantee acceptance. Original logged data and validated test
+records are needed for an experimental contribution, and a methods-only paper
+may not fit the chosen venue. The proposed pilot is descriptive and is not a
+validated comparative study. Authors must assess the full literature, verify
+all citations and confirm conference suitability themselves.
+
 ## Research checks
 
 - ArduPilot, [Connect ESCs and motors](https://ardupilot.org/copter/docs/connect-escs-and-motors.html): standard Quad-X motor order, test letters, and propeller-free checks; variants differ.
 - ArduPilot, [Setting motor range](https://ardupilot.org/copter/docs/set-motor-range.html): spin-armed/minimum guidance and motor dead-zone checks. The guide is not a substitute for validating this installation.
 - ArduPilot, [Radio failsafe](https://ardupilot.org/copter/docs/radio-failsafe.html): loss indication depends on the receiver; action depends on arming and vehicle state. A disarmed test cannot establish airborne recovery.
 - ArduPilot, [Power monitor configuration](https://ardupilot.org/copter/docs/common-power-module-configuration-in-mission-planner.html): monitor configuration and calibration affect voltage/current measurements and battery failsafes.
+- Rodrigues et al., [Scientific Data, 2021](https://doi.org/10.1038/s41597-021-00930-x): 209 recordings on another aircraft; synchronized positional and power data and repeated conditions demonstrate a stronger data foundation than is currently available here.
+- Czyża et al., [Sensors, 2023](https://doi.org/10.3390/s23042092): compared RTK-equipped UAV pose estimates against independent tachometric measurements. This supports independent validation, not extrapolated accuracy claims.
 - Greene et al., [Sensors, 2019](https://doi.org/10.3390/s19061470): sensor integration and aircraft/solar heating affect rotary-wing temperature measurements on a different platform; this does not validate a payload on this aircraft.
 - Assmann et al., [Journal of Unmanned Vehicle Systems, 2019](https://doi.org/10.1139/juvs-2018-0018): multispectral vegetation monitoring requires sensor calibration and validation. RGB alone does not supply the near-infrared band needed for standard NDVI.
 - Government of India, [drone ecosystem update](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026217793801.pdf): administrative and airspace systems evolve. Verify the current requirements for the actual operator, aircraft, location and mission with authorities.
