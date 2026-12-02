@@ -1,0 +1,14 @@
+// Wait for the already-running renderer, verify its finished MP4, and only then
+// start the video preview. A renderer failure never starts a misleading preview.
+import {spawn,execFileSync} from 'node:child_process';import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url)),pid=Number(process.env.RENDER_PID),file=path.join(root,'exports/black-hole-3d-2k-final.mp4');
+if(!Number.isSafeInteger(pid)||pid<1)throw Error('RENDER_PID must be the live renderer process ID');if(!process.env.FFPROBE_PATH)throw Error('FFPROBE_PATH is required');
+console.log(`Monitoring renderer process ${pid}; video preview will start only after verification.`);
+const watch=spawn('tail',[`--pid=${pid}`,'-f','/dev/null'],{stdio:'ignore'});await new Promise((resolve,reject)=>{watch.on('error',reject);watch.on('exit',code=>code===0?resolve():reject(Error(`process monitor exited ${code}`)));});
+try{await fs.access(file);}catch{throw Error('Renderer exited without a completed MP4. Preview was not started.');}
+const probe=JSON.parse(execFileSync(process.env.FFPROBE_PATH,['-v','error','-show_entries','format=duration,size:stream=codec_name,codec_type,width,height,r_frame_rate,nb_frames,duration','-of','json',file],{encoding:'utf8'}));let v=probe.streams.find(x=>x.codec_type==='video'),a=probe.streams.find(x=>x.codec_type==='audio');if(!v||!a||v.codec_name!=='h264'||v.width!==2560||v.height!==1440||v.r_frame_rate!=='24/1'||Number(v.nb_frames)!==13955||Math.abs(Number(a.duration)-581.427854)>.15||Math.abs(Number(probe.format.duration)-581.427854)>.15)throw Error(`Completed MP4 failed validation: ${JSON.stringify(probe)}`);
+console.log('Render completed; dimensions, frame count and audio duration verified. Starting preview.');
+const server=spawn(process.execPath,[path.join(root,'server.cjs')],{env:{...process.env,PORT:'42395',DEFAULT_PAGE:'black-hole-2k-video.html'},stdio:['ignore','pipe','inherit']});server.stdout.pipe(process.stdout);
+await new Promise((resolve,reject)=>{server.stdout.on('data',b=>{if(b.toString().includes('listening on 42395'))resolve();});server.once('error',reject);server.once('exit',code=>reject(Error(`Preview server exited early: ${code}`)));});
+const test=spawn(process.execPath,[path.join(root,'check-rendered-video.mjs'),file],{stdio:'inherit',env:{...process.env,BLACK_HOLE_VIDEO_URL:'http://127.0.0.1:42395'}});const code=await new Promise((resolve,reject)=>{test.once('error',reject);test.once('exit',resolve);});if(code!==0){server.kill();throw Error(`Rendered-video playback test failed (${code}); preview stopped.`);}console.log('Verified 2K video is ready in the live preview.');
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.kill(signal));await new Promise(resolve=>server.on('exit',resolve));
