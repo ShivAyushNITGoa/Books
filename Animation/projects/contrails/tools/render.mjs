@@ -13,7 +13,7 @@ if(![360,540,720,1080,1440].includes(width)||!(start>=0&&end>start&&end<=n.durat
 const full=start===0&&end===n.duration,preview=args.includes('--preview');if(![12,24].includes(fps)||(!preview&&fps!==24))throw Error('12fps is allowed only for a review preview; delivery stays 24fps');if(preview&&(!full||width>540))throw Error('Review preview must be full duration and at most 540px wide');if(full&&!preview&&!args.includes('--approved'))throw Error('Full export awaits user selection. Pass --approved only AFTER picture approval.');
 const FFMPEG=process.env.FFMPEG_PATH||execFileSync(path.join(A,'.venv/bin/python'),['-c','import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())'],{encoding:'utf8'}).trim();
 if(createHash('sha256').update(await readFile(P+n.losslessMix)).digest('hex')!==n.losslessMasterSha256)throw Error('Missing/changed selected-voice master');
-const dir=path.join(A,'output/contrails'),out=path.join(dir,preview?`review03-preview-${width}.mp4`:full?'cloud-artist-2k-portrait.mp4':`review-${start}-${end}-${width}.mp4`),temp=out.replace('.mp4','.part.mp4');await mkdir(dir,{recursive:true});
+const dir=path.join(A,'output/contrails'),out=path.join(dir,preview?`review05-preview-${width}.mp4`:full?'cloud-artist-2k-portrait.mp4':`review-${start}-${end}-${width}.mp4`),temp=out.replace('.mp4','.part.mp4');await mkdir(dir,{recursive:true});
 const progress=async(state,frame)=>writeFile(path.join(dir,'render-status.json'),JSON.stringify({state,frame,total:Math.ceil((end-start)*fps),width,height,fps,start,end,voice:'voice-19',full,updated:new Date().toISOString()})+'\n');
 const web=await serve({port:0,host:'0.0.0.0',entry:'/projects/contrails/index.html'});let browser,encoder;const frames=Math.ceil((end-start)*fps),errors=[];
 try{

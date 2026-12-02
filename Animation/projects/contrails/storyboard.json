@@ -1,6 +1,6 @@
 {
-  "revision": 3,
-  "status": "awaiting-user-review",
+  "revision": 5,
+  "status": "unrendered-source-awaiting-user-review",
   "voice": "voice-19",
   "duration": 96.31425,
   "format": "9:16, 1440×2560 final only after selection",
@@ -29,7 +29,7 @@
       "end": 7.215,
       "scene": "identity",
       "phase": null,
-      "action": "Explicit hypothetical smoke specimen above a separate ice specimen. Do not emit black smoke from the aircraft.",
+      "action": "Only a centred animated volumetric grey smoke plume is visible with the spoken caption. The ice group is hidden. Do not compare or label ice at this early question.",
       "groundObserver": false
     },
     {
@@ -47,7 +47,7 @@
       "end": 11.541,
       "scene": "cockpit",
       "phase": null,
-      "action": "Pilot keeps one hand on the yoke and draws a cloud outline on a mounted notebook with the other.",
+      "action": "The pilot draws a cloud progressively with a moving pencil, looks down at the notebook and blinks. Facial marks, hair and cap move together on a head rig; the other hand remains at the yoke.",
       "groundObserver": false
     },
     {
@@ -65,7 +65,7 @@
       "end": 15.781,
       "scene": "identity",
       "phase": null,
-      "action": "Reject the separate soot specimen with a three-dimensional cross; the contrasting ice plates remain white.",
+      "action": "Only now reveal the separate smoke/ice comparison: reject the upper smoke plume with a dimensional cross and retain the lower blue ice plates. Two short specimen labels, no extra headline.",
       "groundObserver": false
     },
     {
@@ -119,7 +119,7 @@
       "end": 35.042,
       "scene": "engine",
       "phase": null,
-      "action": "Open schematic turbofan reveals compressor, fuel injectors, internal combustion chamber and turbine stages. Tracers heat inside the chamber.",
+      "action": "The sectioned engine first admits air, then fuel injection and chamber light build on burns fuel. No enlarged exhaust-water markers appear ahead of their spoken introduction.",
       "groundObserver": false
     },
     {
@@ -128,7 +128,7 @@
       "end": 37.89,
       "scene": "engine",
       "phase": null,
-      "action": "Push toward the rear of the sectioned engine where enlarged water molecules travel out with the exhaust.",
+      "action": "Enlarged water molecules begin to flow out on the hot-exhaust/water-vapour clause, following the already visible combustion action.",
       "groundObserver": false
     },
     {
@@ -137,7 +137,7 @@
       "end": 42.696,
       "scene": "micro",
       "phase": "mix",
-      "action": "Warm water-molecule stream and cold surrounding-air stream arrive from opposing sides and interleave.",
+      "action": "Warm water molecules and cold-air markers actually cross the centre into the opposing stream, rather than fading at a gap. Curled paths visibly interleave them.",
       "groundObserver": false
     },
     {
@@ -146,7 +146,7 @@
       "end": 45.965,
       "scene": "micro",
       "phase": "nucleate",
-      "action": "A small liquid droplet nucleates around a particle, then a hexagonal ice plate grows as vapour markers approach.",
+      "action": "Vapour approaches a nucleus; a transparent liquid droplet forms first. Only after that does a hexagonal ice plate appear, with lattice nodes building progressively as the droplet recedes.",
       "groundObserver": false
     },
     {
@@ -155,7 +155,7 @@
       "end": 48.769,
       "scene": "micro",
       "phase": "stream",
-      "action": "Pull back from a single plate to 240 representative ice particles organized into two engine-stream columns.",
+      "action": "Oblique magnification reveals two long streams of240 representative crystals; this represents millions of light-scattering particles, not literal plate coalescence.",
       "groundObserver": false
     },
     {
@@ -164,7 +164,7 @@
       "end": 50.144,
       "scene": "micro",
       "phase": "burst",
-      "action": "The ice field fills the paired white-stream shape at the BOOM beat; representative count is illustrative, not millions of literal meshes.",
+      "action": "At BOOM, representative crystal streams expand and a white volumetric cloud builds around them, connecting microscopic crystals to the following distant white trail.",
       "groundObserver": false
     },
     {
@@ -209,8 +209,9 @@
       "end": 64.668,
       "scene": "groundSky",
       "phase": null,
-      "action": "From ground level, the long white wake persists and broadens while a clock indicates compressed hours. No overhead aircraft angle.",
-      "groundObserver": true
+      "action": "From human eye height the aircraft passes out of frame, but its wake remains anchored in the sky and broadens as a clock indicates time compression. It is intentionally not a full-plane endpoint shot.",
+      "groundObserver": true,
+      "planeLeavesFrame": true
     },
     {
       "id": "ambient-moisture",
@@ -218,7 +219,7 @@
       "end": 69.464,
       "scene": "moisture",
       "phase": null,
-      "action": "An ambient-moisture instrument accompanies separate surrounding water molecules and a central ice crystal.",
+      "action": "The surrounding water-molecule population increases from6 to32 visible representatives while the moisture gauge sweeps, so how much moisture is an observable change.",
       "groundObserver": false
     },
     {
@@ -236,7 +237,7 @@
       "end": 77.256,
       "scene": "micro",
       "phase": "deposit",
-      "action": "In humid air many water molecules approach the existing crystal; its solid structure survives.",
+      "action": "Surrounding water molecules approach a surviving ice plate; an already present partial lattice remains visible, contrasting the previous dry-air loss.",
       "groundObserver": false
     },
     {
@@ -245,7 +246,7 @@
       "end": 78.052,
       "scene": "micro",
       "phase": "grow",
-      "action": "The retained hexagonal plate enlarges and its visible lattice grows with it.",
+      "action": "The plate enlarges and more lattice nodes appear rather than merely rotating an unchanged crystal.",
       "groundObserver": false
     },
     {
@@ -272,7 +273,7 @@
       "end": 96.31425,
       "scene": "compare",
       "phase": null,
-      "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke.",
+      "action": "Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed.",
       "groundObserver": false
     }
   ],
@@ -302,7 +303,7 @@
       "text": "Is it leaking smoke?",
       "shot": "smoke-question",
       "scene": "identity",
-      "action": "Explicit hypothetical smoke specimen above a separate ice specimen. Do not emit black smoke from the aircraft."
+      "action": "Only a centred animated volumetric grey smoke plume is visible with the spoken caption. The ice group is hidden. Do not compare or label ice at this early question."
     },
     {
       "index": 3,
@@ -320,7 +321,7 @@
       "text": "Or is the pilot just bored and doodling in the sky?",
       "shot": "pilot-doodles",
       "scene": "cockpit",
-      "action": "Pilot keeps one hand on the yoke and draws a cloud outline on a mounted notebook with the other."
+      "action": "The pilot draws a cloud progressively with a moving pencil, looks down at the notebook and blinks. Facial marks, hair and cap move together on a head rig; the other hand remains at the yoke."
     },
     {
       "index": 5,
@@ -347,7 +348,7 @@
       "text": "That white line isn’t smoke.",
       "shot": "not-smoke-but-ice",
       "scene": "identity",
-      "action": "Reject the separate soot specimen with a three-dimensional cross; the contrasting ice plates remain white."
+      "action": "Only now reveal the separate smoke/ice comparison: reject the upper smoke plume with a dimensional cross and retain the lower blue ice plates. Two short specimen labels, no extra headline."
     },
     {
       "index": 8,
@@ -428,7 +429,7 @@
       "text": "Now,",
       "shot": "fuel-combustion",
       "scene": "engine",
-      "action": "Open schematic turbofan reveals compressor, fuel injectors, internal combustion chamber and turbine stages. Tracers heat inside the chamber."
+      "action": "The sectioned engine first admits air, then fuel injection and chamber light build on burns fuel. No enlarged exhaust-water markers appear ahead of their spoken introduction."
     },
     {
       "index": 17,
@@ -437,7 +438,7 @@
       "text": "when a jet engine burns fuel,",
       "shot": "fuel-combustion",
       "scene": "engine",
-      "action": "Open schematic turbofan reveals compressor, fuel injectors, internal combustion chamber and turbine stages. Tracers heat inside the chamber."
+      "action": "The sectioned engine first admits air, then fuel injection and chamber light build on burns fuel. No enlarged exhaust-water markers appear ahead of their spoken introduction."
     },
     {
       "index": 18,
@@ -446,7 +447,7 @@
       "text": "it releases hot exhaust containing water vapour.",
       "shot": "water-in-exhaust",
       "scene": "engine",
-      "action": "Push toward the rear of the sectioned engine where enlarged water molecules travel out with the exhaust."
+      "action": "Enlarged water molecules begin to flow out on the hot-exhaust/water-vapour clause, following the already visible combustion action."
     },
     {
       "index": 19,
@@ -455,7 +456,7 @@
       "text": "And when that warm, moist exhaust mixes with the freezing air outside,",
       "shot": "warm-and-cold-mix",
       "scene": "micro",
-      "action": "Warm water-molecule stream and cold surrounding-air stream arrive from opposing sides and interleave."
+      "action": "Warm water molecules and cold-air markers actually cross the centre into the opposing stream, rather than fading at a gap. Curled paths visibly interleave them."
     },
     {
       "index": 20,
@@ -464,7 +465,7 @@
       "text": "the water vapour quickly forms tiny ice crystals.",
       "shot": "nucleation-and-freezing",
       "scene": "micro",
-      "action": "A small liquid droplet nucleates around a particle, then a hexagonal ice plate grows as vapour markers approach."
+      "action": "Vapour approaches a nucleus; a transparent liquid droplet forms first. Only after that does a hexagonal ice plate appear, with lattice nodes building progressively as the droplet recedes."
     },
     {
       "index": 21,
@@ -473,7 +474,7 @@
       "text": "Millions of these tiny crystals come together…",
       "shot": "millions-of-crystals",
       "scene": "micro",
-      "action": "Pull back from a single plate to 240 representative ice particles organized into two engine-stream columns."
+      "action": "Oblique magnification reveals two long streams of240 representative crystals; this represents millions of light-scattering particles, not literal plate coalescence."
     },
     {
       "index": 22,
@@ -482,7 +483,7 @@
       "text": "And BOOM!",
       "shot": "ice-cloud-burst",
       "scene": "micro",
-      "action": "The ice field fills the paired white-stream shape at the BOOM beat; representative count is illustrative, not millions of literal meshes."
+      "action": "At BOOM, representative crystal streams expand and a white volumetric cloud builds around them, connecting microscopic crystals to the following distant white trail."
     },
     {
       "index": 23,
@@ -536,7 +537,7 @@
       "text": "while others stay in the sky for hours?",
       "shot": "hours-in-the-sky",
       "scene": "groundSky",
-      "action": "From ground level, the long white wake persists and broadens while a clock indicates compressed hours. No overhead aircraft angle."
+      "action": "From human eye height the aircraft passes out of frame, but its wake remains anchored in the sky and broadens as a clock indicates time compression. It is intentionally not a full-plane endpoint shot."
     },
     {
       "index": 29,
@@ -545,7 +546,7 @@
       "text": "Here’s the secret.",
       "shot": "ambient-moisture",
       "scene": "moisture",
-      "action": "An ambient-moisture instrument accompanies separate surrounding water molecules and a central ice crystal."
+      "action": "The surrounding water-molecule population increases from6 to32 visible representatives while the moisture gauge sweeps, so how much moisture is an observable change."
     },
     {
       "index": 30,
@@ -554,7 +555,7 @@
       "text": "It all depends on how much moisture is in the surrounding air.",
       "shot": "ambient-moisture",
       "scene": "moisture",
-      "action": "An ambient-moisture instrument accompanies separate surrounding water molecules and a central ice crystal."
+      "action": "The surrounding water-molecule population increases from6 to32 visible representatives while the moisture gauge sweeps, so how much moisture is an observable change."
     },
     {
       "index": 31,
@@ -581,7 +582,7 @@
       "text": "But if the air is humid enough,",
       "shot": "humid-air-deposition",
       "scene": "micro",
-      "action": "In humid air many water molecules approach the existing crystal; its solid structure survives."
+      "action": "Surrounding water molecules approach a surviving ice plate; an already present partial lattice remains visible, contrasting the previous dry-air loss."
     },
     {
       "index": 34,
@@ -590,7 +591,7 @@
       "text": "those ice crystals can stick around,",
       "shot": "humid-air-deposition",
       "scene": "micro",
-      "action": "In humid air many water molecules approach the existing crystal; its solid structure survives."
+      "action": "Surrounding water molecules approach a surviving ice plate; an already present partial lattice remains visible, contrasting the previous dry-air loss."
     },
     {
       "index": 35,
@@ -599,7 +600,7 @@
       "text": "grow,",
       "shot": "ice-crystals-grow",
       "scene": "micro",
-      "action": "The retained hexagonal plate enlarges and its visible lattice grows with it."
+      "action": "The plate enlarges and more lattice nodes appear rather than merely rotating an unchanged crystal."
     },
     {
       "index": 36,
@@ -626,7 +627,7 @@
       "text": "Remember,",
       "shot": "cloud-artist-payoff",
       "scene": "compare",
-      "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke."
+      "action": "Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed."
     },
     {
       "index": 39,
@@ -635,7 +636,7 @@
       "text": "that plane isn’t leaving a trail of smoke.",
       "shot": "cloud-artist-payoff",
       "scene": "compare",
-      "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke."
+      "action": "Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed."
     },
     {
       "index": 40,
@@ -644,7 +645,7 @@
       "text": "It’s basically making its own cloud!",
       "shot": "cloud-artist-payoff",
       "scene": "compare",
-      "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke."
+      "action": "Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed."
     },
     {
       "index": 41,
@@ -653,7 +654,7 @@
       "text": "And somewhere up there,",
       "shot": "cloud-artist-payoff",
       "scene": "compare",
-      "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke."
+      "action": "Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed."
     },
     {
       "index": 42,
@@ -662,8 +663,9 @@
       "text": "the pilot is accidentally becoming a cloud artist!",
       "shot": "cloud-artist-payoff",
       "scene": "compare",
-      "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke."
+      "action": "Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed."
     }
   ],
-  "viewDirection": "Everyday ground-observer views replace overhead outdoor aircraft shots. Explicit engine inspection inserts remain separate."
+  "viewDirection": "Everyday ground-observer views replace overhead outdoor aircraft shots. Explicit engine inspection inserts remain separate.",
+  "textPolicy": "Captions plus brief hook/cloud reveal, −40°C, essential identification of smoke/ice, warm/cold streams, cutaway, contrail term and dry/humid. Remove running headlines and repeated narration."
 }

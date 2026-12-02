@@ -1,10 +1,12 @@
-# Review 03 — narration-to-picture audit
+# Review05 — narration-to-picture audit
 
-## Latest direction
+## Current constraints
 
-User requested everyday human ground views rather than repeated overhead aircraft angles, with a clearly visible white exhaust/ice trail. All11 general outdoor aircraft shots now use an eye-height camera1.65–1.68m above the ground looking UP toward an aircraft200m above the model ground. The opening/return remain the grounded lookout. Two labelled mechanical close-ups and the final stacked scientific comparison remain distinct inserts.
+Ground-observer aircraft views,clear white wake,captions plus essential cues only,smoke alone at the opening question,and the complete final ten-second dry/humid stack are retained. Original voice19,words and native-speed timing are unchanged. This revision is the live/unrendered source; the only completed encoded review is the older03 copy,explicitly labelled previous in the viewer.
 
-The trail is a real volumetric wake, extended to310 model units, brightened against an unobstructed blue sky, with a brief condensation gap behind the engines. Nearby clouds are kept out of its silhouette. Its width/duration still respond to dry/humid conditions. Distance, cloud growth and model scale are illustrative, not surveyed flight data.
+## What changed in this narration pass
+
+The engine now stages fuel→combustion→water exhaust at the measured cues. Opposing streams cross rather than terminate at the centre. A liquid droplet precedes solid ice; the lattice appears progressively. BOOM builds a white cloud around the representative crystal streams. A persistent wake stays behind after the aircraft leaves. Moisture is shown by a changing surrounding molecule population. The final dry wake fades before the humid wake broadens,without explanatory headlines.
 
 ## Shot inventory
 
@@ -12,38 +14,38 @@ The trail is a real volumetric wake, extended to310 model units, brightened agai
 |---|---|---|
 | 0.000–2.307 | hook | Observer at the valley lookout looks up and points; a jet and white wake are already visible in the sky. |
 | 2.307–5.867 | white-line-in-sky | A person standing at eye height1.65m looks UP at a small passing aircraft. Two bright white engine trails stretch clearly across unobstructed blue sky. |
-| 5.867–7.215 | smoke-question | Explicit hypothetical smoke specimen above a separate ice specimen. Do not emit black smoke from the aircraft. |
+| 5.867–7.215 | smoke-question | Only a centred animated volumetric grey smoke plume is visible with the spoken caption. The ice group is hidden. Do not compare or label ice at this early question. |
 | 7.215–8.671 | healthy-running-engine | Inspect a normally spinning turbofan with attached casing, pylon, wings and closed service panels. |
-| 8.671–11.541 | pilot-doodles | Pilot keeps one hand on the yoke and draws a cloud outline on a mounted notebook with the other. |
+| 8.671–11.541 | pilot-doodles | The pilot draws a cloud progressively with a moving pencil, looks down at the notebook and blinks. Facial marks, hair and cap move together on a head rig; the other hand remains at the yoke. |
 | 11.541–13.824 | follow-the-wake | From the ground, follow the long white wake back to the small aircraft above. No airborne chase camera. |
-| 13.824–15.781 | not-smoke-but-ice | Reject the separate soot specimen with a three-dimensional cross; the contrasting ice plates remain white. |
+| 13.824–15.781 | not-smoke-but-ice | Only now reveal the separate smoke/ice comparison: reject the upper smoke plume with a dimensional cross and retain the lower blue ice plates. Two short specimen labels, no extra headline. |
 | 15.781–18.196 | first-cloud-reveal | Ground-observer sky view retains the visible ice trail at the CLOUD beat. The camera remains below the aircraft, never looking onto its top. |
 | 18.196–21.866 | airplane-makes-cloud | An everyday upward-looking view connects the small airplane with the two long white trails; no upper-wing or bird’s-eye view. |
 | 21.866–24.739 | investigate-the-nozzle | Move to the exhaust nozzle to set up the mechanism explanation. |
 | 24.739–28.710 | high-above-river-valley | Look upward from human eye height to establish the airplane is high above the observer, rather than looking down from the airplane onto the valley. |
 | 28.710–32.345 | freezing-temperature | Physical thermometer column drops; blue ice particles and frost accents illustrate the very cold air. |
-| 32.345–35.042 | fuel-combustion | Open schematic turbofan reveals compressor, fuel injectors, internal combustion chamber and turbine stages. Tracers heat inside the chamber. |
-| 35.042–37.890 | water-in-exhaust | Push toward the rear of the sectioned engine where enlarged water molecules travel out with the exhaust. |
-| 37.890–42.696 | warm-and-cold-mix | Warm water-molecule stream and cold surrounding-air stream arrive from opposing sides and interleave. |
-| 42.696–45.965 | nucleation-and-freezing | A small liquid droplet nucleates around a particle, then a hexagonal ice plate grows as vapour markers approach. |
-| 45.965–48.769 | millions-of-crystals | Pull back from a single plate to 240 representative ice particles organized into two engine-stream columns. |
-| 48.769–50.144 | ice-cloud-burst | The ice field fills the paired white-stream shape at the BOOM beat; representative count is illustrative, not millions of literal meshes. |
+| 32.345–35.042 | fuel-combustion | The sectioned engine first admits air, then fuel injection and chamber light build on burns fuel. No enlarged exhaust-water markers appear ahead of their spoken introduction. |
+| 35.042–37.890 | water-in-exhaust | Enlarged water molecules begin to flow out on the hot-exhaust/water-vapour clause, following the already visible combustion action. |
+| 37.890–42.696 | warm-and-cold-mix | Warm water molecules and cold-air markers actually cross the centre into the opposing stream, rather than fading at a gap. Curled paths visibly interleave them. |
+| 42.696–45.965 | nucleation-and-freezing | Vapour approaches a nucleus; a transparent liquid droplet forms first. Only after that does a hexagonal ice plate appear, with lattice nodes building progressively as the droplet recedes. |
+| 45.965–48.769 | millions-of-crystals | Oblique magnification reveals two long streams of240 representative crystals; this represents millions of light-scattering particles, not literal plate coalescence. |
+| 48.769–50.144 | ice-cloud-burst | At BOOM, representative crystal streams expand and a white volumetric cloud builds around them, connecting microscopic crystals to the following distant white trail. |
 | 50.144–52.995 | a-trail-appears | The white wake grows behind a plane seen from the ground. Its bright, long paired lines remain separated from surrounding clouds. |
 | 52.995–57.799 | contrail-name | Name the white lines seen from the ground contrails, then condensation trails. The aircraft is a small underside silhouette against deep blue sky. |
 | 57.799–58.839 | but-wait | Brief reset on the visible white trail from the same grounded observer perspective. |
 | 58.839–62.254 | short-lived-trail | An upward ground view shows the wake shortening and fading without changing the normal aircraft. |
-| 62.254–64.668 | hours-in-the-sky | From ground level, the long white wake persists and broadens while a clock indicates compressed hours. No overhead aircraft angle. |
-| 64.668–69.464 | ambient-moisture | An ambient-moisture instrument accompanies separate surrounding water molecules and a central ice crystal. |
+| 62.254–64.668 | hours-in-the-sky | From human eye height the aircraft passes out of frame, but its wake remains anchored in the sky and broadens as a clock indicates time compression. It is intentionally not a full-plane endpoint shot. |
+| 64.668–69.464 | ambient-moisture | The surrounding water-molecule population increases from6 to32 visible representatives while the moisture gauge sweeps, so how much moisture is an observable change. |
 | 69.464–72.846 | dry-air-sublimation | In dry air the plate shrinks while individual water molecules leave directly into gas: sublimation. |
-| 72.846–77.256 | humid-air-deposition | In humid air many water molecules approach the existing crystal; its solid structure survives. |
-| 77.256–78.052 | ice-crystals-grow | The retained hexagonal plate enlarges and its visible lattice grows with it. |
+| 72.846–77.256 | humid-air-deposition | Surrounding water molecules approach a surviving ice plate; an already present partial lattice remains visible, contrasting the previous dry-air loss. |
+| 77.256–78.052 | ice-crystals-grow | The plate enlarges and more lattice nodes appear rather than merely rotating an unchanged crystal. |
 | 78.052–81.171 | spreading-contrail-cirrus | A person looks up as wind spreads the bright white trail into a broad, thin cloud; the camera stays at eye height. |
 | 81.171–85.868 | look-up-again | Return to the same pointing observer, river valley and airplane in the sky, now with the scientific context. |
-| 85.868–96.314 | cloud-artist-payoff | Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke. |
+| 85.868–96.314 | cloud-artist-payoff | Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed. |
 
 ## All43 narration clauses
 
-Original wording, voice19 and native-speed timings are retained. Clause/caption timing is pause-based/proportional, not forced word alignment.
+Caption subdivisions remain pause-based/proportional,not forced word alignment.
 
 | # | Time (s) | Narration | Picture assignment |
 |---|---|---|---|
@@ -93,4 +95,4 @@ Original wording, voice19 and native-speed timings are retained. Clause/caption 
 
 ## Accuracy boundaries
 
-Molecules/crystals are enlarged schematics. −40°C is illustrative, not a universal threshold. Persistence depends on ambient humidity relative to ice. Dry ice loss is sublimation; humid growth is deposition. Millions of crystals are represented, not literally simulated. The final dry/humid stack stays visible for the complete final ten seconds, with the drawing pilot inset above it. Full2K delivery still awaits approval.
+Representative molecules and crystals are enlarged colour-coded schematics. Hundreds of drawn particles stand in for millions; ice plates do not merge into a solid stripe. The liquid stage,flight distance,crystal growth and elapsed hours are compressed illustrations. −40°C is not a universal formation threshold; humidity is relative to ice. Dry loss is sublimation; humid growth is ambient vapour deposition. Full2K delivery remains gated on user approval.
