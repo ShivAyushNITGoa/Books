@@ -16,7 +16,7 @@
 
 \begin{document}
 
-\title{Design and Preliminary Characterization of a Pixhawk-Based Quadcopter}
+\title{Design and Proposed Evaluation of a Pixhawk-Based Quadcopter}
 
 % Replace the author block with the actual authors and affiliations.
 % For double-anonymous review, follow the conference's instructions.
@@ -39,9 +39,9 @@ quadcopter, Pixhawk, ArduPilot, flight testing, energy consumption, position hol
 \section{Introduction}
 Quadcopters are widely used as experimental platforms because they combine vertical takeoff and landing with configurable flight control and sensing. Their operation requires the coordinated control of attitude and position under changing environmental and power conditions. A survey of multirotor position and attitude control is presented in \cite{nascimento}.
 
-The present project concerns the assembly and configuration of an X-configuration quadcopter using a Pixhawk flight controller, ArduPilot firmware, and Mission Planner. The supplied project report describes mechanical assembly, electrical wiring, sensor calibration, radio configuration, and preliminary flight testing. However, it does not provide the raw logs and verified measurements needed to substantiate quantitative performance or payload claims.
+The project report describes the assembly and configuration of an X-configuration quadcopter using a Pixhawk flight controller, ArduPilot firmware, and Mission Planner. The report is the primary source for the aircraft description in this draft; its specifications and reported tests have not been independently verified. The supplied project report describes mechanical assembly, electrical wiring, sensor calibration, radio configuration, and preliminary flight testing. However, it does not provide the raw logs and verified measurements needed to substantiate quantitative performance or payload claims.
 
-The proposed contribution is a reproducible characterization of this specific aircraft, subject to the availability of verified experimental data. The planned measurements include electrical power, estimated position-hold dispersion, vibration, and propeller-free bench verification of radio failsafe behavior. Assembly of a Pixhawk-based quadcopter alone is not claimed as a novel contribution: a previous study has already described an F450 and Pixhawk 2.4.8 platform for atmospheric-physics education \cite{suparta}.
+The contribution of this draft is a documented platform description and a proposed, reproducible evaluation protocol for this specific aircraft. The planned measurements are electrical power and energy, estimated position-hold dispersion, vibration, and propeller-free bench verification of radio failsafe behavior. This is a design-and-methods draft, not an experimental performance claim; its suitability for a particular conference depends on the venue and on the eventual evidence. Assembly of a Pixhawk-based quadcopter alone is not claimed as a novel contribution: a previous study has already described an F450 and Pixhawk 2.4.8 platform for atmospheric-physics education \cite{suparta}.
 
 \section{Related Work}
 Multirotor control research covers both classical and advanced approaches to position and attitude regulation \cite{nascimento}. Suparta \cite{suparta} described a Pixhawk-based quadcopter with atmospheric sensing for educational use. Experimental characterization of power consumption has also been used to compare physical quadcopter configurations \cite{wozniak}. Chang \textit{et al.} combined propulsion experiments, simulation, and flight testing for a variable-pitch quadrotor \cite{chang}; that architecture is different from the fixed-pitch aircraft considered here.
@@ -59,6 +59,7 @@ Fig.~\ref{fig:aircraft} reproduces the top-view photograph supplied in the proje
 \caption{Standard ArduPilot Quad-X Motor Layout}
 \label{tab:motororder}
 \centering
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccc}
 \hline
 \textbf{Position} & \textbf{Motor} & \textbf{Rotation} & \textbf{Test} \\
@@ -94,13 +95,14 @@ Motor numbers are flight-controller motor functions, not necessarily physical ou
 \caption{Reported Platform Configuration}
 \label{tab:components}
 \centering
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{p{0.34\columnwidth}p{0.55\columnwidth}}
 \hline
 \textbf{Component} & \textbf{Reported specification} \\
 \hline
 Frame & Quadcopter, X configuration \\
 Flight controller & Pixhawk 2.4.8 \\
-Firmware & ArduCopter 4.7.1; verify build \\
+Firmware & ArduCopter 4.7.1 claimed; unverified \\
 Motors & Four A2212/13T, 1000~KV \\
 ESCs & Four 35~A ESCs; model unverified \\
 Propellers & 1045, 10~in diameter and 4.5~in pitch \\
@@ -111,7 +113,7 @@ Navigation & M8N global navigation satellite system and compass \\
 \end{tabular}
 \end{table}
 
-The report lists an aircraft mass of approximately 2.5~kg without payload, but its appendix also refers to an alternative 5~kg figure. The report's stated payload capacity of 1--1.5~kg is not supported by measured propulsion data. These values are not treated as verified results. The all-up mass must be measured with the intended battery and installed equipment before the aircraft's thrust margin can be assessed.
+The report lists an aircraft mass of approximately 2.5~kg without payload, but its appendix also refers to an alternative 5~kg figure. The reported firmware version and its compatibility with the actual board remain unverified; board identity, installed firmware and build features must be checked from the controller and saved parameter or version records. ArduPilot notes that resource-limited boards can have reduced builds or logging limitations \cite{firmwarelimits}. The report's stated payload capacity of 1--1.5~kg is not supported by measured propulsion data. These values are not treated as verified results. The all-up mass must be measured with the intended battery and installed equipment before the aircraft's thrust margin can be assessed.
 
 
 \subsection{Preliminary Thrust Feasibility}
@@ -120,15 +122,16 @@ The thrust-to-weight ratio is defined as
 R_T = \frac{\sum_{i=1}^{4} T_i}{m g},
 \label{eq:twr}
 \end{equation}
-where $T_i$ is the thrust of motor $i$ in newtons, $m$ is the complete aircraft mass in kilograms, and $g$ is gravitational acceleration. The four thrust values should be obtained at relevant battery voltage and within component current and thermal limits. A ratio above unity is necessary for ideal vertical hover, but unity is not a sufficient operational safety margin.
+where $T_i$ is the thrust of motor $i$ in newtons, $m$ is the complete aircraft mass in kilograms, and $g$ is gravitational acceleration. The definition assumes aligned thrust vectors; it does not account for attitude, propulsion interaction, air density, or degradation in flight. The four thrust values should be obtained at relevant battery voltage and within component current and thermal limits. A ratio above unity is necessary for ideal vertical hover, but unity is not a sufficient operational safety margin.
 
-One vendor lists approximately 800~g of thrust per comparable A2212 1000~KV motor with a 3S battery and a 1045 propeller \cite{vendor}. Table~\ref{tab:scenario} uses that listing only as an illustrative calculation, not as a measurement or verified rating of this aircraft. For the listed 2.5~kg aircraft mass, four identical motors producing 800~g-force each imply a nominal ratio of 1.28. Adding the report's 1.0--1.5~kg claimed payload gives ratios below unity in this simplified scenario. Actual thrust, mass, voltage sag, temperature, and motor-to-motor variation may differ; the calculation cannot establish whether the aircraft can fly safely.
+One vendor lists up to 800~g-force of thrust per comparable A2212 1000~KV motor with a 3S battery and a 1045 propeller \cite{vendor}. The listing does not establish the continuous thrust or current capability of the installed motors and battery. Table~\ref{tab:scenario} uses that listing only as an illustrative calculation, not as a measurement or verified rating of this aircraft. For the listed 2.5~kg aircraft mass, four identical motors producing 800~g-force each imply a nominal ratio of 1.28. Adding the report's 1.0--1.5~kg claimed payload gives ratios below unity in this simplified scenario. Actual thrust, mass, voltage sag, temperature, and motor-to-motor variation may differ; the calculation cannot establish whether the aircraft can fly safely.
 
 \begin{table}[htbp]
 \caption{Illustrative Thrust-to-Weight Scenarios}
 \label{tab:scenario}
 \centering
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.40\columnwidth}ccc@{}}
 \hline
 \textbf{Scenario} & \textbf{Mass} & \textbf{Thrust} & $\boldsymbol{R_T}$ \\
  & \textbf{(kg)} & \textbf{(kgf)} & \\
@@ -175,7 +178,7 @@ Fig.~\ref{fig:workflow} summarizes the proposed evaluation sequence. The sequenc
 \label{fig:workflow}
 \end{figure*}
 
-For each flight, the authors should record the date, aircraft configuration, all-up mass, battery condition, flight mode, environmental conditions, and associated log file. Attempted flights, aborted tests, and exclusions must also be recorded. If multiple independent flights are available, results should be summarized per flight rather than treating individual samples within one flight as independent experiments.
+For each flight, the authors should record the date, aircraft configuration, all-up mass, battery condition, flight mode, environmental conditions, and associated log file. Attempted flights, aborted tests, and exclusions must also be recorded. Before analysis, define segment start and end times, required flight mode, valid data fields, maximum acceptable gaps, and exclusions. Retain the raw files and document software versions and parameter settings. Report each independent flight separately; samples within a single flight are time-correlated and are not independent flight replications.
 
 \subsection{Electrical Power and Energy}
 For synchronized voltage and current measurements, instantaneous electrical power is
@@ -188,7 +191,13 @@ where $P$ is in watts, $V$ is in volts, and $I$ is in amperes. Energy consumed b
 E=\frac{1}{3600}\int_{t_1}^{t_2}P(t)\,dt,
 \label{eq:energy}
 \end{equation}
-where time is in seconds and $E$ is in watt-hours. The analysis should document sensor calibration, time synchronization, numerical integration, missing samples, and the measurement interval \cite{power}.
+where time is in seconds and $E$ is in watt-hours. For sampled data with aligned measurements $P_i=V_i I_i$ at times $t_i$, the trapezoidal estimate is
+\begin{equation}
+\hat E = \frac{1}{3600}\sum_{i=1}^{N-1}
+\frac{P_i+P_{i+1}}{2}(t_{i+1}-t_i).
+\label{eq:trapezoid}
+\end{equation}
+Use only intervals with valid voltage and current; flag or exclude gaps beyond the predefined limit rather than silently interpolating them. Report calibration instruments, synchronization, interval length, and estimated uncertainty \cite{power}. Mean power is $\hat E\,3600/(t_2-t_1)$ only when the energy estimate covers the entire interval. The result is electrical energy at the monitor location, not propulsive efficiency or battery capacity.
 
 \subsection{Estimated Position-Hold Dispersion}
 For a predefined Loiter interval, onboard position estimates can be transformed into local east and north coordinates. For sample $i$, the radial displacement from the segment centroid is
@@ -201,10 +210,10 @@ where $e_i$ and $n_i$ are local coordinates in meters and $\bar e$ and $\bar n$ 
 r_{\mathrm{RMS}}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}r_i^2},
 \label{eq:rms}
 \end{equation}
-where $N$ is the number of valid samples. The 95th percentile of $r_i$ can also be reported, along with segment duration and sampling method. These metrics describe dispersion of the \emph{onboard estimate}; they do not establish absolute positioning accuracy without an independent reference.
+where $N$ is the number of valid samples. The 95th percentile of $r_i$ can also be reported, along with segment duration, sample count, sampling method, and exclusions. For irregular sampling, resample or use time weighting and state the method; the unweighted expressions assume representative, regularly spaced samples. These metrics describe dispersion of the \emph{onboard estimate}; they do not establish absolute positioning accuracy without an independent reference.
 
 \subsection{Vibration and Failsafe Checks}
-Flight logs can be examined for vibration and accelerometer clipping using the log fields available in the installed firmware \cite{vibration,logs}. Radio failsafe detection and the configured response should be checked on the bench with all propellers removed. The measured receiver behavior, autopilot indication, and observed response should be recorded \cite{failsafe}. A bench test does not demonstrate successful airborne recovery.
+Flight logs can be examined for vibration and accelerometer clipping using the log fields available in the installed firmware \cite{vibration,logs}. Radio failsafe behavior should be checked on the bench with all propellers removed. Record the receiver output on signal loss, flight-controller indication, configured action, arming state, and observed response \cite{failsafe}. ArduPilot behavior depends on state: a disarmed or landed bench test does not demonstrate the airborne response or a successful recovery. Return-to-launch behavior depends on configuration and navigation availability and is not, by itself, proof of obstacle avoidance.
 
 \subsection{Record of Configuration and Failsafe Tests}
 For reproducibility, Table~\ref{tab:record} identifies the minimum evidence to record for each test. The thresholds and actions must be selected for the actual receiver, firmware, battery chemistry, and risk assessment; a value shown in a transmitter menu alone does not prove that the flight controller recognizes signal loss \cite{failsafe}.
@@ -213,6 +222,7 @@ For reproducibility, Table~\ref{tab:record} identifies the minimum evidence to r
 \caption{Minimum Test Record}
 \label{tab:record}
 \centering
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{p{0.30\columnwidth}p{0.57\columnwidth}}
 \hline
 \textbf{Test} & \textbf{Evidence to record} \\
@@ -228,12 +238,13 @@ Thrust & Guarded stand data, voltage, current, force and temperature \\
 \end{table}
 
 \section{Preliminary Observations and Results}
-The supplied project report states that the aircraft was assembled and flown and that Stabilize, Loiter, and RTL were tested. A public video shows a similar-looking quadcopter airborne, but the aircraft's identity, flight mode, mass, and measured altitude have not been independently confirmed. Neither source establishes quantitative energy consumption, positioning performance, failsafe success, or payload capability.
+The supplied project report states that the aircraft was assembled and flown and that Stabilize, Loiter, and RTL were tested. The underlying logs, parameter export, and independent measurements were not supplied for this draft. Consequently, the reported tests are treated as unverified claims, not as measured outcomes or proof of failsafe success, payload capacity, or airworthiness.
 
 \begin{table}[htbp]
 \caption{Results Requiring Experimental Evidence}
 \label{tab:results}
 \centering
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{p{0.53\columnwidth}p{0.36\columnwidth}}
 \hline
 \textbf{Metric} & \textbf{Current status} \\
@@ -248,14 +259,15 @@ Measured thrust-to-weight ratio & Not available \\
 \end{tabular}
 \end{table}
 
-% Replace this paragraph and Table II with actual measured results.
+% Replace the placeholders and results tables with actual measured results.
 % Include flight count, dates, conditions, units, uncertainty, and exclusions.
-[Insert verified experimental results and corresponding figures here. Include per-flight values, units, instrument uncertainty, all attempted tests, and any exclusions. Do not use the hypothetical thrust scenarios as observed flight results.]
+[Author action: insert verified experimental results and corresponding figures here, or explicitly submit only a design-and-methods paper if the target venue accepts it. Include flight count, per-flight values, units, uncertainty, all attempted tests, and exclusions. The illustrative thrust scenarios are not observed flight results.]
 
 \begin{table}[htbp]
 \caption{Flight Data Template: Replace With Measured Values}
 \label{tab:flightdata}
 \centering
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{p{0.44\columnwidth}p{0.45\columnwidth}}
 \hline
 \textbf{Recorded field} & \textbf{Result} \\
@@ -285,7 +297,8 @@ The following applications are proposed uses, not demonstrations of the present 
 \caption{Proposed Applications and Evidence Requirements}
 \label{tab:applications}
 \centering
-\begin{tabular}{p{0.24\columnwidth}p{0.26\columnwidth}p{0.38\columnwidth}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.22\columnwidth}p{0.25\columnwidth}p{0.40\columnwidth}@{}}
 \hline
 \textbf{Application} & \textbf{Additional system} & \textbf{Required evidence} \\
 \hline
@@ -305,11 +318,11 @@ The baseline research application is to characterize onboard-estimated position-
 A possible extension is a temperature, relative-humidity, and pressure sensor with a data logger and ground reference. Suparta \cite{suparta} used a BME280-equipped Pixhawk platform for atmospheric education, while Thalman \cite{thalman} compared low-cost meteorological sensors with a reference instrument on a different aircraft. These studies motivate, but do not validate, a sensor package on the present quadcopter.
 
 A defensible study could ask how sensor placement and environmental conditions affect agreement with a reference instrument. Before any approved airborne study, the full package mass, center of gravity, power draw, wiring, mounting, propulsion margin, and data synchronization must be assessed. Bench co-location with a calibrated reference should precede flight. Temperature bias and response time, rotor airflow, solar radiation, electronic heating, and changing weather must be considered. Ground comparison cannot by itself validate conditions at another altitude. Bias and root-mean-square error can be calculated for paired, time-aligned observations:
-\begin{equation}
-\mathrm{Bias}=\frac{1}{N}\sum_{i=1}^{N}(x_i-y_i),\quad
-\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_i-y_i)^2},
+\begin{align}
+\mathrm{Bias}&=\frac{1}{N}\sum_{i=1}^{N}(x_i-y_i),\label{eq:sensorbias}\\
+\mathrm{RMSE}&=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_i-y_i)^2}.
 \label{eq:sensorerror}
-\end{equation}
+\end{align}
 where $x_i$ and $y_i$ are comparable sensor and reference readings. Summaries should include uncertainty and repeated independent test sessions; no sensor experiment has yet been performed for this paper.
 
 \subsection{Imaging, Vegetation, and Coastal Surveys}
@@ -338,6 +351,8 @@ This paper presents the reported configuration and a proposed evaluation procedu
 
 \bibitem{motorlayout} ArduPilot, ``Connect ESCs and motors.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/connect-escs-and-motors.html}. [Accessed: Dec. 2, 2026].
 
+\bibitem{firmwarelimits} ArduPilot, ``Firmware limitations on autopilot hardware.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-limited-firmware.html}. [Accessed: Dec. 2, 2026].
+
 \bibitem{vendor} QuartzComponents, ``A2212 10T/13T 1000KV BLDC drone motor.'' [Online]. Available: \url{https://quartzcomponents.com/products/a2212-1000kv-bldc-drone-motor}. [Accessed: Dec. 2, 2026].
 
 \bibitem{power} ArduPilot, ``Power monitor/module configuration in Mission Planner.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-power-module-configuration-in-mission-planner.html}. [Accessed: Dec. 2, 2026].
@@ -352,7 +367,7 @@ This paper presents the reported configuration and a proposed evaluation procedu
 
 \bibitem{thalman} R. Thalman, ``Development and testing of a rocket-based sensor for atmospheric sensing using an unmanned aerial system,'' \textit{Sensors}, vol. 24, no. 6, Art. no. 1768, 2024, doi: 10.3390/s24061768.
 
-\bibitem{multispectral} ``Vegetation monitoring using multispectral sensors: best practices and lessons learned from high latitudes,'' doi: 10.1139/juvs-2018-0018. [Online]. Available: \url{https://cdnsciencepub.com/doi/pdf/10.1139/juvs-2018-0018}.
+\bibitem{multispectral} J. J. Assmann, J. T. Kerby, A. M. Cunliffe, and I. H. Myers-Smith, ``Vegetation monitoring using multispectral sensors: Best practices and lessons learned from high latitudes,'' \textit{Journal of Unmanned Vehicle Systems}, vol. 7, no. 1, pp. 54--75, 2019, doi: 10.1139/juvs-2018-0018.
 
 \bibitem{coastal} Y.-C. Lin \textit{et al.}, ``Evaluation of UAV LiDAR for mapping coastal environments,'' \textit{Remote Sensing}, vol. 11, no. 24, Art. no. 2893, 2019, doi: 10.3390/rs11242893.
 
