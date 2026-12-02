@@ -33,14 +33,14 @@ The intended viewer is a non-specialist. The story uses a single recognizable sh
 | 186.43–198.05 | The complaint is comic relief; the exit remains unavailable. | Clearly labeled complaint metaphor followed by the radial causal diagram. |
 | 198.05–217 | A distant friend receives a different sequence of signals. | A distant observer receives authored signals from an approaching ship; apparent slowing and a separate emission/reception spacing comparison follow. |
 | 217–230.5 | The received light redshifts and fades; the distant image can appear to stall. | Wavelength graphic followed by a fading imagined received image, with a reminder that the shadow is not the horizon. It is not a local freeze. |
-| 230.5–242.34 | The falling traveller's clock remains normal locally; there is no automatic cosmic fast-forward. | Onboard figure and clock, then a crossed-out remote-control metaphor. |
-| 242.34–258.4 | The traveller can cross in finite proper time; the perspectives refer to different observations. | Radial crossing replay, then local clock and distant signal comparison. No numerical time-dilation curve is asserted. |
+| 230.5–242.34 | The falling traveller's clock remains normal locally; there is no automatic cosmic fast-forward. | A local clock and numbered illustrative signal marks, then a crossed-out remote-control metaphor. |
+| 242.34–258.4 | The traveller can cross in finite proper time; the perspectives refer to different observations. | Radial crossing replay, then a numbered local-emission / distant-reception comparison. The interval chart is a schematic schedule, not a numerical time-dilation curve. |
 | 258.4–271.36 | The entire cosmic future is not automatically visible. | A conditional light-arrival schematic and an explicitly non-predictive future motif. |
 | 271.36–284.49 | The gravitational field differs across the traveller's body. | Imagined falling shot, then a single body-axis diagram explicitly compares the weaker head-side and stronger foot-side arrows. |
 | 284.49–300 | The difference is a tidal force; it can stretch radially and compress sideways. | The same force-difference diagram is named, then a shared-time figure stretches radially and compresses sideways. |
 | 300–314.79 | Spaghettification names an extreme tidal effect, not a literal pasta transformation. | The same continuous exaggerated deformation carries into the name, followed by an explicitly metaphorical pasta image. |
-| 314.79–323.01 | In a sufficiently small hole, dangerous tides can occur before the horizon. | Mass comparison followed by a stretched figure still outside a dashed boundary. |
-| 323.01–333.96 | At a sufficiently massive quiet hole, horizon tides can be much weaker. | The other mass comparison followed by an undistorted schematic figure crossing. Conditions vary and survival is not promised. |
+| 314.79–323.01 | In a sufficiently small hole, dangerous tides can occur before the horizon. | A shared comparison keeps the smaller-hole figure stretched and entirely outside its dashed boundary; both comparison lanes are conditional diagrams. |
+| 323.01–333.96 | At a sufficiently massive quiet hole, horizon tides can be much weaker. | The same comparison shifts emphasis to the massive example as an undistorted schematic figure crosses. Conditions vary and survival is not promised. |
 | 333.96–345.4 | Weaker local tides do not restore an exit; the elevator line is a metaphor. | Return to causal diagram, then a visibly burning building with a moving elevator. |
 | 345.4–369.1 | The simple classical description reaches a singular limit where its equations stop giving a reliable complete description. | Abstract converging marks continue across the first two classical intervals; a separate classical-limit / breakdown comparison follows. |
 | 369.1–404.9 | Quantum gravity and the deepest interior remain unsettled; admitting uncertainty is part of science. | Staged gravity and quantum motifs, their unresolved gap, ordered questions and a labeled falling illustration; not a simulated interior. |
@@ -52,7 +52,7 @@ The intended viewer is a non-specialist. The story uses a single recognizable sh
 | 499.14–511.42 | Is information lost or somehow encoded? Research has progressed but questions remain. | Radiation and information question; separate research-progress scene, without asserting a specific mechanism or complete resolution. |
 | 511.42–524.04 | The theory remains incomplete and the ship is not a practical research shortcut. | Gravity/quantum uncertainty motif; no claim that a physical interior has been observed. |
 | 524.04–543.98 | Recap: distorted appearance, boundary, time and tides. | Fast returns to earlier explanatory visual language. Cut points are only approximately aligned. |
-| 543.98–565.46 | Physics has limits, but black holes are inferred and their shadows imaged. | Uncertainty, an illustrative stellar-orbit / ground-array comparison, then a symbolic—not actual—shadow reconstruction. |
+| 543.98–565.46 | Physics has limits, but black holes are inferred and their shadows imaged. | A staged evidence / model / open-question summary, an illustrative stellar-orbit / ground-array comparison, then a symbolic—not actual—shadow reconstruction. |
 | 565.46–581.428 | The final advice is not to investigate. | Exterior retreat, separate outside-the-horizon choice graphic, then exterior retreat. It is not an escape after crossing. |
 
 ## Cue-level refinement: evidence, visual logic and limits
@@ -67,7 +67,7 @@ The following refinements were selected against the **draft cue text**, not agai
 | 129.26–138.10 | The narration assumes a quiet example instead of claiming all massive holes are quiet. | Active surroundings compared with a quieter case, then a closer view with an explicit warning that quiet is not safe. |
 | 147.60–154.04 | “Not light, not matter” should make the one-way restriction tangible. | Two labeled examples use the established outside-left / inside-right radial convention. Arrows represent future directions rather than calculated trajectories. |
 | 210.17–222.35 | Apparent slowing, delayed signals, wavelength shift and diminishing image brightness are distinct ideas. | Equal-time markers crowd on an authored track; then pulse timing, longer wavelength and a dimming received image. Brightness meets the next fade model continuously at the edit, but is not a physical calculation. |
-| 246.41–248.30 | “Both” resolves an apparent contradiction between local and distant descriptions. | Side-by-side onboard clock and distant signal marks; neither is a synchronized numerical time-dilation calculation. |
+| 246.41–248.30 | “Both” resolves an apparent contradiction between local and distant descriptions. | Numbered local emissions and corresponding distant receptions share an illustrative timeline; it is not a synchronized numerical time-dilation calculation. |
 | 265.53–271.36 | The streaming joke should not imply outside light is universally blocked. | Crossed-out speculative screen; the limitation is which light can actually arrive, not a claim that all light is excluded. |
 | 310.20–314.79 | The pasta punchline could accidentally literalize the bodily deformation. | An explicitly labeled analogy pairs an exaggerated figure with a plate, not a physical transformation. |
 | 333.96–337.85 | Weaker horizon tides are not the same thing as safety or an escape route. | Conditional local crossing and no-return diagram appear together. This does not guarantee survival. |
@@ -109,6 +109,20 @@ The latest pass revisited the draft's visual cause-and-effect chains. Rather tha
 | 475.63–484.38 | How is the state question related to falling in, and what changes if evaporation is considered? | The same orange state symbol passes a dashed boundary; the next card restates the falling object and asks about a hypothetical disappearance. The boundary is not a surface, the object is not a quantum-state encoding, and the final evaporation endpoint is unknown. |
 
 The lensing fades, tracked gas parcel, observer marker and falling-object positions are seekable functions of absolute time. The signal schedule uses equally spaced illustrative emissions with later and increasingly separated illustrative arrivals. Software tests check the drawn models and sampled shots for ordering, deterministic seeking and monotonicity, not scientific truth, human comprehension, or actual voice alignment. Repeated light-arrival graphics are explanatory loops rather than a literal second traveller or a continuous physical simulation.
+
+## Comparison and recap pass
+
+This pass revisited the draft at sentence transitions where a viewer could confuse a local experience, a distant signal or a conditional example with an absolute claim. It keeps a common comparison on screen while the narration completes each argument. All edits remain tied to the provisional transcript rather than verified listening.
+
+| Approximate draft cue | Distinction the narration needs | Visual decision and limitation |
+|---|---|---|
+| 231.86–236.75 | A falling clock ticks locally; a distant image may have appeared to slow or fade. | The traveller, clock and numbered emitted marks are shown above the same numbered received signals. The example is repeated later as a teaching diagram; it is not one uninterrupted exterior camera view or a calculated comparison of two physical clocks. |
+| 246.41–258.40 | “Both” describes two observations of one journey; delayed receptions are not the traveller freezing. | The same two-lane example continues across the edit. Its emissions are evenly spaced and arrivals progressively farther apart in an authored schedule. Signal delays depend on source and observer; the chart is not a quantitative general-relativity solution. |
+| 314.79–323.01 | A sufficiently small black hole can produce dangerous tides before the traveller reaches the horizon. | One figure moves and stretches in the smaller-mass lane while staying wholly outside the dashed horizon. The geometry, threshold, deformation and mass are illustrative, not a survival calculation. |
+| 323.01–333.96 | A sufficiently massive example can have weaker tides at the horizon, without promising safety. | The same two-lane comparison emphasizes the second case and moves its unstretched figure across the dashed marker. The full diagram is not to scale; it assumes a simple non-rotating comparison and remains conditional on the actual object and environment. |
+| 543.98–554.82 | A limit of a model does not erase the distinction between evidence, theory and unanswered questions. | The recap progressively emphasizes models, the open interior question and observational evidence, then leads to the existing orbit/radio-array comparison. The drawn orbit is symbolic and no interior observation or scientific consensus about the endpoint is implied. |
+
+The comparison schedule and figure locations are absolute-time editorial models; frame changes and smooth positions across cuts do not establish physical realism or comprehension. The separate replay of a schematic clock is deliberate, not a claim that the traveller's clock resets. Human listening, scientific review and approval of the voice/mix and cue timing remain necessary before export.
 
 ## Scientific and editorial review flags
 

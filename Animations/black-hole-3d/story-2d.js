@@ -5,6 +5,7 @@ import {makeNarrativeScenes} from './story-2d-narrative.js';
 import {makeBeatScenes} from './story-2d-beats.js';
 import {makeReasoningScenes} from './story-2d-reasoning.js';
 import {makeLearningScenes} from './story-2d-learning.js';
+import {makeComparisonScenes} from './story-2d-comparisons.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -75,11 +76,11 @@ const sequences=[
  [219.32,222.35,'redshiftFainter','REDDER AND FAINTER','SCHEMATIC · NOT QUANTITATIVE'],
  [222.35,225.28,'fadeObserver','FADING FROM VIEW','DISTANT VIEW · SCHEMATIC'],
  [225.28,230.5,'stallView','A DISTANT VIEW','ILLUSTRATIVE OBSERVATION'],
- [230.5,237.05,'localclock','YOUR CLOCK KEEPS TICKING','LOCAL PROPER TIME · SCHEMATIC'],
+ [230.5,237.05,'clockComparison','YOUR CLOCK KEEPS TICKING','LOCAL PROPER TIME · SCHEMATIC'],
  [237.05,242.34,'fastforward','NO COSMIC FAST-FORWARD','METAPHOR · NOT AN INTERIOR VIEW'],
  [242.34,246.41,'crossing','FINITE LOCAL TIME','SCHEMATIC · NOT A CAMERA VIEW'],
- [246.41,248.3,'bothViews','BOTH PERSPECTIVES','ILLUSTRATIVE · NOT QUANTITATIVE'],
- [248.3,258.4,'clocks','BOTH PERSPECTIVES MATTER','ILLUSTRATIVE CLOCKS'],
+ [246.41,248.3,'clockComparison','BOTH PERSPECTIVES','ILLUSTRATIVE · NOT QUANTITATIVE'],
+ [248.3,258.4,'clockComparison','BOTH PERSPECTIVES MATTER','ILLUSTRATIVE SIGNALS'],
  [258.4,265.53,'lightWindow','NOT A COSMIC FAST-FORWARD','LIGHT ACCESS · SCHEMATIC'],
  [265.53,271.36,'futureNotStream','NO SUBSCRIPTION TO THE FUTURE','METAPHOR · NOT A PREDICTION'],
  [271.36,274.64,'fall','DEEPER IN THE STORY','ILLUSTRATION · NOT AN INTERIOR VIEW'],
@@ -89,10 +90,10 @@ const sequences=[
  [287.9,300,'bodyTides','STRETCHED AND SQUEEZED','SCHEMATIC · NOT BIOMECHANICS'],
  [300,310.2,'bodyTides','SPAGHETTIFICATION','EXAGGERATED ILLUSTRATION'],
  [310.2,314.79,'pastaAnalogy','WHY THE NAME?','METAPHOR · NOT LITERAL'],
- [314.79,320.26,'massSmall','SMALLER BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
- [320.26,323.01,'tidesBefore','TIDES BEFORE THE HORIZON','SCHEMATIC · CONDITIONS VARY'],
- [323.01,328.75,'massLarge','SUPERMASSIVE BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
- [328.75,333.96,'tidesCross','CROSSING IN WEAKER TIDES','SCHEMATIC · CONDITIONS VARY'],
+ [314.79,320.26,'massComparison','SMALLER BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
+ [320.26,323.01,'massComparison','TIDES BEFORE THE HORIZON','SCHEMATIC · CONDITIONS VARY'],
+ [323.01,328.75,'massComparison','SUPERMASSIVE BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
+ [328.75,333.96,'massComparison','CROSSING IN WEAKER TIDES','SCHEMATIC · CONDITIONS VARY'],
  [333.96,337.85,'temporaryComfort','WEAKER TIDES ARE NOT SAFETY','CONDITIONAL · SCHEMATIC'],
  [337.85,341.29,'causal','THE EXIT IS STILL LOST','CAUSAL SCHEMATIC'],
  [341.29,345.4,'elevator','AN UNCOMFORTABLE ANALOGY','METAPHOR · NOT AN INTERIOR VIEW'],
@@ -126,7 +127,7 @@ const sequences=[
  [530.06,533.92,'boundary','A ONE-WAY BOUNDARY','RECAP · SCHEMATIC'],
  [533.92,538.0,'clocks','TIME AND PERSPECTIVE','RECAP · ILLUSTRATIVE'],
  [538.0,543.98,'tides','TIDAL FORCES','RECAP · SCHEMATIC'],
- [543.98,554.82,'theory','THE LIMITS OF WHAT WE KNOW','RECAP · ABSTRACT'],
+ [543.98,554.82,'knowledgeMap','THE LIMITS OF WHAT WE KNOW','RECAP · ABSTRACT'],
  [554.82,558.62,'evidenceBridge','MEASURING THEIR EFFECTS','EVIDENCE · SYMBOLIC'],
  [558.62,562.11,'shadowObservation','IMAGING A SHADOW','SYMBOLIC · NOT TELESCOPE DATA'],
  [562.11,565.46,'theory','THE MYSTERY REMAINS','RECAP · ABSTRACT'],
@@ -232,7 +233,8 @@ const narrative=makeNarrativeScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,elli
 const beatScenes=makeBeatScenes({ctx,palette,PI,TAU,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,clock,panel,star,galaxy,observer,infoBits});
 const reasoning=makeReasoningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,star,observer});
 const learning=makeLearningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,observer,panel});
-function sceneDraw(scene,t,u,shot){if(learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const comparisons=makeComparisonScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,star,observer,clock,panel});
+function sceneDraw(scene,t,u,shot){if(comparisons.draw(scene,t,u,shot)||learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}
