@@ -14,10 +14,10 @@ import {makeFinalDesign} from './story-2d-final-design.js';
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
 const DURATION=581.427854, W=1280, H=720;
 const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d');
-const audio=new Audio('./exports/black-hole-voice-score.mp3?v=2d01');audio.preload='metadata';
-const play=document.querySelector('#play'),seek=document.querySelector('#seek'),timeEl=document.querySelector('#time'),captionButton=document.querySelector('#captions'),scoreButton=document.querySelector('#score');
+const audio=new Audio('./exports/black-hole-voice-score-sfx.mp3?v=sfx01');audio.preload='metadata';
+const play=document.querySelector('#play'),seek=document.querySelector('#seek'),timeEl=document.querySelector('#time'),captionButton=document.querySelector('#captions'),scoreButton=document.querySelector('#score'),sfxButton=document.querySelector('#sfx');
 const captions=(await fetch('./caption-draft.json').then(r=>{if(!r.ok)throw Error('Cannot load caption draft');return r.json();})).cues;
-let captionsOn=true,scoreOn=true,raf;
+let captionsOn=true,scoreOn=true,sfxOn=true,raf,soundSwitch=0,switchPending=false,resumeAfterSwitch=false;
 
 // These are editorial, not verified word-level sync. The clock and supplied
 // narration are unchanged. Separate conceptual scenes are explicitly labeled.
@@ -321,6 +321,22 @@ play.onclick=async()=>{if(audio.paused){if(audio.ended||audio.currentTime>=DURAT
 audio.onplay=()=>{play.textContent='Pause';cancelAnimationFrame(raf);tick();};audio.onpause=()=>{play.textContent='Play';cancelAnimationFrame(raf);draw(audio.currentTime);};audio.onended=()=>{play.textContent='Play';draw(DURATION);};
 seek.oninput=()=>{audio.currentTime=Number(seek.value);draw(Number(seek.value));};document.querySelector('#chapter').onchange=e=>{seek.value=e.target.value;seek.oninput();};
 captionButton.onclick=()=>{captionsOn=!captionsOn;captionButton.textContent=`Captions: ${captionsOn?'on':'off'}`;captionButton.setAttribute('aria-pressed',String(captionsOn));draw(Number(seek.value));};
-scoreButton.onclick=async()=>{let t=audio.currentTime,wasPlaying=!audio.paused;audio.pause();scoreOn=!scoreOn;scoreButton.textContent=`Score: ${scoreOn?'on':'off'}`;scoreButton.setAttribute('aria-pressed',String(scoreOn));audio.src=scoreOn?'./exports/black-hole-voice-score.mp3?v=2d01':'./exports/narration-full.mp3?v=2d01';audio.currentTime=t;if(wasPlaying)try{await audio.play();}catch(e){console.error('Playback failed',e);}else draw(t);};
+// Four precombined mixes keep one audio master clock: no second media element
+// can drift out of sync when seeking, changing tracks or resuming playback.
+function selectedSound(){
+ if(scoreOn&&sfxOn)return './exports/black-hole-voice-score-sfx.mp3?v=sfx01';
+ if(scoreOn)return './exports/black-hole-voice-score.mp3?v=2d01';
+ if(sfxOn)return './exports/black-hole-voice-sfx.mp3?v=sfx01';
+ return './exports/narration-full.mp3?v=2d01';
+}
+async function changeSound(){
+ const t=audio.currentTime,wasPlaying=!audio.paused||(switchPending&&resumeAfterSwitch),id=++soundSwitch;
+ switchPending=true;resumeAfterSwitch=wasPlaying;audio.pause();audio.src=selectedSound();audio.currentTime=t;
+ if(wasPlaying)try{await audio.play();}catch(e){if(id===soundSwitch)console.error('Playback failed',e);}
+ else draw(t);
+ if(id===soundSwitch)switchPending=false;
+}
+scoreButton.onclick=()=>{scoreOn=!scoreOn;scoreButton.textContent=`Score: ${scoreOn?'on':'off'}`;scoreButton.setAttribute('aria-pressed',String(scoreOn));void changeSound();};
+sfxButton.onclick=()=>{sfxOn=!sfxOn;sfxButton.textContent=`SFX: ${sfxOn?'on':'off'}`;sfxButton.setAttribute('aria-pressed',String(sfxOn));void changeSound();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});
 window.story2dCamera=t=>{const d=describe(t),s=sequences[d.sequence];return cameraAt(t,s.scene,shotAt(Math.min(t,s.end-1e-8),s));};window.story2dExteriorHoleVisible=exteriorHoleVisible;window.story2dAtmosphere=atmosphereAt;window.story2dHorizonModel=horizonModel;window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);

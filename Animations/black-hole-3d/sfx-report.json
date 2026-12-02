@@ -1,0 +1,54 @@
+{
+  "duration": 581.4278541666666,
+  "sampleRate": 48000,
+  "channels": 2,
+  "sourceVoiceSha256": "3c8e636ed90cdc7fcbcf76182cea2685b7c3cdf21669d5f8c2229c3fe98b18d8",
+  "sourceScoreSha256": "aed0e55109f0913dc21cb79fd59ec5631a558d9f5c99e40b1a0f6e949713bfed",
+  "cuePlanSha256": "9c8e3bc2deae0a06f3a63c9bbbe115dc54fb5834b8c8f7ffe66cac7069b6a58c",
+  "files": {
+    "stem": {
+      "path": "exports/black-hole-sfx-stem.mp3",
+      "sha256": "839ec424445b92035c5e560c5e6976c40114a8a1108b993e43788897ef8fc70d"
+    },
+    "voice_sfx": {
+      "path": "exports/black-hole-voice-sfx.mp3",
+      "sha256": "bc1f8fc53cd6806a6d4f6f16e249485477a3dd02faa34a68c79592c386467f6a"
+    },
+    "score_sfx": {
+      "path": "exports/black-hole-voice-score-sfx.mp3",
+      "sha256": "42ab8f133d37288052b53c2d5e6d929ceff00880dc6a356b57e241a29a101e3c"
+    }
+  },
+  "cueCount": 67,
+  "families": [
+    "air",
+    "data",
+    "engine",
+    "glimmer",
+    "signal",
+    "stretch",
+    "sweep",
+    "tension",
+    "ticks",
+    "tone",
+    "turn"
+  ],
+  "chapters": [
+    "approach",
+    "future",
+    "horizon",
+    "information",
+    "light-gas",
+    "observers",
+    "recap",
+    "tides",
+    "unknown"
+  ],
+  "sfxPeak": 0.0102354995906353,
+  "sfxStereoRms": 0.0004328257801439934,
+  "voiceSfxPreEncodePeak": 0.7481887936592102,
+  "scoreSfxPreEncodePeak": 0.731048583984375,
+  "method": "original procedural non-diegetic synthesis; 80ms speech RMS with 1s smoothing; SFX-only ducking; no narration retiming",
+  "crossing": "no event crosses 164.73 seconds",
+  "listening": "not human listened or approved"
+}
