@@ -1,26 +1,25 @@
 PIXHAWK QUADCOPTER PAPER — OVERLEAF PACKAGE
-Revised 2 December 2026. DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
+Revised 2 December 2026. FOCUSED DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
 
-1. Upload this ZIP as a new Overleaf project and set main.tex as the main file.
-2. Compile using pdfLaTeX; Overleaf supplies the required IEEEtran class.
-3. Keep figures/ alongside main.tex. The Python scripts in figures/ are optional
-   generators; matplotlib is not needed to compile the paper.
-4. Read FINAL_DRAFT_REVIEW.md. Replace author details and experimental
-   placeholders with verified information. A venue requiring experimental
-   results cannot receive this draft until valid measurements are included.
-5. The motor diagram shows the standard ArduPilot Quad-X configuration, not
-   the incorrect source-report diagram. Verify the installed frame and outputs
-   through propeller-free testing. The system architecture is conceptual.
-6. Aircraft, propeller, power-module and transmitter photos were supplied by
-   the user; some are cropped or rotated. The Mission Planner screenshots are
-   cropped to omit the map and device ID. Confirm identity, ownership,
-   permission, attribution and anonymity requirements.
-7. The thrust-to-weight examples use reported mass and a vendor listing; they
-   are not experimental results, a payload rating, or evidence of safe flight.
-8. Follow the target conference's AI-use and disclosure policies. IEEE requires
-   disclosure of AI-generated content and some venues impose stricter rules.
-9. Inspect the compiled PDF, page limits, figure legibility, references and
-   any PDF submission requirements. The paper was checked statically, but it
-   was not compiled locally because a TeX compiler was unavailable.
-10. The remaining documents in the outer complete package are earlier drafts;
-    this main.tex is the authoritative revised manuscript.
+1. Upload this ZIP as a new Overleaf project; set main.tex as the main file.
+2. Compile using pdfLaTeX. Overleaf supplies the required IEEEtran class.
+3. Keep figures/ alongside main.tex. Diagram-generator scripts are optional;
+   matplotlib is not required to compile the paper. Other evidence crops are
+   retained in figures/ for review but not all are included in the manuscript.
+4. Read FINAL_DRAFT_REVIEW.md. Confirm authors, venue, image rights and AI-use
+   disclosure; replace placeholders. Actual experimental evidence is needed if
+   the conference does not accept a design-and-methods contribution.
+5. The motor figure shows standard ArduPilot Quad-X, not the source-report
+   diagram. Verify frame, motor outputs and rotations with propellers removed.
+   The system architecture is conceptual, not a verified wiring diagram.
+6. The transmitter screenshot documents displayed failsafe-menu settings, not
+   receiver output or a successful failsafe. Flight-mode and battery screens
+   similarly do not establish current configuration or flight performance.
+7. No verified mass, pack rating, thrust curve, flight logs, calibrated energy
+   data or completed failsafe test was supplied. Do not interpret the paper as
+   proof of airworthiness, payload capacity, endurance or autonomous capability.
+8. Inspect the compiled PDF, layout, figure legibility, citations and page
+   limits. Static checks and ZIP integrity passed, but no local TeX compiler was
+   available, so actual compilation remains untested.
+9. The documents in the outer complete package are earlier supporting drafts;
+   this main.tex is the authoritative focused manuscript.

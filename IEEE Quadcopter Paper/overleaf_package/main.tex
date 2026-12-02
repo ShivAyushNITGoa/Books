@@ -3,10 +3,8 @@
 % Remove the preceding line if a funding footnote is not required.
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
 \usepackage{graphicx}
 \usepackage{textcomp}
-\usepackage{xcolor}
 \usepackage{url}
 
 % Expanded package; figures are in the figures directory.
@@ -50,8 +48,7 @@ These studies motivate a measurement-based evaluation, but their results should 
 
 \section{System Description}
 \subsection{Airframe and Propulsion}
-The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs), and 1045 propellers. The report and presentation overview list 35~A ESCs, while presentation slide 12 states 30~A; the installed ESC rating and model remain unverified. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. A supplied close-up photograph shows the marking on one propeller (Fig.~\ref{fig:propeller}); it does not verify the markings of all four propellers, measured dimensions, or suitability of the installed blades. The exact manufacturer and operating limits of each part require verification.
-
+The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs), and 1045 propellers. The report and presentation overview list 35~A ESCs, while presentation slide 12 states 30~A; the installed ESC rating and model remain unverified. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. A supplied photograph shows a 1045 marking on one blade, but does not verify all blades, their dimensions, or suitability. The exact manufacturer and operating limits of each part require verification.
 
 Fig.~\ref{fig:aircraft} shows a user-supplied top-view photograph also appearing in the project report; it is not evidence of correct motor wiring or rotation. The motor numbering in the supplied report may be incorrect and is not used as the reference. Instead, Fig.~\ref{fig:motors} and Table~\ref{tab:motororder} show the standard ArduPilot Quad-X layout \cite{motorlayout}. This is the expected configuration only if the installed firmware uses the standard Quad-X frame and matching motor-function assignments; other Quad-X variants can use different mappings. The installed configuration has not been verified.
 
@@ -77,27 +74,13 @@ Front left & 3 & CW & D \\
 
 Motor numbers are flight-controller motor functions, not necessarily physical output pin numbers: the latter depend on the actual output assignments. With \emph{all propellers removed}, use the Mission Planner motor test to verify that each letter activates the expected motor and that its rotation direction matches the figure. Check frame type, output mapping, and controller orientation if the results differ. Confirm the correct propeller type and orientation separately before any authorized flight; matching motor rotation alone does not establish airworthiness.
 
-A supplied frame-selection screen highlights a quadcopter icon and the X/Y6A type option. A separate Motor Test screen (Fig.~\ref{fig:motortest}) displays class Quad, type X, and the same A--D motor numbers and directions as Table~\ref{tab:motororder}. These are captured interface indications, not proof of current configuration, a completed test, or that the physical motors spun at the expected locations and directions.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.80\columnwidth]{figures/mission_planner_motor_test.jpg}
-\caption{Cropped user-supplied Mission Planner Motor Test screen. The displayed mapping does not verify physical output assignments or motor rotation. Confirm permission to reproduce the interface.}
-\label{fig:motortest}
-\end{figure}
+A supplied frame-selection screen highlights a quadcopter icon and the X/Y6A type option. A separate Motor Test screen displays class Quad, type X, and the same A--D motor numbers and directions as Table~\ref{tab:motororder}. These are captured interface indications, not proof of current configuration, a completed test, or that the physical motors spun at the expected locations and directions.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.68\columnwidth]{figures/aircraft_overview.jpg}
 \caption{User-supplied top view of the reported aircraft; a copy also appears in the project report. Aircraft identity, image ownership, and permission for publication must be confirmed by the authors.}
 \label{fig:aircraft}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\columnwidth]{figures/propeller_marking.jpg}
-\caption{User-supplied close-up of one propeller bearing the 1045 marking, rotated and cropped for legibility. The image does not establish propeller direction, thrust, or installation correctness. Confirm permission to publish.}
-\label{fig:propeller}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -131,7 +114,6 @@ Navigation & M8N global navigation satellite system and compass \\
 
 The report lists an aircraft mass of approximately 2.5~kg without payload, but its appendix also refers to an alternative 5~kg figure. A supplied Mission Planner screenshot displays ArduCopter V4.7.1 (build identifier dbe79216) on a target identified as Pixhawk1. This is evidence of the displayed version at the captured session, not independent confirmation of the physical board revision, present installation, or enabled features. Board identity, current installed firmware and build features must be checked from the controller and saved parameter or version records. ArduPilot notes that resource-limited boards can have reduced builds or logging limitations \cite{firmwarelimits}. The report's stated payload capacity of 1--1.5~kg is not supported by measured propulsion data. These values are not treated as verified results. The all-up mass must be measured with the intended battery and installed equipment before the aircraft's thrust margin can be assessed.
 
-
 \subsection{Preliminary Thrust Feasibility}
 The thrust-to-weight ratio is defined as
 \begin{equation}
@@ -140,61 +122,22 @@ R_T = \frac{\sum_{i=1}^{4} T_i}{m g},
 \end{equation}
 where $T_i$ is the thrust of motor $i$ in newtons, $m$ is the complete aircraft mass in kilograms, and $g$ is gravitational acceleration. The definition assumes aligned thrust vectors; it does not account for attitude, propulsion interaction, air density, or degradation in flight. The four thrust values should be obtained at relevant battery voltage and within component current and thermal limits. A ratio above unity is necessary for ideal vertical hover, but unity is not a sufficient operational safety margin.
 
-One vendor lists up to 800~g-force of thrust per comparable A2212 1000~KV motor with a 3S battery and a 1045 propeller \cite{vendor}. The listing does not establish the continuous thrust or current capability of the installed motors and battery. Table~\ref{tab:scenario} uses that listing only as an illustrative calculation, not as a measurement or verified rating of this aircraft. For the listed 2.5~kg aircraft mass, four identical motors producing 800~g-force each imply a nominal ratio of 1.28. Adding the report's 1.0--1.5~kg claimed payload gives ratios below unity in this simplified scenario. Actual thrust, mass, voltage sag, temperature, and motor-to-motor variation may differ; the calculation cannot establish whether the aircraft can fly safely.
-
-\begin{table}[htbp]
-\caption{Illustrative Thrust-to-Weight Scenarios}
-\label{tab:scenario}
-\centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{0.40\columnwidth}ccc@{}}
-\hline
-\textbf{Scenario} & \textbf{Mass} & \textbf{Thrust} & $\boldsymbol{R_T}$ \\
- & \textbf{(kg)} & \textbf{(kgf)} & \\
-\hline
-Reported aircraft, no payload & 2.5 & 3.2 & 1.28 \\
-Aircraft + 1.0 kg & 3.5 & 3.2 & 0.91 \\
-Aircraft + 1.5 kg & 4.0 & 3.2 & 0.80 \\
-\hline
-\end{tabular}
-
-\vspace{1mm}
-\footnotesize Masses are report claims; total thrust is a vendor-based hypothetical value, not aircraft test data \cite{vendor}.
-\end{table}
+No measured thrust curve was supplied. A guarded thrust-stand test, with representative installed components and voltage and current monitoring, is required to evaluate propulsion margin; neither the claimed mass nor the claimed payload capacity establishes a safe operating envelope.
 
 \subsection{Control and Power Architecture}
 According to the report, the receiver sends pilot commands to the flight controller using pulse-position modulation. The flight controller drives the ESCs through pulse-width modulation outputs. A power module supplies the flight controller and provides battery voltage and current measurements. The reported flight modes are Stabilize, Loiter, and Return to Launch (RTL).
 
-A supplied flight-mode screen (Fig.~\ref{fig:flightmodes}) displays six slots: Stabilize, Stabilize, AltHold, Loiter, Stabilize, and RTL. Simple Mode is checked for slots 2 and 6 and Super Simple Mode for slot 2. The screen reports Stabilize as the current mode and channel 5 as zero at the captured instant. These indications do not prove the selections were saved, that the radio link was operational, or that any mode was flown. Confirm the current parameter export and test switch response with propellers removed.
+A supplied flight-mode screen displays six slots: Stabilize, Stabilize, AltHold, Loiter, Stabilize, and RTL. Simple Mode is checked for slots 2 and 6 and Super Simple Mode for slot 2. The screen reports Stabilize as the current mode and channel 5 as zero at the captured instant. These indications do not prove the selections were saved, that the radio link was operational, or that any mode was flown. Confirm the current parameter export and test switch response with propellers removed.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\columnwidth]{figures/mission_planner_flight_modes.jpg}
-\caption{Cropped user-supplied Mission Planner flight-mode screen. Displayed selections are not evidence of saved settings or flight performance. Confirm permission to reproduce the interface.}
-\label{fig:flightmodes}
-\end{figure}
-
-
-A supplied close-up photograph shows an enclosure labelled Pixhawk 2.4.8, but the label alone does not verify the underlying board revision or the correctness of the wiring. A Mission Planner compass-priority screenshot lists an LSM303D device on SPI as priority 1 and an HMC5883 device on I\textsuperscript{2}C as priority 2; the interface marks the latter as external, and the first two compass-use boxes are selected. These are displayed configuration observations, not independent identification or evidence of calibration success. Separate accelerometer and ESC calibration pages show controls, not completed calibrations. A radio-calibration screen shows zero channel values at the captured instant; it neither establishes the cause nor demonstrates successful calibration or a working link. Compass orientation, calibration outcomes, saved parameters, and actual sensor connections remain to be verified from the installed system and logs.
+A supplied close-up photograph shows an enclosure labelled Pixhawk 2.4.8, but the label alone does not verify the underlying board revision or the correctness of the wiring. A Mission Planner compass-priority screenshot lists an LSM303D device on SPI as priority 1 and an HMC5883 device on I\textsuperscript{2}C as priority 2; the interface marks the latter as external, and the first two compass-use boxes are selected. These are displayed configuration observations, not independent identification or evidence of calibration success. Separate accelerometer and ESC calibration pages show controls, not completed calibrations. A radio-calibration screen shows zero channel values at the captured instant; it neither establishes the cause nor demonstrates successful calibration or a working link. Compass orientation, calibration outcomes, saved parameters, and actual sensor connections remain to be verified from the installed system and logs. The ESC setup screen displays equal spin-armed and spin-minimum values of 0.050; this conflicts with the margin described in ArduPilot's motor-range guidance and warrants hardware-specific review, not a setting change based on a screenshot \cite{motorrange}.
 
 The report describes a three-cell battery with a nominal voltage of 11.1~V. Its capacity, chemistry, and continuous and burst discharge ratings require confirmation. The battery monitor must be calibrated against suitable independent instruments before its readings are used to calculate energy or configure failsafes \cite{power}.
 
-
-Fig.~\ref{fig:powermodule} shows a user-supplied photograph of a power-module assembly and connectors. It does not establish component ratings, circuit continuity, polarity, or monitor calibration. Some soldered contacts appear exposed; with the battery and other power sources disconnected, a competent person should inspect insulation, securing, and clearances before operation. The photograph alone cannot establish the electrical state or prove a fault.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\columnwidth]{figures/power_module_photo.jpg}
-\caption{User-supplied power-module photograph, cropped and rotated. Wiring, ratings, and insulation require inspection; the image does not establish electrical safety. Confirm permission to publish.}
-\label{fig:powermodule}
-\end{figure}
-
+A supplied power-module photograph and a separate distribution-board close-up show conductive joints. With all power sources disconnected, a competent person should inspect insulation, polarity, clearances, and mechanical support before operation. Photographs cannot establish electrical safety or calibrated monitoring.
 
 The report lists a nominal capacity of 5200~mAh and a 15~A burst figure, both explicitly unconfirmed. A burst rating is not a continuous-current rating. The report also gives 12.6~V as the fully charged pack voltage while its initial-tuning example uses 4.1~V per cell, equivalent to 12.3~V for three cells. Chemistry and cell limits must be established from the pack documentation before setting charge or failsafe values. Motor voltage-compensation parameters and battery failsafe settings serve different purposes \cite{batteryfailsafe}.
 
 A separate supplied initial-parameter screenshot displays a 10-in airscrew, three cells, a Li-ion selection, and per-cell inputs of 4.1~V (full) and 2.8~V (discharged); another capture displays a successful-update message. These show what the interface reported in that session, not the actual pack chemistry, safe discharge limit, retained parameters, or a completed tune. The suggested battery-failsafe and fence settings checkbox appears unchecked in the input view; this alone does not establish whether either feature is enabled. Verify the pack documentation and exported current parameters before making any changes or operating the aircraft.
-
-A separate supplied close-up shows soldered power-distribution connections with conductive joints visible. With the battery and other power sources disconnected, have a competent person inspect insulation, polarity, solder joints, mechanical support, and clearance before operation; a photograph cannot establish electrical safety.
 
 The reported connections are summarized in Fig.~\ref{fig:architecture}. The diagram is conceptual: the combined power-module link represents both controller supply and voltage/current sensing, rather than a single power-only conductor. Connectors, signal grounds, distribution topology, and receiver supply must be verified against the installed hardware before use.
 
@@ -205,11 +148,9 @@ The reported connections are summarized in Fig.~\ref{fig:architecture}. The diag
 \label{fig:architecture}
 \end{figure*}
 
-
 \section{Proposed Evaluation Method}
 \subsection{Test Conditions and Safety}
 The study should first analyze existing flight logs, if available. Any additional flight must be conditional on site authorization, a documented risk assessment, an experienced pilot, verified airworthiness, adequate propulsion margin, and compatible battery and wiring ratings. No payload or range testing should be performed until these conditions are established. The current study design does not call for intentionally inducing an in-flight radio or battery failure.
-
 
 Fig.~\ref{fig:workflow} summarizes the proposed evaluation sequence. The sequence is a research plan, not a record that each step was completed. Original logs and configuration files should be retained unchanged, with each analysis window and exclusion documented \cite{logs}.
 
@@ -220,7 +161,7 @@ Fig.~\ref{fig:workflow} summarizes the proposed evaluation sequence. The sequenc
 \label{fig:workflow}
 \end{figure*}
 
-For each flight, the authors should record the date, aircraft configuration, all-up mass, battery condition, flight mode, environmental conditions, and associated log file. Attempted flights, aborted tests, and exclusions must also be recorded. Before analysis, define segment start and end times, required flight mode, valid data fields, maximum acceptable gaps, and exclusions. Retain the raw files and document software versions and parameter settings. Report each independent flight separately; samples within a single flight are time-correlated and are not independent flight replications.
+For each flight, the authors should record the date, aircraft configuration, all-up mass, battery condition, flight mode, environmental conditions, and associated log file. Attempted flights, aborted tests, and exclusions must also be recorded. Before analysis, define segment start and end times, required flight mode, valid data fields, maximum acceptable gaps, and exclusions. Retain the raw files and document software versions and parameter settings. Report each independent flight separately; samples within a single flight are time-correlated and are not independent flight replications. For a feasible pilot study, plan at least three independent authorized flights at the same configuration, each containing a predeclared stable Loiter segment, if safety and usable logs permit. This is a minimum descriptive pilot, not a powered reliability study. Report planned and achieved counts, individual results, median and range; do not treat high-rate samples as independent trials.
 
 \subsection{Electrical Power and Energy}
 For synchronized voltage and current measurements, instantaneous electrical power is
@@ -255,11 +196,10 @@ r_{\mathrm{RMS}}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}r_i^2},
 where $N$ is the number of valid samples. The 95th percentile of $r_i$ can also be reported, along with segment duration, sample count, sampling method, and exclusions. For irregular sampling, resample or use time weighting and state the method; the unweighted expressions assume representative, regularly spaced samples. These metrics describe dispersion of the \emph{onboard estimate}; they do not establish absolute positioning accuracy without an independent reference.
 
 \subsection{Vibration and Failsafe Checks}
-Flight logs can be examined for vibration and accelerometer clipping using the log fields available in the installed firmware \cite{vibration,logs}. Radio failsafe behavior should be checked on the bench with all propellers removed. Record the receiver output on signal loss, flight-controller indication, configured action, arming state, and observed response \cite{failsafe}. ArduPilot behavior depends on state: a disarmed or landed bench test does not demonstrate the airborne response or a successful recovery. Return-to-launch behavior depends on configuration and navigation availability and is not, by itself, proof of obstacle avoidance.
+Flight logs can be examined for vibration and accelerometer clipping using the log fields available in the installed firmware \cite{vibration,logs}. Radio failsafe behavior should be checked on the bench with all propellers removed. Record the receiver output on signal loss, flight-controller indication, configured action, arming state, and observed response \cite{failsafe}. A receiver that holds its last outputs on loss may not indicate loss to the autopilot; verify the actual loss indication and configured detection method for the receiver and firmware. ArduPilot behavior depends on state: a disarmed or landed bench test does not demonstrate the airborne response or a successful recovery. Return-to-launch behavior depends on configuration and navigation availability and is not, by itself, proof of obstacle avoidance.
 
 \subsection{Record of Configuration and Failsafe Tests}
 For reproducibility, Table~\ref{tab:record} identifies the minimum evidence to record for each test. The thresholds and actions must be selected for the actual receiver, firmware, battery chemistry, and risk assessment; a value shown in a transmitter menu alone does not prove that the flight controller recognizes signal loss \cite{failsafe}.
-
 
 A user-supplied transmitter photograph (Fig.~\ref{fig:rcfailsafe}) displays Channel~3 at $-100\%$, Channel~4 at $0\%$, Channel~5 at $-80\%$, and Channel~6 as off in a failsafe menu. These are displayed transmitter settings at the time of the photograph, not measured PWM values or evidence that the receiver and flight controller detect a lost link. The actual receiver behavior, flight-controller configuration, and response remain subject to the propeller-free check described above. Another supplied output-mode screen shows PPM and i-BUS selected, but does not verify the active connection or signal format at the flight controller. No particular channel value is recommended by this paper as a universal safe setting.
 
@@ -294,7 +234,6 @@ Thrust & Guarded stand data, voltage, current, force and temperature \\
 \section{Preliminary Observations and Results}
 The supplied project report states that the aircraft was assembled and flown and that Stabilize, Loiter, and RTL were tested. The underlying logs, parameter export, and independent measurements were not supplied for this draft. Consequently, the reported tests are treated as unverified claims, not as measured outcomes or proof of failsafe success, payload capacity, or airworthiness.
 
-
 A user-supplied Mission Planner capture (Fig.~\ref{fig:groundstation}) shows Mission Planner 1.3.83 and an ArduCopter V4.7.1 Pixhawk1-identified target. At the captured instant the display reads \textit{Disarmed}, \textit{Safe}, \textit{Not Ready to Arm}, and \textit{GPS: No Fix}, with a hardware safety-switch pre-arm message. A separate supplied message view includes historical \textit{RC not found} and \textit{Frame: QUAD/X} lines; the screenshot alone does not establish whether those messages describe the current state or verify actual motor outputs. The displayed zero battery reading cannot establish pack voltage, capacity, or power consumption. The accelerometer and compass setup screens do not demonstrate successful calibration. No flight or battery-performance result can be inferred from these screens.
 
 \begin{figure}[htbp]
@@ -323,79 +262,17 @@ Measured thrust-to-weight ratio & Not available \\
 \end{tabular}
 \end{table}
 
-% Replace the placeholders and results tables with actual measured results.
-% Include flight count, dates, conditions, units, uncertainty, and exclusions.
-[Author action: insert verified experimental results and corresponding figures here, or explicitly submit only a design-and-methods paper if the target venue accepts it. Include flight count, per-flight values, units, uncertainty, all attempted tests, and exclusions. The illustrative thrust scenarios are not observed flight results.]
-
-\begin{table}[htbp]
-\caption{Flight Data Template: Replace With Measured Values}
-\label{tab:flightdata}
-\centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{0.44\columnwidth}p{0.45\columnwidth}}
-\hline
-\textbf{Recorded field} & \textbf{Result} \\
-\hline
-Flight and log ID & [Not supplied] \\
-All-up mass and battery ID & [Not measured] \\
-Mode and analysis interval & [Not supplied] \\
-Average electrical power & [Not measured] \\
-Interval energy & [Not measured] \\
-Position dispersion (RMS / 95th) & [Not measured] \\
-Vibration and clipping & [Not measured] \\
-Failsafe status / anomalies & [Not verified] \\
-\hline
-\end{tabular}
-\end{table}
-
-
 \section{Discussion}
 The reported platform is suitable for studying the integration of flight-control hardware, propulsion, navigation, and ground-station software. Nevertheless, the current evidence is insufficient to quantify its flight performance or demonstrate safe payload capacity. In particular, the conflicting mass and ESC ratings and unverified battery discharge rating must be resolved before any further flight or payload assessment. The displayed pre-arm warning and GPS status indicate the captured state only and must be investigated afresh before operation; checks must not be bypassed.
 
 Position-hold dispersion derived from the onboard navigation estimate is affected by sensor and estimator errors. Likewise, electrical energy estimates depend on calibrated voltage and current measurements. Results from a limited number of flights would apply only to the tested aircraft and conditions; they would not establish general reliability or comparative superiority.
 
-\section{Potential Applications and Research Directions}
-The following applications are proposed uses, not demonstrations of the present aircraft. Flight-control and energy research is the nearest-term option because the reported flight controller may already provide useful logs; the additional sensing and imaging applications require payloads and validation not documented in the project report. Neither a measured payload capacity nor a safe flight envelope has been established.
+\section{Potential Applications}
+Flight-control education and log-based energy analysis are the most direct proposed uses; neither an educational benefit nor flight performance has been evaluated here. Suparta \cite{suparta} describes a similar Pixhawk-based educational platform, so assembly alone is not a novel research result.
 
-\begin{table}[htbp]
-\caption{Proposed Applications and Evidence Requirements}
-\label{tab:applications}
-\centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{0.22\columnwidth}p{0.25\columnwidth}p{0.40\columnwidth}@{}}
-\hline
-\textbf{Application} & \textbf{Additional system} & \textbf{Required evidence} \\
-\hline
-Control and energy & Logs and calibrated power monitor & Flight-level tracking, energy and vibration records \\
-Education & Simulator and instructional materials & Learning objectives and approved assessment \\
-Environmental sensing & Sensor, logger, mount and reference & Calibrated comparison and payload margin \\
-Visual inspection & Camera and secure mount & Image quality, authorization and repeatability \\
-Vegetation or coastal study & Imaging and ground survey & Independent ground validation and uncertainty \\
-\hline
-\end{tabular}
-\end{table}
+An environmental-sensing extension would require a validated sensor, logger, mounting, mass and power assessment, and a synchronized independent reference. Greene \textit{et al.} compared sensor placements on a different rotary-wing aircraft and found that below-propeller sensing was more susceptible to solar and airframe-heating effects \cite{greene}. Sensor placement, aspiration, response time, and uncertainty therefore require evaluation on this aircraft, not extrapolation from that study.
 
-\subsection{Flight-Control and Engineering Education}
-The baseline research application is to characterize onboard-estimated position-hold dispersion, attitude response, vibration, and electrical energy using the methods in the preceding sections. Existing logs, if available and valid, can be analyzed before planning new flights. Educational activities could use a simulator, followed by analysis of authentic flight logs, to teach control, navigation, and system integration. A study claiming improved learning would additionally require a defined assessment, participant consent, and applicable institutional review. A Pixhawk/F450 platform for atmospheric-physics learning has already been described in \cite{suparta}; the educational use alone is not claimed as novel.
-
-\subsection{Environmental Monitoring as a Future Extension}
-A possible extension is a temperature, relative-humidity, and pressure sensor with a data logger and ground reference. Suparta \cite{suparta} used a BME280-equipped Pixhawk platform for atmospheric education, while Thalman \cite{thalman} compared low-cost meteorological sensors with a reference instrument on a different aircraft. These studies motivate, but do not validate, a sensor package on the present quadcopter.
-
-A defensible study could ask how sensor placement and environmental conditions affect agreement with a reference instrument. Before any approved airborne study, the full package mass, center of gravity, power draw, wiring, mounting, propulsion margin, and data synchronization must be assessed. Bench co-location with a calibrated reference should precede flight. Temperature bias and response time, rotor airflow, solar radiation, electronic heating, and changing weather must be considered. Ground comparison cannot by itself validate conditions at another altitude. Bias and root-mean-square error can be calculated for paired, time-aligned observations:
-\begin{align}
-\mathrm{Bias}&=\frac{1}{N}\sum_{i=1}^{N}(x_i-y_i),\label{eq:sensorbias}\\
-\mathrm{RMSE}&=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_i-y_i)^2}.
-\label{eq:sensorerror}
-\end{align}
-where $x_i$ and $y_i$ are comparable sensor and reference readings. Summaries should include uncertainty and repeated independent test sessions; no sensor experiment has yet been performed for this paper.
-
-\subsection{Imaging, Vegetation, and Coastal Surveys}
-A securely mounted camera could support a controlled visual-inspection or site-documentation study after payload and operational validation. A vegetation study could use RGB imagery to examine visible canopy cover, supported by ground observations. Standard normalized difference vegetation index (NDVI), however, requires red and near-infrared reflectance, not ordinary RGB images alone. Multispectral vegetation studies also require radiometric calibration and appropriate quality control \cite{multispectral}. A sensor-derived index is not by itself a diagnosis of plant disease.
-
-Repeated imagery could also support research on an authorized coastal test site, but quantitative shoreline analysis requires appropriate georeferencing, independent checkpoints, uncertainty analysis, and consistent tide and environmental records. Lin \textit{et al.} \cite{coastal} found that image-based coastal reconstruction is challenged by low-texture surfaces; their results were obtained with a different, specialized system and do not establish the accuracy of this aircraft. No camera, mapping payload, agricultural survey, or coastal mission is verified in the supplied report.
-
-\subsection{Safety and Operational Scope}
-The aircraft should not be presented as ready for delivery, pesticide spraying, rescue operations, or energized power-line inspection. Those tasks require substantially different equipment, operating procedures, and validation. Any new flight or payload integration is conditional on a documented airworthiness and thrust-margin assessment, suitable supervision, site authorization, and current applicable rules. In India, registration, pilot certification, airspace restrictions, and any research exemptions must be verified for the actual operator, aircraft, site, and mission \cite{pibdrone}.
+A camera could support inspection or vegetation studies after payload and operational validation. Normalized difference vegetation index requires red and near-infrared reflectance rather than ordinary RGB images; multispectral work additionally requires radiometric calibration and ground checks \cite{multispectral}. The supplied evidence does not establish an imaging payload or mapping accuracy. For any future flight in India, verify applicable certification, pilot, airspace, site, and mission requirements with the relevant authorities \cite{pibdrone}.
 
 \section{Conclusion}
 This paper presents the reported configuration and a proposed evaluation procedure for a Pixhawk-based quadcopter. The project report provides an assembly and configuration narrative, but the quantitative results required for an experimental conference paper remain unavailable. Future completion of the study requires verified component specifications, measured all-up mass, calibrated power measurements, flight logs, and documented propeller-free failsafe tests. Flight-control education and environmental sensing are plausible research directions; imaging and field surveys require additional hardware and validation. Conclusions about payload, endurance, or autonomous flight performance must be based on those measurements rather than assumed values.
@@ -417,7 +294,7 @@ This paper presents the reported configuration and a proposed evaluation procedu
 
 \bibitem{firmwarelimits} ArduPilot, ``Firmware limitations on autopilot hardware.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-limited-firmware.html}. [Accessed: Dec. 2, 2026].
 
-\bibitem{vendor} QuartzComponents, ``A2212 10T/13T 1000KV BLDC drone motor.'' [Online]. Available: \url{https://quartzcomponents.com/products/a2212-1000kv-bldc-drone-motor}. [Accessed: Dec. 2, 2026].
+\bibitem{motorrange} ArduPilot, ``Setting motor range.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/set-motor-range.html}. [Accessed: Dec. 2, 2026].
 
 \bibitem{power} ArduPilot, ``Power monitor/module configuration in Mission Planner.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-power-module-configuration-in-mission-planner.html}. [Accessed: Dec. 2, 2026].
 
@@ -429,11 +306,9 @@ This paper presents the reported configuration and a proposed evaluation procedu
 
 \bibitem{failsafe} ArduPilot, ``Radio failsafe.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/radio-failsafe.html}. [Accessed: Dec. 2, 2026].
 
-\bibitem{thalman} R. Thalman, ``Development and testing of a rocket-based sensor for atmospheric sensing using an unmanned aerial system,'' \textit{Sensors}, vol. 24, no. 6, Art. no. 1768, 2024, doi: 10.3390/s24061768.
+\bibitem{greene} B. R. Greene, A. R. Segales, T. M. Bell, E. A. Pillar-Little, and P. B. Chilson, ``Environmental and sensor integration influences on temperature measurements by rotary-wing unmanned aircraft systems,'' \textit{Sensors}, vol. 19, no. 6, Art. no. 1470, 2019, doi: 10.3390/s19061470.
 
 \bibitem{multispectral} J. J. Assmann, J. T. Kerby, A. M. Cunliffe, and I. H. Myers-Smith, ``Vegetation monitoring using multispectral sensors: Best practices and lessons learned from high latitudes,'' \textit{Journal of Unmanned Vehicle Systems}, vol. 7, no. 1, pp. 54--75, 2019, doi: 10.1139/juvs-2018-0018.
-
-\bibitem{coastal} Y.-C. Lin \textit{et al.}, ``Evaluation of UAV LiDAR for mapping coastal environments,'' \textit{Remote Sensing}, vol. 11, no. 24, Art. no. 2893, 2019, doi: 10.3390/rs11242893.
 
 \bibitem{pibdrone} Press Information Bureau, Government of India, ``India's drone ecosystem: From policy to public service transformation,'' Feb. 17, 2026. [Online]. Available: \url{https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026217793801.pdf}. [Accessed: Dec. 2, 2026].
 \end{thebibliography}
