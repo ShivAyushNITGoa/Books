@@ -1,2 +1,6 @@
 /exports/black-hole-2k-draft.mp4
 /exports/black-hole-2k-draft.mp4.partial.mp4
+
+# Full 2K render is a generated deliverable, not source.
+/exports/black-hole-3d-2k-final.mp4
+/exports/black-hole-3d-2k-final.mp4.partial.mp4

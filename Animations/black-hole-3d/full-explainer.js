@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {makeStoryInserts} from './story-inserts.js';
 import {applyWorldCut,worldCutList} from './world-cuts.js';
 import {makeExplainer3D} from './explainer-3d-scenes.js?v=teaching-1';
-import {makeFullExplainer} from './full-explainer-scenes.js?v=2';
+import {makeFullExplainer} from './full-explainer-scenes.js?v=3';
 import {makeNarrativeScenes} from './narrative-scenes.js?v=2';
 window.completeStudyWorldCuts=worldCutList;
 
@@ -13,7 +13,10 @@ window.completeStudyWorldCuts=worldCutList;
 const DURATION=581.427854; // original source timeline
 const START=0, END=DURATION;
 const canvas=document.querySelector('#film'),overlay=document.querySelector('#overlay');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(1280,720,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;renderer.autoClear=false;
+// Export draws geometry and overlay natively at 2560×1440. The expensive
+// ray-integrated exterior remains a 960×540 target, upsampled on the GPU.
+const renderScale=new URLSearchParams(location.search).get('quality')==='2k'?2:1;window.fullRenderScale=renderScale;overlay.width=1280*renderScale;overlay.height=720*renderScale;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(1280*renderScale,720*renderScale,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;renderer.autoClear=false;
 const lesson=makeExplainer3D(renderer),fullLesson=makeFullExplainer(renderer),story=makeNarrativeScenes(renderer);window.demoLesson=lesson;window.fullLesson=fullLesson;window.narrativeScenes=story;
 const camera=new THREE.PerspectiveCamera(44,16/9,.025,1000),world=new THREE.Scene();
 world.add(new THREE.HemisphereLight(0xa5c5ec,0x171521,1.1));
@@ -341,7 +344,7 @@ void main(){
  for(int i=0;i<160;i++){
   float r=length(pos);if(r<1.015){captured=true;break;}if(r>125.&&dot(pos,vel)>0.)break;
   float h=clamp(r*mix(.055,.12,smoothstep(4.,15.,r)),.025,6.);vec3 acceleration=-1.5*L2*pos/pow(r,5.);vec3 halfV=vel+acceleration*(h*.5);vec3 next=pos+halfV*h;float nr=length(next);vec3 a2=-1.5*L2*next/pow(max(nr,.5),5.);vec3 nextV=halfV+a2*(h*.5);
-  if(pos.y*next.y<0.){float q=pos.y/(pos.y-next.y);vec3 hit=mix(pos,next,q);float dr=length(hit.xz);if(dr>3.&&dr<12.){vec3 emission=diskColor(hit,halfV);float opacity=smoothstep(3.,3.7,dr)*(1.-smoothstep(11.,12.,dr))*.88;float isolate=max(smoothstep(22.,25.,clock)*(1.-smoothstep(32.,35.,clock)),smoothstep(64.,70.,clock)*(1.-smoothstep(97.,104.,clock)));isolate=max(isolate,smoothstep(125.,131.,clock)*(1.-smoothstep(138.,142.,clock)));emission*=1.-.82*isolate;opacity*=1.-.80*isolate;light+=transmission*emission;transmission*=1.-opacity;}}
+  if(pos.y*next.y<0.){float q=pos.y/(pos.y-next.y);vec3 hit=mix(pos,next,q);float dr=length(hit.xz);if(dr>3.&&dr<12.){vec3 emission=diskColor(hit,halfV);float opacity=smoothstep(3.,3.7,dr)*(1.-smoothstep(11.,12.,dr))*.88;float isolate=max(smoothstep(22.,25.,clock)*(1.-smoothstep(32.,35.,clock)),smoothstep(64.,70.,clock)*(1.-smoothstep(97.,104.,clock)));float quiet=smoothstep(128.,130.5,clock)*(1.-smoothstep(138.,142.,clock));emission*=(1.-.82*isolate)*mix(1.,.025,quiet);opacity*=(1.-.80*isolate)*mix(1.,.20,quiet);light+=transmission*emission;transmission*=1.-opacity;}}
   pos=next;vel=nextV;
  }
  if(!captured)light+=transmission*sky(normalize(vel));
@@ -354,7 +357,7 @@ rayScene.add(new THREE.Mesh(quad,rayShader));
 // Lower-resolution GR integration is upsampled; the vehicle remains full-res.
 const target=new THREE.WebGLRenderTarget(960,540,{depthBuffer:false,stencilBuffer:false});target.texture.colorSpace=THREE.SRGBColorSpace;
 screenScene.add(new THREE.Mesh(quad,new THREE.MeshBasicMaterial({map:target.texture,depthWrite:false,depthTest:false,toneMapped:false})));
-const ctx=overlay.getContext('2d');
+const ctx=overlay.getContext('2d');ctx.scale(renderScale,renderScale);
 const inserts=makeStoryInserts(renderer);
 window.completeStudyCutPose=t=>inserts.pose(t);window.completeStudyCutList=inserts.shots;
 // Text and timings are deliberately marked as a draft until listening review.
@@ -474,6 +477,12 @@ function drawCausalDiagram(t,alphaOverride){
  ctx.fillStyle='#a3bacc';ctx.font='11px system-ui';ctx.fillText('FUTURE ↑',x+18,y+62);ctx.fillText('RADIUS →',right-58,bottom+16);ctx.fillText('INSIDE',left+14,bottom+16);ctx.fillStyle='#edbc88';ctx.fillText('HORIZON',hor-25,bottom+31);ctx.fillText('OUTGOING',x+18,y+254);ctx.fillStyle='#83d2ed';ctx.fillText('INGOING LIGHT',x+118,y+254);ctx.fillStyle='#92a7b7';ctx.fillText('NOT A VIEW INSIDE',x+250,y+254);ctx.restore();
 }
 const tmp=new THREE.Vector3(),look=new THREE.Vector3();
+const activeInsertIds=new Set(['cockpit','oneway','tidal','clocks','elevator','control','onboard','strand','singular','theory','galaxies','state','info','evaporation','question','observatory']);
+function sceneKey(t){const cut=inserts.find(t);if(cut&&activeInsertIds.has(cut[2]))return 'insert-'+cut[2];return (story.mode(t)?'story-'+story.mode(t):null)||fullLesson.mode(t)||((t>=524.04&&t<530.06)?'recap-lensing':lesson.mode(t))||'exterior';}
+// Brief dip between different scenes, calculated from absolute time so a
+// scrub or offline frame render matches normal playback. Captions stay legible.
+function cutShade(t){const width=.14,k=sceneKey(t);let a=Math.max(0,t-width),b=Math.min(DURATION,t+width),edge=null;if(sceneKey(a)!==k){let l=a,r=t;for(let i=0;i<7;i++){const m=(l+r)/2;if(sceneKey(m)===k)r=m;else l=m;}edge=r;}else if(sceneKey(b)!==k){let l=t,r=b;for(let i=0;i<7;i++){const m=(l+r)/2;if(sceneKey(m)===k)l=m;else r=m;}edge=r;}return edge===null?0:.42*Math.max(0,1-Math.abs(t-edge)/width);}
+
 const shot=(t,a,b,c,d)=>THREE.MathUtils.smoothstep(t,a,b)*(1-THREE.MathUtils.smoothstep(t,c,d));
 function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.min(1,t/60);
  const nextShip=t>540?shipFinal(t):t>480?shipNinth(t):t>420?shipEighth(t):t>360?shipSeventh(t):t>300?shipSixth(t):t>240?shipFifth(t):t>180?shipFourth(t):t>120?shipThird(t):t>60?shipNext(t):null;ship.position.copy(nextShip?nextShip.p:shipPath.getPoint(p));const tangent=nextShip?nextShip.v:shipPath.getTangent(p);ship.rotation.y=Math.atan2(tangent.x,tangent.z)+Math.PI;ship.rotation.z=.025*Math.sin(t*.15);
@@ -535,8 +544,7 @@ function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.m
  const theoryShot=Math.max(shot(t,376,380,390,394),shot(t,546,548,552,555));theory.position.copy(new THREE.Vector3(-2.3,.45,-10).applyQuaternion(camera.quaternion).add(camera.position));theory.quaternion.copy(camera.quaternion);theory.scale.setScalar(theoryShot);theory.children[0].rotation.set((t-376)*.09,(t-376)*.13,.2);theory.children[1].rotation.set((t-376)*-.11,(t-376)*.08,-.2);
  let activeSignals=0;packets.forEach((packet,j)=>{const arrival=211+j*2.4+j*j*.3,emit=arrival-(11+j*.5),u=(t-emit)/(arrival-emit);packet.visible=u>0&&u<1;if(packet.visible){activeSignals++;packet.position.copy(shipFourth(emit).p).lerp(relay.position,u);packet.material.color.setRGB(1.,Math.max(.12,.8-j*.11),Math.max(.06,1-j*.18));packet.material.opacity=Math.min(1,u*4,(1-u)*5);}});
  const pa=signalLineGeometry.attributes.position;pa.setXYZ(0,...ship.position.toArray());pa.setXYZ(1,...relay.position.toArray());pa.needsUpdate=true;signalLineMaterial.opacity=.28*shot(t,205,209,226,231);signalLine.visible=signalLineMaterial.opacity>.001;
- const legacyIds=new Set(['cockpit','oneway','tidal','clocks','elevator','control','onboard','strand','singular','theory','galaxies','state','info','evaporation','question','observatory']);
- const legacy=inserts.find(t),legacyActive=legacy&&legacyIds.has(legacy[2]);
+ const legacy=inserts.find(t),legacyActive=legacy&&activeInsertIds.has(legacy[2]);
  if(render){
   // The minute and the later models are independent conceptual cutaways.
   // Recap lensing reuses the same animated paths, not a new simulation.
@@ -547,15 +555,16 @@ function update(t,render=true){t=Math.max(0,Math.min(DURATION,t));const p=Math.m
   else if(fullTeaching){ctx.clearRect(0,0,1280,720);fullLesson.labels(ctx,t);}
   else if(teaching){ctx.clearRect(0,0,1280,720);lesson.labels(ctx,lessonTime);}
   else{renderer.setRenderTarget(target);renderer.clear();renderer.render(rayScene,screenCamera);renderer.setRenderTarget(null);renderer.clear();renderer.render(screenScene,screenCamera);renderer.clearDepth();renderer.render(world,camera);ctx.clearRect(0,0,1280,720);
-   if(t>=131&&t<138){ctx.save();ctx.font='500 13px system-ui';ctx.textAlign='center';ctx.fillStyle='#a8c5d2';ctx.fillText('Illustrative quiet hole · disk dimmed for the story',640,150);ctx.restore();}
+   if(t>=129.3&&t<138){ctx.save();ctx.font='500 13px system-ui';ctx.textAlign='center';ctx.fillStyle='#a8c5d2';ctx.fillText('Illustrative quiet hole · disk dimmed for the story',640,150);ctx.restore();}
    if(t>=111.82&&t<114.21){ctx.save();ctx.font='600 17px system-ui';ctx.textAlign='center';ctx.fillStyle='#f9dfb8';ctx.fillText('ACCRETION DISK · HOT GAS',640,150);ctx.restore();}
   }
+  const shade=cutShade(t);if(shade>0){ctx.save();ctx.fillStyle=`rgba(1,5,12,${shade})`;ctx.fillRect(0,0,1280,720);ctx.restore();}
   drawCaptions(t);
  }
- window.completeStudyInspect={time:t,worldShot:worldCut?.id||null,worldLayout:worldCut?.layout||null,insert:inserts.find(t)?.[2]||null,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,camera:camera.position.toArray(),rotation:camera.quaternion.toArray(),ship:ship.position.toArray(),probe:probe.position.toArray(),traveller:traveller.position.toArray(),shipYaw:ship.rotation.y,shipRoll:ship.rotation.z,shipVisible:ship.visible,teaching:(legacyActive?'insert-'+legacy[2]:null)||(story.mode(t)?'story-'+story.mode(t):null)||fullLesson.mode(t)||((t>=524.04&&t<530.06)?'recap-lensing':lesson.mode(t))||'exterior',fov:camera.fov,diagramAlpha:fade(t,157,161,190,196),observer,aboard,activeSignals,side,lens,diskShot,shadowStudy:shot(t,22,25,32,35),relayScreen:relay.position.clone().project(camera).toArray(),shipScreen:ship.position.clone().project(camera).toArray(),astronaut:astronaut.position.toArray(),astronautUp:new THREE.Vector3(0,1,0).applyQuaternion(astronaut.quaternion).toArray(),astronautScreen:astronaut.position.clone().project(camera).toArray(),humanScale:human.scale.toArray(),tidalReveal,stretch,tidalShot,clockCompare:fade(t,247,250,257,260),compare,compareScreen:compareCenter.clone().project(camera).toArray(),unknown:THREE.MathUtils.smoothstep(t,344,350)*(1-THREE.MathUtils.smoothstep(t,400,405)),futureShot,theoryShot,accessShot,infoShot,radiation,evaporation,recapClock,recapTides,recapCausal:shot(t,530,531.5,534,535.5),schematicScreen:schematicCenter.clone().project(camera).toArray(),futureScreen:futureCenter.clone().project(camera).toArray()};}
+ window.completeStudyInspect={time:t,worldShot:worldCut?.id||null,worldLayout:worldCut?.layout||null,insert:inserts.find(t)?.[2]||null,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,camera:camera.position.toArray(),rotation:camera.quaternion.toArray(),ship:ship.position.toArray(),probe:probe.position.toArray(),traveller:traveller.position.toArray(),shipYaw:ship.rotation.y,shipRoll:ship.rotation.z,shipVisible:ship.visible,teaching:sceneKey(t),fov:camera.fov,diagramAlpha:fade(t,157,161,190,196),observer,aboard,activeSignals,side,lens,diskShot,shadowStudy:shot(t,22,25,32,35),relayScreen:relay.position.clone().project(camera).toArray(),shipScreen:ship.position.clone().project(camera).toArray(),astronaut:astronaut.position.toArray(),astronautUp:new THREE.Vector3(0,1,0).applyQuaternion(astronaut.quaternion).toArray(),astronautScreen:astronaut.position.clone().project(camera).toArray(),humanScale:human.scale.toArray(),tidalReveal,stretch,tidalShot,clockCompare:fade(t,247,250,257,260),compare,compareScreen:compareCenter.clone().project(camera).toArray(),unknown:THREE.MathUtils.smoothstep(t,344,350)*(1-THREE.MathUtils.smoothstep(t,400,405)),futureShot,theoryShot,accessShot,infoShot,radiation,evaporation,recapClock,recapTides,recapCausal:shot(t,530,531.5,534,535.5),schematicScreen:schematicCenter.clone().project(camera).toArray(),futureScreen:futureCenter.clone().project(camera).toArray()};}
 window.completeStudyPose=t=>{update(t,false);return window.completeStudyInspect;};
-const composite=document.createElement('canvas');composite.width=1280;composite.height=720;const cctx=composite.getContext('2d');
-window.completeStudyCapture=(t,quality=.92)=>{update(t);cctx.clearRect(0,0,1280,720);cctx.drawImage(canvas,0,0);cctx.drawImage(overlay,0,0);return composite.toDataURL('image/jpeg',quality);};
+const composite=document.createElement('canvas');composite.width=1280*renderScale;composite.height=720*renderScale;const cctx=composite.getContext('2d');
+window.completeStudyCapture=(t,quality=.92)=>{update(t);cctx.clearRect(0,0,composite.width,composite.height);cctx.drawImage(canvas,0,0);cctx.drawImage(overlay,0,0);return composite.toDataURL('image/jpeg',quality);};
 const audio=new Audio('./exports/black-hole-voice-score-sfx.mp3?v=sfx01'),play=document.querySelector('#play'),seek=document.querySelector('#seek'),time=document.querySelector('#time');audio.preload='metadata';window.fullAudio=audio;
 function fmt(t){return `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;}
 function draw(t){t=Math.max(START,Math.min(END,t));update(t);seek.value=t;time.textContent=`${fmt(t)} / 9:41`;window.fullState={time:t,caption:captionsEnabled?captions.find(c=>t>=c.start&&t<c.end)?.text||null:null,mode:window.completeStudyInspect.teaching};return window.fullState;}
