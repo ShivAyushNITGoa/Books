@@ -32,9 +32,18 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
   checked. They do not establish current configuration, calibration success,
   physical orientation, or sensor accuracy. Verify by current parameter
   export and the appropriate supervised checks.
-- Additional transmitter photographs were reviewed for context but deliberately
-  not included as figures in the paper, per the user's preference. Menu views
-  do not establish receiver-to-controller communication or failsafe behavior.
+- The user clarified that important transmitter images should be used. The
+  failsafe figure is cropped from user-supplied image-8.jpeg, showing Ch3
+  -100%, Ch4 0%, Ch5 -80%, and Ch6 off. Those are displayed transmitter-menu
+  settings, not measured PWM or proof of receiver/flight-controller behavior.
+  The image-14.jpeg output-mode menu shows PPM and i-BUS selected, but does not
+  verify the actual receiver connection or live signal. Avoid treating any
+  setting as universally safe; perform appropriate propeller-free checks.
+- The new power-module figure is cropped and rotated from image-19.jpeg. The
+  photo does not prove wiring polarity, ratings, calibration or power state;
+  soldered conductive areas appear exposed. With the battery and other power
+  sources disconnected, a competent person should inspect insulation and
+  mechanical security before operation. The photo alone does not prove a fault.
 - The presentation overview lists 35 A ESCs, but its slide 12 lists 30 A;
   verify the installed ESC labels and ratings.
 - The 2.5 kg mass, 1–1.5 kg payload and battery data are report claims. The
@@ -79,7 +88,8 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
    independent references where absolute accuracy is claimed. State how
    intervals and exclusions are selected and report independent flight counts.
 5. Confirm ownership, identity, attribution and reproduction permission for
-   `figures/aircraft_overview.jpg`, `figures/propeller_marking.jpg` and
+   `figures/aircraft_overview.jpg`, `figures/propeller_marking.jpg`,
+   `figures/power_module_photo.jpg`, `figures/transmitter_failsafe.jpg` and
    `figures/mission_planner_status.png`, or remove/replace the images. Check
    sources and any publication rights for all figures and references.
 6. Verify current site rules, airspace, registration, pilot and institutional

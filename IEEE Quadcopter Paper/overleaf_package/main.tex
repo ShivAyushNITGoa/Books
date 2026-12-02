@@ -162,6 +162,16 @@ A supplied close-up photograph shows an enclosure labelled Pixhawk 2.4.8, but th
 The report describes a three-cell battery with a nominal voltage of 11.1~V. Its capacity, chemistry, and continuous and burst discharge ratings require confirmation. The battery monitor must be calibrated against suitable independent instruments before its readings are used to calculate energy or configure failsafes \cite{power}.
 
 
+Fig.~\ref{fig:powermodule} shows a user-supplied photograph of a power-module assembly and connectors. It does not establish component ratings, circuit continuity, polarity, or monitor calibration. Some soldered contacts appear exposed; with the battery and other power sources disconnected, a competent person should inspect insulation, securing, and clearances before operation. The photograph alone cannot establish the electrical state or prove a fault.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/power_module_photo.jpg}
+\caption{User-supplied power-module photograph, cropped and rotated. Wiring, ratings, and insulation require inspection; the image does not establish electrical safety. Confirm permission to publish.}
+\label{fig:powermodule}
+\end{figure}
+
+
 The report lists a nominal capacity of 5200~mAh and a 15~A burst figure, both explicitly unconfirmed. A burst rating is not a continuous-current rating. The report also gives 12.6~V as the fully charged pack voltage while its initial-tuning example uses 4.1~V per cell, equivalent to 12.3~V for three cells. Chemistry and cell limits must be established from the pack documentation before setting charge or failsafe values. Motor voltage-compensation parameters and battery failsafe settings serve different purposes \cite{batteryfailsafe}.
 
 The reported connections are summarized in Fig.~\ref{fig:architecture}. The diagram is conceptual: the combined power-module link represents both controller supply and voltage/current sensing, rather than a single power-only conductor. Connectors, signal grounds, distribution topology, and receiver supply must be verified against the installed hardware before use.
@@ -227,6 +237,16 @@ Flight logs can be examined for vibration and accelerometer clipping using the l
 
 \subsection{Record of Configuration and Failsafe Tests}
 For reproducibility, Table~\ref{tab:record} identifies the minimum evidence to record for each test. The thresholds and actions must be selected for the actual receiver, firmware, battery chemistry, and risk assessment; a value shown in a transmitter menu alone does not prove that the flight controller recognizes signal loss \cite{failsafe}.
+
+
+A user-supplied transmitter photograph (Fig.~\ref{fig:rcfailsafe}) displays Channel~3 at $-100\%$, Channel~4 at $0\%$, Channel~5 at $-80\%$, and Channel~6 as off in a failsafe menu. These are displayed transmitter settings at the time of the photograph, not measured PWM values or evidence that the receiver and flight controller detect a lost link. The actual receiver behavior, flight-controller configuration, and response remain subject to the propeller-free check described above. Another supplied output-mode screen shows PPM and i-BUS selected, but does not verify the active connection or signal format at the flight controller. No particular channel value is recommended by this paper as a universal safe setting.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/transmitter_failsafe.jpg}
+\caption{User-supplied transmitter failsafe menu, cropped to show channel settings. A menu screenshot does not demonstrate loss-of-signal detection or an airborne response. Confirm permission to publish.}
+\label{fig:rcfailsafe}
+\end{figure}
 
 \begin{table}[htbp]
 \caption{Minimum Test Record}
