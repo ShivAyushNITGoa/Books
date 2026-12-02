@@ -12,8 +12,8 @@ Revised 2 December 2026. DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
    the incorrect source-report diagram. Verify the installed frame and outputs
    through propeller-free testing. The system architecture is conceptual.
 6. Aircraft, propeller, power-module and transmitter photos were supplied by
-   the user; some are cropped or rotated. The Mission Planner screenshot is
-   cropped with map and device ID removed. Confirm identity, ownership,
+   the user; some are cropped or rotated. The Mission Planner screenshots are
+   cropped to omit the map and device ID. Confirm identity, ownership,
    permission, attribution and anonymity requirements.
 7. The thrust-to-weight examples use reported mass and a vendor listing; they
    are not experimental results, a payload rating, or evidence of safe flight.

@@ -77,6 +77,15 @@ Front left & 3 & CW & D \\
 
 Motor numbers are flight-controller motor functions, not necessarily physical output pin numbers: the latter depend on the actual output assignments. With \emph{all propellers removed}, use the Mission Planner motor test to verify that each letter activates the expected motor and that its rotation direction matches the figure. Check frame type, output mapping, and controller orientation if the results differ. Confirm the correct propeller type and orientation separately before any authorized flight; matching motor rotation alone does not establish airworthiness.
 
+A supplied Motor Test screen (Fig.~\ref{fig:motortest}) displays class Quad, type X, and the same A--D motor numbers and directions as Table~\ref{tab:motororder}. It shows interface selections, not evidence that a test was run or that the physical motors spun at the expected locations and directions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\columnwidth]{figures/mission_planner_motor_test.jpg}
+\caption{Cropped user-supplied Mission Planner Motor Test screen. The displayed mapping does not verify physical output assignments or motor rotation. Confirm permission to reproduce the interface.}
+\label{fig:motortest}
+\end{figure}
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.68\columnwidth]{figures/aircraft_overview.jpg}
@@ -174,6 +183,10 @@ Fig.~\ref{fig:powermodule} shows a user-supplied photograph of a power-module as
 
 The report lists a nominal capacity of 5200~mAh and a 15~A burst figure, both explicitly unconfirmed. A burst rating is not a continuous-current rating. The report also gives 12.6~V as the fully charged pack voltage while its initial-tuning example uses 4.1~V per cell, equivalent to 12.3~V for three cells. Chemistry and cell limits must be established from the pack documentation before setting charge or failsafe values. Motor voltage-compensation parameters and battery failsafe settings serve different purposes \cite{batteryfailsafe}.
 
+A separate supplied initial-parameter screenshot displays a 10-in airscrew, three cells, a Li-ion selection, and per-cell inputs of 4.1~V (full) and 2.8~V (discharged); another capture displays a successful-update message. These show what the interface reported in that session, not the actual pack chemistry, safe discharge limit, retained parameters, or a completed tune. The suggested battery-failsafe and fence settings checkbox appears unchecked in the input view; this alone does not establish whether either feature is enabled. Verify the pack documentation and exported current parameters before making any changes or operating the aircraft.
+
+A separate supplied close-up shows soldered power-distribution connections with conductive joints visible. With the battery and other power sources disconnected, have a competent person inspect insulation, polarity, solder joints, mechanical support, and clearance before operation; a photograph cannot establish electrical safety.
+
 The reported connections are summarized in Fig.~\ref{fig:architecture}. The diagram is conceptual: the combined power-module link represents both controller supply and voltage/current sensing, rather than a single power-only conductor. Connectors, signal grounds, distribution topology, and receiver supply must be verified against the installed hardware before use.
 
 \begin{figure*}[t]
@@ -240,6 +253,8 @@ For reproducibility, Table~\ref{tab:record} identifies the minimum evidence to r
 
 
 A user-supplied transmitter photograph (Fig.~\ref{fig:rcfailsafe}) displays Channel~3 at $-100\%$, Channel~4 at $0\%$, Channel~5 at $-80\%$, and Channel~6 as off in a failsafe menu. These are displayed transmitter settings at the time of the photograph, not measured PWM values or evidence that the receiver and flight controller detect a lost link. The actual receiver behavior, flight-controller configuration, and response remain subject to the propeller-free check described above. Another supplied output-mode screen shows PPM and i-BUS selected, but does not verify the active connection or signal format at the flight controller. No particular channel value is recommended by this paper as a universal safe setting.
+
+A separate transmitter auxiliary-channel screen associates Channel~5 with SwB; it does not establish the flight-controller function assigned to that channel or the mode selected in flight.
 
 \begin{figure}[htbp]
 \centering

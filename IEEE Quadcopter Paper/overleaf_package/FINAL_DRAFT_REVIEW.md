@@ -7,7 +7,7 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
 
 - The supplied `Drone_Project_Report (1).pdf` and `Drone_Project_Presentation
   (3) (3).pdf` are sources for the platform description and reported flight
-  modes. The user also supplied seven Mission Planner screenshots. Its reported tests are not treated as
+  modes. The user also supplied Mission Planner screenshots. Its reported tests are not treated as
   independently verified results. The separately supplied component-list PDF
   was empty, so it cannot corroborate specifications.
 - The paper's title now says *proposed evaluation*: no flight dataset,
@@ -44,6 +44,25 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
   soldered conductive areas appear exposed. With the battery and other power
   sources disconnected, a competent person should inspect insulation and
   mechanical security before operation. The photo alone does not prove a fault.
+- Image-24.jpeg shows a Motor Test interface with class Quad, type X, and
+  motor A: 1 CCW, B: 4 CW, C: 2 CCW, D: 3 CW; the cropped figure omits the
+  device identifier. The screenshot does not show a completed test or verify
+  physical positions, output wiring or rotation. Conduct any motor checks
+  with all propellers removed and appropriate supervision.
+- Images 21 and 22 show initial-parameter inputs: 10-in airscrew, three cells,
+  Li-ion, 4.1 V full and 2.8 V discharged per cell. One capture reports an
+  update; it is not evidence of actual chemistry, safe thresholds, current
+  parameters or a completed tune. The suggested battery failsafe and fence
+  checkbox appears unchecked in the input view, which does not determine the
+  features' actual status. Obtain pack specifications and current parameters.
+- Image-25.jpeg shows power-distribution solder joints with visible conductive
+  areas. With the battery and all other power sources disconnected, have a
+  competent person assess insulation, clearance and mechanical integrity;
+  the photograph does not establish electrical safety or prove a fault.
+- Image-27.jpeg associates transmitter Channel 5 with SwB, but does not prove
+  the receiver signal or any configured flight-controller mode. Image-23.jpeg
+  is a map with an empty visible mission table; it is not evidence of a flown
+  mission, and its location and device identifier are not reproduced here.
 - The presentation overview lists 35 A ESCs, but its slide 12 lists 30 A;
   verify the installed ESC labels and ratings.
 - The 2.5 kg mass, 1–1.5 kg payload and battery data are report claims. The
@@ -90,7 +109,8 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
 5. Confirm ownership, identity, attribution and reproduction permission for
    `figures/aircraft_overview.jpg`, `figures/propeller_marking.jpg`,
    `figures/power_module_photo.jpg`, `figures/transmitter_failsafe.jpg` and
-   `figures/mission_planner_status.png`, or remove/replace the images. Check
+   `figures/mission_planner_status.png` and
+   `figures/mission_planner_motor_test.jpg`, or remove/replace the images. Check
    sources and any publication rights for all figures and references.
 6. Verify current site rules, airspace, registration, pilot and institutional
    authorization, and complete a documented safety assessment before any new
