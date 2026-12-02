@@ -30,10 +30,6 @@ export function makeArtDirection({ctx,palette:P,PI,TAU,path,ellipse,round,label,
           z*z*z*p[0][1]+3*z*z*q*p[1][1]+3*z*q*q*p[2][1]+q*q*q*p[3][1]];
  }
  function smallCaption(message,x=640,y=535){text(message,x,y,11,P.muted,'center');}
- function sectionNumber(number,x,y,color){
-  text(number,x,y,12,color,'left',700);
-  path([[x,y+8],[x+38,y+8]],color,2,.8);
- }
  function backdropGlow(x,y,r,color){glow(x,y,r,color,.38);}
 
  // Source, bent paths and image are kept in one visually integrated field.
@@ -51,9 +47,7 @@ export function makeArtDirection({ctx,palette:P,PI,TAU,path,ellipse,round,label,
   glow(cx,cy,150,'rgba(175,127,93,.08)');
   star(145,320,17,P.gold);
   ship(785,320,.46,t,PI);
-  sectionNumber('01',115,192,P.gold);
   text('BACKGROUND SOURCE',115,220,14,P.cream);
-  text('ONE SOURCE · TWO EXAMPLE PATHS',115,241,11,P.muted);
   text('YOUR VIEW',954,220,14,P.blue,'center');
   // The inset is an editorial viewfinder, not a measured image.
   ctx.save();ctx.translate(954,325);
@@ -78,7 +72,6 @@ export function makeArtDirection({ctx,palette:P,PI,TAU,path,ellipse,round,label,
   }
   path([[840,320],[846,320]],P.muted,2,.6);
   text('APPARENT ARCS',954,460,13,P.cream,'center');
-  text('MATCHED COLORS · ONE SOURCE',954,481,11,P.muted,'center');
   text('CURVED LIGHT PATHS',475,490,14,P.cream,'center');
   smallCaption('ILLUSTRATIVE ALIGNMENT · NOT RAY-TRACED OR MEASURED');
  }
@@ -205,7 +198,6 @@ export function makeArtDirection({ctx,palette:P,PI,TAU,path,ellipse,round,label,
    bead(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.78,i%2?P.blue:P.gold,2.7);
   }
   text('BLACK HOLE',475,475,14,P.cream,'center');
-  sectionNumber('01',790,220,P.gold);
   text(evap?'OVER IMMENSE TIME':'ENERGY LEAVES',790,253,17,P.cream);
   text(evap?'ISOLATED HOLE LOSES MASS':'HAWKING RADIATION',790,279,12,P.blue);
   arrow(790,330,1080,330,P.blue,2.5);

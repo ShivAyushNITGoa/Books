@@ -319,8 +319,6 @@ function cameraAt(t,scene,shot){
  if(cinematicScenes.has(scene))return {pan:[-28,42,-38][shot.variant],zoom:[1,1.10,.92][shot.variant]+.008*shot.progress};
  return {pan:5*Math.sin(t*.11),zoom:.99+.006*Math.sin(t*.09)};
 }
-function chapter(t){return t<63?'01 / THE APPROACH':t<138?'02 / LIGHT & GAS':t<198?'03 / THE HORIZON':t<271?'04 / TWO PERSPECTIVES':t<345?'05 / TIDAL FORCES':t<405?'06 / THE UNKNOWN':t<458?'07 / THE FUTURE':t<524?'08 / INFORMATION':'09 / RECAP';}
-function titleCard(sequence,t){ctx.save();let alpha=Math.min(1,(t-sequence.start)*3+.15);ctx.globalAlpha=alpha;ctx.font='700 17px system-ui,sans-serif';const titleWidth=ctx.measureText(sequence.title).width;ctx.font='650 11px system-ui,sans-serif';const noteWidth=ctx.measureText(sequence.note).width;round(42,38,Math.min(800,32+Math.max(titleWidth,noteWidth)),69,4,'rgba(4,11,19,.84)');round(42,38,3,69,1,palette.gold);label(sequence.title,58,65,17,palette.cream,'left',700);label(sequence.note,58,89,11,palette.muted,'left',650);ctx.restore();}
 // Balance two-line captions without rewriting the provisional text. This
 // improves readability in both preview and native-resolution export.
 function captionLines(text,maxWidth=940){
@@ -343,7 +341,11 @@ function draw(t){t=clamp(t,0,DURATION);let sequence=sequences.find(s=>t>=s.start
  // can cut; educational diagrams hold a stable time-driven frame.
  ctx.save();let {pan,zoom}=cameraAt(t,sequence.scene,shot);ctx.translate(W/2+pan,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);sceneDraw(sequence.scene,t,u,shot);ctx.restore();
  ctx.save();let vignette=ctx.createRadialGradient(640,320,180,640,320,790);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);ctx.restore();
- titleCard(sequence,t);label(chapter(t),1230,59,12,'rgba(204,220,219,.72)','right',600);caption(t);
+ // No recurring title cards or chapter stamps: keep attention on the
+ // instructional artwork and the narration captions. Retain the distinction
+ // when the disk is deliberately omitted from the shadow illustration.
+ if(sequence.scene==='shadow')label('SHADOW ≠ EVENT HORIZON · DISK OMITTED',640,570,12,palette.muted,'center',600);
+ caption(t);
  seek.value=t;timeEl.textContent=`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')} / 9:41`;
  window.story2dState={time:t,scene:sequence.scene,sequence:sequence.index,shot:shot.id,variant:shot.variant,note:sequence.note,caption:captionsOn?(captions.find(c=>t>=c.start&&t<c.end)?.text||null):null};return window.story2dState;
 }
