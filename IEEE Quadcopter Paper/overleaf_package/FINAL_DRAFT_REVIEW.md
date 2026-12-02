@@ -23,6 +23,18 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
   messages, but the current state and motor assignments require confirmation.
   Images 2 and 3 show a disconnected interface. Do not change firmware based
   only on these screenshots.
+- The additional controller close-up (image-29.png) shows an enclosure labelled
+  Pixhawk 2.4.8; this does not authenticate the physical board revision or
+  verify any connection. The accelerometer setup page (image-8.png) shows
+  options only, not a successful calibration. The compass screenshots (images
+  9 and 10) display LSM303D / SPI as priority 1 and HMC5883 / I2C as priority
+  2; the latter is marked external and both first and second use boxes are
+  checked. They do not establish current configuration, calibration success,
+  physical orientation, or sensor accuracy. Verify by current parameter
+  export and the appropriate supervised checks.
+- Additional transmitter photographs were reviewed for context but deliberately
+  not included as figures in the paper, per the user's preference. Menu views
+  do not establish receiver-to-controller communication or failsafe behavior.
 - The presentation overview lists 35 A ESCs, but its slide 12 lists 30 A;
   verify the installed ESC labels and ratings.
 - The 2.5 kg mass, 1–1.5 kg payload and battery data are report claims. The

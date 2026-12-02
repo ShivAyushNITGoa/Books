@@ -101,7 +101,7 @@ Motor numbers are flight-controller motor functions, not necessarily physical ou
 \textbf{Component} & \textbf{Reported specification} \\
 \hline
 Frame & Quadcopter, X configuration \\
-Flight controller & Pixhawk 2.4.8 \\
+Flight controller & Case labelled Pixhawk 2.4.8; board unverified \\
 Firmware & Screenshot displays ArduCopter 4.7.1; current build unverified \\
 Motors & Four A2212/13T, 1000~KV \\
 ESCs & Four; 30~A vs. 35~A reported; verify \\
@@ -148,6 +148,9 @@ Aircraft + 1.5 kg & 4.0 & 3.2 & 0.80 \\
 
 \subsection{Control and Power Architecture}
 According to the report, the receiver sends pilot commands to the flight controller using pulse-position modulation. The flight controller drives the ESCs through pulse-width modulation outputs. A power module supplies the flight controller and provides battery voltage and current measurements. The reported flight modes are Stabilize, Loiter, and Return to Launch (RTL).
+
+
+A supplied close-up photograph shows an enclosure labelled Pixhawk 2.4.8, but the label alone does not verify the underlying board revision or the correctness of the wiring. A Mission Planner compass-priority screenshot lists an LSM303D device on SPI as priority 1 and an HMC5883 device on I\textsuperscript{2}C as priority 2; the interface marks the latter as external, and the first two compass-use boxes are selected. These are displayed configuration observations, not independent identification or evidence of calibration success. A separate accelerometer-calibration screen shows available controls but no completion result. Compass orientation, calibration outcomes, saved parameters, and actual sensor connections remain to be verified from the installed system and logs.
 
 The report describes a three-cell battery with a nominal voltage of 11.1~V. Its capacity, chemistry, and continuous and burst discharge ratings require confirmation. The battery monitor must be calibrated against suitable independent instruments before its readings are used to calculate energy or configure failsafes \cite{power}.
 
@@ -241,7 +244,7 @@ Thrust & Guarded stand data, voltage, current, force and temperature \\
 The supplied project report states that the aircraft was assembled and flown and that Stabilize, Loiter, and RTL were tested. The underlying logs, parameter export, and independent measurements were not supplied for this draft. Consequently, the reported tests are treated as unverified claims, not as measured outcomes or proof of failsafe success, payload capacity, or airworthiness.
 
 
-A user-supplied Mission Planner capture (Fig.~\ref{fig:groundstation}) shows Mission Planner 1.3.83 and an ArduCopter V4.7.1 Pixhawk1-identified target. At the captured instant the display reads \textit{Disarmed}, \textit{Safe}, \textit{Not Ready to Arm}, and \textit{GPS: No Fix}, with a hardware safety-switch pre-arm message. A separate supplied message view includes historical \textit{RC not found} and \textit{Frame: QUAD/X} lines; the screenshot alone does not establish whether those messages describe the current state or verify actual motor outputs. The displayed zero battery reading cannot establish pack voltage, capacity, or power consumption. No flight or battery-performance result can be inferred from these screens.
+A user-supplied Mission Planner capture (Fig.~\ref{fig:groundstation}) shows Mission Planner 1.3.83 and an ArduCopter V4.7.1 Pixhawk1-identified target. At the captured instant the display reads \textit{Disarmed}, \textit{Safe}, \textit{Not Ready to Arm}, and \textit{GPS: No Fix}, with a hardware safety-switch pre-arm message. A separate supplied message view includes historical \textit{RC not found} and \textit{Frame: QUAD/X} lines; the screenshot alone does not establish whether those messages describe the current state or verify actual motor outputs. The displayed zero battery reading cannot establish pack voltage, capacity, or power consumption. The accelerometer and compass setup screens do not demonstrate successful calibration. No flight or battery-performance result can be inferred from these screens.
 
 \begin{figure}[htbp]
 \centering
