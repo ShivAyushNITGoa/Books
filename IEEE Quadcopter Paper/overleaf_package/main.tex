@@ -50,10 +50,10 @@ These studies motivate a measurement-based evaluation, but their results should 
 
 \section{System Description}
 \subsection{Airframe and Propulsion}
-The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs), and 1045 propellers. The report and presentation overview list 35~A ESCs, while presentation slide 12 states 30~A; the installed ESC rating and model remain unverified. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. The exact manufacturer and operating limits of each part require verification.
+The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs), and 1045 propellers. The report and presentation overview list 35~A ESCs, while presentation slide 12 states 30~A; the installed ESC rating and model remain unverified. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. A supplied close-up photograph shows the marking on one propeller (Fig.~\ref{fig:propeller}); it does not verify the markings of all four propellers, measured dimensions, or suitability of the installed blades. The exact manufacturer and operating limits of each part require verification.
 
 
-Fig.~\ref{fig:aircraft} reproduces the top-view photograph supplied in the project report; it is not evidence of correct motor wiring or rotation. The motor numbering in the supplied report may be incorrect and is not used as the reference. Instead, Fig.~\ref{fig:motors} and Table~\ref{tab:motororder} show the standard ArduPilot Quad-X layout \cite{motorlayout}. This is the expected configuration only if the installed firmware uses the standard Quad-X frame and matching motor-function assignments; other Quad-X variants can use different mappings. The installed configuration has not been verified.
+Fig.~\ref{fig:aircraft} shows a user-supplied top-view photograph also appearing in the project report; it is not evidence of correct motor wiring or rotation. The motor numbering in the supplied report may be incorrect and is not used as the reference. Instead, Fig.~\ref{fig:motors} and Table~\ref{tab:motororder} show the standard ArduPilot Quad-X layout \cite{motorlayout}. This is the expected configuration only if the installed firmware uses the standard Quad-X frame and matching motor-function assignments; other Quad-X variants can use different mappings. The installed configuration has not been verified.
 
 \begin{table}[htbp]
 \caption{Standard ArduPilot Quad-X Motor Layout}
@@ -79,9 +79,16 @@ Motor numbers are flight-controller motor functions, not necessarily physical ou
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.68\columnwidth]{figures/reported_aircraft.png}
-\caption{Top view reproduced from the supplied project report, page 5. Image provenance and permission for publication must be confirmed by the authors.}
+\includegraphics[width=0.68\columnwidth]{figures/aircraft_overview.jpg}
+\caption{User-supplied top view of the reported aircraft; a copy also appears in the project report. Aircraft identity, image ownership, and permission for publication must be confirmed by the authors.}
 \label{fig:aircraft}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/propeller_marking.jpg}
+\caption{User-supplied close-up of one propeller bearing the 1045 marking, rotated and cropped for legibility. The image does not establish propeller direction, thrust, or installation correctness. Confirm permission to publish.}
+\label{fig:propeller}
 \end{figure}
 
 \begin{figure}[htbp]

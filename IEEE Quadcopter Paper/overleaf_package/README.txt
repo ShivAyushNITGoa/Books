@@ -11,9 +11,10 @@ Revised 2 December 2026. DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
 5. The motor diagram shows the standard ArduPilot Quad-X configuration, not
    the incorrect source-report diagram. Verify the installed frame and outputs
    through propeller-free testing. The system architecture is conceptual.
-6. The aircraft photo is from page 5 of the supplied report; the Mission Planner
-   image is cropped from a user-supplied screenshot, with map and device ID
-   removed. Confirm identity, ownership, permission and anonymity requirements.
+6. The aircraft overview and propeller close-up are user-supplied photographs;
+   the latter was cropped and rotated. The Mission Planner image is cropped
+   with map and device ID removed. Confirm identity, ownership, permission,
+   attribution and anonymity requirements.
 7. The thrust-to-weight examples use reported mass and a vendor listing; they
    are not experimental results, a payload rating, or evidence of safe flight.
 8. Follow the target conference's AI-use and disclosure policies. IEEE requires

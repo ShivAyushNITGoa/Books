@@ -48,10 +48,13 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
   orientation separately before any authorized operation.
 - The system block diagram is conceptual; the power-module connection
   combines supply and monitoring signals for visual clarity and is not a
-  pinout. The original photo is from report page 5, with publication rights,
-  attribution and aircraft identity to be confirmed by the authors. The
-  Mission Planner screenshot is cropped from user-supplied image-4.png; the
-  map and device identifier were removed. Confirm interface/image rights.
+  pinout. The top-view photo is taken from the newly supplied image-5.jpeg;
+  a copy also appears on page 5 of the supplied report. The 1045 close-up is
+  cropped and rotated from newly supplied image-4.jpeg, and verifies only the
+  marking visible on one blade. Confirm aircraft identity, photo ownership,
+  attribution and publication rights. The Mission Planner screenshot is
+  cropped from user-supplied image-4.png; the map and device identifier were
+  removed. Confirm interface/image rights.
 - The methodology distinguishes onboard-estimated position dispersion from
   absolute accuracy, electrical energy from propulsive efficiency, and a
   propeller-free failsafe check from airborne recovery. GPS/RTL capability,
@@ -76,8 +79,8 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
    independent references where absolute accuracy is claimed. State how
    intervals and exclusions are selected and report independent flight counts.
 5. Confirm ownership, identity, attribution and reproduction permission for
-   `figures/reported_aircraft.png` and `figures/mission_planner_status.png`,
-   or remove/replace the images. Check
+   `figures/aircraft_overview.jpg`, `figures/propeller_marking.jpg` and
+   `figures/mission_planner_status.png`, or remove/replace the images. Check
    sources and any publication rights for all figures and references.
 6. Verify current site rules, airspace, registration, pilot and institutional
    authorization, and complete a documented safety assessment before any new
