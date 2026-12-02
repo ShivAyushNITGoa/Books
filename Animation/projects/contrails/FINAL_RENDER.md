@@ -35,6 +35,6 @@ The renderer must decode the complete MP4 before writing successful metadata.
 - Gauge needle base-to-hub distance below1e−6 at dry,middle and humid samples; tip stays above the hub and the angular direction is correct.
 -43 narration clauses,69 captions,all original voice-take SHA256s and native1.0×speed preserved.
 -2,312 finite delivery-camera poses;157 picture probes;18 full-plane endpoint checks;14 deterministic seek roundtrips;actual audio playback;mobile390px layout;no page/shader/resource errors.
-- Full encode,whole-file decode,encoded-frame inspection and native video-player test are pending until the render completes. Do not claim delivery before those checks.
+- COMPLETED: 2,312-frame encode and strict complete-file audio/video decode; 29 encoded-picture probes, 24 browser-video probes, native playback/seeking/mobile/range-request tests with WebGL disabled. Encoded gauge at 66/68.5s, opening white wake, smoke-only question, engine cutaway, crystal cloud and final stacked comparison inspected. Audio measured −16.2 LUFS / −1.5 dBFS true peak. See DELIVERY.json for hashes.
 
 The existing review03 MP4 is not the final movie. Large final media follows the repository output/ignore convention; source and render instructions are versioned.

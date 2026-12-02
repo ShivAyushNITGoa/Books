@@ -1,9 +1,9 @@
 {
   "revision": 6,
-  "status": "final-2k-render-authorized",
+  "status": "final-2k-render-complete-verified",
   "voice": "voice-19",
   "duration": 96.31425,
-  "format": "9:16, 1440×2560 final only after selection",
+  "format": "9:16, 1440\u00d72560, 24fps final encoded movie",
   "shots": [
     {
       "id": "hook",
@@ -83,7 +83,7 @@
       "end": 21.866,
       "scene": "groundSky",
       "phase": null,
-      "action": "An everyday upward-looking view connects the small airplane with the two long white trails; no upper-wing or bird’s-eye view.",
+      "action": "An everyday upward-looking view connects the small airplane with the two long white trails; no upper-wing or bird\u2019s-eye view.",
       "groundObserver": true
     },
     {
@@ -282,7 +282,7 @@
       "index": 0,
       "start": 0,
       "end": 1.99,
-      "text": "Have you ever looked up at the sky and wondered…",
+      "text": "Have you ever looked up at the sky and wondered\u2026",
       "shot": "hook",
       "scene": "lookout",
       "action": "Observer at the valley lookout looks up and points; a jet and white wake are already visible in the sky."
@@ -327,7 +327,7 @@
       "index": 5,
       "start": 11.541,
       "end": 11.929,
-      "text": "Well…",
+      "text": "Well\u2026",
       "shot": "follow-the-wake",
       "scene": "groundSky",
       "action": "From the ground, follow the long white wake back to the small aircraft above. No airborne chase camera."
@@ -336,7 +336,7 @@
       "index": 6,
       "start": 12.372,
       "end": 13.514,
-      "text": "here’s the crazy part.",
+      "text": "here\u2019s the crazy part.",
       "shot": "follow-the-wake",
       "scene": "groundSky",
       "action": "From the ground, follow the long white wake back to the small aircraft above. No airborne chase camera."
@@ -345,7 +345,7 @@
       "index": 7,
       "start": 13.824,
       "end": 15.417,
-      "text": "That white line isn’t smoke.",
+      "text": "That white line isn\u2019t smoke.",
       "shot": "not-smoke-but-ice",
       "scene": "identity",
       "action": "Only now reveal the separate smoke/ice comparison: reject the upper smoke plume with a dimensional cross and retain the lower blue ice plates. Two short specimen labels, no extra headline."
@@ -354,7 +354,7 @@
       "index": 8,
       "start": 15.781,
       "end": 17.034,
-      "text": "It’s actually a CLOUD!",
+      "text": "It\u2019s actually a CLOUD!",
       "shot": "first-cloud-reveal",
       "scene": "groundSky",
       "action": "Ground-observer sky view retains the visible ice trail at the CLOUD beat. The camera remains below the aircraft, never looking onto its top."
@@ -375,7 +375,7 @@
       "text": "An airplane can literally create a cloud just by flying!",
       "shot": "airplane-makes-cloud",
       "scene": "groundSky",
-      "action": "An everyday upward-looking view connects the small airplane with the two long white trails; no upper-wing or bird’s-eye view."
+      "action": "An everyday upward-looking view connects the small airplane with the two long white trails; no upper-wing or bird\u2019s-eye view."
     },
     {
       "index": 11,
@@ -390,7 +390,7 @@
       "index": 12,
       "start": 22.785,
       "end": 24.439,
-      "text": "Here’s where things get interesting.",
+      "text": "Here\u2019s where things get interesting.",
       "shot": "investigate-the-nozzle",
       "scene": "flight",
       "action": "Move to the exhaust nozzle to set up the mechanism explanation."
@@ -471,7 +471,7 @@
       "index": 21,
       "start": 45.965,
       "end": 48.366,
-      "text": "Millions of these tiny crystals come together…",
+      "text": "Millions of these tiny crystals come together\u2026",
       "shot": "millions-of-crystals",
       "scene": "micro",
       "action": "Oblique magnification reveals two long streams of240 representative crystals; this represents millions of light-scattering particles, not literal plate coalescence."
@@ -516,7 +516,7 @@
       "index": 26,
       "start": 57.7986,
       "end": 58.2936,
-      "text": "But wait…",
+      "text": "But wait\u2026",
       "shot": "but-wait",
       "scene": "groundSky",
       "action": "Brief reset on the visible white trail from the same grounded observer perspective."
@@ -543,7 +543,7 @@
       "index": 29,
       "start": 64.6676,
       "end": 65.5636,
-      "text": "Here’s the secret.",
+      "text": "Here\u2019s the secret.",
       "shot": "ambient-moisture",
       "scene": "moisture",
       "action": "The surrounding water-molecule population increases from6 to32 visible representatives while the moisture gauge sweeps, so how much moisture is an observable change."
@@ -615,7 +615,7 @@
       "index": 37,
       "start": 81.1707,
       "end": 85.0177,
-      "text": "So the next time you see an airplane drawing a white line across the sky…",
+      "text": "So the next time you see an airplane drawing a white line across the sky\u2026",
       "shot": "look-up-again",
       "scene": "lookout",
       "action": "Return to the same pointing observer, river valley and airplane in the sky, now with the scientific context."
@@ -633,7 +633,7 @@
       "index": 39,
       "start": 86.5997,
       "end": 88.7087,
-      "text": "that plane isn’t leaving a trail of smoke.",
+      "text": "that plane isn\u2019t leaving a trail of smoke.",
       "shot": "cloud-artist-payoff",
       "scene": "compare",
       "action": "Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed."
@@ -642,7 +642,7 @@
       "index": 40,
       "start": 89.0697,
       "end": 90.9137,
-      "text": "It’s basically making its own cloud!",
+      "text": "It\u2019s basically making its own cloud!",
       "shot": "cloud-artist-payoff",
       "scene": "compare",
       "action": "Both planes remain stacked for the full final10seconds. The upper dry-air wake visibly fades at the start; the lower humid wake grows at the own-cloud line. A small drawing-pilot inset resolves the artist joke without replacing either lane. Redundant sky ribs and headlines are removed."
@@ -667,5 +667,5 @@
     }
   ],
   "viewDirection": "Everyday ground-observer views replace overhead outdoor aircraft shots. Explicit engine inspection inserts remain separate.",
-  "textPolicy": "Captions plus brief hook/cloud reveal, −40°C, essential identification of smoke/ice, warm/cold streams, cutaway, contrail term and dry/humid. Remove running headlines and repeated narration."
+  "textPolicy": "Captions plus brief hook/cloud reveal, \u221240\u00b0C, essential identification of smoke/ice, warm/cold streams, cutaway, contrail term and dry/humid. Remove running headlines and repeated narration."
 }

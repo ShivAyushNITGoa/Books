@@ -1,5 +1,5 @@
-// Live source preview is the default, as explicitly requested.
-const live=new URLSearchParams(location.search).get('mode')!=='video';
+// The completed final movie is the default; live source remains explicitly available.
+const live=new URLSearchParams(location.search).get('mode')==='live';
 const canvas=document.querySelector('#film'),video=document.querySelector('#film-video');
 canvas.hidden=!live;video.hidden=live;
 export function fail(error){
