@@ -7,13 +7,13 @@ were invented. Suitability and page limit depend on the chosen conference.
 
 ## Evidence and decisions
 
-- The project report and presentation describe the platform and claim flight
+- The supplied source documentation describes the platform and claims flight
   tests. Original flight logs, test records, parameter export, verified mass,
-  pack specifications and thrust data were not provided. The report's 2.5 kg
-  mass and 1–1.5 kg payload are unverified; its appendix mentions 5 kg. ESC
+  pack specifications and thrust data were not provided. The documented 2.5 kg
+  mass and 1–1.5 kg payload are unverified; a separate source entry mentions 5 kg. ESC
   ratings conflict: 30 A on one presentation slide versus 35 A elsewhere.
 - The standard ArduPilot Quad-X diagram and table replace the inconsistent
-  source-report layout. Mission Planner Motor Test and frame-type screenshots
+  layout in earlier material. Mission Planner Motor Test and frame-type screenshots
   support only the displayed Quad/X configuration and A–D mapping; they do not
   verify present mapping, physical motor positions, or rotation. Confirm all
   motors with **all propellers removed** and verify propeller orientation.

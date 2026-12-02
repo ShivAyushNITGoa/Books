@@ -9,8 +9,7 @@ Revised 2 December 2026. FOCUSED DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
 4. Read FINAL_DRAFT_REVIEW.md. Confirm authors, venue, image rights and AI-use
    disclosure; replace placeholders. Actual experimental evidence is needed if
    the conference does not accept a design-and-methods contribution.
-5. The motor figure shows standard ArduPilot Quad-X, not the source-report
-   diagram. Verify frame, motor outputs and rotations with propellers removed.
+5. The motor figure shows standard ArduPilot Quad-X, not the incorrect numbering in the earlier source material. Verify frame, motor outputs and rotations with propellers removed.
    The system architecture is conceptual, not a verified wiring diagram.
 6. The transmitter screenshot documents displayed failsafe-menu settings, not
    receiver output or a successful failsafe. Flight-mode and battery screens
