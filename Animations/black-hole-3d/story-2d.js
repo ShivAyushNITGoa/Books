@@ -3,6 +3,7 @@ import {makeClarityScenes,horizonModel} from './story-2d-clarity.js';
 import {makeExplainScenes} from './story-2d-explain.js';
 import {makeNarrativeScenes} from './story-2d-narrative.js';
 import {makeBeatScenes} from './story-2d-beats.js';
+import {makeReasoningScenes} from './story-2d-reasoning.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -60,7 +61,7 @@ const sequences=[
  [154.04,156.81,'crossing','NOT A SOLID SURFACE','DIAGRAM · NOT AN INTERIOR VIEW'],
  [156.81,164.73,'surfaceContrast','NOT A COSMIC WALL','COMPARISON · SCHEMATIC'],
  [164.73,171.96,'crossing','CROSSING A BOUNDARY','DIAGRAM · NOT A CAMERA VIEW'],
- [171.96,176.24,'causal','EVERY FUTURE PATH LEADS IN','RADIAL CAUSAL SCHEMATIC'],
+ [171.96,176.24,'futurePaths','EVERY FUTURE PATH LEADS IN','RADIAL CAUSAL SCHEMATIC'],
  [176.24,182.17,'engines','NO ENGINE CAN REVERSE IT','CAUSAL SCHEMATIC'],
  [182.17,185.08,'rocketFull','ENGINES AT FULL POWER','INSIDE HORIZON · SCHEMATIC'],
  [185.08,186.43,'turnAround','TURNING AROUND','INSIDE HORIZON · SCHEMATIC'],
@@ -81,11 +82,11 @@ const sequences=[
  [258.4,265.53,'futurelimit','NOT A COSMIC FAST-FORWARD','LIGHT ACCESS · SCHEMATIC'],
  [265.53,271.36,'futureNotStream','NO SUBSCRIPTION TO THE FUTURE','METAPHOR · NOT A PREDICTION'],
  [271.36,274.64,'fall','DEEPER IN THE STORY','ILLUSTRATION · NOT AN INTERIOR VIEW'],
- [274.64,279.02,'gradient','GRAVITY IS NOT UNIFORM','TIDAL DIFFERENCE · SCHEMATIC'],
- [279.02,284.49,'gradient','GRAVITY IS NOT UNIFORM','TIDAL DIFFERENCE · SCHEMATIC'],
- [284.49,287.9,'tidalNaming','WHAT IS A TIDAL FORCE?','RELATIVE PULL · SCHEMATIC'],
- [287.9,300,'tides','STRETCHED AND SQUEEZED','SCHEMATIC · NOT BIOMECHANICS'],
- [300,310.2,'stretch','SPAGHETTIFICATION','EXAGGERATED ILLUSTRATION'],
+ [274.64,279.02,'bodyGradient','GRAVITY IS NOT UNIFORM','TIDAL DIFFERENCE · SCHEMATIC'],
+ [279.02,284.49,'bodyGradient','NEARER AND FARTHER','TIDAL DIFFERENCE · SCHEMATIC'],
+ [284.49,287.9,'namedGradient','WHAT IS A TIDAL FORCE?','RELATIVE PULL · SCHEMATIC'],
+ [287.9,300,'bodyTides','STRETCHED AND SQUEEZED','SCHEMATIC · NOT BIOMECHANICS'],
+ [300,310.2,'bodyTides','SPAGHETTIFICATION','EXAGGERATED ILLUSTRATION'],
  [310.2,314.79,'pastaAnalogy','WHY THE NAME?','METAPHOR · NOT LITERAL'],
  [314.79,320.26,'massSmall','SMALLER BLACK HOLE','TIDAL COMPARISON · NOT TO SCALE'],
  [320.26,323.01,'tidesBefore','TIDES BEFORE THE HORIZON','SCHEMATIC · CONDITIONS VARY'],
@@ -98,7 +99,7 @@ const sequences=[
  [349.93,358.76,'singularity','A CLASSICAL SINGULARITY','NON-ROTATING MODEL · NOT OBSERVED'],
  [358.76,362.28,'singularity','THE CLASSICAL LIMIT','NOT AN OBSERVED INTERIOR'],
  [362.28,369.1,'classicalBreakdown','WHEN EQUATIONS BREAK DOWN','CLASSICAL LIMIT · NOT OBSERVED'],
- [369.1,384.66,'theory','WE DO NOT YET KNOW','QUANTUM GRAVITY IS UNRESOLVED'],
+ [369.1,384.66,'quantumGap','WE DO NOT YET KNOW','QUANTUM GRAVITY IS UNRESOLVED'],
  [384.66,393.28,'questions','QUESTIONS WITHOUT AN ANSWER','ABSTRACT · NOT A PHYSICAL VIEW'],
  [393.28,398.96,'theory','WHEN THE MATH ENDS','CURRENT THEORIES ARE INCOMPLETE'],
  [398.96,404.9,'fall','STILL FALLING','ILLUSTRATION · NOT AN INTERIOR VIEW'],
@@ -109,23 +110,23 @@ const sequences=[
  [436.41,440.16,'whatMatters','WHAT CAN YOU OBSERVE?','CONCEPTUAL · NOT COMPUTED'],
  [440.16,448.97,'lightaccess','ONLY LIGHT THAT CAN ARRIVE','SCHEMATIC · NOT COMPUTED'],
  [448.97,457.79,'future','NO GUARANTEED FAST-FORWARD','ILLUSTRATIVE'],
- [457.79,466.26,'information','THE INFORMATION PARADOX','SYMBOLIC GRAPHIC'],
- [466.26,475.63,'state','A PHYSICAL STATE','SYMBOLIC · NOT A QUANTUM MODEL'],
+ [457.79,466.26,'paradoxChain','THE INFORMATION PARADOX','SYMBOLIC GRAPHIC'],
+ [466.26,475.63,'stateQuestion','A PHYSICAL STATE','SYMBOLIC · NOT A QUANTUM MODEL'],
  [475.63,480.59,'informationfall','WHAT HAPPENS TO INFORMATION?','STATE & HORIZON ICON · SYMBOLIC'],
  [480.59,484.38,'information','IF THE HOLE DISAPPEARS?','OPEN QUESTION · SYMBOLIC'],
  [484.38,491.24,'hawking','HAWKING RADIATION','SEMICLASSICAL PREDICTION · SYMBOLIC'],
  [491.24,499.14,'evaporation','AN ISOLATED HOLE CAN EVAPORATE','EXAGGERATED TIMESCALE'],
- [499.14,502.82,'information','WHERE DOES THE INFORMATION GO?','UNRESOLVED · SYMBOLIC'],
+ [499.14,502.82,'paradoxChain','WHERE DOES THE INFORMATION GO?','UNRESOLVED · SYMBOLIC'],
  [502.82,505.38,'encoded','INFORMATION IN THE RADIATION?','OPEN QUESTION · SYMBOLIC'],
  [505.38,511.42,'research','PROGRESS AND OPEN QUESTIONS','RESEARCH · SYMBOLIC'],
  [511.42,519.74,'theory','THE MYSTERY REMAINS','THEORY STILL DEVELOPING'],
  [519.74,524.04,'noShortcut','THE SHIP CANNOT REPORT BACK','CAUSAL SCHEMATIC'],
- [524.04,530.8,'lens','A DISTORTED UNIVERSE','RECAP · SCHEMATIC'],
- [530.8,533.92,'boundary','A ONE-WAY BOUNDARY','RECAP · SCHEMATIC'],
+ [524.04,530.06,'lens','A DISTORTED UNIVERSE','RECAP · SCHEMATIC'],
+ [530.06,533.92,'boundary','A ONE-WAY BOUNDARY','RECAP · SCHEMATIC'],
  [533.92,538.0,'clocks','TIME AND PERSPECTIVE','RECAP · ILLUSTRATIVE'],
  [538.0,543.98,'tides','TIDAL FORCES','RECAP · SCHEMATIC'],
  [543.98,554.82,'theory','THE LIMITS OF WHAT WE KNOW','RECAP · ABSTRACT'],
- [554.82,558.62,'observatory','MEASURING THEIR EFFECTS','ORBITAL EVIDENCE · ILLUSTRATION'],
+ [554.82,558.62,'evidenceBridge','MEASURING THEIR EFFECTS','EVIDENCE · SYMBOLIC'],
  [558.62,562.11,'shadowObservation','IMAGING A SHADOW','SYMBOLIC · NOT TELESCOPE DATA'],
  [562.11,565.46,'theory','THE MYSTERY REMAINS','RECAP · ABSTRACT'],
  [565.46,570.75,'departure','REMEMBER THE RULE','ARTISTIC EXTERIOR · NOT AN ESCAPE FROM INSIDE'],
@@ -228,7 +229,8 @@ const clarity=makeClarityScenes({ctx,palette,PI,TAU,mix,clamp,path,ellipse,round
 const explain=makeExplainScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,galaxy,observer,panel});
 const narrative=makeNarrativeScenes({ctx,palette,PI,TAU,mix,clamp,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,clock,panel,star,galaxy,observer,infoBits,horizonModel});
 const beatScenes=makeBeatScenes({ctx,palette,PI,TAU,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,clock,panel,star,galaxy,observer,infoBits});
-function sceneDraw(scene,t,u,shot){if(beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const reasoning=makeReasoningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,hole,clock,panel,star,observer});
+function sceneDraw(scene,t,u,shot){if(reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}
