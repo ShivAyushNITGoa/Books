@@ -1,3 +1,4 @@
+import{batch}from'../../carrington-event/engine/geometry.js';
 import * as T from '../../../engine/vendor/three.module.js';
 const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.58,metalness:.12});
 const ivory=mat(0xf2eee3),wingMat=mat(0xd8e2e3),orange=mat(0xee6b38),dark=mat(0x122a40),metal=mat(0x718393);
@@ -33,5 +34,15 @@ export function aircraft(parent,{scale=1}={}){
  const fin=panel(root,[[4.15,.4],[5.4,3.35],[6.5,3.35],[6.42,.25]],.16,orange);fin.rotation.y=-Math.PI/2;fin.position.x=.08;
  const badge=mesh(root,new T.TorusGeometry(.32,.065,6,24),ivory,[.105,1.85,5.48]);badge.rotation.y=Math.PI/2;
  mesh(root,new T.SphereGeometry(.09,10,8),orange,[-8.3,-.1,2.75]);mesh(root,new T.SphereGeometry(.09,10,8),mat(0x7ac8bc),[8.3,-.1,2.75]);
+ // Attached aerodynamic fairings, pitot probes, belly antennae and rear
+ // pressure bulkhead add inspection detail without coplanar decals.
+ for(const side of[-1,1]){
+  for(let i=0;i<3;i++)mesh(root,new T.SphereGeometry(1,12,8),ivory,[side*(2.2+i*1.7),-.28,1.2+i*.46],[.13,.15,.68]);
+  const pitot=mesh(root,new T.CylinderGeometry(.013,.02,.4,6),metal,[side*.62,.02,-5.7]);pitot.rotation.x=Math.PI/2;
+  for(let i=0;i<4;i++)mesh(root,new T.BoxGeometry(.02,.022,.16),metal,[side*.87,-.13,3.7+i*.2]);
+ }
+ for(const z of[-2.7,2.4]){const aerial=mesh(root,new T.ConeGeometry(.08,.35,5),ivory,[0,.95,z]);aerial.rotation.x=.18;}
+ const fans=[];root.traverse(o=>{if(o.userData.fan)fans.push([o,o.userData.fan]);});for(const[parent,fan]of fans){parent.remove(fan);batch(fan);}batch(root);for(const[parent,fan]of fans)parent.add(fan);
+ root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  return{root,update(t){root.traverse(o=>{if(o.userData.fan)o.userData.fan.rotation.z=t*14;});}};
 }

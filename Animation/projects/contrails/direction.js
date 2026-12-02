@@ -1,21 +1,38 @@
 export const clamp=x=>Math.max(0,Math.min(1,x));
 export const smooth=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u);};
-// Authored shots. Cuts are deliberate editorial changes of scale (including a
-// clearly schematic molecular insert), not an alleged continuous real flight.
+const shot=(start,end,id,scene,eye,aim,extra={})=>({start,end,id,scene,eye,aim,toEye:eye.map((v,i)=>v+([-.6,.1,-.6][i])),toAim:aim,fov:44,...extra});
+// Every narration clause is mapped in storyboard.json. Short connective words
+// stay within their action, rather than provoking meaningless half-second cuts.
 export const shots=[
- {start:0,end:5.8,id:'hook',scene:'flight',eye:[30,16,-43],aim:[-.5,3,3],toEye:[28,15,-41],toAim:[-.5,3,3],fov:43},
- {start:5.8,end:8.67,id:'engine-question',scene:'flight',eye:[10,1.4,-9],aim:[3.25,-.7,-.2],toEye:[9,1.5,-7],toAim:[3.25,-.7,0],fov:42},
- {start:8.67,end:11.54,id:'pilot-joke',scene:'cockpit',eye:[2.3,2.1,-4.4],aim:[0,1.55,.1],toEye:[1.8,2.1,-4],toAim:[0,1.6,.1],fov:43},
- {start:11.54,end:15.78,id:'not-smoke',scene:'flight',eye:[29,15,-41],aim:[-1,3,3],toEye:[28,15,-39],toAim:[-1,3,3],fov:43},
- {start:15.78,end:21.86,id:'first-cloud-reveal',scene:'flight',eye:[31,17,-44],aim:[-1,3,3],toEye:[28,15,-40],toAim:[-1,3,3],fov:46},
- {start:21.86,end:24.739,id:'how',scene:'flight',eye:[12,3,-13],aim:[3.25,-.5,1],toEye:[9,1.6,-7],toAim:[3.25,-.8,.4],fov:44},
- {start:24.739,end:32.345,id:'cold-altitude',scene:'flight',eye:[32,21,-45],aim:[-1,3,4],toEye:[30,19,-43],toAim:[-1,3,4],fov:44},
- {start:32.345,end:37.89,id:'hot-exhaust',scene:'flight',eye:[10,2.5,11],aim:[3.25,-.8,1.8],toEye:[9,2,10],toAim:[3.25,-.8,2.2],fov:43},
- {start:37.89,end:49.78,id:'ice-crystal-formation',scene:'micro',eye:[1,1,15],aim:[0,0,0],toEye:[3,1.4,13.5],toAim:[.2,.2,0],fov:44},
- {start:49.78,end:57.6166,id:'contrail-name',scene:'flight',eye:[32,18,-45],aim:[-1,3,4],toEye:[29,16,-42],toAim:[-1,3,4],fov:45},
- {start:57.6166,end:60.8,id:'but-wait',scene:'flight',eye:[30,16,-42],aim:[-1,3,3],toEye:[29,16,-41],toAim:[-1,3,3],fov:44},
- {start:60.8,end:80.9857,id:'moisture-comparison',scene:'compare',eye:[0,2,57],aim:[0,1,0],toEye:[0,2,55],toAim:[0,1,0],fov:42},
- {start:80.9857,end:85.868,id:'remember',scene:'flight',eye:[30,16,-42],aim:[-1,3,3],toEye:[28,15,-41],toAim:[-1,3,3],fov:44},
- {start:85.868,end:97,id:'cloud-artist-payoff',scene:'compare',eye:[0,2,55],aim:[0,1,0],toEye:[0,2,53],toAim:[0,1,0],fov:42}
+ shot(0,2.307,'hook','lookout',[6,3.4,18],[-.7,6,-15],{fov:48}),
+ shot(2.307,5.867,'white-line-in-sky','flight',[-30,16,-43],[.8,3,3],{fullPlane:true}),
+ shot(5.867,7.215,'smoke-question','identity',[2,1,19],[0,0,0]),
+ shot(7.215,8.671,'healthy-running-engine','flight',[10,1.8,-10],[3.25,-.8,-.3]),
+ shot(8.671,11.541,'pilot-doodles','cockpit',[3.2,2.7,-6.0],[0,1.4,-.35]),
+ shot(11.541,13.824,'follow-the-wake','flight',[31,17,42],[0,2,2],{fullPlane:true}),
+ shot(13.824,15.781,'not-smoke-but-ice','identity',[1,.8,18],[0,0,0]),
+ shot(15.781,18.196,'first-cloud-reveal','flight',[32,18,45],[0,2,3],{toEye:[32,17,44],fullPlane:true,quick:true}),
+ shot(18.196,21.866,'airplane-makes-cloud','flight',[32,31,-43],[-1,2,2],{toEye:[30,30,-41],fullPlane:true}),
+ shot(21.866,24.739,'investigate-the-nozzle','flight',[11,3,11],[3.25,-.7,1.7],{toEye:[9.6,2.4,10]}),
+ shot(24.739,28.710,'high-above-river-valley','flight',[28,43,-54],[0,-1,1],{toEye:[26,41,-52],fullPlane:true}),
+ shot(28.710,32.345,'freezing-temperature','cold',[5,2,17],[0,0,0]),
+ shot(32.345,35.042,'fuel-combustion','engine',[6,4,25],[1.1,.1,0],{toEye:[5.7,3.9,24.5]}),
+ shot(35.042,37.890,'water-in-exhaust','engine',[8,3,21],[3.1,.1,0]),
+ shot(37.890,42.696,'warm-and-cold-mix','micro',[.5,1,22],[0,0,0],{phase:'mix'}),
+ shot(42.696,45.965,'nucleation-and-freezing','micro',[2,1,13],[0,0,0],{phase:'nucleate'}),
+ shot(45.965,48.769,'millions-of-crystals','micro',[1.2,1.0,19],[0,0,-3],{phase:'stream'}),
+ shot(48.769,50.144,'ice-cloud-burst','micro',[.8,.8,18],[0,0,-3],{phase:'burst',quick:true}),
+ shot(50.144,52.995,'a-trail-appears','flight',[32,18,-45],[-1,3,4],{fullPlane:true}),
+ shot(52.995,57.799,'contrail-name','flight',[-31,17,-43],[1,3,4],{fullPlane:true}),
+ shot(57.799,58.839,'but-wait','flight',[30,16,-42],[-1,3,3],{fullPlane:true}),
+ shot(58.839,62.254,'short-lived-trail','flight',[32,18,46],[0,2,3],{fullPlane:true}),
+ shot(62.254,64.668,'hours-in-the-sky','flight',[32,18,-45],[-1,3,4],{fullPlane:true}),
+ shot(64.668,69.464,'ambient-moisture','moisture',[2,1,18],[0,1,0]),
+ shot(69.464,72.846,'dry-air-sublimation','micro',[1,1,14],[0,0,0],{phase:'sublimate'}),
+ shot(72.846,77.256,'humid-air-deposition','micro',[1.6,1,15],[0,0,0],{phase:'deposit'}),
+ shot(77.256,78.052,'ice-crystals-grow','micro',[1.3,1,16],[0,0,0],{phase:'grow',toEye:[1.3,1,15.5]}),
+ shot(78.052,81.171,'spreading-contrail-cirrus','flight',[-47,19,67],[0,0,40],{toEye:[-45,20,66]}),
+ shot(81.171,85.868,'look-up-again','lookout',[5.2,3.3,18],[-.5,6,-15],{fov:48}),
+ shot(85.868,96.4,'cloud-artist-payoff','compare',[0,2,55],[0,1,0],{toEye:[0,2,53],toAim:[0,1,0],fov:42})
 ];
-export function directionAt(t){const shot=shots.find(s=>t>=s.start&&t<s.end)||shots.at(-1),u=shot.id==='first-cloud-reveal'?smooth(shot.start,shot.start+.32,t):smooth(shot.start,shot.end,t),mix=(a,b)=>a.map((v,j)=>v+(b[j]-v)*u);return{...shot,eye:mix(shot.eye,shot.toEye),aim:mix(shot.aim,shot.toAim)};}
+export function directionAt(t){const s=shots.find(s=>t>=s.start&&t<s.end)||shots.at(-1),u=s.quick?smooth(s.start,s.start+.32,t):smooth(s.start,s.end,t),mix=(a,b)=>a.map((v,j)=>v+(b[j]-v)*u);return{...s,eye:mix(s.eye,s.toEye),aim:mix(s.aim,s.toAim)};}

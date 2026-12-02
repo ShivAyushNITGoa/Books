@@ -23,6 +23,6 @@ try{
  encoder.stdin.end();const[code]=await done;if(code||errors.length)throw Error(stderr+'\n'+errors.join('\n'));await rename(temp,out);
  // Decode every encoded audio/video packet before marking the RANGE checked.
  execFileSync(FFMPEG,['-v','error','-i',out,'-f','null','-'],{stdio:'pipe'});
- const files=['film.js','direction.js','script.txt','narration.json',...(await readdir(P+'world')).filter(f=>f.endsWith('.js')).map(f=>'world/'+f)],h=createHash('sha256');for(const f of files.sort())h.update(f).update(await readFile(P+f));
+ const files=['film.js','direction.js','ui/picture.js','storyboard.json','script.txt','narration.json',...(await readdir(P+'world')).filter(f=>f.endsWith('.js')).map(f=>'world/'+f)],h=createHash('sha256');for(const f of files.sort())h.update(f).update(await readFile(P+f));
  const metadata={file:path.basename(out),fullFilm:full,previewSelected:full,width,height,fps,frames,start,end,duration:frames/fps,voice:'voice-19',speed:1,captionsBurned:true,decodePassed:true,sourceSha256:h.digest('hex'),qa:'Complete-file decode plus source browser checks. Native encoded picture/audio review still required.'};await writeFile(out.replace('.mp4','.json'),JSON.stringify(metadata,null,2)+'\n');await progress(full?'encoded-awaiting-visual-QA':'range-decoded-not-full-delivery',frames);console.log(JSON.stringify(metadata));
 }catch(e){encoder?.kill('SIGTERM');await progress('failed',0);throw e;}finally{await browser?.close();await web.close();}
