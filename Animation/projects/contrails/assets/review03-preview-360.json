@@ -1,0 +1,19 @@
+{
+  "file": "review03-preview-360.mp4",
+  "fullFilm": true,
+  "previewSelected": false,
+  "reviewPreview": true,
+  "width": 360,
+  "height": 640,
+  "fps": 12,
+  "frames": 1156,
+  "start": 0,
+  "end": 96.31425,
+  "duration": 96.33333333333333,
+  "voice": "voice-19",
+  "speed": 1,
+  "captionsBurned": true,
+  "decodePassed": true,
+  "sourceSha256": "fea42f4e511952efd0f3f6bb07f79f1448c3d2a7e5e2bf0a9cca0161eb039491",
+  "qa": "Complete-file decode plus source browser checks. Native encoded picture/audio review still required."
+}

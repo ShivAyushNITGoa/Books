@@ -1,26 +1,26 @@
-# Review 02 — narration-to-picture audit
+# Review 03 — narration-to-picture audit
 
-## Why review 01 needed a rebuild
+## Latest direction
 
-The earlier cut repeated aircraft views in places where the narration described different physical events. A label over a plane did not adequately show combustion, mixing, freezing, sublimation or growth. The pilot joke had no drawing action, the world lacked a grounded observer and geography, and persistence was introduced before its causal steps had been separated.
+User requested everyday human ground views rather than repeated overhead aircraft angles, with a clearly visible white exhaust/ice trail. All11 general outdoor aircraft shots now use an eye-height camera1.65–1.68m above the ground looking UP toward an aircraft200m above the model ground. The opening/return remain the grounded lookout. Two labelled mechanical close-ups and the final stacked scientific comparison remain distinct inserts.
 
-Review 02 assigns an observable action to every measured narration clause. Adjacent clauses that describe one action share a shot; there are 30 shots, not 43 arbitrary cuts. Visual questions (smoke, malfunction, doodling) are explicitly hypothetical, then rejected or resolved. Grounded lookout → sky/engine → magnified mechanism → sky/persistence → magnified humidity response → same lookout → comparison creates a causal structure.
+The trail is a real volumetric wake, extended to310 model units, brightened against an unobstructed blue sky, with a brief condensation gap behind the engines. Nearby clouds are kept out of its silhouette. Its width/duration still respond to dry/humid conditions. Distance, cloud growth and model scale are illustrative, not surveyed flight data.
 
 ## Shot inventory
 
 | Time (s) | Shot | Visible action |
 |---|---|---|
 | 0.000–2.307 | hook | Observer at the valley lookout looks up and points; a jet and white wake are already visible in the sky. |
-| 2.307–5.867 | white-line-in-sky | A closer chase shows the complete airliner, its two engine streams and a long trail against cloud banks. |
+| 2.307–5.867 | white-line-in-sky | A person standing at eye height1.65m looks UP at a small passing aircraft. Two bright white engine trails stretch clearly across unobstructed blue sky. |
 | 5.867–7.215 | smoke-question | Explicit hypothetical smoke specimen above a separate ice specimen. Do not emit black smoke from the aircraft. |
 | 7.215–8.671 | healthy-running-engine | Inspect a normally spinning turbofan with attached casing, pylon, wings and closed service panels. |
 | 8.671–11.541 | pilot-doodles | Pilot keeps one hand on the yoke and draws a cloud outline on a mounted notebook with the other. |
-| 11.541–13.824 | follow-the-wake | Track from the tail along the real, white participating-medium wake over the river valley. |
+| 11.541–13.824 | follow-the-wake | From the ground, follow the long white wake back to the small aircraft above. No airborne chase camera. |
 | 13.824–15.781 | not-smoke-but-ice | Reject the separate soot specimen with a three-dimensional cross; the contrasting ice plates remain white. |
-| 15.781–18.196 | first-cloud-reveal | Quick camera push to the jet-made ice cloud; the wake actually thickens rather than only displaying a headline. |
-| 18.196–21.866 | airplane-makes-cloud | Banked upper view connects aircraft, engines, white wake and distant valley below. |
+| 15.781–18.196 | first-cloud-reveal | Ground-observer sky view retains the visible ice trail at the CLOUD beat. The camera remains below the aircraft, never looking onto its top. |
+| 18.196–21.866 | airplane-makes-cloud | An everyday upward-looking view connects the small airplane with the two long white trails; no upper-wing or bird’s-eye view. |
 | 21.866–24.739 | investigate-the-nozzle | Move to the exhaust nozzle to set up the mechanism explanation. |
-| 24.739–28.710 | high-above-river-valley | High oblique view establishes the river, farms, mountain horizon and cloud layers below flight level. |
+| 24.739–28.710 | high-above-river-valley | Look upward from human eye height to establish the airplane is high above the observer, rather than looking down from the airplane onto the valley. |
 | 28.710–32.345 | freezing-temperature | Physical thermometer column drops; blue ice particles and frost accents illustrate the very cold air. |
 | 32.345–35.042 | fuel-combustion | Open schematic turbofan reveals compressor, fuel injectors, internal combustion chamber and turbine stages. Tracers heat inside the chamber. |
 | 35.042–37.890 | water-in-exhaust | Push toward the rear of the sectioned engine where enlarged water molecules travel out with the exhaust. |
@@ -28,22 +28,22 @@ Review 02 assigns an observable action to every measured narration clause. Adjac
 | 42.696–45.965 | nucleation-and-freezing | A small liquid droplet nucleates around a particle, then a hexagonal ice plate grows as vapour markers approach. |
 | 45.965–48.769 | millions-of-crystals | Pull back from a single plate to 240 representative ice particles organized into two engine-stream columns. |
 | 48.769–50.144 | ice-cloud-burst | The ice field fills the paired white-stream shape at the BOOM beat; representative count is illustrative, not millions of literal meshes. |
-| 50.144–52.995 | a-trail-appears | Visible wake grows behind the aircraft from a short condensation gap into a long white trail. |
-| 52.995–57.799 | contrail-name | Name the two physical ice trails contrails, then expand the word to condensation trails while tracking the aircraft. |
-| 57.799–58.839 | but-wait | Brief reset on the real white wake, not a blank title card. |
-| 58.839–62.254 | short-lived-trail | A long wake visibly shortens and fades while the aircraft remains intact and moving. |
-| 62.254–64.668 | hours-in-the-sky | Time-compressed cloud persists while sunlight shifts, the clock advances and wind broadens the wake. |
+| 50.144–52.995 | a-trail-appears | The white wake grows behind a plane seen from the ground. Its bright, long paired lines remain separated from surrounding clouds. |
+| 52.995–57.799 | contrail-name | Name the white lines seen from the ground contrails, then condensation trails. The aircraft is a small underside silhouette against deep blue sky. |
+| 57.799–58.839 | but-wait | Brief reset on the visible white trail from the same grounded observer perspective. |
+| 58.839–62.254 | short-lived-trail | An upward ground view shows the wake shortening and fading without changing the normal aircraft. |
+| 62.254–64.668 | hours-in-the-sky | From ground level, the long white wake persists and broadens while a clock indicates compressed hours. No overhead aircraft angle. |
 | 64.668–69.464 | ambient-moisture | An ambient-moisture instrument accompanies separate surrounding water molecules and a central ice crystal. |
 | 69.464–72.846 | dry-air-sublimation | In dry air the plate shrinks while individual water molecules leave directly into gas: sublimation. |
 | 72.846–77.256 | humid-air-deposition | In humid air many water molecules approach the existing crystal; its solid structure survives. |
 | 77.256–78.052 | ice-crystals-grow | The retained hexagonal plate enlarges and its visible lattice grows with it. |
-| 78.052–81.171 | spreading-contrail-cirrus | Wind shears and spreads a wide, thin contrail cirrus volume across the sky, no rectangular cloud card. |
+| 78.052–81.171 | spreading-contrail-cirrus | A person looks up as wind spreads the bright white trail into a broad, thin cloud; the camera stays at eye height. |
 | 81.171–85.868 | look-up-again | Return to the same pointing observer, river valley and airplane in the sky, now with the scientific context. |
 | 85.868–96.314 | cloud-artist-payoff | Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke. |
 
-## All narration clauses
+## All43 narration clauses
 
-Words and measured times below come from the unchanged narration manifest. Timing subdivisions are pause-based/proportional, not forced word alignment.
+Original wording, voice19 and native-speed timings are retained. Clause/caption timing is pause-based/proportional, not forced word alignment.
 
 | # | Time (s) | Narration | Picture assignment |
 |---|---|---|---|
@@ -91,12 +91,6 @@ Words and measured times below come from the unchanged narration manifest. Timin
 | 42 | 91.270–92.554 | And somewhere up there, | cloud-artist-payoff |
 | 43 | 92.872–95.433 | the pilot is accidentally becoming a cloud artist! | cloud-artist-payoff |
 
-## Accuracy and review boundaries
+## Accuracy boundaries
 
-- Representative molecules/crystals are enlarged; 240 drawn particles represent millions, not an actual particle-count simulation.
-- The small droplet/nucleus stage and freeze are compressed to match the original narration; water molecules are not literally orange in the atmosphere.
-- Engine heat appears **inside** an explicit cutaway. No black smoke or external passenger-jet afterburner is implied.
-- “Humid” means sufficient humidity relative to ice at altitude. “−40°C” is illustrative, not a universal switch.
-- Dry-air ice loss is direct solid-to-gas sublimation. Humid-air growth is ambient vapour deposition, not ice plates merging into a solid stripe.
-- The final dry/humid stack begins at85.868s, before the final ten seconds, and remains uninterrupted through96.31425s.
-- Voice19, native timing and all supplied words remain unchanged. This audit/source QA is not user picture approval or evidence of a full2K encode.
+Molecules/crystals are enlarged schematics. −40°C is illustrative, not a universal threshold. Persistence depends on ambient humidity relative to ice. Dry ice loss is sublimation; humid growth is deposition. Millions of crystals are represented, not literally simulated. The final dry/humid stack stays visible for the complete final ten seconds, with the drawing pilot inset above it. Full2K delivery still awaits approval.

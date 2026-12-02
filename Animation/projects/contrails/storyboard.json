@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "status": "awaiting-user-review",
   "voice": "voice-19",
   "duration": 96.31425,
@@ -11,15 +11,17 @@
       "end": 2.307,
       "scene": "lookout",
       "phase": null,
-      "action": "Observer at the valley lookout looks up and points; a jet and white wake are already visible in the sky."
+      "action": "Observer at the valley lookout looks up and points; a jet and white wake are already visible in the sky.",
+      "groundObserver": false
     },
     {
       "id": "white-line-in-sky",
       "start": 2.307,
       "end": 5.867,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "A closer chase shows the complete airliner, its two engine streams and a long trail against cloud banks."
+      "action": "A person standing at eye height1.65m looks UP at a small passing aircraft. Two bright white engine trails stretch clearly across unobstructed blue sky.",
+      "groundObserver": true
     },
     {
       "id": "smoke-question",
@@ -27,7 +29,8 @@
       "end": 7.215,
       "scene": "identity",
       "phase": null,
-      "action": "Explicit hypothetical smoke specimen above a separate ice specimen. Do not emit black smoke from the aircraft."
+      "action": "Explicit hypothetical smoke specimen above a separate ice specimen. Do not emit black smoke from the aircraft.",
+      "groundObserver": false
     },
     {
       "id": "healthy-running-engine",
@@ -35,7 +38,8 @@
       "end": 8.671,
       "scene": "flight",
       "phase": null,
-      "action": "Inspect a normally spinning turbofan with attached casing, pylon, wings and closed service panels."
+      "action": "Inspect a normally spinning turbofan with attached casing, pylon, wings and closed service panels.",
+      "groundObserver": false
     },
     {
       "id": "pilot-doodles",
@@ -43,15 +47,17 @@
       "end": 11.541,
       "scene": "cockpit",
       "phase": null,
-      "action": "Pilot keeps one hand on the yoke and draws a cloud outline on a mounted notebook with the other."
+      "action": "Pilot keeps one hand on the yoke and draws a cloud outline on a mounted notebook with the other.",
+      "groundObserver": false
     },
     {
       "id": "follow-the-wake",
       "start": 11.541,
       "end": 13.824,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "Track from the tail along the real, white participating-medium wake over the river valley."
+      "action": "From the ground, follow the long white wake back to the small aircraft above. No airborne chase camera.",
+      "groundObserver": true
     },
     {
       "id": "not-smoke-but-ice",
@@ -59,23 +65,26 @@
       "end": 15.781,
       "scene": "identity",
       "phase": null,
-      "action": "Reject the separate soot specimen with a three-dimensional cross; the contrasting ice plates remain white."
+      "action": "Reject the separate soot specimen with a three-dimensional cross; the contrasting ice plates remain white.",
+      "groundObserver": false
     },
     {
       "id": "first-cloud-reveal",
       "start": 15.781,
       "end": 18.196,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "Quick camera push to the jet-made ice cloud; the wake actually thickens rather than only displaying a headline."
+      "action": "Ground-observer sky view retains the visible ice trail at the CLOUD beat. The camera remains below the aircraft, never looking onto its top.",
+      "groundObserver": true
     },
     {
       "id": "airplane-makes-cloud",
       "start": 18.196,
       "end": 21.866,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "Banked upper view connects aircraft, engines, white wake and distant valley below."
+      "action": "An everyday upward-looking view connects the small airplane with the two long white trails; no upper-wing or bird’s-eye view.",
+      "groundObserver": true
     },
     {
       "id": "investigate-the-nozzle",
@@ -83,15 +92,17 @@
       "end": 24.739,
       "scene": "flight",
       "phase": null,
-      "action": "Move to the exhaust nozzle to set up the mechanism explanation."
+      "action": "Move to the exhaust nozzle to set up the mechanism explanation.",
+      "groundObserver": false
     },
     {
       "id": "high-above-river-valley",
       "start": 24.739,
       "end": 28.71,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "High oblique view establishes the river, farms, mountain horizon and cloud layers below flight level."
+      "action": "Look upward from human eye height to establish the airplane is high above the observer, rather than looking down from the airplane onto the valley.",
+      "groundObserver": true
     },
     {
       "id": "freezing-temperature",
@@ -99,7 +110,8 @@
       "end": 32.345,
       "scene": "cold",
       "phase": null,
-      "action": "Physical thermometer column drops; blue ice particles and frost accents illustrate the very cold air."
+      "action": "Physical thermometer column drops; blue ice particles and frost accents illustrate the very cold air.",
+      "groundObserver": false
     },
     {
       "id": "fuel-combustion",
@@ -107,7 +119,8 @@
       "end": 35.042,
       "scene": "engine",
       "phase": null,
-      "action": "Open schematic turbofan reveals compressor, fuel injectors, internal combustion chamber and turbine stages. Tracers heat inside the chamber."
+      "action": "Open schematic turbofan reveals compressor, fuel injectors, internal combustion chamber and turbine stages. Tracers heat inside the chamber.",
+      "groundObserver": false
     },
     {
       "id": "water-in-exhaust",
@@ -115,7 +128,8 @@
       "end": 37.89,
       "scene": "engine",
       "phase": null,
-      "action": "Push toward the rear of the sectioned engine where enlarged water molecules travel out with the exhaust."
+      "action": "Push toward the rear of the sectioned engine where enlarged water molecules travel out with the exhaust.",
+      "groundObserver": false
     },
     {
       "id": "warm-and-cold-mix",
@@ -123,7 +137,8 @@
       "end": 42.696,
       "scene": "micro",
       "phase": "mix",
-      "action": "Warm water-molecule stream and cold surrounding-air stream arrive from opposing sides and interleave."
+      "action": "Warm water-molecule stream and cold surrounding-air stream arrive from opposing sides and interleave.",
+      "groundObserver": false
     },
     {
       "id": "nucleation-and-freezing",
@@ -131,7 +146,8 @@
       "end": 45.965,
       "scene": "micro",
       "phase": "nucleate",
-      "action": "A small liquid droplet nucleates around a particle, then a hexagonal ice plate grows as vapour markers approach."
+      "action": "A small liquid droplet nucleates around a particle, then a hexagonal ice plate grows as vapour markers approach.",
+      "groundObserver": false
     },
     {
       "id": "millions-of-crystals",
@@ -139,7 +155,8 @@
       "end": 48.769,
       "scene": "micro",
       "phase": "stream",
-      "action": "Pull back from a single plate to 240 representative ice particles organized into two engine-stream columns."
+      "action": "Pull back from a single plate to 240 representative ice particles organized into two engine-stream columns.",
+      "groundObserver": false
     },
     {
       "id": "ice-cloud-burst",
@@ -147,47 +164,53 @@
       "end": 50.144,
       "scene": "micro",
       "phase": "burst",
-      "action": "The ice field fills the paired white-stream shape at the BOOM beat; representative count is illustrative, not millions of literal meshes."
+      "action": "The ice field fills the paired white-stream shape at the BOOM beat; representative count is illustrative, not millions of literal meshes.",
+      "groundObserver": false
     },
     {
       "id": "a-trail-appears",
       "start": 50.144,
       "end": 52.995,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "Visible wake grows behind the aircraft from a short condensation gap into a long white trail."
+      "action": "The white wake grows behind a plane seen from the ground. Its bright, long paired lines remain separated from surrounding clouds.",
+      "groundObserver": true
     },
     {
       "id": "contrail-name",
       "start": 52.995,
       "end": 57.799,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "Name the two physical ice trails contrails, then expand the word to condensation trails while tracking the aircraft."
+      "action": "Name the white lines seen from the ground contrails, then condensation trails. The aircraft is a small underside silhouette against deep blue sky.",
+      "groundObserver": true
     },
     {
       "id": "but-wait",
       "start": 57.799,
       "end": 58.839,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "Brief reset on the real white wake, not a blank title card."
+      "action": "Brief reset on the visible white trail from the same grounded observer perspective.",
+      "groundObserver": true
     },
     {
       "id": "short-lived-trail",
       "start": 58.839,
       "end": 62.254,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "A long wake visibly shortens and fades while the aircraft remains intact and moving."
+      "action": "An upward ground view shows the wake shortening and fading without changing the normal aircraft.",
+      "groundObserver": true
     },
     {
       "id": "hours-in-the-sky",
       "start": 62.254,
       "end": 64.668,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "Time-compressed cloud persists while sunlight shifts, the clock advances and wind broadens the wake."
+      "action": "From ground level, the long white wake persists and broadens while a clock indicates compressed hours. No overhead aircraft angle.",
+      "groundObserver": true
     },
     {
       "id": "ambient-moisture",
@@ -195,7 +218,8 @@
       "end": 69.464,
       "scene": "moisture",
       "phase": null,
-      "action": "An ambient-moisture instrument accompanies separate surrounding water molecules and a central ice crystal."
+      "action": "An ambient-moisture instrument accompanies separate surrounding water molecules and a central ice crystal.",
+      "groundObserver": false
     },
     {
       "id": "dry-air-sublimation",
@@ -203,7 +227,8 @@
       "end": 72.846,
       "scene": "micro",
       "phase": "sublimate",
-      "action": "In dry air the plate shrinks while individual water molecules leave directly into gas: sublimation."
+      "action": "In dry air the plate shrinks while individual water molecules leave directly into gas: sublimation.",
+      "groundObserver": false
     },
     {
       "id": "humid-air-deposition",
@@ -211,7 +236,8 @@
       "end": 77.256,
       "scene": "micro",
       "phase": "deposit",
-      "action": "In humid air many water molecules approach the existing crystal; its solid structure survives."
+      "action": "In humid air many water molecules approach the existing crystal; its solid structure survives.",
+      "groundObserver": false
     },
     {
       "id": "ice-crystals-grow",
@@ -219,15 +245,17 @@
       "end": 78.052,
       "scene": "micro",
       "phase": "grow",
-      "action": "The retained hexagonal plate enlarges and its visible lattice grows with it."
+      "action": "The retained hexagonal plate enlarges and its visible lattice grows with it.",
+      "groundObserver": false
     },
     {
       "id": "spreading-contrail-cirrus",
       "start": 78.052,
       "end": 81.171,
-      "scene": "flight",
+      "scene": "groundSky",
       "phase": null,
-      "action": "Wind shears and spreads a wide, thin contrail cirrus volume across the sky, no rectangular cloud card."
+      "action": "A person looks up as wind spreads the bright white trail into a broad, thin cloud; the camera stays at eye height.",
+      "groundObserver": true
     },
     {
       "id": "look-up-again",
@@ -235,7 +263,8 @@
       "end": 85.868,
       "scene": "lookout",
       "phase": null,
-      "action": "Return to the same pointing observer, river valley and airplane in the sky, now with the scientific context."
+      "action": "Return to the same pointing observer, river valley and airplane in the sky, now with the scientific context.",
+      "groundObserver": false
     },
     {
       "id": "cloud-artist-payoff",
@@ -243,7 +272,8 @@
       "end": 96.31425,
       "scene": "compare",
       "phase": null,
-      "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke."
+      "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke.",
+      "groundObserver": false
     }
   ],
   "clauses": [
@@ -262,8 +292,8 @@
       "end": 5.481,
       "text": "Why is that airplane drawing a giant white line behind it?",
       "shot": "white-line-in-sky",
-      "scene": "flight",
-      "action": "A closer chase shows the complete airliner, its two engine streams and a long trail against cloud banks."
+      "scene": "groundSky",
+      "action": "A person standing at eye height1.65m looks UP at a small passing aircraft. Two bright white engine trails stretch clearly across unobstructed blue sky."
     },
     {
       "index": 2,
@@ -298,8 +328,8 @@
       "end": 11.929,
       "text": "Well…",
       "shot": "follow-the-wake",
-      "scene": "flight",
-      "action": "Track from the tail along the real, white participating-medium wake over the river valley."
+      "scene": "groundSky",
+      "action": "From the ground, follow the long white wake back to the small aircraft above. No airborne chase camera."
     },
     {
       "index": 6,
@@ -307,8 +337,8 @@
       "end": 13.514,
       "text": "here’s the crazy part.",
       "shot": "follow-the-wake",
-      "scene": "flight",
-      "action": "Track from the tail along the real, white participating-medium wake over the river valley."
+      "scene": "groundSky",
+      "action": "From the ground, follow the long white wake back to the small aircraft above. No airborne chase camera."
     },
     {
       "index": 7,
@@ -325,8 +355,8 @@
       "end": 17.034,
       "text": "It’s actually a CLOUD!",
       "shot": "first-cloud-reveal",
-      "scene": "flight",
-      "action": "Quick camera push to the jet-made ice cloud; the wake actually thickens rather than only displaying a headline."
+      "scene": "groundSky",
+      "action": "Ground-observer sky view retains the visible ice trail at the CLOUD beat. The camera remains below the aircraft, never looking onto its top."
     },
     {
       "index": 9,
@@ -334,8 +364,8 @@
       "end": 17.861,
       "text": "Yes!",
       "shot": "first-cloud-reveal",
-      "scene": "flight",
-      "action": "Quick camera push to the jet-made ice cloud; the wake actually thickens rather than only displaying a headline."
+      "scene": "groundSky",
+      "action": "Ground-observer sky view retains the visible ice trail at the CLOUD beat. The camera remains below the aircraft, never looking onto its top."
     },
     {
       "index": 10,
@@ -343,8 +373,8 @@
       "end": 21.482,
       "text": "An airplane can literally create a cloud just by flying!",
       "shot": "airplane-makes-cloud",
-      "scene": "flight",
-      "action": "Banked upper view connects aircraft, engines, white wake and distant valley below."
+      "scene": "groundSky",
+      "action": "An everyday upward-looking view connects the small airplane with the two long white trails; no upper-wing or bird’s-eye view."
     },
     {
       "index": 11,
@@ -370,8 +400,8 @@
       "end": 25.982,
       "text": "High above the ground,",
       "shot": "high-above-river-valley",
-      "scene": "flight",
-      "action": "High oblique view establishes the river, farms, mountain horizon and cloud layers below flight level."
+      "scene": "groundSky",
+      "action": "Look upward from human eye height to establish the airplane is high above the observer, rather than looking down from the airplane onto the valley."
     },
     {
       "index": 14,
@@ -379,8 +409,8 @@
       "end": 28.319,
       "text": "the air is unbelievably cold.",
       "shot": "high-above-river-valley",
-      "scene": "flight",
-      "action": "High oblique view establishes the river, farms, mountain horizon and cloud layers below flight level."
+      "scene": "groundSky",
+      "action": "Look upward from human eye height to establish the airplane is high above the observer, rather than looking down from the airplane onto the valley."
     },
     {
       "index": 15,
@@ -460,8 +490,8 @@
       "end": 52.59,
       "text": "A long white trail appears behind the airplane.",
       "shot": "a-trail-appears",
-      "scene": "flight",
-      "action": "Visible wake grows behind the aircraft from a short condensation gap into a long white trail."
+      "scene": "groundSky",
+      "action": "The white wake grows behind a plane seen from the ground. Its bright, long paired lines remain separated from surrounding clouds."
     },
     {
       "index": 24,
@@ -469,8 +499,8 @@
       "end": 54.797,
       "text": "Scientists call these contrails,",
       "shot": "contrail-name",
-      "scene": "flight",
-      "action": "Name the two physical ice trails contrails, then expand the word to condensation trails while tracking the aircraft."
+      "scene": "groundSky",
+      "action": "Name the white lines seen from the ground contrails, then condensation trails. The aircraft is a small underside silhouette against deep blue sky."
     },
     {
       "index": 25,
@@ -478,8 +508,8 @@
       "end": 57.108,
       "text": "short for condensation trails.",
       "shot": "contrail-name",
-      "scene": "flight",
-      "action": "Name the two physical ice trails contrails, then expand the word to condensation trails while tracking the aircraft."
+      "scene": "groundSky",
+      "action": "Name the white lines seen from the ground contrails, then condensation trails. The aircraft is a small underside silhouette against deep blue sky."
     },
     {
       "index": 26,
@@ -487,8 +517,8 @@
       "end": 58.2936,
       "text": "But wait…",
       "shot": "but-wait",
-      "scene": "flight",
-      "action": "Brief reset on the real white wake, not a blank title card."
+      "scene": "groundSky",
+      "action": "Brief reset on the visible white trail from the same grounded observer perspective."
     },
     {
       "index": 27,
@@ -496,8 +526,8 @@
       "end": 61.8816,
       "text": "Have you noticed that some trails disappear almost immediately,",
       "shot": "short-lived-trail",
-      "scene": "flight",
-      "action": "A long wake visibly shortens and fades while the aircraft remains intact and moving."
+      "scene": "groundSky",
+      "action": "An upward ground view shows the wake shortening and fading without changing the normal aircraft."
     },
     {
       "index": 28,
@@ -505,8 +535,8 @@
       "end": 64.3326,
       "text": "while others stay in the sky for hours?",
       "shot": "hours-in-the-sky",
-      "scene": "flight",
-      "action": "Time-compressed cloud persists while sunlight shifts, the clock advances and wind broadens the wake."
+      "scene": "groundSky",
+      "action": "From ground level, the long white wake persists and broadens while a clock indicates compressed hours. No overhead aircraft angle."
     },
     {
       "index": 29,
@@ -577,8 +607,8 @@
       "end": 80.4956,
       "text": "and spread out into enormous thin clouds.",
       "shot": "spreading-contrail-cirrus",
-      "scene": "flight",
-      "action": "Wind shears and spreads a wide, thin contrail cirrus volume across the sky, no rectangular cloud card."
+      "scene": "groundSky",
+      "action": "A person looks up as wind spreads the bright white trail into a broad, thin cloud; the camera stays at eye height."
     },
     {
       "index": 37,
@@ -634,5 +664,6 @@
       "scene": "compare",
       "action": "Both planes remain on screen for the final 10.45 seconds: dry wake gone, humid wake spreads strongly at the own-cloud line. A dimensional cockpit inset returns to the drawing pilot at91.27s without covering either aircraft/wake, completing the cloud-artist joke."
     }
-  ]
+  ],
+  "viewDirection": "Everyday ground-observer views replace overhead outdoor aircraft shots. Explicit engine inspection inserts remain separate."
 }

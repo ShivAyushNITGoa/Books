@@ -1,3 +1,4 @@
 # Reproducible unmastered intermediate; original takes and mastered FLAC/MP3
-# are intentionally versioned for recovery. Renders stay in Animation/output/.
+# are intentionally versioned for recovery. Large final renders stay in Animation/output/. The small user-requested
+# review03 MP4/poster are intentionally versioned for portable playback.
 assets/narration-mix.wav

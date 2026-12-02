@@ -2,8 +2,8 @@ import * as T from '../../../engine/vendor/three.module.js';
 // One bounded participating medium, not hundreds of competing alpha sprites.
 // Two exhaust streams form behind engines, broaden with age, then merge.
 export function contrail(parent,{length=100,spread=1,strength=1}={}){
- const bounds=new T.Vector3(26,12,length/2),material=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,uniforms:{eye:{value:new T.Vector3()},bounds:{value:bounds},trailLength:{value:length},spread:{value:spread},strength:{value:strength},clock:{value:0},persistence:{value:1},extent:{value:1},wind:{value:0},flatness:{value:.68}},vertexShader:'varying vec3 localPoint;void main(){localPoint=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`
- precision highp float;varying vec3 localPoint;uniform vec3 eye,bounds;uniform float trailLength,spread,strength,clock,persistence,extent,wind,flatness;
+ const bounds=new T.Vector3(26,12,length/2),material=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,uniforms:{eye:{value:new T.Vector3()},bounds:{value:bounds},trailLength:{value:length},spread:{value:spread},strength:{value:strength},clock:{value:0},persistence:{value:1},extent:{value:1},wind:{value:0},flatness:{value:.68},whiteness:{value:.2}},vertexShader:'varying vec3 localPoint;void main(){localPoint=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`
+ precision highp float;varying vec3 localPoint;uniform vec3 eye,bounds;uniform float trailLength,spread,strength,clock,persistence,extent,wind,flatness,whiteness;
  float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
  float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
  void main(){vec3 ray=normalize(localPoint-eye),safe=sign(ray)*max(abs(ray),vec3(.00001));vec3 ta=(-bounds-eye)/safe,tb=(bounds-eye)/safe;vec3 mn=min(ta,tb),mx=max(ta,tb);float enter=max(0.,max(mn.x,max(mn.y,mn.z))),leave=min(mx.x,min(mx.y,mx.z));if(leave<=enter)discard;
@@ -13,7 +13,7 @@ export function contrail(parent,{length=100,spread=1,strength=1}={}){
  float n=noise(p*vec3(.9,1.2,.7)+vec3(0,0,-clock*.26));float detail=noise(p*2.8+vec3(0,clock*.1,0));
  float density=max(0.,1.-r*.65)*(1.-smoothstep(.15,1.25,r))*(.65+n*.6+detail*.13);
  density*=(1.-smoothstep(trailLength*extent-3.,trailLength*extent,z))*smoothstep(0.,3.,z)*(1.-smoothstep(trailLength*.76,trailLength,z))*(1.-smoothstep(.05,1.,age/max(persistence,.015)));
- float absorb=1.-exp(-density*stepSize*strength*1.05);vec3 color=mix(vec3(.52,.70,.79),vec3(1.,.98,.90),clamp(.6+p.y/width*.13+n*.28,0.,1.));rgb+=(1.-alpha)*absorb*color;alpha+=(1.-alpha)*absorb;if(alpha>.985)break;}
+ float absorb=1.-exp(-density*stepSize*strength*1.05);vec3 color=mix(vec3(.52,.70,.79),vec3(1.,.98,.90),clamp(.6+p.y/width*.13+n*.28,0.,1.));color=mix(color,vec3(1.,.995,.98),whiteness);rgb+=(1.-alpha)*absorb*color;alpha+=(1.-alpha)*absorb;if(alpha>.985)break;}
  if(alpha<.004)discard;gl_FragColor=vec4(rgb/max(alpha,.001),alpha);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
