@@ -7,6 +7,7 @@ import {makeReasoningScenes} from './story-2d-reasoning.js';
 import {makeLearningScenes} from './story-2d-learning.js';
 import {makeComparisonScenes} from './story-2d-comparisons.js';
 import {makeArtDirection} from './story-2d-art-direction.js';
+import {makeWideDesign} from './story-2d-wide-design.js';
 // A wholly independent 2.5D visual direction. Canvas paths and gradients are
 // drawn on layered planes with parallax; no 3D renderer or image plates are used.
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
@@ -147,7 +148,23 @@ function label(text,x,y,size=13,color=palette.muted,align='left',weight=600){ctx
 function glow(x,y,r,color,opacity=1){ctx.save();ctx.globalAlpha*=opacity;let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();}
 function arrow(x1,y1,x2,y2,color=palette.blue,width=3){const a=Math.atan2(y2-y1,x2-x1),h=11;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5));ctx.lineTo(x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5));ctx.closePath();ctx.fill();}
 function withTransform(x,y,scale,angle,fn){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);fn();ctx.restore();}
-function background(t,shot){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060b17');g.addColorStop(.55,'#101b29');g.addColorStop(1,'#070c14');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);glow(970,170,490,'rgba(78,102,127,.15)');glow(150,510,400,'rgba(70,94,116,.10)');
+// Chapter tint is editorial atmosphere, not a physical temperature or a
+// map of the interior. Blend boundaries so a direct seek and continuous play
+// use the same color without a one-frame flash.
+const atmosphere=[
+ {at:0,rgb:[48,74,100]},{at:63,rgb:[41,86,105]},
+ {at:138,rgb:[98,68,58]},{at:198,rgb:[50,80,102]},
+ {at:271,rgb:[95,70,62]},{at:345,rgb:[70,64,90]},
+ {at:405,rgb:[50,79,95]},{at:458,rgb:[86,69,76]},
+ {at:524,rgb:[58,78,91]}
+];
+function atmosphereAt(t){
+ let index=0;while(index+1<atmosphere.length&&t>=atmosphere[index+1].at-3)index++;
+ if(index===0)return atmosphere[0].rgb;
+ const a=atmosphere[index-1],b=atmosphere[index],u=smooth(b.at-3,b.at+3,t);
+ return a.rgb.map((v,i)=>Math.round(mix(v,b.rgb[i],u)));
+}
+function background(t,shot){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060b17');g.addColorStop(.55,'#101b29');g.addColorStop(1,'#070c14');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const [r,green,b]=atmosphereAt(t);glow(970,170,490,`rgba(${r},${green},${b},.20)`);glow(150,510,400,`rgba(${r},${green},${b},.12)`);
  // Three independently moving painted star planes provide real 2.5D parallax.
  for(let layer=0;layer<3;layer++){ctx.save();let drift=(t*(.6+layer*.8)+shot.variant*7*layer)%W;ctx.translate(-drift*.16,Math.sin(t*.015+layer)*2*layer);for(let i=0;i<95+layer*25;i++){let x=hash(i+layer*941)*1440-70,y=hash(i+layer*313+700)*720,r=(.45+hash(i+layer*99)*1.15)*(1+layer*.22);ctx.globalAlpha=.17+hash(i+110)*.6;ellipse(x,y,r,r,layer===2?'#f2d7b7':'#a7c8da');}ctx.restore();}
 }
@@ -236,7 +253,8 @@ const reasoning=makeReasoningScenes({ctx,palette,PI,TAU,path,ellipse,round,label
 const learning=makeLearningScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,observer,panel});
 const comparisons=makeComparisonScenes({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,traveller,ship,star,observer,clock,panel});
 const artDirection=makeArtDirection({ctx,palette,PI,TAU,path,ellipse,round,label,glow,arrow,ship,traveller,star,clock});
-function sceneDraw(scene,t,u,shot){if(artDirection.draw(scene,t,u,shot)||comparisons.draw(scene,t,u,shot)||learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
+const wideDesign=makeWideDesign({ctx,palette,PI,TAU,hash,path,ellipse,round,label,glow,arrow,ship,traveller,hole,star,observer});
+function sceneDraw(scene,t,u,shot){if(wideDesign.draw(scene,t,u,shot)||artDirection.draw(scene,t,u,shot)||comparisons.draw(scene,t,u,shot)||learning.draw(scene,t,u,shot)||reasoning.draw(scene,t,u,shot)||beatScenes.draw(scene,t,u,shot)||narrative.draw(scene,t,u,shot)||explain.draw(scene,t,u,shot)||clarity.draw(scene,t,u,shot)||details.draw(scene,t,u,shot))return;const v=shot.variant,parallax=[0,-60,60][v]+Math.sin(t*.08)*5;
  switch(scene){
  case 'drift':case 'fall':case 'approach':case 'departure':case 'ship':case 'reveal':case 'shadow':{exterior(scene,t,shot);break;}
  case 'stars':{for(let i=0;i<18;i++)star(160+hash(i)*970,120+hash(i+33)*360,3+hash(i+8)*6,i%4?palette.blue:palette.gold);traveller(370,340,1.6,t,-.12);break;}
@@ -271,7 +289,7 @@ function sceneDraw(scene,t,u,shot){if(artDirection.draw(scene,t,u,shot)||compari
 // Each long beat has two or more angles; opening cuts are especially frequent.
 function shotAt(t,sequence){const duration=sequence.end-sequence.start,limit=sequence.start<63?2.2:4.4;let count=Math.max(1,Math.ceil(duration/limit));let i=Math.min(count-1,Math.floor((t-sequence.start)/duration*count));return {id:`${sequence.index}-${i}`,index:i,count,variant:(sequence.index+i)%3,progress:clamp(((t-sequence.start)/duration*count)-i,0,1)};}
 function chapter(t){return t<63?'01 / THE APPROACH':t<138?'02 / LIGHT & GAS':t<198?'03 / THE HORIZON':t<271?'04 / TWO PERSPECTIVES':t<345?'05 / TIDAL FORCES':t<405?'06 / THE UNKNOWN':t<458?'07 / THE FUTURE':t<524?'08 / INFORMATION':'09 / RECAP';}
-function titleCard(sequence,t){ctx.save();let alpha=Math.min(1,(t-sequence.start)*3+.15);ctx.globalAlpha=alpha;ctx.font='700 17px system-ui,sans-serif';const titleWidth=ctx.measureText(sequence.title).width;ctx.font='650 11px system-ui,sans-serif';const noteWidth=ctx.measureText(sequence.note).width;round(42,38,Math.min(800,32+Math.max(titleWidth,noteWidth)),69,3,'rgba(4,11,19,.76)');label(sequence.title,58,65,17,palette.cream,'left',700);label(sequence.note,58,89,11,palette.muted,'left',650);ctx.restore();}
+function titleCard(sequence,t){ctx.save();let alpha=Math.min(1,(t-sequence.start)*3+.15);ctx.globalAlpha=alpha;ctx.font='700 17px system-ui,sans-serif';const titleWidth=ctx.measureText(sequence.title).width;ctx.font='650 11px system-ui,sans-serif';const noteWidth=ctx.measureText(sequence.note).width;round(42,38,Math.min(800,32+Math.max(titleWidth,noteWidth)),69,4,'rgba(4,11,19,.84)');round(42,38,3,69,1,palette.gold);label(sequence.title,58,65,17,palette.cream,'left',700);label(sequence.note,58,89,11,palette.muted,'left',650);ctx.restore();}
 function caption(t){if(!captionsOn)return;let c=captions.find(c=>t>=c.start&&t<c.end);if(!c)return;ctx.save();ctx.font='600 27px system-ui,sans-serif';let lines=[''];for(const word of c.text.split(/\s+/)){let i=lines.length-1,n=(lines[i]+' '+word).trim();if(ctx.measureText(n).width>940&&lines[i])lines.push(word);else lines[i]=n;}let w=Math.min(1000,Math.max(...lines.map(l=>ctx.measureText(l).width))+36),h=lines.length*35+18,y=H-h-40;round((W-w)/2,y,w,h,3,'rgba(3,8,14,.90)');lines.forEach((l,i)=>label(l,640,y+30+i*35,27,'#fff','center',600));ctx.restore();}
 function describe(t){t=clamp(t,0,DURATION);const sequence=sequences.find(s=>t>=s.start&&t<s.end)||sequences.at(-1);const shot=shotAt(Math.min(t,sequence.end-1e-8),sequence);return {time:t,scene:sequence.scene,sequence:sequence.index,shot:shot.id,variant:shot.variant,note:sequence.note};}
 function draw(t){t=clamp(t,0,DURATION);let sequence=sequences.find(s=>t>=s.start&&t<s.end)||sequences.at(-1),u=clamp((t-sequence.start)/(sequence.end-sequence.start),0,1),shot=shotAt(Math.min(t,sequence.end-1e-8),sequence);
@@ -281,7 +299,7 @@ function draw(t){t=clamp(t,0,DURATION);let sequence=sequences.find(s=>t>=s.start
  // deliberate hard cut in framing, not a reset of scene time.
  ctx.save();let pan=[-28,42,-38][shot.variant],zoom=[1.00,1.10,.92][shot.variant]+.008*shot.progress;ctx.translate(W/2+pan,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);sceneDraw(sequence.scene,t,u,shot);ctx.restore();
  ctx.save();let vignette=ctx.createRadialGradient(640,320,180,640,320,790);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);ctx.restore();
- titleCard(sequence,t);label(chapter(t),48,678,12,'rgba(204,220,219,.65)','left',600);caption(t);
+ titleCard(sequence,t);label(chapter(t),1230,59,12,'rgba(204,220,219,.72)','right',600);caption(t);
  seek.value=t;timeEl.textContent=`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')} / 9:41`;
  window.story2dState={time:t,scene:sequence.scene,sequence:sequence.index,shot:shot.id,variant:shot.variant,note:sequence.note,caption:captionsOn?(captions.find(c=>t>=c.start&&t<c.end)?.text||null):null};return window.story2dState;
 }
@@ -292,4 +310,4 @@ seek.oninput=()=>{audio.currentTime=Number(seek.value);draw(Number(seek.value));
 captionButton.onclick=()=>{captionsOn=!captionsOn;captionButton.textContent=`Captions: ${captionsOn?'on':'off'}`;captionButton.setAttribute('aria-pressed',String(captionsOn));draw(Number(seek.value));};
 scoreButton.onclick=async()=>{let t=audio.currentTime,wasPlaying=!audio.paused;audio.pause();scoreOn=!scoreOn;scoreButton.textContent=`Score: ${scoreOn?'on':'off'}`;scoreButton.setAttribute('aria-pressed',String(scoreOn));audio.src=scoreOn?'./exports/black-hole-voice-score.mp3?v=2d01':'./exports/narration-full.mp3?v=2d01';audio.currentTime=t;if(wasPlaying)try{await audio.play();}catch(e){console.error('Playback failed',e);}else draw(t);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});
-window.story2dHorizonModel=horizonModel;window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);
+window.story2dAtmosphere=atmosphereAt;window.story2dHorizonModel=horizonModel;window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);

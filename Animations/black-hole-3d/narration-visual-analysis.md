@@ -147,3 +147,21 @@ These designs were visually inspected at representative still times and checked 
 - **Singularity and quantum theory:** the classical singularity is not an observed object; quantum-gravity behavior is unknown. The montage does not establish an interior view or an unlimited future view.
 - **Information and evaporation:** the toy object and colored particles are symbols, not a quantum state, a Hawking-pair mechanism, a computed spectrum or proof of information recovery. Evaporation rate and endpoint are not modeled; the scientific status of the paradox should be reviewed rather than reduced to a settled slogan.
 - **Timing and wording:** captions and edit points are approximate and must be compared to the audio by a human. Some narration uses jokes or simplified absolutes; scientific and editorial approval remains outstanding. No finished black-hole video should be rendered until the user authorizes it.
+
+
+## Whole-story graphic-design pass
+
+This pass extends the open-layout visual system beyond the previously redesigned lensing, horizon, tides and Hawking sequences. It retains the complete provisional narration clock and prior pedagogical models while updating the following scenes. The chapter tint is an editorial atmospheric cue, not a temperature or physical map. Titles, captions and chapter identification remain separate; the chapter marker is now above the caption-safe area.
+
+| Approximate draft cue | Visual explanation | Limits |
+|---|---|---|
+| 13.30–18.48 and 570.75–575.47 | A matching spacecraft, outbound arrow and black-hole silhouette establish the opening and closing choice. | Explicitly a counterfactual exterior choice, not escape from inside a horizon or a continuation of the world-track path. |
+| 32–43 and 114.21–122.89 | A star orbit and shaped grid relate darkness to its gravitational surroundings; a highlighted gas parcel and trail show inward motion. | Orbit, grid, light, gas movement and disk are stylized, not measured or computed. |
+| 210.17–222.35 | Position marks show apparent slowing; an in-flight signal and two aligned timelines show emission versus widening arrival intervals; wave spacing distinguishes longer received wavelength and a fading image. | Distant reception is an authored example, not a universal clock-rate or redshift calculation. The rows have separately aligned zero points and a common illustrative time scale; particles use the same illustrative schedule. |
+| 314.79–333.96 | Side-by-side conditional tidal examples maintain shared horizon markers and moving figures as emphasis switches from smaller to supermassive. | Non-rotating, not to scale; stretching is exaggerated and danger depends on circumstances. |
+| 362.28–369.10 and 384.66–393.28 | A contracting classical limit and staged questions distinguish a mathematical breakdown from known interior structure. | Neither an observed interior nor an answer to quantum gravity. |
+| 258.40–265.53 and 424.86–448.97 | Light en route and a later signal contrast what might reach the traveller in time. | Conditional schematic, not calculated causal trajectories or a blanket statement about all future events. |
+| 457.79–466.26 and 499.14–502.82 | A symbolic falling state, black hole and radiation form an unresolved information question. | Not evidence of a specific recovery mechanism or an evaporation endpoint. |
+| 554.82–562.58 | A stellar-orbit indicator and radio-array diagram distinguish gravitational evidence from shadow reconstruction, with the shadow differentiated from the horizon. | Symbolic visualizations, not telescope data or measured orbits. |
+
+Representative stills were inspected across all nine chapters; automated checks exercise 14 new dispatches and labels, 14 in-shot frame pairs, chapter-tint continuity and signal-mark ordering, in addition to the full player regression. Animation/frame differences do not prove that a scene is understandable or physically accurate. The first ten clips' caption text and all cue timings remain provisional; human listening, creative and scientific review are still required. No video was rendered.
