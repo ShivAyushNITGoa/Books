@@ -151,12 +151,12 @@ The report describes a three-cell battery with a nominal voltage of 11.1~V. Its 
 
 The report lists a nominal capacity of 5200~mAh and a 15~A burst figure, both explicitly unconfirmed. A burst rating is not a continuous-current rating. The report also gives 12.6~V as the fully charged pack voltage while its initial-tuning example uses 4.1~V per cell, equivalent to 12.3~V for three cells. Chemistry and cell limits must be established from the pack documentation before setting charge or failsafe values. Motor voltage-compensation parameters and battery failsafe settings serve different purposes \cite{batteryfailsafe}.
 
-The reported connections are summarized in Fig.~\ref{fig:architecture}. The diagram is conceptual: connectors, signal grounds, and the receiver supply must be verified against the installed hardware before use.
+The reported connections are summarized in Fig.~\ref{fig:architecture}. The diagram is conceptual: the combined power-module link represents both controller supply and voltage/current sensing, rather than a single power-only conductor. Connectors, signal grounds, distribution topology, and receiver supply must be verified against the installed hardware before use.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{figures/system_architecture.pdf}
-\caption{Conceptual power and signal architecture based on the supplied project report. Actual pinouts, output assignments, and supply connections require verification.}
+\caption{Conceptual system architecture based on the supplied project report. The power-module-to-controller link combines supply and sensing; actual wiring, grounds, outputs, and receiver supply require verification.}
 \label{fig:architecture}
 \end{figure*}
 
@@ -171,7 +171,7 @@ Fig.~\ref{fig:workflow} summarizes the proposed evaluation sequence. The sequenc
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{figures/evaluation_workflow.pdf}
-\caption{Proposed evidence-collection and analysis workflow. Additional flights are conditional on safety and site approval.}
+\caption{Proposed evidence-collection and analysis workflow; these activities are not claimed as completed. Additional flights require safety and site approval.}
 \label{fig:workflow}
 \end{figure*}
 

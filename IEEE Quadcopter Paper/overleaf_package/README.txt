@@ -11,8 +11,9 @@ Prepared 2 December 2026. WORKING DRAFT, NOT READY FOR SUBMISSION.
    standard Quad-X diagram, not the erroneous report diagram. Verify actual
    frame type, motor functions, output assignments and direction props-off.
    reported_aircraft.png is from page 5 of the report: confirm photo ownership,
-   publication permission, and anonymity rules. The Python figure generator
-   is optional; matplotlib is not required to compile the paper.
+   publication permission, and anonymity rules. The vector diagrams are
+   conceptual, not verified wiring. The Python figure generators are optional;
+   matplotlib is not required to compile the paper.
 7. The thrust-to-weight table is an illustrative calculation from a vendor
    listing and reported mass, not experimental data or proof of flight safety.
 8. Follow the target conference's submission and AI-use policies. IEEE requires
