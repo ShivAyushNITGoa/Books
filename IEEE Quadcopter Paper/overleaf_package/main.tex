@@ -29,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-This paper describes the assembly and configuration of a quadcopter based on a Pixhawk flight controller and outlines an approach for evaluating its flight behavior and electrical power consumption. The reported platform uses four brushless motors, electronic speed controllers, a global navigation satellite system receiver, and an ArduPilot-based control system. The proposed evaluation uses onboard flight logs to characterize electrical energy, estimated position-hold dispersion, and vibration. Potential applications include flight-control education and, conditional on additional payload validation, environmental sensing and aerial imaging. Radio failsafe behavior is to be assessed separately through propeller-free bench testing. The project report describes flight testing in stabilization, position-hold, and return-to-launch modes; however, supporting flight logs and independently verified quantitative measurements were not available for this draft. Therefore, aircraft mass, propulsion margin, battery capability, and performance results remain to be verified before submission.
+This paper describes the assembly and configuration of a quadcopter based on a Pixhawk flight controller and outlines an approach for evaluating its flight behavior and electrical power consumption. The reported platform uses four brushless motors, electronic speed controllers, a global navigation satellite system receiver, and an ArduPilot-based control system. The proposed evaluation uses onboard flight logs to characterize electrical energy, estimated position-hold dispersion, and vibration. Potential applications include flight-control education and, conditional on additional payload validation, environmental sensing and aerial imaging. Radio failsafe behavior is to be assessed separately through propeller-free bench testing. A supplied Mission Planner screenshot displays ArduCopter 4.7.1 on a Pixhawk1-identified target in a disarmed state, but does not establish flight performance or current configuration. The project report describes flight testing in stabilization, position-hold, and return-to-launch modes; however, supporting flight logs and independently verified quantitative measurements were not available for this draft. Therefore, aircraft mass, propulsion margin, battery capability, and performance results remain to be verified before submission.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -39,7 +39,7 @@ quadcopter, Pixhawk, ArduPilot, flight testing, energy consumption, position hol
 \section{Introduction}
 Quadcopters are widely used as experimental platforms because they combine vertical takeoff and landing with configurable flight control and sensing. Their operation requires the coordinated control of attitude and position under changing environmental and power conditions. A survey of multirotor position and attitude control is presented in \cite{nascimento}.
 
-The project report describes the assembly and configuration of an X-configuration quadcopter using a Pixhawk flight controller, ArduPilot firmware, and Mission Planner. The report is the primary source for the aircraft description in this draft; its specifications and reported tests have not been independently verified. The supplied project report describes mechanical assembly, electrical wiring, sensor calibration, radio configuration, and preliminary flight testing. However, it does not provide the raw logs and verified measurements needed to substantiate quantitative performance or payload claims.
+The project report describes the assembly and configuration of an X-configuration quadcopter using a Pixhawk flight controller, ArduPilot firmware, and Mission Planner. The report and project presentation are the primary sources for the aircraft description; supplied Mission Planner screenshots provide limited corroboration of software status. Specifications, identity linkage, and reported flight tests have not been independently verified. The supplied project report describes mechanical assembly, electrical wiring, sensor calibration, radio configuration, and preliminary flight testing. However, it does not provide the raw logs and verified measurements needed to substantiate quantitative performance or payload claims.
 
 The contribution of this draft is a documented platform description and a proposed, reproducible evaluation protocol for this specific aircraft. The planned measurements are electrical power and energy, estimated position-hold dispersion, vibration, and propeller-free bench verification of radio failsafe behavior. This is a design-and-methods draft, not an experimental performance claim; its suitability for a particular conference depends on the venue and on the eventual evidence. Assembly of a Pixhawk-based quadcopter alone is not claimed as a novel contribution: a previous study has already described an F450 and Pixhawk 2.4.8 platform for atmospheric-physics education \cite{suparta}.
 
@@ -50,7 +50,7 @@ These studies motivate a measurement-based evaluation, but their results should 
 
 \section{System Description}
 \subsection{Airframe and Propulsion}
-The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs) rated at 35~A, and 1045 propellers. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. The exact manufacturer and operating limits of each part require verification.
+The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs), and 1045 propellers. The report and presentation overview list 35~A ESCs, while presentation slide 12 states 30~A; the installed ESC rating and model remain unverified. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. The exact manufacturer and operating limits of each part require verification.
 
 
 Fig.~\ref{fig:aircraft} reproduces the top-view photograph supplied in the project report; it is not evidence of correct motor wiring or rotation. The motor numbering in the supplied report may be incorrect and is not used as the reference. Instead, Fig.~\ref{fig:motors} and Table~\ref{tab:motororder} show the standard ArduPilot Quad-X layout \cite{motorlayout}. This is the expected configuration only if the installed firmware uses the standard Quad-X frame and matching motor-function assignments; other Quad-X variants can use different mappings. The installed configuration has not been verified.
@@ -102,9 +102,9 @@ Motor numbers are flight-controller motor functions, not necessarily physical ou
 \hline
 Frame & Quadcopter, X configuration \\
 Flight controller & Pixhawk 2.4.8 \\
-Firmware & ArduCopter 4.7.1 claimed; unverified \\
+Firmware & Screenshot displays ArduCopter 4.7.1; current build unverified \\
 Motors & Four A2212/13T, 1000~KV \\
-ESCs & Four 35~A ESCs; model unverified \\
+ESCs & Four; 30~A vs. 35~A reported; verify \\
 Propellers & 1045, 10~in diameter and 4.5~in pitch \\
 Battery & 3S pack; chemistry and rating unverified \\
 Radio & FlySky FS-i6S and FS-iA10B \\
@@ -113,7 +113,7 @@ Navigation & M8N global navigation satellite system and compass \\
 \end{tabular}
 \end{table}
 
-The report lists an aircraft mass of approximately 2.5~kg without payload, but its appendix also refers to an alternative 5~kg figure. The reported firmware version and its compatibility with the actual board remain unverified; board identity, installed firmware and build features must be checked from the controller and saved parameter or version records. ArduPilot notes that resource-limited boards can have reduced builds or logging limitations \cite{firmwarelimits}. The report's stated payload capacity of 1--1.5~kg is not supported by measured propulsion data. These values are not treated as verified results. The all-up mass must be measured with the intended battery and installed equipment before the aircraft's thrust margin can be assessed.
+The report lists an aircraft mass of approximately 2.5~kg without payload, but its appendix also refers to an alternative 5~kg figure. A supplied Mission Planner screenshot displays ArduCopter V4.7.1 (build identifier dbe79216) on a target identified as Pixhawk1. This is evidence of the displayed version at the captured session, not independent confirmation of the physical board revision, present installation, or enabled features. Board identity, current installed firmware and build features must be checked from the controller and saved parameter or version records. ArduPilot notes that resource-limited boards can have reduced builds or logging limitations \cite{firmwarelimits}. The report's stated payload capacity of 1--1.5~kg is not supported by measured propulsion data. These values are not treated as verified results. The all-up mass must be measured with the intended battery and installed equipment before the aircraft's thrust margin can be assessed.
 
 
 \subsection{Preliminary Thrust Feasibility}
@@ -240,6 +240,16 @@ Thrust & Guarded stand data, voltage, current, force and temperature \\
 \section{Preliminary Observations and Results}
 The supplied project report states that the aircraft was assembled and flown and that Stabilize, Loiter, and RTL were tested. The underlying logs, parameter export, and independent measurements were not supplied for this draft. Consequently, the reported tests are treated as unverified claims, not as measured outcomes or proof of failsafe success, payload capacity, or airworthiness.
 
+
+A user-supplied Mission Planner capture (Fig.~\ref{fig:groundstation}) shows Mission Planner 1.3.83 and an ArduCopter V4.7.1 Pixhawk1-identified target. At the captured instant the display reads \textit{Disarmed}, \textit{Safe}, \textit{Not Ready to Arm}, and \textit{GPS: No Fix}, with a hardware safety-switch pre-arm message. A separate supplied message view includes historical \textit{RC not found} and \textit{Frame: QUAD/X} lines; the screenshot alone does not establish whether those messages describe the current state or verify actual motor outputs. The displayed zero battery reading cannot establish pack voltage, capacity, or power consumption. No flight or battery-performance result can be inferred from these screens.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/mission_planner_status.png}
+\caption{Cropped user-supplied Mission Planner status capture, showing a disarmed, not-ready state with no GPS fix. The map and device identifier were removed; the screenshot does not establish flight performance. Confirm permission to reproduce the interface.}
+\label{fig:groundstation}
+\end{figure}
+
 \begin{table}[htbp]
 \caption{Results Requiring Experimental Evidence}
 \label{tab:results}
@@ -286,7 +296,7 @@ Failsafe status / anomalies & [Not verified] \\
 
 
 \section{Discussion}
-The reported platform is suitable for studying the integration of flight-control hardware, propulsion, navigation, and ground-station software. Nevertheless, the current evidence is insufficient to quantify its flight performance or demonstrate safe payload capacity. In particular, the conflicting mass values and unverified battery discharge rating must be resolved before any further flight or payload assessment.
+The reported platform is suitable for studying the integration of flight-control hardware, propulsion, navigation, and ground-station software. Nevertheless, the current evidence is insufficient to quantify its flight performance or demonstrate safe payload capacity. In particular, the conflicting mass and ESC ratings and unverified battery discharge rating must be resolved before any further flight or payload assessment. The displayed pre-arm warning and GPS status indicate the captured state only and must be investigated afresh before operation; checks must not be bypassed.
 
 Position-hold dispersion derived from the onboard navigation estimate is affected by sensor and estimator errors. Likewise, electrical energy estimates depend on calibrated voltage and current measurements. Results from a limited number of flights would apply only to the tested aircraft and conditions; they would not establish general reliability or comparative superiority.
 

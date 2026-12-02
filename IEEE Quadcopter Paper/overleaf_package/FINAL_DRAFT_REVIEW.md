@@ -1,21 +1,30 @@
 # Final-draft review and submission checklist
 
 Status: **editorially revised design-and-methods draft, not submission-ready**.
-Review date: 2 December 2026. Main manuscript: `main.tex`.
+Review date: 2 December 2026; updated with supplied screenshots and presentation. Main manuscript: `main.tex`.
 
 ## Scope and evidence audit
 
-- The supplied `Drone_Project_Report (1).pdf` is the source for the platform
-  description and reported flight modes. Its reported tests are not treated as
+- The supplied `Drone_Project_Report (1).pdf` and `Drone_Project_Presentation
+  (3) (3).pdf` are sources for the platform description and reported flight
+  modes. The user also supplied seven Mission Planner screenshots. Its reported tests are not treated as
   independently verified results. The separately supplied component-list PDF
   was empty, so it cannot corroborate specifications.
 - The paper's title now says *proposed evaluation*: no flight dataset,
   calibration records, independent position reference, measured thrust or
   measured battery performance were provided. No measurements have been
   invented. A proposed method is not a completed experiment.
-- The report claims a Pixhawk 2.4.8 and ArduCopter 4.7.1; actual board ID,
-  flash size, installed firmware, build features, calibration and parameter
-  export must be checked. Do not change firmware based only on this paper.
+- Mission Planner screenshot image-4.png has a DISCONNECT control and its
+  title displays ArduCopter V4.7.1 (dbe79216) on Pixhawk1; this supports the
+  displayed version for that captured session. It does not verify current
+  firmware, physical board revision, calibration or build features. The
+  screenshot shows disarmed, not ready, a safety-switch pre-arm warning and
+  GPS: No Fix. Image-1.png includes historical QUAD/X and RC-not-found
+  messages, but the current state and motor assignments require confirmation.
+  Images 2 and 3 show a disconnected interface. Do not change firmware based
+  only on these screenshots.
+- The presentation overview lists 35 A ESCs, but its slide 12 lists 30 A;
+  verify the installed ESC labels and ratings.
 - The 2.5 kg mass, 1–1.5 kg payload and battery data are report claims. The
   appendix also mentions a conflicting mass. No payload capacity is proven.
   The thrust-to-weight table uses a vendor value as a **hypothetical**, not as
@@ -28,7 +37,9 @@ Review date: 2 December 2026. Main manuscript: `main.tex`.
 - The system block diagram is conceptual; the power-module connection
   combines supply and monitoring signals for visual clarity and is not a
   pinout. The original photo is from report page 5, with publication rights,
-  attribution and aircraft identity to be confirmed by the authors.
+  attribution and aircraft identity to be confirmed by the authors. The
+  Mission Planner screenshot is cropped from user-supplied image-4.png; the
+  map and device identifier were removed. Confirm interface/image rights.
 - The methodology distinguishes onboard-estimated position dispersion from
   absolute accuracy, electrical energy from propulsive efficiency, and a
   propeller-free failsafe check from airborne recovery. GPS/RTL capability,
@@ -39,8 +50,9 @@ Review date: 2 December 2026. Main manuscript: `main.tex`.
 
 ## Required before submitting
 
-1. Insert authors, affiliations, funding and conference-specific information;
-   follow any anonymous-review requirements and page limits.
+1. Confirm authorship and author order, affiliations, funding and conference
+   details; the presentation lists project members, but that alone does not
+   establish the paper's authorship. Follow anonymous-review rules and limits.
 2. Identify the intended venue and confirm that it accepts design/methods
    papers; if it requires experimental results, obtain genuine data and replace
    the results placeholders and missing-data tables. Do not submit placeholders.
@@ -52,7 +64,8 @@ Review date: 2 December 2026. Main manuscript: `main.tex`.
    independent references where absolute accuracy is claimed. State how
    intervals and exclusions are selected and report independent flight counts.
 5. Confirm ownership, identity, attribution and reproduction permission for
-   `figures/reported_aircraft.png`, or remove/replace the photograph. Check
+   `figures/reported_aircraft.png` and `figures/mission_planner_status.png`,
+   or remove/replace the images. Check
    sources and any publication rights for all figures and references.
 6. Verify current site rules, airspace, registration, pilot and institutional
    authorization, and complete a documented safety assessment before any new
