@@ -14,6 +14,11 @@ import {makeFinalDesign} from './story-2d-final-design.js';
 // Visuals are illustrations and the unreviewed narration clock is unchanged.
 const DURATION=581.427854, W=1280, H=720;
 const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d');
+// The interactive preview defaults to 1280×720; the export mode draws every
+// vector and label natively into a 2560×1440 backing store, not an upscaled
+// 720p capture. All story coordinates remain in the original 1280×720 space.
+const renderScale=new URLSearchParams(location.search).get('quality')==='2k'?2:1;
+canvas.width=W*renderScale;canvas.height=H*renderScale;
 const audio=new Audio('./exports/black-hole-voice-score-sfx.mp3?v=sfx01');audio.preload='metadata';
 const play=document.querySelector('#play'),seek=document.querySelector('#seek'),timeEl=document.querySelector('#time'),captionButton=document.querySelector('#captions'),scoreButton=document.querySelector('#score'),sfxButton=document.querySelector('#sfx');
 const captions=(await fetch('./caption-draft.json').then(r=>{if(!r.ok)throw Error('Cannot load caption draft');return r.json();})).cues;
@@ -165,9 +170,22 @@ function atmosphereAt(t){
  const a=atmosphere[index-1],b=atmosphere[index],u=smooth(b.at-3,b.at+3,t);
  return a.rgb.map((v,i)=>Math.round(mix(v,b.rgb[i],u)));
 }
+// The star planes are static vector artwork rendered once at the chosen native
+// resolution. Their independent absolute-time offsets are still evaluated on
+// every frame; caching avoids repainting hundreds of identical dots per frame.
+const starPlanes=[];
+function starPlane(layer){
+ if(starPlanes[layer])return starPlanes[layer];
+ const c=document.createElement('canvas');c.width=1440*renderScale;c.height=720*renderScale;
+ const g=c.getContext('2d');g.scale(renderScale,renderScale);g.translate(70,0);
+ for(let i=0;i<95+layer*25;i++){
+  const x=hash(i+layer*941)*1440-70,y=hash(i+layer*313+700)*720,r=(.45+hash(i+layer*99)*1.15)*(1+layer*.22);
+  g.globalAlpha=.17+hash(i+110)*.6;g.beginPath();g.ellipse(x,y,r,r,0,0,TAU);g.fillStyle=layer===2?'#f2d7b7':'#a7c8da';g.fill();
+ }
+ starPlanes[layer]=c;return c;
+}
 function background(t,shot){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060b17');g.addColorStop(.55,'#101b29');g.addColorStop(1,'#070c14');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const [r,green,b]=atmosphereAt(t);glow(970,170,490,`rgba(${r},${green},${b},.20)`);glow(150,510,400,`rgba(${r},${green},${b},.12)`);
- // Three independently moving painted star planes provide real 2.5D parallax.
- for(let layer=0;layer<3;layer++){ctx.save();let drift=(t*(.6+layer*.8))%W;ctx.translate(-drift*.16,Math.sin(t*.015+layer)*2*layer);for(let i=0;i<95+layer*25;i++){let x=hash(i+layer*941)*1440-70,y=hash(i+layer*313+700)*720,r=(.45+hash(i+layer*99)*1.15)*(1+layer*.22);ctx.globalAlpha=.17+hash(i+110)*.6;ellipse(x,y,r,r,layer===2?'#f2d7b7':'#a7c8da');}ctx.restore();}
+ for(let layer=0;layer<3;layer++){ctx.save();let drift=(t*(.6+layer*.8))%W;ctx.translate(-drift*.16,Math.sin(t*.015+layer)*2*layer);ctx.drawImage(starPlane(layer),-70,0,1440,720);ctx.restore();}
 }
 function hole(x,y,s,t,{disk=true}={}){withTransform(x,y,s,0,()=>{
  if(disk){glow(0,0,250,'rgba(238,122,63,.17)');
@@ -303,10 +321,23 @@ function cameraAt(t,scene,shot){
 }
 function chapter(t){return t<63?'01 / THE APPROACH':t<138?'02 / LIGHT & GAS':t<198?'03 / THE HORIZON':t<271?'04 / TWO PERSPECTIVES':t<345?'05 / TIDAL FORCES':t<405?'06 / THE UNKNOWN':t<458?'07 / THE FUTURE':t<524?'08 / INFORMATION':'09 / RECAP';}
 function titleCard(sequence,t){ctx.save();let alpha=Math.min(1,(t-sequence.start)*3+.15);ctx.globalAlpha=alpha;ctx.font='700 17px system-ui,sans-serif';const titleWidth=ctx.measureText(sequence.title).width;ctx.font='650 11px system-ui,sans-serif';const noteWidth=ctx.measureText(sequence.note).width;round(42,38,Math.min(800,32+Math.max(titleWidth,noteWidth)),69,4,'rgba(4,11,19,.84)');round(42,38,3,69,1,palette.gold);label(sequence.title,58,65,17,palette.cream,'left',700);label(sequence.note,58,89,11,palette.muted,'left',650);ctx.restore();}
-function caption(t){if(!captionsOn)return;let c=captions.find(c=>t>=c.start&&t<c.end);if(!c)return;ctx.save();ctx.font='600 27px system-ui,sans-serif';let lines=[''];for(const word of c.text.split(/\s+/)){let i=lines.length-1,n=(lines[i]+' '+word).trim();if(ctx.measureText(n).width>940&&lines[i])lines.push(word);else lines[i]=n;}let w=Math.min(1000,Math.max(...lines.map(l=>ctx.measureText(l).width))+36),h=lines.length*35+18,y=H-h-40;round((W-w)/2,y,w,h,3,'rgba(3,8,14,.90)');lines.forEach((l,i)=>label(l,640,y+30+i*35,27,'#fff','center',600));ctx.restore();}
+// Balance two-line captions without rewriting the provisional text. This
+// improves readability in both preview and native-resolution export.
+function captionLines(text,maxWidth=940){
+ const words=text.trim().split(/\s+/),whole=words.join(' ');
+ if(ctx.measureText(whole).width<=maxWidth)return [whole];
+ let best=null;
+ for(let i=1;i<words.length;i++){
+  const a=words.slice(0,i).join(' '),b=words.slice(i).join(' '),wa=ctx.measureText(a).width,wb=ctx.measureText(b).width;
+  if(wa<=maxWidth&&wb<=maxWidth){const cost=Math.abs(wa-wb);if(!best||cost<best.cost)best={lines:[a,b],cost};}
+ }
+ if(best)return best.lines;
+ const lines=[''];for(const word of words){const i=lines.length-1,next=(lines[i]+' '+word).trim();if(ctx.measureText(next).width>maxWidth&&lines[i])lines.push(word);else lines[i]=next;}return lines;
+}
+function caption(t){if(!captionsOn)return;let c=captions.find(c=>t>=c.start&&t<c.end);if(!c)return;ctx.save();ctx.font='600 27px system-ui,sans-serif';let lines=captionLines(c.text);let w=Math.min(1000,Math.max(...lines.map(l=>ctx.measureText(l).width))+36),h=lines.length*35+18,y=H-h-40;round((W-w)/2,y,w,h,3,'rgba(3,8,14,.90)');lines.forEach((l,i)=>label(l,640,y+30+i*35,27,'#fff','center',600));ctx.restore();}
 function describe(t){t=clamp(t,0,DURATION);const sequence=sequences.find(s=>t>=s.start&&t<s.end)||sequences.at(-1);const shot=shotAt(Math.min(t,sequence.end-1e-8),sequence);return {time:t,scene:sequence.scene,sequence:sequence.index,shot:shot.id,variant:shot.variant,note:sequence.note};}
 function draw(t){t=clamp(t,0,DURATION);let sequence=sequences.find(s=>t>=s.start&&t<s.end)||sequences.at(-1),u=clamp((t-sequence.start)/(sequence.end-sequence.start),0,1),shot=shotAt(Math.min(t,sequence.end-1e-8),sequence);
- ctx.clearRect(0,0,W,H);background(t,shot);
+ ctx.setTransform(renderScale,0,0,renderScale,0,0);ctx.clearRect(0,0,W,H);background(t,shot);
  // Multiplane camera: a small deterministic pan/dolly on the foreground plane;
  // the background planes have their own slower time offsets. Cinematic shots
  // can cut; educational diagrams hold a stable time-driven frame.
@@ -339,4 +370,4 @@ async function changeSound(){
 scoreButton.onclick=()=>{scoreOn=!scoreOn;scoreButton.textContent=`Score: ${scoreOn?'on':'off'}`;scoreButton.setAttribute('aria-pressed',String(scoreOn));void changeSound();};
 sfxButton.onclick=()=>{sfxOn=!sfxOn;sfxButton.textContent=`SFX: ${sfxOn?'on':'off'}`;sfxButton.setAttribute('aria-pressed',String(sfxOn));void changeSound();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});
-window.story2dCamera=t=>{const d=describe(t),s=sequences[d.sequence];return cameraAt(t,s.scene,shotAt(Math.min(t,s.end-1e-8),s));};window.story2dExteriorHoleVisible=exteriorHoleVisible;window.story2dAtmosphere=atmosphereAt;window.story2dHorizonModel=horizonModel;window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);
+window.story2dRenderScale=renderScale;window.story2dCaptionLines=text=>{ctx.save();ctx.font='600 27px system-ui,sans-serif';const lines=captionLines(text),widths=lines.map(line=>ctx.measureText(line).width);ctx.restore();return {lines,widths};};window.story2dCamera=t=>{const d=describe(t),s=sequences[d.sequence];return cameraAt(t,s.scene,shotAt(Math.min(t,s.end-1e-8),s));};window.story2dExteriorHoleVisible=exteriorHoleVisible;window.story2dAtmosphere=atmosphereAt;window.story2dHorizonModel=horizonModel;window.story2dWorld=worldAt;window.story2dDescribe=describe;window.story2dSequences=sequences;window.story2dAudio=audio;window.story2dDraw=draw;window.story2dCapture=t=>{draw(t);return canvas.toDataURL('image/jpeg',.9);};window.story2dCaptions=captions;window.story2dReady=true;draw(0);
