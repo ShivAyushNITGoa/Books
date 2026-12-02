@@ -1,0 +1,291 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% Remove the preceding line if a funding footnote is not required.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+
+% Expanded package; figures are in the figures directory.
+% WORKING DRAFT: Replace every bracketed placeholder and verify all claims.
+% Experimental results have not been supplied and must not be invented.
+% Follow the target conference's authorship, anonymity, and AI-use policies.
+
+\begin{document}
+
+\title{Design and Preliminary Characterization of a Pixhawk-Based Quadcopter}
+
+% Replace the author block with the actual authors and affiliations.
+% For double-anonymous review, follow the conference's instructions.
+\author{\IEEEauthorblockN{[Author Name]}
+\IEEEauthorblockA{\textit{[Department]} \\
+\textit{[Institution]} \\
+[City, Country] \\
+[Email or ORCID]}}
+
+\maketitle
+
+\begin{abstract}
+This paper describes the assembly and configuration of a quadcopter based on a Pixhawk flight controller and outlines an approach for evaluating its flight behavior and electrical power consumption. The reported platform uses four brushless motors, electronic speed controllers, a global navigation satellite system receiver, and an ArduPilot-based control system. The proposed evaluation uses onboard flight logs to characterize electrical energy, estimated position-hold dispersion, and vibration. Radio failsafe behavior is to be assessed separately through propeller-free bench testing. The project report describes flight testing in stabilization, position-hold, and return-to-launch modes; however, supporting flight logs and independently verified quantitative measurements were not available for this draft. Therefore, aircraft mass, propulsion margin, battery capability, and performance results remain to be verified before submission.
+\end{abstract}
+
+\begin{IEEEkeywords}
+quadcopter, Pixhawk, ArduPilot, flight testing, energy consumption, position hold, failsafe
+\end{IEEEkeywords}
+
+\section{Introduction}
+Quadcopters are widely used as experimental platforms because they combine vertical takeoff and landing with configurable flight control and sensing. Their operation requires the coordinated control of attitude and position under changing environmental and power conditions. A survey of multirotor position and attitude control is presented in \cite{nascimento}.
+
+The present project concerns the assembly and configuration of an X-configuration quadcopter using a Pixhawk flight controller, ArduPilot firmware, and Mission Planner. The supplied project report describes mechanical assembly, electrical wiring, sensor calibration, radio configuration, and preliminary flight testing. However, it does not provide the raw logs and verified measurements needed to substantiate quantitative performance or payload claims.
+
+The proposed contribution is a reproducible characterization of this specific aircraft, subject to the availability of verified experimental data. The planned measurements include electrical power, estimated position-hold dispersion, vibration, and propeller-free bench verification of radio failsafe behavior. Assembly of a Pixhawk-based quadcopter alone is not claimed as a novel contribution: a previous study has already described an F450 and Pixhawk 2.4.8 platform for atmospheric-physics education \cite{suparta}.
+
+\section{Related Work}
+Multirotor control research covers both classical and advanced approaches to position and attitude regulation \cite{nascimento}. Suparta \cite{suparta} described a Pixhawk-based quadcopter with atmospheric sensing for educational use. Experimental characterization of power consumption has also been used to compare physical quadcopter configurations \cite{wozniak}. Chang \textit{et al.} combined propulsion experiments, simulation, and flight testing for a variable-pitch quadrotor \cite{chang}; that architecture is different from the fixed-pitch aircraft considered here.
+
+These studies motivate a measurement-based evaluation, but their results should not be directly attributed to this aircraft. Differences in mass, propulsion, sensors, controller settings, and test conditions must be considered when comparing results.
+
+\section{System Description}
+\subsection{Airframe and Propulsion}
+The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs) rated at 35~A, and 1045 propellers. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. The exact manufacturer and operating limits of each part require verification.
+
+
+Fig.~\ref{fig:aircraft} reproduces the top-view photograph supplied in the project report. Fig.~\ref{fig:motors} depicts the standard ArduPilot Quad-X layout \cite{motorlayout}; its application to this aircraft depends on the selected frame and output assignments. Motor-test letters indicate test order and are not the same as motor output numbers.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\columnwidth]{figures/reported_aircraft.png}
+\caption{Top view reproduced from the supplied project report, page 5. Image provenance and permission for publication must be confirmed by the authors.}
+\label{fig:aircraft}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\columnwidth]{figures/quad_x_motor_layout.pdf}
+\caption{Standard Quad-X motor positions, rotation directions viewed from above, and Mission Planner test letters. Verify the actual frame and output configuration \cite{motorlayout}.}
+\label{fig:motors}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Reported Platform Configuration}
+\label{tab:components}
+\centering
+\begin{tabular}{p{0.34\columnwidth}p{0.55\columnwidth}}
+\hline
+\textbf{Component} & \textbf{Reported specification} \\
+\hline
+Frame & Quadcopter, X configuration \\
+Flight controller & Pixhawk 2.4.8 \\
+Firmware & ArduCopter 4.7.1; verify build \\
+Motors & Four A2212/13T, 1000~KV \\
+ESCs & Four 35~A ESCs; model unverified \\
+Propellers & 1045, 10~in diameter and 4.5~in pitch \\
+Battery & 3S pack; chemistry and rating unverified \\
+Radio & FlySky FS-i6S and FS-iA10B \\
+Navigation & M8N global navigation satellite system and compass \\
+\hline
+\end{tabular}
+\end{table}
+
+The report lists an aircraft mass of approximately 2.5~kg without payload, but its appendix also refers to an alternative 5~kg figure. The report's stated payload capacity of 1--1.5~kg is not supported by measured propulsion data. These values are not treated as verified results. The all-up mass must be measured with the intended battery and installed equipment before the aircraft's thrust margin can be assessed.
+
+
+\subsection{Preliminary Thrust Feasibility}
+The thrust-to-weight ratio is defined as
+\begin{equation}
+R_T = \frac{\sum_{i=1}^{4} T_i}{m g},
+\label{eq:twr}
+\end{equation}
+where $T_i$ is the thrust of motor $i$ in newtons, $m$ is the complete aircraft mass in kilograms, and $g$ is gravitational acceleration. The four thrust values should be obtained at relevant battery voltage and within component current and thermal limits. A ratio above unity is necessary for ideal vertical hover, but unity is not a sufficient operational safety margin.
+
+One vendor lists approximately 800~g of thrust per comparable A2212 1000~KV motor with a 3S battery and a 1045 propeller \cite{vendor}. Table~\ref{tab:scenario} uses that listing only as an illustrative calculation, not as a measurement or verified rating of this aircraft. For the listed 2.5~kg aircraft mass, four identical motors producing 800~g-force each imply a nominal ratio of 1.28. Adding the report's 1.0--1.5~kg claimed payload gives ratios below unity in this simplified scenario. Actual thrust, mass, voltage sag, temperature, and motor-to-motor variation may differ; the calculation cannot establish whether the aircraft can fly safely.
+
+\begin{table}[htbp]
+\caption{Illustrative Thrust-to-Weight Scenarios}
+\label{tab:scenario}
+\centering
+\begin{tabular}{lccc}
+\hline
+\textbf{Scenario} & \textbf{Mass} & \textbf{Thrust} & $\boldsymbol{R_T}$ \\
+ & \textbf{(kg)} & \textbf{(kgf)} & \\
+\hline
+Reported aircraft, no payload & 2.5 & 3.2 & 1.28 \\
+Aircraft + 1.0 kg & 3.5 & 3.2 & 0.91 \\
+Aircraft + 1.5 kg & 4.0 & 3.2 & 0.80 \\
+\hline
+\end{tabular}
+
+\vspace{1mm}
+\footnotesize Masses are report claims; total thrust is a vendor-based hypothetical value, not aircraft test data \cite{vendor}.
+\end{table}
+
+\subsection{Control and Power Architecture}
+According to the report, the receiver sends pilot commands to the flight controller using pulse-position modulation. The flight controller drives the ESCs through pulse-width modulation outputs. A power module supplies the flight controller and provides battery voltage and current measurements. The reported flight modes are Stabilize, Loiter, and Return to Launch (RTL).
+
+The report describes a three-cell battery with a nominal voltage of 11.1~V. Its capacity, chemistry, and continuous and burst discharge ratings require confirmation. The battery monitor must be calibrated against suitable independent instruments before its readings are used to calculate energy or configure failsafes \cite{power}.
+
+
+The report lists a nominal capacity of 5200~mAh and a 15~A burst figure, both explicitly unconfirmed. A burst rating is not a continuous-current rating. The report also gives 12.6~V as the fully charged pack voltage while its initial-tuning example uses 4.1~V per cell, equivalent to 12.3~V for three cells. Chemistry and cell limits must be established from the pack documentation before setting charge or failsafe values. Motor voltage-compensation parameters and battery failsafe settings serve different purposes \cite{batteryfailsafe}.
+
+The reported connections are summarized in Fig.~\ref{fig:architecture}. The diagram is conceptual: connectors, signal grounds, and the receiver supply must be verified against the installed hardware before use.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/system_architecture.pdf}
+\caption{Conceptual power and signal architecture based on the supplied project report. Actual pinouts, output assignments, and supply connections require verification.}
+\label{fig:architecture}
+\end{figure*}
+
+
+\section{Proposed Evaluation Method}
+\subsection{Test Conditions and Safety}
+The study should first analyze existing flight logs, if available. Any additional flight must be conditional on site authorization, a documented risk assessment, an experienced pilot, verified airworthiness, adequate propulsion margin, and compatible battery and wiring ratings. No payload or range testing should be performed until these conditions are established. The current study design does not call for intentionally inducing an in-flight radio or battery failure.
+
+
+Fig.~\ref{fig:workflow} summarizes the proposed evaluation sequence. The sequence is a research plan, not a record that each step was completed. Original logs and configuration files should be retained unchanged, with each analysis window and exclusion documented \cite{logs}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/evaluation_workflow.pdf}
+\caption{Proposed evidence-collection and analysis workflow. Additional flights are conditional on safety and site approval.}
+\label{fig:workflow}
+\end{figure*}
+
+For each flight, the authors should record the date, aircraft configuration, all-up mass, battery condition, flight mode, environmental conditions, and associated log file. Attempted flights, aborted tests, and exclusions must also be recorded. If multiple independent flights are available, results should be summarized per flight rather than treating individual samples within one flight as independent experiments.
+
+\subsection{Electrical Power and Energy}
+For synchronized voltage and current measurements, instantaneous electrical power is
+\begin{equation}
+P(t)=V(t)I(t),
+\label{eq:power}
+\end{equation}
+where $P$ is in watts, $V$ is in volts, and $I$ is in amperes. Energy consumed between times $t_1$ and $t_2$ is
+\begin{equation}
+E=\frac{1}{3600}\int_{t_1}^{t_2}P(t)\,dt,
+\label{eq:energy}
+\end{equation}
+where time is in seconds and $E$ is in watt-hours. The analysis should document sensor calibration, time synchronization, numerical integration, missing samples, and the measurement interval \cite{power}.
+
+\subsection{Estimated Position-Hold Dispersion}
+For a predefined Loiter interval, onboard position estimates can be transformed into local east and north coordinates. For sample $i$, the radial displacement from the segment centroid is
+\begin{equation}
+r_i=\sqrt{(e_i-\bar e)^2+(n_i-\bar n)^2},
+\label{eq:position}
+\end{equation}
+where $e_i$ and $n_i$ are local coordinates in meters and $\bar e$ and $\bar n$ are their segment means. The root-mean-square dispersion is
+\begin{equation}
+r_{\mathrm{RMS}}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}r_i^2},
+\label{eq:rms}
+\end{equation}
+where $N$ is the number of valid samples. The 95th percentile of $r_i$ can also be reported, along with segment duration and sampling method. These metrics describe dispersion of the \emph{onboard estimate}; they do not establish absolute positioning accuracy without an independent reference.
+
+\subsection{Vibration and Failsafe Checks}
+Flight logs can be examined for vibration and accelerometer clipping using the log fields available in the installed firmware \cite{vibration,logs}. Radio failsafe detection and the configured response should be checked on the bench with all propellers removed. The measured receiver behavior, autopilot indication, and observed response should be recorded \cite{failsafe}. A bench test does not demonstrate successful airborne recovery.
+
+\subsection{Record of Configuration and Failsafe Tests}
+For reproducibility, Table~\ref{tab:record} identifies the minimum evidence to record for each test. The thresholds and actions must be selected for the actual receiver, firmware, battery chemistry, and risk assessment; a value shown in a transmitter menu alone does not prove that the flight controller recognizes signal loss \cite{failsafe}.
+
+\begin{table}[htbp]
+\caption{Minimum Test Record}
+\label{tab:record}
+\centering
+\begin{tabular}{p{0.30\columnwidth}p{0.57\columnwidth}}
+\hline
+\textbf{Test} & \textbf{Evidence to record} \\
+\hline
+Flight interval & Log ID, mode, mass, time bounds, wind and anomalies \\
+Power monitor & Meter, calibration, voltage and current measurements \\
+Position hold & Position source, window, sample count and dispersion \\
+Radio failsafe & Receiver signal before and after loss; observed event \\
+Battery failsafe & Verified sensor, configured limits and bench outcome \\
+Thrust & Guarded stand data, voltage, current, force and temperature \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Preliminary Observations and Results}
+The supplied project report states that the aircraft was assembled and flown and that Stabilize, Loiter, and RTL were tested. A public video shows a similar-looking quadcopter airborne, but the aircraft's identity, flight mode, mass, and measured altitude have not been independently confirmed. Neither source establishes quantitative energy consumption, positioning performance, failsafe success, or payload capability.
+
+\begin{table}[htbp]
+\caption{Results Requiring Experimental Evidence}
+\label{tab:results}
+\centering
+\begin{tabular}{p{0.53\columnwidth}p{0.36\columnwidth}}
+\hline
+\textbf{Metric} & \textbf{Current status} \\
+\hline
+Measured all-up mass & Not available \\
+Mean power and interval energy & Not available \\
+Estimated position-hold dispersion & Not available \\
+Vibration and clipping & Not available \\
+Radio failsafe bench outcome & Not available \\
+Measured thrust-to-weight ratio & Not available \\
+\hline
+\end{tabular}
+\end{table}
+
+% Replace this paragraph and Table II with actual measured results.
+% Include flight count, dates, conditions, units, uncertainty, and exclusions.
+[Insert verified experimental results and corresponding figures here. Include per-flight values, units, instrument uncertainty, all attempted tests, and any exclusions. Do not use the hypothetical thrust scenarios as observed flight results.]
+
+\begin{table}[htbp]
+\caption{Flight Data Template: Replace With Measured Values}
+\label{tab:flightdata}
+\centering
+\begin{tabular}{p{0.44\columnwidth}p{0.45\columnwidth}}
+\hline
+\textbf{Recorded field} & \textbf{Result} \\
+\hline
+Flight and log ID & [Not supplied] \\
+All-up mass and battery ID & [Not measured] \\
+Mode and analysis interval & [Not supplied] \\
+Average electrical power & [Not measured] \\
+Interval energy & [Not measured] \\
+Position dispersion (RMS / 95th) & [Not measured] \\
+Vibration and clipping & [Not measured] \\
+Failsafe status / anomalies & [Not verified] \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Discussion}
+The reported platform is suitable for studying the integration of flight-control hardware, propulsion, navigation, and ground-station software. Nevertheless, the current evidence is insufficient to quantify its flight performance or demonstrate safe payload capacity. In particular, the conflicting mass values and unverified battery discharge rating must be resolved before any further flight or payload assessment.
+
+Position-hold dispersion derived from the onboard navigation estimate is affected by sensor and estimator errors. Likewise, electrical energy estimates depend on calibrated voltage and current measurements. Results from a limited number of flights would apply only to the tested aircraft and conditions; they would not establish general reliability or comparative superiority.
+
+\section{Conclusion}
+This paper presents the reported configuration and a proposed evaluation procedure for a Pixhawk-based quadcopter. The project report provides an assembly and configuration narrative, but the quantitative results required for an experimental conference paper remain unavailable. Future completion of the study requires verified component specifications, measured all-up mass, calibrated power measurements, flight logs, and documented propeller-free failsafe tests. Conclusions about payload, endurance, or autonomous flight performance must be based on those measurements rather than assumed values.
+
+\section*{Acknowledgment}
+[Insert funding, permissions, and applicable acknowledgments. Follow the conference's anonymous-review rules. This draft was prepared with AI assistance through Arena.ai Agent Mode; identify the applicable sections and level of use as required by IEEE and the target conference. Confirm that the conference permits such use.]
+
+\begin{thebibliography}{00}
+
+\bibitem{nascimento} T. P. Nascimento and M. Saska, ``Position and attitude control of multi-rotor aerial vehicles: A survey,'' \textit{Annual Reviews in Control}, vol. 48, pp. 129--146, 2019, doi: 10.1016/j.arcontrol.2019.08.004.
+
+\bibitem{suparta} W. Suparta, ``Developing quadcopter using Pixhawk 2.4.8 for enhancing atmospheric physics learning,'' \textit{International Journal of Electronics and Telecommunications}, vol. 71, no. 2, pp. 427--435, 2025, doi: 10.24425/ijet.2025.153589.
+
+\bibitem{wozniak} M. Wo\'{z}niak, P. Bury, and A. Kierzkowski, ``Experimental evaluation of energy consumption and acoustic emissions in sub-250 g quadcopters with added tubular propeller enclosures,'' \textit{Aerospace}, vol. 13, no. 2, Art. no. 182, 2026, doi: 10.3390/aerospace13020182.
+
+\bibitem{chang} C.-W. Chang, S. Chen, C.-Y. Wen, and B. Li, ``An actuator allocation method for a variable-pitch propeller system of quadrotor-based UAVs,'' \textit{Sensors}, vol. 20, no. 19, Art. no. 5651, 2020, doi: 10.3390/s20195651.
+
+\bibitem{motorlayout} ArduPilot, ``Connect ESCs and motors.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/connect-escs-and-motors.html}. [Accessed: Dec. 2, 2026].
+
+\bibitem{vendor} QuartzComponents, ``A2212 10T/13T 1000KV BLDC drone motor.'' [Online]. Available: \url{https://quartzcomponents.com/products/a2212-1000kv-bldc-drone-motor}. [Accessed: Dec. 2, 2026].
+
+\bibitem{power} ArduPilot, ``Power monitor/module configuration in Mission Planner.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-power-module-configuration-in-mission-planner.html}. [Accessed: Dec. 2, 2026].
+
+\bibitem{batteryfailsafe} ArduPilot, ``Battery failsafe.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/failsafe-battery.html}. [Accessed: Dec. 2, 2026].
+
+\bibitem{logs} ArduPilot, ``Downloading and analyzing data logs in Mission Planner.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-downloading-and-analyzing-data-logs-in-mission-planner.html}. [Accessed: Dec. 2, 2026].
+
+\bibitem{vibration} ArduPilot, ``Measuring vibration.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-measuring-vibration.html}. [Accessed: Dec. 2, 2026].
+
+\bibitem{failsafe} ArduPilot, ``Radio failsafe.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/radio-failsafe.html}. [Accessed: Dec. 2, 2026].
+\end{thebibliography}
+
+\end{document}

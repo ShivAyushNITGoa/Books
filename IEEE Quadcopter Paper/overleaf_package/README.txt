@@ -1,0 +1,21 @@
+PIXHAWK QUADCOPTER PAPER — OVERLEAF PACKAGE
+Prepared 2 December 2026. WORKING DRAFT, NOT READY FOR SUBMISSION.
+
+1. Upload the ZIP as a new Overleaf project and set main.tex as the main file.
+2. Compile using pdfLaTeX; IEEEtran must be available (Overleaf supplies it).
+3. Keep the figures folder alongside main.tex; do not rename the files.
+4. Fill in actual author and conference details and replace every placeholder.
+5. Replace the missing-data table with genuine measured results, and verify the
+   flight controller, motor, battery, mass, motor order, and failsafe claims.
+6. Three original diagrams are based on the supplied project report and ArduPilot
+   documentation. reported_aircraft.png is reproduced from page 5 of the supplied
+   PDF: confirm image ownership, publication permission, and any anonymity rules.
+7. The thrust-to-weight table is an illustrative calculation from a vendor
+   listing and reported mass, not experimental data or proof of flight safety.
+8. Follow the target conference's submission and AI-use policies. IEEE requires
+   disclosure of AI-generated content; some conferences have further restrictions.
+9. Check page limits, references, image resolution and PDF requirements. Do not
+   submit an incomplete draft or promise tests that have not been performed.
+10. Keep original data and all attempted tests, including aborts and failures.
+
+This environment did not have a LaTeX compiler, so compilation is not verified.
