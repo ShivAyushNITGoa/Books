@@ -77,7 +77,7 @@ Front left & 3 & CW & D \\
 
 Motor numbers are flight-controller motor functions, not necessarily physical output pin numbers: the latter depend on the actual output assignments. With \emph{all propellers removed}, use the Mission Planner motor test to verify that each letter activates the expected motor and that its rotation direction matches the figure. Check frame type, output mapping, and controller orientation if the results differ. Confirm the correct propeller type and orientation separately before any authorized flight; matching motor rotation alone does not establish airworthiness.
 
-A supplied Motor Test screen (Fig.~\ref{fig:motortest}) displays class Quad, type X, and the same A--D motor numbers and directions as Table~\ref{tab:motororder}. It shows interface selections, not evidence that a test was run or that the physical motors spun at the expected locations and directions.
+A supplied frame-selection screen highlights a quadcopter icon and the X/Y6A type option. A separate Motor Test screen (Fig.~\ref{fig:motortest}) displays class Quad, type X, and the same A--D motor numbers and directions as Table~\ref{tab:motororder}. These are captured interface indications, not proof of current configuration, a completed test, or that the physical motors spun at the expected locations and directions.
 
 \begin{figure}[htbp]
 \centering
@@ -165,8 +165,17 @@ Aircraft + 1.5 kg & 4.0 & 3.2 & 0.80 \\
 \subsection{Control and Power Architecture}
 According to the report, the receiver sends pilot commands to the flight controller using pulse-position modulation. The flight controller drives the ESCs through pulse-width modulation outputs. A power module supplies the flight controller and provides battery voltage and current measurements. The reported flight modes are Stabilize, Loiter, and Return to Launch (RTL).
 
+A supplied flight-mode screen (Fig.~\ref{fig:flightmodes}) displays six slots: Stabilize, Stabilize, AltHold, Loiter, Stabilize, and RTL. Simple Mode is checked for slots 2 and 6 and Super Simple Mode for slot 2. The screen reports Stabilize as the current mode and channel 5 as zero at the captured instant. These indications do not prove the selections were saved, that the radio link was operational, or that any mode was flown. Confirm the current parameter export and test switch response with propellers removed.
 
-A supplied close-up photograph shows an enclosure labelled Pixhawk 2.4.8, but the label alone does not verify the underlying board revision or the correctness of the wiring. A Mission Planner compass-priority screenshot lists an LSM303D device on SPI as priority 1 and an HMC5883 device on I\textsuperscript{2}C as priority 2; the interface marks the latter as external, and the first two compass-use boxes are selected. These are displayed configuration observations, not independent identification or evidence of calibration success. A separate accelerometer-calibration screen shows available controls but no completion result. Compass orientation, calibration outcomes, saved parameters, and actual sensor connections remain to be verified from the installed system and logs.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/mission_planner_flight_modes.jpg}
+\caption{Cropped user-supplied Mission Planner flight-mode screen. Displayed selections are not evidence of saved settings or flight performance. Confirm permission to reproduce the interface.}
+\label{fig:flightmodes}
+\end{figure}
+
+
+A supplied close-up photograph shows an enclosure labelled Pixhawk 2.4.8, but the label alone does not verify the underlying board revision or the correctness of the wiring. A Mission Planner compass-priority screenshot lists an LSM303D device on SPI as priority 1 and an HMC5883 device on I\textsuperscript{2}C as priority 2; the interface marks the latter as external, and the first two compass-use boxes are selected. These are displayed configuration observations, not independent identification or evidence of calibration success. Separate accelerometer and ESC calibration pages show controls, not completed calibrations. A radio-calibration screen shows zero channel values at the captured instant; it neither establishes the cause nor demonstrates successful calibration or a working link. Compass orientation, calibration outcomes, saved parameters, and actual sensor connections remain to be verified from the installed system and logs.
 
 The report describes a three-cell battery with a nominal voltage of 11.1~V. Its capacity, chemistry, and continuous and burst discharge ratings require confirmation. The battery monitor must be calibrated against suitable independent instruments before its readings are used to calculate energy or configure failsafes \cite{power}.
 

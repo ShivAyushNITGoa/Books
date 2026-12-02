@@ -63,6 +63,24 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
   the receiver signal or any configured flight-controller mode. Image-23.jpeg
   is a map with an empty visible mission table; it is not evidence of a flown
   mission, and its location and device identifier are not reproduced here.
+- Image-29.jpeg highlights the quadcopter frame icon and X/Y6A option; it
+  supports only the displayed selection, not current configuration. Image-35
+  shows flight-mode slots Stabilize, Stabilize, AltHold, Loiter, Stabilize and
+  RTL. Simple is checked for slots 2 and 6, Super Simple for slot 2; the
+  screen reports current mode Stabilize and channel 5 value 0. The cropped
+  flight-mode figure omits the device identifier. These are indications, not
+  proof of saved settings, link operation, flown modes or flight performance.
+- Image-32.jpeg shows zero channel values on the radio-calibration screen;
+  the screenshot cannot diagnose the cause or confirm calibration. Image-34
+  shows ESC type Normal, output PWM fields 1000/2000, spin-armed and
+  spin-minimum fields 0.050, and spin-maximum 0.950. It does not demonstrate
+  ESC calibration or establish that these settings are appropriate. Check
+  present settings and use the correct supervised, propeller-free procedures.
+- Image-28.jpeg shows a parameter-comparison row with its name truncated as
+  MOT_THST_HO..., displayed value 0.5026016 and proposed value 0.2. The image
+  alone does not establish the full name, a write, current value or correct
+  tuning; do not recommend applying either number based on the screenshot.
+  Images 30, 31 and 33 repeat compass or accelerometer screens already noted.
 - The presentation overview lists 35 A ESCs, but its slide 12 lists 30 A;
   verify the installed ESC labels and ratings.
 - The 2.5 kg mass, 1–1.5 kg payload and battery data are report claims. The
@@ -110,7 +128,8 @@ Review date: 2 December 2026; updated with supplied screenshots and presentation
    `figures/aircraft_overview.jpg`, `figures/propeller_marking.jpg`,
    `figures/power_module_photo.jpg`, `figures/transmitter_failsafe.jpg` and
    `figures/mission_planner_status.png` and
-   `figures/mission_planner_motor_test.jpg`, or remove/replace the images. Check
+   `figures/mission_planner_motor_test.jpg`, and
+   `figures/mission_planner_flight_modes.jpg`, or remove/replace the images. Check
    sources and any publication rights for all figures and references.
 6. Verify current site rules, airspace, registration, pilot and institutional
    authorization, and complete a documented safety assessment before any new
