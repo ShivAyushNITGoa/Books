@@ -11,5 +11,6 @@
     "full-film encode",
     "encoded video preview"
   ],
-  "deliveryReady": false
+  "deliveryReady": true,
+  "deliveryRevision": 5
 }

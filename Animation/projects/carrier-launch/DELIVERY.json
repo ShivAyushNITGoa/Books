@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "revision": 5,
+  "file": "Animation/output/carrier-launch/runway-at-sea-2k.mp4",
+  "sha256": "8b502cf32a1248e318b907de3bdbf67da9d974266ae54f20f4c3d222e52a3279",
+  "fileBytes": 53476258,
+  "width": 1440,
+  "height": 2560,
+  "fps": 24,
+  "frames": 2176,
+  "durationSeconds": 90.66666666666667,
+  "voice": "voice-19",
+  "speed": 1,
+  "captionBackground": false,
+  "captionWordsPerCue": [
+    2,
+    3
+  ],
+  "captionCues": 96,
+  "nativeResolutionAllPasses": true,
+  "sourceSha256": "5046d4511d5334cc8f1d2286774f01f5cc50a84528336e24c6ca3e2f23d8c546",
+  "wholeFileDecode": true,
+  "encodedPictureProbes": 39,
+  "encodedAudioLUFS": -16.2,
+  "encodedAudioTruePeakDBFS": -1.4,
+  "nativePlayer": {
+    "passed": true,
+    "webglDisabled": true,
+    "pictureProbes": 33,
+    "mobileWidth": 390,
+    "rangeRequests": true,
+    "unmutedNativeRatePlayback": {
+      "time": 71.355713,
+      "paused": false,
+      "muted": false,
+      "rate": 1,
+      "decodedFrames": 1925,
+      "uiTime": 71.14
+    },
+    "browserErrors": []
+  },
+  "manuallyInspectedEncodedFrames": [
+    26.5,
+    61.4,
+    89.5
+  ],
+  "preview": {
+    "port": 5004,
+    "entry": "/projects/carrier-launch/latest.html?mode=video&build=r05-final-polish-1&t=0",
+    "mode": "encoded-final"
+  },
+  "artisticLimit": "Selected actual source/encoded frames and the rendered player inspected; not a claim of exhaustive manual frame-by-frame review or user approval.",
+  "storage": "Generated video and detailed QA are ignored output; source and delivery manifest are Git-backed."
+}

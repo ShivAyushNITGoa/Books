@@ -45,3 +45,16 @@ After encode: whole-file decode, exact dimensions/frame count, encoded signal
 probes, audio loudness/peak, actual encoded-frame inspection and native-player
 QA with WebGL disabled. Final results will be recorded in `DELIVERY.json` only
 when those gates have completed. Locked engine and other films are unchanged.
+
+## Completed delivery
+
+All 2,176 frames encoded and the complete file passed strict decode. Verified
+1440×2560/24fps, 90.666667s, 53,476,258 bytes. 39 encoded picture
+probes passed; audio is -16.2 LUFS / -1.4 dBFS true peak.
+Native-player QA passed with WebGL disabled: 33 frame probes,
+unmuted native-rate playback, byte ranges, 390px layout and no browser errors.
+Actual encoded frames at26.5/61.4/89.5s and the final root-route player screenshot
+were inspected. Source SHA256 independently matches the encoded manifest.
+The final preview now opens the complete native video, not the live WebGL film.
+See `DELIVERY.json` for exact checksum and recorded checks. No claim of exhaustive
+manual frame-by-frame artistic review or new user approval.

@@ -1,10 +1,10 @@
-# Runway at Sea — live revision04
+# Runway at Sea — final revision05
 
-**Rendering is explicitly paused by the user.** The revision01 full render was stopped at456/2176 frames and is not a delivery. Revision04 is live-preview only; `render-policy.json` blocks every video encode, including range/review jobs, even with `--approved`. Wait for a new explicit user render request before changing that policy. The only current preview is `?mode=live&v=4`.
+**Full 2K rendering is now explicitly authorized by the user.** The latest instruction requests transparent captions, a final visual refinement, monitored completion and opening the rendered movie. Revision05 is complete at native1440×2560/24fps; whole-file decode, encoded picture/audio verification and native-player checks passed. The final preview opens the rendered MP4. See `FINAL_REVISION05.md`, `render-policy.json` and `DELIVERY.json`. Earlier no-render notes below describe historical revisions only.
 
 New standalone portrait film requested after *The Cloud Artist*. Reuses its selected mature masculine **voice19**, native speed, rounded dimensional cartoon treatment, narration-led modular production and 1440×2560/24fps delivery workflow. The previous project and shared locked engine remain unchanged.
 
-## Latest revision — complete cycle and inspection explorer
+## Revision04 foundation — complete cycle and inspection explorer (retained)
 
 Revision04 adds actual winding-turn geometry, a distinct holdback/tension insert, induced-current and field schematics, shuttle braking and empty return. A new silent18-second companion explorer has eight stages, a scrubber, play/pause, and deck/cutaway/magnetic/paused-exploded inspection views. It pauses and preserves the narrated film position; it does not append or retime narration. See `CATAPULT_REVISION04.md` and `REVIEW04.json`. No video was encoded.
 
@@ -38,7 +38,7 @@ No repeated arbitrary orbit. Explanation views hold a bearing with restrained do
 
 ## Revision02 pacing/caption foundation (retained)
 
-48 shots average1.89s, down from25 shots averaging3.63s. Faster cuts, forward/tracking camera moves and detail-to-wide match cuts preserve explanatory holds rather than introducing arbitrary orbits. Every narration clause has shot coverage. New runway, controls, deck-team, opened-slot, moving-carriage, closing-lock, gear-retraction, flat-reference/ramp and wing-section beats replace missing or repetitive coverage. Additional fighter panel seams/rivets/nozzle petals/canopy hoops, deck tie-downs, tow tractor, safety equipment and island pipework add close-view detail. Caption typography is heavier and larger, with ivory body text, cyan active-word accents, gold key terms and a dark outlined backing. There are96 cues; every cue has2 or3 words, with no script words dropped. Caption duration is based on measured phrase pauses/proportional estimates, not forced word alignment.
+48 shots average1.89s, down from25 shots averaging3.63s. Faster cuts, forward/tracking camera moves and detail-to-wide match cuts preserve explanatory holds rather than introducing arbitrary orbits. Every narration clause has shot coverage. New runway, controls, deck-team, opened-slot, moving-carriage, closing-lock, gear-retraction, flat-reference/ramp and wing-section beats replace missing or repetitive coverage. Additional fighter panel seams/rivets/nozzle petals/canopy hoops, deck tie-downs, tow tractor, safety equipment and island pipework add close-view detail. Caption typography is heavier and larger, with ivory body text, cyan active-word accents, gold key terms and a dark glyph outline. Revision05 removes the caption backing rectangle while preserving the rest. There are96 cues; every cue has2 or3 words, with no script words dropped. Caption duration is based on measured phrase pauses/proportional estimates, not forced word alignment.
 
 ## Implementation
 
@@ -52,7 +52,7 @@ No repeated arbitrary orbit. Explanation views hold a bearing with restrained do
 - `world/ocean.js`: deterministic ocean shading, distant dimensional cloud clusters, sky gradient and wake.
 - `world/people.js`: pilot/crew rigs and cockpit interaction.
 - `world/explainers.js`: explicitly separate slingshot metaphor and moving airflow/lift diagram.
-- `direction.js`:25 independent eye/aim/action shots; no shared-engine edits.
+- `direction.js`:49 independent eye/aim/action shots; no shared-engine edits.
 - `film.js`: seekable actions, launch poses, camera, audio-clock preview and native raster production.
 - `ui/picture.js`: captions plus concise essential cues.
 
@@ -63,19 +63,19 @@ All visual passes render natively at1440×2560 for final delivery; **no whole-fr
 From repository root, using already installed Animation dependencies and a local Chromium:
 
 ```sh
-PORT=5001 node Animation/projects/carrier-launch/tools/preview.mjs
+PORT=5004 PREVIEW_MODE=video node Animation/projects/carrier-launch/tools/preview.mjs
 Animation/.venv/bin/python Animation/projects/carrier-launch/tools/prepare-audio.py
-PREVIEW_URL=http://127.0.0.1:5001 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tests/film.mjs
-PREVIEW_URL=http://127.0.0.1:5001 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tests/explorer.mjs
-# BLOCKED until user requests rendering again:
-# LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tools/render.mjs --approved
+PREVIEW_URL=http://127.0.0.1:5004 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tests/film.mjs
+PREVIEW_URL=http://127.0.0.1:5004 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tests/explorer.mjs
+# Authorized by the latest explicit user request:
+LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tools/render.mjs --approved
 Animation/.venv/bin/python Animation/projects/carrier-launch/tools/verify-final.py
-PREVIEW_URL=http://127.0.0.1:5001 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tests/final-video.mjs
+PREVIEW_URL=http://127.0.0.1:5004 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tests/final-video.mjs
 ```
 
 Python tooling needs `imageio-ffmpeg` and `Pillow`; browser tooling uses installed `playwright`. Chromium defaults to `/tmp/chromium`; `CHROMIUM_PATH`/`FFMPEG_PATH` can override binaries. `npm ci --ignore-scripts --prefix Animation` restores the JS dependencies. Original voice WAVs and lossless FLAC master are deliberate small project assets. Generated MP4s, QA stills and progress logs live under ignored `Animation/output/carrier-launch/`; browser binaries, dependencies and temporary files are not versioned.
 
-## Current QA / delivery status — revision04, not an encode
+## Historical QA / delivery status — revision04, before render authorization
 
 Source gates passed:36 clauses/96 captions/original takes and master hashes;2,176 finite planned frame poses; system separation; launch shuttle tracking; supported deck-run heights; bounded within-shot camera rotation;15 full-aircraft silhouette endpoint probes;149 actual picture/transition probes; reverse-seek pixel reproducibility; native audio playback; mobile390px fit;1440×2560 capability still; no shader/page/resource errors. A Chromium Canvas backend change initially caused tiny caption/gradient seek differences; explicitly requesting the stable readback context resolved it rather than weakening the deterministic test.
 
