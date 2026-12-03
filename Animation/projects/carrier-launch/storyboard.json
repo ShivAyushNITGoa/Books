@@ -1,0 +1,862 @@
+{
+  "title": "Runway at Sea",
+  "revision": 1,
+  "status": "frozen-picture-render-authorized",
+  "duration": 90.635333,
+  "voice": "voice-19",
+  "format": "9:16 \u00b7 1440\u00d72560 \u00b7 24fps",
+  "shots": [
+    {
+      "id": "where-is-the-runway",
+      "start": 0,
+      "end": 3.25,
+      "scene": "cat",
+      "eye": [
+        -39,
+        20,
+        34
+      ],
+      "to": [
+        -43,
+        21,
+        38
+      ],
+      "aim": [
+        -64,
+        17,
+        6
+      ],
+      "fov": 42,
+      "cue": "opening",
+      "narration": [
+        {
+          "start": 0,
+          "end": 2.715,
+          "text": "A fighter jet needs a long runway to take off\u2026"
+        }
+      ]
+    },
+    {
+      "id": "a-short-floating-runway",
+      "start": 3.25,
+      "end": 7.75,
+      "scene": "cat",
+      "eye": [
+        440,
+        260,
+        300
+      ],
+      "to": [
+        465,
+        280,
+        315
+      ],
+      "aim": [
+        0,
+        13,
+        0
+      ],
+      "fov": 43,
+      "cue": "scale",
+      "narration": [
+        {
+          "start": 3.375,
+          "end": 7.452,
+          "text": "But an aircraft carrier has a runway that's barely a few hundred metres long!"
+        }
+      ]
+    },
+    {
+      "id": "middle-of-the-ocean",
+      "start": 7.75,
+      "end": 13.65,
+      "scene": "cat",
+      "eye": [
+        365,
+        120,
+        220
+      ],
+      "to": [
+        340,
+        108,
+        215
+      ],
+      "aim": [
+        -5,
+        16,
+        0
+      ],
+      "fov": 44,
+      "narration": [
+        {
+          "start": 7.886,
+          "end": 9.204,
+          "text": "So how does a massive,"
+        },
+        {
+          "start": 9.493,
+          "end": 11.083,
+          "text": "super-fast fighter jet take off"
+        },
+        {
+          "start": 11.299,
+          "end": 13.429,
+          "text": "from a ship in the middle of the ocean?"
+        }
+      ]
+    },
+    {
+      "id": "accelerator-and-pray",
+      "start": 13.65,
+      "end": 16.95,
+      "scene": "pilot",
+      "eye": [
+        1.7,
+        2.5,
+        -6.8
+      ],
+      "to": [
+        1.5,
+        2.5,
+        -6.5
+      ],
+      "aim": [
+        0,
+        1.65,
+        -0.2
+      ],
+      "fov": 42,
+      "narration": [
+        {
+          "start": 13.818,
+          "end": 16.404,
+          "text": "Does the pilot just press the accelerator and pray?"
+        }
+      ]
+    },
+    {
+      "id": "not-quite",
+      "start": 16.95,
+      "end": 19,
+      "scene": "cat",
+      "eye": [
+        -43,
+        20,
+        25
+      ],
+      "to": [
+        -42,
+        19,
+        24
+      ],
+      "aim": [
+        -60,
+        16,
+        6
+      ],
+      "fov": 43,
+      "narration": [
+        {
+          "start": 16.999,
+          "end": 18.666,
+          "text": "Well\u2026 not quite!"
+        }
+      ]
+    },
+    {
+      "id": "meet-the-catapult",
+      "start": 19,
+      "end": 22.63,
+      "scene": "cat",
+      "eye": [
+        -43,
+        18,
+        22
+      ],
+      "to": [
+        -48,
+        17,
+        18
+      ],
+      "aim": [
+        -58.5,
+        14.8,
+        6
+      ],
+      "fov": 43,
+      "cue": "catapult",
+      "narration": [
+        {
+          "start": 19.192,
+          "end": 22.06,
+          "text": "The secret is a powerful machine called a CATAPULT!"
+        }
+      ]
+    },
+    {
+      "id": "the-deck-does-the-accelerating",
+      "start": 22.63,
+      "end": 28,
+      "scene": "cat",
+      "eye": [
+        45,
+        55,
+        112
+      ],
+      "to": [
+        30,
+        50,
+        103
+      ],
+      "aim": [
+        -25,
+        14,
+        6
+      ],
+      "fov": 43,
+      "cue": "track",
+      "narration": [
+        {
+          "start": 22.6344,
+          "end": 24.4954,
+          "text": "On many modern aircraft carriers,"
+        },
+        {
+          "start": 24.7414,
+          "end": 27.6354,
+          "text": "the jet doesn't need to build up all its speed by itself."
+        }
+      ]
+    },
+    {
+      "id": "launch-bar-and-shuttle",
+      "start": 28,
+      "end": 32.6,
+      "scene": "cat",
+      "eye": [
+        -54,
+        16,
+        11.2
+      ],
+      "to": [
+        -55,
+        15.8,
+        10.8
+      ],
+      "aim": [
+        -60.1,
+        14.65,
+        6
+      ],
+      "fov": 43,
+      "cue": "bar",
+      "narration": [
+        {
+          "start": 28.0804,
+          "end": 28.6424,
+          "text": "Instead,"
+        },
+        {
+          "start": 28.9384,
+          "end": 32.2934,
+          "text": "it's attached to a special launching system built into the flight deck."
+        }
+      ]
+    },
+    {
+      "id": "engines-ready",
+      "start": 32.6,
+      "end": 34.5,
+      "scene": "cat",
+      "eye": [
+        -87,
+        18,
+        23
+      ],
+      "to": [
+        -85,
+        18,
+        22
+      ],
+      "aim": [
+        -68,
+        16,
+        6
+      ],
+      "fov": 42,
+      "cue": "engines",
+      "narration": [
+        {
+          "start": 32.7084,
+          "end": 34.2354,
+          "text": "The pilot starts the engines,"
+        }
+      ]
+    },
+    {
+      "id": "locked-to-the-shuttle",
+      "start": 34.5,
+      "end": 37.85,
+      "scene": "cat",
+      "eye": [
+        -55.6,
+        15.7,
+        10.2
+      ],
+      "to": [
+        -55.9,
+        15.65,
+        9.9
+      ],
+      "aim": [
+        -60.05,
+        14.6,
+        6
+      ],
+      "fov": 42,
+      "cue": "lock",
+      "narration": [
+        {
+          "start": 34.5634,
+          "end": 36.5354,
+          "text": "the catapult locks onto the aircraft\u2026"
+        },
+        {
+          "start": 36.9984,
+          "end": 37.5674,
+          "text": "And then\u2026"
+        }
+      ]
+    },
+    {
+      "id": "catapult-launch",
+      "start": 37.85,
+      "end": 41,
+      "scene": "cat",
+      "follow": "cat",
+      "eye": [
+        17,
+        15,
+        58
+      ],
+      "to": [
+        11,
+        9,
+        46
+      ],
+      "aim": [
+        2,
+        2,
+        0
+      ],
+      "fov": 47,
+      "cue": "launch",
+      "narration": [
+        {
+          "start": 37.8964,
+          "end": 38.5344,
+          "text": "WHOOSH!"
+        },
+        {
+          "start": 38.9024,
+          "end": 43.6614,
+          "text": "The catapult launches the fighter jet forward at incredible speed in just a few seconds!"
+        }
+      ]
+    },
+    {
+      "id": "clear-of-the-bow",
+      "start": 41,
+      "end": 44,
+      "scene": "cat",
+      "eye": [
+        215,
+        41,
+        110
+      ],
+      "to": [
+        260,
+        51,
+        130
+      ],
+      "aim": [
+        155,
+        29,
+        6
+      ],
+      "follow": "departure",
+      "fov": 45,
+      "narration": [
+        {
+          "start": 38.9024,
+          "end": 43.6614,
+          "text": "The catapult launches the fighter jet forward at incredible speed in just a few seconds!"
+        }
+      ]
+    },
+    {
+      "id": "slingshot-analogy",
+      "start": 44,
+      "end": 47.138,
+      "scene": "analogy",
+      "eye": [
+        30,
+        18,
+        45
+      ],
+      "to": [
+        29,
+        17,
+        43
+      ],
+      "aim": [
+        0,
+        2,
+        0
+      ],
+      "fov": 43,
+      "cue": "analogy",
+      "narration": [
+        {
+          "start": 44.0354,
+          "end": 46.7344,
+          "text": "It's almost like a giant slingshot for aircraft!"
+        }
+      ]
+    },
+    {
+      "id": "a-different-kind-of-carrier",
+      "start": 47.138,
+      "end": 50.55,
+      "scene": "ski",
+      "eye": [
+        181,
+        77,
+        190
+      ],
+      "to": [
+        170,
+        67,
+        180
+      ],
+      "aim": [
+        33,
+        17,
+        3
+      ],
+      "fov": 43,
+      "cue": "ski",
+      "narration": [
+        {
+          "start": 47.138,
+          "end": 47.741,
+          "text": "But wait\u2026"
+        },
+        {
+          "start": 48.24,
+          "end": 50.245,
+          "text": "What about carriers that don't have catapults?"
+        }
+      ]
+    },
+    {
+      "id": "ski-jump-profile",
+      "start": 50.55,
+      "end": 54,
+      "scene": "ski",
+      "eye": [
+        125,
+        33,
+        120
+      ],
+      "to": [
+        123,
+        32,
+        116
+      ],
+      "aim": [
+        120,
+        17,
+        6
+      ],
+      "fov": 41,
+      "cue": "ski",
+      "narration": [
+        {
+          "start": 50.63,
+          "end": 53.327,
+          "text": "Some use a clever design called a ski-jump ramp."
+        },
+        {
+          "start": 53.737,
+          "end": 55.13,
+          "text": "Instead of a flat runway,"
+        }
+      ]
+    },
+    {
+      "id": "a-curved-bow",
+      "start": 54,
+      "end": 57.45,
+      "scene": "ski",
+      "eye": [
+        120,
+        26,
+        91
+      ],
+      "to": [
+        122,
+        25,
+        88
+      ],
+      "aim": [
+        118,
+        17,
+        6
+      ],
+      "fov": 41,
+      "cue": "ramp",
+      "narration": [
+        {
+          "start": 53.737,
+          "end": 55.13,
+          "text": "Instead of a flat runway,"
+        },
+        {
+          "start": 55.415,
+          "end": 57.172,
+          "text": "the front of the ship curves upwards."
+        }
+      ]
+    },
+    {
+      "id": "thrust-up-the-ramp",
+      "start": 57.45,
+      "end": 61.25,
+      "scene": "ski",
+      "follow": "skiRun",
+      "eye": [
+        17,
+        16,
+        120
+      ],
+      "to": [
+        17,
+        16,
+        118
+      ],
+      "aim": [
+        13,
+        2,
+        0
+      ],
+      "fov": 43,
+      "cue": "rampLaunch",
+      "narration": [
+        {
+          "start": 57.49,
+          "end": 59.559,
+          "text": "As the fighter jet speeds towards the edge,"
+        },
+        {
+          "start": 59.911,
+          "end": 61.541,
+          "text": "this ramp helps direct it upward,"
+        }
+      ]
+    },
+    {
+      "id": "upward-departure",
+      "start": 61.25,
+      "end": 64.478,
+      "scene": "ski",
+      "follow": "ski",
+      "eye": [
+        12,
+        9,
+        68
+      ],
+      "to": [
+        16,
+        11,
+        75
+      ],
+      "aim": [
+        2,
+        1,
+        0
+      ],
+      "fov": 44,
+      "cue": "rampLift",
+      "narration": [
+        {
+          "start": 59.911,
+          "end": 61.541,
+          "text": "this ramp helps direct it upward,"
+        },
+        {
+          "start": 61.916,
+          "end": 64.058,
+          "text": "giving it the extra lift it needs to get airborne."
+        }
+      ]
+    },
+    {
+      "id": "one-more-trick",
+      "start": 64.478,
+      "end": 66.2,
+      "scene": "cat",
+      "eye": [
+        440,
+        245,
+        300
+      ],
+      "to": [
+        430,
+        241,
+        295
+      ],
+      "aim": [
+        0,
+        14,
+        0
+      ],
+      "fov": 43,
+      "narration": [
+        {
+          "start": 64.4782,
+          "end": 65.8022,
+          "text": "And there's one more trick\u2026"
+        }
+      ]
+    },
+    {
+      "id": "turn-into-the-wind",
+      "start": 66.2,
+      "end": 69.5,
+      "scene": "cat",
+      "eye": [
+        350,
+        330,
+        280
+      ],
+      "to": [
+        345,
+        326,
+        278
+      ],
+      "aim": [
+        0,
+        10,
+        0
+      ],
+      "fov": 44,
+      "cue": "heading",
+      "narration": [
+        {
+          "start": 66.2292,
+          "end": 69.0942,
+          "text": "Aircraft carriers often turn into the wind while launching."
+        }
+      ]
+    },
+    {
+      "id": "airflow-over-the-wings",
+      "start": 69.5,
+      "end": 73.9,
+      "scene": "wing",
+      "eye": [
+        25,
+        18,
+        36
+      ],
+      "to": [
+        24,
+        17,
+        35
+      ],
+      "aim": [
+        0,
+        3,
+        0
+      ],
+      "fov": 44,
+      "cue": "airflow",
+      "narration": [
+        {
+          "start": 69.5702,
+          "end": 72.2342,
+          "text": "This creates more airflow over the jet's wings,"
+        },
+        {
+          "start": 72.4712,
+          "end": 73.6592,
+          "text": "helping it generate lift."
+        }
+      ]
+    },
+    {
+      "id": "powerful-engines",
+      "start": 73.9,
+      "end": 76.6,
+      "scene": "cat",
+      "eye": [
+        -87,
+        18,
+        23
+      ],
+      "to": [
+        -85,
+        18,
+        23
+      ],
+      "aim": [
+        -68,
+        16,
+        6
+      ],
+      "fov": 43,
+      "cue": "engines",
+      "narration": [
+        {
+          "start": 74.0842,
+          "end": 74.5792,
+          "text": "So,"
+        },
+        {
+          "start": 74.8372,
+          "end": 76.3742,
+          "text": "between powerful engines,"
+        }
+      ]
+    },
+    {
+      "id": "catapult-or-ramp",
+      "start": 76.6,
+      "end": 78.9,
+      "scene": "ski",
+      "eye": [
+        155,
+        42,
+        130
+      ],
+      "to": [
+        152,
+        41,
+        128
+      ],
+      "aim": [
+        95,
+        18,
+        6
+      ],
+      "fov": 43,
+      "cue": "ski",
+      "narration": [
+        {
+          "start": 76.6862,
+          "end": 78.7702,
+          "text": "catapults or ski-jump ramps,"
+        }
+      ]
+    },
+    {
+      "id": "wind-assistance",
+      "start": 78.9,
+      "end": 81.15,
+      "scene": "wing",
+      "eye": [
+        25,
+        18,
+        36
+      ],
+      "to": [
+        24,
+        17,
+        35
+      ],
+      "aim": [
+        0,
+        3,
+        0
+      ],
+      "fov": 44,
+      "cue": "airflow",
+      "narration": [
+        {
+          "start": 79.1842,
+          "end": 80.7592,
+          "text": "and a little help from the wind\u2026"
+        }
+      ]
+    },
+    {
+      "id": "floating-airport",
+      "start": 81.15,
+      "end": 85.7,
+      "scene": "cat",
+      "eye": [
+        410,
+        180,
+        290
+      ],
+      "to": [
+        435,
+        195,
+        310
+      ],
+      "aim": [
+        25,
+        18,
+        0
+      ],
+      "fov": 44,
+      "cue": "finalLaunch",
+      "narration": [
+        {
+          "start": 81.3032,
+          "end": 85.3392,
+          "text": "These floating airports can launch fighter jets right from the middle of the ocean!"
+        }
+      ]
+    },
+    {
+      "id": "entire-warship",
+      "start": 85.7,
+      "end": 90.635334,
+      "scene": "cat",
+      "follow": "final",
+      "eye": [
+        80,
+        23,
+        14
+      ],
+      "to": [
+        90,
+        25,
+        16
+      ],
+      "aim": [
+        -15,
+        -3,
+        0
+      ],
+      "fov": 45,
+      "cue": "ending",
+      "narration": [
+        {
+          "start": 85.7682,
+          "end": 89.7212,
+          "text": "Who needs a giant runway when you've got an entire warship doing the job?"
+        }
+      ]
+    }
+  ],
+  "accuracy": [
+    "Flat catapult ship and ski-jump ship are distinct models.",
+    "The shuttle connects to the nose-gear launch bar.",
+    "The ski-jump redirects the aircraft upward; engine thrust and wing lift remain essential.",
+    "Relative airflow enters from nose to tail.",
+    "Slingshot is explicitly an analogy, not an actual elastic mechanism."
+  ]
+}

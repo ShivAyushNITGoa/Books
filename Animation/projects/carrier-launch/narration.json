@@ -1,0 +1,558 @@
+{
+  "title": "Runway at Sea",
+  "voiceId": "voice-19",
+  "speed": 1,
+  "width": 1440,
+  "height": 2560,
+  "fps": 24,
+  "duration": 90.635333,
+  "audio": "assets/narration.mp3",
+  "losslessMix": "assets/narration-master.flac",
+  "losslessMasterSha256": "56d0e3eaad559599fc48e55c837976c23fc5f078cf28a3a37f03d099a9577935",
+  "takes": [
+    {
+      "file": "assets/voice/01-runway.wav",
+      "start": 0,
+      "duration": 22.314395833333332,
+      "sha256": "b0becd37317160af9b7f94b146002d368fbc377bfed97d7b6de9ffe943ac2208"
+    },
+    {
+      "file": "assets/voice/02-catapult.wav",
+      "start": 22.634395833333333,
+      "duration": 24.183583333333335,
+      "sha256": "16f36a43e5de8d2dabb5d734c526f48ddf53c36c64365072e2327a90b41bbdbd"
+    },
+    {
+      "file": "assets/voice/03-ramp.wav",
+      "start": 47.13797916666667,
+      "duration": 17.020229166666667,
+      "sha256": "884df753b26b95e5bfa6ae5efe31d34b511c4f1fcbe9f59128b34c2e9909cd4a"
+    },
+    {
+      "file": "assets/voice/04-wind.wav",
+      "start": 64.47820833333333,
+      "duration": 25.507125,
+      "sha256": "ce6ddf84a900d38414c7773176c7107b3969c00618a3e187bc80933f09e35095"
+    }
+  ],
+  "phrases": [
+    {
+      "start": 0,
+      "end": 2.715,
+      "text": "A fighter jet needs a long runway to take off\u2026"
+    },
+    {
+      "start": 3.375,
+      "end": 7.452,
+      "text": "But an aircraft carrier has a runway that's barely a few hundred metres long!"
+    },
+    {
+      "start": 7.886,
+      "end": 9.204,
+      "text": "So how does a massive,"
+    },
+    {
+      "start": 9.493,
+      "end": 11.083,
+      "text": "super-fast fighter jet take off"
+    },
+    {
+      "start": 11.299,
+      "end": 13.429,
+      "text": "from a ship in the middle of the ocean?"
+    },
+    {
+      "start": 13.818,
+      "end": 16.404,
+      "text": "Does the pilot just press the accelerator and pray?"
+    },
+    {
+      "start": 16.999,
+      "end": 18.666,
+      "text": "Well\u2026 not quite!"
+    },
+    {
+      "start": 19.192,
+      "end": 22.06,
+      "text": "The secret is a powerful machine called a CATAPULT!"
+    },
+    {
+      "start": 22.6344,
+      "end": 24.4954,
+      "text": "On many modern aircraft carriers,"
+    },
+    {
+      "start": 24.7414,
+      "end": 27.6354,
+      "text": "the jet doesn't need to build up all its speed by itself."
+    },
+    {
+      "start": 28.0804,
+      "end": 28.6424,
+      "text": "Instead,"
+    },
+    {
+      "start": 28.9384,
+      "end": 32.2934,
+      "text": "it's attached to a special launching system built into the flight deck."
+    },
+    {
+      "start": 32.7084,
+      "end": 34.2354,
+      "text": "The pilot starts the engines,"
+    },
+    {
+      "start": 34.5634,
+      "end": 36.5354,
+      "text": "the catapult locks onto the aircraft\u2026"
+    },
+    {
+      "start": 36.9984,
+      "end": 37.5674,
+      "text": "And then\u2026"
+    },
+    {
+      "start": 37.8964,
+      "end": 38.5344,
+      "text": "WHOOSH!"
+    },
+    {
+      "start": 38.9024,
+      "end": 43.6614,
+      "text": "The catapult launches the fighter jet forward at incredible speed in just a few seconds!"
+    },
+    {
+      "start": 44.0354,
+      "end": 46.7344,
+      "text": "It's almost like a giant slingshot for aircraft!"
+    },
+    {
+      "start": 47.138,
+      "end": 47.741,
+      "text": "But wait\u2026"
+    },
+    {
+      "start": 48.24,
+      "end": 50.245,
+      "text": "What about carriers that don't have catapults?"
+    },
+    {
+      "start": 50.63,
+      "end": 53.327,
+      "text": "Some use a clever design called a ski-jump ramp."
+    },
+    {
+      "start": 53.737,
+      "end": 55.13,
+      "text": "Instead of a flat runway,"
+    },
+    {
+      "start": 55.415,
+      "end": 57.172,
+      "text": "the front of the ship curves upwards."
+    },
+    {
+      "start": 57.49,
+      "end": 59.559,
+      "text": "As the fighter jet speeds towards the edge,"
+    },
+    {
+      "start": 59.911,
+      "end": 61.541,
+      "text": "this ramp helps direct it upward,"
+    },
+    {
+      "start": 61.916,
+      "end": 64.058,
+      "text": "giving it the extra lift it needs to get airborne."
+    },
+    {
+      "start": 64.4782,
+      "end": 65.8022,
+      "text": "And there's one more trick\u2026"
+    },
+    {
+      "start": 66.2292,
+      "end": 69.0942,
+      "text": "Aircraft carriers often turn into the wind while launching."
+    },
+    {
+      "start": 69.5702,
+      "end": 72.2342,
+      "text": "This creates more airflow over the jet's wings,"
+    },
+    {
+      "start": 72.4712,
+      "end": 73.6592,
+      "text": "helping it generate lift."
+    },
+    {
+      "start": 74.0842,
+      "end": 74.5792,
+      "text": "So,"
+    },
+    {
+      "start": 74.8372,
+      "end": 76.3742,
+      "text": "between powerful engines,"
+    },
+    {
+      "start": 76.6862,
+      "end": 78.7702,
+      "text": "catapults or ski-jump ramps,"
+    },
+    {
+      "start": 79.1842,
+      "end": 80.7592,
+      "text": "and a little help from the wind\u2026"
+    },
+    {
+      "start": 81.3032,
+      "end": 85.3392,
+      "text": "These floating airports can launch fighter jets right from the middle of the ocean!"
+    },
+    {
+      "start": 85.7682,
+      "end": 89.7212,
+      "text": "Who needs a giant runway when you've got an entire warship doing the job?"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "end": 1.2709,
+      "text": "A fighter jet needs a"
+    },
+    {
+      "start": 1.2709,
+      "end": 2.715,
+      "text": "long runway to take off\u2026"
+    },
+    {
+      "start": 3.375,
+      "end": 4.8385,
+      "text": "But an aircraft carrier has"
+    },
+    {
+      "start": 4.8385,
+      "end": 6.1453,
+      "text": "a runway that's barely a"
+    },
+    {
+      "start": 6.1453,
+      "end": 7.452,
+      "text": "few hundred metres long!"
+    },
+    {
+      "start": 7.886,
+      "end": 9.204,
+      "text": "So how does a massive,"
+    },
+    {
+      "start": 9.493,
+      "end": 11.083,
+      "text": "super-fast fighter jet take off"
+    },
+    {
+      "start": 11.299,
+      "end": 12.3108,
+      "text": "from a ship in the"
+    },
+    {
+      "start": 12.3108,
+      "end": 13.429,
+      "text": "middle of the ocean?"
+    },
+    {
+      "start": 13.818,
+      "end": 15.111,
+      "text": "Does the pilot just press"
+    },
+    {
+      "start": 15.111,
+      "end": 16.404,
+      "text": "the accelerator and pray?"
+    },
+    {
+      "start": 16.999,
+      "end": 18.666,
+      "text": "Well\u2026 not quite!"
+    },
+    {
+      "start": 19.192,
+      "end": 20.5708,
+      "text": "The secret is a powerful"
+    },
+    {
+      "start": 20.5708,
+      "end": 22.06,
+      "text": "machine called a CATAPULT!"
+    },
+    {
+      "start": 22.6344,
+      "end": 24.4954,
+      "text": "On many modern aircraft carriers,"
+    },
+    {
+      "start": 24.7414,
+      "end": 25.9389,
+      "text": "the jet doesn't need to"
+    },
+    {
+      "start": 25.9389,
+      "end": 27.0865,
+      "text": "build up all its speed"
+    },
+    {
+      "start": 27.0865,
+      "end": 27.6354,
+      "text": "by itself."
+    },
+    {
+      "start": 28.0804,
+      "end": 28.6424,
+      "text": "Instead,"
+    },
+    {
+      "start": 28.9384,
+      "end": 30.1965,
+      "text": "it's attached to a special"
+    },
+    {
+      "start": 30.1965,
+      "end": 31.6876,
+      "text": "launching system built into the"
+    },
+    {
+      "start": 31.6876,
+      "end": 32.2934,
+      "text": "flight deck."
+    },
+    {
+      "start": 32.7084,
+      "end": 34.2354,
+      "text": "The pilot starts the engines,"
+    },
+    {
+      "start": 34.5634,
+      "end": 36.0165,
+      "text": "the catapult locks onto the"
+    },
+    {
+      "start": 36.0165,
+      "end": 36.5354,
+      "text": "aircraft\u2026"
+    },
+    {
+      "start": 36.9984,
+      "end": 37.5674,
+      "text": "And then\u2026"
+    },
+    {
+      "start": 37.8964,
+      "end": 38.5344,
+      "text": "WHOOSH!"
+    },
+    {
+      "start": 38.9024,
+      "end": 40.7204,
+      "text": "The catapult launches the fighter"
+    },
+    {
+      "start": 40.7204,
+      "end": 42.4315,
+      "text": "jet forward at incredible speed"
+    },
+    {
+      "start": 42.4315,
+      "end": 43.6614,
+      "text": "in just a few seconds!"
+    },
+    {
+      "start": 44.0354,
+      "end": 45.4124,
+      "text": "It's almost like a giant"
+    },
+    {
+      "start": 45.4124,
+      "end": 46.7344,
+      "text": "slingshot for aircraft!"
+    },
+    {
+      "start": 47.138,
+      "end": 47.741,
+      "text": "But wait\u2026"
+    },
+    {
+      "start": 48.24,
+      "end": 49.5624,
+      "text": "What about carriers that don't"
+    },
+    {
+      "start": 49.5624,
+      "end": 50.245,
+      "text": "have catapults?"
+    },
+    {
+      "start": 50.63,
+      "end": 52.006,
+      "text": "Some use a clever design"
+    },
+    {
+      "start": 52.006,
+      "end": 53.327,
+      "text": "called a ski-jump ramp."
+    },
+    {
+      "start": 53.737,
+      "end": 55.13,
+      "text": "Instead of a flat runway,"
+    },
+    {
+      "start": 55.415,
+      "end": 56.4322,
+      "text": "the front of the ship"
+    },
+    {
+      "start": 56.4322,
+      "end": 57.172,
+      "text": "curves upwards."
+    },
+    {
+      "start": 57.49,
+      "end": 58.7126,
+      "text": "As the fighter jet speeds"
+    },
+    {
+      "start": 58.7126,
+      "end": 59.559,
+      "text": "towards the edge,"
+    },
+    {
+      "start": 59.911,
+      "end": 61.1575,
+      "text": "this ramp helps direct it"
+    },
+    {
+      "start": 61.1575,
+      "end": 61.541,
+      "text": "upward,"
+    },
+    {
+      "start": 61.916,
+      "end": 62.966,
+      "text": "giving it the extra lift"
+    },
+    {
+      "start": 62.966,
+      "end": 64.058,
+      "text": "it needs to get airborne."
+    },
+    {
+      "start": 64.4782,
+      "end": 65.8022,
+      "text": "And there's one more trick\u2026"
+    },
+    {
+      "start": 66.2292,
+      "end": 67.8527,
+      "text": "Aircraft carriers often turn into"
+    },
+    {
+      "start": 67.8527,
+      "end": 69.0942,
+      "text": "the wind while launching."
+    },
+    {
+      "start": 69.5702,
+      "end": 71.2907,
+      "text": "This creates more airflow over"
+    },
+    {
+      "start": 71.2907,
+      "end": 72.2342,
+      "text": "the jet's wings,"
+    },
+    {
+      "start": 72.4712,
+      "end": 73.6592,
+      "text": "helping it generate lift."
+    },
+    {
+      "start": 74.0842,
+      "end": 74.5792,
+      "text": "So,"
+    },
+    {
+      "start": 74.8372,
+      "end": 76.3742,
+      "text": "between powerful engines,"
+    },
+    {
+      "start": 76.6862,
+      "end": 78.7702,
+      "text": "catapults or ski-jump ramps,"
+    },
+    {
+      "start": 79.1842,
+      "end": 80.2819,
+      "text": "and a little help from"
+    },
+    {
+      "start": 80.2819,
+      "end": 80.7592,
+      "text": "the wind\u2026"
+    },
+    {
+      "start": 81.3032,
+      "end": 82.9849,
+      "text": "These floating airports can launch"
+    },
+    {
+      "start": 82.9849,
+      "end": 84.3302,
+      "text": "fighter jets right from the"
+    },
+    {
+      "start": 84.3302,
+      "end": 85.3392,
+      "text": "middle of the ocean!"
+    },
+    {
+      "start": 85.7682,
+      "end": 87.1037,
+      "text": "Who needs a giant runway"
+    },
+    {
+      "start": 87.1037,
+      "end": 88.4926,
+      "text": "when you've got an entire"
+    },
+    {
+      "start": 88.4926,
+      "end": 89.7212,
+      "text": "warship doing the job?"
+    }
+  ],
+  "foley": [
+    [
+      32.704395833333336,
+      2.7,
+      0.035,
+      "spool"
+    ],
+    [
+      37.894395833333334,
+      1.45,
+      0.065,
+      "launch"
+    ],
+    [
+      59.907979166666664,
+      1.15,
+      0.045,
+      "ramp"
+    ]
+  ],
+  "timingMethod": "Measured waveform silence boundaries; proportional short caption subdivisions, not forced word alignment."
+}
