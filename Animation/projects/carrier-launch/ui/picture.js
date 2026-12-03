@@ -9,8 +9,7 @@ export function picture(ctx,n){
   const words=c.text.split(' ');let size=39;const font=()=>ctx.font=`850 ${size}px Film,sans-serif`;font();while(ctx.measureText(c.text).width>420&&size>28){size--;font();}
   const gap=ctx.measureText(' ').width,measure=words.map(w=>ctx.measureText(w).width),total=measure.reduce((a,b)=>a+b,0)+gap*(words.length-1),x=250-total/2,y=792;
   const active=Math.min(words.length-1,Math.floor((t-c.start)/(c.end-c.start)*words.length));
-  ctx.fillStyle='rgba(3,16,29,.94)';ctx.beginPath();ctx.roundRect(x-19,y-31,total+38,66,15);ctx.fill();
-  ctx.strokeStyle='rgba(113,242,244,.38)';ctx.lineWidth=1.2;ctx.stroke();
+  // Transparent captions: retain typography, outline, colours and underline.
   ctx.fillStyle=gold;ctx.beginPath();ctx.roundRect(x-19,y+31,total+38,3,1.5);ctx.fill();
   let cursor=x;for(let i=0;i<words.length;i++){
    font();ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#020f1c';ctx.lineWidth=4;ctx.strokeText(words[i],cursor,y);ctx.fillStyle=keywords.test(words[i])?gold:(i===active?cyan:cream);ctx.fillText(words[i],cursor,y);cursor+=measure[i]+gap;

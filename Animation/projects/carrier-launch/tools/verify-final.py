@@ -11,6 +11,7 @@ VIDEO = OUT / 'runway-at-sea-2k.mp4'
 QA = OUT / 'qa'
 QA.mkdir(parents=True, exist_ok=True)
 metadata = json.loads(VIDEO.with_suffix('.json').read_text())
+assert metadata['revision'] == 5
 assert metadata['width'] == 1440 and metadata['height'] == 2560
 assert metadata['fps'] == 24 and metadata['frames'] == 2176
 assert metadata['fullFilm'] and metadata['decodePassed']
@@ -27,7 +28,7 @@ finally:
 assert tuple(encoded['size']) == (1440, 2560) and encoded['fps'] == 24, encoded
 assert encoded.get('audio_codec') == 'aac', encoded
 
-cues = [0, 1.5, 5, 10, 14.5, 17.5, 20, 25, 30, 33.5, 35.5, 38.3, 39.5, 40.5, 42, 44.5, 45.7, 48.5, 52, 56, 58.5, 60.5, 61.4, 62.5, 65, 68, 71, 75, 77.5, 80, 83.5, 86.5, 89.5, 90.5]
+cues = [0, 1.5, 5, 10, 14.5, 17.5, 20, 25, 26.5, 29, 30, 33.5, 35.5, 37.4, 38.3, 39.5, 40.5, 42, 43, 44.5, 45.7, 48.5, 52, 56, 58.5, 60.5, 61.4, 62.5, 65, 68, 71, 75, 76.8, 77.5, 80, 83.5, 86.5, 89.5, 90.5]
 frames = [round(t * 24) for t in cues]
 expression = '+'.join(f'eq(n\\,{n})' for n in frames)
 subprocess.run([ffmpeg, '-y', '-v', 'error', '-i', str(VIDEO), '-vf', 'select=' + expression, '-fps_mode', 'vfr', '-compression_level', '3', str(QA / 'encoded-%02d.png')], check=True)

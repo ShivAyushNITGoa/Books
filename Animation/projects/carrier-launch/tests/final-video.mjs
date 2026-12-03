@@ -2,7 +2,7 @@ import assert from'node:assert/strict';
 import{chromium}from'playwright';
 import{readFile,writeFile,mkdir}from'node:fs/promises';
 const base=process.env.PREVIEW_URL||'http://127.0.0.1:5001',out=new URL('../../../output/carrier-launch/',import.meta.url),metadata=JSON.parse(await readFile(new URL('runway-at-sea-2k.json',out)));
-assert.equal(metadata.width,1440);assert.equal(metadata.height,2560);assert.equal(metadata.fps,24);assert.equal(metadata.frames,2176);assert(metadata.decodePassed&&metadata.fullFilm&&!metadata.reviewPreview);assert.equal(metadata.speed,1);
+assert.equal(metadata.revision,5);assert.equal(metadata.width,1440);assert.equal(metadata.height,2560);assert.equal(metadata.fps,24);assert.equal(metadata.frames,2176);assert(metadata.decodePassed&&metadata.fullFilm&&!metadata.reviewPreview);assert.equal(metadata.speed,1);
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/tmp/chromium',args:['--no-sandbox','--disable-webgl','--autoplay-policy=no-user-gesture-required']});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[],requests=[];
@@ -11,8 +11,8 @@ try{
  const range=await page.request.get(base+'/output/carrier-launch/runway-at-sea-2k.mp4',{headers:{Range:'bytes=0-1023'}});assert.equal(range.status(),206);assert.equal((await range.body()).length,1024);
  await page.goto(base+'/projects/carrier-launch/index.html?mode=video&delivery=final');await page.waitForFunction(()=>window.carrierPreview?.ready,{},{timeout:60000});
  const initial=await page.evaluate(()=>{const a=carrierPreview,v=a.video;return{mode:a.mode,width:v.videoWidth,height:v.videoHeight,duration:v.duration,hidden:v.hidden,canvasHidden:document.querySelector('#film').hidden,status:document.querySelector('#connection').textContent};});
- assert.equal(initial.mode,'encoded-final');assert.equal(initial.width,1440);assert.equal(initial.height,2560);assert(initial.duration>90.6&&initial.duration<90.7);assert(!initial.hidden&&initial.canvasHidden);assert(!requests.some(u=>/three\.module|\/film\.js|\/world\//.test(u)));
- const probes=[];for(const t of[0,1.5,5,10,14.5,20,30,33.5,35.5,38.3,39.5,40.5,42,45.7,48.5,52,56,60.5,61.4,62.5,68,71,75,80,83.5,86.5,89.5,90.5]){
+ assert.equal(await page.evaluate(()=>carrierPreview.revision),5);assert.match(await page.locator('#preview-build').textContent(),/FINAL R05/);assert.equal(initial.mode,'encoded-final');assert.equal(initial.width,1440);assert.equal(initial.height,2560);assert(initial.duration>90.6&&initial.duration<90.7);assert(!initial.hidden&&initial.canvasHidden);assert(!requests.some(u=>/three\.module|\/film\.js|\/world\//.test(u)));
+ const probes=[];for(const t of[0,1.5,5,10,14.5,20,26.5,29,30,33.5,35.5,37.4,38.3,39.5,40.5,42,43,45.7,48.5,52,56,60.5,61.4,62.5,68,71,75,76.8,80,83.5,86.5,89.5,90.5]){
   await page.evaluate(t=>carrierPreview.seek(t),t);await page.waitForFunction(t=>Math.abs(carrierPreview.video.currentTime-t)<.1&&!carrierPreview.video.seeking,t);await page.waitForTimeout(120);
   probes.push(await page.evaluate(()=>{const v=carrierPreview.video,c=document.createElement('canvas');c.width=90;c.height=160;const x=c.getContext('2d');x.drawImage(v,0,0,90,160);const d=x.getImageData(0,0,90,160).data;let sum=0,sq=0;for(let i=0;i<d.length;i+=4){const l=(d[i]+d[i+1]+d[i+2])/3;sum+=l;sq+=l*l;}const mean=sum/14400;return{time:v.currentTime,mean,std:Math.sqrt(sq/14400-mean*mean)};}));
  }

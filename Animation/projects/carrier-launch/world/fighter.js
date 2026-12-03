@@ -35,6 +35,10 @@ export function fighter(parent,{parked=false}={}){
  const gear=new T.Group();root.add(gear);const wheels=[];
  for(const[x,z,r]of[[4.2,0,.38],[-1.8,-1.55,.49],[-1.8,1.55,.49]]){
   rod(gear,metal,[x,1.65,z],[x-.23,r,z],.10);rod(gear,cream,[x,1.48,z],[x-.10,.88,z],.13);
+  // Scissor brace and hydraulic line stay attached to their own gear assembly.
+  rod(gear,metal,[x-.06,1.25,z+.13],[x+.18,.94,z+.13],.035);
+  rod(gear,metal,[x+.18,.94,z+.13],[x-.18,.68,z+.13],.035);
+  rod(gear,dark,[x+.10,1.55,z-.12],[x-.15,.62,z-.12],.022);
   const w=mesh(gear,new T.CylinderGeometry(r,r,.31,18),rubber,[x-.23,r,z]);w.rotation.x=Math.PI/2;wheels.push(w);
   for(const side of[-1,1]){const hub=mesh(gear,new T.CircleGeometry(r*.54,16),metal,[x-.23,r,z+side*.16]);hub.rotation.y=side===1?0:Math.PI;}
  }
@@ -48,6 +52,11 @@ export function fighter(parent,{parked=false}={}){
   for(let i=0;i<12;i++){const a=i/12*Math.PI*2;rod(body,metal,[-7.55,1.95+Math.cos(a)*.54,s*.71+Math.sin(a)*.54],[-8.08,1.95+Math.cos(a)*.49,s*.71+Math.sin(a)*.49],.027);}
   rod(body,edge,[1.8,3.04,s*.48],[3.3,3.58,s*.38],.036);
   box(body,dark,[-.3,2.10,s*1.75],[2.8,.022,.25]);
+ }
+ // Underside service seams finish the low-angle flyaway without new labels.
+ for(const s of[-1,1]){
+  rod(body,metal,[-4.8,1.25,s*.58],[-1.2,1.25,s*.58],.018);
+  rod(body,edge,[-2.4,1.89,s*2.3],[-3.4,1.89,s*5.9],.022);
  }
  batch(body);batch(gear);batch(bar);if(parked)bar.visible=false;
  return{root,gear,bar,flames,update(t,{power=0,airborne=0,barAttached=false}={}){flames.visible=power>.1;flames.scale.x=.55+power*.65+.08*Math.sin(t*37);bar.visible=barAttached;gear.visible=airborne<.94;gear.scale.y=1-airborne*.78;gear.position.y=airborne*1.45;},dimensions:{length:18,span:14,noseGearX:3.97,barX:5.15,wheelBottom:0}};

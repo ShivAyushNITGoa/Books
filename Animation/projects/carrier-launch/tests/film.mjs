@@ -2,15 +2,15 @@ import assert from'node:assert/strict';
 import{chromium}from'playwright';
 import{readFile,writeFile,mkdir}from'node:fs/promises';
 import{createHash}from'node:crypto';
-const P=new URL('../',import.meta.url),out=new URL('../../../output/carrier-launch/review04-qa/',import.meta.url),n=JSON.parse(await readFile(new URL('narration.json',P)));await mkdir(out,{recursive:true});
+const P=new URL('../',import.meta.url),out=new URL('../../../output/carrier-launch/review05-qa/',import.meta.url),n=JSON.parse(await readFile(new URL('narration.json',P)));await mkdir(out,{recursive:true});
 for(const t of[...n.takes,{file:n.losslessMix,sha256:n.losslessMasterSha256}])assert.equal(createHash('sha256').update(await readFile(new URL(t.file,P))).digest('hex'),t.sha256);
-const policy=JSON.parse(await readFile(new URL('render-policy.json',P)));assert.equal(policy.pictureRevision,4);assert.equal(policy.approvedRevision,null);assert.equal(policy.mode,'live-preview-only');
+const policy=JSON.parse(await readFile(new URL('render-policy.json',P)));assert.equal(policy.pictureRevision,5);assert.equal(policy.approvedRevision,5);assert.equal(policy.mode,'render-authorized');
 assert.equal(n.voiceId,'voice-19');assert.equal(n.speed,1);assert.equal(n.phrases.length,36);assert.equal(n.captions.length,96);for(const c of n.captions)assert([2,3].includes(c.text.split(' ').length));
 const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');assert.equal(normalize(n.phrases.map(p=>p.text).join(' ')),normalize(await readFile(new URL('script.txt',P),'utf8')));assert.equal(normalize(n.captions.map(p=>p.text).join(' ')),normalize(await readFile(new URL('script.txt',P),'utf8')));
 for(let i=0;i<n.captions.length;i++){const c=n.captions[i];assert(c.start>=0&&c.end>c.start&&c.end<n.duration);if(i)assert(c.start>=n.captions[i-1].end-.001);}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required']});
 try{
- const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[],failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('response',r=>{if(r.status()>=400)failed.push(r.url())});await page.goto((process.env.PREVIEW_URL||'http://127.0.0.1:5001')+'/projects/carrier-launch/index.html?mode=live');await page.waitForFunction(()=>window.carrierFilm?.ready);await page.evaluate(()=>carrierFilm.setResolution(360));assert.equal(await page.evaluate(()=>carrierFilm.revision),4);
+ const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[],failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('response',r=>{if(r.status()>=400)failed.push(r.url())});await page.goto((process.env.PREVIEW_URL||'http://127.0.0.1:5001')+'/projects/carrier-launch/index.html?mode=live');await page.waitForFunction(()=>window.carrierFilm?.ready);await page.evaluate(()=>carrierFilm.setResolution(360));assert.equal(await page.evaluate(()=>carrierFilm.revision),5);
  const allFrames=await page.evaluate(()=>{
   const f=carrierFilm,total=Math.ceil(f.narration.duration*24),fail=[],framing=[];let previous=null,maxStep=0,maxWheelError=0;
   for(let frame=0;frame<total;frame++){

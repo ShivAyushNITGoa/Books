@@ -1,16 +1,15 @@
 {
-  "pictureRevision": 4,
-  "approvedRevision": null,
-  "mode": "live-preview-only",
-  "reason": "User requested a deeper catapult mechanism and explicitly prohibited rendering until a new request. Revision04 adds holdback/induction/braking/return and a silent cycle explorer; preview only.",
-  "blocks": [
-    "full-film encode",
-    "review video encode",
-    "range video encode"
-  ],
+  "pictureRevision": 5,
+  "approvedRevision": 5,
+  "mode": "render-authorized",
+  "reason": "User explicitly requested final 2K rendering, continuous monitoring through completion and opening the rendered video, after removing caption backgrounds and final refinement.",
+  "blocks": [],
   "allows": [
     "live browser preview",
     "source geometry tests",
-    "diagnostic stills"
-  ]
+    "diagnostic stills",
+    "full-film encode",
+    "encoded video preview"
+  ],
+  "deliveryReady": false
 }

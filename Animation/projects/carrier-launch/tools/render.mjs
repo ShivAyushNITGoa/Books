@@ -10,7 +10,7 @@ const P=fileURLToPath(new URL('../',import.meta.url)),A=path.resolve(P,'../..'),
 const args=process.argv.slice(2),option=(k,d)=>{const i=args.indexOf('--'+k);return i<0?d:args[i+1];};
 // --approved cannot bypass the user's current preview-only policy.
 const policy=JSON.parse(await readFile(P+'render-policy.json'));
-if(policy.approvedRevision!==policy.pictureRevision)throw Error('Rendering paused by user: revision04 is live-preview only until a new explicit render request.');
+if(policy.approvedRevision!==policy.pictureRevision)throw Error('Rendering paused by user: current picture revision needs an explicit render request.');
 const width=Number(option('width',1440)),height=width*16/9,fps=Number(option('fps',24)),start=Number(option('start',0)),end=Number(option('end',n.duration));
 if(![360,540,720,1080,1440].includes(width)||!(start>=0&&end>start&&end<=n.duration))throw Error('Invalid dimensions/range');
 const full=start===0&&end===n.duration,preview=args.includes('--preview');if(full&&!preview&&(width!==1440||fps!==24))throw Error('Full delivery must be1440×2560/24fps');if(![12,24].includes(fps)||(!preview&&fps!==24))throw Error('Delivery stays24fps');if(preview&&(!full||width>540))throw Error('Review must cover the full film at<=540px');if(full&&!preview&&!args.includes('--approved'))throw Error('Pass --approved for authorized full creation.');
