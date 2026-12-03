@@ -114,5 +114,16 @@ all citations and confirm conference suitability themselves.
    appropriate risk assessment. Do not bypass pre-arm checks or induce an
    airborne radio/battery failure for this study.
 6. Compile `main.tex` in Overleaf with pdfLaTeX and inspect the PDF, figure
-   legibility, references, warnings and conference page limits. This workspace
-   had no LaTeX compiler: static checks and ZIP integrity are not compilation.
+   legibility, references, warnings and conference page limits. An 8-page
+   preview was built using an old JavaScript pdfTeX with substitute font
+   shapes; it is not a substitute for the venue-compliant Overleaf build.
+
+## PDF preview build
+
+A preliminary PDF was compiled in two passes with a legacy JavaScript port of
+pdfTeX, IEEEtran V1.8b, and locally supplied fonts. Some Times font shapes
+were substituted because the legacy bundle did not include them; typography
+and pagination may differ from a current Overleaf build. References resolved
+in the preview. The author placeholders caused a LaTeX line-break optional
+argument error and were wrapped in braces to correct compilation. The preview
+is for reading, not a submission-ready or PDF eXpress-certified file.

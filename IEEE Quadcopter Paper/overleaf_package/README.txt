@@ -18,8 +18,9 @@ Revised 2 December 2026. FOCUSED DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
    data or completed failsafe test was supplied. Do not interpret the paper as
    proof of airworthiness, payload capacity, endurance or autonomous capability.
 8. Inspect the compiled PDF, layout, figure legibility, citations and page
-   limits. Static checks and ZIP integrity passed, but no local TeX compiler was
-   available, so actual compilation remains untested.
+   limits. A preliminary 8-page PDF preview was generated with a legacy
+   JavaScript pdfTeX and substitute font shapes. Recompile with Overleaf
+   pdfLaTeX and inspect its output before submitting.
 9. The documents in the outer complete package are earlier supporting drafts;
    this main.tex is the authoritative restructured manuscript.
 
