@@ -45,3 +45,22 @@ The symbolic induced-current loop and dashed field curves explain interaction an
 - `tests/film.mjs`: unchanged audio hashes/script,96 short captions,2,176 planned film-frame geometry checks,149 picture/transition probes,15 full-aircraft framing probes, source playback and no page/shader/resource errors.
 
 Use `REVIEW04.json` for a concise current QA record. Diagnostic browser stills are not video exports. Passing tests is not exhaustive artistic approval or full manual narration listening.
+
+## Preview delivery correction
+
+The latest live preview now uses a fresh port (5002), a `/latest.html` entry,
+explicit build marker `r04-preview-refresh-1`, and no-store response headers.
+It opens paused on the changed motor cutaway at 26.5 s instead of the earlier
+reveal. The picture is top-aligned, not vertically centered against the long
+sidebar. Prominent controls jump to the narrated catapult section or open the
+silent complete-cycle inspector. The bootstrap checks revision/mechanism API
+and prevents stale video-mode links from selecting a video while approval is
+absent. Shared server and locked engine are unchanged.
+
+Verified with `tests/latest-preview.mjs`: actual root redirect, revision/build,
+visible cutaway, top alignment, both entry controls, native-rate narration,
+390px layout, no-store headers, video-query live fallback and no MP4 requests;
+no browser errors. `tests/explorer.mjs` also passed all 1081 cycle checks and
+32 view probes. Inspected the actual desktop screenshot after layout correction.
+These checks do not establish what an already-open user iframe previously
+cached; the new origin avoids reusing it. No video rendered.

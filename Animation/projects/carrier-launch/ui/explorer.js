@@ -18,3 +18,10 @@ window.addEventListener('keydown',e=>{if(!opened||/INPUT|SELECT/.test(e.target.t
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&opened){running=false;draw();}});
 function tick(now){if(opened&&running&&!document.hidden){const elapsed=Math.min(.15,(now-last)/1000);time=(time+elapsed)%18;if(now-lastDraw>1000/24){draw();lastDraw=now;}}last=now;requestAnimationFrame(tick);}requestAnimationFrame(tick);
 window.carrierExplorer={open,close,seek,setView,get opened(){return opened;},get playing(){return running;},get time(){return time;},get view(){return view;}};
+
+// The latest-preview controls are above the film, so the changed mechanism is
+// discoverable without scrolling through the chapter list or restarting a film.
+const watchUpdated=document.querySelector('#show-updated-film'),inspectUpdated=document.querySelector('#show-catapult-explorer');
+if(watchUpdated){watchUpdated.disabled=false;watchUpdated.onclick=()=>{close();f.seek(20.85);f.play();document.querySelector('.screen').scrollIntoView({block:'start',behavior:'smooth'});};}
+if(inspectUpdated){inspectUpdated.disabled=false;inspectUpdated.onclick=()=>{open();seek(8.8);setView('section');document.querySelector('.screen').scrollIntoView({block:'start',behavior:'smooth'});};}
+const badge=document.querySelector('#preview-build');if(badge)badge.textContent='LATEST R04 · BUILD r04-preview-refresh-1 · LIVE ONLY';
