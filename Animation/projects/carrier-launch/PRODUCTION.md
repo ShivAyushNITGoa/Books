@@ -1,14 +1,18 @@
-# Runway at Sea — live revision02
+# Runway at Sea — live revision03
 
-**Rendering is explicitly paused by the user.** The revision01 full render was stopped at456/2176 frames and is not a delivery. Revision02 is live-preview only; `render-policy.json` blocks every video encode, including range/review jobs, even with `--approved`. Wait for a new explicit user render request before changing that policy. The only current preview is `?mode=live&v=2`.
+**Rendering is explicitly paused by the user.** The revision01 full render was stopped at456/2176 frames and is not a delivery. Revision03 is live-preview only; `render-policy.json` blocks every video encode, including range/review jobs, even with `--approved`. Wait for a new explicit user render request before changing that policy. The only current preview is `?mode=live&v=3`.
 
 New standalone portrait film requested after *The Cloud Artist*. Reuses its selected mature masculine **voice19**, native speed, rounded dimensional cartoon treatment, narration-led modular production and 1440×2560/24fps delivery workflow. The previous project and shared locked engine remain unchanged.
+
+## Latest revision — deeper catapult working
+
+The simple cutaway is replaced by a labelled electromagnetic example with rotating energy-storage housings, power conversion, sequentially lit fixed stator sections, moving induction plate, rigid neck, deck shuttle, full fighter, engaging nose-gear launch bar and a release detail. Storage/converter inserts, low drive tracking, coupling macros and projected physical-anchor callouts replace repetitive views. Steam catapults are explicitly distinguished; no universal internal mechanism is claimed. All dimensions, section layout, coupling/braking detail and field animation are schematic. See `CATAPULT_REVISION03.md` and `REVIEW03.json`. The original narration, voice19 and96 short captions remain unchanged.
 
 ## Narration and picture
 
 The supplied spoken script is preserved verbatim in `script.txt` (formatting emphasis removed, not words). Voice19 was reused directly; no re-audition, pitch shift, shortening or tempo processing. Four original WAV takes are versioned with SHA256s in `narration.json`. Native narration/mix duration90.635333s includes short joining pauses and a final tail.36 measured phrase cues generate96 short captions, each exactly2–3 words. Caption subdivisions are proportional within measured waveform-pause boundaries, not forced word alignment; those limits are explicit.
 
-`storyboard.json` maps every narration cue to48 camera shots. The requested six editing beats are all present:
+`storyboard.json` maps every narration cue to49 camera shots. The requested six editing beats are all present:
 
 1. Newly added long land-runway shot establishes the contrast. A carrier-deck fighter with **WHERE’S THE RUNWAY?** follows, then an ocean/ship scale reveal.
 2. New opened deck section shows the structural slot and moving below-deck carriage, with an animated closing lock. A throttle-control insert, nozzle/engine spool shot and actual deck-team ready signal cover the preparation clauses. The nose-gear launch bar engages the orange deck shuttle along a dark recessed catapult track. The aircraft’s own engines spool; a jet-blast deflector rises behind it.
@@ -22,18 +26,19 @@ No repeated arbitrary orbit. Explanation views hold a bearing with restrained do
 ## Accuracy / illustration boundaries
 
 - Generic **unarmed** naval twin-engine fighter and illustrative carriers; no specific service, aircraft type or measured performance is asserted.
-- Catapult launch is illustrated by a nose-gear launch bar and deck shuttle. Steam/hydraulic and electromagnetic systems differ; this film intentionally does not invent a universal internal mechanism or depict an elastic cable as actual machinery.
+- Catapult launch is illustrated by a nose-gear launch bar and deck shuttle. Steam/hydraulic and electromagnetic systems differ; the deeper insert explicitly identifies its electromagnetic example rather than claiming a universal internal mechanism or depict an elastic cable as actual machinery.
 - **Ski-jumps do not supply catapult acceleration or create lift by themselves.** The requested sentence about “extra lift” remains in the narration; the picture and small explanatory cue clarify that the ramp redirects the takeoff path. Engines provide thrust and wing airflow provides aerodynamic lift. Operational payload/aircraft limitations are not simulated.
 - Forward ship motion into the wind contributes to wind over deck. Fixed arrows enter from ahead of the bow; the ship aligns to them. Wing airflow moves from the nose toward the tail. The curves are explanatory, not CFD or a claim of equal upper/lower transit time.
 - Launch time, ship turning, ocean distance and apparent speeds are schematic/time-compressed. “Slowed for clarity” labels the launch insert; there is no precise speed readout. Hull/deck are continuously modelled forms, with attached island/sponsons, parked aircraft and safely offset crew. Wheel support, launch-bar/shuttle relationship and camera/aircraft framing have project-specific tests.
 - The three supplied image links are recorded as user references, not downloaded/copied footage. Their host is outside the sandbox’s allowed outbound hosts. All movie geometry, ocean/sky and restrained sound effects are original procedural assets; the film has no runtime network/media dependency.
 
-## Revision02 picture and captions
+## Revision02 pacing/caption foundation (retained)
 
 48 shots average1.89s, down from25 shots averaging3.63s. Faster cuts, forward/tracking camera moves and detail-to-wide match cuts preserve explanatory holds rather than introducing arbitrary orbits. Every narration clause has shot coverage. New runway, controls, deck-team, opened-slot, moving-carriage, closing-lock, gear-retraction, flat-reference/ramp and wing-section beats replace missing or repetitive coverage. Additional fighter panel seams/rivets/nozzle petals/canopy hoops, deck tie-downs, tow tractor, safety equipment and island pipework add close-view detail. Caption typography is heavier and larger, with ivory body text, cyan active-word accents, gold key terms and a dark outlined backing. There are96 cues; every cue has2 or3 words, with no script words dropped. Caption duration is based on measured phrase pauses/proportional estimates, not forced word alignment.
 
 ## Implementation
 
+- `world/catapult.js`: detailed electromagnetic-example energy/drive/coupling/release assembly.
 - `world/inserts.js`: land runway, opened launch slot/carriage, wing cross-section and additional deck equipment.
 - `world/geometry.js`: local primitives and static material batching.
 - `world/carrier.js`: connected hull, integral deck/ramp topology, launch track, shuttle, raised deflector, island, radar and galleries.
@@ -63,8 +68,8 @@ PREVIEW_URL=http://127.0.0.1:5001 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation
 
 Python tooling needs `imageio-ffmpeg` and `Pillow`; browser tooling uses installed `playwright`. Chromium defaults to `/tmp/chromium`; `CHROMIUM_PATH`/`FFMPEG_PATH` can override binaries. `npm ci --ignore-scripts --prefix Animation` restores the JS dependencies. Original voice WAVs and lossless FLAC master are deliberate small project assets. Generated MP4s, QA stills and progress logs live under ignored `Animation/output/carrier-launch/`; browser binaries, dependencies and temporary files are not versioned.
 
-## Current QA / delivery status — revision02, not an encode
+## Current QA / delivery status — revision03, not an encode
 
-Source gates passed:36 clauses/96 captions/original takes and master hashes;2,176 finite planned frame poses; system separation; launch shuttle tracking; supported deck-run heights; bounded within-shot camera rotation;15 full-aircraft silhouette endpoint probes;145 actual picture/transition probes; reverse-seek pixel reproducibility; native audio playback; mobile390px fit;1440×2560 capability still; no shader/page/resource errors. A Chromium Canvas backend change initially caused tiny caption/gradient seek differences; explicitly requesting the stable readback context resolved it rather than weakening the deterministic test.
+Source gates passed:36 clauses/96 captions/original takes and master hashes;2,176 finite planned frame poses; system separation; launch shuttle tracking; supported deck-run heights; bounded within-shot camera rotation;15 full-aircraft silhouette endpoint probes;149 actual picture/transition probes; reverse-seek pixel reproducibility; native audio playback; mobile390px fit;1440×2560 capability still; no shader/page/resource errors. A Chromium Canvas backend change initially caused tiny caption/gradient seek differences; explicitly requesting the stable readback context resolved it rather than weakening the deterministic test.
 
-The old revision01 short2K launch-range encode is not this revision. No revision02 video has been encoded. The new policy gate blocks exporting until the user explicitly requests it. Launch-bar hub/endpoint attachment, real lock motion, the crew signal, flat-reference visibility and 2–3-word caption counts have additional live source assertions. The short2K launch-range encode and full-film export are separate future gates. Do not describe a source still or range clip as the finished film. Final complete-file decode,encoded-picture/audio verification and native-player QA must pass before delivery status changes to complete. See `DELIVERY.json` once available. Technical tests do not imply exhaustive artistic inspection of every frame, manual listening to the entire narration or user approval.
+The old revision01 short2K launch-range encode is not this revision. No revision02 or revision03 video has been encoded. The new policy gate blocks exporting until the user explicitly requests it. Launch-bar hub/endpoint attachment, real lock motion, the crew signal, flat-reference visibility and 2–3-word caption counts have additional live source assertions. The short2K launch-range encode and full-film export are separate future gates. Do not describe a source still or range clip as the finished film. Final complete-file decode,encoded-picture/audio verification and native-player QA must pass before delivery status changes to complete. See `DELIVERY.json` once available. Technical tests do not imply exhaustive artistic inspection of every frame, manual listening to the entire narration or user approval.

@@ -1,0 +1,138 @@
+{
+  "revision": 3,
+  "status": "live-preview-only",
+  "videoEncoded": false,
+  "renderApprovalRequired": true,
+  "voice": "voice-19",
+  "voiceSpeed": 1,
+  "scriptAndAudioUnchanged": true,
+  "shots": 49,
+  "captionCues": 96,
+  "wordsPerCaption": [
+    2,
+    3
+  ],
+  "plannedFrameChecks": 2176,
+  "pictureProbes": 149,
+  "aircraftFramingChecks": 15,
+  "maximumWithinShotCameraStepRadians": 0.006211719306957073,
+  "mechanismChecks": {
+    "samples": [
+      {
+        "t": 25.05,
+        "phase": "drive",
+        "x": -9.948491155046824,
+        "pinError": 4.440892098500626e-16,
+        "coupled": true,
+        "active": [
+          -11.9,
+          -10.200000000000001,
+          -8.5,
+          -6.800000000000001
+        ],
+        "plateClearance": 0.1100000000000001
+      },
+      {
+        "t": 26,
+        "phase": "drive",
+        "x": -7.229968782518203,
+        "pinError": 4.440892098500626e-16,
+        "coupled": true,
+        "active": [
+          -8.5,
+          -6.800000000000001,
+          -5.100000000000001,
+          -3.4000000000000004
+        ],
+        "plateClearance": 0.1100000000000001
+      },
+      {
+        "t": 27,
+        "phase": "drive",
+        "x": 0.09573361082207121,
+        "pinError": 6.280369834735101e-16,
+        "coupled": true,
+        "active": [
+          -1.700000000000001,
+          -1.7763568394002505e-15,
+          1.6999999999999993,
+          3.3999999999999986
+        ],
+        "plateClearance": 0.1100000000000001
+      },
+      {
+        "t": 27.9,
+        "phase": "drive",
+        "x": 10.603537981269508,
+        "pinError": 4.440892098500626e-16,
+        "coupled": true,
+        "active": [
+          8.5,
+          10.2,
+          11.899999999999999,
+          13.599999999999998,
+          15.299999999999997
+        ],
+        "plateClearance": 0.1100000000000001
+      },
+      {
+        "t": 35.8,
+        "phase": "couple",
+        "x": -10,
+        "pinError": 4.440892098500626e-16,
+        "coupled": true,
+        "active": [],
+        "plateClearance": 0.1100000000000001
+      },
+      {
+        "t": 38,
+        "phase": "launch",
+        "x": -9.972653681788298,
+        "pinError": 4.440892098500626e-16,
+        "coupled": true,
+        "active": [
+          -11.9,
+          -10.200000000000001,
+          -8.5,
+          -6.800000000000001
+        ],
+        "plateClearance": 0.1100000000000001
+      },
+      {
+        "t": 38.5,
+        "phase": "launch",
+        "x": -9.159044214332678,
+        "pinError": 4.440892098500626e-16,
+        "coupled": true,
+        "active": [
+          -10.200000000000001,
+          -8.5,
+          -6.800000000000001,
+          -5.100000000000001
+        ],
+        "plateClearance": 0.1100000000000001
+      },
+      {
+        "t": 39.1,
+        "phase": "launch",
+        "x": -6.691095496383953,
+        "pinError": 4.440892098500626e-16,
+        "coupled": true,
+        "active": [
+          -8.5,
+          -6.800000000000001,
+          -5.100000000000001,
+          -3.4000000000000004
+        ],
+        "plateClearance": 0.1100000000000001
+      }
+    ],
+    "release": {
+      "stopped": true,
+      "aircraftForward": 14.552343750000006,
+      "barHidden": true
+    }
+  },
+  "errors": [],
+  "limits": "Live source/geometry/picture/seek/playback QA only. No revision03 video was encoded. Electromagnetic mechanism is a labelled illustrative example, not a universal catapult or detailed engineering simulation."
+}

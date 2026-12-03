@@ -13,22 +13,7 @@ export function landRunway(){
  const jet=fighter(scene);jet.root.position.set(-290,.06,0);
  return{scene,jet,update(t){jet.root.position.x=-290+smooth(0,2.9,t)*23;jet.update(t,{power:.25});}};
 }
-export function launchSystem(){
- const scene=lit(),fixed=new T.Group();scene.add(fixed);const deck=mat(0x456574),edge=mat(0x9db5bd),dark=mat(0x163747),gold=mat(0xffbc5b),cream=mat(0xf7e8cc);
- // Explanatory section: only the slot, shuttle, launch bar and structural guides.
- // No invented universal steam piston/electromagnetic drive or elastic cable.
- box(fixed,deck,[0,2,-2.35],[26,.65,3.9]);box(fixed,deck,[0,2,4.0],[26,.65,.65]);
- for(const z of[-.55,.55]){box(fixed,edge,[0,2.37,z],[26,.10,.12]);box(fixed,dark,[0,.9,z*.9],[26,.4,.26]);}
- for(const x of[-11,-7,-3,1,5,9]){box(fixed,edge,[x,-.15,0],[.24,2.0,3]);box(fixed,dark,[x,-1.1,0],[3.8,.3,5]);}
- const shuttle=new T.Group();scene.add(shuttle);box(shuttle,gold,[0,1.18,0],[2.0,.7,.80]);box(shuttle,edge,[0,1.95,0],[.4,1.3,.34]);box(shuttle,gold,[0,2.62,0],[1.6,.28,.92]);
- const gear=new T.Group();shuttle.add(gear);rod(gear,cream,[-1.4,3.2,0],[-.2,2.75,0],.105);rod(gear,edge,[-1.4,3.2,0],[-1.6,4.8,0],.13);
- ball(gear,edge,[-1.5,5.25,0],[4.8,.55,1.35]);
- const tire=mesh(gear,new T.CylinderGeometry(.48,.48,.34,24),dark,[-1.55,2.9,0]);tire.rotation.x=Math.PI/2;
- for(const z of[-.18,.18])mesh(gear,new T.CircleGeometry(.25,20),edge,[-1.55,2.9,z]).rotation.y=z<0?Math.PI:0;
- const latch=new T.Group();latch.position.set(-.17,2.76,0);shuttle.add(latch);box(latch,edge,[0,.12,0],[.2,.45,1.0]);
- const force=arrow(scene,0xffca70,[-10,4.1,3],[-2,4.1,3],.10);batch(fixed);batch(gear);
- return{scene,shuttle,latch,update(t,phase){const u=phase==='boost'?smooth(25.0,27.9,t):0;shuttle.position.x=-5+u*14;latch.rotation.z=phase==='boost'?0:-.7*(1-smooth(34.5,35.8,t));force.visible=phase==='boost';}};
-}
+export{launchSystem}from'./catapult.js';
 export function wingSection(){
  const scene=lit(),root=new T.Group();scene.add(root);const wing=mat(0xd9e1dc),edge=mat(0x6f929e),blue=new T.MeshBasicMaterial({color:0x5de9ed}),gold=mat(0xffc467);
  const points=[[6,0],[5.7,.4],[4.7,.77],[2.8,.9],[0,.72],[-3,.32],[-6,0],[-3,-.13],[0,-.22],[3,-.22],[5.5,-.15]];

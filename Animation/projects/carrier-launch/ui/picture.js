@@ -2,6 +2,8 @@ export function picture(ctx,n){
  const cream='#fff8e7',cyan='#71f2f4',gold='#ffd16c';
  function text(s,x,y,size=24,color=cream,align='left'){ctx.font=`800 ${size}px Film,sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y);}
  function pill(s,x=38,y=125,color=cyan){ctx.font='750 15px Film';const w=ctx.measureText(s).width+26;ctx.fillStyle='rgba(5,23,38,.94)';ctx.beginPath();ctx.roundRect(x,y-18,w,36,12);ctx.fill();ctx.strokeStyle=color+'55';ctx.lineWidth=1;ctx.stroke();text(s,x+13,y,15,color);}
+ function callout(label,x,y,key,color=cyan){const p=currentAnchors[key];if(!p||p[2]>1||p[0]<0||p[0]>540||p[1]<70||p[1]>710)return;ctx.font='750 15px Film';const w=ctx.measureText(label).width+26;ctx.strokeStyle=color+'aa';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x+w/2,y+(p[1]>y?19:-19));ctx.lineTo(x+w/2,p[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();ctx.fillStyle=color;ctx.beginPath();ctx.arc(p[0],p[1],3,0,Math.PI*2);ctx.fill();pill(label,x,y,color);}
+ let currentAnchors={};
  const keywords=/catapult|ski.jump|ramp|runway|WHOOSH|launch|speed|power|engines?|thrust|lift|wind|airflow|ocean|warship|aircraft|fighter|ship|slingshot/i;
  function caption(c,t){
   const words=c.text.split(' ');let size=39;const font=()=>ctx.font=`850 ${size}px Film,sans-serif`;font();while(ctx.measureText(c.text).width>420&&size>28){size--;font();}
@@ -14,12 +16,20 @@ export function picture(ctx,n){
    font();ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#020f1c';ctx.lineWidth=4;ctx.strokeText(words[i],cursor,y);ctx.fillStyle=keywords.test(words[i])?gold:(i===active?cyan:cream);ctx.fillText(words[i],cursor,y);cursor+=measure[i]+gap;
   }
  }
- return function draw(t,d,{width,height,captions=true,pose={}}){ctx.save();ctx.scale(width/540,height/960);
+ return function draw(t,d,{width,height,captions=true,pose={},anchors={}}){ctx.save();ctx.scale(width/540,height/960);currentAnchors=anchors;
  const shade=ctx.createLinearGradient(0,695,0,950);shade.addColorStop(0,'rgba(3,21,34,0)');shade.addColorStop(1,'rgba(3,21,34,.36)');ctx.fillStyle=shade;ctx.fillRect(0,695,540,255);
  if(d.cue==='opening'){pill('WHERE’S THE RUNWAY?',38,120,gold);}
  if(d.cue==='land')pill('Long runway');
  if(d.cue==='scale')pill('Short deck',38,125,gold);
  if(d.cue==='catapult')pill('CATAPULT',38,125,gold);
+ if(d.scene==='system')pill('Electromagnetic example',38,110,cyan);
+ if(d.cue==='emOverview'){pill('Steam systems differ',38,155,cream);callout('Deck shuttle',330,300,'shuttle',gold);}
+ if(d.cue==='emEnergy'){callout('Energy storage',38,240,'storage');callout('Power converter',302,620,'converter',gold);}
+ if(d.cue==='emDrive'){callout('Moving field',38,230,'stator');callout('Armature plate',310,620,'armature',gold);}
+ if(d.cue==='emConnection'){callout('Deck shuttle',323,250,'shuttle',gold);callout('Drive plate',38,625,'armature');}
+ if(d.cue==='emCouple'){callout('Launch bar',38,240,'bar',gold);callout('Shuttle socket',310,625,'shuttle');}
+ if(d.cue==='emLaunch'){callout('Forward force',310,625,'armature',gold);}
+ if(d.cue==='emRelease'){callout('Shuttle stops',38,230,'shuttle');callout('Jet releases',310,620,'bar',gold);}
  if(d.cue==='bar')pill('Launch bar',38,125,gold);
  if(d.cue==='cutaway'||d.cue==='boost'){pill('Deck cutaway');pill('Shuttle',38,620,gold);}
  if(d.cue==='lock')pill('Lock engages',38,125,gold);

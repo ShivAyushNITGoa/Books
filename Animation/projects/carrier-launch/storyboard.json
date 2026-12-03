@@ -1,6 +1,6 @@
 {
   "title": "Runway at Sea",
-  "revision": 2,
+  "revision": 3,
   "status": "live-review-only-rendering-blocked",
   "duration": 90.635333,
   "voice": "voice-19",
@@ -310,27 +310,28 @@
       ]
     },
     {
-      "id": "inside-the-launch-slot",
+      "id": "electromagnetic-catapult-reveal",
       "start": 20.85,
       "end": 22.63,
       "scene": "system",
+      "systemPhase": "overview",
       "eye": [
-        7,
-        7.8,
-        14
+        38,
+        25,
+        82
       ],
       "to": [
-        5,
-        6.8,
-        12
+        34,
+        21,
+        77
       ],
       "aim": [
-        -3,
+        -2,
         2,
         0
       ],
-      "fov": 43,
-      "cue": "cutaway",
+      "fov": 45,
+      "cue": "emOverview",
       "narration": [
         {
           "start": 19.192,
@@ -340,27 +341,28 @@
       ]
     },
     {
-      "id": "the-deck-provides-a-boost",
+      "id": "stored-energy-to-power-conversion",
       "start": 22.63,
       "end": 24.9,
-      "scene": "cat",
+      "scene": "system",
+      "systemPhase": "energy",
       "eye": [
-        45,
-        55,
-        112
+        -2,
+        6,
+        38
       ],
       "to": [
-        29,
-        47,
-        99
+        -4,
+        5.3,
+        36
       ],
       "aim": [
-        -25,
-        14,
-        6
+        -9,
+        0.3,
+        6.3
       ],
-      "fov": 43,
-      "cue": "track",
+      "fov": 45,
+      "cue": "emEnergy",
       "narration": [
         {
           "start": 22.6344,
@@ -375,27 +377,29 @@
       ]
     },
     {
-      "id": "shuttle-pulls-the-launch-bar",
+      "id": "travelling-field-drives-the-armature",
       "start": 24.9,
       "end": 28,
       "scene": "system",
+      "systemPhase": "drive",
+      "follow": "system",
       "eye": [
-        12,
-        8,
-        19
+        7,
+        2.8,
+        17
       ],
       "to": [
-        14,
-        7,
+        4,
+        2.5,
         16
       ],
       "aim": [
-        2,
-        2,
+        0,
+        1.8,
         0
       ],
       "fov": 45,
-      "cue": "boost",
+      "cue": "emDrive",
       "narration": [
         {
           "start": 24.7414,
@@ -440,27 +444,28 @@
       ]
     },
     {
-      "id": "a-system-below-the-deck",
+      "id": "armature-neck-and-deck-shuttle",
       "start": 30.15,
       "end": 32.6,
       "scene": "system",
+      "systemPhase": "connection",
       "eye": [
-        3,
-        6,
-        10
+        -2,
+        1.8,
+        14
       ],
       "to": [
-        1.5,
-        5.5,
-        9
+        -3,
+        1.7,
+        13
       ],
       "aim": [
-        -5,
-        2.2,
+        -10,
+        2.3,
         0
       ],
       "fov": 44,
-      "cue": "cutaway",
+      "cue": "emConnection",
       "narration": [
         {
           "start": 28.9384,
@@ -530,27 +535,28 @@
       ]
     },
     {
-      "id": "the-lock-closes",
+      "id": "launch-bar-seats-in-shuttle-clevis",
       "start": 34.5,
       "end": 35.9,
       "scene": "system",
+      "systemPhase": "couple",
       "eye": [
-        -1,
-        4.5,
-        8
+        -6,
+        5.5,
+        9
       ],
       "to": [
-        -2,
-        4.2,
-        7
+        -6.5,
+        5.1,
+        8.4
       ],
       "aim": [
-        -5,
-        2.9,
+        -10.5,
+        4.25,
         0
       ],
-      "fov": 42,
-      "cue": "lock",
+      "fov": 43,
+      "cue": "emCouple",
       "narration": [
         {
           "start": 34.5634,
@@ -620,28 +626,29 @@
       ]
     },
     {
-      "id": "whoosh-tracking-launch",
+      "id": "whoosh-coils-to-shuttle",
       "start": 37.85,
-      "end": 39.45,
-      "scene": "cat",
-      "follow": "cat",
+      "end": 39.2,
+      "scene": "system",
+      "systemPhase": "launch",
+      "follow": "system",
       "eye": [
-        17,
-        15,
-        58
+        4,
+        2.1,
+        17
       ],
       "to": [
-        11,
-        10,
-        48
+        2,
+        2,
+        16
       ],
       "aim": [
-        2,
-        2,
+        0,
+        1.7,
         0
       ],
-      "fov": 47,
-      "cue": "launch",
+      "fov": 45,
+      "cue": "emLaunch",
       "narration": [
         {
           "start": 37.8964,
@@ -657,7 +664,7 @@
     },
     {
       "id": "deck-level-speed",
-      "start": 39.45,
+      "start": 39.2,
       "end": 41.01,
       "scene": "cat",
       "follow": "cat",
@@ -718,8 +725,39 @@
       ]
     },
     {
-      "id": "gear-folds-away",
+      "id": "shuttle-stops-aircraft-releases",
       "start": 42.5,
+      "end": 43.25,
+      "scene": "system",
+      "systemPhase": "release",
+      "eye": [
+        31,
+        10,
+        43
+      ],
+      "to": [
+        32,
+        11,
+        44
+      ],
+      "aim": [
+        14,
+        4,
+        0
+      ],
+      "fov": 45,
+      "cue": "emRelease",
+      "narration": [
+        {
+          "start": 38.9024,
+          "end": 43.6614,
+          "text": "The catapult launches the fighter jet forward at incredible speed in just a few seconds!"
+        }
+      ]
+    },
+    {
+      "id": "gear-folds-away",
+      "start": 43.25,
       "end": 44,
       "scene": "cat",
       "follow": "cat",
@@ -1268,27 +1306,29 @@
       ]
     },
     {
-      "id": "catapults-recap",
+      "id": "catapult-force-chain-recap",
       "start": 76.6,
       "end": 77.65,
       "scene": "system",
+      "systemPhase": "recap",
+      "follow": "system",
       "eye": [
-        2,
-        5.5,
-        10
+        7,
+        3,
+        18
       ],
       "to": [
-        1,
         5,
-        9
+        2.6,
+        17
       ],
       "aim": [
-        -5,
-        2.4,
+        0,
+        2,
         0
       ],
       "fov": 43,
-      "cue": "cutaway",
+      "cue": "emConnection",
       "narration": [
         {
           "start": 76.6862,
@@ -1518,7 +1558,8 @@
     "The shuttle connects to the nose-gear launch bar.",
     "The ski-jump redirects the aircraft upward; engine thrust and wing lift remain essential.",
     "Relative airflow enters from nose to tail.",
-    "Slingshot is explicitly an analogy, not an actual elastic mechanism."
+    "Slingshot is explicitly an analogy, not an actual elastic mechanism.",
+    "The deeper under-deck motor is explicitly an electromagnetic example; steam systems differ. Field colours and sectional dimensions are schematic."
   ],
   "approvalRequired": true
 }
