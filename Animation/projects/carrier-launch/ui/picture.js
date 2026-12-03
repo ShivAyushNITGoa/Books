@@ -16,7 +16,7 @@ export function picture(ctx,n){
    font();ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#020f1c';ctx.lineWidth=4;ctx.strokeText(words[i],cursor,y);ctx.fillStyle=keywords.test(words[i])?gold:(i===active?cyan:cream);ctx.fillText(words[i],cursor,y);cursor+=measure[i]+gap;
   }
  }
- return function draw(t,d,{width,height,captions=true,pose={},anchors={}}){ctx.save();ctx.scale(width/540,height/960);currentAnchors=anchors;
+ return function draw(t,d,{width,height,captions=true,pose={},anchors={},captionOverride=null}){ctx.save();ctx.scale(width/540,height/960);currentAnchors=anchors;
  const shade=ctx.createLinearGradient(0,695,0,950);shade.addColorStop(0,'rgba(3,21,34,0)');shade.addColorStop(1,'rgba(3,21,34,.36)');ctx.fillStyle=shade;ctx.fillRect(0,695,540,255);
  if(d.cue==='opening'){pill('WHERE’S THE RUNWAY?',38,120,gold);}
  if(d.cue==='land')pill('Long runway');
@@ -24,12 +24,17 @@ export function picture(ctx,n){
  if(d.cue==='catapult')pill('CATAPULT',38,125,gold);
  if(d.scene==='system')pill('Electromagnetic example',38,110,cyan);
  if(d.cue==='emOverview'){pill('Steam systems differ',38,155,cream);callout('Deck shuttle',330,300,'shuttle',gold);}
+ if(d.cue==='emExploded'){pill('Exploded · paused',38,155,gold);callout('Drive plate',38,610,'armature');callout('Fixed stator',325,650,'stator',gold);}
+ if(d.cue==='emField'){pill('Field schematic',38,155);callout('Induced current',305,260,'current',gold);callout('Sequenced coils',38,630,'stator');}
+ if(d.cue==='emHoldback'){callout('Holdback engaged',38,240,'holdback',gold);callout('Launch coupling',302,620,'shuttle');}
+ if(d.cue==='emBrake'){callout('Shuttle braking',38,240,'brake',gold);callout('Aircraft free',310,620,'bar');}
+ if(d.cue==='emReset'){callout('Return stroke',38,230,'armature');}
  if(d.cue==='emEnergy'){callout('Energy storage',38,240,'storage');callout('Power converter',302,620,'converter',gold);}
- if(d.cue==='emDrive'){callout('Moving field',38,230,'stator');callout('Armature plate',310,620,'armature',gold);}
+ if(d.cue==='emDrive'){callout(t>26.45?'Induced current':'Moving field',38,230,t>26.45?'current':'stator',t>26.45?gold:cyan);callout('Armature plate',310,620,'armature',gold);}
  if(d.cue==='emConnection'){callout('Deck shuttle',323,250,'shuttle',gold);callout('Drive plate',38,625,'armature');}
  if(d.cue==='emCouple'){callout('Launch bar',38,240,'bar',gold);callout('Shuttle socket',310,625,'shuttle');}
  if(d.cue==='emLaunch'){callout('Forward force',310,625,'armature',gold);}
- if(d.cue==='emRelease'){callout('Shuttle stops',38,230,'shuttle');callout('Jet releases',310,620,'bar',gold);}
+ if(d.cue==='emRelease'){callout(pose.braking?'Shuttle braking':'Shuttle stops',38,230,'shuttle');callout('Jet releases',310,620,'bar',gold);}
  if(d.cue==='bar')pill('Launch bar',38,125,gold);
  if(d.cue==='cutaway'||d.cue==='boost'){pill('Deck cutaway');pill('Shuttle',38,620,gold);}
  if(d.cue==='lock')pill('Lock engages',38,125,gold);
@@ -48,6 +53,7 @@ export function picture(ctx,n){
  if(d.cue==='airflow')pill('Relative airflow');
  if(d.cue==='liftSection'){pill('Wing section');pill('Lift ↑',365,250,gold);}
  if(d.cue==='ending'&&t>88.3)pill('RUNWAY AT SEA',38,125,gold);
- if(captions){const c=n.captions.find(c=>t>=c.start&&t<c.end);if(c)caption(c,t);}
+ if(captionOverride)caption({text:captionOverride,start:0,end:1},.5);
+ else if(captions){const c=n.captions.find(c=>t>=c.start&&t<c.end);if(c)caption(c,t);}
  ctx.restore();};
 }

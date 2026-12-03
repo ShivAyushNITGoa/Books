@@ -1,0 +1,40 @@
+{
+  "revision": 4,
+  "status": "live-preview-only",
+  "renderApprovalRequired": true,
+  "videoEncoded": false,
+  "voice": "voice-19",
+  "voiceSpeed": 1,
+  "narrationUnchanged": true,
+  "filmShots": 49,
+  "captionCues": 96,
+  "wordsPerCaption": [
+    2,
+    3
+  ],
+  "filmPlannedFrameChecks": 2176,
+  "filmPictureProbes": 149,
+  "fullAircraftFramingChecks": 15,
+  "explorerCycleSeconds": 18,
+  "explorerStages": [
+    "energy",
+    "couple",
+    "tension",
+    "launch",
+    "brake",
+    "release",
+    "reset",
+    "ready"
+  ],
+  "explorerStateChecks": 1081,
+  "explorerViewStageProbes": 32,
+  "explorerSilent": true,
+  "restoresFilmTime": true,
+  "explodedViewPauses": true,
+  "assembledGeometryRestored": {
+    "motor": 0,
+    "plate": 1.36
+  },
+  "errors": [],
+  "limits": "Live film and silent explorer source/picture/control QA. No revision04 MP4 was encoded. Electromagnetic operation and all timing/field/winding details remain explanatory, not operational data or engineering simulation."
+}

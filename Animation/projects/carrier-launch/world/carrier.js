@@ -57,7 +57,8 @@ export function carrier(parent,{ski=false}={}){
  // Raised jet-blast deflector lives aft of the launch start, never in front of wheels.
  const deflector=new T.Group();deflector.position.set(-84,14.12,6);root.add(deflector);box(deflector,side,[-2,0,0],[4,.24,13]);for(let z=-5;z<=5;z+=2)box(deflector,hullMat,[-2,-.18,z],[3.6,.2,.13]);
  const shuttle=new T.Group();root.add(shuttle);box(shuttle,gold,[0,.11,0],[1.65,.18,.86]);box(shuttle,side,[.4,.23,0],[.35,.22,.8]);for(const z of[-.35,.35]){box(shuttle,side,[0,.23,z],[.65,.27,.10]);ball(shuttle,black,[0,.23,z*1.23],[.065,.065,.03]);}for(const x of[-.55,.55])for(const z of[-.26,.26])ball(shuttle,black,[x,.215,z],[.035,.025,.035]);
+ const holdback=new T.Group();holdback.position.set(-64.4,14.08,6);root.add(holdback);box(holdback,side,[0,0,0],[.6,.10,.6]);const holdArm=new T.Group();holdback.add(holdArm);rod(holdArm,side,[0,0,0],[3.15,.87,0],.075);ball(holdArm,gold,[3.15,.87,0],[.1,.1,.12]);batch(holdArm);
  const flag=new T.Group();flag.position.set(-10,39,-24);root.add(flag);rod(flag,side,[0,0,0],[0,3,0],.05);slab(flag,[[0,0],[2.8,.4],[2.3,1.1],[0,.8]],.02,gold,2.7).rotation.x=0;
  batch(fixed);batch(radar);batch(deflector);batch(shuttle);
- return{root,radar,deflector,shuttle,update(t,{power=0,shuttleX=-59.85}={}){radar.rotation.y=t*.3;deflector.rotation.z=-power*.9;deflector.visible=!ski;shuttle.visible=!ski;shuttle.position.set(Math.min(126,shuttleX),14,6);flag.rotation.x=.08*Math.sin(t*4);},ski};
+ return{root,radar,deflector,shuttle,update(t,{power=0,shuttleX=-59.85}={}){radar.rotation.y=t*.3;holdback.visible=!ski;holdArm.rotation.z=shuttleX>-59.80?-.25:0;deflector.rotation.z=-power*.9;deflector.visible=!ski;shuttle.visible=!ski;shuttle.position.set(Math.min(126,shuttleX),14,6);flag.rotation.x=.08*Math.sin(t*4);},ski};
 }

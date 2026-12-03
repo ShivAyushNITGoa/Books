@@ -2,15 +2,15 @@ import assert from'node:assert/strict';
 import{chromium}from'playwright';
 import{readFile,writeFile,mkdir}from'node:fs/promises';
 import{createHash}from'node:crypto';
-const P=new URL('../',import.meta.url),out=new URL('../../../output/carrier-launch/review03-qa/',import.meta.url),n=JSON.parse(await readFile(new URL('narration.json',P)));await mkdir(out,{recursive:true});
+const P=new URL('../',import.meta.url),out=new URL('../../../output/carrier-launch/review04-qa/',import.meta.url),n=JSON.parse(await readFile(new URL('narration.json',P)));await mkdir(out,{recursive:true});
 for(const t of[...n.takes,{file:n.losslessMix,sha256:n.losslessMasterSha256}])assert.equal(createHash('sha256').update(await readFile(new URL(t.file,P))).digest('hex'),t.sha256);
-const policy=JSON.parse(await readFile(new URL('render-policy.json',P)));assert.equal(policy.pictureRevision,3);assert.equal(policy.approvedRevision,null);assert.equal(policy.mode,'live-preview-only');
+const policy=JSON.parse(await readFile(new URL('render-policy.json',P)));assert.equal(policy.pictureRevision,4);assert.equal(policy.approvedRevision,null);assert.equal(policy.mode,'live-preview-only');
 assert.equal(n.voiceId,'voice-19');assert.equal(n.speed,1);assert.equal(n.phrases.length,36);assert.equal(n.captions.length,96);for(const c of n.captions)assert([2,3].includes(c.text.split(' ').length));
 const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');assert.equal(normalize(n.phrases.map(p=>p.text).join(' ')),normalize(await readFile(new URL('script.txt',P),'utf8')));assert.equal(normalize(n.captions.map(p=>p.text).join(' ')),normalize(await readFile(new URL('script.txt',P),'utf8')));
 for(let i=0;i<n.captions.length;i++){const c=n.captions[i];assert(c.start>=0&&c.end>c.start&&c.end<n.duration);if(i)assert(c.start>=n.captions[i-1].end-.001);}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required']});
 try{
- const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[],failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('response',r=>{if(r.status()>=400)failed.push(r.url())});await page.goto((process.env.PREVIEW_URL||'http://127.0.0.1:5001')+'/projects/carrier-launch/index.html?mode=live');await page.waitForFunction(()=>window.carrierFilm?.ready);await page.evaluate(()=>carrierFilm.setResolution(360));assert.equal(await page.evaluate(()=>carrierFilm.revision),3);
+ const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[],failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('response',r=>{if(r.status()>=400)failed.push(r.url())});await page.goto((process.env.PREVIEW_URL||'http://127.0.0.1:5001')+'/projects/carrier-launch/index.html?mode=live');await page.waitForFunction(()=>window.carrierFilm?.ready);await page.evaluate(()=>carrierFilm.setResolution(360));assert.equal(await page.evaluate(()=>carrierFilm.revision),4);
  const allFrames=await page.evaluate(()=>{
   const f=carrierFilm,total=Math.ceil(f.narration.duration*24),fail=[],framing=[];let previous=null,maxStep=0,maxWheelError=0;
   for(let frame=0;frame<total;frame++){
@@ -45,11 +45,11 @@ try{
  const f=carrierFilm,result={samples:[]};
  for(const t of[25.05,26,27,27.9,35.8,38,38.5,39.1]){
   const m=f.render(t,{draw:false}),s=f.system;s.aircraft.root.updateMatrixWorld(true);const pin=s.aircraft.root.position.clone().set(1.15,-.76,0).applyMatrix4(s.aircraft.bar.matrixWorld),shoe=s.shuttle.position.clone().add({x:0,y:3.94,z:0});
-  result.samples.push({t,phase:s.state.phase,x:s.state.x,pinError:pin.distanceTo(shoe),coupled:s.state.coupled,active:s.state.activeSegments,plateClearance:s.armature.position.y-s.armature.scale.y/2-1.11});
+  result.samples.push({t,phase:s.state.phase,x:s.state.x,pinError:pin.distanceTo(shoe),coupled:s.state.coupled,active:s.state.activeSegments,plateClearance:s.armature.position.y-s.armature.scale.y/2-1.115});
  }
- f.render(42.52,{draw:false});const a={shuttle:f.system.state.x,jet:f.system.aircraft.root.position.x};f.render(43.22,{draw:false});result.release={stopped:Math.abs(a.shuttle-f.system.state.x)<1e-8,aircraftForward:f.system.aircraft.root.position.x-a.jet,barHidden:!f.system.aircraft.bar.visible};return result;
+ f.render(43.02,{draw:false});const a={shuttle:f.system.state.x,jet:f.system.aircraft.root.position.x};f.render(43.22,{draw:false});result.release={stopped:Math.abs(a.shuttle-f.system.state.x)<1e-8,aircraftForward:f.system.aircraft.root.position.x-a.jet,barHidden:!f.system.aircraft.bar.visible};return result;
  });for(const s of mechanism.samples){assert(s.coupled&&s.pinError<1e-6,JSON.stringify(s));assert(s.plateClearance>.10&&s.plateClearance<.12);if(s.phase!=='couple')assert(s.active.length>=2&&s.active.length<=5);}
- assert(mechanism.release.stopped&&mechanism.release.aircraftForward>10&&mechanism.release.barHidden);
+ assert(mechanism.release.stopped&&mechanism.release.aircraftForward>3&&mechanism.release.barHidden);
  const times=[0,1.5,4,5.5,8.5,10,12,14.5,16,17.8,20,21.6,23.7,25.3,26.5,27.6,29,31,33,34,35.2,36.5,37.4,38.3,39.8,41.7,43,44.5,45.7,48,49.7,51.5,53.5,56,58.5,60.5,61.4,63,65,67,68.7,70.5,72.5,75,77.1,78.2,80,82.5,83.8,85,87,89.5];
  for(const s of(await page.evaluate(()=>carrierFilm.shots)))for(const offset of[-.04,.04])if(s.start+offset>0)times.push(s.start+offset);
  const probes=[];for(const t of times){const r=await page.evaluate(t=>{const f=carrierFilm,m=f.render(t),ctx=f.canvas.getContext('2d'),d=ctx.getImageData(0,0,f.canvas.width,f.canvas.height).data;let sum=0,sq=0,hash=2166136261;for(let i=0;i<d.length;i+=16){const l=(d[i]+d[i+1]+d[i+2])/3;sum+=l;sq+=l*l;hash=Math.imul(hash^d[i],16777619);}const k=d.length/16,mean=sum/k;return{t,mean,std:Math.sqrt(sq/k-mean*mean),hash:hash>>>0,shot:m.shot,png:f.canvas.toDataURL().split(',')[1]}},t);assert(r.mean>8&&r.std>5,JSON.stringify(r));const{png,...probe}=r;probes.push(probe);if(times.indexOf(t)<50)await writeFile(new URL(`probe-${String(t).replace('.','_')}.png`,out),Buffer.from(png,'base64'));}

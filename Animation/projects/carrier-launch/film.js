@@ -6,6 +6,7 @@ import{person,cockpit}from'./world/people.js';
 import{airflow,analogy}from'./world/explainers.js';
 import{directionAt,shots,smooth,clamp}from'./direction.js';
 import{picture}from'./ui/picture.js';
+import{cycleState,cycleStages,cycleDuration}from'./world/catapult-cycle.js';
 import{landRunway,launchSystem,wingSection,deckDetail}from'./world/inserts.js';
 const narration=await(await fetch('./narration.json')).json();await document.fonts.load('700 27px Film');
 const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true}),glCanvas=document.createElement('canvas');
@@ -66,6 +67,19 @@ export function render(t,{draw=true}={}){
  document.querySelector('#seek').value=time;document.querySelector('#clock').textContent=format(time)+' / '+format(narration.duration);document.querySelector('#shot').textContent=d.id.replaceAll('-',' ');
  lastMeta={time,shot:d.id,scene:d.scene,eye,aim,pose,width,height,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};return lastMeta;
 }
+// Silent companion explorer: independent of, and never stretched into, the narration.
+export function inspectCatapult(seconds,view='section'){
+ pause();const state=cycleState(view==='exploded'?5.8:seconds);const options={...state,explode:view==='exploded'?1:0,showField:view==='field'||state.phase==='launch',fieldCloseup:view==='field'};const result=system.update(seconds,state.phase,options);let eye,aim;
+ if(view==='exploded'){eye=[7,13,44];aim=[-5,.5,0];}
+ else if(view==='field'){eye=[state.x+2,2.6,10];aim=[state.x,1.45,.3];}
+ else if(state.phase==='energy'){eye=[-2,6,38];aim=[-9,.3,6.3];}
+ else if(view==='deck'){eye=[state.x+10,14,32];aim=[state.x,4,0];}
+ else{eye=[state.x+7,5.2,31];aim=[state.x,2.4,0];}
+ camera.fov=44;camera.position.fromArray(eye);camera.up.set(0,1,0);camera.lookAt(...aim);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);renderer.render(system.scene,camera);ctx.drawImage(glCanvas,0,0,width,height);
+ const anchors={};for(const[k,v]of Object.entries(system.anchors)){const p=v.clone().project(camera);anchors[k]=[(p.x+1)*270,(1-p.y)*480,p.z];}
+ const cue=view==='exploded'?'emExploded':view==='field'?'emField':state.phase==='energy'?'emEnergy':state.phase==='couple'?'emCouple':state.phase==='tension'?'emHoldback':state.phase==='brake'?'emBrake':state.phase==='release'?'emRelease':state.phase==='reset'?'emReset':'emLaunch';
+ paint(-1,{scene:'system',cue},{width,height,captions:true,pose:result,anchors,captionOverride:view==='exploded'?'Exploded assembly':state.label});return{...state,view,...result};
+}
 const format=t=>Math.floor(t/60)+':'+Math.floor(t%60).toString().padStart(2,'0');
 function pause(){playing=false;audio.pause();document.querySelector('#play').textContent='Play with sound';}
 function seek(t){pause();audio.currentTime=Math.max(0,Math.min(narration.duration,t));render(audio.currentTime);}
@@ -73,5 +87,7 @@ async function play(){if(!ready)return;if(playing){pause();return;}if(time>=narr
 document.querySelector('#play').onclick=play;document.querySelector('#restart').onclick=()=>seek(0);document.querySelector('#seek').max=narration.duration;document.querySelector('#seek').oninput=e=>seek(+e.target.value);document.querySelector('#quality').onchange=e=>setResolution(+e.target.value);document.querySelector('#cc').onclick=e=>{captions=!captions;e.target.textContent=captions?'Captions on':'Captions off';render(time);};document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>seek(+b.dataset.time));
 audio.onended=()=>{pause();render(narration.duration);};audio.onerror=()=>{pause();document.querySelector('#error').textContent='Narration unavailable. Reload to retry.';};document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});glCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();ready=false;document.querySelector('#error').textContent='Graphics interrupted; reload to restore picture.';});window.addEventListener('keydown',e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();play();}if(e.code==='ArrowRight')seek(time+5);if(e.code==='ArrowLeft')seek(time-5);});
 let previous=-1;function tick(){if(playing&&Math.abs(audio.currentTime-previous)>1/30){previous=audio.currentTime;try{render(previous);}catch(e){pause();ready=false;document.querySelector('#error').textContent='Picture failed: '+e.message;}}requestAnimationFrame(tick);}requestAnimationFrame(tick);
-window.carrierFilm={revision:3,render,seek,play,pause,setResolution,launchPose,directionAt,shots,canvas,renderer,camera,jet,flat,ramp,vessel,flow,land,system,section,crew,profileGuide,audio,narration,scenes:{world:world.scene,wing:wingWorld.scene,pilot:pilot.scene,analogy:sling.scene,land:land.scene,system:system.scene,section:section.scene},get ready(){return ready;},get meta(){return lastMeta;}};
-setResolution(Number(new URLSearchParams(location.search).get('width'))||540);render(Number(new URLSearchParams(location.search).get('t'))||0);ready=true;document.querySelector('#play').disabled=false;document.querySelector('#seek').disabled=false;document.querySelector('#connection').textContent='Revision 03 · catapult redesign · live only';document.querySelector('#play').textContent='Play with sound';
+window.carrierFilm={revision:4,render,inspectCatapult,cycleStages,cycleDuration,seek,play,pause,setResolution,launchPose,directionAt,shots,canvas,renderer,camera,jet,flat,ramp,vessel,flow,land,system,section,crew,profileGuide,audio,narration,scenes:{world:world.scene,wing:wingWorld.scene,pilot:pilot.scene,analogy:sling.scene,land:land.scene,system:system.scene,section:section.scene},get ready(){return ready;},get meta(){return lastMeta;}};
+setResolution(Number(new URLSearchParams(location.search).get('width'))||540);render(Number(new URLSearchParams(location.search).get('t'))||0);ready=true;document.querySelector('#play').disabled=false;document.querySelector('#seek').disabled=false;document.querySelector('#connection').textContent='Revision 04 · complete catapult cycle · live only';document.querySelector('#play').textContent='Play with sound';
+
+import('./ui/explorer.js').catch(e=>{document.querySelector('#error').textContent='Mechanism explorer unavailable: '+e.message;});

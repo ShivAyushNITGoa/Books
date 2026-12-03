@@ -1,7 +1,7 @@
 export const clamp=x=>Math.max(0,Math.min(1,x));
 export const smooth=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u);};
 const lerp=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
-// Revision03: narration-locked insert/answer/action coverage. Fast transfers are
+// Revision04: narration-locked insert/answer/action coverage. Fast transfers are
 // actual edits, not an orbit; each explanation still has a readable settle.
 export const shots=[
 {id:'land-runway-for-scale',start:0,end:3.15,scene:'land',follow:'land',eye:[-48,10,22],to:[-40,9,20],aim:[6,2,0],fov:45,cue:'land'},
@@ -23,7 +23,7 @@ export const shots=[
 {id:'twin-engines-spool',start:33.5,end:34.5,scene:'cat',eye:[-88,18,21],to:[-84,17,19],aim:[-72,16,6],fov:43,cue:'engines'},
 {id:'launch-bar-seats-in-shuttle-clevis',start:34.5,end:35.9,scene:'system',systemPhase:'couple',eye:[-6,5.5,9],to:[-6.5,5.1,8.4],aim:[-10.5,4.25,0],fov:43,cue:'emCouple'},
 {id:'director-signals-ready',start:35.9,end:36.95,scene:'cat',eye:[-62,18.1,25],to:[-64,17.6,23],aim:[-70,16.3,17],fov:43,cue:'crew'},
-{id:'and-then-hold',start:36.95,end:37.85,scene:'cat',eye:[-45,17.5,20],to:[-48,17,18],aim:[-61,15.4,6],fov:43,cue:'ready'},
+{id:'holdback-restrains-engine-thrust',start:36.95,end:37.85,scene:'system',systemPhase:'tension',eye:[-4,5.3,13],to:[-4.5,5.0,12],aim:[-11.3,4.3,0],fov:43,cue:'emHoldback'},
 {id:'whoosh-coils-to-shuttle',start:37.85,end:39.2,scene:'system',systemPhase:'launch',follow:'system',eye:[4,2.1,17],to:[2,2.0,16],aim:[0,1.7,0],fov:45,cue:'emLaunch'},
 {id:'deck-level-speed',start:39.2,end:41.01,scene:'cat',follow:'cat',eye:[3,7,54],to:[-2,7.5,51],aim:[0,2,0],fov:46,cue:'launch'},
 {id:'clear-of-the-bow',start:41.01,end:42.5,scene:'cat',follow:'departure',eye:[45,17,62],to:[42,17,60],aim:[0,1,0],fov:45,cue:'departure'},
@@ -45,7 +45,7 @@ export const shots=[
 {id:'airflow-over-the-wings',start:69.5,end:71.5,scene:'wing',eye:[25,18,36],to:[23,16,34],aim:[0,3,0],fov:44,cue:'airflow'},
 {id:'wing-section-lift',start:71.5,end:73.9,scene:'section',eye:[10,6,33],to:[9,5.5,31],aim:[0,1.5,0],fov:43,cue:'liftSection'},
 {id:'powerful-engines',start:73.9,end:76.6,scene:'cat',eye:[-88,18,23],to:[-83,17,20],aim:[-71,16,6],fov:43,cue:'engines'},
-{id:'catapult-force-chain-recap',start:76.6,end:77.65,scene:'system',systemPhase:'recap',follow:'system',eye:[7,3,18],to:[5,2.6,17],aim:[0,2,0],fov:43,cue:'emConnection'},
+{id:'empty-shuttle-return',start:76.6,end:77.65,scene:'system',systemPhase:'reset',follow:'system',eye:[7,3,18],to:[5,2.6,17],aim:[0,2,0],fov:43,cue:'emReset'},
 {id:'ski-jumps-recap',start:77.65,end:78.9,scene:'ski',eye:[125,29,104],to:[124,27,100],aim:[119,17,6],fov:43,cue:'ski'},
 {id:'wind-assistance',start:78.9,end:81.15,scene:'wing',eye:[25,18,36],to:[22,16,33],aim:[0,3,0],fov:44,cue:'airflow'},
 {id:'floating-airport-launch',start:81.15,end:83.2,scene:'cat',follow:'cat',eye:[26,22,78],to:[22,18,68],aim:[2,2,0],fov:45,cue:'finalLaunch'},

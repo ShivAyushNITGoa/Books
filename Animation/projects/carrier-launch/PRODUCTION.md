@@ -1,10 +1,14 @@
-# Runway at Sea — live revision03
+# Runway at Sea — live revision04
 
-**Rendering is explicitly paused by the user.** The revision01 full render was stopped at456/2176 frames and is not a delivery. Revision03 is live-preview only; `render-policy.json` blocks every video encode, including range/review jobs, even with `--approved`. Wait for a new explicit user render request before changing that policy. The only current preview is `?mode=live&v=3`.
+**Rendering is explicitly paused by the user.** The revision01 full render was stopped at456/2176 frames and is not a delivery. Revision04 is live-preview only; `render-policy.json` blocks every video encode, including range/review jobs, even with `--approved`. Wait for a new explicit user render request before changing that policy. The only current preview is `?mode=live&v=4`.
 
 New standalone portrait film requested after *The Cloud Artist*. Reuses its selected mature masculine **voice19**, native speed, rounded dimensional cartoon treatment, narration-led modular production and 1440×2560/24fps delivery workflow. The previous project and shared locked engine remain unchanged.
 
-## Latest revision — deeper catapult working
+## Latest revision — complete cycle and inspection explorer
+
+Revision04 adds actual winding-turn geometry, a distinct holdback/tension insert, induced-current and field schematics, shuttle braking and empty return. A new silent18-second companion explorer has eight stages, a scrubber, play/pause, and deck/cutaway/magnetic/paused-exploded inspection views. It pauses and preserves the narrated film position; it does not append or retime narration. See `CATAPULT_REVISION04.md` and `REVIEW04.json`. No video was encoded.
+
+## Revision03 foundation — deeper catapult working (retained)
 
 The simple cutaway is replaced by a labelled electromagnetic example with rotating energy-storage housings, power conversion, sequentially lit fixed stator sections, moving induction plate, rigid neck, deck shuttle, full fighter, engaging nose-gear launch bar and a release detail. Storage/converter inserts, low drive tracking, coupling macros and projected physical-anchor callouts replace repetitive views. Steam catapults are explicitly distinguished; no universal internal mechanism is claimed. All dimensions, section layout, coupling/braking detail and field animation are schematic. See `CATAPULT_REVISION03.md` and `REVIEW03.json`. The original narration, voice19 and96 short captions remain unchanged.
 
@@ -38,6 +42,8 @@ No repeated arbitrary orbit. Explanation views hold a bearing with restrained do
 
 ## Implementation
 
+- `world/catapult-cycle.js`: independent, pure silent-cycle state with smooth acceleration/braking/return.
+- `ui/explorer.js`: stage/view controls, scrubbing and narration-position restoration.
 - `world/catapult.js`: detailed electromagnetic-example energy/drive/coupling/release assembly.
 - `world/inserts.js`: land runway, opened launch slot/carriage, wing cross-section and additional deck equipment.
 - `world/geometry.js`: local primitives and static material batching.
@@ -60,6 +66,7 @@ From repository root, using already installed Animation dependencies and a local
 PORT=5001 node Animation/projects/carrier-launch/tools/preview.mjs
 Animation/.venv/bin/python Animation/projects/carrier-launch/tools/prepare-audio.py
 PREVIEW_URL=http://127.0.0.1:5001 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tests/film.mjs
+PREVIEW_URL=http://127.0.0.1:5001 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tests/explorer.mjs
 # BLOCKED until user requests rendering again:
 # LD_LIBRARY_PATH=/tmp/al2023/lib node Animation/projects/carrier-launch/tools/render.mjs --approved
 Animation/.venv/bin/python Animation/projects/carrier-launch/tools/verify-final.py
@@ -68,8 +75,8 @@ PREVIEW_URL=http://127.0.0.1:5001 LD_LIBRARY_PATH=/tmp/al2023/lib node Animation
 
 Python tooling needs `imageio-ffmpeg` and `Pillow`; browser tooling uses installed `playwright`. Chromium defaults to `/tmp/chromium`; `CHROMIUM_PATH`/`FFMPEG_PATH` can override binaries. `npm ci --ignore-scripts --prefix Animation` restores the JS dependencies. Original voice WAVs and lossless FLAC master are deliberate small project assets. Generated MP4s, QA stills and progress logs live under ignored `Animation/output/carrier-launch/`; browser binaries, dependencies and temporary files are not versioned.
 
-## Current QA / delivery status — revision03, not an encode
+## Current QA / delivery status — revision04, not an encode
 
 Source gates passed:36 clauses/96 captions/original takes and master hashes;2,176 finite planned frame poses; system separation; launch shuttle tracking; supported deck-run heights; bounded within-shot camera rotation;15 full-aircraft silhouette endpoint probes;149 actual picture/transition probes; reverse-seek pixel reproducibility; native audio playback; mobile390px fit;1440×2560 capability still; no shader/page/resource errors. A Chromium Canvas backend change initially caused tiny caption/gradient seek differences; explicitly requesting the stable readback context resolved it rather than weakening the deterministic test.
 
-The old revision01 short2K launch-range encode is not this revision. No revision02 or revision03 video has been encoded. The new policy gate blocks exporting until the user explicitly requests it. Launch-bar hub/endpoint attachment, real lock motion, the crew signal, flat-reference visibility and 2–3-word caption counts have additional live source assertions. The short2K launch-range encode and full-film export are separate future gates. Do not describe a source still or range clip as the finished film. Final complete-file decode,encoded-picture/audio verification and native-player QA must pass before delivery status changes to complete. See `DELIVERY.json` once available. Technical tests do not imply exhaustive artistic inspection of every frame, manual listening to the entire narration or user approval.
+The old revision01 short2K launch-range encode is not this revision. No revision02, revision03 or revision04 video has been encoded. The explorer additionally passes1,081 state checks and32 actual view/stage picture probes, including silent playback and restoring narration after inspection. The new policy gate blocks exporting until the user explicitly requests it. Launch-bar hub/endpoint attachment, real lock motion, the crew signal, flat-reference visibility and 2–3-word caption counts have additional live source assertions. The short2K launch-range encode and full-film export are separate future gates. Do not describe a source still or range clip as the finished film. Final complete-file decode,encoded-picture/audio verification and native-player QA must pass before delivery status changes to complete. See `DELIVERY.json` once available. Technical tests do not imply exhaustive artistic inspection of every frame, manual listening to the entire narration or user approval.

@@ -1,7 +1,7 @@
 {
   "title": "Runway at Sea",
-  "revision": 3,
-  "status": "live-review-only-rendering-blocked",
+  "revision": 4,
+  "status": "live-review-and-silent-mechanism-explorer-only",
   "duration": 90.635333,
   "voice": "voice-19",
   "format": "9:16 · 1440×2560 · 24fps",
@@ -596,27 +596,28 @@
       ]
     },
     {
-      "id": "and-then-hold",
+      "id": "holdback-restrains-engine-thrust",
       "start": 36.95,
       "end": 37.85,
-      "scene": "cat",
+      "scene": "system",
+      "systemPhase": "tension",
       "eye": [
-        -45,
-        17.5,
-        20
+        -4,
+        5.3,
+        13
       ],
       "to": [
-        -48,
-        17,
-        18
+        -4.5,
+        5,
+        12
       ],
       "aim": [
-        -61,
-        15.4,
-        6
+        -11.3,
+        4.3,
+        0
       ],
       "fov": 43,
-      "cue": "ready",
+      "cue": "emHoldback",
       "narration": [
         {
           "start": 36.9984,
@@ -1306,11 +1307,11 @@
       ]
     },
     {
-      "id": "catapult-force-chain-recap",
+      "id": "empty-shuttle-return",
       "start": 76.6,
       "end": 77.65,
       "scene": "system",
-      "systemPhase": "recap",
+      "systemPhase": "reset",
       "follow": "system",
       "eye": [
         7,
@@ -1328,7 +1329,7 @@
         0
       ],
       "fov": 43,
-      "cue": "emConnection",
+      "cue": "emReset",
       "narration": [
         {
           "start": 76.6862,
@@ -1561,5 +1562,26 @@
     "Slingshot is explicitly an analogy, not an actual elastic mechanism.",
     "The deeper under-deck motor is explicitly an electromagnetic example; steam systems differ. Field colours and sectional dimensions are schematic."
   ],
-  "approvalRequired": true
+  "approvalRequired": true,
+  "explorer": {
+    "duration": 18,
+    "silent": true,
+    "changesNarration": false,
+    "stages": [
+      "Energy storage",
+      "Coupling",
+      "Holdback tension",
+      "Acceleration",
+      "Release and braking",
+      "Free flight",
+      "Return",
+      "Ready"
+    ],
+    "views": [
+      "section",
+      "deck",
+      "field schematic",
+      "paused exploded"
+    ]
+  }
 }

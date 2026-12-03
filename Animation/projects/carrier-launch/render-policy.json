@@ -1,8 +1,8 @@
 {
-  "pictureRevision": 3,
+  "pictureRevision": 4,
   "approvedRevision": null,
   "mode": "live-preview-only",
-  "reason": "User requested deeper catapult design/working and improved visuals/camera; explicitly keep live preview only until a new render request.",
+  "reason": "User requested a deeper catapult mechanism and explicitly prohibited rendering until a new request. Revision04 adds holdback/induction/braking/return and a silent cycle explorer; preview only.",
   "blocks": [
     "full-film encode",
     "review video encode",
