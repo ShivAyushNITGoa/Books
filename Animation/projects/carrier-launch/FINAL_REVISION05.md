@@ -69,3 +69,16 @@ The new final MP4 and matching metadata are promoted into Git-backed
 that durable path. `tools/save-delivery.mjs` enforces verified SHA256 and the
 GitHub per-file size limit. The default preview chooses the completed video
 when available; ignored output remains only a working/QA cache.
+
+### Regenerated delivery completed
+
+New encode finished all 2,176 frames and passed strict whole-file decoding,
+39 encoded picture probes and audio checks (-16.2 LUFS,
+-1.4 dBFS true peak). Native player passed33 picture probes,
+unmuted1× playback, HTTP ranges and390px layout with WebGL disabled and no
+browser errors. Encoded frames26.5/61.4/89.5s were inspected again.
+The source hash is unchanged from the prior version. Durable MP4 size:
+52,138,292 bytes. SHA256: `5524a0b1b1eccc0cc73df6eb7f1c8ac02b435f704bbec750405a5be1d26cee4e`.
+The Git-backed `delivery/` MP4—not a disposable output file—is the canonical
+preview/download target. `DELIVERY.json` and the adjacent media metadata record
+the new verification results and checksum.

@@ -1,0 +1,38 @@
+{
+  "file": "runway-at-sea-2k.mp4",
+  "revision": 5,
+  "fullFilm": true,
+  "reviewPreview": false,
+  "width": 1440,
+  "height": 2560,
+  "fps": 24,
+  "frames": 2176,
+  "start": 0,
+  "end": 90.635333,
+  "duration": 90.66666666666667,
+  "voice": "voice-19",
+  "speed": 1,
+  "captionsBurned": true,
+  "nativeResolutionAllPasses": true,
+  "decodePassed": true,
+  "sourceSha256": "5046d4511d5334cc8f1d2286774f01f5cc50a84528336e24c6ca3e2f23d8c546",
+  "qa": "Strict whole-file decode, 39 encoded picture probes, audio loudness/peak, source-hash verification, native-player QA with WebGL disabled and selected actual encoded-frame inspection passed.",
+  "sha256": "5524a0b1b1eccc0cc73df6eb7f1c8ac02b435f704bbec750405a5be1d26cee4e",
+  "fileBytes": 52138292,
+  "storage": "Git-backed delivery; not a cache or ignored output.",
+  "encodedVerification": {
+    "passed": true,
+    "wholeFileDecode": true,
+    "pictureProbes": 39,
+    "audioLUFS": -16.2,
+    "audioTruePeakDBFS": -1.4
+  },
+  "nativePlayer": {
+    "passed": true,
+    "webglDisabled": true,
+    "pictureProbes": 33,
+    "rangeRequests": true,
+    "mobile390": true,
+    "errors": []
+  }
+}

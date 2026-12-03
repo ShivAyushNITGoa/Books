@@ -1,6 +1,6 @@
-# Runway at Sea — revision05, regeneration authorized
+# Runway at Sea — verified, durable revision05 delivery
 
-The user explicitly requested regenerating the same complete 2K video, continuously monitoring it, pushing all and opening the rendered movie. The previous generated MP4 was lost from ignored output after workspace recovery. The current render uses unchanged picture and narration source. The regenerated video will be verified and **Git-backed under `delivery/`**, not left solely in output. See `DELIVERY.json` for current completion status.
+The explicitly authorized regenerated 2K film is complete and verified. The full MP4 and metadata are now deliberately Git-backed under **`delivery/`**, not left only in ignored output. The final preview defaults to this durable native video and does not require WebGL. See `DELIVERY.json` for the exact file, checksum and current verification results. Earlier completed-delivery entries describe the first encode; regenerated results are recorded at the end of `FINAL_REVISION05.md`.
 
 New standalone portrait film requested after *The Cloud Artist*. Reuses its selected mature masculine **voice19**, native speed, rounded dimensional cartoon treatment, narration-led modular production and 1440×2560/24fps delivery workflow. The previous project and shared locked engine remain unchanged.
 

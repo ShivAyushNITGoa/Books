@@ -1,9 +1,10 @@
 {
-  "status": "regenerating",
+  "status": "complete",
   "revision": 5,
-  "file": "Animation/output/carrier-launch/runway-at-sea-2k.mp4",
-  "sha256": "8b502cf32a1248e318b907de3bdbf67da9d974266ae54f20f4c3d222e52a3279",
-  "fileBytes": 53476258,
+  "file": "Animation/projects/carrier-launch/delivery/runway-at-sea-2k.mp4",
+  "metadata": "Animation/projects/carrier-launch/delivery/runway-at-sea-2k.json",
+  "sha256": "5524a0b1b1eccc0cc73df6eb7f1c8ac02b435f704bbec750405a5be1d26cee4e",
+  "fileBytes": 52138292,
   "width": 1440,
   "height": 2560,
   "fps": 24,
@@ -19,6 +20,7 @@
   "captionCues": 96,
   "nativeResolutionAllPasses": true,
   "sourceSha256": "5046d4511d5334cc8f1d2286774f01f5cc50a84528336e24c6ca3e2f23d8c546",
+  "pictureAndNarrationUnchangedFromPriorRender": true,
   "wholeFileDecode": true,
   "encodedPictureProbes": 39,
   "encodedAudioLUFS": -16.2,
@@ -30,7 +32,7 @@
     "mobileWidth": 390,
     "rangeRequests": true,
     "unmutedNativeRatePlayback": {
-      "time": 71.355713,
+      "time": 71.360368,
       "paused": false,
       "muted": false,
       "rate": 1,
@@ -49,7 +51,6 @@
     "entry": "/projects/carrier-launch/latest.html?mode=video&build=r05-final-polish-1&t=0",
     "mode": "encoded-final"
   },
-  "artisticLimit": "Selected actual source/encoded frames and the rendered player inspected; not a claim of exhaustive manual frame-by-frame review or user approval.",
-  "storage": "Generated video and detailed QA are ignored output; source and delivery manifest are Git-backed.",
-  "recoveryNote": "The prior ignored output did not survive workspace recovery. Current authorization regenerates the same revision and will save a Git-backed delivery MP4. Prior verification below is historical until new completion checks pass."
+  "artisticLimit": "Selected actual encoded frames inspected; not exhaustive manual frame-by-frame review or new user approval.",
+  "storage": "The complete MP4, metadata and project changes are deliberately Git-backed under delivery/. Ignored output contains only working copies and detailed QA."
 }
