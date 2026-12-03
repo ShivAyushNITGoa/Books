@@ -1,9 +1,22 @@
 # Final editorial review and research notes
 
-**Status: focused design-and-methods draft, not submission-ready.** Updated
+**Status: structured design-and-methods draft, not submission-ready.** Updated
 2 December 2026. The authoritative paper is `main.tex`. A submission requiring
 experimental results needs actual results first; no flight or bench results
 were invented. Suitability and page limit depend on the chosen conference.
+
+## Current manuscript structure and modelling
+
+The paper has been reorganized into the seven requested sections, with
+references in IEEEtran's standard unnumbered bibliography heading. Section II
+retains an expanded component table; Section III introduces a simplified
+rigid-body model, body/inertial frame conventions, allocation and flight-mode
+control. Model coefficients, inertia and thrust are not identified or
+validated. Section IV is a proposed experimental method, and Section V
+distinguishes captured interface observations from unavailable performance
+results. Future applications are conditional on payload and safety validation.
+The detailed manuscript may exceed the target conference page limit; adjust
+only after a venue and actual compiled length are known.
 
 ## Evidence and decisions
 
@@ -53,8 +66,8 @@ were invented. Suitability and page limit depend on the chosen conference.
 ## Response to the supplied analysis report
 
 The introduction now states two concrete, platform-specific questions and
-identifies the proposed measurements. Related work is organized around control,
-energy measurement, positioning and failsafe evidence, comparing methods and
+identifies the proposed measurements. Related work in the introduction discusses control, energy measurement,
+positioning and failsafe evidence, comparing methods and
 limitations rather than merely listing papers. We added the Rodrigues dataset
 and Czyża positioning study after checking the full papers and metadata. The
 research gap is the uncharacterized *specific aircraft*, not a claim that no
@@ -72,6 +85,7 @@ all citations and confirm conference suitability themselves.
 
 - ArduPilot, [Connect ESCs and motors](https://ardupilot.org/copter/docs/connect-escs-and-motors.html): standard Quad-X motor order, test letters, and propeller-free checks; variants differ.
 - ArduPilot, [Setting motor range](https://ardupilot.org/copter/docs/set-motor-range.html): spin-armed/minimum guidance and motor dead-zone checks. The guide is not a substitute for validating this installation.
+- ArduPilot, [Flight modes](https://ardupilot.org/copter/docs/flight-modes.html): mode descriptions and position/altitude requirements, subject to installed firmware and configuration.
 - ArduPilot, [Radio failsafe](https://ardupilot.org/copter/docs/radio-failsafe.html): loss indication depends on the receiver; action depends on arming and vehicle state. A disarmed test cannot establish airborne recovery.
 - ArduPilot, [Power monitor configuration](https://ardupilot.org/copter/docs/common-power-module-configuration-in-mission-planner.html): monitor configuration and calibration affect voltage/current measurements and battery failsafes.
 - Rodrigues et al., [Scientific Data, 2021](https://doi.org/10.1038/s41597-021-00930-x): 209 recordings on another aircraft; synchronized positional and power data and repeated conditions demonstrate a stronger data foundation than is currently available here.

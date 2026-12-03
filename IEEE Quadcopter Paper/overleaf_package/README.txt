@@ -21,4 +21,9 @@ Revised 2 December 2026. FOCUSED DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
    limits. Static checks and ZIP integrity passed, but no local TeX compiler was
    available, so actual compilation remains untested.
 9. The documents in the outer complete package are earlier supporting drafts;
-   this main.tex is the authoritative focused manuscript.
+   this main.tex is the authoritative restructured manuscript.
+
+The manuscript follows the requested seven numbered sections and includes a
+component table. IEEEtran normally formats References as an unnumbered heading.
+The dynamics model is illustrative; Section IV proposes tests and Section V
+reports only available observations, not unmeasured flight results.
