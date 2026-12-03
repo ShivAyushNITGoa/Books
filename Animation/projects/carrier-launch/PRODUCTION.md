@@ -1,6 +1,6 @@
-# Runway at Sea — final revision05
+# Runway at Sea — revision05, regeneration authorized
 
-**Full 2K rendering is now explicitly authorized by the user.** The latest instruction requests transparent captions, a final visual refinement, monitored completion and opening the rendered movie. Revision05 is complete at native1440×2560/24fps; whole-file decode, encoded picture/audio verification and native-player checks passed. The final preview opens the rendered MP4. See `FINAL_REVISION05.md`, `render-policy.json` and `DELIVERY.json`. Earlier no-render notes below describe historical revisions only.
+The user explicitly requested regenerating the same complete 2K video, continuously monitoring it, pushing all and opening the rendered movie. The previous generated MP4 was lost from ignored output after workspace recovery. The current render uses unchanged picture and narration source. The regenerated video will be verified and **Git-backed under `delivery/`**, not left solely in output. See `DELIVERY.json` for current completion status.
 
 New standalone portrait film requested after *The Cloud Artist*. Reuses its selected mature masculine **voice19**, native speed, rounded dimensional cartoon treatment, narration-led modular production and 1440×2560/24fps delivery workflow. The previous project and shared locked engine remain unchanged.
 

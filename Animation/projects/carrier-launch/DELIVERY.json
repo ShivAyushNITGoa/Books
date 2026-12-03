@@ -1,5 +1,5 @@
 {
-  "status": "complete",
+  "status": "regenerating",
   "revision": 5,
   "file": "Animation/output/carrier-launch/runway-at-sea-2k.mp4",
   "sha256": "8b502cf32a1248e318b907de3bdbf67da9d974266ae54f20f4c3d222e52a3279",
@@ -50,5 +50,6 @@
     "mode": "encoded-final"
   },
   "artisticLimit": "Selected actual source/encoded frames and the rendered player inspected; not a claim of exhaustive manual frame-by-frame review or user approval.",
-  "storage": "Generated video and detailed QA are ignored output; source and delivery manifest are Git-backed."
+  "storage": "Generated video and detailed QA are ignored output; source and delivery manifest are Git-backed.",
+  "recoveryNote": "The prior ignored output did not survive workspace recovery. Current authorization regenerates the same revision and will save a Git-backed delivery MP4. Prior verification below is historical until new completion checks pass."
 }

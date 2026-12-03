@@ -2,7 +2,7 @@
   "pictureRevision": 5,
   "approvedRevision": 5,
   "mode": "render-authorized",
-  "reason": "User explicitly requested final 2K rendering, continuous monitoring through completion and opening the rendered video, after removing caption backgrounds and final refinement.",
+  "reason": "User explicitly requested regenerating the complete 2K video, continuous monitoring, pushing all and opening the rendered video. Previous generated output was not retained; a durable delivery copy will be committed this time.",
   "blocks": [],
   "allows": [
     "live browser preview",
@@ -11,6 +11,6 @@
     "full-film encode",
     "encoded video preview"
   ],
-  "deliveryReady": true,
+  "deliveryReady": false,
   "deliveryRevision": 5
 }

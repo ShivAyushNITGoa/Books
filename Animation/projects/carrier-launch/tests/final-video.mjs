@@ -1,14 +1,14 @@
 import assert from'node:assert/strict';
 import{chromium}from'playwright';
 import{readFile,writeFile,mkdir}from'node:fs/promises';
-const base=process.env.PREVIEW_URL||'http://127.0.0.1:5004',out=new URL('../../../output/carrier-launch/',import.meta.url),metadata=JSON.parse(await readFile(new URL('runway-at-sea-2k.json',out)));
+const base=process.env.PREVIEW_URL||'http://127.0.0.1:5004',out=new URL('../../../output/carrier-launch/',import.meta.url),metadata=JSON.parse(await readFile(new URL('../delivery/runway-at-sea-2k.json',import.meta.url)));
 assert.equal(metadata.revision,5);assert.equal(metadata.width,1440);assert.equal(metadata.height,2560);assert.equal(metadata.fps,24);assert.equal(metadata.frames,2176);assert(metadata.decodePassed&&metadata.fullFilm&&!metadata.reviewPreview);assert.equal(metadata.speed,1);
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/tmp/chromium',args:['--no-sandbox','--disable-webgl','--autoplay-policy=no-user-gesture-required']});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('request',r=>requests.push(r.url()));
- const head=await page.request.head(base+'/output/carrier-launch/runway-at-sea-2k.mp4');assert.equal(head.status(),200);assert.equal(head.headers()['content-type'],'video/mp4');
- const range=await page.request.get(base+'/output/carrier-launch/runway-at-sea-2k.mp4',{headers:{Range:'bytes=0-1023'}});assert.equal(range.status(),206);assert.equal((await range.body()).length,1024);
+ const head=await page.request.head(base+'/projects/carrier-launch/delivery/runway-at-sea-2k.mp4');assert.equal(head.status(),200);assert.equal(head.headers()['content-type'],'video/mp4');
+ const range=await page.request.get(base+'/projects/carrier-launch/delivery/runway-at-sea-2k.mp4',{headers:{Range:'bytes=0-1023'}});assert.equal(range.status(),206);assert.equal((await range.body()).length,1024);
  await page.goto(base+'/');assert.match(page.url(),/latest\.html\?mode=video/);await page.waitForFunction(()=>window.carrierPreview?.ready,{},{timeout:60000});
  const initial=await page.evaluate(()=>{const a=carrierPreview,v=a.video;return{mode:a.mode,width:v.videoWidth,height:v.videoHeight,duration:v.duration,hidden:v.hidden,canvasHidden:document.querySelector('#film').hidden,status:document.querySelector('#connection').textContent};});
  assert.equal(await page.evaluate(()=>carrierPreview.revision),5);assert.match(await page.locator('#preview-build').textContent(),/FINAL R05/);assert.equal(initial.mode,'encoded-final');assert.equal(initial.width,1440);assert.equal(initial.height,2560);assert(initial.duration>90.6&&initial.duration<90.7);assert(!initial.hidden&&initial.canvasHidden);assert(!requests.some(u=>/three\.module|\/film\.js|\/world\//.test(u)));

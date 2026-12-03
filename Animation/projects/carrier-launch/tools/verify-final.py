@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Actual encoded-file checks; never accepts a source still as delivery proof."""
 from pathlib import Path
-import hashlib, json, math, re, subprocess
+import hashlib, json, math, re, subprocess, os
 import imageio_ffmpeg
 from PIL import Image, ImageStat
 
 PROJECT = Path(__file__).resolve().parents[1]
 OUT = PROJECT.parents[1] / 'output' / 'carrier-launch'
-VIDEO = OUT / 'runway-at-sea-2k.mp4'
+VIDEO = Path(os.environ['VIDEO_FILE']) if os.environ.get('VIDEO_FILE') else (OUT / 'runway-at-sea-2k.mp4' if (OUT / 'runway-at-sea-2k.mp4').exists() else PROJECT / 'delivery' / 'runway-at-sea-2k.mp4')
 QA = OUT / 'qa'
 QA.mkdir(parents=True, exist_ok=True)
 metadata = json.loads(VIDEO.with_suffix('.json').read_text())

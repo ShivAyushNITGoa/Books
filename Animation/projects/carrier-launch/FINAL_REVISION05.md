@@ -58,3 +58,14 @@ were inspected. Source SHA256 independently matches the encoded manifest.
 The final preview now opens the complete native video, not the live WebGL film.
 See `DELIVERY.json` for exact checksum and recorded checks. No claim of exhaustive
 manual frame-by-frame artistic review or new user approval.
+
+## Regeneration and durable-storage correction
+
+The prior MP4 lived only in ignored `Animation/output/` and was not retained
+across workspace recovery. The user explicitly authorized regeneration,
+continuous monitoring and pushing all. Picture/narration source is unchanged.
+The new final MP4 and matching metadata are promoted into Git-backed
+`delivery/` after complete-file verification, and the native player now reads
+that durable path. `tools/save-delivery.mjs` enforces verified SHA256 and the
+GitHub per-file size limit. The default preview chooses the completed video
+when available; ignored output remains only a working/QA cache.
