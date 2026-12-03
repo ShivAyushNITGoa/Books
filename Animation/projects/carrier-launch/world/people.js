@@ -7,8 +7,8 @@ export function person(parent,{pilot=false,seated=false}={}){
  for(const side of[-1,1]){ball(head,dark,[side*.46,.01,0],[.09,.20,.17]);ball(head,skin,[side*.17,.03,-.391],[.035,.055,.026]);ball(head,dark,[side*.17,.04,-.416],[.022,.036,.014]);rod(head,hair,[side*.17-.07,.16,-.39],[side*.17+.07,.18,-.39],.021);}
  ball(head,skin,[0,-.08,-.44],[.07,.1,.08]);const smile=rod(head,dark,[-.09,-.23,-.38],[.09,-.23,-.38],.014);rod(head,metal,[.42,-.10,-.2],[.20,-.22,-.45],.025);ball(head,dark,[.17,-.22,-.46],[.07,.04,.04]);
  const arms=new T.Group();root.add(arms);function arm(side,target){const elbow=[side*.50,1.09+y,-.1];rod(arms,suit,[side*.32,1.34+y,0],elbow,.065);rod(arms,suit,elbow,target,.05);ball(arms,skin,target,[.09,.09,.09]);}
- arm(-1,[-.39,.96+y,-.58]);arm(1,[.38,.96+y,-.62]);batch(body);batch(head);batch(arms);
- return{root,head,arms,update(t,{salute=0}={}){head.rotation.z=.025*Math.sin(t*.8);head.rotation.x=.04*Math.sin(t*.5);arms.rotation.z=salute*.09;}};
+ arm(-1,[-.39,.96+y,-.58]);const rightSignal=new T.Group();rightSignal.position.set(.32,1.34+y,0);root.add(rightSignal);rod(rightSignal,suit,[0,0,0],[.18,-.25,-.1],.065);rod(rightSignal,suit,[.18,-.25,-.1],[.06,-.38,-.62],.05);ball(rightSignal,skin,[.06,-.38,-.62],[.09,.09,.09]);batch(rightSignal);batch(body);batch(head);batch(arms);
+ return{root,head,arms,rightSignal,update(t,{salute=0}={}){head.rotation.z=.025*Math.sin(t*.8);head.rotation.x=.04*Math.sin(t*.5);rightSignal.rotation.x=salute*1.8;}};
 }
 export function cockpit(){
  const scene=new T.Scene();scene.background=new T.Color(0x81b7d0);scene.add(new T.HemisphereLight(0xe9f6ee,0x284356,3));const key=new T.DirectionalLight(0xffe3b6,3);key.position.set(-4,7,-3);scene.add(key);
@@ -19,5 +19,5 @@ export function cockpit(){
  const throttle=new T.Group();throttle.position.set(-.51,.89,-.33);root.add(throttle);rod(throttle,metal,[0,0,0],[0,.30,-.15],.045);box(throttle,orange,[0,.30,-.15],[.20,.1,.12]);
  for(const s of[-1,1]){rod(root,navy,[s*1.45,.6,.85],[s*1.25,2.6,.85],.08);rod(root,navy,[s*1.25,2.6,.85],[s*.7,3.4,1.4],.075);}rod(root,navy,[-1.25,2.6,.85],[1.25,2.6,.85],.08);
  // Real controls and attached hands, rather than a joke about an automobile pedal.
- return{scene,actor,throttle,update(t){actor.update(t);throttle.rotation.x=-.2-.12*Math.sin(t*.6);}};
+ return{scene,actor,throttle,update(t){actor.update(t);const u=Math.max(0,Math.min(1,(t-32.6)/.85));throttle.rotation.x=-.12-u*.48;actor.arms.rotation.x=-u*.035;}};
 }

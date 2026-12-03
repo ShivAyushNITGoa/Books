@@ -1,0 +1,8 @@
+{
+  "pictureRevision": 2,
+  "approvedRevision": null,
+  "mode": "live-preview-only",
+  "reason": "User requested more scenes/details/faster direction/2–3-word captions, and explicitly prohibited rendering until a new request.",
+  "blocks": ["full-film encode", "review video encode", "range video encode"],
+  "allows": ["live browser preview", "source geometry tests", "diagnostic stills"]
+}

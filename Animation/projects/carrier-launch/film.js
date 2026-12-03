@@ -6,6 +6,7 @@ import{person,cockpit}from'./world/people.js';
 import{airflow,analogy}from'./world/explainers.js';
 import{directionAt,shots,smooth,clamp}from'./direction.js';
 import{picture}from'./ui/picture.js';
+import{landRunway,launchSystem,wingSection,deckDetail}from'./world/inserts.js';
 const narration=await(await fetch('./narration.json')).json();await document.fonts.load('700 27px Film');
 const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true}),glCanvas=document.createElement('canvas');
 const renderer=new T.WebGLRenderer({canvas:glCanvas,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
@@ -15,7 +16,10 @@ const parked=[];for(const[x,z]of[[-106,-18],[-84,-20],[10,-21],[36,-21]]){const 
 const contact=new T.Mesh(new T.CircleGeometry(1,40),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{opacity:{value:.23}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float opacity;void main(){float a=1.-smoothstep(.05,.5,length(v-.5));gl_FragColor=vec4(.02,.08,.12,a*opacity);}'}));contact.rotation.x=-Math.PI/2;contact.scale.set(8.5,6.5,1);vessel.add(contact);
 const wind=new T.Group();world.scene.add(wind);for(const z of[-80,-44,50,84])arrow(wind,0xade5e7,[190,20,z],[-170,20,z],.50);wind.visible=false;
 const wingWorld=oceanWorld(),wingJet=fighter(wingWorld.scene);wingJet.root.position.y=22;const flow=airflow(wingWorld.scene);flow.root.position.y=22;
-const pilot=cockpit(),sling=analogy();
+const pilot=cockpit(),sling=analogy(),land=landRunway(),system=launchSystem(),section=wingSection();deckDetail(vessel);
+const profileGuide=new T.Group();vessel.add(profileGuide);arrow(profileGuide,0x5ee9ed,[91,14.15,29],[135,14.15,29],.11);profileGuide.traverse(o=>{if(o.material){o.material.depthTest=false;o.renderOrder=8;}});
+const streaks=new T.Group();vessel.add(streaks);const streakMat=new T.MeshBasicMaterial({color:0xb3dae0,transparent:true,opacity:.38,depthWrite:false});for(let i=0;i<14;i++)rod(streaks,streakMat,[-(i%4)*4,0,-18+i*2.8],[-(i%4)*4-4,0,-18+i*2.8],.025);
+const windMarkers=[];for(const z of[-80,-44,50,84])for(let i=0;i<3;i++){const tip=mesh(wind,new T.ConeGeometry(1.3,4,8),new T.MeshBasicMaterial({color:0xd6ffff}));tip.rotation.z=Math.PI/2;windMarkers.push({tip,z,phase:i*120});}
 const camera=new T.PerspectiveCamera(43,9/16,.12,5000),paint=picture(ctx,narration),audio=document.querySelector('#vo');audio.src=narration.audio;audio.playbackRate=1;
 let width=540,height=960,time=0,playing=false,captions=true,ready=false,lastMeta={};
 // Both launches use a fixed deck run, then a separate airborne path. No ramp catapult.
@@ -33,7 +37,10 @@ export function launchPose(t,kind='cat',final=false){
 export function setResolution(w){if(!Number.isInteger(w)||w<180||w>1440||w%9)throw Error('Width must be a multiple of9 up to1440');width=w;height=w*16/9;canvas.width=width;canvas.height=height;renderer.setSize(width,height,false);render(time);}
 export function render(t,{draw=true}={}){
  time=Math.max(0,Math.min(narration.duration,Number(t)||0));const d=directionAt(time);camera.fov=d.fov;camera.up.set(0,1,0);let scene,pose={},eye=[...d.eye],aim=[...d.aim];
- if(d.scene==='pilot'){pilot.update(time);scene=pilot.scene;}
+ if(d.scene==='land'){land.update(time);scene=land.scene;eye=eye.map((v,i)=>v+land.jet.root.position.getComponent(i));aim=aim.map((v,i)=>v+land.jet.root.position.getComponent(i));pose={longRunway:true};}
+ else if(d.scene==='system'){system.update(time,d.cue==='boost'?'boost':'lock');scene=system.scene;pose={sectioned:true,shuttleX:system.shuttle.position.x,latchRotation:system.latch.rotation.z};}
+ else if(d.scene==='section'){section.update(time);scene=section.scene;pose={airflowDirection:'nose-to-tail',liftUp:true,wingCrossSection:true};}
+ else if(d.scene==='pilot'){pilot.update(time);scene=pilot.scene;}
  else if(d.scene==='analogy'){sling.update(time);scene=sling.scene;}
  else if(d.scene==='wing'){wingWorld.update(time);wingJet.update(time,{power:0,airborne:1});flow.update(time);scene=wingWorld.scene;eye[1]+=22;aim[1]+=22;pose={airflowDirection:'nose-to-tail',liftUp:true};}
  else{
@@ -46,9 +53,10 @@ export function render(t,{draw=true}={}){
   const ship=ski?ramp:flat;ship.update(time,{power:pose.power,shuttleX:pose.attached?pose.x+5.15:126});
   jet.root.position.set(pose.x,pose.y,6);jet.root.rotation.set(0,0,pose.pitch);jet.update(time,{power:pose.power,airborne:pose.airborne,barAttached:pose.attached});
   // Bar goes from raised to deck engagement before the launch command.
-  jet.bar.rotation.z=.11*(1-smooth(28.1,31.6,time));
+  jet.bar.rotation.z=(time>=64.478?0:.90*(1-smooth(34.5,35.8,time)));
+  profileGuide.visible=ski&&d.cue==='profile';streaks.visible=['launch','finalLaunch'].includes(d.cue);streaks.position.set(pose.x-9-((time*32)%9),14.18,6);
   contact.visible=pose.airborne<.05;contact.position.set(pose.x,deckHeight(pose.x,ski)+.065,6);contact.rotation.set(-Math.PI/2,0,0);contact.material.uniforms.opacity.value=.22*(1-pose.airborne);
-  crew.update(time,{salute:d.cue==='lock'?1:0});wind.visible=d.cue==='heading';
+  crew.update(time,{salute:d.cue==='crew'?smooth(d.start,d.start+.55,time):0});wind.visible=d.cue==='heading';for(const{tip,z,phase}of windMarkers)tip.position.set(190-(time*65+phase)%360,20,z);
   if(['cat','ski','skiRun','final'].includes(d.follow)){
    const target=jet.root.position.clone();eye=eye.map((v,i)=>v+target.getComponent(i));aim=aim.map((v,i)=>v+target.getComponent(i));
   }else if(d.follow==='departure'){const u=smooth(41,44,time);aim=[pose.x-2,pose.y+1,6];eye=[pose.x+45,pose.y+17,55+u*13];}
@@ -65,5 +73,5 @@ async function play(){if(!ready)return;if(playing){pause();return;}if(time>=narr
 document.querySelector('#play').onclick=play;document.querySelector('#restart').onclick=()=>seek(0);document.querySelector('#seek').max=narration.duration;document.querySelector('#seek').oninput=e=>seek(+e.target.value);document.querySelector('#quality').onchange=e=>setResolution(+e.target.value);document.querySelector('#cc').onclick=e=>{captions=!captions;e.target.textContent=captions?'Captions on':'Captions off';render(time);};document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>seek(+b.dataset.time));
 audio.onended=()=>{pause();render(narration.duration);};audio.onerror=()=>{pause();document.querySelector('#error').textContent='Narration unavailable. Reload to retry.';};document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});glCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();ready=false;document.querySelector('#error').textContent='Graphics interrupted; reload to restore picture.';});window.addEventListener('keydown',e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();play();}if(e.code==='ArrowRight')seek(time+5);if(e.code==='ArrowLeft')seek(time-5);});
 let previous=-1;function tick(){if(playing&&Math.abs(audio.currentTime-previous)>1/30){previous=audio.currentTime;try{render(previous);}catch(e){pause();ready=false;document.querySelector('#error').textContent='Picture failed: '+e.message;}}requestAnimationFrame(tick);}requestAnimationFrame(tick);
-window.carrierFilm={revision:1,render,seek,play,pause,setResolution,launchPose,directionAt,shots,canvas,renderer,camera,jet,flat,ramp,vessel,flow,audio,narration,scenes:{world:world.scene,wing:wingWorld.scene,pilot:pilot.scene,analogy:sling.scene},get ready(){return ready;},get meta(){return lastMeta;}};
-setResolution(Number(new URLSearchParams(location.search).get('width'))||540);render(Number(new URLSearchParams(location.search).get('t'))||0);ready=true;document.querySelector('#play').disabled=false;document.querySelector('#seek').disabled=false;document.querySelector('#connection').textContent='New film · live picture';document.querySelector('#play').textContent='Play with sound';
+window.carrierFilm={revision:2,render,seek,play,pause,setResolution,launchPose,directionAt,shots,canvas,renderer,camera,jet,flat,ramp,vessel,flow,land,system,section,crew,profileGuide,audio,narration,scenes:{world:world.scene,wing:wingWorld.scene,pilot:pilot.scene,analogy:sling.scene,land:land.scene,system:system.scene,section:section.scene},get ready(){return ready;},get meta(){return lastMeta;}};
+setResolution(Number(new URLSearchParams(location.search).get('width'))||540);render(Number(new URLSearchParams(location.search).get('t'))||0);ready=true;document.querySelector('#play').disabled=false;document.querySelector('#seek').disabled=false;document.querySelector('#connection').textContent='Revision 02 · live only · render paused';document.querySelector('#play').textContent='Play with sound';

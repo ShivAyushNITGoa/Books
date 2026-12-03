@@ -38,9 +38,17 @@ export function fighter(parent,{parked=false}={}){
   const w=mesh(gear,new T.CylinderGeometry(r,r,.31,18),rubber,[x-.23,r,z]);w.rotation.x=Math.PI/2;wheels.push(w);
   for(const side of[-1,1]){const hub=mesh(gear,new T.CircleGeometry(r*.54,16),metal,[x-.23,r,z+side*.16]);hub.rotation.y=side===1?0:Math.PI;}
  }
- const bar=new T.Group();root.add(bar);rod(bar,orange,[4.0,.9,0],[5.15,.14,0],.085);rod(bar,metal,[5.15,.14,-.22],[5.15,.14,.22],.09);
+ const bar=new T.Group();bar.position.set(4,.9,0);root.add(bar);rod(bar,orange,[0,0,0],[1.15,-.76,0],.085);rod(bar,metal,[1.15,-.76,-.22],[1.15,-.76,.22],.09);
  const flames=new T.Group();root.add(flames);const flameMat=new T.MeshBasicMaterial({color:0xffba65,transparent:true,opacity:.75,depthWrite:false});
  for(const side of[-1,1]){const o=mesh(flames,new T.ConeGeometry(.40,4.6,12,1,true),flameMat,[-10.2,1.95,side*.71]);o.rotation.z=Math.PI/2;}
+ // Inspection detail: access panels, rivets, canopy hoop, exhaust petals and wing walk.
+ for(const s of[-1,1]){
+  for(let i=0;i<13;i++)ball(body,metal,[-5.5+i*.76,2.12,s*.86],[.028,.028,.028]);
+  for(let i=0;i<4;i++)rod(body,edge,[-3.4+i*1.7,2.84,s*.38],[-3.4+i*1.7,2.30,s*.8],.015);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;rod(body,metal,[-7.55,1.95+Math.cos(a)*.54,s*.71+Math.sin(a)*.54],[-8.08,1.95+Math.cos(a)*.49,s*.71+Math.sin(a)*.49],.027);}
+  rod(body,edge,[1.8,3.04,s*.48],[3.3,3.58,s*.38],.036);
+  box(body,dark,[-.3,2.10,s*1.75],[2.8,.022,.25]);
+ }
  batch(body);batch(gear);batch(bar);if(parked)bar.visible=false;
- return{root,gear,bar,flames,update(t,{power=0,airborne=0,barAttached=false}={}){flames.visible=power>.1;flames.scale.x=.55+power*.65+.08*Math.sin(t*37);bar.visible=barAttached;gear.visible=airborne<.65;gear.position.y=-.12*airborne;},dimensions:{length:18,span:14,noseGearX:3.97,barX:5.15,wheelBottom:0}};
+ return{root,gear,bar,flames,update(t,{power=0,airborne=0,barAttached=false}={}){flames.visible=power>.1;flames.scale.x=.55+power*.65+.08*Math.sin(t*37);bar.visible=barAttached;gear.visible=airborne<.94;gear.scale.y=1-airborne*.78;gear.position.y=airborne*1.45;},dimensions:{length:18,span:14,noseGearX:3.97,barX:5.15,wheelBottom:0}};
 }

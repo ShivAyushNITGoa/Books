@@ -2,6 +2,7 @@
 from pathlib import Path
 import array, hashlib, json, math, random, subprocess, wave
 import imageio_ffmpeg
+from recaption import short_captions
 P=Path(__file__).resolve().parents[1]; FF=imageio_ffmpeg.get_ffmpeg_exe(); SR=48000
 parts=[('01-runway.wav',[
 (0,2.715,"A fighter jet needs a long runway to take off…"),
@@ -56,6 +57,7 @@ for p in phrases:
  words=p['text'].split();groups=[words[i:i+5] for i in range(0,len(words),5)];weights=[sum(len(w)+1 for w in g) for g in groups];start=p['start']
  for group,weight in zip(groups,weights):
   end=start+(p['end']-p['start'])*weight/sum(weights);captions.append(dict(start=round(start,4),end=round(end,4),text=' '.join(group)));start=end
+captions=short_captions(phrases)
 n=dict(title='Runway at Sea',voiceId='voice-19',speed=1,width=1440,height=2560,fps=24,duration=round(duration,6),audio='assets/narration.mp3',losslessMix='assets/narration-master.flac',losslessMasterSha256=hashlib.sha256((assets/'narration-master.flac').read_bytes()).hexdigest(),takes=takes,phrases=phrases,captions=captions,foley=events,timingMethod='Measured waveform silence boundaries; proportional short caption subdivisions, not forced word alignment.')
 (P/'narration.json').write_text(json.dumps(n,indent=2)+'\n')
 def stamp(t):
