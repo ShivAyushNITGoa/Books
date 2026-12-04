@@ -164,3 +164,44 @@ are stylized synthesis, not recordings; no manual mixing review claimed.
 Preview stays preview-only at pictureRevision 3; encoding waits for the
 explicit per-film request. All 2089 frames recaptured and reviewed at the
 new pace: no blanks, teleports or flicker.
+
+## Revision04 — researched turbofan anatomy
+
+Research before pixels (cited sources summarized here; film remains a
+stylized teaching model, not an engineering drawing):
+
+- **Bypass/thrust split.** Modern airliner engines run bypass ratios of
+  9-12.5:1 (GE9X 10:1 with a 134.5in fan, GEnx-1B 9.3, Trent XWB 9.3,
+  LEAP-1A ~11, PW1100G 12.5); overall pressure ratios ~40-60:1 (Trent
+  XWB-97 ~52). GE9X program manager Ted Ingling: "the vast majority of the
+  thrust comes from the fan at the front of the engine." Implemented: big
+  teal bypass arrow vs small gold core arrow (~4:1 visual ratio), denser
+  bypass streams vs a thinner core stream (4 lines vs 1), nacelle/core
+  radius set to 2.55/0.92 (~2.8:1 area, schematic of ~9:1 mass split at
+  lower fan pressure ratio).
+- **Architecture (CFM56/LEAP family).** 1 fan + 3-stage LP booster +
+  9-stage HP compressor + annular combustor (16-20 fuel nozzles, 2
+  igniters) + 1 HP turbine stage + 4-7 LP turbine stages; fan/booster/LPT
+  share the LP shaft, HPC/HPT the faster HP shaft (CFM56: N2>N1; LEAP: 10
+  HPC stages, 2 HPT, 7 LPT). Implemented: 18 wide-chord fan blades (LEAP
+  has 18; older CFM56 22-24 narrow-chord; wide-chord replaced tip shrouds)
+  with dark composite faces + silver metal leading edges, 3 booster + 9 HP
+  stages, single HPT behind a nozzle-guide-vane ring, 5 expanding LPT
+  stages, both spools on one visible shaft, LP speed = 2.6 rad/s vs HP
+  5.4 rad/s, HP turbine now spins with the HP compressor.
+- **Details.** Acoustic liner rings in the inlet (perforated honeycomb
+  duct liner), 30 outlet guide vanes behind the fan, fuel manifold ring +
+  14 swirl nozzles feeding the annular combustor, intake streams extended
+  to the lip, fuel sprays extended into the nozzle ring, compressor air
+  heats as it squeezes (stage steel->orange gradient; core flow tint
+  blue->warm), six stand legs carrying the longer engine.
+- **Chevrons.** NASA Glenn (1990s; Huff et al.): sawtooth nozzle trailing
+  edge sheds counter-rotating vortices that mix hot core + cool bypass
+  gradually, cutting low-frequency jet noise; flown on 787, 747-8, 737
+  MAX. Implemented: 12 sawtooth cones on the bypass nozzle trailing edge.
+- **Compression physics on screen:** the squeeze scene's air now visibly
+  warms; pressure-ratio callout unchanged (script stays authoritative).
+
+All 2089 frames recaptured and re-reviewed (wide sheets + 8 boundary
+close-ups). film.mjs/frames.mjs pass at pictureRevision 4. Preview remains
+preview-only; encoding waits for the explicit per-film request.
