@@ -1,0 +1,113 @@
+import{T,mat,mesh,box,ball,rod,fin,batch,arrow}from'./geometry.js';
+export const C={sky:0x9db9c4,skyHigh:0x35608b,tarmac:0x6f7379,tarmacDark:0x4c5156,grass:0x5e7d4f,fuselage:0xf1ede2,belly:0xdcd6c6,accent:0x2b777b,gold:0xe9b65c,engine:0xcfd4d6,engineDark:0x3a4448,steel:0x8f9aa0,hot:0xe8833c,flame:0xff8c3a,blue:0x7fb3d6,concrete:0x8a8d90,ink:0x263d44,cream:0xf4e2be,red:0xb84f42,wood:0x79523a,paper:0xf0d9a8};
+export const M=Object.fromEntries(Object.entries(C).map(([k,v])=>[k,mat(v,k==='gold'?.35:.8,k==='gold'?.5:.07)]));
+export function label(parent,text,pos,size=1.0,color='#f5e5c6'){const c=document.createElement('canvas');c.width=1024;c.height=192;const x=c.getContext('2d');x.fillStyle=color;x.textAlign='center';x.textBaseline='middle';x.font='700 72px Film';x.fillText(text,512,96,980);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const o=mesh(parent,new T.PlaneGeometry(size*5.33,size),new T.MeshBasicMaterial({map:tex,transparent:true,side:T.DoubleSide,depthWrite:false}),pos);o.userData.screenText=text;return o;}
+// Giant airliner. +X is the nose. Wheels, fan discs and gear pivots stay
+// unbatched so they can spin and retract; everything else merges per material.
+export function airliner(parent,{scale=1,skipWindows=[]}={}){
+ const root=new T.Group();parent.add(root);root.scale.setScalar(scale);
+ const body=new T.Group();root.add(body);body.position.y=2.87;
+ const white=mat(C.fuselage),darkM=mat(0x2a3540),accentM=mat(C.accent),goldM=mat(C.gold);
+ const tube=mesh(body,new T.CylinderGeometry(1.02,1.02,12.6,18,1,true),white,[0,0,0]);tube.rotation.z=Math.PI/2;tube.material=white.clone();tube.material.side=T.DoubleSide;
+ mesh(body,new T.SphereGeometry(1.02,18,12),white,[6.3,0,0],[1.7,1,1]);
+ mesh(body,new T.SphereGeometry(1.02,16,12),white,[-6.2,0,0],[2.6,1,1]);
+ box(body,mat(C.belly),[0,-.72,0],[12.2,.62,1.85]);
+ box(body,darkM,[7.15,.48,0],[.58,.44,1.52]);
+ for(const s of[-1,1])for(let i=0;i<20;i++)if(!skipWindows.includes(i))box(body,darkM,[4.9-i*.5,.22,s*1.02],[.13,.19,.05]);
+ for(const s of[-1,1])for(const x of[3.4,-3.2])box(body,mat(0xd8d3c6),[x,.1,s*1.035],[.30,.72,.05]);
+ for(const s of[-1,1]){const wing=new T.Group();body.add(wing);wing.position.set(-.6,-.5,s*1.0);wing.rotation.y=s*-.38;wing.rotation.z=s*-.06;
+  box(wing,mat(0xe4ded0),[0,0,s*2.9],[2.6,.20,6.2]);box(wing,mat(0xd8d3c6),[0,.10,s*1.2],[2.2,.14,3.0]);box(wing,accentM,[0,.02,s*5.9],[.5,.18,.9]);}
+ const fanDiscs=[];
+ for(const s of[-1,1]){const nac=new T.Group();body.add(nac);nac.position.set(-1.1,-1.05,s*3.35);
+  const cyl=mesh(nac,new T.CylinderGeometry(.5,.44,2.2,14,1,true).rotateZ(Math.PI/2),mat(C.engine),[0,0,0]);cyl.material=cyl.material.clone();cyl.material.side=T.DoubleSide;
+  mesh(nac,new T.TorusGeometry(.5,.055,6,16).rotateY(Math.PI/2),M.engineDark,[1.1,0,0]);
+  const fan=new T.Group();nac.add(fan);fan.position.x=1.0;
+  ball(fan,mat(0x39434a),[0,0,0],.16);
+  for(let i=0;i<9;i++){const b=new T.Group();fan.add(b);b.rotation.x=i/9*Math.PI*2;const blade=box(b,mat(0x5c6a70),[0,.3,0],[.05,.42,.02]);blade.rotation.y=.6;}
+  const tailCone=mesh(nac,new T.ConeGeometry(.34,.5,10),mat(C.engine),[-1.35,0,0]);tailCone.rotation.z=Math.PI/2;
+  box(nac,mat(0x9aa4a8),[-.1,.62,0],[.5,.5,.10]);
+  fanDiscs.push(fan);}
+ const tailFin=fin(body,[[-5.8,-.55],[-8.35,-.55],[-7.7,2.35],[-6.1,2.35]],.18,accentM);tailFin.position.set(-.15,0,-.09);
+ box(body,goldM,[-6.95,2.42,0],[1.35,.15,.20]);
+ for(const s of[-1,1]){const st=new T.Group();body.add(st);st.position.set(-6.4,.5,s*1.1);st.rotation.y=s*-.3;box(st,mat(0xe4ded0),[0,0,0],[1.5,.12,2.3]);}
+ const wheels=[],gearPivots=[];
+ for(const[x,z,n]of[[4.6,0,1],[-.4,.95,2],[-.4,-.95,2]]){
+  const pivot=new T.Group();body.add(pivot);pivot.position.set(x,-1.02,z);gearPivots.push(pivot);
+  rod(pivot,mat(0x9aa4a8),[0,0,0],[0,-1.45,0],.07);
+  for(let i=0;i<n;i++){const w=new T.Group();pivot.add(w);w.position.set(i?.55:0,-1.55,(n===2?(i?-.35:.35):0));
+   mesh(w,new T.CylinderGeometry(.30,.30,.18,12).rotateX(Math.PI/2),darkM,[0,0,0]);
+   mesh(w,new T.CylinderGeometry(.13,.13,.20,10).rotateX(Math.PI/2),mat(0xd8d3c6),[0,0,0]);
+   wheels.push(w);}}
+ batch(body);
+ return{root,body,wheels,fanDiscs,gearPivots,
+  update(t,{roll=0,spin=1}={}){for(const w of wheels)w.rotation.z=-roll/.30;for(const f of fanDiscs)f.rotation.x=t*1.2*spin;}};
+}
+// Cutaway high-bypass turbofan on a test stand. +X is the exhaust direction.
+// The camera-facing (+Z) half of the casings is open so the interior reads.
+export function turbofan(parent,{scale=1}={}){
+ const root=new T.Group();parent.add(root);root.scale.setScalar(scale);root.position.y=3.0;
+ const caseM=mat(0xe7e3d6),steelM=mat(C.engine),darkM=mat(C.engineDark),orangeM=mat(0xc9782f),goldM=mat(C.gold),turbM=mat(0x9a5a48);
+ const hotM=new T.MeshBasicMaterial({color:C.flame,transparent:true,opacity:.85});
+ const nac=mesh(root,new T.CylinderGeometry(2.55,2.55,9.4,24,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),caseM,[-.5,0,0]);nac.material=caseM.clone();nac.material.side=T.DoubleSide;
+ mesh(root,new T.TorusGeometry(2.55,.16,8,24,Math.PI).rotateY(Math.PI/2),caseM,[-5.2,0,0]);
+ const core=mesh(root,new T.CylinderGeometry(1.05,1.05,7.8,20,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),caseM,[1.1,0,0]);core.material=caseM.clone();core.material.side=T.DoubleSide;
+ // Fan with painted spinner spiral.
+ const fan=new T.Group();root.add(fan);fan.position.x=-4.1;
+ const spinTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.fillStyle='#e9e5d8';x.beginPath();x.arc(128,128,128,0,7);x.fill();x.strokeStyle='#31424e';x.lineWidth=26;for(let i=0;i<2;i++){x.beginPath();x.arc(128,128,66,i*Math.PI,i*Math.PI+2.4);x.stroke();}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
+ const spinner=mesh(fan,new T.ConeGeometry(.34,.62,16),new T.MeshStandardMaterial({map:spinTex,roughness:.5}),[.31,0,0]);spinner.rotation.z=Math.PI/2;
+ for(let i=0;i<18;i++){const b=new T.Group();fan.add(b);b.rotation.x=i/18*Math.PI*2;const blade=box(b,mat(0x5c6a70),[0,1.02,0],[.07,1.55,.05]);blade.rotation.y=.58;}
+ ball(fan,darkM,[-.12,0,0],[.42,.42,.14]);
+ // Compressors: three low-pressure discs, five high-pressure discs.
+ const lp=[],hp=[];
+ for(const[x,r,list,material]of[[-2.3,.82,lp,orangeM],[-1.7,.72,lp,orangeM],[-1.1,.62,lp,orangeM],[-.35,.52,hp,steelM],[.1,.46,hp,steelM],[.55,.40,hp,steelM],[1.0,.34,hp,steelM],[1.45,.28,hp,steelM]]){
+  const d=new T.Group();root.add(d);d.position.x=x;
+  mesh(d,new T.CylinderGeometry(r*.3,r*.3,.11,14).rotateZ(Math.PI/2),material,[0,0,0]);
+  for(let i=0;i<12;i++){const b=new T.Group();d.add(b);b.rotation.x=i/12*Math.PI*2;const blade=box(b,material,[0,r*.66,0],[.05,r*.62,.04]);blade.rotation.y=.5;}
+  list.push(d);}
+ // Annular combustor with fuel manifold, nozzles and a steady flame ring.
+ const comb=new T.Group();root.add(comb);comb.position.x=2.0;
+ mesh(comb,new T.TorusGeometry(.58,.24,10,20).rotateY(Math.PI/2),darkM,[0,0,0]);
+ mesh(comb,new T.TorusGeometry(.88,.035,6,18).rotateY(Math.PI/2),goldM,[-.1,0,0]);
+ const flames=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2;
+  mesh(comb,new T.CylinderGeometry(.045,.045,.3,8).rotateZ(Math.PI/2),goldM,[Math.cos(a)*.88,Math.sin(a)*.88,0]);
+  if(Math.sin(a)>-.2){const f=mesh(comb,new T.ConeGeometry(.11,.5,8),hotM,[.35,Math.sin(a)*.6,Math.cos(a)*.6]);f.rotation.z=-Math.PI/2;flames.push(f);}}
+ mesh(comb,new T.TorusGeometry(.5,.11,8,20).rotateY(Math.PI/2),hotM,[0,0,0]);
+ // HP turbine, three LP turbine discs, shaft, exhaust case, tail cone, lips.
+ const hpt=new T.Group();root.add(hpt);hpt.position.x=3.0;
+ mesh(hpt,new T.CylinderGeometry(.15,.15,.11,14).rotateZ(Math.PI/2),turbM,[0,0,0]);
+ for(let i=0;i<12;i++){const b=new T.Group();hpt.add(b);b.rotation.x=i/12*Math.PI*2;const blade=box(b,turbM,[0,.35,0],[.05,.55,.04]);blade.rotation.y=-.5;}
+ const lpt=[];for(const[x,r]of[[3.55,.58],[4.1,.66],[4.65,.74]]){const d=new T.Group();root.add(d);d.position.x=x;
+  mesh(d,new T.CylinderGeometry(r*.3,r*.3,.11,14).rotateZ(Math.PI/2),turbM,[0,0,0]);
+  for(let i=0;i<12;i++){const b=new T.Group();d.add(b);b.rotation.x=i/12*Math.PI*2;const blade=box(b,turbM,[0,r*.66,0],[.05,r*.62,.04]);blade.rotation.y=-.5;}
+  lpt.push(d);}
+ rod(root,mat(0xc9a24a),[-2.3,0,0],[4.65,0,0],.065);
+ mesh(root,new T.CylinderGeometry(.82,.55,1.1,16,1,true).rotateZ(Math.PI/2),steelM,[5.5,0,0]).material.side=T.DoubleSide;
+ const bullet=mesh(root,new T.ConeGeometry(.30,.7,12),steelM,[6.0,0,0]);bullet.rotation.z=-Math.PI/2;
+ mesh(root,new T.TorusGeometry(.8,.08,8,18).rotateY(Math.PI/2),darkM,[6.05,0,0]);
+ mesh(root,new T.TorusGeometry(2.5,.10,8,24,Math.PI).rotateY(Math.PI/2),caseM,[4.2,0,0]);
+ // Test stand: rails, four legs, cross braces. Local floor is y=-3.0.
+ const standM=mat(0x37424a);
+ for(const x of[-2.6,3.4])for(const s of[-1,1]){rod(root,standM,[x,-2.9,s*.85],[x,-1.1,s*.85],.10);rod(root,standM,[x,-1.1,s*.85],[x,-1.1,0],.09);}
+ for(const x of[-2.6,3.4])for(const s of[-1,1])rod(root,standM,[x,-1.1,0],[x,-2.9,s*.85],.05);
+ rod(root,standM,[-3.7,-2.9,-.85],[5.5,-2.9,-.85],.14);rod(root,standM,[-3.7,-2.9,.85],[5.5,-2.9,.85],.14);
+ batch(root);
+ return{root,fan,lp,hp,hpt,lpt,flames,
+  update(t,{power=1}={}){fan.rotation.x=t*1.15*power;for(const d of lp)d.rotation.x=t*2.7*power;for(const d of hp)d.rotation.x=t*5.4*power;hpt.rotation.x=t*5.0*power;for(const d of lpt)d.rotation.x=t*1.6*power;
+   const pulse=1+.05*Math.sin(t*5);for(const f of flames)f.scale.setScalar(pulse);}};
+}
+// Instanced airflow puffs along a curve: one draw call, pure function of t.
+const X=new T.Vector3(1,0,0),_d=new T.Object3D(),_p=new T.Vector3(),_tan=new T.Vector3(),_q=new T.Quaternion();
+export function flow(parent,curve,{count=60,color=0x9cc8e8,size=.09,rate=.12,spread=.16,seed=1,opacity=.85}={}){
+ const m=new T.MeshStandardMaterial({color,roughness:.4,metalness:.05,emissive:color,emissiveIntensity:.3,transparent:true,opacity});
+ const inst=new T.InstancedMesh(new T.SphereGeometry(1,8,6),m,count);inst.frustumCulled=false;parent.add(inst);
+ return{mesh:inst,update(t,visible=true){inst.visible=visible;if(!visible)return;
+  for(let i=0;i<count;i++){const u=((i/count)+t*rate)%1;curve.getPoint(u,_p);curve.getTangent(u,_tan);
+   const wob=Math.sin((i*7+seed)*1.7+t*2)*spread;
+   _d.position.set(_p.x,_p.y+wob*.6,_p.z+wob*.6);
+   _q.setFromUnitVectors(X,_tan.normalize());_d.quaternion.copy(_q);
+   _d.scale.set(size*(1+.35*Math.sin(i*3+seed)),size*.62,size*.62);_d.updateMatrix();inst.setMatrixAt(i,_d.matrix);}
+  inst.instanceMatrix.needsUpdate=true;}};
+}
+export function sun(parent,pos,r=2.4){const g=new T.Group();parent.add(g);g.position.set(...pos);ball(g,new T.MeshBasicMaterial({color:0xffe3a3,transparent:true,opacity:.35}),[0,0,0],r*1.6);ball(g,new T.MeshBasicMaterial({color:0xffd98a}),[0,0,0],r);batch(g);return g;}
+export function cloud(parent,pos,s=1,color=0xffffff){const g=new T.Group();parent.add(g);g.position.set(...pos);g.scale.setScalar(s);const m=mat(color,.95,0);
+ for(const[x,y,z,r]of[[0,0,0,1.6],[1.3,.1,.3,1.1],[-1.4,.05,-.2,1.15],[.5,.5,-.4,1.0],[-.6,.4,.4,.95]])ball(g,m,[x,y,z],r);batch(g);return g;}

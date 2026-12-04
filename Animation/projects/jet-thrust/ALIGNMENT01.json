@@ -1,0 +1,215 @@
+{
+  "method": "Transcript-constrained PocketSphinx 5.1.1 acoustic word alignment at 100Hz on original WAVs; fast-moving normalization. Captions and visual beats use these measured word spans. Model-based, not an assertion of error-free phonetic boundaries.",
+  "audioUnchanged": true,
+  "takes": [
+    {
+      "file": "assets/voice/01-airplane.wav",
+      "sha256": "8ccc81c083c6e2c8d46a6389f9ddbd27197016416d9ecaef7bd481b4a8a4d502",
+      "displayWords": 68,
+      "spokenTokens": 69,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/02-inside.wav",
+      "sha256": "65f2d9efa7476ef56b1154ba40c09637a5cb6d9a77ad4986d781e5622fb48ec3",
+      "displayWords": 77,
+      "spokenTokens": 77,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/03-force.wav",
+      "sha256": "e814c8b77ac3aa10c9ca1f5d0f16f19fce051a47d9da0acdfbcf645419794a24",
+      "displayWords": 65,
+      "spokenTokens": 65,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/04-sky.wav",
+      "sha256": "0b998e823ee51676cd7ca0fc5e660a149ea0ff6238f9c594b92fa976fb526f12",
+      "displayWords": 42,
+      "spokenTokens": 42,
+      "wordSequenceMatched": true
+    }
+  ],
+  "displayWords": 252,
+  "captions": 99,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "Here's something crazy about airplanes\u2026",
+      "oldStart": 0,
+      "alignedStart": 0.11,
+      "startCorrection": 0.11,
+      "end": 2.28
+    },
+    {
+      "index": 1,
+      "text": "A giant passenger plane can weigh hundreds of tons,",
+      "oldStart": 2.2314,
+      "alignedStart": 2.6,
+      "startCorrection": 0.3686,
+      "end": 5.43
+    },
+    {
+      "index": 2,
+      "text": "yet its engines can push it down the runway and launch it into the sky!",
+      "oldStart": 5.3966,
+      "alignedStart": 5.67,
+      "startCorrection": 0.2734,
+      "end": 9.17
+    },
+    {
+      "index": 3,
+      "text": "But how can a machine do something that powerful?",
+      "oldStart": 9.7927,
+      "alignedStart": 9.38,
+      "startCorrection": -0.4127,
+      "end": 11.92
+    },
+    {
+      "index": 4,
+      "text": "The secret is actually pretty simple\u2026",
+      "oldStart": 12.7493,
+      "alignedStart": 12.22,
+      "startCorrection": -0.5293,
+      "end": 13.89
+    },
+    {
+      "index": 5,
+      "text": "A jet engine is basically a giant air pump that turns fuel into an incredibly powerful stream of fast-moving air!",
+      "oldStart": 14.9716,
+      "alignedStart": 14.27,
+      "startCorrection": -0.7016,
+      "end": 21.28
+    },
+    {
+      "index": 6,
+      "text": "Here's how it works.",
+      "oldStart": 21.3275,
+      "alignedStart": 21.96,
+      "startCorrection": 0.6325,
+      "end": 22.95
+    },
+    {
+      "index": 7,
+      "text": "First, a huge fan at the front pulls in massive amounts of air.",
+      "oldStart": 23.3819,
+      "alignedStart": 23.4519,
+      "startCorrection": 0.07,
+      "end": 27.1519
+    },
+    {
+      "index": 8,
+      "text": "Some of that air enters the engine's core, where powerful compressors squeeze it into a much smaller space.",
+      "oldStart": 27.1254,
+      "alignedStart": 27.5119,
+      "startCorrection": 0.3865,
+      "end": 33.0119
+    },
+    {
+      "index": 9,
+      "text": "Then comes the exciting part!",
+      "oldStart": 32.9833,
+      "alignedStart": 33.0119,
+      "startCorrection": 0.0286,
+      "end": 34.9419
+    },
+    {
+      "index": 10,
+      "text": "Fuel is sprayed into this compressed air and ignited inside the combustion chamber.",
+      "oldStart": 34.8972,
+      "alignedStart": 35.1619,
+      "startCorrection": 0.2647,
+      "end": 39.5919
+    },
+    {
+      "index": 11,
+      "text": "The hot gases expand rapidly and rush toward the back of the engine.",
+      "oldStart": 39.5187,
+      "alignedStart": 39.9819,
+      "startCorrection": 0.4632,
+      "end": 44.1019
+    },
+    {
+      "index": 12,
+      "text": "On their way out, they spin turbines that help power the compressors at the front.",
+      "oldStart": 44.0479,
+      "alignedStart": 44.3219,
+      "startCorrection": 0.274,
+      "end": 48.5819
+    },
+    {
+      "index": 13,
+      "text": "And here's the magic\u2026",
+      "oldStart": 48.8072,
+      "alignedStart": 48.8972,
+      "startCorrection": 0.09,
+      "end": 49.8472
+    },
+    {
+      "index": 14,
+      "text": "As the engine pushes hot gases backward, it produces a force that pushes the airplane forward!",
+      "oldStart": 49.8226,
+      "alignedStart": 50.2672,
+      "startCorrection": 0.4446,
+      "end": 55.6372
+    },
+    {
+      "index": 15,
+      "text": "This is called Newton's Third Law of Motion.",
+      "oldStart": 55.5905,
+      "alignedStart": 56.1272,
+      "startCorrection": 0.5367,
+      "end": 58.6472
+    },
+    {
+      "index": 16,
+      "text": "But modern passenger jet engines have another clever trick.",
+      "oldStart": 58.6046,
+      "alignedStart": 58.6472,
+      "startCorrection": 0.0426,
+      "end": 62.1372
+    },
+    {
+      "index": 17,
+      "text": "That giant front fan also pushes enormous amounts of air around the engine's core, creating additional thrust.",
+      "oldStart": 62.1024,
+      "alignedStart": 62.4472,
+      "startCorrection": 0.3448,
+      "end": 69.0572
+    },
+    {
+      "index": 18,
+      "text": "So, it's not just the burning fuel doing all the work!",
+      "oldStart": 69.0024,
+      "alignedStart": 69.3972,
+      "startCorrection": 0.3948,
+      "end": 72.4372
+    },
+    {
+      "index": 19,
+      "text": "And that's how a relatively compact machine can generate enough thrust to move an enormous airplane through the sky.",
+      "oldStart": 72.8276,
+      "alignedStart": 72.9276,
+      "startCorrection": 0.1,
+      "end": 79.0476
+    },
+    {
+      "index": 20,
+      "text": "The next time you hear a jet engine roar, remember\u2026",
+      "oldStart": 79.0049,
+      "alignedStart": 79.4076,
+      "startCorrection": 0.4027,
+      "end": 82.4276
+    },
+    {
+      "index": 21,
+      "text": "you're listening to one of the most powerful machines humans have ever built!",
+      "oldStart": 82.3525,
+      "alignedStart": 82.7476,
+      "startCorrection": 0.3951,
+      "end": 86.3176
+    }
+  ],
+  "limits": "Acoustic forced alignment is model-based. Transcript conservation and anchors were checked; not exhaustive manual listening or a claim that decoder probabilities measure boundary certainty."
+}
