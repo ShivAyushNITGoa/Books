@@ -1,8 +1,8 @@
 {
-  "pictureRevision": 3,
+  "pictureRevision": 4,
   "approvedRevision": null,
   "mode": "live-preview-only",
-  "reason": "User requested deep frame-by-frame review, narration matching, smooth camera direction/transitions and a live preview. No encode authorized.",
+  "reason": "User requested expanded scene-specific worlds/environments matching narration, then updated live preview. No encode authorized.",
   "blocks": [
     "full film encode",
     "range encode",

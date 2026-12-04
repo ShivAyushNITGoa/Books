@@ -1,0 +1,747 @@
+{
+  "revision": 4,
+  "sets": [
+    {
+      "name": "modern",
+      "revision": 4,
+      "purpose": "Modern investing",
+      "design": "Contemporary architectural studio with a distant city, glazed frames, desk accessories and a planted edge. The oversized phone remains a visual metaphor.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 12,
+      "animatedLayers": 0,
+      "meshCount": 12,
+      "vertices": 36216,
+      "phrases": [
+        {
+          "index": 0,
+          "text": "What if you could buy a tiny piece of a company\u2026"
+        },
+        {
+          "index": 1,
+          "text": "And become a part-owner without ever working there?"
+        },
+        {
+          "index": 2,
+          "text": "Sounds normal today, right?"
+        },
+        {
+          "index": 29,
+          "text": "More than 400 years later, when you buy shares in a company through a stock market\u2026"
+        },
+        {
+          "index": 30,
+          "text": "You're participating in a financial system that early companies like the VOC helped shape."
+        },
+        {
+          "index": 31,
+          "text": "The next time you buy a stock, remember\u2026"
+        },
+        {
+          "index": 32,
+          "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!"
+        }
+      ],
+      "time": 0.3,
+      "drawCalls": 67,
+      "triangles": 22568
+    },
+    {
+      "name": "harbor",
+      "revision": 4,
+      "purpose": "Amsterdam and the VOC",
+      "design": "Layered canal-side warehouses, loading quay, mooring ropes, smaller shipping and distant rooflines.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 21,
+      "animatedLayers": 3,
+      "meshCount": 21,
+      "vertices": 136700,
+      "phrases": [
+        {
+          "index": 3,
+          "text": "But back in the 1600s, this idea was revolutionary!"
+        },
+        {
+          "index": 4,
+          "text": "And one company helped change the way the entire world does business."
+        },
+        {
+          "index": 5,
+          "text": "Meet the Dutch East India Company, also known as the VOC."
+        },
+        {
+          "index": 17,
+          "text": "You didn't need to own an entire ship to participate."
+        },
+        {
+          "index": 23,
+          "text": "The company grew into an enormous commercial empire, trading spices and other goods across the world."
+        },
+        {
+          "index": 30,
+          "text": "You're participating in a financial system that early companies like the VOC helped shape."
+        },
+        {
+          "index": 32,
+          "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!"
+        }
+      ],
+      "time": 9.65,
+      "drawCalls": 471,
+      "triangles": 57658
+    },
+    {
+      "name": "yard",
+      "revision": 4,
+      "purpose": "Cost of outfitting ships",
+      "design": "Timber slipway, carpentry bench, spare masts, sail loft, tool racks and materials awaiting fitting.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 10,
+      "animatedLayers": 1,
+      "meshCount": 10,
+      "vertices": 24454,
+      "phrases": [
+        {
+          "index": 7,
+          "text": "But sending ships across the world was ridiculously expensive!"
+        },
+        {
+          "index": 8,
+          "text": "Ships needed crews, supplies, weapons and months of travel."
+        },
+        {
+          "index": 12,
+          "text": "So instead of letting a few wealthy merchants fund everything separately, the Dutch came up with a clever idea."
+        },
+        {
+          "index": 21,
+          "text": "Suddenly, investing wasn't just about wealthy merchants funding their own ships."
+        }
+      ],
+      "time": 27.310000000000002,
+      "drawCalls": 216,
+      "triangles": 43152
+    },
+    {
+      "name": "storm",
+      "revision": 4,
+      "purpose": "Voyage risk and ships lost",
+      "design": "Open-water swells, low cloud banks, rain, foam and a distant vessel; no safe coast beside the sinking ship.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 2,
+      "animatedLayers": 2,
+      "meshCount": 2,
+      "vertices": 69456,
+      "phrases": [
+        {
+          "index": 9,
+          "text": "And there was another problem\u2026"
+        },
+        {
+          "index": 11,
+          "text": "Others never returned at all!"
+        }
+      ],
+      "time": 35.029999999999994,
+      "drawCalls": 129,
+      "triangles": 35242
+    },
+    {
+      "name": "ledger",
+      "revision": 4,
+      "purpose": "Capital and future profits",
+      "design": "Merchant counting room with secure chest, account cabinets, bound registers, wax, scales and clerk seating.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 13,
+      "animatedLayers": 1,
+      "meshCount": 13,
+      "vertices": 31090,
+      "phrases": [
+        {
+          "index": 6,
+          "text": "Back in 1602, the Netherlands wanted to dominate the incredibly profitable spice trade."
+        },
+        {
+          "index": 7,
+          "text": "But sending ships across the world was ridiculously expensive!"
+        },
+        {
+          "index": 12,
+          "text": "So instead of letting a few wealthy merchants fund everything separately, the Dutch came up with a clever idea."
+        },
+        {
+          "index": 15,
+          "text": "The VOC raised money from investors and gave them shares in return."
+        },
+        {
+          "index": 18,
+          "text": "You could buy a small share of the company and potentially benefit from its future profits!"
+        },
+        {
+          "index": 21,
+          "text": "Suddenly, investing wasn't just about wealthy merchants funding their own ships."
+        },
+        {
+          "index": 26,
+          "text": "So this wasn't simply a story of clever business innovation."
+        }
+      ],
+      "time": 21.6,
+      "drawCalls": 225,
+      "triangles": 31856
+    },
+    {
+      "name": "ownership",
+      "revision": 4,
+      "purpose": "Many people owning a business",
+      "design": "A deliberately schematic ownership display in a tiered civic gallery, not literal share denominations.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 5,
+      "animatedLayers": 0,
+      "meshCount": 5,
+      "vertices": 7320,
+      "phrases": [
+        {
+          "index": 1,
+          "text": "And become a part-owner without ever working there?"
+        },
+        {
+          "index": 15,
+          "text": "The VOC raised money from investors and gave them shares in return."
+        },
+        {
+          "index": 17,
+          "text": "You didn't need to own an entire ship to participate."
+        },
+        {
+          "index": 22,
+          "text": "People could buy and sell ownership in a massive business!"
+        },
+        {
+          "index": 32,
+          "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!"
+        }
+      ],
+      "time": 3.6999999999999997,
+      "drawCalls": 152,
+      "triangles": 34932
+    },
+    {
+      "name": "market",
+      "revision": 4,
+      "purpose": "Reselling ownership in Amsterdam",
+      "design": "Cobbled exchange courtyard, covered arcade, benches, counting desks, merchants and a side canal edge.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 14,
+      "animatedLayers": 2,
+      "meshCount": 14,
+      "vertices": 88592,
+      "phrases": [
+        {
+          "index": 19,
+          "text": "And if you wanted to sell your share, you could do that too."
+        },
+        {
+          "index": 20,
+          "text": "This helped create an active market for company shares in Amsterdam."
+        },
+        {
+          "index": 21,
+          "text": "Suddenly, investing wasn't just about wealthy merchants funding their own ships."
+        },
+        {
+          "index": 22,
+          "text": "People could buy and sell ownership in a massive business!"
+        }
+      ],
+      "time": 68.29469999999999,
+      "drawCalls": 437,
+      "triangles": 80008
+    },
+    {
+      "name": "spice",
+      "revision": 4,
+      "purpose": "Profitable spice trade",
+      "design": "A spice merchant warehouse with sacks, drying trays, storage jars, balance weights and sample racks.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 11,
+      "animatedLayers": 1,
+      "meshCount": 11,
+      "vertices": 66502,
+      "phrases": [
+        {
+          "index": 6,
+          "text": "Back in 1602, the Netherlands wanted to dominate the incredibly profitable spice trade."
+        },
+        {
+          "index": 23,
+          "text": "The company grew into an enormous commercial empire, trading spices and other goods across the world."
+        },
+        {
+          "index": 27,
+          "text": "It was also a story of how trade, money and power became connected."
+        }
+      ],
+      "time": 25.13,
+      "drawCalls": 331,
+      "triangles": 106988
+    },
+    {
+      "name": "routes",
+      "revision": 4,
+      "purpose": "Worldwide commercial routes",
+      "design": "A physical chart table inside a navigation room, with a raised chart border, dividers, compass and surrounding woodwork. Routes remain schematic.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 7,
+      "animatedLayers": 0,
+      "meshCount": 7,
+      "vertices": 14880,
+      "phrases": [
+        {
+          "index": 4,
+          "text": "And one company helped change the way the entire world does business."
+        },
+        {
+          "index": 23,
+          "text": "The company grew into an enormous commercial empire, trading spices and other goods across the world."
+        },
+        {
+          "index": 27,
+          "text": "It was also a story of how trade, money and power became connected."
+        }
+      ],
+      "time": 15.100000000000001,
+      "drawCalls": 107,
+      "triangles": 20516
+    },
+    {
+      "name": "fort",
+      "revision": 4,
+      "purpose": "Coercion, territorial power and exploitation",
+      "design": "Restrained tropical fortified compound, controlled gate, storage, village roofs and crops beyond the perimeter.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 6,
+      "animatedLayers": 0,
+      "meshCount": 6,
+      "vertices": 123744,
+      "phrases": [
+        {
+          "index": 24,
+          "text": "But there was a darker side."
+        },
+        {
+          "index": 25,
+          "text": "The VOC also used military force, controlled territories and exploited people to protect its commercial interests."
+        },
+        {
+          "index": 27,
+          "text": "It was also a story of how trade, money and power became connected."
+        }
+      ],
+      "time": 90.5866,
+      "drawCalls": 177,
+      "triangles": 98628
+    },
+    {
+      "name": "archive",
+      "revision": 4,
+      "purpose": "Historical records and the legacy",
+      "design": "Archival counting room with bound accounts, pigeonholes, document rolls and a storage chest; reconstructed receipt remains on its table.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 13,
+      "animatedLayers": 0,
+      "meshCount": 13,
+      "vertices": 18636,
+      "phrases": [
+        {
+          "index": 3,
+          "text": "But back in the 1600s, this idea was revolutionary!"
+        },
+        {
+          "index": 16,
+          "text": "And here's where things get interesting\u2026"
+        },
+        {
+          "index": 26,
+          "text": "So this wasn't simply a story of clever business innovation."
+        },
+        {
+          "index": 28,
+          "text": "And here's the fascinating part\u2026"
+        },
+        {
+          "index": 30,
+          "text": "You're participating in a financial system that early companies like the VOC helped shape."
+        },
+        {
+          "index": 31,
+          "text": "The next time you buy a stock, remember\u2026"
+        },
+        {
+          "index": 32,
+          "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!"
+        }
+      ],
+      "time": 9.13,
+      "drawCalls": 159,
+      "triangles": 9384
+    },
+    {
+      "name": "crew",
+      "revision": 4,
+      "purpose": "Crews required",
+      "design": "A ship deck with hatch grating, rigging, belaying rail, a capstan and companionway.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 5,
+      "animatedLayers": 0,
+      "meshCount": 5,
+      "vertices": 7752,
+      "phrases": [
+        {
+          "index": 8,
+          "text": "Ships needed crews, supplies, weapons and months of travel."
+        }
+      ],
+      "time": 31.48,
+      "drawCalls": 125,
+      "triangles": 38966
+    },
+    {
+      "name": "cargo",
+      "revision": 4,
+      "purpose": "Supplies and trading goods",
+      "design": "A warehouse loading bay with slatted pallets, sack stacks, handcart, shelving and an attached hoist.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 11,
+      "animatedLayers": 1,
+      "meshCount": 11,
+      "vertices": 47542,
+      "phrases": [
+        {
+          "index": 8,
+          "text": "Ships needed crews, supplies, weapons and months of travel."
+        },
+        {
+          "index": 23,
+          "text": "The company grew into an enormous commercial empire, trading spices and other goods across the world."
+        }
+      ],
+      "time": 32.17,
+      "drawCalls": 219,
+      "triangles": 19324
+    },
+    {
+      "name": "cannon",
+      "revision": 4,
+      "purpose": "Weapons and military force",
+      "design": "A period gun deck with planking, braced bulwark, breeching rope, tackle, rammer and secured stores. No celebratory firing.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 8,
+      "animatedLayers": 0,
+      "meshCount": 8,
+      "vertices": 11976,
+      "phrases": [
+        {
+          "index": 8,
+          "text": "Ships needed crews, supplies, weapons and months of travel."
+        },
+        {
+          "index": 25,
+          "text": "The VOC also used military force, controlled territories and exploited people to protect its commercial interests."
+        }
+      ],
+      "time": 33.209999999999994,
+      "drawCalls": 35,
+      "triangles": 10592
+    },
+    {
+      "name": "voyage",
+      "revision": 4,
+      "purpose": "Months of travel",
+      "design": "Navigator\u2019s cabin with chart drawers, rolled charts, a porthole, instruments and sea-facing light. Calendar/clock remain a time-compression metaphor.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 12,
+      "animatedLayers": 0,
+      "meshCount": 12,
+      "vertices": 11808,
+      "phrases": [
+        {
+          "index": 8,
+          "text": "Ships needed crews, supplies, weapons and months of travel."
+        }
+      ],
+      "time": 33.849999999999994,
+      "drawCalls": 142,
+      "triangles": 6304
+    },
+    {
+      "name": "subscription",
+      "revision": 4,
+      "purpose": "Investing in the company",
+      "design": "An investor-registration office with a waiting bench, ink, sealing tools, account shelves and a clerk station.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 13,
+      "animatedLayers": 1,
+      "meshCount": 13,
+      "vertices": 32290,
+      "phrases": [
+        {
+          "index": 12,
+          "text": "So instead of letting a few wealthy merchants fund everything separately, the Dutch came up with a clever idea."
+        },
+        {
+          "index": 13,
+          "text": "What if thousands of people could invest money into one giant company?"
+        },
+        {
+          "index": 15,
+          "text": "The VOC raised money from investors and gave them shares in return."
+        },
+        {
+          "index": 27,
+          "text": "It was also a story of how trade, money and power became connected."
+        }
+      ],
+      "time": 46.1147,
+      "drawCalls": 163,
+      "triangles": 12248
+    },
+    {
+      "name": "pool",
+      "revision": 4,
+      "purpose": "Pooled money from many investors",
+      "design": "An architectural teaching model surrounded by participants, with radial paving and a low arcade framing the pooled-capital action.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 5,
+      "animatedLayers": 0,
+      "meshCount": 5,
+      "vertices": 7212,
+      "phrases": [
+        {
+          "index": 13,
+          "text": "What if thousands of people could invest money into one giant company?"
+        },
+        {
+          "index": 14,
+          "text": "That's exactly what happened!"
+        },
+        {
+          "index": 15,
+          "text": "The VOC raised money from investors and gave them shares in return."
+        },
+        {
+          "index": 22,
+          "text": "People could buy and sell ownership in a massive business!"
+        }
+      ],
+      "time": 47.5047,
+      "drawCalls": 172,
+      "triangles": 71088
+    },
+    {
+      "name": "stake",
+      "revision": 4,
+      "purpose": "A small piece of ownership",
+      "design": "A miniature ship and ownership diagram in a display workshop, with a cradle, model tools and drafting materials. Not a purchase of a physical ship fraction.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 6,
+      "animatedLayers": 0,
+      "meshCount": 6,
+      "vertices": 8664,
+      "phrases": [
+        {
+          "index": 0,
+          "text": "What if you could buy a tiny piece of a company\u2026"
+        },
+        {
+          "index": 17,
+          "text": "You didn't need to own an entire ship to participate."
+        },
+        {
+          "index": 18,
+          "text": "You could buy a small share of the company and potentially benefit from its future profits!"
+        },
+        {
+          "index": 32,
+          "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!"
+        }
+      ],
+      "time": 1.47,
+      "drawCalls": 58,
+      "triangles": 14560
+    },
+    {
+      "name": "transfer",
+      "revision": 4,
+      "purpose": "Selling and recording shares",
+      "design": "A transfer-registration office with two clerk stations, a secure record cabinet and transaction tools; the ledger is the ownership record.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 13,
+      "animatedLayers": 1,
+      "meshCount": 13,
+      "vertices": 32422,
+      "phrases": [
+        {
+          "index": 19,
+          "text": "And if you wanted to sell your share, you could do that too."
+        },
+        {
+          "index": 22,
+          "text": "People could buy and sell ownership in a massive business!"
+        }
+      ],
+      "time": 69.0847,
+      "drawCalls": 150,
+      "triangles": 17428
+    },
+    {
+      "name": "labour",
+      "revision": 4,
+      "purpose": "Exploited people",
+      "design": "A non-graphic warehouse work yard with packed earth, storage shelter, baskets, weighing station and a controlled exit.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 6,
+      "animatedLayers": 0,
+      "meshCount": 6,
+      "vertices": 123900,
+      "phrases": [
+        {
+          "index": 25,
+          "text": "The VOC also used military force, controlled territories and exploited people to protect its commercial interests."
+        },
+        {
+          "index": 27,
+          "text": "It was also a story of how trade, money and power became connected."
+        }
+      ],
+      "time": 97.0266,
+      "drawCalls": 119,
+      "triangles": 57952
+    },
+    {
+      "name": "returns",
+      "revision": 4,
+      "purpose": "Some voyages returned with fortunes",
+      "design": "A working unloading quay with mooring bollards, rope, a warehouse frontage, handcart and receiving stock.",
+      "zones": [
+        "foreground context",
+        "subject/action clearance",
+        "midground workplace",
+        "background depth"
+      ],
+      "staticDrawCalls": 18,
+      "animatedLayers": 1,
+      "meshCount": 18,
+      "vertices": 80866,
+      "phrases": [
+        {
+          "index": 10,
+          "text": "Some ships returned with fortunes."
+        }
+      ],
+      "time": 36.61,
+      "drawCalls": 155,
+      "triangles": 43106
+    }
+  ],
+  "limits": "Procedural architecture/supporting props are schematic reconstructions, not measured historical sites. Purpose metadata and word-onset tests support narration matching, not a substitute for visual/historical judgement. Render counts are diagnostic software-WebGL values, not a user-device FPS guarantee."
+}

@@ -1,4 +1,4 @@
-# Pieces of an Empire — VOC, revision03
+# Pieces of an Empire — VOC, revision04
 
 A new standalone portrait film for **The World's First Major Publicly Traded
 Company**. Previous films and the locked engine are unchanged.
@@ -111,8 +111,8 @@ From repository root with installed Animation dependencies and Chromium:
 ```sh
 Animation/.venv/bin/python Animation/projects/voc-shares/tools/prepare-audio.py
 python3 Animation/projects/voc-shares/tools/storyboard.py
-PORT=5012 node Animation/projects/voc-shares/tools/preview.mjs
-PREVIEW_URL=http://127.0.0.1:5012 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/film.mjs
+PORT=5013 node Animation/projects/voc-shares/tools/preview.mjs
+PREVIEW_URL=http://127.0.0.1:5013 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/film.mjs
 ```
 
 `CHROMIUM_PATH` may override `/tmp/chromium`. Python needs `imageio-ffmpeg` and `pocketsphinx==5.1.1`.
@@ -130,7 +130,7 @@ native-speed audio-clock playback, chapter buttons,390px layout and a native2K
 still. These are source checks, not final encoded-file proof, exhaustive artistic
 inspection or user approval. Actual selected scene stills are inspected in
 addition to the numerical report; detailed ignored QA lives in
-`Animation/output/voc-shares/review03/`.
+`Animation/output/voc-shares/review04/`.
 
 ## Revision02 — timing, fast pace and clean frame
 
@@ -153,7 +153,7 @@ all3157 frame poses,113 actual shot probes, all caption words, unchanged audio
 hashes, deterministic seeks, mobile390px and a native2K diagnostic still.
 
 Historical revision01 sources and review results remain in `REVIEW01.json`.
-Historical revision02 results are in `REVIEW02.json`. Active revision03 results are in `REVIEW03.json`. No new video is encoded.
+Historical revision02 results are in `REVIEW02.json`. Historical revision03 results are in `REVIEW03.json`. Active results are in `REVIEW04.json`. No new video is encoded.
 
 
 ## Revision03 — continuity, semantic direction and frame audit
@@ -176,7 +176,32 @@ stills, not a video encode. All-frame thumbnails were inspected, plus selected
 full-resolution visual correctness or replace user artistic approval.
 
 ```sh
-PREVIEW_URL=http://127.0.0.1:5012 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/frame-audit.mjs
+PREVIEW_URL=http://127.0.0.1:5013 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/frame-audit.mjs
 Animation/.venv/bin/python Animation/projects/voc-shares/tools/frame-atlases.py
 node Animation/projects/voc-shares/tests/picture.mjs
 ```
+
+
+## Revision04 — expanded narration-specific environments
+
+All21 world families now have actual additional architecture, grounded props,
+workplace context, foreground/midground/background layers and restrained soft
+shadows. New project-local `world/environment.js` batches static decoration
+separately from deterministic moving layers. No new text clutter or caption
+backgrounds. R03 cameras, edit pace, all93 word-onset scene anchors and the
+byte-identical complete original audio remain intact.
+
+See `REVISION04.md` for the full21-set design log and review limits;
+`ENVIRONMENTS04.json` records each environment's narrative purpose, design,
+measured geometry budgets and the narration phrases in which it appears.
+The buildings/sets are schematic period illustrations, not surveyed historical
+sites. Ownership/stake/pool remain explicit teaching models, not literal share
+denominations or bearer certificates.
+
+```sh
+PORT=5013 node Animation/projects/voc-shares/tools/preview.mjs
+PREVIEW_URL=http://127.0.0.1:5013 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/environment.mjs
+```
+
+The preview visibly identifies **LIVE R04**. All earlier review JSON files are
+historical; `REVIEW04.json` is the current summary. No video has been encoded.

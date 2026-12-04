@@ -1,6 +1,7 @@
 import{T,mat,mesh,box,ball,rod,arrow,batch}from'./geometry.js';
 import{C,M,label,coin,crate,barrel,person,ship,house,ledger}from'./props.js';
 import{buildDetails}from'./details.js';
+import{expandEnvironments}from'./environment.js';
 function stage(color=0x173c49){const scene=new T.Scene();scene.background=new T.Color(color);scene.fog=new T.Fog(color,55,130);scene.add(new T.HemisphereLight(0xffeac7,0x193c51,2.5));const sun=new T.DirectionalLight(0xffd8a3,3);sun.position.set(12,24,16);scene.add(sun);const rim=new T.DirectionalLight(0x76b8cc,1);rim.position.set(-15,12,-10);scene.add(rim);return scene;}
 function water(scene,dark=false){const material=new T.ShaderMaterial({uniforms:{time:{value:0},dark:{value:dark?1:0}},vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform float time,dark;varying vec3 p;void main(){float w=sin(p.x*1.4+time)*sin(p.y*1.7-time*.7);vec3 c=mix(vec3(.06,.23,.28),vec3(.12,.40,.43),w*.2+.35);c+=pow(max(0.,sin(p.x*2.+p.y*1.8+time*.8)),30.)*.008;c*=1.-dark*.48;gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`});const plane=mesh(scene,new T.PlaneGeometry(240,240),material,[0,-.07,0]);plane.rotation.x=-Math.PI/2;return t=>material.uniforms.time.value=t;}
 function floor(scene,color=C.stone){box(scene,mat(color),[0,-.15,0],[70,.3,70]);}
@@ -37,4 +38,4 @@ export function buildScenes(land=[]){const all={};function add(name,scene,update
  Object.assign(all,buildDetails({stage,water,floor,room,table}));
  const essential=new Set(['OWN A PIECE','PEPPER','NUTMEG','CLOVES','AMSTERDAM','CAPE','INDIAN OCEAN','BANDA']);
  for(const world of Object.values(all))world.scene.traverse(o=>{if(o.userData.screenText&&!essential.has(o.userData.screenText))o.visible=false;});
- return all;}
+ return expandEnvironments(all);}

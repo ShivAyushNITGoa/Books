@@ -1,0 +1,278 @@
+{
+  "revision": 4,
+  "status": "live-preview-only; no encode authorized or produced",
+  "build": "voc-r04",
+  "port": 5013,
+  "environmentDesign": {
+    "sets": 21,
+    "worldMetadata": "ENVIRONMENTS04.json",
+    "staticLayerMaterialDrawCalls": {
+      "min": 2,
+      "max": 21
+    },
+    "maxMeasuredTotalDrawCalls": 471,
+    "maxMeasuredTriangles": 106988,
+    "softShadowMap": [
+      512,
+      512
+    ],
+    "visibleR03Comparison": [
+      {
+        "scene": "modern",
+        "meanAbsoluteRgbDifference": 39.1215,
+        "fractionPixelsChangedOver20": 0.5678,
+        "sameDimensions": true
+      },
+      {
+        "scene": "harbor",
+        "meanAbsoluteRgbDifference": 5.2976,
+        "fractionPixelsChangedOver20": 0.0861,
+        "sameDimensions": true
+      },
+      {
+        "scene": "yard",
+        "meanAbsoluteRgbDifference": 7.1828,
+        "fractionPixelsChangedOver20": 0.1122,
+        "sameDimensions": true
+      },
+      {
+        "scene": "storm",
+        "meanAbsoluteRgbDifference": 1.0382,
+        "fractionPixelsChangedOver20": 0.0252,
+        "sameDimensions": true
+      },
+      {
+        "scene": "ledger",
+        "meanAbsoluteRgbDifference": 24.4254,
+        "fractionPixelsChangedOver20": 0.5017,
+        "sameDimensions": true
+      },
+      {
+        "scene": "ownership",
+        "meanAbsoluteRgbDifference": 18.0727,
+        "fractionPixelsChangedOver20": 0.4203,
+        "sameDimensions": true
+      },
+      {
+        "scene": "market",
+        "meanAbsoluteRgbDifference": 10.4862,
+        "fractionPixelsChangedOver20": 0.2205,
+        "sameDimensions": true
+      },
+      {
+        "scene": "spice",
+        "meanAbsoluteRgbDifference": 24.1337,
+        "fractionPixelsChangedOver20": 0.4945,
+        "sameDimensions": true
+      },
+      {
+        "scene": "routes",
+        "meanAbsoluteRgbDifference": 2.713,
+        "fractionPixelsChangedOver20": 0.0483,
+        "sameDimensions": true
+      },
+      {
+        "scene": "fort",
+        "meanAbsoluteRgbDifference": 2.4618,
+        "fractionPixelsChangedOver20": 0.0588,
+        "sameDimensions": true
+      },
+      {
+        "scene": "archive",
+        "meanAbsoluteRgbDifference": 24.9143,
+        "fractionPixelsChangedOver20": 0.5151,
+        "sameDimensions": true
+      },
+      {
+        "scene": "crew",
+        "meanAbsoluteRgbDifference": 3.6691,
+        "fractionPixelsChangedOver20": 0.1185,
+        "sameDimensions": true
+      },
+      {
+        "scene": "cargo",
+        "meanAbsoluteRgbDifference": 29.0442,
+        "fractionPixelsChangedOver20": 0.5643,
+        "sameDimensions": true
+      },
+      {
+        "scene": "cannon",
+        "meanAbsoluteRgbDifference": 12.5634,
+        "fractionPixelsChangedOver20": 0.3325,
+        "sameDimensions": true
+      },
+      {
+        "scene": "voyage",
+        "meanAbsoluteRgbDifference": 42.886,
+        "fractionPixelsChangedOver20": 0.7234,
+        "sameDimensions": true
+      },
+      {
+        "scene": "subscription",
+        "meanAbsoluteRgbDifference": 25.2713,
+        "fractionPixelsChangedOver20": 0.5031,
+        "sameDimensions": true
+      },
+      {
+        "scene": "pool",
+        "meanAbsoluteRgbDifference": 17.1791,
+        "fractionPixelsChangedOver20": 0.4664,
+        "sameDimensions": true
+      },
+      {
+        "scene": "stake",
+        "meanAbsoluteRgbDifference": 10.0131,
+        "fractionPixelsChangedOver20": 0.2169,
+        "sameDimensions": true
+      },
+      {
+        "scene": "transfer",
+        "meanAbsoluteRgbDifference": 24.2658,
+        "fractionPixelsChangedOver20": 0.4767,
+        "sameDimensions": true
+      },
+      {
+        "scene": "labour",
+        "meanAbsoluteRgbDifference": 6.8052,
+        "fractionPixelsChangedOver20": 0.3471,
+        "sameDimensions": true
+      },
+      {
+        "scene": "returns",
+        "meanAbsoluteRgbDifference": 14.385,
+        "fractionPixelsChangedOver20": 0.2316,
+        "sameDimensions": true
+      }
+    ]
+  },
+  "sourceChecks": {
+    "passed": true,
+    "duration": 131.54008333333334,
+    "voice": "voice-21",
+    "speed": 1,
+    "phrases": 33,
+    "captions": 136,
+    "shots": 110,
+    "averageShotSeconds": 1.1958189393939396,
+    "sceneFamilies": 21,
+    "directionChecks": {
+      "continuousRuns": 73,
+      "noSubHalfSecondScene": true,
+      "deterministicRunSeeks": 73,
+      "chapterDissolves": 4
+    },
+    "poses": {
+      "frames": 3157,
+      "maxWithinShotAngle": 0.0012875420344736351
+    },
+    "actualPictureProbes": 110,
+    "deterministic": true,
+    "playback": {
+      "time": 1.43845,
+      "visual": 1.416825,
+      "paused": false,
+      "rate": 1
+    },
+    "mobile390": true,
+    "native2kStill": true,
+    "errors": [],
+    "failed": [],
+    "limits": "Live source and diagnostic still checks only. Not an encoded film, complete manual listen or artistic approval. Word timestamps are model-based acoustic forced alignment, not a guarantee of error-free phonetic boundaries."
+  },
+  "frameAudit": {
+    "passed": true,
+    "revision": 4,
+    "actualRasterFrames": 3157,
+    "rasterResolution": [
+      360,
+      640
+    ],
+    "allFrameThumbnailResolution": [
+      90,
+      160
+    ],
+    "detailPictures": 330,
+    "sourceDuration": 131.5,
+    "maxContinuousCameraStep": 0.05191511166929568,
+    "maxContinuousRotationStep": 0.0012875420344736351,
+    "maxContinuousPixelDelta": 23.206429629629913,
+    "sameSceneBoundaries": 37,
+    "maxSameSceneBoundaryGap": 7.619164326925412e-07,
+    "dissolves": 4,
+    "violations": [],
+    "errors": [],
+    "limits": "Every planned 24fps frame rasterized and measured; complete thumbnail atlases and shot entry/mid/exit stills saved. Selected full-size details manually inspected separately. Not a full-resolution manual inspection of every frame, final encode or user approval."
+  },
+  "manualPictureReview": {
+    "shotOverviewSheetsInspected": 6,
+    "shotsRepresented": 110,
+    "additionalSetOverviewSheets": 3,
+    "selected540x960WorldPictures": [
+      "crew",
+      "market",
+      "cargo",
+      "fort",
+      "voyage"
+    ],
+    "native1440x2560LedgerStill": true,
+    "limits": "Inspected shot overview sheets and selected larger stills, not full-resolution manual inspection of every frame. Full-frame diagnostic checks are automated. No complete manual audio listen, final encoded-file proof or user artistic approval."
+  },
+  "unchangedFromR03": [
+    {
+      "path": "script.txt",
+      "sha256": "1db170fa43f9c63b1cc655b49df8d6d260dd5f1e7dcc0d6a5fc0d4e8fda5bb9e"
+    },
+    {
+      "path": "narration.json",
+      "sha256": "c6244c830f3fa1421b445a5931b4d5a60c46fdd5c4276b93e2a1fcbb8c1208f7"
+    },
+    {
+      "path": "captions.srt",
+      "sha256": "916756ba71725fb4337b7f6e2a60a09fa7d5c51cc1a536aa33b1da456f59eb9c"
+    },
+    {
+      "path": "assets/voice/01-revolution.wav",
+      "sha256": "d0fd727244fb41765774398ab93155652137ce643610db6641cc65637c44b422"
+    },
+    {
+      "path": "assets/voice/02-ownership.wav",
+      "sha256": "53a9172875bf7145fcfb9b2ea1605ace7db76b64d615accf18dfa336b1b04f13"
+    },
+    {
+      "path": "assets/voice/03-market-power.wav",
+      "sha256": "04624816eb288ca6a463e2f4439fd65547827c9465575224a00bf3039e03a6d3"
+    },
+    {
+      "path": "assets/voice/04-legacy.wav",
+      "sha256": "4069c6e34bc4259132ae17bbcf369af2836a3bca3b2efea6e6614ce826e12b6c"
+    },
+    {
+      "path": "assets/narration.mp3",
+      "sha256": "aac2b8fe97455457575d939bca71c8f015ad1a7202b71d137adbc814b1c6d42c"
+    },
+    {
+      "path": "assets/narration-master.flac",
+      "sha256": "0b06980cb0629385a8320561230bb8215b00fb72c3a60865dd39f8d8e6c2c2d9"
+    },
+    {
+      "path": "direction.js",
+      "sha256": "050b215be870b2331849b0ffe27a3c376721346102f05a0c612d56bba30e3f3e"
+    },
+    {
+      "path": "ui/picture.js",
+      "sha256": "f3ae2c0090a78c2f751246c1f8a908d3d43b425e9576b6d77e5b2c9f1887fe93"
+    }
+  ],
+  "sharedTests": {
+    "passed": 52,
+    "failed": 0
+  },
+  "engineLock": {
+    "passed": true,
+    "bundledFiles": 40,
+    "originalFiles": 20
+  },
+  "testNotes": [
+    "An audio-clock timing assertion failed while two software-WebGL browser audits competed for CPU. The complete source suite then passed in isolation at native audio speed, with no relaxed assertion. Measured visual/audio delta was 0.021625s. Device-specific frame rate is not guaranteed."
+  ]
+}
