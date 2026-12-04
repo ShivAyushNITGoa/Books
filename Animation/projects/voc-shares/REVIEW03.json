@@ -1,0 +1,125 @@
+{
+  "revision": 3,
+  "status": "live-preview-only; no encode or artistic approval",
+  "build": "voc-r03",
+  "port": 5012,
+  "narrationSceneAnchors": 93,
+  "frameAudit": {
+    "passed": true,
+    "revision": 3,
+    "actualRasterFrames": 3157,
+    "rasterResolution": [
+      360,
+      640
+    ],
+    "allFrameThumbnailResolution": [
+      90,
+      160
+    ],
+    "detailPictures": 330,
+    "sourceDuration": 131.5,
+    "maxContinuousCameraStep": 0.05191511166929568,
+    "maxContinuousRotationStep": 0.0012875420344736351,
+    "maxContinuousPixelDelta": 21.578192592592732,
+    "sameSceneBoundaries": 37,
+    "maxSameSceneBoundaryGap": 7.619164326925412e-07,
+    "dissolves": 4,
+    "violations": [],
+    "errors": [],
+    "limits": "Every planned 24fps frame rasterized and measured; complete thumbnail atlases and shot entry/mid/exit stills saved. Selected full-size details manually inspected separately. Not a full-resolution manual inspection of every frame, final encode or user approval."
+  },
+  "sourceChecks": {
+    "passed": true,
+    "duration": 131.54008333333334,
+    "voice": "voice-21",
+    "speed": 1,
+    "phrases": 33,
+    "captions": 136,
+    "shots": 110,
+    "averageShotSeconds": 1.1958189393939396,
+    "sceneFamilies": 21,
+    "directionChecks": {
+      "continuousRuns": 73,
+      "noSubHalfSecondScene": true,
+      "deterministicRunSeeks": 73,
+      "chapterDissolves": 4
+    },
+    "poses": {
+      "frames": 3157,
+      "maxWithinShotAngle": 0.0012875420344736351
+    },
+    "actualPictureProbes": 110,
+    "deterministic": true,
+    "playback": {
+      "time": 1.443601,
+      "visual": 1.417796,
+      "paused": false,
+      "rate": 1
+    },
+    "mobile390": true,
+    "native2kStill": true,
+    "errors": [],
+    "failed": [],
+    "limits": "Live source and diagnostic still checks only. Not an encoded film, complete manual listen or artistic approval. Word timestamps are model-based acoustic forced alignment, not a guarantee of error-free phonetic boundaries."
+  },
+  "unchangedFromR02": [
+    {
+      "path": "script.txt",
+      "sha256": "1db170fa43f9c63b1cc655b49df8d6d260dd5f1e7dcc0d6a5fc0d4e8fda5bb9e"
+    },
+    {
+      "path": "narration.json",
+      "sha256": "c6244c830f3fa1421b445a5931b4d5a60c46fdd5c4276b93e2a1fcbb8c1208f7"
+    },
+    {
+      "path": "captions.srt",
+      "sha256": "916756ba71725fb4337b7f6e2a60a09fa7d5c51cc1a536aa33b1da456f59eb9c"
+    },
+    {
+      "path": "assets/voice/01-revolution.wav",
+      "sha256": "d0fd727244fb41765774398ab93155652137ce643610db6641cc65637c44b422"
+    },
+    {
+      "path": "assets/voice/02-ownership.wav",
+      "sha256": "53a9172875bf7145fcfb9b2ea1605ace7db76b64d615accf18dfa336b1b04f13"
+    },
+    {
+      "path": "assets/voice/03-market-power.wav",
+      "sha256": "04624816eb288ca6a463e2f4439fd65547827c9465575224a00bf3039e03a6d3"
+    },
+    {
+      "path": "assets/voice/04-legacy.wav",
+      "sha256": "4069c6e34bc4259132ae17bbcf369af2836a3bca3b2efea6e6614ce826e12b6c"
+    },
+    {
+      "path": "assets/narration.mp3",
+      "sha256": "aac2b8fe97455457575d939bca71c8f015ad1a7202b71d137adbc814b1c6d42c"
+    },
+    {
+      "path": "assets/narration-master.flac",
+      "sha256": "0b06980cb0629385a8320561230bb8215b00fb72c3a60865dd39f8d8e6c2c2d9"
+    }
+  ],
+  "sharedTests": {
+    "passed": 52,
+    "failed": 0
+  },
+  "engineLock": {
+    "passed": true,
+    "bundledFiles": 40,
+    "originalFiles": 20
+  },
+  "manualPictureReview": {
+    "allFrameThumbnailAtlases": 13,
+    "shotOverviewSheets": 6,
+    "selectedLargerDetails": [
+      "cargo hoist",
+      "shipyard supports",
+      "recorded resale",
+      "fort subjects",
+      "returning cargo",
+      "native2k ledger"
+    ],
+    "limits": "Thumbnail inspection is not full-resolution manual inspection of every frame. No exhaustive manual audio listen, encoded-file proof or user approval."
+  }
+}

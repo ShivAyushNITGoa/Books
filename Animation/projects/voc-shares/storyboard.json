@@ -1,6 +1,6 @@
 {
   "title": "The World's First Major Publicly Traded Company",
-  "revision": 2,
+  "revision": 3,
   "duration": 131.54008333333334,
   "frames": 3157,
   "shots": [
@@ -13,7 +13,9 @@
       "phrase": 0,
       "cue": null,
       "trigger": "What",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 0,
+      "transition": "matched-cut"
     },
     {
       "id": "002-stake",
@@ -24,7 +26,9 @@
       "phrase": 0,
       "cue": null,
       "trigger": "tiny",
-      "label": "Stake"
+      "label": "Stake",
+      "run": 1,
+      "transition": "matched-cut"
     },
     {
       "id": "003-stake",
@@ -35,7 +39,9 @@
       "phrase": 0,
       "cue": null,
       "trigger": "tiny",
-      "label": "Stake"
+      "label": "Stake",
+      "run": 1,
+      "transition": "continuous"
     },
     {
       "id": "004-ownership",
@@ -46,7 +52,9 @@
       "phrase": 1,
       "cue": null,
       "trigger": "And",
-      "label": "Ownership"
+      "label": "Ownership",
+      "run": 2,
+      "transition": "matched-cut"
     },
     {
       "id": "005-modern",
@@ -57,18 +65,22 @@
       "phrase": 1,
       "cue": null,
       "trigger": "without",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 3,
+      "transition": "matched-cut"
     },
     {
       "id": "006-modern",
       "start": 5.51,
       "end": 6.67,
       "scene": "modern",
-      "variant": 0,
+      "variant": 3,
       "phrase": 1,
       "cue": null,
       "trigger": "without",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 3,
+      "transition": "continuous"
     },
     {
       "id": "007-modern",
@@ -79,7 +91,9 @@
       "phrase": 2,
       "cue": null,
       "trigger": "Sounds",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 3,
+      "transition": "continuous"
     },
     {
       "id": "008-modern",
@@ -90,7 +104,9 @@
       "phrase": 2,
       "cue": null,
       "trigger": "Sounds",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 3,
+      "transition": "continuous"
     },
     {
       "id": "009-archive",
@@ -101,7 +117,10 @@
       "phrase": 3,
       "cue": null,
       "trigger": "But",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 4,
+      "transition": "chapter-dissolve",
+      "transitionDuration": 0.18
     },
     {
       "id": "010-harbor",
@@ -112,7 +131,9 @@
       "phrase": 3,
       "cue": "1600s",
       "trigger": "1600s,",
-      "label": "Harbor"
+      "label": "Harbor",
+      "run": 5,
+      "transition": "matched-cut"
     },
     {
       "id": "011-harbor",
@@ -123,7 +144,9 @@
       "phrase": 3,
       "cue": null,
       "trigger": "1600s,",
-      "label": "Harbor"
+      "label": "Harbor",
+      "run": 5,
+      "transition": "continuous"
     },
     {
       "id": "012-harbor",
@@ -134,7 +157,9 @@
       "phrase": 4,
       "cue": null,
       "trigger": "And",
-      "label": "Harbor"
+      "label": "Harbor",
+      "run": 5,
+      "transition": "continuous"
     },
     {
       "id": "013-harbor",
@@ -145,7 +170,9 @@
       "phrase": 4,
       "cue": null,
       "trigger": "And",
-      "label": "Harbor"
+      "label": "Harbor",
+      "run": 5,
+      "transition": "continuous"
     },
     {
       "id": "014-routes",
@@ -156,7 +183,9 @@
       "phrase": 4,
       "cue": null,
       "trigger": "entire",
-      "label": "Routes"
+      "label": "Routes",
+      "run": 6,
+      "transition": "matched-cut"
     },
     {
       "id": "015-routes",
@@ -167,87 +196,78 @@
       "phrase": 4,
       "cue": null,
       "trigger": "entire",
-      "label": "Routes"
+      "label": "Routes",
+      "run": 6,
+      "transition": "continuous"
     },
     {
       "id": "016-harbor",
       "start": 16.95,
-      "end": 17.32,
+      "end": 18.41,
       "scene": "harbor",
       "variant": 1,
       "phrase": 5,
-      "cue": null,
-      "trigger": "Meet",
-      "label": "Harbor"
-    },
-    {
-      "id": "017-archive",
-      "start": 17.32,
-      "end": 18.41,
-      "scene": "archive",
-      "variant": 2,
-      "phrase": 5,
       "cue": "VOC",
-      "trigger": "Dutch",
-      "label": "Archive"
+      "trigger": "Meet",
+      "label": "Harbor",
+      "run": 7,
+      "transition": "matched-cut"
     },
     {
-      "id": "018-archive",
+      "id": "017-harbor",
       "start": 18.41,
       "end": 19.95,
-      "scene": "archive",
-      "variant": 0,
+      "scene": "harbor",
+      "variant": 2,
       "phrase": 5,
       "cue": null,
-      "trigger": "Dutch",
-      "label": "Archive"
+      "trigger": "Meet",
+      "label": "Harbor",
+      "run": 7,
+      "transition": "continuous"
     },
     {
-      "id": "019-archive",
+      "id": "018-harbor",
       "start": 19.95,
       "end": 21.3,
-      "scene": "archive",
-      "variant": 1,
+      "scene": "harbor",
+      "variant": 3,
       "phrase": 5,
       "cue": null,
-      "trigger": "Dutch",
-      "label": "Archive"
+      "trigger": "Meet",
+      "label": "Harbor",
+      "run": 7,
+      "transition": "continuous"
     },
     {
-      "id": "020-archive",
+      "id": "019-ledger",
       "start": 21.3,
-      "end": 21.71,
-      "scene": "archive",
-      "variant": 1,
-      "phrase": 6,
-      "cue": null,
-      "trigger": "Back",
-      "label": "Archive"
-    },
-    {
-      "id": "021-ledger",
-      "start": 21.71,
       "end": 23.19,
       "scene": "ledger",
       "variant": 1,
       "phrase": 6,
       "cue": "1602",
-      "trigger": "1602,",
-      "label": "Ledger"
+      "trigger": "Back",
+      "label": "Ledger",
+      "cueAt": 21.71,
+      "run": 8,
+      "transition": "matched-cut"
     },
     {
-      "id": "022-ledger",
+      "id": "020-ledger",
       "start": 23.19,
       "end": 24.83,
       "scene": "ledger",
       "variant": 2,
       "phrase": 6,
       "cue": null,
-      "trigger": "1602,",
-      "label": "Ledger"
+      "trigger": "Back",
+      "label": "Ledger",
+      "run": 8,
+      "transition": "continuous"
     },
     {
-      "id": "023-spice",
+      "id": "021-spice",
       "start": 24.83,
       "end": 26.34,
       "scene": "spice",
@@ -255,10 +275,12 @@
       "phrase": 6,
       "cue": null,
       "trigger": "incredibly",
-      "label": "Spice"
+      "label": "Spice",
+      "run": 9,
+      "transition": "matched-cut"
     },
     {
-      "id": "024-spice",
+      "id": "022-spice",
       "start": 26.34,
       "end": 27.01,
       "scene": "spice",
@@ -266,10 +288,12 @@
       "phrase": 6,
       "cue": null,
       "trigger": "incredibly",
-      "label": "Spice"
+      "label": "Spice",
+      "run": 9,
+      "transition": "continuous"
     },
     {
-      "id": "025-yard",
+      "id": "023-yard",
       "start": 27.01,
       "end": 28.92,
       "scene": "yard",
@@ -277,10 +301,12 @@
       "phrase": 7,
       "cue": null,
       "trigger": "But",
-      "label": "Yard"
+      "label": "Yard",
+      "run": 10,
+      "transition": "matched-cut"
     },
     {
-      "id": "026-ledger",
+      "id": "024-ledger",
       "start": 28.92,
       "end": 30.58,
       "scene": "ledger",
@@ -288,10 +314,12 @@
       "phrase": 7,
       "cue": null,
       "trigger": "ridiculously",
-      "label": "Ledger"
+      "label": "Ledger",
+      "run": 11,
+      "transition": "matched-cut"
     },
     {
-      "id": "027-yard",
+      "id": "025-yard",
       "start": 30.58,
       "end": 31.18,
       "scene": "yard",
@@ -299,10 +327,12 @@
       "phrase": 8,
       "cue": null,
       "trigger": "Ships",
-      "label": "Yard"
+      "label": "Yard",
+      "run": 12,
+      "transition": "matched-cut"
     },
     {
-      "id": "028-crew",
+      "id": "026-crew",
       "start": 31.18,
       "end": 31.87,
       "scene": "crew",
@@ -310,10 +340,12 @@
       "phrase": 8,
       "cue": null,
       "trigger": "crews,",
-      "label": "Crew"
+      "label": "Crew",
+      "run": 13,
+      "transition": "matched-cut"
     },
     {
-      "id": "029-cargo",
+      "id": "027-cargo",
       "start": 31.87,
       "end": 32.91,
       "scene": "cargo",
@@ -321,10 +353,12 @@
       "phrase": 8,
       "cue": null,
       "trigger": "supplies,",
-      "label": "Cargo"
+      "label": "Cargo",
+      "run": 14,
+      "transition": "matched-cut"
     },
     {
-      "id": "030-cannon",
+      "id": "028-cannon",
       "start": 32.91,
       "end": 33.55,
       "scene": "cannon",
@@ -332,10 +366,12 @@
       "phrase": 8,
       "cue": null,
       "trigger": "weapons",
-      "label": "Cannon"
+      "label": "Cannon",
+      "run": 15,
+      "transition": "matched-cut"
     },
     {
-      "id": "031-voyage",
+      "id": "029-voyage",
       "start": 33.55,
       "end": 34.73,
       "scene": "voyage",
@@ -343,10 +379,12 @@
       "phrase": 8,
       "cue": null,
       "trigger": "months",
-      "label": "Voyage"
+      "label": "Voyage",
+      "run": 16,
+      "transition": "matched-cut"
     },
     {
-      "id": "032-storm",
+      "id": "030-storm",
       "start": 34.73,
       "end": 36.31,
       "scene": "storm",
@@ -354,10 +392,12 @@
       "phrase": 9,
       "cue": null,
       "trigger": "And",
-      "label": "Storm"
+      "label": "Storm",
+      "run": 17,
+      "transition": "matched-cut"
     },
     {
-      "id": "033-returns",
+      "id": "031-returns",
       "start": 36.31,
       "end": 37.45,
       "scene": "returns",
@@ -365,21 +405,25 @@
       "phrase": 10,
       "cue": null,
       "trigger": "Some",
-      "label": "Returns"
+      "label": "Returns",
+      "run": 18,
+      "transition": "matched-cut"
     },
     {
-      "id": "034-spice",
+      "id": "032-returns",
       "start": 37.45,
       "end": 38.56,
-      "scene": "spice",
+      "scene": "returns",
       "variant": 1,
       "phrase": 10,
       "cue": null,
-      "trigger": "fortunes.",
-      "label": "Spice"
+      "trigger": "Some",
+      "label": "Returns",
+      "run": 18,
+      "transition": "continuous"
     },
     {
-      "id": "035-storm",
+      "id": "033-storm",
       "start": 38.56,
       "end": 40.6847,
       "scene": "storm",
@@ -387,10 +431,12 @@
       "phrase": 11,
       "cue": null,
       "trigger": "Others",
-      "label": "Storm"
+      "label": "Storm",
+      "run": 19,
+      "transition": "matched-cut"
     },
     {
-      "id": "036-ledger",
+      "id": "034-ledger",
       "start": 40.6847,
       "end": 42.2447,
       "scene": "ledger",
@@ -398,21 +444,26 @@
       "phrase": 12,
       "cue": null,
       "trigger": "So",
-      "label": "Ledger"
+      "label": "Ledger",
+      "run": 20,
+      "transition": "chapter-dissolve",
+      "transitionDuration": 0.18
     },
     {
-      "id": "037-ledger",
+      "id": "035-ledger",
       "start": 42.2447,
       "end": 43.2447,
       "scene": "ledger",
-      "variant": 0,
+      "variant": 3,
       "phrase": 12,
       "cue": null,
       "trigger": "wealthy",
-      "label": "Ledger"
+      "label": "Ledger",
+      "run": 20,
+      "transition": "continuous"
     },
     {
-      "id": "038-yard",
+      "id": "036-yard",
       "start": 43.2447,
       "end": 44.5247,
       "scene": "yard",
@@ -420,10 +471,12 @@
       "phrase": 12,
       "cue": null,
       "trigger": "fund",
-      "label": "Yard"
+      "label": "Yard",
+      "run": 21,
+      "transition": "matched-cut"
     },
     {
-      "id": "039-yard",
+      "id": "037-yard",
       "start": 44.5247,
       "end": 45.8147,
       "scene": "yard",
@@ -431,10 +484,12 @@
       "phrase": 12,
       "cue": null,
       "trigger": "fund",
-      "label": "Yard"
+      "label": "Yard",
+      "run": 21,
+      "transition": "continuous"
     },
     {
-      "id": "040-subscription",
+      "id": "038-subscription",
       "start": 45.8147,
       "end": 47.2047,
       "scene": "subscription",
@@ -442,32 +497,25 @@
       "phrase": 12,
       "cue": null,
       "trigger": "clever",
-      "label": "Subscription"
+      "label": "Subscription",
+      "run": 22,
+      "transition": "matched-cut"
     },
     {
-      "id": "041-ownership",
+      "id": "039-pool",
       "start": 47.2047,
-      "end": 47.6747,
-      "scene": "ownership",
-      "variant": 0,
-      "phrase": 13,
-      "cue": null,
-      "trigger": "What",
-      "label": "Ownership"
-    },
-    {
-      "id": "042-pool",
-      "start": 47.6747,
       "end": 48.9647,
       "scene": "pool",
       "variant": 0,
       "phrase": 13,
       "cue": null,
-      "trigger": "thousands",
-      "label": "Pool"
+      "trigger": "What",
+      "label": "Pool",
+      "run": 23,
+      "transition": "matched-cut"
     },
     {
-      "id": "043-subscription",
+      "id": "040-subscription",
       "start": 48.9647,
       "end": 49.8947,
       "scene": "subscription",
@@ -475,10 +523,12 @@
       "phrase": 13,
       "cue": null,
       "trigger": "invest",
-      "label": "Subscription"
+      "label": "Subscription",
+      "run": 24,
+      "transition": "matched-cut"
     },
     {
-      "id": "044-pool",
+      "id": "041-pool",
       "start": 49.8947,
       "end": 51.5247,
       "scene": "pool",
@@ -486,10 +536,12 @@
       "phrase": 13,
       "cue": null,
       "trigger": "one",
-      "label": "Pool"
+      "label": "Pool",
+      "run": 25,
+      "transition": "matched-cut"
     },
     {
-      "id": "045-pool",
+      "id": "042-pool",
       "start": 51.5247,
       "end": 52.8747,
       "scene": "pool",
@@ -497,21 +549,25 @@
       "phrase": 14,
       "cue": null,
       "trigger": "That's",
-      "label": "Pool"
+      "label": "Pool",
+      "run": 25,
+      "transition": "continuous"
     },
     {
-      "id": "046-pool",
+      "id": "043-pool",
       "start": 52.8747,
       "end": 53.7147,
       "scene": "pool",
-      "variant": 0,
+      "variant": 3,
       "phrase": 14,
       "cue": null,
       "trigger": "That's",
-      "label": "Pool"
+      "label": "Pool",
+      "run": 25,
+      "transition": "continuous"
     },
     {
-      "id": "047-ledger",
+      "id": "044-ledger",
       "start": 53.7147,
       "end": 54.4347,
       "scene": "ledger",
@@ -519,10 +575,12 @@
       "phrase": 15,
       "cue": "VOC",
       "trigger": "The",
-      "label": "Ledger"
+      "label": "Ledger",
+      "run": 26,
+      "transition": "matched-cut"
     },
     {
-      "id": "048-pool",
+      "id": "045-pool",
       "start": 54.4347,
       "end": 55.1847,
       "scene": "pool",
@@ -530,10 +588,12 @@
       "phrase": 15,
       "cue": null,
       "trigger": "raised",
-      "label": "Pool"
+      "label": "Pool",
+      "run": 27,
+      "transition": "matched-cut"
     },
     {
-      "id": "049-subscription",
+      "id": "046-subscription",
       "start": 55.1847,
       "end": 56.5747,
       "scene": "subscription",
@@ -541,10 +601,12 @@
       "phrase": 15,
       "cue": null,
       "trigger": "investors",
-      "label": "Subscription"
+      "label": "Subscription",
+      "run": 28,
+      "transition": "matched-cut"
     },
     {
-      "id": "050-ownership",
+      "id": "047-ownership",
       "start": 56.5747,
       "end": 57.9147,
       "scene": "ownership",
@@ -552,10 +614,12 @@
       "phrase": 15,
       "cue": null,
       "trigger": "shares",
-      "label": "Ownership"
+      "label": "Ownership",
+      "run": 29,
+      "transition": "matched-cut"
     },
     {
-      "id": "051-archive",
+      "id": "048-archive",
       "start": 57.9147,
       "end": 59.0647,
       "scene": "archive",
@@ -563,10 +627,12 @@
       "phrase": 16,
       "cue": null,
       "trigger": "And",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 30,
+      "transition": "matched-cut"
     },
     {
-      "id": "052-archive",
+      "id": "049-archive",
       "start": 59.0647,
       "end": 60.0247,
       "scene": "archive",
@@ -574,10 +640,12 @@
       "phrase": 16,
       "cue": null,
       "trigger": "And",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 30,
+      "transition": "continuous"
     },
     {
-      "id": "053-harbor",
+      "id": "050-harbor",
       "start": 60.0247,
       "end": 61.1247,
       "scene": "harbor",
@@ -585,10 +653,12 @@
       "phrase": 17,
       "cue": null,
       "trigger": "You",
-      "label": "Harbor"
+      "label": "Harbor",
+      "run": 31,
+      "transition": "matched-cut"
     },
     {
-      "id": "054-stake",
+      "id": "051-stake",
       "start": 61.1247,
       "end": 62.0947,
       "scene": "stake",
@@ -596,10 +666,12 @@
       "phrase": 17,
       "cue": null,
       "trigger": "entire",
-      "label": "Stake"
+      "label": "Stake",
+      "run": 32,
+      "transition": "matched-cut"
     },
     {
-      "id": "055-ownership",
+      "id": "052-ownership",
       "start": 62.0947,
       "end": 63.1147,
       "scene": "ownership",
@@ -607,10 +679,12 @@
       "phrase": 17,
       "cue": null,
       "trigger": "participate.",
-      "label": "Ownership"
+      "label": "Ownership",
+      "run": 33,
+      "transition": "matched-cut"
     },
     {
-      "id": "056-stake",
+      "id": "053-stake",
       "start": 63.1147,
       "end": 63.7747,
       "scene": "stake",
@@ -618,10 +692,12 @@
       "phrase": 18,
       "cue": null,
       "trigger": "You",
-      "label": "Stake"
+      "label": "Stake",
+      "run": 34,
+      "transition": "matched-cut"
     },
     {
-      "id": "057-stake",
+      "id": "054-stake",
       "start": 63.7747,
       "end": 65.4747,
       "scene": "stake",
@@ -629,10 +705,12 @@
       "phrase": 18,
       "cue": null,
       "trigger": "small",
-      "label": "Stake"
+      "label": "Stake",
+      "run": 34,
+      "transition": "continuous"
     },
     {
-      "id": "058-ledger",
+      "id": "055-ledger",
       "start": 65.4747,
       "end": 67.1047,
       "scene": "ledger",
@@ -640,21 +718,25 @@
       "phrase": 18,
       "cue": "Not guaranteed",
       "trigger": "potentially",
-      "label": "Ledger"
+      "label": "Ledger",
+      "run": 35,
+      "transition": "matched-cut"
     },
     {
-      "id": "059-returns",
+      "id": "056-ledger",
       "start": 67.1047,
       "end": 67.9947,
-      "scene": "returns",
+      "scene": "ledger",
       "variant": 1,
       "phrase": 18,
       "cue": null,
       "trigger": "profits!",
-      "label": "Returns"
+      "label": "Ledger",
+      "run": 35,
+      "transition": "continuous"
     },
     {
-      "id": "060-market",
+      "id": "057-market",
       "start": 67.9947,
       "end": 68.7847,
       "scene": "market",
@@ -662,10 +744,12 @@
       "phrase": 19,
       "cue": null,
       "trigger": "And",
-      "label": "Market"
+      "label": "Market",
+      "run": 36,
+      "transition": "matched-cut"
     },
     {
-      "id": "061-transfer",
+      "id": "058-transfer",
       "start": 68.7847,
       "end": 70.3747,
       "scene": "transfer",
@@ -673,21 +757,25 @@
       "phrase": 19,
       "cue": null,
       "trigger": "sell",
-      "label": "Transfer"
+      "label": "Transfer",
+      "run": 37,
+      "transition": "matched-cut"
     },
     {
-      "id": "062-subscription",
+      "id": "059-transfer",
       "start": 70.3747,
       "end": 71.4466,
-      "scene": "subscription",
+      "scene": "transfer",
       "variant": 1,
       "phrase": 19,
       "cue": null,
       "trigger": "do",
-      "label": "Subscription"
+      "label": "Transfer",
+      "run": 37,
+      "transition": "continuous"
     },
     {
-      "id": "063-market",
+      "id": "060-market",
       "start": 71.4466,
       "end": 72.6066,
       "scene": "market",
@@ -695,10 +783,12 @@
       "phrase": 20,
       "cue": null,
       "trigger": "This",
-      "label": "Market"
+      "label": "Market",
+      "run": 38,
+      "transition": "matched-cut"
     },
     {
-      "id": "064-market",
+      "id": "061-market",
       "start": 72.6066,
       "end": 74.0266,
       "scene": "market",
@@ -706,21 +796,25 @@
       "phrase": 20,
       "cue": null,
       "trigger": "active",
-      "label": "Market"
+      "label": "Market",
+      "run": 38,
+      "transition": "continuous"
     },
     {
-      "id": "065-transfer",
+      "id": "062-market",
       "start": 74.0266,
       "end": 74.5066,
-      "scene": "transfer",
+      "scene": "market",
       "variant": 1,
       "phrase": 20,
       "cue": null,
       "trigger": "shares",
-      "label": "Transfer"
+      "label": "Market",
+      "run": 38,
+      "transition": "continuous"
     },
     {
-      "id": "066-market",
+      "id": "063-market",
       "start": 74.5066,
       "end": 75.5666,
       "scene": "market",
@@ -728,10 +822,12 @@
       "phrase": 20,
       "cue": "Amsterdam",
       "trigger": "Amsterdam.",
-      "label": "Market"
+      "label": "Market",
+      "run": 38,
+      "transition": "continuous"
     },
     {
-      "id": "067-market",
+      "id": "064-market",
       "start": 75.5666,
       "end": 77.0866,
       "scene": "market",
@@ -739,21 +835,25 @@
       "phrase": 21,
       "cue": null,
       "trigger": "Suddenly,",
-      "label": "Market"
+      "label": "Market",
+      "run": 38,
+      "transition": "continuous"
     },
     {
-      "id": "068-market",
+      "id": "065-market",
       "start": 77.0866,
       "end": 77.9166,
       "scene": "market",
-      "variant": 0,
+      "variant": 3,
       "phrase": 21,
       "cue": null,
       "trigger": "Suddenly,",
-      "label": "Market"
+      "label": "Market",
+      "run": 38,
+      "transition": "continuous"
     },
     {
-      "id": "069-ledger",
+      "id": "066-ledger",
       "start": 77.9166,
       "end": 79.6166,
       "scene": "ledger",
@@ -761,10 +861,12 @@
       "phrase": 21,
       "cue": null,
       "trigger": "wealthy",
-      "label": "Ledger"
+      "label": "Ledger",
+      "run": 39,
+      "transition": "matched-cut"
     },
     {
-      "id": "070-yard",
+      "id": "067-yard",
       "start": 79.6166,
       "end": 80.5766,
       "scene": "yard",
@@ -772,10 +874,12 @@
       "phrase": 21,
       "cue": null,
       "trigger": "ships.",
-      "label": "Yard"
+      "label": "Yard",
+      "run": 40,
+      "transition": "matched-cut"
     },
     {
-      "id": "071-market",
+      "id": "068-market",
       "start": 80.5766,
       "end": 81.1266,
       "scene": "market",
@@ -783,10 +887,12 @@
       "phrase": 22,
       "cue": null,
       "trigger": "People",
-      "label": "Market"
+      "label": "Market",
+      "run": 41,
+      "transition": "matched-cut"
     },
     {
-      "id": "072-transfer",
+      "id": "069-transfer",
       "start": 81.1266,
       "end": 82.0566,
       "scene": "transfer",
@@ -794,10 +900,12 @@
       "phrase": 22,
       "cue": null,
       "trigger": "buy",
-      "label": "Transfer"
+      "label": "Transfer",
+      "run": 42,
+      "transition": "matched-cut"
     },
     {
-      "id": "073-ownership",
+      "id": "070-ownership",
       "start": 82.0566,
       "end": 82.6466,
       "scene": "ownership",
@@ -805,10 +913,12 @@
       "phrase": 22,
       "cue": null,
       "trigger": "ownership",
-      "label": "Ownership"
+      "label": "Ownership",
+      "run": 43,
+      "transition": "matched-cut"
     },
     {
-      "id": "074-pool",
+      "id": "071-pool",
       "start": 82.6466,
       "end": 83.9666,
       "scene": "pool",
@@ -816,10 +926,12 @@
       "phrase": 22,
       "cue": null,
       "trigger": "massive",
-      "label": "Pool"
+      "label": "Pool",
+      "run": 44,
+      "transition": "matched-cut"
     },
     {
-      "id": "075-harbor",
+      "id": "072-harbor",
       "start": 83.9666,
       "end": 85.2566,
       "scene": "harbor",
@@ -827,10 +939,12 @@
       "phrase": 23,
       "cue": null,
       "trigger": "The",
-      "label": "Harbor"
+      "label": "Harbor",
+      "run": 45,
+      "transition": "matched-cut"
     },
     {
-      "id": "076-routes",
+      "id": "073-routes",
       "start": 85.2566,
       "end": 87.1266,
       "scene": "routes",
@@ -838,10 +952,12 @@
       "phrase": 23,
       "cue": null,
       "trigger": "enormous",
-      "label": "Routes"
+      "label": "Routes",
+      "run": 46,
+      "transition": "matched-cut"
     },
     {
-      "id": "077-spice",
+      "id": "074-spice",
       "start": 87.1266,
       "end": 88.5466,
       "scene": "spice",
@@ -849,10 +965,12 @@
       "phrase": 23,
       "cue": null,
       "trigger": "trading",
-      "label": "Spice"
+      "label": "Spice",
+      "run": 47,
+      "transition": "matched-cut"
     },
     {
-      "id": "078-cargo",
+      "id": "075-cargo",
       "start": 88.5466,
       "end": 89.4666,
       "scene": "cargo",
@@ -860,10 +978,12 @@
       "phrase": 23,
       "cue": null,
       "trigger": "goods",
-      "label": "Cargo"
+      "label": "Cargo",
+      "run": 48,
+      "transition": "matched-cut"
     },
     {
-      "id": "079-routes",
+      "id": "076-routes",
       "start": 89.4666,
       "end": 90.2866,
       "scene": "routes",
@@ -871,10 +991,12 @@
       "phrase": 23,
       "cue": null,
       "trigger": "world.",
-      "label": "Routes"
+      "label": "Routes",
+      "run": 49,
+      "transition": "matched-cut"
     },
     {
-      "id": "080-fort",
+      "id": "077-fort",
       "start": 90.2866,
       "end": 92.3866,
       "scene": "fort",
@@ -882,10 +1004,13 @@
       "phrase": 24,
       "cue": null,
       "trigger": "But",
-      "label": "Fort"
+      "label": "Fort",
+      "run": 50,
+      "transition": "chapter-dissolve",
+      "transitionDuration": 0.18
     },
     {
-      "id": "081-fort",
+      "id": "078-fort",
       "start": 92.3866,
       "end": 93.8266,
       "scene": "fort",
@@ -893,10 +1018,12 @@
       "phrase": 25,
       "cue": null,
       "trigger": "The",
-      "label": "Fort"
+      "label": "Fort",
+      "run": 50,
+      "transition": "continuous"
     },
     {
-      "id": "082-cannon",
+      "id": "079-cannon",
       "start": 93.8266,
       "end": 95.0866,
       "scene": "cannon",
@@ -904,21 +1031,25 @@
       "phrase": 25,
       "cue": null,
       "trigger": "military",
-      "label": "Cannon"
+      "label": "Cannon",
+      "run": 51,
+      "transition": "matched-cut"
     },
     {
-      "id": "083-fort",
+      "id": "080-fort",
       "start": 95.0866,
       "end": 96.7266,
       "scene": "fort",
-      "variant": 0,
+      "variant": 3,
       "phrase": 25,
       "cue": null,
       "trigger": "controlled",
-      "label": "Fort"
+      "label": "Fort",
+      "run": 52,
+      "transition": "matched-cut"
     },
     {
-      "id": "084-labour",
+      "id": "081-labour",
       "start": 96.7266,
       "end": 97.8566,
       "scene": "labour",
@@ -926,10 +1057,12 @@
       "phrase": 25,
       "cue": null,
       "trigger": "exploited",
-      "label": "Labour"
+      "label": "Labour",
+      "run": 53,
+      "transition": "matched-cut"
     },
     {
-      "id": "085-fort",
+      "id": "082-fort",
       "start": 97.8566,
       "end": 99.7266,
       "scene": "fort",
@@ -937,10 +1070,12 @@
       "phrase": 25,
       "cue": null,
       "trigger": "protect",
-      "label": "Fort"
+      "label": "Fort",
+      "run": 54,
+      "transition": "matched-cut"
     },
     {
-      "id": "086-archive",
+      "id": "083-archive",
       "start": 99.7266,
       "end": 101.1366,
       "scene": "archive",
@@ -948,10 +1083,12 @@
       "phrase": 26,
       "cue": null,
       "trigger": "So",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 55,
+      "transition": "matched-cut"
     },
     {
-      "id": "087-archive",
+      "id": "084-archive",
       "start": 101.1366,
       "end": 102.1266,
       "scene": "archive",
@@ -959,10 +1096,12 @@
       "phrase": 26,
       "cue": null,
       "trigger": "So",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 55,
+      "transition": "continuous"
     },
     {
-      "id": "088-ledger",
+      "id": "085-ledger",
       "start": 102.1266,
       "end": 103.6266,
       "scene": "ledger",
@@ -970,10 +1109,12 @@
       "phrase": 26,
       "cue": null,
       "trigger": "business",
-      "label": "Ledger"
+      "label": "Ledger",
+      "run": 56,
+      "transition": "matched-cut"
     },
     {
-      "id": "089-routes",
+      "id": "086-routes",
       "start": 103.6266,
       "end": 105.0266,
       "scene": "routes",
@@ -981,10 +1122,12 @@
       "phrase": 27,
       "cue": null,
       "trigger": "It",
-      "label": "Routes"
+      "label": "Routes",
+      "run": 57,
+      "transition": "matched-cut"
     },
     {
-      "id": "090-spice",
+      "id": "087-spice",
       "start": 105.0266,
       "end": 105.8766,
       "scene": "spice",
@@ -992,10 +1135,12 @@
       "phrase": 27,
       "cue": null,
       "trigger": "trade,",
-      "label": "Spice"
+      "label": "Spice",
+      "run": 58,
+      "transition": "matched-cut"
     },
     {
-      "id": "091-subscription",
+      "id": "088-subscription",
       "start": 105.8766,
       "end": 106.8566,
       "scene": "subscription",
@@ -1003,10 +1148,12 @@
       "phrase": 27,
       "cue": null,
       "trigger": "money",
-      "label": "Subscription"
+      "label": "Subscription",
+      "run": 59,
+      "transition": "matched-cut"
     },
     {
-      "id": "092-fort",
+      "id": "089-fort",
       "start": 106.8566,
       "end": 107.9366,
       "scene": "fort",
@@ -1014,10 +1161,12 @@
       "phrase": 27,
       "cue": null,
       "trigger": "power",
-      "label": "Fort"
+      "label": "Fort",
+      "run": 60,
+      "transition": "matched-cut"
     },
     {
-      "id": "093-labour",
+      "id": "090-labour",
       "start": 107.9366,
       "end": 109.1427,
       "scene": "labour",
@@ -1025,10 +1174,12 @@
       "phrase": 27,
       "cue": null,
       "trigger": "connected.",
-      "label": "Labour"
+      "label": "Labour",
+      "run": 61,
+      "transition": "matched-cut"
     },
     {
-      "id": "094-archive",
+      "id": "091-archive",
       "start": 109.1427,
       "end": 110.6427,
       "scene": "archive",
@@ -1036,10 +1187,12 @@
       "phrase": 28,
       "cue": null,
       "trigger": "And",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 62,
+      "transition": "matched-cut"
     },
     {
-      "id": "095-archive",
+      "id": "092-archive",
       "start": 110.6427,
       "end": 111.4227,
       "scene": "archive",
@@ -1047,21 +1200,26 @@
       "phrase": 28,
       "cue": null,
       "trigger": "And",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 62,
+      "transition": "continuous"
     },
     {
-      "id": "096-archive",
+      "id": "093-modern",
       "start": 111.4227,
       "end": 111.9127,
-      "scene": "archive",
-      "variant": 1,
+      "scene": "modern",
+      "variant": 0,
       "phrase": 29,
       "cue": null,
       "trigger": "More",
-      "label": "Archive"
+      "label": "Modern",
+      "run": 63,
+      "transition": "chapter-dissolve",
+      "transitionDuration": 0.18
     },
     {
-      "id": "097-modern",
+      "id": "094-modern",
       "start": 111.9127,
       "end": 112.8127,
       "scene": "modern",
@@ -1069,10 +1227,12 @@
       "phrase": 29,
       "cue": "400+ years later",
       "trigger": "400",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 63,
+      "transition": "continuous"
     },
     {
-      "id": "098-modern",
+      "id": "095-modern",
       "start": 112.8127,
       "end": 114.0427,
       "scene": "modern",
@@ -1080,10 +1240,12 @@
       "phrase": 29,
       "cue": null,
       "trigger": "400",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 63,
+      "transition": "continuous"
     },
     {
-      "id": "099-modern",
+      "id": "096-modern",
       "start": 114.0427,
       "end": 115.9827,
       "scene": "modern",
@@ -1091,21 +1253,25 @@
       "phrase": 29,
       "cue": null,
       "trigger": "buy",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 63,
+      "transition": "continuous"
     },
     {
-      "id": "100-transfer",
+      "id": "097-modern",
       "start": 115.9827,
       "end": 117.2827,
-      "scene": "transfer",
+      "scene": "modern",
       "variant": 1,
       "phrase": 29,
       "cue": null,
       "trigger": "market\u2026",
-      "label": "Transfer"
+      "label": "Modern",
+      "run": 63,
+      "transition": "continuous"
     },
     {
-      "id": "101-modern",
+      "id": "098-modern",
       "start": 117.2827,
       "end": 118.5527,
       "scene": "modern",
@@ -1113,21 +1279,25 @@
       "phrase": 30,
       "cue": null,
       "trigger": "You're",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 63,
+      "transition": "continuous"
     },
     {
-      "id": "102-market",
+      "id": "099-modern",
       "start": 118.5527,
       "end": 119.9227,
-      "scene": "market",
+      "scene": "modern",
       "variant": 1,
       "phrase": 30,
       "cue": null,
       "trigger": "financial",
-      "label": "Market"
+      "label": "Modern",
+      "run": 63,
+      "transition": "continuous"
     },
     {
-      "id": "103-archive",
+      "id": "100-archive",
       "start": 119.9227,
       "end": 121.0727,
       "scene": "archive",
@@ -1135,10 +1305,12 @@
       "phrase": 30,
       "cue": null,
       "trigger": "early",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 64,
+      "transition": "matched-cut"
     },
     {
-      "id": "104-harbor",
+      "id": "101-harbor",
       "start": 121.0727,
       "end": 122.1527,
       "scene": "harbor",
@@ -1146,10 +1318,12 @@
       "phrase": 30,
       "cue": "VOC",
       "trigger": "VOC",
-      "label": "Harbor"
+      "label": "Harbor",
+      "run": 65,
+      "transition": "matched-cut"
     },
     {
-      "id": "105-modern",
+      "id": "102-modern",
       "start": 122.1527,
       "end": 122.8727,
       "scene": "modern",
@@ -1157,10 +1331,12 @@
       "phrase": 30,
       "cue": null,
       "trigger": "shape.",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 66,
+      "transition": "matched-cut"
     },
     {
-      "id": "106-modern",
+      "id": "103-modern",
       "start": 122.8727,
       "end": 123.9427,
       "scene": "modern",
@@ -1168,21 +1344,25 @@
       "phrase": 31,
       "cue": null,
       "trigger": "The",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 66,
+      "transition": "continuous"
     },
     {
-      "id": "107-transfer",
+      "id": "104-modern",
       "start": 123.9427,
       "end": 124.7427,
-      "scene": "transfer",
+      "scene": "modern",
       "variant": 1,
       "phrase": 31,
       "cue": null,
       "trigger": "stock,",
-      "label": "Transfer"
+      "label": "Modern",
+      "run": 66,
+      "transition": "continuous"
     },
     {
-      "id": "108-archive",
+      "id": "105-archive",
       "start": 124.7427,
       "end": 125.7327,
       "scene": "archive",
@@ -1190,10 +1370,12 @@
       "phrase": 31,
       "cue": null,
       "trigger": "remember\u2026",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 67,
+      "transition": "matched-cut"
     },
     {
-      "id": "109-stake",
+      "id": "106-stake",
       "start": 125.7327,
       "end": 126.9327,
       "scene": "stake",
@@ -1201,10 +1383,12 @@
       "phrase": 32,
       "cue": null,
       "trigger": "the",
-      "label": "Stake"
+      "label": "Stake",
+      "run": 68,
+      "transition": "matched-cut"
     },
     {
-      "id": "110-ownership",
+      "id": "107-ownership",
       "start": 126.9327,
       "end": 127.9227,
       "scene": "ownership",
@@ -1212,10 +1396,12 @@
       "phrase": 32,
       "cue": null,
       "trigger": "tiny",
-      "label": "Ownership"
+      "label": "Ownership",
+      "run": 69,
+      "transition": "matched-cut"
     },
     {
-      "id": "111-harbor",
+      "id": "108-harbor",
       "start": 127.9227,
       "end": 128.9627,
       "scene": "harbor",
@@ -1223,10 +1409,12 @@
       "phrase": 32,
       "cue": null,
       "trigger": "giant",
-      "label": "Harbor"
+      "label": "Harbor",
+      "run": 70,
+      "transition": "matched-cut"
     },
     {
-      "id": "112-archive",
+      "id": "109-archive",
       "start": 128.9627,
       "end": 130.1827,
       "scene": "archive",
@@ -1234,10 +1422,12 @@
       "phrase": 32,
       "cue": null,
       "trigger": "history",
-      "label": "Archive"
+      "label": "Archive",
+      "run": 71,
+      "transition": "matched-cut"
     },
     {
-      "id": "113-modern",
+      "id": "110-modern",
       "start": 130.1827,
       "end": 131.5401,
       "scene": "modern",
@@ -1245,7 +1435,9 @@
       "phrase": 32,
       "cue": null,
       "trigger": "centuries!",
-      "label": "Modern"
+      "label": "Modern",
+      "run": 72,
+      "transition": "matched-cut"
     }
   ],
   "anchors": [
@@ -1320,25 +1512,11 @@
       "wordIndex": 0
     },
     {
-      "time": 17.32,
-      "scene": "archive",
-      "phrase": 5,
-      "trigger": "Dutch",
-      "wordIndex": 2
-    },
-    {
       "time": 21.3,
-      "scene": "archive",
+      "scene": "ledger",
       "phrase": 6,
       "trigger": "Back",
       "wordIndex": 0
-    },
-    {
-      "time": 21.71,
-      "scene": "ledger",
-      "phrase": 6,
-      "trigger": "1602,",
-      "wordIndex": 2
     },
     {
       "time": 24.83,
@@ -1411,13 +1589,6 @@
       "wordIndex": 0
     },
     {
-      "time": 37.45,
-      "scene": "spice",
-      "phrase": 10,
-      "trigger": "fortunes.",
-      "wordIndex": 4
-    },
-    {
       "time": 38.56,
       "scene": "storm",
       "phrase": 11,
@@ -1454,7 +1625,7 @@
     },
     {
       "time": 47.2047,
-      "scene": "ownership",
+      "scene": "pool",
       "phrase": 13,
       "trigger": "What",
       "wordIndex": 0
@@ -1566,7 +1737,7 @@
     },
     {
       "time": 67.1047,
-      "scene": "returns",
+      "scene": "ledger",
       "phrase": 18,
       "trigger": "profits!",
       "wordIndex": 15
@@ -1587,7 +1758,7 @@
     },
     {
       "time": 70.3747,
-      "scene": "subscription",
+      "scene": "transfer",
       "phrase": 19,
       "trigger": "do",
       "wordIndex": 10
@@ -1608,7 +1779,7 @@
     },
     {
       "time": 74.0266,
-      "scene": "transfer",
+      "scene": "market",
       "phrase": 20,
       "trigger": "shares",
       "wordIndex": 8
@@ -1804,7 +1975,7 @@
     },
     {
       "time": 111.4227,
-      "scene": "archive",
+      "scene": "modern",
       "phrase": 29,
       "trigger": "More",
       "wordIndex": 0
@@ -1825,7 +1996,7 @@
     },
     {
       "time": 115.9827,
-      "scene": "transfer",
+      "scene": "modern",
       "phrase": 29,
       "trigger": "market\u2026",
       "wordIndex": 15
@@ -1839,7 +2010,7 @@
     },
     {
       "time": 118.5527,
-      "scene": "market",
+      "scene": "modern",
       "phrase": 30,
       "trigger": "financial",
       "wordIndex": 4
@@ -1874,7 +2045,7 @@
     },
     {
       "time": 123.9427,
-      "scene": "transfer",
+      "scene": "modern",
       "phrase": 31,
       "trigger": "stock,",
       "wordIndex": 6
@@ -1922,7 +2093,7 @@
       "wordIndex": 16
     }
   ],
-  "pace": "Word-triggered edits and dedicated inserts; readable slower holds for coercion/loss. No random orbit.",
+  "pace": "Word-triggered visual beats; continuous same-scene runs; motivated match cuts and four short chapter dissolves. No flash cuts or constant orbit.",
   "timing": "Acoustic aligned words; every primary visual trigger equals its corresponding spoken word onset.",
   "limits": "Acoustic alignment is model-based. Maps and actors are illustrative reconstructions."
 }

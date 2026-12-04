@@ -1,4 +1,4 @@
-# Pieces of an Empire — VOC, revision02
+# Pieces of an Empire — VOC, revision03
 
 A new standalone portrait film for **The World's First Major Publicly Traded
 Company**. Previous films and the locked engine are unchanged.
@@ -15,7 +15,7 @@ are allowed for actual picture inspection. Future target: native1440×2560/24fps
   audition, the user selected voice21 in the next audition. Do not describe
   this as an exact reuse of voice19. Four original new WAV takes are retained.
 - Measured duration131.540083s, including .22s joins and a .5s final tail.
-- **113 shots**, average1.164s, 21 independently staged scene families.
+- **110 visual beats in 73 continuous scene runs**, 21 independently staged scene families.
 -136 captions, each2–3words, ivory/cyan/gold text with dark glyph outlines.
   **No caption background rectangles.** No extra caption underline was added.
 - No speed-up, missing script sections, substitute narration or music.
@@ -111,8 +111,8 @@ From repository root with installed Animation dependencies and Chromium:
 ```sh
 Animation/.venv/bin/python Animation/projects/voc-shares/tools/prepare-audio.py
 python3 Animation/projects/voc-shares/tools/storyboard.py
-PORT=5011 node Animation/projects/voc-shares/tools/preview.mjs
-PREVIEW_URL=http://127.0.0.1:5011 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/film.mjs
+PORT=5012 node Animation/projects/voc-shares/tools/preview.mjs
+PREVIEW_URL=http://127.0.0.1:5012 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/film.mjs
 ```
 
 `CHROMIUM_PATH` may override `/tmp/chromium`. Python needs `imageio-ffmpeg` and `pocketsphinx==5.1.1`.
@@ -130,7 +130,7 @@ native-speed audio-clock playback, chapter buttons,390px layout and a native2K
 still. These are source checks, not final encoded-file proof, exhaustive artistic
 inspection or user approval. Actual selected scene stills are inspected in
 addition to the numerical report; detailed ignored QA lives in
-`Animation/output/voc-shares/review02/`.
+`Animation/output/voc-shares/review03/`.
 
 ## Revision02 — timing, fast pace and clean frame
 
@@ -153,4 +153,30 @@ all3157 frame poses,113 actual shot probes, all caption words, unchanged audio
 hashes, deterministic seeks, mobile390px and a native2K diagnostic still.
 
 Historical revision01 sources and review results remain in `REVIEW01.json`.
-The active revision02 results are in `REVIEW02.json`. No new video is encoded.
+Historical revision02 results are in `REVIEW02.json`. Active revision03 results are in `REVIEW03.json`. No new video is encoded.
+
+
+## Revision03 — continuity, semantic direction and frame audit
+
+See `REVISION03.md` for the scene-by-scene change log and honest review limits.
+110 visual beats now form 73 continuous scene runs: an internal beat marker is
+not an extra cut. Camera positions, velocities and action progress no longer
+restart at same-set boundaries. Long moves are length-capped, quintic-eased,
+and framed with explicit important-prop bounds rather than blind preset crops.
+The shortest complete scene run is at least .5s. Four .18s chapter dissolves
+use two scene renders and one current-time caption pass; other set changes are
+intentional word-onset hard cuts, not simulated travel between unrelated sets.
+
+`tests/frame-audit.mjs` rasterizes every planned 24fps frame (3157 at 360×640),
+checks pixel variation, complete focus bounds, same-run camera/action continuity,
+and cargo hoist attachments, then saves entry/mid/exit stills for every beat.
+`tools/frame-atlases.py` builds all-frame thumbnail sheets. These are ignored
+stills, not a video encode. All-frame thumbnails were inspected, plus selected
+540×960 details and a native1440×2560 still. Tiny thumbnails cannot establish
+full-resolution visual correctness or replace user artistic approval.
+
+```sh
+PREVIEW_URL=http://127.0.0.1:5012 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/frame-audit.mjs
+Animation/.venv/bin/python Animation/projects/voc-shares/tools/frame-atlases.py
+node Animation/projects/voc-shares/tests/picture.mjs
+```

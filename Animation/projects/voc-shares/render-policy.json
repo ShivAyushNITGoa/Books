@@ -1,8 +1,8 @@
 {
-  "pictureRevision": 2,
+  "pictureRevision": 3,
   "approvedRevision": null,
   "mode": "live-preview-only",
-  "reason": "User requested word-accurate captions/visuals, faster editing, more scenes and minimal text. Live revision02 only; no new render request.",
+  "reason": "User requested deep frame-by-frame review, narration matching, smooth camera direction/transitions and a live preview. No encode authorized.",
   "blocks": [
     "full film encode",
     "range encode",
