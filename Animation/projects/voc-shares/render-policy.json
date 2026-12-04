@@ -1,1 +1,11 @@
-{"pictureRevision":1,"approvedRevision":null,"mode":"live-preview-only","reason":"New video brief; open and review source preview before any explicitly requested encode.","blocks":["full film encode","range encode","review encode"]}
+{
+  "pictureRevision": 2,
+  "approvedRevision": null,
+  "mode": "live-preview-only",
+  "reason": "User requested word-accurate captions/visuals, faster editing, more scenes and minimal text. Live revision02 only; no new render request.",
+  "blocks": [
+    "full film encode",
+    "range encode",
+    "review encode"
+  ]
+}

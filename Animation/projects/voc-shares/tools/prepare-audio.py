@@ -79,3 +79,8 @@ def stamp(t):
  ms=round(t*1000);return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
 (P/'captions.srt').write_text('\n\n'.join(f'{i+1}\n{stamp(c["start"])} --> {stamp(c["end"])}\n{c["text"]}' for i,c in enumerate(captions))+'\n')
 print(json.dumps(dict(duration=duration,phrases=len(phrases),captions=len(captions),takes=takes),indent=2))
+
+# Revision02: never leave regenerated audio with the old proportional timing.
+import sys
+subprocess.run([sys.executable,str(P/"tools/align-narration.py")],check=True)
+subprocess.run([sys.executable,str(P/"tools/storyboard.py")],check=True)

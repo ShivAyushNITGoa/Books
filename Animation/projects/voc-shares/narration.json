@@ -39,845 +39,6420 @@
   ],
   "phrases": [
     {
-      "start": 0,
-      "end": 3.3885,
+      "start": 0.14,
+      "end": 2.6,
       "scene": "modern",
-      "text": "What if you could buy a tiny piece of a company\u2026"
+      "text": "What if you could buy a tiny piece of a company\u2026",
+      "wordStart": 0,
+      "wordEnd": 11
     },
     {
-      "start": 3.3885,
-      "end": 6.6942,
+      "start": 3.4,
+      "end": 5.77,
       "scene": "ownership",
-      "text": "And become a part-owner without ever working there?"
+      "text": "And become a part-owner without ever working there?",
+      "wordStart": 11,
+      "wordEnd": 19
     },
     {
-      "start": 6.6942,
-      "end": 7.9508,
+      "start": 6.67,
+      "end": 8.02,
       "scene": "modern",
-      "text": "Sounds normal today, right?"
+      "text": "Sounds normal today, right?",
+      "wordStart": 19,
+      "wordEnd": 23
     },
     {
-      "start": 7.9508,
-      "end": 12.2478,
+      "start": 8.83,
+      "end": 12.31,
       "scene": "harbor",
-      "text": "But back in the 1600s, this idea was revolutionary!"
+      "text": "But back in the 1600s, this idea was revolutionary!",
+      "wordStart": 23,
+      "wordEnd": 32
     },
     {
-      "start": 12.2478,
-      "end": 16.5967,
+      "start": 12.66,
+      "end": 16.63,
       "scene": "routes",
-      "text": "And one company helped change the way the entire world does business."
+      "text": "And one company helped change the way the entire world does business.",
+      "wordStart": 32,
+      "wordEnd": 44
     },
     {
-      "start": 16.5967,
-      "end": 20.8562,
+      "start": 16.95,
+      "end": 20.94,
       "scene": "harbor",
-      "text": "Meet the Dutch East India Company, also known as the VOC."
+      "text": "Meet the Dutch East India Company, also known as the VOC.",
+      "wordStart": 44,
+      "wordEnd": 55
     },
     {
-      "start": 20.8562,
-      "end": 26.6891,
+      "start": 21.3,
+      "end": 26.76,
       "scene": "spice",
-      "text": "Back in 1602, the Netherlands wanted to dominate the incredibly profitable spice trade."
+      "text": "Back in 1602, the Netherlands wanted to dominate the incredibly profitable spice trade.",
+      "wordStart": 55,
+      "wordEnd": 68
     },
     {
-      "start": 26.6891,
-      "end": 30.3178,
+      "start": 27.01,
+      "end": 30.35,
       "scene": "yard",
-      "text": "But sending ships across the world was ridiculously expensive!"
+      "text": "But sending ships across the world was ridiculously expensive!",
+      "wordStart": 68,
+      "wordEnd": 77
     },
     {
-      "start": 30.3178,
-      "end": 34.3726,
+      "start": 30.58,
+      "end": 34.44,
       "scene": "yard",
-      "text": "Ships needed crews, supplies, weapons and months of travel."
+      "text": "Ships needed crews, supplies, weapons and months of travel.",
+      "wordStart": 77,
+      "wordEnd": 86
     },
     {
-      "start": 34.3726,
-      "end": 35.9379,
+      "start": 34.73,
+      "end": 36.0,
       "scene": "storm",
-      "text": "And there was another problem\u2026"
+      "text": "And there was another problem\u2026",
+      "wordStart": 86,
+      "wordEnd": 91
     },
     {
-      "start": 35.9379,
-      "end": 38.1324,
+      "start": 36.31,
+      "end": 38.15,
       "scene": "harbor",
-      "text": "Some ships returned with fortunes."
+      "text": "Some ships returned with fortunes.",
+      "wordStart": 91,
+      "wordEnd": 96
     },
     {
-      "start": 38.1324,
-      "end": 40.1344,
+      "start": 38.56,
+      "end": 40.22,
       "scene": "storm",
-      "text": "Others never returned at all!"
+      "text": "Others never returned at all!",
+      "wordStart": 96,
+      "wordEnd": 101
     },
     {
-      "start": 40.5647,
-      "end": 46.6636,
+      "start": 40.6847,
+      "end": 46.6947,
       "scene": "ledger",
-      "text": "So instead of letting a few wealthy merchants fund everything separately, the Dutch came up with a clever idea."
+      "text": "So instead of letting a few wealthy merchants fund everything separately, the Dutch came up with a clever idea.",
+      "wordStart": 101,
+      "wordEnd": 120
     },
     {
-      "start": 46.6636,
-      "end": 51.1239,
+      "start": 47.2047,
+      "end": 51.2047,
       "scene": "ownership",
-      "text": "What if thousands of people could invest money into one giant company?"
+      "text": "What if thousands of people could invest money into one giant company?",
+      "wordStart": 120,
+      "wordEnd": 132
     },
     {
-      "start": 51.1239,
-      "end": 52.7145,
+      "start": 51.5247,
+      "end": 53.4447,
       "scene": "ownership",
-      "text": "That's exactly what happened!"
+      "text": "That's exactly what happened!",
+      "wordStart": 132,
+      "wordEnd": 136
     },
     {
-      "start": 52.7145,
-      "end": 56.7322,
+      "start": 53.7147,
+      "end": 57.6347,
       "scene": "ledger",
-      "text": "The VOC raised money from investors and gave them shares in return."
+      "text": "The VOC raised money from investors and gave them shares in return.",
+      "wordStart": 136,
+      "wordEnd": 148
     },
     {
-      "start": 56.7322,
-      "end": 59.6032,
+      "start": 57.9147,
+      "end": 59.6447,
       "scene": "archive",
-      "text": "And here's where things get interesting\u2026"
+      "text": "And here's where things get interesting\u2026",
+      "wordStart": 148,
+      "wordEnd": 154
     },
     {
-      "start": 59.6032,
-      "end": 62.0852,
+      "start": 60.0247,
+      "end": 62.8547,
       "scene": "harbor",
-      "text": "You didn't need to own an entire ship to participate."
+      "text": "You didn't need to own an entire ship to participate.",
+      "wordStart": 154,
+      "wordEnd": 164
     },
     {
-      "start": 62.0852,
-      "end": 67.6563,
+      "start": 63.1147,
+      "end": 67.6947,
       "scene": "ownership",
-      "text": "You could buy a small share of the company and potentially benefit from its future profits!"
+      "text": "You could buy a small share of the company and potentially benefit from its future profits!",
+      "wordStart": 164,
+      "wordEnd": 180
     },
     {
-      "start": 67.6563,
-      "end": 71.1466,
+      "start": 67.9947,
+      "end": 71.0547,
       "scene": "market",
-      "text": "And if you wanted to sell your share, you could do that too."
+      "text": "And if you wanted to sell your share, you could do that too.",
+      "wordStart": 180,
+      "wordEnd": 193
     },
     {
       "start": 71.4466,
-      "end": 76.1496,
+      "end": 75.1066,
       "scene": "market",
-      "text": "This helped create an active market for company shares in Amsterdam."
+      "text": "This helped create an active market for company shares in Amsterdam.",
+      "wordStart": 193,
+      "wordEnd": 204
     },
     {
-      "start": 76.1496,
-      "end": 80.8707,
+      "start": 75.5666,
+      "end": 80.1866,
       "scene": "ledger",
-      "text": "Suddenly, investing wasn't just about wealthy merchants funding their own ships."
+      "text": "Suddenly, investing wasn't just about wealthy merchants funding their own ships.",
+      "wordStart": 204,
+      "wordEnd": 215
     },
     {
-      "start": 80.8707,
-      "end": 84.6573,
+      "start": 80.5766,
+      "end": 83.7266,
       "scene": "market",
-      "text": "People could buy and sell ownership in a massive business!"
+      "text": "People could buy and sell ownership in a massive business!",
+      "wordStart": 215,
+      "wordEnd": 225
     },
     {
-      "start": 84.6573,
-      "end": 91.197,
+      "start": 83.9666,
+      "end": 89.9466,
       "scene": "routes",
-      "text": "The company grew into an enormous commercial empire, trading spices and other goods across the world."
+      "text": "The company grew into an enormous commercial empire, trading spices and other goods across the world.",
+      "wordStart": 225,
+      "wordEnd": 241
     },
     {
-      "start": 91.197,
-      "end": 93.1223,
+      "start": 90.2866,
+      "end": 92.1566,
       "scene": "fort",
-      "text": "But there was a darker side."
+      "text": "But there was a darker side.",
+      "wordStart": 241,
+      "wordEnd": 247
     },
     {
-      "start": 93.1223,
-      "end": 100.2224,
+      "start": 92.3866,
+      "end": 99.4766,
       "scene": "fort",
-      "text": "The VOC also used military force, controlled territories and exploited people to protect its commercial interests."
+      "text": "The VOC also used military force, controlled territories and exploited people to protect its commercial interests.",
+      "wordStart": 247,
+      "wordEnd": 263
     },
     {
-      "start": 100.2224,
-      "end": 104.0499,
+      "start": 99.7266,
+      "end": 103.2566,
       "scene": "archive",
-      "text": "So this wasn't simply a story of clever business innovation."
+      "text": "So this wasn't simply a story of clever business innovation.",
+      "wordStart": 263,
+      "wordEnd": 273
     },
     {
-      "start": 104.0499,
-      "end": 108.5083,
+      "start": 103.6266,
+      "end": 108.5666,
       "scene": "fort",
-      "text": "It was also a story of how trade, money and power became connected."
+      "text": "It was also a story of how trade, money and power became connected.",
+      "wordStart": 273,
+      "wordEnd": 286
     },
     {
-      "start": 109.1872,
-      "end": 110.9635,
+      "start": 109.1427,
+      "end": 111.0027,
       "scene": "archive",
-      "text": "And here's the fascinating part\u2026"
+      "text": "And here's the fascinating part\u2026",
+      "wordStart": 286,
+      "wordEnd": 291
     },
     {
-      "start": 110.9635,
-      "end": 116.4315,
+      "start": 111.4227,
+      "end": 116.4727,
       "scene": "modern",
-      "text": "More than 400 years later, when you buy shares in a company through a stock market\u2026"
+      "text": "More than 400 years later, when you buy shares in a company through a stock market\u2026",
+      "wordStart": 291,
+      "wordEnd": 307
     },
     {
-      "start": 116.4315,
-      "end": 122.5774,
+      "start": 117.2827,
+      "end": 122.5927,
       "scene": "archive",
-      "text": "You're participating in a financial system that early companies like the VOC helped shape."
+      "text": "You're participating in a financial system that early companies like the VOC helped shape.",
+      "wordStart": 307,
+      "wordEnd": 321
     },
     {
-      "start": 122.5774,
-      "end": 125.2838,
+      "start": 122.8727,
+      "end": 125.3327,
       "scene": "modern",
-      "text": "The next time you buy a stock, remember\u2026"
+      "text": "The next time you buy a stock, remember\u2026",
+      "wordStart": 321,
+      "wordEnd": 329
     },
     {
-      "start": 125.2838,
-      "end": 130.7807,
+      "start": 125.7327,
+      "end": 130.8227,
       "scene": "harbor",
-      "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!"
+      "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!",
+      "wordStart": 329,
+      "wordEnd": 346
     }
   ],
   "captions": [
     {
-      "start": 0,
-      "end": 0.8802,
-      "text": "What if you"
-    },
-    {
-      "start": 0.8802,
-      "end": 1.7335,
-      "text": "could buy a"
-    },
-    {
-      "start": 1.7335,
-      "end": 2.7302,
-      "text": "tiny piece of"
-    },
-    {
-      "start": 2.7302,
-      "end": 3.3885,
-      "text": "a company\u2026"
-    },
-    {
-      "start": 3.3885,
-      "end": 4.2938,
-      "text": "And become a"
-    },
-    {
-      "start": 4.2938,
-      "end": 5.7684,
-      "text": "part-owner without ever"
-    },
-    {
-      "start": 5.7684,
-      "end": 6.6942,
-      "text": "working there?"
-    },
-    {
-      "start": 6.6942,
-      "end": 7.3597,
-      "text": "Sounds normal"
-    },
-    {
-      "start": 7.3597,
-      "end": 7.9508,
-      "text": "today, right?"
-    },
-    {
-      "start": 7.9508,
-      "end": 9.0744,
-      "text": "But back in"
-    },
-    {
-      "start": 9.0744,
-      "end": 10.4344,
-      "text": "the 1600s, this"
-    },
-    {
-      "start": 10.4344,
-      "end": 12.2478,
-      "text": "idea was revolutionary!"
-    },
-    {
-      "start": 12.2478,
-      "end": 13.2671,
-      "text": "And one company"
-    },
-    {
-      "start": 13.2671,
-      "end": 14.3967,
-      "text": "helped change the"
-    },
-    {
-      "start": 14.3967,
-      "end": 15.3708,
-      "text": "way the entire"
-    },
-    {
-      "start": 15.3708,
-      "end": 16.5967,
-      "text": "world does business."
-    },
-    {
-      "start": 16.5967,
-      "end": 17.7494,
-      "text": "Meet the Dutch"
-    },
-    {
-      "start": 17.7494,
-      "end": 19.1373,
-      "text": "East India Company,"
-    },
-    {
-      "start": 19.1373,
-      "end": 20.2157,
-      "text": "also known as"
-    },
-    {
-      "start": 20.2157,
-      "end": 20.8562,
-      "text": "the VOC."
-    },
-    {
-      "start": 20.8562,
-      "end": 21.4655,
-      "text": "Back in"
-    },
-    {
-      "start": 21.4655,
-      "end": 22.8645,
-      "text": "1602, the Netherlands"
-    },
-    {
-      "start": 22.8645,
-      "end": 24.1699,
-      "text": "wanted to dominate"
-    },
-    {
-      "start": 24.1699,
-      "end": 25.8287,
-      "text": "the incredibly profitable"
-    },
-    {
-      "start": 25.8287,
-      "end": 26.6891,
-      "text": "spice trade."
-    },
-    {
-      "start": 26.6891,
-      "end": 27.7909,
-      "text": "But sending ships"
-    },
-    {
-      "start": 27.7909,
-      "end": 28.8486,
-      "text": "across the world"
-    },
-    {
-      "start": 28.8486,
-      "end": 30.3178,
-      "text": "was ridiculously expensive!"
-    },
-    {
-      "start": 30.3178,
-      "end": 31.6883,
-      "text": "Ships needed crews,"
-    },
-    {
-      "start": 31.6883,
-      "end": 33.1437,
-      "text": "supplies, weapons and"
-    },
-    {
-      "start": 33.1437,
-      "end": 34.3726,
-      "text": "months of travel."
-    },
-    {
-      "start": 34.3726,
-      "end": 35.1467,
-      "text": "And there was"
-    },
-    {
-      "start": 35.1467,
-      "end": 35.9379,
-      "text": "another problem\u2026"
-    },
-    {
-      "start": 35.9379,
-      "end": 37.2367,
-      "text": "Some ships returned"
-    },
-    {
-      "start": 37.2367,
-      "end": 38.1324,
-      "text": "with fortunes."
-    },
-    {
-      "start": 38.1324,
-      "end": 39.5999,
-      "text": "Others never returned"
-    },
-    {
-      "start": 39.5999,
-      "end": 40.1344,
-      "text": "at all!"
-    },
-    {
-      "start": 40.5647,
-      "end": 41.183,
-      "text": "So instead"
-    },
-    {
-      "start": 41.183,
-      "end": 41.9222,
-      "text": "of letting a"
-    },
-    {
-      "start": 41.9222,
-      "end": 43.1022,
-      "text": "few wealthy merchants"
-    },
-    {
-      "start": 43.1022,
-      "end": 44.4805,
-      "text": "fund everything separately,"
-    },
-    {
-      "start": 44.4805,
-      "end": 45.3696,
-      "text": "the Dutch came"
-    },
-    {
-      "start": 45.3696,
-      "end": 45.9782,
-      "text": "up with a"
-    },
-    {
-      "start": 45.9782,
-      "end": 46.6636,
-      "text": "clever idea."
-    },
-    {
-      "start": 46.6636,
-      "end": 47.7801,
-      "text": "What if thousands"
-    },
-    {
-      "start": 47.7801,
-      "end": 48.8174,
-      "text": "of people could"
-    },
-    {
-      "start": 48.8174,
-      "end": 49.9762,
-      "text": "invest money into"
-    },
-    {
-      "start": 49.9762,
-      "end": 51.1239,
-      "text": "one giant company?"
-    },
-    {
-      "start": 51.1239,
-      "end": 51.9231,
-      "text": "That's exactly"
-    },
-    {
-      "start": 51.9231,
-      "end": 52.7145,
-      "text": "what happened!"
-    },
-    {
-      "start": 52.7145,
-      "end": 53.6379,
-      "text": "The VOC raised"
-    },
-    {
-      "start": 53.6379,
-      "end": 54.8389,
-      "text": "money from investors"
-    },
-    {
-      "start": 54.8389,
-      "end": 55.7214,
-      "text": "and gave them"
-    },
-    {
-      "start": 55.7214,
-      "end": 56.7322,
-      "text": "shares in return."
-    },
-    {
-      "start": 56.7322,
-      "end": 57.9845,
-      "text": "And here's where"
-    },
-    {
-      "start": 57.9845,
-      "end": 59.6032,
-      "text": "things get interesting\u2026"
-    },
-    {
-      "start": 59.6032,
-      "end": 60.0981,
-      "text": "You didn't"
-    },
-    {
-      "start": 60.0981,
-      "end": 60.7129,
-      "text": "need to own"
-    },
-    {
-      "start": 60.7129,
-      "end": 61.4453,
-      "text": "an entire ship"
-    },
-    {
-      "start": 61.4453,
-      "end": 62.0852,
-      "text": "to participate."
-    },
-    {
-      "start": 62.0852,
-      "end": 62.7281,
-      "text": "You could"
-    },
-    {
-      "start": 62.7281,
-      "end": 63.5024,
-      "text": "buy a small"
-    },
-    {
-      "start": 63.5024,
-      "end": 64.3516,
-      "text": "share of the"
-    },
-    {
-      "start": 64.3516,
-      "end": 65.7109,
-      "text": "company and potentially"
-    },
-    {
-      "start": 65.7109,
-      "end": 66.7691,
-      "text": "benefit from its"
-    },
-    {
-      "start": 66.7691,
-      "end": 67.6563,
-      "text": "future profits!"
-    },
-    {
-      "start": 67.6563,
-      "end": 68.0886,
-      "text": "And if"
-    },
-    {
-      "start": 68.0886,
-      "end": 68.9044,
-      "text": "you wanted to"
-    },
-    {
-      "start": 68.9044,
-      "end": 69.8345,
-      "text": "sell your share,"
-    },
-    {
-      "start": 69.8345,
-      "end": 70.6075,
-      "text": "you could do"
-    },
-    {
-      "start": 70.6075,
-      "end": 71.1466,
-      "text": "that too."
+      "start": 0.14,
+      "end": 0.63,
+      "text": "What if you",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.14,
+          "end": 0.39
+        },
+        {
+          "text": "if",
+          "start": 0.39,
+          "end": 0.51
+        },
+        {
+          "text": "you",
+          "start": 0.51,
+          "end": 0.63
+        }
+      ]
+    },
+    {
+      "start": 0.63,
+      "end": 1.17,
+      "text": "could buy a",
+      "words": [
+        {
+          "text": "could",
+          "start": 0.63,
+          "end": 0.77
+        },
+        {
+          "text": "buy",
+          "start": 0.77,
+          "end": 1.11
+        },
+        {
+          "text": "a",
+          "start": 1.11,
+          "end": 1.17
+        }
+      ]
+    },
+    {
+      "start": 1.17,
+      "end": 1.93,
+      "text": "tiny piece",
+      "words": [
+        {
+          "text": "tiny",
+          "start": 1.17,
+          "end": 1.62
+        },
+        {
+          "text": "piece",
+          "start": 1.62,
+          "end": 1.93
+        }
+      ]
+    },
+    {
+      "start": 1.93,
+      "end": 2.69,
+      "text": "of a company\u2026",
+      "words": [
+        {
+          "text": "of",
+          "start": 1.93,
+          "end": 2.01
+        },
+        {
+          "text": "a",
+          "start": 2.01,
+          "end": 2.06
+        },
+        {
+          "text": "company\u2026",
+          "start": 2.06,
+          "end": 2.6
+        }
+      ]
+    },
+    {
+      "start": 3.4,
+      "end": 3.87,
+      "text": "And become a",
+      "words": [
+        {
+          "text": "And",
+          "start": 3.4,
+          "end": 3.55
+        },
+        {
+          "text": "become",
+          "start": 3.55,
+          "end": 3.83
+        },
+        {
+          "text": "a",
+          "start": 3.83,
+          "end": 3.87
+        }
+      ]
+    },
+    {
+      "start": 3.87,
+      "end": 4.92,
+      "text": "part-owner without",
+      "words": [
+        {
+          "text": "part-owner",
+          "start": 3.87,
+          "end": 4.54
+        },
+        {
+          "text": "without",
+          "start": 4.54,
+          "end": 4.92
+        }
+      ]
+    },
+    {
+      "start": 4.92,
+      "end": 5.86,
+      "text": "ever working there?",
+      "words": [
+        {
+          "text": "ever",
+          "start": 4.92,
+          "end": 5.08
+        },
+        {
+          "text": "working",
+          "start": 5.08,
+          "end": 5.51
+        },
+        {
+          "text": "there?",
+          "start": 5.51,
+          "end": 5.77
+        }
+      ]
+    },
+    {
+      "start": 6.67,
+      "end": 7.27,
+      "text": "Sounds normal",
+      "words": [
+        {
+          "text": "Sounds",
+          "start": 6.67,
+          "end": 7.01
+        },
+        {
+          "text": "normal",
+          "start": 7.01,
+          "end": 7.27
+        }
+      ]
+    },
+    {
+      "start": 7.27,
+      "end": 8.11,
+      "text": "today, right?",
+      "words": [
+        {
+          "text": "today,",
+          "start": 7.27,
+          "end": 7.64
+        },
+        {
+          "text": "right?",
+          "start": 7.64,
+          "end": 8.02
+        }
+      ]
+    },
+    {
+      "start": 8.83,
+      "end": 9.28,
+      "text": "But back in",
+      "words": [
+        {
+          "text": "But",
+          "start": 8.83,
+          "end": 8.97
+        },
+        {
+          "text": "back",
+          "start": 8.97,
+          "end": 9.21
+        },
+        {
+          "text": "in",
+          "start": 9.21,
+          "end": 9.28
+        }
+      ]
+    },
+    {
+      "start": 9.28,
+      "end": 10.48,
+      "text": "the 1600s,",
+      "words": [
+        {
+          "text": "the",
+          "start": 9.28,
+          "end": 9.35
+        },
+        {
+          "text": "1600s,",
+          "start": 9.35,
+          "end": 10.39
+        }
+      ]
+    },
+    {
+      "start": 10.65,
+      "end": 11.29,
+      "text": "this idea",
+      "words": [
+        {
+          "text": "this",
+          "start": 10.65,
+          "end": 10.88
+        },
+        {
+          "text": "idea",
+          "start": 10.88,
+          "end": 11.29
+        }
+      ]
+    },
+    {
+      "start": 11.29,
+      "end": 12.4,
+      "text": "was revolutionary!",
+      "words": [
+        {
+          "text": "was",
+          "start": 11.29,
+          "end": 11.48
+        },
+        {
+          "text": "revolutionary!",
+          "start": 11.48,
+          "end": 12.31
+        }
+      ]
+    },
+    {
+      "start": 12.66,
+      "end": 13.53,
+      "text": "And one company",
+      "words": [
+        {
+          "text": "And",
+          "start": 12.66,
+          "end": 12.83
+        },
+        {
+          "text": "one",
+          "start": 12.83,
+          "end": 13.1
+        },
+        {
+          "text": "company",
+          "start": 13.1,
+          "end": 13.53
+        }
+      ]
+    },
+    {
+      "start": 13.53,
+      "end": 14.3,
+      "text": "helped change",
+      "words": [
+        {
+          "text": "helped",
+          "start": 13.53,
+          "end": 13.91
+        },
+        {
+          "text": "change",
+          "start": 13.91,
+          "end": 14.3
+        }
+      ]
+    },
+    {
+      "start": 14.3,
+      "end": 14.8,
+      "text": "the way the",
+      "words": [
+        {
+          "text": "the",
+          "start": 14.3,
+          "end": 14.38
+        },
+        {
+          "text": "way",
+          "start": 14.38,
+          "end": 14.67
+        },
+        {
+          "text": "the",
+          "start": 14.67,
+          "end": 14.8
+        }
+      ]
+    },
+    {
+      "start": 14.8,
+      "end": 15.84,
+      "text": "entire world",
+      "words": [
+        {
+          "text": "entire",
+          "start": 14.8,
+          "end": 15.34
+        },
+        {
+          "text": "world",
+          "start": 15.34,
+          "end": 15.84
+        }
+      ]
+    },
+    {
+      "start": 15.84,
+      "end": 16.72,
+      "text": "does business.",
+      "words": [
+        {
+          "text": "does",
+          "start": 15.84,
+          "end": 16.05
+        },
+        {
+          "text": "business.",
+          "start": 16.05,
+          "end": 16.63
+        }
+      ]
+    },
+    {
+      "start": 16.95,
+      "end": 17.73,
+      "text": "Meet the Dutch",
+      "words": [
+        {
+          "text": "Meet",
+          "start": 16.95,
+          "end": 17.22
+        },
+        {
+          "text": "the",
+          "start": 17.22,
+          "end": 17.32
+        },
+        {
+          "text": "Dutch",
+          "start": 17.32,
+          "end": 17.73
+        }
+      ]
+    },
+    {
+      "start": 17.73,
+      "end": 19.08,
+      "text": "East India Company,",
+      "words": [
+        {
+          "text": "East",
+          "start": 17.73,
+          "end": 18.05
+        },
+        {
+          "text": "India",
+          "start": 18.05,
+          "end": 18.41
+        },
+        {
+          "text": "Company,",
+          "start": 18.41,
+          "end": 18.99
+        }
+      ]
+    },
+    {
+      "start": 19.29,
+      "end": 20.06,
+      "text": "also known as",
+      "words": [
+        {
+          "text": "also",
+          "start": 19.29,
+          "end": 19.6
+        },
+        {
+          "text": "known",
+          "start": 19.6,
+          "end": 19.95
+        },
+        {
+          "text": "as",
+          "start": 19.95,
+          "end": 20.06
+        }
+      ]
+    },
+    {
+      "start": 20.06,
+      "end": 21.03,
+      "text": "the VOC.",
+      "words": [
+        {
+          "text": "the",
+          "start": 20.06,
+          "end": 20.14
+        },
+        {
+          "text": "VOC.",
+          "start": 20.14,
+          "end": 20.94
+        }
+      ]
+    },
+    {
+      "start": 21.3,
+      "end": 23.16,
+      "text": "Back in 1602,",
+      "words": [
+        {
+          "text": "Back",
+          "start": 21.3,
+          "end": 21.58
+        },
+        {
+          "text": "in",
+          "start": 21.58,
+          "end": 21.71
+        },
+        {
+          "text": "1602,",
+          "start": 21.71,
+          "end": 23.07
+        }
+      ]
+    },
+    {
+      "start": 23.19,
+      "end": 24.14,
+      "text": "the Netherlands wanted",
+      "words": [
+        {
+          "text": "the",
+          "start": 23.19,
+          "end": 23.3
+        },
+        {
+          "text": "Netherlands",
+          "start": 23.3,
+          "end": 23.82
+        },
+        {
+          "text": "wanted",
+          "start": 23.82,
+          "end": 24.14
+        }
+      ]
+    },
+    {
+      "start": 24.14,
+      "end": 24.83,
+      "text": "to dominate the",
+      "words": [
+        {
+          "text": "to",
+          "start": 24.14,
+          "end": 24.22
+        },
+        {
+          "text": "dominate",
+          "start": 24.22,
+          "end": 24.7
+        },
+        {
+          "text": "the",
+          "start": 24.7,
+          "end": 24.83
+        }
+      ]
+    },
+    {
+      "start": 24.83,
+      "end": 25.95,
+      "text": "incredibly profitable",
+      "words": [
+        {
+          "text": "incredibly",
+          "start": 24.83,
+          "end": 25.4
+        },
+        {
+          "text": "profitable",
+          "start": 25.4,
+          "end": 25.95
+        }
+      ]
+    },
+    {
+      "start": 25.95,
+      "end": 26.85,
+      "text": "spice trade.",
+      "words": [
+        {
+          "text": "spice",
+          "start": 25.95,
+          "end": 26.34
+        },
+        {
+          "text": "trade.",
+          "start": 26.34,
+          "end": 26.76
+        }
+      ]
+    },
+    {
+      "start": 27.01,
+      "end": 27.93,
+      "text": "But sending ships",
+      "words": [
+        {
+          "text": "But",
+          "start": 27.01,
+          "end": 27.15
+        },
+        {
+          "text": "sending",
+          "start": 27.15,
+          "end": 27.51
+        },
+        {
+          "text": "ships",
+          "start": 27.51,
+          "end": 27.93
+        }
+      ]
+    },
+    {
+      "start": 27.93,
+      "end": 28.72,
+      "text": "across the world",
+      "words": [
+        {
+          "text": "across",
+          "start": 27.93,
+          "end": 28.24
+        },
+        {
+          "text": "the",
+          "start": 28.24,
+          "end": 28.33
+        },
+        {
+          "text": "world",
+          "start": 28.33,
+          "end": 28.72
+        }
+      ]
+    },
+    {
+      "start": 28.72,
+      "end": 30.44,
+      "text": "was ridiculously expensive!",
+      "words": [
+        {
+          "text": "was",
+          "start": 28.72,
+          "end": 28.92
+        },
+        {
+          "text": "ridiculously",
+          "start": 28.92,
+          "end": 29.66
+        },
+        {
+          "text": "expensive!",
+          "start": 29.66,
+          "end": 30.35
+        }
+      ]
+    },
+    {
+      "start": 30.58,
+      "end": 31.18,
+      "text": "Ships needed",
+      "words": [
+        {
+          "text": "Ships",
+          "start": 30.58,
+          "end": 30.91
+        },
+        {
+          "text": "needed",
+          "start": 30.91,
+          "end": 31.18
+        }
+      ]
+    },
+    {
+      "start": 31.18,
+      "end": 32.72,
+      "text": "crews, supplies,",
+      "words": [
+        {
+          "text": "crews,",
+          "start": 31.18,
+          "end": 31.75
+        },
+        {
+          "text": "supplies,",
+          "start": 31.87,
+          "end": 32.63
+        }
+      ]
+    },
+    {
+      "start": 32.91,
+      "end": 33.55,
+      "text": "weapons and",
+      "words": [
+        {
+          "text": "weapons",
+          "start": 32.91,
+          "end": 33.44
+        },
+        {
+          "text": "and",
+          "start": 33.44,
+          "end": 33.55
+        }
+      ]
+    },
+    {
+      "start": 33.55,
+      "end": 34.53,
+      "text": "months of travel.",
+      "words": [
+        {
+          "text": "months",
+          "start": 33.55,
+          "end": 33.91
+        },
+        {
+          "text": "of",
+          "start": 33.91,
+          "end": 34.0
+        },
+        {
+          "text": "travel.",
+          "start": 34.0,
+          "end": 34.44
+        }
+      ]
+    },
+    {
+      "start": 34.73,
+      "end": 35.21,
+      "text": "And there was",
+      "words": [
+        {
+          "text": "And",
+          "start": 34.73,
+          "end": 34.96
+        },
+        {
+          "text": "there",
+          "start": 34.96,
+          "end": 35.06
+        },
+        {
+          "text": "was",
+          "start": 35.06,
+          "end": 35.21
+        }
+      ]
+    },
+    {
+      "start": 35.21,
+      "end": 36.09,
+      "text": "another problem\u2026",
+      "words": [
+        {
+          "text": "another",
+          "start": 35.21,
+          "end": 35.53
+        },
+        {
+          "text": "problem\u2026",
+          "start": 35.53,
+          "end": 36.0
+        }
+      ]
+    },
+    {
+      "start": 36.31,
+      "end": 37.28,
+      "text": "Some ships returned",
+      "words": [
+        {
+          "text": "Some",
+          "start": 36.31,
+          "end": 36.56
+        },
+        {
+          "text": "ships",
+          "start": 36.56,
+          "end": 36.87
+        },
+        {
+          "text": "returned",
+          "start": 36.87,
+          "end": 37.28
+        }
+      ]
+    },
+    {
+      "start": 37.28,
+      "end": 38.24,
+      "text": "with fortunes.",
+      "words": [
+        {
+          "text": "with",
+          "start": 37.28,
+          "end": 37.45
+        },
+        {
+          "text": "fortunes.",
+          "start": 37.45,
+          "end": 38.15
+        }
+      ]
+    },
+    {
+      "start": 38.56,
+      "end": 39.28,
+      "text": "Others never",
+      "words": [
+        {
+          "text": "Others",
+          "start": 38.56,
+          "end": 38.99
+        },
+        {
+          "text": "never",
+          "start": 38.99,
+          "end": 39.28
+        }
+      ]
+    },
+    {
+      "start": 39.28,
+      "end": 40.31,
+      "text": "returned at all!",
+      "words": [
+        {
+          "text": "returned",
+          "start": 39.28,
+          "end": 39.7
+        },
+        {
+          "text": "at",
+          "start": 39.7,
+          "end": 39.84
+        },
+        {
+          "text": "all!",
+          "start": 39.84,
+          "end": 40.22
+        }
+      ]
+    },
+    {
+      "start": 40.6847,
+      "end": 41.4847,
+      "text": "So instead of",
+      "words": [
+        {
+          "text": "So",
+          "start": 40.6847,
+          "end": 41.0547
+        },
+        {
+          "text": "instead",
+          "start": 41.0547,
+          "end": 41.3947
+        },
+        {
+          "text": "of",
+          "start": 41.3947,
+          "end": 41.4847
+        }
+      ]
+    },
+    {
+      "start": 41.4847,
+      "end": 42.2447,
+      "text": "letting a few",
+      "words": [
+        {
+          "text": "letting",
+          "start": 41.4847,
+          "end": 41.8447
+        },
+        {
+          "text": "a",
+          "start": 41.8447,
+          "end": 41.8847
+        },
+        {
+          "text": "few",
+          "start": 41.8847,
+          "end": 42.2447
+        }
+      ]
+    },
+    {
+      "start": 42.2447,
+      "end": 43.2447,
+      "text": "wealthy merchants",
+      "words": [
+        {
+          "text": "wealthy",
+          "start": 42.2447,
+          "end": 42.6047
+        },
+        {
+          "text": "merchants",
+          "start": 42.6047,
+          "end": 43.2447
+        }
+      ]
+    },
+    {
+      "start": 43.2447,
+      "end": 44.5247,
+      "text": "fund everything separately,",
+      "words": [
+        {
+          "text": "fund",
+          "start": 43.2447,
+          "end": 43.4947
+        },
+        {
+          "text": "everything",
+          "start": 43.4947,
+          "end": 43.8647
+        },
+        {
+          "text": "separately,",
+          "start": 43.8647,
+          "end": 44.5247
+        }
+      ]
+    },
+    {
+      "start": 44.5247,
+      "end": 45.1847,
+      "text": "the Dutch",
+      "words": [
+        {
+          "text": "the",
+          "start": 44.5247,
+          "end": 44.8747
+        },
+        {
+          "text": "Dutch",
+          "start": 44.8747,
+          "end": 45.1847
+        }
+      ]
+    },
+    {
+      "start": 45.1847,
+      "end": 45.7747,
+      "text": "came up with",
+      "words": [
+        {
+          "text": "came",
+          "start": 45.1847,
+          "end": 45.4647
+        },
+        {
+          "text": "up",
+          "start": 45.4647,
+          "end": 45.6547
+        },
+        {
+          "text": "with",
+          "start": 45.6547,
+          "end": 45.7747
+        }
+      ]
+    },
+    {
+      "start": 45.7747,
+      "end": 46.7847,
+      "text": "a clever idea.",
+      "words": [
+        {
+          "text": "a",
+          "start": 45.7747,
+          "end": 45.8147
+        },
+        {
+          "text": "clever",
+          "start": 45.8147,
+          "end": 46.2247
+        },
+        {
+          "text": "idea.",
+          "start": 46.2247,
+          "end": 46.6947
+        }
+      ]
+    },
+    {
+      "start": 47.2047,
+      "end": 48.2547,
+      "text": "What if thousands",
+      "words": [
+        {
+          "text": "What",
+          "start": 47.2047,
+          "end": 47.5147
+        },
+        {
+          "text": "if",
+          "start": 47.5147,
+          "end": 47.6747
+        },
+        {
+          "text": "thousands",
+          "start": 47.6747,
+          "end": 48.2547
+        }
+      ]
+    },
+    {
+      "start": 48.2547,
+      "end": 48.9647,
+      "text": "of people could",
+      "words": [
+        {
+          "text": "of",
+          "start": 48.2547,
+          "end": 48.3447
+        },
+        {
+          "text": "people",
+          "start": 48.3447,
+          "end": 48.8147
+        },
+        {
+          "text": "could",
+          "start": 48.8147,
+          "end": 48.9647
+        }
+      ]
+    },
+    {
+      "start": 48.9647,
+      "end": 49.6847,
+      "text": "invest money",
+      "words": [
+        {
+          "text": "invest",
+          "start": 48.9647,
+          "end": 49.3547
+        },
+        {
+          "text": "money",
+          "start": 49.3547,
+          "end": 49.6847
+        }
+      ]
+    },
+    {
+      "start": 49.6847,
+      "end": 50.2747,
+      "text": "into one",
+      "words": [
+        {
+          "text": "into",
+          "start": 49.6847,
+          "end": 49.8947
+        },
+        {
+          "text": "one",
+          "start": 49.8947,
+          "end": 50.2747
+        }
+      ]
+    },
+    {
+      "start": 50.2747,
+      "end": 51.2947,
+      "text": "giant company?",
+      "words": [
+        {
+          "text": "giant",
+          "start": 50.2747,
+          "end": 50.6047
+        },
+        {
+          "text": "company?",
+          "start": 50.6047,
+          "end": 51.2047
+        }
+      ]
+    },
+    {
+      "start": 51.5247,
+      "end": 52.6947,
+      "text": "That's exactly",
+      "words": [
+        {
+          "text": "That's",
+          "start": 51.5247,
+          "end": 51.9947
+        },
+        {
+          "text": "exactly",
+          "start": 51.9947,
+          "end": 52.6947
+        }
+      ]
+    },
+    {
+      "start": 52.6947,
+      "end": 53.5347,
+      "text": "what happened!",
+      "words": [
+        {
+          "text": "what",
+          "start": 52.6947,
+          "end": 52.8747
+        },
+        {
+          "text": "happened!",
+          "start": 52.8747,
+          "end": 53.4447
+        }
+      ]
+    },
+    {
+      "start": 53.7147,
+      "end": 54.4347,
+      "text": "The VOC",
+      "words": [
+        {
+          "text": "The",
+          "start": 53.7147,
+          "end": 53.8047
+        },
+        {
+          "text": "VOC",
+          "start": 53.8047,
+          "end": 54.4347
+        }
+      ]
+    },
+    {
+      "start": 54.4347,
+      "end": 55.0047,
+      "text": "raised money",
+      "words": [
+        {
+          "text": "raised",
+          "start": 54.4347,
+          "end": 54.7447
+        },
+        {
+          "text": "money",
+          "start": 54.7447,
+          "end": 55.0047
+        }
+      ]
+    },
+    {
+      "start": 55.0047,
+      "end": 55.9547,
+      "text": "from investors",
+      "words": [
+        {
+          "text": "from",
+          "start": 55.0047,
+          "end": 55.1847
+        },
+        {
+          "text": "investors",
+          "start": 55.1847,
+          "end": 55.8647
+        }
+      ]
+    },
+    {
+      "start": 56.0847,
+      "end": 56.5747,
+      "text": "and gave them",
+      "words": [
+        {
+          "text": "and",
+          "start": 56.0847,
+          "end": 56.2347
+        },
+        {
+          "text": "gave",
+          "start": 56.2347,
+          "end": 56.4447
+        },
+        {
+          "text": "them",
+          "start": 56.4447,
+          "end": 56.5747
+        }
+      ]
+    },
+    {
+      "start": 56.5747,
+      "end": 57.7247,
+      "text": "shares in return.",
+      "words": [
+        {
+          "text": "shares",
+          "start": 56.5747,
+          "end": 56.9847
+        },
+        {
+          "text": "in",
+          "start": 56.9847,
+          "end": 57.0747
+        },
+        {
+          "text": "return.",
+          "start": 57.0747,
+          "end": 57.6347
+        }
+      ]
+    },
+    {
+      "start": 57.9147,
+      "end": 58.6147,
+      "text": "And here's where",
+      "words": [
+        {
+          "text": "And",
+          "start": 57.9147,
+          "end": 58.0647
+        },
+        {
+          "text": "here's",
+          "start": 58.0647,
+          "end": 58.4847
+        },
+        {
+          "text": "where",
+          "start": 58.4847,
+          "end": 58.6147
+        }
+      ]
+    },
+    {
+      "start": 58.6147,
+      "end": 59.7347,
+      "text": "things get interesting\u2026",
+      "words": [
+        {
+          "text": "things",
+          "start": 58.6147,
+          "end": 58.9247
+        },
+        {
+          "text": "get",
+          "start": 58.9247,
+          "end": 59.0647
+        },
+        {
+          "text": "interesting\u2026",
+          "start": 59.0647,
+          "end": 59.6447
+        }
+      ]
+    },
+    {
+      "start": 60.0247,
+      "end": 60.3847,
+      "text": "You didn't",
+      "words": [
+        {
+          "text": "You",
+          "start": 60.0247,
+          "end": 60.1447
+        },
+        {
+          "text": "didn't",
+          "start": 60.1447,
+          "end": 60.3847
+        }
+      ]
+    },
+    {
+      "start": 60.3847,
+      "end": 60.7647,
+      "text": "need to",
+      "words": [
+        {
+          "text": "need",
+          "start": 60.3847,
+          "end": 60.5747
+        },
+        {
+          "text": "to",
+          "start": 60.5747,
+          "end": 60.6747
+        }
+      ]
+    },
+    {
+      "start": 60.7647,
+      "end": 61.5947,
+      "text": "own an entire",
+      "words": [
+        {
+          "text": "own",
+          "start": 60.7647,
+          "end": 61.0247
+        },
+        {
+          "text": "an",
+          "start": 61.0247,
+          "end": 61.1247
+        },
+        {
+          "text": "entire",
+          "start": 61.1247,
+          "end": 61.5947
+        }
+      ]
+    },
+    {
+      "start": 61.5947,
+      "end": 62.9447,
+      "text": "ship to participate.",
+      "words": [
+        {
+          "text": "ship",
+          "start": 61.5947,
+          "end": 61.9847
+        },
+        {
+          "text": "to",
+          "start": 61.9847,
+          "end": 62.0947
+        },
+        {
+          "text": "participate.",
+          "start": 62.0947,
+          "end": 62.8547
+        }
+      ]
+    },
+    {
+      "start": 63.1147,
+      "end": 63.7347,
+      "text": "You could buy",
+      "words": [
+        {
+          "text": "You",
+          "start": 63.1147,
+          "end": 63.3647
+        },
+        {
+          "text": "could",
+          "start": 63.3647,
+          "end": 63.5047
+        },
+        {
+          "text": "buy",
+          "start": 63.5047,
+          "end": 63.7347
+        }
+      ]
+    },
+    {
+      "start": 63.7347,
+      "end": 64.4747,
+      "text": "a small share",
+      "words": [
+        {
+          "text": "a",
+          "start": 63.7347,
+          "end": 63.7747
+        },
+        {
+          "text": "small",
+          "start": 63.7747,
+          "end": 64.1647
+        },
+        {
+          "text": "share",
+          "start": 64.1647,
+          "end": 64.4747
+        }
+      ]
+    },
+    {
+      "start": 64.4747,
+      "end": 65.3047,
+      "text": "of the company",
+      "words": [
+        {
+          "text": "of",
+          "start": 64.4747,
+          "end": 64.5747
+        },
+        {
+          "text": "the",
+          "start": 64.5747,
+          "end": 64.6447
+        },
+        {
+          "text": "company",
+          "start": 64.6447,
+          "end": 65.2147
+        }
+      ]
+    },
+    {
+      "start": 65.3147,
+      "end": 66.0047,
+      "text": "and potentially",
+      "words": [
+        {
+          "text": "and",
+          "start": 65.3147,
+          "end": 65.4747
+        },
+        {
+          "text": "potentially",
+          "start": 65.4747,
+          "end": 66.0047
+        }
+      ]
+    },
+    {
+      "start": 66.0047,
+      "end": 66.8147,
+      "text": "benefit from its",
+      "words": [
+        {
+          "text": "benefit",
+          "start": 66.0047,
+          "end": 66.4847
+        },
+        {
+          "text": "from",
+          "start": 66.4847,
+          "end": 66.6647
+        },
+        {
+          "text": "its",
+          "start": 66.6647,
+          "end": 66.8147
+        }
+      ]
+    },
+    {
+      "start": 66.8147,
+      "end": 67.7847,
+      "text": "future profits!",
+      "words": [
+        {
+          "text": "future",
+          "start": 66.8147,
+          "end": 67.1047
+        },
+        {
+          "text": "profits!",
+          "start": 67.1047,
+          "end": 67.6947
+        }
+      ]
+    },
+    {
+      "start": 67.9947,
+      "end": 68.3747,
+      "text": "And if you",
+      "words": [
+        {
+          "text": "And",
+          "start": 67.9947,
+          "end": 68.1447
+        },
+        {
+          "text": "if",
+          "start": 68.1447,
+          "end": 68.2547
+        },
+        {
+          "text": "you",
+          "start": 68.2547,
+          "end": 68.3747
+        }
+      ]
+    },
+    {
+      "start": 68.3747,
+      "end": 69.1347,
+      "text": "wanted to sell",
+      "words": [
+        {
+          "text": "wanted",
+          "start": 68.3747,
+          "end": 68.6947
+        },
+        {
+          "text": "to",
+          "start": 68.6947,
+          "end": 68.7847
+        },
+        {
+          "text": "sell",
+          "start": 68.7847,
+          "end": 69.1347
+        }
+      ]
+    },
+    {
+      "start": 69.1347,
+      "end": 69.7847,
+      "text": "your share,",
+      "words": [
+        {
+          "text": "your",
+          "start": 69.1347,
+          "end": 69.3247
+        },
+        {
+          "text": "share,",
+          "start": 69.3247,
+          "end": 69.6947
+        }
+      ]
+    },
+    {
+      "start": 70.0747,
+      "end": 70.3747,
+      "text": "you could",
+      "words": [
+        {
+          "text": "you",
+          "start": 70.0747,
+          "end": 70.2147
+        },
+        {
+          "text": "could",
+          "start": 70.2147,
+          "end": 70.3747
+        }
+      ]
+    },
+    {
+      "start": 70.3747,
+      "end": 71.1447,
+      "text": "do that too.",
+      "words": [
+        {
+          "text": "do",
+          "start": 70.3747,
+          "end": 70.5247
+        },
+        {
+          "text": "that",
+          "start": 70.5247,
+          "end": 70.7147
+        },
+        {
+          "text": "too.",
+          "start": 70.7147,
+          "end": 71.0547
+        }
+      ]
     },
     {
       "start": 71.4466,
-      "end": 72.7762,
-      "text": "This helped create"
+      "end": 72.5066,
+      "text": "This helped create",
+      "words": [
+        {
+          "text": "This",
+          "start": 71.4466,
+          "end": 71.7466
+        },
+        {
+          "text": "helped",
+          "start": 71.7466,
+          "end": 72.0766
+        },
+        {
+          "text": "create",
+          "start": 72.0766,
+          "end": 72.5066
+        }
+      ]
     },
     {
-      "start": 72.7762,
-      "end": 73.972,
-      "text": "an active market"
+      "start": 72.5066,
+      "end": 73.4866,
+      "text": "an active market",
+      "words": [
+        {
+          "text": "an",
+          "start": 72.5066,
+          "end": 72.6066
+        },
+        {
+          "text": "active",
+          "start": 72.6066,
+          "end": 73.0566
+        },
+        {
+          "text": "market",
+          "start": 73.0566,
+          "end": 73.4866
+        }
+      ]
     },
     {
-      "start": 73.972,
-      "end": 75.2893,
-      "text": "for company shares"
+      "start": 73.4866,
+      "end": 74.4366,
+      "text": "for company shares",
+      "words": [
+        {
+          "text": "for",
+          "start": 73.4866,
+          "end": 73.6066
+        },
+        {
+          "text": "company",
+          "start": 73.6066,
+          "end": 74.0266
+        },
+        {
+          "text": "shares",
+          "start": 74.0266,
+          "end": 74.4366
+        }
+      ]
     },
     {
-      "start": 75.2893,
-      "end": 76.1496,
-      "text": "in Amsterdam."
+      "start": 74.4366,
+      "end": 75.1966,
+      "text": "in Amsterdam.",
+      "words": [
+        {
+          "text": "in",
+          "start": 74.4366,
+          "end": 74.5066
+        },
+        {
+          "text": "Amsterdam.",
+          "start": 74.5066,
+          "end": 75.1066
+        }
+      ]
     },
     {
-      "start": 76.1496,
-      "end": 77.6098,
-      "text": "Suddenly, investing wasn't"
+      "start": 75.5666,
+      "end": 77.0866,
+      "text": "Suddenly, investing",
+      "words": [
+        {
+          "text": "Suddenly,",
+          "start": 75.5666,
+          "end": 76.2166
+        },
+        {
+          "text": "investing",
+          "start": 76.5366,
+          "end": 77.0866
+        }
+      ]
     },
     {
-      "start": 77.6098,
-      "end": 78.7976,
-      "text": "just about wealthy"
+      "start": 77.0866,
+      "end": 77.9166,
+      "text": "wasn't just about",
+      "words": [
+        {
+          "text": "wasn't",
+          "start": 77.0866,
+          "end": 77.4666
+        },
+        {
+          "text": "just",
+          "start": 77.4666,
+          "end": 77.7266
+        },
+        {
+          "text": "about",
+          "start": 77.7266,
+          "end": 77.9166
+        }
+      ]
     },
     {
-      "start": 78.7976,
-      "end": 80.2147,
-      "text": "merchants funding their"
+      "start": 77.9166,
+      "end": 78.8866,
+      "text": "wealthy merchants",
+      "words": [
+        {
+          "text": "wealthy",
+          "start": 77.9166,
+          "end": 78.3266
+        },
+        {
+          "text": "merchants",
+          "start": 78.3266,
+          "end": 78.8866
+        }
+      ]
     },
     {
-      "start": 80.2147,
-      "end": 80.8707,
-      "text": "own ships."
+      "start": 78.8866,
+      "end": 79.4666,
+      "text": "funding their",
+      "words": [
+        {
+          "text": "funding",
+          "start": 78.8866,
+          "end": 79.2866
+        },
+        {
+          "text": "their",
+          "start": 79.2866,
+          "end": 79.4666
+        }
+      ]
     },
     {
-      "start": 80.8707,
-      "end": 81.7275,
-      "text": "People could"
+      "start": 79.4666,
+      "end": 80.2766,
+      "text": "own ships.",
+      "words": [
+        {
+          "text": "own",
+          "start": 79.4666,
+          "end": 79.6166
+        },
+        {
+          "text": "ships.",
+          "start": 79.6166,
+          "end": 80.1866
+        }
+      ]
     },
     {
-      "start": 81.7275,
-      "end": 82.6544,
-      "text": "buy and sell"
+      "start": 80.5766,
+      "end": 81.1266,
+      "text": "People could",
+      "words": [
+        {
+          "text": "People",
+          "start": 80.5766,
+          "end": 80.9466
+        },
+        {
+          "text": "could",
+          "start": 80.9466,
+          "end": 81.1266
+        }
+      ]
     },
     {
-      "start": 82.6544,
-      "end": 83.6087,
-      "text": "ownership in a"
+      "start": 81.1266,
+      "end": 82.0566,
+      "text": "buy and sell",
+      "words": [
+        {
+          "text": "buy",
+          "start": 81.1266,
+          "end": 81.5066
+        },
+        {
+          "text": "and",
+          "start": 81.5066,
+          "end": 81.6766
+        },
+        {
+          "text": "sell",
+          "start": 81.6766,
+          "end": 82.0566
+        }
+      ]
     },
     {
-      "start": 83.6087,
-      "end": 84.6573,
-      "text": "massive business!"
+      "start": 82.0566,
+      "end": 82.6466,
+      "text": "ownership in a",
+      "words": [
+        {
+          "text": "ownership",
+          "start": 82.0566,
+          "end": 82.5066
+        },
+        {
+          "text": "in",
+          "start": 82.5066,
+          "end": 82.6066
+        },
+        {
+          "text": "a",
+          "start": 82.6066,
+          "end": 82.6466
+        }
+      ]
     },
     {
-      "start": 84.6573,
-      "end": 85.448,
-      "text": "The company"
+      "start": 82.6466,
+      "end": 83.8166,
+      "text": "massive business!",
+      "words": [
+        {
+          "text": "massive",
+          "start": 82.6466,
+          "end": 83.1266
+        },
+        {
+          "text": "business!",
+          "start": 83.1266,
+          "end": 83.7266
+        }
+      ]
     },
     {
-      "start": 85.448,
-      "end": 86.3674,
-      "text": "grew into an"
+      "start": 83.9666,
+      "end": 84.9166,
+      "text": "The company grew",
+      "words": [
+        {
+          "text": "The",
+          "start": 83.9666,
+          "end": 84.0866
+        },
+        {
+          "text": "company",
+          "start": 84.0866,
+          "end": 84.5466
+        },
+        {
+          "text": "grew",
+          "start": 84.5466,
+          "end": 84.9166
+        }
+      ]
     },
     {
-      "start": 86.3674,
-      "end": 88.0006,
-      "text": "enormous commercial empire,"
+      "start": 84.9166,
+      "end": 85.7966,
+      "text": "into an enormous",
+      "words": [
+        {
+          "text": "into",
+          "start": 84.9166,
+          "end": 85.1566
+        },
+        {
+          "text": "an",
+          "start": 85.1566,
+          "end": 85.2566
+        },
+        {
+          "text": "enormous",
+          "start": 85.2566,
+          "end": 85.7966
+        }
+      ]
     },
     {
-      "start": 88.0006,
-      "end": 89.245,
-      "text": "trading spices and"
+      "start": 85.7966,
+      "end": 86.9866,
+      "text": "commercial empire,",
+      "words": [
+        {
+          "text": "commercial",
+          "start": 85.7966,
+          "end": 86.3266
+        },
+        {
+          "text": "empire,",
+          "start": 86.3266,
+          "end": 86.8966
+        }
+      ]
     },
     {
-      "start": 89.245,
-      "end": 90.5048,
-      "text": "other goods across"
+      "start": 87.1266,
+      "end": 88.1366,
+      "text": "trading spices",
+      "words": [
+        {
+          "text": "trading",
+          "start": 87.1266,
+          "end": 87.5066
+        },
+        {
+          "text": "spices",
+          "start": 87.5066,
+          "end": 88.1366
+        }
+      ]
     },
     {
-      "start": 90.5048,
-      "end": 91.197,
-      "text": "the world."
+      "start": 88.1366,
+      "end": 88.9566,
+      "text": "and other goods",
+      "words": [
+        {
+          "text": "and",
+          "start": 88.1366,
+          "end": 88.2866
+        },
+        {
+          "text": "other",
+          "start": 88.2866,
+          "end": 88.5466
+        },
+        {
+          "text": "goods",
+          "start": 88.5466,
+          "end": 88.9566
+        }
+      ]
     },
     {
-      "start": 91.197,
-      "end": 92.1784,
-      "text": "But there was"
+      "start": 88.9566,
+      "end": 90.0366,
+      "text": "across the world.",
+      "words": [
+        {
+          "text": "across",
+          "start": 88.9566,
+          "end": 89.3966
+        },
+        {
+          "text": "the",
+          "start": 89.3966,
+          "end": 89.4666
+        },
+        {
+          "text": "world.",
+          "start": 89.4666,
+          "end": 89.9466
+        }
+      ]
     },
     {
-      "start": 92.1784,
-      "end": 93.1223,
-      "text": "a darker side."
+      "start": 90.2866,
+      "end": 91.0166,
+      "text": "But there was",
+      "words": [
+        {
+          "text": "But",
+          "start": 90.2866,
+          "end": 90.4866
+        },
+        {
+          "text": "there",
+          "start": 90.4866,
+          "end": 90.6266
+        },
+        {
+          "text": "was",
+          "start": 90.6266,
+          "end": 91.0166
+        }
+      ]
     },
     {
-      "start": 93.1223,
-      "end": 93.7006,
-      "text": "The VOC"
+      "start": 91.0166,
+      "end": 92.2466,
+      "text": "a darker side.",
+      "words": [
+        {
+          "text": "a",
+          "start": 91.0166,
+          "end": 91.1066
+        },
+        {
+          "text": "darker",
+          "start": 91.1066,
+          "end": 91.6166
+        },
+        {
+          "text": "side.",
+          "start": 91.6166,
+          "end": 92.1566
+        }
+      ]
     },
     {
-      "start": 93.7006,
-      "end": 94.9449,
-      "text": "also used military"
+      "start": 92.3866,
+      "end": 93.1466,
+      "text": "The VOC",
+      "words": [
+        {
+          "text": "The",
+          "start": 92.3866,
+          "end": 92.4966
+        },
+        {
+          "text": "VOC",
+          "start": 92.4966,
+          "end": 93.1466
+        }
+      ]
     },
     {
-      "start": 94.9449,
-      "end": 96.6531,
-      "text": "force, controlled territories"
+      "start": 93.1466,
+      "end": 93.8266,
+      "text": "also used",
+      "words": [
+        {
+          "text": "also",
+          "start": 93.1466,
+          "end": 93.5366
+        },
+        {
+          "text": "used",
+          "start": 93.5366,
+          "end": 93.8266
+        }
+      ]
     },
     {
-      "start": 96.6531,
-      "end": 97.9866,
-      "text": "and exploited people"
+      "start": 93.8266,
+      "end": 94.9566,
+      "text": "military force,",
+      "words": [
+        {
+          "text": "military",
+          "start": 93.8266,
+          "end": 94.2566
+        },
+        {
+          "text": "force,",
+          "start": 94.2566,
+          "end": 94.8666
+        }
+      ]
     },
     {
-      "start": 97.9866,
-      "end": 98.9994,
-      "text": "to protect its"
+      "start": 95.0866,
+      "end": 96.4666,
+      "text": "controlled territories",
+      "words": [
+        {
+          "text": "controlled",
+          "start": 95.0866,
+          "end": 95.6266
+        },
+        {
+          "text": "territories",
+          "start": 95.6266,
+          "end": 96.3766
+        }
+      ]
     },
     {
-      "start": 98.9994,
-      "end": 100.2224,
-      "text": "commercial interests."
+      "start": 96.5666,
+      "end": 97.3266,
+      "text": "and exploited",
+      "words": [
+        {
+          "text": "and",
+          "start": 96.5666,
+          "end": 96.7266
+        },
+        {
+          "text": "exploited",
+          "start": 96.7266,
+          "end": 97.3266
+        }
+      ]
     },
     {
-      "start": 100.2224,
-      "end": 100.7932,
-      "text": "So this"
+      "start": 97.3266,
+      "end": 98.3266,
+      "text": "people to protect",
+      "words": [
+        {
+          "text": "people",
+          "start": 97.3266,
+          "end": 97.7466
+        },
+        {
+          "text": "to",
+          "start": 97.7466,
+          "end": 97.8566
+        },
+        {
+          "text": "protect",
+          "start": 97.8566,
+          "end": 98.3266
+        }
+      ]
     },
     {
-      "start": 100.7932,
-      "end": 101.7915,
-      "text": "wasn't simply a"
+      "start": 98.3266,
+      "end": 99.5666,
+      "text": "its commercial interests.",
+      "words": [
+        {
+          "text": "its",
+          "start": 98.3266,
+          "end": 98.4366
+        },
+        {
+          "text": "commercial",
+          "start": 98.4366,
+          "end": 98.8566
+        },
+        {
+          "text": "interests.",
+          "start": 98.8566,
+          "end": 99.4766
+        }
+      ]
     },
     {
-      "start": 101.7915,
-      "end": 102.8704,
-      "text": "story of clever"
+      "start": 99.7266,
+      "end": 100.2866,
+      "text": "So this",
+      "words": [
+        {
+          "text": "So",
+          "start": 99.7266,
+          "end": 100.0166
+        },
+        {
+          "text": "this",
+          "start": 100.0166,
+          "end": 100.2866
+        }
+      ]
     },
     {
-      "start": 102.8704,
-      "end": 104.0499,
-      "text": "business innovation."
+      "start": 100.2866,
+      "end": 101.1866,
+      "text": "wasn't simply a",
+      "words": [
+        {
+          "text": "wasn't",
+          "start": 100.2866,
+          "end": 100.6966
+        },
+        {
+          "text": "simply",
+          "start": 100.6966,
+          "end": 101.1366
+        },
+        {
+          "text": "a",
+          "start": 101.1366,
+          "end": 101.1866
+        }
+      ]
     },
     {
-      "start": 104.0499,
-      "end": 104.5612,
-      "text": "It was"
+      "start": 101.1866,
+      "end": 102.1266,
+      "text": "story of clever",
+      "words": [
+        {
+          "text": "story",
+          "start": 101.1866,
+          "end": 101.6466
+        },
+        {
+          "text": "of",
+          "start": 101.6466,
+          "end": 101.7366
+        },
+        {
+          "text": "clever",
+          "start": 101.7366,
+          "end": 102.1266
+        }
+      ]
     },
     {
-      "start": 104.5612,
-      "end": 105.4544,
-      "text": "also a story"
+      "start": 102.1266,
+      "end": 103.3466,
+      "text": "business innovation.",
+      "words": [
+        {
+          "text": "business",
+          "start": 102.1266,
+          "end": 102.5866
+        },
+        {
+          "text": "innovation.",
+          "start": 102.5866,
+          "end": 103.2566
+        }
+      ]
     },
     {
-      "start": 105.4544,
-      "end": 106.3688,
-      "text": "of how trade,"
+      "start": 103.6266,
+      "end": 104.2366,
+      "text": "It was also",
+      "words": [
+        {
+          "text": "It",
+          "start": 103.6266,
+          "end": 103.7266
+        },
+        {
+          "text": "was",
+          "start": 103.7266,
+          "end": 103.8866
+        },
+        {
+          "text": "also",
+          "start": 103.8866,
+          "end": 104.2366
+        }
+      ]
     },
     {
-      "start": 106.3688,
-      "end": 107.464,
-      "text": "money and power"
+      "start": 104.2366,
+      "end": 104.8166,
+      "text": "a story of",
+      "words": [
+        {
+          "text": "a",
+          "start": 104.2366,
+          "end": 104.2766
+        },
+        {
+          "text": "story",
+          "start": 104.2766,
+          "end": 104.7566
+        },
+        {
+          "text": "of",
+          "start": 104.7566,
+          "end": 104.8166
+        }
+      ]
     },
     {
-      "start": 107.464,
-      "end": 108.5083,
-      "text": "became connected."
+      "start": 104.8166,
+      "end": 105.7466,
+      "text": "how trade,",
+      "words": [
+        {
+          "text": "how",
+          "start": 104.8166,
+          "end": 105.0266
+        },
+        {
+          "text": "trade,",
+          "start": 105.0266,
+          "end": 105.6566
+        }
+      ]
     },
     {
-      "start": 109.1872,
-      "end": 110.0576,
-      "text": "And here's the"
+      "start": 105.8766,
+      "end": 106.8566,
+      "text": "money and",
+      "words": [
+        {
+          "text": "money",
+          "start": 105.8766,
+          "end": 106.3766
+        },
+        {
+          "text": "and",
+          "start": 106.5766,
+          "end": 106.8566
+        }
+      ]
     },
     {
-      "start": 110.0576,
-      "end": 110.9635,
-      "text": "fascinating part\u2026"
+      "start": 106.8566,
+      "end": 108.6566,
+      "text": "power became connected.",
+      "words": [
+        {
+          "text": "power",
+          "start": 106.8566,
+          "end": 107.5566
+        },
+        {
+          "text": "became",
+          "start": 107.5566,
+          "end": 107.9366
+        },
+        {
+          "text": "connected.",
+          "start": 107.9366,
+          "end": 108.5666
+        }
+      ]
     },
     {
-      "start": 110.9635,
-      "end": 111.6519,
-      "text": "More than"
+      "start": 109.1427,
+      "end": 109.9527,
+      "text": "And here's",
+      "words": [
+        {
+          "text": "And",
+          "start": 109.1427,
+          "end": 109.5527
+        },
+        {
+          "text": "here's",
+          "start": 109.5527,
+          "end": 109.9527
+        }
+      ]
     },
     {
-      "start": 111.6519,
-      "end": 112.7332,
-      "text": "400 years later,"
+      "start": 109.9527,
+      "end": 111.0927,
+      "text": "the fascinating part\u2026",
+      "words": [
+        {
+          "text": "the",
+          "start": 109.9527,
+          "end": 110.0327
+        },
+        {
+          "text": "fascinating",
+          "start": 110.0327,
+          "end": 110.6427
+        },
+        {
+          "text": "part\u2026",
+          "start": 110.6427,
+          "end": 111.0027
+        }
+      ]
     },
     {
-      "start": 112.7332,
-      "end": 113.6483,
-      "text": "when you buy"
+      "start": 111.4227,
+      "end": 112.6027,
+      "text": "More than 400",
+      "words": [
+        {
+          "text": "More",
+          "start": 111.4227,
+          "end": 111.7227
+        },
+        {
+          "text": "than",
+          "start": 111.7227,
+          "end": 111.9127
+        },
+        {
+          "text": "400",
+          "start": 111.9127,
+          "end": 112.6027
+        }
+      ]
     },
     {
-      "start": 113.6483,
-      "end": 114.4555,
-      "text": "shares in a"
+      "start": 112.6027,
+      "end": 113.4527,
+      "text": "years later,",
+      "words": [
+        {
+          "text": "years",
+          "start": 112.6027,
+          "end": 112.8127
+        },
+        {
+          "text": "later,",
+          "start": 112.8127,
+          "end": 113.3627
+        }
+      ]
     },
     {
-      "start": 114.4555,
-      "end": 115.5856,
-      "text": "company through a"
+      "start": 113.7127,
+      "end": 114.2727,
+      "text": "when you buy",
+      "words": [
+        {
+          "text": "when",
+          "start": 113.7127,
+          "end": 113.8927
+        },
+        {
+          "text": "you",
+          "start": 113.8927,
+          "end": 114.0427
+        },
+        {
+          "text": "buy",
+          "start": 114.0427,
+          "end": 114.2727
+        }
+      ]
     },
     {
-      "start": 115.5856,
-      "end": 116.4315,
-      "text": "stock market\u2026"
+      "start": 114.2727,
+      "end": 114.8427,
+      "text": "shares in a",
+      "words": [
+        {
+          "text": "shares",
+          "start": 114.2727,
+          "end": 114.7127
+        },
+        {
+          "text": "in",
+          "start": 114.7127,
+          "end": 114.7927
+        },
+        {
+          "text": "a",
+          "start": 114.7927,
+          "end": 114.8427
+        }
+      ]
     },
     {
-      "start": 116.4315,
-      "end": 117.9177,
-      "text": "You're participating in"
+      "start": 114.8427,
+      "end": 115.6127,
+      "text": "company through a",
+      "words": [
+        {
+          "text": "company",
+          "start": 114.8427,
+          "end": 115.3327
+        },
+        {
+          "text": "through",
+          "start": 115.3327,
+          "end": 115.5727
+        },
+        {
+          "text": "a",
+          "start": 115.5727,
+          "end": 115.6127
+        }
+      ]
     },
     {
-      "start": 117.9177,
-      "end": 119.1993,
-      "text": "a financial system"
+      "start": 115.6127,
+      "end": 116.5627,
+      "text": "stock market\u2026",
+      "words": [
+        {
+          "text": "stock",
+          "start": 115.6127,
+          "end": 115.9827
+        },
+        {
+          "text": "market\u2026",
+          "start": 115.9827,
+          "end": 116.4727
+        }
+      ]
     },
     {
-      "start": 119.1993,
-      "end": 120.6498,
-      "text": "that early companies"
+      "start": 117.2827,
+      "end": 118.3927,
+      "text": "You're participating",
+      "words": [
+        {
+          "text": "You're",
+          "start": 117.2827,
+          "end": 117.4927
+        },
+        {
+          "text": "participating",
+          "start": 117.4927,
+          "end": 118.3927
+        }
+      ]
     },
     {
-      "start": 120.6498,
-      "end": 121.6515,
-      "text": "like the VOC"
+      "start": 118.3927,
+      "end": 119.1627,
+      "text": "in a financial",
+      "words": [
+        {
+          "text": "in",
+          "start": 118.3927,
+          "end": 118.5127
+        },
+        {
+          "text": "a",
+          "start": 118.5127,
+          "end": 118.5527
+        },
+        {
+          "text": "financial",
+          "start": 118.5527,
+          "end": 119.1627
+        }
+      ]
     },
     {
-      "start": 121.6515,
-      "end": 122.5774,
-      "text": "helped shape."
+      "start": 119.1627,
+      "end": 119.9227,
+      "text": "system that",
+      "words": [
+        {
+          "text": "system",
+          "start": 119.1627,
+          "end": 119.7027
+        },
+        {
+          "text": "that",
+          "start": 119.7027,
+          "end": 119.9227
+        }
+      ]
     },
     {
-      "start": 122.5774,
-      "end": 123.5824,
-      "text": "The next time"
+      "start": 119.9227,
+      "end": 120.9827,
+      "text": "early companies like",
+      "words": [
+        {
+          "text": "early",
+          "start": 119.9227,
+          "end": 120.2327
+        },
+        {
+          "text": "companies",
+          "start": 120.2327,
+          "end": 120.7727
+        },
+        {
+          "text": "like",
+          "start": 120.7727,
+          "end": 120.9827
+        }
+      ]
     },
     {
-      "start": 123.5824,
-      "end": 124.3158,
-      "text": "you buy a"
+      "start": 120.9827,
+      "end": 121.8127,
+      "text": "the VOC",
+      "words": [
+        {
+          "text": "the",
+          "start": 120.9827,
+          "end": 121.0727
+        },
+        {
+          "text": "VOC",
+          "start": 121.0727,
+          "end": 121.8127
+        }
+      ]
     },
     {
-      "start": 124.3158,
-      "end": 125.2838,
-      "text": "stock, remember\u2026"
+      "start": 121.8127,
+      "end": 122.6827,
+      "text": "helped shape.",
+      "words": [
+        {
+          "text": "helped",
+          "start": 121.8127,
+          "end": 122.1527
+        },
+        {
+          "text": "shape.",
+          "start": 122.1527,
+          "end": 122.5927
+        }
+      ]
     },
     {
-      "start": 125.2838,
-      "end": 126.0744,
-      "text": "the idea of"
+      "start": 122.8727,
+      "end": 123.5527,
+      "text": "The next time",
+      "words": [
+        {
+          "text": "The",
+          "start": 122.8727,
+          "end": 123.0827
+        },
+        {
+          "text": "next",
+          "start": 123.0827,
+          "end": 123.3227
+        },
+        {
+          "text": "time",
+          "start": 123.3227,
+          "end": 123.5527
+        }
+      ]
     },
     {
-      "start": 126.0744,
-      "end": 126.9422,
-      "text": "owning a tiny"
+      "start": 123.5527,
+      "end": 123.9427,
+      "text": "you buy a",
+      "words": [
+        {
+          "text": "you",
+          "start": 123.5527,
+          "end": 123.6927
+        },
+        {
+          "text": "buy",
+          "start": 123.6927,
+          "end": 123.9127
+        },
+        {
+          "text": "a",
+          "start": 123.9127,
+          "end": 123.9427
+        }
+      ]
     },
     {
-      "start": 126.9422,
-      "end": 127.6471,
-      "text": "piece of a"
+      "start": 123.9427,
+      "end": 125.4227,
+      "text": "stock, remember\u2026",
+      "words": [
+        {
+          "text": "stock,",
+          "start": 123.9427,
+          "end": 124.4827
+        },
+        {
+          "text": "remember\u2026",
+          "start": 124.7427,
+          "end": 125.3327
+        }
+      ]
     },
     {
-      "start": 127.6471,
-      "end": 128.7446,
-      "text": "giant company has"
+      "start": 125.7327,
+      "end": 126.5227,
+      "text": "the idea of",
+      "words": [
+        {
+          "text": "the",
+          "start": 125.7327,
+          "end": 125.8927
+        },
+        {
+          "text": "idea",
+          "start": 125.8927,
+          "end": 126.3727
+        },
+        {
+          "text": "of",
+          "start": 126.3727,
+          "end": 126.5227
+        }
+      ]
     },
     {
-      "start": 128.7446,
-      "end": 129.9173,
-      "text": "a history stretching"
+      "start": 126.5227,
+      "end": 127.4227,
+      "text": "owning a tiny",
+      "words": [
+        {
+          "text": "owning",
+          "start": 126.5227,
+          "end": 126.8727
+        },
+        {
+          "text": "a",
+          "start": 126.8727,
+          "end": 126.9327
+        },
+        {
+          "text": "tiny",
+          "start": 126.9327,
+          "end": 127.4227
+        }
+      ]
     },
     {
-      "start": 129.9173,
-      "end": 130.7807,
-      "text": "back centuries!"
+      "start": 127.4227,
+      "end": 127.9227,
+      "text": "piece of a",
+      "words": [
+        {
+          "text": "piece",
+          "start": 127.4227,
+          "end": 127.7727
+        },
+        {
+          "text": "of",
+          "start": 127.7727,
+          "end": 127.8627
+        },
+        {
+          "text": "a",
+          "start": 127.8627,
+          "end": 127.9227
+        }
+      ]
+    },
+    {
+      "start": 127.9227,
+      "end": 128.9227,
+      "text": "giant company has",
+      "words": [
+        {
+          "text": "giant",
+          "start": 127.9227,
+          "end": 128.2527
+        },
+        {
+          "text": "company",
+          "start": 128.2527,
+          "end": 128.6727
+        },
+        {
+          "text": "has",
+          "start": 128.6727,
+          "end": 128.9227
+        }
+      ]
+    },
+    {
+      "start": 128.9227,
+      "end": 130.0027,
+      "text": "a history stretching",
+      "words": [
+        {
+          "text": "a",
+          "start": 128.9227,
+          "end": 128.9627
+        },
+        {
+          "text": "history",
+          "start": 128.9627,
+          "end": 129.5227
+        },
+        {
+          "text": "stretching",
+          "start": 129.5227,
+          "end": 130.0027
+        }
+      ]
+    },
+    {
+      "start": 130.0027,
+      "end": 130.8227,
+      "text": "back centuries!",
+      "words": [
+        {
+          "text": "back",
+          "start": 130.0027,
+          "end": 130.1827
+        },
+        {
+          "text": "centuries!",
+          "start": 130.1827,
+          "end": 130.8227
+        }
+      ]
     }
   ],
-  "timingMethod": "Measured take lengths and nearby silence-boundary sentence estimates; proportional word groups. Not forced word alignment."
+  "timingMethod": "Transcript-constrained PocketSphinx 5.1.1 acoustic word alignment at 100Hz on original WAVs; explicit 1600s/1602/400/part-owner normalizations. Captions and visual beats use these measured word spans. Model-based, not an assertion of error-free phonetic boundaries.",
+  "words": [
+    {
+      "text": "What",
+      "phrase": 0,
+      "phraseWord": 0,
+      "start": 0.14,
+      "end": 0.39,
+      "spoken": [
+        "what"
+      ]
+    },
+    {
+      "text": "if",
+      "phrase": 0,
+      "phraseWord": 1,
+      "start": 0.39,
+      "end": 0.51,
+      "spoken": [
+        "if"
+      ]
+    },
+    {
+      "text": "you",
+      "phrase": 0,
+      "phraseWord": 2,
+      "start": 0.51,
+      "end": 0.63,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 0,
+      "phraseWord": 3,
+      "start": 0.63,
+      "end": 0.77,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "buy",
+      "phrase": 0,
+      "phraseWord": 4,
+      "start": 0.77,
+      "end": 1.11,
+      "spoken": [
+        "buy"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 0,
+      "phraseWord": 5,
+      "start": 1.11,
+      "end": 1.17,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "tiny",
+      "phrase": 0,
+      "phraseWord": 6,
+      "start": 1.17,
+      "end": 1.62,
+      "spoken": [
+        "tiny"
+      ]
+    },
+    {
+      "text": "piece",
+      "phrase": 0,
+      "phraseWord": 7,
+      "start": 1.62,
+      "end": 1.93,
+      "spoken": [
+        "piece"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 0,
+      "phraseWord": 8,
+      "start": 1.93,
+      "end": 2.01,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 0,
+      "phraseWord": 9,
+      "start": 2.01,
+      "end": 2.06,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "company\u2026",
+      "phrase": 0,
+      "phraseWord": 10,
+      "start": 2.06,
+      "end": 2.6,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 1,
+      "phraseWord": 0,
+      "start": 3.4,
+      "end": 3.55,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "become",
+      "phrase": 1,
+      "phraseWord": 1,
+      "start": 3.55,
+      "end": 3.83,
+      "spoken": [
+        "become"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 1,
+      "phraseWord": 2,
+      "start": 3.83,
+      "end": 3.87,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "part-owner",
+      "phrase": 1,
+      "phraseWord": 3,
+      "start": 3.87,
+      "end": 4.54,
+      "spoken": [
+        "part",
+        "owner"
+      ]
+    },
+    {
+      "text": "without",
+      "phrase": 1,
+      "phraseWord": 4,
+      "start": 4.54,
+      "end": 4.92,
+      "spoken": [
+        "without"
+      ]
+    },
+    {
+      "text": "ever",
+      "phrase": 1,
+      "phraseWord": 5,
+      "start": 4.92,
+      "end": 5.08,
+      "spoken": [
+        "ever"
+      ]
+    },
+    {
+      "text": "working",
+      "phrase": 1,
+      "phraseWord": 6,
+      "start": 5.08,
+      "end": 5.51,
+      "spoken": [
+        "working"
+      ]
+    },
+    {
+      "text": "there?",
+      "phrase": 1,
+      "phraseWord": 7,
+      "start": 5.51,
+      "end": 5.77,
+      "spoken": [
+        "there"
+      ]
+    },
+    {
+      "text": "Sounds",
+      "phrase": 2,
+      "phraseWord": 0,
+      "start": 6.67,
+      "end": 7.01,
+      "spoken": [
+        "sounds"
+      ]
+    },
+    {
+      "text": "normal",
+      "phrase": 2,
+      "phraseWord": 1,
+      "start": 7.01,
+      "end": 7.27,
+      "spoken": [
+        "normal"
+      ]
+    },
+    {
+      "text": "today,",
+      "phrase": 2,
+      "phraseWord": 2,
+      "start": 7.27,
+      "end": 7.64,
+      "spoken": [
+        "today"
+      ]
+    },
+    {
+      "text": "right?",
+      "phrase": 2,
+      "phraseWord": 3,
+      "start": 7.64,
+      "end": 8.02,
+      "spoken": [
+        "right"
+      ]
+    },
+    {
+      "text": "But",
+      "phrase": 3,
+      "phraseWord": 0,
+      "start": 8.83,
+      "end": 8.97,
+      "spoken": [
+        "but"
+      ]
+    },
+    {
+      "text": "back",
+      "phrase": 3,
+      "phraseWord": 1,
+      "start": 8.97,
+      "end": 9.21,
+      "spoken": [
+        "back"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 3,
+      "phraseWord": 2,
+      "start": 9.21,
+      "end": 9.28,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 3,
+      "phraseWord": 3,
+      "start": 9.28,
+      "end": 9.35,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "1600s,",
+      "phrase": 3,
+      "phraseWord": 4,
+      "start": 9.35,
+      "end": 10.39,
+      "spoken": [
+        "sixteen",
+        "hundreds"
+      ]
+    },
+    {
+      "text": "this",
+      "phrase": 3,
+      "phraseWord": 5,
+      "start": 10.65,
+      "end": 10.88,
+      "spoken": [
+        "this"
+      ]
+    },
+    {
+      "text": "idea",
+      "phrase": 3,
+      "phraseWord": 6,
+      "start": 10.88,
+      "end": 11.29,
+      "spoken": [
+        "idea"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 3,
+      "phraseWord": 7,
+      "start": 11.29,
+      "end": 11.48,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "revolutionary!",
+      "phrase": 3,
+      "phraseWord": 8,
+      "start": 11.48,
+      "end": 12.31,
+      "spoken": [
+        "revolutionary"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 4,
+      "phraseWord": 0,
+      "start": 12.66,
+      "end": 12.83,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "one",
+      "phrase": 4,
+      "phraseWord": 1,
+      "start": 12.83,
+      "end": 13.1,
+      "spoken": [
+        "one"
+      ]
+    },
+    {
+      "text": "company",
+      "phrase": 4,
+      "phraseWord": 2,
+      "start": 13.1,
+      "end": 13.53,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "helped",
+      "phrase": 4,
+      "phraseWord": 3,
+      "start": 13.53,
+      "end": 13.91,
+      "spoken": [
+        "helped"
+      ]
+    },
+    {
+      "text": "change",
+      "phrase": 4,
+      "phraseWord": 4,
+      "start": 13.91,
+      "end": 14.3,
+      "spoken": [
+        "change"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 4,
+      "phraseWord": 5,
+      "start": 14.3,
+      "end": 14.38,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "way",
+      "phrase": 4,
+      "phraseWord": 6,
+      "start": 14.38,
+      "end": 14.67,
+      "spoken": [
+        "way"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 4,
+      "phraseWord": 7,
+      "start": 14.67,
+      "end": 14.8,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "entire",
+      "phrase": 4,
+      "phraseWord": 8,
+      "start": 14.8,
+      "end": 15.34,
+      "spoken": [
+        "entire"
+      ]
+    },
+    {
+      "text": "world",
+      "phrase": 4,
+      "phraseWord": 9,
+      "start": 15.34,
+      "end": 15.84,
+      "spoken": [
+        "world"
+      ]
+    },
+    {
+      "text": "does",
+      "phrase": 4,
+      "phraseWord": 10,
+      "start": 15.84,
+      "end": 16.05,
+      "spoken": [
+        "does"
+      ]
+    },
+    {
+      "text": "business.",
+      "phrase": 4,
+      "phraseWord": 11,
+      "start": 16.05,
+      "end": 16.63,
+      "spoken": [
+        "business"
+      ]
+    },
+    {
+      "text": "Meet",
+      "phrase": 5,
+      "phraseWord": 0,
+      "start": 16.95,
+      "end": 17.22,
+      "spoken": [
+        "meet"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 5,
+      "phraseWord": 1,
+      "start": 17.22,
+      "end": 17.32,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "Dutch",
+      "phrase": 5,
+      "phraseWord": 2,
+      "start": 17.32,
+      "end": 17.73,
+      "spoken": [
+        "dutch"
+      ]
+    },
+    {
+      "text": "East",
+      "phrase": 5,
+      "phraseWord": 3,
+      "start": 17.73,
+      "end": 18.05,
+      "spoken": [
+        "east"
+      ]
+    },
+    {
+      "text": "India",
+      "phrase": 5,
+      "phraseWord": 4,
+      "start": 18.05,
+      "end": 18.41,
+      "spoken": [
+        "india"
+      ]
+    },
+    {
+      "text": "Company,",
+      "phrase": 5,
+      "phraseWord": 5,
+      "start": 18.41,
+      "end": 18.99,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "also",
+      "phrase": 5,
+      "phraseWord": 6,
+      "start": 19.29,
+      "end": 19.6,
+      "spoken": [
+        "also"
+      ]
+    },
+    {
+      "text": "known",
+      "phrase": 5,
+      "phraseWord": 7,
+      "start": 19.6,
+      "end": 19.95,
+      "spoken": [
+        "known"
+      ]
+    },
+    {
+      "text": "as",
+      "phrase": 5,
+      "phraseWord": 8,
+      "start": 19.95,
+      "end": 20.06,
+      "spoken": [
+        "as"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 5,
+      "phraseWord": 9,
+      "start": 20.06,
+      "end": 20.14,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "VOC.",
+      "phrase": 5,
+      "phraseWord": 10,
+      "start": 20.14,
+      "end": 20.94,
+      "spoken": [
+        "voc"
+      ]
+    },
+    {
+      "text": "Back",
+      "phrase": 6,
+      "phraseWord": 0,
+      "start": 21.3,
+      "end": 21.58,
+      "spoken": [
+        "back"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 6,
+      "phraseWord": 1,
+      "start": 21.58,
+      "end": 21.71,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "1602,",
+      "phrase": 6,
+      "phraseWord": 2,
+      "start": 21.71,
+      "end": 23.07,
+      "spoken": [
+        "sixteen",
+        "oh",
+        "two"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 6,
+      "phraseWord": 3,
+      "start": 23.19,
+      "end": 23.3,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "Netherlands",
+      "phrase": 6,
+      "phraseWord": 4,
+      "start": 23.3,
+      "end": 23.82,
+      "spoken": [
+        "netherlands"
+      ]
+    },
+    {
+      "text": "wanted",
+      "phrase": 6,
+      "phraseWord": 5,
+      "start": 23.82,
+      "end": 24.14,
+      "spoken": [
+        "wanted"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 6,
+      "phraseWord": 6,
+      "start": 24.14,
+      "end": 24.22,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "dominate",
+      "phrase": 6,
+      "phraseWord": 7,
+      "start": 24.22,
+      "end": 24.7,
+      "spoken": [
+        "dominate"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 6,
+      "phraseWord": 8,
+      "start": 24.7,
+      "end": 24.83,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "incredibly",
+      "phrase": 6,
+      "phraseWord": 9,
+      "start": 24.83,
+      "end": 25.4,
+      "spoken": [
+        "incredibly"
+      ]
+    },
+    {
+      "text": "profitable",
+      "phrase": 6,
+      "phraseWord": 10,
+      "start": 25.4,
+      "end": 25.95,
+      "spoken": [
+        "profitable"
+      ]
+    },
+    {
+      "text": "spice",
+      "phrase": 6,
+      "phraseWord": 11,
+      "start": 25.95,
+      "end": 26.34,
+      "spoken": [
+        "spice"
+      ]
+    },
+    {
+      "text": "trade.",
+      "phrase": 6,
+      "phraseWord": 12,
+      "start": 26.34,
+      "end": 26.76,
+      "spoken": [
+        "trade"
+      ]
+    },
+    {
+      "text": "But",
+      "phrase": 7,
+      "phraseWord": 0,
+      "start": 27.01,
+      "end": 27.15,
+      "spoken": [
+        "but"
+      ]
+    },
+    {
+      "text": "sending",
+      "phrase": 7,
+      "phraseWord": 1,
+      "start": 27.15,
+      "end": 27.51,
+      "spoken": [
+        "sending"
+      ]
+    },
+    {
+      "text": "ships",
+      "phrase": 7,
+      "phraseWord": 2,
+      "start": 27.51,
+      "end": 27.93,
+      "spoken": [
+        "ships"
+      ]
+    },
+    {
+      "text": "across",
+      "phrase": 7,
+      "phraseWord": 3,
+      "start": 27.93,
+      "end": 28.24,
+      "spoken": [
+        "across"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 7,
+      "phraseWord": 4,
+      "start": 28.24,
+      "end": 28.33,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "world",
+      "phrase": 7,
+      "phraseWord": 5,
+      "start": 28.33,
+      "end": 28.72,
+      "spoken": [
+        "world"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 7,
+      "phraseWord": 6,
+      "start": 28.72,
+      "end": 28.92,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "ridiculously",
+      "phrase": 7,
+      "phraseWord": 7,
+      "start": 28.92,
+      "end": 29.66,
+      "spoken": [
+        "ridiculously"
+      ]
+    },
+    {
+      "text": "expensive!",
+      "phrase": 7,
+      "phraseWord": 8,
+      "start": 29.66,
+      "end": 30.35,
+      "spoken": [
+        "expensive"
+      ]
+    },
+    {
+      "text": "Ships",
+      "phrase": 8,
+      "phraseWord": 0,
+      "start": 30.58,
+      "end": 30.91,
+      "spoken": [
+        "ships"
+      ]
+    },
+    {
+      "text": "needed",
+      "phrase": 8,
+      "phraseWord": 1,
+      "start": 30.91,
+      "end": 31.18,
+      "spoken": [
+        "needed"
+      ]
+    },
+    {
+      "text": "crews,",
+      "phrase": 8,
+      "phraseWord": 2,
+      "start": 31.18,
+      "end": 31.75,
+      "spoken": [
+        "crews"
+      ]
+    },
+    {
+      "text": "supplies,",
+      "phrase": 8,
+      "phraseWord": 3,
+      "start": 31.87,
+      "end": 32.63,
+      "spoken": [
+        "supplies"
+      ]
+    },
+    {
+      "text": "weapons",
+      "phrase": 8,
+      "phraseWord": 4,
+      "start": 32.91,
+      "end": 33.44,
+      "spoken": [
+        "weapons"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 8,
+      "phraseWord": 5,
+      "start": 33.44,
+      "end": 33.55,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "months",
+      "phrase": 8,
+      "phraseWord": 6,
+      "start": 33.55,
+      "end": 33.91,
+      "spoken": [
+        "months"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 8,
+      "phraseWord": 7,
+      "start": 33.91,
+      "end": 34.0,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "travel.",
+      "phrase": 8,
+      "phraseWord": 8,
+      "start": 34.0,
+      "end": 34.44,
+      "spoken": [
+        "travel"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 9,
+      "phraseWord": 0,
+      "start": 34.73,
+      "end": 34.96,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "there",
+      "phrase": 9,
+      "phraseWord": 1,
+      "start": 34.96,
+      "end": 35.06,
+      "spoken": [
+        "there"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 9,
+      "phraseWord": 2,
+      "start": 35.06,
+      "end": 35.21,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "another",
+      "phrase": 9,
+      "phraseWord": 3,
+      "start": 35.21,
+      "end": 35.53,
+      "spoken": [
+        "another"
+      ]
+    },
+    {
+      "text": "problem\u2026",
+      "phrase": 9,
+      "phraseWord": 4,
+      "start": 35.53,
+      "end": 36.0,
+      "spoken": [
+        "problem"
+      ]
+    },
+    {
+      "text": "Some",
+      "phrase": 10,
+      "phraseWord": 0,
+      "start": 36.31,
+      "end": 36.56,
+      "spoken": [
+        "some"
+      ]
+    },
+    {
+      "text": "ships",
+      "phrase": 10,
+      "phraseWord": 1,
+      "start": 36.56,
+      "end": 36.87,
+      "spoken": [
+        "ships"
+      ]
+    },
+    {
+      "text": "returned",
+      "phrase": 10,
+      "phraseWord": 2,
+      "start": 36.87,
+      "end": 37.28,
+      "spoken": [
+        "returned"
+      ]
+    },
+    {
+      "text": "with",
+      "phrase": 10,
+      "phraseWord": 3,
+      "start": 37.28,
+      "end": 37.45,
+      "spoken": [
+        "with"
+      ]
+    },
+    {
+      "text": "fortunes.",
+      "phrase": 10,
+      "phraseWord": 4,
+      "start": 37.45,
+      "end": 38.15,
+      "spoken": [
+        "fortunes"
+      ]
+    },
+    {
+      "text": "Others",
+      "phrase": 11,
+      "phraseWord": 0,
+      "start": 38.56,
+      "end": 38.99,
+      "spoken": [
+        "others"
+      ]
+    },
+    {
+      "text": "never",
+      "phrase": 11,
+      "phraseWord": 1,
+      "start": 38.99,
+      "end": 39.28,
+      "spoken": [
+        "never"
+      ]
+    },
+    {
+      "text": "returned",
+      "phrase": 11,
+      "phraseWord": 2,
+      "start": 39.28,
+      "end": 39.7,
+      "spoken": [
+        "returned"
+      ]
+    },
+    {
+      "text": "at",
+      "phrase": 11,
+      "phraseWord": 3,
+      "start": 39.7,
+      "end": 39.84,
+      "spoken": [
+        "at"
+      ]
+    },
+    {
+      "text": "all!",
+      "phrase": 11,
+      "phraseWord": 4,
+      "start": 39.84,
+      "end": 40.22,
+      "spoken": [
+        "all"
+      ]
+    },
+    {
+      "text": "So",
+      "phrase": 12,
+      "phraseWord": 0,
+      "start": 40.6847,
+      "end": 41.0547,
+      "spoken": [
+        "so"
+      ]
+    },
+    {
+      "text": "instead",
+      "phrase": 12,
+      "phraseWord": 1,
+      "start": 41.0547,
+      "end": 41.3947,
+      "spoken": [
+        "instead"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 12,
+      "phraseWord": 2,
+      "start": 41.3947,
+      "end": 41.4847,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "letting",
+      "phrase": 12,
+      "phraseWord": 3,
+      "start": 41.4847,
+      "end": 41.8447,
+      "spoken": [
+        "letting"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 12,
+      "phraseWord": 4,
+      "start": 41.8447,
+      "end": 41.8847,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "few",
+      "phrase": 12,
+      "phraseWord": 5,
+      "start": 41.8847,
+      "end": 42.2447,
+      "spoken": [
+        "few"
+      ]
+    },
+    {
+      "text": "wealthy",
+      "phrase": 12,
+      "phraseWord": 6,
+      "start": 42.2447,
+      "end": 42.6047,
+      "spoken": [
+        "wealthy"
+      ]
+    },
+    {
+      "text": "merchants",
+      "phrase": 12,
+      "phraseWord": 7,
+      "start": 42.6047,
+      "end": 43.2447,
+      "spoken": [
+        "merchants"
+      ]
+    },
+    {
+      "text": "fund",
+      "phrase": 12,
+      "phraseWord": 8,
+      "start": 43.2447,
+      "end": 43.4947,
+      "spoken": [
+        "fund"
+      ]
+    },
+    {
+      "text": "everything",
+      "phrase": 12,
+      "phraseWord": 9,
+      "start": 43.4947,
+      "end": 43.8647,
+      "spoken": [
+        "everything"
+      ]
+    },
+    {
+      "text": "separately,",
+      "phrase": 12,
+      "phraseWord": 10,
+      "start": 43.8647,
+      "end": 44.5247,
+      "spoken": [
+        "separately"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 12,
+      "phraseWord": 11,
+      "start": 44.5247,
+      "end": 44.8747,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "Dutch",
+      "phrase": 12,
+      "phraseWord": 12,
+      "start": 44.8747,
+      "end": 45.1847,
+      "spoken": [
+        "dutch"
+      ]
+    },
+    {
+      "text": "came",
+      "phrase": 12,
+      "phraseWord": 13,
+      "start": 45.1847,
+      "end": 45.4647,
+      "spoken": [
+        "came"
+      ]
+    },
+    {
+      "text": "up",
+      "phrase": 12,
+      "phraseWord": 14,
+      "start": 45.4647,
+      "end": 45.6547,
+      "spoken": [
+        "up"
+      ]
+    },
+    {
+      "text": "with",
+      "phrase": 12,
+      "phraseWord": 15,
+      "start": 45.6547,
+      "end": 45.7747,
+      "spoken": [
+        "with"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 12,
+      "phraseWord": 16,
+      "start": 45.7747,
+      "end": 45.8147,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "clever",
+      "phrase": 12,
+      "phraseWord": 17,
+      "start": 45.8147,
+      "end": 46.2247,
+      "spoken": [
+        "clever"
+      ]
+    },
+    {
+      "text": "idea.",
+      "phrase": 12,
+      "phraseWord": 18,
+      "start": 46.2247,
+      "end": 46.6947,
+      "spoken": [
+        "idea"
+      ]
+    },
+    {
+      "text": "What",
+      "phrase": 13,
+      "phraseWord": 0,
+      "start": 47.2047,
+      "end": 47.5147,
+      "spoken": [
+        "what"
+      ]
+    },
+    {
+      "text": "if",
+      "phrase": 13,
+      "phraseWord": 1,
+      "start": 47.5147,
+      "end": 47.6747,
+      "spoken": [
+        "if"
+      ]
+    },
+    {
+      "text": "thousands",
+      "phrase": 13,
+      "phraseWord": 2,
+      "start": 47.6747,
+      "end": 48.2547,
+      "spoken": [
+        "thousands"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 13,
+      "phraseWord": 3,
+      "start": 48.2547,
+      "end": 48.3447,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "people",
+      "phrase": 13,
+      "phraseWord": 4,
+      "start": 48.3447,
+      "end": 48.8147,
+      "spoken": [
+        "people"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 13,
+      "phraseWord": 5,
+      "start": 48.8147,
+      "end": 48.9647,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "invest",
+      "phrase": 13,
+      "phraseWord": 6,
+      "start": 48.9647,
+      "end": 49.3547,
+      "spoken": [
+        "invest"
+      ]
+    },
+    {
+      "text": "money",
+      "phrase": 13,
+      "phraseWord": 7,
+      "start": 49.3547,
+      "end": 49.6847,
+      "spoken": [
+        "money"
+      ]
+    },
+    {
+      "text": "into",
+      "phrase": 13,
+      "phraseWord": 8,
+      "start": 49.6847,
+      "end": 49.8947,
+      "spoken": [
+        "into"
+      ]
+    },
+    {
+      "text": "one",
+      "phrase": 13,
+      "phraseWord": 9,
+      "start": 49.8947,
+      "end": 50.2747,
+      "spoken": [
+        "one"
+      ]
+    },
+    {
+      "text": "giant",
+      "phrase": 13,
+      "phraseWord": 10,
+      "start": 50.2747,
+      "end": 50.6047,
+      "spoken": [
+        "giant"
+      ]
+    },
+    {
+      "text": "company?",
+      "phrase": 13,
+      "phraseWord": 11,
+      "start": 50.6047,
+      "end": 51.2047,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "That's",
+      "phrase": 14,
+      "phraseWord": 0,
+      "start": 51.5247,
+      "end": 51.9947,
+      "spoken": [
+        "that's"
+      ]
+    },
+    {
+      "text": "exactly",
+      "phrase": 14,
+      "phraseWord": 1,
+      "start": 51.9947,
+      "end": 52.6947,
+      "spoken": [
+        "exactly"
+      ]
+    },
+    {
+      "text": "what",
+      "phrase": 14,
+      "phraseWord": 2,
+      "start": 52.6947,
+      "end": 52.8747,
+      "spoken": [
+        "what"
+      ]
+    },
+    {
+      "text": "happened!",
+      "phrase": 14,
+      "phraseWord": 3,
+      "start": 52.8747,
+      "end": 53.4447,
+      "spoken": [
+        "happened"
+      ]
+    },
+    {
+      "text": "The",
+      "phrase": 15,
+      "phraseWord": 0,
+      "start": 53.7147,
+      "end": 53.8047,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "VOC",
+      "phrase": 15,
+      "phraseWord": 1,
+      "start": 53.8047,
+      "end": 54.4347,
+      "spoken": [
+        "voc"
+      ]
+    },
+    {
+      "text": "raised",
+      "phrase": 15,
+      "phraseWord": 2,
+      "start": 54.4347,
+      "end": 54.7447,
+      "spoken": [
+        "raised"
+      ]
+    },
+    {
+      "text": "money",
+      "phrase": 15,
+      "phraseWord": 3,
+      "start": 54.7447,
+      "end": 55.0047,
+      "spoken": [
+        "money"
+      ]
+    },
+    {
+      "text": "from",
+      "phrase": 15,
+      "phraseWord": 4,
+      "start": 55.0047,
+      "end": 55.1847,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "investors",
+      "phrase": 15,
+      "phraseWord": 5,
+      "start": 55.1847,
+      "end": 55.8647,
+      "spoken": [
+        "investors"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 15,
+      "phraseWord": 6,
+      "start": 56.0847,
+      "end": 56.2347,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "gave",
+      "phrase": 15,
+      "phraseWord": 7,
+      "start": 56.2347,
+      "end": 56.4447,
+      "spoken": [
+        "gave"
+      ]
+    },
+    {
+      "text": "them",
+      "phrase": 15,
+      "phraseWord": 8,
+      "start": 56.4447,
+      "end": 56.5747,
+      "spoken": [
+        "them"
+      ]
+    },
+    {
+      "text": "shares",
+      "phrase": 15,
+      "phraseWord": 9,
+      "start": 56.5747,
+      "end": 56.9847,
+      "spoken": [
+        "shares"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 15,
+      "phraseWord": 10,
+      "start": 56.9847,
+      "end": 57.0747,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "return.",
+      "phrase": 15,
+      "phraseWord": 11,
+      "start": 57.0747,
+      "end": 57.6347,
+      "spoken": [
+        "return"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 16,
+      "phraseWord": 0,
+      "start": 57.9147,
+      "end": 58.0647,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "here's",
+      "phrase": 16,
+      "phraseWord": 1,
+      "start": 58.0647,
+      "end": 58.4847,
+      "spoken": [
+        "here's"
+      ]
+    },
+    {
+      "text": "where",
+      "phrase": 16,
+      "phraseWord": 2,
+      "start": 58.4847,
+      "end": 58.6147,
+      "spoken": [
+        "where"
+      ]
+    },
+    {
+      "text": "things",
+      "phrase": 16,
+      "phraseWord": 3,
+      "start": 58.6147,
+      "end": 58.9247,
+      "spoken": [
+        "things"
+      ]
+    },
+    {
+      "text": "get",
+      "phrase": 16,
+      "phraseWord": 4,
+      "start": 58.9247,
+      "end": 59.0647,
+      "spoken": [
+        "get"
+      ]
+    },
+    {
+      "text": "interesting\u2026",
+      "phrase": 16,
+      "phraseWord": 5,
+      "start": 59.0647,
+      "end": 59.6447,
+      "spoken": [
+        "interesting"
+      ]
+    },
+    {
+      "text": "You",
+      "phrase": 17,
+      "phraseWord": 0,
+      "start": 60.0247,
+      "end": 60.1447,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "didn't",
+      "phrase": 17,
+      "phraseWord": 1,
+      "start": 60.1447,
+      "end": 60.3847,
+      "spoken": [
+        "didn't"
+      ]
+    },
+    {
+      "text": "need",
+      "phrase": 17,
+      "phraseWord": 2,
+      "start": 60.3847,
+      "end": 60.5747,
+      "spoken": [
+        "need"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 17,
+      "phraseWord": 3,
+      "start": 60.5747,
+      "end": 60.6747,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "own",
+      "phrase": 17,
+      "phraseWord": 4,
+      "start": 60.7647,
+      "end": 61.0247,
+      "spoken": [
+        "own"
+      ]
+    },
+    {
+      "text": "an",
+      "phrase": 17,
+      "phraseWord": 5,
+      "start": 61.0247,
+      "end": 61.1247,
+      "spoken": [
+        "an"
+      ]
+    },
+    {
+      "text": "entire",
+      "phrase": 17,
+      "phraseWord": 6,
+      "start": 61.1247,
+      "end": 61.5947,
+      "spoken": [
+        "entire"
+      ]
+    },
+    {
+      "text": "ship",
+      "phrase": 17,
+      "phraseWord": 7,
+      "start": 61.5947,
+      "end": 61.9847,
+      "spoken": [
+        "ship"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 17,
+      "phraseWord": 8,
+      "start": 61.9847,
+      "end": 62.0947,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "participate.",
+      "phrase": 17,
+      "phraseWord": 9,
+      "start": 62.0947,
+      "end": 62.8547,
+      "spoken": [
+        "participate"
+      ]
+    },
+    {
+      "text": "You",
+      "phrase": 18,
+      "phraseWord": 0,
+      "start": 63.1147,
+      "end": 63.3647,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 18,
+      "phraseWord": 1,
+      "start": 63.3647,
+      "end": 63.5047,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "buy",
+      "phrase": 18,
+      "phraseWord": 2,
+      "start": 63.5047,
+      "end": 63.7347,
+      "spoken": [
+        "buy"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 18,
+      "phraseWord": 3,
+      "start": 63.7347,
+      "end": 63.7747,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "small",
+      "phrase": 18,
+      "phraseWord": 4,
+      "start": 63.7747,
+      "end": 64.1647,
+      "spoken": [
+        "small"
+      ]
+    },
+    {
+      "text": "share",
+      "phrase": 18,
+      "phraseWord": 5,
+      "start": 64.1647,
+      "end": 64.4747,
+      "spoken": [
+        "share"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 18,
+      "phraseWord": 6,
+      "start": 64.4747,
+      "end": 64.5747,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 18,
+      "phraseWord": 7,
+      "start": 64.5747,
+      "end": 64.6447,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "company",
+      "phrase": 18,
+      "phraseWord": 8,
+      "start": 64.6447,
+      "end": 65.2147,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 18,
+      "phraseWord": 9,
+      "start": 65.3147,
+      "end": 65.4747,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "potentially",
+      "phrase": 18,
+      "phraseWord": 10,
+      "start": 65.4747,
+      "end": 66.0047,
+      "spoken": [
+        "potentially"
+      ]
+    },
+    {
+      "text": "benefit",
+      "phrase": 18,
+      "phraseWord": 11,
+      "start": 66.0047,
+      "end": 66.4847,
+      "spoken": [
+        "benefit"
+      ]
+    },
+    {
+      "text": "from",
+      "phrase": 18,
+      "phraseWord": 12,
+      "start": 66.4847,
+      "end": 66.6647,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "its",
+      "phrase": 18,
+      "phraseWord": 13,
+      "start": 66.6647,
+      "end": 66.8147,
+      "spoken": [
+        "its"
+      ]
+    },
+    {
+      "text": "future",
+      "phrase": 18,
+      "phraseWord": 14,
+      "start": 66.8147,
+      "end": 67.1047,
+      "spoken": [
+        "future"
+      ]
+    },
+    {
+      "text": "profits!",
+      "phrase": 18,
+      "phraseWord": 15,
+      "start": 67.1047,
+      "end": 67.6947,
+      "spoken": [
+        "profits"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 19,
+      "phraseWord": 0,
+      "start": 67.9947,
+      "end": 68.1447,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "if",
+      "phrase": 19,
+      "phraseWord": 1,
+      "start": 68.1447,
+      "end": 68.2547,
+      "spoken": [
+        "if"
+      ]
+    },
+    {
+      "text": "you",
+      "phrase": 19,
+      "phraseWord": 2,
+      "start": 68.2547,
+      "end": 68.3747,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "wanted",
+      "phrase": 19,
+      "phraseWord": 3,
+      "start": 68.3747,
+      "end": 68.6947,
+      "spoken": [
+        "wanted"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 19,
+      "phraseWord": 4,
+      "start": 68.6947,
+      "end": 68.7847,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "sell",
+      "phrase": 19,
+      "phraseWord": 5,
+      "start": 68.7847,
+      "end": 69.1347,
+      "spoken": [
+        "sell"
+      ]
+    },
+    {
+      "text": "your",
+      "phrase": 19,
+      "phraseWord": 6,
+      "start": 69.1347,
+      "end": 69.3247,
+      "spoken": [
+        "your"
+      ]
+    },
+    {
+      "text": "share,",
+      "phrase": 19,
+      "phraseWord": 7,
+      "start": 69.3247,
+      "end": 69.6947,
+      "spoken": [
+        "share"
+      ]
+    },
+    {
+      "text": "you",
+      "phrase": 19,
+      "phraseWord": 8,
+      "start": 70.0747,
+      "end": 70.2147,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 19,
+      "phraseWord": 9,
+      "start": 70.2147,
+      "end": 70.3747,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "do",
+      "phrase": 19,
+      "phraseWord": 10,
+      "start": 70.3747,
+      "end": 70.5247,
+      "spoken": [
+        "do"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 19,
+      "phraseWord": 11,
+      "start": 70.5247,
+      "end": 70.7147,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "too.",
+      "phrase": 19,
+      "phraseWord": 12,
+      "start": 70.7147,
+      "end": 71.0547,
+      "spoken": [
+        "too"
+      ]
+    },
+    {
+      "text": "This",
+      "phrase": 20,
+      "phraseWord": 0,
+      "start": 71.4466,
+      "end": 71.7466,
+      "spoken": [
+        "this"
+      ]
+    },
+    {
+      "text": "helped",
+      "phrase": 20,
+      "phraseWord": 1,
+      "start": 71.7466,
+      "end": 72.0766,
+      "spoken": [
+        "helped"
+      ]
+    },
+    {
+      "text": "create",
+      "phrase": 20,
+      "phraseWord": 2,
+      "start": 72.0766,
+      "end": 72.5066,
+      "spoken": [
+        "create"
+      ]
+    },
+    {
+      "text": "an",
+      "phrase": 20,
+      "phraseWord": 3,
+      "start": 72.5066,
+      "end": 72.6066,
+      "spoken": [
+        "an"
+      ]
+    },
+    {
+      "text": "active",
+      "phrase": 20,
+      "phraseWord": 4,
+      "start": 72.6066,
+      "end": 73.0566,
+      "spoken": [
+        "active"
+      ]
+    },
+    {
+      "text": "market",
+      "phrase": 20,
+      "phraseWord": 5,
+      "start": 73.0566,
+      "end": 73.4866,
+      "spoken": [
+        "market"
+      ]
+    },
+    {
+      "text": "for",
+      "phrase": 20,
+      "phraseWord": 6,
+      "start": 73.4866,
+      "end": 73.6066,
+      "spoken": [
+        "for"
+      ]
+    },
+    {
+      "text": "company",
+      "phrase": 20,
+      "phraseWord": 7,
+      "start": 73.6066,
+      "end": 74.0266,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "shares",
+      "phrase": 20,
+      "phraseWord": 8,
+      "start": 74.0266,
+      "end": 74.4366,
+      "spoken": [
+        "shares"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 20,
+      "phraseWord": 9,
+      "start": 74.4366,
+      "end": 74.5066,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "Amsterdam.",
+      "phrase": 20,
+      "phraseWord": 10,
+      "start": 74.5066,
+      "end": 75.1066,
+      "spoken": [
+        "amsterdam"
+      ]
+    },
+    {
+      "text": "Suddenly,",
+      "phrase": 21,
+      "phraseWord": 0,
+      "start": 75.5666,
+      "end": 76.2166,
+      "spoken": [
+        "suddenly"
+      ]
+    },
+    {
+      "text": "investing",
+      "phrase": 21,
+      "phraseWord": 1,
+      "start": 76.5366,
+      "end": 77.0866,
+      "spoken": [
+        "investing"
+      ]
+    },
+    {
+      "text": "wasn't",
+      "phrase": 21,
+      "phraseWord": 2,
+      "start": 77.0866,
+      "end": 77.4666,
+      "spoken": [
+        "wasn't"
+      ]
+    },
+    {
+      "text": "just",
+      "phrase": 21,
+      "phraseWord": 3,
+      "start": 77.4666,
+      "end": 77.7266,
+      "spoken": [
+        "just"
+      ]
+    },
+    {
+      "text": "about",
+      "phrase": 21,
+      "phraseWord": 4,
+      "start": 77.7266,
+      "end": 77.9166,
+      "spoken": [
+        "about"
+      ]
+    },
+    {
+      "text": "wealthy",
+      "phrase": 21,
+      "phraseWord": 5,
+      "start": 77.9166,
+      "end": 78.3266,
+      "spoken": [
+        "wealthy"
+      ]
+    },
+    {
+      "text": "merchants",
+      "phrase": 21,
+      "phraseWord": 6,
+      "start": 78.3266,
+      "end": 78.8866,
+      "spoken": [
+        "merchants"
+      ]
+    },
+    {
+      "text": "funding",
+      "phrase": 21,
+      "phraseWord": 7,
+      "start": 78.8866,
+      "end": 79.2866,
+      "spoken": [
+        "funding"
+      ]
+    },
+    {
+      "text": "their",
+      "phrase": 21,
+      "phraseWord": 8,
+      "start": 79.2866,
+      "end": 79.4666,
+      "spoken": [
+        "their"
+      ]
+    },
+    {
+      "text": "own",
+      "phrase": 21,
+      "phraseWord": 9,
+      "start": 79.4666,
+      "end": 79.6166,
+      "spoken": [
+        "own"
+      ]
+    },
+    {
+      "text": "ships.",
+      "phrase": 21,
+      "phraseWord": 10,
+      "start": 79.6166,
+      "end": 80.1866,
+      "spoken": [
+        "ships"
+      ]
+    },
+    {
+      "text": "People",
+      "phrase": 22,
+      "phraseWord": 0,
+      "start": 80.5766,
+      "end": 80.9466,
+      "spoken": [
+        "people"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 22,
+      "phraseWord": 1,
+      "start": 80.9466,
+      "end": 81.1266,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "buy",
+      "phrase": 22,
+      "phraseWord": 2,
+      "start": 81.1266,
+      "end": 81.5066,
+      "spoken": [
+        "buy"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 22,
+      "phraseWord": 3,
+      "start": 81.5066,
+      "end": 81.6766,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "sell",
+      "phrase": 22,
+      "phraseWord": 4,
+      "start": 81.6766,
+      "end": 82.0566,
+      "spoken": [
+        "sell"
+      ]
+    },
+    {
+      "text": "ownership",
+      "phrase": 22,
+      "phraseWord": 5,
+      "start": 82.0566,
+      "end": 82.5066,
+      "spoken": [
+        "ownership"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 22,
+      "phraseWord": 6,
+      "start": 82.5066,
+      "end": 82.6066,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 22,
+      "phraseWord": 7,
+      "start": 82.6066,
+      "end": 82.6466,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "massive",
+      "phrase": 22,
+      "phraseWord": 8,
+      "start": 82.6466,
+      "end": 83.1266,
+      "spoken": [
+        "massive"
+      ]
+    },
+    {
+      "text": "business!",
+      "phrase": 22,
+      "phraseWord": 9,
+      "start": 83.1266,
+      "end": 83.7266,
+      "spoken": [
+        "business"
+      ]
+    },
+    {
+      "text": "The",
+      "phrase": 23,
+      "phraseWord": 0,
+      "start": 83.9666,
+      "end": 84.0866,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "company",
+      "phrase": 23,
+      "phraseWord": 1,
+      "start": 84.0866,
+      "end": 84.5466,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "grew",
+      "phrase": 23,
+      "phraseWord": 2,
+      "start": 84.5466,
+      "end": 84.9166,
+      "spoken": [
+        "grew"
+      ]
+    },
+    {
+      "text": "into",
+      "phrase": 23,
+      "phraseWord": 3,
+      "start": 84.9166,
+      "end": 85.1566,
+      "spoken": [
+        "into"
+      ]
+    },
+    {
+      "text": "an",
+      "phrase": 23,
+      "phraseWord": 4,
+      "start": 85.1566,
+      "end": 85.2566,
+      "spoken": [
+        "an"
+      ]
+    },
+    {
+      "text": "enormous",
+      "phrase": 23,
+      "phraseWord": 5,
+      "start": 85.2566,
+      "end": 85.7966,
+      "spoken": [
+        "enormous"
+      ]
+    },
+    {
+      "text": "commercial",
+      "phrase": 23,
+      "phraseWord": 6,
+      "start": 85.7966,
+      "end": 86.3266,
+      "spoken": [
+        "commercial"
+      ]
+    },
+    {
+      "text": "empire,",
+      "phrase": 23,
+      "phraseWord": 7,
+      "start": 86.3266,
+      "end": 86.8966,
+      "spoken": [
+        "empire"
+      ]
+    },
+    {
+      "text": "trading",
+      "phrase": 23,
+      "phraseWord": 8,
+      "start": 87.1266,
+      "end": 87.5066,
+      "spoken": [
+        "trading"
+      ]
+    },
+    {
+      "text": "spices",
+      "phrase": 23,
+      "phraseWord": 9,
+      "start": 87.5066,
+      "end": 88.1366,
+      "spoken": [
+        "spices"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 23,
+      "phraseWord": 10,
+      "start": 88.1366,
+      "end": 88.2866,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "other",
+      "phrase": 23,
+      "phraseWord": 11,
+      "start": 88.2866,
+      "end": 88.5466,
+      "spoken": [
+        "other"
+      ]
+    },
+    {
+      "text": "goods",
+      "phrase": 23,
+      "phraseWord": 12,
+      "start": 88.5466,
+      "end": 88.9566,
+      "spoken": [
+        "goods"
+      ]
+    },
+    {
+      "text": "across",
+      "phrase": 23,
+      "phraseWord": 13,
+      "start": 88.9566,
+      "end": 89.3966,
+      "spoken": [
+        "across"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 23,
+      "phraseWord": 14,
+      "start": 89.3966,
+      "end": 89.4666,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "world.",
+      "phrase": 23,
+      "phraseWord": 15,
+      "start": 89.4666,
+      "end": 89.9466,
+      "spoken": [
+        "world"
+      ]
+    },
+    {
+      "text": "But",
+      "phrase": 24,
+      "phraseWord": 0,
+      "start": 90.2866,
+      "end": 90.4866,
+      "spoken": [
+        "but"
+      ]
+    },
+    {
+      "text": "there",
+      "phrase": 24,
+      "phraseWord": 1,
+      "start": 90.4866,
+      "end": 90.6266,
+      "spoken": [
+        "there"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 24,
+      "phraseWord": 2,
+      "start": 90.6266,
+      "end": 91.0166,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 24,
+      "phraseWord": 3,
+      "start": 91.0166,
+      "end": 91.1066,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "darker",
+      "phrase": 24,
+      "phraseWord": 4,
+      "start": 91.1066,
+      "end": 91.6166,
+      "spoken": [
+        "darker"
+      ]
+    },
+    {
+      "text": "side.",
+      "phrase": 24,
+      "phraseWord": 5,
+      "start": 91.6166,
+      "end": 92.1566,
+      "spoken": [
+        "side"
+      ]
+    },
+    {
+      "text": "The",
+      "phrase": 25,
+      "phraseWord": 0,
+      "start": 92.3866,
+      "end": 92.4966,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "VOC",
+      "phrase": 25,
+      "phraseWord": 1,
+      "start": 92.4966,
+      "end": 93.1466,
+      "spoken": [
+        "voc"
+      ]
+    },
+    {
+      "text": "also",
+      "phrase": 25,
+      "phraseWord": 2,
+      "start": 93.1466,
+      "end": 93.5366,
+      "spoken": [
+        "also"
+      ]
+    },
+    {
+      "text": "used",
+      "phrase": 25,
+      "phraseWord": 3,
+      "start": 93.5366,
+      "end": 93.8266,
+      "spoken": [
+        "used"
+      ]
+    },
+    {
+      "text": "military",
+      "phrase": 25,
+      "phraseWord": 4,
+      "start": 93.8266,
+      "end": 94.2566,
+      "spoken": [
+        "military"
+      ]
+    },
+    {
+      "text": "force,",
+      "phrase": 25,
+      "phraseWord": 5,
+      "start": 94.2566,
+      "end": 94.8666,
+      "spoken": [
+        "force"
+      ]
+    },
+    {
+      "text": "controlled",
+      "phrase": 25,
+      "phraseWord": 6,
+      "start": 95.0866,
+      "end": 95.6266,
+      "spoken": [
+        "controlled"
+      ]
+    },
+    {
+      "text": "territories",
+      "phrase": 25,
+      "phraseWord": 7,
+      "start": 95.6266,
+      "end": 96.3766,
+      "spoken": [
+        "territories"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 25,
+      "phraseWord": 8,
+      "start": 96.5666,
+      "end": 96.7266,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "exploited",
+      "phrase": 25,
+      "phraseWord": 9,
+      "start": 96.7266,
+      "end": 97.3266,
+      "spoken": [
+        "exploited"
+      ]
+    },
+    {
+      "text": "people",
+      "phrase": 25,
+      "phraseWord": 10,
+      "start": 97.3266,
+      "end": 97.7466,
+      "spoken": [
+        "people"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 25,
+      "phraseWord": 11,
+      "start": 97.7466,
+      "end": 97.8566,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "protect",
+      "phrase": 25,
+      "phraseWord": 12,
+      "start": 97.8566,
+      "end": 98.3266,
+      "spoken": [
+        "protect"
+      ]
+    },
+    {
+      "text": "its",
+      "phrase": 25,
+      "phraseWord": 13,
+      "start": 98.3266,
+      "end": 98.4366,
+      "spoken": [
+        "its"
+      ]
+    },
+    {
+      "text": "commercial",
+      "phrase": 25,
+      "phraseWord": 14,
+      "start": 98.4366,
+      "end": 98.8566,
+      "spoken": [
+        "commercial"
+      ]
+    },
+    {
+      "text": "interests.",
+      "phrase": 25,
+      "phraseWord": 15,
+      "start": 98.8566,
+      "end": 99.4766,
+      "spoken": [
+        "interests"
+      ]
+    },
+    {
+      "text": "So",
+      "phrase": 26,
+      "phraseWord": 0,
+      "start": 99.7266,
+      "end": 100.0166,
+      "spoken": [
+        "so"
+      ]
+    },
+    {
+      "text": "this",
+      "phrase": 26,
+      "phraseWord": 1,
+      "start": 100.0166,
+      "end": 100.2866,
+      "spoken": [
+        "this"
+      ]
+    },
+    {
+      "text": "wasn't",
+      "phrase": 26,
+      "phraseWord": 2,
+      "start": 100.2866,
+      "end": 100.6966,
+      "spoken": [
+        "wasn't"
+      ]
+    },
+    {
+      "text": "simply",
+      "phrase": 26,
+      "phraseWord": 3,
+      "start": 100.6966,
+      "end": 101.1366,
+      "spoken": [
+        "simply"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 26,
+      "phraseWord": 4,
+      "start": 101.1366,
+      "end": 101.1866,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "story",
+      "phrase": 26,
+      "phraseWord": 5,
+      "start": 101.1866,
+      "end": 101.6466,
+      "spoken": [
+        "story"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 26,
+      "phraseWord": 6,
+      "start": 101.6466,
+      "end": 101.7366,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "clever",
+      "phrase": 26,
+      "phraseWord": 7,
+      "start": 101.7366,
+      "end": 102.1266,
+      "spoken": [
+        "clever"
+      ]
+    },
+    {
+      "text": "business",
+      "phrase": 26,
+      "phraseWord": 8,
+      "start": 102.1266,
+      "end": 102.5866,
+      "spoken": [
+        "business"
+      ]
+    },
+    {
+      "text": "innovation.",
+      "phrase": 26,
+      "phraseWord": 9,
+      "start": 102.5866,
+      "end": 103.2566,
+      "spoken": [
+        "innovation"
+      ]
+    },
+    {
+      "text": "It",
+      "phrase": 27,
+      "phraseWord": 0,
+      "start": 103.6266,
+      "end": 103.7266,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 27,
+      "phraseWord": 1,
+      "start": 103.7266,
+      "end": 103.8866,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "also",
+      "phrase": 27,
+      "phraseWord": 2,
+      "start": 103.8866,
+      "end": 104.2366,
+      "spoken": [
+        "also"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 27,
+      "phraseWord": 3,
+      "start": 104.2366,
+      "end": 104.2766,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "story",
+      "phrase": 27,
+      "phraseWord": 4,
+      "start": 104.2766,
+      "end": 104.7566,
+      "spoken": [
+        "story"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 27,
+      "phraseWord": 5,
+      "start": 104.7566,
+      "end": 104.8166,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "how",
+      "phrase": 27,
+      "phraseWord": 6,
+      "start": 104.8166,
+      "end": 105.0266,
+      "spoken": [
+        "how"
+      ]
+    },
+    {
+      "text": "trade,",
+      "phrase": 27,
+      "phraseWord": 7,
+      "start": 105.0266,
+      "end": 105.6566,
+      "spoken": [
+        "trade"
+      ]
+    },
+    {
+      "text": "money",
+      "phrase": 27,
+      "phraseWord": 8,
+      "start": 105.8766,
+      "end": 106.3766,
+      "spoken": [
+        "money"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 27,
+      "phraseWord": 9,
+      "start": 106.5766,
+      "end": 106.8566,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "power",
+      "phrase": 27,
+      "phraseWord": 10,
+      "start": 106.8566,
+      "end": 107.5566,
+      "spoken": [
+        "power"
+      ]
+    },
+    {
+      "text": "became",
+      "phrase": 27,
+      "phraseWord": 11,
+      "start": 107.5566,
+      "end": 107.9366,
+      "spoken": [
+        "became"
+      ]
+    },
+    {
+      "text": "connected.",
+      "phrase": 27,
+      "phraseWord": 12,
+      "start": 107.9366,
+      "end": 108.5666,
+      "spoken": [
+        "connected"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 28,
+      "phraseWord": 0,
+      "start": 109.1427,
+      "end": 109.5527,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "here's",
+      "phrase": 28,
+      "phraseWord": 1,
+      "start": 109.5527,
+      "end": 109.9527,
+      "spoken": [
+        "here's"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 28,
+      "phraseWord": 2,
+      "start": 109.9527,
+      "end": 110.0327,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "fascinating",
+      "phrase": 28,
+      "phraseWord": 3,
+      "start": 110.0327,
+      "end": 110.6427,
+      "spoken": [
+        "fascinating"
+      ]
+    },
+    {
+      "text": "part\u2026",
+      "phrase": 28,
+      "phraseWord": 4,
+      "start": 110.6427,
+      "end": 111.0027,
+      "spoken": [
+        "part"
+      ]
+    },
+    {
+      "text": "More",
+      "phrase": 29,
+      "phraseWord": 0,
+      "start": 111.4227,
+      "end": 111.7227,
+      "spoken": [
+        "more"
+      ]
+    },
+    {
+      "text": "than",
+      "phrase": 29,
+      "phraseWord": 1,
+      "start": 111.7227,
+      "end": 111.9127,
+      "spoken": [
+        "than"
+      ]
+    },
+    {
+      "text": "400",
+      "phrase": 29,
+      "phraseWord": 2,
+      "start": 111.9127,
+      "end": 112.6027,
+      "spoken": [
+        "four",
+        "hundred"
+      ]
+    },
+    {
+      "text": "years",
+      "phrase": 29,
+      "phraseWord": 3,
+      "start": 112.6027,
+      "end": 112.8127,
+      "spoken": [
+        "years"
+      ]
+    },
+    {
+      "text": "later,",
+      "phrase": 29,
+      "phraseWord": 4,
+      "start": 112.8127,
+      "end": 113.3627,
+      "spoken": [
+        "later"
+      ]
+    },
+    {
+      "text": "when",
+      "phrase": 29,
+      "phraseWord": 5,
+      "start": 113.7127,
+      "end": 113.8927,
+      "spoken": [
+        "when"
+      ]
+    },
+    {
+      "text": "you",
+      "phrase": 29,
+      "phraseWord": 6,
+      "start": 113.8927,
+      "end": 114.0427,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "buy",
+      "phrase": 29,
+      "phraseWord": 7,
+      "start": 114.0427,
+      "end": 114.2727,
+      "spoken": [
+        "buy"
+      ]
+    },
+    {
+      "text": "shares",
+      "phrase": 29,
+      "phraseWord": 8,
+      "start": 114.2727,
+      "end": 114.7127,
+      "spoken": [
+        "shares"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 29,
+      "phraseWord": 9,
+      "start": 114.7127,
+      "end": 114.7927,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 29,
+      "phraseWord": 10,
+      "start": 114.7927,
+      "end": 114.8427,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "company",
+      "phrase": 29,
+      "phraseWord": 11,
+      "start": 114.8427,
+      "end": 115.3327,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "through",
+      "phrase": 29,
+      "phraseWord": 12,
+      "start": 115.3327,
+      "end": 115.5727,
+      "spoken": [
+        "through"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 29,
+      "phraseWord": 13,
+      "start": 115.5727,
+      "end": 115.6127,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "stock",
+      "phrase": 29,
+      "phraseWord": 14,
+      "start": 115.6127,
+      "end": 115.9827,
+      "spoken": [
+        "stock"
+      ]
+    },
+    {
+      "text": "market\u2026",
+      "phrase": 29,
+      "phraseWord": 15,
+      "start": 115.9827,
+      "end": 116.4727,
+      "spoken": [
+        "market"
+      ]
+    },
+    {
+      "text": "You're",
+      "phrase": 30,
+      "phraseWord": 0,
+      "start": 117.2827,
+      "end": 117.4927,
+      "spoken": [
+        "you're"
+      ]
+    },
+    {
+      "text": "participating",
+      "phrase": 30,
+      "phraseWord": 1,
+      "start": 117.4927,
+      "end": 118.3927,
+      "spoken": [
+        "participating"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 30,
+      "phraseWord": 2,
+      "start": 118.3927,
+      "end": 118.5127,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 30,
+      "phraseWord": 3,
+      "start": 118.5127,
+      "end": 118.5527,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "financial",
+      "phrase": 30,
+      "phraseWord": 4,
+      "start": 118.5527,
+      "end": 119.1627,
+      "spoken": [
+        "financial"
+      ]
+    },
+    {
+      "text": "system",
+      "phrase": 30,
+      "phraseWord": 5,
+      "start": 119.1627,
+      "end": 119.7027,
+      "spoken": [
+        "system"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 30,
+      "phraseWord": 6,
+      "start": 119.7027,
+      "end": 119.9227,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "early",
+      "phrase": 30,
+      "phraseWord": 7,
+      "start": 119.9227,
+      "end": 120.2327,
+      "spoken": [
+        "early"
+      ]
+    },
+    {
+      "text": "companies",
+      "phrase": 30,
+      "phraseWord": 8,
+      "start": 120.2327,
+      "end": 120.7727,
+      "spoken": [
+        "companies"
+      ]
+    },
+    {
+      "text": "like",
+      "phrase": 30,
+      "phraseWord": 9,
+      "start": 120.7727,
+      "end": 120.9827,
+      "spoken": [
+        "like"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 30,
+      "phraseWord": 10,
+      "start": 120.9827,
+      "end": 121.0727,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "VOC",
+      "phrase": 30,
+      "phraseWord": 11,
+      "start": 121.0727,
+      "end": 121.8127,
+      "spoken": [
+        "voc"
+      ]
+    },
+    {
+      "text": "helped",
+      "phrase": 30,
+      "phraseWord": 12,
+      "start": 121.8127,
+      "end": 122.1527,
+      "spoken": [
+        "helped"
+      ]
+    },
+    {
+      "text": "shape.",
+      "phrase": 30,
+      "phraseWord": 13,
+      "start": 122.1527,
+      "end": 122.5927,
+      "spoken": [
+        "shape"
+      ]
+    },
+    {
+      "text": "The",
+      "phrase": 31,
+      "phraseWord": 0,
+      "start": 122.8727,
+      "end": 123.0827,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "next",
+      "phrase": 31,
+      "phraseWord": 1,
+      "start": 123.0827,
+      "end": 123.3227,
+      "spoken": [
+        "next"
+      ]
+    },
+    {
+      "text": "time",
+      "phrase": 31,
+      "phraseWord": 2,
+      "start": 123.3227,
+      "end": 123.5527,
+      "spoken": [
+        "time"
+      ]
+    },
+    {
+      "text": "you",
+      "phrase": 31,
+      "phraseWord": 3,
+      "start": 123.5527,
+      "end": 123.6927,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "buy",
+      "phrase": 31,
+      "phraseWord": 4,
+      "start": 123.6927,
+      "end": 123.9127,
+      "spoken": [
+        "buy"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 31,
+      "phraseWord": 5,
+      "start": 123.9127,
+      "end": 123.9427,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "stock,",
+      "phrase": 31,
+      "phraseWord": 6,
+      "start": 123.9427,
+      "end": 124.4827,
+      "spoken": [
+        "stock"
+      ]
+    },
+    {
+      "text": "remember\u2026",
+      "phrase": 31,
+      "phraseWord": 7,
+      "start": 124.7427,
+      "end": 125.3327,
+      "spoken": [
+        "remember"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 32,
+      "phraseWord": 0,
+      "start": 125.7327,
+      "end": 125.8927,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "idea",
+      "phrase": 32,
+      "phraseWord": 1,
+      "start": 125.8927,
+      "end": 126.3727,
+      "spoken": [
+        "idea"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 32,
+      "phraseWord": 2,
+      "start": 126.3727,
+      "end": 126.5227,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "owning",
+      "phrase": 32,
+      "phraseWord": 3,
+      "start": 126.5227,
+      "end": 126.8727,
+      "spoken": [
+        "owning"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 32,
+      "phraseWord": 4,
+      "start": 126.8727,
+      "end": 126.9327,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "tiny",
+      "phrase": 32,
+      "phraseWord": 5,
+      "start": 126.9327,
+      "end": 127.4227,
+      "spoken": [
+        "tiny"
+      ]
+    },
+    {
+      "text": "piece",
+      "phrase": 32,
+      "phraseWord": 6,
+      "start": 127.4227,
+      "end": 127.7727,
+      "spoken": [
+        "piece"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 32,
+      "phraseWord": 7,
+      "start": 127.7727,
+      "end": 127.8627,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 32,
+      "phraseWord": 8,
+      "start": 127.8627,
+      "end": 127.9227,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "giant",
+      "phrase": 32,
+      "phraseWord": 9,
+      "start": 127.9227,
+      "end": 128.2527,
+      "spoken": [
+        "giant"
+      ]
+    },
+    {
+      "text": "company",
+      "phrase": 32,
+      "phraseWord": 10,
+      "start": 128.2527,
+      "end": 128.6727,
+      "spoken": [
+        "company"
+      ]
+    },
+    {
+      "text": "has",
+      "phrase": 32,
+      "phraseWord": 11,
+      "start": 128.6727,
+      "end": 128.9227,
+      "spoken": [
+        "has"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 32,
+      "phraseWord": 12,
+      "start": 128.9227,
+      "end": 128.9627,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "history",
+      "phrase": 32,
+      "phraseWord": 13,
+      "start": 128.9627,
+      "end": 129.5227,
+      "spoken": [
+        "history"
+      ]
+    },
+    {
+      "text": "stretching",
+      "phrase": 32,
+      "phraseWord": 14,
+      "start": 129.5227,
+      "end": 130.0027,
+      "spoken": [
+        "stretching"
+      ]
+    },
+    {
+      "text": "back",
+      "phrase": 32,
+      "phraseWord": 15,
+      "start": 130.0027,
+      "end": 130.1827,
+      "spoken": [
+        "back"
+      ]
+    },
+    {
+      "text": "centuries!",
+      "phrase": 32,
+      "phraseWord": 16,
+      "start": 130.1827,
+      "end": 130.8227,
+      "spoken": [
+        "centuries"
+      ]
+    }
+  ]
 }

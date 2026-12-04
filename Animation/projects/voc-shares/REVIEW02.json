@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "duration": 131.54008333333334,
+  "voice": "voice-21",
+  "speed": 1,
+  "phrases": 33,
+  "captions": 136,
+  "shots": 113,
+  "averageShotSeconds": 1.1640715339233039,
+  "sceneFamilies": 21,
+  "poses": {
+    "frames": 3157,
+    "maxWithinShotAngle": 0.0060580495511607935
+  },
+  "actualPictureProbes": 113,
+  "deterministic": true,
+  "playback": {
+    "time": 1.461704,
+    "visual": 1.446365,
+    "paused": false,
+    "rate": 1
+  },
+  "mobile390": true,
+  "native2kStill": true,
+  "errors": [],
+  "failed": [],
+  "limits": "Live source and diagnostic still checks only. Not an encoded film, complete manual listen or artistic approval. Word timestamps are model-based acoustic forced alignment, not a guarantee of error-free phonetic boundaries.",
+  "revision": 2,
+  "acousticAlignedDisplayWords": 346,
+  "primarySpokenWordVisualAnchors": 96,
+  "captionWordHighlightTestPassed": true,
+  "frameTextPolicy": "Captions and brief essential cues only; no persistent branding, shot counter, slogan or progress/footer graphics. Map/spice names and modern ownership label remain as useful object labels.",
+  "manuallyInspectedSceneStills": [
+    "crew",
+    "cannon",
+    "subscription",
+    "pool",
+    "labour",
+    "voyage",
+    "transfer"
+  ],
+  "inspectedActualPageLayouts": [
+    "desktop1280"
+  ],
+  "renderPolicyGateChecked": [
+    "full",
+    "review",
+    "range"
+  ],
+  "deliveryMode": "live-preview-only",
+  "videoEncoded": false,
+  "originalNarrationAndScriptByteIdenticalToRevision01": true
+}

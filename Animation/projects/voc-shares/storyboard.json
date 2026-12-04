@@ -1,693 +1,1928 @@
 {
   "title": "The World's First Major Publicly Traded Company",
+  "revision": 2,
   "duration": 131.54008333333334,
   "frames": 3157,
   "shots": [
     {
       "id": "001-modern",
-      "start": 0.0,
-      "end": 1.6943,
-      "scene": "modern",
-      "variant": 0,
-      "phrase": 0,
-      "label": "A tiny piece. A very long history."
-    },
-    {
-      "id": "002-modern",
-      "start": 1.6943,
-      "end": 3.3885,
+      "start": 0,
+      "end": 1.17,
       "scene": "modern",
       "variant": 1,
       "phrase": 0,
-      "label": "A tiny piece. A very long history."
+      "cue": null,
+      "trigger": "What",
+      "label": "Modern"
     },
     {
-      "id": "003-ownership",
-      "start": 3.3885,
-      "end": 5.0414,
-      "scene": "ownership",
-      "variant": 0,
-      "phrase": 1,
-      "label": "Small stakes. Shared enterprise."
+      "id": "002-stake",
+      "start": 1.17,
+      "end": 2.06,
+      "scene": "stake",
+      "variant": 1,
+      "phrase": 0,
+      "cue": null,
+      "trigger": "tiny",
+      "label": "Stake"
+    },
+    {
+      "id": "003-stake",
+      "start": 2.06,
+      "end": 3.4,
+      "scene": "stake",
+      "variant": 2,
+      "phrase": 0,
+      "cue": null,
+      "trigger": "tiny",
+      "label": "Stake"
     },
     {
       "id": "004-ownership",
-      "start": 5.0414,
-      "end": 6.6942,
+      "start": 3.4,
+      "end": 4.54,
       "scene": "ownership",
       "variant": 1,
       "phrase": 1,
-      "label": "Small stakes. Shared enterprise."
+      "cue": null,
+      "trigger": "And",
+      "label": "Ownership"
     },
     {
       "id": "005-modern",
-      "start": 6.6942,
-      "end": 7.9508,
+      "start": 4.54,
+      "end": 5.51,
+      "scene": "modern",
+      "variant": 2,
+      "phrase": 1,
+      "cue": null,
+      "trigger": "without",
+      "label": "Modern"
+    },
+    {
+      "id": "006-modern",
+      "start": 5.51,
+      "end": 6.67,
+      "scene": "modern",
+      "variant": 0,
+      "phrase": 1,
+      "cue": null,
+      "trigger": "without",
+      "label": "Modern"
+    },
+    {
+      "id": "007-modern",
+      "start": 6.67,
+      "end": 7.64,
       "scene": "modern",
       "variant": 0,
       "phrase": 2,
-      "label": "A tiny piece. A very long history."
+      "cue": null,
+      "trigger": "Sounds",
+      "label": "Modern"
     },
     {
-      "id": "006-harbor",
-      "start": 7.9508,
-      "end": 10.0993,
-      "scene": "harbor",
-      "variant": 0,
+      "id": "008-modern",
+      "start": 7.64,
+      "end": 8.83,
+      "scene": "modern",
+      "variant": 1,
+      "phrase": 2,
+      "cue": null,
+      "trigger": "Sounds",
+      "label": "Modern"
+    },
+    {
+      "id": "009-archive",
+      "start": 8.83,
+      "end": 9.35,
+      "scene": "archive",
+      "variant": 1,
       "phrase": 3,
-      "label": "Amsterdam \u2022 early 1600s"
+      "cue": null,
+      "trigger": "But",
+      "label": "Archive"
     },
     {
-      "id": "007-harbor",
-      "start": 10.0993,
-      "end": 12.2478,
+      "id": "010-harbor",
+      "start": 9.35,
+      "end": 10.65,
       "scene": "harbor",
       "variant": 1,
       "phrase": 3,
-      "label": "Amsterdam \u2022 early 1600s"
-    },
-    {
-      "id": "008-routes",
-      "start": 12.2478,
-      "end": 13.6974,
-      "scene": "routes",
-      "variant": 0,
-      "phrase": 4,
-      "label": "Long-distance commercial networks"
-    },
-    {
-      "id": "009-routes",
-      "start": 13.6974,
-      "end": 15.1471,
-      "scene": "routes",
-      "variant": 1,
-      "phrase": 4,
-      "label": "Long-distance commercial networks"
-    },
-    {
-      "id": "010-routes",
-      "start": 15.1471,
-      "end": 16.5967,
-      "scene": "routes",
-      "variant": 2,
-      "phrase": 4,
-      "label": "Long-distance commercial networks"
+      "cue": "1600s",
+      "trigger": "1600s,",
+      "label": "Harbor"
     },
     {
       "id": "011-harbor",
-      "start": 16.5967,
-      "end": 18.7264,
+      "start": 10.65,
+      "end": 12.66,
       "scene": "harbor",
-      "variant": 0,
-      "phrase": 5,
-      "label": "Amsterdam \u2022 early 1600s"
+      "variant": 2,
+      "phrase": 3,
+      "cue": null,
+      "trigger": "1600s,",
+      "label": "Harbor"
     },
     {
       "id": "012-harbor",
-      "start": 18.7264,
-      "end": 20.8562,
+      "start": 12.66,
+      "end": 13.91,
+      "scene": "harbor",
+      "variant": 0,
+      "phrase": 4,
+      "cue": null,
+      "trigger": "And",
+      "label": "Harbor"
+    },
+    {
+      "id": "013-harbor",
+      "start": 13.91,
+      "end": 14.8,
+      "scene": "harbor",
+      "variant": 1,
+      "phrase": 4,
+      "cue": null,
+      "trigger": "And",
+      "label": "Harbor"
+    },
+    {
+      "id": "014-routes",
+      "start": 14.8,
+      "end": 16.05,
+      "scene": "routes",
+      "variant": 0,
+      "phrase": 4,
+      "cue": null,
+      "trigger": "entire",
+      "label": "Routes"
+    },
+    {
+      "id": "015-routes",
+      "start": 16.05,
+      "end": 16.95,
+      "scene": "routes",
+      "variant": 1,
+      "phrase": 4,
+      "cue": null,
+      "trigger": "entire",
+      "label": "Routes"
+    },
+    {
+      "id": "016-harbor",
+      "start": 16.95,
+      "end": 17.32,
       "scene": "harbor",
       "variant": 1,
       "phrase": 5,
-      "label": "Amsterdam \u2022 early 1600s"
+      "cue": null,
+      "trigger": "Meet",
+      "label": "Harbor"
     },
     {
-      "id": "013-spice",
-      "start": 20.8562,
-      "end": 22.8005,
-      "scene": "spice",
+      "id": "017-archive",
+      "start": 17.32,
+      "end": 18.41,
+      "scene": "archive",
+      "variant": 2,
+      "phrase": 5,
+      "cue": "VOC",
+      "trigger": "Dutch",
+      "label": "Archive"
+    },
+    {
+      "id": "018-archive",
+      "start": 18.41,
+      "end": 19.95,
+      "scene": "archive",
       "variant": 0,
-      "phrase": 6,
-      "label": "Spices drove the trade"
+      "phrase": 5,
+      "cue": null,
+      "trigger": "Dutch",
+      "label": "Archive"
     },
     {
-      "id": "014-spice",
-      "start": 22.8005,
-      "end": 24.7448,
+      "id": "019-archive",
+      "start": 19.95,
+      "end": 21.3,
+      "scene": "archive",
+      "variant": 1,
+      "phrase": 5,
+      "cue": null,
+      "trigger": "Dutch",
+      "label": "Archive"
+    },
+    {
+      "id": "020-archive",
+      "start": 21.3,
+      "end": 21.71,
+      "scene": "archive",
+      "variant": 1,
+      "phrase": 6,
+      "cue": null,
+      "trigger": "Back",
+      "label": "Archive"
+    },
+    {
+      "id": "021-ledger",
+      "start": 21.71,
+      "end": 23.19,
+      "scene": "ledger",
+      "variant": 1,
+      "phrase": 6,
+      "cue": "1602",
+      "trigger": "1602,",
+      "label": "Ledger"
+    },
+    {
+      "id": "022-ledger",
+      "start": 23.19,
+      "end": 24.83,
+      "scene": "ledger",
+      "variant": 2,
+      "phrase": 6,
+      "cue": null,
+      "trigger": "1602,",
+      "label": "Ledger"
+    },
+    {
+      "id": "023-spice",
+      "start": 24.83,
+      "end": 26.34,
       "scene": "spice",
       "variant": 1,
       "phrase": 6,
-      "label": "Spices drove the trade"
+      "cue": null,
+      "trigger": "incredibly",
+      "label": "Spice"
     },
     {
-      "id": "015-spice",
-      "start": 24.7448,
-      "end": 26.6891,
+      "id": "024-spice",
+      "start": 26.34,
+      "end": 27.01,
       "scene": "spice",
       "variant": 2,
       "phrase": 6,
-      "label": "Spices drove the trade"
+      "cue": null,
+      "trigger": "incredibly",
+      "label": "Spice"
     },
     {
-      "id": "016-yard",
-      "start": 26.6891,
-      "end": 28.5035,
+      "id": "025-yard",
+      "start": 27.01,
+      "end": 28.92,
       "scene": "yard",
       "variant": 0,
       "phrase": 7,
-      "label": "Crews. Cargo. Capital. Risk."
+      "cue": null,
+      "trigger": "But",
+      "label": "Yard"
     },
     {
-      "id": "017-yard",
-      "start": 28.5035,
-      "end": 30.3178,
-      "scene": "yard",
+      "id": "026-ledger",
+      "start": 28.92,
+      "end": 30.58,
+      "scene": "ledger",
       "variant": 1,
       "phrase": 7,
-      "label": "Crews. Cargo. Capital. Risk."
+      "cue": null,
+      "trigger": "ridiculously",
+      "label": "Ledger"
     },
     {
-      "id": "018-yard",
-      "start": 30.3178,
-      "end": 32.3452,
+      "id": "027-yard",
+      "start": 30.58,
+      "end": 31.18,
       "scene": "yard",
-      "variant": 0,
-      "phrase": 8,
-      "label": "Crews. Cargo. Capital. Risk."
-    },
-    {
-      "id": "019-spice",
-      "start": 32.3452,
-      "end": 34.3726,
-      "scene": "spice",
       "variant": 1,
       "phrase": 8,
-      "label": "Spices drove the trade"
+      "cue": null,
+      "trigger": "Ships",
+      "label": "Yard"
     },
     {
-      "id": "020-storm",
-      "start": 34.3726,
-      "end": 35.9379,
+      "id": "028-crew",
+      "start": 31.18,
+      "end": 31.87,
+      "scene": "crew",
+      "variant": 1,
+      "phrase": 8,
+      "cue": null,
+      "trigger": "crews,",
+      "label": "Crew"
+    },
+    {
+      "id": "029-cargo",
+      "start": 31.87,
+      "end": 32.91,
+      "scene": "cargo",
+      "variant": 1,
+      "phrase": 8,
+      "cue": null,
+      "trigger": "supplies,",
+      "label": "Cargo"
+    },
+    {
+      "id": "030-cannon",
+      "start": 32.91,
+      "end": 33.55,
+      "scene": "cannon",
+      "variant": 1,
+      "phrase": 8,
+      "cue": null,
+      "trigger": "weapons",
+      "label": "Cannon"
+    },
+    {
+      "id": "031-voyage",
+      "start": 33.55,
+      "end": 34.73,
+      "scene": "voyage",
+      "variant": 0,
+      "phrase": 8,
+      "cue": null,
+      "trigger": "months",
+      "label": "Voyage"
+    },
+    {
+      "id": "032-storm",
+      "start": 34.73,
+      "end": 36.31,
       "scene": "storm",
-      "variant": 0,
+      "variant": 1,
       "phrase": 9,
-      "label": "Returns were never guaranteed"
+      "cue": null,
+      "trigger": "And",
+      "label": "Storm"
     },
     {
-      "id": "021-harbor",
-      "start": 35.9379,
-      "end": 37.0352,
-      "scene": "harbor",
+      "id": "033-returns",
+      "start": 36.31,
+      "end": 37.45,
+      "scene": "returns",
       "variant": 0,
       "phrase": 10,
-      "label": "Amsterdam \u2022 early 1600s"
+      "cue": null,
+      "trigger": "Some",
+      "label": "Returns"
     },
     {
-      "id": "022-harbor",
-      "start": 37.0352,
-      "end": 38.1324,
-      "scene": "harbor",
+      "id": "034-spice",
+      "start": 37.45,
+      "end": 38.56,
+      "scene": "spice",
       "variant": 1,
       "phrase": 10,
-      "label": "Amsterdam \u2022 early 1600s"
+      "cue": null,
+      "trigger": "fortunes.",
+      "label": "Spice"
     },
     {
-      "id": "023-storm",
-      "start": 38.1324,
-      "end": 39.3486,
-      "scene": "storm",
-      "variant": 0,
-      "phrase": 11,
-      "label": "Returns were never guaranteed"
-    },
-    {
-      "id": "024-storm",
-      "start": 39.3486,
-      "end": 40.5647,
+      "id": "035-storm",
+      "start": 38.56,
+      "end": 40.6847,
       "scene": "storm",
       "variant": 1,
       "phrase": 11,
-      "label": "Returns were never guaranteed"
+      "cue": null,
+      "trigger": "Others",
+      "label": "Storm"
     },
     {
-      "id": "025-ledger",
-      "start": 40.5647,
-      "end": 42.5977,
+      "id": "036-ledger",
+      "start": 40.6847,
+      "end": 42.2447,
+      "scene": "ledger",
+      "variant": 1,
+      "phrase": 12,
+      "cue": null,
+      "trigger": "So",
+      "label": "Ledger"
+    },
+    {
+      "id": "037-ledger",
+      "start": 42.2447,
+      "end": 43.2447,
       "scene": "ledger",
       "variant": 0,
       "phrase": 12,
-      "label": "Investment recorded in company books"
+      "cue": null,
+      "trigger": "wealthy",
+      "label": "Ledger"
     },
     {
-      "id": "026-yard",
-      "start": 42.5977,
-      "end": 44.6306,
+      "id": "038-yard",
+      "start": 43.2447,
+      "end": 44.5247,
       "scene": "yard",
       "variant": 1,
       "phrase": 12,
-      "label": "Crews. Cargo. Capital. Risk."
+      "cue": null,
+      "trigger": "fund",
+      "label": "Yard"
     },
     {
-      "id": "027-ledger",
-      "start": 44.6306,
-      "end": 46.6636,
-      "scene": "ledger",
+      "id": "039-yard",
+      "start": 44.5247,
+      "end": 45.8147,
+      "scene": "yard",
       "variant": 2,
       "phrase": 12,
-      "label": "Investment recorded in company books"
+      "cue": null,
+      "trigger": "fund",
+      "label": "Yard"
     },
     {
-      "id": "028-ownership",
-      "start": 46.6636,
-      "end": 48.1504,
+      "id": "040-subscription",
+      "start": 45.8147,
+      "end": 47.2047,
+      "scene": "subscription",
+      "variant": 1,
+      "phrase": 12,
+      "cue": null,
+      "trigger": "clever",
+      "label": "Subscription"
+    },
+    {
+      "id": "041-ownership",
+      "start": 47.2047,
+      "end": 47.6747,
       "scene": "ownership",
       "variant": 0,
       "phrase": 13,
-      "label": "Small stakes. Shared enterprise."
+      "cue": null,
+      "trigger": "What",
+      "label": "Ownership"
     },
     {
-      "id": "029-ownership",
-      "start": 48.1504,
-      "end": 49.6371,
-      "scene": "ownership",
+      "id": "042-pool",
+      "start": 47.6747,
+      "end": 48.9647,
+      "scene": "pool",
+      "variant": 0,
+      "phrase": 13,
+      "cue": null,
+      "trigger": "thousands",
+      "label": "Pool"
+    },
+    {
+      "id": "043-subscription",
+      "start": 48.9647,
+      "end": 49.8947,
+      "scene": "subscription",
       "variant": 1,
       "phrase": 13,
-      "label": "Small stakes. Shared enterprise."
+      "cue": null,
+      "trigger": "invest",
+      "label": "Subscription"
     },
     {
-      "id": "030-ownership",
-      "start": 49.6371,
-      "end": 51.1239,
-      "scene": "ownership",
-      "variant": 2,
+      "id": "044-pool",
+      "start": 49.8947,
+      "end": 51.5247,
+      "scene": "pool",
+      "variant": 1,
       "phrase": 13,
-      "label": "Small stakes. Shared enterprise."
+      "cue": null,
+      "trigger": "one",
+      "label": "Pool"
     },
     {
-      "id": "031-ownership",
-      "start": 51.1239,
-      "end": 52.7145,
-      "scene": "ownership",
+      "id": "045-pool",
+      "start": 51.5247,
+      "end": 52.8747,
+      "scene": "pool",
+      "variant": 2,
+      "phrase": 14,
+      "cue": null,
+      "trigger": "That's",
+      "label": "Pool"
+    },
+    {
+      "id": "046-pool",
+      "start": 52.8747,
+      "end": 53.7147,
+      "scene": "pool",
       "variant": 0,
       "phrase": 14,
-      "label": "Small stakes. Shared enterprise."
-    },
-    {
-      "id": "032-ledger",
-      "start": 52.7145,
-      "end": 54.7233,
-      "scene": "ledger",
-      "variant": 0,
-      "phrase": 15,
-      "label": "Investment recorded in company books"
-    },
-    {
-      "id": "033-ledger",
-      "start": 54.7233,
-      "end": 56.7322,
-      "scene": "ledger",
-      "variant": 1,
-      "phrase": 15,
-      "label": "Investment recorded in company books"
-    },
-    {
-      "id": "034-archive",
-      "start": 56.7322,
-      "end": 58.1677,
-      "scene": "archive",
-      "variant": 0,
-      "phrase": 16,
-      "label": "A receipt is not a bearer share"
-    },
-    {
-      "id": "035-archive",
-      "start": 58.1677,
-      "end": 59.6032,
-      "scene": "archive",
-      "variant": 1,
-      "phrase": 16,
-      "label": "A receipt is not a bearer share"
-    },
-    {
-      "id": "036-harbor",
-      "start": 59.6032,
-      "end": 60.8442,
-      "scene": "harbor",
-      "variant": 0,
-      "phrase": 17,
-      "label": "Amsterdam \u2022 early 1600s"
-    },
-    {
-      "id": "037-harbor",
-      "start": 60.8442,
-      "end": 62.0852,
-      "scene": "harbor",
-      "variant": 1,
-      "phrase": 17,
-      "label": "Amsterdam \u2022 early 1600s"
-    },
-    {
-      "id": "038-ownership",
-      "start": 62.0852,
-      "end": 63.9422,
-      "scene": "ownership",
-      "variant": 0,
-      "phrase": 18,
-      "label": "Small stakes. Shared enterprise."
-    },
-    {
-      "id": "039-ledger",
-      "start": 63.9422,
-      "end": 65.7993,
-      "scene": "ledger",
-      "variant": 1,
-      "phrase": 18,
-      "label": "Investment recorded in company books"
-    },
-    {
-      "id": "040-ownership",
-      "start": 65.7993,
-      "end": 67.6563,
-      "scene": "ownership",
-      "variant": 2,
-      "phrase": 18,
-      "label": "Small stakes. Shared enterprise."
-    },
-    {
-      "id": "041-market",
-      "start": 67.6563,
-      "end": 69.5515,
-      "scene": "market",
-      "variant": 0,
-      "phrase": 19,
-      "label": "Amsterdam \u2022 a market for ownership"
-    },
-    {
-      "id": "042-market",
-      "start": 69.5515,
-      "end": 71.4466,
-      "scene": "market",
-      "variant": 1,
-      "phrase": 19,
-      "label": "Amsterdam \u2022 a market for ownership"
-    },
-    {
-      "id": "043-market",
-      "start": 71.4466,
-      "end": 73.0143,
-      "scene": "market",
-      "variant": 0,
-      "phrase": 20,
-      "label": "Amsterdam \u2022 a market for ownership"
-    },
-    {
-      "id": "044-market",
-      "start": 73.0143,
-      "end": 74.5819,
-      "scene": "market",
-      "variant": 1,
-      "phrase": 20,
-      "label": "Amsterdam \u2022 a market for ownership"
-    },
-    {
-      "id": "045-market",
-      "start": 74.5819,
-      "end": 76.1496,
-      "scene": "market",
-      "variant": 2,
-      "phrase": 20,
-      "label": "Amsterdam \u2022 a market for ownership"
-    },
-    {
-      "id": "046-ledger",
-      "start": 76.1496,
-      "end": 77.7233,
-      "scene": "ledger",
-      "variant": 0,
-      "phrase": 21,
-      "label": "Investment recorded in company books"
+      "cue": null,
+      "trigger": "That's",
+      "label": "Pool"
     },
     {
       "id": "047-ledger",
-      "start": 77.7233,
-      "end": 79.297,
+      "start": 53.7147,
+      "end": 54.4347,
       "scene": "ledger",
       "variant": 1,
-      "phrase": 21,
-      "label": "Investment recorded in company books"
+      "phrase": 15,
+      "cue": "VOC",
+      "trigger": "The",
+      "label": "Ledger"
     },
     {
-      "id": "048-ledger",
-      "start": 79.297,
-      "end": 80.8707,
-      "scene": "ledger",
+      "id": "048-pool",
+      "start": 54.4347,
+      "end": 55.1847,
+      "scene": "pool",
       "variant": 2,
-      "phrase": 21,
-      "label": "Investment recorded in company books"
+      "phrase": 15,
+      "cue": null,
+      "trigger": "raised",
+      "label": "Pool"
     },
     {
-      "id": "049-market",
-      "start": 80.8707,
-      "end": 82.764,
-      "scene": "market",
-      "variant": 0,
-      "phrase": 22,
-      "label": "Amsterdam \u2022 a market for ownership"
-    },
-    {
-      "id": "050-market",
-      "start": 82.764,
-      "end": 84.6573,
-      "scene": "market",
+      "id": "049-subscription",
+      "start": 55.1847,
+      "end": 56.5747,
+      "scene": "subscription",
       "variant": 1,
-      "phrase": 22,
-      "label": "Amsterdam \u2022 a market for ownership"
+      "phrase": 15,
+      "cue": null,
+      "trigger": "investors",
+      "label": "Subscription"
     },
     {
-      "id": "051-routes",
-      "start": 84.6573,
-      "end": 86.2922,
-      "scene": "routes",
-      "variant": 0,
-      "phrase": 23,
-      "label": "Long-distance commercial networks"
+      "id": "050-ownership",
+      "start": 56.5747,
+      "end": 57.9147,
+      "scene": "ownership",
+      "variant": 2,
+      "phrase": 15,
+      "cue": null,
+      "trigger": "shares",
+      "label": "Ownership"
     },
     {
-      "id": "052-spice",
-      "start": 86.2922,
-      "end": 87.9272,
-      "scene": "spice",
+      "id": "051-archive",
+      "start": 57.9147,
+      "end": 59.0647,
+      "scene": "archive",
       "variant": 1,
-      "phrase": 23,
-      "label": "Spices drove the trade"
+      "phrase": 16,
+      "cue": null,
+      "trigger": "And",
+      "label": "Archive"
+    },
+    {
+      "id": "052-archive",
+      "start": 59.0647,
+      "end": 60.0247,
+      "scene": "archive",
+      "variant": 2,
+      "phrase": 16,
+      "cue": null,
+      "trigger": "And",
+      "label": "Archive"
     },
     {
       "id": "053-harbor",
-      "start": 87.9272,
-      "end": 89.5621,
+      "start": 60.0247,
+      "end": 61.1247,
       "scene": "harbor",
-      "variant": 2,
-      "phrase": 23,
-      "label": "Amsterdam \u2022 early 1600s"
+      "variant": 1,
+      "phrase": 17,
+      "cue": null,
+      "trigger": "You",
+      "label": "Harbor"
     },
     {
-      "id": "054-routes",
-      "start": 89.5621,
-      "end": 91.197,
+      "id": "054-stake",
+      "start": 61.1247,
+      "end": 62.0947,
+      "scene": "stake",
+      "variant": 0,
+      "phrase": 17,
+      "cue": null,
+      "trigger": "entire",
+      "label": "Stake"
+    },
+    {
+      "id": "055-ownership",
+      "start": 62.0947,
+      "end": 63.1147,
+      "scene": "ownership",
+      "variant": 2,
+      "phrase": 17,
+      "cue": null,
+      "trigger": "participate.",
+      "label": "Ownership"
+    },
+    {
+      "id": "056-stake",
+      "start": 63.1147,
+      "end": 63.7747,
+      "scene": "stake",
+      "variant": 1,
+      "phrase": 18,
+      "cue": null,
+      "trigger": "You",
+      "label": "Stake"
+    },
+    {
+      "id": "057-stake",
+      "start": 63.7747,
+      "end": 65.4747,
+      "scene": "stake",
+      "variant": 2,
+      "phrase": 18,
+      "cue": null,
+      "trigger": "small",
+      "label": "Stake"
+    },
+    {
+      "id": "058-ledger",
+      "start": 65.4747,
+      "end": 67.1047,
+      "scene": "ledger",
+      "variant": 1,
+      "phrase": 18,
+      "cue": "Not guaranteed",
+      "trigger": "potentially",
+      "label": "Ledger"
+    },
+    {
+      "id": "059-returns",
+      "start": 67.1047,
+      "end": 67.9947,
+      "scene": "returns",
+      "variant": 1,
+      "phrase": 18,
+      "cue": null,
+      "trigger": "profits!",
+      "label": "Returns"
+    },
+    {
+      "id": "060-market",
+      "start": 67.9947,
+      "end": 68.7847,
+      "scene": "market",
+      "variant": 1,
+      "phrase": 19,
+      "cue": null,
+      "trigger": "And",
+      "label": "Market"
+    },
+    {
+      "id": "061-transfer",
+      "start": 68.7847,
+      "end": 70.3747,
+      "scene": "transfer",
+      "variant": 1,
+      "phrase": 19,
+      "cue": null,
+      "trigger": "sell",
+      "label": "Transfer"
+    },
+    {
+      "id": "062-subscription",
+      "start": 70.3747,
+      "end": 71.4466,
+      "scene": "subscription",
+      "variant": 1,
+      "phrase": 19,
+      "cue": null,
+      "trigger": "do",
+      "label": "Subscription"
+    },
+    {
+      "id": "063-market",
+      "start": 71.4466,
+      "end": 72.6066,
+      "scene": "market",
+      "variant": 0,
+      "phrase": 20,
+      "cue": null,
+      "trigger": "This",
+      "label": "Market"
+    },
+    {
+      "id": "064-market",
+      "start": 72.6066,
+      "end": 74.0266,
+      "scene": "market",
+      "variant": 1,
+      "phrase": 20,
+      "cue": null,
+      "trigger": "active",
+      "label": "Market"
+    },
+    {
+      "id": "065-transfer",
+      "start": 74.0266,
+      "end": 74.5066,
+      "scene": "transfer",
+      "variant": 1,
+      "phrase": 20,
+      "cue": null,
+      "trigger": "shares",
+      "label": "Transfer"
+    },
+    {
+      "id": "066-market",
+      "start": 74.5066,
+      "end": 75.5666,
+      "scene": "market",
+      "variant": 0,
+      "phrase": 20,
+      "cue": "Amsterdam",
+      "trigger": "Amsterdam.",
+      "label": "Market"
+    },
+    {
+      "id": "067-market",
+      "start": 75.5666,
+      "end": 77.0866,
+      "scene": "market",
+      "variant": 2,
+      "phrase": 21,
+      "cue": null,
+      "trigger": "Suddenly,",
+      "label": "Market"
+    },
+    {
+      "id": "068-market",
+      "start": 77.0866,
+      "end": 77.9166,
+      "scene": "market",
+      "variant": 0,
+      "phrase": 21,
+      "cue": null,
+      "trigger": "Suddenly,",
+      "label": "Market"
+    },
+    {
+      "id": "069-ledger",
+      "start": 77.9166,
+      "end": 79.6166,
+      "scene": "ledger",
+      "variant": 1,
+      "phrase": 21,
+      "cue": null,
+      "trigger": "wealthy",
+      "label": "Ledger"
+    },
+    {
+      "id": "070-yard",
+      "start": 79.6166,
+      "end": 80.5766,
+      "scene": "yard",
+      "variant": 1,
+      "phrase": 21,
+      "cue": null,
+      "trigger": "ships.",
+      "label": "Yard"
+    },
+    {
+      "id": "071-market",
+      "start": 80.5766,
+      "end": 81.1266,
+      "scene": "market",
+      "variant": 1,
+      "phrase": 22,
+      "cue": null,
+      "trigger": "People",
+      "label": "Market"
+    },
+    {
+      "id": "072-transfer",
+      "start": 81.1266,
+      "end": 82.0566,
+      "scene": "transfer",
+      "variant": 1,
+      "phrase": 22,
+      "cue": null,
+      "trigger": "buy",
+      "label": "Transfer"
+    },
+    {
+      "id": "073-ownership",
+      "start": 82.0566,
+      "end": 82.6466,
+      "scene": "ownership",
+      "variant": 1,
+      "phrase": 22,
+      "cue": null,
+      "trigger": "ownership",
+      "label": "Ownership"
+    },
+    {
+      "id": "074-pool",
+      "start": 82.6466,
+      "end": 83.9666,
+      "scene": "pool",
+      "variant": 1,
+      "phrase": 22,
+      "cue": null,
+      "trigger": "massive",
+      "label": "Pool"
+    },
+    {
+      "id": "075-harbor",
+      "start": 83.9666,
+      "end": 85.2566,
+      "scene": "harbor",
+      "variant": 0,
+      "phrase": 23,
+      "cue": null,
+      "trigger": "The",
+      "label": "Harbor"
+    },
+    {
+      "id": "076-routes",
+      "start": 85.2566,
+      "end": 87.1266,
       "scene": "routes",
       "variant": 0,
       "phrase": 23,
-      "label": "Long-distance commercial networks"
+      "cue": null,
+      "trigger": "enormous",
+      "label": "Routes"
     },
     {
-      "id": "055-fort",
-      "start": 91.197,
-      "end": 93.1223,
-      "scene": "fort",
-      "variant": 0,
-      "phrase": 24,
-      "label": "Commercial power. Human cost."
+      "id": "077-spice",
+      "start": 87.1266,
+      "end": 88.5466,
+      "scene": "spice",
+      "variant": 1,
+      "phrase": 23,
+      "cue": null,
+      "trigger": "trading",
+      "label": "Spice"
     },
     {
-      "id": "056-fort",
-      "start": 93.1223,
-      "end": 94.8973,
-      "scene": "fort",
-      "variant": 0,
-      "phrase": 25,
-      "label": "Commercial power. Human cost."
+      "id": "078-cargo",
+      "start": 88.5466,
+      "end": 89.4666,
+      "scene": "cargo",
+      "variant": 1,
+      "phrase": 23,
+      "cue": null,
+      "trigger": "goods",
+      "label": "Cargo"
     },
     {
-      "id": "057-fort",
-      "start": 94.8973,
-      "end": 96.6723,
+      "id": "079-routes",
+      "start": 89.4666,
+      "end": 90.2866,
+      "scene": "routes",
+      "variant": 1,
+      "phrase": 23,
+      "cue": null,
+      "trigger": "world.",
+      "label": "Routes"
+    },
+    {
+      "id": "080-fort",
+      "start": 90.2866,
+      "end": 92.3866,
       "scene": "fort",
       "variant": 1,
-      "phrase": 25,
-      "label": "Commercial power. Human cost."
+      "phrase": 24,
+      "cue": null,
+      "trigger": "But",
+      "label": "Fort"
     },
     {
-      "id": "058-fort",
-      "start": 96.6723,
-      "end": 98.4474,
+      "id": "081-fort",
+      "start": 92.3866,
+      "end": 93.8266,
+      "scene": "fort",
+      "variant": 0,
+      "phrase": 25,
+      "cue": null,
+      "trigger": "The",
+      "label": "Fort"
+    },
+    {
+      "id": "082-cannon",
+      "start": 93.8266,
+      "end": 95.0866,
+      "scene": "cannon",
+      "variant": 0,
+      "phrase": 25,
+      "cue": null,
+      "trigger": "military",
+      "label": "Cannon"
+    },
+    {
+      "id": "083-fort",
+      "start": 95.0866,
+      "end": 96.7266,
+      "scene": "fort",
+      "variant": 0,
+      "phrase": 25,
+      "cue": null,
+      "trigger": "controlled",
+      "label": "Fort"
+    },
+    {
+      "id": "084-labour",
+      "start": 96.7266,
+      "end": 97.8566,
+      "scene": "labour",
+      "variant": 1,
+      "phrase": 25,
+      "cue": null,
+      "trigger": "exploited",
+      "label": "Labour"
+    },
+    {
+      "id": "085-fort",
+      "start": 97.8566,
+      "end": 99.7266,
       "scene": "fort",
       "variant": 2,
       "phrase": 25,
-      "label": "Commercial power. Human cost."
+      "cue": null,
+      "trigger": "protect",
+      "label": "Fort"
     },
     {
-      "id": "059-fort",
-      "start": 98.4474,
-      "end": 100.2224,
-      "scene": "fort",
-      "variant": 0,
-      "phrase": 25,
-      "label": "Commercial power. Human cost."
-    },
-    {
-      "id": "060-archive",
-      "start": 100.2224,
-      "end": 102.1361,
-      "scene": "archive",
-      "variant": 0,
-      "phrase": 26,
-      "label": "A receipt is not a bearer share"
-    },
-    {
-      "id": "061-archive",
-      "start": 102.1361,
-      "end": 104.0499,
+      "id": "086-archive",
+      "start": 99.7266,
+      "end": 101.1366,
       "scene": "archive",
       "variant": 1,
       "phrase": 26,
-      "label": "A receipt is not a bearer share"
+      "cue": null,
+      "trigger": "So",
+      "label": "Archive"
     },
     {
-      "id": "062-fort",
-      "start": 104.0499,
-      "end": 105.7623,
-      "scene": "fort",
-      "variant": 0,
-      "phrase": 27,
-      "label": "Commercial power. Human cost."
+      "id": "087-archive",
+      "start": 101.1366,
+      "end": 102.1266,
+      "scene": "archive",
+      "variant": 2,
+      "phrase": 26,
+      "cue": null,
+      "trigger": "So",
+      "label": "Archive"
     },
     {
-      "id": "063-ledger",
-      "start": 105.7623,
-      "end": 107.4748,
+      "id": "088-ledger",
+      "start": 102.1266,
+      "end": 103.6266,
       "scene": "ledger",
       "variant": 1,
-      "phrase": 27,
-      "label": "Investment recorded in company books"
+      "phrase": 26,
+      "cue": null,
+      "trigger": "business",
+      "label": "Ledger"
     },
     {
-      "id": "064-fort",
-      "start": 107.4748,
-      "end": 109.1872,
+      "id": "089-routes",
+      "start": 103.6266,
+      "end": 105.0266,
+      "scene": "routes",
+      "variant": 1,
+      "phrase": 27,
+      "cue": null,
+      "trigger": "It",
+      "label": "Routes"
+    },
+    {
+      "id": "090-spice",
+      "start": 105.0266,
+      "end": 105.8766,
+      "scene": "spice",
+      "variant": 1,
+      "phrase": 27,
+      "cue": null,
+      "trigger": "trade,",
+      "label": "Spice"
+    },
+    {
+      "id": "091-subscription",
+      "start": 105.8766,
+      "end": 106.8566,
+      "scene": "subscription",
+      "variant": 1,
+      "phrase": 27,
+      "cue": null,
+      "trigger": "money",
+      "label": "Subscription"
+    },
+    {
+      "id": "092-fort",
+      "start": 106.8566,
+      "end": 107.9366,
       "scene": "fort",
-      "variant": 2,
+      "variant": 1,
       "phrase": 27,
-      "label": "Commercial power. Human cost."
+      "cue": null,
+      "trigger": "power",
+      "label": "Fort"
     },
     {
-      "id": "065-archive",
-      "start": 109.1872,
-      "end": 110.9635,
+      "id": "093-labour",
+      "start": 107.9366,
+      "end": 109.1427,
+      "scene": "labour",
+      "variant": 1,
+      "phrase": 27,
+      "cue": null,
+      "trigger": "connected.",
+      "label": "Labour"
+    },
+    {
+      "id": "094-archive",
+      "start": 109.1427,
+      "end": 110.6427,
       "scene": "archive",
-      "variant": 0,
+      "variant": 1,
       "phrase": 28,
-      "label": "A receipt is not a bearer share"
+      "cue": null,
+      "trigger": "And",
+      "label": "Archive"
     },
     {
-      "id": "066-modern",
-      "start": 110.9635,
-      "end": 112.7862,
+      "id": "095-archive",
+      "start": 110.6427,
+      "end": 111.4227,
+      "scene": "archive",
+      "variant": 2,
+      "phrase": 28,
+      "cue": null,
+      "trigger": "And",
+      "label": "Archive"
+    },
+    {
+      "id": "096-archive",
+      "start": 111.4227,
+      "end": 111.9127,
+      "scene": "archive",
+      "variant": 1,
+      "phrase": 29,
+      "cue": null,
+      "trigger": "More",
+      "label": "Archive"
+    },
+    {
+      "id": "097-modern",
+      "start": 111.9127,
+      "end": 112.8127,
       "scene": "modern",
       "variant": 0,
       "phrase": 29,
-      "label": "A tiny piece. A very long history."
+      "cue": "400+ years later",
+      "trigger": "400",
+      "label": "Modern"
     },
     {
-      "id": "067-modern",
-      "start": 112.7862,
-      "end": 114.6088,
+      "id": "098-modern",
+      "start": 112.8127,
+      "end": 114.0427,
       "scene": "modern",
       "variant": 1,
       "phrase": 29,
-      "label": "A tiny piece. A very long history."
+      "cue": null,
+      "trigger": "400",
+      "label": "Modern"
     },
     {
-      "id": "068-modern",
-      "start": 114.6088,
-      "end": 116.4315,
+      "id": "099-modern",
+      "start": 114.0427,
+      "end": 115.9827,
+      "scene": "modern",
+      "variant": 1,
+      "phrase": 29,
+      "cue": null,
+      "trigger": "buy",
+      "label": "Modern"
+    },
+    {
+      "id": "100-transfer",
+      "start": 115.9827,
+      "end": 117.2827,
+      "scene": "transfer",
+      "variant": 1,
+      "phrase": 29,
+      "cue": null,
+      "trigger": "market\u2026",
+      "label": "Transfer"
+    },
+    {
+      "id": "101-modern",
+      "start": 117.2827,
+      "end": 118.5527,
       "scene": "modern",
       "variant": 2,
-      "phrase": 29,
-      "label": "A tiny piece. A very long history."
-    },
-    {
-      "id": "069-archive",
-      "start": 116.4315,
-      "end": 118.4801,
-      "scene": "archive",
-      "variant": 0,
       "phrase": 30,
-      "label": "A receipt is not a bearer share"
+      "cue": null,
+      "trigger": "You're",
+      "label": "Modern"
     },
     {
-      "id": "070-market",
-      "start": 118.4801,
-      "end": 120.5288,
+      "id": "102-market",
+      "start": 118.5527,
+      "end": 119.9227,
       "scene": "market",
       "variant": 1,
       "phrase": 30,
-      "label": "Amsterdam \u2022 a market for ownership"
+      "cue": null,
+      "trigger": "financial",
+      "label": "Market"
     },
     {
-      "id": "071-modern",
-      "start": 120.5288,
-      "end": 122.5774,
-      "scene": "modern",
-      "variant": 2,
+      "id": "103-archive",
+      "start": 119.9227,
+      "end": 121.0727,
+      "scene": "archive",
+      "variant": 1,
       "phrase": 30,
-      "label": "A tiny piece. A very long history."
+      "cue": null,
+      "trigger": "early",
+      "label": "Archive"
     },
     {
-      "id": "072-modern",
-      "start": 122.5774,
-      "end": 123.9306,
+      "id": "104-harbor",
+      "start": 121.0727,
+      "end": 122.1527,
+      "scene": "harbor",
+      "variant": 1,
+      "phrase": 30,
+      "cue": "VOC",
+      "trigger": "VOC",
+      "label": "Harbor"
+    },
+    {
+      "id": "105-modern",
+      "start": 122.1527,
+      "end": 122.8727,
       "scene": "modern",
-      "variant": 0,
-      "phrase": 31,
-      "label": "A tiny piece. A very long history."
+      "variant": 1,
+      "phrase": 30,
+      "cue": null,
+      "trigger": "shape.",
+      "label": "Modern"
     },
     {
-      "id": "073-modern",
-      "start": 123.9306,
-      "end": 125.2838,
+      "id": "106-modern",
+      "start": 122.8727,
+      "end": 123.9427,
       "scene": "modern",
       "variant": 1,
       "phrase": 31,
-      "label": "A tiny piece. A very long history."
+      "cue": null,
+      "trigger": "The",
+      "label": "Modern"
     },
     {
-      "id": "074-harbor",
-      "start": 125.2838,
-      "end": 127.3692,
+      "id": "107-transfer",
+      "start": 123.9427,
+      "end": 124.7427,
+      "scene": "transfer",
+      "variant": 1,
+      "phrase": 31,
+      "cue": null,
+      "trigger": "stock,",
+      "label": "Transfer"
+    },
+    {
+      "id": "108-archive",
+      "start": 124.7427,
+      "end": 125.7327,
+      "scene": "archive",
+      "variant": 1,
+      "phrase": 31,
+      "cue": null,
+      "trigger": "remember\u2026",
+      "label": "Archive"
+    },
+    {
+      "id": "109-stake",
+      "start": 125.7327,
+      "end": 126.9327,
+      "scene": "stake",
+      "variant": 1,
+      "phrase": 32,
+      "cue": null,
+      "trigger": "the",
+      "label": "Stake"
+    },
+    {
+      "id": "110-ownership",
+      "start": 126.9327,
+      "end": 127.9227,
+      "scene": "ownership",
+      "variant": 2,
+      "phrase": 32,
+      "cue": null,
+      "trigger": "tiny",
+      "label": "Ownership"
+    },
+    {
+      "id": "111-harbor",
+      "start": 127.9227,
+      "end": 128.9627,
       "scene": "harbor",
       "variant": 0,
       "phrase": 32,
-      "label": "Amsterdam \u2022 early 1600s"
+      "cue": null,
+      "trigger": "giant",
+      "label": "Harbor"
     },
     {
-      "id": "075-archive",
-      "start": 127.3692,
-      "end": 129.4547,
+      "id": "112-archive",
+      "start": 128.9627,
+      "end": 130.1827,
       "scene": "archive",
       "variant": 1,
       "phrase": 32,
-      "label": "A receipt is not a bearer share"
+      "cue": null,
+      "trigger": "history",
+      "label": "Archive"
     },
     {
-      "id": "076-modern",
-      "start": 129.4547,
+      "id": "113-modern",
+      "start": 130.1827,
       "end": 131.5401,
       "scene": "modern",
-      "variant": 2,
+      "variant": 1,
       "phrase": 32,
-      "label": "A tiny piece. A very long history."
+      "cue": null,
+      "trigger": "centuries!",
+      "label": "Modern"
     }
   ],
-  "pace": "Narration-led hard cuts averaging approximately two seconds; restrained push/track per shot. No constant orbit.",
-  "limits": "Sentence and caption subdivisions are silence-assisted estimates, not forced alignment. Maps, characters, ledgers and ships are original illustrative reconstructions."
+  "anchors": [
+    {
+      "time": 0.14,
+      "scene": "modern",
+      "phrase": 0,
+      "trigger": "What",
+      "wordIndex": 0
+    },
+    {
+      "time": 1.17,
+      "scene": "stake",
+      "phrase": 0,
+      "trigger": "tiny",
+      "wordIndex": 6
+    },
+    {
+      "time": 3.4,
+      "scene": "ownership",
+      "phrase": 1,
+      "trigger": "And",
+      "wordIndex": 0
+    },
+    {
+      "time": 4.54,
+      "scene": "modern",
+      "phrase": 1,
+      "trigger": "without",
+      "wordIndex": 4
+    },
+    {
+      "time": 6.67,
+      "scene": "modern",
+      "phrase": 2,
+      "trigger": "Sounds",
+      "wordIndex": 0
+    },
+    {
+      "time": 8.83,
+      "scene": "archive",
+      "phrase": 3,
+      "trigger": "But",
+      "wordIndex": 0
+    },
+    {
+      "time": 9.35,
+      "scene": "harbor",
+      "phrase": 3,
+      "trigger": "1600s,",
+      "wordIndex": 4
+    },
+    {
+      "time": 12.66,
+      "scene": "harbor",
+      "phrase": 4,
+      "trigger": "And",
+      "wordIndex": 0
+    },
+    {
+      "time": 14.8,
+      "scene": "routes",
+      "phrase": 4,
+      "trigger": "entire",
+      "wordIndex": 8
+    },
+    {
+      "time": 16.95,
+      "scene": "harbor",
+      "phrase": 5,
+      "trigger": "Meet",
+      "wordIndex": 0
+    },
+    {
+      "time": 17.32,
+      "scene": "archive",
+      "phrase": 5,
+      "trigger": "Dutch",
+      "wordIndex": 2
+    },
+    {
+      "time": 21.3,
+      "scene": "archive",
+      "phrase": 6,
+      "trigger": "Back",
+      "wordIndex": 0
+    },
+    {
+      "time": 21.71,
+      "scene": "ledger",
+      "phrase": 6,
+      "trigger": "1602,",
+      "wordIndex": 2
+    },
+    {
+      "time": 24.83,
+      "scene": "spice",
+      "phrase": 6,
+      "trigger": "incredibly",
+      "wordIndex": 9
+    },
+    {
+      "time": 27.01,
+      "scene": "yard",
+      "phrase": 7,
+      "trigger": "But",
+      "wordIndex": 0
+    },
+    {
+      "time": 28.92,
+      "scene": "ledger",
+      "phrase": 7,
+      "trigger": "ridiculously",
+      "wordIndex": 7
+    },
+    {
+      "time": 30.58,
+      "scene": "yard",
+      "phrase": 8,
+      "trigger": "Ships",
+      "wordIndex": 0
+    },
+    {
+      "time": 31.18,
+      "scene": "crew",
+      "phrase": 8,
+      "trigger": "crews,",
+      "wordIndex": 2
+    },
+    {
+      "time": 31.87,
+      "scene": "cargo",
+      "phrase": 8,
+      "trigger": "supplies,",
+      "wordIndex": 3
+    },
+    {
+      "time": 32.91,
+      "scene": "cannon",
+      "phrase": 8,
+      "trigger": "weapons",
+      "wordIndex": 4
+    },
+    {
+      "time": 33.55,
+      "scene": "voyage",
+      "phrase": 8,
+      "trigger": "months",
+      "wordIndex": 6
+    },
+    {
+      "time": 34.73,
+      "scene": "storm",
+      "phrase": 9,
+      "trigger": "And",
+      "wordIndex": 0
+    },
+    {
+      "time": 36.31,
+      "scene": "returns",
+      "phrase": 10,
+      "trigger": "Some",
+      "wordIndex": 0
+    },
+    {
+      "time": 37.45,
+      "scene": "spice",
+      "phrase": 10,
+      "trigger": "fortunes.",
+      "wordIndex": 4
+    },
+    {
+      "time": 38.56,
+      "scene": "storm",
+      "phrase": 11,
+      "trigger": "Others",
+      "wordIndex": 0
+    },
+    {
+      "time": 40.6847,
+      "scene": "ledger",
+      "phrase": 12,
+      "trigger": "So",
+      "wordIndex": 0
+    },
+    {
+      "time": 42.2447,
+      "scene": "ledger",
+      "phrase": 12,
+      "trigger": "wealthy",
+      "wordIndex": 6
+    },
+    {
+      "time": 43.2447,
+      "scene": "yard",
+      "phrase": 12,
+      "trigger": "fund",
+      "wordIndex": 8
+    },
+    {
+      "time": 45.8147,
+      "scene": "subscription",
+      "phrase": 12,
+      "trigger": "clever",
+      "wordIndex": 17
+    },
+    {
+      "time": 47.2047,
+      "scene": "ownership",
+      "phrase": 13,
+      "trigger": "What",
+      "wordIndex": 0
+    },
+    {
+      "time": 47.6747,
+      "scene": "pool",
+      "phrase": 13,
+      "trigger": "thousands",
+      "wordIndex": 2
+    },
+    {
+      "time": 48.9647,
+      "scene": "subscription",
+      "phrase": 13,
+      "trigger": "invest",
+      "wordIndex": 6
+    },
+    {
+      "time": 49.8947,
+      "scene": "pool",
+      "phrase": 13,
+      "trigger": "one",
+      "wordIndex": 9
+    },
+    {
+      "time": 51.5247,
+      "scene": "pool",
+      "phrase": 14,
+      "trigger": "That's",
+      "wordIndex": 0
+    },
+    {
+      "time": 53.7147,
+      "scene": "ledger",
+      "phrase": 15,
+      "trigger": "The",
+      "wordIndex": 0
+    },
+    {
+      "time": 54.4347,
+      "scene": "pool",
+      "phrase": 15,
+      "trigger": "raised",
+      "wordIndex": 2
+    },
+    {
+      "time": 55.1847,
+      "scene": "subscription",
+      "phrase": 15,
+      "trigger": "investors",
+      "wordIndex": 5
+    },
+    {
+      "time": 56.5747,
+      "scene": "ownership",
+      "phrase": 15,
+      "trigger": "shares",
+      "wordIndex": 9
+    },
+    {
+      "time": 57.9147,
+      "scene": "archive",
+      "phrase": 16,
+      "trigger": "And",
+      "wordIndex": 0
+    },
+    {
+      "time": 60.0247,
+      "scene": "harbor",
+      "phrase": 17,
+      "trigger": "You",
+      "wordIndex": 0
+    },
+    {
+      "time": 61.1247,
+      "scene": "stake",
+      "phrase": 17,
+      "trigger": "entire",
+      "wordIndex": 6
+    },
+    {
+      "time": 62.0947,
+      "scene": "ownership",
+      "phrase": 17,
+      "trigger": "participate.",
+      "wordIndex": 9
+    },
+    {
+      "time": 63.1147,
+      "scene": "stake",
+      "phrase": 18,
+      "trigger": "You",
+      "wordIndex": 0
+    },
+    {
+      "time": 63.7747,
+      "scene": "stake",
+      "phrase": 18,
+      "trigger": "small",
+      "wordIndex": 4
+    },
+    {
+      "time": 65.4747,
+      "scene": "ledger",
+      "phrase": 18,
+      "trigger": "potentially",
+      "wordIndex": 10
+    },
+    {
+      "time": 67.1047,
+      "scene": "returns",
+      "phrase": 18,
+      "trigger": "profits!",
+      "wordIndex": 15
+    },
+    {
+      "time": 67.9947,
+      "scene": "market",
+      "phrase": 19,
+      "trigger": "And",
+      "wordIndex": 0
+    },
+    {
+      "time": 68.7847,
+      "scene": "transfer",
+      "phrase": 19,
+      "trigger": "sell",
+      "wordIndex": 5
+    },
+    {
+      "time": 70.3747,
+      "scene": "subscription",
+      "phrase": 19,
+      "trigger": "do",
+      "wordIndex": 10
+    },
+    {
+      "time": 71.4466,
+      "scene": "market",
+      "phrase": 20,
+      "trigger": "This",
+      "wordIndex": 0
+    },
+    {
+      "time": 72.6066,
+      "scene": "market",
+      "phrase": 20,
+      "trigger": "active",
+      "wordIndex": 4
+    },
+    {
+      "time": 74.0266,
+      "scene": "transfer",
+      "phrase": 20,
+      "trigger": "shares",
+      "wordIndex": 8
+    },
+    {
+      "time": 74.5066,
+      "scene": "market",
+      "phrase": 20,
+      "trigger": "Amsterdam.",
+      "wordIndex": 10
+    },
+    {
+      "time": 75.5666,
+      "scene": "market",
+      "phrase": 21,
+      "trigger": "Suddenly,",
+      "wordIndex": 0
+    },
+    {
+      "time": 77.9166,
+      "scene": "ledger",
+      "phrase": 21,
+      "trigger": "wealthy",
+      "wordIndex": 5
+    },
+    {
+      "time": 79.6166,
+      "scene": "yard",
+      "phrase": 21,
+      "trigger": "ships.",
+      "wordIndex": 10
+    },
+    {
+      "time": 80.5766,
+      "scene": "market",
+      "phrase": 22,
+      "trigger": "People",
+      "wordIndex": 0
+    },
+    {
+      "time": 81.1266,
+      "scene": "transfer",
+      "phrase": 22,
+      "trigger": "buy",
+      "wordIndex": 2
+    },
+    {
+      "time": 82.0566,
+      "scene": "ownership",
+      "phrase": 22,
+      "trigger": "ownership",
+      "wordIndex": 5
+    },
+    {
+      "time": 82.6466,
+      "scene": "pool",
+      "phrase": 22,
+      "trigger": "massive",
+      "wordIndex": 8
+    },
+    {
+      "time": 83.9666,
+      "scene": "harbor",
+      "phrase": 23,
+      "trigger": "The",
+      "wordIndex": 0
+    },
+    {
+      "time": 85.2566,
+      "scene": "routes",
+      "phrase": 23,
+      "trigger": "enormous",
+      "wordIndex": 5
+    },
+    {
+      "time": 87.1266,
+      "scene": "spice",
+      "phrase": 23,
+      "trigger": "trading",
+      "wordIndex": 8
+    },
+    {
+      "time": 88.5466,
+      "scene": "cargo",
+      "phrase": 23,
+      "trigger": "goods",
+      "wordIndex": 12
+    },
+    {
+      "time": 89.4666,
+      "scene": "routes",
+      "phrase": 23,
+      "trigger": "world.",
+      "wordIndex": 15
+    },
+    {
+      "time": 90.2866,
+      "scene": "fort",
+      "phrase": 24,
+      "trigger": "But",
+      "wordIndex": 0
+    },
+    {
+      "time": 92.3866,
+      "scene": "fort",
+      "phrase": 25,
+      "trigger": "The",
+      "wordIndex": 0
+    },
+    {
+      "time": 93.8266,
+      "scene": "cannon",
+      "phrase": 25,
+      "trigger": "military",
+      "wordIndex": 4
+    },
+    {
+      "time": 95.0866,
+      "scene": "fort",
+      "phrase": 25,
+      "trigger": "controlled",
+      "wordIndex": 6
+    },
+    {
+      "time": 96.7266,
+      "scene": "labour",
+      "phrase": 25,
+      "trigger": "exploited",
+      "wordIndex": 9
+    },
+    {
+      "time": 97.8566,
+      "scene": "fort",
+      "phrase": 25,
+      "trigger": "protect",
+      "wordIndex": 12
+    },
+    {
+      "time": 99.7266,
+      "scene": "archive",
+      "phrase": 26,
+      "trigger": "So",
+      "wordIndex": 0
+    },
+    {
+      "time": 102.1266,
+      "scene": "ledger",
+      "phrase": 26,
+      "trigger": "business",
+      "wordIndex": 8
+    },
+    {
+      "time": 103.6266,
+      "scene": "routes",
+      "phrase": 27,
+      "trigger": "It",
+      "wordIndex": 0
+    },
+    {
+      "time": 105.0266,
+      "scene": "spice",
+      "phrase": 27,
+      "trigger": "trade,",
+      "wordIndex": 7
+    },
+    {
+      "time": 105.8766,
+      "scene": "subscription",
+      "phrase": 27,
+      "trigger": "money",
+      "wordIndex": 8
+    },
+    {
+      "time": 106.8566,
+      "scene": "fort",
+      "phrase": 27,
+      "trigger": "power",
+      "wordIndex": 10
+    },
+    {
+      "time": 107.9366,
+      "scene": "labour",
+      "phrase": 27,
+      "trigger": "connected.",
+      "wordIndex": 12
+    },
+    {
+      "time": 109.1427,
+      "scene": "archive",
+      "phrase": 28,
+      "trigger": "And",
+      "wordIndex": 0
+    },
+    {
+      "time": 111.4227,
+      "scene": "archive",
+      "phrase": 29,
+      "trigger": "More",
+      "wordIndex": 0
+    },
+    {
+      "time": 111.9127,
+      "scene": "modern",
+      "phrase": 29,
+      "trigger": "400",
+      "wordIndex": 2
+    },
+    {
+      "time": 114.0427,
+      "scene": "modern",
+      "phrase": 29,
+      "trigger": "buy",
+      "wordIndex": 7
+    },
+    {
+      "time": 115.9827,
+      "scene": "transfer",
+      "phrase": 29,
+      "trigger": "market\u2026",
+      "wordIndex": 15
+    },
+    {
+      "time": 117.2827,
+      "scene": "modern",
+      "phrase": 30,
+      "trigger": "You're",
+      "wordIndex": 0
+    },
+    {
+      "time": 118.5527,
+      "scene": "market",
+      "phrase": 30,
+      "trigger": "financial",
+      "wordIndex": 4
+    },
+    {
+      "time": 119.9227,
+      "scene": "archive",
+      "phrase": 30,
+      "trigger": "early",
+      "wordIndex": 7
+    },
+    {
+      "time": 121.0727,
+      "scene": "harbor",
+      "phrase": 30,
+      "trigger": "VOC",
+      "wordIndex": 11
+    },
+    {
+      "time": 122.1527,
+      "scene": "modern",
+      "phrase": 30,
+      "trigger": "shape.",
+      "wordIndex": 13
+    },
+    {
+      "time": 122.8727,
+      "scene": "modern",
+      "phrase": 31,
+      "trigger": "The",
+      "wordIndex": 0
+    },
+    {
+      "time": 123.9427,
+      "scene": "transfer",
+      "phrase": 31,
+      "trigger": "stock,",
+      "wordIndex": 6
+    },
+    {
+      "time": 124.7427,
+      "scene": "archive",
+      "phrase": 31,
+      "trigger": "remember\u2026",
+      "wordIndex": 7
+    },
+    {
+      "time": 125.7327,
+      "scene": "stake",
+      "phrase": 32,
+      "trigger": "the",
+      "wordIndex": 0
+    },
+    {
+      "time": 126.9327,
+      "scene": "ownership",
+      "phrase": 32,
+      "trigger": "tiny",
+      "wordIndex": 5
+    },
+    {
+      "time": 127.9227,
+      "scene": "harbor",
+      "phrase": 32,
+      "trigger": "giant",
+      "wordIndex": 9
+    },
+    {
+      "time": 128.9627,
+      "scene": "archive",
+      "phrase": 32,
+      "trigger": "history",
+      "wordIndex": 13
+    },
+    {
+      "time": 130.1827,
+      "scene": "modern",
+      "phrase": 32,
+      "trigger": "centuries!",
+      "wordIndex": 16
+    }
+  ],
+  "pace": "Word-triggered edits and dedicated inserts; readable slower holds for coercion/loss. No random orbit.",
+  "timing": "Acoustic aligned words; every primary visual trigger equals its corresponding spoken word onset.",
+  "limits": "Acoustic alignment is model-based. Maps and actors are illustrative reconstructions."
 }

@@ -1,0 +1,303 @@
+{
+  "method": "Transcript-constrained PocketSphinx 5.1.1 acoustic word alignment at 100Hz on original WAVs; explicit 1600s/1602/400/part-owner normalizations. Captions and visual beats use these measured word spans. Model-based, not an assertion of error-free phonetic boundaries.",
+  "audioUnchanged": true,
+  "takes": [
+    {
+      "file": "assets/voice/01-revolution.wav",
+      "sha256": "d0fd727244fb41765774398ab93155652137ce643610db6641cc65637c44b422",
+      "displayWords": 101,
+      "spokenTokens": 105,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/02-ownership.wav",
+      "sha256": "53a9172875bf7145fcfb9b2ea1605ace7db76b64d615accf18dfa336b1b04f13",
+      "displayWords": 92,
+      "spokenTokens": 92,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/03-market-power.wav",
+      "sha256": "04624816eb288ca6a463e2f4439fd65547827c9465575224a00bf3039e03a6d3",
+      "displayWords": 93,
+      "spokenTokens": 93,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/04-legacy.wav",
+      "sha256": "4069c6e34bc4259132ae17bbcf369af2836a3bca3b2efea6e6614ce826e12b6c",
+      "displayWords": 60,
+      "spokenTokens": 61,
+      "wordSequenceMatched": true
+    }
+  ],
+  "displayWords": 346,
+  "captions": 136,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "What if you could buy a tiny piece of a company\u2026",
+      "oldStart": 0,
+      "alignedStart": 0.14,
+      "startCorrection": 0.14,
+      "end": 2.6
+    },
+    {
+      "index": 1,
+      "text": "And become a part-owner without ever working there?",
+      "oldStart": 3.3885,
+      "alignedStart": 3.4,
+      "startCorrection": 0.0115,
+      "end": 5.77
+    },
+    {
+      "index": 2,
+      "text": "Sounds normal today, right?",
+      "oldStart": 6.6942,
+      "alignedStart": 6.67,
+      "startCorrection": -0.0242,
+      "end": 8.02
+    },
+    {
+      "index": 3,
+      "text": "But back in the 1600s, this idea was revolutionary!",
+      "oldStart": 7.9508,
+      "alignedStart": 8.83,
+      "startCorrection": 0.8792,
+      "end": 12.31
+    },
+    {
+      "index": 4,
+      "text": "And one company helped change the way the entire world does business.",
+      "oldStart": 12.2478,
+      "alignedStart": 12.66,
+      "startCorrection": 0.4122,
+      "end": 16.63
+    },
+    {
+      "index": 5,
+      "text": "Meet the Dutch East India Company, also known as the VOC.",
+      "oldStart": 16.5967,
+      "alignedStart": 16.95,
+      "startCorrection": 0.3533,
+      "end": 20.94
+    },
+    {
+      "index": 6,
+      "text": "Back in 1602, the Netherlands wanted to dominate the incredibly profitable spice trade.",
+      "oldStart": 20.8562,
+      "alignedStart": 21.3,
+      "startCorrection": 0.4438,
+      "end": 26.76
+    },
+    {
+      "index": 7,
+      "text": "But sending ships across the world was ridiculously expensive!",
+      "oldStart": 26.6891,
+      "alignedStart": 27.01,
+      "startCorrection": 0.3209,
+      "end": 30.35
+    },
+    {
+      "index": 8,
+      "text": "Ships needed crews, supplies, weapons and months of travel.",
+      "oldStart": 30.3178,
+      "alignedStart": 30.58,
+      "startCorrection": 0.2622,
+      "end": 34.44
+    },
+    {
+      "index": 9,
+      "text": "And there was another problem\u2026",
+      "oldStart": 34.3726,
+      "alignedStart": 34.73,
+      "startCorrection": 0.3574,
+      "end": 36.0
+    },
+    {
+      "index": 10,
+      "text": "Some ships returned with fortunes.",
+      "oldStart": 35.9379,
+      "alignedStart": 36.31,
+      "startCorrection": 0.3721,
+      "end": 38.15
+    },
+    {
+      "index": 11,
+      "text": "Others never returned at all!",
+      "oldStart": 38.1324,
+      "alignedStart": 38.56,
+      "startCorrection": 0.4276,
+      "end": 40.22
+    },
+    {
+      "index": 12,
+      "text": "So instead of letting a few wealthy merchants fund everything separately, the Dutch came up with a clever idea.",
+      "oldStart": 40.5647,
+      "alignedStart": 40.6847,
+      "startCorrection": 0.12,
+      "end": 46.6947
+    },
+    {
+      "index": 13,
+      "text": "What if thousands of people could invest money into one giant company?",
+      "oldStart": 46.6636,
+      "alignedStart": 47.2047,
+      "startCorrection": 0.5411,
+      "end": 51.2047
+    },
+    {
+      "index": 14,
+      "text": "That's exactly what happened!",
+      "oldStart": 51.1239,
+      "alignedStart": 51.5247,
+      "startCorrection": 0.4008,
+      "end": 53.4447
+    },
+    {
+      "index": 15,
+      "text": "The VOC raised money from investors and gave them shares in return.",
+      "oldStart": 52.7145,
+      "alignedStart": 53.7147,
+      "startCorrection": 1.0002,
+      "end": 57.6347
+    },
+    {
+      "index": 16,
+      "text": "And here's where things get interesting\u2026",
+      "oldStart": 56.7322,
+      "alignedStart": 57.9147,
+      "startCorrection": 1.1825,
+      "end": 59.6447
+    },
+    {
+      "index": 17,
+      "text": "You didn't need to own an entire ship to participate.",
+      "oldStart": 59.6032,
+      "alignedStart": 60.0247,
+      "startCorrection": 0.4215,
+      "end": 62.8547
+    },
+    {
+      "index": 18,
+      "text": "You could buy a small share of the company and potentially benefit from its future profits!",
+      "oldStart": 62.0852,
+      "alignedStart": 63.1147,
+      "startCorrection": 1.0295,
+      "end": 67.6947
+    },
+    {
+      "index": 19,
+      "text": "And if you wanted to sell your share, you could do that too.",
+      "oldStart": 67.6563,
+      "alignedStart": 67.9947,
+      "startCorrection": 0.3384,
+      "end": 71.0547
+    },
+    {
+      "index": 20,
+      "text": "This helped create an active market for company shares in Amsterdam.",
+      "oldStart": 71.4466,
+      "alignedStart": 71.4466,
+      "startCorrection": 0.0,
+      "end": 75.1066
+    },
+    {
+      "index": 21,
+      "text": "Suddenly, investing wasn't just about wealthy merchants funding their own ships.",
+      "oldStart": 76.1496,
+      "alignedStart": 75.5666,
+      "startCorrection": -0.583,
+      "end": 80.1866
+    },
+    {
+      "index": 22,
+      "text": "People could buy and sell ownership in a massive business!",
+      "oldStart": 80.8707,
+      "alignedStart": 80.5766,
+      "startCorrection": -0.2941,
+      "end": 83.7266
+    },
+    {
+      "index": 23,
+      "text": "The company grew into an enormous commercial empire, trading spices and other goods across the world.",
+      "oldStart": 84.6573,
+      "alignedStart": 83.9666,
+      "startCorrection": -0.6907,
+      "end": 89.9466
+    },
+    {
+      "index": 24,
+      "text": "But there was a darker side.",
+      "oldStart": 91.197,
+      "alignedStart": 90.2866,
+      "startCorrection": -0.9104,
+      "end": 92.1566
+    },
+    {
+      "index": 25,
+      "text": "The VOC also used military force, controlled territories and exploited people to protect its commercial interests.",
+      "oldStart": 93.1223,
+      "alignedStart": 92.3866,
+      "startCorrection": -0.7357,
+      "end": 99.4766
+    },
+    {
+      "index": 26,
+      "text": "So this wasn't simply a story of clever business innovation.",
+      "oldStart": 100.2224,
+      "alignedStart": 99.7266,
+      "startCorrection": -0.4958,
+      "end": 103.2566
+    },
+    {
+      "index": 27,
+      "text": "It was also a story of how trade, money and power became connected.",
+      "oldStart": 104.0499,
+      "alignedStart": 103.6266,
+      "startCorrection": -0.4233,
+      "end": 108.5666
+    },
+    {
+      "index": 28,
+      "text": "And here's the fascinating part\u2026",
+      "oldStart": 109.1872,
+      "alignedStart": 109.1427,
+      "startCorrection": -0.0445,
+      "end": 111.0027
+    },
+    {
+      "index": 29,
+      "text": "More than 400 years later, when you buy shares in a company through a stock market\u2026",
+      "oldStart": 110.9635,
+      "alignedStart": 111.4227,
+      "startCorrection": 0.4592,
+      "end": 116.4727
+    },
+    {
+      "index": 30,
+      "text": "You're participating in a financial system that early companies like the VOC helped shape.",
+      "oldStart": 116.4315,
+      "alignedStart": 117.2827,
+      "startCorrection": 0.8512,
+      "end": 122.5927
+    },
+    {
+      "index": 31,
+      "text": "The next time you buy a stock, remember\u2026",
+      "oldStart": 122.5774,
+      "alignedStart": 122.8727,
+      "startCorrection": 0.2953,
+      "end": 125.3327
+    },
+    {
+      "index": 32,
+      "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!",
+      "oldStart": 125.2838,
+      "alignedStart": 125.7327,
+      "startCorrection": 0.4489,
+      "end": 130.8227
+    }
+  ],
+  "limits": "Acoustic forced alignment is model-based. Transcript conservation and anchors were checked; not exhaustive manual listening or a claim that decoder probabilities measure boundary certainty."
+}

@@ -1,4 +1,4 @@
-# Pieces of an Empire — VOC, revision01
+# Pieces of an Empire — VOC, revision02
 
 A new standalone portrait film for **The World's First Major Publicly Traded
 Company**. Previous films and the locked engine are unchanged.
@@ -15,8 +15,8 @@ are allowed for actual picture inspection. Future target: native1440×2560/24fps
   audition, the user selected voice21 in the next audition. Do not describe
   this as an exact reuse of voice19. Four original new WAV takes are retained.
 - Measured duration131.540083s, including .22s joins and a .5s final tail.
-- **76 shots**, average1.731s, 11 independently staged scene families.
--128 captions, each2–3words, ivory/cyan/gold text with dark glyph outlines.
+- **113 shots**, average1.164s, 21 independently staged scene families.
+-136 captions, each2–3words, ivory/cyan/gold text with dark glyph outlines.
   **No caption background rectangles.** No extra caption underline was added.
 - No speed-up, missing script sections, substitute narration or music.
 
@@ -85,10 +85,24 @@ characters, buildings and documents are original procedural illustrations.
 
 WAV hashes and measured durations are in `narration.json`. Original speech is
 not shortened or tempo-processed; loudness normalization adjusts level only.
-Sentence cues are estimated by proportional speech weights and nearby measured
-silence boundaries. Short caption groups subdivide those cues. This is **not
-forced word alignment** or a claim of exhaustive manual listening. Review the
-live narration-to-action timing before artistic approval or final rendering.
+Revision02 uses transcript-constrained **PocketSphinx5.1.1 acoustic word alignment**
+on each original16kHz analysis copy, at100Hz time resolution. It normalizes
+1600s→sixteen hundreds,1602→sixteen oh two,400→four hundred and part-owner→part
+owner for alignment, while preserving the original display words. The VOC
+pronunciation is explicitly provided.346 display words map to the complete
+aligned word sequence. No WAV/master/MP3 bytes were changed.
+
+All33 phrase boundaries now come from actual aligned word spans.136 captions
+contain2–3 original display words; they start at the first word onset and end
+at the last word plus at most90ms, never across the next word. Active highlights
+use individual word start/end timestamps instead of dividing cue time evenly.
+This corrects sentence-start shifts of up to1.1825s in the prior proportional
+estimates. `ALIGNMENT02.json` records the per-sentence changes and provenance.
+
+Acoustic forced alignment remains model-based: it does not guarantee perfect
+phonetic boundaries, and decoder scores are not treated as timing certainty.
+This is not a claim of exhaustive manual listening or new user approval.
+
 
 ## Reproduction
 
@@ -97,11 +111,11 @@ From repository root with installed Animation dependencies and Chromium:
 ```sh
 Animation/.venv/bin/python Animation/projects/voc-shares/tools/prepare-audio.py
 python3 Animation/projects/voc-shares/tools/storyboard.py
-PORT=5010 node Animation/projects/voc-shares/tools/preview.mjs
-PREVIEW_URL=http://127.0.0.1:5010 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/film.mjs
+PORT=5011 node Animation/projects/voc-shares/tools/preview.mjs
+PREVIEW_URL=http://127.0.0.1:5011 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/film.mjs
 ```
 
-`CHROMIUM_PATH` may override `/tmp/chromium`. Python needs `imageio-ffmpeg`.
+`CHROMIUM_PATH` may override `/tmp/chromium`. Python needs `imageio-ffmpeg` and `pocketsphinx==5.1.1`.
 Shared JS dependencies are restored with `npm ci --ignore-scripts --prefix Animation`.
 `tools/render.mjs --approved` intentionally fails while approval is null;
 `--approved` is not permission to override the user's preview-first policy.
@@ -116,4 +130,27 @@ native-speed audio-clock playback, chapter buttons,390px layout and a native2K
 still. These are source checks, not final encoded-file proof, exhaustive artistic
 inspection or user approval. Actual selected scene stills are inspected in
 addition to the numerical report; detailed ignored QA lives in
-`Animation/output/voc-shares/review01/`.
+`Animation/output/voc-shares/review02/`.
+
+## Revision02 — timing, fast pace and clean frame
+
+-113 shots,96 primary spoken-word anchors,21 scene sets. Faster edits average
+1.164s, with readable longer holds for loss and colonial coercion. Supporting
+cuts also snap to word onsets, not equal subdivisions of a sentence.
+-10 new separate insert sets: crew deck, provisions/loading, cannon, voyage
+calendar/clock, subscription desk, pooled investors, small-stake diagram,
+recorded share sale, coerced labour and returning cargo. These are new scenery
+and actions, not just more zooms on the original wide views.
+-Removed persistent film branding, shot number, top slogans, corner labels,
+progress line, routine disclaimers and most floating scene text from the
+**film canvas**. Historical/illustration caveats remain on this review page.
+-Only captions, brief essential cues (VOC/1602/Amsterdam/400+years/uncertain
+profits), map names and spice identifiers remain. No caption background.
+-`tests/picture.mjs` exercises every actual caption word highlight and checks
+that an otherwise empty frame draws no branding, counter, footer, background
+or progress graphics. `tests/film.mjs` verifies96 narration/scene anchors,
+all3157 frame poses,113 actual shot probes, all caption words, unchanged audio
+hashes, deterministic seeks, mobile390px and a native2K diagnostic still.
+
+Historical revision01 sources and review results remain in `REVIEW01.json`.
+The active revision02 results are in `REVIEW02.json`. No new video is encoded.
