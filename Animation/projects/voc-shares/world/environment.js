@@ -1,7 +1,7 @@
 import{T,mat,mesh,box,ball,rod,batch}from'./geometry.js';
 import{M,C,crate,barrel,house,person,ship,ledger}from'./props.js';
 
-// R04: staged environments support the spoken idea. All decoration is static
+// R05: staged environments support the spoken idea. All decoration is static
 // and batched separately; only explicitly registered activity is time-driven.
 // Ground levels: rooms/yard/square = 0, deck = .22, quays = .75/.5.
 const E={oak:mat(0x684b39),plank:mat(0x947353),joint:mat(0x343e3b),brick:mat(0x855346),mortar:mat(0x9c8a70),sand:mat(0x958770),linen:mat(0xc5b68e),leaf:mat(0x4b6b58),darkLeaf:mat(0x304f48),blue:mat(0x728f96),glass:mat(0x669399,.3,.25),slate:mat(0x455f66),light:mat(0xf1cb85),charcoal:mat(0x22353b)};
@@ -62,8 +62,8 @@ function exhibit(g,{pool=false}={}){const radius=pool?10:9;mesh(g,new T.Cylinder
 
 export function expandEnvironments(worlds){
  for(const[name,world]of Object.entries(worlds)){
-  const scene=world.scene,root=group(scene,'R04 environment · '+name),motion=[],staticRoot=group(root,'static architectural layers');const g=staticRoot;
-  world.environment={revision:4,purpose:plans[name][0],design:plans[name][1],zones:['foreground context','subject/action clearance','midground workplace','background depth']};
+  const scene=world.scene,root=group(scene,'R05 environment · '+name),motion=[],staticRoot=group(root,'static architectural layers');const g=staticRoot;
+  world.environment={revision:5,purpose:plans[name][0],design:plans[name][1],zones:['foreground context','subject/action clearance','midground workplace','background depth']};
   const addActor=(x,y,z,color=C.teal)=>{const a=person(root,{hat:false,color});a.root.position.set(x,y,z);motion.push(t=>a.update(t,.5));return a;};
   if(['ledger','archive','subscription','transfer','spice','cargo'].includes(name))roomShell(g,{kind:name});
   if(name==='modern'){
@@ -143,7 +143,7 @@ export function expandEnvironments(worlds){
   const original=world.update;world.update=(t,u,context)=>{original(t,u,context);for(const update of motion)update(t,u,context);};
   // Deliberately restrained shadows ground the toy-like figures and props.
   scene.traverse(o=>{if(o.isMesh&&!o.material?.transparent){o.castShadow=true;o.receiveShadow=true;}});
-  const sun=scene.children.find(o=>o.isDirectionalLight);if(sun){sun.castShadow=true;sun.shadow.mapSize.set(512,512);Object.assign(sun.shadow.camera,{left:-22,right:22,top:23,bottom:-18,near:.5,far:100});sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;sun.shadow.camera.updateProjectionMatrix();}
+  const sun=scene.children.find(o=>o.isDirectionalLight);if(sun){sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-22,right:22,top:23,bottom:-18,near:.5,far:100});sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;sun.shadow.camera.updateProjectionMatrix();}
  }
  return worlds;
 }

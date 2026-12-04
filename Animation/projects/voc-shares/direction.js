@@ -18,7 +18,7 @@ const boxes={
 function corners([a,b]){const p=[];for(let i=0;i<8;i++)p.push(new T.Vector3(...a.map((v,k)=>i&(1<<k)?b[k]:v)));return p;}
 // Fit the important complete prop, not every building/background extra. Close
 // inserts may crop supporting scenery but not the ledger, muzzle, dates or rig.
-function fit(origin,aim,scene,focus=boxes[scene]){const camera=new T.PerspectiveCamera(42,9/16,.12,350),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
+function fit(origin,aim,scene,focus=boxes[scene]){const camera=new T.PerspectiveCamera(42,9/16,.3,220),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
  for(let i=0;i<70;i++){camera.position.copy(target).addScaledVector(vector,scale);camera.lookAt(target);camera.updateMatrixWorld();camera.updateProjectionMatrix();if(points.every(p=>{const v=p.clone().project(camera);return v.z<1&&Math.abs(v.x)<.88&&v.y>-.51&&v.y<.79;}))return{eye:camera.position.toArray(),aim:[...aim],fitScale:scale};scale*=1.035;}
  throw Error('Cannot fit '+scene);
 }
