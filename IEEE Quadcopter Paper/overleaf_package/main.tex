@@ -50,7 +50,7 @@ Czy\.{z}a \textit{et al.} compared an RTK-equipped aircraft's onboard pose estim
 
 \section{System Architecture and Hardware Configuration}
 \subsection{System Overview and Components}
-The aircraft combines an airframe and propulsion system with an onboard flight controller, sensors, a radio link, and a battery-powered distribution system. The flight controller estimates vehicle state from available sensors, interprets pilot or mode commands, and sends motor commands to the electronic speed controllers (ESCs). The ground station provides a separate interface for configuration and log inspection; it is not itself the onboard flight controller. Fig.~\ref{fig:architecture} presents the documented functional connections, rather than a verified wiring schematic. Table~\ref{tab:components} summarizes the components and their present evidence status.
+The aircraft combines an airframe and propulsion system with an onboard flight controller, sensors, a radio link, and a battery-powered distribution system. The flight controller estimates vehicle state from available sensors, interprets pilot or mode commands, and sends motor commands to the electronic speed controllers (ESCs). The ground station provides a separate interface for configuration and log inspection; it is not itself the onboard flight controller. Table~\ref{tab:components} summarizes the components and their present evidence status.
 
 \begin{table}[htbp]
 \caption{Documented Components and Verification Status}
@@ -76,13 +76,6 @@ Navigation & M8N GNSS/compass module documented; connection and calibration to v
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.96\textwidth]{figures/system_architecture.pdf}
-\caption{Conceptual system architecture based on the documented configuration. The power-module-to-controller link combines supply and sensing; actual wiring, grounds, outputs, and receiver supply require verification.}
-\label{fig:architecture}
-\end{figure*}
-
 \subsection{Airframe, Motors, and Propellers}
 The Quad-X frame positions the four motors diagonally about the center of the aircraft, leaving the forward direction between the front arms. The airframe supports the propulsion units and electronics, while the center of mass and mechanical rigidity affect the control effort and vibration. Fig.~\ref{fig:aircraft} shows the aircraft in a top view; photographs do not establish mass, wiring correctness, or mechanical integrity.
 
@@ -95,15 +88,8 @@ Each brushless motor converts electrical power into rotation, and its ESC regula
 \label{fig:aircraft}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.90\columnwidth]{figures/quad_x_motor_layout.pdf}
-\caption{Original diagram of the standard ArduPilot Quad-X layout, based on \cite{motorlayout}: motor numbers, rotation directions viewed from above, and Mission Planner motor-test letters. Verify the installed frame and output assignments with propellers removed.}
-\label{fig:motors}
-\end{figure}
-
 \subsection{Motor Arrangement and Output Assignment}
-For the \emph{standard} ArduPilot Quad-X layout, Fig.~\ref{fig:motors} and Table~\ref{tab:motororder} show motor functions, rotation as viewed from above, and Mission Planner test letters \cite{motorlayout}. The letters are test order, not motor numbers; motor functions do not necessarily equal physical output pins. Other frame variants and output assignments differ, so this mapping is conditional on the installed frame and firmware configuration.
+For the \emph{standard} ArduPilot Quad-X layout, Table~\ref{tab:motororder} lists motor functions, rotation as viewed from above, and Mission Planner test letters \cite{motorlayout}. The letters are test order, not motor numbers; motor functions do not necessarily equal physical output pins. Other frame variants and output assignments differ, so this mapping is conditional on the installed frame and firmware configuration.
 
 \begin{table}[htbp]
 \caption{Standard ArduPilot Quad-X Motor Layout}
@@ -177,14 +163,7 @@ The evaluation is proposed, not a completed experiment. The setup comprises the 
 
 The study should first analyze existing flight logs, if available. Any additional flight must be conditional on site authorization, a documented risk assessment, an experienced pilot, verified airworthiness, adequate propulsion margin, and compatible battery and wiring ratings. No payload or range testing should be performed until these conditions are established. The current study design does not call for intentionally inducing an in-flight radio or battery failure.
 
-Fig.~\ref{fig:workflow} summarizes the proposed evaluation sequence. The sequence is a research plan, not a record that each step was completed. Original logs and configuration files should be retained unchanged, with each analysis window and exclusion documented \cite{logs}.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.96\textwidth]{figures/evaluation_workflow.pdf}
-\caption{Proposed evidence-collection and analysis workflow; these activities are not claimed as completed. Additional flights require safety and site approval.}
-\label{fig:workflow}
-\end{figure*}
+The evaluation sequence described here is a research plan, not a record that each step was completed. Original logs and configuration files should be retained unchanged, with each analysis window and exclusion documented \cite{logs}.
 
 For each flight, the authors should record the date, aircraft configuration, all-up mass, battery condition, flight mode, environmental conditions, and associated log file. Attempted flights, aborted tests, and exclusions must also be recorded. Before analysis, define segment start and end times, required flight mode, valid data fields, maximum acceptable gaps, and exclusions. Retain the raw files and document software versions and parameter settings. Report each independent flight separately; samples within a single flight are time-correlated and are not independent flight replications. For a feasible pilot study, plan at least three independent authorized flights at the same configuration, each containing a predeclared stable Loiter segment, if safety and usable logs permit. This is a minimum descriptive pilot, not a powered reliability study. Report planned and achieved counts, individual results, median and range; do not treat high-rate samples as independent trials.
 

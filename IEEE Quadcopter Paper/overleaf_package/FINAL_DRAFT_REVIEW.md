@@ -5,6 +5,15 @@
 experimental results needs actual results first; no flight or bench results
 were invented. Suitability and page limit depend on the chosen conference.
 
+## Figure policy
+
+The generated motor-layout, architecture and evaluation diagrams and their
+generation scripts were removed from the manuscript and package. The motor
+mapping is retained as a table citing ArduPilot. The three remaining figures
+are supplied aircraft/transmitter photographs and a software screenshot; their
+ownership and publication rights still require confirmation. Any external
+figure added later must be appropriately credited and cleared for reuse.
+
 ## Current manuscript structure and modelling
 
 The paper has been reorganized into the seven requested sections, with
@@ -25,7 +34,7 @@ only after a venue and actual compiled length are known.
   pack specifications and thrust data were not provided. The documented 2.5 kg
   mass and 1–1.5 kg payload are unverified; a separate source entry mentions 5 kg. ESC
   ratings conflict: 30 A on one presentation slide versus 35 A elsewhere.
-- The standard ArduPilot Quad-X diagram and table replace the inconsistent
+- The cited standard ArduPilot Quad-X table replaces the inconsistent
   layout in earlier material. Mission Planner Motor Test and frame-type screenshots
   support only the displayed Quad/X configuration and A–D mapping; they do not
   verify present mapping, physical motor positions, or rotation. Confirm all
@@ -57,7 +66,7 @@ only after a venue and actual compiled length are known.
   evidence of flight; its map and device identifier were removed. Other
   supplied map images are not reproduced. No present GPS readiness is assumed.
 - The final batch of images duplicated or closely matched earlier captures.
-  The manuscript now uses the most relevant images and vector diagrams;
+  The manuscript uses relevant supplied photos and interface screenshots;
   additional supplied evidence crops remain in `figures/` for author review,
   even where not shown in the paper. The hypothetical vendor-based thrust
   scenario and redundant empty flight-data template were removed to focus on
@@ -101,7 +110,8 @@ all citations and confirm conference suitability themselves.
    the AI-use acknowledgment and any anonymous-review requirements.
 2. Verify identity, ownership, attribution and permission for the aircraft,
    transmitter and Mission Planner images and rights for interface reproduction.
-   Author-generated diagrams are conceptual and must be checked against sources.
+   Generated diagrams have been removed. Any external figure added later needs
+   proper attribution and reproduction rights or permission.
 3. Verify installed hardware, firmware/features and parameters; measure all-up
    mass; confirm pack chemistry, ratings, wiring and independent thrust data.
    Resolve conflicting source specifications and inspect electrical insulation.
@@ -114,7 +124,7 @@ all citations and confirm conference suitability themselves.
    appropriate risk assessment. Do not bypass pre-arm checks or induce an
    airborne radio/battery failure for this study.
 6. Compile `main.tex` in Overleaf with pdfLaTeX and inspect the PDF, figure
-   legibility, references, warnings and conference page limits. An 8-page
+   legibility, references, warnings and conference page limits. A preliminary 7-page
    preview was built using an old JavaScript pdfTeX with substitute font
    shapes; it is not a substitute for the venue-compliant Overleaf build.
 
