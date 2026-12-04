@@ -104,3 +104,33 @@ PREVIEW_URL=http://127.0.0.1:5016 LD_LIBRARY_PATH=/tmp/lib node Animation/projec
 CAPTURE_FRAMES=1 PREVIEW_URL=http://127.0.0.1:5016 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/jet-thrust/tests/frames.mjs
 Animation/.venv/bin/python Animation/projects/jet-thrust/tools/frame-atlases.py
 ```
+
+## Revision02 — narration-matched world enhancement
+
+Deep pass over every scene, driven by the narration's own claims:
+
+- **Turbofan anatomy:** inlet liner, fan outlet guide vanes, splitter lip,
+  real bypass duct wall, gold fuel feed pipe with valve. Bypass scene now
+  shows three bypass streams plus a white-hot-to-orange core stream with
+  comparative thrust arrows (large teal bypass vs small gold core) — the
+  requested "most thrust comes from the fan, not just burning fuel" made
+  visual. Combustor adds fuel manifold/nozzles and a periodic ignition flash;
+  hot gases visibly expand downstream.
+- **Compressor/intake:** puffs shrink through the compressor stages (the
+  "squeeze") and condense while accelerating into the intake.
+- **Airport world:** fuel truck with sagging hose, baggage tug with two
+  loaded carts, boarding stairs, windsock, rotating tower radar, more cones,
+  service door outlines, dense window rows, accent cheatline, winglets,
+  pylons, antennas and landing lights.
+- **Hangar world:** tool wall with hanging wrenches, workbench with vise and
+  oil cans, cable reel, oil drums, safety stripes boxing the engine,
+  blast deflector behind the exhaust, operator console.
+- **People:** passenger shoulders/coats at windows; subtle idle weight shift
+  for standing characters (skipped while walking).
+- **Sky:** four additional cloud layers for depth; sun with halo.
+
+`tests/film.mjs` (policy gate, all 2089 poses, deterministic runs, physics
+continuity) and `tests/frames.mjs` (zero NaN, character mechanics, grounding,
+192 boundary stills) pass; all 2089 frames recaptured and re-reviewed in the
+contact sheets. Render policy remains preview-only at revision 2: encoding
+still needs the explicit per-film user request.
