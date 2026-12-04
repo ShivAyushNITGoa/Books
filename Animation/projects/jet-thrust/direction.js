@@ -64,15 +64,15 @@ export function compileDirection(shots,worlds){const runs=[];
    // long setups get the full cinematic sweep (peak per-frame rotation
    // stays far below the .025 rad guardrail).
    const k=Math.max(.55,Math.min(1.1,shot.end-shot.start));
-   if(move==='push')raw.addScaledVector(fwd,-dist*.13*k);
-   else if(move==='pull')raw.addScaledVector(fwd,dist*.10*k);
-   else if(move==='reveal'){raw.addScaledVector(fwd,dist*.16*k);raw.y+=dist*.06*k;}
-   else if(move==='rise')raw.y+=dist*.085*k;
-   else if(move==='punch')raw.addScaledVector(fwd,-dist*.20*k);
-   else if(move==='truck'){raw.addScaledVector(lat,flip*dist*.12*k);flip=-flip;}
-   else if(move==='arc'){const th=flip*.145*k;flip=-flip;raw.sub(target).applyAxisAngle(new T.Vector3(0,1,0),th).add(target);}
+   if(move==='push')raw.addScaledVector(fwd,-dist*.16*k);
+   else if(move==='pull')raw.addScaledVector(fwd,dist*.12*k);
+   else if(move==='reveal'){raw.addScaledVector(fwd,dist*.18*k);raw.y+=dist*.07*k;}
+   else if(move==='rise')raw.y+=dist*.10*k;
+   else if(move==='punch')raw.addScaledVector(fwd,-dist*.22*k);
+   else if(move==='truck'){raw.addScaledVector(lat,flip*dist*.14*k);flip=-flip;}
+   else if(move==='arc'){const th=flip*.16*k;flip=-flip;raw.sub(target).applyAxisAngle(new T.Vector3(0,1,0),th).add(target);}
    const end=fit(raw.toArray(),aim,run.scene,focus);
-   shot.camera={start,end,move,swaySeed:(shot.run*13+si*7)%17,roll:((move==='punch'||move==='rise')?.03:(move==='reveal'?.018:0))*k,aim:[...aim]};
+   shot.camera={start,end,move,swaySeed:(shot.run*13+si*7)%17,aim:[...aim]};
   });
   // One flowing route through all framings of this run.
   const keys=[];for(const s of run.shots){keys.push({t:s.start,eye:s.camera.start.eye,aim:s.camera.start.aim},{t:s.end,eye:s.camera.end.eye,aim:s.camera.end.aim});}
@@ -88,5 +88,6 @@ export function cameraPose(shot,t,_presets,runs){
  const sway=(Math.sin(t*.7+c.swaySeed)+Math.sin(t*1.13+c.swaySeed*2))*.022;
  const eye=hermite3(h.aEye,h.bEye,h.ta,h.tb,h.dt,ease).map((v,i)=>v+(i===1?sway*.6:sway));
  const aim=hermite3(h.aAim,h.bAim,h.ra,h.rb,h.dt,ease);
- const roll=c.roll*Math.sin(Math.PI*ease);
- return{eye,aim,u,run:shot.run,focus:runs[shot.run]?runs[shot.run].focus:null,roll,move:c.move};}
+ // Level horizon guaranteed: up stays (0,1,0), no roll — all energy is
+ // positional camera motion.
+ return{eye,aim,u,run:shot.run,focus:runs[shot.run]?runs[shot.run].focus:null,roll:0,move:c.move};}

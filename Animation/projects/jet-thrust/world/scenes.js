@@ -14,6 +14,15 @@ function tarmac(scene){
  box(scene,mat(C.tarmacDark),[0,-.02,1.4],[56,.09,8]);
  for(let i=0;i<14;i++)box(scene,mat(C.cream),[-24.5+i*3.8,.05,1.4],[1.7,.02,.4]);
  for(const s of[-1,1])for(let i=0;i<11;i++)ball(scene,mat(C.gold),[-25+i*5,.12,1.4+s*4.2],[.14,.14,.14]);
+ // Perimeter fence on both flanks, distant hangar, approach masts,
+ // hold-short line: the airfield keeps going beyond the apron.
+ for(let i=0;i<9;i++){rod(scene,mat(0x4a565e),[-32,0,-14+i*3.5],[-32,2,-14+i*3.5],.07);rod(scene,mat(0x4a565e),[32,0,-14+i*3.5],[32,2,-14+i*3.5],.07);}
+ rod(scene,mat(0x4a565e),[-32,1.9,-14],[-32,1.9,14],.04);rod(scene,mat(0x4a565e),[32,1.9,-14],[32,1.9,14],.04);
+ rod(scene,mat(0x4a565e),[-32,.9,-14],[-32,.9,14],.04);rod(scene,mat(0x4a565e),[32,.9,-14],[32,.9,14],.04);
+ box(scene,mat(0x46525a),[26,3.2,-20],[11,6.4,5]);box(scene,mat(0x3a4750),[26,6.7,-20],[11.4,.5,5.4]);box(scene,mat(0x31424e),[26,2.6,-17.4],[7,4,.2]);
+ box(scene,mat(0x46525a),[-26,2.6,-22],[9,5.2,4.5]);
+ for(const[mx,mz]of[[-18,9],[-22,11.5]]){rod(scene,mat(0x4a565e),[mx,0,mz],[mx,7,mz],.12);rod(scene,mat(0x4a565e),[mx-1.5,6.6,mz],[mx+1.5,6.6,mz],.06);for(const lx of[-1,-.5,.5,1])ball(scene,mat(0xf2e2b8),[mx+lx,6.6,mz],[.08,.08,.08]);}
+ box(scene,mat(0xd8a23c),[-2.5,.05,3.2],[.5,.02,4.2]);
 }
 function hangar(scene){
  ground(scene,C.concrete);
@@ -58,6 +67,30 @@ function hangar(scene){
  // Control console.
  box(scene,mat(0x3a4750),[-3.4,.62,4.3],[1.1,1.24,.6]);box(scene,mat(0x263036),[-3.4,1.35,4.15],[.95,.5,.06]).rotation.x=-.5;
  ball(scene,mat(0xb84f42),[-3.7,1.32,4.5],[.05,.05,.05]);ball(scene,mat(0xd8a23c),[-3.55,1.32,4.5],[.05,.05,.05]);ball(scene,mat(0x53d3c0),[-3.4,1.32,4.5],[.05,.05,.05]);
+ // Side walls with support columns frame the wide shots (level horizon,
+ // depth on both frame edges).
+ box(scene,mat(0x5d6a72),[-17.2,7,-.5],[.6,14,19]);box(scene,mat(0x5d6a72),[17.2,7,-.5],[.6,14,19]);
+ for(const zz of[-6,-1,4]){rod(scene,mat(0x4a565e),[-16.7,0,zz],[-16.7,13,zz],.24);rod(scene,mat(0x4a565e),[16.7,0,zz],[16.7,13,zz],.24);}
+ // Gantry crane rail over the test stand with trolley and hook.
+ rod(scene,mat(0x37424a),[-16,12.6,1.2],[16,12.6,1.2],.14);rod(scene,mat(0x37424a),[-16,12.6,-3],[16,12.6,-3],.14);
+ box(scene,mat(0xd8a23c),[6.5,12.3,-.9],[.9,.5,.7]);rod(scene,mat(0x37424a),[6.5,12.05,-.9],[6.5,10.9,-.9],.06);ball(scene,mat(0x37424a),[6.5,10.75,-.9],[.14,.18,.14]);
+ // Roll-up door on the back wall with slat grooves.
+ box(scene,mat(0x5f6b73),[9.8,4.7,-8.5],[5,9.4,.14]);
+ for(let j=0;j<11;j++)box(scene,mat(0x525d64),[9.8,.6+j*.8,-8.4],[5,.07,.03]);
+ rod(scene,mat(0x4a565e),[7.2,0,-8.4],[7.2,9.6,-8.4],.1);rod(scene,mat(0x4a565e),[12.4,0,-8.4],[12.4,9.6,-8.4],.1);
+ // Concrete floor: expansion joints and oil stains.
+ for(const xx of[-13.5,-6.75,0,6.75,13.5])box(scene,mat(0x39424a),[xx,.006,0],[.09,.012,19]);
+ mesh(scene,new T.CylinderGeometry(.85,.85,.015,14),mat(0x2b3439),[9.2,.012,6.2]);
+ mesh(scene,new T.CylinderGeometry(.6,.6,.015,12),mat(0x2b3439),[-10.4,.012,4.8]);
+ // Safety station: extinguisher, first-aid box, ladder, notice board.
+ mesh(scene,new T.CylinderGeometry(.14,.14,.62,10),mat(0xb84f42),[-8.6,1.35,-8.4]);
+ box(scene,mat(0x8a9296),[-8.6,1.35,-8.52],[.34,.1,.1]);rod(scene,mat(0x263036),[-8.6,1.72,-8.4],[-8.45,1.9,-8.4],.03);
+ box(scene,mat(0xb84f42),[-8.6,2.3,-8.55],[.5,.34,.05]);
+ box(scene,mat(0x2f8f6f),[6.8,1.7,-8.55],[.62,.46,.18]);box(scene,mat(0xf2e2b8),[6.8,1.7,-8.45],[.34,.1,.02]);box(scene,mat(0xf2e2b8),[6.8,1.7,-8.45],[.1,.34,.02]);
+ for(const zz of[2.0,2.6])rod(scene,mat(0x8a9296),[16.5,0,zz],[16.5,4.4,zz],.05);
+ for(let j=0;j<7;j++)rod(scene,mat(0x8a9296),[16.5,.45+j*.55,1.9],[16.5,.45+j*.55,2.7],.045);
+ box(scene,mat(0xd8a23c),[-6.2,5.4,-8.62],[1.5,2,.05]);box(scene,mat(0x263036),[-6.2,5.4,-8.56],[1.26,1.76,.05]);
+ for(let j=0;j<3;j++)box(scene,mat(0xf2e2b8),[-6.55,6-.55*j,-8.53],[.55-((j+1)%2)*.2,.1,.02]);
 }
 const faceTo=(c,x,z)=>{c.root.rotation.y=Math.atan2(x-c.root.position.x,z-c.root.position.z);};
 const presets={
@@ -208,6 +241,18 @@ export function buildScenes(){
   for(let i=0;i<9;i++)box(scene,mat(0x7c8f96),[-8+i*2,.03,0],[1.5,.02,.07]);
   box(scene,mat(0x314653),[0,6,-9],[40,12,.5]);
   for(let i=0;i<6;i++)box(scene,mat(0x3c5462),[i*7-17.5,2.2,-8.7],[4.6,1.2,.08]);
+  for(const xx of[-14,-7,7,14])box(scene,mat(0x56646c),[xx,1,-8.45],[1.1,.62,.5]);
+  for(const xx of[-9,5]){rod(scene,mat(0x31424e),[xx,0,-7.7],[xx,4.7,-7.7],.09);rod(scene,mat(0x31424e),[xx,4.7,-7.7],[xx-.8,4.55,-7.4],.05);ball(scene,mat(0xf2e2b8),[xx-.85,4.5,-7.35],[.16,.1,.16]);}
+  box(scene,mat(0x8a9296),[0,.045,4.6],[40,.06,1.7]);
+  for(let i=0;i<5;i++)box(scene,mat(0xcfd8dc),[4.4+i*.85,.02,0],[.5,.02,3.4]);
+  box(scene,mat(0x2f4450),[22,7,-14],[10,14,6]);box(scene,mat(0x34495a),[-22,6,-13],[9,12,5]);
+  mesh(scene,new T.CylinderGeometry(.16,.18,.5,10),mat(0xb84f42),[8.8,.25,2.4]);ball(scene,mat(0xb84f42),[8.8,.56,2.4],[.14,.14,.14]);
+  const car=new T.Group();scene.add(car);car.position.set(10.5,0,-2.8);
+  box(car,mat(0x2b777b),[0,.55,0],[3.4,.6,1.5]);box(car,mat(0x31424e),[-.3,1.05,0],[1.8,.55,1.35]);
+  for(const[wx,wz]of[[-1.1,.78],[1.1,.78],[-1.1,-.78],[1.1,-.78]])mesh(car,new T.CylinderGeometry(.3,.3,.22,10).rotateX(Math.PI/2),mat(0x263036),[wx,.3,wz]);
+  box(car,mat(0xf2e2b8),[1.72,.55,.5],[.1,.16,.3]);box(car,mat(0xb84f42),[1.72,.55,-.5],[.1,.16,.3]);
+  box(scene,mat(0x79523a),[-3.6,.5,5.4],[2,.12,.7]);box(scene,mat(0x31424e),[-4.4,.25,5.4],[.12,.5,.6]);box(scene,mat(0x31424e),[-2.8,.25,5.4],[.12,.5,.6]);box(scene,mat(0x79523a),[-3.6,.95,5.75],[2,.5,.1]);
+  mesh(scene,new T.CylinderGeometry(.3,.26,.8,10),mat(0x3a4750),[-1.6,.4,5.8]);
   const demo=new T.Group();scene.add(demo);
   const cart=new T.Group();demo.add(cart);cart.position.y=.14;
   box(cart,mat(0x2b777b),[0,.05,0],[1.2,.12,.7]);box(cart,mat(0x3a4750),[0,.12,0],[1.0,.05,.55]);
@@ -277,7 +322,10 @@ export function buildScenes(){
   box(scene,mat(C.tarmac),[0,-7,4],[50,.4,10]);
   box(scene,mat(C.grass),[0,-7.2,0],[70,.4,30]);
   const plane=airliner(scene,{scale:1.1,skipWindows:[0,4,8,13,17]});
-  const clouds=[];for(const[x,y,z,s]of[[-16,13,-14,1.5],[10,16,-18,2],[0,19,-26,2.4],[-24,17,-8,1.2],[18,10,-6,1.3],[-6,12,-10,1.7],[-30,22,-34,2.8],[26,24,-30,2.2],[-2,26,-44,3.2],[36,15,-20,1.4]])clouds.push({g:cloud(scene,[x,y,z],s),x});
+  const clouds=[];for(const[x,y,z,s]of[[-16,13,-14,1.5],[10,16,-18,2],[0,19,-26,2.4],[-24,17,-8,1.2],[18,10,-6,1.3],[-6,12,-10,1.7],[-30,22,-34,2.8],[26,24,-30,2.2],[-2,26,-44,3.2],[36,15,-20,1.4],[-34,24,-50,2.6],[26,28,-54,3],[2,32,-58,3.4]])clouds.push({g:cloud(scene,[x,y,z],s),x});
+  const trail=flow(scene,new T.CatmullRomCurve3([new T.Vector3(-9,3.8,0),new T.Vector3(-18,4.6,.5),new T.Vector3(-30,6,1.1),new T.Vector3(-44,8,1.8)]),{count:46,color:0xfff1e2,rate:.25,size:.22,seed:31,opacity:0});
+  const flock=new T.Group();scene.add(flock);flock.position.set(-14,11,-6);
+  for(let i=0;i<4;i++){const bx=i*1.7-2.5;rod(flock,mat(0x263036),[bx-.5,i*.5,i*.4],[bx,i*.5+.14,i*.4],.035);rod(flock,mat(0x263036),[bx+.5,i*.5,i*.4],[bx,i*.5+.14,i*.4],.035);}
   clouds.forEach(c=>c.g.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.set(0xffd9b8);}}));
   const heads=[];for(const[x,i]of[[4.9,0],[2.9,1],[.9,2],[-1.6,3],[-3.6,4]]){const h=passengerHead(plane.body,{skin:SKINS[(i+2)%6],hair:{style:['crop','bun','curly','ponytail','bald'][i],color:HAIRS[i%6]},iris:IRIS[i%4],phase:i*.7});h.root.position.set(x,.22,1.0);heads.push(h);}
   const marshal=character(scene,{skin:SKINS[2],hair:{style:'crop',color:HAIRS[1]},headgear:'eardefenders',outfit:{jacket:0xd8a23c,pants:0x33424a,vest:true},accessory:'wands',pose:'up',phase:.2});
@@ -287,5 +335,7 @@ export function buildScenes(){
    for(const g of plane.gearPivots)g.rotation.z=u>.3?Math.min(1.45,Math.max(0,(u-.3)*6)):0;
    plane.update(t,{roll:u*10,spin:2});
    clouds.forEach(c=>c.g.position.x=c.x-t*.45);
+   trail.mesh.material.opacity=Math.min(.5,u*1.15);trail.update(t);
+   flock.position.x=-14+Math.sin(t*.11)*2;flock.position.y=11+Math.sin(t*.23)*.4;
    heads.forEach(h=>h.update(t));marshal.update(t,{look:.3});});}
  return all;}

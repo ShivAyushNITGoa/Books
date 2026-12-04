@@ -295,3 +295,27 @@ seeking, hand-held sway and accent roll retained from R07.
 All 2,089 frames recaptured and scene stills reviewed (fan, bypass,
 combustor, golden-hour sky verified on pixels). Suites pass at
 pictureRevision 8.
+
+## Revision09 — expanded living world, strictly level horizon
+
+**World expansion** (every scene family gained environmental depth):
+- Hangar: side walls with support columns (framed depth on both frame
+  edges), overhead gantry crane rail with trolley and hook, roll-up door
+  with slat grooves, concrete expansion joints + oil stains, safety
+  station (extinguisher, first-aid box, ladder, notice board).
+- Airport apron + thrust runway: perimeter fence on both flanks, distant
+  hangars, approach masts with lights, hold-short line.
+- Newton street: rooftop AC units, street lamps, crosswalk + stop line,
+  fire hydrant, parked car, bus bench + bin, distant skyline towers.
+- Golden-hour sky: three far background cloud layers, animated bird
+  flock (drifting, bobbing), condensation trail whose opacity follows
+  takeoff progress.
+
+**Level horizon.** Roll removed from the camera system entirely: up stays
+(0,1,0) in poseScene and accent roll is zeroed. All the dynamism the roll
+carried moved into position moves (push/pull/reveal/rise/punch/truck/arc
+amplitudes boosted; peak per-frame orientation 0.0217 rad, inside the
+0.025 guardrail, measured). Hand-held sway remains positional only.
+
+All 2,089 frames recaptured; suites green at pictureRevision 9; scene
+stills reviewed (combustor, street, airport, sky verified on pixels).
