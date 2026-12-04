@@ -6,9 +6,11 @@ Revised 2 December 2026. FOCUSED DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
 3. Keep figures/ alongside main.tex. The paper includes supplied photographs
    and a software screenshot, not generated diagrams. Other evidence crops are
    retained for review but are not all included in the manuscript.
-4. Read FINAL_DRAFT_REVIEW.md. Confirm authors, venue, image rights and AI-use
-   disclosure; replace placeholders. Actual experimental evidence is needed if
-   the conference does not accept a design-and-methods contribution.
+4. Read FINAL_DRAFT_REVIEW.md and PRESENTATION_EVIDENCE_AUDIT.md for the
+   presentation's component ratings, photo evidence and unresolved conflicts.
+   Confirm authors, venue, image rights and AI-use disclosure; replace
+   placeholders. Actual experimental evidence is needed if the conference
+   does not accept a design-and-methods contribution.
 5. The motor table cites ArduPilot's standard Quad-X mapping, not the incorrect
    numbering in earlier material. Verify frame, motor outputs and rotations
    with propellers removed; the text is not a verified wiring schematic.
