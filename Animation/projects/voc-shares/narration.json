@@ -1,0 +1,883 @@
+{
+  "title": "The World's First Major Publicly Traded Company",
+  "voiceId": "voice-21",
+  "priorRequestedVoice": "voice-19",
+  "voiceNote": "User requested another audition and selected voice-21. Not an exact reuse of voice-19.",
+  "speed": 1,
+  "width": 1440,
+  "height": 2560,
+  "fps": 24,
+  "duration": 131.54008333333334,
+  "audio": "assets/narration.mp3",
+  "losslessMix": "assets/narration-master.flac",
+  "losslessMasterSha256": "0b06980cb0629385a8320561230bb8215b00fb72c3a60865dd39f8d8e6c2c2d9",
+  "takes": [
+    {
+      "file": "assets/voice/01-revolution.wav",
+      "start": 0,
+      "duration": 40.3446875,
+      "sha256": "d0fd727244fb41765774398ab93155652137ce643610db6641cc65637c44b422"
+    },
+    {
+      "file": "assets/voice/02-ownership.wav",
+      "start": 40.5646875,
+      "duration": 30.661958333333335,
+      "sha256": "53a9172875bf7145fcfb9b2ea1605ace7db76b64d615accf18dfa336b1b04f13"
+    },
+    {
+      "file": "assets/voice/03-market-power.wav",
+      "start": 71.44664583333333,
+      "duration": 37.32608333333334,
+      "sha256": "04624816eb288ca6a463e2f4439fd65547827c9465575224a00bf3039e03a6d3"
+    },
+    {
+      "file": "assets/voice/04-legacy.wav",
+      "start": 108.99272916666666,
+      "duration": 22.04735416666667,
+      "sha256": "4069c6e34bc4259132ae17bbcf369af2836a3bca3b2efea6e6614ce826e12b6c"
+    }
+  ],
+  "phrases": [
+    {
+      "start": 0,
+      "end": 3.3885,
+      "scene": "modern",
+      "text": "What if you could buy a tiny piece of a company\u2026"
+    },
+    {
+      "start": 3.3885,
+      "end": 6.6942,
+      "scene": "ownership",
+      "text": "And become a part-owner without ever working there?"
+    },
+    {
+      "start": 6.6942,
+      "end": 7.9508,
+      "scene": "modern",
+      "text": "Sounds normal today, right?"
+    },
+    {
+      "start": 7.9508,
+      "end": 12.2478,
+      "scene": "harbor",
+      "text": "But back in the 1600s, this idea was revolutionary!"
+    },
+    {
+      "start": 12.2478,
+      "end": 16.5967,
+      "scene": "routes",
+      "text": "And one company helped change the way the entire world does business."
+    },
+    {
+      "start": 16.5967,
+      "end": 20.8562,
+      "scene": "harbor",
+      "text": "Meet the Dutch East India Company, also known as the VOC."
+    },
+    {
+      "start": 20.8562,
+      "end": 26.6891,
+      "scene": "spice",
+      "text": "Back in 1602, the Netherlands wanted to dominate the incredibly profitable spice trade."
+    },
+    {
+      "start": 26.6891,
+      "end": 30.3178,
+      "scene": "yard",
+      "text": "But sending ships across the world was ridiculously expensive!"
+    },
+    {
+      "start": 30.3178,
+      "end": 34.3726,
+      "scene": "yard",
+      "text": "Ships needed crews, supplies, weapons and months of travel."
+    },
+    {
+      "start": 34.3726,
+      "end": 35.9379,
+      "scene": "storm",
+      "text": "And there was another problem\u2026"
+    },
+    {
+      "start": 35.9379,
+      "end": 38.1324,
+      "scene": "harbor",
+      "text": "Some ships returned with fortunes."
+    },
+    {
+      "start": 38.1324,
+      "end": 40.1344,
+      "scene": "storm",
+      "text": "Others never returned at all!"
+    },
+    {
+      "start": 40.5647,
+      "end": 46.6636,
+      "scene": "ledger",
+      "text": "So instead of letting a few wealthy merchants fund everything separately, the Dutch came up with a clever idea."
+    },
+    {
+      "start": 46.6636,
+      "end": 51.1239,
+      "scene": "ownership",
+      "text": "What if thousands of people could invest money into one giant company?"
+    },
+    {
+      "start": 51.1239,
+      "end": 52.7145,
+      "scene": "ownership",
+      "text": "That's exactly what happened!"
+    },
+    {
+      "start": 52.7145,
+      "end": 56.7322,
+      "scene": "ledger",
+      "text": "The VOC raised money from investors and gave them shares in return."
+    },
+    {
+      "start": 56.7322,
+      "end": 59.6032,
+      "scene": "archive",
+      "text": "And here's where things get interesting\u2026"
+    },
+    {
+      "start": 59.6032,
+      "end": 62.0852,
+      "scene": "harbor",
+      "text": "You didn't need to own an entire ship to participate."
+    },
+    {
+      "start": 62.0852,
+      "end": 67.6563,
+      "scene": "ownership",
+      "text": "You could buy a small share of the company and potentially benefit from its future profits!"
+    },
+    {
+      "start": 67.6563,
+      "end": 71.1466,
+      "scene": "market",
+      "text": "And if you wanted to sell your share, you could do that too."
+    },
+    {
+      "start": 71.4466,
+      "end": 76.1496,
+      "scene": "market",
+      "text": "This helped create an active market for company shares in Amsterdam."
+    },
+    {
+      "start": 76.1496,
+      "end": 80.8707,
+      "scene": "ledger",
+      "text": "Suddenly, investing wasn't just about wealthy merchants funding their own ships."
+    },
+    {
+      "start": 80.8707,
+      "end": 84.6573,
+      "scene": "market",
+      "text": "People could buy and sell ownership in a massive business!"
+    },
+    {
+      "start": 84.6573,
+      "end": 91.197,
+      "scene": "routes",
+      "text": "The company grew into an enormous commercial empire, trading spices and other goods across the world."
+    },
+    {
+      "start": 91.197,
+      "end": 93.1223,
+      "scene": "fort",
+      "text": "But there was a darker side."
+    },
+    {
+      "start": 93.1223,
+      "end": 100.2224,
+      "scene": "fort",
+      "text": "The VOC also used military force, controlled territories and exploited people to protect its commercial interests."
+    },
+    {
+      "start": 100.2224,
+      "end": 104.0499,
+      "scene": "archive",
+      "text": "So this wasn't simply a story of clever business innovation."
+    },
+    {
+      "start": 104.0499,
+      "end": 108.5083,
+      "scene": "fort",
+      "text": "It was also a story of how trade, money and power became connected."
+    },
+    {
+      "start": 109.1872,
+      "end": 110.9635,
+      "scene": "archive",
+      "text": "And here's the fascinating part\u2026"
+    },
+    {
+      "start": 110.9635,
+      "end": 116.4315,
+      "scene": "modern",
+      "text": "More than 400 years later, when you buy shares in a company through a stock market\u2026"
+    },
+    {
+      "start": 116.4315,
+      "end": 122.5774,
+      "scene": "archive",
+      "text": "You're participating in a financial system that early companies like the VOC helped shape."
+    },
+    {
+      "start": 122.5774,
+      "end": 125.2838,
+      "scene": "modern",
+      "text": "The next time you buy a stock, remember\u2026"
+    },
+    {
+      "start": 125.2838,
+      "end": 130.7807,
+      "scene": "harbor",
+      "text": "the idea of owning a tiny piece of a giant company has a history stretching back centuries!"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "end": 0.8802,
+      "text": "What if you"
+    },
+    {
+      "start": 0.8802,
+      "end": 1.7335,
+      "text": "could buy a"
+    },
+    {
+      "start": 1.7335,
+      "end": 2.7302,
+      "text": "tiny piece of"
+    },
+    {
+      "start": 2.7302,
+      "end": 3.3885,
+      "text": "a company\u2026"
+    },
+    {
+      "start": 3.3885,
+      "end": 4.2938,
+      "text": "And become a"
+    },
+    {
+      "start": 4.2938,
+      "end": 5.7684,
+      "text": "part-owner without ever"
+    },
+    {
+      "start": 5.7684,
+      "end": 6.6942,
+      "text": "working there?"
+    },
+    {
+      "start": 6.6942,
+      "end": 7.3597,
+      "text": "Sounds normal"
+    },
+    {
+      "start": 7.3597,
+      "end": 7.9508,
+      "text": "today, right?"
+    },
+    {
+      "start": 7.9508,
+      "end": 9.0744,
+      "text": "But back in"
+    },
+    {
+      "start": 9.0744,
+      "end": 10.4344,
+      "text": "the 1600s, this"
+    },
+    {
+      "start": 10.4344,
+      "end": 12.2478,
+      "text": "idea was revolutionary!"
+    },
+    {
+      "start": 12.2478,
+      "end": 13.2671,
+      "text": "And one company"
+    },
+    {
+      "start": 13.2671,
+      "end": 14.3967,
+      "text": "helped change the"
+    },
+    {
+      "start": 14.3967,
+      "end": 15.3708,
+      "text": "way the entire"
+    },
+    {
+      "start": 15.3708,
+      "end": 16.5967,
+      "text": "world does business."
+    },
+    {
+      "start": 16.5967,
+      "end": 17.7494,
+      "text": "Meet the Dutch"
+    },
+    {
+      "start": 17.7494,
+      "end": 19.1373,
+      "text": "East India Company,"
+    },
+    {
+      "start": 19.1373,
+      "end": 20.2157,
+      "text": "also known as"
+    },
+    {
+      "start": 20.2157,
+      "end": 20.8562,
+      "text": "the VOC."
+    },
+    {
+      "start": 20.8562,
+      "end": 21.4655,
+      "text": "Back in"
+    },
+    {
+      "start": 21.4655,
+      "end": 22.8645,
+      "text": "1602, the Netherlands"
+    },
+    {
+      "start": 22.8645,
+      "end": 24.1699,
+      "text": "wanted to dominate"
+    },
+    {
+      "start": 24.1699,
+      "end": 25.8287,
+      "text": "the incredibly profitable"
+    },
+    {
+      "start": 25.8287,
+      "end": 26.6891,
+      "text": "spice trade."
+    },
+    {
+      "start": 26.6891,
+      "end": 27.7909,
+      "text": "But sending ships"
+    },
+    {
+      "start": 27.7909,
+      "end": 28.8486,
+      "text": "across the world"
+    },
+    {
+      "start": 28.8486,
+      "end": 30.3178,
+      "text": "was ridiculously expensive!"
+    },
+    {
+      "start": 30.3178,
+      "end": 31.6883,
+      "text": "Ships needed crews,"
+    },
+    {
+      "start": 31.6883,
+      "end": 33.1437,
+      "text": "supplies, weapons and"
+    },
+    {
+      "start": 33.1437,
+      "end": 34.3726,
+      "text": "months of travel."
+    },
+    {
+      "start": 34.3726,
+      "end": 35.1467,
+      "text": "And there was"
+    },
+    {
+      "start": 35.1467,
+      "end": 35.9379,
+      "text": "another problem\u2026"
+    },
+    {
+      "start": 35.9379,
+      "end": 37.2367,
+      "text": "Some ships returned"
+    },
+    {
+      "start": 37.2367,
+      "end": 38.1324,
+      "text": "with fortunes."
+    },
+    {
+      "start": 38.1324,
+      "end": 39.5999,
+      "text": "Others never returned"
+    },
+    {
+      "start": 39.5999,
+      "end": 40.1344,
+      "text": "at all!"
+    },
+    {
+      "start": 40.5647,
+      "end": 41.183,
+      "text": "So instead"
+    },
+    {
+      "start": 41.183,
+      "end": 41.9222,
+      "text": "of letting a"
+    },
+    {
+      "start": 41.9222,
+      "end": 43.1022,
+      "text": "few wealthy merchants"
+    },
+    {
+      "start": 43.1022,
+      "end": 44.4805,
+      "text": "fund everything separately,"
+    },
+    {
+      "start": 44.4805,
+      "end": 45.3696,
+      "text": "the Dutch came"
+    },
+    {
+      "start": 45.3696,
+      "end": 45.9782,
+      "text": "up with a"
+    },
+    {
+      "start": 45.9782,
+      "end": 46.6636,
+      "text": "clever idea."
+    },
+    {
+      "start": 46.6636,
+      "end": 47.7801,
+      "text": "What if thousands"
+    },
+    {
+      "start": 47.7801,
+      "end": 48.8174,
+      "text": "of people could"
+    },
+    {
+      "start": 48.8174,
+      "end": 49.9762,
+      "text": "invest money into"
+    },
+    {
+      "start": 49.9762,
+      "end": 51.1239,
+      "text": "one giant company?"
+    },
+    {
+      "start": 51.1239,
+      "end": 51.9231,
+      "text": "That's exactly"
+    },
+    {
+      "start": 51.9231,
+      "end": 52.7145,
+      "text": "what happened!"
+    },
+    {
+      "start": 52.7145,
+      "end": 53.6379,
+      "text": "The VOC raised"
+    },
+    {
+      "start": 53.6379,
+      "end": 54.8389,
+      "text": "money from investors"
+    },
+    {
+      "start": 54.8389,
+      "end": 55.7214,
+      "text": "and gave them"
+    },
+    {
+      "start": 55.7214,
+      "end": 56.7322,
+      "text": "shares in return."
+    },
+    {
+      "start": 56.7322,
+      "end": 57.9845,
+      "text": "And here's where"
+    },
+    {
+      "start": 57.9845,
+      "end": 59.6032,
+      "text": "things get interesting\u2026"
+    },
+    {
+      "start": 59.6032,
+      "end": 60.0981,
+      "text": "You didn't"
+    },
+    {
+      "start": 60.0981,
+      "end": 60.7129,
+      "text": "need to own"
+    },
+    {
+      "start": 60.7129,
+      "end": 61.4453,
+      "text": "an entire ship"
+    },
+    {
+      "start": 61.4453,
+      "end": 62.0852,
+      "text": "to participate."
+    },
+    {
+      "start": 62.0852,
+      "end": 62.7281,
+      "text": "You could"
+    },
+    {
+      "start": 62.7281,
+      "end": 63.5024,
+      "text": "buy a small"
+    },
+    {
+      "start": 63.5024,
+      "end": 64.3516,
+      "text": "share of the"
+    },
+    {
+      "start": 64.3516,
+      "end": 65.7109,
+      "text": "company and potentially"
+    },
+    {
+      "start": 65.7109,
+      "end": 66.7691,
+      "text": "benefit from its"
+    },
+    {
+      "start": 66.7691,
+      "end": 67.6563,
+      "text": "future profits!"
+    },
+    {
+      "start": 67.6563,
+      "end": 68.0886,
+      "text": "And if"
+    },
+    {
+      "start": 68.0886,
+      "end": 68.9044,
+      "text": "you wanted to"
+    },
+    {
+      "start": 68.9044,
+      "end": 69.8345,
+      "text": "sell your share,"
+    },
+    {
+      "start": 69.8345,
+      "end": 70.6075,
+      "text": "you could do"
+    },
+    {
+      "start": 70.6075,
+      "end": 71.1466,
+      "text": "that too."
+    },
+    {
+      "start": 71.4466,
+      "end": 72.7762,
+      "text": "This helped create"
+    },
+    {
+      "start": 72.7762,
+      "end": 73.972,
+      "text": "an active market"
+    },
+    {
+      "start": 73.972,
+      "end": 75.2893,
+      "text": "for company shares"
+    },
+    {
+      "start": 75.2893,
+      "end": 76.1496,
+      "text": "in Amsterdam."
+    },
+    {
+      "start": 76.1496,
+      "end": 77.6098,
+      "text": "Suddenly, investing wasn't"
+    },
+    {
+      "start": 77.6098,
+      "end": 78.7976,
+      "text": "just about wealthy"
+    },
+    {
+      "start": 78.7976,
+      "end": 80.2147,
+      "text": "merchants funding their"
+    },
+    {
+      "start": 80.2147,
+      "end": 80.8707,
+      "text": "own ships."
+    },
+    {
+      "start": 80.8707,
+      "end": 81.7275,
+      "text": "People could"
+    },
+    {
+      "start": 81.7275,
+      "end": 82.6544,
+      "text": "buy and sell"
+    },
+    {
+      "start": 82.6544,
+      "end": 83.6087,
+      "text": "ownership in a"
+    },
+    {
+      "start": 83.6087,
+      "end": 84.6573,
+      "text": "massive business!"
+    },
+    {
+      "start": 84.6573,
+      "end": 85.448,
+      "text": "The company"
+    },
+    {
+      "start": 85.448,
+      "end": 86.3674,
+      "text": "grew into an"
+    },
+    {
+      "start": 86.3674,
+      "end": 88.0006,
+      "text": "enormous commercial empire,"
+    },
+    {
+      "start": 88.0006,
+      "end": 89.245,
+      "text": "trading spices and"
+    },
+    {
+      "start": 89.245,
+      "end": 90.5048,
+      "text": "other goods across"
+    },
+    {
+      "start": 90.5048,
+      "end": 91.197,
+      "text": "the world."
+    },
+    {
+      "start": 91.197,
+      "end": 92.1784,
+      "text": "But there was"
+    },
+    {
+      "start": 92.1784,
+      "end": 93.1223,
+      "text": "a darker side."
+    },
+    {
+      "start": 93.1223,
+      "end": 93.7006,
+      "text": "The VOC"
+    },
+    {
+      "start": 93.7006,
+      "end": 94.9449,
+      "text": "also used military"
+    },
+    {
+      "start": 94.9449,
+      "end": 96.6531,
+      "text": "force, controlled territories"
+    },
+    {
+      "start": 96.6531,
+      "end": 97.9866,
+      "text": "and exploited people"
+    },
+    {
+      "start": 97.9866,
+      "end": 98.9994,
+      "text": "to protect its"
+    },
+    {
+      "start": 98.9994,
+      "end": 100.2224,
+      "text": "commercial interests."
+    },
+    {
+      "start": 100.2224,
+      "end": 100.7932,
+      "text": "So this"
+    },
+    {
+      "start": 100.7932,
+      "end": 101.7915,
+      "text": "wasn't simply a"
+    },
+    {
+      "start": 101.7915,
+      "end": 102.8704,
+      "text": "story of clever"
+    },
+    {
+      "start": 102.8704,
+      "end": 104.0499,
+      "text": "business innovation."
+    },
+    {
+      "start": 104.0499,
+      "end": 104.5612,
+      "text": "It was"
+    },
+    {
+      "start": 104.5612,
+      "end": 105.4544,
+      "text": "also a story"
+    },
+    {
+      "start": 105.4544,
+      "end": 106.3688,
+      "text": "of how trade,"
+    },
+    {
+      "start": 106.3688,
+      "end": 107.464,
+      "text": "money and power"
+    },
+    {
+      "start": 107.464,
+      "end": 108.5083,
+      "text": "became connected."
+    },
+    {
+      "start": 109.1872,
+      "end": 110.0576,
+      "text": "And here's the"
+    },
+    {
+      "start": 110.0576,
+      "end": 110.9635,
+      "text": "fascinating part\u2026"
+    },
+    {
+      "start": 110.9635,
+      "end": 111.6519,
+      "text": "More than"
+    },
+    {
+      "start": 111.6519,
+      "end": 112.7332,
+      "text": "400 years later,"
+    },
+    {
+      "start": 112.7332,
+      "end": 113.6483,
+      "text": "when you buy"
+    },
+    {
+      "start": 113.6483,
+      "end": 114.4555,
+      "text": "shares in a"
+    },
+    {
+      "start": 114.4555,
+      "end": 115.5856,
+      "text": "company through a"
+    },
+    {
+      "start": 115.5856,
+      "end": 116.4315,
+      "text": "stock market\u2026"
+    },
+    {
+      "start": 116.4315,
+      "end": 117.9177,
+      "text": "You're participating in"
+    },
+    {
+      "start": 117.9177,
+      "end": 119.1993,
+      "text": "a financial system"
+    },
+    {
+      "start": 119.1993,
+      "end": 120.6498,
+      "text": "that early companies"
+    },
+    {
+      "start": 120.6498,
+      "end": 121.6515,
+      "text": "like the VOC"
+    },
+    {
+      "start": 121.6515,
+      "end": 122.5774,
+      "text": "helped shape."
+    },
+    {
+      "start": 122.5774,
+      "end": 123.5824,
+      "text": "The next time"
+    },
+    {
+      "start": 123.5824,
+      "end": 124.3158,
+      "text": "you buy a"
+    },
+    {
+      "start": 124.3158,
+      "end": 125.2838,
+      "text": "stock, remember\u2026"
+    },
+    {
+      "start": 125.2838,
+      "end": 126.0744,
+      "text": "the idea of"
+    },
+    {
+      "start": 126.0744,
+      "end": 126.9422,
+      "text": "owning a tiny"
+    },
+    {
+      "start": 126.9422,
+      "end": 127.6471,
+      "text": "piece of a"
+    },
+    {
+      "start": 127.6471,
+      "end": 128.7446,
+      "text": "giant company has"
+    },
+    {
+      "start": 128.7446,
+      "end": 129.9173,
+      "text": "a history stretching"
+    },
+    {
+      "start": 129.9173,
+      "end": 130.7807,
+      "text": "back centuries!"
+    }
+  ],
+  "timingMethod": "Measured take lengths and nearby silence-boundary sentence estimates; proportional word groups. Not forced word alignment."
+}

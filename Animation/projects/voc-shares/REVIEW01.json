@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "duration": 131.54008333333334,
+  "voice": "voice-21",
+  "speed": 1,
+  "phrases": 33,
+  "captions": 128,
+  "shots": 76,
+  "averageShotSeconds": 1.7307905701754387,
+  "sceneFamilies": 11,
+  "poses": {
+    "frames": 3157,
+    "maxWithinShotAngle": 0.0018977140220209105
+  },
+  "actualPictureProbes": 76,
+  "deterministic": true,
+  "playback": {
+    "time": 1.421584,
+    "visual": 1.373289,
+    "paused": false,
+    "rate": 1
+  },
+  "mobile390": true,
+  "native2kStill": true,
+  "errors": [],
+  "failed": [],
+  "limits": "Live source and diagnostic still checks only. Not an encoded film, complete manual listen or artistic approval. Timing estimates are not forced alignment.",
+  "manuallyInspectedSceneStills": [
+    "modern",
+    "ownership",
+    "harbor",
+    "ledger",
+    "market",
+    "spice",
+    "routes",
+    "fort",
+    "storm"
+  ],
+  "inspectedActualPageLayouts": [
+    "desktop1280",
+    "mobile390"
+  ],
+  "renderPolicyGateChecked": [
+    "full",
+    "review",
+    "range"
+  ],
+  "lockedEngineUnchanged": true,
+  "deliveryMode": "live-preview-only",
+  "videoEncoded": false
+}

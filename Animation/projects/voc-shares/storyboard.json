@@ -1,0 +1,693 @@
+{
+  "title": "The World's First Major Publicly Traded Company",
+  "duration": 131.54008333333334,
+  "frames": 3157,
+  "shots": [
+    {
+      "id": "001-modern",
+      "start": 0.0,
+      "end": 1.6943,
+      "scene": "modern",
+      "variant": 0,
+      "phrase": 0,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "002-modern",
+      "start": 1.6943,
+      "end": 3.3885,
+      "scene": "modern",
+      "variant": 1,
+      "phrase": 0,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "003-ownership",
+      "start": 3.3885,
+      "end": 5.0414,
+      "scene": "ownership",
+      "variant": 0,
+      "phrase": 1,
+      "label": "Small stakes. Shared enterprise."
+    },
+    {
+      "id": "004-ownership",
+      "start": 5.0414,
+      "end": 6.6942,
+      "scene": "ownership",
+      "variant": 1,
+      "phrase": 1,
+      "label": "Small stakes. Shared enterprise."
+    },
+    {
+      "id": "005-modern",
+      "start": 6.6942,
+      "end": 7.9508,
+      "scene": "modern",
+      "variant": 0,
+      "phrase": 2,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "006-harbor",
+      "start": 7.9508,
+      "end": 10.0993,
+      "scene": "harbor",
+      "variant": 0,
+      "phrase": 3,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "007-harbor",
+      "start": 10.0993,
+      "end": 12.2478,
+      "scene": "harbor",
+      "variant": 1,
+      "phrase": 3,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "008-routes",
+      "start": 12.2478,
+      "end": 13.6974,
+      "scene": "routes",
+      "variant": 0,
+      "phrase": 4,
+      "label": "Long-distance commercial networks"
+    },
+    {
+      "id": "009-routes",
+      "start": 13.6974,
+      "end": 15.1471,
+      "scene": "routes",
+      "variant": 1,
+      "phrase": 4,
+      "label": "Long-distance commercial networks"
+    },
+    {
+      "id": "010-routes",
+      "start": 15.1471,
+      "end": 16.5967,
+      "scene": "routes",
+      "variant": 2,
+      "phrase": 4,
+      "label": "Long-distance commercial networks"
+    },
+    {
+      "id": "011-harbor",
+      "start": 16.5967,
+      "end": 18.7264,
+      "scene": "harbor",
+      "variant": 0,
+      "phrase": 5,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "012-harbor",
+      "start": 18.7264,
+      "end": 20.8562,
+      "scene": "harbor",
+      "variant": 1,
+      "phrase": 5,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "013-spice",
+      "start": 20.8562,
+      "end": 22.8005,
+      "scene": "spice",
+      "variant": 0,
+      "phrase": 6,
+      "label": "Spices drove the trade"
+    },
+    {
+      "id": "014-spice",
+      "start": 22.8005,
+      "end": 24.7448,
+      "scene": "spice",
+      "variant": 1,
+      "phrase": 6,
+      "label": "Spices drove the trade"
+    },
+    {
+      "id": "015-spice",
+      "start": 24.7448,
+      "end": 26.6891,
+      "scene": "spice",
+      "variant": 2,
+      "phrase": 6,
+      "label": "Spices drove the trade"
+    },
+    {
+      "id": "016-yard",
+      "start": 26.6891,
+      "end": 28.5035,
+      "scene": "yard",
+      "variant": 0,
+      "phrase": 7,
+      "label": "Crews. Cargo. Capital. Risk."
+    },
+    {
+      "id": "017-yard",
+      "start": 28.5035,
+      "end": 30.3178,
+      "scene": "yard",
+      "variant": 1,
+      "phrase": 7,
+      "label": "Crews. Cargo. Capital. Risk."
+    },
+    {
+      "id": "018-yard",
+      "start": 30.3178,
+      "end": 32.3452,
+      "scene": "yard",
+      "variant": 0,
+      "phrase": 8,
+      "label": "Crews. Cargo. Capital. Risk."
+    },
+    {
+      "id": "019-spice",
+      "start": 32.3452,
+      "end": 34.3726,
+      "scene": "spice",
+      "variant": 1,
+      "phrase": 8,
+      "label": "Spices drove the trade"
+    },
+    {
+      "id": "020-storm",
+      "start": 34.3726,
+      "end": 35.9379,
+      "scene": "storm",
+      "variant": 0,
+      "phrase": 9,
+      "label": "Returns were never guaranteed"
+    },
+    {
+      "id": "021-harbor",
+      "start": 35.9379,
+      "end": 37.0352,
+      "scene": "harbor",
+      "variant": 0,
+      "phrase": 10,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "022-harbor",
+      "start": 37.0352,
+      "end": 38.1324,
+      "scene": "harbor",
+      "variant": 1,
+      "phrase": 10,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "023-storm",
+      "start": 38.1324,
+      "end": 39.3486,
+      "scene": "storm",
+      "variant": 0,
+      "phrase": 11,
+      "label": "Returns were never guaranteed"
+    },
+    {
+      "id": "024-storm",
+      "start": 39.3486,
+      "end": 40.5647,
+      "scene": "storm",
+      "variant": 1,
+      "phrase": 11,
+      "label": "Returns were never guaranteed"
+    },
+    {
+      "id": "025-ledger",
+      "start": 40.5647,
+      "end": 42.5977,
+      "scene": "ledger",
+      "variant": 0,
+      "phrase": 12,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "026-yard",
+      "start": 42.5977,
+      "end": 44.6306,
+      "scene": "yard",
+      "variant": 1,
+      "phrase": 12,
+      "label": "Crews. Cargo. Capital. Risk."
+    },
+    {
+      "id": "027-ledger",
+      "start": 44.6306,
+      "end": 46.6636,
+      "scene": "ledger",
+      "variant": 2,
+      "phrase": 12,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "028-ownership",
+      "start": 46.6636,
+      "end": 48.1504,
+      "scene": "ownership",
+      "variant": 0,
+      "phrase": 13,
+      "label": "Small stakes. Shared enterprise."
+    },
+    {
+      "id": "029-ownership",
+      "start": 48.1504,
+      "end": 49.6371,
+      "scene": "ownership",
+      "variant": 1,
+      "phrase": 13,
+      "label": "Small stakes. Shared enterprise."
+    },
+    {
+      "id": "030-ownership",
+      "start": 49.6371,
+      "end": 51.1239,
+      "scene": "ownership",
+      "variant": 2,
+      "phrase": 13,
+      "label": "Small stakes. Shared enterprise."
+    },
+    {
+      "id": "031-ownership",
+      "start": 51.1239,
+      "end": 52.7145,
+      "scene": "ownership",
+      "variant": 0,
+      "phrase": 14,
+      "label": "Small stakes. Shared enterprise."
+    },
+    {
+      "id": "032-ledger",
+      "start": 52.7145,
+      "end": 54.7233,
+      "scene": "ledger",
+      "variant": 0,
+      "phrase": 15,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "033-ledger",
+      "start": 54.7233,
+      "end": 56.7322,
+      "scene": "ledger",
+      "variant": 1,
+      "phrase": 15,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "034-archive",
+      "start": 56.7322,
+      "end": 58.1677,
+      "scene": "archive",
+      "variant": 0,
+      "phrase": 16,
+      "label": "A receipt is not a bearer share"
+    },
+    {
+      "id": "035-archive",
+      "start": 58.1677,
+      "end": 59.6032,
+      "scene": "archive",
+      "variant": 1,
+      "phrase": 16,
+      "label": "A receipt is not a bearer share"
+    },
+    {
+      "id": "036-harbor",
+      "start": 59.6032,
+      "end": 60.8442,
+      "scene": "harbor",
+      "variant": 0,
+      "phrase": 17,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "037-harbor",
+      "start": 60.8442,
+      "end": 62.0852,
+      "scene": "harbor",
+      "variant": 1,
+      "phrase": 17,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "038-ownership",
+      "start": 62.0852,
+      "end": 63.9422,
+      "scene": "ownership",
+      "variant": 0,
+      "phrase": 18,
+      "label": "Small stakes. Shared enterprise."
+    },
+    {
+      "id": "039-ledger",
+      "start": 63.9422,
+      "end": 65.7993,
+      "scene": "ledger",
+      "variant": 1,
+      "phrase": 18,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "040-ownership",
+      "start": 65.7993,
+      "end": 67.6563,
+      "scene": "ownership",
+      "variant": 2,
+      "phrase": 18,
+      "label": "Small stakes. Shared enterprise."
+    },
+    {
+      "id": "041-market",
+      "start": 67.6563,
+      "end": 69.5515,
+      "scene": "market",
+      "variant": 0,
+      "phrase": 19,
+      "label": "Amsterdam \u2022 a market for ownership"
+    },
+    {
+      "id": "042-market",
+      "start": 69.5515,
+      "end": 71.4466,
+      "scene": "market",
+      "variant": 1,
+      "phrase": 19,
+      "label": "Amsterdam \u2022 a market for ownership"
+    },
+    {
+      "id": "043-market",
+      "start": 71.4466,
+      "end": 73.0143,
+      "scene": "market",
+      "variant": 0,
+      "phrase": 20,
+      "label": "Amsterdam \u2022 a market for ownership"
+    },
+    {
+      "id": "044-market",
+      "start": 73.0143,
+      "end": 74.5819,
+      "scene": "market",
+      "variant": 1,
+      "phrase": 20,
+      "label": "Amsterdam \u2022 a market for ownership"
+    },
+    {
+      "id": "045-market",
+      "start": 74.5819,
+      "end": 76.1496,
+      "scene": "market",
+      "variant": 2,
+      "phrase": 20,
+      "label": "Amsterdam \u2022 a market for ownership"
+    },
+    {
+      "id": "046-ledger",
+      "start": 76.1496,
+      "end": 77.7233,
+      "scene": "ledger",
+      "variant": 0,
+      "phrase": 21,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "047-ledger",
+      "start": 77.7233,
+      "end": 79.297,
+      "scene": "ledger",
+      "variant": 1,
+      "phrase": 21,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "048-ledger",
+      "start": 79.297,
+      "end": 80.8707,
+      "scene": "ledger",
+      "variant": 2,
+      "phrase": 21,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "049-market",
+      "start": 80.8707,
+      "end": 82.764,
+      "scene": "market",
+      "variant": 0,
+      "phrase": 22,
+      "label": "Amsterdam \u2022 a market for ownership"
+    },
+    {
+      "id": "050-market",
+      "start": 82.764,
+      "end": 84.6573,
+      "scene": "market",
+      "variant": 1,
+      "phrase": 22,
+      "label": "Amsterdam \u2022 a market for ownership"
+    },
+    {
+      "id": "051-routes",
+      "start": 84.6573,
+      "end": 86.2922,
+      "scene": "routes",
+      "variant": 0,
+      "phrase": 23,
+      "label": "Long-distance commercial networks"
+    },
+    {
+      "id": "052-spice",
+      "start": 86.2922,
+      "end": 87.9272,
+      "scene": "spice",
+      "variant": 1,
+      "phrase": 23,
+      "label": "Spices drove the trade"
+    },
+    {
+      "id": "053-harbor",
+      "start": 87.9272,
+      "end": 89.5621,
+      "scene": "harbor",
+      "variant": 2,
+      "phrase": 23,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "054-routes",
+      "start": 89.5621,
+      "end": 91.197,
+      "scene": "routes",
+      "variant": 0,
+      "phrase": 23,
+      "label": "Long-distance commercial networks"
+    },
+    {
+      "id": "055-fort",
+      "start": 91.197,
+      "end": 93.1223,
+      "scene": "fort",
+      "variant": 0,
+      "phrase": 24,
+      "label": "Commercial power. Human cost."
+    },
+    {
+      "id": "056-fort",
+      "start": 93.1223,
+      "end": 94.8973,
+      "scene": "fort",
+      "variant": 0,
+      "phrase": 25,
+      "label": "Commercial power. Human cost."
+    },
+    {
+      "id": "057-fort",
+      "start": 94.8973,
+      "end": 96.6723,
+      "scene": "fort",
+      "variant": 1,
+      "phrase": 25,
+      "label": "Commercial power. Human cost."
+    },
+    {
+      "id": "058-fort",
+      "start": 96.6723,
+      "end": 98.4474,
+      "scene": "fort",
+      "variant": 2,
+      "phrase": 25,
+      "label": "Commercial power. Human cost."
+    },
+    {
+      "id": "059-fort",
+      "start": 98.4474,
+      "end": 100.2224,
+      "scene": "fort",
+      "variant": 0,
+      "phrase": 25,
+      "label": "Commercial power. Human cost."
+    },
+    {
+      "id": "060-archive",
+      "start": 100.2224,
+      "end": 102.1361,
+      "scene": "archive",
+      "variant": 0,
+      "phrase": 26,
+      "label": "A receipt is not a bearer share"
+    },
+    {
+      "id": "061-archive",
+      "start": 102.1361,
+      "end": 104.0499,
+      "scene": "archive",
+      "variant": 1,
+      "phrase": 26,
+      "label": "A receipt is not a bearer share"
+    },
+    {
+      "id": "062-fort",
+      "start": 104.0499,
+      "end": 105.7623,
+      "scene": "fort",
+      "variant": 0,
+      "phrase": 27,
+      "label": "Commercial power. Human cost."
+    },
+    {
+      "id": "063-ledger",
+      "start": 105.7623,
+      "end": 107.4748,
+      "scene": "ledger",
+      "variant": 1,
+      "phrase": 27,
+      "label": "Investment recorded in company books"
+    },
+    {
+      "id": "064-fort",
+      "start": 107.4748,
+      "end": 109.1872,
+      "scene": "fort",
+      "variant": 2,
+      "phrase": 27,
+      "label": "Commercial power. Human cost."
+    },
+    {
+      "id": "065-archive",
+      "start": 109.1872,
+      "end": 110.9635,
+      "scene": "archive",
+      "variant": 0,
+      "phrase": 28,
+      "label": "A receipt is not a bearer share"
+    },
+    {
+      "id": "066-modern",
+      "start": 110.9635,
+      "end": 112.7862,
+      "scene": "modern",
+      "variant": 0,
+      "phrase": 29,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "067-modern",
+      "start": 112.7862,
+      "end": 114.6088,
+      "scene": "modern",
+      "variant": 1,
+      "phrase": 29,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "068-modern",
+      "start": 114.6088,
+      "end": 116.4315,
+      "scene": "modern",
+      "variant": 2,
+      "phrase": 29,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "069-archive",
+      "start": 116.4315,
+      "end": 118.4801,
+      "scene": "archive",
+      "variant": 0,
+      "phrase": 30,
+      "label": "A receipt is not a bearer share"
+    },
+    {
+      "id": "070-market",
+      "start": 118.4801,
+      "end": 120.5288,
+      "scene": "market",
+      "variant": 1,
+      "phrase": 30,
+      "label": "Amsterdam \u2022 a market for ownership"
+    },
+    {
+      "id": "071-modern",
+      "start": 120.5288,
+      "end": 122.5774,
+      "scene": "modern",
+      "variant": 2,
+      "phrase": 30,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "072-modern",
+      "start": 122.5774,
+      "end": 123.9306,
+      "scene": "modern",
+      "variant": 0,
+      "phrase": 31,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "073-modern",
+      "start": 123.9306,
+      "end": 125.2838,
+      "scene": "modern",
+      "variant": 1,
+      "phrase": 31,
+      "label": "A tiny piece. A very long history."
+    },
+    {
+      "id": "074-harbor",
+      "start": 125.2838,
+      "end": 127.3692,
+      "scene": "harbor",
+      "variant": 0,
+      "phrase": 32,
+      "label": "Amsterdam \u2022 early 1600s"
+    },
+    {
+      "id": "075-archive",
+      "start": 127.3692,
+      "end": 129.4547,
+      "scene": "archive",
+      "variant": 1,
+      "phrase": 32,
+      "label": "A receipt is not a bearer share"
+    },
+    {
+      "id": "076-modern",
+      "start": 129.4547,
+      "end": 131.5401,
+      "scene": "modern",
+      "variant": 2,
+      "phrase": 32,
+      "label": "A tiny piece. A very long history."
+    }
+  ],
+  "pace": "Narration-led hard cuts averaging approximately two seconds; restrained push/track per shot. No constant orbit.",
+  "limits": "Sentence and caption subdivisions are silence-assisted estimates, not forced alignment. Maps, characters, ledgers and ships are original illustrative reconstructions."
+}
