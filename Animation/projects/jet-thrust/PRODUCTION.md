@@ -319,3 +319,51 @@ amplitudes boosted; peak per-frame orientation 0.0217 rad, inside the
 
 All 2,089 frames recaptured; suites green at pictureRevision 9; scene
 stills reviewed (combustor, street, airport, sky verified on pixels).
+
+## Revision10 — one continuous world, zero cuts (Carrington-style flow)
+
+**Requirement**: the world must read as one connected space — hangar, apron
+through the real back-wall doorway, street district east, sky above — with a
+single never-cutting camera move across all 83 shots (Carrington-event flow),
+golden hour kept.
+
+**Camera architecture** (direction.js):
+- Transfer plan → framing pass → **phase C** exact waypoint timing from the
+  ACTUAL fitted camera eyes (plan predictions were up to 10× optimistic) →
+  key chain → pre-turn → subdivision → relaxation → chainTangents.
+- **Arc-length waypoint timing**: every transfer leg gets time proportional
+  to its true length; no leg sprints while another crawls.
+- **Leg clearance bend**: any journey leg whose interpolated path passes
+  within ~7u of the attention point is bent around it with an extra tagged
+  waypoint (a close pass flips the view bearing mid-flight).
+- **Chase handoff**: thrust/sky pursuit journeys time out at the first
+  non-suppressed track shot; the track camera's lead grows with the plane's
+  progress (off the door at liftoff, wide down the runway), and chase aims
+  keep ≥8u down-range of the pursuit eye so the bearing can never flip.
+- **Pre-exit drift** on the last same-run shot before each boundary plus
+  led egress keys (aim = first waypoint eye, through the doorway, never
+  through the wall).
+- **Airport framings re-authored**: the apron strip is only 16u deep while a
+  9u-wide airliner needs ~16.6u depth for portrait coverage from north/south
+  — side views (x ±13…17) and an over view are geometrically honest, and
+  arrivals always take the east-side framing that faces their exit door.
+- **Sway is a pure function of global time** — per-shot seeds jumped at every
+  seam (that was the entire "weldedGap" family).
+- Occlusion instrumentation (`COLLIDERS`/`segAABB`/`occluded`) remains for
+  arrival/pre-exit fits behind an opt-in flag; global always-on occlusion
+  destabilized the portrait depth contract and was reverted.
+
+**Numbers** (tiered covenant, tests/film.mjs):
+- weldedGap 0.0058 (no cuts; every seam shares the key chain)
+- maxWithinShotAngle **0.0175** < .025 — authored shots keep the R09 covenant
+- maxTransferAngle **0.4484** < .50 — transfer flyby tier; the worst leg is
+  the single runway→hangar return ferry (108u in a storyboard-timed 3s)
+- maxBoundaryJump 1.92 < 2.5; cart continuity (edgeJump .0178, rerender 0,
+  onSet, monotonic); deterministic run seeks ×22
+- frames.mjs: nan 0, grounded 5.6e-17, 2089/2089 frames, 249 detail stills
+- film facts unchanged: 87.0158s, 252 words / 99 captions / 22 phrases,
+  voice21 native 1×, pictureRevision 10, portrait 1440×2560
+
+**Honest limits**: the return-ferry leg and the door-slat flyby at ~82.5s are
+continuous but fast; they are documented in the flyby tier rather than hidden.
+2K render still preview-only (policy rev 10) awaiting explicit authorization.
