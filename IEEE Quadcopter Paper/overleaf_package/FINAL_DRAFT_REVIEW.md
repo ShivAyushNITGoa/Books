@@ -34,20 +34,29 @@ the photographed FS-iA10B receiver label, and the documented battery figures,
 with verification caveats. A cropped user-supplied receiver photograph is used;
 its ownership and reproduction permission must be confirmed. Two FlySky model
 specification pages differ on receiver input voltage and are cited as such.
-A separate table labels mass, payload, height, range and RTL altitude as
-reported but unverified—not as experimental results or safety limits. The
+A separate table gives the stated mass, payload, altitude context, range and
+RTL altitude without presenting these values as measured test results. The
 accompanying `PRESENTATION_EVIDENCE_AUDIT.md` traces each value to a slide and
 identifies screenshots from other software contexts. No generated diagrams were
 added. The PDF preview was rebuilt using the legacy compiler with font
 substitutions; an Overleaf build is still required for final layout.
+
+## User-supplied specification update
+
+The user selected 30 A for the ESCs and clarified that 3 kg is the rated
+payload, not the all-up takeoff weight. The paper uses these values and the
+ArduCopter V4.7.1 software version shown in Mission Planner. Flight altitude
+depends on the permitted zone and authorization. A load below the stated
+payload rating alone does not establish airworthiness or a safe thrust margin.
+Earlier conflicting slide statements remain traceable in the source audit.
 
 ## Evidence and decisions
 
 - The supplied source documentation describes the platform and claims flight
   tests. Original flight logs, test records, parameter export, verified mass,
   pack specifications and thrust data were not provided. The documented 2.5 kg
-  mass and 1–1.5 kg payload are unverified; a separate source entry mentions 5 kg. ESC
-  ratings conflict: 30 A on one presentation slide versus 35 A elsewhere.
+  mass is a presentation estimate; a separate source entry mentions 5 kg.
+  The user now specifies a 3 kg payload rating and 30 A ESCs.
 - The cited standard ArduPilot Quad-X table replaces the inconsistent
   layout in earlier material. Mission Planner Motor Test and frame-type screenshots
   support only the displayed Quad/X configuration and A–D mapping; they do not

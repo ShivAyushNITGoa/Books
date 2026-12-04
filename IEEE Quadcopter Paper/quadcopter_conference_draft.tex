@@ -1,3 +1,5 @@
+% SUPERSEDED: Current authoritative paper is overleaf_package/main.tex.
+% Current specifications: four 30 A ESCs; rated payload 3 kg (payload only).
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
 % Remove the preceding line if a funding footnote is not required.
@@ -49,7 +51,7 @@ These studies motivate a measurement-based evaluation, but their results should 
 
 \section{System Description}
 \subsection{Airframe and Propulsion}
-The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs) rated at 35~A, and 1045 propellers. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. The exact manufacturer and operating limits of each part require verification.
+The project report identifies the aircraft as a quadcopter with an X-configuration frame. Its reported propulsion system comprises four A2212/13T 1000~KV brushless motors, four electronic speed controllers (ESCs) rated at 30~A, and 1045 propellers. The 1045 designation indicates a nominal propeller diameter of 10~in and pitch of 4.5~in. The exact manufacturer and operating limits of each part require verification.
 
 \begin{table}[htbp]
 \caption{Reported Platform Configuration}
@@ -63,7 +65,7 @@ Frame & Quadcopter, X configuration \\
 Flight controller & Pixhawk 2.4.8 \\
 Firmware & ArduCopter 4.7.1; verify build \\
 Motors & Four A2212/13T, 1000~KV \\
-ESCs & Four 35~A ESCs; model unverified \\
+ESCs & Four 30~A ESCs \\
 Propellers & 1045, 10~in diameter and 4.5~in pitch \\
 Battery & 3S pack; chemistry and rating unverified \\
 Radio & FlySky FS-i6S and FS-iA10B \\
@@ -72,7 +74,7 @@ Navigation & M8N global navigation satellite system and compass \\
 \end{tabular}
 \end{table}
 
-The report lists an aircraft mass of approximately 2.5~kg without payload, but its appendix also refers to an alternative 5~kg figure. The report's stated payload capacity of 1--1.5~kg is not supported by measured propulsion data. These values are not treated as verified results. The all-up mass must be measured with the intended battery and installed equipment before the aircraft's thrust margin can be assessed.
+The report lists an aircraft mass of approximately 2.5~kg without payload, but its appendix also refers to an alternative 5~kg figure. The project specifies a rated payload of 3~kg; payload rating alone does not establish safe operating conditions. These values are not treated as verified results. The all-up mass must be measured with the intended battery and installed equipment before the aircraft's thrust margin can be assessed.
 
 \subsection{Control and Power Architecture}
 According to the report, the receiver sends pilot commands to the flight controller using pulse-position modulation. The flight controller drives the ESCs through pulse-width modulation outputs. A power module supplies the flight controller and provides battery voltage and current measurements. The reported flight modes are Stabilize, Loiter, and Return to Launch (RTL).

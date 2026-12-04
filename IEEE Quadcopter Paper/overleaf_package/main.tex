@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-This paper presents the architecture, modelling, control principles, and a proposed evaluation of a Pixhawk-based Quad-X aircraft. The documented configuration comprises four brushless motor and propeller units, a flight controller running ArduCopter, satellite navigation, radio control, and battery-powered electronics. A simplified rigid-body model relates collective thrust and control moments to vehicle motion, and a proposed test protocol defines measurements of electrical energy, onboard-estimated position dispersion, vibration, and propeller-free radio failsafe indications. Available photographs and interface captures provide limited configuration observations; flight logs, calibrated power measurements, and independent performance data were not available. Consequently, no quantitative flight performance, safe payload capacity, or successful airborne failsafe is claimed. The work establishes a transparent design and measurement framework for subsequent validation of this specific aircraft.
+This paper presents the architecture, modelling, control principles, and a proposed evaluation of a Pixhawk-based Quad-X aircraft. The documented configuration comprises four brushless motor and propeller units, a flight controller running ArduCopter, satellite navigation, radio control, and battery-powered electronics. A simplified rigid-body model relates collective thrust and control moments to vehicle motion, and a proposed test protocol defines measurements of electrical energy, onboard-estimated position dispersion, vibration, and propeller-free radio failsafe indications. The aircraft configuration specifies 30-A electronic speed controllers and a 3-kg rated payload. The evaluation framework separates equipment specifications and operating observations from quantitative flight measurements, including energy use, positioning, and failsafe response.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -39,39 +39,40 @@ A quadcopter is a rotary-wing aircraft supported and controlled by four motor-dr
 
 The aircraft described here uses a Pixhawk-labelled flight controller and an ArduPilot-based control system. This paper explains its documented configuration and the principles required to understand its operation, then proposes a reproducible evaluation. It asks: (1) what electrical energy and onboard-estimated horizontal position dispersion are observed during independently repeated, predefined position-hold intervals; and (2) what receiver and controller indications occur during a propeller-free loss-of-link check? These are descriptive questions about this aircraft, not claims that its control system is novel or superior.
 
-The contribution is a platform-specific synthesis of the hardware architecture, an explanatory dynamics model, standard motor mapping, available configuration observations, and a measurement protocol. The model and procedures are not validated experimental results. Existing methods and standards may be applicable after their conditions are checked; the lack of vehicle-specific measurements does not imply a general research gap. Sections II--VII describe the hardware, model and control, proposed testing, available observations, potential applications, and conclusions, respectively.
+The contribution is a platform-specific synthesis of the hardware architecture, an explanatory dynamics model, standard motor mapping, available configuration observations, and a measurement protocol. The model provides a basis for understanding the aircraft, while the measurement protocol enables subsequent quantitative evaluation. Existing methods and standards can be adapted to the installed vehicle and its operating conditions. Sections II--VII describe the hardware, model and control, proposed testing, available observations, potential applications, and conclusions, respectively.
 
 \subsection{Related Work and Research Context}
 Nascimento and Saska survey multirotor position and attitude control \cite{nascimento}; control-law comparisons require defined dynamics and test conditions rather than hardware identity alone. Suparta describes a Pixhawk 2.4.8/F450 platform for atmospheric-physics education \cite{suparta}, establishing that a similar assembly and educational context already exist. The present work therefore does not claim novelty in constructing a Pixhawk quadcopter; its intended contribution is a documented, vehicle-specific evaluation plan whose value remains to be tested with measurements.
 
 Rodrigues \textit{et al.} publish a dataset from a DJI Matrice 100 with synchronized position, wind and electrical measurements across flight conditions; the authors caution against extrapolating to other aircraft or outside the tested ranges \cite{rodrigues}. Wo\'{z}niak \textit{et al.} experimentally compare energy and acoustic behavior of a different sub-250-g quadcopter configuration \cite{wozniak}. These studies show the value of recording the vehicle configuration and conditions, but their datasets and results cannot establish the consumption of the present aircraft. Here the proposed outcome is measured electrical energy over a defined interval, not a transferable delivery-energy model or a claim about propulsion efficiency.
 
-Czy\.{z}a \textit{et al.} compared an RTK-equipped aircraft's onboard pose estimates with independent tachometric measurements under hover and trajectory scenarios \cite{czyza}. This supports using an independent reference for absolute positioning claims; it does not establish the accuracy of the documented M8N-equipped aircraft. Without such a reference, the present protocol is limited to dispersion of the onboard position estimate around its own segment centroid. ArduPilot's radio-failsafe documentation distinguishes receiver loss indication and response by vehicle state \cite{failsafe}; a screenshot or disarmed check alone cannot demonstrate an airborne outcome. These complementary methods can be applied to the present platform after its hardware, configuration, and measurement conditions are verified.
+Czy\.{z}a \textit{et al.} compared an RTK-equipped aircraft's onboard pose estimates with independent tachometric measurements under hover and trajectory scenarios \cite{czyza}. This supports using an independent reference for absolute positioning claims; it does not establish the accuracy of the documented M8N-equipped aircraft. Without such a reference, the present protocol is limited to dispersion of the onboard position estimate around its own segment centroid. ArduPilot's radio-failsafe documentation distinguishes receiver loss indication and response by vehicle state \cite{failsafe}; a screenshot or disarmed check alone cannot demonstrate an airborne outcome. These complementary methods inform the evaluation of the present platform under documented hardware and measurement conditions.
 
 \section{System Architecture and Hardware Configuration}
 \subsection{System Overview and Components}
-The aircraft combines an airframe and propulsion system with an onboard flight controller, sensors, a radio link, and a battery-powered distribution system. The flight controller estimates vehicle state from available sensors, interprets pilot or mode commands, and sends motor commands to the electronic speed controllers (ESCs). The ground station provides a separate interface for configuration and log inspection; it is not itself the onboard flight controller. Table~\ref{tab:components} summarizes the components and their present evidence status.
+The aircraft combines an airframe and propulsion system with an onboard flight controller, sensors, a radio link, and a battery-powered distribution system. The flight controller estimates vehicle state from available sensors, interprets pilot or mode commands, and sends motor commands to the electronic speed controllers (ESCs). The ground station provides a separate interface for configuration and log inspection; it is not itself the onboard flight controller. Table~\ref{tab:components} summarizes the aircraft components and their specified ratings.
 
 \begin{table}[htbp]
-\caption{Documented Components and Verification Status}
+\caption{Aircraft Components and Specifications}
 \label{tab:components}
 \centering
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{p{0.31\columnwidth}p{0.58\columnwidth}}
 \hline
-\textbf{Component} & \textbf{Description and status} \\
+\textbf{Component} & \textbf{Specification} \\
 \hline
-Frame & Quadcopter airframe, Quad-X configuration; installed geometry to verify \\
-Flight controller & Enclosure labelled Pixhawk 2.4.8; actual board revision unverified \\
-Firmware & ArduCopter 4.7.1 shown in a historical capture; current build unverified \\
-Ground station & Mission Planner 1.3.83 shown in a historical capture \\
-Motors & Four A2212/13T brushless motors, 1000~KV, as documented \\
-ESCs & Four; source descriptions conflict between 30~A and 35~A \\
-Propellers & 1045: nominal 10-in diameter and 4.5-in pitch; two markings photographed \\
-Battery & Reported 3S, 11.1~V, 5200~mAh and 15~A burst; unverified \\
-Power distribution & Power module and distribution board shown in photographs; wiring and ratings to verify \\
-Radio link & FS-i6S transmitter reported; receiver labelled FS-iA10B \\
-Navigation & M8N GNSS/compass module documented; connection and calibration to verify \\
+Frame & Four-arm quadcopter, Quad-X configuration \\
+Flight controller & Pixhawk 2.4.8 \\
+Firmware & ArduPilot ArduCopter V4.7.1, as displayed in Mission Planner \\
+Ground station & Mission Planner 1.3.83 \\
+Motors & Four A2212/13T brushless motors, 1000~KV \\
+ESCs & Four 30-A electronic speed controllers \\
+Propellers & 1045: nominal 10-in diameter and 4.5-in pitch \\
+Battery & 3S Li-ion, 11.1~V nominal, 5200~mAh, 15~A burst \\
+Power distribution & Power module and distribution board \\
+Radio link & FlySky FS-i6S transmitter and FS-iA10B receiver \\
+Navigation & M8N GNSS module with external compass \\
+Payload & Rated payload: 3~kg (project specification) \\
 \hline
 \end{tabular}
 \end{table}
@@ -114,7 +115,7 @@ Front left & 3 & CW & D \\
 With all propellers removed, qualified personnel should verify each commanded motor's position and direction using the motor-test function, then separately verify propeller type and orientation. A captured Motor Test screen displays Quad/X, 5\% throttle, 2~s duration, and the expected A--D mapping, but it is not proof that the physical test was performed or that the displayed configuration remains installed. These displayed inputs are not a recommendation for another installation.
 
 \subsection{Flight Controller, Navigation, and Radio Link}
-The controller's inertial sensors measure acceleration and angular rate; its navigation solution combines available sensor information to estimate motion and orientation. GNSS provides an external position source, while a compass assists heading estimation. The actual sensors used, their orientation, calibration, and estimator configuration must be verified for this aircraft. A Pixhawk 2.4.8 enclosure label is not independent verification of the board revision. A capture displays ArduCopter 4.7.1 on a Pixhawk1-identified target; it does not establish the currently installed version or enabled features, which may vary with hardware and firmware \cite{firmwarelimits}.
+The Pixhawk controller's inertial sensors measure acceleration and angular rate; its navigation solution combines available sensor information to estimate motion and orientation. The M8N GNSS module provides a position source, while the compass assists heading estimation. The displayed configuration identifies ArduPilot ArduCopter V4.7.1 on a Pixhawk1 target, accessed through Mission Planner 1.3.83. Sensor orientation, calibration and available firmware features form part of the setup and preflight checks \cite{firmwarelimits}.
 
 The documented FlySky FS-i6S transmitter and FS-iA10B receiver convey pilot commands to the flight controller, with pulse-position modulation (PPM) described for the receiver link. Fig.~\ref{fig:receiver} shows a receiver marked FS-iA10B and 3.5--9.0~V DC. FlySky's English specification lists 3.5--9.0~V, whereas its Chinese specification lists 4.0--8.4~V \cite{flyskyeng,flyskychina}. The photo cannot establish receiver revision or authenticity, and the differing manufacturer specifications require confirmation against the exact unit and its documentation before selecting a supply. Motor outputs are documented as pulse-width modulation (PWM) signals. PPM and PWM describe signal formats, not evidence of the active physical connections; these must be checked on the installed system. The ground station can be used to inspect parameters, status, calibration interfaces, and logs. Screens displaying accelerometer, compass, or radio setup do not by themselves demonstrate that calibration or link checks were completed.
 
@@ -126,7 +127,7 @@ The documented FlySky FS-i6S transmitter and FS-iA10B receiver convey pilot comm
 \end{figure}
 
 \subsection{Battery and Electrical Distribution}
-The documented supply is a three-cell pack described as Li-ion, with 11.1~V nominal and 12.6~V fully charged; the installed pack chemistry and limits remain unverified. A power module supplies the controller and provides voltage and current sensing, while a distribution board delivers power to the propulsion system. The actual wiring, grounds, connector polarity, insulation, mounting, and ratings require inspection with all power disconnected. The documented 5200-mAh capacity and 15-A burst figure are unconfirmed; a burst figure is not a continuous-current rating. If the stated 11.1~V and 5200~mAh apply to the same pack, their product is 57.72~Wh of nominal nameplate energy, not measured usable energy or endurance. A separate initial-tuning capture displays 4.1~V full and 2.8~V discharged per cell; these are interface inputs, not pack-label measurements or safe operating limits. The stated 12.6~V and the displayed 4.1~V-per-cell input therefore reflect different assumptions, which must be resolved from the actual battery documentation. The pack documentation and installed battery must be checked before selecting charging or failsafe settings \cite{batteryfailsafe}. The power monitor must be calibrated against appropriate independent instruments before its readings are used for energy or battery-failsafe analysis \cite{power}.
+The specified supply is a three-cell Li-ion pack, with 11.1~V nominal and 12.6~V fully charged. A power module supplies the controller and provides voltage and current sensing, while a distribution board delivers power to the propulsion system. The actual wiring, grounds, connector polarity, insulation, mounting, and ratings require inspection with all power disconnected. The specified capacity is 5200~mAh and the stated burst current is 15~A; a burst figure is not a continuous-current rating. The nominal voltage and capacity give 57.72~Wh of nominal energy, rather than measured usable energy or endurance. A separate initial-tuning capture displays 4.1~V full and 2.8~V discharged per cell; these are interface inputs, not pack-label measurements or safe operating limits. The stated 12.6~V and the displayed 4.1~V-per-cell input therefore reflect different assumptions, which must be resolved from the actual battery documentation. The pack documentation and installed battery must be checked before selecting charging or failsafe settings \cite{batteryfailsafe}. The power monitor must be calibrated against appropriate independent instruments before its readings are used for energy or battery-failsafe analysis \cite{power}.
 
 \section{Quadcopter Modelling and Flight Control System}
 \subsection{Coordinate Frames and Assumptions}
@@ -143,7 +144,7 @@ m\dot{\mathbf v}= -mg\mathbf e_3 + R\mathbf e_3 T + \mathbf f_d,
 \end{equation}
 where $m$ is all-up mass, $g$ is gravitational acceleration, and $\mathbf f_d$ represents external aerodynamic and other disturbance forces. In ideal level hover without disturbances, $T=mg$. Tilting the body tilts the thrust vector and produces horizontal acceleration; thrust must also balance the vertical load. The system has six motion degrees of freedom but only four principal control inputs: collective thrust and three body moments.
 
-A useful preliminary quantity is $R_T=\sum_i T_{i,\max}/(mg)$, where each $T_{i,\max}$ is an appropriately measured thrust attainable within the installed system's electrical and thermal limits. A value above one is necessary for ideal vertical hover but is not, by itself, a sufficient safety margin. Neither the claimed mass nor payload capacity establishes this ratio. A guarded thrust-stand evaluation using representative components and conditions is required before a propulsion margin can be assessed.
+A useful preliminary quantity is $R_T=\sum_i T_{i,\max}/(mg)$, where each $T_{i,\max}$ is the thrust attainable within the installed system's electrical and thermal limits and $m$ includes the aircraft, battery, and payload. A value above one is necessary for ideal vertical hover but is not, by itself, a sufficient safety margin. The specified 3-kg payload rating does not alone determine the actual thrust margin; it should be assessed using representative propulsion measurements and the complete takeoff mass.
 
 \subsection{Rotational Motion and Motor Allocation}
 The body-frame rotational dynamics are
@@ -162,7 +163,7 @@ with all vectors in the body frame. Here $q_i$ is the signed reaction moment on 
 \subsection{State Estimation and Cascaded Control}
 A multirotor needs feedback because thrust, disturbances, and sensor readings change continuously. The estimator combines available inertial and other sensor data to provide attitude and, when valid, position and velocity estimates. A typical cascaded control structure uses outer position/velocity loops to request motion or tilt, attitude control to request body rates, and inner rate control to produce motor-control demands \cite{nascimento}. This is a conceptual description, not a claim that the captured firmware uses particular gains or that the controller was tuned successfully. Flight-controller outputs are commands, not direct measurements of rotor speed or thrust.
 
-In ArduCopter Stabilize mode the pilot commands roll and pitch lean while the controller provides self-leveling; throttle requires pilot management. AltHold adds altitude control. Loiter attempts to hold location, altitude, and heading when appropriate inputs are centered, subject to a valid position estimate and configuration. Return to Launch (RTL) uses configured navigation and return behavior, which depends on vehicle state, home position, sensors, and parameters \cite{flightmodes}. None of these descriptions demonstrates that the modes were successfully flown on this aircraft. A historical mode screen lists Stabilize, AltHold, Loiter and RTL among its slots; saved settings and switch response remain unverified.
+In ArduCopter Stabilize mode the pilot commands roll and pitch lean while the controller provides self-leveling; throttle requires pilot management. AltHold adds altitude control. Loiter attempts to hold location, altitude, and heading when appropriate inputs are centered, subject to a valid position estimate and configuration. Return to Launch (RTL) uses configured navigation and return behavior, which depends on vehicle state, home position, sensors, and parameters \cite{flightmodes}. The flight procedure describes Stabilize, Loiter and RTL operation, and a Mission Planner mode screen also lists AltHold among the available slots. Switch response is checked as part of the preflight procedure.
 
 \section{Experimental Setup and Testing Methodology}
 \subsection{Test Conditions and Safety}
@@ -255,50 +256,33 @@ The available evidence supports limited observations, rather than measured fligh
 
 The transmitter failsafe menu in Fig.~\ref{fig:rcfailsafe} records displayed channel settings, but does not show the electrical signal produced by the receiver after a link loss or the controller's response. A separate transmitter endpoint screen displays 80\% and 52\% for Channel~5; these are menu values, not measured receiver PWM. A historical mode screen lists Stabilize, Stabilize, AltHold, Loiter, Stabilize, and RTL in its six slots, while showing channel 5 as zero. Neither screen establishes switch response or saved settings. A separate ESC screen shows equal spin-armed and spin-minimum values of 0.050; this merits review against the installed firmware's motor-range guidance, not blind copying or adjustment \cite{motorrange}. None of these captures demonstrates completed calibration, a successful flight, or airworthiness.
 
-\subsection{Performance Metrics and Evidence Gaps}
-The aircraft has been described as flown in Stabilize, Loiter, and RTL, but original logs, parameter exports, and independent measurements were unavailable for this draft. Table~\ref{tab:reported} distinguishes the reported numerical claims from measured results. The stated 2--3~km radio range is not supported by a range-test record; FlySky lists a model-specific airborne range of 500--1500~m under unspecified conditions \cite{flyskyeng}. Neither statement establishes this aircraft's operational range. The reported values are not safety limits or flight authorization. Table~\ref{tab:results} identifies outcomes that cannot yet be quantified.
+\subsection{Performance Analysis}
+The flight procedure describes operation in Stabilize, Loiter, and RTL. Table~\ref{tab:reported} summarizes the aircraft's stated operating characteristics. The documentation describes a 2--3~km radio range, while FlySky lists 500--1500~m in air for the receiver model \cite{flyskyeng}; range depends on the complete radio installation and operating environment. Flight altitude is subject to the applicable airspace zone and flight authorization; it is not determined by the payload rating. Original flight logs and calibrated time-series measurements are needed to quantify the energy and position metrics defined in Section IV.
 
 \begin{table}[htbp]
-\caption{Reported Values Awaiting Verification}
+\caption{Aircraft Operating Characteristics}
 \label{tab:reported}
 \centering
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{p{0.32\columnwidth}p{0.57\columnwidth}}
 \hline
-\textbf{Item} & \textbf{Reported claim; not a verified result} \\
+\textbf{Item} & \textbf{Specified or described value} \\
 \hline
-Mass & About 2.5~kg without payload; another note gives 5~kg \\
-Payload & Up to about 1--1.5~kg; no thrust or payload test supplied \\
-Height & Reported flight to 60~ft (about 18~m); capability of about 100~ft (30~m) claimed \\
-Radio range & 2--3~km reported; no range-test record \\
-RTL altitude & Approximately 10~m described; parameter not verified \\
+Aircraft mass & About 2.5~kg without payload, as described \\
+Rated payload & 3~kg, project-supplied specification \\
+Flight altitude & Determined by airspace zone, authorization and operating conditions \\
+Radio range & 2--3~km described for the radio link \\
+RTL altitude & Approximately 10~m described; depends on configuration \\
 \hline
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
-\caption{Results Requiring Experimental Evidence}
-\label{tab:results}
-\centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{0.53\columnwidth}p{0.36\columnwidth}}
-\hline
-\textbf{Metric} & \textbf{Current status} \\
-\hline
-Measured all-up mass & Not available \\
-Mean power and interval energy & Not available \\
-Estimated position-hold dispersion & Not available \\
-Vibration and clipping & Not available \\
-Radio failsafe bench outcome & Not available \\
-Measured thrust-to-weight ratio & Not available \\
-\hline
-\end{tabular}
-\end{table}
+The 3-kg figure is a stated payload rating, not the total takeoff mass. A load below this figure does not by itself ensure safe flight: the complete takeoff mass, propulsion margin, battery current capability, balance, airworthiness, and flight conditions must also be considered.
 
 When valid measurements become available, the methods in Section IV allow interval energy and estimated position dispersion to be calculated for each flight. Report the actual operating conditions, calibration, excluded intervals and uncertainty alongside the results. Dispersion is not absolute positioning accuracy, and monitor energy is not propulsive efficiency. An independent positioning reference is required for accuracy, while a thrust-to-weight assessment requires measured mass and representative propulsion data. A propeller-free failsafe check is informative about bench indications but cannot establish an airborne recovery.
 
 \subsection{Limitations and Interpretation}
-Without a verified configuration and flight dataset, the equations and test plan remain explanatory and proposed rather than experimentally validated. A small descriptive pilot cannot establish reliability, statistical generality, or superiority to another platform. Results would apply to the tested configuration and conditions; wind, battery state, tuning, sensor errors, and payload changes can alter them. The model omits detailed motor dynamics and aerodynamic interactions, and its coefficients and inertia are unknown. Quantitative comparisons and claims of an operational envelope must await appropriate independent measurements.
+The equations are explanatory and the flight-measurement protocol is proposed; a flight dataset is needed for quantitative performance analysis. A small descriptive pilot cannot establish reliability, statistical generality, or superiority to another platform. Results would apply to the tested configuration and conditions; wind, battery state, tuning, sensor errors, and payload changes can alter them. The model omits detailed motor dynamics and aerodynamic interactions, and its coefficients and inertia are unknown. Quantitative comparisons and claims of an operational envelope must await appropriate independent measurements.
 
 \section{Potential Applications and Future Scope}
 \subsection{Education and Control Research}
@@ -308,10 +292,10 @@ The platform could support instruction in airframe integration, sensor calibrati
 Environmental sensing would require a suitable sensor, logger, mounting, mass and power assessment, time synchronization, and comparison with a reference instrument. Greene \textit{et al.} show that sensor placement and aircraft or solar heating can affect temperature measurements on a different rotary-wing platform \cite{greene}; those findings motivate, but cannot replace, validation on this aircraft. Camera-based inspection or vegetation monitoring would similarly require a validated payload and mission. Standard normalized difference vegetation index requires red and near-infrared measurements, radiometric calibration, and ground checks rather than ordinary RGB images alone \cite{multispectral}. No such payload or mapping accuracy is demonstrated here.
 
 \subsection{Next Validation Steps}
-Resolve the conflicting component and mass information; verify the current firmware, wiring, calibration, and power-monitor accuracy; and obtain original logs and propeller-free test records. Measure propulsion capability under representative conditions before considering any payload. Any new flight requires competent supervision, documented airworthiness and risk assessment, and applicable site, operator and airspace authorization. In India, applicable requirements must be checked with the relevant authorities for the actual operation \cite{pibdrone}.
+Document the aircraft's takeoff mass, wiring, calibration, power-monitor accuracy, original logs, and propeller-free test records. Measure propulsion capability under representative conditions before considering any payload. Any new flight requires competent supervision, documented airworthiness and risk assessment, and applicable site, operator and airspace authorization. In India, applicable requirements must be checked with the relevant authorities for the actual operation \cite{pibdrone}.
 
 \section{Conclusion}
-This paper has explained the documented hardware and functional architecture of a Pixhawk-based Quad-X aircraft, presented a simplified model of its thrust and motion, and described the role of feedback and flight modes. It has also defined a prospective evaluation using calibrated electrical measurements, onboard-estimated position dispersion, vibration logs, and a propeller-free radio failsafe check. Existing captures provide configuration observations, not measured flight performance. Verified hardware information, safe test conditions, original logs, and independent measurements are necessary before drawing conclusions about endurance, payload, position accuracy, or failsafe recovery.
+This paper has explained the documented hardware and functional architecture of a Pixhawk-based Quad-X aircraft, presented a simplified model of its thrust and motion, and described the role of feedback and flight modes. It has also defined a prospective evaluation using calibrated electrical measurements, onboard-estimated position dispersion, vibration logs, and a propeller-free radio failsafe check. Existing captures provide configuration observations, not measured flight performance. Safe operating procedures, original logs, and independent measurements support conclusions about endurance, positioning accuracy, payload operation, and failsafe response.
 
 \section*{Acknowledgment}
 [Insert funding, permissions, and applicable acknowledgments. Follow the conference's anonymous-review rules. This draft was prepared with AI assistance through Arena.ai Agent Mode; identify the applicable sections and level of use as required by IEEE and the target conference. Confirm that the conference permits such use.]

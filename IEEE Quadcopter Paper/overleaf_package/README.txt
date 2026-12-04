@@ -17,9 +17,9 @@ Revised 2 December 2026. FOCUSED DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
 6. The transmitter screenshot documents displayed failsafe-menu settings, not
    receiver output or a successful failsafe. Flight-mode and battery screens
    similarly do not establish current configuration or flight performance.
-7. No verified mass, pack rating, thrust curve, flight logs, calibrated energy
-   data or completed failsafe test was supplied. Do not interpret the paper as
-   proof of airworthiness, payload capacity, endurance or autonomous capability.
+7. The user specifies 30 A ESCs and a 3 kg rated payload (not takeoff mass).
+   A load below that rating does not alone establish safe flight. Quantitative
+   performance still requires flight logs, calibrated energy and thrust data.
 8. Inspect the compiled PDF, layout, figure legibility, citations and page
    limits. A preliminary 7-page PDF preview was generated with a legacy
    JavaScript pdfTeX and substitute font shapes. Recompile with Overleaf
