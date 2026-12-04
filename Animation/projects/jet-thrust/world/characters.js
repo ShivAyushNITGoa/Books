@@ -125,13 +125,14 @@ export function character(parent,spec={}){
    if(walk){legs[0].rotation.x=Math.sin(w)*.52;legs[1].rotation.x=Math.sin(w+Math.PI)*.52;
     knees[0].rotation.x=Math.max(0,-Math.sin(w))*.85;knees[1].rotation.x=Math.max(0,Math.sin(w))*.85;
     body.position.y=Math.abs(Math.cos(w))*.045;}
-   else{for(const knee of knees)knee.rotation.x=0;for(const leg of legs)leg.rotation.x=0;body.position.y=0;}
+   else{for(const knee of knees)knee.rotation.x=0;for(const leg of legs)leg.rotation.x=0;body.position.y=0;body.rotation.z=Math.sin(t*.9+phase)*.016;}
    head.rotation.y=(opt.look??0)+Math.sin(t*.6+phase)*.05;head.rotation.x=(opt.nod??0);
   }};
 }
 // Simplified window passenger: head + shoulders only, facing outward (+Z).
-export function passengerHead(parent,{skin=SKINS[0],hair={style:'crop',color:HAIRS[0]},iris=IRIS[0],phase=0}={}){
- const root=new T.Group();parent.add(root);const skinM=mat(skin),hairM=mat(hair.color),darkM=mat(0x263036);
+export function passengerHead(parent,{skin=SKINS[0],hair={style:'crop',color:HAIRS[0]},iris=IRIS[0],phase=0,coat=0x31424e}={}){
+ const root=new T.Group();parent.add(root);const skinM=mat(skin),hairM=mat(hair.color),darkM=mat(0x263036),coatM=mat(coat);
+ ball(root,coatM,[0,.06,.02],[.27,.20,.24]);ball(root,coatM,[0,.02,.16],[.20,.16,.16]);
  const face=new T.Group();root.add(face);
  ball(face,skinM,[0,.3,0],[.24,.27,.24]);ball(face,skinM,[0,.22,.05],[.19,.13,.18]);
  ball(face,skinM,[0,.28,.22],[.036,.046,.04]);

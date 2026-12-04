@@ -13,11 +13,15 @@ export function airliner(parent,{scale=1,skipWindows=[]}={}){
  mesh(body,new T.SphereGeometry(1.02,16,12),white,[-6.2,0,0],[2.6,1,1]);
  box(body,mat(C.belly),[0,-.72,0],[12.2,.62,1.85]);
  box(body,darkM,[7.15,.48,0],[.58,.44,1.52]);
- for(const s of[-1,1])for(let i=0;i<20;i++)if(!skipWindows.includes(i))box(body,darkM,[4.9-i*.5,.22,s*1.02],[.13,.19,.05]);
+ for(const s of[-1,1]){
+  for(let i=0;i<26;i++)if(!skipWindows.includes(i%20))box(body,darkM,[5.05-i*.42,.24,s*1.03],[.095,.15,.04]);
+  for(const dx of[3.05,-1.35])box(body,mat(0xa9a49a),[dx,.24,s*1.04],[.52,.66,.035]);}
+ box(body,accentM,[0,.02,0],[12.4,.10,2.06]);
  for(const s of[-1,1])for(const x of[3.4,-3.2])box(body,mat(0xd8d3c6),[x,.1,s*1.035],[.30,.72,.05]);
  for(const s of[-1,1]){const wing=new T.Group();body.add(wing);wing.position.set(-.6,-.5,s*1.0);wing.rotation.y=s*-.38;wing.rotation.z=s*-.06;
-  box(wing,mat(0xe4ded0),[0,0,s*2.9],[2.6,.20,6.2]);box(wing,mat(0xd8d3c6),[0,.10,s*1.2],[2.2,.14,3.0]);box(wing,accentM,[0,.02,s*5.9],[.5,.18,.9]);}
+  box(wing,mat(0xe4ded0),[0,0,s*2.9],[2.6,.20,6.2]);box(wing,mat(0xd8d3c6),[0,.10,s*1.2],[2.2,.14,3.0]);box(wing,accentM,[0,.02,s*5.9],[.5,.18,.9]);box(wing,accentM,[.34,.42,s*5.9],[.07,.62,.44]);}
  const fanDiscs=[];
+ for(const s of[-1,1])box(body,mat(0xe4ded0),[-1.1,-.60,s*3.35],[.42,.72,.36]);
  for(const s of[-1,1]){const nac=new T.Group();body.add(nac);nac.position.set(-1.1,-1.05,s*3.35);
   const cyl=mesh(nac,new T.CylinderGeometry(.5,.44,2.2,14,1,true).rotateZ(Math.PI/2),mat(C.engine),[0,0,0]);cyl.material=cyl.material.clone();cyl.material.side=T.DoubleSide;
   mesh(nac,new T.TorusGeometry(.5,.055,6,16).rotateY(Math.PI/2),M.engineDark,[1.1,0,0]);
@@ -30,6 +34,9 @@ export function airliner(parent,{scale=1,skipWindows=[]}={}){
  const tailFin=fin(body,[[-5.8,-.55],[-8.35,-.55],[-7.7,2.35],[-6.1,2.35]],.18,accentM);tailFin.position.set(-.15,0,-.09);
  box(body,goldM,[-6.95,2.42,0],[1.35,.15,.20]);
  for(const s of[-1,1]){const st=new T.Group();body.add(st);st.position.set(-6.4,.5,s*1.1);st.rotation.y=s*-.3;box(st,mat(0xe4ded0),[0,0,0],[1.5,.12,2.3]);}
+ box(body,darkM,[-.5,1.10,0],[.16,.20,.04]);box(body,darkM,[-2.2,-1.14,0],[.14,.16,.04]);
+ box(body,darkM,[-7.55,.30,0],[.16,.12,.42]);
+ box(body,new T.MeshBasicMaterial({color:0xfff2c8}),[5.9,-.52,0],[.10,.13,.5]);
  const wheels=[],gearPivots=[];
  for(const[x,z,n]of[[4.6,0,1],[-.4,.95,2],[-.4,-.95,2]]){
   const pivot=new T.Group();body.add(pivot);pivot.position.set(x,-1.02,z);gearPivots.push(pivot);
@@ -51,6 +58,12 @@ export function turbofan(parent,{scale=1}={}){
  const nac=mesh(root,new T.CylinderGeometry(2.55,2.55,9.4,24,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),caseM,[-.5,0,0]);nac.material=caseM.clone();nac.material.side=T.DoubleSide;
  mesh(root,new T.TorusGeometry(2.55,.16,8,24,Math.PI).rotateY(Math.PI/2),caseM,[-5.2,0,0]);
  const core=mesh(root,new T.CylinderGeometry(1.05,1.05,7.8,20,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),caseM,[1.1,0,0]);core.material=caseM.clone();core.material.side=T.DoubleSide;
+ mesh(root,new T.CylinderGeometry(2.36,2.36,.8,24,1,true).rotateZ(Math.PI/2),mat(0x3a4448),[-5.0,0,0]).material.side=T.DoubleSide;
+ const ogv=new T.Group();root.add(ogv);ogv.position.x=-3.15;
+ for(let i=0;i<14;i++){const b=new T.Group();ogv.add(b);b.rotation.x=i/14*Math.PI*2;box(b,mat(0x9aa4a8),[0,1.5,0],[.06,1.05,.09]);}
+ mesh(root,new T.TorusGeometry(1.98,.09,6,20,Math.PI).rotateY(Math.PI/2),steelM,[-3.45,0,0]);
+ const duct=mesh(root,new T.CylinderGeometry(2.02,2.02,8.4,20,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),mat(0xd8d3c6),[.6,0,0]);duct.material=duct.material.clone();duct.material.side=T.DoubleSide;
+ rod(root,goldM,[2.35,-2.42,.34],[2.0,-.52,.12],.05);box(root,darkM,[2.18,-1.5,.24],[.16,.16,.16]);
  // Fan with painted spinner spiral.
  const fan=new T.Group();root.add(fan);fan.position.x=-4.1;
  const spinTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.fillStyle='#e9e5d8';x.beginPath();x.arc(128,128,128,0,7);x.fill();x.strokeStyle='#31424e';x.lineWidth=26;for(let i=0;i<2;i++){x.beginPath();x.arc(128,128,66,i*Math.PI,i*Math.PI+2.4);x.stroke();}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
@@ -96,17 +109,22 @@ export function turbofan(parent,{scale=1}={}){
    const pulse=1+.05*Math.sin(t*5);for(const f of flames)f.scale.setScalar(pulse);}};
 }
 // Instanced airflow puffs along a curve: one draw call, pure function of t.
-const X=new T.Vector3(1,0,0),_d=new T.Object3D(),_p=new T.Vector3(),_tan=new T.Vector3(),_q=new T.Quaternion();
-export function flow(parent,curve,{count=60,color=0x9cc8e8,size=.09,rate=.12,spread=.16,seed=1,opacity=.85}={}){
- const m=new T.MeshStandardMaterial({color,roughness:.4,metalness:.05,emissive:color,emissiveIntensity:.3,transparent:true,opacity});
+// `along(u)` scales puff size along the path (compressor squeeze, exhaust
+// expansion); `color2` tints puffs toward a second colour along the path.
+const X=new T.Vector3(1,0,0),_d=new T.Object3D(),_p=new T.Vector3(),_tan=new T.Vector3(),_q=new T.Quaternion(),_c=new T.Color(),_c2=new T.Color();
+export function flow(parent,curve,{count=60,color=0x9cc8e8,color2=null,size=.09,rate=.12,spread=.16,seed=1,opacity=.85,along=null}={}){
+ const m=new T.MeshStandardMaterial({color,roughness:.4,metalness:.05,emissive:color2??color,emissiveIntensity:.28,transparent:true,opacity});
  const inst=new T.InstancedMesh(new T.SphereGeometry(1,8,6),m,count);inst.frustumCulled=false;parent.add(inst);
+ if(color2)_c2.set(color2);
  return{mesh:inst,update(t,visible=true){inst.visible=visible;if(!visible)return;
   for(let i=0;i<count;i++){const u=((i/count)+t*rate)%1;curve.getPoint(u,_p);curve.getTangent(u,_tan);
    const wob=Math.sin((i*7+seed)*1.7+t*2)*spread;
    _d.position.set(_p.x,_p.y+wob*.6,_p.z+wob*.6);
    _q.setFromUnitVectors(X,_tan.normalize());_d.quaternion.copy(_q);
-   _d.scale.set(size*(1+.35*Math.sin(i*3+seed)),size*.62,size*.62);_d.updateMatrix();inst.setMatrixAt(i,_d.matrix);}
-  inst.instanceMatrix.needsUpdate=true;}};
+   const k=along?along(u):1;
+   _d.scale.set(size*k*(1+.35*Math.sin(i*3+seed)),size*k*.62,size*k*.62);_d.updateMatrix();inst.setMatrixAt(i,_d.matrix);
+   if(color2){_c.set(color).lerp(_c2,Math.min(1,u*1.15));inst.setColorAt(i,_c);}}
+  inst.instanceMatrix.needsUpdate=true;if(color2&&inst.instanceColor)inst.instanceColor.needsUpdate=true;}};
 }
 export function sun(parent,pos,r=2.4){const g=new T.Group();parent.add(g);g.position.set(...pos);ball(g,new T.MeshBasicMaterial({color:0xffe3a3,transparent:true,opacity:.35}),[0,0,0],r*1.6);ball(g,new T.MeshBasicMaterial({color:0xffd98a}),[0,0,0],r);batch(g);return g;}
 export function cloud(parent,pos,s=1,color=0xffffff){const g=new T.Group();parent.add(g);g.position.set(...pos);g.scale.setScalar(s);const m=mat(color,.95,0);

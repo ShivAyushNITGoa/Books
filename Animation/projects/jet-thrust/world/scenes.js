@@ -23,6 +23,30 @@ function hangar(scene){
  for(const x of[-8,-2.5,3,8.5]){rod(scene,mat(0x56646c),[x-2.4,12.2,-8.1],[x+2.4,12.2,-8.1],.12);rod(scene,mat(0x56646c),[x,13.4,-8.1],[x-2.4,12.2,-8.1],.09);rod(scene,mat(0x56646c),[x,13.4,-8.1],[x+2.4,12.2,-8.1],.09);}
  for(const x of[-8,0,8]){ball(scene,mat(0xf2e2b8),[x,10.6,2.5],[.32,.14,.32]);rod(scene,mat(0x3a4750),[x,12.6,2.5],[x,10.7,2.5],.05);}
  box(scene,mat(0x56646c),[0,-.1,7.5],[34,.2,3]);
+ // Tool wall with hanging wrenches and drivers.
+ for(const[x,y,w,h,c]of[[-12.5,7.4,.18,.9,0x9aa4a8],[-11.7,7.6,.14,.6,0xd8a23c],[-10.9,7.3,.2,1.0,0x9aa4a8],[-10.1,7.7,.12,.5,0xb84f42],[-9.3,7.4,.16,.8,0x9aa4a8],[-8.5,7.6,.14,.6,0xd8a23c]])
+  {rod(scene,mat(c),[x,y+h/2,-8.7],[x,y-h/2,-8.7],w/2);ball(scene,mat(c),[x,y+h/2,-8.7],[.05,.05,.05]);}
+ for(const x of[-12.5,-10.9,-9.3])box(scene,mat(0x4a565e),[x,8.1,-8.7],[.3,.06,.06]);
+ // Workbench with vise and oil cans.
+ box(scene,mat(0x79523a),[12.5,1.05,2.5],[3.4,.18,1.6]);box(scene,mat(0x3a4750),[12.5,.5,2.5],[3.2,.7,1.4]);
+ box(scene,mat(0x9aa4a8),[13.4,1.35,2.5],[.3,.34,.4]);box(scene,mat(0x9aa4a8),[13.4,1.22,2.24],[.34,.1,.12]);
+ mesh(scene,new T.CylinderGeometry(.14,.12,.34,10),mat(0xb84f42),[11.6,1.32,2.3]);
+ mesh(scene,new T.CylinderGeometry(.14,.12,.34,10),mat(0x8a8d90),[11.9,1.32,2.75]);
+ // Cable reel.
+ mesh(scene,new T.TorusGeometry(.55,.16,8,16),mat(0x8a6a3f),[-12.6,.55,4.2]).rotation.x=Math.PI/2;
+ mesh(scene,new T.CylinderGeometry(.3,.3,.3,10),mat(0x56646c),[-12.6,.55,4.2]).rotation.x=Math.PI/2;
+ // Oil drums.
+ for(const[x,z,c]of[[11.8,5.6,0xb84f42],[11.8,7.0,0x6d7479]]){mesh(scene,new T.CylinderGeometry(.42,.42,1.1,12),mat(c),[x,.55,z]);mesh(scene,new T.TorusGeometry(.43,.03,6,14),mat(0x3a4750),[x,.85,z]).rotation.x=Math.PI/2;mesh(scene,new T.TorusGeometry(.43,.03,6,14),mat(0x3a4750),[x,.3,z]).rotation.x=Math.PI/2;}
+ // Safety stripes boxing the engine stand area.
+ for(const[x,z,w,d]of[[0,3.3,13.5,.16],[0,-3.3,13.5,.16],[-6.7,0,.16,6.6],[6.7,0,.16,6.6]])box(scene,mat(0xd8a23c),[x,.005,z],[w,.02,d]);
+ // Blast deflector behind the exhaust.
+ const defl=new T.Group();scene.add(defl);defl.position.set(9.6,0,0);defl.rotation.z=-.62;
+ box(defl,mat(0x4a565e),[0,1.5,0],[2.6,3,.14]);
+ for(let i=0;i<4;i++)box(defl,mat(0xd8a23c),[0,.5+i*.6,.09],[2.6,.12,.02]);
+ rod(scene,mat(0x37424a),[8.8,0,.6],[9.2,2.2,.5],.09);rod(scene,mat(0x37424a),[8.8,0,-.6],[9.2,2.2,-.5],.09);
+ // Control console.
+ box(scene,mat(0x3a4750),[-3.4,.62,4.3],[1.1,1.24,.6]);box(scene,mat(0x263036),[-3.4,1.35,4.15],[.95,.5,.06]).rotation.x=-.5;
+ ball(scene,mat(0xb84f42),[-3.7,1.32,4.5],[.05,.05,.05]);ball(scene,mat(0xd8a23c),[-3.55,1.32,4.5],[.05,.05,.05]);ball(scene,mat(0x53d3c0),[-3.4,1.32,4.5],[.05,.05,.05]);
 }
 const faceTo=(c,x,z)=>{c.root.rotation.y=Math.atan2(x-c.root.position.x,z-c.root.position.z);};
 const presets={
@@ -53,7 +77,39 @@ export function buildScenes(){
   const truck=new T.Group();scene.add(truck);truck.position.set(-6,0,8.5);
   box(truck,mat(C.red),[0,.75,0],[1.6,1,3]);box(truck,mat(0x31424e),[0,1.5,.9],[1.3,.7,1]);mesh(truck,new T.CylinderGeometry(.5,.5,2.2,10),mat(C.steel),[0,1.9,.4],[1,1,1]).rotation.z=Math.PI/2;
   for(const w of[[-.7,.35,1.1],[.7,.35,1.1],[-.7,.35,-1.1],[.7,.35,-1.1]])mesh(truck,new T.CylinderGeometry(.35,.35,.22,10).rotateX(Math.PI/2),mat(0x263036),w);
-  for(let i=0;i<5;i++)mesh(scene,new T.ConeGeometry(.16,.42,8),mat(0xe07b3a),[2+i*2.6,.21,6.4],[1,1,1]);
+  for(let i=0;i<7;i++)mesh(scene,new T.ConeGeometry(.16,.42,8),mat(0xe07b3a),[1.2+i*2.2,.21,6.6],[1,1,1]);
+  for(let i=0;i<4;i++)mesh(scene,new T.ConeGeometry(.16,.42,8),mat(0xe07b3a),[6.5+i*1.6,.21,4.2],[1,1,1]);
+  // Fuel truck with sagging hose to the right wing.
+  const fuel=new T.Group();scene.add(fuel);fuel.position.set(7.2,0,8.6);fuel.rotation.y=-.35;
+  box(fuel,mat(0xd8d3c6),[0,.95,-.4],[1.7,1.1,2.6]);box(fuel,mat(0x31424e),[0,1.0,1.5],[1.5,.9,1.0]);
+  mesh(fuel,new T.CylinderGeometry(.35,.35,.22,10).rotateX(Math.PI/2),mat(0x263036),[-.7,.35,1.1]);
+  mesh(fuel,new T.CylinderGeometry(.35,.35,.22,10).rotateX(Math.PI/2),mat(0x263036),[.7,.35,1.1]);
+  mesh(fuel,new T.CylinderGeometry(.35,.35,.22,10).rotateX(Math.PI/2),mat(0x263036),[-.7,.35,-.9]);
+  mesh(fuel,new T.CylinderGeometry(.35,.35,.22,10).rotateX(Math.PI/2),mat(0x263036),[.7,.35,-.9]);
+  rod(scene,mat(0x263036),[6.9,1.7,7.7],[6.6,2.4,6.2],.05);rod(scene,mat(0x263036),[6.6,2.4,6.2],[6.1,2.35,4.9],.05);
+  // Baggage tug pulling two loaded carts.
+  const tug=new T.Group();scene.add(tug);tug.position.set(-9.6,0,8.4);tug.rotation.y=.25;
+  box(tug,mat(0x31424e),[0,.55,0],[1.2,.8,1.7]);box(tug,mat(0x263036),[0,1.15,.35],[1.0,.55,.8]);
+  for(const w of[[-.6,.3,.6],[.6,.3,.6],[-.6,.3,-.6],[.6,.3,-.6]])mesh(tug,new T.CylinderGeometry(.3,.3,.2,10).rotateX(Math.PI/2),mat(0x263036),w);
+  const bcart1=new T.Group();scene.add(bcart1);bcart1.position.set(-11.5,0,8.6);
+  box(bcart1,mat(0x31424e),[0,.3,0],[1.7,.12,1.0]);rod(bcart1,mat(0x31424e),[.8,.36,.4],[1.25,.9,.3],.045);rod(bcart1,mat(0x31424e),[.8,.36,-.4],[1.25,.9,-.3],.045);
+  for(const w of[[-.7,.15,.4],[.7,.15,.4],[-.7,.15,-.4],[.7,.15,-.4]])mesh(bcart1,new T.CylinderGeometry(.15,.15,.1,10).rotateX(Math.PI/2),mat(0x263036),w);
+  box(bcart1,mat(0xb84f42),[-.4,.5,.2],[.5,.36,.6]);box(bcart1,mat(0x2b777b),[.3,.46,-.1],[.55,.3,.5]);box(bcart1,mat(0x8a6a3f),[.25,.78,.15],[.4,.26,.45]);
+  const bcart2=new T.Group();scene.add(bcart2);bcart2.position.set(-13.5,0,8.7);
+  box(bcart2,mat(0x31424e),[0,.3,0],[1.7,.12,1.0]);rod(bcart2,mat(0x31424e),[.8,.36,.4],[1.25,.9,.3],.045);rod(bcart2,mat(0x31424e),[.8,.36,-.4],[1.25,.9,-.3],.045);
+  for(const w of[[-.7,.15,.4],[.7,.15,.4],[-.7,.15,-.4],[.7,.15,-.4]])mesh(bcart2,new T.CylinderGeometry(.15,.15,.1,10).rotateX(Math.PI/2),mat(0x263036),w);
+  box(bcart2,mat(0x8a6a3f),[-.35,.48,0],[.5,.34,.55]);box(bcart2,mat(0x9aa4a8),[.35,.46,.15],[.45,.3,.5]);
+  // Boarding stairs at the forward door.
+  const stairs=new T.Group();scene.add(stairs);stairs.position.set(6.1,0,4.4);stairs.rotation.y=-2.1;
+  box(stairs,mat(0x8a9296),[0,.9,0],[1.1,1.8,.2]);
+  for(let i=0;i<6;i++)box(stairs,mat(0x9aa4a8),[0,.2+i*.26,.35-i*.17],[.9,.05,.34]);
+  for(const s of[-1,1])rod(stairs,mat(0x31424e),[s*.5,.2,.55],[s*.5,2.0,-.35],.035);
+  // Windsock on a pole.
+  rod(scene,mat(0x9aa4a8),[-14.5,0,10.5],[-14.5,3.4,10.5],.06);
+  const sock=mesh(scene,new T.ConeGeometry(.3,1.4,10).rotateZ(Math.PI/2),mat(0xe07b3a),[-13.8,3.35,10.5]);
+  // Rotating radar dish on the tower roof.
+  const radar=mesh(scene,new T.CylinderGeometry(.5,.7,.22,10),mat(0xd8d3c6),[13,10.75,-9]);
+  scene.userData.radar=radar;scene.userData.sock=sock;
   const marshal=character(scene,{skin:SKINS[2],hair:{style:'crop',color:HAIRS[1]},headgear:'eardefenders',outfit:{jacket:0xd8a23c,pants:0x33424a,vest:true},accessory:'wands',pose:'up',phase:.4});
   marshal.root.position.set(2.6,0,6.2);marshal.root.scale.setScalar(1.05);faceTo(marshal,0,1.5);
   const crew1=character(scene,{skin:SKINS[4],hair:{style:'bald'},headgear:'hardhat',outfit:{jacket:0xd8a23c,pants:0x3a4750},accessory:'wrench',pose:'hold',phase:1.2});
@@ -67,7 +123,7 @@ export function buildScenes(){
   const kai=character(scene,{skin:SKINS[1],hair:{style:'curly',color:HAIRS[2]},headgear:'headphones',outfit:{jacket:0xd97b3a,pants:0x31424e},mouth:'open',pose:'point',phase:.8});
   kai.root.position.set(.4,0,8.6);kai.root.scale.setScalar(1.1);faceTo(kai,0,1.5);
   const heads=[];for(const[x,i]of[[4.9,0],[2.9,1],[.9,2],[-1.6,3]]){const h=passengerHead(plane.body,{skin:SKINS[i%5],hair:{style:['crop','bun','curly','ponytail'][i],color:HAIRS[i%6]},iris:IRIS[i%4],phase:i*.9});h.root.position.set(x,.22,1.0);heads.push(h);}
-  add('airport',scene,(t,u)=>{plane.root.position.x=-6+u*14;plane.update(t,{roll:u*14});heads.forEach(h=>h.update(t));[marshal,crew1,crew2,kai].forEach(c=>c.update(t,{look:Math.sin(t*.4)*.1}));});}
+  add('airport',scene,(t,u)=>{plane.root.position.x=-6+u*14;plane.update(t,{roll:u*14});heads.forEach(h=>h.update(t));[marshal,crew1,crew2,kai].forEach(c=>c.update(t,{look:Math.sin(t*.4)*.1}));scene.userData.radar.rotation.y=t*.8;scene.userData.sock.rotation.z=.12*Math.sin(t*1.3);});}
  // ---- The giant fan: cutaway engine in the test hangar, engineer at work.
  {const scene=stage(0x33393d,40,90);hangar(scene);
   const engine=turbofan(scene,{scale:1.15});
@@ -85,7 +141,7 @@ export function buildScenes(){
   const streams=[];
   for(const[dy,dz,seed]of[[.9,-2.6,3],[-.6,-2.2,6],[2.4,0,9],[-1.8,1.8,12]]){
    const curve=new T.CatmullRomCurve3([new T.Vector3(-13,3.6+dy,1.5+dz*.8),new T.Vector3(-9.5,3.4+dy*.5,1+dz*.5),new T.Vector3(-7,3.2+dy*.2,.6+dz*.25),new T.Vector3(-5.4,3,0)]);
-   streams.push(flow(scene,curve,{count:34,color:0xaed4ea,rate:.34,seed}));}
+   streams.push(flow(scene,curve,{count:38,color:0xaed4ea,color2:0xe8f2f8,rate:.46,seed,along:u=>1-.38*u}));}
   arrow(scene,0x8ee1dd,[-9.5,1.6,2.2],[-6.6,2.8,1.4],.13);arrow(scene,0x8ee1dd,[-10,5.2,-1.6],[-7,4,-.9],.13);
   const kai=character(scene,{skin:SKINS[1],hair:{style:'curly',color:HAIRS[2]},headgear:'headphones',outfit:{jacket:0xd97b3a,pants:0x31424e},mouth:'open',pose:'point',phase:.9});
   kai.root.position.set(-8.6,0,5.4);faceTo(kai,-5.4,3);
@@ -96,7 +152,7 @@ export function buildScenes(){
  {const scene=stage(0x33393d,40,90);hangar(scene);
   const engine=turbofan(scene,{scale:1.15});
   const core=new T.CatmullRomCurve3([new T.Vector3(-5.4,3.45,0),new T.Vector3(-3,3.3,0),new T.Vector3(-2.3,3.2,0),new T.Vector3(-.35,3.12,0),new T.Vector3(1.45,3.06,0),new T.Vector3(2.1,3.05,0)]);
-  const stream=flow(scene,core,{count:42,color:0xaed4ea,rate:.22,size:.075,seed:5});
+  const stream=flow(scene,core,{count:46,color:0xaed4ea,rate:.26,size:.085,seed:5,along:u=>1-.55*u});
   for(const[x,y,z,dx,dy,dz]of[[.6,5.2,0,0,-1,0],[.6,1,0,0,1,0],[.6,3,3.4,0,0,-1],[.6,3,-1.1,0,0,1]])arrow(scene,0xe9b65c,[x,y,z],[x+dx*1.4,y+dy*1.4,z+dz*1.4],.11);
   const mara=character(scene,{skin:SKINS[3],hair:{style:'bun',color:HAIRS[0]},headgear:'hardhat',outfit:{jacket:0xd8a23c,pants:0x3a4750,vest:true},accessory:'tablet',pose:'point',phase:.3});
   mara.root.position.set(2.6,0,3.2);mara.root.scale.setScalar(1.12);faceTo(mara,0,3);
@@ -110,20 +166,24 @@ export function buildScenes(){
   const sprays=[];
   for(const[dy,dz,seed]of[[.86,0,3],[-.4,.72,7],[-.4,-.72,11]]){
    const curve=new T.CatmullRomCurve3([new T.Vector3(1.62,3+dy-.35,dz*.9),new T.Vector3(1.8,3+dy*.6,dz*.5),new T.Vector3(1.95,3+dy*.28,dz*.2)]);
-   sprays.push(flow(scene,curve,{count:14,color:0xe9c06a,rate:.5,size:.05,seed}));}
+   sprays.push(flow(scene,curve,{count:18,color:0xe9c06a,rate:.55,size:.05,seed,along:u=>1.6-.9*u}));}
   const hot=new T.CatmullRomCurve3([new T.Vector3(2.4,3,0),new T.Vector3(3.1,3,0),new T.Vector3(4,3,0),new T.Vector3(5.2,3,0),new T.Vector3(6.3,3,0)]);
-  const exhaust=flow(scene,hot,{count:44,color:0xffa45e,rate:.4,size:.08,seed:9,opacity:.9});
+  const exhaust=flow(scene,hot,{count:48,color:0xfff3d8,color2:0xff8c3a,rate:.46,size:.07,seed:9,opacity:.92,along:u=>.5+1.7*u});
+  const spark=new T.Group();scene.add(spark);spark.position.set(2.3,3.45,1.05);
+  ball(spark,new T.MeshBasicMaterial({color:0xffe9b8,transparent:true,opacity:.95}),[0,0,0],.09);
+  for(const s of[-1,1])rod(spark,new T.MeshBasicMaterial({color:0xffd9a0}),[s*.16,.16,0],[-s*.16,-.16,0],.02);
+  scene.userData.spark=spark;
   const mara=character(scene,{skin:SKINS[3],hair:{style:'bun',color:HAIRS[0]},headgear:'hardhat',outfit:{jacket:0xd8a23c,pants:0x3a4750,vest:true},accessory:'extinguisher',pose:'hold',phase:1.1});
   mara.root.position.set(4.4,0,3.4);mara.root.scale.setScalar(1.12);faceTo(mara,2,3);
   const kai=character(scene,{skin:SKINS[1],hair:{style:'curly',color:HAIRS[2]},headgear:'headphones',outfit:{jacket:0xd97b3a,pants:0x31424e},mouth:'open',pose:'point',phase:.4});
   kai.root.position.set(0,0,4.6);faceTo(kai,2,3);
   label(scene,'COMBUSTION CHAMBER',[2,7.4,0],.8);rod(scene,mat(0x56646c),[2,6.9,0],[2,4.4,0],.03);
-  add('combustor',scene,(t,u)=>{engine.update(t);sprays.forEach(s=>s.update(t));exhaust.update(t);[mara,kai].forEach(c=>c.update(t,{look:Math.sin(t*.4)*.1}));});}
+  add('combustor',scene,(t,u)=>{engine.update(t);sprays.forEach(s=>s.update(t));exhaust.update(t);const cyc=(t%1.1)/1.1,flash=cyc<.16?1-cyc/.16:0;scene.userData.spark.visible=flash>0;scene.userData.spark.scale.setScalar(.5+flash*1.1);[mara,kai].forEach(c=>c.update(t,{look:Math.sin(t*.4)*.1}));});}
  // ---- Turbines: hot gas spins them; they power the front.
  {const scene=stage(0x33393d,40,90);hangar(scene);
   const engine=turbofan(scene,{scale:1.15});
   const hot=new T.CatmullRomCurve3([new T.Vector3(2.4,3,0),new T.Vector3(3.55,3,0),new T.Vector3(4.65,3,0),new T.Vector3(5.6,3,0),new T.Vector3(6.6,3,0),new T.Vector3(7.8,3.05,0)]);
-  const stream=flow(scene,hot,{count:52,color:0xffa45e,rate:.34,size:.085,seed:13,opacity:.9});
+  const stream=flow(scene,hot,{count:56,color:0xffe2c2,color2:0xff9a4a,rate:.52,size:.08,seed:13,opacity:.9,along:u=>.5+1.5*u});
   arrow(scene,0xe9b65c,[3.2,4.3,0],[-.2,4.3,0],.12);arrow(scene,0xe9b65c,[-.9,4.9,0],[-4.1,4.9,0],.12);
   const mara=character(scene,{skin:SKINS[3],hair:{style:'bun',color:HAIRS[0]},headgear:'hardhat',outfit:{jacket:0xd8a23c,pants:0x3a4750,vest:true},accessory:'tablet',pose:'point',phase:2.4});
   mara.root.position.set(5.8,0,3.4);mara.root.scale.setScalar(1.12);faceTo(mara,4.2,3);
@@ -152,13 +212,16 @@ export function buildScenes(){
   mara.root.position.set(3.4,0,2.6);mara.root.scale.setScalar(1.08);mara.root.rotation.y=-2.2;
   // Closed-form thrust pulse: velocity v(c) starts and ends at zero, so the
   // integrated position is continuous across every cycle. No teleports.
+  const ext=new T.Group();scene.add(ext);ext.position.set(-2.4,0,-8.5);
+  mesh(ext,new T.CylinderGeometry(.11,.11,.4,10),mat(0xb84f42),[0,1.5,-8.5]);
+  box(ext,mat(0x56646c),[0,1.25,-8.62],[.3,.16,.12]);
   const vel=c=>Math.min(1,c/.45)*Math.min(1,(1-c)/.55);
   const phi=c=>{let s=0;for(let i=0;i<40;i++)s+=vel((i+.5)/40*c)*c/40;return s;};
   const J=(()=>{let s=0;for(let i=0;i<200;i++)s+=vel((i+.5)/200)/200;return s;})();
   add('newton',scene,(t,u)=>{
    const T=2.8,n=Math.floor(t/T),c=(t-n*T)/T;
    demo.position.x=-4.6+1.45*(n*J+phi(c));
-   spray.update(t);spray.mesh.material.opacity=.3+.55*vel(c);
+   demo.rotation.z=-.05*vel(c);spray.update(t);spray.mesh.material.opacity=.3+.55*vel(c);
    action.scale.set(.3+.95*vel(c),1,1);reaction.scale.set(.5+.8*vel(c),1,1);
    rider.update(t,{pose:c<.5?'hold':'point',look:0});
    cwheels.forEach(w=>w.rotation.z=-(demo.position.x)/.13);
@@ -169,9 +232,13 @@ export function buildScenes(){
   const bypassStreams=[];
   for(const s of[-1,1]){
    const curve=new T.CatmullRomCurve3([new T.Vector3(-5.6,3,s*2.1),new T.Vector3(-3.4,3.15,s*2.5),new T.Vector3(-.5,3.3,s*2.65),new T.Vector3(2.5,3.35,s*2.6),new T.Vector3(4.4,3.2,s*2.2),new T.Vector3(5.8,3.05,s*1.4),new T.Vector3(6.9,3,s*.7)]);
-   bypassStreams.push(flow(scene,curve,{count:46,color:0x9cc8e8,rate:.3,size:.11,seed:s*5+2}));}
+   bypassStreams.push(flow(scene,curve,{count:46,color:0x9cc8e8,rate:.3,size:.11,seed:s*5+2}));
+   const mid=new T.CatmullRomCurve3([new T.Vector3(-5.6,3.45,s*.9),new T.Vector3(-3.2,3.6,s*1.3),new T.Vector3(-.4,3.7,s*1.5),new T.Vector3(2.6,3.7,s*1.45),new T.Vector3(4.6,3.5,s*1.05),new T.Vector3(6.2,3.3,s*.5)]);
+   bypassStreams.push(flow(scene,mid,{count:40,color:0x9cc8e8,rate:.3,size:.09,seed:s*3+7}));}
   const core=new T.CatmullRomCurve3([new T.Vector3(-2,3.1,0),new T.Vector3(0,3.05,0),new T.Vector3(2,3,0),new T.Vector3(4,3,0),new T.Vector3(6.4,3,0)]);
-  const coreStream=flow(scene,core,{count:26,color:0xffa45e,rate:.36,size:.07,seed:17,opacity:.9});
+  const coreStream=flow(scene,core,{count:26,color:0xfff3d8,color2:0xff8c3a,rate:.4,size:.065,seed:17,opacity:.9,along:u=>.6+1.3*u});
+  arrow(scene,0x53d3c0,[4.2,4.9,2.35],[8.6,4.9,2.35],.20);
+  arrow(scene,0xf2b53c,[4.6,3.0,0],[6.3,3.0,0],.08);
   const mara=character(scene,{skin:SKINS[3],hair:{style:'bun',color:HAIRS[0]},headgear:'hardhat',outfit:{jacket:0xd8a23c,pants:0x3a4750,vest:true},accessory:'tablet',pose:'point',phase:.7});
   mara.root.position.set(3.2,0,3.8);mara.root.scale.setScalar(1.12);faceTo(mara,1.5,3.5);
   const kai=character(scene,{skin:SKINS[1],hair:{style:'curly',color:HAIRS[2]},headgear:'headphones',outfit:{jacket:0xd97b3a,pants:0x31424e},mouth:'open',pose:'hold',phase:2.6});
@@ -198,7 +265,7 @@ export function buildScenes(){
   box(scene,mat(C.tarmac),[0,-7,4],[50,.4,10]);
   box(scene,mat(C.grass),[0,-7.2,0],[70,.4,30]);
   const plane=airliner(scene,{scale:1.1,skipWindows:[0,4,8,13,17]});
-  const clouds=[];for(const[x,y,z,s]of[[-16,13,-14,1.5],[10,16,-18,2],[0,19,-26,2.4],[-24,17,-8,1.2],[18,10,-6,1.3],[-6,12,-10,1.7]])clouds.push({g:cloud(scene,[x,y,z],s),x});
+  const clouds=[];for(const[x,y,z,s]of[[-16,13,-14,1.5],[10,16,-18,2],[0,19,-26,2.4],[-24,17,-8,1.2],[18,10,-6,1.3],[-6,12,-10,1.7],[-30,22,-34,2.8],[26,24,-30,2.2],[-2,26,-44,3.2],[36,15,-20,1.4]])clouds.push({g:cloud(scene,[x,y,z],s),x});
   const heads=[];for(const[x,i]of[[4.9,0],[2.9,1],[.9,2],[-1.6,3],[-3.6,4]]){const h=passengerHead(plane.body,{skin:SKINS[(i+2)%6],hair:{style:['crop','bun','curly','ponytail','bald'][i],color:HAIRS[i%6]},iris:IRIS[i%4],phase:i*.7});h.root.position.set(x,.22,1.0);heads.push(h);}
   const marshal=character(scene,{skin:SKINS[2],hair:{style:'crop',color:HAIRS[1]},headgear:'eardefenders',outfit:{jacket:0xd8a23c,pants:0x33424a,vest:true},accessory:'wands',pose:'up',phase:.2});
   marshal.root.position.set(2,-6.8,3.4);marshal.root.scale.setScalar(.6);marshal.root.rotation.y=2.9;

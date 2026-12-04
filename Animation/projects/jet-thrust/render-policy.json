@@ -1,10 +1,10 @@
 {
-  "pictureRevision": 1,
-  "approvedRevision": 1,
+  "pictureRevision": 2,
+  "approvedRevision": 2,
   "mode": "preview-only",
   "blocks": [
     {
-      "reason": "New film. Render authorization is per film: the user must explicitly request the 2K render for this project before encoding is allowed. Live preview and frame QA are unrestricted.",
+      "reason": "New film, revision 02 world/character enhancement. Render authorization is per film: the user must explicitly request the 2K render for this project before encoding is allowed. Live preview and frame QA are unrestricted.",
       "until": "explicit user request for this film"
     }
   ]
