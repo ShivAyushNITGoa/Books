@@ -61,7 +61,7 @@ export function turbofan(parent,{scale=1}={}){
  const caseM=mat(0xe8862a),ringM=mat(0xc96f1f),linerM=mat(0x9aa1a7),grayM=mat(0xaab1b6);
  const fanM=mat(0x23292d),leM=mat(0xd7dde0),compA=mat(0xb9c2c6),compB=mat(0x8d979c),drumM=mat(0x969ea3);
  const combM=mat(0x394046),greenM=mat(0x4f8f5f),greenD=mat(0x356844),gold=mat(C.gold);
- const turbA=mat(0x8fa6b0),turbB=mat(0xc7d4da),ngvM=mat(0x5c6e78),blackM=mat(0x16191c);
+ const turbA=mat(0x8fa6b0),turbB=mat(0xc7d4da),ngvM=mat(0x5c6e78),blackM=mat(0x16191c),cradleM2=mat(0x111417);
  const hotM=new T.MeshBasicMaterial({color:C.flame,transparent:true,opacity:.85});
  // Outer case: orange half-shell over a gray inner liner, inlet lip and the
  // tall fan-case rim around the blades.
@@ -82,6 +82,18 @@ export function turbofan(parent,{scale=1}={}){
  mesh(root,new T.TorusGeometry(2.04,.09,6,20,Math.PI).rotateY(Math.PI/2),ngvM,[-3.45,0,0]);
  const duct=mesh(root,new T.CylinderGeometry(2.08,2.08,8.4,20,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),grayM,[.6,0,0]);duct.material=grayM.clone();duct.material.side=T.DoubleSide;
  rod(root,gold,[2.35,-2.42,.34],[2.0,-.52,.12],.05);box(root,ngvM,[2.18,-1.5,.24],[.16,.16,.16]);
+ // Thick cut-edge rails along the half-shell rims (the reference model's
+ // machined cut faces), plus structural mount bosses and an accessory
+ // gearbox under the core.
+ for(const zz of[2.55,-2.55])rod(root,ringM,[-5.2,0,zz],[4.2,0,zz],.085);
+ for(const zz of[.92,-.92])rod(root,ringM,[-2.8,0,zz],[5.0,0,zz],.06);
+ box(root,ringM,[-4.35,2.66,0],[.5,.14,.4]);rod(root,ringM,[-4.35,2.74,0],[-4.35,3.15,0],.09);
+ box(root,ringM,[4.1,2.6,0],[.44,.14,.36]);rod(root,ringM,[4.1,2.68,0],[4.1,3.05,0],.085);
+ for(const sy of[1,-1])box(root,ngvM,[1.7,sy*1.0,0],[.3,.14,.5]);
+ box(root,ngvM,[.45,-1.14,0],[.8,.3,.52]);
+ ball(root,leM,[.2,-1.14,.18],[.09,.09,.05]);ball(root,leM,[.72,-1.14,.18],[.09,.09,.05]);
+ rod(root,ngvM,[.1,-1.0,0],[.1,-.62,0],.045);rod(root,ngvM,[.8,-1.0,0],[.8,-.6,0],.045);
+ for(const zz of[.45,-.45])rod(root,cradleM2,[6.05,-.52,zz],[7.05,-2.85,zz*1.5],.10);
  // Fan: 18 wide-chord near-black blades with silver leading edges; black
  // spinner cone with one painted white rotation swirl.
  const fan=new T.Group();root.add(fan);fan.position.x=-4.1;
@@ -91,6 +103,8 @@ export function turbofan(parent,{scale=1}={}){
   const blade=box(b,fanM,[0,1.02,0],[.07,1.5,.26]);blade.rotation.y=.58;
   const le=box(b,leM,[0,1.02,-.145],[.075,1.44,.05]);le.rotation.y=.58;}
  ball(fan,mat(0x1c2125),[-.12,0,0],[.42,.42,.14]);
+ mesh(fan,new T.TorusGeometry(.4,.07,8,18).rotateY(Math.PI/2),leM,[-.05,0,0]);
+ mesh(fan,new T.TorusGeometry(1.16,.05,8,20).rotateY(Math.PI/2),drumM,[.05,0,0]);
  // Two-spool core: gray tapered drum carrying 3 LP booster rows and nine HP
  // rows, alternating silver and graphite for the serpentine look.
  const lp=[],hp=[];
@@ -102,15 +116,26 @@ export function turbofan(parent,{scale=1}={}){
   mesh(d,new T.CylinderGeometry(r*.3,r*.3,.11,14).rotateZ(Math.PI/2),drumM,[0,0,0]);
   for(let i=0;i<16;i++){const b=new T.Group();d.add(b);b.rotation.x=i/16*Math.PI*2;const blade=box(b,material,[0,r*.66,0],[.05,r*.62,.045]);blade.rotation.y=.5;}
   list.push(d);}
+ // Static stator vane rings between every rotor row: compressor stators
+ // (fixed; rotors spin, stators stand) and turbine nozzle rings ahead of
+ // each turbine row.
+ const stator=(x,r,mt)=>{const g=new T.Group();root.add(g);g.position.x=x;
+  for(let i=0;i<14;i++){const b=new T.Group();g.add(b);b.rotation.x=i/14*Math.PI*2;const v=box(b,mt,[0,r*.68,0],[.045,r*.6,.07]);v.rotation.y=.62;}
+  mesh(g,new T.TorusGeometry(r*.98,.035,6,18).rotateY(Math.PI/2),mt,[0,0,0]);return g;};
+ for(const[x,r]of[[-2.0,.76],[-1.4,.67]])stator(x,r,compB);
+ for(let i=0;i<8;i++)stator(-.245+i*.21,.505-.028*i,i%2?compA:compB);
+ for(const[x,r]of[[3.28,.52],[3.79,.63],[4.26,.685],[4.73,.72],[5.2,.76]])stator(x,r,ngvM);
  // Annular combustor: dark case, green liner rings, gold manifold with 14
  // swirl nozzles, two igniters, flame ring.
+ const diff=mesh(root,new T.CylinderGeometry(.9,.84,.5,18,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),grayM,[1.72,0,0]);diff.material=grayM.clone();diff.material.side=T.DoubleSide;
  const comb=new T.Group();root.add(comb);comb.position.x=2.0;
  const combCase=mesh(comb,new T.CylinderGeometry(.88,.88,1.3,18,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),combM,[0,0,0]);combCase.material=combM.clone();combCase.material.side=T.DoubleSide;
  mesh(comb,new T.TorusGeometry(.66,.13,10,22).rotateY(Math.PI/2),greenM,[-.05,0,0]);
  mesh(comb,new T.TorusGeometry(.40,.10,8,18).rotateY(Math.PI/2),greenD,[-.05,0,0]);
  mesh(comb,new T.TorusGeometry(.95,.035,6,20).rotateY(Math.PI/2),gold,[-.12,0,0]);
  const flames=[];
- for(let i=0;i<14;i++){const a=i/14*Math.PI*2;mesh(comb,new T.CylinderGeometry(.042,.042,.3,8).rotateZ(Math.PI/2),gold,[Math.cos(a)*.95,Math.sin(a)*.95,0]);}
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2;mesh(comb,new T.CylinderGeometry(.042,.042,.3,8).rotateZ(Math.PI/2),gold,[Math.cos(a)*.95,Math.sin(a)*.95,0]);
+  const cup=mesh(comb,new T.ConeGeometry(.085,.14,8),combM,[Math.cos(a)*.78,Math.sin(a)*.78,0]);cup.rotation.z=Math.PI/2;}
  for(let i=0;i<6;i++){const a=(i/6+.08)*Math.PI*2;const f=mesh(comb,new T.ConeGeometry(.11,.5,8),hotM,[.35,Math.sin(a)*.6,Math.cos(a)*.6]);f.rotation.z=-Math.PI/2;flames.push(f);}
  mesh(comb,new T.TorusGeometry(.5,.11,8,20).rotateY(Math.PI/2),hotM,[0,0,0]);
  for(const s of[-1,1])mesh(comb,new T.CylinderGeometry(.05,.05,.34,8).rotateX(Math.PI/2),leM,[0,.98,s*.28]);
@@ -139,7 +164,7 @@ export function turbofan(parent,{scale=1}={}){
  // Curved black display cradle: two side plates wrapping under the engine
  // plus a base slab (local floor is y=-3.0).
  const cradleM=mat(0x111417);
- for(const sd of[-1,1]){const plate=mesh(root,new T.RingGeometry(2.62,3.05,24,1,3.67,2.09),cradleM,[0,0,sd*.62]);plate.material=cradleM.clone();plate.material.side=T.DoubleSide;
+ for(const sd of[-1,1]){const plate=mesh(root,new T.RingGeometry(2.60,2.92,24,1,4.22,1.62),cradleM,[0,0,sd*.62]);plate.material=cradleM.clone();plate.material.side=T.DoubleSide;
  rod(root,cradleM,[4.9,-2.72,sd*.66],[5.72,-.72,sd*.34],.15);}
  box(root,cradleM,[0,-2.87,0],[5.8,.36,2.0]);
  batch(root);

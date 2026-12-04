@@ -50,16 +50,16 @@ function hangar(scene){
 }
 const faceTo=(c,x,z)=>{c.root.rotation.y=Math.atan2(x-c.root.position.x,z-c.root.position.z);};
 const presets={
- airport:[[[16,9,20],[-1,3.2,1]],[[8,5.5,13],[-2,2.8,1.5]],[[-4,6,17],[1,3,.8]],[[3,4,12],[-.5,2.4,1.5]]],
- fan:[[[7,7,11],[-1.5,3.4,0]],[[-1,5,8.5],[-3,3.2,-.5]],[[5,3.6,7],[-2.6,3,.3]]],
- intake:[[[4,7,13],[-4.5,3.4,0]],[[-3,4.6,9],[-5,3.1,0]],[[9,6.5,16],[-3.5,3.2,0]]],
- compressor:[[[5,6.4,9],[-.4,3,0]],[[-3.6,4.6,6.5],[-.2,3,.1]],[[3.4,4,6.5],[.4,3,.2]]],
- combustor:[[[6.6,5.6,8.5],[2,3.1,0]],[[4.4,4.4,6],[2.05,3,.2]],[[.5,4.8,7],[2.2,3,.2]]],
- turbine:[[[9.5,6,10],[4.2,3,0]],[[7.4,4.6,6.5],[4.3,3,.2]],[[3.4,5,8],[4.6,3,0]]],
- newton:[[[8,6.5,12],[-.5,1.2,0]],[[-4.5,4,9],[-1,1.1,0]],[[2,2.6,7],[-1.5,1,0]]],
- bypass:[[[8,7.5,12.5],[1,3.6,0]],[[2,5,9],[1.2,3.7,.4]],[[-3.4,6,10.5],[-1.8,3.5,0]]],
- thrust:[[[-16,8,18],[-1,2.8,1]],[[-6,4.5,12.5],[-3.5,2.4,1.4]],[[1,6,14],[-2,2.6,1.2]]],
- sky:[[[-4,9,17],[1,8.5,0]],[[4,11,15],[3,9.5,0]],[[-10,10,20],[-1,8,0]]]};
+ airport:[[[16,9,20],[-1,3.2,1]],[[10,4.6,12.5],[-2.2,2.8,1.2]],[[-5.5,3.2,10.5],[.6,2.6,1.3]],[[7.8,4.2,11],[2.4,2.7,1.5]]],
+ fan:[[[8.4,4.4,10.5],[-2.2,3.2,.4]],[[-7.8,4.8,9.5],[-4.1,3.05,0]],[[3.2,5.6,8],[-3.5,3.05,.5]]],
+ intake:[[[3.5,7.2,13],[-3.8,3.3,0]],[[-10.8,4.2,8.5],[-5.4,3.1,.2]],[[-8.8,3.2,6.8],[-5.9,3.2,0]]],
+ compressor:[[[4.8,3.5,7.6],[-1.4,3,.05]],[[-2.8,5.4,7.2],[-1.6,3.05,0]],[[2.2,3.8,4.8],[.4,3.02,.12]]],
+ combustor:[[[4.8,4.1,5.8],[2.05,3,.15]],[[1.3,2.7,5.6],[2.15,3.05,.1]],[[5.4,6.4,6.2],[2,3.15,0]]],
+ turbine:[[[9.2,4.4,8.2],[4.35,3,.1]],[[10,3.3,4.8],[4.1,3.05,0]],[[1.8,5.2,9.5],[4.5,3.1,0]]],
+ newton:[[[7.5,3.2,11],[-.6,1.15,0]],[[-5,3.6,9.5],[-.8,1.05,0]],[[1.5,2.2,7.5],[-1.4,1,0]]],
+ bypass:[[[9.8,6.8,11.5],[.9,3.55,.6]],[[4.6,5.2,7.8],[1.5,3.5,.5]],[[-3.2,6.2,10.8],[-1.6,3.5,.3]]],
+ thrust:[[[-15,7.5,17],[-1,2.7,1.2]],[[-6.5,4,12.5],[-3.2,2.4,1.5]],[[1.5,6.5,13.5],[-1.8,2.7,1.3]]],
+ sky:[[[-4,9.5,17],[1,8.6,0]],[[5,11.5,15],[3,9.4,0]],[[-11,10.5,20],[-1,8.2,0]]]};
 export function buildScenes(){
  const all={};const add=(name,scene,update)=>all[name]={scene,update,presets:presets[name]};
  // ---- Airport apron: the airliner, ground crew, marshal, presenter, passengers.
@@ -210,21 +210,21 @@ export function buildScenes(){
   const reaction=arrow(demo,0x53d3c0,[0,0,0],[2.0,0,0],.16);reaction.position.set(.85,.75,0);
   const mara=character(scene,{skin:SKINS[3],hair:{style:'ponytail',color:HAIRS[0]},outfit:{jacket:0x2b777b,pants:0x31424e},accessory:'clipboard',pose:'hold',phase:1.9});
   mara.root.position.set(3.4,0,2.6);mara.root.scale.setScalar(1.08);mara.root.rotation.y=-2.2;
-  // Closed-form thrust pulse: velocity v(c) starts and ends at zero, so the
-  // integrated position is continuous across every cycle. No teleports.
+  // One glide per run: position is the integral of a velocity pulse that
+  // starts and ends at zero, as a pure function of run progress u — no
+  // teleports, deterministic under seeks, cart always on set.
   const ext=new T.Group();scene.add(ext);ext.position.set(-2.4,0,-8.5);
   mesh(ext,new T.CylinderGeometry(.11,.11,.4,10),mat(0xb84f42),[0,1.5,-8.5]);
   box(ext,mat(0x56646c),[0,1.25,-8.62],[.3,.16,.12]);
-  const vel=c=>Math.min(1,c/.45)*Math.min(1,(1-c)/.55);
-  const phi=c=>{let s=0;for(let i=0;i<40;i++)s+=vel((i+.5)/40*c)*c/40;return s;};
-  const J=(()=>{let s=0;for(let i=0;i<200;i++)s+=vel((i+.5)/200)/200;return s;})();
+  scene.userData.cart=demo;
+  const TAU=Math.PI*2;
   add('newton',scene,(t,u)=>{
-   const T=2.8,n=Math.floor(t/T),c=(t-n*T)/T;
-   demo.position.x=-4.6+1.45*(n*J+phi(c));
-   demo.rotation.z=-.05*vel(c);spray.update(t);spray.mesh.material.opacity=.3+.55*vel(c);
-   action.scale.set(.3+.95*vel(c),1,1);reaction.scale.set(.5+.8*vel(c),1,1);
-   rider.update(t,{pose:c<.5?'hold':'point',look:0});
-   cwheels.forEach(w=>w.rotation.z=-(demo.position.x)/.13);
+   const w=(1-Math.cos(TAU*Math.max(0,Math.min(1,u))))/2;
+   demo.position.x=-4.6+4.8*(u-Math.sin(TAU*u)/TAU);
+   demo.rotation.z=-.05*w;spray.update(t);spray.mesh.material.opacity=.3+.55*w;
+   action.scale.set(.3+.95*w,1,1);reaction.scale.set(.5+.8*w,1,1);
+   rider.update(t,{pose:u<.5?'hold':'point',look:0});
+   cwheels.forEach(w2=>w2.rotation.z=-(demo.position.x)/.13);
    mara.update(t,{look:-.2});});}
  // ---- Bypass: the giant fan's clever trick.
  {const scene=stage(0x33393d,40,90);hangar(scene);

@@ -7,11 +7,11 @@ const boxes={
  airport:[[-11,.4,-2.5],[9,7.6,8.5]],
  fan:[[-6.5,1,-2],[3.8,8.2,3.5]],
  intake:[[-13.5,1.2,-3],[2.5,5.5,5.5]],
- compressor:[[-5.6,1.4,-1.6],[2.6,7.4,3]],
- combustor:[[-1.2,1.4,-1.5],[6.6,7.6,3]],
- turbine:[[1.6,1.4,-1.6],[8.2,7.6,3]],
- newton:[[-8.5,.1,-1.6],[5,3.4,2.6]],
- bypass:[[-6,1,-2.6],[7.4,8.4,3.4]],
+ compressor:[[-4.8,1.5,-1.6],[2.9,6.7,2.7]],
+ combustor:[[-.2,1.5,-1.4],[5.0,6.6,2.8]],
+ turbine:[[2.0,1.5,-1.6],[7.7,7.0,2.8]],
+ newton:[[-6.6,.05,-1.3],[3.4,3.0,1.8]],
+ bypass:[[-6,1,-2.6],[10.2,8.2,3.4]],
  thrust:[[-11.5,.3,-1],[4.5,5.8,9.5]],
  sky:[[-9,-7.5,-3],[9,12,3.5]]};
 function corners([a,b]){const p=[];for(let i=0;i<8;i++)p.push(new T.Vector3(...a.map((v,k)=>i&(1<<k)?b[k]:v)));return p;}
@@ -26,7 +26,7 @@ export function compileDirection(shots,worlds){const runs=[];
   const duration=run.end-run.start,target=new T.Vector3(...next).sub(new T.Vector3(...eye));
   // Long runs may gently truck, never whip through all preset bearings. This
   // cap also prevents a very short insert from acquiring a high camera speed.
-  target.clampLength(0,Math.min(1.2,duration*.25));const endEye=start.eye.map((v,i)=>v+target.getComponent(i)+(aim[i]-v)*Math.min(.015,duration*.004));const end=fit(endEye,aim,run.scene,focus);
+  target.clampLength(0,Math.min(1.55,duration*.30));const endEye=start.eye.map((v,i)=>v+target.getComponent(i)+(aim[i]-v)*Math.min(.02,duration*.005));const end=fit(endEye,aim,run.scene,focus);
   run.cameraStart=start;run.cameraEnd=end;run.focus=focus;
  }
  return runs;}

@@ -231,3 +231,39 @@ references:
 - Display cradle: two shallow black arc plates under the engine, base
   slab, angled rear support struts (replaces the R04 ring plates that
   occluded the engine midline).
+
+## Revision06 — deeper component structure, camera direction, caption height
+
+**Component structure** (following the reference cutaway models):
+- Static stator vane rings between every rotor row — compressor stators
+  after each row and nozzle rings ahead of every turbine stage (rotors
+  spin, stators stand).
+- Thick cut-edge rails along the nacelle and core half-shell rims (the
+  machined cut faces of the reference), mount bosses on top of the fan
+  and turbine cases, orange rear ring with eight struts at the exhaust.
+- Accessory gearbox under the core with pad details and feed pipes;
+  diffuser cone between HP compressor exit and combustor; swirl cups on
+  the 14 fuel nozzles; fan blade-root platform ring and rear seal plate.
+
+**Camera direction** (all scene presets and fit boxes reworked):
+- Airport: variant 2 low and near the nose with crew silhouettes;
+  variant 3 tracks the taxiing plane at eye height.
+- Intake: new axial front-quarter views looking down the throat; fan
+  shots settle lower for a heroic fan against hangar depth.
+- Compressor/combustor/turbine: closer, lower, flatter angles centered
+  on the exact subject (squeeze rows, liner, coil turbines); aim heights
+  tuned to subject centers; fit boxes tightened accordingly.
+- Bypass box extended to keep the long teal thrust arrow fully in frame.
+- Newton box tightened to the cart travel; the cart now performs ONE
+  continuous glide per scene run as a pure function of run progress
+  (position = integral of a zero-endpoint velocity pulse). This replaces
+  the absolute-time thrust cycles that had marched the cart off-set by
+  mid-film; deterministic under seeks, no teleports (verified: start
+  -4.6, end +0.2, rerender delta 0, monotonic).
+- Camera truck cap raised (1.55u over run length) for more expressive
+  drift on long runs; end-aim blend slightly stronger.
+
+**Captions** raised from y=810 to y=758 (in 540x960 design space) so they
+clear the engine cradle and characters' feet.
+
+All 2089 frames recaptured; suites pass at pictureRevision 6.

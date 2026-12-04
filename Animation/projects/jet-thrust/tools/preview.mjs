@@ -1,4 +1,4 @@
 import{serve}from'../../../tools/server.mjs';
-const web=await serve({port:Number(process.env.PORT||5016),host:'0.0.0.0',entry:'/projects/jet-thrust/index.html?build=jet-r05'});
+const web=await serve({port:Number(process.env.PORT||5016),host:'0.0.0.0',entry:'/projects/jet-thrust/index.html?build=jet-r06'});
 web.server.prependListener('request',(req,res)=>{const original=res.writeHead;res.writeHead=function(status,headers){return original.call(this,status,{...headers,'Cache-Control':'no-store, max-age=0'});};});
-console.log(`How a Jet Engine Works · R05 · museum-cutaway engine · live preview only · port ${web.port}`);
+console.log(`How a Jet Engine Works · R06 · deep structure · live preview only · port ${web.port}`);
