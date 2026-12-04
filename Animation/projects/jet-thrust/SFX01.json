@@ -1,0 +1,152 @@
+{
+  "voiceMix": "assets/narration-vo.flac",
+  "master": "assets/narration-master.flac",
+  "masterSha256": "024a42809adda1608cf5eed4f2dcc60d59b7f5ffcbcbb2daa145360668e9af06",
+  "preMixPeakDbFS": -0.25,
+  "loudnorm": "I=-16:TP=-1.5:LRA=9",
+  "eventCount": 17,
+  "bus": {
+    "sfxBusScale": 0.6341,
+    "sfxBusPeak": 0.467,
+    "baseVoicePeak": 0.8414
+  },
+  "events": [
+    {
+      "kind": "spool",
+      "time": 6.99,
+      "duration": 2.6,
+      "gain": 0.15,
+      "peakDbFS": -17.48,
+      "effectiveGain": 0.0951
+    },
+    {
+      "kind": "whoosh",
+      "time": 7.84,
+      "duration": 1.3,
+      "gain": 0.27,
+      "peakDbFS": -17.05,
+      "effectiveGain": 0.1712
+    },
+    {
+      "kind": "roar",
+      "time": 7.94,
+      "duration": 1.9,
+      "gain": 0.2,
+      "peakDbFS": -13.93,
+      "effectiveGain": 0.1268
+    },
+    {
+      "kind": "spool",
+      "time": 5.97,
+      "duration": 2.0,
+      "gain": 0.12,
+      "peakDbFS": -19.48,
+      "effectiveGain": 0.0761
+    },
+    {
+      "kind": "whoosh",
+      "time": 16.59,
+      "duration": 1.7,
+      "gain": 0.23,
+      "peakDbFS": -17.64,
+      "effectiveGain": 0.1458
+    },
+    {
+      "kind": "whoosh",
+      "time": 20.04,
+      "duration": 1.25,
+      "gain": 0.26,
+      "peakDbFS": -16.3,
+      "effectiveGain": 0.1649
+    },
+    {
+      "kind": "whoosh",
+      "time": 25.512,
+      "duration": 1.9,
+      "gain": 0.21,
+      "peakDbFS": -18.32,
+      "effectiveGain": 0.1332
+    },
+    {
+      "kind": "whine",
+      "time": 31.042,
+      "duration": 1.7,
+      "gain": 0.11,
+      "peakDbFS": -16.51,
+      "effectiveGain": 0.0697
+    },
+    {
+      "kind": "burst",
+      "time": 37.682,
+      "duration": 0.9,
+      "gain": 0.31,
+      "peakDbFS": -6.61,
+      "effectiveGain": 0.1966
+    },
+    {
+      "kind": "whoosh",
+      "time": 42.432,
+      "duration": 1.6,
+      "gain": 0.2,
+      "peakDbFS": -19.13,
+      "effectiveGain": 0.1268
+    },
+    {
+      "kind": "whine",
+      "time": 45.542,
+      "duration": 1.6,
+      "gain": 0.1,
+      "peakDbFS": -17.33,
+      "effectiveGain": 0.0634
+    },
+    {
+      "kind": "hiss",
+      "time": 51.997,
+      "duration": 1.5,
+      "gain": 0.17,
+      "peakDbFS": -14.44,
+      "effectiveGain": 0.1078
+    },
+    {
+      "kind": "whoosh",
+      "time": 55.057,
+      "duration": 0.9,
+      "gain": 0.24,
+      "peakDbFS": -17.02,
+      "effectiveGain": 0.1522
+    },
+    {
+      "kind": "whoosh",
+      "time": 65.957,
+      "duration": 2.0,
+      "gain": 0.2,
+      "peakDbFS": -18.58,
+      "effectiveGain": 0.1268
+    },
+    {
+      "kind": "spool",
+      "time": 76.218,
+      "duration": 2.2,
+      "gain": 0.15,
+      "peakDbFS": -18.08,
+      "effectiveGain": 0.0951
+    },
+    {
+      "kind": "roar",
+      "time": 81.038,
+      "duration": 2.5,
+      "gain": 0.3,
+      "peakDbFS": -9.84,
+      "effectiveGain": 0.1902
+    },
+    {
+      "kind": "roar",
+      "time": 84.038,
+      "duration": 3.0,
+      "gain": 0.24,
+      "peakDbFS": -11.79,
+      "effectiveGain": 0.1522
+    }
+  ],
+  "limits": "Synthesized illustrative effects, not recordings of a real engine or aircraft. Levels measured per event and bus-scaled; not a substitute for human mixing review."
+}

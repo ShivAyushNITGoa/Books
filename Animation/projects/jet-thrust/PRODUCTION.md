@@ -134,3 +134,33 @@ continuity) and `tests/frames.mjs` (zero NaN, character mechanics, grounding,
 192 boundary stills) pass; all 2089 frames recaptured and re-reviewed in the
 contact sheets. Render policy remains preview-only at revision 2: encoding
 still needs the explicit per-film user request.
+
+## Revision03 — faster pace and synthesized SFX under the narration
+
+**Pace.** The shot plan grew from 64 to 83 beats (average 1.048s, shortest
+scene run 0.70s) by adding word-triggered inserts (tons, engines, machine,
+stream, pulls, smaller, expand, force, Motion, sprayed, hear, front) and
+tightening the long-statement insert threshold to 1.30/1.55s. Authored beats
+are now sorted by spoken onset before compaction, and a guard folds any
+would-be sub-.55s run into a neighbouring subject, so the direction compiler
+still rejects flash runs. 22 continuous scene runs, three .18s chapter
+dissolves; every spoken-word anchor still matches the shot containing its
+word. The film test asserts >=70 shots and all prior invariants.
+
+**SFX.** `tools/add-sfx.py` synthesizes 17 effects deterministically (seed 7,
+filtered noise, sine sweeps, brownian spool) and mixes them under the
+untouched voice takes: runway spool, launch whoosh+roar, intake air, fan
+pulls, compressor whine (squeeze), combustion burst on "ignited", hot-gas
+rush, turbine spool-down whine, extinguisher hiss and cart whoosh (backward /
+forward), bypass air, thrust spool, take-off roar and finale roar. Events sit
+on the exact aligned word onsets. The pure voice mix is preserved as
+`assets/narration-vo.flac`; the effect bus is auto-scaled (0.6341) so the
+combined pre-normalization peak is 0.95, then the master is loudness-
+normalized exactly like the plain film (I=-16, TP=-1.5). Measured windows:
+mix RMS stays within 0.3dB of the VO RMS while effects play, i.e. speech
+remains dominant. `SFX01.json` records every event, gain and limit. Effects
+are stylized synthesis, not recordings; no manual mixing review claimed.
+
+Preview stays preview-only at pictureRevision 3; encoding waits for the
+explicit per-film request. All 2089 frames recaptured and reviewed at the
+new pace: no blanks, teleports or flicker.

@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 import json,math
 O=Path(__file__).resolve().parents[3]/'output/jet-thrust/review01';report=json.loads((O/'frame-audit.json').read_text());(O/'atlases').mkdir(exist_ok=True)
 for start in range(0,report['totalFrames'],256):
- sheet=Image.new('RGB',(16*45,28+16*92),(10,26,34));draw=ImageDraw.Draw(sheet);end=min(start+256,report['totalFrames']);draw.text((5,7),f'JET R02: frames {start}-{end-1}, {start/24:.2f}-{(end-1)/24:.2f}s. All 24fps frames; thumbnail review.',fill=(242,213,163))
+ sheet=Image.new('RGB',(16*45,28+16*92),(10,26,34));draw=ImageDraw.Draw(sheet);end=min(start+256,report['totalFrames']);draw.text((5,7),f'JET R03: frames {start}-{end-1}, {start/24:.2f}-{(end-1)/24:.2f}s. All 24fps frames; thumbnail review.',fill=(242,213,163))
  for f in range(start,end):
   p=O/f'frames/{f:04}.jpg'
   if not p.exists():continue
