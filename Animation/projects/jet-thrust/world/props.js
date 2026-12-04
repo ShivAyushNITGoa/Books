@@ -53,61 +53,79 @@ export function airliner(parent,{scale=1,skipWindows=[]}={}){
 // The camera-facing (+Z) half of the casings is open so the interior reads.
 export function turbofan(parent,{scale=1}={}){
  const root=new T.Group();parent.add(root);root.scale.setScalar(scale);root.position.y=3.0;
- const caseM=mat(0xe7e3d6),steelM=mat(C.engine),darkM=mat(C.engineDark),orangeM=mat(0xc9782f),goldM=mat(C.gold),turbM=mat(0x9a5a48);
+ const caseM=mat(0xe7e3d6),steelM=mat(C.engine),darkM=mat(C.engineDark),orangeM=mat(0xc9782f),goldM=mat(C.gold),turbM=mat(0x9a5a48),graphM=mat(0x2e373b),silverM=mat(0xc9d2d6);
  const hotM=new T.MeshBasicMaterial({color:C.flame,transparent:true,opacity:.85});
+ // Nacelle half-shell (cutaway), inlet lip and acoustic-liner rings.
  const nac=mesh(root,new T.CylinderGeometry(2.55,2.55,9.4,24,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),caseM,[-.5,0,0]);nac.material=caseM.clone();nac.material.side=T.DoubleSide;
  mesh(root,new T.TorusGeometry(2.55,.16,8,24,Math.PI).rotateY(Math.PI/2),caseM,[-5.2,0,0]);
- const core=mesh(root,new T.CylinderGeometry(1.05,1.05,7.8,20,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),caseM,[1.1,0,0]);core.material=caseM.clone();core.material.side=T.DoubleSide;
+ for(const[r,x]of[[2.42,-4.72],[2.30,-4.52],[2.18,-4.32]])mesh(root,new T.TorusGeometry(r,.05,6,22,Math.PI).rotateY(Math.PI/2),darkM,[x,0,0]);
+ const core=mesh(root,new T.CylinderGeometry(.92,.92,7.8,20,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),caseM,[1.1,0,0]);core.material=caseM.clone();core.material.side=T.DoubleSide;
  mesh(root,new T.CylinderGeometry(2.36,2.36,.8,24,1,true).rotateZ(Math.PI/2),mat(0x3a4448),[-5.0,0,0]).material.side=T.DoubleSide;
+ // Fan outlet guide vanes (30 thin vanes) and the bypass duct leading edge.
  const ogv=new T.Group();root.add(ogv);ogv.position.x=-3.15;
- for(let i=0;i<14;i++){const b=new T.Group();ogv.add(b);b.rotation.x=i/14*Math.PI*2;box(b,mat(0x9aa4a8),[0,1.5,0],[.06,1.05,.09]);}
- mesh(root,new T.TorusGeometry(1.98,.09,6,20,Math.PI).rotateY(Math.PI/2),steelM,[-3.45,0,0]);
- const duct=mesh(root,new T.CylinderGeometry(2.02,2.02,8.4,20,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),mat(0xd8d3c6),[.6,0,0]);duct.material=duct.material.clone();duct.material.side=T.DoubleSide;
+ for(let i=0;i<30;i++){const b=new T.Group();ogv.add(b);b.rotation.x=i/30*Math.PI*2;box(b,mat(0x9aa4a8),[0,1.5,0],[.05,1.02,.075]);}
+ mesh(root,new T.TorusGeometry(2.04,.09,6,20,Math.PI).rotateY(Math.PI/2),steelM,[-3.45,0,0]);
+ const duct=mesh(root,new T.CylinderGeometry(2.08,2.08,8.4,20,1,true,Math.PI/2,Math.PI).rotateZ(Math.PI/2),mat(0xd8d3c6),[.6,0,0]);duct.material=duct.material.clone();duct.material.side=T.DoubleSide;
  rod(root,goldM,[2.35,-2.42,.34],[2.0,-.52,.12],.05);box(root,darkM,[2.18,-1.5,.24],[.16,.16,.16]);
- // Fan with painted spinner spiral.
+ // Fan: 18 wide-chord blades (LEAP/GE9X style), dark composite with metal
+ // leading edges, on a spinner with one painted rotation swirl.
  const fan=new T.Group();root.add(fan);fan.position.x=-4.1;
- const spinTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.fillStyle='#e9e5d8';x.beginPath();x.arc(128,128,128,0,7);x.fill();x.strokeStyle='#31424e';x.lineWidth=26;for(let i=0;i<2;i++){x.beginPath();x.arc(128,128,66,i*Math.PI,i*Math.PI+2.4);x.stroke();}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
+ const spinTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.fillStyle='#e9e5d8';x.beginPath();x.arc(128,128,128,0,7);x.fill();x.strokeStyle='#31424e';x.lineWidth=30;x.beginPath();x.arc(128,128,70,.6,3.3);x.stroke();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
  const spinner=mesh(fan,new T.ConeGeometry(.34,.62,16),new T.MeshStandardMaterial({map:spinTex,roughness:.5}),[.31,0,0]);spinner.rotation.z=Math.PI/2;
- for(let i=0;i<18;i++){const b=new T.Group();fan.add(b);b.rotation.x=i/18*Math.PI*2;const blade=box(b,mat(0x5c6a70),[0,1.02,0],[.07,1.55,.05]);blade.rotation.y=.58;}
+ for(let i=0;i<18;i++){const b=new T.Group();fan.add(b);b.rotation.x=i/18*Math.PI*2;
+  const blade=box(b,graphM,[0,1.02,0],[.07,1.5,.26]);blade.rotation.y=.58;
+  const le=box(b,silverM,[0,1.02,-.145],[.075,1.44,.05]);le.rotation.y=.58;}
  ball(fan,darkM,[-.12,0,0],[.42,.42,.14]);
- // Compressors: three low-pressure discs, five high-pressure discs.
- const lp=[],hp=[];
- for(const[x,r,list,material]of[[-2.3,.82,lp,orangeM],[-1.7,.72,lp,orangeM],[-1.1,.62,lp,orangeM],[-.35,.52,hp,steelM],[.1,.46,hp,steelM],[.55,.40,hp,steelM],[1.0,.34,hp,steelM],[1.45,.28,hp,steelM]]){
+ // Two-spool core: 3-stage LP booster, then a nine-stage HP compressor drum
+ // whose discs heat toward the burners (steel -> hot orange).
+ const lp=[],hp=[];const hpStage=[];
+ for(let i=0;i<9;i++){const m=steelM.clone();m.color=new T.Color(0x8f9aa0).lerp(new T.Color(0xd0783a),i/8);hpStage.push(m);}
+ const rows=[[-2.3,.82,lp,orangeM],[-1.7,.72,lp,orangeM],[-1.1,.62,lp,orangeM]];
+ for(let i=0;i<9;i++)rows.push([-.35+i*.21,.52-.028*i,hp,hpStage[i]]);
+ for(const[x,r,list,material]of rows){
   const d=new T.Group();root.add(d);d.position.x=x;
   mesh(d,new T.CylinderGeometry(r*.3,r*.3,.11,14).rotateZ(Math.PI/2),material,[0,0,0]);
   for(let i=0;i<12;i++){const b=new T.Group();d.add(b);b.rotation.x=i/12*Math.PI*2;const blade=box(b,material,[0,r*.66,0],[.05,r*.62,.04]);blade.rotation.y=.5;}
   list.push(d);}
- // Annular combustor with fuel manifold, nozzles and a steady flame ring.
+ // Annular combustor: fuel manifold ring, 14 swirl nozzles, dome and flame
+ // ring (real engines: 16-20 nozzles, 2 igniter plugs).
  const comb=new T.Group();root.add(comb);comb.position.x=2.0;
  mesh(comb,new T.TorusGeometry(.58,.24,10,20).rotateY(Math.PI/2),darkM,[0,0,0]);
- mesh(comb,new T.TorusGeometry(.88,.035,6,18).rotateY(Math.PI/2),goldM,[-.1,0,0]);
- const flames=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2;
-  mesh(comb,new T.CylinderGeometry(.045,.045,.3,8).rotateZ(Math.PI/2),goldM,[Math.cos(a)*.88,Math.sin(a)*.88,0]);
-  if(Math.sin(a)>-.2){const f=mesh(comb,new T.ConeGeometry(.11,.5,8),hotM,[.35,Math.sin(a)*.6,Math.cos(a)*.6]);f.rotation.z=-Math.PI/2;flames.push(f);}}
+ mesh(comb,new T.TorusGeometry(.95,.035,6,20).rotateY(Math.PI/2),goldM,[-.12,0,0]);
+ const flames=[];
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2;mesh(comb,new T.CylinderGeometry(.042,.042,.3,8).rotateZ(Math.PI/2),goldM,[Math.cos(a)*.95,Math.sin(a)*.95,0]);}
+ for(let i=0;i<6;i++){const a=(i/6+.08)*Math.PI*2;const f=mesh(comb,new T.ConeGeometry(.11,.5,8),hotM,[.35,Math.sin(a)*.6,Math.cos(a)*.6]);f.rotation.z=-Math.PI/2;flames.push(f);}
  mesh(comb,new T.TorusGeometry(.5,.11,8,20).rotateY(Math.PI/2),hotM,[0,0,0]);
- // HP turbine, three LP turbine discs, shaft, exhaust case, tail cone, lips.
+ // Nozzle guide vanes, a single HP turbine stage, then five expanding LP
+ // turbine stages feeding power back down the LP shaft.
+ const ngv=new T.Group();root.add(ngv);ngv.position.x=2.72;
+ for(let i=0;i<10;i++){const b=new T.Group();ngv.add(b);b.rotation.x=i/10*Math.PI*2;box(b,turbM,[0,.45,0],[.05,.5,.06]);}
  const hpt=new T.Group();root.add(hpt);hpt.position.x=3.0;
  mesh(hpt,new T.CylinderGeometry(.15,.15,.11,14).rotateZ(Math.PI/2),turbM,[0,0,0]);
  for(let i=0;i<12;i++){const b=new T.Group();hpt.add(b);b.rotation.x=i/12*Math.PI*2;const blade=box(b,turbM,[0,.35,0],[.05,.55,.04]);blade.rotation.y=-.5;}
- const lpt=[];for(const[x,r]of[[3.55,.58],[4.1,.66],[4.65,.74]]){const d=new T.Group();root.add(d);d.position.x=x;
+ const lpt=[];for(const[x,r]of[[3.55,.58],[4.02,.66],[4.49,.70],[4.96,.73],[5.43,.78]]){const d=new T.Group();root.add(d);d.position.x=x;
   mesh(d,new T.CylinderGeometry(r*.3,r*.3,.11,14).rotateZ(Math.PI/2),turbM,[0,0,0]);
   for(let i=0;i<12;i++){const b=new T.Group();d.add(b);b.rotation.x=i/12*Math.PI*2;const blade=box(b,turbM,[0,r*.66,0],[.05,r*.62,.04]);blade.rotation.y=-.5;}
   lpt.push(d);}
- rod(root,mat(0xc9a24a),[-2.3,0,0],[4.65,0,0],.065);
- mesh(root,new T.CylinderGeometry(.82,.55,1.1,16,1,true).rotateZ(Math.PI/2),steelM,[5.5,0,0]).material.side=T.DoubleSide;
- const bullet=mesh(root,new T.ConeGeometry(.30,.7,12),steelM,[6.0,0,0]);bullet.rotation.z=-Math.PI/2;
- mesh(root,new T.TorusGeometry(.8,.08,8,18).rotateY(Math.PI/2),darkM,[6.05,0,0]);
+ rod(root,mat(0xc9a24a),[-4.1,0,0],[5.43,0,0],.065);
+ // Exhaust case and tail plug; chevron-style serrations on the bypass
+ // nozzle (NASA Glenn: sawtooth trailing edge mixes the two streams and
+ // cuts low-frequency jet noise; used on 787, 747-8, 737 MAX).
+ mesh(root,new T.CylinderGeometry(.82,.55,1.1,16,1,true).rotateZ(Math.PI/2),steelM,[6.0,0,0]).material.side=T.DoubleSide;
+ const bullet=mesh(root,new T.ConeGeometry(.30,.7,12),steelM,[6.5,0,0]);bullet.rotation.z=-Math.PI/2;
+ mesh(root,new T.TorusGeometry(.8,.08,8,18).rotateY(Math.PI/2),darkM,[6.55,0,0]);
  mesh(root,new T.TorusGeometry(2.5,.10,8,24,Math.PI).rotateY(Math.PI/2),caseM,[4.2,0,0]);
- // Test stand: rails, four legs, cross braces. Local floor is y=-3.0.
+ for(let i=0;i<12;i++){const a=Math.PI+(i+.5)/12*Math.PI;const c=new T.Mesh(new T.ConeGeometry(.10,.34,4),darkM);c.position.set(4.35,Math.cos(a)*2.42,Math.sin(a)*2.42);c.rotation.z=-Math.PI/2;root.add(c);}
+ // Test stand: rails, six legs, cross braces. Local floor is y=-3.0.
  const standM=mat(0x37424a);
- for(const x of[-2.6,3.4])for(const s of[-1,1]){rod(root,standM,[x,-2.9,s*.85],[x,-1.1,s*.85],.10);rod(root,standM,[x,-1.1,s*.85],[x,-1.1,0],.09);}
- for(const x of[-2.6,3.4])for(const s of[-1,1])rod(root,standM,[x,-1.1,0],[x,-2.9,s*.85],.05);
- rod(root,standM,[-3.7,-2.9,-.85],[5.5,-2.9,-.85],.14);rod(root,standM,[-3.7,-2.9,.85],[5.5,-2.9,.85],.14);
+ for(const x of[-2.6,1.4,4.6])for(const s of[-1,1]){rod(root,standM,[x,-2.9,s*.85],[x,-1.1,s*.85],.10);rod(root,standM,[x,-1.1,s*.85],[x,-1.1,0],.09);}
+ for(const x of[-2.6,1.4,4.6])for(const s of[-1,1])rod(root,standM,[x,-1.1,0],[x,-2.9,s*.85],.05);
+ rod(root,standM,[-3.7,-2.9,-.85],[6.0,-2.9,-.85],.14);rod(root,standM,[-3.7,-2.9,.85],[6.0,-2.9,.85],.14);
  batch(root);
  return{root,fan,lp,hp,hpt,lpt,flames,
-  update(t,{power=1}={}){fan.rotation.x=t*1.15*power;for(const d of lp)d.rotation.x=t*2.7*power;for(const d of hp)d.rotation.x=t*5.4*power;hpt.rotation.x=t*5.0*power;for(const d of lpt)d.rotation.x=t*1.6*power;
-   const pulse=1+.05*Math.sin(t*5);for(const f of flames)f.scale.setScalar(pulse);}};
-}
+  update(t,{power=1}={}){const lw=t*2.6*power,hw=t*5.4*power;fan.rotation.x=lw;for(const d of lp)d.rotation.x=lw;for(const d of hp)d.rotation.x=hw;hpt.rotation.x=hw;for(const d of lpt)d.rotation.x=lw;
+   const pulse=1+.05*Math.sin(t*5);for(const f of flames)f.scale.setScalar(pulse);}};}
+
 // Instanced airflow puffs along a curve: one draw call, pure function of t.
 // `along(u)` scales puff size along the path (compressor squeeze, exhaust
 // expansion); `color2` tints puffs toward a second colour along the path.

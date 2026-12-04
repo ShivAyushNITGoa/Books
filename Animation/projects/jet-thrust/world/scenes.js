@@ -140,7 +140,7 @@ export function buildScenes(){
   const engine=turbofan(scene,{scale:1.15});
   const streams=[];
   for(const[dy,dz,seed]of[[.9,-2.6,3],[-.6,-2.2,6],[2.4,0,9],[-1.8,1.8,12]]){
-   const curve=new T.CatmullRomCurve3([new T.Vector3(-13,3.6+dy,1.5+dz*.8),new T.Vector3(-9.5,3.4+dy*.5,1+dz*.5),new T.Vector3(-7,3.2+dy*.2,.6+dz*.25),new T.Vector3(-5.4,3,0)]);
+   const curve=new T.CatmullRomCurve3([new T.Vector3(-13,3.6+dy,1.5+dz*.8),new T.Vector3(-9.5,3.4+dy*.5,1+dz*.5),new T.Vector3(-7,3.2+dy*.2,.6+dz*.25),new T.Vector3(-6.05,3,0)]);
    streams.push(flow(scene,curve,{count:38,color:0xaed4ea,color2:0xe8f2f8,rate:.46,seed,along:u=>1-.38*u}));}
   arrow(scene,0x8ee1dd,[-9.5,1.6,2.2],[-6.6,2.8,1.4],.13);arrow(scene,0x8ee1dd,[-10,5.2,-1.6],[-7,4,-.9],.13);
   const kai=character(scene,{skin:SKINS[1],hair:{style:'curly',color:HAIRS[2]},headgear:'headphones',outfit:{jacket:0xd97b3a,pants:0x31424e},mouth:'open',pose:'point',phase:.9});
@@ -152,7 +152,7 @@ export function buildScenes(){
  {const scene=stage(0x33393d,40,90);hangar(scene);
   const engine=turbofan(scene,{scale:1.15});
   const core=new T.CatmullRomCurve3([new T.Vector3(-5.4,3.45,0),new T.Vector3(-3,3.3,0),new T.Vector3(-2.3,3.2,0),new T.Vector3(-.35,3.12,0),new T.Vector3(1.45,3.06,0),new T.Vector3(2.1,3.05,0)]);
-  const stream=flow(scene,core,{count:46,color:0xaed4ea,rate:.26,size:.085,seed:5,along:u=>1-.55*u});
+  const stream=flow(scene,core,{count:46,color:0xaed4ea,color2:0xe9b46a,rate:.26,size:.085,seed:5,along:u=>1-.55*u});
   for(const[x,y,z,dx,dy,dz]of[[.6,5.2,0,0,-1,0],[.6,1,0,0,1,0],[.6,3,3.4,0,0,-1],[.6,3,-1.1,0,0,1]])arrow(scene,0xe9b65c,[x,y,z],[x+dx*1.4,y+dy*1.4,z+dz*1.4],.11);
   const mara=character(scene,{skin:SKINS[3],hair:{style:'bun',color:HAIRS[0]},headgear:'hardhat',outfit:{jacket:0xd8a23c,pants:0x3a4750,vest:true},accessory:'tablet',pose:'point',phase:.3});
   mara.root.position.set(2.6,0,3.2);mara.root.scale.setScalar(1.12);faceTo(mara,0,3);
@@ -165,7 +165,7 @@ export function buildScenes(){
   const engine=turbofan(scene,{scale:1.15});
   const sprays=[];
   for(const[dy,dz,seed]of[[.86,0,3],[-.4,.72,7],[-.4,-.72,11]]){
-   const curve=new T.CatmullRomCurve3([new T.Vector3(1.62,3+dy-.35,dz*.9),new T.Vector3(1.8,3+dy*.6,dz*.5),new T.Vector3(1.95,3+dy*.28,dz*.2)]);
+   const curve=new T.CatmullRomCurve3([new T.Vector3(1.72,3+dy-.35,dz*.9),new T.Vector3(1.95,3+dy*.6,dz*.5),new T.Vector3(2.22,3+dy*.28,dz*.2)]);
    sprays.push(flow(scene,curve,{count:18,color:0xe9c06a,rate:.55,size:.05,seed,along:u=>1.6-.9*u}));}
   const hot=new T.CatmullRomCurve3([new T.Vector3(2.4,3,0),new T.Vector3(3.1,3,0),new T.Vector3(4,3,0),new T.Vector3(5.2,3,0),new T.Vector3(6.3,3,0)]);
   const exhaust=flow(scene,hot,{count:48,color:0xfff3d8,color2:0xff8c3a,rate:.46,size:.07,seed:9,opacity:.92,along:u=>.5+1.7*u});
@@ -232,13 +232,13 @@ export function buildScenes(){
   const bypassStreams=[];
   for(const s of[-1,1]){
    const curve=new T.CatmullRomCurve3([new T.Vector3(-5.6,3,s*2.1),new T.Vector3(-3.4,3.15,s*2.5),new T.Vector3(-.5,3.3,s*2.65),new T.Vector3(2.5,3.35,s*2.6),new T.Vector3(4.4,3.2,s*2.2),new T.Vector3(5.8,3.05,s*1.4),new T.Vector3(6.9,3,s*.7)]);
-   bypassStreams.push(flow(scene,curve,{count:46,color:0x9cc8e8,rate:.3,size:.11,seed:s*5+2}));
+   bypassStreams.push(flow(scene,curve,{count:54,color:0x9cc8e8,rate:.3,size:.11,seed:s*5+2}));
    const mid=new T.CatmullRomCurve3([new T.Vector3(-5.6,3.45,s*.9),new T.Vector3(-3.2,3.6,s*1.3),new T.Vector3(-.4,3.7,s*1.5),new T.Vector3(2.6,3.7,s*1.45),new T.Vector3(4.6,3.5,s*1.05),new T.Vector3(6.2,3.3,s*.5)]);
-   bypassStreams.push(flow(scene,mid,{count:40,color:0x9cc8e8,rate:.3,size:.09,seed:s*3+7}));}
+   bypassStreams.push(flow(scene,mid,{count:48,color:0x9cc8e8,rate:.3,size:.09,seed:s*3+7}));}
   const core=new T.CatmullRomCurve3([new T.Vector3(-2,3.1,0),new T.Vector3(0,3.05,0),new T.Vector3(2,3,0),new T.Vector3(4,3,0),new T.Vector3(6.4,3,0)]);
-  const coreStream=flow(scene,core,{count:26,color:0xfff3d8,color2:0xff8c3a,rate:.4,size:.065,seed:17,opacity:.9,along:u=>.6+1.3*u});
-  arrow(scene,0x53d3c0,[4.2,4.9,2.35],[8.6,4.9,2.35],.20);
-  arrow(scene,0xf2b53c,[4.6,3.0,0],[6.3,3.0,0],.08);
+  const coreStream=flow(scene,core,{count:18,color:0xfff3d8,color2:0xff8c3a,rate:.4,size:.065,seed:17,opacity:.9,along:u=>.6+1.3*u});
+  arrow(scene,0x53d3c0,[4.2,4.9,2.35],[9.8,4.9,2.35],.20);
+  arrow(scene,0xf2b53c,[4.6,3.0,0],[6.0,3.0,0],.08);
   const mara=character(scene,{skin:SKINS[3],hair:{style:'bun',color:HAIRS[0]},headgear:'hardhat',outfit:{jacket:0xd8a23c,pants:0x3a4750,vest:true},accessory:'tablet',pose:'point',phase:.7});
   mara.root.position.set(3.2,0,3.8);mara.root.scale.setScalar(1.12);faceTo(mara,1.5,3.5);
   const kai=character(scene,{skin:SKINS[1],hair:{style:'curly',color:HAIRS[2]},headgear:'headphones',outfit:{jacket:0xd97b3a,pants:0x31424e},mouth:'open',pose:'hold',phase:2.6});
