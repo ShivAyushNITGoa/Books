@@ -267,3 +267,31 @@ references:
 clear the engine cradle and characters' feet.
 
 All 2089 frames recaptured; suites pass at pictureRevision 6.
+
+## Revision08 — Carrington-grade camera flow and atmosphere
+
+Analyzed the delivered Carrington Event film (delivery MP4 frame grabs +
+`direction/camera.js` + `DIRECTION.md`) and ported its directing model:
+
+**Camera flow (the core change).** Within a scene run, the camera no longer
+settles at every cut: the authored framings chain into ONE C1 Hermite route
+(tangent magnitudes clamped to BOTH neighboring segment speeds, as in
+Carrington `camera.js`) so motion flows continuously through cuts and the
+attention/aim leads the edit on its own clamped chain. Cuts between runs
+still land on fresh setups. Per-frame orientation stays under the 0.025 rad
+guardrail (measured 0.0197 max).
+
+**Guardrails kept:** subject-fit scale, run-progress semantics for world
+updates (cart glide, taxi, gear retract — a shot-local-u regression was
+caught by the continuity test and fixed in poseScene), deterministic
+seeking, hand-held sway and accent roll retained from R07.
+
+**Atmosphere range (Carrington's day/night/warm variety):**
+- Golden-hour finale: warm terracotta sky, low orange sun + horizon haze
+  plane, warm-tinted clouds, low-angle warm lights (`stage(...,warm)`).
+- Hangar richness: wall clock, shelving bay with colored parts boxes, low
+  foreground crates for near-frame parallax on wide shots.
+
+All 2,089 frames recaptured and scene stills reviewed (fan, bypass,
+combustor, golden-hour sky verified on pixels). Suites pass at
+pictureRevision 8.

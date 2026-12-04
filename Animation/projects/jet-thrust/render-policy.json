@@ -1,10 +1,10 @@
 {
-  "pictureRevision": 6,
-  "approvedRevision": 6,
+  "pictureRevision": 8,
+  "approvedRevision": 8,
   "mode": "preview-only",
   "blocks": [
     {
-      "reason": "New film, revision 06: deeper engine component structure, reworked camera direction, captions raised. Render authorization is per film: the user must explicitly request the 2K render for this project before encoding is allowed. Live preview and frame QA are unrestricted.",
+      "reason": "New film, revision 08: Carrington-grade continuous camera routes and golden-hour atmosphere. Render authorization is per film: the user must explicitly request the 2K render for this project before encoding is allowed. Live preview and frame QA are unrestricted.",
       "until": "explicit user request for this film"
     }
   ]
