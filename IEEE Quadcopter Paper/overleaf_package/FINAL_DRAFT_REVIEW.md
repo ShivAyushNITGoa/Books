@@ -48,6 +48,8 @@ payload, not the all-up takeoff weight. The paper uses these values and the
 ArduCopter V4.7.1 software version shown in Mission Planner. Flight altitude
 depends on the permitted zone and authorization. A load below the stated
 payload rating alone does not establish airworthiness or a safe thrust margin.
+Reducing payload can improve thrust-to-weight margin for comparable propulsion
+conditions, but it is not a stand-alone guarantee of flight safety.
 Earlier conflicting slide statements remain traceable in the source audit.
 
 ## Evidence and decisions

@@ -18,8 +18,8 @@ Revised 2 December 2026. FOCUSED DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
    receiver output or a successful failsafe. Flight-mode and battery screens
    similarly do not establish current configuration or flight performance.
 7. The user specifies 30 A ESCs and a 3 kg rated payload (not takeoff mass).
-   A load below that rating does not alone establish safe flight. Quantitative
-   performance still requires flight logs, calibrated energy and thrust data.
+   Reducing payload can improve thrust-to-weight margin, but weight alone
+   does not establish safe flight. Quantitative performance needs test data.
 8. Inspect the compiled PDF, layout, figure legibility, citations and page
    limits. A preliminary 7-page PDF preview was generated with a legacy
    JavaScript pdfTeX and substitute font shapes. Recompile with Overleaf
