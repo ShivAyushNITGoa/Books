@@ -204,4 +204,38 @@ PREVIEW_URL=http://127.0.0.1:5013 LD_LIBRARY_PATH=/tmp/lib node Animation/projec
 ```
 
 The preview visibly identifies **LIVE R04**. All earlier review JSON files are
-historical; `REVIEW04.json` is the current summary. No video has been encoded.
+historical; `REVIEW04.json` is the current summary.
+
+## Revision05 — visual stability repairs and the authorized native 2K master
+
+The user requested deep visual analysis, glitch/flicker repairs and a complete
+monitored 2K render. `render-policy.json` records that authorization for
+revision05. Repairs:68 coins flattened into separated stacks, payment tokens
+raised off the book, duplicate tile removed,24-cell calendar teleports replaced
+by a continuous serpentine path, clock hand re-pivoted at the clock centre,
+rain rebuilt as180 independently wrapped streaks, quill orientation preserved,
+camera near/far tightened to.3/220 and shadow maps raised to1024.
+`REVISION05.md` details each repair; `tests/stability.mjs` enforces them.
+
+`tools/render.mjs` captured the picture natively at1440×2560/24fps (no
+intermediate scale), saved120-frame resumable checkpoints, concatenated without
+re-encoding and muxed the original selected narration (voice21, native speed)
+once. The complete3157-frame master is
+`delivery/pieces-of-an-empire-2k.mp4`
+(SHA256 `59c89b0c64ec75724c1405e3a10a343d81b989973e5db782749b1fd442f6fa3d`,
+66MB), distributed via GitHub release like the earlier 2K masters; the git
+tree keeps only small delivery metadata.
+
+Encoded QA (`tools/verify-encoded.py`) fully decoded all3157 frames at native
+resolution: exact PTS, zero blank frames, zero unexpected jumps, audio
+correlation>.9999 against the master in four windows. Player QA
+(`tests/player.mjs` + `tools/player.mjs`, port5015) confirmed the MP4 itself
+plays in the browser at1× with zero dropped frames, working HTTP range seeks
+and decoded audio. `REVIEW05.json` is the current measured summary. Automated
+checks are not user artistic approval.
+
+```sh
+node Animation/projects/voc-shares/tools/player.mjs
+PREVIEW_URL=http://127.0.0.1:5015 LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tests/player.mjs
+Animation/.venv/bin/python Animation/projects/voc-shares/tools/verify-encoded.py Animation/projects/voc-shares/delivery/pieces-of-an-empire-2k.mp4
+```

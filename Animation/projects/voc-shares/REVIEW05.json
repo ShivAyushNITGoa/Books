@@ -1,0 +1,81 @@
+{
+  "revision": 5,
+  "film": "pieces-of-an-empire-2k.mp4",
+  "summary": "R05 visual stability repairs, then the authorized complete native 1440x2560/24fps render with original selected narration muxed at native speed.",
+  "authorization": "render-policy.json revision05 / mode authorized-full-2k records the user's explicit request for deep visual repair and a complete monitored 2K render. Technical passes are not user artistic approval.",
+  "sourceSha256": "dbf675f2522ca3194e4dfff82a28e00dc2cc102eac33e102bf1f909d86bf1128",
+  "render": {
+    "command": "LD_LIBRARY_PATH=/tmp/lib node Animation/projects/voc-shares/tools/render.mjs --approved --width 1440 --fps 24",
+    "frames": 3157,
+    "width": 1440,
+    "height": 2560,
+    "fps": 24,
+    "durationSeconds": 131.54166666666666,
+    "narrationDurationSeconds": 131.54008333333334,
+    "voice": "voice-21",
+    "speed": 1,
+    "captionsBurned": true,
+    "elapsedSeconds": 5331.48,
+    "sha256": "59c89b0c64ec75724c1405e3a10a343d81b989973e5db782749b1fd442f6fa3d",
+    "bytes": 69012965,
+    "checkpoints": "120-frame resumable video chunks with source fingerprint; concat without re-encode; original FLAC narration muxed once as AAC 192k/48kHz mono"
+  },
+  "visualRepairs": [
+    "68 coins across modern/ledger/subscription/archive sets flattened into physically separated stacks with tested inter-stack clearance",
+    "capital-register and subscription payment tokens raised a full coin radius above the book surface",
+    "duplicate ownership tile removed; highlight aligned to its slot",
+    "24-cell calendar teleports replaced by continuous eased serpentine traversal (1001 samples, max microstep 0.0321)",
+    "clock hand parented to clock-centre pivot at origin",
+    "rain rebuilt as 180 independently wrapped line segments; no sheet-spanning reset line",
+    "quill keeps its base orientation with raised tip, local motion only",
+    "camera near/far 0.12/350 -> 0.3/220 for about 4x depth precision; 42-degree framing retained",
+    "soft-shadow maps 512 -> 1024 on all 21 suns, world-fixed projection"
+  ],
+  "sourceQA": {
+    "stability": "tests/stability.mjs passed: 68 coin clearances, calendar continuity, clock pivot, rain segments, depth/shadow settings, deterministic native 2K stills for seven repaired sets (review05/stability-report.json)",
+    "film": "tests/film.mjs passed: all 3157 poses, 110 midpoint pictures, 93 narration anchors, complete captions/script, byte-identical audio files, 73 deterministic run seeks, four chapter dissolves, native-speed playback, 390px layout, native 2K still (review05/source-report.json)",
+    "shared": "Animation npm test and verify-lock passed (review05/shared-tests.log)"
+  },
+  "encodedQA": {
+    "tool": "tools/verify-encoded.py",
+    "decodedFrames": 3157,
+    "nativeDimensionsEveryFrame": [1440, 2560],
+    "maxPtsDeviationSeconds": 0.0,
+    "maxConsecutiveIdenticalThumbnailFrames": 0,
+    "blankFrames": 0,
+    "unexpectedWithinRunJumps": 0,
+    "audioSync": [
+      {"nearSecond": 5, "offsetSeconds": 0.0, "correlation": 0.9999866892689246},
+      {"nearSecond": 40, "offsetSeconds": 0.0, "correlation": 0.9999887112998774},
+      {"nearSecond": 75, "offsetSeconds": 0.0, "correlation": 0.9999662529067442},
+      {"nearSecond": 112, "offsetSeconds": 0.0, "correlation": 0.9999895969128136}
+    ],
+    "decodedAudioPeakDbFS": -0.759473443031311,
+    "artifacts": "review05/encoded-atlases cover every decoded frame (256-frame sheets) and all 110 beats (decoded midpoints); review05/encoded-details holds native-resolution decoded stills of shot boundaries and midpoints; review05/encoded-frames holds every decoded thumbnail",
+    "inspected": "All 110 beat midpoints reviewed in contact sheets; native-resolution decoded stills inspected for modern opening, ledger, voyage/calendar, storm, subscription, ownership grid, market, fort, labour, closing"
+  },
+  "playerQA": {
+    "tool": "tests/player.mjs against tools/player.mjs (port 5015)",
+    "nativeMp4InBrowser": true,
+    "videoElements": 1,
+    "audioElements": 0,
+    "canvasElements": 0,
+    "range206": true,
+    "seekPictures": 8,
+    "playback": {"rate": 1, "droppedVideoFrames": 0, "totalVideoFrames": 230, "audioDecodedBytes": 252322},
+    "mobile390": true,
+    "pageErrors": 0,
+    "report": "review05/player-report.json"
+  },
+  "delivery": {
+    "path": "Animation/projects/voc-shares/delivery/pieces-of-an-empire-2k.mp4",
+    "playerPage": "Animation/projects/voc-shares/rendered.html",
+    "playerServer": "node Animation/projects/voc-shares/tools/player.mjs",
+    "distribution": "Git-ignored by convention; the MP4 is distributed through a GitHub release. delivery/production.json records the fingerprint."
+  },
+  "limits": [
+    "Automated pixel, thumbnail, correlation and browser checks are not a manual full-resolution inspection of every frame, a complete manual audio listen, a guarantee against every perceptual artifact, or user artistic approval.",
+    "The 131.541667s video timeline pads the 131.540083s narration by about 1.6 milliseconds at the end; speech is not retimed.",
+    "Historical settings are stylized reconstructions: ledger-recorded ownership (no bearer certificates), the 1606 artifact is a reconstructed payment receipt, architecture and geography are schematic."
+  ]
+}

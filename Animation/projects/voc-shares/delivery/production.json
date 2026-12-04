@@ -1,0 +1,16 @@
+{
+  "film": "Pieces of an Empire — The World's First Major Publicly Traded Company",
+  "revision": 5,
+  "date": "2026-12-04",
+  "file": "pieces-of-an-empire-2k.mp4",
+  "sha256": "59c89b0c64ec75724c1405e3a10a343d81b989973e5db782749b1fd442f6fa3d",
+  "bytes": 69012965,
+  "video": {"codec": "h264", "width": 1440, "height": 2560, "fps": 24, "frames": 3157, "durationSeconds": 131.54166666666666, "crf": 18},
+  "audio": {"codec": "aac", "sampleRate": 48000, "channels": 1, "bitrateKbps": 192, "source": "assets/narration-master.flac", "voice": "voice-21", "speed": 1, "narrationDurationSeconds": 131.54008333333334},
+  "captions": "136 transparent two-to-three-word captions burned in; no background boxes",
+  "sourceSha256": "dbf675f2522ca3194e4dfff82a28e00dc2cc102eac33e102bf1f909d86bf1128",
+  "encodedQA": "tools/verify-encoded.py passed (full native decode, PTS exact, no blank frames, audio correlation > 0.9999 in four windows)",
+  "playerQA": "tests/player.mjs passed (native browser decode, HTTP range, seeks, 1x playback with zero dropped frames)",
+  "limits": "Automated verification is not user artistic approval. Stylized historical reconstruction; ledger-recorded ownership, not bearer certificates.",
+  "attribution": "Land outlines from Natural Earth (public domain, natural-earth-vector 1:110m). Historical grounding: Petram 2011 (UvA thesis); Westfries Museum/Mostert & Manuhutu on Banda; Westfries Archief 1606 receipt via Guinness World Records."
+}
