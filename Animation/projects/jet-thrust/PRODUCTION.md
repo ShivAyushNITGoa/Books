@@ -205,3 +205,29 @@ stylized teaching model, not an engineering drawing):
 All 2089 frames recaptured and re-reviewed (wide sheets + 8 boundary
 close-ups). film.mjs/frames.mjs pass at pictureRevision 4. Preview remains
 preview-only; encoding waits for the explicit per-film request.
+
+## Revision05 — museum-cutaway engine redesign (user reference models)
+
+The user supplied two photographs of museum-style cutaway display models
+(orange cased turbofan on a black cradle; gray/silver turbojet on a stand)
+and asked for the engine to be designed like them. The researched R04
+architecture is unchanged; the materials and case styling now follow the
+references:
+
+- Bright orange outer case (0xe8862a) with darker orange flange rings at
+  section joints and bolt bumps on the combustor/turbine flanges; warm
+  orange nacelle interior (0xefa35c).
+- Near-black wide-chord fan blades with silver leading edges; black
+  spinner with a single painted white rotation swirl.
+- Silver compressor rows alternating graphite on a gray tapered drum
+  (the serpentine look of the reference compressor).
+- Annular combustor: dark case, green liner rings, gold manifold with 14
+  swirl nozzles, two igniter plugs.
+- Turbines: dark NGV ring, single HP stage, five expanding steel-blue
+  stages with dark inter-stage vane rings (reads as the coil stack in the
+  reference photos).
+- Black core nozzle with small chevrons, black tail plug, orange rear
+  ring, eight orange mounting struts at the exhaust case.
+- Display cradle: two shallow black arc plates under the engine, base
+  slab, angled rear support struts (replaces the R04 ring plates that
+  occluded the engine midline).
