@@ -9,8 +9,8 @@ were invented. Suitability and page limit depend on the chosen conference.
 
 The generated motor-layout, architecture and evaluation diagrams and their
 generation scripts were removed from the manuscript and package. The motor
-mapping is retained as a table citing ArduPilot. The three remaining figures
-are supplied aircraft/transmitter photographs and a software screenshot; their
+mapping is retained as a table citing ArduPilot. The four remaining figures
+are supplied aircraft, receiver and transmitter photographs and a software screenshot; their
 ownership and publication rights still require confirmation. Any external
 figure added later must be appropriately credited and cleared for reuse.
 
@@ -26,6 +26,20 @@ distinguishes captured interface observations from unavailable performance
 results. Future applications are conditional on payload and safety validation.
 The detailed manuscript may exceed the target conference page limit; adjust
 only after a venue and actual compiled length are known.
+
+## Presentation evidence integrated into the manuscript
+
+The component table and text incorporate the two visible propeller markings,
+the photographed FS-iA10B receiver label, and the documented battery figures,
+with verification caveats. A cropped user-supplied receiver photograph is used;
+its ownership and reproduction permission must be confirmed. Two FlySky model
+specification pages differ on receiver input voltage and are cited as such.
+A separate table labels mass, payload, height, range and RTL altitude as
+reported but unverified—not as experimental results or safety limits. The
+accompanying `PRESENTATION_EVIDENCE_AUDIT.md` traces each value to a slide and
+identifies screenshots from other software contexts. No generated diagrams were
+added. The PDF preview was rebuilt using the legacy compiler with font
+substitutions; an Overleaf build is still required for final layout.
 
 ## Evidence and decisions
 

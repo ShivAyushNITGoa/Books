@@ -67,10 +67,10 @@ Firmware & ArduCopter 4.7.1 shown in a historical capture; current build unverif
 Ground station & Mission Planner 1.3.83 shown in a historical capture \\
 Motors & Four A2212/13T brushless motors, 1000~KV, as documented \\
 ESCs & Four; source descriptions conflict between 30~A and 35~A \\
-Propellers & 1045 designation: nominal 10-in diameter and 4.5-in pitch; one marking photographed \\
-Battery & Three-cell, nominally 11.1~V; chemistry, capacity and ratings unverified \\
+Propellers & 1045: nominal 10-in diameter and 4.5-in pitch; two markings photographed \\
+Battery & Reported 3S, 11.1~V, 5200~mAh and 15~A burst; unverified \\
 Power distribution & Power module and distribution board shown in photographs; wiring and ratings to verify \\
-Radio link & FlySky FS-i6S transmitter and FS-iA10B receiver, as documented \\
+Radio link & FS-i6S transmitter reported; receiver labelled FS-iA10B \\
 Navigation & M8N GNSS/compass module documented; connection and calibration to verify \\
 \hline
 \end{tabular}
@@ -79,7 +79,7 @@ Navigation & M8N GNSS/compass module documented; connection and calibration to v
 \subsection{Airframe, Motors, and Propellers}
 The Quad-X frame positions the four motors diagonally about the center of the aircraft, leaving the forward direction between the front arms. The airframe supports the propulsion units and electronics, while the center of mass and mechanical rigidity affect the control effort and vibration. Fig.~\ref{fig:aircraft} shows the aircraft in a top view; photographs do not establish mass, wiring correctness, or mechanical integrity.
 
-Each brushless motor converts electrical power into rotation, and its ESC regulates motor drive in response to commands from the flight controller. The stated 1000~KV is a motor speed constant under specified no-load conditions, not a measured operating speed or thrust. A 1045 propeller has a nominal 10-in diameter and 4.5-in pitch; a single visible marking does not verify the dimensions or suitability of every installed propeller. Motor, propeller, ESC, and battery ratings must be checked as an integrated system.
+Each brushless motor converts electrical power into rotation, and its ESC regulates motor drive in response to commands from the flight controller. The stated 1000~KV is a motor speed constant under specified no-load conditions, not a measured operating speed or thrust. A 1045 propeller has a nominal 10-in diameter and 4.5-in pitch. Two separate propeller photographs show 1045 markings, but do not verify the dimensions, direction, or suitability of every installed propeller. Motor, propeller, ESC, and battery ratings must be checked as an integrated system.
 
 \begin{figure}[htbp]
 \centering
@@ -111,15 +111,22 @@ Front left & 3 & CW & D \\
 \footnotesize Rotation is viewed from above. Letters denote Mission Planner motor-test order, not motor numbers \cite{motorlayout}.
 \end{table}
 
-With all propellers removed, qualified personnel should verify each commanded motor's position and direction using the motor-test function, then separately verify propeller type and orientation. A captured Motor Test screen displays Quad/X and the expected A--D mapping, but it is not proof that the physical test was performed or that the displayed configuration remains installed.
+With all propellers removed, qualified personnel should verify each commanded motor's position and direction using the motor-test function, then separately verify propeller type and orientation. A captured Motor Test screen displays Quad/X, 5\% throttle, 2~s duration, and the expected A--D mapping, but it is not proof that the physical test was performed or that the displayed configuration remains installed. These displayed inputs are not a recommendation for another installation.
 
 \subsection{Flight Controller, Navigation, and Radio Link}
 The controller's inertial sensors measure acceleration and angular rate; its navigation solution combines available sensor information to estimate motion and orientation. GNSS provides an external position source, while a compass assists heading estimation. The actual sensors used, their orientation, calibration, and estimator configuration must be verified for this aircraft. A Pixhawk 2.4.8 enclosure label is not independent verification of the board revision. A capture displays ArduCopter 4.7.1 on a Pixhawk1-identified target; it does not establish the currently installed version or enabled features, which may vary with hardware and firmware \cite{firmwarelimits}.
 
-The documented FlySky transmitter and receiver convey pilot commands to the flight controller, with pulse-position modulation (PPM) described for the receiver link. Motor outputs are documented as pulse-width modulation (PWM) signals. PPM and PWM describe signal formats, not evidence of the active physical connections; these must be checked on the installed system. The ground station can be used to inspect parameters, status, calibration interfaces, and logs. Screens displaying accelerometer, compass, or radio setup do not by themselves demonstrate that calibration or link checks were completed.
+The documented FlySky FS-i6S transmitter and FS-iA10B receiver convey pilot commands to the flight controller, with pulse-position modulation (PPM) described for the receiver link. Fig.~\ref{fig:receiver} shows a receiver marked FS-iA10B and 3.5--9.0~V DC. FlySky's English specification lists 3.5--9.0~V, whereas its Chinese specification lists 4.0--8.4~V \cite{flyskyeng,flyskychina}. The photo cannot establish receiver revision or authenticity, and the differing manufacturer specifications require confirmation against the exact unit and its documentation before selecting a supply. Motor outputs are documented as pulse-width modulation (PWM) signals. PPM and PWM describe signal formats, not evidence of the active physical connections; these must be checked on the installed system. The ground station can be used to inspect parameters, status, calibration interfaces, and logs. Screens displaying accelerometer, compass, or radio setup do not by themselves demonstrate that calibration or link checks were completed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.70\columnwidth]{figures/receiver_label.jpg}
+\caption{Cropped supplied photograph of the receiver label. The label indicates FS-iA10B and 3.5--9.0 V DC; it does not independently establish the unit's revision or safe supply. Confirm ownership and permission for publication.}
+\label{fig:receiver}
+\end{figure}
 
 \subsection{Battery and Electrical Distribution}
-The documented supply is a nominal 11.1-V three-cell pack. A power module supplies the controller and provides voltage and current sensing, while a distribution board delivers power to the propulsion system. The actual wiring, grounds, connector polarity, insulation, mounting, and ratings require inspection with all power disconnected. The documented 5200-mAh capacity and 15-A burst figure are unconfirmed; a burst figure is not a continuous-current rating. Conflicting displayed cell-voltage inputs are not evidence of chemistry or safe limits. The pack documentation and installed battery must be checked before selecting charging or failsafe settings \cite{batteryfailsafe}. The power monitor must be calibrated against appropriate independent instruments before its readings are used for energy or battery-failsafe analysis \cite{power}.
+The documented supply is a three-cell pack described as Li-ion, with 11.1~V nominal and 12.6~V fully charged; the installed pack chemistry and limits remain unverified. A power module supplies the controller and provides voltage and current sensing, while a distribution board delivers power to the propulsion system. The actual wiring, grounds, connector polarity, insulation, mounting, and ratings require inspection with all power disconnected. The documented 5200-mAh capacity and 15-A burst figure are unconfirmed; a burst figure is not a continuous-current rating. If the stated 11.1~V and 5200~mAh apply to the same pack, their product is 57.72~Wh of nominal nameplate energy, not measured usable energy or endurance. A separate initial-tuning capture displays 4.1~V full and 2.8~V discharged per cell; these are interface inputs, not pack-label measurements or safe operating limits. The stated 12.6~V and the displayed 4.1~V-per-cell input therefore reflect different assumptions, which must be resolved from the actual battery documentation. The pack documentation and installed battery must be checked before selecting charging or failsafe settings \cite{batteryfailsafe}. The power monitor must be calibrated against appropriate independent instruments before its readings are used for energy or battery-failsafe analysis \cite{power}.
 
 \section{Quadcopter Modelling and Flight Control System}
 \subsection{Coordinate Frames and Assumptions}
@@ -246,10 +253,28 @@ The available evidence supports limited observations, rather than measured fligh
 \label{fig:groundstation}
 \end{figure}
 
-The transmitter failsafe menu in Fig.~\ref{fig:rcfailsafe} records displayed channel settings, but does not show the electrical signal produced by the receiver after a link loss or the controller's response. A separate ESC screen shows equal spin-armed and spin-minimum values of 0.050; this merits review against the installed firmware's motor-range guidance, not blind copying or adjustment \cite{motorrange}. None of these captures demonstrates completed calibration, a successful flight, or airworthiness.
+The transmitter failsafe menu in Fig.~\ref{fig:rcfailsafe} records displayed channel settings, but does not show the electrical signal produced by the receiver after a link loss or the controller's response. A separate transmitter endpoint screen displays 80\% and 52\% for Channel~5; these are menu values, not measured receiver PWM. A historical mode screen lists Stabilize, Stabilize, AltHold, Loiter, Stabilize, and RTL in its six slots, while showing channel 5 as zero. Neither screen establishes switch response or saved settings. A separate ESC screen shows equal spin-armed and spin-minimum values of 0.050; this merits review against the installed firmware's motor-range guidance, not blind copying or adjustment \cite{motorrange}. None of these captures demonstrates completed calibration, a successful flight, or airworthiness.
 
 \subsection{Performance Metrics and Evidence Gaps}
-The aircraft has been described as flown in Stabilize, Loiter, and RTL, but original logs, parameter exports, and independent measurements were unavailable for this draft. Table~\ref{tab:results} therefore identifies outcomes that cannot yet be quantified. Available mass descriptions conflict between approximately 2.5~kg without payload and 5~kg; a stated payload capacity of 1--1.5~kg is also unsupported. These figures must not be used as verified performance or safety limits.
+The aircraft has been described as flown in Stabilize, Loiter, and RTL, but original logs, parameter exports, and independent measurements were unavailable for this draft. Table~\ref{tab:reported} distinguishes the reported numerical claims from measured results. The stated 2--3~km radio range is not supported by a range-test record; FlySky lists a model-specific airborne range of 500--1500~m under unspecified conditions \cite{flyskyeng}. Neither statement establishes this aircraft's operational range. The reported values are not safety limits or flight authorization. Table~\ref{tab:results} identifies outcomes that cannot yet be quantified.
+
+\begin{table}[htbp]
+\caption{Reported Values Awaiting Verification}
+\label{tab:reported}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.32\columnwidth}p{0.57\columnwidth}}
+\hline
+\textbf{Item} & \textbf{Reported claim; not a verified result} \\
+\hline
+Mass & About 2.5~kg without payload; another note gives 5~kg \\
+Payload & Up to about 1--1.5~kg; no thrust or payload test supplied \\
+Height & Reported flight to 60~ft (about 18~m); capability of about 100~ft (30~m) claimed \\
+Radio range & 2--3~km reported; no range-test record \\
+RTL altitude & Approximately 10~m described; parameter not verified \\
+\hline
+\end{tabular}
+\end{table}
 
 \begin{table}[htbp]
 \caption{Results Requiring Experimental Evidence}
@@ -308,6 +333,10 @@ This paper has explained the documented hardware and functional architecture of 
 \bibitem{motorlayout} ArduPilot, ``Connect ESCs and motors.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/connect-escs-and-motors.html}. [Accessed: Dec. 2, 2026].
 
 \bibitem{firmwarelimits} ArduPilot, ``Firmware limitations on autopilot hardware.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/common-limited-firmware.html}. [Accessed: Dec. 2, 2026].
+
+\bibitem{flyskyeng} FlySky, ``FS-iA10B specifications.'' [Online]. Available: \url{https://www.flysky-cn.com/ia10b-canshu}. [Accessed: Dec. 2, 2026].
+
+\bibitem{flyskychina} FlySky, ``FS-iA10B specifications (Chinese).'' [Online]. Available: \url{https://www.flysky-cn.com/ia10b-peishi}. [Accessed: Dec. 2, 2026].
 
 \bibitem{batteryfailsafe} ArduPilot, ``Battery failsafe.'' [Online]. Available: \url{https://ardupilot.org/copter/docs/failsafe-battery.html}. [Accessed: Dec. 2, 2026].
 
