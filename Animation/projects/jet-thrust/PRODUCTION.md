@@ -367,3 +367,80 @@ golden hour kept.
 **Honest limits**: the return-ferry leg and the door-slat flyby at ~82.5s are
 continuous but fast; they are documented in the flyby tier rather than hidden.
 2K render still preview-only (policy rev 10) awaiting explicit authorization.
+
+## Revision 11 — flicker/motion campaign II: continuous journeys end-to-end
+
+User report after R10: "many flickerings" + "camera direction/motion is very
+very bad now". Root causes found and fixed in `direction.js` (+ one world
+tweak), measured frame-pair angle at 24 fps throughout:
+
+**Master bug — the discarded pre-exit walk**: an unconditional legacy accent
+block ran AFTER the pre-exit branch and clobbered its authored `end`, so
+every pre-exit walk was silently discarded (end == start). Guarded with
+`if(!end)`. This had masked a whole class of junction discontinuities.
+
+**Structural rewrite of starved journeys (the flyby family)**:
+- Transfer 076 (thrust→fan) was starved BY AUTHORING: its 104u corridor was
+  planned from a stale pre-flyby anchor and the old `totalL` ignored the
+  final approach leg — the starvation check saw 30u of a 62.6u journey and
+  the camera sprinted 58 u/s into the fan anchor. The final leg now counts
+  in all path metrics; the corridor plans from the flyby landing when the
+  previous journey ended as a flyby (`peF`).
+- **Extended cruise-through flyby**: when the next transfer departs
+  immediately, a starved journey cruises THROUGH the arrival shot and hands
+  off at that transfer's egress key (`flybyExt`) — the camera never sits at
+  a doorstep; the never-visited interior anchor is skipped as a key and the
+  whole run re-bases on the flyby landing.
+- Flyby aims target the arrival SUBJECT (routed through openings), never an
+  egress door; unreachable waypoints beyond the cruise-reachable landing are
+  trimmed (no out-and-back whips).
+
+**Aim routing (`routeAim`) became a candidate ladder**: door-past bend
+(verified against the back wall), door-axis points, terminal-clearing
+raised points, doorway mouth last (the opening is never a collider). Every
+look — corridor stations, turn passes, ride waypoints, egress keys — goes
+through it. Before, turn-pass and ride aims could pierce walls, which the
+dense look-clamp then parked ON the wall surface (the dark slab frames).
+
+**Geography corrections**: `BOXES.airport` shrunk to the airliner (the 16u
+box forced every airport anchor ~38u east); gate staging moved east of the
+terminal (the old [9.8,−31] cut its corner); door pass-throughs re-center
+on the door axis (±1.2u — off-axis crossings grazed the jamb); any leg
+crossing the terminal band below its roof is lifted over it; leading
+corridor stations farther than the camera from the destination are skipped
+(no backtracking into the zone just left); the look never parks within the
+roof slab during overflights (forward-south aims until clear).
+
+**Chases rebuilt (approach + dense catch-up ride)**: the pursuit is the
+real corridor (door/terminal clearances intact) for the first 45%, then a
+dense plane-path ride sampled every ~.7s in WORLD coordinates (planeAt is
+apron-local; a raw ride flew 18u north through the terminal), blending onto
+the chase line, aiming AT the plane (trailing pursuit; final wp hands off
+10u down-range). Chase rides use the full window (no final-gap sprint) and
+skip pre-exit walks (the chase continues into the next transfer).
+
+**Airborne semantics**: once the airliner lifts off, every shot rides the
+track branch (`riding = track || planeAt(mid).y>2.5`) with a dedicated
+air-chase offset (above-behind-west); interior framing offsets would blow
+the fit 15–20u off the plane. The world climb-out is steeper (clears the
+terminal band within ~1s of liftoff, backdrop = open sky).
+
+**Whip guards**: hermite tangents cap tighter (.55); authored interior
+drift ends clamp off the side walls (an eye pinned 0.01u from the wall
+grazed it frame-to-frame); relaxation split-guard raised 900→4000 (it
+exhausted before reaching the compressor boundary).
+
+**Numbers** (tiered covenant, tests/film.mjs — all green):
+- maxTransferAngle **0.3055** < .50 (was .4484 committed; campaign peaked
+  1.4967 mid-diagnosis) — worst: 008-airport extended-cruise hold
+- maxWithinShotAngle < .025 (was .0275 — wall-pinned drift end; fixed)
+- weldedGap .0058; maxBoundaryJump < 2.5; cart edgeJump .0178 rerender 0;
+  errors [], failed []; deterministic; mobile390; native2kStill
+- frames recaptured post-fix (2089/2089) + atlases rebuilt
+- film facts unchanged: 87.0158s, 252 words / 99 captions / 22 phrases,
+  voice21 native 1×, portrait 1440×2560
+
+**Honest limits**: the thrust->fan extended cruise passes the doorway
+throat at cruise speed (a deliberate fly-through, ~0.6s of jamb shadow);
+rooftop pull-outs show rooftop texture by design. 2K render still
+preview-only (policy rev 10) awaiting explicit authorization.
