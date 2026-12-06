@@ -1,0 +1,263 @@
+{
+  "method": "Transcript-constrained PocketSphinx 5.1.1 acoustic word alignment at 100Hz on original WAVs; fast-moving normalization. Captions and visual beats use these measured word spans. Model-based, not an assertion of error-free phonetic boundaries.",
+  "audioUnchanged": true,
+  "takes": [
+    {
+      "file": "assets/voice/01-antarctica.wav",
+      "sha256": "5f40460fb435474ca8dcf9561cf7f80cc0f2c4b90316b404a6d4a01a609c133e",
+      "displayWords": 51,
+      "spokenTokens": 51,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/02-falls.wav",
+      "sha256": "9e4f45c9d06be9699e9cc74cf2bd455415004ebe921651676d3ba0acf7158cab",
+      "displayWords": 54,
+      "spokenTokens": 55,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/03-reservoir.wav",
+      "sha256": "e8c9c4fa22df77f929ed00b2c6f2ded87ccce41cd9bfc9c3768e84ff02d22fef",
+      "displayWords": 81,
+      "spokenTokens": 82,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/04-red.wav",
+      "sha256": "5343f5ba7eddfec95726736cedc3c98f4fd87185425d9121a746376a1055343e",
+      "displayWords": 71,
+      "spokenTokens": 76,
+      "wordSequenceMatched": true
+    }
+  ],
+  "displayWords": 257,
+  "captions": 107,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "Deep in Antarctica, there's a glacier that bleeds.",
+      "oldStart": 0,
+      "alignedStart": 0.15,
+      "startCorrection": 0.15,
+      "end": 3.46
+    },
+    {
+      "index": 1,
+      "text": "Not with lava, and not with algae\u2026",
+      "oldStart": 3.4134,
+      "alignedStart": 3.82,
+      "startCorrection": 0.4066,
+      "end": 5.98
+    },
+    {
+      "index": 2,
+      "text": "but with water that has been locked inside the ice for two million years.",
+      "oldStart": 5.9435,
+      "alignedStart": 6.33,
+      "startCorrection": 0.3865,
+      "end": 10.56
+    },
+    {
+      "index": 3,
+      "text": "This is Taylor Glacier, in Antarctica's McMurdo Dry Valleys.",
+      "oldStart": 11.2542,
+      "alignedStart": 10.94,
+      "startCorrection": -0.3142,
+      "end": 15.55
+    },
+    {
+      "index": 4,
+      "text": "And pouring from its snout is one of its strangest sights\u2026",
+      "oldStart": 15.5172,
+      "alignedStart": 15.93,
+      "startCorrection": 0.4128,
+      "end": 18.94
+    },
+    {
+      "index": 5,
+      "text": "Blood Falls.",
+      "oldStart": 18.8973,
+      "alignedStart": 19.27,
+      "startCorrection": 0.3727,
+      "end": 20.4
+    },
+    {
+      "index": 6,
+      "text": "In nineteen eleven, the geologist Griffith Taylor spotted a red stain seeping from the ice,",
+      "oldStart": 20.8161,
+      "alignedStart": 20.9561,
+      "startCorrection": 0.14,
+      "end": 25.8361
+    },
+    {
+      "index": 7,
+      "text": "and everyone assumed it was red algae.",
+      "oldStart": 26.6683,
+      "alignedStart": 25.9961,
+      "startCorrection": -0.6722,
+      "end": 27.9461
+    },
+    {
+      "index": 8,
+      "text": "It isn't. The water actually flows out clear\u2026",
+      "oldStart": 28.8575,
+      "alignedStart": 28.3761,
+      "startCorrection": -0.4814,
+      "end": 31.4561
+    },
+    {
+      "index": 9,
+      "text": "and turns blood-red the instant it touches air.",
+      "oldStart": 32.1008,
+      "alignedStart": 31.6761,
+      "startCorrection": -0.4247,
+      "end": 34.3861
+    },
+    {
+      "index": 10,
+      "text": "Today, a small field camp sits on the frozen lake,",
+      "oldStart": 35.2203,
+      "alignedStart": 34.7561,
+      "startCorrection": -0.4642,
+      "end": 38.3861
+    },
+    {
+      "index": 11,
+      "text": "measuring every pulse of the falls.",
+      "oldStart": 38.3597,
+      "alignedStart": 38.6961,
+      "startCorrection": 0.3364,
+      "end": 40.8261
+    },
+    {
+      "index": 12,
+      "text": "So where does the water come from?",
+      "oldStart": 41.2491,
+      "alignedStart": 41.3491,
+      "startCorrection": 0.1,
+      "end": 42.7891
+    },
+    {
+      "index": 13,
+      "text": "Buried four hundred meters beneath the glacier, three kilometers upstream, hides an ancient reservoir.",
+      "oldStart": 43.5769,
+      "alignedStart": 43.3791,
+      "startCorrection": -0.1978,
+      "end": 49.6291
+    },
+    {
+      "index": 14,
+      "text": "It's seawater trapped about five million years ago,",
+      "oldStart": 49.609,
+      "alignedStart": 49.9291,
+      "startCorrection": 0.3201,
+      "end": 52.8491
+    },
+    {
+      "index": 15,
+      "text": "frozen and concentrated into some of the saltiest water on Earth.",
+      "oldStart": 52.8264,
+      "alignedStart": 53.0991,
+      "startCorrection": 0.2727,
+      "end": 56.9491
+    },
+    {
+      "index": 16,
+      "text": "So salty that it stays liquid at minus seven degrees\u2026",
+      "oldStart": 56.8841,
+      "alignedStart": 57.2691,
+      "startCorrection": 0.385,
+      "end": 60.5091
+    },
+    {
+      "index": 17,
+      "text": "and the heat released while it freezes keeps its channel open through the ice.",
+      "oldStart": 60.4861,
+      "alignedStart": 61.0091,
+      "startCorrection": 0.523,
+      "end": 64.9691
+    },
+    {
+      "index": 18,
+      "text": "Pressure builds for years, until the brine punches through cracks\u2026",
+      "oldStart": 65.914,
+      "alignedStart": 65.2691,
+      "startCorrection": -0.6449,
+      "end": 69.5391
+    },
+    {
+      "index": 19,
+      "text": "and pulses out in slow red waves.",
+      "oldStart": 69.5076,
+      "alignedStart": 69.8191,
+      "startCorrection": 0.3115,
+      "end": 72.3891
+    },
+    {
+      "index": 20,
+      "text": "And here's the deepest secret of all.",
+      "oldStart": 72.8276,
+      "alignedStart": 72.9076,
+      "startCorrection": 0.08,
+      "end": 74.9676
+    },
+    {
+      "index": 21,
+      "text": "In that dark, oxygen-free brine live microbes that have never seen the sun,",
+      "oldStart": 76.1134,
+      "alignedStart": 75.2776,
+      "startCorrection": -0.8358,
+      "end": 79.9076
+    },
+    {
+      "index": 22,
+      "text": "surviving by cycling sulfur and iron.",
+      "oldStart": 80.8122,
+      "alignedStart": 80.1376,
+      "startCorrection": -0.6746,
+      "end": 82.6276
+    },
+    {
+      "index": 23,
+      "text": "That's why the water is loaded with iron.",
+      "oldStart": 83.4344,
+      "alignedStart": 82.9876,
+      "startCorrection": -0.4468,
+      "end": 85.3976
+    },
+    {
+      "index": 24,
+      "text": "The moment it meets oxygen, the iron instantly rusts\u2026",
+      "oldStart": 86.4399,
+      "alignedStart": 85.7476,
+      "startCorrection": -0.6923,
+      "end": 89.3676
+    },
+    {
+      "index": 25,
+      "text": "forming tiny red nanospheres, not ordinary rust.",
+      "oldStart": 90.2037,
+      "alignedStart": 89.7276,
+      "startCorrection": -0.4761,
+      "end": 93.5176
+    },
+    {
+      "index": 26,
+      "text": "So the next time you see Blood Falls\u2026",
+      "oldStart": 93.4704,
+      "alignedStart": 93.8076,
+      "startCorrection": 0.3372,
+      "end": 95.7976
+    },
+    {
+      "index": 27,
+      "text": "remember: it's a two-million-year-old message, rising from a hidden sea beneath the ice.",
+      "oldStart": 96.5711,
+      "alignedStart": 96.1076,
+      "startCorrection": -0.4635,
+      "end": 101.9376
+    }
+  ],
+  "limits": "Acoustic forced alignment is model-based. Transcript conservation and anchors were checked; not exhaustive manual listening or a claim that decoder probabilities measure boundary certainty."
+}

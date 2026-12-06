@@ -1,0 +1,404 @@
+import{T}from'./world/geometry.js';
+// Blood Falls camera direction: ONE continuous journey across one
+// persistent world. Proven whip guards from the jet R11 campaign:
+// cruise-speed arc-length timing, proportional final-leg slots, starved
+// journeys cruise THROUGH (flyby with handoff at the next departure),
+// authored pre-exit walks, bounded-rate turn passes, dense-chain
+// subdivision + relaxation + view-ray clamp, tangent caps, global sway.
+const COLLIDERS=[
+ // Glacier body + south face (the face is a legitimate subject: aims onto
+ // the stain are pulled 6% short, never through the ice).
+ [[-85,-2,-132],[85,32,-74.5]],
+ // Valley walls, diorama shells, camp tents.
+ [[55,-2,-44],[88,10,-16]],[[-88,-2,-58],[-56,10,-16]],
+ [[51,-3,-65.5],[73,25,-58.5]],[[37,-3,-101],[53,17,-85.5]],
+ [[17.4,-.1,-48],[21.4,3.1,-44.2]],[[23.6,-.1,-50],[27.6,3.1,-46.2]]];
+function segAABB(p,q,[mn,mx]){
+ let t0=0,t1=1;
+ for(let i=0;i<3;i++){const d=q[i]-p[i];
+  if(Math.abs(d)<1e-9){if(p[i]<mn[i]||p[i]>mx[i])return false;continue;}
+  let a=(mn[i]-p[i])/d,b=(mx[i]-p[i])/d;if(a>b)[a,b]=[b,a];
+  t0=Math.max(t0,a);t1=Math.min(t1,b);if(t0>t1)return false;}
+ return t1>0&&t0<1;}
+function segHitT(p,q,[mn,mx]){let t0=0;
+ for(let i=0;i<3;i++){const d=q[i]-p[i];
+  if(Math.abs(d)<1e-9){if(p[i]<mn[i]||p[i]>mx[i])return null;continue;}
+  let a=(mn[i]-p[i])/d,b=(mx[i]-p[i])/d;if(a>b)[a,b]=[b,a];
+  t0=Math.max(t0,a);}
+ return t0<=1?t0:null;}
+const occluded=(eye,aim)=>COLLIDERS.some(c=>segAABB(eye,aim,c));
+// Framing vocabulary: open terrain — every eye/aim is a world coordinate.
+const FRAMINGS={
+ aerial:[[[0,40,26],[0,12,-56]],[[-9,38,22],[2,12,-54]],[[9,42,30],[-4,12,-58]]],
+ glacier:[[[0,13,-54],[0,13,-76]],[[26,10,-50],[0,12,-76]],[[-38,12,-52],[-16,13,-75]],[[12,20,-56],[2,18,-76]]],
+ falls:[[[-16,7,-58],[-16,9,-75.5]],[[-9,4.5,-54],[-16,8,-75]],[[-24,6,-56],[-16,8,-75.4]]],
+ lake:[[[-16,5,-24],[-16,2,-52]],[[4,6,-30],[-14,1.5,-50]],[[-34,4.5,-28],[-12,1.5,-50]]],
+ camp:[[[20,3.6,-36],[23,1.6,-46]],[[27,3,-38],[25,1.5,-47]],[[15,4.6,-37],[22,2,-46]]],
+ sub:[[[62,8,-52],[62,7,-61.5]],[[48,10,-50],[62,8,-61.5]],[[74,6,-46],[63,6,-61.5]]],
+ micro:[[[44,12,6],[44,3,-27]],[[12,10,-8],[44,3,-28]],[[74,10,-10],[44,3,-28]]]};
+const BOXES={
+ aerial:[[-26,4,-62],[26,13,-44]],
+ glacier:[[-24,2,-76],[24,20,-74]],
+ falls:[[-20,2,-76],[-12,14,-74]],
+ lake:[[-34,0,-62],[-4,2,-44]],
+ camp:[[16,0,-50],[31,3.4,-40]],
+ sub:[[52,0,-63],[72,22,-59.5]],
+ micro:[[36,0,-36],[52,9,-20]]};
+// Corridor stations between scene areas (open terrain; a missing pair
+// flies the direct line — clearance bends handle any collider grazes).
+const WAYPOINTS={
+ 'aerial>falls':[[0,34,-6],[-14,20,-34]],
+ 'aerial>glacier':[[0,32,-4],[-6,20,-36]],
+ 'falls>lake':[[-34,6,-46],[-28,5.5,-34]],
+ 'lake>glacier':[[-14,6,-40],[-8,9,-48]],
+ 'glacier>falls':[[-10,11,-56],[-15,9,-58]],
+ 'falls>sub':[[-2,9,-52],[28,10,-48]],
+ 'sub>falls':[[30,9,-50],[-2,8,-54]],
+ 'sub>camp':[[50,8,-50],[36,6,-46]],
+ 'camp>falls':[[10,5.5,-46],[-4,6.5,-54]],
+ 'falls>camp':[[-4,6.5,-54],[10,5.5,-46]],
+ 'camp>glacier':[[8,6,-48],[-6,9,-54]],
+ 'glacier>camp':[[10,10,-52],[16,7,-44]],
+ 'camp>micro':[[34,6,-44],[40,6,-36]],
+ 'micro>falls':[[26,7,-22],[-2,10,-40]],
+ 'falls>glacier':[[-14,10,-60],[-10,12,-62]],
+ 'glacier>sub':[[10,12,-42],[36,11,-48]],
+ 'camp>sub':[[36,7,-56],[52,8,-52]],
+ 'lake>falls':[[-16,5,-52],[-16,6.5,-56]],
+ 'sub>lake':[[30,8,-56],[8,5,-54]],
+ 'lake>micro':[[8,5,-48],[28,6,-36]],
+ 'falls>aerial':[[-14,14,-50],[0,26,-8]]};
+function corners([mn,mx]){return[[mn[0],mn[1],mn[2]],[mx[0],mn[1],mn[2]],[mn[0],mx[1],mn[2]],[mx[0],mx[1],mn[2]],[mn[0],mn[1],mx[2]],[mx[0],mn[1],mx[2]],[mn[0],mx[1],mx[2]],[mx[0],mx[1],mx[2]]].map(a=>new T.Vector3(...a));}
+function fit(origin,aim,focus,maxScale=2.6){const camera=new T.PerspectiveCamera(42,9/16,.3,260),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
+ const bmin0=focus.reduce((a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.min(a[2],c[2])],[1e9,1e9,1e9]);
+ const bmax0=focus.reduce((a,c)=>[Math.max(a[0],c[0]),Math.max(a[1],c[1]),Math.max(a[2],c[2])],[-1e9,-1e9,-1e9]);
+ const inside0=q=>q[0]>bmin0[0]-1&&q[0]<bmax0[0]+1&&q[1]>bmin0[1]-1&&q[1]<bmax0[1]+1&&q[2]>bmin0[2]-1&&q[2]<bmax0[2]+1;
+ for(let i=0;i<130&&scale<maxScale;i++){camera.position.copy(target).addScaledVector(vector,scale);camera.lookAt(target);camera.updateMatrixWorld();camera.updateProjectionMatrix();if(points.every(p=>{const v=p.clone().project(camera);return v.z<1&&Math.abs(v.x)<1.25&&v.y>-.6&&v.y<.95;})&&!inside0(camera.position.toArray()))return{eye:camera.position.toArray(),aim:[...aim]};scale*=1.035;}
+ const bmin=focus.reduce((a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.min(a[2],c[2])],[1e9,1e9,1e9]);
+ const bmax=focus.reduce((a,c)=>[Math.max(a[0],c[0]),Math.max(a[1],c[1]),Math.max(a[2],c[2])],[-1e9,-1e9,-1e9]);
+ const pos=s=>camera.position.copy(target).addScaledVector(vector,s).clone();
+ let p=pos(scale);
+ const inside=q=>q[0]>bmin[0]-1&&q[0]<bmax[0]+1&&q[1]>bmin[1]-1&&q[1]<bmax[1]+1&&q[2]>bmin[2]-1&&q[2]<bmax[2]+1;
+ while(inside(p.toArray())&&scale<maxScale){scale*=1.05;p=pos(scale);}
+ return{eye:p.toArray(),aim:[...aim]};}
+const ACCENTS={bleeds:'rise',red:'reveal',fans:'truck',punch:'punch',water:'push',brine:'push',salty:'reveal',radar:'truck',clear:'reveal',iron:'punch',rusts:'punch',seconds:'push',nanospheres:'reveal',pulses:'rise',sagged:'reveal',microbes:'reveal',sulfur:'arc',wound:'push',message:'pull',rusty:'reveal',algae:'truck',millimeters:'reveal',seawater:'reveal'};
+function hermite3(a,b,ta,tb,dt,u){const u2=u*u,u3=u2*u,h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=3*u2-2*u3,h11=u3-u2;
+ return[a[0]+(b[0]-a[0])*h01+dt*(ta[0]*h10+tb[0]*h11),
+        a[1]+(b[1]-a[1])*h01+dt*(ta[1]*h10+tb[1]*h11),
+        a[2]+(b[2]-a[2])*h01+dt*(ta[2]*h10+tb[2]*h11)];}
+function chainTangents(keys,sel){
+ const vel=(p,q)=>{const dt=Math.max(1e-4,Math.abs(q.t-p.t));const a=sel(p),b=sel(q);return[(b[0]-a[0])/dt,(b[1]-a[1])/dt,(b[2]-a[2])/dt];};
+ const out=[];
+ for(let i=0;i<keys.length;i++){
+  if(i===0){out.push(vel(keys[0],keys[1]||keys[0]));continue;}
+  if(i===keys.length-1){out.push(vel(keys[i-1],keys[i]));continue;}
+  const vi=vel(keys[i-1],keys[i]),vo=vel(keys[i],keys[i+1]);
+  const li=Math.hypot(...vi)||1,lo=Math.hypot(...vo)||1;
+  const dx=vi[0]/li+vo[0]/lo,dy=vi[1]/li+vo[1]/lo,dz=vi[2]/li+vo[2]/lo;
+  const l=Math.hypot(dx,dy,dz);
+  if(l<.01){out.push(vo);continue;}
+  const cap=(keys[i-1].tag||keys[i].tag||keys[i+1].tag)?3:9;
+  const m=Math.min(Math.min(li,lo)*.55,cap);
+  out.push([dx/l*m,dy/l*m,dz/l*m]);}
+ return out;}
+function opticalParameter(u,near,far){const ratio=far/near;
+ if(Math.max(ratio,1/ratio)<2.2)return u;
+ return Math.expm1(Math.log(ratio)*u)/(ratio-1);}
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const smooth=u=>u*u*(3-2*u);
+export function compileDirection(shots){
+ const runs=[];let runId=-1;
+ for(const shot of shots){let run=runs.at(-1);if(!run||run.scene!==shot.scene){run={id:runs.length,scene:shot.scene,start:shot.start,end:shot.end,shots:[]};runs.push(run);}run.end=shot.end;run.shots.push(shot);shot.run=run.id;}
+ // --- Transfer plan: one journey per scene-family boundary; the arrival
+ // is the FIRST shot of the new run; starved journeys cruise through.
+ const transfers=[];
+ for(let ri=1;ri<runs.length;ri++){
+  const prev=runs[ri-1],next=runs[ri];
+  transfers.push({firstIdx:shots.indexOf(next.shots[0]),arrivalIdx:shots.indexOf(next.shots.at(-1)),
+   T:prev.end,pair:prev.scene+'>'+next.scene,st:WAYPOINTS[prev.scene+'>'+next.scene]||[],
+   prevRunIdx:ri-1,arrivalRunIdx:ri,arrivalRun:next});}
+ // --- Framing pass: run-anchored drift.
+ let flip=1;
+ runs.forEach((run,ri)=>{
+  const tr=transfers.find(x=>x.arrivalRunIdx===ri);
+  const depTr=transfers.find(x=>x.prevRunIdx===ri);
+  run.shots.forEach((shot,si)=>{
+   const prev=run.shots[si-1];
+   let[eye,aim]=FRAMINGS[run.scene][shot.variant%FRAMINGS[run.scene].length];
+   const focus=BOXES[run.scene].map(c=>[...c]);
+   const k=Math.max(.55,Math.min(1.1,shot.end-shot.start));
+   let start,end,move=ACCENTS[shot.trigger]||'push';
+   const isArrival=tr&&shot===tr.arrivalRun.shots.at(-1);
+   if(si===0){
+    if(tr&&tr.flyby&&isArrival){start={eye:[...tr.flybyEye],aim:[...tr.flybyAim]};}
+    else{start=fit(eye,aim,focus,run.scene==='aerial'?1.35:1.5);}
+    run.anchor={eye:[...start.eye],aim:[...start.aim]};
+    const target=new T.Vector3(...start.aim),raw=new T.Vector3(...start.eye);
+    const dir=raw.clone().sub(target),dist=dir.length();
+    raw.addScaledVector(dir.normalize(),-dist*.09*k);
+    end=fit(raw.toArray(),start.aim,BOXES[run.scene].map(c=>[...c]),1.8);
+    move=tr&&tr.flyby?'hold':(ACCENTS[shot.trigger]||'push');
+   }else{
+    start={eye:[...prev.camera.end.eye],aim:[...prev.camera.end.aim]};
+    const target=new T.Vector3(...start.aim),raw=new T.Vector3(...start.eye);
+    const dir=raw.clone().sub(target),dist=dir.length();
+    const fwd=dir.clone().normalize(),lat=new T.Vector3(-fwd.z,0,fwd.x).normalize();
+    if(move==='push')raw.addScaledVector(fwd,-dist*.14*k);
+    else if(move==='pull')raw.addScaledVector(fwd,dist*.10*k);
+    else if(move==='reveal'){raw.addScaledVector(fwd,dist*.15*k);raw.y+=dist*.06*k;}
+    else if(move==='rise')raw.y+=dist*.09*k;
+    else if(move==='punch')raw.addScaledVector(fwd,-dist*.20*k);
+    else if(move==='truck'){raw.addScaledVector(lat,flip*dist*.13*k);flip=-flip;}
+    else if(move==='arc'){const th=flip*.14*k;flip=-flip;raw.sub(target).applyAxisAngle(new T.Vector3(0,1,0),th).add(target);}
+    else raw.addScaledVector(fwd,-dist*.10*k);
+    end=fit(raw.toArray(),start.aim,BOXES[run.scene].map(c=>[...c]),2.2);
+   }
+   if(si===run.shots.length-1&&depTr){
+    // Pre-exit walk: begin the journey while this shot still plays.
+    // The walk end is AUTHORED (no fit) and the look matches the corridor's
+    // own egress look (past station 1), so the handoff key never flips.
+    const tgt=depTr.st[0]||end.aim;
+    const dt0=Math.max(.3,shot.end-shot.start);
+    const dE=[tgt[0]-start.eye[0],tgt[1]-start.eye[1],tgt[2]-start.eye[2]];
+    const lE=Math.hypot(...dE)||1;
+    const pull=Math.min(1,7*dt0/lE);
+    const wEye=start.eye.map((v,j2)=>v+dE[j2]*pull);
+    let flyAim;
+    if(depTr.st.length>=2){
+     const a=depTr.st[0],b=depTr.st[1];
+     const dv9=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
+     const l9=Math.hypot(...dv9)||1;
+     flyAim=[a[0]+dv9[0]/l9*12,a[1]+dv9[1]/l9*12,a[2]+dv9[2]/l9*12];
+    }else flyAim=wEye.map((v,j2)=>v+dE[j2]/lE*12);
+    end={eye:[...wEye],aim:[...flyAim]};
+    move='preExit';
+   }
+   // Main-valley drift ends stay off the walls (dioramas live outside).
+   {const e2=end.eye;
+    if(e2[1]<14&&e2[2]>-70){end={eye:[Math.max(-52,Math.min(52,e2[0])),e2[1],Math.max(-70,Math.min(30,e2[2]))],aim:[...end.aim]};}}
+   shot.camera={start,end,move,swaySeed:(run.id*13+si*7)%17};
+  });
+ });
+ // --- Phase C: exact corridor timing from the ACTUAL camera eyes.
+ for(const tr2 of transfers){
+  const prevRun=runs[tr2.prevRunIdx];
+  const arrShot=shots[tr2.arrivalIdx];
+  const pe=prevRun.shots.at(-1).camera.end.eye;
+  const prevTrIn=transfers.find(x=>x.arrivalRunIdx===tr2.prevRunIdx&&x.flyby);
+  const peF=(prevTrIn&&prevTrIn.flyby)?prevTrIn.flybyEye:pe;
+  const arrShot0=shots[tr2.arrivalIdx];
+  const arrEye=[...arrShot0.camera.start.eye];
+  const dest=[...arrShot0.camera.start.aim];
+  tr2.dest=dest;
+  // Egress: lead the departure eye toward the first station.
+  const w1=tr2.st[0]||arrEye;
+  const dv=[w1[0]-peF[0],w1[1]-peF[1],w1[2]-peF[2]];
+  const dl=Math.hypot(...dv)||1,lead=Math.min(6,dl*.3);
+  const eg=[peF[0]+dv[0]/dl*lead,peF[1]+dv[1]/dl*lead,peF[2]+dv[2]/dl*lead];
+  tr2.egressActual=eg;
+  const leg0=Math.hypot(eg[0]-peF[0],eg[1]-peF[1],eg[2]-peF[2]);
+  // Corridor: egress -> stations -> arrival anchor; any leg that pierces
+  // a collider bends around it (east/west detour). Pairs without authored
+  // stations get an auto approach point 14u before the arrival eye.
+  if(!tr2.st.length){
+   const dl0=Math.hypot(arrEye[0]-peF[0],arrEye[1]-peF[1],arrEye[2]-peF[2])||1;
+   const f0l=Math.max(0,1-14/dl0);
+   tr2.st=[[peF[0]+(arrEye[0]-peF[0])*f0l,peF[1]+(arrEye[1]-peF[1])*f0l,peF[2]+(arrEye[2]-peF[2])*f0l]];}
+  const pts=[eg,...tr2.st,arrEye];
+  const bent=[];
+  for(let m3=0;m3<pts.length-1;m3++){
+   const A=pts[m3],B=pts[m3+1];bent.push(A);
+   if(COLLIDERS.some(c=>segAABB(A,B,c))){
+    const mid=[(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2];
+    const side=mid[0]>=0?1:-1;
+    bent.push([mid[0]+side*12,Math.min(26,mid[1]+4),Math.max(-70,mid[2]+8)]);}}
+  bent.push(arrEye);
+  tr2.wps=bent.slice(1).map(eye=>({t:0,eye:[...eye],aim:[...dest],tag:1}));
+  const legs=[];
+  for(let m2=0;m2<bent.length-1;m2++){const a=bent[m2],b2=bent[m2+1];
+   legs.push(Math.hypot(b2[0]-a[0],b2[1]-a[1],b2[2]-a[2]));}
+  const cumL=[0];for(const L of legs)cumL.push(cumL.at(-1)+L);
+  const totalL=cumL.at(-1)||1;
+  tr2.cumL=cumL;
+  // Deadline: when the NEXT transfer departs immediately after this
+  // arrival shot, cruise THROUGH and hand off at its egress key.
+  const nextTr1=transfers.find(x=>x!==tr2&&x.T>=arrShot.end-.01);
+  const tailEnd=shots.at(-1).end-.2;
+  const deadline=nextTr1?nextTr1.T-.35:(tr2.arrivalRunIdx===runs.length-1?tailEnd:arrShot.end-.3);
+  const fullL=leg0+totalL;
+  tr2.fullL=fullL;
+  tr2.arrivalAt=Math.min(deadline,Math.max(tr2.T,tr2.T+fullL/9));
+  tr2.flyReach=0;
+  if(tr2.T+fullL/9>deadline&&tr2.st.length){
+   tr2.flyby=true;tr2.flybyExt=!!nextTr1;
+   const extWin=nextTr1?nextTr1.T:deadline;
+   const reachF=Math.min(fullL,(extWin-tr2.T)*9);
+   tr2.flyReach=Math.max(0,reachF-leg0);
+   let si5=0;while(si5<cumL.length-2&&cumL[si5+1]<tr2.flyReach)si5++;
+   const u5=Math.max(0,Math.min(1,(tr2.flyReach-cumL[si5])/Math.max(1e-3,cumL[si5+1]-cumL[si5])));
+   const A5=bent[si5],B6=si5+1<bent.length?bent[si5+1]:arrEye;
+   const lastSt=[A5[0]+(B6[0]-A5[0])*u5,A5[1]+(B6[1]-A5[1])*u5,A5[2]+(B6[2]-A5[2])*u5];
+   tr2.flybyEye=[...lastSt];
+   tr2.flybyAim=[...dest];
+   tr2.wps=tr2.wps.filter((w2,m3)=>cumL[m3+1]<=tr2.flyReach);
+   // The framing pass ran BEFORE this decision: re-base the arrival shot
+   // and its run on the flyby landing.
+   arrShot.camera.start={eye:[...tr2.flybyEye],aim:[...tr2.flybyAim]};
+   arrShot.camera.end={eye:[...tr2.flybyEye],aim:[...tr2.flybyAim]};}
+  // Waypoint timing: cruise-speed proportional; flyby scales to its reach.
+  const win=tr2.arrivalAt-tr2.T;
+  const gap=Math.min(1.4,Math.max(.35,(legs.at(-1)||1)/9));
+  tr2.wps.forEach((w,m2)=>{const fr=tr2.flyby&&tr2.flyReach>0?cumL[m2+1]/tr2.flyReach:cumL[m2+1]/totalL;
+   w.t=tr2.T+(tr2.flyby?(tr2.flybyExt?win:Math.max(.4,win-.35)):Math.max(.4,win-gap))*fr;
+   w.aim=[...dest];});
+ }
+ // --- ONE global continuous journey: welded keys.
+ const gkeys=[];let first=true;
+ shots.forEach((s,i)=>{
+  const tr=transfers.find(x=>i>=x.firstIdx&&i<=x.arrivalIdx);
+  const next=shots[i+1];
+  const startsTransfer=next&&next.scene!==s.scene;
+  if(first){gkeys.push({t:s.start,eye:[...s.camera.start.eye],aim:[...s.camera.start.aim]});first=false;}
+  else if(!tr&&s.start-gkeys.at(-1).t>.35)
+   gkeys.push({t:s.start,eye:[...s.camera.start.eye],aim:[...s.camera.start.aim]});
+  if(tr&&i===tr.firstIdx)tr.wps.forEach(w=>gkeys.push(w));
+  if(tr&&i===tr.arrivalIdx&&!tr.flybyExt){
+   const at=Math.max(tr.arrivalAt,tr.T);
+   const fromEnd=at>=s.end-.05;
+   gkeys.push(tr.flyby
+    ?{t:at,eye:[...tr.flybyEye],aim:[...tr.flybyAim]}
+    :{t:at,eye:[...(fromEnd?s.camera.end.eye:s.camera.start.eye)],
+      aim:[...(fromEnd?s.camera.end.aim:s.camera.start.aim)]});}
+  if(startsTransfer&&transfers.some(x=>x.firstIdx===i+1)){
+   const tr3=transfers.find(x=>x.firstIdx===i+1);
+   // The egress look matches the corridor's own first look (no snap).
+   const eAim=tr3.wps[0]?[...tr3.wps[0].aim]:[...s.camera.end.aim];
+   gkeys.push({t:s.end,tag:1,eye:[...(tr3.egressActual||tr3.wps[0]?.eye||s.camera.end.eye)],aim:[...eAim]});
+  }
+  else if(!tr||i===tr.arrivalIdx)
+   gkeys.push({t:s.end,eye:[...s.camera.end.eye],aim:[...s.camera.end.aim]});
+ });
+ gkeys.sort((a,b)=>a.t-b.t);
+ const ded=[gkeys[0]];
+ for(const k of gkeys.slice(1)){if(k.t-ded.at(-1).t<.02){if(k.t>ded.at(-1).t)ded[ded.length-1]=k;}else ded.push(k);}
+ // Bounded-rate turn passes (~.42 rad/s): entry + exit looks.
+ const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+ const bearingOf=k=>{const dx=k.eye[0]-k.aim[0],dy=k.eye[1]-k.aim[1],dz=k.eye[2]-k.aim[2];return[Math.atan2(dx,dz),Math.asin(Math.max(-1,Math.min(1,dy/(Math.hypot(dx,dy,dz)||1))))];};
+ const aimAt=(k,yaw,pitch,r2)=>{const l=r2;return[k.eye[0]+Math.cos(pitch)*Math.sin(yaw)*l,k.eye[1]+Math.sin(pitch)*l,k.eye[2]+Math.cos(pitch)*Math.cos(yaw)*l];};
+ const turnPass=(T,target,floor)=>{
+  const ei=ded.findIndex(k=>Math.abs(k.t-T)<.03);
+  if(ei<1)return floor;
+  const b0=bearingOf(ded[ei]);
+  const v1=[target[0]-ded[ei].eye[0],target[1]-ded[ei].eye[1],target[2]-ded[ei].eye[2]];
+  const r1=Math.hypot(...v1)||8;
+  const b1=[Math.atan2(v1[0],v1[2]),Math.asin(Math.max(-1,Math.min(1,v1[1]/r1)))];
+  const dy=Math.abs(wrapA(b1[0]-b0[0]))+Math.abs(b1[1]-b0[1]);
+  if(dy<.25)return Math.max(floor,ded[ei].t);
+  const need=Math.min(3.6,dy/.42);
+  let j0=ei;
+  while(j0>0&&T-ded[j0-1].t<need&&T-ded[j0-1].t>1e-3&&ded[j0-1].t>floor)j0--;
+  const t0=ded[j0].t;
+  for(let j=j0+1;j<=ei;j++){
+   const k=ded[j];
+   if(k.tag)continue;
+   const f=Math.min(1,(k.t-t0)/Math.max(.2,T-t0));
+   const v0=[k.aim[0]-k.eye[0],k.aim[1]-k.eye[1],k.aim[2]-k.eye[2]];
+   const r=Math.hypot(...v0)||8;
+   const ba=[Math.atan2(v0[0],v0[2]),Math.asin(Math.max(-1,Math.min(1,v0[1]/r)))];
+   const vb=[target[0]-k.eye[0],target[1]-k.eye[1],target[2]-k.eye[2]];
+   const rb=Math.hypot(...vb)||8;
+   const bb=[Math.atan2(vb[0],vb[2]),Math.asin(Math.max(-1,Math.min(1,vb[1]/rb)))];
+   const yaw=ba[0]+wrapA(bb[0]-ba[0])*f,pitch=ba[1]+(bb[1]-ba[1])*f;
+   k.aim=aimAt(k,yaw,pitch,r);
+  }
+  return Math.max(floor,t0);
+ };
+ let floor2=-1;
+ for(const tr2 of transfers){
+  const entryTarget=tr2.wps.length?tr2.wps[0].aim:tr2.dest;
+  floor2=turnPass(tr2.T,entryTarget,floor2);
+  const arrShot=shots[tr2.arrivalIdx];
+  if(!(tr2.flyby&&tr2.flybyExt))floor2=turnPass(tr2.arrivalAt,arrShot.camera.start.aim,Math.max(floor2,tr2.T-.5));
+ }
+ // Subdivision: the whole journey stays under cruise speed.
+ const out=[];
+ for(let i2=0;i2<ded.length-1;i2++){
+  const a=ded[i2],b=ded[i2+1],dt2=Math.max(1e-4,b.t-a.t);
+  const te2=Math.hypot(b.eye[0]-a.eye[0],b.eye[1]-a.eye[1],b.eye[2]-a.eye[2]);
+  const ta2=Math.hypot(b.aim[0]-a.aim[0],b.aim[1]-a.aim[1],b.aim[2]-a.aim[2]);
+  const n=Math.min(240,Math.ceil(Math.max(te2/(6.5*dt2),ta2/(6.5*dt2),1)));
+  const ease=!!a.tag&&!b.tag;
+  out.push(a);
+  for(let j=1;j<n;j++){const q=j/n;
+   const s2=ease?1-Math.pow(1-q,1.3):q;
+   out.push({t:a.t+dt2*q,tag:1,
+    eye:[a.eye[0]+(b.eye[0]-a.eye[0])*s2,a.eye[1]+(b.eye[1]-a.eye[1])*s2,a.eye[2]+(b.eye[2]-a.eye[2])*s2],
+    aim:[a.aim[0]+(b.aim[0]-a.aim[0])*s2,a.aim[1]+(b.aim[1]-a.aim[1])*s2,a.aim[2]+(b.aim[2]-a.aim[2])*s2]});}
+ }
+ out.push(ded.at(-1));
+ // Angular-rate relaxation: split any segment turning faster than ~.2 rad/s.
+ const bearing=k=>{const dx=k.eye[0]-k.aim[0],dy=k.eye[1]-k.aim[1],dz=k.eye[2]-k.aim[2];const l=Math.hypot(dx,dy,dz)||1;return[Math.atan2(dx,dz),Math.asin(dy/l),l];};
+ const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+ let guard=0;
+ for(let sweep=0;sweep<6;sweep++){
+  let changed=false;
+  const src=out.slice();out.length=0;
+  for(let i2=0;i2<src.length-1;i2++){
+   const a=src[i2],b=src[i2+1];out.push(a);
+   const dt2=Math.max(1e-4,b.t-a.t);
+   const ba=bearing(a),bb=bearing(b);
+   const rate=Math.max(Math.abs(wrap(bb[0]-ba[0])),Math.abs(bb[1]-ba[1]))/dt2;
+   if(rate>.2&&guard<4000&&dt2>.03){
+    const mid={t:(a.t+b.t)/2,tag:1,
+     eye:[(a.eye[0]+b.eye[0])/2,(a.eye[1]+b.eye[1])/2,(a.eye[2]+b.eye[2])/2],
+     aim:[(a.aim[0]+b.aim[0])/2,(a.aim[1]+b.aim[1])/2,(a.aim[2]+b.aim[2])/2]};
+    out.push(mid);changed=true;guard++;
+   }
+  }
+  out.push(src.at(-1));
+  if(!changed)break;
+ }
+ // View-ray clamp on the dense chain: no rendered view pierces a solid.
+ for(const k of out){
+  let bestT=1;
+  for(const c of COLLIDERS){const t=segHitT(k.eye,k.aim,c);if(t!==null&&t<bestT)bestT=t;}
+  if(bestT<1){const ray=[k.aim[0]-k.eye[0],k.aim[1]-k.eye[1],k.aim[2]-k.eye[2]];
+   const len=Math.hypot(...ray)||1;
+   const f=Math.max(.45,bestT*.94,Math.min(1,6/len));
+   k.aim=[k.eye[0]+ray[0]*f,k.eye[1]+ray[1]*f,k.eye[2]+ray[2]*f];}
+ }
+ const te=chainTangents(out,k=>k.eye),ta=chainTangents(out,k=>k.aim);
+ GLOBAL={keys:out,te,ta,runs,transfers,fullLs:transfers.map(tr=>tr.fullL)};
+ return runs;}
+let GLOBAL=null;
+export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs}:null;}
+export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].start)i++;return shots[i];}
+export function cameraPose(shot,t,_presets,runs){
+ const G=GLOBAL,ks=G.keys;
+ let i=0;while(i<ks.length-2&&t>=ks[i+1].t)i++;
+ const a=ks[i],b=ks[i+1],dt=Math.max(1e-4,b.t-a.t),clock=clamp((t-a.t)/dt);
+ const da=Math.hypot(a.eye[0]-a.aim[0],a.eye[1]-a.aim[1],a.eye[2]-a.aim[2]);
+ const db=Math.hypot(b.eye[0]-b.aim[0],b.eye[1]-b.aim[1],b.eye[2]-b.aim[2]);
+ const travel=Math.hypot(b.eye[0]-a.eye[0],b.eye[1]-a.eye[1],b.eye[2]-a.eye[2]);
+ let eye,aim;
+ if(da>4&&db>4&&(travel>5||Math.max(da/db,db/da)>=2.2)&&Number.isFinite(Math.log(db/da))){
+  aim=hermite3(a.aim,b.aim,G.ta[i],G.ta[i+1],dt,smooth(clock));
+  const d0=new T.Vector3(...a.eye).sub(new T.Vector3(...a.aim)).normalize();
+  const d1=new T.Vector3(...b.eye).sub(new T.Vector3(...b.aim)).normalize();
+  const u=opticalParameter(smooth(clock),Math.min(da,db),Math.max(da,db));
+  const rot=Math.acos(clamp(d0.dot(d1),-1,1));
+  const axis=new T.Vector3().crossVectors(d0,d1);
+  eye=hermite3(a.eye,b.eye,G.te[i],G.te[i+1],dt,smooth(clock));
+  if(axis.lengthSq()>1e-8&&rot>1e-4){
+   const aimV=new T.Vector3(...aim);
+   const dR=d0.clone().applyAxisAngle(axis.normalize(),rot*u);
+   const r0=da,r1=db,r=r0+(r1-r0)*u;
+   eye=aimV.clone().addScaledVector(dR,r).toArray();
+  }
+ }else{
+  eye=hermite3(a.eye,b.eye,G.te[i],G.te[i+1],dt,smooth(clock));
+  aim=hermite3(a.aim,b.aim,G.ta[i],G.ta[i+1],dt,smooth(clock));
+ }
+ const sway=(Math.sin(t*.7)+Math.sin(t*1.13))*.022;
+ eye=eye.map((v,j)=>v+(j===1?sway*.6:sway));
+ return{eye,aim,u:clamp((t-shot.start)/(shot.end-shot.start)),run:shot.run,focus:null,roll:0,move:shot.camera.move};}

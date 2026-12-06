@@ -1,0 +1,4881 @@
+{
+  "title": "Blood Falls: The Glacier That Bleeds",
+  "voiceId": "voice-23",
+  "voiceNote": "Same selected Arena voice and method as the established film pipeline. Native speed.",
+  "speed": 1,
+  "width": 1440,
+  "height": 2560,
+  "fps": 24,
+  "duration": 102.6660625,
+  "audio": "assets/narration.mp3",
+  "losslessMix": "assets/narration-master.flac",
+  "losslessMasterSha256": "c78c8179595c8d0bf26b1b32ee775f161bbb71259a88e23f236b4b22610eab05",
+  "takes": [
+    {
+      "file": "assets/voice/01-antarctica.wav",
+      "start": 0,
+      "duration": 20.596104166666667,
+      "sha256": "5f40460fb435474ca8dcf9561cf7f80cc0f2c4b90316b404a6d4a01a609c133e"
+    },
+    {
+      "file": "assets/voice/02-falls.wav",
+      "start": 20.816104166666666,
+      "duration": 20.212979166666667,
+      "sha256": "9e4f45c9d06be9699e9cc74cf2bd455415004ebe921651676d3ba0acf7158cab"
+    },
+    {
+      "file": "assets/voice/03-reservoir.wav",
+      "start": 41.24908333333333,
+      "duration": 31.3585625,
+      "sha256": "e8c9c4fa22df77f929ed00b2c6f2ded87ccce41cd9bfc9c3768e84ff02d22fef"
+    },
+    {
+      "file": "assets/voice/04-red.wav",
+      "start": 72.82764583333334,
+      "duration": 29.338416666666667,
+      "sha256": "5343f5ba7eddfec95726736cedc3c98f4fd87185425d9121a746376a1055343e"
+    }
+  ],
+  "phrases": [
+    {
+      "start": 0.15,
+      "end": 3.46,
+      "scene": "aerial",
+      "text": "Deep in Antarctica, there's a glacier that bleeds.",
+      "wordStart": 0,
+      "wordEnd": 8
+    },
+    {
+      "start": 3.82,
+      "end": 5.98,
+      "scene": "aerial",
+      "text": "Not with lava, and not with algae\u2026",
+      "wordStart": 8,
+      "wordEnd": 15
+    },
+    {
+      "start": 6.33,
+      "end": 10.56,
+      "scene": "aerial",
+      "text": "but with water that has been locked inside the ice for two million years.",
+      "wordStart": 15,
+      "wordEnd": 29
+    },
+    {
+      "start": 10.94,
+      "end": 15.55,
+      "scene": "glacier",
+      "text": "This is Taylor Glacier, in Antarctica's McMurdo Dry Valleys.",
+      "wordStart": 29,
+      "wordEnd": 38
+    },
+    {
+      "start": 15.93,
+      "end": 18.94,
+      "scene": "glacier",
+      "text": "And pouring from its snout is one of its strangest sights\u2026",
+      "wordStart": 38,
+      "wordEnd": 49
+    },
+    {
+      "start": 19.27,
+      "end": 20.4,
+      "scene": "falls",
+      "text": "Blood Falls.",
+      "wordStart": 49,
+      "wordEnd": 51
+    },
+    {
+      "start": 20.9561,
+      "end": 25.8361,
+      "scene": "falls",
+      "text": "In nineteen eleven, the geologist Griffith Taylor spotted a red stain seeping from the ice,",
+      "wordStart": 51,
+      "wordEnd": 66
+    },
+    {
+      "start": 25.9961,
+      "end": 27.9461,
+      "scene": "falls",
+      "text": "and everyone assumed it was red algae.",
+      "wordStart": 66,
+      "wordEnd": 73
+    },
+    {
+      "start": 28.3761,
+      "end": 31.4561,
+      "scene": "lake",
+      "text": "It isn't. The water actually flows out clear\u2026",
+      "wordStart": 73,
+      "wordEnd": 81
+    },
+    {
+      "start": 31.6761,
+      "end": 34.3861,
+      "scene": "falls",
+      "text": "and turns blood-red the instant it touches air.",
+      "wordStart": 81,
+      "wordEnd": 89
+    },
+    {
+      "start": 34.7561,
+      "end": 38.3861,
+      "scene": "camp",
+      "text": "Today, a small field camp sits on the frozen lake,",
+      "wordStart": 89,
+      "wordEnd": 99
+    },
+    {
+      "start": 38.6961,
+      "end": 40.8261,
+      "scene": "camp",
+      "text": "measuring every pulse of the falls.",
+      "wordStart": 99,
+      "wordEnd": 105
+    },
+    {
+      "start": 41.3491,
+      "end": 42.7891,
+      "scene": "sub",
+      "text": "So where does the water come from?",
+      "wordStart": 105,
+      "wordEnd": 112
+    },
+    {
+      "start": 43.3791,
+      "end": 49.6291,
+      "scene": "sub",
+      "text": "Buried four hundred meters beneath the glacier, three kilometers upstream, hides an ancient reservoir.",
+      "wordStart": 112,
+      "wordEnd": 126
+    },
+    {
+      "start": 49.9291,
+      "end": 52.8491,
+      "scene": "sub",
+      "text": "It's seawater trapped about five million years ago,",
+      "wordStart": 126,
+      "wordEnd": 134
+    },
+    {
+      "start": 53.0991,
+      "end": 56.9491,
+      "scene": "sub",
+      "text": "frozen and concentrated into some of the saltiest water on Earth.",
+      "wordStart": 134,
+      "wordEnd": 145
+    },
+    {
+      "start": 57.2691,
+      "end": 60.5091,
+      "scene": "sub",
+      "text": "So salty that it stays liquid at minus seven degrees\u2026",
+      "wordStart": 145,
+      "wordEnd": 155
+    },
+    {
+      "start": 61.0091,
+      "end": 64.9691,
+      "scene": "sub",
+      "text": "and the heat released while it freezes keeps its channel open through the ice.",
+      "wordStart": 155,
+      "wordEnd": 169
+    },
+    {
+      "start": 65.2691,
+      "end": 69.5391,
+      "scene": "sub",
+      "text": "Pressure builds for years, until the brine punches through cracks\u2026",
+      "wordStart": 169,
+      "wordEnd": 179
+    },
+    {
+      "start": 69.8191,
+      "end": 72.3891,
+      "scene": "lake",
+      "text": "and pulses out in slow red waves.",
+      "wordStart": 179,
+      "wordEnd": 186
+    },
+    {
+      "start": 72.9076,
+      "end": 74.9676,
+      "scene": "micro",
+      "text": "And here's the deepest secret of all.",
+      "wordStart": 186,
+      "wordEnd": 193
+    },
+    {
+      "start": 75.2776,
+      "end": 79.9076,
+      "scene": "micro",
+      "text": "In that dark, oxygen-free brine live microbes that have never seen the sun,",
+      "wordStart": 193,
+      "wordEnd": 206
+    },
+    {
+      "start": 80.1376,
+      "end": 82.6276,
+      "scene": "micro",
+      "text": "surviving by cycling sulfur and iron.",
+      "wordStart": 206,
+      "wordEnd": 212
+    },
+    {
+      "start": 82.9876,
+      "end": 85.3976,
+      "scene": "falls",
+      "text": "That's why the water is loaded with iron.",
+      "wordStart": 212,
+      "wordEnd": 220
+    },
+    {
+      "start": 85.7476,
+      "end": 89.3676,
+      "scene": "falls",
+      "text": "The moment it meets oxygen, the iron instantly rusts\u2026",
+      "wordStart": 220,
+      "wordEnd": 229
+    },
+    {
+      "start": 89.7276,
+      "end": 93.5176,
+      "scene": "falls",
+      "text": "forming tiny red nanospheres, not ordinary rust.",
+      "wordStart": 229,
+      "wordEnd": 236
+    },
+    {
+      "start": 93.8076,
+      "end": 95.7976,
+      "scene": "aerial",
+      "text": "So the next time you see Blood Falls\u2026",
+      "wordStart": 236,
+      "wordEnd": 244
+    },
+    {
+      "start": 96.1076,
+      "end": 101.9376,
+      "scene": "aerial",
+      "text": "remember: it's a two-million-year-old message, rising from a hidden sea beneath the ice.",
+      "wordStart": 244,
+      "wordEnd": 257
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.15,
+      "end": 1.36,
+      "text": "Deep in Antarctica,",
+      "words": [
+        {
+          "text": "Deep",
+          "start": 0.15,
+          "end": 0.42
+        },
+        {
+          "text": "in",
+          "start": 0.42,
+          "end": 0.55
+        },
+        {
+          "text": "Antarctica,",
+          "start": 0.55,
+          "end": 1.27
+        }
+      ]
+    },
+    {
+      "start": 1.64,
+      "end": 2.55,
+      "text": "there's a glacier",
+      "words": [
+        {
+          "text": "there's",
+          "start": 1.64,
+          "end": 1.85
+        },
+        {
+          "text": "a",
+          "start": 1.85,
+          "end": 1.89
+        },
+        {
+          "text": "glacier",
+          "start": 1.89,
+          "end": 2.46
+        }
+      ]
+    },
+    {
+      "start": 2.67,
+      "end": 3.55,
+      "text": "that bleeds.",
+      "words": [
+        {
+          "text": "that",
+          "start": 2.67,
+          "end": 2.82
+        },
+        {
+          "text": "bleeds.",
+          "start": 2.82,
+          "end": 3.46
+        }
+      ]
+    },
+    {
+      "start": 3.82,
+      "end": 4.83,
+      "text": "Not with lava,",
+      "words": [
+        {
+          "text": "Not",
+          "start": 3.82,
+          "end": 4.07
+        },
+        {
+          "text": "with",
+          "start": 4.07,
+          "end": 4.22
+        },
+        {
+          "text": "lava,",
+          "start": 4.22,
+          "end": 4.74
+        }
+      ]
+    },
+    {
+      "start": 4.98,
+      "end": 5.39,
+      "text": "and not",
+      "words": [
+        {
+          "text": "and",
+          "start": 4.98,
+          "end": 5.16
+        },
+        {
+          "text": "not",
+          "start": 5.16,
+          "end": 5.39
+        }
+      ]
+    },
+    {
+      "start": 5.39,
+      "end": 6.07,
+      "text": "with algae\u2026",
+      "words": [
+        {
+          "text": "with",
+          "start": 5.39,
+          "end": 5.53
+        },
+        {
+          "text": "algae\u2026",
+          "start": 5.53,
+          "end": 5.98
+        }
+      ]
+    },
+    {
+      "start": 6.33,
+      "end": 7.25,
+      "text": "but with water",
+      "words": [
+        {
+          "text": "but",
+          "start": 6.33,
+          "end": 6.49
+        },
+        {
+          "text": "with",
+          "start": 6.49,
+          "end": 6.66
+        },
+        {
+          "text": "water",
+          "start": 6.66,
+          "end": 7.16
+        }
+      ]
+    },
+    {
+      "start": 7.43,
+      "end": 7.85,
+      "text": "that has been",
+      "words": [
+        {
+          "text": "that",
+          "start": 7.43,
+          "end": 7.55
+        },
+        {
+          "text": "has",
+          "start": 7.55,
+          "end": 7.67
+        },
+        {
+          "text": "been",
+          "start": 7.67,
+          "end": 7.85
+        }
+      ]
+    },
+    {
+      "start": 7.85,
+      "end": 8.7,
+      "text": "locked inside the",
+      "words": [
+        {
+          "text": "locked",
+          "start": 7.85,
+          "end": 8.16
+        },
+        {
+          "text": "inside",
+          "start": 8.16,
+          "end": 8.56
+        },
+        {
+          "text": "the",
+          "start": 8.56,
+          "end": 8.7
+        }
+      ]
+    },
+    {
+      "start": 8.7,
+      "end": 9.53,
+      "text": "ice for two",
+      "words": [
+        {
+          "text": "ice",
+          "start": 8.7,
+          "end": 9.01
+        },
+        {
+          "text": "for",
+          "start": 9.01,
+          "end": 9.15
+        },
+        {
+          "text": "two",
+          "start": 9.15,
+          "end": 9.53
+        }
+      ]
+    },
+    {
+      "start": 9.53,
+      "end": 10.65,
+      "text": "million years.",
+      "words": [
+        {
+          "text": "million",
+          "start": 9.53,
+          "end": 9.97
+        },
+        {
+          "text": "years.",
+          "start": 9.97,
+          "end": 10.56
+        }
+      ]
+    },
+    {
+      "start": 10.94,
+      "end": 11.57,
+      "text": "This is",
+      "words": [
+        {
+          "text": "This",
+          "start": 10.94,
+          "end": 11.32
+        },
+        {
+          "text": "is",
+          "start": 11.32,
+          "end": 11.57
+        }
+      ]
+    },
+    {
+      "start": 11.57,
+      "end": 12.65,
+      "text": "Taylor Glacier,",
+      "words": [
+        {
+          "text": "Taylor",
+          "start": 11.57,
+          "end": 11.9
+        },
+        {
+          "text": "Glacier,",
+          "start": 11.9,
+          "end": 12.56
+        }
+      ]
+    },
+    {
+      "start": 12.95,
+      "end": 13.86,
+      "text": "in Antarctica's",
+      "words": [
+        {
+          "text": "in",
+          "start": 12.95,
+          "end": 13.09
+        },
+        {
+          "text": "Antarctica's",
+          "start": 13.09,
+          "end": 13.86
+        }
+      ]
+    },
+    {
+      "start": 13.86,
+      "end": 15.64,
+      "text": "McMurdo Dry Valleys.",
+      "words": [
+        {
+          "text": "McMurdo",
+          "start": 13.86,
+          "end": 14.53
+        },
+        {
+          "text": "Dry",
+          "start": 14.53,
+          "end": 14.9
+        },
+        {
+          "text": "Valleys.",
+          "start": 14.9,
+          "end": 15.55
+        }
+      ]
+    },
+    {
+      "start": 15.93,
+      "end": 16.66,
+      "text": "And pouring from",
+      "words": [
+        {
+          "text": "And",
+          "start": 15.93,
+          "end": 16.12
+        },
+        {
+          "text": "pouring",
+          "start": 16.12,
+          "end": 16.49
+        },
+        {
+          "text": "from",
+          "start": 16.49,
+          "end": 16.66
+        }
+      ]
+    },
+    {
+      "start": 16.66,
+      "end": 17.33,
+      "text": "its snout is",
+      "words": [
+        {
+          "text": "its",
+          "start": 16.66,
+          "end": 16.82
+        },
+        {
+          "text": "snout",
+          "start": 16.82,
+          "end": 17.19
+        },
+        {
+          "text": "is",
+          "start": 17.19,
+          "end": 17.33
+        }
+      ]
+    },
+    {
+      "start": 17.33,
+      "end": 17.72,
+      "text": "one of its",
+      "words": [
+        {
+          "text": "one",
+          "start": 17.33,
+          "end": 17.47
+        },
+        {
+          "text": "of",
+          "start": 17.47,
+          "end": 17.55
+        },
+        {
+          "text": "its",
+          "start": 17.55,
+          "end": 17.72
+        }
+      ]
+    },
+    {
+      "start": 17.72,
+      "end": 19.03,
+      "text": "strangest sights\u2026",
+      "words": [
+        {
+          "text": "strangest",
+          "start": 17.72,
+          "end": 18.32
+        },
+        {
+          "text": "sights\u2026",
+          "start": 18.32,
+          "end": 18.94
+        }
+      ]
+    },
+    {
+      "start": 19.27,
+      "end": 20.49,
+      "text": "Blood Falls.",
+      "words": [
+        {
+          "text": "Blood",
+          "start": 19.27,
+          "end": 19.68
+        },
+        {
+          "text": "Falls.",
+          "start": 19.68,
+          "end": 20.4
+        }
+      ]
+    },
+    {
+      "start": 20.9561,
+      "end": 21.9261,
+      "text": "In nineteen eleven,",
+      "words": [
+        {
+          "text": "In",
+          "start": 20.9561,
+          "end": 21.0761
+        },
+        {
+          "text": "nineteen",
+          "start": 21.0761,
+          "end": 21.4861
+        },
+        {
+          "text": "eleven,",
+          "start": 21.4861,
+          "end": 21.9261
+        }
+      ]
+    },
+    {
+      "start": 21.9261,
+      "end": 22.6861,
+      "text": "the geologist",
+      "words": [
+        {
+          "text": "the",
+          "start": 21.9261,
+          "end": 22.0161
+        },
+        {
+          "text": "geologist",
+          "start": 22.0161,
+          "end": 22.6861
+        }
+      ]
+    },
+    {
+      "start": 22.6861,
+      "end": 23.4561,
+      "text": "Griffith Taylor",
+      "words": [
+        {
+          "text": "Griffith",
+          "start": 22.6861,
+          "end": 23.0761
+        },
+        {
+          "text": "Taylor",
+          "start": 23.0761,
+          "end": 23.4561
+        }
+      ]
+    },
+    {
+      "start": 23.4561,
+      "end": 24.2161,
+      "text": "spotted a red",
+      "words": [
+        {
+          "text": "spotted",
+          "start": 23.4561,
+          "end": 23.8761
+        },
+        {
+          "text": "a",
+          "start": 23.8761,
+          "end": 23.9161
+        },
+        {
+          "text": "red",
+          "start": 23.9161,
+          "end": 24.2161
+        }
+      ]
+    },
+    {
+      "start": 24.2161,
+      "end": 25.1361,
+      "text": "stain seeping",
+      "words": [
+        {
+          "text": "stain",
+          "start": 24.2161,
+          "end": 24.6461
+        },
+        {
+          "text": "seeping",
+          "start": 24.6461,
+          "end": 25.1361
+        }
+      ]
+    },
+    {
+      "start": 25.1361,
+      "end": 25.9261,
+      "text": "from the ice,",
+      "words": [
+        {
+          "text": "from",
+          "start": 25.1361,
+          "end": 25.3361
+        },
+        {
+          "text": "the",
+          "start": 25.3361,
+          "end": 25.4561
+        },
+        {
+          "text": "ice,",
+          "start": 25.4561,
+          "end": 25.8361
+        }
+      ]
+    },
+    {
+      "start": 25.9961,
+      "end": 26.5561,
+      "text": "and everyone",
+      "words": [
+        {
+          "text": "and",
+          "start": 25.9961,
+          "end": 26.1961
+        },
+        {
+          "text": "everyone",
+          "start": 26.1961,
+          "end": 26.5561
+        }
+      ]
+    },
+    {
+      "start": 26.5561,
+      "end": 27.2061,
+      "text": "assumed it was",
+      "words": [
+        {
+          "text": "assumed",
+          "start": 26.5561,
+          "end": 26.9661
+        },
+        {
+          "text": "it",
+          "start": 26.9661,
+          "end": 27.0361
+        },
+        {
+          "text": "was",
+          "start": 27.0361,
+          "end": 27.2061
+        }
+      ]
+    },
+    {
+      "start": 27.2061,
+      "end": 28.0361,
+      "text": "red algae.",
+      "words": [
+        {
+          "text": "red",
+          "start": 27.2061,
+          "end": 27.4461
+        },
+        {
+          "text": "algae.",
+          "start": 27.4461,
+          "end": 27.9461
+        }
+      ]
+    },
+    {
+      "start": 28.3761,
+      "end": 28.9961,
+      "text": "It isn't.",
+      "words": [
+        {
+          "text": "It",
+          "start": 28.3761,
+          "end": 28.4761
+        },
+        {
+          "text": "isn't.",
+          "start": 28.4761,
+          "end": 28.9061
+        }
+      ]
+    },
+    {
+      "start": 29.2561,
+      "end": 29.8961,
+      "text": "The water",
+      "words": [
+        {
+          "text": "The",
+          "start": 29.2561,
+          "end": 29.3361
+        },
+        {
+          "text": "water",
+          "start": 29.3361,
+          "end": 29.8061
+        }
+      ]
+    },
+    {
+      "start": 29.9961,
+      "end": 30.7761,
+      "text": "actually flows",
+      "words": [
+        {
+          "text": "actually",
+          "start": 29.9961,
+          "end": 30.3861
+        },
+        {
+          "text": "flows",
+          "start": 30.3861,
+          "end": 30.7761
+        }
+      ]
+    },
+    {
+      "start": 30.7761,
+      "end": 31.5461,
+      "text": "out clear\u2026",
+      "words": [
+        {
+          "text": "out",
+          "start": 30.7761,
+          "end": 30.9861
+        },
+        {
+          "text": "clear\u2026",
+          "start": 30.9861,
+          "end": 31.4561
+        }
+      ]
+    },
+    {
+      "start": 31.6761,
+      "end": 32.2561,
+      "text": "and turns",
+      "words": [
+        {
+          "text": "and",
+          "start": 31.6761,
+          "end": 31.8961
+        },
+        {
+          "text": "turns",
+          "start": 31.8961,
+          "end": 32.2561
+        }
+      ]
+    },
+    {
+      "start": 32.2561,
+      "end": 33.1161,
+      "text": "blood-red the",
+      "words": [
+        {
+          "text": "blood-red",
+          "start": 32.2561,
+          "end": 32.9561
+        },
+        {
+          "text": "the",
+          "start": 32.9561,
+          "end": 33.1161
+        }
+      ]
+    },
+    {
+      "start": 33.1161,
+      "end": 33.7261,
+      "text": "instant it",
+      "words": [
+        {
+          "text": "instant",
+          "start": 33.1161,
+          "end": 33.6361
+        },
+        {
+          "text": "it",
+          "start": 33.6361,
+          "end": 33.7261
+        }
+      ]
+    },
+    {
+      "start": 33.7261,
+      "end": 34.4761,
+      "text": "touches air.",
+      "words": [
+        {
+          "text": "touches",
+          "start": 33.7261,
+          "end": 34.1261
+        },
+        {
+          "text": "air.",
+          "start": 34.1261,
+          "end": 34.3861
+        }
+      ]
+    },
+    {
+      "start": 34.7561,
+      "end": 35.5161,
+      "text": "Today, a",
+      "words": [
+        {
+          "text": "Today,",
+          "start": 34.7561,
+          "end": 35.2361
+        },
+        {
+          "text": "a",
+          "start": 35.4261,
+          "end": 35.5161
+        }
+      ]
+    },
+    {
+      "start": 35.5161,
+      "end": 36.7861,
+      "text": "small field camp",
+      "words": [
+        {
+          "text": "small",
+          "start": 35.5161,
+          "end": 35.9661
+        },
+        {
+          "text": "field",
+          "start": 35.9661,
+          "end": 36.2961
+        },
+        {
+          "text": "camp",
+          "start": 36.2961,
+          "end": 36.6961
+        }
+      ]
+    },
+    {
+      "start": 36.9561,
+      "end": 37.5461,
+      "text": "sits on the",
+      "words": [
+        {
+          "text": "sits",
+          "start": 36.9561,
+          "end": 37.3661
+        },
+        {
+          "text": "on",
+          "start": 37.3661,
+          "end": 37.4861
+        },
+        {
+          "text": "the",
+          "start": 37.4861,
+          "end": 37.5461
+        }
+      ]
+    },
+    {
+      "start": 37.5461,
+      "end": 38.4761,
+      "text": "frozen lake,",
+      "words": [
+        {
+          "text": "frozen",
+          "start": 37.5461,
+          "end": 37.9961
+        },
+        {
+          "text": "lake,",
+          "start": 37.9961,
+          "end": 38.3861
+        }
+      ]
+    },
+    {
+      "start": 38.6961,
+      "end": 39.5861,
+      "text": "measuring every",
+      "words": [
+        {
+          "text": "measuring",
+          "start": 38.6961,
+          "end": 39.2261
+        },
+        {
+          "text": "every",
+          "start": 39.2261,
+          "end": 39.5861
+        }
+      ]
+    },
+    {
+      "start": 39.5861,
+      "end": 40.1661,
+      "text": "pulse of",
+      "words": [
+        {
+          "text": "pulse",
+          "start": 39.5861,
+          "end": 40.0461
+        },
+        {
+          "text": "of",
+          "start": 40.0461,
+          "end": 40.1661
+        }
+      ]
+    },
+    {
+      "start": 40.1661,
+      "end": 40.9161,
+      "text": "the falls.",
+      "words": [
+        {
+          "text": "the",
+          "start": 40.1661,
+          "end": 40.2261
+        },
+        {
+          "text": "falls.",
+          "start": 40.2261,
+          "end": 40.8261
+        }
+      ]
+    },
+    {
+      "start": 41.3491,
+      "end": 41.7191,
+      "text": "So where",
+      "words": [
+        {
+          "text": "So",
+          "start": 41.3491,
+          "end": 41.5391
+        },
+        {
+          "text": "where",
+          "start": 41.5391,
+          "end": 41.7191
+        }
+      ]
+    },
+    {
+      "start": 41.7191,
+      "end": 42.2691,
+      "text": "does the water",
+      "words": [
+        {
+          "text": "does",
+          "start": 41.7191,
+          "end": 41.8691
+        },
+        {
+          "text": "the",
+          "start": 41.8691,
+          "end": 41.9391
+        },
+        {
+          "text": "water",
+          "start": 41.9391,
+          "end": 42.2691
+        }
+      ]
+    },
+    {
+      "start": 42.2691,
+      "end": 42.8791,
+      "text": "come from?",
+      "words": [
+        {
+          "text": "come",
+          "start": 42.2691,
+          "end": 42.4991
+        },
+        {
+          "text": "from?",
+          "start": 42.4991,
+          "end": 42.7891
+        }
+      ]
+    },
+    {
+      "start": 43.3791,
+      "end": 44.0891,
+      "text": "Buried four",
+      "words": [
+        {
+          "text": "Buried",
+          "start": 43.3791,
+          "end": 43.7091
+        },
+        {
+          "text": "four",
+          "start": 43.7091,
+          "end": 44.0891
+        }
+      ]
+    },
+    {
+      "start": 44.0891,
+      "end": 44.9791,
+      "text": "hundred meters",
+      "words": [
+        {
+          "text": "hundred",
+          "start": 44.0891,
+          "end": 44.4691
+        },
+        {
+          "text": "meters",
+          "start": 44.4691,
+          "end": 44.9791
+        }
+      ]
+    },
+    {
+      "start": 44.9791,
+      "end": 45.9991,
+      "text": "beneath the glacier,",
+      "words": [
+        {
+          "text": "beneath",
+          "start": 44.9791,
+          "end": 45.2791
+        },
+        {
+          "text": "the",
+          "start": 45.2791,
+          "end": 45.3591
+        },
+        {
+          "text": "glacier,",
+          "start": 45.3591,
+          "end": 45.9091
+        }
+      ]
+    },
+    {
+      "start": 46.2391,
+      "end": 47.7591,
+      "text": "three kilometers upstream,",
+      "words": [
+        {
+          "text": "three",
+          "start": 46.2391,
+          "end": 46.5491
+        },
+        {
+          "text": "kilometers",
+          "start": 46.5491,
+          "end": 47.0791
+        },
+        {
+          "text": "upstream,",
+          "start": 47.0791,
+          "end": 47.6691
+        }
+      ]
+    },
+    {
+      "start": 48.0591,
+      "end": 48.6091,
+      "text": "hides an",
+      "words": [
+        {
+          "text": "hides",
+          "start": 48.0591,
+          "end": 48.4391
+        },
+        {
+          "text": "an",
+          "start": 48.4391,
+          "end": 48.6091
+        }
+      ]
+    },
+    {
+      "start": 48.6091,
+      "end": 49.7191,
+      "text": "ancient reservoir.",
+      "words": [
+        {
+          "text": "ancient",
+          "start": 48.6091,
+          "end": 49.0591
+        },
+        {
+          "text": "reservoir.",
+          "start": 49.0591,
+          "end": 49.6291
+        }
+      ]
+    },
+    {
+      "start": 49.9291,
+      "end": 50.7591,
+      "text": "It's seawater",
+      "words": [
+        {
+          "text": "It's",
+          "start": 49.9291,
+          "end": 50.2391
+        },
+        {
+          "text": "seawater",
+          "start": 50.2391,
+          "end": 50.7591
+        }
+      ]
+    },
+    {
+      "start": 50.7591,
+      "end": 51.4091,
+      "text": "trapped about",
+      "words": [
+        {
+          "text": "trapped",
+          "start": 50.7591,
+          "end": 51.1691
+        },
+        {
+          "text": "about",
+          "start": 51.1691,
+          "end": 51.4091
+        }
+      ]
+    },
+    {
+      "start": 51.4091,
+      "end": 52.2291,
+      "text": "five million",
+      "words": [
+        {
+          "text": "five",
+          "start": 51.4091,
+          "end": 51.8291
+        },
+        {
+          "text": "million",
+          "start": 51.8291,
+          "end": 52.2291
+        }
+      ]
+    },
+    {
+      "start": 52.2291,
+      "end": 52.9391,
+      "text": "years ago,",
+      "words": [
+        {
+          "text": "years",
+          "start": 52.2291,
+          "end": 52.5191
+        },
+        {
+          "text": "ago,",
+          "start": 52.5191,
+          "end": 52.8491
+        }
+      ]
+    },
+    {
+      "start": 53.0991,
+      "end": 53.7591,
+      "text": "frozen and",
+      "words": [
+        {
+          "text": "frozen",
+          "start": 53.0991,
+          "end": 53.6191
+        },
+        {
+          "text": "and",
+          "start": 53.6191,
+          "end": 53.7591
+        }
+      ]
+    },
+    {
+      "start": 53.7591,
+      "end": 55.1291,
+      "text": "concentrated into some",
+      "words": [
+        {
+          "text": "concentrated",
+          "start": 53.7591,
+          "end": 54.6991
+        },
+        {
+          "text": "into",
+          "start": 54.6991,
+          "end": 54.9091
+        },
+        {
+          "text": "some",
+          "start": 54.9091,
+          "end": 55.1291
+        }
+      ]
+    },
+    {
+      "start": 55.1291,
+      "end": 55.9791,
+      "text": "of the saltiest",
+      "words": [
+        {
+          "text": "of",
+          "start": 55.1291,
+          "end": 55.2191
+        },
+        {
+          "text": "the",
+          "start": 55.2191,
+          "end": 55.3091
+        },
+        {
+          "text": "saltiest",
+          "start": 55.3091,
+          "end": 55.9791
+        }
+      ]
+    },
+    {
+      "start": 55.9791,
+      "end": 57.0391,
+      "text": "water on Earth.",
+      "words": [
+        {
+          "text": "water",
+          "start": 55.9791,
+          "end": 56.3791
+        },
+        {
+          "text": "on",
+          "start": 56.3791,
+          "end": 56.5491
+        },
+        {
+          "text": "Earth.",
+          "start": 56.5491,
+          "end": 56.9491
+        }
+      ]
+    },
+    {
+      "start": 57.2691,
+      "end": 58.0691,
+      "text": "So salty",
+      "words": [
+        {
+          "text": "So",
+          "start": 57.2691,
+          "end": 57.5791
+        },
+        {
+          "text": "salty",
+          "start": 57.5791,
+          "end": 58.0691
+        }
+      ]
+    },
+    {
+      "start": 58.0691,
+      "end": 58.6491,
+      "text": "that it stays",
+      "words": [
+        {
+          "text": "that",
+          "start": 58.0691,
+          "end": 58.1891
+        },
+        {
+          "text": "it",
+          "start": 58.1891,
+          "end": 58.2891
+        },
+        {
+          "text": "stays",
+          "start": 58.2891,
+          "end": 58.6491
+        }
+      ]
+    },
+    {
+      "start": 58.6491,
+      "end": 59.6191,
+      "text": "liquid at minus",
+      "words": [
+        {
+          "text": "liquid",
+          "start": 58.6491,
+          "end": 59.0591
+        },
+        {
+          "text": "at",
+          "start": 59.0591,
+          "end": 59.1691
+        },
+        {
+          "text": "minus",
+          "start": 59.1691,
+          "end": 59.6191
+        }
+      ]
+    },
+    {
+      "start": 59.6191,
+      "end": 60.5991,
+      "text": "seven degrees\u2026",
+      "words": [
+        {
+          "text": "seven",
+          "start": 59.6191,
+          "end": 59.9791
+        },
+        {
+          "text": "degrees\u2026",
+          "start": 59.9791,
+          "end": 60.5091
+        }
+      ]
+    },
+    {
+      "start": 61.0091,
+      "end": 61.2191,
+      "text": "and the",
+      "words": [
+        {
+          "text": "and",
+          "start": 61.0091,
+          "end": 61.1591
+        },
+        {
+          "text": "the",
+          "start": 61.1591,
+          "end": 61.2191
+        }
+      ]
+    },
+    {
+      "start": 61.2191,
+      "end": 61.9191,
+      "text": "heat released",
+      "words": [
+        {
+          "text": "heat",
+          "start": 61.2191,
+          "end": 61.5091
+        },
+        {
+          "text": "released",
+          "start": 61.5091,
+          "end": 61.9191
+        }
+      ]
+    },
+    {
+      "start": 61.9191,
+      "end": 62.7591,
+      "text": "while it freezes",
+      "words": [
+        {
+          "text": "while",
+          "start": 61.9191,
+          "end": 62.0791
+        },
+        {
+          "text": "it",
+          "start": 62.0791,
+          "end": 62.1691
+        },
+        {
+          "text": "freezes",
+          "start": 62.1691,
+          "end": 62.6691
+        }
+      ]
+    },
+    {
+      "start": 62.8691,
+      "end": 63.3691,
+      "text": "keeps its",
+      "words": [
+        {
+          "text": "keeps",
+          "start": 62.8691,
+          "end": 63.1791
+        },
+        {
+          "text": "its",
+          "start": 63.1791,
+          "end": 63.3691
+        }
+      ]
+    },
+    {
+      "start": 63.3691,
+      "end": 64.1991,
+      "text": "channel open",
+      "words": [
+        {
+          "text": "channel",
+          "start": 63.3691,
+          "end": 63.7991
+        },
+        {
+          "text": "open",
+          "start": 63.7991,
+          "end": 64.1991
+        }
+      ]
+    },
+    {
+      "start": 64.1991,
+      "end": 65.0591,
+      "text": "through the ice.",
+      "words": [
+        {
+          "text": "through",
+          "start": 64.1991,
+          "end": 64.4291
+        },
+        {
+          "text": "the",
+          "start": 64.4291,
+          "end": 64.5691
+        },
+        {
+          "text": "ice.",
+          "start": 64.5691,
+          "end": 64.9691
+        }
+      ]
+    },
+    {
+      "start": 65.2691,
+      "end": 66.1791,
+      "text": "Pressure builds",
+      "words": [
+        {
+          "text": "Pressure",
+          "start": 65.2691,
+          "end": 65.7191
+        },
+        {
+          "text": "builds",
+          "start": 65.7191,
+          "end": 66.1791
+        }
+      ]
+    },
+    {
+      "start": 66.1791,
+      "end": 67.0391,
+      "text": "for years,",
+      "words": [
+        {
+          "text": "for",
+          "start": 66.1791,
+          "end": 66.2891
+        },
+        {
+          "text": "years,",
+          "start": 66.2891,
+          "end": 66.9491
+        }
+      ]
+    },
+    {
+      "start": 67.2891,
+      "end": 68.1991,
+      "text": "until the brine",
+      "words": [
+        {
+          "text": "until",
+          "start": 67.2891,
+          "end": 67.5991
+        },
+        {
+          "text": "the",
+          "start": 67.5991,
+          "end": 67.6891
+        },
+        {
+          "text": "brine",
+          "start": 67.6891,
+          "end": 68.1991
+        }
+      ]
+    },
+    {
+      "start": 68.1991,
+      "end": 69.6291,
+      "text": "punches through cracks\u2026",
+      "words": [
+        {
+          "text": "punches",
+          "start": 68.1991,
+          "end": 68.7091
+        },
+        {
+          "text": "through",
+          "start": 68.7091,
+          "end": 68.9591
+        },
+        {
+          "text": "cracks\u2026",
+          "start": 68.9591,
+          "end": 69.5391
+        }
+      ]
+    },
+    {
+      "start": 69.8191,
+      "end": 70.6391,
+      "text": "and pulses",
+      "words": [
+        {
+          "text": "and",
+          "start": 69.8191,
+          "end": 70.0091
+        },
+        {
+          "text": "pulses",
+          "start": 70.0091,
+          "end": 70.6391
+        }
+      ]
+    },
+    {
+      "start": 70.6391,
+      "end": 71.5091,
+      "text": "out in slow",
+      "words": [
+        {
+          "text": "out",
+          "start": 70.6391,
+          "end": 70.9091
+        },
+        {
+          "text": "in",
+          "start": 70.9091,
+          "end": 71.0191
+        },
+        {
+          "text": "slow",
+          "start": 71.0191,
+          "end": 71.5091
+        }
+      ]
+    },
+    {
+      "start": 71.5091,
+      "end": 72.4791,
+      "text": "red waves.",
+      "words": [
+        {
+          "text": "red",
+          "start": 71.5091,
+          "end": 71.7591
+        },
+        {
+          "text": "waves.",
+          "start": 71.7591,
+          "end": 72.3891
+        }
+      ]
+    },
+    {
+      "start": 72.9076,
+      "end": 73.4176,
+      "text": "And here's",
+      "words": [
+        {
+          "text": "And",
+          "start": 72.9076,
+          "end": 73.0476
+        },
+        {
+          "text": "here's",
+          "start": 73.0476,
+          "end": 73.4176
+        }
+      ]
+    },
+    {
+      "start": 73.4176,
+      "end": 74.0476,
+      "text": "the deepest",
+      "words": [
+        {
+          "text": "the",
+          "start": 73.4176,
+          "end": 73.5276
+        },
+        {
+          "text": "deepest",
+          "start": 73.5276,
+          "end": 74.0476
+        }
+      ]
+    },
+    {
+      "start": 74.0476,
+      "end": 75.0576,
+      "text": "secret of all.",
+      "words": [
+        {
+          "text": "secret",
+          "start": 74.0476,
+          "end": 74.4576
+        },
+        {
+          "text": "of",
+          "start": 74.4576,
+          "end": 74.5876
+        },
+        {
+          "text": "all.",
+          "start": 74.5876,
+          "end": 74.9676
+        }
+      ]
+    },
+    {
+      "start": 75.2776,
+      "end": 76.2376,
+      "text": "In that dark,",
+      "words": [
+        {
+          "text": "In",
+          "start": 75.2776,
+          "end": 75.4176
+        },
+        {
+          "text": "that",
+          "start": 75.4176,
+          "end": 75.6376
+        },
+        {
+          "text": "dark,",
+          "start": 75.6376,
+          "end": 76.1476
+        }
+      ]
+    },
+    {
+      "start": 76.3376,
+      "end": 77.6976,
+      "text": "oxygen-free brine",
+      "words": [
+        {
+          "text": "oxygen-free",
+          "start": 76.3376,
+          "end": 77.1376
+        },
+        {
+          "text": "brine",
+          "start": 77.1376,
+          "end": 77.6976
+        }
+      ]
+    },
+    {
+      "start": 77.6976,
+      "end": 78.6976,
+      "text": "live microbes",
+      "words": [
+        {
+          "text": "live",
+          "start": 77.6976,
+          "end": 78.0476
+        },
+        {
+          "text": "microbes",
+          "start": 78.0476,
+          "end": 78.6976
+        }
+      ]
+    },
+    {
+      "start": 78.6976,
+      "end": 79.1576,
+      "text": "that have never",
+      "words": [
+        {
+          "text": "that",
+          "start": 78.6976,
+          "end": 78.8076
+        },
+        {
+          "text": "have",
+          "start": 78.8076,
+          "end": 78.9176
+        },
+        {
+          "text": "never",
+          "start": 78.9176,
+          "end": 79.1576
+        }
+      ]
+    },
+    {
+      "start": 79.1576,
+      "end": 79.9976,
+      "text": "seen the sun,",
+      "words": [
+        {
+          "text": "seen",
+          "start": 79.1576,
+          "end": 79.4076
+        },
+        {
+          "text": "the",
+          "start": 79.4076,
+          "end": 79.4876
+        },
+        {
+          "text": "sun,",
+          "start": 79.4876,
+          "end": 79.9076
+        }
+      ]
+    },
+    {
+      "start": 80.1376,
+      "end": 80.9576,
+      "text": "surviving by",
+      "words": [
+        {
+          "text": "surviving",
+          "start": 80.1376,
+          "end": 80.7876
+        },
+        {
+          "text": "by",
+          "start": 80.7876,
+          "end": 80.9576
+        }
+      ]
+    },
+    {
+      "start": 80.9576,
+      "end": 81.8876,
+      "text": "cycling sulfur",
+      "words": [
+        {
+          "text": "cycling",
+          "start": 80.9576,
+          "end": 81.5076
+        },
+        {
+          "text": "sulfur",
+          "start": 81.5076,
+          "end": 81.8876
+        }
+      ]
+    },
+    {
+      "start": 81.8876,
+      "end": 82.7176,
+      "text": "and iron.",
+      "words": [
+        {
+          "text": "and",
+          "start": 81.8876,
+          "end": 82.1676
+        },
+        {
+          "text": "iron.",
+          "start": 82.1676,
+          "end": 82.6276
+        }
+      ]
+    },
+    {
+      "start": 82.9876,
+      "end": 83.7376,
+      "text": "That's why the",
+      "words": [
+        {
+          "text": "That's",
+          "start": 82.9876,
+          "end": 83.3376
+        },
+        {
+          "text": "why",
+          "start": 83.3376,
+          "end": 83.6476
+        },
+        {
+          "text": "the",
+          "start": 83.6476,
+          "end": 83.7376
+        }
+      ]
+    },
+    {
+      "start": 83.7376,
+      "end": 84.4576,
+      "text": "water is",
+      "words": [
+        {
+          "text": "water",
+          "start": 83.7376,
+          "end": 84.2576
+        },
+        {
+          "text": "is",
+          "start": 84.2576,
+          "end": 84.4576
+        }
+      ]
+    },
+    {
+      "start": 84.4576,
+      "end": 85.4876,
+      "text": "loaded with iron.",
+      "words": [
+        {
+          "text": "loaded",
+          "start": 84.4576,
+          "end": 84.8076
+        },
+        {
+          "text": "with",
+          "start": 84.8076,
+          "end": 84.9776
+        },
+        {
+          "text": "iron.",
+          "start": 84.9776,
+          "end": 85.3976
+        }
+      ]
+    },
+    {
+      "start": 85.7476,
+      "end": 86.4176,
+      "text": "The moment it",
+      "words": [
+        {
+          "text": "The",
+          "start": 85.7476,
+          "end": 85.8576
+        },
+        {
+          "text": "moment",
+          "start": 85.8576,
+          "end": 86.2976
+        },
+        {
+          "text": "it",
+          "start": 86.2976,
+          "end": 86.4176
+        }
+      ]
+    },
+    {
+      "start": 86.4176,
+      "end": 87.3076,
+      "text": "meets oxygen,",
+      "words": [
+        {
+          "text": "meets",
+          "start": 86.4176,
+          "end": 86.6876
+        },
+        {
+          "text": "oxygen,",
+          "start": 86.6876,
+          "end": 87.2176
+        }
+      ]
+    },
+    {
+      "start": 87.5776,
+      "end": 88.0976,
+      "text": "the iron",
+      "words": [
+        {
+          "text": "the",
+          "start": 87.5776,
+          "end": 87.7176
+        },
+        {
+          "text": "iron",
+          "start": 87.7176,
+          "end": 88.0976
+        }
+      ]
+    },
+    {
+      "start": 88.0976,
+      "end": 89.4576,
+      "text": "instantly rusts\u2026",
+      "words": [
+        {
+          "text": "instantly",
+          "start": 88.0976,
+          "end": 88.7076
+        },
+        {
+          "text": "rusts\u2026",
+          "start": 88.7076,
+          "end": 89.3676
+        }
+      ]
+    },
+    {
+      "start": 89.7276,
+      "end": 90.5976,
+      "text": "forming tiny",
+      "words": [
+        {
+          "text": "forming",
+          "start": 89.7276,
+          "end": 90.1376
+        },
+        {
+          "text": "tiny",
+          "start": 90.1376,
+          "end": 90.5976
+        }
+      ]
+    },
+    {
+      "start": 90.5976,
+      "end": 91.9276,
+      "text": "red nanospheres,",
+      "words": [
+        {
+          "text": "red",
+          "start": 90.5976,
+          "end": 91.0276
+        },
+        {
+          "text": "nanospheres,",
+          "start": 91.0276,
+          "end": 91.8376
+        }
+      ]
+    },
+    {
+      "start": 92.0676,
+      "end": 93.6076,
+      "text": "not ordinary rust.",
+      "words": [
+        {
+          "text": "not",
+          "start": 92.0676,
+          "end": 92.3776
+        },
+        {
+          "text": "ordinary",
+          "start": 92.3776,
+          "end": 92.9276
+        },
+        {
+          "text": "rust.",
+          "start": 92.9276,
+          "end": 93.5176
+        }
+      ]
+    },
+    {
+      "start": 93.8076,
+      "end": 94.3176,
+      "text": "So the next",
+      "words": [
+        {
+          "text": "So",
+          "start": 93.8076,
+          "end": 93.9976
+        },
+        {
+          "text": "the",
+          "start": 93.9976,
+          "end": 94.0876
+        },
+        {
+          "text": "next",
+          "start": 94.0876,
+          "end": 94.3176
+        }
+      ]
+    },
+    {
+      "start": 94.3176,
+      "end": 94.9376,
+      "text": "time you see",
+      "words": [
+        {
+          "text": "time",
+          "start": 94.3176,
+          "end": 94.5476
+        },
+        {
+          "text": "you",
+          "start": 94.5476,
+          "end": 94.7076
+        },
+        {
+          "text": "see",
+          "start": 94.7076,
+          "end": 94.9376
+        }
+      ]
+    },
+    {
+      "start": 94.9376,
+      "end": 95.8876,
+      "text": "Blood Falls\u2026",
+      "words": [
+        {
+          "text": "Blood",
+          "start": 94.9376,
+          "end": 95.2276
+        },
+        {
+          "text": "Falls\u2026",
+          "start": 95.2276,
+          "end": 95.7976
+        }
+      ]
+    },
+    {
+      "start": 96.1076,
+      "end": 97.2176,
+      "text": "remember: it's a",
+      "words": [
+        {
+          "text": "remember:",
+          "start": 96.1076,
+          "end": 96.5976
+        },
+        {
+          "text": "it's",
+          "start": 96.9476,
+          "end": 97.1476
+        },
+        {
+          "text": "a",
+          "start": 97.1476,
+          "end": 97.2176
+        }
+      ]
+    },
+    {
+      "start": 97.2176,
+      "end": 98.9976,
+      "text": "two-million-year-old message,",
+      "words": [
+        {
+          "text": "two-million-year-old",
+          "start": 97.2176,
+          "end": 98.3976
+        },
+        {
+          "text": "message,",
+          "start": 98.3976,
+          "end": 98.9076
+        }
+      ]
+    },
+    {
+      "start": 99.2476,
+      "end": 99.9676,
+      "text": "rising from a",
+      "words": [
+        {
+          "text": "rising",
+          "start": 99.2476,
+          "end": 99.7176
+        },
+        {
+          "text": "from",
+          "start": 99.7176,
+          "end": 99.9276
+        },
+        {
+          "text": "a",
+          "start": 99.9276,
+          "end": 99.9676
+        }
+      ]
+    },
+    {
+      "start": 99.9676,
+      "end": 100.8476,
+      "text": "hidden sea",
+      "words": [
+        {
+          "text": "hidden",
+          "start": 99.9676,
+          "end": 100.2976
+        },
+        {
+          "text": "sea",
+          "start": 100.2976,
+          "end": 100.7576
+        }
+      ]
+    },
+    {
+      "start": 100.9676,
+      "end": 101.9376,
+      "text": "beneath the ice.",
+      "words": [
+        {
+          "text": "beneath",
+          "start": 100.9676,
+          "end": 101.3476
+        },
+        {
+          "text": "the",
+          "start": 101.3476,
+          "end": 101.4876
+        },
+        {
+          "text": "ice.",
+          "start": 101.4876,
+          "end": 101.9376
+        }
+      ]
+    }
+  ],
+  "timingMethod": "Transcript-constrained PocketSphinx 5.1.1 acoustic word alignment at 100Hz on original WAVs; fast-moving normalization. Captions and visual beats use these measured word spans. Model-based, not an assertion of error-free phonetic boundaries.",
+  "words": [
+    {
+      "text": "Deep",
+      "phrase": 0,
+      "phraseWord": 0,
+      "start": 0.15,
+      "end": 0.42,
+      "spoken": [
+        "deep"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 0,
+      "phraseWord": 1,
+      "start": 0.42,
+      "end": 0.55,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "Antarctica,",
+      "phrase": 0,
+      "phraseWord": 2,
+      "start": 0.55,
+      "end": 1.27,
+      "spoken": [
+        "antarctica"
+      ]
+    },
+    {
+      "text": "there's",
+      "phrase": 0,
+      "phraseWord": 3,
+      "start": 1.64,
+      "end": 1.85,
+      "spoken": [
+        "there's"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 0,
+      "phraseWord": 4,
+      "start": 1.85,
+      "end": 1.89,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "glacier",
+      "phrase": 0,
+      "phraseWord": 5,
+      "start": 1.89,
+      "end": 2.46,
+      "spoken": [
+        "glacier"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 0,
+      "phraseWord": 6,
+      "start": 2.67,
+      "end": 2.82,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "bleeds.",
+      "phrase": 0,
+      "phraseWord": 7,
+      "start": 2.82,
+      "end": 3.46,
+      "spoken": [
+        "bleeds"
+      ]
+    },
+    {
+      "text": "Not",
+      "phrase": 1,
+      "phraseWord": 0,
+      "start": 3.82,
+      "end": 4.07,
+      "spoken": [
+        "not"
+      ]
+    },
+    {
+      "text": "with",
+      "phrase": 1,
+      "phraseWord": 1,
+      "start": 4.07,
+      "end": 4.22,
+      "spoken": [
+        "with"
+      ]
+    },
+    {
+      "text": "lava,",
+      "phrase": 1,
+      "phraseWord": 2,
+      "start": 4.22,
+      "end": 4.74,
+      "spoken": [
+        "lava"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 1,
+      "phraseWord": 3,
+      "start": 4.98,
+      "end": 5.16,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "not",
+      "phrase": 1,
+      "phraseWord": 4,
+      "start": 5.16,
+      "end": 5.39,
+      "spoken": [
+        "not"
+      ]
+    },
+    {
+      "text": "with",
+      "phrase": 1,
+      "phraseWord": 5,
+      "start": 5.39,
+      "end": 5.53,
+      "spoken": [
+        "with"
+      ]
+    },
+    {
+      "text": "algae\u2026",
+      "phrase": 1,
+      "phraseWord": 6,
+      "start": 5.53,
+      "end": 5.98,
+      "spoken": [
+        "algae"
+      ]
+    },
+    {
+      "text": "but",
+      "phrase": 2,
+      "phraseWord": 0,
+      "start": 6.33,
+      "end": 6.49,
+      "spoken": [
+        "but"
+      ]
+    },
+    {
+      "text": "with",
+      "phrase": 2,
+      "phraseWord": 1,
+      "start": 6.49,
+      "end": 6.66,
+      "spoken": [
+        "with"
+      ]
+    },
+    {
+      "text": "water",
+      "phrase": 2,
+      "phraseWord": 2,
+      "start": 6.66,
+      "end": 7.16,
+      "spoken": [
+        "water"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 2,
+      "phraseWord": 3,
+      "start": 7.43,
+      "end": 7.55,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "has",
+      "phrase": 2,
+      "phraseWord": 4,
+      "start": 7.55,
+      "end": 7.67,
+      "spoken": [
+        "has"
+      ]
+    },
+    {
+      "text": "been",
+      "phrase": 2,
+      "phraseWord": 5,
+      "start": 7.67,
+      "end": 7.85,
+      "spoken": [
+        "been"
+      ]
+    },
+    {
+      "text": "locked",
+      "phrase": 2,
+      "phraseWord": 6,
+      "start": 7.85,
+      "end": 8.16,
+      "spoken": [
+        "locked"
+      ]
+    },
+    {
+      "text": "inside",
+      "phrase": 2,
+      "phraseWord": 7,
+      "start": 8.16,
+      "end": 8.56,
+      "spoken": [
+        "inside"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 2,
+      "phraseWord": 8,
+      "start": 8.56,
+      "end": 8.7,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "ice",
+      "phrase": 2,
+      "phraseWord": 9,
+      "start": 8.7,
+      "end": 9.01,
+      "spoken": [
+        "ice"
+      ]
+    },
+    {
+      "text": "for",
+      "phrase": 2,
+      "phraseWord": 10,
+      "start": 9.01,
+      "end": 9.15,
+      "spoken": [
+        "for"
+      ]
+    },
+    {
+      "text": "two",
+      "phrase": 2,
+      "phraseWord": 11,
+      "start": 9.15,
+      "end": 9.53,
+      "spoken": [
+        "two"
+      ]
+    },
+    {
+      "text": "million",
+      "phrase": 2,
+      "phraseWord": 12,
+      "start": 9.53,
+      "end": 9.97,
+      "spoken": [
+        "million"
+      ]
+    },
+    {
+      "text": "years.",
+      "phrase": 2,
+      "phraseWord": 13,
+      "start": 9.97,
+      "end": 10.56,
+      "spoken": [
+        "years"
+      ]
+    },
+    {
+      "text": "This",
+      "phrase": 3,
+      "phraseWord": 0,
+      "start": 10.94,
+      "end": 11.32,
+      "spoken": [
+        "this"
+      ]
+    },
+    {
+      "text": "is",
+      "phrase": 3,
+      "phraseWord": 1,
+      "start": 11.32,
+      "end": 11.57,
+      "spoken": [
+        "is"
+      ]
+    },
+    {
+      "text": "Taylor",
+      "phrase": 3,
+      "phraseWord": 2,
+      "start": 11.57,
+      "end": 11.9,
+      "spoken": [
+        "taylor"
+      ]
+    },
+    {
+      "text": "Glacier,",
+      "phrase": 3,
+      "phraseWord": 3,
+      "start": 11.9,
+      "end": 12.56,
+      "spoken": [
+        "glacier"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 3,
+      "phraseWord": 4,
+      "start": 12.95,
+      "end": 13.09,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "Antarctica's",
+      "phrase": 3,
+      "phraseWord": 5,
+      "start": 13.09,
+      "end": 13.86,
+      "spoken": [
+        "antarctica's"
+      ]
+    },
+    {
+      "text": "McMurdo",
+      "phrase": 3,
+      "phraseWord": 6,
+      "start": 13.86,
+      "end": 14.53,
+      "spoken": [
+        "mcmurdo"
+      ]
+    },
+    {
+      "text": "Dry",
+      "phrase": 3,
+      "phraseWord": 7,
+      "start": 14.53,
+      "end": 14.9,
+      "spoken": [
+        "dry"
+      ]
+    },
+    {
+      "text": "Valleys.",
+      "phrase": 3,
+      "phraseWord": 8,
+      "start": 14.9,
+      "end": 15.55,
+      "spoken": [
+        "valleys"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 4,
+      "phraseWord": 0,
+      "start": 15.93,
+      "end": 16.12,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "pouring",
+      "phrase": 4,
+      "phraseWord": 1,
+      "start": 16.12,
+      "end": 16.49,
+      "spoken": [
+        "pouring"
+      ]
+    },
+    {
+      "text": "from",
+      "phrase": 4,
+      "phraseWord": 2,
+      "start": 16.49,
+      "end": 16.66,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "its",
+      "phrase": 4,
+      "phraseWord": 3,
+      "start": 16.66,
+      "end": 16.82,
+      "spoken": [
+        "its"
+      ]
+    },
+    {
+      "text": "snout",
+      "phrase": 4,
+      "phraseWord": 4,
+      "start": 16.82,
+      "end": 17.19,
+      "spoken": [
+        "snout"
+      ]
+    },
+    {
+      "text": "is",
+      "phrase": 4,
+      "phraseWord": 5,
+      "start": 17.19,
+      "end": 17.33,
+      "spoken": [
+        "is"
+      ]
+    },
+    {
+      "text": "one",
+      "phrase": 4,
+      "phraseWord": 6,
+      "start": 17.33,
+      "end": 17.47,
+      "spoken": [
+        "one"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 4,
+      "phraseWord": 7,
+      "start": 17.47,
+      "end": 17.55,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "its",
+      "phrase": 4,
+      "phraseWord": 8,
+      "start": 17.55,
+      "end": 17.72,
+      "spoken": [
+        "its"
+      ]
+    },
+    {
+      "text": "strangest",
+      "phrase": 4,
+      "phraseWord": 9,
+      "start": 17.72,
+      "end": 18.32,
+      "spoken": [
+        "strangest"
+      ]
+    },
+    {
+      "text": "sights\u2026",
+      "phrase": 4,
+      "phraseWord": 10,
+      "start": 18.32,
+      "end": 18.94,
+      "spoken": [
+        "sights"
+      ]
+    },
+    {
+      "text": "Blood",
+      "phrase": 5,
+      "phraseWord": 0,
+      "start": 19.27,
+      "end": 19.68,
+      "spoken": [
+        "blood"
+      ]
+    },
+    {
+      "text": "Falls.",
+      "phrase": 5,
+      "phraseWord": 1,
+      "start": 19.68,
+      "end": 20.4,
+      "spoken": [
+        "falls"
+      ]
+    },
+    {
+      "text": "In",
+      "phrase": 6,
+      "phraseWord": 0,
+      "start": 20.9561,
+      "end": 21.0761,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "nineteen",
+      "phrase": 6,
+      "phraseWord": 1,
+      "start": 21.0761,
+      "end": 21.4861,
+      "spoken": [
+        "nineteen"
+      ]
+    },
+    {
+      "text": "eleven,",
+      "phrase": 6,
+      "phraseWord": 2,
+      "start": 21.4861,
+      "end": 21.9261,
+      "spoken": [
+        "eleven"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 6,
+      "phraseWord": 3,
+      "start": 21.9261,
+      "end": 22.0161,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "geologist",
+      "phrase": 6,
+      "phraseWord": 4,
+      "start": 22.0161,
+      "end": 22.6861,
+      "spoken": [
+        "geologist"
+      ]
+    },
+    {
+      "text": "Griffith",
+      "phrase": 6,
+      "phraseWord": 5,
+      "start": 22.6861,
+      "end": 23.0761,
+      "spoken": [
+        "griffith"
+      ]
+    },
+    {
+      "text": "Taylor",
+      "phrase": 6,
+      "phraseWord": 6,
+      "start": 23.0761,
+      "end": 23.4561,
+      "spoken": [
+        "taylor"
+      ]
+    },
+    {
+      "text": "spotted",
+      "phrase": 6,
+      "phraseWord": 7,
+      "start": 23.4561,
+      "end": 23.8761,
+      "spoken": [
+        "spotted"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 6,
+      "phraseWord": 8,
+      "start": 23.8761,
+      "end": 23.9161,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "red",
+      "phrase": 6,
+      "phraseWord": 9,
+      "start": 23.9161,
+      "end": 24.2161,
+      "spoken": [
+        "red"
+      ]
+    },
+    {
+      "text": "stain",
+      "phrase": 6,
+      "phraseWord": 10,
+      "start": 24.2161,
+      "end": 24.6461,
+      "spoken": [
+        "stain"
+      ]
+    },
+    {
+      "text": "seeping",
+      "phrase": 6,
+      "phraseWord": 11,
+      "start": 24.6461,
+      "end": 25.1361,
+      "spoken": [
+        "seeping"
+      ]
+    },
+    {
+      "text": "from",
+      "phrase": 6,
+      "phraseWord": 12,
+      "start": 25.1361,
+      "end": 25.3361,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 6,
+      "phraseWord": 13,
+      "start": 25.3361,
+      "end": 25.4561,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "ice,",
+      "phrase": 6,
+      "phraseWord": 14,
+      "start": 25.4561,
+      "end": 25.8361,
+      "spoken": [
+        "ice"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 7,
+      "phraseWord": 0,
+      "start": 25.9961,
+      "end": 26.1961,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "everyone",
+      "phrase": 7,
+      "phraseWord": 1,
+      "start": 26.1961,
+      "end": 26.5561,
+      "spoken": [
+        "everyone"
+      ]
+    },
+    {
+      "text": "assumed",
+      "phrase": 7,
+      "phraseWord": 2,
+      "start": 26.5561,
+      "end": 26.9661,
+      "spoken": [
+        "assumed"
+      ]
+    },
+    {
+      "text": "it",
+      "phrase": 7,
+      "phraseWord": 3,
+      "start": 26.9661,
+      "end": 27.0361,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 7,
+      "phraseWord": 4,
+      "start": 27.0361,
+      "end": 27.2061,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "red",
+      "phrase": 7,
+      "phraseWord": 5,
+      "start": 27.2061,
+      "end": 27.4461,
+      "spoken": [
+        "red"
+      ]
+    },
+    {
+      "text": "algae.",
+      "phrase": 7,
+      "phraseWord": 6,
+      "start": 27.4461,
+      "end": 27.9461,
+      "spoken": [
+        "algae"
+      ]
+    },
+    {
+      "text": "It",
+      "phrase": 8,
+      "phraseWord": 0,
+      "start": 28.3761,
+      "end": 28.4761,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "isn't.",
+      "phrase": 8,
+      "phraseWord": 1,
+      "start": 28.4761,
+      "end": 28.9061,
+      "spoken": [
+        "isn't"
+      ]
+    },
+    {
+      "text": "The",
+      "phrase": 8,
+      "phraseWord": 2,
+      "start": 29.2561,
+      "end": 29.3361,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "water",
+      "phrase": 8,
+      "phraseWord": 3,
+      "start": 29.3361,
+      "end": 29.8061,
+      "spoken": [
+        "water"
+      ]
+    },
+    {
+      "text": "actually",
+      "phrase": 8,
+      "phraseWord": 4,
+      "start": 29.9961,
+      "end": 30.3861,
+      "spoken": [
+        "actually"
+      ]
+    },
+    {
+      "text": "flows",
+      "phrase": 8,
+      "phraseWord": 5,
+      "start": 30.3861,
+      "end": 30.7761,
+      "spoken": [
+        "flows"
+      ]
+    },
+    {
+      "text": "out",
+      "phrase": 8,
+      "phraseWord": 6,
+      "start": 30.7761,
+      "end": 30.9861,
+      "spoken": [
+        "out"
+      ]
+    },
+    {
+      "text": "clear\u2026",
+      "phrase": 8,
+      "phraseWord": 7,
+      "start": 30.9861,
+      "end": 31.4561,
+      "spoken": [
+        "clear"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 9,
+      "phraseWord": 0,
+      "start": 31.6761,
+      "end": 31.8961,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "turns",
+      "phrase": 9,
+      "phraseWord": 1,
+      "start": 31.8961,
+      "end": 32.2561,
+      "spoken": [
+        "turns"
+      ]
+    },
+    {
+      "text": "blood-red",
+      "phrase": 9,
+      "phraseWord": 2,
+      "start": 32.2561,
+      "end": 32.9561,
+      "spoken": [
+        "blood",
+        "red"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 9,
+      "phraseWord": 3,
+      "start": 32.9561,
+      "end": 33.1161,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "instant",
+      "phrase": 9,
+      "phraseWord": 4,
+      "start": 33.1161,
+      "end": 33.6361,
+      "spoken": [
+        "instant"
+      ]
+    },
+    {
+      "text": "it",
+      "phrase": 9,
+      "phraseWord": 5,
+      "start": 33.6361,
+      "end": 33.7261,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "touches",
+      "phrase": 9,
+      "phraseWord": 6,
+      "start": 33.7261,
+      "end": 34.1261,
+      "spoken": [
+        "touches"
+      ]
+    },
+    {
+      "text": "air.",
+      "phrase": 9,
+      "phraseWord": 7,
+      "start": 34.1261,
+      "end": 34.3861,
+      "spoken": [
+        "air"
+      ]
+    },
+    {
+      "text": "Today,",
+      "phrase": 10,
+      "phraseWord": 0,
+      "start": 34.7561,
+      "end": 35.2361,
+      "spoken": [
+        "today"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 10,
+      "phraseWord": 1,
+      "start": 35.4261,
+      "end": 35.5161,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "small",
+      "phrase": 10,
+      "phraseWord": 2,
+      "start": 35.5161,
+      "end": 35.9661,
+      "spoken": [
+        "small"
+      ]
+    },
+    {
+      "text": "field",
+      "phrase": 10,
+      "phraseWord": 3,
+      "start": 35.9661,
+      "end": 36.2961,
+      "spoken": [
+        "field"
+      ]
+    },
+    {
+      "text": "camp",
+      "phrase": 10,
+      "phraseWord": 4,
+      "start": 36.2961,
+      "end": 36.6961,
+      "spoken": [
+        "camp"
+      ]
+    },
+    {
+      "text": "sits",
+      "phrase": 10,
+      "phraseWord": 5,
+      "start": 36.9561,
+      "end": 37.3661,
+      "spoken": [
+        "sits"
+      ]
+    },
+    {
+      "text": "on",
+      "phrase": 10,
+      "phraseWord": 6,
+      "start": 37.3661,
+      "end": 37.4861,
+      "spoken": [
+        "on"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 10,
+      "phraseWord": 7,
+      "start": 37.4861,
+      "end": 37.5461,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "frozen",
+      "phrase": 10,
+      "phraseWord": 8,
+      "start": 37.5461,
+      "end": 37.9961,
+      "spoken": [
+        "frozen"
+      ]
+    },
+    {
+      "text": "lake,",
+      "phrase": 10,
+      "phraseWord": 9,
+      "start": 37.9961,
+      "end": 38.3861,
+      "spoken": [
+        "lake"
+      ]
+    },
+    {
+      "text": "measuring",
+      "phrase": 11,
+      "phraseWord": 0,
+      "start": 38.6961,
+      "end": 39.2261,
+      "spoken": [
+        "measuring"
+      ]
+    },
+    {
+      "text": "every",
+      "phrase": 11,
+      "phraseWord": 1,
+      "start": 39.2261,
+      "end": 39.5861,
+      "spoken": [
+        "every"
+      ]
+    },
+    {
+      "text": "pulse",
+      "phrase": 11,
+      "phraseWord": 2,
+      "start": 39.5861,
+      "end": 40.0461,
+      "spoken": [
+        "pulse"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 11,
+      "phraseWord": 3,
+      "start": 40.0461,
+      "end": 40.1661,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 11,
+      "phraseWord": 4,
+      "start": 40.1661,
+      "end": 40.2261,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "falls.",
+      "phrase": 11,
+      "phraseWord": 5,
+      "start": 40.2261,
+      "end": 40.8261,
+      "spoken": [
+        "falls"
+      ]
+    },
+    {
+      "text": "So",
+      "phrase": 12,
+      "phraseWord": 0,
+      "start": 41.3491,
+      "end": 41.5391,
+      "spoken": [
+        "so"
+      ]
+    },
+    {
+      "text": "where",
+      "phrase": 12,
+      "phraseWord": 1,
+      "start": 41.5391,
+      "end": 41.7191,
+      "spoken": [
+        "where"
+      ]
+    },
+    {
+      "text": "does",
+      "phrase": 12,
+      "phraseWord": 2,
+      "start": 41.7191,
+      "end": 41.8691,
+      "spoken": [
+        "does"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 12,
+      "phraseWord": 3,
+      "start": 41.8691,
+      "end": 41.9391,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "water",
+      "phrase": 12,
+      "phraseWord": 4,
+      "start": 41.9391,
+      "end": 42.2691,
+      "spoken": [
+        "water"
+      ]
+    },
+    {
+      "text": "come",
+      "phrase": 12,
+      "phraseWord": 5,
+      "start": 42.2691,
+      "end": 42.4991,
+      "spoken": [
+        "come"
+      ]
+    },
+    {
+      "text": "from?",
+      "phrase": 12,
+      "phraseWord": 6,
+      "start": 42.4991,
+      "end": 42.7891,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "Buried",
+      "phrase": 13,
+      "phraseWord": 0,
+      "start": 43.3791,
+      "end": 43.7091,
+      "spoken": [
+        "buried"
+      ]
+    },
+    {
+      "text": "four",
+      "phrase": 13,
+      "phraseWord": 1,
+      "start": 43.7091,
+      "end": 44.0891,
+      "spoken": [
+        "four"
+      ]
+    },
+    {
+      "text": "hundred",
+      "phrase": 13,
+      "phraseWord": 2,
+      "start": 44.0891,
+      "end": 44.4691,
+      "spoken": [
+        "hundred"
+      ]
+    },
+    {
+      "text": "meters",
+      "phrase": 13,
+      "phraseWord": 3,
+      "start": 44.4691,
+      "end": 44.9791,
+      "spoken": [
+        "meters"
+      ]
+    },
+    {
+      "text": "beneath",
+      "phrase": 13,
+      "phraseWord": 4,
+      "start": 44.9791,
+      "end": 45.2791,
+      "spoken": [
+        "beneath"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 13,
+      "phraseWord": 5,
+      "start": 45.2791,
+      "end": 45.3591,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "glacier,",
+      "phrase": 13,
+      "phraseWord": 6,
+      "start": 45.3591,
+      "end": 45.9091,
+      "spoken": [
+        "glacier"
+      ]
+    },
+    {
+      "text": "three",
+      "phrase": 13,
+      "phraseWord": 7,
+      "start": 46.2391,
+      "end": 46.5491,
+      "spoken": [
+        "three"
+      ]
+    },
+    {
+      "text": "kilometers",
+      "phrase": 13,
+      "phraseWord": 8,
+      "start": 46.5491,
+      "end": 47.0791,
+      "spoken": [
+        "kilometers"
+      ]
+    },
+    {
+      "text": "upstream,",
+      "phrase": 13,
+      "phraseWord": 9,
+      "start": 47.0791,
+      "end": 47.6691,
+      "spoken": [
+        "upstream"
+      ]
+    },
+    {
+      "text": "hides",
+      "phrase": 13,
+      "phraseWord": 10,
+      "start": 48.0591,
+      "end": 48.4391,
+      "spoken": [
+        "hides"
+      ]
+    },
+    {
+      "text": "an",
+      "phrase": 13,
+      "phraseWord": 11,
+      "start": 48.4391,
+      "end": 48.6091,
+      "spoken": [
+        "an"
+      ]
+    },
+    {
+      "text": "ancient",
+      "phrase": 13,
+      "phraseWord": 12,
+      "start": 48.6091,
+      "end": 49.0591,
+      "spoken": [
+        "ancient"
+      ]
+    },
+    {
+      "text": "reservoir.",
+      "phrase": 13,
+      "phraseWord": 13,
+      "start": 49.0591,
+      "end": 49.6291,
+      "spoken": [
+        "reservoir"
+      ]
+    },
+    {
+      "text": "It's",
+      "phrase": 14,
+      "phraseWord": 0,
+      "start": 49.9291,
+      "end": 50.2391,
+      "spoken": [
+        "it's"
+      ]
+    },
+    {
+      "text": "seawater",
+      "phrase": 14,
+      "phraseWord": 1,
+      "start": 50.2391,
+      "end": 50.7591,
+      "spoken": [
+        "seawater"
+      ]
+    },
+    {
+      "text": "trapped",
+      "phrase": 14,
+      "phraseWord": 2,
+      "start": 50.7591,
+      "end": 51.1691,
+      "spoken": [
+        "trapped"
+      ]
+    },
+    {
+      "text": "about",
+      "phrase": 14,
+      "phraseWord": 3,
+      "start": 51.1691,
+      "end": 51.4091,
+      "spoken": [
+        "about"
+      ]
+    },
+    {
+      "text": "five",
+      "phrase": 14,
+      "phraseWord": 4,
+      "start": 51.4091,
+      "end": 51.8291,
+      "spoken": [
+        "five"
+      ]
+    },
+    {
+      "text": "million",
+      "phrase": 14,
+      "phraseWord": 5,
+      "start": 51.8291,
+      "end": 52.2291,
+      "spoken": [
+        "million"
+      ]
+    },
+    {
+      "text": "years",
+      "phrase": 14,
+      "phraseWord": 6,
+      "start": 52.2291,
+      "end": 52.5191,
+      "spoken": [
+        "years"
+      ]
+    },
+    {
+      "text": "ago,",
+      "phrase": 14,
+      "phraseWord": 7,
+      "start": 52.5191,
+      "end": 52.8491,
+      "spoken": [
+        "ago"
+      ]
+    },
+    {
+      "text": "frozen",
+      "phrase": 15,
+      "phraseWord": 0,
+      "start": 53.0991,
+      "end": 53.6191,
+      "spoken": [
+        "frozen"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 15,
+      "phraseWord": 1,
+      "start": 53.6191,
+      "end": 53.7591,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "concentrated",
+      "phrase": 15,
+      "phraseWord": 2,
+      "start": 53.7591,
+      "end": 54.6991,
+      "spoken": [
+        "concentrated"
+      ]
+    },
+    {
+      "text": "into",
+      "phrase": 15,
+      "phraseWord": 3,
+      "start": 54.6991,
+      "end": 54.9091,
+      "spoken": [
+        "into"
+      ]
+    },
+    {
+      "text": "some",
+      "phrase": 15,
+      "phraseWord": 4,
+      "start": 54.9091,
+      "end": 55.1291,
+      "spoken": [
+        "some"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 15,
+      "phraseWord": 5,
+      "start": 55.1291,
+      "end": 55.2191,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 15,
+      "phraseWord": 6,
+      "start": 55.2191,
+      "end": 55.3091,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "saltiest",
+      "phrase": 15,
+      "phraseWord": 7,
+      "start": 55.3091,
+      "end": 55.9791,
+      "spoken": [
+        "salty",
+        "east"
+      ]
+    },
+    {
+      "text": "water",
+      "phrase": 15,
+      "phraseWord": 8,
+      "start": 55.9791,
+      "end": 56.3791,
+      "spoken": [
+        "water"
+      ]
+    },
+    {
+      "text": "on",
+      "phrase": 15,
+      "phraseWord": 9,
+      "start": 56.3791,
+      "end": 56.5491,
+      "spoken": [
+        "on"
+      ]
+    },
+    {
+      "text": "Earth.",
+      "phrase": 15,
+      "phraseWord": 10,
+      "start": 56.5491,
+      "end": 56.9491,
+      "spoken": [
+        "earth"
+      ]
+    },
+    {
+      "text": "So",
+      "phrase": 16,
+      "phraseWord": 0,
+      "start": 57.2691,
+      "end": 57.5791,
+      "spoken": [
+        "so"
+      ]
+    },
+    {
+      "text": "salty",
+      "phrase": 16,
+      "phraseWord": 1,
+      "start": 57.5791,
+      "end": 58.0691,
+      "spoken": [
+        "salty"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 16,
+      "phraseWord": 2,
+      "start": 58.0691,
+      "end": 58.1891,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "it",
+      "phrase": 16,
+      "phraseWord": 3,
+      "start": 58.1891,
+      "end": 58.2891,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "stays",
+      "phrase": 16,
+      "phraseWord": 4,
+      "start": 58.2891,
+      "end": 58.6491,
+      "spoken": [
+        "stays"
+      ]
+    },
+    {
+      "text": "liquid",
+      "phrase": 16,
+      "phraseWord": 5,
+      "start": 58.6491,
+      "end": 59.0591,
+      "spoken": [
+        "liquid"
+      ]
+    },
+    {
+      "text": "at",
+      "phrase": 16,
+      "phraseWord": 6,
+      "start": 59.0591,
+      "end": 59.1691,
+      "spoken": [
+        "at"
+      ]
+    },
+    {
+      "text": "minus",
+      "phrase": 16,
+      "phraseWord": 7,
+      "start": 59.1691,
+      "end": 59.6191,
+      "spoken": [
+        "minus"
+      ]
+    },
+    {
+      "text": "seven",
+      "phrase": 16,
+      "phraseWord": 8,
+      "start": 59.6191,
+      "end": 59.9791,
+      "spoken": [
+        "seven"
+      ]
+    },
+    {
+      "text": "degrees\u2026",
+      "phrase": 16,
+      "phraseWord": 9,
+      "start": 59.9791,
+      "end": 60.5091,
+      "spoken": [
+        "degrees"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 17,
+      "phraseWord": 0,
+      "start": 61.0091,
+      "end": 61.1591,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 17,
+      "phraseWord": 1,
+      "start": 61.1591,
+      "end": 61.2191,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "heat",
+      "phrase": 17,
+      "phraseWord": 2,
+      "start": 61.2191,
+      "end": 61.5091,
+      "spoken": [
+        "heat"
+      ]
+    },
+    {
+      "text": "released",
+      "phrase": 17,
+      "phraseWord": 3,
+      "start": 61.5091,
+      "end": 61.9191,
+      "spoken": [
+        "released"
+      ]
+    },
+    {
+      "text": "while",
+      "phrase": 17,
+      "phraseWord": 4,
+      "start": 61.9191,
+      "end": 62.0791,
+      "spoken": [
+        "while"
+      ]
+    },
+    {
+      "text": "it",
+      "phrase": 17,
+      "phraseWord": 5,
+      "start": 62.0791,
+      "end": 62.1691,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "freezes",
+      "phrase": 17,
+      "phraseWord": 6,
+      "start": 62.1691,
+      "end": 62.6691,
+      "spoken": [
+        "freezes"
+      ]
+    },
+    {
+      "text": "keeps",
+      "phrase": 17,
+      "phraseWord": 7,
+      "start": 62.8691,
+      "end": 63.1791,
+      "spoken": [
+        "keeps"
+      ]
+    },
+    {
+      "text": "its",
+      "phrase": 17,
+      "phraseWord": 8,
+      "start": 63.1791,
+      "end": 63.3691,
+      "spoken": [
+        "its"
+      ]
+    },
+    {
+      "text": "channel",
+      "phrase": 17,
+      "phraseWord": 9,
+      "start": 63.3691,
+      "end": 63.7991,
+      "spoken": [
+        "channel"
+      ]
+    },
+    {
+      "text": "open",
+      "phrase": 17,
+      "phraseWord": 10,
+      "start": 63.7991,
+      "end": 64.1991,
+      "spoken": [
+        "open"
+      ]
+    },
+    {
+      "text": "through",
+      "phrase": 17,
+      "phraseWord": 11,
+      "start": 64.1991,
+      "end": 64.4291,
+      "spoken": [
+        "through"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 17,
+      "phraseWord": 12,
+      "start": 64.4291,
+      "end": 64.5691,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "ice.",
+      "phrase": 17,
+      "phraseWord": 13,
+      "start": 64.5691,
+      "end": 64.9691,
+      "spoken": [
+        "ice"
+      ]
+    },
+    {
+      "text": "Pressure",
+      "phrase": 18,
+      "phraseWord": 0,
+      "start": 65.2691,
+      "end": 65.7191,
+      "spoken": [
+        "pressure"
+      ]
+    },
+    {
+      "text": "builds",
+      "phrase": 18,
+      "phraseWord": 1,
+      "start": 65.7191,
+      "end": 66.1791,
+      "spoken": [
+        "builds"
+      ]
+    },
+    {
+      "text": "for",
+      "phrase": 18,
+      "phraseWord": 2,
+      "start": 66.1791,
+      "end": 66.2891,
+      "spoken": [
+        "for"
+      ]
+    },
+    {
+      "text": "years,",
+      "phrase": 18,
+      "phraseWord": 3,
+      "start": 66.2891,
+      "end": 66.9491,
+      "spoken": [
+        "years"
+      ]
+    },
+    {
+      "text": "until",
+      "phrase": 18,
+      "phraseWord": 4,
+      "start": 67.2891,
+      "end": 67.5991,
+      "spoken": [
+        "until"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 18,
+      "phraseWord": 5,
+      "start": 67.5991,
+      "end": 67.6891,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "brine",
+      "phrase": 18,
+      "phraseWord": 6,
+      "start": 67.6891,
+      "end": 68.1991,
+      "spoken": [
+        "brine"
+      ]
+    },
+    {
+      "text": "punches",
+      "phrase": 18,
+      "phraseWord": 7,
+      "start": 68.1991,
+      "end": 68.7091,
+      "spoken": [
+        "punches"
+      ]
+    },
+    {
+      "text": "through",
+      "phrase": 18,
+      "phraseWord": 8,
+      "start": 68.7091,
+      "end": 68.9591,
+      "spoken": [
+        "through"
+      ]
+    },
+    {
+      "text": "cracks\u2026",
+      "phrase": 18,
+      "phraseWord": 9,
+      "start": 68.9591,
+      "end": 69.5391,
+      "spoken": [
+        "cracks"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 19,
+      "phraseWord": 0,
+      "start": 69.8191,
+      "end": 70.0091,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "pulses",
+      "phrase": 19,
+      "phraseWord": 1,
+      "start": 70.0091,
+      "end": 70.6391,
+      "spoken": [
+        "pulses"
+      ]
+    },
+    {
+      "text": "out",
+      "phrase": 19,
+      "phraseWord": 2,
+      "start": 70.6391,
+      "end": 70.9091,
+      "spoken": [
+        "out"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 19,
+      "phraseWord": 3,
+      "start": 70.9091,
+      "end": 71.0191,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "slow",
+      "phrase": 19,
+      "phraseWord": 4,
+      "start": 71.0191,
+      "end": 71.5091,
+      "spoken": [
+        "slow"
+      ]
+    },
+    {
+      "text": "red",
+      "phrase": 19,
+      "phraseWord": 5,
+      "start": 71.5091,
+      "end": 71.7591,
+      "spoken": [
+        "red"
+      ]
+    },
+    {
+      "text": "waves.",
+      "phrase": 19,
+      "phraseWord": 6,
+      "start": 71.7591,
+      "end": 72.3891,
+      "spoken": [
+        "waves"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 20,
+      "phraseWord": 0,
+      "start": 72.9076,
+      "end": 73.0476,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "here's",
+      "phrase": 20,
+      "phraseWord": 1,
+      "start": 73.0476,
+      "end": 73.4176,
+      "spoken": [
+        "here's"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 20,
+      "phraseWord": 2,
+      "start": 73.4176,
+      "end": 73.5276,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "deepest",
+      "phrase": 20,
+      "phraseWord": 3,
+      "start": 73.5276,
+      "end": 74.0476,
+      "spoken": [
+        "deepest"
+      ]
+    },
+    {
+      "text": "secret",
+      "phrase": 20,
+      "phraseWord": 4,
+      "start": 74.0476,
+      "end": 74.4576,
+      "spoken": [
+        "secret"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 20,
+      "phraseWord": 5,
+      "start": 74.4576,
+      "end": 74.5876,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "all.",
+      "phrase": 20,
+      "phraseWord": 6,
+      "start": 74.5876,
+      "end": 74.9676,
+      "spoken": [
+        "all"
+      ]
+    },
+    {
+      "text": "In",
+      "phrase": 21,
+      "phraseWord": 0,
+      "start": 75.2776,
+      "end": 75.4176,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 21,
+      "phraseWord": 1,
+      "start": 75.4176,
+      "end": 75.6376,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "dark,",
+      "phrase": 21,
+      "phraseWord": 2,
+      "start": 75.6376,
+      "end": 76.1476,
+      "spoken": [
+        "dark"
+      ]
+    },
+    {
+      "text": "oxygen-free",
+      "phrase": 21,
+      "phraseWord": 3,
+      "start": 76.3376,
+      "end": 77.1376,
+      "spoken": [
+        "oxygen",
+        "free"
+      ]
+    },
+    {
+      "text": "brine",
+      "phrase": 21,
+      "phraseWord": 4,
+      "start": 77.1376,
+      "end": 77.6976,
+      "spoken": [
+        "brine"
+      ]
+    },
+    {
+      "text": "live",
+      "phrase": 21,
+      "phraseWord": 5,
+      "start": 77.6976,
+      "end": 78.0476,
+      "spoken": [
+        "live"
+      ]
+    },
+    {
+      "text": "microbes",
+      "phrase": 21,
+      "phraseWord": 6,
+      "start": 78.0476,
+      "end": 78.6976,
+      "spoken": [
+        "microbes"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 21,
+      "phraseWord": 7,
+      "start": 78.6976,
+      "end": 78.8076,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "have",
+      "phrase": 21,
+      "phraseWord": 8,
+      "start": 78.8076,
+      "end": 78.9176,
+      "spoken": [
+        "have"
+      ]
+    },
+    {
+      "text": "never",
+      "phrase": 21,
+      "phraseWord": 9,
+      "start": 78.9176,
+      "end": 79.1576,
+      "spoken": [
+        "never"
+      ]
+    },
+    {
+      "text": "seen",
+      "phrase": 21,
+      "phraseWord": 10,
+      "start": 79.1576,
+      "end": 79.4076,
+      "spoken": [
+        "seen"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 21,
+      "phraseWord": 11,
+      "start": 79.4076,
+      "end": 79.4876,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "sun,",
+      "phrase": 21,
+      "phraseWord": 12,
+      "start": 79.4876,
+      "end": 79.9076,
+      "spoken": [
+        "sun"
+      ]
+    },
+    {
+      "text": "surviving",
+      "phrase": 22,
+      "phraseWord": 0,
+      "start": 80.1376,
+      "end": 80.7876,
+      "spoken": [
+        "surviving"
+      ]
+    },
+    {
+      "text": "by",
+      "phrase": 22,
+      "phraseWord": 1,
+      "start": 80.7876,
+      "end": 80.9576,
+      "spoken": [
+        "by"
+      ]
+    },
+    {
+      "text": "cycling",
+      "phrase": 22,
+      "phraseWord": 2,
+      "start": 80.9576,
+      "end": 81.5076,
+      "spoken": [
+        "cycling"
+      ]
+    },
+    {
+      "text": "sulfur",
+      "phrase": 22,
+      "phraseWord": 3,
+      "start": 81.5076,
+      "end": 81.8876,
+      "spoken": [
+        "sulfur"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 22,
+      "phraseWord": 4,
+      "start": 81.8876,
+      "end": 82.1676,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "iron.",
+      "phrase": 22,
+      "phraseWord": 5,
+      "start": 82.1676,
+      "end": 82.6276,
+      "spoken": [
+        "iron"
+      ]
+    },
+    {
+      "text": "That's",
+      "phrase": 23,
+      "phraseWord": 0,
+      "start": 82.9876,
+      "end": 83.3376,
+      "spoken": [
+        "that's"
+      ]
+    },
+    {
+      "text": "why",
+      "phrase": 23,
+      "phraseWord": 1,
+      "start": 83.3376,
+      "end": 83.6476,
+      "spoken": [
+        "why"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 23,
+      "phraseWord": 2,
+      "start": 83.6476,
+      "end": 83.7376,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "water",
+      "phrase": 23,
+      "phraseWord": 3,
+      "start": 83.7376,
+      "end": 84.2576,
+      "spoken": [
+        "water"
+      ]
+    },
+    {
+      "text": "is",
+      "phrase": 23,
+      "phraseWord": 4,
+      "start": 84.2576,
+      "end": 84.4576,
+      "spoken": [
+        "is"
+      ]
+    },
+    {
+      "text": "loaded",
+      "phrase": 23,
+      "phraseWord": 5,
+      "start": 84.4576,
+      "end": 84.8076,
+      "spoken": [
+        "loaded"
+      ]
+    },
+    {
+      "text": "with",
+      "phrase": 23,
+      "phraseWord": 6,
+      "start": 84.8076,
+      "end": 84.9776,
+      "spoken": [
+        "with"
+      ]
+    },
+    {
+      "text": "iron.",
+      "phrase": 23,
+      "phraseWord": 7,
+      "start": 84.9776,
+      "end": 85.3976,
+      "spoken": [
+        "iron"
+      ]
+    },
+    {
+      "text": "The",
+      "phrase": 24,
+      "phraseWord": 0,
+      "start": 85.7476,
+      "end": 85.8576,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "moment",
+      "phrase": 24,
+      "phraseWord": 1,
+      "start": 85.8576,
+      "end": 86.2976,
+      "spoken": [
+        "moment"
+      ]
+    },
+    {
+      "text": "it",
+      "phrase": 24,
+      "phraseWord": 2,
+      "start": 86.2976,
+      "end": 86.4176,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "meets",
+      "phrase": 24,
+      "phraseWord": 3,
+      "start": 86.4176,
+      "end": 86.6876,
+      "spoken": [
+        "meets"
+      ]
+    },
+    {
+      "text": "oxygen,",
+      "phrase": 24,
+      "phraseWord": 4,
+      "start": 86.6876,
+      "end": 87.2176,
+      "spoken": [
+        "oxygen"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 24,
+      "phraseWord": 5,
+      "start": 87.5776,
+      "end": 87.7176,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "iron",
+      "phrase": 24,
+      "phraseWord": 6,
+      "start": 87.7176,
+      "end": 88.0976,
+      "spoken": [
+        "iron"
+      ]
+    },
+    {
+      "text": "instantly",
+      "phrase": 24,
+      "phraseWord": 7,
+      "start": 88.0976,
+      "end": 88.7076,
+      "spoken": [
+        "instantly"
+      ]
+    },
+    {
+      "text": "rusts\u2026",
+      "phrase": 24,
+      "phraseWord": 8,
+      "start": 88.7076,
+      "end": 89.3676,
+      "spoken": [
+        "rusts"
+      ]
+    },
+    {
+      "text": "forming",
+      "phrase": 25,
+      "phraseWord": 0,
+      "start": 89.7276,
+      "end": 90.1376,
+      "spoken": [
+        "forming"
+      ]
+    },
+    {
+      "text": "tiny",
+      "phrase": 25,
+      "phraseWord": 1,
+      "start": 90.1376,
+      "end": 90.5976,
+      "spoken": [
+        "tiny"
+      ]
+    },
+    {
+      "text": "red",
+      "phrase": 25,
+      "phraseWord": 2,
+      "start": 90.5976,
+      "end": 91.0276,
+      "spoken": [
+        "red"
+      ]
+    },
+    {
+      "text": "nanospheres,",
+      "phrase": 25,
+      "phraseWord": 3,
+      "start": 91.0276,
+      "end": 91.8376,
+      "spoken": [
+        "nano",
+        "spheres"
+      ]
+    },
+    {
+      "text": "not",
+      "phrase": 25,
+      "phraseWord": 4,
+      "start": 92.0676,
+      "end": 92.3776,
+      "spoken": [
+        "not"
+      ]
+    },
+    {
+      "text": "ordinary",
+      "phrase": 25,
+      "phraseWord": 5,
+      "start": 92.3776,
+      "end": 92.9276,
+      "spoken": [
+        "ordinary"
+      ]
+    },
+    {
+      "text": "rust.",
+      "phrase": 25,
+      "phraseWord": 6,
+      "start": 92.9276,
+      "end": 93.5176,
+      "spoken": [
+        "rust"
+      ]
+    },
+    {
+      "text": "So",
+      "phrase": 26,
+      "phraseWord": 0,
+      "start": 93.8076,
+      "end": 93.9976,
+      "spoken": [
+        "so"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 26,
+      "phraseWord": 1,
+      "start": 93.9976,
+      "end": 94.0876,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "next",
+      "phrase": 26,
+      "phraseWord": 2,
+      "start": 94.0876,
+      "end": 94.3176,
+      "spoken": [
+        "next"
+      ]
+    },
+    {
+      "text": "time",
+      "phrase": 26,
+      "phraseWord": 3,
+      "start": 94.3176,
+      "end": 94.5476,
+      "spoken": [
+        "time"
+      ]
+    },
+    {
+      "text": "you",
+      "phrase": 26,
+      "phraseWord": 4,
+      "start": 94.5476,
+      "end": 94.7076,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "see",
+      "phrase": 26,
+      "phraseWord": 5,
+      "start": 94.7076,
+      "end": 94.9376,
+      "spoken": [
+        "see"
+      ]
+    },
+    {
+      "text": "Blood",
+      "phrase": 26,
+      "phraseWord": 6,
+      "start": 94.9376,
+      "end": 95.2276,
+      "spoken": [
+        "blood"
+      ]
+    },
+    {
+      "text": "Falls\u2026",
+      "phrase": 26,
+      "phraseWord": 7,
+      "start": 95.2276,
+      "end": 95.7976,
+      "spoken": [
+        "falls"
+      ]
+    },
+    {
+      "text": "remember:",
+      "phrase": 27,
+      "phraseWord": 0,
+      "start": 96.1076,
+      "end": 96.5976,
+      "spoken": [
+        "remember"
+      ]
+    },
+    {
+      "text": "it's",
+      "phrase": 27,
+      "phraseWord": 1,
+      "start": 96.9476,
+      "end": 97.1476,
+      "spoken": [
+        "it's"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 27,
+      "phraseWord": 2,
+      "start": 97.1476,
+      "end": 97.2176,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "two-million-year-old",
+      "phrase": 27,
+      "phraseWord": 3,
+      "start": 97.2176,
+      "end": 98.3976,
+      "spoken": [
+        "two",
+        "million",
+        "year",
+        "old"
+      ]
+    },
+    {
+      "text": "message,",
+      "phrase": 27,
+      "phraseWord": 4,
+      "start": 98.3976,
+      "end": 98.9076,
+      "spoken": [
+        "message"
+      ]
+    },
+    {
+      "text": "rising",
+      "phrase": 27,
+      "phraseWord": 5,
+      "start": 99.2476,
+      "end": 99.7176,
+      "spoken": [
+        "rising"
+      ]
+    },
+    {
+      "text": "from",
+      "phrase": 27,
+      "phraseWord": 6,
+      "start": 99.7176,
+      "end": 99.9276,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 27,
+      "phraseWord": 7,
+      "start": 99.9276,
+      "end": 99.9676,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "hidden",
+      "phrase": 27,
+      "phraseWord": 8,
+      "start": 99.9676,
+      "end": 100.2976,
+      "spoken": [
+        "hidden"
+      ]
+    },
+    {
+      "text": "sea",
+      "phrase": 27,
+      "phraseWord": 9,
+      "start": 100.2976,
+      "end": 100.7576,
+      "spoken": [
+        "sea"
+      ]
+    },
+    {
+      "text": "beneath",
+      "phrase": 27,
+      "phraseWord": 10,
+      "start": 100.9676,
+      "end": 101.3476,
+      "spoken": [
+        "beneath"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 27,
+      "phraseWord": 11,
+      "start": 101.3476,
+      "end": 101.4876,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "ice.",
+      "phrase": 27,
+      "phraseWord": 12,
+      "start": 101.4876,
+      "end": 101.9376,
+      "spoken": [
+        "ice"
+      ]
+    }
+  ]
+}
