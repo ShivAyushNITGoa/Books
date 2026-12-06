@@ -1,40 +1,38 @@
-"""Keep native selected voice-21; measured take durations, silence-aware cue estimates."""
+"""Photo-documentary VO: fresh voice-24 battle pick; measured take durations, silence-aware cue estimates."""
 from pathlib import Path
 import array, hashlib, json, math, re, subprocess
 import imageio_ffmpeg
 P=Path(__file__).resolve().parents[1]; FF=imageio_ffmpeg.get_ffmpeg_exe();SR=48000
-parts=[('01-antarctica.wav',[
-('aerial',"Deep in Antarctica, there's a glacier that bleeds."),
-('aerial','Not with lava, and not with algae…'),
-('aerial','but with water that has been locked inside the ice for two million years.'),
-('glacier',"This is Taylor Glacier, in Antarctica's McMurdo Dry Valleys."),
-('glacier','And pouring from its snout is one of its strangest sights…'),
-('falls','Blood Falls.')]),
-('02-falls.wav',[
-('falls','In nineteen eleven, the geologist Griffith Taylor spotted a red stain seeping from the ice,'),
-('falls','and everyone assumed it was red algae.'),
-('lake',"It isn't. The water actually flows out clear…"),
-('falls','and turns blood-red the instant it touches air.'),
-('camp','Today, a small field camp sits on the frozen lake,'),
-('camp','measuring every pulse of the falls.')]),
-('03-reservoir.wav',[
-('sub','So where does the water come from?'),
-('sub','Buried four hundred meters beneath the glacier, three kilometers upstream, hides an ancient reservoir.'),
-('sub',"It's seawater trapped about five million years ago,"),
-('sub','frozen and concentrated into some of the saltiest water on Earth.'),
-('sub','So salty that it stays liquid at minus seven degrees…'),
-('sub','and the heat released while it freezes keeps its channel open through the ice.'),
-('sub','Pressure builds for years, until the brine punches through cracks…'),
-('lake','and pulses out in slow red waves.')]),
-('04-red.wav',[
-('micro',"And here's the deepest secret of all."),
-('micro','In that dark, oxygen-free brine live microbes that have never seen the sun,'),
-('micro','surviving by cycling sulfur and iron.'),
-('falls',"That's why the water is loaded with iron."),
-('falls','The moment it meets oxygen, the iron instantly rusts…'),
-('falls','forming tiny red nanospheres, not ordinary rust.'),
-('aerial','So the next time you see Blood Falls…'),
-('aerial',"remember: it's a two-million-year-old message, rising from a hidden sea beneath the ice.")])]
+parts=[('01-place.wav',[
+('open',"Deep in Antarctica's McMurdo Dry Valleys, a glacier bleeds."),
+('open','In September twenty eighteen, it began to bleed harder than it had in years…'),
+('map','and a network of scientific instruments was watching.'),
+('map','This is Taylor Glacier, meeting frozen Lake Bonney.'),
+('map','At their junction sits Blood Falls…'),
+('falls',"a stain of rust-red brine, pouring through the glacier's snout.")]),
+('02-event.wav',[
+('event','September ninth: the stain ignites.'),
+('falls','Within days, rust-colored brine floods across the terminus ice.'),
+('timelapse','For six weeks, the camera photographed the outflow, day after day…'),
+('timelapse','the stain widening, darkening, creeping toward the lake.'),
+('timelapse','By late October it had spread across the whole snout…'),
+('falls','one of the strongest Blood Falls events ever photographed.')]),
+('03-signal.wav',[
+('sensor','The numbers tell you why.'),
+('sensor','A GPS station on the glacier caught the ice surface sinking, about fifteen millimeters…'),
+('sensor','exactly as the stain surged.'),
+('sensor','Out in the lake, a string of thermistors recorded the answer:'),
+('sensor','waves of cold, salty water sliding into the lake\u2019s deep layer.'),
+('sensor','Brine was draining out of the glacier…'),
+('sensor','and the glacier shrank as it bled.')]),
+('04-meaning.wav',[
+('map','The source lies buried: ancient seawater, trapped beneath the ice for perhaps a million years…'),
+('map','pressurized in a hidden reservoir, three kilometers upstream.'),
+('falls','When a glacial drop opens the plumbing, that brine punches through…'),
+('falls','rusting the instant it meets air.'),
+('open','A glacier that bleeds, a lake that feels it —'),
+('timelapse','and a time-lapse camera that caught the whole thing.'),
+('close','This is Blood Falls, seen from the field.')])]
 def weight(s):return sum(max(1,len(re.sub(r'[^a-zA-Z0-9]','',w)))**.65 for w in s.split())
 voice=array.array('f');phrases=[];takes=[];offset=0
 for file,clauses in parts:
@@ -68,7 +66,7 @@ for p in phrases:
  total=sum(weight(' '.join(g)) for g in groups);cursor=p['start']
  for g in groups:
   end=cursor+(p['end']-p['start'])*weight(' '.join(g))/total;captions.append(dict(start=round(cursor,4),end=round(end,4),text=' '.join(g)));cursor=end
-n=dict(title='Blood Falls: The Glacier That Bleeds',voiceId='voice-23',voiceNote='Same selected Arena voice and method as the established film pipeline. Native speed.',speed=1,width=1440,height=2560,fps=24,duration=duration,audio='assets/narration.mp3',losslessMix='assets/narration-master.flac',losslessMasterSha256=hashlib.sha256((P/'assets/narration-master.flac').read_bytes()).hexdigest(),takes=takes,phrases=phrases,captions=captions,timingMethod='Measured take lengths and nearby silence-boundary sentence estimates; proportional word groups. Not forced word alignment.')
+n=dict(title='Blood Falls: The Glacier That Bleeds',voiceId='voice-24',voiceNote='Fresh voice battle pick (voice-24). Native speed.',speed=1,width=1440,height=2560,fps=24,duration=duration,audio='assets/narration.mp3',losslessMix='assets/narration-master.flac',losslessMasterSha256=hashlib.sha256((P/'assets/narration-master.flac').read_bytes()).hexdigest(),takes=takes,phrases=phrases,captions=captions,timingMethod='Measured take lengths and nearby silence-boundary sentence estimates; proportional word groups. Not forced word alignment.')
 (P/'narration.json').write_text(json.dumps(n,indent=2)+'\n');(P/'script.txt').write_text('\n\n'.join(p['text'] for p in phrases)+'\n')
 def stamp(t):
  ms=round(t*1000);return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'

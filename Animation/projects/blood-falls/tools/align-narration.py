@@ -5,11 +5,11 @@ from pocketsphinx import Decoder
 import imageio_ffmpeg
 P=Path(__file__).resolve().parents[1]
 n=json.loads((P/'narration.json').read_text());old=[dict(p) for p in n['phrases']]
-starts=[0,6,12,20,28];words=[];takeReports=[]
+starts=[0,6,12,19,26];words=[];takeReports=[]
 def normalize(w):
  w=w.lower().replace('’',"'")
  if w.strip('.,!?…')=='fast-moving':return ['fast','moving']
- if w.strip('.,!?…')=='saltiest':return ['salty','east']
+ if w.strip('.,!?…')=='thermistors':return ['therm','is','stores']
  if w.strip('.,!?…')=='nanospheres':return ['nano','spheres']
  if w.strip('.,!?…')=='Third':return ['third']
  return re.findall(r"[a-z]+(?:'[a-z]+)?",w)
@@ -17,7 +17,8 @@ for takeIndex,take in enumerate(n['takes']):
  original=[];spoken=[]
  for pi in range(starts[takeIndex],starts[takeIndex+1]):
   for wi,display in enumerate(n['phrases'][pi]['text'].split()):
-   normalized=normalize(display);assert normalized
+   normalized=normalize(display)
+   if not normalized:continue
    original.append(dict(text=display,phrase=pi,phraseWord=wi,normalized=normalized));spoken.extend(normalized)
  d=Decoder(samprate=16000,loglevel='ERROR')
  missing=[w for w in sorted(set(spoken)) if not d.lookup_word(w)]
