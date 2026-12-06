@@ -1,16 +1,10 @@
 {
-  "pictureRevision": 2,
+  "pictureRevision": 3,
   "approvedRevision": 1,
   "mode": "preview-only",
-  "source": {
-    "repository": "https://github.com/hdugan/MCM_2018BloodFallsEvent",
-    "authors": "Doran, Siegfried, Dugan, Hubbard & Lawrence (2018)",
-    "license": "CC BY-NC 4.0",
-    "assets": "61 daily field-camera stills (2018-09-01..2018-10-31, Campbell Scientific CC5MPX) + study figures 1-3; reframed only, credit shown on screen in the closing card"
-  },
   "blocks": [
     {
-      "reason": "New film, revision 2: photo-documentary built from the pulled repository visuals (Ken Burns + real time-lapse) with a freshly generated voice-24 narration. Render authorization is per film: the user must explicitly request the 2K render for this project before encoding is allowed. Live preview and frame QA are unrestricted.",
+      "reason": "Revision 3: the original connected-world film restored unchanged; the voiceover was re-recorded with freshly generated voice-24 over the same script. Render authorization is per film: the user must explicitly request the 2K render for this project before encoding is allowed. Live preview and frame QA are unrestricted.",
       "until": "explicit user request for this film"
     }
   ]

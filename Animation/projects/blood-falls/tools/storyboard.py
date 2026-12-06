@@ -4,32 +4,34 @@ import json,math,re
 P=Path(__file__).resolve().parents[1];n=json.loads((P/'narration.json').read_text());assert n.get('words'),'Run align-narration.py first'
 # (word / exact occurrence, scene, shot variant, essential cue).
 plan={
-0:[(0,'open',0,None),('bleeds','open',1,None)],
-1:[('September','open',0,None),('harder','open',1,None)],
-2:[(0,'map',0,None),('instruments','map',1,None)],
-3:[('Taylor','map',0,None),('Bonney','map',1,None)],
-4:[('junction','map',0,None),('Blood','falls',1,None)],
-5:[(0,'falls',0,None),('pouring','falls',1,None)],
-6:[(0,'event',0,None),('ignites','event',1,None)],
-7:[(0,'falls',0,None),('floods','falls',1,None)],
-8:[(0,'timelapse',0,None),('day','timelapse',1,None)],
-9:[(0,'timelapse',0,None),('widening','timelapse',1,None)],
-10:[('October','timelapse',0,None),('snout','timelapse',1,None)],
-11:[(0,'falls',0,None),('strongest','falls',1,'STRONGEST EVENT EVER PHOTOGRAPHED')],
-12:[(0,'sensor',0,None)],
-13:[('GPS','sensor',0,None),('sinking','sensor',1,'GLACIER SURFACE DROPS 15 MM'),('fifteen','sensor',2,None)],
-14:[(0,'sensor',0,None),('surged','sensor',1,None)],
-15:[(0,'sensor',0,None),('thermistors','sensor',1,None)],
-16:[(0,'sensor',0,None),('deep','sensor',1,'COLD SALTY PULSES INTO THE LAKE')],
-17:[('Brine','sensor',0,None),('draining','sensor',1,None)],
-18:[(0,'sensor',0,None),('shrank','sensor',1,None)],
-19:[('buried','map',0,None),('seawater','map',1,'ANCIENT SEAWATER BENEATH THE ICE')],
-20:[('pressurized','map',0,None),('reservoir','map',1,'HIDDEN RESERVOIR, 3 KM UPSTREAM')],
-21:[(0,'falls',0,None),('punches','falls',1,None)],
-22:[(0,'falls',0,None),('rusting','falls',1,'IRON RUSTS ON CONTACT WITH AIR')],
-23:[(0,'open',0,None),('feels','open',1,None)],
-24:[(0,'timelapse',0,None),('caught','timelapse',1,None)],
-25:[(0,'close',0,None),('Blood','close',1,None)]}
+0:[(0,'aerial',0,None),('bleeds','aerial',1,None)],
+1:[('lava','aerial',0,None),('algae','aerial',1,None)],
+2:[('locked','aerial',0,None),('million','aerial',1,'SEALED FOR ~2 MILLION YEARS')],
+3:[(0,'glacier',0,None),('McMurdo','glacier',1,None)],
+4:[('pouring','glacier',0,None),('snout','glacier',1,None),('strangest','glacier',2,None)],
+5:[(0,'falls',0,None)],
+6:[(0,'falls',0,None),('Taylor','falls',1,None),('stain','falls',2,None)],
+7:[(0,'falls',0,None),('algae','falls',1,None)],
+8:[(0,'lake',0,None),('flows','lake',1,None),('clear','lake',2,None)],
+9:[(0,'falls',0,None),('blood-red','falls',1,None)],
+10:[(0,'camp',0,None),('frozen','camp',1,None)],
+11:[('measuring','camp',0,None),('pulse','camp',1,None)],
+12:[(0,'sub',0,None)],
+13:[('Buried','sub',0,None),('hundred','sub',1,'RESERVOIR: 400 M DEEP, 3 KM UPSTREAM'),('upstream','sub',2,None)],
+14:[(0,'sub',0,None),('seawater','sub',1,None),('million','sub',2,None)],
+15:[('concentrated','sub',0,None),('saltiest','sub',1,None)],
+16:[('salty','sub',0,None),('minus','sub',1,None)],
+17:[('heat','sub',0,None),('freezes','sub',1,None),('channel','sub',2,None)],
+18:[('Pressure','sub',0,None),('builds','sub',1,None),('punches','sub',2,None)],
+19:[(0,'lake',0,None),('red','lake',1,None),('waves','lake',2,None)],
+20:[(0,'micro',0,None)],
+21:[('brine','micro',0,None),('microbes','micro',1,None),('sun','micro',2,None)],
+22:[('surviving','micro',0,None),('sulfur','micro',1,None),('iron','micro',2,None)],
+23:[(0,'falls',0,None),('iron','falls',1,None)],
+24:[('moment','falls',0,None),('oxygen','falls',1,'IRON + OXYGEN = RUST'),('instantly','falls',2,None)],
+25:[(0,'falls',0,None),('nanospheres','falls',1,None)],
+26:[(0,'aerial',0,None),('see','aerial',1,None)],
+27:[('message','aerial',0,None),('hidden','aerial',1,None),('beneath','aerial',2,None)]}
 shots=[];anchors=[]
 def clean(w):return re.sub(r"[^a-z0-9']",'',w.lower())
 def guard_runs(compact):
@@ -72,7 +74,7 @@ for pi,p in enumerate(n['phrases']):
   # authored trigger is a later word; no spoken words are left uncovered.
   start=(0 if pi==0 else n['phrases'][pi]['start']) if i==0 else b['start'];end=compact[i+1]['start'] if i+1<len(compact) else (n['phrases'][pi+1]['start'] if pi+1<len(n['phrases']) else n['duration'])
   # Long statements get another authored insert/view at an actual word onset.
-  split=[start];limit=1.30 if b['scene'] not in ['timelapse','sensor','falls'] else 1.55
+  split=[start];limit=1.30 if b['scene'] not in ['sub','micro','falls'] else 1.55
   while end-split[-1]>limit+.30:
    target=split[-1]+1.4;candidates=[w['start'] for w in ww if split[-1]+.7<w['start']<end-.65]
    if not candidates:break
@@ -92,6 +94,6 @@ runId=-1
 for i,s in enumerate(shots):
  if i==0 or s['scene']!=shots[i-1]['scene']:runId+=1
  s['run']=runId;s['transition']='continuous' if i and s['scene']==shots[i-1]['scene'] else 'matched-cut'
- if i and s['phrase'] in [6,12,19] and shots[i-1]['phrase']!=s['phrase'] and s['scene']!=shots[i-1]['scene']:s['transition']='chapter-dissolve';s['transitionDuration']=.18
-(P/'storyboard.json').write_text(json.dumps(dict(title=n['title'],revision=1,duration=n['duration'],frames=math.ceil(n['duration']*24),shots=shots,anchors=anchors,pace='Fast word-triggered visual beats; continuous same-scene runs with tight inserts; motivated match cuts and three short chapter dissolves. No flash cuts below half a second and no constant orbit.',timing='Acoustic aligned words; every primary visual trigger equals its corresponding spoken word onset.',limits='Acoustic alignment is model-based. Photographs are used unaltered except for reframing; figure panels come from the cited study.'),indent=2)+'\n')
+ if i and s['phrase'] in [3,12,20] and shots[i-1]['phrase']!=s['phrase'] and s['scene']!=shots[i-1]['scene']:s['transition']='chapter-dissolve';s['transitionDuration']=.18
+(P/'storyboard.json').write_text(json.dumps(dict(title=n['title'],revision=1,duration=n['duration'],frames=math.ceil(n['duration']*24),shots=shots,anchors=anchors,pace='Fast word-triggered visual beats; continuous same-scene runs with tight inserts; motivated match cuts and three short chapter dissolves. No flash cuts below half a second and no constant orbit.',timing='Acoustic aligned words; every primary visual trigger equals its corresponding spoken word onset.',limits='Acoustic alignment is model-based. Glacier, stain, camp and cutaway dioramas are stylized teaching illustrations, not survey maps.'),indent=2)+'\n')
 print(len(shots),'shots;',len(anchors),'spoken-word anchors;',len(set(s['scene'] for s in shots)),'scene families; average',n['duration']/len(shots))
