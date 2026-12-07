@@ -100,3 +100,28 @@ nanospheres→nano+spheres; parts at [0,6,12,20,28]) → auto-runs
 (`tools/render.mjs`) stays blocked until the user explicitly authorizes
 it for THIS film (per-film authorization, same pattern as jet-thrust).
 Preview widths 360/540/720/1440; live preview on its own port.
+
+---
+
+# VO08 variant — rev-08 visuals cut (`?vo=08`)
+
+The user supplied the original "revision 08" master (`blood-falls-revision-08-2k.mp4`,
+2:11.76, chapters 00/THE BLEEDING → 02/THE WATER BELOW → 04/THE HIDDEN WORLD).
+Its pixels cannot be edited, so the same visuals were RE-DESIGNED on the house
+world and driven by the replaced VO:
+
+- `source/blood-falls-revision-08-2k.mp4` — the pulled master (untouched).
+- `delivery/blood-falls-revision-08-2k-voice24.mp4` — its mp4 with ONLY the
+  audio replaced (video stream-copied): `VO08-REPLACEMENT.md` has the beat table.
+- **Live variant** `index.html?vo=08` — the new visuals: recovered script
+  (`script-vo08.txt`), 9 voice-24 takes placed at the original beats,
+  `tools/prepare-audio-vo08.py` (per-take PocketSphinx alignment →
+  `narration-vo08.json`, 31 phrases / 315 words / 127 captions) →
+  `tools/storyboard-vo08.py` (103 shots, 13 runs, dissolves at chapters 01/04)
+  → `direction.js` re-paced (whip 0.0072 / 0.2228) → `ui/picture.js` draws the
+  rev-08 chapter chrome: "NN / NAME" HUD, statement titles (THE BLEEDING. /
+  THE DISCOVERY. / THE SALT. / THE RUST. / THE HIDDEN WORLD.), cutaway footer.
+- QA: `tests/vo08.mjs` GREEN (anchors exact, whip gates, chrome draws verified
+  pixel-wise, deterministic, playback synced, 5 review stills vo08-*.png).
+  Default R03 suite re-run GREEN. Policy pictureRevision 4.
+- Toggle: "↗ Rev-08 visuals cut (VO08)" button on the film page swaps variants.

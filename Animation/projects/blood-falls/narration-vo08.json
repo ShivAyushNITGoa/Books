@@ -1,0 +1,4741 @@
+{
+  "title": "Blood Falls: The Glacier That Bleeds (VO08 \u2014 revision-08 visuals cut)",
+  "voiceId": "voice-24",
+  "voiceNote": "Freshly generated voice-24, re-narration of the recovered revision-08 script.",
+  "speed": 1,
+  "width": 1440,
+  "height": 2560,
+  "fps": 24,
+  "duration": 131.763,
+  "audio": "assets/narration-vo08.mp3",
+  "losslessMix": "assets/narration-vo08.flac",
+  "losslessMasterSha256": "fcced498c1c012258f633626b4e0e974dda0ff5b6dadde31fb5a49a24ef28c0e",
+  "takes": [
+    {
+      "file": "assets/voice/vo08-g1.wav",
+      "start": 0.17,
+      "duration": 17.8329,
+      "sha256": "195e85509e80ab40c60f8a32d9e20a6703d4353b85bac3a28d233386c148cb8c"
+    },
+    {
+      "file": "assets/voice/vo08-g2.wav",
+      "start": 18.87,
+      "duration": 17.1363,
+      "sha256": "24a62540b0330be9af53b4a81e09e3d84e1e43f6509c09d84eee7229d60304da"
+    },
+    {
+      "file": "assets/voice/vo08-g3.wav",
+      "start": 38.76,
+      "duration": 20.7586,
+      "sha256": "9ae28d946548e2414c38c382c930b38b17ddaa405836c40143b8f661fac875f3"
+    },
+    {
+      "file": "assets/voice/vo08-g4.wav",
+      "start": 59.99,
+      "duration": 16.254,
+      "sha256": "e4131965392ccf37bdc9b1c542dfc28193c40367d77a0b867a1946f4437e8fb2"
+    },
+    {
+      "file": "assets/voice/vo08-g5.wav",
+      "start": 76.29,
+      "duration": 14.4544,
+      "sha256": "a6bfc4e04e9e3a8b67f79f363d4b66f6061db517f2e64fabefc801c04ee0077f"
+    },
+    {
+      "file": "assets/voice/vo08-g6.wav",
+      "start": 90.84,
+      "duration": 10.7857,
+      "sha256": "1a783f9b2aa3ce640f48ace4c2f744ecd21c496b1516cdc2a07cc1ff2d7f1beb"
+    },
+    {
+      "file": "assets/voice/vo08-g7.wav",
+      "start": 103.5,
+      "duration": 11.3429,
+      "sha256": "50f701d5280570756afeab8074e153614259bb471a7f8536fe6cc27247732257"
+    },
+    {
+      "file": "assets/voice/vo08-g8.wav",
+      "start": 115.33,
+      "duration": 8.9165,
+      "sha256": "0e6e6dd829cd795210d0ba99f7e22d29fc5a71ac374b6e9b575ee70ea887a7c3"
+    },
+    {
+      "file": "assets/voice/vo08-g9.wav",
+      "start": 124.3,
+      "duration": 5.3754,
+      "sha256": "e2af74b2e7a67ac2ccb7c880fa63cbb7eda9e11f83d779230afd28c219742c1f"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "The glacier in Antarctica is bleeding.",
+      "take": "vo08-g1.wav",
+      "start": 0.17,
+      "end": 2.42,
+      "wordStart": 0,
+      "wordEnd": 6
+    },
+    {
+      "text": "Bright red liquid pours out of a giant wall of ice, spreading across the frozen ground like an open wound.",
+      "take": "vo08-g1.wav",
+      "start": 2.75,
+      "end": 9.18,
+      "wordStart": 6,
+      "wordEnd": 26
+    },
+    {
+      "text": "But this isn't a horror movie.",
+      "take": "vo08-g1.wav",
+      "start": 9.18,
+      "end": 10.82,
+      "wordStart": 26,
+      "wordEnd": 32
+    },
+    {
+      "text": "The strangest part: the red liquid isn't from an animal, or a volcano \u2014 it comes from beneath the glacier.",
+      "take": "vo08-g1.wav",
+      "start": 11.2,
+      "end": 17.79,
+      "wordStart": 32,
+      "wordEnd": 51
+    },
+    {
+      "text": "This is Blood Falls.",
+      "take": "vo08-g2.wav",
+      "start": 19.02,
+      "end": 20.52,
+      "wordStart": 51,
+      "wordEnd": 55
+    },
+    {
+      "text": "It lies in Antarctica's McMurdo Dry Valleys, where the Taylor Glacier meets the frozen landscape.",
+      "take": "vo08-g2.wav",
+      "start": 20.83,
+      "end": 26.41,
+      "wordStart": 55,
+      "wordEnd": 70
+    },
+    {
+      "text": "Scientists first documented the phenomenon in nineteen eleven.",
+      "take": "vo08-g2.wav",
+      "start": 26.68,
+      "end": 29.73,
+      "wordStart": 70,
+      "wordEnd": 78
+    },
+    {
+      "text": "For years, the red color looked impossible to explain.",
+      "take": "vo08-g2.wav",
+      "start": 29.99,
+      "end": 33.17,
+      "wordStart": 78,
+      "wordEnd": 87
+    },
+    {
+      "text": "But the real story hid beneath the ice.",
+      "take": "vo08-g2.wav",
+      "start": 33.37,
+      "end": 35.86,
+      "wordStart": 87,
+      "wordEnd": 95
+    },
+    {
+      "text": "Beneath the glacier lies a salty reservoir of water, rich in iron \u2014",
+      "take": "vo08-g3.wav",
+      "start": 38.76,
+      "end": 43.05,
+      "wordStart": 95,
+      "wordEnd": 107
+    },
+    {
+      "text": "believed to be connected to an ancient marine environment, from a time when seawater flooded the valley.",
+      "take": "vo08-g3.wav",
+      "start": 43.05,
+      "end": 48.52,
+      "wordStart": 107,
+      "wordEnd": 124
+    },
+    {
+      "text": "Then the glacier advanced, covering and isolating the salty water beneath.",
+      "take": "vo08-g3.wav",
+      "start": 48.8,
+      "end": 52.98,
+      "wordStart": 124,
+      "wordEnd": 135
+    },
+    {
+      "text": "And somehow, this reservoir stayed liquid.",
+      "take": "vo08-g3.wav",
+      "start": 53.22,
+      "end": 56.11,
+      "wordStart": 135,
+      "wordEnd": 141
+    },
+    {
+      "text": "How, in one of the coldest places on Earth?",
+      "take": "vo08-g3.wav",
+      "start": 56.45,
+      "end": 59.35,
+      "wordStart": 141,
+      "wordEnd": 150
+    },
+    {
+      "text": "The answer is its high salt content.",
+      "take": "vo08-g4.wav",
+      "start": 59.99,
+      "end": 62.69,
+      "wordStart": 150,
+      "wordEnd": 157
+    },
+    {
+      "text": "The salt lowers the freezing point, allowing the brine to stay liquid even in freezing conditions.",
+      "take": "vo08-g4.wav",
+      "start": 63.0,
+      "end": 68.44,
+      "wordStart": 157,
+      "wordEnd": 173
+    },
+    {
+      "text": "And when this iron-rich water finally escapes, something incredible happens:",
+      "take": "vo08-g4.wav",
+      "start": 68.79,
+      "end": 73.37,
+      "wordStart": 173,
+      "wordEnd": 183
+    },
+    {
+      "text": "the iron reacts with oxygen in the air.",
+      "take": "vo08-g4.wav",
+      "start": 73.82,
+      "end": 75.94,
+      "wordStart": 183,
+      "wordEnd": 191
+    },
+    {
+      "text": "Forming tiny oxidized, iron-rich particles.",
+      "take": "vo08-g5.wav",
+      "start": 76.36,
+      "end": 79.31,
+      "wordStart": 191,
+      "wordEnd": 196
+    },
+    {
+      "text": "It's the same chemistry responsible for rust.",
+      "take": "vo08-g5.wav",
+      "start": 79.7,
+      "end": 81.97,
+      "wordStart": 196,
+      "wordEnd": 203
+    },
+    {
+      "text": "And that reaction stains the ice a deep reddish orange.",
+      "take": "vo08-g5.wav",
+      "start": 82.26,
+      "end": 85.52,
+      "wordStart": 203,
+      "wordEnd": 213
+    },
+    {
+      "text": "That's why the glacier appears to bleed.",
+      "take": "vo08-g5.wav",
+      "start": 85.72,
+      "end": 87.93,
+      "wordStart": 213,
+      "wordEnd": 220
+    },
+    {
+      "text": "But there's something even stranger hiding beneath.",
+      "take": "vo08-g5.wav",
+      "start": 87.93,
+      "end": 90.58,
+      "wordStart": 220,
+      "wordEnd": 227
+    },
+    {
+      "text": "Scientists have discovered microorganisms living in this dark, salty environment.",
+      "take": "vo08-g6.wav",
+      "start": 90.93,
+      "end": 95.43,
+      "wordStart": 227,
+      "wordEnd": 237
+    },
+    {
+      "text": "They survive without sunlight, using chemical reactions involving iron and sulfur to obtain energy.",
+      "take": "vo08-g6.wav",
+      "start": 95.78,
+      "end": 101.47,
+      "wordStart": 237,
+      "wordEnd": 251
+    },
+    {
+      "text": "Just tiny organisms surviving in an isolated world.",
+      "take": "vo08-g7.wav",
+      "start": 103.57,
+      "end": 106.76,
+      "wordStart": 251,
+      "wordEnd": 259
+    },
+    {
+      "text": "That's what makes Blood Falls so fascinating.",
+      "take": "vo08-g7.wav",
+      "start": 107.07,
+      "end": 109.48,
+      "wordStart": 259,
+      "wordEnd": 266
+    },
+    {
+      "text": "What looks like blood pouring from a glacier is actually a window into a hidden ecosystem.",
+      "take": "vo08-g7.wav",
+      "start": 109.84,
+      "end": 114.72,
+      "wordStart": 266,
+      "wordEnd": 282
+    },
+    {
+      "text": "A place where ancient salty water, unusual chemistry, and microscopic life have created one of Antarctica's strangest natural wonders.",
+      "take": "vo08-g8.wav",
+      "start": 115.42,
+      "end": 124.08,
+      "wordStart": 282,
+      "wordEnd": 301
+    },
+    {
+      "text": "Sometimes the most extraordinary things on Earth aren't on its surface.",
+      "take": "vo08-g9.wav",
+      "start": 124.37,
+      "end": 127.89,
+      "wordStart": 301,
+      "wordEnd": 312
+    },
+    {
+      "text": "They're hidden underneath.",
+      "take": "vo08-g9.wav",
+      "start": 128.29,
+      "end": 129.67,
+      "wordStart": 312,
+      "wordEnd": 315
+    }
+  ],
+  "words": [
+    {
+      "text": "The",
+      "phrase": 0,
+      "start": 0.17,
+      "end": 0.35
+    },
+    {
+      "text": "glacier",
+      "phrase": 0,
+      "start": 0.35,
+      "end": 0.93
+    },
+    {
+      "text": "in",
+      "phrase": 0,
+      "start": 0.93,
+      "end": 1.02
+    },
+    {
+      "text": "Antarctica",
+      "phrase": 0,
+      "start": 1.02,
+      "end": 1.71
+    },
+    {
+      "text": "is",
+      "phrase": 0,
+      "start": 1.71,
+      "end": 1.83
+    },
+    {
+      "text": "bleeding.",
+      "phrase": 0,
+      "start": 1.83,
+      "end": 2.42
+    },
+    {
+      "text": "Bright",
+      "phrase": 1,
+      "start": 2.75,
+      "end": 3.23
+    },
+    {
+      "text": "red",
+      "phrase": 1,
+      "start": 3.23,
+      "end": 3.51
+    },
+    {
+      "text": "liquid",
+      "phrase": 1,
+      "start": 3.51,
+      "end": 4.03
+    },
+    {
+      "text": "pours",
+      "phrase": 1,
+      "start": 4.03,
+      "end": 4.39
+    },
+    {
+      "text": "out",
+      "phrase": 1,
+      "start": 4.39,
+      "end": 4.56
+    },
+    {
+      "text": "of",
+      "phrase": 1,
+      "start": 4.56,
+      "end": 4.65
+    },
+    {
+      "text": "a",
+      "phrase": 1,
+      "start": 4.65,
+      "end": 4.71
+    },
+    {
+      "text": "giant",
+      "phrase": 1,
+      "start": 4.71,
+      "end": 5.2
+    },
+    {
+      "text": "wall",
+      "phrase": 1,
+      "start": 5.2,
+      "end": 5.5
+    },
+    {
+      "text": "of",
+      "phrase": 1,
+      "start": 5.5,
+      "end": 5.61
+    },
+    {
+      "text": "ice,",
+      "phrase": 1,
+      "start": 5.61,
+      "end": 6.08
+    },
+    {
+      "text": "spreading",
+      "phrase": 1,
+      "start": 6.21,
+      "end": 6.62
+    },
+    {
+      "text": "across",
+      "phrase": 1,
+      "start": 6.62,
+      "end": 6.98
+    },
+    {
+      "text": "the",
+      "phrase": 1,
+      "start": 6.98,
+      "end": 7.07
+    },
+    {
+      "text": "frozen",
+      "phrase": 1,
+      "start": 7.07,
+      "end": 7.57
+    },
+    {
+      "text": "ground",
+      "phrase": 1,
+      "start": 7.57,
+      "end": 7.99
+    },
+    {
+      "text": "like",
+      "phrase": 1,
+      "start": 7.99,
+      "end": 8.16
+    },
+    {
+      "text": "an",
+      "phrase": 1,
+      "start": 8.16,
+      "end": 8.26
+    },
+    {
+      "text": "open",
+      "phrase": 1,
+      "start": 8.26,
+      "end": 8.64
+    },
+    {
+      "text": "wound.",
+      "phrase": 1,
+      "start": 8.64,
+      "end": 9.18
+    },
+    {
+      "text": "But",
+      "phrase": 2,
+      "start": 9.18,
+      "end": 9.64
+    },
+    {
+      "text": "this",
+      "phrase": 2,
+      "start": 9.64,
+      "end": 9.82
+    },
+    {
+      "text": "isn't",
+      "phrase": 2,
+      "start": 9.82,
+      "end": 10.08
+    },
+    {
+      "text": "a",
+      "phrase": 2,
+      "start": 10.08,
+      "end": 10.14
+    },
+    {
+      "text": "horror",
+      "phrase": 2,
+      "start": 10.14,
+      "end": 10.44
+    },
+    {
+      "text": "movie.",
+      "phrase": 2,
+      "start": 10.44,
+      "end": 10.82
+    },
+    {
+      "text": "The",
+      "phrase": 3,
+      "start": 11.2,
+      "end": 11.29
+    },
+    {
+      "text": "strangest",
+      "phrase": 3,
+      "start": 11.29,
+      "end": 11.79
+    },
+    {
+      "text": "part:",
+      "phrase": 3,
+      "start": 11.79,
+      "end": 12.17
+    },
+    {
+      "text": "the",
+      "phrase": 3,
+      "start": 12.53,
+      "end": 12.7
+    },
+    {
+      "text": "red",
+      "phrase": 3,
+      "start": 12.7,
+      "end": 13.0
+    },
+    {
+      "text": "liquid",
+      "phrase": 3,
+      "start": 13.0,
+      "end": 13.42
+    },
+    {
+      "text": "isn't",
+      "phrase": 3,
+      "start": 13.42,
+      "end": 13.7
+    },
+    {
+      "text": "from",
+      "phrase": 3,
+      "start": 13.7,
+      "end": 13.89
+    },
+    {
+      "text": "an",
+      "phrase": 3,
+      "start": 13.89,
+      "end": 13.98
+    },
+    {
+      "text": "animal,",
+      "phrase": 3,
+      "start": 13.98,
+      "end": 14.41
+    },
+    {
+      "text": "or",
+      "phrase": 3,
+      "start": 14.7,
+      "end": 14.94
+    },
+    {
+      "text": "a",
+      "phrase": 3,
+      "start": 14.94,
+      "end": 14.97
+    },
+    {
+      "text": "volcano",
+      "phrase": 3,
+      "start": 14.97,
+      "end": 15.6
+    },
+    {
+      "text": "it",
+      "phrase": 3,
+      "start": 15.99,
+      "end": 16.15
+    },
+    {
+      "text": "comes",
+      "phrase": 3,
+      "start": 16.15,
+      "end": 16.46
+    },
+    {
+      "text": "from",
+      "phrase": 3,
+      "start": 16.46,
+      "end": 16.64
+    },
+    {
+      "text": "beneath",
+      "phrase": 3,
+      "start": 16.64,
+      "end": 17.12
+    },
+    {
+      "text": "the",
+      "phrase": 3,
+      "start": 17.12,
+      "end": 17.2
+    },
+    {
+      "text": "glacier.",
+      "phrase": 3,
+      "start": 17.2,
+      "end": 17.79
+    },
+    {
+      "text": "This",
+      "phrase": 4,
+      "start": 19.02,
+      "end": 19.41
+    },
+    {
+      "text": "is",
+      "phrase": 4,
+      "start": 19.41,
+      "end": 19.61
+    },
+    {
+      "text": "Blood",
+      "phrase": 4,
+      "start": 19.61,
+      "end": 19.88
+    },
+    {
+      "text": "Falls.",
+      "phrase": 4,
+      "start": 19.88,
+      "end": 20.52
+    },
+    {
+      "text": "It",
+      "phrase": 5,
+      "start": 20.83,
+      "end": 20.97
+    },
+    {
+      "text": "lies",
+      "phrase": 5,
+      "start": 20.97,
+      "end": 21.34
+    },
+    {
+      "text": "in",
+      "phrase": 5,
+      "start": 21.34,
+      "end": 21.43
+    },
+    {
+      "text": "Antarctica's",
+      "phrase": 5,
+      "start": 21.43,
+      "end": 22.14
+    },
+    {
+      "text": "McMurdo",
+      "phrase": 5,
+      "start": 22.14,
+      "end": 22.67
+    },
+    {
+      "text": "Dry",
+      "phrase": 5,
+      "start": 22.67,
+      "end": 22.97
+    },
+    {
+      "text": "Valleys,",
+      "phrase": 5,
+      "start": 22.97,
+      "end": 23.55
+    },
+    {
+      "text": "where",
+      "phrase": 5,
+      "start": 23.74,
+      "end": 23.88
+    },
+    {
+      "text": "the",
+      "phrase": 5,
+      "start": 23.88,
+      "end": 23.99
+    },
+    {
+      "text": "Taylor",
+      "phrase": 5,
+      "start": 23.99,
+      "end": 24.36
+    },
+    {
+      "text": "Glacier",
+      "phrase": 5,
+      "start": 24.36,
+      "end": 24.9
+    },
+    {
+      "text": "meets",
+      "phrase": 5,
+      "start": 24.9,
+      "end": 25.23
+    },
+    {
+      "text": "the",
+      "phrase": 5,
+      "start": 25.23,
+      "end": 25.33
+    },
+    {
+      "text": "frozen",
+      "phrase": 5,
+      "start": 25.33,
+      "end": 25.8
+    },
+    {
+      "text": "landscape.",
+      "phrase": 5,
+      "start": 25.8,
+      "end": 26.41
+    },
+    {
+      "text": "Scientists",
+      "phrase": 6,
+      "start": 26.68,
+      "end": 27.33
+    },
+    {
+      "text": "first",
+      "phrase": 6,
+      "start": 27.33,
+      "end": 27.64
+    },
+    {
+      "text": "documented",
+      "phrase": 6,
+      "start": 27.64,
+      "end": 28.16
+    },
+    {
+      "text": "the",
+      "phrase": 6,
+      "start": 28.16,
+      "end": 28.23
+    },
+    {
+      "text": "phenomenon",
+      "phrase": 6,
+      "start": 28.23,
+      "end": 28.76
+    },
+    {
+      "text": "in",
+      "phrase": 6,
+      "start": 28.76,
+      "end": 28.86
+    },
+    {
+      "text": "nineteen",
+      "phrase": 6,
+      "start": 28.86,
+      "end": 29.27
+    },
+    {
+      "text": "eleven.",
+      "phrase": 6,
+      "start": 29.27,
+      "end": 29.73
+    },
+    {
+      "text": "For",
+      "phrase": 7,
+      "start": 29.99,
+      "end": 30.1
+    },
+    {
+      "text": "years,",
+      "phrase": 7,
+      "start": 30.1,
+      "end": 30.72
+    },
+    {
+      "text": "the",
+      "phrase": 7,
+      "start": 30.94,
+      "end": 31.04
+    },
+    {
+      "text": "red",
+      "phrase": 7,
+      "start": 31.04,
+      "end": 31.3
+    },
+    {
+      "text": "color",
+      "phrase": 7,
+      "start": 31.3,
+      "end": 31.67
+    },
+    {
+      "text": "looked",
+      "phrase": 7,
+      "start": 31.67,
+      "end": 31.96
+    },
+    {
+      "text": "impossible",
+      "phrase": 7,
+      "start": 31.96,
+      "end": 32.53
+    },
+    {
+      "text": "to",
+      "phrase": 7,
+      "start": 32.53,
+      "end": 32.65
+    },
+    {
+      "text": "explain.",
+      "phrase": 7,
+      "start": 32.65,
+      "end": 33.17
+    },
+    {
+      "text": "But",
+      "phrase": 8,
+      "start": 33.37,
+      "end": 33.54
+    },
+    {
+      "text": "the",
+      "phrase": 8,
+      "start": 33.54,
+      "end": 33.62
+    },
+    {
+      "text": "real",
+      "phrase": 8,
+      "start": 33.62,
+      "end": 33.94
+    },
+    {
+      "text": "story",
+      "phrase": 8,
+      "start": 33.94,
+      "end": 34.43
+    },
+    {
+      "text": "hid",
+      "phrase": 8,
+      "start": 34.43,
+      "end": 34.79
+    },
+    {
+      "text": "beneath",
+      "phrase": 8,
+      "start": 34.79,
+      "end": 35.23
+    },
+    {
+      "text": "the",
+      "phrase": 8,
+      "start": 35.23,
+      "end": 35.38
+    },
+    {
+      "text": "ice.",
+      "phrase": 8,
+      "start": 35.38,
+      "end": 35.86
+    },
+    {
+      "text": "Beneath",
+      "phrase": 9,
+      "start": 38.76,
+      "end": 39.23
+    },
+    {
+      "text": "the",
+      "phrase": 9,
+      "start": 39.23,
+      "end": 39.3
+    },
+    {
+      "text": "glacier",
+      "phrase": 9,
+      "start": 39.3,
+      "end": 39.79
+    },
+    {
+      "text": "lies",
+      "phrase": 9,
+      "start": 39.79,
+      "end": 40.08
+    },
+    {
+      "text": "a",
+      "phrase": 9,
+      "start": 40.08,
+      "end": 40.12
+    },
+    {
+      "text": "salty",
+      "phrase": 9,
+      "start": 40.12,
+      "end": 40.57
+    },
+    {
+      "text": "reservoir",
+      "phrase": 9,
+      "start": 40.57,
+      "end": 41.21
+    },
+    {
+      "text": "of",
+      "phrase": 9,
+      "start": 41.21,
+      "end": 41.32
+    },
+    {
+      "text": "water,",
+      "phrase": 9,
+      "start": 41.32,
+      "end": 41.83
+    },
+    {
+      "text": "rich",
+      "phrase": 9,
+      "start": 42.17,
+      "end": 42.5
+    },
+    {
+      "text": "in",
+      "phrase": 9,
+      "start": 42.5,
+      "end": 42.63
+    },
+    {
+      "text": "iron",
+      "phrase": 9,
+      "start": 42.63,
+      "end": 43.05
+    },
+    {
+      "text": "believed",
+      "phrase": 10,
+      "start": 43.05,
+      "end": 43.42
+    },
+    {
+      "text": "to",
+      "phrase": 10,
+      "start": 43.42,
+      "end": 43.5
+    },
+    {
+      "text": "be",
+      "phrase": 10,
+      "start": 43.5,
+      "end": 43.63
+    },
+    {
+      "text": "connected",
+      "phrase": 10,
+      "start": 43.63,
+      "end": 44.13
+    },
+    {
+      "text": "to",
+      "phrase": 10,
+      "start": 44.13,
+      "end": 44.25
+    },
+    {
+      "text": "an",
+      "phrase": 10,
+      "start": 44.25,
+      "end": 44.35
+    },
+    {
+      "text": "ancient",
+      "phrase": 10,
+      "start": 44.35,
+      "end": 44.77
+    },
+    {
+      "text": "marine",
+      "phrase": 10,
+      "start": 44.77,
+      "end": 45.07
+    },
+    {
+      "text": "environment,",
+      "phrase": 10,
+      "start": 45.07,
+      "end": 45.78
+    },
+    {
+      "text": "from",
+      "phrase": 10,
+      "start": 46.09,
+      "end": 46.27
+    },
+    {
+      "text": "a",
+      "phrase": 10,
+      "start": 46.27,
+      "end": 46.32
+    },
+    {
+      "text": "time",
+      "phrase": 10,
+      "start": 46.32,
+      "end": 46.71
+    },
+    {
+      "text": "when",
+      "phrase": 10,
+      "start": 46.71,
+      "end": 46.89
+    },
+    {
+      "text": "seawater",
+      "phrase": 10,
+      "start": 46.89,
+      "end": 47.52
+    },
+    {
+      "text": "flooded",
+      "phrase": 10,
+      "start": 47.52,
+      "end": 47.98
+    },
+    {
+      "text": "the",
+      "phrase": 10,
+      "start": 47.98,
+      "end": 48.05
+    },
+    {
+      "text": "valley.",
+      "phrase": 10,
+      "start": 48.05,
+      "end": 48.52
+    },
+    {
+      "text": "Then",
+      "phrase": 11,
+      "start": 48.8,
+      "end": 49.14
+    },
+    {
+      "text": "the",
+      "phrase": 11,
+      "start": 49.14,
+      "end": 49.23
+    },
+    {
+      "text": "glacier",
+      "phrase": 11,
+      "start": 49.23,
+      "end": 49.73
+    },
+    {
+      "text": "advanced,",
+      "phrase": 11,
+      "start": 49.73,
+      "end": 50.32
+    },
+    {
+      "text": "covering",
+      "phrase": 11,
+      "start": 50.54,
+      "end": 50.98
+    },
+    {
+      "text": "and",
+      "phrase": 11,
+      "start": 50.98,
+      "end": 51.12
+    },
+    {
+      "text": "isolating",
+      "phrase": 11,
+      "start": 51.12,
+      "end": 51.77
+    },
+    {
+      "text": "the",
+      "phrase": 11,
+      "start": 51.77,
+      "end": 51.83
+    },
+    {
+      "text": "salty",
+      "phrase": 11,
+      "start": 51.83,
+      "end": 52.19
+    },
+    {
+      "text": "water",
+      "phrase": 11,
+      "start": 52.19,
+      "end": 52.5
+    },
+    {
+      "text": "beneath.",
+      "phrase": 11,
+      "start": 52.5,
+      "end": 52.98
+    },
+    {
+      "text": "And",
+      "phrase": 12,
+      "start": 53.22,
+      "end": 53.4
+    },
+    {
+      "text": "somehow,",
+      "phrase": 12,
+      "start": 53.4,
+      "end": 54.03
+    },
+    {
+      "text": "this",
+      "phrase": 12,
+      "start": 54.33,
+      "end": 54.64
+    },
+    {
+      "text": "reservoir",
+      "phrase": 12,
+      "start": 54.64,
+      "end": 55.25
+    },
+    {
+      "text": "stayed",
+      "phrase": 12,
+      "start": 55.25,
+      "end": 55.65
+    },
+    {
+      "text": "liquid.",
+      "phrase": 12,
+      "start": 55.65,
+      "end": 56.11
+    },
+    {
+      "text": "How,",
+      "phrase": 13,
+      "start": 56.45,
+      "end": 56.98
+    },
+    {
+      "text": "in",
+      "phrase": 13,
+      "start": 57.26,
+      "end": 57.44
+    },
+    {
+      "text": "one",
+      "phrase": 13,
+      "start": 57.44,
+      "end": 57.62
+    },
+    {
+      "text": "of",
+      "phrase": 13,
+      "start": 57.62,
+      "end": 57.73
+    },
+    {
+      "text": "the",
+      "phrase": 13,
+      "start": 57.73,
+      "end": 57.82
+    },
+    {
+      "text": "coldest",
+      "phrase": 13,
+      "start": 57.82,
+      "end": 58.39
+    },
+    {
+      "text": "places",
+      "phrase": 13,
+      "start": 58.39,
+      "end": 58.79
+    },
+    {
+      "text": "on",
+      "phrase": 13,
+      "start": 58.79,
+      "end": 58.91
+    },
+    {
+      "text": "Earth?",
+      "phrase": 13,
+      "start": 58.91,
+      "end": 59.35
+    },
+    {
+      "text": "The",
+      "phrase": 14,
+      "start": 59.99,
+      "end": 60.27
+    },
+    {
+      "text": "answer",
+      "phrase": 14,
+      "start": 60.27,
+      "end": 60.75
+    },
+    {
+      "text": "is",
+      "phrase": 14,
+      "start": 60.99,
+      "end": 61.13
+    },
+    {
+      "text": "its",
+      "phrase": 14,
+      "start": 61.13,
+      "end": 61.27
+    },
+    {
+      "text": "high",
+      "phrase": 14,
+      "start": 61.27,
+      "end": 61.63
+    },
+    {
+      "text": "salt",
+      "phrase": 14,
+      "start": 61.63,
+      "end": 62.06
+    },
+    {
+      "text": "content.",
+      "phrase": 14,
+      "start": 62.06,
+      "end": 62.69
+    },
+    {
+      "text": "The",
+      "phrase": 15,
+      "start": 63.0,
+      "end": 63.11
+    },
+    {
+      "text": "salt",
+      "phrase": 15,
+      "start": 63.11,
+      "end": 63.55
+    },
+    {
+      "text": "lowers",
+      "phrase": 15,
+      "start": 63.55,
+      "end": 63.9
+    },
+    {
+      "text": "the",
+      "phrase": 15,
+      "start": 63.9,
+      "end": 63.99
+    },
+    {
+      "text": "freezing",
+      "phrase": 15,
+      "start": 63.99,
+      "end": 64.44
+    },
+    {
+      "text": "point,",
+      "phrase": 15,
+      "start": 64.44,
+      "end": 64.84
+    },
+    {
+      "text": "allowing",
+      "phrase": 15,
+      "start": 65.05,
+      "end": 65.44
+    },
+    {
+      "text": "the",
+      "phrase": 15,
+      "start": 65.44,
+      "end": 65.51
+    },
+    {
+      "text": "brine",
+      "phrase": 15,
+      "start": 65.51,
+      "end": 65.95
+    },
+    {
+      "text": "to",
+      "phrase": 15,
+      "start": 65.95,
+      "end": 66.05
+    },
+    {
+      "text": "stay",
+      "phrase": 15,
+      "start": 66.05,
+      "end": 66.33
+    },
+    {
+      "text": "liquid",
+      "phrase": 15,
+      "start": 66.33,
+      "end": 66.75
+    },
+    {
+      "text": "even",
+      "phrase": 15,
+      "start": 66.75,
+      "end": 67.15
+    },
+    {
+      "text": "in",
+      "phrase": 15,
+      "start": 67.15,
+      "end": 67.26
+    },
+    {
+      "text": "freezing",
+      "phrase": 15,
+      "start": 67.26,
+      "end": 67.76
+    },
+    {
+      "text": "conditions.",
+      "phrase": 15,
+      "start": 67.76,
+      "end": 68.44
+    },
+    {
+      "text": "And",
+      "phrase": 16,
+      "start": 68.79,
+      "end": 68.92
+    },
+    {
+      "text": "when",
+      "phrase": 16,
+      "start": 68.92,
+      "end": 69.1
+    },
+    {
+      "text": "this",
+      "phrase": 16,
+      "start": 69.1,
+      "end": 69.35
+    },
+    {
+      "text": "iron-rich",
+      "phrase": 16,
+      "start": 69.35,
+      "end": 69.87
+    },
+    {
+      "text": "water",
+      "phrase": 16,
+      "start": 69.87,
+      "end": 70.28
+    },
+    {
+      "text": "finally",
+      "phrase": 16,
+      "start": 70.28,
+      "end": 70.77
+    },
+    {
+      "text": "escapes,",
+      "phrase": 16,
+      "start": 70.77,
+      "end": 71.47
+    },
+    {
+      "text": "something",
+      "phrase": 16,
+      "start": 71.63,
+      "end": 72.08
+    },
+    {
+      "text": "incredible",
+      "phrase": 16,
+      "start": 72.08,
+      "end": 72.74
+    },
+    {
+      "text": "happens:",
+      "phrase": 16,
+      "start": 72.74,
+      "end": 73.37
+    },
+    {
+      "text": "the",
+      "phrase": 17,
+      "start": 73.82,
+      "end": 74.0
+    },
+    {
+      "text": "iron",
+      "phrase": 17,
+      "start": 74.0,
+      "end": 74.39
+    },
+    {
+      "text": "reacts",
+      "phrase": 17,
+      "start": 74.39,
+      "end": 74.82
+    },
+    {
+      "text": "with",
+      "phrase": 17,
+      "start": 74.82,
+      "end": 74.95
+    },
+    {
+      "text": "oxygen",
+      "phrase": 17,
+      "start": 74.95,
+      "end": 75.43
+    },
+    {
+      "text": "in",
+      "phrase": 17,
+      "start": 75.43,
+      "end": 75.56
+    },
+    {
+      "text": "the",
+      "phrase": 17,
+      "start": 75.56,
+      "end": 75.7
+    },
+    {
+      "text": "air.",
+      "phrase": 17,
+      "start": 75.7,
+      "end": 75.94
+    },
+    {
+      "text": "Forming",
+      "phrase": 18,
+      "start": 76.36,
+      "end": 76.78
+    },
+    {
+      "text": "tiny",
+      "phrase": 18,
+      "start": 76.78,
+      "end": 77.28
+    },
+    {
+      "text": "oxidized,",
+      "phrase": 18,
+      "start": 77.28,
+      "end": 78.06
+    },
+    {
+      "text": "iron-rich",
+      "phrase": 18,
+      "start": 78.06,
+      "end": 78.62
+    },
+    {
+      "text": "particles.",
+      "phrase": 18,
+      "start": 78.62,
+      "end": 79.31
+    },
+    {
+      "text": "It's",
+      "phrase": 19,
+      "start": 79.7,
+      "end": 79.89
+    },
+    {
+      "text": "the",
+      "phrase": 19,
+      "start": 79.89,
+      "end": 79.98
+    },
+    {
+      "text": "same",
+      "phrase": 19,
+      "start": 79.98,
+      "end": 80.31
+    },
+    {
+      "text": "chemistry",
+      "phrase": 19,
+      "start": 80.31,
+      "end": 80.75
+    },
+    {
+      "text": "responsible",
+      "phrase": 19,
+      "start": 80.75,
+      "end": 81.32
+    },
+    {
+      "text": "for",
+      "phrase": 19,
+      "start": 81.32,
+      "end": 81.48
+    },
+    {
+      "text": "rust.",
+      "phrase": 19,
+      "start": 81.48,
+      "end": 81.97
+    },
+    {
+      "text": "And",
+      "phrase": 20,
+      "start": 82.26,
+      "end": 82.42
+    },
+    {
+      "text": "that",
+      "phrase": 20,
+      "start": 82.42,
+      "end": 82.61
+    },
+    {
+      "text": "reaction",
+      "phrase": 20,
+      "start": 82.61,
+      "end": 83.08
+    },
+    {
+      "text": "stains",
+      "phrase": 20,
+      "start": 83.08,
+      "end": 83.54
+    },
+    {
+      "text": "the",
+      "phrase": 20,
+      "start": 83.54,
+      "end": 83.67
+    },
+    {
+      "text": "ice",
+      "phrase": 20,
+      "start": 83.67,
+      "end": 84.06
+    },
+    {
+      "text": "a",
+      "phrase": 20,
+      "start": 84.06,
+      "end": 84.18
+    },
+    {
+      "text": "deep",
+      "phrase": 20,
+      "start": 84.18,
+      "end": 84.56
+    },
+    {
+      "text": "reddish",
+      "phrase": 20,
+      "start": 84.56,
+      "end": 84.94
+    },
+    {
+      "text": "orange.",
+      "phrase": 20,
+      "start": 84.94,
+      "end": 85.52
+    },
+    {
+      "text": "That's",
+      "phrase": 21,
+      "start": 85.72,
+      "end": 85.99
+    },
+    {
+      "text": "why",
+      "phrase": 21,
+      "start": 85.99,
+      "end": 86.16
+    },
+    {
+      "text": "the",
+      "phrase": 21,
+      "start": 86.16,
+      "end": 86.26
+    },
+    {
+      "text": "glacier",
+      "phrase": 21,
+      "start": 86.26,
+      "end": 86.76
+    },
+    {
+      "text": "appears",
+      "phrase": 21,
+      "start": 86.76,
+      "end": 87.21
+    },
+    {
+      "text": "to",
+      "phrase": 21,
+      "start": 87.21,
+      "end": 87.3
+    },
+    {
+      "text": "bleed.",
+      "phrase": 21,
+      "start": 87.3,
+      "end": 87.93
+    },
+    {
+      "text": "But",
+      "phrase": 22,
+      "start": 87.93,
+      "end": 88.11
+    },
+    {
+      "text": "there's",
+      "phrase": 22,
+      "start": 88.11,
+      "end": 88.29
+    },
+    {
+      "text": "something",
+      "phrase": 22,
+      "start": 88.29,
+      "end": 88.76
+    },
+    {
+      "text": "even",
+      "phrase": 22,
+      "start": 88.76,
+      "end": 89.14
+    },
+    {
+      "text": "stranger",
+      "phrase": 22,
+      "start": 89.14,
+      "end": 89.65
+    },
+    {
+      "text": "hiding",
+      "phrase": 22,
+      "start": 89.65,
+      "end": 90.04
+    },
+    {
+      "text": "beneath.",
+      "phrase": 22,
+      "start": 90.04,
+      "end": 90.58
+    },
+    {
+      "text": "Scientists",
+      "phrase": 23,
+      "start": 90.93,
+      "end": 91.52
+    },
+    {
+      "text": "have",
+      "phrase": 23,
+      "start": 91.52,
+      "end": 91.63
+    },
+    {
+      "text": "discovered",
+      "phrase": 23,
+      "start": 91.63,
+      "end": 92.09
+    },
+    {
+      "text": "microorganisms",
+      "phrase": 23,
+      "start": 92.09,
+      "end": 93.04
+    },
+    {
+      "text": "living",
+      "phrase": 23,
+      "start": 93.04,
+      "end": 93.38
+    },
+    {
+      "text": "in",
+      "phrase": 23,
+      "start": 93.38,
+      "end": 93.5
+    },
+    {
+      "text": "this",
+      "phrase": 23,
+      "start": 93.5,
+      "end": 93.67
+    },
+    {
+      "text": "dark,",
+      "phrase": 23,
+      "start": 93.67,
+      "end": 94.3
+    },
+    {
+      "text": "salty",
+      "phrase": 23,
+      "start": 94.3,
+      "end": 94.74
+    },
+    {
+      "text": "environment.",
+      "phrase": 23,
+      "start": 94.74,
+      "end": 95.43
+    },
+    {
+      "text": "They",
+      "phrase": 24,
+      "start": 95.78,
+      "end": 95.92
+    },
+    {
+      "text": "survive",
+      "phrase": 24,
+      "start": 95.92,
+      "end": 96.44
+    },
+    {
+      "text": "without",
+      "phrase": 24,
+      "start": 96.44,
+      "end": 96.75
+    },
+    {
+      "text": "sunlight,",
+      "phrase": 24,
+      "start": 96.75,
+      "end": 97.37
+    },
+    {
+      "text": "using",
+      "phrase": 24,
+      "start": 97.58,
+      "end": 97.92
+    },
+    {
+      "text": "chemical",
+      "phrase": 24,
+      "start": 97.92,
+      "end": 98.36
+    },
+    {
+      "text": "reactions",
+      "phrase": 24,
+      "start": 98.36,
+      "end": 99.0
+    },
+    {
+      "text": "involving",
+      "phrase": 24,
+      "start": 99.0,
+      "end": 99.47
+    },
+    {
+      "text": "iron",
+      "phrase": 24,
+      "start": 99.47,
+      "end": 99.87
+    },
+    {
+      "text": "and",
+      "phrase": 24,
+      "start": 99.87,
+      "end": 100.01
+    },
+    {
+      "text": "sulfur",
+      "phrase": 24,
+      "start": 100.01,
+      "end": 100.49
+    },
+    {
+      "text": "to",
+      "phrase": 24,
+      "start": 100.49,
+      "end": 100.64
+    },
+    {
+      "text": "obtain",
+      "phrase": 24,
+      "start": 100.64,
+      "end": 101.03
+    },
+    {
+      "text": "energy.",
+      "phrase": 24,
+      "start": 101.03,
+      "end": 101.47
+    },
+    {
+      "text": "Just",
+      "phrase": 25,
+      "start": 103.57,
+      "end": 103.8
+    },
+    {
+      "text": "tiny",
+      "phrase": 25,
+      "start": 103.8,
+      "end": 104.31
+    },
+    {
+      "text": "organisms",
+      "phrase": 25,
+      "start": 104.31,
+      "end": 104.91
+    },
+    {
+      "text": "surviving",
+      "phrase": 25,
+      "start": 104.91,
+      "end": 105.46
+    },
+    {
+      "text": "in",
+      "phrase": 25,
+      "start": 105.46,
+      "end": 105.59
+    },
+    {
+      "text": "an",
+      "phrase": 25,
+      "start": 105.59,
+      "end": 105.69
+    },
+    {
+      "text": "isolated",
+      "phrase": 25,
+      "start": 105.69,
+      "end": 106.28
+    },
+    {
+      "text": "world.",
+      "phrase": 25,
+      "start": 106.28,
+      "end": 106.76
+    },
+    {
+      "text": "That's",
+      "phrase": 26,
+      "start": 107.07,
+      "end": 107.38
+    },
+    {
+      "text": "what",
+      "phrase": 26,
+      "start": 107.38,
+      "end": 107.55
+    },
+    {
+      "text": "makes",
+      "phrase": 26,
+      "start": 107.55,
+      "end": 107.81
+    },
+    {
+      "text": "Blood",
+      "phrase": 26,
+      "start": 107.81,
+      "end": 108.09
+    },
+    {
+      "text": "Falls",
+      "phrase": 26,
+      "start": 108.09,
+      "end": 108.49
+    },
+    {
+      "text": "so",
+      "phrase": 26,
+      "start": 108.49,
+      "end": 108.73
+    },
+    {
+      "text": "fascinating.",
+      "phrase": 26,
+      "start": 108.73,
+      "end": 109.48
+    },
+    {
+      "text": "What",
+      "phrase": 27,
+      "start": 109.84,
+      "end": 110.04
+    },
+    {
+      "text": "looks",
+      "phrase": 27,
+      "start": 110.04,
+      "end": 110.32
+    },
+    {
+      "text": "like",
+      "phrase": 27,
+      "start": 110.32,
+      "end": 110.52
+    },
+    {
+      "text": "blood",
+      "phrase": 27,
+      "start": 110.52,
+      "end": 110.87
+    },
+    {
+      "text": "pouring",
+      "phrase": 27,
+      "start": 110.87,
+      "end": 111.24
+    },
+    {
+      "text": "from",
+      "phrase": 27,
+      "start": 111.24,
+      "end": 111.4
+    },
+    {
+      "text": "a",
+      "phrase": 27,
+      "start": 111.4,
+      "end": 111.45
+    },
+    {
+      "text": "glacier",
+      "phrase": 27,
+      "start": 111.45,
+      "end": 112.0
+    },
+    {
+      "text": "is",
+      "phrase": 27,
+      "start": 112.0,
+      "end": 112.16
+    },
+    {
+      "text": "actually",
+      "phrase": 27,
+      "start": 112.16,
+      "end": 112.55
+    },
+    {
+      "text": "a",
+      "phrase": 27,
+      "start": 112.55,
+      "end": 112.63
+    },
+    {
+      "text": "window",
+      "phrase": 27,
+      "start": 112.63,
+      "end": 113.2
+    },
+    {
+      "text": "into",
+      "phrase": 27,
+      "start": 113.2,
+      "end": 113.51
+    },
+    {
+      "text": "a",
+      "phrase": 27,
+      "start": 113.51,
+      "end": 113.55
+    },
+    {
+      "text": "hidden",
+      "phrase": 27,
+      "start": 113.55,
+      "end": 113.93
+    },
+    {
+      "text": "ecosystem.",
+      "phrase": 27,
+      "start": 113.93,
+      "end": 114.72
+    },
+    {
+      "text": "A",
+      "phrase": 28,
+      "start": 115.42,
+      "end": 115.49
+    },
+    {
+      "text": "place",
+      "phrase": 28,
+      "start": 115.49,
+      "end": 115.87
+    },
+    {
+      "text": "where",
+      "phrase": 28,
+      "start": 115.87,
+      "end": 116.12
+    },
+    {
+      "text": "ancient",
+      "phrase": 28,
+      "start": 116.12,
+      "end": 116.57
+    },
+    {
+      "text": "salty",
+      "phrase": 28,
+      "start": 116.57,
+      "end": 116.93
+    },
+    {
+      "text": "water,",
+      "phrase": 28,
+      "start": 116.93,
+      "end": 117.44
+    },
+    {
+      "text": "unusual",
+      "phrase": 28,
+      "start": 117.71,
+      "end": 118.23
+    },
+    {
+      "text": "chemistry,",
+      "phrase": 28,
+      "start": 118.23,
+      "end": 118.96
+    },
+    {
+      "text": "and",
+      "phrase": 28,
+      "start": 119.11,
+      "end": 119.28
+    },
+    {
+      "text": "microscopic",
+      "phrase": 28,
+      "start": 119.28,
+      "end": 120.03
+    },
+    {
+      "text": "life",
+      "phrase": 28,
+      "start": 120.03,
+      "end": 120.58
+    },
+    {
+      "text": "have",
+      "phrase": 28,
+      "start": 120.74,
+      "end": 120.87
+    },
+    {
+      "text": "created",
+      "phrase": 28,
+      "start": 120.87,
+      "end": 121.37
+    },
+    {
+      "text": "one",
+      "phrase": 28,
+      "start": 121.37,
+      "end": 121.53
+    },
+    {
+      "text": "of",
+      "phrase": 28,
+      "start": 121.53,
+      "end": 121.62
+    },
+    {
+      "text": "Antarctica's",
+      "phrase": 28,
+      "start": 121.62,
+      "end": 122.37
+    },
+    {
+      "text": "strangest",
+      "phrase": 28,
+      "start": 122.37,
+      "end": 123.04
+    },
+    {
+      "text": "natural",
+      "phrase": 28,
+      "start": 123.04,
+      "end": 123.52
+    },
+    {
+      "text": "wonders.",
+      "phrase": 28,
+      "start": 123.52,
+      "end": 124.08
+    },
+    {
+      "text": "Sometimes",
+      "phrase": 29,
+      "start": 124.37,
+      "end": 125.0
+    },
+    {
+      "text": "the",
+      "phrase": 29,
+      "start": 125.0,
+      "end": 125.07
+    },
+    {
+      "text": "most",
+      "phrase": 29,
+      "start": 125.07,
+      "end": 125.33
+    },
+    {
+      "text": "extraordinary",
+      "phrase": 29,
+      "start": 125.33,
+      "end": 125.95
+    },
+    {
+      "text": "things",
+      "phrase": 29,
+      "start": 125.95,
+      "end": 126.26
+    },
+    {
+      "text": "on",
+      "phrase": 29,
+      "start": 126.26,
+      "end": 126.37
+    },
+    {
+      "text": "Earth",
+      "phrase": 29,
+      "start": 126.37,
+      "end": 126.76
+    },
+    {
+      "text": "aren't",
+      "phrase": 29,
+      "start": 126.76,
+      "end": 127.03
+    },
+    {
+      "text": "on",
+      "phrase": 29,
+      "start": 127.03,
+      "end": 127.14
+    },
+    {
+      "text": "its",
+      "phrase": 29,
+      "start": 127.14,
+      "end": 127.29
+    },
+    {
+      "text": "surface.",
+      "phrase": 29,
+      "start": 127.29,
+      "end": 127.89
+    },
+    {
+      "text": "They're",
+      "phrase": 30,
+      "start": 128.29,
+      "end": 128.47
+    },
+    {
+      "text": "hidden",
+      "phrase": 30,
+      "start": 128.47,
+      "end": 128.86
+    },
+    {
+      "text": "underneath.",
+      "phrase": 30,
+      "start": 128.86,
+      "end": 129.67
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.17,
+      "end": 0.93,
+      "text": "The glacier",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.17,
+          "end": 0.35
+        },
+        {
+          "text": "glacier",
+          "start": 0.35,
+          "end": 0.93
+        }
+      ]
+    },
+    {
+      "start": 0.93,
+      "end": 1.71,
+      "text": "in Antarctica",
+      "words": [
+        {
+          "text": "in",
+          "start": 0.93,
+          "end": 1.02
+        },
+        {
+          "text": "Antarctica",
+          "start": 1.02,
+          "end": 1.71
+        }
+      ]
+    },
+    {
+      "start": 1.71,
+      "end": 2.51,
+      "text": "is bleeding.",
+      "words": [
+        {
+          "text": "is",
+          "start": 1.71,
+          "end": 1.83
+        },
+        {
+          "text": "bleeding.",
+          "start": 1.83,
+          "end": 2.42
+        }
+      ]
+    },
+    {
+      "start": 2.75,
+      "end": 3.51,
+      "text": "Bright red",
+      "words": [
+        {
+          "text": "Bright",
+          "start": 2.75,
+          "end": 3.23
+        },
+        {
+          "text": "red",
+          "start": 3.23,
+          "end": 3.51
+        }
+      ]
+    },
+    {
+      "start": 3.51,
+      "end": 4.56,
+      "text": "liquid pours out",
+      "words": [
+        {
+          "text": "liquid",
+          "start": 3.51,
+          "end": 4.03
+        },
+        {
+          "text": "pours",
+          "start": 4.03,
+          "end": 4.39
+        },
+        {
+          "text": "out",
+          "start": 4.39,
+          "end": 4.56
+        }
+      ]
+    },
+    {
+      "start": 4.56,
+      "end": 5.2,
+      "text": "of a giant",
+      "words": [
+        {
+          "text": "of",
+          "start": 4.56,
+          "end": 4.65
+        },
+        {
+          "text": "a",
+          "start": 4.65,
+          "end": 4.71
+        },
+        {
+          "text": "giant",
+          "start": 4.71,
+          "end": 5.2
+        }
+      ]
+    },
+    {
+      "start": 5.2,
+      "end": 6.17,
+      "text": "wall of ice,",
+      "words": [
+        {
+          "text": "wall",
+          "start": 5.2,
+          "end": 5.5
+        },
+        {
+          "text": "of",
+          "start": 5.5,
+          "end": 5.61
+        },
+        {
+          "text": "ice,",
+          "start": 5.61,
+          "end": 6.08
+        }
+      ]
+    },
+    {
+      "start": 6.21,
+      "end": 6.98,
+      "text": "spreading across",
+      "words": [
+        {
+          "text": "spreading",
+          "start": 6.21,
+          "end": 6.62
+        },
+        {
+          "text": "across",
+          "start": 6.62,
+          "end": 6.98
+        }
+      ]
+    },
+    {
+      "start": 6.98,
+      "end": 7.57,
+      "text": "the frozen",
+      "words": [
+        {
+          "text": "the",
+          "start": 6.98,
+          "end": 7.07
+        },
+        {
+          "text": "frozen",
+          "start": 7.07,
+          "end": 7.57
+        }
+      ]
+    },
+    {
+      "start": 7.57,
+      "end": 8.26,
+      "text": "ground like an",
+      "words": [
+        {
+          "text": "ground",
+          "start": 7.57,
+          "end": 7.99
+        },
+        {
+          "text": "like",
+          "start": 7.99,
+          "end": 8.16
+        },
+        {
+          "text": "an",
+          "start": 8.16,
+          "end": 8.26
+        }
+      ]
+    },
+    {
+      "start": 8.26,
+      "end": 9.18,
+      "text": "open wound.",
+      "words": [
+        {
+          "text": "open",
+          "start": 8.26,
+          "end": 8.64
+        },
+        {
+          "text": "wound.",
+          "start": 8.64,
+          "end": 9.18
+        }
+      ]
+    },
+    {
+      "start": 9.18,
+      "end": 10.08,
+      "text": "But this isn't",
+      "words": [
+        {
+          "text": "But",
+          "start": 9.18,
+          "end": 9.64
+        },
+        {
+          "text": "this",
+          "start": 9.64,
+          "end": 9.82
+        },
+        {
+          "text": "isn't",
+          "start": 9.82,
+          "end": 10.08
+        }
+      ]
+    },
+    {
+      "start": 10.08,
+      "end": 10.91,
+      "text": "a horror movie.",
+      "words": [
+        {
+          "text": "a",
+          "start": 10.08,
+          "end": 10.14
+        },
+        {
+          "text": "horror",
+          "start": 10.14,
+          "end": 10.44
+        },
+        {
+          "text": "movie.",
+          "start": 10.44,
+          "end": 10.82
+        }
+      ]
+    },
+    {
+      "start": 11.2,
+      "end": 12.26,
+      "text": "The strangest part:",
+      "words": [
+        {
+          "text": "The",
+          "start": 11.2,
+          "end": 11.29
+        },
+        {
+          "text": "strangest",
+          "start": 11.29,
+          "end": 11.79
+        },
+        {
+          "text": "part:",
+          "start": 11.79,
+          "end": 12.17
+        }
+      ]
+    },
+    {
+      "start": 12.53,
+      "end": 13.0,
+      "text": "the red",
+      "words": [
+        {
+          "text": "the",
+          "start": 12.53,
+          "end": 12.7
+        },
+        {
+          "text": "red",
+          "start": 12.7,
+          "end": 13.0
+        }
+      ]
+    },
+    {
+      "start": 13.0,
+      "end": 13.7,
+      "text": "liquid isn't",
+      "words": [
+        {
+          "text": "liquid",
+          "start": 13.0,
+          "end": 13.42
+        },
+        {
+          "text": "isn't",
+          "start": 13.42,
+          "end": 13.7
+        }
+      ]
+    },
+    {
+      "start": 13.7,
+      "end": 14.5,
+      "text": "from an animal,",
+      "words": [
+        {
+          "text": "from",
+          "start": 13.7,
+          "end": 13.89
+        },
+        {
+          "text": "an",
+          "start": 13.89,
+          "end": 13.98
+        },
+        {
+          "text": "animal,",
+          "start": 13.98,
+          "end": 14.41
+        }
+      ]
+    },
+    {
+      "start": 14.7,
+      "end": 15.69,
+      "text": "or a volcano",
+      "words": [
+        {
+          "text": "or",
+          "start": 14.7,
+          "end": 14.94
+        },
+        {
+          "text": "a",
+          "start": 14.94,
+          "end": 14.97
+        },
+        {
+          "text": "volcano",
+          "start": 14.97,
+          "end": 15.6
+        }
+      ]
+    },
+    {
+      "start": 15.99,
+      "end": 16.64,
+      "text": "it comes from",
+      "words": [
+        {
+          "text": "it",
+          "start": 15.99,
+          "end": 16.15
+        },
+        {
+          "text": "comes",
+          "start": 16.15,
+          "end": 16.46
+        },
+        {
+          "text": "from",
+          "start": 16.46,
+          "end": 16.64
+        }
+      ]
+    },
+    {
+      "start": 16.64,
+      "end": 17.88,
+      "text": "beneath the glacier.",
+      "words": [
+        {
+          "text": "beneath",
+          "start": 16.64,
+          "end": 17.12
+        },
+        {
+          "text": "the",
+          "start": 17.12,
+          "end": 17.2
+        },
+        {
+          "text": "glacier.",
+          "start": 17.2,
+          "end": 17.79
+        }
+      ]
+    },
+    {
+      "start": 19.02,
+      "end": 19.61,
+      "text": "This is",
+      "words": [
+        {
+          "text": "This",
+          "start": 19.02,
+          "end": 19.41
+        },
+        {
+          "text": "is",
+          "start": 19.41,
+          "end": 19.61
+        }
+      ]
+    },
+    {
+      "start": 19.61,
+      "end": 20.61,
+      "text": "Blood Falls.",
+      "words": [
+        {
+          "text": "Blood",
+          "start": 19.61,
+          "end": 19.88
+        },
+        {
+          "text": "Falls.",
+          "start": 19.88,
+          "end": 20.52
+        }
+      ]
+    },
+    {
+      "start": 20.83,
+      "end": 21.43,
+      "text": "It lies in",
+      "words": [
+        {
+          "text": "It",
+          "start": 20.83,
+          "end": 20.97
+        },
+        {
+          "text": "lies",
+          "start": 20.97,
+          "end": 21.34
+        },
+        {
+          "text": "in",
+          "start": 21.34,
+          "end": 21.43
+        }
+      ]
+    },
+    {
+      "start": 21.43,
+      "end": 22.67,
+      "text": "Antarctica's McMurdo",
+      "words": [
+        {
+          "text": "Antarctica's",
+          "start": 21.43,
+          "end": 22.14
+        },
+        {
+          "text": "McMurdo",
+          "start": 22.14,
+          "end": 22.67
+        }
+      ]
+    },
+    {
+      "start": 22.67,
+      "end": 23.64,
+      "text": "Dry Valleys,",
+      "words": [
+        {
+          "text": "Dry",
+          "start": 22.67,
+          "end": 22.97
+        },
+        {
+          "text": "Valleys,",
+          "start": 22.97,
+          "end": 23.55
+        }
+      ]
+    },
+    {
+      "start": 23.74,
+      "end": 24.36,
+      "text": "where the Taylor",
+      "words": [
+        {
+          "text": "where",
+          "start": 23.74,
+          "end": 23.88
+        },
+        {
+          "text": "the",
+          "start": 23.88,
+          "end": 23.99
+        },
+        {
+          "text": "Taylor",
+          "start": 23.99,
+          "end": 24.36
+        }
+      ]
+    },
+    {
+      "start": 24.36,
+      "end": 25.23,
+      "text": "Glacier meets",
+      "words": [
+        {
+          "text": "Glacier",
+          "start": 24.36,
+          "end": 24.9
+        },
+        {
+          "text": "meets",
+          "start": 24.9,
+          "end": 25.23
+        }
+      ]
+    },
+    {
+      "start": 25.23,
+      "end": 26.5,
+      "text": "the frozen landscape.",
+      "words": [
+        {
+          "text": "the",
+          "start": 25.23,
+          "end": 25.33
+        },
+        {
+          "text": "frozen",
+          "start": 25.33,
+          "end": 25.8
+        },
+        {
+          "text": "landscape.",
+          "start": 25.8,
+          "end": 26.41
+        }
+      ]
+    },
+    {
+      "start": 26.68,
+      "end": 27.64,
+      "text": "Scientists first",
+      "words": [
+        {
+          "text": "Scientists",
+          "start": 26.68,
+          "end": 27.33
+        },
+        {
+          "text": "first",
+          "start": 27.33,
+          "end": 27.64
+        }
+      ]
+    },
+    {
+      "start": 27.64,
+      "end": 28.23,
+      "text": "documented the",
+      "words": [
+        {
+          "text": "documented",
+          "start": 27.64,
+          "end": 28.16
+        },
+        {
+          "text": "the",
+          "start": 28.16,
+          "end": 28.23
+        }
+      ]
+    },
+    {
+      "start": 28.23,
+      "end": 28.86,
+      "text": "phenomenon in",
+      "words": [
+        {
+          "text": "phenomenon",
+          "start": 28.23,
+          "end": 28.76
+        },
+        {
+          "text": "in",
+          "start": 28.76,
+          "end": 28.86
+        }
+      ]
+    },
+    {
+      "start": 28.86,
+      "end": 29.82,
+      "text": "nineteen eleven.",
+      "words": [
+        {
+          "text": "nineteen",
+          "start": 28.86,
+          "end": 29.27
+        },
+        {
+          "text": "eleven.",
+          "start": 29.27,
+          "end": 29.73
+        }
+      ]
+    },
+    {
+      "start": 29.99,
+      "end": 30.81,
+      "text": "For years,",
+      "words": [
+        {
+          "text": "For",
+          "start": 29.99,
+          "end": 30.1
+        },
+        {
+          "text": "years,",
+          "start": 30.1,
+          "end": 30.72
+        }
+      ]
+    },
+    {
+      "start": 30.94,
+      "end": 31.67,
+      "text": "the red color",
+      "words": [
+        {
+          "text": "the",
+          "start": 30.94,
+          "end": 31.04
+        },
+        {
+          "text": "red",
+          "start": 31.04,
+          "end": 31.3
+        },
+        {
+          "text": "color",
+          "start": 31.3,
+          "end": 31.67
+        }
+      ]
+    },
+    {
+      "start": 31.67,
+      "end": 32.53,
+      "text": "looked impossible",
+      "words": [
+        {
+          "text": "looked",
+          "start": 31.67,
+          "end": 31.96
+        },
+        {
+          "text": "impossible",
+          "start": 31.96,
+          "end": 32.53
+        }
+      ]
+    },
+    {
+      "start": 32.53,
+      "end": 33.26,
+      "text": "to explain.",
+      "words": [
+        {
+          "text": "to",
+          "start": 32.53,
+          "end": 32.65
+        },
+        {
+          "text": "explain.",
+          "start": 32.65,
+          "end": 33.17
+        }
+      ]
+    },
+    {
+      "start": 33.37,
+      "end": 33.94,
+      "text": "But the real",
+      "words": [
+        {
+          "text": "But",
+          "start": 33.37,
+          "end": 33.54
+        },
+        {
+          "text": "the",
+          "start": 33.54,
+          "end": 33.62
+        },
+        {
+          "text": "real",
+          "start": 33.62,
+          "end": 33.94
+        }
+      ]
+    },
+    {
+      "start": 33.94,
+      "end": 34.79,
+      "text": "story hid",
+      "words": [
+        {
+          "text": "story",
+          "start": 33.94,
+          "end": 34.43
+        },
+        {
+          "text": "hid",
+          "start": 34.43,
+          "end": 34.79
+        }
+      ]
+    },
+    {
+      "start": 34.79,
+      "end": 35.95,
+      "text": "beneath the ice.",
+      "words": [
+        {
+          "text": "beneath",
+          "start": 34.79,
+          "end": 35.23
+        },
+        {
+          "text": "the",
+          "start": 35.23,
+          "end": 35.38
+        },
+        {
+          "text": "ice.",
+          "start": 35.38,
+          "end": 35.86
+        }
+      ]
+    },
+    {
+      "start": 38.76,
+      "end": 39.79,
+      "text": "Beneath the glacier",
+      "words": [
+        {
+          "text": "Beneath",
+          "start": 38.76,
+          "end": 39.23
+        },
+        {
+          "text": "the",
+          "start": 39.23,
+          "end": 39.3
+        },
+        {
+          "text": "glacier",
+          "start": 39.3,
+          "end": 39.79
+        }
+      ]
+    },
+    {
+      "start": 39.79,
+      "end": 40.57,
+      "text": "lies a salty",
+      "words": [
+        {
+          "text": "lies",
+          "start": 39.79,
+          "end": 40.08
+        },
+        {
+          "text": "a",
+          "start": 40.08,
+          "end": 40.12
+        },
+        {
+          "text": "salty",
+          "start": 40.12,
+          "end": 40.57
+        }
+      ]
+    },
+    {
+      "start": 40.57,
+      "end": 41.92,
+      "text": "reservoir of water,",
+      "words": [
+        {
+          "text": "reservoir",
+          "start": 40.57,
+          "end": 41.21
+        },
+        {
+          "text": "of",
+          "start": 41.21,
+          "end": 41.32
+        },
+        {
+          "text": "water,",
+          "start": 41.32,
+          "end": 41.83
+        }
+      ]
+    },
+    {
+      "start": 42.17,
+      "end": 43.05,
+      "text": "rich in iron",
+      "words": [
+        {
+          "text": "rich",
+          "start": 42.17,
+          "end": 42.5
+        },
+        {
+          "text": "in",
+          "start": 42.5,
+          "end": 42.63
+        },
+        {
+          "text": "iron",
+          "start": 42.63,
+          "end": 43.05
+        }
+      ]
+    },
+    {
+      "start": 43.05,
+      "end": 43.5,
+      "text": "believed to",
+      "words": [
+        {
+          "text": "believed",
+          "start": 43.05,
+          "end": 43.42
+        },
+        {
+          "text": "to",
+          "start": 43.42,
+          "end": 43.5
+        }
+      ]
+    },
+    {
+      "start": 43.5,
+      "end": 44.13,
+      "text": "be connected",
+      "words": [
+        {
+          "text": "be",
+          "start": 43.5,
+          "end": 43.63
+        },
+        {
+          "text": "connected",
+          "start": 43.63,
+          "end": 44.13
+        }
+      ]
+    },
+    {
+      "start": 44.13,
+      "end": 44.77,
+      "text": "to an ancient",
+      "words": [
+        {
+          "text": "to",
+          "start": 44.13,
+          "end": 44.25
+        },
+        {
+          "text": "an",
+          "start": 44.25,
+          "end": 44.35
+        },
+        {
+          "text": "ancient",
+          "start": 44.35,
+          "end": 44.77
+        }
+      ]
+    },
+    {
+      "start": 44.77,
+      "end": 45.87,
+      "text": "marine environment,",
+      "words": [
+        {
+          "text": "marine",
+          "start": 44.77,
+          "end": 45.07
+        },
+        {
+          "text": "environment,",
+          "start": 45.07,
+          "end": 45.78
+        }
+      ]
+    },
+    {
+      "start": 46.09,
+      "end": 46.71,
+      "text": "from a time",
+      "words": [
+        {
+          "text": "from",
+          "start": 46.09,
+          "end": 46.27
+        },
+        {
+          "text": "a",
+          "start": 46.27,
+          "end": 46.32
+        },
+        {
+          "text": "time",
+          "start": 46.32,
+          "end": 46.71
+        }
+      ]
+    },
+    {
+      "start": 46.71,
+      "end": 47.52,
+      "text": "when seawater",
+      "words": [
+        {
+          "text": "when",
+          "start": 46.71,
+          "end": 46.89
+        },
+        {
+          "text": "seawater",
+          "start": 46.89,
+          "end": 47.52
+        }
+      ]
+    },
+    {
+      "start": 47.52,
+      "end": 48.61,
+      "text": "flooded the valley.",
+      "words": [
+        {
+          "text": "flooded",
+          "start": 47.52,
+          "end": 47.98
+        },
+        {
+          "text": "the",
+          "start": 47.98,
+          "end": 48.05
+        },
+        {
+          "text": "valley.",
+          "start": 48.05,
+          "end": 48.52
+        }
+      ]
+    },
+    {
+      "start": 48.8,
+      "end": 49.23,
+      "text": "Then the",
+      "words": [
+        {
+          "text": "Then",
+          "start": 48.8,
+          "end": 49.14
+        },
+        {
+          "text": "the",
+          "start": 49.14,
+          "end": 49.23
+        }
+      ]
+    },
+    {
+      "start": 49.23,
+      "end": 50.41,
+      "text": "glacier advanced,",
+      "words": [
+        {
+          "text": "glacier",
+          "start": 49.23,
+          "end": 49.73
+        },
+        {
+          "text": "advanced,",
+          "start": 49.73,
+          "end": 50.32
+        }
+      ]
+    },
+    {
+      "start": 50.54,
+      "end": 51.12,
+      "text": "covering and",
+      "words": [
+        {
+          "text": "covering",
+          "start": 50.54,
+          "end": 50.98
+        },
+        {
+          "text": "and",
+          "start": 50.98,
+          "end": 51.12
+        }
+      ]
+    },
+    {
+      "start": 51.12,
+      "end": 52.19,
+      "text": "isolating the salty",
+      "words": [
+        {
+          "text": "isolating",
+          "start": 51.12,
+          "end": 51.77
+        },
+        {
+          "text": "the",
+          "start": 51.77,
+          "end": 51.83
+        },
+        {
+          "text": "salty",
+          "start": 51.83,
+          "end": 52.19
+        }
+      ]
+    },
+    {
+      "start": 52.19,
+      "end": 53.07,
+      "text": "water beneath.",
+      "words": [
+        {
+          "text": "water",
+          "start": 52.19,
+          "end": 52.5
+        },
+        {
+          "text": "beneath.",
+          "start": 52.5,
+          "end": 52.98
+        }
+      ]
+    },
+    {
+      "start": 53.22,
+      "end": 54.12,
+      "text": "And somehow,",
+      "words": [
+        {
+          "text": "And",
+          "start": 53.22,
+          "end": 53.4
+        },
+        {
+          "text": "somehow,",
+          "start": 53.4,
+          "end": 54.03
+        }
+      ]
+    },
+    {
+      "start": 54.33,
+      "end": 55.25,
+      "text": "this reservoir",
+      "words": [
+        {
+          "text": "this",
+          "start": 54.33,
+          "end": 54.64
+        },
+        {
+          "text": "reservoir",
+          "start": 54.64,
+          "end": 55.25
+        }
+      ]
+    },
+    {
+      "start": 55.25,
+      "end": 56.2,
+      "text": "stayed liquid.",
+      "words": [
+        {
+          "text": "stayed",
+          "start": 55.25,
+          "end": 55.65
+        },
+        {
+          "text": "liquid.",
+          "start": 55.65,
+          "end": 56.11
+        }
+      ]
+    },
+    {
+      "start": 56.45,
+      "end": 57.62,
+      "text": "How, in one",
+      "words": [
+        {
+          "text": "How,",
+          "start": 56.45,
+          "end": 56.98
+        },
+        {
+          "text": "in",
+          "start": 57.26,
+          "end": 57.44
+        },
+        {
+          "text": "one",
+          "start": 57.44,
+          "end": 57.62
+        }
+      ]
+    },
+    {
+      "start": 57.62,
+      "end": 58.39,
+      "text": "of the coldest",
+      "words": [
+        {
+          "text": "of",
+          "start": 57.62,
+          "end": 57.73
+        },
+        {
+          "text": "the",
+          "start": 57.73,
+          "end": 57.82
+        },
+        {
+          "text": "coldest",
+          "start": 57.82,
+          "end": 58.39
+        }
+      ]
+    },
+    {
+      "start": 58.39,
+      "end": 59.44,
+      "text": "places on Earth?",
+      "words": [
+        {
+          "text": "places",
+          "start": 58.39,
+          "end": 58.79
+        },
+        {
+          "text": "on",
+          "start": 58.79,
+          "end": 58.91
+        },
+        {
+          "text": "Earth?",
+          "start": 58.91,
+          "end": 59.35
+        }
+      ]
+    },
+    {
+      "start": 59.99,
+      "end": 60.84,
+      "text": "The answer",
+      "words": [
+        {
+          "text": "The",
+          "start": 59.99,
+          "end": 60.27
+        },
+        {
+          "text": "answer",
+          "start": 60.27,
+          "end": 60.75
+        }
+      ]
+    },
+    {
+      "start": 60.99,
+      "end": 61.63,
+      "text": "is its high",
+      "words": [
+        {
+          "text": "is",
+          "start": 60.99,
+          "end": 61.13
+        },
+        {
+          "text": "its",
+          "start": 61.13,
+          "end": 61.27
+        },
+        {
+          "text": "high",
+          "start": 61.27,
+          "end": 61.63
+        }
+      ]
+    },
+    {
+      "start": 61.63,
+      "end": 62.78,
+      "text": "salt content.",
+      "words": [
+        {
+          "text": "salt",
+          "start": 61.63,
+          "end": 62.06
+        },
+        {
+          "text": "content.",
+          "start": 62.06,
+          "end": 62.69
+        }
+      ]
+    },
+    {
+      "start": 63.0,
+      "end": 63.9,
+      "text": "The salt lowers",
+      "words": [
+        {
+          "text": "The",
+          "start": 63.0,
+          "end": 63.11
+        },
+        {
+          "text": "salt",
+          "start": 63.11,
+          "end": 63.55
+        },
+        {
+          "text": "lowers",
+          "start": 63.55,
+          "end": 63.9
+        }
+      ]
+    },
+    {
+      "start": 63.9,
+      "end": 64.93,
+      "text": "the freezing point,",
+      "words": [
+        {
+          "text": "the",
+          "start": 63.9,
+          "end": 63.99
+        },
+        {
+          "text": "freezing",
+          "start": 63.99,
+          "end": 64.44
+        },
+        {
+          "text": "point,",
+          "start": 64.44,
+          "end": 64.84
+        }
+      ]
+    },
+    {
+      "start": 65.05,
+      "end": 65.95,
+      "text": "allowing the brine",
+      "words": [
+        {
+          "text": "allowing",
+          "start": 65.05,
+          "end": 65.44
+        },
+        {
+          "text": "the",
+          "start": 65.44,
+          "end": 65.51
+        },
+        {
+          "text": "brine",
+          "start": 65.51,
+          "end": 65.95
+        }
+      ]
+    },
+    {
+      "start": 65.95,
+      "end": 66.75,
+      "text": "to stay liquid",
+      "words": [
+        {
+          "text": "to",
+          "start": 65.95,
+          "end": 66.05
+        },
+        {
+          "text": "stay",
+          "start": 66.05,
+          "end": 66.33
+        },
+        {
+          "text": "liquid",
+          "start": 66.33,
+          "end": 66.75
+        }
+      ]
+    },
+    {
+      "start": 66.75,
+      "end": 67.26,
+      "text": "even in",
+      "words": [
+        {
+          "text": "even",
+          "start": 66.75,
+          "end": 67.15
+        },
+        {
+          "text": "in",
+          "start": 67.15,
+          "end": 67.26
+        }
+      ]
+    },
+    {
+      "start": 67.26,
+      "end": 68.53,
+      "text": "freezing conditions.",
+      "words": [
+        {
+          "text": "freezing",
+          "start": 67.26,
+          "end": 67.76
+        },
+        {
+          "text": "conditions.",
+          "start": 67.76,
+          "end": 68.44
+        }
+      ]
+    },
+    {
+      "start": 68.79,
+      "end": 69.35,
+      "text": "And when this",
+      "words": [
+        {
+          "text": "And",
+          "start": 68.79,
+          "end": 68.92
+        },
+        {
+          "text": "when",
+          "start": 68.92,
+          "end": 69.1
+        },
+        {
+          "text": "this",
+          "start": 69.1,
+          "end": 69.35
+        }
+      ]
+    },
+    {
+      "start": 69.35,
+      "end": 70.28,
+      "text": "iron-rich water",
+      "words": [
+        {
+          "text": "iron-rich",
+          "start": 69.35,
+          "end": 69.87
+        },
+        {
+          "text": "water",
+          "start": 69.87,
+          "end": 70.28
+        }
+      ]
+    },
+    {
+      "start": 70.28,
+      "end": 71.56,
+      "text": "finally escapes,",
+      "words": [
+        {
+          "text": "finally",
+          "start": 70.28,
+          "end": 70.77
+        },
+        {
+          "text": "escapes,",
+          "start": 70.77,
+          "end": 71.47
+        }
+      ]
+    },
+    {
+      "start": 71.63,
+      "end": 73.46,
+      "text": "something incredible happens:",
+      "words": [
+        {
+          "text": "something",
+          "start": 71.63,
+          "end": 72.08
+        },
+        {
+          "text": "incredible",
+          "start": 72.08,
+          "end": 72.74
+        },
+        {
+          "text": "happens:",
+          "start": 72.74,
+          "end": 73.37
+        }
+      ]
+    },
+    {
+      "start": 73.82,
+      "end": 74.82,
+      "text": "the iron reacts",
+      "words": [
+        {
+          "text": "the",
+          "start": 73.82,
+          "end": 74.0
+        },
+        {
+          "text": "iron",
+          "start": 74.0,
+          "end": 74.39
+        },
+        {
+          "text": "reacts",
+          "start": 74.39,
+          "end": 74.82
+        }
+      ]
+    },
+    {
+      "start": 74.82,
+      "end": 75.43,
+      "text": "with oxygen",
+      "words": [
+        {
+          "text": "with",
+          "start": 74.82,
+          "end": 74.95
+        },
+        {
+          "text": "oxygen",
+          "start": 74.95,
+          "end": 75.43
+        }
+      ]
+    },
+    {
+      "start": 75.43,
+      "end": 76.03,
+      "text": "in the air.",
+      "words": [
+        {
+          "text": "in",
+          "start": 75.43,
+          "end": 75.56
+        },
+        {
+          "text": "the",
+          "start": 75.56,
+          "end": 75.7
+        },
+        {
+          "text": "air.",
+          "start": 75.7,
+          "end": 75.94
+        }
+      ]
+    },
+    {
+      "start": 76.36,
+      "end": 78.06,
+      "text": "Forming tiny oxidized,",
+      "words": [
+        {
+          "text": "Forming",
+          "start": 76.36,
+          "end": 76.78
+        },
+        {
+          "text": "tiny",
+          "start": 76.78,
+          "end": 77.28
+        },
+        {
+          "text": "oxidized,",
+          "start": 77.28,
+          "end": 78.06
+        }
+      ]
+    },
+    {
+      "start": 78.06,
+      "end": 79.4,
+      "text": "iron-rich particles.",
+      "words": [
+        {
+          "text": "iron-rich",
+          "start": 78.06,
+          "end": 78.62
+        },
+        {
+          "text": "particles.",
+          "start": 78.62,
+          "end": 79.31
+        }
+      ]
+    },
+    {
+      "start": 79.7,
+      "end": 80.31,
+      "text": "It's the same",
+      "words": [
+        {
+          "text": "It's",
+          "start": 79.7,
+          "end": 79.89
+        },
+        {
+          "text": "the",
+          "start": 79.89,
+          "end": 79.98
+        },
+        {
+          "text": "same",
+          "start": 79.98,
+          "end": 80.31
+        }
+      ]
+    },
+    {
+      "start": 80.31,
+      "end": 81.32,
+      "text": "chemistry responsible",
+      "words": [
+        {
+          "text": "chemistry",
+          "start": 80.31,
+          "end": 80.75
+        },
+        {
+          "text": "responsible",
+          "start": 80.75,
+          "end": 81.32
+        }
+      ]
+    },
+    {
+      "start": 81.32,
+      "end": 82.06,
+      "text": "for rust.",
+      "words": [
+        {
+          "text": "for",
+          "start": 81.32,
+          "end": 81.48
+        },
+        {
+          "text": "rust.",
+          "start": 81.48,
+          "end": 81.97
+        }
+      ]
+    },
+    {
+      "start": 82.26,
+      "end": 83.08,
+      "text": "And that reaction",
+      "words": [
+        {
+          "text": "And",
+          "start": 82.26,
+          "end": 82.42
+        },
+        {
+          "text": "that",
+          "start": 82.42,
+          "end": 82.61
+        },
+        {
+          "text": "reaction",
+          "start": 82.61,
+          "end": 83.08
+        }
+      ]
+    },
+    {
+      "start": 83.08,
+      "end": 83.67,
+      "text": "stains the",
+      "words": [
+        {
+          "text": "stains",
+          "start": 83.08,
+          "end": 83.54
+        },
+        {
+          "text": "the",
+          "start": 83.54,
+          "end": 83.67
+        }
+      ]
+    },
+    {
+      "start": 83.67,
+      "end": 84.56,
+      "text": "ice a deep",
+      "words": [
+        {
+          "text": "ice",
+          "start": 83.67,
+          "end": 84.06
+        },
+        {
+          "text": "a",
+          "start": 84.06,
+          "end": 84.18
+        },
+        {
+          "text": "deep",
+          "start": 84.18,
+          "end": 84.56
+        }
+      ]
+    },
+    {
+      "start": 84.56,
+      "end": 85.61,
+      "text": "reddish orange.",
+      "words": [
+        {
+          "text": "reddish",
+          "start": 84.56,
+          "end": 84.94
+        },
+        {
+          "text": "orange.",
+          "start": 84.94,
+          "end": 85.52
+        }
+      ]
+    },
+    {
+      "start": 85.72,
+      "end": 86.26,
+      "text": "That's why the",
+      "words": [
+        {
+          "text": "That's",
+          "start": 85.72,
+          "end": 85.99
+        },
+        {
+          "text": "why",
+          "start": 85.99,
+          "end": 86.16
+        },
+        {
+          "text": "the",
+          "start": 86.16,
+          "end": 86.26
+        }
+      ]
+    },
+    {
+      "start": 86.26,
+      "end": 87.21,
+      "text": "glacier appears",
+      "words": [
+        {
+          "text": "glacier",
+          "start": 86.26,
+          "end": 86.76
+        },
+        {
+          "text": "appears",
+          "start": 86.76,
+          "end": 87.21
+        }
+      ]
+    },
+    {
+      "start": 87.21,
+      "end": 87.93,
+      "text": "to bleed.",
+      "words": [
+        {
+          "text": "to",
+          "start": 87.21,
+          "end": 87.3
+        },
+        {
+          "text": "bleed.",
+          "start": 87.3,
+          "end": 87.93
+        }
+      ]
+    },
+    {
+      "start": 87.93,
+      "end": 88.76,
+      "text": "But there's something",
+      "words": [
+        {
+          "text": "But",
+          "start": 87.93,
+          "end": 88.11
+        },
+        {
+          "text": "there's",
+          "start": 88.11,
+          "end": 88.29
+        },
+        {
+          "text": "something",
+          "start": 88.29,
+          "end": 88.76
+        }
+      ]
+    },
+    {
+      "start": 88.76,
+      "end": 89.65,
+      "text": "even stranger",
+      "words": [
+        {
+          "text": "even",
+          "start": 88.76,
+          "end": 89.14
+        },
+        {
+          "text": "stranger",
+          "start": 89.14,
+          "end": 89.65
+        }
+      ]
+    },
+    {
+      "start": 89.65,
+      "end": 90.67,
+      "text": "hiding beneath.",
+      "words": [
+        {
+          "text": "hiding",
+          "start": 89.65,
+          "end": 90.04
+        },
+        {
+          "text": "beneath.",
+          "start": 90.04,
+          "end": 90.58
+        }
+      ]
+    },
+    {
+      "start": 90.93,
+      "end": 92.09,
+      "text": "Scientists have discovered",
+      "words": [
+        {
+          "text": "Scientists",
+          "start": 90.93,
+          "end": 91.52
+        },
+        {
+          "text": "have",
+          "start": 91.52,
+          "end": 91.63
+        },
+        {
+          "text": "discovered",
+          "start": 91.63,
+          "end": 92.09
+        }
+      ]
+    },
+    {
+      "start": 92.09,
+      "end": 93.38,
+      "text": "microorganisms living",
+      "words": [
+        {
+          "text": "microorganisms",
+          "start": 92.09,
+          "end": 93.04
+        },
+        {
+          "text": "living",
+          "start": 93.04,
+          "end": 93.38
+        }
+      ]
+    },
+    {
+      "start": 93.38,
+      "end": 94.3,
+      "text": "in this dark,",
+      "words": [
+        {
+          "text": "in",
+          "start": 93.38,
+          "end": 93.5
+        },
+        {
+          "text": "this",
+          "start": 93.5,
+          "end": 93.67
+        },
+        {
+          "text": "dark,",
+          "start": 93.67,
+          "end": 94.3
+        }
+      ]
+    },
+    {
+      "start": 94.3,
+      "end": 95.52,
+      "text": "salty environment.",
+      "words": [
+        {
+          "text": "salty",
+          "start": 94.3,
+          "end": 94.74
+        },
+        {
+          "text": "environment.",
+          "start": 94.74,
+          "end": 95.43
+        }
+      ]
+    },
+    {
+      "start": 95.78,
+      "end": 96.44,
+      "text": "They survive",
+      "words": [
+        {
+          "text": "They",
+          "start": 95.78,
+          "end": 95.92
+        },
+        {
+          "text": "survive",
+          "start": 95.92,
+          "end": 96.44
+        }
+      ]
+    },
+    {
+      "start": 96.44,
+      "end": 97.46,
+      "text": "without sunlight,",
+      "words": [
+        {
+          "text": "without",
+          "start": 96.44,
+          "end": 96.75
+        },
+        {
+          "text": "sunlight,",
+          "start": 96.75,
+          "end": 97.37
+        }
+      ]
+    },
+    {
+      "start": 97.58,
+      "end": 98.36,
+      "text": "using chemical",
+      "words": [
+        {
+          "text": "using",
+          "start": 97.58,
+          "end": 97.92
+        },
+        {
+          "text": "chemical",
+          "start": 97.92,
+          "end": 98.36
+        }
+      ]
+    },
+    {
+      "start": 98.36,
+      "end": 99.47,
+      "text": "reactions involving",
+      "words": [
+        {
+          "text": "reactions",
+          "start": 98.36,
+          "end": 99.0
+        },
+        {
+          "text": "involving",
+          "start": 99.0,
+          "end": 99.47
+        }
+      ]
+    },
+    {
+      "start": 99.47,
+      "end": 100.49,
+      "text": "iron and sulfur",
+      "words": [
+        {
+          "text": "iron",
+          "start": 99.47,
+          "end": 99.87
+        },
+        {
+          "text": "and",
+          "start": 99.87,
+          "end": 100.01
+        },
+        {
+          "text": "sulfur",
+          "start": 100.01,
+          "end": 100.49
+        }
+      ]
+    },
+    {
+      "start": 100.49,
+      "end": 101.56,
+      "text": "to obtain energy.",
+      "words": [
+        {
+          "text": "to",
+          "start": 100.49,
+          "end": 100.64
+        },
+        {
+          "text": "obtain",
+          "start": 100.64,
+          "end": 101.03
+        },
+        {
+          "text": "energy.",
+          "start": 101.03,
+          "end": 101.47
+        }
+      ]
+    },
+    {
+      "start": 103.57,
+      "end": 104.91,
+      "text": "Just tiny organisms",
+      "words": [
+        {
+          "text": "Just",
+          "start": 103.57,
+          "end": 103.8
+        },
+        {
+          "text": "tiny",
+          "start": 103.8,
+          "end": 104.31
+        },
+        {
+          "text": "organisms",
+          "start": 104.31,
+          "end": 104.91
+        }
+      ]
+    },
+    {
+      "start": 104.91,
+      "end": 105.69,
+      "text": "surviving in an",
+      "words": [
+        {
+          "text": "surviving",
+          "start": 104.91,
+          "end": 105.46
+        },
+        {
+          "text": "in",
+          "start": 105.46,
+          "end": 105.59
+        },
+        {
+          "text": "an",
+          "start": 105.59,
+          "end": 105.69
+        }
+      ]
+    },
+    {
+      "start": 105.69,
+      "end": 106.85,
+      "text": "isolated world.",
+      "words": [
+        {
+          "text": "isolated",
+          "start": 105.69,
+          "end": 106.28
+        },
+        {
+          "text": "world.",
+          "start": 106.28,
+          "end": 106.76
+        }
+      ]
+    },
+    {
+      "start": 107.07,
+      "end": 107.81,
+      "text": "That's what makes",
+      "words": [
+        {
+          "text": "That's",
+          "start": 107.07,
+          "end": 107.38
+        },
+        {
+          "text": "what",
+          "start": 107.38,
+          "end": 107.55
+        },
+        {
+          "text": "makes",
+          "start": 107.55,
+          "end": 107.81
+        }
+      ]
+    },
+    {
+      "start": 107.81,
+      "end": 108.49,
+      "text": "Blood Falls",
+      "words": [
+        {
+          "text": "Blood",
+          "start": 107.81,
+          "end": 108.09
+        },
+        {
+          "text": "Falls",
+          "start": 108.09,
+          "end": 108.49
+        }
+      ]
+    },
+    {
+      "start": 108.49,
+      "end": 109.57,
+      "text": "so fascinating.",
+      "words": [
+        {
+          "text": "so",
+          "start": 108.49,
+          "end": 108.73
+        },
+        {
+          "text": "fascinating.",
+          "start": 108.73,
+          "end": 109.48
+        }
+      ]
+    },
+    {
+      "start": 109.84,
+      "end": 110.52,
+      "text": "What looks like",
+      "words": [
+        {
+          "text": "What",
+          "start": 109.84,
+          "end": 110.04
+        },
+        {
+          "text": "looks",
+          "start": 110.04,
+          "end": 110.32
+        },
+        {
+          "text": "like",
+          "start": 110.32,
+          "end": 110.52
+        }
+      ]
+    },
+    {
+      "start": 110.52,
+      "end": 111.24,
+      "text": "blood pouring",
+      "words": [
+        {
+          "text": "blood",
+          "start": 110.52,
+          "end": 110.87
+        },
+        {
+          "text": "pouring",
+          "start": 110.87,
+          "end": 111.24
+        }
+      ]
+    },
+    {
+      "start": 111.24,
+      "end": 112.0,
+      "text": "from a glacier",
+      "words": [
+        {
+          "text": "from",
+          "start": 111.24,
+          "end": 111.4
+        },
+        {
+          "text": "a",
+          "start": 111.4,
+          "end": 111.45
+        },
+        {
+          "text": "glacier",
+          "start": 111.45,
+          "end": 112.0
+        }
+      ]
+    },
+    {
+      "start": 112.0,
+      "end": 112.63,
+      "text": "is actually a",
+      "words": [
+        {
+          "text": "is",
+          "start": 112.0,
+          "end": 112.16
+        },
+        {
+          "text": "actually",
+          "start": 112.16,
+          "end": 112.55
+        },
+        {
+          "text": "a",
+          "start": 112.55,
+          "end": 112.63
+        }
+      ]
+    },
+    {
+      "start": 112.63,
+      "end": 113.51,
+      "text": "window into",
+      "words": [
+        {
+          "text": "window",
+          "start": 112.63,
+          "end": 113.2
+        },
+        {
+          "text": "into",
+          "start": 113.2,
+          "end": 113.51
+        }
+      ]
+    },
+    {
+      "start": 113.51,
+      "end": 114.81,
+      "text": "a hidden ecosystem.",
+      "words": [
+        {
+          "text": "a",
+          "start": 113.51,
+          "end": 113.55
+        },
+        {
+          "text": "hidden",
+          "start": 113.55,
+          "end": 113.93
+        },
+        {
+          "text": "ecosystem.",
+          "start": 113.93,
+          "end": 114.72
+        }
+      ]
+    },
+    {
+      "start": 115.42,
+      "end": 115.87,
+      "text": "A place",
+      "words": [
+        {
+          "text": "A",
+          "start": 115.42,
+          "end": 115.49
+        },
+        {
+          "text": "place",
+          "start": 115.49,
+          "end": 115.87
+        }
+      ]
+    },
+    {
+      "start": 115.87,
+      "end": 116.57,
+      "text": "where ancient",
+      "words": [
+        {
+          "text": "where",
+          "start": 115.87,
+          "end": 116.12
+        },
+        {
+          "text": "ancient",
+          "start": 116.12,
+          "end": 116.57
+        }
+      ]
+    },
+    {
+      "start": 116.57,
+      "end": 117.53,
+      "text": "salty water,",
+      "words": [
+        {
+          "text": "salty",
+          "start": 116.57,
+          "end": 116.93
+        },
+        {
+          "text": "water,",
+          "start": 116.93,
+          "end": 117.44
+        }
+      ]
+    },
+    {
+      "start": 117.71,
+      "end": 119.05,
+      "text": "unusual chemistry,",
+      "words": [
+        {
+          "text": "unusual",
+          "start": 117.71,
+          "end": 118.23
+        },
+        {
+          "text": "chemistry,",
+          "start": 118.23,
+          "end": 118.96
+        }
+      ]
+    },
+    {
+      "start": 119.11,
+      "end": 120.67,
+      "text": "and microscopic life",
+      "words": [
+        {
+          "text": "and",
+          "start": 119.11,
+          "end": 119.28
+        },
+        {
+          "text": "microscopic",
+          "start": 119.28,
+          "end": 120.03
+        },
+        {
+          "text": "life",
+          "start": 120.03,
+          "end": 120.58
+        }
+      ]
+    },
+    {
+      "start": 120.74,
+      "end": 121.53,
+      "text": "have created one",
+      "words": [
+        {
+          "text": "have",
+          "start": 120.74,
+          "end": 120.87
+        },
+        {
+          "text": "created",
+          "start": 120.87,
+          "end": 121.37
+        },
+        {
+          "text": "one",
+          "start": 121.37,
+          "end": 121.53
+        }
+      ]
+    },
+    {
+      "start": 121.53,
+      "end": 122.37,
+      "text": "of Antarctica's",
+      "words": [
+        {
+          "text": "of",
+          "start": 121.53,
+          "end": 121.62
+        },
+        {
+          "text": "Antarctica's",
+          "start": 121.62,
+          "end": 122.37
+        }
+      ]
+    },
+    {
+      "start": 122.37,
+      "end": 124.17,
+      "text": "strangest natural wonders.",
+      "words": [
+        {
+          "text": "strangest",
+          "start": 122.37,
+          "end": 123.04
+        },
+        {
+          "text": "natural",
+          "start": 123.04,
+          "end": 123.52
+        },
+        {
+          "text": "wonders.",
+          "start": 123.52,
+          "end": 124.08
+        }
+      ]
+    },
+    {
+      "start": 124.37,
+      "end": 125.33,
+      "text": "Sometimes the most",
+      "words": [
+        {
+          "text": "Sometimes",
+          "start": 124.37,
+          "end": 125.0
+        },
+        {
+          "text": "the",
+          "start": 125.0,
+          "end": 125.07
+        },
+        {
+          "text": "most",
+          "start": 125.07,
+          "end": 125.33
+        }
+      ]
+    },
+    {
+      "start": 125.33,
+      "end": 126.26,
+      "text": "extraordinary things",
+      "words": [
+        {
+          "text": "extraordinary",
+          "start": 125.33,
+          "end": 125.95
+        },
+        {
+          "text": "things",
+          "start": 125.95,
+          "end": 126.26
+        }
+      ]
+    },
+    {
+      "start": 126.26,
+      "end": 127.03,
+      "text": "on Earth aren't",
+      "words": [
+        {
+          "text": "on",
+          "start": 126.26,
+          "end": 126.37
+        },
+        {
+          "text": "Earth",
+          "start": 126.37,
+          "end": 126.76
+        },
+        {
+          "text": "aren't",
+          "start": 126.76,
+          "end": 127.03
+        }
+      ]
+    },
+    {
+      "start": 127.03,
+      "end": 127.98,
+      "text": "on its surface.",
+      "words": [
+        {
+          "text": "on",
+          "start": 127.03,
+          "end": 127.14
+        },
+        {
+          "text": "its",
+          "start": 127.14,
+          "end": 127.29
+        },
+        {
+          "text": "surface.",
+          "start": 127.29,
+          "end": 127.89
+        }
+      ]
+    },
+    {
+      "start": 128.29,
+      "end": 129.67,
+      "text": "They're hidden underneath.",
+      "words": [
+        {
+          "text": "They're",
+          "start": 128.29,
+          "end": 128.47
+        },
+        {
+          "text": "hidden",
+          "start": 128.47,
+          "end": 128.86
+        },
+        {
+          "text": "underneath.",
+          "start": 128.86,
+          "end": 129.67
+        }
+      ]
+    }
+  ],
+  "vo08": true,
+  "chrome": {
+    "chapters": [
+      {
+        "n": "00",
+        "name": "THE BLEEDING",
+        "start": 0.0,
+        "end": 19.02
+      },
+      {
+        "n": "01",
+        "name": "THE DISCOVERY",
+        "start": 19.02,
+        "end": 38.76
+      },
+      {
+        "n": "02",
+        "name": "THE WATER BELOW",
+        "start": 38.76,
+        "end": 76.36
+      },
+      {
+        "n": "03",
+        "name": "THE RUST",
+        "start": 76.36,
+        "end": 90.93
+      },
+      {
+        "n": "04",
+        "name": "THE HIDDEN WORLD",
+        "start": 90.93,
+        "end": 131.763
+      }
+    ],
+    "statements": [
+      {
+        "t": 0.77,
+        "text": "THE BLEEDING.",
+        "eyebrow": "TAYLOR GLACIER \u00b7 MCMURDO DRY VALLEYS"
+      },
+      {
+        "t": 19.52,
+        "text": "THE DISCOVERY.",
+        "eyebrow": "NINETEEN ELEVEN \u00b7 TERRA NOVA"
+      },
+      {
+        "t": 60.49,
+        "text": "THE SALT.",
+        "eyebrow": "CLOSER INTO THE SAME PORE WATER"
+      },
+      {
+        "t": 76.86,
+        "text": "THE RUST.",
+        "eyebrow": "IRON MEETS AIR"
+      },
+      {
+        "t": 91.43,
+        "text": "THE HIDDEN WORLD.",
+        "eyebrow": "WATER \u00b7 CHEMISTRY \u00b7 LIFE"
+      }
+    ],
+    "footer": "CONCEPTUAL CUTAWAY \u00b7 NOT TO SCALE \u00b7 NOT A MEASURED CAVE"
+  },
+  "timingMethod": "Transcript-constrained PocketSphinx acoustic word alignment per replacement take, placed at the original narration beat times. Model-based, not an assertion of error-free phonetic boundaries."
+}

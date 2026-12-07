@@ -1,10 +1,10 @@
 {
-  "pictureRevision": 3,
+  "pictureRevision": 4,
   "approvedRevision": 1,
   "mode": "preview-only",
   "blocks": [
     {
-      "reason": "Revision 3: the original connected-world film restored unchanged; the voiceover was re-recorded with freshly generated voice-24 over the same script. Render authorization is per film: the user must explicitly request the 2K render for this project before encoding is allowed. Live preview and frame QA are unrestricted.",
+      "reason": "Revision 4: adds the VO08 variant (?vo=08) \u2014 the recovered revision-08 script re-narrated by voice-24 with re-paced visuals and rev-08 chapter chrome on the same world; the default R03 cut is unchanged. Render authorization is per film: the user must explicitly request the 2K render before encoding is allowed. Live preview and frame QA are unrestricted.",
       "until": "explicit user request for this film"
     }
   ]
