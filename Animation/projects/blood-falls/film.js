@@ -2,9 +2,10 @@ import{T}from'./world/geometry.js';
 import{buildScenes}from'./world/scenes.js';
 import{shotAt,cameraPose,compileDirection,globalKeys}from'./direction.js';
 import{createPicture}from'./ui/picture.js';
-const[n,story]=await Promise.all(['narration.json','storyboard.json'].map(p=>fetch(p).then(r=>{if(!r.ok)throw Error(p+' unavailable');return r.json();})));await document.fonts.load('750 32px Film');
+const BUILD=new URL(import.meta.url).searchParams.get('build')||'blood-r03';
+const[n,story]=await Promise.all(['narration.json','storyboard.json'].map(p=>fetch(p+'?build='+BUILD).then(r=>{if(!r.ok)throw Error(p+' unavailable');return r.json();})));await document.fonts.load('750 32px Film');
 const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true}),gl=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas:gl,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
-const runs=compileDirection(story.shots),world=buildScenes(runs),camera=new T.PerspectiveCamera(42,9/16,.3,260),paint=createPicture(ctx,n,story.shots),audio=document.querySelector('#voice');audio.src=n.audio;audio.playbackRate=1;let width=540,height=960,time=0,playing=false,ready=false,cc=true,meta={};
+const runs=compileDirection(story.shots),world=buildScenes(runs),camera=new T.PerspectiveCamera(42,9/16,.3,260),paint=createPicture(ctx,n,story.shots),audio=document.querySelector('#voice');audio.src=n.audio+'?build='+BUILD;audio.playbackRate=1;let width=540,height=960,time=0,playing=false,ready=false,cc=true,meta={};
 const play=document.querySelector('#play'),seekbar=document.querySelector('#seek'),clock=document.querySelector('#clock'),status=document.querySelector('#status');const format=t=>Math.floor(t/60)+':'+Math.floor(t%60).toString().padStart(2,'0');
 function poseScene(t,shot,draw){const pose=cameraPose(shot,t,null,runs),r=runs[pose.run],ru=r?Math.max(0,Math.min(1,(t-r.start)/(r.end-r.start))):pose.u;world.update(t,ru,{shot,phrase:n.phrases[shot.phrase]});camera.position.fromArray(pose.eye);camera.up.set(0,1,0);camera.lookAt(...pose.aim);camera.updateMatrixWorld();camera.updateProjectionMatrix();if(draw)renderer.render(world.scene,camera);return pose;}
 function render(t,{draw=true}={}){
