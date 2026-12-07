@@ -1,0 +1,206 @@
+{
+  "method": "Transcript-constrained PocketSphinx 5.1.1 acoustic word alignment at 100Hz on original WAVs; fast-moving normalization. Captions and visual beats use these measured word spans. Model-based, not an assertion of error-free phonetic boundaries.",
+  "audioUnchanged": true,
+  "takes": [
+    {
+      "file": "assets/voice/01-mystery.wav",
+      "sha256": "136b19d860b56c495b162a80e7c875eef47af55df74a679cb7e96be40ad79964",
+      "displayWords": 45,
+      "spokenTokens": 45,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/02-layers.wav",
+      "sha256": "c1a12898cba70dcca5c48c8d95ec73f9512c1a54100fde49400747948b1ca63c",
+      "displayWords": 45,
+      "spokenTokens": 45,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/03-bleed.wav",
+      "sha256": "3e82dcc5953ab9b61aa139a52b9ae15b6d143607573b1a583c3bd86c8e71d896",
+      "displayWords": 57,
+      "spokenTokens": 57,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/04-moisture.wav",
+      "sha256": "2571b3304b4ba515d335125a494d961b179f8b88e5846e4588b48e5deb281294",
+      "displayWords": 43,
+      "spokenTokens": 45,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/05-payoff.wav",
+      "sha256": "16c43a81bcb860d9d1d935bda37c459fffa7ffef18ed49cdd7d8f7a9abfd9048",
+      "displayWords": 22,
+      "spokenTokens": 22,
+      "wordSequenceMatched": true
+    }
+  ],
+  "displayWords": 212,
+  "captions": 82,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "Ever noticed that tiny hole at the bottom of an airplane window?",
+      "oldStart": 0,
+      "alignedStart": 0.14,
+      "startCorrection": 0.14,
+      "end": 3.57
+    },
+    {
+      "index": 1,
+      "text": "It looks like a manufacturing mistake\u2026",
+      "oldStart": 3.5842,
+      "alignedStart": 4.16,
+      "startCorrection": 0.5758,
+      "end": 6.21
+    },
+    {
+      "index": 2,
+      "text": "but it's actually one of the smartest little features on the entire aircraft!",
+      "oldStart": 6.1632,
+      "alignedStart": 6.21,
+      "startCorrection": 0.0468,
+      "end": 10.34
+    },
+    {
+      "index": 3,
+      "text": "And no, it's not there to let fresh air inside.",
+      "oldStart": 11.0791,
+      "alignedStart": 10.63,
+      "startCorrection": -0.4491,
+      "end": 14.47
+    },
+    {
+      "index": 4,
+      "text": "Here's what's really happening.",
+      "oldStart": 14.4062,
+      "alignedStart": 14.67,
+      "startCorrection": 0.2638,
+      "end": 15.91
+    },
+    {
+      "index": 5,
+      "text": "An airplane window isn't just one piece of glass.",
+      "oldStart": 16.2418,
+      "alignedStart": 16.3618,
+      "startCorrection": 0.12,
+      "end": 18.9218
+    },
+    {
+      "index": 6,
+      "text": "It's actually made of multiple layers.",
+      "oldStart": 18.8722,
+      "alignedStart": 19.1918,
+      "startCorrection": 0.3196,
+      "end": 21.2118
+    },
+    {
+      "index": 7,
+      "text": "The outer pane is designed to handle the huge pressure difference between the inside of the cabin and the thin air outside.",
+      "oldStart": 21.1643,
+      "alignedStart": 21.6818,
+      "startCorrection": 0.5175,
+      "end": 27.9018
+    },
+    {
+      "index": 8,
+      "text": "But here's where that tiny hole comes in!",
+      "oldStart": 27.8413,
+      "alignedStart": 28.1018,
+      "startCorrection": 0.2605,
+      "end": 30.5718
+    },
+    {
+      "index": 9,
+      "text": "It's called a bleed hole, and it helps regulate pressure between the window layers.",
+      "oldStart": 30.9626,
+      "alignedStart": 31.0526,
+      "startCorrection": 0.09,
+      "end": 35.2926
+    },
+    {
+      "index": 10,
+      "text": "As the plane climbs higher, cabin pressure is maintained at a comfortable level,",
+      "oldStart": 35.2409,
+      "alignedStart": 35.6226,
+      "startCorrection": 0.3817,
+      "end": 39.9626
+    },
+    {
+      "index": 11,
+      "text": "while the air outside becomes much thinner.",
+      "oldStart": 39.9058,
+      "alignedStart": 40.2526,
+      "startCorrection": 0.3468,
+      "end": 42.3226
+    },
+    {
+      "index": 12,
+      "text": "The tiny hole allows pressure to equalize between the inner layers,",
+      "oldStart": 42.3541,
+      "alignedStart": 42.6126,
+      "startCorrection": 0.2585,
+      "end": 46.4426
+    },
+    {
+      "index": 13,
+      "text": "so most of the pressure difference is handled by the outer pane.",
+      "oldStart": 46.4052,
+      "alignedStart": 46.7726,
+      "startCorrection": 0.3674,
+      "end": 49.8626
+    },
+    {
+      "index": 14,
+      "text": "But that's not all!",
+      "oldStart": 50.3275,
+      "alignedStart": 50.3275,
+      "startCorrection": 0.0,
+      "end": 51.3375
+    },
+    {
+      "index": 15,
+      "text": "The hole also helps prevent moisture from getting trapped between the panes, reducing fogging.",
+      "oldStart": 51.3067,
+      "alignedStart": 51.6775,
+      "startCorrection": 0.3708,
+      "end": 56.6575
+    },
+    {
+      "index": 16,
+      "text": "So that little hole isn't a mistake, a crack, or a way to cool the cabin.",
+      "oldStart": 56.5935,
+      "alignedStart": 56.9575,
+      "startCorrection": 0.364,
+      "end": 61.4075
+    },
+    {
+      "index": 17,
+      "text": "It's a tiny pressure-management system hiding in plain sight!",
+      "oldStart": 61.3577,
+      "alignedStart": 61.6975,
+      "startCorrection": 0.3398,
+      "end": 65.0375
+    },
+    {
+      "index": 18,
+      "text": "Next time you look out of an airplane window,",
+      "oldStart": 65.4663,
+      "alignedStart": 65.5763,
+      "startCorrection": 0.11,
+      "end": 67.7263
+    },
+    {
+      "index": 19,
+      "text": "you'll know that even the smallest details can have a very important job.",
+      "oldStart": 67.7541,
+      "alignedStart": 67.9763,
+      "startCorrection": 0.2222,
+      "end": 71.7463
+    }
+  ],
+  "limits": "Acoustic forced alignment is model-based. Transcript conservation and anchors were checked; not exhaustive manual listening or a claim that decoder probabilities measure boundary certainty."
+}
