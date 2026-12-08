@@ -78,10 +78,10 @@ const ROT={'cutaway>closeup':[.78,1],'sky>cutaway':[0,.45]}; // sky>cutaway: loc
 // the subject's vertical), maxOrbit (deg per location), minD (closest, m).
 const LIVE={def:{creep:.06,orbit:2,maxOrbit:10},exterior:{creep:.06,orbit:4,maxOrbit:12},closeup:{creep:.06,orbit:2.5,maxOrbit:10,minD:1.05},
  cabin:{creep:.06,orbit:3,maxOrbit:10},cutaway:{creep:.05,orbit:1.6,maxOrbit:9,stray:.12},hole:{creep:.06,orbit:0,minD:.5},sky:{creep:.06,orbit:4,maxOrbit:18},
- mist:{creep:.07,orbit:0,stray:.4},myths:{creep:.04,orbit:2,maxOrbit:7}}; // mist: no orbit, the pane edges close in (tested)
+ mist:{creep:.07,orbit:0,stray:.4},myths:{creep:.03,orbit:2,maxOrbit:7,stray:.08}}; // mist: no orbit, the pane edges close in (tested)
 // Flight lead (fraction of the flight before the narration boundary).
 const LEAD={'sky>cutaway':.15}; // keep "much thinner" on the sky shot
-const PACE={sweep:.8,cruise:30,minFly:.55,maxFly:1.8,maxStretch:2.6,flightTurn:.26,lead:.35,minDwell:.35,turnPeak:7.2,keyAt:.45};
+const PACE={sweep:.8,burstMin:.5,burstMax:1.0,burstSweep:.95,anticip:.2,burstLead:.6,cruise:30,minFly:.55,maxFly:1.8,maxStretch:2.6,flightTurn:.26,lead:.35,minDwell:.35,turnPeak:7.2,keyAt:.45};
 function corners([mn,mx]){return[[mn[0],mn[1],mn[2]],[mx[0],mn[1],mn[2]],[mn[0],mx[1],mn[2]],[mx[0],mx[1],mn[2]],[mn[0],mn[1],mx[2]],[mx[0],mn[1],mx[2]],[mn[0],mx[1],mx[2]],[mx[0],mx[1],mx[2]]].map(a=>new T.Vector3(...a));}
 function fit(origin,aim,focus,maxScale=2.6,margin=1){const camera=new T.PerspectiveCamera(42,9/16,.3,1600),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
  const bmin0=focus.reduce((a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.min(a[2],c[2])],[1e9,1e9,1e9]);
@@ -114,7 +114,7 @@ const FOCUS={
 '043-cutaway':{a:[30,1.7,-40],d:7.2,dir:[1,.25,.45]},'044-cutaway':{a:[30,2.6,-39.4],d:8.4,dir:[1,.25,.45]},
  '045-cutaway':{a:[30,3,-41],d:10.5},'046-cutaway':{a:[30,3,-42.6],d:10,dir:[.4,.25,1]},
  '049-mist':{a:[30,2.6,-42.4],d:8,dir:MD},'050-mist':{a:[30,2.6,-42.4],d:6.8,dir:MD},'051-mist':{a:[30,2.4,-42.4],d:6.2,dir:MD},'052-mist':{a:[30,2.7,-42.4],d:7.4,dir:MD},
- '054-myths':{a:[46,4.2,-40.9],d:15},'055-myths':{a:[46,6.6,-40.9],d:10},'056-myths':{a:[46,4.0,-40.9],d:10},'057-myths':{a:[46,1.5,-40.9],d:9.5},
+ '054-myths':{a:[46,4.2,-40.9],d:15},'055-myths':{a:[46,5.6,-40.9],d:12.5},'056-myths':{a:[46,4.4,-40.9],d:12.5},'057-myths':{a:[46,3.5,-40.9],d:12.5},
  '064-closeup':{a:[3.6,2.5,-6.55],d:3,dir:WD},'065-closeup':{a:HH,d:1.05,dir:HD},'066-closeup':{a:HH,d:.8,dir:HD},'067-closeup':{a:HH,d:1.1,dir:HD}}; // end on the hole (one zoom direction: no pull-back)
 const ANCHOR={'059-closeup':[[4.7,2.95,-2.6],[3.6,2.5,-6.55]],'048-mist':[[31.4,3.9,-35.2],[30,2.6,-42.4]]};
 // ---------------------------------------------------------------- vectors
@@ -218,11 +218,12 @@ function planTimeline(runs,over){
    const dA=len(sub(pk.eye,pk.aim)),dB=len(sub(s.frame.eye,s.frame.aim)),turn=Math.acos(clamp(dot(norm(sub(pk.aim,pk.eye)),norm(sub(s.frame.aim,s.frame.eye))),-1,1));
    const need=Math.max(.3+.45*Math.abs(Math.log(dB/dA))+.9*turn+.04*len(sub(s.frame.eye,pk.eye))/Math.max(1,Math.min(dA,dB)),turn/(HFOV*PACE.sweep)); // background sweep cap (screen widths per s, avg)
    const kt=Math.min(s.end-.05,Math.max(s.start+clamp(PACE.keyAt*(s.end-s.start),.2,.55),pk.t+need));
-   if(kt>pk.t+.25&&kt<tB-.2)K.push({t:kt,eye:[...s.frame.eye],aim:[...s.frame.aim]});});
+   if(kt>pk.t+.25&&kt<tB-.2)K.push({t:kt,eye:[...s.frame.eye],aim:[...s.frame.aim],ss:s.start});});
   const last=run.shots.at(-1).frame;
   K.push({t:Math.max(tB,K.at(-1).t+.05),eye:[...last.eye],aim:[...last.aim]});
   if(K.length>2&&K.at(-2).eye.every((v,j)=>v===last.eye[j])&&K.at(-1).t-K.at(-2).t<.3)K.splice(K.length-2,1);
   if(ri)transfers[ri-1].depEye=runs[ri-1].keys.at(-1).eye;live(run,K,ri?transfers[ri-1]:null);deadZone(K); // live moves are about the true subject; the composer then only relaxes the aim
+  settle(K,ri<runs.length-1);
   // subject-relative interpolation: aim, viewing direction and log distance are
   // splined separately, so the distance follows its keys monotonically
   // (Fritsch-Carlson slopes) and the zoom can never wobble between keys
@@ -254,6 +255,23 @@ function deadZone(K){let L=norm(sub(K[0].aim,K[0].eye));
    const x=dot(sd,r)/z,y=dot(sd,u)/z,cx=clamp(x,-DZ.x,DZ.x),cy=clamp(y,-DZ.y*.25,DZ.y);if(x===cx&&y===cy)break;
    l=norm(add(add(l,mul(r,(x-cx)*.95)),mul(u,(y-cy)*.95)));}
   K[k].aim=add(e,mul(l,dist));L=l;}}
+// Transfer -> settle (R06, house camera reference: "many camera changes are
+// brief bursts followed by comparatively quiet reading periods; speed contrast
+// is central"). Each reframe inside a location becomes a short eased burst that
+// lands on its key; before it, the camera only drifts a little toward the next
+// framing (anticipation). Bursts are sized by re-aim angle, zoom ratio and the
+// sweep cap so they stay smooth.
+function settle(K,last){const out=[K[0]];
+ for(let k=1;k<K.length;k++){const a=K[k-1],b=K[k],dt=b.t-a.t;
+  const turn=Math.acos(clamp(dot(norm(sub(a.aim,a.eye)),norm(sub(b.aim,b.eye))),-1,1)),zr=Math.abs(Math.log(len(sub(b.eye,b.aim))/len(sub(a.eye,a.aim)))),mv=len(sub(b.eye,a.eye))/Math.max(1,len(sub(b.eye,b.aim)));
+  const m=Math.min(dt-.14,clamp(Math.max(PACE.burstMin,turn/(HFOV*PACE.burstSweep),.3+.45*zr,.3+.25*mv),PACE.burstMin,PACE.burstMax));
+  const isEnd=last&&k===K.length-1; // the final key hands over to a flight: keep its momentum, no settle
+  // a shot's landing burst begins before the shot does (by PACE.burstLead), so the
+  // new subject is entering frame as its words start; it never lands later
+  const ts=b.ss!=null?Math.min(b.t-m,b.ss-PACE.burstLead):b.t-m;
+  if(!isEnd&&m>=PACE.burstMin&&ts-a.t>.3){const f=PACE.anticip;out.push({t:ts,eye:lerp(a.eye,b.eye,f),aim:lerp(a.aim,b.aim,f)});}
+  out.push(b);}
+ K.splice(0,K.length,...out);}
 // The living camera (R04): inside a location the camera never stands still.
 // 1. creep: the subject distance keeps moving in the location's one zoom
 //    direction by at least LIVE.creep (log units per second);

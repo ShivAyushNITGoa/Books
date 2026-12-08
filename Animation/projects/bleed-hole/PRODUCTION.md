@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R05)
+# The Tiny Hole — airplane window bleed hole (R06)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,59 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R06 — transfer→settle camera bursts, depth of field, glow + vignette (2026-11-22)
+
+User request: "more improvement in visuals and camera". Both halves follow the house
+camera reference (`Animation/references/dario-character-camera/ANALYSIS.md`):
+"brief bursts followed by comparatively quiet reading periods; speed contrast is
+central" for the camera, and "glow, darker image edges, softened backgrounds and
+fast-motion blur" for the look.
+
+### Camera
+- **`settle(K,last)`** (`direction.js`, after `live()` and `deadZone()` per run).
+  Each reframe inside a location is now a short eased **burst** that lands on its
+  key, then the camera reads. Before the burst it only drifts `PACE.anticip` (20 %)
+  toward the next framing.
+  - The burst length is the largest of `burstMin`, re-aim angle / (HFOV × `burstSweep`),
+    `.3+.45×zoom ratio` and `.3+.25×eye move`, clamped to [`burstMin`,`burstMax`] = [.5,1.0] s.
+  - The final key of a run keeps its momentum: no settle right before a flight,
+    so flights still leave at speed.
+  - **Burst lead**: a shot's landing burst always begins `PACE.burstLead` = .6 s
+    before the shot's words start. It is stretched backwards and never lands later.
+    Without the lead, the eased burst still held the old aim for its first third, so new
+    subjects were off-frame at the start of their shots: 021 at 6 %, 023 at 12 %, 025 at 10 % and 032 at 7 %.
+    With the lead these are all 0 %, and the 065 low-in-caption-zone transient (22 %) is gone.
+  - Dead end: syncing bursts to word starts with a minimum gap after the previous key
+    *delayed* bursts (025 went to 30 % off-frame), so it was reverted.
+- **Myth framing**: 055/056/057 now pull back to d 12.5 (was 10/10/9.5), aimed at
+  y 5.6/4.4/3.5, so the crossed-out cards are read whole. LIVE myths `creep .03, stray .08`.
+
+### Visuals (`film.js`)
+- `samples(t,shot)` → `[k, shutter, aperture]` replaces `blurSamples`.
+  - Motion blur is as in R05.
+  - New **accumulation depth of field** for close views (subject < 4.5 m): Vogel-spiral
+    camera jitter about the aim (`poseScene` 4th argument), sized for ~5 px of
+    background blur at 1080 width. The subject plane stays sharp.
+- `finish()`: a **glow** pass (1/6-scale bright pass, `contrast(3.2)`, screened at
+  α .11) plus a **vignette** (radial `rgba(12,18,30,.30)` edge darkening).
+  Captions are painted afterwards and are never blurred or filtered.
+- Switches: `?mb=1` (no motion blur), `?dof=1` (no DOF), `?finish=0` (no glow/vignette).
+  The live preview renders up to 8 passes per frame (about 3.5 on average, 57 % of frames multi-pass).
+  Use the switches for a light preview.
+- Cache bust `bleed-r10` → `bleed-r11` (film.js, bootstrap.js, index.html, tools/preview.mjs).
+
+### Metrics
+| | R05 | R06 |
+|---|---|---|
+| max within-location step (rad/frame) | .0263 | **.0260** |
+| max transfer step | .2532 | .2532 |
+| dwell sweep p50 / p90 / max (widths/s) | .07 / .56 / 1.39 (R04) | .04 / .56 / 1.38 |
+| subjects off-frame (cutaway/hole) | 0 | 0 |
+
+- Film suite: PASS, `failed: []`. Frames suite: PASS (1737 frames, 0 NaN geometry, 201 detail stills).
+- Zoom direction per location is unchanged (one direction per run).
+- Contact sheets regenerated in `Animation/output/bleed-hole/review02/` (not committed).
 
 ## R05 — subject-visibility audit + shutter motion blur on swish flights (2026-11-22)
 
