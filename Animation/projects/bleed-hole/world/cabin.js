@@ -41,8 +41,7 @@ export function buildCabin(G){
    if(sh)box(S,M.seatCover,[x,2.6+H/2-H*sh/2,side*6.5],[W+.1,H*sh,.03]);
    if(!(side<0&&x===3.6)){ // plain windows: rounded glass + a visible bleed-hole dot
     plate(cabin,M.midPane,rr(W-.04,H-.04,WR-.02),[],.06,[x,2.6,side*7.0]);
-    mesh(S,new T.TorusGeometry(.085,.022,8,18),M.holeRim,[x,DOT,side*6.96]);
-    ball(S,M.holeDark,[x,DOT,side*6.97],[.06,.06,.02]);
+    ball(S,M.holeDark,[x,DOT,side*6.97],[.022,.022,.01]); // R02d: tiny true-scale dot
    }
   }
   // overhead bins, PSU strip, reading lights, gaspers, floor grille
@@ -81,20 +80,20 @@ export function buildCabin(G){
  const hw=new T.Group();hw.position.set(3.6,2.6,-6.55);cabin.add(hw);
  // rubber seal: rounded ring hugging the pane edges inside the reveal
  ring(hw,M.rubber,W-.01,H-.01,WR,W-.2,H-.2,WR-.1,.46,[0,0,-.36]);
- const PW=W-.06,PH=H-.06,HOLE=.17,holeY=-H/2+.36;
+ const PW=W-.06,PH=H-.06,HOLE=.03,holeY=-H/2+.36;
  plate(hw,M.outerPane,rr(PW,PH,WR-.03),[],.16,[0,0,-.62]);
  plate(hw,M.scratchPane,rr(W-.14,H-.14,WR-.07),[],.05,[0,0,.34]);
  const midG=new T.Group();midG.position.set(0,0,-.14);hw.add(midG);
  // middle pane: one rounded sheet with the bleed hole drilled near the bottom
  plate(midG,M.midPane,rr(PW-.04,PH-.04,WR-.05),[circlePath(HOLE,0,holeY)],.12);
  const tube=mesh(midG,new T.CylinderGeometry(HOLE,HOLE,.12,32,1,true),M.holeBore,[0,holeY,0]);tube.rotation.x=Math.PI/2;
- for(const zf of[-.061,.061])mesh(midG,new T.RingGeometry(HOLE,HOLE+.025,32),M.holeLip,[0,holeY,zf]);
+ for(const zf of[-.061,.061])mesh(midG,new T.RingGeometry(HOLE,HOLE+.008,32),M.holeLip,[0,holeY,zf]);
  batch(midG);
  label(hw,'BLEED HOLE',[0,holeY-.3,.42],.17,'#ffd9a8');
  label(hw,'OUTER PANE',[0,.62,-.78],.16);
  label(hw,'SCRATCH PANE',[0,.62,.44],.15,'#cfe2ea');
  // a little gold halo that breathes on the hero hole in the closing beats
- const halo=mesh(hw,new T.TorusGeometry(HOLE+.1,.018,8,32),M.goldGlow,[0,holeY,.37]);
+ const halo=mesh(hw,new T.TorusGeometry(HOLE+.035,.006,8,40),M.goldGlow,[0,holeY,-.06]);
  // ---- airflow chapter: fresh air from the ceiling outlets, out at the floor
  const air=new T.Group();cabin.add(air);
  const flows=[];

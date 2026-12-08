@@ -10,6 +10,44 @@ triggered beats, captions burned in by the picture layer.
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
 
+## R02d — true-scale tiny hole, fast narration-driven direction (2026-11-22)
+
+Notes: "make hole in required dimension as tiny", "make the direction fast to capture all things as narration and zoom in/out quickly as required".
+
+- **Tiny hole**
+  - Cutaway bore radius .3 → .045, about 2% of the pane width. Hero cabin hole .17 → .03.
+  - The chamfer lips are thinner, and the plain-window dots are tiny.
+  - The gold halo is now a hairline ring on the middle pane.
+  - The airflow dots are scaled to the bore (.014).
+  - A thin leader line runs from the BLEED HOLE label toward the hole, so it can still be found in wide shots.
+- **Hole macro**
+  - Hole framings sit .55–1 units from the bore.
+  - `fit()` takes a per-scene margin (`MARGIN.hole=.12`), so the camera can get that close.
+- **Fast corridors**
+  - `CRUISE` 9 → 26 u/s, with `MINFLY` .75 s. Each flight accelerates out of the hold, then cruises.
+  - Flights now land on the run's first framing, so every later shot of a run gets its own keys. Before, a run was just a long flight plus one landing.
+  - Example landings: cabin>cutaway 16.6 s (was 20.5), sky>cutaway 44.6 s (was 47.8), cutaway>closeup 64.4 s (was 68.1).
+- **Quick zooms**
+  - Each shot's move lands 82% of the way in its first ~0.4 s, then settles.
+  - Push is .2, pull .32, and punch .42 (punch is not re-fitted).
+  - Accents: hole, tiny, bleed, mistake, crack and smallest punch in. Aircraft, outside, pressure and important pull out.
+- **Narration focus (`FOCUS`)**: each shot's end frames what its words name.
+  - Closeup and end: the hero hole on "mistake", "little features" and "smallest".
+  - Cutaway: the stack and its layers from the side; the outer pane on "outer pane"; the inner pane on "inside".
+  - The cutaway hole on "tiny hole", and the gap between panes on "equalize".
+  - Mist: the fog seen through the panes.
+  - Myths: all three cards, then each card on its word.
+- **Other direction changes**
+  - `ANCHOR['059-closeup']` lands just inside the hero window, already facing it.
+  - Departure turns hold the subject, then turn once over a time sized to the angle.
+  - Smoothing is lighter: eye .16, aim .2, near-hull .025.
+  - Subject-lock holds are off (`HOLDS_ON=false`), because per-shot focus replaces them.
+- **QA**
+  - Within-shot peak .0726, transfer peak .223, window crossings all ok.
+  - Test limits are raised to <.09 / <.26 for the requested fast direction.
+  - Film suite and frames suite green: 1737 frames, 0 NaN.
+- Cache bust is `bleed-r04`. Preview only.
+
 ## R02c — clean bleed hole, subject-locked framing, crisp only on cue (2026-11-22)
 
 Notes: "fix visual as in ss" (the hole macro showed a fat dark torus and a black open tube sticking out of the pane), "sharp turn/movement only at relevant times", "capture all relevant scenes".

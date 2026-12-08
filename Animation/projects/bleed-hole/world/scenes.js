@@ -32,11 +32,11 @@ export function buildScenes(runs){
  pane(3.6,4.8,.2,M.outerPane,-3.4);
  // middle pane: one rounded sheet with the bleed hole drilled near the bottom
  const mid2=new T.Group();mid2.position.set(0,0,.6);cut.add(mid2);
- const H2=.3,HY=-1.9;
+ const H2=.045,HY=-1.9; // R02d: true-to-scale tiny bleed hole (~2% of the pane width)
  plate(mid2,M.midPane,rr(3.6,4.8,1.3),[circlePath(H2,0,HY)],.14);
  // R02c: the bore is exactly the pane thickness, frosted, with a hairline chamfer flush on both faces
  const tube2=mesh(mid2,new T.CylinderGeometry(H2,H2,.14,40,1,true),M.holeBore,[0,HY,0]);tube2.rotation.x=Math.PI/2;
- for(const zf of[-.071,.071])mesh(mid2,new T.RingGeometry(H2,H2+.035,40),M.holeLip,[0,HY,zf]);
+ for(const zf of[-.071,.071])mesh(mid2,new T.RingGeometry(H2,H2+.012,40),M.holeLip,[0,HY,zf]);
  batch(mid2);
  pane(3.3,4.4,.08,M.scratchPane,3.6);
  for(const[z,w2,h2,g]of[[-3.4,4.0,5.2,.3],[.6,3.8,5.0,.2],[3.6,3.6,4.8,.3]]){ // middle seal slimmer so it clears the hole // rubber gasket = rounded perimeter seal, glass stays open
@@ -48,7 +48,7 @@ export function buildScenes(runs){
  const cabArrows=arrowRow(cut,'#e0573f',[[-1.3,-1.3,5.7,-1.3,-1.3,3.9],[1.3,-1.0,5.7,1.3,-1.0,3.9],[-1.2,1.6,5.7,-1.2,1.6,3.9],[1.2,1.8,5.7,1.2,1.8,3.9]],.11); // cabin side, off the hole sight-line
  const outArrows=arrowRow(cut,'#6fd6e8',[[-1.1,-1.4,-5.6,-1.1,-1.4,-3.6],[.9,1.4,-5.6,.9,1.4,-3.6],[.2,-2.0,-5.4,.2,-2.0,-3.4]],.11);
  // airflow: gap -> bleed hole -> cabin side (looping stream)
- const flow=particleFlow(cut,26,[[0,-1.9,.9],[0,-1.9,.2],[0,-1.9,-.1],[.3,-1.35,.3],[.5,-.6,1.2],[.6,.4,2.2],[.6,1.2,3.2]],.10,.07,.10);
+ const flow=particleFlow(cut,26,[[0,-1.9,.9],[0,-1.9,.2],[0,-1.9,-.1],[.3,-1.35,.3],[.5,-.6,1.2],[.6,.4,2.2],[.6,1.2,3.2]],.10,.014,.022); // R02d: dots scaled to the tiny bore
  // moisture: fog cluster in the gap + droplets on panes
  const fog=new T.Group();cut.add(fog);
  const fogM=M.mist;for(let i=0;i<14;i++)ball(fog,fogM,[Math.sin(i*2.4)*1.1,(i%5-2)*.6,-1.4+((i*13)%10)*.06],[.42,.3,.3]);
@@ -57,6 +57,7 @@ export function buildScenes(runs){
  label(cut,'OUTER PANE',[0,2.72,-3.4],.62);
  label(cut,'MIDDLE PANE',[0,2.72,.6],.62);
  label(cut,'BLEED HOLE',[1.65,-2.5,.6],.5,'#ffd9a8');
+ rod(cut,new T.MeshBasicMaterial({color:0xffd9a8}),[1.05,-2.38,.68],[.17,-1.99,.68],.005); // leader line: the hole is tiny now
  label(cut,'INNER PANE',[0,2.52,3.6],.56);
  label(cut,'CABIN AIR — HIGH PRESSURE',[0,-2.9,4.2],.6,'#ffb49d');
  label(cut,'THIN OUTSIDE AIR',[0,-2.9,-5.0],.6,'#9fdcec');

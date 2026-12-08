@@ -1,2 +1,2 @@
 function fail(e){document.querySelector('audio')?.pause();document.querySelector('#play').disabled=true;document.querySelector('#error').textContent='Picture unavailable: '+(e?.message||e);document.querySelector('#status').textContent='Playback stopped';console.error(e);}
-window.addEventListener('error',e=>fail(e.error||e.message));window.addEventListener('unhandledrejection',e=>fail(e.reason));import('./film.js?build=bleed-r03').catch(fail);
+window.addEventListener('error',e=>fail(e.error||e.message));window.addEventListener('unhandledrejection',e=>fail(e.reason));import('./film.js?build=bleed-r04').catch(fail);
