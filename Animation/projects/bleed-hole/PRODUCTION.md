@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R04)
+# The Tiny Hole — airplane window bleed hole (R05)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,44 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R05 — subject-visibility audit + shutter motion blur on swish flights (2026-11-22)
+
+User request (repeat): "deeply analyze and research then make camera direction more better".
+
+### New analysis: subject visibility audit
+Every frame at 12 fps (869 frames) is rendered in the browser. The shot's framed
+subject is projected to the screen and ray-cast for opaque occluders (glass,
+labels and depthWrite-off materials are ignored). Findings:
+- **043-cutaway "equalize between"**: the subject was **off-frame for 37 % of
+  the shot** (|x| up to 2.3). The pull-out from the hole close-up aimed at a
+  point 1.5 m away, so the shot's subject only arrived late. → FOCUS aim moved to
+  `[30,1.7,-40]`: the pull-out stays anchored on the hole (eye trace) and opens
+  up onto the stack. Now 0 % off-frame.
+- No other dwell shot loses its subject off-frame, and no subject drops into
+  the caption band.
+- Expected, not defects: exterior and sky aim *inside* the fuselage (the skin
+  "occludes" its own centre), and 019/046 look at the exploded stack obliquely,
+  so a frame ring crosses the exact centre point while the layers stay readable.
+
+### Research → shutter
+At 24 fps, motion that is faster than 1/48 s of exposure can blur turns into
+judder and strobing. Fast whip moves are acceptable when they are committed to
+and carry motion blur ([RED panning speed], [ScreenWeaver pan], [DFI 24 fps
+history]: a 180° shutter = 1/48 s is the reference audiences expect).
+- `film.js`: **sub-frame accumulation motion blur** with a 180° shutter (1/48 s).
+  The image-space motion of each frame is estimated from the camera (turn plus
+  parallax over the shutter). Below 6 px, one render (dwells cost nothing).
+  Above that, up to `?mb=` samples (default 8, max 24 for offline use). For
+  extreme moves the shutter shortens so the steps stay ≤ 6 px, which gives a
+  continuous smear instead of stacked ghosts.
+- Deterministic (time-sampled), so seeks and tests stay bit-stable. Captions are
+  painted once at the frame time and are never blurred.
+- `?mb=1` turns it off.
+
+QA: within .0263, transfer .2532, welded gap .010, boundary jump 1.94. Film
+suite passed, frames suite passed (1737 frames, 0 NaN). Cache bust
+`bleed-r09` → `bleed-r10`. Preview-only.
 
 ## R04 — researched direction pass: living camera, dead-zone composer, sweep limits (2026-11-22)
 
