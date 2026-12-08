@@ -22,6 +22,9 @@ export const M={
  cloud:mat(C.cloud,.95,0),flat:new T.MeshBasicMaterial({color:0xffffff}),
  red:mat(C.red,.5,.2),cyan:mat(C.cyan,.5,.2),gold:mat(C.gold,.5,.3),
  holeDark:mat(0x10161b,.9,0),holeRim:mat(C.holeRim,.4,.7),
+ // R02c drilled bore: frosted acrylic wall + a fine bright chamfer (not a dark tube)
+ holeBore:new T.MeshStandardMaterial({color:0xcfe6ef,roughness:.55,metalness:0,transparent:true,opacity:.62,side:T.DoubleSide,depthWrite:false}),
+ holeLip:new T.MeshStandardMaterial({color:0xf2fafd,roughness:.3,metalness:0,transparent:true,opacity:.85,side:T.DoubleSide,depthWrite:false}),
  flow:new T.MeshBasicMaterial({color:C.flow,transparent:true,opacity:.85}),
  mist:new T.MeshBasicMaterial({color:C.mist,transparent:true,opacity:.34,depthWrite:false}),
  floor:mat(0x54626e,.92,0),ceiling:mat(0xe4e8ec,.85,.05),

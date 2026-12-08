@@ -34,11 +34,12 @@ export function buildScenes(runs){
  const mid2=new T.Group();mid2.position.set(0,0,.6);cut.add(mid2);
  const H2=.3,HY=-1.9;
  plate(mid2,M.midPane,rr(3.6,4.8,1.3),[circlePath(H2,0,HY)],.14);
- const tube2=mesh(mid2,new T.CylinderGeometry(.3,.3,.4,20,1,true),M.holeDark,[0,-1.9,0]);tube2.rotation.x=Math.PI/2;
- const rim2=mesh(mid2,new T.TorusGeometry(.36,.05,10,26),M.holeRim,[0,-1.9,-.18]);
+ // R02c: the bore is exactly the pane thickness, frosted, with a hairline chamfer flush on both faces
+ const tube2=mesh(mid2,new T.CylinderGeometry(H2,H2,.14,40,1,true),M.holeBore,[0,HY,0]);tube2.rotation.x=Math.PI/2;
+ for(const zf of[-.071,.071])mesh(mid2,new T.RingGeometry(H2,H2+.035,40),M.holeLip,[0,HY,zf]);
  batch(mid2);
  pane(3.3,4.4,.08,M.scratchPane,3.6);
- for(const[z,w2,h2]of[[-3.4,4.0,5.2],[.6,3.8,5.0],[3.6,3.6,4.8]]){const g=.3; // rubber gasket = rounded perimeter seal, glass stays open
+ for(const[z,w2,h2,g]of[[-3.4,4.0,5.2,.3],[.6,3.8,5.0,.2],[3.6,3.6,4.8,.3]]){ // middle seal slimmer so it clears the hole // rubber gasket = rounded perimeter seal, glass stays open
   ring(cut,M.rubber,w2,h2,w2*.36,w2-2*g,h2-2*g,w2*.36-g,.24,[0,0,z]);}
  // fuselage window forging: rounded frame ring around the whole stack
  ring(cut,M.alum,4.3,5.6,1.62,3.6,4.9,1.3,.14,[0,0,-.1]);

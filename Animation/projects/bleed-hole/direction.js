@@ -52,6 +52,7 @@ const FRAMINGS={
  sky:[[[10,23.6,-55.8],[10,20.6,-66.4]],[[20.4,22.6,-59.8],[12,20.2,-68.4]],[[1.4,24.2,-57.6],[8,19.6,-67.2]],[[14.6,21.2,-60.6],[10.6,19.8,-68.8]]],
  mist:[[[36.2,4.4,-38.4],[30,2.6,-42.6]],[[24.2,4.0,-38.8],[30,2.7,-42.6]],[[36.8,2.6,-43.0],[30,2.7,-42.4]]],
  myths:[[[48.4,5.6,-29.4],[46,4.3,-41]],[[43.6,4.8,-29.6],[46,4.0,-41]],[[48,3.4,-29.6],[46,3.8,-41]]]};
+export const BOXES_EXPORT=()=>BOXES;
 const BOXES={
  exterior:[[2.6,1.8,7.4],[4.6,3.4,7.9]],
  closeup:[[2.5,1.7,-6.9],[4.7,3.5,-6.2]],
@@ -68,7 +69,7 @@ const WAYPOINTS={
  'closeup>cabin':[[1.0,3.5,1.0]],  // ease back over the seats: the whole cabin opens up
  'cabin>cutaway':[[3.6,2.6,-5.2,3.6,2.55,-14],[4.4,2.85,-10.4],[16,3.6,-20.6],[24,4.2,-30.4]],  // dive THROUGH the hero window
  'closeup>cutaway':[[3.6,2.6,-5.2,3.6,2.55,-14],[4.4,2.85,-10.4],[16,3.6,-20.6],[24,4.2,-30.4]],
- 'cutaway>closeup':[[22,4.6,-25,27,3.2,-42],[8.5,3.3,-14,9,2.8,-34],[3.75,2.66,-9.6,3.65,2.6,-30],[3.9,2.72,-5.0,3.6,2.55,-14]],  // back out of the cutaway and in through the hero window, eyes outward
+ 'cutaway>closeup':[[22,4.6,-25,30,3,-41],[8.5,3.3,-14,30,3,-41],[3.75,2.66,-9.6,30,3,-41],[3.9,2.72,-5.0,3.6,2.55,-14]],  // back out of the cutaway and in through the hero window, eyes outward
  'cutaway>hole':[],
  'hole>cutaway#1':[[37.0,5.5,-40.6,30,1.7,-40.8]],  // orbit round the side, not over the nadir
  'hole>cutaway':[[33.6,3.0,-37.6,30,1.15,-40.4]],  // slide out sideways, eyes on the hole
@@ -181,7 +182,7 @@ export function compileDirection(shots){
     {const dv0=[start.aim[0]-start.eye[0],start.aim[1]-start.eye[1],start.aim[2]-start.eye[2]];
      const l0=Math.hypot(...dv0)||1;
      flyAim=wEye.map((v,j2)=>v+dv0[j2]/l0*6);}
-    end={eye:[...wEye],aim:[...flyAim]};
+    end={eye:[...wEye],aim:[...start.aim]}; // R02c: the walk keeps its subject in frame
     move='preExit';
    }
    // Main-valley drift ends stay off the walls (dioramas live outside).
@@ -294,6 +295,8 @@ export function compileDirection(shots){
    if(tr&&i===tr.arrivalIdx&&!tr.flybyExt&&!tr3.wps[0])
     eAim=tr.flyby?[...tr.flybyAim]:[...(tr.wps.at(-1)?.aim||s.camera.end.aim)];
    else eAim=tr3.wps[0]?[...tr3.wps[0].aim]:[...s.camera.end.aim];
+   {const hd=Math.min(.5,(s.end-s.start)*.4); // hold on the subject until just before departure, then turn crisply
+    if(!(tr&&i===tr.arrivalIdx))gkeys.push({t:s.end-hd,tag:1,eye:[...s.camera.end.eye],aim:[...s.camera.end.aim]});}
    gkeys.push({t:s.end,tag:1,eye:[...(tr3.egressActual||tr3.wps[0]?.eye||s.camera.end.eye)],aim:[...eAim]});
   }
   else if(!tr||i===tr.arrivalIdx)
@@ -306,7 +309,7 @@ export function compileDirection(shots){
  const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
  const bearingOf=k=>{const dx=k.eye[0]-k.aim[0],dy=k.eye[1]-k.aim[1],dz=k.eye[2]-k.aim[2];return[Math.atan2(dx,dz),Math.asin(Math.max(-1,Math.min(1,dy/(Math.hypot(dx,dy,dz)||1))))];};
  const aimAt=(k,yaw,pitch,r2)=>{const l=r2;return[k.eye[0]+Math.cos(pitch)*Math.sin(yaw)*l,k.eye[1]+Math.sin(pitch)*l,k.eye[2]+Math.cos(pitch)*Math.cos(yaw)*l];};
- const turnPass=(T,target,floor)=>{
+ const turnPass=(T,target,floor,cap=3.6)=>{
   const ei=ded.findIndex(k=>Math.abs(k.t-T)<.03);
   if(ei<1)return floor;
   const b0=bearingOf(ded[ei]);
@@ -315,7 +318,7 @@ export function compileDirection(shots){
   const b1=[Math.atan2(v1[0],v1[2]),Math.asin(Math.max(-1,Math.min(1,v1[1]/r1)))];
   const dy=Math.abs(wrapA(b1[0]-b0[0]))+Math.abs(b1[1]-b0[1]);
   if(dy<.25)return Math.max(floor,ded[ei].t);
-  const need=Math.min(3.6,dy/.42);
+  const need=Math.min(cap,dy/.42);
   let j0=ei;
   while(j0>0&&T-ded[j0-1].t<need&&T-ded[j0-1].t>1e-3&&ded[j0-1].t>floor)j0--;
   const t0=ded[j0].t;
@@ -337,7 +340,7 @@ export function compileDirection(shots){
  let floor2=-1;
  for(const tr2 of transfers){
   const entryTarget=tr2.wps.length?tr2.wps[0].aim:tr2.dest;
-  floor2=turnPass(tr2.T,entryTarget,floor2);
+  floor2=turnPass(tr2.T,entryTarget,floor2,.6);
   const arrShot=shots[tr2.arrivalIdx];
   if(!(tr2.flyby&&tr2.flybyExt))floor2=turnPass(tr2.arrivalAt,arrShot.camera.start.aim,Math.max(floor2,tr2.T-.5));
  }
@@ -390,37 +393,68 @@ export function compileDirection(shots){
  }
  const te=chainTangents(out,k=>k.eye),ta=chainTangents(out,k=>k.aim);
  GLOBAL={keys:out,te,ta,runs,transfers,fullLs:transfers.map(tr=>tr.fullL)};
- GLOBAL.table=buildSmoothTable(shots.at(-1).end);
+ {const events=[];
+  for(const tr of transfers){events.push(tr.T);if(!tr.flybyExt)events.push(tr.arrivalAt);
+}
+  for(const sh of shots)if(accent(sh.trigger)==='punch')events.push(sh.start);
+  const holds=runs.map((r,ri)=>{const tin=transfers.find(x=>x.arrivalRunIdx===ri),tout=transfers.find(x=>x.prevRunIdx===ri);
+   const last=r.shots.at(-1),hd=Math.min(.5,(last.end-last.start)*.4);
+   const a=tin?(tin.flybyExt?tin.T+.8:Math.max(tin.arrivalAt,tin.T)):r.start,d=tout?last.end-.75:r.end;
+   const P=[...(HOLD_SUBJECT[r.shots[0].scene]||(tin&&tin.dest?tin.dest:r.anchor.aim))];let dd=d;
+   // release the lock before the raw path has turned far from the subject (no snap-back)
+   for(let t=a+.2;t<d;t+=1/24){const q=rawPose(t),u=[0,1,2].map(k=>q.aim[k]-q.eye[k]),v=[0,1,2].map(k=>P[k]-q.eye[k]);
+    const c=(u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(Math.hypot(...u)*Math.hypot(...v)||1);if(c<Math.cos(.45)){dd=Math.max(a+.3,t-.5);break;}}
+   const lead=tout&&LEADS[tout.pair];if(lead)return{a,d:tout.T-lead.pre,p:P,ro:lead.ro};
+   return{a,d:dd,p:P};}).filter(H=>H.d-H.a>.3);
+  // transfer leads: from late in the departing run the view finds the destination subject
+  for(const tr of transfers){const lead=LEADS[tr.pair];if(lead)holds.push({a:tr.T-lead.pre+lead.ro*.5,d:tr.arrivalAt,p:[...tr.dest],ri:lead.ro,ro:.8});}
+  GLOBAL.holds=holds;GLOBAL.events=events;GLOBAL.table=buildSmoothTable(shots.at(-1).end,events,holds);}
  return runs;}
 let GLOBAL=null;
-export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs}:null;}
+export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs,holds:GLOBAL.holds}:null;}
 export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].start)i++;return shots[i];}
-// R02b smoothness pass: the authored chain (dense keys, per-segment eases,
-// corridor turns) is sampled at 60 Hz and filtered with a zero-phase
-// Gaussian -- eye position, view direction and view distance separately --
-// so speed and turning rate ease in and out instead of pulsing key to key.
-const SMOOTH={hz:60,eye:.42,dir:.9,dist:.8,tight:.2};
-function buildSmoothTable(end){
- const h=1/SMOOTH.hz,N=Math.ceil(end/h)+1,E=new Float64Array(N*3),Dv=new Float64Array(N*3),L=new Float64Array(N);
- for(let i=0;i<N;i++){const p=rawPose(Math.min(end,i*h));const dx=p.aim[0]-p.eye[0],dy=p.aim[1]-p.eye[1],dz=p.aim[2]-p.eye[2],l=Math.hypot(dx,dy,dz)||1;
-  E.set(p.eye,i*3);Dv[i*3]=dx/l;Dv[i*3+1]=dy/l;Dv[i*3+2]=dz/l;L[i]=l;}
- const blur=(src,dim,sig)=>{const r=Math.ceil(sig*3*SMOOTH.hz),w=[];for(let k=-r;k<=r;k++)w.push(Math.exp(-.5*(k*h/sig)**2));
-  const out=new Float64Array(src.length);
-  for(let i=0;i<N;i++){let ws=0;const acc=[0,0,0];for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=N)continue;const wk=w[k+r];ws+=wk;for(let d=0;d<dim;d++)acc[d]+=src[j*dim+d]*wk;}
-   for(let d=0;d<dim;d++)out[i*dim+d]=acc[d]/ws;}
+// R02c smoothness pass: the authored chain is sampled at 60 Hz and filtered
+// with a zero-phase Gaussian whose width varies over time. Holds and
+// mid-flight get a wide kernel (soft, floating moves); near EVENTS -
+// journey departures, arrivals and punch words - the kernel narrows so the
+// move there is crisp and a hold never starts turning before its shot ends.
+// Eye and AIM POINT are filtered (aim points sit on the subject, so the
+// subject stays pinned in frame). Near the fuselage skin the eye keeps a
+// tight line so window fly-throughs never cut a corner.
+const HOLD_SUBJECT={cabin:[3.9,2.55,-6.55]}; // R02c: cabin view keeps the hero window in frame
+const LEADS={'sky>cutaway':{pre:2.3,ro:1.1}}; // R02c: keep the subject in frame through the dive
+const SMOOTH={hz:60,eye:.42,aim:.62,min:.2,reach:2.6,tight:.2};
+function buildSmoothTable(end,events,holds){
+ const h=1/SMOOTH.hz,N=Math.ceil(end/h)+1,E=new Float64Array(N*3),A=new Float64Array(N*3);
+ const ramp=.8,rOut=.7,sm=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+ for(let i=0;i<N;i++){const t=Math.min(end,i*h),p=rawPose(t);E.set(p.eye,i*3);
+  // subject lock: inside a run's hold window the view turns onto its subject
+  const rd=[p.aim[0]-p.eye[0],p.aim[1]-p.eye[1],p.aim[2]-p.eye[2]],rl=Math.hypot(...rd)||1;let W=0,d=[0,0,0],L=0;
+  for(const H of holds){const ri=H.ri??ramp,ro=H.ro??rOut;if(t>H.a-ri&&t<H.d+ro){const ww=Math.min(sm((t-H.a+ri)/ri),sm((H.d+ro-t)/ro));if(ww<=0)continue;
+   const sd=[H.p[0]-p.eye[0],H.p[1]-p.eye[1],H.p[2]-p.eye[2]],sl=Math.hypot(...sd)||1;W+=ww;L+=ww*sl;for(let k=0;k<3;k++)d[k]+=ww*sd[k]/sl;}}
+  if(W>0){const Wc=Math.min(1,W),f=Wc/W;d=d.map((v,k)=>v*f+rd[k]/rl*(1-Wc));const dl=Math.hypot(...d)||1,LL=L*f+rl*(1-Wc);
+   A.set([0,1,2].map(k=>p.eye[k]+d[k]/dl*LL),i*3);}
+  else A.set(p.aim,i*3);}
+ // time to the nearest event -> local kernel width
+ const ev=[...events].sort((a,b)=>a-b);
+ const dist=t=>{let d=1e9;for(const e of ev)d=Math.min(d,Math.abs(t-e));return d;};
+ const sigAt=(base)=>{const o=new Float64Array(N);for(let i=0;i<N;i++)o[i]=Math.max(SMOOTH.min,Math.min(base,dist(i*h)/SMOOTH.reach));
+  // the width itself varies smoothly
+  const r=Math.round(.25*SMOOTH.hz),q=new Float64Array(N);for(let i=0;i<N;i++){let s2=0,c=0;for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=N)continue;s2+=o[j];c++;}q[i]=s2/c;}return q;};
+ const blurV=(src,sig)=>{const out=new Float64Array(src.length);
+  for(let i=0;i<N;i++){const sg=sig[i],r=Math.ceil(sg*3*SMOOTH.hz);let ws=0,x=0,y=0,z=0;
+   for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=N)continue;const w=Math.exp(-.5*(k*h/sg)**2);ws+=w;x+=src[j*3]*w;y+=src[j*3+1]*w;z+=src[j*3+2]*w;}
+   out[i*3]=x/ws;out[i*3+1]=y/ws;out[i*3+2]=z/ws;}
   return out;};
- const Eb=blur(E,3,SMOOTH.eye),Et=blur(E,3,SMOOTH.tight),Ds=blur(Dv,3,SMOOTH.dir),Ls=blur(L,1,SMOOTH.dist);
- // Near the fuselage skin / window openings the eye keeps (almost) its
- // authored line so threading a window never cuts a corner; the blend
- // weight is itself smoothed so the hand-off is seamless.
+ const sE=sigAt(SMOOTH.eye),sA=sigAt(SMOOTH.aim),sT=new Float64Array(N).fill(SMOOTH.tight);
+ for(let i=0;i<N;i++)sT[i]=Math.min(sT[i],sE[i]);
+ const Eb=blurV(E,sE),Et=blurV(E,sT),As=blurV(A,sA);
  const near=new Float64Array(N);
  for(let i=0;i<N;i++){const x=E[i*3],y=E[i*3+1],z=Math.abs(E[i*3+2]);near[i]=(Math.abs(x)<17&&y>-.5&&y<6&&z>4.6&&z<11)?1:0;}
- const nb=blur(near,1,.3),Es=new Float64Array(N*3);
+ const nb=new Float64Array(N);{const r=Math.round(.3*SMOOTH.hz*3);for(let i=0;i<N;i++){let ws=0,v=0;for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=N)continue;const w=Math.exp(-.5*(k*h/.3)**2);ws+=w;v+=near[j]*w;}nb[i]=v/ws;}}
+ const Es=new Float64Array(N*3);
  for(let i=0;i<N;i++){const k=Math.min(1,nb[i]*2.2),kk=k*k*(3-2*k);for(let d=0;d<3;d++)Es[i*3+d]=Eb[i*3+d]+(Et[i*3+d]-Eb[i*3+d])*kk;}
- const A=new Float64Array(N*3);
- for(let i=0;i<N;i++){const dx=Ds[i*3],dy=Ds[i*3+1],dz=Ds[i*3+2],l=Math.hypot(dx,dy,dz)||1;
-  for(let d=0;d<3;d++)A[i*3+d]=Es[i*3+d]+Ds[i*3+d]/l*Ls[i];}
- return{h,N,E:Es,A,end};}
+ return{h,N,E:Es,A:As,end};}
 export function cameraPose(shot,t,_presets,runs){
  const S=GLOBAL.table;
  if(!S){const p=rawPose(t);return{...p,u:clamp((t-shot.start)/(shot.end-shot.start)),run:shot.run,focus:null,roll:0,move:shot.camera.move};}
@@ -456,3 +490,4 @@ function rawPose(t){
  const sway=(Math.sin(t*.7)+Math.sin(t*1.13))*.022;
  eye=eye.map((v,j)=>v+(j===1?sway*.6:sway));
  return{eye,aim};}
+export function rawPoseAt(t){return rawPose(t);}

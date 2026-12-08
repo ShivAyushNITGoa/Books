@@ -10,6 +10,31 @@ triggered beats, captions burned in by the picture layer.
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
 
+## R02c — clean bleed hole, subject-locked framing, crisp only on cue (2026-11-22)
+
+Notes: "fix visual as in ss" (the hole macro showed a fat dark torus and a black open tube sticking out of the pane), "sharp turn/movement only at relevant times", "capture all relevant scenes".
+
+- **Bleed hole (`world/scenes.js`, `world/cabin.js`, `world/props.js`)**
+  - The bore is now exactly the pane thickness (.14 cutaway / .12 hero) and uses a frosted acrylic material (`M.holeBore`).
+  - A hairline bright chamfer (`M.holeLip`) sits flush on both faces.
+  - The torus and the protruding dark cylinder are gone.
+  - The middle-pane rubber seal is slimmer (.2), so the seal no longer touches the hole.
+- **Smoothing (`direction.js`)**
+  - One 60 Hz zero-phase pass over eye and aim. The kernel narrows only near events: transfers, arrivals and punch-accent shots (`SMOOTH`, `GLOBAL.events`).
+  - Crisp moves land on cue, for example the "window" punch at 67.3 s. Everything else stays soft.
+- **Subject lock (`direction.js`)**
+  - Each run holds its subject from arrival until shortly before departure, with an in-ramp of .8 s and an out-ramp of .7 s.
+  - The lock lets go early if the planned path has already turned away, so the camera never snaps back.
+  - `HOLD_SUBJECT.cabin` keeps the hero window in frame through the cabin shots (shots 011–013 used to end on a bare wall).
+  - `LEADS['sky>cutaway']` turns the dive toward the window stack 2.3 s before the cut, so shots 039–040 no longer show only ground.
+  - Locks blend by weight, so overlapping holds crossfade without jumps.
+  - Shot 038 keeps a short beat of clouds and ground on "outside becomes", between the plane and the stack.
+- **QA**
+  - Probe: within-shot peak .0177, transfer peak .1189 (on the "window" punch), angular acceleration .0135, speed jump .12.
+  - Film suite green. On the first run, the real-time playback check lagged in the sandbox; the committed R02b build lagged the same way. The second run passed.
+  - Frames suite green: 1737 frames, 0 NaN.
+- Cache bust is `bleed-r03`. Preview only; nothing encoded or uploaded.
+
 ## R02b — smooth camera + real window shape (2026-11-22)
 
 Request: "make camera direction smooth" + "make window shape as real - not rectangle".

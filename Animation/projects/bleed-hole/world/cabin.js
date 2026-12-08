@@ -87,8 +87,8 @@ export function buildCabin(G){
  const midG=new T.Group();midG.position.set(0,0,-.14);hw.add(midG);
  // middle pane: one rounded sheet with the bleed hole drilled near the bottom
  plate(midG,M.midPane,rr(PW-.04,PH-.04,WR-.05),[circlePath(HOLE,0,holeY)],.12);
- const tube=mesh(midG,new T.CylinderGeometry(HOLE,HOLE,.3,20,1,true),M.holeDark,[0,holeY,0]);tube.rotation.x=Math.PI/2;
- mesh(midG,new T.TorusGeometry(HOLE+.05,.03,10,24),M.holeRim,[0,holeY,-.14]);
+ const tube=mesh(midG,new T.CylinderGeometry(HOLE,HOLE,.12,32,1,true),M.holeBore,[0,holeY,0]);tube.rotation.x=Math.PI/2;
+ for(const zf of[-.061,.061])mesh(midG,new T.RingGeometry(HOLE,HOLE+.025,32),M.holeLip,[0,holeY,zf]);
  batch(midG);
  label(hw,'BLEED HOLE',[0,holeY-.3,.42],.17,'#ffd9a8');
  label(hw,'OUTER PANE',[0,.62,-.78],.16);
