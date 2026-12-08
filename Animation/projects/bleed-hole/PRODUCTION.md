@@ -10,6 +10,27 @@ triggered beats, captions burned in by the picture layer.
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
 
+## R02e — smoother direction, still narration-fast (2026-11-22)
+
+Note: "make direction smoother". The R02d per-shot narration focus and fast landings stay. Only the motion is softened.
+
+- **Smoothing**: `SMOOTH` eye .16→.36, aim .2→.45, event minimum .06→.18, reach 1.2→2.2. The near-hull minimum is .05.
+- **Zooms**:
+  - `QUICK` .82→.62, and the zoom lands at up to .7 s (half the shot) instead of .42 s.
+  - Shots under .8 s glide linearly, with no quick key.
+- **Flights**:
+  - `CRUISE` 26→18 u/s, `MINFLY` .75→1.2 s. Each flight accelerates over the first half of its ease (r .35→.5).
+  - `PAIR` speeds: exterior>closeup 10 u/s with at least 1.5 s, because it threads the window. sky>cutaway 13 u/s, because it swings round the stack.
+- **Turns**:
+  - `TURN_RATE` 1.2→.7 rad/s. The departure hold-to-turn window is angle/1.4.
+  - The sky dive starts turning toward the stack one shot early (039), so 040 now shows the stack.
+  - Shot 007 frames the hole from 1.5 units (was .95), so the closeup>cabin walk does not swing from point-blank range.
+- **QA**
+  - Within-shot peak .0412 (R02d .0726). Transfer peak .1161 (R02d .223). Angular acceleration .044 (was .084). Speed jump .40 (was .84).
+  - Window crossings all ok. Test limits tightened to <.05 / <.14.
+  - Film suite and frames suite green: 1737 frames, 0 NaN.
+- Cache bust is `bleed-r05`. Preview only.
+
 ## R02d — true-scale tiny hole, fast narration-driven direction (2026-11-22)
 
 Notes: "make hole in required dimension as tiny", "make the direction fast to capture all things as narration and zoom in/out quickly as required".

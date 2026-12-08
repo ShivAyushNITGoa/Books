@@ -246,9 +246,10 @@ export function compileDirection(shots){
   const deadline=nextTr1?nextTr1.T-.35:(tr2.arrivalRunIdx===runs.length-1?tailEnd:arrShot.end-.3);
   const fullL=leg0+totalL;
   tr2.fullL=fullL;
-  tr2.arrivalAt=Math.min(deadline,Math.max(tr2.T,tr2.T+Math.max(MINFLY,fullL/CRUISE)));
+  const PV=PAIR[tr2.pair]||{},V=PV.v||CRUISE,MF=PV.min||MINFLY;tr2.cruise=V;
+  tr2.arrivalAt=Math.min(deadline,Math.max(tr2.T,tr2.T+Math.max(MF,fullL/V)));
   tr2.flyReach=0;
-  if(tr2.T+Math.max(MINFLY,fullL/CRUISE)>deadline&&tr2.st.length){
+  if(tr2.T+Math.max(MF,fullL/V)>deadline&&tr2.st.length){
    tr2.flyby=true;tr2.flybyExt=!!nextTr1;
    const extWin=nextTr1?nextTr1.T:deadline;
    const reachF=Math.min(fullL,(extWin-tr2.T)*CRUISE);
@@ -268,7 +269,7 @@ export function compileDirection(shots){
   const win=tr2.arrivalAt-tr2.T;
   const gap=Math.min(.9,Math.max(.6,(legs.at(-1)||1)/CRUISE));
   tr2.wps.forEach((w,m2)=>{const fr=tr2.flyby&&tr2.flyReach>0?cumL[m2+1]/tr2.flyReach:cumL[m2+1]/totalL;
-   {const r=.35,sr=r/(2*(1-r/2)),uf=fr<sr?Math.sqrt(2*r*(1-r/2)*fr):fr*(1-r/2)+r/2; // R02d: accelerate out of the hold, then cruise
+   {const r=.5,sr=r/(2*(1-r/2)),uf=fr<sr?Math.sqrt(2*r*(1-r/2)*fr):fr*(1-r/2)+r/2; // R02d: accelerate out of the hold, then cruise
     w.t=tr2.T+(tr2.flyby?(tr2.flybyExt?win:Math.max(.4,win-.35)):Math.max(.4,win-gap))*uf;}
    const st2=tr2.st&&tr2.st[m2];
    w.aim=st2&&st2.length>=6?[st2[3],st2[4],st2[5]]:(m2===0?w.aim:[...dest]);});
@@ -296,8 +297,8 @@ export function compileDirection(shots){
     :{t:at,eye:[...(fromEnd?s.camera.end.eye:shots[tr.firstIdx].camera.start.eye)],
       aim:[...(fromEnd?s.camera.end.aim:shots[tr.firstIdx].camera.start.aim)]});}
   // quick zoom: most of the shot's move lands in its first ~0.4 s, then it settles
-  {const q=Math.min(.42,(s.end-s.start)*.45),tq=s.start+q;
-   if(!startsTransfer&&s.end-s.start>.5&&(landed||(arrHere&&!tr.flyby&&tq>at+.25))&&s.camera.move!=='hold'){
+  {const q=Math.min(.7,(s.end-s.start)*.5),tq=s.start+q;
+   if(!startsTransfer&&s.end-s.start>.8&&(landed||(arrHere&&!tr.flyby&&tq>at+.25))&&s.camera.move!=='hold'){
     const f=QUICK,L=(a,b)=>a.map((v,j)=>v+(b[j]-v)*f);
     gkeys.push({t:tq,eye:L(s.camera.start.eye,s.camera.end.eye),aim:L(s.camera.start.aim,s.camera.end.aim)});}}
   if(startsTransfer&&transfers.some(x=>x.firstIdx===i+1)){
@@ -312,7 +313,7 @@ export function compileDirection(shots){
    else eAim=tr3.wps[0]?[...tr3.wps[0].aim]:[...s.camera.end.aim];
    {const ea=s.camera.end,ex=tr3.egressActual||ea.eye,u1=ea.aim.map((v,j)=>v-ea.eye[j]),u2=eAim.map((v,j)=>v-ex[j]);
     const ang=Math.acos(clamp((u1[0]*u2[0]+u1[1]*u2[1]+u1[2]*u2[2])/((Math.hypot(...u1)*Math.hypot(...u2))||1),-1,1));
-    const hd=Math.min(s.end-s.start-.1,Math.max(.32,ang/2.4)); // hold the subject, then one crisp turn sized to its angle
+    const hd=Math.min(s.end-s.start-.1,Math.max(.32,ang/1.4)); // hold the subject, then one crisp turn sized to its angle
     if(!arrHere)gkeys.push({t:s.end-hd,tag:1,eye:[...s.camera.end.eye],aim:[...s.camera.end.aim]});}
    gkeys.push({t:s.end,tag:1,eye:[...(tr3.egressActual||tr3.wps[0]?.eye||s.camera.end.eye)],aim:[...eAim]});
   }
@@ -440,20 +441,21 @@ export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].st
 // subject stays pinned in frame). Near the fuselage skin the eye keeps a
 // tight line so window fly-throughs never cut a corner.
 // R02d fast direction: quick corridors, quick zooms, light smoothing.
-const CRUISE=26,MINFLY=.75,TURN_RATE=1.2,QUICK=.82,HOLDS_ON=false;
+const CRUISE=18,MINFLY=1.2,TURN_RATE=.7,QUICK=.62,HOLDS_ON=false;
 const MARGIN={hole:.12};
+const PAIR={'exterior>closeup':{v:10,min:1.5},'sky>cutaway':{v:13}}; // slower where the path threads a window or swings round the stack
 const ANCHOR={'059-closeup':[[4.7,2.95,-2.6],[3.6,2.5,-6.55]]}; // land just inside the hero window, already facing it
 const MD=[.1,.16,1],WD=[.22,.14,1],HD=[.12,.24,1],HH=[3.6,1.91,-6.69],HC=[30,1.1,-40.4]; // hero-window bleed hole, cutaway bleed hole
 const FOCUS={
  '002-exterior':{a:[3.6,2.5,7.6],d:7},'003-exterior':{a:[3.6,2.3,7.62],d:4},
- '005-closeup':{a:HH,d:1.25,dir:HD},'006-closeup':{a:[3.6,2.5,-6.55],d:3.3,dir:WD},'007-closeup':{a:HH,d:.95,dir:HD},'008-closeup':{a:[3.6,2.5,-6.55],d:4.6,dir:WD},
+ '005-closeup':{a:HH,d:1.25,dir:HD},'006-closeup':{a:[3.6,2.5,-6.55],d:3.3,dir:WD},'007-closeup':{a:HH,d:1.5,dir:HD},'008-closeup':{a:[3.6,2.5,-6.55],d:4.6,dir:WD},
  '012-cabin':{a:[3.6,2.5,-6.55],d:4.2},
  '016-cutaway':{a:[30,3,-41],d:10.5},'017-cutaway':{a:[30,3,-41],d:8.5},'018-cutaway':{a:[30,3,-41],d:7.5},
  '019-cutaway':{a:[30,3,-41],d:10,dir:[1,.28,.42]},'020-cutaway':{a:[30,3,-41],d:8.6,dir:[1,.22,.3]},
  '021-cutaway':{a:[30,3,-44.4],d:7.6,dir:[.8,.3,.7]},'022-cutaway':{a:[30,3,-44.4],d:6.6,dir:[.8,.3,.7]},
  '023-cutaway':{a:[30,3,-41],d:11.5},'024-cutaway':{a:[30,3,-41],d:10.5},'025-cutaway':{a:[30,3,-37.4],d:5.2,dir:[.5,.3,1]},
  '027-hole':{a:HC,d:.95},'028-hole':{a:HC,d:.62},'029-hole':{a:HC,d:.56},'030-hole':{a:HC,d:.7},'031-hole':{a:HC,d:1.0},'032-hole':{a:[30,1.6,-40.4],d:2.6,dir:[.8,.3,.6]},
- '036-sky':{a:[10,20.6,-66.4],d:10},'037-sky':{a:[10,20.6,-66.4],d:13},'038-sky':{a:[10,20.6,-66.4],d:22},'039-sky':{a:[10,20.6,-66.4],d:26},
+ '036-sky':{a:[10,20.6,-66.4],d:10},'037-sky':{a:[10,20.6,-66.4],d:13},'038-sky':{a:[10,20.6,-66.4],d:22},'039-sky':{a:[30,3.2,-41],d:31}, // the dive turn starts a shot early
  '042-cutaway':{a:HC,d:1.7},'043-cutaway':{a:[30,2.4,-39.4],d:7.2,dir:[1,.25,.45]},'044-cutaway':{a:[30,2.6,-39.4],d:8.4,dir:[1,.25,.45]},
  '045-cutaway':{a:[30,3,-41],d:10.5},'046-cutaway':{a:[30,3,-42.6],d:10,dir:[.4,.25,1]},
  '049-mist':{a:[30,2.6,-42.4],d:8,dir:MD},'050-mist':{a:[30,2.6,-42.4],d:6.8,dir:MD},'051-mist':{a:[30,2.4,-42.4],d:6.2,dir:MD},'052-mist':{a:[30,2.7,-42.4],d:7.4,dir:MD},
@@ -461,7 +463,7 @@ const FOCUS={
  '064-closeup':{a:[3.6,2.5,-6.55],d:3,dir:WD},'065-closeup':{a:HH,d:1.05,dir:HD},'066-closeup':{a:HH,d:.8,dir:HD},'067-closeup':{a:[3.6,2.5,-6.55],d:4.2,dir:WD}};
 const HOLD_SUBJECT={cabin:[3.9,2.55,-6.55]}; // R02c: cabin view keeps the hero window in frame
 const LEADS={'sky>cutaway':{pre:2.3,ro:1.1}}; // R02c: keep the subject in frame through the dive
-const SMOOTH={hz:60,eye:.16,aim:.2,min:.06,reach:1.2,tight:.025};
+const SMOOTH={hz:60,eye:.36,aim:.45,min:.18,reach:2.2,tight:.05};
 function buildSmoothTable(end,events,holds){
  const h=1/SMOOTH.hz,N=Math.ceil(end/h)+1,E=new Float64Array(N*3),A=new Float64Array(N*3);
  const ramp=.8,rOut=.7,sm=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
