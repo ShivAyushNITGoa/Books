@@ -267,9 +267,10 @@ export function compileDirection(shots){
    arrShot.camera.end={eye:[...tr2.flybyEye],aim:[...tr2.flybyAim]};}
   // Waypoint timing: cruise-speed proportional; flyby scales to its reach.
   const win=tr2.arrivalAt-tr2.T;
-  const gap=Math.min(.9,Math.max(.6,(legs.at(-1)||1)/CRUISE));
+  const SH=(PAIR[tr2.pair]||{}).sharp;tr2.sharp=!!SH;
+  const gap=SH?SHARP.gap:Math.min(.9,Math.max(.6,(legs.at(-1)||1)/CRUISE));
   tr2.wps.forEach((w,m2)=>{const fr=tr2.flyby&&tr2.flyReach>0?cumL[m2+1]/tr2.flyReach:cumL[m2+1]/totalL;
-   {const r=.5,sr=r/(2*(1-r/2)),uf=fr<sr?Math.sqrt(2*r*(1-r/2)*fr):fr*(1-r/2)+r/2; // R02d: accelerate out of the hold, then cruise
+   {const r=tr2.sharp?SHARP.ease:.5,sr=r/(2*(1-r/2)),uf=fr<sr?Math.sqrt(2*r*(1-r/2)*fr):fr*(1-r/2)+r/2; // R02d: accelerate out of the hold, then cruise
     w.t=tr2.T+(tr2.flyby?(tr2.flybyExt?win:Math.max(.4,win-.35)):Math.max(.4,win-gap))*uf;}
    const st2=tr2.st&&tr2.st[m2];
    w.aim=st2&&st2.length>=6?[st2[3],st2[4],st2[5]]:(m2===0?w.aim:[...dest]);});
@@ -313,7 +314,7 @@ export function compileDirection(shots){
    else eAim=tr3.wps[0]?[...tr3.wps[0].aim]:[...s.camera.end.aim];
    {const ea=s.camera.end,ex=tr3.egressActual||ea.eye,u1=ea.aim.map((v,j)=>v-ea.eye[j]),u2=eAim.map((v,j)=>v-ex[j]);
     const ang=Math.acos(clamp((u1[0]*u2[0]+u1[1]*u2[1]+u1[2]*u2[2])/((Math.hypot(...u1)*Math.hypot(...u2))||1),-1,1));
-    const hd=Math.min(s.end-s.start-.1,Math.max(.32,ang/1.4)); // hold the subject, then one crisp turn sized to its angle
+    const hd=tr3.sharp?Math.max(SHARP.hold,Math.min(.3,ang/SHARP.div)):Math.min(s.end-s.start-.1,Math.max(.32,ang/1.4)); // hold the subject, then one crisp turn sized to its angle
     if(!arrHere)gkeys.push({t:s.end-hd,tag:1,eye:[...s.camera.end.eye],aim:[...s.camera.end.aim]});}
    gkeys.push({t:s.end,tag:1,eye:[...(tr3.egressActual||tr3.wps[0]?.eye||s.camera.end.eye)],aim:[...eAim]});
   }
@@ -327,7 +328,7 @@ export function compileDirection(shots){
  const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
  const bearingOf=k=>{const dx=k.eye[0]-k.aim[0],dy=k.eye[1]-k.aim[1],dz=k.eye[2]-k.aim[2];return[Math.atan2(dx,dz),Math.asin(Math.max(-1,Math.min(1,dy/(Math.hypot(dx,dy,dz)||1))))];};
  const aimAt=(k,yaw,pitch,r2)=>{const l=r2;return[k.eye[0]+Math.cos(pitch)*Math.sin(yaw)*l,k.eye[1]+Math.sin(pitch)*l,k.eye[2]+Math.cos(pitch)*Math.cos(yaw)*l];};
- const turnPass=(T,target,floor,cap=3.6)=>{
+ const turnPass=(T,target,floor,cap=3.6,rate=TURN_RATE)=>{
   const ei=ded.findIndex(k=>Math.abs(k.t-T)<.03);
   if(ei<1)return floor;
   const b0=bearingOf(ded[ei]);
@@ -336,7 +337,7 @@ export function compileDirection(shots){
   const b1=[Math.atan2(v1[0],v1[2]),Math.asin(Math.max(-1,Math.min(1,v1[1]/r1)))];
   const dy=Math.abs(wrapA(b1[0]-b0[0]))+Math.abs(b1[1]-b0[1]);
   if(dy<.25)return Math.max(floor,ded[ei].t);
-  const need=Math.min(cap,dy/TURN_RATE);
+  const need=Math.min(cap,dy/rate);
   let j0=ei;
   while(j0>0&&T-ded[j0-1].t<need&&T-ded[j0-1].t>1e-3&&ded[j0-1].t>floor)j0--;
   const t0=ded[j0].t;
@@ -358,7 +359,7 @@ export function compileDirection(shots){
  let floor2=-1;
  for(const tr2 of transfers){
   const entryTarget=tr2.wps.length?tr2.wps[0].aim:tr2.dest;
-  floor2=turnPass(tr2.T,entryTarget,floor2,.6);
+  floor2=turnPass(tr2.T,entryTarget,floor2,tr2.sharp?.25:.6,tr2.sharp?SHARP.turn:TURN_RATE);
   const arrShot=shots[tr2.firstIdx];
   if(!(tr2.flyby&&tr2.flybyExt))floor2=turnPass(tr2.arrivalAt,arrShot.camera.start.aim,Math.max(floor2,tr2.T-.5));
  }
@@ -412,6 +413,7 @@ export function compileDirection(shots){
  const te=chainTangents(out,k=>k.eye),ta=chainTangents(out,k=>k.aim);
  GLOBAL={keys:out,te,ta,runs,transfers,fullLs:transfers.map(tr=>tr.fullL)};
  {const events=[];
+  const sharpEv=[];for(const tr of transfers)if(tr.sharp){sharpEv.push(tr.T);sharpEv.push(tr.arrivalAt);}
   for(const tr of transfers){events.push(tr.T);if(!tr.flybyExt)events.push(tr.arrivalAt);
 }
   for(const sh of shots)if(accent(sh.trigger)==='punch')events.push(sh.start);
@@ -427,7 +429,7 @@ export function compileDirection(shots){
   // transfer leads: from late in the departing run the view finds the destination subject
   for(const tr of transfers){const lead=LEADS[tr.pair];if(lead)holds.push({a:tr.T-lead.pre+lead.ro*.5,d:tr.arrivalAt,p:[...tr.dest],ri:lead.ro,ro:.8});}
   if(!HOLDS_ON)holds.length=0;
-  GLOBAL.holds=holds;GLOBAL.events=events;GLOBAL.table=buildSmoothTable(shots.at(-1).end,events,holds);}
+  GLOBAL.holds=holds;GLOBAL.events=events;GLOBAL.sharpEv=sharpEv;GLOBAL.table=buildSmoothTable(shots.at(-1).end,events,holds,sharpEv);}
  return runs;}
 let GLOBAL=null;
 export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs,holds:GLOBAL.holds}:null;}
@@ -443,7 +445,10 @@ export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].st
 // R02d fast direction: quick corridors, quick zooms, light smoothing.
 const CRUISE=18,MINFLY=1.2,TURN_RATE=.7,QUICK=.62,HOLDS_ON=false;
 const MARGIN={hole:.12};
-const PAIR={'exterior>closeup':{v:10,min:1.5},'sky>cutaway':{v:13}}; // slower where the path threads a window or swings round the stack
+const PAIR={'exterior>closeup':{v:10,min:1.5},'sky>cutaway':{v:13},
+ // R02f: SOME location changes are sharp - a whip turn and a snap flight
+ 'cabin>cutaway':{v:34,min:.7,sharp:1},'hole>sky':{v:34,min:.7,sharp:1},'mist>myths':{v:30,min:.55,sharp:1},'cutaway>closeup':{v:34,min:.9,sharp:1}};
+const SHARP={turn:4.5,ease:.12,hold:.1,div:7,sig:.035,reach:.5,gap:.35}; // slower where the path threads a window or swings round the stack
 const ANCHOR={'059-closeup':[[4.7,2.95,-2.6],[3.6,2.5,-6.55]]}; // land just inside the hero window, already facing it
 const MD=[.1,.16,1],WD=[.22,.14,1],HD=[.12,.24,1],HH=[3.6,1.91,-6.69],HC=[30,1.1,-40.4]; // hero-window bleed hole, cutaway bleed hole
 const FOCUS={
@@ -464,7 +469,7 @@ const FOCUS={
 const HOLD_SUBJECT={cabin:[3.9,2.55,-6.55]}; // R02c: cabin view keeps the hero window in frame
 const LEADS={'sky>cutaway':{pre:2.3,ro:1.1}}; // R02c: keep the subject in frame through the dive
 const SMOOTH={hz:60,eye:.36,aim:.45,min:.18,reach:2.2,tight:.05};
-function buildSmoothTable(end,events,holds){
+function buildSmoothTable(end,events,holds,sharpEv=[]){
  const h=1/SMOOTH.hz,N=Math.ceil(end/h)+1,E=new Float64Array(N*3),A=new Float64Array(N*3);
  const ramp=.8,rOut=.7,sm=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
  for(let i=0;i<N;i++){const t=Math.min(end,i*h),p=rawPose(t);E.set(p.eye,i*3);
@@ -478,9 +483,12 @@ function buildSmoothTable(end,events,holds){
  // time to the nearest event -> local kernel width
  const ev=[...events].sort((a,b)=>a-b);
  const dist=t=>{let d=1e9;for(const e of ev)d=Math.min(d,Math.abs(t-e));return d;};
- const sigAt=(base)=>{const o=new Float64Array(N);for(let i=0;i<N;i++)o[i]=Math.max(SMOOTH.min,Math.min(base,dist(i*h)/SMOOTH.reach));
+ const sh=[...sharpEv].sort((a,b)=>a-b),dSh=t=>{let d=1e9;for(const e of sh)d=Math.min(d,Math.abs(t-e));return d;};
+ const sigAt=(base)=>{const o=new Float64Array(N);for(let i=0;i<N;i++){const t=i*h;o[i]=Math.max(SMOOTH.min,Math.min(base,dist(t)/SMOOTH.reach));}
   // the width itself varies smoothly
-  const r=Math.round(.25*SMOOTH.hz),q=new Float64Array(N);for(let i=0;i<N;i++){let s2=0,c=0;for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=N)continue;s2+=o[j];c++;}q[i]=s2/c;}return q;};
+  const r=Math.round(.25*SMOOTH.hz),q=new Float64Array(N);for(let i=0;i<N;i++){let s2=0,c=0;for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=N)continue;s2+=o[j];c++;}q[i]=s2/c;}
+  if(sh.length)for(let i=0;i<N;i++)q[i]=Math.min(q[i],Math.max(SHARP.sig,dSh(i*h)/SHARP.reach)); // sharp location changes stay crisp
+  return q;};
  const blurV=(src,sig)=>{const out=new Float64Array(src.length);
   for(let i=0;i<N;i++){const sg=sig[i],r=Math.ceil(sg*3*SMOOTH.hz);let ws=0,x=0,y=0,z=0;
    for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=N)continue;const w=Math.exp(-.5*(k*h/sg)**2);ws+=w;x+=src[j*3]*w;y+=src[j*3+1]*w;z+=src[j*3+2]*w;}

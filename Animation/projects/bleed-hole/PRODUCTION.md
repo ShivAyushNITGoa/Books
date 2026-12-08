@@ -10,6 +10,48 @@ triggered beats, captions burned in by the picture layer.
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
 
+## R02f — sharp moves only on some location changes (2026-11-22)
+
+Note: "make sharp turn/motion sometimes when going to another scene location, not in the same location".
+
+- **Within a location: unchanged.** The R02e smooth settings still apply. The within-shot peak stays .0412.
+- **Sharp location changes** (4 of 10, via `PAIR[...].sharp` and `SHARP`):
+
+  | Change | Moment |
+  |---|---|
+  | cabin>cutaway | 14.67 "Here's what's…" |
+  | hole>sky | 35.62 "As the plane…" |
+  | mist>myths | 56.96 |
+  | cutaway>closeup | 62.44 |
+
+  - The hold before departure is ~.1–.3 s, then the whip turns at 4.5 rad/s.
+  - The flight is a snap: 30–34 u/s, short acceleration (ease .12), a .35 s landing leg.
+  - The smoothing kernel narrows to .035 s right at these departures and arrivals. This is applied after the width averaging, so the crispness is kept.
+- **Smooth location changes:** the other 6 transfers stay gentle. Turn peaks per change (from a per-transfer probe):
+
+  | Change | Peak |
+  |---|---|
+  | exterior>closeup | .063 |
+  | closeup>cabin | .090 |
+  | cutaway>hole | .034 |
+  | sky>cutaway | .108 |
+  | cutaway>mist | .044 |
+  | myths>cutaway | .111 |
+
+- **Sharp change peaks:**
+
+  | Change | Peak |
+  |---|---|
+  | cabin>cutaway | .284 |
+  | hole>sky | .340 |
+  | mist>myths | .124 |
+  | cutaway>closeup | .143 |
+
+- **QA**
+  - Window crossings all ok. Film suite green: within .0412, transfer .3453. The limit is now <.4 for the sharp changes; within stays <.05.
+  - Frames suite green: 1737 frames, 0 NaN.
+- Cache bust is `bleed-r06`. Preview only.
+
 ## R02e — smoother direction, still narration-fast (2026-11-22)
 
 Note: "make direction smoother". The R02d per-shot narration focus and fast landings stay. Only the motion is softened.
