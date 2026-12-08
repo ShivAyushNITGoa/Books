@@ -6,7 +6,7 @@
 // panes, pressure arrows, airflow, moisture), the myth-busting cards, and a
 // model airliner climbing above a cloud deck. Every shot frames a place in
 // this single graph; all motion is a pure function of absolute time.
-import{T,mat,mesh,box,ball,rod,fin,batch}from'./geometry.js';
+import{T,mat,mesh,box,ball,rod,fin,batch,rr,plate,ring,circlePath}from'./geometry.js';
 import{C,M,label,cloud,particleFlow,arrowRow}from'./props.js';
 import{airliner,HERO}from'./plane.js';
 import{buildCabin}from'./cabin.js';
@@ -27,24 +27,21 @@ export function buildScenes(runs){
  const cab=buildCabin(G);const hw=cab.hw;
  // ---------- EXPLODED CUTAWAY east: (30,3,-38.6..-44.6) ----------
  const cut=new T.Group();cut.position.set(30,3,-41);G.add(cut);
- const pane=(w,h,t,m,z)=>box(cut,m,[0,0,z],[w,h,t]);
+ // every layer is the real airliner window shape: tall, generously rounded
+ const pane=(w,h,t,m,z)=>plate(cut,m,rr(w,h,w*.36),[],t,[0,0,z]);
  pane(3.6,4.8,.2,M.outerPane,-3.4);
- // middle pane with hole (same construction as hero)
+ // middle pane: one rounded sheet with the bleed hole drilled near the bottom
  const mid2=new T.Group();mid2.position.set(0,0,.6);cut.add(mid2);
- const seg2=(w,h,x,y)=>box(mid2,M.midPane,[x,y,0],[w,h,.14]);
  const H2=.3,HY=-1.9;
- seg2(3.6,4.8/2-(HY+H2),0,(4.8/2+(HY+H2))/2);
- seg2(3.6/2-H2,2*H2,-(3.6/4+H2/2),HY);
- seg2(3.6/2-H2,2*H2,(3.6/4+H2/2),HY);
- seg2(3.6,(HY-H2)-(-4.8/2),0,((HY-H2)+(-4.8/2))/2);
+ plate(mid2,M.midPane,rr(3.6,4.8,1.3),[circlePath(H2,0,HY)],.14);
  const tube2=mesh(mid2,new T.CylinderGeometry(.3,.3,.4,20,1,true),M.holeDark,[0,-1.9,0]);tube2.rotation.x=Math.PI/2;
  const rim2=mesh(mid2,new T.TorusGeometry(.36,.05,10,26),M.holeRim,[0,-1.9,-.18]);
  batch(mid2);
  pane(3.3,4.4,.08,M.scratchPane,3.6);
- for(const[z,w2,h2]of[[-3.4,4.0,5.2],[.6,3.8,5.0],[3.6,3.6,4.8]]){const g=.3; // rubber gasket = perimeter frame, glass stays open
-  box(cut,M.rubber,[0,h2/2-g/2,z],[w2,g,.24]);box(cut,M.rubber,[0,-h2/2+g/2,z],[w2,g,.24]);
-  box(cut,M.rubber,[w2/2-g/2,0,z],[g,h2-2*g,.24]);box(cut,M.rubber,[-w2/2+g/2,0,z],[g,h2-2*g,.24]);}
- for(const[x,y,w,h]of[[0,2.625,4.3,.35],[0,-2.625,4.3,.35],[1.975,0,.35,4.9],[-1.975,0,.35,4.9]])box(cut,M.alum,[x,y,-.1],[w,h,.14]); // fuselage frame ring (open)box(cut,M.alum,[0,2.86,-.1],[4.5,.14,4.9]);
+ for(const[z,w2,h2]of[[-3.4,4.0,5.2],[.6,3.8,5.0],[3.6,3.6,4.8]]){const g=.3; // rubber gasket = rounded perimeter seal, glass stays open
+  ring(cut,M.rubber,w2,h2,w2*.36,w2-2*g,h2-2*g,w2*.36-g,.24,[0,0,z]);}
+ // fuselage window forging: rounded frame ring around the whole stack
+ ring(cut,M.alum,4.3,5.6,1.62,3.6,4.9,1.3,.14,[0,0,-.1]);
  // pressure arrows: cabin side dense red pointing out (+z beyond inner pane),
  // outside sparse cyan pointing in
  const cabArrows=arrowRow(cut,'#e0573f',[[-1.3,-1.3,5.7,-1.3,-1.3,3.9],[1.3,-1.0,5.7,1.3,-1.0,3.9],[-1.2,1.6,5.7,-1.2,1.6,3.9],[1.2,1.8,5.7,1.2,1.8,3.9]],.11); // cabin side, off the hole sight-line
@@ -67,7 +64,7 @@ export function buildScenes(runs){
  const model=airliner(sky,{gear:false});model.scale.setScalar(.32);model.position.y=-HERO.cy*.32;
  // lit cabin windows (warm) on both sides: comfortable cabin inside
  const lit=new T.Group();sky.add(lit);
- for(const side of[-1,1])for(const x of[-13,-10.6,-8.2,-5.8,-3.4,-1,1.4,3.8,6.2,8.6,11,13.4])box(lit,M.lampOn,[x*.32,0,side*2.49],[.3,.26,.012]);
+ for(const side of[-1,1])for(const x of[-13,-10.6,-8.2,-5.8,-3.4,-1,1.4,3.8,6.2,8.6,11,13.4])plate(lit,M.lampOn,rr(.4,.5,.15),[],.012,[x*.32,0,side*2.48]);
  batch(lit);
  const skyArrows=arrowRow(sky,'#e0573f',[[-6,.15,2.7,-6,.15,4.5],[-2,.15,2.7,-2,.15,4.5],[2,.15,2.7,2,.15,4.5],[6,.15,2.7,6,.15,4.5],[-3,2.6,.6,-3,4.2,.6],[3,2.6,.6,3,4.2,.6]],.12);
  // thin outside air: a few sparse molecules drifting aft
@@ -90,8 +87,8 @@ export function buildScenes(runs){
   for(const[x2,y2,w,h]of[[0,1.12,3.7,.08],[0,-1.12,3.7,.08],[1.82,0,.08,2.3],[-1.82,0,.08,2.3]])box(cardS,M.alum,[x2,y+y2,.05],[w,h,.1]);
   const ix=-1.05;
   if(k<2){ // mini window (frame + pane + bleed hole)
-   for(const[x2,y2,w,h]of[[0,.62,1.0,.12],[0,-.62,1.0,.12],[.44,0,.12,1.36],[-.44,0,.12,1.36]])box(cardS,M.alum,[ix+x2,y+y2,.12],[w,h,.08]);
-   box(cardS,M.midPane,[ix,y,.11],[.8,1.14,.04]);
+   ring(cardS,M.alum,1.0,1.36,.4,.78,1.14,.3,.08,[ix,y,.12]);
+   plate(cardS,M.midPane,rr(.8,1.16,.31),[],.04,[ix,y,.11]);
    ball(cardS,M.holeDark,[ix,y-.33,.14],[.07,.07,.02]);
    if(k===1)for(const[x2,y2,r,l]of[[-.12,.3,.9,.42],[.06,.06,-.6,.36],[-.08,-.18,1.1,.3],[.16,.36,-.3,.3]]){const c=box(cardS,M.rubber,[ix+x2,y+y2,.15],[l,.035,.02]);c.rotation.z=r;}
   }else{ // snowflake

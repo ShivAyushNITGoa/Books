@@ -8,8 +8,8 @@ import{T}from'./world/geometry.js';
 const COLLIDERS=[
  [[-15,-.6,-7.8],[2.75,5.9,-6.2]],          // cabin wall + fuselage skin left of hero window
  [[4.45,-.6,-7.8],[15,5.9,-6.2]],           // cabin wall + skin right of hero window
- [[2.75,3.3,-7.8],[4.45,5.9,-6.2]],         // wall above hero opening
- [[2.75,-.6,-7.8],[4.45,1.9,-6.2]],         // wall below hero opening
+ [[2.75,3.65,-7.8],[4.45,5.9,-6.2]],        // wall above hero opening
+ [[2.75,-.6,-7.8],[4.45,1.55,-6.2]],        // wall below hero opening
  [[-13.8,0,-6.1],[13.8,1.8,-3.9]],          // window-side seat block (-z)
  [[-13.8,0,-1.75],[13.8,1.8,1.75]],         // centre seat block
  [[-13.8,0,3.9],[13.8,1.8,6.1]],            // window-side seat block (+z)
@@ -75,7 +75,7 @@ const WAYPOINTS={
  'hole>sky':[[34.5,3.6,-39.0,30,1.15,-40.4],[33,10.5,-44,14,22,-60]],  // exit sideways between panes
  'sky>hole':[[18,15,-52],[24,9.0,-50.4]],
  'cutaway>sky':[[26,10.5,-50.4],[18,17,-54]],
- 'sky>cutaway':[[18,16,-53],[26,9.0,-49.6]],
+ 'sky>cutaway':[[20,17,-51,28,6,-43],[36,11,-47,31,3.2,-41],[42,8,-38,31,3,-40]],  // swing round the east side: never look at the panes from behind
  'cutaway>mist':[],
  'mist>hole':[],
  'mist>cutaway':[],
@@ -390,11 +390,44 @@ export function compileDirection(shots){
  }
  const te=chainTangents(out,k=>k.eye),ta=chainTangents(out,k=>k.aim);
  GLOBAL={keys:out,te,ta,runs,transfers,fullLs:transfers.map(tr=>tr.fullL)};
+ GLOBAL.table=buildSmoothTable(shots.at(-1).end);
  return runs;}
 let GLOBAL=null;
 export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs}:null;}
 export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].start)i++;return shots[i];}
+// R02b smoothness pass: the authored chain (dense keys, per-segment eases,
+// corridor turns) is sampled at 60 Hz and filtered with a zero-phase
+// Gaussian -- eye position, view direction and view distance separately --
+// so speed and turning rate ease in and out instead of pulsing key to key.
+const SMOOTH={hz:60,eye:.42,dir:.9,dist:.8,tight:.2};
+function buildSmoothTable(end){
+ const h=1/SMOOTH.hz,N=Math.ceil(end/h)+1,E=new Float64Array(N*3),Dv=new Float64Array(N*3),L=new Float64Array(N);
+ for(let i=0;i<N;i++){const p=rawPose(Math.min(end,i*h));const dx=p.aim[0]-p.eye[0],dy=p.aim[1]-p.eye[1],dz=p.aim[2]-p.eye[2],l=Math.hypot(dx,dy,dz)||1;
+  E.set(p.eye,i*3);Dv[i*3]=dx/l;Dv[i*3+1]=dy/l;Dv[i*3+2]=dz/l;L[i]=l;}
+ const blur=(src,dim,sig)=>{const r=Math.ceil(sig*3*SMOOTH.hz),w=[];for(let k=-r;k<=r;k++)w.push(Math.exp(-.5*(k*h/sig)**2));
+  const out=new Float64Array(src.length);
+  for(let i=0;i<N;i++){let ws=0;const acc=[0,0,0];for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=N)continue;const wk=w[k+r];ws+=wk;for(let d=0;d<dim;d++)acc[d]+=src[j*dim+d]*wk;}
+   for(let d=0;d<dim;d++)out[i*dim+d]=acc[d]/ws;}
+  return out;};
+ const Eb=blur(E,3,SMOOTH.eye),Et=blur(E,3,SMOOTH.tight),Ds=blur(Dv,3,SMOOTH.dir),Ls=blur(L,1,SMOOTH.dist);
+ // Near the fuselage skin / window openings the eye keeps (almost) its
+ // authored line so threading a window never cuts a corner; the blend
+ // weight is itself smoothed so the hand-off is seamless.
+ const near=new Float64Array(N);
+ for(let i=0;i<N;i++){const x=E[i*3],y=E[i*3+1],z=Math.abs(E[i*3+2]);near[i]=(Math.abs(x)<17&&y>-.5&&y<6&&z>4.6&&z<11)?1:0;}
+ const nb=blur(near,1,.3),Es=new Float64Array(N*3);
+ for(let i=0;i<N;i++){const k=Math.min(1,nb[i]*2.2),kk=k*k*(3-2*k);for(let d=0;d<3;d++)Es[i*3+d]=Eb[i*3+d]+(Et[i*3+d]-Eb[i*3+d])*kk;}
+ const A=new Float64Array(N*3);
+ for(let i=0;i<N;i++){const dx=Ds[i*3],dy=Ds[i*3+1],dz=Ds[i*3+2],l=Math.hypot(dx,dy,dz)||1;
+  for(let d=0;d<3;d++)A[i*3+d]=Es[i*3+d]+Ds[i*3+d]/l*Ls[i];}
+ return{h,N,E:Es,A,end};}
 export function cameraPose(shot,t,_presets,runs){
+ const S=GLOBAL.table;
+ if(!S){const p=rawPose(t);return{...p,u:clamp((t-shot.start)/(shot.end-shot.start)),run:shot.run,focus:null,roll:0,move:shot.camera.move};}
+ const x=clamp(t,0,S.end)/S.h,i=Math.min(S.N-2,Math.floor(x)),f=x-i;
+ const lerp=(B)=>[0,1,2].map(d=>B[i*3+d]+(B[(i+1)*3+d]-B[i*3+d])*f);
+ return{eye:lerp(S.E),aim:lerp(S.A),u:clamp((t-shot.start)/(shot.end-shot.start)),run:shot.run,focus:null,roll:0,move:shot.camera.move};}
+function rawPose(t){
  const G=GLOBAL,ks=G.keys;
  let i=0;while(i<ks.length-2&&t>=ks[i+1].t)i++;
  const a=ks[i],b=ks[i+1],dt=Math.max(1e-4,b.t-a.t),clock=clamp((t-a.t)/dt);
@@ -422,4 +455,4 @@ export function cameraPose(shot,t,_presets,runs){
  }
  const sway=(Math.sin(t*.7)+Math.sin(t*1.13))*.022;
  eye=eye.map((v,j)=>v+(j===1?sway*.6:sway));
- return{eye,aim,u:clamp((t-shot.start)/(shot.end-shot.start)),run:shot.run,focus:null,roll:0,move:shot.camera.move};}
+ return{eye,aim};}

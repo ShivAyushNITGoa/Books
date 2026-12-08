@@ -3,20 +3,22 @@
 // leaves REAL window openings in both window bands (so the camera can fly
 // through the hero window and out of the opposite one); model copies (sky
 // climb, fleet at the terminal) use solid bands with dark window decals.
-import{T,mat,mesh,box,ball,rod,slab,fin,batch}from'./geometry.js';
+import{T,mat,mesh,box,ball,rod,slab,fin,batch,rr,plate,ring}from'./geometry.js';
 import{M}from'./props.js';
 
-export const HERO={R:7.6,cy:2.6,x0:-15,x1:15,WX:[-9,-3.3,3.6,10.5],WIN_Y0:1.85,WIN_Y1:3.35,WIN_HW:.93};
+// Windows: tall rounded airliner shape (W x H, corner radius WIN_R), one per
+// seat row; the hero window is the one at x=3.6.
+export const HERO={R:7.6,cy:2.6,x0:-15,x1:15,WX:[-13.2,-10.8,-8.4,-6,-3.6,-1.2,1.2,3.6,6,8.4,10.8,13.2],WIN_W:1.7,WIN_H:2.1,WIN_R:.66,BAND:1.35,WIN_Y0:1.55,WIN_Y1:3.65,WIN_HW:.85};
 
 const front=m=>{const c=m.clone();c.side=T.FrontSide;return c;};
 const fuselageM=front(M.fuselage),bellyM=front(M.fuselageBelly);
 
 export function airliner(parent,{openings=false,gear=true,ground=-7.5,decalWX=null}={}){
- const{R,cy,x0,x1,WX,WIN_Y0,WIN_Y1,WIN_HW}=HERO;
+ const{R,cy,x0,x1,WX,WIN_W,WIN_H,WIN_R,BAND}=HERO;
  const g=new T.Group();parent.add(g);
  const S=new T.Group();g.add(S); // static, batched
  const len=x1-x0,xc=(x0+x1)/2;
- const a=Math.asin(1.2/R); // half-angle of each window band
+ const a=Math.asin(BAND/R); // half-angle of each window band
  const arc=(t0,tl,m,r=R)=>{const o=mesh(S,new T.CylinderGeometry(r,r,len,56,1,true,t0,tl),m,[xc,cy,0]);o.rotation.z=Math.PI/2;return o;};
  // theta: 0 -> +z band, PI/2 -> top, PI -> -z band, 3PI/2 -> belly
  arc(a,Math.PI-2*a,fuselageM);
@@ -24,21 +26,17 @@ export function airliner(parent,{openings=false,gear=true,ground=-7.5,decalWX=nu
  // livery: teal cheatline + thin gold line just under each window band
  arc(Math.PI+a+.03,.11,M.teal,R+.03);arc(Math.PI+a+.15,.035,M.liveryGold,R+.03);
  arc(-a-.14,.11,M.teal,R+.03);arc(-a-.185,.035,M.liveryGold,R+.03);
- // window bands: flat strips (y cy-1.2..cy+1.2) at |z|≈R
+ // window bands: flat strips (y cy-BAND..cy+BAND) at |z|≈R, rounded windows
  const bz=R*Math.cos(a)+.06;
  for(const side of[-1,1]){
   const z=side*bz;
   if(openings){
-   box(S,fuselageM,[xc,(cy-1.2+WIN_Y0)/2,z],[len,WIN_Y0-(cy-1.2),.26]);
-   box(S,fuselageM,[xc,(WIN_Y1+cy+1.2)/2,z],[len,cy+1.2-WIN_Y1,.26]);
-   const edges=[x0,...WX.flatMap(x=>[x-WIN_HW,x+WIN_HW]),x1];
-   for(let i=0;i<edges.length;i+=2)box(S,fuselageM,[(edges[i]+edges[i+1])/2,(WIN_Y0+WIN_Y1)/2,z],[edges[i+1]-edges[i],WIN_Y1-WIN_Y0,.26]);
+   plate(S,fuselageM,rr(len,2*BAND,.001,xc,cy),WX.map(x=>rr(WIN_W,WIN_H,WIN_R,x,cy,true)),.26,[0,0,z]);
    // dark rubber surround on the skin around every opening
-   for(const x of WX)for(const[dx,dy,w,h]of[[0,.82,2.0,.14],[0,-.82,2.0,.14],[1.0,0,.14,1.78],[-1.0,0,.14,1.78]])box(S,M.rubber,[x+dx,2.6+dy,z+side*.14],[w,h,.05]);
+   for(const x of WX)ring(S,M.rubber,WIN_W+.24,WIN_H+.24,WIN_R+.12,WIN_W,WIN_H,WIN_R,.05,[x,cy,z+side*.14]);
   }else{
-   box(S,fuselageM,[xc,cy,z],[len,2.4,.26]);
-   const dx=decalWX||[-13,-10.6,-8.2,-5.8,-3.4,-1,1.4,3.8,6.2,8.6,11,13.4];
-   for(const x of dx)box(S,M.glassDark,[x,2.6,z+side*.14],[1.3,1.1,.05]);
+   box(S,fuselageM,[xc,cy,z],[len,2*BAND,.26]);
+   for(const x of(decalWX||WX))plate(S,M.glassDark,rr(WIN_W,WIN_H,WIN_R),[],.05,[x,cy,z+side*.14]);
   }
  }
  // nose (front-face ellipsoid; invisible from inside the cabin), cockpit visor

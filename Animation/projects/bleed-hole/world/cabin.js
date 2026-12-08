@@ -5,7 +5,7 @@
 // hole, scratch pane). Airflow (fresh air from the ceiling, out at the
 // floor) only shows in the 'cabin' chapter; red crosses mark that the
 // window holes are NOT air vents.
-import{T,mat,mesh,box,ball,rod,batch}from'./geometry.js';
+import{T,mat,mesh,box,ball,rod,batch,rr,plate,ring,circlePath}from'./geometry.js';
 import{M,label,particleFlow}from'./props.js';
 import{passengerHead,SKINS,HAIRS,IRIS}from'./characters.js';
 import{HERO}from'./plane.js';
@@ -15,11 +15,13 @@ const SEATZ=[-5.5,-4.4,-1.2,0,1.2,4.4,5.5];
 const hash=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);};
 
 export function buildCabin(G){
- const{WX,WIN_Y0,WIN_Y1,WIN_HW,R,cy}=HERO;
+ const{WX,WIN_W:W,WIN_H:H,WIN_R:WR,BAND,R,cy}=HERO;
  const cabin=new T.Group();G.add(cabin);
  const S=new T.Group();cabin.add(S);
  const wallM=M.cabinWall.clone();wallM.side=T.DoubleSide;
- const skinZ=R*Math.cos(Math.asin(1.2/R))+.06-.13; // inner face of the skin band
+ const skinZ=R*Math.cos(Math.asin(BAND/R))+.06-.13; // inner face of the skin band
+ const DOT=2.6-H/2+.36; // bleed-hole height on every middle pane
+ const SHADES={'1,-8.4':.42,'-1,-10.8':.3,'1,10.8':.55,'-1,13.2':.25}; // a few shades half drawn
  // ---- shell of the room: floor, ceiling, bulkheads, two window walls
  box(S,M.carpet,[0,-.15,0],[30,.3,13.6]);
  for(const z of[-2.8,2.8])box(S,M.floor,[0,.006,z],[29.6,.012,1.9]); // aisle runners
@@ -27,21 +29,20 @@ export function buildCabin(G){
  for(const s of[-1,1]){box(S,M.cabinLower,[s*15,2.7,0],[.3,5.7,13.6]);box(S,M.trimDark,[s*14.84,2.2,-2.6],[.04,3.9,1.8]);}
  for(const side of[-1,1]){
   const z=side*6.6;
-  box(S,wallM,[0,(WIN_Y1+5.7)/2,z],[30,5.7-WIN_Y1,.4]);
-  box(S,wallM,[0,WIN_Y0/2,z],[30,WIN_Y0,.4]);
-  const edges=[-15,...WX.flatMap(x=>[x-WIN_HW,x+WIN_HW]),15];
-  for(let i=0;i<edges.length;i+=2)box(S,wallM,[(edges[i]+edges[i+1])/2,(WIN_Y0+WIN_Y1)/2,z],[edges[i+1]-edges[i],WIN_Y1-WIN_Y0,.4]);
+  // sidewall panel with REAL rounded window openings
+  plate(S,wallM,rr(30,5.7,.001,0,2.85),WX.map(x=>rr(W,H,WR,x,2.6,true)),.4,[0,0,z]);
   box(S,M.cabinLower,[0,.6,z-side*.205],[30,1.2,.02]);
-  // window reveal tunnels (inner wall face -> skin) + soft bezel
+  // window reveal tunnels (inner wall face -> skin) + rounded cabin bezel
   const tl=skinZ-6.8,tz=side*(6.8+tl/2);
   for(const x of WX){
-   box(S,M.binM,[x,WIN_Y1+.03,tz],[2*WIN_HW,.06,tl]);box(S,M.binM,[x,WIN_Y0-.03,tz],[2*WIN_HW,.06,tl]);
-   box(S,M.binM,[x-WIN_HW-.03,2.6,tz],[.06,WIN_Y1-WIN_Y0,tl]);box(S,M.binM,[x+WIN_HW+.03,2.6,tz],[.06,WIN_Y1-WIN_Y0,tl]);
-   for(const[dx,dy,w,h]of[[0,.86,2.2,.22],[0,-.86,2.2,.22],[1.04,0,.22,1.94],[-1.04,0,.22,1.94]])box(S,M.binM,[x+dx,2.6+dy,side*6.39],[w,h,.03]);
-   if(!(side<0&&x===3.6)){ // plain windows: glass + a visible bleed-hole dot
-    box(cabin,M.midPane,[x,2.6,side*7.0],[2*WIN_HW-.04,WIN_Y1-WIN_Y0-.04,.06]);
-    mesh(S,new T.TorusGeometry(.085,.022,8,18),M.holeRim,[x,2.31,side*6.96]);
-    ball(S,M.holeDark,[x,2.31,side*6.97],[.06,.06,.02]);
+   ring(S,M.binM,W+.4,H+.4,WR+.2,W,H,WR,tl,[x,2.6,tz]);
+   ring(S,M.binM,W+.56,H+.56,WR+.28,W-.08,H-.08,WR-.04,.05,[x,2.6,side*6.375]);
+   const sh=SHADES[side+','+x];
+   if(sh)box(S,M.seatCover,[x,2.6+H/2-H*sh/2,side*6.5],[W+.1,H*sh,.03]);
+   if(!(side<0&&x===3.6)){ // plain windows: rounded glass + a visible bleed-hole dot
+    plate(cabin,M.midPane,rr(W-.04,H-.04,WR-.02),[],.06,[x,2.6,side*7.0]);
+    mesh(S,new T.TorusGeometry(.085,.022,8,18),M.holeRim,[x,DOT,side*6.96]);
+    ball(S,M.holeDark,[x,DOT,side*6.97],[.06,.06,.02]);
    }
   }
   // overhead bins, PSU strip, reading lights, gaspers, floor grille
@@ -78,23 +79,20 @@ export function buildCabin(G){
  batch(S2);
  // ---- hero window assembly (x=3.6, -z wall)
  const hw=new T.Group();hw.position.set(3.6,2.6,-6.55);cabin.add(hw);
- for(const[dx,dy,w,h]of[[0,.66,1.86,.18],[0,-.66,1.86,.18],[.84,0,.18,1.14],[-.84,0,.18,1.14]])box(hw,M.rubber,[dx,dy,-.1],[w,h,.42]);
- box(hw,M.alum,[0,.86,0],[1.74,.1,.5]);box(hw,M.alum,[0,-.86,0],[1.74,.1,.5]);
- box(hw,M.alum,[-.82,0,0],[.1,1.62,.5]);box(hw,M.alum,[.82,0,0],[.1,1.62,.5]);
- box(hw,M.outerPane,[0,0,-.62],[1.5,1.14,.16]);
- box(hw,M.scratchPane,[0,0,.34],[1.44,1.08,.05]);
+ // rubber seal: rounded ring hugging the pane edges inside the reveal
+ ring(hw,M.rubber,W-.01,H-.01,WR,W-.2,H-.2,WR-.1,.46,[0,0,-.36]);
+ const PW=W-.06,PH=H-.06,HOLE=.17,holeY=-H/2+.36;
+ plate(hw,M.outerPane,rr(PW,PH,WR-.03),[],.16,[0,0,-.62]);
+ plate(hw,M.scratchPane,rr(W-.14,H-.14,WR-.07),[],.05,[0,0,.34]);
  const midG=new T.Group();midG.position.set(0,0,-.14);hw.add(midG);
- const PW=1.5,PH=1.14,HOLE=.17,holeY=-PH/2+.34;
- const seg=(w,h,x,y)=>box(midG,M.midPane,[x,y,0],[w,h,.12]);
- seg(PW,PH/2-(holeY+HOLE),0,(PH/2+(holeY+HOLE))/2);
- seg(PW/2-HOLE,2*HOLE,-(PW/4+HOLE/2),holeY);seg(PW/2-HOLE,2*HOLE,(PW/4+HOLE/2),holeY);
- seg(PW,(holeY-HOLE)-(-PH/2),0,((holeY-HOLE)+(-PH/2))/2);
+ // middle pane: one rounded sheet with the bleed hole drilled near the bottom
+ plate(midG,M.midPane,rr(PW-.04,PH-.04,WR-.05),[circlePath(HOLE,0,holeY)],.12);
  const tube=mesh(midG,new T.CylinderGeometry(HOLE,HOLE,.3,20,1,true),M.holeDark,[0,holeY,0]);tube.rotation.x=Math.PI/2;
  mesh(midG,new T.TorusGeometry(HOLE+.05,.03,10,24),M.holeRim,[0,holeY,-.14]);
  batch(midG);
  label(hw,'BLEED HOLE',[0,holeY-.3,.42],.17,'#ffd9a8');
- label(hw,'OUTER PANE',[0,.44,-.78],.16);
- label(hw,'SCRATCH PANE',[0,.44,.44],.15,'#cfe2ea');
+ label(hw,'OUTER PANE',[0,.62,-.78],.16);
+ label(hw,'SCRATCH PANE',[0,.62,.44],.15,'#cfe2ea');
  // a little gold halo that breathes on the hero hole in the closing beats
  const halo=mesh(hw,new T.TorusGeometry(HOLE+.1,.018,8,32),M.goldGlow,[0,holeY,.37]);
  // ---- airflow chapter: fresh air from the ceiling outlets, out at the floor
@@ -102,9 +100,9 @@ export function buildCabin(G){
  const flows=[];
  for(const x of[-4.8,2.4,9.6])flows.push(particleFlow(air,18,[[x,5.3,-2.25],[x,4.0,-2.7],[x,3.0,-3.3],[x,2.2,-3.7],[x,1.2,-4.9],[x,.32,-6.22]],.16,.075,.12));
  const crosses=new T.Group();air.add(crosses);
- for(const x of WX){const c=new T.Group();c.position.set(x,2.31,6.36);crosses.add(c);c.position.z=-6.36;
+ for(const x of[-3.6,-1.2,1.2,3.6,6,8.4]){const c=new T.Group();c.position.set(x,DOT,-6.33);crosses.add(c);
   for(const r of[Math.PI/4,-Math.PI/4]){const b=box(c,M.xRed,[0,0,0],[.62,.075,.02]);b.rotation.z=r;}}
- const airLabels=[label(cabin,'FRESH AIR: CEILING VENTS',[2.4,3.85,-2.6],.26,'#9fe7f4'),label(cabin,'NOT AN AIR VENT',[3.6,3.72,-6.3],.22,'#ff9d8f')];
+ const airLabels=[label(cabin,'FRESH AIR: CEILING VENTS',[2.4,3.85,-2.6],.26,'#9fe7f4'),label(cabin,'NOT AN AIR VENT',[3.6,3.99,-6.3],.2,'#ff9d8f')];
  function update(t,sc,phrase){
   for(const p of people)p.update(t);
   const showAir=sc==='cabin'&&phrase>=3;

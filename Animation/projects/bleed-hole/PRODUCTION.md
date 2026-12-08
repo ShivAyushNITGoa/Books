@@ -10,6 +10,42 @@ triggered beats, captions burned in by the picture layer.
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
 
+## R02b — smooth camera + real window shape (2026-11-22)
+
+Request: "make camera direction smooth" + "make window shape as real - not rectangle".
+
+**Smooth camera** (`direction.js`): the authored chain eased in and out on
+every dense key (`smooth(clock)` per segment), so the camera moved in pulses
+and corridor turns snapped. A new pass samples the chain at 60 Hz and runs a
+zero-phase Gaussian filter: eye σ .42 s, view direction σ .9 s, view distance
+σ .8 s. Near the fuselage skin the eye keeps an almost-authored line (σ .2 s,
+smoothly blended), so window fly-throughs never cut a corner.
+`cameraPose` reads the table, so it stays deterministic. The sky>cutaway
+corridor now swings round the east side with stations aimed at the cutaway,
+which removes the near-reversal over the panes and the ground-only frames.
+Labels are front-side only, so text never reads mirrored.
+
+| metric (per 24 fps frame) | R02 | R02b |
+|---|---|---|
+| transfer turn peak | 0.443 rad | **0.049** |
+| within-shot turn peak | 0.0041 | 0.0192 (< .025) |
+| angular acceleration peak | 0.238 | **0.0012** |
+| eye speed jump peak | 1.44 u | **0.09** |
+
+The film test now asserts transfer turns < .12, so smoothness can't regress.
+
+**Real window shape:** the airliner windows are tall rounded shapes
+(`HERO.WIN_W/H/R` = 1.7 × 2.1, r .66), one per seat row (12 a side). New
+geometry helpers `rr/plate/ring/circlePath`. The skin band, cabin sidewall,
+reveal tunnels, cabin bezels, glass, rubber surrounds and model-plane decals
+are all rounded. A few shades are half drawn. The hero stack has a rounded
+rubber seal, rounded outer and scratch panes, and the middle pane is one rounded sheet
+with the bleed hole drilled through. In the exploded cutaway, the panes, gaskets
+and window frame are rounded, and so are the myth-card mini windows. Every hull
+crossing still passes through an opening (probe).
+
+QA: film suite GREEN, frames suite GREEN (1737 frames, 0 NaN, 201 stills).
+
 ## R02 — vast world, scenes follow the narration (2026-11-22)
 
 Request: "make the world vast and expanded as per story" + "add more scenes as narration".
