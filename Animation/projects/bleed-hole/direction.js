@@ -102,7 +102,8 @@ const FOCUS={
  '023-cutaway':{a:[30,3,-41],d:11.5},'024-cutaway':{a:[30,3,-41],d:10.5},'025-cutaway':{a:[30,3,-37.4],d:5.2,dir:[.5,.3,1]},
  '027-hole':{a:HC,d:.95},'028-hole':{a:HC,d:.62},'029-hole':{a:HC,d:.56},'030-hole':{a:HC,d:.7},'031-hole':{a:HC,d:1.0},'032-hole':{a:[30,1.6,-40.4],d:2.6,dir:[.8,.3,.6]},
  '036-sky':{a:[10,20.6,-66.4],d:10},'037-sky':{a:[10,20.6,-66.4],d:13},'038-sky':{a:[10,20.6,-66.4],d:22},'039-sky':{a:[10,20.6,-66.4],d:26},
- '042-cutaway':{a:HC,d:1.7},'043-cutaway':{a:[30,2.4,-39.4],d:7.2,dir:[1,.25,.45]},'044-cutaway':{a:[30,2.6,-39.4],d:8.4,dir:[1,.25,.45]},
+ '041-cutaway':{a:HC,d:6,dir:[1.1,.6,1.2]},'042-cutaway':{a:HC,d:1.7,dir:[1.1,.6,1.2]}, // land straight on the hole, then only ease out
+'043-cutaway':{a:[30,2.4,-39.4],d:7.2,dir:[1,.25,.45]},'044-cutaway':{a:[30,2.6,-39.4],d:8.4,dir:[1,.25,.45]},
  '045-cutaway':{a:[30,3,-41],d:10.5},'046-cutaway':{a:[30,3,-42.6],d:10,dir:[.4,.25,1]},
  '049-mist':{a:[30,2.6,-42.4],d:8,dir:MD},'050-mist':{a:[30,2.6,-42.4],d:6.8,dir:MD},'051-mist':{a:[30,2.4,-42.4],d:6.2,dir:MD},'052-mist':{a:[30,2.7,-42.4],d:7.4,dir:MD},
  '054-myths':{a:[46,4.2,-40.9],d:15},'055-myths':{a:[46,6.6,-40.9],d:10},'056-myths':{a:[46,4.0,-40.9],d:10},'057-myths':{a:[46,1.5,-40.9],d:9.5},
@@ -134,6 +135,20 @@ function framePass(runs){
    const F=FOCUS[shot.id];
    if(F&&F.a&&!(si===0&&ANCHOR[shot.id])){const base=prev||f,dv=F.dir||sub(base.eye,F.a);f={eye:add(F.a,mul(norm(dv),F.d)),aim:[...F.a]};}
    shot.frame=f;shot.camera={start:f,end:f,move:accent(shot.trigger)||'glide'};prev=f;});}}
+// One zoom direction per location (R03b): the shot-to-shot subject distance is
+// replaced by its best monotone fit (weighted isotonic regression on log
+// distance, pool-adjacent-violators), so a location either keeps pushing in
+// or keeps easing out, never in-out-in. Framing direction and aim are kept.
+function isotonic(y,w){const B=[];for(let i=0;i<y.length;i++){B.push({v:y[i],w:w[i],n:1});
+  while(B.length>1&&B.at(-2).v>B.at(-1).v){const b=B.pop(),a=B.pop();B.push({v:(a.v*a.w+b.v*b.w)/(a.w+b.w),w:a.w+b.w,n:a.n+b.n});}}
+ return B.flatMap(b=>Array(b.n).fill(b.v));}
+function monotoneZoom(runs){
+ for(const run of runs){const S=run.shots;if(S.length<2){run.zoomDir=-1;continue;}
+  const y=S.map(s=>Math.log(len(sub(s.frame.eye,s.frame.aim)))),w=S.map((s,i)=>Math.max(.2,s.end-s.start)*(i?1:.25)); // the arrival framing yields: the flight lands at the scale the location keeps
+  const up=isotonic(y,w),dn=isotonic(y.map(v=>-v),w).map(v=>-v);
+  const err=f=>f.reduce((a,v,i)=>a+w[i]*(v-y[i])**2,0),pick=err(up)<err(dn)?up:dn;
+  run.zoomDir=pick===up?1:-1;
+  S.forEach((s,i)=>{const f=s.frame,d=norm(sub(f.eye,f.aim));s.frame={eye:add(f.aim,mul(d,Math.exp(pick[i]))),aim:[...f.aim]};s.camera={...s.camera,start:s.frame,end:s.frame};});}}
 // ---------------------------------------------------------------- corridor path
 function catmull(pts){ // centripetal Catmull-Rom, sampled densely with arc length
  const P=[add(pts[0],sub(pts[0],pts[1]||pts[0])),...pts,add(pts.at(-1),sub(pts.at(-1),pts.at(-2)||pts.at(-1)))];
@@ -153,7 +168,7 @@ let GLOBAL=null;
 export function compileDirection(shots){
  const runs=[];
  for(const shot of shots){let run=runs.at(-1);if(!run||run.scene!==shot.scene){run={id:runs.length,scene:shot.scene,start:shot.start,end:shot.end,shots:[]};runs.push(run);}run.end=shot.end;run.shots.push(shot);shot.run=run.id;}
- framePass(runs);
+ framePass(runs);monotoneZoom(runs);
  // flights: duration from path length and from the size of the turn
  const transfers=[];
  for(let ri=1;ri<runs.length;ri++){const A=runs[ri-1],B=runs[ri],pair=A.scene+'>'+B.scene,st=STATIONS[pair]||[];
@@ -184,7 +199,7 @@ export function compileDirection(shots){
    if(kt>pk.t+.25&&kt<tB-.2)K.push({t:kt,eye:[...s.frame.eye],aim:[...s.frame.aim]});});
   const last=run.shots.at(-1).frame,keyedLast=K.length>1&&K.at(-1).eye.every((v,j)=>v===last.eye[j]);
   // the dwell never parks: the final pose keeps drifting in on the last subject
-  const endEye=keyedLast||K.length===1?lerp(last.eye,last.aim,.06):[...last.eye];
+  const endEye=keyedLast||K.length===1?lerp(last.eye,last.aim,run.zoomDir>0?-.06:.06):[...last.eye]; // drift continues the location's zoom direction
   K.push({t:Math.max(tB,K.at(-1).t+.05),eye:endEye,aim:[...last.aim]});
   for(let k=0;k<K.length;k++){const p=K[k-1],n=K[k+1];
    // a key much closer to its subject than its neighbours slows the dolly there (close = small moves read big)

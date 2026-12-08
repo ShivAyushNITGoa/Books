@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R03)
+# The Tiny Hole — airplane window bleed hole (R03b)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,43 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R03b — no repetitive zoom in/out (2026-11-22)
+
+User note: "no repeatitive zoom in/out".
+
+Each location now has **one zoom direction**. After framing, the shot-to-shot
+subject distance inside a location is replaced by its best monotone fit
+(duration-weighted isotonic regression on log distance, `monotoneZoom()` in
+`direction.js`). Each location keeps pushing in or keeps easing out. Aim and
+viewing direction are kept. The arrival framing gets ¼ weight, so the flight
+lands at the scale the location continues with. The end-of-location drift
+follows the location's direction (in or out).
+
+| Location | Zoom | Subject distance (m) |
+|---|---|---|
+| exterior | in | 47 → 3.8 |
+| closeup | out | 2.0 → 4.6 |
+| cabin | in | 10.6 → 5.1 |
+| cutaway | in | 15.2 → 7.5 |
+| hole | out | 0.6 → 2.5 |
+| sky | out | 11.9 → 25 |
+| cutaway | out | 2.3 → 19.8 |
+| mist | out | 7.2 → 11.6 |
+| myths | in | 15 → 9.5 |
+| closeup (end) | in | 4.5 → 1.5 |
+
+- Zoom reversals over the whole film (8 % hysteresis): R03 38 → R03b 22.
+  The remaining reversals are only at location changes (each flight plus the
+  start of each location's single direction). There are no in-out-in moves
+  inside a location any more. R03 had 14 such pairs.
+- `041-cutaway` FOCUS now sits on the hole on the same line as `042`, so the
+  sky>cutaway flight slides in between the panes and lands right on the tiny
+  hole and its leader rod ("The tiny hole"), then eases out.
+- Cache bust `bleed-r07` → `bleed-r08`.
+- QA: within .0440 (<.05), transfer .3217 (<.4), welded gap .012, boundary
+  jump 2.45 (<2.5). Film suite passed, frames suite passed (1737 frames,
+  0 NaN). Preview-only.
 
 ## R03 — camera direction rewritten: continuous, fast flights, smooth dwells (2026-11-22)
 
