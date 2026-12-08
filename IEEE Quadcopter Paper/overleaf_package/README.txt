@@ -1,33 +1,21 @@
-PIXHAWK QUADCOPTER PAPER — OVERLEAF PACKAGE
-Revised 2 December 2026. FOCUSED DESIGN-AND-METHODS DRAFT, NOT SUBMISSION-READY.
+IEEE CONFERENCE PAPER — SIX-PAGE VERSION
 
-1. Upload this ZIP as a new Overleaf project; set main.tex as the main file.
-2. Compile using pdfLaTeX. Overleaf supplies the required IEEEtran class.
-3. Keep figures/ alongside main.tex. The paper includes supplied photographs
-   and a software screenshot, not generated diagrams. Other evidence crops are
-   retained for review but are not all included in the manuscript.
-4. Read FINAL_DRAFT_REVIEW.md and PRESENTATION_EVIDENCE_AUDIT.md for the
-   presentation's component ratings, photo evidence and unresolved conflicts.
-   Confirm authors, venue, image rights and AI-use disclosure; replace
-   placeholders. Actual experimental evidence is needed if the conference
-   does not accept a design-and-methods contribution.
-5. The motor table cites ArduPilot's standard Quad-X mapping, not the incorrect
-   numbering in earlier material. Verify frame, motor outputs and rotations
-   with propellers removed; the text is not a verified wiring schematic.
-6. The transmitter screenshot documents displayed failsafe-menu settings, not
-   receiver output or a successful failsafe. Flight-mode and battery screens
-   similarly do not establish current configuration or flight performance.
-7. The user specifies 30 A ESCs and a 3 kg rated payload (not takeoff mass).
-   Reducing payload can improve thrust-to-weight margin, but weight alone
-   does not establish safe flight. Quantitative performance needs test data.
-8. Inspect the compiled PDF, layout, figure legibility, citations and page
-   limits. A preliminary 7-page PDF preview was generated with a legacy
-   JavaScript pdfTeX and substitute font shapes. Recompile with Overleaf
-   pdfLaTeX and inspect its output before submitting.
-9. The documents in the outer complete package are earlier supporting drafts;
-   this main.tex is the authoritative restructured manuscript.
-
-The manuscript follows the requested seven numbered sections and includes a
-component table. IEEEtran normally formats References as an unnumbered heading.
-The dynamics model is illustrative; Section IV proposes tests and Section V
-reports only available observations, not unmeasured flight results.
+1. Upload IEEE_Quadcopter_Overleaf_Package.zip to Overleaf as a new project.
+   Set main.tex as the main document and compile with pdfLaTeX twice.
+2. main.tex is the authoritative manuscript. It follows the supplied draft's
+   seven-section structure and has 12 numbered IEEE references in order of
+   first citation. It includes five supplied photos/screenshots and five tables;
+   no generated diagrams are used. The bibliography heading is unnumbered.
+3. Replace author, department, institution and email placeholders. Confirm
+   publication rights for supplied photos/screenshots before submission.
+4. The motor table follows ArduPilot's standard Quad-X mapping. Check the
+   configured frame and each motor output and direction with propellers off.
+   The specified 3 kg payload is separate from the aircraft's takeoff mass;
+   a lighter payload can improve thrust margin but does not by itself ensure
+   safe flight. Flight height depends on airspace zone and authorization.
+5. The six-page PDF preview was compiled with legacy pdfTeX and substitute
+   fonts; page breaks and text appearance may change in Overleaf. Compile and
+   check the final conference PDF, page limit, fonts and image readability.
+   The reference-column break is adjustable using IEEEtriggeratref in main.tex.
+6. The other DOCX/XLSX files are supporting materials. The Word manuscript is
+   a reading copy, not a substitute for the IEEE-formatted LaTeX source.
