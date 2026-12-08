@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R03b)
+# The Tiny Hole — airplane window bleed hole (R04)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,77 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R04 — researched direction pass: living camera, dead-zone composer, sweep limits (2026-11-22)
+
+User request: "deeply analyze and research then make camera direction more better".
+
+### Research → rules applied
+- **Pan speed / judder.** Cinema rule of thumb at 24 fps: a continuous pan should
+  take about 5–7 s to cross one frame width. Faster pans judder unless they are
+  deliberate whip/swish pans that start and stop on subjects (RED "Panning Speed
+  Best Practices"; ScreenWeaver "Pan"). → New metric: background sweep in
+  *screen widths per second*. Inside a location the average re-aim speed is
+  capped at 0.8 widths/s (`PACE.sweep`; peaks ≈1.4 on narration beats). Fast
+  moves are kept only for location flights (swish moves between subjects).
+- **Dead zone / soft zone composer** (Unity Cinemachine). The subject may move
+  inside a central dead zone without the camera re-aiming; outside it, the camera
+  turns only far enough to bring it back. → `deadZone()`: ±30 % of half-width,
+  +22 %/−5.5 % of half-height. The subject may float up, but hardly ever down,
+  because the captions own the lower frame. This removes small nervous pans and
+  sometimes leaves the subject off-centre, closer to a rule-of-thirds composition.
+- **Motivated movement and restraint** (HowToFilmSchool "Motivated Camera
+  Movement"). Every move needs a reason (character, information or emotion), and
+  stillness is a valid choice. → Hierarchy: big fast moves only for location
+  changes, medium moves on narration beats (shot keys), a gentle baseline drift
+  otherwise. The hero hole close-ups (028–029) and the final hole shot stay
+  nearly still on purpose.
+- **Eye trace** (Murch, via AnimSchool / Zemni). Keep the point of interest
+  where the eye already is across transitions. → Flights hand the subject from
+  screen centre to screen centre, and dead-zone offsets are small.
+- **Jerk minimisation and continuity** (Airways drone cinematography via the
+  Lacuna review). → Flights and dwells now hand over with matched velocity (C1).
+
+### Changes in `direction.js`
+- **Living camera** `live()`: inside a location the subject distance keeps
+  creeping in the location's single zoom direction (`LIVE[scene].creep`,
+  capped at `stray`, 12–40 % from the framing it serves). The eye also orbits the
+  subject one way only, continuing the arrival flight's sideways motion
+  (`orbit`/`maxOrbit`). Hole and mist don't orbit (pane edges close in).
+- **Subject-relative interpolation**: aim, viewing direction and log distance are
+  splined separately. The distance uses Fritsch–Carlson monotone slopes, so the
+  zoom can't wobble between keys (it used to dip at 26 s).
+- **C1 hand-over**: dwell ends keep their momentum, and flights add Hermite
+  momentum terms (`ve0/ve1`, `va0/va1`), so the camera no longer stops at every
+  departure and arrival.
+- **Measured flight stretch**: the whole timeline is re-planned (up to 4 passes)
+  until every real flight is within `PACE.flightTurn`.
+- `LEAD['sky>cutaway']=.15`, so "much thinner" (040) stays on the climbing plane
+  instead of mid-swing.
+- FOCUS: 023/024 get a 3/4 view of the stack (it was edge-on for "pressure
+  difference between the inside…"); 067 ends on the hole.
+- Cache bust `bleed-r08` → `bleed-r09`.
+
+| Metric | R03b | R04 |
+|---|---|---|
+| within-shot max turn (rad/frame) | .0440 | **.0263** |
+| transfer max turn | .3217 | **.2532** |
+| eye speed jump (m/frame) | .857 | .611 |
+| dwell sweep p90 / max (widths/s) | .78 / 2.32 | **.56 / 1.39** |
+| dwell time above 1 width/s | 5.0 s | **1.5 s** |
+| near-static shots | 10 | 3 (028/029 hole, 066/067 end; deliberate) |
+| zoom reversals inside a location | 0 | 0 |
+| boundary jump | 2.45 | 1.94 |
+
+Per-flight peaks (rad/frame): ext>closeup .121 · closeup>cabin .206 ·
+cabin>cutaway .162 · cutaway>hole .264 · hole>sky .090 · sky>cutaway .237 ·
+cutaway>mist .016 · mist>myths .144 · myths>cutaway .156 · cutaway>closeup .158.
+Both hero-window crossings stay inside the aperture.
+
+Not done: true motion blur on the swish flights (the renderer has none). This
+would be the next quality step for an encode.
+
+QA: film suite passed, frames suite passed (1737 frames, 0 NaN). Preview-only.
 
 ## R03b — no repetitive zoom in/out (2026-11-22)
 

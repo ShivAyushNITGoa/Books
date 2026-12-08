@@ -74,7 +74,14 @@ const STATIONS={
 // (fraction of the flight). Backing in through the hero window keeps eyes on
 // the stack until the window has been passed, then finds the window.
 const ROT={'cutaway>closeup':[.78,1],'sky>cutaway':[0,.45]}; // sky>cutaway: lock onto the panes early, then orbit round them
-const PACE={cruise:30,minFly:.55,maxFly:1.8,maxStretch:2.6,flightTurn:.26,lead:.35,minDwell:.35,turnPeak:7.2,keyAt:.45};
+// Per-location living motion: creep (log distance per s), orbit (deg/s about
+// the subject's vertical), maxOrbit (deg per location), minD (closest, m).
+const LIVE={def:{creep:.06,orbit:2,maxOrbit:10},exterior:{creep:.06,orbit:4,maxOrbit:12},closeup:{creep:.06,orbit:2.5,maxOrbit:10,minD:1.05},
+ cabin:{creep:.06,orbit:3,maxOrbit:10},cutaway:{creep:.05,orbit:1.6,maxOrbit:9,stray:.12},hole:{creep:.06,orbit:0,minD:.5},sky:{creep:.06,orbit:4,maxOrbit:18},
+ mist:{creep:.07,orbit:0,stray:.4},myths:{creep:.04,orbit:2,maxOrbit:7}}; // mist: no orbit, the pane edges close in (tested)
+// Flight lead (fraction of the flight before the narration boundary).
+const LEAD={'sky>cutaway':.15}; // keep "much thinner" on the sky shot
+const PACE={sweep:.8,cruise:30,minFly:.55,maxFly:1.8,maxStretch:2.6,flightTurn:.26,lead:.35,minDwell:.35,turnPeak:7.2,keyAt:.45};
 function corners([mn,mx]){return[[mn[0],mn[1],mn[2]],[mx[0],mn[1],mn[2]],[mn[0],mx[1],mn[2]],[mx[0],mx[1],mn[2]],[mn[0],mn[1],mx[2]],[mx[0],mn[1],mx[2]],[mn[0],mx[1],mx[2]],[mx[0],mx[1],mx[2]]].map(a=>new T.Vector3(...a));}
 function fit(origin,aim,focus,maxScale=2.6,margin=1){const camera=new T.PerspectiveCamera(42,9/16,.3,1600),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
  const bmin0=focus.reduce((a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.min(a[2],c[2])],[1e9,1e9,1e9]);
@@ -99,7 +106,8 @@ const FOCUS={
  '016-cutaway':{a:[30,3,-41],d:10.5},'017-cutaway':{a:[30,3,-41],d:8.5},'018-cutaway':{a:[30,3,-41],d:7.5},
  '019-cutaway':{a:[30,3,-41],d:10,dir:[1,.28,.42]},'020-cutaway':{a:[30,3,-41],d:8.6,dir:[1,.22,.3]},
  '021-cutaway':{a:[30,3,-44.4],d:7.6,dir:[.8,.3,.7]},'022-cutaway':{a:[30,3,-44.4],d:6.6,dir:[.8,.3,.7]},
- '023-cutaway':{a:[30,3,-41],d:11.5},'024-cutaway':{a:[30,3,-41],d:10.5},'025-cutaway':{a:[30,3,-37.4],d:5.2,dir:[.5,.3,1]},
+ '023-cutaway':{a:[30,3,-41],d:11.5,dir:[.8,.3,.7]},'024-cutaway':{a:[30,3,-41],d:10.5,dir:[.8,.3,.7]}, // 3/4 view: inside AND outside of the stack, not edge-on
+'025-cutaway':{a:[30,3,-37.4],d:5.2,dir:[.5,.3,1]},
  '027-hole':{a:HC,d:.95},'028-hole':{a:HC,d:.62},'029-hole':{a:HC,d:.56},'030-hole':{a:HC,d:.7},'031-hole':{a:HC,d:1.0},'032-hole':{a:[30,1.6,-40.4],d:2.6,dir:[.8,.3,.6]},
  '036-sky':{a:[10,20.6,-66.4],d:10},'037-sky':{a:[10,20.6,-66.4],d:13},'038-sky':{a:[10,20.6,-66.4],d:22},'039-sky':{a:[10,20.6,-66.4],d:26},
  '041-cutaway':{a:HC,d:6,dir:[1.1,.6,1.2]},'042-cutaway':{a:HC,d:1.7,dir:[1.1,.6,1.2]}, // land straight on the hole, then only ease out
@@ -107,11 +115,11 @@ const FOCUS={
  '045-cutaway':{a:[30,3,-41],d:10.5},'046-cutaway':{a:[30,3,-42.6],d:10,dir:[.4,.25,1]},
  '049-mist':{a:[30,2.6,-42.4],d:8,dir:MD},'050-mist':{a:[30,2.6,-42.4],d:6.8,dir:MD},'051-mist':{a:[30,2.4,-42.4],d:6.2,dir:MD},'052-mist':{a:[30,2.7,-42.4],d:7.4,dir:MD},
  '054-myths':{a:[46,4.2,-40.9],d:15},'055-myths':{a:[46,6.6,-40.9],d:10},'056-myths':{a:[46,4.0,-40.9],d:10},'057-myths':{a:[46,1.5,-40.9],d:9.5},
- '064-closeup':{a:[3.6,2.5,-6.55],d:3,dir:WD},'065-closeup':{a:HH,d:1.05,dir:HD},'066-closeup':{a:HH,d:.8,dir:HD},'067-closeup':{a:[3.6,2.5,-6.55],d:4.2,dir:WD}};
+ '064-closeup':{a:[3.6,2.5,-6.55],d:3,dir:WD},'065-closeup':{a:HH,d:1.05,dir:HD},'066-closeup':{a:HH,d:.8,dir:HD},'067-closeup':{a:HH,d:1.1,dir:HD}}; // end on the hole (one zoom direction: no pull-back)
 const ANCHOR={'059-closeup':[[4.7,2.95,-2.6],[3.6,2.5,-6.55]],'048-mist':[[31.4,3.9,-35.2],[30,2.6,-42.4]]};
 // ---------------------------------------------------------------- vectors
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
-const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l];},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l];},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const minJerk=u=>{u=clamp(u);return u*u*u*(10-15*u+6*u*u);};
@@ -169,17 +177,31 @@ export function compileDirection(shots){
  const runs=[];
  for(const shot of shots){let run=runs.at(-1);if(!run||run.scene!==shot.scene){run={id:runs.length,scene:shot.scene,start:shot.start,end:shot.end,shots:[]};runs.push(run);}run.end=shot.end;run.shots.push(shot);shot.run=run.id;}
  framePass(runs);monotoneZoom(runs);
+ // plan, then measure the real flights; any flight that turns harder than the
+ // crisp limit is lengthened and the whole timeline is re-planned (max 4 passes)
+ const over={};let plan;
+ for(let pass=0;pass<4;pass++){plan=planTimeline(runs,over);let ok=true;
+  for(const tr of plan.transfers){const pk=peakTurn(tr);tr.peak=pk;
+   if(pk>PACE.flightTurn&&tr.D<PACE.maxStretch-1e-3){over[tr.pair]=Math.min(PACE.maxStretch,tr.D*Math.min(1.6,pk/PACE.flightTurn*1.04));ok=false;}}
+  if(ok)break;}
+ const{transfers}=plan;
+ // exported key list (tagged keys mark flight spans)
+ const keys=[];
+ runs.forEach((run,ri)=>{for(const k of run.keys)keys.push({t:k.t,eye:k.eye,aim:k.aim});
+  const tr=transfers[ri];if(tr){keys[keys.length-1].tag=1;for(const w of tr.wps)keys.push(w);}});
+ keys.sort((a,b)=>a.t-b.t);
+ GLOBAL={runs,transfers,keys};
+ for(const s of shots){const a=rawPose(s.start+1e-4),b=rawPose(s.end-1e-4);s.camera.start={eye:a.eye,aim:a.aim};s.camera.end={eye:b.eye,aim:b.aim};}
+ return runs;}
+function planTimeline(runs,over){
  // flights: duration from path length and from the size of the turn
  const transfers=[];
  for(let ri=1;ri<runs.length;ri++){const A=runs[ri-1],B=runs[ri],pair=A.scene+'>'+B.scene,st=STATIONS[pair]||[];
   const dep=A.shots.at(-1).frame,arr=B.shots[0].frame;
   const pts=[dep.eye,...st,arr.eye];let L=0;for(let i=1;i<pts.length;i++)L+=len(sub(pts[i],pts[i-1]));
   const d0=norm(sub(dep.aim,dep.eye)),d1=norm(sub(arr.aim,arr.eye)),theta=Math.acos(clamp(dot(d0,d1),-1,1));
-  const D=Math.max(clamp(L/PACE.cruise,PACE.minFly,PACE.maxFly),theta*1.875/(.72*PACE.turnPeak));
-  const tr={pair,T:A.end,D,a:PACE.lead,st,theta,prevRunIdx:ri-1,arrivalRunIdx:ri,rot:ROT[pair]||[.05,.75]};
-  // stretch the flight until its sharpest frame-to-frame turn is within the crisp limit
-  prepFlight(tr,dep,arr);for(let it=0;it<4;it++){tr.t0=0;const pk=peakTurn(tr);if(pk<=PACE.flightTurn)break;tr.D=Math.min(PACE.maxStretch,tr.D*pk/PACE.flightTurn*1.02);}
-  transfers.push(tr);}
+  const D=over[pair]??Math.max(clamp(L/PACE.cruise,PACE.minFly,PACE.maxFly),theta*1.875/(.72*PACE.turnPeak));
+  transfers.push({pair,T:A.end,D,a:LEAD[pair]??PACE.lead,st,theta,prevRunIdx:ri-1,arrivalRunIdx:ri,rot:ROT[pair]||[.05,.75]});}
  // dwell solver: every location keeps at least PACE.minDwell on screen
  for(let pass=0;pass<4;pass++)for(let ri=1;ri<runs.length-1;ri++){const tin=transfers[ri-1],tout=transfers[ri];
   const gap=(tout.T-tout.a*tout.D)-(tin.T+(1-tin.a)*tin.D);
@@ -194,32 +216,62 @@ export function compileDirection(shots){
   run.shots.forEach((s,si)=>{if(si===0)return;const pk=K.at(-1);
    // big framing changes (zoom ratio, re-aim) get more time: same-location motion stays soft
    const dA=len(sub(pk.eye,pk.aim)),dB=len(sub(s.frame.eye,s.frame.aim)),turn=Math.acos(clamp(dot(norm(sub(pk.aim,pk.eye)),norm(sub(s.frame.aim,s.frame.eye))),-1,1));
-   const need=.3+.45*Math.abs(Math.log(dB/dA))+.9*turn+.04*len(sub(s.frame.eye,pk.eye))/Math.max(1,Math.min(dA,dB));
+   const need=Math.max(.3+.45*Math.abs(Math.log(dB/dA))+.9*turn+.04*len(sub(s.frame.eye,pk.eye))/Math.max(1,Math.min(dA,dB)),turn/(HFOV*PACE.sweep)); // background sweep cap (screen widths per s, avg)
    const kt=Math.min(s.end-.05,Math.max(s.start+clamp(PACE.keyAt*(s.end-s.start),.2,.55),pk.t+need));
    if(kt>pk.t+.25&&kt<tB-.2)K.push({t:kt,eye:[...s.frame.eye],aim:[...s.frame.aim]});});
-  const last=run.shots.at(-1).frame,keyedLast=K.length>1&&K.at(-1).eye.every((v,j)=>v===last.eye[j]);
-  // the dwell never parks: the final pose keeps drifting in on the last subject
-  const endEye=keyedLast||K.length===1?lerp(last.eye,last.aim,run.zoomDir>0?-.06:.06):[...last.eye]; // drift continues the location's zoom direction
-  K.push({t:Math.max(tB,K.at(-1).t+.05),eye:endEye,aim:[...last.aim]});
-  for(let k=0;k<K.length;k++){const p=K[k-1],n=K[k+1];
-   // a key much closer to its subject than its neighbours slows the dolly there (close = small moves read big)
-   const dk=len(sub(K[k].eye,K[k].aim)),near=p&&n?clamp(2*dk/(len(sub(p.eye,p.aim))+len(sub(n.eye,n.aim))),.25,1):1;
-   K[k].te=p&&n?mul(sub(n.eye,p.eye),.9*near/(n.t-p.t)):[0,0,0];K[k].ta=p&&n?mul(sub(n.aim,p.aim),.9*near/(n.t-p.t)):[0,0,0];}
+  const last=run.shots.at(-1).frame;
+  K.push({t:Math.max(tB,K.at(-1).t+.05),eye:[...last.eye],aim:[...last.aim]});
+  if(K.length>2&&K.at(-2).eye.every((v,j)=>v===last.eye[j])&&K.at(-1).t-K.at(-2).t<.3)K.splice(K.length-2,1);
+  if(ri)transfers[ri-1].depEye=runs[ri-1].keys.at(-1).eye;live(run,K,ri?transfers[ri-1]:null);deadZone(K); // live moves are about the true subject; the composer then only relaxes the aim
+  // subject-relative interpolation: aim, viewing direction and log distance are
+  // splined separately, so the distance follows its keys monotonically
+  // (Fritsch-Carlson slopes) and the zoom can never wobble between keys
+  for(const k of K){const v=sub(k.eye,k.aim);k.n=norm(v);k.ld=Math.log(len(v));}
+  for(let k=0;k<K.length;k++){const p=K[k-1],n=K[k+1],c=K[k];
+   const near=p&&n?clamp(2*Math.exp(c.ld)/(Math.exp(p.ld)+Math.exp(n.ld)),.25,1):1;
+   const a=p||c,b=n||c,w=p&&n?.9*near:.55,dt=b.t-a.t||1;
+   c.ta=b===a?[0,0,0]:mul(sub(b.aim,a.aim),w/dt);c.tn=b===a?[0,0,0]:mul(sub(b.n,a.n),w/dt);
+   if(p&&n){const s0=(c.ld-p.ld)/(c.t-p.t),s1=(n.ld-c.ld)/(n.t-c.t);c.tl=s0*s1<=0?0:2/(1/s0+1/s1);}
+   else c.tl=b===a?0:(b.ld-a.ld)/dt*.55;
+   const d=Math.exp(c.ld);c.te=add(add(c.ta,mul(c.tn,d)),mul(c.n,d*c.tl));}
   run.keys=K;run.dwellStart=tA;run.dwellEnd=K.at(-1).t;});
- // flight geometry from the real dwell end and arrival poses
- transfers.forEach((tr,i)=>{const A=runs[tr.prevRunIdx],B=runs[tr.arrivalRunIdx],dk=A.keys.at(-1),ak=B.keys[0];
-  prepFlight(tr,dk,ak);
+ // flight geometry from the real dwell end and arrival poses, C1 at both ends
+ transfers.forEach(tr=>{const A=runs[tr.prevRunIdx],B=runs[tr.arrivalRunIdx],dk=A.keys.at(-1),ak=B.keys[0];
+  prepFlight(tr,dk,ak);tr.ve0=dk.te;tr.va0=dk.ta;tr.ve1=ak.te;tr.va1=ak.ta;
   tr.wps=tr.st.map(p=>{let best=0,bd=1e9;for(let j=0;j<tr.path.S.length;j++){const d=len(sub(tr.path.S[j],p));if(d<bd){bd=d;best=j;}}
    const sFrac=tr.path.cum[best]/(tr.path.L||1);let lo=0,hi=1;for(let it=0;it<30;it++){const m=(lo+hi)/2;if(minJerk(m)<sFrac)lo=m;else hi=m;}
    return{t:tr.t0+tr.D*lo,eye:[...p],aim:[...tr.dest],tag:1};});});
- // exported key list (tagged keys mark flight spans)
- const keys=[];
- runs.forEach((run,ri)=>{for(const k of run.keys)keys.push({t:k.t,eye:k.eye,aim:k.aim});
-  const tr=transfers[ri];if(tr){keys[keys.length-1].tag=1;for(const w of tr.wps)keys.push(w);}});
- keys.sort((a,b)=>a.t-b.t);
- GLOBAL={runs,transfers,keys};
- for(const s of shots){const a=rawPose(s.start+1e-4),b=rawPose(s.end-1e-4);s.camera.start={eye:a.eye,aim:a.aim};s.camera.end={eye:b.eye,aim:b.aim};}
- return runs;}
+ return{transfers};}
+// Dead-zone composer (R04, after Cinemachine's composer): the subject may sit
+// anywhere inside a central dead zone without the camera re-aiming; only when
+// it would leave the zone does the look turn, and only far enough to bring it
+// back to the zone edge. Removes small nervous pans between shots of the same
+// location and leaves the subject framed off-centre (thirds-like) at times.
+const HFOV=2*Math.atan(Math.tan(21*Math.PI/180)*9/16),DZ={x:.3*Math.tan(HFOV/2),y:.22*Math.tan(21*Math.PI/180)}; // below centre only a quarter of y: captions own the lower frame
+function deadZone(K){let L=norm(sub(K[0].aim,K[0].eye));
+ for(let k=1;k<K.length;k++){const e=K[k].eye,sp=K[k].aim,sd=sub(sp,e),dist=len(sd);let l=[...L];
+  for(let it=0;it<4;it++){const r=norm(cross(l,[0,1,0])),u=cross(r,l),z=dot(sd,l);if(z<=.1*dist){l=norm(sd);break;}
+   const x=dot(sd,r)/z,y=dot(sd,u)/z,cx=clamp(x,-DZ.x,DZ.x),cy=clamp(y,-DZ.y*.25,DZ.y);if(x===cx&&y===cy)break;
+   l=norm(add(add(l,mul(r,(x-cx)*.95)),mul(u,(y-cy)*.95)));}
+  K[k].aim=add(e,mul(l,dist));L=l;}}
+// The living camera (R04): inside a location the camera never stands still.
+// 1. creep: the subject distance keeps moving in the location's one zoom
+//    direction by at least LIVE.creep (log units per second);
+// 2. orbit: the eye circles the subject about the vertical, one way only,
+//    in the direction the arrival flight was already travelling.
+// The arrival pose itself is untouched, so flights land exactly where planned.
+function live(run,K,tin){const L=LIVE[run.scene]||LIVE.def,dir=run.zoomDir>0?1:-1;
+ for(let k=1;k<K.length;k++){const pd=len(sub(K[k-1].eye,K[k-1].aim)),v=sub(K[k].eye,K[k].aim),d=len(v),dt=K[k].t-K[k-1].t;
+  let want=dir<0?Math.min(d,pd*Math.exp(-L.creep*dt)):Math.max(d,pd*Math.exp(L.creep*dt));
+  // creep never strays more than `stray` (default 25%) from the framing it serves
+  const sy=L.stray??.25;if(dir<0&&want<(1-sy)*d)want=Math.min(pd,(1-sy)*d);if(dir>0&&want>(1+sy)*d)want=Math.max(pd,(1+sy)*d);want=Math.max(want,L.minD||0);
+  K[k].eye=add(K[k].aim,mul(norm(v),want));}
+ const T=K.at(-1).t-K[0].t;if(!L.orbit||T<.4)return;
+ const rate=Math.min(L.orbit,L.maxOrbit/T)*Math.PI/180;
+ let sg=1;if(tin){const r=sub(K[0].eye,K[0].aim),tang=[r[2],0,-r[0]],mom=sub(K[0].eye,tin.st.length?tin.st.at(-1):runs0(tin));sg=dot(tang,mom)>=0?1:-1;}
+ for(let k=1;k<K.length;k++){const ph=sg*rate*(K[k].t-K[0].t),c=Math.cos(ph),s=Math.sin(ph),r=sub(K[k].eye,K[k].aim);
+  K[k].eye=[K[k].aim[0]+r[0]*c+r[2]*s,K[k].eye[1],K[k].aim[2]-r[0]*s+r[2]*c];}}
+function runs0(tr){return tr.depEye||[0,0,0];}
 export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs,holds:[]}:null;}
 export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].start)i++;return shots[i];}
 // ---------------------------------------------------------------- evaluation
@@ -232,12 +284,18 @@ function flight(tr,t){const u=clamp((t-tr.t0)/tr.D),{p}=along(tr.path,minJerk(u)
  const[r0,r1]=tr.rot,r=minJerk((u-r0)/(r1-r0));
  const dOld=tr.d0,dNew=norm(sub(tr.dest,p)); // leave on the departure look (fixed: we may fly through the old subject)
  const dir=r<=0?dOld:r>=1?dNew:slerpDir(dOld,dNew,r);
- return{eye:p,aim:add(p,mul(dir,tr.l0*(1-r)+len(sub(tr.dest,p))*r))};}
+ const aim=add(p,mul(dir,tr.l0*(1-r)+len(sub(tr.dest,p))*r));
+ if(!tr.ve0)return{eye:p,aim};
+ // Hermite momentum terms: zero offset at both ends, but the flight leaves with
+ // the dwell's velocity and lands with the next dwell's velocity (no stop-go)
+ const h10=u*u*u-2*u*u+u,h11=u*u*u-u*u,D=tr.D,off=(v0,v1)=>add(mul(v0,D*h10),mul(v1,D*h11));
+ return{eye:add(p,off(tr.ve0,tr.ve1)),aim:add(aim,off(tr.va0,tr.va1))};}
 function dwell(run,t){const K=run.keys;if(t<=K[0].t)return{eye:[...K[0].eye],aim:[...K[0].aim]};if(t>=K.at(-1).t)return{eye:[...K.at(-1).eye],aim:[...K.at(-1).aim]};
  let i=0;while(i<K.length-2&&t>=K[i+1].t)i++;const a=K[i],b=K[i+1],dt=b.t-a.t,u=(t-a.t)/dt,u2=u*u,u3=u2*u;
  const h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=3*u2-2*u3,h11=u3-u2;
  const H=(p0,m0,p1,m1)=>[0,1,2].map(j=>p0[j]*h00+m0[j]*dt*h10+p1[j]*h01+m1[j]*dt*h11);
- return{eye:H(a.eye,a.te,b.eye,b.te),aim:H(a.aim,a.ta,b.aim,b.ta)};}
+ const aim=H(a.aim,a.ta,b.aim,b.ta),n=norm(H(a.n,a.tn,b.n,b.tn)),ld=a.ld*h00+a.tl*dt*h10+b.ld*h01+b.tl*dt*h11;
+ return{eye:add(aim,mul(n,Math.exp(ld))),aim};}
 function rawPose(t){const G=GLOBAL;
  for(const tr of G.transfers)if(t>=tr.t0&&t<=tr.t1)return flight(tr,t);
  let run=G.runs[0];for(const r of G.runs)if(t>=r.dwellStart-1e-9)run=r;
