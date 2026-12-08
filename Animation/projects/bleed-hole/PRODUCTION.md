@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R02)
+# The Tiny Hole — airplane window bleed hole (R03)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,55 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R03 — camera direction rewritten: continuous, fast flights, smooth dwells (2026-11-22)
+
+User request: rewrite the whole camera direction. It should be continuous and
+fast-paced, move faster when going to another scene/location, and stay smooth
+inside the same location.
+
+`direction.js` was rewritten from scratch. The old R02 system (per-shot
+segments, smoothing table, sharp-transfer narrowing) is gone.
+
+- **Dwell (same location).** Each location run is one cubic Hermite spline
+  through the shots' framings. A shot's key lands at
+  `start + clamp(.45·dur, .2, .55)` s. Big re-framings push the key later
+  (zoom ratio, re-aim angle, eye travel), so a move inside a location never
+  hurries. Keys much closer to their subject than their neighbours slow the
+  dolly there. The last pose keeps drifting in, so the camera never parks.
+- **Flight (location change).** A centripetal Catmull-Rom corridor through
+  `STATIONS[pair]`, timed with min-jerk easing at ~30 m/s cruise (0.55–1.8 s,
+  stretched up to 2.6 s if the frame-to-frame turn would go over .26 rad).
+  Flights start `.35·D` before the narration boundary. The look starts on the
+  departure view and slerps onto a live look at the new subject (`ROT[pair]`,
+  default 5–75 % of the flight). `cutaway>closeup` keeps looking at the stack
+  until it is back through the hero window. `sky>cutaway` locks onto the panes
+  early, then orbits round them, so the camera never points straight down.
+- A dwell solver keeps at least .35 s of each location on screen.
+- `sky>cutaway` stations widened (`[21,15,-53]`, `[37,10.5,-53]`,
+  `[46.5,7.2,-40]`) so the flight doesn't pass right over the panes.
+- FOCUS: `039-sky` and `057-myths` re-aimed; `048-mist` anchored.
+- Cache bust `bleed-r06` → `bleed-r07`.
+
+| Metric | R02f | R03 | Limit |
+|---|---|---|---|
+| within-shot max turn (rad/frame) | .0412 | .0429 | <.05 |
+| transfer max turn | .3453 | .3042 | <.4 |
+| welded gap / boundary jump | — | .011 / 2.29 | <.05 / <2.5 |
+
+Per-flight peak turn (rad/frame): ext>closeup .113 · closeup>cabin .176 ·
+cabin>cutaway .159 · cutaway>hole .269 · hole>sky .092 · sky>cutaway .303 ·
+cutaway>mist .038 · mist>myths .152 · myths>cutaway .161 · cutaway>closeup .162.
+
+Arrivals (s): 4.54, 9.99, 15.81, 28.74, 36.50, 43.78, 50.68, 57.41, 61.82, 63.85.
+Both hero-window crossings (14.5 s, 63.5 s) stay inside the aperture.
+
+Known residuals: 040-sky "much thinner" still looks mostly at the ground;
+059 opens wide on the city as the flight back to the closeup begins.
+
+QA: film suite passed (playback-timing flake passed on retry), frames suite
+passed (1737 frames, 0 NaN). Contact sheets are in `output/bleed-hole/review02/`.
+Preview-only. No encode or upload.
 
 ## R02f — sharp moves only on some location changes (2026-11-22)
 
