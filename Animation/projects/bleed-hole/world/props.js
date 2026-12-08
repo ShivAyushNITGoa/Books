@@ -24,7 +24,23 @@ export const M={
  holeDark:mat(0x10161b,.9,0),holeRim:mat(C.holeRim,.4,.7),
  flow:new T.MeshBasicMaterial({color:C.flow,transparent:true,opacity:.85}),
  mist:new T.MeshBasicMaterial({color:C.mist,transparent:true,opacity:.34,depthWrite:false}),
- floor:mat(0x54626e,.92,0),ceiling:mat(0xe4e8ec,.85,.05)};
+ floor:mat(0x54626e,.92,0),ceiling:mat(0xe4e8ec,.85,.05),
+ // R02 vast world: airport, hangar, airliner livery, landscape, sky set
+ carpet:mat(0x3e4c63,.95,0),seatCover:mat(0xdfe6ea,.85,0),binM:mat(0xe9edf0,.6,.05),psu:mat(0xc3ccd3,.6,.1),
+ lampOn:new T.MeshBasicMaterial({color:0xfff3d1}),ledCool:new T.MeshBasicMaterial({color:0xd8f3ff}),
+ grille:mat(0x2a333a,.8,.2),xRed:new T.MeshBasicMaterial({color:0xe2483b}),
+ goldGlow:new T.MeshBasicMaterial({color:0xffcf6a,transparent:true,opacity:.92,depthWrite:false}),
+ teal:mat(0x1f7f86,.45,.35),liveryGold:mat(0xe8b968,.4,.45),glassDark:mat(0x1d2a33,.15,.6),
+ grass:mat(0x7e9b63,1,0),grassDark:mat(0x6a8653,1,0),concrete:mat(0xbcc0bb,.95,0),asphalt:mat(0x4b5258,.95,0),
+ paintW:new T.MeshBasicMaterial({color:0xf2f2ea}),paintY:new T.MeshBasicMaterial({color:0xf0c24a}),
+ sea:mat(0x3d7ea6,.25,.2),sand:mat(0xdcca9c,1,0),rock:mat(0x7b8a93,1,0),rockDark:mat(0x5f6d76,1,0),snow:mat(0xf1f5f8,.9,0),
+ tree:mat(0x4f7a46,1,0),treeDark:mat(0x3f6339,1,0),trunk:mat(0x6b5134,1,0),
+ building:mat(0xcfd6db,.8,.05),buildingWarm:mat(0xd9cfbf,.85,0),facade:mat(0x5f8aa3,.15,.6),roofM:mat(0x8d969c,.8,.2),
+ steel:mat(0x8e9ba4,.5,.7),steelDark:mat(0x55616a,.6,.6),jig:mat(0xe2b23b,.6,.3),robot:mat(0xe07a2e,.5,.3),
+ hangarFloor:mat(0xa9aea9,.9,0),bench:mat(0x6d7a82,.6,.4),
+ cabinGlow:new T.MeshBasicMaterial({color:0xffc773,transparent:true,opacity:.22,depthWrite:false}),
+ air:new T.MeshBasicMaterial({color:0xe8f7ff,transparent:true,opacity:.85}),
+ airflowM:new T.MeshBasicMaterial({color:0x8fe6f5,transparent:true,opacity:.9})};
 export function label(parent,text,pos,size=1.0,color='#f5e5c6'){const c=document.createElement('canvas');c.width=1024;c.height=192;const x=c.getContext('2d');x.fillStyle=color;x.textAlign='center';x.textBaseline='middle';x.font='700 72px Film';x.fillText(text,512,96,980);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const o=mesh(parent,new T.PlaneGeometry(size*5.33,size),new T.MeshBasicMaterial({map:tex,transparent:true,side:T.DoubleSide,depthWrite:false}),pos);o.userData.screenText=text;return o;}
 export function cloud(parent,pos,scale=1){const g=new T.Group();const m=M.cloud;ball(g,m,[0,0,0],[1.6,.8,1]);ball(g,m,[1.5,.15,0],[1.2,.65,1]);ball(g,m,[-1.5,.1,0],[1.1,.6,1]);ball(g,m,[.5,.35,0],[1.1,.7,1]);g.position.fromArray(pos);g.scale.setScalar(scale);g.userData.kind='cloud';parent.add(g);return g;}
 export function particleFlow(parent,count,path,speed,r=.05,spread=.09){const g=new T.Group();parent.add(g);const dots=[];for(let i=0;i<count;i++){const o=ball(g,M.flow,[0,0,0],[r,r,r]);dots.push(o);}return{group:g,update(t){const L=path.length-1;for(let i=0;i<dots.length;i++){const u=((t*speed+i/count*.999)%1)*L;const k=Math.min(L-1,Math.floor(u));const f=u-k;const a=path[k],b=path[k+1];dots[i].position.set(a[0]+(b[0]-a[0])*f+(Math.sin(i*7.3+t*2.1)*spread),a[1]+(b[1]-a[1])*f+(Math.cos(i*5.1+t*1.7)*spread),a[2]+(b[2]-a[2])*f);dots[i].material=M.flow;}}};}

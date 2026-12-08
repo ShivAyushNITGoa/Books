@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R01)
+# The Tiny Hole — airplane window bleed hole (R02)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,48 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R02 — vast world, scenes follow the narration (2026-11-22)
+
+Request: "make the world vast and expanded as per story" + "add more scenes as narration".
+Narration audio unchanged (voice-24, 72.363 s). Busts `bleed-r02`; render-policy pictureRevision 2; still preview-only.
+
+**World (8 families, was 5)**
+- `world/land.js` (new): sky dome, ground 140 u below the flight level with
+  patchwork fields, a river, coast and sea, a town and villages, an airport (runway,
+  terminal, tower, four parked airliners), forests, a ring of snow-capped mountains
+  and low clouds. The ground drifts aft so the hero aircraft reads as flying.
+  Camera far plane 260 → 1600; fog 190–1450.
+- `world/plane.js` (new): `airliner()` builder (fuselage, teal/gold livery, nose with
+  front half only, cockpit, tail fin, stabilisers, swept wings, engines, gear).
+  The hero airliner wraps the cabin and has real window openings on both sides.
+- `world/cabin.js` (new): full cabin with 12 rows, passengers (characters.js heads +
+  torsos), bins, PSUs, ceiling air outlets, floor grilles and windows on both sides. The hero
+  window/bleed hole is unchanged. In the `cabin` chapter, airflow from the ceiling
+  vents, red crosses on the windows and "NOT AN AIR VENT" appear. A gold halo
+  pulses on the hero hole in the closing phrases.
+- Climb set (`sky`): moved to (10,20,-68). A scaled model airliner climbs nose-up with
+  lit windows, pressure arrows, sparse "thin air" molecules, altitude readouts
+  (10k/24k/36k ft) and a sinking cloud deck.
+- `myths` set (46,0,-41): three cards (MISTAKE? / A CRACK? / COOLING VENT?). A red X
+  stamps on each spoken word (58.28 / 59.29 / 60.59 s).
+
+**Scene plan** (`tools/storyboard.py`): 0 exterior (fly-in through a starboard window) ·
+1–2 closeup · 2–3 cabin (fresh-air myth) · 4–7 cutaway · 8–9 hole · 10–11 sky climb ·
+12–13 cutaway · 14–15 mist · 16 myths · 17 cutaway → back out through the hero window ·
+17–19 closeup (over-shoulder, halo). 67 shots, 46 anchors, 1 chapter dissolve.
+
+**Camera:** new framings, boxes and corridors for exterior/cabin/myths. Every
+hull crossing goes through a window opening (probe-checked). New colliders: seat
+blocks, bins, fuselage skin, climb model, myth cards. Drift clamp z ≤ 60.
+`ACCENTS` normalised and limited to push/pull/punch/rise words.
+
+**QA:** film suite GREEN (within-shot whip 0.0041 < .025, transfer 0.4426 < .50,
+weldedGap 0.005, 67 picture probes). Frames suite GREEN (1737 frames, 0 NaN, 201
+detail stills, labels 16). Contact sheets are in `output/bleed-hole/review02/`.
+Soft spots: the exterior opener frames a fuselage section, not the whole airliner
+(cruise-speed limit on the fly-in). The sky>cutaway arrival briefly views the panes
+from behind. The over-shoulder closeup sees the window obliquely.
 
 ## Record
 

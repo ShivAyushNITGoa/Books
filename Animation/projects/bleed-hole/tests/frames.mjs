@@ -5,7 +5,7 @@
 import assert from'node:assert/strict';
 import{chromium}from'playwright';
 import{mkdir,writeFile}from'node:fs/promises';
-const P=new URL('../',import.meta.url),out=new URL('../../../output/bleed-hole/review01/',import.meta.url);await mkdir(out,{recursive:true});await mkdir(new URL('frames/',out),{recursive:true});await mkdir(new URL('details/',out),{recursive:true});
+const P=new URL('../',import.meta.url),out=new URL('../../../output/bleed-hole/review02/',import.meta.url);await mkdir(out,{recursive:true});await mkdir(new URL('frames/',out),{recursive:true});await mkdir(new URL('details/',out),{recursive:true});
 const capture=process.env.CAPTURE_FRAMES==='1';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader']});
 try{const p=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});await p.goto((process.env.PREVIEW_URL||'http://127.0.0.1:5016')+'/');await p.waitForFunction(()=>window.bleedHole?.ready);await p.evaluate(()=>bleedHole.setResolution(360));

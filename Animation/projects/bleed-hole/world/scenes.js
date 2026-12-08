@@ -1,60 +1,30 @@
-// ONE persistent, connected world for the bleed-hole film. A cabin section
-// with the hero window (south wall), an exploded window cutaway east (outer /
-// middle + bleed hole / inner panes, pressure arrows, airflow, moisture), a
-// cruising fuselage high above a cloud deck north, and macro framings of the
-// bleed hole itself. Every shot frames a place in this single graph; all
-// motion is a pure function of absolute time.
+// ONE persistent, connected world for the bleed-hole film (R02: vast).
+// The hero airliner flies at the centre of a huge landscape (fields, river,
+// town, airport, sea, mountain ring, low clouds). Inside it: the full cabin
+// with passengers, airflow and the hero window (bleed hole). Beside it in
+// the sky: the exploded window cutaway (outer / middle + bleed hole / inner
+// panes, pressure arrows, airflow, moisture), the myth-busting cards, and a
+// model airliner climbing above a cloud deck. Every shot frames a place in
+// this single graph; all motion is a pure function of absolute time.
 import{T,mat,mesh,box,ball,rod,fin,batch}from'./geometry.js';
 import{C,M,label,cloud,particleFlow,arrowRow}from'./props.js';
-export const ZONES={closeup:[3,2.2,-6],cutaway:[30,3,-41],hole:[30,1.6,-40.8],sky:[0,24,-80],mist:[30,3.1,-42.3]};
-const lbb=m=>{m=m.clone();m.side=T.FrontSide;return m;};
+import{airliner,HERO}from'./plane.js';
+import{buildCabin}from'./cabin.js';
+import{buildLand}from'./land.js';
+export const ZONES={exterior:[3.6,2.6,7.6],closeup:[3,2.2,-6],cabin:[3.6,2.6,-5],cutaway:[30,3,-41],hole:[30,1.6,-40.8],sky:[10,20,-68],mist:[30,3.1,-42.3],myths:[46,4,-41]};
+const clamp01=v=>Math.max(0,Math.min(1,v));
+// aligned word onsets (narration.json): mistake, crack, cool (phrase 16)
+const MYTH_AT=[58.28,59.29,60.59];
 export function buildScenes(runs){
- const scene=new T.Scene();scene.background=new T.Color(0x87a3b8);scene.fog=new T.Fog(0x87a3b8,110,340);
- scene.add(new T.HemisphereLight(0xeef4f8,0x42505c,2.5));
+ const scene=new T.Scene();scene.background=new T.Color(0xc4d6e1);scene.fog=new T.Fog(0xc4d6e1,190,1450);
+ scene.add(new T.HemisphereLight(0xeef4f8,0x5a6a58,2.4));
  const sunL=new T.DirectionalLight(0xffe9c8,2.6);sunL.position.set(-26,38,30);scene.add(sunL);
  const fill=new T.DirectionalLight(0xcfe2ee,1.1);fill.position.set(20,10,-50);scene.add(fill);
  const G=new T.Group();scene.add(G);
- // ---------- CABIN SECTION (hero window on the wall at z=-6) ----------
- const cabin=new T.Group();G.add(cabin);
- const wallM=M.cabinWall.clone();wallM.side=T.DoubleSide;
- // wall with REAL window openings (y 1.85..3.35) so the glass shows the sky
- const WX=[-9,-3.3,3.6,10.5],WH=.93,WY0=1.85,WY1=3.35;
- box(cabin,wallM,[0,(WY1+5.7)/2,-6.6],[30,5.7-WY1,.4]);box(cabin,wallM,[0,(.3+WY0)/2,-6.6],[30,WY0-.3,.4]);
- {const edges=[-15,...WX.flatMap(x=>[x-WH,x+WH]),15];for(let i=0;i<edges.length;i+=2){const a=edges[i],b=edges[i+1];box(cabin,wallM,[(a+b)/2,(WY0+WY1)/2,-6.6],[b-a,WY1-WY0,.4]);}}
- for(const x of[-12,-6.2,.2,7.1,13.5])box(cabin,M.trimDark,[x,3.0,-6.38],[.34,5.4,.12]);
- box(cabin,M.cabinLower,[0,0.9,-7.2],[30,1.8,.6]);
- box(cabin,M.floor,[0,-0.15,0],[30,.3,12]);
- box(cabin,M.ceiling,[0,5.4,-6.5],[30,.35,9]);
- for(const x of[-11,-3.7,3.6,10.9])box(cabin,M.trim,[x,4.9,-7.1],[3.4,.1,.5]); // ceiling strips
- // window cutouts: dark recess + trim frame; the HERO window (x=3.6) is full
- for(const x of[-9,-3.3,10.5]){ // plain windows: open frame + glass
-  for(const[dx,dy,w,h]of[[0,.64,1.86,.22],[0,-.64,1.86,.22],[.82,0,.22,1.06],[-.82,0,.22,1.06]])box(cabin,M.alum,[x+dx,2.6+dy,-6.5],[w,h,.3]);
-  box(cabin,M.midPane,[x,2.6,-6.62],[1.5,1.14,.06]);
- }
- // hero window assembly at x=3.6: outer pane recessed, middle pane with the
- // BLEED HOLE at its bottom, inner scratch pane, rubber seal + trim ring.
- const hw=new T.Group();hw.position.set(3.6,2.6,-6.55);cabin.add(hw);
- for(const[dx,dy,w,h]of[[0,.66,1.86,.18],[0,-.66,1.86,.18],[.84,0,.18,1.14],[-.84,0,.18,1.14]])box(hw,M.rubber,[dx,dy,-.1],[w,h,.42]); // seal ring (open)
- box(hw,M.alum,[0,.86,0],[1.74,.1,.5]);box(hw,M.alum,[0,-.86,0],[1.74,.1,.5]);
- box(hw,M.alum,[-.82,0,0],[.1,1.62,.5]);box(hw,M.alum,[.82,0,0],[.1,1.62,.5]);
- box(hw,M.outerPane,[0,0,-.62],[1.5,1.14,.16]);
- box(hw,M.scratchPane,[0,0,.34],[1.44,1.08,.05]);
- const midG=new T.Group();midG.position.set(0,0,-.14);hw.add(midG);
- // middle pane as a frame around the bleed hole opening (bottom center)
- const PW=1.5,PH=1.14,HOLE=.17;
- const holeY=-PH/2+.34; // opening center near (but not at) the bottom edge
- const seg=(w,h,x,y)=>box(midG,M.midPane,[x,y,0],[w,h,.12]);
- seg(PW,PH/2-(holeY+HOLE),0,(PH/2+(holeY+HOLE))/2);          // slab above hole
- seg(PW/2-HOLE,2*HOLE,-(PW/4+HOLE/2),holeY);                 // left of hole
- seg(PW/2-HOLE,2*HOLE,(PW/4+HOLE/2),holeY);                  // right of hole
- seg(PW,(holeY-HOLE)-(-PH/2),0,((holeY-HOLE)+(-PH/2))/2);    // sill under hole
- const tube=mesh(midG,new T.CylinderGeometry(HOLE,HOLE,.3,20,1,true),M.holeDark,[0,holeY,0]);
- tube.rotation.x=Math.PI/2;
- const rim=mesh(midG,new T.TorusGeometry(HOLE+.05,.03,10,24),M.holeRim,[0,holeY,-.14]);
- batch(midG);
- label(hw,'BLEED HOLE',[.0,holeY-.3,.42],.17,'#ffd9a8');
- label(hw,'OUTER PANE',[0,.44,-.78],.16);
- label(hw,'SCRATCH PANE',[0,.44,.44],.15,'#cfe2ea');
+ const world=buildLand(scene);
+ // ---------- HERO AIRLINER (cabin inside, real window openings) ----------
+ const hero=airliner(G,{openings:true,gear:false});
+ const cab=buildCabin(G);const hw=cab.hw;
  // ---------- EXPLODED CUTAWAY east: (30,3,-38.6..-44.6) ----------
  const cut=new T.Group();cut.position.set(30,3,-41);G.add(cut);
  const pane=(w,h,t,m,z)=>box(cut,m,[0,0,z],[w,h,t]);
@@ -92,29 +62,53 @@ export function buildScenes(runs){
  label(cut,'INNER PANE',[0,2.52,3.6],.56);
  label(cut,'CABIN AIR — HIGH PRESSURE',[0,-2.9,4.2],.6,'#ffb49d');
  label(cut,'THIN OUTSIDE AIR',[0,-2.9,-5.0],.6,'#9fdcec');
- // ---------- SKY: cruising fuselage + cloud deck north ----------
- const sky=new T.Group();sky.position.set(0,24,-80);G.add(sky);
- const hull=new T.Mesh(new T.CylinderGeometry(2.3,2.3,20,28,1,false),M.fuselage);
- hull.rotation.z=Math.PI/2;hull.rotation.y=.06;hull.position.set(0,0,0);sky.add(hull);
- const nose=mesh(sky,new T.SphereGeometry(2.3,24,16),M.fuselage,[10.6*Math.cos(.06),0,-10.6*Math.sin(.06)],[1,1,1.6]);
- const tail=mesh(sky,new T.ConeGeometry(2.3,5,24),M.fuselage,[-12.2,0,.7]);tail.rotation.z=Math.PI/2;tail.rotation.y=.06;
- const finW=fin(sky,[[0,0],[2.6,3.4],[4.6,0]],.18,M.wing,[-13.4,1.6,.4]);finW.rotation.y=Math.PI/2;
- const wing=box(sky,M.wing,[-1,1.9,-3.2],[5.5,.16,3.4]);wing.rotation.x=-.28;
- const eng=mesh(sky,new T.CylinderGeometry(.85,.95,3.4,20),M.engine,[-1.2,1.1,-5.6]);eng.rotation.z=Math.PI/2;
- for(let i=0;i<7;i++)box(sky,M.midPane,[-8.4+i*2.8,1.05,-2.28],[1.15,.85,.1]);
- const cabinGlow=new T.PointLight(0xffd9a0,26,16);cabinGlow.position.set(0,1.2,-2);sky.add(cabinGlow);
- const skyArrows=arrowRow(sky,'#e0573f',[[-4,1.9,1.9,-4,1.9,-1.1],[0,2.0,2.1,0,2.0,-.9],[4,1.8,1.9,4,1.8,-1.1],[-2,-.6,1.9,-2,-.6,-1.1],[2,-.7,1.9,2,-.7,-1.1]],.13);
- const thin=arrowRow(sky,'#6fd6e8',[[-5.4,3.4,-4.2,-5.4,2.8,-3.0],[5.6,2.6,-4.4,5.6,2.0,-3.2]],.09);
- // cloud deck below + a few drifting puff clusters
+ // ---------- SKY: a model airliner climbing above the cloud deck ----------
+ const sky=new T.Group();sky.position.set(10,20,-68);G.add(sky);
+ const model=airliner(sky,{gear:false});model.scale.setScalar(.32);model.position.y=-HERO.cy*.32;
+ // lit cabin windows (warm) on both sides: comfortable cabin inside
+ const lit=new T.Group();sky.add(lit);
+ for(const side of[-1,1])for(const x of[-13,-10.6,-8.2,-5.8,-3.4,-1,1.4,3.8,6.2,8.6,11,13.4])box(lit,M.lampOn,[x*.32,0,side*2.49],[.3,.26,.012]);
+ batch(lit);
+ const skyArrows=arrowRow(sky,'#e0573f',[[-6,.15,2.7,-6,.15,4.5],[-2,.15,2.7,-2,.15,4.5],[2,.15,2.7,2,.15,4.5],[6,.15,2.7,6,.15,4.5],[-3,2.6,.6,-3,4.2,.6],[3,2.6,.6,3,4.2,.6]],.12);
+ // thin outside air: a few sparse molecules drifting aft
+ const thin=new T.Group();sky.add(thin);
+ const molM=new T.MeshBasicMaterial({color:0x9fe7f4});
+ for(let i=0;i<16;i++){const o=ball(thin,molM,[0,0,0],[.16,.16,.16]);o.userData.mol=[Math.sin(i*12.9898)*.5+.5,((i*7)%11)/11,i%2?1:-1];}
+ const skyLabels=[label(sky,'CABIN · COMFORTABLE PRESSURE',[0,3.4,2.9],.42,'#ffd2a3'),label(sky,'THIN AIR OUTSIDE',[1.5,-3.2,5.4],.5,'#9fe7f4')];
+ const alt=['10,000 FT','24,000 FT','36,000 FT'].map(s=>label(sky,s,[-6.6,5.6,2.2],.55,'#f5e5c6'));
+ // cloud deck below the climbing model (soft puffs), plus a few loose puffs
  const deck=new T.Group();G.add(deck);
- for(let i=0;i<9;i++)box(deck,M.cloud,[-70+((i*97)%160),8+((i*31)%3),-118+((i*53)%50)],[46,1.6,20]); // deck stays under the sky set only
- const puffs=[];for(let i=0;i<7;i++){const c2=cloud(deck,[-52+i*17,14+((i*13)%5),-104-((i*29)%30)],2.6+((i*7)%3)*.5);puffs.push(c2);} // puffs: behind/below the plane, never in the lens
- // ground haze far below
- box(deck,mat(0xa9c2d4,.95,0),[0,-30,-80],[420,.6,320]); // far below every set
+ for(let i=0;i<46;i++){const x=-70+((i*67)%200),z=-76-((i*37)%70),y=1+((i*13)%5);cloud(deck,[x,y,z],3.4+((i*7)%4)*.6);}
+ const puffs=[];for(let i=0;i<7;i++){const c2=cloud(deck,[-42+i*17,10+((i*13)%5),-96-((i*29)%30)],2.6+((i*7)%3)*.5);puffs.push(c2);}
  batch(deck);
+ // ---------- MYTH CARDS east of the cutaway: mistake / crack / cooling ----------
+ const myth=new T.Group();myth.position.set(46,0,-41);G.add(myth);
+ const cardS=new T.Group();myth.add(cardS);
+ const stamps=[];
+ [['MISTAKE?',6.6],['A CRACK?',4.0],['COOLING VENT?',1.4]].forEach(([text,y],k)=>{
+  box(cardS,M.trimDark,[0,y,0],[3.6,2.3,.16]);
+  for(const[x2,y2,w,h]of[[0,1.12,3.7,.08],[0,-1.12,3.7,.08],[1.82,0,.08,2.3],[-1.82,0,.08,2.3]])box(cardS,M.alum,[x2,y+y2,.05],[w,h,.1]);
+  const ix=-1.05;
+  if(k<2){ // mini window (frame + pane + bleed hole)
+   for(const[x2,y2,w,h]of[[0,.62,1.0,.12],[0,-.62,1.0,.12],[.44,0,.12,1.36],[-.44,0,.12,1.36]])box(cardS,M.alum,[ix+x2,y+y2,.12],[w,h,.08]);
+   box(cardS,M.midPane,[ix,y,.11],[.8,1.14,.04]);
+   ball(cardS,M.holeDark,[ix,y-.33,.14],[.07,.07,.02]);
+   if(k===1)for(const[x2,y2,r,l]of[[-.12,.3,.9,.42],[.06,.06,-.6,.36],[-.08,-.18,1.1,.3],[.16,.36,-.3,.3]]){const c=box(cardS,M.rubber,[ix+x2,y+y2,.15],[l,.035,.02]);c.rotation.z=r;}
+  }else{ // snowflake
+   for(const r of[0,Math.PI/3,-Math.PI/3]){const b=box(cardS,M.cyan,[ix,y,.12],[1.1,.08,.04]);b.rotation.z=r;}
+   ball(cardS,M.cyan,[ix,y,.13],[.13,.13,.04]);
+  }
+  label(myth,text,[.62,y,.12],.66);
+  const st=new T.Group();st.position.set(0,y,.3);myth.add(st);
+  for(const r of[Math.PI/5.2,-Math.PI/5.2]){const b=box(st,M.xRed,[0,0,0],[3.3,.2,.04]);b.rotation.z=r;}
+  stamps.push(st);
+ });
+ batch(cardS);
+ label(myth,'NONE OF THESE',[0,8.35,.1],.46,'#ffb49d');
  // ---------- fx + update ----------
- const fx={flow,fog,cabArrows,outArrows,skyArrows,thin,deck,puffs,hero:hw,cut,sky};
- function update(t,ru,{shot}={}){const sc=shot&&shot.scene||'';
+ const fx={flow,fog,cabArrows,outArrows,skyArrows,thin,deck,puffs,hero:hw,cut,sky,myth,land:world.land};
+ function update(t,ru,{shot}={}){const sc=shot&&shot.scene||'';const ph=shot?shot.phrase:-1;
+  world.update(t);cab.update(t,sc,ph);
   flow.update(t);
   const pulse=.62+.38*Math.sin(t*2.3);cabArrows.children.forEach(a=>{a.scale.setScalar(.9+.25*pulse);});
   const slow=.6+.4*Math.sin(t*1.5+1.2);outArrows.children.forEach(a=>{a.scale.setScalar(.85+.2*slow);});
@@ -127,12 +121,15 @@ export function buildScenes(runs){
   fogM.opacity=.12+target*.5;
   // drop streaks crawl on the outer pane in mist scenes
   fx.cut.traverse(o=>{if(o.userData.drop!==undefined){const u=(t*.05+o.userData.drop*.13)%1;o.position.y=-1.1-u*2.6;o.visible=sc==='mist'||sc==='cutaway';}});
-  // sky life: clouds drift, hull flies level with a gentle bob, arrows breathe
-  deck.position.x=((t*.55)%80)-40;deck.position.z=Math.sin(t*.11)*4;
-  sky.position.y=24+Math.sin(t*.5)*.25;sky.rotation.z=Math.sin(t*.33)*.012;
-  thin.children.forEach(a=>{a.scale.setScalar(.9+.15*Math.sin(t*1.3+2));});
-  // cabin glow breathes slightly
-  cabinGlow.intensity=26+Math.sin(t*1.7)*2;
+  // sky: clouds drift aft; during the climb (phrases 10-11) the deck sinks
+  const climb=clamp01((t-35.6)/7);
+  deck.position.x=((t*.55)%80)-40;deck.position.z=Math.sin(t*.11)*4;deck.position.y=-climb*6;
+  sky.position.y=20+Math.sin(t*.5)*.25;sky.rotation.z=.09+Math.sin(t*.33)*.012;
+  alt.forEach((l,i)=>{l.visible=i===(t<37.3?0:t<39.2?1:2);});
+  thin.children.forEach(o=>{const[a,b,s]=o.userData.mol;const u=((a-t*.045)%1+1)%1;
+   o.position.set(-11+u*22,-2.4+b*7.4,s*(4.2+b*3.4));});
+  // myth cards: each red X stamps on its spoken word, then holds
+  stamps.forEach((st,k)=>{const s=clamp01((t-MYTH_AT[k])/.16);st.visible=s>0;st.scale.setScalar(Math.max(.001,(1.6-.6*s)*s));});
  }
  return{scene,update,fx};
 }

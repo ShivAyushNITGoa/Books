@@ -4,10 +4,10 @@ import json,math,re
 P=Path(__file__).resolve().parents[1];n=json.loads((P/'narration.json').read_text());assert n.get('words'),'Run align-narration.py first'
 # (word / exact occurrence, scene, shot variant, essential cue).
 plan={
-0:[(0,'closeup',0,None),('hole','closeup',1,None)],
+0:[(0,'exterior',0,None),('hole','exterior',1,None)],
 1:[(0,'closeup',0,None),('mistake','closeup',1,'A MANUFACTURING MISTAKE?')],
-2:[('smartest','closeup',0,None),('aircraft','closeup',1,None)],
-3:[('fresh','cutaway',0,None),('inside','cutaway',1,None)],
+2:[('smartest','closeup',2,None),('aircraft','cabin',0,None)],
+3:[(0,'cabin',1,None),('fresh','cabin',2,'NOT FOR FRESH AIR'),('inside','cabin',3,None)],
 4:[(0,'cutaway',0,None),('happening','cutaway',1,None)],
 5:[(0,'cutaway',0,None),('glass','cutaway',1,None)],
 6:[(0,'cutaway',0,None),('layers','cutaway',1,'NOT ONE PIECE OF GLASS')],
@@ -16,13 +16,13 @@ plan={
 9:[('bleed','hole',0,None),('regulate','hole',1,None)],
 10:[('climbs','sky',0,None),('comfortable','sky',1,None),('cabin','sky',2,None)],
 11:[('thinner','sky',0,None),('outside','sky',1,None)],
-12:[(0,'hole',0,None),('equalize','hole',1,'PRESSURE EQUALIZES HERE')],
-13:[(0,'cutaway',0,None),('difference','cutaway',1,None),('outer','cutaway',2,'OUTER PANE TAKES THE LOAD')],
+12:[(0,'cutaway',0,None),('equalize','cutaway',1,'PRESSURE EQUALIZES HERE')],
+13:[(0,'cutaway',2,None),('difference','cutaway',3,None),('outer','cutaway',4,'OUTER PANE TAKES THE LOAD')],
 14:[(0,'mist',0,None)],
 15:[('moisture','mist',0,None),('trapped','mist',1,None),('fogging','mist',2,'STOPS THE FOG')],
-16:[('mistake','hole',0,None),('crack','hole',1,None),('cool','hole',2,None)],
-17:[(0,'cutaway',0,None),('pressure-management','cutaway',1,'A SYSTEM IN PLAIN SIGHT')],
-18:[(0,'closeup',0,None),('window','closeup',1,None)],
+16:[('mistake','myths',0,None),('crack','myths',1,None),('cool','myths',2,None)],
+17:[(0,'cutaway',0,None),('pressure-management','closeup',3,'A SYSTEM IN PLAIN SIGHT')],
+18:[(0,'closeup',4,None),('window','closeup',5,None)],
 19:[('smallest','closeup',0,'SMALL DETAIL, BIG JOB'),('important','closeup',1,None)]}
 shots=[];anchors=[]
 def clean(w):return re.sub(r"[^a-z0-9']",'',w.lower())
@@ -66,7 +66,7 @@ for pi,p in enumerate(n['phrases']):
   # authored trigger is a later word; no spoken words are left uncovered.
   start=(0 if pi==0 else n['phrases'][pi]['start']) if i==0 else b['start'];end=compact[i+1]['start'] if i+1<len(compact) else (n['phrases'][pi+1]['start'] if pi+1<len(n['phrases']) else n['duration'])
   # Long statements get another authored insert/view at an actual word onset.
-  split=[start];limit=1.30 if b['scene'] not in ['cutaway','hole','mist'] else 1.55
+  split=[start];limit=1.30 if b['scene'] not in ['cutaway','hole','mist','myths','cabin'] else 1.55
   while end-split[-1]>limit+.30:
    target=split[-1]+1.4;candidates=[w['start'] for w in ww if split[-1]+.7<w['start']<end-.65]
    if not candidates:break
@@ -87,5 +87,5 @@ for i,s in enumerate(shots):
  if i==0 or s['scene']!=shots[i-1]['scene']:runId+=1
  s['run']=runId;s['transition']='continuous' if i and s['scene']==shots[i-1]['scene'] else 'matched-cut'
  if i and s['phrase'] in [5,9,14,18] and shots[i-1]['phrase']!=s['phrase'] and s['scene']!=shots[i-1]['scene']:s['transition']='chapter-dissolve';s['transitionDuration']=.18
-(P/'storyboard.json').write_text(json.dumps(dict(title=n['title'],revision=1,duration=n['duration'],frames=math.ceil(n['duration']*24),shots=shots,anchors=anchors,pace='Fast word-triggered visual beats; continuous same-scene runs with tight inserts; motivated match cuts and three short chapter dissolves. No flash cuts below half a second and no constant orbit.',timing='Acoustic aligned words; every primary visual trigger equals its corresponding spoken word onset.',limits='Acoustic alignment is model-based. The window cutaway, cabin and exterior dioramas are stylized teaching models, not engineering drawings.'),indent=2)+'\n')
+(P/'storyboard.json').write_text(json.dumps(dict(title=n['title'],revision=2,duration=n['duration'],frames=math.ceil(n['duration']*24),shots=shots,anchors=anchors,pace='Fast word-triggered visual beats; continuous same-scene runs with tight inserts; motivated match cuts and three short chapter dissolves. No flash cuts below half a second and no constant orbit.',timing='Acoustic aligned words; every primary visual trigger equals its corresponding spoken word onset.',limits='Acoustic alignment is model-based. The airliner, cabin, landscape, window cutaway and myth cards are stylized teaching models, not engineering drawings.'),indent=2)+'\n')
 print(len(shots),'shots;',len(anchors),'spoken-word anchors;',len(set(s['scene'] for s in shots)),'scene families; average',n['duration']/len(shots))

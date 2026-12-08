@@ -6,11 +6,16 @@ import{T}from'./world/geometry.js';
 // authored pre-exit walks, bounded-rate turn passes, dense-chain
 // subdivision + relaxation + view-ray clamp, tangent caps, global sway.
 const COLLIDERS=[
- [[-15,-.6,-7.1],[2.75,5.9,-6.2]],          // cabin wall left of hero window
- [[4.45,-.6,-7.1],[15,5.9,-6.2]],           // cabin wall right of hero window
- [[2.75,3.3,-7.1],[4.45,5.9,-6.2]],         // wall above hero opening
- [[2.75,-.6,-7.1],[4.45,1.9,-6.2]],         // wall below hero opening
- [[-2.2,0,-2.6],[8.4,1.7,-.4]],             // seat block near hero window
+ [[-15,-.6,-7.8],[2.75,5.9,-6.2]],          // cabin wall + fuselage skin left of hero window
+ [[4.45,-.6,-7.8],[15,5.9,-6.2]],           // cabin wall + skin right of hero window
+ [[2.75,3.3,-7.8],[4.45,5.9,-6.2]],         // wall above hero opening
+ [[2.75,-.6,-7.8],[4.45,1.9,-6.2]],         // wall below hero opening
+ [[-13.8,0,-6.1],[13.8,1.8,-3.9]],          // window-side seat block (-z)
+ [[-13.8,0,-1.75],[13.8,1.8,1.75]],         // centre seat block
+ [[-13.8,0,3.9],[13.8,1.8,6.1]],            // window-side seat block (+z)
+ [[-15,4.1,-6.6],[15,5.7,-4.45]],           // overhead bins (-z)
+ [[-15,4.3,-1.6],[15,5.7,1.6]],             // centre bins
+ [[-15,4.1,4.45],[15,5.7,6.6]],             // overhead bins (+z)
  [[27.9,4.3,-44.9],[32.1,5.6,-43.2]],       // outer pane top band (sight lane open)
  [[27.9,.5,-44.9],[32.1,1.5,-43.2]],        // outer pane bottom band
  [[27.9,4.3,-41.4],[32.1,5.5,-40.4]],       // middle pane top band
@@ -18,8 +23,10 @@ const COLLIDERS=[
  [[28.1,4.3,-38.1],[31.9,4.9,-37.1]],       // inner pane top band
  [[28.1,.7,-38.1],[31.9,1.5,-37.1]],        // inner pane bottom band
  [[27.6,5.2,-43.4],[32.4,5.9,-38.6]],       // cutaway top rail
- [[-9.2,21.5,-84.2],[9.2,26.7,-75.6]],      // fuselage hull
- [[-6.2,1.1,-86.0],[-1.2,3.4,-80.2]]        // wing/engine pod
+ [[-1,17.2,-71],[19.5,23,-65]],             // climbing model: fuselage
+ [[-1.8,21.5,-68.6],[3.8,26.6,-67.4]],      // climbing model: fin
+ [[4,17.3,-65],[12.6,20.4,-58.4]],          // climbing model: near wing + engine
+ [[44,.2,-41.3],[48,7.8,-40.6]]             // myth cards
 ];
 function segAABB(p,q,[mn,mx]){
  let t0=0,t1=1;
@@ -37,38 +44,45 @@ function segHitT(p,q,[mn,mx]){let t0=0;
 const occluded=(eye,aim)=>COLLIDERS.some(c=>segAABB(eye,aim,c));
 // Framing vocabulary: open terrain — every eye/aim is a world coordinate.
 const FRAMINGS={
- closeup:[[[4.7,3.0,-3.2],[3.6,2.55,-6.5]],[[2.5,2.9,-3.1],[3.6,2.4,-6.5]],[[3.6,1.9,-3.0],[3.6,2.3,-6.5]],[[5.2,2.4,-3.6],[3.6,2.35,-6.5]]],
+ exterior:[[[26,10.5,41],[1.5,1,2]],[[10,4.6,21],[3.6,2.5,7.6]],[[13,6,26],[3,2.2,6]],[[7,3.8,17],[3.6,2.5,7.6]]],
+ closeup:[[[4.7,3.0,-3.2],[3.6,2.55,-6.5]],[[2.5,2.9,-3.1],[3.6,2.4,-6.5]],[[3.6,1.9,-3.0],[3.6,2.3,-6.5]],[[8.4,3.55,-3.5],[3.6,2.45,-6.55]]],
+ cabin:[[[-2.4,3.75,2.5],[4.4,2.45,-5.5]],[[-1.5,3.7,2.8],[5,2.4,-5.6]],[[10.5,3.8,2.9],[3.6,2.4,-5.6]],[[-4,3.9,2.6],[3,2.6,-5.6]]],
  cutaway:[[[36.4,5.4,-33.6],[30,2.8,-41]],[[23.8,4.6,-34.4],[30,2.9,-41]],[[37.2,3.4,-38.4],[30,2.7,-41.2]],[[35.2,6.6,-31.8],[30,2.5,-41]]],
  hole:[[[30,2.0,-38.6],[30,1.15,-40.4]],[[31.3,1.7,-38.9],[30,1.1,-40.4]],[[28.8,1.6,-39.0],[30,1.15,-40.4]],[[30.3,.6,-38.8],[30,1.2,-40.4]]],
- sky:[[[0,27.6,-67.8],[0,24.6,-78.4]],[[10.4,26.6,-71.8],[2,24.2,-80.4]],[[-8.6,28.2,-69.6],[-2,23.6,-79.2]],[[4.6,25.2,-72.6],[.6,23.8,-80.8]]],
- mist:[[[36.2,4.4,-38.4],[30,2.6,-42.6]],[[24.2,4.0,-38.8],[30,2.7,-42.6]],[[36.8,2.6,-43.0],[30,2.7,-42.4]]]};
+ sky:[[[10,23.6,-55.8],[10,20.6,-66.4]],[[20.4,22.6,-59.8],[12,20.2,-68.4]],[[1.4,24.2,-57.6],[8,19.6,-67.2]],[[14.6,21.2,-60.6],[10.6,19.8,-68.8]]],
+ mist:[[[36.2,4.4,-38.4],[30,2.6,-42.6]],[[24.2,4.0,-38.8],[30,2.7,-42.6]],[[36.8,2.6,-43.0],[30,2.7,-42.4]]],
+ myths:[[[48.4,5.6,-29.4],[46,4.3,-41]],[[43.6,4.8,-29.6],[46,4.0,-41]],[[48,3.4,-29.6],[46,3.8,-41]]]};
 const BOXES={
+ exterior:[[2.6,1.8,7.4],[4.6,3.4,7.9]],
  closeup:[[2.5,1.7,-6.9],[4.7,3.5,-6.2]],
+ cabin:[[2.2,1.8,-6.6],[5.4,3.5,-6.2]],
  cutaway:[[28.4,1.0,-44.4],[31.6,5.0,-37.6]],
  hole:[[29.6,.8,-40.6],[30.4,1.5,-40.2]],
- sky:[[-3.2,22.4,-83.4],[3.2,26.6,-75.8]],
- mist:[[28.4,1.0,-44.4],[31.6,5.0,-40.4]]};
+ sky:[[6.8,18.4,-71.4],[13.2,22.6,-63.8]],
+ mist:[[28.4,1.0,-44.4],[31.6,5.0,-40.4]],
+ myths:[[44.2,.3,-41.2],[47.8,8.6,-40.8]]};
 // Corridor stations between scene areas (open terrain; a missing pair
 // flies the direct line — clearance bends handle any collider grazes).
 const WAYPOINTS={
- 'closeup>cutaway':[[3.6,2.6,-5.2,3.6,2.55,-14],[4.6,2.9,-10.4],[16,3.6,-20.6],[24,4.2,-30.4]],  // dive THROUGH the hero window
- 'cutaway>closeup':[[24,4.4,-27.0,10,3.0,-6.0],[17.5,3.6,-5.0,6,2.7,-6.3]],  // swing round the wall end, eyes on the cabin
+ 'exterior>closeup':[[3.7,2.75,12.5,3.6,2.55,-6.5]],  // in through a +z window, across the aisle, eyes on the hero window
+ 'closeup>cabin':[[1.0,3.5,1.0]],  // ease back over the seats: the whole cabin opens up
+ 'cabin>cutaway':[[3.6,2.6,-5.2,3.6,2.55,-14],[4.4,2.85,-10.4],[16,3.6,-20.6],[24,4.2,-30.4]],  // dive THROUGH the hero window
+ 'closeup>cutaway':[[3.6,2.6,-5.2,3.6,2.55,-14],[4.4,2.85,-10.4],[16,3.6,-20.6],[24,4.2,-30.4]],
+ 'cutaway>closeup':[[22,4.6,-25,27,3.2,-42],[8.5,3.3,-14,9,2.8,-34],[3.75,2.66,-9.6,3.65,2.6,-30],[3.9,2.72,-5.0,3.6,2.55,-14]],  // back out of the cutaway and in through the hero window, eyes outward
  'cutaway>hole':[],
  'hole>cutaway#1':[[37.0,5.5,-40.6,30,1.7,-40.8]],  // orbit round the side, not over the nadir
  'hole>cutaway':[[33.6,3.0,-37.6,30,1.15,-40.4]],  // slide out sideways, eyes on the hole
- 'hole>sky':[[34.5,3.6,-39.0,30,1.15,-40.4],[14,16.0,-59.8,6,30,-64]],  // exit sideways between panes
- 'sky>hole':[[14,15.5,-60.2],[24,9.0,-50.4]],
- 'cutaway>sky':[[26,10.5,-50.4],[10,19.8,-66.4]],
- 'sky>cutaway':[[12,19.0,-64.0],[26,9.0,-49.6]],
+ 'hole>sky':[[34.5,3.6,-39.0,30,1.15,-40.4],[33,10.5,-44,14,22,-60]],  // exit sideways between panes
+ 'sky>hole':[[18,15,-52],[24,9.0,-50.4]],
+ 'cutaway>sky':[[26,10.5,-50.4],[18,17,-54]],
+ 'sky>cutaway':[[18,16,-53],[26,9.0,-49.6]],
  'cutaway>mist':[],
  'mist>hole':[],
  'mist>cutaway':[],
- 'hole>closeup':[[24,4.0,-31.8],[12,2.8,-14.6]],
- 'mist>closeup':[[28,4.4,-34.0],[12,3.0,-14.0]],
- 'sky>closeup':[[14,12.0,-48.0],[10,4.4,-16.0]],
- 'closeup>sky':[[12,6.5,-18.0],[18,16.5,-52.0]]};
+ 'mist>myths':[[40,5.2,-33.5]],
+ 'myths>cutaway':[[40.5,5.6,-31.2]]};
 function corners([mn,mx]){return[[mn[0],mn[1],mn[2]],[mx[0],mn[1],mn[2]],[mn[0],mx[1],mn[2]],[mx[0],mx[1],mn[2]],[mn[0],mn[1],mx[2]],[mx[0],mn[1],mx[2]],[mn[0],mx[1],mx[2]],[mx[0],mx[1],mx[2]]].map(a=>new T.Vector3(...a));}
-function fit(origin,aim,focus,maxScale=2.6){const camera=new T.PerspectiveCamera(42,9/16,.3,260),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
+function fit(origin,aim,focus,maxScale=2.6){const camera=new T.PerspectiveCamera(42,9/16,.3,1600),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
  const bmin0=focus.reduce((a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.min(a[2],c[2])],[1e9,1e9,1e9]);
  const bmax0=focus.reduce((a,c)=>[Math.max(a[0],c[0]),Math.max(a[1],c[1]),Math.max(a[2],c[2])],[-1e9,-1e9,-1e9]);
  const inside0=q=>q[0]>bmin0[0]-1&&q[0]<bmax0[0]+1&&q[1]>bmin0[1]-1&&q[1]<bmax0[1]+1&&q[2]>bmin0[2]-1&&q[2]<bmax0[2]+1;
@@ -80,7 +94,8 @@ function fit(origin,aim,focus,maxScale=2.6){const camera=new T.PerspectiveCamera
  const inside=q=>q[0]>bmin[0]-1&&q[0]<bmax[0]+1&&q[1]>bmin[1]-1&&q[1]<bmax[1]+1&&q[2]>bmin[2]-1&&q[2]<bmax[2]+1;
  while(inside(p.toArray())&&scale<maxScale){scale*=1.05;p=pos(scale);}
  return{eye:p.toArray(),aim:[...aim]};}
-const ACCENTS={bleeds:'rise',red:'reveal',fans:'truck',punch:'punch',water:'push',brine:'push',salty:'reveal',radar:'truck',clear:'reveal',iron:'punch',rusts:'punch',seconds:'push',nanospheres:'reveal',pulses:'rise',sagged:'reveal',microbes:'reveal',sulfur:'arc',wound:'push',message:'pull',rusty:'reveal',algae:'truck',millimeters:'reveal',seawater:'reveal'};
+const ACCENTS={hole:'push',mistake:'punch',aircraft:'pull',tiny:'punch',climbs:'rise',crack:'punch',important:'pull'};
+const accent=w=>ACCENTS[String(w||'').toLowerCase().replace(/[^a-z-]/g,'')];
 function hermite3(a,b,ta,tb,dt,u){const u2=u*u,u3=u2*u,h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=3*u2-2*u3,h11=u3-u2;
  return[a[0]+(b[0]-a[0])*h01+dt*(ta[0]*h10+tb[0]*h11),
         a[1]+(b[1]-a[1])*h01+dt*(ta[1]*h10+tb[1]*h11),
@@ -126,7 +141,7 @@ export function compileDirection(shots){
    let[eye,aim]=FRAMINGS[run.scene][shot.variant%FRAMINGS[run.scene].length];
    const focus=BOXES[run.scene].map(c=>[...c]);
    const k=Math.max(.55,Math.min(1.1,shot.end-shot.start));
-   let start,end,move=ACCENTS[shot.trigger]||'push';
+   let start,end,move=accent(shot.trigger)||'push';
    const isArrival=tr&&shot===tr.arrivalRun.shots.at(-1);
    if(si===0){
     if(tr&&tr.flyby&&isArrival){start={eye:[...tr.flybyEye],aim:[...tr.flybyAim]};}
@@ -136,7 +151,7 @@ export function compileDirection(shots){
     const dir=raw.clone().sub(target),dist=dir.length();
     raw.addScaledVector(dir.normalize(),-dist*.09*k);
     end=fit(raw.toArray(),start.aim,BOXES[run.scene].map(c=>[...c]),1.8);
-    move=tr&&tr.flyby?'hold':(ACCENTS[shot.trigger]||'push');
+    move=tr&&tr.flyby?'hold':(accent(shot.trigger)||'push');
    }else{
     start={eye:[...prev.camera.end.eye],aim:[...prev.camera.end.aim]};
     const target=new T.Vector3(...start.aim),raw=new T.Vector3(...start.eye);
@@ -171,7 +186,7 @@ export function compileDirection(shots){
    }
    // Main-valley drift ends stay off the walls (dioramas live outside).
    {const e2=end.eye;
-    if(e2[1]<14&&e2[2]>-70){end={eye:[Math.max(-52,Math.min(52,e2[0])),e2[1],Math.max(-70,Math.min(30,e2[2]))],aim:[...end.aim]};}}
+    if(e2[1]<14&&e2[2]>-70){end={eye:[Math.max(-52,Math.min(52,e2[0])),e2[1],Math.max(-70,Math.min(60,e2[2]))],aim:[...end.aim]};}}
    shot.camera={start,end,move,swaySeed:(run.id*13+si*7)%17};
   });
  });
