@@ -1,24 +1,21 @@
-# Editorial notes — six-page conference version
+# Editorial notes — restored base figures and tables
 
-The authoritative paper is `main.tex`. It adapts the user-supplied draft to a
-concise IEEE conference style informed by the attached examples. It has seven
-numbered sections, five component, motor, wiring, setup and troubleshooting
-tables, five supplied photos or screenshots, and exactly 12 references. IEEE
-references are numbered in citation order; the references heading is unnumbered.
+`main.tex` uses all four supplied base figures unchanged, and retains all eight
+base table layouts: specifications, motor positions, wiring, movement, modes,
+setup, outcomes and problems. The specifications table reflects the user's
+30-A ESC rating, 3-kg payload rating and zone-dependent flight height. The
+block-diagram image still says 35 A because the user asked to keep the image
+unchanged; its caption explicitly gives the superseding 30-A specification.
 
-The supplied specifications are four 30-A ESCs, ArduCopter V4.7.1, a 3-kg
-payload rating and flight height according to the applicable zone. Lighter
-payload can improve thrust margin; it alone does not guarantee safe flight.
-The table uses the standard ArduPilot Quad-X motor positions and rotations.
-Check all outputs and directions with propellers removed.
+The motor diagram and table follow the standard ArduPilot Quad-X mapping.
+The outcomes and troubleshooting tables reproduce the base account; nearby
+text clarifies that AUX outputs may be supported when correctly configured,
+satellite count alone does not determine readiness, and the ESC procedure and
+reported outcomes are specific to the setup. Test motors and radio failsafes
+with propellers removed. A lighter payload can improve thrust-to-weight
+margin but does not alone guarantee safe flight.
 
-The presentation describes the flight sequence qualitatively; actual flight
-logs and measurements are required for numerical performance claims. Menu
-settings and screenshots are not by themselves evidence of failsafe operation.
-Confirm author details and permission for the supplied images. Do not reuse
-figures from the attached papers without appropriate permission.
-
-The PDF preview is six pages with a legacy compiler and substituted fonts.
-Compile the source with Overleaf pdfLaTeX and inspect the final page count,
-column balance, figure readability and target conference requirements. Adjust
-`\IEEEtriggeratref{3}` if the reference columns need rebalancing.
+The paper contains 12 references in citation order. Confirm author details and
+permission to publish the supplied images. The six-page PDF is a preview with
+substitute fonts; compile on Overleaf and check final layout and page count.
+The manual break and reference-column trigger may be adjusted after compilation.
