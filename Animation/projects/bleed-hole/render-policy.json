@@ -1,10 +1,10 @@
 {
-  "pictureRevision": 2,
+  "pictureRevision": 3,
   "approvedRevision": 1,
   "mode": "preview-only",
   "blocks": [
     {
-      "reason": "New film, revision 1: airplane bleed-hole explainer (cabin + exploded window cutaway + cruising fuselage in one connected world, continuous welded camera, fast-paced word-triggered cuts). Render authorization is per film: the user must explicitly request the 2K render for this project before encoding is allowed. Live preview and frame QA are unrestricted.",
+      "reason": "Revision 3 = R08b calm camera + R06 visuals + procedural sound design (SFX). A 2K render was requested and then explicitly cancelled by the user (\"dont render\"). Render authorization is per film: the user must explicitly request the 2K render again before encoding is allowed. Live preview and frame QA are unrestricted.",
       "until": "explicit user request for this film"
     }
   ]

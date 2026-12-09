@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R08b)
+# The Tiny Hole — airplane window bleed hole (R09)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,64 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R09 — sound design: relevant SFX under the narration (2026-11-22)
+
+The user approved the R08b camera ("this camera direction is very good") and asked for one last
+enhancement. The picture is unchanged; this round adds a procedural **sound design layer**.
+After a brief 2K render request, the user cancelled it ("add relevant sfx … dont render").
+Only a 1 s timing test had finished; it was deleted, and `render-policy.json` is **back to
+preview-only** (picture revision 3, approved revision 1). `tests/film.mjs` now pins revision 3.
+
+### Pipeline
+- `tools/sfx-cues.mjs` → `sfx-cues.json`: cues taken from the real picture. These are the camera's 10 flights
+  (start, duration, path length) from `direction.js`, the 11 location runs, the myth X stamp landings
+  (`MYTH_AT` + 0.12 s) and the hole reveal words.
+- `tools/add-sfx.py` (numpy, seed 11, 48 kHz mono) is **idempotent**. It always rebuilds from the
+  untouched voice master `assets/narration-vo.flac` (byte-identical to the previous master).
+  It writes `assets/narration-master.flac` (hash in `narration.json`), the preview `assets/narration.mp3`
+  and `SFX02.json` (per-event levels). It also scales the bus so the mix never exceeds .95, and normalizes
+  the master with loudnorm I=-16, TP=-1.5, LRA=9 (measured −16.1 LUFS).
+
+### What you hear (30 events)
+- **Ambience bed per location**, crossfaded through each flight's middle, ducked up to about 5 dB under speech,
+  sitting about 31 dB under the speech level:
+  - airflow outside (exterior, sky);
+  - muffled cabin hum with a faint engine drone (cabin, close-ups);
+  - soft studio air (cutaway, hole, mist, myths).
+- **Flight whooshes**: one per camera flight, following the flight's min-jerk speed curve,
+  louder for faster flights.
+- **Myth stamps**: a low thud as each red X lands. **Hole reveal chimes** on "tiny" and "smallest".
+- **Narration-matched cues**:
+
+  | Cue | Effect |
+  |---|---|
+  | Opening, and "job" at the end | airline cabin chime bookends |
+  | "mistake" | glass taps |
+  | "smartest" | sparkle |
+  | "fresh air" | vent puff that cuts off ("not there to let fresh air inside") |
+  | "multiple layers" | three pane clicks |
+  | "huge pressure" | deep pressure swell |
+  | "thin air" | thin whistle |
+  | "bleed hole" | fine hiss |
+  | "climbs higher" | engine spool-up |
+  | "much thinner" | thinning wind |
+  | "equalize" | release hiss as two tones slide together |
+  | "moisture" | droplets |
+  | "fogging" | breath on glass |
+  | "plain sight" | shimmer |
+
+- Effect peaks sit 12–26 dB below the speech peak. The effect bus fades over the last 0.45 s, so the
+  closing chime is not cut by the last frame.
+
+### QA
+- Spectrograms of VO vs mix were checked: speech stays dominant, cues sit where expected, the gaps now
+  carry ambience.
+- Film suite PASS (`failed: []`, after one retry of the known playback flake).
+  Picture metrics are unchanged (within .0290, transfer .2428).
+- Cache bust `bleed-r14` → `bleed-r15` (the preview loads `narration.mp3?build=bleed-r15`).
+- These are synthesized, illustrative effects, not recordings of a real aircraft. A human listening
+  pass is still recommended.
 
 ## R08b — fewer, slower reframes: one held framing per group of shots (2026-11-22)
 

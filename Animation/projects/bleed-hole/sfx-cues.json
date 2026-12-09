@@ -1,0 +1,151 @@
+{
+ "duration": 72.3634375,
+ "flights": [
+  {
+   "pair": "exterior>closeup",
+   "t0": 3.776,
+   "t1": 4.874,
+   "D": 1.099,
+   "pathLength": 19.26,
+   "turn": 0.283
+  },
+  {
+   "pair": "closeup>cabin",
+   "t0": 9.28,
+   "t1": 10.28,
+   "D": 1,
+   "pathLength": 7.82,
+   "turn": 0.913
+  },
+  {
+   "pair": "cabin>cutaway",
+   "t0": 13.83,
+   "t1": 16.23,
+   "D": 2.4,
+   "pathLength": 54.29,
+   "turn": 1.27
+  },
+  {
+   "pair": "cutaway>hole",
+   "t0": 27.694,
+   "t1": 28.86,
+   "D": 1.166,
+   "pathLength": 12.92,
+   "turn": 0.343
+  },
+  {
+   "pair": "hole>sky",
+   "t0": 34.83,
+   "t1": 37.095,
+   "D": 2.266,
+   "pathLength": 40.55,
+   "turn": 0.888
+  },
+  {
+   "pair": "sky>cutaway",
+   "t0": 42.253,
+   "t1": 44.653,
+   "D": 2.4,
+   "pathLength": 60.58,
+   "turn": 0.694
+  },
+  {
+   "pair": "cutaway>mist",
+   "t0": 49.977,
+   "t1": 50.977,
+   "D": 1,
+   "pathLength": 12.86,
+   "turn": 0.192
+  },
+  {
+   "pair": "mist>myths",
+   "t0": 56.555,
+   "t1": 57.706,
+   "D": 1.151,
+   "pathLength": 19.74,
+   "turn": 0.113
+  },
+  {
+   "pair": "myths>cutaway",
+   "t0": 61.232,
+   "t1": 61.78,
+   "D": 0.548,
+   "pathLength": 10.74,
+   "turn": 0.5
+  },
+  {
+   "pair": "cutaway>closeup",
+   "t0": 62.28,
+   "t1": 63.595,
+   "D": 1.315,
+   "pathLength": 50.58,
+   "turn": 0.459
+  }
+ ],
+ "runs": [
+  {
+   "scene": "exterior",
+   "start": 0,
+   "end": 4.16
+  },
+  {
+   "scene": "closeup",
+   "start": 4.16,
+   "end": 9.63
+  },
+  {
+   "scene": "cabin",
+   "start": 9.63,
+   "end": 14.67
+  },
+  {
+   "scene": "cutaway",
+   "start": 14.67,
+   "end": 28.102
+  },
+  {
+   "scene": "hole",
+   "start": 28.102,
+   "end": 35.623
+  },
+  {
+   "scene": "sky",
+   "start": 35.623,
+   "end": 42.613
+  },
+  {
+   "scene": "cutaway",
+   "start": 42.613,
+   "end": 50.328
+  },
+  {
+   "scene": "mist",
+   "start": 50.328,
+   "end": 56.958
+  },
+  {
+   "scene": "myths",
+   "start": 56.958,
+   "end": 61.697
+  },
+  {
+   "scene": "cutaway",
+   "start": 61.697,
+   "end": 62.438
+  },
+  {
+   "scene": "closeup",
+   "start": 62.438,
+   "end": 72.363
+  }
+ ],
+ "stamps": [
+  58.4,
+  59.41,
+  60.71
+ ],
+ "reveals": [
+  29.022,
+  68.966
+ ]
+}
