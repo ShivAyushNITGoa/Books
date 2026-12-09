@@ -7,8 +7,28 @@ so the panes don't fog). Same architecture as blood-falls / jet-thrust: one
 persistent connected 3D world, one continuous welded camera journey, word-
 triggered beats, captions burned in by the picture layer.
 
-Status: **preview-only** (`render-policy.json` pictureRevision 4). No encode
-or upload has been authorized.
+Status: **rendered** — revision 4 delivered as `Animation/output/bleed-hole/bleed-hole-2k.mp4`
+(1440×2560, 24 fps; gitignored). `render-policy.json` was re-locked to preview-only after delivery.
+
+## Render — 2K delivery of revision 4 (2026-11-22)
+
+User: "render the video at 2K and continuously monitor until it finishes. open rendered preview".
+For the render, `render-policy.json` was set to approvedRevision 4 and mode `authorized-full-2k`. After delivery the gate was
+**re-locked** to `preview-only`, and the render is recorded under `delivered` (with its authorization), so `tests/film.mjs` still
+checks that encoding stays blocked without a new request.
+
+- `node tools/render.mjs --approved` rendered 1737 native 1440×2560 frames in 120-frame checkpoints. It took
+  4 h 20 min under headless SwiftShader. The exterior whips and the depth-of-field close-ups were the slowest
+  frames, at about 14 s each.
+- `bleed-hole-2k.mp4` facts:
+  - 72.38 s; H.264 High, yuv420p, crf 18, ~4.97 Mb/s;
+  - AAC 48 kHz from the lossless SFX03 master, I −16.1 LUFS;
+  - 46.8 MB, sha256 `4840abec…c60f`;
+  - source sha `c16efff2…14d4`.
+- QA:
+  - pixel probes on all 1737 native frames (0 blank) and a full-file decode;
+  - visual QA on 12 frames decoded from the MP4 across every location: correct scene, framing, captions and cues.
+- The status is recorded in `Animation/output/bleed-hole/render-status.json` (state `complete`) and `bleed-hole-2k.json`.
 
 ## R11 — relevant SFX only, at measured levels (2026-11-22)
 

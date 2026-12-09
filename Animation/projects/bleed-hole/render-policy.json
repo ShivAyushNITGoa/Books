@@ -1,11 +1,23 @@
 {
   "pictureRevision": 4,
-  "approvedRevision": 1,
+  "approvedRevision": 4,
   "mode": "preview-only",
   "blocks": [
     {
-      "reason": "Revision 4 = R08b calm camera + R06 visuals + R09 procedural SFX + R10 glitch/flicker fixes (cue/caption fades, faded scene overlays, continuous motion blur, z-fight fixes). A 2K render was requested and then explicitly cancelled by the user (\"dont render\"). Render authorization is per film: the user must explicitly request the 2K render again before encoding is allowed. Live preview and frame QA are unrestricted.",
+      "reason": "Revision 4 was rendered at 2K on explicit user request and delivered (see `delivered`). The gate is re-locked after delivery: any further encode needs a new explicit render request.",
       "until": "explicit user request for this film"
     }
-  ]
+  ],
+  "delivered": {
+    "revision": 4,
+    "file": "output/bleed-hole/bleed-hole-2k.mp4",
+    "sha256": "4840abec6c85f758d3a71ead6a592b1fff3dc0414b515d6316b80cd70432c60f",
+    "sourceSha256": "c16efff248e6e680f1f0029bbe07822379a68abec32e36dd5fdef31534df14d4",
+    "authorization": {
+      "revision": 4,
+      "date": "2026-11-22",
+      "request": "render the video at 2K and continuously monitor until it finishes. open rendered preview",
+      "scope": "one full 1440x2560 / 24 fps delivery of revision 4 (R10 picture + R11 SFX03 mix)"
+    }
+  }
 }
