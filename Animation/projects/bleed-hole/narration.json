@@ -9,7 +9,7 @@
   "duration": 72.3634375,
   "audio": "assets/narration.mp3",
   "losslessMix": "assets/narration-master.flac",
-  "losslessMasterSha256": "fa78e3c5c393b2f1af7a0de4074f3ecf1eaede0a30de143f1bc4a197c95fa90c",
+  "losslessMasterSha256": "92bef1d61a689c4c463fa5b4921c93c9640b2ce427d7c6c05902ff3a8d74fe27",
   "takes": [
     {
       "file": "assets/voice/01-mystery.wav",
@@ -3967,7 +3967,7 @@
   ],
   "voMix": "assets/narration-vo.flac",
   "sfx": {
-    "method": "Procedural sound design (tools/add-sfx.py, seed 11, 48 kHz mono): ducked location ambience beds, flight whooshes, myth stamps, reveal chimes and narration-matched cues (SFX02); bus auto-scaled, master loudnorm I=-16 TP=-1.5. Voice takes byte-unchanged.",
-    "summary": "SFX02.json"
+    "method": "Procedural sound design (tools/add-sfx.py, seed 11, 48 kHz mono): only on-screen/narrated sources (SFX03): ducked wind/cabin ambience, cabin chime bookends, myth stamps and 8 narration-matched effects, each auto-levelled re speech RMS; bus auto-scaled, master loudnorm I=-16 TP=-1.5. Voice takes byte-unchanged.",
+    "summary": "SFX03.json"
   }
 }

@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R10)
+# The Tiny Hole — airplane window bleed hole (R11)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,43 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 4). No encode
 or upload has been authorized.
+
+## R11 — relevant SFX only, at measured levels (2026-11-22)
+
+User: "use only relevent sfx with required volume". The picture and camera are unchanged.
+`tools/add-sfx.py` now writes **SFX03** (`SFX03.json`). `SFX02.json` was removed. Cache bust `bleed-r17`.
+The voice track `assets/narration-vo.flac` is byte-identical.
+
+**Rule:** a sound stays only if it belongs to something on screen or to something the narration
+describes. 30 events → **12**.
+
+| t (s) | sound | level re speech RMS | margin under voice |
+|---|---|---|---|
+| 0.05 | airline cabin chime (opening) | −11 dB | 13.6 dB |
+| 13.32 | vent airflow, cut off — "fresh air" | −20 | 19.9 |
+| 20.08 | pane clicks — "multiple layers" | −15 | 16.4 |
+| 23.76 | pressure swell — "huge pressure" | −12 | 12.8 |
+| 31.59 | bleed-hole hiss — "bleed hole" | −18 | 20.8 |
+| 35.98 | engine spool — "climbs higher" | −13 | 15.7 |
+| 44.58 | release hiss — "equalize" (tones removed) | −20 | 21.9 |
+| 53.15 | droplets — "moisture" | −15 | 16.5 |
+| 58.40 / 59.41 / 60.70 | thud as each red X stamps on a myth card | −10 | 8.8–11.2 |
+| 71.29 | cabin chime (closing, on "job") | −13 | 11.3 |
+
+- **Removed** as decorative or redundant:
+  - the 10 camera-flight whooshes (camera moves are not sound sources; the wind↔cabin beds already crossfade
+    through each flight);
+  - both reveal chimes, glass taps, the sparkle, the thin whistle, the thinning wind and the breath fog;
+  - the shimmer, the equalizing tones and the abstract "studio" bed.
+- **Ambience:** outside wind (exterior −25, sky −24) and cabin hum (cabin −27, close-up −29). The window
+  cutaways are inside the cabin, so they get the same hum much lower (−34/−35). The bed sits −32.6 dB under
+  speech (was −30.6) and is still ducked under speech.
+- **Volume:** `place()` auto-levels every event so its loudest 300 ms window hits a target re the measured
+  speech RMS. Peaks are capped at −6 dB re the speech peak. Impacts and chimes sit −10 to −13 dB; air and
+  hiss sounds −18 to −20 dB, because bright noise reads louder. Every effect stays at least 8.8 dB under the
+  voice it overlaps (`marginUnderVoiceDb` in `SFX03.json`).
+- **Master:** loudnorm I −16.1 LUFS, LRA 2.0, bus scale 0.8765, sha `92bef1d6…` (in `narration.json`).
+  `tests/film.mjs` passed.
 
 ## R10 — glitch & flicker pass (2026-11-22)
 

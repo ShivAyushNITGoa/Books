@@ -1,0 +1,122 @@
+{
+  "voiceMix": "assets/narration-vo.flac",
+  "master": "assets/narration-master.flac",
+  "masterSha256": "92bef1d61a689c4c463fa5b4921c93c9640b2ce427d7c6c05902ff3a8d74fe27",
+  "cueSheet": "sfx-cues.json",
+  "speechRmsDbFS": -15.2,
+  "bedUnderSpeechDb": -32.6,
+  "busScale": 0.8765,
+  "loudnorm": "I=-16:TP=-1.5:LRA=9",
+  "eventCount": 12,
+  "events": [
+    {
+      "kind": "stamp: red X on a myth card",
+      "time": 58.395,
+      "duration": 0.45,
+      "targetReSpeechDb": -10,
+      "levelReSpeechDb": -10.0,
+      "marginUnderVoiceDb": 9.3,
+      "peakDbFS": -13.15
+    },
+    {
+      "kind": "stamp: red X on a myth card",
+      "time": 59.405,
+      "duration": 0.45,
+      "targetReSpeechDb": -10,
+      "levelReSpeechDb": -10.0,
+      "marginUnderVoiceDb": 8.8,
+      "peakDbFS": -13.33
+    },
+    {
+      "kind": "stamp: red X on a myth card",
+      "time": 60.705,
+      "duration": 0.45,
+      "targetReSpeechDb": -10,
+      "levelReSpeechDb": -10.0,
+      "marginUnderVoiceDb": 11.2,
+      "peakDbFS": -13.43
+    },
+    {
+      "kind": "cabin chime (opening)",
+      "time": 0.05,
+      "duration": 2.32,
+      "targetReSpeechDb": -11,
+      "levelReSpeechDb": -11.0,
+      "marginUnderVoiceDb": 13.6,
+      "peakDbFS": -18.81
+    },
+    {
+      "kind": "vent airflow, cut off: \"fresh air\"",
+      "time": 13.32,
+      "duration": 0.85,
+      "targetReSpeechDb": -20,
+      "levelReSpeechDb": -20.0,
+      "marginUnderVoiceDb": 19.9,
+      "peakDbFS": -23.16
+    },
+    {
+      "kind": "pane clicks: \"multiple layers\"",
+      "time": 20.082,
+      "duration": 0.52,
+      "targetReSpeechDb": -15,
+      "levelReSpeechDb": -15.0,
+      "marginUnderVoiceDb": 16.4,
+      "peakDbFS": -13.02
+    },
+    {
+      "kind": "pressure swell: \"huge pressure\"",
+      "time": 23.762,
+      "duration": 1.6,
+      "targetReSpeechDb": -12,
+      "levelReSpeechDb": -12.0,
+      "marginUnderVoiceDb": 12.8,
+      "peakDbFS": -17.96
+    },
+    {
+      "kind": "bleed-hole hiss: \"bleed hole\"",
+      "time": 31.593,
+      "duration": 1.25,
+      "targetReSpeechDb": -18,
+      "levelReSpeechDb": -18.0,
+      "marginUnderVoiceDb": 20.8,
+      "peakDbFS": -19.19
+    },
+    {
+      "kind": "engine spool: \"climbs higher\"",
+      "time": 35.983,
+      "duration": 2.6,
+      "targetReSpeechDb": -13,
+      "levelReSpeechDb": -13.0,
+      "marginUnderVoiceDb": 15.7,
+      "peakDbFS": -19.57
+    },
+    {
+      "kind": "release hiss: \"equalize\"",
+      "time": 44.583,
+      "duration": 1.1,
+      "targetReSpeechDb": -20,
+      "levelReSpeechDb": -20.0,
+      "marginUnderVoiceDb": 21.9,
+      "peakDbFS": -23.44
+    },
+    {
+      "kind": "droplets: \"moisture\"",
+      "time": 53.148,
+      "duration": 0.8,
+      "targetReSpeechDb": -15,
+      "levelReSpeechDb": -15.0,
+      "marginUnderVoiceDb": 16.5,
+      "peakDbFS": -18.71
+    },
+    {
+      "kind": "cabin chime (closing, on \"job\")",
+      "time": 71.286,
+      "duration": 2.32,
+      "targetReSpeechDb": -13,
+      "levelReSpeechDb": -13.0,
+      "marginUnderVoiceDb": 11.3,
+      "peakDbFS": -20.81
+    }
+  ],
+  "limits": "Synthesized illustrative sound design (filtered noise, sines), not recordings of a real aircraft. Levels measured; not a substitute for a human mixing review."
+}

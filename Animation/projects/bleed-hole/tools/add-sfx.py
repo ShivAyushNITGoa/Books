@@ -5,17 +5,21 @@ assets/narration-vo.flac (created from the current master on the first run).
 Every run rebuilds from it, so the script is idempotent. assets/narration-master.flac
 becomes the mixed master (VO + sound design), and narration.json records its hash.
 
-Cues come from the real picture (tools/sfx-cues.mjs -> sfx-cues.json):
-  * an ambience bed per location (airflow outside, a muffled cabin hum inside,
-    a soft studio air for the diagram/cutaway spaces), crossfaded through each
-    camera flight and ducked under speech;
-  * a soft whoosh for every camera flight, shaped to the flight's own timing
-    and scaled by its speed;
-  * a low thud as each red X stamps onto a myth card;
-  * a light two-note chime when the tiny hole is revealed ("tiny", "smallest");
-  * SFX02: effects that illustrate the spoken words (cabin chime bookends, glass
-    taps, vent puff, pane clicks, pressure swell, bleed hiss, engine spool,
-    thinning wind, equalizing tones, droplets, breath fog, shimmer).
+SFX03 (R11, user: "use only relevant sfx with required volume"): a sound is kept
+only if it belongs to something on screen or something the narration describes.
+  * ambience: outside airflow (exterior/sky) and a muffled cabin hum inside; the
+    window cutaways sit inside the cabin, so they get the same hum, much lower.
+    Crossfaded through each camera flight and ducked under speech;
+  * the airline cabin chime as bookends (opening, and on "job");
+  * vent airflow on "fresh air", pane clicks on "multiple layers", a pressure
+    swell on "huge pressure", the bleed-hole hiss, an engine spool on "climbs
+    higher", a release hiss on "equalize", droplets on "moisture", and a thud as
+    each red X stamps onto a myth card.
+  Removed as decorative or redundant: flight whooshes, reveal chimes, glass taps,
+  sparkle, thin whistle, thinning wind, equalizing tones, breath fog, shimmer and
+  the abstract studio bed.
+Volume: every event is auto-levelled to a target loudness re the measured speech
+RMS (loudest 300 ms window), so each effect is audible but sits under the voice.
 Everything is synthesized deterministically (seed 11, 48 kHz mono). Levels are
 set relative to the measured speech level, the effect bus is scaled so the mix
 never clips, and the master is loudness-normalized like the house films
@@ -98,10 +102,9 @@ hum_noise = band(shaped_noise(N, 1.8), 40, 420)
 drone = .35 * np.sin(2 * np.pi * 115 * t) + .18 * np.sin(2 * np.pi * 230.6 * t) + .08 * np.sin(2 * np.pi * 347 * t)
 cabin = hum_noise + drone * (1 + .1 * np.sin(2 * np.pi * .5 * t))
 cabin /= np.sqrt(np.mean(cabin ** 2))
-studio = band(shaped_noise(N, 1.2), 90, 900)
-BED = {'exterior': ('wind', -24), 'sky': ('wind', -23), 'cabin': ('cabin', -25), 'closeup': ('cabin', -27),
-       'cutaway': ('studio', -31), 'hole': ('studio', -31), 'mist': ('studio', -30), 'myths': ('studio', -31)}
-beds = {'wind': wind, 'cabin': cabin, 'studio': studio}
+BED = {'exterior': ('wind', -25), 'sky': ('wind', -24), 'cabin': ('cabin', -27), 'closeup': ('cabin', -29),
+       'cutaway': ('cabin', -35), 'hole': ('cabin', -35), 'mist': ('cabin', -34), 'myths': ('cabin', -35)}
+beds = {'wind': wind, 'cabin': cabin}
 weights = {k: np.zeros(N) for k in beds}
 flights = cues['flights']
 runs = cues['runs']
@@ -123,34 +126,31 @@ fx = np.zeros(N)
 events = []
 
 
-def place(sig, at, gain, kind):
+def loud300(x):
+    w = int(.3 * SR)
+    if len(x) <= w:
+        return float(np.sqrt(np.mean(x ** 2)))
+    c = np.cumsum(np.concatenate([[0], x ** 2]))
+    return float(np.sqrt(((c[w:] - c[:-w]) / w).max()))
+
+
+def place(sig, at, target_db, kind):
+    """Level `sig` so its loudest 300 ms sits `target_db` re speech RMS (peak-capped at -6 dB re speech peak)."""
+    gain = min(speech_rms * db(target_db) / (loud300(sig) + 1e-12), speech_peak * db(-6) / (np.abs(sig).max() + 1e-12))
     i0 = int(round(at * SR))
     j0, j1 = max(0, -i0), min(len(sig), N - i0)
     if j1 <= j0:
         return
     fx[i0 + j0:i0 + j1] += gain * sig[j0:j1]
-    events.append(dict(kind=kind, time=round(at, 3), duration=round(len(sig) / SR, 3),
+    seg = voice[max(0, i0):max(0, i0) + len(sig)]
+    vo = loud300(seg) if len(seg) else 0
+    events.append(dict(kind=kind, time=round(at, 3), duration=round(len(sig) / SR, 3), targetReSpeechDb=target_db,
+                       levelReSpeechDb=round(20 * np.log10(loud300(gain * sig) / speech_rms + 1e-12), 1),
+                       marginUnderVoiceDb=(round(20 * np.log10(vo / (loud300(gain * sig) + 1e-12)), 1) if vo > speech_rms * db(-20) else None),
                        peakDbFS=round(20 * np.log10(np.abs(gain * sig).max() + 1e-12), 2)))
 
 
-speeds = [f['pathLength'] / f['D'] for f in flights]
-vmax = max(speeds)
-for f, v in zip(flights, speeds):
-    # whoosh: band-limited noise whose brightness and level swell to the flight's
-    # fastest point (min-jerk peak at the middle) and fall away on landing
-    pre, post = .25, .45
-    dur = f['D'] + pre + post
-    c = int(dur * SR)
-    u = np.clip((np.arange(c) / SR - pre) / f['D'], 0, 1)
-    speed = 30 * u ** 2 * (1 - u) ** 2 / 1.875           # min-jerk speed profile, peak 1
-    alpha = (.02 + .22 * speed) * 48000 / SR
-    sig = onepole(rng.standard_normal(c), alpha)
-    sig -= onepole(sig, .004)                           # remove rumble
-    env = np.clip(speed, 0, 1) ** .8 * smoothstep(np.arange(c) / (.12 * SR)) * smoothstep((c - np.arange(c)) / (.25 * SR))
-    sig = sig * env
-    sig /= np.abs(sig).max() + 1e-12
-    gain = speech_peak * db(-15) * (.55 + .45 * v / vmax)
-    place(sig, f['t0'] - pre, gain, 'whoosh ' + f['pair'])
+# SFX03: no flight whooshes (camera moves are not sound sources; the beds crossfade through each flight)
 
 for at in cues['stamps']:
     c = int(.45 * SR)
@@ -161,18 +161,9 @@ for at in cues['stamps']:
     sig = body + .35 * click / (np.abs(click).max() + 1e-12)
     sig *= smoothstep(k / .003)
     sig /= np.abs(sig).max()
-    place(sig, at - .005, speech_peak * db(-11), 'stamp')
+    place(sig, at - .005, -10, 'stamp: red X on a myth card')
 
-for at in cues['reveals']:
-    c = int(1.8 * SR)
-    k = np.arange(c) / SR
-    note = lambda f0, d0: (np.sin(2 * np.pi * f0 * k) + .25 * np.sin(2 * np.pi * 2 * f0 * k)) * np.exp(-k / d0)
-    second = np.zeros(c)
-    o = int(.11 * SR)
-    second[o:] = note(1568, .55)[:c - o]
-    sig = (note(1046.5, .6) + .8 * second) * smoothstep(k / .006)
-    sig /= np.abs(sig).max()
-    place(sig, at - .04, speech_peak * db(-19), 'reveal chime')
+# SFX03: no reveal chimes (decorative; the closing cabin chime already marks the end)
 
 # ---- narration-matched cues (SFX02: effects that illustrate the spoken words) ----
 import re
@@ -210,13 +201,6 @@ def ding():    # airline cabin chime (bing-bong)
     return seq([(0, tone(659.3, 1.6, .55, ((1, 1), (2, .12), (4, .03)), .004), 1), (.42, tone(523.3, 1.9, .65, ((1, 1), (2, .12), (4, .03)), .004), .95)])
 
 
-def glass_taps():
-    tap = lambda f: tone(f, .25, .035, ((1, 1), (2.76, .5), (5.4, .25)), .001)
-    return seq([(0, tap(2350), 1), (.16, tap(2480), .8)])
-
-
-def twinkle():
-    return seq([(i * .085, tone(f, .7, .22, ((1, 1), (2, .25)), .003), 1 - .15 * i) for i, f in enumerate((1318.5, 1760, 2349.3))])
 
 
 def vent_puff():   # a vent opens, then is cut off ("it's not there to let fresh air inside")
@@ -236,11 +220,6 @@ def pressure_swell():
     return x / np.abs(x).max()
 
 
-def thin_whistle():
-    c = int(1.3 * SR); k = np.arange(c) / SR
-    x = hissy(1.3, 2800, 4200, .25, .45) * .7 + .3 * np.sin(2 * np.pi * np.cumsum(3100 + 250 * np.sin(2 * np.pi * .9 * k)) / SR) * smoothstep(k / .3) * smoothstep((1.3 - k) / .5)
-    return x / np.abs(x).max()
-
 
 def bleed_hiss():
     return hissy(1.25, 3500, 9000, .06, .5, flutter=.25)
@@ -254,17 +233,9 @@ def spool_up():
     return x / np.abs(x).max()
 
 
-def thinning():
-    c = int(1.4 * SR); k = np.arange(c) / SR
-    sig = onepole(rng.standard_normal(c), .2 - .17 * smoothstep(k / 1.4))
-    sig -= onepole(sig, .004)
-    sig *= smoothstep(k / .15) * smoothstep((1.4 - k) / .7)
-    return sig / np.abs(sig).max()
 
-
-def equalize():   # a soft release hiss while two tones slide to meet
-    t1 = tone(620, 1.4, .9, ((1, 1),), .08, f1=740); t2 = tone(880, 1.4, .9, ((1, 1),), .08, f1=740)
-    return seq([(0, hissy(1.1, 1500, 6000, .03, .7), .8), (.1, t1, .35), (.1, t2, .35)])
+def equalize():   # a soft release hiss as pressure equalizes through the bleed hole
+    return hissy(1.1, 1500, 6000, .03, .7)
 
 
 def drips():
@@ -272,33 +243,20 @@ def drips():
     return seq([(0, drip(1200), 1), (.28, drip(1500), .8), (.5, drip(1050), .9)])
 
 
-def breath_fog():
-    return hissy(1.2, 250, 2200, .35, .6)
 
-
-def shimmer():
-    return seq([(i * .06, tone(f, 1.0, .35, ((1, 1), (2, .2)), .01), .8) for i, f in enumerate((1046.5, 1318.5, 1568, 2093))])
-
-
-CUES = [  # (time, builder, level re speech peak dB, label)
-    (.05, ding, -17, 'cabin chime (opening)'),
-    (word(1, 'mistake') - .1, glass_taps, -21, 'glass taps: "mistake"'),
-    (word(2, 'smartest'), twinkle, -23, 'sparkle: "smartest"'),
-    (word(3, 'fresh'), vent_puff, -22, 'vent puff, cut off: "fresh air"'),
-    (word(6, 'multiple'), layer_clicks, -19, 'pane clicks: "multiple layers"'),
-    (word(7, 'pressure') - .2, pressure_swell, -16, 'pressure swell: "huge pressure"'),
-    (word(7, 'thin'), thin_whistle, -24, 'thin whistle: "thin air"'),
-    (word(9, 'bleed'), bleed_hiss, -23, 'bleed hiss: "bleed hole"'),
-    (word(10, 'climbs') - .3, spool_up, -18, 'engine spool: "climbs higher"'),
-    (word(11, 'thinner') - .4, thinning, -22, 'thinning wind: "much thinner"'),
-    (word(12, 'equalize'), equalize, -22, 'equalize: release + tones meet'),
-    (word(15, 'moisture'), drips, -21, 'droplets: "moisture"'),
-    (word(15, 'fogging'), breath_fog, -24, 'breath fog: "fogging"'),
-    (word(17, 'plain'), shimmer, -24, 'shimmer: "plain sight"'),
-    (word(19, 'job') - .05, ding, -18, 'cabin chime (closing, on "job")'),  # the film ends .9 s after "job": the bong decays into the final fade
+CUES = [  # (time, builder, target level re speech RMS dB, label) - only on-screen / narrated sources
+    (.05, ding, -11, 'cabin chime (opening)'),
+    (word(3, 'fresh'), vent_puff, -20, 'vent airflow, cut off: "fresh air"'),
+    (word(6, 'multiple'), layer_clicks, -15, 'pane clicks: "multiple layers"'),
+    (word(7, 'pressure') - .2, pressure_swell, -12, 'pressure swell: "huge pressure"'),
+    (word(9, 'bleed'), bleed_hiss, -18, 'bleed-hole hiss: "bleed hole"'),
+    (word(10, 'climbs') - .3, spool_up, -13, 'engine spool: "climbs higher"'),
+    (word(12, 'equalize'), equalize, -20, 'release hiss: "equalize"'),
+    (word(15, 'moisture'), drips, -15, 'droplets: "moisture"'),
+    (word(19, 'job') - .05, ding, -13, 'cabin chime (closing, on "job")'),  # decays into the final fade
 ]
 for at, build, level, label in CUES:
-    place(build(), at, speech_peak * db(level), label)
+    place(build(), at, level, label)
 
 # ---- mix, scale, normalize --------------------------------------------------
 fx *= 1 - smoothstep((t - (cues['duration'] - .45)) / .45)  # nothing is cut off by the film's last frame
@@ -327,9 +285,9 @@ summary = dict(voiceMix='assets/narration-vo.flac', master='assets/narration-mas
                bedUnderSpeechDb=round(float(bed_rel), 1), busScale=round(k, 4), loudnorm='I=-16:TP=-1.5:LRA=9',
                eventCount=len(events), events=events,
                limits='Synthesized illustrative sound design (filtered noise, sines), not recordings of a real aircraft. Levels measured; not a substitute for a human mixing review.')
-(P / 'SFX02.json').write_text(json.dumps(summary, indent=2) + '\n')
+(P / 'SFX03.json').write_text(json.dumps(summary, indent=2) + '\n')
 n['voMix'] = 'assets/narration-vo.flac'
 n['losslessMasterSha256'] = sha
-n['sfx'] = dict(method='Procedural sound design (tools/add-sfx.py, seed 11, 48 kHz mono): ducked location ambience beds, flight whooshes, myth stamps, reveal chimes and narration-matched cues (SFX02); bus auto-scaled, master loudnorm I=-16 TP=-1.5. Voice takes byte-unchanged.', summary='SFX02.json')
+n['sfx'] = dict(method='Procedural sound design (tools/add-sfx.py, seed 11, 48 kHz mono): only on-screen/narrated sources (SFX03): ducked wind/cabin ambience, cabin chime bookends, myth stamps and 8 narration-matched effects, each auto-levelled re speech RMS; bus auto-scaled, master loudnorm I=-16 TP=-1.5. Voice takes byte-unchanged.', summary='SFX03.json')
 (P / 'narration.json').write_text(json.dumps(n, indent=2) + '\n')
 print(json.dumps(dict(events=len(events), bedUnderSpeechDb=summary['bedUnderSpeechDb'], busScale=summary['busScale'], sha=sha[:16])))
