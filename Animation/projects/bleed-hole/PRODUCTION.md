@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R08)
+# The Tiny Hole — airplane window bleed hole (R08b)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,46 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R08b — fewer, slower reframes: one held framing per group of shots (2026-11-22)
+
+The user repeated the calm request. Asked to choose, they picked **"fewer, slower reframes"**,
+**keep slow flights**, and **keep the scene animations as they are**.
+
+- **Shot groups** (`CALM` block in `buildDrift`): consecutive shots are grouped greedily under
+  ONE held framing that shows all their subjects. The camera only reframes between groups.
+  - Aim: the subjects' centre, placed on the *safe zone's* centre (above frame centre, because
+    captions own the bottom).
+  - View direction: the average of the shots' framing directions.
+  - Distance: searched outward from the shots' own size.
+  - Every subject must stay within 75 % of the half-width, below 65 % of the half-height, above the caption band
+    (−20 %), and within ×1.6 of its designed size. Close-up `minD` is respected.
+- **One zoom direction per location**: earlier groups give way (re-solved nearest on the
+  allowed side, if they still frame their subjects), with a forward clamp as the fallback.
+- **Slow glides**: half 1.1 s minimum and up to 1.6 s, so each glide takes 2.2–3.2 s (turn .3 rad/s, zoom .4 log/s,
+  stagger .45). Each glide is **placed by measurement**: the blend is sampled for the last moment
+  the old subject is readable and the first moment the new one is, and the cut sits midway.
+  Glides never overlap (they meet end to end).
+- Fixes found on the way:
+  - held shots no longer carry blend windows;
+  - the chained evaluator no longer assumes sorted windows. Before this, a glide could be skipped and then jump.
+    This also touches `?cam=r07`, which now matches R07 within 1.2 cm.
+- Flights between locations are unchanged from R08 (slow and gentle), as are the scene animations.
+
+### Metrics
+| | R08 | R08b |
+|---|---|---|
+| reframes inside locations (whole film) | 31 | **6** (002, 021, 025, 032, 047, 065), all 2.2–3.2 s |
+| held shots | 28 / 59 | **42 / 59** |
+| still frames | 42 % | **56 %** |
+| dwell sweep p50 / p90 / max (widths/s) | .00 / .37 / 1.11 | .00 / **.15** / 1.53 |
+| max within-location step | .0210 | .0290 (limit .05) |
+| max transfer step | .2420 | .2428 |
+| vis audit | clean | no off-frame/low; 023 pane-ring occlusion 18 % (expected kind; R06 had 56 %) |
+
+- Close-up 004–008, sky, mist and myths each hold a single framing.
+- Film suite PASS (`failed: []`); frames suite PASS (1737 frames, 0 NaN geometry).
+- Cache bust `bleed-r13` → `bleed-r14`.
 
 ## R08 — calm, slow-paced camera: still inside a location (2026-11-22)
 

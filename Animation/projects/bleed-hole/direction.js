@@ -92,10 +92,14 @@ const CAMQ=(typeof location!=='undefined'&&new URLSearchParams(location.search).
 // already sits in a generous safe area at about the right size; otherwise the
 // camera reframes with one slow eased crossfade. No creep, orbit or arc. Flights
 // between locations stay continuous but slower and gentler.
-const CALMP={zx:.55,zy:.45,sizeHold:Math.log(1.35),half:.7,turnRate:.45,zoomRate:.6,maxHalf:1.6};
+// R08b (user: "fewer, slower reframes"): hold until a subject would really leave
+// the frame (75 % of the half-width, 65 % of the half-height up, never into the
+// caption band below -20 %) or change size by more than x1.6; when a reframe is
+// needed it turns only as far as the wide dead zone requires, as a 2.2-3.2 s glide.
+const CALMP={zx:.75,zy:.65,zyLow:.2,sizeHold:Math.log(1.6),dz:{x:.5,y:.4},half:1.1,turnRate:.3,zoomRate:.4,maxHalf:1.6,stagger:.45};
 if(CALM)Object.assign(PACE,{cruise:18,minFly:1.0,maxFly:2.4,flightTurn:.2,maxStretch:3.0,turnPeak:5.2,minDwell:.5});
 const DRIFT={half:.34,arcSide:.05,arcUp:.02,arcAim:.07,arcFull:2.5,turnRate:.84,zoomRate:1.25,lead:.1,stagger:.3,maxHalf:1.1};
-if(CALM)Object.assign(DRIFT,{half:CALMP.half,turnRate:CALMP.turnRate,zoomRate:CALMP.zoomRate,maxHalf:CALMP.maxHalf,arcSide:0,arcUp:0});
+if(CALM)Object.assign(DRIFT,{stagger:CALMP.stagger,half:CALMP.half,turnRate:CALMP.turnRate,zoomRate:CALMP.zoomRate,maxHalf:CALMP.maxHalf,arcSide:0,arcUp:0});
 function corners([mn,mx]){return[[mn[0],mn[1],mn[2]],[mx[0],mn[1],mn[2]],[mn[0],mx[1],mn[2]],[mx[0],mx[1],mn[2]],[mn[0],mn[1],mx[2]],[mx[0],mn[1],mx[2]],[mn[0],mx[1],mx[2]],[mx[0],mx[1],mx[2]]].map(a=>new T.Vector3(...a));}
 function fit(origin,aim,focus,maxScale=2.6,margin=1){const camera=new T.PerspectiveCamera(42,9/16,.3,1600),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
  const bmin0=focus.reduce((a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.min(a[2],c[2])],[1e9,1e9,1e9]);
@@ -264,10 +268,10 @@ function planTimeline(runs,over){
 // back to the zone edge. Removes small nervous pans between shots of the same
 // location and leaves the subject framed off-centre (thirds-like) at times.
 const HFOV=2*Math.atan(Math.tan(21*Math.PI/180)*9/16),DZ={x:.3*Math.tan(HFOV/2),y:.22*Math.tan(21*Math.PI/180)}; // below centre only a quarter of y: captions own the lower frame
-function deadZone(K){let L=norm(sub(K[0].aim,K[0].eye));
+function deadZone(K,Z=DZ){let L=norm(sub(K[0].aim,K[0].eye));
  for(let k=1;k<K.length;k++){const e=K[k].eye,sp=K[k].aim,sd=sub(sp,e),dist=len(sd);let l=[...L];
   for(let it=0;it<4;it++){const r=norm(cross(l,[0,1,0])),u=cross(r,l),z=dot(sd,l);if(z<=.1*dist){l=norm(sd);break;}
-   const x=dot(sd,r)/z,y=dot(sd,u)/z,cx=clamp(x,-DZ.x,DZ.x),cy=clamp(y,-DZ.y*.25,DZ.y);if(x===cx&&y===cy)break;
+   const x=dot(sd,r)/z,y=dot(sd,u)/z,cx=clamp(x,-Z.x,Z.x),cy=clamp(y,-Z.y*.25,Z.y);if(x===cx&&y===cy)break;
    l=norm(add(add(l,mul(r,(x-cx)*.95)),mul(u,(y-cy)*.95)));}
   K[k].aim=add(e,mul(l,dist));L=l;}}
 // Transfer -> settle (R06, house camera reference: "many camera changes are
@@ -313,7 +317,7 @@ function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,d
  if(!S.length)S=[{s:run.shots[0],t0:tA,t1:tB}];
  S[0].t0=tA;S.at(-1).t1=Math.max(tB,tA+.05);for(let i=0;i+1<S.length;i++)S[i].t1=S[i+1].t0;
  // each shot's framing (dead-zone relaxed so small subject shifts don't re-aim)
- const K=S.map(x=>({t:(x.t0+x.t1)/2,eye:[...x.s.frame.eye],aim:[...x.s.frame.aim]}));deadZone(K);
+ const K=S.map(x=>({t:(x.t0+x.t1)/2,eye:[...x.s.frame.eye],aim:[...x.s.frame.aim]}));deadZone(K,CALM?{x:CALMP.dz.x*Math.tan(HFOV/2),y:CALMP.dz.y*Math.tan(21*Math.PI/180)}:DZ);
  // orbit one way only, the way the arrival flight was travelling
  let sg=1;if(tin){const r=sub(K[0].eye,K[0].aim),tang=[r[2],0,-r[0]],mom=sub(K[0].eye,tin.st.length?tin.st.at(-1):runs0(tin));sg=dot(tang,mom)>=0?1:-1;}
  const rate=L.orbit?Math.min(L.orbit,L.maxOrbit/Math.max(.4,tB-tA))*Math.PI/180:0,minLd=L.minD?Math.log(L.minD):-9;
@@ -328,10 +332,37 @@ function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,d
   Object.assign(x,{a:[...k.aim],ld0:s0,ld1:e,n0:rotY(n,-th/2),n1:rotY(n,th/2),arc:add(mul(r,DRIFT.arcSide*d*w*as),mul(u,DRIFT.arcUp*d*w*(i%3?1:-1))),
    e0:i===0&&ri>0?1:0,e1:i===S.length-1&&hasOut?1:0,H:0});});
  if(CALM){const tH=Math.tan(HFOV/2),tV=Math.tan(21*Math.PI/180);
-  S.forEach((x,i)=>{x.ld0=x.ld1=Math.log(len(sub(x.s.frame.eye,x.s.frame.aim)));x.n0=x.n1=norm(sub(K[i].eye,K[i].aim));x.a=[...K[i].aim];x.arc=[0,0,0];
-   if(!i)return;const P=S[i-1],eye=add(P.a,mul(P.n0,Math.exp(P.ld0))),l=mul(P.n0,-1),r=norm(cross(l,[0,1,0])),u=cross(r,l),sd=sub(x.s.frame.aim,eye),z=dot(sd,l);
-   const fx=dot(sd,r)/z,fy=dot(sd,u)/z,ok=z>0&&Math.abs(fx)<CALMP.zx*tH&&fy<CALMP.zy*tV&&fy>-.25*CALMP.zy*tV&&Math.abs(Math.log(len(sd)/len(sub(x.s.frame.eye,x.s.frame.aim))))<CALMP.sizeHold;
-   if(ok){x.a=[...P.a];x.n0=x.n1=[...P.n0];x.ld0=x.ld1=P.ld0;x.held=1;}});}
+  // group consecutive shots under ONE held framing that shows all their subjects
+  // (aim at their centre, average view direction, pulled back just enough, every
+  // subject within x1.6 of its own framing size); reframe only between groups
+  const fd=x=>len(sub(x.s.frame.eye,x.s.frame.aim)),fits=(a,n,d,G)=>{const eye=add(a,mul(n,d)),l=mul(n,-1),r=norm(cross(l,[0,1,0])),u=cross(r,l);
+   return G.every(x=>{const sd=sub(x.s.frame.aim,eye),z=dot(sd,l);if(z<=0)return false;const fx=dot(sd,r)/z,fy=dot(sd,u)/z;
+    return Math.abs(fx)<CALMP.zx*tH&&fy<CALMP.zy*tV&&fy>-CALMP.zyLow*tV&&Math.abs(Math.log(len(sd)/fd(x)))<CALMP.sizeHold;});};
+  // pd: the previous group's distance; the location's one zoom direction bounds d
+  const solve=(G,pd)=>{const bd=d=>pd==null?d:dir<0?Math.min(d,pd):Math.max(d,pd);
+   if(G.length===1){const x=G[0],a=[...x.s.frame.aim],n=norm(sub(x.s.frame.eye,x.s.frame.aim));return{a,n,d:bd(fd(x))};}
+   const c=mul(G.reduce((q,x)=>add(q,x.s.frame.aim),[0,0,0]),1/G.length),n=norm(G.reduce((q,x)=>add(q,norm(sub(x.s.frame.eye,x.s.frame.aim))),[0,0,0]));
+   // subjects are centred on the safe zone (which sits above frame centre: captions own the bottom)
+   const l=mul(n,-1),up=cross(norm(cross(l,[0,1,0])),l),zc=(CALMP.zy-CALMP.zyLow)/2*tV,aimAt=d=>sub(c,mul(up,d*zc));
+   let lo=Math.max(...G.map(fd))/Math.exp(CALMP.sizeHold),hi=Math.min(...G.map(fd))*Math.exp(CALMP.sizeHold);
+   if(pd!=null){if(dir<0)hi=Math.min(hi,pd);else lo=Math.max(lo,pd);}
+   lo=Math.max(lo,L.minD||0);if(lo>hi)return null;
+   // nearest to the shots' own framing size first
+   const gm=Math.exp(G.reduce((q,x)=>q+Math.log(fd(x)),0)/G.length);
+   for(let k=0;k<80;k++){const d=gm*Math.pow(1.03,(k%2?1:-1)*Math.ceil(k/2));if(d<lo||d>hi)continue;const a=aimAt(d);if(fits(a,n,d,G))return{a,n,d};}return null;};
+  const groups=[];let cur=[S[0]],pose=solve(cur,null);
+  for(let i=1;i<S.length;i++){const p=solve([...cur,S[i]],null);if(p){cur.push(S[i]);pose=p;}else{groups.push([cur,pose]);cur=[S[i]];pose=solve(cur,null);}}
+  groups.push([cur,pose]);
+  // one zoom direction per location: walk back and let earlier groups give way
+  // (re-solved with the later distance as bound) where they still frame their
+  // subjects, then a forward clamp as the fallback
+  for(let g=groups.length-2;g>=0;g--){const nd=groups[g+1][1].d,P=groups[g][1];if(dir*(nd-P.d)>=0)continue;
+   if(Math.abs(Math.log(nd/P.d))<1e-3){P.d=nd;continue;}
+   // nearest distance on the allowed side that still frames the group
+   let r=null;for(let k=0,d=nd;k<40;k++,d=dir<0?d*1.03:d/1.03)if(fits(P.a,P.n,d,groups[g][0])){r=d;break;}
+   if(r!=null)P.d=r;}
+  for(let g=1;g<groups.length;g++){const pd=groups[g-1][1].d,P=groups[g][1];if(dir*(P.d-pd)<0)P.d=pd;}
+  for(const[G,P]of groups)G.forEach((x,k)=>{x.a=[...P.a];x.n0=x.n1=[...P.n];x.ld0=x.ld1=Math.log(Math.max(P.d,L.minD||0));x.arc=[0,0,0];if(k)x.held=1;});}
  // blend length at each cut: ATM 0.34 s half, stretched only for big re-aims/zooms
  for(let i=1;i<S.length;i++){const A=S[i-1],B=S[i],pa=driftPose(A,A.t1),pb=driftPose(B,B.t0);
   const th=Math.acos(clamp(dot(norm(sub(pa.aim,pa.eye)),norm(sub(pb.aim,pb.eye))),-1,1)),dl=Math.abs(Math.log(len(sub(pa.eye,pa.aim))/len(sub(pb.eye,pb.aim))));
@@ -339,7 +370,14 @@ function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,d
   // flight lands (the flight lands on the live drift pose, with its velocity)
   B.out=Math.log(len(sub(pb.eye,pb.aim)))>Math.log(len(sub(pa.eye,pa.aim)));
   // window placed so that the re-aim (not the whole blend) is centred on the cut, minus the lead
-  B.H=Math.min(Math.max(DRIFT.half,.75*th/DRIFT.turnRate/(1-DRIFT.stagger),.75*dl/DRIFT.zoomRate/(1-DRIFT.stagger)),DRIFT.maxHalf);B.c=B.t0-(DRIFT.lead+(B.out?DRIFT.stagger:-DRIFT.stagger))*B.H;}
+  B.H=Math.min(Math.max(DRIFT.half,.75*th/DRIFT.turnRate/(1-DRIFT.stagger),.75*dl/DRIFT.zoomRate/(1-DRIFT.stagger)),DRIFT.maxHalf);B.c=B.t0-(DRIFT.lead+(B.out?DRIFT.stagger:-DRIFT.stagger))*B.H;
+  if(CALM&&!B.held){const p=driftPose(A,A.t1),q=driftPose(B,B.t0);let xo=0,xi=1;
+   for(let x=0;x<=1.0001;x+=.02){if(readable(poseOf(blendAt(p,q,x,B.out)),A.s.frame.aim))xo=x;else break;}
+   for(let x=1;x>=-.0001;x-=.02){if(readable(poseOf(blendAt(p,q,x,B.out)),B.s.frame.aim))xi=x;else break;}
+   const xs=clamp((xo+xi)/2,.12,.88);B.c=B.t0+B.H-2*B.H*xs;}}
+ // calm: glides never overlap (overlapping ones add their speeds); they meet end to end
+ if(CALM){const G=S.slice(1).filter(x=>!x.held);for(let i=1;i<G.length;i++){const A=G[i-1],B=G[i],e=A.c+A.H,b=B.c-B.H;
+  if(e>b){const m=(e+b)/2,a0=A.c-A.H,b1=B.c+B.H;A.c=(a0+m)/2;A.H=(m-a0)/2;B.c=(m+b1)/2;B.H=(b1-m)/2;}}}
  run.drift=S;run.dwellStart=tA;run.dwellEnd=S.at(-1).t1;
  // sparse keys (export + flight hand-off with real velocities)
  const ks=[tA,...S.slice(1).map(x=>x.t0),run.dwellEnd],ep=1/240;
@@ -347,14 +385,20 @@ function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,d
   return{t,eye:P.eye,aim:P.aim,te:mul(sub(Q.eye,P.eye),sgn/ep),ta:mul(sub(Q.aim,P.aim),sgn/ep)};});}
 function driftPose(x,t){const u=ease((t-x.t0)/(x.t1-x.t0),x.e0,x.e1),bow=Math.sin(Math.PI*u),off=mul(x.arc,bow),B=x.a;
  const n=slerpDir(x.n0,x.n1,u),ld=x.ld0+(x.ld1-x.ld0)*u;return{eye:add(add(B,mul(n,Math.exp(ld))),off),aim:add(B,mul(off,-DRIFT.arcAim)),B,n,ld,off};}
+function blendAt(p,q,x,out){const g=DRIFT.stagger,wa=smooth(out?(x-g)/(1-g):x/(1-g)),wl=smooth(out?x/(1-g):(x-g)/(1-g)),w=smooth(x);
+ return{B:lerp(p.B,q.B,wa),n:slerpDir(p.n,q.n,wa),ld:p.ld+(q.ld-p.ld)*wl,off:lerp(p.off,q.off,w)};}
+const poseOf=p=>({eye:add(add(p.B,mul(p.n,Math.exp(p.ld))),p.off),aim:add(p.B,mul(p.off,-DRIFT.arcAim))});
+// is a subject readable from a pose: inside the frame and above the caption band
+function readable(P,pt){const l=norm(sub(P.aim,P.eye)),r=norm(cross(l,[0,1,0])),u=cross(r,l),sd=sub(pt,P.eye),z=dot(sd,l);if(z<=0)return false;
+ const fx=dot(sd,r)/z/Math.tan(HFOV/2),fy=dot(sd,u)/z/Math.tan(21*Math.PI/180);return Math.abs(fx)<.92&&fy<.92&&fy>-.33;}
 function driftAt(run,t){const S=run.drift;let p=driftPose(S[0],t);
  // chained crossfade: each cut blends the running pose into the next shot's drift
- for(let k=1;k<S.length;k++){const H=S[k].H,c=S[k].c;if(t<=c-H)break;
+ for(let k=1;k<S.length;k++){if(S[k].held)continue; // a held shot shares its group's pose: nothing to blend
+  const H=S[k].H,c=S[k].c;if(t<=c-H)continue;
   const q=driftPose(S[k],t);if(t>=c+H){p=q;continue;}
   // staggered like an operator: on a pull-out the frame widens first and then
   // re-aims; on a push-in it re-aims first and then closes in (both subjects stay framed)
-  const x=(t-(c-H))/(2*H),g=DRIFT.stagger,out=S[k].out,wa=smooth(out?(x-g)/(1-g):x/(1-g)),wl=smooth(out?x/(1-g):(x-g)/(1-g)),w=smooth(x);
-  p={B:lerp(p.B,q.B,wa),n:slerpDir(p.n,q.n,wa),ld:p.ld+(q.ld-p.ld)*wl,off:lerp(p.off,q.off,w)};}
+  p=blendAt(p,q,(t-(c-H))/(2*H),S[k].out);}
  return{eye:add(add(p.B,mul(p.n,Math.exp(p.ld))),p.off),aim:add(p.B,mul(p.off,-DRIFT.arcAim))};}
 function runs0(tr){return tr.depEye||[0,0,0];}
 export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs,holds:[]}:null;}
