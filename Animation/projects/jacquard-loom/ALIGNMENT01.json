@@ -1,0 +1,277 @@
+{
+  "method": "Transcript-constrained PocketSphinx 5.1.1 acoustic word alignment at 100Hz on original WAVs; spoken-form normalization (1800s, AnimationJsx) and ARPAbet entries for Babbage/Lovelace/Jacquard/algebraical where missing. Captions and visual beats use these measured word spans. Model-based, not an assertion of error-free phonetic boundaries.",
+  "audioUnchanged": true,
+  "takes": [
+    {
+      "file": "assets/voice/01-hook.wav",
+      "sha256": "648c9d52449b755bd6f0b3d3643668d29c3c5ff80fa32fcd2090462c227f00b6",
+      "displayWords": 48,
+      "spokenTokens": 49,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/02-cards.wav",
+      "sha256": "2f07415a725e8e04cc19fb1d069d99978fa4be1745f4832256a3df696c652b99",
+      "displayWords": 43,
+      "spokenTokens": 43,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/03-pins.wav",
+      "sha256": "d8c6d7488c5a89c7c4a396483e57bfbfa35db98fe9dab7a84c72953f6bc70363",
+      "displayWords": 54,
+      "spokenTokens": 54,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/04-patterns.wav",
+      "sha256": "d620ca53ecd8311c40c00324629cf0ccff569f395acbf985007610036a19e734",
+      "displayWords": 21,
+      "spokenTokens": 21,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/05-engine.wav",
+      "sha256": "ee07f4281784ace9ef426b612892e91e6e45d4f4be6037516e1684bd1a5935fc",
+      "displayWords": 62,
+      "spokenTokens": 62,
+      "wordSequenceMatched": true
+    },
+    {
+      "file": "assets/voice/06-payoff.wav",
+      "sha256": "4de1159c7225172f109403f5d29e8a99a82c3fa3364194cc9ca9e24084fbb3df",
+      "displayWords": 58,
+      "spokenTokens": 62,
+      "wordSequenceMatched": true
+    }
+  ],
+  "displayWords": 286,
+  "captions": 117,
+  "phrases": [
+    {
+      "index": 0,
+      "text": "What if I told you that one of the ideas behind computer programming came from\u2026",
+      "oldStart": 0.1901,
+      "alignedStart": 0.14,
+      "startCorrection": -0.0501,
+      "end": 4.39
+    },
+    {
+      "index": 1,
+      "text": "a machine that made clothes?",
+      "oldStart": 5.5029,
+      "alignedStart": 4.66,
+      "startCorrection": -0.8429,
+      "end": 6.3
+    },
+    {
+      "index": 2,
+      "text": "Sounds strange, right?",
+      "oldStart": 7.7661,
+      "alignedStart": 6.76,
+      "startCorrection": -1.0061,
+      "end": 8.47
+    },
+    {
+      "index": 3,
+      "text": "But back in the 1800s, a French inventor created a weaving machine that could follow instructions all by itself!",
+      "oldStart": 8.407,
+      "alignedStart": 8.83,
+      "startCorrection": 0.423,
+      "end": 15.89
+    },
+    {
+      "index": 4,
+      "text": "It was called the Jacquard loom.",
+      "oldStart": 15.8886,
+      "alignedStart": 16.2,
+      "startCorrection": 0.3114,
+      "end": 18.15
+    },
+    {
+      "index": 5,
+      "text": "And here's where things get crazy.",
+      "oldStart": 18.4709,
+      "alignedStart": 18.5609,
+      "startCorrection": 0.09,
+      "end": 20.1909
+    },
+    {
+      "index": 6,
+      "text": "Instead of having someone manually control every single thread,",
+      "oldStart": 20.1087,
+      "alignedStart": 20.6009,
+      "startCorrection": 0.4922,
+      "end": 23.7009
+    },
+    {
+      "index": 7,
+      "text": "this machine used something unusual\u2026",
+      "oldStart": 23.6424,
+      "alignedStart": 24.0409,
+      "startCorrection": 0.3985,
+      "end": 26.3509
+    },
+    {
+      "index": 8,
+      "text": "Punch cards!",
+      "oldStart": 26.2876,
+      "alignedStart": 26.6809,
+      "startCorrection": 0.3933,
+      "end": 27.5809
+    },
+    {
+      "index": 9,
+      "text": "These were simple cards with tiny holes punched into them.",
+      "oldStart": 27.544,
+      "alignedStart": 27.9109,
+      "startCorrection": 0.3669,
+      "end": 30.7909
+    },
+    {
+      "index": 10,
+      "text": "Each card contained instructions for one row of the fabric's pattern.",
+      "oldStart": 30.7781,
+      "alignedStart": 31.0309,
+      "startCorrection": 0.2528,
+      "end": 34.6409
+    },
+    {
+      "index": 11,
+      "text": "When a card passed through the machine, tiny pins detected the holes.",
+      "oldStart": 35.0261,
+      "alignedStart": 35.1461,
+      "startCorrection": 0.12,
+      "end": 38.8761
+    },
+    {
+      "index": 12,
+      "text": "Where there was a hole, a pin could pass through, allowing a thread to be lifted.",
+      "oldStart": 38.8219,
+      "alignedStart": 39.1961,
+      "startCorrection": 0.3742,
+      "end": 43.4061
+    },
+    {
+      "index": 13,
+      "text": "Where there was no hole, the thread stayed down.",
+      "oldStart": 43.328,
+      "alignedStart": 43.7761,
+      "startCorrection": 0.4481,
+      "end": 46.2861
+    },
+    {
+      "index": 14,
+      "text": "And just like that, the machine knew exactly which threads to raise and which to leave alone!",
+      "oldStart": 46.2287,
+      "alignedStart": 46.5661,
+      "startCorrection": 0.3374,
+      "end": 51.7561
+    },
+    {
+      "index": 15,
+      "text": "By feeding it a different set of cards, weavers could create completely different patterns without rebuilding the machine.",
+      "oldStart": 52.1271,
+      "alignedStart": 52.1271,
+      "startCorrection": 0.0,
+      "end": 58.9071
+    },
+    {
+      "index": 16,
+      "text": "Pretty clever, right?",
+      "oldStart": 60.2258,
+      "alignedStart": 59.5771,
+      "startCorrection": -0.6487,
+      "end": 61.0771
+    },
+    {
+      "index": 17,
+      "text": "But this invention inspired something much bigger.",
+      "oldStart": 61.2984,
+      "alignedStart": 61.2984,
+      "startCorrection": 0.0,
+      "end": 64.0284
+    },
+    {
+      "index": 18,
+      "text": "Years later, mathematician Charles Babbage saw how punched cards could control a machine.",
+      "oldStart": 63.9773,
+      "alignedStart": 64.4184,
+      "startCorrection": 0.4411,
+      "end": 69.8584
+    },
+    {
+      "index": 19,
+      "text": "He borrowed this idea for his proposed Analytical Engine \u2014 an early design for a programmable mechanical computer.",
+      "oldStart": 69.809,
+      "alignedStart": 70.1284,
+      "startCorrection": 0.3194,
+      "end": 76.4584
+    },
+    {
+      "index": 20,
+      "text": "And mathematician Ada Lovelace even described the connection beautifully:",
+      "oldStart": 76.4842,
+      "alignedStart": 76.7784,
+      "startCorrection": 0.2942,
+      "end": 80.6884
+    },
+    {
+      "index": 21,
+      "text": "The Analytical Engine could weave algebraical patterns, just as the Jacquard loom weaves flowers and leaves.",
+      "oldStart": 80.6526,
+      "alignedStart": 81.0384,
+      "startCorrection": 0.3858,
+      "end": 87.4584
+    },
+    {
+      "index": 22,
+      "text": "Now here's the mind-blowing part\u2026",
+      "oldStart": 87.8846,
+      "alignedStart": 87.9746,
+      "startCorrection": 0.09,
+      "end": 89.7046
+    },
+    {
+      "index": 23,
+      "text": "The machine that helped inspire an important idea in computer programming wasn't originally designed to calculate numbers.",
+      "oldStart": 89.6717,
+      "alignedStart": 90.1846,
+      "startCorrection": 0.5129,
+      "end": 96.3846
+    },
+    {
+      "index": 24,
+      "text": "It was designed to weave fabric!",
+      "oldStart": 97.8025,
+      "alignedStart": 96.7046,
+      "startCorrection": -1.0979,
+      "end": 98.5346
+    },
+    {
+      "index": 25,
+      "text": "From threads and punched cards\u2026 to the technology behind modern computing.",
+      "oldStart": 100.0112,
+      "alignedStart": 98.8246,
+      "startCorrection": -1.1866,
+      "end": 103.4146
+    },
+    {
+      "index": 26,
+      "text": "Sometimes, the biggest inventions come from the most unexpected places!",
+      "oldStart": 104.4783,
+      "alignedStart": 103.8246,
+      "startCorrection": -0.6537,
+      "end": 108.2846
+    },
+    {
+      "index": 27,
+      "text": "Follow AnimationJsx for more incredible stories behind everyday technology.",
+      "oldStart": 109.4361,
+      "alignedStart": 108.5446,
+      "startCorrection": -0.8915,
+      "end": 114.1346
+    }
+  ],
+  "limits": "Acoustic forced alignment is model-based. Transcript conservation and anchors were checked; not exhaustive manual listening or a claim that decoder probabilities measure boundary certainty."
+}

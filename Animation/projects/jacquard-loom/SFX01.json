@@ -1,0 +1,165 @@
+{
+  "voiceMix": "assets/narration-vo.flac",
+  "master": "assets/narration-master.flac",
+  "masterSha256": "1651ab2257e57228d25c405749074dc4739406a5a16a4fcfb7e1b20eb0498863",
+  "cueSheet": "sfx-cues.json",
+  "speechRmsDbFS": -15.4,
+  "bedUnderSpeechDb": -34.5,
+  "busScale": 1.0,
+  "loudnorm": "I=-16:TP=-1.5:LRA=9",
+  "beds": [
+    {
+      "bed": "workshop room tone",
+      "levels": {
+        "fabric": -32,
+        "loom": -32,
+        "inventor": -32,
+        "head": -32,
+        "threads": -32,
+        "cards": -32,
+        "weave": -32
+      }
+    },
+    {
+      "bed": "outdoor air (street cutaway, sky over Lyon)",
+      "levels": {
+        "reader": -33,
+        "journey": -28
+      }
+    },
+    {
+      "bed": "flutter of the flying cards",
+      "levels": {
+        "journey": -27
+      }
+    },
+    {
+      "bed": "study room tone",
+      "levels": {
+        "babbage": -33,
+        "engine": -33,
+        "ada": -33,
+        "notes": -33,
+        "portrait": -33
+      }
+    },
+    {
+      "bed": "electronic hum (rises -34 -> -28 dB with the chip)",
+      "levels": {
+        "digital": -34
+      }
+    }
+  ],
+  "loom": [
+    {
+      "layer": "beater knock",
+      "strikes": 79,
+      "levelReSpeechDb": -23,
+      "gatedBy": "runs where the loom is on screen"
+    },
+    {
+      "layer": "shuttle swish",
+      "strikes": 79,
+      "levelReSpeechDb": -29,
+      "gatedBy": "runs where the loom is on screen"
+    },
+    {
+      "layer": "pin ticks",
+      "strikes": 75,
+      "levelReSpeechDb": -25,
+      "gatedBy": "runs where the loom is on screen"
+    },
+    {
+      "layer": "card-chain step",
+      "strikes": 75,
+      "levelReSpeechDb": -27,
+      "gatedBy": "runs where the loom is on screen"
+    }
+  ],
+  "engineSteps": 24,
+  "eventCount": 9,
+  "events": [
+    {
+      "kind": "card punch: \"Punch cards!\"",
+      "time": 26.661,
+      "duration": 0.25,
+      "targetReSpeechDb": -14,
+      "levelReSpeechDb": -14.0,
+      "marginUnderVoiceDb": 14.3,
+      "peakDbFS": -15.86
+    },
+    {
+      "kind": "card riffle: \"a different set of cards\"",
+      "time": 52.947,
+      "duration": 0.638,
+      "targetReSpeechDb": -18,
+      "levelReSpeechDb": -18.0,
+      "marginUnderVoiceDb": 19.8,
+      "peakDbFS": -18.39
+    },
+    {
+      "kind": "reader cutaway: pins meet the card",
+      "time": 40.35,
+      "duration": 0.12,
+      "targetReSpeechDb": -20,
+      "levelReSpeechDb": -20.0,
+      "marginUnderVoiceDb": 16.3,
+      "peakDbFS": -18.62
+    },
+    {
+      "kind": "reader cutaway: the hooked thread lifts",
+      "time": 40.65,
+      "duration": 0.75,
+      "targetReSpeechDb": -21,
+      "levelReSpeechDb": -21.0,
+      "marginUnderVoiceDb": 23.4,
+      "peakDbFS": -25.22
+    },
+    {
+      "kind": "reader cutaway: pins meet the card",
+      "time": 43.35,
+      "duration": 0.12,
+      "targetReSpeechDb": -20,
+      "levelReSpeechDb": -20.0,
+      "marginUnderVoiceDb": null,
+      "peakDbFS": -18.76
+    },
+    {
+      "kind": "reader cutaway: the hooked thread lifts",
+      "time": 43.65,
+      "duration": 0.75,
+      "targetReSpeechDb": -21,
+      "levelReSpeechDb": -21.0,
+      "marginUnderVoiceDb": 23.3,
+      "peakDbFS": -23.69
+    },
+    {
+      "kind": "card lands as code",
+      "time": 100.35,
+      "duration": 0.16,
+      "targetReSpeechDb": -27,
+      "levelReSpeechDb": -27.0,
+      "marginUnderVoiceDb": 28.6,
+      "peakDbFS": -31.41
+    },
+    {
+      "kind": "chip power-up (\"modern computing\" chip glows)",
+      "time": 100.6,
+      "duration": 1.6,
+      "targetReSpeechDb": -17,
+      "levelReSpeechDb": -17.0,
+      "marginUnderVoiceDb": 20.8,
+      "peakDbFS": -23.33
+    },
+    {
+      "kind": "follow badge appears",
+      "time": 108.4,
+      "duration": 0.26,
+      "targetReSpeechDb": -22,
+      "levelReSpeechDb": -22.0,
+      "marginUnderVoiceDb": 13.9,
+      "peakDbFS": -26.11
+    }
+  ],
+  "limits": "Synthesized illustrative sound design (filtered noise, sines), not recordings of a real loom or engine. Levels measured; not a substitute for a human mixing review."
+}

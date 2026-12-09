@@ -1,0 +1,11 @@
+{
+  "pictureRevision": 1,
+  "approvedRevision": 0,
+  "mode": "preview-only",
+  "blocks": [
+    {
+      "reason": "New film (The loom that learned to read). Encoding is blocked until the user explicitly asks for the 2K render of THIS film; preview and QA stills only.",
+      "until": "explicit user request for this film"
+    }
+  ]
+}

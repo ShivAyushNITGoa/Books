@@ -1,0 +1,5401 @@
+{
+  "title": "Punch Cards: How a Weaving Loom Inspired Computer Programming",
+  "voiceId": "voice-24",
+  "voiceNote": "Same voice as the bleed-hole film (voice-24), user script verbatim. TTS input spells the channel as \"Animation J S X\" so it is pronounced; captions show \"AnimationJsx\". Native speed.",
+  "speed": 1,
+  "width": 1440,
+  "height": 2560,
+  "fps": 24,
+  "duration": 114.7393125,
+  "audio": "assets/narration.mp3",
+  "losslessMix": "assets/narration-master.flac",
+  "losslessMasterSha256": "1651ab2257e57228d25c405749074dc4739406a5a16a4fcfb7e1b20eb0498863",
+  "takes": [
+    {
+      "file": "assets/voice/01-hook.wav",
+      "start": 0,
+      "duration": 18.250895833333335,
+      "sha256": "648c9d52449b755bd6f0b3d3643668d29c3c5ff80fa32fcd2090462c227f00b6"
+    },
+    {
+      "file": "assets/voice/02-cards.wav",
+      "start": 18.470895833333334,
+      "duration": 16.33525,
+      "sha256": "2f07415a725e8e04cc19fb1d069d99978fa4be1745f4832256a3df696c652b99"
+    },
+    {
+      "file": "assets/voice/03-pins.wav",
+      "start": 35.02614583333333,
+      "duration": 16.880916666666668,
+      "sha256": "d8c6d7488c5a89c7c4a396483e57bfbfa35db98fe9dab7a84c72953f6bc70363"
+    },
+    {
+      "file": "assets/voice/04-patterns.wav",
+      "start": 52.127062499999994,
+      "duration": 8.9513125,
+      "sha256": "d620ca53ecd8311c40c00324629cf0ccff569f395acbf985007610036a19e734"
+    },
+    {
+      "file": "assets/voice/05-engine.wav",
+      "start": 61.29837499999999,
+      "duration": 26.366270833333335,
+      "sha256": "ee07f4281784ace9ef426b612892e91e6e45d4f4be6037516e1684bd1a5935fc"
+    },
+    {
+      "file": "assets/voice/06-payoff.wav",
+      "start": 87.88464583333332,
+      "duration": 26.354666666666667,
+      "sha256": "4de1159c7225172f109403f5d29e8a99a82c3fa3364194cc9ca9e24084fbb3df"
+    }
+  ],
+  "phrases": [
+    {
+      "start": 0.14,
+      "end": 4.39,
+      "scene": "fabric",
+      "text": "What if I told you that one of the ideas behind computer programming came from\u2026",
+      "wordStart": 0,
+      "wordEnd": 15
+    },
+    {
+      "start": 4.66,
+      "end": 6.3,
+      "scene": "loom",
+      "text": "a machine that made clothes?",
+      "wordStart": 15,
+      "wordEnd": 20
+    },
+    {
+      "start": 6.76,
+      "end": 8.47,
+      "scene": "loom",
+      "text": "Sounds strange, right?",
+      "wordStart": 20,
+      "wordEnd": 23
+    },
+    {
+      "start": 8.83,
+      "end": 15.89,
+      "scene": "inventor",
+      "text": "But back in the 1800s, a French inventor created a weaving machine that could follow instructions all by itself!",
+      "wordStart": 23,
+      "wordEnd": 42
+    },
+    {
+      "start": 16.2,
+      "end": 18.15,
+      "scene": "loom",
+      "text": "It was called the Jacquard loom.",
+      "wordStart": 42,
+      "wordEnd": 48
+    },
+    {
+      "start": 18.5609,
+      "end": 20.1909,
+      "scene": "head",
+      "text": "And here's where things get crazy.",
+      "wordStart": 48,
+      "wordEnd": 54
+    },
+    {
+      "start": 20.6009,
+      "end": 23.7009,
+      "scene": "threads",
+      "text": "Instead of having someone manually control every single thread,",
+      "wordStart": 54,
+      "wordEnd": 63
+    },
+    {
+      "start": 24.0409,
+      "end": 26.3509,
+      "scene": "head",
+      "text": "this machine used something unusual\u2026",
+      "wordStart": 63,
+      "wordEnd": 68
+    },
+    {
+      "start": 26.6809,
+      "end": 27.5809,
+      "scene": "cards",
+      "text": "Punch cards!",
+      "wordStart": 68,
+      "wordEnd": 70
+    },
+    {
+      "start": 27.9109,
+      "end": 30.7909,
+      "scene": "cards",
+      "text": "These were simple cards with tiny holes punched into them.",
+      "wordStart": 70,
+      "wordEnd": 80
+    },
+    {
+      "start": 31.0309,
+      "end": 34.6409,
+      "scene": "cards",
+      "text": "Each card contained instructions for one row of the fabric's pattern.",
+      "wordStart": 80,
+      "wordEnd": 91
+    },
+    {
+      "start": 35.1461,
+      "end": 38.8761,
+      "scene": "reader",
+      "text": "When a card passed through the machine, tiny pins detected the holes.",
+      "wordStart": 91,
+      "wordEnd": 103
+    },
+    {
+      "start": 39.1961,
+      "end": 43.4061,
+      "scene": "reader",
+      "text": "Where there was a hole, a pin could pass through, allowing a thread to be lifted.",
+      "wordStart": 103,
+      "wordEnd": 119
+    },
+    {
+      "start": 43.7761,
+      "end": 46.2861,
+      "scene": "reader",
+      "text": "Where there was no hole, the thread stayed down.",
+      "wordStart": 119,
+      "wordEnd": 128
+    },
+    {
+      "start": 46.5661,
+      "end": 51.7561,
+      "scene": "reader",
+      "text": "And just like that, the machine knew exactly which threads to raise and which to leave alone!",
+      "wordStart": 128,
+      "wordEnd": 145
+    },
+    {
+      "start": 52.1271,
+      "end": 58.9071,
+      "scene": "weave",
+      "text": "By feeding it a different set of cards, weavers could create completely different patterns without rebuilding the machine.",
+      "wordStart": 145,
+      "wordEnd": 163
+    },
+    {
+      "start": 59.5771,
+      "end": 61.0771,
+      "scene": "inventor",
+      "text": "Pretty clever, right?",
+      "wordStart": 163,
+      "wordEnd": 166
+    },
+    {
+      "start": 61.2984,
+      "end": 64.0284,
+      "scene": "journey",
+      "text": "But this invention inspired something much bigger.",
+      "wordStart": 166,
+      "wordEnd": 173
+    },
+    {
+      "start": 64.4184,
+      "end": 69.8584,
+      "scene": "babbage",
+      "text": "Years later, mathematician Charles Babbage saw how punched cards could control a machine.",
+      "wordStart": 173,
+      "wordEnd": 186
+    },
+    {
+      "start": 70.1284,
+      "end": 76.4584,
+      "scene": "engine",
+      "text": "He borrowed this idea for his proposed Analytical Engine \u2014 an early design for a programmable mechanical computer.",
+      "wordStart": 186,
+      "wordEnd": 203
+    },
+    {
+      "start": 76.7784,
+      "end": 80.6884,
+      "scene": "ada",
+      "text": "And mathematician Ada Lovelace even described the connection beautifully:",
+      "wordStart": 203,
+      "wordEnd": 212
+    },
+    {
+      "start": 81.0384,
+      "end": 87.4584,
+      "scene": "notes",
+      "text": "The Analytical Engine could weave algebraical patterns, just as the Jacquard loom weaves flowers and leaves.",
+      "wordStart": 212,
+      "wordEnd": 228
+    },
+    {
+      "start": 87.9746,
+      "end": 89.7046,
+      "scene": "engine",
+      "text": "Now here's the mind-blowing part\u2026",
+      "wordStart": 228,
+      "wordEnd": 233
+    },
+    {
+      "start": 90.1846,
+      "end": 96.3846,
+      "scene": "engine",
+      "text": "The machine that helped inspire an important idea in computer programming wasn't originally designed to calculate numbers.",
+      "wordStart": 233,
+      "wordEnd": 250
+    },
+    {
+      "start": 96.7046,
+      "end": 98.5346,
+      "scene": "portrait",
+      "text": "It was designed to weave fabric!",
+      "wordStart": 250,
+      "wordEnd": 256
+    },
+    {
+      "start": 98.8246,
+      "end": 103.4146,
+      "scene": "digital",
+      "text": "From threads and punched cards\u2026 to the technology behind modern computing.",
+      "wordStart": 256,
+      "wordEnd": 267
+    },
+    {
+      "start": 103.8246,
+      "end": 108.2846,
+      "scene": "digital",
+      "text": "Sometimes, the biggest inventions come from the most unexpected places!",
+      "wordStart": 267,
+      "wordEnd": 277
+    },
+    {
+      "start": 108.5446,
+      "end": 114.1346,
+      "scene": "digital",
+      "text": "Follow AnimationJsx for more incredible stories behind everyday technology.",
+      "wordStart": 277,
+      "wordEnd": 286
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.14,
+      "end": 0.63,
+      "text": "What if I",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.14,
+          "end": 0.38
+        },
+        {
+          "text": "if",
+          "start": 0.38,
+          "end": 0.53
+        },
+        {
+          "text": "I",
+          "start": 0.53,
+          "end": 0.63
+        }
+      ]
+    },
+    {
+      "start": 0.63,
+      "end": 1.31,
+      "text": "told you that",
+      "words": [
+        {
+          "text": "told",
+          "start": 0.63,
+          "end": 1.0
+        },
+        {
+          "text": "you",
+          "start": 1.0,
+          "end": 1.2
+        },
+        {
+          "text": "that",
+          "start": 1.2,
+          "end": 1.31
+        }
+      ]
+    },
+    {
+      "start": 1.31,
+      "end": 1.82,
+      "text": "one of the",
+      "words": [
+        {
+          "text": "one",
+          "start": 1.31,
+          "end": 1.58
+        },
+        {
+          "text": "of",
+          "start": 1.58,
+          "end": 1.67
+        },
+        {
+          "text": "the",
+          "start": 1.67,
+          "end": 1.82
+        }
+      ]
+    },
+    {
+      "start": 1.82,
+      "end": 2.62,
+      "text": "ideas behind",
+      "words": [
+        {
+          "text": "ideas",
+          "start": 1.82,
+          "end": 2.31
+        },
+        {
+          "text": "behind",
+          "start": 2.31,
+          "end": 2.62
+        }
+      ]
+    },
+    {
+      "start": 2.62,
+      "end": 3.68,
+      "text": "computer programming",
+      "words": [
+        {
+          "text": "computer",
+          "start": 2.62,
+          "end": 3.08
+        },
+        {
+          "text": "programming",
+          "start": 3.08,
+          "end": 3.68
+        }
+      ]
+    },
+    {
+      "start": 3.68,
+      "end": 4.48,
+      "text": "came from\u2026",
+      "words": [
+        {
+          "text": "came",
+          "start": 3.68,
+          "end": 3.94
+        },
+        {
+          "text": "from\u2026",
+          "start": 3.94,
+          "end": 4.39
+        }
+      ]
+    },
+    {
+      "start": 4.66,
+      "end": 5.45,
+      "text": "a machine that",
+      "words": [
+        {
+          "text": "a",
+          "start": 4.66,
+          "end": 4.74
+        },
+        {
+          "text": "machine",
+          "start": 4.74,
+          "end": 5.32
+        },
+        {
+          "text": "that",
+          "start": 5.32,
+          "end": 5.45
+        }
+      ]
+    },
+    {
+      "start": 5.45,
+      "end": 6.39,
+      "text": "made clothes?",
+      "words": [
+        {
+          "text": "made",
+          "start": 5.45,
+          "end": 5.7
+        },
+        {
+          "text": "clothes?",
+          "start": 5.7,
+          "end": 6.3
+        }
+      ]
+    },
+    {
+      "start": 6.76,
+      "end": 8.56,
+      "text": "Sounds strange, right?",
+      "words": [
+        {
+          "text": "Sounds",
+          "start": 6.76,
+          "end": 7.19
+        },
+        {
+          "text": "strange,",
+          "start": 7.19,
+          "end": 7.82
+        },
+        {
+          "text": "right?",
+          "start": 8.12,
+          "end": 8.47
+        }
+      ]
+    },
+    {
+      "start": 8.83,
+      "end": 9.44,
+      "text": "But back in",
+      "words": [
+        {
+          "text": "But",
+          "start": 8.83,
+          "end": 9.08
+        },
+        {
+          "text": "back",
+          "start": 9.08,
+          "end": 9.35
+        },
+        {
+          "text": "in",
+          "start": 9.35,
+          "end": 9.44
+        }
+      ]
+    },
+    {
+      "start": 9.44,
+      "end": 10.53,
+      "text": "the 1800s,",
+      "words": [
+        {
+          "text": "the",
+          "start": 9.44,
+          "end": 9.55
+        },
+        {
+          "text": "1800s,",
+          "start": 9.55,
+          "end": 10.44
+        }
+      ]
+    },
+    {
+      "start": 10.72,
+      "end": 11.8,
+      "text": "a French inventor",
+      "words": [
+        {
+          "text": "a",
+          "start": 10.72,
+          "end": 10.79
+        },
+        {
+          "text": "French",
+          "start": 10.79,
+          "end": 11.25
+        },
+        {
+          "text": "inventor",
+          "start": 11.25,
+          "end": 11.8
+        }
+      ]
+    },
+    {
+      "start": 11.8,
+      "end": 12.34,
+      "text": "created a",
+      "words": [
+        {
+          "text": "created",
+          "start": 11.8,
+          "end": 12.3
+        },
+        {
+          "text": "a",
+          "start": 12.3,
+          "end": 12.34
+        }
+      ]
+    },
+    {
+      "start": 12.34,
+      "end": 13.36,
+      "text": "weaving machine",
+      "words": [
+        {
+          "text": "weaving",
+          "start": 12.34,
+          "end": 12.83
+        },
+        {
+          "text": "machine",
+          "start": 12.83,
+          "end": 13.36
+        }
+      ]
+    },
+    {
+      "start": 13.36,
+      "end": 14.03,
+      "text": "that could follow",
+      "words": [
+        {
+          "text": "that",
+          "start": 13.36,
+          "end": 13.51
+        },
+        {
+          "text": "could",
+          "start": 13.51,
+          "end": 13.64
+        },
+        {
+          "text": "follow",
+          "start": 13.64,
+          "end": 14.03
+        }
+      ]
+    },
+    {
+      "start": 14.03,
+      "end": 15.09,
+      "text": "instructions all",
+      "words": [
+        {
+          "text": "instructions",
+          "start": 14.03,
+          "end": 14.78
+        },
+        {
+          "text": "all",
+          "start": 14.78,
+          "end": 15.09
+        }
+      ]
+    },
+    {
+      "start": 15.09,
+      "end": 15.98,
+      "text": "by itself!",
+      "words": [
+        {
+          "text": "by",
+          "start": 15.09,
+          "end": 15.3
+        },
+        {
+          "text": "itself!",
+          "start": 15.3,
+          "end": 15.89
+        }
+      ]
+    },
+    {
+      "start": 16.2,
+      "end": 16.98,
+      "text": "It was called",
+      "words": [
+        {
+          "text": "It",
+          "start": 16.2,
+          "end": 16.31
+        },
+        {
+          "text": "was",
+          "start": 16.31,
+          "end": 16.47
+        },
+        {
+          "text": "called",
+          "start": 16.47,
+          "end": 16.98
+        }
+      ]
+    },
+    {
+      "start": 16.98,
+      "end": 18.24,
+      "text": "the Jacquard loom.",
+      "words": [
+        {
+          "text": "the",
+          "start": 16.98,
+          "end": 17.22
+        },
+        {
+          "text": "Jacquard",
+          "start": 17.22,
+          "end": 17.76
+        },
+        {
+          "text": "loom.",
+          "start": 17.76,
+          "end": 18.15
+        }
+      ]
+    },
+    {
+      "start": 18.5609,
+      "end": 19.1809,
+      "text": "And here's where",
+      "words": [
+        {
+          "text": "And",
+          "start": 18.5609,
+          "end": 18.7109
+        },
+        {
+          "text": "here's",
+          "start": 18.7109,
+          "end": 19.0709
+        },
+        {
+          "text": "where",
+          "start": 19.0709,
+          "end": 19.1809
+        }
+      ]
+    },
+    {
+      "start": 19.1809,
+      "end": 20.2809,
+      "text": "things get crazy.",
+      "words": [
+        {
+          "text": "things",
+          "start": 19.1809,
+          "end": 19.4509
+        },
+        {
+          "text": "get",
+          "start": 19.4509,
+          "end": 19.6109
+        },
+        {
+          "text": "crazy.",
+          "start": 19.6109,
+          "end": 20.1909
+        }
+      ]
+    },
+    {
+      "start": 20.6009,
+      "end": 21.3309,
+      "text": "Instead of having",
+      "words": [
+        {
+          "text": "Instead",
+          "start": 20.6009,
+          "end": 20.9809
+        },
+        {
+          "text": "of",
+          "start": 20.9809,
+          "end": 21.0609
+        },
+        {
+          "text": "having",
+          "start": 21.0609,
+          "end": 21.3309
+        }
+      ]
+    },
+    {
+      "start": 21.3309,
+      "end": 22.1309,
+      "text": "someone manually",
+      "words": [
+        {
+          "text": "someone",
+          "start": 21.3309,
+          "end": 21.7009
+        },
+        {
+          "text": "manually",
+          "start": 21.7009,
+          "end": 22.1309
+        }
+      ]
+    },
+    {
+      "start": 22.1309,
+      "end": 22.8709,
+      "text": "control every",
+      "words": [
+        {
+          "text": "control",
+          "start": 22.1309,
+          "end": 22.6309
+        },
+        {
+          "text": "every",
+          "start": 22.6309,
+          "end": 22.8709
+        }
+      ]
+    },
+    {
+      "start": 22.8709,
+      "end": 23.7909,
+      "text": "single thread,",
+      "words": [
+        {
+          "text": "single",
+          "start": 22.8709,
+          "end": 23.1809
+        },
+        {
+          "text": "thread,",
+          "start": 23.1809,
+          "end": 23.7009
+        }
+      ]
+    },
+    {
+      "start": 24.0409,
+      "end": 25.0409,
+      "text": "this machine used",
+      "words": [
+        {
+          "text": "this",
+          "start": 24.0409,
+          "end": 24.3009
+        },
+        {
+          "text": "machine",
+          "start": 24.3009,
+          "end": 24.7409
+        },
+        {
+          "text": "used",
+          "start": 24.7409,
+          "end": 25.0409
+        }
+      ]
+    },
+    {
+      "start": 25.0409,
+      "end": 26.4409,
+      "text": "something unusual\u2026",
+      "words": [
+        {
+          "text": "something",
+          "start": 25.0409,
+          "end": 25.5809
+        },
+        {
+          "text": "unusual\u2026",
+          "start": 25.5809,
+          "end": 26.3509
+        }
+      ]
+    },
+    {
+      "start": 26.6809,
+      "end": 27.6709,
+      "text": "Punch cards!",
+      "words": [
+        {
+          "text": "Punch",
+          "start": 26.6809,
+          "end": 27.0109
+        },
+        {
+          "text": "cards!",
+          "start": 27.0109,
+          "end": 27.5809
+        }
+      ]
+    },
+    {
+      "start": 27.9109,
+      "end": 28.6309,
+      "text": "These were simple",
+      "words": [
+        {
+          "text": "These",
+          "start": 27.9109,
+          "end": 28.1809
+        },
+        {
+          "text": "were",
+          "start": 28.1809,
+          "end": 28.2509
+        },
+        {
+          "text": "simple",
+          "start": 28.2509,
+          "end": 28.6309
+        }
+      ]
+    },
+    {
+      "start": 28.6309,
+      "end": 29.2609,
+      "text": "cards with",
+      "words": [
+        {
+          "text": "cards",
+          "start": 28.6309,
+          "end": 29.0909
+        },
+        {
+          "text": "with",
+          "start": 29.0909,
+          "end": 29.2609
+        }
+      ]
+    },
+    {
+      "start": 29.2609,
+      "end": 29.9809,
+      "text": "tiny holes",
+      "words": [
+        {
+          "text": "tiny",
+          "start": 29.2609,
+          "end": 29.6209
+        },
+        {
+          "text": "holes",
+          "start": 29.6209,
+          "end": 29.9809
+        }
+      ]
+    },
+    {
+      "start": 29.9809,
+      "end": 30.8809,
+      "text": "punched into them.",
+      "words": [
+        {
+          "text": "punched",
+          "start": 29.9809,
+          "end": 30.3509
+        },
+        {
+          "text": "into",
+          "start": 30.3509,
+          "end": 30.5509
+        },
+        {
+          "text": "them.",
+          "start": 30.5509,
+          "end": 30.7909
+        }
+      ]
+    },
+    {
+      "start": 31.0309,
+      "end": 32.0109,
+      "text": "Each card contained",
+      "words": [
+        {
+          "text": "Each",
+          "start": 31.0309,
+          "end": 31.2909
+        },
+        {
+          "text": "card",
+          "start": 31.2909,
+          "end": 31.5909
+        },
+        {
+          "text": "contained",
+          "start": 31.5909,
+          "end": 32.0109
+        }
+      ]
+    },
+    {
+      "start": 32.0109,
+      "end": 32.8209,
+      "text": "instructions for",
+      "words": [
+        {
+          "text": "instructions",
+          "start": 32.0109,
+          "end": 32.7309
+        },
+        {
+          "text": "for",
+          "start": 32.7309,
+          "end": 32.8209
+        }
+      ]
+    },
+    {
+      "start": 32.8209,
+      "end": 33.5609,
+      "text": "one row of",
+      "words": [
+        {
+          "text": "one",
+          "start": 32.8209,
+          "end": 33.1209
+        },
+        {
+          "text": "row",
+          "start": 33.1209,
+          "end": 33.4809
+        },
+        {
+          "text": "of",
+          "start": 33.4809,
+          "end": 33.5609
+        }
+      ]
+    },
+    {
+      "start": 33.5609,
+      "end": 34.7309,
+      "text": "the fabric's pattern.",
+      "words": [
+        {
+          "text": "the",
+          "start": 33.5609,
+          "end": 33.6609
+        },
+        {
+          "text": "fabric's",
+          "start": 33.6609,
+          "end": 34.0909
+        },
+        {
+          "text": "pattern.",
+          "start": 34.0909,
+          "end": 34.6409
+        }
+      ]
+    },
+    {
+      "start": 35.1461,
+      "end": 35.7061,
+      "text": "When a card",
+      "words": [
+        {
+          "text": "When",
+          "start": 35.1461,
+          "end": 35.3061
+        },
+        {
+          "text": "a",
+          "start": 35.3061,
+          "end": 35.3461
+        },
+        {
+          "text": "card",
+          "start": 35.3461,
+          "end": 35.7061
+        }
+      ]
+    },
+    {
+      "start": 35.7061,
+      "end": 36.1961,
+      "text": "passed through",
+      "words": [
+        {
+          "text": "passed",
+          "start": 35.7061,
+          "end": 36.0161
+        },
+        {
+          "text": "through",
+          "start": 36.0161,
+          "end": 36.1961
+        }
+      ]
+    },
+    {
+      "start": 36.1961,
+      "end": 36.9561,
+      "text": "the machine,",
+      "words": [
+        {
+          "text": "the",
+          "start": 36.1961,
+          "end": 36.2561
+        },
+        {
+          "text": "machine,",
+          "start": 36.2561,
+          "end": 36.8661
+        }
+      ]
+    },
+    {
+      "start": 37.0961,
+      "end": 37.8361,
+      "text": "tiny pins",
+      "words": [
+        {
+          "text": "tiny",
+          "start": 37.0961,
+          "end": 37.4861
+        },
+        {
+          "text": "pins",
+          "start": 37.4861,
+          "end": 37.8361
+        }
+      ]
+    },
+    {
+      "start": 37.8361,
+      "end": 38.9661,
+      "text": "detected the holes.",
+      "words": [
+        {
+          "text": "detected",
+          "start": 37.8361,
+          "end": 38.2961
+        },
+        {
+          "text": "the",
+          "start": 38.2961,
+          "end": 38.3661
+        },
+        {
+          "text": "holes.",
+          "start": 38.3661,
+          "end": 38.8761
+        }
+      ]
+    },
+    {
+      "start": 39.1961,
+      "end": 39.4961,
+      "text": "Where there",
+      "words": [
+        {
+          "text": "Where",
+          "start": 39.1961,
+          "end": 39.3761
+        },
+        {
+          "text": "there",
+          "start": 39.3761,
+          "end": 39.4961
+        }
+      ]
+    },
+    {
+      "start": 39.4961,
+      "end": 40.2961,
+      "text": "was a hole,",
+      "words": [
+        {
+          "text": "was",
+          "start": 39.4961,
+          "end": 39.6161
+        },
+        {
+          "text": "a",
+          "start": 39.6161,
+          "end": 39.6761
+        },
+        {
+          "text": "hole,",
+          "start": 39.6761,
+          "end": 40.2061
+        }
+      ]
+    },
+    {
+      "start": 40.4061,
+      "end": 40.9661,
+      "text": "a pin could",
+      "words": [
+        {
+          "text": "a",
+          "start": 40.4061,
+          "end": 40.4961
+        },
+        {
+          "text": "pin",
+          "start": 40.4961,
+          "end": 40.8161
+        },
+        {
+          "text": "could",
+          "start": 40.8161,
+          "end": 40.9661
+        }
+      ]
+    },
+    {
+      "start": 40.9661,
+      "end": 41.8261,
+      "text": "pass through,",
+      "words": [
+        {
+          "text": "pass",
+          "start": 40.9661,
+          "end": 41.2761
+        },
+        {
+          "text": "through,",
+          "start": 41.2761,
+          "end": 41.7361
+        }
+      ]
+    },
+    {
+      "start": 41.9661,
+      "end": 42.7161,
+      "text": "allowing a thread",
+      "words": [
+        {
+          "text": "allowing",
+          "start": 41.9661,
+          "end": 42.3561
+        },
+        {
+          "text": "a",
+          "start": 42.3561,
+          "end": 42.3961
+        },
+        {
+          "text": "thread",
+          "start": 42.3961,
+          "end": 42.7161
+        }
+      ]
+    },
+    {
+      "start": 42.7161,
+      "end": 43.4961,
+      "text": "to be lifted.",
+      "words": [
+        {
+          "text": "to",
+          "start": 42.7161,
+          "end": 42.7861
+        },
+        {
+          "text": "be",
+          "start": 42.7861,
+          "end": 42.8961
+        },
+        {
+          "text": "lifted.",
+          "start": 42.8961,
+          "end": 43.4061
+        }
+      ]
+    },
+    {
+      "start": 43.7761,
+      "end": 44.1461,
+      "text": "Where there was",
+      "words": [
+        {
+          "text": "Where",
+          "start": 43.7761,
+          "end": 43.9161
+        },
+        {
+          "text": "there",
+          "start": 43.9161,
+          "end": 44.0261
+        },
+        {
+          "text": "was",
+          "start": 44.0261,
+          "end": 44.1461
+        }
+      ]
+    },
+    {
+      "start": 44.1461,
+      "end": 44.9161,
+      "text": "no hole,",
+      "words": [
+        {
+          "text": "no",
+          "start": 44.1461,
+          "end": 44.4061
+        },
+        {
+          "text": "hole,",
+          "start": 44.4061,
+          "end": 44.8261
+        }
+      ]
+    },
+    {
+      "start": 45.0561,
+      "end": 45.5061,
+      "text": "the thread",
+      "words": [
+        {
+          "text": "the",
+          "start": 45.0561,
+          "end": 45.1361
+        },
+        {
+          "text": "thread",
+          "start": 45.1361,
+          "end": 45.5061
+        }
+      ]
+    },
+    {
+      "start": 45.5061,
+      "end": 46.3761,
+      "text": "stayed down.",
+      "words": [
+        {
+          "text": "stayed",
+          "start": 45.5061,
+          "end": 45.8361
+        },
+        {
+          "text": "down.",
+          "start": 45.8361,
+          "end": 46.2861
+        }
+      ]
+    },
+    {
+      "start": 46.5661,
+      "end": 46.9061,
+      "text": "And just",
+      "words": [
+        {
+          "text": "And",
+          "start": 46.5661,
+          "end": 46.7161
+        },
+        {
+          "text": "just",
+          "start": 46.7161,
+          "end": 46.9061
+        }
+      ]
+    },
+    {
+      "start": 46.9061,
+      "end": 47.5561,
+      "text": "like that,",
+      "words": [
+        {
+          "text": "like",
+          "start": 46.9061,
+          "end": 47.0761
+        },
+        {
+          "text": "that,",
+          "start": 47.0761,
+          "end": 47.4661
+        }
+      ]
+    },
+    {
+      "start": 47.6961,
+      "end": 48.5361,
+      "text": "the machine knew",
+      "words": [
+        {
+          "text": "the",
+          "start": 47.6961,
+          "end": 47.7861
+        },
+        {
+          "text": "machine",
+          "start": 47.7861,
+          "end": 48.1761
+        },
+        {
+          "text": "knew",
+          "start": 48.1761,
+          "end": 48.5361
+        }
+      ]
+    },
+    {
+      "start": 48.5361,
+      "end": 49.4261,
+      "text": "exactly which",
+      "words": [
+        {
+          "text": "exactly",
+          "start": 48.5361,
+          "end": 49.1661
+        },
+        {
+          "text": "which",
+          "start": 49.1661,
+          "end": 49.4261
+        }
+      ]
+    },
+    {
+      "start": 49.4261,
+      "end": 50.3961,
+      "text": "threads to raise",
+      "words": [
+        {
+          "text": "threads",
+          "start": 49.4261,
+          "end": 49.7361
+        },
+        {
+          "text": "to",
+          "start": 49.7361,
+          "end": 49.8261
+        },
+        {
+          "text": "raise",
+          "start": 49.8261,
+          "end": 50.3061
+        }
+      ]
+    },
+    {
+      "start": 50.5561,
+      "end": 51.1561,
+      "text": "and which to",
+      "words": [
+        {
+          "text": "and",
+          "start": 50.5561,
+          "end": 50.7261
+        },
+        {
+          "text": "which",
+          "start": 50.7261,
+          "end": 51.0561
+        },
+        {
+          "text": "to",
+          "start": 51.0561,
+          "end": 51.1561
+        }
+      ]
+    },
+    {
+      "start": 51.1561,
+      "end": 51.8461,
+      "text": "leave alone!",
+      "words": [
+        {
+          "text": "leave",
+          "start": 51.1561,
+          "end": 51.3561
+        },
+        {
+          "text": "alone!",
+          "start": 51.3561,
+          "end": 51.7561
+        }
+      ]
+    },
+    {
+      "start": 52.1271,
+      "end": 52.8971,
+      "text": "By feeding it",
+      "words": [
+        {
+          "text": "By",
+          "start": 52.1271,
+          "end": 52.3671
+        },
+        {
+          "text": "feeding",
+          "start": 52.3671,
+          "end": 52.7771
+        },
+        {
+          "text": "it",
+          "start": 52.7771,
+          "end": 52.8971
+        }
+      ]
+    },
+    {
+      "start": 52.8971,
+      "end": 53.6171,
+      "text": "a different set",
+      "words": [
+        {
+          "text": "a",
+          "start": 52.8971,
+          "end": 52.9471
+        },
+        {
+          "text": "different",
+          "start": 52.9471,
+          "end": 53.3671
+        },
+        {
+          "text": "set",
+          "start": 53.3671,
+          "end": 53.6171
+        }
+      ]
+    },
+    {
+      "start": 53.6171,
+      "end": 54.4671,
+      "text": "of cards,",
+      "words": [
+        {
+          "text": "of",
+          "start": 53.6171,
+          "end": 53.7071
+        },
+        {
+          "text": "cards,",
+          "start": 53.7071,
+          "end": 54.3771
+        }
+      ]
+    },
+    {
+      "start": 54.5771,
+      "end": 55.1671,
+      "text": "weavers could",
+      "words": [
+        {
+          "text": "weavers",
+          "start": 54.5771,
+          "end": 55.0171
+        },
+        {
+          "text": "could",
+          "start": 55.0171,
+          "end": 55.1671
+        }
+      ]
+    },
+    {
+      "start": 55.1671,
+      "end": 56.1971,
+      "text": "create completely",
+      "words": [
+        {
+          "text": "create",
+          "start": 55.1671,
+          "end": 55.5271
+        },
+        {
+          "text": "completely",
+          "start": 55.5271,
+          "end": 56.1971
+        }
+      ]
+    },
+    {
+      "start": 56.1971,
+      "end": 57.2871,
+      "text": "different patterns",
+      "words": [
+        {
+          "text": "different",
+          "start": 56.1971,
+          "end": 56.5971
+        },
+        {
+          "text": "patterns",
+          "start": 56.5971,
+          "end": 57.1971
+        }
+      ]
+    },
+    {
+      "start": 57.3471,
+      "end": 58.2971,
+      "text": "without rebuilding",
+      "words": [
+        {
+          "text": "without",
+          "start": 57.3471,
+          "end": 57.6771
+        },
+        {
+          "text": "rebuilding",
+          "start": 57.6771,
+          "end": 58.2971
+        }
+      ]
+    },
+    {
+      "start": 58.2971,
+      "end": 58.9971,
+      "text": "the machine.",
+      "words": [
+        {
+          "text": "the",
+          "start": 58.2971,
+          "end": 58.3671
+        },
+        {
+          "text": "machine.",
+          "start": 58.3671,
+          "end": 58.9071
+        }
+      ]
+    },
+    {
+      "start": 59.5771,
+      "end": 61.1671,
+      "text": "Pretty clever, right?",
+      "words": [
+        {
+          "text": "Pretty",
+          "start": 59.5771,
+          "end": 59.7971
+        },
+        {
+          "text": "clever,",
+          "start": 59.7971,
+          "end": 60.1871
+        },
+        {
+          "text": "right?",
+          "start": 60.6271,
+          "end": 61.0771
+        }
+      ]
+    },
+    {
+      "start": 61.2984,
+      "end": 62.3384,
+      "text": "But this invention",
+      "words": [
+        {
+          "text": "But",
+          "start": 61.2984,
+          "end": 61.5284
+        },
+        {
+          "text": "this",
+          "start": 61.5284,
+          "end": 61.7484
+        },
+        {
+          "text": "invention",
+          "start": 61.7484,
+          "end": 62.3384
+        }
+      ]
+    },
+    {
+      "start": 62.3384,
+      "end": 63.3284,
+      "text": "inspired something",
+      "words": [
+        {
+          "text": "inspired",
+          "start": 62.3384,
+          "end": 62.8384
+        },
+        {
+          "text": "something",
+          "start": 62.8384,
+          "end": 63.3284
+        }
+      ]
+    },
+    {
+      "start": 63.3284,
+      "end": 64.1184,
+      "text": "much bigger.",
+      "words": [
+        {
+          "text": "much",
+          "start": 63.3284,
+          "end": 63.6184
+        },
+        {
+          "text": "bigger.",
+          "start": 63.6184,
+          "end": 64.0284
+        }
+      ]
+    },
+    {
+      "start": 64.4184,
+      "end": 65.3284,
+      "text": "Years later,",
+      "words": [
+        {
+          "text": "Years",
+          "start": 64.4184,
+          "end": 64.7584
+        },
+        {
+          "text": "later,",
+          "start": 64.7584,
+          "end": 65.2384
+        }
+      ]
+    },
+    {
+      "start": 65.3984,
+      "end": 66.5084,
+      "text": "mathematician Charles",
+      "words": [
+        {
+          "text": "mathematician",
+          "start": 65.3984,
+          "end": 66.1184
+        },
+        {
+          "text": "Charles",
+          "start": 66.1184,
+          "end": 66.5084
+        }
+      ]
+    },
+    {
+      "start": 66.5084,
+      "end": 67.4584,
+      "text": "Babbage saw",
+      "words": [
+        {
+          "text": "Babbage",
+          "start": 66.5084,
+          "end": 67.1684
+        },
+        {
+          "text": "saw",
+          "start": 67.1684,
+          "end": 67.4584
+        }
+      ]
+    },
+    {
+      "start": 67.4584,
+      "end": 68.1384,
+      "text": "how punched",
+      "words": [
+        {
+          "text": "how",
+          "start": 67.4584,
+          "end": 67.6784
+        },
+        {
+          "text": "punched",
+          "start": 67.6784,
+          "end": 68.1384
+        }
+      ]
+    },
+    {
+      "start": 68.1384,
+      "end": 69.2084,
+      "text": "cards could control",
+      "words": [
+        {
+          "text": "cards",
+          "start": 68.1384,
+          "end": 68.5484
+        },
+        {
+          "text": "could",
+          "start": 68.5484,
+          "end": 68.7284
+        },
+        {
+          "text": "control",
+          "start": 68.7284,
+          "end": 69.2084
+        }
+      ]
+    },
+    {
+      "start": 69.2084,
+      "end": 69.9484,
+      "text": "a machine.",
+      "words": [
+        {
+          "text": "a",
+          "start": 69.2084,
+          "end": 69.2384
+        },
+        {
+          "text": "machine.",
+          "start": 69.2384,
+          "end": 69.8584
+        }
+      ]
+    },
+    {
+      "start": 70.1284,
+      "end": 70.7784,
+      "text": "He borrowed",
+      "words": [
+        {
+          "text": "He",
+          "start": 70.1284,
+          "end": 70.2484
+        },
+        {
+          "text": "borrowed",
+          "start": 70.2484,
+          "end": 70.7784
+        }
+      ]
+    },
+    {
+      "start": 70.7784,
+      "end": 71.5484,
+      "text": "this idea for",
+      "words": [
+        {
+          "text": "this",
+          "start": 70.7784,
+          "end": 71.0084
+        },
+        {
+          "text": "idea",
+          "start": 71.0084,
+          "end": 71.4284
+        },
+        {
+          "text": "for",
+          "start": 71.4284,
+          "end": 71.5484
+        }
+      ]
+    },
+    {
+      "start": 71.5484,
+      "end": 72.2584,
+      "text": "his proposed",
+      "words": [
+        {
+          "text": "his",
+          "start": 71.5484,
+          "end": 71.7384
+        },
+        {
+          "text": "proposed",
+          "start": 71.7384,
+          "end": 72.2584
+        }
+      ]
+    },
+    {
+      "start": 72.2584,
+      "end": 73.4184,
+      "text": "Analytical Engine \u2014",
+      "words": [
+        {
+          "text": "Analytical",
+          "start": 72.2584,
+          "end": 72.9084
+        },
+        {
+          "text": "Engine \u2014",
+          "start": 72.9084,
+          "end": 73.3284
+        }
+      ]
+    },
+    {
+      "start": 73.6084,
+      "end": 74.5384,
+      "text": "an early design",
+      "words": [
+        {
+          "text": "an",
+          "start": 73.6084,
+          "end": 73.7684
+        },
+        {
+          "text": "early",
+          "start": 73.7684,
+          "end": 74.0784
+        },
+        {
+          "text": "design",
+          "start": 74.0784,
+          "end": 74.5384
+        }
+      ]
+    },
+    {
+      "start": 74.5384,
+      "end": 75.4584,
+      "text": "for a programmable",
+      "words": [
+        {
+          "text": "for",
+          "start": 74.5384,
+          "end": 74.7284
+        },
+        {
+          "text": "a",
+          "start": 74.7284,
+          "end": 74.7584
+        },
+        {
+          "text": "programmable",
+          "start": 74.7584,
+          "end": 75.4584
+        }
+      ]
+    },
+    {
+      "start": 75.4584,
+      "end": 76.5484,
+      "text": "mechanical computer.",
+      "words": [
+        {
+          "text": "mechanical",
+          "start": 75.4584,
+          "end": 75.9584
+        },
+        {
+          "text": "computer.",
+          "start": 75.9584,
+          "end": 76.4584
+        }
+      ]
+    },
+    {
+      "start": 76.7784,
+      "end": 77.7984,
+      "text": "And mathematician",
+      "words": [
+        {
+          "text": "And",
+          "start": 76.7784,
+          "end": 77.0384
+        },
+        {
+          "text": "mathematician",
+          "start": 77.0384,
+          "end": 77.7984
+        }
+      ]
+    },
+    {
+      "start": 77.7984,
+      "end": 78.5584,
+      "text": "Ada Lovelace",
+      "words": [
+        {
+          "text": "Ada",
+          "start": 77.7984,
+          "end": 78.0684
+        },
+        {
+          "text": "Lovelace",
+          "start": 78.0684,
+          "end": 78.5584
+        }
+      ]
+    },
+    {
+      "start": 78.5584,
+      "end": 79.4684,
+      "text": "even described",
+      "words": [
+        {
+          "text": "even",
+          "start": 78.5584,
+          "end": 78.9484
+        },
+        {
+          "text": "described",
+          "start": 78.9484,
+          "end": 79.4684
+        }
+      ]
+    },
+    {
+      "start": 79.4684,
+      "end": 80.7784,
+      "text": "the connection beautifully:",
+      "words": [
+        {
+          "text": "the",
+          "start": 79.4684,
+          "end": 79.5484
+        },
+        {
+          "text": "connection",
+          "start": 79.5484,
+          "end": 80.0784
+        },
+        {
+          "text": "beautifully:",
+          "start": 80.0784,
+          "end": 80.6884
+        }
+      ]
+    },
+    {
+      "start": 81.0384,
+      "end": 81.7884,
+      "text": "The Analytical",
+      "words": [
+        {
+          "text": "The",
+          "start": 81.0384,
+          "end": 81.1884
+        },
+        {
+          "text": "Analytical",
+          "start": 81.1884,
+          "end": 81.7884
+        }
+      ]
+    },
+    {
+      "start": 81.7884,
+      "end": 82.7084,
+      "text": "Engine could weave",
+      "words": [
+        {
+          "text": "Engine",
+          "start": 81.7884,
+          "end": 82.1784
+        },
+        {
+          "text": "could",
+          "start": 82.1784,
+          "end": 82.3684
+        },
+        {
+          "text": "weave",
+          "start": 82.3684,
+          "end": 82.7084
+        }
+      ]
+    },
+    {
+      "start": 82.7084,
+      "end": 84.1784,
+      "text": "algebraical patterns,",
+      "words": [
+        {
+          "text": "algebraical",
+          "start": 82.7084,
+          "end": 83.4284
+        },
+        {
+          "text": "patterns,",
+          "start": 83.4284,
+          "end": 84.0884
+        }
+      ]
+    },
+    {
+      "start": 84.3384,
+      "end": 85.0284,
+      "text": "just as the",
+      "words": [
+        {
+          "text": "just",
+          "start": 84.3384,
+          "end": 84.7284
+        },
+        {
+          "text": "as",
+          "start": 84.7284,
+          "end": 84.9484
+        },
+        {
+          "text": "the",
+          "start": 84.9484,
+          "end": 85.0284
+        }
+      ]
+    },
+    {
+      "start": 85.0284,
+      "end": 85.9284,
+      "text": "Jacquard loom",
+      "words": [
+        {
+          "text": "Jacquard",
+          "start": 85.0284,
+          "end": 85.5284
+        },
+        {
+          "text": "loom",
+          "start": 85.5284,
+          "end": 85.9284
+        }
+      ]
+    },
+    {
+      "start": 85.9284,
+      "end": 86.7684,
+      "text": "weaves flowers",
+      "words": [
+        {
+          "text": "weaves",
+          "start": 85.9284,
+          "end": 86.2684
+        },
+        {
+          "text": "flowers",
+          "start": 86.2684,
+          "end": 86.7684
+        }
+      ]
+    },
+    {
+      "start": 86.7684,
+      "end": 87.5484,
+      "text": "and leaves.",
+      "words": [
+        {
+          "text": "and",
+          "start": 86.7684,
+          "end": 86.9084
+        },
+        {
+          "text": "leaves.",
+          "start": 86.9084,
+          "end": 87.4584
+        }
+      ]
+    },
+    {
+      "start": 87.9746,
+      "end": 88.7346,
+      "text": "Now here's the",
+      "words": [
+        {
+          "text": "Now",
+          "start": 87.9746,
+          "end": 88.3446
+        },
+        {
+          "text": "here's",
+          "start": 88.3446,
+          "end": 88.6546
+        },
+        {
+          "text": "the",
+          "start": 88.6546,
+          "end": 88.7346
+        }
+      ]
+    },
+    {
+      "start": 88.7346,
+      "end": 89.7946,
+      "text": "mind-blowing part\u2026",
+      "words": [
+        {
+          "text": "mind-blowing",
+          "start": 88.7346,
+          "end": 89.3246
+        },
+        {
+          "text": "part\u2026",
+          "start": 89.3246,
+          "end": 89.7046
+        }
+      ]
+    },
+    {
+      "start": 90.1846,
+      "end": 90.9046,
+      "text": "The machine that",
+      "words": [
+        {
+          "text": "The",
+          "start": 90.1846,
+          "end": 90.2846
+        },
+        {
+          "text": "machine",
+          "start": 90.2846,
+          "end": 90.7546
+        },
+        {
+          "text": "that",
+          "start": 90.7546,
+          "end": 90.9046
+        }
+      ]
+    },
+    {
+      "start": 90.9046,
+      "end": 91.7446,
+      "text": "helped inspire",
+      "words": [
+        {
+          "text": "helped",
+          "start": 90.9046,
+          "end": 91.1746
+        },
+        {
+          "text": "inspire",
+          "start": 91.1746,
+          "end": 91.7446
+        }
+      ]
+    },
+    {
+      "start": 91.7446,
+      "end": 92.4146,
+      "text": "an important",
+      "words": [
+        {
+          "text": "an",
+          "start": 91.7446,
+          "end": 91.8746
+        },
+        {
+          "text": "important",
+          "start": 91.8746,
+          "end": 92.4146
+        }
+      ]
+    },
+    {
+      "start": 92.4146,
+      "end": 93.3146,
+      "text": "idea in computer",
+      "words": [
+        {
+          "text": "idea",
+          "start": 92.4146,
+          "end": 92.7746
+        },
+        {
+          "text": "in",
+          "start": 92.7746,
+          "end": 92.8846
+        },
+        {
+          "text": "computer",
+          "start": 92.8846,
+          "end": 93.3146
+        }
+      ]
+    },
+    {
+      "start": 93.3146,
+      "end": 94.3146,
+      "text": "programming wasn't",
+      "words": [
+        {
+          "text": "programming",
+          "start": 93.3146,
+          "end": 93.9246
+        },
+        {
+          "text": "wasn't",
+          "start": 93.9246,
+          "end": 94.3146
+        }
+      ]
+    },
+    {
+      "start": 94.3146,
+      "end": 95.2746,
+      "text": "originally designed",
+      "words": [
+        {
+          "text": "originally",
+          "start": 94.3146,
+          "end": 94.7946
+        },
+        {
+          "text": "designed",
+          "start": 94.7946,
+          "end": 95.2746
+        }
+      ]
+    },
+    {
+      "start": 95.2746,
+      "end": 96.4746,
+      "text": "to calculate numbers.",
+      "words": [
+        {
+          "text": "to",
+          "start": 95.2746,
+          "end": 95.3546
+        },
+        {
+          "text": "calculate",
+          "start": 95.3546,
+          "end": 95.8846
+        },
+        {
+          "text": "numbers.",
+          "start": 95.8846,
+          "end": 96.3846
+        }
+      ]
+    },
+    {
+      "start": 96.7046,
+      "end": 97.4546,
+      "text": "It was designed",
+      "words": [
+        {
+          "text": "It",
+          "start": 96.7046,
+          "end": 96.8346
+        },
+        {
+          "text": "was",
+          "start": 96.8346,
+          "end": 97.0046
+        },
+        {
+          "text": "designed",
+          "start": 97.0046,
+          "end": 97.4546
+        }
+      ]
+    },
+    {
+      "start": 97.4546,
+      "end": 98.6246,
+      "text": "to weave fabric!",
+      "words": [
+        {
+          "text": "to",
+          "start": 97.4546,
+          "end": 97.5546
+        },
+        {
+          "text": "weave",
+          "start": 97.5546,
+          "end": 97.8746
+        },
+        {
+          "text": "fabric!",
+          "start": 97.8746,
+          "end": 98.5346
+        }
+      ]
+    },
+    {
+      "start": 98.8246,
+      "end": 99.7646,
+      "text": "From threads and",
+      "words": [
+        {
+          "text": "From",
+          "start": 98.8246,
+          "end": 99.0846
+        },
+        {
+          "text": "threads",
+          "start": 99.0846,
+          "end": 99.5646
+        },
+        {
+          "text": "and",
+          "start": 99.5646,
+          "end": 99.7646
+        }
+      ]
+    },
+    {
+      "start": 99.7646,
+      "end": 100.8546,
+      "text": "punched cards\u2026",
+      "words": [
+        {
+          "text": "punched",
+          "start": 99.7646,
+          "end": 100.1846
+        },
+        {
+          "text": "cards\u2026",
+          "start": 100.1846,
+          "end": 100.7646
+        }
+      ]
+    },
+    {
+      "start": 101.1346,
+      "end": 101.9646,
+      "text": "to the technology",
+      "words": [
+        {
+          "text": "to",
+          "start": 101.1346,
+          "end": 101.2446
+        },
+        {
+          "text": "the",
+          "start": 101.2446,
+          "end": 101.3546
+        },
+        {
+          "text": "technology",
+          "start": 101.3546,
+          "end": 101.9646
+        }
+      ]
+    },
+    {
+      "start": 101.9646,
+      "end": 103.5046,
+      "text": "behind modern computing.",
+      "words": [
+        {
+          "text": "behind",
+          "start": 101.9646,
+          "end": 102.4246
+        },
+        {
+          "text": "modern",
+          "start": 102.4246,
+          "end": 102.7446
+        },
+        {
+          "text": "computing.",
+          "start": 102.7446,
+          "end": 103.4146
+        }
+      ]
+    },
+    {
+      "start": 103.8246,
+      "end": 105.2446,
+      "text": "Sometimes, the biggest",
+      "words": [
+        {
+          "text": "Sometimes,",
+          "start": 103.8246,
+          "end": 104.5246
+        },
+        {
+          "text": "the",
+          "start": 104.7046,
+          "end": 104.8246
+        },
+        {
+          "text": "biggest",
+          "start": 104.8246,
+          "end": 105.2446
+        }
+      ]
+    },
+    {
+      "start": 105.2446,
+      "end": 106.2046,
+      "text": "inventions come",
+      "words": [
+        {
+          "text": "inventions",
+          "start": 105.2446,
+          "end": 105.9446
+        },
+        {
+          "text": "come",
+          "start": 105.9446,
+          "end": 106.2046
+        }
+      ]
+    },
+    {
+      "start": 106.2046,
+      "end": 106.8046,
+      "text": "from the most",
+      "words": [
+        {
+          "text": "from",
+          "start": 106.2046,
+          "end": 106.4146
+        },
+        {
+          "text": "the",
+          "start": 106.4146,
+          "end": 106.4846
+        },
+        {
+          "text": "most",
+          "start": 106.4846,
+          "end": 106.8046
+        }
+      ]
+    },
+    {
+      "start": 106.8046,
+      "end": 108.3746,
+      "text": "unexpected places!",
+      "words": [
+        {
+          "text": "unexpected",
+          "start": 106.8046,
+          "end": 107.6346
+        },
+        {
+          "text": "places!",
+          "start": 107.6346,
+          "end": 108.2846
+        }
+      ]
+    },
+    {
+      "start": 108.5446,
+      "end": 110.5346,
+      "text": "Follow AnimationJsx",
+      "words": [
+        {
+          "text": "Follow",
+          "start": 108.5446,
+          "end": 108.9046
+        },
+        {
+          "text": "AnimationJsx",
+          "start": 108.9046,
+          "end": 110.4446
+        }
+      ]
+    },
+    {
+      "start": 110.6646,
+      "end": 111.0646,
+      "text": "for more",
+      "words": [
+        {
+          "text": "for",
+          "start": 110.6646,
+          "end": 110.8246
+        },
+        {
+          "text": "more",
+          "start": 110.8246,
+          "end": 111.0646
+        }
+      ]
+    },
+    {
+      "start": 111.0646,
+      "end": 112.3746,
+      "text": "incredible stories",
+      "words": [
+        {
+          "text": "incredible",
+          "start": 111.0646,
+          "end": 111.5846
+        },
+        {
+          "text": "stories",
+          "start": 111.5846,
+          "end": 112.2846
+        }
+      ]
+    },
+    {
+      "start": 112.5646,
+      "end": 114.1346,
+      "text": "behind everyday technology.",
+      "words": [
+        {
+          "text": "behind",
+          "start": 112.5646,
+          "end": 112.9046
+        },
+        {
+          "text": "everyday",
+          "start": 112.9046,
+          "end": 113.4046
+        },
+        {
+          "text": "technology.",
+          "start": 113.4046,
+          "end": 114.1346
+        }
+      ]
+    }
+  ],
+  "timingMethod": "Transcript-constrained PocketSphinx 5.1.1 acoustic word alignment at 100Hz on original WAVs; spoken-form normalization (1800s, AnimationJsx) and ARPAbet entries for Babbage/Lovelace/Jacquard/algebraical where missing. Captions and visual beats use these measured word spans. Model-based, not an assertion of error-free phonetic boundaries.",
+  "words": [
+    {
+      "text": "What",
+      "phrase": 0,
+      "phraseWord": 0,
+      "start": 0.14,
+      "end": 0.38,
+      "spoken": [
+        "what"
+      ]
+    },
+    {
+      "text": "if",
+      "phrase": 0,
+      "phraseWord": 1,
+      "start": 0.38,
+      "end": 0.53,
+      "spoken": [
+        "if"
+      ]
+    },
+    {
+      "text": "I",
+      "phrase": 0,
+      "phraseWord": 2,
+      "start": 0.53,
+      "end": 0.63,
+      "spoken": [
+        "i"
+      ]
+    },
+    {
+      "text": "told",
+      "phrase": 0,
+      "phraseWord": 3,
+      "start": 0.63,
+      "end": 1.0,
+      "spoken": [
+        "told"
+      ]
+    },
+    {
+      "text": "you",
+      "phrase": 0,
+      "phraseWord": 4,
+      "start": 1.0,
+      "end": 1.2,
+      "spoken": [
+        "you"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 0,
+      "phraseWord": 5,
+      "start": 1.2,
+      "end": 1.31,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "one",
+      "phrase": 0,
+      "phraseWord": 6,
+      "start": 1.31,
+      "end": 1.58,
+      "spoken": [
+        "one"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 0,
+      "phraseWord": 7,
+      "start": 1.58,
+      "end": 1.67,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 0,
+      "phraseWord": 8,
+      "start": 1.67,
+      "end": 1.82,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "ideas",
+      "phrase": 0,
+      "phraseWord": 9,
+      "start": 1.82,
+      "end": 2.31,
+      "spoken": [
+        "ideas"
+      ]
+    },
+    {
+      "text": "behind",
+      "phrase": 0,
+      "phraseWord": 10,
+      "start": 2.31,
+      "end": 2.62,
+      "spoken": [
+        "behind"
+      ]
+    },
+    {
+      "text": "computer",
+      "phrase": 0,
+      "phraseWord": 11,
+      "start": 2.62,
+      "end": 3.08,
+      "spoken": [
+        "computer"
+      ]
+    },
+    {
+      "text": "programming",
+      "phrase": 0,
+      "phraseWord": 12,
+      "start": 3.08,
+      "end": 3.68,
+      "spoken": [
+        "programming"
+      ]
+    },
+    {
+      "text": "came",
+      "phrase": 0,
+      "phraseWord": 13,
+      "start": 3.68,
+      "end": 3.94,
+      "spoken": [
+        "came"
+      ]
+    },
+    {
+      "text": "from\u2026",
+      "phrase": 0,
+      "phraseWord": 14,
+      "start": 3.94,
+      "end": 4.39,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 1,
+      "phraseWord": 0,
+      "start": 4.66,
+      "end": 4.74,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "machine",
+      "phrase": 1,
+      "phraseWord": 1,
+      "start": 4.74,
+      "end": 5.32,
+      "spoken": [
+        "machine"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 1,
+      "phraseWord": 2,
+      "start": 5.32,
+      "end": 5.45,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "made",
+      "phrase": 1,
+      "phraseWord": 3,
+      "start": 5.45,
+      "end": 5.7,
+      "spoken": [
+        "made"
+      ]
+    },
+    {
+      "text": "clothes?",
+      "phrase": 1,
+      "phraseWord": 4,
+      "start": 5.7,
+      "end": 6.3,
+      "spoken": [
+        "clothes"
+      ]
+    },
+    {
+      "text": "Sounds",
+      "phrase": 2,
+      "phraseWord": 0,
+      "start": 6.76,
+      "end": 7.19,
+      "spoken": [
+        "sounds"
+      ]
+    },
+    {
+      "text": "strange,",
+      "phrase": 2,
+      "phraseWord": 1,
+      "start": 7.19,
+      "end": 7.82,
+      "spoken": [
+        "strange"
+      ]
+    },
+    {
+      "text": "right?",
+      "phrase": 2,
+      "phraseWord": 2,
+      "start": 8.12,
+      "end": 8.47,
+      "spoken": [
+        "right"
+      ]
+    },
+    {
+      "text": "But",
+      "phrase": 3,
+      "phraseWord": 0,
+      "start": 8.83,
+      "end": 9.08,
+      "spoken": [
+        "but"
+      ]
+    },
+    {
+      "text": "back",
+      "phrase": 3,
+      "phraseWord": 1,
+      "start": 9.08,
+      "end": 9.35,
+      "spoken": [
+        "back"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 3,
+      "phraseWord": 2,
+      "start": 9.35,
+      "end": 9.44,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 3,
+      "phraseWord": 3,
+      "start": 9.44,
+      "end": 9.55,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "1800s,",
+      "phrase": 3,
+      "phraseWord": 4,
+      "start": 9.55,
+      "end": 10.44,
+      "spoken": [
+        "eighteen",
+        "hundreds"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 3,
+      "phraseWord": 5,
+      "start": 10.72,
+      "end": 10.79,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "French",
+      "phrase": 3,
+      "phraseWord": 6,
+      "start": 10.79,
+      "end": 11.25,
+      "spoken": [
+        "french"
+      ]
+    },
+    {
+      "text": "inventor",
+      "phrase": 3,
+      "phraseWord": 7,
+      "start": 11.25,
+      "end": 11.8,
+      "spoken": [
+        "inventor"
+      ]
+    },
+    {
+      "text": "created",
+      "phrase": 3,
+      "phraseWord": 8,
+      "start": 11.8,
+      "end": 12.3,
+      "spoken": [
+        "created"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 3,
+      "phraseWord": 9,
+      "start": 12.3,
+      "end": 12.34,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "weaving",
+      "phrase": 3,
+      "phraseWord": 10,
+      "start": 12.34,
+      "end": 12.83,
+      "spoken": [
+        "weaving"
+      ]
+    },
+    {
+      "text": "machine",
+      "phrase": 3,
+      "phraseWord": 11,
+      "start": 12.83,
+      "end": 13.36,
+      "spoken": [
+        "machine"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 3,
+      "phraseWord": 12,
+      "start": 13.36,
+      "end": 13.51,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 3,
+      "phraseWord": 13,
+      "start": 13.51,
+      "end": 13.64,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "follow",
+      "phrase": 3,
+      "phraseWord": 14,
+      "start": 13.64,
+      "end": 14.03,
+      "spoken": [
+        "follow"
+      ]
+    },
+    {
+      "text": "instructions",
+      "phrase": 3,
+      "phraseWord": 15,
+      "start": 14.03,
+      "end": 14.78,
+      "spoken": [
+        "instructions"
+      ]
+    },
+    {
+      "text": "all",
+      "phrase": 3,
+      "phraseWord": 16,
+      "start": 14.78,
+      "end": 15.09,
+      "spoken": [
+        "all"
+      ]
+    },
+    {
+      "text": "by",
+      "phrase": 3,
+      "phraseWord": 17,
+      "start": 15.09,
+      "end": 15.3,
+      "spoken": [
+        "by"
+      ]
+    },
+    {
+      "text": "itself!",
+      "phrase": 3,
+      "phraseWord": 18,
+      "start": 15.3,
+      "end": 15.89,
+      "spoken": [
+        "itself"
+      ]
+    },
+    {
+      "text": "It",
+      "phrase": 4,
+      "phraseWord": 0,
+      "start": 16.2,
+      "end": 16.31,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 4,
+      "phraseWord": 1,
+      "start": 16.31,
+      "end": 16.47,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "called",
+      "phrase": 4,
+      "phraseWord": 2,
+      "start": 16.47,
+      "end": 16.98,
+      "spoken": [
+        "called"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 4,
+      "phraseWord": 3,
+      "start": 16.98,
+      "end": 17.22,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "Jacquard",
+      "phrase": 4,
+      "phraseWord": 4,
+      "start": 17.22,
+      "end": 17.76,
+      "spoken": [
+        "jacquard"
+      ]
+    },
+    {
+      "text": "loom.",
+      "phrase": 4,
+      "phraseWord": 5,
+      "start": 17.76,
+      "end": 18.15,
+      "spoken": [
+        "loom"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 5,
+      "phraseWord": 0,
+      "start": 18.5609,
+      "end": 18.7109,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "here's",
+      "phrase": 5,
+      "phraseWord": 1,
+      "start": 18.7109,
+      "end": 19.0709,
+      "spoken": [
+        "here's"
+      ]
+    },
+    {
+      "text": "where",
+      "phrase": 5,
+      "phraseWord": 2,
+      "start": 19.0709,
+      "end": 19.1809,
+      "spoken": [
+        "where"
+      ]
+    },
+    {
+      "text": "things",
+      "phrase": 5,
+      "phraseWord": 3,
+      "start": 19.1809,
+      "end": 19.4509,
+      "spoken": [
+        "things"
+      ]
+    },
+    {
+      "text": "get",
+      "phrase": 5,
+      "phraseWord": 4,
+      "start": 19.4509,
+      "end": 19.6109,
+      "spoken": [
+        "get"
+      ]
+    },
+    {
+      "text": "crazy.",
+      "phrase": 5,
+      "phraseWord": 5,
+      "start": 19.6109,
+      "end": 20.1909,
+      "spoken": [
+        "crazy"
+      ]
+    },
+    {
+      "text": "Instead",
+      "phrase": 6,
+      "phraseWord": 0,
+      "start": 20.6009,
+      "end": 20.9809,
+      "spoken": [
+        "instead"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 6,
+      "phraseWord": 1,
+      "start": 20.9809,
+      "end": 21.0609,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "having",
+      "phrase": 6,
+      "phraseWord": 2,
+      "start": 21.0609,
+      "end": 21.3309,
+      "spoken": [
+        "having"
+      ]
+    },
+    {
+      "text": "someone",
+      "phrase": 6,
+      "phraseWord": 3,
+      "start": 21.3309,
+      "end": 21.7009,
+      "spoken": [
+        "someone"
+      ]
+    },
+    {
+      "text": "manually",
+      "phrase": 6,
+      "phraseWord": 4,
+      "start": 21.7009,
+      "end": 22.1309,
+      "spoken": [
+        "manually"
+      ]
+    },
+    {
+      "text": "control",
+      "phrase": 6,
+      "phraseWord": 5,
+      "start": 22.1309,
+      "end": 22.6309,
+      "spoken": [
+        "control"
+      ]
+    },
+    {
+      "text": "every",
+      "phrase": 6,
+      "phraseWord": 6,
+      "start": 22.6309,
+      "end": 22.8709,
+      "spoken": [
+        "every"
+      ]
+    },
+    {
+      "text": "single",
+      "phrase": 6,
+      "phraseWord": 7,
+      "start": 22.8709,
+      "end": 23.1809,
+      "spoken": [
+        "single"
+      ]
+    },
+    {
+      "text": "thread,",
+      "phrase": 6,
+      "phraseWord": 8,
+      "start": 23.1809,
+      "end": 23.7009,
+      "spoken": [
+        "thread"
+      ]
+    },
+    {
+      "text": "this",
+      "phrase": 7,
+      "phraseWord": 0,
+      "start": 24.0409,
+      "end": 24.3009,
+      "spoken": [
+        "this"
+      ]
+    },
+    {
+      "text": "machine",
+      "phrase": 7,
+      "phraseWord": 1,
+      "start": 24.3009,
+      "end": 24.7409,
+      "spoken": [
+        "machine"
+      ]
+    },
+    {
+      "text": "used",
+      "phrase": 7,
+      "phraseWord": 2,
+      "start": 24.7409,
+      "end": 25.0409,
+      "spoken": [
+        "used"
+      ]
+    },
+    {
+      "text": "something",
+      "phrase": 7,
+      "phraseWord": 3,
+      "start": 25.0409,
+      "end": 25.5809,
+      "spoken": [
+        "something"
+      ]
+    },
+    {
+      "text": "unusual\u2026",
+      "phrase": 7,
+      "phraseWord": 4,
+      "start": 25.5809,
+      "end": 26.3509,
+      "spoken": [
+        "unusual"
+      ]
+    },
+    {
+      "text": "Punch",
+      "phrase": 8,
+      "phraseWord": 0,
+      "start": 26.6809,
+      "end": 27.0109,
+      "spoken": [
+        "punch"
+      ]
+    },
+    {
+      "text": "cards!",
+      "phrase": 8,
+      "phraseWord": 1,
+      "start": 27.0109,
+      "end": 27.5809,
+      "spoken": [
+        "cards"
+      ]
+    },
+    {
+      "text": "These",
+      "phrase": 9,
+      "phraseWord": 0,
+      "start": 27.9109,
+      "end": 28.1809,
+      "spoken": [
+        "these"
+      ]
+    },
+    {
+      "text": "were",
+      "phrase": 9,
+      "phraseWord": 1,
+      "start": 28.1809,
+      "end": 28.2509,
+      "spoken": [
+        "were"
+      ]
+    },
+    {
+      "text": "simple",
+      "phrase": 9,
+      "phraseWord": 2,
+      "start": 28.2509,
+      "end": 28.6309,
+      "spoken": [
+        "simple"
+      ]
+    },
+    {
+      "text": "cards",
+      "phrase": 9,
+      "phraseWord": 3,
+      "start": 28.6309,
+      "end": 29.0909,
+      "spoken": [
+        "cards"
+      ]
+    },
+    {
+      "text": "with",
+      "phrase": 9,
+      "phraseWord": 4,
+      "start": 29.0909,
+      "end": 29.2609,
+      "spoken": [
+        "with"
+      ]
+    },
+    {
+      "text": "tiny",
+      "phrase": 9,
+      "phraseWord": 5,
+      "start": 29.2609,
+      "end": 29.6209,
+      "spoken": [
+        "tiny"
+      ]
+    },
+    {
+      "text": "holes",
+      "phrase": 9,
+      "phraseWord": 6,
+      "start": 29.6209,
+      "end": 29.9809,
+      "spoken": [
+        "holes"
+      ]
+    },
+    {
+      "text": "punched",
+      "phrase": 9,
+      "phraseWord": 7,
+      "start": 29.9809,
+      "end": 30.3509,
+      "spoken": [
+        "punched"
+      ]
+    },
+    {
+      "text": "into",
+      "phrase": 9,
+      "phraseWord": 8,
+      "start": 30.3509,
+      "end": 30.5509,
+      "spoken": [
+        "into"
+      ]
+    },
+    {
+      "text": "them.",
+      "phrase": 9,
+      "phraseWord": 9,
+      "start": 30.5509,
+      "end": 30.7909,
+      "spoken": [
+        "them"
+      ]
+    },
+    {
+      "text": "Each",
+      "phrase": 10,
+      "phraseWord": 0,
+      "start": 31.0309,
+      "end": 31.2909,
+      "spoken": [
+        "each"
+      ]
+    },
+    {
+      "text": "card",
+      "phrase": 10,
+      "phraseWord": 1,
+      "start": 31.2909,
+      "end": 31.5909,
+      "spoken": [
+        "card"
+      ]
+    },
+    {
+      "text": "contained",
+      "phrase": 10,
+      "phraseWord": 2,
+      "start": 31.5909,
+      "end": 32.0109,
+      "spoken": [
+        "contained"
+      ]
+    },
+    {
+      "text": "instructions",
+      "phrase": 10,
+      "phraseWord": 3,
+      "start": 32.0109,
+      "end": 32.7309,
+      "spoken": [
+        "instructions"
+      ]
+    },
+    {
+      "text": "for",
+      "phrase": 10,
+      "phraseWord": 4,
+      "start": 32.7309,
+      "end": 32.8209,
+      "spoken": [
+        "for"
+      ]
+    },
+    {
+      "text": "one",
+      "phrase": 10,
+      "phraseWord": 5,
+      "start": 32.8209,
+      "end": 33.1209,
+      "spoken": [
+        "one"
+      ]
+    },
+    {
+      "text": "row",
+      "phrase": 10,
+      "phraseWord": 6,
+      "start": 33.1209,
+      "end": 33.4809,
+      "spoken": [
+        "row"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 10,
+      "phraseWord": 7,
+      "start": 33.4809,
+      "end": 33.5609,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 10,
+      "phraseWord": 8,
+      "start": 33.5609,
+      "end": 33.6609,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "fabric's",
+      "phrase": 10,
+      "phraseWord": 9,
+      "start": 33.6609,
+      "end": 34.0909,
+      "spoken": [
+        "fabric's"
+      ]
+    },
+    {
+      "text": "pattern.",
+      "phrase": 10,
+      "phraseWord": 10,
+      "start": 34.0909,
+      "end": 34.6409,
+      "spoken": [
+        "pattern"
+      ]
+    },
+    {
+      "text": "When",
+      "phrase": 11,
+      "phraseWord": 0,
+      "start": 35.1461,
+      "end": 35.3061,
+      "spoken": [
+        "when"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 11,
+      "phraseWord": 1,
+      "start": 35.3061,
+      "end": 35.3461,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "card",
+      "phrase": 11,
+      "phraseWord": 2,
+      "start": 35.3461,
+      "end": 35.7061,
+      "spoken": [
+        "card"
+      ]
+    },
+    {
+      "text": "passed",
+      "phrase": 11,
+      "phraseWord": 3,
+      "start": 35.7061,
+      "end": 36.0161,
+      "spoken": [
+        "passed"
+      ]
+    },
+    {
+      "text": "through",
+      "phrase": 11,
+      "phraseWord": 4,
+      "start": 36.0161,
+      "end": 36.1961,
+      "spoken": [
+        "through"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 11,
+      "phraseWord": 5,
+      "start": 36.1961,
+      "end": 36.2561,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "machine,",
+      "phrase": 11,
+      "phraseWord": 6,
+      "start": 36.2561,
+      "end": 36.8661,
+      "spoken": [
+        "machine"
+      ]
+    },
+    {
+      "text": "tiny",
+      "phrase": 11,
+      "phraseWord": 7,
+      "start": 37.0961,
+      "end": 37.4861,
+      "spoken": [
+        "tiny"
+      ]
+    },
+    {
+      "text": "pins",
+      "phrase": 11,
+      "phraseWord": 8,
+      "start": 37.4861,
+      "end": 37.8361,
+      "spoken": [
+        "pins"
+      ]
+    },
+    {
+      "text": "detected",
+      "phrase": 11,
+      "phraseWord": 9,
+      "start": 37.8361,
+      "end": 38.2961,
+      "spoken": [
+        "detected"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 11,
+      "phraseWord": 10,
+      "start": 38.2961,
+      "end": 38.3661,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "holes.",
+      "phrase": 11,
+      "phraseWord": 11,
+      "start": 38.3661,
+      "end": 38.8761,
+      "spoken": [
+        "holes"
+      ]
+    },
+    {
+      "text": "Where",
+      "phrase": 12,
+      "phraseWord": 0,
+      "start": 39.1961,
+      "end": 39.3761,
+      "spoken": [
+        "where"
+      ]
+    },
+    {
+      "text": "there",
+      "phrase": 12,
+      "phraseWord": 1,
+      "start": 39.3761,
+      "end": 39.4961,
+      "spoken": [
+        "there"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 12,
+      "phraseWord": 2,
+      "start": 39.4961,
+      "end": 39.6161,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 12,
+      "phraseWord": 3,
+      "start": 39.6161,
+      "end": 39.6761,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "hole,",
+      "phrase": 12,
+      "phraseWord": 4,
+      "start": 39.6761,
+      "end": 40.2061,
+      "spoken": [
+        "hole"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 12,
+      "phraseWord": 5,
+      "start": 40.4061,
+      "end": 40.4961,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "pin",
+      "phrase": 12,
+      "phraseWord": 6,
+      "start": 40.4961,
+      "end": 40.8161,
+      "spoken": [
+        "pin"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 12,
+      "phraseWord": 7,
+      "start": 40.8161,
+      "end": 40.9661,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "pass",
+      "phrase": 12,
+      "phraseWord": 8,
+      "start": 40.9661,
+      "end": 41.2761,
+      "spoken": [
+        "pass"
+      ]
+    },
+    {
+      "text": "through,",
+      "phrase": 12,
+      "phraseWord": 9,
+      "start": 41.2761,
+      "end": 41.7361,
+      "spoken": [
+        "through"
+      ]
+    },
+    {
+      "text": "allowing",
+      "phrase": 12,
+      "phraseWord": 10,
+      "start": 41.9661,
+      "end": 42.3561,
+      "spoken": [
+        "allowing"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 12,
+      "phraseWord": 11,
+      "start": 42.3561,
+      "end": 42.3961,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "thread",
+      "phrase": 12,
+      "phraseWord": 12,
+      "start": 42.3961,
+      "end": 42.7161,
+      "spoken": [
+        "thread"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 12,
+      "phraseWord": 13,
+      "start": 42.7161,
+      "end": 42.7861,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "be",
+      "phrase": 12,
+      "phraseWord": 14,
+      "start": 42.7861,
+      "end": 42.8961,
+      "spoken": [
+        "be"
+      ]
+    },
+    {
+      "text": "lifted.",
+      "phrase": 12,
+      "phraseWord": 15,
+      "start": 42.8961,
+      "end": 43.4061,
+      "spoken": [
+        "lifted"
+      ]
+    },
+    {
+      "text": "Where",
+      "phrase": 13,
+      "phraseWord": 0,
+      "start": 43.7761,
+      "end": 43.9161,
+      "spoken": [
+        "where"
+      ]
+    },
+    {
+      "text": "there",
+      "phrase": 13,
+      "phraseWord": 1,
+      "start": 43.9161,
+      "end": 44.0261,
+      "spoken": [
+        "there"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 13,
+      "phraseWord": 2,
+      "start": 44.0261,
+      "end": 44.1461,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "no",
+      "phrase": 13,
+      "phraseWord": 3,
+      "start": 44.1461,
+      "end": 44.4061,
+      "spoken": [
+        "no"
+      ]
+    },
+    {
+      "text": "hole,",
+      "phrase": 13,
+      "phraseWord": 4,
+      "start": 44.4061,
+      "end": 44.8261,
+      "spoken": [
+        "hole"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 13,
+      "phraseWord": 5,
+      "start": 45.0561,
+      "end": 45.1361,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "thread",
+      "phrase": 13,
+      "phraseWord": 6,
+      "start": 45.1361,
+      "end": 45.5061,
+      "spoken": [
+        "thread"
+      ]
+    },
+    {
+      "text": "stayed",
+      "phrase": 13,
+      "phraseWord": 7,
+      "start": 45.5061,
+      "end": 45.8361,
+      "spoken": [
+        "stayed"
+      ]
+    },
+    {
+      "text": "down.",
+      "phrase": 13,
+      "phraseWord": 8,
+      "start": 45.8361,
+      "end": 46.2861,
+      "spoken": [
+        "down"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 14,
+      "phraseWord": 0,
+      "start": 46.5661,
+      "end": 46.7161,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "just",
+      "phrase": 14,
+      "phraseWord": 1,
+      "start": 46.7161,
+      "end": 46.9061,
+      "spoken": [
+        "just"
+      ]
+    },
+    {
+      "text": "like",
+      "phrase": 14,
+      "phraseWord": 2,
+      "start": 46.9061,
+      "end": 47.0761,
+      "spoken": [
+        "like"
+      ]
+    },
+    {
+      "text": "that,",
+      "phrase": 14,
+      "phraseWord": 3,
+      "start": 47.0761,
+      "end": 47.4661,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 14,
+      "phraseWord": 4,
+      "start": 47.6961,
+      "end": 47.7861,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "machine",
+      "phrase": 14,
+      "phraseWord": 5,
+      "start": 47.7861,
+      "end": 48.1761,
+      "spoken": [
+        "machine"
+      ]
+    },
+    {
+      "text": "knew",
+      "phrase": 14,
+      "phraseWord": 6,
+      "start": 48.1761,
+      "end": 48.5361,
+      "spoken": [
+        "knew"
+      ]
+    },
+    {
+      "text": "exactly",
+      "phrase": 14,
+      "phraseWord": 7,
+      "start": 48.5361,
+      "end": 49.1661,
+      "spoken": [
+        "exactly"
+      ]
+    },
+    {
+      "text": "which",
+      "phrase": 14,
+      "phraseWord": 8,
+      "start": 49.1661,
+      "end": 49.4261,
+      "spoken": [
+        "which"
+      ]
+    },
+    {
+      "text": "threads",
+      "phrase": 14,
+      "phraseWord": 9,
+      "start": 49.4261,
+      "end": 49.7361,
+      "spoken": [
+        "threads"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 14,
+      "phraseWord": 10,
+      "start": 49.7361,
+      "end": 49.8261,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "raise",
+      "phrase": 14,
+      "phraseWord": 11,
+      "start": 49.8261,
+      "end": 50.3061,
+      "spoken": [
+        "raise"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 14,
+      "phraseWord": 12,
+      "start": 50.5561,
+      "end": 50.7261,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "which",
+      "phrase": 14,
+      "phraseWord": 13,
+      "start": 50.7261,
+      "end": 51.0561,
+      "spoken": [
+        "which"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 14,
+      "phraseWord": 14,
+      "start": 51.0561,
+      "end": 51.1561,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "leave",
+      "phrase": 14,
+      "phraseWord": 15,
+      "start": 51.1561,
+      "end": 51.3561,
+      "spoken": [
+        "leave"
+      ]
+    },
+    {
+      "text": "alone!",
+      "phrase": 14,
+      "phraseWord": 16,
+      "start": 51.3561,
+      "end": 51.7561,
+      "spoken": [
+        "alone"
+      ]
+    },
+    {
+      "text": "By",
+      "phrase": 15,
+      "phraseWord": 0,
+      "start": 52.1271,
+      "end": 52.3671,
+      "spoken": [
+        "by"
+      ]
+    },
+    {
+      "text": "feeding",
+      "phrase": 15,
+      "phraseWord": 1,
+      "start": 52.3671,
+      "end": 52.7771,
+      "spoken": [
+        "feeding"
+      ]
+    },
+    {
+      "text": "it",
+      "phrase": 15,
+      "phraseWord": 2,
+      "start": 52.7771,
+      "end": 52.8971,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 15,
+      "phraseWord": 3,
+      "start": 52.8971,
+      "end": 52.9471,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "different",
+      "phrase": 15,
+      "phraseWord": 4,
+      "start": 52.9471,
+      "end": 53.3671,
+      "spoken": [
+        "different"
+      ]
+    },
+    {
+      "text": "set",
+      "phrase": 15,
+      "phraseWord": 5,
+      "start": 53.3671,
+      "end": 53.6171,
+      "spoken": [
+        "set"
+      ]
+    },
+    {
+      "text": "of",
+      "phrase": 15,
+      "phraseWord": 6,
+      "start": 53.6171,
+      "end": 53.7071,
+      "spoken": [
+        "of"
+      ]
+    },
+    {
+      "text": "cards,",
+      "phrase": 15,
+      "phraseWord": 7,
+      "start": 53.7071,
+      "end": 54.3771,
+      "spoken": [
+        "cards"
+      ]
+    },
+    {
+      "text": "weavers",
+      "phrase": 15,
+      "phraseWord": 8,
+      "start": 54.5771,
+      "end": 55.0171,
+      "spoken": [
+        "weavers"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 15,
+      "phraseWord": 9,
+      "start": 55.0171,
+      "end": 55.1671,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "create",
+      "phrase": 15,
+      "phraseWord": 10,
+      "start": 55.1671,
+      "end": 55.5271,
+      "spoken": [
+        "create"
+      ]
+    },
+    {
+      "text": "completely",
+      "phrase": 15,
+      "phraseWord": 11,
+      "start": 55.5271,
+      "end": 56.1971,
+      "spoken": [
+        "completely"
+      ]
+    },
+    {
+      "text": "different",
+      "phrase": 15,
+      "phraseWord": 12,
+      "start": 56.1971,
+      "end": 56.5971,
+      "spoken": [
+        "different"
+      ]
+    },
+    {
+      "text": "patterns",
+      "phrase": 15,
+      "phraseWord": 13,
+      "start": 56.5971,
+      "end": 57.1971,
+      "spoken": [
+        "patterns"
+      ]
+    },
+    {
+      "text": "without",
+      "phrase": 15,
+      "phraseWord": 14,
+      "start": 57.3471,
+      "end": 57.6771,
+      "spoken": [
+        "without"
+      ]
+    },
+    {
+      "text": "rebuilding",
+      "phrase": 15,
+      "phraseWord": 15,
+      "start": 57.6771,
+      "end": 58.2971,
+      "spoken": [
+        "rebuilding"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 15,
+      "phraseWord": 16,
+      "start": 58.2971,
+      "end": 58.3671,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "machine.",
+      "phrase": 15,
+      "phraseWord": 17,
+      "start": 58.3671,
+      "end": 58.9071,
+      "spoken": [
+        "machine"
+      ]
+    },
+    {
+      "text": "Pretty",
+      "phrase": 16,
+      "phraseWord": 0,
+      "start": 59.5771,
+      "end": 59.7971,
+      "spoken": [
+        "pretty"
+      ]
+    },
+    {
+      "text": "clever,",
+      "phrase": 16,
+      "phraseWord": 1,
+      "start": 59.7971,
+      "end": 60.1871,
+      "spoken": [
+        "clever"
+      ]
+    },
+    {
+      "text": "right?",
+      "phrase": 16,
+      "phraseWord": 2,
+      "start": 60.6271,
+      "end": 61.0771,
+      "spoken": [
+        "right"
+      ]
+    },
+    {
+      "text": "But",
+      "phrase": 17,
+      "phraseWord": 0,
+      "start": 61.2984,
+      "end": 61.5284,
+      "spoken": [
+        "but"
+      ]
+    },
+    {
+      "text": "this",
+      "phrase": 17,
+      "phraseWord": 1,
+      "start": 61.5284,
+      "end": 61.7484,
+      "spoken": [
+        "this"
+      ]
+    },
+    {
+      "text": "invention",
+      "phrase": 17,
+      "phraseWord": 2,
+      "start": 61.7484,
+      "end": 62.3384,
+      "spoken": [
+        "invention"
+      ]
+    },
+    {
+      "text": "inspired",
+      "phrase": 17,
+      "phraseWord": 3,
+      "start": 62.3384,
+      "end": 62.8384,
+      "spoken": [
+        "inspired"
+      ]
+    },
+    {
+      "text": "something",
+      "phrase": 17,
+      "phraseWord": 4,
+      "start": 62.8384,
+      "end": 63.3284,
+      "spoken": [
+        "something"
+      ]
+    },
+    {
+      "text": "much",
+      "phrase": 17,
+      "phraseWord": 5,
+      "start": 63.3284,
+      "end": 63.6184,
+      "spoken": [
+        "much"
+      ]
+    },
+    {
+      "text": "bigger.",
+      "phrase": 17,
+      "phraseWord": 6,
+      "start": 63.6184,
+      "end": 64.0284,
+      "spoken": [
+        "bigger"
+      ]
+    },
+    {
+      "text": "Years",
+      "phrase": 18,
+      "phraseWord": 0,
+      "start": 64.4184,
+      "end": 64.7584,
+      "spoken": [
+        "years"
+      ]
+    },
+    {
+      "text": "later,",
+      "phrase": 18,
+      "phraseWord": 1,
+      "start": 64.7584,
+      "end": 65.2384,
+      "spoken": [
+        "later"
+      ]
+    },
+    {
+      "text": "mathematician",
+      "phrase": 18,
+      "phraseWord": 2,
+      "start": 65.3984,
+      "end": 66.1184,
+      "spoken": [
+        "mathematician"
+      ]
+    },
+    {
+      "text": "Charles",
+      "phrase": 18,
+      "phraseWord": 3,
+      "start": 66.1184,
+      "end": 66.5084,
+      "spoken": [
+        "charles"
+      ]
+    },
+    {
+      "text": "Babbage",
+      "phrase": 18,
+      "phraseWord": 4,
+      "start": 66.5084,
+      "end": 67.1684,
+      "spoken": [
+        "babbage"
+      ]
+    },
+    {
+      "text": "saw",
+      "phrase": 18,
+      "phraseWord": 5,
+      "start": 67.1684,
+      "end": 67.4584,
+      "spoken": [
+        "saw"
+      ]
+    },
+    {
+      "text": "how",
+      "phrase": 18,
+      "phraseWord": 6,
+      "start": 67.4584,
+      "end": 67.6784,
+      "spoken": [
+        "how"
+      ]
+    },
+    {
+      "text": "punched",
+      "phrase": 18,
+      "phraseWord": 7,
+      "start": 67.6784,
+      "end": 68.1384,
+      "spoken": [
+        "punched"
+      ]
+    },
+    {
+      "text": "cards",
+      "phrase": 18,
+      "phraseWord": 8,
+      "start": 68.1384,
+      "end": 68.5484,
+      "spoken": [
+        "cards"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 18,
+      "phraseWord": 9,
+      "start": 68.5484,
+      "end": 68.7284,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "control",
+      "phrase": 18,
+      "phraseWord": 10,
+      "start": 68.7284,
+      "end": 69.2084,
+      "spoken": [
+        "control"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 18,
+      "phraseWord": 11,
+      "start": 69.2084,
+      "end": 69.2384,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "machine.",
+      "phrase": 18,
+      "phraseWord": 12,
+      "start": 69.2384,
+      "end": 69.8584,
+      "spoken": [
+        "machine"
+      ]
+    },
+    {
+      "text": "He",
+      "phrase": 19,
+      "phraseWord": 0,
+      "start": 70.1284,
+      "end": 70.2484,
+      "spoken": [
+        "he"
+      ]
+    },
+    {
+      "text": "borrowed",
+      "phrase": 19,
+      "phraseWord": 1,
+      "start": 70.2484,
+      "end": 70.7784,
+      "spoken": [
+        "borrowed"
+      ]
+    },
+    {
+      "text": "this",
+      "phrase": 19,
+      "phraseWord": 2,
+      "start": 70.7784,
+      "end": 71.0084,
+      "spoken": [
+        "this"
+      ]
+    },
+    {
+      "text": "idea",
+      "phrase": 19,
+      "phraseWord": 3,
+      "start": 71.0084,
+      "end": 71.4284,
+      "spoken": [
+        "idea"
+      ]
+    },
+    {
+      "text": "for",
+      "phrase": 19,
+      "phraseWord": 4,
+      "start": 71.4284,
+      "end": 71.5484,
+      "spoken": [
+        "for"
+      ]
+    },
+    {
+      "text": "his",
+      "phrase": 19,
+      "phraseWord": 5,
+      "start": 71.5484,
+      "end": 71.7384,
+      "spoken": [
+        "his"
+      ]
+    },
+    {
+      "text": "proposed",
+      "phrase": 19,
+      "phraseWord": 6,
+      "start": 71.7384,
+      "end": 72.2584,
+      "spoken": [
+        "proposed"
+      ]
+    },
+    {
+      "text": "Analytical",
+      "phrase": 19,
+      "phraseWord": 7,
+      "start": 72.2584,
+      "end": 72.9084,
+      "spoken": [
+        "analytical"
+      ]
+    },
+    {
+      "text": "Engine \u2014",
+      "phrase": 19,
+      "phraseWord": 8,
+      "start": 72.9084,
+      "end": 73.3284,
+      "spoken": [
+        "engine"
+      ]
+    },
+    {
+      "text": "an",
+      "phrase": 19,
+      "phraseWord": 10,
+      "start": 73.6084,
+      "end": 73.7684,
+      "spoken": [
+        "an"
+      ]
+    },
+    {
+      "text": "early",
+      "phrase": 19,
+      "phraseWord": 11,
+      "start": 73.7684,
+      "end": 74.0784,
+      "spoken": [
+        "early"
+      ]
+    },
+    {
+      "text": "design",
+      "phrase": 19,
+      "phraseWord": 12,
+      "start": 74.0784,
+      "end": 74.5384,
+      "spoken": [
+        "design"
+      ]
+    },
+    {
+      "text": "for",
+      "phrase": 19,
+      "phraseWord": 13,
+      "start": 74.5384,
+      "end": 74.7284,
+      "spoken": [
+        "for"
+      ]
+    },
+    {
+      "text": "a",
+      "phrase": 19,
+      "phraseWord": 14,
+      "start": 74.7284,
+      "end": 74.7584,
+      "spoken": [
+        "a"
+      ]
+    },
+    {
+      "text": "programmable",
+      "phrase": 19,
+      "phraseWord": 15,
+      "start": 74.7584,
+      "end": 75.4584,
+      "spoken": [
+        "programmable"
+      ]
+    },
+    {
+      "text": "mechanical",
+      "phrase": 19,
+      "phraseWord": 16,
+      "start": 75.4584,
+      "end": 75.9584,
+      "spoken": [
+        "mechanical"
+      ]
+    },
+    {
+      "text": "computer.",
+      "phrase": 19,
+      "phraseWord": 17,
+      "start": 75.9584,
+      "end": 76.4584,
+      "spoken": [
+        "computer"
+      ]
+    },
+    {
+      "text": "And",
+      "phrase": 20,
+      "phraseWord": 0,
+      "start": 76.7784,
+      "end": 77.0384,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "mathematician",
+      "phrase": 20,
+      "phraseWord": 1,
+      "start": 77.0384,
+      "end": 77.7984,
+      "spoken": [
+        "mathematician"
+      ]
+    },
+    {
+      "text": "Ada",
+      "phrase": 20,
+      "phraseWord": 2,
+      "start": 77.7984,
+      "end": 78.0684,
+      "spoken": [
+        "ada"
+      ]
+    },
+    {
+      "text": "Lovelace",
+      "phrase": 20,
+      "phraseWord": 3,
+      "start": 78.0684,
+      "end": 78.5584,
+      "spoken": [
+        "lovelace"
+      ]
+    },
+    {
+      "text": "even",
+      "phrase": 20,
+      "phraseWord": 4,
+      "start": 78.5584,
+      "end": 78.9484,
+      "spoken": [
+        "even"
+      ]
+    },
+    {
+      "text": "described",
+      "phrase": 20,
+      "phraseWord": 5,
+      "start": 78.9484,
+      "end": 79.4684,
+      "spoken": [
+        "described"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 20,
+      "phraseWord": 6,
+      "start": 79.4684,
+      "end": 79.5484,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "connection",
+      "phrase": 20,
+      "phraseWord": 7,
+      "start": 79.5484,
+      "end": 80.0784,
+      "spoken": [
+        "connection"
+      ]
+    },
+    {
+      "text": "beautifully:",
+      "phrase": 20,
+      "phraseWord": 8,
+      "start": 80.0784,
+      "end": 80.6884,
+      "spoken": [
+        "beautifully"
+      ]
+    },
+    {
+      "text": "The",
+      "phrase": 21,
+      "phraseWord": 0,
+      "start": 81.0384,
+      "end": 81.1884,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "Analytical",
+      "phrase": 21,
+      "phraseWord": 1,
+      "start": 81.1884,
+      "end": 81.7884,
+      "spoken": [
+        "analytical"
+      ]
+    },
+    {
+      "text": "Engine",
+      "phrase": 21,
+      "phraseWord": 2,
+      "start": 81.7884,
+      "end": 82.1784,
+      "spoken": [
+        "engine"
+      ]
+    },
+    {
+      "text": "could",
+      "phrase": 21,
+      "phraseWord": 3,
+      "start": 82.1784,
+      "end": 82.3684,
+      "spoken": [
+        "could"
+      ]
+    },
+    {
+      "text": "weave",
+      "phrase": 21,
+      "phraseWord": 4,
+      "start": 82.3684,
+      "end": 82.7084,
+      "spoken": [
+        "weave"
+      ]
+    },
+    {
+      "text": "algebraical",
+      "phrase": 21,
+      "phraseWord": 5,
+      "start": 82.7084,
+      "end": 83.4284,
+      "spoken": [
+        "algebraical"
+      ]
+    },
+    {
+      "text": "patterns,",
+      "phrase": 21,
+      "phraseWord": 6,
+      "start": 83.4284,
+      "end": 84.0884,
+      "spoken": [
+        "patterns"
+      ]
+    },
+    {
+      "text": "just",
+      "phrase": 21,
+      "phraseWord": 7,
+      "start": 84.3384,
+      "end": 84.7284,
+      "spoken": [
+        "just"
+      ]
+    },
+    {
+      "text": "as",
+      "phrase": 21,
+      "phraseWord": 8,
+      "start": 84.7284,
+      "end": 84.9484,
+      "spoken": [
+        "as"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 21,
+      "phraseWord": 9,
+      "start": 84.9484,
+      "end": 85.0284,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "Jacquard",
+      "phrase": 21,
+      "phraseWord": 10,
+      "start": 85.0284,
+      "end": 85.5284,
+      "spoken": [
+        "jacquard"
+      ]
+    },
+    {
+      "text": "loom",
+      "phrase": 21,
+      "phraseWord": 11,
+      "start": 85.5284,
+      "end": 85.9284,
+      "spoken": [
+        "loom"
+      ]
+    },
+    {
+      "text": "weaves",
+      "phrase": 21,
+      "phraseWord": 12,
+      "start": 85.9284,
+      "end": 86.2684,
+      "spoken": [
+        "weaves"
+      ]
+    },
+    {
+      "text": "flowers",
+      "phrase": 21,
+      "phraseWord": 13,
+      "start": 86.2684,
+      "end": 86.7684,
+      "spoken": [
+        "flowers"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 21,
+      "phraseWord": 14,
+      "start": 86.7684,
+      "end": 86.9084,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "leaves.",
+      "phrase": 21,
+      "phraseWord": 15,
+      "start": 86.9084,
+      "end": 87.4584,
+      "spoken": [
+        "leaves"
+      ]
+    },
+    {
+      "text": "Now",
+      "phrase": 22,
+      "phraseWord": 0,
+      "start": 87.9746,
+      "end": 88.3446,
+      "spoken": [
+        "now"
+      ]
+    },
+    {
+      "text": "here's",
+      "phrase": 22,
+      "phraseWord": 1,
+      "start": 88.3446,
+      "end": 88.6546,
+      "spoken": [
+        "here's"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 22,
+      "phraseWord": 2,
+      "start": 88.6546,
+      "end": 88.7346,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "mind-blowing",
+      "phrase": 22,
+      "phraseWord": 3,
+      "start": 88.7346,
+      "end": 89.3246,
+      "spoken": [
+        "mind",
+        "blowing"
+      ]
+    },
+    {
+      "text": "part\u2026",
+      "phrase": 22,
+      "phraseWord": 4,
+      "start": 89.3246,
+      "end": 89.7046,
+      "spoken": [
+        "part"
+      ]
+    },
+    {
+      "text": "The",
+      "phrase": 23,
+      "phraseWord": 0,
+      "start": 90.1846,
+      "end": 90.2846,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "machine",
+      "phrase": 23,
+      "phraseWord": 1,
+      "start": 90.2846,
+      "end": 90.7546,
+      "spoken": [
+        "machine"
+      ]
+    },
+    {
+      "text": "that",
+      "phrase": 23,
+      "phraseWord": 2,
+      "start": 90.7546,
+      "end": 90.9046,
+      "spoken": [
+        "that"
+      ]
+    },
+    {
+      "text": "helped",
+      "phrase": 23,
+      "phraseWord": 3,
+      "start": 90.9046,
+      "end": 91.1746,
+      "spoken": [
+        "helped"
+      ]
+    },
+    {
+      "text": "inspire",
+      "phrase": 23,
+      "phraseWord": 4,
+      "start": 91.1746,
+      "end": 91.7446,
+      "spoken": [
+        "inspire"
+      ]
+    },
+    {
+      "text": "an",
+      "phrase": 23,
+      "phraseWord": 5,
+      "start": 91.7446,
+      "end": 91.8746,
+      "spoken": [
+        "an"
+      ]
+    },
+    {
+      "text": "important",
+      "phrase": 23,
+      "phraseWord": 6,
+      "start": 91.8746,
+      "end": 92.4146,
+      "spoken": [
+        "important"
+      ]
+    },
+    {
+      "text": "idea",
+      "phrase": 23,
+      "phraseWord": 7,
+      "start": 92.4146,
+      "end": 92.7746,
+      "spoken": [
+        "idea"
+      ]
+    },
+    {
+      "text": "in",
+      "phrase": 23,
+      "phraseWord": 8,
+      "start": 92.7746,
+      "end": 92.8846,
+      "spoken": [
+        "in"
+      ]
+    },
+    {
+      "text": "computer",
+      "phrase": 23,
+      "phraseWord": 9,
+      "start": 92.8846,
+      "end": 93.3146,
+      "spoken": [
+        "computer"
+      ]
+    },
+    {
+      "text": "programming",
+      "phrase": 23,
+      "phraseWord": 10,
+      "start": 93.3146,
+      "end": 93.9246,
+      "spoken": [
+        "programming"
+      ]
+    },
+    {
+      "text": "wasn't",
+      "phrase": 23,
+      "phraseWord": 11,
+      "start": 93.9246,
+      "end": 94.3146,
+      "spoken": [
+        "wasn't"
+      ]
+    },
+    {
+      "text": "originally",
+      "phrase": 23,
+      "phraseWord": 12,
+      "start": 94.3146,
+      "end": 94.7946,
+      "spoken": [
+        "originally"
+      ]
+    },
+    {
+      "text": "designed",
+      "phrase": 23,
+      "phraseWord": 13,
+      "start": 94.7946,
+      "end": 95.2746,
+      "spoken": [
+        "designed"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 23,
+      "phraseWord": 14,
+      "start": 95.2746,
+      "end": 95.3546,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "calculate",
+      "phrase": 23,
+      "phraseWord": 15,
+      "start": 95.3546,
+      "end": 95.8846,
+      "spoken": [
+        "calculate"
+      ]
+    },
+    {
+      "text": "numbers.",
+      "phrase": 23,
+      "phraseWord": 16,
+      "start": 95.8846,
+      "end": 96.3846,
+      "spoken": [
+        "numbers"
+      ]
+    },
+    {
+      "text": "It",
+      "phrase": 24,
+      "phraseWord": 0,
+      "start": 96.7046,
+      "end": 96.8346,
+      "spoken": [
+        "it"
+      ]
+    },
+    {
+      "text": "was",
+      "phrase": 24,
+      "phraseWord": 1,
+      "start": 96.8346,
+      "end": 97.0046,
+      "spoken": [
+        "was"
+      ]
+    },
+    {
+      "text": "designed",
+      "phrase": 24,
+      "phraseWord": 2,
+      "start": 97.0046,
+      "end": 97.4546,
+      "spoken": [
+        "designed"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 24,
+      "phraseWord": 3,
+      "start": 97.4546,
+      "end": 97.5546,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "weave",
+      "phrase": 24,
+      "phraseWord": 4,
+      "start": 97.5546,
+      "end": 97.8746,
+      "spoken": [
+        "weave"
+      ]
+    },
+    {
+      "text": "fabric!",
+      "phrase": 24,
+      "phraseWord": 5,
+      "start": 97.8746,
+      "end": 98.5346,
+      "spoken": [
+        "fabric"
+      ]
+    },
+    {
+      "text": "From",
+      "phrase": 25,
+      "phraseWord": 0,
+      "start": 98.8246,
+      "end": 99.0846,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "threads",
+      "phrase": 25,
+      "phraseWord": 1,
+      "start": 99.0846,
+      "end": 99.5646,
+      "spoken": [
+        "threads"
+      ]
+    },
+    {
+      "text": "and",
+      "phrase": 25,
+      "phraseWord": 2,
+      "start": 99.5646,
+      "end": 99.7646,
+      "spoken": [
+        "and"
+      ]
+    },
+    {
+      "text": "punched",
+      "phrase": 25,
+      "phraseWord": 3,
+      "start": 99.7646,
+      "end": 100.1846,
+      "spoken": [
+        "punched"
+      ]
+    },
+    {
+      "text": "cards\u2026",
+      "phrase": 25,
+      "phraseWord": 4,
+      "start": 100.1846,
+      "end": 100.7646,
+      "spoken": [
+        "cards"
+      ]
+    },
+    {
+      "text": "to",
+      "phrase": 25,
+      "phraseWord": 5,
+      "start": 101.1346,
+      "end": 101.2446,
+      "spoken": [
+        "to"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 25,
+      "phraseWord": 6,
+      "start": 101.2446,
+      "end": 101.3546,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "technology",
+      "phrase": 25,
+      "phraseWord": 7,
+      "start": 101.3546,
+      "end": 101.9646,
+      "spoken": [
+        "technology"
+      ]
+    },
+    {
+      "text": "behind",
+      "phrase": 25,
+      "phraseWord": 8,
+      "start": 101.9646,
+      "end": 102.4246,
+      "spoken": [
+        "behind"
+      ]
+    },
+    {
+      "text": "modern",
+      "phrase": 25,
+      "phraseWord": 9,
+      "start": 102.4246,
+      "end": 102.7446,
+      "spoken": [
+        "modern"
+      ]
+    },
+    {
+      "text": "computing.",
+      "phrase": 25,
+      "phraseWord": 10,
+      "start": 102.7446,
+      "end": 103.4146,
+      "spoken": [
+        "computing"
+      ]
+    },
+    {
+      "text": "Sometimes,",
+      "phrase": 26,
+      "phraseWord": 0,
+      "start": 103.8246,
+      "end": 104.5246,
+      "spoken": [
+        "sometimes"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 26,
+      "phraseWord": 1,
+      "start": 104.7046,
+      "end": 104.8246,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "biggest",
+      "phrase": 26,
+      "phraseWord": 2,
+      "start": 104.8246,
+      "end": 105.2446,
+      "spoken": [
+        "biggest"
+      ]
+    },
+    {
+      "text": "inventions",
+      "phrase": 26,
+      "phraseWord": 3,
+      "start": 105.2446,
+      "end": 105.9446,
+      "spoken": [
+        "inventions"
+      ]
+    },
+    {
+      "text": "come",
+      "phrase": 26,
+      "phraseWord": 4,
+      "start": 105.9446,
+      "end": 106.2046,
+      "spoken": [
+        "come"
+      ]
+    },
+    {
+      "text": "from",
+      "phrase": 26,
+      "phraseWord": 5,
+      "start": 106.2046,
+      "end": 106.4146,
+      "spoken": [
+        "from"
+      ]
+    },
+    {
+      "text": "the",
+      "phrase": 26,
+      "phraseWord": 6,
+      "start": 106.4146,
+      "end": 106.4846,
+      "spoken": [
+        "the"
+      ]
+    },
+    {
+      "text": "most",
+      "phrase": 26,
+      "phraseWord": 7,
+      "start": 106.4846,
+      "end": 106.8046,
+      "spoken": [
+        "most"
+      ]
+    },
+    {
+      "text": "unexpected",
+      "phrase": 26,
+      "phraseWord": 8,
+      "start": 106.8046,
+      "end": 107.6346,
+      "spoken": [
+        "unexpected"
+      ]
+    },
+    {
+      "text": "places!",
+      "phrase": 26,
+      "phraseWord": 9,
+      "start": 107.6346,
+      "end": 108.2846,
+      "spoken": [
+        "places"
+      ]
+    },
+    {
+      "text": "Follow",
+      "phrase": 27,
+      "phraseWord": 0,
+      "start": 108.5446,
+      "end": 108.9046,
+      "spoken": [
+        "follow"
+      ]
+    },
+    {
+      "text": "AnimationJsx",
+      "phrase": 27,
+      "phraseWord": 1,
+      "start": 108.9046,
+      "end": 110.4446,
+      "spoken": [
+        "animation",
+        "j",
+        "s",
+        "x"
+      ]
+    },
+    {
+      "text": "for",
+      "phrase": 27,
+      "phraseWord": 2,
+      "start": 110.6646,
+      "end": 110.8246,
+      "spoken": [
+        "for"
+      ]
+    },
+    {
+      "text": "more",
+      "phrase": 27,
+      "phraseWord": 3,
+      "start": 110.8246,
+      "end": 111.0646,
+      "spoken": [
+        "more"
+      ]
+    },
+    {
+      "text": "incredible",
+      "phrase": 27,
+      "phraseWord": 4,
+      "start": 111.0646,
+      "end": 111.5846,
+      "spoken": [
+        "incredible"
+      ]
+    },
+    {
+      "text": "stories",
+      "phrase": 27,
+      "phraseWord": 5,
+      "start": 111.5846,
+      "end": 112.2846,
+      "spoken": [
+        "stories"
+      ]
+    },
+    {
+      "text": "behind",
+      "phrase": 27,
+      "phraseWord": 6,
+      "start": 112.5646,
+      "end": 112.9046,
+      "spoken": [
+        "behind"
+      ]
+    },
+    {
+      "text": "everyday",
+      "phrase": 27,
+      "phraseWord": 7,
+      "start": 112.9046,
+      "end": 113.4046,
+      "spoken": [
+        "everyday"
+      ]
+    },
+    {
+      "text": "technology.",
+      "phrase": 27,
+      "phraseWord": 8,
+      "start": 113.4046,
+      "end": 114.1346,
+      "spoken": [
+        "technology"
+      ]
+    }
+  ],
+  "voMix": "assets/narration-vo.flac",
+  "sfx": {
+    "method": "Procedural sound design (tools/add-sfx.py, seed 17, 48 kHz mono): only on-screen/narrated sources (house rule SFX03): ducked location ambience, the loom (knock, shuttle, pins, card chain) only while on screen, card punch, card riffle, reader pin contact and thread lift, engine ratchet, code blips, chip power-up, follow tick; each auto-levelled re speech RMS; bus auto-scaled, master loudnorm I=-16 TP=-1.5.",
+    "report": "SFX01.json"
+  }
+}
