@@ -86,8 +86,16 @@ const PACE={sweep:.8,burstMin:.5,burstMax:1.0,burstSweep:.95,anticip:.2,burstLea
 // location every shot is ONE slow eased drift (zoom creep + orbit + a sine arc
 // bow), and neighbouring shots are blended over ~0.68 s (2 x half). Location
 // changes keep the collision-aware flights. ?cam=r06 restores the R06 bursts.
-const MODE=(typeof location!=='undefined'&&new URLSearchParams(location.search).get('cam'))||'drift';
+const CAMQ=(typeof location!=='undefined'&&new URLSearchParams(location.search).get('cam'))||'calm',MODE=CAMQ==='r06'?'r06':'drift',CALM=CAMQ==='calm';
+// R08 calm (default; ?cam=r07 = R07 drifts): slow-paced, the camera is still
+// inside a location. A shot re-uses the previous pose outright when its subject
+// already sits in a generous safe area at about the right size; otherwise the
+// camera reframes with one slow eased crossfade. No creep, orbit or arc. Flights
+// between locations stay continuous but slower and gentler.
+const CALMP={zx:.55,zy:.45,sizeHold:Math.log(1.35),half:.7,turnRate:.45,zoomRate:.6,maxHalf:1.6};
+if(CALM)Object.assign(PACE,{cruise:18,minFly:1.0,maxFly:2.4,flightTurn:.2,maxStretch:3.0,turnPeak:5.2,minDwell:.5});
 const DRIFT={half:.34,arcSide:.05,arcUp:.02,arcAim:.07,arcFull:2.5,turnRate:.84,zoomRate:1.25,lead:.1,stagger:.3,maxHalf:1.1};
+if(CALM)Object.assign(DRIFT,{half:CALMP.half,turnRate:CALMP.turnRate,zoomRate:CALMP.zoomRate,maxHalf:CALMP.maxHalf,arcSide:0,arcUp:0});
 function corners([mn,mx]){return[[mn[0],mn[1],mn[2]],[mx[0],mn[1],mn[2]],[mn[0],mx[1],mn[2]],[mx[0],mx[1],mn[2]],[mn[0],mn[1],mx[2]],[mx[0],mn[1],mx[2]],[mn[0],mx[1],mx[2]],[mx[0],mx[1],mx[2]]].map(a=>new T.Vector3(...a));}
 function fit(origin,aim,focus,maxScale=2.6,margin=1){const camera=new T.PerspectiveCamera(42,9/16,.3,1600),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
  const bmin0=focus.reduce((a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.min(a[2],c[2])],[1e9,1e9,1e9]);
@@ -319,6 +327,11 @@ function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,d
   const th=sg*rate*T,w=Math.min(1,T/DRIFT.arcFull),d=Math.exp(m),l=mul(n,-1),r=norm(cross(l,[0,1,0])),u=cross(r,l),as=(i%2?-1:1)*sg;
   Object.assign(x,{a:[...k.aim],ld0:s0,ld1:e,n0:rotY(n,-th/2),n1:rotY(n,th/2),arc:add(mul(r,DRIFT.arcSide*d*w*as),mul(u,DRIFT.arcUp*d*w*(i%3?1:-1))),
    e0:i===0&&ri>0?1:0,e1:i===S.length-1&&hasOut?1:0,H:0});});
+ if(CALM){const tH=Math.tan(HFOV/2),tV=Math.tan(21*Math.PI/180);
+  S.forEach((x,i)=>{x.ld0=x.ld1=Math.log(len(sub(x.s.frame.eye,x.s.frame.aim)));x.n0=x.n1=norm(sub(K[i].eye,K[i].aim));x.a=[...K[i].aim];x.arc=[0,0,0];
+   if(!i)return;const P=S[i-1],eye=add(P.a,mul(P.n0,Math.exp(P.ld0))),l=mul(P.n0,-1),r=norm(cross(l,[0,1,0])),u=cross(r,l),sd=sub(x.s.frame.aim,eye),z=dot(sd,l);
+   const fx=dot(sd,r)/z,fy=dot(sd,u)/z,ok=z>0&&Math.abs(fx)<CALMP.zx*tH&&fy<CALMP.zy*tV&&fy>-.25*CALMP.zy*tV&&Math.abs(Math.log(len(sd)/len(sub(x.s.frame.eye,x.s.frame.aim))))<CALMP.sizeHold;
+   if(ok){x.a=[...P.a];x.n0=x.n1=[...P.n0];x.ld0=x.ld1=P.ld0;x.held=1;}});}
  // blend length at each cut: ATM 0.34 s half, stretched only for big re-aims/zooms
  for(let i=1;i<S.length;i++){const A=S[i-1],B=S[i],pa=driftPose(A,A.t1),pb=driftPose(B,B.t0);
   const th=Math.acos(clamp(dot(norm(sub(pa.aim,pa.eye)),norm(sub(pb.aim,pb.eye))),-1,1)),dl=Math.abs(Math.log(len(sub(pa.eye,pa.aim))/len(sub(pb.eye,pb.aim))));

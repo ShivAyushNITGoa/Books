@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R07)
+# The Tiny Hole — airplane window bleed hole (R08)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,41 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R08 — calm, slow-paced camera: still inside a location (2026-11-22)
+
+User request: "make it slow pace visuals video with smooth and less/none camera motion
+at the same scene". The narration timing is fixed, so the pace comes from the camera.
+The new default is `?cam=calm` (`CALM`, `CALMP` in `direction.js`). `?cam=r07` gives the R07
+drifts and `?cam=r06` the R06 bursts; both were verified pose-identical to their commits.
+
+- **Holds instead of moves.** Inside a location, a shot re-uses the previous pose
+  *exactly* when its subject already sits inside a generous safe area. The checks are:
+  - |x| < .55 of the half-width;
+  - from just above the caption band up to .45 of the half-height;
+  - subject distance within ×1.35 of its framing.
+  - Result: 28 of 59 dwell shots are held, and 42 % of all frames have a perfectly still camera.
+- **No drift**: zoom creep, orbit and arc bow are all off. A held framing is truly static.
+- **Slow reframes** when one is needed: a single eased crossfade, longer than R07's. The half is
+  .7 s minimum and up to 1.6 s for big re-aims or zooms (turn .45 rad/s, zoom .6 log/s).
+  It stays chained, staggered (widen-then-pan / pan-then-push) and centred on the cut.
+- **Gentler flights** between locations: cruise 18 (was 30), 1.0–2.4 s (was .55–1.8),
+  turn limit .2 (was .26), stretch to 3.0 s, turnPeak 5.2. They are still continuous and collision-aware,
+  and the camera now arrives at rest because the dwell is still.
+
+### Metrics
+| | R07 | R08 calm |
+|---|---|---|
+| max within-location step (rad/frame) | .0375 | **.0210** |
+| max transfer step | .2891 | **.2420** |
+| speed jump at hand-offs | .776 | **.337** |
+| dwell sweep p50 / p90 / max (widths/s) | .14 / .40 / 2.06 | **.00** / .37 / 1.11 |
+| still frames | ~0 % | **42 %** |
+| subjects off-frame / occluded (vis audit) | 020 one sample | **none** (019/046 ring flags gone too) |
+
+- Each location keeps one zoom direction (held shots are equal, never reversing).
+- Film suite PASS (`failed: []`); frames suite PASS (1737 frames, 0 NaN geometry).
+- Cache bust `bleed-r12` → `bleed-r13`.
 
 ## R07 — ATM-style shot drifts + 0.68 s crossfades (2026-11-22)
 
