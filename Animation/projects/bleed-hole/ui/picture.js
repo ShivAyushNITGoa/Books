@@ -1,24 +1,18 @@
 // Only spoken captions and the occasional essential science cue.
 // No persistent film title, shot counter, slogans, labels or progress bar.
-export function createPicture(ctx,n){
+export function createPicture(ctx,n,shots=[]){
+ // R10: cues are timed from the shot list (not the current shot), so a cue no
+ // longer cuts off when its shot ends early; cues and captions fade in/out.
+ const cues=shots.filter(s=>s.cue).map(s=>({text:s.cue,at:s.cueAt??s.start}));
+ const C=n.captions,BRIDGE=.45,fade=(t,a,b,i,o)=>Math.max(0,Math.min(1,(t-a)/i,(b-t)/o));
  const gold='#f4c471',cream='#fff1d5',cyan='#8ee1dd';
  return function paint(t,shot,w,h,captions=true){ctx.save();ctx.scale(w/540,h/960);
-  if(shot.cue&&t>=(shot.cueAt??shot.start)&&t-(shot.cueAt??shot.start)<1.7){ctx.font='750 24px Film,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle='#08212c';ctx.strokeText(shot.cue,30,104);ctx.fillStyle=gold;ctx.fillText(shot.cue,30,104);}
-  if(n.vo08&&n.chrome){ // revision-08 chapter chrome
-   ctx.save();ctx.scale(w/540,h/960);const ch=n.chrome.chapters.find(c2=>t>=c2.start&&t<c2.end);
-   ctx.textBaseline='middle';ctx.font='650 15px Film,sans-serif';
-   if(ch){ctx.textAlign='left';ctx.fillStyle='rgba(255,241,213,.78)';ctx.fillText(ch.n+' / '+ch.name,30,54);}
-   ctx.textAlign='right';ctx.fillStyle='rgba(255,241,213,.6)';ctx.fillText('BLOOD FALLS',510,54);
-   const st=n.chrome.statements.find(s3=>t>=s3.t&&t<s3.t+3.4);
-   if(st){const a2=Math.max(0,Math.min(1,(t-st.t)/.5))*Math.max(0,Math.min(1,(st.t+3.4-t)/.7));
-    ctx.globalAlpha=a2;ctx.textAlign='center';
-    ctx.font='600 13px Film,sans-serif';ctx.fillStyle='rgba(244,196,113,.92)';ctx.fillText(st.eyebrow,270,298);
-    ctx.font='850 44px Film,sans-serif';ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#08212c';
-    ctx.strokeText(st.text,270,340);ctx.fillStyle='#fff1d5';ctx.fillText(st.text,270,340);}
-   if(shot.scene==='sub'){ctx.textAlign='center';ctx.font='500 11px Film,sans-serif';ctx.fillStyle='rgba(255,241,213,.55)';ctx.fillText(n.chrome.footer,270,934);}
-   ctx.restore();}
-  if(captions){const c=n.captions.find(c=>t>=c.start&&t<c.end);if(c){let fs=39;ctx.font=`850 ${fs}px Film`;while(ctx.measureText(c.text).width>450){fs--;ctx.font=`850 ${fs}px Film`;}const words=c.text.split(' '),gap=ctx.measureText(' ').width,ww=words.map(w=>ctx.measureText(w).width),total=ww.reduce((a,b)=>a+b)+gap*(words.length-1);let x=270-total/2;
-   const active=c.words?.findIndex(word=>t>=word.start&&t<word.end)??-1;
-   ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4.5;ctx.strokeStyle='#08212c';words.forEach((word,i)=>{ctx.strokeText(word,x,758);ctx.fillStyle=i===active?cyan:/hole|pane|panes|glass|window|pressure|cabin|air(?!craft)|moisture|fog|fogging|layers?|equalize|outer|inner|crack|aircraft|plane|climb/i.test(word)?gold:cream;ctx.fillText(word,x,758);x+=ww[i]+gap;});}}
+  const cue=cues.find(c=>t>=c.at&&t<c.at+1.7)||(cues.length?null:shot.cue&&t>=(shot.cueAt??shot.start)&&t-(shot.cueAt??shot.start)<1.7?{text:shot.cue,at:shot.cueAt??shot.start}:null);
+  if(cue){ctx.save();ctx.globalAlpha=fade(t,cue.at,cue.at+1.7,.2,.3);ctx.font='750 24px Film,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle='#08212c';ctx.strokeText(cue.text,30,104);ctx.fillStyle=gold;ctx.fillText(cue.text,30,104);ctx.restore();}
+  if(captions){let ci=-1;for(let i=0;i<C.length&&C[i].start<=t;i++)ci=i;const c=ci>=0?C[ci]:null,nx=C[ci+1],pv=C[ci-1];
+   const end=c&&nx&&nx.start-c.end<BRIDGE?nx.start:c?c.end:0,joinIn=c&&pv&&c.start-pv.end<BRIDGE;
+   if(c&&t<end){ctx.save();ctx.globalAlpha=fade(t,joinIn?-1e9:c.start,end===c.end?c.end:1e9,.08,.12);let fs=39;ctx.font=`850 ${fs}px Film`;while(ctx.measureText(c.text).width>450){fs--;ctx.font=`850 ${fs}px Film`;}const words=c.text.split(' '),gap=ctx.measureText(' ').width,ww=words.map(w=>ctx.measureText(w).width),total=ww.reduce((a,b)=>a+b)+gap*(words.length-1);let x=270-total/2;
+   let active=-1;if(c.words)for(let i=0;i<c.words.length&&c.words[i].start<=t;i++)active=i;if(active>=0&&t>=c.words[active].end&&!(c.words[active+1]))active=t<c.words[active].end+.25?active:-1;
+   ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4.5;ctx.strokeStyle='#08212c';words.forEach((word,i)=>{ctx.strokeText(word,x,758);ctx.fillStyle=i===active?cyan:/hole|pane|panes|glass|window|pressure|cabin|air(?!craft)|moisture|fog|fogging|layers?|equalize|outer|inner|crack|aircraft|plane|climb/i.test(word)?gold:cream;ctx.fillText(word,x,758);x+=ww[i]+gap;});ctx.restore();}}
   ctx.restore();};
 }

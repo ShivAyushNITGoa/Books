@@ -34,7 +34,7 @@ export function buildLand(scene){
  const fieldM=[M.grass,M.grassDark,M.sand,mat(0x9aa865,1,0),mat(0xb7a76a,1,0),mat(0x6f8f58,1,0)];
  for(let gx=-14;gx<8;gx++)for(let gz=-12;gz<12;gz++){const k=gx*57+gz*13;
   const w=52+hash(k)*28,d=40+hash(k+3)*26;
-  box(S,fieldM[Math.floor(hash(k+7)*fieldM.length)],[gx*72+hash(k+1)*10,-.4,gz*64+hash(k+2)*10],[w,.4,d]);}
+  box(S,fieldM[Math.floor(hash(k+7)*fieldM.length)],[gx*72+hash(k+1)*10,-.4+((gx&1)*2+(gz&1))*.04,gz*64+hash(k+2)*10],[w,.4,d]);} // R10: overlapping fields get 4 distinct top levels (no coplanar z-fight)
  // sea + beach to the east
  box(S,M.sea,[1100,.15,0],[1300,.5,3200]);
  box(S,M.sand,[452,-.1,0],[30,.4,3200]);
@@ -56,13 +56,13 @@ export function buildLand(scene){
  // airport south-east: runway + markings, taxiway, apron, terminal, tower
  const ap=new T.Group();ap.position.set(150,0,-330);S.add(ap);
  box(ap,M.asphalt,[0,.25,0],[460,.3,16]);
- for(let i=0;i<22;i++)box(ap,M.paintW,[-210+i*20,.42,0],[9,.05,.7]);
- for(const s of[-1,1])box(ap,M.paintW,[s*222,.42,0],[10,.05,13]);
+ for(let i=0;i<22;i++)box(ap,M.paintW,[-210+i*20,.46,0],[9,.05,.7]);
+ for(const s of[-1,1])box(ap,M.paintW,[s*222,.46,0],[10,.05,13]);
  box(ap,M.asphalt,[0,.24,26],[380,.3,8]);
  box(ap,M.concrete,[30,.22,58],[220,.3,52]);
  box(ap,M.facade,[30,6,96],[180,12,22]);box(ap,M.roofM,[30,12.6,96],[184,1.2,26]);
  box(ap,M.building,[150,14,84],[7,28,7]);box(ap,M.facade,[150,30,84],[12,5,12]);
- for(let i=0;i<4;i++)box(ap,M.paintY,[-40+i*46,.4,60],[.6,.05,40]);
+ for(let i=0;i<4;i++)box(ap,M.paintY,[-40+i*46,.44,60],[.6,.05,40]);
  batch(S);
  // parked airliners at the gates (model scale, wheels on the apron)
  for(let i=0;i<4;i++){const a=airliner(ap,{gear:true,ground:-7.5});a.scale.setScalar(.36);a.position.set(-40+i*46,.37+7.5*.36,64);a.rotation.y=Math.PI/2;}

@@ -93,21 +93,23 @@ export function buildCabin(G){
  label(hw,'OUTER PANE',[0,.62,-.78],.16);
  label(hw,'SCRATCH PANE',[0,.62,.44],.15,'#cfe2ea');
  // a little gold halo that breathes on the hero hole in the closing beats
- const halo=mesh(hw,new T.TorusGeometry(HOLE+.035,.006,8,40),M.goldGlow,[0,holeY,-.06]);
+ const halo=mesh(hw,new T.TorusGeometry(HOLE+.035,.006,8,40),M.goldGlow.clone(),[0,holeY,-.06]);halo.visible=false;
  // ---- airflow chapter: fresh air from the ceiling outlets, out at the floor
  const air=new T.Group();cabin.add(air);
- const flows=[];
- for(const x of[-4.8,2.4,9.6])flows.push(particleFlow(air,18,[[x,5.3,-2.25],[x,4.0,-2.7],[x,3.0,-3.3],[x,2.2,-3.7],[x,1.2,-4.9],[x,.32,-6.22]],.16,.075,.12));
+ const flows=[],airFlowM=M.flow.clone(),airXM=M.xRed.clone();airXM.transparent=true;
+ for(const x of[-4.8,2.4,9.6])flows.push(particleFlow(air,18,[[x,5.3,-2.25],[x,4.0,-2.7],[x,3.0,-3.3],[x,2.2,-3.7],[x,1.2,-4.9],[x,.32,-6.22]],.16,.075,.12,airFlowM));
  const crosses=new T.Group();air.add(crosses);
  for(const x of[-3.6,-1.2,1.2,3.6,6,8.4]){const c=new T.Group();c.position.set(x,DOT,-6.33);crosses.add(c);
-  for(const r of[Math.PI/4,-Math.PI/4]){const b=box(c,M.xRed,[0,0,0],[.62,.075,.02]);b.rotation.z=r;}}
+  for(const r of[Math.PI/4,-Math.PI/4]){const b=box(c,airXM,[0,0,0],[.62,.075,.02]);b.rotation.z=r;}}
  const airLabels=[label(cabin,'FRESH AIR: CEILING VENTS',[2.4,3.85,-2.6],.26,'#9fe7f4'),label(cabin,'NOT AN AIR VENT',[3.6,3.99,-6.3],.2,'#ff9d8f')];
- function update(t,sc,phrase){
+ function update(t,sc,phrase,w){
   for(const p of people)p.update(t);
-  const showAir=sc==='cabin'&&phrase>=3;
-  air.visible=showAir;for(const l of airLabels)l.visible=showAir;
-  if(showAir)for(const f of flows)f.update(t);
-  const h=sc==='closeup'&&phrase>=18;halo.visible=h;if(h)halo.scale.setScalar(1+.12*Math.sin(t*4));
+  // R10: chapter overlays fade (weights from scenes.js) instead of popping on/off
+  const wa=w?w.air:(sc==='cabin'&&phrase>=3?1:0),wh=w?w.halo:(sc==='closeup'&&phrase>=18?1:0);
+  air.visible=wa>.001;airFlowM.opacity=.85*wa;airXM.opacity=wa;
+  for(const l of airLabels){l.visible=wa>.001;l.material.opacity=wa;}
+  if(air.visible)for(const f of flows)f.update(t);
+  halo.visible=wh>.001;halo.material.opacity=.92*wh;halo.scale.setScalar(1+.12*Math.sin(t*4));
  }
  return{cabin,hw,update,people};
 }

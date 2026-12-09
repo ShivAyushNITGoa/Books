@@ -1,10 +1,10 @@
 {
-  "pictureRevision": 3,
+  "pictureRevision": 4,
   "approvedRevision": 1,
   "mode": "preview-only",
   "blocks": [
     {
-      "reason": "Revision 3 = R08b calm camera + R06 visuals + procedural sound design (SFX). A 2K render was requested and then explicitly cancelled by the user (\"dont render\"). Render authorization is per film: the user must explicitly request the 2K render again before encoding is allowed. Live preview and frame QA are unrestricted.",
+      "reason": "Revision 4 = R08b calm camera + R06 visuals + R09 procedural SFX + R10 glitch/flicker fixes (cue/caption fades, faded scene overlays, continuous motion blur, z-fight fixes). A 2K render was requested and then explicitly cancelled by the user (\"dont render\"). Render authorization is per film: the user must explicitly request the 2K render again before encoding is allowed. Live preview and frame QA are unrestricted.",
       "until": "explicit user request for this film"
     }
   ]

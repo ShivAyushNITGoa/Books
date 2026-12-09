@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R09)
+# The Tiny Hole — airplane window bleed hole (R10)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -7,8 +7,62 @@ so the panes don't fog). Same architecture as blood-falls / jet-thrust: one
 persistent connected 3D world, one continuous welded camera journey, word-
 triggered beats, captions burned in by the picture layer.
 
-Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
+Status: **preview-only** (`render-policy.json` pictureRevision 4). No encode
 or upload has been authorized.
+
+## R10 — glitch & flicker pass (2026-11-22)
+
+User: "fix gliches and flickering across video". The camera direction (approved in R08b) and the
+R09 SFX are unchanged. `render-policy.json` → picture revision 4, still **preview-only**.
+Cache bust `bleed-r16`.
+
+### How it was found
+A temporal detector (Playwright, every 24 fps frame at 360 px, 90×160 thumbnails, caption band masked)
+looks for two things. **Flicker** is A-B-A: a frame differs from both neighbours while the neighbours
+match. A **pop** is a large frame diff while the camera eye and aim are still. The geometry pass over
+all 1737 frames found 0 A-B-A flicker and 4 pops while the camera was still (5.625, 6.25, 10.667,
+45.875 s). A code audit then found the remaining abrupt switches.
+
+### Causes → fixes
+- **Science cues cut off mid-display.** A cue was only drawn while *its own shot* was current. Shots
+  005 (0.6 s), 012 (0.57 s) and 043 (1.29 s) end before the 1.7 s cue window, so the text vanished in
+  one frame. Cues are now timed from the shot list (`createPicture(ctx,n,shots)`) and fade in 0.2 s and
+  out 0.3 s.
+- **Caption blinking.** 18 caption-to-caption gaps are under 0.35 s, so the caption blanked for 3–8
+  frames and then the next one popped in. Gaps under 0.45 s are now bridged (the previous caption is held
+  until the next starts). Real gaps get a 0.08 s in / 0.12 s out fade. The word highlight is held until
+  the next word starts, so it never blinks off between words.
+- **Hard `visible` toggles → fades.** The cabin airflow dots, red Xs and labels (phrase 3, 10.63 s)
+  fade in over 0.5 s. The closing gold halo (phrase 18) fades over 0.6 s. Drop streaks and fog density
+  follow a smoothed scene weight: `sceneW()` in `world/scenes.js` is a 0.5 s smoothstep centred on each
+  scene boundary. The altitude labels cross-fade at 37.3 s and 39.2 s instead of swapping. Overlay
+  materials are cloned so the fades don't touch shared materials.
+- **Loop wrap teleports.** Airflow dots (`particleFlow`), drop streaks and thin-air molecules used to
+  jump from the end of their path back to the start. They now shrink to zero at the wrap point (5–6 % edge
+  envelope).
+- **Motion-blur popping.** `samples()` used to go from 1 sample straight to a full 180° shutter at
+  px ≥ 6, i.e. a two-image ghost appearing in one frame (30 on/off switches over the film). The shutter
+  now ramps in with speed (0 at 1.5 px, full by 9.5 px), with ≤6 px steps and the same 42 px cap at whip
+  speed. The smear length now tracks camera speed continuously. DOF already ramped (aperture ∝ (4.5−d)/2).
+  `bleedHole.samples(t)` is exposed for QA and returns `[k, shutter, aperture, px]`.
+- **Z-fighting on the land.** Neighbouring fields overlapped with identical top faces at y −0.2 in
+  different colours. Runway paint sat 0.045 above the asphalt, and the camera's depth range (near 0.3,
+  far 1600) gives about 5 cm of depth precision at 500 m. The fields now sit on 4 distinct levels
+  (0.04 steps, checkerboard by grid parity), runway and apron paint are raised to ~0.09 clearance, and
+  the renderer uses `logarithmicDepthBuffer` (no custom shaders, so it is safe).
+- Removed the dead blood-falls "vo08 chapter chrome" block from `ui/picture.js`. `narration.json`
+  `title` was corrected (it still said Blood Falls).
+
+### Verification
+- Rendered re-scan, full effects (blur + DOF + finish), of all 10 location flights (±1.2 s each, 621
+  frames): **0 A-B-A flicker, 0 pops**. Geometry re-scan of the four old pop spots plus the cue-012 end and
+  the halo onset (152 frames): **0 / 0**.
+- Analytic pass over all 1737 frames with `bleedHole.samples()`: the old rule had 30 blur on/off switches.
+  Now the smear length is continuous and follows camera speed. Total sample cost is +5 % (6323 vs 6001).
+- Camera unchanged: within-shot .02904 rad, transfer .24285 rad (same as R08b/R09).
+- `tests/frames.mjs` passed (1737 frames, 0 NaN, 0 errors). `tests/film.mjs` passed (pins revision 4).
+  Its live-playback sync assertion is a known timing flake under headless SwiftShader: the R09 code also
+  presents only one frame every ~3 s there, so it passed on retry.
 
 ## R09 — sound design: relevant SFX under the narration (2026-11-22)
 

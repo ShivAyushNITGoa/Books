@@ -106,26 +106,38 @@ export function buildScenes(runs){
  label(myth,'NONE OF THESE',[0,8.35,.1],.46,'#ffb49d');
  // ---------- fx + update ----------
  const fx={flow,fog,cabArrows,outArrows,skyArrows,thin,deck,puffs,hero:hw,cut,sky,myth,land:world.land};
- function update(t,ru,{shot}={}){const sc=shot&&shot.scene||'';const ph=shot?shot.phrase:-1;
-  world.update(t);cab.update(t,sc,ph);
+ // R10 anti-pop: smoothed scene membership. 0..1 ramp of width f centred on
+ // each boundary where `pred` changes, so scene-bound elements fade, never pop.
+ const SW=new Map();
+ function sceneW(shots,t,key,pred,f=.5){
+  let b=SW.get(key);if(!b){b=[];for(let i=1;i<shots.length;i++)if(pred(shots[i-1].scene)!==pred(shots[i].scene))b.push(shots[i].start);SW.set(key,b);}
+  let i=0;while(i<shots.length-1&&t>=shots[i+1].start)i++;let d=1e9;for(const x of b)d=Math.min(d,Math.abs(t-x));
+  const u=clamp01(.5+(pred(shots[i].scene)?d:-d)/f);return u*u*(3-2*u);}
+ const ss=u=>{u=clamp01(u);return u*u*(3-2*u);};
+ function update(t,ru,{shot,shots,phrases}={}){const sc=shot&&shot.scene||'';const ph=shot?shot.phrase:-1;
+  const S0=shots||null,W=(k,p)=>S0?sceneW(S0,t,k,p):(p(sc)?1:0),P=i=>phrases&&phrases[i]?phrases[i].start:null;
+  const pa=P(3),ph18=P(18);
+  const cw=S0&&pa!=null?{air:W('cabin',s=>s==='cabin')*ss((t-pa)/.5),halo:W('closeup',s=>s==='closeup')*ss((t-ph18)/.6)}:null;
+  world.update(t);cab.update(t,sc,ph,cw);
   flow.update(t);
   const pulse=.62+.38*Math.sin(t*2.3);cabArrows.children.forEach(a=>{a.scale.setScalar(.9+.25*pulse);});
   const slow=.6+.4*Math.sin(t*1.5+1.2);outArrows.children.forEach(a=>{a.scale.setScalar(.85+.2*slow);});
   skyArrows.children.forEach(a=>{a.scale.setScalar(.95+.2*Math.sin(t*2.0));});
   // moisture: fog swells in 'mist' scenes, thins elsewhere; drifts as pure time
-  const target=(sc==='mist')?.5:(sc==='hole'||sc==='cutaway')?.18:.05;
+  const target=.05+.45*W('mist',s=>s==='mist')+.13*W('holecut',s=>s==='hole'||s==='cutaway');
   fog.children.forEach((b,i)=>{const u=(t*.14+i*.11)%1;const grow=target*(0.65+.55*Math.sin(u*Math.PI));
    b.scale.set(.42+grow,.3+grow*.7,.3+grow*.6);b.position.y=-1.4+Math.sin(u*Math.PI)*1.3+(i%3)*.2;
    b.material=fogM;});
   fogM.opacity=.12+target*.5;
   // drop streaks crawl on the outer pane in mist scenes
-  fx.cut.traverse(o=>{if(o.userData.drop!==undefined){const u=(t*.05+o.userData.drop*.13)%1;o.position.y=-1.1-u*2.6;o.visible=sc==='mist'||sc==='cutaway';}});
+  const wd=W('drops',s=>s==='mist'||s==='cutaway');
+  fx.cut.traverse(o=>{if(o.userData.drop!==undefined){const u=(t*.05+o.userData.drop*.13)%1,e=Math.min(1,u/.06,(1-u)/.06);o.position.y=-1.1-u*2.6;o.scale.set(.05*e,.07*e,.05*e);o.visible=wd>.001;}});dropM.opacity=.75*wd;
   // sky: clouds drift aft; during the climb (phrases 10-11) the deck sinks
   const climb=clamp01((t-35.6)/7);
   deck.position.x=((t*.55)%80)-40;deck.position.z=Math.sin(t*.11)*4;deck.position.y=-climb*6;
   sky.position.y=20+Math.sin(t*.5)*.25;sky.rotation.z=.09+Math.sin(t*.33)*.012;
-  alt.forEach((l,i)=>{l.visible=i===(t<37.3?0:t<39.2?1:2);});
-  thin.children.forEach(o=>{const[a,b,s]=o.userData.mol;const u=((a-t*.045)%1+1)%1;
+  {const a=ss((t-37.1)/.4),b=ss((t-39.0)/.4),wl=[1-a,a*(1-b),b];alt.forEach((l,i)=>{l.visible=wl[i]>.001;l.material.opacity=wl[i];});}
+  thin.children.forEach(o=>{const[a,b,s]=o.userData.mol;const u=((a-t*.045)%1+1)%1;o.scale.setScalar(.16*Math.min(1,u/.05,(1-u)/.05));
    o.position.set(-11+u*22,-2.4+b*7.4,s*(4.2+b*3.4));});
   // myth cards: each red X stamps on its spoken word, then holds
   stamps.forEach((st,k)=>{const s=clamp01((t-MYTH_AT[k])/.16);st.visible=s>0;st.scale.setScalar(Math.max(.001,(1.6-.6*s)*s));});
