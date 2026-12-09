@@ -185,6 +185,13 @@ fixed:
 - **`tests/flicker.mjs`:** the house R10 temporal detector (A-B-A flicker, pops while the camera is
   still). It scans every flight (±0.4 s) and every shot boundary (±2 frames); `T0`/`T1` limit it to one
   window. The result is written to `output/jacquard-loom/review01/flicker.json`.
+  - **R01 result** (1284 frames, 113 windows): **0 A-B-A flicker**.
+  - It flagged 17 "pops" while the camera was still. Each one falls on a loom mechanism phase in a
+    close-up, so it is real motion, not a glitch:
+    - the card chain stepping at the end of each pick (27.9, 28.0, 31.0, 32.0 s);
+    - the needles retracting (38.29 s);
+    - the shed opening and the beater (23.75 and 47.9–51.8 s).
+  - The card step is a deliberate 0.14 s mechanical snap, and a clack is timed to it in the mix.
 
 ## Run
 
