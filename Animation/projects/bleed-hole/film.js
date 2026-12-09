@@ -2,7 +2,7 @@ import{T}from'./world/geometry.js';
 import{buildScenes}from'./world/scenes.js';
 import{shotAt,cameraPose,compileDirection,globalKeys,rawPoseAt}from'./direction.js';
 import{createPicture}from'./ui/picture.js';
-const BUILD=new URL(import.meta.url).searchParams.get('build')||'bleed-r11';
+const BUILD=new URL(import.meta.url).searchParams.get('build')||'bleed-r12';
 const[n,story]=await Promise.all(['narration.json','storyboard.json'].map(p=>fetch(p+'?build='+BUILD).then(r=>{if(!r.ok)throw Error(p+' unavailable');return r.json();})));await document.fonts.load('750 32px Film');
 const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true}),gl=document.createElement('canvas'),renderer=new T.WebGLRenderer({canvas:gl,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
 const runs=compileDirection(story.shots),world=buildScenes(runs),camera=new T.PerspectiveCamera(42,9/16,.3,1600),paint=createPicture(ctx,n,story.shots),audio=document.querySelector('#voice');audio.src=n.audio+'?build='+BUILD;audio.playbackRate=1;let width=540,height=960,time=0,playing=false,ready=false,cc=true,meta={};

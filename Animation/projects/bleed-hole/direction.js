@@ -82,6 +82,12 @@ const LIVE={def:{creep:.06,orbit:2,maxOrbit:10},exterior:{creep:.06,orbit:4,maxO
 // Flight lead (fraction of the flight before the narration boundary).
 const LEAD={'sky>cutaway':.15}; // keep "much thinner" on the sky shot
 const PACE={sweep:.8,burstMin:.5,burstMax:1.0,burstSweep:.95,anticip:.2,burstLead:.6,cruise:30,minFly:.55,maxFly:1.8,maxStretch:2.6,flightTurn:.26,lead:.35,minDwell:.35,turnPeak:7.2,keyAt:.45};
+// R07 camera grammar (after the ATM film's camera-direction.js): inside a
+// location every shot is ONE slow eased drift (zoom creep + orbit + a sine arc
+// bow), and neighbouring shots are blended over ~0.68 s (2 x half). Location
+// changes keep the collision-aware flights. ?cam=r06 restores the R06 bursts.
+const MODE=(typeof location!=='undefined'&&new URLSearchParams(location.search).get('cam'))||'drift';
+const DRIFT={half:.34,arcSide:.05,arcUp:.02,arcAim:.07,arcFull:2.5,turnRate:.84,zoomRate:1.25,lead:.1,stagger:.3,maxHalf:1.1};
 function corners([mn,mx]){return[[mn[0],mn[1],mn[2]],[mx[0],mn[1],mn[2]],[mn[0],mx[1],mn[2]],[mx[0],mx[1],mn[2]],[mn[0],mn[1],mx[2]],[mx[0],mn[1],mx[2]],[mn[0],mx[1],mx[2]],[mx[0],mx[1],mx[2]]].map(a=>new T.Vector3(...a));}
 function fit(origin,aim,focus,maxScale=2.6,margin=1){const camera=new T.PerspectiveCamera(42,9/16,.3,1600),target=new T.Vector3(...aim),vector=new T.Vector3(...origin).sub(target),points=corners(focus);let scale=1;
  const bmin0=focus.reduce((a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.min(a[2],c[2])],[1e9,1e9,1e9]);
@@ -212,6 +218,7 @@ function planTimeline(runs,over){
  for(const tr of transfers){tr.t0=tr.T-tr.a*tr.D;tr.t1=tr.t0+tr.D;tr.departAt=tr.t0;tr.arrivalAt=tr.t1;}
  // dwell keys inside each location
  runs.forEach((run,ri)=>{const tA=ri?transfers[ri-1].t1:run.start,tB=ri<runs.length-1?transfers[ri].t0:run.end;
+  if(MODE==='drift'){if(ri)transfers[ri-1].depEye=runs[ri-1].keys.at(-1).eye;buildDrift(run,ri,tA,tB,ri?transfers[ri-1]:null,ri<runs.length-1);return;}
   const K=[{t:tA,eye:[...run.shots[0].frame.eye],aim:[...run.shots[0].frame.aim]}];
   run.shots.forEach((s,si)=>{if(si===0)return;const pk=K.at(-1);
    // big framing changes (zoom ratio, re-aim) get more time: same-location motion stays soft
@@ -289,6 +296,53 @@ function live(run,K,tin){const L=LIVE[run.scene]||LIVE.def,dir=run.zoomDir>0?1:-
  let sg=1;if(tin){const r=sub(K[0].eye,K[0].aim),tang=[r[2],0,-r[0]],mom=sub(K[0].eye,tin.st.length?tin.st.at(-1):runs0(tin));sg=dot(tang,mom)>=0?1:-1;}
  for(let k=1;k<K.length;k++){const ph=sg*rate*(K[k].t-K[0].t),c=Math.cos(ph),s=Math.sin(ph),r=sub(K[k].eye,K[k].aim);
   K[k].eye=[K[k].aim[0]+r[0]*c+r[2]*s,K[k].eye[1],K[k].aim[2]-r[0]*s+r[2]*c];}}
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+// cubic ease with end slopes s0,s1 (0,0 = the ATM smoothstep; 1 = keep momentum into/out of a flight)
+const ease=(x,s0,s1)=>{x=clamp(x);return(s0+s1-2)*x*x*x+(3-2*s0-s1)*x*x+s0*x;};
+const rotY=(n,th)=>{const c=Math.cos(th),s=Math.sin(th);return[n[0]*c+n[2]*s,n[1],-n[0]*s+n[2]*c];};
+function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,dir=run.zoomDir>0?1:-1,sy=L.stray??.25;
+ let S=run.shots.map(s=>({s,t0:Math.max(s.start,tA),t1:Math.min(s.end,tB)})).filter(x=>x.t1-x.t0>.2);
+ if(!S.length)S=[{s:run.shots[0],t0:tA,t1:tB}];
+ S[0].t0=tA;S.at(-1).t1=Math.max(tB,tA+.05);for(let i=0;i+1<S.length;i++)S[i].t1=S[i+1].t0;
+ // each shot's framing (dead-zone relaxed so small subject shifts don't re-aim)
+ const K=S.map(x=>({t:(x.t0+x.t1)/2,eye:[...x.s.frame.eye],aim:[...x.s.frame.aim]}));deadZone(K);
+ // orbit one way only, the way the arrival flight was travelling
+ let sg=1;if(tin){const r=sub(K[0].eye,K[0].aim),tang=[r[2],0,-r[0]],mom=sub(K[0].eye,tin.st.length?tin.st.at(-1):runs0(tin));sg=dot(tang,mom)>=0?1:-1;}
+ const rate=L.orbit?Math.min(L.orbit,L.maxOrbit/Math.max(.4,tB-tA))*Math.PI/180:0,minLd=L.minD?Math.log(L.minD):-9;
+ let prevE=null;
+ S.forEach((x,i)=>{const k=K[i],v=sub(k.eye,k.aim),m=Math.log(len(v)),n=norm(v),T=x.t1-x.t0;
+  // zoom: the shot creeps through its framing in the location's one direction;
+  // it never steps back (monotone across shots) and never strays far from it
+  const z=L.creep*T;let s0=m-dir*z/2;if(prevE!=null&&dir*(s0-prevE)<0)s0=prevE;
+  const lim=m+Math.log(1+dir*sy);let e=s0+dir*z;if(dir*(e-lim)>0)e=dir*(lim-s0)>0?lim:s0;
+  s0=Math.max(s0,minLd);e=Math.max(e,minLd);prevE=e;
+  const th=sg*rate*T,w=Math.min(1,T/DRIFT.arcFull),d=Math.exp(m),l=mul(n,-1),r=norm(cross(l,[0,1,0])),u=cross(r,l),as=(i%2?-1:1)*sg;
+  Object.assign(x,{a:[...k.aim],ld0:s0,ld1:e,n0:rotY(n,-th/2),n1:rotY(n,th/2),arc:add(mul(r,DRIFT.arcSide*d*w*as),mul(u,DRIFT.arcUp*d*w*(i%3?1:-1))),
+   e0:i===0&&ri>0?1:0,e1:i===S.length-1&&hasOut?1:0,H:0});});
+ // blend length at each cut: ATM 0.34 s half, stretched only for big re-aims/zooms
+ for(let i=1;i<S.length;i++){const A=S[i-1],B=S[i],pa=driftPose(A,A.t1),pb=driftPose(B,B.t0);
+  const th=Math.acos(clamp(dot(norm(sub(pa.aim,pa.eye)),norm(sub(pb.aim,pb.eye))),-1,1)),dl=Math.abs(Math.log(len(sub(pa.eye,pa.aim))/len(sub(pb.eye,pb.aim))));
+  // chained crossfades may overlap short shots, and may already be under way when a
+  // flight lands (the flight lands on the live drift pose, with its velocity)
+  B.out=Math.log(len(sub(pb.eye,pb.aim)))>Math.log(len(sub(pa.eye,pa.aim)));
+  // window placed so that the re-aim (not the whole blend) is centred on the cut, minus the lead
+  B.H=Math.min(Math.max(DRIFT.half,.75*th/DRIFT.turnRate/(1-DRIFT.stagger),.75*dl/DRIFT.zoomRate/(1-DRIFT.stagger)),DRIFT.maxHalf);B.c=B.t0-(DRIFT.lead+(B.out?DRIFT.stagger:-DRIFT.stagger))*B.H;}
+ run.drift=S;run.dwellStart=tA;run.dwellEnd=S.at(-1).t1;
+ // sparse keys (export + flight hand-off with real velocities)
+ const ks=[tA,...S.slice(1).map(x=>x.t0),run.dwellEnd],ep=1/240;
+ run.keys=ks.map((t,j)=>{const P=dwell(run,t),Q=j===ks.length-1?dwell(run,t-ep):dwell(run,t+ep),sgn=j===ks.length-1?-1:1;
+  return{t,eye:P.eye,aim:P.aim,te:mul(sub(Q.eye,P.eye),sgn/ep),ta:mul(sub(Q.aim,P.aim),sgn/ep)};});}
+function driftPose(x,t){const u=ease((t-x.t0)/(x.t1-x.t0),x.e0,x.e1),bow=Math.sin(Math.PI*u),off=mul(x.arc,bow),B=x.a;
+ const n=slerpDir(x.n0,x.n1,u),ld=x.ld0+(x.ld1-x.ld0)*u;return{eye:add(add(B,mul(n,Math.exp(ld))),off),aim:add(B,mul(off,-DRIFT.arcAim)),B,n,ld,off};}
+function driftAt(run,t){const S=run.drift;let p=driftPose(S[0],t);
+ // chained crossfade: each cut blends the running pose into the next shot's drift
+ for(let k=1;k<S.length;k++){const H=S[k].H,c=S[k].c;if(t<=c-H)break;
+  const q=driftPose(S[k],t);if(t>=c+H){p=q;continue;}
+  // staggered like an operator: on a pull-out the frame widens first and then
+  // re-aims; on a push-in it re-aims first and then closes in (both subjects stay framed)
+  const x=(t-(c-H))/(2*H),g=DRIFT.stagger,out=S[k].out,wa=smooth(out?(x-g)/(1-g):x/(1-g)),wl=smooth(out?x/(1-g):(x-g)/(1-g)),w=smooth(x);
+  p={B:lerp(p.B,q.B,wa),n:slerpDir(p.n,q.n,wa),ld:p.ld+(q.ld-p.ld)*wl,off:lerp(p.off,q.off,w)};}
+ return{eye:add(add(p.B,mul(p.n,Math.exp(p.ld))),p.off),aim:add(p.B,mul(p.off,-DRIFT.arcAim))};}
 function runs0(tr){return tr.depEye||[0,0,0];}
 export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs,holds:[]}:null;}
 export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].start)i++;return shots[i];}
@@ -308,7 +362,7 @@ function flight(tr,t){const u=clamp((t-tr.t0)/tr.D),{p}=along(tr.path,minJerk(u)
  // the dwell's velocity and lands with the next dwell's velocity (no stop-go)
  const h10=u*u*u-2*u*u+u,h11=u*u*u-u*u,D=tr.D,off=(v0,v1)=>add(mul(v0,D*h10),mul(v1,D*h11));
  return{eye:add(p,off(tr.ve0,tr.ve1)),aim:add(aim,off(tr.va0,tr.va1))};}
-function dwell(run,t){const K=run.keys;if(t<=K[0].t)return{eye:[...K[0].eye],aim:[...K[0].aim]};if(t>=K.at(-1).t)return{eye:[...K.at(-1).eye],aim:[...K.at(-1).aim]};
+function dwell(run,t){if(run.drift)return driftAt(run,t);const K=run.keys;if(t<=K[0].t)return{eye:[...K[0].eye],aim:[...K[0].aim]};if(t>=K.at(-1).t)return{eye:[...K.at(-1).eye],aim:[...K.at(-1).aim]};
  let i=0;while(i<K.length-2&&t>=K[i+1].t)i++;const a=K[i],b=K[i+1],dt=b.t-a.t,u=(t-a.t)/dt,u2=u*u,u3=u2*u;
  const h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=3*u2-2*u3,h11=u3-u2;
  const H=(p0,m0,p1,m1)=>[0,1,2].map(j=>p0[j]*h00+m0[j]*dt*h10+p1[j]*h01+m1[j]*dt*h11);

@@ -1,4 +1,4 @@
-# The Tiny Hole — airplane window bleed hole (R06)
+# The Tiny Hole — airplane window bleed hole (R07)
 
 Portrait (9:16) explainer about the small hole near the bottom of an airplane
 window: why it's there (it balances pressure between the inner layers so the
@@ -9,6 +9,56 @@ triggered beats, captions burned in by the picture layer.
 
 Status: **preview-only** (`render-policy.json` pictureRevision 1). No encode
 or upload has been authorized.
+
+## R07 — ATM-style shot drifts + 0.68 s crossfades (2026-11-22)
+
+User request: implement the smooth, fluent camera of the ATM film's `camera-direction.js`.
+That film works on one rule: **every shot is one slow eased move** (p0→p1, a0→a1 under
+a smoothstep, plus a `sin(πu)` arc bow; the target counter-moves 7 %), and **neighbouring
+shots are crossfaded over 0.68 s** (smoothstep, ±0.34 s about the cut). The camera
+never holds and never bursts. R06 did the opposite (quick move → hold), so inside
+locations R06's `live/deadZone/settle` keys are replaced by this grammar
+(`MODE='drift'`, `buildDrift`, `driftPose`, `driftAt` in `direction.js`).
+
+### Adaptation to this film
+- **Per-shot drift** (`DRIFT`): p0/p1 are derived from the shot's framing rather than
+  hand-placed.
+  - Log-distance creeps through it in the location's one zoom direction (LIVE `creep`).
+    It is monotone across shots and never more than LIVE `stray` from the framing, with `minD` respected.
+  - The view orbits ±θ/2 about it (one way per location, the way the arrival flight travelled).
+  - The ATM arc bow is 5 % of the distance sideways and 2 % vertical, alternating per shot,
+    and scaled down for shots shorter than 2.5 s.
+  - Aims are dead-zone relaxed, as in R04.
+- **Crossfades**: the ATM 0.34 s half is the default, stretched only when a cut re-aims or
+  re-zooms a lot (`turnRate` .84 rad/s, `zoomRate` 1.25 log/s, max half 1.1 s).
+  - Crossfades are **chained**: our shots are often 0.4–1 s (the ATM film's are ≥1.8 s),
+    so a blend may span a short shot, or already be under way when a flight lands.
+  - Blends interpolate aim, view direction and log distance separately, so zoom stays monotone.
+  - They are **staggered** (`stagger` .3) like an operator: on a pull-out the frame
+    widens first and then re-aims, and on a push-in it re-aims first and then closes in.
+    The window is placed so that the re-aim is centred on the cut, 0.1 × half early (`lead`).
+    Without this, 031 sat in the caption zone half the time and 020/022 lost their subjects for 9–27 %.
+- **Location changes keep the collision-aware flights.** A straight 0.68 s blend
+  between locations would cut through the fuselage. The last drift of a location keeps its
+  momentum into the flight (ease slope 1), and the first drift after a landing starts with
+  the flight's momentum, so there is no stop-go.
+- `?cam=r06` restores the R06 burst/settle camera for A/B (verified pose-identical).
+
+### Metrics
+| | R06 | R07 |
+|---|---|---|
+| max within-location step (rad/frame) | .0260 | .0375 (limit .05) |
+| max transfer step | .2532 | .2891 (limit .4; steep sky departure) |
+| dwell sweep p50 / p90 / max (widths/s) | .04 / .56 / 1.38 | .14 / .40 / 2.06 |
+| zoom reversals inside a location | 7 | 6 |
+| subjects off-frame | 0 | 020: one 12 fps sample at the 020→021 pan (x 1.10) |
+
+- The p50 rise is the point of the change: the camera is always gently moving.
+- The p90 drop shows there are no more quick bursts.
+- The one 020 sample: the subjects are 3.4 m apart at 7.7 m, wider than half the frame,
+  so mid-pan each sits at the edge (R06 had x .86 there).
+- Film suite PASS (`failed: []`); frames suite PASS (1737 frames, 0 NaN geometry).
+- Cache bust `bleed-r11` → `bleed-r12`.
 
 ## R06 — transfer→settle camera bursts, depth of field, glow + vignette (2026-11-22)
 
