@@ -6,7 +6,7 @@ const tint=new THREE.Color();
 /**
  * @param {THREE.Scene|THREE.Group} parent
  * @param {Array} placements output of planVegetation
- * @param {Record<string,{geometry:THREE.BufferGeometry,material:THREE.Material,height?:number,width?:number}>} speciesAssets
+ * @param {Record<string,{geometry:THREE.BufferGeometry,material:THREE.Material,height?:number,width?:number,originOffset?:number}>} speciesAssets
  * @param {object} options
  */
 export function buildVegetationInstances(parent,placements,speciesAssets,options={}){
@@ -24,7 +24,7 @@ export function buildVegetationInstances(parent,placements,speciesAssets,options
   mesh.name='Vegetation: '+id;
   for(let i=0;i<items.length;i++){
    const p=items[i],h=(asset.height??1)*p.scale*verticalScale,w=(asset.width??1)*p.scale*horizontalScale;
-   dummy.position.set(p.x,yAt(p.x,p.z,p),p.z);
+   dummy.position.set(p.x,yAt(p.x,p.z,p)+(asset.originOffset??0)*p.scale,p.z);
    dummy.rotation.set(0,p.yaw,0);
    dummy.scale.set(w,h,w);
    dummy.updateMatrix();
