@@ -1742,6 +1742,106 @@
         "camera motion and resolution-change review"
       ],
       "notes": "Single bounded participating medium with two noisy ice-crystal streams that widen, drift and merge. Requires the paired depth-aware compositor; ordinary transparent rendering alone is not equivalent."
+    },
+    {
+      "id": "infrastructure.canal-lock",
+      "name": "Canal lock chamber with four hinged miter gate leaves and handwheels",
+      "category": "infrastructure/water",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/lock.js",
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "chamber center at local origin; +Y up; canal along Z",
+      "api": "infrastructure/canal-lock.js: createCanalLock(parent,{position,width,length,wallHeight,waterLevel,gateAngle}), setGateAngle(angle), update(time,options)",
+      "validation": [
+        "four independently hinged gate leaves",
+        "gate-angle update",
+        "construction/disposal smoke test"
+      ],
+      "notes": "Reusable chamber walls, water surface, gate leaves and control wheels; source lock-keeper actor, terrain, particle systems and fixed site coordinates excluded."
+    },
+    {
+      "id": "industry.factory-conveyor",
+      "name": "Modular industrial conveyor line and repeated factory floor",
+      "category": "industry/manufacturing",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/factory.js",
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "conveyor ground center; +Y up; production axis X",
+      "api": "industry/factory-line.js: createFactoryLine(parent,{position,length,width,height,rollerSpacing,pipeRack}), createFactoryFloor(parent,{lines,length,width,aisle}), update(time,speed)",
+      "validation": [
+        "roller row population",
+        "multi-line floor construction",
+        "roller animation",
+        "dispose lifecycle"
+      ],
+      "notes": "Extracts generic conveyor, supports, pipe rack and work lights; story room shell, worker, fish props and fixed production layout excluded."
+    },
+    {
+      "id": "architecture.residential-interior",
+      "name": "Furnished residential interior with kitchen, dining, curtains and shelves",
+      "category": "architecture/interiors",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/resident-home.js",
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
+      },
+      "dependencies": [
+        "architecture/interiors.js",
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "room center at ground level; +Y up",
+      "api": "architecture/residential-interior.js: createResidentialInterior(parent,{position,width,depth,height,wallColor,woodColor,clothColor,detail})",
+      "validation": [
+        "room shell composition",
+        "furniture and lighting construction",
+        "dispose lifecycle"
+      ],
+      "notes": "Reusable room shell, table, cabinet, kitchen stove/kettle, curtains, lamps and jar shelves; resident actor, story route and source camera excluded."
+    },
+    {
+      "id": "nature.wetland-patch",
+      "name": "Wetland patch with clustered reeds, mudflat hummocks and shallow pools",
+      "category": "nature/wetlands",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/reed-bed.js",
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
+      },
+      "dependencies": [
+        "nature/wetland.js",
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "patch center at ground origin; +Y up",
+      "api": "nature/wetland-patch.js: createWetlandPatch(parent,{position,clusters,clusterRadius,stemsPerCluster,seed,waterLevel}), update(time,wind)",
+      "validation": [
+        "deterministic reed-cluster count",
+        "mudflat and pool geometry",
+        "wind update",
+        "dispose lifecycle"
+      ],
+      "notes": "Extracts a generic reed wetland patch. Source terrain, water body, bird population and production geography excluded."
     }
   ]
 }
