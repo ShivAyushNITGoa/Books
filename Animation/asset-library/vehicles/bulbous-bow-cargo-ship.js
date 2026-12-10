@@ -13,7 +13,8 @@ export function createBulbousBowCargoShip(parent,{position=[0,0,0],scale=.22,bul
  const colors=[0xba6c4c,0x6c8a82,0xd3b066,0x526f7a,0xa6ac8a].map(x=>M(x));
  const containers=[],ribPositions=[];
  for(let row=0;row<containerRows;row++){const levels=row>5?2:3;for(let col=0;col<containerColumns;col++)for(let level=0;level<levels;level++){const x=(col-(containerColumns-1)/2)*5.3,z=-37+row*9.3,y=10+level*3.4,material=colors[(row*3+col+level)%colors.length],container=box(root,material,[x,y,z],[4.9,3.2,8.8]);container.name='cargo container';containers.push(container);if(!miniature){for(const side of[-1,1])for(let i=0;i<6;i++)ribPositions.push([x+side*2.47,y,z-3.7+i*1.45]);box(root,steel,[x,y-1.5,z-4.43],[4.7,.08,.05]);}}}
- if(ribPositions.length){const ribGeo=new THREE.BoxGeometry(.055,2.9,.075),ribs=new THREE.InstancedMesh(ribGeo,dark,ribPositions.length),dummy=new THREE.Object3D();ribPositions.forEach((p,i)=>{dummy.position.fromArray(p);dummy.updateMatrix();ribs.setMatrixAt(i,dummy.matrix);});root.add(ribs);}\n // Aft accommodation block and bridge.
+ if(ribPositions.length){const ribGeo=new THREE.BoxGeometry(.055,2.9,.075),ribs=new THREE.InstancedMesh(ribGeo,dark,ribPositions.length),dummy=new THREE.Object3D();ribPositions.forEach((p,i)=>{dummy.position.fromArray(p);dummy.updateMatrix();ribs.setMatrixAt(i,dummy.matrix);});root.add(ribs);}
+ // Aft accommodation block and bridge.
  box(root,bridge,[0,14.1,51],[20,12,16]);box(root,trim,[0,21,51],[23,2.8,17.5]);
  for(const side of[-1,1]){box(root,trim,[side*11.55,21,51],[.06,1.3,16]);for(let z=45;z<=57;z+=3)box(root,glass,[side*10.05,14.4,z],[.05,1.4,1.5]);}
  box(root,trim,[0,21,42.19],[20.5,1.3,.05]);box(root,dark,[3.5,25,55],[4,6,5]);box(root,trim,[3.5,28.1,55],[4.2,.45,5.2]);
