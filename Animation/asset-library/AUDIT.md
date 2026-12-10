@@ -277,3 +277,6 @@ The Alexandria branch contained a reusable ancient-world set family. Extracted s
 
 
 - **Underwater ecology:** extracted deterministic branching coral colonies and gently animated seagrass clusters from Alexandria's seabed geometry. These complement the existing fish, kelp, dolphin, bubbles and underwater water-surface assets; the original archaeological seabed scene remains project-specific.
+
+
+- **Coastal and airport props:** extracted a generic search-and-rescue launch from the coastal site and a striped traffic cone from the airport scene. The existing coastal pier and runway remain scene compositions, not bundled world layouts.
