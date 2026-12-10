@@ -11,7 +11,6 @@ export function hash2(x,z,seed=49071){
  return ((n^(n>>>16))>>>0)/4294967296;
 }
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const lerp=(a,b,t)=>a+(b-a)*t;
 
 /**
  * @param {object} options
@@ -29,6 +28,8 @@ export function planVegetation(options={}){
  if(typeof sampleBiome!=='function')throw new TypeError('sampleBiome(x,z) callback is required');
  if(!Array.isArray(species)||!species.length)throw new TypeError('At least one species is required');
  const [minX,minZ,maxX,maxZ]=bounds,placements=[],counts=Object.fromEntries(species.map(s=>[s.id,0]));
+ if(!(cellSize>0)||!Number.isFinite(cellSize))throw new RangeError('cellSize must be a positive finite number');
+ if(!(maxX>minX&&maxZ>minZ))throw new RangeError('bounds must have positive width and depth');
  const nx=Math.ceil((maxX-minX)/cellSize),nz=Math.ceil((maxZ-minZ)/cellSize);
  const totalWeight=species.reduce((sum,s)=>sum+Math.max(0,s.weight||0),0);
  if(totalWeight<=0)throw new RangeError('Species weights must sum to a positive value');
@@ -44,8 +45,11 @@ export function planVegetation(options={}){
   const wetland=clamp(Number(biome.wetland??0));
   const localDensity=clamp(density*(.22+.78*forest)*(.8+moisture*.2)*(1-wetland*.65));
   if(hash2(ix,iz,seed+2)>localDensity||exclude(x,z,biome))continue;
-  let pick=hash2(ix,iz,seed+3)*totalWeight,selected=species[species.length-1];
-  for(const item of species){pick-=Math.max(0,item.weight||0);if(pick<=0){selected=item;break;}}
+  const eligible=species.filter(item=>h>= (item.minHeight??-Infinity)&&h<= (item.maxHeight??Infinity)&&Math.max(0,item.weight||0)>0);
+  const eligibleWeight=eligible.reduce((sum,item)=>sum+item.weight,0);
+  if(!eligibleWeight)continue;
+  let pick=hash2(ix,iz,seed+3)*eligibleWeight,selected=eligible[eligible.length-1];
+  for(const item of eligible){pick-=item.weight;if(pick<=0){selected=item;break;}}
   const scale=.72+hash2(ix,iz,seed+4)*.62;
   placements.push({x,z,height:h,species:selected.id,scale,yaw:hash2(ix,iz,seed+5)*Math.PI*2,biome});
   counts[selected.id]++;
