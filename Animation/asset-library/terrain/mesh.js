@@ -17,6 +17,9 @@ export function buildTerrain(scene,field,options={}){
  const cfg={minX:-3600,maxX:4900,minZ:-3700,maxZ:4700,segmentsX:160,segmentsZ:160,
   material:null,name:'Reusable connected terrain',...options};
  const {minX,maxX,minZ,maxZ,segmentsX:nx,segmentsZ:nz}=cfg;
+ if(!Number.isInteger(nx)||!Number.isInteger(nz)||nx<1||nz<1)throw new RangeError('Terrain segments must be positive integers');
+ if(!(maxX>minX&&maxZ>minZ))throw new RangeError('Terrain bounds must have positive width and depth');
+ for(const key of ['height','normal','biome'])if(typeof field?.[key]!=='function')throw new TypeError('Terrain field requires '+key+'(x,z)');
  const count=(nx+1)*(nz+1),positions=new Float32Array(count*3),normals=new Float32Array(count*3),
   colors=new Float32Array(count*3),uvs=new Float32Array(count*2),indices=[];
  const color=new T.Color();
