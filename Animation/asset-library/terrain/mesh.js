@@ -10,7 +10,7 @@ function colorAt(b,noise){
  c.lerp(new T.Color(PALETTE.forest),b.forest*.72).lerp(new T.Color(PALETTE.moss),b.moisture*.20)
   .lerp(new T.Color(PALETTE.mud),b.wetland*.7).lerp(new T.Color(PALETTE.rock),b.rock*.8)
   .lerp(new T.Color(PALETTE.sand),b.beach*.85)
-  .lerp(new T.Color(PALETTE.seabed),T.MathUtils.smoothstep(-b.height,.5,12));
+  .lerp(new T.Color(PALETTE.seabed),T.MathUtils.clamp((-b.height-.5)/11.5,0,1));
  return c.multiplyScalar(.94+noise*.12);
 }
 export function buildTerrain(scene,field,options={}){
