@@ -29,3 +29,4 @@ import './architecture/ancient.test.mjs';
 import './nature/coral.test.mjs';
 import './vehicles/rescue-boat.test.mjs';
 import './environment/ice-systems.test.mjs';
+import './architecture/railway-structures.test.mjs';
