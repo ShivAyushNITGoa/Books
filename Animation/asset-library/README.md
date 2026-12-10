@@ -12,6 +12,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vegetation/population.js` — seeded biome-aware species placement with caller exclusions.
 - `vegetation/instances.js` — caller-supplied species geometry/material batching through Three.js InstancedMesh.
 - `water/surfaces.js` — configurable animated ocean shader and continuous river ribbon.
+- `infrastructure/routes.js` — route distance, road ribbons/markings, simple bridge geometry and route followers.
 - `examples/landscape-preview.js` — integration example using terrain + vegetation + water.
 - `test.mjs` — Node test entry point for pure procedural modules.
 
@@ -25,6 +26,7 @@ import { buildTerrain } from '../../asset-library/terrain/mesh.js';
 import { planVegetation } from '../../asset-library/vegetation/population.js';
 import { buildVegetationInstances } from '../../asset-library/vegetation/instances.js';
 import { createOcean, createRiver } from '../../asset-library/water/surfaces.js';
+import { createRoad, createBridge, createRouteFollower } from '../../asset-library/infrastructure/routes.js';
 ```
 
 Pure placement tests can be run from the `Animation/` directory:
@@ -37,7 +39,7 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** terrain field, terrain mesh, vegetation population planner, vegetation InstancedMesh builder, ocean surface and river ribbon.
+**Executable generic modules:** terrain field, terrain mesh, vegetation population planner, vegetation InstancedMesh builder, ocean surface, river ribbon, route/road primitives and a simple bridge builder.
 
 **Catalogued, not yet extracted:** full vegetation species geometry/understorey, road and bridge infrastructure, atmospheric sky/fog, character and IK rig, boats, aircraft/carrier, dams/canals, railroad scenery, planet/orbit assets, camera and choreography helpers.
 
