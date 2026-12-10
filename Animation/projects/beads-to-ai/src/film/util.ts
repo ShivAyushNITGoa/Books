@@ -1,15 +1,25 @@
 import * as THREE from "three";
 
-/** Master production settings. 2K = 2560x1440, 16:9 landscape. */
+/**
+ * Master production settings.
+ *
+ * 2K = 2560x1440, 16:9 landscape, 30 fps.
+ * `duration` is the length of the picture; it is always >= the narration length
+ * (see docs/DECISIONS.md D1: the VO runs at its original speed, so the film
+ * gains its extra minutes from a cold open, inter-chapter holds and a coda).
+ */
 export const FILM = {
-  title: "From Beads to AI — Part 1 (Demo cut)",
+  title: "From Beads to AI — The Incredible History of Computers",
   width: 2560,
   height: 1440,
   fps: 30,
+  /** seconds; set from the director once the shot list is timed */
   duration: 90,
   aspect: 16 / 9,
   /** Rendering is LOCKED until the director gives the go-ahead. */
   renderArmed: false,
+  /** length of the supplied narration at original speed (verified from words.json) */
+  voDuration: 885.28,
 };
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -105,9 +115,46 @@ export function sampleKeys(keys: CamKey[], u: number, out: number[]) {
 
 export const COL = (hex: number, s = 1) => new THREE.Color(hex).multiplyScalar(s);
 
-export function mat(
-  color: number,
-  opts: Partial<THREE.MeshStandardMaterialParameters> = {},
-): THREE.MeshStandardMaterial {
+export function mat(color: number, opts: Partial<THREE.MeshStandardMaterialParameters> = {}): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0, ...opts });
 }
+
+/**
+ * Depth-based depth-of-field parameters.
+ * `focus` is the distance (metres) that should be sharp; `range` the depth band that
+ * stays sharp; `max` the blur radius at full defocus, in units of frame height.
+ */
+export interface DofSpec {
+  focus: number;
+  range: number;
+  max: number;
+  /** optional: start/end of the focus pull within the shot (u) */
+  pullTo?: number;
+}
+
+/** Shot-level colour identity. Every era gets its own; the filmic curve stays shared. */
+export interface GradeSpec {
+  /** shadow tint multiplier */
+  shadow: V3;
+  /** highlight tint multiplier */
+  high: V3;
+  contrast: number;
+  sat: number;
+  /** additive lift in the toe */
+  lift: number;
+  /** halation strength 0..1 */
+  halation: number;
+  /** grain 0..1 */
+  grain: number;
+  vig: number;
+}
+export const GRADE_DEFAULT: GradeSpec = {
+  shadow: [0.94, 0.99, 1.08],
+  high: [1.07, 1.0, 0.92],
+  contrast: 1.05,
+  sat: 1,
+  lift: 0.006,
+  halation: 0.3,
+  grain: 0.035,
+  vig: 0.34,
+};

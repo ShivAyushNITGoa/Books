@@ -3,16 +3,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { drawTex, texClouds, texGlow } from "./tex";
 import { rng } from "./util";
 
-export interface ShotCtx {
-  u: number; // 0..1 inside the shot
-  t0: number;
-  t1: number;
-  id: string;
-}
-export interface World {
-  scene: THREE.Scene;
-  update(t: number, cam: THREE.PerspectiveCamera, ctx: ShotCtx): void;
-}
+export type { ShotCtx, World } from "./types";
 
 export const ENV: { room?: THREE.Texture; day?: THREE.Texture; warm?: THREE.Texture; dark?: THREE.Texture } = {};
 
