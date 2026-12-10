@@ -39,3 +39,4 @@ import './props/laboratory.test.mjs';
 import './environment/evaporation-pans.test.mjs';
 import './nature/cotton.test.mjs';
 import './architecture/market-stall.test.mjs';
+import './vehicles/shipwreck.test.mjs';
