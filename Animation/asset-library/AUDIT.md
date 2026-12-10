@@ -127,3 +127,10 @@ The original forest source contains seven named species and a large regional pop
 The original water shader encoded a project-specific coast function and river path. The extracted ocean instead accepts dimensions, wave height, palette, depth tint and underwater state; the river accepts a caller-owned centreline. Neither silently imports the Black Box Journey field.
 
 A combined integration example is available at `examples/landscape-preview.js`. Pure Node tests are exposed through `node --test asset-library/test.mjs` from the `Animation/` directory. Browser shader compilation and a rendered visual review remain a separate QA gate.
+
+
+## Third extraction pass: roads, routes and bridges
+
+The Black Box Journey infrastructure source combines reusable road ribbon geometry and a bridge with project-specific node coordinates, roadside signs, landmark buildings, vehicle models, and a local helper bundle. The library now contains `infrastructure/routes.js` with caller-owned XZ route points and terrain-height callbacks, generic ribbon and road builders, a configurable bridge span, route-following updates, and a pure point-to-polyline distance helper. Story landmarks and truck geometry remain in the source production and are intentionally not copied.
+
+The current extracted set is now suitable for composing a basic landscape: shared terrain field + terrain mesh + vegetation population/instances + ocean/river + roads/bridge/routes. The library still requires browser shader compilation and a visual review in a real consuming scene before production approval.
