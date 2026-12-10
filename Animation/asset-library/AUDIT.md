@@ -287,3 +287,6 @@ The Alexandria branch contained a reusable ancient-world set family. Extracted s
 - **Glacial cave:** extracted a modular ice chamber with side walls, ceiling shell, deterministic icicles, floor patches, optional meltwater pool and a small controllable glow. Narrative actors, skull/prop placement and story fire are not included.
 - **Ice barriers:** extracted a layered glacier face with side cliffs and deterministic pressure ridges. The source's fixed route/corridor and weather state are excluded.
 - **Footprints:** extracted caller-placed alternating human/megafauna impression trails without the original White Sands terrain, actors, lake or dawn timeline.
+
+
+- **Railway structures:** added a caller-spanned through-truss bridge with sleeper/rail deck and a gantry crane with moving trolley and hoist. These are geometry subsets from the railroad-studio construction sequence; its canyon, fixed track layout and shot state are excluded.
