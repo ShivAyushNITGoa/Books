@@ -229,3 +229,15 @@ These were separated from Planet World, Molasses Flood, Carrington Event, Lake N
 
 - `infrastructure/dry-dock.js` — modular dry dock with hinged gate, ladders, fenders and mooring bollards.
 - `infrastructure/tow-tank.js` — naval model tow tank with guide rails and traversing test carriage.
+
+
+## Supplemental cross-branch extraction — Railroad Studio (2026-12-10)
+
+Two additional reusable modules were separated from `arena/ff207b7a-books`:
+
+- `environment/arid-landforms.js` — deterministic sandstone mesa/talus and saguaro cactus builders, with a seeded arid scatter helper.
+- `infrastructure/railway-track.js` — configurable straight track with sleepers, rail sections, ballast and optional schematic overhead poles/wires.
+
+The same source branch's railway signal/trackside maintenance kit, platform, truss bridge, gantry crane and steam train are already represented by existing library modules. Railroad Studio's named station, rival route, bridge-construction sequence, characters, props and camera/timeline staging remain source-coupled and are not copied as complete scenes.
+
+Catalog reconciliation after this pass: **122 records — 118 extracted, 4 reference-only**. Added focused tests in `railroad-arid.test.mjs`. These modules still require actual Node execution, browser visual QA and license clearance.
