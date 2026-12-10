@@ -22,7 +22,7 @@
       "license_status": "project-authored; confirm before external redistribution",
       "units": "metres",
       "origin": "world XZ; Y=mean sea level",
-      "api": "terrain/field.js: createTerrainField(config), sampleHeight(x,z), sampleNormal(x,z), sampleBiome(x,z)",
+      "api": "terrain/field.js: createTerrainField(config) -> {height(x,z), normal(x,z), biome(x,z), coastX(z), riverZ(x)}",
       "validation": [
         "deterministic seed",
         "finite height/normal",
@@ -47,7 +47,7 @@
       "license_status": "project-authored; confirm before external redistribution",
       "units": "metres",
       "origin": "field bounds",
-      "api": "terrain/mesh.js: buildTerrain(scene,field,options)",
+      "api": "terrain/mesh.js: buildTerrain(scene, field, options) -> {mesh, geometry, material, stats, dispose}",
       "validation": [
         "indexed geometry",
         "finite vertex attributes",
