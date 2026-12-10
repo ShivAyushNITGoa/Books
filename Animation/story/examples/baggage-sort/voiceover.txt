@@ -1,0 +1,14 @@
+# How Airports Sort Thousands of Suitcases
+## Original narration draft for the baggage-sort remake
+
+A suitcase disappears behind a little rubber curtain at check-in. Minutes later, it has to find one exact aircraft among thousands of bags.
+
+First, a tag links the bag to your flight. A barcode or radio-frequency tag gives the system an identity it can read as the suitcase moves.
+
+Inside the sorting hall, belts and fast switches route each suitcase through a maze. Sensors read its tag, then divert it onto the correct path.
+
+Some bags are pulled aside for extra security checks. A clear scan lets them rejoin the flow; a problem sends them to a person for inspection.
+
+Once cleared, bags are grouped by destination and loaded into carts or containers. Each group is matched to the flight's loading plan.
+
+At the aircraft, the bags are loaded for the right flight. At the other end, they travel back through a similar system to the carousel. One tag, many machines, one carefully routed journey.
