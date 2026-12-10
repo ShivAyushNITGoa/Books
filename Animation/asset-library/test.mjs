@@ -4,3 +4,4 @@ import './infrastructure/routes.test.mjs';
 import './characters/ik.test.mjs';
 import './vehicles/assets.test.mjs';
 import './environment/systems.test.mjs';
+import './planet/systems.test.mjs';
