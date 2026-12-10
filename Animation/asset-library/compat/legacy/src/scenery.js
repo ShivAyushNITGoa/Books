@@ -1,4 +1,4 @@
-import * as THREE from '../../../engine/vendor/three.module.js';
+import * as THREE from '../../../../engine/vendor/three.module.js';
 import { box, sphere, rod, sph, disk, cylinder } from './primitives.js';
 import { stoneGeometry, hullGeometry } from './geometry.js';
 import { batchStaticMeshes } from './batching.js';
