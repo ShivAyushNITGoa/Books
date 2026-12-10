@@ -59,7 +59,7 @@
       "id": "vegetation.regional-forest",
       "name": "Seeded regional multi-species vegetation",
       "category": "nature/vegetation",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "main",
         "path": "Animation/projects/black-box-journey/environment/vegetation.js",
@@ -72,13 +72,13 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "Decouple populationPlan/buildVegetation from choreography and road imports",
-      "notes": "Seven audited species now have generic prefab presets in vegetation/species.js; full regional population remains separated in vegetation/population.js and is still catalogued independently."
+      "notes": "Reusable seeded placement, InstancedMesh batching and seven generic species presets are extracted; source-specific terrain exclusions and exact production forest density remain configurable rather than hardcoded."
     },
     {
       "id": "infrastructure.roads-bridge",
       "name": "Road ribbons, bridge and traffic",
       "category": "environment/infrastructure",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "main",
         "path": "Animation/projects/black-box-journey/environment/infrastructure.js",
@@ -91,13 +91,13 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "Extract route ribbon, road surface, bridge prefab and vehicle update separately",
-      "notes": "Generic route ribbons, road surface, bridge geometry and route follower are extracted as infrastructure/routes-road-bridge; production road alignment, traffic and field coupling remain story-specific."
+      "notes": "Generic route ribbons, road surface, bridge geometry and route follower are extracted as infrastructure/routes-road-bridge; source-specific alignments and traffic remain project-owned."
     },
     {
       "id": "water.ocean-river",
       "name": "Ocean, river and water shader",
       "category": "environment/water",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "main",
         "path": "Animation/projects/black-box-journey/environment/water.js",
@@ -109,7 +109,7 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "buildWater(scene,field,options) -> update(time,camera,underwater)",
-      "notes": "Generic ocean shader and river ribbon are extracted separately as water.ocean.surface and water.river.ribbon; source-specific coast/terrain coupling remains in the production scene."
+      "notes": "Generic ocean shader and river ribbon are extracted separately as water.ocean.surface and water.river.ribbon; source-specific coast/terrain coupling remains project-owned."
     },
     {
       "id": "character.cartoon-ik",
@@ -232,7 +232,7 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "infrastructure/dam.js: createSpillwayDam(parent,{width,bays,waterLevel,stoneColor,gateColor})",
-      "notes": "Full scene includes actor, terrain, water and timed flow; generic embankment/spillway/riprap geometry is extracted separately as infrastructure/dam.spillway."
+      "notes": "Full Aral Sea scene remains coupled to its actors, terrain and flow choreography; generic spillway/riprap geometry is extracted separately as infrastructure.dam.spillway."
     },
     {
       "id": "environment.irrigation",
@@ -249,7 +249,7 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "infrastructure/canal.js: createCanalNetwork(parent,{paths,width,depth,liningColor,waterColor,waterLevel}) and createGateHandwheel(parent,options)",
-      "notes": "Full Aral Sea irrigation production scene (crops, tanks, pipes, actor and animated flow) remains story-coupled; generic canal ribbons and handwheel are extracted separately as infrastructure/canal-network."
+      "notes": "Full Aral Sea production system remains coupled to crops, tanks and flow animation; generic canal ribbon and handwheel are extracted separately as infrastructure.canal-network."
     },
     {
       "id": "environment.railroad-world",
@@ -284,7 +284,7 @@
       ],
       "license_status": "third-party texture provenance required",
       "api": "Review project modules and per-texture provenance before extraction",
-      "notes": "Earth/map image sources must retain credits and licenses."
+      "notes": "Reusable globe shell, optional caller-supplied surface/relief/cloud maps, deterministic starfield and geographic coordinate conversion are extracted as planet.globe-textured and planet.starfield. Original generated 8K/4K maps are not duplicated; preserve their Natural Earth/original-procedural provenance and use the source's deterministic build recipe if those maps are needed."
     },
     {
       "id": "render.three-demo",
@@ -571,6 +571,101 @@
         "multi-branch and handwheel smoke tests"
       ],
       "notes": "Removes local terrain, roundedRoute, Actor, crops, tanks, flow particle and narrative segment imports; caller owns branch connectivity and gate animation."
+    },
+    {
+      "id": "planet.globe-textured",
+      "name": "Textured globe, cloud shell and atmosphere",
+      "category": "planet/space",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/main.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "geometry and shader extraction only; caller supplies map textures with their own provenance",
+      "units": "caller-defined sphere radius",
+      "origin": "+X longitude zero; +Y north; east toward -Z",
+      "api": "planet/globe.js: createGlobe(parent,{radius,surfaceMap,reliefMap,cloudMap,...}), latLonToXYZ(), xyzToLatLon()",
+      "validation": [
+        "latitude/longitude round-trip test",
+        "optional map-shell construction smoke test",
+        "visual shader review required"
+      ],
+      "notes": "Does not bundle 8K/4K textures. Original maps are generated procedural illustrations from Natural Earth public-domain coastlines, not satellite imagery or measured terrain; see source CREDITS.md and provenance.json."
+    },
+    {
+      "id": "planet.starfield",
+      "name": "Seeded spherical starfield",
+      "category": "planet/space",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/main.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic procedural code extraction; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "parent origin",
+      "api": "planet/starfield.js: createStarfield(parent,{count,innerRadius,outerRadius,seed,color,size,opacity})",
+      "validation": [
+        "deterministic same-seed test",
+        "geometry disposal test"
+      ],
+      "notes": "Stable seeded point cloud; no source app camera or interaction logic."
+    },
+    {
+      "id": "camera.keyframe-utilities",
+      "name": "Shape-preserving camera keyframes and framing helpers",
+      "category": "animation/camera",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/direction/curve.js and camera-rig.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic utility extraction from project-authored math",
+      "units": "caller-defined time and world units",
+      "origin": "caller-defined keyframe origin",
+      "api": "camera/keyframes.js: sampleKeys(), pointSegmentDistance(), fitSphereDistance(), orbitPosition()",
+      "validation": [
+        "interpolation sample test",
+        "point-segment distance test",
+        "camera framing test"
+      ],
+      "notes": "Only generic curve sampling and framing primitives are extracted; Black Box Journey shot timing, sites, character extents and orientation track remain project-specific."
+    },
+    {
+      "id": "architecture.coastal-kit",
+      "name": "Coastal house, timber pier and low-poly car kit",
+      "category": "architecture/transport",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/coast/town.js and coast/island.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "house/pier/car roots at local origin; +Y up; car forward +Z",
+      "api": "architecture/coastal-kit.js: createCoastalHouse(), createTimberPier(), createLowPolyCar()",
+      "validation": [
+        "positive dimension checks",
+        "construction/disposal smoke test",
+        "visual review required"
+      ],
+      "notes": "Generic standalone prefabs; removes fixed town coordinates, terrain sampling, gameplay collision and coast story interactions."
     }
   ]
 }
