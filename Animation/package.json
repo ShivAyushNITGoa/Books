@@ -12,7 +12,7 @@
     "render": "node tools/cli.mjs render",
     "validate": "node tools/cli.mjs validate",
     "verify-lock": "node tools/verify-lock.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test tests/*.test.mjs asset-library/test.mjs",
     "test:browser": "node tests/browser.mjs",
     "story": "node story/tools/cli.mjs",
     "test:story:browser": "node story/tests/browser.mjs"
