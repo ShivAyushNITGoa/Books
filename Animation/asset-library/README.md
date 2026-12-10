@@ -69,6 +69,16 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `examples/landscape-preview.js` — integration example using terrain + vegetation + water.
 - `test.mjs` — Node test entry point for pure procedural modules.
 
+
+### Additional extracted families
+
+- **Characters:** `characters/graphic-figure.js` preserves an alternate flat-shaded outlined 3D rig with three styles and a phone prop.
+- **Wetland/agriculture:** `nature/cotton.js` provides cotton plants and deterministic fields; `nature/coral.js`, `nature/wetland.js`, `nature/megafauna.js` and `nature/footprints.js` cover reef, fish, reeds, prehistoric fauna and tracks.
+- **Industrial/environmental:** `infrastructure/storage-tank.js`, `infrastructure/waterwheel.js`, `environment/evaporation-pans.js`, `environment/glacial-cave.js`, `environment/ice-sheets.js` and `terrain/delta.js` provide tanks, waterwheels, salt pans, cave/ice barriers and delta channels.
+- **Science/interiors/market:** `props/laboratory.js`, `props/office.js` and `architecture/market-stall.js` provide laboratory instruments, domestic/office dressing and fish-market stalls.
+- **Maritime/rail/space:** `vehicles/shipwreck.js`, `vehicles/rescue-boat.js`, `vehicles/fishing-boat.js`, `vehicles/merchant-sailboat.js`, `vehicles/steam-train.js`, `vehicles/heavy-haul.js`, `vehicles/bulbous-bow-hull.js`, `vehicles/bulbous-bow-cargo-ship.js`, `space/ground-station.js` and `space/solar-effects.js` add wrecks, rescue/fishing/merchant vessels, rolling stock, heavy transport, container ships, ground stations and solar effects.
+- **Ancient/railway architecture:** `architecture/ancient.js`, `architecture/interiors.js`, `architecture/railway-structures.js` and `architecture/market-stall.js` add temples, classical columns, statues, amphorae, palms, room furniture, truss bridges, cranes and market structures.
+
 ## Runtime and import examples
 
 The rendering modules target the repository's vendored Three.js r170 module at `Animation/engine/vendor/three.module.js`. From a project under `Animation/projects/<project>/`:
@@ -90,7 +100,6 @@ import { createRailwayPlatform } from '../../asset-library/architecture/railroad
 import { createTreeSpecies } from '../../asset-library/vegetation/species.js';
 import { createAtmosphere } from '../../asset-library/environment/atmosphere.js';
 import { createCanalNetwork, createGateHandwheel } from '../../asset-library/infrastructure/canal.js';
-import { createSpillwayDam } from '../../asset-library/infrastructure/dam.js';
 import { createGlobe, latLonToXYZ, xyzToLatLon } from '../../asset-library/planet/globe.js';
 import { createStarfield } from '../../asset-library/planet/starfield.js';
 import { loadEarthTextures } from '../../asset-library/planet/earth-textures.js';
@@ -125,9 +134,9 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield, camera keyframe/framing helpers, spatial forest chunks, wildlife prefabs, modular settlement buildings/landmarks, utility vehicles, prehistoric fauna, particle effects and the preserved legacy procedural asset pack.
+**Executable generic modules:** all 68 catalog entries marked `extracted`, spanning terrain, vegetation, water, atmosphere, infrastructure, two character styles, wildlife, agriculture, ancient/coastal/industrial/railway architecture, maritime/rail/air/industrial vehicles, science/office props, planetary assets and procedural effects. See `catalog.json` for each module's API and validation notes.
 
-**Catalogued for later passes:** full vegetation understorey and advanced biome scatter presets; planet-world app-level atlas/editor, island settlement, quest/gameplay systems and any texture/map bundling pending source provenance review; shot-specific camera orientation and choreography remain production-owned. Generic globe/starfield, camera math, coast house/pier/car prefabs are extracted. Visual QA and edge-case validation remain.
+**Remaining reference rows (not missing reusable assets):** the historical character candidate is superseded by the generic humanoid + IK rig; Aral Sea dam/irrigation production scenes point to extracted spillway/canal subsets; the Three.js demo is benchmark tooling. Complete story scenes, app/game systems, shot-specific camera choreography and source map binaries remain production-owned or separately governed. Visual QA and edge-case validation remain.
 
 The original Black Box Journey vegetation and water files depend on story camera corridors, project-specific field functions, road distance, named sites and local engine modules. This library extracts their reusable patterns behind caller-supplied adapters rather than copying the tightly coupled files verbatim.
 
