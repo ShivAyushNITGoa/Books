@@ -1,4 +1,4 @@
-import * as THREE from '../../../engine/vendor/three.module.js';
+import * as THREE from '../../../../engine/vendor/three.module.js';
 
 // Material factories and shader modifiers. Each factory returns a fresh
 // material so assets never accidentally share mutable state.
