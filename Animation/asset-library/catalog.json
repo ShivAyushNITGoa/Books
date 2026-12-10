@@ -1667,6 +1667,81 @@
         "construction/disposal smoke test"
       ],
       "notes": "Low-relief dry channel and bank geometry plus deterministic salt crystals; source terrain, pump, story and site coordinates are excluded."
+    },
+    {
+      "id": "props.textile-workshop",
+      "name": "Textile workshop props and procedural surfaces",
+      "category": "props/workshop",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/jacquard-loom/world/props.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "props/textile-geometry.js",
+        "props/textile-palette.js"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-defined parent group",
+      "api": "props/textile-workshop.js: plankTexture, plasterTexture, damaskTexture, rugTexture, gearGeo, spool, creel, skeins, winder, basket, stool, crate, chair, curtains, chandelier, gown, tailcoat",
+      "validation": [
+        "Node builder smoke tests",
+        "browser texture generation",
+        "visual review of textile props and material tiling"
+      ],
+      "notes": "Reusable textile, workshop and study dressing; placements are caller-owned. Canvas texture factories require a browser document."
+    },
+    {
+      "id": "vehicle.turbofan.cutaway",
+      "name": "Detailed cutaway turbofan engine",
+      "category": "vehicles/propulsion",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/jet-thrust/world/props.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "source model units; configurable uniform scale",
+      "origin": "parent group; engine axis +X",
+      "api": "vehicles/turbofan.js: createTurbofan(parent,{scale}) -> {root,fan,lp,hp,hpt,lpt,flames,update(t,{power}),dispose()}",
+      "validation": [
+        "rotor group preservation",
+        "stage counts and animation smoke test",
+        "browser silhouette and performance review"
+      ],
+      "notes": "Orange cutaway nacelle, fan, LP/HP compressor stages, stators, annular combustor, turbine rows, exhaust and cradle. Moving rotor groups are intentionally not merged."
+    },
+    {
+      "id": "effects.volumetric-contrail",
+      "name": "Depth-aware volumetric aircraft contrail",
+      "category": "effects/atmosphere",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/contrails/world/vapour.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "environment/volume-compositor.js for depth-aware rendering"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-defined parent group; aircraft streams centred on local X ±engineOffset",
+      "api": "environment/contrail.js: createContrail(parent,{length,spread,strength,wind,persistence,extent,flatness,whiteness,engineOffset}) -> {root,material,update(camera,t),dispose()}; render through volumeCompositor(renderer,scale).render(scene,camera,ctx,width,height)",
+      "validation": [
+        "shader compilation in browser",
+        "depth occlusion against opaque geometry",
+        "camera motion and resolution-change review"
+      ],
+      "notes": "Single bounded participating medium with two noisy ice-crystal streams that widen, drift and merge. Requires the paired depth-aware compositor; ordinary transparent rendering alone is not equivalent."
     }
   ]
 }
