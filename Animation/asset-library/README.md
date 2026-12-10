@@ -32,6 +32,9 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `architecture/buildings.js` — parametric cottage, industrial, civic and warehouse shells plus ten design presets.
 - `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
 - `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
+- `vehicles/merchant-sailboat.js` — merchant sailboat hull, deck, framed sails and rigging.
+- `vehicles/heavy-haul.js` — coupled prime mover, multi-axle low-loader and cargo.
+- `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
 - `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
 - `planet/earth-textures.js` — explicit-path loader for the documented procedural Earth maps; no image files are bundled.
 - `planet/EARTH_ASSETS.md` — Earth atlas dimensions, Natural Earth attribution, procedural-art limits and source provenance.
@@ -75,6 +78,9 @@ import { createBird, createDolphin } from '../../asset-library/nature/wildlife.j
 import { createBuilding, BUILDING_DESIGNS } from '../../asset-library/architecture/buildings.js';
 import { createLandmark } from '../../asset-library/architecture/landmarks.js';
 import { createUtilityVehicle } from '../../asset-library/vehicles/utility.js';
+import { merchantShip } from '../../asset-library/vehicles/merchant-sailboat.js';
+import { makeHeavyHaul } from '../../asset-library/vehicles/heavy-haul.js';
+import { yardDetail, transmissionDetail } from '../../asset-library/infrastructure/substation.js';
 import { createMegafauna, createKelp } from '../../asset-library/nature/megafauna.js';
 import { createParticleField, createPathParticles, createCampfire } from '../../asset-library/effects/particles.js';
 ```
