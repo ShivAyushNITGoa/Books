@@ -1275,6 +1275,75 @@
         "construction/disposal smoke test"
       ],
       "notes": "Generic striped cone without airport apron, placement or scene logic."
+    },
+    {
+      "id": "environment.glacial-cave-shell",
+      "name": "Glacial cave chamber with ice walls, ceiling icicles and meltwater pool",
+      "category": "environment/ice",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/glacial-cave.js",
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "cave floor at y=0; +Y up; local entrance along Z",
+      "api": "environment/glacial-cave.js: createGlacialCave(parent,{width,length,height,wallThickness,icicles,pool,...})",
+      "validation": [
+        "cave chamber and icicle construction",
+        "meltwater pool toggle",
+        "glow update and disposal"
+      ],
+      "notes": "Generic interior cave shell and ice details; Beringia terrain, actors, mammoth skull, fire pit and timeline are excluded."
+    },
+    {
+      "id": "environment.ice-sheet-barrier",
+      "name": "Layered glacial wall, side cliffs and pressure ridges",
+      "category": "environment/ice",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/ice-sheets.js and ice-corridor.js",
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller root at barrier center; +Y up",
+      "api": "environment/ice-sheets.js: createIceSheetBarrier(parent,{position,width,height,depth,sideWidth,sideHeight,ridges,seed})",
+      "validation": [
+        "barrier and pressure ridge construction/disposal"
+      ],
+      "notes": "Extracts layered ice strata and flanking cliff geometry; source-specific corridor width, route, water and shot visibility excluded."
+    },
+    {
+      "id": "nature.human-megafauna-footprints",
+      "name": "Alternating human or megafauna footprint trail",
+      "category": "nature/tracks",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/footprints.js",
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "trail start at root origin; yaw rotates the trail",
+      "api": "nature/footprints.js: createFootprintTrail(parent,{start,count,spacing,stride,kind,yaw,color,depth,sideOffset})",
+      "validation": [
+        "human and animal trail count/geometry test",
+        "dispose lifecycle"
+      ],
+      "notes": "Procedural footprints only; source landscape, actors, weather and timeline visibility remain excluded."
     }
   ]
 }
