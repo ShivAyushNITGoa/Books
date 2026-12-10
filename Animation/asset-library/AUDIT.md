@@ -264,3 +264,8 @@ All new modules are covered by construction/animation smoke tests and catalogued
 
 
 - **Complete bulbous-bow cargo vessel:** extended the extracted integrated hull into a complete ship prefab with shaped deck, configurable container rows/columns, aft accommodation/bridge, rails, mast and stern propeller. The vessel name, camera staging and source film timeline are caller-owned.
+
+
+## Additional branch extraction: railroad rolling stock
+
+The railroad-studio branch includes a locomotive and two passenger-carriage designs in addition to the already extracted platform/track kit. Added standalone steam locomotive geometry (boiler, smokebox, cab, tender, coal, pilot, wheelsets, connecting rods and absolute-time smoke puffs) and standard/luxury passenger carriage prefabs. The scene's rival train route, station, canyon, animation timeline, actors and production camera are not included. Node tests cover construction, wheel/smoke updates and disposal.
