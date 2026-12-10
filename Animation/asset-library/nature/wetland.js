@@ -10,7 +10,7 @@ export function createReedCluster(parent,{count=14,height=1.8,spread=.22,seed=1,
 }
 /** Low-poly fish with a pivoted tail for simple swim animation; local forward is +X. */
 export function createFish(parent,{scale=.3,bodyColor=0x9bb8b6,tailColor=0x718f95,eyeColor=0x293d42}={}){
- const root=new THREE.Group();root.scale.setScalar(scale);parent.add(root);const bodyMat=mat(bodyColor),tailMat=mat(tailColor),eyeMat=mat(eyeColor);
+ const root=new THREE.Group();root.position.fromArray(position);const baseY=position[1];root.scale.setScalar(scale);parent.add(root);const bodyMat=mat(bodyColor),tailMat=mat(tailColor),eyeMat=mat(eyeColor);
  const body=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),bodyMat);body.scale.set(1,.28,.16);root.add(body);
  const tailPivot=new THREE.Group();tailPivot.position.x=-.72;root.add(tailPivot);const tail=new THREE.Mesh(new THREE.ConeGeometry(.4,.6,3),tailMat);tail.rotation.z=Math.PI/2;tailPivot.add(tail);
  const eye=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),eyeMat);eye.position.set(.65,.05,-.15);root.add(eye);
