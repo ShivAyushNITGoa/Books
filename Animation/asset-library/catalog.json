@@ -2787,6 +2787,55 @@
         "explicit geometry/material disposal"
       ],
       "notes": "Extracts generic field landmark silhouettes and approach furniture. Source terrain sampler, map locations, waypoint IDs, generated canvas signage and world visibility logic are excluded."
+    },
+    {
+      "id": "environment.arid-landforms",
+      "name": "Procedural sandstone mesas, talus and saguaro cactus",
+      "category": "environment/arid",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/world.js and scenery.js",
+        "commit": "77c63063baa5c7f038dac7099ab3866e5bf67c16"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "caller-defined Three.js units",
+      "origin": "local XZ ground plane; Y up",
+      "api": "environment/arid-landforms.js: createMesa(parent, options), createSaguaro(parent, options), createAridLandforms(parent, options)",
+      "validation": [
+        "finite dimensions and positions",
+        "deterministic seeded scatter",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Extracts generic sandstone mesa profiles, talus detail and cactus silhouettes. Railroad route coordinates, bridge/station layout, camera choreography and timeline remain excluded."
+    },
+    {
+      "id": "infrastructure.railway-track",
+      "name": "Modular railway track with sleepers, rails, ballast and optional overhead wires",
+      "category": "infrastructure/railway",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/world.js and opening.js",
+        "commit": "77c63063baa5c7f038dac7099ab3866e5bf67c16"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "caller-defined Three.js units",
+      "origin": "local track axis +Z; ground at Y=0",
+      "api": "infrastructure/railway-track.js: createRailwayTrack(parent, options) -> {root,meshes,poles,wires,sleeperCount,dispose}",
+      "validation": [
+        "positive finite gauge/length/spacing",
+        "regular sleeper placement",
+        "optional overhead pole and wire generation",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Extracts generic rail cross-sections, sleepers, ballast and schematic overhead equipment. Scene-specific track bends, track joints, signal placement, railway bridge staging and historical story props remain excluded."
     }
   ]
 }
