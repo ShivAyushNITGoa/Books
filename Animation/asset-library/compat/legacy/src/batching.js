@@ -1,4 +1,4 @@
-import * as THREE from '../../../engine/vendor/three.module.js';
+import * as THREE from '../../../../engine/vendor/three.module.js';
 
 // Merge only stationary, anonymous, opaque direct-child meshes sharing the
 // *same material object*. Animated pivots, transparent surfaces, named parts,
