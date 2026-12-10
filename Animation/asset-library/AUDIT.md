@@ -280,3 +280,10 @@ The Alexandria branch contained a reusable ancient-world set family. Extracted s
 
 
 - **Coastal and airport props:** extracted a generic search-and-rescue launch from the coastal site and a striped traffic cone from the airport scene. The existing coastal pier and runway remain scene compositions, not bundled world layouts.
+
+
+## Additional branch extraction: glacial interiors and track evidence
+
+- **Glacial cave:** extracted a modular ice chamber with side walls, ceiling shell, deterministic icicles, floor patches, optional meltwater pool and a small controllable glow. Narrative actors, skull/prop placement and story fire are not included.
+- **Ice barriers:** extracted a layered glacier face with side cliffs and deterministic pressure ridges. The source's fixed route/corridor and weather state are excluded.
+- **Footprints:** extracted caller-placed alternating human/megafauna impression trails without the original White Sands terrain, actors, lake or dawn timeline.
