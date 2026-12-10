@@ -173,3 +173,13 @@ These are **generic first-pass geometry extractions**, not pixel-identical repla
 - **Atmosphere:** procedural sky gradient, sunlight, cloud noise, lights and underwater fog blend are extracted with a camera-centered update contract.
 
 These modules have smoke tests for construction and disposal. Shader compilation, close-up visual inspection, instancing performance and consuming-project integration still require browser validation.
+
+
+## Extraction pass: planet, camera and coastal prefab families
+
+- **Planet rendering:** extracted a reusable globe shell with caller-owned surface/relief/cloud maps, optional cloud shell and Fresnel atmosphere; added explicit latitude/longitude conversion helpers. Extracted the seeded spherical starfield. The original atlas textures are not copied into the library: source provenance records Natural Earth 1:50m public-domain coastline/lake data and original procedural biome/relief/cloud illustration, not satellite imagery or measured elevation. A consuming project must preserve the source credits and hashes if it uses those generated files.
+- **Camera math:** extracted shape-preserving scalar/vector keyframe sampling, point-to-segment distance, orbit position and perspective sphere-framing distance. Shot-specific orientation smoothing, Black Box Journey sites, focus schedule and recorder silhouette bounds remain project-specific.
+- **Coastal architecture:** extracted parameterized low-poly house, timber pier and utility car prefabs from the coastal/island production patterns. These remove fixed island coordinates, gameplay collision, terrain sampling and night/story interactions.
+- **Status reconciliation:** the regional forest, road/bridge, and ocean/river catalog families are now marked extracted because their generic placement, instancing/species, route/bridge and water primitives exist in dedicated modules. Full Aral Sea dam/irrigation production scenes remain catalogued because only their reusable geometry subsets are extracted.
+
+Smoke tests now cover globe coordinate round-trips, deterministic stars, camera math and coastal prefab construction/disposal. Texture loading, shader compilation, visual fidelity, and full scene/gameplay systems remain separate QA or extraction tasks.
