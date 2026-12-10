@@ -42,3 +42,7 @@ import './architecture/market-stall.test.mjs';
 import './vehicles/shipwreck.test.mjs';
 import './infrastructure/waterwheel.test.mjs';
 import './terrain/delta.test.mjs';
+import './infrastructure/canal-lock.test.mjs';
+import './industry/factory-line.test.mjs';
+import './architecture/residential-interior.test.mjs';
+import './nature/wetland-patch.test.mjs';
