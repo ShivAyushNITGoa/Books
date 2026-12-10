@@ -69,3 +69,5 @@ import './remaining-final-sweep.test.mjs';
 import './remaining-maritime-facilities.test.mjs';
 
 import './vehicles/motorboat.test.mjs';
+
+import './railroad-arid.test.mjs';
