@@ -24,6 +24,10 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `environment/ice.js` — glacial cliff bands, pressure ridges and melt pools.
 - `infrastructure/dam.js` — spillway bays, gates, chutes and deterministic instanced riprap.
 - `architecture/railroad-kit.js` — modular railway platform, rails, sleepers, canopy and benches.
+- `architecture/coastal-kit.js` — reusable coastal house, timber pier and low-poly car prefabs.
+- `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
+- `planet/starfield.js` — deterministic spherical starfield.
+- `camera/keyframes.js` — shape-preserving keyframe interpolation, point-segment distance, orbit position and camera framing helpers.
 - `examples/landscape-preview.js` — integration example using terrain + vegetation + water.
 - `test.mjs` — Node test entry point for pure procedural modules.
 
@@ -48,6 +52,10 @@ import { createRailwayPlatform } from '../../asset-library/architecture/railroad
 import { createTreeSpecies } from '../../asset-library/vegetation/species.js';
 import { createAtmosphere } from '../../asset-library/environment/atmosphere.js';
 import { createCanalNetwork, createGateHandwheel } from '../../asset-library/infrastructure/canal.js';
+import { createGlobe, latLonToXYZ, xyzToLatLon } from '../../asset-library/planet/globe.js';
+import { createStarfield } from '../../asset-library/planet/starfield.js';
+import { sampleKeys, fitSphereDistance, orbitPosition } from '../../asset-library/camera/keyframes.js';
+import { createCoastalHouse, createTimberPier, createLowPolyCar } from '../../asset-library/architecture/coastal-kit.js';
 ```
 
 Pure placement tests can be run from the `Animation/` directory:
@@ -60,9 +68,9 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere and railway platform kit.
+**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield and camera keyframe/framing helpers.
 
-**Catalogued for later passes:** full vegetation understorey and spatially chunked forest presets, planet/orbit assets (subject to texture provenance), camera and choreography helpers. Existing road/bridge, character, boat, aircraft/carrier, dam and railroad platform modules are generic first-pass extractions; visual QA and edge-case validation remain.
+**Catalogued for later passes:** full vegetation understorey and spatially chunked forest presets; planet-world app-level atlas/editor, island settlement, quest/gameplay systems and any texture/map bundling pending source provenance review; shot-specific camera orientation and choreography remain production-owned. Generic globe/starfield, camera math, coast house/pier/car prefabs are extracted. Visual QA and edge-case validation remain.
 
 The original Black Box Journey vegetation and water files depend on story camera corridors, project-specific field functions, road distance, named sites and local engine modules. This library extracts their reusable patterns behind caller-supplied adapters rather than copying the tightly coupled files verbatim.
 
