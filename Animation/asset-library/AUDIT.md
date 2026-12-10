@@ -248,3 +248,6 @@ A small compatibility adapter reuses the existing legacy batching and math utili
 - **Bulbous-bow cargo hull:** extracted the advanced continuous indexed hull, fair stem stations, integrated bulbous forefoot and bottom/upper/deck material groups. The original project’s container cargo, accommodation block, vessel naming, shot scale and film staging remain production-specific.
 
 Both assets have focused Node smoke tests. The hull API exposes a miniature geometry mode for lower-cost previews and a no-bulb comparison mode for validation.
+
+
+- **Electrical grid prefabs:** added a generic lattice transmission pylon with three exposed phase terminals and a utility transformer with HV/LV bushings plus optional cutaway core/windings. These complement the extracted insulators, switch bays, yard and bundled conductors without importing Carrington's full grid simulation or location layout.
