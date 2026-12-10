@@ -24,6 +24,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `nature/megafauna.js` — mammoth, bison, horse, dire wolf, saber-tooth and kelp.
 - `nature/wetland.js` — caller-placed reed clusters and animated fish.
 - `nature/coral.js` — branching coral colonies and animated seagrass.
+- `nature/footprints.js` — procedural alternating human or megafauna tracks.
 - `props/machinery.js` — handwheel, pump, gear and woven basket.
 - `props/traffic-cone.js` — striped road/airfield traffic cone.
 - `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
