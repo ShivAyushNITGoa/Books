@@ -1478,7 +1478,7 @@
       "source": {
         "branch": "arena/658d17f1-books",
         "path": "Animation/projects/aral-sea/world/inserts/ground-station.js",
-        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
       },
       "dependencies": [
         "Three.js r170"
@@ -1503,7 +1503,7 @@
       "source": {
         "branch": "arena/658d17f1-books",
         "path": "Animation/projects/aral-sea/world/inserts/laboratory.js",
-        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
       },
       "dependencies": [
         "Three.js r170"
@@ -1528,7 +1528,7 @@
       "source": {
         "branch": "arena/658d17f1-books",
         "path": "Animation/projects/aral-sea/world/inserts/pan.js",
-        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
       },
       "dependencies": [
         "Three.js r170"
@@ -1552,7 +1552,7 @@
       "source": {
         "branch": "arena/658d17f1-books",
         "path": "Animation/projects/aral-sea/world/inserts/cotton.js",
-        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
       },
       "dependencies": [
         "Three.js r170"
@@ -1577,7 +1577,7 @@
       "source": {
         "branch": "arena/658d17f1-books",
         "path": "Animation/projects/aral-sea/world/inserts/fish-market.js",
-        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
       },
       "dependencies": [
         "Three.js r170",
@@ -1603,7 +1603,7 @@
       "source": {
         "branch": "arena/658d17f1-books",
         "path": "Animation/projects/aral-sea/world/inserts/wreck.js",
-        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
       },
       "dependencies": [
         "Three.js r170"
@@ -1628,7 +1628,7 @@
       "source": {
         "branch": "arena/658d17f1-books",
         "path": "Animation/projects/aral-sea/world/inserts/canal-tree.js waterwheel()",
-        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
       },
       "dependencies": [
         "Three.js r170"
@@ -1652,7 +1652,7 @@
       "source": {
         "branch": "arena/658d17f1-books",
         "path": "Animation/projects/aral-sea/world/inserts/delta.js",
-        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+        "commit": "4fba0636d8f1ae7cdc04dbfd56c48ee2cfd2edc5"
       },
       "dependencies": [
         "Three.js r170"
