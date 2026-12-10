@@ -16,7 +16,7 @@
       "source": {
         "branch": "main",
         "path": "Animation/projects/black-box-journey/environment/field.js",
-        "commit": "main"
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
       },
       "dependencies": [],
       "license_status": "project-authored; confirm before external redistribution",
@@ -38,7 +38,7 @@
       "source": {
         "branch": "main",
         "path": "Animation/projects/black-box-journey/environment/terrain.js",
-        "commit": "main"
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
       },
       "dependencies": [
         "terrain.field.black-box-journey",
@@ -62,7 +62,8 @@
       "status": "catalogued",
       "source": {
         "branch": "main",
-        "path": "Animation/projects/black-box-journey/environment/vegetation.js"
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
       },
       "dependencies": [
         "terrain field",
@@ -80,7 +81,8 @@
       "status": "catalogued",
       "source": {
         "branch": "main",
-        "path": "Animation/projects/black-box-journey/environment/infrastructure.js"
+        "path": "Animation/projects/black-box-journey/environment/infrastructure.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
       },
       "dependencies": [
         "terrain field",
@@ -98,7 +100,8 @@
       "status": "catalogued",
       "source": {
         "branch": "main",
-        "path": "Animation/projects/black-box-journey/environment/water.js"
+        "path": "Animation/projects/black-box-journey/environment/water.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
       },
       "dependencies": [
         "terrain field",
@@ -115,7 +118,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/ee0ab61f-books",
-        "path": "Animation/projects/aral-sea/cast/actor.js"
+        "path": "Animation/projects/aral-sea/cast/actor.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
       },
       "dependencies": [
         "project engine geometry",
@@ -133,7 +137,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/cd67ca60-books",
-        "path": "Animation/projects/beringia-crossing/world/boat.js"
+        "path": "Animation/projects/beringia-crossing/world/boat.js",
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
       },
       "dependencies": [
         "project engine geometry"
@@ -149,7 +154,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/cd67ca60-books",
-        "path": "Animation/projects/beringia-crossing/world/ice-sheets.js"
+        "path": "Animation/projects/beringia-crossing/world/ice-sheets.js",
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
       },
       "dependencies": [
         "project engine geometry",
@@ -167,7 +173,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/6361edd8-books",
-        "path": "Animation/projects/carrier-launch/world/fighter.js"
+        "path": "Animation/projects/carrier-launch/world/fighter.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
       },
       "dependencies": [
         "local geometry helper"
@@ -185,7 +192,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/6361edd8-books",
-        "path": "Animation/projects/carrier-launch/world/carrier.js"
+        "path": "Animation/projects/carrier-launch/world/carrier.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
       },
       "dependencies": [
         "local geometry helper"
@@ -201,7 +209,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/6361edd8-books",
-        "path": "Animation/projects/contrails/world/aircraft.js"
+        "path": "Animation/projects/contrails/world/aircraft.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
       },
       "dependencies": [
         "cross-project batch helper",
@@ -218,7 +227,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/ee0ab61f-books",
-        "path": "Animation/projects/aral-sea/world/dam.js"
+        "path": "Animation/projects/aral-sea/world/dam.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
       },
       "dependencies": [
         "local geometry",
@@ -236,7 +246,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/ee0ab61f-books",
-        "path": "Animation/projects/aral-sea/world/irrigation.js"
+        "path": "Animation/projects/aral-sea/world/irrigation.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
       },
       "dependencies": [
         "local geometry",
@@ -255,7 +266,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/ff207b7a-books",
-        "path": "editing/railroad-studio/production/scenery.js"
+        "path": "editing/railroad-studio/production/scenery.js",
+        "commit": "50ef4712289d19db399a190ab2a6a1eb3ee659a6"
       },
       "dependencies": [
         "railroad-studio art/timeline"
@@ -271,7 +283,8 @@
       "status": "catalogued",
       "source": {
         "branch": "arena/941392c8-books",
-        "path": "Animation/projects/planet-world/"
+        "path": "Animation/projects/planet-world/",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
       },
       "dependencies": [
         "earth textures and maps",
@@ -288,7 +301,8 @@
       "status": "reference",
       "source": {
         "branch": "arena/38062073-books",
-        "path": "editing/three-demo/"
+        "path": "editing/three-demo/",
+        "commit": "1f7786934a3af25a3f99e09d72857922fe5ba1f5"
       },
       "dependencies": [
         "browser renderer"
