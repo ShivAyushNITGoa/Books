@@ -134,3 +134,12 @@ A combined integration example is available at `examples/landscape-preview.js`. 
 The Black Box Journey infrastructure source combines reusable road ribbon geometry and a bridge with project-specific node coordinates, roadside signs, landmark buildings, vehicle models, and a local helper bundle. The library now contains `infrastructure/routes.js` with caller-owned XZ route points and terrain-height callbacks, generic ribbon and road builders, a configurable bridge span, route-following updates, and a pure point-to-polyline distance helper. Story landmarks and truck geometry remain in the source production and are intentionally not copied.
 
 The current extracted set is now suitable for composing a basic landscape: shared terrain field + terrain mesh + vegetation population/instances + ocean/river + roads/bridge/routes. The library still requires browser shader compilation and a visual review in a real consuming scene before production approval.
+
+
+## Fourth extraction pass: character construction and inverse kinematics
+
+The Aral Sea and Beringia branches contain the same actor implementation (same source blob), not two independent character systems. It is a useful, well-developed style reference: large rounded pale head, compact torso, clustered hair, thin dark limbs, rounded extremities, facial marks, direct action posing, and analytic two-bone IK. It also depends on a project-local geometry toolkit, project math module, seat dimensions, actor motion routes and story-specific action states.
+
+The library now includes a new generic `characters/cartoon-humanoid.js` rig and pure `characters/ik.js` solver. The rig exposes configurable skin/clothing/hair palette, hair/hat/glasses options, direct local-space hand/foot targets, head pose, blink and simple expressions. It does not import either production's actor state, timeline, seat constants or geometry helper. The implementation follows the dimensional-cartoon contract in `Animation/STYLE_GUIDE.md`; it does not attempt to reproduce a particular character likeness.
+
+Pure IK tests cover reachable targets, over-reach clamping and coincident root/target stability. Browser review is still needed for silhouette, costume/accessory proportions, pose quality and rendering under the intended lighting.
