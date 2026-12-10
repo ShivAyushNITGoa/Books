@@ -334,3 +334,10 @@ A second component-level pass identified four additional independent modules bey
 - Wetland patch with seeded reed clusters, mudflat hummocks and shallow pools.
 
 The fishing insert's boat and net concepts are already represented by the reusable fishing-boat and wetland modules. The river insert remains scene-coupled: its continuous river ribbon, canal branches, pumps, handwheels, bridges and banks overlap existing generic water, canal, machinery and route/bridge assets. The basin atlas and complete harbour/village/factory scene layouts remain production-owned.
+
+
+## Follow-on branch and residual-source review (2026-12-10)
+
+The `demo/asset-library-40s` branch is an integration tour built from existing library modules; its scene, timeline, render harness and delivery video are project artifacts, not new reusable model assets. The latest `main` commit titled “blood falls” adds only an MP4 delivery.
+
+A second review of `arena/6361edd8-books` promoted three reusable families: a detailed cutaway turbofan with separately animated rotor stages from `jet-thrust/world/props.js`; textile workshop props and procedural surfaces from `jacquard-loom/world/props.js`, isolated with their helper modules; and a volumetric twin-stream contrail shader from `contrails/world/vapour.js`, paired with a depth-aware compositor. The pilot/cockpit scene, engine-lab storyboard, catapult launch-cycle scene, full Jacquard film set and story choreography remain excluded as coupled scenes or project-specific systems.
