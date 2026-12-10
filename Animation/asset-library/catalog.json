@@ -91,7 +91,7 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "Extract route ribbon, road surface, bridge prefab and vehicle update separately",
-      "notes": "Road centreline is shared with vegetation setback and road height samples terrain."
+      "notes": "Generic route ribbons, road surface, bridge geometry and route follower are extracted as infrastructure/routes-road-bridge; production road alignment, traffic and field coupling remain story-specific."
     },
     {
       "id": "water.ocean-river",
@@ -109,13 +109,13 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "buildWater(scene,field,options) -> update(time,camera,underwater)",
-      "notes": "Shader contains coast function duplicated from field; unify through shared field/config."
+      "notes": "Generic ocean shader and river ribbon are extracted separately as water.ocean.surface and water.river.ribbon; source-specific coast/terrain coupling remains in the production scene."
     },
     {
       "id": "character.cartoon-ik",
       "name": "Volumetric cartoon actor with analytic IK",
       "category": "characters/rigs",
-      "status": "catalogued",
+      "status": "reference",
       "source": {
         "branch": "arena/ee0ab61f-books",
         "path": "Animation/projects/aral-sea/cast/actor.js",
@@ -128,7 +128,7 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "Separate rig geometry, configurable costume, IK solver and locomotion state",
-      "notes": "Shared implementation also appears in Beringia; compare exact blobs before choosing canonical."
+      "notes": "Historical candidate superseded by the generic extracted characters/cartoon-humanoid.js and characters/ik.js modules; source retained for provenance."
     },
     {
       "id": "vehicle.prehistoric-boat",
@@ -219,9 +219,9 @@
     },
     {
       "id": "environment.dam",
-      "name": "Dam, spillways and riprap",
+      "name": "Full Aral Sea dam production scene",
       "category": "architecture/infrastructure",
-      "status": "extracted",
+      "status": "catalogued",
       "source": {
         "branch": "arena/ee0ab61f-books",
         "path": "Animation/projects/aral-sea/world/dam.js",
@@ -232,13 +232,13 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "infrastructure/dam.js: createSpillwayDam(parent,{width,bays,waterLevel,stoneColor,gateColor})",
-      "notes": "Generic embankment, spillway bays, gates, chutes and deterministic instanced riprap; no Aral Sea actors, water choreography or narrative timeline."
+      "notes": "Full scene includes actor, terrain, water and timed flow; generic embankment/spillway/riprap geometry is extracted separately as infrastructure/dam.spillway."
     },
     {
       "id": "environment.irrigation",
       "name": "Interconnected irrigation canals",
       "category": "architecture/infrastructure",
-      "status": "extracted",
+      "status": "catalogued",
       "source": {
         "branch": "arena/ee0ab61f-books",
         "path": "Animation/projects/aral-sea/world/irrigation.js",
@@ -249,11 +249,11 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "infrastructure/canal.js: createCanalNetwork(parent,{paths,width,depth,liningColor,waterColor,waterLevel}) and createGateHandwheel(parent,options)",
-      "notes": "Connected caller-defined canal polylines, continuous channel beds/water surfaces and reusable gate handwheel; excludes Aral Sea field crop, tanks, actor, segment timing and flow-particle system."
+      "notes": "Full Aral Sea irrigation production scene (crops, tanks, pipes, actor and animated flow) remains story-coupled; generic canal ribbons and handwheel are extracted separately as infrastructure/canal-network."
     },
     {
       "id": "environment.railroad-world",
-      "name": "Railroad scenery and characters",
+      "name": "Railroad Studio production scenery family",
       "category": "environments/transport",
       "status": "extracted",
       "source": {
@@ -266,7 +266,7 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "architecture/railroad-kit.js: createRailwayPlatform(parent,{length,width,platformHeight,railGauge,sleepers,canopy})",
-      "notes": "Generic modular platform, twin rails, sleepers, canopy supports and benches; excludes Railroad Studio branding, canvas signs, textures and app/timeline coupling."
+      "notes": "Only the generic platform/track/canopy subset is extracted as architecture/railway.platform-kit; branded scenery, station textures and scene composition remain source references."
     },
     {
       "id": "planet.earth-orbit",
