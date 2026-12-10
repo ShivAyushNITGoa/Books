@@ -1,0 +1,113 @@
+# Branch-by-branch 3D asset audit
+
+Audited the repository's 17 branch refs and recursively enumerated their file trees. Findings below distinguish branches with substantial 3D source from branches primarily containing editorial/media/narration materials. Project names are grouped by the actual branch tree; a branch with a project folder is not automatically evidence that every file is reusable.
+
+## Main
+
+**3D sources:** Alexandria; Black Box Journey; Black Box Locations/Rebuilt; Black Box; Bulbous Bow; Carrington Event; Character Style Test; Lake Nyos; Molasses Flood/Rebuilt; Pigeon Missile.
+
+**Reusable candidates**
+- Black Box Journey: analytic shared geographic field, continuous indexed terrain, biome coloring, deterministic regional vegetation, road/bridge network, ocean/river shader, atmospheric layers, camera rig, direction curves and animation.
+- Bulbous Bow: ship/ocean/atmosphere and wave/environment systems.
+- Alexandria: architectural set dressing, relief/material treatment, art direction and timeline/film integration.
+- Character Style Test and other story projects: visual style/character construction references; promote only generic rig/geometry after dependency review.
+
+**Highest-value reusable system:** Black Box Journey's field/terrain/vegetation/infrastructure/water stack. It shares one analytic field across terrain, roads, water, roots, and clearance logic, avoiding disconnected outdoor floors.
+
+## arena/b8bd765c-books
+
+Contains the same broad project family as main (13 project folders, approximately 1,160 files). This is a near-main snapshot, not an independent asset family. Useful for historical comparison and regression provenance; do not duplicate identical assets.
+
+## arena/cd67ca60-books
+
+**3D source:** Beringia Crossing (one large project family).
+
+**Reusable candidates:** modular prehistoric boat, glacial ice walls/sheets, frozen ground/ridges, snow and dust systems, coastal/fjord/ice-corridor/tundra/kelp environments, mammoth-plains/prehistoric-forest modules, footprints, volumetric cartoon actor and analytic motion/IK.
+
+**Extraction caution:** source imports a project-local `engine/geometry.js`, timeline and actor state. Boat and actor are geometry-rich but require adapter/dependency extraction; ice scene is a full composition with hard-coded shot/story timing and is not a generic prefab yet.
+
+## arena/ee0ab61f-books
+
+**3D source:** Aral Sea plus Beringia and core projects (13 project folders, ~2,509 files).
+
+**Reusable candidates:** dam/spillway with 1,600 instanced riprap stones, gate/handwheel mechanics, connected irrigation canals and branches, canal flow particles, water/flow/dust helpers, village/harbour/boat, basin, orbit, and the shared cartoon actor/IK rig.
+
+**Extraction caution:** dam and irrigation builders use local engine geometry helpers, narrative segment timing and local coordinate assumptions. Separate static geometry construction from story-state update before promotion.
+
+## arena/f575cde5-books
+
+Contains Aral Sea, Beringia and the core project family (13 project folders, ~947 files). This is a related snapshot/variant of the above work. Treat as provenance and revision evidence; compare exact blobs before copying to avoid duplicate or older variants.
+
+## arena/ff207b7a-books
+
+**3D source:** Railroad Studio production modules under `editing/railroad-studio/production/`: characters, scenery, world, art, opening, timeline, app.
+
+**Reusable candidates:** railroad-specific characters, scenery/world construction, scene layout and prop motifs. Keep railroad composition as a source example until modules are separated from its local art/timeline/app conventions.
+
+## arena/07b9fb67-books
+
+Primarily TV12 editorial/rendering pipeline, prompt/image assets and delivery material; no standalone JavaScript 3D production modules found in the tree. Low 3D library priority; preserve prompt and rendering learnings separately from geometry assets.
+
+## arena/9b3286e3-books
+
+Primarily the same TV12/editing/media family as 07b9fb67; no standalone JavaScript 3D production modules surfaced in the tree. Treat as historical editorial snapshot.
+
+## arena/21f45312-books
+
+Contains the expanded Aral Sea/Beringia/core project family (13 project folders, ~1,154 files). Valuable as a historical integration snapshot; compare against ee0ab61f/f575cde5 before choosing the canonical implementation.
+
+## arena/635bbdb1-books
+
+Contains core Black Box Journey assets plus a wider set of behavioral-science productions (absence variants, Quiet Power, Zeigarnik variants). High value for character/prop/style references and motion/storytelling patterns; the branch tree did not reveal a single obvious shared generic 3D package. Do not promote entire project scenes as reusable assets.
+
+## arena/658d17f1-books
+
+Contains Aral Sea/Beringia and core projects (13 project folders, ~971 files). Historical snapshot; useful for cross-checking actor, water, boat and environment revisions.
+
+## arena/735abf51-books
+
+Primarily Hindi voiceover/audio, scripts and media; no standalone JS 3D modules found. Audio/narration assets are outside this 3D library scope.
+
+## arena/5196ed23-books
+
+Primarily TV12 prompt manifests, scene concepts, image prompt text and transcripts; no standalone JS 3D modules found. Prompt craft may inform later art briefs but is not a geometry asset.
+
+## arena/6361edd8-books
+
+**3D source:** carrier launch, contrails, bleed-hole, blood falls, jet thrust, jacquard loom, plus core projects (20 project folders, ~1,489 files).
+
+**Reusable candidates:** carrier hull/deck geometry (flat and ski-jump variants), generic unarmed naval fighter, generic airliner with engines/fans/winglets, aircraft interior/cabin/airflow props, industrial loom/jet thrust props, landscape/airport/sea/vegetation systems.
+
+**Extraction caution:** carrier/fighter source has local geometry helpers and aircraft-specific dimensions; contrails aircraft imports a geometry helper from another project. Preserve the generic unarmed design intent and strip all cross-project import coupling.
+
+## arena/927251ad-books
+
+Large TV7–TV11 editorial/visual-production archive (~1,513 files) with image sets, scripts, prompts, branding, audio and delivery. No Animation/projects tree was identified in the recursive path audit. Useful for visual references and production history, not currently a 3D code source.
+
+## arena/941392c8-books
+
+Contains Aral Sea/Beringia/core projects and Planet World (14 project folders, ~1,175 files). **Reusable candidate:** planet-scale world/orbit/earth presentation and map/texture provenance. Earth/map assets have explicit credits/provenance and must be reviewed before reuse.
+
+## arena/38062073-books
+
+Contains a technical-book audit and Three.js demo under `editing/three-demo/` plus editorial/media archives (~1,261 files). The Three.js demo is a potential render/performance/test harness reference; it is not itself a reusable model library. Technical book source content is out of scope.
+
+## Cross-branch prioritization
+
+| Priority | Asset family | Canonical source candidate | Why |
+|---|---|---|---|
+| P0 | Terrain/field | main / Black Box Journey | Deterministic analytic field shared by terrain and systems |
+| P0 | Water/river/ocean | main / Black Box Journey | Coherent sea/river shader and field integration |
+| P0 | Vegetation | main / Black Box Journey | Seeded multi-species population and instancing |
+| P1 | Roads/bridges/infrastructure | main / Black Box Journey | Shared route geometry, sampled ribbons, bridge and traffic |
+| P1 | Characters/IK | arena/cd67ca60 or ee0ab61f | Repeated volumetric actor design with two-bone IK |
+| P1 | Boats/harbours | Beringia + Aral Sea | Several distinct vessel/environment contexts |
+| P1 | Aircraft/carrier | arena/6361edd8 | Highly detailed, reusable aircraft and carrier meshes |
+| P2 | Dam/canals/industrial props | arena/ee0ab61f | Mechanisms and instanced detail |
+| P2 | Railroad scenery | arena/ff207b7a | Useful themed environment/character kit |
+| P2 | Planet/orbit | arena/941392c8 | Earth-scale scene, texture provenance required |
+| P3 | Art direction/prompt archives | 07b9, 5196, 9272, 3806 | Supporting references, not reusable geometry |
+
+## Important limitation
+
+This audit is a structural and representative-source audit, not a claim that every source file on every branch has been individually executed. Branch trees were enumerated; representative high-value source modules were inspected. Exact blob/revision comparisons are required before selecting canonical variants where multiple snapshots contain the same project family.
