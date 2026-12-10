@@ -201,3 +201,12 @@ The smoke suite now covers these new prefabs, vegetation cell assignment and vis
 - **Utility vehicles:** extracted jeep and buggy prefabs with caller-controlled colors, scale and wheel spin; source-specific spawn positions, terrain checks, driving/collision/exit rules remain project-owned.
 
 The library now catalogs these as independent assets and adds Node smoke tests for construction and disposal. These are reusable stylized first-pass geometry, not exact production-scene replicas; validate silhouettes, scale and material treatment in the browser before adopting them.
+
+
+## Extraction pass: Beringia wildlife and reusable effects
+
+- **Prehistoric fauna:** extracted five generic low-poly animal prefabs (mammoth, bison, horse, dire wolf, saber-tooth) and a kelp stalk bundle. Actor IDs, herd routes, terrain coordinates, timeline state and scene composition remain excluded.
+- **Atmospheric particles:** extracted seeded dust/snow/bubble fields, arbitrary polyline flow particles and a simple campfire with absolute-time flicker. Beringia's scene-level storm strengths, shot visibility, actor choreography and global water registry are not copied.
+- **Validation:** construction/update/disposal tests cover all fauna types, kelp, deterministic particle fields, path particles and campfire.
+
+This covers the most reusable geometry and effects found in Beringia common.js and the scene family without promoting entire narrative environments (mammoth plains, footprints, glacial cave, ice corridor, tundra fog/night/dusk) as fixed-coordinate prefabs. Those scenes remain useful source compositions, not library APIs.
