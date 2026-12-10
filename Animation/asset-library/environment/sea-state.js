@@ -12,6 +12,7 @@ export function waveInterference(phase,{gain=.64,mismatch=0}={}) {
 }
 /** Smoothly change the illustrative wave condition over normalized progress. */
 export function waveCondition(progress,{start=.54,end=.83,gainStart=.64,gainEnd=.49,maxMismatch=2.4}={}) {
-  if(!(end>start)||![progress,start,end,gainStart,gainEnd,maxMismatch].every(Number.isFinite)) throw Error('Invalid wave condition');\n  const clamp=v=>Math.max(0,Math.min(1,v)),u=clamp((progress-start)/(end-start)),s=u*u*(3-2*u);
+  if(!(end>start)||![progress,start,end,gainStart,gainEnd,maxMismatch].every(Number.isFinite)) throw Error('Invalid wave condition');
+  const clamp=v=>Math.max(0,Math.min(1,v)),u=clamp((progress-start)/(end-start)),s=u*u*(3-2*u);
   return {gain:gainStart+(gainEnd-gainStart)*s,mismatch:maxMismatch*s,qualitativeOnly:true};
 }
