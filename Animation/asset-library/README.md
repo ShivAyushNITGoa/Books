@@ -221,3 +221,6 @@ These were separated from Planet World, Molasses Flood, Carrington Event, Lake N
 - `props/smartphone.js` — generic phone body with configurable signal, GNSS and data indicators.
 - `props/effervescent-vessel.js` — animated glass/liquid demonstration vessel with bubbles and optional cap release.
 - `space/storm-interaction.js` — schematic bow shock, moving solar-wind markers and polar ovals; explicitly not an MHD simulation.
+
+- `effects/phase-change.js` — seeded water-molecule and ice-lattice visualization with caller-driven phase transitions.
+- `props/scientific-instruments.js` — analog thermometer and hygrometer props with caller-controlled readings.

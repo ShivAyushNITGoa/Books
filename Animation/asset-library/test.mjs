@@ -63,3 +63,5 @@ import './character-industry.test.mjs';
 import './remaining-assets.test.mjs';
 import './remaining-source-families.test.mjs';
 import './remaining-source-families-2.test.mjs';
+
+import './remaining-final-sweep.test.mjs';

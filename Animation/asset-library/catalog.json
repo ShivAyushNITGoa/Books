@@ -2646,6 +2646,53 @@
         "explicit geometry/material disposal"
       ],
       "notes": "Complements dipole field lines in solar-effects.js; schematic visual only, not magnetohydrodynamics."
+    },
+    {
+      "id": "effects.water-phase-display",
+      "name": "Procedural water molecule and ice-lattice phase display",
+      "category": "effects/science",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/contrails/world/microphysics.js",
+        "commit": "7622ee68a4e81dad4ef4657f6c25b1c4abcf8db7"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "effects/phase-change.js: createWaterPhaseDisplay(parent, options) -> {root, molecules, crystals, update(phase, progress, time), dispose}",
+      "validation": [
+        "bounded molecule and crystal counts",
+        "deterministic seeded spatial layout",
+        "liquid/freezing/solid/sublimating/vapor/condensing states",
+        "finite progress/time validation",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Genericizes the molecular water/ice-lattice visualization. Source phase names, scene composition, cloud timing, camera and narration are excluded; this is an illustrative visualization, not a molecular dynamics simulation."
+    },
+    {
+      "id": "props.scientific-instruments",
+      "name": "Analog thermometer and hygrometer props",
+      "category": "props/science",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/contrails/world/science-props.js",
+        "commit": "7622ee68a4e81dad4ef4657f6c25b1c4abcf8db7"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "props/scientific-instruments.js: createAnalogThermometer(parent, options), createAnalogHygrometer(parent, options)",
+      "validation": [
+        "configurable thermometer range and height",
+        "finite reading validation",
+        "humidity pointer update",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Separates reusable analog temperature and humidity instruments from the source's timecoded atmospheric science scenes. Does not encode the source's specific readings or educational sequence."
     }
   ]
 }

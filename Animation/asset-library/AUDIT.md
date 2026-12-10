@@ -419,3 +419,15 @@ A final pass added the remaining distinct, portable components from VOC Shares, 
 - A schematic bow-shock / solar-wind interaction complements the existing dipole magnetosphere and aurora module; it is explicitly not an MHD model.
 
 The audited source families now have a reusable extraction or an explicit duplicate/story-coupled exclusion. This catalog remains a library of reusable modules, not a promise that every scene mesh or every game-system file is independently reusable.
+
+
+## Final microphysics and instrument component pass (2026-12-10)
+
+A close review of the Contrails microphysics and science-props sources identified two portable components not represented by the existing plume, contrail, laboratory or prop modules:
+
+- **Water phase display:** extracted a seeded molecule/ice-lattice teaching visualization with caller-driven liquid, freezing, solid, sublimating, vapor and condensing states. It is a visual explainer, not a molecular-dynamics or thermodynamic simulation.
+- **Scientific instruments:** extracted standalone analog thermometer and hygrometer props with caller-controlled readings. Source timecodes, scene lighting, educational narration and shot composition remain excluded.
+
+The Aral room/table/shelf source is already represented by architecture/interiors.js; the pump, gear, handwheel and basket by props/machinery.js; the fishing net by vehicles/fishing-boat.js and architecture/market-stall.js; and the fish market by architecture/market-stall.js. Beringia fjord, cliff, frozen-earth, river-crossing and tundra-fog files are complete story-set compositions built from already extracted ice, water, wildlife, weather and terrain primitives, so they were not duplicated as new prefabs. The cockpit, engine-lab and Jacquard digital-exhibit sources are character/story or film-installation scenes, not independent assets.
+
+The catalog now contains 116 records (112 extracted and 4 reference-only). This closes the remaining reusable component candidates found in the inspected branch trees; it does not mean every story scene or gameplay system has been copied. Browser shader/visual QA and external license clearance remain separate release gates.
