@@ -229,3 +229,14 @@ A full branch-tree scan found a second standalone reusable library at `arena/21f
 Newly captured unique families include the articulated researcher and tripod camera prop, cargo ship and lofted hull, anchor with pivoting flukes, three-lamp traffic signal, neighbourhood storefront, hero ice slab/crack detail, irregular pool, primitive builders, shader-grain and procedural sand materials, conservative static mesh batching and legacy sky/ocean. Existing overlap with the focused library is documented in `compat/legacy/ASSET_MAP.md`; new scenes should prefer the focused APIs while old project scenes can keep the compatibility imports.
 
 The legacy pack has its own Node smoke tests and is included in the main asset-library test entry. It is additive and does not replace any of the focused modules.
+
+
+## Additional branch extraction: maritime, heavy transport and electrical infrastructure
+
+A scan of the Carrington Event branch found reusable production geometry not covered by the earlier branch families:
+
+- **Merchant sailboat:** continuous station-built hull, deck and bulwarks, framed/billowed sails, masts, rigging, stern fittings and attached anchor. The new module removes the source scene's local placement and timeline.
+- **Heavy-haul transport:** coupled purpose-built tractor and low-loader, multi-axle wheel assemblies, gooseneck/fifth-wheel connection, timber saddles, cargo, tie-downs and wheel/travel update hook. It no longer depends on the source route or camera progress schedule.
+- **Substation hardware:** reusable insulator, three-phase switch bay, yard detail and bundled conductor assemblies. Source storm effects, grid simulation and fixed site coordinates remain excluded.
+
+A small compatibility adapter reuses the existing legacy batching and math utilities while translating the source geometry helpers to caller-owned Three.js groups. Dedicated Node smoke tests cover the ship, transport coupling/update, insulator terminals, switch bays, yard and transmission detail.
