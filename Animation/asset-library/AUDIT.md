@@ -290,3 +290,6 @@ The Alexandria branch contained a reusable ancient-world set family. Extracted s
 
 
 - **Railway structures:** added a caller-spanned through-truss bridge with sleeper/rail deck and a gantry crane with moving trolley and hoist. These are geometry subsets from the railroad-studio construction sequence; its canyon, fixed track layout and shot state are excluded.
+
+
+- **Space effects:** extracted a procedural sun with surface noise/corona loops/flare control, analytic dipole magnetosphere field lines with solar-wind deformation, and additive aurora shader curtains. These are caller-scaled effects; the Carrington geographic frame, satellite orbits, GNSS receiver and narrative solar-event timing are excluded.
