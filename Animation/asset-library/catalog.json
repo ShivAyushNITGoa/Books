@@ -1965,6 +1965,31 @@
         "dispose lifecycle"
       ],
       "notes": "Separates the moving punched-card chain and reader prism from the Jacquard film's pin/hook/loom staging, character blocking, and timeline. Existing textile workshop props remain complementary set dressing."
+    },
+    {
+      "id": "nature.skua",
+      "name": "Low-poly skua seabird with articulated wings",
+      "category": "nature/birds",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/blood-falls/world/props.js: skua",
+        "commit": "92d4684452b8f5e178b80fa0791dd4b33aa7fb4f"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic bird-prefab extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "bird root at supplied position; +Y up and +Z beak-forward",
+      "api": "nature/skua.js: createSkua(parent,{position,scale,bodyColor,wingColor,beakColor,wingSpan}) -> {root,wings,update(time,phase,flap),dispose}",
+      "validation": [
+        "articulated wing pivots",
+        "absolute-time bob without drift",
+        "parent/scale validation",
+        "dispose lifecycle"
+      ],
+      "notes": "A distinct seabird silhouette not covered by the existing generic bird and pigeon prefabs. Antarctic cloud/snow staging, labels and story placement remain excluded."
     }
   ]
 }

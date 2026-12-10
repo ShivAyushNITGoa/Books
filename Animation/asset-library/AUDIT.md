@@ -355,3 +355,8 @@ The original projects' scene-level layouts, historical action choreography, came
 ## Additional extraction: Jacquard card transport mechanism
 
 A final component-level review of the Jacquard-loom branch identified a reusable mechanism not covered by the textile-workshop set-dressing module: the continuous punched-card chain that loops over a square reader prism. It is now exposed as `industry/jacquard-card-chain.js`, with caller-provided card materials, fractional card-step animation, configurable dimensions and explicit disposal. The existing textile-workshop module already covers bobbins, creels, skeins, winders, gears and procedural surfaces; the pin/hook/cord reader demonstration, loom-specific warp staging, full workshop set, digital-exhibit ribbons and film choreography remain coupled to the source production and are not duplicated.
+
+
+## Additional extraction: Antarctic seabird prefab
+
+The Blood Falls production's `skua` prop is a distinct seabird silhouette rather than a duplicate of the existing generic bird or city pigeon. Extracted a caller-positioned low-poly skua with paired wing pivots, absolute-time bob and explicit disposal. Antarctic cloud/snow staging, labels, palette-wide stage materials and narrative placements remain project-owned.

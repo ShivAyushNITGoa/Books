@@ -181,3 +181,5 @@ The `demo/asset-library-40s` branch is an integration tour of existing library m
 
 
 - `industry/jacquard-card-chain.js` — independently animated punched-card chain and reader prism for textile machinery.
+
+- `nature/skua.js` — low-poly seabird prefab with independently animated wings.
