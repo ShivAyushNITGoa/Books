@@ -12,11 +12,19 @@ for(let i=1;i<N;i++){const t0=(i-1)*DT;TAB[i]=TAB[i-1]+DT*(rate(t0)+4*rate(t0+DT
 export function pick(t){t=clamp(t,0,129.9);const f=t/DT,i=Math.floor(f);return TAB[i]+(TAB[i+1]-TAB[i])*(f-i);}
 export const SWAP_ROW=Math.ceil(pick(SWAP_T));
 // per-pick phases (phi = frac(p)):
-//  pins press [0,.10] hold [.10,.20] retract [.20,.30]
-//  shed opens [.12,.24], shuttle crosses [.28,.72], beater [.74,.86],
-//  shed closes [.86,.97], card chain steps to the next card [.86,1]
-export const phases=p=>{const k=Math.floor(p),f=p-k;
- return{k,f,press:f<.1?smooth(f/.1):f<.2?1:f<.3?1-smooth((f-.2)/.1):0,
-  shed:f<.12?0:f<.24?smooth((f-.12)/.12):f<.86?1:f<.97?1-smooth((f-.86)/.11):0,
-  shuttle:smooth((f-.28)/.44),dir:k%2?-1:1,beat:f<.74?0:f<.8?smooth((f-.74)/.06):f<.86?1-smooth((f-.8)/.06):0,
-  step:k+smooth((f-.86)/.14)};};
+//  pins press [0,.14] hold [.14,.20] retract [.20,.34]
+//  shed opens [.08,.26], shuttle crosses [.28,.68], beater [.68,.92],
+//  shed closes [.84,.98], card chain steps to the next card [.56,1] (eased, ~11 frames at 1 pick/s)
+//  (R02: shed, chain, press and beater moves lengthened so close-ups never snap in 3 frames)
+export const pickRate=rate;
+const raw=f=>({press:f<.14?smooth(f/.14):f<.2?1:f<.34?1-smooth((f-.2)/.14):0,
+  shed:f<.08?0:f<.26?smooth((f-.08)/.18):f<.84?1:f<.98?1-smooth((f-.84)/.14):0,
+  beat:f<.68?0:f<.8?smooth((f-.68)/.12):f<.92?1-smooth((f-.8)/.12):0});
+// w = the picks swept during one frame (rate/24). The oscillating parts (press,
+// shed, beater) are box-averaged over that window - an exact per-part motion blur,
+// so when the loom runs at 5 picks/s the beater reads as a soft blur instead of
+// strobing between two positions on alternate frames (A-B-A flicker).
+export const phases=(p,w=0)=>{const k=Math.floor(p),f=p-k;let o;
+ if(w>1e-4){o={press:0,shed:0,beat:0};const S=7;for(let i=0;i<S;i++){const q=p+w*((i+.5)/S-.5),r=raw(q-Math.floor(q));o.press+=r.press/S;o.shed+=r.shed/S;o.beat+=r.beat/S;}}
+ else o=raw(f);
+ return{k,f,...o,shuttle:smooth((f-.28)/.40),dir:k%2?-1:1,step:k+smooth((f-.56)/.44)};};

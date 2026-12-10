@@ -17,7 +17,8 @@ export function buildJourney(G){
    curve.getPointAt(u,pos);curve.getTangentAt(u,tan);side.crossVectors(tan,up).normalize();
    const wob=Math.sin(u*40+i)*.6;pos.addScaledVector(up,Math.sin(u*26+i*.7)*.5).addScaledVector(side,wob);
    const yv=new T.Vector3().crossVectors(side,tan).normalize(),zv=new T.Vector3().crossVectors(tan,yv);B.makeBasis(tan,yv,zv);q.setFromRotationMatrix(B);
-   const s=vis?1:0;S.set(s,s,s);Mx.compose(pos,q,S);groups[i%4].setMatrixAt(Math.floor(i/4),Mx);}
+   // R02: cards grow in at the flock's leading edge and shrink to nothing at both path ends (no pops, no wrap teleport)
+   const s=smooth((on*1.02-u)/.035)*smooth(u/.03)*smooth((1-u)/.03);S.set(s,s,s);Mx.compose(pos,q,S);groups[i%4].setMatrixAt(Math.floor(i/4),Mx);}
   for(const g of groups)g.instanceMatrix.needsUpdate=true;}
  return{update,curve};}
 export function buildDigital(G){
@@ -59,9 +60,9 @@ export function buildDigital(G){
  function update(t){
   const reveal=clamp((t-99.6)/2.6);mask.scale.y=1-reveal;mask.position.y=5.5-.75*reveal;mask.visible=reveal<1;
   const g=plateau(t,100.6,102.0,200,201);glowM.opacity=.22*g+.06*g*Math.sin(t*3.2);chip.material[4].emissive.setRGB(.05+.25*g,.12+.4*g,.2+.5*g);
-  pulses.forEach((p,i)=>{const u=((t*.35+i/3)%1);tcurve.getPointAt(u,p.position);p.visible=t>98.8;p.scale.setScalar(.8+.4*Math.sin(u*Math.PI));});
-  fly.forEach((m,i)=>{const t0=98.9+i*.32,u=clamp((t-t0)/1.7);m.visible=u>0&&u<1;if(!m.visible)return;const e=smooth(u);flyCurve.getPointAt(e,m.position);
-   m.rotation.set(.3*Math.sin(i+u*6),.4*Math.cos(i*1.3+u*5),(1-e)*1.2*Math.sin(i));const s=1-.7*smooth((u-.6)/.4);m.scale.setScalar(s);
+  pulses.forEach((p,i)=>{const u=((t*.35+i/3)%1);tcurve.getPointAt(u,p.position);p.scale.setScalar((.8+.4*Math.sin(u*Math.PI))*smooth(u/.08)*smooth((1-u)/.08)*smooth((t-98.8)/.5));p.visible=t>98.8;});
+  fly.forEach((m,i)=>{const t0=98.9+i*.32,u=clamp((t-t0)/1.7);m.visible=u>0&&u<1;if(!m.visible)return;const e=smooth(u);flyCurve.getPointAt(e,m.position);const grow=smooth(u/.12);
+   m.rotation.set(.3*Math.sin(i+u*6),.4*Math.cos(i*1.3+u*5),(1-e)*1.2*Math.sin(i));const s=(1-.7*smooth((u-.6)/.4))*grow;m.scale.setScalar(Math.max(1e-3,s));
    m.material.color.setRGB(.86-.5*e,.76-.0*e,.55+.45*e);m.material.emissive.setRGB(0,.3*e,.45*e);m.material.opacity=1-smooth((u-.82)/.18);});
   const fa=plateau(t,108.4,108.9,300,301);follow.material.opacity=fa;follow.visible=fa>0;follow.scale.setScalar(.92+.08*fa);}
  return{group:R,update};}

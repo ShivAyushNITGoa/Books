@@ -4,8 +4,9 @@
 // harness cord lifts the warp thread. Right: NO HOLE, the pin is stopped by
 // the card, the hook is pushed off the griffe and the thread stays down.
 import{T,mat,mesh,box,ball,rod,plate,rr,circlePath,batch}from'./geometry.js';
-import{M,label,rowBits}from'./palette.js';
+import{M,C,label,rowBits}from'./palette.js';
 import{smooth,clamp,plateau}from'./timing.js';
+import{ribbons}from'./ribbons.js';
 export const READER=[-24,0,0];
 // one demo cycle every 3 s from 39.3 s: press [.05,.35], lift [.45,.7], hold, reset [.85,1]
 const T0=39.3,PER=3.0;
@@ -41,11 +42,12 @@ export function buildReader(G){
   const spring=new T.Group();spring.position.set(0,4.62,0);g.add(spring);
   const coil=mesh(spring,new T.TorusGeometry(.09,.012,6,24),M.brass);coil.rotation.x=Math.PI/2;for(let i=1;i<6;i++){const c=coil.clone();c.position.y=i*.06;spring.add(c);}
   // harness cord from the hook eye down (behind the card) to the heddle eye
-  const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(15),3));const cord=new T.Line(cg,new T.LineBasicMaterial({color:0xe8d6a8}));cord.frustumCulled=false;g.add(cord);
+  const cord=ribbons(g,4,{name:'harness cord'}),cg={attributes:{position:{array:new Float32Array(15)}}}; // R02: ribbon, not an aliased GL line
   // warp thread: a thick tube from the side of the board to the centre; the heddle lifts its middle
   const thread=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-.7,0,0),new T.Vector3(0,0,0),new T.Vector3(.7,0,0)]),24,.035,8),new T.MeshStandardMaterial({color:0xf2e4c4,roughness:.7}));g.add(thread);
   const eye=mesh(g,new T.TorusGeometry(.07,.018,6,16),M.brass,[0,2.2,.0]);
   return{s,g,pin,shaft,tip,hook,spring,cord,cg,thread,eye,lastLift:-1};});
+ const cordC=[.91,.84,.66],TG=new T.Color(0x8ff5b4);
  // griffe knife (rises with the lift, catches the left hook)
  const griffe=box(R,M.iron,[0,5.55,.17],[2.7,.08,.1]);
  // labels
@@ -70,12 +72,14 @@ export function buildReader(G){
    r.spring.scale.y=hole?1-.25*P.press:1-.55*clamp(P.press*1.4);
    // lift: griffe rises 0.55; only the caught hook rises with it (and its pin)
    const lift=P.lift*.55;if(hole)r.pin.position.y=-down+lift;
-   const tipMat=P.press>.25?(hole?hl.go:hl.no):pinM;r.tip.material=tipMat;r.shaft.material=P.press>.25?tipMat:pinM;
+   // R02: the green/red read-out fades in with the press (was a one-frame material swap)
+   if(!r.pm){r.pm=new T.MeshStandardMaterial({color:C.steel,roughness:.35,metalness:.8});r.tip.material=r.shaft.material=r.pm;}
+   const gl=smooth((P.press-.15)/.25),src=hole?hl.go:hl.no;r.pm.color.set(C.steel).lerp(src.color,gl);r.pm.emissive.copy(src.emissive).multiplyScalar(gl*.8);r.pm.metalness=.8-.6*gl;
    const h=hole?lift*1.05:0;if(Math.abs(h-r.lastLift)>1e-4){setThread(r,h);r.lastLift=h;}
-   r.thread.material.color.set(hole&&h>.05?0x8ff5b4:0xf2e4c4);r.thread.material.emissive.set(hole&&h>.05?0x1f8a4a:0x000000);
+   const tg=hole?smooth((h-.02)/.12):0;r.thread.material.color.set(0xf2e4c4).lerp(TG,tg);r.thread.material.emissive.set(0x1f8a4a).multiplyScalar(tg);
    const top=r.pin.position.y+5.0+1.0,a=r.cg.attributes.position.array;
-   a.set([0,top-.02,-.04, .12,top-.5,-.75, .12,3.7,-.75, .12,2.7,-.75, 0,threadY+h+.07,-.02]);r.cg.attributes.position.needsUpdate=true;}
+   a.set([0,top-.02,-.04, .12,top-.5,-.75, .12,3.7,-.75, .12,2.7,-.75, 0,threadY+h+.07,-.02]);for(let q=0;q<4;q++)r.cord.set(q,a.slice(q*3,q*3+3),a.slice(q*3+3,q*3+6),cordC,cordC,.022);}
   griffe.position.y=5.55+P.lift*.55;
   const dimL=1-.55*em13,dimR=1-.55*em12;
   for(const k of['hole','pass','lift'])L[k].material.opacity=dimL;for(const k of['noHole','stop','down'])L[k].material.opacity=dimR;}
- return{group:R,update,rigs};}
+ return{group:R,update,rigs,view:(cam,H)=>{for(const r of rigs)r.cord.view(cam,H);}};}

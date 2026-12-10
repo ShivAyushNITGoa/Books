@@ -193,6 +193,70 @@ fixed:
     - the shed opening and the beater (23.75 and 47.9–51.8 s).
   - The card step is a deliberate 0.14 s mechanical snap, and a clack is timed to it in the mix.
 
+## R02 — world detail and glitch/flicker pass (picture only, no render)
+
+Request: "deeply design the objects and other things in world. remove/fix gliches and flickerings across
+video." Voice, captions, timing of the narration and the SFX01 mix are unchanged. `render-policy.json`
+is now pictureRevision 2, still preview-only. Cache bust `loom-r03`.
+
+**New shared modules**
+
+- `world/props.js`: canvas textures (oak planks, plaster, damask wallpaper, rug, oil paintings,
+  mise-en-carte design paper, engraved brass plate, clock face, perforated comber board) and props
+  (spools, silk creel, skeins, lantern, bobbin winder, baskets, stool, crates, chair, book stacks,
+  curtains, gas chandelier, frames, light shafts, `gearGeo` with spokes, lathe-`turned` parts).
+  Costume pieces: `gown()` (lathe bell skirt with gathered folds, two flounces, sash and bow, lace
+  bertha, cameo) and `tailcoat()` (lapels, waistcoat with brass buttons, pocket flaps, tails, watch
+  chain). Textured meshes live in un-batched `tx` groups because `batch()` drops UVs.
+- `world/ribbons.js`: every thread (warp, harness cords, lingoes, eyes, weft, reader cord) is a
+  camera-facing ribbon kept at least ~1.15 px wide; below 1 px it widens and fades instead of
+  breaking into crawling dashes. This replaces the 1-px `LineSegments`, the main source of shimmer.
+
+**World**
+
+- Lyon workshop: plank floor and plaster walls; design paper with brass pins, silk creel, skeins,
+  bobbin winder (spins), baskets, crates and card stack, stool, cushioned bench, spools and scissors,
+  a breathing lantern and two window light shafts. Loom: plinths, capped posts with finials, knee
+  braces, iron corner plates and bolts, tenons, ratchet wheels and pawls, tension cords with stone
+  weights, twin treadles; the head has panel mouldings, a cornice, louvres, an engraved plate
+  ("J.-M. JACQUARD / LYON · AN XII") and a perforated comber board.
+- London study: damask wallpaper, oak boards, one rug plane (the three stacked rugs 2 mm apart could
+  z-fight), window glass, sill, curtains and light shaft, cornice and picture rails, gas chandelier,
+  two paintings, marble fireplace with grate, glowing coals and a fire light, clock and candlesticks,
+  leather-topped desk with turned legs, books, pen tray and chair.
+- Analytical Engine: moulded plinth with panels and a brass strip, turned column bases and capitals,
+  a cornice with finials, collars and bearing plates on every figure-wheel axis, toothed racks,
+  toothed/spoked gears and a spoked flywheel on the crank.
+- Characters: Jacquard and Babbage wear tailcoats with waistcoats (Babbage with a watch chain); Ada's
+  cone dress is replaced by the folded gown.
+
+**Glitches and flicker fixed**
+
+- Thread shimmer: lines → ribbons (above).
+- Pin/thread highlights, the reader's go/no-go pin colours and thread glow now fade (`smooth`) instead
+  of switching on a frame; scene highlights use a smoothed per-scene weight with 0.5 s ramps across run
+  boundaries (`scenes.js`), so nothing pops at a cut point.
+- Loom mechanism: press, beater and card-chain moves lengthened (`timing.js`: press 0.14, beater
+  0.24, chain step 0.44 of a pick), and press/shed/beater are box-averaged over one frame of picks
+  (exact per-part motion blur). At 5 picks/s the beater now blurs instead of strobing.
+- Shadow discs and the rug: raised and given polygon offset + render order (no z-fight).
+- Cards: alpha-to-coverage was tried on the card materials and removed again: under SwiftShader its
+  coverage dither is not repeatable, so the same frame rendered twice differed by a few edge pixels
+  (frame-to-frame sparkle on the hole edges, caught by the film.mjs seek-determinism check). Cards
+  keep a mipmapped alpha test. Journey cards scale in/out at the path ends instead of popping.
+- Thread ribbons rebuild from fresh world matrices (`scene.updateMatrixWorld()` before `view`), so a
+  ribbon never uses the previous frame's parent transform.
+- Caption plate on the glowing digital board so the caption never fights the code text.
+- Fixed a NaN lathe vertex (pow of a tiny negative) and inward-facing skirt faces.
+
+**QA (R02)**
+
+- New `tests/shimmer.mjs` (18-px tiles, caption band masked, middle second of every run):
+  A-B-A tiles **446 → 396**. Per window: head 25.4 s 30 → 0, cards 165 → 157 (spot check 59 → 17 at
+  32.875 s), threads 49.3 s 69 → 60, weave 87 → 84. What remains is reciprocating mechanism motion
+  (the beater/prism reversing in close-up, the 5-picks/s burst), not texture shimmer.
+- qa-snap contact sheets of every scene: no page errors.
+
 ## Run
 
 ```

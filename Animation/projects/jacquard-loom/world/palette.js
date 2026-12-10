@@ -70,6 +70,9 @@ export const CARD={len:.2,width:.56};
 function cardCanvas(bits,{B=false,W=512}={}){const H=Math.round(W*CARD.len/CARD.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  x.fillStyle=B?'#9fc4c0':'#dcc38d';x.fillRect(0,0,W,H);x.fillStyle=B?'rgba(30,70,80,.16)':'rgba(120,90,40,.16)';for(let i=0;i<14;i++)x.fillRect((i*37)%W,0,2,H);
  x.strokeStyle=B?'#5f8f8c':'#a78a52';x.lineWidth=W/100;x.strokeRect(2,2,W-4,H-4);
+ // R02: lacing - linen cross-stitches along both long edges tie each card to its neighbours
+ x.strokeStyle=B?'rgba(240,240,225,.95)':'rgba(250,240,215,.95)';x.lineWidth=W/170;for(const ey of[H*.06,H*.94])for(let k=0;k<6;k++){const ex=W*(.1+k*.16);x.beginPath();x.moveTo(ex-W*.018,ey-H*.05);x.lineTo(ex+W*.018,ey+H*.05);x.moveTo(ex+W*.018,ey-H*.05);x.lineTo(ex-W*.018,ey+H*.05);x.stroke();}
+ x.fillStyle=B?'rgba(20,50,60,.10)':'rgba(90,60,20,.10)';for(let k=0;k<5;k++){x.beginPath();x.arc(W*(.2+.15*k)+(k*53%17),H*(.2+.6*((k*7)%3)/2),W*.03,0,Math.PI*2);x.fill();}
  x.globalCompositeOperation='destination-out';x.fillStyle='#000';const sp=(W-W*.16)/15,r=W*.0165;
  for(const ex of[W*.035,W*.965]){x.beginPath();x.arc(ex,H/2,r*.8,0,Math.PI*2);x.fill();}
  if(bits)for(let b=0;b<32;b++){if(!bits[b])continue;const i=b%16,row=b>>4;x.beginPath();x.arc(W*.08+i*sp,H*(row?.68:.32),r,0,Math.PI*2);x.fill();}

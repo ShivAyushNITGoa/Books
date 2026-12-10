@@ -13,6 +13,9 @@ export function createPicture(ctx,n,shots=[]){
    const end=c&&nx&&nx.start-c.end<BRIDGE?nx.start:c?c.end:0,joinIn=c&&pv&&c.start-pv.end<BRIDGE;
    if(c&&t<end){ctx.save();ctx.globalAlpha=fade(t,joinIn?-1e9:c.start,end===c.end?c.end:1e9,.08,.12);let fs=39;ctx.font=`850 ${fs}px Film`;while(ctx.measureText(c.text).width>450){fs--;ctx.font=`850 ${fs}px Film`;}const words=c.text.split(' '),gap=ctx.measureText(' ').width,ww=words.map(w=>ctx.measureText(w).width),total=ww.reduce((a,b)=>a+b)+gap*(words.length-1);let x=270-total/2;
    let active=-1;if(c.words)for(let i=0;i<c.words.length&&c.words[i].start<=t;i++)active=i;if(active>=0&&t>=c.words[active].end&&!(c.words[active+1]))active=t<c.words[active].end+.25?active:-1;
-   ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4.5;ctx.strokeStyle='#08212c';words.forEach((word,i)=>{ctx.strokeText(word,x,758);ctx.fillStyle=i===active?cyan:/hole|pane|panes|glass|window|pressure|cabin|air(?!craft)|moisture|fog|fogging|layers?|equalize|outer|inner|crack|aircraft|plane|climb/i.test(word)?gold:cream;ctx.fillText(word,x,758);x+=ww[i]+gap;});ctx.restore();}}
+   ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4.5;ctx.strokeStyle='#08212c';
+   // R02: on the glowing code board the caption gets a soft dark plate so it never fights the code text
+   if(shot&&shot.scene==='digital'){ctx.save();ctx.globalAlpha*=.86;ctx.fillStyle='#050c14';ctx.beginPath();ctx.roundRect(x-20,758-31,total+40,62,20);ctx.fill();ctx.restore();}
+   words.forEach((word,i)=>{ctx.strokeText(word,x,758);ctx.fillStyle=i===active?cyan:/hole|pane|panes|glass|window|pressure|cabin|air(?!craft)|moisture|fog|fogging|layers?|equalize|outer|inner|crack|aircraft|plane|climb/i.test(word)?gold:cream;ctx.fillText(word,x,758);x+=ww[i]+gap;});ctx.restore();}}
   ctx.restore();};
 }
