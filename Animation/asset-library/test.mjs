@@ -58,3 +58,4 @@ import './nature/skua.test.mjs';
 import './vehicles/electromagnetic-catapult.test.mjs';
 import './props/field-camp.test.mjs';
 import './camera/framing.test.mjs';
+import './additional-systems.test.mjs';

@@ -374,3 +374,8 @@ A final prop pass over the Blood Falls scene separated its A-frame shelters, wea
 ## Additional extraction: reusable perspective camera framing
 
 The Black Box Journey camera rig includes careful projected-clearance and bounds fitting, but its recorder envelope, choreography imports and travel-orientation smoothing are production-specific. Extracted the generic part as `camera/framing.js`: it fits a perspective camera to a world-space `Box3` or point set while preserving the current viewing direction, and computes transformed world bounds for any `Object3D`. The production camera's fixed envelope, scene state, camera trace and shot choreography remain excluded.
+
+
+## Residual component extraction pass (2026-12-10)
+
+Promoted independent components from the remaining industrial, Jacquard, aircraft, railway, Beringia, carrier, dam, harbor and camera families. The reusable kit contains pipe manifolds, gate actuator, pump skid, Jacquard reader/heddle frame, aircraft cabin/cockpit/ground-service kit, railway signal/trackside kit, tundra/ice/kelp props, carrier deck fittings, dam inspection access, harbor equipment and camera controllers. Added separate pure utility modules for vehicle articulation, machine sequencing, weather response and water-flow adapters. Existing pumps/gears/handwheels, conveyor line, canals, card chain, carrier hull, railway platform/structures, generic water and glacial assets were retained rather than duplicated. Whole production scenes, branded/story-specific layouts, camera traces and narration remain excluded. Browser visual QA and integration tests remain a release gate.

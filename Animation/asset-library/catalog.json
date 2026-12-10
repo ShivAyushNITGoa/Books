@@ -2068,6 +2068,298 @@
         "invalid input rejection"
       ],
       "notes": "Generalizes the source camera's framing/clearance calculations without importing its choreography, hard-coded recorder envelope, production camera trace or shot timing."
+    },
+    {
+      "id": "infrastructure.flow-controls",
+      "name": "Industrial pipe manifolds, pump skid and gate actuator",
+      "category": "infrastructure/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/irrigation.js",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "infrastructure/flow-controls.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Generic flow-control components; source canal geography and timeline excluded."
+    },
+    {
+      "id": "industry.jacquard-reader",
+      "name": "Jacquard reader hooks and heddle frame",
+      "category": "industry/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/jacquard-loom/world/props.js",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "industry/jacquard-loom.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Complements the existing card chain and textile workshop."
+    },
+    {
+      "id": "vehicles.aircraft-systems",
+      "name": "Aircraft cabin, cockpit and airport service kit",
+      "category": "vehicles/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/jet-thrust/world/props.js",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "vehicles/aircraft-systems.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Generic interior and servicing components; story staging excluded."
+    },
+    {
+      "id": "architecture.railway-trackside",
+      "name": "Railway signal and trackside maintenance kit",
+      "category": "architecture/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/scenery.js",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "architecture/railway-trackside.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Generic railway details; branded signs and production layout excluded."
+    },
+    {
+      "id": "environment.beringia-kit",
+      "name": "Tundra cover, ice boulder and kelp grove",
+      "category": "environment/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia/",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "environment/beringia-kit.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Generic habitat components; source corridor and story staging excluded."
+    },
+    {
+      "id": "vehicles.carrier-deck-kit",
+      "name": "Carrier tie-downs and arresting wires",
+      "category": "vehicles/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/carrier-launch/",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "vehicles/carrier-deck-kit.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Deck subassemblies only; launch choreography excluded."
+    },
+    {
+      "id": "infrastructure.dam-service-kit",
+      "name": "Dam inspection platform and access ladder",
+      "category": "infrastructure/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/dam.js",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "infrastructure/dam-service-kit.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Generic access geometry; spillway remains separately catalogued."
+    },
+    {
+      "id": "architecture.harbor-kit",
+      "name": "Harbor bollards, cargo, mooring net and quay props",
+      "category": "architecture/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "architecture/harbor-kit.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Standalone quay props; harbour scene composition excluded."
+    },
+    {
+      "id": "camera.controllers",
+      "name": "Camera damping, follow and quaternion orientation",
+      "category": "camera/reusable-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/camera-rig.js",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-supplied root; +Y up unless noted",
+      "api": "camera/controllers.js",
+      "validation": [
+        "input validation",
+        "update contract where applicable",
+        "explicit disposal for geometry modules"
+      ],
+      "notes": "Generic camera controllers; shot trace and choreography excluded."
+    },
+    {
+      "id": "animation.vehicle-controllers",
+      "name": "Vehicle wheel, rotor, propeller and steering controllers",
+      "category": "animation/vehicles",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [],
+      "license_status": "project-authored generic utility extraction; confirm before external redistribution",
+      "api": "animation/vehicle-controllers.js",
+      "validation": [
+        "absolute-time calculations",
+        "steering clamp",
+        "positive wheel radius"
+      ]
+    },
+    {
+      "id": "industry.machine-sequencer",
+      "name": "Generic machine-state sequencer",
+      "category": "animation/industry",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/jacquard-loom/",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [],
+      "license_status": "project-authored generic utility extraction; confirm before external redistribution",
+      "api": "industry/machine-sequencer.js",
+      "validation": [
+        "monotonic time keys",
+        "piecewise interpolation",
+        "bounded joint channels"
+      ]
+    },
+    {
+      "id": "environment.weather-controllers",
+      "name": "Wind response and snow/rain state helpers",
+      "category": "environment/weather",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia/",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [],
+      "license_status": "project-authored generic utility extraction; confirm before external redistribution",
+      "api": "environment/weather.js",
+      "validation": [
+        "deterministic wind sampling",
+        "snow envelope"
+      ]
+    },
+    {
+      "id": "water.flow-adapters",
+      "name": "Polyline flow sampler and oriented followers",
+      "category": "environment/water",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/irrigation.js",
+        "commit": "see source audit; extracted 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic utility extraction; confirm before external redistribution",
+      "api": "water/flow-adapters.js",
+      "validation": [
+        "polyline interpolation",
+        "tangent orientation"
+      ]
     }
   ]
 }

@@ -188,3 +188,14 @@ The `demo/asset-library-40s` branch is an integration tour of existing library m
 
 - `props/field-camp.js` — modular research camp shelters, weather mast, instrument tripod, crates and marker flags.
 - `camera/framing.js` — perspective-camera fitting for world-space bounds/points plus transformed object bounds.
+
+
+## Residual component extraction (2026-12-10)
+
+- `systems/residual-kit.js` — pipe manifolds, gate actuator, pump skid, Jacquard reader/heddle frame, aircraft cabin/cockpit/service kit, railway signal/trackside kit, Beringia tundra/ice/kelp props, carrier-deck tie-down/arresting-wire kit, dam inspection platform, harbor props, and damped/follow camera controllers.
+- `animation/vehicle-controllers.js` — wheel, rotor, propeller and steering helpers.
+- `industry/machine-sequencer.js` — generic machine-state interpolation and joint drivers.
+- `environment/weather.js` — deterministic wind and snow/rain state helpers.
+- `water/flow-adapters.js` — polyline flow sampling and oriented followers.
+
+These first-pass modules are caller-configurable and omit story choreography. Browser visual QA, geometry lifecycle validation and consuming-scene integration remain outstanding.
