@@ -9,18 +9,7 @@ __pycache__/
 /examples/*/output/
 /examples/*/review/
 /examples/*/.approvals.json
-*.mp4
-*.mp3
-*.wav
-*.flac
-*.ogg
-*.webm
-*.png
-*.jpg
-*.jpeg
-*.ttf
-*.woff2
-*.onnx
+
 # Required, reviewed repository media belongs only in the curated catalog.
 # Never negate project output/review/private-media exclusions wholesale.
 !/assets/fixtures/**/*.png
