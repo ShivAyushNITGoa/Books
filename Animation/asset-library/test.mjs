@@ -23,3 +23,4 @@ import './nature/wetland.test.mjs';
 import './architecture/interiors.test.mjs';
 import './props/machinery.test.mjs';
 import './vehicles/fishing-boat.test.mjs';
+import './vehicles/bulbous-bow-cargo-ship.test.mjs';
