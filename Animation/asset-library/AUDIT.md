@@ -451,3 +451,15 @@ A second complete tree inventory covered all 19 refs, including the asset-librar
 The all-branch overlap check confirmed that the other newly surfaced families are already represented: Quiet Power's outlined figure and office dressing; carrier electromagnetic catapult; Contrails' airliner, contrail/plume and phase-change components; Jacquard loom/textile props and mechanisms; Jet Thrust turbofan; Planet World buildings, settlement landmarks, jeep/buggy, birds, coast/harbour and seeded vegetation; plus VOC trade props and the previously catalogued Aral/Beringia/Blood Falls/Molasses/Lake Nyos/Black Box assets. Absence and Zeigarnik branches contain primarily 2D/editorial or story-specific compositions, not additional standalone reusable 3D prefabs after the graphic-figure extraction.
 
 This closes the remaining portable 3D-prefab candidates found in the 19-ref inventory. Story scenes, game progression, mission logic, authored location maps, animation schedules, VO, camera blocking and production renders remain outside the asset library. Browser visual QA, full Node test execution, consuming-scene integration and license clearance remain outstanding.
+
+
+## Supplemental closure — Railroad Studio (2026-12-10)
+
+A focused review of `arena/ff207b7a-books` confirmed reusable western/desert and railway components not fully represented by the earlier generic kits:
+
+- Sandstone mesa profiles with weathered sides, talus scatter and saguaro cactus geometry were extracted to `environment/arid-landforms.js`.
+- Straight modular railway track with regular sleepers, paired rail sections, ballast and optional overhead wire equipment was extracted to `infrastructure/railway-track.js`.
+- Existing `vehicles/steam-train.js`, `architecture/railroad-kit.js`, and `architecture/railway-structures.js` already cover locomotive/carriages, platform, truss bridge and gantry crane. The source railway signal/trackside motifs are represented by the residual reusable kit.
+- Railroad Studio's full station, competing routes, named characters, bridge-build story state, bespoke caliper/newspaper props and shot choreography remain scene-specific; no complete scene or timeline is imported.
+
+The repository tree contains **19 refs** at this audit point: 16 arena branches, main, the asset-library demo branch and the asset-library work branch. The Da Vinci Code exclusion is honored; no such project material was searched for or extracted. Other branches previously identified as editorial/media-only remain out of geometry scope. This is a source-coverage audit, not a claim that every production module has passed runtime visual validation.
