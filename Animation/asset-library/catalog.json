@@ -962,6 +962,54 @@
         "browser geometry review required"
       ],
       "notes": "Generic high-voltage yard hardware and conductor geometry; no source site, actor, grid network state, storm or electrical failure choreography."
+    },
+    {
+      "id": "space.gnss-satellite",
+      "name": "Solar-panel satellite with service bus and articulated antenna dish",
+      "category": "space/vehicles",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/technology.js satellite() helper",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "legacy static mesh batching"
+      ],
+      "license_status": "generic extraction from original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root origin at satellite bus center",
+      "api": "space/satellite.js: createSatellite(parent,{position,scale,bodyColor,panelColor,frameColor,antennaColor})",
+      "validation": [
+        "construction and transform test",
+        "dish update and disposal test"
+      ],
+      "notes": "Standalone GNSS-style bus, twin gridded solar wings, dish and antenna mast. Source orbital coordinates, pulse animation and receiver simulation are excluded."
+    },
+    {
+      "id": "vehicle.integrated-bulbous-hull",
+      "name": "Integrated bulbous-bow cargo ship hull geometry",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/bulbous-bow/assets/ship.js hullGeometry/hullPoint/stemZ",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "source ship units; scale at consuming root",
+      "origin": "ship centerline origin; +Y up, bow at negative Z",
+      "api": "vehicles/bulbous-bow-hull.js: hullGeometry({bulb,miniature}), hullPoint(), stemZ(), bulbSurfacePoints(), exposedBulbWidth()",
+      "validation": [
+        "indexed geometry construction",
+        "single connected hull metadata",
+        "bulb/no-bulb and miniature mode tests"
+      ],
+      "notes": "Extracts the advanced continuous cargo hull with integrated bulb, stem, keel and paint material groups; excludes source-specific container layout, bridge superstructure, ship name and shot composition."
     }
   ]
 }
