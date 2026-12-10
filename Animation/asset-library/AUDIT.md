@@ -323,3 +323,14 @@ The original inserts' actors, geography, scene-specific terrain, source atlas an
 
 
 - **Canal and delta assets:** extracted a standalone timber waterwheel with caller-controlled rotation and a branching dry-delta channel network with raised banks and deterministic salt crystals. The Aral Sea canal-tree set and its source pump/water/terrain layout remain outside the library.
+
+## Additional reusable components from the Aral Sea insert set
+
+A second component-level pass identified four additional independent modules beyond the previously extracted inserts:
+
+- Canal lock chamber with four independently hinged gate leaves and control wheels.
+- Industrial conveyor line/factory floor with animated rollers and overhead pipe rack.
+- Furnished residential interior with kitchen, dining, curtains, lighting and storage.
+- Wetland patch with seeded reed clusters, mudflat hummocks and shallow pools.
+
+The fishing insert's boat and net concepts are already represented by the reusable fishing-boat and wetland modules. The river insert remains scene-coupled: its continuous river ribbon, canal branches, pumps, handwheels, bridges and banks overlap existing generic water, canal, machinery and route/bridge assets. The basin atlas and complete harbour/village/factory scene layouts remain production-owned.
