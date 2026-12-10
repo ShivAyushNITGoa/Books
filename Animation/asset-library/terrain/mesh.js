@@ -2,7 +2,7 @@
  * Connected indexed terrain mesh builder for Three.js r170.
  * The field adapter must implement height(x,z), normal(x,z), biome(x,z).
  */
-import * as T from '../../../engine/vendor/three.module.js';
+import * as T from '../../engine/vendor/three.module.js';
 const PALETTE={grass:'#718849',meadow:'#a2a467',forest:'#445e38',moss:'#5d7249',
   sand:'#d1bd8d',rock:'#8a9282',mud:'#69755a',seabed:'#647c70'};
 function colorAt(b,noise){
