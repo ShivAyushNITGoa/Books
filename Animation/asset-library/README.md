@@ -13,6 +13,8 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vegetation/instances.js` — caller-supplied species geometry/material batching through Three.js InstancedMesh.
 - `water/surfaces.js` — configurable animated ocean shader and continuous river ribbon.
 - `infrastructure/routes.js` — route distance, road ribbons/markings, simple bridge geometry and route followers.
+- `characters/ik.js` — pure analytic two-bone inverse kinematics.
+- `characters/cartoon-humanoid.js` — configurable dimensional-cartoon humanoid rig with direct pose targets.
 - `examples/landscape-preview.js` — integration example using terrain + vegetation + water.
 - `test.mjs` — Node test entry point for pure procedural modules.
 
@@ -27,6 +29,7 @@ import { planVegetation } from '../../asset-library/vegetation/population.js';
 import { buildVegetationInstances } from '../../asset-library/vegetation/instances.js';
 import { createOcean, createRiver } from '../../asset-library/water/surfaces.js';
 import { createRoad, createBridge, createRouteFollower } from '../../asset-library/infrastructure/routes.js';
+import { createCartoonCharacter } from '../../asset-library/characters/cartoon-humanoid.js';
 ```
 
 Pure placement tests can be run from the `Animation/` directory:
@@ -39,7 +42,7 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** terrain field, terrain mesh, vegetation population planner, vegetation InstancedMesh builder, ocean surface, river ribbon, route/road primitives and a simple bridge builder.
+**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, and a dimensional-cartoon humanoid with analytic IK.
 
 **Catalogued, not yet extracted:** full vegetation species geometry/understorey, road and bridge infrastructure, atmospheric sky/fog, character and IK rig, boats, aircraft/carrier, dams/canals, railroad scenery, planet/orbit assets, camera and choreography helpers.
 
