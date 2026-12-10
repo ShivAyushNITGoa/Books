@@ -1,4 +1,4 @@
-import * as THREE from '../../../engine/vendor/three.module.js';
+import * as THREE from '../../../../engine/vendor/three.module.js';
 
 // Sky shader sphere. Back-side rendered, no depth write, so it always sits
 // behind the scene. Supports day/night, overcast, sun and moon glow, and
