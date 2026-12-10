@@ -33,6 +33,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `environment/ice.js` — glacial cliff bands, pressure ridges and melt pools.
 - `infrastructure/dam.js` — spillway bays, gates, chutes and deterministic instanced riprap.
 - `architecture/railroad-kit.js` — modular railway platform, rails, sleepers, canopy and benches.
+- `architecture/railway-structures.js` — through-truss railway bridge and gantry crane.
 - `architecture/coastal-kit.js` — reusable coastal house, timber pier and low-poly car prefabs.
 - `architecture/buildings.js` — parametric cottage, industrial, civic and warehouse shells plus ten design presets.
 - `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
