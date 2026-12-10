@@ -125,7 +125,8 @@ export function createTurbofan(parent,{scale=1}={}){
  for(const sd of[-1,1]){const plate=mesh(root,new T.RingGeometry(2.60,2.92,24,1,4.22,1.62),cradleM,[0,0,sd*.62]);plate.material=cradleM.clone();plate.material.side=T.DoubleSide;
  rod(root,cradleM,[4.9,-2.72,sd*.66],[5.72,-.72,sd*.34],.15);}
  box(root,cradleM,[0,-2.87,0],[5.8,.36,2.0]);
- batch(root);
+ // Keep the nested rotor groups intact; merging would remove animated blades.
  return{root,fan,lp,hp,hpt,lpt,flames,
   update(t,{power=1}={}){const lw=t*2.6*power,hw=t*5.4*power;fan.rotation.x=lw;for(const d of lp)d.rotation.x=lw;for(const d of hp)d.rotation.x=hw;hpt.rotation.x=hw;for(const d of lpt)d.rotation.x=lw;
-   const pulse=1+.05*Math.sin(t*5);for(const f of flames)f.scale.setScalar(pulse);}};}
+   const pulse=1+.05*Math.sin(t*5);for(const f of flames)f.scale.setScalar(pulse);}},
+  dispose(){root.removeFromParent();root.traverse(o=>{o.geometry?.dispose?.();for(const m of(Array.isArray(o.material)?o.material:[o.material]))m?.dispose?.();});}};}
