@@ -11,3 +11,5 @@ import './architecture/buildings.test.mjs';
 import './architecture/landmarks.test.mjs';
 import './nature/megafauna.test.mjs';
 import './effects/particles.test.mjs';
+import './planet/earth-textures.test.mjs';
+import './infrastructure/dam.test.mjs';
