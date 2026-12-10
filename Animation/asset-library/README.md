@@ -20,6 +20,8 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/aircraft.js` — reusable generic airliner and unarmed naval-fighter builders.
 - `vehicles/carrier.js` — parametric carrier hull and flat/ski-jump flight deck.
 - `vehicles/boat.js` — wooden sailboat with optional sail and oars.
+- `vehicles/motorboat.js` — compact cabin motor launch with configurable hull and propeller animation.
+- `architecture/waystation.js` — tower, shelter, cairn and observatory landmark families with reusable approach furniture.
 - `vegetation/species.js` — seven reusable low-poly tree species presets.
 - `vegetation/chunks.js` — spatial forest chunking and visibility selection.
 - `nature/wildlife.js` — stylized bird and dolphin prefabs.

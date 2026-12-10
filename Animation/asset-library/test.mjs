@@ -67,3 +67,5 @@ import './remaining-source-families-2.test.mjs';
 import './remaining-final-sweep.test.mjs';
 
 import './remaining-maritime-facilities.test.mjs';
+
+import './vehicles/motorboat.test.mjs';

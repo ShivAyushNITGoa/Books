@@ -2739,6 +2739,54 @@
         "explicit geometry/material disposal"
       ],
       "notes": "Extracts the model-scale basin, guide rails and traversing carriage. Building shell, screens, test model, campus paths and narrative camera are excluded."
+    },
+    {
+      "id": "vehicle.motorboat",
+      "name": "Compact low-poly motorboat",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/archipelago/watercraft.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "units": "caller-defined Three.js units",
+      "origin": "local bow +Z; waterline near Y=0",
+      "api": "vehicles/motorboat.js: createMotorboat(parent, options) -> {root,hull,motor,propeller,update(time),dispose}",
+      "validation": [
+        "configurable hull length and beam",
+        "finite absolute-time propeller animation",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Separates the generic cabin launch hull from Planet World mooring locations, island coordinates, boat selection, checkpoints and navigation."
+    },
+    {
+      "id": "architecture.field-waystation",
+      "name": "Modular field waystation landmarks",
+      "category": "architecture/landmarks",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/connected/waystation-render.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "units": "caller-defined Three.js units",
+      "origin": "local XZ ground plane; Y up",
+      "api": "architecture/waystation.js: createFieldWaystation(parent, options) -> {root,type,dispose}",
+      "validation": [
+        "four landmark families: tower, shelter, cairn, observatory",
+        "positive finite scale validation",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Extracts generic field landmark silhouettes and approach furniture. Source terrain sampler, map locations, waypoint IDs, generated canvas signage and world visibility logic are excluded."
     }
   ]
 }

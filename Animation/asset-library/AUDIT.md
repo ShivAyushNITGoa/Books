@@ -1,6 +1,6 @@
 # Branch-by-branch 3D asset audit
 
-Audited the repository's 17 branch refs and recursively enumerated their file trees. Findings below distinguish branches with substantial 3D source from branches primarily containing editorial/media/narration materials. Project names are grouped by the actual branch tree; a branch with a project folder is not automatically evidence that every file is reusable.
+Audited the repository's 19 branch refs (16 arena branches, main, demo/asset-library-40s and asset-library/3d-foundation) and recursively enumerated their file trees. Findings below distinguish branches with substantial 3D source from branches primarily containing editorial/media/narration materials. Project names are grouped by the actual branch tree; a branch with a project folder is not automatically evidence that every file is reusable.
 
 ## Main
 
@@ -440,3 +440,14 @@ The Bulbous Bow research-campus review identified two distinct reusable assembli
 - **Naval tow tank:** water basin, paired guide rails and traversing carriage; building shell, screens, test model, campus paths and narrative camera excluded.
 
 The source gantry crane is covered by the generic railway crane; wave-interference math is already in environment/sea-state.js; hull and container ship are separate existing assets. Catalog now contains 118 records (114 extracted, 4 reference-only). Browser visual QA and license clearance remain release gates.
+
+
+## All-branch closure pass (2026-12-10)
+
+A second complete tree inventory covered all 19 refs, including the asset-library branch and the demo branch, while explicitly excluding the Da Vinci Code request. The unique remaining portable 3D components found in Planet World were:
+- **Motorboat:** compact cabin launch with tapered hull, glazing, gunwales and propeller; extracted as vehicles/motorboat.js. Mooring coordinates, checkpoint state and sailing/navigation rules remain project-specific.
+- **Field waystation:** four generic landmark families (tower, shelter, cairn, observatory) with approach furniture; extracted as architecture/waystation.js. Map placement, terrain sampling, waypoint labels and visibility streaming remain project-specific.
+
+The all-branch overlap check confirmed that the other newly surfaced families are already represented: Quiet Power's outlined figure and office dressing; carrier electromagnetic catapult; Contrails' airliner, contrail/plume and phase-change components; Jacquard loom/textile props and mechanisms; Jet Thrust turbofan; Planet World buildings, settlement landmarks, jeep/buggy, birds, coast/harbour and seeded vegetation; plus VOC trade props and the previously catalogued Aral/Beringia/Blood Falls/Molasses/Lake Nyos/Black Box assets. Absence and Zeigarnik branches contain primarily 2D/editorial or story-specific compositions, not additional standalone reusable 3D prefabs after the graphic-figure extraction.
+
+This closes the remaining portable 3D-prefab candidates found in the 19-ref inventory. Story scenes, game progression, mission logic, authored location maps, animation schedules, VO, camera blocking and production renders remain outside the asset library. Browser visual QA, full Node test execution, consuming-scene integration and license clearance remain outstanding.
