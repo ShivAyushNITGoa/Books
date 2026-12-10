@@ -37,6 +37,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/bulbous-bow-hull.js` — continuous integrated bulbous-bow cargo hull geometry.
 - `space/satellite.js` — GNSS-style satellite bus, solar panels and articulated antenna dish.
 - `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
+- `infrastructure/electrical-grid.js` — lattice transmission pylon and cutaway distribution transformer prefabs.
 - `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
 - `planet/earth-textures.js` — explicit-path loader for the documented procedural Earth maps; no image files are bundled.
 - `planet/EARTH_ASSETS.md` — Earth atlas dimensions, Natural Earth attribution, procedural-art limits and source provenance.
@@ -85,6 +86,7 @@ import { makeHeavyHaul } from '../../asset-library/vehicles/heavy-haul.js';
 import { createSatellite } from '../../asset-library/space/satellite.js';
 import { hullGeometry as createBulbousHull } from '../../asset-library/vehicles/bulbous-bow-hull.js';
 import { yardDetail, transmissionDetail } from '../../asset-library/infrastructure/substation.js';
+import { createPowerPylon, createTransformer } from '../../asset-library/infrastructure/electrical-grid.js';
 import { createMegafauna, createKelp } from '../../asset-library/nature/megafauna.js';
 import { createParticleField, createPathParticles, createCampfire } from '../../asset-library/effects/particles.js';
 ```
