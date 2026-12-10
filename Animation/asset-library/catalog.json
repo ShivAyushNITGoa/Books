@@ -1444,6 +1444,31 @@
         "dispose lifecycle"
       ],
       "notes": "Generic riveted tank shell with independent curved steel panels, bolted seams and roof. Molasses-specific labels, leaks, episode timing and collapse sequence are not copied; collapse progress is caller-controlled."
+    },
+    {
+      "id": "props.office-domestic-dressing",
+      "name": "Mug, book stack, wall clock, framed artwork, potted flower and rug",
+      "category": "props/interiors",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/635bbdb1-books",
+        "path": "Animation/projects/quiet-power/location-details.js",
+        "commit": "1de4c87793ca30c83432027e05a5331b4df36083"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "each prop root at caller-provided position; +Y up",
+      "api": "props/office.js: createMug(), createBookStack(), createWallClock(), createFramedArtwork(), createPottedFlower(), createRug()",
+      "validation": [
+        "six office prop construction tests",
+        "clock update",
+        "texture-backed frame option",
+        "dispose lifecycle"
+      ],
+      "notes": "Extracts generic office/home dressing from the quiet-power 3D set; named office, meeting, studio, corridor, atrium, courtyard and home layouts are not included."
     }
   ]
 }
