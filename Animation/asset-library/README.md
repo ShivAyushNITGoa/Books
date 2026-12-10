@@ -23,6 +23,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `nature/wildlife.js` — stylized bird and dolphin prefabs.
 - `nature/megafauna.js` — mammoth, bison, horse, dire wolf, saber-tooth and kelp.
 - `nature/wetland.js` — caller-placed reed clusters and animated fish.
+- `nature/coral.js` — branching coral colonies and animated seagrass.
 - `props/machinery.js` — handwheel, pump, gear and woven basket.
 - `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
