@@ -1,0 +1,8 @@
+node_modules/
+dist/
+deliveries/
+frames/
+*.mp4
+*.png
+*.webm
+!docs/**/*.png
