@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "library": "Animation/asset-library",
+  "engine": {
+    "name": "Three.js",
+    "version": "r170",
+    "source": "Animation/engine/vendor/three.module.js",
+    "license": "MIT"
+  },
+  "assets": [
+    {
+      "id": "terrain.field.black-box-journey",
+      "name": "Deterministic geographic field",
+      "category": "environment/terrain",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/field.js",
+        "commit": "main"
+      },
+      "dependencies": [],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "metres",
+      "origin": "world XZ; Y=mean sea level",
+      "api": "terrain/field.js: createTerrainField(config), sampleHeight(x,z), sampleNormal(x,z), sampleBiome(x,z)",
+      "validation": [
+        "deterministic seed",
+        "finite height/normal",
+        "coast/river continuity"
+      ],
+      "notes": "First reusable extraction; source geography has project-specific bounds and named engineered pads, all made configurable."
+    },
+    {
+      "id": "terrain.mesh.black-box-journey",
+      "name": "Connected terrain mesh",
+      "category": "environment/terrain",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/terrain.js",
+        "commit": "main"
+      },
+      "dependencies": [
+        "terrain.field.black-box-journey",
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "metres",
+      "origin": "field bounds",
+      "api": "terrain/mesh.js: buildTerrain(scene,field,options)",
+      "validation": [
+        "indexed geometry",
+        "finite vertex attributes",
+        "continuous boundary"
+      ],
+      "notes": "Adapter-based extraction; biome colors and nonuniform axis sampling retained as configurable options."
+    },
+    {
+      "id": "vegetation.regional-forest",
+      "name": "Seeded regional multi-species vegetation",
+      "category": "nature/vegetation",
+      "status": "catalogued",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js"
+      },
+      "dependencies": [
+        "terrain field",
+        "infrastructure setback",
+        "camera clearance"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Decouple populationPlan/buildVegetation from choreography and road imports",
+      "notes": "7 species and spatial instancing; source contains camera/sightline exclusions tied to story choreography."
+    },
+    {
+      "id": "infrastructure.roads-bridge",
+      "name": "Road ribbons, bridge and traffic",
+      "category": "environment/infrastructure",
+      "status": "catalogued",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/infrastructure.js"
+      },
+      "dependencies": [
+        "terrain field",
+        "Three.js",
+        "project geometry helpers"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Extract route ribbon, road surface, bridge prefab and vehicle update separately",
+      "notes": "Road centreline is shared with vegetation setback and road height samples terrain."
+    },
+    {
+      "id": "water.ocean-river",
+      "name": "Ocean, river and water shader",
+      "category": "environment/water",
+      "status": "catalogued",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/water.js"
+      },
+      "dependencies": [
+        "terrain field",
+        "Three.js shader materials"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "buildWater(scene,field,options) -> update(time,camera,underwater)",
+      "notes": "Shader contains coast function duplicated from field; unify through shared field/config."
+    },
+    {
+      "id": "character.cartoon-ik",
+      "name": "Volumetric cartoon actor with analytic IK",
+      "category": "characters/rigs",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/cast/actor.js"
+      },
+      "dependencies": [
+        "project engine geometry",
+        "two-bone solver",
+        "actor motion state"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Separate rig geometry, configurable costume, IK solver and locomotion state",
+      "notes": "Shared implementation also appears in Beringia; compare exact blobs before choosing canonical."
+    },
+    {
+      "id": "vehicle.prehistoric-boat",
+      "name": "Small wooden boat with sail and oars",
+      "category": "vehicles/watercraft",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/boat.js"
+      },
+      "dependencies": [
+        "project engine geometry"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "boat(parent,{scale,materials,detail}) -> Group",
+      "notes": "Simple geometry builder, comparatively easy to decouple."
+    },
+    {
+      "id": "environment.glacial-ice",
+      "name": "Glacial wall, ice sheets and pressure ridges",
+      "category": "environment/biomes",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/ice-sheets.js"
+      },
+      "dependencies": [
+        "project engine geometry",
+        "snow/water helpers",
+        "actor/timeline"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Separate static ice environment from shot-state and actor update",
+      "notes": "Current scene composition is story/timeline-coupled."
+    },
+    {
+      "id": "vehicle.aircraft.fighter",
+      "name": "Generic unarmed naval fighter",
+      "category": "vehicles/aircraft",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/carrier-launch/world/fighter.js"
+      },
+      "dependencies": [
+        "local geometry helper"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "metres (source dimensions)",
+      "origin": "nose +X; ground wheel bottoms Y=0",
+      "api": "fighter(parent,{parked,materials,gear})",
+      "notes": "Source explicitly describes generic/unarmed aircraft; keep this constraint."
+    },
+    {
+      "id": "environment.carrier",
+      "name": "Aircraft carrier hull and flight deck",
+      "category": "vehicles/maritime",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/carrier-launch/world/carrier.js"
+      },
+      "dependencies": [
+        "local geometry helper"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "carrier(parent,{ski})",
+      "notes": "Flat and ski-jump deck variants; split hull/deck/fittings before extraction."
+    },
+    {
+      "id": "vehicle.airliner",
+      "name": "Stylized twin-engine airliner",
+      "category": "vehicles/aircraft",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/contrails/world/aircraft.js"
+      },
+      "dependencies": [
+        "cross-project batch helper",
+        "Three.js"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "aircraft(parent,{scale}) -> {root,update}",
+      "notes": "Current source imports geometry helper from Carrington Event; remove cross-project dependency."
+    },
+    {
+      "id": "environment.dam",
+      "name": "Dam, spillways and riprap",
+      "category": "architecture/infrastructure",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/dam.js"
+      },
+      "dependencies": [
+        "local geometry",
+        "water/flow particles",
+        "actor"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Separate static dam, gate mechanism and water-flow animation",
+      "notes": "Includes 1,600 instanced riprap stones; actor/timeline logic is not reusable as-is."
+    },
+    {
+      "id": "environment.irrigation",
+      "name": "Interconnected irrigation canals",
+      "category": "architecture/infrastructure",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/irrigation.js"
+      },
+      "dependencies": [
+        "local geometry",
+        "roundedRoute",
+        "flow particles",
+        "actor"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "canalNetwork(parent,{paths,widths,lining,water})",
+      "notes": "Connected channels, gate, handwheel, pipes and cotton field; decouple narration segment timing."
+    },
+    {
+      "id": "environment.railroad-world",
+      "name": "Railroad scenery and characters",
+      "category": "environments/transport",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/scenery.js"
+      },
+      "dependencies": [
+        "railroad-studio art/timeline"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Review characters.js, scenery.js, world.js as a themed kit",
+      "notes": "A themed production family rather than a generic library today."
+    },
+    {
+      "id": "planet.earth-orbit",
+      "name": "Planet-scale Earth/orbit scene",
+      "category": "environment/planetary",
+      "status": "catalogued",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/"
+      },
+      "dependencies": [
+        "earth textures and maps",
+        "Three.js"
+      ],
+      "license_status": "third-party texture provenance required",
+      "api": "Review project modules and per-texture provenance before extraction",
+      "notes": "Earth/map image sources must retain credits and licenses."
+    },
+    {
+      "id": "render.three-demo",
+      "name": "Three.js render benchmark harness",
+      "category": "tools/validation",
+      "status": "reference",
+      "source": {
+        "branch": "arena/38062073-books",
+        "path": "editing/three-demo/"
+      },
+      "dependencies": [
+        "browser renderer"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Use as future asset preview/performance harness reference",
+      "notes": "Not a reusable model itself."
+    }
+  ]
+}
