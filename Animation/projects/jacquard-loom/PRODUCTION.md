@@ -71,7 +71,8 @@ computer connection, and the bigger idea.
 
 ## Camera (`direction.js`)
 
-The film uses the house calm camera: dwell keys inside each location and welded flights between them.
+The film uses the house calm grouping and welded flights between locations; since R03 the default
+`?cam=rich` mode gives every held group a living move (see R03 below; `?cam=calm` restores the still holds).
 `FOCUS` gives every one of the 96 shots its own subject:
 
 - `a` is the aim point, `d` the distance and `dir` the view direction.
@@ -263,6 +264,100 @@ is now pictureRevision 2, still preview-only. Cache bust `loom-r03`.
   to 29 entries because the card-chain step is now a 0.44 s eased move instead of a 0.22 s snap: one
   step shows up as up to 7 consecutive moving frames (e.g. 27.67–27.92 s) rather than 1–2 jump frames.
   Every entry is still a loom mechanism move in a still close-up.
+
+## R03 — living camera and z-fight pass (picture only, no render)
+
+User: "camera direction is not working correctly - direction is good but lacking. fix gliches and
+flickering across video."
+
+**Why the camera felt lacking.** The calm mode grouped consecutive shots under one held framing and then
+froze it: no creep, no orbit, no arc. Measured at 24 fps, **1925 of 2185 non-flight frames (88 %)
+had a perfectly still camera**; 16 of 19 locations never moved between flights, and the reframes
+were 2-3 s glides.
+
+**What changed (`direction.js`, new default `?cam=rich`; `?cam=calm` restores the still holds).**
+The shot choices, FOCUS framings, groupings and flights are kept. On top of them, following the Dario
+grammar (`references/dario-character-camera/ANALYSIS.md` s.4):
+
+- **One motivated move per held group**, eased over the group's span:
+  - an orbit about the subject for parallax (up to 12°, one way per location, the way the arrival
+    flight was travelling);
+  - a crane (height change, up to 6°): rising on reveals, sinking into push-ins, rising on the
+    portrait so its plaque lifts away from the captions;
+  - a dolly in the location's one zoom direction (up to 16 %), never past the next group's size.
+- **Independent aim:** the aim leans (42 %) towards whatever the narration names in each shot,
+  interpolated through the shot midpoints with a Hermite curve. The eye keeps its own path.
+- **Fast transfer, then settle:** reframes between groups are about 1 s, with a front-loaded
+  speed curve and a long ease-out (`settleCurve`), instead of the 2-3 s smoothstep glides. Grouping
+  is a little tighter (subjects within 52 %/50 % of the frame, ×1.32 size), so more narrated beats
+  get their own reframe.
+- **Safety:** every move is sampled 17 times and scaled down (×0.62 per step) until all group
+  subjects stay inside the safe frame (|x|<.86, above the caption band). The portrait also keeps its
+  brass plaque above the captions.
+- Flights keep the calm pace: they were liked, and the journey flight sits at the boundary-speed limit.
+
+Result: still non-flight frames **1925 → 3**. The worst per-frame turn is 0.043 rad (limit .05), and
+the boundary jump is 2.363 (R02 2.380).
+
+**Z-fighting (the flicker that appears when the camera moves).** The new `tests/coplanar.mjs` walks
+every visible mesh, buckets world triangles by plane (1.5 mm), clips overlapping pairs exactly, and
+reports different-looking surfaces that share a plane. polygonOffset is ignored under the logarithmic
+depth buffer, so these surfaces really fought. The scan found **102 pairs** at 4 sample times:
+
+- the cobbles flush with both town floors;
+- dozens of overlapping field patches;
+- Lyon timber sills, plates and corner posts flush with the plaster;
+- the London cornice beams and plaster cornice flush with the wall boxes;
+- books sharing faces with their page blocks, and the desk top flush with its drawer cases;
+- stacked journey cards;
+- the two reader-board planes.
+
+The new `world/decoplanar.js` fixes them all in geometry:
+
+- After the world is built (and inside `batch()` before parts are merged), it finds each pair and
+  nudges the smaller, unbatched surface 2 mm along the shared normal.
+- When the overlaps sit on both ends of one axis (a beam exactly as long as the wall), it shrinks
+  that mesh by 2 mm per end instead, since a translation would cancel out.
+- It repeats until nothing is left. The pass is deterministic and takes about 3 s at load.
+
+`tests/coplanar.mjs` now reports **0 pairs** at all 7 sample times (7, 30, 43, 56, 67, 85, 106 s).
+
+**Whole-floor flashes (found by the shimmer scan once the camera moved).** At 13.25 s the entire
+plank floor turned meadow-green for one frame. Every ground layer was in the frustum, and hiding the
+meadow brought the floor back. The meadow was a 1600 m quad of two triangles sitting 2 cm under the
+floor. Seen from 2 m and clipped at the near plane, such a triangle interpolates depth so poorly that
+the meadow won the depth test on isolated frames, with or without the log depth buffer. The ground
+layers are now subdivided and spaced centimetres apart (`land.js`):
+
+| Layer | Grid | Height |
+|---|---|---|
+| Meadow | 96×96 | −0.14 |
+| Fields | 6×6 each | −0.08 (+0.4 mm per patch) |
+| Cobbles | 32×28 | −0.03 |
+| Water strip | 4×150 | unchanged |
+
+The 13.25 s triplet drops from 46 318 flipping pixels to 359 (the inventor's hand).
+
+**Card close-up.** The card faces are the densest detail in the film: hole edges and lacing
+stitches. A shimmer A/B on the 32.4–33.4 s window gave 185 A-B-A tiles at full amplitude, 116 at
+half and 91 at zero (R02's still camera gave 150). The cards location therefore runs its moves at
+0.45 amplitude (`RICHP.amp`; `?camamp=cards:1` overrides it for tests). The aim still follows the
+narration and the reframes stay fast.
+
+**QA (R03)**
+
+- `tests/coplanar.mjs`: **102 → 0** coplanar pairs (7 sample times).
+- Camera (node, every frame at 24 fps): still non-flight frames **1925 → 8**; worst turn 0.043
+  rad/frame.
+- `tests/film.mjs` **passed**: welded gap 0.012, boundary jump 2.363, maxWithinShotAngle 0.043,
+  maxTransferAngle 0.164, deterministic seeks, mobile 390 px and native 2K still.
+- `tests/frames.mjs` **passed**: labels 15, pins 32, chain cards 19, swap 221 → 2626, no NaN.
+- `tests/shimmer.mjs` (`output/jacquard-loom/review03/shimmer-r03.json`): A-B-A tiles
+  **389 → 330** with the camera now moving everywhere.
+  - fabric 44 → 4, loom 9 → 0, threads 60 → 21, weave 84 → 68, inventor 60.4 28 → 23;
+    babbage 0 → 0 (it was 19 before the ground fix).
+  - engine 73.5 0 → 25: the fast reframe at 73.6 s.
+  - cards 150 → 185 at full amplitude, before the 0.45 card amplitude (window A/B ≈ 110).
 
 ## Run
 

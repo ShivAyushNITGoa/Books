@@ -18,14 +18,17 @@ export function buildLand(scene){
  const sun=mesh(scene,new T.CircleGeometry(40,32),new T.MeshBasicMaterial({color:0xfff2d6,fog:false,transparent:true,opacity:.85,depthWrite:false}),[-500,420,900]);sun.lookAt(60,0,0);sun.renderOrder=-9;
  const S=new T.Group();scene.add(S);
  // ---- ground: meadow with darker patchwork fields, cobbled squares at the towns
- mesh(S,new T.PlaneGeometry(1600,1600),mat(0x8fa36a,.95,0),[60,-.02,0]).rotation.x=-Math.PI/2;
+ // R03: ground layers are subdivided and spaced centimetres apart. A 1600 m two-triangle
+ // quad seen from 2 m interpolates depth so badly near the camera that the meadow 2 cm below
+ // won the depth test over the workshop floor on single frames (whole-floor green flashes).
+ mesh(S,new T.PlaneGeometry(1600,1600,96,96),mat(0x8fa36a,.95,0),[60,-.14,0]).rotation.x=-Math.PI/2;
  const field=[mat(0x7f9a5c,.95,0),mat(0xa3a86a,.95,0),mat(0x6f8a50,.95,0),mat(0xb0a070,.95,0)];
  for(let i=0;i<70;i++){const x=-220+hash(i)*560,z=-260+hash(i+40)*240;if(z>-40&&x>-40&&x<170)continue;
-  const f=mesh(S,new T.PlaneGeometry(18+hash(i+3)*30,12+hash(i+5)*26),field[i%4],[x,-.01,z]);f.rotation.x=-Math.PI/2;f.rotation.z=(hash(i+9)-.5)*.5;}
+  const f=mesh(S,new T.PlaneGeometry(18+hash(i+3)*30,12+hash(i+5)*26,6,6),field[i%4],[x,-.08+i*.0004,z]);f.rotation.x=-Math.PI/2;f.rotation.z=(hash(i+9)-.5)*.5;}
  const cobble=mat(0x948470,.95,0);
- for(const[cx,cz]of[[0,0],[120,0]])mesh(S,new T.PlaneGeometry(64,56),cobble,[cx,0,cz+2]).rotation.x=-Math.PI/2;
+ for(const[cx,cz]of[[0,0],[120,0]])mesh(S,new T.PlaneGeometry(64,56,32,28),cobble,[cx,-.03,cz+2]).rotation.x=-Math.PI/2;
  // channel between the towns (water strip running north-south)
- const water=mesh(S,new T.PlaneGeometry(26,900),mat(0x6c97ad,.3,.15),[60,.01,0]);water.rotation.x=-Math.PI/2;
+ const water=mesh(S,new T.PlaneGeometry(26,900,4,150),mat(0x6c97ad,.3,.15),[60,.01,0]);water.rotation.x=-Math.PI/2;
  for(const s of[-1,1])box(S,mat(0xc8b48e,.95,0),[60+s*13.6,.05,0],[1.4,.12,900]);
  // distant hills (Lyon's Fourviere / Croix-Rousse to the west, low downs east)
  const hillM=[mat(0x7d9460,.95,0),mat(0x6f8657,.95,0),mat(0x8a9a68,.95,0)];

@@ -75,7 +75,7 @@ const PACE={sweep:.8,burstMin:.5,burstMax:1.0,burstSweep:.95,anticip:.2,burstLea
 // location every shot is ONE slow eased drift (zoom creep + orbit + a sine arc
 // bow), and neighbouring shots are blended over ~0.68 s (2 x half). Location
 // changes keep the collision-aware flights. ?cam=r06 restores the R06 bursts.
-const CAMQ=(typeof location!=='undefined'&&new URLSearchParams(location.search).get('cam'))||'calm',MODE=CAMQ==='r06'?'r06':'drift',CALM=CAMQ==='calm';
+const CAMQ=(typeof location!=='undefined'&&new URLSearchParams(location.search).get('cam'))||'rich',MODE=CAMQ==='r06'?'r06':'drift',RICH=CAMQ==='rich',CALM=CAMQ==='calm'||RICH;
 // R08 calm (default; ?cam=r07 = R07 drifts): slow-paced, the camera is still
 // inside a location. A shot re-uses the previous pose outright when its subject
 // already sits in a generous safe area at about the right size; otherwise the
@@ -86,7 +86,24 @@ const CAMQ=(typeof location!=='undefined'&&new URLSearchParams(location.search).
 // caption band below -20 %) or change size by more than x1.6; when a reframe is
 // needed it turns only as far as the wide dead zone requires, as a 2.2-3.2 s glide.
 const CALMP={zx:.75,zy:.65,zyLow:.2,sizeHold:Math.log(1.6),dz:{x:.5,y:.4},half:1.1,turnRate:.3,zoomRate:.4,maxHalf:1.6,stagger:.45};
+// R03 rich (default; ?cam=calm = the R08b-style still holds). User: "direction is
+// good but lacking". The calm grouping/framing is kept (it is what reads well), but
+// a held group is no longer frozen: following the Dario grammar (ANALYSIS s.4) every
+// group is ONE motivated move eased over its span -- an orbit for parallax, a crane
+// (height change) and a dolly in the location's zoom direction -- while the aim, set
+// independently of the eye, leans towards whatever the narration names at that
+// moment ("follow the idea"). Reframes between groups are fast transfers that settle
+// (front-loaded speed, long ease-out) instead of 2-3 s glides. Every move is checked
+// against the group's subjects and scaled down until they all stay readable.
+const RICHP={orbit:3,orbitMax:12,crane:1.6,craneMax:6,dolly:.05,dollyMax:.18,follow:.42,angHold:14,
+ // extra points a move must keep above the captions (the portrait's brass plaque)
+ keep:{portrait:[[119.6,1.74,-4.76]]},craneDir:{portrait:1},
+ // per-location amplitude (1 = full); ?camamp=cards:.5,weave:.8 overrides for A/B tests
+ amp:{cards:.45},safe:{x:.86,yUp:.84,yLow:-.3}};
+if(RICH&&typeof location!=='undefined'){const q=new URLSearchParams(location.search).get('camamp');if(q)for(const kv of q.split(',')){const[k,v]=kv.split(':');RICHP.amp[k]=+v;}}
+if(RICH)Object.assign(CALMP,{zx:.52,zy:.5,sizeHold:Math.log(1.32),half:.5,turnRate:.7,zoomRate:1.1,maxHalf:.9,stagger:.32});
 if(CALM)Object.assign(PACE,{cruise:18,minFly:1.0,maxFly:2.4,flightTurn:.2,maxStretch:3.0,turnPeak:5.2,minDwell:.5});
+// (flights keep the calm pace: the user liked them, and the journey flight is at the speed limit)
 const DRIFT={half:.34,arcSide:.05,arcUp:.02,arcAim:.07,arcFull:2.5,turnRate:.84,zoomRate:1.25,lead:.1,stagger:.3,maxHalf:1.1};
 if(CALM)Object.assign(DRIFT,{stagger:CALMP.stagger,half:CALMP.half,turnRate:CALMP.turnRate,zoomRate:CALMP.zoomRate,maxHalf:CALMP.maxHalf,arcSide:0,arcUp:0});
 function corners([mn,mx]){return[[mn[0],mn[1],mn[2]],[mx[0],mn[1],mn[2]],[mn[0],mx[1],mn[2]],[mx[0],mx[1],mn[2]],[mn[0],mn[1],mx[2]],[mx[0],mn[1],mx[2]],[mn[0],mx[1],mx[2]],[mx[0],mx[1],mx[2]]].map(a=>new T.Vector3(...a));}
@@ -405,7 +422,9 @@ function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,d
   // subject within x1.6 of its own framing size); reframe only between groups
   const fd=x=>len(sub(x.s.frame.eye,x.s.frame.aim)),fits=(a,n,d,G)=>{const eye=add(a,mul(n,d)),l=mul(n,-1),r=norm(cross(l,[0,1,0])),u=cross(r,l);
    return G.every(x=>{const sd=sub(x.s.frame.aim,eye),z=dot(sd,l);if(z<=0)return false;const fx=dot(sd,r)/z,fy=dot(sd,u)/z;
-    return Math.abs(fx)<CALMP.zx*tH&&fy<CALMP.zy*tV&&fy>-CALMP.zyLow*tV&&Math.abs(Math.log(len(sd)/fd(x)))<CALMP.sizeHold;});};
+    return Math.abs(fx)<CALMP.zx*tH&&fy<CALMP.zy*tV&&fy>-CALMP.zyLow*tV&&Math.abs(Math.log(len(sd)/fd(x)))<CALMP.sizeHold
+     // rich: a shot whose own FOCUS angle differs from the held view gets its own beat
+     &&(!RICH||dot(norm(sub(x.s.frame.eye,x.s.frame.aim)),n)>Math.cos(RICHP.angHold*Math.PI/180));});};
   // pd: the previous group's distance; the location's one zoom direction bounds d
   const solve=(G,pd)=>{const bd=d=>pd==null?d:dir<0?Math.min(d,pd):Math.max(d,pd);
    if(G.length===1){const x=G[0],a=[...x.s.frame.aim],n=norm(sub(x.s.frame.eye,x.s.frame.aim));return{a,n,d:bd(fd(x))};}
@@ -430,7 +449,21 @@ function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,d
    let r=null;for(let k=0,d=nd;k<40;k++,d=dir<0?d*1.03:d/1.03)if(fits(P.a,P.n,d,groups[g][0])){r=d;break;}
    if(r!=null)P.d=r;}
   for(let g=1;g<groups.length;g++){const pd=groups[g-1][1].d,P=groups[g][1];if(dir*(P.d-pd)<0)P.d=pd;}
-  for(const[G,P]of groups)G.forEach((x,k)=>{x.a=[...P.a];x.n0=x.n1=[...P.n];x.ld0=x.ld1=Math.log(Math.max(P.d,L.minD||0));x.arc=[0,0,0];if(k)x.held=1;});}
+  for(const[G,P]of groups)G.forEach((x,k)=>{x.a=[...P.a];x.n0=x.n1=[...P.n];x.ld0=x.ld1=Math.log(Math.max(P.d,L.minD||0));x.arc=[0,0,0];if(k)x.held=1;});
+  if(RICH)groups.forEach(([G,P],g)=>{const t0=G[0].t0,t1=G.at(-1).t1,Tg=Math.max(.05,t1-t0),d=Math.max(P.d,L.minD||0);
+   // dolly in the location's one zoom direction, never past the next group's size or the closest distance
+   let dl=Math.min(RICHP.dolly*Tg,RICHP.dollyMax);if(g+1<groups.length)dl=Math.min(dl,Math.max(0,dir*Math.log(groups[g+1][1].d/d)));
+   if(dir<0&&L.minD)dl=Math.min(dl,Math.max(0,Math.log(d/L.minD)));
+   // orbit one way (the arrival's way); crane rises on a reveal, sinks into a push-in
+   const am=RICHP.amp[run.scene]??1;dl*=am;
+   const th=am*(L.orbit===0?0:sg*Math.min(RICHP.orbit*Tg,RICHP.orbitMax))*Math.PI/180,ph=am*(RICHP.craneDir[run.scene]??(dir<0?-1:1))*Math.min(RICHP.crane*Tg,RICHP.craneMax)*Math.PI/180;
+   // the aim leans towards each shot's own subject at the middle of that shot
+   const c=mul(G.reduce((q,x)=>add(q,x.s.frame.aim),[0,0,0]),1/G.length),keys=G.length>1?G.map(x=>({t:(x.t0+x.t1)/2,v:sub(x.s.frame.aim,c)})):[];
+   const R={t0,t1,a:[...P.a],n:[...P.n],ld:Math.log(d),dir,keys,e0:g===0&&ri>0?1:0,e1:g===groups.length-1&&hasOut?1:0};
+   let k=1;for(let i=0;i<6;i++,k*=.62){Object.assign(R,{th:th*k,ph:ph*k,dl:dl*k,f:RICHP.follow*k});let ok=true;
+    for(let j=0;j<=16&&ok;j++){const P2=richPose(R,t0+Tg*j/16);ok=G.every(x=>safe(P2,x.s.frame.aim))&&(RICHP.keep[run.scene]||[]).every(q=>safe(P2,q,-.55,1.2));}
+    if(ok)break;if(i===5)Object.assign(R,{th:0,ph:0,dl:0,f:0});}
+   G.forEach(x=>x.R=R);});}
  // blend length at each cut: ATM 0.34 s half, stretched only for big re-aims/zooms
  for(let i=1;i<S.length;i++){const A=S[i-1],B=S[i],pa=driftPose(A,A.t1),pb=driftPose(B,B.t0);
   const th=Math.acos(clamp(dot(norm(sub(pa.aim,pa.eye)),norm(sub(pb.aim,pb.eye))),-1,1)),dl=Math.abs(Math.log(len(sub(pa.eye,pa.aim))/len(sub(pb.eye,pb.aim))));
@@ -451,11 +484,25 @@ function buildDrift(run,ri,tA,tB,tin,hasOut){const L=LIVE[run.scene]||LIVE.def,d
  const ks=[tA,...S.slice(1).map(x=>x.t0),run.dwellEnd],ep=1/240;
  run.keys=ks.map((t,j)=>{const P=dwell(run,t),Q=j===ks.length-1?dwell(run,t-ep):dwell(run,t+ep),sgn=j===ks.length-1?-1:1;
   return{t,eye:P.eye,aim:P.aim,te:mul(sub(Q.eye,P.eye),sgn/ep),ta:mul(sub(Q.aim,P.aim),sgn/ep)};});}
-function driftPose(x,t){const u=ease((t-x.t0)/(x.t1-x.t0),x.e0,x.e1),bow=Math.sin(Math.PI*u),off=mul(x.arc,bow),B=x.a;
- const n=slerpDir(x.n0,x.n1,u),ld=x.ld0+(x.ld1-x.ld0)*u;return{eye:add(add(B,mul(n,Math.exp(ld))),off),aim:add(B,mul(off,-DRIFT.arcAim)),B,n,ld,off};}
-function blendAt(p,q,x,out){const g=DRIFT.stagger,wa=smooth(out?(x-g)/(1-g):x/(1-g)),wl=smooth(out?x/(1-g):(x-g)/(1-g)),w=smooth(x);
- return{B:lerp(p.B,q.B,wa),n:slerpDir(p.n,q.n,wa),ld:p.ld+(q.ld-p.ld)*wl,off:lerp(p.off,q.off,w)};}
-const poseOf=p=>({eye:add(add(p.B,mul(p.n,Math.exp(p.ld))),p.off),aim:add(p.B,mul(p.off,-DRIFT.arcAim))});
+function driftPose(x,t){if(x.R)return richPose(x.R,t);const u=ease((t-x.t0)/(x.t1-x.t0),x.e0,x.e1),bow=Math.sin(Math.PI*u),off=mul(x.arc,bow),B=x.a;
+ const n=slerpDir(x.n0,x.n1,u),ld=x.ld0+(x.ld1-x.ld0)*u;return{eye:add(add(B,mul(n,Math.exp(ld))),off),aim:add(B,mul(off,-DRIFT.arcAim)),B,n,ld,off,ao:[0,0,0]};}
+// R03 rich group move: orbit th + crane ph about the held aim, dolly dl, aim offset ao
+function hermite(K,t){if(!K.length)return[0,0,0];if(t<=K[0].t)return[...K[0].v];if(t>=K.at(-1).t)return[...K.at(-1).v];
+ let i=0;while(i<K.length-2&&t>=K[i+1].t)i++;const a=K[i],b=K[i+1],dt=b.t-a.t,u=(t-a.t)/dt,u2=u*u,u3=u2*u;
+ const tg=j=>j<=0||j>=K.length-1?[0,0,0]:mul(sub(K[j+1].v,K[j-1].v),1/(K[j+1].t-K[j-1].t)),ma=tg(i),mb=tg(i+1);
+ return[0,1,2].map(q=>a.v[q]*(2*u3-3*u2+1)+ma[q]*dt*(u3-2*u2+u)+b.v[q]*(3*u2-2*u3)+mb[q]*dt*(u3-u2));}
+function richPose(R,t){const u=ease((t-R.t0)/(R.t1-R.t0),R.e0,R.e1),v=u-.5;let n=rotY(R.n,R.th*v);
+ const up=sub([0,1,0],mul(n,n[1])),ul=len(up);if(ul>1e-3){const w=mul(up,1/ul),ph=R.ph*v;n=norm(add(mul(n,Math.cos(ph)),mul(w,Math.sin(ph))));}
+ const ld=R.ld+R.dir*R.dl*u,ao=mul(hermite(R.keys,t),R.f),B=R.a,off=[0,0,0];
+ return{eye:add(B,mul(n,Math.exp(ld))),aim:add(B,ao),B,n,ld,off,ao};}
+// stricter than readable(): a subject inside the safe frame during a living move
+function safe(P,pt,yLow=RICHP.safe.yLow,xMax=RICHP.safe.x){const l=norm(sub(P.aim,P.eye)),r=norm(cross(l,[0,1,0])),u=cross(r,l),sd=sub(pt,P.eye),z=dot(sd,l);if(z<=0)return false;
+ const fx=dot(sd,r)/z/Math.tan(HFOV/2),fy=dot(sd,u)/z/Math.tan(21*Math.PI/180),S=RICHP.safe;return Math.abs(fx)<xMax&&fy<S.yUp&&fy>yLow;}
+// fast transfer, then settle: zero start/end speed, peak speed early, long ease-out
+const settleCurve=x=>smooth(1-(1-clamp(x))**2);
+function blendAt(p,q,x,out){const g=DRIFT.stagger,E=RICH?settleCurve:smooth,wa=E(out?(x-g)/(1-g):x/(1-g)),wl=E(out?x/(1-g):(x-g)/(1-g)),w=E(x);
+ return{B:lerp(p.B,q.B,wa),n:slerpDir(p.n,q.n,wa),ld:p.ld+(q.ld-p.ld)*wl,off:lerp(p.off,q.off,w),ao:lerp(p.ao||[0,0,0],q.ao||[0,0,0],wa)};}
+const poseOf=p=>({eye:add(add(p.B,mul(p.n,Math.exp(p.ld))),p.off),aim:add(add(p.B,mul(p.off,-DRIFT.arcAim)),p.ao||[0,0,0])});
 // is a subject readable from a pose: inside the frame and above the caption band
 function readable(P,pt){const l=norm(sub(P.aim,P.eye)),r=norm(cross(l,[0,1,0])),u=cross(r,l),sd=sub(pt,P.eye),z=dot(sd,l);if(z<=0)return false;
  const fx=dot(sd,r)/z/Math.tan(HFOV/2),fy=dot(sd,u)/z/Math.tan(21*Math.PI/180);return Math.abs(fx)<.92&&fy<.92&&fy>-.33;}
@@ -467,7 +514,7 @@ function driftAt(run,t){const S=run.drift;let p=driftPose(S[0],t);
   // staggered like an operator: on a pull-out the frame widens first and then
   // re-aims; on a push-in it re-aims first and then closes in (both subjects stay framed)
   p=blendAt(p,q,(t-(c-H))/(2*H),S[k].out);}
- return{eye:add(add(p.B,mul(p.n,Math.exp(p.ld))),p.off),aim:add(p.B,mul(p.off,-DRIFT.arcAim))};}
+ return poseOf(p);}
 function runs0(tr){return tr.depEye||[0,0,0];}
 export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs,holds:[]}:null;}
 export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].start)i++;return shots[i];}

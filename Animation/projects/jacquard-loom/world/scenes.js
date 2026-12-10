@@ -6,6 +6,7 @@
 // the study's east bay. All motion is a pure function of absolute time.
 import{T}from'./geometry.js';
 import{smooth}from'./timing.js';
+import{decoplanar}from'./decoplanar.js';
 import{buildLand}from'./land.js';
 import{buildLyon}from'./lyon.js';
 import{buildReader}from'./reader.js';
@@ -18,6 +19,8 @@ export function buildScenes(runs){
  const fill=new T.DirectionalLight(0xcfe0ee,.8);fill.position.set(40,12,-30);scene.add(fill);
  const G=new T.Group();scene.add(G);
  const land=buildLand(scene),lyon=buildLyon(G),reader=buildReader(G),london=buildLondon(G),journey=buildJourney(G),digital=buildDigital(G);
+ // R03: one world-wide anti z-fight pass after everything is built (batches stay put)
+ {const t0=performance.now();const left=decoplanar(scene);window.__decoplanar={ms:Math.round(performance.now()-t0),left:left.length};}
  // R02: smoothed per-scene weight (0.5 s smoothstep across each run boundary), so
  // scene-dependent highlights fade instead of switching in one frame
  let runsOf=null;const W=(t,shots)=>{if(!runsOf){runsOf=[];for(const s of shots){const l=runsOf.at(-1);if(l&&l.scene===s.scene)l.end=s.end;else runsOf.push({scene:s.scene,start:s.start,end:s.end});}}
