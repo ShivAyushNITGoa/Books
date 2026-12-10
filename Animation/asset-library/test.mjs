@@ -25,3 +25,4 @@ import './props/machinery.test.mjs';
 import './vehicles/fishing-boat.test.mjs';
 import './vehicles/bulbous-bow-cargo-ship.test.mjs';
 import './vehicles/steam-train.test.mjs';
+import './architecture/ancient.test.mjs';
