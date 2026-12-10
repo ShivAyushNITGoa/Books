@@ -34,6 +34,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `architecture/buildings.js` — parametric cottage, industrial, civic and warehouse shells plus ten design presets.
 - `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
 - `architecture/interiors.js` — reusable room shell, work table, shelf and framed-map prop.
+- `architecture/ancient.js` — classical temple/columns, pharaonic bust, amphora, date palm, ancient sailboat and wind-deformed cloth.
 - `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
 - `vehicles/merchant-sailboat.js` — merchant sailboat hull, deck, framed sails and rigging.
 - `vehicles/fishing-boat.js` — rusted or working fishing craft with cabin, rigging and net.
@@ -85,6 +86,7 @@ import { createCoastalHouse, createTimberPier, createLowPolyCar } from '../../as
 import { chunkVegetation, visibleVegetationChunks } from '../../asset-library/vegetation/chunks.js';
 import { createBird, createDolphin } from '../../asset-library/nature/wildlife.js';
 import { createBuilding, BUILDING_DESIGNS } from '../../asset-library/architecture/buildings.js';
+import { createAncientTemple, createClassicalColumn, createAmphora, createDatePalm } from '../../asset-library/architecture/ancient.js';
 import { createLandmark } from '../../asset-library/architecture/landmarks.js';
 import { createUtilityVehicle } from '../../asset-library/vehicles/utility.js';
 import { merchantShip } from '../../asset-library/vehicles/merchant-sailboat.js';
