@@ -36,6 +36,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `planet/earth-textures.js` — explicit-path loader for the documented procedural Earth maps; no image files are bundled.
 - `planet/EARTH_ASSETS.md` — Earth atlas dimensions, Natural Earth attribution, procedural-art limits and source provenance.
 - `infrastructure/ASSET_NOTES.md` — extraction boundary for spillway dam and irrigation canal subsets.
+- `compat/legacy/` — preserved second 3D asset pack from `arena/21f45312-books`, including primitives, material/shader helpers, cargo ship, anchor, traffic signal, storefront, researcher, tripod camera, hero ice, pool and static batching.
 - `planet/starfield.js` — deterministic spherical starfield.
 - `camera/keyframes.js` — shape-preserving keyframe interpolation, point-segment distance, orbit position and camera framing helpers.
 - `examples/landscape-preview.js` — integration example using terrain + vegetation + water.
@@ -66,6 +67,7 @@ import { createSpillwayDam } from '../../asset-library/infrastructure/dam.js';
 import { createGlobe, latLonToXYZ, xyzToLatLon } from '../../asset-library/planet/globe.js';
 import { createStarfield } from '../../asset-library/planet/starfield.js';
 import { loadEarthTextures } from '../../asset-library/planet/earth-textures.js';
+// Legacy compatibility exports are available from asset-library/compat/legacy/index.js.
 import { sampleKeys, fitSphereDistance, orbitPosition } from '../../asset-library/camera/keyframes.js';
 import { createCoastalHouse, createTimberPier, createLowPolyCar } from '../../asset-library/architecture/coastal-kit.js';
 import { chunkVegetation, visibleVegetationChunks } from '../../asset-library/vegetation/chunks.js';
@@ -87,7 +89,7 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield, camera keyframe/framing helpers, spatial forest chunks, wildlife prefabs, modular settlement buildings/landmarks, utility vehicles, prehistoric fauna and particle effects.
+**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield, camera keyframe/framing helpers, spatial forest chunks, wildlife prefabs, modular settlement buildings/landmarks, utility vehicles, prehistoric fauna, particle effects and the preserved legacy procedural asset pack.
 
 **Catalogued for later passes:** full vegetation understorey and advanced biome scatter presets; planet-world app-level atlas/editor, island settlement, quest/gameplay systems and any texture/map bundling pending source provenance review; shot-specific camera orientation and choreography remain production-owned. Generic globe/starfield, camera math, coast house/pier/car prefabs are extracted. Visual QA and edge-case validation remain.
 
