@@ -25,6 +25,8 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `nature/wildlife.js` — stylized bird and dolphin prefabs.
 - `nature/megafauna.js` — mammoth, bison, horse, dire wolf, saber-tooth and kelp.
 - `nature/wetland.js` — caller-placed reed clusters and animated fish.
+- `nature/pigeon.js` — articulated low-poly city pigeon with peck and wing-flap controls.
+- `nature/cattle.js` — low-poly cow and seeded grazing herd.
 - `nature/wetland-patch.js` — deterministic reed-bed patch with mudflat hummocks and shallow pools.
 - `nature/coral.js` — branching coral colonies and animated seagrass.
 - `nature/footprints.js` — procedural alternating human or megafauna tracks.
@@ -41,6 +43,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
 - `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
+- `infrastructure/degassing-pipes.js` — submerged risers, surface manifolds and animated bubble streams.
 - `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
 - `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
 - `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
@@ -50,6 +53,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `architecture/railway-structures.js` — through-truss railway bridge and gantry crane.
 - `architecture/coastal-kit.js` — reusable coastal house, timber pier and low-poly car prefabs.
 - `architecture/buildings.js` — parametric cottage, industrial, civic and warehouse shells plus ten design presets.
+- `architecture/round-hut.js` — circular dwelling with conical roof, door and windows.
 - `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
 - `architecture/interiors.js` — reusable room shell, work table, shelf and framed-map prop.
 - `architecture/residential-interior.js` — furnished residential room, kitchen, curtains, lamps and shelves.
