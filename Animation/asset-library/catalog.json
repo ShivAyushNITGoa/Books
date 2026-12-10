@@ -709,6 +709,75 @@
         "prefab construction/update/disposal test"
       ],
       "notes": "Standalone stylized animal geometry with caller-controlled placement and phase; source-specific island orbit paths, bird IDs, perch terrain and story animation removed."
+    },
+    {
+      "id": "architecture.modular-buildings",
+      "name": "Parametric low-poly building and ten house designs",
+      "category": "architecture/buildings",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/archipelago/buildings.js and erangel-homes.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "building root at local ground origin; +Y up; entrance faces +Z",
+      "api": "architecture/buildings.js: createBuilding(parent,{style,design,width,depth,height,...}); BUILDING_DESIGNS",
+      "validation": [
+        "dimension and style validation",
+        "ten preset list",
+        "construction/disposal smoke test"
+      ],
+      "notes": "Generic shell, optional windows/porch/interior and cottage/industrial/civic/warehouse profiles. Original collision/gameplay and fixed Erangel plots are not included."
+    },
+    {
+      "id": "architecture.settlement-landmarks",
+      "name": "Windmill, water tower, watchtower, solar array, container and shelter",
+      "category": "architecture/landmarks",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/archipelago/themed-sites.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at local ground origin; +Y up",
+      "api": "architecture/landmarks.js: createLandmark(parent,{type,scale,primaryColor,accentColor})",
+      "validation": [
+        "six landmark family construction/disposal smoke tests",
+        "browser silhouette review required"
+      ],
+      "notes": "Extracts common prop families from biome sites without source-specific terrain sampling, named locations, game objectives or collision."
+    },
+    {
+      "id": "vehicle.utility-jeep-buggy",
+      "name": "Utility jeep and coastal buggy",
+      "category": "vehicles/utility",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/archipelago/erangel-vehicles.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "vehicle root at ground; +Y up; forward +Z",
+      "api": "vehicles/utility.js: createUtilityVehicle(parent,{type:'jeep'|'buggy',bodyColor,glassColor,scale,roof})",
+      "validation": [
+        "jeep and buggy construction/disposal smoke tests"
+      ],
+      "notes": "Only vehicle prefab geometry and wheel animation hook; island terrain, spawn points, driving rules, collision and exit navigation remain outside."
     }
   ]
 }
