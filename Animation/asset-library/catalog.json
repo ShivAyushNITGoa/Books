@@ -1368,6 +1368,32 @@
         "browser structural silhouette review required"
       ],
       "notes": "Extracts railway truss and gantry construction details; no source canyon, construction-progress choreography, route, train or station composition."
+    },
+    {
+      "id": "space.solar-magnetosphere-aurora",
+      "name": "Procedural sun, dipole magnetosphere field lines and additive aurora curtains",
+      "category": "space/effects",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/astronomy.js and world/spatial.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "original project-authored shaders and geometry; confirm before external redistribution",
+      "units": "caller-defined planetary radius and world units",
+      "origin": "caller-owned parent origin; magnetosphere radius parameter sets field-line scale",
+      "api": "space/solar-effects.js: createSun(parent,options), createMagnetosphere(parent,options), createAuroraCurtains(parent,options)",
+      "validation": [
+        "sun animation and flare toggle",
+        "dipole field-line count and deformation",
+        "aurora shader time uniforms",
+        "dispose lifecycle",
+        "browser shader compilation and visual review required"
+      ],
+      "notes": "Extracts a procedural star, solar corona loops, analytic dipole field shell and additive aurora ribbons. Carrington orbital distances, geographic frame, signal paths and solar-event timeline are excluded."
     }
   ]
 }
