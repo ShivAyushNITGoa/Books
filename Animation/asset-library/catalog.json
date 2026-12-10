@@ -1129,6 +1129,32 @@
         "fish tail animation and disposal test"
       ],
       "notes": "Standalone wetland vegetation and fish; fixed Aral Sea wetland coordinates, ground textures, water, dust and scene composition excluded."
+    },
+    {
+      "id": "vehicle.bulbous-bow-cargo-ship",
+      "name": "Complete container vessel with integrated bulbous bow, bridge and propeller",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/bulbous-bow/assets/ship.js buildShip()",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "vehicles/bulbous-bow-hull.js"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "source ship units; default scale 0.22 for scene-sized preview",
+      "origin": "ship centerline at root origin; bow toward -Z",
+      "api": "vehicles/bulbous-bow-cargo-ship.js: createBulbousBowCargoShip(parent,{position,scale,bulb,miniature,name,containerRows,containerColumns})",
+      "validation": [
+        "hull/deck/container assembly smoke test",
+        "miniature and integrated bulb options",
+        "disposal test",
+        "browser silhouette and proportions review required"
+      ],
+      "notes": "Adds container stacks, shaped deck, aft bridge accommodation, rails, mast and stern propeller to the integrated hull. Story name, animation timeline and film camera are removed."
     }
   ]
 }
