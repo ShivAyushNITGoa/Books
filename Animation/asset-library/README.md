@@ -39,7 +39,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `props/laboratory.js` — microscope, sample jars, test-tube rack and specimen tray.
 - `industry/factory-line.js` — modular conveyor line, roller animation and pipe-rack factory floor.
 - `environment/contrail.js` and `environment/volume-compositor.js` — depth-aware volumetric aircraft contrails and their compositor.
-- `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
+- `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.\n- `effects/volumetric-plume.js` — configurable ray-marched smoke/plume volume with optional caller-supplied depth occlusion.\n- `environment/sea-state.js` — absolute-time vessel heave/pitch/roll and qualitative wave-interference helpers.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
 - `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.

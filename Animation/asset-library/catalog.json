@@ -2399,6 +2399,49 @@
         "four-bar reachability",
         "conveyor phase wrap"
       ]
+    },
+    {
+      "id": "effects.volumetric-plume",
+      "name": "Configurable ray-marched volumetric plume",
+      "category": "effects/atmosphere",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/contrails/world/smoke.js",
+        "commit": "9381b51f3abb155818ecf9398fd8b887411c0070"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "caller-owned optional opaque depth texture"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "effects/volumetric-plume.js: createVolumetricPlume(parent, options) -> {root, material, setDepthTexture, update, dispose}",
+      "validation": [
+        "bounds/density/step validation",
+        "pure smoke shader construction requires browser WebGL QA",
+        "depth occlusion is caller-supplied"
+      ],
+      "notes": "Genericized from the contrails smoke participating-medium shader; no project camera, timing or aircraft imports."
+    },
+    {
+      "id": "environment.sea-state",
+      "name": "Vessel sea response and qualitative wave interference",
+      "category": "environment/water",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/bulbous-bow/direction/motion.js and environment/waves.js",
+        "commit": "2ecef8924589d1a3de724f43518ee1206af5aac5"
+      },
+      "dependencies": [],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "environment/sea-state.js: vesselSeaMotion(time, options), waveInterference(phase, options), waveCondition(progress, options)",
+      "validation": [
+        "deterministic absolute-time output",
+        "finite input validation",
+        "qualitative-only wave model clearly marked"
+      ],
+      "notes": "Extracts generic vessel heave/pitch/roll and the dimensionless illustrative hull/bulb wave comparison; no fixed ship dimensions or film choreography."
     }
   ]
-}
+}\n

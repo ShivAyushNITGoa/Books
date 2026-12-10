@@ -59,4 +59,4 @@ import './vehicles/electromagnetic-catapult.test.mjs';
 import './props/field-camp.test.mjs';
 import './camera/framing.test.mjs';
 import './additional-systems.test.mjs';
-import './character-industry.test.mjs';
+import './character-industry.test.mjs';\nimport './remaining-assets.test.mjs';
