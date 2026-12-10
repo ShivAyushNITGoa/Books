@@ -778,6 +778,55 @@
         "jeep and buggy construction/disposal smoke tests"
       ],
       "notes": "Only vehicle prefab geometry and wheel animation hook; island terrain, spawn points, driving rules, collision and exit navigation remain outside."
+    },
+    {
+      "id": "nature.prehistoric-megafauna",
+      "name": "Mammoth, bison, horse, dire wolf and saber-tooth prefabs",
+      "category": "nature/wildlife",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/common.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at local ground; +Y up; facing +X",
+      "api": "nature/megafauna.js: createMegafauna(parent,{type,scale,furColor,accentColor}) and createKelp(parent,options)",
+      "validation": [
+        "five fauna types construction/update/disposal tests",
+        "kelp sway test",
+        "browser silhouette review required"
+      ],
+      "notes": "Stylized geometry and simple bob/limb motion only; Beringia actor, route, herd choreography, shot state and terrain are excluded."
+    },
+    {
+      "id": "effects.procedural-particles",
+      "name": "Seeded dust, snow, bubbles, path particles and campfire",
+      "category": "effects/particles",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/common.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic procedural code extraction from project-authored systems; confirm before external redistribution",
+      "units": "caller-defined world units and seconds",
+      "origin": "caller-owned parent local origin",
+      "api": "effects/particles.js: createParticleField(), createPathParticles(), createCampfire()",
+      "validation": [
+        "seed determinism",
+        "absolute-time update",
+        "path particle construction",
+        "campfire disposal"
+      ],
+      "notes": "Generalized particle field for dust/snow/bubbles, arbitrary 3D polyline particles and simple campfire. Source-specific storm intensity, shot visibility, fire timings and global water registry are omitted."
     }
   ]
 }
