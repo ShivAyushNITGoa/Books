@@ -111,3 +111,19 @@ Contains a technical-book audit and Three.js demo under `editing/three-demo/` pl
 ## Important limitation
 
 This audit is a structural and representative-source audit, not a claim that every source file on every branch has been individually executed. Branch trees were enumerated; representative high-value source modules were inspected. Exact blob/revision comparisons are required before selecting canonical variants where multiple snapshots contain the same project family.
+
+
+## Executable extractions added to this library branch
+
+The first follow-up extraction pass promotes four generic systems from the Black Box Journey family:
+
+- **Terrain field + mesh:** analytic height/normal/biome adapter and connected indexed mesh builder.
+- **Vegetation placement:** deterministic seeded population planner with biome density, per-species elevation filters, and caller-supplied exclusion callback.
+- **Vegetation instances:** Three.js InstancedMesh batching over caller-provided species geometry/materials, ground-height callback and per-asset origin offset.
+- **Water surfaces:** configurable animated ocean shader and arbitrary XZ-centreline river ribbon.
+
+The original forest source contains seven named species and a large regional population (14,821 trees in the documented reviewed build), but its placement also depends on story camera travel, focus lines, named sites, road distance, terrain functions and a local choreography module. The generic placement planner intentionally does **not** hard-code those production exclusions or tree meshes. The caller now supplies biome sampling and exclusions; this makes the same placement engine usable for a new forest, orchard, jungle or park.
+
+The original water shader encoded a project-specific coast function and river path. The extracted ocean instead accepts dimensions, wave height, palette, depth tint and underwater state; the river accepts a caller-owned centreline. Neither silently imports the Black Box Journey field.
+
+A combined integration example is available at `examples/landscape-preview.js`. Pure Node tests are exposed through `node --test asset-library/test.mjs` from the `Animation/` directory. Browser shader compilation and a rendered visual review remain a separate QA gate.
