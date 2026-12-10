@@ -37,7 +37,7 @@ export function createNavalFighter(parent,{scale=1,bodyColor=0xc7d3d5,accentColo
  const profile=[[-7,.28],[-5.5,.8],[-3,1.02],[2,1],[5,.62],[8,.02]].map(([x,r])=>new THREE.Vector2(r,x));
  const fuselage=mesh(root,new THREE.LatheGeometry(profile,28),paint,[0,2,0]);fuselage.rotation.z=-Math.PI/2;
  for(const side of [-1,1]){
-  const wing=panel(root,[[4,.5],[.5,2],[-2.7,6.6],[-4,6.3],[-3,2],[-6.5,.7]],.16,paint);wing.position.set(0,2.05,0);wing.scale.y=side;
+  const wing=panel(root,[[4,.5],[.5,2],[-2.7,6.6],[-4,6.3],[-3,2],[-6.5,.7]],.16,paint);wing.rotation.x=Math.PI/2;wing.position.set(0,2.05,0);wing.scale.y=side;
   const fin=panel(root,[[0,0],[-.5,2.8],[-2,3.1],[-1.8,0]],.12,accent);fin.position.set(-5.5,2.4,side*.8);fin.rotation.x=side*.2;
   const nacelle=mesh(root,new THREE.CylinderGeometry(.55,.7,3.8,20,1,true),metal,[-4.9,1.9,side*.8]);nacelle.rotation.z=Math.PI/2;
   mesh(root,new THREE.CircleGeometry(.4,20),dark,[-6.85,1.9,side*.8]).rotation.y=-Math.PI/2;
