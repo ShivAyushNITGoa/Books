@@ -2,7 +2,7 @@ import * as T from '../../engine/vendor/three.module.js';
 
 /** Soft ray-marched participating medium. The host owns optional opaque depth. */
 export function createVolumetricPlume(parent,{position=[0,0,0],bounds=[3,3.3,3],density=1,flowSpeed=.32,detailScale=1.9,baseColor=0x212e36,litColor=0xb0b8bb,steps=48}={}) {
-  if(!bounds.every(v=>Number.isFinite(v)&&v>0)||!(density>0&&steps>=8&&steps<=128)) throw Error('Invalid plume dimensions or sampling');
+  if(!Array.isArray(bounds)||bounds.length!==3||!bounds.every(v=>Number.isFinite(v)&&v>0)||!(density>0&&Number.isInteger(steps)&&steps>=8&&steps<=128)) throw Error('Invalid plume dimensions or sampling');
   const uniforms={
     opaqueDepth:{value:null},volumeResolution:{value:new T.Vector2(1,1)},clipToLocal:{value:new T.Matrix4()},useOpaqueDepth:{value:0},
     eye:{value:new T.Vector3()},clock:{value:0},bounds:{value:new T.Vector3(...bounds)},density:{value:density},
@@ -44,8 +44,8 @@ export function createVolumetricPlume(parent,{position=[0,0,0],bounds=[3,3.3,3],
   const root=new T.Mesh(geometry,material);root.position.fromArray(position);root.frustumCulled=false;root.renderOrder=2;parent.add(root);
   const inverse=new T.Matrix4();
   return {root,material,uniforms,
-    setDepthTexture(texture,width,height){uniforms.opaqueDepth.value=texture;uniforms.volumeResolution.value.set(width,height);uniforms.useOpaqueDepth.value=texture?1:0;},
-    update(camera,time){root.updateWorldMatrix(true,false);inverse.copy(root.matrixWorld).invert();uniforms.eye.value.copy(camera.position).applyMatrix4(inverse);uniforms.clock.value=time;
+    setDepthTexture(texture,width,height){if(texture&&!(width>0&&height>0))throw Error('Depth texture dimensions must be positive');uniforms.opaqueDepth.value=texture; if(texture)uniforms.volumeResolution.value.set(width,height);uniforms.useOpaqueDepth.value=texture?1:0;},
+    update(camera,time){camera.updateMatrixWorld(true);root.updateWorldMatrix(true,false);inverse.copy(root.matrixWorld).invert();uniforms.eye.value.copy(camera.position).applyMatrix4(inverse);uniforms.clock.value=time;
       uniforms.clipToLocal.value.copy(inverse).multiply(camera.matrixWorld).multiply(camera.projectionMatrixInverse);},
     dispose(){root.removeFromParent();geometry.dispose();material.dispose();}
   };
