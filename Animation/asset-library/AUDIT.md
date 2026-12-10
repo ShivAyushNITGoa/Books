@@ -431,3 +431,12 @@ A close review of the Contrails microphysics and science-props sources identifie
 The Aral room/table/shelf source is already represented by architecture/interiors.js; the pump, gear, handwheel and basket by props/machinery.js; the fishing net by vehicles/fishing-boat.js and architecture/market-stall.js; and the fish market by architecture/market-stall.js. Beringia fjord, cliff, frozen-earth, river-crossing and tundra-fog files are complete story-set compositions built from already extracted ice, water, wildlife, weather and terrain primitives, so they were not duplicated as new prefabs. The cockpit, engine-lab and Jacquard digital-exhibit sources are character/story or film-installation scenes, not independent assets.
 
 The catalog now contains 116 records (112 extracted and 4 reference-only). This closes the remaining reusable component candidates found in the inspected branch trees; it does not mean every story scene or gameplay system has been copied. Browser shader/visual QA and external license clearance remain separate release gates.
+
+
+## Ship-research facility extraction (2026-12-10)
+
+The Bulbous Bow research-campus review identified two distinct reusable assemblies not represented by existing harbor fittings, canal lock, railway crane or factory-line modules:
+- **Dry dock:** dimensioned excavation, retaining walls, hinged gate, access ladders, fenders and mooring bollards; source site position, labels, terminal cargo and bespoke camera staging excluded.
+- **Naval tow tank:** water basin, paired guide rails and traversing carriage; building shell, screens, test model, campus paths and narrative camera excluded.
+
+The source gantry crane is covered by the generic railway crane; wave-interference math is already in environment/sea-state.js; hull and container ship are separate existing assets. Catalog now contains 118 records (114 extracted, 4 reference-only). Browser visual QA and license clearance remain release gates.
