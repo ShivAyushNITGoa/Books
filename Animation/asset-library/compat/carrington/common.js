@@ -11,3 +11,5 @@ export function segment(parent,color,a,b,radius=.03){const p=new T.Vector3(...a)
 export function line(parent,points,color=0x344953,opacity=1){const g=new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(...p)));const m=new T.Line(g,new T.LineBasicMaterial({color,transparent:opacity<1,opacity}));parent.add(m);return m;}
 export function curve(parent,points,color=0x344953,radius=.025){const c=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));const m=new T.Mesh(new T.TubeGeometry(c,Math.max(12,points.length*8),radius,6,false),material(color));parent.add(m);return{mesh:m,curve:c};}
 export const batch=parent=>batchStaticMeshes(parent);
+
+export function wire(parent,a,b,color=0x344953,sag=.7,radius=.028){const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2-sag,(a[2]+b[2])/2];return curve(parent,[a,mid,b],color,radius);}
