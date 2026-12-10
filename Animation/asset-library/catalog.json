@@ -2360,6 +2360,45 @@
         "polyline interpolation",
         "tangent orientation"
       ]
+    },
+    {
+      "id": "characters.motion-locomotion",
+      "name": "Deterministic character route, gait and pose controllers",
+      "category": "animation/characters",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/cast/motion.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [],
+      "license_status": "generic utility extraction; verify source license before redistribution",
+      "api": "characters/motion.js",
+      "validation": [
+        "route monotonicity",
+        "stance/swing gait",
+        "pose interpolation",
+        "deterministic blink"
+      ]
+    },
+    {
+      "id": "industry.linkage-controllers",
+      "name": "Gear, crank-slider, four-bar and conveyor kinematics",
+      "category": "animation/industry",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/details/machinery.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [],
+      "license_status": "generic utility extraction; verify source license before redistribution",
+      "api": "industry/linkage-controllers.js",
+      "validation": [
+        "positive link lengths",
+        "four-bar reachability",
+        "conveyor phase wrap"
+      ]
     }
   ]
 }

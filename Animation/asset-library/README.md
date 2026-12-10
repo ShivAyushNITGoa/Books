@@ -199,3 +199,9 @@ The `demo/asset-library-40s` branch is an integration tour of existing library m
 - `water/flow-adapters.js` — polyline flow sampling and oriented followers.
 
 These first-pass modules are caller-configurable and omit story choreography. Browser visual QA, geometry lifecycle validation and consuming-scene integration remain outstanding.
+
+
+## Character and linkage controllers (2026-12-10)
+
+- `characters/motion.js` — deterministic route sampling, stance-preserving gait, generic action lookup, pose-key interpolation, rig application and blink envelope. Derived from the reusable mathematics in the Beringia actor-motion implementation; production actor geometry, named cast and fixed action schedule excluded.
+- `industry/linkage-controllers.js` — gear ratio, crank-slider and four-bar kinematics, conveyor phase and generic joint target application. Source production props and scene placement excluded.

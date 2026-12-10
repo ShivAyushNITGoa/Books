@@ -379,3 +379,8 @@ The Black Box Journey camera rig includes careful projected-clearance and bounds
 ## Residual component extraction pass (2026-12-10)
 
 Promoted independent components from the remaining industrial, Jacquard, aircraft, railway, Beringia, carrier, dam, harbor and camera families. The reusable kit contains pipe manifolds, gate actuator, pump skid, Jacquard reader/heddle frame, aircraft cabin/cockpit/ground-service kit, railway signal/trackside kit, tundra/ice/kelp props, carrier deck fittings, dam inspection access, harbor equipment and camera controllers. Added separate pure utility modules for vehicle articulation, machine sequencing, weather response and water-flow adapters. Existing pumps/gears/handwheels, conveyor line, canals, card chain, carrier hull, railway platform/structures, generic water and glacial assets were retained rather than duplicated. Whole production scenes, branded/story-specific layouts, camera traces and narration remain excluded. Browser visual QA and integration tests remain a release gate.
+
+
+## Character and industrial linkage extraction follow-up (2026-12-10)
+
+Reviewed the Beringia actor-motion source and Aral Sea machinery source. Added generic route/gait/pose/blink math and gear/crank-slider/four-bar/conveyor kinematics. Named character definitions, project routes, fixed action schedules, prop staging and story timing remain excluded. Alexandria's harbor is already represented by the reusable harbor kit plus ancient architecture and fish-market/ship assets; a second Alexandria-branded quay scene would duplicate existing library scope, so it was not added as a separate asset.
