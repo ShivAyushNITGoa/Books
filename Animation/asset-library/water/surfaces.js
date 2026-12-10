@@ -1,6 +1,6 @@
 /**
  * Reusable stylized ocean surface with animated waves, fresnel, shore foam,
- * depth color and optional underwater tint. No story-specific coastline.
+ * configurable shallow/deep tint and optional underwater tint. No story-specific coastline.
  */
 import * as THREE from '../../engine/vendor/three.module.js';
 const vertexShader=`
@@ -22,7 +22,7 @@ const vertexShader=`
 const fragmentShader=`
  uniform float time;
  uniform float underwater;
- uniform float depthScale;
+ uniform float depthMix;
  uniform vec3 eye;
  uniform vec3 shallowColor;
  uniform vec3 deepColor;
@@ -30,24 +30,23 @@ const fragmentShader=`
  varying vec3 vWorld;
  varying float vWave;
  void main(){
-  float depth=clamp((vWorld.y+depthScale)/max(1.,depthScale),0.,1.);
-  vec3 color=mix(shallowColor,deepColor,depth);
+  vec3 color=mix(shallowColor,deepColor,clamp(depthMix,0.,1.));
   vec3 viewDir=normalize(eye-vWorld);
   float fresnel=pow(1.-abs(viewDir.y),3.);
   color=mix(color,vec3(.72,.84,.82),fresnel*.55);
   float glint=pow(max(0.,sin(vWorld.x*.19+sin(vWorld.z*.13)*2.+time*.5)*vWave),12.);
   color+=glint*vec3(.35,.4,.32);
-  float shore=1.-smoothstep(0.,18.,abs(vWorld.y));
-  float foam=pow(max(0.,sin(vWorld.x*.06+vWorld.z*.04-time)),10.)*shore;
-  color=mix(color,foamColor,foam*.55);
+  float crest=pow(max(0.,vWave),5.);
+  float foam=pow(max(0.,sin(vWorld.x*.06+vWorld.z*.04-time)),10.)*crest;
+  color=mix(color,foamColor,foam*.22);
   color=mix(color,vec3(.17,.39,.43),underwater*.48);
   gl_FragColor=vec4(color,mix(.94,.52,underwater));
  }`;
 export function createOcean(parent,options={}){
- const cfg={width:6000,depth:6000,segments:80,waveHeight:.38,depthScale:320,
+ const cfg={width:6000,depth:6000,segments:80,waveHeight:.38,depthMix:.38,
   shallowColor:'#327f76',deepColor:'#10465b',foamColor:'#dce3c9',y:0,...options};
  const uniforms={time:{value:0},underwater:{value:0},eye:{value:new THREE.Vector3()},
-  waveHeight:{value:cfg.waveHeight},depthScale:{value:cfg.depthScale},
+  waveHeight:{value:cfg.waveHeight},depthMix:{value:cfg.depthMix},
   shallowColor:{value:new THREE.Color(cfg.shallowColor)},deepColor:{value:new THREE.Color(cfg.deepColor)},
   foamColor:{value:new THREE.Color(cfg.foamColor)}};
  const material=new THREE.ShaderMaterial({uniforms,vertexShader,fragmentShader,
