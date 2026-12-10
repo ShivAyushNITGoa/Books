@@ -1,6 +1,6 @@
 # Reusable 3D Asset Library
 
-A staged, reusable Three.js asset library established after auditing all 17 repository branches (main + 16 arena branches). It lives separately from film productions so reusable modules can evolve without changing locked deliverables.
+A staged, reusable Three.js asset library established after auditing all 19 repository refs (main + 16 arena branches + demo/asset-library-40s + asset-library/3d-foundation). It lives separately from film productions so reusable modules can evolve without changing locked deliverables.
 
 ## Library contents
 
