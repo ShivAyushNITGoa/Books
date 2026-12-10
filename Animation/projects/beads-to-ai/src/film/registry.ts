@@ -10,6 +10,7 @@ import { buildStudy, buildSea } from "./worldsMisc";
 import { World } from "./types";
 import { buildMech, buildIndustrial } from "./worldMech";
 import { buildLab, buildMacro } from "./worldsLab";
+import { buildHome, buildNet, buildAI } from "./worldsModern";
 
 export type WorldMap = Record<string, World>;
 
@@ -26,6 +27,9 @@ export function buildAll(): WorldMap {
     industrial: buildIndustrial(),
     lab: buildLab(),
     macro: buildMacro(),
+    home: buildHome(),
+    network: buildNet(),
+    ai: buildAI(),
   };
   return worlds;
 }

@@ -55,8 +55,24 @@ page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
-await page.goto(url, { waitUntil: "load", timeout: 120000 });
-await page.waitForFunction("!!window.animations", { timeout: 120000 });
+page.on("console", (m) => {
+  const t = m.text();
+  if (/error|Error|failed|Failed/.test(t)) console.log("  [console]", t.slice(0, 400));
+});
+page.on("pageerror", (e) => console.log("  [pageerror]", String(e).slice(0, 600)));
+page.on("crash", () => console.log("  [crash] page crashed"));
+await page.goto(url, { waitUntil: "load", timeout: 180000 });
+try {
+  await page.waitForFunction("!!window.animations", { timeout: parseInt(arg("boot", "240000"), 10) });
+} catch (e) {
+  console.log("BOOT FAILED — capturing state");
+  const info = await page.evaluate(() => ({ ready: !!window.animations, body: document.body.innerText.slice(0, 400) })).catch(() => ({}));
+  console.log(JSON.stringify(info));
+  await page.screenshot({ path: path.join(out, "boot_fail.png") }).catch(() => {});
+  console.log(errors.slice(0, 12).join("\n"));
+  await browser.close();
+  process.exit(1);
+}
 
 // pause the film for deterministic capture
 await page.evaluate(() => {

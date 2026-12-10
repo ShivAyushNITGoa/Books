@@ -1,0 +1,107 @@
+[
+ {
+  "at": 0.0,
+  "add": 10.0,
+  "why": "cold open \u2014 no narration, picture and score only"
+ },
+ {
+  "at": 3.59,
+  "add": 5.0,
+  "why": "the sea: establish the wreck site before it is described"
+ },
+ {
+  "at": 11.4,
+  "add": 7.0,
+  "why": "CH1 \u2014 the workshop and the mechanism before 'more than 2,000 years ago'"
+ },
+ {
+  "at": 41.16,
+  "add": 7.5,
+  "why": "CH2 \u2014 harbour crane over the town before the merchant"
+ },
+ {
+  "at": 64.33,
+  "add": 0.9,
+  "why": "the abacus finishes its add"
+ },
+ {
+  "at": 66.78,
+  "add": 0.9,
+  "why": "the abacus finishes its subtract"
+ },
+ {
+  "at": 126.75,
+  "add": 6.5,
+  "why": "CH3 \u2014 the 17th-century workshop before Napier"
+ },
+ {
+  "at": 207.83,
+  "add": 6.5,
+  "why": "CH4 \u2014 the Jacquard mill before the loom is named"
+ },
+ {
+  "at": 232.24,
+  "add": 5.0,
+  "why": "the loom changes pattern after 'a different task'"
+ },
+ {
+  "at": 288.62,
+  "add": 5.0,
+  "why": "the Difference Engine's carry completes after 'never built'"
+ },
+ {
+  "at": 321.07,
+  "add": 6.0,
+  "why": "CH5 \u2014 the tabulating room before the census"
+ },
+ {
+  "at": 373.77,
+  "add": 6.5,
+  "why": "CH6 \u2014 the relay laboratory before the 1930s"
+ },
+ {
+  "at": 428.06,
+  "add": 4.5,
+  "why": "the ENIAC plugboard is rewired after 'rewiring your entire living room'"
+ },
+ {
+  "at": 475.42,
+  "add": 6.0,
+  "why": "CH7 \u2014 the vacuum-tube macro before the tubes"
+ },
+ {
+  "at": 490.21,
+  "add": 4.0,
+  "why": "the transistor switches for the first time after 'then came the transistor'"
+ },
+ {
+  "at": 554.91,
+  "add": 6.0,
+  "why": "CH8 \u2014 the hobbyist's bench before the Altair"
+ },
+ {
+  "at": 604.19,
+  "add": 6.0,
+  "why": "CH9 \u2014 the computer room and the globe before ARPANET"
+ },
+ {
+  "at": 698.27,
+  "add": 6.0,
+  "why": "CH10 \u2014 the data hall before the idea of intelligent machines"
+ },
+ {
+  "at": 772.15,
+  "add": 4.5,
+  "why": "the network trains after 'a major milestone'"
+ },
+ {
+  "at": 817.39,
+  "add": 7.0,
+  "why": "CH11 \u2014 the recap ride before 'so let's return'"
+ },
+ {
+  "at": 885.28,
+  "add": 30.0,
+  "why": "coda \u2014 the film resolves from the machine back to the hand and the beads"
+ }
+]

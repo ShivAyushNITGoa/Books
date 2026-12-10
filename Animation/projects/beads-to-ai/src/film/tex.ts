@@ -153,7 +153,8 @@ export function texRock(color = 0x8a8478, seed = 7, rep: [number, number] = [1, 
     return finish(
       pixels(512, 512, (x, y) => {
         const n = fbm(x / 70, y / 70, seed, 6);
-        const c = Math.abs(fbm(x / 36, y / 90, seed + 3, 3) - 0.5) < 0.02 ? 0.5 : 1;
+        const vein = Math.abs(fbm(x / 36, y / 90, seed + 3, 3) - 0.5);
+        const c = vein < 0.008 ? 0.74 : vein < 0.024 ? 0.9 : 1;
         const k = (0.45 + n * 0.9) * c;
         return [r * k, g * k, b * k];
       }),

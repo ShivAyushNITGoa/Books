@@ -369,8 +369,8 @@ export function buildSea(): World {
     c.putImageData(im, 0, 0);
   }, false);
   nTex.wrapS = nTex.wrapT = THREE.RepeatWrapping;
-  nTex.repeat.set(120, 120);
-  const waterM = new THREE.MeshPhysicalMaterial({ color: 0x0f6f86, roughness: 0.08, metalness: 0.0, normalMap: nTex, normalScale: new THREE.Vector2(0.5, 0.5), transparent: true, opacity: 0.9, side: THREE.DoubleSide, clearcoat: 0.3 });
+  nTex.repeat.set(38, 38);
+  const waterM = new THREE.MeshPhysicalMaterial({ color: 0x0f6f86, roughness: 0.08, metalness: 0.0, normalMap: nTex, normalScale: new THREE.Vector2(0.9, 0.9), transparent: true, opacity: 1.0, side: THREE.DoubleSide, clearcoat: 0.3 });
   const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), waterM);
   water.rotation.x = -Math.PI / 2;
   scene.add(water);
@@ -411,31 +411,146 @@ export function buildSea(): World {
     tg.setAttribute("color", new THREE.BufferAttribute(col, 3));
     tg.computeVertexNormals();
   }
-  const terrain = new THREE.Mesh(tg, mat(0xffffff, { map: texRock(0xb6a87e, 41, [46, 38]), vertexColors: true, roughness: 1 }));
+  const terrain = new THREE.Mesh(tg, mat(0xffffff, { map: texRock(0x9e9478, 41, [5, 4]), vertexColors: true, roughness: 1 }));
   terrain.receiveShadow = true;
   scene.add(terrain);
 
   // sponge boat on the surface
   const boat = new THREE.Group();
-  const hull = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat(0xffffff, { map: texWood(0x7a5532, 2, [3, 1], 6), roughness: 0.8, side: THREE.DoubleSide }));
-  hull.scale.set(4.2, 1.5, 1.5);
-  hull.rotation.x = Math.PI;
-  hull.position.y = 0.55;
+  // hull from a boat-plan shape (pointed bow, rounded stern), tapered toward the keel
+  const plan = new THREE.Shape();
+  plan.moveTo(-4.0, 0);
+  plan.quadraticCurveTo(-3.2, 1.35, -1.2, 1.5);
+  plan.quadraticCurveTo(1.6, 1.55, 3.4, 0.9);
+  plan.quadraticCurveTo(4.6, 0.42, 5.0, 0);
+  plan.quadraticCurveTo(4.6, -0.42, 3.4, -0.9);
+  plan.quadraticCurveTo(1.6, -1.55, -1.2, -1.5);
+  plan.quadraticCurveTo(-3.2, -1.35, -4.0, 0);
+  const HULL_D = 1.2;
+  const hullGeo = new THREE.ExtrudeGeometry(plan, { depth: HULL_D, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelSegments: 3, curveSegments: 18 });
+  hullGeo.rotateX(-Math.PI / 2);
+  hullGeo.translate(0, -HULL_D, 0); // hang the extrusion below the sheer line
+  {
+    // taper the bottom to a keel and lift the bow
+    const p = hullGeo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i);
+      const x = p.getX(i);
+      const k = Math.max(0, Math.min(1, -y / HULL_D));
+      p.setX(i, x * (1 - k * 0.4));
+      p.setZ(i, p.getZ(i) * (1 - k * 0.34));
+      if (y > -0.06) p.setY(i, y + Math.max(0, x) * 0.05); // sheer rises toward the bow
+    }
+    hullGeo.computeVertexNormals();
+  }
+  const hull = new THREE.Mesh(hullGeo, mat(0xffffff, { map: texWood(0x6a4a2c, 2, [1, 1], 6), roughness: 0.82, side: THREE.DoubleSide }));
+  hull.position.y = 0.6;
+  hull.castShadow = hull.receiveShadow = true;
   boat.add(hull);
-  const deck = new THREE.Mesh(new THREE.PlaneGeometry(8.3, 2.9), mat(0x9b7a4c, { roughness: 0.9 }));
+  // gunwale strip, following the sheer line
+  {
+    const pts = plan.getPoints(72).map((p) => new THREE.Vector3(p.x * 0.99, Math.max(0, p.x) * 0.05, p.y * 0.99));
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.055, 6, true);
+    const gw = new THREE.Mesh(g, M.walnut());
+    gw.position.y = 0.6;
+    boat.add(gw);
+  }
+  const deck = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 2.35), mat(0x9b7a4c, { roughness: 0.9 }));
   deck.rotation.x = -Math.PI / 2;
-  deck.scale.set(1, 0.9, 1);
-  deck.position.y = 0.58;
+  deck.position.set(0.15, 0.57, 0);
   boat.add(deck);
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 6, 8), M.walnut());
-  mast.position.set(-0.8, 3.4, 0);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 4.6, 10), M.walnut());
+  mast.position.set(-0.8, 2.9, 0);
+  mast.castShadow = true;
   boat.add(mast);
-  const sail = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.2, 6, 4), mat(0xe8dcc0, { side: THREE.DoubleSide, roughness: 1 }));
-  sail.position.set(-0.8, 3.6, 0.18);
+  // a lateen yard, hauled up at an angle: the classic Aegean sponge boat rig
+  const yard = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 5.4, 8), M.walnut());
+  yard.position.set(0.38, 3.95, 0.1);
+  yard.rotation.z = -0.62;
+  yard.castShadow = true;
+  boat.add(yard);
+  // the sail: a curved sheet of canvas between yard and deck (not a flat card)
+  const sailShape = new THREE.Shape();
+  sailShape.moveTo(-3.4, 0);
+  sailShape.quadraticCurveTo(0.4, -0.9, 3.1, -0.1);
+  sailShape.lineTo(2.4, -4.1);
+  sailShape.quadraticCurveTo(-0.2, -4.7, -2.5, -4.0);
+  sailShape.lineTo(-3.4, 0);
+  const sailGeo = new THREE.ShapeGeometry(sailShape, 14);
+  {
+    // belly the canvas out of plane so it reads as cloth under wind
+    const p = sailGeo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i);
+      const bx = Math.max(0, 1 - Math.abs(x + 0.2) / 3.4);
+      const by = Math.max(0, 1 - Math.abs(y + 2) / 2.4);
+      p.setZ(i, bx * by * 1.35);
+    }
+    sailGeo.computeVertexNormals();
+  }
+  const sailTex = drawTex(256, 256, (c, w, h) => {
+    c.fillStyle = "#e6dcc4";
+    c.fillRect(0, 0, w, h);
+    const r = rng(7);
+    c.globalAlpha = 0.12;
+    for (let i = 0; i < 1200; i++) {
+      c.fillStyle = r() > 0.5 ? "#b8a888" : "#fff8e8";
+      c.fillRect(r() * w, r() * h, 3, 2);
+    }
+    c.globalAlpha = 0.35;
+    c.strokeStyle = "#a89878";
+    c.lineWidth = 1.5;
+    for (let i = 0; i < 10; i++) {
+      c.beginPath();
+      c.moveTo(0, (i * h) / 9);
+      c.lineTo(w, (i * h) / 9 + 6);
+      c.stroke();
+    }
+    // seams and a patch
+    c.globalAlpha = 0.5;
+    c.lineWidth = 2.5;
+    for (let i = 1; i < 5; i++) {
+      c.beginPath();
+      c.moveTo((i * w) / 5, 0);
+      c.lineTo((i * w) / 5 + 8, h);
+      c.stroke();
+    }
+    c.fillStyle = "#c9b798";
+    c.globalAlpha = 0.8;
+    c.fillRect(w * 0.55, h * 0.6, 46, 40);
+  });
+  const sail = new THREE.Mesh(sailGeo, mat(0xffffff, { map: sailTex, side: THREE.DoubleSide, roughness: 0.96 }));
+  sail.position.set(0.5, 3.9, 0.1);
+  sail.rotation.z = -0.62;
+  sail.scale.setScalar(0.82);
+  sail.rotation.x = 0.06;
+  sail.rotation.y = 0.1;
+  sail.castShadow = true;
   boat.add(sail);
+  // sheets and stays
+  const lineM = mat(0x6a5a44, { roughness: 0.9 });
+  const stay = (a: THREE.Vector3, b: THREE.Vector3, r = 0.014) => {
+    const d = a.distanceTo(b);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d, 4), lineM);
+    m.position.copy(a).add(b).multiplyScalar(0.5);
+    m.lookAt(b);
+    m.rotateX(Math.PI / 2);
+    boat.add(m);
+  };
+  stay(new THREE.Vector3(-0.8, 4.9, 0), new THREE.Vector3(3.6, 0.6, 0));
+  stay(new THREE.Vector3(-0.8, 4.9, 0), new THREE.Vector3(-3.2, 0.62, 0));
+  stay(new THREE.Vector3(3.0, 2.6, 0.1), new THREE.Vector3(3.6, 0.6, 0.1), 0.01);
+  stay(new THREE.Vector3(-2.4, 2.9, 0.1), new THREE.Vector3(-3.2, 0.62, 0.1), 0.01);
   const pump = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.6, 14), M.bronze(3, 0.2));
   pump.position.set(1.5, 0.9, 0.2);
   boat.add(pump);
+  // crates of sponges on the deck
+  for (let i = 0; i < 3; i++) {
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.45, 0.6), mat(0x8a6a44, { roughness: 0.95 }));
+    crate.position.set(-2.2 + i * 1.0, 0.76, -0.5 + (i % 2) * 0.3);
+    crate.rotation.y = i * 0.4;
+    boat.add(crate);
+  }
   const crew: ReturnType<typeof makePerson>[] = [];
   for (let i = 0; i < 3; i++) {
     const p = makePerson({ tunic: [0xe8dcc0, 0x7a8ca8, 0xb5754a][i], hair: 0x2a1c14, lod: 0, skin: 0xb9805a, hat: i === 1 ? "cap" : "none", beard: i === 0 });
@@ -444,13 +559,38 @@ export function buildSea(): World {
     boat.add(p.group);
     crew.push(p);
   }
-  for (const [bx, bz, br] of [[-46, -170, 0.4], [58, -140, 0.3], [-96, -210, 0.6]] as const) {
+  for (const [bx, bz, br] of [[-46, -170, 0.4], [58, -140, 0.3], [-96, -210, 0.6], [-150, -120, 0.9], [120, -190, 0.2]] as const) {
     const far = boat.clone(true);
-    far.position.set(bx, -0.2, bz);
+    far.position.set(bx, -0.45, bz);
     far.rotation.y = br;
     far.scale.setScalar(0.8);
     scene.add(far);
   }
+  // foam collar + wake so the hull reads as *in* the water
+  const foamTex = drawTex(128, 128, (c, w, h) => {
+    const im = c.createImageData(w, h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const d = Math.hypot(x / w - 0.5, y / h - 0.5) * 2;
+        const n = fbm(x / 9, y / 9, 3, 3);
+        const a = clamp((1 - d) * (0.35 + n * 0.9), 0, 1) ** 2;
+        im.data[i] = im.data[i + 1] = im.data[i + 2] = 255;
+        im.data[i + 3] = a * 255;
+      }
+    c.putImageData(im, 0, 0);
+  }, false);
+  const foamM = new THREE.MeshBasicMaterial({ map: foamTex, transparent: true, opacity: 0.55, depthWrite: false });
+  const collar = new THREE.Mesh(new THREE.PlaneGeometry(11, 5.4), foamM);
+  collar.rotation.x = -Math.PI / 2;
+  collar.position.y = 0.03;
+  boat.add(collar);
+  const wake = new THREE.Mesh(new THREE.PlaneGeometry(16, 4.6), foamM.clone());
+  wake.rotation.x = -Math.PI / 2;
+  wake.position.set(-9, 0.02, 0);
+  wake.material.opacity = 0.3;
+  boat.add(wake);
+
   boat.position.set(0.5, 0, -38);
   boat.rotation.y = 0.5;
   shadowAll(boat);
@@ -662,7 +802,7 @@ export function buildSea(): World {
         s.children.forEach((c) => (((c as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = 0.16 * (1 - depthK * 0.6)));
       });
       water.position.y = Math.sin(t * 0.8) * 0.04;
-      boat.position.y = Math.sin(t * 0.9) * 0.18;
+      boat.position.y = Math.sin(t * 0.9) * 0.07;
       boat.rotation.z = Math.sin(t * 0.7) * 0.03;
       crew.forEach((c, i) => {
         c.idle(t + i);
