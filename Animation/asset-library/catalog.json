@@ -1034,6 +1034,101 @@
         "cutaway core construction smoke test"
       ],
       "notes": "Generic transmission lattice and utility transformer hardware. Grid field effects, route lines, fixed substation layout, actor, labels and story state are excluded."
+    },
+    {
+      "id": "architecture.workshop-interiors",
+      "name": "Room shell, work table, shelf and framed map",
+      "category": "architecture/interiors",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/f575cde5-books",
+        "path": "Animation/projects/aral-sea/world/details/architecture.js",
+        "commit": "653206fdd3e351fd42a7bbf4c3fe1ea4567dd848"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "room centered at local origin; open facade faces -Z",
+      "api": "architecture/interiors.js: room(parent,{width,depth,height,color}), table(parent,x,z,options), shelf(parent,x,z), framedMap(parent,texture,position,width,height)",
+      "validation": [
+        "room shell and furniture construction smoke test",
+        "framed texture plane construction test"
+      ],
+      "notes": "Generic interior shell with real wall openings, ceiling, window framing, furniture and caller-textured framed map; source story room placement removed."
+    },
+    {
+      "id": "props.workshop-machinery",
+      "name": "Six-spoke handwheel, pump, gear and woven basket",
+      "category": "props/mechanical",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/f575cde5-books",
+        "path": "Animation/projects/aral-sea/world/details/machinery.js",
+        "commit": "653206fdd3e351fd42a7bbf4c3fe1ea4567dd848"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-provided root position",
+      "api": "props/machinery.js: handwheel(parent,position,radius), pump(parent,x,z), gear(parent,position,radius), basket(parent,position,radius)",
+      "validation": [
+        "four prop construction smoke test"
+      ],
+      "notes": "Reusable mechanical and workshop props separated from the Aral Sea lock, factory and irrigation scenes."
+    },
+    {
+      "id": "vehicle.fishing-boat",
+      "name": "Stranded or working fishing boat with cabin, net and deck fittings",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/f575cde5-books",
+        "path": "Animation/projects/aral-sea/world/boat.js",
+        "commit": "653206fdd3e351fd42a7bbf4c3fe1ea4567dd848"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js",
+        "deterministic seed helper"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "boat root at hull center; +Y up; bow faces -Z",
+      "api": "vehicles/fishing-boat.js: boat(parent,{rust,scale})",
+      "validation": [
+        "rusted/working variant construction test",
+        "continuous indexed hull source geometry"
+      ],
+      "notes": "Small fishing craft with continuous ring hull, cabin, mast, rigging, net, buoys, rudder and propeller. Story placement and water animation excluded."
+    },
+    {
+      "id": "nature.wetland-reeds-fish",
+      "name": "Animated reed clump and swimming fish prefabs",
+      "category": "nature/wetlands",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/f575cde5-books",
+        "path": "Animation/projects/aral-sea/world/common.js fish() and inserts/reed-bed.js",
+        "commit": "653206fdd3e351fd42a7bbf4c3fe1ea4567dd848"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root local origin; +Y up; fish forward +X",
+      "api": "nature/wetland.js: createReedCluster(parent,options), createFish(parent,options)",
+      "validation": [
+        "seeded reed count and sway test",
+        "fish tail animation and disposal test"
+      ],
+      "notes": "Standalone wetland vegetation and fish; fixed Aral Sea wetland coordinates, ground textures, water, dust and scene composition excluded."
     }
   ]
 }
