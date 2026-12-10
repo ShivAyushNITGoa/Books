@@ -1990,6 +1990,32 @@
         "dispose lifecycle"
       ],
       "notes": "A distinct seabird silhouette not covered by the existing generic bird and pigeon prefabs. Antarctic cloud/snow staging, labels and story placement remain excluded."
+    },
+    {
+      "id": "vehicles.electromagnetic-catapult",
+      "name": "Modular electromagnetic launch track and translating shuttle",
+      "category": "vehicles/carrier-systems",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/carrier-launch/world/catapult.js: launchSystem",
+        "commit": "92d4684452b8f5e178b80fa0791dd4b33aa7fb4f"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "illustrative mechanism extraction from original project-authored scene; not engineering data; confirm before external redistribution",
+      "units": "caller-defined world units; proportions illustrative",
+      "origin": "track center at supplied position; +X launch direction and +Y up",
+      "api": "vehicles/electromagnetic-catapult.js: createElectromagneticCatapult(parent,{position,length,width,segments,shuttleLength,energyUnits}) -> {shuttle,holdback,brake,update(time,{progress,powered,returning,hold,departed}),dispose}",
+      "validation": [
+        "configurable stator segment count",
+        "bounded shuttle progress",
+        "holdback and brake state",
+        "power-state emissive animation",
+        "dispose lifecycle"
+      ],
+      "notes": "Isolated launch-track subassembly only. Carrier hull/deck, fighter, launch choreography, power-flow diagram labels and the source film's exact dimensions/timing are excluded. Not a physical EMALS simulator."
     }
   ]
 }

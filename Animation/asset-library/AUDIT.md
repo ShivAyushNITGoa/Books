@@ -360,3 +360,8 @@ A final component-level review of the Jacquard-loom branch identified a reusable
 ## Additional extraction: Antarctic seabird prefab
 
 The Blood Falls production's `skua` prop is a distinct seabird silhouette rather than a duplicate of the existing generic bird or city pigeon. Extracted a caller-positioned low-poly skua with paired wing pivots, absolute-time bob and explicit disposal. Antarctic cloud/snow staging, labels, palette-wide stage materials and narrative placements remain project-owned.
+
+
+## Additional extraction: electromagnetic launch subassembly
+
+A component-level pass over the carrier-launch study isolated its electromagnetic launch track from the surrounding carrier, fighter, electrical-flow explainer and film choreography. The library module provides configurable stator segments, a translating shuttle/launch bar, holdback, brake and optional flywheel props. The source explicitly frames its dimensions and behavior as illustrative; the extraction is not an engineering model or EMALS performance simulator.
