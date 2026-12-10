@@ -2556,6 +2556,96 @@
         "explicit geometry/material disposal"
       ],
       "notes": "Separates generic runway surface/markings/lights from the source airfield, hangars, bird/missile staging and fixed terrain."
+    },
+    {
+      "id": "props.trade-goods",
+      "name": "Historical trade ledger, coins and cargo containers",
+      "category": "props/trade",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/voc-shares/world/props.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "props/trade-goods.js: createTradeLedger, createTradeCoin, createCargoCrate, createCargoBarrel",
+      "validation": [
+        "independent construction",
+        "caller positions and scales",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Separates generic bookkeeping and cargo props from VOC Shares scene presets, named ships and character staging."
+    },
+    {
+      "id": "props.smartphone",
+      "name": "Configurable smartphone prop with signal indicators",
+      "category": "props/electronics",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/carrington-event/world/phone.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "props/smartphone.js: createSmartphone(parent, options) -> {root, screen, setStatus, dispose}",
+      "validation": [
+        "signal range validation",
+        "GPS/data indicator updates",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Generic phone body and state indicators only; no story UI, location coordinates or device-specific navigation narrative."
+    },
+    {
+      "id": "props.effervescent-vessel",
+      "name": "Animated effervescent glass vessel demonstration prop",
+      "category": "props/science",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/lake-nyos/environment/props.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "props/effervescent-vessel.js: createEffervescentVessel(parent, options) -> {root, cap, bubbles, update, dispose}",
+      "validation": [
+        "dimension and bubble-count validation",
+        "seeded bubble placement",
+        "optional absolute-time cap release",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Genericized from the sealed fizzy-drink analogy; no Lake Nyos labels, CO2 hazard claims or film timecode."
+    },
+    {
+      "id": "space.storm-interaction",
+      "name": "Schematic bow-shock and solar-wind interaction effect",
+      "category": "effects/space",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/carrington-event/world/storm-detail.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "space/storm-interaction.js: createStormInteraction(parent, options) -> {root, update, dispose}",
+      "validation": [
+        "radius/axis/flow-count validation",
+        "absolute-time flow markers",
+        "bounded strength control",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Complements dipole field lines in solar-effects.js; schematic visual only, not magnetohydrodynamics."
     }
   ]
 }

@@ -409,3 +409,13 @@ New independent reusable modules:
 Other inspected source families were not copied because their reusable elements already exist in the library or their code is inseparable from production/gameplay: Jet Thrust airliner/turbofan overlaps vehicles/aircraft.js and vehicles/turbofan.js; Carrington magnetosphere/satellite/substation/heavy-haul overlaps space/solar-effects.js, space/satellite.js, infrastructure/substation.js and vehicles/heavy-haul.js; VOC crates/barrels/people/ship overlap existing prop, character and maritime modules; Blood Falls cloud/skua/field camp overlap current environment/nature/props assets; Bleed Hole airliner/cabin overlaps current aircraft/interior modules; Planet World docks, homes, boats, wildlife and utility vehicles overlap coastal, architecture, maritime, wildlife and vehicle kits. Story-specific stages, camera paths, named maps, quest logic and production timelines remain excluded.
 
 This pass raises the catalog to 110 records: 106 extracted modules/entries and 4 reference-only records. It is a source-tree extraction pass, not browser visual QA, integration approval or external license clearance.
+
+## Supplemental source-family closeout (2026-12-10)
+
+A final pass added the remaining distinct, portable components from VOC Shares, Carrington Event and Lake Nyos:
+- Trade ledger, coins, cargo crate and barrel are now independent props; named trade routes, ship scenes and actors remain excluded.
+- A configurable smartphone prop includes signal/GNSS/data indicators; Carrington-specific map UI and location state remain excluded.
+- An effervescent vessel prop has seeded bubbles and an optional cap-release animation; it does not encode Lake Nyos labels, CO2 hazard assumptions or production timecodes.
+- A schematic bow-shock / solar-wind interaction complements the existing dipole magnetosphere and aurora module; it is explicitly not an MHD model.
+
+The audited source families now have a reusable extraction or an explicit duplicate/story-coupled exclusion. This catalog remains a library of reusable modules, not a promise that every scene mesh or every game-system file is independently reusable.

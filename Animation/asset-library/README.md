@@ -214,3 +214,10 @@ These first-pass modules are caller-configurable and omit story choreography. Br
 - `infrastructure/runway.js` — configurable runway pavement, centreline/threshold markings and edge lights.
 
 These were separated from Planet World, Molasses Flood, Carrington Event, Lake Nyos and Pigeon Missile source projects. World coordinates, named locations, actors, mission systems, narration and film timing were not carried into the library.
+
+## Supplemental prop and space-effect extraction (2026-12-10)
+
+- `props/trade-goods.js` — reusable trade ledger, coins, cargo crates and barrels.
+- `props/smartphone.js` — generic phone body with configurable signal, GNSS and data indicators.
+- `props/effervescent-vessel.js` — animated glass/liquid demonstration vessel with bubbles and optional cap release.
+- `space/storm-interaction.js` — schematic bow shock, moving solar-wind markers and polar ovals; explicitly not an MHD simulation.
