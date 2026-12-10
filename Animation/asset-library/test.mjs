@@ -9,3 +9,5 @@ import './architecture/coastal-kit.test.mjs';
 import './nature/wildlife.test.mjs';
 import './architecture/buildings.test.mjs';
 import './architecture/landmarks.test.mjs';
+import './nature/megafauna.test.mjs';
+import './effects/particles.test.mjs';
