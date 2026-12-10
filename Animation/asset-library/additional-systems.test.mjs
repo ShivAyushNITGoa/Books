@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {wheelRotation,propellerRotation,steeringAngle} from './animation/vehicle-controllers.js';
 import {sampleSequence} from './industry/machine-sequencer.js';
 import {sampleWind,snowCoverage} from './environment/weather.js';
-import {dampingAlpha,sampleQuaternionKeys} from './camera/controllers.js';
+import {dampingAlpha,sampleQuaternionKeys} from './systems/residual-kit.js';
 import {sampleFlowPath} from './water/flow-adapters.js';
 test('vehicle articulation',()=>{assert.equal(wheelRotation(2,1),2);assert.equal(propellerRotation(1,60),Math.PI*2);assert.equal(steeringAngle(2),.55);});
 test('machine state sequencing',()=>{assert.equal(sampleSequence([[0,0],[2,1]],1),.5);assert.throws(()=>sampleSequence([[1,0],[0,1]],.5));});

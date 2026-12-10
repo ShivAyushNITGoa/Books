@@ -2085,7 +2085,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "infrastructure/flow-controls.js",
+      "api": "systems/residual-kit.js: createPipeAssembly(), createGateActuator(), createPumpSkid()",
       "validation": [
         "input validation",
         "update contract where applicable",
@@ -2133,7 +2133,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "vehicles/aircraft-systems.js",
+      "api": "systems/residual-kit.js: createCabinModule(), createCockpitConsole(), createAircraftServiceKit()",
       "validation": [
         "input validation",
         "update contract where applicable",
@@ -2157,7 +2157,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "architecture/railway-trackside.js",
+      "api": "systems/residual-kit.js: createRailSignal(), createTracksideKit()",
       "validation": [
         "input validation",
         "update contract where applicable",
@@ -2181,7 +2181,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "environment/beringia-kit.js",
+      "api": "systems/residual-kit.js: createTundraCover(), createIceBoulder(), createKelpGrove()",
       "validation": [
         "input validation",
         "update contract where applicable",
@@ -2205,7 +2205,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "vehicles/carrier-deck-kit.js",
+      "api": "systems/residual-kit.js: createCarrierDeckKit()",
       "validation": [
         "input validation",
         "update contract where applicable",
@@ -2229,7 +2229,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "infrastructure/dam-service-kit.js",
+      "api": "systems/residual-kit.js: createDamServicePlatform()",
       "validation": [
         "input validation",
         "update contract where applicable",
@@ -2253,7 +2253,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "architecture/harbor-kit.js",
+      "api": "systems/residual-kit.js: createHarborKit()",
       "validation": [
         "input validation",
         "update contract where applicable",
@@ -2277,7 +2277,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "camera/controllers.js",
+      "api": "systems/residual-kit.js: dampingAlpha(), updateLookAt(), createFollowCamera(), sampleQuaternionKeys()",
       "validation": [
         "input validation",
         "update contract where applicable",
