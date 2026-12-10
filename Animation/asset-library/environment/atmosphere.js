@@ -1,0 +1,12 @@
+import * as THREE from '../../engine/vendor/three.module.js';
+const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+/** Procedural horizon sky with drifting cloud field, hemisphere/sun/rim lights and underwater fog blend. */
+export function createAtmosphere(scene,{radius=7000,dayColor=0xbecfc7,seaColor=0x21575f,fogNear=600,fogFar=4300}={}){
+ const day=new THREE.Color(dayColor),sea=new THREE.Color(seaColor);scene.background=day.clone();scene.fog=new THREE.Fog(day,fogNear,fogFar);
+ const ambient=new THREE.HemisphereLight(0xf9edca,0x536d65,1.65),sun=new THREE.DirectionalLight(0xffdeb0,2.4),rim=new THREE.DirectionalLight(0xa6cfd0,.7);
+ sun.position.set(-500,750,350);rim.position.set(500,260,-600);scene.add(ambient,sun,rim);
+ const uniforms={time:{value:0}};
+ const sky=new THREE.Mesh(new THREE.SphereGeometry(radius,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms,vertexShader:`varying vec3 vDirection;void main(){vDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float time;varying vec3 vDirection;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}void main(){vec3 n=normalize(vDirection);float h=smoothstep(-.02,.85,n.y);vec3 c=mix(vec3(.77,.83,.75),vec3(.27,.55,.68),h);float sun=pow(max(0.,dot(n,normalize(vec3(-.5,.75,.35)))),190.);c+=sun*vec3(.8,.65,.37);vec2 p=n.xz/max(.12,n.y)*2.8+vec2(time*.001,0.);float cloud=noise(p)*.6+noise(p*2.1)*.27+noise(p*4.2)*.13;float coverage=smoothstep(.59,.76,cloud)*smoothstep(.03,.18,n.y);c=mix(c,vec3(.91,.90,.78),coverage*.82);gl_FragColor=vec4(c,1.);}`}));
+ sky.name='Reusable procedural sky dome';scene.add(sky);
+ return{sky,ambient,sun,rim,update(camera,time){const underwater=1-smooth(-1.2,.9,camera.position.y);ambient.intensity=1.65-underwater*.6;rim.intensity=.7+underwater*.25;scene.fog.color.copy(day).lerp(sea,underwater);scene.background.copy(scene.fog.color);scene.fog.near=fogNear*(1-underwater)+6*underwater;scene.fog.far=fogFar*(1-underwater)+120*underwater;sky.visible=underwater<.999;sky.position.copy(camera.position);uniforms.time.value=time;return underwater;},dispose(){sky.removeFromParent();sky.geometry.dispose();sky.material.dispose();scene.remove(ambient,sun,rim);}};
+}

@@ -1,0 +1,870 @@
+{
+  "version": "story-v1",
+  "id": "baggage-sort",
+  "title": "How Airports Sort Thousands of Suitcases",
+  "language": "en",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "cast": [
+    {
+      "id": "ground-crew",
+      "name": "Airport ground-crew guide",
+      "color": "#238b91",
+      "hat": "cap"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "A suitcase disappears behind a little rubber curtain at check-in. Minutes later, it has to find one exact aircraft among thousands of bags.",
+      "world": {
+        "kind": "town",
+        "sky": "#b7d9e0",
+        "ground": "#aab3ad",
+        "accent": "#e4b75f"
+      },
+      "camera": {
+        "target": [
+          0,
+          75,
+          0
+        ],
+        "zoom": 0.95,
+        "to": {
+          "target": [
+            -45,
+            55,
+            0
+          ],
+          "zoom": 1.35
+        }
+      },
+      "actors": [
+        {
+          "id": "ground-crew",
+          "position": [
+            -155,
+            0,
+            95
+          ],
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "id": "checkin-counter",
+          "shape": "table",
+          "position": [
+            -40,
+            0,
+            -20
+          ],
+          "size": [
+            380,
+            70,
+            120
+          ],
+          "color": "#e4e0d5"
+        },
+        {
+          "id": "checkin-screen",
+          "shape": "console",
+          "position": [
+            -45,
+            70,
+            -70
+          ],
+          "size": [
+            95,
+            95,
+            35
+          ],
+          "color": "#243f52"
+        },
+        {
+          "id": "traveller-bag",
+          "shape": "box",
+          "position": [
+            105,
+            8,
+            55
+          ],
+          "size": [
+            95,
+            90,
+            45
+          ],
+          "color": "#d47b45"
+        },
+        {
+          "id": "tag",
+          "shape": "sign",
+          "position": [
+            145,
+            105,
+            48
+          ],
+          "size": [
+            65,
+            34,
+            5
+          ],
+          "color": "#f5df9b",
+          "label": "BAG TAG"
+        }
+      ]
+    },
+    {
+      "id": "tag-and-scan",
+      "narration": "First, a tag links the bag to your flight. A barcode or radio-frequency tag gives the system an identity it can read as the suitcase moves.",
+      "world": {
+        "kind": "workshop",
+        "sky": "#a9c8d1",
+        "ground": "#77858b",
+        "accent": "#55a8ad"
+      },
+      "camera": {
+        "target": [
+          25,
+          55,
+          0
+        ],
+        "zoom": 1.55,
+        "to": {
+          "target": [
+            65,
+            50,
+            0
+          ],
+          "zoom": 1.95
+        }
+      },
+      "actors": [
+        {
+          "id": "ground-crew",
+          "position": [
+            -190,
+            0,
+            100
+          ],
+          "action": "work"
+        }
+      ],
+      "props": [
+        {
+          "id": "belt",
+          "shape": "box",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            680,
+            28,
+            120
+          ],
+          "color": "#263b43"
+        },
+        {
+          "id": "roller-a",
+          "shape": "cylinder",
+          "position": [
+            -245,
+            0,
+            65
+          ],
+          "size": [
+            28,
+            42,
+            28
+          ],
+          "color": "#9caeb1"
+        },
+        {
+          "id": "roller-b",
+          "shape": "cylinder",
+          "position": [
+            -160,
+            0,
+            65
+          ],
+          "size": [
+            28,
+            42,
+            28
+          ],
+          "color": "#9caeb1"
+        },
+        {
+          "id": "roller-c",
+          "shape": "cylinder",
+          "position": [
+            -75,
+            0,
+            65
+          ],
+          "size": [
+            28,
+            42,
+            28
+          ],
+          "color": "#9caeb1"
+        },
+        {
+          "id": "roller-d",
+          "shape": "cylinder",
+          "position": [
+            10,
+            0,
+            65
+          ],
+          "size": [
+            28,
+            42,
+            28
+          ],
+          "color": "#9caeb1"
+        },
+        {
+          "id": "suitcase",
+          "shape": "box",
+          "position": [
+            -60,
+            38,
+            5
+          ],
+          "size": [
+            90,
+            90,
+            52
+          ],
+          "color": "#d47b45",
+          "to": [
+            165,
+            38,
+            5
+          ]
+        },
+        {
+          "id": "scanner",
+          "shape": "console",
+          "position": [
+            90,
+            0,
+            -65
+          ],
+          "size": [
+            100,
+            145,
+            55
+          ],
+          "color": "#3c6973"
+        },
+        {
+          "id": "scan-label",
+          "shape": "sign",
+          "position": [
+            90,
+            155,
+            -65
+          ],
+          "size": [
+            130,
+            38,
+            5
+          ],
+          "color": "#f2d58e",
+          "label": "SCAN"
+        }
+      ]
+    },
+    {
+      "id": "sorter",
+      "narration": "Inside the sorting hall, belts and fast switches route each suitcase through a maze. Sensors read its tag, then divert it onto the correct path.",
+      "world": {
+        "kind": "workshop",
+        "sky": "#879da6",
+        "ground": "#64747a",
+        "accent": "#d5a64c"
+      },
+      "camera": {
+        "target": [
+          0,
+          70,
+          0
+        ],
+        "zoom": 0.9,
+        "to": {
+          "target": [
+            100,
+            45,
+            -20
+          ],
+          "zoom": 1.15
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "main-belt",
+          "shape": "box",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            820,
+            25,
+            115
+          ],
+          "color": "#273b42"
+        },
+        {
+          "id": "branch-belt-left",
+          "shape": "box",
+          "position": [
+            -150,
+            0,
+            -125
+          ],
+          "size": [
+            370,
+            22,
+            72
+          ],
+          "color": "#38565d",
+          "to": [
+            -260,
+            0,
+            -125
+          ]
+        },
+        {
+          "id": "branch-belt-right",
+          "shape": "box",
+          "position": [
+            150,
+            0,
+            125
+          ],
+          "size": [
+            370,
+            22,
+            72
+          ],
+          "color": "#38565d",
+          "to": [
+            260,
+            0,
+            125
+          ]
+        },
+        {
+          "id": "bag-one",
+          "shape": "box",
+          "position": [
+            -255,
+            38,
+            0
+          ],
+          "size": [
+            78,
+            80,
+            45
+          ],
+          "color": "#d47b45",
+          "to": [
+            -55,
+            38,
+            0
+          ]
+        },
+        {
+          "id": "bag-two",
+          "shape": "box",
+          "position": [
+            -35,
+            38,
+            0
+          ],
+          "size": [
+            78,
+            80,
+            45
+          ],
+          "color": "#557c9a",
+          "to": [
+            190,
+            38,
+            100
+          ]
+        },
+        {
+          "id": "diverter",
+          "shape": "console",
+          "position": [
+            25,
+            0,
+            -80
+          ],
+          "size": [
+            85,
+            105,
+            65
+          ],
+          "color": "#d5a64c"
+        },
+        {
+          "id": "sensor",
+          "shape": "lamp",
+          "position": [
+            -20,
+            0,
+            -100
+          ],
+          "size": [
+            45,
+            95,
+            45
+          ],
+          "color": "#6dd7c4"
+        },
+        {
+          "id": "route-a",
+          "shape": "sign",
+          "position": [
+            -270,
+            90,
+            -155
+          ],
+          "size": [
+            130,
+            45,
+            5
+          ],
+          "color": "#f4df9c",
+          "label": "FLIGHT A"
+        },
+        {
+          "id": "route-b",
+          "shape": "sign",
+          "position": [
+            250,
+            90,
+            160
+          ],
+          "size": [
+            130,
+            45,
+            5
+          ],
+          "color": "#f4df9c",
+          "label": "FLIGHT B"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "narration": "Some bags are pulled aside for extra security checks. A clear scan lets them rejoin the flow; a problem sends them to a person for inspection.",
+      "world": {
+        "kind": "workshop",
+        "sky": "#b5cbd0",
+        "ground": "#7e8988",
+        "accent": "#d6b46a"
+      },
+      "camera": {
+        "target": [
+          0,
+          65,
+          0
+        ],
+        "zoom": 1.2,
+        "to": {
+          "target": [
+            45,
+            55,
+            -15
+          ],
+          "zoom": 1.65
+        }
+      },
+      "actors": [
+        {
+          "id": "ground-crew",
+          "position": [
+            155,
+            0,
+            95
+          ],
+          "action": "work"
+        }
+      ],
+      "props": [
+        {
+          "id": "inspection-belt",
+          "shape": "box",
+          "position": [
+            -40,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            25,
+            100
+          ],
+          "color": "#2b4149"
+        },
+        {
+          "id": "scanner-tunnel",
+          "shape": "box",
+          "position": [
+            -15,
+            75,
+            -30
+          ],
+          "size": [
+            175,
+            150,
+            120
+          ],
+          "color": "#4c6d75"
+        },
+        {
+          "id": "inspection-bag",
+          "shape": "box",
+          "position": [
+            -105,
+            38,
+            0
+          ],
+          "size": [
+            88,
+            86,
+            52
+          ],
+          "color": "#557c9a",
+          "to": [
+            130,
+            38,
+            0
+          ]
+        },
+        {
+          "id": "monitor",
+          "shape": "console",
+          "position": [
+            175,
+            0,
+            -95
+          ],
+          "size": [
+            95,
+            125,
+            45
+          ],
+          "color": "#263f50"
+        },
+        {
+          "id": "hold-sign",
+          "shape": "sign",
+          "position": [
+            185,
+            150,
+            -95
+          ],
+          "size": [
+            140,
+            38,
+            5
+          ],
+          "color": "#f1d58f",
+          "label": "CHECK"
+        }
+      ]
+    },
+    {
+      "id": "makeup",
+      "narration": "Once cleared, bags are grouped by destination and loaded into carts or containers. Each group is matched to the flight's loading plan.",
+      "world": {
+        "kind": "town",
+        "sky": "#9bbbc5",
+        "ground": "#a5aaa4",
+        "accent": "#d7aa55"
+      },
+      "camera": {
+        "target": [
+          0,
+          65,
+          0
+        ],
+        "zoom": 1,
+        "to": {
+          "target": [
+            90,
+            55,
+            20
+          ],
+          "zoom": 1.25
+        }
+      },
+      "actors": [
+        {
+          "id": "ground-crew",
+          "position": [
+            -190,
+            0,
+            100
+          ],
+          "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "shape": "box",
+          "position": [
+            80,
+            0,
+            0
+          ],
+          "size": [
+            330,
+            120,
+            170
+          ],
+          "color": "#71848a"
+        },
+        {
+          "id": "cart-rim",
+          "shape": "box",
+          "position": [
+            80,
+            112,
+            0
+          ],
+          "size": [
+            350,
+            12,
+            190
+          ],
+          "color": "#d5d9d6"
+        },
+        {
+          "id": "bag-a",
+          "shape": "box",
+          "position": [
+            -10,
+            125,
+            0
+          ],
+          "size": [
+            80,
+            82,
+            48
+          ],
+          "color": "#d47b45",
+          "to": [
+            50,
+            125,
+            0
+          ]
+        },
+        {
+          "id": "bag-b",
+          "shape": "box",
+          "position": [
+            80,
+            125,
+            0
+          ],
+          "size": [
+            80,
+            82,
+            48
+          ],
+          "color": "#557c9a",
+          "to": [
+            130,
+            125,
+            0
+          ]
+        },
+        {
+          "id": "bag-c",
+          "shape": "box",
+          "position": [
+            170,
+            125,
+            0
+          ],
+          "size": [
+            80,
+            82,
+            48
+          ],
+          "color": "#8b6b9b",
+          "to": [
+            210,
+            125,
+            0
+          ]
+        },
+        {
+          "id": "flight-board",
+          "shape": "sign",
+          "position": [
+            -160,
+            145,
+            -90
+          ],
+          "size": [
+            250,
+            105,
+            5
+          ],
+          "color": "#253e4d",
+          "label": "FLIGHT 218"
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "narration": "At the aircraft, the bags are loaded for the right flight. At the other end, they travel back through a similar system to the carousel. One tag, many machines, one carefully routed journey.",
+      "world": {
+        "kind": "town",
+        "sky": "#e2b982",
+        "ground": "#89938e",
+        "accent": "#f0cf8a"
+      },
+      "camera": {
+        "target": [
+          0,
+          70,
+          0
+        ],
+        "zoom": 0.9,
+        "to": {
+          "target": [
+            -25,
+            90,
+            0
+          ],
+          "zoom": 0.82
+        }
+      },
+      "actors": [
+        {
+          "id": "ground-crew",
+          "position": [
+            -200,
+            0,
+            105
+          ],
+          "action": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "id": "aircraft-body",
+          "shape": "box",
+          "position": [
+            60,
+            80,
+            -65
+          ],
+          "size": [
+            480,
+            125,
+            145
+          ],
+          "color": "#e5e9e5"
+        },
+        {
+          "id": "aircraft-wing",
+          "shape": "box",
+          "position": [
+            30,
+            70,
+            30
+          ],
+          "size": [
+            310,
+            20,
+            250
+          ],
+          "color": "#9daeb4"
+        },
+        {
+          "id": "loader",
+          "shape": "box",
+          "position": [
+            -160,
+            0,
+            20
+          ],
+          "size": [
+            170,
+            115,
+            100
+          ],
+          "color": "#d5a64c"
+        },
+        {
+          "id": "final-bag",
+          "shape": "box",
+          "position": [
+            -75,
+            110,
+            15
+          ],
+          "size": [
+            82,
+            82,
+            50
+          ],
+          "color": "#d47b45",
+          "to": [
+            85,
+            110,
+            -15
+          ]
+        },
+        {
+          "id": "carousel",
+          "shape": "cylinder",
+          "position": [
+            -80,
+            0,
+            190
+          ],
+          "size": [
+            250,
+            32,
+            250
+          ],
+          "color": "#344e57"
+        },
+        {
+          "id": "end-sign",
+          "shape": "sign",
+          "position": [
+            190,
+            145,
+            90
+          ],
+          "size": [
+            185,
+            48,
+            5
+          ],
+          "color": "#f4df9c",
+          "label": "BAGGAGE CLAIM"
+        }
+      ]
+    }
+  ]
+}
