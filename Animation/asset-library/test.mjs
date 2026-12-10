@@ -37,3 +37,4 @@ import './props/office.test.mjs';
 import './space/ground-station.test.mjs';
 import './props/laboratory.test.mjs';
 import './environment/evaporation-pans.test.mjs';
+import './nature/cotton.test.mjs';
