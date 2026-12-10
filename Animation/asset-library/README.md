@@ -37,6 +37,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
 - `vehicles/merchant-sailboat.js` — merchant sailboat hull, deck, framed sails and rigging.
 - `vehicles/fishing-boat.js` — rusted or working fishing craft with cabin, rigging and net.
+- `vehicles/steam-train.js` — steam locomotive with tender/smoke plus standard and luxury passenger carriages.
 - `vehicles/heavy-haul.js` — coupled prime mover, multi-axle low-loader and cargo.
 - `vehicles/bulbous-bow-hull.js` — continuous integrated bulbous-bow cargo hull geometry.
 - `vehicles/bulbous-bow-cargo-ship.js` — full container vessel with deck, cargo stacks, bridge and stern propeller.
