@@ -1010,6 +1010,30 @@
         "bulb/no-bulb and miniature mode tests"
       ],
       "notes": "Extracts the advanced continuous cargo hull with integrated bulb, stem, keel and paint material groups; excludes source-specific container layout, bridge superstructure, ship name and shot composition."
+    },
+    {
+      "id": "infrastructure.electrical-grid-pylon-transformer",
+      "name": "Lattice power pylon and cutaway distribution transformer",
+      "category": "infrastructure/electrical",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/infrastructure.js pylon()/transformer()",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "prefabs use caller root positions and +Y up",
+      "api": "infrastructure/electrical-grid.js: createPowerPylon(parent,{position,height,phaseSpacing}), createTransformer(parent,{position,cutaway,bodyColor})",
+      "validation": [
+        "three phase pylon terminal metadata",
+        "HV/LV transformer terminal metadata",
+        "cutaway core construction smoke test"
+      ],
+      "notes": "Generic transmission lattice and utility transformer hardware. Grid field effects, route lines, fixed substation layout, actor, labels and story state are excluded."
     }
   ]
 }
