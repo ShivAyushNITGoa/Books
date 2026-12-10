@@ -51,6 +51,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `space/solar-effects.js` — procedural sun, analytic dipole magnetosphere and aurora curtains.
 - `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
 - `infrastructure/electrical-grid.js` — lattice transmission pylon and cutaway distribution transformer prefabs.
+- `infrastructure/storage-tank.js` — riveted segmented steel tank with independently hinged panels and caller-controlled roof collapse.
 - `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
 - `planet/earth-textures.js` — explicit-path loader for the documented procedural Earth maps; no image files are bundled.
 - `planet/EARTH_ASSETS.md` — Earth atlas dimensions, Natural Earth attribution, procedural-art limits and source provenance.
