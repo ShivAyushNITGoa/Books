@@ -16,3 +16,5 @@ import './infrastructure/dam.test.mjs';
 import './compat/legacy/legacy.test.mjs';
 import './vehicles/maritime-transport.test.mjs';
 import './infrastructure/substation.test.mjs';
+import './space/satellite.test.mjs';
+import './vehicles/bulbous-bow-hull.test.mjs';
