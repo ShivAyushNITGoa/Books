@@ -341,3 +341,12 @@ The fishing insert's boat and net concepts are already represented by the reusab
 The `demo/asset-library-40s` branch is an integration tour built from existing library modules; its scene, timeline, render harness and delivery video are project artifacts, not new reusable model assets. The latest `main` commit titled “blood falls” adds only an MP4 delivery.
 
 A second review of `arena/6361edd8-books` promoted three reusable families: a detailed cutaway turbofan with separately animated rotor stages from `jet-thrust/world/props.js`; textile workshop props and procedural surfaces from `jacquard-loom/world/props.js`, isolated with their helper modules; and a volumetric twin-stream contrail shader from `contrails/world/vapour.js`, paired with a depth-aware compositor. The pilot/cockpit scene, engine-lab storyboard, catapult launch-cycle scene, full Jacquard film set and story choreography remain excluded as coupled scenes or project-specific systems.
+
+## Further component extraction from the Lake Nyos and pigeon studies
+
+- A standalone articulated city pigeon was separated from the pigeon production set; missile, airfield, range and story flight choreography remain excluded.
+- A configurable low-poly cow and seeded grazing herd were separated from the Lake Nyos scene; story collapse staging and geography remain excluded.
+- A single circular dwelling prefab was extracted from the village layout; seeded village placement remains story-owned.
+- A generic submerged degassing riser/manifold array with rising bubbles was extracted; bathymetry and narrative timing remain excluded.
+
+The original projects' scene-level layouts, historical action choreography, camera-specific placements and narration remain outside the reusable library.
