@@ -303,3 +303,6 @@ The quiet-power branch contains a second distinct 3D character style: flat unlit
 ## Additional branch extraction: industrial storage tank
 
 The Molasses Flood branch includes a segmented cylindrical steel tank whose shell panels are individually hinged. Extracted a generic tank builder with closed curved steel panels, riveted seams, a roof group and caller-controlled collapse progress/roof drop. The source's molasses labels, leak stains, episode timing and exact collapse choreography are excluded.
+
+
+- **Office and domestic dressing:** extracted reusable mug, book stack, wall clock, framed artwork, potted flower and layered rug props from the quiet-power 3D locations. The seven named room layouts and their fixed character sightlines remain source scene composition.
