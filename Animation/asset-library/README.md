@@ -22,6 +22,8 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vegetation/chunks.js` — spatial forest chunking and visibility selection.
 - `nature/wildlife.js` — stylized bird and dolphin prefabs.
 - `nature/megafauna.js` — mammoth, bison, horse, dire wolf, saber-tooth and kelp.
+- `nature/wetland.js` — caller-placed reed clusters and animated fish.
+- `props/machinery.js` — handwheel, pump, gear and woven basket.
 - `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
@@ -31,8 +33,10 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `architecture/coastal-kit.js` — reusable coastal house, timber pier and low-poly car prefabs.
 - `architecture/buildings.js` — parametric cottage, industrial, civic and warehouse shells plus ten design presets.
 - `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
+- `architecture/interiors.js` — reusable room shell, work table, shelf and framed-map prop.
 - `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
 - `vehicles/merchant-sailboat.js` — merchant sailboat hull, deck, framed sails and rigging.
+- `vehicles/fishing-boat.js` — rusted or working fishing craft with cabin, rigging and net.
 - `vehicles/heavy-haul.js` — coupled prime mover, multi-axle low-loader and cargo.
 - `vehicles/bulbous-bow-hull.js` — continuous integrated bulbous-bow cargo hull geometry.
 - `space/satellite.js` — GNSS-style satellite bus, solar panels and articulated antenna dish.
@@ -88,6 +92,8 @@ import { hullGeometry as createBulbousHull } from '../../asset-library/vehicles/
 import { yardDetail, transmissionDetail } from '../../asset-library/infrastructure/substation.js';
 import { createPowerPylon, createTransformer } from '../../asset-library/infrastructure/electrical-grid.js';
 import { createMegafauna, createKelp } from '../../asset-library/nature/megafauna.js';
+import { createReedCluster, createFish } from '../../asset-library/nature/wetland.js';
+import { handwheel, pump, gear, basket } from '../../asset-library/props/machinery.js';
 import { createParticleField, createPathParticles, createCampfire } from '../../asset-library/effects/particles.js';
 ```
 
