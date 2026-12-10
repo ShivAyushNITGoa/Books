@@ -2042,6 +2042,32 @@
         "dispose lifecycle"
       ],
       "notes": "Generic shelter and field-instrument props only; Blood Falls geography, named scientists, scene labels and shot layout are excluded."
+    },
+    {
+      "id": "camera.perspective-bounds-framing",
+      "name": "Perspective camera bounds framing",
+      "category": "animation/camera",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/camera-rig.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic utility extraction; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "world-space bounds; camera forward follows existing orientation",
+      "api": "camera/framing.js: fitCameraToBounds(camera,boxOrPoints,options) -> {target,distance,points,clippedByMaxDistance}; worldBounds(object,target?) -> THREE.Box3",
+      "validation": [
+        "perspective camera only",
+        "Box3 and arbitrary world-point fitting",
+        "horizontal and vertical frustum clearance",
+        "transformed Object3D world bounds",
+        "invalid input rejection"
+      ],
+      "notes": "Generalizes the source camera's framing/clearance calculations without importing its choreography, hard-coded recorder envelope, production camera trace or shot timing."
     }
   ]
 }
