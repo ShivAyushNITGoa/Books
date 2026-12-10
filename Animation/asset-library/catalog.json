@@ -1394,6 +1394,31 @@
         "browser shader compilation and visual review required"
       ],
       "notes": "Extracts a procedural star, solar corona loops, analytic dipole field shell and additive aurora ribbons. Carrington orbital distances, geographic frame, signal paths and solar-event timeline are excluded."
+    },
+    {
+      "id": "character.outlined-graphic-figure",
+      "name": "Three flat-shaded outlined character styles with articulated limbs and phone prop",
+      "category": "characters/graphic-rig",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/635bbdb1-books",
+        "path": "Animation/projects/quiet-power/rig3d.js",
+        "commit": "1de4c87793ca30c83432027e05a5331b4df36083"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "character local units; approximate human height 2.8",
+      "origin": "root at feet; +Y up; forward +Z",
+      "api": "characters/graphic-figure.js: createGraphicFigure(parent,'A'|'B'|'C'), poseGraphicFigure(root,options), createPhone(), disposeGraphicFigure(root)",
+      "validation": [
+        "three style variants construct",
+        "neutral and seated pose updates",
+        "phone prop construction",
+        "geometry disposal smoke test"
+      ],
+      "notes": "Alternative outlined/unlit 3D graphic style to the dimensional cartoon humanoid. Uses shared module-level palette materials; per-figure disposal releases geometry but intentionally leaves cached materials alive for other figures."
     }
   ]
 }
