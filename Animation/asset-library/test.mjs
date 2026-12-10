@@ -14,3 +14,5 @@ import './effects/particles.test.mjs';
 import './planet/earth-textures.test.mjs';
 import './infrastructure/dam.test.mjs';
 import './compat/legacy/legacy.test.mjs';
+import './vehicles/maritime-transport.test.mjs';
+import './infrastructure/substation.test.mjs';
