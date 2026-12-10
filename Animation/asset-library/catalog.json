@@ -2693,6 +2693,52 @@
         "explicit geometry/material disposal"
       ],
       "notes": "Separates reusable analog temperature and humidity instruments from the source's timecoded atmospheric science scenes. Does not encode the source's specific readings or educational sequence."
+    },
+    {
+      "id": "infrastructure.dry-dock",
+      "name": "Modular excavated dry dock",
+      "category": "infrastructure/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/bulbous-bow/environment/facilities.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "infrastructure/dry-dock.js: createDryDock(parent, options) -> {root, gatePivot, fenders, bollards, ladders, setGateAngle, dispose}",
+      "validation": [
+        "configurable dock dimensions",
+        "clamped hinged gate control",
+        "parametric fender and bollard spacing",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Extracts the dry excavation, retaining walls, gate, ladders, fenders and mooring fittings. Site coordinates, labels, cargo yard, bespoke crane layout and camera staging are excluded."
+    },
+    {
+      "id": "infrastructure.naval-tow-tank",
+      "name": "Naval model tow tank and traversing carriage",
+      "category": "infrastructure/research",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/bulbous-bow/environment/facilities.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "infrastructure/tow-tank.js: createTowTank(parent, options) -> {root, surface, rails, carriage, update, dispose}",
+      "validation": [
+        "configurable tank dimensions",
+        "bounded water level",
+        "normalized carriage travel",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Extracts the model-scale basin, guide rails and traversing carriage. Building shell, screens, test model, campus paths and narrative camera are excluded."
     }
   ]
 }
