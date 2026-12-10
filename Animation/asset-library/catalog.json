@@ -429,6 +429,36 @@
         "resource disposal"
       ],
       "notes": "Separates generic road/bridge geometry and route following from source project roads, traffic props, labels, site coordinates and geometry helper bundle."
+    },
+    {
+      "id": "character.cartoon-humanoid-ik",
+      "name": "Stylized dimensional cartoon humanoid with analytic IK",
+      "category": "characters/rigs",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/cast/actor.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "styleReference": {
+        "branch": "main",
+        "path": "Animation/STYLE_GUIDE.md",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "characters/ik.js"
+      ],
+      "license_status": "new generic extraction inspired by project-authored character system; confirm before external redistribution",
+      "units": "metres / caller-defined world units",
+      "origin": "root at character ground origin; +Y up; +Z forward",
+      "api": "characters/cartoon-humanoid.js: createCartoonCharacter(parent,options) -> {root,head,torso,updatePose,dispose}; characters/ik.js: solveTwoBone(root,target,upperLength,lowerLength,pole)",
+      "validation": [
+        "two-bone reach and finite-result tests",
+        "pose targets within local rig space",
+        "browser visual/style review required"
+      ],
+      "notes": "Keeps the approved dimensional cartoon design language: oversized pale head, compact torso, clustered hair, thin tubular limbs, rounded hands/shoes and attached facial marks. Generic rig exposes direct pose targets; it does not copy story routes, character identities, costumes or action timing."
     }
   ]
 }
