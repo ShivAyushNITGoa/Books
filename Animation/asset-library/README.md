@@ -33,6 +33,9 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
 - `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
 - `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
+- `planet/earth-textures.js` — explicit-path loader for the documented procedural Earth maps; no image files are bundled.
+- `planet/EARTH_ASSETS.md` — Earth atlas dimensions, Natural Earth attribution, procedural-art limits and source provenance.
+- `infrastructure/ASSET_NOTES.md` — extraction boundary for spillway dam and irrigation canal subsets.
 - `planet/starfield.js` — deterministic spherical starfield.
 - `camera/keyframes.js` — shape-preserving keyframe interpolation, point-segment distance, orbit position and camera framing helpers.
 - `examples/landscape-preview.js` — integration example using terrain + vegetation + water.
@@ -59,8 +62,10 @@ import { createRailwayPlatform } from '../../asset-library/architecture/railroad
 import { createTreeSpecies } from '../../asset-library/vegetation/species.js';
 import { createAtmosphere } from '../../asset-library/environment/atmosphere.js';
 import { createCanalNetwork, createGateHandwheel } from '../../asset-library/infrastructure/canal.js';
+import { createSpillwayDam } from '../../asset-library/infrastructure/dam.js';
 import { createGlobe, latLonToXYZ, xyzToLatLon } from '../../asset-library/planet/globe.js';
 import { createStarfield } from '../../asset-library/planet/starfield.js';
+import { loadEarthTextures } from '../../asset-library/planet/earth-textures.js';
 import { sampleKeys, fitSphereDistance, orbitPosition } from '../../asset-library/camera/keyframes.js';
 import { createCoastalHouse, createTimberPier, createLowPolyCar } from '../../asset-library/architecture/coastal-kit.js';
 import { chunkVegetation, visibleVegetationChunks } from '../../asset-library/vegetation/chunks.js';
