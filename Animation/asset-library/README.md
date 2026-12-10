@@ -16,6 +16,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `infrastructure/routes.js` — route distance, road ribbons/markings, simple bridge geometry and route followers.
 - `characters/ik.js` — pure analytic two-bone inverse kinematics.
 - `characters/cartoon-humanoid.js` — configurable dimensional-cartoon humanoid rig with direct pose targets.
+- `vehicles/turbofan.js` — detailed cutaway turbofan with independently animated fan, compressor and turbine stages.
 - `vehicles/aircraft.js` — reusable generic airliner and unarmed naval-fighter builders.
 - `vehicles/carrier.js` — parametric carrier hull and flat/ski-jump flight deck.
 - `vehicles/boat.js` — wooden sailboat with optional sail and oars.
@@ -29,11 +30,13 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `nature/footprints.js` — procedural alternating human or megafauna tracks.
 - `architecture/market-stall.js` — fish-market stall with canopy, catch and net.
 - `vehicles/shipwreck.js` — broken hull skeleton, anchor and chain.
+- `props/textile-workshop.js` — procedural textile surfaces, workshop tools, spools, creels, skeins, winders, furniture and clothing props.
 - `props/machinery.js` — handwheel, pump, gear and woven basket.
 - `props/traffic-cone.js` — striped road/airfield traffic cone.
 - `props/office.js` — mug, books, clock, framed artwork, potted flower and rug.
 - `props/laboratory.js` — microscope, sample jars, test-tube rack and specimen tray.
 - `industry/factory-line.js` — modular conveyor line, roller animation and pipe-rack factory floor.
+- `environment/contrail.js` and `environment/volume-compositor.js` — depth-aware volumetric aircraft contrails and their compositor.
 - `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
@@ -164,3 +167,10 @@ The original Black Box Journey vegetation and water files depend on story camera
 - Browser smoke test and visual review for shader/mesh assets.
 - Source branch/path and third-party license provenance retained.
 - Approved productions remain untouched.
+
+
+## Follow-on extraction pass
+
+A follow-on review of the aircraft, contrails and Jacquard-loom source modules promoted three reusable families beyond the original extraction: a detailed cutaway turbofan with separate animated fan/compressor/turbine stages; textile-workshop props and deterministic procedural surface textures; and a bounded volumetric twin-stream contrail shader paired with a depth-aware reduced-resolution compositor. Textile texture factories require a browser canvas. Contrail rendering must use the paired compositor for correct opaque-geometry depth occlusion. Story-only cockpit staging, character acting, catapult launch choreography and full film scenes remain excluded.
+
+The `demo/asset-library-40s` branch is an integration tour of existing library modules, not a source of additional standalone models. The newest `main` commit titled “blood falls” adds only a rendered MP4 delivery file.
