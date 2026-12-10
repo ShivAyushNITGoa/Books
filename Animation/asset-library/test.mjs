@@ -49,3 +49,7 @@ import './nature/wetland-patch.test.mjs';
 import './props/textile-workshop.test.mjs';
 import './vehicles/turbofan.test.mjs';
 import './environment/contrail.test.mjs';
+import './nature/pigeon.test.mjs';
+import './nature/cattle.test.mjs';
+import './architecture/round-hut.test.mjs';
+import './infrastructure/degassing-pipes.test.mjs';
