@@ -44,9 +44,6 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
 - `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
 - `infrastructure/degassing-pipes.js` — submerged risers, surface manifolds and animated bubble streams.
-- `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
-- `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
-- `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
 - `environment/ice.js` — glacial cliff bands, pressure ridges and melt pools.
 - `infrastructure/dam.js` — spillway bays, gates, chutes and deterministic instanced riprap.
 - `architecture/railroad-kit.js` — modular railway platform, rails, sleepers, canopy and benches.
