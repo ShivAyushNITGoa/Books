@@ -224,3 +224,6 @@ These were separated from Planet World, Molasses Flood, Carrington Event, Lake N
 
 - `effects/phase-change.js` — seeded water-molecule and ice-lattice visualization with caller-driven phase transitions.
 - `props/scientific-instruments.js` — analog thermometer and hygrometer props with caller-controlled readings.
+
+- `infrastructure/dry-dock.js` — modular dry dock with hinged gate, ladders, fenders and mooring bollards.
+- `infrastructure/tow-tank.js` — naval model tow tank with guide rails and traversing test carriage.
