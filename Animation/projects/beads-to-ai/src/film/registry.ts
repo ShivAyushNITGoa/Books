@@ -8,6 +8,8 @@ import { buildWorkshop } from "./worldWorkshop";
 import { buildAgora } from "./worldAgora";
 import { buildStudy, buildSea } from "./worldsMisc";
 import { World } from "./types";
+import { buildMech, buildIndustrial } from "./worldMech";
+import { buildLab, buildMacro } from "./worldsLab";
 
 export type WorldMap = Record<string, World>;
 
@@ -20,6 +22,10 @@ export function buildAll(): WorldMap {
     agora: buildAgora(),
     study: buildStudy(),
     sea: buildSea(),
+    mech: buildMech(),
+    industrial: buildIndustrial(),
+    lab: buildLab(),
+    macro: buildMacro(),
   };
   return worlds;
 }

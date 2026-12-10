@@ -155,6 +155,6 @@ export const GRADE_DEFAULT: GradeSpec = {
   sat: 1,
   lift: 0.006,
   halation: 0.3,
-  grain: 0.035,
+  grain: 0.019,
   vig: 0.34,
 };
