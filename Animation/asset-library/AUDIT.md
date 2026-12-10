@@ -1,0 +1,253 @@
+# Branch-by-branch 3D asset audit
+
+Audited the repository's 17 branch refs and recursively enumerated their file trees. Findings below distinguish branches with substantial 3D source from branches primarily containing editorial/media/narration materials. Project names are grouped by the actual branch tree; a branch with a project folder is not automatically evidence that every file is reusable.
+
+## Main
+
+**3D sources:** Alexandria; Black Box Journey; Black Box Locations/Rebuilt; Black Box; Bulbous Bow; Carrington Event; Character Style Test; Lake Nyos; Molasses Flood/Rebuilt; Pigeon Missile.
+
+**Reusable candidates**
+- Black Box Journey: analytic shared geographic field, continuous indexed terrain, biome coloring, deterministic regional vegetation, road/bridge network, ocean/river shader, atmospheric layers, camera rig, direction curves and animation.
+- Bulbous Bow: ship/ocean/atmosphere and wave/environment systems.
+- Alexandria: architectural set dressing, relief/material treatment, art direction and timeline/film integration.
+- Character Style Test and other story projects: visual style/character construction references; promote only generic rig/geometry after dependency review.
+
+**Highest-value reusable system:** Black Box Journey's field/terrain/vegetation/infrastructure/water stack. It shares one analytic field across terrain, roads, water, roots, and clearance logic, avoiding disconnected outdoor floors.
+
+## arena/b8bd765c-books
+
+Contains the same broad project family as main (13 project folders, approximately 1,160 files). This is a near-main snapshot, not an independent asset family. Useful for historical comparison and regression provenance; do not duplicate identical assets.
+
+## arena/cd67ca60-books
+
+**3D source:** Beringia Crossing (one large project family).
+
+**Reusable candidates:** modular prehistoric boat, glacial ice walls/sheets, frozen ground/ridges, snow and dust systems, coastal/fjord/ice-corridor/tundra/kelp environments, mammoth-plains/prehistoric-forest modules, footprints, volumetric cartoon actor and analytic motion/IK.
+
+**Extraction caution:** source imports a project-local `engine/geometry.js`, timeline and actor state. Boat and actor are geometry-rich but require adapter/dependency extraction; ice scene is a full composition with hard-coded shot/story timing and is not a generic prefab yet.
+
+## arena/ee0ab61f-books
+
+**3D source:** Aral Sea plus Beringia and core projects (13 project folders, ~2,509 files).
+
+**Reusable candidates:** dam/spillway with 1,600 instanced riprap stones, gate/handwheel mechanics, connected irrigation canals and branches, canal flow particles, water/flow/dust helpers, village/harbour/boat, basin, orbit, and the shared cartoon actor/IK rig.
+
+**Extraction caution:** dam and irrigation builders use local engine geometry helpers, narrative segment timing and local coordinate assumptions. Separate static geometry construction from story-state update before promotion.
+
+## arena/f575cde5-books
+
+Contains Aral Sea, Beringia and the core project family (13 project folders, ~947 files). This is a related snapshot/variant of the above work. Treat as provenance and revision evidence; compare exact blobs before copying to avoid duplicate or older variants.
+
+## arena/ff207b7a-books
+
+**3D source:** Railroad Studio production modules under `editing/railroad-studio/production/`: characters, scenery, world, art, opening, timeline, app.
+
+**Reusable candidates:** railroad-specific characters, scenery/world construction, scene layout and prop motifs. Keep railroad composition as a source example until modules are separated from its local art/timeline/app conventions.
+
+## arena/07b9fb67-books
+
+Primarily TV12 editorial/rendering pipeline, prompt/image assets and delivery material; no standalone JavaScript 3D production modules found in the tree. Low 3D library priority; preserve prompt and rendering learnings separately from geometry assets.
+
+## arena/9b3286e3-books
+
+Primarily the same TV12/editing/media family as 07b9fb67; no standalone JavaScript 3D production modules surfaced in the tree. Treat as historical editorial snapshot.
+
+## arena/21f45312-books
+
+Contains the expanded Aral Sea/Beringia/core project family (13 project folders, ~1,154 files). Valuable as a historical integration snapshot; compare against ee0ab61f/f575cde5 before choosing the canonical implementation.
+
+## arena/635bbdb1-books
+
+Contains core Black Box Journey assets plus a wider set of behavioral-science productions (absence variants, Quiet Power, Zeigarnik variants). High value for character/prop/style references and motion/storytelling patterns; the branch tree did not reveal a single obvious shared generic 3D package. Do not promote entire project scenes as reusable assets.
+
+## arena/658d17f1-books
+
+Contains Aral Sea/Beringia and core projects (13 project folders, ~971 files). Historical snapshot; useful for cross-checking actor, water, boat and environment revisions.
+
+## arena/735abf51-books
+
+Primarily Hindi voiceover/audio, scripts and media; no standalone JS 3D modules found. Audio/narration assets are outside this 3D library scope.
+
+## arena/5196ed23-books
+
+Primarily TV12 prompt manifests, scene concepts, image prompt text and transcripts; no standalone JS 3D modules found. Prompt craft may inform later art briefs but is not a geometry asset.
+
+## arena/6361edd8-books
+
+**3D source:** carrier launch, contrails, bleed-hole, blood falls, jet thrust, jacquard loom, plus core projects (20 project folders, ~1,489 files).
+
+**Reusable candidates:** carrier hull/deck geometry (flat and ski-jump variants), generic unarmed naval fighter, generic airliner with engines/fans/winglets, aircraft interior/cabin/airflow props, industrial loom/jet thrust props, landscape/airport/sea/vegetation systems.
+
+**Extraction caution:** carrier/fighter source has local geometry helpers and aircraft-specific dimensions; contrails aircraft imports a geometry helper from another project. Preserve the generic unarmed design intent and strip all cross-project import coupling.
+
+## arena/927251ad-books
+
+Large TV7–TV11 editorial/visual-production archive (~1,513 files) with image sets, scripts, prompts, branding, audio and delivery. No Animation/projects tree was identified in the recursive path audit. Useful for visual references and production history, not currently a 3D code source.
+
+## arena/941392c8-books
+
+Contains Aral Sea/Beringia/core projects and Planet World (14 project folders, ~1,175 files). **Reusable candidate:** planet-scale world/orbit/earth presentation and map/texture provenance. Earth/map assets have explicit credits/provenance and must be reviewed before reuse.
+
+## arena/38062073-books
+
+Contains a technical-book audit and Three.js demo under `editing/three-demo/` plus editorial/media archives (~1,261 files). The Three.js demo is a potential render/performance/test harness reference; it is not itself a reusable model library. Technical book source content is out of scope.
+
+## Cross-branch prioritization
+
+| Priority | Asset family | Canonical source candidate | Why |
+|---|---|---|---|
+| P0 | Terrain/field | main / Black Box Journey | Deterministic analytic field shared by terrain and systems |
+| P0 | Water/river/ocean | main / Black Box Journey | Coherent sea/river shader and field integration |
+| P0 | Vegetation | main / Black Box Journey | Seeded multi-species population and instancing |
+| P1 | Roads/bridges/infrastructure | main / Black Box Journey | Shared route geometry, sampled ribbons, bridge and traffic |
+| P1 | Characters/IK | arena/cd67ca60 or ee0ab61f | Repeated volumetric actor design with two-bone IK |
+| P1 | Boats/harbours | Beringia + Aral Sea | Several distinct vessel/environment contexts |
+| P1 | Aircraft/carrier | arena/6361edd8 | Highly detailed, reusable aircraft and carrier meshes |
+| P2 | Dam/canals/industrial props | arena/ee0ab61f | Mechanisms and instanced detail |
+| P2 | Railroad scenery | arena/ff207b7a | Useful themed environment/character kit |
+| P2 | Planet/orbit | arena/941392c8 | Earth-scale scene, texture provenance required |
+| P3 | Art direction/prompt archives | 07b9, 5196, 9272, 3806 | Supporting references, not reusable geometry |
+
+## Important limitation
+
+This audit is a structural and representative-source audit, not a claim that every source file on every branch has been individually executed. Branch trees were enumerated; representative high-value source modules were inspected. Exact blob/revision comparisons are required before selecting canonical variants where multiple snapshots contain the same project family.
+
+
+## Executable extractions added to this library branch
+
+The first follow-up extraction pass promotes four generic systems from the Black Box Journey family:
+
+- **Terrain field + mesh:** analytic height/normal/biome adapter and connected indexed mesh builder.
+- **Vegetation placement:** deterministic seeded population planner with biome density, per-species elevation filters, and caller-supplied exclusion callback.
+- **Vegetation instances:** Three.js InstancedMesh batching over caller-provided species geometry/materials, ground-height callback and per-asset origin offset.
+- **Water surfaces:** configurable animated ocean shader and arbitrary XZ-centreline river ribbon.
+
+The original forest source contains seven named species and a large regional population (14,821 trees in the documented reviewed build), but its placement also depends on story camera travel, focus lines, named sites, road distance, terrain functions and a local choreography module. The generic placement planner intentionally does **not** hard-code those production exclusions or tree meshes. The caller now supplies biome sampling and exclusions; this makes the same placement engine usable for a new forest, orchard, jungle or park.
+
+The original water shader encoded a project-specific coast function and river path. The extracted ocean instead accepts dimensions, wave height, palette, depth tint and underwater state; the river accepts a caller-owned centreline. Neither silently imports the Black Box Journey field.
+
+A combined integration example is available at `examples/landscape-preview.js`. Pure Node tests are exposed through `node --test asset-library/test.mjs` from the `Animation/` directory. Browser shader compilation and a rendered visual review remain a separate QA gate.
+
+
+## Third extraction pass: roads, routes and bridges
+
+The Black Box Journey infrastructure source combines reusable road ribbon geometry and a bridge with project-specific node coordinates, roadside signs, landmark buildings, vehicle models, and a local helper bundle. The library now contains `infrastructure/routes.js` with caller-owned XZ route points and terrain-height callbacks, generic ribbon and road builders, a configurable bridge span, route-following updates, and a pure point-to-polyline distance helper. Story landmarks and truck geometry remain in the source production and are intentionally not copied.
+
+The current extracted set is now suitable for composing a basic landscape: shared terrain field + terrain mesh + vegetation population/instances + ocean/river + roads/bridge/routes. The library still requires browser shader compilation and a visual review in a real consuming scene before production approval.
+
+
+## Fourth extraction pass: character construction and inverse kinematics
+
+The Aral Sea and Beringia branches contain the same actor implementation (same source blob), not two independent character systems. It is a useful, well-developed style reference: large rounded pale head, compact torso, clustered hair, thin dark limbs, rounded extremities, facial marks, direct action posing, and analytic two-bone IK. It also depends on a project-local geometry toolkit, project math module, seat dimensions, actor motion routes and story-specific action states.
+
+The library now includes a new generic `characters/cartoon-humanoid.js` rig and pure `characters/ik.js` solver. The rig exposes configurable skin/clothing/hair palette, hair/hat/glasses options, direct local-space hand/foot targets, head pose, blink and simple expressions. It does not import either production's actor state, timeline, seat constants or geometry helper. The implementation follows the dimensional-cartoon contract in `Animation/STYLE_GUIDE.md`; it does not attempt to reproduce a particular character likeness.
+
+Pure IK tests cover reachable targets, over-reach clamping and coincident root/target stability. Browser review is still needed for silhouette, costume/accessory proportions, pose quality and rendering under the intended lighting.
+
+
+## Extraction pass: reusable vehicle and environment kit
+
+The first-pass generic modules are now present under `Animation/asset-library/`:
+
+- **Aircraft:** generic twin-engine airliner and generic unarmed naval-fighter builder. The contrails source's cross-project Carrington geometry import is not carried over.
+- **Carrier:** parametric hull and continuous flight deck with flat or ski-jump profile; launch catapult timing and shot choreography remain project-specific.
+- **Watercraft:** wooden hull, deck/cockpit, mast, optional sail and oars; no Beringia engine imports.
+- **Glacial environment:** banded cliff walls, deterministic pressure ridges and melt pools. Snow simulation, actors and timeline state remain outside the prefab.
+- **Dam:** configurable spillway bays, gates, chutes and seeded instanced riprap. Aral Sea actors, flow particle choreography and timeline logic remain outside.
+- **Railway platform:** generic rails, sleepers, platform, canopy supports and benches. Railroad Studio branded signs, canvas textures and production app dependencies remain excluded.
+
+These are **generic first-pass geometry extractions**, not pixel-identical replacements of their source productions. They are catalogued as extracted and have Node smoke coverage for construction/disposal. Browser visual review, silhouette/scale comparison, material tuning and edge-case validation are still required before production adoption.
+
+## Remaining high-value work
+
+- Extract the seven source vegetation species as optional reusable geometry presets and improve road/bridge adapters.
+- Extract the Aral Sea irrigation/canal network and handwheel/gate mechanisms without timeline coupling.
+- Review atmosphere/sky/fog, camera rigs, choreography helpers and planet/orbit modules; preserve texture/map provenance.
+- Build a browser preview gallery with per-asset dimensions, controls, lighting and screenshot regression.
+
+
+## Extraction pass: vegetation, irrigation and atmosphere
+
+- **Vegetation species:** all seven audited source types (Scots pine, mountain fir, broadleaf oak, silver birch, coastal acacia, young sapling and weathered snag) now have normalized-height low-poly prefab builders. The existing seeded placement system remains caller-driven and story-camera exclusions are not copied.
+- **Canals and gate mechanism:** generic connected canal ribbons, channel beds/water surfaces and a standalone gate handwheel are extracted. The original canal's crops, tanks, terrain, flow particles, actor and timeline references remain production-specific.
+- **Atmosphere:** procedural sky gradient, sunlight, cloud noise, lights and underwater fog blend are extracted with a camera-centered update contract.
+
+These modules have smoke tests for construction and disposal. Shader compilation, close-up visual inspection, instancing performance and consuming-project integration still require browser validation.
+
+
+## Extraction pass: planet, camera and coastal prefab families
+
+- **Planet rendering:** extracted a reusable globe shell with caller-owned surface/relief/cloud maps, optional cloud shell and Fresnel atmosphere; added explicit latitude/longitude conversion helpers. Extracted the seeded spherical starfield. The original atlas textures are not copied into the library: source provenance records Natural Earth 1:50m public-domain coastline/lake data and original procedural biome/relief/cloud illustration, not satellite imagery or measured elevation. A consuming project must preserve the source credits and hashes if it uses those generated files.
+- **Camera math:** extracted shape-preserving scalar/vector keyframe sampling, point-to-segment distance, orbit position and perspective sphere-framing distance. Shot-specific orientation smoothing, Black Box Journey sites, focus schedule and recorder silhouette bounds remain project-specific.
+- **Coastal architecture:** extracted parameterized low-poly house, timber pier and utility car prefabs from the coastal/island production patterns. These remove fixed island coordinates, gameplay collision, terrain sampling and night/story interactions.
+- **Status reconciliation:** the regional forest, road/bridge, and ocean/river catalog families are now marked extracted because their generic placement, instancing/species, route/bridge and water primitives exist in dedicated modules. Full Aral Sea dam/irrigation production scenes remain catalogued because only their reusable geometry subsets are extracted.
+
+Smoke tests now cover globe coordinate round-trips, deterministic stars, camera math and coastal prefab construction/disposal. Texture loading, shader compilation, visual fidelity, and full scene/gameplay systems remain separate QA or extraction tasks.
+
+
+## Extraction pass: forest streaming and wildlife
+
+- **Forest streaming:** generic square-cell partitioning and distance-based visible-cell selection now handles positive and negative world coordinates without carrying over the source coast's terrain or gameplay rules.
+- **Wildlife:** standalone stylized bird and dolphin prefabs now expose caller-owned placement and deterministic phase-driven updates. Island-specific orbital paths, perches, species IDs and narrative timing are intentionally excluded.
+- **Coastal construction:** a parameterized coastal house, timber pier and utility car kit have been added from the planet-world coast/town asset family.
+
+The smoke suite now covers these new prefabs, vegetation cell assignment and visibility. The remaining planet-world branch contains substantial game/application systems (quest progression, inventory, missions, UI, island-specific story markers, navigation and settlement layout); these are not reusable 3D assets and are deliberately not copied into this library.
+
+
+## Extraction pass: settlement buildings, landmarks and utility vehicles
+
+- **Buildings:** extracted the source's ten house-design concepts into a caller-owned parametric shell, plus cottage, industrial, civic and warehouse profiles. Interiors, windows and porches are optional. The original production builder's fixed coordinates, exact collision footprints, text canvas labels, map search IDs and game interaction logic are excluded.
+- **Landmarks:** extracted generic windmill, water tower, watchtower, solar array, shipping container and supply shelter props from themed biome-site patterns. No named island/site, terrain height sampler or gameplay objective is retained.
+- **Utility vehicles:** extracted jeep and buggy prefabs with caller-controlled colors, scale and wheel spin; source-specific spawn positions, terrain checks, driving/collision/exit rules remain project-owned.
+
+The library now catalogs these as independent assets and adds Node smoke tests for construction and disposal. These are reusable stylized first-pass geometry, not exact production-scene replicas; validate silhouettes, scale and material treatment in the browser before adopting them.
+
+
+## Extraction pass: Beringia wildlife and reusable effects
+
+- **Prehistoric fauna:** extracted five generic low-poly animal prefabs (mammoth, bison, horse, dire wolf, saber-tooth) and a kelp stalk bundle. Actor IDs, herd routes, terrain coordinates, timeline state and scene composition remain excluded.
+- **Atmospheric particles:** extracted seeded dust/snow/bubble fields, arbitrary polyline flow particles and a simple campfire with absolute-time flicker. Beringia's scene-level storm strengths, shot visibility, actor choreography and global water registry are not copied.
+- **Validation:** construction/update/disposal tests cover all fauna types, kelp, deterministic particle fields, path particles and campfire.
+
+This covers the most reusable geometry and effects found in Beringia common.js and the scene family without promoting entire narrative environments (mammoth plains, footprints, glacial cave, ice corridor, tundra fog/night/dusk) as fixed-coordinate prefabs. Those scenes remain useful source compositions, not library APIs.
+
+
+## Final catalog reconciliation: dam, irrigation and Earth atlas
+
+- The remaining Aral Sea dam and irrigation catalog candidates were checked against the library: the reusable spillway/riprap subset is already `infrastructure/dam.js`; the connected canal ribbons and handwheel are already `infrastructure/canal.js`. Their catalog rows now point to those extracted IDs rather than implying the complete story scenes are reusable prefabs. New smoke tests cover multi-bay spillway water-level updates, canal branches and gate-wheel lifecycle.
+- The planet-world globe, starfield and geographic coordinate helpers are already extracted. Added `planet/earth-textures.js` to load the separately hosted Carrington Earth maps with correct sRGB/linear colour-space treatment and cleanup on partial failure. The original images remain at their source project path; no large binaries were duplicated.
+- Added `planet/EARTH_ASSETS.md` with dimensions, Natural Earth 1:50m public-domain coastline attribution, original-procedural-art clarification and the source provenance manifest. The maps are not satellite imagery or measured terrain.
+- The historical Aral Sea character candidate is superseded by the extracted generic cartoon humanoid + IK modules. The Three.js demo branch is a benchmark/tooling reference rather than a 3D asset, so it stays catalogued as reference.
+
+At this point the remaining non-extracted catalog rows are intentionally references, not missing reusable models. Full story scenes, app/game systems, original texture binaries and benchmark tooling are not copied into the reusable asset API. Automated checks and browser visual review still determine production readiness.
+
+
+## Additional branch discovery: pre-existing 3D asset foundation
+
+A full branch-tree scan found a second standalone reusable library at `arena/21f45312-books:Animation/3d-assets/`, which had not been represented in the first extraction passes. Its API and implementation were reviewed and preserved under `compat/legacy/` with the vendored Three.js path adjusted for the new location.
+
+Newly captured unique families include the articulated researcher and tripod camera prop, cargo ship and lofted hull, anchor with pivoting flukes, three-lamp traffic signal, neighbourhood storefront, hero ice slab/crack detail, irregular pool, primitive builders, shader-grain and procedural sand materials, conservative static mesh batching and legacy sky/ocean. Existing overlap with the focused library is documented in `compat/legacy/ASSET_MAP.md`; new scenes should prefer the focused APIs while old project scenes can keep the compatibility imports.
+
+The legacy pack has its own Node smoke tests and is included in the main asset-library test entry. It is additive and does not replace any of the focused modules.
+
+
+## Additional branch extraction: maritime, heavy transport and electrical infrastructure
+
+A scan of the Carrington Event branch found reusable production geometry not covered by the earlier branch families:
+
+- **Merchant sailboat:** continuous station-built hull, deck and bulwarks, framed/billowed sails, masts, rigging, stern fittings and attached anchor. The new module removes the source scene's local placement and timeline.
+- **Heavy-haul transport:** coupled purpose-built tractor and low-loader, multi-axle wheel assemblies, gooseneck/fifth-wheel connection, timber saddles, cargo, tie-downs and wheel/travel update hook. It no longer depends on the source route or camera progress schedule.
+- **Substation hardware:** reusable insulator, three-phase switch bay, yard detail and bundled conductor assemblies. Source storm effects, grid simulation and fixed site coordinates remain excluded.
+
+A small compatibility adapter reuses the existing legacy batching and math utilities while translating the source geometry helpers to caller-owned Three.js groups. Dedicated Node smoke tests cover the ship, transport coupling/update, insulator terminals, switch bays, yard and transmission detail.
+
+
+## Additional branch extraction: orbital satellite and integrated bulbous-bow hull
+
+- **Satellite:** extracted the Carrington GNSS spacecraft's generic service bus, twin gridded solar wings, dish and antenna mast into a standalone caller-positioned prefab with an articulated dish pivot. Orbit paths, receiver, GNSS signal simulation and narrative timing remain excluded.
+- **Bulbous-bow cargo hull:** extracted the advanced continuous indexed hull, fair stem stations, integrated bulbous forefoot and bottom/upper/deck material groups. The original project’s container cargo, accommodation block, vessel naming, shot scale and film staging remain production-specific.
+
+Both assets have focused Node smoke tests. The hull API exposes a miniature geometry mode for lower-cost previews and a no-bulb comparison mode for validation.
+
+
+- **Electrical grid prefabs:** added a generic lattice transmission pylon with three exposed phase terminals and a utility transformer with HV/LV bushings plus optional cutaway core/windings. These complement the extracted insulators, switch bays, yard and bundled conductors without importing Carrington's full grid simulation or location layout.

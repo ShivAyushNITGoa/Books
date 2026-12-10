@@ -1,0 +1,126 @@
+# Reusable 3D Asset Library
+
+A staged, reusable Three.js asset library established after auditing all 17 repository branches (main + 16 arena branches). It lives separately from film productions so reusable modules can evolve without changing locked deliverables.
+
+## Library contents
+
+- `catalog.json` — machine-readable asset index, provenance, dependencies, API and validation status.
+- `AUDIT.md` — branch-by-branch findings and reuse priorities.
+- `PROVENANCE.md` — licensing, attribution and extraction rules.
+- `terrain/field.js` — deterministic elevation, coast, river and biome sampling.
+- `terrain/mesh.js` — connected indexed terrain mesh with biome vertex colours.
+- `vegetation/population.js` — seeded biome-aware species placement with caller exclusions.
+- `vegetation/instances.js` — caller-supplied species geometry/material batching through Three.js InstancedMesh.
+- `water/surfaces.js` — configurable animated ocean shader and continuous river ribbon.
+- `infrastructure/routes.js` — route distance, road ribbons/markings, simple bridge geometry and route followers.
+- `characters/ik.js` — pure analytic two-bone inverse kinematics.
+- `characters/cartoon-humanoid.js` — configurable dimensional-cartoon humanoid rig with direct pose targets.
+- `vehicles/aircraft.js` — reusable generic airliner and unarmed naval-fighter builders.
+- `vehicles/carrier.js` — parametric carrier hull and flat/ski-jump flight deck.
+- `vehicles/boat.js` — wooden sailboat with optional sail and oars.
+- `vegetation/species.js` — seven reusable low-poly tree species presets.
+- `vegetation/chunks.js` — spatial forest chunking and visibility selection.
+- `nature/wildlife.js` — stylized bird and dolphin prefabs.
+- `nature/megafauna.js` — mammoth, bison, horse, dire wolf, saber-tooth and kelp.
+- `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
+- `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
+- `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
+- `environment/ice.js` — glacial cliff bands, pressure ridges and melt pools.
+- `infrastructure/dam.js` — spillway bays, gates, chutes and deterministic instanced riprap.
+- `architecture/railroad-kit.js` — modular railway platform, rails, sleepers, canopy and benches.
+- `architecture/coastal-kit.js` — reusable coastal house, timber pier and low-poly car prefabs.
+- `architecture/buildings.js` — parametric cottage, industrial, civic and warehouse shells plus ten design presets.
+- `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
+- `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
+- `vehicles/merchant-sailboat.js` — merchant sailboat hull, deck, framed sails and rigging.
+- `vehicles/heavy-haul.js` — coupled prime mover, multi-axle low-loader and cargo.
+- `vehicles/bulbous-bow-hull.js` — continuous integrated bulbous-bow cargo hull geometry.
+- `space/satellite.js` — GNSS-style satellite bus, solar panels and articulated antenna dish.
+- `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
+- `infrastructure/electrical-grid.js` — lattice transmission pylon and cutaway distribution transformer prefabs.
+- `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
+- `planet/earth-textures.js` — explicit-path loader for the documented procedural Earth maps; no image files are bundled.
+- `planet/EARTH_ASSETS.md` — Earth atlas dimensions, Natural Earth attribution, procedural-art limits and source provenance.
+- `infrastructure/ASSET_NOTES.md` — extraction boundary for spillway dam and irrigation canal subsets.
+- `compat/legacy/` — preserved second 3D asset pack from `arena/21f45312-books`, including primitives, material/shader helpers, cargo ship, anchor, traffic signal, storefront, researcher, tripod camera, hero ice, pool and static batching.
+- `planet/starfield.js` — deterministic spherical starfield.
+- `camera/keyframes.js` — shape-preserving keyframe interpolation, point-segment distance, orbit position and camera framing helpers.
+- `examples/landscape-preview.js` — integration example using terrain + vegetation + water.
+- `test.mjs` — Node test entry point for pure procedural modules.
+
+## Runtime and import examples
+
+The rendering modules target the repository's vendored Three.js r170 module at `Animation/engine/vendor/three.module.js`. From a project under `Animation/projects/<project>/`:
+
+```js
+import { createTerrainField } from '../../asset-library/terrain/field.js';
+import { buildTerrain } from '../../asset-library/terrain/mesh.js';
+import { planVegetation } from '../../asset-library/vegetation/population.js';
+import { buildVegetationInstances } from '../../asset-library/vegetation/instances.js';
+import { createOcean, createRiver } from '../../asset-library/water/surfaces.js';
+import { createRoad, createBridge, createRouteFollower } from '../../asset-library/infrastructure/routes.js';
+import { createCartoonCharacter } from '../../asset-library/characters/cartoon-humanoid.js';
+import { createAirliner, createNavalFighter } from '../../asset-library/vehicles/aircraft.js';
+import { createCarrier } from '../../asset-library/vehicles/carrier.js';
+import { createWoodenBoat } from '../../asset-library/vehicles/boat.js';
+import { createGlacialSet } from '../../asset-library/environment/ice.js';
+import { createSpillwayDam } from '../../asset-library/infrastructure/dam.js';
+import { createRailwayPlatform } from '../../asset-library/architecture/railroad-kit.js';
+import { createTreeSpecies } from '../../asset-library/vegetation/species.js';
+import { createAtmosphere } from '../../asset-library/environment/atmosphere.js';
+import { createCanalNetwork, createGateHandwheel } from '../../asset-library/infrastructure/canal.js';
+import { createSpillwayDam } from '../../asset-library/infrastructure/dam.js';
+import { createGlobe, latLonToXYZ, xyzToLatLon } from '../../asset-library/planet/globe.js';
+import { createStarfield } from '../../asset-library/planet/starfield.js';
+import { loadEarthTextures } from '../../asset-library/planet/earth-textures.js';
+// Legacy compatibility exports are available from asset-library/compat/legacy/index.js.
+import { sampleKeys, fitSphereDistance, orbitPosition } from '../../asset-library/camera/keyframes.js';
+import { createCoastalHouse, createTimberPier, createLowPolyCar } from '../../asset-library/architecture/coastal-kit.js';
+import { chunkVegetation, visibleVegetationChunks } from '../../asset-library/vegetation/chunks.js';
+import { createBird, createDolphin } from '../../asset-library/nature/wildlife.js';
+import { createBuilding, BUILDING_DESIGNS } from '../../asset-library/architecture/buildings.js';
+import { createLandmark } from '../../asset-library/architecture/landmarks.js';
+import { createUtilityVehicle } from '../../asset-library/vehicles/utility.js';
+import { merchantShip } from '../../asset-library/vehicles/merchant-sailboat.js';
+import { makeHeavyHaul } from '../../asset-library/vehicles/heavy-haul.js';
+import { createSatellite } from '../../asset-library/space/satellite.js';
+import { hullGeometry as createBulbousHull } from '../../asset-library/vehicles/bulbous-bow-hull.js';
+import { yardDetail, transmissionDetail } from '../../asset-library/infrastructure/substation.js';
+import { createPowerPylon, createTransformer } from '../../asset-library/infrastructure/electrical-grid.js';
+import { createMegafauna, createKelp } from '../../asset-library/nature/megafauna.js';
+import { createParticleField, createPathParticles, createCampfire } from '../../asset-library/effects/particles.js';
+```
+
+Pure placement tests can be run from the `Animation/` directory:
+
+```sh
+node --test asset-library/test.mjs
+```
+
+The preview integration is exposed as `createLandscapePreview(scene, camera, options)`; it returns `update`, `dispose` and statistics. A host project supplies the renderer, camera and lights.
+
+## Extraction status
+
+**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield, camera keyframe/framing helpers, spatial forest chunks, wildlife prefabs, modular settlement buildings/landmarks, utility vehicles, prehistoric fauna, particle effects and the preserved legacy procedural asset pack.
+
+**Catalogued for later passes:** full vegetation understorey and advanced biome scatter presets; planet-world app-level atlas/editor, island settlement, quest/gameplay systems and any texture/map bundling pending source provenance review; shot-specific camera orientation and choreography remain production-owned. Generic globe/starfield, camera math, coast house/pier/car prefabs are extracted. Visual QA and edge-case validation remain.
+
+The original Black Box Journey vegetation and water files depend on story camera corridors, project-specific field functions, road distance, named sites and local engine modules. This library extracts their reusable patterns behind caller-supplied adapters rather than copying the tightly coupled files verbatim.
+
+## API principles
+
+1. Caller owns terrain sampling, biome values, geometry, materials, exclusion zones and scene lifecycle.
+2. All procedural population is deterministic for a fixed seed and config.
+3. Coordinates use caller-defined world units; the Black Box Journey source uses metres.
+4. Every generated scene object has an explicit update/dispose contract where applicable.
+5. Generic modules contain no story timing, narration, named locations, camera paths or hidden project imports.
+6. Validate geometry, resource disposal, shader compilation and visual quality in the consuming browser renderer before production use.
+
+## Quality gate
+
+- No production project's private `world/`, `cast/`, `direction/` or local `engine/` imports.
+- Explicit dimensions, orientation, origin and ground contact.
+- Deterministic repeat tests and boundary tests for procedural systems.
+- Browser smoke test and visual review for shader/mesh assets.
+- Source branch/path and third-party license provenance retained.
+- Approved productions remain untouched.

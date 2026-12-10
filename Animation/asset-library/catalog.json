@@ -1,0 +1,1039 @@
+{
+  "schemaVersion": 1,
+  "library": "Animation/asset-library",
+  "engine": {
+    "name": "Three.js",
+    "version": "r170",
+    "source": "Animation/engine/vendor/three.module.js",
+    "license": "MIT"
+  },
+  "assets": [
+    {
+      "id": "terrain.field.black-box-journey",
+      "name": "Deterministic geographic field",
+      "category": "environment/terrain",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/field.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "metres",
+      "origin": "world XZ; Y=mean sea level",
+      "api": "terrain/field.js: createTerrainField(config) -> {height(x,z), normal(x,z), biome(x,z), coastX(z), riverZ(x)}",
+      "validation": [
+        "deterministic seed",
+        "finite height/normal",
+        "coast/river continuity"
+      ],
+      "notes": "First reusable extraction; source geography has project-specific bounds and named engineered pads, all made configurable."
+    },
+    {
+      "id": "terrain.mesh.black-box-journey",
+      "name": "Connected terrain mesh",
+      "category": "environment/terrain",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/terrain.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "terrain.field.black-box-journey",
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "metres",
+      "origin": "field bounds",
+      "api": "terrain/mesh.js: buildTerrain(scene, field, options) -> {mesh, geometry, material, stats, dispose}",
+      "validation": [
+        "indexed geometry",
+        "finite vertex attributes",
+        "continuous boundary"
+      ],
+      "notes": "Adapter-based extraction; biome colors and nonuniform axis sampling retained as configurable options."
+    },
+    {
+      "id": "vegetation.regional-forest",
+      "name": "Seeded regional multi-species vegetation",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "terrain field",
+        "infrastructure setback",
+        "camera clearance"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Decouple populationPlan/buildVegetation from choreography and road imports",
+      "notes": "Reusable seeded placement, InstancedMesh batching and seven generic species presets are extracted; source-specific terrain exclusions and exact production forest density remain configurable rather than hardcoded."
+    },
+    {
+      "id": "infrastructure.roads-bridge",
+      "name": "Road ribbons, bridge and traffic",
+      "category": "environment/infrastructure",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/infrastructure.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "terrain field",
+        "Three.js",
+        "project geometry helpers"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Extract route ribbon, road surface, bridge prefab and vehicle update separately",
+      "notes": "Generic route ribbons, road surface, bridge geometry and route follower are extracted as infrastructure/routes-road-bridge; source-specific alignments and traffic remain project-owned."
+    },
+    {
+      "id": "water.ocean-river",
+      "name": "Ocean, river and water shader",
+      "category": "environment/water",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/water.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "terrain field",
+        "Three.js shader materials"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "buildWater(scene,field,options) -> update(time,camera,underwater)",
+      "notes": "Generic ocean shader and river ribbon are extracted separately as water.ocean.surface and water.river.ribbon; source-specific coast/terrain coupling remains project-owned."
+    },
+    {
+      "id": "character.cartoon-ik",
+      "name": "Volumetric cartoon actor with analytic IK",
+      "category": "characters/rigs",
+      "status": "reference",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/cast/actor.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "project engine geometry",
+        "two-bone solver",
+        "actor motion state"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Separate rig geometry, configurable costume, IK solver and locomotion state",
+      "notes": "Historical candidate superseded by the generic extracted characters/cartoon-humanoid.js and characters/ik.js modules; source retained for provenance."
+    },
+    {
+      "id": "vehicle.prehistoric-boat",
+      "name": "Small wooden boat with sail and oars",
+      "category": "vehicles/watercraft",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/boat.js",
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "vehicles/boat.js: createWoodenBoat(parent,{length,beam,woodColor,sailColor,sail,oars})",
+      "notes": "Generic hull/deck/cockpit/mast/sail/oars builder; no Beringia engine or timeline imports."
+    },
+    {
+      "id": "environment.glacial-ice",
+      "name": "Glacial wall, ice sheets and pressure ridges",
+      "category": "environment/biomes",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/ice-sheets.js",
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "environment/ice.js: createGlacialSet(parent,{width,height,depth,ridges,pools,seed})",
+      "notes": "Parametric glacial cliff bands, side cliffs, deterministic pressure ridges and melt pools; story actors, snow timing and shot state excluded."
+    },
+    {
+      "id": "vehicle.aircraft.fighter",
+      "name": "Generic unarmed naval fighter",
+      "category": "vehicles/aircraft",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/carrier-launch/world/fighter.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "units": "metres (source dimensions)",
+      "origin": "nose +X; ground wheel bottoms Y=0",
+      "api": "vehicles/aircraft.js: createNavalFighter(parent,{scale,bodyColor,accentColor})",
+      "notes": "Generic unarmed fighter silhouette; story launch choreography, gear animation and project helper imports excluded."
+    },
+    {
+      "id": "environment.carrier",
+      "name": "Aircraft carrier hull and flight deck",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/carrier-launch/world/carrier.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "vehicles/carrier.js: createCarrier(parent,{skiJump,length,beam,deckHeight,detail})",
+      "notes": "Parametric hull, continuous flight deck, optional ski-jump profile and generic island; original carrier launch timing and catapult mechanics excluded."
+    },
+    {
+      "id": "vehicle.airliner",
+      "name": "Stylized twin-engine airliner",
+      "category": "vehicles/aircraft",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/contrails/world/aircraft.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "vehicles/aircraft.js: createAirliner(parent,{scale,bodyColor,wingColor,accentColor,animateFans})",
+      "notes": "Generic twin-engine airliner, engines, rotating fan groups, windows, winglets and tail; removed cross-project Carrington Event geometry import."
+    },
+    {
+      "id": "environment.dam",
+      "name": "Full Aral Sea dam production scene",
+      "category": "architecture/infrastructure",
+      "status": "reference",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/dam.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "See extracted asset infrastructure.dam.spillway",
+      "notes": "Source production scene remains coupled to Aral Sea terrain, actors and flow choreography. Its reusable spillway/riprap subset is already extracted as infrastructure.dam.spillway."
+    },
+    {
+      "id": "environment.irrigation",
+      "name": "Interconnected irrigation canals",
+      "category": "architecture/infrastructure",
+      "status": "reference",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/irrigation.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "See extracted asset infrastructure.canal-network",
+      "notes": "Source production irrigation scene remains coupled to crops, tanks and flow choreography. Its reusable canal network and handwheel are already extracted as infrastructure.canal-network."
+    },
+    {
+      "id": "environment.railroad-world",
+      "name": "Railroad Studio production scenery family",
+      "category": "environments/transport",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/scenery.js",
+        "commit": "50ef4712289d19db399a190ab2a6a1eb3ee659a6"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "architecture/railroad-kit.js: createRailwayPlatform(parent,{length,width,platformHeight,railGauge,sleepers,canopy})",
+      "notes": "Only the generic platform/track/canopy subset is extracted as architecture/railway.platform-kit; branded scenery, station textures and scene composition remain source references."
+    },
+    {
+      "id": "planet.earth-orbit",
+      "name": "Planet-scale Earth/orbit scene",
+      "category": "environment/planetary",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "caller-hosted atlas images"
+      ],
+      "license_status": "third-party texture provenance required",
+      "api": "planet/globe.js: createGlobe(), latLonToXYZ(), xyzToLatLon(); planet/earth-textures.js: loadEarthTextures({baseUrl,loader})",
+      "notes": "Reusable globe shell, starfield, coordinate transforms and Earth atlas texture loader are extracted. The original 8K/4K map images are referenced rather than copied; source provenance and Natural Earth credit are documented in planet/EARTH_ASSETS.md.",
+      "validation": [
+        "globe coordinate round-trip",
+        "texture loader URL and colour-space test",
+        "texture ownership/disposal test"
+      ]
+    },
+    {
+      "id": "render.three-demo",
+      "name": "Three.js render benchmark harness",
+      "category": "tools/validation",
+      "status": "reference",
+      "source": {
+        "branch": "arena/38062073-books",
+        "path": "editing/three-demo/",
+        "commit": "1f7786934a3af25a3f99e09d72857922fe5ba1f5"
+      },
+      "dependencies": [
+        "browser renderer"
+      ],
+      "license_status": "project-authored; confirm before external redistribution",
+      "api": "Use as future asset preview/performance harness reference",
+      "notes": "Not a reusable model itself."
+    },
+    {
+      "id": "vegetation.population.seeded",
+      "name": "Deterministic biome-aware vegetation placement",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [],
+      "license_status": "new generic extraction from project-authored logic; confirm before external redistribution",
+      "units": "world units",
+      "origin": "caller-defined XZ bounds",
+      "api": "vegetation/population.js: planVegetation({bounds,cellSize,seed,sampleBiome,species,exclude}) -> {placements,counts,stats}",
+      "validation": [
+        "seed repeatability",
+        "bounds enforcement",
+        "species elevation filtering",
+        "caller exclusions"
+      ],
+      "notes": "Decouples species selection and spatial population from project camera corridors, road paths and named story sites."
+    },
+    {
+      "id": "vegetation.instances.three",
+      "name": "Species InstancedMesh builder",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction; confirm before external redistribution",
+      "units": "world units",
+      "origin": "caller-defined ground contact",
+      "api": "vegetation/instances.js: buildVegetationInstances(parent,placements,speciesAssets,options)",
+      "validation": [
+        "one batch per species",
+        "instance count matches placements",
+        "dispose removes batches"
+      ],
+      "notes": "Accepts caller-owned geometry/materials and ground-height callback; no baked tree species meshes."
+    },
+    {
+      "id": "water.ocean.surface",
+      "name": "Configurable animated ocean shader",
+      "category": "environment/water",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/water.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored shader; confirm before external redistribution",
+      "units": "world units",
+      "origin": "horizontal XZ plane at configured Y",
+      "api": "water/surfaces.js: createOcean(parent,options) -> {mesh,uniforms,update,dispose}",
+      "validation": [
+        "shader compilation in browser",
+        "uniform update",
+        "resource disposal"
+      ],
+      "notes": "Parameterized wave height, shallow/deep color mix, fresnel, glint and underwater tint; no project coastline or story coordinates."
+    },
+    {
+      "id": "water.river.ribbon",
+      "name": "Continuous river ribbon mesh",
+      "category": "environment/water",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/water.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction; confirm before external redistribution",
+      "units": "world units",
+      "origin": "caller-provided XZ centreline",
+      "api": "water/surfaces.js: createRiver(parent,points,{width,y,color,material})",
+      "validation": [
+        "minimum two points",
+        "continuous indexed ribbon",
+        "finite vertex attributes"
+      ],
+      "notes": "Takes arbitrary centreline points and no longer imports the source project's riverZ or terrainHeight functions."
+    },
+    {
+      "id": "infrastructure.routes-road-bridge",
+      "name": "Parametric routes, road ribbons and bridge",
+      "category": "environment/infrastructure",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/infrastructure.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored geometry patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-defined XZ route and XYZ bridge endpoints",
+      "api": "infrastructure/routes.js: distanceToPolyline, createRibbon, createRoad, createBridge, createRouteFollower",
+      "validation": [
+        "polyline distance tests",
+        "positive width/span validation",
+        "resource disposal"
+      ],
+      "notes": "Separates generic road/bridge geometry and route following from source project roads, traffic props, labels, site coordinates and geometry helper bundle."
+    },
+    {
+      "id": "character.cartoon-humanoid-ik",
+      "name": "Stylized dimensional cartoon humanoid with analytic IK",
+      "category": "characters/rigs",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/cast/actor.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "styleReference": {
+        "branch": "main",
+        "path": "Animation/STYLE_GUIDE.md",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "characters/ik.js"
+      ],
+      "license_status": "new generic extraction inspired by project-authored character system; confirm before external redistribution",
+      "units": "metres / caller-defined world units",
+      "origin": "root at character ground origin; +Y up; +Z forward",
+      "api": "characters/cartoon-humanoid.js: createCartoonCharacter(parent,options) -> {root,head,torso,updatePose,dispose}; characters/ik.js: solveTwoBone(root,target,upperLength,lowerLength,pole)",
+      "validation": [
+        "two-bone reach and finite-result tests",
+        "pose targets within local rig space",
+        "browser visual/style review required"
+      ],
+      "notes": "Keeps the approved dimensional cartoon design language: oversized pale head, compact torso, clustered hair, thin tubular limbs, rounded hands/shoes and attached facial marks. Generic rig exposes direct pose targets; it does not copy story routes, character identities, costumes or action timing."
+    },
+    {
+      "id": "infrastructure.dam.spillway",
+      "name": "Parametric spillway and riprap",
+      "category": "architecture/infrastructure",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/dam.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "dam crest centered at XZ origin",
+      "api": "infrastructure/dam.js: createSpillwayDam(parent,{width,bays,waterLevel,stoneColor,gateColor})",
+      "validation": [
+        "positive bay count and width",
+        "deterministic riprap placement",
+        "browser visual review required"
+      ],
+      "notes": "Generic embankment, spillway bays, gates, chutes and deterministic instanced riprap; no Aral Sea actors, water choreography or narrative timeline."
+    },
+    {
+      "id": "architecture.railway.platform-kit",
+      "name": "Modular railway platform kit",
+      "category": "architecture/transport",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/scenery.js",
+        "commit": "50ef4712289d19db399a190ab2a6a1eb3ee659a6"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored motifs; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "platform center; +Y up",
+      "api": "architecture/railroad-kit.js: createRailwayPlatform(parent,{length,width,platformHeight,railGauge,sleepers,canopy})",
+      "validation": [
+        "parameterized dimensions",
+        "rail/sleeper layout",
+        "browser visual review required"
+      ],
+      "notes": "Generic modular platform, twin rails, sleepers, canopy supports and benches; excludes Railroad Studio branding, canvas signs, textures and app/timeline coupling."
+    },
+    {
+      "id": "vegetation.species.presets",
+      "name": "Seven reusable low-poly tree species presets",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored geometry patterns; confirm before external redistribution",
+      "units": "normalized height; caller scales to world units",
+      "origin": "root at ground contact; +Y up",
+      "api": "vegetation/species.js: createTreeSpecies(type,{height,foliageColor,barkColor}) with TREE_SPECIES",
+      "validation": [
+        "seven source species covered",
+        "geometry prefab smoke test",
+        "browser silhouette review required"
+      ],
+      "notes": "Includes conifer, fir, broadleaf, birch, acacia, sapling and snag. Population density and story-specific camera exclusions remain in separate procedural placement adapters."
+    },
+    {
+      "id": "environment.atmosphere.sky",
+      "name": "Procedural sky dome and underwater atmosphere",
+      "category": "environment/atmosphere",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/atmosphere.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored shader; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "camera-centered sky dome",
+      "api": "environment/atmosphere.js: createAtmosphere(scene,{radius,dayColor,seaColor,fogNear,fogFar}) -> {sky,update,dispose}",
+      "validation": [
+        "shader material construction smoke test",
+        "camera-centered update",
+        "browser shader compilation required"
+      ],
+      "notes": "Generic sky gradient, sun glow, drifting procedural cloud noise, lights and underwater fog blend; no story camera or field dependency."
+    },
+    {
+      "id": "infrastructure.canal-network",
+      "name": "Connected canal network and gate handwheel",
+      "category": "architecture/infrastructure",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/irrigation.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored geometry patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-provided XZ polylines",
+      "api": "infrastructure/canal.js: createCanalNetwork(parent,{paths,width,depth,...}) and createGateHandwheel(parent,options)",
+      "validation": [
+        "path minimum point count",
+        "positive channel dimensions",
+        "multi-branch and handwheel smoke tests"
+      ],
+      "notes": "Removes local terrain, roundedRoute, Actor, crops, tanks, flow particle and narrative segment imports; caller owns branch connectivity and gate animation."
+    },
+    {
+      "id": "planet.globe-textured",
+      "name": "Textured globe, cloud shell and atmosphere",
+      "category": "planet/space",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/main.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "geometry and shader extraction only; caller supplies map textures with their own provenance",
+      "units": "caller-defined sphere radius",
+      "origin": "+X longitude zero; +Y north; east toward -Z",
+      "api": "planet/globe.js: createGlobe(parent,{radius,surfaceMap,reliefMap,cloudMap,...}), latLonToXYZ(), xyzToLatLon()",
+      "validation": [
+        "latitude/longitude round-trip test",
+        "optional map-shell construction smoke test",
+        "visual shader review required"
+      ],
+      "notes": "Does not bundle 8K/4K textures. Original maps are generated procedural illustrations from Natural Earth public-domain coastlines, not satellite imagery or measured terrain; see source CREDITS.md and provenance.json."
+    },
+    {
+      "id": "planet.starfield",
+      "name": "Seeded spherical starfield",
+      "category": "planet/space",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/main.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic procedural code extraction; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "parent origin",
+      "api": "planet/starfield.js: createStarfield(parent,{count,innerRadius,outerRadius,seed,color,size,opacity})",
+      "validation": [
+        "deterministic same-seed test",
+        "geometry disposal test"
+      ],
+      "notes": "Stable seeded point cloud; no source app camera or interaction logic."
+    },
+    {
+      "id": "camera.keyframe-utilities",
+      "name": "Shape-preserving camera keyframes and framing helpers",
+      "category": "animation/camera",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/direction/curve.js and camera-rig.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic utility extraction from project-authored math",
+      "units": "caller-defined time and world units",
+      "origin": "caller-defined keyframe origin",
+      "api": "camera/keyframes.js: sampleKeys(), pointSegmentDistance(), fitSphereDistance(), orbitPosition()",
+      "validation": [
+        "interpolation sample test",
+        "point-segment distance test",
+        "camera framing test"
+      ],
+      "notes": "Only generic curve sampling and framing primitives are extracted; Black Box Journey shot timing, sites, character extents and orientation track remain project-specific."
+    },
+    {
+      "id": "architecture.coastal-kit",
+      "name": "Coastal house, timber pier and low-poly car kit",
+      "category": "architecture/transport",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/coast/town.js and coast/island.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "house/pier/car roots at local origin; +Y up; car forward +Z",
+      "api": "architecture/coastal-kit.js: createCoastalHouse(), createTimberPier(), createLowPolyCar()",
+      "validation": [
+        "positive dimension checks",
+        "construction/disposal smoke test",
+        "visual review required"
+      ],
+      "notes": "Generic standalone prefabs; removes fixed town coordinates, terrain sampling, gameplay collision and coast story interactions."
+    },
+    {
+      "id": "vegetation.streaming-chunks",
+      "name": "Spatial vegetation chunk partition and visibility",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/coast/terrain.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [],
+      "license_status": "generic utility extraction from project-authored code",
+      "units": "caller-defined world units",
+      "origin": "XZ grid with floor-based negative-coordinate handling",
+      "api": "vegetation/chunks.js: chunkVegetation(items,cellSize), visibleVegetationChunks(cells,x,z,distance)",
+      "validation": [
+        "negative and positive cell index test",
+        "visibility boundary smoke test"
+      ],
+      "notes": "Reusable spatial partition and distance visibility helper; source terrain, camera and forest density assumptions removed."
+    },
+    {
+      "id": "nature.wildlife-birds-dolphins",
+      "name": "Stylized bird and dolphin prefabs",
+      "category": "nature/wildlife",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/coast/island.js and archipelago/wildlife-models.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at local origin; +Y up",
+      "api": "nature/wildlife.js: createBird(parent,options), createDolphin(parent,options)",
+      "validation": [
+        "prefab construction/update/disposal test"
+      ],
+      "notes": "Standalone stylized animal geometry with caller-controlled placement and phase; source-specific island orbit paths, bird IDs, perch terrain and story animation removed."
+    },
+    {
+      "id": "architecture.modular-buildings",
+      "name": "Parametric low-poly building and ten house designs",
+      "category": "architecture/buildings",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/archipelago/buildings.js and erangel-homes.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "building root at local ground origin; +Y up; entrance faces +Z",
+      "api": "architecture/buildings.js: createBuilding(parent,{style,design,width,depth,height,...}); BUILDING_DESIGNS",
+      "validation": [
+        "dimension and style validation",
+        "ten preset list",
+        "construction/disposal smoke test"
+      ],
+      "notes": "Generic shell, optional windows/porch/interior and cottage/industrial/civic/warehouse profiles. Original collision/gameplay and fixed Erangel plots are not included."
+    },
+    {
+      "id": "architecture.settlement-landmarks",
+      "name": "Windmill, water tower, watchtower, solar array, container and shelter",
+      "category": "architecture/landmarks",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/archipelago/themed-sites.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at local ground origin; +Y up",
+      "api": "architecture/landmarks.js: createLandmark(parent,{type,scale,primaryColor,accentColor})",
+      "validation": [
+        "six landmark family construction/disposal smoke tests",
+        "browser silhouette review required"
+      ],
+      "notes": "Extracts common prop families from biome sites without source-specific terrain sampling, named locations, game objectives or collision."
+    },
+    {
+      "id": "vehicle.utility-jeep-buggy",
+      "name": "Utility jeep and coastal buggy",
+      "category": "vehicles/utility",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/archipelago/erangel-vehicles.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "vehicle root at ground; +Y up; forward +Z",
+      "api": "vehicles/utility.js: createUtilityVehicle(parent,{type:'jeep'|'buggy',bodyColor,glassColor,scale,roof})",
+      "validation": [
+        "jeep and buggy construction/disposal smoke tests"
+      ],
+      "notes": "Only vehicle prefab geometry and wheel animation hook; island terrain, spawn points, driving rules, collision and exit navigation remain outside."
+    },
+    {
+      "id": "nature.prehistoric-megafauna",
+      "name": "Mammoth, bison, horse, dire wolf and saber-tooth prefabs",
+      "category": "nature/wildlife",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/common.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at local ground; +Y up; facing +X",
+      "api": "nature/megafauna.js: createMegafauna(parent,{type,scale,furColor,accentColor}) and createKelp(parent,options)",
+      "validation": [
+        "five fauna types construction/update/disposal tests",
+        "kelp sway test",
+        "browser silhouette review required"
+      ],
+      "notes": "Stylized geometry and simple bob/limb motion only; Beringia actor, route, herd choreography, shot state and terrain are excluded."
+    },
+    {
+      "id": "effects.procedural-particles",
+      "name": "Seeded dust, snow, bubbles, path particles and campfire",
+      "category": "effects/particles",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/cd67ca60-books",
+        "path": "Animation/projects/beringia-crossing/world/common.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic procedural code extraction from project-authored systems; confirm before external redistribution",
+      "units": "caller-defined world units and seconds",
+      "origin": "caller-owned parent local origin",
+      "api": "effects/particles.js: createParticleField(), createPathParticles(), createCampfire()",
+      "validation": [
+        "seed determinism",
+        "absolute-time update",
+        "path particle construction",
+        "campfire disposal"
+      ],
+      "notes": "Generalized particle field for dust/snow/bubbles, arbitrary 3D polyline particles and simple campfire. Source-specific storm intensity, shot visibility, fire timings and global water registry are omitted."
+    },
+    {
+      "id": "planet.earth-texture-loader",
+      "name": "Caller-owned Earth atlas texture loader",
+      "category": "planet/space",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/carrington-event/assets/earth/CREDITS.md; Animation/projects/carrington-event/assets/earth/provenance.json",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "caller-hosted texture files"
+      ],
+      "license_status": "texture files remain governed by source provenance; loader code is a generic project-authored extraction",
+      "units": "caller-provided URL/path",
+      "origin": "no scene transform",
+      "api": "planet/earth-textures.js: loadEarthTextures({baseUrl,loader,crossOrigin}) -> {surface,relief,clouds,dispose}",
+      "validation": [
+        "explicit base URL required",
+        "surface/clouds use sRGB",
+        "relief uses linear/no colour space",
+        "partial load cleanup"
+      ],
+      "notes": "Does not copy or host large image assets. Expected filenames and source credits are documented in planet/EARTH_ASSETS.md."
+    },
+    {
+      "id": "compat.legacy-procedural-3d-kit",
+      "name": "Legacy procedural 3D foundation pack: primitives, materials, geometry, props and batching",
+      "category": "compatibility/3d-foundation",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/21f45312-books",
+        "path": "Animation/3d-assets/index.js and src/{batching,characters,geometry,materials,math,primitives,scenery,sky}.js",
+        "commit": "e95d5a300dd4b969e461522b7148eb687f3f4b3e"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored code; confirm before external redistribution",
+      "units": "caller-defined world units; source builders document local coordinates",
+      "origin": "legacy builder-specific; see source JSDoc and compat/legacy/README.md",
+      "api": "compat/legacy/index.js re-exports primitives, material factories, geometry generators, researcher/tripod props, stone/ocean/ship/anchor/signal/storefront, batching and sky dome",
+      "validation": [
+        "legacy module import test",
+        "primitive and material builder smoke tests",
+        "scene prop construction test",
+        "static mesh batching test"
+      ],
+      "notes": "Preserves a second reusable 3D library discovered on arena/21f45312-books. Unique assets include cargo ship, anchor, traffic signal, storefront, tripod camera, researcher, hero ice and pool. Some helpers overlap focused modules; prefer focused APIs for new work and use this compatibility pack for existing scenes."
+    },
+    {
+      "id": "vehicle.merchant-sailboat",
+      "name": "Period-inspired merchant sailboat with continuous hull and framed sails",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/ships.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js",
+        "legacy static-mesh batching"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "hull center at root origin; +Y up; local bow +X",
+      "api": "vehicles/merchant-sailboat.js: hullGeometry(length,beam), merchantShip(parent,{position,length,beam,masts,angle,color})",
+      "validation": [
+        "hull geometry buffer test",
+        "one/two mast construction smoke test",
+        "browser sail silhouette review required"
+      ],
+      "notes": "Standalone hull, deck, bulwarks, two configurable mast arrangements, billowed triangulated sails, standing rigging, stern fittings and attached anchor. Moored story placement and timeline excluded."
+    },
+    {
+      "id": "vehicle.heavy-haul-low-loader",
+      "name": "Coupled three-axle tractor and multi-axle low-loader with cargo",
+      "category": "vehicles/industrial-transport",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/heavy-haul.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js",
+        "legacy smooth/clamp helpers"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "source-defined transport-scale units; root offset remains caller controlled",
+      "origin": "root at local tractor/trailer center",
+      "api": "vehicles/heavy-haul.js: makeHeavyHaul(parent) -> {root,wheels,update(progress)}",
+      "validation": [
+        "coupled kingpin/fifth-wheel metadata",
+        "18 wheel assembly construction",
+        "wheel spin and travel update smoke test",
+        "visual dimension review required"
+      ],
+      "notes": "Purpose-built prime mover, connected low-loader, axles, wheels, timber saddles, cargo tank, chains and lifting lugs. Carrington-specific route and shot timing removed; update accepts normalized progress."
+    },
+    {
+      "id": "infrastructure.substation-hardware",
+      "name": "High-voltage insulators, switch bay, yard detail and bundled transmission conductors",
+      "category": "infrastructure/electrical",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/substation-detail.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-owned local origin; +Y up",
+      "api": "infrastructure/substation.js: insulator(parent,position,options), switchBay(parent,x,z), yardDetail(parent,options), transmissionDetail(parent)",
+      "validation": [
+        "insulator terminal point",
+        "three-phase switch terminal array",
+        "compact yard and transmission conductor construction smoke tests",
+        "browser geometry review required"
+      ],
+      "notes": "Generic high-voltage yard hardware and conductor geometry; no source site, actor, grid network state, storm or electrical failure choreography."
+    },
+    {
+      "id": "space.gnss-satellite",
+      "name": "Solar-panel satellite with service bus and articulated antenna dish",
+      "category": "space/vehicles",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/technology.js satellite() helper",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "legacy static mesh batching"
+      ],
+      "license_status": "generic extraction from original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root origin at satellite bus center",
+      "api": "space/satellite.js: createSatellite(parent,{position,scale,bodyColor,panelColor,frameColor,antennaColor})",
+      "validation": [
+        "construction and transform test",
+        "dish update and disposal test"
+      ],
+      "notes": "Standalone GNSS-style bus, twin gridded solar wings, dish and antenna mast. Source orbital coordinates, pulse animation and receiver simulation are excluded."
+    },
+    {
+      "id": "vehicle.integrated-bulbous-hull",
+      "name": "Integrated bulbous-bow cargo ship hull geometry",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/bulbous-bow/assets/ship.js hullGeometry/hullPoint/stemZ",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "source ship units; scale at consuming root",
+      "origin": "ship centerline origin; +Y up, bow at negative Z",
+      "api": "vehicles/bulbous-bow-hull.js: hullGeometry({bulb,miniature}), hullPoint(), stemZ(), bulbSurfacePoints(), exposedBulbWidth()",
+      "validation": [
+        "indexed geometry construction",
+        "single connected hull metadata",
+        "bulb/no-bulb and miniature mode tests"
+      ],
+      "notes": "Extracts the advanced continuous cargo hull with integrated bulb, stem, keel and paint material groups; excludes source-specific container layout, bridge superstructure, ship name and shot composition."
+    },
+    {
+      "id": "infrastructure.electrical-grid-pylon-transformer",
+      "name": "Lattice power pylon and cutaway distribution transformer",
+      "category": "infrastructure/electrical",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/infrastructure.js pylon()/transformer()",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "prefabs use caller root positions and +Y up",
+      "api": "infrastructure/electrical-grid.js: createPowerPylon(parent,{position,height,phaseSpacing}), createTransformer(parent,{position,cutaway,bodyColor})",
+      "validation": [
+        "three phase pylon terminal metadata",
+        "HV/LV transformer terminal metadata",
+        "cutaway core construction smoke test"
+      ],
+      "notes": "Generic transmission lattice and utility transformer hardware. Grid field effects, route lines, fixed substation layout, actor, labels and story state are excluded."
+    }
+  ]
+}
