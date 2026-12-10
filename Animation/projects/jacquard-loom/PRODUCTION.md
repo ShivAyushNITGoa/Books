@@ -252,10 +252,17 @@ is now pictureRevision 2, still preview-only. Cache bust `loom-r03`.
 **QA (R02)**
 
 - New `tests/shimmer.mjs` (18-px tiles, caption band masked, middle second of every run):
-  A-B-A tiles **446 → 396**. Per window: head 25.4 s 30 → 0, cards 165 → 157 (spot check 59 → 17 at
-  32.875 s), threads 49.3 s 69 → 60, weave 87 → 84. What remains is reciprocating mechanism motion
+  A-B-A tiles **446 → 389**. Per window: head 25.4 s 30 → 0, cards 165 → 150 (spot check 59 → 17 at
+  32.875 s), threads 49.3 s 69 → 60, weave 87 → 84, all London/digital windows 0. What remains is reciprocating mechanism motion
   (the beater/prism reversing in close-up, the 5-picks/s burst), not texture shimmer.
 - qa-snap contact sheets of every scene: no page errors.
+- `tests/film.mjs` **passed** (welded gap and boundary jump 2.38 unchanged, deterministic seeks, live
+  sync, mobile 390 px, native 2K still). `tests/frames.mjs` **passed** (labels 15, pins 32, chain
+  cards 19, swap 221 → 1235 green pixels, no NaN geometry).
+- `tests/flicker.mjs` (1284 frames, 113 windows): **0 A-B-A flicker**. The "pop" list grows from 17
+  to 29 entries because the card-chain step is now a 0.44 s eased move instead of a 0.22 s snap: one
+  step shows up as up to 7 consecutive moving frames (e.g. 27.67–27.92 s) rather than 1–2 jump frames.
+  Every entry is still a loom mechanism move in a still close-up.
 
 ## Run
 
