@@ -48,6 +48,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/bulbous-bow-hull.js` — continuous integrated bulbous-bow cargo hull geometry.
 - `vehicles/bulbous-bow-cargo-ship.js` — full container vessel with deck, cargo stacks, bridge and stern propeller.
 - `space/satellite.js` — GNSS-style satellite bus, solar panels and articulated antenna dish.
+- `space/solar-effects.js` — procedural sun, analytic dipole magnetosphere and aurora curtains.
 - `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
 - `infrastructure/electrical-grid.js` — lattice transmission pylon and cutaway distribution transformer prefabs.
 - `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
