@@ -1,40 +1,62 @@
 # Reusable 3D Asset Library
 
-This branch establishes a reusable Three.js asset library extracted by audit from all 17 repository branches (main + 16 arena branches). It is deliberately separate from production projects. The initial deliverable includes a catalog, branch/source audit, extraction rules, and the first reusable procedural terrain modules.
+A staged, reusable Three.js asset library established after auditing all 17 repository branches (main + 16 arena branches). It lives separately from film productions so reusable modules can evolve without changing locked deliverables.
 
-## Goals
-- Reuse proven geometry, materials, procedural systems, rigs, and motion patterns instead of rebuilding them per film.
-- Preserve the approved stylized dimensional-cartoon look and the engine's existing Three.js conventions.
-- Keep every asset deterministic, configurable, documented, and independently testable.
-- Track source branch/path and licensing/provenance for every extracted asset.
+## Library contents
 
-## Structure
-- `catalog.json` — machine-readable index and source map.
-- `AUDIT.md` — branch-by-branch findings and reuse ranking.
-- `PROVENANCE.md` — licensing and extraction policy.
-- `terrain/field.js` — deterministic geographic height/biome field (first extracted module).
-- `terrain/mesh.js` — connected terrain mesh builder (first extracted module).
-- Planned modules: vegetation, water, roads/bridges, buildings/industrial sites, boats, aircraft, characters, camera rigs, motion helpers, props, and preview scenes.
+- `catalog.json` — machine-readable asset index, provenance, dependencies, API and validation status.
+- `AUDIT.md` — branch-by-branch findings and reuse priorities.
+- `PROVENANCE.md` — licensing, attribution and extraction rules.
+- `terrain/field.js` — deterministic elevation, coast, river and biome sampling.
+- `terrain/mesh.js` — connected indexed terrain mesh with biome vertex colours.
+- `vegetation/population.js` — seeded biome-aware species placement with caller exclusions.
+- `vegetation/instances.js` — caller-supplied species geometry/material batching through Three.js InstancedMesh.
+- `water/surfaces.js` — configurable animated ocean shader and continuous river ribbon.
+- `examples/landscape-preview.js` — integration example using terrain + vegetation + water.
+- `test.mjs` — Node test entry point for pure procedural modules.
 
-## Current runtime contract
-The first terrain modules target the repository's vendored Three.js module at `Animation/engine/vendor/three.module.js`. Import from a project using:
+## Runtime and import examples
+
+The rendering modules target the repository's vendored Three.js r170 module at `Animation/engine/vendor/three.module.js`. From a project under `Animation/projects/<project>/`:
+
 ```js
-import { createTerrainField } from '../asset-library/terrain/field.js';
-import { buildTerrain } from '../asset-library/terrain/mesh.js';
+import { createTerrainField } from '../../asset-library/terrain/field.js';
+import { buildTerrain } from '../../asset-library/terrain/mesh.js';
+import { planVegetation } from '../../asset-library/vegetation/population.js';
+import { buildVegetationInstances } from '../../asset-library/vegetation/instances.js';
+import { createOcean, createRiver } from '../../asset-library/water/surfaces.js';
 ```
-The field module exposes deterministic sampling functions; the mesh builder accepts a field adapter/configuration and returns geometry/mesh/stats. See module docs for API and limitations.
+
+Pure placement tests can be run from the `Animation/` directory:
+
+```sh
+node --test asset-library/test.mjs
+```
+
+The preview integration is exposed as `createLandscapePreview(scene, camera, options)`; it returns `update`, `dispose` and statistics. A host project supplies the renderer, camera and lights.
 
 ## Extraction status
-The audit is complete at the branch/tree level. This is a staged library: terrain is the first executable extraction. Other high-value families are cataloged with source references and are not yet copied wholesale because many are coupled to project-specific engines, timelines, story coordinates, DOM canvas labels, or actor choreography. They must be decoupled and validated before being promoted.
 
-## Quality gate for every new asset
-1. No imports from a production project's private `world/`, `cast/`, `direction/`, or local `engine/` unless the dependency is explicitly vendored/adapted in this library.
-2. No hard-coded story timing, camera path, narration cue, or location-specific coordinates in generic APIs.
-3. Configurable scale, palette/materials, detail level, and deterministic seed where relevant.
-4. Explicit origin, units, dimensions, orientation, bounding box, and update/dispose behavior.
-5. Browser smoke test + deterministic repeat test + bounding/ground-contact test.
-6. Source branch/path and third-party/license provenance recorded in catalog.
-7. Preserve approved style guide and avoid silently changing locked/approved productions.
+**Executable generic modules:** terrain field, terrain mesh, vegetation population planner, vegetation InstancedMesh builder, ocean surface and river ribbon.
 
-## Source branches
-This branch is based on `main`; no source branch or production project was modified. See [AUDIT.md](./AUDIT.md).
+**Catalogued, not yet extracted:** full vegetation species geometry/understorey, road and bridge infrastructure, atmospheric sky/fog, character and IK rig, boats, aircraft/carrier, dams/canals, railroad scenery, planet/orbit assets, camera and choreography helpers.
+
+The original Black Box Journey vegetation and water files depend on story camera corridors, project-specific field functions, road distance, named sites and local engine modules. This library extracts their reusable patterns behind caller-supplied adapters rather than copying the tightly coupled files verbatim.
+
+## API principles
+
+1. Caller owns terrain sampling, biome values, geometry, materials, exclusion zones and scene lifecycle.
+2. All procedural population is deterministic for a fixed seed and config.
+3. Coordinates use caller-defined world units; the Black Box Journey source uses metres.
+4. Every generated scene object has an explicit update/dispose contract where applicable.
+5. Generic modules contain no story timing, narration, named locations, camera paths or hidden project imports.
+6. Validate geometry, resource disposal, shader compilation and visual quality in the consuming browser renderer before production use.
+
+## Quality gate
+
+- No production project's private `world/`, `cast/`, `direction/` or local `engine/` imports.
+- Explicit dimensions, orientation, origin and ground contact.
+- Deterministic repeat tests and boundary tests for procedural systems.
+- Browser smoke test and visual review for shader/mesh assets.
+- Source branch/path and third-party license provenance retained.
+- Approved productions remain untouched.
