@@ -24,15 +24,15 @@ export function createLandscapePreview(scene,camera,options={}){
  const broadleaf=new THREE.IcosahedronGeometry(.8,1);
  const birch=new THREE.IcosahedronGeometry(.6,1);
  const vegetation=buildVegetationInstances(scene,population.placements,{
-  pine:{geometry:pine,material:foliage,height:1.8,width:.55},
-  broadleaf:{geometry:broadleaf,material:foliage,height:1.5,width:.9},
-  birch:{geometry:birch,material:foliage,height:1.7,width:.65},
+  pine:{geometry:pine,material:foliage,height:1.8,width:.55,originOffset:.9},
+  broadleaf:{geometry:broadleaf,material:foliage,height:1.5,width:.9,originOffset:.9},
+  birch:{geometry:birch,material:foliage,height:1.7,width:.65,originOffset:.85},
  },{yAt:(x,z)=>field.height(x,z)});
  const trunkGeometry=new THREE.CylinderGeometry(.08,.13,1,6);
  const barkMaterial=new THREE.MeshPhongMaterial({color:'#766348'});
  const trunkPlacements=population.placements.map(p=>({...p,species:'trunk'}));
  const trunks=buildVegetationInstances(scene,trunkPlacements,{trunk:{geometry:trunkGeometry,material:barkMaterial,height:.8,width:.8}},
-  {yAt:(x,z,p)=>field.height(x,z)+p.scale*.32});
+  {yAt:(x,z,p)=>field.height(x,z)+p.scale*.4});
  const ocean=createOcean(scene,options.ocean||{});
  const riverPoints=[];
  for(let i=0;i<=90;i++){const x=-900+i/90*1800;riverPoints.push([x,field.riverZ(x)]);}
