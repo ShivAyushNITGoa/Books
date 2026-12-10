@@ -1,4 +1,4 @@
-import * as THREE from '../../../engine/vendor/three.module.js';
+import * as THREE from '../../../../engine/vendor/three.module.js';
 import { smooth } from './math.js';
 
 // Procedural BufferGeometry generators. No textures, no imports — every shape
