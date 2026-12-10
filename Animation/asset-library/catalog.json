@@ -221,7 +221,7 @@
       "id": "environment.dam",
       "name": "Full Aral Sea dam production scene",
       "category": "architecture/infrastructure",
-      "status": "catalogued",
+      "status": "reference",
       "source": {
         "branch": "arena/ee0ab61f-books",
         "path": "Animation/projects/aral-sea/world/dam.js",
@@ -231,14 +231,14 @@
         "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "infrastructure/dam.js: createSpillwayDam(parent,{width,bays,waterLevel,stoneColor,gateColor})",
-      "notes": "Full Aral Sea scene remains coupled to its actors, terrain and flow choreography; generic spillway/riprap geometry is extracted separately as infrastructure.dam.spillway."
+      "api": "See extracted asset infrastructure.dam.spillway",
+      "notes": "Source production scene remains coupled to Aral Sea terrain, actors and flow choreography. Its reusable spillway/riprap subset is already extracted as infrastructure.dam.spillway."
     },
     {
       "id": "environment.irrigation",
       "name": "Interconnected irrigation canals",
       "category": "architecture/infrastructure",
-      "status": "catalogued",
+      "status": "reference",
       "source": {
         "branch": "arena/ee0ab61f-books",
         "path": "Animation/projects/aral-sea/world/irrigation.js",
@@ -248,8 +248,8 @@
         "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "infrastructure/canal.js: createCanalNetwork(parent,{paths,width,depth,liningColor,waterColor,waterLevel}) and createGateHandwheel(parent,options)",
-      "notes": "Full Aral Sea production system remains coupled to crops, tanks and flow animation; generic canal ribbon and handwheel are extracted separately as infrastructure.canal-network."
+      "api": "See extracted asset infrastructure.canal-network",
+      "notes": "Source production irrigation scene remains coupled to crops, tanks and flow choreography. Its reusable canal network and handwheel are already extracted as infrastructure.canal-network."
     },
     {
       "id": "environment.railroad-world",
@@ -272,19 +272,24 @@
       "id": "planet.earth-orbit",
       "name": "Planet-scale Earth/orbit scene",
       "category": "environment/planetary",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/941392c8-books",
         "path": "Animation/projects/planet-world/",
         "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
       },
       "dependencies": [
-        "earth textures and maps",
-        "Three.js"
+        "Three.js r170",
+        "caller-hosted atlas images"
       ],
       "license_status": "third-party texture provenance required",
-      "api": "Review project modules and per-texture provenance before extraction",
-      "notes": "Reusable globe shell, optional caller-supplied surface/relief/cloud maps, deterministic starfield and geographic coordinate conversion are extracted as planet.globe-textured and planet.starfield. Original generated 8K/4K maps are not duplicated; preserve their Natural Earth/original-procedural provenance and use the source's deterministic build recipe if those maps are needed."
+      "api": "planet/globe.js: createGlobe(), latLonToXYZ(), xyzToLatLon(); planet/earth-textures.js: loadEarthTextures({baseUrl,loader})",
+      "notes": "Reusable globe shell, starfield, coordinate transforms and Earth atlas texture loader are extracted. The original 8K/4K map images are referenced rather than copied; source provenance and Natural Earth credit are documented in planet/EARTH_ASSETS.md.",
+      "validation": [
+        "globe coordinate round-trip",
+        "texture loader URL and colour-space test",
+        "texture ownership/disposal test"
+      ]
     },
     {
       "id": "render.three-demo",
@@ -827,6 +832,32 @@
         "campfire disposal"
       ],
       "notes": "Generalized particle field for dust/snow/bubbles, arbitrary 3D polyline particles and simple campfire. Source-specific storm intensity, shot visibility, fire timings and global water registry are omitted."
+    },
+    {
+      "id": "planet.earth-texture-loader",
+      "name": "Caller-owned Earth atlas texture loader",
+      "category": "planet/space",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/carrington-event/assets/earth/CREDITS.md; Animation/projects/carrington-event/assets/earth/provenance.json",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "caller-hosted texture files"
+      ],
+      "license_status": "texture files remain governed by source provenance; loader code is a generic project-authored extraction",
+      "units": "caller-provided URL/path",
+      "origin": "no scene transform",
+      "api": "planet/earth-textures.js: loadEarthTextures({baseUrl,loader,crossOrigin}) -> {surface,relief,clouds,dispose}",
+      "validation": [
+        "explicit base URL required",
+        "surface/clouds use sRGB",
+        "relief uses linear/no colour space",
+        "partial load cleanup"
+      ],
+      "notes": "Does not copy or host large image assets. Expected filenames and source credits are documented in planet/EARTH_ASSETS.md."
     }
   ]
 }
