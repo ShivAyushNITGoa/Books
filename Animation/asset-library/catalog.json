@@ -1419,6 +1419,31 @@
         "geometry disposal smoke test"
       ],
       "notes": "Alternative outlined/unlit 3D graphic style to the dimensional cartoon humanoid. Uses shared module-level palette materials; per-figure disposal releases geometry but intentionally leaves cached materials alive for other figures."
+    },
+    {
+      "id": "infrastructure.segmented-storage-tank",
+      "name": "Riveted cylindrical steel storage tank with hinged shell panels and roof",
+      "category": "infrastructure/industrial",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/635bbdb1-books",
+        "path": "Animation/projects/molasses-flood-rebuilt/world/tank.js",
+        "commit": "1de4c87793ca30c83432027e05a5331b4df36083"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "tank center at root origin; +Y up",
+      "api": "infrastructure/storage-tank.js: createSegmentedStorageTank(parent,{position,radius,height,segments,thickness,baseColor,roofColor,...}); setCollapse(progress,options)",
+      "validation": [
+        "12-panel tank construction",
+        "hinge articulation update",
+        "roof drop/tilt update",
+        "dispose lifecycle"
+      ],
+      "notes": "Generic riveted tank shell with independent curved steel panels, bolted seams and roof. Molasses-specific labels, leaks, episode timing and collapse sequence are not copied; collapse progress is caller-controlled."
     }
   ]
 }
