@@ -251,3 +251,13 @@ Both assets have focused Node smoke tests. The hull API exposes a miniature geom
 
 
 - **Electrical grid prefabs:** added a generic lattice transmission pylon with three exposed phase terminals and a utility transformer with HV/LV bushings plus optional cutaway core/windings. These complement the extracted insulators, switch bays, yard and bundled conductors without importing Carrington's full grid simulation or location layout.
+
+
+## Additional branch extraction: Aral Sea workshop, wetland and fishing assets
+
+- **Interior architecture:** extracted a room shell with real window openings, ceiling and wall framing, plus table, shelf and texture-backed framed map.
+- **Mechanical props:** extracted six-spoke handwheel, pump/motor, gear and woven basket. These are not coupled to the lock or irrigation control logic.
+- **Fishing craft:** extracted the small working/stranded fishing boat, continuous ring hull, cabin, mast, net, buoys, rudder and propeller as a caller-placed prefab.
+- **Wetland life:** extracted deterministic reed clumps with wind sway and a fish prefab with a pivoted swimming tail. The source's full wetland terrain, water, dust and fixed cluster composition remain scene-level systems.
+
+All new modules are covered by construction/animation smoke tests and catalogued with their source branch and commit.
