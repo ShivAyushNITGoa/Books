@@ -9,6 +9,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `PROVENANCE.md` — licensing, attribution and extraction rules.
 - `terrain/field.js` — deterministic elevation, coast, river and biome sampling.
 - `terrain/mesh.js` — connected indexed terrain mesh with biome vertex colours.
+- `terrain/delta.js` — branching dry-delta channel relief with raised banks and salt crystals.
 - `vegetation/population.js` — seeded biome-aware species placement with caller exclusions.
 - `vegetation/instances.js` — caller-supplied species geometry/material batching through Three.js InstancedMesh.
 - `water/surfaces.js` — configurable animated ocean shader and continuous river ribbon.
@@ -57,6 +58,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
 - `infrastructure/electrical-grid.js` — lattice transmission pylon and cutaway distribution transformer prefabs.
 - `infrastructure/storage-tank.js` — riveted segmented steel tank with independently hinged panels and caller-controlled roof collapse.
+- `infrastructure/waterwheel.js` — timber undershot waterwheel with animated paddles.
 - `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
 - `planet/earth-textures.js` — explicit-path loader for the documented procedural Earth maps; no image files are bundled.
 - `planet/EARTH_ASSETS.md` — Earth atlas dimensions, Natural Earth attribution, procedural-art limits and source provenance.
