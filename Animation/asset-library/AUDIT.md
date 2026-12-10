@@ -220,3 +220,12 @@ This covers the most reusable geometry and effects found in Beringia common.js a
 - The historical Aral Sea character candidate is superseded by the extracted generic cartoon humanoid + IK modules. The Three.js demo branch is a benchmark/tooling reference rather than a 3D asset, so it stays catalogued as reference.
 
 At this point the remaining non-extracted catalog rows are intentionally references, not missing reusable models. Full story scenes, app/game systems, original texture binaries and benchmark tooling are not copied into the reusable asset API. Automated checks and browser visual review still determine production readiness.
+
+
+## Additional branch discovery: pre-existing 3D asset foundation
+
+A full branch-tree scan found a second standalone reusable library at `arena/21f45312-books:Animation/3d-assets/`, which had not been represented in the first extraction passes. Its API and implementation were reviewed and preserved under `compat/legacy/` with the vendored Three.js path adjusted for the new location.
+
+Newly captured unique families include the articulated researcher and tripod camera prop, cargo ship and lofted hull, anchor with pivoting flukes, three-lamp traffic signal, neighbourhood storefront, hero ice slab/crack detail, irregular pool, primitive builders, shader-grain and procedural sand materials, conservative static mesh batching and legacy sky/ocean. Existing overlap with the focused library is documented in `compat/legacy/ASSET_MAP.md`; new scenes should prefer the focused APIs while old project scenes can keep the compatibility imports.
+
+The legacy pack has its own Node smoke tests and is included in the main asset-library test entry. It is additive and does not replace any of the focused modules.
