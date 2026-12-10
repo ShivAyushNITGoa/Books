@@ -358,6 +358,12 @@ narration and the reframes stay fast.
     babbage 0 → 0 (it was 19 before the ground fix).
   - engine 73.5 0 → 25: the fast reframe at 73.6 s.
   - cards 150 → 185 at full amplitude, before the 0.45 card amplitude (window A/B ≈ 110).
+- `tests/flicker.mjs` (1284 frames, 113 windows): **0 A-B-A flicker**. There are 37 pop entries
+  (R02: 29), all loom mechanism moves: card-chain steps at 27.7–32 s and the 5 picks/s beater/shed in
+  the thread close-up at 47.7–51.8 s. Now that the camera moves, a mechanism move plus the camera
+  move crosses the pop threshold on a few more frames.
+- qa-snap contact sheets (24 stills across all locations): every subject is readable, and the
+  portrait plaque stays clear of the captions.
 
 ## Run
 
