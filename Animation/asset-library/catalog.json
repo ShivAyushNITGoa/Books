@@ -1344,6 +1344,30 @@
         "dispose lifecycle"
       ],
       "notes": "Procedural footprints only; source landscape, actors, weather and timeline visibility remain excluded."
+    },
+    {
+      "id": "architecture.railway-bridge-crane",
+      "name": "Through-truss railway bridge and gantry crane",
+      "category": "architecture/railway",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/world.js bridge()/crane()",
+        "commit": "50ef4712289d19db399a190ab2a6a1eb3ee659a6"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic extraction from original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "bridge span along local Z; crane centered at local origin; +Y up",
+      "api": "architecture/railway-structures.js: createTrussRailBridge(parent,{position,length,deckHeight,width,panels,railGauge}), createRailwayCrane(parent,{position,height,span,reach})",
+      "validation": [
+        "bridge truss construction/disposal",
+        "crane trolley travel update",
+        "browser structural silhouette review required"
+      ],
+      "notes": "Extracts railway truss and gantry construction details; no source canyon, construction-progress choreography, route, train or station composition."
     }
   ]
 }
