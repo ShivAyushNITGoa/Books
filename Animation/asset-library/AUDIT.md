@@ -210,3 +210,13 @@ The library now catalogs these as independent assets and adds Node smoke tests f
 - **Validation:** construction/update/disposal tests cover all fauna types, kelp, deterministic particle fields, path particles and campfire.
 
 This covers the most reusable geometry and effects found in Beringia common.js and the scene family without promoting entire narrative environments (mammoth plains, footprints, glacial cave, ice corridor, tundra fog/night/dusk) as fixed-coordinate prefabs. Those scenes remain useful source compositions, not library APIs.
+
+
+## Final catalog reconciliation: dam, irrigation and Earth atlas
+
+- The remaining Aral Sea dam and irrigation catalog candidates were checked against the library: the reusable spillway/riprap subset is already `infrastructure/dam.js`; the connected canal ribbons and handwheel are already `infrastructure/canal.js`. Their catalog rows now point to those extracted IDs rather than implying the complete story scenes are reusable prefabs. New smoke tests cover multi-bay spillway water-level updates, canal branches and gate-wheel lifecycle.
+- The planet-world globe, starfield and geographic coordinate helpers are already extracted. Added `planet/earth-textures.js` to load the separately hosted Carrington Earth maps with correct sRGB/linear colour-space treatment and cleanup on partial failure. The original images remain at their source project path; no large binaries were duplicated.
+- Added `planet/EARTH_ASSETS.md` with dimensions, Natural Earth 1:50m public-domain coastline attribution, original-procedural-art clarification and the source provenance manifest. The maps are not satellite imagery or measured terrain.
+- The historical Aral Sea character candidate is superseded by the extracted generic cartoon humanoid + IK modules. The Three.js demo branch is a benchmark/tooling reference rather than a 3D asset, so it stays catalogued as reference.
+
+At this point the remaining non-extracted catalog rows are intentionally references, not missing reusable models. Full story scenes, app/game systems, original texture binaries and benchmark tooling are not copied into the reusable asset API. Automated checks and browser visual review still determine production readiness.
