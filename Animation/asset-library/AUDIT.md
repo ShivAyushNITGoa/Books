@@ -240,3 +240,11 @@ A scan of the Carrington Event branch found reusable production geometry not cov
 - **Substation hardware:** reusable insulator, three-phase switch bay, yard detail and bundled conductor assemblies. Source storm effects, grid simulation and fixed site coordinates remain excluded.
 
 A small compatibility adapter reuses the existing legacy batching and math utilities while translating the source geometry helpers to caller-owned Three.js groups. Dedicated Node smoke tests cover the ship, transport coupling/update, insulator terminals, switch bays, yard and transmission detail.
+
+
+## Additional branch extraction: orbital satellite and integrated bulbous-bow hull
+
+- **Satellite:** extracted the Carrington GNSS spacecraft's generic service bus, twin gridded solar wings, dish and antenna mast into a standalone caller-positioned prefab with an articulated dish pivot. Orbit paths, receiver, GNSS signal simulation and narrative timing remain excluded.
+- **Bulbous-bow cargo hull:** extracted the advanced continuous indexed hull, fair stem stations, integrated bulbous forefoot and bottom/upper/deck material groups. The original project’s container cargo, accommodation block, vessel naming, shot scale and film staging remain production-specific.
+
+Both assets have focused Node smoke tests. The hull API exposes a miniature geometry mode for lower-cost previews and a no-bulb comparison mode for validation.
