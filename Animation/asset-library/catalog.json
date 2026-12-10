@@ -1206,6 +1206,30 @@
         "dispose lifecycle"
       ],
       "notes": "Extracts generic ancient Mediterranean/Egyptian-inspired architectural and harbor props. Alexandria's named city layout, exact historical claims, story actors, seabed scene, fixed camera and choreography are not copied."
+    },
+    {
+      "id": "nature.coral-seagrass",
+      "name": "Branching coral colony and animated seagrass cluster",
+      "category": "nature/marine",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/alexandria/set.js coral/reef and grass geometry",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at seabed local origin; +Y up",
+      "api": "nature/coral.js: createCoralColony(parent,options), createSeagrass(parent,options)",
+      "validation": [
+        "seeded branch count",
+        "seagrass sway update",
+        "construction/disposal smoke test"
+      ],
+      "notes": "Standalone branching coral and seagrass assets; Alexandria seabed placement, water, divers, story and camera staging are excluded."
     }
   ]
 }
