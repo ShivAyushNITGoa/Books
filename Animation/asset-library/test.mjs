@@ -19,3 +19,7 @@ import './infrastructure/substation.test.mjs';
 import './space/satellite.test.mjs';
 import './vehicles/bulbous-bow-hull.test.mjs';
 import './infrastructure/electrical-grid.test.mjs';
+import './nature/wetland.test.mjs';
+import './architecture/interiors.test.mjs';
+import './props/machinery.test.mjs';
+import './vehicles/fishing-boat.test.mjs';
