@@ -1469,6 +1469,156 @@
         "dispose lifecycle"
       ],
       "notes": "Extracts generic office/home dressing from the quiet-power 3D set; named office, meeting, studio, corridor, atrium, courtyard and home layouts are not included."
+    },
+    {
+      "id": "space.satellite-ground-station",
+      "name": "Satellite tracking ground station with two steerable dishes and solar array",
+      "category": "space/infrastructure",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/ground-station.js",
+        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at ground center; +Y up",
+      "api": "space/ground-station.js: createGroundStation(parent,{position,dishRadius,panelRows,panelColumns,...}), update(time,{azimuth,elevation})",
+      "validation": [
+        "two tracking dish construction",
+        "solar panel array construction",
+        "dish orientation update",
+        "dispose lifecycle"
+      ],
+      "notes": "Extracts dish antennas, pedestal, control hut and solar panel array. Story actors, site terrain, orbital simulation and source camera positions are excluded."
+    },
+    {
+      "id": "props.laboratory-instruments",
+      "name": "Compound microscope, sample jars, test-tube rack and specimen tray",
+      "category": "props/science",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/laboratory.js",
+        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "individual prop root at caller position; +Y up",
+      "api": "props/laboratory.js: createMicroscope(), createSampleJar(), createTestTubeRack(), createSampleTray()",
+      "validation": [
+        "instrument construction",
+        "test tube count",
+        "sample tray grid count",
+        "dispose lifecycle"
+      ],
+      "notes": "Generic science props extracted from a laboratory set without story actors, map atlas or scene layout."
+    },
+    {
+      "id": "environment.salt-evaporation-pans",
+      "name": "Rectangular evaporation pans with raised berms and salt crystals",
+      "category": "environment/industrial",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/pan.js",
+        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "pan root at ground origin; +Y up",
+      "api": "environment/evaporation-pans.js: createEvaporationPan(), createEvaporationPanField()",
+      "validation": [
+        "single pan construction",
+        "2x3 array population",
+        "dispose lifecycle"
+      ],
+      "notes": "Standalone salt evaporation basins, earth berms, crust and crystal detail; no source basin map or fixed salt field layout."
+    },
+    {
+      "id": "nature.cotton-plant-field",
+      "name": "Cotton shrub and deterministic crop field with irrigation furrows",
+      "category": "nature/agriculture",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/cotton.js",
+        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "field root at ground origin; +Y up",
+      "api": "nature/cotton.js: createCottonPlant(), createCottonField({rows,columns,rowSpacing,plantSpacing,seed,furrows})",
+      "validation": [
+        "single plant construction",
+        "deterministic field population count",
+        "furrow geometry",
+        "dispose lifecycle"
+      ],
+      "notes": "Reusable cotton stem, branch, leaf and boll geometry with seeded field placement. Source actors, baskets, windmill and irrigation choreography excluded."
+    },
+    {
+      "id": "architecture.fish-market-stall",
+      "name": "Timber fish-market stall with canopy, counter, net and catch",
+      "category": "architecture/market",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/fish-market.js",
+        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "nature/wetland.js"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "stall ground origin; +Y up",
+      "api": "architecture/market-stall.js: createMarketStall(parent,{position,scale,roofColor,woodColor,fishCount,net})",
+      "validation": [
+        "canopy and counter construction",
+        "fish catch count",
+        "fish animation",
+        "dispose lifecycle"
+      ],
+      "notes": "Standalone market stall with supported canopy, fish display, crates and hanging net; no village or market scene layout."
+    },
+    {
+      "id": "vehicle.shipwreck-skeleton",
+      "name": "Broken wooden hull skeleton with ribs, displaced planks, anchor and chain",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/wreck.js",
+        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "wreck root at keel center; +Y up",
+      "api": "vehicles/shipwreck.js: createShipwreck(parent,{position,scale,damage,woodColor,rustColor,metalColor})",
+      "validation": [
+        "hull rib and keel construction",
+        "anchor/chain construction",
+        "damage parameter bounds",
+        "dispose lifecycle"
+      ],
+      "notes": "Extracts a reusable wrecked hull insert without source salt terrain, narrative debris placement or camera."
     }
   ]
 }
