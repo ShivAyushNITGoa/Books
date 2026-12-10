@@ -34,6 +34,8 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
 - `vehicles/merchant-sailboat.js` — merchant sailboat hull, deck, framed sails and rigging.
 - `vehicles/heavy-haul.js` — coupled prime mover, multi-axle low-loader and cargo.
+- `vehicles/bulbous-bow-hull.js` — continuous integrated bulbous-bow cargo hull geometry.
+- `space/satellite.js` — GNSS-style satellite bus, solar panels and articulated antenna dish.
 - `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
 - `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
 - `planet/earth-textures.js` — explicit-path loader for the documented procedural Earth maps; no image files are bundled.
@@ -80,6 +82,8 @@ import { createLandmark } from '../../asset-library/architecture/landmarks.js';
 import { createUtilityVehicle } from '../../asset-library/vehicles/utility.js';
 import { merchantShip } from '../../asset-library/vehicles/merchant-sailboat.js';
 import { makeHeavyHaul } from '../../asset-library/vehicles/heavy-haul.js';
+import { createSatellite } from '../../asset-library/space/satellite.js';
+import { hullGeometry as createBulbousHull } from '../../asset-library/vehicles/bulbous-bow-hull.js';
 import { yardDetail, transmissionDetail } from '../../asset-library/infrastructure/substation.js';
 import { createMegafauna, createKelp } from '../../asset-library/nature/megafauna.js';
 import { createParticleField, createPathParticles, createCampfire } from '../../asset-library/effects/particles.js';
