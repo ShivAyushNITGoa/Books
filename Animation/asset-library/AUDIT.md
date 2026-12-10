@@ -306,3 +306,17 @@ The Molasses Flood branch includes a segmented cylindrical steel tank whose shel
 
 
 - **Office and domestic dressing:** extracted reusable mug, book stack, wall clock, framed artwork, potted flower and layered rug props from the quiet-power 3D locations. The seven named room layouts and their fixed character sightlines remain source scene composition.
+
+
+## Additional branch extraction: Aral Sea ground station, laboratory, agriculture and market
+
+The Aral Sea branch's extended insert library exposed several more independent prop families:
+
+- **Ground station:** two steerable dish antennas, control hut, solar array and support mast.
+- **Laboratory:** compound microscope, sample jars, test-tube rack and specimen trays.
+- **Salt works:** individual evaporation pans and repeated pan fields with berms and crystal crust.
+- **Agriculture:** cotton plant and seeded cotton-field rows with irrigation furrows.
+- **Market:** timber fish-market stall with canopy, counter, crates, catch and hanging net.
+- **Shipwreck:** broken hull keel/ribs, displaced planks, anchor and chain.
+
+The original inserts' actors, geography, scene-specific terrain, source atlas and timeline are excluded. All modules have dedicated smoke tests.
