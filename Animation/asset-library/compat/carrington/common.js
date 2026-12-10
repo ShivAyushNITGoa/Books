@@ -13,3 +13,5 @@ export function curve(parent,points,color=0x344953,radius=.025){const c=new T.Ca
 export const batch=parent=>batchStaticMeshes(parent);
 
 export function wire(parent,a,b,color=0x344953,sag=.7,radius=.028){const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2-sag,(a[2]+b[2])/2];return curve(parent,[a,mid,b],color,radius);}
+
+export function seedRandom(seed=1){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
