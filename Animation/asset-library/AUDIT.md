@@ -298,3 +298,8 @@ The Alexandria branch contained a reusable ancient-world set family. Extracted s
 ## Additional branch extraction: outlined graphic character rig
 
 The quiet-power branch contains a second distinct 3D character style: flat unlit color, inked silhouette shells, articulated limbs, expressive face and a shared phone prop. Preserved it as an alternate rig with a neutral default pose adapter and three style variants. This is intentionally separate from the dimensional-cartoon humanoid; shared palette materials remain cached, while per-figure geometry can be disposed independently.
+
+
+## Additional branch extraction: industrial storage tank
+
+The Molasses Flood branch includes a segmented cylindrical steel tank whose shell panels are individually hinged. Extracted a generic tank builder with closed curved steel panels, riveted seams, a roof group and caller-controlled collapse progress/roof drop. The source's molasses labels, leak stains, episode timing and exact collapse choreography are excluded.
