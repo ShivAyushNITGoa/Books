@@ -370,3 +370,7 @@ A component-level pass over the carrier-launch study isolated its electromagneti
 ## Additional extraction: remote research field-camp kit
 
 A final prop pass over the Blood Falls scene separated its A-frame shelters, weather mast/anemometer, instrument tripod, supply crates and marker flags into a configurable field-camp kit. The scene's Antarctic valley, named crew, science dioramas, labels and camera placement remain excluded.
+
+## Additional extraction: reusable perspective camera framing
+
+The Black Box Journey camera rig includes careful projected-clearance and bounds fitting, but its recorder envelope, choreography imports and travel-orientation smoothing are production-specific. Extracted the generic part as `camera/framing.js`: it fits a perspective camera to a world-space `Box3` or point set while preserving the current viewing direction, and computes transformed world bounds for any `Object3D`. The production camera's fixed envelope, scene state, camera trace and shot choreography remain excluded.
