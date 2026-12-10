@@ -858,6 +858,31 @@
         "partial load cleanup"
       ],
       "notes": "Does not copy or host large image assets. Expected filenames and source credits are documented in planet/EARTH_ASSETS.md."
+    },
+    {
+      "id": "compat.legacy-procedural-3d-kit",
+      "name": "Legacy procedural 3D foundation pack: primitives, materials, geometry, props and batching",
+      "category": "compatibility/3d-foundation",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/21f45312-books",
+        "path": "Animation/3d-assets/index.js and src/{batching,characters,geometry,materials,math,primitives,scenery,sky}.js",
+        "commit": "e95d5a300dd4b969e461522b7148eb687f3f4b3e"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored code; confirm before external redistribution",
+      "units": "caller-defined world units; source builders document local coordinates",
+      "origin": "legacy builder-specific; see source JSDoc and compat/legacy/README.md",
+      "api": "compat/legacy/index.js re-exports primitives, material factories, geometry generators, researcher/tripod props, stone/ocean/ship/anchor/signal/storefront, batching and sky dome",
+      "validation": [
+        "legacy module import test",
+        "primitive and material builder smoke tests",
+        "scene prop construction test",
+        "static mesh batching test"
+      ],
+      "notes": "Preserves a second reusable 3D library discovered on arena/21f45312-books. Unique assets include cargo ship, anchor, traffic signal, storefront, tripod camera, researcher, hero ice and pool. Some helpers overlap focused modules; prefer focused APIs for new work and use this compatibility pack for existing scenes."
     }
   ]
 }
