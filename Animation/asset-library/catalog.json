@@ -1619,6 +1619,54 @@
         "dispose lifecycle"
       ],
       "notes": "Extracts a reusable wrecked hull insert without source salt terrain, narrative debris placement or camera."
+    },
+    {
+      "id": "infrastructure.canal-waterwheel",
+      "name": "Timber undershot waterwheel with radial paddles and axle",
+      "category": "infrastructure/water",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/canal-tree.js waterwheel()",
+        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "wheel center at local origin; rotation around Z; +Y up",
+      "api": "infrastructure/waterwheel.js: createWaterwheel(parent,{position,radius,spokes,woodColor,metalColor}), update(time,speed)",
+      "validation": [
+        "spoke/paddle construction",
+        "axle rotation update",
+        "dispose lifecycle"
+      ],
+      "notes": "Standalone waterwheel; canal water, banks, tree rows and fixed Aral site layout are excluded."
+    },
+    {
+      "id": "terrain.dry-delta-channel-network",
+      "name": "Branching dry delta channels with raised banks and salt crystals",
+      "category": "terrain/arid",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/658d17f1-books",
+        "path": "Animation/projects/aral-sea/world/inserts/delta.js",
+        "commit": "a3d0ef6d3a5a2df8f9c4fcb6b5dbca45a5f5f8e1"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "delta network root at ground origin; +Y up",
+      "api": "terrain/delta.js: createDryDelta(parent,{paths,branches,pointsPerBranch,spread,channelWidth,crystals,seed})",
+      "validation": [
+        "generated branching path count",
+        "caller-defined path input",
+        "construction/disposal smoke test"
+      ],
+      "notes": "Low-relief dry channel and bank geometry plus deterministic salt crystals; source terrain, pump, story and site coordinates are excluded."
     }
   ]
 }
