@@ -32,3 +32,4 @@ import './environment/ice-systems.test.mjs';
 import './architecture/railway-structures.test.mjs';
 import './space/solar-effects.test.mjs';
 import './characters/graphic-figure.test.mjs';
+import './infrastructure/storage-tank.test.mjs';
