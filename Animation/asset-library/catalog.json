@@ -2109,7 +2109,7 @@
       "license_status": "generic geometry/utility extraction from project-authored source patterns; confirm before external redistribution",
       "units": "caller-defined world units",
       "origin": "caller-supplied root; +Y up unless noted",
-      "api": "industry/jacquard-loom.js",
+      "api": "systems/residual-kit.js: createJacquardReader(), createHeddleFrame()",
       "validation": [
         "input validation",
         "update contract where applicable",
