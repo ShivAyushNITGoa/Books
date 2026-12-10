@@ -1,0 +1,22 @@
+{
+  "name": "animation-3d-assets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable 3D asset builders for the Arena Animation engine",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./math": "./src/math.js",
+    "./primitives": "./src/primitives.js",
+    "./materials": "./src/materials.js",
+    "./geometry": "./src/geometry.js",
+    "./characters": "./src/characters.js",
+    "./scenery": "./src/scenery.js",
+    "./batching": "./src/batching.js",
+    "./sky": "./src/sky.js"
+  },
+  "scripts": {
+    "test": "node tests/library.test.mjs"
+  }
+}
