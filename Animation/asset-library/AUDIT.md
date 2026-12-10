@@ -183,3 +183,12 @@ These modules have smoke tests for construction and disposal. Shader compilation
 - **Status reconciliation:** the regional forest, road/bridge, and ocean/river catalog families are now marked extracted because their generic placement, instancing/species, route/bridge and water primitives exist in dedicated modules. Full Aral Sea dam/irrigation production scenes remain catalogued because only their reusable geometry subsets are extracted.
 
 Smoke tests now cover globe coordinate round-trips, deterministic stars, camera math and coastal prefab construction/disposal. Texture loading, shader compilation, visual fidelity, and full scene/gameplay systems remain separate QA or extraction tasks.
+
+
+## Extraction pass: forest streaming and wildlife
+
+- **Forest streaming:** generic square-cell partitioning and distance-based visible-cell selection now handles positive and negative world coordinates without carrying over the source coast's terrain or gameplay rules.
+- **Wildlife:** standalone stylized bird and dolphin prefabs now expose caller-owned placement and deterministic phase-driven updates. Island-specific orbital paths, perches, species IDs and narrative timing are intentionally excluded.
+- **Coastal construction:** a parameterized coastal house, timber pier and utility car kit have been added from the planet-world coast/town asset family.
+
+The smoke suite now covers these new prefabs, vegetation cell assignment and visibility. The remaining planet-world branch contains substantial game/application systems (quest progression, inventory, missions, UI, island-specific story markers, navigation and settlement layout); these are not reusable 3D assets and are deliberately not copied into this library.
