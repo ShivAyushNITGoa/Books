@@ -1,0 +1,71 @@
+name: Render baggage-sort video
+
+on:
+  push:
+    branches:
+      - asset-library/3d-foundation
+    paths:
+      - 'Animation/story/examples/baggage-sort/**'
+      - '.github/workflows/render-baggage-sort.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: asset-library/3d-foundation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Animation/package-lock.json
+      - name: Install system speech and browser dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng chromium-browser || sudo apt-get install -y espeak-ng chromium
+      - name: Install project dependencies
+        working-directory: Animation
+        run: npm ci --ignore-scripts
+      - name: Install Python speech and media dependencies
+        working-directory: Animation
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r story/requirements.txt imageio-ffmpeg==0.6.0
+      - name: Configure browser and encoder
+        working-directory: Animation
+        shell: bash
+        run: |
+          BROWSER="$(command -v chromium || command -v chromium-browser || command -v google-chrome || true)"
+          ENCODER="$(.venv/bin/python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')"
+          test -n "$BROWSER"
+          echo "CHROMIUM_PATH=$BROWSER" >> "$GITHUB_ENV"
+          echo "FFMPEG_PATH=$ENCODER" >> "$GITHUB_ENV"
+      - name: Validate story
+        working-directory: Animation
+        run: npm run story -- validate --project examples/baggage-sort/story.json
+      - name: Generate English voiceover and prepare timeline
+        working-directory: Animation
+        env:
+          PYTHON: ${{ github.workspace }}/Animation/.venv/bin/python
+        run: npm run story -- prepare --project examples/baggage-sort/story.json --out output/baggage-sort-vo
+      - name: Render final MP4
+        working-directory: Animation
+        run: npm run story -- render --project output/baggage-sort-vo/project.json --out output/baggage-sort-vo/baggage-sort-voiceover.mp4
+      - name: Upload MP4 and voiceover package
+        uses: actions/upload-artifact@v4
+        with:
+          name: baggage-sort-video-with-voiceover
+          path: |
+            Animation/output/baggage-sort-vo/baggage-sort-voiceover.mp4
+            Animation/output/baggage-sort-vo/narration.wav
+            Animation/output/baggage-sort-vo/mix.wav
+            Animation/output/baggage-sort-vo/captions.srt
+            Animation/output/baggage-sort-vo/production.json
+          if-no-files-found: error
+          retention-days: 30
