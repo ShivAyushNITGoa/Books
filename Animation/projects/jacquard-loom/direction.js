@@ -342,7 +342,7 @@ function planTimeline(runs,over){
   run.keys=K;run.dwellStart=tA;run.dwellEnd=K.at(-1).t;});
  // flight geometry from the real dwell end and arrival poses, C1 at both ends
  transfers.forEach(tr=>{const A=runs[tr.prevRunIdx],B=runs[tr.arrivalRunIdx],dk=A.keys.at(-1),ak=B.keys[0];
-  prepFlight(tr,dk,ak);tr.ve0=dk.te;tr.va0=dk.ta;tr.ve1=ak.te;tr.va1=ak.ta;
+  prepFlight(tr,dk,ak,A.scene,B.scene);tr.ve0=dk.te;tr.va0=dk.ta;tr.ve1=ak.te;tr.va1=ak.ta;
   tr.wps=tr.st.map(p=>{let best=0,bd=1e9;for(let j=0;j<tr.path.S.length;j++){const d=len(sub(tr.path.S[j],p));if(d<bd){bd=d;best=j;}}
    const sFrac=tr.path.cum[best]/(tr.path.L||1);let lo=0,hi=1;for(let it=0;it<30;it++){const m=(lo+hi)/2;if(minJerk(m)<sFrac)lo=m;else hi=m;}
    return{t:tr.t0+tr.D*lo,eye:[...p],aim:[...tr.dest],tag:1};});});
@@ -519,13 +519,41 @@ function runs0(tr){return tr.depEye||[0,0,0];}
 export function globalKeys(){return GLOBAL?{keys:GLOBAL.keys,transfers:GLOBAL.transfers,runs:GLOBAL.runs,holds:[]}:null;}
 export function shotAt(shots,t){let i=0;while(i<shots.length-1&&t>=shots[i+1].start)i++;return shots[i];}
 // ---------------------------------------------------------------- evaluation
-function prepFlight(tr,dep,arr){tr.dep={eye:[...dep.eye],aim:[...dep.aim]};tr.arr={eye:[...arr.eye],aim:[...arr.aim]};tr.dest=[...arr.aim];
- tr.path=catmull([tr.dep.eye,...tr.st,tr.arr.eye]);tr.fullL=tr.path.L;tr.d0=norm(sub(tr.dep.aim,tr.dep.eye));tr.l0=len(sub(tr.dep.aim,tr.dep.eye));}
+// R04 richer transfers (user: "make more richer camera transition from one place to other").
+// Hops inside one room (no STATIONS) no longer dolly in a straight line: they fly an ORBIT ARC
+// about the two subjects (angle, log radius and height interpolated about the pivot between
+// the old and the new aim), crane up and over (lift) and always swing at least FLY.minSwing
+// round the pivot, so the background parallaxes. Every flight (door-threaded ones included)
+// is a fast transfer that settles: progress is front-loaded (skew k, limited by a peak-speed
+// check so the long city-to-city flights stay inside the speed limit) and the look swing uses
+// the same timing. The camera banks gently into the turn (<= 4 deg, zero at both ends).
+const FLY={lift:.2,liftMin:.18,liftMax:1.1,minSwing:20,skew:1.55,vmax:34,bank:4,bankGain:.012,
+ rooms:{lyon:{x:[-6.6,6.6],y:[.6,5.25]},london:{x:[113.6,126.4],y:[.6,4.9]}}};
+const LYON_S=new Set(['fabric','loom','inventor','head','threads','cards','weave']),LONDON_S=new Set(['babbage','engine','ada','notes','portrait']);
+let flySign=1;
+function arcPath(tr,sceneA,sceneB){const P0=tr.dep.eye,P1=tr.arr.eye,pv=lerp(tr.dep.aim,tr.arr.aim,.5);
+ const room=LYON_S.has(sceneA)&&LYON_S.has(sceneB)?FLY.rooms.lyon:LONDON_S.has(sceneA)&&LONDON_S.has(sceneB)?FLY.rooms.london:null;
+ const cyl=P=>({f:Math.atan2(P[0]-pv[0],P[2]-pv[2]),r:Math.max(.3,Math.hypot(P[0]-pv[0],P[2]-pv[2])),y:P[1]});
+ const a=cyl(P0),b=cyl(P1);let df=b.f-a.f;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;
+ const ms=FLY.minSwing*Math.PI/180,sg=Math.abs(df)>1e-3?Math.sign(df):(flySign=-flySign),bow=Math.max(0,ms-Math.abs(df))*sg;
+ const L=len(sub(P1,P0)),lift=clamp(FLY.lift*L,FLY.liftMin,FLY.liftMax),pts=[];
+ for(let i=0;i<=16;i++){const u=i/16,e=smooth(u),bell=Math.sin(Math.PI*u);
+  const f=a.f+df*e+bow*bell,r=Math.exp(Math.log(a.r)+(Math.log(b.r)-Math.log(a.r))*e);let y=a.y+(b.y-a.y)*e+lift*bell;
+  let q=[pv[0]+Math.sin(f)*r,y,pv[2]+Math.cos(f)*r];
+  if(room){q[0]=clamp(q[0],Math.min(room.x[0],P0[0],P1[0]),Math.max(room.x[1],P0[0],P1[0]));q[1]=clamp(q[1],Math.min(room.y[0],P0[1],P1[1]),Math.max(room.y[1],P0[1],P1[1]));}
+  if(i===0)q=[...P0];if(i===16)q=[...P1];pts.push(q);}
+ return catmull(pts);}
+const SKEWPK={};function skewPeak(k){const key=k.toFixed(3);if(SKEWPK[key])return SKEWPK[key];let pk=0;for(let i=1;i<400;i++){const u0=(i-1)/400,u1=i/400;pk=Math.max(pk,(minJerk(1-(1-u1)**k)-minJerk(1-(1-u0)**k))*400);}return SKEWPK[key]=pk;}
+function prepFlight(tr,dep,arr,sceneA,sceneB){tr.dep={eye:[...dep.eye],aim:[...dep.aim]};tr.arr={eye:[...arr.eye],aim:[...arr.aim]};tr.dest=[...arr.aim];
+ tr.path=RICH&&!tr.st.length?arcPath(tr,sceneA,sceneB):catmull([tr.dep.eye,...tr.st,tr.arr.eye]);tr.fullL=tr.path.L;tr.d0=norm(sub(tr.dep.aim,tr.dep.eye));tr.l0=len(sub(tr.dep.aim,tr.dep.eye));
+ // skew: as front-loaded as the speed limit allows (k=1 is the old min-jerk)
+ tr.k=1;if(RICH)for(let k=FLY.skew;k>=1;k-=.05)if(tr.path.L/tr.D*skewPeak(k)<=FLY.vmax||k<=1.001){tr.k=Math.max(1,k);break;}}
+const flyProg=(tr,u)=>minJerk(1-(1-clamp(u))**(tr.k||1)),lookU=(tr,u)=>1-(1-clamp(u))**(tr.k||1);
 function peakTurn(tr){let pk=0,prev=null;const n=Math.ceil(tr.D*24);for(let i=0;i<=n;i++){const f=flight(tr,tr.t0+tr.D*i/n),d=norm(sub(f.aim,f.eye));if(prev)pk=Math.max(pk,Math.acos(clamp(dot(prev,d),-1,1))*n/(tr.D*24));prev=d;}return pk;}
-function flight(tr,t){const u=clamp((t-tr.t0)/tr.D),{p}=along(tr.path,minJerk(u)*tr.path.L);
+function flight(tr,t){const u=clamp((t-tr.t0)/tr.D),{p}=along(tr.path,flyProg(tr,u)*tr.path.L);
  // the look leaves the old subject and locks onto the new one while flying:
  // both are live directions from the moving eye, so the subject tracks naturally
- const[r0,r1]=tr.rot,r=minJerk((u-r0)/(r1-r0));
+ const[r0,r1]=tr.rot,r=minJerk((lookU(tr,u)-r0)/(r1-r0));
  const dOld=tr.d0,dNew=norm(sub(tr.dest,p)); // leave on the departure look (fixed: we may fly through the old subject)
  const dir=r<=0?dOld:r>=1?dNew:slerpDir(dOld,dNew,r);
  const aim=add(p,mul(dir,tr.l0*(1-r)+len(sub(tr.dest,p))*r));
@@ -540,10 +568,15 @@ function dwell(run,t){if(run.drift)return driftAt(run,t);const K=run.keys;if(t<=
  const H=(p0,m0,p1,m1)=>[0,1,2].map(j=>p0[j]*h00+m0[j]*dt*h10+p1[j]*h01+m1[j]*dt*h11);
  const aim=H(a.aim,a.ta,b.aim,b.ta),n=norm(H(a.n,a.tn,b.n,b.tn)),ld=a.ld*h00+a.tl*dt*h10+b.ld*h01+b.tl*dt*h11;
  return{eye:add(aim,mul(n,Math.exp(ld))),aim};}
+// bank into the turn: roll from the eye's sideways acceleration, faded in/out over the flight
+function bank(tr,t){if(!RICH||!FLY.bank)return 0;const h=1/60,u=clamp((t-tr.t0)/tr.D),env=Math.sin(Math.PI*u)**2;if(env<1e-4)return 0;
+ const a=flight(tr,Math.max(tr.t0,t-h)),b=flight(tr,t),c=flight(tr,Math.min(tr.t1,t+h)),acc=mul(add(sub(a.eye,b.eye),sub(c.eye,b.eye)),1/(h*h));
+ const l=norm(sub(b.aim,b.eye)),r=norm(cross(l,[0,1,0])),lat=dot(acc,r),B=FLY.bank*Math.PI/180;
+ return env*B*Math.tanh(-lat*FLY.bankGain);}
 function rawPose(t){const G=GLOBAL;
- for(const tr of G.transfers)if(t>=tr.t0&&t<=tr.t1)return flight(tr,t);
+ for(const tr of G.transfers)if(t>=tr.t0&&t<=tr.t1){const f=flight(tr,t);f.roll=bank(tr,t);return f;}
  let run=G.runs[0];for(const r of G.runs)if(t>=r.dwellStart-1e-9)run=r;
  return dwell(run,t);}
 export function rawPoseAt(t){return rawPose(t);}
 export function cameraPose(shot,t,_presets,runs){const p=rawPose(t);
- return{eye:p.eye,aim:p.aim,u:clamp((t-shot.start)/(shot.end-shot.start)),run:shot.run,focus:null,roll:0,move:shot.camera?.move||'glide'};}
+ return{eye:p.eye,aim:p.aim,u:clamp((t-shot.start)/(shot.end-shot.start)),run:shot.run,focus:null,roll:p.roll||0,move:shot.camera?.move||'glide'};}

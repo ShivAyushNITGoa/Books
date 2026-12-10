@@ -5,7 +5,7 @@
 // that row. Cloth, cards and pins share timing.js, so all agree on every frame.
 import{T,mat,mesh,box,ball,rod,batch,fin}from'./geometry.js';
 import{M,C,label,hash,WEAVE,rowBits,fabricTexture,cardMaterial,cardHole,CARD}from'./palette.js';
-import{pick,pickRate,phases,SWAP_ROW,smooth,clamp,plateau}from'./timing.js';
+import{pick,pickRate,phases,SWAP_ROW,smooth,clamp,plateau,FPS}from'./timing.js';
 import{cardChain}from'./chain.js';
 import{ribbons}from'./ribbons.js';
 import{tbox,repeatMat,plankTexture,plasterTexture,designPaperTexture,plateTexture,perforatedTexture,gearGeo,creel,skeins,lantern,winder,basket,stool,crate,spool,lightShaft,tailcoat}from'./props.js';
@@ -175,7 +175,7 @@ export function buildLyon(G){
  // thread diameters (m): fine silk warp, harness cords, lingo wire; eyes and weights are short thick segments
  const DW=.0075,DC=.005,DL=.004;
  function update(t,sc,W=()=>0){
-  const p=pick(t),P=phases(p,pickRate(t)/24),row=P.k,bits=rowBits(row,SWAP_ROW);
+  const p=pick(t),P=phases(p,pickRate(t)/FPS),row=P.k,bits=rowBits(row,SWAP_ROW);
   // highlights follow a smoothed scene weight (0.5 s ramps at run boundaries) and the shed itself, never a step
   const hl=W('threads'),pinHL=Math.min(1,W('cards')+W('head'));
   const lift=.15*P.shed,sink=.05*P.shed,hlUp=hl*smooth((P.shed-.15)/.5);

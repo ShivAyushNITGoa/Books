@@ -365,6 +365,38 @@ narration and the reframes stay fast.
 - qa-snap contact sheets (24 stills across all locations): every subject is readable, and the
   portrait plaque stays clear of the captions.
 
+## R04 — richer transfers, 30 fps, 2K delivery
+
+User: "make more richer camera transition from one place to other. and ready for 30fps. then render
+at 2K 30fps".
+
+**Transfers (`direction.js`, `FLY`)**
+
+- **Orbit arcs for hops inside one room** (the 13 flights without STATIONS, e.g. fabric→loom,
+  loom→inventor, babbage→engine, ada→notes). These used to be straight dollies; now the camera flies
+  an arc about the pivot between the old and new subject:
+  - angle, log radius and height are interpolated about the pivot;
+  - it cranes up and over (lift 0.18–1.1 m, 20 % of the hop);
+  - it always swings at least 20° round the pivot, so the background parallaxes;
+  - it is clamped inside the side walls and under the ceiling of the Lyon workshop and the London
+    study.
+- **Fast transfer, then settle** on every flight: progress is `minJerk(1-(1-u)^k)`. k is as large
+  as 1.55 where a peak-speed check (34 m/s) allows it. The long city-to-city flights keep k≈1, so
+  the boundary-speed limit is unchanged (2.363). The look swing uses the same front-loaded timing.
+- **Banking:** the camera rolls into the turn from the eye's sideways acceleration, at most 4°
+  (measured 0.5–3.6°). The roll fades to zero at both ends of the flight.
+- New `tests/flightclear.mjs` raycasts the near zone (view ray, frame corners and 6 axes, 0.32 m)
+  on every flight frame at 30 fps: **18/18 flights clear**.
+
+**30 fps** (`?fps=`, default 30 — `world/timing.js` `FPS`):
+
+- the mechanism box-average uses `rate/FPS` (`lyon.js`);
+- the 180° shutter is `1/(2·FPS)` and the blur-speed probe ±¼ frame (`film.js`);
+- `jacquardLoom.fps` is exported, and the film/frames tests sample at the picture fps;
+- `tools/render.mjs` accepts 24 or 30 fps for full 2K delivery (default 30), passes `fps` to the page
+  (and asserts it), and keys the work dir, chunk cache and file name by fps
+  (`jacquard-loom-2k-30fps.mp4`).
+
 ## Run
 
 ```

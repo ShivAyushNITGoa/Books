@@ -24,9 +24,9 @@ try{const p=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[]
  // Frames: probes for every shot + optional every-frame thumbnail capture.
  const story=await p.evaluate(()=>jacquardLoom.story.shots.map(s=>({id:s.id,start:s.start,end:s.end,scene:s.scene})));
  const audit={captured:0,frames:[],details:[],errors};
- const total=await p.evaluate(()=>Math.ceil(jacquardLoom.narration.duration*24));
+ const total=await p.evaluate(()=>Math.ceil(jacquardLoom.narration.duration*jacquardLoom.fps));
  for(const s of story){for(const[tag,t]of[['in',s.start+.02],['mid',(s.start+s.end)/2],['out',s.end-.02]]){await p.evaluate(t=>{jacquardLoom.render(Math.max(0,Math.min(jacquardLoom.narration.duration-.001,t)));},t);const png=await p.evaluate(()=>jacquardLoom.canvas.toDataURL().split(',')[1]);await writeFile(new URL(`details/${s.id}-${tag}.png`,out),Buffer.from(png,'base64'));audit.details.push(`${s.id}-${tag}`);}}
- if(capture){for(let i=0;i<total;i++){await p.evaluate(i=>jacquardLoom.render(i/24),i);const jpg=await p.evaluate(()=>jacquardLoom.canvas.toDataURL('image/jpeg',.8).split(',')[1]);await writeFile(new URL(`frames/${String(i).padStart(4,'0')}.jpg`,out),Buffer.from(jpg,'base64'));audit.captured++;if(i%240===0)console.log('captured',i,'/',total);}}
+ if(capture){for(let i=0;i<total;i++){await p.evaluate(i=>jacquardLoom.render(i/jacquardLoom.fps),i);const jpg=await p.evaluate(()=>jacquardLoom.canvas.toDataURL('image/jpeg',.8).split(',')[1]);await writeFile(new URL(`frames/${String(i).padStart(4,'0')}.jpg`,out),Buffer.from(jpg,'base64'));audit.captured++;if(i%240===0)console.log('captured',i,'/',total);}}
  audit.totalFrames=total;audit.errors=errors;assert.deepEqual(errors,[]);
  await writeFile(new URL('frame-audit.json',out),JSON.stringify(audit)+'\n');
  console.log(JSON.stringify({passed:true,nanGeometry:0,structure,swap,detailStills:audit.details.length,captured:audit.captured,totalFrames:total,errors:[]},null,2));

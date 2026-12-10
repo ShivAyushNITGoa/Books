@@ -1,11 +1,11 @@
 {
-  "pictureRevision": 3,
-  "approvedRevision": 0,
-  "mode": "preview-only",
-  "blocks": [
-    {
-      "reason": "New film (The loom that learned to read). Encoding is blocked until the user explicitly asks for the 2K render of THIS film; preview and QA stills only.",
-      "until": "explicit user request for this film"
-    }
-  ]
+  "pictureRevision": 4,
+  "approvedRevision": 4,
+  "mode": "authorized-full-2k",
+  "authorization": {
+    "request": "make more richer camera transition from one place to other. and ready for 30fps. then render at 2K 30fps and continuously monitor until it finishes then open rendered video in preview.",
+    "scope": "one full 1440x2560 30 fps delivery of picture revision 4",
+    "date": "2026-11-22"
+  },
+  "blocks": []
 }

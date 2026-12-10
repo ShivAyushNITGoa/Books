@@ -2,6 +2,9 @@
 // absolute pick count p(t) (one pick = one card = one woven row). The loom
 // runs at 1 pick/s and speeds up to 5 picks/s while the narration says the
 // weavers feed it a different set of cards, so the new pattern visibly grows.
+// R04: frame rate of the picture (?fps=, default 30 - the delivery rate). Everything that
+// integrates over one frame (mechanism box-average, shutter, motion samples) reads it.
+export const FPS=(()=>{try{const q=Number(new URLSearchParams(location.search).get('fps'));return[12,24,25,30,60].includes(q)?q:30;}catch{return 30;}})();
 export const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 export const smooth=u=>{u=clamp(u);return u*u*(3-2*u);};
 export const plateau=(t,a,b,c,d)=>t<=a||t>=d?0:t<b?smooth((t-a)/(b-a)):t<=c?1:1-smooth((t-c)/(d-c));
@@ -20,7 +23,7 @@ export const pickRate=rate;
 const raw=f=>({press:f<.14?smooth(f/.14):f<.2?1:f<.34?1-smooth((f-.2)/.14):0,
   shed:f<.08?0:f<.26?smooth((f-.08)/.18):f<.84?1:f<.98?1-smooth((f-.84)/.14):0,
   beat:f<.68?0:f<.8?smooth((f-.68)/.12):f<.92?1-smooth((f-.8)/.12):0});
-// w = the picks swept during one frame (rate/24). The oscillating parts (press,
+// w = the picks swept during one frame (rate/FPS). The oscillating parts (press,
 // shed, beater) are box-averaged over that window - an exact per-part motion blur,
 // so when the loom runs at 5 picks/s the beater reads as a soft blur instead of
 // strobing between two positions on alternate frames (A-B-A flicker).
