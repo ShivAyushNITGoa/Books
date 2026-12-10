@@ -320,3 +320,6 @@ The Aral Sea branch's extended insert library exposed several more independent p
 - **Shipwreck:** broken hull keel/ribs, displaced planks, anchor and chain.
 
 The original inserts' actors, geography, scene-specific terrain, source atlas and timeline are excluded. All modules have dedicated smoke tests.
+
+
+- **Canal and delta assets:** extracted a standalone timber waterwheel with caller-controlled rotation and a branching dry-delta channel network with raised banks and deterministic salt crystals. The Aral Sea canal-tree set and its source pump/water/terrain layout remain outside the library.
