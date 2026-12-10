@@ -39,6 +39,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/fishing-boat.js` — rusted or working fishing craft with cabin, rigging and net.
 - `vehicles/heavy-haul.js` — coupled prime mover, multi-axle low-loader and cargo.
 - `vehicles/bulbous-bow-hull.js` — continuous integrated bulbous-bow cargo hull geometry.
+- `vehicles/bulbous-bow-cargo-ship.js` — full container vessel with deck, cargo stacks, bridge and stern propeller.
 - `space/satellite.js` — GNSS-style satellite bus, solar panels and articulated antenna dish.
 - `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
 - `infrastructure/electrical-grid.js` — lattice transmission pylon and cutaway distribution transformer prefabs.
