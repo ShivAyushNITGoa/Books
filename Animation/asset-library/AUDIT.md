@@ -143,3 +143,24 @@ The Aral Sea and Beringia branches contain the same actor implementation (same s
 The library now includes a new generic `characters/cartoon-humanoid.js` rig and pure `characters/ik.js` solver. The rig exposes configurable skin/clothing/hair palette, hair/hat/glasses options, direct local-space hand/foot targets, head pose, blink and simple expressions. It does not import either production's actor state, timeline, seat constants or geometry helper. The implementation follows the dimensional-cartoon contract in `Animation/STYLE_GUIDE.md`; it does not attempt to reproduce a particular character likeness.
 
 Pure IK tests cover reachable targets, over-reach clamping and coincident root/target stability. Browser review is still needed for silhouette, costume/accessory proportions, pose quality and rendering under the intended lighting.
+
+
+## Extraction pass: reusable vehicle and environment kit
+
+The first-pass generic modules are now present under `Animation/asset-library/`:
+
+- **Aircraft:** generic twin-engine airliner and generic unarmed naval-fighter builder. The contrails source's cross-project Carrington geometry import is not carried over.
+- **Carrier:** parametric hull and continuous flight deck with flat or ski-jump profile; launch catapult timing and shot choreography remain project-specific.
+- **Watercraft:** wooden hull, deck/cockpit, mast, optional sail and oars; no Beringia engine imports.
+- **Glacial environment:** banded cliff walls, deterministic pressure ridges and melt pools. Snow simulation, actors and timeline state remain outside the prefab.
+- **Dam:** configurable spillway bays, gates, chutes and seeded instanced riprap. Aral Sea actors, flow particle choreography and timeline logic remain outside.
+- **Railway platform:** generic rails, sleepers, platform, canopy supports and benches. Railroad Studio branded signs, canvas textures and production app dependencies remain excluded.
+
+These are **generic first-pass geometry extractions**, not pixel-identical replacements of their source productions. They are catalogued as extracted and have Node smoke coverage for construction/disposal. Browser visual review, silhouette/scale comparison, material tuning and edge-case validation are still required before production adoption.
+
+## Remaining high-value work
+
+- Extract the seven source vegetation species as optional reusable geometry presets and improve road/bridge adapters.
+- Extract the Aral Sea irrigation/canal network and handwheel/gate mechanisms without timeline coupling.
+- Review atmosphere/sky/fog, camera rigs, choreography helpers and planet/orbit modules; preserve texture/map provenance.
+- Build a browser preview gallery with per-asset dimensions, controls, lighting and screenshot regression.
