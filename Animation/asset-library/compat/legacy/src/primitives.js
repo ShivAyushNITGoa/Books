@@ -1,4 +1,4 @@
-import * as THREE from '../../../engine/vendor/three.module.js';
+import * as THREE from '../../../../engine/vendor/three.module.js';
 
 // Thin primitive wrappers. Each creates a geometry, positions/orients the
 // mesh, and attaches it to a parent group. All return the created mesh so the
