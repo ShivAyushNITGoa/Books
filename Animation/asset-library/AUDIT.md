@@ -274,3 +274,6 @@ The railroad-studio branch includes a locomotive and two passenger-carriage desi
 ## Additional branch extraction: Alexandria ancient architecture and harbor
 
 The Alexandria branch contained a reusable ancient-world set family. Extracted standalone classical fluted columns and pediments, a compact six-column temple, a stylized monumental pharaonic bust, amphora vessels, date palms, a small ancient merchant sailboat and wind-deforming cloth banners. The original city/palace/lighthouse layout, specific historical narrative, actor cast, seabed wreck field, fixed shot composition and scene timeline remain excluded. All extracted props have construction/update/disposal smoke tests.
+
+
+- **Underwater ecology:** extracted deterministic branching coral colonies and gently animated seagrass clusters from Alexandria's seabed geometry. These complement the existing fish, kelp, dolphin, bubbles and underwater water-surface assets; the original archaeological seabed scene remains project-specific.
