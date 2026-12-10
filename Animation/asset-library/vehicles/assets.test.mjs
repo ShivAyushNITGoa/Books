@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as THREE from '../engine/vendor/three.module.js';
-import { createAirliner, createNavalFighter } from './vehicles/aircraft.js';
-import { createCarrier } from './vehicles/carrier.js';
-import { createWoodenBoat } from './vehicles/boat.js';
-import { createGlacialSet } from './environment/ice.js';
-import { createSpillwayDam } from './infrastructure/dam.js';
-import { createRailwayPlatform } from './architecture/railroad-kit.js';
+import * as THREE from '../../engine/vendor/three.module.js';
+import { createAirliner, createNavalFighter } from './aircraft.js';
+import { createCarrier } from './carrier.js';
+import { createWoodenBoat } from './boat.js';
+import { createGlacialSet } from '../environment/ice.js';
+import { createSpillwayDam } from '../infrastructure/dam.js';
+import { createRailwayPlatform } from '../architecture/railroad-kit.js';
 
 test('new asset builders create disposable Three.js groups',()=>{
  const scene=new THREE.Scene();
