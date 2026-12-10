@@ -192,3 +192,12 @@ Smoke tests now cover globe coordinate round-trips, deterministic stars, camera 
 - **Coastal construction:** a parameterized coastal house, timber pier and utility car kit have been added from the planet-world coast/town asset family.
 
 The smoke suite now covers these new prefabs, vegetation cell assignment and visibility. The remaining planet-world branch contains substantial game/application systems (quest progression, inventory, missions, UI, island-specific story markers, navigation and settlement layout); these are not reusable 3D assets and are deliberately not copied into this library.
+
+
+## Extraction pass: settlement buildings, landmarks and utility vehicles
+
+- **Buildings:** extracted the source's ten house-design concepts into a caller-owned parametric shell, plus cottage, industrial, civic and warehouse profiles. Interiors, windows and porches are optional. The original production builder's fixed coordinates, exact collision footprints, text canvas labels, map search IDs and game interaction logic are excluded.
+- **Landmarks:** extracted generic windmill, water tower, watchtower, solar array, shipping container and supply shelter props from themed biome-site patterns. No named island/site, terrain height sampler or gameplay objective is retained.
+- **Utility vehicles:** extracted jeep and buggy prefabs with caller-controlled colors, scale and wheel spin; source-specific spawn positions, terrain checks, driving/collision/exit rules remain project-owned.
+
+The library now catalogs these as independent assets and adds Node smoke tests for construction and disposal. These are reusable stylized first-pass geometry, not exact production-scene replicas; validate silhouettes, scale and material treatment in the browser before adopting them.
