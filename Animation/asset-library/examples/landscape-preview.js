@@ -19,7 +19,6 @@ export function createLandscapePreview(scene,camera,options={}){
    {id:'birch',weight:1,minHeight:3}],
   exclude:options.exclude||(()=>false),
  });
- const bark=new THREE.MeshPhongMaterial({color:'#766348'});
  const foliage=new THREE.MeshPhongMaterial({color:'#547343',flatShading:true});
  const pine=new THREE.ConeGeometry(.55,1.8,7);
  const broadleaf=new THREE.IcosahedronGeometry(.8,1);
@@ -29,17 +28,22 @@ export function createLandscapePreview(scene,camera,options={}){
   broadleaf:{geometry:broadleaf,material:foliage,height:1.5,width:.9},
   birch:{geometry:birch,material:foliage,height:1.7,width:.65},
  },{yAt:(x,z)=>field.height(x,z)});
+ const trunkGeometry=new THREE.CylinderGeometry(.08,.13,1,6);
+ const barkMaterial=new THREE.MeshPhongMaterial({color:'#766348'});
+ const trunkPlacements=population.placements.map(p=>({...p,species:'trunk'}));
+ const trunks=buildVegetationInstances(scene,trunkPlacements,{trunk:{geometry:trunkGeometry,material:barkMaterial,height:.8,width:.8}},
+  {yAt:(x,z,p)=>field.height(x,z)+p.scale*.32});
  const ocean=createOcean(scene,options.ocean||{});
  const riverPoints=[];
  for(let i=0;i<=90;i++){const x=-900+i/90*1800;riverPoints.push([x,field.riverZ(x)]);}
  const river=createRiver(scene,riverPoints,{width:options.riverWidth||12,y:1.2});
  return {
-  field,terrain,vegetation,ocean,river,
+  field,terrain,vegetation,trunks,ocean,river,
   stats:{terrain:terrain.stats,vegetation:population.stats},
   update(time=0){ocean.update(time,camera,0);},
   dispose(){
-   terrain.dispose();vegetation.dispose();ocean.dispose();river.dispose();
-   pine.dispose();broadleaf.dispose();birch.dispose();bark.dispose();foliage.dispose();
+   terrain.dispose();vegetation.dispose();trunks.dispose();ocean.dispose();river.dispose();
+   pine.dispose();broadleaf.dispose();birch.dispose();trunkGeometry.dispose();barkMaterial.dispose();foliage.dispose();
   },
  };
 }
