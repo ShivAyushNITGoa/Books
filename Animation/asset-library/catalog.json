@@ -134,110 +134,105 @@
       "id": "vehicle.prehistoric-boat",
       "name": "Small wooden boat with sail and oars",
       "category": "vehicles/watercraft",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/cd67ca60-books",
         "path": "Animation/projects/beringia-crossing/world/boat.js",
         "commit": "70333ddf8293e7e633e7d8663c51731045045663"
       },
       "dependencies": [
-        "project engine geometry"
+        "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "boat(parent,{scale,materials,detail}) -> Group",
-      "notes": "Simple geometry builder, comparatively easy to decouple."
+      "api": "vehicles/boat.js: createWoodenBoat(parent,{length,beam,woodColor,sailColor,sail,oars})",
+      "notes": "Generic hull/deck/cockpit/mast/sail/oars builder; no Beringia engine or timeline imports."
     },
     {
       "id": "environment.glacial-ice",
       "name": "Glacial wall, ice sheets and pressure ridges",
       "category": "environment/biomes",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/cd67ca60-books",
         "path": "Animation/projects/beringia-crossing/world/ice-sheets.js",
         "commit": "70333ddf8293e7e633e7d8663c51731045045663"
       },
       "dependencies": [
-        "project engine geometry",
-        "snow/water helpers",
-        "actor/timeline"
+        "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "Separate static ice environment from shot-state and actor update",
-      "notes": "Current scene composition is story/timeline-coupled."
+      "api": "environment/ice.js: createGlacialSet(parent,{width,height,depth,ridges,pools,seed})",
+      "notes": "Parametric glacial cliff bands, side cliffs, deterministic pressure ridges and melt pools; story actors, snow timing and shot state excluded."
     },
     {
       "id": "vehicle.aircraft.fighter",
       "name": "Generic unarmed naval fighter",
       "category": "vehicles/aircraft",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/6361edd8-books",
         "path": "Animation/projects/carrier-launch/world/fighter.js",
         "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
       },
       "dependencies": [
-        "local geometry helper"
+        "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "units": "metres (source dimensions)",
       "origin": "nose +X; ground wheel bottoms Y=0",
-      "api": "fighter(parent,{parked,materials,gear})",
-      "notes": "Source explicitly describes generic/unarmed aircraft; keep this constraint."
+      "api": "vehicles/aircraft.js: createNavalFighter(parent,{scale,bodyColor,accentColor})",
+      "notes": "Generic unarmed fighter silhouette; story launch choreography, gear animation and project helper imports excluded."
     },
     {
       "id": "environment.carrier",
       "name": "Aircraft carrier hull and flight deck",
       "category": "vehicles/maritime",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/6361edd8-books",
         "path": "Animation/projects/carrier-launch/world/carrier.js",
         "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
       },
       "dependencies": [
-        "local geometry helper"
+        "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "carrier(parent,{ski})",
-      "notes": "Flat and ski-jump deck variants; split hull/deck/fittings before extraction."
+      "api": "vehicles/carrier.js: createCarrier(parent,{skiJump,length,beam,deckHeight,detail})",
+      "notes": "Parametric hull, continuous flight deck, optional ski-jump profile and generic island; original carrier launch timing and catapult mechanics excluded."
     },
     {
       "id": "vehicle.airliner",
       "name": "Stylized twin-engine airliner",
       "category": "vehicles/aircraft",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/6361edd8-books",
         "path": "Animation/projects/contrails/world/aircraft.js",
         "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
       },
       "dependencies": [
-        "cross-project batch helper",
-        "Three.js"
+        "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "aircraft(parent,{scale}) -> {root,update}",
-      "notes": "Current source imports geometry helper from Carrington Event; remove cross-project dependency."
+      "api": "vehicles/aircraft.js: createAirliner(parent,{scale,bodyColor,wingColor,accentColor,animateFans})",
+      "notes": "Generic twin-engine airliner, engines, rotating fan groups, windows, winglets and tail; removed cross-project Carrington Event geometry import."
     },
     {
       "id": "environment.dam",
       "name": "Dam, spillways and riprap",
       "category": "architecture/infrastructure",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/ee0ab61f-books",
         "path": "Animation/projects/aral-sea/world/dam.js",
         "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
       },
       "dependencies": [
-        "local geometry",
-        "water/flow particles",
-        "actor"
+        "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "Separate static dam, gate mechanism and water-flow animation",
-      "notes": "Includes 1,600 instanced riprap stones; actor/timeline logic is not reusable as-is."
+      "api": "infrastructure/dam.js: createSpillwayDam(parent,{width,bays,waterLevel,stoneColor,gateColor})",
+      "notes": "Generic embankment, spillway bays, gates, chutes and deterministic instanced riprap; no Aral Sea actors, water choreography or narrative timeline."
     },
     {
       "id": "environment.irrigation",
@@ -263,18 +258,18 @@
       "id": "environment.railroad-world",
       "name": "Railroad scenery and characters",
       "category": "environments/transport",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/ff207b7a-books",
         "path": "editing/railroad-studio/production/scenery.js",
         "commit": "50ef4712289d19db399a190ab2a6a1eb3ee659a6"
       },
       "dependencies": [
-        "railroad-studio art/timeline"
+        "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "Review characters.js, scenery.js, world.js as a themed kit",
-      "notes": "A themed production family rather than a generic library today."
+      "api": "architecture/railroad-kit.js: createRailwayPlatform(parent,{length,width,platformHeight,railGauge,sleepers,canopy})",
+      "notes": "Generic modular platform, twin rails, sleepers, canopy supports and benches; excludes Railroad Studio branding, canvas signs, textures and app/timeline coupling."
     },
     {
       "id": "planet.earth-orbit",
@@ -459,6 +454,54 @@
         "browser visual/style review required"
       ],
       "notes": "Keeps the approved dimensional cartoon design language: oversized pale head, compact torso, clustered hair, thin tubular limbs, rounded hands/shoes and attached facial marks. Generic rig exposes direct pose targets; it does not copy story routes, character identities, costumes or action timing."
+    },
+    {
+      "id": "infrastructure.dam.spillway",
+      "name": "Parametric spillway and riprap",
+      "category": "architecture/infrastructure",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/dam.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "dam crest centered at XZ origin",
+      "api": "infrastructure/dam.js: createSpillwayDam(parent,{width,bays,waterLevel,stoneColor,gateColor})",
+      "validation": [
+        "positive bay count and width",
+        "deterministic riprap placement",
+        "browser visual review required"
+      ],
+      "notes": "Generic embankment, spillway bays, gates, chutes and deterministic instanced riprap; no Aral Sea actors, water choreography or narrative timeline."
+    },
+    {
+      "id": "architecture.railway.platform-kit",
+      "name": "Modular railway platform kit",
+      "category": "architecture/transport",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/scenery.js",
+        "commit": "50ef4712289d19db399a190ab2a6a1eb3ee659a6"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored motifs; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "platform center; +Y up",
+      "api": "architecture/railroad-kit.js: createRailwayPlatform(parent,{length,width,platformHeight,railGauge,sleepers,canopy})",
+      "validation": [
+        "parameterized dimensions",
+        "rail/sleeper layout",
+        "browser visual review required"
+      ],
+      "notes": "Generic modular platform, twin rails, sleepers, canopy supports and benches; excludes Railroad Studio branding, canvas signs, textures and app/timeline coupling."
     }
   ]
 }
