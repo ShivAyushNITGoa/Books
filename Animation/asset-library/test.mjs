@@ -40,3 +40,5 @@ import './environment/evaporation-pans.test.mjs';
 import './nature/cotton.test.mjs';
 import './architecture/market-stall.test.mjs';
 import './vehicles/shipwreck.test.mjs';
+import './infrastructure/waterwheel.test.mjs';
+import './terrain/delta.test.mjs';
