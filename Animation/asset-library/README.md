@@ -25,9 +25,12 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `nature/wetland.js` — caller-placed reed clusters and animated fish.
 - `nature/coral.js` — branching coral colonies and animated seagrass.
 - `nature/footprints.js` — procedural alternating human or megafauna tracks.
+- `architecture/market-stall.js` — fish-market stall with canopy, catch and net.
+- `vehicles/shipwreck.js` — broken hull skeleton, anchor and chain.
 - `props/machinery.js` — handwheel, pump, gear and woven basket.
 - `props/traffic-cone.js` — striped road/airfield traffic cone.
 - `props/office.js` — mug, books, clock, framed artwork, potted flower and rug.
+- `props/laboratory.js` — microscope, sample jars, test-tube rack and specimen tray.
 - `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
@@ -50,6 +53,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/bulbous-bow-cargo-ship.js` — full container vessel with deck, cargo stacks, bridge and stern propeller.
 - `space/satellite.js` — GNSS-style satellite bus, solar panels and articulated antenna dish.
 - `space/solar-effects.js` — procedural sun, analytic dipole magnetosphere and aurora curtains.
+- `space/ground-station.js` — tracking dishes, control hut and solar panel array.
 - `infrastructure/substation.js` — insulators, switch bays, substation yard details and bundled transmission conductors.
 - `infrastructure/electrical-grid.js` — lattice transmission pylon and cutaway distribution transformer prefabs.
 - `infrastructure/storage-tank.js` — riveted segmented steel tank with independently hinged panels and caller-controlled roof collapse.
