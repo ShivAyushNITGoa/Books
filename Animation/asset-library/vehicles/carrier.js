@@ -6,7 +6,7 @@ export function createCarrier(parent,{skiJump=false,length=150,beam=36,deckHeigh
  const root=new THREE.Group();root.name='Generic aircraft carrier';parent.add(root);
  const hull=mat(0x718996),deck=mat(0x344f60,.9),trim=mat(0xd4dedb),dark=mat(0x172d3a),island=mat(0x8da3aa);
  const shape=new THREE.Shape();shape.moveTo(-length*.5,-beam*.28);shape.lineTo(-length*.43,-beam*.5);shape.lineTo(length*.36,-beam*.5);shape.lineTo(length*.5,-beam*.08);shape.lineTo(length*.5,beam*.08);shape.lineTo(length*.36,beam*.5);shape.lineTo(-length*.43,beam*.5);shape.lineTo(-length*.5,beam*.28);shape.closePath();
- const hullMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:8,bevelEnabled:true,bevelSegments:2,bevelSize:1,bevelThickness:1}),hull);hullMesh.rotation.x=Math.PI/2;hullMesh.position.y=-8;root.add(hullMesh);
+ const hullMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:8,bevelEnabled:true,bevelSegments:2,bevelSize:1,bevelThickness:1}),hull);hullMesh.rotation.x=Math.PI/2;hullMesh.position.y=deckHeight-1;root.add(hullMesh);
  const y=x=>deckHeight+(skiJump&&x>length*.34?4.5*((x-length*.34)/(length*.16))**2:0);
  const verts=[],indices=[];const xs=Array.from({length:25},(_,i)=>-length/2+i*length/24);
  for(const x of xs){const h=y(x);verts.push(x,h,-beam/2,x,h,beam/2,x,h-1,-beam/2,x,h-1,beam/2);}
@@ -17,5 +17,5 @@ export function createCarrier(parent,{skiJump=false,length=150,beam=36,deckHeigh
   box(root,dark,[0,deckHeight+.02,beam*.08],[length*.8,.04,.55]);
   for(let i=0;i<4;i++)box(root,trim,[-length*.4+i*length*.2,deckHeight+.08,beam*.12],[6,.06,.22]);
  }
- return{root,deckHeightAt:y,dispose(){root.removeFromParent();g.dispose();}};
+ return{root,deckHeightAt:y,dispose(){root.removeFromParent();root.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});}};
 }
