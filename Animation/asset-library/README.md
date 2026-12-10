@@ -25,6 +25,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `nature/wetland.js` — caller-placed reed clusters and animated fish.
 - `nature/coral.js` — branching coral colonies and animated seagrass.
 - `props/machinery.js` — handwheel, pump, gear and woven basket.
+- `props/traffic-cone.js` — striped road/airfield traffic cone.
 - `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
@@ -39,6 +40,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
 - `vehicles/merchant-sailboat.js` — merchant sailboat hull, deck, framed sails and rigging.
 - `vehicles/fishing-boat.js` — rusted or working fishing craft with cabin, rigging and net.
+- `vehicles/rescue-boat.js` — search-and-rescue launch with cabin, rails and mast.
 - `vehicles/steam-train.js` — steam locomotive with tender/smoke plus standard and luxury passenger carriages.
 - `vehicles/heavy-haul.js` — coupled prime mover, multi-axle low-loader and cargo.
 - `vehicles/bulbous-bow-hull.js` — continuous integrated bulbous-bow cargo hull geometry.
