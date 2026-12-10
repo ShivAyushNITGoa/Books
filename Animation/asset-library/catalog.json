@@ -310,6 +310,101 @@
       "license_status": "project-authored; confirm before external redistribution",
       "api": "Use as future asset preview/performance harness reference",
       "notes": "Not a reusable model itself."
+    },
+    {
+      "id": "vegetation.population.seeded",
+      "name": "Deterministic biome-aware vegetation placement",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [],
+      "license_status": "new generic extraction from project-authored logic; confirm before external redistribution",
+      "units": "world units",
+      "origin": "caller-defined XZ bounds",
+      "api": "vegetation/population.js: planVegetation({bounds,cellSize,seed,sampleBiome,species,exclude}) -> {placements,counts,stats}",
+      "validation": [
+        "seed repeatability",
+        "bounds enforcement",
+        "species elevation filtering",
+        "caller exclusions"
+      ],
+      "notes": "Decouples species selection and spatial population from project camera corridors, road paths and named story sites."
+    },
+    {
+      "id": "vegetation.instances.three",
+      "name": "Species InstancedMesh builder",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction; confirm before external redistribution",
+      "units": "world units",
+      "origin": "caller-defined ground contact",
+      "api": "vegetation/instances.js: buildVegetationInstances(parent,placements,speciesAssets,options)",
+      "validation": [
+        "one batch per species",
+        "instance count matches placements",
+        "dispose removes batches"
+      ],
+      "notes": "Accepts caller-owned geometry/materials and ground-height callback; no baked tree species meshes."
+    },
+    {
+      "id": "water.ocean.surface",
+      "name": "Configurable animated ocean shader",
+      "category": "environment/water",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/water.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored shader; confirm before external redistribution",
+      "units": "world units",
+      "origin": "horizontal XZ plane at configured Y",
+      "api": "water/surfaces.js: createOcean(parent,options) -> {mesh,uniforms,update,dispose}",
+      "validation": [
+        "shader compilation in browser",
+        "uniform update",
+        "resource disposal"
+      ],
+      "notes": "Parameterized wave height, shallow/deep color mix, fresnel, glint and underwater tint; no project coastline or story coordinates."
+    },
+    {
+      "id": "water.river.ribbon",
+      "name": "Continuous river ribbon mesh",
+      "category": "environment/water",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/water.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction; confirm before external redistribution",
+      "units": "world units",
+      "origin": "caller-provided XZ centreline",
+      "api": "water/surfaces.js: createRiver(parent,points,{width,y,color,material})",
+      "validation": [
+        "minimum two points",
+        "continuous indexed ribbon",
+        "finite vertex attributes"
+      ],
+      "notes": "Takes arbitrary centreline points and no longer imports the source project's riverZ or terrainHeight functions."
     }
   ]
 }
