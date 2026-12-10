@@ -24,6 +24,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `nature/wildlife.js` — stylized bird and dolphin prefabs.
 - `nature/megafauna.js` — mammoth, bison, horse, dire wolf, saber-tooth and kelp.
 - `nature/wetland.js` — caller-placed reed clusters and animated fish.
+- `nature/wetland-patch.js` — deterministic reed-bed patch with mudflat hummocks and shallow pools.
 - `nature/coral.js` — branching coral colonies and animated seagrass.
 - `nature/footprints.js` — procedural alternating human or megafauna tracks.
 - `architecture/market-stall.js` — fish-market stall with canopy, catch and net.
@@ -32,9 +33,14 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `props/traffic-cone.js` — striped road/airfield traffic cone.
 - `props/office.js` — mug, books, clock, framed artwork, potted flower and rug.
 - `props/laboratory.js` — microscope, sample jars, test-tube rack and specimen tray.
+- `industry/factory-line.js` — modular conveyor line, roller animation and pipe-rack factory floor.
 - `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
+- `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
+- `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
+- `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
+- `infrastructure/canal-lock.js` — chamber, miter gates and animated handwheel controls.
 - `environment/ice.js` — glacial cliff bands, pressure ridges and melt pools.
 - `infrastructure/dam.js` — spillway bays, gates, chutes and deterministic instanced riprap.
 - `architecture/railroad-kit.js` — modular railway platform, rails, sleepers, canopy and benches.
@@ -43,6 +49,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `architecture/buildings.js` — parametric cottage, industrial, civic and warehouse shells plus ten design presets.
 - `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
 - `architecture/interiors.js` — reusable room shell, work table, shelf and framed-map prop.
+- `architecture/residential-interior.js` — furnished residential room, kitchen, curtains, lamps and shelves.
 - `architecture/ancient.js` — classical temple/columns, pharaonic bust, amphora, date palm, ancient sailboat and wind-deformed cloth.
 - `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
 - `vehicles/merchant-sailboat.js` — merchant sailboat hull, deck, framed sails and rigging.
