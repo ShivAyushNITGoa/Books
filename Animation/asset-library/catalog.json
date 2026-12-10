@@ -1155,6 +1155,31 @@
         "browser silhouette and proportions review required"
       ],
       "notes": "Adds container stacks, shaped deck, aft bridge accommodation, rails, mast and stern propeller to the integrated hull. Story name, animation timeline and film camera are removed."
+    },
+    {
+      "id": "vehicle.steam-locomotive-passenger-coach",
+      "name": "Steam locomotive, smoke, tender and passenger/luxury carriages",
+      "category": "vehicles/rail",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ff207b7a-books",
+        "path": "editing/railroad-studio/production/world.js locomotive()/carriage()",
+        "commit": "50ef4712289d19db399a190ab2a6a1eb3ee659a6"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "source rail scene units; scale via root",
+      "origin": "root at locomotive/carriage center; +Y up; forward +Z",
+      "api": "vehicles/steam-train.js: createSteamLocomotive(parent,{position,scale,bodyColor,accentColor,metalColor,number}), createPassengerCarriage(parent,{position,scale,luxury,bodyColor,windowColor})",
+      "validation": [
+        "8 driving wheel groups and animated smoke",
+        "standard/luxury coach construction",
+        "update/disposal smoke test",
+        "browser silhouette and rail gauge review required"
+      ],
+      "notes": "Extracts the locomotive boiler, smokebox, cab, tender, coal, pilot, rods, wheels and procedural smoke, plus standard/luxury coach shells and seating. Railroad story choreography, station, terrain and character staging are excluded."
     }
   ]
 }
