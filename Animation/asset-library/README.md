@@ -18,6 +18,9 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vehicles/aircraft.js` — reusable generic airliner and unarmed naval-fighter builders.
 - `vehicles/carrier.js` — parametric carrier hull and flat/ski-jump flight deck.
 - `vehicles/boat.js` — wooden sailboat with optional sail and oars.
+- `vegetation/species.js` — seven reusable low-poly tree species presets.
+- `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
+- `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
 - `environment/ice.js` — glacial cliff bands, pressure ridges and melt pools.
 - `infrastructure/dam.js` — spillway bays, gates, chutes and deterministic instanced riprap.
 - `architecture/railroad-kit.js` — modular railway platform, rails, sleepers, canopy and benches.
@@ -42,6 +45,9 @@ import { createWoodenBoat } from '../../asset-library/vehicles/boat.js';
 import { createGlacialSet } from '../../asset-library/environment/ice.js';
 import { createSpillwayDam } from '../../asset-library/infrastructure/dam.js';
 import { createRailwayPlatform } from '../../asset-library/architecture/railroad-kit.js';
+import { createTreeSpecies } from '../../asset-library/vegetation/species.js';
+import { createAtmosphere } from '../../asset-library/environment/atmosphere.js';
+import { createCanalNetwork, createGateHandwheel } from '../../asset-library/infrastructure/canal.js';
 ```
 
 Pure placement tests can be run from the `Animation/` directory:
@@ -54,9 +60,9 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, glacial set, spillway dam and railway platform kit.
+**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere and railway platform kit.
 
-**Catalogued for later passes:** full vegetation species geometry/understorey, atmospheric sky/fog, irrigation canal network, planet/orbit assets, camera and choreography helpers. Existing road/bridge, character, boat, aircraft/carrier, dam and railroad platform modules are generic first-pass extractions; visual QA and edge-case validation remain.
+**Catalogued for later passes:** full vegetation understorey and spatially chunked forest presets, planet/orbit assets (subject to texture provenance), camera and choreography helpers. Existing road/bridge, character, boat, aircraft/carrier, dam and railroad platform modules are generic first-pass extractions; visual QA and edge-case validation remain.
 
 The original Black Box Journey vegetation and water files depend on story camera corridors, project-specific field functions, road distance, named sites and local engine modules. This library extracts their reusable patterns behind caller-supplied adapters rather than copying the tightly coupled files verbatim.
 
