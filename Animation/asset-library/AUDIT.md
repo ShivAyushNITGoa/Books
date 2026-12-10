@@ -394,3 +394,18 @@ Two distinct reusable systems were still absent from the library after the previ
 - **Sea-state response:** extracted absolute-time vessel heave/pitch/roll and the dimensionless hull/bulb wave-interference comparison as `environment/sea-state.js`. The model is explicitly qualitative, not CFD or a resistance predictor; ship dimensions, wave surfaces and film timing remain outside the helper.
 
 The remaining source families inspected in this pass either duplicate existing modules (generic ship hull, camera framing/follow, particle/dust systems, Jacquard card/reader props, and airport/railway dressing) or are story-specific layouts and choreography. The library now catalogs 101 executable extractions and 4 reference-only records. This is a source-tree completion pass, not browser visual QA or external-license clearance.
+
+## Cross-branch final source sweep (2026-12-10)
+
+The final sweep included the broader Planet World, Carrington Event, Lake Nyos, Pigeon Missile, Jet Thrust, VOC Shares, Molasses Flood, Blood Falls and Bleed Hole source families in addition to the previously audited branches.
+
+New independent reusable modules:
+- **Service buildings:** nine public/commercial archetypes extracted from Planet World building generation. They use caller dimensions/materials and generic interiors; island IDs, business names, plot positions, colliders and gameplay systems remain excluded.
+- **Horse cart:** generic horse/cart geometry with distance-based wheel rotation and procedural gait from Molasses Flood. No episode clock or action staging is retained.
+- **Harbor surface and quay fittings:** time-driven ripple surface plus configurable mooring, rope, fender and ladder details from Carrington Event. Existing general harbor props remain complementary.
+- **Dense gas cloud:** seeded low-lying particles that follow caller terrain height from Lake Nyos. Named geography, hazard-specific behavior and fixed story timings remain excluded.
+- **Runway:** configurable pavement, centreline/threshold markings and edge lights from Pigeon Missile. Airfield layout, hangars, bird/missile staging and terrain remain excluded.
+
+Other inspected source families were not copied because their reusable elements already exist in the library or their code is inseparable from production/gameplay: Jet Thrust airliner/turbofan overlaps vehicles/aircraft.js and vehicles/turbofan.js; Carrington magnetosphere/satellite/substation/heavy-haul overlaps space/solar-effects.js, space/satellite.js, infrastructure/substation.js and vehicles/heavy-haul.js; VOC crates/barrels/people/ship overlap existing prop, character and maritime modules; Blood Falls cloud/skua/field camp overlap current environment/nature/props assets; Bleed Hole airliner/cabin overlaps current aircraft/interior modules; Planet World docks, homes, boats, wildlife and utility vehicles overlap coastal, architecture, maritime, wildlife and vehicle kits. Story-specific stages, camera paths, named maps, quest logic and production timelines remain excluded.
+
+This pass raises the catalog to 110 records: 106 extracted modules/entries and 4 reference-only records. It is a source-tree extraction pass, not browser visual QA, integration approval or external license clearance.

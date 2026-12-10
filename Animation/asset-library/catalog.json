@@ -2442,6 +2442,120 @@
         "qualitative-only wave model clearly marked"
       ],
       "notes": "Extracts generic vessel heave/pitch/roll and the dimensionless illustrative hull/bulb wave comparison; no fixed ship dimensions or film choreography."
+    },
+    {
+      "id": "architecture.service-buildings",
+      "name": "Parametric public and commercial service buildings",
+      "category": "architecture/public",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/archipelago/buildings.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "architecture/service-buildings.js: createServiceBuilding(parent, options)",
+      "validation": [
+        "nine service/commercial archetypes",
+        "dimension and style validation",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Extracted reusable building shells and generic interior layouts; no island coordinates, branded businesses, quest logic or collision/save systems."
+    },
+    {
+      "id": "vehicles.horse-cart",
+      "name": "Horse-drawn utility cart with procedural gait",
+      "category": "vehicles/historical",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/molasses-flood-rebuilt/world/action-props.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "vehicles/horse-cart.js: createHorseCart(parent, options) -> {root, wheels, legs, update, dispose}",
+      "validation": [
+        "positive wheel radius and scale",
+        "absolute-distance wheel rotation",
+        "procedural leg gait",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Retains a generic horse/cart silhouette and distance-driven wheel rotation; excludes episode timing, actors, flood action and named locations."
+    },
+    {
+      "id": "water.harbor-surface-and-quay",
+      "name": "Animated harbor surface and quay mooring fittings",
+      "category": "environment/water",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/carrington-event/world/marine-detail.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "water/harbor.js: createHarborSurface(parent, options), createQuayFittings(parent, options)",
+      "validation": [
+        "harbor surface dimensions and opacity",
+        "time-uniform update",
+        "configurable berth count",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Generalizes the fine harbor ripple shader, mooring rope coils, fenders and ladder hardware; no port coordinates or film staging."
+    },
+    {
+      "id": "effects.dense-gas-cloud",
+      "name": "Seeded low-lying terrain-following gas cloud",
+      "category": "effects/atmosphere",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/lake-nyos/environment/cloud.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "caller-supplied surfaceHeight(x,z)"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "effects/dense-gas-cloud.js: createDenseGasCloud(parent, options) -> {mesh, update, dispose}",
+      "validation": [
+        "seeded particle placement",
+        "caller terrain-height sampling",
+        "bounded instance count",
+        "finite absolute-time update"
+      ],
+      "notes": "Genericizes low-lying, terrain-following particle advection. Does not encode Lake Nyos geography, CO2 hazard assumptions or production timeline."
+    },
+    {
+      "id": "infrastructure.runway",
+      "name": "Configurable runway pavement, markings and edge lights",
+      "category": "infrastructure/aviation",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/pigeon-missile/environment/props.js",
+        "commit": "source branch audited 2026-12-10"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "project-authored generic extraction; verify source license before redistribution",
+      "api": "infrastructure/runway.js: createRunway(parent, options) -> {root, dispose}",
+      "validation": [
+        "runway dimension validation",
+        "configurable heading and markings",
+        "explicit geometry/material disposal"
+      ],
+      "notes": "Separates generic runway surface/markings/lights from the source airfield, hangars, bird/missile staging and fixed terrain."
     }
   ]
 }

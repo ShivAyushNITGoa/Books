@@ -61,3 +61,4 @@ import './camera/framing.test.mjs';
 import './additional-systems.test.mjs';
 import './character-industry.test.mjs';
 import './remaining-assets.test.mjs';
+import './remaining-source-families.test.mjs';

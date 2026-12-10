@@ -204,3 +204,13 @@ These first-pass modules are caller-configurable and omit story choreography. Br
 
 - `characters/motion.js` — deterministic route sampling, stance-preserving gait, generic action lookup, pose-key interpolation, rig application and blink envelope. Derived from the reusable mathematics in the Beringia actor-motion implementation; production actor geometry, named cast and fixed action schedule excluded.
 - `industry/linkage-controllers.js` — gear ratio, crank-slider and four-bar kinematics, conveyor phase and generic joint target application. Source production props and scene placement excluded.
+
+## Final cross-branch extraction pass (2026-12-10)
+
+- `architecture/service-buildings.js` — school, hospital, market, library, shop, cafe, factory, workshop and warehouse shells with reusable low-poly interiors.
+- `vehicles/horse-cart.js` — generic horse-drawn cart with absolute-distance wheel motion and procedural gait.
+- `water/harbor.js` — animated harbor ripple surface and configurable quay bollards, rope coils, fenders and ladders.
+- `effects/dense-gas-cloud.js` — seeded, low-lying particle cloud advected over caller-provided terrain.
+- `infrastructure/runway.js` — configurable runway pavement, centreline/threshold markings and edge lights.
+
+These were separated from Planet World, Molasses Flood, Carrington Event, Lake Nyos and Pigeon Missile source projects. World coordinates, named locations, actors, mission systems, narration and film timing were not carried into the library.
