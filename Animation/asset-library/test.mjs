@@ -30,3 +30,4 @@ import './nature/coral.test.mjs';
 import './vehicles/rescue-boat.test.mjs';
 import './environment/ice-systems.test.mjs';
 import './architecture/railway-structures.test.mjs';
+import './space/solar-effects.test.mjs';
