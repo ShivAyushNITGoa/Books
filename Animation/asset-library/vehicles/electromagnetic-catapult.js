@@ -18,7 +18,7 @@ export function createElectromagneticCatapult(parent,{position=[0,0,0],length=22
  const motors=new THREE.Group();root.add(motors);const motorSegments=[];
  for(let i=0;i<segments;i++){
   const x=-length/2+(i+.5)*length/segments;
-  const coil=box(motors,coilMat,[x,.52,0],[length/segments*.88,.72,width*.48]);
+  const coilMaterial=material(0x56757e,.55,.45,0x13cddb);\n  const coil=box(motors,coilMaterial,[x,.52,0],[length/segments*.88,.72,width*.48]);
   for(const side of[-1,1]){
    const yoke=box(motors,copper,[x,.9,side*width*.31],[length/segments*.78,.12,.16]);
    rod(motors,copper,[x,.48,side*width*.2],[x,1.04,side*width*.2],.025);

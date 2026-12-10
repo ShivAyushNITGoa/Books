@@ -185,3 +185,5 @@ The `demo/asset-library-40s` branch is an integration tour of existing library m
 - `nature/skua.js` — low-poly seabird prefab with independently animated wings.
 
 - `vehicles/electromagnetic-catapult.js` — modular electromagnetic launch track with moving shuttle, holdback, brake and flywheel props; illustrative, not engineering scale.
+
+- `props/field-camp.js` — modular research camp shelters, weather mast, instrument tripod, crates and marker flags.

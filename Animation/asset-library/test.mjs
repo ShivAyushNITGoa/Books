@@ -56,3 +56,4 @@ import './infrastructure/degassing-pipes.test.mjs';
 import './industry/jacquard-card-chain.test.mjs';
 import './nature/skua.test.mjs';
 import './vehicles/electromagnetic-catapult.test.mjs';
+import './props/field-camp.test.mjs';

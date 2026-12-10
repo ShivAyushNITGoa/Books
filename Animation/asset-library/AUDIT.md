@@ -365,3 +365,8 @@ The Blood Falls production's `skua` prop is a distinct seabird silhouette rather
 ## Additional extraction: electromagnetic launch subassembly
 
 A component-level pass over the carrier-launch study isolated its electromagnetic launch track from the surrounding carrier, fighter, electrical-flow explainer and film choreography. The library module provides configurable stator segments, a translating shuttle/launch bar, holdback, brake and optional flywheel props. The source explicitly frames its dimensions and behavior as illustrative; the extraction is not an engineering model or EMALS performance simulator.
+
+
+## Additional extraction: remote research field-camp kit
+
+A final prop pass over the Blood Falls scene separated its A-frame shelters, weather mast/anemometer, instrument tripod, supply crates and marker flags into a configurable field-camp kit. The scene's Antarctic valley, named crew, science dioramas, labels and camera placement remain excluded.
