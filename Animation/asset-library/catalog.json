@@ -1180,6 +1180,32 @@
         "browser silhouette and rail gauge review required"
       ],
       "notes": "Extracts the locomotive boiler, smokebox, cab, tender, coal, pilot, rods, wheels and procedural smoke, plus standard/luxury coach shells and seating. Railroad story choreography, station, terrain and character staging are excluded."
+    },
+    {
+      "id": "architecture.ancient-hellenic-egyptian-kit",
+      "name": "Classical temple, fluted columns, pediment, pharaonic bust, amphora, palm, sailboat and cloth",
+      "category": "architecture/ancient",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/alexandria/set.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "original project-authored geometry and procedural forms; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "individual prefab local origins; +Y up",
+      "api": "architecture/ancient.js: createClassicalColumn(), createPediment(), createAncientTemple(), createPharaonicBust(), createAmphora(), createDatePalm(), createAncientSailboat(), createClothBanner()",
+      "validation": [
+        "column/temple construction",
+        "sculpture and amphora construction",
+        "palm and ship construction",
+        "cloth absolute-time update",
+        "dispose lifecycle"
+      ],
+      "notes": "Extracts generic ancient Mediterranean/Egyptian-inspired architectural and harbor props. Alexandria's named city layout, exact historical claims, story actors, seabed scene, fixed camera and choreography are not copied."
     }
   ]
 }
