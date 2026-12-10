@@ -72,7 +72,7 @@
       ],
       "license_status": "project-authored; confirm before external redistribution",
       "api": "Decouple populationPlan/buildVegetation from choreography and road imports",
-      "notes": "7 species and spatial instancing; source contains camera/sightline exclusions tied to story choreography."
+      "notes": "Seven audited species now have generic prefab presets in vegetation/species.js; full regional population remains separated in vegetation/population.js and is still catalogued independently."
     },
     {
       "id": "infrastructure.roads-bridge",
@@ -238,21 +238,18 @@
       "id": "environment.irrigation",
       "name": "Interconnected irrigation canals",
       "category": "architecture/infrastructure",
-      "status": "catalogued",
+      "status": "extracted",
       "source": {
         "branch": "arena/ee0ab61f-books",
         "path": "Animation/projects/aral-sea/world/irrigation.js",
         "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
       },
       "dependencies": [
-        "local geometry",
-        "roundedRoute",
-        "flow particles",
-        "actor"
+        "Three.js r170"
       ],
       "license_status": "project-authored; confirm before external redistribution",
-      "api": "canalNetwork(parent,{paths,widths,lining,water})",
-      "notes": "Connected channels, gate, handwheel, pipes and cotton field; decouple narration segment timing."
+      "api": "infrastructure/canal.js: createCanalNetwork(parent,{paths,width,depth,liningColor,waterColor,waterLevel}) and createGateHandwheel(parent,options)",
+      "notes": "Connected caller-defined canal polylines, continuous channel beds/water surfaces and reusable gate handwheel; excludes Aral Sea field crop, tanks, actor, segment timing and flow-particle system."
     },
     {
       "id": "environment.railroad-world",
@@ -502,6 +499,78 @@
         "browser visual review required"
       ],
       "notes": "Generic modular platform, twin rails, sleepers, canopy supports and benches; excludes Railroad Studio branding, canvas signs, textures and app/timeline coupling."
+    },
+    {
+      "id": "vegetation.species.presets",
+      "name": "Seven reusable low-poly tree species presets",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/vegetation.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored geometry patterns; confirm before external redistribution",
+      "units": "normalized height; caller scales to world units",
+      "origin": "root at ground contact; +Y up",
+      "api": "vegetation/species.js: createTreeSpecies(type,{height,foliageColor,barkColor}) with TREE_SPECIES",
+      "validation": [
+        "seven source species covered",
+        "geometry prefab smoke test",
+        "browser silhouette review required"
+      ],
+      "notes": "Includes conifer, fir, broadleaf, birch, acacia, sapling and snag. Population density and story-specific camera exclusions remain in separate procedural placement adapters."
+    },
+    {
+      "id": "environment.atmosphere.sky",
+      "name": "Procedural sky dome and underwater atmosphere",
+      "category": "environment/atmosphere",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/atmosphere.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored shader; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "camera-centered sky dome",
+      "api": "environment/atmosphere.js: createAtmosphere(scene,{radius,dayColor,seaColor,fogNear,fogFar}) -> {sky,update,dispose}",
+      "validation": [
+        "shader material construction smoke test",
+        "camera-centered update",
+        "browser shader compilation required"
+      ],
+      "notes": "Generic sky gradient, sun glow, drifting procedural cloud noise, lights and underwater fog blend; no story camera or field dependency."
+    },
+    {
+      "id": "infrastructure.canal-network",
+      "name": "Connected canal network and gate handwheel",
+      "category": "architecture/infrastructure",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/ee0ab61f-books",
+        "path": "Animation/projects/aral-sea/world/irrigation.js",
+        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored geometry patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-provided XZ polylines",
+      "api": "infrastructure/canal.js: createCanalNetwork(parent,{paths,width,depth,...}) and createGateHandwheel(parent,options)",
+      "validation": [
+        "path minimum point count",
+        "positive channel dimensions",
+        "multi-branch and handwheel smoke tests"
+      ],
+      "notes": "Removes local terrain, roundedRoute, Actor, crops, tanks, flow particle and narrative segment imports; caller owns branch connectivity and gate animation."
     }
   ]
 }
