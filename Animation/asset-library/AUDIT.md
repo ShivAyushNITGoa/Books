@@ -261,3 +261,6 @@ Both assets have focused Node smoke tests. The hull API exposes a miniature geom
 - **Wetland life:** extracted deterministic reed clumps with wind sway and a fish prefab with a pivoted swimming tail. The source's full wetland terrain, water, dust and fixed cluster composition remain scene-level systems.
 
 All new modules are covered by construction/animation smoke tests and catalogued with their source branch and commit.
+
+
+- **Complete bulbous-bow cargo vessel:** extended the extracted integrated hull into a complete ship prefab with shaped deck, configurable container rows/columns, aft accommodation/bridge, rails, mast and stern propeller. The vessel name, camera staging and source film timeline are caller-owned.
