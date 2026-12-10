@@ -405,6 +405,30 @@
         "finite vertex attributes"
       ],
       "notes": "Takes arbitrary centreline points and no longer imports the source project's riverZ or terrainHeight functions."
+    },
+    {
+      "id": "infrastructure.routes-road-bridge",
+      "name": "Parametric routes, road ribbons and bridge",
+      "category": "environment/infrastructure",
+      "status": "extracted",
+      "source": {
+        "branch": "main",
+        "path": "Animation/projects/black-box-journey/environment/infrastructure.js",
+        "commit": "b53f04b1d7af36a1c50568fdcb29eb8b0edcb60c"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic extraction from project-authored geometry patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-defined XZ route and XYZ bridge endpoints",
+      "api": "infrastructure/routes.js: distanceToPolyline, createRibbon, createRoad, createBridge, createRouteFollower",
+      "validation": [
+        "polyline distance tests",
+        "positive width/span validation",
+        "resource disposal"
+      ],
+      "notes": "Separates generic road/bridge geometry and route following from source project roads, traffic props, labels, site coordinates and geometry helper bundle."
     }
   ]
 }
