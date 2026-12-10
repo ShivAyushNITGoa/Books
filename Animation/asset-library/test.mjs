@@ -35,3 +35,4 @@ import './characters/graphic-figure.test.mjs';
 import './infrastructure/storage-tank.test.mjs';
 import './props/office.test.mjs';
 import './space/ground-station.test.mjs';
+import './props/laboratory.test.mjs';
