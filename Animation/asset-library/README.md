@@ -148,7 +148,7 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** all 75 catalog entries marked `extracted`, spanning terrain, vegetation, water, atmosphere, infrastructure, two character styles, wildlife, agriculture, ancient/coastal/industrial/railway architecture, maritime/rail/air/industrial vehicles, science/office props, planetary assets and procedural effects. See `catalog.json` for each module's API and validation notes.
+**Executable generic modules:** all 101 catalog entries marked `extracted`, spanning terrain, vegetation, water, atmosphere, infrastructure, two character styles, wildlife, agriculture, ancient/coastal/industrial/railway architecture, maritime/rail/air/industrial vehicles, science/office props, planetary assets and procedural effects. See `catalog.json` for each module's API and validation notes.
 
 **Remaining reference rows (not missing reusable assets):** the historical character candidate is superseded by the generic humanoid + IK rig; Aral Sea dam/irrigation production scenes point to extracted spillway/canal subsets; the Three.js demo is benchmark tooling. Complete story scenes, app/game systems, shot-specific camera choreography and source map binaries remain production-owned or separately governed. Visual QA and edge-case validation remain.
 
