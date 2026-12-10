@@ -792,7 +792,7 @@
       "source": {
         "branch": "arena/cd67ca60-books",
         "path": "Animation/projects/beringia-crossing/world/common.js",
-        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
       },
       "dependencies": [
         "Three.js r170"
@@ -816,7 +816,7 @@
       "source": {
         "branch": "arena/cd67ca60-books",
         "path": "Animation/projects/beringia-crossing/world/common.js",
-        "commit": "b16e6972f030340534e8fe59c74f1adc7c823ca0"
+        "commit": "70333ddf8293e7e633e7d8663c51731045045663"
       },
       "dependencies": [
         "Three.js r170"
