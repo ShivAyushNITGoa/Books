@@ -1940,6 +1940,31 @@
         "dispose lifecycle"
       ],
       "notes": "Generic degassing engineering prop; Lake Nyos bathymetry, labels, scene timing and geographic placement excluded."
+    },
+    {
+      "id": "industry.jacquard-card-chain",
+      "name": "Continuous punched-card chain and reader prism",
+      "category": "industry/textile-machinery",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/6361edd8-books",
+        "path": "Animation/projects/jacquard-loom/world/chain.js",
+        "commit": "8b7430b9f8582a0f94a6aba8721ab5f26cecda00"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic mechanism extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "mechanism root at supplied position; local XY loop plane and +Z card width",
+      "api": "industry/jacquard-card-chain.js: createJacquardCardChain(parent,{position,count,cardLength,width,rotationY,cardMaterial,frameMaterial,materialFor}) -> {cards,update(step),dispose}",
+      "validation": [
+        "loop dimensions and card count",
+        "positive and negative progress",
+        "deterministic material mapping",
+        "dispose lifecycle"
+      ],
+      "notes": "Separates the moving punched-card chain and reader prism from the Jacquard film's pin/hook/loom staging, character blocking, and timeline. Existing textile workshop props remain complementary set dressing."
     }
   ]
 }

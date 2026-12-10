@@ -53,3 +53,4 @@ import './nature/pigeon.test.mjs';
 import './nature/cattle.test.mjs';
 import './architecture/round-hut.test.mjs';
 import './infrastructure/degassing-pipes.test.mjs';
+import './industry/jacquard-card-chain.test.mjs';

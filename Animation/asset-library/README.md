@@ -178,3 +178,6 @@ The original Black Box Journey vegetation and water files depend on story camera
 A follow-on review of the aircraft, contrails and Jacquard-loom source modules promoted three reusable families beyond the original extraction: a detailed cutaway turbofan with separate animated fan/compressor/turbine stages; textile-workshop props and deterministic procedural surface textures; and a bounded volumetric twin-stream contrail shader paired with a depth-aware reduced-resolution compositor. Textile texture factories require a browser canvas. Contrail rendering must use the paired compositor for correct opaque-geometry depth occlusion. Story-only cockpit staging, character acting, catapult launch choreography and full film scenes remain excluded.
 
 The `demo/asset-library-40s` branch is an integration tour of existing library modules, not a source of additional standalone models. The newest `main` commit titled “blood falls” adds only a rendered MP4 delivery file.
+
+
+- `industry/jacquard-card-chain.js` — independently animated punched-card chain and reader prism for textile machinery.
