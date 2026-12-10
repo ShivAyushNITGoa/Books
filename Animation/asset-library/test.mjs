@@ -26,3 +26,4 @@ import './vehicles/fishing-boat.test.mjs';
 import './vehicles/bulbous-bow-cargo-ship.test.mjs';
 import './vehicles/steam-train.test.mjs';
 import './architecture/ancient.test.mjs';
+import './nature/coral.test.mjs';
