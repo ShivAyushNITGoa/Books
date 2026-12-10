@@ -883,6 +883,85 @@
         "static mesh batching test"
       ],
       "notes": "Preserves a second reusable 3D library discovered on arena/21f45312-books. Unique assets include cargo ship, anchor, traffic signal, storefront, tripod camera, researcher, hero ice and pool. Some helpers overlap focused modules; prefer focused APIs for new work and use this compatibility pack for existing scenes."
+    },
+    {
+      "id": "vehicle.merchant-sailboat",
+      "name": "Period-inspired merchant sailboat with continuous hull and framed sails",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/ships.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js",
+        "legacy static-mesh batching"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "hull center at root origin; +Y up; local bow +X",
+      "api": "vehicles/merchant-sailboat.js: hullGeometry(length,beam), merchantShip(parent,{position,length,beam,masts,angle,color})",
+      "validation": [
+        "hull geometry buffer test",
+        "one/two mast construction smoke test",
+        "browser sail silhouette review required"
+      ],
+      "notes": "Standalone hull, deck, bulwarks, two configurable mast arrangements, billowed triangulated sails, standing rigging, stern fittings and attached anchor. Moored story placement and timeline excluded."
+    },
+    {
+      "id": "vehicle.heavy-haul-low-loader",
+      "name": "Coupled three-axle tractor and multi-axle low-loader with cargo",
+      "category": "vehicles/industrial-transport",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/heavy-haul.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js",
+        "legacy smooth/clamp helpers"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "source-defined transport-scale units; root offset remains caller controlled",
+      "origin": "root at local tractor/trailer center",
+      "api": "vehicles/heavy-haul.js: makeHeavyHaul(parent) -> {root,wheels,update(progress)}",
+      "validation": [
+        "coupled kingpin/fifth-wheel metadata",
+        "18 wheel assembly construction",
+        "wheel spin and travel update smoke test",
+        "visual dimension review required"
+      ],
+      "notes": "Purpose-built prime mover, connected low-loader, axles, wheels, timber saddles, cargo tank, chains and lifting lugs. Carrington-specific route and shot timing removed; update accepts normalized progress."
+    },
+    {
+      "id": "infrastructure.substation-hardware",
+      "name": "High-voltage insulators, switch bay, yard detail and bundled transmission conductors",
+      "category": "infrastructure/electrical",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/carrington-event/world/substation-detail.js",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170",
+        "compat/carrington/common.js"
+      ],
+      "license_status": "original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "caller-owned local origin; +Y up",
+      "api": "infrastructure/substation.js: insulator(parent,position,options), switchBay(parent,x,z), yardDetail(parent,options), transmissionDetail(parent)",
+      "validation": [
+        "insulator terminal point",
+        "three-phase switch terminal array",
+        "compact yard and transmission conductor construction smoke tests",
+        "browser geometry review required"
+      ],
+      "notes": "Generic high-voltage yard hardware and conductor geometry; no source site, actor, grid network state, storm or electrical failure choreography."
     }
   ]
 }
