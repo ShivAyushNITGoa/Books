@@ -1842,6 +1842,104 @@
         "dispose lifecycle"
       ],
       "notes": "Extracts a generic reed wetland patch. Source terrain, water body, bird population and production geography excluded."
+    },
+    {
+      "id": "nature.city-pigeon",
+      "name": "Articulated low-poly city pigeon with head peck and wing flap",
+      "category": "nature/birds",
+      "status": "extracted",
+      "source": {
+        "branch": "demo/asset-library-40s",
+        "path": "Animation/projects/pigeon-missile/environment/props.js: makePigeon",
+        "commit": "4d64c1b15cb345cefff35fe38f41205c040411e7"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "bird root at ground origin; +Y up; head faces local -Z",
+      "api": "nature/pigeon.js: createPigeon(parent,{position,scale}), update(time,{flap,peck})",
+      "validation": [
+        "head and wing articulation",
+        "update controls",
+        "dispose lifecycle"
+      ],
+      "notes": "Only the bird model is extracted. Missile, airfield, range, and story choreography remain excluded."
+    },
+    {
+      "id": "nature.cattle-herd",
+      "name": "Low-poly cow and seeded grazing herd",
+      "category": "nature/livestock",
+      "status": "extracted",
+      "source": {
+        "branch": "demo/asset-library-40s",
+        "path": "Animation/projects/lake-nyos/environment/props.js: buildCattle",
+        "commit": "4d64c1b15cb345cefff35fe38f41205c040411e7"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "animal root at ground origin; +Y up",
+      "api": "nature/cattle.js: createCow(parent,{position,scale,coatColor,patchColor,horns}), createCattleHerd(parent,{count,area,seed}), update(time,walk)",
+      "validation": [
+        "single cow construction",
+        "seeded herd count",
+        "gait update",
+        "dispose lifecycle"
+      ],
+      "notes": "Generic animal and herd placement only; lake geography, narrative animal collapse and source coordinates excluded."
+    },
+    {
+      "id": "architecture.round-hut",
+      "name": "Circular low-rise dwelling with conical roof, door and windows",
+      "category": "architecture/dwellings",
+      "status": "extracted",
+      "source": {
+        "branch": "demo/asset-library-40s",
+        "path": "Animation/projects/lake-nyos/environment/props.js: buildVillage",
+        "commit": "4d64c1b15cb345cefff35fe38f41205c040411e7"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "hut center at ground origin; +Y up",
+      "api": "architecture/round-hut.js: createRoundHut(parent,{position,radius,wallHeight,roofHeight,segments})",
+      "validation": [
+        "circular shell and conical roof",
+        "door and window construction",
+        "dispose lifecycle"
+      ],
+      "notes": "Reusable single hut; village population and geographic placement remain project-owned."
+    },
+    {
+      "id": "infrastructure.degassing-pipe-array",
+      "name": "Submerged degassing risers with surface manifolds and rising bubbles",
+      "category": "infrastructure/water",
+      "status": "extracted",
+      "source": {
+        "branch": "demo/asset-library-40s",
+        "path": "Animation/projects/lake-nyos/environment/props.js: buildPipes",
+        "commit": "4d64c1b15cb345cefff35fe38f41205c040411e7"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from original project-authored scene; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "pipe array root at water surface; +Y up; risers extend down to -submergedDepth",
+      "api": "infrastructure/degassing-pipes.js: createDegassingPipeArray(parent,{position,count,spacing,submergedDepth,exposedHeight,bubbleCount,seed}), update(time)",
+      "validation": [
+        "riser and manifold count",
+        "bubble stream count",
+        "deterministic placement",
+        "dispose lifecycle"
+      ],
+      "notes": "Generic degassing engineering prop; Lake Nyos bathymetry, labels, scene timing and geographic placement excluded."
     }
   ]
 }
