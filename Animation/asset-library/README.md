@@ -21,6 +21,8 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `vegetation/species.js` — seven reusable low-poly tree species presets.
 - `vegetation/chunks.js` — spatial forest chunking and visibility selection.
 - `nature/wildlife.js` — stylized bird and dolphin prefabs.
+- `nature/megafauna.js` — mammoth, bison, horse, dire wolf, saber-tooth and kelp.
+- `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
 - `environment/ice.js` — glacial cliff bands, pressure ridges and melt pools.
@@ -66,6 +68,8 @@ import { createBird, createDolphin } from '../../asset-library/nature/wildlife.j
 import { createBuilding, BUILDING_DESIGNS } from '../../asset-library/architecture/buildings.js';
 import { createLandmark } from '../../asset-library/architecture/landmarks.js';
 import { createUtilityVehicle } from '../../asset-library/vehicles/utility.js';
+import { createMegafauna, createKelp } from '../../asset-library/nature/megafauna.js';
+import { createParticleField, createPathParticles, createCampfire } from '../../asset-library/effects/particles.js';
 ```
 
 Pure placement tests can be run from the `Animation/` directory:
@@ -78,7 +82,7 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield, camera keyframe/framing helpers, spatial forest chunks, wildlife prefabs, modular settlement buildings/landmarks and utility vehicles.
+**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield, camera keyframe/framing helpers, spatial forest chunks, wildlife prefabs, modular settlement buildings/landmarks, utility vehicles, prehistoric fauna and particle effects.
 
 **Catalogued for later passes:** full vegetation understorey and advanced biome scatter presets; planet-world app-level atlas/editor, island settlement, quest/gameplay systems and any texture/map bundling pending source provenance review; shot-specific camera orientation and choreography remain production-owned. Generic globe/starfield, camera math, coast house/pier/car prefabs are extracted. Visual QA and edge-case validation remain.
 
