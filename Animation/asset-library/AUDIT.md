@@ -164,3 +164,12 @@ These are **generic first-pass geometry extractions**, not pixel-identical repla
 - Extract the Aral Sea irrigation/canal network and handwheel/gate mechanisms without timeline coupling.
 - Review atmosphere/sky/fog, camera rigs, choreography helpers and planet/orbit modules; preserve texture/map provenance.
 - Build a browser preview gallery with per-asset dimensions, controls, lighting and screenshot regression.
+
+
+## Extraction pass: vegetation, irrigation and atmosphere
+
+- **Vegetation species:** all seven audited source types (Scots pine, mountain fir, broadleaf oak, silver birch, coastal acacia, young sapling and weathered snag) now have normalized-height low-poly prefab builders. The existing seeded placement system remains caller-driven and story-camera exclusions are not copied.
+- **Canals and gate mechanism:** generic connected canal ribbons, channel beds/water surfaces and a standalone gate handwheel are extracted. The original canal's crops, tanks, terrain, flow particles, actor and timeline references remain production-specific.
+- **Atmosphere:** procedural sky gradient, sunlight, cloud noise, lights and underwater fog blend are extracted with a camera-centered update contract.
+
+These modules have smoke tests for construction and disposal. Shader compilation, close-up visual inspection, instancing performance and consuming-project integration still require browser validation.
