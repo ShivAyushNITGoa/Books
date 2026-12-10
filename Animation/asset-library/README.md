@@ -27,6 +27,9 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `infrastructure/dam.js` — spillway bays, gates, chutes and deterministic instanced riprap.
 - `architecture/railroad-kit.js` — modular railway platform, rails, sleepers, canopy and benches.
 - `architecture/coastal-kit.js` — reusable coastal house, timber pier and low-poly car prefabs.
+- `architecture/buildings.js` — parametric cottage, industrial, civic and warehouse shells plus ten design presets.
+- `architecture/landmarks.js` — windmill, water tower, watchtower, solar array, shipping container and shelter.
+- `vehicles/utility.js` — jeep and buggy prefabs with wheel animation hooks.
 - `planet/globe.js` — caller-textured globe, cloud shell, Fresnel atmosphere and lat/lon conversion.
 - `planet/starfield.js` — deterministic spherical starfield.
 - `camera/keyframes.js` — shape-preserving keyframe interpolation, point-segment distance, orbit position and camera framing helpers.
@@ -60,6 +63,9 @@ import { sampleKeys, fitSphereDistance, orbitPosition } from '../../asset-librar
 import { createCoastalHouse, createTimberPier, createLowPolyCar } from '../../asset-library/architecture/coastal-kit.js';
 import { chunkVegetation, visibleVegetationChunks } from '../../asset-library/vegetation/chunks.js';
 import { createBird, createDolphin } from '../../asset-library/nature/wildlife.js';
+import { createBuilding, BUILDING_DESIGNS } from '../../asset-library/architecture/buildings.js';
+import { createLandmark } from '../../asset-library/architecture/landmarks.js';
+import { createUtilityVehicle } from '../../asset-library/vehicles/utility.js';
 ```
 
 Pure placement tests can be run from the `Animation/` directory:
@@ -72,7 +78,7 @@ The preview integration is exposed as `createLandscapePreview(scene, camera, opt
 
 ## Extraction status
 
-**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield, camera keyframe/framing helpers, spatial forest chunks and wildlife prefabs.
+**Executable generic modules:** terrain field/mesh, vegetation population/instances, ocean/river surfaces, route/road/bridge primitives, dimensional-cartoon humanoid with analytic IK, airliner/fighter, carrier, wooden boat, seven tree species, glacial set, spillway dam, canal network/handwheel, sky atmosphere, railway platform and coastal prefab kits, textured globe shell, seeded starfield, camera keyframe/framing helpers, spatial forest chunks, wildlife prefabs, modular settlement buildings/landmarks and utility vehicles.
 
 **Catalogued for later passes:** full vegetation understorey and advanced biome scatter presets; planet-world app-level atlas/editor, island settlement, quest/gameplay systems and any texture/map bundling pending source provenance review; shot-specific camera orientation and choreography remain production-owned. Generic globe/starfield, camera math, coast house/pier/car prefabs are extracted. Visual QA and edge-case validation remain.
 
