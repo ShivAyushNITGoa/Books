@@ -7,3 +7,5 @@ import './environment/systems.test.mjs';
 import './planet/systems.test.mjs';
 import './architecture/coastal-kit.test.mjs';
 import './nature/wildlife.test.mjs';
+import './architecture/buildings.test.mjs';
+import './architecture/landmarks.test.mjs';
