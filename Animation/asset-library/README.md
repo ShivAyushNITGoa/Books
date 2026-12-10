@@ -187,3 +187,4 @@ The `demo/asset-library-40s` branch is an integration tour of existing library m
 - `vehicles/electromagnetic-catapult.js` — modular electromagnetic launch track with moving shuttle, holdback, brake and flywheel props; illustrative, not engineering scale.
 
 - `props/field-camp.js` — modular research camp shelters, weather mast, instrument tripod, crates and marker flags.
+- `camera/framing.js` — perspective-camera fitting for world-space bounds/points plus transformed object bounds.
