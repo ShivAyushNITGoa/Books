@@ -1230,6 +1230,51 @@
         "construction/disposal smoke test"
       ],
       "notes": "Standalone branching coral and seagrass assets; Alexandria seabed placement, water, divers, story and camera staging are excluded."
+    },
+    {
+      "id": "vehicle.search-rescue-boat",
+      "name": "Search-and-rescue launch with cabin, safety rails and mast",
+      "category": "vehicles/maritime",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/black-box-journey/sites/coast.js rescueBoat()",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic extraction from original project-authored geometry; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at hull center; +Y up; forward +Z",
+      "api": "vehicles/rescue-boat.js: createRescueBoat(parent,{position,scale,yaw,hullColor,accentColor})",
+      "validation": [
+        "construction and transform smoke test",
+        "disposal test"
+      ],
+      "notes": "Standalone rescue craft; coastal terrain, pier, local coordinates and narrative camera remain outside."
+    },
+    {
+      "id": "props.traffic-cone",
+      "name": "Striped road and airfield traffic cone",
+      "category": "props/transport",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/b8bd765c-books",
+        "path": "Animation/projects/black-box-journey/sites/airport.js trafficCone()",
+        "commit": "94d704a1253eae70c15e81d125bf4c2e232740df"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at ground origin; +Y up",
+      "api": "props/traffic-cone.js: createTrafficCone(parent,{position,scale,baseColor,coneColor,stripeColor})",
+      "validation": [
+        "construction/disposal smoke test"
+      ],
+      "notes": "Generic striped cone without airport apron, placement or scene logic."
     }
   ]
 }
