@@ -27,6 +27,7 @@ A staged, reusable Three.js asset library established after auditing all 17 repo
 - `nature/footprints.js` — procedural alternating human or megafauna tracks.
 - `props/machinery.js` — handwheel, pump, gear and woven basket.
 - `props/traffic-cone.js` — striped road/airfield traffic cone.
+- `props/office.js` — mug, books, clock, framed artwork, potted flower and rug.
 - `effects/particles.js` — seeded dust/snow/bubbles, path particles and campfire.
 - `environment/atmosphere.js` — procedural sky dome, lighting and underwater fog blend.
 - `infrastructure/canal.js` — connected canal ribbons and reusable gate handwheel.
