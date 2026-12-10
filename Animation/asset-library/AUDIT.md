@@ -269,3 +269,8 @@ All new modules are covered by construction/animation smoke tests and catalogued
 ## Additional branch extraction: railroad rolling stock
 
 The railroad-studio branch includes a locomotive and two passenger-carriage designs in addition to the already extracted platform/track kit. Added standalone steam locomotive geometry (boiler, smokebox, cab, tender, coal, pilot, wheelsets, connecting rods and absolute-time smoke puffs) and standard/luxury passenger carriage prefabs. The scene's rival train route, station, canyon, animation timeline, actors and production camera are not included. Node tests cover construction, wheel/smoke updates and disposal.
+
+
+## Additional branch extraction: Alexandria ancient architecture and harbor
+
+The Alexandria branch contained a reusable ancient-world set family. Extracted standalone classical fluted columns and pediments, a compact six-column temple, a stylized monumental pharaonic bust, amphora vessels, date palms, a small ancient merchant sailboat and wind-deforming cloth banners. The original city/palace/lighthouse layout, specific historical narrative, actor cast, seabed wreck field, fixed shot composition and scene timeline remain excluded. All extracted props have construction/update/disposal smoke tests.
