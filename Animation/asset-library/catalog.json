@@ -666,6 +666,49 @@
         "visual review required"
       ],
       "notes": "Generic standalone prefabs; removes fixed town coordinates, terrain sampling, gameplay collision and coast story interactions."
+    },
+    {
+      "id": "vegetation.streaming-chunks",
+      "name": "Spatial vegetation chunk partition and visibility",
+      "category": "nature/vegetation",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/coast/terrain.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [],
+      "license_status": "generic utility extraction from project-authored code",
+      "units": "caller-defined world units",
+      "origin": "XZ grid with floor-based negative-coordinate handling",
+      "api": "vegetation/chunks.js: chunkVegetation(items,cellSize), visibleVegetationChunks(cells,x,z,distance)",
+      "validation": [
+        "negative and positive cell index test",
+        "visibility boundary smoke test"
+      ],
+      "notes": "Reusable spatial partition and distance visibility helper; source terrain, camera and forest density assumptions removed."
+    },
+    {
+      "id": "nature.wildlife-birds-dolphins",
+      "name": "Stylized bird and dolphin prefabs",
+      "category": "nature/wildlife",
+      "status": "extracted",
+      "source": {
+        "branch": "arena/941392c8-books",
+        "path": "Animation/projects/planet-world/coast/island.js and archipelago/wildlife-models.js",
+        "commit": "e9831fb434647cc920331df392f8b9bb0411e731"
+      },
+      "dependencies": [
+        "Three.js r170"
+      ],
+      "license_status": "new generic geometry extraction from project-authored patterns; confirm before external redistribution",
+      "units": "caller-defined world units",
+      "origin": "root at local origin; +Y up",
+      "api": "nature/wildlife.js: createBird(parent,options), createDolphin(parent,options)",
+      "validation": [
+        "prefab construction/update/disposal test"
+      ],
+      "notes": "Standalone stylized animal geometry with caller-controlled placement and phase; source-specific island orbit paths, bird IDs, perch terrain and story animation removed."
     }
   ]
 }
