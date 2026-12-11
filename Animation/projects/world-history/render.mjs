@@ -28,6 +28,9 @@ const duration = Number(getArg('duration', 12));
 const url = getArg('url', 'http://127.0.0.1:8080/?render=1');
 const outMp4 = path.join(outDir, getArg('out', 'world-history-full-map-preview.mp4'));
 const outStill = path.join(outDir, 'world-history-full-map-check.png');
+const withVo = args.includes('--with-vo');
+const audioDir = path.join(__dirname, 'audio');
+const voListPath = path.join(outDir, 'vo-concat-list.txt');
 
 const totalFrames = Math.max(1, Math.round(duration * fps));
 const ffmpegBin = process.env.FFMPEG_PATH || 'ffmpeg';
@@ -47,13 +50,21 @@ await page.evaluate(() => window.setTimeline(0.46, 1.0));
 await page.screenshot({ path: outStill });
 console.log(`Saved uncropped verification still: ${outStill}`);
 
-const ff = spawn(ffmpegBin, [
+const ffArgs = [
   '-y', '-hide_banner', '-loglevel', 'error',
-  '-f', 'image2pipe', '-vcodec', 'png', '-r', String(fps), '-i', '-',
-  '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-  '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-  outMp4
-], { stdio: ['pipe', 'inherit', 'inherit'] });
+  '-f', 'image2pipe', '-vcodec', 'png', '-r', String(fps), '-i', '-'
+];
+if (withVo && fs.existsSync(audioDir)) {
+  const clips = fs.readdirSync(audioDir).filter(f => /^vo-\d+\.mp3$/.test(f)).sort();
+  if (clips.length) {
+    fs.writeFileSync(voListPath, clips.map(f => `file '${path.join(audioDir, f)}'`).join('\n') + '\n');
+    ffArgs.push('-f', 'concat', '-safe', '0', '-i', voListPath, '-c:a', 'aac', '-b:a', '192k', '-shortest');
+    console.log(`Muxing ${clips.length} VO clips into final MP4.`);
+  }
+}
+ffArgs.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outMp4);
+
+const ff = spawn(ffmpegBin, ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
 
 for (let f = 0; f < totalFrames; f++) {
   const t = totalFrames > 1 ? f / (totalFrames - 1) : 0;
