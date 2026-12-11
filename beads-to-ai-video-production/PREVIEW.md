@@ -8,7 +8,7 @@ The full production player (`index.html` → `src/App.tsx`) is untouched.
 
 ```bash
 npm run build:preview   # → dist-preview/ (static, deployable as-is)
-npm run serve:preview   # → http://localhost:5174/preview.html
+npm run serve:preview   # → http://localhost:5174/  (also /preview.html)
 # or, on the main dev server: http://localhost:5173/preview.html
 ```
 
