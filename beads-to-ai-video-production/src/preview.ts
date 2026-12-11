@@ -369,12 +369,31 @@ seekEl.addEventListener("input", () => seek(parseFloat(seekEl.value)));
 chapterEl.addEventListener("change", () => seek(parseFloat(chapterEl.value)));
 $<HTMLInputElement>("captions").addEventListener("change", (e) => { captions = (e.target as HTMLInputElement).checked; paint(now()); });
 $<HTMLInputElement>("gfx").addEventListener("change", (e) => { gfx = (e.target as HTMLInputElement).checked; paint(now()); });
-$<HTMLSelectElement>("quality").addEventListener("change", (e) => {
-  const [w, h] = QUALITY[(e.target as HTMLSelectElement).value];
+const qualityEl = $<HTMLSelectElement>("quality");
+/** render size for "Auto": match the on-screen canvas size (x devicePixelRatio),
+ *  capped at 1080p so it stays light — fixed sizes below that upscale and blur */
+function displaySize(): [number, number] {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let w = Math.round(gl.clientWidth * dpr);
+  if (w > 1920) w = 1920;
+  if (w < 640) w = 640;
+  w -= w % 2;
+  return [w, Math.round((w * 9) / 16 / 2) * 2];
+}
+function applyQuality() {
+  const [w, h] = qualityEl.value === "auto" ? displaySize() : QUALITY[qualityEl.value];
+  if (w === engine.w && h === engine.h) return;
   engine.setSize(w, h);
   ov.width = w; ov.height = h;
   paint(now());
-});
+}
+qualityEl.addEventListener("change", applyQuality);
+let rzTimer: ReturnType<typeof setTimeout> | null = null;
+new ResizeObserver(() => {
+  if (qualityEl.value !== "auto") return;
+  if (rzTimer) clearTimeout(rzTimer);
+  rzTimer = setTimeout(applyQuality, 120);
+}).observe(stage);
 type FxKey = keyof typeof engine.fx;
 const fxBoxes: [string, FxKey][] = [["vBloom", "bloom"], ["vDof", "dof"], ["vGrain", "grain"], ["vVig", "vig"], ["vChroma", "chroma"]];
 const setFx = (key: FxKey, v: boolean) => {
@@ -420,6 +439,7 @@ window.addEventListener("keydown", (e) => {
 
 /* ---------------- boot: first frame immediately, VO streams in ---------------- */
 paint(0);
+applyQuality(); // size the framebuffers to the actual display size (Auto)
 syncUI(0);
 setPlayingUI();
 applyLevels();

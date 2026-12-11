@@ -73,8 +73,14 @@ Key structural facts the design relies on:
     failure reason) and has its own volume; Master trims everything
     (VO element included).
 - **Draws only when needed.** rAF paints only while playing; seeks,
-  scrubs and any layer toggle paint exactly one frame. 540p by default
-  (¼ of 1080p's pixels); 720p/1080p selectable. World warm-up/pruning kept.
+  scrubs and any layer toggle paint exactly one frame. World warm-up/pruning kept.
+- **Resolution matches the display.** The default is *Auto*: the
+  framebuffers are sized to the canvas's on-screen size × devicePixelRatio
+  (capped at 1920×1080), refitted on resize via `ResizeObserver` — so the
+  picture is never upscaled (a fixed 540p buffer stretched over a large
+  window was noticeably soft). Fixed 540p/720p/1080p remain available for
+  weak machines; at the same size, the only remaining softness is the
+  authored depth-of-field at the frame edges, which the VFX row can switch off.
 - **Controls:** transport (play/restart/seek/chapter/fullscreen, live
   shot readout), Visuals (resolution, Captions, Titles & GFX),
   VFX (Bloom / Depth of field / Film grain / Vignette / Chroma fringing +
