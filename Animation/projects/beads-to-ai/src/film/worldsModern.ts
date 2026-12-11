@@ -22,17 +22,18 @@ import EARTH from "../assets/earth.jpg";
 export function buildHome(): World {
   const scene = new THREE.Scene();
   scene.environment = ENV.room ?? null;
-  scene.background = new THREE.Color(0x0a0a0c);
-  scene.fog = new THREE.FogExp2(0x14100c, 0.02);
+  scene.environmentIntensity = 0.3;
+  scene.background = new THREE.Color(0x08070a);
+  scene.fog = new THREE.FogExp2(0x120e0a, 0.045);
 
   // a 1970s workshop with a bench, a pegboard, shelves of parts and a lamp
   const room = makeRoom({
     w: 8,
     d: 8,
     h: 2.9,
-    wall: MAT.plaster(0xc8bda6, 8),
-    floor: MAT.deck(0x7a5a3c, 6),
-    ceil: MAT.plaster(0xbab0a0, 3),
+    wall: MAT.plaster(0x9a8f7c, 8),
+    floor: MAT.deck(0x5e442c, 6),
+    ceil: MAT.plaster(0x8a8274, 3),
     ribs: { mat: MAT.timber(0x4a3424, 4), every: 2.4, depth: 0.16 },
   });
   scene.add(room.group);
@@ -73,7 +74,7 @@ export function buildHome(): World {
   const panel = makeAltairPanel();
   panel.group.position.set(0, TOP + 0.13, 0.2);
   altair.add(panel.group);
-  altair.position.set(-0.2, 0, 0);
+  altair.position.set(-0.2, 0, -2.15);
   scene.add(altair);
 
   const iron = new THREE.Group();
@@ -131,21 +132,63 @@ export function buildHome(): World {
 
   // a second, later machine: an Apple-II-like box with a CRT, and an IBM-PC-like desk
   const desk = makeDesk(1.5, 0.75, 0.74, MAT.timber(0x6a4a30, 5));
-  desk.position.set(3.2, 0, 0.4);
-  desk.rotation.y = -0.5;
+  desk.position.set(2.2, 0, 0.5);
+  desk.rotation.y = 0.55;
   scene.add(desk);
   const crt = makeCRT(0.36, 0.3, 0.34, true);
-  crt.group.position.set(3.2, 0.76, 0.3);
-  crt.group.rotation.y = -0.55;
+  crt.group.position.set(2.32, 0.76, 0.35);
+  crt.group.rotation.y = 0.5;
   scene.add(crt.group);
   const kb = makeKeyboard(0.42, true);
-  kb.position.set(3.0, 0.76, 0.72);
-  kb.rotation.y = -0.5;
+  kb.position.set(2.05, 0.76, 0.78);
+  kb.rotation.y = 0.5;
   scene.add(kb);
   const tower = makeTower(0.2, 0.36, 0.4, true);
-  tower.position.set(3.9, 0, 0.35);
-  tower.rotation.y = -0.5;
+  tower.position.set(2.95, 0, 0.72);
+  tower.rotation.y = 0.5;
   scene.add(tower);
+
+  // the laptop that arrives a decade later: a lit lid on the same desk
+  const laptop = new THREE.Group();
+  const lbase = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.016, 0.24), new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 0.9, roughness: 0.3 }));
+  lbase.position.y = 0.008;
+  laptop.add(lbase);
+  const llid = new THREE.Group();
+  const lshell = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.23, 0.012), new THREE.MeshStandardMaterial({ color: 0x8e949c, metalness: 0.9, roughness: 0.32 }));
+  lshell.position.y = 0.115;
+  llid.add(lshell);
+  const lscreenTex = drawTex(512, 344, (c, w, h) => {
+    c.fillStyle = "#0b1220";
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = "#cfe6ff";
+    c.font = "600 30px Inter, Helvetica, Arial";
+    c.fillText("The web", 28, 56);
+    const r = rng(12);
+    for (let i = 0; i < 4; i++) {
+      c.fillStyle = "rgba(120,190,255,0.16)";
+      c.fillRect(28, 88 + i * 62, w - 56, 48);
+      c.fillStyle = `rgba(190,225,255,${0.35 + r() * 0.4})`;
+      c.fillRect(44, 100 + i * 62, 120 + r() * 200, 8);
+      c.fillRect(44, 116 + i * 62, 180 + r() * 200, 6);
+    }
+  });
+  const lscreen = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.2), new THREE.MeshBasicMaterial({ map: lscreenTex, toneMapped: false }));
+  lscreen.position.set(0, 0.115, 0.008);
+  llid.add(lscreen);
+  llid.position.z = -0.115;
+  llid.rotation.x = -0.28;
+  laptop.add(llid);
+  // ...on its own little desk, off to the side of the bench
+  const sideDesk = makeDesk(0.95, 0.6, 0.74, MAT.deck(0x6a5238, 5));
+  sideDesk.position.set(0.85, 0, 1.35);
+  sideDesk.rotation.y = 0.18;
+  scene.add(sideDesk);
+  laptop.position.set(0.85, 0.755, 1.35);
+  laptop.rotation.y = 0.16;
+  scene.add(laptop);
+  const laptopGlow = new THREE.PointLight(0x9ec8ff, 0.45, 1.1, 2);
+  laptopGlow.position.set(0.85, 1.0, 1.72);
+  scene.add(laptopGlow);
 
   // a hobbyist at the bench
   const maker = makePerson({ tunic: 0x5a6a72, skin: 0xcaa07a, hair: 0x3a2a1c, hat: "cap", apron: null });
@@ -158,10 +201,14 @@ export function buildHome(): World {
 
   const lamp = makeLamp("work", 0xffd9a0);
   lamp.position.set(0.6, 2.2, -2.4);
+  lamp.scale.setScalar(0.85);
   scene.add(lamp);
-  const key = room.addLight([0.6, 2.1, -2.4], 0xffc98a, 11, 7, 1.6);
-  const fill = room.addSpot([-2.8, 2.6, -3.6], [-1.2, 1.1, -2.2], 0xbcd0e0, 10, 0.9, 0.8);
-  void fill;
+  // a work lamp over the bench, and a little spill on the desk corner
+  const key = room.addLight([0.6, 2.05, -2.35], 0xffc08a, 2.6, 5.5, 2.0);
+  const benchFill = room.addSpot([-0.2, 2.7, -1.0], [-0.2, 0.9, -2.1], 0xffd6a8, 2.2, 0.85, 1.0);
+  const deskLamp = room.addLight([2.2, 1.55, 1.15], 0xffc98a, 1.6, 3.0, 2.0);
+  const roomFill = room.addLight([1.0, 2.6, 2.6], 0x9fb4d0, 1.1, 12, 1.6);
+  void benchFill; void deskLamp; void roomFill;
 
   return {
     scene,
@@ -171,11 +218,11 @@ export function buildHome(): World {
       maker.idle(t);
       // his hand reaches over the panel now and then
       maker.walk(t * 0.5, 0);
-      key.intensity = 11 * (0.97 + 0.03 * Math.sin(t * 5.3));
+      key.intensity = 2.6 * (0.97 + 0.03 * Math.sin(t * 5.3));
       // the oscilloscope trace animates by scrolling its texture
       scopeTex.offset.x = (t * 0.12) % 1;
       // the CRT shows whatever the era wants
-      const mode = /IBM|MAC|STORE/.test(ctx.id) ? 1 : 0;
+      const mode = /IBM|MAC|STORE/i.test(`${ctx.id} ${ctx.shot.type}`) ? 1 : 0;
       if (mode === 1) {
         crt.setScreen(0x9fe8ff, 0.55);
       } else crt.setScreen(0x7affaa, 0.5);
@@ -302,10 +349,52 @@ export function buildNet(): World {
   fibre.position.set(5.5, 0.4, 3.2);
   scene.add(fibre);
 
+  // --- a 1969 terminal: desk, teletype, and the two letters that made it ---
+  const ttyDesk = makeDesk(1.7, 0.8, 0.74, MAT.deck(0x6a5238, 5));
+  ttyDesk.position.set(0.8, 0, 2.0);
+  ttyDesk.rotation.y = 0.12;
+  scene.add(ttyDesk);
+  const ttyScreen = drawTex(640, 420, (c, w, h) => {
+    c.fillStyle = "#04120b";
+    c.fillRect(0, 0, w, h);
+    // scanlines
+    c.fillStyle = "rgba(0,0,0,0.35)";
+    for (let y = 0; y < h; y += 4) c.fillRect(0, y, w, 1.6);
+    c.fillStyle = "#8dffbe";
+    c.font = "600 30px 'Courier New', monospace";
+    c.fillText("STANFORD RESEARCH INST", 26, 46);
+    c.font = "500 24px 'Courier New', monospace";
+    c.fillStyle = "#5fd39a";
+    c.fillText("TELNET  UCLA-1  ·  29 OCT 1969", 26, 88);
+    c.fillStyle = "#9effcf";
+    c.font = "700 130px 'Courier New', monospace";
+    c.fillText(">LO_", 26, 240);
+    c.font = "500 24px 'Courier New', monospace";
+    c.fillStyle = "#59c98f";
+    c.fillText("SYSTEM CRASHED — LINK LOST", 26, 320);
+    c.fillStyle = "rgba(120,255,190,0.5)";
+    c.fillRect(26, 350, 300, 3);
+  });
+  const tty = makeCRT(0.44, 0.36, 0.4, true);
+  tty.group.position.set(0.72, 0.76, 1.95);
+  tty.group.rotation.y = 0.1;
+  scene.add(tty.group);
+  tty.setScreen(0x7affaa, 1, ttyScreen);
+  const ttyKb = makeKeyboard(0.4, true);
+  ttyKb.position.set(0.72, 0.76, 2.3);
+  scene.add(ttyKb);
+  const ttyGlow = new THREE.PointLight(0x6affa0, 0.1, 0.9, 2);
+  ttyGlow.position.set(0.73, 1.12, 2.22);
+  scene.add(ttyGlow);
+  // a soft desk lamp so the 1969 terminal is lit, not just glowing
+  const ttyLamp = room.addLight([0.35, 1.9, 1.2], 0xffe0b4, 2.2, 4.2, 2.0);
+
   const dust = makeDust(300, new THREE.Vector3(16, 4, 14), new THREE.Vector3(0, 2, -2), 0.014, 0xaaddff, 0.4, 0.03, 7);
   scene.add(dust.points);
 
   const cool = room.addLight([0, 2.4, -1], 0x6ab4ff, 16, 16, 1.5);
+  const rackWash = room.addLight([-3.4, 2.3, -0.6], 0x8ec0f0, 5.5, 7, 1.8);
+  void rackWash; void ttyLamp;
   const globeLight = new THREE.PointLight(0x88ccff, 12, 14, 1.5);
   globeLight.position.set(-1.2, 3.6, -10.6);
   scene.add(globeLight);

@@ -216,7 +216,7 @@ export function voSchedule(): VoSegment[] {
  * (or the word's own film time when there is no hold). Chapter-opening shots
  * start here, so the new world is established before the narration names it.
  */
-export function hs(pattern: string | RegExp, occurrence = 0) {
+export function hs(pattern: string | RegExp, occurrence?: number) {
   const t = wordTime(pattern, occurrence);
   if (t === null) throw new Error(`narration word not found: ${pattern}`);
   const o = OFFSETS.find((f) => Math.abs(f.at - t) < 0.02);
@@ -228,7 +228,7 @@ export function wf(word: Word) {
   return ft(word.s);
 }
 /** find a word start in film time */
-export function at(pattern: string | RegExp, occurrence = 0) {
+export function at(pattern: string | RegExp, occurrence?: number) {
   const t = wordTime(pattern, occurrence);
   if (t === null) throw new Error(`narration word not found: ${pattern}`);
   return ft(t);

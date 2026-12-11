@@ -380,7 +380,7 @@ export const SHOTS_A: Shot[] = [
     K(1, [0.55, 1.22, -1.1], [0.2, 1.1, -1.75], 30),
   ], { dof: DOF_CLOSE, grade: G.brass, exposure: 1.05, ease: "io", whipIn: 0.08 }),
 
-  S("A069", at("The next breakthrough"), hs("In 1801"), "industrial", "Whip · into the mill", "The next breakthrough would change that.", [
+  S("A069", at("The next breakthrough"), at("In 1801"), "industrial", "Whip · into the mill", "The next breakthrough would change that.", [
     K(0, [-3.0, 1.8, 3.2], [-2.2, 1.5, -2.2], 40),
     K(1, [-3.6, 1.9, 1.0], [-2.6, 1.55, -2.6], 40),
   ], { dof: DOF_MED, grade: G.brass, exposure: 1.0, bloom: 0.26, whipOut: 0.16 }),

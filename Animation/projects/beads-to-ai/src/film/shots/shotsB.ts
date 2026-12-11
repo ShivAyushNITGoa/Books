@@ -12,7 +12,7 @@ const DOF_ROOM = { focus: 6, range: 5, max: 0.011 };
 
 export const SHOTS_B: Shot[] = [
   /* ============ CH 4 — the machine that inspired the computer ============ */
-  S("B001", hs("In 1801"), at("Instead of manually"), "industrial", "Reveal · the mill", "1801: Jacquard's loom, its head bristling with needles and cards.", [
+  S("B001", at("In 1801"), at("Instead of manually"), "industrial", "Reveal · the mill", "1801: Jacquard's loom, its head bristling with needles and cards.", [
     K(0, [-7.4, 4.2, 6.6], [-3.0, 2.0, -2.4], 42),
     K(1, [-5.4, 3.4, 4.2], [-3.0, 2.0, -2.4], 40),
   ], { dof: DOF_ROOM, grade: G.brass, exposure: 0.98, bloom: 0.3, ease: "io", title: "1801 · the Jacquard loom" }),
@@ -182,13 +182,13 @@ export const SHOTS_B: Shot[] = [
     K(1, [-0.6, 3.0, 5.0], [0.0, 2.0, -6.0], 50),
   ], { dof: DOF_ROOM, grade: G.brass, exposure: 0.96, ease: "io", bloom: 0.3 }),
 
-  S("B035", at("But its blueprint"), hs("By the late"), "industrial", "Whip · to the world", "Its blueprint was already taking shape.", [
+  S("B035", at("But its blueprint"), at("By the late"), "industrial", "Whip · to the world", "Its blueprint was already taking shape.", [
     K(0, [-1.0, 2.8, 4.2], [0.0, 2.0, -6.0], 46),
     K(1, [-2.4, 3.2, 5.6], [0.0, 1.8, -6.0], 48),
   ], { grade: G.brass, exposure: 0.94, whipOut: 0.4, fadeOut: 0.3 }),
 
   /* ============ CH 5 — computers learn to process information ============ */
-  S("B036", hs("By the late"), at("Governments needed"), "lab", "Reveal · the ledger hall", "An age drowning in records: population, business, paperwork.", [
+  S("B036", at("By the late"), at("Governments needed"), "lab", "Reveal · the ledger hall", "An age drowning in records: population, business, paperwork.", [
     K(0, [-7.6, 3.2, 6.4], [0, 1.8, -3.0], 44),
     K(1, [-6.0, 2.6, 4.6], [0, 1.7, -3.0], 42),
   ], { dof: DOF_ROOM, grade: G.night, exposure: 1.0, bloom: 0.36, ease: "io" }),

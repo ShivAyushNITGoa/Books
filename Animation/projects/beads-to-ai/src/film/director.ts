@@ -25,12 +25,13 @@ import { FILM } from "./util";
 import { Shot, shotAt as pick, validateShots } from "./types";
 import { SHOTS_A } from "./shots/shotsA";
 import { SHOTS_B } from "./shots/shotsB";
+import { SHOTS_C } from "./shots/shotsC";
 import { RUNTIME, CHAPTER_FT, vt, ft } from "./voices";
 
 /** v2 film length: narration + the deliberate cold open / holds / coda */
 export const DURATION = RUNTIME;
 
-export const SHOTS: Shot[] = [...SHOTS_A, ...SHOTS_B];
+export const SHOTS: Shot[] = [...SHOTS_A, ...SHOTS_B, ...SHOTS_C];
 
 /** chapter table — boundaries snap to real pauses in the narration (see docs/BEATS.md) */
 export type Chapter = { n: number; title: string; t0: number; t1: number };
