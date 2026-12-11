@@ -35,8 +35,8 @@ const eraAt = (t: number) => {
 };
 const note = (e: Era, deg: number, oct = 0) => { const n = e.scale.length; const d = ((deg % n) + n) % n, o = Math.floor(deg / n); return e.root + e.scale[d] + 12 * (o + oct); };
 
-export async function renderChunk(i: number): Promise<AudioBuffer> {
-  if (i === 0) return renderIntro();
+export async function renderChunk(i: number, stem?: "music" | "sfx"): Promise<AudioBuffer> {
+  if (i === 0) return renderIntro(stem);
   const { t0: c0, t1: c1 } = CHUNKS[i];
   const len = c1 - c0 + 1.5;
   const ctx = new OfflineAudioContext(2, Math.ceil(len * SR), SR);
@@ -58,6 +58,7 @@ export async function renderChunk(i: number): Promise<AudioBuffer> {
   const nb = ctx.createBuffer(1, SR * 2, SR); { const d = nb.getChannelData(0), r = rng(9); for (let k = 0; k < d.length; k++) d[k] = r() * 2 - 1; }
   const tone = (type: OscillatorType, f: number, t: number, dur: number, vol: number, dest: AudioNode, a = 0.01, rel = 0.3, pan = 0, lp = 0) => {
     if (t < -1 || t > len) return;
+    t = Math.max(0, t);
     const o = ctx.createOscillator(); o.type = type; o.frequency.value = f;
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + rel);
     const p = ctx.createStereoPanner(); p.pan.value = pan;
@@ -67,12 +68,14 @@ export async function renderChunk(i: number): Promise<AudioBuffer> {
   };
   const burst = (t: number, dur: number, f: number, q: number, vol: number, type: BiquadFilterType = "bandpass", dest: AudioNode = sfx, a = 0.005) => {
     if (t < -1 || t > len) return;
+    t = Math.max(0, t);
     const s = ctx.createBufferSource(); s.buffer = nb; s.loop = true;
     const f1 = ctx.createBiquadFilter(); f1.type = type; f1.frequency.value = f; f1.Q.value = q;
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     s.connect(f1).connect(g).connect(dest); s.start(t, Math.random()); s.stop(t + dur + 0.05);
   };
   const kick = (t: number, vol = 0.5, f0 = 130, f1 = 42, d = 0.3) => {
+    t = Math.max(0, t);
     const o = ctx.createOscillator(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
     const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
     o.connect(g).connect(music); o.start(t); o.stop(t + d + 0.05);
@@ -142,5 +145,8 @@ export async function renderChunk(i: number): Promise<AudioBuffer> {
   });
   if (VO_END + 1 >= c0 && VO_END + 1 < c1) { const a = VO_END + 1 - c0; kick(a, 0.9, 70, 28, 1.6); pad([40, 52, 59, 64, 71], a, 14, 0.03, 1800); }
   if (c1 >= DURATION) { const a = DURATION - 9 - c0; pad([40, 52, 56, 59, 64, 68], a, 9, 0.04, 2400); kick(DURATION - 4 - c0, 0.7, 60, 28, 2.0); }
+  // stem preview: silence the other bus (its ducking/level automation is untouched)
+  if (stem === "music") sfx.disconnect();
+  else if (stem === "sfx") music.disconnect();
   return ctx.startRendering();
 }

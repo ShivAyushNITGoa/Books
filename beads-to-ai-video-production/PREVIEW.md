@@ -1,8 +1,10 @@
-# Simple preview player — visuals + VO only
+# Simple preview player — every layer, switchable, still light
 
-`preview.html` + `src/preview.ts` is a standalone, lightweight player for
-reviewing the film: the same 3D picture and the same voice-over, nothing else.
-The full production player (`index.html` → `src/App.tsx`) is untouched.
+`preview.html` + `src/preview.ts` is a standalone player for reviewing the
+film layer by layer: **visuals, GFX overlays, VFX post, VO, Music, SFX,
+Master** — each can be toggled and trimmed independently, so any element can
+be auditioned alone or in any combination. The full production player
+(`index.html` → `src/App.tsx`) is untouched.
 
 **Run it**
 
@@ -14,75 +16,97 @@ npm run serve:preview   # → http://localhost:5174/  (also /preview.html)
 
 ---
 
-## 1. Deep analysis: what the full player costs
+## 1. Deep analysis: the film's separable layers
 
-Measured on the production build (`npm run build`):
-
-| Cost | Full player | Why |
+| Layer | Where it lives | How it is produced |
 |---|---|---|
-| Page weight | **16,261 kB single HTML (9,001 kB gzip)** | `vite-plugin-singlefile` inlines everything; the 11.2 MB VO becomes ~14.9 MB of base64 inside the HTML |
-| Time to playable | whole VO download **+** first score render | `prepareAudio()` fetches the entire MP3 into a blob, and only resolves after the 90 s intro score chunk is synthesised |
-| Audio CPU | continuous | `PreviewAudio` runs an `AudioContext` graph and offline-renders stereo 32 kHz score/SFX chunks (`score.ts` + `audio0.ts`, ~390 lines, 90 s + 60 s chunks) just ahead of the playhead, with a cache/scheduler |
-| UI CPU/DOM | React 19 tree re-rendered ~16×/s | production console: ~300-button shot board, shot strip, chapter chips, 3-slider mixer, render-gate panel, master-prompt modal (with `MASTER_PROMPT.md` embedded) |
-| GPU | 4-pass composer at up to 1080p | RenderPass (MSAA 4× HalfFloat) → UnrealBloom → grade shader (10-tap DOF, grain, chromatic aberration) → Output, `preserveDrawingBuffer: true` |
+| 3D visuals | `film/engine.ts` + 19 world builders | deterministic `Engine.draw(t)`; worlds built lazily, warmed ~12 s ahead, pruned outside ±~25 s |
+| GFX overlays | `film/overlay.ts`, `film/overlay2.ts` (2D canvas over the GL) | karaoke captions, title card, chapter cards/chyrons, lower-thirds, end credits |
+| VFX post | engine composer | RenderPass (MSAA 4× HalfFloat) → UnrealBloom → grade shader (DOF, grain, vignette, chromatic aberration, saturation/tint, fades) → Output |
+| VO | `src/assets/vo-full.mp3` | the repo narration at original speed; the master clock of the whole film |
+| Music | `film/score.ts` (+ `film/audio0.ts` intro) | procedural score, era per chapter, **ducked under the VO inside the render** (0.3 under speech, swelling in title gaps/outro) |
+| SFX | same renders | sound design derived from the shot list (whips on cuts, loom/census/lab/PC/network textures, chapter impacts) |
 
-None of that is needed to judge the picture against the narration. The parts
-that *are* the film are cleanly separable:
+Key structural facts the design relies on:
 
-- `film/engine.ts` — deterministic `Engine.draw(t)`, lazily-built worlds,
-  warm-ahead + prune memory strategy;
-- `film/director.ts` / `beats.ts` / `pois.ts` / `rig.ts` — phrase-anchored shots;
-- `film/overlay.ts` + `overlay2.ts` — the film's own burned-in captions,
-  lower-thirds, chapter cards and credits (part of the picture);
-- `film/timeline.ts` — chapters/word timings;
-- one `<audio>` element — the VO at `playbackRate = 1`, which is already the
-  master clock in the full player.
+- Inside every score render, **music and SFX already run on separate buses**
+  (`music` / `sfx` gains → master). So stems cost no new synthesis code:
+  `renderChunk(i, stem)` / `renderScore(stem)` render the identical graph
+  with the other bus disconnected (its ducking/level automation untouched).
+- The grade shader's effects are independent uniforms (`uDof`, `uGrain`,
+  `uVig`, `uChroma`) and bloom is a separate pass — each can be switched
+  without touching the others. `Engine.fx = { bloom, dof, grain, vig, chroma }`
+  exposes them (all on = the authored cinema grade); the older `fxLight`
+  master switch still works.
+- `drawOverlay` now takes `gfx?: boolean`: with GFX off it draws *only*
+  captions, so "Captions" and "Titles & GFX" are independent toggles.
 
-## 2. Design of the simple player
+## 2. Player design
 
-- **Vanilla TypeScript, no framework.** `src/preview.ts` (~230 lines) imports
-  only `three`, the engine, the overlays and the timeline. React, Tailwind,
-  `playerAudio.ts`, `score.ts`, `audio0.ts` and `App.tsx` are never imported,
-  so they are tree-shaken out of the bundle entirely.
-- **Separate build config** (`vite.preview.config.ts`): no singlefile plugin,
-  no React/Tailwind plugins, `assetsInlineLimit` left at the default so the VO
-  is emitted as its own file and **streamed** by the browser (range requests),
-  never base64-inlined and never blob-fetched.
-- **No AudioContext at all.** Volume/mute are `<audio>` element properties.
-  The film clock is `vo.currentTime` while playing; a silent rAF fallback
-  clock exists only so the picture still moves if a browser blocks audio
-  before the first click. `playbackRate` is pinned to `1` — the narration is
-  never time-stretched.
-- **Draws only when needed.** The rAF loop paints only while playing; seeks,
-  scrubs, caption/quality/FX changes paint exactly one frame. A hidden tab
-  stops rAF automatically. World warm-up (t + 12 s) and pruning (±~25 s
-  window) are kept, so memory stays bounded over the 18:38 runtime.
-- **540p by default** (0.52 MPix — a quarter of 1080p's pixels), 720p/1080p
-  selectable. **FX: Light** sets the new `Engine.fxLight` flag (default off,
-  so the full player is unaffected): the bloom pass is disabled and the
-  depth-of-field term in the grade shader is zeroed — the two most expensive
-  passes on weak GPUs — while framing, grade and overlays stay identical.
-- **Controls (one bar):** play/pause, restart, seek, chapter select,
-  captions toggle, resolution, FX mode, mute + volume, fullscreen.
-  Keyboard: Space, ←/→ (Shift = 5 s), M, F.
+- **Vanilla TypeScript, no framework.** Only `three`, the engine, the two
+  overlay passes, the timeline and (for stems) the score renderer are
+  imported. React, Tailwind and the production console are tree-shaken out.
+- **VO is a plain `<audio>` element and the film clock** (`playbackRate = 1`,
+  never stretched). Volume/mute are element properties — no `AudioContext`
+  is needed for the VO at all, so the most important stem has the fewest
+  failure modes. A silent rAF fallback clock exists only if a browser blocks
+  audio before the first click.
+- **Stem deck (Music/SFX).** A tiny scheduler around the film clock:
+  - the `AudioContext` is created lazily on the first Play (user gesture),
+    and only if a stem is on;
+  - chunks (90 s intro, then 60 s) are rendered **only for enabled stems**
+    and only within an 80 s window around the playhead; buffers behind the
+    playhead are dropped (one stereo chunk ≈ 16 MB);
+  - **renders are serialised deck-wide, earliest chunk first** — one
+    offline render at a time across both stems, so peak CPU/RAM stays low
+    even on small machines (two concurrent 60 s stereo renders plus WebGL
+    can saturate a 2-core box);
+  - scheduling re-derives its mapping from `vo.currentTime` for every
+    chunk, pause freezes the context clock (`ctx.suspend()`), seeks stop
+    and reschedule — stems cannot drift from the words;
+  - each stem row shows its live state (`synthesising…` / `playing` /
+    failure reason) and has its own volume; Master trims everything
+    (VO element included).
+- **Draws only when needed.** rAF paints only while playing; seeks,
+  scrubs and any layer toggle paint exactly one frame. 540p by default
+  (¼ of 1080p's pixels); 720p/1080p selectable. World warm-up/pruning kept.
+- **Controls:** transport (play/restart/seek/chapter/fullscreen, live
+  shot readout), Visuals (resolution, Captions, Titles & GFX),
+  VFX (Bloom / Depth of field / Film grain / Vignette / Chroma fringing +
+  Cinema/Light presets), Audio stems (VO / Music / SFX on-off + volume,
+  Master + mute). Keyboard: Space, ←/→ (Shift = 5 s), M, F.
 - The `window.animations` hook (`config`, `draw(t)`, `engine`, `audio()`)
-  is preserved, so the frame-by-frame QA shooter works against this player
-  unchanged (`?noaudio` for silent stills). The 2K render stays locked —
-  there is no render code path in this player at all.
+  is preserved for frame-by-frame QA (`?noaudio` = silent stills); the
+  audio report now includes per-stem cache/schedule state. The 2K render
+  stays locked — there is no render code path in this player.
 
-## 3. Measured result
+## 3. Bug found & fixed along the way
 
-| | Full player | Simple preview | |
-|---|---|---|---|
-| HTML | 16,261 kB (in `dist/index.html`) | **4.85 kB** (gzip 1.81 kB) | |
-| JS | (included above) | **964 kB** (gzip 284 kB) — three.js + film engine only | |
-| VO | base64 inside the HTML, blob-fetched before play | **11,204 kB separate asset, streamed** | |
-| Bytes before first frame | ~9,001 kB gzip | **~285 kB gzip** | **≈ 31× lighter** |
-| Audio stack | AudioContext + offline score synth | one `<audio>` element | |
+Seeking into later chunks made stem renders throw
+`Failed to execute 'setValueAtTime' on 'AudioParam'`: the synth helpers in
+`score.ts`/`audio0.ts` accepted slightly negative times (e.g. a whip burst
+at `shot.t0 − chunk.t0 − 0.07` when a shot starts exactly on a chunk
+boundary), which `AudioParam` rejects. The helpers (`tone`, `burst`,
+`kick`, `hit`) now clamp to `t ≥ 0`. This also fixes silent music/SFX
+drop-outs the full player would have had on those chunks
+(`renderChunk(9, "music")` — the failing case — now renders cleanly).
 
-Verified headlessly against the built player on :5174: zero page errors;
-VO metadata 1120.29 s (the full 18:40.29 master), film clock tracking the
-audio element after Play (t = 2.92 s after 3 s); chapter seek, 1080p and
-FX-Light toggles all live; frames at 5 / 92 / 406 / 676 / 814 / 995 / 1050 s
-match the full player's fixed reference frames (Turing tape, DOS screen,
-Turing-test Q&A screen, recap transistor, credits) with no blown whites.
+## 4. Measured result
+
+| | Full player | Simple preview |
+|---|---|---|
+| HTML | 16,261 kB (in `dist/index.html`) | **7.53 kB** (gzip 2.31 kB) |
+| JS | (included above) | **981 kB** (gzip 290 kB) — three.js + engine + score synth |
+| VO | base64 inside the HTML, blob-fetched before play | **11,204 kB separate asset, streamed** |
+| Bytes before first frame | ~9,001 kB gzip | **~292 kB gzip (≈ 31× lighter)** |
+| Audio CPU at boot | AudioContext + intro render before play | **zero** — nothing renders until Play, and only for stems that are on |
+
+Verified headlessly on the built player (:5174), zero page errors:
+VO metadata 1120.29 s with the film clock tracking it; stems synthesise
+and schedule from Play (chunks [0], then ahead), stop/start per toggle,
+reschedule on seek; the previously failing chunk renders now succeed for
+both stems (`renderChunk` 9/10/14/3 × music/sfx); VFX toggles flip the
+engine passes live; GFX-off stills show a clean picture. In the CPU-only
+test sandbox (software WebGL), concurrent playback + synthesis is slow —
+on any GPU browser a 540p frame is a few ms and offline renders run on
+the audio thread, off the main thread.

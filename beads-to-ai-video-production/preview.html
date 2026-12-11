@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>From Beads to AI — simple preview (visuals + VO)</title>
+    <title>From Beads to AI — simple preview (visuals + VO + stems)</title>
     <style>
       * { box-sizing: border-box; }
       html, body { margin: 0; background: #0b0a09; color: #e7e2d9; font-family: Inter, system-ui, sans-serif; }
@@ -20,29 +20,37 @@
       #bigplay:hover .disc { background: #fbbf24; }
       #bigplay .lbl { margin-top: 14px; background: rgba(0,0,0,.65); padding: 8px 14px; border-radius: 6px; font-size: 14px; text-align: center; }
       #bigplay .lbl small { display: block; color: #a89f8d; font-size: 11px; margin-top: 3px; }
-      #bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; background: rgba(255,255,255,.03); font-size: 12px; }
-      #bar button, #bar select { background: #171410; color: #e7e2d9; border: 1px solid rgba(255,255,255,.16); border-radius: 5px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
-      #bar button:hover, #bar select:hover { background: #241e16; }
+      #bar, #panel { border: 1px solid rgba(255,255,255,.1); border-radius: 8px; background: rgba(255,255,255,.03); }
+      #bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; font-size: 12px; }
+      #panel { margin-top: 10px; padding: 4px 12px 8px; font-size: 12px; }
+      button, select { background: #171410; color: #e7e2d9; border: 1px solid rgba(255,255,255,.16); border-radius: 5px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+      button:hover, select:hover { background: #241e16; }
       #play { background: #f5a424; border-color: #f5a424; color: #000; font-weight: 700; min-width: 92px; }
       #play:hover { background: #fbbf24; }
       #time { font-family: ui-monospace, monospace; font-size: 13px; color: #fde9c0; min-width: 118px; }
+      #shotinfo { color: #8a8378; font-family: ui-monospace, monospace; font-size: 11px; }
       #seek { flex: 1; min-width: 160px; accent-color: #f5a424; }
-      #vol { width: 84px; accent-color: #f5a424; }
-      #bar label { display: flex; align-items: center; gap: 5px; color: #a89f8d; }
-      #status { width: 100%; color: #8a8378; font-size: 11px; }
-      #status b { color: #7ee2a8; font-weight: 600; }
+      input[type="range"].vol { width: 104px; accent-color: #f5a424; }
+      label { display: flex; align-items: center; gap: 5px; color: #c9c2b2; }
+      .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.06); }
+      .row:first-child { border-top: 0; }
+      .gname { width: 92px; flex: none; color: #f5a424; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+      .stem { display: flex; align-items: center; gap: 7px; }
+      .stem .sname { width: 44px; color: #e7e2d9; font-weight: 600; }
+      .stem .state { color: #8a8378; font-size: 11px; min-width: 86px; }
+      #status { padding: 7px 0 2px; color: #8a8378; font-size: 11px; border-top: 1px solid rgba(255,255,255,.06); }
     </style>
   </head>
   <body>
     <div id="wrap">
-      <h1>From Beads to AI <span>— simple preview · visuals + voice-over only · full production player is at <a href="/" style="color:#f5a424">/</a></span></h1>
+      <h1>From Beads to AI <span>— simple preview · every layer switchable · full production player is at <a href="/" style="color:#f5a424">/</a></span></h1>
       <div id="stage">
         <canvas id="gl"></canvas>
         <canvas id="ov" width="960" height="540"></canvas>
         <button id="bigplay" aria-label="Play preview">
           <span>
             <span class="disc">▶</span>
-            <span class="lbl"><span id="biglabel">Play preview — visuals + voice-over</span><small>18:38 · narration at original speed (1.0×) · no music/SFX in this player</small></span>
+            <span class="lbl"><span id="biglabel">Play preview</span><small>18:38 · VO at original speed (1.0×) · music &amp; SFX synthesised per chunk, only when on</small></span>
           </span>
         </button>
       </div>
@@ -52,20 +60,59 @@
         <span id="time">0:00 / 18:38</span>
         <input id="seek" type="range" min="0" max="1118" step="0.01" value="0" aria-label="Timeline" />
         <select id="chapter" aria-label="Chapter"></select>
-        <label><input id="captions" type="checkbox" checked /> Captions</label>
-        <select id="quality" aria-label="Resolution">
-          <option selected>540p</option>
-          <option>720p</option>
-          <option>1080p</option>
-        </select>
-        <select id="fx" aria-label="Effects">
-          <option value="cinema" selected>FX: Cinema</option>
-          <option value="light">FX: Light</option>
-        </select>
-        <button id="mute" title="Mute (M)">🔊</button>
-        <input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume" />
+        <span id="shotinfo"></span>
         <button id="fs" title="Fullscreen (F)">⛶ Fullscreen</button>
-        <span id="status">Loading…</span>
+      </div>
+      <div id="panel">
+        <div class="row">
+          <span class="gname">Visuals</span>
+          <label>Resolution
+            <select id="quality" aria-label="Resolution">
+              <option selected>540p</option>
+              <option>720p</option>
+              <option>1080p</option>
+            </select>
+          </label>
+          <label><input id="captions" type="checkbox" checked /> Captions</label>
+          <label><input id="gfx" type="checkbox" checked /> Titles &amp; GFX</label>
+        </div>
+        <div class="row">
+          <span class="gname">VFX · post</span>
+          <label><input id="vBloom" type="checkbox" checked /> Bloom</label>
+          <label><input id="vDof" type="checkbox" checked /> Depth of field</label>
+          <label><input id="vGrain" type="checkbox" checked /> Film grain</label>
+          <label><input id="vVig" type="checkbox" checked /> Vignette</label>
+          <label><input id="vChroma" type="checkbox" checked /> Chroma fringing</label>
+          <button id="fxCinema">Cinema (all on)</button>
+          <button id="fxLight">Light (heavy FX off)</button>
+        </div>
+        <div class="row">
+          <span class="gname">Audio stems</span>
+          <span class="stem">
+            <input id="voOn" type="checkbox" checked />
+            <span class="sname">VO</span>
+            <input id="voVol" class="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="VO volume" />
+            <span class="state">clock · 1.0×</span>
+          </span>
+          <span class="stem">
+            <input id="muOn" type="checkbox" checked />
+            <span class="sname">Music</span>
+            <input id="muVol" class="vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Music volume" />
+            <span class="state" id="muState">on · idle</span>
+          </span>
+          <span class="stem">
+            <input id="sfxOn" type="checkbox" checked />
+            <span class="sname">SFX</span>
+            <input id="sfxVol" class="vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="SFX volume" />
+            <span class="state" id="sfxState">on · idle</span>
+          </span>
+          <span class="stem">
+            <button id="mute" title="Mute all (M)">🔊</button>
+            <span class="sname">Master</span>
+            <input id="masterVol" class="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Master volume" />
+          </span>
+        </div>
+        <div id="status">Loading…</div>
       </div>
     </div>
     <audio id="vo" preload="metadata" playsinline></audio>

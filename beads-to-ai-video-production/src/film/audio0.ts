@@ -18,7 +18,7 @@ function noiseBuffer(ctx: BaseAudioContext, secs: number, seed = 1) {
   return b;
 }
 
-export async function renderScore(): Promise<AudioBuffer> {
+export async function renderScore(stem?: "music" | "sfx"): Promise<AudioBuffer> {
   const dur = 90;
   const ctx = new OfflineAudioContext(2, Math.ceil(dur * SR), SR);
   const master = ctx.createGain();
@@ -43,6 +43,7 @@ export async function renderScore(): Promise<AudioBuffer> {
   const noise = noiseBuffer(ctx, 3, 7);
 
   const tone = (type: OscillatorType, f: number, t0: number, len: number, vol: number, dest: AudioNode, a = 0.02, rel = 0.3, pan = 0) => {
+    t0 = Math.max(0, t0);
     const o = ctx.createOscillator();
     o.type = type;
     o.frequency.value = f;
@@ -61,6 +62,7 @@ export async function renderScore(): Promise<AudioBuffer> {
     tone("sine", f * 2, t0, 0.03, vol * 0.4, music, 0.004, 0.5, pan);
   };
   const hit = (t0: number, vol: number, f0 = 120, f1 = 45, len = 0.35) => {
+    t0 = Math.max(0, t0);
     const o = ctx.createOscillator();
     o.frequency.setValueAtTime(f0, t0);
     o.frequency.exponentialRampToValueAtTime(f1, t0 + len);
@@ -83,6 +85,7 @@ export async function renderScore(): Promise<AudioBuffer> {
     n.stop(t0 + 0.12);
   };
   const burst = (t0: number, len: number, f0: number, f1: number, vol: number, q = 1, type: BiquadFilterType = "bandpass", dest: AudioNode = sfx, attack = 0.02) => {
+    t0 = Math.max(0, t0);
     const n = ctx.createBufferSource();
     n.buffer = noise;
     n.loop = true;
@@ -236,6 +239,9 @@ export async function renderScore(): Promise<AudioBuffer> {
   SHOTS.forEach((s) => {
     if (s.whipIn) burst(s.t0 - 0.06, 0.28, 500, 5000, 0.3, 0.8, "bandpass", sfx, 0.12);
   });
+  // stem preview: silence the other bus (its ducking/level automation is untouched)
+  if (stem === "music") sfx.disconnect();
+  else if (stem === "sfx") music.disconnect();
   return ctx.startRendering();
 }
 

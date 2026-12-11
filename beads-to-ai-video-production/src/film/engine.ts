@@ -106,6 +106,8 @@ export class Engine {
   currentShot?: Shot;
   /** light-preview mode: skip the two most expensive post effects (bloom pass + depth-of-field) */
   fxLight = false;
+  /** granular post-FX switches for preview players (all on = the authored cinema grade) */
+  fx = { bloom: true, dof: true, grain: true, vig: true, chroma: true };
 
   constructor(canvas: HTMLCanvasElement, w = 1280, h = 720) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
@@ -194,12 +196,14 @@ export class Engine {
     this.renderPass.scene = world.scene;
     this.renderPass.camera = cam;
     this.renderer.toneMappingExposure = shot.exposure ?? 1;
-    this.bloom.enabled = !this.fxLight;
+    this.bloom.enabled = !this.fxLight && this.fx.bloom;
     this.bloom.strength = shot.bloom ?? 0.35;
     this.bloom.threshold = shot.bloomThr ?? 0.9;
     const u = this.grade.uniforms;
     u.uTime.value = t;
-    u.uVig.value = shot.vig ?? 0.35;
+    u.uVig.value = this.fx.vig ? shot.vig ?? 0.35 : 0;
+    u.uGrain.value = this.fx.grain ? 0.035 : 0;
+    u.uChroma.value = this.fx.chroma ? 0.0016 : 0;
     u.uSat.value = shot.sat ?? 1;
     const tint = shot.tint ?? [1, 1, 1];
     u.uTint.value.set(tint[0], tint[1], tint[2]);
@@ -215,7 +219,7 @@ export class Engine {
     if (shot.whipOut) whip = Math.max(whip, 0.09 * clamp(1 - dtOut / shot.whipOut) ** 2);
     if (shot.fadeIn) fade = Math.max(fade, clamp(1 - dtIn / shot.fadeIn));
     if (shot.fadeOut) fade = Math.max(fade, clamp(1 - dtOut / shot.fadeOut));
-    const dof = shot.dof ?? defaultDof(shot);
+    const dof = this.fxLight || !this.fx.dof ? ([0, 0.3, 0.85] as [number, number, number]) : shot.dof ?? defaultDof(shot);
     u.uDof.value = dof[0];
     u.uDofIn.value = dof[1];
     u.uDofOut.value = dof[2];

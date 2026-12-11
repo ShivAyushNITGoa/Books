@@ -34,6 +34,8 @@ const SERIF = "Georgia, 'Times New Roman', serif";
 
 export interface OverlayOpts {
   captions: boolean;
+  /** draw the title cards, chyrons and in-world labels (default true); captions are gated separately */
+  gfx?: boolean;
   project: (x: number, y: number, z: number) => [number, number] | null;
 }
 
@@ -61,7 +63,9 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
     c.restore();
   };
   const window = (t0: number, t1: number, fi = 0.4, fo = 0.4) => sstep(t0, t0 + fi, t) * (1 - sstep(t1 - fo, t1, t));
+  const GFX = o.gfx !== false;
 
+  if (GFX) {
   /* --- title card --- */
   const ta = window(29.2, 32.0, 0.5, 0.6);
   if (ta > 0) {
@@ -167,6 +171,7 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
   if (ea > 0) {
     label("TO BE CONTINUED", w / 2, h * 0.46, ea, 110, "#fff3d8", "center", SERIF, 22);
     label("PART 2 · THE ANTIKYTHERA MECHANISM", w / 2, h * 0.46 + 84, ea, 40, "#e9b35a", "center", SANS, 12);
+  }
   }
   /* --- captions --- */
   if (o.captions) {
