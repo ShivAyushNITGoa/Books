@@ -401,7 +401,7 @@ at 2K 30fps".
 
 - Rendered `output/jacquard-loom/jacquard-loom-2k-30fps.mp4`: 1440×2560, H.264 High, 30 fps, 3443 frames,
   1:54.77, AAC 48 kHz mono VO (voice-24) + SFX01 mix at −16.1 LUFS integrated; 153.7 MB (git-ignored).
-- Full quality (motion blur + DOF, up to 8 passes/frame), about 35 h of active compute on 2 cores, 29 chunks of
+- Full quality (motion blur + DOF, up to 8 passes/frame), 35 h wall-clock on 2 cores including sandbox pauses, 29 chunks of
   120 frames, resumable.
 - QA: renderer decode + per-frame pixel probes 3443/3443, 0 blank; frame sheets from every section checked;
   chunk-boundary scan over all 28 joins shows no seams (the only spike, frame 2640, is the notes>engine flight
