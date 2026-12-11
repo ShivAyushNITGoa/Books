@@ -74,27 +74,26 @@ export const SHOTS_A: Shot[] = [
     K(1, [0.2, 2.0, -32.2], [0.6, 1.5, -38], 40),
   ], { dof: { focus: 14, range: 12, max: 0.008 }, grade: G.sea, exposure: 1.02, bloom: 0.34, ease: "io" }),
 
-  S("A011", at("No electricity"), at("No screen"), "sea", "Plunge · seabed", "Beneath the water: the seabed where divers found it.", [
+  S("A011", at("No electricity"), at("No screen"), "sea", "Plunge · the seabed", "It had no electricity: down through the water toward the wreck.", [
     K(0, [3.0, 1.0, -16], [1.0, -10, -30], 48),
-    K(0.5, [2.8, -10, -26], [1.4, -26, -32], 50),
-    K(1, [3.2, -27.0, -28.4], [1.6, -29.2, -31.4], 44),
+    K(0.4, [2.8, -10, -26], [1.4, -26, -32], 50),
+    K(1, [3.4, -24.0, -28.0], [1.7, -28.6, -31.2], 46),
   ], { dof: { focus: 6, range: 9, max: 0.01 }, grade: G.sea, exposure: 1.2, bloom: 0.5, ease: "io" }),
 
-  S("A012", at("No screen"), at("No software"), "sea", "Macro · the lump", "A corroded lump of bronze. At first glance, nothing special.", [
-    K(0, [1.9, -29.0, -30.2], [1.6, -29.4, -31.2], 30),
-    K(1, [1.75, -29.15, -30.6], [1.62, -29.45, -31.15], 26),
-  ], { dof: { focus: 0.7, range: 0.3, max: 0.019 }, grade: G.sea, exposure: 1.24, bloom: 0.48, whipIn: 0.08 }),
+  S("A012", at("No screen"), at("No software"), "sea", "Macro · the lump", "No screen: a corroded lump of bronze on the seabed.", [
+    K(0, [1.95, -29.0, -30.1], [1.62, -29.4, -31.2], 30),
+    K(1, [1.8, -29.14, -30.5], [1.63, -29.45, -31.18], 27),
+  ], { dof: { focus: 0.62, range: 0.28, max: 0.019 }, grade: G.sea, exposure: 1.24, bloom: 0.46, whipIn: 0.08 }),
 
-  S("A013", at("No software"), at("Just"), "workshop", "Match-cut · pull back", "But inside were dozens of interlocking gears — a bronze gear, turning.", [
+  S("A013", at("No software"), at("Just"), "workshop", "Match-cut · a gear", "No software: but inside, dozens of interlocking gears.", [
     K(0, [0.21, 1.17, -0.56], [0.2, 1.15, -0.85], 26),
-    K(0.5, [-0.3, 1.29, -0.14], [0.2, 1.14, -0.85], 32),
-    K(1, [1.6, 1.5, 1.55], [0.15, 1.1, -0.9], 42),
-  ], { dof: { focus: 1.6, range: 1.0, max: 0.016 }, grade: G.bronze, exposure: 0.98, bloom: 0.26, flashIn: 0.16 }),
+    K(1, [0.14, 1.16, -0.62], [0.2, 1.15, -0.85], 24),
+  ], { dof: { focus: 0.3, range: 0.2, max: 0.02 }, grade: G.bronze, exposure: 1.0, bloom: 0.28, flashIn: 0.14 }),
 
-  S("A014", at("Just"), at("So how"), "workshop", "Tracking macro", "Just bronze, gears and engineering: a pass along the train.", [
+  S("A014", at("Just"), at("So how"), "workshop", "Tracking macro", "Just bronze and gears: a pass along the train, then out.", [
     K(0, [-0.06, 1.1, -0.6], [0.12, 1.12, -0.86], 22),
     K(1, [0.5, 1.16, -0.6], [0.28, 1.13, -0.86], 21),
-  ], { dof: { focus: 0.3, range: 0.18, max: 0.02 }, grade: G.bronze, exposure: 0.98, ease: "lin", bloom: 0.3 }),
+  ], { dof: { focus: 0.28, range: 0.18, max: 0.02 }, grade: G.bronze, exposure: 1.0, ease: "lin", bloom: 0.3 }),
 
   S("A015", at("So how"), hs("Well, the story"), "corridor", "Fly-through", "How did humanity get from counting beads to machines that generate worlds?", [
     K(0, [0, 1.5, 4], [0, 1.5, -2], 58),
@@ -156,7 +155,7 @@ export const SHOTS_A: Shot[] = [
     K(1, [0.6, 1.5, 1.8], [0.3, 1.4, -0.6], 32),
   ], { dof: { focus: 2.6, range: 1.8, max: 0.014 }, grade: G.dawn, exposure: 1.04, whipIn: 0.08 }),
 
-  S("A025", at("You need"), at("And your brain"), "agora", "Overhead · table", "You need to keep track of all of it.", [
+  S("A025", at("You need"), at("brain"), "agora", "Overhead · table", "You need to keep track of all of it.", [
     K(0, [0.7, 2.05, -0.9], [-0.15, 1.02, -2.0], 34),
     K(1, [0.25, 1.95, -1.25], [-0.2, 1.02, -2.05], 32),
   ], { dof: DOF_CLOSE, grade: G.dawn, exposure: 1.05 }),
@@ -177,7 +176,7 @@ export const SHOTS_A: Shot[] = [
     K(1, [-0.18, 1.22, -1.2], [-0.2, 1.02, -1.95], 30),
   ], { dof: DOF_CLOSE, grade: G.dawn, exposure: 1.05, ease: "io" }),
 
-  S("A029", at("With rows"), at("Move a few"), "agora", "Macro · tracking beads", "Rows of beads sliding along rods.", [
+  S("A029", at("With rows"), at("calculations could"), "agora", "Macro · tracking beads", "Rows of beads sliding along rods.", [
     K(0, [0.26, 1.07, -1.66], [-0.2, 1.03, -1.95], 22),
     K(1, [-0.55, 1.08, -1.68], [-0.15, 1.03, -1.95], 22),
   ], { dof: { focus: 0.3, range: 0.17, max: 0.02 }, grade: G.dawn, exposure: 1.04, ease: "lin", bloom: 0.26 }),
@@ -213,104 +212,175 @@ export const SHOTS_A: Shot[] = [
     K(1, [0.2, 1.5, 1.1], [0.1, 1.32, 0.1], 24),
   ], { dof: { focus: 0.7, range: 0.4, max: 0.018 }, grade: G.bronze, exposure: 1.08, whipIn: 0.09 }),
 
-  S("A036", at("But humans"), hs("For centuries"), "industrial", "Reveal · engines", "But humans weren't satisfied with counting objects.", [
-    K(0, [-5.0, 2.6, 7.0], [-1.5, 1.4, -2.6], 42),
-    K(1, [-2.8, 2.0, 3.8], [-2.4, 1.5, -2.8], 40),
-  ], { dof: DOF_WIDE, grade: G.brass, exposure: 1.0, bloom: 0.24, whipIn: 0.1 }),
+  S("A036", at("But humans"), at("They wanted machines"), "industrial", "Close · the ledger", "But humans weren't satisfied with counting objects alone.", [
+    K(0, [-4.2, 1.6, 3.9], [-3.2, 1.15, -2.6], 34),
+    K(1, [-3.9, 1.55, 3.6], [-3.2, 1.14, -2.6], 32),
+  ], { dof: DOF_MED, grade: G.brass, exposure: 1.0, bloom: 0.24 }),
+
+  S("A037", at("They wanted machines"), at("And that's where"), "workshop", "Reveal · a machine that thinks", "They wanted machines that could calculate for them.", [
+    K(0, [1.35, 1.42, 1.15], [0.2, 1.13, -0.85], 40),
+    K(1, [0.9, 1.3, 0.5], [0.2, 1.14, -0.85], 38),
+  ], { dof: { focus: 1.5, range: 1.1, max: 0.015 }, grade: G.bronze, exposure: 1.02, bloom: 0.28, ease: "io" }),
+
+  S("A038", at("And that's where"), at("Deep beneath"), "sea", "Whip · to open water", "And that's where things get really interesting.", [
+    K(0, [-6.5, 4.0, -24], [0.6, 1.6, -38], 42),
+    K(1, [-3.2, 2.8, -29], [0.6, 1.2, -38], 40),
+  ], { grade: G.sea, exposure: 1.0, bloom: 0.3, whipIn: 0.45, ease: "out" }),
+
+  S("A039", at("Deep beneath"), at("A corroded lump"), "sea", "Plunge · the seabed", "Deep beneath the water near Antikythera, divers found something extraordinary.", [
+    K(0, [3.0, 1.0, -16], [1.0, -10, -30], 48),
+    K(0.45, [2.8, -10, -26], [1.4, -26, -32], 50),
+    K(1, [3.2, -27.0, -28.4], [1.6, -29.2, -31.4], 44),
+  ], { dof: { focus: 6, range: 9, max: 0.01 }, grade: G.sea, exposure: 1.2, bloom: 0.5, ease: "io" }),
+
+  S("A040", at("A corroded lump"), at("At first glance"), "sea", "Macro · the lump", "A corroded lump of bronze.", [
+    K(0, [1.95, -29.0, -30.1], [1.62, -29.4, -31.2], 30),
+    K(1, [1.8, -29.14, -30.5], [1.63, -29.45, -31.18], 27),
+  ], { dof: { focus: 0.62, range: 0.28, max: 0.019 }, grade: G.sea, exposure: 1.24, bloom: 0.46, whipIn: 0.08 }),
+
+  S("A041", at("At first glance"), at("But inside"), "sea", "Wide · the divers", "At first glance, it looked like nothing special.", [
+    K(0, [0.4, -29.2, -32.6], [1.9, -29.5, -31.0], 36),
+    K(1, [0.1, -29.0, -33.3], [1.8, -29.45, -31.0], 34),
+  ], { dof: { focus: 1.6, range: 1.2, max: 0.014 }, grade: G.sea, exposure: 1.18, bloom: 0.42 }),
+
+  S("A042", at("But inside"), at("This was the Antikythera"), "workshop", "Match-cut · a gear", "But inside were dozens of interlocking gears.", [
+    K(0, [0.21, 1.17, -0.56], [0.2, 1.15, -0.85], 26),
+    K(1, [0.14, 1.16, -0.62], [0.2, 1.15, -0.85], 24),
+  ], { dof: { focus: 0.3, range: 0.2, max: 0.02 }, grade: G.bronze, exposure: 1.0, bloom: 0.28, flashIn: 0.14 }),
+
+  S("A043", at("This was the Antikythera"), at("Turn its mechanism"), "workshop", "Reveal · the mechanism", "This was the Antikythera mechanism, an ancient Greek astronomical calculator.", [
+    K(0, [0.55, 1.32, -0.28], [0.2, 1.14, -0.85], 34),
+    K(1, [0.42, 1.24, -0.44], [0.2, 1.14, -0.85], 32),
+  ], { dof: { focus: 0.62, range: 0.4, max: 0.017 }, grade: G.bronze, exposure: 1.02, bloom: 0.3, title: "the Antikythera mechanism" }),
+
+  S("A044", at("Turn its mechanism"), at("Think about that"), "workshop", "Tracking · the gear train", "Turn it, and its gears represent the cycles of the heavens.", [
+    K(0, [-0.06, 1.1, -0.6], [0.12, 1.12, -0.86], 22),
+    K(1, [0.5, 1.16, -0.6], [0.28, 1.13, -0.86], 21),
+  ], { dof: { focus: 0.28, range: 0.18, max: 0.02 }, grade: G.bronze, exposure: 1.02, ease: "lin", bloom: 0.32 }),
+
+  S("A045", at("Think about that"), at("While much"), "workshop", "Insert · a dial", "The Sun and the Moon, in bronze.", [
+    K(0, [0.16, 1.24, -0.66], [0.2, 1.18, -0.88], 20),
+    K(1, [0.2, 1.22, -0.7], [0.21, 1.18, -0.88], 18),
+  ], { dof: { focus: 0.22, range: 0.14, max: 0.022 }, grade: G.bronze, exposure: 1.04, bloom: 0.34 }),
+
+  S("A046", at("While much"), at("someone was building"), "workshop", "Pull back · the bench", "While much of the world still relied on simple counting tools…", [
+    K(0, [0.5, 1.3, -0.5], [0.2, 1.14, -0.85], 30),
+    K(1, [1.0, 1.45, 0.1], [0.15, 1.12, -0.9], 40),
+  ], { dof: { focus: 0.9, range: 0.7, max: 0.016 }, grade: G.bronze, exposure: 1.02, ease: "out" }),
+
+  S("A047", at("someone was building"), at("It wasn't a modern"), "workshop", "Wide · miniature universe", "…someone was building a miniature mechanical universe.", [
+    K(0, [1.5, 1.5, 0.9], [0.15, 1.1, -0.9], 44),
+    K(1, [1.2, 1.62, 1.5], [0.1, 1.12, -0.95], 46),
+  ], { dof: DOF_MED, grade: G.bronze, exposure: 1.04, ease: "io", bloom: 0.3 }),
+
+  S("A048", at("It wasn't a modern"), at("But it showed"), "workshop", "Macro · no wires", "It wasn't a modern computer, and it didn't run software.", [
+    K(0, [0.44, 1.2, -0.62], [0.2, 1.13, -0.86], 26),
+    K(1, [0.36, 1.24, -0.56], [0.2, 1.14, -0.86], 24),
+  ], { dof: { focus: 0.4, range: 0.26, max: 0.019 }, grade: G.bronze, exposure: 1.02, bloom: 0.26 }),
+
+  S("A049", at("But it showed"), at("The idea had been"), "workshop", "Crane · the idea", "But it showed that humans could build machines that represent information.", [
+    K(0, [0.9, 1.28, -0.35], [0.2, 1.13, -0.85], 34),
+    K(1, [0.3, 1.62, 0.5], [0.15, 1.05, -0.9], 44),
+  ], { dof: DOF_MED, grade: G.bronze, exposure: 1.05, ease: "io", bloom: 0.3 }),
+
+  S("A050", at("The idea had been"), hs("For centuries"), "workshop", "Hold · the silent bench", "The idea had been planted.", [
+    K(0, [0.1, 1.5, 0.4], [0.15, 1.08, -0.9], 42),
+    K(1, [0.05, 1.56, 0.7], [0.15, 1.08, -0.9], 44),
+  ], { dof: DOF_MED, grade: G.bronze, exposure: 1.02, ease: "io", fadeOut: 0.5 }),
 
   /* ============ CH 3 — when calculations became mechanical ============ */
-  S("A037", hs("For centuries"), at("inventors"), "mech", "Establishing · workshop", "For centuries calculations stayed a human job — a 17th-century workshop.", [
+  S("A051", hs("For centuries"), at("inventors"), "mech", "Establishing · workshop", "For centuries calculations stayed a human job — a 17th-century workshop.", [
     K(0, [2.9, 1.85, 2.6], [-0.2, 1.15, -1.6], 40),
     K(1, [1.5, 1.6, 1.2], [-0.1, 1.12, -1.7], 38),
   ], { dof: DOF_MED, grade: G.brass, exposure: 1.05, bloom: 0.26, ease: "io" }),
 
-  S("A038", at("inventors"), at("In 1614"), "mech", "Medium · bench", "An inventor at his bench, brass instruments catching the window light.", [
+  S("A052", at("inventors"), at("In 1614"), "mech", "Medium · bench", "An inventor at his bench, brass instruments catching the window light.", [
     K(0, [0.9, 1.45, 0.3], [-0.2, 1.05, -1.6], 34),
     K(1, [0.4, 1.3, -0.2], [-0.4, 1.03, -1.7], 32),
   ], { dof: DOF_CLOSE, grade: G.brass, exposure: 1.06, ease: "io" }),
 
-  S("A039", at("In 1614"), at("technique"), "mech", "Macro · logarithms", "1614: John Napier introduces logarithms.", [
+  S("A053", at("In 1614"), at("A few years later"), "mech", "Macro · logarithms", "1614: John Napier introduces logarithms.", [
     K(0, [-0.55, 1.19, -0.95], [-0.82, 1.06, -1.35], 25),
     K(1, [-0.45, 1.16, -1.02], [-0.8, 1.06, -1.35], 23),
   ], { dof: { focus: 0.5, range: 0.26, max: 0.019 }, grade: G.brass, exposure: 1.05, whipIn: 0.08, title: "1614 · logarithms" }),
 
-  S("A040", at("A few years later"), at("Napier's Bones"), "mech", "Insert · bones", "A few years later: Napier's Bones, numbered rods.", [
+  S("A054", at("A few years later"), at("Imagine carrying"), "mech", "Insert · bones", "A few years later: Napier's Bones, numbered rods.", [
     K(0, [-1.05, 1.24, -0.9], [-1.05, 1.09, -1.35], 26),
     K(1, [-0.9, 1.2, -1.0], [-1.02, 1.08, -1.35], 24),
   ], { dof: { focus: 0.46, range: 0.24, max: 0.02 }, grade: G.brass, exposure: 1.05 }),
 
-  S("A041", at("Imagine carrying"), at("Except this"), "mech", "Top-down · bones", "Imagine carrying a tiny mathematical assistant in your pocket.", [
+  S("A055", at("Imagine carrying"), at("Except this"), "mech", "Top-down · bones", "Imagine carrying a tiny mathematical assistant in your pocket.", [
     K(0, [-1.0, 1.52, -1.05], [-1.05, 1.05, -1.35], 30),
     K(1, [-1.02, 1.36, -1.0], [-1.05, 1.05, -1.35], 27),
   ], { dof: DOF_CLOSE, grade: G.brass, exposure: 1.06, ease: "io" }),
 
-  S("A042", at("Except this"), at("Then came the slide rule"), "mech", "Insert · rods", "Made of rods, doesn't talk, doesn't ask for a salary.", [
+  S("A056", at("Except this"), at("Then came the slide rule"), "mech", "Insert · rods", "Made of rods, doesn't talk, doesn't ask for a salary.", [
     K(0, [-0.95, 1.13, -0.95], [-1.02, 1.07, -1.3], 22),
     K(1, [-1.08, 1.12, -1.12], [-1.04, 1.06, -1.32], 21),
   ], { dof: { focus: 0.34, range: 0.16, max: 0.021 }, grade: G.brass, exposure: 1.05, ease: "lin" }),
 
-  S("A043", at("Then came the slide rule"), at("But some inventors"), "mech", "Macro · slide rule", "The slide rule: logarithmic scales, faster multiplication.", [
+  S("A057", at("Then came the slide rule"), at("But some inventors"), "mech", "Macro · slide rule", "The slide rule: logarithmic scales, faster multiplication.", [
     K(0, [-0.55, 1.15, -0.98], [-0.25, 1.03, -1.25], 24),
     K(1, [-0.05, 1.13, -0.92], [-0.15, 1.03, -1.25], 23),
   ], { dof: { focus: 0.34, range: 0.17, max: 0.02 }, grade: G.brass, exposure: 1.06, title: "1620s · the slide rule" }),
 
-  S("A044", at("But some inventors"), at("In 1623"), "mech", "Low angle · bench", "Some wanted something even more ambitious.", [
+  S("A058", at("But some inventors"), at("In 1623"), "mech", "Low angle · bench", "Some wanted something even more ambitious.", [
     K(0, [1.35, 0.98, 0.4], [-0.1, 1.15, -1.7], 36),
     K(1, [0.9, 1.02, -0.3], [-0.1, 1.12, -1.8], 34),
   ], { dof: DOF_CLOSE, grade: G.brass, exposure: 1.05, ease: "io" }),
 
-  S("A045", at("In 1623"), at("Then, in 1642"), "mech", "Orbit · Pascaline", "1623: Wilhelm Schickard's calculating machine.", [
+  S("A059", at("In 1623"), at("Then, in 1642"), "mech", "Orbit · Pascaline", "1623: Wilhelm Schickard's calculating machine.", [
     K(0, [1.55, 1.35, -0.5], [0.95, 1.09, -1.6], 30),
     K(1, [1.15, 1.28, -0.85], [0.95, 1.08, -1.6], 28),
   ], { dof: { focus: 0.9, range: 0.5, max: 0.017 }, grade: G.brass, exposure: 1.05, title: "1623 · Schickard" }),
 
-  S("A046", at("Then, in 1642"), at("It used wheels"), "mech", "Insert · Pascaline", "1642: Blaise Pascal, a teenager, builds the Pascaline.", [
+  S("A060", at("Then, in 1642"), at("It used wheels"), "mech", "Insert · Pascaline", "1642: Blaise Pascal, a teenager, builds the Pascaline.", [
     K(0, [0.75, 1.2, -1.05], [0.95, 1.1, -1.58], 26),
     K(1, [0.95, 1.17, -1.2], [0.96, 1.09, -1.58], 24),
   ], { dof: { focus: 0.55, range: 0.3, max: 0.019 }, grade: G.brass, exposure: 1.06, title: "1642 · the Pascaline" }),
 
-  S("A047", at("It used wheels"), at("Imagine trying"), "mech", "Macro · drums", "Wheels and gears to add and subtract: the drums turning.", [
+  S("A061", at("It used wheels"), at("Imagine trying"), "mech", "Macro · drums", "Wheels and gears to add and subtract: the drums turning.", [
     K(0, [0.92, 1.15, -1.36], [0.96, 1.11, -1.58], 20),
     K(1, [0.99, 1.13, -1.44], [0.96, 1.11, -1.58], 19),
   ], { dof: { focus: 0.24, range: 0.13, max: 0.022 }, grade: G.brass, exposure: 1.05, ease: "lin" }),
 
-  S("A048", at("Imagine trying"), at("Now imagine"), "mech", "Top-down · paper", "Doing a long calculation by hand: columns of figures.", [
+  S("A062", at("Imagine trying"), at("Now imagine"), "mech", "Top-down · paper", "Doing a long calculation by hand: columns of figures.", [
     K(0, [-0.35, 1.3, -1.35], [-0.42, 1.03, -1.62], 28),
     K(1, [-0.3, 1.22, -1.42], [-0.42, 1.03, -1.62], 25),
   ], { dof: { focus: 0.6, range: 0.32, max: 0.018 }, grade: G.brass, exposure: 1.06, whipIn: 0.08 }),
 
-  S("A049", at("Now imagine"), at("That was the promise"), "mech", "Orbit · wheels", "Turning a few wheels and letting a machine do the arithmetic.", [
+  S("A063", at("Now imagine"), at("That was the promise"), "mech", "Orbit · wheels", "Turning a few wheels and letting a machine do the arithmetic.", [
     K(0, [1.35, 1.24, -1.15], [0.96, 1.1, -1.58], 26),
     K(0.5, [0.75, 1.3, -1.5], [0.96, 1.09, -1.58], 27),
     K(1, [0.55, 1.15, -1.15], [0.97, 1.1, -1.58], 25),
   ], { dof: DOF_CLOSE, grade: G.brass, exposure: 1.05, ease: "io" }),
 
-  S("A050", at("That was the promise"), at("Later, Gottfried"), "mech", "Low · the inventor", "That was the promise: a person and a machine that answers.", [
+  S("A064", at("That was the promise"), at("Later, Gottfried"), "mech", "Low · the inventor", "That was the promise: a person and a machine that answers.", [
     K(0, [0.6, 1.05, 0.4], [0.2, 1.2, -0.9], 34),
     K(1, [1.1, 1.15, 0.1], [0.3, 1.18, -1.0], 32),
   ], { dof: DOF_CLOSE, grade: G.brass, exposure: 1.05, ease: "io" }),
 
-  S("A051", at("Later, Gottfried"), at("He also explored"), "mech", "Insert · Leibniz", "Leibniz's stepped-drum calculator, more advanced still.", [
+  S("A065", at("Later, Gottfried"), at("He also explored"), "mech", "Insert · Leibniz", "Leibniz's stepped-drum calculator, more advanced still.", [
     K(0, [0.5, 1.28, -1.6], [0.15, 1.1, -2.15], 30),
     K(1, [0.35, 1.2, -1.75], [0.15, 1.09, -2.15], 27),
   ], { dof: { focus: 0.75, range: 0.42, max: 0.018 }, grade: G.brass, exposure: 1.05, title: "1673 · Leibniz" }),
 
-  S("A052", at("He also explored"), at("That might sound"), "mech", "Macro · binary", "Binary arithmetic: two digits, zero and one.", [
+  S("A066", at("He also explored"), at("That might sound"), "mech", "Macro · binary", "Binary arithmetic: two digits, zero and one.", [
     K(0, [0.28, 1.14, -1.95], [0.12, 1.09, -2.15], 22),
     K(1, [0.2, 1.12, -2.02], [0.12, 1.09, -2.15], 20),
   ], { dof: { focus: 0.28, range: 0.15, max: 0.021 }, grade: G.brass, exposure: 1.06, ease: "lin" }),
 
-  S("A053", at("That might sound"), at("But these machines"), "modern", "Match-cut · the phone", "That might sound familiar — today's computers still use it.", [
+  S("A067", at("That might sound"), at("But these machines"), "modern", "Match-cut · the phone", "That might sound familiar — today's computers still use it.", [
     K(0, [-0.2, 0.8, 0.28], [0, 0.85, -0.16], 26),
     K(1, [0.0, 0.79, 0.24], [0, 0.85, -0.16], 24),
   ], { dof: { focus: 0.5, range: 0.3, max: 0.018 }, grade: G.night, exposure: 1.1, bloom: 0.42, flashIn: 0.14, whipIn: 0.08 }),
 
-  S("A054", at("But these machines"), at("The next breakthrough"), "mech", "Medium · the limit", "They could calculate, but not be re-instructed: the limit.", [
+  S("A068", at("But these machines"), at("The next breakthrough"), "mech", "Medium · the limit", "They could calculate, but not be re-instructed: the limit.", [
     K(0, [0.9, 1.3, -0.7], [0.2, 1.1, -1.7], 32),
     K(1, [0.55, 1.22, -1.1], [0.2, 1.1, -1.75], 30),
   ], { dof: DOF_CLOSE, grade: G.brass, exposure: 1.05, ease: "io", whipIn: 0.08 }),
 
-  S("A055", at("The next breakthrough"), hs("In 1801"), "industrial", "Whip · into the mill", "The next breakthrough would change that.", [
+  S("A069", at("The next breakthrough"), hs("In 1801"), "industrial", "Whip · into the mill", "The next breakthrough would change that.", [
     K(0, [-3.0, 1.8, 3.2], [-2.2, 1.5, -2.2], 40),
     K(1, [-3.6, 1.9, 1.0], [-2.6, 1.55, -2.6], 40),
   ], { dof: DOF_MED, grade: G.brass, exposure: 1.0, bloom: 0.26, whipOut: 0.16 }),

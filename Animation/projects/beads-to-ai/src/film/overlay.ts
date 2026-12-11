@@ -1,4 +1,4 @@
-import { captionAt } from "./voices";
+import { captionAt, vt } from "./voices";
 import { shotAt } from "./director";
 import { clamp } from "./util";
 
@@ -61,7 +61,7 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
       text(
         ln,
         132,
-        h - 300 + i * 74,
+        h - 198 - (lines.length - 1 - i) * 62,
         a * (isSub ? 0.85 : 1),
         isSub ? 40 : 62,
         isSub ? "#d8c9a8" : "#f6e6c4",
@@ -75,13 +75,13 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
     c.save();
     c.globalAlpha = a * 0.5;
     c.fillStyle = "#e6c88a";
-    c.fillRect(130, h - 330, 3, 120 * (lines.length > 1 ? 1.6 : 1));
+    c.fillRect(130, h - 236 - (lines.length - 1) * 62, 3, 74 + (lines.length - 1) * 62);
     c.restore();
   }
 
   /* ---------- caption ---------- */
   if (o.captions) {
-    const cap = captionAt(t);
+    const cap = captionAt(vt(t));
     if (cap) {
       const lines = cap.split("\n");
       const size = 46;

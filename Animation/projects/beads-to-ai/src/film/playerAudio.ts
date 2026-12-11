@@ -1,4 +1,5 @@
 import { loadVO, renderScore } from "./audio";
+import { voSchedule } from "./voices";
 
 export interface Stems {
   vo: AudioBuffer;
@@ -72,15 +73,27 @@ export class PreviewAudio {
   start(stems: Stems, from: number) {
     if (!this.ctx || !this.voice || !this.sound) return;
     this.stop();
-    const mk = (buf: AudioBuffer, dest: AudioNode) => {
-      const s = this.ctx!.createBufferSource();
-      s.buffer = buf;
-      s.connect(dest);
-      s.start(0, Math.max(0, Math.min(from, buf.duration - 0.02)));
+    // the score runs on the film clock; the voice is laid out by the hold
+    // schedule so its recorded speed is never altered
+    const sScore = this.ctx.createBufferSource();
+    sScore.buffer = stems.score;
+    sScore.connect(this.sound);
+    sScore.start(0, Math.max(0, Math.min(from, stems.score.duration - 0.02)));
+    this.sources.push(sScore);
+    for (const seg of voSchedule()) {
+      const filmEnd = seg.f0 + (seg.vb - seg.va);
+      if (filmEnd <= from) continue;
+      const skip = Math.max(0, from - seg.f0);
+      const when = this.ctx.currentTime + Math.max(0, seg.f0 - from);
+      const offset = seg.va + skip;
+      const dur = seg.vb - offset;
+      if (dur <= 0.01) continue;
+      const s = this.ctx.createBufferSource();
+      s.buffer = stems.vo;
+      s.connect(this.voice);
+      s.start(when, offset, dur);
       this.sources.push(s);
-    };
-    mk(stems.vo, this.voice);
-    mk(stems.score, this.sound);
+    }
     this.startT = from;
     this.startCtx = this.ctx.currentTime;
     this.active = true;

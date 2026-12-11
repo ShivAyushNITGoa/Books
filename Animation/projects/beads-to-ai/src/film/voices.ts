@@ -163,16 +163,48 @@ export function ft(vo: number) {
   for (const o of OFFSETS) if (vo >= o.at - 1e-9) s += o.add;
   return vo + s;
 }
-/** film time -> narration time (used by captions and the world reactions) */
+/**
+ * film time -> narration time (used by captions and the world reactions).
+ * Outside a hold the map is 1:1; inside a hold (the music-only window just
+ * before a word) narration freezes on the word it precedes, so a caption never
+ * appears before its line is spoken and never drifts afterwards.
+ */
 export function vt(film: number) {
-  let s = 0;
+  let cum = 0;
   for (const o of OFFSETS) {
-    const at = ft(o.at) - o.add + s * 0;
-    if (film >= at - 1e-9) s += o.add;
-    else break;
+    const holdStart = o.at + cum;
+    const holdEnd = holdStart + o.add;
+    if (film < holdStart) return Math.max(0, Math.min(VO_END, film - cum));
+    if (film < holdEnd) return Math.max(0, Math.min(VO_END, o.at));
+    cum += o.add;
   }
-  return Math.max(0, Math.min(VO_END, film - s));
+  return Math.max(0, Math.min(VO_END, film - cum));
 }
+
+/**
+ * The voice-over, laid out on the film clock: one segment per stretch of
+ * narration between holds. Inside a hold the voice is silent, so the narration
+ * keeps its original recorded speed and the pause is added *between* sentences.
+ */
+export interface VoSegment {
+  /** first and last VO second carried by this segment */
+  va: number;
+  vb: number;
+  /** film second at which `va` is heard */
+  f0: number;
+}
+export function voSchedule(): VoSegment[] {
+  const cuts = OFFSETS.map((o) => o.at).sort((a, b) => a - b);
+  const out: VoSegment[] = [];
+  for (let i = 0; i < cuts.length; i++) {
+    const va = cuts[i];
+    const vb = i + 1 < cuts.length ? cuts[i + 1] : VO_END;
+    if (vb - va < 1e-6) continue;
+    out.push({ va, vb, f0: ft(va) });
+  }
+  return out;
+}
+
 /**
  * Film-time start of the music-only hold that sits immediately BEFORE a word
  * (or the word's own film time when there is no hold). Chapter-opening shots
