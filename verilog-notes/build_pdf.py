@@ -1699,6 +1699,117 @@ def write_outline(path: str, entries) -> None:
     os.replace(tmp, path)
 
 
+PREVIEW_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verilog HDL — The Complete Concept Notes</title>
+<style>
+  :root {
+    --ink: #1B2A33;
+    --navy: #0E3B45;
+    --copper: #B4532A;
+    --paper: #FCFAF5;
+    --rule: #DDE4E8;
+    --muted: #7D8C97;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--paper);
+  }
+  header {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 12px 20px; background: var(--navy); color: #fff;
+    border-bottom: 3px solid var(--copper);
+  }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: .2px; font-weight: 700; }
+  header .meta { font-size: 12px; color: #B9D2D8; }
+  header .spacer { flex: 1 1 auto; }
+  header a.btn {
+    font-size: 12.5px; font-weight: 600; text-decoration: none;
+    padding: 7px 12px; border-radius: 4px;
+    color: #0E3B45; background: #E8D3C6;
+  }
+  header a.btn.ghost { background: transparent; color: #E8D3C6; border: 1px solid #4B6F78; }
+  header a.btn:hover { filter: brightness(1.06); }
+  main { flex: 1 1 auto; display: flex; min-height: 0; }
+  aside {
+    width: 280px; flex: 0 0 280px; overflow-y: auto;
+    border-right: 1px solid var(--rule); background: #fff; padding: 14px 0 30px;
+  }
+  aside .label {
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--copper); font-weight: 700; padding: 0 18px 8px;
+  }
+  aside a {
+    display: block; padding: 6px 18px; font-size: 12.5px; color: var(--ink);
+    text-decoration: none; line-height: 1.35; border-left: 3px solid transparent;
+  }
+  aside a:hover { background: #F3F7F8; border-left-color: var(--copper); }
+  aside a.part {
+    font-weight: 700; color: var(--navy); margin-top: 10px;
+    font-size: 12px; letter-spacing: .02em; background: #F4F7F8;
+  }
+  aside a.num { color: var(--muted); font-size: 11px; }
+  iframe { flex: 1 1 auto; border: 0; width: 100%; height: 100%; background: #525659; }
+  .hint { padding: 8px 18px; font-size: 11px; color: var(--muted); }
+  @media (max-width: 820px) {
+    main { flex-direction: column; }
+    aside { width: 100%; flex: 0 0 auto; max-height: 34vh; border-right: 0;
+            border-bottom: 1px solid var(--rule); }
+    iframe { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>VERILOG HDL <span style="font-weight:400;color:#B9D2D8">— The Complete Concept Notes</span></h1>
+  <span class="meta">__META__</span>
+  <span class="spacer"></span>
+  <a class="btn" href="__PDF__" target="_blank" rel="noopener">Open / download PDF</a>
+</header>
+<main>
+  <aside>
+    <div class="label">Contents</div>
+    __NAV__
+    <div class="hint">Links jump to a page in the embedded PDF.</div>
+  </aside>
+  <iframe id="viewer" src="__PDF__#view=FitH" title="Verilog notes PDF"></iframe>
+</main>
+<script>
+  const viewer = document.getElementById('viewer');
+  document.querySelectorAll('aside a[data-page]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      viewer.src = '__PDF__#page=' + a.dataset.page + '&view=FitH';
+    });
+  });
+</script>
+</body>
+</html>
+"""
+
+
+def write_preview(path: str, pdf_name: str, entries, meta: str) -> None:
+    """Write a small HTML viewer with a chapter sidebar next to the PDF."""
+    nav = []
+    for kind, label, page in entries:
+        if kind == "part":
+            nav.append(f'<a class="part" data-page="{page}" href="#">{escape(label)}</a>')
+        elif kind in ("h1", "appendix"):
+            nav.append(f'<a data-page="{page}" href="#">{escape(label)}</a>')
+    html = (PREVIEW_HTML
+            .replace("__NAV__", "\n    ".join(nav))
+            .replace("__META__", escape(meta))
+            .replace("__PDF__", pdf_name))
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", "--out", default=os.path.join(
@@ -1706,7 +1817,16 @@ def main():
     args = ap.parse_args()
     doc = build(args.out)
     write_outline(args.out, doc.outline_entries)
+
+    n_chapters = sum(1 for k, l, _ in doc.outline_entries
+                     if k == "h1" and l[:1].isdigit())
+    n_app = sum(1 for k, _, _ in doc.outline_entries if k == "appendix")
+    meta = f"{doc.page} pages · {n_chapters} chapters · {n_app} appendices"
+    preview = os.path.join(os.path.dirname(os.path.abspath(args.out)), "index.html")
+    write_preview(preview, os.path.basename(args.out), doc.outline_entries, meta)
+
     print(f"written: {args.out}")
+    print(f"written: {preview}")
     print(f"pages: {doc.page}")
 
 
