@@ -1013,6 +1013,123 @@ export function makeICDie(size = 1) {
   return g;
 }
 
+/**
+ * Kilby's 1958 integrated circuit as a museum replica: a bar of germanium on a
+ * glass slide, with the components cut into it and gold bond wires flying over
+ * the top to the contact tabs. `len` is the length of the bar in scene units.
+ */
+export function makeFirstIC(len = 0.5) {
+  const g = new THREE.Group();
+  // the glass slide, very thin and only faintly tinted so it reads as glass
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xdfeef2,
+    transparent: true,
+    opacity: 0.14,
+    roughness: 0.04,
+    metalness: 0,
+    transmission: 0.96,
+    thickness: len * 0.12,
+    ior: 1.5,
+    envMapIntensity: 1.1,
+    side: THREE.DoubleSide,
+  });
+  const slide = new THREE.Mesh(new THREE.BoxGeometry(len * 1.5, len * 0.024, len * 0.62), glass);
+  slide.position.y = len * 0.012;
+  g.add(slide);
+  // polished steel base under the slide
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(len * 1.56, len * 0.026, len * 0.68), new THREE.MeshStandardMaterial({ color: 0x2a3138, roughness: 0.42, metalness: 0.85 }));
+  plate.position.y = len * 0.013 - len * 0.026;
+  plate.receiveShadow = true;
+  g.add(plate);
+  // the germanium bar, lying on top of the slide
+  const germM = new THREE.MeshStandardMaterial({ color: 0x8c9298, roughness: 0.3, metalness: 0.72, envMapIntensity: 0.9 });
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(len * 0.86, len * 0.075, len * 0.24), germM);
+  bar.position.y = len * 0.062;
+  bar.castShadow = bar.receiveShadow = true;
+  g.add(bar);
+  // components cut into the bar's top face
+  const compM = new THREE.MeshStandardMaterial({ color: 0x24282c, roughness: 0.65, metalness: 0.25 });
+  for (let i = 0; i < 7; i++) {
+    const u = (i / 6 - 0.5) * len * 0.68;
+    const c = new THREE.Mesh(new THREE.BoxGeometry(len * 0.055, len * 0.006, len * 0.11), compM);
+    c.position.set(u, len * 0.102, (i % 2 ? 1 : -1) * len * 0.028);
+    g.add(c);
+  }
+  // gold contact tabs along both edges
+  const goldM = new THREE.MeshStandardMaterial({ color: 0xd9ab52, roughness: 0.24, metalness: 1, envMapIntensity: 1 });
+  for (let i = 0; i < 9; i++) {
+    const u = (i / 8 - 0.5) * len * 0.8;
+    for (const sz of [-1, 1]) {
+      const tab = new THREE.Mesh(new THREE.BoxGeometry(len * 0.03, len * 0.005, len * 0.055), goldM);
+      tab.position.set(u, len * 0.062, sz * len * 0.145);
+      g.add(tab);
+    }
+  }
+  // bond wires hopping over the bar
+  for (let i = 0; i < 6; i++) {
+    const x0 = ((i / 5) - 0.5) * len * 0.7;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(x0 - len * 0.014, len * 0.064, -len * 0.142),
+      new THREE.Vector3(x0, len * 0.2 + (i % 2) * len * 0.022, 0),
+      new THREE.Vector3(x0 + len * 0.032, len * 0.064, len * 0.142),
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, len * 0.0032, 5, false), goldM));
+  }
+  return g;
+}
+
+/**
+ * The Intel 4004 as a display replica: a white ceramic package, a purple-black
+ * gold-lidded top, a gold lead frame on two sides and a printed label. Built at
+ * real size (≈ 1.5 cm) then multiplied by `scale`.
+ */
+export function make4004(scale = 1) {
+  const g = new THREE.Group();
+  const S = (n: number) => n * scale;
+  const ceramic = new THREE.MeshStandardMaterial({ color: 0xcfc9bb, roughness: 0.86, metalness: 0.02, envMapIntensity: 0.25 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(S(0.016), S(0.0035), S(0.016)), ceramic);
+  body.position.y = S(0.00175);
+  body.castShadow = body.receiveShadow = true;
+  g.add(body);
+  // the gold lid
+  const lidM = new THREE.MeshStandardMaterial({ color: 0xc9a24e, roughness: 0.3, metalness: 0.95, envMapIntensity: 0.85 });
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(S(0.0122), S(0.0007), S(0.0122)), lidM);
+  lid.position.y = S(0.0038);
+  g.add(lid);
+  // printed label on the lid
+  const label = drawTex(256, 256, (c, w, h) => {
+    c.fillStyle = "#c9a24e";
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = "#2a2418";
+    c.font = "700 96px Inter, Helvetica, Arial";
+    c.textAlign = "center";
+    c.fillText("i4004", w / 2, h * 0.44);
+    c.font = "500 40px Inter, Helvetica, Arial";
+    c.fillText("INTEL  © 1971", w / 2, h * 0.66);
+    c.beginPath();
+    c.arc(w * 0.2, h * 0.82, 12, 0, 7);
+    c.fill();
+  });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(S(0.0118), S(0.0118)), new THREE.MeshStandardMaterial({ map: label, roughness: 0.5, metalness: 0.2 }));
+  face.rotation.set(-Math.PI / 2, 0, 0);
+  face.position.y = S(0.00416);
+  g.add(face);
+  // the lead frame: gold fingers down both long sides
+  for (let i = 0; i < 16; i++) {
+    const u = (i / 15 - 0.5) * S(0.0142);
+    for (const sz of [-1, 1]) {
+      const pin = new THREE.Mesh(new THREE.BoxGeometry(S(0.0007), S(0.0006), S(0.0012)), lidM);
+      pin.position.set(u, S(0.0005), sz * S(0.0086));
+      g.add(pin);
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(S(0.0006), S(0.0036), S(0.0005)), lidM);
+      leg.position.set(u, S(-0.0012), sz * S(0.0088));
+      leg.rotation.x = sz * 0.22;
+      g.add(leg);
+    }
+  }
+  return g;
+}
+
 /** silicon wafer with a grid of dies */
 export function makeWafer(R = 0.15) {
   const g = new THREE.Group();

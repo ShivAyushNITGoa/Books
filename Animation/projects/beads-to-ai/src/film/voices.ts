@@ -27,7 +27,13 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
  * A RegExp is tested against single words. Returns null when absent — the build
  * treats a null boundary as an error so no shot can silently drift.
  */
-export function wordTime(pattern: string | RegExp, occurrence = 0): number | null {
+export function wordTime(pattern: string | RegExp, occurrence?: number): number | null {
+  if (typeof pattern === "string" && occurrence === undefined) {
+    // bare occurrence: "Punched cards#2" — disambiguates repeated phrases
+    const m = /^(.*)#(\d+)$/.exec(pattern);
+    if (m) return wordTime(m[1], parseInt(m[2], 10));
+  }
+  occurrence = occurrence ?? 0;
   if (typeof pattern === "string") {
     const parts = pattern.split(/\s+/).filter(Boolean).map((p) => p.toLowerCase().replace(/[^a-z0-9']/g, ""));
     let seen = 0;

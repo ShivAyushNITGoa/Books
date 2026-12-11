@@ -10,10 +10,8 @@ import { drawTex, texStone, texPlain } from "./tex";
 import { rng } from "./util";
 import { ENV, makeDust, makeShaft, glowSprite } from "./world";
 import { MAT, makeRoom, makeBench, makePipeRun, makeCrate, makeLamp } from "./kit";
-import { makeEniacPanel, makeRelayRack, makeTube, makeTubeRack, makePointContactTransistor, makeICDie, makeWafer } from "./machines";
+import { makeEniacPanel, makeRelayRack, makeTube, makeTubeRack, makePointContactTransistor, makeFirstIC, make4004, makeWafer } from "./machines";
 import { makePerson } from "./chars";
-
-import { makeChip } from "./assets";
 
 /* ================================================================== */
 /* WORLD D — ENIAC / relay lab                                         */
@@ -433,17 +431,23 @@ export function buildMacro(): World {
   scene.add(wall);
 
   /* ---- a plinth per era-defining object; tops at y = 1.0 ---- */
+  // a low, cool base so the wide shots read without flattening the plinth pools
+  scene.add(new THREE.AmbientLight(0x6a8bb0, 0.75));
+  scene.add(new THREE.HemisphereLight(0x9fc4ff, 0x0a1016, 1.5));
+  const wash = new THREE.DirectionalLight(0x9ec4e8, 0.7);
+  wash.position.set(-6, 7, 7);
+  scene.add(wash);
   const PLINTH = 1.0;
   const objects: THREE.Group[] = [];
   const plinth = (x: number, z: number, w = 1.5, d = 1.5) => {
     w *= 0.62;
     d *= 0.62;
     const g = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, PLINTH, d), MAT.ironPainted(0x0e141a));
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w, PLINTH, d), new THREE.MeshStandardMaterial({ color: 0x151b20, roughness: 0.72, metalness: 0.25 }));
     body.position.y = PLINTH / 2;
     body.castShadow = body.receiveShadow = true;
     g.add(body);
-    const lip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), MAT.ironPainted(0x2b3238));
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.05, 0.03, d + 0.05), new THREE.MeshStandardMaterial({ color: 0x30393f, roughness: 0.82, metalness: 0.15 }));
     lip.position.y = PLINTH + 0.02;
     g.add(lip);
     g.position.set(x, 0, z);
@@ -520,12 +524,12 @@ export function buildMacro(): World {
   const icBack = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshStandardMaterial({ color: 0x080b0e, roughness: 1 }));
   icBack.position.set(icX, PLINTH + 0.85, icZ - 0.75);
   scene.add(icBack);
-  const ic = makeICDie(85);
+  const ic = makeFirstIC(0.52);
   ic.position.set(icX, PLINTH + 0.03, icZ);
-  ic.rotation.y = -0.35;
+  ic.rotation.y = -0.28;
   scene.add(ic);
-  keyLight(icX - 1.1, 2.5, icZ + 2.6, [icX, PLINTH + 0.1, icZ], 0xfff6ea, 16, 0.4);
-  rimLight(icX + 1.5, 1.9, icZ - 1.3, [icX, PLINTH + 0.1, icZ], 0x8fe0ff, 24);
+  keyLight(icX - 0.9, 2.3, icZ + 1.9, [icX, PLINTH + 0.16, icZ], 0xfff2e2, 22, 0.3);
+  rimLight(icX + 1.4, 1.8, icZ - 1.2, [icX, PLINTH + 0.14, icZ], 0x9fe4ff, 4);
 
   /* ---- 4. the microprocessor package (x = 4.6) ---- */
   const cpuX = 4.6, cpuZ = -2.0;
@@ -533,33 +537,16 @@ export function buildMacro(): World {
   const cpuBack = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshStandardMaterial({ color: 0x080b0e, roughness: 1 }));
   cpuBack.position.set(cpuX, PLINTH + 0.85, cpuZ - 0.75);
   scene.add(cpuBack);
-  const cpu = new THREE.Group();
-  const cpuBody = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.012, 0.09), MAT.silicon());
-  cpuBody.position.y = 0.006;
-  cpu.add(cpuBody);
-  const lid = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.004, 0.055), MAT.steel());
-  lid.position.y = 0.014;
-  cpu.add(lid);
-  const socket = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.006, 0.12), MAT.black(0.5));
-  socket.position.y = 0.003;
-  cpu.add(socket);
-  for (let i = 0; i < 24; i++) {
-    for (const sgn of [-1, 1]) {
-      const pin = new THREE.Mesh(new THREE.BoxGeometry(0.0016, 0.003, 0.007), MAT.brass());
-      pin.position.set(-0.045 + (i / 23) * 0.09, 0.0015, sgn * 0.062);
-      cpu.add(pin);
-    }
-  }
-  // an old chip beside it, for the before/after
-  const oldChip = makeChip(0.03, 0.008, 16);
-  oldChip.position.set(0.1, 0.002, 0.09);
-  cpu.add(oldChip);
-  cpu.scale.setScalar(11);
-  cpu.position.set(cpuX, PLINTH + 0.03, cpuZ);
-  cpu.rotation.y = -0.4;
+  const cpu = make4004(34);
+  cpu.position.set(cpuX, PLINTH + 0.04, cpuZ);
+  cpu.rotation.y = 0.6;
   scene.add(cpu);
-  keyLight(cpuX + 0.9, 2.4, cpuZ + 2.6, [cpuX, PLINTH + 0.06, cpuZ], 0xfff4e6, 16, 0.38);
-  rimLight(cpuX - 1.2, 1.7, cpuZ - 1.2, [cpuX, PLINTH + 0.06, cpuZ], 0x9fe4ff, 22);
+  keyLight(cpuX - 0.5, 3.0, cpuZ + 1.7, [cpuX, PLINTH + 0.1, cpuZ], 0xfff2e2, 14, 0.62);
+  rimLight(cpuX - 1.2, 1.7, cpuZ - 1.2, [cpuX, PLINTH + 0.06, cpuZ], 0x9fe4ff, 3);
+  // a velvet riser so the package sits proud of the plinth top
+  const riser = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.5), new THREE.MeshStandardMaterial({ color: 0x0c1116, roughness: 0.9 }));
+  riser.position.set(cpuX, PLINTH + 0.03, cpuZ);
+  scene.add(riser);
 
   /* ---- 5. the wafer, on a tilt stand in front of the row ---- */
   const wafer = makeWafer(0.5);
@@ -569,17 +556,16 @@ export function buildMacro(): World {
   const waferStand = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 1.2, 18), MAT.ironPainted(0x1a2028));
   waferStand.position.set(-0.2, 0.6, 1.75);
   scene.add(waferStand);
-  keyLight(-0.2, 3.4, 3.4, [-0.2, 1.3, 1.6], 0xe8f2ff, 50, 0.5);
-  rimLight(1.6, 2.2, 0.4, [-0.2, 1.3, 1.6], 0x7fd8ff, 20);
+  keyLight(-0.2, 3.2, 3.2, [-0.2, 1.3, 1.6], 0xe8f2ff, 13, 0.42);
+  rimLight(1.8, 2.0, 0.6, [-0.2, 1.3, 1.6], 0x7fd8ff, 6);
 
   // a foreground silhouette (probe arm) for depth
   const probe = new THREE.Group();
   const arm = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 1.6), MAT.steel());
-  arm.position.set(0, 0.9, 0);
+  arm.position.set(0, 1.14, 0);
   probe.add(arm);
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.3, 12), MAT.steel());
-  tip.position.set(0, 0.72, 0.7);
-  tip.rotation.x = Math.PI;
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.02, 0.22, 12), MAT.steel());
+  tip.position.set(0, 1.02, 0.78);
   probe.add(tip);
   probe.position.set(2.9, 0, 3.6);
   probe.rotation.y = -0.4;
