@@ -37,12 +37,24 @@ function parseArgs(argv) {
   return opts;
 }
 
+// Returns {launch, executablePath, label}. A bundled Chromium build (used when
+// the Playwright CDN is unreachable) is preferred when it exists; otherwise a
+// system/browser automation package is used and the user's own Chromium.
 async function loadBrowser() {
+  try {
+    const mod = await import('@sparticuz/chromium');
+    const Chromium = mod.Chromium ?? mod.default;
+    const executablePath = await Chromium?.executablePath?.();
+    if (existsSync(executablePath)) {
+      const {chromium} = await import('playwright-core');
+      return {launch: o => chromium.launch({...o, executablePath}), executablePath, label: '@sparticuz/chromium'};
+    }
+  } catch {}
   for (const name of ['playwright', 'playwright-core', 'puppeteer', 'puppeteer-core']) {
     try {
       const mod = await import(name);
       const chromium = mod.chromium ?? mod.default?.chromium;
-      if (chromium) return chromium;
+      if (chromium) return {launch: o => chromium.launch(o), executablePath: null, label: name};
     } catch {}
   }
   return null;
@@ -57,11 +69,11 @@ function findFfmpeg() {
 const DEFAULT_URL = 'http://127.0.0.1:5175/';
 const opts = parseArgs(process.argv.slice(2));
 const frames = Math.round(opts.seconds * opts.fps);
-const chromium = opts.dryRun ? null : await loadBrowser();
+const chromium = await loadBrowser();
 
 if (opts.dryRun) {
   console.log(`dry run: ${opts.width}x${opts.height}, ${opts.fps} fps, ${opts.seconds}s from ${opts.start}s -> ${frames} frames`);
-  console.log(`browser: ${chromium ? 'available' : 'not installed (install playwright chromium)'}`);
+  console.log(`browser: ${chromium ? chromium.label : 'not installed (install playwright chromium)'}`);
   console.log(`ffmpeg: ${findFfmpeg() || 'not found'}`);
   console.log(`output: ${opts.out}`);
   process.exit(0);
@@ -87,8 +99,13 @@ rmSync(FRAMES, {recursive: true, force: true});
 mkdirSync(FRAMES, {recursive: true});
 mkdirSync(dirname(opts.out), {recursive: true});
 
+const env = {...process.env};
+const libs = process.env.CHROMIUM_LIBS || '/tmp/al2023/lib';
+if (existsSync(libs)) env.LD_LIBRARY_PATH = [env.LD_LIBRARY_PATH, libs].filter(Boolean).join(':');
 const browser = await chromium.launch({
-  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  executablePath: chromium.executablePath || undefined,
+  env,
+  args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
 const page = await browser.newPage({viewport: {width: opts.width, height: opts.height}, deviceScaleFactor: 1});
 const pageErrors = [];

@@ -13,7 +13,7 @@ npm run dev        # preview at http://localhost:5173 (override: npm run dev -- 
 npm run build      # single-file dist/index.html (all JS/CSS inlined)
 npm run preview    # serve dist/
 npm run qa         # contact-sheet capture (needs a browser — see below)
-npm run render:excerpt -- --seconds 30   # frame-exact excerpt (needs a browser + ffmpeg)
+npm run render:excerpt -- --seconds 30   # frame-exact excerpt (needs a browser + ffmpeg; uses the bundled @sparticuz/chromium when present, CHROMIUM_LIBS overrides its shared-library path)
 npm run test:player # transport regression test (no browser required)
 ```
 
