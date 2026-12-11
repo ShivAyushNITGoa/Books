@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>From Beads to AI — simple preview (visuals + VO)</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: #0b0a09; color: #e7e2d9; font-family: Inter, system-ui, sans-serif; }
+      #wrap { max-width: 1440px; margin: 0 auto; padding: 14px; }
+      #wrap:fullscreen { max-width: none; display: flex; flex-direction: column; height: 100%; background: #0b0a09; }
+      #wrap:fullscreen #stage { flex: 1; aspect-ratio: auto; }
+      h1 { font-family: Georgia, serif; font-weight: 600; font-size: 19px; margin: 2px 0 10px; color: #fdf6e3; }
+      h1 span { color: #8a8378; font-size: 13px; font-family: Inter, system-ui, sans-serif; }
+      #stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; overflow: hidden; }
+      #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+      #ov { pointer-events: none; }
+      #bigplay { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(to top, rgba(0,0,0,.45), transparent 55%, rgba(0,0,0,.25)); border: 0; cursor: pointer; color: #fdf6e3; }
+      #bigplay .disc { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 999px; background: rgba(245,164,36,.92); color: #000; font-size: 34px; padding-left: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+      #bigplay:hover .disc { background: #fbbf24; }
+      #bigplay .lbl { margin-top: 14px; background: rgba(0,0,0,.65); padding: 8px 14px; border-radius: 6px; font-size: 14px; text-align: center; }
+      #bigplay .lbl small { display: block; color: #a89f8d; font-size: 11px; margin-top: 3px; }
+      #bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; background: rgba(255,255,255,.03); font-size: 12px; }
+      #bar button, #bar select { background: #171410; color: #e7e2d9; border: 1px solid rgba(255,255,255,.16); border-radius: 5px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+      #bar button:hover, #bar select:hover { background: #241e16; }
+      #play { background: #f5a424; border-color: #f5a424; color: #000; font-weight: 700; min-width: 92px; }
+      #play:hover { background: #fbbf24; }
+      #time { font-family: ui-monospace, monospace; font-size: 13px; color: #fde9c0; min-width: 118px; }
+      #seek { flex: 1; min-width: 160px; accent-color: #f5a424; }
+      #vol { width: 84px; accent-color: #f5a424; }
+      #bar label { display: flex; align-items: center; gap: 5px; color: #a89f8d; }
+      #status { width: 100%; color: #8a8378; font-size: 11px; }
+      #status b { color: #7ee2a8; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <h1>From Beads to AI <span>— simple preview · visuals + voice-over only · full production player is at <a href="/" style="color:#f5a424">/</a></span></h1>
+      <div id="stage">
+        <canvas id="gl"></canvas>
+        <canvas id="ov" width="960" height="540"></canvas>
+        <button id="bigplay" aria-label="Play preview">
+          <span>
+            <span class="disc">▶</span>
+            <span class="lbl"><span id="biglabel">Play preview — visuals + voice-over</span><small>18:38 · narration at original speed (1.0×) · no music/SFX in this player</small></span>
+          </span>
+        </button>
+      </div>
+      <div id="bar">
+        <button id="play">▶ Play</button>
+        <button id="restart" title="Back to start">⏮</button>
+        <span id="time">0:00 / 18:38</span>
+        <input id="seek" type="range" min="0" max="1118" step="0.01" value="0" aria-label="Timeline" />
+        <select id="chapter" aria-label="Chapter"></select>
+        <label><input id="captions" type="checkbox" checked /> Captions</label>
+        <select id="quality" aria-label="Resolution">
+          <option selected>540p</option>
+          <option>720p</option>
+          <option>1080p</option>
+        </select>
+        <select id="fx" aria-label="Effects">
+          <option value="cinema" selected>FX: Cinema</option>
+          <option value="light">FX: Light</option>
+        </select>
+        <button id="mute" title="Mute (M)">🔊</button>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume" />
+        <button id="fs" title="Fullscreen (F)">⛶ Fullscreen</button>
+        <span id="status">Loading…</span>
+      </div>
+    </div>
+    <audio id="vo" preload="metadata" playsinline></audio>
+    <script type="module" src="/src/preview.ts"></script>
+  </body>
+</html>

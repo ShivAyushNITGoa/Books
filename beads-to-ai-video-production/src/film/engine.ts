@@ -104,6 +104,8 @@ export class Engine {
   tmp: number[] = [0, 0, 0, 0, 0, 0, 0];
   lastShot?: Shot;
   currentShot?: Shot;
+  /** light-preview mode: skip the two most expensive post effects (bloom pass + depth-of-field) */
+  fxLight = false;
 
   constructor(canvas: HTMLCanvasElement, w = 1280, h = 720) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
@@ -192,6 +194,7 @@ export class Engine {
     this.renderPass.scene = world.scene;
     this.renderPass.camera = cam;
     this.renderer.toneMappingExposure = shot.exposure ?? 1;
+    this.bloom.enabled = !this.fxLight;
     this.bloom.strength = shot.bloom ?? 0.35;
     this.bloom.threshold = shot.bloomThr ?? 0.9;
     const u = this.grade.uniforms;
