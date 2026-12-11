@@ -15,5 +15,12 @@ export default defineConfig({
     target: "es2020",
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 8000,
+    rollupOptions: {
+      // index.html is the lightweight player; lab.html is the full shot board
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        lab: path.resolve(__dirname, "lab.html"),
+      },
+    },
   },
 });

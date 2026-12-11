@@ -1,0 +1,62 @@
+/* Lightweight preview player — picture and narration only. */
+:root {
+  --ink: #f0ebe2;
+  --dim: #9b948a;
+  --line: #ffffff1a;
+  --accent: #e8b25c;
+  --bg: #07070a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden;
+  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+#stage { position: fixed; inset: 0; background: #000; display: grid; place-items: center; cursor: pointer; }
+/* letterbox: the film is 16:9, so never stretch it to the viewport */
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; }
+#gl { z-index: 1; }
+#ov { z-index: 2; pointer-events: none; }
+
+/* start card */
+#start { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #0d0c1200 0%, #050507aa 72%), radial-gradient(ellipse at 50% 50%, #00000000 0%, #000000a8 100%);
+  transition: opacity .5s ease, visibility .5s; }
+#start.gone { opacity: 0; visibility: hidden; }
+#begin { display: grid; gap: 6px; justify-items: center; padding: 26px 40px; cursor: pointer;
+  background: #ffffff08; border: 1px solid var(--line); border-radius: 14px; color: var(--ink);
+  font: inherit; transition: background .2s, transform .2s, border-color .2s; }
+#begin:not(:disabled):hover { background: #ffffff12; border-color: #ffffff33; transform: translateY(-1px); }
+#begin { backdrop-filter: blur(6px); }
+#begin:disabled { cursor: progress; opacity: .75; }
+#begin .mark { font-size: 30px; color: var(--accent); line-height: 1; }
+#begin .label { font-size: 17px; font-weight: 600; letter-spacing: .04em; }
+#begin .sub { font-size: 11.5px; color: var(--dim); letter-spacing: .06em; text-transform: uppercase; }
+
+/* transport */
+#hud { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; padding: 14px 16px 16px;
+  display: grid; gap: 9px; background: linear-gradient(transparent, #000000cc 55%);
+  opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; pointer-events: none; }
+#hud.on { opacity: 1; transform: none; pointer-events: auto; }
+#hud .row { display: flex; align-items: center; gap: 10px; }
+#hud .grow { flex: 1; }
+#hud button { background: #ffffff10; color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 11px; font: inherit; cursor: pointer; line-height: 1; }
+#hud button:hover { background: #ffffff1c; }
+#hud button.sm { padding: 6px 8px; font-size: 11px; color: var(--dim); }
+#hud button.sm.on { color: var(--ink); border-color: #ffffff3d; }
+#play { min-width: 42px; font-size: 13px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #c8c1b6; }
+.dim { color: #7e786e; }
+#where { font-size: 11.5px; color: var(--dim); letter-spacing: .03em; }
+
+#bar { position: relative; height: 22px; cursor: pointer; touch-action: none; }
+#bar::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: #ffffff1f; }
+#ticks { position: absolute; left: 0; right: 0; top: 9px; height: 4px; overflow: hidden; border-radius: 2px; }
+#ticks i { position: absolute; top: 0; bottom: 0; border-right: 1px solid #00000080; opacity: .9; }
+#ticks b { position: absolute; top: -2px; bottom: -2px; width: 1px; background: #ffffff80; }
+#fill { position: absolute; left: 0; top: 9px; height: 4px; border-radius: 2px; background: var(--accent); width: 0;
+  box-shadow: 0 0 10px #e8b25c88; pointer-events: none; }
+#stage.playing { cursor: none; }
+#stage.playing #hud { opacity: 0; transform: translateY(8px); pointer-events: none; }
+#stage.playing:hover #hud { opacity: 1; transform: none; pointer-events: auto; }
+#stage.playing:hover { cursor: pointer; }
+@media (max-width: 640px) { #where, #ms { display: none; } #hud { padding: 10px 10px 12px; } }

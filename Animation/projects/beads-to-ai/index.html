@@ -3,10 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>From Beads to AI — Part 1 · 2K Documentary Preview</title>
+    <link rel="stylesheet" href="/preview.css" />
+    <title>From Beads to AI — preview</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <div id="stage">
+        <canvas id="gl"></canvas>
+        <canvas id="ov"></canvas>
+        <div id="start">
+          <button id="begin" aria-label="Play the preview">
+            <span class="mark">▶</span>
+            <span class="label">From Beads to AI</span>
+            <span class="sub">press play · voice-over only</span>
+          </button>
+        </div>
+        <div id="hud">
+          <div class="row">
+            <button id="play" aria-label="Play or pause">▶</button>
+            <span id="time" class="mono">0:00 / 17:06</span>
+            <span id="where">—</span>
+            <span class="grow"></span>
+            <button id="cap" class="sm on" aria-label="Toggle captions">CC</button>
+            <button id="qual" class="sm" aria-label="Cycle resolution">720p</button>
+            <button id="dof" class="sm on" aria-label="Toggle depth of field">DOF</button>
+            <span id="ms" class="mono dim"></span>
+            <button id="fs" class="sm" aria-label="Fullscreen">⛶</button>
+          </div>
+          <div id="bar" role="slider" aria-label="Seek" tabindex="0">
+            <div id="fill"></div>
+            <div id="ticks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/player.ts"></script>
   </body>
 </html>
