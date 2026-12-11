@@ -603,15 +603,35 @@
         ctx2d.moveTo(w * 0.46, h * 0.52); ctx2d.quadraticCurveTo(w * 0.35, h * 0.75, w * 0.42, h);
         ctx2d.lineTo(w * 0.58, h); ctx2d.quadraticCurveTo(w * 0.50, h * 0.75, w * 0.54, h * 0.52);
         ctx2d.fill();
-        // Ziggurat silhouette
+        // Ziggurat silhouette + rising hearth smoke + swaying golden wheat stalks
         ctx2d.fillStyle = '#451a03';
         ctx2d.fillRect(w * 0.68, h * 0.45, 130, 35);
         ctx2d.fillRect(w * 0.695, h * 0.41, 100, 30);
         ctx2d.fillRect(w * 0.715, h * 0.37, 60, 26);
+        for (let i = 0; i < 6; i++) {
+          const sy = h * 0.36 - ((t * 24 + i * 18) % 90);
+          ctx2d.beginPath(); ctx2d.arc(w * 0.745 + Math.sin(t + i) * 10, sy, 8 + i * 2.5, 0, Math.PI * 2);
+          ctx2d.fillStyle = 'rgba(255, 237, 213, 0.22)'; ctx2d.fill();
+        }
+        ctx2d.strokeStyle = '#facc15'; ctx2d.lineWidth = 2;
+        for (let x = 20; x < w * 0.38; x += 14) {
+          const sway = Math.sin(t * 2.2 + x * 0.05) * 6;
+          ctx2d.beginPath(); ctx2d.moveTo(x, h); ctx2d.quadraticCurveTo(x + sway, h * 0.88, x + sway * 1.4, h * 0.80); ctx2d.stroke();
+        }
       } else if (visual === 'industrial') {
         const grad = ctx2d.createLinearGradient(0, 0, 0, h);
         grad.addColorStop(0, '#1f2937'); grad.addColorStop(0.55, '#9a3412'); grad.addColorStop(1, '#111827');
         ctx2d.fillStyle = grad; ctx2d.fillRect(0, 0, w, h);
+        // Factory chimneys & billowing steam plumes
+        [0.12, 0.58, 0.86].forEach((fx, idx) => {
+          const cx = w * fx;
+          ctx2d.fillStyle = '#0f172a'; ctx2d.fillRect(cx, h * 0.48, 28, h * 0.26);
+          for (let p = 0; p < 5; p++) {
+            const py = h * 0.47 - ((t * 32 + p * 26 + idx * 17) % 130);
+            ctx2d.beginPath(); ctx2d.arc(cx + 14 + (h * 0.47 - py) * 0.35, py, 10 + p * 4, 0, Math.PI * 2);
+            ctx2d.fillStyle = 'rgba(203, 213, 225, 0.20)'; ctx2d.fill();
+          }
+        });
         // Rotating brass gears
         const drawGear = (cx, cy, r, teeth, rot, col) => {
           ctx2d.save(); ctx2d.translate(cx, cy); ctx2d.rotate(rot);
@@ -627,15 +647,20 @@
         drawGear(w * 0.25, h * 0.48, 70, 12, t * 0.6, '#d97706');
         drawGear(w * 0.36, h * 0.56, 50, 10, -t * 0.85, '#f59e0b');
         drawGear(w * 0.75, h * 0.44, 85, 14, t * 0.45, '#b45309');
-        // Railway viaduct & moving train
+        // Railway viaduct, pillars & illuminated steam locomotive
         ctx2d.fillStyle = '#0f172a'; ctx2d.fillRect(0, h * 0.74, w, 14);
-        const tx = ((t * 140) % (w + 260)) - 200;
+        for (let px = 40; px < w; px += 120) ctx2d.fillRect(px, h * 0.75, 18, h * 0.25);
+        const tx = ((t * 150) % (w + 260)) - 200;
         ctx2d.fillStyle = '#f8fafc'; ctx2d.fillRect(tx, h * 0.68, 160, 32);
+        const beam = ctx2d.createLinearGradient(tx + 160, h * 0.70, tx + 310, h * 0.70);
+        beam.addColorStop(0, 'rgba(254, 240, 138, 0.55)'); beam.addColorStop(1, 'transparent');
+        ctx2d.fillStyle = beam;
+        ctx2d.beginPath(); ctx2d.moveTo(tx + 160, h * 0.69); ctx2d.lineTo(tx + 310, h * 0.64); ctx2d.lineTo(tx + 310, h * 0.75); ctx2d.fill();
       } else if (visual === 'cleanenergy') {
         const grad = ctx2d.createLinearGradient(0, 0, 0, h);
         grad.addColorStop(0, '#0c4a6e'); grad.addColorStop(0.55, '#0284c7'); grad.addColorStop(1, '#064e3b');
         ctx2d.fillStyle = grad; ctx2d.fillRect(0, 0, w, h);
-        // Spinning wind turbines
+        // Spinning wind turbines with red aviation beacons
         [0.22, 0.48, 0.76].forEach((fx, idx) => {
           const cx = w * fx, cy = h * 0.42;
           ctx2d.strokeStyle = '#e2e8f0'; ctx2d.lineWidth = 6;
@@ -646,12 +671,24 @@
             ctx2d.beginPath(); ctx2d.moveTo(0, 0); ctx2d.lineTo(0, -78); ctx2d.stroke();
           }
           ctx2d.restore();
+          if (Math.sin(t * 4 + idx) > 0) {
+            ctx2d.beginPath(); ctx2d.arc(cx, cy, 4, 0, Math.PI * 2);
+            ctx2d.fillStyle = '#ef4444'; ctx2d.fill();
+          }
         });
-        // Solar panels grid
+        // Solar panels grid with specular sheen + rising clean-energy particles
         ctx2d.fillStyle = '#0f172a'; ctx2d.fillRect(0, h * 0.76, w, h * 0.24);
         for (let x = 40; x < w - 40; x += 90) {
           ctx2d.fillStyle = '#0ea5e9';
           ctx2d.fillRect(x, h * 0.80, 68, 34);
+          ctx2d.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx2d.fillRect(x + 4, h * 0.82, 60, 6);
+        }
+        for (let i = 0; i < 24; i++) {
+          const px = (i * 83) % w;
+          const py = h * 0.76 - ((t * 45 + i * 31) % (h * 0.5));
+          ctx2d.beginPath(); ctx2d.arc(px, py, 2.5, 0, Math.PI * 2);
+          ctx2d.fillStyle = 'rgba(52, 211, 153, 0.65)'; ctx2d.fill();
         }
       }
     }
