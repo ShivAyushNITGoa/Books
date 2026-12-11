@@ -173,7 +173,8 @@ class StemDeck {
     if (!on) { this.stopSrcs(st); st.setState("muted"); }
     else {
       st.setState("idle");
-      if (playing && this.ensure()) this.tick();
+      if (playing) { if (this.ensure()) this.tick(); }
+      else this.prewarm();
     }
   }
 
@@ -185,20 +186,36 @@ class StemDeck {
   private tick() {
     if (!this.ctx || !playing) return;
     const tNow = now();
-    const cand: { st: Stem; i: number; t0: number }[] = [];
     for (const st of Object.values(this.stems)) {
       for (const i of [...st.bufs.keys()]) if (CHUNKS[i].t1 < tNow - 2) { st.bufs.delete(i); st.pending.delete(i); st.scheduled.delete(i); }
       if (!st.on) continue;
       CHUNKS.forEach((c, i) => {
         if (c.t1 <= tNow - 0.1 || c.t0 > tNow + 80) return;
-        if (st.bufs.has(i)) { this.schedule(st, i, tNow); return; }
-        if (!st.pending.has(i)) cand.push({ st, i, t0: c.t0 });
+        if (st.bufs.has(i)) this.schedule(st, i, tNow);
       });
     }
-    // one offline render at a time across all stems, earliest chunk first:
-    // serialising keeps peak CPU/RAM low (two concurrent 60 s stereo renders
-    // plus software WebGL can saturate small machines)
-    if (this.rendering > 0 || cand.length === 0) return;
+    this.pump(tNow + 80);
+  }
+
+  /**
+   * Serialised stem renderer: one offline render at a time across all stems,
+   * earliest chunk first. peak CPU/RAM stays low (two concurrent 60-90 s
+   * stereo renders plus WebGL can saturate small machines). Used by the
+   * playback tick (80 s lookahead) and by prewarm() (current chunk only),
+   * so it also runs before the AudioContext exists.
+   */
+  private pump(upto: number) {
+    if (this.rendering > 0) return;
+    const tNow = now();
+    const cand: { st: Stem; i: number; t0: number }[] = [];
+    for (const st of Object.values(this.stems)) {
+      if (!st.on) continue;
+      CHUNKS.forEach((c, i) => {
+        if (c.t1 <= tNow - 0.1 || c.t0 > upto) return;
+        if (!st.bufs.has(i) && !st.pending.has(i)) cand.push({ st, i, t0: c.t0 });
+      });
+    }
+    if (cand.length === 0) return;
     cand.sort((a, b) => a.t0 - b.t0);
     const { st, i } = cand[0];
     this.rendering++;
@@ -206,10 +223,22 @@ class StemDeck {
     const pr: Promise<void> = renderChunk(i, st.name).then((b) => {
       st.bufs.set(i, b);
       if (playing && st.on) this.schedule(st, i, now());
+      else if (st.on) st.setState("ready");
     });
     void pr.catch((err) => { st.setState(`synth failed: ${String(err instanceof Error ? err.message : err).slice(0, 48)}`); });
-    void pr.finally(() => { st.pending.delete(i); this.rendering--; this.tick(); });
+    void pr.finally(() => {
+      st.pending.delete(i);
+      this.rendering--;
+      if (playing) this.tick();
+      else this.pump(now() + 1);
+    });
     st.pending.set(i, pr);
+  }
+
+  /** pre-render the chunk under the playhead so Play starts with the full mix, like the original player */
+  prewarm() {
+    if (NOAUDIO) return;
+    this.pump(now() + 1);
   }
 
   private schedule(st: Stem, i: number, tNow: number) {
@@ -294,6 +323,7 @@ function seek(t: number) {
   paint(v);
   syncUI(v);
   if (playing && deck.ctx) deck.kick();
+  else deck.prewarm();
 }
 
 vo.addEventListener("playing", () => { audioClock = true; statusEl.textContent = "Playing · VO at 1.0× (original speed)"; });
@@ -395,6 +425,9 @@ setPlayingUI();
 applyLevels();
 if (NOAUDIO) { music.setState("QA mode"); sfx.setState("QA mode"); }
 statusEl.textContent = NOAUDIO ? "Silent QA mode (?noaudio)" : "Loading voice-over…";
+// background pre-roll: synthesise the opening music/SFX stems (like the
+// original player does before Play) so playback starts with the full mix
+if (!NOAUDIO) setTimeout(() => deck.prewarm(), 700);
 requestAnimationFrame(loop);
 if (!NOAUDIO) {
   vo.addEventListener("loadedmetadata", () => { statusEl.textContent = `Voice-over ready · ${fmt(vo.duration)} · click Play`; }, { once: true });

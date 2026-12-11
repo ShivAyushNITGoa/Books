@@ -57,6 +57,11 @@ Key structural facts the design relies on:
   - chunks (90 s intro, then 60 s) are rendered **only for enabled stems**
     and only within an 80 s window around the playhead; buffers behind the
     playhead are dropped (one stereo chunk ≈ 16 MB);
+  - **pre-roll, like the original player**: 0.7 s after load (and after any
+    paused seek, or when a stem is switched on while paused) the chunk under
+    the playhead is synthesised in the background — no `AudioContext`
+    needed for that — so pressing Play starts VO + music + SFX together
+    from the first second instead of fading the score in late;
   - **renders are serialised deck-wide, earliest chunk first** — one
     offline render at a time across both stems, so peak CPU/RAM stays low
     even on small machines (two concurrent 60 s stereo renders plus WebGL
