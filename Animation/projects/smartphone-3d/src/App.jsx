@@ -193,10 +193,11 @@ export default function App() {
         captions,
         music: volumes.music,
         master: volumes.master,
+        sfx: volumes.sfx,
         quality,
       }));
     } catch {}
-  }, [captions, volumes.music, volumes.master, quality]);
+  }, [captions, volumes.music, volumes.master, volumes.sfx, quality]);
 
   // --- keyboard ----------------------------------------------------------
   const toggleFullscreen = useCallback(() => {
@@ -329,6 +330,7 @@ export default function App() {
         </div>
         <button onClick={() => player.seek(0)} className="rounded-full border border-white/15 bg-white/6 px-3 py-1.5 text-[11px] text-white/80 hover:bg-white/12">⟲ Restart</button>
         <button onClick={() => { const next = chapters[chapterIndex + 1]; if (next) player.seek(Math.max(next.gapStart, next.t0) + 0.01); }} className="rounded-full border border-white/15 bg-white/6 px-3 py-1.5 text-[11px] text-white/80 hover:bg-white/12">Next chapter</button>
+        <button onClick={() => setVolumes(v => ({...v, master: v.master > 0.01 ? 0 : 1}))} className="rounded-full border border-white/15 bg-white/6 px-3 py-1.5 text-[11px] text-white/80 hover:bg-white/12" aria-label="Mute">{volumes.master > 0.01 ? '🔊 Sound' : '🔇 Muted'}</button>
         <label className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-white/55">
           Master
           <input type="range" min="0" max="1.5" step="0.01" value={volumes.master} onChange={e => setVolumes(v => ({...v, master: parseFloat(e.target.value)}))} className="w-16 accent-sky-300" />
@@ -341,8 +343,12 @@ export default function App() {
           Music
           <input type="range" min="0" max="1" step="0.01" value={volumes.music} onChange={e => setVolumes(v => ({...v, music: parseFloat(e.target.value)}))} className="w-20 accent-sky-300" />
         </label>
-        <button onClick={lockedRender} className="ml-2 rounded-full border border-amber-200/30 bg-amber-200/10 px-4 py-2 text-xs font-semibold text-amber-100 ring-1 ring-amber-200/15 hover:bg-amber-200/15" aria-disabled="true">
-          🔒 Render locked
+        <label className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-white/55">
+          SFX
+          <input type="range" min="0" max="1" step="0.01" value={volumes.sfx} onChange={e => setVolumes(v => ({...v, sfx: parseFloat(e.target.value)}))} className="w-16 accent-sky-300" />
+        </label>
+        <button onClick={lockedRender} title="Locked until you say render" className="ml-2 rounded-full border border-amber-200/30 bg-amber-200/10 px-4 py-2 text-xs font-semibold text-amber-100 ring-1 ring-amber-200/15 hover:bg-amber-200/15" aria-disabled="true">
+          🔒 Render 2K
         </button>
       </div>
 
