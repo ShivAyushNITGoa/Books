@@ -89,11 +89,16 @@ export async function renderChunk(i: number, stem?: "music" | "sfx"): Promise<Au
     void bn;
   }
   let t = c0;
+  const seenBars = new Set<number>();
   while (t < c1 + 1) {
     const e = eraAt(t), beat = 60 / e.bpm, bar = beat * 4, barIdx = Math.floor(t / bar);
     const chordDeg = e.prog[barIdx % e.prog.length], bt0 = barIdx * bar;
     const root = note(e, chordDeg, -1), tri = [note(e, chordDeg, 0), note(e, chordDeg + 2, 0), note(e, chordDeg + 4, 0)];
-    if (bt0 >= c0 - bar && bt0 < c1 + 1) {
+    // seenBars + the progress guard below: (barIdx+1)*bar can round back to t at
+    // some bpm/bar grids (e.g. bpm 104 from t=270), which would re-schedule the
+    // same bar forever. Deduped bars keep the rendered music identical.
+    if (bt0 >= c0 - bar && bt0 < c1 + 1 && !seenBars.has(bt0)) {
+      seenBars.add(bt0);
       const ts = bt0 - c0;
       const style = e.style;
       if (style === "orchestra" || style === "finale" || style === "typewriter" || style === "bronze") pad([root + 12, ...tri], ts, bar * 0.95, style === "orchestra" || style === "finale" ? 0.022 : 0.014, 900);
@@ -114,7 +119,7 @@ export async function renderChunk(i: number, stem?: "music" | "sfx"): Promise<Au
         else { if (s % 4 === 0) kick(ta, 0.4, 100, 40, 0.4); if (s % 4 === 2) burst(ta, 0.05, 3000, 3, 0.1, "bandpass", music); if (s % 2 === 0) tone("triangle", pitch, ta, 0.05, 0.04, music, 0.004, 0.8, ((s % 4) - 1.5) * 0.3); }
       }
     }
-    t = (barIdx + 1) * bar;
+    t = Math.max(t + 1e-4, (barIdx + 1) * bar);
   }
   // ---- sound design from the shot list
   SHOTS.forEach((s, k) => {
