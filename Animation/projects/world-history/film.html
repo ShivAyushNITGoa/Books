@@ -606,10 +606,10 @@
         el.className = 'scene-dot' + (i < currentIdx ? ' done' : i === currentIdx ? ' active' : '');
       });
 
-      // Toggle visual layers
+      // Toggle visual layers (MAP scenes also show transparent 2D cinematic shot overlay on top)
       mapFrame.classList.toggle('layer-visible', s.mode === 'MAP');
       threeCanvas.classList.toggle('layer-visible', s.mode === '3D');
-      twoDCanvas.classList.toggle('layer-visible', s.mode === '2D');
+      twoDCanvas.classList.toggle('layer-visible', s.mode === '2D' || s.mode === 'MAP');
 
       if (s.mode === '3D') {
         build3DScene(s.visual);
@@ -680,14 +680,67 @@
       renderFrame(phase);
     };
 
+    // ===================== 2D MAP SHOT OVERLAYS (SCENES 3,5,6,7,8,9,11,14,19) =====================
+    function drawMapShotOverlay(sceneId, t, prog) {
+      const w = twoDCanvas.width, h = twoDCanvas.height;
+      ctx2d.clearRect(0, 0, w, h);
+      const pulse = 0.5 + 0.5 * Math.sin(t * 3.0);
+
+      // Subtle cinematic letterbox bars on MAP scenes
+      ctx2d.fillStyle = 'rgba(2, 6, 23, 0.35)';
+      ctx2d.fillRect(0, 0, w, 12);
+      ctx2d.fillRect(0, h - 12, w, 12);
+
+      if (sceneId === 3) {
+        // Homo sapiens firelight migration embers sweeping across the map
+        for (let i = 0; i < 32; i++) {
+          const x = ((i * 89 + t * 42) % w);
+          const y = h * 0.28 + Math.sin(i + t) * h * 0.22;
+          ctx2d.beginPath(); ctx2d.arc(x, y, 2.5 + (i % 3), 0, Math.PI * 2);
+          ctx2d.fillStyle = `rgba(251, 146, 60, ${0.45 + pulse * 0.35})`; ctx2d.fill();
+        }
+      } else if (sceneId === 5 || sceneId === 6 || sceneId === 7 || sceneId === 8) {
+        // Golden trade / Axial Age / Silk Road pulsing beacons
+        const beacons = [[0.58, 0.44], [0.69, 0.48], [0.78, 0.41], [0.51, 0.38]];
+        beacons.forEach(([bx, by], idx) => {
+          const r = 10 + ((t * 28 + idx * 14) % 42);
+          ctx2d.beginPath(); ctx2d.arc(w * bx, h * by, r, 0, Math.PI * 2);
+          ctx2d.strokeStyle = `rgba(251, 191, 36, ${Math.max(0, 1 - r / 52)})`;
+          ctx2d.lineWidth = 2; ctx2d.stroke();
+        });
+      } else if (sceneId === 9) {
+        // Mongol steppe wind & sweeping east-west arcs
+        ctx2d.strokeStyle = 'rgba(245, 158, 11, 0.45)'; ctx2d.lineWidth = 2.5;
+        for (let i = 0; i < 4; i++) {
+          const y = h * (0.30 + i * 0.05);
+          const xStart = w * 0.78 - ((t * 95 + i * 70) % (w * 0.42));
+          ctx2d.beginPath(); ctx2d.moveTo(xStart, y); ctx2d.lineTo(xStart - 55, y + 6); ctx2d.stroke();
+        }
+      } else if (sceneId === 11 || sceneId === 14 || sceneId === 19) {
+        // Global orbital scan / constellation lines
+        ctx2d.strokeStyle = sceneId === 14 ? 'rgba(239, 68, 68, 0.28)' : 'rgba(56, 189, 248, 0.32)';
+        ctx2d.lineWidth = 1.5;
+        const scanX = ((t * 110) % w);
+        ctx2d.beginPath(); ctx2d.moveTo(scanX, 0); ctx2d.lineTo(scanX, h); ctx2d.stroke();
+      }
+    }
+
     // Main animation loop
     const clock = new THREE.Clock();
     function renderFrame(t) {
       const s = SCENES[currentIdx];
+      const prog = audio.duration ? (audio.currentTime / audio.duration) : ((t % 15) / 15);
       timeReadout.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
 
       if (s.mode === '3D') {
         stars.rotation.y = t * 0.015;
+        // Multi-shot 3D camera choreography: Establishing (0-35%) -> Close-Up (35-70%) -> Pullback (70-100%)
+        const targetZ = prog < 0.35 ? 9.5 : prog < 0.70 ? 6.2 : 11.2;
+        const targetY = prog < 0.35 ? 1.8 : prog < 0.70 ? 0.6 : 2.6;
+        camera3.position.z += (targetZ - camera3.position.z) * 0.03;
+        camera3.position.y += (targetY - camera3.position.y) * 0.03;
+        camera3.lookAt(0, 0, 0);
+
         if (current3DType === 'bigbang') {
           activeGroup.rotation.y = t * 0.35;
           const pulse = 1 + Math.sin(t * 2.5) * 0.12;
@@ -710,6 +763,7 @@
       } else if (s.mode === '2D') {
         draw2DScene(s.visual, t);
       } else if (s.mode === 'MAP') {
+        drawMapShotOverlay(s.id, t, prog);
         try {
           if (mapFrame.contentWindow && typeof mapFrame.contentWindow.setTimeline === 'function') {
             mapFrame.contentWindow.setTimeline(s.mapT, t);
