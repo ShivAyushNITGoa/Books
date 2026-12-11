@@ -53,6 +53,7 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [fullscreen, setFullscreen] = useState(false);
   const [chrome, setChrome] = useState(true);
+  const [fatalError, setFatalError] = useState('');
   const insetRef = useRef(150);
   const scrubbingRef = useRef(false);
   const hideTimer = useRef(0);
@@ -122,15 +123,39 @@ export default function App() {
 
   // --- engine bootstrap -------------------------------------------------
   useEffect(() => {
-    rendererRef.current = new DocRenderer(canvasRef.current);
-    overlayRef.current = new Overlay(overlayCanvasRef.current);
-    audioEngineRef.current = new AudioEngine();
-    drawAt(0);
-    metaAt(0);
+    try {
+      const probe = document.createElement('canvas');
+      const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+      if (!gl) throw new Error('WebGL is not available in this browser context.');
+      rendererRef.current = new DocRenderer(canvasRef.current);
+      overlayRef.current = new Overlay(overlayCanvasRef.current);
+      audioEngineRef.current = new AudioEngine();
+      drawAt(0);
+      metaAt(0);
+    } catch (err) {
+      console.error('[boot]', err);
+      setFatalError(err?.message || String(err));
+      rendererRef.current = null;
+      overlayRef.current = null;
+    }
     return () => {
       player.pause();
       rendererRef.current = null;
       overlayRef.current = null;
+    };
+  }, []);
+
+  // --- global fault capture ---------------------------------------------
+  useEffect(() => {
+    const onError = (e) => {
+      if (e?.message && !String(e.message).includes('ResizeObserver')) setFatalError(String(e.message));
+    };
+    const onReject = (e) => setFatalError(e?.reason?.message || String(e?.reason || 'Unhandled rejection'));
+    window.addEventListener('error', onError);
+    window.addEventListener('unhandledrejection', onReject);
+    return () => {
+      window.removeEventListener('error', onError);
+      window.removeEventListener('unhandledrejection', onReject);
     };
   }, []);
 
@@ -216,6 +241,15 @@ export default function App() {
           <div className="absolute inset-0 grid place-items-center bg-ink/30 backdrop-blur-[1px]">
             <div className="flex items-center gap-3 text-sm text-white/80">
               <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/25 border-t-white/90" />Buffering narration…
+            </div>
+          </div>
+        )}
+        {fatalError && (
+          <div className="absolute inset-0 grid place-items-center bg-ink/55 p-6 backdrop-blur-[2px]">
+            <div className="max-w-md rounded-2xl border border-white/12 bg-ink/90 p-5 text-center">
+              <p className="text-sm font-semibold text-white/90">The 3D view could not start</p>
+              <p className="mt-2 break-words font-mono text-[11px] leading-relaxed text-rose-200/80">{fatalError}</p>
+              <p className="mt-3 text-xs leading-relaxed text-white/55">This usually means WebGL is disabled or unavailable in the preview frame. Try a browser with hardware acceleration enabled, or open the same URL directly (not inside an embedded preview).</p>
             </div>
           </div>
         )}

@@ -104,3 +104,7 @@ npm run qa -- --times 12,64,128,200,400,600,800,1000
 ```
 
 Until that runs, no claim of a full visual pass or a rendered export is made.
+
+The app also guards its own boot: if WebGL is unavailable, the renderer constructor
+throws, or a runtime error escapes, a visible panel names the failure instead of
+leaving a black frame. The same handler catches unhandled promise rejections.
