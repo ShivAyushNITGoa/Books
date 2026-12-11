@@ -31,7 +31,7 @@ export const POI_NET: Record<string, POI> = {
   dcFly: { c: [NX.dc, 1.5, -14], r: 6, az: 0.0, hgt: 0.2, fov: 40 },
   dcTop: { c: [NX.dc, 0.5, -12], r: 12, az: 0.05, hgt: 1.0, fov: 38 },
   dcCables: { c: [NX.dc, 2.9, -6], r: 4.0, az: 0.6, hgt: -0.2, fov: 34 },
-  devices: { c: [NX.devices, 1.0, 0], r: 12, az: 0.15, hgt: 1.2, fov: 38 },
+  devices: { c: [NX.devices, 1.0, 0], r: 4.6, az: 0.15, hgt: 0.9, fov: 38 },
   desktop: { c: [NX.devices - 4, 1.2, 0], r: 2.6, az: 0.3, hgt: 0.3, fov: 32 },
   laptop: { c: [NX.devices, 0.9, 0.2], r: 2.0, az: 0.2, hgt: 0.4, fov: 30 },
   phone: { c: [NX.devices + 4, 1.4, 0], r: 2.9, az: 0.2, hgt: 0.2, fov: 32 },
@@ -49,7 +49,7 @@ export function buildNet(): World {
   scene.fog = new THREE.Fog(0x04070d, 18, 90);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(260, 80), new THREE.MeshStandardMaterial({ color: 0x0a0f18, roughness: 0.18, metalness: 0.85 }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(45, 0, -14); floor.receiveShadow = true; scene.add(floor);
-  scene.add(new THREE.HemisphereLight(0x6a8ac0, 0x05070a, 0.55));
+  scene.add(new THREE.HemisphereLight(0x6a8ac0, 0x05070a, 0.8)); point(scene, [NX.devices, 3.2, 2.5], 0xdfeaff, 60, 14, 2);
   const spot = (x: number, y: number, z: number, tx: number, ty: number, tz: number, c = 0xffffff, i = 500, ang = 0.7) => { const s = new THREE.SpotLight(c, i, 40, ang, 0.8, 2); s.position.set(x, y, z); s.target.position.set(tx, ty, tz); s.castShadow = true; s.shadow.mapSize.set(1024, 1024); scene.add(s, s.target); return s; };
   /* --- ARPANET --- */
   const tIn = T("One of the first messages sent"), tCrash = T("But the system crashed"), tRecv = T("The message received");
@@ -158,6 +158,7 @@ export function buildNet(): World {
   const capM = caps.map((c, i) => { const m = labelPlane(c, 1.7, 0.36, { bg: "#0a1424", fg: ["#ffd08a", "#8affc0", "#ffe0a0", "#a0d0ff", "#ffa0c0", "#d0a0ff", "#ffffff"][i], px: 52, emissive: true, border: "#3a6aa8" }); dv.add(m); return m; });
   const tCaps = T("Your smartphone is now a camera");
   spot(NX.devices, 9, 6, NX.devices, 0.8, 0, 0xfff0e0, 1400, 0.9);
+  { const bk = new THREE.Mesh(new THREE.PlaneGeometry(30, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x2a4a72).multiplyScalar(0.4) })); bk.position.set(NX.devices, 2.4, -7.5); scene.add(bk); const rim = new THREE.Mesh(new THREE.TorusGeometry(9, 0.03, 8, 96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x6ad0ff).multiplyScalar(0.5) })); rim.rotation.x = Math.PI / 2; rim.position.set(NX.devices, 0.12, 0); scene.add(rim); }
   shadowAll(scene);
   const dust = makeDust(260, new THREE.Vector3(140, 8, 40), new THREE.Vector3(40, 3, -6), 0.02, 0xcfe4ff, 0.35, 0.03, 5); scene.add(dust.points); dust.points.frustumCulled = false;
   const tgt = new THREE.Vector3(); let lastW = -1, lastD = -1, lastL = -1;
@@ -257,10 +258,12 @@ export function buildDeep(): World {
 /* ============================ FINALE: the hall of eras ============================ */
 export const RZ = 14;
 export const POI_RECAP: Record<string, POI> = Object.fromEntries(
-  Array.from({ length: 11 }, (_, i) => [`s${i}`, { c: [0, 1.4, -i * RZ] as [number, number, number], r: 4.4, az: 0.45 - (i % 3) * 0.4, hgt: 0.3, fov: 34 } as POI]),
+  Array.from({ length: 11 }, (_, i) => [`s${i}`, { c: [0, 2.05, -i * RZ] as [number, number, number], r: 3.8, az: 0.45 - (i % 3) * 0.4, hgt: 0.6, fov: 34 } as POI]),
 );
 POI_RECAP.hall = { c: [0, 2.0, -60], r: 26, az: 0.12, hgt: 4, fov: 44 };
 POI_RECAP.end = { c: [0, 1.8, -10 * RZ - 8], r: 12, az: 0.0, hgt: 0.2, fov: 40 };
+// the transistor + chip pair is a wide two-object exhibit: give it more room
+POI_RECAP.s6 = { ...POI_RECAP.s6, r: 5.4 };
 export function buildRecap(): World {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x05070b); scene.environment = ENV.room!; scene.environmentIntensity = 0.55; scene.fog = new THREE.Fog(0x05070b, 12, 130);
@@ -274,22 +277,35 @@ export function buildRecap(): World {
     cyl(scene, 1.1, 1.25, 0.2, mat(0x151b24, { metalness: 0.8, roughness: 0.25 }), 0, 0.1, z, 48);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.02, 8, 64), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); ring.rotation.x = Math.PI / 2; ring.position.set(0, 0.21, z); scene.add(ring);
     for (let k = 0; k < 2; k++) { const a = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.04, 8, 64, Math.PI), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); a.position.set(0, 0, z - 3 + k * 6); scene.add(a); }
-    const pl = labelPlane([label[Math.round(-z / RZ)], years[Math.round(-z / RZ)]], 3.2, 0.7, { bg: "#08101a", fg: "#ffe8c0", px: 44, emissive: true, border: "#" + c.toString(16).padStart(6, "0") }); pl.position.set(-2.6, 0.9, z + 0.6); pl.rotation.y = 0.5; scene.add(pl);
-    const l = new THREE.PointLight(c, 65, 20, 2); l.position.set(0, 3, z + 1.5); scene.add(l);
+    const pl = labelPlane([label[Math.round(-z / RZ)], years[Math.round(-z / RZ)]], 3.2, 0.7, { bg: "#08101a", fg: "#ffe8c0", px: 44, emissive: true, border: "#" + c.toString(16).padStart(6, "0") }); pl.position.set(-2.15, 0.9, z + 0.6); pl.rotation.y = 0.5; scene.add(pl);
+    const l = new THREE.PointLight(c, 12, 20, 2); l.position.set(0, 3.6, z + 1.2); scene.add(l);
+    const sp = new THREE.SpotLight(0xfff4e0, 36, 12, 0.55, 0.65, 2); sp.position.set(0.8, 4.6, z + 0.8); sp.target.position.set(0, 1.6, z); scene.add(sp, sp.target);
+    const bk = new THREE.Mesh(new THREE.CircleGeometry(0.9, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(0.09), transparent: true, opacity: 0.9 })); bk.position.set(0, 2.1, z - 1.7); scene.add(bk);
+    const sp2 = new THREE.SpotLight(0xfff4e0, 25, 11, 0.6, 1.0, 2); sp2.position.set(0.6, 4.3, z + 1.0); sp2.target.position.set(0, 2.0, z); scene.add(sp2, sp2.target);
+    const pl2 = new THREE.Mesh(new THREE.CircleGeometry(0.95, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(0.3) })); pl2.rotation.x = -Math.PI / 2; pl2.position.set(0, 1.44, z); scene.add(pl2);
   };
   eras.forEach((c, i) => pedestal(-i * RZ, c));
-  const place = (g: THREE.Object3D, i: number, y: number, s: number, f?: (t: number) => void) => { g.position.set(0, y, -i * RZ); g.scale.setScalar(s); scene.add(g); shadowAll(g); if (f) upd.push(f); };
-  const ab = makeAbacus(); ab.set([3, 7, 1, 8, 0, 4, 6]); const abG = new THREE.Group(); abG.add(ab.group); place(abG, 0, 1.6, 3.2, (t) => { abG.rotation.y = t * 0.4; });
-  const ant = buildGearTrain([{ N: 28, x: 0, y: 0, z: 0, thick: 0.006, seed: 4, spokes: 4 }, { N: 18, x: Math.cos(0.5) * 0.0024 * 23, y: Math.sin(0.5) * 0.0024 * 23, z: 0, mesh: 0, alpha: 0.5, thick: 0.006, seed: 6 }] as any, 0.0024); const antG = new THREE.Group(); antG.add(ant.group); place(antG, 1, 1.6, 20, (t) => { ant.setAngle(t); antG.rotation.y = t * 0.3; });
-  const wh = new THREE.Group(); for (let i = 0; i < 4; i++) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 36), new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.3 })); w.rotation.x = Math.PI / 2; w.position.x = (i - 1.5) * 0.12; wh.add(w); } place(wh, 2, 1.5, 9, (t) => { wh.rotation.y = t * 0.4; });
-  const cards = new THREE.Group(); for (let i = 0; i < 7; i++) { const c = makeCard(i, 0.187, 0.083); c.position.set(i * 0.02, i * 0.006, -i * 0.03); c.rotation.y = -0.2 - i * 0.05; cards.add(c); } place(cards, 3, 1.5, 9, (t) => { cards.rotation.y = t * 0.35; });
-  const gearsAE = buildGearTrain([{ N: 40, x: 0, y: 0, z: 0, thick: 0.01, seed: 3, spokes: 6 }, { N: 24, x: Math.cos(0.8) * 0.0024 * 32, y: Math.sin(0.8) * 0.0024 * 32, z: 0, mesh: 0, alpha: 0.8, thick: 0.01, seed: 8 }] as any, 0.0024); const aeG = new THREE.Group(); aeG.add(gearsAE.group); place(aeG, 4, 1.6, 20, (t) => { gearsAE.setAngle(t * 0.8); aeG.rotation.y = t * 0.25; });
-  const vt = makeVacuumTube(); const vtG = new THREE.Group(); vtG.add(vt.group); vt.group.position.y = -0.06; place(vtG, 5, 1.6, 14, (t) => { vt.setGlow(0.6 + 0.4 * Math.sin(t * 4)); vtG.rotation.y = t * 0.45; });
-  const tr = makeTransistorCan(); const trG = new THREE.Group(); tr.position.y = -0.01; trG.add(tr); const chip = makeChip(0.04, 0.012, 7); chip.position.set(0.05, -0.01, 0); chip.scale.setScalar(0.7); trG.add(chip); tr.position.x = -0.03; place(trG, 6, 1.5, 70, (t) => { trG.rotation.y = t * 0.5; });
+  { const pts: THREE.Vector3[] = []; for (let i = 0; i < 40; i++) pts.push(new THREE.Vector3(0, 0.32, -(L - 70) * (i / 39) + 6)); const route = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0xffd9a0, dashSize: 1.2, gapSize: 0.8, transparent: true, opacity: 0.85 })); route.computeLineDistances(); scene.add(route); }
+  const place = (g: THREE.Object3D, i: number, y: number, s: number, f?: (t: number, pivot: THREE.Group) => void) => {
+    const pivot = new THREE.Group(); pivot.position.set(0, y, -i * RZ); scene.add(pivot);
+    g.scale.setScalar(s); g.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(g); const ctr = bb.getCenter(new THREE.Vector3());
+    g.position.x -= ctr.x; g.position.z -= ctr.z; g.position.y += (y + 0.5) - ctr.y - y;
+    pivot.add(g); shadowAll(pivot);
+    if (f) upd.push((t) => f(t, pivot));
+  };
+  const ab = makeAbacus(); ab.set([3, 7, 1, 8, 0, 4, 6]); const abG = new THREE.Group(); abG.add(ab.group); place(abG, 0, 1.6, 3.2, (t, p) => { p.rotation.y = t * 0.4; });
+  const ant = buildGearTrain([{ N: 28, x: 0, y: 0, z: 0, thick: 0.006, seed: 4, spokes: 4 }, { N: 18, x: Math.cos(0.5) * 0.0024 * 23, y: Math.sin(0.5) * 0.0024 * 23, z: 0, mesh: 0, alpha: 0.5, thick: 0.006, seed: 6 }] as any, 0.0024); const antG = new THREE.Group(); antG.add(ant.group); place(antG, 1, 1.6, 20, (t, p) => { ant.setAngle(t); p.rotation.y = t * 0.3; });
+  const wh = new THREE.Group(); for (let i = 0; i < 4; i++) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 36), new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.3 })); w.rotation.x = Math.PI / 2; w.position.x = (i - 1.5) * 0.12; wh.add(w); } place(wh, 2, 1.5, 9, (t, p) => { p.rotation.y = t * 0.4; });
+  const cards = new THREE.Group(); for (let i = 0; i < 7; i++) { const c = makeCard(i, 0.187, 0.083); c.position.set(i * 0.02, i * 0.006, -i * 0.03); c.rotation.y = -0.2 - i * 0.05; cards.add(c); } place(cards, 3, 1.5, 9, (t, p) => { p.rotation.y = t * 0.35; });
+  const gearsAE = buildGearTrain([{ N: 40, x: 0, y: 0, z: 0, thick: 0.01, seed: 3, spokes: 6 }, { N: 24, x: Math.cos(0.8) * 0.0024 * 32, y: Math.sin(0.8) * 0.0024 * 32, z: 0, mesh: 0, alpha: 0.8, thick: 0.01, seed: 8 }] as any, 0.0024); const aeG = new THREE.Group(); aeG.add(gearsAE.group); place(aeG, 4, 1.6, 20, (t, p) => { gearsAE.setAngle(t * 0.8); p.rotation.y = t * 0.25; });
+  const vt = makeVacuumTube(); const vtG = new THREE.Group(); vtG.add(vt.group); vt.group.position.y = -0.06; place(vtG, 5, 1.6, 14, (t, p) => { vt.setGlow(0.6 + 0.4 * Math.sin(t * 4)); p.rotation.y = t * 0.45; });
+  const tr = makeTransistorCan(); const trG = new THREE.Group(); tr.position.y = -0.01; trG.add(tr); const chip = makeChip(0.04, 0.012, 7); chip.position.set(0.014, -0.01, 0); chip.scale.setScalar(0.5); trG.add(chip); tr.position.x = -0.012; place(trG, 6, 1.5, 38, (t, p) => { p.rotation.y = t * 0.5; });
+  trG.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.material = mat(0x878f98, { metalness: 0.85, roughness: 0.48 }); });
   const die = makeDie(0.2); const dG = new THREE.Group(); dG.add(die.group); dG.rotation.x = Math.PI / 2.4; place(dG, 7, 1.6, 9, (t) => { die.update(t); });
-  const pcs = new Screen(256, 192); const pcM = new THREE.Group(); const crt = makeCRT({ w: 0.36, h: 0.3, d: 0.36, screen: pcs }); crt.group.position.y = -0.15; pcM.add(crt.group); place(pcM, 8, 1.5, 6, (t) => { pcM.rotation.y = Math.sin(t * 0.5) * 0.6; pcs.draw((c, w, h) => { c.fillStyle = "#031a05"; c.fillRect(0, 0, w, h); c.fillStyle = "#6dff6d"; c.font = "bold 22px monospace"; c.fillText("HELLO, WORLD", 14, 50); c.fillText("] _", 14, 90); }); });
-  const ph = makePhone(); const phG = new THREE.Group(); phG.add(ph.group); place(phG, 9, 1.5, 6.5, (t) => { phG.rotation.y = t * 0.5; });
-  const nn = makeNeural([4, 7, 7, 3], 0.06); place(nn.group, 10, 1.6, 9, (t) => { nn.update(t); nn.group.rotation.y = t * 0.2; });
+  const pcs = new Screen(256, 192); const pcM = new THREE.Group(); const crt = makeCRT({ w: 0.36, h: 0.3, d: 0.36, screen: pcs }); crt.group.position.y = -0.15; pcM.add(crt.group); place(pcM, 8, 1.5, 6, (t, p) => { p.rotation.y = Math.sin(t * 0.5) * 0.6; pcs.draw((c, w, h) => { c.fillStyle = "#031a05"; c.fillRect(0, 0, w, h); c.fillStyle = "#6dff6d"; c.font = "bold 22px monospace"; c.fillText("HELLO, WORLD", 14, 50); c.fillText("] _", 14, 90); }); });
+  const ph = makePhone(); const phG = new THREE.Group(); phG.add(ph.group); place(phG, 9, 1.5, 6.5, (t, p) => { p.rotation.y = t * 0.5; });
+  const nn = makeNeural([4, 7, 7, 3], 0.06); place(nn.group, 10, 1.6, 9, (t, p) => { nn.update(t); p.rotation.y = t * 0.2; });
   const portal = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshBasicMaterial({ color: 0xfff3dd, toneMapped: false, fog: false })); portal.position.set(0, 3, -L + 28); scene.add(portal);
   const pg = glowSprite(0xffd9a0, 60, 0.9); pg.position.set(0, 3, -L + 27); scene.add(pg);
   const cl = new THREE.PointLight(0xffe0b0, 12, 22, 2); scene.add(cl); const cl2 = new THREE.PointLight(0x6ab8ff, 8, 22, 2); scene.add(cl2);

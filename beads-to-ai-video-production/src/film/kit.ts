@@ -235,7 +235,7 @@ export function makeCRT(opts: { w?: number; h?: number; d?: number; color?: numb
   g.add(back);
   box(g, w * 0.94, h * 0.12, d * 0.16, body, 0, h * 0.04, d * 0.28);
   const screen = opts.screen ?? new Screen(512, 384);
-  const sm = screen.material(1.35);
+  const sm = screen.material(1.08);
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), sm);
   glass.position.set(0, h * 0.54, 0.05 + d * 0.31 + 0.002);
   g.add(glass);

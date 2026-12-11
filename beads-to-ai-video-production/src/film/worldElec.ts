@@ -248,7 +248,7 @@ export const POI_LABS: Record<string, POI> = {
   colReader: { c: [LAB.col + 1.8, 1.0, -1.3], r: 0.9, az: 0.2, hgt: 0.3, fov: 28 },
   colWren: { c: [LAB.col + 0.2, 1.3, 0.8], r: 2.6, az: 0.3, hgt: 0.2, fov: 34 },
   // ENIAC
-  eniacWide: { c: [LAB.eniac, 3, -3], r: 26, az: 0.15, hgt: 7, fov: 44 },
+  eniacWide: { c: [LAB.eniac, 3, -3], r: 11.5, az: 0.15, hgt: 3.2, fov: 44 },
   eniacHall: { c: [LAB.eniac, 1.7, -2], r: 11, az: 0.7, hgt: 1.8, fov: 40 },
   eniacLow: { c: [LAB.eniac - 4, 1.3, -6.5], r: 7, az: 0.1, hgt: -0.2, fov: 36 },
   eniacPanel: { c: [LAB.eniac - 2.4, 1.5, -6.45], r: 2.6, az: 0.0, hgt: 0.2, fov: 30 },
@@ -272,12 +272,12 @@ export function buildLabs(): World {
   scene.background = new THREE.Color(0x090b0e);
   scene.environment = ENV.dark!;
   scene.environmentIntensity = 0.45;
-  scene.fog = new THREE.Fog(0x0a0c10, 10, 55);
+  scene.fog = new THREE.Fog(0x0a0c10, 12, 90);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(220, 90), new THREE.MeshStandardMaterial({ map: texGround(0x4a4a48, 8, [60, 24], true), roughness: 0.55, metalness: 0.15 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.position.set(25, 0, 0); scene.add(floor);
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(220, 90), mat(0x16181c, { roughness: 1 })); ceil.rotation.x = Math.PI / 2; ceil.position.set(25, 5.6, 0); scene.add(ceil);
   for (let x = -20; x < 100; x += 6) for (const z of [-6, 2, 10]) { const lp = box(scene, 0.9, 0.06, 0.25, mat(0xffffff, { emissive: 0xfff2d8, emissiveIntensity: 2.2 }), x, 5.55, z, false); void lp; }
-  scene.add(new THREE.HemisphereLight(0x8aa0c0, 0x201810, 0.5));
+  scene.add(new THREE.HemisphereLight(0x8aa0c0, 0x201810, 0.95));
   const dust = makeDust(400, new THREE.Vector3(40, 5, 24), new THREE.Vector3(0, 2.8, 0), 0.02, 0xfff0cc, 0.45, 0.03, 23); scene.add(dust.points);
   dust.points.frustumCulled = false;
   const pools: THREE.Object3D[] = [];
@@ -460,7 +460,7 @@ export function buildLabs(): World {
       // ENIAC flicker
       const ts = Math.floor(t * 12);
       for (let i = 0; i < neonBase.length; i++) {
-        const cyc = ((ts + Math.floor(neonBase[i] * 20) + (i % 10)) % 10) === (Math.floor(neonBase[i] * 10) % 10) ? 1 : (neonBase[i] > 0.78 ? 0.6 : 0.03);
+        const cyc = ((ts + Math.floor(neonBase[i] * 20) + (i % 10)) % 10) === (Math.floor(neonBase[i] * 10) % 10) ? 1 : (neonBase[i] > 0.78 ? 0.7 : 0.28);
         col3.setRGB(1.0 * cyc * 2, 0.55 * cyc * 2, 0.15 * cyc * 2); neons.setColorAt(i, col3);
       }
       if (neons.instanceColor) neons.instanceColor.needsUpdate = true;

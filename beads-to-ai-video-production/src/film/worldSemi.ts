@@ -27,9 +27,9 @@ export const POI_SEMI: Record<string, POI> = {
   waferTop: { c: [SX.wafer, 0.8, 0], r: 1.4, az: 0.1, hgt: 0.2, fov: 28 },
   waferMacro: { c: [SX.wafer + 0.35, 0.78, 0.1], r: 0.7, az: 0.2, hgt: 0.15, fov: 26 },
   cleanroom: { c: [SX.wafer, 1.4, -1], r: 6, az: 0.5, hgt: 0.8, fov: 38 },
-  cpu: { c: [SX.cpu, 0.9, 0], r: 1.6, az: 0.3, hgt: 0.4, fov: 30 },
-  cpuMacro: { c: [SX.cpu, 0.81, 0.0], r: 0.6, az: 0.3, hgt: 0.35, fov: 26 },
-  finger: { c: [SX.cpu + 1.3, 1.05, 0.2], r: 1.0, az: 0.1, hgt: 0.2, fov: 28 },
+  cpu: { c: [SX.cpu, 0.75, 0], r: 1.9, az: 0.3, hgt: 0.35, fov: 30 },
+  cpuMacro: { c: [SX.cpu, 0.7, 0.0], r: 0.85, az: 0.3, hgt: 0.3, fov: 26 },
+  finger: { c: [SX.cpu + 1.5, 0.85, -0.4], r: 1.0, az: 0.1, hgt: 0.2, fov: 28 },
   room: { c: [SX.cpu + 2.5, 1.2, -4], r: 7, az: 0.1, hgt: 0.6, fov: 38 },
 };
 
@@ -39,7 +39,7 @@ export function buildSemi(): World {
   scene.environment = ENV.room!;
   scene.environmentIntensity = 0.3;
   scene.fog = new THREE.Fog(0x06080c, 7, 30);
-  const bench = new THREE.Mesh(new THREE.PlaneGeometry(80, 14), new THREE.MeshStandardMaterial({ color: 0x0d1118, roughness: 0.16, metalness: 0.9 }));
+  const bench = new THREE.Mesh(new THREE.PlaneGeometry(80, 14), new THREE.MeshStandardMaterial({ color: 0x0d1118, roughness: 0.36, metalness: 0.6 }));
   bench.rotation.x = -Math.PI / 2; bench.position.set(18, 0.0, -1); bench.receiveShadow = true; scene.add(bench);
   scene.add(new THREE.HemisphereLight(0x6a88b8, 0x080808, 0.35));
   const softbox = (x: number, color: number, inten = 380) => {
@@ -129,10 +129,12 @@ export function buildSemi(): World {
   /* CPU: 4004 on a fingertip, with ENIAC's room as a ghost behind */
   const cp = new THREE.Group(); cp.position.set(SX.cpu, 0.12, 0); scene.add(cp);
   const chip4004 = makeChip(0.05, 0.012, 8); chip4004.scale.setScalar(12); chip4004.position.set(0, 0.2, 0); cp.add(chip4004);
-  const die = makeDie(0.2); die.group.scale.setScalar(0.7); die.group.position.set(0, 0.62, 0); die.group.rotation.x = -0.3; cp.add(die.group);
+  const die = makeDie(0.2); die.group.scale.setScalar(2.1); die.group.position.set(0, 0.58, 0); die.group.rotation.x = -0.3; cp.add(die.group);
   const lab4004 = labelPlane(["INTEL 4004 · 1971", "2,300 transistors · 4-bit CPU"], 1.7, 0.3, { bg: "#0b1c2c", fg: "#ffe0a8", px: 36, emissive: true }); lab4004.position.set(0, 1.25, 0.4); cp.add(lab4004);
-  const hand = makeHand(0xe0b896, 0x2a3a5a); hand.group.scale.setScalar(5); hand.group.position.set(SX.cpu + 1.45, 0.78, 0.2); hand.group.rotation.set(0, -1.2, 0.1); scene.add(hand.group);
-  const tinyChip = makeChip(0.05, 0.012, 8); tinyChip.scale.setScalar(5); tinyChip.position.set(SX.cpu + 1.3, 1.1, 0.2); scene.add(tinyChip);
+  const hand = makeHand(0xe0b896, 0x2a3a5a); hand.group.scale.setScalar(3.6); hand.group.position.set(SX.cpu + 1.65, 0.55, -0.5); hand.group.rotation.set(0, -1.2, 0.1); scene.add(hand.group);
+  const tinyChip = makeChip(0.05, 0.012, 8); tinyChip.scale.setScalar(4); tinyChip.position.set(SX.cpu + 1.5, 0.85, -0.4); scene.add(tinyChip);
+  point(scene, [SX.cpu, 2.4, 1.6], 0xffe6c0, 18, 9, 2); point(scene, [SX.cpu + 1.4, 1.8, 0.8], 0x9fd0ff, 8, 7, 2);
+  { const cs = new THREE.SpotLight(0xfff2d8, 300, 14, 0.4, 0.6, 2); cs.position.set(SX.cpu - 1.4, 4.2, 2.2); cs.target.position.set(SX.cpu, 0.55, 0); scene.add(cs, cs.target); const tray = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.016, 8, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x9fd0ff).multiplyScalar(0.7) })); tray.rotation.x = Math.PI / 2; tray.position.set(SX.cpu, 0.35, 0); scene.add(tray); }
   const room = new THREE.Mesh(new THREE.BoxGeometry(14, 3, 7), new THREE.MeshBasicMaterial({ color: 0x3a6aa8, wireframe: true, transparent: true, opacity: 0.25 }));
   room.position.set(SX.cpu + 2.5, 1.5, -6.5); scene.add(room);
   for (let i = 0; i < 36; i++) box(scene, 0.8, 2.2, 0.6, mat(0x1a2a3a, { metalness: 0.4, roughness: 0.4, transparent: true, opacity: 0.6 }), SX.cpu - 3.5 + (i % 18) * 0.75 + 1, 1.1, -9 + Math.floor(i / 18) * 5.5);
@@ -197,7 +199,7 @@ export const POI_PC: Record<string, POI> = {
   officeRows: { c: [PX.office, 1.0, -6], r: 9, az: -0.2, hgt: 1.0, fov: 36 },
   mac: { c: [PX.mac, 1.0, -1.25], r: 1.3, az: 0.25, hgt: 0.3, fov: 30 },
   macScreen: { c: [PX.mac, 0.98, -1.12], r: 0.5, az: 0.0, hgt: 0.05, fov: 26 },
-  macRoom: { c: [PX.mac, 1.2, -1], r: 5.2, az: 0.4, hgt: 0.6, fov: 38 },
+  macRoom: { c: [PX.mac, 1.2, -1], r: 4.1, az: 0.4, hgt: 0.6, fov: 38 },
   macMouse: { c: [PX.mac + 0.4, 0.8, -0.9], r: 0.55, az: 0.1, hgt: 0.45, fov: 28 },
   macUser: { c: [PX.mac, 1.35, -0.2], r: 2.2, az: 0.55, hgt: 0.1, fov: 34 },
 };
