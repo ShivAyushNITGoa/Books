@@ -23,6 +23,15 @@ M mute · C captions · F fullscreen · 1–9 jump to a chapter. Scrubbing previ
 frames live and commits the seek in one step; volume and caption preference are
 remembered between sessions.
 
+`usePlayer` keeps the transport in one place: `loading → playing → paused → ended`,
+with a single `requestAnimationFrame` loop that draws `audio.currentTime` every
+frame and throttles only the text readout. Playback starts are tokenised so a
+pause pressed during buffering cannot be overwritten by a late `play()` promise;
+relative seeks read the live clock rather than a cached React value; and scrubbing
+pauses audio, previews frames, then commits one seek and resumes. The music pad is
+ducked independently of the Music slider, so moving that slider cannot un-duck the
+score under narration.
+
 ## Structure
 
 | Path | Purpose |
@@ -43,7 +52,8 @@ remembered between sessions.
 | `src/engine/renderer.js` | WebGL renderer + RenderPass → UnrealBloom → grade |
 | `src/engine/overlay.js` | Burned-in captions, chapter cards, lower-thirds |
 | `src/engine/audio.js` | Procedural score pads and SFX (ducked under narration) |
-| `src/App.jsx` | Transport, seek, shot board, captions, fullscreen |
+| `src/App.jsx` | Screen chrome, chapter/shot panels, volume, locked Render button |
+| `src/hooks/usePlayer.js` | Transport state machine + frame loop (audio element is the clock) |
 
 ## Locked audio
 

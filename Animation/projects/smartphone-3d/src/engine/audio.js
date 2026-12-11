@@ -12,6 +12,7 @@ export class AudioEngine {
     this.musicVoices = [];
     this.chapter = -1;
     this.duck = 0.22;
+    this.levels = {master: 1, vo: 1, music: 1, sfx: 1};
     this.ready = false;
   }
 
@@ -40,19 +41,27 @@ export class AudioEngine {
   }
 
   setLevels({master = 1, vo = 1, music = 1, sfx = 1} = {}) {
+    this.levels = {master, vo, music, sfx};
     if (!this.ready) return;
     const t = this.ctx.currentTime;
     this.master.gain.setTargetAtTime(master, t, 0.05);
     this.vo.gain.setTargetAtTime(vo, t, 0.05);
-    this.music.gain.setTargetAtTime(music * (this.chapter >= 0 ? 0.55 : 0.0), t, 0.25);
     this.sfx.gain.setTargetAtTime(sfx, t, 0.05);
+    this.applyMusicGain(0.25);
   }
 
+  // Music level is stored separately from ducking: moving the Music slider
+  // must never un-duck the pad under narration.
   setDuck(level) {
     this.duck = clamp(level, 0, 1);
+    this.applyMusicGain(0.35);
+  }
+
+  applyMusicGain(tau = 0.3) {
     if (!this.ready) return;
-    const target = this.chapter >= 0 ? 0.16 + this.duck * 0.34 : 0.0;
-    this.music.gain.setTargetAtTime(target, this.ctx.currentTime, 0.35);
+    const base = this.levels?.music ?? 0;
+    const target = this.chapter >= 0 ? base * (0.16 + this.duck * 0.34) : 0;
+    this.music.gain.setTargetAtTime(target, this.ctx.currentTime, tau);
   }
 
   chapter(index) {
@@ -89,6 +98,7 @@ export class AudioEngine {
     lfo.connect(lfoGain).connect(this.music.gain);
     lfo.start();
     this.musicVoices.push({osc: lfo, gain: lfoGain});
+    this.applyMusicGain(0.8);
   }
 
   whoosh(direction = 1) {
