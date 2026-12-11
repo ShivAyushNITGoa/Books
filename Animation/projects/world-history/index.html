@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnimationJsx — Political World History Atlas</title>
+  <style>
+    :root {
+      --bg: #081829;
+      --panel: rgba(9, 20, 34, 0.94);
+      --border: rgba(219, 184, 114, 0.35);
+      --gold: #e8c67c;
+      --text: #eef3f9;
+      --muted: #9aa9be;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+      z-index: 20; gap: 10px;
+    }
+    .brand { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .subtitle { font-size: 10.5px; color: var(--muted); }
+    .toolbar { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .year-block { text-align: right; min-width: 135px; }
+    .year-badge { font-size: 21px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .era-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+    main { position: relative; flex: 1; overflow: hidden; cursor: grab; background: #071626; }
+    main:active { cursor: grabbing; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .map-controls { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 15; }
+    .region-bar {
+      position: absolute; top: 10px; left: 50px; display: flex; gap: 4px; flex-wrap: wrap;
+      max-width: calc(100% - 380px); z-index: 15;
+    }
+    .snapshot-panel {
+      position: absolute; top: 10px; right: 10px; width: 300px; max-height: calc(100% - 20px);
+      overflow-y: auto; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 13px; backdrop-filter: blur(10px); z-index: 15;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .snapshot-panel.hidden { transform: translateX(330px); opacity: 0; pointer-events: none; }
+    .snapshot-panel h3 { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 8px 0 6px; }
+    .snapshot-panel h3:first-child { margin-top: 0; }
+    .milestone-box, .inspector-box {
+      background: rgba(232, 198, 124, 0.08); border-left: 3px solid var(--gold);
+      padding: 7px 9px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .inspector-box { border-left-color: #58d0d4; background: rgba(88, 208, 212, 0.09); display: none; }
+    .milestone-title { font-size: 12.5px; font-weight: 700; margin-bottom: 2px; }
+    .milestone-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .meta-row { font-size: 10.5px; color: #d5dfed; margin-top: 3px; }
+    .meta-row strong { color: var(--gold); }
+    .polity-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .polity-item {
+      display: flex; align-items: center; gap: 7px; font-size: 11px;
+      padding: 4px 6px; border-radius: 5px; background: rgba(255,255,255,0.035); cursor: pointer;
+    }
+    .polity-item:hover { background: rgba(232, 198, 124, 0.2); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .region-pill {
+      margin-left: auto; font-size: 9px; color: var(--muted);
+      background: rgba(255,255,255,0.06); padding: 2px 5px; border-radius: 999px; white-space: nowrap;
+    }
+    .coords-readout {
+      position: absolute; bottom: 8px; left: 10px; background: var(--panel); border: 1px solid var(--border);
+      padding: 4px 9px; border-radius: 6px; font-size: 10.5px; color: var(--muted);
+      font-variant-numeric: tabular-nums; z-index: 15;
+    }
+    .hover-tooltip {
+      position: absolute; pointer-events: none; display: none; z-index: 25;
+      background: rgba(8, 14, 24, 0.94); border: 1px solid var(--gold);
+      padding: 6px 9px; border-radius: 6px; font-size: 11px; max-width: 240px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    }
+    .hover-tooltip .tt-title { font-weight: 700; color: var(--gold); margin-bottom: 2px; }
+    .hover-tooltip .tt-sub { color: var(--muted); font-size: 10px; }
+    footer.timeline-hud { background: var(--panel); border-top: 1px solid var(--border); padding: 7px 14px 10px; z-index: 20; }
+    .controls { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; flex-wrap: wrap; }
+    button {
+      background: rgba(16, 28, 44, 0.92); color: var(--gold); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: rgba(232, 198, 124, 0.22); }
+    button.active { background: var(--gold); color: #111; }
+    input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--gold); cursor: pointer; }
+    .milestones-bar { display: flex; gap: 5px; overflow-x: auto; padding-top: 2px; }
+    .milestones-bar button { font-size: 10px; padding: 3px 7px; white-space: nowrap; color: var(--text); background: rgba(255,255,255,0.04); }
+
+    body.render-mode header,
+    body.render-mode .map-controls,
+    body.render-mode .region-bar,
+    body.render-mode .snapshot-panel,
+    body.render-mode .coords-readout,
+    body.render-mode .hover-tooltip,
+    body.render-mode footer.timeline-hud { display: none !important; }
+    .render-hud { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 25; }
+    body.render-mode .render-hud { display: block; }
+    .render-top-left {
+      position: absolute; top: 18px; left: 26px;
+      background: rgba(6, 15, 26, 0.85); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px;
+    }
+    .render-top-right {
+      position: absolute; top: 18px; right: 26px; text-align: right;
+      background: rgba(6, 15, 26, 0.85); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px;
+    }
+    .render-bottom-bar {
+      position: absolute; left: 26px; right: 26px; bottom: 16px;
+      background: rgba(6, 15, 26, 0.88); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px;
+    }
+    .render-progress-track { height: 5px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .render-progress-fill { height: 100%; width: 0%; background: var(--gold); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">AnimationJsx · Political World History Map</div>
+      <div class="subtitle">Full Uncropped Vector Political Map · Drawn Geography · Empires, Rivers, Mountains & Trade Routes</div>
+    </div>
+    <div class="toolbar">
+      <button id="toggleRivers" class="active">Rivers</button>
+      <button id="toggleLandmarks" class="active">Geography</button>
+      <button id="toggleBattles" class="active">Battles</button>
+      <button id="togglePanel" class="active">Panel</button>
+    </div>
+    <div class="year-block">
+      <div class="year-badge" id="yearDisplay">117 CE</div>
+      <div class="era-tag" id="eraDisplay">Ancient Era</div>
+    </div>
+  </header>
+
+  <main id="viewport">
+    <canvas id="atlasCanvas"></canvas>
+    <div class="hover-tooltip" id="hoverTooltip">
+      <div class="tt-title" id="ttTitle"></div>
+      <div class="tt-sub" id="ttSub"></div>
+    </div>
+
+    <div class="map-controls">
+      <button id="zoomIn" title="Zoom In">+</button>
+      <button id="zoomOut" title="Zoom Out">−</button>
+      <button id="zoomReset" title="Fit Full Uncropped World">⊞</button>
+    </div>
+
+    <div class="region-bar">
+      <button data-region="world">Full World (No Crop)</button>
+      <button data-region="mena">MENA</button>
+      <button data-region="med">Mediterranean</button>
+      <button data-region="southasia">South Asia</button>
+      <button data-region="eastasia">East Asia</button>
+      <button data-region="africa">Africa</button>
+      <button data-region="americas">Americas</button>
+    </div>
+
+    <aside class="snapshot-panel" id="snapshotPanel">
+      <h3>Simultaneous World Snapshot</h3>
+      <div class="milestone-box">
+        <div class="milestone-title" id="milestoneTitle">Loading...</div>
+        <div class="milestone-desc" id="milestoneDesc"></div>
+      </div>
+
+      <div class="inspector-box" id="inspectorBox">
+        <div class="milestone-title" id="inspName"></div>
+        <div class="milestone-desc" id="inspSummary"></div>
+        <div class="meta-row"><strong>Capital:</strong> <span id="inspCapital"></span></div>
+        <div class="meta-row"><strong>Government:</strong> <span id="inspGov"></span></div>
+        <div class="meta-row"><strong>Span:</strong> <span id="inspSpan"></span></div>
+      </div>
+
+      <h3>Active Polities & Civilizations</h3>
+      <ul class="polity-list" id="polityList"></ul>
+    </aside>
+
+    <div class="coords-readout" id="coordsReadout">Lat 0.0° · Lon 0.0° · Zoom 1.0× (Full World)</div>
+
+    <div class="render-hud">
+      <div class="render-top-left">
+        <div class="brand">THE HISTORY OF THE WORLD</div>
+        <div class="subtitle" id="rMilestone">Loading...</div>
+      </div>
+      <div class="render-top-right">
+        <div class="year-badge" id="rYear">117 CE</div>
+        <div class="era-tag" id="rEra">Ancient Era</div>
+      </div>
+      <div class="render-bottom-bar">
+        <div style="display:flex;justify-content:space-between;font-size:12px;">
+          <span style="color:var(--gold);font-weight:700;" id="rBottomTitle">WORLD TIMELINE</span>
+          <span style="color:var(--muted);" id="rActivePolities">0 active civilizations</span>
+        </div>
+        <div class="render-progress-track"><div class="render-progress-fill" id="rProgressFill"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="timeline-hud">
+    <div class="controls">
+      <button id="playBtn">▶ Play Timeline</button>
+      <button id="speedBtn">1×</button>
+      <button id="resetBtn">↺ Reset</button>
+      <input type="range" id="timeSlider" min="0" max="1000" value="460" />
+      <span class="subtitle" id="activeCount">0 active</span>
+    </div>
+    <div class="milestones-bar" id="milestonesBar"></div>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('atlasCanvas');
+    const ctx = canvas.getContext('2d');
+    const empCanvas = document.createElement('canvas'); // Offscreen canvas for 50m landmass-clipped empires
+    const empCtx = empCanvas.getContext('2d');
+    const viewport = document.getElementById('viewport');
+    const slider = document.getElementById('timeSlider');
+    const playBtn = document.getElementById('playBtn');
+    const speedBtn = document.getElementById('speedBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const tooltip = document.getElementById('hoverTooltip');
+
+    let data = null;
+    let worldGeo = null;
+    let indiaGeo = null;
+    let playing = false;
+    let speedMult = 1;
+    let tNorm = 0.46;
+    let animPhase = 0;
+    let selectedPolityId = null;
+
+    const cam = { zoom: 1.0, lon: 0, lat: 0, targetZoom: 1.0, targetLon: 0, targetLat: 0 };
+    let showRivers = true, showLandmarks = true, showBattles = true;
+
+    const isRenderMode = new URLSearchParams(location.search).get('render') === '1';
+    if (isRenderMode) document.body.classList.add('render-mode');
+
+    // Pure vector continental silhouettes (base landmass underneath political countries)
+    const continents = [
+      [[-168,66],[-156,71],[-135,69],[-115,69],[-95,69],[-80,63],[-64,60],[-56,52],[-67,45],[-75,35],[-80,25],[-83,29],[-97,26],[-87,21],[-83,10],[-78,8],[-85,11],[-92,15],[-105,20],[-117,32],[-124,42],[-125,49],[-135,58],[-152,60],[-165,61]],
+      [[-80,9],[-75,11],[-62,10],[-50,1],[-35,-6],[-38,-14],[-41,-22],[-53,-34],[-62,-39],[-68,-54],[-73,-50],[-72,-35],[-70,-18],[-77,-12],[-81,-5],[-79,2]],
+      [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[8,54],[10,57],[5,61],[18,69],[28,70],[40,67],[60,68],[60,50],[46,46],[39,47],[34,45],[28,45],[26,41],[22,36],[19,40],[14,45],[18,40],[15,38],[12,42],[7,44],[3,42],[-5,36]],
+      [[-17,15],[-13,28],[-6,36],[10,37],[15,32],[25,31],[32,31],[35,24],[43,12],[51,11],[45,2],[40,-10],[35,-25],[28,-33],[18,-35],[15,-25],[12,-6],[9,4],[2,6],[-8,5],[-15,11]],
+      [[27,41],[41,42],[48,40],[52,46],[60,50],[60,68],[75,73],[105,74],[135,71],[170,66],[162,60],[142,54],[135,43],[129,35],[124,40],[122,31],[114,22],[108,16],[105,10],[100,13],[103,1],[98,8],[92,22],[88,22],[80,13],[77,8],[72,19],[68,23],[61,25],[56,26],[50,29],[59,22],[52,16],[43,13],[35,29],[36,36],[27,37]],
+      [[114,-22],[122,-17],[131,-12],[136,-12],[142,-11],[146,-18],[153,-28],[149,-37],[139,-36],[130,-32],[115,-34]],
+      [[-44,60],[-22,70],[-20,81],[-52,82],[-72,77],[-54,68]],
+      [[130,31],[136,34],[141,38],[145,44],[140,42],[135,36]],
+      [[-5,50],[2,51],[-1,56],[-5,59],[-6,54]],
+      [[44,-25],[50,-13],[49,-18],[47,-25]],
+      [[167,-46],[178,-37],[174,-41],[168,-46]]
+    ];
+
+    const polPalette = ['#2f5a78', '#4a4d78', '#2f6b63', '#6e573e', '#436647', '#66435a', '#3d5870', '#63603b'];
+
+    const keyframes = [
+      { t: 0.00, y: -70000 }, { t: 0.12, y: -10000 }, { t: 0.22, y: -3500 },
+      { t: 0.45, y: 0 },      { t: 0.72, y: 1500 },   { t: 0.90, y: 1914 }, { t: 1.00, y: 2026 }
+    ];
+
+    function normToYear(t) {
+      for (let i = 0; i < keyframes.length - 1; i++) {
+        const a = keyframes[i], b = keyframes[i + 1];
+        if (t >= a.t && t <= b.t) return Math.round(a.y + ((t - a.t) / (b.t - a.t)) * (b.y - a.y));
+      }
+      return 2026;
+    }
+    function yearToNorm(y) {
+      for (let i = 0; i < keyframes.length - 1; i++) {
+        const a = keyframes[i], b = keyframes[i + 1];
+        if (y >= a.y && y <= b.y) return a.t + ((y - a.y) / (b.y - a.y)) * (b.t - a.t);
+      }
+      return 1;
+    }
+    function formatYear(y) {
+      if (y < 0) return `${Math.abs(y).toLocaleString()} BCE`;
+      return y === 0 ? '1 CE' : `${y} CE`;
+    }
+
+    function getMapRect(w, h) {
+      const padX = isRenderMode ? 52 : 14;
+      const padTop = isRenderMode ? 84 : 8;
+      const padBot = isRenderMode ? 76 : 8;
+      const availW = Math.max(100, w - padX * 2);
+      const availH = Math.max(50, h - padTop - padBot);
+      const fitW = Math.min(availW, availH * 2);
+      const baseW = fitW * cam.zoom;
+      const baseH = baseW / 2;
+      const cx = w / 2 - (cam.lon / 360) * baseW;
+      const cy = padTop + availH / 2 + (cam.lat / 180) * baseH;
+      return { x: cx - baseW / 2, y: cy - baseH / 2, w: baseW, h: baseH };
+    }
+
+    function project(lon, lat, rect) {
+      return [rect.x + ((lon + 180) / 360) * rect.w, rect.y + ((90 - lat) / 180) * rect.h];
+    }
+    function unproject(px, py, rect) {
+      return [((px - rect.x) / rect.w) * 360 - 180, 90 - ((py - rect.y) / rect.h) * 180];
+    }
+
+    function smoothPolygon(pts, iterations = 2) {
+      let cur = pts;
+      for (let it = 0; it < iterations; it++) {
+        const next = [];
+        for (let i = 0; i < cur.length; i++) {
+          const a = cur[i], b = cur[(i + 1) % cur.length];
+          next.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]);
+          next.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+        }
+        cur = next;
+      }
+      return cur;
+    }
+
+    function pointInPoly(lon, lat, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+        if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    function inspectPolity(p, zoomTo = true) {
+      selectedPolityId = p.id;
+      document.getElementById('snapshotPanel').classList.remove('hidden');
+      document.getElementById('togglePanel').classList.add('active');
+      document.getElementById('inspectorBox').style.display = 'block';
+      document.getElementById('inspName').textContent = p.name;
+      document.getElementById('inspSummary').textContent = p.summary || '';
+      document.getElementById('inspCapital').textContent = p.capital || '—';
+      document.getElementById('inspGov').textContent = p.gov || '—';
+      document.getElementById('inspSpan').textContent = `${formatYear(p.start)} – ${formatYear(p.end)}`;
+      if (zoomTo) { cam.targetLon = p.lon; cam.targetLat = p.lat; cam.targetZoom = Math.max(3.2, cam.targetZoom); }
+    }
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+      empCanvas.width = canvas.clientWidth * dpr;
+      empCanvas.height = canvas.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      empCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // Compute visual label center & size for each real GeoJSON country (antimeridian-safe)
+    function getFeatureCenter(feature) {
+      const geom = feature.geometry;
+      const rings = geom.type === 'Polygon' ? [geom.coordinates[0]] : geom.coordinates.map(p => p[0]);
+      let best = { lon: 0, lat: 0, span: 0 }, bestArea = -1;
+      for (const r of rings) {
+        let minX = 180, maxX = -180, minY = 90, maxY = -90, wraps = false;
+        for (let i = 0; i < r.length; i++) {
+          const [lon, lat] = r[i];
+          if (i > 0 && Math.abs(lon - r[i - 1][0]) > 180) { wraps = true; break; }
+          if (lon < minX) minX = lon; if (lon > maxX) maxX = lon;
+          if (lat < minY) minY = lat; if (lat > maxY) maxY = lat;
+        }
+        if (wraps || (maxX - minX) > 180) continue;
+        const area = (maxX - minX) * (maxY - minY);
+        if (area > bestArea) { bestArea = area; best = { lon: (minX + maxX) / 2, lat: (minY + maxY) / 2, span: maxX - minX }; }
+      }
+      if (feature.properties.name === 'Russia') return { lon: 95, lat: 62, span: 90 };
+      if (feature.properties.name === 'United States of America') return { lon: -98, lat: 39, span: 55 };
+      if (feature.properties.name === 'Fiji') return { lon: 178, lat: -18, span: 3 };
+      return best;
+    }
+
+    function drawGeoFeature(ctx, feature, rect) {
+      const geom = feature.geometry;
+      const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
+      ctx.beginPath();
+      for (const poly of polys) {
+        for (const ring of poly) {
+          ring.forEach(([lon, lat], i) => {
+            const [x, y] = project(lon, lat, rect);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.closePath();
+        }
+      }
+    }
+
+    function render() {
+      if (!data || !worldGeo) return;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const year = normToYear(tNorm);
+      const rect = getMapRect(w, h);
+
+      // 1. Deep Political Ocean Background
+      ctx.fillStyle = '#061424';
+      ctx.fillRect(0, 0, w, h);
+
+      const oceanGrad = ctx.createRadialGradient(rect.x + rect.w * 0.5, rect.y + rect.h * 0.45, 30, rect.x + rect.w * 0.5, rect.y + rect.h * 0.5, rect.w * 0.7);
+      oceanGrad.addColorStop(0, '#133152');
+      oceanGrad.addColorStop(1, '#091b30');
+      ctx.fillStyle = oceanGrad;
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+
+      // Graticule
+      ctx.strokeStyle = 'rgba(160, 205, 245, 0.09)';
+      ctx.lineWidth = 0.7;
+      for (let lon = -150; lon <= 150; lon += 30) {
+        const [x] = project(lon, 0, rect);
+        ctx.beginPath(); ctx.moveTo(x, rect.y); ctx.lineTo(x, rect.y + rect.h); ctx.stroke();
+      }
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const [, y] = project(0, lat, rect);
+        ctx.beginPath(); ctx.moveTo(rect.x, y); ctx.lineTo(rect.x + rect.w, y); ctx.stroke();
+      }
+
+      // 2. Real & Accurate 180-Country GeoJSON Political World Map
+      ctx.save();
+      worldGeo.features.forEach((f, idx) => {
+        if (f.properties.name === 'Antarctica' || f.properties.name === 'India') return;
+        drawGeoFeature(ctx, f, rect);
+        ctx.fillStyle = polPalette[idx % polPalette.length];
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(220, 236, 250, 0.58)';
+        ctx.lineWidth = Math.max(0.55, 0.75 * Math.sqrt(cam.zoom));
+        ctx.stroke();
+      });
+
+      // 2b. Official Survey of India Political Map (colorful state-by-state, separate J&K + Ladakh matching reference)
+      if (indiaGeo) {
+        const indiaPalette = ['#f29f24', '#2aa198', '#e85a3c', '#8c83c9', '#5cb86e', '#f2b8c6', '#e68a38', '#48a3a6'];
+        indiaGeo.features.forEach((f, idx) => {
+          drawGeoFeature(ctx, f, rect);
+          let fill = indiaPalette[idx % indiaPalette.length];
+          if (f.properties.name === 'Ladakh') fill = '#22a3a6';
+          else if (f.properties.name === 'Jammu & Kashmir') fill = '#f2b8c6';
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.strokeStyle = '#182430';
+          ctx.lineWidth = Math.max(0.55, 0.75 * Math.sqrt(cam.zoom));
+          ctx.stroke();
+        });
+      }
+      ctx.restore();
+
+      // 4. Drawn Geography: Tapered Rivers, Mountain Peak Chains, Desert Dunes & Landmarks
+      if (showRivers && data.rivers) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (const rv of data.rivers) {
+          for (let i = 0; i < rv.points.length - 1; i++) {
+            const [x1, y1] = project(rv.points[i][0], rv.points[i][1], rect);
+            const [x2, y2] = project(rv.points[i + 1][0], rv.points[i + 1][1], rect);
+            const taper = 1 - (i / Math.max(1, rv.points.length - 1)) * 0.65;
+            ctx.strokeStyle = 'rgba(92, 200, 255, 0.72)';
+            ctx.lineWidth = Math.max(0.8, 2.0 * taper * Math.sqrt(cam.zoom));
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      if (showLandmarks && data.mountainChains) {
+        ctx.save();
+        const peakSize = Math.max(3.2, 4.4 * Math.sqrt(cam.zoom));
+        for (const chain of data.mountainChains) {
+          for (let i = 0; i < chain.points.length - 1; i++) {
+            const [x1, y1] = project(chain.points[i][0], chain.points[i][1], rect);
+            const [x2, y2] = project(chain.points[i + 1][0], chain.points[i + 1][1], rect);
+            const dist = Math.hypot(x2 - x1, y2 - y1);
+            const count = Math.max(2, Math.floor(dist / (peakSize * 2.0)));
+            for (let k = 0; k <= count; k++) {
+              const u = k / count;
+              const px = x1 + (x2 - x1) * u, py = y1 + (y2 - y1) * u;
+              const ph = peakSize * (0.75 + 0.4 * Math.sin(k * 2.1 + i));
+              const hw = ph * 0.85;
+              ctx.fillStyle = 'rgba(220, 205, 175, 0.52)';
+              ctx.beginPath(); ctx.moveTo(px - hw, py + ph * 0.35); ctx.lineTo(px, py - ph * 0.65); ctx.lineTo(px, py + ph * 0.35); ctx.closePath(); ctx.fill();
+              ctx.fillStyle = 'rgba(25, 30, 38, 0.68)';
+              ctx.beginPath(); ctx.moveTo(px, py - ph * 0.65); ctx.lineTo(px + hw, py + ph * 0.35); ctx.lineTo(px, py + ph * 0.35); ctx.closePath(); ctx.fill();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      if (showLandmarks && data.landmarks) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        for (const lm of data.landmarks) {
+          if (lm.type === 'strait' && cam.zoom < 1.6) continue;
+          const [lx, ly] = project(lm.lon, lm.lat, rect);
+          if (lm.type === 'ocean') {
+            ctx.font = `italic 600 ${Math.min(16, Math.round(11 * Math.sqrt(cam.zoom)))}px Georgia, serif`;
+            ctx.fillStyle = 'rgba(130, 190, 240, 0.38)';
+            ctx.fillText(lm.name, lx, ly);
+          } else if (lm.type === 'sea' || lm.type === 'strait') {
+            ctx.font = `italic 600 ${Math.min(12, Math.round(8.2 * Math.sqrt(cam.zoom)))}px Georgia, serif`;
+            ctx.fillStyle = 'rgba(155, 212, 250, 0.68)';
+            ctx.fillText(lm.name, lx, ly);
+          }
+        }
+        ctx.restore();
+      }
+
+      // 4c. Major World Cities & Capitals (revealed at >= 2.0x zoom for clean high-detail exploration)
+      if (showLandmarks && data.cities && cam.zoom >= 2.0) {
+        ctx.save();
+        ctx.font = `600 ${Math.min(10.5, Math.round(5.6 * Math.sqrt(cam.zoom)))}px system-ui, sans-serif`;
+        ctx.textAlign = 'left';
+        for (const c of data.cities) {
+          const [cx, cy] = project(c.lon, c.lat, rect);
+          if (cx < rect.x || cx > rect.x + rect.w || cy < rect.y || cy > rect.y + rect.h) continue;
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#071626';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(cx, cy, 2.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = 'rgba(7, 18, 30, 0.85)';
+          ctx.strokeText(c.name, cx + 5, cy + 3);
+          ctx.fillStyle = '#d8e9fa';
+          ctx.fillText(c.name, cx + 5, cy + 3);
+        }
+        ctx.restore();
+      }
+
+      // 5. Historical Empires & Kingdoms (Deeply Designed + Clipped to Real 50m Landmasses — Zero Ocean Bleed!)
+      const active = data.polities.filter(p => year >= p.start && year <= p.end);
+      if (active.length > 0) {
+        empCtx.clearRect(0, 0, w, h);
+        for (const p of active) {
+          if (!p.polygon || p.polygon.length < 3) continue;
+          const isSelected = p.id === selectedPolityId;
+          const span = Math.max(1, p.end - p.start);
+          const rise = Math.min(1, (year - p.start) / Math.max(25, span * 0.15));
+          const fall = Math.min(1, (p.end - year) / Math.max(15, span * 0.08));
+          const extentScale = 0.28 + 0.72 * Math.sin(rise * Math.PI / 2) * (0.65 + 0.35 * fall);
+
+          const scaled = p.polygon.map(([lon, lat]) => [p.lon + (lon - p.lon) * extentScale, p.lat + (lat - p.lat) * extentScale]);
+          const smooth = smoothPolygon(scaled, 2);
+
+          empCtx.save();
+          empCtx.beginPath();
+          smooth.forEach(([lon, lat], i) => {
+            const [x, y] = project(lon, lat, rect);
+            if (i === 0) empCtx.moveTo(x, y); else empCtx.lineTo(x, y);
+          });
+          empCtx.closePath();
+          empCtx.fillStyle = p.color + (isSelected ? '99' : '6e');
+          empCtx.fill();
+
+          // Inner vignette along frontier
+          empCtx.save();
+          empCtx.clip();
+          empCtx.strokeStyle = p.color;
+          empCtx.lineWidth = Math.max(7, 10 * Math.sqrt(cam.zoom));
+          empCtx.globalAlpha = isSelected ? 0.65 : 0.45;
+          empCtx.stroke();
+          empCtx.restore();
+
+          empCtx.strokeStyle = isSelected ? '#ffffff' : p.color;
+          empCtx.lineWidth = (isSelected ? 2.5 : 1.7) * Math.sqrt(cam.zoom);
+          if (p.tier === 2) empCtx.setLineDash([5, 3]);
+          empCtx.lineJoin = 'round';
+          empCtx.stroke();
+          empCtx.restore();
+        }
+
+        // Clip all empire fills strictly to real 50m world + official India landmasses!
+        empCtx.save();
+        empCtx.globalCompositeOperation = 'destination-in';
+        empCtx.fillStyle = '#000';
+        for (const f of worldGeo.features) {
+          if (f.properties.name === 'Antarctica' || f.properties.name === 'India') continue;
+          drawGeoFeature(empCtx, f, rect);
+          empCtx.fill();
+        }
+        if (indiaGeo) {
+          for (const f of indiaGeo.features) {
+            drawGeoFeature(empCtx, f, rect);
+            empCtx.fill();
+          }
+        }
+        empCtx.restore();
+        ctx.drawImage(empCanvas, 0, 0, w, h);
+
+        // Draw crisp capital markers & empire labels on top
+        for (const p of active) {
+          const isSelected = p.id === selectedPolityId;
+          const [cx, cy] = project(p.lon, p.lat, rect);
+          ctx.save();
+          ctx.fillStyle = '#fff9eb';
+          ctx.beginPath(); ctx.arc(cx, cy, Math.max(2.4, 3.0 * Math.sqrt(cam.zoom)), 0, Math.PI * 2); ctx.fill();
+
+          const label = p.name.split(' (')[0];
+          ctx.font = `700 ${Math.min(15, Math.max(9.5, Math.round(10 * Math.sqrt(cam.zoom))))}px system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = 'rgba(5, 12, 22, 0.92)';
+          ctx.strokeText(label, cx, cy - 8);
+          ctx.fillStyle = isSelected ? '#ffffff' : '#ffefcc';
+          ctx.fillText(label, cx, cy - 8);
+          ctx.restore();
+        }
+      }
+
+      // 6. Animated Trade & Migration Routes
+      for (const r of data.routes) {
+        if (year >= r.start && year <= r.end) {
+          ctx.save();
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = Math.max(1.6, 2.0 * Math.sqrt(cam.zoom));
+          ctx.setLineDash([7, 5]);
+          ctx.lineDashOffset = -animPhase * 26;
+          ctx.beginPath();
+          r.points.forEach(([lon, lat], i) => {
+            const [x, y] = project(lon, lat, rect);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // 7. Battles
+      if (showBattles && data.battles) {
+        for (const b of data.battles) {
+          if (Math.abs(year - b.year) <= 150) {
+            const [bx, by] = project(b.lon, b.lat, rect);
+            ctx.save();
+            ctx.fillStyle = '#ff6b57'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.arc(bx, by, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.font = '700 9.5px system-ui, sans-serif'; ctx.textAlign = 'center';
+            ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(5,12,22,0.92)';
+            ctx.strokeText(`⚔ ${b.name} (${formatYear(b.year)})`, bx, by + 15);
+            ctx.fillStyle = '#ffb3a7';
+            ctx.fillText(`⚔ ${b.name} (${formatYear(b.year)})`, bx, by + 15);
+            ctx.restore();
+          }
+        }
+      }
+
+      // Frame border & Compass Rose
+      ctx.strokeStyle = 'rgba(232, 198, 124, 0.42)';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
+
+      // Update HUDs
+      document.getElementById('yearDisplay').textContent = formatYear(year);
+      const era = data.eras.find(e => year >= e.start && year <= e.end) || data.eras[0];
+      document.getElementById('eraDisplay').textContent = era.label;
+      document.getElementById('activeCount').textContent = `${active.length} active polities`;
+
+      let currentMilestone = data.milestones[0];
+      for (const m of data.milestones) { if (year >= m.year) currentMilestone = m; }
+      document.getElementById('milestoneTitle').textContent = `Ch. ${currentMilestone.chapter} — ${currentMilestone.title}`;
+      document.getElementById('milestoneDesc').textContent = currentMilestone.summary;
+
+      document.getElementById('rYear').textContent = formatYear(year);
+      document.getElementById('rEra').textContent = era.label;
+      document.getElementById('rMilestone').textContent = `Ch. ${currentMilestone.chapter} · ${currentMilestone.title}`;
+      document.getElementById('rBottomTitle').textContent = `${currentMilestone.title} — ${currentMilestone.summary}`;
+      document.getElementById('rActivePolities').textContent = `${active.length} active polities`;
+      document.getElementById('rProgressFill').style.width = `${(tNorm * 100).toFixed(2)}%`;
+
+      const list = document.getElementById('polityList');
+      list.innerHTML = active.length
+        ? active.map(p => `
+            <li class="polity-item" data-id="${p.id}">
+              <span class="dot" style="background:${p.color}"></span>
+              <span>${p.name}</span>
+              <span class="region-pill">${p.region}</span>
+            </li>`).join('')
+        : `<li class="polity-item" style="color:var(--muted)">Pre-urban era — migrations & early settlements</li>`;
+
+      list.querySelectorAll('.polity-item[data-id]').forEach(el => {
+        el.onclick = () => {
+          const p = data.polities.find(x => x.id === el.dataset.id);
+          if (p) inspectPolity(p, true);
+        };
+      });
+    }
+
+    function tick() {
+      animPhase += 0.016;
+      cam.zoom += (cam.targetZoom - cam.zoom) * 0.14;
+      cam.lon += (cam.targetLon - cam.lon) * 0.14;
+      cam.lat += (cam.targetLat - cam.lat) * 0.14;
+      if (playing) {
+        tNorm += 0.0008 * speedMult;
+        if (tNorm >= 1) { tNorm = 1; playing = false; playBtn.textContent = '▶ Play Timeline'; }
+        slider.value = Math.round(tNorm * 1000);
+      }
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    let dragging = false, moved = false, lastX = 0, lastY = 0;
+    viewport.addEventListener('mousedown', e => { if (e.target !== canvas) return; dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('mouseup', e => {
+      if (dragging && !moved && data) {
+        const rect = getMapRect(canvas.clientWidth, canvas.clientHeight);
+        const [lon, lat] = unproject(e.clientX, e.clientY - canvas.getBoundingClientRect().top, rect);
+        const year = normToYear(tNorm);
+        const hit = data.polities.find(p => year >= p.start && year <= p.end && p.polygon && pointInPoly(lon, lat, p.polygon));
+        if (hit) inspectPolity(hit, false);
+      }
+      dragging = false;
+    });
+    window.addEventListener('mousemove', e => {
+      const rect = getMapRect(canvas.clientWidth, canvas.clientHeight);
+      const my = e.clientY - canvas.getBoundingClientRect().top;
+      const [lon, lat] = unproject(e.clientX, my, rect);
+      document.getElementById('coordsReadout').textContent = `Lat ${lat.toFixed(1)}° · Lon ${lon.toFixed(1)}° · Zoom ${cam.zoom.toFixed(1)}×`;
+      if (dragging) {
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+        lastX = e.clientX; lastY = e.clientY;
+        cam.targetLon = Math.max(-180, Math.min(180, cam.targetLon - (dx / rect.w) * 360));
+        cam.targetLat = Math.max(-85, Math.min(85, cam.targetLat + (dy / rect.h) * 180));
+        cam.lon = cam.targetLon; cam.lat = cam.targetLat;
+        tooltip.style.display = 'none';
+        return;
+      }
+      if (data && e.target === canvas) {
+        const year = normToYear(tNorm);
+        const hit = data.polities.find(p => year >= p.start && year <= p.end && p.polygon && pointInPoly(lon, lat, p.polygon));
+        if (hit) {
+          tooltip.style.display = 'block';
+          tooltip.style.left = `${Math.min(canvas.clientWidth - 250, e.clientX + 14)}px`;
+          tooltip.style.top = `${Math.min(canvas.clientHeight - 70, my + 14)}px`;
+          document.getElementById('ttTitle').textContent = hit.name;
+          document.getElementById('ttSub').textContent = `${hit.capital} · ${formatYear(hit.start)} – ${formatYear(hit.end)}`;
+        } else {
+          tooltip.style.display = 'none';
+        }
+      }
+    });
+    viewport.addEventListener('wheel', e => {
+      if (e.target !== canvas) return;
+      e.preventDefault();
+      cam.targetZoom = Math.max(1.0, Math.min(16.0, cam.targetZoom * (e.deltaY < 0 ? 1.25 : 0.80)));
+    }, { passive: false });
+
+    document.getElementById('zoomIn').onclick = () => cam.targetZoom = Math.min(16.0, cam.targetZoom * 1.45);
+    document.getElementById('zoomOut').onclick = () => cam.targetZoom = Math.max(1.0, cam.targetZoom / 1.45);
+    document.getElementById('zoomReset').onclick = () => { cam.targetZoom = 1.0; cam.targetLon = 0; cam.targetLat = 0; };
+
+    const regionPresets = {
+      world: { lon: 0, lat: 0, zoom: 1.0 }, mena: { lon: 44, lat: 31, zoom: 4.5 },
+      med: { lon: 18, lat: 39, zoom: 4.8 }, southasia: { lon: 79, lat: 22, zoom: 4.2 },
+      eastasia: { lon: 112, lat: 33, zoom: 3.8 }, africa: { lon: 20, lat: 2, zoom: 2.5 }, americas: { lon: -85, lat: 12, zoom: 2.3 }
+    };
+    document.querySelectorAll('.region-bar button').forEach(btn => {
+      btn.onclick = () => { const p = regionPresets[btn.dataset.region]; cam.targetLon = p.lon; cam.targetLat = p.lat; cam.targetZoom = p.zoom; };
+    });
+
+    document.getElementById('toggleRivers').onclick = e => { showRivers = !showRivers; e.target.classList.toggle('active', showRivers); };
+    document.getElementById('toggleLandmarks').onclick = e => { showLandmarks = !showLandmarks; e.target.classList.toggle('active', showLandmarks); };
+    document.getElementById('toggleBattles').onclick = e => { showBattles = !showBattles; e.target.classList.toggle('active', showBattles); };
+    document.getElementById('togglePanel').onclick = e => {
+      const hidden = document.getElementById('snapshotPanel').classList.toggle('hidden');
+      e.target.classList.toggle('active', !hidden);
+    };
+
+    playBtn.onclick = () => { if (tNorm >= 1) tNorm = 0; playing = !playing; playBtn.textContent = playing ? '⏸ Pause' : '▶ Play Timeline'; };
+    speedBtn.onclick = () => { speedMult = speedMult === 1 ? 2 : speedMult === 2 ? 4 : 1; speedBtn.textContent = `${speedMult}×`; };
+    resetBtn.onclick = () => { playing = false; playBtn.textContent = '▶ Play Timeline'; tNorm = 0; slider.value = 0; };
+    slider.oninput = () => { tNorm = Number(slider.value) / 1000; };
+
+    window.atlasReady = () => Boolean(data && worldGeo && indiaGeo);
+    window.setTimeline = (t, phase = 0) => {
+      tNorm = Math.max(0, Math.min(1, t)); animPhase = phase;
+      cam.zoom = cam.targetZoom = 1.0; cam.lon = cam.targetLon = 0; cam.lat = cam.targetLat = 0;
+      render();
+    };
+    window.addEventListener('resize', resize);
+
+    Promise.all([
+      fetch('./data/world-history-timeline.json').then(r => r.json()),
+      fetch('./data/world-countries.geojson').then(r => r.json()),
+      fetch('./data/india-official.geojson').then(r => r.json())
+    ]).then(([json, geo, ind]) => {
+      data = json;
+      geo.features.forEach(f => { f._center = getFeatureCenter(f); });
+      worldGeo = geo;
+      indiaGeo = ind;
+      const bar = document.getElementById('milestonesBar');
+      data.milestones.forEach(m => {
+        const btn = document.createElement('button');
+        btn.textContent = `${formatYear(m.year)} · ${m.title}`;
+        btn.onclick = () => { tNorm = yearToNorm(m.year); slider.value = Math.round(tNorm * 1000); };
+        bar.appendChild(btn);
+      });
+      resize();
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
