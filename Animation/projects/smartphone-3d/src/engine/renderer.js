@@ -221,6 +221,18 @@ export class DocRenderer {
     this.composer.render();
   }
 
+  setResolution(width, height) {
+    this.canvas.width = width;
+    this.canvas.height = height;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setSize(width, height, false);
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    this.composer.setSize(width, height);
+    this.bloom.setSize(width, height);
+    this.grade.uniforms.uResolution.value.set(width, height);
+  }
+
   setFade(v) {
     this.fade = v;
     this.grade.uniforms.uFade.value = v;

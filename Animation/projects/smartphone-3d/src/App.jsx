@@ -7,6 +7,7 @@ import {usePlayer} from './hooks/usePlayer.js';
 import chaptersData from '../data/chapters.json';
 
 const PREFS_KEY = 'smartphone-3d/prefs';
+const QUALITY = {'540p': [960, 540], '720p': [1280, 720], '1080p': [1920, 1080]};
 
 function fmt(n, tenths = false) {
   if (!Number.isFinite(n)) return '0:00';
@@ -24,6 +25,7 @@ function loadPrefs() {
       captions: typeof raw.captions === 'boolean' ? raw.captions : true,
       music: typeof raw.music === 'number' ? raw.music : 0.55,
       master: typeof raw.master === 'number' ? raw.master : 1,
+      quality: QUALITY[raw.quality] ? raw.quality : '1080p',
     };
   } catch {
     return {captions: true, music: 0.55, master: 1};
@@ -53,6 +55,7 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [fullscreen, setFullscreen] = useState(false);
   const [chrome, setChrome] = useState(true);
+  const [quality, setQuality] = useState(prefsRef.current.quality);
   const [fatalError, setFatalError] = useState('');
   const insetRef = useRef(150);
   const scrubbingRef = useRef(false);
@@ -166,6 +169,13 @@ export default function App() {
     };
   }, []);
 
+  // --- render resolution -------------------------------------------------
+  useEffect(() => {
+    const [width, height] = QUALITY[quality] || QUALITY['1080p'];
+    rendererRef.current?.setResolution(width, height);
+    overlayRef.current?.setResolution(width, height);
+  }, [quality]);
+
   // --- audio levels ------------------------------------------------------
   useEffect(() => {
     audioEngineRef.current?.setLevels({
@@ -183,9 +193,10 @@ export default function App() {
         captions,
         music: volumes.music,
         master: volumes.master,
+        quality,
       }));
     } catch {}
-  }, [captions, volumes.music, volumes.master]);
+  }, [captions, volumes.music, volumes.master, quality]);
 
   // --- keyboard ----------------------------------------------------------
   const toggleFullscreen = useCallback(() => {
@@ -279,6 +290,11 @@ export default function App() {
           <span className={`rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] ring-1 ${player.status === 'playing' ? 'bg-emerald-300/15 text-emerald-100 ring-emerald-300/30' : player.status === 'error' ? 'bg-rose-300/15 text-rose-100 ring-rose-300/30' : 'bg-white/8 text-white/70 ring-white/15'}`}>
             {statusLabel}
           </span>
+          <div className="flex items-center gap-1 rounded-full border border-white/15 bg-ink/55 px-1.5 py-1 text-[10px] backdrop-blur">
+            {Object.keys(QUALITY).map(q => (
+              <button key={q} onClick={() => setQuality(q)} className={`rounded-full px-2 py-0.5 ${quality === q ? 'bg-white/18 text-white' : 'text-white/50 hover:text-white/85'}`}>{q}</button>
+            ))}
+          </div>
           <button onClick={() => { setChaptersOpen(v => !v); setBoardOpen(false); }} className="rounded-full border border-white/15 bg-ink/55 px-3 py-1.5 text-xs backdrop-blur">Chapters</button>
           <button onClick={() => { setBoardOpen(v => !v); setChaptersOpen(false); }} className="rounded-full border border-white/15 bg-ink/55 px-3 py-1.5 text-xs backdrop-blur">Shot board</button>
           <button onClick={() => setCaptions(v => !v)} className="rounded-full border border-white/15 bg-ink/55 px-3 py-1.5 text-xs backdrop-blur">Captions {captions ? 'on' : 'off'}</button>
@@ -313,6 +329,10 @@ export default function App() {
         </div>
         <button onClick={() => player.seek(0)} className="rounded-full border border-white/15 bg-white/6 px-3 py-1.5 text-[11px] text-white/80 hover:bg-white/12">⟲ Restart</button>
         <button onClick={() => { const next = chapters[chapterIndex + 1]; if (next) player.seek(Math.max(next.gapStart, next.t0) + 0.01); }} className="rounded-full border border-white/15 bg-white/6 px-3 py-1.5 text-[11px] text-white/80 hover:bg-white/12">Next chapter</button>
+        <label className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-white/55">
+          Master
+          <input type="range" min="0" max="1.5" step="0.01" value={volumes.master} onChange={e => setVolumes(v => ({...v, master: parseFloat(e.target.value)}))} className="w-16 accent-sky-300" />
+        </label>
         <label className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-white/55">
           VO
           <input type="range" min="0" max="1.5" step="0.01" value={volumes.vo} onChange={e => setVolumes(v => ({...v, vo: parseFloat(e.target.value)}))} className="w-24 accent-sky-300" />

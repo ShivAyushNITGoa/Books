@@ -25,6 +25,14 @@ export class Overlay {
     this.scale = this.w / W;
   }
 
+  setResolution(width, height) {
+    this.canvas.width = width;
+    this.canvas.height = height;
+    this.w = width;
+    this.h = height;
+    this.scale = width / W;
+  }
+
   draw(t, showCaptions = true, captionInset = 96) {
     const ctx = this.ctx;
     const ch = chapterAt(t);

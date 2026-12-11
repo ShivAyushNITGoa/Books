@@ -19,6 +19,9 @@ npm run test:player # transport regression test (no browser required)
 Playback starts on tap (browser autoplay policy). The Render button stays locked
 until the user explicitly asks to render; nothing is exported by default.
 
+Quality presets (540p / 720p / 1080p) set the render and caption backing size; the
+composition is unchanged, only the raster scale.
+
 Controls: Space play/pause · ← → seek 1 s (Shift 5 s) · J/L ±10 s · Home/End ·
 M mute · C captions · F fullscreen · 1–9 jump to a chapter. Scrubbing previews
 frames live and commits the seek in one step; volume and caption preference are
