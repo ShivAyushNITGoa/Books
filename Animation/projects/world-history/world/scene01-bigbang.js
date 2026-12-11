@@ -324,11 +324,15 @@ export function createScene01BigBang() {
     sparkMat.uniforms.uTime.value = t;
     sunMat.uniforms.uTime.value = t;
 
-    // Beat 1: Singularity spark (0.00 -> 0.28)
-    const b1 = 1 - smoothstep(0.18, 0.30, progress);
-    singularityGroup.visible = b1 > 0.01;
-    const sparkScale = 0.55 + Math.sin(t * 7.5) * 0.14 + smoothstep(0.0, 0.22, progress) * 1.15;
-    singularityGroup.scale.setScalar(sparkScale * Math.max(0.01, b1));
+    // Opening (0.00–0.08): Pitch-black void ("Before there were empires, borders, or even a single grain of sand...")
+    // Ignition (0.08–0.28): "...there was a hot, dense spark 13.8 billion years ago."
+    const ignite = smoothstep(0.08, 0.14, progress);
+    const b1FadeOut = 1 - smoothstep(0.20, 0.30, progress);
+    const b1 = ignite * b1FadeOut;
+    singularityGroup.visible = b1 > 0.005;
+    const sparkScale = (0.05 + ignite * 1.1 + Math.sin(t * 9.0) * 0.12) * Math.max(0.01, b1FadeOut);
+    singularityGroup.scale.setScalar(sparkScale);
+    sparkGlow.material.opacity = b1 * 0.95;
 
     // Beat 2: Cosmic Inflation & 6,000-particle Primordial Plasma (0.16 -> 0.72)
     const b2 = smoothstep(0.16, 0.28, progress) * (1 - smoothstep(0.64, 0.78, progress));

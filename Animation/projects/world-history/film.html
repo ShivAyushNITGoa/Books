@@ -818,6 +818,10 @@
 
       if (s.mode === '3D') {
         stars.rotation.y = t * 0.015;
+        // True pitch-black cosmic void in Scene 01 opening until "a hot, dense spark..." ignites
+        starMat.opacity = (current3DType === 'bigbang')
+          ? Math.max(0, Math.min(0.85, (prog - 0.14) * 5.0))
+          : 0.85;
         const stageMeta = STAGES_META[currentIdx];
         const shotName = updateCinemaCamera(camera3, stageMeta, prog, 0.045);
         if (shotName) modePillEl.textContent = `${s.badge} · ${shotName}`;
