@@ -106,7 +106,7 @@ export default function App() {
   }, [player.status]);
 
   useEffect(() => {
-    insetRef.current = chrome ? 214 : 96;
+    insetRef.current = chrome ? 214 : 176;
   }, [chrome]);
 
   const metaAt = useCallback((t) => {
