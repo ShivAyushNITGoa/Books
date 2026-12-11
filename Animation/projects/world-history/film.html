@@ -282,6 +282,10 @@
 
   <script type="module">
     import * as THREE from './vendor/three.module.js';
+    import { updateCinemaCamera } from './direction/camera.js';
+
+    let STAGES_META = [];
+    fetch('./direction/stages.json').then(r => r.json()).then(d => { STAGES_META = d; }).catch(() => {});
 
     const SCENES = [
       { id: 1, title: 'The Big Bang & Formation of Earth', mode: '3D', badge: '3D Universe', visual: 'bigbang',
@@ -836,12 +840,16 @@
 
       if (s.mode === '3D') {
         stars.rotation.y = t * 0.015;
-        // Multi-shot 3D camera choreography: Establishing (0-35%) -> Close-Up (35-70%) -> Pullback (70-100%)
-        const targetZ = prog < 0.35 ? 9.5 : prog < 0.70 ? 6.2 : 11.2;
-        const targetY = prog < 0.35 ? 1.8 : prog < 0.70 ? 0.6 : 2.6;
-        camera3.position.z += (targetZ - camera3.position.z) * 0.03;
-        camera3.position.y += (targetY - camera3.position.y) * 0.03;
-        camera3.lookAt(0, 0, 0);
+        const stageMeta = STAGES_META[currentIdx];
+        const shotName = updateCinemaCamera(camera3, stageMeta, prog, 0.045);
+        if (shotName) modePillEl.textContent = `${s.badge} · ${shotName}`;
+        else {
+          const targetZ = prog < 0.35 ? 9.5 : prog < 0.70 ? 6.2 : 11.2;
+          const targetY = prog < 0.35 ? 1.8 : prog < 0.70 ? 0.6 : 2.6;
+          camera3.position.z += (targetZ - camera3.position.z) * 0.03;
+          camera3.position.y += (targetY - camera3.position.y) * 0.03;
+          camera3.lookAt(0, 0, 0);
+        }
 
         if (current3DType === 'bigbang') {
           activeGroup.rotation.y = t * 0.35;

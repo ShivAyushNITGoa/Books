@@ -1,0 +1,23 @@
+{
+  "slug": "world-history",
+  "title": "The Entire History of the World — From the Beginning to December 2026",
+  "architecture": "carrington-studio-v1",
+  "resolution": { "width": 1920, "height": 1080 },
+  "fps": 24,
+  "audio": {
+    "voiceId": "voice-01",
+    "parts": 20,
+    "pattern": "./audio/vo-{nn}.mp3"
+  },
+  "atlas": {
+    "countriesGeoJson": "./data/world-countries.geojson",
+    "indiaGeoJson": "./data/india-official.geojson",
+    "timelineJson": "./data/world-history-timeline.json",
+    "politiesCount": 100
+  },
+  "entry": {
+    "film": "./film.html",
+    "atlas": "./index.html",
+    "renderer": "./render.mjs"
+  }
+}
