@@ -422,7 +422,7 @@ export function buildMacro(): World {
   scene.fog = null;
 
   // a dark gallery floor, wet enough to catch a reflection of each plinth
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x0a1016, roughness: 0.22, metalness: 0.55 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x0a0f14, roughness: 0.34, metalness: 0.4 }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
@@ -443,7 +443,7 @@ export function buildMacro(): World {
     body.position.y = PLINTH / 2;
     body.castShadow = body.receiveShadow = true;
     g.add(body);
-    const lip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), MAT.ironPainted(0x232a30));
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), MAT.ironPainted(0x2b3238));
     lip.position.y = PLINTH + 0.02;
     g.add(lip);
     g.position.set(x, 0, z);
@@ -503,26 +503,36 @@ export function buildMacro(): World {
   /* ---- 2. the point-contact transistor (x = -1.5) ---- */
   const trX = -1.5, trZ = -2.0;
   plinth(trX, trZ, 1.3, 1.1);
-  const tr = makePointContactTransistor(22);
+  // dark velvet backdrop behind each object so it silhouettes against the light
+  const trBack = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshStandardMaterial({ color: 0x080b0e, roughness: 1 }));
+  trBack.position.set(trX, PLINTH + 0.85, trZ - 0.75);
+  scene.add(trBack);
+  const tr = makePointContactTransistor(13);
   tr.position.set(trX, PLINTH + 0.03, trZ);
   tr.rotation.y = 0.5;
   scene.add(tr);
-  keyLight(trX + 1.2, 2.4, trZ + 2.4, [trX, PLINTH + 0.2, trZ], 0xfff4e6, 42, 0.45);
-  rimLight(trX - 1.4, 1.8, trZ - 1.2, [trX, PLINTH + 0.2, trZ], 0x7fd8ff, 22);
+  keyLight(trX + 1.0, 2.6, trZ + 2.2, [trX, PLINTH + 0.45, trZ], 0xfff2da, 9, 0.34);
+  rimLight(trX - 1.5, 2.1, trZ - 1.3, [trX, PLINTH + 0.5, trZ], 0xa8d8ff, 8);
 
   /* ---- 3. the integrated circuit (x = 1.5) ---- */
   const icX = 1.5, icZ = -2.0;
   plinth(icX, icZ, 1.3, 1.1);
+  const icBack = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshStandardMaterial({ color: 0x080b0e, roughness: 1 }));
+  icBack.position.set(icX, PLINTH + 0.85, icZ - 0.75);
+  scene.add(icBack);
   const ic = makeICDie(85);
   ic.position.set(icX, PLINTH + 0.03, icZ);
   ic.rotation.y = -0.35;
   scene.add(ic);
-  keyLight(icX - 1.1, 2.5, icZ + 2.6, [icX, PLINTH + 0.1, icZ], 0xfff6ea, 44, 0.42);
+  keyLight(icX - 1.1, 2.5, icZ + 2.6, [icX, PLINTH + 0.1, icZ], 0xfff6ea, 16, 0.4);
   rimLight(icX + 1.5, 1.9, icZ - 1.3, [icX, PLINTH + 0.1, icZ], 0x8fe0ff, 24);
 
   /* ---- 4. the microprocessor package (x = 4.6) ---- */
   const cpuX = 4.6, cpuZ = -2.0;
   plinth(cpuX, cpuZ, 1.3, 1.1);
+  const cpuBack = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshStandardMaterial({ color: 0x080b0e, roughness: 1 }));
+  cpuBack.position.set(cpuX, PLINTH + 0.85, cpuZ - 0.75);
+  scene.add(cpuBack);
   const cpu = new THREE.Group();
   const cpuBody = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.012, 0.09), MAT.silicon());
   cpuBody.position.y = 0.006;
@@ -548,7 +558,7 @@ export function buildMacro(): World {
   cpu.position.set(cpuX, PLINTH + 0.03, cpuZ);
   cpu.rotation.y = -0.4;
   scene.add(cpu);
-  keyLight(cpuX + 0.9, 2.4, cpuZ + 2.6, [cpuX, PLINTH + 0.06, cpuZ], 0xfff4e6, 40, 0.4);
+  keyLight(cpuX + 0.9, 2.4, cpuZ + 2.6, [cpuX, PLINTH + 0.06, cpuZ], 0xfff4e6, 16, 0.38);
   rimLight(cpuX - 1.2, 1.7, cpuZ - 1.2, [cpuX, PLINTH + 0.06, cpuZ], 0x9fe4ff, 22);
 
   /* ---- 5. the wafer, on a tilt stand in front of the row ---- */

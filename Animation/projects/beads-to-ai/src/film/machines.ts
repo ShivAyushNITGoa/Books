@@ -931,27 +931,64 @@ export function makeTube(scale = 1, crystal = false) {
   };
 }
 
-/** a point-contact transistor: the historic device, with the gap visible */
+/**
+ * The point-contact transistor as a display model, built at real dimensions
+ * (≈ 3 cm tall) and multiplied by `scale`, so the same prop can sit on a
+ * benchtop or be blown up to fill a macro frame. Black moulded body, a slab of
+ * germanium, two gold-foil strips, a plastic wedge and two cat-whiskers.
+ */
 export function makePointContactTransistor(scale = 1) {
   const g = new THREE.Group();
-  const block = new THREE.Mesh(new THREE.BoxGeometry(0.05 * scale, 0.03 * scale, 0.012 * scale), MAT.silicon());
-  block.position.y = 0.02 * scale;
-  g.add(block);
-  const wedge = new THREE.Mesh(new THREE.ConeGeometry(0.022 * scale, 0.04 * scale, 3), MAT.plastic(0x2a2a2e, 0.4));
-  wedge.position.y = 0.06 * scale;
-  wedge.rotation.x = Math.PI;
-  g.add(wedge);
-  const cantilever = new THREE.Mesh(new THREE.BoxGeometry(0.004 * scale, 0.005 * scale, 0.05 * scale), MAT.brass());
-  cantilever.position.set(0, 0.038 * scale, 0);
-  g.add(cantilever);
+  const plastic = new THREE.MeshStandardMaterial({ color: 0x191a1e, roughness: 0.72, metalness: 0.0, envMapIntensity: 0.35 });
+  const foilM = new THREE.MeshStandardMaterial({ color: 0xd8a94a, roughness: 0.34, metalness: 0.9, envMapIntensity: 0.7 });
+  const S = (n: number) => n * scale;
+
+  // the moulded body: a bevelled block, wider at the base
+  const bodyGeo = new THREE.CylinderGeometry(S(0.011), S(0.014), S(0.024), 4, 1, false);
+  const body = new THREE.Mesh(bodyGeo, plastic);
+  body.position.y = S(0.012);
+  body.rotation.y = Math.PI / 4;
+  body.castShadow = body.receiveShadow = true;
+  g.add(body);
+  // a stepped cap
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(S(0.0125), S(0.0125), S(0.0035), 24), plastic);
+  cap.position.y = S(0.0257);
+  g.add(cap);
+  // germanium slab
+  const germ = new THREE.Mesh(new THREE.BoxGeometry(S(0.016), S(0.0022), S(0.009)), new THREE.MeshStandardMaterial({ color: 0x6b6f78, roughness: 0.42, metalness: 0.55, envMapIntensity: 0.6 }));
+  germ.position.y = S(0.0286);
+  g.add(germ);
+  // two gold foils, laid over the germanium and folded down the sides
   for (const sx of [-1, 1]) {
-    const contact = new THREE.Mesh(new THREE.ConeGeometry(0.0015 * scale, 0.006 * scale, 6), MAT.brass());
-    contact.position.set(sx * 0.004 * scale, 0.034 * scale, 0.012 * scale);
-    contact.rotation.x = Math.PI;
-    g.add(contact);
-    const lead = new THREE.Mesh(new THREE.CylinderGeometry(0.0012 * scale, 0.0012 * scale, 0.03 * scale, 6), MAT.copper());
-    lead.rotation.z = Math.PI / 2.4;
-    lead.position.set(sx * 0.03 * scale, 0.018 * scale, 0);
+    const foil = new THREE.Mesh(new THREE.BoxGeometry(S(0.0045), S(0.0009), S(0.0095)), foilM);
+    foil.position.set(sx * S(0.0056), S(0.0299), 0);
+    g.add(foil);
+    const skirt = new THREE.Mesh(new THREE.BoxGeometry(S(0.0006), S(0.0055), S(0.0095)), foilM);
+    skirt.position.set(sx * S(0.0082), S(0.0272), 0);
+    g.add(skirt);
+  }
+  // plastic wedge pressing the whiskers down
+  const press = new THREE.Mesh(new THREE.CylinderGeometry(S(0.0016), S(0.0052), S(0.0085), 4), MAT.plastic(0x24242a, 0.35));
+  press.position.y = S(0.0345);
+  press.rotation.y = Math.PI / 4;
+  g.add(press);
+  // the two cat-whiskers, a hair apart on the foil
+  for (const sx of [-1, 1]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(S(0.00022), S(0.00011), S(0.0092), 6), MAT.brass());
+    w.position.set(sx * S(0.0017), S(0.0343), 0);
+    w.rotation.z = sx * 0.16;
+    g.add(w);
+  }
+  // leads out of the body to a base plate
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(S(0.019), S(0.019), S(0.0022), 28), MAT.ironPainted(0x20262a));
+  base.position.y = S(0.0011);
+  base.receiveShadow = true;
+  g.add(base);
+  for (const [sx, sz] of [[-1, 0], [1, 0], [0, -1]] as const) {
+    const lead = new THREE.Mesh(new THREE.CylinderGeometry(S(0.0007), S(0.0007), S(0.016), 6), MAT.copper());
+    lead.position.set(sx * S(0.016), S(0.0055), sz * S(0.016));
+    lead.rotation.z = -sx * Math.PI / 2.6;
+    lead.rotation.x = sz * Math.PI / 2.6;
     g.add(lead);
   }
   return g;
