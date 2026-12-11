@@ -36,7 +36,7 @@ export const POI_NET: Record<string, POI> = {
   laptop: { c: [NX.devices, 0.9, 0.2], r: 2.0, az: 0.2, hgt: 0.4, fov: 30 },
   phone: { c: [NX.devices + 4, 1.4, 0], r: 2.9, az: 0.2, hgt: 0.2, fov: 32 },
   phoneMacro: { c: [NX.devices + 4, 1.4, 0], r: 1.4, az: 0.1, hgt: 0.1, fov: 28 },
-  phoneCards: { c: [NX.devices + 4, 1.6, 0], r: 6.0, az: 0.5, hgt: 0.5, fov: 36 },
+  phoneCards: { c: [NX.devices + 4, 1.45, 0], r: 5.8, az: 0.05, hgt: 0.35, fov: 36 },
 };
 const CITIES: [number, number][] = [[34, -118], [37.4, -122], [40.7, -74], [51.5, -0.1], [46.2, 6.1], [48.8, 2.3], [52.5, 13.4], [55.7, 37.6], [28.6, 77.2], [19, 72.8], [35.7, 139.7], [1.3, 103.8], [-33.9, 151.2], [-23.5, -46.6], [-34.6, -58.4], [30, 31.2], [-26, 28], [6.5, 3.4], [39.9, 116.4], [31.2, 121.5], [37.5, 127], [25.2, 55.3], [43.6, -79.4], [19.4, -99.1], [59.3, 18], [-1.3, 36.8], [41, 29], [22.3, 114.2]];
 const ll = (lat: number, lon: number, R: number) => { const la = (lat * Math.PI) / 180, lo = (lon * Math.PI) / 180; return new THREE.Vector3(Math.cos(la) * Math.sin(lo) * R, Math.sin(la) * R, Math.cos(la) * Math.cos(lo) * R); };
@@ -90,7 +90,7 @@ export function buildNet(): World {
     arcLines.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x3aa8ff, transparent: true, opacity: 0.55 })));
   }
   const PN = 120, pk = new Float32Array(PN * 3), pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pk, 3));
-  const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xbff8ff, size: 0.06, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false })); pts.frustumCulled = false; inet.add(pts);
+  const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xbff8ff, size: 0.06, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, map: (glowSprite(0xffffff, 1).material as THREE.SpriteMaterial).map, alphaTest: 0.01 })); pts.frustumCulled = false; inet.add(pts);
   const web = new THREE.Group(); globe.add(web);
   const pageTex = [0, 1, 2, 3].map((k) => drawTex(256, 320, (c, w, h) => { c.fillStyle = "#f4efe0"; c.fillRect(0, 0, w, h); c.fillStyle = "#1a1a24"; c.font = "bold 24px Georgia"; c.fillText(["World Wide Web", "News", "Library", "Weather"][k], 16, 40); c.fillStyle = "#c8c0a8"; for (let i = 0; i < 8; i++) c.fillRect(16, 64 + i * 24, 220 - ((i * 37 + k * 11) % 70), 8); c.fillStyle = "#1a4ad0"; c.font = "18px Georgia"; c.fillText("link ▸  www." + ["info", "cern", "nasa", "news"][k], 16, 290); c.fillStyle = "#1a4ad0"; c.fillRect(16, 296, 150, 2); }));
   const cards: { m: THREE.Mesh; a: number; r: number; y: number }[] = [];
@@ -239,7 +239,7 @@ export function buildDeep(): World {
   const fishM: THREE.Matrix4[] = []; for (let i = 0; i < 70; i++) fishM.push(mx(0, 0, 0));
   const fish = instanced(new THREE.ConeGeometry(0.06, 0.28, 6).rotateX(Math.PI / 2), mat(0xcfe0e8, { metalness: 0.7, roughness: 0.3 }), fishM); scene.add(fish);
   const bub = new Float32Array(120 * 3), bg = new THREE.BufferGeometry(); bg.setAttribute("position", new THREE.BufferAttribute(bub, 3));
-  const bubbles = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xcfffff, size: 0.04, transparent: true, opacity: 0.5, depthWrite: false })); bubbles.frustumCulled = false; scene.add(bubbles);
+  const bubbles = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xcfffff, size: 0.04, transparent: true, opacity: 0.5, depthWrite: false, map: (glowSprite(0xffffff, 1).material as THREE.SpriteMaterial).map, alphaTest: 0.01 })); bubbles.frustumCulled = false; scene.add(bubbles);
   // kelp strands rising from the rocks
   for (let i = 0; i < 7; i++) { const k = cyl(scene, 0.012, 0.045, 1.3 + (i % 3) * 0.35, mat(0x2a6a42, { roughness: 0.8 }), -4.5 + i * 1.4, -1.85 + (i % 3) * 0.17, -11 - (i % 2) * 2.5, 7); k.rotation.z = (i % 3 - 1) * 0.09; }
   const shafts = makeShaft(14, 1.2, 3.2, 0x9ae8ff, 0.14); shafts.position.set(2, 8, -6); shafts.rotation.set(0.2, 0.5, 0.25); scene.add(shafts);
@@ -266,6 +266,8 @@ POI_RECAP.hall = { c: [0, 2.0, -60], r: 26, az: 0.12, hgt: 4, fov: 44 };
 POI_RECAP.end = { c: [0, 1.8, -10 * RZ - 8], r: 12, az: 0.0, hgt: 0.2, fov: 40 };
 // the transistor + chip pair is a wide two-object exhibit: give it more room
 POI_RECAP.s6 = { ...POI_RECAP.s6, r: 5.4 };
+// the opening push-in was close enough to clip the "ANCIENT COUNTING" plate: give it room
+POI_RECAP.s0 = { ...POI_RECAP.s0, r: 5.2, az: 0.3, hgt: 0.8 };
 export function buildRecap(): World {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x05070b); scene.environment = ENV.room!; scene.environmentIntensity = 0.55; scene.fog = new THREE.Fog(0x05070b, 12, 130);

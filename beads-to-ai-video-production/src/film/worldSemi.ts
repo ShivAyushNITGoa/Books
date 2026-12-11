@@ -18,7 +18,7 @@ export const POI_SEMI: Record<string, POI> = {
   trMacro: { c: [SX.transistor, 0.62, 0.0], r: 1.15, az: 0.3, hgt: 0.35, fov: 28 },
   trScopes: { c: [SX.transistor + 1.5, 1.0, -0.5], r: 2.0, az: -0.3, hgt: 0.2, fov: 32 },
   compare: { c: [SX.compare, 0.7, 0], r: 3.0, az: 0.2, hgt: 0.5, fov: 34 },
-  compareLow: { c: [SX.compare, 0.5, 0], r: 2.4, az: -0.25, hgt: 0.1, fov: 34 },
+  compareLow: { c: [SX.compare, 0.85, 0], r: 3.0, az: -0.25, hgt: 0.3, fov: 34 },
   ic: { c: [SX.ic, 0.8, 0], r: 2.6, az: 0.3, hgt: 0.6, fov: 32 },
   icChip: { c: [SX.ic, 0.62, 0.2], r: 1.0, az: 0.25, hgt: 0.35, fov: 28 },
   kilby: { c: [SX.ic + 1.8, 0.25, 0], r: 0.9, az: 0.3, hgt: 0.3, fov: 28 },
@@ -46,7 +46,7 @@ export function buildSemi(): World {
     const s = new THREE.SpotLight(color, inten * 0.12, 24, 0.7, 0.8, 2); s.position.set(x + 1.2, 4.0, 3.0); s.target.position.set(x, 0.6, 0); s.castShadow = true; s.shadow.mapSize.set(1024, 1024); scene.add(s, s.target);
     const r = new THREE.PointLight(0x4a7ad0, 4, 6, 2); r.position.set(x - 1.5, 1.2, -1.5); scene.add(r);
   };
-  [SX.tubes, SX.transistor, SX.compare, SX.ic, SX.wafer, SX.cpu].forEach((x, i) => softbox(x, i === 4 ? 0xffe0b0 : 0xfff0e0, i === 4 ? 150 : 380));
+  [SX.tubes, SX.transistor, SX.compare, SX.ic, SX.wafer, SX.cpu].forEach((x, i) => softbox(x, i === 4 ? 0xffe0b0 : 0xfff0e0, i === 4 ? 150 : i === 5 ? 200 : 380));
   const pedestal = (x: number, w = 2.2) => { cyl(scene, w / 2, w / 2 + 0.05, 0.12, mat(0x1a1f28, { metalness: 0.8, roughness: 0.25 }), x, 0.06, 0, 48); };
   [SX.tubes, SX.transistor, SX.compare, SX.ic, SX.wafer, SX.cpu].forEach((x) => pedestal(x));
   /* tubes: wall + hero + electron stream */
@@ -60,7 +60,7 @@ export function buildSemi(): World {
   const hero = makeVacuumTube(); hero.group.scale.setScalar(9); hero.group.position.set(SX.tubes, 0.12, 0); scene.add(hero.group);
   const elN = 160, elPos = new Float32Array(elN * 3);
   const elGeo = new THREE.BufferGeometry(); elGeo.setAttribute("position", new THREE.BufferAttribute(elPos, 3));
-  const els = new THREE.Points(elGeo, new THREE.PointsMaterial({ color: 0x8ad0ff, size: 0.03, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })); els.frustumCulled = false; scene.add(els);
+  const els = new THREE.Points(elGeo, new THREE.PointsMaterial({ color: 0x8ad0ff, size: 0.03, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, map: (glowSprite(0xffffff, 1).material as THREE.SpriteMaterial).map, alphaTest: 0.01 })); els.frustumCulled = false; scene.add(els);
   const tubeLabel = labelPlane(["VACUUM TUBE", "hot filament · grid · plate"], 1.5, 0.3, { bg: "#0b1c2c", fg: "#ffd0a0", px: 40, emissive: true }); tubeLabel.position.set(SX.tubes + 1.5, 1.5, 0.5); scene.add(tubeLabel);
   /* transistor: giant point-contact device */
   const tr = new THREE.Group(); tr.position.set(SX.transistor, 0.12, 0); scene.add(tr);
@@ -76,7 +76,7 @@ export function buildSemi(): World {
   box(tr, 0.04, 0.3, 0.02, clipM, 0, 0.45, -0.15);
   const eN = 120, ePos = new Float32Array(eN * 3);
   const eGeo = new THREE.BufferGeometry(); eGeo.setAttribute("position", new THREE.BufferAttribute(ePos, 3));
-  const ePts = new THREE.Points(eGeo, new THREE.PointsMaterial({ color: 0x7cf0ff, size: 0.018, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })); ePts.frustumCulled = false; tr.add(ePts);
+  const ePts = new THREE.Points(eGeo, new THREE.PointsMaterial({ color: 0x7cf0ff, size: 0.018, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, map: (glowSprite(0xffffff, 1).material as THREE.SpriteMaterial).map, alphaTest: 0.01 })); ePts.frustumCulled = false; tr.add(ePts);
   const scopeIn = new Screen(256, 160), scopeOut = new Screen(256, 160);
   [[scopeIn, -0.4, "INPUT (weak)"], [scopeOut, 0.5, "OUTPUT (amplified)"]].forEach(([sc, x, label]) => {
     const g = new THREE.Group(); g.position.set(SX.transistor + 1.7 + (x as number), 1.2 + ((x as number) > 0 ? 0.0 : -0.25), -0.5); scene.add(g);
@@ -91,7 +91,7 @@ export function buildSemi(): World {
   const tc = makeTransistorCan(); tc.scale.setScalar(55); tc.position.set(0.0, 0.14, 0); cmp.add(tc);
   const ch = makeChip(0.04, 0.012, 7); ch.scale.setScalar(16); ch.position.set(0.9, 0.08, 0); cmp.add(ch);
   const ruler = labelPlane(["0 ─────── 5 ─────── 10 cm"], 3.2, 0.12, { bg: "#c9a468", px: 34 }); ruler.rotation.x = -Math.PI / 2; ruler.position.set(0, 0.002, 0.7); cmp.add(ruler);
-  ["VACUUM TUBE", "TRANSISTOR", "INTEGRATED CIRCUIT"].forEach((s, i) => { const l = labelPlane(s, 0.9, 0.12, { bg: "#0b1c2c", fg: "#ffe0a8", px: 36, emissive: true }); l.position.set(-1.0 + i * 1.0, 1.7 - i * 0.25, 0.3); cmp.add(l); });
+  ["VACUUM TUBE", "TRANSISTOR", "INTEGRATED CIRCUIT"].forEach((s, i) => { const l = labelPlane(s, 0.78, 0.12, { bg: "#0b1c2c", fg: "#ffe0a8", px: 36, emissive: true }); l.position.set(-1.0 + i * 0.95, 1.45 - i * 0.2, 0.3); cmp.add(l); });
   /* IC: discrete components merge into a chip; Kilby bar and Noyce layers */
   const ic = new THREE.Group(); ic.position.set(SX.ic, 0.12, 0); scene.add(ic);
   box(ic, 1.5, 0.03, 0.9, mat(0x1d6a3a, { roughness: 0.5 }), -0.1, 0.015, 0); // PCB
@@ -137,10 +137,10 @@ export function buildSemi(): World {
   const chip4004 = makeChip(0.05, 0.012, 8); chip4004.scale.setScalar(12); chip4004.position.set(0, 0.2, 0); cp.add(chip4004);
   const die = makeDie(0.2); die.group.scale.setScalar(2.1); die.group.position.set(0, 0.58, 0); die.group.rotation.x = -0.3; cp.add(die.group);
   const lab4004 = labelPlane(["INTEL 4004 · 1971", "2,300 transistors · 4-bit CPU"], 1.7, 0.3, { bg: "#0b1c2c", fg: "#ffe0a8", px: 36, emissive: true }); lab4004.position.set(0, 1.25, 0.4); cp.add(lab4004);
-  const hand = makeHand(0xe0b896, 0x2a3a5a); hand.group.scale.setScalar(3.6); hand.group.position.set(SX.cpu + 1.65, 0.55, -0.5); hand.group.rotation.set(0, -1.2, 0.1); scene.add(hand.group);
+  const hand = makeHand(0xcf9a72, 0x2a3a5a); hand.group.scale.setScalar(3.6); hand.group.position.set(SX.cpu + 1.65, 0.55, -0.5); hand.group.rotation.set(0, -1.2, 0.1); scene.add(hand.group);
   const tinyChip = makeChip(0.05, 0.012, 8); tinyChip.scale.setScalar(4); tinyChip.position.set(SX.cpu + 1.5, 0.85, -0.4); scene.add(tinyChip);
   point(scene, [SX.cpu, 2.4, 1.6], 0xffe6c0, 18, 9, 2); point(scene, [SX.cpu + 1.4, 1.8, 0.8], 0x9fd0ff, 8, 7, 2);
-  { const cs = new THREE.SpotLight(0xfff2d8, 300, 14, 0.4, 0.6, 2); cs.position.set(SX.cpu - 1.4, 4.2, 2.2); cs.target.position.set(SX.cpu, 0.55, 0); scene.add(cs, cs.target); const tray = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.016, 8, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x9fd0ff).multiplyScalar(0.7) })); tray.rotation.x = Math.PI / 2; tray.position.set(SX.cpu, 0.35, 0); scene.add(tray); }
+  { const cs = new THREE.SpotLight(0xfff2d8, 55, 14, 0.4, 0.6, 2); cs.position.set(SX.cpu - 1.4, 4.2, 2.2); cs.target.position.set(SX.cpu, 0.55, 0); scene.add(cs, cs.target); const tray = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.016, 8, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x9fd0ff).multiplyScalar(0.7) })); tray.rotation.x = Math.PI / 2; tray.position.set(SX.cpu, 0.35, 0); scene.add(tray); }
   const room = new THREE.Mesh(new THREE.BoxGeometry(14, 3, 7), new THREE.MeshBasicMaterial({ color: 0x3a6aa8, wireframe: true, transparent: true, opacity: 0.25 }));
   room.position.set(SX.cpu + 2.5, 1.5, -6.5); scene.add(room);
   for (let i = 0; i < 36; i++) box(scene, 0.8, 2.2, 0.6, mat(0x1a2a3a, { metalness: 0.4, roughness: 0.4, transparent: true, opacity: 0.6 }), SX.cpu - 3.5 + (i % 18) * 0.75 + 1, 1.1, -9 + Math.floor(i / 18) * 5.5);

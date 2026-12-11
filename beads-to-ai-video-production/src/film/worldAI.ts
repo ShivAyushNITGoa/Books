@@ -17,14 +17,14 @@ export const POI_AI: Record<string, POI> = {
   dart: { c: [AX.dart, 1.5, -1], r: 7.5, az: 0.4, hgt: 1.3, fov: 38 },
   dartBoard: { c: [AX.dart, 1.9, -3.4], r: 4.5, az: 0.0, hgt: 0.0, fov: 34 },
   dartTable: { c: [AX.dart, 0.95, -0.5], r: 3.3, az: 0.5, hgt: 0.6, fov: 32 },
-  dartPaper: { c: [AX.dart + 0.3, 0.82, 0.2], r: 0.9, az: 0.15, hgt: 0.5, fov: 28 },
+  dartPaper: { c: [AX.dart + 0.3, 0.78, -0.5], r: 2.3, az: 0.15, hgt: 0.85, fov: 28 },
   perc: { c: [AX.perc, 1.3, -1.5], r: 6.5, az: 0.4, hgt: 0.9, fov: 36 },
   percGrid: { c: [AX.perc - 0.3, 1.5, -2.2], r: 2.6, az: 0.12, hgt: 0.1, fov: 30 },
   percPatch: { c: [AX.perc + 1.5, 1.2, -2.2], r: 1.9, az: -0.3, hgt: 0.1, fov: 30 },
   percMan: { c: [AX.perc + 0.4, 1.3, -0.4], r: 2.8, az: 0.4, hgt: 0.2, fov: 34 },
   winter: { c: [AX.winter, 1.3, -1.5], r: 6.5, az: 0.35, hgt: 0.8, fov: 36 },
   winterGraph: { c: [AX.winter + 1.8, 1.8, -2.8], r: 2.4, az: -0.1, hgt: 0.0, fov: 30 },
-  winterMachine: { c: [AX.winter - 0.5, 1.1, -1.6], r: 2.4, az: 0.4, hgt: 0.3, fov: 30 },
+  winterMachine: { c: [AX.winter - 0.7, 1.35, -2.05], r: 4.2, az: 0.45, hgt: 0.35, fov: 30 },
   winterCal: { c: [AX.winter - 2.2, 1.9, -2.8], r: 1.9, az: 0.2, hgt: 0.0, fov: 30 },
   neural: { c: [AX.neural, 2.2, 0], r: 11, az: 0.45, hgt: 1.5, fov: 38 },
   neuralFront: { c: [AX.neural, 2.2, 0], r: 9.5, az: 1.3, hgt: 0.5, fov: 36 },
@@ -42,7 +42,7 @@ export const POI_AI: Record<string, POI> = {
   attnTop: { c: [AX.attn, 1.6, 0], r: 8, az: 0.0, hgt: 5, fov: 36 },
   gen: { c: [AX.gen, 1.8, -1.5], r: 8.8, az: 0.2, hgt: 0.9, fov: 38 },
   genImage: { c: [AX.gen - 3.0, 1.9, -3.0], r: 3.2, az: 0.55, hgt: 0.1, fov: 30 },
-  genChat: { c: [AX.gen, 1.9, -3.5], r: 3.4, az: 0.0, hgt: 0.1, fov: 30 },
+  genChat: { c: [AX.gen - 0.15, 2.42, -3.5], r: 5.4, az: 0.0, hgt: 0.05, fov: 30 },
   genMusic: { c: [AX.gen + 3.0, 1.9, -3.0], r: 3.2, az: -0.55, hgt: 0.1, fov: 30 },
   genUser: { c: [AX.gen, 1.2, 0.2], r: 3.0, az: 0.45, hgt: 0.2, fov: 34 },
 };
@@ -99,7 +99,7 @@ export function buildAI(): World {
     const people: ReturnType<typeof makePerson>[] = [];
     [[-1.4, -1.4], [0, -1.4], [1.4, -1.4], [-1.4, 0.4], [0, 0.4], [1.4, 0.4]].forEach(([dx, dz], i) => { const p = makePerson({ outfit: "formal", top: [0x2a2a30, 0x4a4036, 0x30384a, 0x3a3a3a, 0x5a4a3a, 0x24303a][i], bottom: [0x1e1e24, 0x2c251f, 0x202b38, 0x2a2a2a, 0x33291f, 0x1b2632][i], under: 0xe9e2d2, accent: [0x5d2430, 0x24384f, 0x6a5326, 0x333333, 0x47331f, 0x24443a][i], hair: [0x2a1c10, 0x9a9186, 0x1a1a1a, 0x8a6a3a, 0x6a625a, 0x2a2018][i], hairStyle: (["sidePart", "receding", "short", "sidePart", "receding", "short"] as const)[i], skin: [0xc79a78, 0xe0b896, 0xb98a64, 0xd8a67c, 0xc08a64, 0xe8c39a][i], facialHair: i === 2 ? "shortBeard" : "none", age: i === 1 || i === 4 ? "elder" : "adult", build: (["average", "slim", "broad", "average", "slim", "broad"] as const)[i], accessories: i % 2 ? ["tie", "glasses", "buttons"] : ["tie", "buttons", "pocketSquare"] } as any); p.group.position.set(x0 + dx, 0, dz - 0.5); p.group.rotation.y = dz < -1 ? 0 : Math.PI; scene.add(p.group); people.push(p); });
     for (let i = 0; i < 8; i++) { const pp = labelPlane(["A PROPOSAL FOR THE", "DARTMOUTH SUMMER", "RESEARCH PROJECT ON", "ARTIFICIAL INTELLIGENCE"], 0.22, 0.3, { px: 26 }); pp.rotation.set(-Math.PI / 2, 0, i * 0.7); pp.position.set(x0 - 1.4 + i * 0.4, 0.77 + i * 0.001, -0.5 + ((i * 7) % 3 - 1) * 0.25); scene.add(pp); }
-    point(scene, [x0, 3.2, -1], 0xfff0d0, 46, 12, 2); point(scene, [x0 - 3, 3, -2], 0xffe0b0, 22, 10, 2);
+    point(scene, [x0, 3.2, -1], 0xfff0d0, 20, 12, 2); point(scene, [x0 - 3, 3, -2], 0xffe0b0, 10, 10, 2);
     upd.push((t) => people.forEach((p, i) => { p.idle(t + i * 1.3); tgt.set(x0 + [-1.4, 0, 1.4, -1.4, 0, 1.4][i] + 0.3 * Math.sin(t + i), 0.82, -0.5 + (i < 3 ? -0.3 : 0.1)); reachArm(p, "R", tgt); }));
   }
   /* ===== Perceptron lab ===== */
@@ -142,7 +142,7 @@ export function buildAI(): World {
     box(rep, 0.52, 0.06, 0.37, mat(0xeef4ff, { roughness: 0.95 }), 0, 0.72, 0);
     const calS = new Screen(256, 320); const cal = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), calS.material(1.0)); cal.position.set(x0 - 2.4, 1.9, -2.45); scene.add(cal);
     const grS = new Screen(512, 320); const gp = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.12), grS.material(1.1)); gp.position.set(x0 + 1.9, 1.8, -2.9); scene.add(gp);
-    const SN = 600, sp = new Float32Array(SN * 3), sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(sp, 3)); const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xeaf4ff, size: 0.035, transparent: true, opacity: 0.85, depthWrite: false })); snow.frustumCulled = false; scene.add(snow);
+    const SN = 600, sp = new Float32Array(SN * 3), sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(sp, 3)); const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xeaf4ff, size: 0.035, transparent: true, opacity: 0.85, depthWrite: false, map: (glowSprite(0xffffff, 1).material as THREE.SpriteMaterial).map, alphaTest: 0.01 })); snow.frustumCulled = false; scene.add(snow);
     const bulb = new THREE.PointLight(0x9ac0ff, 30, 12, 2); bulb.position.set(x0, 3.0, -1); scene.add(bulb); scene.add(Object.assign(new THREE.HemisphereLight(0x8aa8e0, 0x101820, 0.4), {}));
     const coat = makePerson({ outfit: "formal", top: 0x33455f, bottom: 0x252b35, under: 0xd8dde2, accent: 0x8a2f2f, hair: 0x8a8378, hairStyle: "receding", skin: 0xc79a78, facialHair: "beard", hat: "flatcap", age: "elder", build: "broad", accessories: ["scarf", "buttons"] }); coat.group.position.set(x0 + 2.3, 0, 0.2); coat.group.rotation.y = -1.2; scene.add(coat.group);
     const tL = T("Funding and enthusiasm declined");
@@ -164,7 +164,7 @@ export function buildAI(): World {
     for (let l = 0; l < NL.length - 1; l++) for (let i = 0; i < NL[l]; i++) { const links = l === 0 ? 2 : 5; for (let k = 0; k < links; k++) { const j = Math.floor(re() * NL[l + 1]); const a = nodeP[l][i], b = nodeP[l + 1][j]; segs.push(a.x, a.y, a.z, b.x, b.y, b.z); edges.push([l, i, l + 1, j]); } }
     const eg = new THREE.BufferGeometry(); eg.setAttribute("position", new THREE.Float32BufferAttribute(segs, 3)); scene.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x3a78c8, transparent: true, opacity: 0.22 })));
     const PN = 260, pp = new Float32Array(PN * 3), pgm = new THREE.BufferGeometry(); pgm.setAttribute("position", new THREE.BufferAttribute(pp, 3));
-    const pmat = new THREE.PointsMaterial({ color: 0x9ff0ff, size: 0.12, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false }); const pts = new THREE.Points(pgm, pmat); pts.frustumCulled = false; scene.add(pts);
+    const pmat = new THREE.PointsMaterial({ color: 0x9ff0ff, size: 0.12, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, map: (glowSprite(0xffffff, 1).material as THREE.SpriteMaterial).map, alphaTest: 0.01 }); const pts = new THREE.Points(pgm, pmat); pts.frustumCulled = false; scene.add(pts);
     const digit = ["00111100", "01100110", "00000110", "00001100", "00011000", "00110000", "00110000", "00110000"]; // a "7"-ish glyph
     const outLabels = Array.from({ length: 10 }, (_, i) => { const l = labelPlane(String(i), 0.3, 0.3, { bg: "#06182c", fg: "#9fe0ff", px: 200, emissive: true }); l.position.set(AX.neural + (NL.length - 1) / 2 * gap + 0.7, nodeP[4][i].y, nodeP[4][i].z); l.rotation.y = Math.PI / 2; scene.add(l); return l; });
     void outLabels;
@@ -253,7 +253,7 @@ export function buildAI(): World {
     const lk = makeKeyboard(0.38, 0.14, 0x9aa0a8, 4); lk.position.set(x0, 0.78, 0.5); scene.add(lk);
     const user = makePerson({ outfit: "modern", top: 0x4a3f63, bottom: 0x1f2733, accent: 0x8ad0ff, hair: 0x120d0b, hairStyle: "ponytail", skin: 0x9a6242, female: true, lower: "jeans", shoe: "sneakers", accessories: ["headphones", "watch"] }); user.group.position.set(x0, 0, 1.4); user.group.rotation.y = Math.PI; scene.add(user.group);
     const chr = makeChair(0x2a2a30); chr.position.set(x0, 0, 1.0); chr.rotation.y = Math.PI; scene.add(chr);
-    spot(x0, 6, 4, x0, 1.5, -2, 0xcfe4ff, 800, 0.9); point(scene, [x0, 3.5, -1], 0x5aa0ff, 60, 14, 2);
+    spot(x0, 6, 4, x0, 1.5, -2, 0xcfe4ff, 420, 0.9); point(scene, [x0, 3.5, -1], 0x5aa0ff, 60, 14, 2);
     const tAsk = T("You could ask questions"), tPub = T("ChatGPT brought conversational generative AI");
     const prompt = "Explain how a transformer works, simply.", reply = "A transformer reads all the words together and learns which ones matter to each other — so it can predict what comes next.";
     let lastF = -1;

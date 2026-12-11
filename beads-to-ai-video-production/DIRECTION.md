@@ -62,6 +62,34 @@ A full review of camera direction, world dressing and cross-film logic. The rule
 - **ai**: a cable trunk runs along the floor linking the era stations.
 - **recap**: exhibits turn at a museum pace (see logic fixes).
 
+## Deep audit pass (frame-by-frame sweep of all 1,118 s)
+A 28-frame sweep at 40 s intervals plus a 12-frame people pass turned up eight more
+defects, all fixed and re-shot:
+- **Blank frame (ai · genChat)**: the macro framed the one empty patch of the chat
+  screen mid-typing. POI retargeted to the prompt/reply boundary and pulled back;
+  the generative spot's glare halved.
+- **Dead phone screen**: `makePhone`'s screen texture was drawn pure black and never
+  updated. It now draws a full phone UI (clock, app grid, dock) — fixes the hero
+  phone in the net world and the recap exhibit. The phone orbit also swung to the
+  phone's edge; azimuth corrected so the screen faces camera.
+- **Blown fingertip hand (semi)**: the giant hand holding the 4004 was lit by a
+  300-intensity spot plus a 380 softbox. Spot 300 → 55, CPU softbox 380 → 200,
+  deeper skin tone.
+- **Dartmouth papers**: aimed off the desk, then blown white by a 46-intensity room
+  point. POI moved onto the proposal sheets, camera pulled back, points halved —
+  the proposal text is now readable.
+- **Clipped labels (semi compare)**: "VACUUM TUBE / INTEGRATED CIRCUIT" rode out of
+  frame. Labels narrowed/lowered, low-angle camera stepped back.
+- **Winter machine**: the "No new grants" calendar was clipped or covered by the
+  snow cap across three attempts; final framing fits machine + calendar, and the
+  look centre shifted so the year reads. Untextured snow Points also rendered as
+  square artifacts — all untextured Points systems (snow, perceptron pulses, net
+  pulses, sea bubbles, electrons) now use the round glow sprite map.
+- **Mech windows**: glass intensity 1.9 → 1.15 and the window POI lowered, so the
+  transitional window shot is daylight, not a white void.
+- **Recap opening / IBM office**: recap s0 push-in given more room; PC exposure
+  trimmed 1.0 → 0.94 for the pale office.
+
 ## QA
 - `npx tsc --noEmit`, `npm run build:preview` and `npm run build` all pass.
 - Headless-Chromium frame sweeps at 26/60/95/120/180/183/260/322/390/460/560/646/720/760/

@@ -504,8 +504,15 @@ export function makePhone() {
   }
   // screen
   const screenTex = drawTex(540, 1110, (c, w, h) => {
-    c.fillStyle = "#000";
-    c.fillRect(0, 0, w, h);
+    const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1c3a5e"); g.addColorStop(0.55, "#3a6a9a"); g.addColorStop(1, "#0e2233");
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = "rgba(255,255,255,0.92)"; c.textAlign = "center"; c.font = "600 92px sans-serif"; c.fillText("9:41", w / 2, 190);
+    c.font = "34px sans-serif"; c.fillStyle = "rgba(255,255,255,0.75)"; c.fillText("Tuesday, June 10", w / 2, 245);
+    const apps = ["#e74c3c", "#f39c12", "#2ecc71", "#3498db", "#9b59b6", "#1abc9c", "#e67e22", "#fd79a8", "#00cec9", "#6c5ce7", "#fdcb6e", "#55efc4"];
+    apps.forEach((col, i) => { const x = 52 + (i % 4) * 112, y = 330 + Math.floor(i / 4) * 122; c.fillStyle = col; c.beginPath(); c.roundRect(x, y, 88, 88, 20); c.fill(); c.fillStyle = "rgba(255,255,255,0.85)"; c.font = "44px sans-serif"; c.fillText(["✉", "◉", "♪", "✆", "▦", "◎", "✿", "★", "☁", "▶", "✎", "♥"][i], x + 44, y + 58); });
+    c.fillStyle = "rgba(255,255,255,0.18)"; c.beginPath(); c.roundRect(28, h - 150, w - 56, 118, 26); c.fill();
+    ["#2ecc71", "#3498db", "#f39c12", "#e74c3c"].forEach((col, i) => { const x = 52 + i * 112; c.fillStyle = col; c.beginPath(); c.roundRect(x, h - 135, 88, 88, 20); c.fill(); });
+    c.fillStyle = "rgba(255,255,255,0.9)"; c.fillRect(w / 2 - 70, h - 22, 140, 8);
   });
   screenTex.minFilter = THREE.LinearFilter;
   screenTex.anisotropy = 16;
