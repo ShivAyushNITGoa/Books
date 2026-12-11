@@ -19,7 +19,7 @@ export function execute(command,args,{max=32*1024*1024}={}){
 export async function withBrowser(dir,fn){
  let server,browser;const errors=[];
  try{
-  server=await serve(dir);
+  server=await serve(dir,{host:'0.0.0.0'});
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto(`http://127.0.0.1:${server.port}/?capture=1`,{waitUntil:'networkidle'});
