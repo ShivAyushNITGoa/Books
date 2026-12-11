@@ -230,6 +230,13 @@
       transition: transform 0.15s ease;
     }
     #startBtn:hover { transform: scale(1.04); }
+    body.render-mode .top-hud,
+    body.render-mode .transport,
+    body.render-mode #startOverlay { display: none !important; }
+    .vignette {
+      position: absolute; inset: 0; z-index: 15; pointer-events: none;
+      background: radial-gradient(circle at center, transparent 58%, rgba(2, 6, 23, 0.55) 100%);
+    }
   </style>
 </head>
 <body>
@@ -237,6 +244,7 @@
     <iframe id="mapFrame" src="./index.html?render=1" title="Live 50m Political World History Map"></iframe>
     <canvas id="threeCanvas"></canvas>
     <canvas id="twoDCanvas"></canvas>
+    <div class="vignette"></div>
 
     <div class="top-hud">
       <div class="badge-box">
@@ -659,16 +667,23 @@
       twoDCanvas.height = h;
     }
     window.addEventListener('resize', resize);
+    if (new URLSearchParams(location.search).get('render') === '1') {
+      document.body.classList.add('render-mode');
+    }
     resize();
     loadScene(0, false);
 
+    window.atlasReady = () => true;
+    window.setTimeline = (tNorm, phase = 0) => {
+      const idx = Math.min(SCENES.length - 1, Math.max(0, Math.floor(tNorm * SCENES.length)));
+      if (idx !== currentIdx) loadScene(idx, false);
+      renderFrame(phase);
+    };
+
     // Main animation loop
     const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
+    function renderFrame(t) {
       const s = SCENES[currentIdx];
-
       timeReadout.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
 
       if (s.mode === '3D') {
@@ -701,6 +716,10 @@
           }
         } catch (e) {}
       }
+    }
+    function animate() {
+      requestAnimationFrame(animate);
+      renderFrame(clock.getElapsedTime());
     }
     animate();
   </script>
