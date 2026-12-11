@@ -16,11 +16,11 @@ export const POI_NET: Record<string, POI> = {
   arpaL: { c: [NX.arpa - 2.6, 1.3, 0], r: 1.7, az: 0.5, hgt: 0.2, fov: 30 },
   arpaR: { c: [NX.arpa + 2.6, 1.3, 0], r: 1.7, az: -0.5, hgt: 0.2, fov: 30 },
   arpaLink: { c: [NX.arpa, 1.0, 0.2], r: 3.8, az: 0.15, hgt: 0.5, fov: 34 },
-  globe: { c: [NX.globe, 2.4, 0], r: 6.5, az: 0.4, hgt: 1.2, fov: 36 },
-  globeClose: { c: [NX.globe, 2.4, 0], r: 6, az: 1.0, hgt: 0.4, fov: 34 },
+  globe: { c: [NX.globe, 2.4, 0], r: 5.0, az: 0.4, hgt: 1.2, fov: 36 },
+  globeClose: { c: [NX.globe, 2.4, 0], r: 4.6, az: 1.0, hgt: 0.4, fov: 34 },
   globeNodes: { c: [NX.globe + 1.4, 3.0, 1.4], r: 3.4, az: 0.7, hgt: 0.3, fov: 32 },
   globeTop: { c: [NX.globe, 3.2, 0], r: 8.5, az: 0.0, hgt: 5.5, fov: 36 },
-  globeWeb: { c: [NX.globe, 3.2, 0], r: 11, az: -0.4, hgt: 3, fov: 38 },
+  globeWeb: { c: [NX.globe, 3.2, 0], r: 8, az: -0.4, hgt: 3, fov: 38 },
   cern: { c: [NX.cern, 1.2, -1.6], r: 4.6, az: 0.3, hgt: 0.5, fov: 34 },
   cernScreen: { c: [NX.cern + 0.1, 1.2, -2.0], r: 1.0, az: 0.05, hgt: 0.1, fov: 28 },
   cernNext: { c: [NX.cern - 0.7, 0.97, -2.0], r: 0.9, az: 0.3, hgt: 0.3, fov: 28 },
@@ -259,11 +259,11 @@ export const RZ = 14;
 export const POI_RECAP: Record<string, POI> = Object.fromEntries(
   Array.from({ length: 11 }, (_, i) => [`s${i}`, { c: [0, 1.4, -i * RZ] as [number, number, number], r: 4.4, az: 0.45 - (i % 3) * 0.4, hgt: 0.3, fov: 34 } as POI]),
 );
-POI_RECAP.hall = { c: [0, 2.0, -60], r: 70, az: 0.12, hgt: 12, fov: 44 };
+POI_RECAP.hall = { c: [0, 2.0, -60], r: 26, az: 0.12, hgt: 4, fov: 44 };
 POI_RECAP.end = { c: [0, 1.8, -10 * RZ - 8], r: 12, az: 0.0, hgt: 0.2, fov: 40 };
 export function buildRecap(): World {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x05070b); scene.environment = ENV.room!; scene.environmentIntensity = 0.4; scene.fog = new THREE.Fog(0x05070b, 10, 70);
+  scene.background = new THREE.Color(0x05070b); scene.environment = ENV.room!; scene.environmentIntensity = 0.55; scene.fog = new THREE.Fog(0x05070b, 12, 130);
   const L = 11 * RZ + 30;
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, L + 40), new THREE.MeshStandardMaterial({ color: 0x0b0e14, roughness: 0.12, metalness: 0.9 })); fl.rotation.x = -Math.PI / 2; fl.position.z = -L / 2 + 10; scene.add(fl);
   const eras = [0xffb35c, 0xffa347, 0xd9a35a, 0xff7e3a, 0xe8a050, 0x6ad0ff, 0x7ad8ff, 0x4aa0ff, 0x7af0ff, 0x9b8cff, 0xffe0b0];
@@ -275,7 +275,7 @@ export function buildRecap(): World {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.02, 8, 64), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); ring.rotation.x = Math.PI / 2; ring.position.set(0, 0.21, z); scene.add(ring);
     for (let k = 0; k < 2; k++) { const a = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.04, 8, 64, Math.PI), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); a.position.set(0, 0, z - 3 + k * 6); scene.add(a); }
     const pl = labelPlane([label[Math.round(-z / RZ)], years[Math.round(-z / RZ)]], 3.2, 0.7, { bg: "#08101a", fg: "#ffe8c0", px: 44, emissive: true, border: "#" + c.toString(16).padStart(6, "0") }); pl.position.set(-2.6, 0.9, z + 0.6); pl.rotation.y = 0.5; scene.add(pl);
-    const l = new THREE.PointLight(c, 40, 10, 2); l.position.set(0, 3, z + 1.5); scene.add(l);
+    const l = new THREE.PointLight(c, 65, 20, 2); l.position.set(0, 3, z + 1.5); scene.add(l);
   };
   eras.forEach((c, i) => pedestal(-i * RZ, c));
   const place = (g: THREE.Object3D, i: number, y: number, s: number, f?: (t: number) => void) => { g.position.set(0, y, -i * RZ); g.scale.setScalar(s); scene.add(g); shadowAll(g); if (f) upd.push(f); };

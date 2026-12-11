@@ -15,7 +15,7 @@ export const POI_SEMI: Record<string, POI> = {
   tubeMacro: { c: [SX.tubes, 0.75, 0], r: 0.75, az: 0.2, hgt: 0.2, fov: 28 },
   tubeOrbit: { c: [SX.tubes, 0.95, 0], r: 2.2, az: 0.0, hgt: 0.3, fov: 32 },
   tr: { c: [SX.transistor, 0.8, 0], r: 1.9, az: 0.4, hgt: 0.4, fov: 30 },
-  trMacro: { c: [SX.transistor, 0.62, 0.0], r: 0.7, az: 0.3, hgt: 0.35, fov: 28 },
+  trMacro: { c: [SX.transistor, 0.62, 0.0], r: 1.15, az: 0.3, hgt: 0.35, fov: 28 },
   trScopes: { c: [SX.transistor + 1.5, 1.0, -0.5], r: 2.0, az: -0.3, hgt: 0.2, fov: 32 },
   compare: { c: [SX.compare, 0.7, 0], r: 3.0, az: 0.2, hgt: 0.5, fov: 34 },
   compareLow: { c: [SX.compare, 0.5, 0], r: 2.4, az: -0.25, hgt: 0.1, fov: 34 },
@@ -117,15 +117,15 @@ export function buildSemi(): World {
     const n = 28, s = w / n;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const cx = (x + 0.5) * s - w / 2, cy = (y + 0.5) * s - h / 2; if (Math.hypot(cx, cy) > w / 2 - s * 0.7) continue; const hue = 200 + ((x * 11 + y * 7) % 50); c.fillStyle = `hsl(${hue},45%,${38 + ((x + y) % 3) * 6}%)`; c.fillRect(x * s + 2, y * s + 2, s - 4, s - 4); c.fillStyle = "rgba(255,255,255,0.18)"; c.fillRect(x * s + 5, y * s + 5, s - 12, 3); }
   });
-  const waferM = new THREE.MeshPhysicalMaterial({ map: waferTex, metalness: 0.9, roughness: 0.18, iridescence: 1, iridescenceIOR: 1.6, clearcoat: 0.6 });
+  const waferM = new THREE.MeshPhysicalMaterial({ map: waferTex, metalness: 0.35, roughness: 0.68, iridescence: 0.4, iridescenceIOR: 1.6, clearcoat: 0.1 });
   const wDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.015, 96), [mat(0x8a909a, { metalness: 1, roughness: 0.3 }), waferM, mat(0x8a909a, { metalness: 1, roughness: 0.3 })]);
-  wDisc.rotation.x = 0; wDisc.position.y = 0.55; wDisc.castShadow = true; wf.add(wDisc);
+  wDisc.rotation.x = 0.32; wDisc.position.y = 0.55; wDisc.castShadow = true; wf.add(wDisc);
   // flat cut of the wafer is implied by the texture; holder ring + stand
   cyl(wf, 0.64, 0.64, 0.02, M.steel(), 0, 0.5, 0, 64); cyl(wf, 0.05, 0.05, 0.5, M.steel(), 0, 0.25, 0, 12);
-  const cleanLight = new THREE.PointLight(0xffb040, 2, 14, 2); cleanLight.position.set(SX.wafer, 3, 1); scene.add(cleanLight);
+  const cleanLight = new THREE.PointLight(0xffb040, 1.1, 14, 2); cleanLight.position.set(SX.wafer, 3, 1); scene.add(cleanLight);
   const bunny: ReturnType<typeof makePerson>[] = [];
   [-2.6, 2.8].forEach((dx, i) => { const p = makePerson({ tunic: 0xe8e8e8, trim: 0xe0e0e0, hair: 0xe0e0e0, skin: 0xe0e0e0, hat: "cap", apron: 0xe8e8e8, cloak: undefined } as any); p.group.position.set(SX.wafer + dx, 0, -0.6 - i * 0.4); p.group.rotation.y = dx > 0 ? -0.6 : 0.6; scene.add(p.group); bunny.push(p); });
-  for (let i = 0; i < 5; i++) { box(scene, 1.4, 1.1, 0.8, mat(0x2a2e34, { metalness: 0.6, roughness: 0.4 }), SX.wafer - 4 + i * 2, 0.55, -3.2); box(scene, 1.2, 0.5, 0.05, mat(0xffffff, { emissive: 0xffb040, emissiveIntensity: 0.5 }), SX.wafer - 4 + i * 2, 0.9, -2.76); }
+  for (let i = 0; i < 5; i++) { box(scene, 1.4, 1.1, 0.8, mat(0x2a2e34, { metalness: 0.6, roughness: 0.4 }), SX.wafer - 4 + i * 2, 0.55, -3.2); box(scene, 1.2, 0.5, 0.05, mat(0xffe2b8, { emissive: 0xffb040, emissiveIntensity: 0.22 }), SX.wafer - 4 + i * 2, 0.9, -2.76); }
   /* CPU: 4004 on a fingertip, with ENIAC's room as a ghost behind */
   const cp = new THREE.Group(); cp.position.set(SX.cpu, 0.12, 0); scene.add(cp);
   const chip4004 = makeChip(0.05, 0.012, 8); chip4004.scale.setScalar(12); chip4004.position.set(0, 0.2, 0); cp.add(chip4004);
@@ -193,12 +193,12 @@ export const POI_PC: Record<string, POI> = {
   kid: { c: [PX.home - 0.1, 1.2, -1.2], r: 2.6, az: 0.5, hgt: 0.2, fov: 34 },
   office: { c: [PX.office, 1.3, -2], r: 7.5, az: 0.35, hgt: 1.3, fov: 38 },
   ibm: { c: [PX.office + 0.28, 1.0, -3.4], r: 1.6, az: 0.2, hgt: 0.35, fov: 30 },
-  ibmScreen: { c: [PX.office + 0.28, 1.06, -3.4], r: 0.7, az: 0.0, hgt: 0.1, fov: 28 },
+  ibmScreen: { c: [PX.office + 0.28, 0.95, -3.4], r: 0.85, az: 0.0, hgt: 0.1, fov: 28 },
   officeRows: { c: [PX.office, 1.0, -6], r: 9, az: -0.2, hgt: 1.0, fov: 36 },
   mac: { c: [PX.mac, 1.0, -1.25], r: 1.3, az: 0.25, hgt: 0.3, fov: 30 },
   macScreen: { c: [PX.mac, 0.98, -1.12], r: 0.5, az: 0.0, hgt: 0.05, fov: 26 },
   macRoom: { c: [PX.mac, 1.2, -1], r: 5.2, az: 0.4, hgt: 0.6, fov: 38 },
-  macMouse: { c: [PX.mac + 0.4, 0.82, -0.7], r: 0.7, az: 0.1, hgt: 0.5, fov: 28 },
+  macMouse: { c: [PX.mac + 0.4, 0.8, -0.9], r: 0.55, az: 0.1, hgt: 0.45, fov: 28 },
   macUser: { c: [PX.mac, 1.35, -0.2], r: 2.2, az: 0.55, hgt: 0.1, fov: 34 },
 };
 const PCDESK = 0.76;

@@ -43,8 +43,9 @@ function build(): Shot[] {
     if (!poi) { console.warn("[director] unknown POI", bt.w, bt.p); return; }
     for (let k = 0; k < n; k++) {
       const s0 = t0 + (dur * k) / n, s1 = t0 + (dur * (k + 1)) / n;
-      const move: Move = k === 0 ? bt.m : (bt.o?.alt ?? ALT)[(i + k) % ALT.length];
-      const az = (bt.o?.az ?? poi.az ?? 0.5) + k * 0.6;
+      const small = poi.r < 1.6;
+      const move: Move = k === 0 ? bt.m : small ? (["macro", "orbit", "push", "dolly"] as Move[])[(i + k) % 4] : (bt.o?.alt ?? ALT)[(i + k) % ALT.length];
+      const az = (bt.o?.az ?? poi.az ?? 0.5) + k * (small ? 0.28 : 0.55);
       const cam = rig(poi, move, { az, k: bt.o?.k, h: bt.o?.h, fov: bt.o?.fov, ly: bt.o?.ly });
       const r = poi.r * (bt.o?.k ?? 1);
       const last = shots[shots.length - 1];
@@ -53,7 +54,7 @@ function build(): Shot[] {
         note: (k === 0 && bt.o?.label ? bt.o.label.replace("|", " — ") : `${bt.w} · ${bt.p}`),
         near: r < 1.2 ? 0.01 : r < 4 ? 0.03 : 0.08, far: 600, ...LOOKS[bt.w],
         ease: move === "hold" || move === "drift" ? "lin" : move === "reveal" || move === "crane" ? "io" : undefined,
-        dof: move === "macro" ? [0.75, 0.2, 0.75] : /reveal|crane|fall|pull|hold|drift|whipTo/.test(move) ? [0.2, 0.42, 1.15] : [0.4, 0.32, 1.0],
+        dof: move === "macro" ? [0.45, 0.28, 0.85] : /reveal|crane|fall|pull|hold|drift|whipTo/.test(move) ? [0.2, 0.42, 1.15] : [0.4, 0.32, 1.0],
         label: k === 0 ? bt.o?.label : undefined,
         ...(k === 0 ? bt.o?.fx : {}),
       };

@@ -62,7 +62,7 @@ export function drawOverlay2(c: CanvasRenderingContext2D, t: number, W: number, 
   if (t > c0) {
     const u = clamp((t - c0) / (c1 - c0)), y0 = 1500 - u * (CREDITS.length * 92 + 1500);
     const a = Math.min(clamp((t - c0) / 1.5), clamp((DURATION - 1.5 - t) / 1.5));
-    c.save(); c.globalAlpha = a * 0.42; c.fillStyle = "#05070b"; c.fillRect(1280 - 900, 0, 1800, 1440); c.restore();
+    c.save(); c.globalAlpha = a * 0.78; c.fillStyle = "#05070b"; c.fillRect(0, 0, 2560, 1440); c.restore();
     CREDITS.forEach(([k, s], i) => {
       const y = y0 + i * 92; if (y < -100 || y > 1540 || !s) return;
       if (k === "h") txt(s, 1280, y, 110, "#fff2d8", a, "center", SERIF, 700, 12);

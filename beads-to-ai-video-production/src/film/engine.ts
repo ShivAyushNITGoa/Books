@@ -226,7 +226,7 @@ export class Engine {
 }
 
 function defaultDof(shot: Shot): [number, number, number] {
-  if (/Macro|Close|Over-shoulder|Insert|Top-down|push-in|Push-in/.test(shot.type)) return [1.0, 0.16, 0.56];
+  if (/Macro|Close|Over-shoulder|Insert|Top-down|push-in|Push-in/.test(shot.type)) return [0.55, 0.25, 0.85];
   if (/Establishing|Crane|Fly|Overhead|Overhead|Low skim|reveal|Reveal|sky|Sky|tilt|Tilt/.test(shot.type)) return [0.3, 0.4, 1.15];
   return [0.62, 0.3, 0.9];
 }

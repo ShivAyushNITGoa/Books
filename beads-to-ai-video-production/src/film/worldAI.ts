@@ -11,7 +11,7 @@ import { T } from "./timeline";
 export const AX = { turing: 0, dart: 14, perc: 28, winter: 42, neural: 58, gpu: 78, attn: 96, gen: 112 };
 export const POI_AI: Record<string, POI> = {
   turing: { c: [AX.turing, 1.3, -0.5], r: 7, az: 0.4, hgt: 1.0, fov: 36 },
-  turingScreen: { c: [AX.turing, 1.1, 1.3], r: 1.7, az: 0.85, hgt: 0.2, fov: 28 },
+  turingScreen: { c: [AX.turing, 1.0, 1.25], r: 1.25, az: 0.12, hgt: 0.15, fov: 28 },
   turingWall: { c: [AX.turing, 1.5, -2.0], r: 4.2, az: 0.0, hgt: 0.3, fov: 34 },
   turingQ: { c: [AX.turing, 3.0, -2.4], r: 4.5, az: 0.0, hgt: -0.6, fov: 34 },
   dart: { c: [AX.dart, 1.5, -1], r: 7.5, az: 0.4, hgt: 1.3, fov: 38 },
@@ -67,7 +67,7 @@ export function buildAI(): World {
     const rm = makeRoom(10, 8, 4, wallM, mat(0xffffff, { map: texWood(0x3a2a1c, 7, [6, 4], 10), roughness: 0.5 }), mat(0x141210)); rm.position.set(x0, 0, -1); scene.add(rm);
     box(scene, 6.2, 2.3, 0.14, mat(0x3a2a1c, { roughness: 0.7 }), x0, 1.15, -1.5);
     const panels: THREE.Mesh[] = [];
-    [-1.4, 1.4].forEach((dx, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(1.6) })); p.position.set(x0 + dx, 1.35, -1.42); scene.add(p); panels.push(p); void i; });
+    [-1.4, 1.4].forEach((dx, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.05), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(0.62) })); p.position.set(x0 + dx, 1.25, -1.42); scene.add(p); panels.push(p); void i; });
     const ppl = makePerson({ tunic: 0x111111, trim: 0x111111, hair: 0x050505, skin: 0x0a0a0a, hat: "none" }); ppl.group.position.set(x0 - 1.4, 0.2, -2.0); scene.add(ppl.group);
     const cab = new THREE.Group(); cab.position.set(x0 + 1.4, 0, -2.0); scene.add(cab);
     box(cab, 0.9, 1.7, 0.5, mat(0x050505), 0, 0.85, 0); for (let i = 0; i < 12; i++) box(cab, 0.06, 0.06, 0.02, mat(0x050505), -0.3 + (i % 4) * 0.2, 0.4 + Math.floor(i / 4) * 0.4, 0.26);
@@ -76,14 +76,14 @@ export function buildAI(): World {
     const d = makeDesk(1.6, 0.8, 0.76, M.walnut()); d.position.set(x0, 0, 1.3); scene.add(d);
     const scr = new Screen(512, 384); const crt = makeCRT({ w: 0.5, h: 0.42, d: 0.45, color: 0x2a2a2e, screen: scr, sw: 0.4, sh: 0.3 }); crt.group.position.set(0, 0.78, 1.25); crt.group.position.x += x0; scene.add(crt.group);
     const kb = makeKeyboard(0.42, 0.15, 0x2a2a2e, 4); kb.position.set(x0, 0.78, 1.6); scene.add(kb);
-    const judge = makePerson({ tunic: 0x4a4a52, trim: 0xe0e0e0, hair: 0x3a2a1a, skin: 0xc79a78, beard: false }); judge.group.position.set(x0, 0, 2.7); judge.group.rotation.y = Math.PI; scene.add(judge.group);
-    const ch = makeChair(0x3a2a1c); ch.position.set(x0, 0, 2.5); ch.rotation.y = Math.PI; scene.add(ch);
-    spot(x0 - 3, 5, 4, x0, 1, 0, 0xffe0b0, 400, 0.8);
+    const judge = makePerson({ tunic: 0x4a4a52, trim: 0xe0e0e0, hair: 0x3a2a1a, skin: 0xc79a78, beard: false }); judge.group.position.set(x0 + 1.05, 0, 2.7); judge.group.rotation.y = Math.PI; scene.add(judge.group);
+    const ch = makeChair(0x3a2a1c); ch.position.set(x0 + 1.05, 0, 2.5); ch.rotation.y = Math.PI; scene.add(ch);
+    spot(x0 - 3, 5, 4, x0, 1, 0, 0xffe0b0, 240, 0.8);
     const lines = ["Q: Write me a sonnet on the Forth Bridge.", "A: Count me out on this one. I never could write poetry.", "Q: Add 34957 to 70764.", "B: (pause 30 seconds) 105621.", "Q: Which of you is the machine?"];
     let last = -1;
     upd.push((t) => {
-      panels.forEach((p, i) => ((p.material as THREE.MeshBasicMaterial).color.setScalar(1.4 + 0.25 * Math.sin(t * 2 + i))));
-      ppl.idle(t); judge.idle(t); tgt.set(x0 + 0.1 * Math.sin(t * 3), 0.84, 1.65); reachArm(judge, "R", tgt);
+      panels.forEach((p, i) => ((p.material as THREE.MeshBasicMaterial).color.setRGB(0.62 + 0.07 * Math.sin(t * 2 + i), 0.48 + 0.05 * Math.sin(t * 2 + i), 0.3)));
+      ppl.idle(t); judge.idle(t); tgt.set(x0 + 0.95 + 0.08 * Math.sin(t * 3), 0.84, 1.65); reachArm(judge, "R", tgt);
       const k = Math.floor(t * 0.7); if (k !== last) { last = k; scr.draw((c, w, h) => { c.fillStyle = "#031a0a"; c.fillRect(0, 0, w, h); c.fillStyle = "#7dff9b"; c.font = "bold 18px monospace"; for (let i = 0; i <= k % lines.length; i++) c.fillText(lines[i].slice(0, 44), 12, 40 + i * 44); }); }
     });
   }

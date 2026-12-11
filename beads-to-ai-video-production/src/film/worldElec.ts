@@ -154,7 +154,7 @@ export const POI_TURING: Record<string, POI> = {
   wide: { c: [0, 1.0, -3], r: 9, az: 0.5, hgt: 2.2, fov: 40 },
   head: { c: [0, 0.95, 0], r: 1.3, az: 0.5, hgt: 0.3, fov: 30 },
   headMacro: { c: [0, 0.92, 0], r: 0.6, az: 0.2, hgt: 0.3, fov: 28 },
-  tape: { c: [0, 0.82, -2.5], r: 3, az: 1.4, hgt: 0.6, fov: 34 },
+  tape: { c: [0, 0.82, -2.5], r: 2.4, az: 0.7, hgt: 0.6, fov: 34 },
   tapeFar: { c: [0, 0.8, -10], r: 10, az: 0.15, hgt: 1.2, fov: 38 },
   board: { c: [0, 2.0, -5.9], r: 5.5, az: 0.0, hgt: 0.2, fov: 36 },
   table: { c: [1.6, 1.5, -0.6], r: 1.8, az: -0.3, hgt: 0.1, fov: 32 },
@@ -187,7 +187,7 @@ export function buildTuring(): World {
   tapeTex.wrapS = tapeTex.wrapT = THREE.RepeatWrapping;
   tapeTex.repeat.set(1, 1);
   const L = 60;
-  const tapeMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.16, L, 1, 1), new THREE.MeshStandardMaterial({ map: tapeTex, roughness: 0.8, side: THREE.DoubleSide }));
+  const tapeMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, L, 1, 1), new THREE.MeshStandardMaterial({ map: tapeTex, emissiveMap: tapeTex, emissive: 0x8a7648, emissiveIntensity: 0.32, roughness: 0.9, side: THREE.DoubleSide }));
   tapeMesh.rotation.x = -Math.PI / 2; tapeMesh.position.set(0, 0.8, -L / 2 + 3); tapeMesh.castShadow = true;
   // repeat so each cell is ~0.15 long: 1 texture = 16 cells = 2.4 m
   tapeTex.repeat.set(1, L / 2.4);
@@ -214,8 +214,10 @@ export function buildTuring(): World {
   const lampG = new THREE.Group(); lampG.position.set(-1.2, 0, -0.6); scene.add(lampG);
   cyl(lampG, 0.18, 0.2, 0.05, M.iron(), 0, 0.025, 0); cyl(lampG, 0.015, 0.015, 0.9, M.brassClean(), 0, 0.5, 0, 10);
   const shade = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.22, 24, 1, true), mat(0x1a4a2a, { side: THREE.DoubleSide, roughness: 0.4, metalness: 0.2 })); shade.position.y = 1.0; lampG.add(shade);
-  const lampL = new THREE.SpotLight(0xffe0b0, 40, 8, 0.7, 0.6, 2); lampL.position.set(-1.2, 1.1, -0.6); lampL.target.position.set(0, 0.8, 0); lampL.castShadow = true; scene.add(lampL, lampL.target);
-  const hemi = new THREE.HemisphereLight(0x4a6aa0, 0x0a0a10, 0.5); scene.add(hemi);
+  const lampL = new THREE.SpotLight(0xffe0b0, 110, 10, 0.8, 0.6, 2); lampL.position.set(-1.2, 1.1, -0.6); lampL.target.position.set(0, 0.8, 0); lampL.castShadow = true; scene.add(lampL, lampL.target);
+  const hemi = new THREE.HemisphereLight(0x8ab0e0, 0x1a140c, 1.35); scene.add(hemi);
+  const fill = new THREE.DirectionalLight(0xbdd4ff, 1.6); fill.position.set(4, 6, 5); fill.target.position.set(0, 0.8, -2); scene.add(fill, fill.target);
+  const tapeGlow = new THREE.PointLight(0xffd9a0, 14, 9, 2); tapeGlow.position.set(0, 2.2, -1.5); scene.add(tapeGlow);
   const dust = makeDust(160, new THREE.Vector3(10, 4, 14), new THREE.Vector3(0, 1.8, -3), 0.014, 0xcfe4ff, 0.45, 0.02, 41); scene.add(dust.points);
   shadowAll(scene);
   return {

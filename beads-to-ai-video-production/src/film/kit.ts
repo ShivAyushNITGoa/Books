@@ -237,11 +237,11 @@ export function makeCRT(opts: { w?: number; h?: number; d?: number; color?: numb
   const screen = opts.screen ?? new Screen(512, 384);
   const sm = screen.material(1.35);
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), sm);
-  glass.position.set(0, h * 0.54, d * 0.36 + 0.0005);
+  glass.position.set(0, h * 0.54, 0.05 + d * 0.31 + 0.002);
   g.add(glass);
   // bezel
-  box(g, w * 0.96, h * 0.06, 0.012, mat(0x1b1b1d, { roughness: 0.4 }), 0, h * 0.54 + sh / 2 + h * 0.035, d * 0.36);
-  box(g, w * 0.96, h * 0.06, 0.012, mat(0x1b1b1d, { roughness: 0.4 }), 0, h * 0.54 - sh / 2 - h * 0.035, d * 0.36);
+  box(g, w * 0.96, h * 0.06, 0.012, mat(0x1b1b1d, { roughness: 0.4 }), 0, h * 0.54 + sh / 2 + h * 0.035, 0.05 + d * 0.31);
+  box(g, w * 0.96, h * 0.06, 0.012, mat(0x1b1b1d, { roughness: 0.4 }), 0, h * 0.54 - sh / 2 - h * 0.035, 0.05 + d * 0.31);
   return { group: g, screen, glass };
 }
 export function makeKeyboard(w = 0.4, d = 0.15, color = 0xd0c7ac, rows = 5) {
