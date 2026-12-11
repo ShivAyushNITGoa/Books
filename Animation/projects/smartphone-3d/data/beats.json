@@ -1,0 +1,312 @@
+[
+  {
+    "chapter": "cold-open",
+    "poi": "phone",
+    "word": "glass"
+  },
+  {
+    "chapter": "teardown",
+    "poi": "screen",
+    "word": "screen"
+  },
+  {
+    "chapter": "teardown",
+    "poi": "battery",
+    "word": "battery"
+  },
+  {
+    "chapter": "teardown",
+    "poi": "cameras",
+    "word": "cameras"
+  },
+  {
+    "chapter": "teardown",
+    "poi": "motherboard",
+    "word": "motherboard"
+  },
+  {
+    "chapter": "teardown",
+    "poi": "board",
+    "word": "highway"
+  },
+  {
+    "chapter": "battery",
+    "poi": "cell",
+    "word": "battery"
+  },
+  {
+    "chapter": "battery",
+    "poi": "layers",
+    "word": "layers"
+  },
+  {
+    "chapter": "battery",
+    "poi": "ions",
+    "word": "ions"
+  },
+  {
+    "chapter": "battery",
+    "poi": "circuit",
+    "word": "circuit"
+  },
+  {
+    "chapter": "battery",
+    "poi": "charger",
+    "word": "charger"
+  },
+  {
+    "chapter": "battery",
+    "poi": "pmic",
+    "word": "management"
+  },
+  {
+    "chapter": "battery",
+    "poi": "rails",
+    "word": "supply"
+  },
+  {
+    "chapter": "brain",
+    "poi": "soc",
+    "word": "System on a Chip"
+  },
+  {
+    "chapter": "brain",
+    "poi": "cpu",
+    "word": "CPU"
+  },
+  {
+    "chapter": "brain",
+    "poi": "gpu",
+    "word": "GPU"
+  },
+  {
+    "chapter": "brain",
+    "poi": "npu",
+    "word": "neural"
+  },
+  {
+    "chapter": "brain",
+    "poi": "die",
+    "word": "silicon"
+  },
+  {
+    "chapter": "brain",
+    "poi": "transistor",
+    "word": "transistors"
+  },
+  {
+    "chapter": "brain",
+    "poi": "switch",
+    "word": "switch"
+  },
+  {
+    "chapter": "brain",
+    "poi": "binary",
+    "word": "binary"
+  },
+  {
+    "chapter": "brain",
+    "poi": "gates",
+    "word": "gates"
+  },
+  {
+    "chapter": "camera",
+    "poi": "lens",
+    "word": "lens"
+  },
+  {
+    "chapter": "camera",
+    "poi": "sensor",
+    "word": "photosites"
+  },
+  {
+    "chapter": "camera",
+    "poi": "cfa",
+    "word": "colour filter"
+  },
+  {
+    "chapter": "display",
+    "poi": "screen",
+    "word": "display"
+  },
+  {
+    "chapter": "display",
+    "poi": "pixels",
+    "word": "pixels"
+  },
+  {
+    "chapter": "display",
+    "poi": "subpixels",
+    "word": "subpixels"
+  },
+  {
+    "chapter": "display",
+    "poi": "lcd",
+    "word": "LCD"
+  },
+  {
+    "chapter": "display",
+    "poi": "oled",
+    "word": "OLED"
+  },
+  {
+    "chapter": "display",
+    "poi": "refresh",
+    "word": "hertz"
+  },
+  {
+    "chapter": "radio",
+    "poi": "tower",
+    "word": "tower"
+  },
+  {
+    "chapter": "radio",
+    "poi": "antenna",
+    "word": "antenna"
+  },
+  {
+    "chapter": "radio",
+    "poi": "waves",
+    "word": "waves"
+  },
+  {
+    "chapter": "radio",
+    "poi": "satellites",
+    "word": "satellites"
+  },
+  {
+    "chapter": "radio",
+    "poi": "globe",
+    "word": "Earth"
+  },
+  {
+    "chapter": "sensors",
+    "poi": "proximity",
+    "word": "proximity"
+  },
+  {
+    "chapter": "sensors",
+    "poi": "accel",
+    "word": "accelerometer"
+  },
+  {
+    "chapter": "sensors",
+    "poi": "gyro",
+    "word": "gyroscope"
+  },
+  {
+    "chapter": "sensors",
+    "poi": "light",
+    "word": "ambient light"
+  },
+  {
+    "chapter": "sensors",
+    "poi": "mic",
+    "word": "microphone"
+  },
+  {
+    "chapter": "sensors",
+    "poi": "fingerprint",
+    "word": "fingerprint"
+  },
+  {
+    "chapter": "sensors",
+    "poi": "face",
+    "word": "facial"
+  },
+  {
+    "chapter": "fab",
+    "poi": "wafer",
+    "word": "wafer"
+  },
+  {
+    "chapter": "fab",
+    "poi": "litho",
+    "word": "photolithography"
+  },
+  {
+    "chapter": "fab",
+    "poi": "mask",
+    "word": "mask"
+  },
+  {
+    "chapter": "fab",
+    "poi": "resist",
+    "word": "photoresist"
+  },
+  {
+    "chapter": "fab",
+    "poi": "exposure",
+    "word": "exposed"
+  },
+  {
+    "chapter": "fab",
+    "poi": "etch",
+    "word": "etching"
+  },
+  {
+    "chapter": "fab",
+    "poi": "layers",
+    "word": "layer"
+  },
+  {
+    "chapter": "fab",
+    "poi": "euv",
+    "word": "extreme ultraviolet"
+  },
+  {
+    "chapter": "fab",
+    "poi": "dicing",
+    "word": "dies"
+  },
+  {
+    "chapter": "fab",
+    "poi": "package",
+    "word": "packaged"
+  },
+  {
+    "chapter": "tap",
+    "poi": "tap",
+    "word": "tap"
+  },
+  {
+    "chapter": "tap",
+    "poi": "soc",
+    "word": "processor"
+  },
+  {
+    "chapter": "tap",
+    "poi": "display",
+    "word": "screen"
+  },
+  {
+    "chapter": "tap",
+    "poi": "battery",
+    "word": "battery"
+  },
+  {
+    "chapter": "tap",
+    "poi": "camera",
+    "word": "camera"
+  },
+  {
+    "chapter": "tap",
+    "poi": "chain",
+    "word": "chain"
+  },
+  {
+    "chapter": "outro",
+    "poi": "phone",
+    "word": "pocket"
+  },
+  {
+    "chapter": "camera",
+    "poi": "exposures",
+    "word": "computational"
+  },
+  {
+    "chapter": "outro",
+    "poi": "transistor",
+    "word": "billions"
+  }
+]

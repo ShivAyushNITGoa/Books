@@ -22,15 +22,36 @@ export function resolveAnchor(phrase) {
 const AUTO_SPLIT_MAX = 7.5;
 const AUTO_MOVES = ['push', 'orbit', 'macro', 'pull'];
 
+const SNAP_TOLERANCE = 0.85;
+const MIN_SHOT = 1.0;
+
+// Move an auto-split cut to the nearest sentence start so picture changes
+// land on a change of subject in the voice rather than mid-clause.
+function snapCut(t, raw) {
+  let best = raw, bestD = SNAP_TOLERANCE;
+  for (const sent of sentencesData) {
+    if (sent.start < t - bestD || sent.start > t + bestD) continue;
+    const d = Math.abs(sent.start - t);
+    if (d < bestD) { bestD = d; best = sent.start; }
+  }
+  return Math.abs(best - raw) < 0.05 ? raw : best;
+}
+
 function autoSplit(shot) {
   const dur = shot.end - shot.start;
   if (dur <= AUTO_SPLIT_MAX) return [shot];
   const n = Math.ceil(dur / AUTO_SPLIT_MAX);
+  const raw = [];
+  for (let i = 1; i < n; i++) raw.push(shot.start + (dur * i) / n);
+  const cuts = raw.map(t => snapCut(t, t));
+  for (let i = 0; i < cuts.length; i++) {
+    const prev = i === 0 ? shot.start : cuts[i - 1];
+    if (cuts[i] - prev < MIN_SHOT) cuts[i] = prev + MIN_SHOT;
+  }
+  const bounds = [shot.start, ...cuts, shot.end];
   const out = [];
-  for (let i = 0; i < n; i++) {
-    const a = shot.start + (dur * i) / n;
-    const b = shot.start + (dur * (i + 1)) / n;
-    out.push({...shot, id: `${shot.id}-${i + 1}`, start: a, end: b,
+  for (let i = 0; i < bounds.length - 1; i++) {
+    out.push({...shot, id: `${shot.id}-${i + 1}`, start: bounds[i], end: bounds[i + 1],
       move: AUTO_MOVES[(i + AUTO_MOVES.indexOf(shot.move)) % AUTO_MOVES.length],
       auto: true});
   }

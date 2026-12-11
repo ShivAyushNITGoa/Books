@@ -6,12 +6,30 @@ import {chapters, chapterAt, shotAt} from './engine/timeline.js';
 import chaptersData from '../data/chapters.json';
 
 const SRC = '/audio/vo-full.mp3';
+const PREFS_KEY = 'smartphone-3d/prefs';
 
-function fmt(n) {
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function fmt(n, tenths = false) {
   if (!Number.isFinite(n)) return '0:00';
-  const m = Math.floor(n / 60);
-  const s = Math.floor(n % 60);
-  return `${m}:${String(s).padStart(2, '0')}`;
+  const total = Math.max(0, n);
+  const m = Math.floor(total / 60);
+  const s = Math.floor(total % 60);
+  const base = `${m}:${String(s).padStart(2, '0')}`;
+  return tenths ? `${base}.${Math.floor((total % 1) * 10)}` : base;
+}
+
+function loadPrefs() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+    return {
+      captions: typeof raw.captions === 'boolean' ? raw.captions : true,
+      music: typeof raw.music === 'number' ? raw.music : 0.55,
+      master: typeof raw.master === 'number' ? raw.master : 1,
+    };
+  } catch {
+    return {captions: true, music: 0.55, master: 1};
+  }
 }
 
 export default function App() {
@@ -21,141 +39,266 @@ export default function App() {
   const rendererRef = useRef(null);
   const overlayRef = useRef(null);
   const audioEngineRef = useRef(null);
-  const audioElRef = useRef(null);
+  const scrubTimer = useRef(0);
+  const scrubbingRef = useRef(false);
+  const resumeAfterScrub = useRef(false);
+  const prefsRef = useRef(loadPrefs());
+
   const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
-  const [captions, setCaptions] = useState(true);
-  const [volumes, setVolumes] = useState({master: 1, vo: 1, music: 0.55, sfx: 0.6});
+  const [duration, setDuration] = useState(chaptersData.duration);
+  const [status, setStatus] = useState('paused');
   const [chapterIndex, setChapterIndex] = useState(0);
   const [shotLabel, setShotLabel] = useState('');
+  const [captions, setCaptions] = useState(prefsRef.current.captions);
+  const [volumes, setVolumes] = useState({
+    master: prefsRef.current.master,
+    vo: 1,
+    music: prefsRef.current.music,
+    sfx: 0.6,
+  });
   const [boardOpen, setBoardOpen] = useState(false);
+  const [chaptersOpen, setChaptersOpen] = useState(false);
+  const [scrub, setScrub] = useState(null);
   const [toast, setToast] = useState('');
   const [fullscreen, setFullscreen] = useState(false);
 
-  const audioEl = useMemo(() => new Audio(SRC), []);
-
-  const renderAt = useCallback((t) => {
-    const r = rendererRef.current;
-    const o = overlayRef.current;
-    if (!r || !o) return;
-    r.draw(t);
-    o.draw(t, captions);
-  }, [captions]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const overlayCanvas = overlayCanvasRef.current;
-    const renderer = new DocRenderer(canvas);
-    const overlay = new Overlay(overlayCanvas);
-    rendererRef.current = renderer;
-    overlayRef.current = overlay;
-    const engine = new AudioEngine();
-    audioEngineRef.current = engine;
-    renderer.draw(0);
-    overlay.draw(0, true);
-    setDuration(chaptersData.duration);
+  const audioEl = useMemo(() => {
+    const el = new Audio(SRC);
+    el.preload = 'auto';
+    return el;
   }, []);
 
-  useEffect(() => {
-    const el = audioEl;
-    const onMeta = () => {
-      setDuration(el.duration || chaptersData.duration);
-      rendererRef.current?.draw(0);
-    };
-    const onTime = () => {
-      setTime(el.currentTime);
-      const ch = chapterAt(el.currentTime);
-      setChapterIndex(chapters.findIndex(c => c.id === ch.id));
-      const shot = shotAt(el.currentTime);
-      setShotLabel(shot?.label || '');
-      renderAt(el.currentTime);
-    };
-    el.addEventListener('loadedmetadata', onMeta);
-    el.addEventListener('timeupdate', onTime);
-    el.addEventListener('ended', () => setPlaying(false));
-    return () => {
-      el.removeEventListener('loadedmetadata', onMeta);
-      el.removeEventListener('timeupdate', onTime);
-      el.removeEventListener('ended', () => setPlaying(false));
-      el.pause();
-    };
-  }, [renderAt]);
+  const toastTimer = useRef(0);
+  const showToast = useCallback((msg) => {
+    setToast(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(''), 3200);
+  }, []);
 
-  useEffect(() => {
-    if (!playing) return;
-    let raf = 0;
-    const tick = () => {
-      const el = audioEl;
-      if (el && !el.paused) {
-        renderAt(el.currentTime);
-        raf = requestAnimationFrame(tick);
+  const drawAt = useCallback((t) => {
+    const r = rendererRef.current;
+    const o = overlayRef.current;
+    if (r) {
+      try {
+        r.draw(t);
+      } catch (err) {
+        console.error('[render]', err);
+        showToast('A frame failed to render — seek to reset.');
       }
+    }
+    if (o) o.draw(t, captions);
+  }, [captions, showToast]);
+
+  const metaAt = useCallback((t) => {
+    const ch = chapterAt(t);
+    if (!ch) return;
+    const idx = chapters.findIndex(c => c.id === ch.id);
+    setChapterIndex(idx);
+    setShotLabel(shotAt(t)?.label || '');
+  }, []);
+
+  // --- engine bootstrap -------------------------------------------------
+  useEffect(() => {
+    const renderer = new DocRenderer(canvasRef.current);
+    const overlay = new Overlay(overlayCanvasRef.current);
+    rendererRef.current = renderer;
+    overlayRef.current = overlay;
+    audioEngineRef.current = new AudioEngine();
+    setDuration(chaptersData.duration);
+    drawAt(0);
+    metaAt(0);
+    return () => {
+      audioEl.pause();
+      audioEngineRef.current?.destroy?.();
+      rendererRef.current = null;
+      overlayRef.current = null;
+    };
+  }, []);
+
+  // --- audio element events ---------------------------------------------
+  useEffect(() => {
+    const onMeta = () => {
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) setDuration(audioEl.duration);
+      drawAt(0);
+    };
+    const onPlay = () => setStatus('playing');
+    const onPause = () => setStatus((s) => (s === 'ended' ? s : 'paused'));
+    const onWaiting = () => setStatus((s) => (s === 'playing' ? 'loading' : s));
+    const onEnded = () => setStatus('ended');
+    const onError = () => {
+      setStatus('error');
+      showToast('The narration file could not be loaded. Reload the page to retry.');
+    };
+    audioEl.addEventListener('loadedmetadata', onMeta);
+    audioEl.addEventListener('playing', onPlay);
+    audioEl.addEventListener('pause', onPause);
+    audioEl.addEventListener('waiting', onWaiting);
+    audioEl.addEventListener('ended', onEnded);
+    audioEl.addEventListener('error', onError);
+    return () => {
+      audioEl.removeEventListener('loadedmetadata', onMeta);
+      audioEl.removeEventListener('playing', onPlay);
+      audioEl.removeEventListener('pause', onPause);
+      audioEl.removeEventListener('waiting', onWaiting);
+      audioEl.removeEventListener('ended', onEnded);
+      audioEl.removeEventListener('error', onError);
+    };
+  }, [audioEl, drawAt, showToast]);
+
+  // --- frame loop --------------------------------------------------------
+  useEffect(() => {
+    if (status !== 'playing') return undefined;
+    let raf = 0;
+    let lastUi = 0;
+    const tick = (now) => {
+      if (audioEl.paused) {
+        setStatus('paused');
+        return;
+      }
+      const t = audioEl.currentTime;
+      drawAt(t);
+      if (now - lastUi > 90) {
+        lastUi = now;
+        setTime(t);
+        metaAt(t);
+      }
+      raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, renderAt]);
+  }, [status, drawAt, metaAt]);
 
+  // --- transport ---------------------------------------------------------
   const play = useCallback(async () => {
-    const engine = audioEngineRef.current;
-    engine?.ensure();
-    const el = audioEl;
-    try {
-      await el.play();
-      setPlaying(true);
-      setStarted(true);
-      engine?.setDuck(0.16);
-      engine?.chapter(chapterIndex);
-    } catch (err) {
-      setStarted(false);
-      setToast('Tap play to enable audio in this preview.');
+    if (status === 'playing' || status === 'loading') return;
+    if (status === 'ended') {
+      audioEl.currentTime = 0;
+      setTime(0);
     }
-  }, [chapterIndex]);
+    audioEngineRef.current?.ensure();
+    setStatus('loading');
+    try {
+      await audioEl.play();
+      setStatus('playing');
+      audioEngineRef.current?.setDuck(0.16);
+      audioEngineRef.current?.chapter(chapterIndex);
+    } catch (err) {
+      setStatus('paused');
+      showToast('Playback was blocked — tap play once more.');
+    }
+  }, [status, chapterIndex, showToast]);
 
   const pause = useCallback(() => {
     audioEl.pause();
-    setPlaying(false);
+    setStatus('paused');
     audioEngineRef.current?.setDuck(0.55);
   }, []);
 
   const toggle = useCallback(() => {
-    if (playing) pause();
+    if (status === 'playing' || status === 'loading') pause();
     else play();
-  }, [playing, pause, play]);
+  }, [status, play, pause]);
 
-  const seek = useCallback((t) => {
-    const clamped = Math.max(0, Math.min(chaptersData.duration, t));
-    audioEl.currentTime = clamped;
-    setTime(clamped);
-    const ch = chapterAt(clamped);
-    setChapterIndex(chapters.findIndex(c => c.id === ch.id));
-    const shot = shotAt(clamped);
-    setShotLabel(shot?.label || '');
-    renderAt(clamped);
-    audioEngineRef.current?.chapter(chapters.findIndex(c => c.id === ch.id));
-  }, [renderAt]);
+  const seek = useCallback((t, commit = true) => {
+    const clamped = clamp(t, 0, duration);
+    if (commit) {
+      audioEl.currentTime = clamped;
+      setTime(clamped);
+      setScrub(null);
+    }
+    drawAt(clamped);
+    metaAt(clamped);
+  }, [duration, drawAt, metaAt]);
 
+  const scrubTo = useCallback((t) => {
+    const clamped = clamp(t, 0, duration);
+    setScrub(clamped);
+    drawAt(clamped);
+    metaAt(clamped);
+    clearTimeout(scrubTimer.current);
+    scrubTimer.current = setTimeout(() => {
+      if (!scrubbingRef.current) {
+        audioEl.currentTime = clamped;
+        setTime(clamped);
+        setScrub(null);
+      }
+    }, 180);
+  }, [duration, drawAt, metaAt]);
+
+  const endScrub = useCallback((t) => {
+    clearTimeout(scrubTimer.current);
+    scrubbingRef.current = false;
+    seek(t, true);
+    if (resumeAfterScrub.current && status === 'paused') {
+      resumeAfterScrub.current = false;
+      play();
+    }
+  }, [seek, status, play]);
+
+  // A pointer released outside the scrubber must not leave the UI stuck in
+  // scrubbing mode (which would suppress the idle overlay).
+  useEffect(() => {
+    const onUp = () => { scrubbingRef.current = false; };
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    return () => {
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+  }, []);
+
+  // --- keyboard ----------------------------------------------------------
   useEffect(() => {
     const onKey = (e) => {
-      if (e.code === 'Space') { e.preventDefault(); toggle(); }
-      if (e.code === 'ArrowRight') seek(time + 1);
-      if (e.code === 'ArrowLeft') seek(time - 1);
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea') return;
+      switch (e.code) {
+        case 'Space': e.preventDefault(); toggle(); break;
+        case 'ArrowRight': e.preventDefault(); seek(time + (e.shiftKey ? 5 : 1)); break;
+        case 'ArrowLeft': e.preventDefault(); seek(time - (e.shiftKey ? 5 : 1)); break;
+        case 'KeyJ': seek(time - 10); break;
+        case 'KeyL': seek(time + 10); break;
+        case 'KeyM': setVolumes(v => ({...v, master: v.master > 0.01 ? 0 : 1})); break;
+        case 'KeyC': setCaptions(v => !v); break;
+        case 'KeyF': toggleFullscreen(); break;
+        case 'Home': seek(0); break;
+        case 'End': seek(duration - 0.1); break;
+        default:
+          if (/^Digit[1-9]$/.test(e.code)) {
+            const idx = parseInt(e.code.slice(5), 10) - 1;
+            const ch = chapters[idx];
+            if (ch) seek(Math.max(ch.gapStart, ch.t0) + 0.01);
+          }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [toggle, seek, time]);
+  }, [toggle, seek, time, duration]);
+
+  // --- lifecycle ---------------------------------------------------------
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden && status === 'playing') pause();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [status, pause]);
 
   useEffect(() => {
-    if (!toast) return;
-    const id = setTimeout(() => setToast(''), 2600);
-    return () => clearTimeout(id);
-  }, [toast]);
-
-  useEffect(() => {
-    audioEngineRef.current?.setLevels({master: volumes.master, vo: 1, music: volumes.music, sfx: volumes.sfx});
-    audioEl.volume = volumes.master * volumes.vo;
+    audioEl.volume = clamp(volumes.master * volumes.vo, 0, 1);
+    audioEngineRef.current?.setLevels({
+      master: volumes.master,
+      vo: 1,
+      music: volumes.music,
+      sfx: volumes.sfx,
+    });
   }, [volumes]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify({captions, music: volumes.music, master: volumes.master}));
+    } catch {}
+  }, [captions, volumes.music, volumes.master]);
 
   useEffect(() => {
     const onFs = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -163,18 +306,26 @@ export default function App() {
     return () => document.removeEventListener('fullscreenchange', onFs);
   }, []);
 
-  const toggleFullscreen = () => {
+  const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) stageRef.current?.requestFullscreen?.();
     else document.exitFullscreen?.();
-  };
+  }, []);
 
   const lockedRender = () => setToast('Rendering is locked. Say “render” to unlock the 2560×1440 export.');
 
+  const activeTime = scrub ?? time;
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-ink text-white">
       <div ref={stageRef} className="absolute inset-0">
         <canvas ref={canvasRef} width="1920" height="1080" className="block h-full w-full" />
         <canvas ref={overlayCanvasRef} width="1920" height="1080" className="pointer-events-none absolute inset-0 block h-full w-full" />
+        {(status === 'loading' || status === 'error') && (
+          <div className="absolute inset-0 grid place-items-center bg-ink/30 backdrop-blur-[1px]">
+            {status === 'loading'
+              ? <div className="flex items-center gap-3 text-sm text-white/80"><span className="h-3 w-3 animate-spin rounded-full border-2 border-white/25 border-t-white/90" />Buffering narration…</div>
+              : <div className="text-center"><p className="text-sm text-white/90">Narration unavailable</p><button onClick={() => { setStatus('paused'); audioEl.load(); }} className="mt-3 rounded-full bg-white/15 px-4 py-2 text-xs">Reload audio</button></div>}
+          </div>
+        )}
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-5">
@@ -183,6 +334,10 @@ export default function App() {
           <div className="mt-1 text-sm font-semibold text-white/90">The Hidden World Inside Your Smartphone</div>
         </div>
         <div className="pointer-events-auto flex items-center gap-2">
+          <span className={`rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] ring-1 ${status === 'playing' ? 'bg-emerald-300/15 text-emerald-100 ring-emerald-300/30' : status === 'error' ? 'bg-rose-300/15 text-rose-100 ring-rose-300/30' : 'bg-white/8 text-white/70 ring-white/15'}`}>
+            {status === 'playing' ? 'Playing' : status === 'loading' ? 'Loading' : status === 'error' ? 'Error' : status === 'ended' ? 'End' : 'Paused'}
+          </span>
+          <button onClick={() => setChaptersOpen(v => !v)} className="rounded-full border border-white/15 bg-ink/55 px-3 py-1.5 text-xs backdrop-blur">Chapters</button>
           <button onClick={() => setBoardOpen(v => !v)} className="rounded-full border border-white/15 bg-ink/55 px-3 py-1.5 text-xs backdrop-blur">Shot board</button>
           <button onClick={() => setCaptions(v => !v)} className="rounded-full border border-white/15 bg-ink/55 px-3 py-1.5 text-xs backdrop-blur">Captions {captions ? 'on' : 'off'}</button>
           <button onClick={toggleFullscreen} className="rounded-full border border-white/15 bg-ink/55 px-3 py-1.5 text-xs backdrop-blur">Fullscreen</button>
@@ -192,21 +347,30 @@ export default function App() {
       <div className="pointer-events-none absolute inset-x-0 top-[76px] flex justify-center">
         <div className="pointer-events-auto w-full max-w-3xl px-4">
           <input
-            type="range" min="0" max={chaptersData.duration || 1} step="0.05" value={Math.min(time, chaptersData.duration || 1)}
-            onChange={e => seek(parseFloat(e.target.value))}
+            type="range" min="0" max={duration || 1} step="0.05"
+            value={Math.min(activeTime, duration || 1)}
+            onPointerDown={() => { scrubbingRef.current = true; resumeAfterScrub.current = status === 'playing'; if (status === 'playing') pause(); }}
+            onChange={e => scrubTo(parseFloat(e.target.value))}
+            onPointerUp={e => { scrubbingRef.current = false; endScrub(parseFloat(e.currentTarget.value)); }}
             className="h-1 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-sky-300"
           />
+          <div className="mt-1 flex justify-between text-[10px] uppercase tracking-[0.16em] text-white/40">
+            <span>{fmt(activeTime, true)}</span>
+            <span>{chapters.length} chapters · {fmt(duration)}</span>
+          </div>
         </div>
       </div>
 
-      <div className="pointer-events-auto absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-3 bg-gradient-to-t from-ink/90 via-ink/55 to-transparent px-4 pb-4 pt-12">
-        <button onClick={toggle} className="grid h-11 w-11 place-items-center rounded-full bg-white/12 text-white ring-1 ring-white/15 hover:bg-white/20" aria-label={playing ? 'Pause' : 'Play'}>
-          {playing ? '❚❚' : '▶'}
+      <div className="pointer-events-auto absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-3 bg-gradient-to-t from-ink/92 via-ink/55 to-transparent px-4 pb-4 pt-14">
+        <button onClick={toggle} className="grid h-11 w-11 place-items-center rounded-full bg-white/12 text-white ring-1 ring-white/15 hover:bg-white/20" aria-label={status === 'playing' ? 'Pause' : 'Play'}>
+          {status === 'playing' || status === 'loading' ? '❚❚' : '▶'}
         </button>
-        <div className="min-w-[180px] text-xs tabular-nums text-white/70">
-          <div>{fmt(time)}</div>
+        <div className="min-w-[150px] text-xs tabular-nums text-white/70">
+          <div>{fmt(time, true)}</div>
           <div className="text-white/35">{fmt(duration)}</div>
         </div>
+        <button onClick={() => seek(0)} className="rounded-full border border-white/15 bg-white/6 px-3 py-1.5 text-[11px] text-white/80 hover:bg-white/12" aria-label="Restart">⟲ Restart</button>
+        <button onClick={() => { const ch = chapters[chapterIndex + 1]; if (ch) seek(Math.max(ch.gapStart, ch.t0) + 0.01); }} className="rounded-full border border-white/15 bg-white/6 px-3 py-1.5 text-[11px] text-white/80 hover:bg-white/12" aria-label="Next chapter">Next chapter</button>
         <label className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-white/55">
           VO
           <input type="range" min="0" max="1.5" step="0.01" value={volumes.vo} onChange={e => setVolumes(v => ({...v, vo: parseFloat(e.target.value)}))} className="w-24 accent-sky-300" />
@@ -220,23 +384,38 @@ export default function App() {
         </button>
       </div>
 
-      {!started && (
-        <div className="absolute inset-0 grid place-items-center bg-ink/35 backdrop-blur-[2px]">
+      {time < 0.05 && status === 'paused' && !scrubbingRef.current && (
+        <div className="absolute inset-0 grid place-items-center bg-ink/30 backdrop-blur-[2px]">
           <div className="text-center">
             <button onClick={play} className="rounded-full bg-white px-8 py-4 text-sm font-semibold text-ink">Play the film</button>
-            <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/60">The narration is locked to picture. Audio starts on tap; use the timeline or chapter buttons to navigate.</p>
+            <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/60">The narration is locked to picture. Audio starts on tap; use the timeline, chapters or ← → to navigate.</p>
+            <p className="mt-3 text-[10px] uppercase tracking-[0.2em] text-white/35">Space play · ← → seek · C captions · F fullscreen</p>
           </div>
         </div>
       )}
 
+      {chaptersOpen && (
+        <div className="absolute right-4 top-24 z-20 max-h-[60vh] w-[300px] overflow-auto rounded-2xl border border-white/12 bg-ink/85 p-3 text-xs backdrop-blur">
+          <div className="mb-2 text-[10px] uppercase tracking-[0.2em] text-sky-200/60">Chapters · 11</div>
+          {chapters.map((ch, i) => (
+            <button key={ch.id} onClick={() => { setChaptersOpen(false); seek(Math.max(ch.gapStart, ch.t0) + 0.01); }}
+              className={`block w-full rounded px-1.5 py-1.5 text-left hover:bg-white/8 ${i === chapterIndex ? 'bg-white/10 text-white' : 'text-white/65'}`}>
+              <span className="mr-2 font-mono text-[10px] text-sky-200/60">{fmt(ch.t0)}</span>
+              <span className="mr-2 text-white/35">{String(i + 1).padStart(2, '0')}</span>
+              {ch.title}
+            </button>
+          ))}
+        </div>
+      )}
+
       {boardOpen && (
-        <div className="absolute right-4 top-24 z-20 max-h-[60vh] w-[340px] overflow-auto rounded-2xl border border-white/12 bg-ink/80 p-3 text-xs backdrop-blur">
+        <div className="absolute right-4 top-24 z-20 max-h-[60vh] w-[340px] overflow-auto rounded-2xl border border-white/12 bg-ink/85 p-3 text-xs backdrop-blur">
           <div className="mb-2 text-[10px] uppercase tracking-[0.2em] text-sky-200/60">Shot board</div>
           {chapters.map(ch => (
             <div key={ch.id} className="mb-3">
               <div className="mb-1 font-semibold text-white/80">{ch.title}</div>
               {ch.shots.map(s => (
-                <button key={s.id} onClick={() => seek(s.start)} className="block w-full rounded px-1.5 py-1 text-left text-white/55 hover:bg-white/8 hover:text-white/90">
+                <button key={s.id} onClick={() => { setBoardOpen(false); seek(s.start); }} className="block w-full rounded px-1.5 py-1 text-left text-white/55 hover:bg-white/8 hover:text-white/90">
                   <span className="font-mono text-[10px] text-sky-200/60">{fmt(s.start)}</span> {s.label}
                 </button>
               ))}
