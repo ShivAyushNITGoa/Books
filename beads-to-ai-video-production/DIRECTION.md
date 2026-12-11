@@ -134,3 +134,13 @@ music duck 0.30 → 0.22 with quiet arrival punctuation in the score.
 Not copied (documented in CARRINGTON.md): the single continuous take and the
 no-music rule — our worlds/narration/score make their grammar, not their form,
 the transferable part.
+
+## User revision to the Carrington pass (2026-12-11)
+- Restored verbatim: CALCULATE/STORE/PROCESS keyword cards, abacus value HUD,
+  globe place chips, "ONE INVENTOR? ONE PLACE?" card, numeral swirl (plus the
+  Aegean sea card). In-world labels and dated lower-thirds untouched.
+- Removed: all chapter titles (the Carrington arrival titles). The opening
+  premise card remains the film's only title treatment.
+- Kept from the Carrington pass: premise card, clean phrase captions, vignette,
+  camera motion floor, optical clock + cut-on-motion, fall arrivals, hard cuts,
+  score ducking/arrival punctuation.

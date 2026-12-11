@@ -1,4 +1,4 @@
-import { CHAPTERS, DURATION, VO_END } from "./timeline";
+import { DURATION, VO_END } from "./timeline";
 import { clamp, easeOut } from "./util";
 import type { Shot } from "./director0";
 
@@ -28,19 +28,6 @@ export function drawOverlay2(c: CanvasRenderingContext2D, t: number, W: number, 
     c.save(); c.globalAlpha = a; c.fillStyle = "rgba(4,15,28,0.70)"; c.fillRect(70, 150, 970, 166); c.restore();
     txt("FROM BEADS TO AI", 100, 210, 42, "#f2dcc0", a, "left", SANS, 650, 2);
     txt("Five thousand years of computing \u2014 from counting beads to generative AI", 100, 272, 28, "#d3dfe0", a, "left", SANS, 450, 1);
-  }
-  // ---- chapter title on arrival only (Carrington: title alone, cream, top-left, gone in 3.1 s;
-  //      no ordinal, no navigation furniture over the action)
-  for (const ch of CHAPTERS) {
-    if (ch.id === "C0") continue;
-    const age = t - ch.t0;
-    if (age < 0 || age >= 3.1) continue;
-    const a = clamp(Math.min(age / 0.3, (3.1 - age) / 0.5));
-    // soft corner scrim so the title never fights bright set dressing behind it
-    const sg = c.createLinearGradient(0, 0, 760, 190);
-    sg.addColorStop(0, `rgba(3,8,16,${0.55 * a})`); sg.addColorStop(1, "rgba(3,8,16,0)");
-    c.save(); c.fillStyle = sg; c.fillRect(0, 0, 760, 190); c.restore();
-    txt(ch.title.toUpperCase(), 76, 96, ch.title.length > 30 ? 28 : ch.title.length > 24 ? 34 : 42, "#f5ead6", a, "left", SANS, 650, 4);
   }
   // ---- lower-third for the shot's label
   if (shot?.label) {
