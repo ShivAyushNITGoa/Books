@@ -75,6 +75,11 @@ export function collectEmphasis(group, pois) {
 export class DocRenderer {
   constructor(canvas) {
     this.canvas = canvas;
+    this.failed = false;
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this.failed = true;
+    }, false);
     this.renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(canvas.width, canvas.height, false);
@@ -172,6 +177,7 @@ export class DocRenderer {
   }
 
   draw(t) {
+    if (this.failed) throw new Error('WebGL context lost.');
     const ch = chapterAt(t);
     if (!ch) return;
     if (ch.id !== this.chapterId) {

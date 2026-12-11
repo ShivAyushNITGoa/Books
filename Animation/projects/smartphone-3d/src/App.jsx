@@ -70,6 +70,10 @@ export default function App() {
 
   const drawAt = useCallback((t) => {
     const renderer = rendererRef.current;
+    if (renderer?.failed) {
+      setFatalError('The WebGL context was lost — reload the page to restore the 3D view.');
+      return;
+    }
     if (renderer) {
       try {
         renderer.draw(t);
