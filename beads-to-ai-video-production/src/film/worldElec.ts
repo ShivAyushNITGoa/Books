@@ -282,7 +282,7 @@ export function buildLabs(): World {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(220, 90), new THREE.MeshStandardMaterial({ map: texGround(0x4a4a48, 8, [60, 24], true), roughness: 0.55, metalness: 0.15 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.position.set(25, 0, 0); scene.add(floor);
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(220, 90), mat(0x16181c, { roughness: 1 })); ceil.rotation.x = Math.PI / 2; ceil.position.set(25, 5.6, 0); scene.add(ceil);
-  for (let x = -20; x < 100; x += 6) for (const z of [-6, 2, 10]) { const lp = box(scene, 0.9, 0.06, 0.25, mat(0xffffff, { emissive: 0xfff2d8, emissiveIntensity: 2.2 }), x, 5.55, z, false); void lp; }
+  for (let x = -20; x < 100; x += 6) for (const z of [-6, 2, 10]) { const lp = box(scene, 0.9, 0.06, 0.25, mat(0xffffff, { emissive: 0xfff2d8, emissiveIntensity: 1.6 }), x, 5.55, z, false); void lp; }
   scene.add(new THREE.HemisphereLight(0x8aa0c0, 0x201810, 0.95));
   const dust = makeDust(400, new THREE.Vector3(40, 5, 24), new THREE.Vector3(0, 2.8, 0), 0.02, 0xfff0cc, 0.45, 0.03, 23); scene.add(dust.points);
   dust.points.frustumCulled = false;
@@ -361,7 +361,7 @@ export function buildLabs(): World {
     c.fillStyle = "#e8e0c0"; c.font = "bold 16px sans-serif"; c.textAlign = "center";
     for (let r = 0; r < 5; r++) { c.fillText(["ACCUMULATOR", "ACCUMULATOR", "MULTIPLIER", "CONSTANT TRANSMITTER", "FUNCTION TABLE"][r % 5], w / 2, 40 + r * 98); c.fillStyle = "#ffb050"; for (let k = 0; k < 10; k++) { c.beginPath(); c.arc(30 + k * 21, 62 + r * 98, 5.5, 0, 7); c.fill(); } for (let k = 0; k < 10; k++) { c.fillStyle = "#b8b8b0"; c.beginPath(); c.arc(30 + k * 21, 88 + r * 98, 7, 0, 7); c.fill(); c.fillStyle = "#222"; c.fillRect(29 + k * 21, 83 + r * 98, 2, 8); } c.fillStyle = "#e8e0c0"; }
   });
-  const panelM = new THREE.MeshStandardMaterial({ map: panelTex, roughness: 0.5, metalness: 0.4 });
+  const panelM = new THREE.MeshStandardMaterial({ map: panelTex, roughness: 0.65, metalness: 0.15 });
   const cabinets: { x: number; z: number; ry: number }[] = [];
   for (let i = 0; i < 20; i++) cabinets.push({ x: -10 + i * 1.0, z: 0, ry: 0 });
   for (let i = 0; i < 10; i++) { cabinets.push({ x: -10.5, z: 1.0 + i * 1.0, ry: Math.PI / 2 }); cabinets.push({ x: 10.5, z: 1.0 + i * 1.0, ry: -Math.PI / 2 }); }
@@ -416,7 +416,7 @@ export function buildLabs(): World {
     const p = makePerson({ outfit: "formal", top: color as number, bottom: fem ? new THREE.Color(color as number).multiplyScalar(0.55).getHex() : 0x2d2b28, under: 0xf0e7d2, accent: 0x7a2f36, hair: [0x2a1a10, 0x7a5a30, 0x1a1410][i], hairStyle: fem ? (i ? "bob" : "bun") : "sidePart", skin: [0xe0b896, 0xd8a67c, 0xc08a64][i], female: fem as boolean, lower: fem ? "skirt" : "trousers", accessories: fem ? ["collar", "brooch", "earrings"] : ["tie", "glasses", "buttons"] } as any);
     p.group.position.set(LAB.eniac + 3.2 + (dx as number) * 1.4 + 3, 0, z as number); p.group.rotation.y = Math.PI + 0.1 * i; scene.add(p.group); ops.push(p);
   });
-  spot(LAB.eniac, -5, 0xffe0b0, 900); spot(LAB.eniac - 6, -3, 0xffe0b0, 600); spot(LAB.eniac + 6, -3, 0xffe0b0, 600);
+  spot(LAB.eniac, -5, 0xffe0b0, 380); spot(LAB.eniac - 6, -3, 0xffe0b0, 260); spot(LAB.eniac + 6, -3, 0xffe0b0, 260);
   point(scene, [LAB.eniac, 3.5, -2], 0xffe0b0, 120, 30, 2);
   /* ---- Manchester Baby + EDSAC ---- */
   const bb = new THREE.Group(); bb.position.set(LAB.baby, 0, -2.2); scene.add(bb);
@@ -430,7 +430,7 @@ export function buildLabs(): World {
   const ed = new THREE.Group(); ed.position.set(LAB.baby + 7, 0, -2.2); scene.add(ed);
   for (let i = 0; i < 4; i++) box(ed, 0.9, 2.4, 0.6, mat(0x2a3138, { metalness: 0.6, roughness: 0.5 }), -2.0 + i * 1.0, 1.2, 0);
   const mercG = new THREE.CylinderGeometry(0.035, 0.035, 1.5, 14);
-  const merc = instanced(mercG, mat(0xcdd2d8, { metalness: 1, roughness: 0.2 }), Array.from({ length: 64 }, (_, i) => { const m = mx(-2.4 + (i % 16) * 0.12 + 0.2 * Math.floor(i / 32), 0.9 + Math.floor((i % 32) / 16) * 0.8 - 0.0, 0.34); return m.multiply(new THREE.Matrix4().makeRotationZ(Math.PI / 2)); }));
+  const merc = instanced(mercG, mat(0x9aa2ac, { metalness: 0.7, roughness: 0.55 }), Array.from({ length: 64 }, (_, i) => { const m = mx(-2.4 + (i % 16) * 0.12 + 0.2 * Math.floor(i / 32), 0.9 + Math.floor((i % 32) / 16) * 0.8 - 0.0, 0.34); return m.multiply(new THREE.Matrix4().makeRotationZ(Math.PI / 2)); }));
   ed.add(merc);
   const edTubes = instanced(tg, new THREE.MeshStandardMaterial({ color: 0x331a0a, emissive: 0xff8a30, emissiveIntensity: 1.4, roughness: 0.2 }), Array.from({ length: 300 }, (_, i) => mx(-2.4 + (i % 30) * 0.15, 0.3 + Math.floor(i / 30) * 0.12, 0.34)));
   ed.add(edTubes);
@@ -441,7 +441,7 @@ export function buildLabs(): World {
   for (let i = 0; i < 2; i++) { const cx = LAB.eniac - 6.5 + i * 0.85; box(scene, 0.7, 0.4, 0.5, M.walnut(), cx, 0.2, -4.2); for (let k = 0; k < 6; k++) cyl(scene, 0.045, 0.055, 0.22, mat(0xc8b89a, { roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.8 }), cx - 0.22 + (k % 3) * 0.22, 0.5, -4.2 + Math.floor(k / 3) * 0.18, 10); }
   box(scene, 0.9, 0.06, 0.5, M.iron(), LAB.eniac + 5.4, 0.55, -3.4); for (const sx of [-0.4, 0.4]) for (const sz of [-0.2, 0.2]) cyl(scene, 0.03, 0.03, 0.52, M.steel(), LAB.eniac + 5.4 + sx, 0.27, -3.4 + sz, 8);
   for (let i = 0; i < 5; i++) box(scene, 0.16, 0.03, 0.05, M.steel(), LAB.eniac + 5.15 + i * 0.13, 0.6, -3.35 + (i % 2) * 0.08);
-  spot(LAB.baby, -1.5, 0xc0d8ff, 420); spot(LAB.baby + 7, -1.5, 0xffd8a8, 420);
+  spot(LAB.baby, -1.5, 0xc0d8ff, 260); spot(LAB.baby + 7, -1.5, 0xffd8a8, 260);
   shadowAll(scene);
   const tgt = new THREE.Vector3();
   const mh = new THREE.Matrix4();
@@ -471,7 +471,7 @@ export function buildLabs(): World {
       const ts = Math.floor(t * 12);
       for (let i = 0; i < neonBase.length; i++) {
         const cyc = ((ts + Math.floor(neonBase[i] * 20) + (i % 10)) % 10) === (Math.floor(neonBase[i] * 10) % 10) ? 1 : (neonBase[i] > 0.78 ? 0.7 : 0.28);
-        col3.setRGB(1.0 * cyc * 2, 0.55 * cyc * 2, 0.15 * cyc * 2); neons.setColorAt(i, col3);
+        col3.setRGB(1.0 * cyc * 0.78, 0.55 * cyc * 0.78, 0.15 * cyc * 0.78); neons.setColorAt(i, col3);
       }
       if (neons.instanceColor) neons.instanceColor.needsUpdate = true;
       tubeHero.setGlow(0.7 + 0.3 * Math.sin(t * 5));

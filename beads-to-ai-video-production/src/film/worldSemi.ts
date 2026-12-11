@@ -46,7 +46,7 @@ export function buildSemi(): World {
     const s = new THREE.SpotLight(color, inten * 0.12, 24, 0.7, 0.8, 2); s.position.set(x + 1.2, 4.0, 3.0); s.target.position.set(x, 0.6, 0); s.castShadow = true; s.shadow.mapSize.set(1024, 1024); scene.add(s, s.target);
     const r = new THREE.PointLight(0x4a7ad0, 4, 6, 2); r.position.set(x - 1.5, 1.2, -1.5); scene.add(r);
   };
-  [SX.tubes, SX.transistor, SX.compare, SX.ic, SX.wafer, SX.cpu].forEach((x, i) => softbox(x, i === 4 ? 0xffe0b0 : 0xfff0e0, i === 4 ? 150 : i === 5 ? 200 : 380));
+  [SX.tubes, SX.transistor, SX.compare, SX.ic, SX.wafer, SX.cpu].forEach((x, i) => softbox(x, i === 4 ? 0xffe0b0 : 0xfff0e0, i === 4 ? 150 : i === 5 ? 200 : i === 2 ? 260 : 380));
   const pedestal = (x: number, w = 2.2) => { cyl(scene, w / 2, w / 2 + 0.05, 0.12, mat(0x1a1f28, { metalness: 0.8, roughness: 0.25 }), x, 0.06, 0, 48); };
   [SX.tubes, SX.transistor, SX.compare, SX.ic, SX.wafer, SX.cpu].forEach((x) => pedestal(x));
   /* tubes: wall + hero + electron stream */
@@ -89,6 +89,9 @@ export function buildSemi(): World {
   const cmp = new THREE.Group(); cmp.position.set(SX.compare, 0.12, 0); scene.add(cmp);
   const t2 = makeVacuumTube(); t2.group.scale.setScalar(7); t2.group.position.set(-1.0, 0, 0); cmp.add(t2.group);
   const tc = makeTransistorCan(); tc.scale.setScalar(55); tc.position.set(0.0, 0.14, 0); cmp.add(tc);
+  // brushed (not mirror) finish so the can stops blowing out under the softbox
+  const brushed = mat(0xb9c0c7, { metalness: 0.85, roughness: 0.42 });
+  tc.traverse((o) => { const mm = o as THREE.Mesh; if (!mm.isMesh) return; const g = mm.geometry as THREE.CylinderGeometry; if (g.type === "SphereGeometry" || (g.parameters && (g.parameters.radiusTop ?? 0) > 0.001)) mm.material = brushed; });
   const ch = makeChip(0.04, 0.012, 7); ch.scale.setScalar(16); ch.position.set(0.9, 0.08, 0); cmp.add(ch);
   const ruler = labelPlane(["0 ─────── 5 ─────── 10 cm"], 3.2, 0.12, { bg: "#c9a468", px: 34 }); ruler.rotation.x = -Math.PI / 2; ruler.position.set(0, 0.002, 0.7); cmp.add(ruler);
   ["VACUUM TUBE", "TRANSISTOR", "INTEGRATED CIRCUIT"].forEach((s, i) => { const l = labelPlane(s, 0.78, 0.12, { bg: "#0b1c2c", fg: "#ffe0a8", px: 36, emissive: true }); l.position.set(-1.0 + i * 0.95, 1.45 - i * 0.2, 0.3); cmp.add(l); });
@@ -201,7 +204,7 @@ export const POI_PC: Record<string, POI> = {
   kid: { c: [PX.home - 0.1, 1.2, -1.2], r: 2.6, az: 0.5, hgt: 0.2, fov: 34 },
   office: { c: [PX.office, 1.3, -2], r: 7.5, az: 0.35, hgt: 1.3, fov: 38 },
   ibm: { c: [PX.office + 0.28, 1.0, -3.4], r: 1.6, az: 0.2, hgt: 0.35, fov: 30 },
-  ibmScreen: { c: [PX.office + 0.28, 0.95, -3.4], r: 0.85, az: 0.0, hgt: 0.1, fov: 28 },
+  ibmScreen: { c: [PX.office + 0.28, 0.95, -3.4], r: 1.0, az: -0.5, hgt: 0.55, fov: 28 },
   officeRows: { c: [PX.office, 1.0, -6], r: 9, az: -0.2, hgt: 1.0, fov: 36 },
   mac: { c: [PX.mac, 1.0, -1.25], r: 1.3, az: 0.25, hgt: 0.3, fov: 30 },
   macScreen: { c: [PX.mac, 0.98, -1.12], r: 0.5, az: 0.0, hgt: 0.05, fov: 26 },
@@ -223,7 +226,7 @@ export function buildPC(): World {
   mk(PX.mac, 10.5, 7.5, mat(0xeeeeea, { roughness: 0.95 }), mat(0xffffff, { map: texWood(0xc9a46a, 6, [5, 4], 10), roughness: 0.55 }), mat(0xf4f4f0, { roughness: 1 }));
   scene.add(new THREE.HemisphereLight(0xffeedd, 0x302018, 0.25));
   const lamp = (x: number, c: number, i: number, y = 2.7, z = -1) => { const l = new THREE.PointLight(c, i * 0.3, 14, 2); l.position.set(x, y, z); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.002; scene.add(l); return l; };
-  lamp(PX.garage + 0.5, 0xffc880, 38, 2.7, 0.5); lamp(PX.home - 1, 0xffb060, 30, 2.6, 0.3); lamp(PX.office, 0xf0ffe8, 36, 3.0, -2); lamp(PX.mac, 0xfff8f0, 44, 2.8, 0.3);
+  lamp(PX.garage + 0.5, 0xffc880, 38, 2.7, 0.5); lamp(PX.home - 1, 0xffb060, 42, 2.6, 0.3); lamp(PX.office, 0xf0ffe8, 36, 3.0, -2); lamp(PX.mac, 0xfff8f0, 36, 2.8, 0.3);
   point(scene, [PX.garage - 1.2, 1.4, -1.2], 0xff5a40, 5, 4, 2);
   // ---- garage: altair + bench ----
   const g = new THREE.Group(); g.position.set(PX.garage, 0, -1.6); scene.add(g);
@@ -253,6 +256,9 @@ export function buildPC(): World {
   const iron = new THREE.Group(); iron.position.set(0.7, PCDESK + 0.05, 0.3); iron.rotation.y = 0.5; g.add(iron);
   cyl(iron, 0.007, 0.007, 0.24, mat(0x1a1a1a, { roughness: 0.5 }), 0, 0, 0, 8, "x"); cyl(iron, 0.002, 0.002, 0.05, M.steel(), -0.14, 0, 0, 6, "x");
   const smoke = glowSprite(0xdddddd, 0.15, 0); smoke.position.set(0.55, PCDESK + 0.15, 0.25); g.add(smoke);
+  // bare PCB on the bench rear where the hobbyist's hand actually works
+  box(g, 0.36, 0.015, 0.26, mat(0x1b5a34, { roughness: 0.5 }), 0.42, PCDESK + 0.045, -0.42);
+  for (let i = 0; i < 6; i++) box(g, 0.05, 0.03, 0.03, mat(0x22242a, { roughness: 0.4 }), 0.3 + (i % 3) * 0.11, PCDESK + 0.065, -0.48 + Math.floor(i / 3) * 0.12);
   for (let i = 0; i < 3; i++) box(g, 0.7, 0.04, 0.5, M.oak(), -1.4, 1.5 + i * 0.5, -0.4);
   // the garage shelves earn their keep: manuals, parts boxes and an old radio
   const shBooks = makeBooks(7, 11, 0.24, 0.17); shBooks.group.position.set(-1.72, 1.54, -0.42); g.add(shBooks.group);
@@ -262,7 +268,7 @@ export function buildPC(): World {
   const peg = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.4), new THREE.MeshStandardMaterial({ color: 0x8a6a42, roughness: 0.9 })); peg.position.set(0.5, 1.9, -1.6 - 0.0 + 0.55); g.add(peg);
   for (let i = 0; i < 8; i++) box(g, 0.02, 0.2 + (i % 3) * 0.05, 0.02, M.steel(), -1 + i * 0.3, 1.9 + ((i * 7) % 3) * 0.2, -1.0);
   const hobby = makePerson({ outfit: "casual", top: 0x6f4a34, bottom: 0x2f4a6a, under: 0xe3d3ae, accent: 0x27364f, hair: 0x2a1a10, hairStyle: "sidePart", facialHair: "beard", skin: 0xc79a78, build: "broad", sleeves: "rolled", accessories: ["collar", "belt", "watch"] });
-  hobby.group.position.set(PX.garage - 0.05, 0, -2.5); scene.add(hobby.group);
+  hobby.group.position.set(PX.garage - 0.05, 0, -2.25); scene.add(hobby.group);
   // ---- home: Apple II ----
   const h = new THREE.Group(); h.position.set(PX.home, 0, -1.6); scene.add(h);
   const hd = makeDesk(2.2, 0.8, PCDESK, M.walnut()); h.add(hd);
@@ -287,7 +293,7 @@ export function buildPC(): World {
   for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { const x = -4 + c * 2, z = -3 - r * 2.6; const d = makeDesk(1.4, 0.7, PCDESK, mat(0xb9b3a0, { roughness: 0.6 })); d.position.set(PX.office + x, 0, z); scene.add(d); if (r + c > 0) { rowsM.push(mx(PX.office + x, PCDESK + 0.17, z - 0.1)); } }
   const miniCRT = instanced(new THREE.BoxGeometry(0.34, 0.28, 0.34), mat(0xd6d0b8, { roughness: 0.55 }), rowsM); scene.add(miniCRT);
   const miniScr = instanced(new THREE.PlaneGeometry(0.26, 0.2), new THREE.MeshBasicMaterial({ color: 0x5a3a08, toneMapped: false }), rowsM.map((m) => { const p = new THREE.Vector3(); p.setFromMatrixPosition(m); return mx(p.x, p.y + 0.01, p.z + 0.175); })); scene.add(miniScr);
-  for (let i = 0; i < 30; i++) box(scene, 0.9, 0.04, 0.3, mat(0xffffff, { emissive: 0xf0ffe8, emissiveIntensity: 2 }), PX.office - 4 + (i % 5) * 2, 3.15, -2 - Math.floor(i / 5) * 2.2, false);
+  for (let i = 0; i < 30; i++) box(scene, 0.9, 0.04, 0.3, mat(0xffffff, { emissive: 0xf0ffe8, emissiveIntensity: 1.15 }), PX.office - 4 + (i % 5) * 2, 3.15, -2 - Math.floor(i / 5) * 2.2, false);
   const dsk = makeDesk(1.7, 0.8, PCDESK, mat(0xc4bfa8, { roughness: 0.6 })); o.add(dsk);
   const ibmMon = makeCRT({ w: 0.38, h: 0.32, d: 0.4, color: 0xd6d0b8, screen: iCRT, sw: 0.3, sh: 0.24 }); ibmMon.group.position.set(0.28, PCDESK + 0.1 + 0.065, -0.1); o.add(ibmMon.group);
   box(o, 0.5, 0.11, 0.42, mat(0xd6d0b8, { roughness: 0.55 }), 0.28, PCDESK + 0.055, -0.1);
@@ -310,8 +316,9 @@ export function buildPC(): World {
   cable([[0.4, 0.015, 0.25], [0.35, 0.01, 0.1], [0.1, 0.01, 0.0]], 0.0018, 0x1a1a1a, m, 14);
   const pad = box(m, 0.22, 0.003, 0.2, mat(0x2a2a30, { roughness: 0.9 }), 0.4, PCDESK + 0.0015, 0.3);
   void pad;
-  const macUser = makePerson({ outfit: "modern", top: 0x1d1d20, bottom: 0x2c3e55, accent: 0xf0f0f0, hair: 0x4a3a2a, hairStyle: "bob", skin: 0xe0b896, female: true, lower: "jeans", shoe: "sneakers", accessories: ["watch"] });
+  const macUser = makePerson({ outfit: "modern", top: 0x8a5f74, bottom: 0x2c3e55, accent: 0xf0f0f0, hair: 0x6b4e33, hairStyle: "bob", skin: 0xe0b896, female: true, lower: "jeans", shoe: "sneakers", accessories: ["watch"] });
   macUser.group.position.set(PX.mac, 0, 0.35); macUser.group.rotation.y = Math.PI; scene.add(macUser.group);
+  const macFill = new THREE.PointLight(0xffe2c8, 9, 7, 2); macFill.position.set(PX.mac + 1.1, 1.9, 2.3); scene.add(macFill);
   const chair2 = makeChair(0x2a2a2a, 0.46); chair2.position.set(PX.mac, 0, 0.9); chair2.rotation.y = Math.PI; scene.add(chair2);
   shadowAll(scene);
   const dust = makeDust(160, new THREE.Vector3(60, 3, 12), new THREE.Vector3(18, 1.7, -2), 0.012, 0xfff0cc, 0.35, 0.02, 12); scene.add(dust.points); dust.points.frustumCulled = false;
@@ -326,7 +333,7 @@ export function buildPC(): World {
       for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) { const on = r === 0 ? (n >> (15 - i)) & 1 : (((n * 7) >> (15 - i)) & 1); col.setRGB(on ? 3 : 0.12, on ? 0.12 : 0.0, 0.05); leds.setColorAt(r * 16 + i, col); }
       leds.instanceColor!.needsUpdate = true;
       smoke.position.y = PCDESK + 0.15 + ((t * 0.3) % 1) * 0.3; (smoke.material as THREE.SpriteMaterial).opacity = 0.18 * (1 - ((t * 0.3) % 1));
-      hobby.idle(t); tgt.set(PX.garage - 0.1 + (Math.floor(t * 2) % 8) * 0.026 - 0.1, PCDESK + 0.28, -1.6 + 0.3); reachArm(hobby, "R", tgt);
+      hobby.idle(t); tgt.set(PX.garage + 0.42 + 0.05 * Math.sin(t * 1.7), PCDESK + 0.19, -2.02); reachArm(hobby, "R", tgt);
       scope.draw((c, w, hh) => { c.fillStyle = "#031a10"; c.fillRect(0, 0, w, hh); c.strokeStyle = "#5dffa8"; c.lineWidth = 2; c.beginPath(); for (let x = 0; x < w; x++) { const y = hh / 2 + (Math.sin((x + t * 90) * 0.12) > 0 ? -30 : 30); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); });
       // Apple II text screen
       const ka = Math.floor(t * 5);

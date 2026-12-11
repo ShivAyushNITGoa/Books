@@ -157,7 +157,7 @@ export function buildNet(): World {
   const caps = ["CAMERA", "MAP", "LIBRARY", "CALCULATOR", "COMMUNICATION", "ENTERTAINMENT", "COMPUTER"];
   const capM = caps.map((c, i) => { const m = labelPlane(c, 1.7, 0.36, { bg: "#0a1424", fg: ["#ffd08a", "#8affc0", "#ffe0a0", "#a0d0ff", "#ffa0c0", "#d0a0ff", "#ffffff"][i], px: 52, emissive: true, border: "#3a6aa8" }); dv.add(m); return m; });
   const tCaps = T("Your smartphone is now a camera");
-  spot(NX.devices, 9, 6, NX.devices, 0.8, 0, 0xfff0e0, 1400, 0.9);
+  spot(NX.devices, 9, 6, NX.devices, 0.8, 0, 0xfff0e0, 900, 0.9);
   { const bk = new THREE.Mesh(new THREE.PlaneGeometry(30, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x2a4a72).multiplyScalar(0.4) })); bk.position.set(NX.devices, 2.4, -7.5); scene.add(bk); const rim = new THREE.Mesh(new THREE.TorusGeometry(9, 0.03, 8, 96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x6ad0ff).multiplyScalar(0.5) })); rim.rotation.x = Math.PI / 2; rim.position.set(NX.devices, 0.12, 0); scene.add(rim); }
   shadowAll(scene);
   const dust = makeDust(260, new THREE.Vector3(140, 8, 40), new THREE.Vector3(40, 3, -6), 0.02, 0xcfe4ff, 0.35, 0.03, 5); scene.add(dust.points); dust.points.frustumCulled = false;

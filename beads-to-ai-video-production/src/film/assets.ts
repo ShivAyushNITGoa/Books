@@ -221,7 +221,7 @@ export function makeAntikythera() {
   box(W + 0.016, 0.008, 0.034, 0, -H / 2 - 0.004, 0);
   box(0.008, H + 0.016, 0.034, -W / 2 - 0.004, 0, 0);
   box(0.008, H + 0.016, 0.034, W / 2 + 0.004, 0, 0);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.0025), M.bronze(21, 0.5));
+  const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.0025), M.bronze(21, 0.62));
   back.position.set(0, 0, -0.0125);
   back.castShadow = back.receiveShadow = true;
   frame.add(back);

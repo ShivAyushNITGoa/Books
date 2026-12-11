@@ -79,7 +79,9 @@ function paint(t: number) {
 
 /* ---------------- clock: the VO element (fallback: rAF, silent) ---------------- */
 if (!NOAUDIO) vo.src = voUrl;
+vo.defaultPlaybackRate = 1;
 vo.playbackRate = 1; // never time-stretch the narration
+vo.addEventListener("ratechange", () => { if (vo.playbackRate !== 1) vo.playbackRate = 1; });
 let audioClock = false; // true once the VO element is actually playing
 let fbT = 0; // fallback clock position (used only while the VO is blocked/absent)
 let fbLast = 0;

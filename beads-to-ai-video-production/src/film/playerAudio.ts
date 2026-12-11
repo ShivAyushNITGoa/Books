@@ -29,7 +29,11 @@ export function prepareAudio(onStage: (s: string) => void): Promise<Stems> {
       const el = new Audio();
       el.preload = "auto";
       el.src = URL.createObjectURL(blob);
+      // the narration always plays at its original speed — lock the rate and
+      // re-assert it if anything (browser UI, extensions, media keys) changes it
+      el.defaultPlaybackRate = 1;
       el.playbackRate = 1;
+      el.addEventListener("ratechange", () => { if (el.playbackRate !== 1) el.playbackRate = 1; });
       await new Promise<void>((res, rej) => {
         el.onloadedmetadata = () => res();
         el.onerror = () => rej(new Error("VO decode failed"));

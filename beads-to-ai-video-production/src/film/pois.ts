@@ -28,9 +28,9 @@ export const POIS: Record<string, Record<string, POI>> = {
 
 /** per-world grade defaults (exposure / bloom / vignette) */
 export const LOOKS: Record<string, Partial<Shot>> = {
-  workshop: { exposure: 1.05, bloomThr: 1.0 }, sea: { exposure: 1.05, bloom: 0.4, bloomThr: 1.0 }, agora: { exposure: 0.92, bloomThr: 1.0 },
+  workshop: { exposure: 1.0, bloomThr: 1.0 }, sea: { exposure: 1.05, bloom: 0.4, bloomThr: 1.0 }, agora: { exposure: 0.92, bloomThr: 1.0 },
   mech: { exposure: 0.9, bloom: 0.22, bloomThr: 1.0, vig: 0.4 }, loom: { exposure: 1.0, bloom: 0.3, bloomThr: 1.0 }, ada: { exposure: 0.95, bloom: 0.25, bloomThr: 1.0, vig: 0.45 },
-  census: { exposure: 1.0, bloom: 0.25, bloomThr: 1.0 }, turing: { exposure: 1.15, bloom: 0.25, bloomThr: 1.0 }, labs: { exposure: 1.1, bloom: 0.4, bloomThr: 1.0 },
+  census: { exposure: 1.0, bloom: 0.25, bloomThr: 1.0 }, turing: { exposure: 1.15, bloom: 0.25, bloomThr: 1.0 }, labs: { exposure: 1.03, bloom: 0.32, bloomThr: 1.0 },
   semi: { exposure: 1.0, bloom: 0.3, bloomThr: 1.0 }, pc: { exposure: 0.94, bloom: 0.25, bloomThr: 1.0 }, net: { exposure: 1.05, bloom: 0.45, bloomThr: 1.0 },
   deep: { exposure: 1.1, bloom: 0.3, bloomThr: 1.0 }, ai: { exposure: 1.05, bloom: 0.4, bloomThr: 1.0 }, recap: { exposure: 1.1, bloom: 0.35, bloomThr: 1.0 },
 };

@@ -95,7 +95,7 @@ export function buildWorkshop(): World {
   scene.add(olive, trunk);
 
   /* ---- lighting ---- */
-  const sun = new THREE.DirectionalLight(0xffe2b0, 2.9);
+  const sun = new THREE.DirectionalLight(0xffe2b0, 1.9);
   sun.position.set(-1.6, 4.2, -9);
   sun.target.position.set(0.2, 0.7, -0.4);
   sun.castShadow = true;
@@ -294,7 +294,7 @@ export function buildWorkshop(): World {
   scene.add(smith.group);
   const dust = makeDust(200, new THREE.Vector3(3.2, 2.6, 3.2), new THREE.Vector3(0.2, 1.6, -1.0), 0.016, 0xfff0cc, 0.6, 0.03, 8);
   scene.add(dust.points);
-  const fl1 = glowSprite(0xffe2a8, 3.4, 0.35);
+  const fl1 = glowSprite(0xffe2a8, 3.4, 0.25);
   fl1.position.set(0, 1.85, Z0 + 0.3);
   scene.add(fl1);
 

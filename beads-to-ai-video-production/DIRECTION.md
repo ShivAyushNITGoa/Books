@@ -95,3 +95,17 @@ defects, all fixed and re-shot:
 - Headless-Chromium frame sweeps at 26/60/95/120/180/183/260/322/390/460/560/646/720/760/
   830/880/920/960/1005/1080 s: zero page errors.
 - The preview's QA hook now exposes the shot list (`window.animations.shots`).
+
+## Lighting / VO-speed / bug pass (2026-12-11)
+- VO plays at original speed, enforced: `defaultPlaybackRate = 1` plus a `ratechange`
+  snap-back guard in both the player (`playerAudio.ts`) and the preview deck; the film
+  clock is the VO `<audio>` element, so picture cannot drift off the words
+  (browser-verified: duration 1120.29 s, rate 1, tamper to 1.7 reverts to 1).
+- Lighting trimmed where highlights clipped: electronics-lab spots/ceiling/neon drive,
+  semiconductor softbox, brushed (non-mirror) transistor can, dimmer mercury lines,
+  workshop sun, devices spot, office ceiling panels; dark shots lifted (Mac user fill
+  light + lighter outfit, home lamp). ENIAC panel material made matte so close-ups read.
+- Bugs fixed: hobbyist's reach target was 1.2 m from his shoulder (arm max 0.59 m) —
+  he now works a PCB on the bench within reach; the IBM screen close-up camera sat
+  inside the office clerk (pure-black frames) and now uses a three-quarter angle.
+- Verified: typecheck, both builds, 343-shot audit clean, QA sweeps error-free.
