@@ -25,7 +25,7 @@ export class Overlay {
     this.scale = this.w / W;
   }
 
-  draw(t, showCaptions = true) {
+  draw(t, showCaptions = true, captionInset = 96) {
     const ctx = this.ctx;
     const ch = chapterAt(t);
     const shot = shotAt(t);
@@ -34,7 +34,7 @@ export class Overlay {
     this.drawTopBar(ctx, t, ch);
     if (ch?.inGap) this.drawChapterCard(ctx, t, ch);
     if (shot && !ch?.inGap) this.drawLowerThird(ctx, t, shot);
-    if (showCaptions) this.drawCaptions(ctx, t);
+    if (showCaptions) this.drawCaptions(ctx, t, captionInset);
     if (ch?.credits) this.drawCredits(ctx, t, ch);
   }
 
@@ -129,10 +129,14 @@ export class Overlay {
     ctx.restore();
   }
 
-  drawCaptions(ctx, t) {
+  drawCaptions(ctx, t, inset = 96) {
     const cue = cueAt(t);
     if (!cue || t < cue.start - 0.02 || t > cue.end + 0.02) return;
     const s = this.scale;
+    const fadeIn = Math.min(1, Math.max(0, (t - cue.start) / 0.14));
+    const fadeOut = Math.min(1, Math.max(0, (cue.end + 0.24 - t) / 0.22));
+    const alpha = Math.min(fadeIn, fadeOut);
+    if (alpha <= 0.01) return;
     const words = cue.words || [];
     const current = words.findIndex(w => t >= w.s && t <= w.e);
     const tokens = [];
@@ -156,6 +160,7 @@ export class Overlay {
       }
     }
     ctx.save();
+    ctx.globalAlpha = alpha;
     ctx.font = `600 ${38 * s}px Inter, system-ui, sans-serif`;
     ctx.textBaseline = 'middle';
     const maxWidth = this.w * 0.82;
@@ -176,17 +181,19 @@ export class Overlay {
     pushLine();
     const lineH = 46 * s;
     const totalH = Math.max(1, lines.length) * lineH;
-    const bottom = this.h - 96 * s;
+    const bottom = this.h - inset * s;
     const top = bottom - totalH;
-    const padX = 26 * s;
-    const padY = 16 * s;
+    const padX = 22 * s;
+    const padY = 10 * s;
     const maxLine = Math.max(...lines.map(l => l.width), 1);
-    ctx.fillStyle = 'rgba(4,9,16,.64)';
-    roundRect(ctx, this.w / 2 - maxLine / 2 - padX, top - padY, maxLine + padX * 2, totalH + padY * 2, 18 * s);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(160,200,255,.16)';
-    ctx.lineWidth = 1.2 * s;
-    ctx.stroke();
+    const scrim = ctx.createLinearGradient(0, top - padY, 0, top + totalH + padY);
+    scrim.addColorStop(0, 'rgba(3,7,13,0)');
+    scrim.addColorStop(0.55, 'rgba(3,7,13,.28)');
+    scrim.addColorStop(1, 'rgba(3,7,13,0)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(this.w / 2 - maxLine / 2 - padX * 2, top - padY, maxLine + padX * 4, totalH + padY * 2);
+    ctx.shadowColor = 'rgba(0,0,0,.55)';
+    ctx.shadowBlur = 16 * s;
     let yy = top + lineH / 2;
     for (const ln of lines) {
       let xx = this.w / 2 - ln.width / 2;
@@ -201,6 +208,7 @@ export class Overlay {
       }
       yy += lineH;
     }
+    ctx.shadowBlur = 0;
     ctx.restore();
   }
 

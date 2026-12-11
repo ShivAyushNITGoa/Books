@@ -24,6 +24,12 @@ M mute · C captions · F fullscreen · 1–9 jump to a chapter. Scrubbing previ
 frames live and commits the seek in one step; volume and caption preference are
 remembered between sessions.
 
+Chrome (title bar, scrubber, control bar) fades out ~1.6 s after pointer
+activity while playing and returns on pointer movement, pause or scrub, so the
+frame belongs to the film while it runs. Captions sit above the scrubber and
+control bar (never inside them), fade in/out over ~0.15–0.2 s instead of
+cutting, and use a soft scrim plus text shadow rather than a hard box.
+
 `usePlayer` keeps the transport in one place: `loading → playing → paused → ended`,
 with a single `requestAnimationFrame` loop that draws `audio.currentTime` every
 frame and throttles only the text readout. Playback starts are tokenised so a

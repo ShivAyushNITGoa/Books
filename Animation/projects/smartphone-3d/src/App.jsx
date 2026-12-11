@@ -52,8 +52,13 @@ export default function App() {
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [fullscreen, setFullscreen] = useState(false);
+  const [chrome, setChrome] = useState(true);
+  const insetRef = useRef(150);
+  const scrubbingRef = useRef(false);
+  const hideTimer = useRef(0);
 
   captionsRef.current = captions;
+  scrubbingRef.current = player.scrubbing;
 
   const toastTimer = useRef(0);
   const showToast = useCallback((msg) => {
@@ -73,8 +78,36 @@ export default function App() {
       }
     }
     const overlay = overlayRef.current;
-    if (overlay) overlay.draw(t, captionsRef.current);
+    if (overlay) overlay.draw(t, captionsRef.current, insetRef.current);
   }, [showToast]);
+
+  useEffect(() => {
+    if (player.status !== 'playing') {
+      setChrome(true);
+      return undefined;
+    }
+    const reveal = () => {
+      setChrome(true);
+      clearTimeout(hideTimer.current);
+      hideTimer.current = setTimeout(() => {
+        if (!scrubbingRef.current) setChrome(false);
+      }, 1800);
+    };
+    window.addEventListener('pointermove', reveal);
+    window.addEventListener('pointerdown', reveal);
+    window.addEventListener('keydown', reveal);
+    reveal();
+    return () => {
+      clearTimeout(hideTimer.current);
+      window.removeEventListener('pointermove', reveal);
+      window.removeEventListener('pointerdown', reveal);
+      window.removeEventListener('keydown', reveal);
+    };
+  }, [player.status]);
+
+  useEffect(() => {
+    insetRef.current = chrome ? 214 : 96;
+  }, [chrome]);
 
   const metaAt = useCallback((t) => {
     const ch = chapterAt(t);
@@ -196,12 +229,12 @@ export default function App() {
         )}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-5">
+      <div className={`pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-5 transition-opacity duration-300 ${chrome ? 'opacity-100' : 'opacity-0'}`}>
         <div>
           <div className="text-[11px] uppercase tracking-[0.24em] text-sky-200/60">Narration-locked 3D documentary</div>
           <div className="mt-1 text-sm font-semibold text-white/90">The Hidden World Inside Your Smartphone</div>
         </div>
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className={`flex items-center gap-2 ${chrome ? 'pointer-events-auto' : 'pointer-events-none'}`}>
           <span className={`rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] ring-1 ${player.status === 'playing' ? 'bg-emerald-300/15 text-emerald-100 ring-emerald-300/30' : player.status === 'error' ? 'bg-rose-300/15 text-rose-100 ring-rose-300/30' : 'bg-white/8 text-white/70 ring-white/15'}`}>
             {statusLabel}
           </span>
@@ -212,8 +245,8 @@ export default function App() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-[76px] flex justify-center">
-        <div className="pointer-events-auto w-full max-w-3xl px-4">
+      <div className={`pointer-events-none absolute inset-x-0 bottom-[152px] flex justify-center transition-opacity duration-300 ${chrome ? 'opacity-100' : 'opacity-0'}`}>
+        <div className={`w-full max-w-3xl px-4 ${chrome ? 'pointer-events-auto' : 'pointer-events-none'}`}>
           <input
             type="range" min="0" max={player.duration || 1} step="0.05"
             value={Math.min(activeTime, player.duration || 1)}
@@ -229,7 +262,7 @@ export default function App() {
         </div>
       </div>
 
-      <div className="pointer-events-auto absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-3 bg-gradient-to-t from-ink/92 via-ink/55 to-transparent px-4 pb-4 pt-14">
+      <div className={`absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-3 bg-gradient-to-t from-ink/92 via-ink/55 to-transparent px-4 pb-4 pt-14 transition-opacity duration-300 ${chrome ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`}>
         <button onClick={player.toggle} className="grid h-11 w-11 place-items-center rounded-full bg-white/12 text-white ring-1 ring-white/15 hover:bg-white/20" aria-label={player.status === 'playing' ? 'Pause' : 'Play'}>
           {player.status === 'playing' || player.status === 'loading' ? '❚❚' : '▶'}
         </button>
