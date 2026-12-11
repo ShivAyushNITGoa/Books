@@ -1,0 +1,977 @@
+[
+ {
+  "shot": "vol2-s000",
+  "startFrame": 0,
+  "endFrame": 106,
+  "action": "Clay cylinder turns on the table",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s001",
+  "startFrame": 106,
+  "endFrame": 349,
+  "action": "Cuneiform lines catch the lamp light",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s002",
+  "startFrame": 349,
+  "endFrame": 501,
+  "action": "Scribe presses the stylus",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s003",
+  "startFrame": 501,
+  "endFrame": 654,
+  "action": "Temple lamp burns low",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s004",
+  "startFrame": 654,
+  "endFrame": 836,
+  "action": "Clay cylinder turns on the table",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s005",
+  "startFrame": 836,
+  "endFrame": 979,
+  "action": "Cuneiform lines catch the lamp light",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s006",
+  "startFrame": 979,
+  "endFrame": 1208,
+  "action": "Scribe presses the stylus",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s007",
+  "startFrame": 1208,
+  "endFrame": 1346,
+  "action": "Temple lamp burns low",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s008",
+  "startFrame": 1346,
+  "endFrame": 1436,
+  "action": "Clay cylinder turns on the table",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s009",
+  "startFrame": 1436,
+  "endFrame": 1536,
+  "action": "Cuneiform lines catch the lamp light",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s010",
+  "startFrame": 1536,
+  "endFrame": 1717,
+  "action": "Scribe presses the stylus",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s011",
+  "startFrame": 1717,
+  "endFrame": 1878,
+  "action": "Temple lamp burns low",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s012",
+  "startFrame": 1878,
+  "endFrame": 2007,
+  "action": "Clay cylinder turns on the table",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s013",
+  "startFrame": 2007,
+  "endFrame": 2124,
+  "action": "Cuneiform lines catch the lamp light",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s014",
+  "startFrame": 2124,
+  "endFrame": 2303,
+  "action": "Scribe presses the stylus",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s015",
+  "startFrame": 2303,
+  "endFrame": 2437,
+  "action": "Temple lamp burns low",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol2-s016",
+  "startFrame": 2437,
+  "endFrame": 2654,
+  "action": "Royal Road couriers ride on",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s017",
+  "startFrame": 2654,
+  "endFrame": 2762,
+  "action": "Satrap collects the tribute",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s018",
+  "startFrame": 2762,
+  "endFrame": 2952,
+  "action": "Aramaic tablets stack up",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s019",
+  "startFrame": 2952,
+  "endFrame": 3091,
+  "action": "Relay horses change hands",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s020",
+  "startFrame": 3091,
+  "endFrame": 3263,
+  "action": "Royal Road couriers ride on",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s021",
+  "startFrame": 3263,
+  "endFrame": 3392,
+  "action": "Satrap collects the tribute",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s022",
+  "startFrame": 3392,
+  "endFrame": 3475,
+  "action": "Aramaic tablets stack up",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s023",
+  "startFrame": 3475,
+  "endFrame": 3587,
+  "action": "Relay horses change hands",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s024",
+  "startFrame": 3587,
+  "endFrame": 3773,
+  "action": "Royal Road couriers ride on",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s025",
+  "startFrame": 3773,
+  "endFrame": 3958,
+  "action": "Satrap collects the tribute",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s026",
+  "startFrame": 3958,
+  "endFrame": 4092,
+  "action": "Aramaic tablets stack up",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s027",
+  "startFrame": 4092,
+  "endFrame": 4233,
+  "action": "Relay horses change hands",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s028",
+  "startFrame": 4233,
+  "endFrame": 4405,
+  "action": "Royal Road couriers ride on",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s029",
+  "startFrame": 4405,
+  "endFrame": 4590,
+  "action": "Satrap collects the tribute",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s030",
+  "startFrame": 4590,
+  "endFrame": 4713,
+  "action": "Aramaic tablets stack up",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s031",
+  "startFrame": 4713,
+  "endFrame": 4934,
+  "action": "Relay horses change hands",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s032",
+  "startFrame": 4934,
+  "endFrame": 5169,
+  "action": "Royal Road couriers ride on",
+  "camera": "pan-y",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Road dust y=0"
+ },
+ {
+  "shot": "vol2-s033",
+  "startFrame": 5169,
+  "endFrame": 5289,
+  "action": "Garden channels run with water",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s034",
+  "startFrame": 5289,
+  "endFrame": 5418,
+  "action": "Tomb steps catch the sun",
+  "camera": "track-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s035",
+  "startFrame": 5418,
+  "endFrame": 5617,
+  "action": "Paradise walls enclose the green",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s036",
+  "startFrame": 5617,
+  "endFrame": 5748,
+  "action": "Paired-bull columns rise",
+  "camera": "track-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s037",
+  "startFrame": 5748,
+  "endFrame": 6002,
+  "action": "Garden channels run with water",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s038",
+  "startFrame": 6002,
+  "endFrame": 6167,
+  "action": "Tomb steps catch the sun",
+  "camera": "track-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s039",
+  "startFrame": 6167,
+  "endFrame": 6264,
+  "action": "Paradise walls enclose the green",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s040",
+  "startFrame": 6264,
+  "endFrame": 6358,
+  "action": "Paired-bull columns rise",
+  "camera": "orbit",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s041",
+  "startFrame": 6358,
+  "endFrame": 6514,
+  "action": "Garden channels run with water",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s042",
+  "startFrame": 6514,
+  "endFrame": 6623,
+  "action": "Tomb steps catch the sun",
+  "camera": "orbit",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol2-s043",
+  "startFrame": 6623,
+  "endFrame": 6816,
+  "action": "Horses graze beyond the river",
+  "camera": "pan-x",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s044",
+  "startFrame": 6816,
+  "endFrame": 7026,
+  "action": "Steppe grass bends in the wind",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s045",
+  "startFrame": 7026,
+  "endFrame": 7145,
+  "action": "Massagetae riders gather",
+  "camera": "pan-x",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s046",
+  "startFrame": 7145,
+  "endFrame": 7303,
+  "action": "Wine camp sits waiting",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s047",
+  "startFrame": 7303,
+  "endFrame": 7469,
+  "action": "Horses graze beyond the river",
+  "camera": "pan-x",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s048",
+  "startFrame": 7469,
+  "endFrame": 7622,
+  "action": "Steppe grass bends in the wind",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s049",
+  "startFrame": 7622,
+  "endFrame": 7734,
+  "action": "Massagetae riders gather",
+  "camera": "pan-x",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s050",
+  "startFrame": 7734,
+  "endFrame": 8007,
+  "action": "Wine camp sits waiting",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s051",
+  "startFrame": 8007,
+  "endFrame": 8125,
+  "action": "Horses graze beyond the river",
+  "camera": "fly-through",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s052",
+  "startFrame": 8125,
+  "endFrame": 8291,
+  "action": "Steppe grass bends in the wind",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s053",
+  "startFrame": 8291,
+  "endFrame": 8407,
+  "action": "Massagetae riders gather",
+  "camera": "fly-through",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s054",
+  "startFrame": 8407,
+  "endFrame": 8579,
+  "action": "Wine camp sits waiting",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s055",
+  "startFrame": 8579,
+  "endFrame": 8819,
+  "action": "Horses graze beyond the river",
+  "camera": "fly-through",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s056",
+  "startFrame": 8819,
+  "endFrame": 9000,
+  "action": "Steppe grass bends in the wind",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s057",
+  "startFrame": 9000,
+  "endFrame": 9177,
+  "action": "Massagetae riders gather",
+  "camera": "fly-through",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s058",
+  "startFrame": 9177,
+  "endFrame": 9389,
+  "action": "Wine camp sits waiting",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s059",
+  "startFrame": 9389,
+  "endFrame": 9476,
+  "action": "Horses graze beyond the river",
+  "camera": "fly-through",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s060",
+  "startFrame": 9476,
+  "endFrame": 9561,
+  "action": "Steppe grass bends in the wind",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "S"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Steppe turf y=0"
+ },
+ {
+  "shot": "vol2-s061",
+  "startFrame": 9561,
+  "endFrame": 9676,
+  "action": "Persepolis columns stand ruined",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s062",
+  "startFrame": 9676,
+  "endFrame": 9871,
+  "action": "Book pages turn to Cyrus",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s063",
+  "startFrame": 9871,
+  "endFrame": 9983,
+  "action": "The cylinder rests under glass",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s064",
+  "startFrame": 9983,
+  "endFrame": 10205,
+  "action": "Museum spotlights find the clay",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s065",
+  "startFrame": 10205,
+  "endFrame": 10301,
+  "action": "Persepolis columns stand ruined",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s066",
+  "startFrame": 10301,
+  "endFrame": 10450,
+  "action": "Book pages turn to Cyrus",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s067",
+  "startFrame": 10450,
+  "endFrame": 10591,
+  "action": "The cylinder rests under glass",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s068",
+  "startFrame": 10591,
+  "endFrame": 10708,
+  "action": "Museum spotlights find the clay",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s069",
+  "startFrame": 10708,
+  "endFrame": 10812,
+  "action": "Persepolis columns stand ruined",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s070",
+  "startFrame": 10812,
+  "endFrame": 10914,
+  "action": "Book pages turn to Cyrus",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s071",
+  "startFrame": 10914,
+  "endFrame": 10995,
+  "action": "The cylinder rests under glass",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s072",
+  "startFrame": 10995,
+  "endFrame": 11190,
+  "action": "Museum spotlights find the clay",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s073",
+  "startFrame": 11190,
+  "endFrame": 11272,
+  "action": "Persepolis columns stand ruined",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol2-s074",
+  "startFrame": 11272,
+  "endFrame": 11488,
+  "action": "Book pages turn to Cyrus",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ }
+]

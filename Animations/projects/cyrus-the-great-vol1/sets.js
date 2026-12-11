@@ -1,0 +1,487 @@
+// From Beads to AI to Cyrus the Great — the nine historical worlds.
+// One builder per world; each returns { group, at, items, anim(t) } with a hero
+// anchor for the camera rig, front/horizon depth dressing, and lacquer().
+import { THREE, V3, rng, canvas, ctex } from 'engine/core.js';
+import { addRoom } from 'engine/sets/room.js';
+import { flat, box, lacquer, noiseTex, M } from 'engine/materials.js';
+import { panel, frame, desk, table, chair, plant, shelf, screen, deskPlate, counterUnit, pendant, rug, deskPhone, tv } from 'engine/props.js';
+import { MOODS } from 'engine/stage.js';
+
+// ------------------------------------------------------------------ helpers
+const cyl = (rt, rb, h, mat, seg = 20) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.castShadow = m.receiveShadow = true; return m; };
+const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+const sph = (r, mat, seg = 16) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.max(8, seg / 2)), mat); m.castShadow = m.receiveShadow = true; return m; };
+const led = (color, s = 0.05) => new THREE.Mesh(new THREE.BoxGeometry(s, s, s * 0.5),
+  new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.4, toneMapped: false }));
+const emissive = (color, i = 1.4) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: i, toneMapped: false });
+
+function gear(r, teeth, mat, th = 0.07) {
+  const g = new THREE.Group();
+  const disc = cyl(r, r, th, mat, 24); disc.rotation.x = Math.PI / 2; g.add(disc);
+  for (let i = 0; i < teeth; i++) {
+    const a = (i / teeth) * Math.PI * 2;
+    const t = box(r * 0.24, r * 0.17, th, mat);
+    t.position.set(Math.cos(a) * (r + r * 0.1), Math.sin(a) * (r + r * 0.1), 0);
+    t.rotation.z = a; g.add(t);
+  }
+  const hub = cyl(r * 0.2, r * 0.2, th * 1.7, flat(0x3c4148, 0.4), 12); hub.rotation.x = Math.PI / 2; g.add(hub);
+  return g;
+}
+
+function plate(w, h, draw, glow = false) { return panel(w, h, { px: 512, glow, draw }); }
+
+const digitStrip = (w, h, rows, cols, seed = 5) => plate(w, h, (g, W, H) => {
+  const r = rng(seed);
+  g.fillStyle = '#f2e7cf'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#2b2620'; g.font = `700 ${Math.round(H / (rows + 1.4))}px Cap, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++)
+    g.fillText(String(Math.floor(r() * 10)), (j + 0.5) * W / cols, (i + 0.62) * H / (rows + 0.4));
+  g.strokeStyle = '#b9a67f'; g.lineWidth = 3;
+  for (let j = 1; j < cols; j++) { g.beginPath(); g.moveTo(j * W / cols, 0); g.lineTo(j * W / cols, H); g.stroke(); }
+});
+
+function groundTex(base, flecks, seed, size = 1024) {
+  const c = canvas(size, size), g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = base; g.fillRect(0, 0, size, size);
+  for (let i = 0; i < 4200; i++) { g.fillStyle = flecks[Math.floor(r() * flecks.length)]; g.globalAlpha = 0.2 + r() * 0.5;
+    const s = 1 + r() * 3; g.fillRect(r() * size, r() * size, s, s); }
+  g.globalAlpha = 1; return ctex(c, [3, 3]);
+}
+
+function groundPlane(w, d, tex) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
+  m.rotation.x = -Math.PI / 2; m.receiveShadow = true; return m;
+}
+
+// cuneiform tablet texture: rows of wedge marks on clay
+function cuneiformTex(seed = 3, w = 512, h = 320) {
+  const c = canvas(w, h), g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = '#c9a06a'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#b98f5c'; for (let i = 0; i < 900; i++) g.fillRect(r() * w, r() * h, 2 + r() * 3, 2 + r() * 3);
+  g.fillStyle = '#6b4a28';
+  for (let row = 0; row < 9; row++) for (let col = 0; col < 14; col++) {
+    const x = 24 + col * 34 + (r() - 0.5) * 6, y = 30 + row * 32;
+    for (let k = 0; k < 3; k++) {
+      g.beginPath();
+      const a = r() * Math.PI * 2;
+      g.moveTo(x + Math.cos(a) * 8, y + Math.sin(a) * 8);
+      g.lineTo(x, y); g.lineWidth = 3 + r() * 2; g.strokeStyle = '#6b4a28'; g.stroke();
+    }
+  }
+  return ctex(c, [3, 3]);
+}
+
+// ============================================================= WORLD T — temple / cylinder study
+function buildT(scene) {
+  const room = addRoom(scene, { kind: 'empty', w: 7.2, d: 5.6, h: 3.6, wall: 0xc9b393, floor: 'stone', window: false, light: false, seed: 6 });
+  const G = room.group, at0 = { ...room.at }, items = { ...room.items };
+  // HERO: the clay cylinder on a low table
+  const tableT = table({ w: 2.0, d: 1.1, color: 0x6f4a2b });
+  tableT.position.set(0, 0, -3.6); G.add(tableT);
+  const cylTex = cuneiformTex(7);
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.62, 28, 1, false),
+    new THREE.MeshStandardMaterial({ map: cylTex, roughness: 0.85 }));
+  drum.rotation.z = Math.PI / 2; drum.castShadow = true;
+  const hero = new THREE.Group(); hero.add(drum);
+  hero.position.set(0, 1.02, -3.6); hero.rotation.y = 0.3; G.add(hero);
+  items.cylinder = hero;
+  // stylus + spare tablet
+  G.add(at(cyl(0.02, 0.02, 0.5, flat(0x8a5a33, 0.6), 8), 0.7, 1.0, -3.3));
+  const tablet = box(0.5, 0.06, 0.34, new THREE.MeshStandardMaterial({ map: cuneiformTex(11, 256, 160), roughness: 0.9 }));
+  tablet.position.set(-0.7, 0.96, -3.5); tablet.rotation.y = -0.2; G.add(tablet);
+  // hanging oil lamp (practical + flicker)
+  const lamp = new THREE.Group();
+  lamp.add(at(cyl(0.16, 0.1, 0.14, flat(0x8a6a45, 0.7), 14), 0, 0, 0));
+  lamp.add(at(sph(0.07, emissive(0xffb45a, 2.2), 10), 0, 0.1, 0));
+  lamp.add(at(cyl(0.012, 0.012, 1.1, flat(0x4a4038, 0.6), 6), 0, 0.6, 0));
+  lamp.position.set(1.4, 2.6, -3.0); G.add(lamp);
+  const lampLight = new THREE.PointLight(0xffb45a, 14, 9, 1.6); lampLight.position.set(1.4, 2.5, -3.0); G.add(lampLight);
+  // shelf of tablets + wall niche
+  const shelfT = box(1.6, 0.08, 0.4, flat(0x7a5c3a, 0.8)); shelfT.position.set(-2.4, 1.5, -5.2); G.add(shelfT);
+  for (let i = 0; i < 5; i++) G.add(at(box(0.24, 0.3, 0.16, flat(0xc9a06a, 0.9)), -3.0 + i * 0.32, 1.7, -5.2));
+  // front parallax: basket + stool (off the hero ray)
+  G.add(at(cyl(0.3, 0.24, 0.42, flat(0xb99153, 0.9), 14), -3.0, 0.21, -1.1));
+  G.add(at(cyl(0.24, 0.24, 0.06, flat(0x9a7448, 0.8), 14), 3.0, 0.44, -1.0));
+  lacquer(G);
+  at0.hero = V3(0, 1.05, -3.6);
+  return { group: G, at: at0, items, anim(t) {
+    lampLight.intensity = 13 + Math.sin(t * 7.3) * 1.4 + Math.sin(t * 13.7) * 0.8;
+  } };
+}
+
+// ============================================================= WORLD P — Persian highlands
+function buildP(scene) {
+  const G = new THREE.Group(); scene.add(G);
+  G.add(groundPlane(34, 34, groundTex('#b99a6e', ['#c9ab7e', '#a88a5e', '#d3b98d'], 21)));
+  // horizon: layered mountain silhouettes
+  const mt = flat(0x9a8468, 1);
+  G.add(at(box(20, 7, 2, mt), -9, 3.0, -16));
+  G.add(at(box(16, 9, 2, flat(0x8a7660, 1)), 8, 4.0, -18));
+  G.add(at(box(12, 5, 2, flat(0xa8927a, 1)), 0, 2.2, -14));
+  // HERO: fire altar with flame
+  const altar = new THREE.Group();
+  altar.add(at(cyl(0.5, 0.6, 0.9, flat(0xb5a48c, 0.9), 16), 0, 0.45, 0));
+  altar.add(at(cyl(0.56, 0.5, 0.16, flat(0x8f8068, 0.9), 16), 0, 0.98, 0));
+  const flame = new THREE.Group();
+  flame.add(at(sph(0.2, emissive(0xff8a3c, 2.6), 12), 0, 0, 0));
+  flame.add(at(sph(0.12, emissive(0xffd34e, 3.0), 10), 0, 0.1, 0));
+  flame.position.set(0, 1.2, 0); altar.add(flame);
+  altar.position.set(-0.4, 0, -4.0); G.add(altar);
+  const fireL = new THREE.PointLight(0xff9a4c, 16, 10, 1.7); fireL.position.set(-0.4, 1.5, -4.0); G.add(fireL);
+  // Persian standard (golden hawk on spear)
+  const std = new THREE.Group();
+  std.add(at(cyl(0.035, 0.045, 2.6, flat(0x6a5a40, 0.6), 8), 0, 1.3, 0));
+  const bird = new THREE.Group();
+  bird.add(box(0.5, 0.1, 0.14, flat(0xd8a83e, 0.4), 0, 0, 0));
+  bird.add(box(0.16, 0.16, 0.1, flat(0xd8a83e, 0.4), 0.26, 0.05, 0));
+  bird.position.set(0, 2.5, 0); std.add(bird);
+  std.position.set(2.6, 0, -4.6); G.add(std);
+  // tent + flock stones (depth)
+  const tent = new THREE.Group();
+  tent.add(at(new THREE.Mesh(new THREE.ConeGeometry(1.5, 1.6, 4), flat(0x8a5a4a, 0.95)), 0, 0.8, 0));
+  tent.position.set(-5.4, 0, -6.4); tent.rotation.y = 0.5; G.add(tent);
+  for (let i = 0; i < 6; i++) {
+    const sheep = sph(0.22 + (i % 3) * 0.05, flat(0xe8e0d0, 0.95), 10);
+    sheep.position.set(-3.6 + i * 0.9, 0.2, -8.6 + (i % 2) * 0.7); G.add(sheep);
+  }
+  // front parallax: amphorae + cart wheel
+  G.add(at(cyl(0.2, 0.3, 0.7, flat(0xc08a55, 0.85), 14), 4.6, 0.35, 0.8));
+  G.add(at(cyl(0.16, 0.24, 0.55, flat(0xa8743f, 0.9), 14), 5.2, 0.28, 1.2));
+  const wheel = new THREE.Group();
+  const wd = cyl(0.6, 0.6, 0.08, flat(0x7a5230, 0.8), 20); wd.rotation.x = Math.PI / 2; wheel.add(wd);
+  for (let i = 0; i < 6; i++) { const sp = at(box(0.07, 1.06, 0.07, flat(0x8a5a33, 0.8)), 0, 0, 0); sp.rotation.z = i * Math.PI / 3; wheel.add(sp); }
+  wheel.position.set(-5.0, 0.6, 1.0); wheel.rotation.y = 0.4; G.add(wheel);
+  lacquer(G);
+  return { group: G, at: { hero: V3(-0.4, 1.1, -4.0), standard: V3(2.6, 2.0, -4.6), tent: V3(-5.4, 1.0, -6.4) }, items: { flame }, anim(t) {
+    flame.scale.setScalar(1 + Math.sin(t * 9.1) * 0.12);
+    fireL.intensity = 15 + Math.sin(t * 11.3) * 2.2;
+    bird.rotation.y = Math.sin(t * 0.7) * 0.1;
+  } };
+}
+
+// ============================================================= WORLD M — Ecbatana / Median hall
+function buildM(scene) {
+  const room = addRoom(scene, { kind: 'empty', w: 10.4, d: 6.6, h: 5.4, wall: 0xb9a88e, floor: 'stone', window: true, light: true, seed: 9 });
+  const G = room.group, at0 = { ...room.at }, items = { ...room.items };
+  // HERO: Median horse standard + drawn sword
+  const mount = new THREE.Group();
+  mount.add(at(cyl(0.4, 0.5, 1.1, flat(0x6a5a48, 0.85), 16), 0, 0.55, 0));
+  const horse = new THREE.Group();
+  horse.add(at(box(0.9, 0.4, 0.24, flat(0x5a4636, 0.8)), 0, 0, 0));
+  horse.add(at(box(0.3, 0.34, 0.2, flat(0x5a4636, 0.8)), 0.5, 0.2, 0));
+  horse.add(at(box(0.1, 0.3, 0.14, flat(0x5a4636, 0.8)), 0.62, 0.4, 0));
+  horse.position.set(0, 1.4, 0); mount.add(horse);
+  mount.position.set(0.4, 0, -4.4); G.add(mount);
+  // royal standards along the wall
+  const stdCols = [0xc9a24e, 0x8a3c3c, 0x3c5a8a];
+  for (let i = 0; i < 4; i++) {
+    const s = new THREE.Group();
+    s.add(at(cyl(0.03, 0.04, 3.2, flat(0x6a5a40, 0.6), 8), 0, 1.6, 0));
+    s.add(at(box(0.5, 0.34, 0.03, flat(stdCols[i % 3], 0.85)), 0.1, 2.9, 0));
+    s.position.set(-4.2 + i * 2.6, 0, -5.6); G.add(s);
+  }
+  // patterned wall frieze
+  const frieze = plate(6.4, 0.7, (g, W, H) => {
+    g.fillStyle = '#8a5a4a'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#e8dcc0';
+    for (let i = 0; i < 16; i++) { g.beginPath(); g.moveTo(20 + i * 32, H * 0.2); g.lineTo(36 + i * 32, H * 0.5); g.lineTo(20 + i * 32, H * 0.8); g.fill(); }
+  });
+  frieze.position.set(0, 4.2, -6.2); G.add(frieze);
+  // front parallax: shields + crate
+  const sh = cyl(0.44, 0.44, 0.07, flat(0x8a6a45, 0.7), 18); sh.rotation.x = Math.PI / 2;
+  sh.position.set(-4.6, 0.9, -1.2); G.add(sh);
+  G.add(at(box(0.8, 0.5, 0.6, flat(0x7a5c3a, 0.9)), 4.6, 0.25, -1.1));
+  lacquer(G);
+  at0.hero = V3(0.4, 1.3, -4.4);
+  return { group: G, at: at0, items, anim(t) {
+    horse.rotation.y = Math.sin(t * 0.5) * 0.06;
+  } };
+}
+
+// ============================================================= WORLD L — Lydia / Sardis
+function buildL(scene) {
+  const room = addRoom(scene, { kind: 'empty', w: 9.4, d: 6.2, h: 5.0, wall: 0xd9c9a3, floor: 'stone', window: true, light: true, seed: 12 });
+  const G = room.group, at0 = { ...room.at }, items = { ...room.items };
+  // HERO: electrum coin stack + scale
+  const chest = new THREE.Group();
+  chest.add(at(box(1.2, 0.7, 0.8, flat(0x7a5230, 0.85)), 0, 0.35, 0));
+  chest.add(at(box(1.26, 0.1, 0.86, flat(0x6a4526, 0.85)), 0, 0.74, 0));
+  chest.position.set(-0.6, 0, -4.0); G.add(chest);
+  const coins = new THREE.Group();
+  for (let i = 0; i < 5; i++) coins.add(at(cyl(0.14, 0.14, 0.03, flat(0xd8a83e, 0.35), 16), (i % 3) * 0.2 - 0.2, 0.02 + Math.floor(i / 3) * 0.05, (i % 2) * 0.16 - 0.08));
+  coins.position.set(-0.6, 0.79, -4.0); G.add(coins);
+  const beam = new THREE.Group();
+  beam.add(at(cyl(0.03, 0.03, 1.1, flat(0x8a9099, 0.5), 8), 0, 0.9, 0));
+  const armB = at(box(1.0, 0.04, 0.04, flat(0x8a9099, 0.5)), 0, 1.4, 0); beam.add(armB);
+  beam.add(at(cyl(0.2, 0.2, 0.02, flat(0xd8a83e, 0.4), 14), -0.45, 1.2, 0));
+  beam.position.set(1.0, 0, -4.1); G.add(beam);
+  // lion frieze panel (Lydia's emblem)
+  const lion = plate(2.2, 1.2, (g, W, H) => {
+    g.fillStyle = '#c9b393'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#8a6a45';
+    g.beginPath(); g.ellipse(W * 0.45, H * 0.55, W * 0.24, H * 0.16, 0, 0, 6.29); g.fill();
+    g.beginPath(); g.arc(W * 0.68, H * 0.4, H * 0.12, 0, 6.29); g.fill();
+    g.fillRect(W * 0.2, H * 0.6, W * 0.1, H * 0.25);
+  });
+  lion.position.set(-3.6, 2.6, -6.0); G.add(lion);
+  // gold ingots on shelf
+  const shelfL = box(1.8, 0.08, 0.4, flat(0x7a5c3a, 0.8)); shelfL.position.set(3.2, 1.7, -5.9); G.add(shelfL);
+  for (let i = 0; i < 4; i++) G.add(at(box(0.3, 0.14, 0.2, flat(0xd8a83e, 0.4)), 2.6 + i * 0.4, 1.81, -5.9));
+  // front parallax: amphora + wool bales
+  G.add(at(cyl(0.22, 0.32, 0.8, flat(0xc08a55, 0.85), 14), 4.2, 0.4, -1.0));
+  G.add(at(box(0.7, 0.5, 0.6, flat(0xd9c9a3, 0.95)), -4.2, 0.25, -1.2));
+  lacquer(G);
+  at0.hero = V3(-0.6, 0.95, -4.0);
+  return { group: G, at: at0, items, anim(t) {
+    armB.rotation.z = Math.sin(t * 1.4) * 0.05;
+    coins.children.forEach((c, i) => { c.rotation.y = t * 0.4 + i; });
+  } };
+}
+
+// ============================================================= WORLD B — Babylon
+function buildB(scene) {
+  const G = new THREE.Group(); scene.add(G);
+  G.add(groundPlane(40, 40, groundTex('#a89478', ['#b8a488', '#98846a', '#c4b094'], 31)));
+  // Ishtar-gate backdrop (blue glazed wall with animal bands)
+  const gateWall = box(15, 7.5, 1.2, flat(0x1c4f8a, 0.55));
+  gateWall.position.set(0, 3.75, -9.0); G.add(gateWall);
+  const gateTex = plate(7.0, 5.6, (g, W, H) => {
+    g.fillStyle = '#1c4f8a'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#2f6fbe'; for (let i = 0; i < 400; i++) g.fillRect((i * 97) % W, (i * 61) % H, 8, 4);
+    g.fillStyle = '#d8a83e';
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) {
+      const x = 40 + c * 66, y = 60 + r * 130;
+      g.beginPath(); g.ellipse(x, y, 22, 12, 0, 0, 6.29); g.fill();
+      g.fillRect(x + 16, y - 14, 14, 8);
+    }
+    g.strokeStyle = '#0e3564'; g.lineWidth = 6;
+    for (let c = 0; c <= 7; c++) { g.beginPath(); g.moveTo(c * 66 + 10, 0); g.lineTo(c * 66 + 10, H); g.stroke(); }
+  });
+  gateTex.position.set(0, 3.9, -8.35); G.add(gateTex);
+  // arched opening
+  const arch = box(3.4, 5.0, 0.5, flat(0x0e2f56, 0.6)); arch.position.set(0, 2.5, -8.6); G.add(arch);
+  const dark = box(2.4, 4.2, 0.4, flat(0x0a1a30, 0.9)); dark.position.set(0, 2.1, -8.5); G.add(dark);
+  // HERO: procession lion statue on plinth
+  const plinth = new THREE.Group();
+  plinth.add(at(box(1.4, 0.8, 1.0, flat(0xc9b393, 0.9)), 0, 0.4, 0));
+  const lionB = new THREE.Group();
+  lionB.add(at(box(1.1, 0.44, 0.36, flat(0xd8a83e, 0.6)), 0, 0, 0));
+  lionB.add(at(box(0.34, 0.34, 0.3, flat(0xd8a83e, 0.6)), 0.6, 0.2, 0));
+  lionB.add(at(box(0.14, 0.3, 0.14, flat(0xd8a83e, 0.6)), -0.4, -0.3, 0.1));
+  lionB.add(at(box(0.14, 0.3, 0.14, flat(0xd8a83e, 0.6)), 0.4, -0.3, -0.1));
+  lionB.position.set(0, 1.15, 0); plinth.add(lionB);
+  plinth.position.set(-1.6, 0, -5.4); plinth.rotation.y = 0.5; G.add(plinth);
+  // torch pylons (practicals)
+  const torches = [];
+  for (const x of [-4.4, 4.4]) {
+    const p = new THREE.Group();
+    p.add(at(cyl(0.12, 0.18, 2.4, flat(0x8a6a45, 0.8), 10), 0, 1.2, 0));
+    p.add(at(sph(0.14, emissive(0xffb45a, 2.4), 10), 0, 2.5, 0));
+    p.position.set(x, 0, -5.8); G.add(p);
+    const L = new THREE.PointLight(0xffa050, 12, 9, 1.7); L.position.set(x, 2.6, -5.8); G.add(L);
+    torches.push(L);
+  }
+  // processional way stripe + front parallax
+  G.add(at(box(3.0, 0.05, 9.0, flat(0x2f6fbe, 0.7)), 0, 0.03, -3.0));
+  G.add(at(cyl(0.3, 0.4, 0.9, flat(0xc9a06a, 0.85), 14), 6.4, 0.45, 0.6));
+  G.add(at(box(0.9, 0.6, 0.7, flat(0xb99153, 0.9)), -6.6, 0.3, 0.8));
+  lacquer(G);
+  return { group: G, at: { hero: V3(-1.6, 1.2, -5.4), gate: V3(0, 3.5, -8.5), lion: V3(-1.6, 1.2, -5.4) }, items: { torches }, anim(t) {
+    lionB.position.y = 1.15 + Math.sin(t * 0.9) * 0.02;
+    torches.forEach((L, i) => { L.intensity = 11 + Math.sin(t * 8.7 + i * 2.1) * 1.8; });
+  } };
+}
+
+// ============================================================= WORLD E — empire road / satrapy
+function buildE(scene) {
+  const G = new THREE.Group(); scene.add(G);
+  G.add(groundPlane(36, 36, groundTex('#b3a488', ['#c0b194', '#a4957a', '#ccb99c'], 41)));
+  // horizon: distant city wall
+  G.add(at(box(22, 4.5, 1.6, flat(0xc9b393, 1)), 0, 2.0, -17));
+  G.add(at(box(6, 6.5, 1.8, flat(0xbfa888, 1)), -12, 3.0, -16));
+  // HERO: waystation with royal seal stele
+  const post = new THREE.Group();
+  post.add(at(box(2.6, 2.4, 2.0, flat(0xd9c9a3, 0.92)), 0, 1.2, 0));
+  post.add(at(box(3.0, 0.3, 2.4, flat(0x8a6a45, 0.85)), 0, 2.55, 0));
+  const seal = plate(1.1, 1.4, (g, W, H) => {
+    g.fillStyle = '#c9a06a'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#6b4a28'; g.lineWidth = 8;
+    g.beginPath(); g.arc(W / 2, H * 0.42, W * 0.28, 0, 6.29); g.stroke();
+    g.fillStyle = '#6b4a28';
+    g.beginPath(); g.moveTo(W / 2, H * 0.24); g.lineTo(W * 0.62, H * 0.5); g.lineTo(W / 2, H * 0.6); g.lineTo(W * 0.38, H * 0.5); g.fill();
+    g.font = '700 44px Cap, sans-serif'; g.textAlign = 'center'; g.fillText('XŠ', W / 2, H * 0.85);
+  });
+  seal.position.set(0, 1.4, 1.05); post.add(seal);
+  post.position.set(0, 0, -4.6); G.add(post);
+  // relay horses tethered + courier gear
+  const horse1 = new THREE.Group();
+  horse1.add(at(box(1.5, 0.6, 0.4, flat(0x8a6a45, 0.85)), 0, 1.0, 0));
+  horse1.add(at(box(0.5, 0.5, 0.34, flat(0x8a6a45, 0.85)), 0.8, 1.4, 0));
+  horse1.add(at(cyl(0.09, 0.09, 1.0, flat(0x7a5c3a, 0.85), 8), -0.5, 0.5, 0.14));
+  horse1.add(at(cyl(0.09, 0.09, 1.0, flat(0x7a5c3a, 0.85), 8), 0.5, 0.5, -0.14));
+  horse1.position.set(3.4, 0, -5.6); horse1.rotation.y = -0.4; G.add(horse1);
+  // road strip + milestones
+  G.add(at(box(4.0, 0.05, 20.0, flat(0xc4b094, 0.95)), 1.5, 0.03, -2.0));
+  G.add(at(cyl(0.24, 0.3, 1.1, flat(0xa89478, 0.9), 10), -3.4, 0.55, -2.4));
+  G.add(at(cyl(0.24, 0.3, 1.1, flat(0xa89478, 0.9), 10), 5.0, 0.55, -8.4));
+  // Aramaic dispatch chest (front parallax)
+  G.add(at(box(0.9, 0.5, 0.6, flat(0x7a5230, 0.9)), -4.8, 0.25, -0.9));
+  G.add(at(cyl(0.2, 0.26, 0.6, flat(0xb99153, 0.9), 12), 5.4, 0.3, -0.6));
+  lacquer(G);
+  return { group: G, at: { hero: V3(0, 1.3, -4.6), horse: V3(3.4, 1.1, -5.6), seal: V3(0, 1.4, -3.55) }, items: {}, anim(t) {
+    horse1.rotation.y = -0.4 + Math.sin(t * 0.8) * 0.05;
+  } };
+}
+
+// ============================================================= WORLD G — Pasargadae / paradise
+function buildG(scene) {
+  const G = new THREE.Group(); scene.add(G);
+  G.add(groundPlane(40, 40, groundTex('#8fae6a', ['#9dbd78', '#7f9e5c', '#aac68a'], 51)));
+  // horizon hills
+  G.add(at(box(24, 5, 2, flat(0x7f9e6a, 1)), -8, 2.2, -18));
+  G.add(at(box(18, 7, 2, flat(0x6f8e5c, 1)), 10, 3.0, -19));
+  // HERO: tomb of Cyrus (six steps + gabled chamber)
+  const tomb = new THREE.Group();
+  for (let i = 0; i < 6; i++) tomb.add(at(box(4.4 - i * 0.55, 0.42, 5.2 - i * 0.6, flat(0xd9d2c4, 0.92)), 0, 0.21 + i * 0.42, 0));
+  const cham = box(2.3, 1.9, 2.9, flat(0xe4ddd0, 0.9)); cham.position.set(0, 3.5, 0); tomb.add(cham);
+  const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 1.75, 1.1, 4), flat(0xcfc7b8, 0.9));
+  roof.rotation.y = Math.PI / 4; roof.position.set(0, 4.95, 0); tomb.add(roof);
+  tomb.position.set(0, 0, -6.0); G.add(tomb);
+  // columned hall fragments (paired-bull capitals)
+  for (const x of [-4.6, 4.6]) {
+    const col = new THREE.Group();
+    col.add(at(cyl(0.3, 0.36, 4.4, flat(0xe4ddd0, 0.88), 16), 0, 2.2, 0));
+    col.add(at(box(1.1, 0.4, 0.5, flat(0xd9d2c4, 0.88)), 0, 4.6, 0));
+    col.add(at(box(0.4, 0.36, 0.9, flat(0xd9d2c4, 0.88)), -0.3, 4.9, 0));
+    col.add(at(box(0.4, 0.36, 0.9, flat(0xd9d2c4, 0.88)), 0.3, 4.9, 0));
+    col.position.set(x, 0, -7.4); G.add(col);
+  }
+  // garden channels with water + cypress rows
+  const water = new THREE.MeshStandardMaterial({ color: 0x4a90c4, roughness: 0.2, metalness: 0.1 });
+  for (const x of [-2.8, 2.8]) G.add(at(box(0.7, 0.06, 14.0, water), x, 0.04, -1.5));
+  for (let i = 0; i < 5; i++) {
+    const cy = new THREE.Mesh(new THREE.ConeGeometry(0.5, 2.6, 8), flat(0x3f6e3a, 0.9));
+    cy.position.set(-7.2 + (i % 2) * 14.4, 1.3, -10 + i * 3.4); G.add(cy);
+  }
+  // front parallax: stone fragments
+  G.add(at(box(0.8, 0.5, 0.7, flat(0xd9d2c4, 0.9)), -5.2, 0.25, 0.6));
+  G.add(at(cyl(0.3, 0.3, 1.4, flat(0xe4ddd0, 0.9), 14), 5.6, 0.7, 0.9));
+  lacquer(G);
+  return { group: G, at: { hero: V3(0, 2.6, -6.0), tomb: V3(0, 2.6, -6.0), column: V3(-4.6, 3.0, -7.4) }, items: {}, anim(t) {
+    water.roughness = 0.18 + Math.sin(t * 2.1) * 0.06;
+  } };
+}
+
+// ============================================================= WORLD S — the steppe
+function buildS(scene) {
+  const G = new THREE.Group(); scene.add(G);
+  G.add(groundPlane(60, 60, groundTex('#7f9e5c', ['#8fae6a', '#6f8e5c', '#9dbd78'], 61)));
+  // big sky distance: cloud bars + far ridge
+  G.add(at(box(40, 3, 2, flat(0x6f8e5c, 1)), 0, 1.2, -26));
+  const cloudM = new THREE.MeshBasicMaterial({ color: 0xf2f4f8, toneMapped: false });
+  for (let i = 0; i < 5; i++) G.add(at(box(6 + (i % 3) * 3, 0.5, 1, cloudM), -14 + i * 7, 9 + (i % 2) * 1.6, -30));
+  // HERO: ger (felt tent) with smoke hole
+  const ger = new THREE.Group();
+  ger.add(at(new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 1.5, 18), flat(0xe8e0d0, 0.95)), 0, 0.75, 0));
+  ger.add(at(new THREE.Mesh(new THREE.ConeGeometry(1.75, 1.1, 18), flat(0xd9d0c0, 0.95)), 0, 2.0, 0));
+  ger.add(at(cyl(0.3, 0.3, 0.3, flat(0x8a7a64, 0.9), 10), 0, 2.6, 0));
+  ger.add(at(box(0.7, 1.1, 0.1, flat(0x8a5a4a, 0.9)), 0, 0.6, 1.86));
+  ger.position.set(-1.2, 0, -5.2); G.add(ger);
+  const smoke = sph(0.4, new THREE.MeshBasicMaterial({ color: 0xcfd4da, transparent: true, opacity: 0.4, toneMapped: false }), 10);
+  smoke.position.set(-1.2, 3.4, -5.2); G.add(smoke);
+  // mounted rider silhouette + tethered horses
+  const rider = new THREE.Group();
+  rider.add(at(box(1.6, 0.66, 0.4, flat(0x5a4636, 0.85)), 0, 1.0, 0));
+  rider.add(at(box(0.5, 0.5, 0.34, flat(0x5a4636, 0.85)), 0.9, 1.4, 0));
+  rider.add(at(cyl(0.16, 0.2, 0.7, flat(0x8a3c3c, 0.85), 10), -0.1, 1.8, 0));
+  rider.add(at(sph(0.13, flat(0xc9a06a, 0.8), 10), -0.1, 2.25, 0));
+  rider.add(at(cyl(0.02, 0.02, 2.2, flat(0x6a5a40, 0.6), 6), -0.3, 2.6, 0));
+  rider.position.set(4.6, 0, -7.6); rider.rotation.y = -0.5; G.add(rider);
+  // wine camp: jars near a fire ring (the trap)
+  const jars = new THREE.Group();
+  for (let i = 0; i < 4; i++) jars.add(at(cyl(0.2, 0.3, 0.6, flat(0xa8743f, 0.9), 12), (i % 2) * 0.6 - 0.3, 0.3, Math.floor(i / 2) * 0.6 - 0.3));
+  jars.position.set(3.4, 0, -3.0); G.add(jars);
+  // front parallax: grass tufts + tether post
+  for (let i = 0; i < 7; i++) {
+    const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.7, 5), flat(0x6f8e5c, 0.95));
+    tuft.position.set(-6.5 + i * 2.1, 0.35, 1.4 + (i % 3) * 0.5); G.add(tuft);
+  }
+  G.add(at(cyl(0.06, 0.08, 1.4, flat(0x7a5c3a, 0.8), 8), -5.4, 0.7, -0.6));
+  lacquer(G);
+  return { group: G, at: { hero: V3(-1.2, 1.2, -5.2), rider: V3(4.6, 1.6, -7.6), jars: V3(3.4, 0.5, -3.0) }, items: { smoke }, anim(t) {
+    smoke.position.y = 3.4 + (t * 0.3 % 1.4);
+    smoke.material.opacity = 0.45 - (t * 0.3 % 1.4) * 0.25;
+    rider.rotation.y = -0.5 + Math.sin(t * 0.6) * 0.05;
+  } };
+}
+
+// ============================================================= WORLD X — legacy / museum
+function buildX(scene) {
+  const room = addRoom(scene, { kind: 'empty', w: 10.0, d: 6.2, h: 4.6, wall: 0x2b3036, floor: 'stone', window: false, light: false, seed: 15 });
+  const G = room.group, at0 = { ...room.at }, items = { ...room.items };
+  // HERO: the Cyrus Cylinder under a spotlit vitrine
+  const pedestal = new THREE.Group();
+  pedestal.add(at(box(1.1, 1.0, 1.1, flat(0x3c4148, 0.7)), 0, 0.5, 0));
+  const glass = box(1.0, 0.9, 1.0, new THREE.MeshPhysicalMaterial({ color: 0xcfe4ee, transparent: true, opacity: 0.18, roughness: 0.05, metalness: 0 }));
+  glass.position.set(0, 1.45, 0); pedestal.add(glass);
+  const drumX = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.4, 24),
+    new THREE.MeshStandardMaterial({ map: cuneiformTex(7, 384, 240), roughness: 0.85 }));
+  drumX.rotation.z = Math.PI / 2; drumX.castShadow = true;
+  const heroG = new THREE.Group(); heroG.add(drumX);
+  heroG.position.set(0, 1.35, 0); pedestal.add(heroG);
+  pedestal.position.set(0, 0, -4.2); G.add(pedestal);
+  const spot = new THREE.SpotLight(0xffffff, 30, 12, 0.5, 0.5, 1.4);
+  spot.position.set(0.6, 4.2, -3.4); spot.target.position.set(0, 1.3, -4.2);
+  G.add(spot); G.add(spot.target);
+  // Persepolis column fragment + relief panel on the wall
+  const colX = new THREE.Group();
+  colX.add(at(cyl(0.3, 0.34, 2.6, flat(0xd9d2c4, 0.9), 16), 0, 1.3, 0));
+  colX.add(at(box(1.0, 0.36, 0.4, flat(0xcfc7b8, 0.9)), 0, 2.8, 0));
+  colX.position.set(-3.6, 0, -5.2); G.add(colX);
+  const relief = plate(2.6, 1.5, (g, W, H) => {
+    g.fillStyle = '#b9a88e'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#8f7e64';
+    for (let i = 0; i < 5; i++) {
+      const x = 40 + i * 90;
+      g.fillRect(x, H * 0.3, 34, H * 0.5);
+      g.beginPath(); g.arc(x + 17, H * 0.24, 16, 0, 6.29); g.fill();
+      g.fillRect(x + 8, H * 0.78, 8, H * 0.16);
+      g.fillRect(x + 20, H * 0.78, 8, H * 0.16);
+    }
+  });
+  relief.position.set(3.4, 2.2, -6.0); G.add(relief);
+  // book display + date plate (front parallax)
+  const book = box(0.8, 0.12, 0.6, flat(0x8a3c3c, 0.85)); book.position.set(-3.4, 1.0, -1.4); book.rotation.y = 0.3; G.add(book);
+  const datePlate = plate(1.4, 0.5, (g, W, H) => {
+    g.fillStyle = '#1c2130'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#ffd34e'; g.font = '800 64px Cap, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('539 BCE', W / 2, H / 2);
+  });
+  datePlate.position.set(3.4, 1.1, -1.6); datePlate.rotation.y = -0.4; G.add(datePlate);
+  lacquer(G);
+  at0.hero = V3(0, 1.35, -4.2);
+  return { group: G, at: at0, items, anim(t) {
+    heroG.rotation.y = t * 0.35;
+    spot.intensity = 29 + Math.sin(t * 1.7) * 1.5;
+  } };
+}
+
+// ------------------------------------------------------------- stage moods
+export const WORLD_META = {
+  T: { build: buildT, mood: 'dusk', where: 'indoor', fov: 46, halfW: 3.6, zMin: -4.6 },
+  P: { build: buildP, mood: 'day', where: 'outdoor', fov: 47, halfW: 8.5, zMin: -5.5 },
+  M: { build: buildM, mood: 'day', where: 'indoor', fov: 46, halfW: 5.0, zMin: -5.2 },
+  L: { build: buildL, mood: 'day', where: 'indoor', fov: 46, halfW: 4.6, zMin: -5.0 },
+  B: { build: buildB, mood: 'dusk', where: 'outdoor', fov: 47, halfW: 7.5, zMin: -6.5 },
+  E: { build: buildE, mood: 'day', where: 'outdoor', fov: 46, halfW: 5.5, zMin: -5.5 },
+  G: { build: buildG, mood: 'day', where: 'outdoor', fov: 47, halfW: 7.0, zMin: -5.5 },
+  S: { build: buildS, mood: 'day', where: 'outdoor', fov: 47, halfW: 9.0, zMin: -6.0 },
+  X: { build: buildX, mood: 'night', where: 'indoor', fov: 45, halfW: 4.6, zMin: -5.0 },
+};
+
+export const LOOK = {
+  indoor: { ink: 1.0, inkWidth: [3.6, 1.6], inkCrease: [48, 62], inkId: 0.6, ao: 0.7, aoRadius: 0.4, bloom: 0.9, vignette: [0.18, 0.42] },
+  outdoor: { ink: 0.95, inkWidth: [3.0, 1.4], inkCrease: null, vignette: [0.14, 0.45] },
+};
+export const withLook = (mood, where = 'indoor') => ({ ...MOODS[mood], name: mood, paint: { ...MOODS[mood].paint, ...LOOK[where] } });
