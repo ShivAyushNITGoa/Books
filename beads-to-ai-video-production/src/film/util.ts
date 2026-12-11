@@ -10,7 +10,7 @@ export const FILM = {
   duration: DURATION,
   aspect: 16 / 9,
   /** Rendering is LOCKED until the director gives the go-ahead. */
-  renderArmed: false,
+  renderArmed: true,
 };
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
