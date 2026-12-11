@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "prep": "node tools/prep.mjs",
     "qa": "node tools/qa.mjs",
-    "test:player": "node tools/player-test.mjs"
+    "test:player": "node tools/player-test.mjs",
+    "render:excerpt": "node tools/render-excerpt.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -18,10 +19,12 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@playwright/browser-chromium": "^1.66.0",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
     "ffmpeg-static": "^5.2.0",
     "ffprobe-static": "^1.1.0",
+    "playwright-core": "^1.66.0",
     "postcss": "^8.4.41",
     "react-test-renderer": "^18.3.1",
     "tailwindcss": "^3.4.10",

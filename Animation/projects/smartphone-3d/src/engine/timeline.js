@@ -49,11 +49,15 @@ function autoSplit(shot) {
     if (cuts[i] - prev < MIN_SHOT) cuts[i] = prev + MIN_SHOT;
   }
   const bounds = [shot.start, ...cuts, shot.end];
+  const base = AUTO_MOVES.indexOf(shot.move);
   const out = [];
   for (let i = 0; i < bounds.length - 1; i++) {
+    // `indexOf` returns -1 for an unknown move; without this guard the first
+    // segment would get AUTO_MOVES[-1] === undefined and silently fall back to
+    // a static 'hold' rig (a frozen, top-down camera) for the whole segment.
+    const step = (i + (base < 0 ? 0 : base)) % AUTO_MOVES.length;
     out.push({...shot, id: `${shot.id}-${i + 1}`, start: bounds[i], end: bounds[i + 1],
-      move: AUTO_MOVES[(i + AUTO_MOVES.indexOf(shot.move)) % AUTO_MOVES.length],
-      auto: true});
+      move: AUTO_MOVES[step], auto: true});
   }
   return out;
 }

@@ -2,7 +2,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {DocRenderer} from './engine/renderer.js';
 import {Overlay} from './engine/overlay.js';
 import {AudioEngine} from './engine/audio.js';
-import {chapters, chapterAt} from './engine/timeline.js';
+import {chapters, chapterAt, shotAt} from './engine/timeline.js';
 import {usePlayer} from './hooks/usePlayer.js';
 import chaptersData from '../data/chapters.json';
 
@@ -62,7 +62,6 @@ export default function App() {
   const hideTimer = useRef(0);
 
   captionsRef.current = captions;
-  scrubbingRef.current = player.scrubbing;
 
   const toastTimer = useRef(0);
   const showToast = useCallback((msg) => {
@@ -89,6 +88,18 @@ export default function App() {
     if (overlay) overlay.draw(t, captionsRef.current, insetRef.current);
   }, [showToast]);
 
+  const metaAt = useCallback((t) => {
+    const ch = chapterAt(t);
+    if (ch) setChapterIndex(chapters.findIndex(c => c.id === ch.id));
+  }, []);
+
+  const player = usePlayer({
+    total: chaptersData.duration,
+    onFrame: drawAt,
+    onMeta: metaAt,
+  });
+  scrubbingRef.current = player.scrubbing;
+
   useEffect(() => {
     if (player.status !== 'playing') {
       setChrome(true);
@@ -111,22 +122,15 @@ export default function App() {
       window.removeEventListener('pointerdown', reveal);
       window.removeEventListener('keydown', reveal);
     };
-  }, [player.status]);
+  }, [player.status, drawAt]);
 
   useEffect(() => {
     insetRef.current = chrome ? 214 : 176;
   }, [chrome]);
 
-  const metaAt = useCallback((t) => {
-    const ch = chapterAt(t);
-    if (ch) setChapterIndex(chapters.findIndex(c => c.id === ch.id));
-  }, []);
 
-  const player = usePlayer({
-    total: chaptersData.duration,
-    onFrame: drawAt,
-    onMeta: metaAt,
-  });
+
+
 
   // --- engine bootstrap -------------------------------------------------
   useEffect(() => {
@@ -139,7 +143,7 @@ export default function App() {
       audioEngineRef.current = new AudioEngine();
       drawAt(0);
       metaAt(0);
-      if (rendererRef.current && rendererRef.current.info.render.calls === 0) {
+      if (rendererRef.current && rendererRef.current.renderer?.info?.render?.calls === 0) {
         setFatalError('The renderer produced no frames (WebGL or shader failure).');
       }
     } catch (err) {

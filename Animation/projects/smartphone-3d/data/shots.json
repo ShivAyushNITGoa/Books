@@ -34,7 +34,8 @@
       "chapter": "teardown",
       "anchor": "Let's start with the most obvious question",
       "poi": "workbench",
-      "move": "hold",
+      "move": "reveal",
+      "el": 0.55,
       "label": "The workbench"
     },
     {
@@ -292,7 +293,8 @@
       "chapter": "camera",
       "anchor": "But wait",
       "poi": "cfa",
-      "move": "hold",
+      "move": "macro",
+      "el": 0.55,
       "label": "Colour, pixel by pixel"
     },
     {

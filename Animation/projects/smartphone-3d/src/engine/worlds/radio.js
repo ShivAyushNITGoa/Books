@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
   mat, metal, glass, emissive, box, cyl, torus, plane, sphere, makeScreen, makeLabel,
-  contactShadow, dustField, glowSprite, makeChip, updateScreen, tubeCurve, clamp, lerp, smooth,
+  contactShadow, dustField, glowSprite, makeChip, updateScreen, tubeCurve, clamp, lerp, smooth, wrap01,
 } from '../gfx.js';
 import {makeBackdrop, makeFloor, makeBench, makeWorkLight, makeHaze, makeDust} from '../stage.js';
 
@@ -36,7 +36,8 @@ export function buildRadio() {
   g.add(makeFloor({color: '#070a10', grid: true}));
   g.add(makeBench({top: '#141a24', edge: '#334052', height: 0.84, depth: 2.8}));
   g.add(makeHaze());
-  g.add(makeWorkLight({pos: [1.4, 2.4, -1.6], color: '#9fc8ff', intensity: 1.6}));
+  g.add(makeWorkLight({pos: [1.4, 2.4, -1.6], color: '#9fc8ff', intensity: 2.2}));
+  g.add(new THREE.HemisphereLight('#8fb6e8', '#0a1220', 0.55));
 
   // skyline silhouette behind
   const skyline = new THREE.Group();
@@ -205,7 +206,7 @@ export function buildRadio() {
         ring.material.opacity = 0.18 + 0.2 * (0.5 + 0.5 * Math.sin(t * 1.8 + i));
       });
       packets.forEach((p) => {
-        const u = (t * 0.22 + p.phase) % 1;
+        const u = wrap01(t * 0.22 + p.phase);
         p.node.position.copy(p.curve.getPointAt(u));
         p.node.material.emissiveIntensity = 1.2 + 0.6 * Math.sin(t * 3 + p.phase * 10);
       });

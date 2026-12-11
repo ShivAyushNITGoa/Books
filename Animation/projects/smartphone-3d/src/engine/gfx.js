@@ -10,6 +10,9 @@ if (!THREE.Object3D.prototype.translateX) {
 
 export const TAU = Math.PI * 2;
 export const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
+// Wrap a phase into [0, 1) — a bare `% 1` keeps the sign for negative inputs,
+// which feeds a negative curve parameter into CatmullRomCurve3 and throws.
+export const wrap01 = n => ((n % 1) + 1) % 1;
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 export const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;

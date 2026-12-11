@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
   mat, metal, glass, emissive, box, cyl, torus, plane, sphere, makeScreen, makeLabel,
-  contactShadow, dustField, glowSprite, makeChip, updateScreen, tubeCurve, clamp, lerp, smooth,
+  contactShadow, dustField, glowSprite, makeChip, updateScreen, tubeCurve, clamp, lerp, smooth, wrap01,
 } from '../gfx.js';
 import {makeBackdrop, makeFloor, makeBench, makeWorkLight, makeHaze, makeDust} from '../stage.js';
 
@@ -166,7 +166,7 @@ export function buildBattery() {
       }
       for (let i = 0; i < electrons.length; i++) {
         const e = electrons[i];
-        const u = (t * 0.28 * dir + e.phase) % 1;
+        const u = wrap01(t * 0.28 * dir + e.phase);
         const p = curve.getPointAt(u);
         e.node.position.copy(p);
         e.node.material.emissiveIntensity = 1.3 + Math.sin(t * 2 + i) * 0.4;

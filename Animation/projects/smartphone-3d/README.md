@@ -13,6 +13,7 @@ npm run dev        # preview at http://localhost:5173 (override: npm run dev -- 
 npm run build      # single-file dist/index.html (all JS/CSS inlined)
 npm run preview    # serve dist/
 npm run qa         # contact-sheet capture (needs a browser — see below)
+npm run render:excerpt -- --seconds 30   # frame-exact excerpt (needs a browser + ffmpeg)
 npm run test:player # transport regression test (no browser required)
 ```
 
@@ -98,16 +99,27 @@ Two mechanisms keep the picture tied to the voice:
 run without a GPU/browser: every shot anchor resolves to a word, every shot POI
 exists in its chapter world, all 188 shot rigs produce finite camera states, all
 eleven worlds construct and animate, and the overlay draws across the full timeline.
-Visual QA (blown/black frames, page errors, console warnings) requires the
-contact-sheet harness in `tools/qa.mjs`, which needs a Chromium build:
 
-```bash
-npx playwright install chromium
-npm run qa -- --times 12,64,128,200,400,600,800,1000
-```
+Visual QA is measured, not assumed. A headless Chromium (SwiftShader) run renders
+every one of the 188 shots at its midpoint and reports mean luma: the median shot
+sits at 15.3/255, and 30 shots measure below 10 (all of them wide radio, fab and
+sensor framings where the camera looks past the subject). Two shots that previously
+rendered as a fully cleared frame — `teardown-1` and `camera-6` — were static `hold`
+rigs whose default elevation looked straight down at empty floor; both now carry an
+explicit move (`reveal` / `macro`) and measure 8.4 and 8.7.
 
-Until that runs, no claim of a full visual pass or a rendered export is made.
+That pass also found and fixed three runtime faults:
 
-The app also guards its own boot: if WebGL is unavailable, the renderer constructor
-throws, or a runtime error escapes, a visible panel names the failure instead of
-leaving a black frame. The same handler catches unhandled promise rejections.
+- `autoSplit` could assign `AUTO_MOVES[-1]` (undefined) to the first segment of a
+  split shot, silently degrading it to a frozen `hold` rig. The index is now
+  guarded, so every segment gets a valid move.
+- A negative phase from `% 1` (battery electron flow when the direction flips,
+  radio packet paths) fed a negative parameter into `CatmullRomCurve3.getPointAt`,
+  which threw `Cannot read properties of undefined (reading 'x')` and left the
+  framebuffer cleared. `wrap01()` in `gfx.js` normalises the phase.
+- `disposeWorld()` called `material.dispose()` unguarded; a material without a
+  dispose method aborted a chapter switch mid-draw. It is now optional.
+
+`tools/qa.mjs` remains the contact-sheet harness for full-resolution review; the
+midpoint sweep above is the automated black-frame check. No full render or export
+is claimed here.

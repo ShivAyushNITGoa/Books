@@ -56,7 +56,10 @@ export function shotRig(poi, move = 'hold', dur = 4, opts = {}) {
   const d0 = opts.dist ?? poi.r ?? 2.35;
   const f0 = opts.fov ?? poi.fov ?? 38;
   if (move === 'hold') {
-    add(t0, az0, el0, d0, f0);
+    // A static shot still needs a readable, level-ish three-quarter view; the
+    // generic frame() elevation (1.35 rad) looks straight down at empty floor
+    // for wide POIs and produces a near-black frame.
+    add(t0, az0, Math.min(el0, 0.85), d0 * 1.12, f0);
   } else if (move === 'push' || move === 'dolly') {
     add(t0, az0, el0, d0, f0);
     add(t0 + (t1 - t0) * 0.55, az0, el0, d0 * 0.72, f0 + 1.5);

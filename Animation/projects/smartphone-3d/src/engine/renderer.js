@@ -142,7 +142,7 @@ export class DocRenderer {
             const t = m[key];
             if (t && t.isTexture) t.dispose();
           }
-          m.dispose();
+          if (m && typeof m.dispose === 'function') m.dispose();
         }
       }
     });
@@ -197,14 +197,14 @@ export class DocRenderer {
       if (!poi) {
         console.warn(`Missing POI ${shot.poi} in ${ch.id}`);
       } else {
-        this.rig = shotRig(poi, shot.move || 'hold', Math.max(0.5, shot.end - shot.start), {t0: shot.start, t1: shot.end});
+        this.rig = shotRig(poi, shot.move || 'hold', Math.max(0.5, shot.end - shot.start), {t0: shot.start, t1: shot.end, el: shot.el});
         this.shotId = shot.id;
       }
     }
     if (!this.rig && this.pois) {
       const first = chapterAt(t).shots?.[0];
       if (first) {
-        this.rig = shotRig(this.pois[first.poi], first.move || 'hold', Math.max(0.5, first.end - first.start), {t0: first.start, t1: first.end});
+        this.rig = shotRig(this.pois[first.poi], first.move || 'hold', Math.max(0.5, first.end - first.start), {t0: first.start, t1: first.end, el: first.el});
         this.shotId = first.id;
       }
     }
