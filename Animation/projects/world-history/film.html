@@ -384,8 +384,9 @@
     const starPos = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount * 3; i++) starPos[i] = (Math.random() - 0.5) * 140;
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    const starMat = new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.22, transparent: true, opacity: 0.85 });
+    const starMat = new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.22, transparent: true, opacity: 0.0 });
     const stars = new THREE.Points(starGeo, starMat);
+    stars.visible = false;
     scene3.add(stars);
 
     const activeGroup = new THREE.Group();
@@ -835,10 +836,10 @@
 
       if (s.mode === '3D') {
         stars.rotation.y = t * 0.015;
-        // Strictly ZERO stars before Big Bang expansion (0.00–0.28)
+        // Strictly ZERO stars until narrator says "...and the first blazing stars" (prog > 0.46)
         if (current3DType === 'bigbang') {
-          stars.visible = prog > 0.28;
-          starMat.opacity = Math.max(0, Math.min(0.85, (prog - 0.28) * 4.0));
+          stars.visible = prog > 0.46;
+          starMat.opacity = Math.max(0, Math.min(0.85, (prog - 0.46) * 4.0));
         } else {
           stars.visible = true;
           starMat.opacity = 0.85;

@@ -299,10 +299,11 @@ export function createScene01BigBang() {
     singularityGroup.scale.setScalar((0.04 + ignite * 1.15) * Math.max(0.01, sparkOut));
     sparkGlow.material.opacity = b1 * 0.95;
 
-    // 2. Metric Expansion of Space & Cooling H/He Filaments (0.24–0.56)
-    const b2 = smoothstep(0.24, 0.32, progress) * (1 - smoothstep(0.50, 0.62, progress));
+    // 2. Metric Expansion of Space & Cooling H/He Filaments (0.34–0.60)
+    const b2 = smoothstep(0.34, 0.42, progress) * (1 - smoothstep(0.54, 0.64, progress));
+    plasmaCloud.visible = b2 > 0.004;
     plasmaMat.opacity = b2 * 0.9;
-    const expand = smoothstep(0.24, 0.56, progress);
+    const expand = smoothstep(0.34, 0.60, progress);
     const pAttr = plasmaGeo.attributes.position;
     for (let i = 0; i < plasmaCount; i++) {
       pAttr.array[i * 3] = plasmaDir[i * 3] * (0.06 + expand * 1.5);
