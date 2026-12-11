@@ -185,7 +185,7 @@ const WORLD_CAM = {
   A: { pitch: -0.10, thirds: 0.30, drop: 0 },
   B: { pitch: -0.05, thirds: 0.06, drop: 0 },
   C: { pitch: 0.00, thirds: -0.06, drop: 0 },
-  D: { pitch: 0.35, thirds: 0.25, drop: -0.18 },
+  D: { pitch: 0.30, thirds: 0.25, drop: -0.18 },
   E: { pitch: -0.30, thirds: -0.06, drop: 0.15 },
   F: { pitch: -0.05, thirds: 0.06, drop: 0 },
   G: { pitch: 0.12, thirds: 0.30, drop: -0.08 },
@@ -315,7 +315,12 @@ const shots = SB.map((s, i) => {
       set.anim(t);
       const r = rig(tok, u, seed, set.at.hero, CEIL[wKey], t, dur, meta.bounds);
       const wc = WORLD_CAM[wKey];
-      if (wc) { r.pos[1] = clamp(r.pos[1] + wc.drop, 0.35, CEIL[wKey] - 0.15); r.look[0] += wc.thirds; r.look[1] += wc.pitch; }
+      if (wc) {
+        r.pos[1] = clamp(r.pos[1] + wc.drop, 0.35, CEIL[wKey] - 0.15);
+        r.look[0] += wc.thirds;
+        const dLook = Math.hypot(r.look[0] - r.pos[0], r.look[2] - r.pos[2]) || 1;
+        r.look[1] += wc.pitch * Math.min(1, dLook / 6.5);
+      }
       const b = meta.bounds;
       r.pos[0] = clamp(r.pos[0], -b.halfW, b.halfW);
       r.pos[2] = Math.max(r.pos[2], b.zMin);
