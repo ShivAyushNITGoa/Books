@@ -481,8 +481,8 @@ export const SHOTS_B: Shot[] = [
   ], { dof: { focus: 2.4, range: 1.8, max: 0.013 }, grade: G.night, exposure: 1.04, ease: "io", bloom: 0.38 }),
 
   S("B094", at("That was the revolution"), at("And it kept accelerating"), "macro", "Macro · the wafer", "That was the revolution: hundreds of dies on one disc.", [
-    K(0, [-0.2, 1.72, 2.62], [-0.2, 1.34, 1.6], 30),
-    K(1, [-0.2, 1.6, 2.3], [-0.2, 1.34, 1.6], 27),
+    K(0, [0.28, 1.72, 2.68], [-0.2, 1.36, 1.6], 30),
+    K(1, [0.02, 1.6, 2.34], [-0.2, 1.36, 1.6], 27),
   ], { dof: { focus: 1.0, range: 0.7, max: 0.017 }, grade: G.night, exposure: 1.05, bloom: 0.42 }),
 
   S("B095", at("And it kept accelerating"), at("In 1971"), "macro", "Pull back · accelerating", "And it kept accelerating.", [
@@ -505,8 +505,8 @@ export const SHOTS_B: Shot[] = [
     K(1, [5.5, 2.4, 2.4], [4.2, 1.1, -1.8], 44),
   ], { dof: { focus: 3.4, range: 2.6, max: 0.012 }, grade: G.night, exposure: 1.01, ease: "out" }),
 
-  S("B099", at("The computer was becoming"), hs("In 1975"), "macro", "Wide · the gallery", "The computer was becoming personal.", [
-    K(0, [3.2, 2.6, 3.6], [1.4, 1.2, -1.8], 48),
-    K(1, [0.6, 2.9, 4.6], [0.4, 1.15, -1.9], 50),
-  ], { dof: { focus: 8, range: 6, max: 0.009 }, grade: G.night, exposure: 0.97, ease: "io", fadeOut: 0.4 }),
+  S("B099", at("The computer was becoming"), at("In 1975"), "macro", "Wide · the gallery", "The computer was becoming personal.", [
+    K(0, [5.4, 2.6, 3.2], [3.6, 1.15, -1.9], 44),
+    K(1, [2.4, 3.1, 7.2], [0.0, 1.25, -2.1], 46),
+  ], { dof: { focus: 9, range: 7, max: 0.008 }, grade: G.night, exposure: 1.02, ease: "io", fadeOut: 0.5 }),
 ];

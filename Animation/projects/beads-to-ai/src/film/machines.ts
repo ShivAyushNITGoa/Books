@@ -1130,28 +1130,101 @@ export function make4004(scale = 1) {
   return g;
 }
 
-/** silicon wafer with a grid of dies */
+/** silicon wafer: a mirror-polished disc of dies, with the crystal's flat cut */
 export function makeWafer(R = 0.15) {
   const g = new THREE.Group();
-  const w = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.004, 64), MAT.silicon());
-  g.add(w);
-  const dieGeo = new THREE.BoxGeometry(R * 0.055, 0.0016, R * 0.055);
-  const dies: THREE.Mesh[] = [];
-  for (let x = -4; x <= 4; x++)
-    for (let y = -4; y <= 4; y++) {
-      if (Math.hypot(x, y) > 4.4) continue;
-      const d = new THREE.Mesh(dieGeo, MAT.silicon());
-      d.position.set(x * R * 0.075, 0.0035, y * R * 0.075);
-      g.add(d);
-      dies.push(d);
-    }
+  // the die grid as a texture: far crisper than geometry at this scale
+  const N = 12;
+  const waferTex = drawTex(1024, 1024, (c, w, h) => {
+    const r = w / 2;
+    c.clearRect(0, 0, w, h);
+    // the polished silicon, with the faint mauve sheen of a real wafer
+    const g0 = c.createRadialGradient(r, r * 0.8, r * 0.1, r, r, r);
+    g0.addColorStop(0, "#8f95b4");
+    g0.addColorStop(0.55, "#6f7796");
+    g0.addColorStop(1, "#4a5170");
+    c.fillStyle = g0;
+    c.beginPath();
+    c.arc(r, r, r * 0.995, 0, 7);
+    c.fill();
+    // the dies
+    const step = (r * 1.86) / N;
+    for (let i = 0; i < N; i++)
+      for (let j = 0; j < N; j++) {
+        const x = (w - step * N) / 2 + i * step + step * 0.06;
+        const y = (h - step * N) / 2 + j * step + step * 0.06;
+        const s = step * 0.88;
+        if (Math.hypot(x + s / 2 - r, y + s / 2 - r) > r * 0.955) continue;
+        // each die: a slightly different sheen, so the grid reads as hundreds of parts
+        const k = ((i * 7 + j * 13) % 11) / 11;
+        c.fillStyle = k > 0.62 ? "#b9c2d8" : k > 0.3 ? "#a2abc4" : "#8e97b4";
+        c.fillRect(x, y, s, s);
+        c.strokeStyle = "rgba(28,32,44,0.55)";
+        c.lineWidth = 2;
+        c.strokeRect(x, y, s, s);
+        // the little bond pads down two edges of each die
+        c.fillStyle = "rgba(24,28,38,0.7)";
+        for (let q = 0; q < 3; q++) {
+          c.fillRect(x + s * (0.2 + q * 0.25), y + s * 0.05, s * 0.1, s * 0.06);
+          c.fillRect(x + s * (0.2 + q * 0.25), y + s * 0.89, s * 0.1, s * 0.06);
+        }
+        // the circuitry inside the die: a floorplan of blocks and bus lines
+        const bx = x + s * 0.12, by = y + s * 0.16, bw = s * 0.76, bh = s * 0.68;
+        c.strokeStyle = "rgba(40,46,64,0.45)";
+        c.lineWidth = Math.max(1, s * 0.012);
+        for (let q = 1; q < 7; q++) {
+          c.beginPath();
+          c.moveTo(bx, by + (bh * q) / 7);
+          c.lineTo(bx + bw, by + (bh * q) / 7);
+          c.stroke();
+        }
+        for (let q = 1; q < 5; q++) {
+          c.beginPath();
+          c.moveTo(bx + (bw * q) / 5, by);
+          c.lineTo(bx + (bw * q) / 5, by + bh);
+          c.stroke();
+        }
+        // a few darker macro-cells, so no two dies look the same
+        c.fillStyle = "rgba(52,60,84,0.5)";
+        for (let q = 0; q < 4; q++) {
+          const kx = ((i * 3 + j * 7 + q * 5) % 5) / 5;
+          const ky = ((i * 5 + j * 3 + q * 7) % 5) / 5;
+          c.fillRect(bx + bw * kx * 0.82, by + bh * ky * 0.82, bw * 0.16, bh * 0.14);
+        }
+      }
+    // the flat cut at the bottom edge, like a real wafer's orientation flat
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath();
+    c.rect(0, h * 0.955, w, h);
+    c.fill();
+    c.globalCompositeOperation = "source-over";
+  });
+  const mat = new THREE.MeshStandardMaterial({
+    map: waferTex,
+    transparent: true,
+    metalness: 0.55,
+    roughness: 0.28,
+    envMapIntensity: 1.2,
+    emissive: 0x2a3858,
+    emissiveIntensity: 0.9,
+    side: THREE.DoubleSide,
+  });
+  // the disc faces +z: it sits in a tilted display stand, like a wafer in a frame
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(R, 96), mat);
+  disc.castShadow = true;
+  g.add(disc);
+  // a thin edge, so the disc has thickness when seen from the side
+  const edge = new THREE.Mesh(
+    new THREE.CylinderGeometry(R, R, R * 0.018, 96, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x7c85a2, metalness: 0.95, roughness: 0.22, envMapIntensity: 1.4, side: THREE.DoubleSide }),
+  );
+  edge.rotation.x = Math.PI / 2;
+  edge.position.z = -R * 0.009;
+  g.add(edge);
   return {
     group: g,
     update(t: number) {
-      dies.forEach((d, i) => {
-        const s = Math.sin(t * 2 + i * 0.4);
-        (d.material as THREE.MeshPhysicalMaterial).emissive = new THREE.Color(0x2a6a8a).multiplyScalar(Math.max(0, s) * 0.3);
-      });
+      mat.emissiveIntensity = 0.8 + 0.22 * Math.sin(t * 1.2);
     },
   };
 }

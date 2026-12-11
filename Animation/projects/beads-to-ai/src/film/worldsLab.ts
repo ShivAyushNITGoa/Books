@@ -420,7 +420,7 @@ export function buildMacro(): World {
   scene.fog = null;
 
   // a dark gallery floor, wet enough to catch a reflection of each plinth
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x0a0f14, roughness: 0.34, metalness: 0.4 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x090e13, roughness: 0.52, metalness: 0.28 }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
@@ -549,27 +549,39 @@ export function buildMacro(): World {
   scene.add(riser);
 
   /* ---- 5. the wafer, on a tilt stand in front of the row ---- */
-  const wafer = makeWafer(0.5);
-  wafer.group.position.set(-0.2, 1.28, 1.6);
-  wafer.group.rotation.x = -0.34;
+  const wafer = makeWafer(0.46);
+  wafer.group.position.set(-0.2, 1.3, 1.52);
+  wafer.group.rotation.set(-0.12, 0.24, 0);
   scene.add(wafer.group);
-  const waferStand = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 1.2, 18), MAT.ironPainted(0x1a2028));
-  waferStand.position.set(-0.2, 0.6, 1.75);
+  // a slim cradle behind the disc, so the wafer appears held, not floating
+  const waferStand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.62, 0.05), new THREE.MeshStandardMaterial({ color: 0x323b44, roughness: 0.45, metalness: 0.6 }));
+  waferStand.position.set(-0.28, 0.31, 1.16);
   scene.add(waferStand);
-  keyLight(-0.2, 3.2, 3.2, [-0.2, 1.3, 1.6], 0xe8f2ff, 13, 0.42);
-  rimLight(1.8, 2.0, 0.6, [-0.2, 1.3, 1.6], 0x7fd8ff, 6);
+  const waferFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.03, 24), new THREE.MeshStandardMaterial({ color: 0x2a323a, roughness: 0.5, metalness: 0.55 }));
+  waferFoot.position.set(-0.24, 0.015, 1.24);
+  scene.add(waferFoot);
+  const cradle = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.012, 8, 40, Math.PI), new THREE.MeshStandardMaterial({ color: 0x2c353d, roughness: 0.5, metalness: 0.5 }));
+  cradle.position.set(-0.26, 0.86, 1.4);
+  cradle.rotation.set(-0.12, 0.24, Math.PI);
+  scene.add(cradle);
+  keyLight(-0.9, 3.0, 3.0, [-0.2, 1.32, 1.52], 0xe8f2ff, 8, 0.44);
+  rimLight(1.8, 2.0, 0.6, [-0.2, 1.3, 1.52], 0x7fd8ff, 5);
 
-  // a foreground silhouette (probe arm) for depth
-  const probe = new THREE.Group();
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 1.6), MAT.steel());
-  arm.position.set(0, 1.14, 0);
-  probe.add(arm);
-  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.02, 0.22, 12), MAT.steel());
-  tip.position.set(0, 1.02, 0.78);
-  probe.add(tip);
-  probe.position.set(2.9, 0, 3.6);
-  probe.rotation.y = -0.4;
-  scene.add(probe);
+  // a foreground silhouette: a low rail with two posts, out of focus, for depth
+  const rail = new THREE.Group();
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.05, 0.06), new THREE.MeshStandardMaterial({ color: 0x28353f, roughness: 0.55, metalness: 0.35 }));
+  bar.position.y = 0.94;
+  rail.add(bar);
+  for (const x of [-4.2, -1.4, 1.4, 4.2]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.94, 8), new THREE.MeshStandardMaterial({ color: 0x28353f, roughness: 0.55, metalness: 0.35 }));
+    post.position.set(x, 0.47, 0);
+    rail.add(post);
+  }
+  rail.position.set(0, 0, 5.6);
+  scene.add(rail);
+  const railLight = new THREE.PointLight(0x9ec4e8, 6, 9, 2);
+  railLight.position.set(0, 1.6, 7.4);
+  scene.add(railLight);
 
   const dust = makeDust(220, new THREE.Vector3(16, 3.4, 12), new THREE.Vector3(0, 1.4, -1.4), 0.012, 0xbfe0ff, 0.3, 0.02, 5);
   scene.add(dust.points);
