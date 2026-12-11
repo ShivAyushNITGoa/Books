@@ -825,7 +825,7 @@
     const clock = new THREE.Clock();
     function renderFrame(t) {
       const s = SCENES[currentIdx];
-      const prog = audio.duration ? (audio.currentTime / audio.duration) : ((t % 15) / 15);
+      const prog = (audio.duration && isFinite(audio.duration)) ? (audio.currentTime / audio.duration) : 0;
       timeReadout.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
 
       // Seamless crossfade dissolve at scene boundaries (first 5% & final 5% of each clip)
@@ -835,10 +835,14 @@
 
       if (s.mode === '3D') {
         stars.rotation.y = t * 0.015;
-        // True pitch-black cosmic void in Scene 01 opening until "a hot, dense spark..." ignites
-        starMat.opacity = (current3DType === 'bigbang')
-          ? Math.max(0, Math.min(0.85, (prog - 0.14) * 5.0))
-          : 0.85;
+        // Strictly ZERO stars before Big Bang expansion (0.00–0.28)
+        if (current3DType === 'bigbang') {
+          stars.visible = prog > 0.28;
+          starMat.opacity = Math.max(0, Math.min(0.85, (prog - 0.28) * 4.0));
+        } else {
+          stars.visible = true;
+          starMat.opacity = 0.85;
+        }
         const stageMeta = STAGES_META[currentIdx];
         const shotName = updateCinemaCamera(camera3, stageMeta, prog, 0.045);
         if (shotName) modePillEl.textContent = `${s.badge} · ${shotName}`;
