@@ -362,7 +362,7 @@ export default function App() {
           <div className="mt-3 flex flex-wrap gap-1.5">
             {CHAPTERS.map((c) => (
               <button key={c.id} onClick={() => seek(c.gap ? c.gapStart + 0.05 : c.t0 + 0.05)} className="rounded border border-white/10 px-2 py-1 text-[11px] text-stone-300 hover:bg-white/10" title={fmt(c.gap ? c.gapStart : c.t0)}>
-                {c.id.slice(1).padStart(2, "0")} · {c.title}
+                {fmt(c.gap ? c.gapStart : c.t0)}
               </button>
             ))}
           </div>

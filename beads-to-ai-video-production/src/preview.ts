@@ -43,7 +43,7 @@ const fmt = (t: number) => `${Math.floor(t / 60)}:${Math.floor(t % 60).toString(
 for (const c of CHAPTERS) {
   const o = document.createElement("option");
   o.value = String((c.gap ? c.gapStart : c.t0) + 0.05);
-  o.textContent = `${c.id} · ${c.title}`;
+  o.textContent = fmt(c.t0);
   chapterEl.appendChild(o);
 }
 

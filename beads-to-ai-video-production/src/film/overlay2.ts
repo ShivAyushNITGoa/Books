@@ -22,13 +22,6 @@ export function drawOverlay2(c: CanvasRenderingContext2D, t: number, W: number, 
   const txt = (s: string, x: number, y: number, size: number, color: string, a: number, align: CanvasTextAlign = "left", font = SANS, weight = 600, sp = 0) => {
     c.save(); c.globalAlpha = clamp(a); c.font = `${weight} ${size}px ${font}`; c.textAlign = align; c.fillStyle = color; c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 22; (c as unknown as { letterSpacing: string }).letterSpacing = `${sp}px`; c.fillText(s, x, y); c.restore();
   };
-  // ---- opening premise card (Carrington: a small factual context card over the first seconds)
-  if (t > 0.4 && t < 5.0) {
-    const a = clamp(Math.min((t - 0.4) / 0.3, (5.0 - t) / 0.5));
-    c.save(); c.globalAlpha = a; c.fillStyle = "rgba(4,15,28,0.70)"; c.fillRect(70, 150, 970, 166); c.restore();
-    txt("FROM BEADS TO AI", 100, 210, 42, "#f2dcc0", a, "left", SANS, 650, 2);
-    txt("Five thousand years of computing \u2014 from counting beads to generative AI", 100, 272, 28, "#d3dfe0", a, "left", SANS, 450, 1);
-  }
   // ---- lower-third for the shot's label
   if (shot?.label) {
     const [d, s] = shot.label.split("|");
