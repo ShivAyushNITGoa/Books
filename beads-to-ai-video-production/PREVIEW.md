@@ -24,7 +24,7 @@ npm run serve:preview   # → http://localhost:5174/  (also /preview.html)
 | GFX overlays | `film/overlay.ts`, `film/overlay2.ts` (2D canvas over the GL) | karaoke captions, title card, chapter cards/chyrons, lower-thirds, end credits |
 | VFX post | engine composer | RenderPass (MSAA 4× HalfFloat) → UnrealBloom → grade shader (DOF, grain, vignette, chromatic aberration, saturation/tint, fades) → Output |
 | VO | `src/assets/vo-full.mp3` | the repo narration at original speed; the master clock of the whole film |
-| Music | `film/score.ts` (+ `film/audio0.ts` intro) | procedural score, era per chapter, **ducked under the VO inside the render** (0.3 under speech, swelling in title gaps/outro) |
+| Music | `film/score.ts` (+ `film/audio0.ts` intro) | procedural score, era per chapter, **ducked under the VO inside the render** (0.3 under speech, swelling in the outro) |
 | SFX | same renders | sound design derived from the shot list (whips on cuts, loom/census/lab/PC/network textures, chapter impacts) |
 
 Key structural facts the design relies on:

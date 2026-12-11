@@ -1,6 +1,6 @@
 {
- "duration": 1118,
- "voEnd": 1005.278,
+ "duration": 1007,
+ "voEnd": 894.278,
  "outro": 112,
  "chapters": [
   {
@@ -8,9 +8,9 @@
    "title": "Prologue",
    "sub": "A computer in your hand",
    "gap": 0,
-   "vo": 0,
-   "gapStart": 0,
-   "t0": 0
+   "vo": 0.0,
+   "gapStart": 0.0,
+   "t0": 0.0
   },
   {
    "id": "C1",
@@ -24,83 +24,83 @@
   {
    "id": "C2",
    "title": "When Calculations Became Mechanical",
-   "sub": "1614 – 1700s",
-   "gap": 14,
-   "vo": 126.751,
-   "gapStart": 126.751,
-   "t0": 140.751
+   "sub": "1614 \u2013 1700s",
+   "gap": 0,
+   "vo": 127.751,
+   "gapStart": 127.751,
+   "t0": 127.751
   },
   {
    "id": "C3",
    "title": "The Machine That Inspired the Computer",
-   "sub": "1801 – 1843",
-   "gap": 14,
-   "vo": 207.829,
-   "gapStart": 221.829,
-   "t0": 235.829
+   "sub": "1801 \u2013 1843",
+   "gap": 0,
+   "vo": 209.829,
+   "gapStart": 209.829,
+   "t0": 209.829
   },
   {
    "id": "C4",
    "title": "Computers Learn to Process Information",
-   "sub": "1890 – 1936",
-   "gap": 12,
-   "vo": 321.069,
-   "gapStart": 349.069,
-   "t0": 361.069
+   "sub": "1890 \u2013 1936",
+   "gap": 0,
+   "vo": 324.069,
+   "gapStart": 324.069,
+   "t0": 324.069
   },
   {
    "id": "C5",
    "title": "The Electronic Revolution",
-   "sub": "1941 – 1949",
-   "gap": 14,
-   "vo": 373.771,
-   "gapStart": 413.771,
-   "t0": 427.771
+   "sub": "1941 \u2013 1949",
+   "gap": 0,
+   "vo": 377.771,
+   "gapStart": 377.771,
+   "t0": 377.771
   },
   {
    "id": "C6",
    "title": "From Enormous Machines to Tiny Chips",
-   "sub": "1947 – 1971",
-   "gap": 14,
-   "vo": 475.424,
-   "gapStart": 529.424,
-   "t0": 543.424
+   "sub": "1947 \u2013 1971",
+   "gap": 0,
+   "vo": 480.424,
+   "gapStart": 480.424,
+   "t0": 480.424
   },
   {
    "id": "C7",
    "title": "The Computer Enters Our Homes",
-   "sub": "1975 – 1984",
-   "gap": 12,
-   "vo": 554.906,
-   "gapStart": 622.906,
-   "t0": 634.906
+   "sub": "1975 \u2013 1984",
+   "gap": 0,
+   "vo": 560.906,
+   "gapStart": 560.906,
+   "t0": 560.906
   },
   {
    "id": "C8",
    "title": "Connecting the World",
-   "sub": "1969 – 1993",
-   "gap": 14,
-   "vo": 604.189,
-   "gapStart": 684.189,
-   "t0": 698.189
+   "sub": "1969 \u2013 1993",
+   "gap": 0,
+   "vo": 611.189,
+   "gapStart": 611.189,
+   "t0": 611.189
   },
   {
    "id": "C9",
    "title": "The Age of Artificial Intelligence",
-   "sub": "1950 – 2022",
-   "gap": 14,
-   "vo": 698.267,
-   "gapStart": 792.267,
-   "t0": 806.267
+   "sub": "1950 \u2013 2022",
+   "gap": 0,
+   "vo": 706.267,
+   "gapStart": 706.267,
+   "t0": 706.267
   },
   {
    "id": "C10",
    "title": "From Beads to AI",
    "sub": "The journey in one breath",
-   "gap": 12,
-   "vo": 817.393,
-   "gapStart": 925.393,
-   "t0": 937.393
+   "gap": 0,
+   "vo": 826.393,
+   "gapStart": 826.393,
+   "t0": 826.393
   }
  ]
 }

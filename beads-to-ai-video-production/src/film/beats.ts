@@ -3,8 +3,8 @@ import type { Shot } from "./director0";
 
 /**
  * The shot list. Every beat is ANCHORED TO A PHRASE of the narration — the director looks the phrase up in the
- * word-level timing of the voice-over, so every cut lands on the words it illustrates. `@Cn` beats fill the silent
- * chapter-title sequence before chapter n; `@outro` beats fill the credits flight after the last word.
+ * word-level timing of the voice-over, so every cut lands on the words it illustrates. Chapters butt directly
+ * against each other (continuous narration, no title gaps); `@outro` beats fill the credits flight after the last word.
  *   b(anchor, "world:poi", move, opts)
  */
 export interface BeatOpts extends RigOpts {

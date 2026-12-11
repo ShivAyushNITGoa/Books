@@ -22,7 +22,7 @@ export function drawOverlay2(c: CanvasRenderingContext2D, t: number, W: number, 
   const txt = (s: string, x: number, y: number, size: number, color: string, a: number, align: CanvasTextAlign = "left", font = SANS, weight = 600, sp = 0) => {
     c.save(); c.globalAlpha = clamp(a); c.font = `${weight} ${size}px ${font}`; c.textAlign = align; c.fillStyle = color; c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 22; (c as unknown as { letterSpacing: string }).letterSpacing = `${sp}px`; c.fillText(s, x, y); c.restore();
   };
-  // ---- chapter title sequence (the silent gaps in the narration)
+  // ---- chapter title sequence (legacy: only if a chapter ever regains a silent gap; the continuous cut has none, titles ride as chips)
   for (let i = 0; i < CHAPTERS.length; i++) {
     const ch = CHAPTERS[i];
     if (!ch.gap || t < ch.gapStart || t >= ch.t0) continue;

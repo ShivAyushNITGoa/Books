@@ -109,3 +109,12 @@ defects, all fixed and re-shot:
   he now works a PCB on the bench within reach; the IBM screen close-up camera sat
   inside the office clerk (pure-black frames) and now uses a three-quarter angle.
 - Verified: typecheck, both builds, 343-shot audit clean, QA sweeps error-free.
+
+## Continuous cut (2026-12-11)
+- Chapter gaps removed: the nine 12–14 s silent title-card interludes (120 s total)
+  are cut from the VO master (1.0 s natural pause kept at each join), `words.json`
+  and `chapters.json` re-timed (gaps 0, duration 1118 → 1007, VO end 894.278), and
+  the director drops the now-empty `@C` title beats. Chapters open straight on
+  their first narration beat; the overlay chapter chip still announces each title.
+  The 112 s outro/credits flight is unchanged. Film clock is still the VO element
+  at playbackRate 1 (verified: 1009.29 s, joins silent-detect clean).

@@ -1,7 +1,7 @@
 import words from "./words.json";
 import ch from "./chapters.json";
 
-/** word timings in FILM time (chapter-title gaps already applied) */
+/** word timings in FILM time (continuous cut: chapter gaps removed, film time == VO time) */
 export const WORDS = words as unknown as [string, number, number][];
 export const DURATION: number = (ch as any).duration;
 export const VO_END: number = (ch as any).voEnd;

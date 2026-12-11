@@ -20,7 +20,14 @@ function calmShot(sh: Shot) {
 
 /** turn the phrase-anchored beats into timed shots (anchors are looked up in the VO word timing) */
 function build(): Shot[] {
-  const all: Beat[] = [...BEATS_A, ...BEATS_B];
+  // chapters now butt directly against each other (no silent title gaps), so the
+  // @C title-sequence beats have no window to fill and drop out; chapters open
+  // straight on their first narration beat, announced by the overlay chip.
+  const all: Beat[] = [...BEATS_A, ...BEATS_B].filter((x) => {
+    if (typeof x.at !== "string" || !x.at.startsWith("@C")) return true;
+    const c = CHAPTERS.find((c) => "@" + c.id === x.at);
+    return c ? c.t0 - c.gapStart >= 1 : false;
+  });
   const groups: Record<string, number> = {};
   all.forEach((x) => { if (typeof x.at === "string" && x.at.startsWith("@")) groups[x.at] = (groups[x.at] ?? 0) + 1; });
   const seen: Record<string, number> = {};
