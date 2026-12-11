@@ -24,9 +24,9 @@ const help=`Animations — combined production toolkit
   validate <folder>                         validate timebase, paths, shots
   serve <folder> [--port 3333]               preview, bound to 0.0.0.0
   inspect <folder> [--all]                   scene checks + seek determinism
-  render <folder> [--audio silent|narration|mix|soundtrack] [--overwrite]
+  render <folder> [--audio silent|narration|mix|soundtrack|master] [--overwrite]
   render <folder> --final [--overwrite]      full mix; final requires approvals
-  qa <folder> [--preview] [--audio silent|narration|mix|soundtrack]  spec/decode/audio QA
+  qa <folder> [--preview] [--audio silent|narration|mix|soundtrack|master]  spec/decode/audio QA
   status <folder>                           show current approval freshness
   approve <folder> <gate> --reviewer NAME --evidence relative/file.md
   doctor                                    check dependencies
@@ -97,7 +97,7 @@ try{
   else if(command==='render')console.log(JSON.stringify(await production.render(dir,p,parseRenderOptions(args.slice(1))),null,2));
   else if(command==='qa'){
    const expectedAudio=option('audio');
-   if(args.includes('--audio')&&!PREVIEW_AUDIO_MODES.includes(expectedAudio))throw Error('--audio requires silent, narration, mix or soundtrack');
+   if(args.includes('--audio')&&!PREVIEW_AUDIO_MODES.includes(expectedAudio))throw Error('--audio requires silent, narration, mix, soundtrack or master');
    console.log(JSON.stringify(await production.qa(dir,p,{mode:args.includes('--preview')?'preview':'final',expectedAudio}),null,2));
   }
   else if(command==='approve')console.log(JSON.stringify(await approve(dir,p,args[1],option('reviewer'),option('evidence')),null,2));

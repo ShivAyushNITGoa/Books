@@ -3,7 +3,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {chromium} from 'playwright';
-import {serve,ROOT} from './server.mjs';
+import {serve,ROOT,resolveInside} from './server.mjs';
 import {frameRange,validateInspection,validateProject} from './contracts.mjs';
 import {RUNTIME_METHODS,validateRuntimeDescriptor,validateCapture,validateSeekEvidence} from './runtime-contract.mjs';
 import {renderAudioMode,audioContract} from './render-options.mjs';
@@ -23,7 +23,7 @@ export async function withBrowser(dir,fn){
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto(`http://127.0.0.1:${server.port}/?capture=1`,{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>window.animationsReady||window.animationsError,{},{timeout:180000});
+  await page.waitForFunction(()=>window.animationsReady||window.animationsError,{},{timeout:600000});
   const failure=await page.evaluate(()=>window.animationsError);if(failure)throw Error(failure);
   const project=validateProject(await json(path.join(dir,'project.json')));
   const descriptor=await page.evaluate(methods=>{
@@ -55,6 +55,17 @@ export async function render(dir,p,{final=false,overwrite=false,previewAudio='si
  if(['narration','mix'].includes(audioMode)){voice=(await voiceEvidence(dir,p)).file;
   const probe=JSON.parse((await execute('ffprobe',['-v','error','-show_streams','-show_format','-of','json',voice])).stdout);
   const audio=probe.streams.find(s=>s.codec_type==='audio');if(!audio||!Number.isFinite(Number(probe.format.duration))||Math.abs(Number(probe.format.duration)-p.durationFrames/p.fps)>.25)throw Error('Voice duration differs from locked timeline by more than .25s');
+ }else if(audioMode==='master'){
+  // Explicit-request render mode: mux the locked baked narration master as-is.
+  // No measured word times are required or fabricated; loudness is normalised at
+  // mux time only, so the master WAV keeps its locked SHA256.
+  const settings=await json(path.join(dir,'audio-settings.json'));
+  if(!settings.master||!settings.masterSHA256)throw Error('Locked narration master is missing');
+  const mf=await resolveInside(ROOT,settings.master); // audio-settings master paths are workspace-root relative
+  if(hash(await fs.readFile(mf))!==settings.masterSHA256)throw Error('Locked narration master SHA mismatch');
+  const probe=JSON.parse((await execute('ffprobe',['-v','error','-show_streams','-show_format','-of','json',mf])).stdout);
+  const audio=probe.streams.find(s=>s.codec_type==='audio');if(!audio||!Number.isFinite(Number(probe.format.duration))||Math.abs(Number(probe.format.duration)-p.durationFrames/p.fps)>.25)throw Error('Voice duration differs from locked timeline by more than .25s');
+  voice=mf;
  }
  const output=path.join(dir,'output');await fs.mkdir(output,{recursive:true});
  const mode=final?'final':'preview',target=path.join(output,mode+'.mp4');
@@ -78,9 +89,11 @@ export async function render(dir,p,{final=false,overwrite=false,previewAudio='si
    enc.stdin.end();await encoderDone;
    return {inspections,cues:await page.evaluate(()=>window.animations.cues())};
   });
-  const audioCues=audioMode==='silent'?null:audioMode==='narration'?{...result.cues,events:[],beds:[],music:{on:false}}:result.cues;
+  const audioCues=audioMode==='silent'?null:audioMode==='narration'?{...result.cues,events:[],beds:[],music:{on:false}}:audioMode==='master'?{source:'audio-settings.json locked master',masterSHA256:(await json(path.join(dir,'audio-settings.json'))).masterSHA256,treatment:'render-time loudnorm I=-14 TP=-1.5; source master bytes unchanged; caption timing remains inferred, not measured word alignment'}:result.cues;
   let candidate=raw;
-  if(audioMode!=='silent'){
+  if(audioMode==='master'){
+   await execute('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',raw,'-i',voice,'-map','0:v:0','-map','1:a:0','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-ac','2','-c:a','aac','-b:a','192k','-t',String(p.durationFrames/p.fps),'-movflags','+faststart',mux]);candidate=mux;
+  }else if(audioMode!=='silent'){
    const audioDir=path.join(tmp,'audio');await fs.mkdir(audioDir);
    const mixed=path.join(audioDir,'mix.wav');await fs.writeFile(path.join(audioDir,'cues.json'),JSON.stringify(audioCues));
    if(audioMode!=='soundtrack'){
@@ -93,7 +106,7 @@ export async function render(dir,p,{final=false,overwrite=false,previewAudio='si
   if(before!==await fingerprint(dir,p))throw Error('Sources changed during render; output discarded');
   if(!overwrite){try{await fs.stat(target);throw Error('Output created concurrently; refusing overwrite');}catch(e){if(e.code!=='ENOENT')throw e;}}
   await fs.rename(candidate,target);
-  const report={passed:true,mode,audioMode,video:path.relative(dir,target).split(path.sep).join('/'),videoHash:hash(await fs.readFile(target)),fingerprint:before,frames:p.durationFrames,fps:p.fps,createdAt:new Date().toISOString(),warnings:result.inspections.flatMap(r=>r.warnings.map(w=>({frame:r.frame,message:w}))),cues:result.cues,audioCues};
+  const report={passed:true,mode,audioMode,video:path.relative(dir,target).split(path.sep).join('/'),videoHash:hash(await fs.readFile(target)),fingerprint:before,frames:p.durationFrames,fps:p.fps,createdAt:new Date().toISOString(),warnings:result.inspections.flatMap(r=>r.warnings.map(w=>({frame:r.frame,message:w}))),cues:result.cues,audioCues,...(audioMode==='master'?{audioTreatment:'render-time loudnorm I=-14:TP=-1.5:LRA=11 applied while muxing the locked master; source WAV bytes unchanged (masterSHA256 verified before mux)'}:{})};
   await fs.writeFile(path.join(output,mode+'.render.json'),JSON.stringify(report,null,2)+'\n');return report;
  }finally{if(enc&&enc.exitCode===null){enc.stdin.destroy();enc.kill('SIGKILL');if(encoderDone)await encoderDone.catch(()=>{});}await fs.rm(tmp,{recursive:true,force:true});}
 }

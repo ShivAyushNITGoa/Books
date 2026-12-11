@@ -1,0 +1,1198 @@
+[
+ {
+  "shot": "vol2-s000",
+  "startFrame": 0,
+  "endFrame": 92,
+  "action": "Vacuum tube glows orange",
+  "camera": "orbit",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s001",
+  "startFrame": 92,
+  "endFrame": 287,
+  "action": "Transistor crystal amplifies the signal",
+  "camera": "pan-x",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s002",
+  "startFrame": 287,
+  "endFrame": 393,
+  "action": "Silicon wafer patterns multiply",
+  "camera": "orbit",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s003",
+  "startFrame": 393,
+  "endFrame": 496,
+  "action": "Microprocessor die activates",
+  "camera": "pan-x",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s004",
+  "startFrame": 496,
+  "endFrame": 820,
+  "action": "Vacuum tube glows orange",
+  "camera": "crane-down",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s005",
+  "startFrame": 820,
+  "endFrame": 956,
+  "action": "Transistor crystal amplifies the signal",
+  "camera": "pan-x",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s006",
+  "startFrame": 956,
+  "endFrame": 1075,
+  "action": "Silicon wafer patterns multiply",
+  "camera": "crane-down",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s007",
+  "startFrame": 1075,
+  "endFrame": 1215,
+  "action": "Microprocessor die activates",
+  "camera": "pan-x",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s008",
+  "startFrame": 1215,
+  "endFrame": 1330,
+  "action": "Vacuum tube glows orange",
+  "camera": "crane-down",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s009",
+  "startFrame": 1330,
+  "endFrame": 1475,
+  "action": "Transistor crystal amplifies the signal",
+  "camera": "macro-push",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s010",
+  "startFrame": 1475,
+  "endFrame": 1691,
+  "action": "Silicon wafer patterns multiply",
+  "camera": "crane-down",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s011",
+  "startFrame": 1691,
+  "endFrame": 1795,
+  "action": "Microprocessor die activates",
+  "camera": "macro-push",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s012",
+  "startFrame": 1795,
+  "endFrame": 1893,
+  "action": "Vacuum tube glows orange",
+  "camera": "crane-down",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s013",
+  "startFrame": 1893,
+  "endFrame": 2019,
+  "action": "Transistor crystal amplifies the signal",
+  "camera": "macro-push",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s014",
+  "startFrame": 2019,
+  "endFrame": 2129,
+  "action": "Silicon wafer patterns multiply",
+  "camera": "orbit",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s015",
+  "startFrame": 2129,
+  "endFrame": 2326,
+  "action": "Microprocessor die activates",
+  "camera": "macro-push",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s016",
+  "startFrame": 2326,
+  "endFrame": 2393,
+  "action": "Vacuum tube glows orange",
+  "camera": "orbit",
+  "storyObjects": [
+   "E"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Lab bench plane y=1.2"
+ },
+ {
+  "shot": "vol2-s017",
+  "startFrame": 2393,
+  "endFrame": 2573,
+  "action": "Apple II boots to a prompt",
+  "camera": "push-in",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s018",
+  "startFrame": 2573,
+  "endFrame": 2689,
+  "action": "IBM PC assembles at the desk",
+  "camera": "orbit",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s019",
+  "startFrame": 2689,
+  "endFrame": 2907,
+  "action": "Macintosh window opens",
+  "camera": "push-in",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s020",
+  "startFrame": 2907,
+  "endFrame": 2989,
+  "action": "Altair switch panel blinks",
+  "camera": "orbit",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s021",
+  "startFrame": 2989,
+  "endFrame": 3095,
+  "action": "Apple II boots to a prompt",
+  "camera": "push-in",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s022",
+  "startFrame": 3095,
+  "endFrame": 3228,
+  "action": "IBM PC assembles at the desk",
+  "camera": "orbit",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s023",
+  "startFrame": 3228,
+  "endFrame": 3294,
+  "action": "Macintosh window opens",
+  "camera": "push-in",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s024",
+  "startFrame": 3294,
+  "endFrame": 3541,
+  "action": "Altair switch panel blinks",
+  "camera": "orbit",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s025",
+  "startFrame": 3541,
+  "endFrame": 3663,
+  "action": "Apple II boots to a prompt",
+  "camera": "push-in",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s026",
+  "startFrame": 3663,
+  "endFrame": 3741,
+  "action": "IBM PC assembles at the desk",
+  "camera": "orbit",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s027",
+  "startFrame": 3741,
+  "endFrame": 3824,
+  "action": "Macintosh window opens",
+  "camera": "push-in",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s028",
+  "startFrame": 3824,
+  "endFrame": 3952,
+  "action": "Altair switch panel blinks",
+  "camera": "orbit",
+  "storyObjects": [
+   "F"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Office carpet y=0"
+ },
+ {
+  "shot": "vol2-s029",
+  "startFrame": 3952,
+  "endFrame": 4126,
+  "action": "Server racks blink in the data center",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s030",
+  "startFrame": 4126,
+  "endFrame": 4320,
+  "action": "Fiber light pulses through the cable",
+  "camera": "pan-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s031",
+  "startFrame": 4320,
+  "endFrame": 4421,
+  "action": "Smartphone connects to the network",
+  "camera": "push-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s032",
+  "startFrame": 4421,
+  "endFrame": 4509,
+  "action": "ARPANET packets hop between nodes",
+  "camera": "pan-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s033",
+  "startFrame": 4509,
+  "endFrame": 4638,
+  "action": "Server racks blink in the data center",
+  "camera": "push-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s034",
+  "startFrame": 4638,
+  "endFrame": 4712,
+  "action": "Fiber light pulses through the cable",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s035",
+  "startFrame": 4712,
+  "endFrame": 4896,
+  "action": "Smartphone connects to the network",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s036",
+  "startFrame": 4896,
+  "endFrame": 5057,
+  "action": "ARPANET packets hop between nodes",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s037",
+  "startFrame": 5057,
+  "endFrame": 5184,
+  "action": "Server racks blink in the data center",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s038",
+  "startFrame": 5184,
+  "endFrame": 5305,
+  "action": "Fiber light pulses through the cable",
+  "camera": "pan-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s039",
+  "startFrame": 5305,
+  "endFrame": 5413,
+  "action": "Smartphone connects to the network",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s040",
+  "startFrame": 5413,
+  "endFrame": 5557,
+  "action": "ARPANET packets hop between nodes",
+  "camera": "pan-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s041",
+  "startFrame": 5557,
+  "endFrame": 5678,
+  "action": "Server racks blink in the data center",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s042",
+  "startFrame": 5678,
+  "endFrame": 5787,
+  "action": "Fiber light pulses through the cable",
+  "camera": "pan-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s043",
+  "startFrame": 5787,
+  "endFrame": 5855,
+  "action": "Smartphone connects to the network",
+  "camera": "push-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s044",
+  "startFrame": 5855,
+  "endFrame": 6001,
+  "action": "ARPANET packets hop between nodes",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s045",
+  "startFrame": 6001,
+  "endFrame": 6067,
+  "action": "Server racks blink in the data center",
+  "camera": "push-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s046",
+  "startFrame": 6067,
+  "endFrame": 6203,
+  "action": "Fiber light pulses through the cable",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s047",
+  "startFrame": 6203,
+  "endFrame": 6406,
+  "action": "Smartphone connects to the network",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s048",
+  "startFrame": 6406,
+  "endFrame": 6548,
+  "action": "ARPANET packets hop between nodes",
+  "camera": "orbit-high",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s049",
+  "startFrame": 6548,
+  "endFrame": 6628,
+  "action": "Server racks blink in the data center",
+  "camera": "dive-in",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s050",
+  "startFrame": 6628,
+  "endFrame": 6694,
+  "action": "Fiber light pulses through the cable",
+  "camera": "pan-x",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Dark studio floor y=0"
+ },
+ {
+  "shot": "vol2-s051",
+  "startFrame": 6694,
+  "endFrame": 6792,
+  "action": "Robot hand reaches toward the light",
+  "camera": "orbit",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s052",
+  "startFrame": 6792,
+  "endFrame": 7005,
+  "action": "Neural network layers illuminate",
+  "camera": "push-in",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s053",
+  "startFrame": 7005,
+  "endFrame": 7128,
+  "action": "Training data streams into the model",
+  "camera": "orbit",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s054",
+  "startFrame": 7128,
+  "endFrame": 7300,
+  "action": "Chat window types its response",
+  "camera": "push-in",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s055",
+  "startFrame": 7300,
+  "endFrame": 7496,
+  "action": "Robot hand reaches toward the light",
+  "camera": "orbit",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s056",
+  "startFrame": 7496,
+  "endFrame": 7623,
+  "action": "Neural network layers illuminate",
+  "camera": "push-in",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s057",
+  "startFrame": 7623,
+  "endFrame": 7781,
+  "action": "Training data streams into the model",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s058",
+  "startFrame": 7781,
+  "endFrame": 7929,
+  "action": "Chat window types its response",
+  "camera": "push-in",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s059",
+  "startFrame": 7929,
+  "endFrame": 8028,
+  "action": "Robot hand reaches toward the light",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s060",
+  "startFrame": 8028,
+  "endFrame": 8172,
+  "action": "Neural network layers illuminate",
+  "camera": "fly-through",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s061",
+  "startFrame": 8172,
+  "endFrame": 8268,
+  "action": "Training data streams into the model",
+  "camera": "orbit",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s062",
+  "startFrame": 8268,
+  "endFrame": 8544,
+  "action": "Chat window types its response",
+  "camera": "fly-through",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s063",
+  "startFrame": 8544,
+  "endFrame": 8646,
+  "action": "Robot hand reaches toward the light",
+  "camera": "orbit",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s064",
+  "startFrame": 8646,
+  "endFrame": 8775,
+  "action": "Neural network layers illuminate",
+  "camera": "push-in",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s065",
+  "startFrame": 8775,
+  "endFrame": 8910,
+  "action": "Training data streams into the model",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s066",
+  "startFrame": 8910,
+  "endFrame": 9065,
+  "action": "Chat window types its response",
+  "camera": "push-in",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s067",
+  "startFrame": 9065,
+  "endFrame": 9151,
+  "action": "Robot hand reaches toward the light",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s068",
+  "startFrame": 9151,
+  "endFrame": 9347,
+  "action": "Neural network layers illuminate",
+  "camera": "fly-through",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s069",
+  "startFrame": 9347,
+  "endFrame": 9490,
+  "action": "Training data streams into the model",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s070",
+  "startFrame": 9490,
+  "endFrame": 9642,
+  "action": "Chat window types its response",
+  "camera": "fly-through",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s071",
+  "startFrame": 9642,
+  "endFrame": 9746,
+  "action": "Robot hand reaches toward the light",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s072",
+  "startFrame": 9746,
+  "endFrame": 9961,
+  "action": "Neural network layers illuminate",
+  "camera": "fly-through",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s073",
+  "startFrame": 9961,
+  "endFrame": 10029,
+  "action": "Training data streams into the model",
+  "camera": "orbit",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s074",
+  "startFrame": 10029,
+  "endFrame": 10268,
+  "action": "Chat window types its response",
+  "camera": "fly-through",
+  "storyObjects": [
+   "H"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Server-hall floor y=0"
+ },
+ {
+  "shot": "vol2-s075",
+  "startFrame": 10268,
+  "endFrame": 10382,
+  "action": "History flashes across worlds",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s076",
+  "startFrame": 10382,
+  "endFrame": 10530,
+  "action": "Beads transform into circuitry",
+  "camera": "orbit",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s077",
+  "startFrame": 10530,
+  "endFrame": 10598,
+  "action": "Abacus morphs to a microchip",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s078",
+  "startFrame": 10598,
+  "endFrame": 10697,
+  "action": "Loom pattern becomes a network",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s079",
+  "startFrame": 10697,
+  "endFrame": 10777,
+  "action": "History flashes across worlds",
+  "camera": "orbit",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s080",
+  "startFrame": 10777,
+  "endFrame": 10867,
+  "action": "Beads transform into circuitry",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s081",
+  "startFrame": 10867,
+  "endFrame": 11017,
+  "action": "Abacus morphs to a microchip",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s082",
+  "startFrame": 11017,
+  "endFrame": 11101,
+  "action": "Loom pattern becomes a network",
+  "camera": "orbit",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s083",
+  "startFrame": 11101,
+  "endFrame": 11197,
+  "action": "History flashes across worlds",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s084",
+  "startFrame": 11197,
+  "endFrame": 11348,
+  "action": "Beads transform into circuitry",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s085",
+  "startFrame": 11348,
+  "endFrame": 11451,
+  "action": "Abacus morphs to a microchip",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s086",
+  "startFrame": 11451,
+  "endFrame": 11649,
+  "action": "Loom pattern becomes a network",
+  "camera": "orbit",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s087",
+  "startFrame": 11649,
+  "endFrame": 11756,
+  "action": "History flashes across worlds",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s088",
+  "startFrame": 11756,
+  "endFrame": 11946,
+  "action": "Beads transform into circuitry",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s089",
+  "startFrame": 11946,
+  "endFrame": 12021,
+  "action": "Abacus morphs to a microchip",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s090",
+  "startFrame": 12021,
+  "endFrame": 12235,
+  "action": "Loom pattern becomes a network",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ },
+ {
+  "shot": "vol2-s091",
+  "startFrame": 12235,
+  "endFrame": 12305,
+  "action": "History flashes across worlds",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Neutral gallery floor y=0"
+ }
+]

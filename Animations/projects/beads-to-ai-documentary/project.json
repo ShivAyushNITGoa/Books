@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "beads-to-ai-documentary",
+  "style": "dimensional",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 150,
+  "voice": null,
+  "words": null,
+  "shots": [
+    {
+      "id": "opening",
+      "startFrame": 0,
+      "endFrame": 150,
+      "allowStill": false
+    }
+  ]
+}

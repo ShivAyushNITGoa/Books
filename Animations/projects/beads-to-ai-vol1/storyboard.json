@@ -1,0 +1,1406 @@
+[
+ {
+  "shot": "vol1-s000",
+  "startFrame": 0,
+  "endFrame": 298,
+  "action": "Abacus beads click across rods",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s001",
+  "startFrame": 298,
+  "endFrame": 512,
+  "action": "Merchant counts coins by hand",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s002",
+  "startFrame": 512,
+  "endFrame": 606,
+  "action": "Antikythera bronze gears turn",
+  "camera": "crane-down",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s003",
+  "startFrame": 606,
+  "endFrame": 718,
+  "action": "Caravan crosses the trade route",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s004",
+  "startFrame": 718,
+  "endFrame": 874,
+  "action": "Abacus beads click across rods",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s005",
+  "startFrame": 874,
+  "endFrame": 970,
+  "action": "Merchant counts coins by hand",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s006",
+  "startFrame": 970,
+  "endFrame": 1152,
+  "action": "Antikythera bronze gears turn",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s007",
+  "startFrame": 1152,
+  "endFrame": 1235,
+  "action": "Caravan crosses the trade route",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s008",
+  "startFrame": 1235,
+  "endFrame": 1351,
+  "action": "Abacus beads click across rods",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s009",
+  "startFrame": 1351,
+  "endFrame": 1509,
+  "action": "Merchant counts coins by hand",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s010",
+  "startFrame": 1509,
+  "endFrame": 1581,
+  "action": "Antikythera bronze gears turn",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s011",
+  "startFrame": 1581,
+  "endFrame": 1701,
+  "action": "Caravan crosses the trade route",
+  "camera": "crane-down",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s012",
+  "startFrame": 1701,
+  "endFrame": 1943,
+  "action": "Abacus beads click across rods",
+  "camera": "track-x",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s013",
+  "startFrame": 1943,
+  "endFrame": 2076,
+  "action": "Merchant counts coins by hand",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s014",
+  "startFrame": 2076,
+  "endFrame": 2284,
+  "action": "Antikythera bronze gears turn",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s015",
+  "startFrame": 2284,
+  "endFrame": 2412,
+  "action": "Caravan crosses the trade route",
+  "camera": "crane-down",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s016",
+  "startFrame": 2412,
+  "endFrame": 2479,
+  "action": "Abacus beads click across rods",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s017",
+  "startFrame": 2479,
+  "endFrame": 2564,
+  "action": "Merchant counts coins by hand",
+  "camera": "crane-down",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s018",
+  "startFrame": 2564,
+  "endFrame": 2762,
+  "action": "Antikythera bronze gears turn",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s019",
+  "startFrame": 2762,
+  "endFrame": 2872,
+  "action": "Caravan crosses the trade route",
+  "camera": "crane-down",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s020",
+  "startFrame": 2872,
+  "endFrame": 2949,
+  "action": "Abacus beads click across rods",
+  "camera": "track-x",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s021",
+  "startFrame": 2949,
+  "endFrame": 3105,
+  "action": "Merchant counts coins by hand",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s022",
+  "startFrame": 3105,
+  "endFrame": 3342,
+  "action": "Antikythera bronze gears turn",
+  "camera": "track-x",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s023",
+  "startFrame": 3342,
+  "endFrame": 3533,
+  "action": "Caravan crosses the trade route",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s024",
+  "startFrame": 3533,
+  "endFrame": 3619,
+  "action": "Abacus beads click across rods",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s025",
+  "startFrame": 3619,
+  "endFrame": 3752,
+  "action": "Merchant counts coins by hand",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s026",
+  "startFrame": 3752,
+  "endFrame": 3882,
+  "action": "Antikythera bronze gears turn",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sand and clay floor y=0"
+ },
+ {
+  "shot": "vol1-s027",
+  "startFrame": 3882,
+  "endFrame": 4024,
+  "action": "Slide rule cursor glides to value",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s028",
+  "startFrame": 4024,
+  "endFrame": 4240,
+  "action": "Napier bones slide into alignment",
+  "camera": "track-x",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s029",
+  "startFrame": 4240,
+  "endFrame": 4402,
+  "action": "Pascal gear wheel advances a digit",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s030",
+  "startFrame": 4402,
+  "endFrame": 4492,
+  "action": "Leibniz stepped drum rotates",
+  "camera": "track-x",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s031",
+  "startFrame": 4492,
+  "endFrame": 4634,
+  "action": "Slide rule cursor glides to value",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s032",
+  "startFrame": 4634,
+  "endFrame": 4804,
+  "action": "Napier bones slide into alignment",
+  "camera": "track-x",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s033",
+  "startFrame": 4804,
+  "endFrame": 4896,
+  "action": "Pascal gear wheel advances a digit",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s034",
+  "startFrame": 4896,
+  "endFrame": 5025,
+  "action": "Leibniz stepped drum rotates",
+  "camera": "track-x",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s035",
+  "startFrame": 5025,
+  "endFrame": 5190,
+  "action": "Slide rule cursor glides to value",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s036",
+  "startFrame": 5190,
+  "endFrame": 5276,
+  "action": "Napier bones slide into alignment",
+  "camera": "track-x",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s037",
+  "startFrame": 5276,
+  "endFrame": 5349,
+  "action": "Pascal gear wheel advances a digit",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s038",
+  "startFrame": 5349,
+  "endFrame": 5454,
+  "action": "Leibniz stepped drum rotates",
+  "camera": "track-x",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s039",
+  "startFrame": 5454,
+  "endFrame": 5670,
+  "action": "Slide rule cursor glides to value",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s040",
+  "startFrame": 5670,
+  "endFrame": 5829,
+  "action": "Napier bones slide into alignment",
+  "camera": "track-x",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s041",
+  "startFrame": 5829,
+  "endFrame": 5963,
+  "action": "Pascal gear wheel advances a digit",
+  "camera": "orbit",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s042",
+  "startFrame": 5963,
+  "endFrame": 6043,
+  "action": "Leibniz stepped drum rotates",
+  "camera": "push-in",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s043",
+  "startFrame": 6043,
+  "endFrame": 6168,
+  "action": "Slide rule cursor glides to value",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s044",
+  "startFrame": 6168,
+  "endFrame": 6235,
+  "action": "Napier bones slide into alignment",
+  "camera": "push-in",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Workshop plank floor y=0"
+ },
+ {
+  "shot": "vol1-s045",
+  "startFrame": 6235,
+  "endFrame": 6402,
+  "action": "Loom threads weave an automated design",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s046",
+  "startFrame": 6402,
+  "endFrame": 6582,
+  "action": "Analytical Engine cards feed in",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s047",
+  "startFrame": 6582,
+  "endFrame": 6669,
+  "action": "Babbage gear train computes",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s048",
+  "startFrame": 6669,
+  "endFrame": 6764,
+  "action": "Jacquard loom cards punch the pattern",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s049",
+  "startFrame": 6764,
+  "endFrame": 6874,
+  "action": "Loom threads weave an automated design",
+  "camera": "crane-over",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s050",
+  "startFrame": 6874,
+  "endFrame": 6967,
+  "action": "Analytical Engine cards feed in",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s051",
+  "startFrame": 6967,
+  "endFrame": 7073,
+  "action": "Babbage gear train computes",
+  "camera": "crane-over",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s052",
+  "startFrame": 7073,
+  "endFrame": 7275,
+  "action": "Jacquard loom cards punch the pattern",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s053",
+  "startFrame": 7275,
+  "endFrame": 7458,
+  "action": "Loom threads weave an automated design",
+  "camera": "crane-over",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s054",
+  "startFrame": 7458,
+  "endFrame": 7561,
+  "action": "Analytical Engine cards feed in",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s055",
+  "startFrame": 7561,
+  "endFrame": 7648,
+  "action": "Babbage gear train computes",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s056",
+  "startFrame": 7648,
+  "endFrame": 7761,
+  "action": "Jacquard loom cards punch the pattern",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s057",
+  "startFrame": 7761,
+  "endFrame": 7918,
+  "action": "Loom threads weave an automated design",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s058",
+  "startFrame": 7918,
+  "endFrame": 7990,
+  "action": "Analytical Engine cards feed in",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s059",
+  "startFrame": 7990,
+  "endFrame": 8094,
+  "action": "Babbage gear train computes",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s060",
+  "startFrame": 8094,
+  "endFrame": 8179,
+  "action": "Jacquard loom cards punch the pattern",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s061",
+  "startFrame": 8179,
+  "endFrame": 8291,
+  "action": "Loom threads weave an automated design",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s062",
+  "startFrame": 8291,
+  "endFrame": 8453,
+  "action": "Analytical Engine cards feed in",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s063",
+  "startFrame": 8453,
+  "endFrame": 8565,
+  "action": "Babbage gear train computes",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s064",
+  "startFrame": 8565,
+  "endFrame": 8659,
+  "action": "Jacquard loom cards punch the pattern",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s065",
+  "startFrame": 8659,
+  "endFrame": 8740,
+  "action": "Loom threads weave an automated design",
+  "camera": "crane-over",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s066",
+  "startFrame": 8740,
+  "endFrame": 8812,
+  "action": "Analytical Engine cards feed in",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s067",
+  "startFrame": 8812,
+  "endFrame": 8983,
+  "action": "Babbage gear train computes",
+  "camera": "crane-over",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s068",
+  "startFrame": 8983,
+  "endFrame": 9116,
+  "action": "Jacquard loom cards punch the pattern",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s069",
+  "startFrame": 9116,
+  "endFrame": 9247,
+  "action": "Loom threads weave an automated design",
+  "camera": "crane-over",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s070",
+  "startFrame": 9247,
+  "endFrame": 9464,
+  "action": "Analytical Engine cards feed in",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s071",
+  "startFrame": 9464,
+  "endFrame": 9574,
+  "action": "Babbage gear train computes",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s072",
+  "startFrame": 9574,
+  "endFrame": 9632,
+  "action": "Jacquard loom cards punch the pattern",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Loom-room stone floor y=0"
+ },
+ {
+  "shot": "vol1-s073",
+  "startFrame": 9632,
+  "endFrame": 9753,
+  "action": "ENIAC patch cables route the problem",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s074",
+  "startFrame": 9753,
+  "endFrame": 9859,
+  "action": "Stored-program memory loads instructions",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s075",
+  "startFrame": 9859,
+  "endFrame": 9938,
+  "action": "Census tabulator sorts punched cards",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s076",
+  "startFrame": 9938,
+  "endFrame": 10020,
+  "action": "Hollerith machine counts returns",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s077",
+  "startFrame": 10020,
+  "endFrame": 10129,
+  "action": "Turing machine tape shifts",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s078",
+  "startFrame": 10129,
+  "endFrame": 10308,
+  "action": "ENIAC patch cables route the problem",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s079",
+  "startFrame": 10308,
+  "endFrame": 10467,
+  "action": "Stored-program memory loads instructions",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s080",
+  "startFrame": 10467,
+  "endFrame": 10545,
+  "action": "Census tabulator sorts punched cards",
+  "camera": "track-x",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s081",
+  "startFrame": 10545,
+  "endFrame": 10661,
+  "action": "Hollerith machine counts returns",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s082",
+  "startFrame": 10661,
+  "endFrame": 10880,
+  "action": "Turing machine tape shifts",
+  "camera": "track-x",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s083",
+  "startFrame": 10880,
+  "endFrame": 10958,
+  "action": "ENIAC patch cables route the problem",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s084",
+  "startFrame": 10958,
+  "endFrame": 11062,
+  "action": "Stored-program memory loads instructions",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s085",
+  "startFrame": 11062,
+  "endFrame": 11213,
+  "action": "Census tabulator sorts punched cards",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s086",
+  "startFrame": 11213,
+  "endFrame": 11376,
+  "action": "Hollerith machine counts returns",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s087",
+  "startFrame": 11376,
+  "endFrame": 11619,
+  "action": "Turing machine tape shifts",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s088",
+  "startFrame": 11619,
+  "endFrame": 11870,
+  "action": "ENIAC patch cables route the problem",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s089",
+  "startFrame": 11870,
+  "endFrame": 12036,
+  "action": "Stored-program memory loads instructions",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s090",
+  "startFrame": 12036,
+  "endFrame": 12121,
+  "action": "Census tabulator sorts punched cards",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s091",
+  "startFrame": 12121,
+  "endFrame": 12351,
+  "action": "Hollerith machine counts returns",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s092",
+  "startFrame": 12351,
+  "endFrame": 12464,
+  "action": "Turing machine tape shifts",
+  "camera": "track-x",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s093",
+  "startFrame": 12464,
+  "endFrame": 12620,
+  "action": "ENIAC patch cables route the problem",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s094",
+  "startFrame": 12620,
+  "endFrame": 12712,
+  "action": "Stored-program memory loads instructions",
+  "camera": "track-x",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s095",
+  "startFrame": 12712,
+  "endFrame": 12842,
+  "action": "Census tabulator sorts punched cards",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s096",
+  "startFrame": 12842,
+  "endFrame": 12963,
+  "action": "Hollerith machine counts returns",
+  "camera": "track-x",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s097",
+  "startFrame": 12963,
+  "endFrame": 13115,
+  "action": "Turing machine tape shifts",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s098",
+  "startFrame": 13115,
+  "endFrame": 13188,
+  "action": "ENIAC patch cables route the problem",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s099",
+  "startFrame": 13188,
+  "endFrame": 13289,
+  "action": "Stored-program memory loads instructions",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s100",
+  "startFrame": 13289,
+  "endFrame": 13368,
+  "action": "Census tabulator sorts punched cards",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s101",
+  "startFrame": 13368,
+  "endFrame": 13459,
+  "action": "Hollerith machine counts returns",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s102",
+  "startFrame": 13459,
+  "endFrame": 13530,
+  "action": "Turing machine tape shifts",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s103",
+  "startFrame": 13530,
+  "endFrame": 13731,
+  "action": "ENIAC patch cables route the problem",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s104",
+  "startFrame": 13731,
+  "endFrame": 13843,
+  "action": "Stored-program memory loads instructions",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s105",
+  "startFrame": 13843,
+  "endFrame": 14065,
+  "action": "Census tabulator sorts punched cards",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s106",
+  "startFrame": 14065,
+  "endFrame": 14187,
+  "action": "Hollerith machine counts returns",
+  "camera": "pan-y",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ },
+ {
+  "shot": "vol1-s107",
+  "startFrame": 14187,
+  "endFrame": 14254,
+  "action": "Turing machine tape shifts",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "D"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Machine-hall concrete y=0"
+ }
+]
