@@ -1,11 +1,27 @@
 {
   "pictureRevision": 4,
   "approvedRevision": 4,
-  "mode": "authorized-full-2k",
-  "authorization": {
-    "request": "make more richer camera transition from one place to other. and ready for 30fps. then render at 2K 30fps and continuously monitor until it finishes then open rendered video in preview.",
-    "scope": "one full 1440x2560 30 fps delivery of picture revision 4",
-    "date": "2026-11-22"
-  },
-  "blocks": []
+  "mode": "preview-only",
+  "blocks": [
+    {
+      "reason": "Revision 4 was rendered at 2K 30 fps on explicit user request and delivered (see `delivered`). The gate is re-locked after delivery: any further encode needs a new explicit render request.",
+      "until": "explicit user request for this film"
+    }
+  ],
+  "delivered": {
+    "revision": 4,
+    "file": "output/jacquard-loom/jacquard-loom-2k-30fps.mp4",
+    "width": 1440,
+    "height": 2560,
+    "fps": 30,
+    "frames": 3443,
+    "sha256": "297f302adf51de3a990bda6f1bc68a4874aec285617e8dee8fb94a2e90d7bd1d",
+    "sourceSha256": "d67a23bec545b7703efd5dfcad763f3e4665080346543d01a9a3fe15dbd7bce4",
+    "authorization": {
+      "revision": 4,
+      "date": "2026-12-10",
+      "request": "make more richer camera transition from one place to other. and ready for 30fps. then render at 2K 30fps and continuously monitor until it finishes then open rendered video in preview.",
+      "scope": "one full 1440x2560 / 30 fps delivery of revision 4 (R04 camera + SFX01 mix, voice-24)"
+    }
+  }
 }
