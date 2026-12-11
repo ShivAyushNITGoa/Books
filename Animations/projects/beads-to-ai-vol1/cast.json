@@ -1,1 +1,17 @@
-{"characters":{"engineer":{"role":"engineer","color":"#2f9e9a","scale":0.55,"style":"dimensional"}},"seed":7}
+{
+  "characters": {},
+  "subjects": [
+    { "id": "abacus", "world": "A", "role": "hero — standing counting frame", "status": "authored mechanism, primary subject" },
+    { "id": "napier-bones", "world": "B", "role": "hero — multiplication rods", "status": "authored mechanism" },
+    { "id": "difference-engine", "world": "B", "role": "secondary — brass gear stack", "status": "authored mechanism" },
+    { "id": "hand-loom", "world": "C", "role": "hero — warp and shuttle", "status": "authored mechanism" },
+    { "id": "jacquard-cards", "world": "C", "role": "secondary — punch-card chain", "status": "authored mechanism" },
+    { "id": "relay-column", "world": "D", "role": "hero — column of relays", "status": "authored mechanism" },
+    { "id": "colossus-panel", "world": "D", "role": "secondary — valve rack", "status": "authored mechanism" },
+    { "id": "wafer", "world": "E", "role": "hero — silicon wafer on probe", "status": "authored mechanism" },
+    { "id": "altair", "world": "F", "role": "hero — home microcomputer", "status": "authored mechanism" },
+    { "id": "fiber-globe", "world": "G", "role": "hero — networked earth", "status": "authored mechanism" },
+    { "id": "neural-lattice", "world": "H", "role": "hero — glowing network", "status": "authored mechanism" }
+  ],
+  "note": "Documentary of mechanisms — no human characters; subjects are the cast."
+}

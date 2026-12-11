@@ -45,7 +45,8 @@ function rig(tok, u, seed, h, ceil, t, dur, bounds) {
   let pos, look = [h.x, hy + 0.35, h.z];
   switch (tok) {
     case 'dolly-in': {
-      const a = (r1 - 0.5) * 0.9;
+      const arcRoom = bounds.halfW >= 9 ? 0.34 : bounds.halfW >= 4.5 ? 0.14 : 0;
+      const a = (r1 - 0.5) * 0.9 + (u - 0.5) * arcRoom;
       const dd = lerp(d + 3.0, Math.max(d - 3.4, 2.2), u);  // linear, never closer than 2.2 m
       const v = dirV(a, dd);
       pos = [h.x + v[0], yCap(hy + 1.9 - u * 0.7), h.z + v[2]];
@@ -53,7 +54,8 @@ function rig(tok, u, seed, h, ceil, t, dur, bounds) {
       break;
     }
     case 'push-in': {
-      const a = (r1 - 0.5) * 0.35;
+      const arcRoom = bounds.halfW >= 9 ? 0.24 : bounds.halfW >= 4.5 ? 0.10 : 0;
+      const a = (r1 - 0.5) * 0.35 + (u - 0.5) * arcRoom;
       const dd = lerp(d + 2.0, Math.max(d - 3.0, 2.0), u);
       const v = dirV(a, dd);
       pos = [h.x + v[0], yCap(hy + 1.35 + u * 0.3), h.z + v[2]];
@@ -78,16 +80,18 @@ function rig(tok, u, seed, h, ceil, t, dur, bounds) {
       break;
     }
     case 'crane-down': {
+      const cArc = (bounds.halfW >= 4.5 ? 0.55 : 0) * (r2 > 0.5 ? 1 : -1);
       const a = (r1 - 0.5) * 0.8;
       const v = dirV(a, d + 1.6);
-      pos = [h.x + v[0], yCap(lerp(Math.min(hy + 4.6, ceil - 0.15), hy + 1.3, u)), h.z + v[2]];
+      pos = [h.x + v[0] + (u - 0.5) * cArc, yCap(lerp(Math.min(hy + 4.6, ceil - 0.15), hy + 1.3, u)), h.z + v[2]];
       look = [h.x + (u - 0.5) * 3.4, hy + 0.35, h.z];
       break;
     }
     case 'crane-rise': {
+      const cArc = (bounds.halfW >= 4.5 ? 0.55 : 0) * (r2 > 0.5 ? 1 : -1);
       const a = (r1 - 0.5) * 0.8;
       const v = dirV(a, d + 1.4);
-      pos = [h.x + v[0], yCap(lerp(hy + 1.2, Math.min(hy + 4.6, ceil - 0.15), u)), h.z + v[2]];
+      pos = [h.x + v[0] + (u - 0.5) * cArc, yCap(lerp(hy + 1.2, Math.min(hy + 4.6, ceil - 0.15), u)), h.z + v[2]];
       look = [h.x + (u - 0.5) * 3.4, hy + 0.35, h.z];
       break;
     }
@@ -173,6 +177,20 @@ function rig(tok, u, seed, h, ceil, t, dur, bounds) {
 }
 const TYPE = (tok) => (tok === 'push-in' || tok === 'macro-push' ? 'device'
   : tok === 'track-x' || tok === 'fly-through' || tok === 'pan-y' || tok === 'pan-x' || tok === 'tilt-up' ? 'tracking' : 'wide');
+// Per-world camera voice. pitch: look-height bias (D/H rise into a low-angle
+// look, E looks down onto the bench). thirds: lateral composition bias so the
+// hero sits off-centre. drop: camera-height character. All values stay inside
+// the framing gates at every shot distance.
+const WORLD_CAM = {
+  A: { pitch: -0.10, thirds: 0.30, drop: 0 },
+  B: { pitch: -0.05, thirds: 0.06, drop: 0 },
+  C: { pitch: 0.00, thirds: -0.06, drop: 0 },
+  D: { pitch: 0.35, thirds: 0.25, drop: -0.18 },
+  E: { pitch: -0.30, thirds: -0.06, drop: 0.15 },
+  F: { pitch: -0.05, thirds: 0.06, drop: 0 },
+  G: { pitch: 0.12, thirds: 0.30, drop: -0.08 },
+  H: { pitch: 0.30, thirds: 0.25, drop: -0.12 },
+};
 
 // ------------------------------------------------------- burned captions
 // 2-3 word chunks, sentence-aware; the chunk containing t is shown with the
@@ -296,6 +314,8 @@ const shots = SB.map((s, i) => {
       const u = clamp(lt / dur);
       set.anim(t);
       const r = rig(tok, u, seed, set.at.hero, CEIL[wKey], t, dur, meta.bounds);
+      const wc = WORLD_CAM[wKey];
+      if (wc) { r.pos[1] = clamp(r.pos[1] + wc.drop, 0.35, CEIL[wKey] - 0.15); r.look[0] += wc.thirds; r.look[1] += wc.pitch; }
       const b = meta.bounds;
       r.pos[0] = clamp(r.pos[0], -b.halfW, b.halfW);
       r.pos[2] = Math.max(r.pos[2], b.zMin);

@@ -158,6 +158,21 @@ export function buildA(scene) {
   palm.position.set(5.6, 0, -4.4); G.add(palm);
   G.add(at(rug({ w: 2.6, d: 1.8, color: 0xa8483c }), 0.4, 0.01, -1.4));
   const basket = cyl(0.3, 0.22, 0.4, flat(0xb99153, 0.9), 14); basket.position.set(-3.4, 0.2, -1.6); G.add(basket);
+  // --- depth pass: horizon layers + front parallax (short, off the hero ray) ---
+  G.add(at(box(16, 3.2, 1.2, flat(0xc9a978, 1)), -6, 1.4, -15));
+  G.add(at(box(12, 4.6, 1.4, flat(0xbb9a6c, 1)), 7, 2.1, -17));
+  G.add(at(box(9, 2.2, 1.0, flat(0xd3b98d, 1)), 0, 0.9, -13));
+  const amph = new THREE.Group();
+  amph.add(at(cyl(0.16, 0.24, 0.62, flat(0xc08a55, 0.85), 14), 0, 0.31, 0));
+  amph.add(at(cyl(0.09, 0.13, 0.2, flat(0xb9814c, 0.85), 12), 0, 0.72, 0));
+  amph.add(at(cyl(0.13, 0.2, 0.5, flat(0xa8743f, 0.9), 14), 0.5, 0.25, 0.2));
+  amph.position.set(4.4, 0, 0.9); G.add(amph);
+  const wheel = new THREE.Group();
+  const wdisc = cyl(0.62, 0.62, 0.09, flat(0x7a5230, 0.8), 20); wdisc.rotation.x = Math.PI / 2; wheel.add(wdisc);
+  for (let i = 0; i < 6; i++) { const sp = at(box(0.07, 1.1, 0.07, flat(0x8a5a33, 0.8)), 0, 0, 0); sp.rotation.z = i * Math.PI / 3; wheel.add(sp); }
+  wheel.position.set(-4.9, 0.64, 0.6); wheel.rotation.y = 0.5; G.add(wheel);
+  const sack = cyl(0.3, 0.38, 0.7, flat(0xd9c9a3, 0.95), 12); sack.position.set(-3.6, 0.35, 1.5); G.add(sack);
+  const sack2 = cyl(0.26, 0.34, 0.6, flat(0xcbb891, 0.95), 12); sack2.position.set(-3.0, 0.3, 1.7); G.add(sack2);
   lacquer(G);
   const at0 = { hero: V3(-1.4, 1.5, -2.6), gears: V3(-4.3, 0.6, -4.6), table: V3(2.2, 0.9, -2.9), lamp: V3(2.9, 2.5, -4.9) };
   return { group: G, at: at0, items: { gears: [g1, g2, g3, g4], rows, lamp }, anim(t) {
@@ -264,6 +279,24 @@ export function buildB(scene) {
   const lampP = pendant({ color: 0xf4e6c8, r: 0.3, cord: 0.5, intensity: 8, range: 7 });
   lampP.position.set(-0.4, 3.4, -3.0); G.add(lampP);
   at0.hero = V3(0.4, 1.0, -3.4); at0.bones = V3(-0.4, 1.2, -3.5); at0.clock = V3(-2.9, 1.9, -5.1);
+  // --- depth pass: front-floor clutter + blueprint on the back wall ---
+  const crateB = new THREE.Group();
+  crateB.add(at(box(0.8, 0.5, 0.6, flat(0x8a6a45, 0.9)), 0, 0.25, 0));
+  crateB.add(at(box(0.86, 0.08, 0.66, flat(0x7a5c3a, 0.9)), 0, 0.52, 0));
+  crateB.add(at(cyl(0.03, 0.03, 0.7, flat(0x5a4630, 0.6), 8), 0.2, 0.7, 0.1));
+  crateB.position.set(-3.0, 0, -1.1); G.add(crateB);
+  const stool = new THREE.Group();
+  stool.add(at(cyl(0.26, 0.26, 0.07, flat(0x9a7448, 0.8), 14), 0, 0.46, 0));
+  for (let i = 0; i < 3; i++) { const lg = cyl(0.03, 0.03, 0.46, flat(0x7a5c3a, 0.8), 8); lg.position.set(Math.cos(i * 2.1) * 0.17, 0.23, Math.sin(i * 2.1) * 0.17); stool.add(lg); }
+  stool.position.set(3.0, 0, -0.9); G.add(stool);
+  const bp = plate(1.1, 0.8, (g, W, H) => {
+    g.fillStyle = '#dfe6ea'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#5a7d92'; g.lineWidth = 5;
+    for (let i = 0; i < 7; i++) g.strokeRect(30 + (i % 3) * 150, 30 + Math.floor(i / 3) * 130, 120, 90);
+    g.strokeStyle = '#8aa3b2'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(60, 420); g.lineTo(460, 90); g.stroke();
+  });
+  bp.position.set(2.6, 2.2, -5.28); G.add(bp);
   lacquer(G);
   return { group: G, at: at0, items, anim(t) {
     pasGears.forEach((g, i) => { g.rotation.z = t * (1.2 + i * 0.3); });
@@ -373,6 +406,20 @@ export function buildC(scene) {
   const yarn = sph(0.14, flat(0xc94f38, 0.85), 12); yarn.position.set(-3.3, 0.94, -2.2); G.add(yarn);
   const shuttle2 = box(0.36, 0.08, 0.08, flat(0x8a5a30, 0.5)); shuttle2.position.set(-2.8, 0.9, -2.1); G.add(shuttle2);
   at0.hero = V3(-1.2, 1.6, -3.6); at0.babbage = V3(2.2, 1.7, -3.9); at0.ada = V3(-3.4, 2.2, -5.6);
+  // --- depth pass: card basket + pattern stack in front, Jacquard card plate on wall ---
+  const cardBasket = new THREE.Group();
+  cardBasket.add(at(cyl(0.3, 0.24, 0.44, flat(0xb99153, 0.9), 14), 0, 0.22, 0));
+  for (let i = 0; i < 7; i++) cardBasket.add(at(box(0.2, 0.015, 0.3, flat(0xefe3c8, 0.9)), (i % 3) * 0.06 - 0.06, 0.46 + i * 0.02, (i % 2) * 0.05 - 0.02));
+  cardBasket.position.set(-3.3, 0, -1.2); G.add(cardBasket);
+  const pat = new THREE.Group();
+  for (let i = 0; i < 4; i++) pat.add(at(box(0.5, 0.07, 0.36, flat([0x8a5a33, 0x6f4a2b, 0x9a6a3d, 0x7a5230][i], 0.85)), 0, 0.04 + i * 0.08, 0));
+  pat.position.set(3.3, 0, -1.0); G.add(pat);
+  const jacPlate = plate(0.9, 1.1, (g, W, H) => {
+    g.fillStyle = '#2f3438'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#e8dcc0'; g.lineWidth = 4;
+    for (let y = 0; y < 9; y++) { g.beginPath(); g.moveTo(30, 30 + y * 46); for (let x = 0; x < 8; x++) if ((x * 7 + y * 3) % 3) g.lineTo(60 + x * 52, 30 + y * 46 + ((x + y) % 2 ? 14 : -14)); g.stroke(); }
+  });
+  jacPlate.position.set(3.0, 2.4, -5.44); G.add(jacPlate);
   lacquer(G);
   return { group: G, at: at0, items, anim(t) {
     shuttle.position.x = Math.sin(t * 2.2) * 1.0;
@@ -490,6 +537,19 @@ export function buildD(scene) {
   // floor cable channel dressing
   G.add(at(box(9, 0.06, 0.5, flat(0x6f777e, 0.85)), 0, 0.03, -4.2));
   at0.hero = V3(0, 2.0, -5.6); at0.hollerith = V3(-3.9, 1.1, -3.0); at0.colossus = V3(3.9, 1.3, -3.4);
+  // --- depth pass: cable spool + drum in front, tube rack deep, floor hazard tape ---
+  const spool = new THREE.Group();
+  spool.add(at(cyl(0.4, 0.4, 0.06, flat(0x4a5058, 0.7), 18), 0, 0.03, 0));
+  spool.add(at(cyl(0.4, 0.4, 0.06, flat(0x4a5058, 0.7), 18), 0, 0.75, 0));
+  spool.add(at(cyl(0.26, 0.26, 0.72, flat(0x2f6f9e, 0.55), 16), 0, 0.39, 0));
+  spool.position.set(-4.4, 0, -1.0); G.add(spool);
+  const drum = cyl(0.36, 0.4, 0.8, flat(0x8a9099, 0.5), 16); drum.position.set(4.4, 0.4, -1.2); G.add(drum);
+  G.add(at(box(0.5, 0.012, 4.6, emissive(0xd8b64e, 0.5)), -3.0, 0.012, -3.6));
+  G.add(at(box(0.5, 0.012, 4.6, emissive(0xd8b64e, 0.5)), 3.0, 0.012, -3.6));
+  const tubeRack = new THREE.Group();
+  tubeRack.add(at(box(1.6, 2.0, 0.4, flat(0x3c4148, 0.7)), 0, 1.0, 0));
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) tubeRack.add(at(cyl(0.05, 0.05, 0.24, emissive([0xffc061, 0x8affd8, 0xff8a5a][(r + i) % 3], 1.2), 10), -0.6 + i * 0.3, 0.5 + r * 0.55, 0.24));
+  tubeRack.position.set(-4.2, 0, -6.0); G.add(tubeRack);
   lacquer(G);
   return { group: G, at: at0, items, anim(t) {
     (items.tubes || []).forEach((tb, i) => { tb.material.emissiveIntensity = 1.1 + 0.7 * Math.abs(Math.sin(t * 3.1 + i * 1.7)); });
@@ -596,6 +656,21 @@ export function buildE(scene) {
   });
   strip.position.set(0, 3.0, -5.32); G.add(strip);
   at0.hero = V3(0, 1.0, -3.5); at0.wafer = V3(0.45, 0.85, -3.4); at0.scope = V3(1.35, 1.1, -3.7);
+  // --- depth pass: component trays + solder station in front, die poster on wall ---
+  const trayE = new THREE.Group();
+  for (let i = 0; i < 3; i++) trayE.add(at(box(0.7, 0.06, 0.5, flat(0xc9cdd2, 0.6)), 0, 0.04 + i * 0.09, 0));
+  trayE.position.set(-3.1, 0, -1.1); G.add(trayE);
+  const iron = new THREE.Group();
+  iron.add(at(box(0.5, 0.04, 0.3, flat(0x8a9099, 0.6)), 0, 0.2, 0));
+  iron.add(at(box(0.3, 0.1, 0.2, flat(0x3c4148, 0.5)), 0, 0.32, 0));
+  iron.add(at(cyl(0.03, 0.03, 0.3, flat(0x2b3036, 0.5), 8), 0.1, 0.4, 0));
+  iron.position.set(3.1, 0, -1.0); G.add(iron);
+  const waferPoster = plate(1.0, 0.7, (g, W, H) => {
+    g.fillStyle = '#1c2130'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#4affd8'; g.lineWidth = 3;
+    for (let i = 0; i < 6; i++) { g.strokeRect(40 + i * 70, 60, 50, 50); g.beginPath(); g.moveTo(40 + i * 70, 170); g.lineTo(90 + i * 70, 260); g.stroke(); }
+  });
+  waferPoster.position.set(-2.8, 2.2, -5.26); G.add(waferPoster);
   lacquer(G);
   return { group: G, at: at0, items, anim(t) {
     wafer.rotation.y = t * 0.4;
@@ -707,6 +782,16 @@ export function buildF(scene) {
   for (let i = 0; i < 5; i++) man.add(at(box(0.2, 0.3, 0.26, flat(manCols[i % 4], 0.85)), -0.55 + i * 0.26, 0.19, 0));
   man.position.set(-3.3, 1.4, -5.35); G.add(man);
   at0.hero = V3(-0.6, 1.2, -4.0); at0.altair = V3(-2.1, 1.1, -4.1); at0.mac = V3(2.3, 1.3, -4.15);
+  // --- depth pass: laundry + fern in front, family photo grid on wall ---
+  const laun = cyl(0.32, 0.26, 0.5, flat(0xc9cdd2, 0.9), 14); laun.position.set(-3.1, 0.25, -1.0); G.add(laun);
+  const fern = new THREE.Group();
+  fern.add(at(cyl(0.2, 0.16, 0.3, flat(0xb0703c, 0.85), 12), 0, 0.15, 0));
+  for (let i = 0; i < 7; i++) { const fr = box(0.7, 0.04, 0.16, flat(i % 2 ? 0x4d7a3a : 0x5f8f46, 0.85)); fr.position.set(Math.cos(i * 0.9) * 0.28, 0.5 + (i % 3) * 0.1, Math.sin(i * 0.9) * 0.28); fr.rotation.y = i * 0.9; fr.rotation.z = -0.5; fern.add(fr); }
+  fern.position.set(3.1, 0, -1.2); G.add(fern);
+  const photos = new THREE.Group();
+  const phc = [0xa8483c, 0x2f6f9e, 0xc9a24e, 0x4d7a3a];
+  for (let i = 0; i < 4; i++) { const im = box(0.26, 0.2, 0.035, flat(phc[i], 0.8)); im.position.set((i % 2) * 0.5, Math.floor(i / 2) * 0.4, 0.02); photos.add(im); const fr2 = box(0.34, 0.28, 0.03, flat(0xf2e7cf, 0.9)); fr2.position.set((i % 2) * 0.5, Math.floor(i / 2) * 0.4, 0); photos.add(fr2); }
+  photos.position.set(1.8, 1.9, -5.32); G.add(photos);
   lacquer(G);
   return { group: G, at: at0, items, anim(t) {
     items.altLeds.forEach((l, i) => { l.material.emissiveIntensity = ((Math.floor(t * 6) + i * 3) % 5) < 3 ? 1.6 : 0.25; });
@@ -833,6 +918,17 @@ export function buildG(scene) {
   G.add(at(box(10, 0.1, 0.4, flat(0x2b313a, 0.8)), 0, 0.05, -1.2));
   const mast = cyl(0.05, 0.08, 4.4, flat(0x5a616a, 0.5), 8); mast.position.set(6.2, 2.2, -6.0); G.add(mast);
   const beacon = sph(0.09, emissive(0xff5a3c, 2.2), 10); beacon.position.set(6.2, 4.45, -6.0); G.add(beacon);
+  // --- depth pass: fiber coil + junction post in front, moon and far towers above ---
+  const coil = new THREE.Group();
+  for (let i = 0; i < 3; i++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.4 - i * 0.08, 0.05, 8, 22), flat(0x2f6f9e, 0.5)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06 + i * 0.09; coil.add(ring); }
+  coil.position.set(-5.2, 0, 0.5); G.add(coil);
+  const post = new THREE.Group();
+  post.add(at(box(0.3, 1.7, 0.3, flat(0x4a5058, 0.7)), 0, 0.85, 0));
+  post.add(at(led(0x4affd8, 0.12), 0, 1.5, 0.17));
+  post.position.set(5.2, 0, 0.2); G.add(post);
+  const moon = sph(1.0, emissive(0xf4f6ff, 0.7), 18); moon.position.set(-11, 11, -19); G.add(moon);
+  G.add(at(box(2.6, 5.0, 1.4, flat(0x161a22, 0.9)), 12, 2.5, -15));
+  G.add(at(box(2.0, 7.0, 1.4, flat(0x12151b, 0.9)), -15, 3.5, -16));
   lacquer(G);
   const at0 = { hero: V3(0, 1.6, -4.0), racks: V3(-2.2, 1.6, -6.0), phone: V3(3.4, 1.4, -2.6), map: V3(-4.6, 2.2, -4.6) };
   return { group: G, at: at0, items: { fibers, hubs, racks, beacon, ball: earth }, anim(t) {
@@ -942,6 +1038,16 @@ export function buildH(scene) {
   const fill = new THREE.PointLight(0x6f8cff, 10, 16, 1.4); fill.position.set(0, 3.6, -3.0); G.add(fill);
   const fill2 = new THREE.PointLight(0x4affd8, 6, 12, 1.6); fill2.position.set(-2.6, 2.4, -3.0); G.add(fill2);
   at0.hero = V3(0.4, 2.0, -4.4); at0.chat = V3(-2.6, 2.3, -3.4); at0.hand = V3(3.2, 1.8, -3.6);
+  // --- depth pass: server blade cart + cooling pipe in front, floor light seam ---
+  const blade = new THREE.Group();
+  blade.add(at(box(1.4, 1.5, 0.7, flat(0x232833, 0.6)), 0, 0.75, 0));
+  for (let i = 0; i < 4; i++) blade.add(at(box(1.2, 0.06, 0.05, emissive(i % 2 ? 0x6f8cff : 0x4affd8, 1.0)), 0, 0.35 + i * 0.3, 0.37));
+  blade.position.set(-4.4, 0, -1.1); G.add(blade);
+  const cool = new THREE.Group();
+  cool.add(at(cyl(0.16, 0.16, 1.6, flat(0x4a5058, 0.5), 12), 0, 0.8, 0));
+  cool.add(at(new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.14, 10, 18, Math.PI), flat(0x5a616a, 0.5)), 0, 1.6, 0));
+  cool.position.set(4.4, 0, -1.2); G.add(cool);
+  G.add(at(box(7, 0.05, 0.12, emissive(0x6f8cff, 0.8)), 0, 0.03, -6.05));
   lacquer(G);
   const chatLines = ['How can I help?', 'Write me a poem', 'About the history', 'of computation...', 'From beads to AI,', 'in one breath.'];
   return { group: G, at: at0, items, anim(t) {
