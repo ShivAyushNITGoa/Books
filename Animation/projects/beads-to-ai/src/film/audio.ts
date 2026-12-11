@@ -47,6 +47,10 @@ export const ERAS: Era[] = [
 
 /** chapter boundaries (seconds, from the narration's pauses) — filled by director */
 import { CHAPTERS } from "./director";
+export { FILM };
+/** the era palette per chapter, resolved once (shared by export and preview) */
+export const ERAS_BY_CHAPTER = CHAPTERS.map((ch, i) => ({ ch, era: ERAS[Math.min(i, ERAS.length - 1)] }));
+
 export function chapterAt(t: number): number {
   for (let i = CHAPTERS.length - 1; i >= 0; i--) if (t >= CHAPTERS[i].t0) return i;
   return 0;

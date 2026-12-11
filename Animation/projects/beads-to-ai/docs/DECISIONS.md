@@ -44,3 +44,59 @@ a reproducible fallback.
 
 `FILM.renderArmed = false` stays until you say "render". Export runs
 `tools/render.mjs --frames` (resumable 2K PNG sequence) then ffmpeg; it never starts on its own.
+
+## D3 · Preview sound is synthesised live, not rendered offline
+
+**Decision.** The preview player wires the score and sound design directly into
+the `AudioContext` that plays the narration (`src/film/mix.ts`), building nodes
+from the playhead outward ~40 s ahead in 3.5 ms slices. The offline
+`renderScore()`/`mixdown()` path stays for the export.
+
+**Why.** `prepareAudio()` rendered `OfflineAudioContext(2, 1026·44100)` — 90 M
+samples, ~360 MB, ~5 000 nodes, seconds of blocking main-thread work — before
+the first frame, to produce a stem the preview could not fully use (seeking
+restarted one buffer). Live synthesis gives the same voices and cue tables with
+no pre-render, a seek that costs the same as arriving there, and per-bus
+control (VO / score / SFX) that the offline mix could not offer at all.
+
+**Cost.** The cue sheet is 3 879 cues; the densest 40 s window is 215 cues
+(~390 live nodes at worst, measured with a stubbed AudioContext in
+`tools/graphtest.ts`). The graph is skipped entirely when the score bus is
+muted.
+
+**Verification.** There is no browser runtime in this sandbox, so three Node
+harnesses stand in for "open it and watch": `npm run test:mix` (cue sheet size,
+window density, duck envelope), `npm run test:graph` (drives `ScoreGraph`
+against a stub `AudioContext` across the whole film, checking every scheduled
+time is finite, inside the film, and killed on pause) and `npm run test:dom`
+(runs `src/player.ts` itself against a stubbed DOM/WebGL — boot, the
+decode-then-play handoff, pause mid-flight, seek-while-playing, score mute).
+They prove the paths run; they cannot judge pixels or sound.
+
+**Determinism.** The old `burst()`/`click()` called `Math.random()`, so the
+"exactly what was auditioned" promise did not hold. Noise variance now comes
+from cue time; the cue sheet is deterministic and auditable (`npm run
+test:mix`).
+
+**Ducking.** `setTargetAtTime` calls were interleaved with the VO phrase loop
+and the chapter swells, so later events silently won. `buildDuckEvents()`
+resolves the ducker to one ordered event list, reproducing that behaviour on
+purpose rather than by accident.
+
+## D4 · Worlds build on first use, not at boot
+
+All 14 worlds used to be constructed before frame zero; the first 40 s of the
+film only visits five. `registry.ts` now builds a world the first frame that
+needs it and keeps it (the engine reads `worlds` through a lookup proxy). The
+HUD reports the slowest build so the one-off hitch on a cut is attributable
+rather than mysterious.
+
+## D5 · The player and the shot board build separately
+
+`index.html` (player) and `lab.html` (shot board) used to share one Rollup
+graph, which put a 990 kB `modulepreload` for the shot board into the player's
+first load. They are now two builds (`npm run build`, `npm run build:lab`);
+they share nothing at runtime, and the player page loads one 999 kB module
+(three.js, the worlds, the engine, the player) instead of two. The film's
+narration MP3 is 20 MB at 192 kbps mono — audio arrives on demand with the
+first play, not with page load.

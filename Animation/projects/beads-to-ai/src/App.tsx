@@ -3,9 +3,9 @@ import * as THREE from "three";
 import { Engine } from "./film/engine";
 import { SHOTS, CHAPTERS, DURATION } from "./film/director";
 import { drawOverlay } from "./film/overlay";
-import { PreviewAudio, prepareAudio, Stems } from "./film/playerAudio";
+import { FilmAudio } from "./film/playerAudio";
 import { FILM } from "./film/util";
-import { mountWorlds } from "./film/registry";
+import { lazyWorlds } from "./film/registry";
 
 
 const QUALITY: Record<string, [number, number]> = {
@@ -57,8 +57,7 @@ export default function App() {
   const [muted, setMuted] = useState(false);
   const [drawMs, setDrawMs] = useState(0);
 
-  const audio = useMemo(() => new PreviewAudio(), []);
-  const stemsRef = useRef<Stems | null>(null);
+  const audio = useMemo(() => new FilmAudio(), []);
   const st = useRef({ t: 0, playing: false, captions: true });
   const tmpV = useMemo(() => new THREE.Vector3(), []);
 
@@ -86,13 +85,13 @@ export default function App() {
 
   const enableSound = useCallback(async () => {
     const s = st.current;
-    if (!stemsRef.current) return false;
     try {
-      await audio.ensureCtx();
+      if (!(await audio.unlock())) return false;
+      await audio.loadVo();
     } catch {
       return false;
     }
-    audio.start(stemsRef.current, s.t);
+    audio.start(s.t, { score: true });
     setSoundOn(true);
     return true;
   }, [audio]);
@@ -102,7 +101,7 @@ export default function App() {
     const gl = glRef.current!;
     const e = new Engine(gl, 1280, 720);
     (window as unknown as { __engine: Engine }).__engine = e;
-    mountWorlds(e);
+    lazyWorlds(e); // builds on demand; the board warms what it shows
     (window as unknown as { animations: unknown }).animations = {
       config: { width: FILM.width, height: FILM.height, fps: FILM.fps, duration: FILM.duration, frames: Math.round(FILM.duration * FILM.fps), renderArmed: FILM.renderArmed },
       shots: SHOTS.map((s) => ({ id: s.id, t0: s.t0, t1: s.t1, world: s.world, type: s.type, note: s.note })),
@@ -125,10 +124,10 @@ export default function App() {
       },
       audio: () => ({
         state: audio.ctx?.state ?? "none",
-        active: audio.active,
+        active: audio.running,
         t: audio.time(),
-        voSeconds: stemsRef.current?.vo.duration ?? 0,
-        scoreSeconds: stemsRef.current?.score.duration ?? 0,
+        voSeconds: audio.voDuration,
+        scoreNodes: audio.scoreNodes,
         filmTime: st.current.t,
         playing: st.current.playing,
       }),
@@ -140,22 +139,13 @@ export default function App() {
     setReady(true);
     paint(0);
 
-    prepareAudio(setAudioMsg)
-      .then(async (stems) => {
-        stemsRef.current = stems;
-        setAudioReady(true);
-        const ok = await enableSound();
-        st.current.t = 0;
-        st.current.playing = true;
-        setPlaying(true);
-        setAudioMsg(ok ? "Voice-over on — space to pause" : "Picture rolling — tap the frame for voice-over");
-      })
-      .catch((err) => {
-        console.error(err);
-        setAudioMsg("Audio failed — see console (picture still plays)");
-        st.current.playing = true;
-        setPlaying(true);
-      });
+    // nothing is fetched, decoded or synthesised until the first gesture:
+    // the picture starts immediately, the sound arrives with the play press
+    setAudioReady(true);
+    setAudioMsg("Press play for voice-over, score and sound design");
+    st.current.t = 0;
+    st.current.playing = false;
+    setPlaying(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paint]);
 
@@ -178,7 +168,7 @@ export default function App() {
       const s = st.current;
       if (s.playing) {
         // the audio clock is authoritative when sound is running; otherwise wall clock
-        const at = audio.active ? audio.time() : -1;
+        const at = audio.running ? audio.time() : -1;
         s.t = at >= 0 ? at : s.t + 1 / 60;
         if (s.t >= FILM.duration) {
           s.t = FILM.duration;
@@ -213,9 +203,10 @@ export default function App() {
   }, [quality, ready, paint]);
 
   useEffect(() => {
-    audio.volume = vol;
-    audio.voiceLevel = voiceVol;
-    audio.soundLevel = soundVol;
+    audio.levels.master = vol;
+    audio.levels.vo = voiceVol;
+    audio.levels.score = soundVol;
+    audio.levels.sfx = soundVol;
     audio.muted = muted;
     audio.applyLevels();
   }, [vol, voiceVol, soundVol, muted, audio]);
@@ -226,7 +217,7 @@ export default function App() {
       s.t = Math.max(0, Math.min(FILM.duration, time));
       paint(s.t);
       setT(s.t);
-      if (s.playing && soundOn) audio.start(stemsRef.current!, s.t);
+      if (s.playing && soundOn) audio.start(s.t, { score: true });
     },
     [paint, audio, soundOn],
   );
@@ -237,7 +228,7 @@ export default function App() {
     s.playing = true;
     setPlaying(true);
     if (!soundOn) await enableSound();
-    else audio.start(stemsRef.current!, s.t);
+    else audio.start(s.t, { score: true });
   }, [audio, enableSound, soundOn]);
 
   const pause = useCallback(() => {
@@ -286,7 +277,7 @@ export default function App() {
 
       <main>
         <section className="stage-wrap">
-          <div className="stage" onClick={() => (!audio.active ? void enableSound() : undefined)}>
+          <div className="stage" onClick={() => (!audio.running ? void enableSound() : undefined)}>
             <canvas ref={glRef} className="gl" />
             <canvas ref={ovRef} className="ov" />
             {!audioReady && <div className="boot">{audioMsg}</div>}

@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "build:lab": "LAB_BUILD=1 vite build",
+    "preview": "vite preview",
+    "test:mix": "esbuild tools/mixtest.ts --bundle --format=esm --platform=node --outfile=node_modules/.tmp/mixtest.mjs --loader:.json=json --loader:.mp3=empty --log-level=error && node node_modules/.tmp/mixtest.mjs",
+    "test:dom": "esbuild tools/domtest.ts --bundle --format=esm --platform=node --outfile=node_modules/.tmp/domtest.mjs --loader:.json=json --loader:.mp3=empty --loader:.jpg=empty --log-level=error && node node_modules/.tmp/domtest.mjs",
+    "test:graph": "esbuild tools/graphtest.ts --bundle --format=esm --platform=node --outfile=node_modules/.tmp/graphtest.mjs --loader:.json=json --loader:.mp3=empty --log-level=error && node node_modules/.tmp/graphtest.mjs"
   },
   "dependencies": {
     "@types/three": "^0.187.0",

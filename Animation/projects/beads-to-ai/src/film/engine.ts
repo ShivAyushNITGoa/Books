@@ -79,6 +79,7 @@ class DepthOfFieldPass extends ShaderPass {
   range = 2;
   max = 0.012;
   onBeforeRender?: () => void;
+  onDepth?: (ms: number) => void;
 
   constructor(w: number, h: number) {
     super({
@@ -131,6 +132,7 @@ class DepthOfFieldPass extends ShaderPass {
       const fog = scene.fog;
       const ov = scene.overrideMaterial;
       const prevRT = renderer.getRenderTarget();
+      const tDepth = performance.now();
       scene.overrideMaterial = this.depthMat;
       scene.background = null;
       scene.fog = null;
@@ -138,6 +140,7 @@ class DepthOfFieldPass extends ShaderPass {
       renderer.setClearColor(0x000000, 1);
       renderer.clear();
       renderer.render(scene, cam);
+      this.onDepth?.(performance.now() - tDepth);
       renderer.setRenderTarget(prevRT);
       scene.overrideMaterial = ov;
       scene.background = bg;
@@ -172,12 +175,14 @@ const GradeShader = {
     uShadow: { value: new THREE.Vector3(0.94, 0.99, 1.08) },
     uHigh: { value: new THREE.Vector3(1.07, 1.0, 0.92) },
     uHalation: { value: 0.3 },
+    uHalationAmt: { value: 1.0 },
+    uChromaAmt: { value: 1.0 },
     uRes: { value: new THREE.Vector2(1280, 720) },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse, tBloom;
-    uniform float uTime,uFade,uFlash,uVig,uGrain,uChroma,uWhip,uSat,uContrast,uLift,uHalation;
+    uniform float uTime,uFade,uFlash,uVig,uGrain,uChroma,uWhip,uSat,uContrast,uLift,uHalation,uHalationAmt,uChromaAmt;
     uniform vec3 uShadow,uHigh; uniform vec2 uRes;
     varying vec2 vUv;
 
@@ -191,13 +196,15 @@ const GradeShader = {
         vec3 acc = vec3(0.0);
         for (int i=0;i<16;i++){ float f=float(i)/15.0-0.5; acc += fetch(uv + vec2(f*uWhip, f*uWhip*0.10)); }
         col = acc/16.0;
-      } else {
-        vec2 ca = c*uChroma*(0.35+d*3.0);
+      } else if (uChromaAmt > 0.001) {
+        vec2 ca = c*uChroma*uChromaAmt*(0.35+d*3.0);
         col = vec3(fetch(uv+ca).r, fetch(uv).g, fetch(uv-ca).b);
+      } else {
+        col = fetch(uv);
       }
 
       // ---- halation: warm wide glow around highlights (film, not "bloom") ----
-      if (uHalation > 0.002) {
+      if (uHalation > 0.002 && uHalationAmt > 0.001) {
         vec3 h = vec3(0.0);
         float r = 0.012;
         for (int i=0;i<12;i++){
@@ -208,7 +215,7 @@ const GradeShader = {
         }
         h /= 12.0;
         float lum = max(dot(h, vec3(0.2126,0.7152,0.0722)) - 0.62, 0.0);
-        col += vec3(1.0, 0.42, 0.20) * lum * uHalation * 1.6;
+        col += vec3(1.0, 0.42, 0.20) * lum * uHalation * uHalationAmt * 1.6;
       }
 
       float l = dot(col, vec3(0.2126,0.7152,0.0722));
@@ -254,7 +261,11 @@ export class Engine {
   tmp: number[] = [0, 0, 0, 0, 0, 0, 0];
   currentShot?: Shot;
   lastDrawMs = 0;
+  /** per-stage cost of the last draw (ms) — the preview HUD shows this */
+  profile = { world: 0, depth: 0, composite: 0, total: 0 };
   enabledDof = true;
+  /** grade detail: "full" renders halation + chromatic aberration, "lite" skips both */
+  detail: "full" | "lite" = "full";
 
   constructor(canvas: HTMLCanvasElement, w = 1280, h = 720) {
     this.renderer = new THREE.WebGLRenderer({
@@ -277,6 +288,9 @@ export class Engine {
     this.renderPass = new RenderPass(new THREE.Scene(), this.camera);
     this.composer.addPass(this.renderPass);
     this.dof = new DepthOfFieldPass(w, h);
+    this.dof.onDepth = (ms) => {
+      this.profile.depth = ms;
+    };
     this.composer.addPass(this.dof);
     this.bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.32, 0.62, 0.9);
     this.composer.addPass(this.bloom);
@@ -341,7 +355,9 @@ export class Engine {
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
 
+    const tw = performance.now();
     world.update(t, cam, { u: lu, t0: shot.t0, t1: shot.t1, id: shot.id, shot });
+    const tWorld = performance.now() - tw;
 
     this.renderPass.scene = world.scene;
     this.renderPass.camera = cam;
@@ -367,6 +383,9 @@ export class Engine {
     this.bloom.threshold = shot.bloomThr ?? 0.9;
 
     const u = this.grade.uniforms;
+    const full = this.detail === "full";
+    u.uHalationAmt.value = full ? 1 : 0;
+    u.uChromaAmt.value = full ? 1 : 0;
     u.uTime.value = t;
     u.uVig.value = shot.vig ?? grade.vig;
     u.uSat.value = shot.sat ?? grade.sat;
@@ -394,6 +413,9 @@ export class Engine {
 
     this.composer.render();
     this.lastDrawMs = performance.now() - t0ms;
+    this.profile.world = tWorld;
+    this.profile.total = this.lastDrawMs;
+    this.profile.composite = this.lastDrawMs - tWorld;
     return shot;
   }
 }

@@ -16,11 +16,13 @@ export default defineConfig({
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 8000,
     rollupOptions: {
-      // index.html is the lightweight player; lab.html is the full shot board
-      input: {
-        main: path.resolve(__dirname, "index.html"),
-        lab: path.resolve(__dirname, "lab.html"),
-      },
+      // index.html is the lightweight player; lab.html is the full shot board.
+      // Two separate builds on purpose: they share only the world/engine code, and
+      // a shared chunk would drag the shot board (react) into the player's first load.
+      input: process.env.LAB_BUILD
+        ? { lab: path.resolve(__dirname, "lab.html") }
+        : { main: path.resolve(__dirname, "index.html") },
+      output: process.env.LAB_BUILD ? { dir: "dist-lab" } : undefined,
     },
   },
 });

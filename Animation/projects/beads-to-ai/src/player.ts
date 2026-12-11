@@ -1,126 +1,81 @@
 /**
- * Lightweight preview player: picture + narration only.
+ * Preview player: picture, narration, score and sound design.
  *
- * Deliberately dependency-free (no React): the UI is two canvases, one progress
- * bar and six buttons, and the render loop only touches the DOM when a value
- * actually changed. Audio is the master clock while it runs (so the picture
- * never drifts from the voice); the wall clock drives it otherwise.
+ * Design rules, from the earlier version's post-mortem:
+ *  · no React — the DOM is written only when a value changes, and only at the
+ *    film's own 30 fps, never faster than the picture moves;
+ *  · the AudioContext is created on the first gesture, the narration is
+ *    decoded on the first play, and the score is synthesised live (mix.ts)
+ *    instead of being rendered offline before the first frame;
+ *  · picture cost is user-controlled: three resolutions, a "lite" grade that
+ *    drops halation and chromatic aberration, and DOF (which renders every
+ *    scene a second time for its depth buffer);
+ *  · audio is the master clock, so picture can never drift from the voice.
  */
 import * as THREE from "three";
 import { Engine } from "./film/engine";
 import { SHOTS, CHAPTERS, DURATION } from "./film/director";
 import { drawOverlay } from "./film/overlay";
-import { mountWorlds } from "./film/registry";
-import { voSchedule } from "./film/voices";
-import voUrl from "../audio/vo.mp3";
+import { lazyWorlds } from "./film/registry";
+import { FilmAudio } from "./film/playerAudio";
 
 const QUALITY: [string, number][] = [
   ["540p", 960],
   ["720p", 1280],
   ["900p", 1600],
 ];
-const qIndex = { i: 1 };
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-/* ------------------------------------------------------------------ */
-/* narration only — one decoded stem, one gain, no score synthesis      */
-/* ------------------------------------------------------------------ */
-class Voice {
-  ctx: AudioContext | null = null;
-  buffer: AudioBuffer | null = null;
-  gain: GainNode | null = null;
-  private src: AudioBufferSourceNode[] = [];
-  private t0 = 0; // film time at start
-  private c0 = 0; // ctx time at start
-  running = false;
-
-  async load(onStage: (s: string) => void) {
-    onStage("loading narration…");
-    const AC: typeof AudioContext = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    this.ctx = new AC({ sampleRate: 44100 });
-    this.gain = this.ctx.createGain();
-    this.gain.gain.value = 1;
-    this.gain.connect(this.ctx.destination);
-    const ab = await (await fetch(voUrl)).arrayBuffer();
-    // decode off the main context so nothing is resumed before the first gesture
-    const off = new OfflineAudioContext(1, 1, 44100);
-    this.buffer = await off.decodeAudioData(ab);
-  }
-
-  async unlock() {
-    if (!this.ctx) return false;
-    if (this.ctx.state !== "running") await this.ctx.resume();
-    return this.ctx.state === "running";
-  }
-
-  /** schedule every narration segment at or after `from` (film seconds) */
-  start(from: number) {
-    this.stop();
-    if (!this.ctx || !this.buffer) return;
-    for (const seg of voSchedule()) {
-      const end = seg.f0 + (seg.vb - seg.va);
-      if (end <= from) continue;
-      const skip = Math.max(0, from - seg.f0);
-      const offset = seg.va + skip;
-      const dur = seg.vb - offset;
-      if (dur <= 0.01) continue;
-      const s = this.ctx.createBufferSource();
-      s.buffer = this.buffer;
-      s.connect(this.gain!);
-      s.start(this.ctx.currentTime + Math.max(0, seg.f0 - from), offset, dur);
-      this.src.push(s);
-    }
-    this.t0 = from;
-    this.c0 = this.ctx.currentTime;
-    this.running = true;
-  }
-
-  time() {
-    return this.ctx ? this.t0 + (this.ctx.currentTime - this.c0) : this.t0;
-  }
-
-  stop() {
-    if (this.running) this.t0 = this.time();
-    for (const s of this.src) {
-      try {
-        s.stop();
-      } catch {
-        /* already ended */
-      }
-      s.disconnect();
-    }
-    this.src = [];
-    this.running = false;
-  }
-}
-
-/* ------------------------------------------------------------------ */
 const gl = $<HTMLCanvasElement>("gl");
 const ov = $<HTMLCanvasElement>("ov");
 const stage = $("stage");
 const startEl = $("start");
 const hud = $("hud");
+const cueEl = $("cue");
 const bar = $("bar");
 const fill = $("fill");
 const ticks = $("ticks");
 const timeEl = $("time");
 const whereEl = $("where");
-const msEl = $("ms");
 const playBtn = $<HTMLButtonElement>("play");
+const muteBtn = $<HTMLButtonElement>("mute");
+const voBtn = $<HTMLButtonElement>("bvo");
+const scoreBtn = $<HTMLButtonElement>("bscore");
+const sfxBtn = $<HTMLButtonElement>("bsfx");
 const capBtn = $<HTMLButtonElement>("cap");
-const dofBtn = $<HTMLButtonElement>("dof");
-const qualBtn = $<HTMLButtonElement>("qual");
+const infoBtn = $<HTMLButtonElement>("info");
 const fsBtn = $<HTMLButtonElement>("fs");
 const beginBtn = $<HTMLButtonElement>("begin");
+const progEl = $("prog");
+const progFill = progEl.querySelector("i") as HTMLElement;
+const panel = $("panel");
+const statsEl = $("stats");
+const qualSegs = $("qualSegs");
+const fxSegs = $("fxSegs");
+const volM = $<HTMLInputElement>("volM");
+const volV = $<HTMLInputElement>("volV");
+const volS = $<HTMLInputElement>("volS");
+const volX = $<HTMLInputElement>("volX");
 
-const voice = new Voice();
-const state = { t: 0, playing: false, captions: true, ready: false };
+const audio = new FilmAudio();
+const state = {
+  t: 0,
+  playing: false,
+  captions: true,
+  ready: false,
+  q: 1,
+  fx: { full: true, dof: true },
+  audible: { score: true, sfx: true },
+};
 let engine: Engine;
 let lastShot = { id: "", world: "" };
 
-/* chapter ticks + one tinted strip per shot, painted once */
-const SHOT_TINT: Record<string, string> = {
+/* ------------------------------------------------------------------ */
+/* the bar: one tinted strip per shot, a tick per chapter, a glow per   */
+/* music-only hold. Painted once, from the same data as the film.       */
+/* ------------------------------------------------------------------ */
+const TINT: Record<string, string> = {
   modern: "#1b2733", silicon: "#20203d", corridor: "#2e1b34", agora: "#332a1a", workshop: "#33231a",
   study: "#2b1a1f", sea: "#12292e", mech: "#332a1a", industrial: "#26301b", lab: "#16302a", macro: "#142c34",
   home: "#2c2038", network: "#172a44", ai: "#142e22",
@@ -130,12 +85,13 @@ const SHOT_TINT: Record<string, string> = {
   for (const s of SHOTS) {
     const l = (s.t0 / DURATION) * 100;
     const w = ((s.t1 - s.t0) / DURATION) * 100;
-    parts.push(`<i style="left:${l.toFixed(3)}%;width:${w.toFixed(3)}%;background:${SHOT_TINT[s.world] ?? "#222"}"></i>`);
+    parts.push(`<i style="left:${l.toFixed(3)}%;width:${Math.max(w, 0.06).toFixed(3)}%;background:${TINT[s.world] ?? "#222"}"></i>`);
   }
   for (const c of CHAPTERS) parts.push(`<b style="left:${((c.t0 / DURATION) * 100).toFixed(3)}%" title="${c.n}. ${c.title}"></b>`);
   ticks.innerHTML = parts.join("");
 })();
 
+/* ------------------------------------------------------------------ */
 const tmpV = new THREE.Vector3();
 const ovc = ov.getContext("2d")!;
 
@@ -153,82 +109,125 @@ function paint(t: number) {
 }
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-let shownTime = "";
-let shownWhere = "";
-let shownOn: boolean | null = null;
-let shownMs = -1;
-let shownPct = -1;
+let shown = { time: "", where: "", on: null as boolean | null, pct: -1, playing: null as boolean | null, cue: null as string | null };
 
-function syncUi(shotId: string, world: string, ms: number) {
-  // the bar tracks every frame (dragging must feel exact), the label only on change
-  const pct = Math.round((state.t / DURATION) * 2000) / 20; // 0.05 % steps
-  if (pct !== shownPct) {
+function syncUi(shotId: string, world: string) {
+  const pct = Math.round((state.t / DURATION) * 2000) / 20;
+  if (pct !== shown.pct) {
     fill.style.width = `${pct}%`;
-    shownPct = pct;
+    shown.pct = pct;
   }
-  const tt = `${fmt(state.t)} / ${fmt(DURATION)}`;
-  if (tt !== shownTime) {
-    timeEl.textContent = tt;
+  const tt = fmt(state.t);
+  if (tt !== shown.time) {
+    timeEl.innerHTML = `${tt} <em>/ ${fmt(DURATION)}</em>`;
     bar.setAttribute("aria-valuenow", state.t.toFixed(1));
-    shownTime = tt;
+    shown.time = tt;
   }
   const w = shotId ? `${shotId} · ${world}` : "";
-  if (w !== shownWhere) {
+  if (w !== shown.where) {
     whereEl.textContent = w;
-    shownWhere = w;
+    shown.where = w;
   }
-  const m = Math.round(ms);
-  if (m !== shownMs) {
-    msEl.textContent = `${m} ms`;
-    shownMs = m;
-  }
-  if (state.playing !== shownOn) {
+  if (state.playing !== shown.on) {
     playBtn.textContent = state.playing ? "❚❚" : "▶";
     stage.classList.toggle("playing", state.playing);
-    shownOn = state.playing;
+    shown.on = state.playing;
   }
+  // the narration stops for the inter-chapter holds: say so, once
+  const cue = state.playing && audio.running ? (audio.narrationQuiet() ? "music only" : "") : "";
+  if (cue !== shown.cue) {
+    cueEl.textContent = cue;
+    cueEl.classList.toggle("on", !!cue);
+    shown.cue = cue;
+  }
+  if (!panel.hidden) syncStats();
 }
+
+/* ------------------------------------------------------------------ */
+let pending = false; // a play press that is still waiting on the narration decode
 
 function seek(t: number) {
   if (!state.ready) return;
   state.t = Math.max(0, Math.min(DURATION - 1e-3, t));
-  const shot = paint(state.t);
-  lastShot = shot;
-  if (state.playing) voice.start(state.t);
-  syncUi(shot.id, shot.world, engine.lastDrawMs);
+  lastShot = paint(state.t);
+  if (state.playing) audio.start(state.t, { score: state.audible.score });
+  syncUi(lastShot.id, lastShot.world);
+}
+
+async function ensureAudio() {
+  if (audio.vo) return true;
+  progEl.hidden = false;
+  (beginBtn.querySelector(".meta") as HTMLElement | null)?.setAttribute("hidden", "");
+  const watchdog = setInterval(() => {
+    progFill.style.width = `${Math.round(audio.loadProgress * 100)}%`;
+  }, 120);
+  try {
+    if (!(await audio.unlock())) return false;
+    await audio.loadVo();
+    return true;
+  } catch (err) {
+    console.error(err);
+    return false;
+  } finally {
+    clearInterval(watchdog);
+    progEl.hidden = true;
+    progFill.style.width = "0%";
+  }
 }
 
 async function play() {
-  if (!state.ready) return;
+  if (!state.ready || pending) return;
   if (state.t >= DURATION - 0.05) state.t = 0;
-  await voice.unlock();
-  state.playing = true;
-  voice.start(state.t);
-  beginBtn.blur(); // otherwise Space keeps re-clicking the hidden start button
   startEl.classList.add("gone");
   hud.classList.add("on");
+  pending = true;
+  // the picture clock does not wait for the 20 MB stem: it starts now, and the
+  // narration joins it at whatever frame the decode lands on
+  state.playing = true;
+  syncUi(lastShot.id, lastShot.world);
+  try {
+    const ok = await ensureAudio();
+    if (!pending) return; // paused (or restarted) while the decode was in flight
+    if (ok) {
+      // the wall clock ran during the decode; re-sync the picture to it so the
+      // narration joins on the frame the viewer is actually looking at
+      const skip = state.t;
+      audio.start(skip, { score: state.audible.score });
+      state.t = audio.time();
+    } else {
+      console.warn("preview: picture only — audio unavailable");
+    }
+  } finally {
+    pending = false;
+    (beginBtn.querySelector(".meta") as HTMLElement | null)?.removeAttribute("hidden");
+  }
 }
 
 function pause() {
-  // the audio clock can run a hair past the runtime; never show 17:07
-  if (state.playing) state.t = Math.min(voice.time(), DURATION - 1e-3);
+  if (state.playing && audio.running) state.t = Math.min(audio.time(), DURATION - 1e-3);
   state.playing = false;
-  if (state.t >= DURATION - 0.05) paint(state.t); // land on the true last frame
-  voice.stop();
-  syncUi(lastShot.id, lastShot.world, engine.lastDrawMs);
+  pending = false;
+  audio.stop();
+  if (state.t >= DURATION - 0.05) paint(state.t);
+  syncUi(lastShot.id, lastShot.world);
 }
 
 const toggle = () => (state.playing ? pause() : void play());
 
 /* ---------- clock: audio is authoritative while it runs ---------- */
-const STEP = 1000 / 30; // the film is 30 fps — never paint faster than it moves
+const STEP = 1000 / 30;
 let prev = performance.now();
 let lastPaint = -Infinity;
 function frame(now: number) {
   const dt = Math.min((now - prev) / 1000, 0.25);
   prev = now;
   if (state.playing) {
-    state.t = voice.running ? voice.time() : state.t + dt;
+    if (audio.running) {
+      state.t = audio.time();
+      audio.pump(state.t);
+    } else if (!pending) {
+      state.t += dt; // picture-only or pre-decode wall clock
+    }
     if (state.t >= DURATION) {
       state.t = DURATION - 1e-3;
       pause();
@@ -236,21 +235,21 @@ function frame(now: number) {
       lastPaint = now;
       const shot = paint(state.t);
       if (shot.id !== lastShot.id) lastShot = shot;
-      syncUi(shot.id, shot.world, engine.lastDrawMs);
+      syncUi(shot.id, shot.world);
     } else {
-      syncUi(lastShot.id, lastShot.world, engine.lastDrawMs);
+      syncUi(lastShot.id, lastShot.world);
     }
   }
   requestAnimationFrame(frame);
 }
 
 /* ---------- seek bar ---------- */
-function barSeek(ev: PointerEvent) {
+let dragging = false;
+let resumeAfter = false;
+const barSeek = (ev: PointerEvent) => {
   const r = bar.getBoundingClientRect();
   seek(Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * DURATION);
-}
-let dragging = false;
-let resumeAfter = false; // scrubbing a playing film drops it, then picks it back up
+};
 bar.addEventListener("pointerdown", (ev) => {
   dragging = true;
   resumeAfter = state.playing;
@@ -271,6 +270,12 @@ bar.addEventListener("pointercancel", () => {
   dragging = false;
   resumeAfter = false;
 });
+bar.addEventListener("keydown", (ev) => {
+  if (ev.key === "ArrowRight") seek(state.t + 5);
+  else if (ev.key === "ArrowLeft") seek(state.t - 5);
+  else if (ev.key === "Home") seek(0);
+  else if (ev.key === "End") seek(DURATION);
+});
 
 /* ---------- controls ---------- */
 playBtn.onclick = toggle;
@@ -278,36 +283,125 @@ capBtn.onclick = () => {
   if (!state.ready) return;
   state.captions = !state.captions;
   capBtn.classList.toggle("on", state.captions);
+  capBtn.classList.toggle("off", !state.captions);
   paint(state.t);
 };
-dofBtn.onclick = () => {
-  if (!state.ready) return;
-  engine.enabledDof = !engine.enabledDof;
-  dofBtn.classList.toggle("on", engine.enabledDof);
-  paint(state.t);
+const setMute = (m: boolean) => {
+  audio.muted = m;
+  audio.applyLevels();
+  muteBtn.classList.toggle("off", m);
+  muteBtn.textContent = m ? "✕" : "♪";
 };
-qualBtn.onclick = () => {
-  if (!state.ready) return;
-  qIndex.i = (qIndex.i + 1) % QUALITY.length;
-  const [name, w] = QUALITY[qIndex.i];
+muteBtn.onclick = () => setMute(!audio.muted);
+const busToggle = (btn: HTMLButtonElement, bus: "vo" | "score" | "sfx") => {
+  const on = btn.classList.contains("off");
+  btn.classList.toggle("off", !on);
+  btn.classList.toggle("on", on);
+  audio.setBus(bus, on);
+  if (bus === "score") {
+    state.audible.score = on;
+    if (state.playing) audio.start(state.t, { score: on }); // rebuild without the bed
+  }
+  if (bus === "sfx") state.audible.sfx = on;
+};
+voBtn.onclick = () => busToggle(voBtn, "vo");
+scoreBtn.onclick = () => busToggle(scoreBtn, "score");
+sfxBtn.onclick = () => busToggle(sfxBtn, "sfx");
+
+const applyQuality = (i: number) => {
+  state.q = i;
+  const w = QUALITY[i][1];
   const h = Math.round((w * 9) / 16);
   engine.setSize(w, h);
   ov.width = w;
   ov.height = h;
-  qualBtn.textContent = name;
+  for (const b of qualSegs.children) b.classList.toggle("on", (b as HTMLElement).dataset.q === String(i));
   paint(state.t);
 };
-fsBtn.onclick = () => void (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.());
-stage.addEventListener("click", (ev) => {
-  // the start card owns its own click; HUD buttons must not bubble into a toggle
-  const el = ev.target as HTMLElement;
-  if (!state.ready || el.closest("#hud") || el.closest("#start")) return;
-  toggle();
-});
+const applyFx = () => {
+  engine.detail = state.fx.full ? "full" : "lite";
+  engine.enabledDof = state.fx.dof;
+  paint(state.t);
+};
+qualSegs.onclick = (ev) => {
+  const b = (ev.target as HTMLElement).closest("[data-q]") as HTMLElement | null;
+  if (b && state.ready) applyQuality(Number(b.dataset.q));
+};
+fxSegs.onclick = (ev) => {
+  const b = (ev.target as HTMLElement).closest("[data-fx]") as HTMLElement | null;
+  if (!b || !state.ready) return;
+  const fx = b.dataset.fx as "full" | "lite" | "dof";
+  if (fx === "dof") state.fx.dof = !state.fx.dof;
+  else state.fx.full = fx === "full";
+  b.classList.toggle("on", fx === "dof" ? state.fx.dof : state.fx.full);
+  if (fx === "full") (fxSegs.querySelector('[data-fx="lite"]') as HTMLElement).classList.toggle("on", !state.fx.full);
+  if (fx === "lite") (fxSegs.querySelector('[data-fx="full"]') as HTMLElement).classList.toggle("on", state.fx.full);
+  applyFx();
+};
+
+const showPanel = (on: boolean) => {
+  panel.hidden = !on;
+  infoBtn.classList.toggle("on", on);
+  stage.classList.toggle("panel", on);
+  if (on) syncStats();
+};
+infoBtn.onclick = () => showPanel(panel.hidden);
+$("panelClose").onclick = () => showPanel(false);
+
+const wire = (el: HTMLInputElement, set: (v: number) => void) =>
+  el.addEventListener("input", () => {
+    set(Number(el.value) / 100);
+    audio.applyLevels();
+  });
+wire(volM, (v) => (audio.levels.master = v));
+wire(volV, (v) => (audio.levels.vo = v));
+wire(volS, (v) => (audio.levels.score = v));
+wire(volX, (v) => (audio.levels.sfx = v));
+
+/* ---------- details panel ---------- */
+let statsTick = 0;
+function syncStats() {
+  if (performance.now() - statsTick < 250) return;
+  statsTick = performance.now();
+  const p = engine.profile;
+  const res = QUALITY[state.q];
+  const rows: [string, string, boolean?][] = [
+    ["shot", `${lastShot.id} · ${lastShot.world}`, true],
+    ["chapter", chapterName(state.t), true],
+    ["frame", `${Math.round(p.total)} ms`, true],
+    ["world", `${Math.round(p.world)} ms`],
+    ["builds", buildNote()],
+    ["depth", state.fx.dof ? `${Math.round(p.depth)} ms` : "off"],
+    ["composite", `${Math.round(p.composite)} ms`],
+    ["raster", `${res[1]} × ${Math.round((res[1] * 9) / 16)}`],
+    ["grade", state.fx.full ? "full" : "lite"],
+    ["voice", audio.voDuration ? `${audio.voDuration.toFixed(1)} s` : "—"],
+    ["score nodes", audio.running ? String(audio.scoreNodes) : "idle"],
+    ["audio clock", audio.ctx ? `${(audio.ctx.currentTime - audio.ctx.baseLatency).toFixed(1)} s` : "—"],
+    ["buffer", audio.voBytes ? `${audio.voBytes.toFixed(1)} MB` : "—"],
+  ];
+  statsEl.innerHTML = rows.map(([k, v, wide]) => `<span class="${wide ? "wide" : ""}">${k}</span><b class="${wide ? "wide" : ""}">${v}</b>`).join("");
+}
+/** the slowest world build so far — the one hitch on a cut you may have felt */
+function buildNote() {
+  const tim = (window as unknown as { animations?: { worlds?: { timings: Record<string, number> } } }).animations?.worlds?.timings ?? {};
+  const rows = Object.entries(tim).sort((a, b) => b[1] - a[1]);
+  return rows.length ? `${rows[0][0]} ${Math.round(rows[0][1])} ms` : "none yet";
+}
+
+const chapterName = (t: number) => {
+  let c = CHAPTERS[0];
+  for (const ch of CHAPTERS) if (t >= ch.t0) c = ch;
+  return `${c.n}. ${c.title}`;
+};
+
+/* ---------- keyboard ---------- */
 document.addEventListener("keydown", (ev) => {
   if (!state.ready) return;
-  // a focused button already handles Space natively — don't toggle twice
-  if (ev.code === "Space" && (ev.target as HTMLElement)?.tagName === "BUTTON") return;
+  const el = ev.target as HTMLElement | null;
+  if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) return;
+  if (ev.key === "Escape") return showPanel(false);
+  if (el?.tagName === "BUTTON" && ev.code === "Space") return; // the button is doing it
   if (ev.code === "Space") {
     ev.preventDefault();
     toggle();
@@ -315,28 +409,40 @@ document.addEventListener("keydown", (ev) => {
   else if (ev.key === "ArrowLeft") seek(state.t - (ev.shiftKey ? 5 : 0.5));
   else if (ev.key === "f") fsBtn.click();
   else if (ev.key === "c") capBtn.click();
-  else if (ev.key === "d") dofBtn.click();
+  else if (ev.key === "m") muteBtn.click();
+  else if (ev.key === "d") {
+    state.fx.dof = !state.fx.dof;
+    (fxSegs.querySelector('[data-fx="dof"]') as HTMLElement).classList.toggle("on", state.fx.dof);
+    applyFx();
+  } else if (ev.key === "i") showPanel(panel.hidden);
 });
+stage.addEventListener("click", (ev) => {
+  const el = ev.target as HTMLElement;
+  if (!state.ready || el.closest("#hud") || el.closest("#start") || el.closest("#panel")) return;
+  toggle();
+});
+fsBtn.onclick = () => void (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.());
 
-/* ---------- tab away → pause instead of racing the wall clock ---------- */
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && state.playing) pause();
 });
 
 /* ---------- boot ---------- */
 async function boot() {
-  const setStage = (s: string) => (beginBtn.querySelector(".sub")!.textContent = s);
-  const [name, w] = QUALITY[qIndex.i];
+  beginBtn.disabled = true;
+  const w = QUALITY[state.q][1];
   const h = Math.round((w * 9) / 16);
   engine = new Engine(gl, w, h);
   ov.width = w;
   ov.height = h;
-  qualBtn.textContent = name;
 
-  // let the loader paint once before the synchronous world construction
-  await new Promise((r) => requestAnimationFrame(() => r(null)));
-  mountWorlds(engine);
-  (window as unknown as { animations: unknown }).animations = {
+  await new Promise((r) => requestAnimationFrame(() => r(null))); // let the card paint first
+  // only the worlds the cold open actually visits are built before frame zero;
+  // the rest arrive the moment a cut needs them (and stay resident)
+  const worlds = lazyWorlds(engine);
+  for (const n of ["modern", "silicon", "network", "ai", "sea"]) if (worlds.has(n)) worlds.get(n);
+
+  const api = {
     duration: DURATION,
     chapters: CHAPTERS,
     shots: SHOTS.map((s) => ({ id: s.id, t0: s.t0, t1: s.t1, world: s.world, type: s.type })),
@@ -345,26 +451,22 @@ async function boot() {
       const s = paint(t);
       return { id: s.id, t0: s.t0, t1: s.t1, world: s.world };
     },
+    audio,
     engine,
+    worlds,
+    /** deterministic transport for tooling: play/pause are async-safe */
+    transport: { play, pause, toggle, get state() { return { ...state }; } },
   };
+  (window as unknown as { animations: typeof api }).animations = api;
 
   lastShot = paint(0);
   state.ready = true;
   requestAnimationFrame(frame);
   beginBtn.disabled = false;
   beginBtn.onclick = () => void play();
-  setStage("press play · voice-over only");
 
-  try {
-    await voice.load(setStage);
-    setStage("press play · voice-over only");
-    // someone may have pressed play while the stem was still decoding
-    if (state.playing) voice.start(state.t);
-    (window as unknown as { __vo: number }).__vo = voice.buffer?.duration ?? 0;
-  } catch (err) {
-    console.error(err);
-    setStage("narration failed — picture only (see console)");
-  }
+  // narration is fetched on the first play; expose its length for tooling later
+  Object.defineProperty(window, "__vo", { get: () => audio.voDuration, configurable: true });
 }
 
 void boot();
