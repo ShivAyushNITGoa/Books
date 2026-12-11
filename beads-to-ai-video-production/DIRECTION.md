@@ -142,6 +142,11 @@ the transferable part.
 - Removed: all chapter titles (the Carrington arrival titles), then also the
   opening premise card and every UI chapter label (preview-deck dropdown and
   main-app chapter buttons are now timestamps only) — no title cards anywhere.
-- Kept from the Carrington pass: premise card, clean phrase captions, vignette,
+- Kept from the Carrington pass: vignette,
   camera motion floor, optical clock + cut-on-motion, fall arrivals, hard cuts,
   score ducking/arrival punctuation.
+
+## Caption style finalised by user (2026-12-11)
+Karaoke captions: cream words, spoken word amber (#ffd27a), no background box
+(soft shadow only), wrapped within 79% of frame. This supersedes both the
+Carrington clean-phrase captions and the original boxed karaoke.

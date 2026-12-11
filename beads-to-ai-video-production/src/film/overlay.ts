@@ -146,37 +146,37 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
     }
   }
 
-  /* --- captions: whole-phrase cream on a quiet dark box, centred, no karaoke highlight --- */
+  /* --- captions: karaoke — cream words, the spoken word in amber, no box (soft shadow only) --- */
   if (o.captions) {
     const ph = PHRASES.find((p) => t >= p.t0 - 0.05 && t < p.t1);
     if (ph) {
       c.save();
-      c.font = `600 48px ${SANS}`;
+      c.font = `600 54px ${SANS}`;
       (c as unknown as { letterSpacing: string }).letterSpacing = "1px";
-      const text = ph.w.map((x) => x[0]).join(" ");
-      // wrap to at most two lines within 79% of the frame (Carrington's caption measure)
+      // greedy word wrap within 79% of the frame
       const maxW = 2020;
-      const rows: string[] = [];
-      let line = "";
-      for (const word of text.split(" ")) {
-        const cand = line ? line + " " + word : word;
-        if (line && c.measureText(cand).width > maxW) { rows.push(line); line = word; } else line = cand;
+      const rows: W[][] = [];
+      let row: W[] = [], rowW = 0;
+      for (const wd of ph.w) {
+        const ww = c.measureText(wd[0] + " ").width;
+        if (row.length && rowW + ww > maxW) { rows.push(row); row = []; rowW = 0; }
+        row.push(wd); rowW += ww;
       }
-      if (line) rows.push(line);
-      const widths = rows.map((r) => c.measureText(r).width);
-      const bw = Math.max(...widths) + 88,
-        bh = rows.length * 62 + 48;
-      const bx = (w - bw) / 2,
-        by = 1364 - bh;
+      if (row.length) rows.push(row);
       const a = sstep(ph.t0 - 0.05, ph.t0 + 0.12, t) * (1 - sstep(ph.t1 - 0.12, ph.t1, t));
       c.globalAlpha = clamp(a);
-      c.fillStyle = "rgba(5,19,31,0.91)";
-      c.beginPath();
-      c.roundRect(bx, by, bw, bh, 16);
-      c.fill();
-      c.fillStyle = "#f7f1e5";
-      c.textAlign = "center";
-      rows.forEach((r, i) => c.fillText(r, w / 2, by + 62 + i * 62));
+      c.shadowColor = "rgba(0,0,0,0.8)";
+      c.shadowBlur = 14;
+      rows.forEach((r, ri) => {
+        const y = h - 122 - (rows.length - 1 - ri) * 64;
+        let x = w / 2 - r.reduce((acc, wd) => acc + c.measureText(wd[0] + " ").width, 0) / 2;
+        r.forEach((wd) => {
+          const act = t >= wd[1] && t < wd[2] + 0.04;
+          c.fillStyle = act ? "#ffd27a" : "#fff6e4";
+          c.fillText(wd[0], x, y);
+          x += c.measureText(wd[0] + " ").width;
+        });
+      });
       c.restore();
     }
   }

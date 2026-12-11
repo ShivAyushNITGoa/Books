@@ -47,7 +47,7 @@ and its delivery QA/review documents.
 |---|---|
 | Premise card, first seconds | Corner context card 0.4–5.0 s over the phone opening: "FROM BEADS TO AI / Five thousand years of computing — from counting beads to generative AI." The old mid-film full-screen title card (29–32 s) and the old C1 chyron are removed — the corridor now flies clean. |
 | Arrival-only chapter titles | *Removed again at the user's request:* the film now carries no chapter titles at all — chapters are announced by narration, lower-thirds and place cards only. (The system was built, verified in frames, then taken out; the opening premise card was subsequently removed too, as were the UI chapter labels — the film now carries no title cards at all.) |
-| Phrase captions | Whole-phrase cream `#f7f1e5` on `rgba(5,19,31,.91)`, radius 16, max width 79%, centred, wrapped to two lines; per-word amber karaoke highlight removed. Phrases lengthened to sentence chunks (≤12 words). |
+| Phrase captions | *Superseded by the user (same day):* karaoke restored — cream words with the spoken word in amber `#ffd27a`, no background box (soft shadow only), still wrapped within 79% width as sentence chunks (≤12 words). |
 | No HUD over the action | *Superseded by the user (same day):* the keyword cards, abacus value HUD, place chips, question card and numeral swirl were restored verbatim; in-world labels and dated lower-thirds stay. Only the chapter titles were then removed entirely (below). |
 | Vignette | Carrington's radial `rgba(3,12,24,0→.32)` vignette every frame. |
 | Camera never stops | `drift`/`hold` rigs now travel (0.10 rad azimuth sweep, gentle closing) instead of near-stillness; macros keep their push. |
