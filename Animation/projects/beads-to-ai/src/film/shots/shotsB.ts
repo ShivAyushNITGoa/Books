@@ -375,38 +375,38 @@ export const SHOTS_B: Shot[] = [
   ], { grade: G.night, exposure: 1.0, whipOut: 0.45, ease: "out", title: "make it easier to program" }),
 
   S("B073", at("The next breakthrough", 1), at("Instead of configuring"), "lab", "Reveal · stored programs", "The next breakthrough: the stored-program concept.", [
-    K(0, [-6.4, 1.6, 3.4], [-6.1, 1.2, 1.5], 40),
-    K(1, [-6.3, 1.45, 2.6], [-6.1, 1.2, 1.5], 36),
+    K(0, [-3.9, 1.85, 3.4], [-6.05, 1.15, 1.75], 40),
+    K(1, [-4.6, 1.62, 2.9], [-6.02, 1.12, 1.8], 36),
   ], { dof: { focus: 2.0, range: 1.4, max: 0.014 }, grade: G.night, exposure: 1.04, bloom: 0.36, title: "the stored program" }),
 
   S("B074", at("Instead of configuring"), at("In 1948"), "lab", "Macro · the tape", "Instructions could live in memory, alongside the data.", [
-    K(0, [-6.02, 1.38, 1.78], [-6.1, 1.24, 1.52], 26),
-    K(1, [-6.06, 1.34, 1.68], [-6.1, 1.23, 1.52], 24),
+    K(0, [-4.75, 1.85, 3.5], [-6.05, 1.24, 1.6], 40),
+    K(1, [-5.15, 1.62, 3.1], [-6.05, 1.22, 1.62], 36),
   ], { dof: { focus: 0.4, range: 0.26, max: 0.019 }, grade: G.night, exposure: 1.06, bloom: 0.3 }),
 
   S("B075", at("In 1948"), at("And in 1949"), "lab", "Wide · the small machine", "1948: a small machine runs a stored program.", [
-    K(0, [-6.6, 1.9, 4.2], [-6.1, 1.3, 1.4], 42),
-    K(1, [-6.35, 1.6, 3.2], [-6.1, 1.28, 1.4], 40),
+    K(0, [-4.0, 2.0, 4.0], [-6.05, 1.2, 1.5], 44),
+    K(1, [-4.9, 1.68, 3.2], [-6.05, 1.16, 1.55], 40),
   ], { grade: G.night, exposure: 1.02, ease: "io", title: "1948 · the Manchester Baby" }),
 
   S("B076", at("And in 1949"), at("This was a turning"), "lab", "Close · the CRT", "1949: EDSAC enters regular operation.", [
-    K(0, [-6.3, 1.5, 2.2], [-6.02, 1.35, 1.86], 32),
-    K(1, [-6.2, 1.46, 2.0], [-6.02, 1.35, 1.87], 30),
+    K(0, [-5.3, 1.55, 2.8], [-6.12, 1.28, 1.66], 32),
+    K(1, [-5.5, 1.48, 2.6], [-6.12, 1.27, 1.66], 28),
   ], { dof: { focus: 0.5, range: 0.34, max: 0.018 }, grade: G.night, exposure: 1.05, bloom: 0.42, title: "1949 · EDSAC" }),
 
   S("B077", at("This was a turning"), at("A computer could now"), "lab", "Pull back · the bench", "A turning point, quietly made at a bench.", [
-    K(0, [-6.6, 1.8, 3.6], [-6.1, 1.3, 1.4], 44),
-    K(1, [-5.4, 2.3, 4.4], [-5.6, 1.2, 1.2], 48),
+    K(0, [-6.5, 1.95, 4.1], [-6.0, 1.25, 1.5], 44),
+    K(1, [-5.3, 2.45, 5.0], [-5.6, 1.2, 1.3], 48),
   ], { dof: DOF_ROOM, grade: G.night, exposure: 1.0, ease: "out" }),
 
   S("B078", at("A computer could now"), at("The foundations of modern"), "lab", "Macro · memory", "A computer could now store instructions and execute them.", [
-    K(0, [-6.05, 1.34, 1.7], [-6.1, 1.22, 1.5], 24),
-    K(1, [-6.08, 1.3, 1.64], [-6.1, 1.22, 1.5], 22),
+    K(0, [-5.62, 1.44, 2.24], [-6.14, 1.31, 1.68], 26),
+    K(1, [-5.74, 1.4, 2.12], [-6.14, 1.3, 1.68], 22),
   ], { dof: { focus: 0.34, range: 0.22, max: 0.02 }, grade: G.night, exposure: 1.06, bloom: 0.34 }),
 
   S("B079", at("The foundations of modern"), hs("Early electronic"), "lab", "Wide · foundations", "The foundations of modern software were becoming real.", [
-    K(0, [-5.8, 1.9, 3.8], [-5.2, 1.4, 1.0], 46),
-    K(1, [-4.4, 2.4, 4.8], [-4.6, 1.3, 0.8], 48),
+    K(0, [-4.4, 1.8, 3.6], [-5.6, 1.2, 1.5], 46),
+    K(1, [-2.6, 2.5, 5.4], [-5.0, 1.15, 1.2], 48),
   ], { dof: DOF_ROOM, grade: G.night, exposure: 0.98, ease: "io" }),
 
   /* ============ CH 7 — from enormous machines to tiny chips ============ */

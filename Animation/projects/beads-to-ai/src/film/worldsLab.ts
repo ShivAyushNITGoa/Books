@@ -9,7 +9,7 @@ import { World, ShotCtx } from "./types";
 import { drawTex, texStone, texPlain } from "./tex";
 import { rng } from "./util";
 import { ENV, makeDust, makeShaft, glowSprite } from "./world";
-import { MAT, makeRoom, makeBench, makePipeRun, makeCrate } from "./kit";
+import { MAT, makeRoom, makeBench, makePipeRun, makeCrate, makeLamp } from "./kit";
 import { makeEniacPanel, makeRelayRack, makeTube, makeTubeRack, makePointContactTransistor, makeICDie, makeWafer } from "./machines";
 import { makePerson } from "./chars";
 
@@ -86,16 +86,74 @@ export function buildLab(): World {
   babyBench.position.set(-6.2, 0, 1.6);
   scene.add(babyBench);
   const babyTubes = makeTubeRack(10);
-  babyTubes.group.position.set(-6.2, 0.95, 1.5);
-  babyTubes.group.scale.setScalar(0.9);
+  babyTubes.group.position.set(-6.35, 0.95, 1.62);
+  babyTubes.group.rotation.y = 0.12;
+  babyTubes.group.scale.setScalar(0.75);
   scene.add(babyTubes.group);
-  // a CRT with a raster, its beam visible as a line across the room
-  const crtScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.26), new THREE.MeshBasicMaterial({ color: 0x0d2a1a, toneMapped: false }));
-  crtScreen.position.set(-6.0, 1.35, 1.85);
-  scene.add(crtScreen);
-  const crtGlow = glowSprite(0x66ffaa, 1.6, 0.22);
-  crtGlow.position.set(-6.0, 1.35, 1.9);
+  // the console: a sloping panel with a small round CRT, meters and switches
+  const console = new THREE.Group();
+  const conBody = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.42), MAT.ironPainted(0x39423e));
+  conBody.position.set(0, 0.1, 0);
+  console.add(conBody);
+  const conFace = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.3, 0.05), MAT.ironPainted(0x2c3532));
+  conFace.position.set(0, 0.32, 0.16);
+  conFace.rotation.x = 0.32;
+  console.add(conFace);
+  const crtBezel = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.012, 8, 24), MAT.plastic(0x1a1e1c, 0.4));
+  crtBezel.position.set(-0.13, 0.34, 0.19);
+  crtBezel.rotation.x = 0.32;
+  console.add(crtBezel);
+  const progTex = drawTex(256, 256, (c, w, h) => {
+    c.fillStyle = "#04170c";
+    c.fillRect(0, 0, w, h);
+    c.font = "600 19px 'Courier New', monospace";
+    c.fillStyle = "#7dffb4";
+    const lines = ["000  TA  D", "001  LD  3", "002  AD  7", "003  ST  9", "004  JMP 001"];
+    lines.forEach((t, i) => c.fillText(t, 18, 46 + i * 34));
+    c.strokeStyle = "rgba(125,255,180,0.25)";
+    c.lineWidth = 1;
+    for (let y = 0; y < h; y += 4) {
+      c.beginPath();
+      c.moveTo(0, y);
+      c.lineTo(w, y);
+      c.stroke();
+    }
+    const g = c.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, w * 0.6);
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(1, "rgba(0,0,0,0.75)");
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+  });
+  const crtScreen = new THREE.Mesh(new THREE.CircleGeometry(0.068, 28), new THREE.MeshBasicMaterial({ map: progTex, toneMapped: false }));
+  crtScreen.position.set(-0.13, 0.345, 0.196);
+  crtScreen.rotation.x = 0.32;
+  console.add(crtScreen);
+  for (let i = 0; i < 5; i++) {
+    const sw = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.03, 0.01), MAT.plastic(0xe8e0cc, 0.5));
+    sw.position.set(0.04 + i * 0.045, 0.31, 0.2);
+    sw.rotation.x = 0.32;
+    console.add(sw);
+  }
+  for (let i = 0; i < 2; i++) {
+    const meter = new THREE.Mesh(new THREE.CircleGeometry(0.032, 20), MAT.plastic(0xe8e0cc, 0.45));
+    meter.position.set(0.02 + i * 0.075, 0.37, 0.2);
+    meter.rotation.x = 0.32;
+    console.add(meter);
+  }
+  console.position.set(-6.02, 0.92, 1.44);
+  console.scale.setScalar(1.18);
+  console.rotation.y = 0.16;
+  scene.add(console);
+  const crtGlow = glowSprite(0x66ffaa, 0.1, 0.1);
+  crtGlow.position.set(-6.16, 1.28, 1.66);
   scene.add(crtGlow);
+
+  // a work lamp over the small machine, so the stored-program bench reads
+  const babyLamp = makeLamp("strip", 0xffe0b0);
+  babyLamp.position.set(-5.5, 2.1, 1.1);
+  scene.add(babyLamp);
+  room.addLight([-6.1, 1.9, 1.9], 0xffd9a8, 7, 5.5, 1.7);
+  room.addLight([-6.2, 1.1, 2.6], 0xbfd8ff, 3.2, 4.5, 1.8);
 
   // ---------- the paperwork age: card files, ledger stacks, a clock ----------
   const fileM = MAT.timber(0x6a4a30, 5);
