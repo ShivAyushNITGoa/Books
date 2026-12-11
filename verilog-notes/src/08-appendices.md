@@ -657,3 +657,247 @@ endmodule
 ```
 
 This exercise has everything that makes a real block hard: an asynchronous input, mid-bit sampling that must account for the start-bit offset, a shift register whose order matters, and a status flag that must be reported without corrupting the data. Test it with a loopback testbench (transmitter output into receiver input), sweeping baud rates and injecting a deliberately wrong stop bit to check `frame_error`.
+
+# Appendix J. The Toolchain: Compile, Run, Debug
+
+Everything in this book is checked by reading, not by execution — but the moment you write your own RTL you need a simulator, a linter and a synthesiser, all of which are free. This appendix is the missing chapter that tool tutorials usually assume: what to type, in what order, and how to read what comes back.
+
+## J.1 Which tool answers which question
+
+| Tool | Question it answers | Typical command |
+|---|---|---|
+| **Icarus Verilog** (`iverilog`) | Does the RTL *simulate* as written? Executes four-state, event-driven semantics | `iverilog -g2005 -o sim *.v` |
+| **vvp** | Runs the compiled model produced by Icarus | `vvp sim` |
+| **Verilator** | Does the code pass static checks that a simulator only reveals at runtime? Extremely fast cycle-based simulation | `verilator --lint-only -Wall *.v` |
+| **Yosys** | What hardware does this elaborate to — latches, memories, arithmetic cells? | `yosys -p "read_verilog x.v; proc; opt; stat"` |
+| **GTKWave / Surfer** | What did the signals *do*? | `gtkwave wave.vcd` |
+
+None of these establishes timing closure. Only static timing analysis on a real netlist with real constraints does that (Chapter 29).
+
+## J.2 One design, end to end
+
+The whole loop for a design plus its testbench, from a clean directory:
+
+```bash "Compile, run and look at the waveform (bash)"
+# 1. compile: both files, choose the root module explicitly
+iverilog -g2005 -Wall -s tb_uart -o build/sim uart_tx.v tb_uart.v
+
+# 2. run: prints $display/$monitor output, writes wave.vcd if the TB dumps it
+vvp build/sim
+
+# 3. inspect: open the dump
+gtkwave wave.vcd &
+```
+
+The testbench must actually ask for a dump file, or `wave.vcd` never appears:
+
+```verilog "The three lines that produce a waveform (dump.v)"
+initial begin
+    $dumpfile("wave.vcd");   // file name, relative to the run directory
+    $dumpvars(0, tb_uart);   // 0 = this scope and every scope below it
+end
+```
+
+`$dumpvars(0, tb_uart)` records the whole hierarchy under the testbench, which is what you want while a design is young. On a large design, dumping everything for a long run produces gigabyte files and slows the simulation by an order of magnitude; dump only the scopes you need, and use `$dumpoff`/`$dumpon` around the interesting region (Chapter 24).
+
+## J.3 The flags that matter
+
+| Flag | Effect | Why you care |
+|---|---|---|
+| `-g2005` / `-g2001` / `-g2012` | Language generation | `-g2012` is required for `logic`, `always_ff`, `'0`; `-g2005` rejects them, which is the point |
+| `-s tb_top` | Selects the root module | Without it, Icarus guesses; with several candidates the guess is wrong or ambiguous |
+| `-Wall` | All warnings | Implicit wires, width truncation and port mismatches are warnings, not errors |
+| `-I dir` | Include search path | For `` `include ``d headers |
+| `-D NAME=value` | Define a macro from the command line | Lets one testbench serve several configurations |
+| `-o file` | Output binary | Keep it in `build/` so `clean` is trivial |
+| `+seed=7` (after `vvp`) | Plus-arg, read with `$value$plusargs` | Reproducible random tests |
+
+```verilog "Reading a plus-arg seed in the testbench (seed.v)"
+integer seed;
+initial begin
+    if (!$value$plusargs("seed=%d", seed)) seed = 1;   // default is deterministic
+    $display("SEED %0d", seed);
+end
+```
+
+Random stimulus without a recorded seed is not a test, it is an anecdote: a failure you cannot reproduce is a failure you cannot fix.
+
+## J.4 A Makefile that runs the whole flow
+
+```make "Makefile: compile, run, wave, lint, synth (Makefile)"
+SIM   := build/sim
+SRC   := uart_tx.v tb_uart.v
+TOP   := tb_uart
+
+.PHONY: all run wave lint synth clean
+all: run
+
+build:
+	mkdir -p build
+
+$(SIM): $(SRC) | build
+	iverilog -g2005 -Wall -s $(TOP) -o $@ $(SRC)
+
+run: $(SIM)
+	vvp $(SIM) | tee build/run.log
+
+wave: $(SIM)
+	vvp $(SIM)
+	gtkwave wave.vcd &
+
+lint:
+	verilator --lint-only -Wall $(SRC)
+
+synth:
+	yosys -p "read_verilog uart_tx.v; hierarchy -top uart_tx; proc; opt; stat" \
+	      | tee build/synth.log
+
+clean:
+	rm -rf build wave.vcd
+```
+
+> **Note —** A `Makefile` needs a literal tab at the start of every recipe line. This book renders tab characters as four spaces, so retype one tab when you paste these lines into a real `Makefile`.
+
+Three habits make this worth the ten lines: the simulator binary is a *target* (so it rebuilds only when a source changes), the run log is kept in `build/`, and `lint` and `synth` are separate goals you can run in CI without a waveform viewer.
+
+## J.5 Reading a compile error
+
+Compilers report the position where parsing *failed*, which is usually one token after the real mistake. Read the message, then look at the line *before* the caret.
+
+| Message (abridged) | Real cause | Fix |
+|---|---|---|
+| `syntax error` near `endmodule` | Missing `end`, `;`, or `endcase` earlier in the file | Balance `begin`/`end` and `case`/`endcase`; check the previous statement |
+| `Unknown module type: uart_tx` | The file was not on the command line, or the name is misspelled | Add the file; check `module` name against the instantiation |
+| `port "d" is not a port of uart_tx` | Named connection does not exist on the child | Compare the child's port list, including spelling and case |
+| `cannot open include file` | `` `include `` path is relative to the wrong directory | Add `-I`; prefer paths relative to the project root |
+| `warning: implicit definition of wire 'dat'` | A typo created a new 1-bit net | Fix the name; add `` `default_nettype none `` so this becomes an error |
+| `warning: Port 1 (a) of mux2 expects 8 bits, got 4` | Width mismatch at the port | Widen with zero/sign extension explicitly |
+| `sorry: constant selects in always @* are not supported` | Tool limitation on an unusual construct | Restructure, or use the construct outside the block |
+| `ERROR: ...: Program not found` from `vvp` | Ran `vvp` on a file that is not an Icarus output | Recompile with `-o`; check you are not running the `.v` file |
+
+## J.6 Lint before you simulate
+
+A simulator only exercises the paths your testbench reaches. A linter reads every line.
+
+```bash "Static checks with Verilator (bash)"
+verilator --lint-only -Wall -I. uart_tx.v top.v
+```
+
+What it catches that simulation may not: undriven and unused signals, width truncation, implicit nets, incomplete sensitivity in older styles, combinational loops, and multiple drivers on one variable. Treat a clean lint run as a precondition for simulation, not a substitute for it — a linter proves nothing about behaviour.
+
+## J.7 Synthesis without a board
+
+Yosys elaborates and maps to gates, and its warnings are the ones that correspond to real hardware mistakes:
+
+```bash "Elaborate, check for latches and count the cells (bash)"
+yosys -p "read_verilog uart_tx.v; hierarchy -top uart_tx; proc; opt; stat"
+```
+
+| Warning | What it means | What to do |
+|---|---|---|
+| `Latch inferred for signal 'y'` | A combinational block does not assign `y` on every path | Add a default assignment or the missing `else` (Chapter 15) |
+| `Multiple conflicting drivers for signal` | Two processes or assigns drive one net | Give the signal exactly one driver |
+| `Wire ... is used but has no driver` | An input was never connected | Fix the instantiation |
+| `Removing unused ...` | Dead logic | Either a real bug or a stale signal |
+| `Found and reported N problems` | Summary count | Read the first one; later ones are often consequences |
+
+The `stat` output is the useful part: it reports the number of cells by type, so "I wrote a shift register, why are there 400 cells?" and "I wrote a memory, why are there 0 memories?" become answerable in seconds.
+
+## J.8 A CI smoke test
+
+A single script that fails the build when behaviour regresses. Note that it checks the simulation *reported* success as well as the exit status:
+
+```bash "Regression script with a real exit status (ci/run.sh)"
+#!/usr/bin/env bash
+set -euo pipefail
+
+iverilog -g2005 -Wall -s tb_uart -o build/sim uart_tx.v tb_uart.v
+vvp build/sim | tee build/run.log
+
+grep -q "^FAIL" build/run.log && { echo "failures reported"; exit 1; }
+grep -q "^PASS" build/run.log || { echo "no PASS line: test did not finish"; exit 1; }
+```
+
+For the testbench to contribute a meaningful exit status on its own, end a failing run with `$fatal` rather than `$finish`: `$fatal(1, "FAIL: %0d errors", errors)` terminates with a non-zero status in Icarus, while `$finish` returns 0 however many checks failed.
+
+> **Tip —** Put the watchdog in from the first testbench: `initial begin #1_000_000; $display("TIMEOUT"); $fatal(1); end`. A hung simulation looks exactly like a slow one, and a deadlocked design is a common failure mode in FIFO and handshake logic.
+
+## J.9 Waveform hygiene
+
+- Name signals so the waveform is readable: `state`, `next_state`, `wr_ptr`, not `s`, `s2`, `p`.
+- Put related signals in one group and use the same colour scheme across runs; a picture you have to re-learn each time is a picture you stop using.
+- Record the *specification* you are checking next to the cursor, not just the value.
+- Dump only until the failure point: `$dumpoff` after the divergence keeps the file small.
+- Keep the run script and the seed in the same directory as the log, so a colleague can reproduce a failure from one folder.
+
+# Appendix K. Self-Test: 46 Questions with Answers
+
+Work through these without scrolling. They are the questions that reliably separate "has read a Verilog book" from "can write RTL that works". Answers are deliberately short.
+
+## K.1 Values, literals and types
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | `4'b1101` as unsigned and as signed? | 13 and -3. The bits do not decide; the declaration does |
+| 2 | Range of an 8-bit unsigned and 8-bit signed vector? | 0..255 and -128..127 |
+| 3 | Width and signedness of `integer`? | At least 32 bits, signed, four-state |
+| 4 | How is `z` produced? | By an undriven net or a disabled tri-state driver (`1'bz`); it is not a value hardware stores |
+| 5 | `wire` versus `reg`? | Net resolved from its drivers versus procedural variable that holds its last assigned value |
+| 6 | How many bits in `reg [7:0] m [0:3]`? | 32 — four words of eight bits |
+| 7 | Is `mem[2][0]` legal in Verilog-2001? | Yes: bit-select of an array element (multi-dimensional arrays under a packed type) |
+| 8 | What is `-8'd1`? | `8'hFF`, i.e. 255: the literal is unsigned, then negated |
+| 9 | Width of `{a, b}` when `a` is 4 bits and `b` is 6? | 10 bits, unsigned, self-determined |
+| 10 | `$clog2(16)`, `$clog2(17)`? | 4 and 5 |
+| 11 | Why does `$clog2(DEPTH)` fail as a FIFO count width for depth 8? | The count must reach 8; `$clog2(8)` is 3 bits, which holds 0..7 |
+
+## K.2 Operators and widths
+
+| # | Question | Answer |
+|---|---|---|
+| 12 | `4'b1010 & 4'b0110`, then `&&`? | `4'b0010`, then `1'b1` (both operands non-zero) |
+| 13 | `^4'b1011`? | `1'b1` — reduction XOR over three ones gives odd parity |
+| 14 | `(a + b) >> 1` with 8-bit `a=200, b=100`? | 22: the add wraps to `0010_1100` before the shift. Widen first |
+| 15 | Width of a 4-bit times an 8-bit product? | 12 bits — products are the sum of operand widths |
+| 16 | `a & b == c` parses as? | `a & (b == c)`; relational binds tighter than bitwise AND |
+| 17 | `a >>> 1` when `a` is `8'h80` unsigned, then signed? | Unsigned: `0100_0000`. Signed: `1100_0000` (-64) — sign extension only for signed left operands |
+| 18 | Compact signed-overflow test for N bits? | `~(a[N-1]^b[N-1]) & (a[N-1]^sum[N-1])` — same sign in, opposite sign out |
+| 19 | Compare `signed -1` with `unsigned 8'hFF`? | A mixed expression is unsigned, so -1 is seen as 255; extend both to 9-bit signed first |
+| 20 | What does `$signed(x * y)` compute? | The product at the operands' own width (`$signed` argument is self-determined), then a cast — usually not what you meant |
+| 21 | Result of `x ? 2'b10 : 2'b01` when `x` is unknown? | `2'bxx`: the conditional merges arms bit by bit; `if` would have taken `else` |
+
+## K.3 Procedural blocks and timing
+
+| # | Question | Answer |
+|---|---|---|
+| 22 | `a=0; b=1; a<=b; b<=a;` — final values? | `a=1, b=0`. Both right-hand sides are sampled before either update |
+| 23 | The same with blocking `=`? | `a=1, then b=1`: `b` sees the new `a` |
+| 24 | Two non-blocking assignments to one variable in one block? | The last executed wins; that is a deliberate priority, not a race |
+| 25 | Missing `else` in a clocked block: latch? | No — it is a hold, i.e. a clock enable |
+| 26 | Missing assignment in a combinational block? | Yes — the output must remember its old value: a latch |
+| 27 | Does a complete sensitivity list prevent latches? | No. Sensitivity and completeness are different bugs |
+| 28 | Does `#0` fix a race? | No. It moves to the inactive region; ordering between processes is still not guaranteed |
+| 29 | Which transitions count as `posedge`? | `0->1`, `0->x`, `0->z`, `x->1`, `z->1`. `1->x` does not |
+| 30 | Why does `$display` show the old value after `<=`? | The update is scheduled for the NBA region, after the active region the display runs in |
+| 31 | `$display` versus `$strobe`? | Strobe runs at the end of the time step, so it sees settled post-NBA values |
+| 32 | `#5 q = d` versus `q = #5 d`? | The first delays evaluation too; the second captures `d` now and updates 5 units later |
+| 33 | What can `always @*` miss? | Signals read only inside a called function (tool-dependent), and memories; pass dependencies as arguments |
+| 34 | Is `fork/join` synthesizable? | No — testbench concurrency only |
+| 35 | Is `initial` synthesizable? | Only as FPGA power-up initialisation in some flows; not portable to ASIC |
+
+## K.4 Design
+
+| # | Question | Answer |
+|---|---|---|
+| 36 | How many flip-flops in `reg [7:0] q; always @(posedge clk) q <= d;`? | Eight |
+| 37 | Moore versus Mealy? | Moore outputs depend on state only (glitch-free, later); Mealy outputs also depend on inputs (faster, input glitches show through) |
+| 38 | One-hot encoding of an 8-state FSM: how many flops? | Eight, plus possibly a legal-state check |
+| 39 | Three-stage shift register fed a single 1 after reset: successive states? | `100, 010, 001, 000` — each stage reads the *old* value of the previous one |
+| 40 | Read-during-write behaviour of `mem[addr] <= din; dout <= mem[addr];`? | Old data: both right-hand sides are evaluated before any update |
+| 41 | Why does a bulk reset of a memory array hurt? | RAM macros have no clear port, so resetting every location forces registers instead of block RAM |
+| 42 | Depth-8 FIFO: pointer bits and count bits? | 4 pointer bits (one lap bit beyond `$clog2(8)`), and 4 count bits to represent 0..8 |
+| 43 | In an asynchronous FIFO, what crosses the clock boundary? | The Gray-coded pointers (and the flags derived from them) — never the data through synchronisers |
+| 44 | Two-flop synchroniser: which clock, which flop is usable? | Destination clock; only the second stage is used by functional logic |
+| 45 | Can a multi-bit bus be synchronised by one two-flop synchroniser per bit? | No — bits settle on different edges, so the receiver can see a mixture of old and new words |
+| 46 | Simulation passes. Is timing closed? | No. Simulation ignores physical delay; only STA against complete constraints answers that |
+
+> **How to use this list —** The questions you answered *confidently and wrongly* are the ones worth re-reading a chapter for. A score below about 40 is not a problem; leaving question 22, 29 or 45 shaky is, because each of them causes silicon that fails in ways a waveform never shows.

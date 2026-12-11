@@ -4,8 +4,9 @@ A single, detailed reference note on Verilog: the language rules, the modeling
 styles, the design patterns, and the verification and synthesis practice around
 them. Written to be read end to end once and then kept open next to a compiler.
 
-**Deliverable:** [`Verilog-Complete-Notes.pdf`](Verilog-Complete-Notes.pdf) — 143 pages,
-34 chapters, 9 appendices, ~155 worked code examples and ~74 tables.
+**Deliverable:** [`Verilog-Complete-Notes.pdf`](Verilog-Complete-Notes.pdf) — 154 pages,
+34 chapters, 11 appendices, ~170 worked code examples and ~80 tables, plus a
+46-question self-test and a command-line toolchain appendix.
 
 ## What is inside
 
@@ -16,7 +17,19 @@ them. Written to be read end to end once and then kept open next to a compiler.
 | III — Design patterns | 15–21 | Combinational blocks, registers/counters/LFSRs, memories, FSMs, FIFOs and handshakes, clocks/resets/CDC, tri-state I/O |
 | IV — Verification | 22–26 | Testbench architecture, stimulus and self-checking, system tasks and file I/O, debugging, coverage and formal |
 | V — Practice | 27–34 | Synthesizable subset, synthesis mapping, timing/STA/constraints, coding guidelines and lint, FPGA vs ASIC, Verilog ↔ SystemVerilog ↔ VHDL, a complete UART walkthrough, interview essentials |
-| Appendices | A–I | Keywords, operator precedence, system tasks, directives, synthesis cheat sheet, error catalogue, glossary, references, lab exercises with solutions |
+| Appendices | A–K | Keywords, operator precedence, system tasks, directives, synthesis cheat sheet, error catalogue, glossary, references, lab exercises with solutions, **the toolchain (iverilog/vvp/Verilator/Yosys, make + CI)**, **a 46-question self-test with answers** |
+
+## Recent additions
+
+- §6.9 X through `if` versus `?:` (why `x != expected` never fails a check).
+- §6.10 signed overflow detection and sign-safe comparison of mixed operands.
+- §12.1 exactly which transitions count as `posedge`, and why `#0` is not a
+  race fix.
+- §19.2 FIFO contracts: count width for depth-8, full-plus-read policy, a
+  count-based occupancy implementation.
+- Appendix J: compile/simulate/lint/synthesise commands, a `Makefile`, an
+  error-message triage table and a CI smoke test.
+- Appendix K: 46 questions with short answers, grouped by topic.
 
 ## Reading it
 

@@ -872,6 +872,36 @@ endmodule
 
 The extra pointer bit is the standard trick: with AW+1 bits, "equal" means empty and "equal except the top bit" means full. `count` falls out of the pointer difference for free.
 
+Two contracts are worth writing down before you code a FIFO, because every downstream block depends on them:
+
+| Contract | Question to answer in the specification | Common answers |
+|---|---|---|
+| **Full plus simultaneous read** | A read occurs on the same edge that the FIFO is full — may the producer write on that edge? | *No write* (simplest, costs a bubble) or *write accepted*, which requires the write-enable to be `wr_en && (!full \|\| rd_en)` |
+| **Read data latency** | When does `dout` become valid after `rd_en`? | Registered output: one cycle later (shown above); first-word-fall-through: same cycle |
+| **Empty plus write** | May a write on an empty FIFO make data visible immediately? | Usually no — `empty` deasserts on the following edge |
+
+A count-based FIFO is the other common implementation, and it has a sizing trap: the counter must represent every occupancy from 0 through DEPTH, so a depth-8 FIFO needs **four** bits, not three. `$clog2(DEPTH)` is enough for the *pointer*, not for the *count*; use `$clog2(DEPTH + 1)`, or simply `$clog2(DEPTH) + 1`.
+
+```verilog "Count-based occupancy with an explicit full-plus-read policy (fifo_count.v)"
+localparam integer AW = $clog2(DEPTH);          // pointer width
+reg [AW:0] count;                               // occupancy: 0..DEPTH
+
+wire full  = (count == DEPTH);
+wire empty = (count == 0);
+wire do_wr = wr_en && (!full || rd_en);         // full-plus-read: read frees a slot
+wire do_rd = rd_en && !empty;
+
+always @(posedge clk or negedge rst_n)
+    if (!rst_n) count <= 0;
+    else case ({do_wr, do_rd})
+        2'b10:   count <= count + 1'b1;
+        2'b01:   count <= count - 1'b1;
+        default: count <= count;                // both or neither: unchanged
+    endcase
+```
+
+Both pointers still advance on a simultaneous read/write; only the *count* stays put. Test the pairs (full, rd), (empty, wr) and (full, rd, wr) explicitly — they are where FIFOs lose or duplicate a word, and neither shows up in a random test until the queue happens to be at its boundary.
+
 ## 19.3 Asynchronous FIFO
 
 An asynchronous FIFO passes data through a dual-port RAM while only the *pointers* cross the clock boundary, Graycoded and synchronised through two flops.

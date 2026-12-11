@@ -72,4 +72,4 @@ Five lines of behaviour: a clock, an asynchronous reset that wins over everythin
 
 ## Reference apparatus
 
-The appendices are built to be used mid-task, not read: reserved keywords, operator precedence, a system-task reference, compiler directives, a synthesis pattern cheat sheet, a table of common errors with their fixes, a glossary, and a set of lab exercises with worked solutions. Appendix H lists the primary sources and the papers worth reading in full.
+The appendices are built to be used mid-task, not read: reserved keywords, operator precedence, a system-task reference, compiler directives, a synthesis pattern cheat sheet, a table of common errors with their fixes, a glossary, and a set of lab exercises with worked solutions. Appendix J is the working setup — the exact commands that compile, simulate, lint and synthesise the examples — and Appendix K is a 46-question self-test with short answers, for the week before an interview or an exam. Appendix H lists the primary sources and the papers worth reading in full.

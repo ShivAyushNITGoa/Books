@@ -45,11 +45,12 @@ from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import (
     BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, PageBreak,
     Table, TableStyle, Flowable, KeepTogether, NextPageTemplate, HRFlowable,
+    FrameBreak,
 )
 from reportlab.platypus.tableofcontents import TableOfContents
 
-STATS = [("35", "CHAPTERS"), ("170+", "WORKED EXAMPLES"),
-         ("60", "TABLES"), ("9", "APPENDICES")]
+STATS = [("34", "CHAPTERS"), ("170+", "WORKED EXAMPLES"),
+         ("80", "TABLES"), ("11", "APPENDICES")]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
@@ -907,6 +908,14 @@ class MarkdownRenderer:
         cells.append("".join(buf).strip())
         return cells
 
+    @staticmethod
+    def _gap(h, keep=False):
+        """A vertical gap that can be glued to the following flowable."""
+        sp = Spacer(1, h)
+        if keep:
+            sp.keepWithNext = 1
+        return sp
+
     def _make_table(self, header, rows):
         ncols = len(header)
         body_rows = []
@@ -916,20 +925,27 @@ class MarkdownRenderer:
 
         # column widths: minimum = widest single word, desired = widest cell,
         # then water-fill the remaining space in proportion to the shortfall.
-        def cell_width(txt):
+        def cell_width(txt, bold=False):
             plain = re.sub(r"[`*]", "", txt)
-            return pdfmetrics.stringWidth(plain, "Body", 8.0)
+            return pdfmetrics.stringWidth(plain,
+                                          "Body-Bold" if bold else "Body",
+                                          7.9 if bold else 8.0)
+
+        def words(txt):
+            return re.split(r"[\s/]+", re.sub(r"[`*]", "", txt)) or [""]
 
         mins, desired = [], []
         for i in range(ncols):
-            cells = [header[i]] + [r[i] for r in body_rows]
-            longest_word = 0.0
-            longest_cell = 0.0
-            for c in cells:
+            # header cells are set bold and can be wider than body text, so
+            # measure the two separately or a header word wraps mid-word
+            longest_word = max(cell_width(w, bold=True) for w in words(header[i]))
+            longest_cell = cell_width(header[i], bold=True)
+            for r in body_rows:
+                c = r[i]
                 longest_cell = max(longest_cell, cell_width(c))
-                for word in re.split(r"[\s/]+", re.sub(r"[`*]", "", c)):
+                for word in words(c):
                     longest_word = max(longest_word, cell_width(word))
-            mins.append(longest_word + 14)
+            mins.append(longest_word + 15)
             desired.append(min(longest_cell + 14, self.width * 0.62))
 
         pad = 2.0
@@ -1065,7 +1081,7 @@ class MarkdownRenderer:
                     buf.append(lines[i].rstrip())
                     i += 1
                 i += 1
-                code = "\n".join(buf)
+                code = "\n".join(buf).replace("\t", "    ")
                 highlight_lines = highlight(code, lang)
                 block = CodeBlock(
                     highlight_lines, caption=caption, lang=lang,
@@ -1253,6 +1269,38 @@ class MarkdownRenderer:
 # --------------------------------------------------------------------------
 
 class Doc(BaseDocTemplate):
+    # ---- orphan-heading control -------------------------------------------
+    # reportlab glues [heading, next] with a KeepTogether, which pushes a whole
+    # table or code block to the next page and leaves a big gap. Better rule:
+    # if a heading is about to land where neither a table header row nor the
+    # first lines of a code block can follow it, break the frame first.
+
+    def handle_keepWithNext(self, flowables):
+        if not flowables:
+            return
+        head = flowables[0]
+        if not getattr(head, "getKeepWithNext", lambda: 0)():
+            return
+        target = None
+        for f in flowables[1:4]:
+            if isinstance(f, Spacer):
+                continue
+            target = f
+            break
+        if isinstance(target, (Table, CodeBlock, Waveform, BlockChain)):
+            avail = self.frame._y - self.frame._y1
+            try:
+                _, hh = head.wrap(self.frame._aW, avail)
+            except Exception:
+                hh = 18.0
+            # a table needs a header row plus one body row; a code block can
+            # split per line, so it needs less room to look intentional
+            need = 46.0 if isinstance(target, Table) else 30.0
+            if avail < hh + need:
+                flowables.insert(0, FrameBreak())
+            return
+        BaseDocTemplate.handle_keepWithNext(self, flowables)
+
     def __init__(self, filename, **kw):
         super().__init__(filename, **kw)
         self.styles = make_styles()

@@ -24,6 +24,22 @@ end
 
 The key distinction: an event control **as the sensitivity list of an `always` block** is synthesizable (it defines the clock); the same construct **in the middle of a procedural block** is not, because hardware cannot pause half-way through.
 
+### What counts as an edge
+
+`posedge` is not the same test as `0` followed by `1`. The standard defines a positive edge as any of these transitions:
+
+| Transition | Counts as `posedge`? | Why it matters |
+|---|---|---|
+| `0 -> 1` | Yes | The obvious case |
+| `0 -> x` | Yes | An uninitialised or contended signal still triggers |
+| `x -> 1` | Yes | Resolution from unknown to known triggers |
+| `1 -> x` | No | Not a positive edge (it is a `negedge`-style fall in the four-state sense) |
+| `1 -> 0` | No | That is `negedge` |
+
+So a flop can be clocked by a signal that never actually reaches a clean 1, and an `always @(posedge clk)` block can run once more than the clean waveform suggests. This is one reason to start simulation with a defined clock and an explicit reset rather than relying on power-up unknowns.
+
+> **Gotcha —** `#0` is not a universal race fix. It moves a statement into the inactive region, which changes *when* it runs relative to other active events but does not make two orders deterministic in general and does not advance simulation time. If a testbench needs a value from the DUT after non-blocking updates, sample after a real delay or at the opposite edge; if the DUT itself races, fix the DUT.
+
 ## 12.2 Inter-assignment versus intra-assignment delay
 
 ```verilog "Two placements of the same delay, two different meanings (delay_place.v)"
