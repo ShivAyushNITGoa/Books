@@ -1,0 +1,955 @@
+{
+  "cold-open": [
+    {
+      "chapter": "cold-open",
+      "anchor": "Imagine holding an entire technological universe",
+      "poi": "phone",
+      "move": "push",
+      "label": "A universe in your hand"
+    },
+    {
+      "chapter": "cold-open",
+      "anchor": "This little rectangle can recognize your face",
+      "poi": "phone",
+      "move": "orbit",
+      "label": "One device, many senses"
+    },
+    {
+      "chapter": "cold-open",
+      "anchor": "Inside are billions of microscopic switches",
+      "poi": "phone",
+      "move": "pull",
+      "label": "Inside the glass"
+    },
+    {
+      "chapter": "cold-open",
+      "anchor": "So today, we're going to do something slightly unusual",
+      "poi": "phone",
+      "move": "push",
+      "label": "A different kind of teardown"
+    }
+  ],
+  "teardown": [
+    {
+      "chapter": "teardown",
+      "anchor": "Let's start with the most obvious question",
+      "poi": "workbench",
+      "move": "hold",
+      "label": "The workbench"
+    },
+    {
+      "chapter": "teardown",
+      "anchor": "First, the screen comes off",
+      "poi": "screen",
+      "move": "pull",
+      "label": "The display"
+    },
+    {
+      "chapter": "teardown",
+      "anchor": "Then the battery",
+      "poi": "battery",
+      "move": "track",
+      "label": "The battery"
+    },
+    {
+      "chapter": "teardown",
+      "anchor": "Then the cameras, speakers",
+      "poi": "cameras",
+      "move": "orbit",
+      "label": "A small orchestra"
+    },
+    {
+      "chapter": "teardown",
+      "anchor": "And right in the middle sits",
+      "poi": "motherboard",
+      "move": "push",
+      "label": "The motherboard"
+    },
+    {
+      "chapter": "teardown",
+      "anchor": "Think of it as the city's central infrastructure",
+      "poi": "motherboard",
+      "move": "orbit",
+      "label": "A city of traces"
+    },
+    {
+      "chapter": "teardown",
+      "anchor": "The processor, memory, storage",
+      "poi": "board",
+      "move": "track",
+      "label": "The electronic highway"
+    },
+    {
+      "chapter": "teardown",
+      "anchor": "But before we explore the brain",
+      "poi": "battery",
+      "move": "pull",
+      "label": "Energy first"
+    }
+  ],
+  "battery": [
+    {
+      "chapter": "battery",
+      "anchor": "Where does all its energy come from",
+      "poi": "cell",
+      "move": "reveal",
+      "label": "The battery"
+    },
+    {
+      "chapter": "battery",
+      "anchor": "Inside, there are carefully arranged layers",
+      "poi": "layers",
+      "move": "macro",
+      "label": "Electrodes and separator"
+    },
+    {
+      "chapter": "battery",
+      "anchor": "When the battery powers your phone",
+      "poi": "ions",
+      "move": "track",
+      "label": "Lithium ions"
+    },
+    {
+      "chapter": "battery",
+      "anchor": "At the same time, electrons travel",
+      "poi": "circuit",
+      "move": "orbit",
+      "label": "The external circuit"
+    },
+    {
+      "chapter": "battery",
+      "anchor": "And when you plug in your charger",
+      "poi": "charger",
+      "move": "push",
+      "label": "Charging"
+    },
+    {
+      "chapter": "battery",
+      "anchor": "Although, if you've ever watched",
+      "poi": "cell",
+      "move": "orbit",
+      "label": "The percentage drop"
+    },
+    {
+      "chapter": "battery",
+      "anchor": "The battery doesn't simply send power",
+      "poi": "pmic",
+      "move": "reveal",
+      "label": "Power management"
+    },
+    {
+      "chapter": "battery",
+      "anchor": "Because the processor needs a different",
+      "poi": "rails",
+      "move": "track",
+      "label": "Separate supplies"
+    }
+  ],
+  "brain": [
+    {
+      "chapter": "brain",
+      "anchor": "And speaking of the processor",
+      "poi": "soc",
+      "move": "reveal",
+      "label": "The System on a Chip"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "At the heart of your smartphone",
+      "poi": "soc",
+      "move": "push",
+      "label": "One package, many systems"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "There's the CPU",
+      "poi": "cpu",
+      "move": "push",
+      "label": "CPU"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "The GPU",
+      "poi": "gpu",
+      "move": "track",
+      "label": "GPU"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "And increasingly, a dedicated neural processing unit",
+      "poi": "npu",
+      "move": "push",
+      "label": "Neural processing"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "There are also controllers",
+      "poi": "io",
+      "move": "orbit",
+      "label": "Specialized circuits"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "But how does a tiny piece of silicon actually think",
+      "poi": "transistor",
+      "move": "macro",
+      "label": "From silicon to switch"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "It processes electrical signals",
+      "poi": "channel",
+      "move": "track",
+      "label": "Billions of transistors"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "A transistor acts like a controllable electronic switch",
+      "poi": "gate",
+      "move": "orbit",
+      "label": "The gate"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "It can help represent two basic states",
+      "poi": "switch",
+      "move": "push",
+      "label": "On and off"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "These states form the foundation of binary computing",
+      "poi": "binary",
+      "move": "track",
+      "label": "Zeros and ones"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "Combine enough transistors",
+      "poi": "gates",
+      "move": "pull",
+      "label": "Logic gates"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "Billions of these tiny switches",
+      "poi": "array",
+      "move": "crane",
+      "label": "A city of switches"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "Modern chips can contain billions",
+      "poi": "die",
+      "move": "push",
+      "label": "A postage stamp"
+    },
+    {
+      "chapter": "brain",
+      "anchor": "So the next time someone says",
+      "poi": "die",
+      "move": "orbit",
+      "label": "Engineering at a scale you can't see"
+    }
+  ],
+  "camera": [
+    {
+      "chapter": "camera",
+      "anchor": "But a brain is not much use",
+      "poi": "module",
+      "move": "reveal",
+      "label": "The camera module"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "Your smartphone camera",
+      "poi": "module",
+      "move": "orbit",
+      "label": "Optics, electronics, software"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "Light enters through a tiny lens system",
+      "poi": "lens",
+      "move": "push",
+      "label": "The lens stack"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "The lenses bend and focus",
+      "poi": "lens",
+      "move": "track",
+      "label": "Focusing light"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "The sensor contains millions",
+      "poi": "sensor",
+      "move": "macro",
+      "label": "The image sensor"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "But wait",
+      "poi": "cfa",
+      "move": "hold",
+      "label": "Colour, pixel by pixel"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "Many smartphone cameras use a colour filter array",
+      "poi": "cfa",
+      "move": "push",
+      "label": "The colour filter array"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "And modern phones take things even further",
+      "poi": "exposures",
+      "move": "reveal",
+      "label": "Computational photography"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "That beautiful night photograph",
+      "poi": "night",
+      "move": "push",
+      "label": "A calculated collaboration"
+    },
+    {
+      "chapter": "camera",
+      "anchor": "Your camera isn't just taking pictures",
+      "poi": "module",
+      "move": "orbit",
+      "label": "Mathematics at speed"
+    }
+  ],
+  "display": [
+    {
+      "chapter": "display",
+      "anchor": "Now let's look at the part",
+      "poi": "screen",
+      "move": "reveal",
+      "label": "The screen"
+    },
+    {
+      "chapter": "display",
+      "anchor": "Your smartphone display",
+      "poi": "pixels",
+      "move": "macro",
+      "label": "A grid of pixels"
+    },
+    {
+      "chapter": "display",
+      "anchor": "Zoom in far enough",
+      "poi": "subpixels",
+      "move": "push",
+      "label": "Red, green, blue"
+    },
+    {
+      "chapter": "display",
+      "anchor": "By adjusting the intensity",
+      "poi": "subpixels",
+      "move": "track",
+      "label": "A spectrum of shades"
+    },
+    {
+      "chapter": "display",
+      "anchor": "But different display technologies",
+      "poi": "split",
+      "move": "reveal",
+      "label": "Two ways to make light"
+    },
+    {
+      "chapter": "display",
+      "anchor": "An LCD uses",
+      "poi": "lcd",
+      "move": "push",
+      "label": "LCD"
+    },
+    {
+      "chapter": "display",
+      "anchor": "An OLED display",
+      "poi": "oled",
+      "move": "track",
+      "label": "OLED"
+    },
+    {
+      "chapter": "display",
+      "anchor": "That means individual OLED pixels",
+      "poi": "black",
+      "move": "push",
+      "label": "Perfect black"
+    },
+    {
+      "chapter": "display",
+      "anchor": "But the screen isn't just about colours",
+      "poi": "refresh",
+      "move": "reveal",
+      "label": "Refresh"
+    },
+    {
+      "chapter": "display",
+      "anchor": "A display with a refresh rate",
+      "poi": "refresh",
+      "move": "push",
+      "label": "Sixty times a second"
+    },
+    {
+      "chapter": "display",
+      "anchor": "So while you're casually scrolling",
+      "poi": "scroll",
+      "move": "orbit",
+      "label": "Millions of pixels in motion"
+    }
+  ],
+  "radio": [
+    {
+      "chapter": "radio",
+      "anchor": "But your phone doesn't only communicate",
+      "poi": "phone",
+      "move": "reveal",
+      "label": "More than a screen"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "It also communicates with the entire world",
+      "poi": "tower",
+      "move": "crane",
+      "label": "The tower"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "And it does that using something you cannot see",
+      "poi": "waves",
+      "move": "push",
+      "label": "Radio waves"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "Hidden inside the phone are antennas",
+      "poi": "antenna",
+      "move": "macro",
+      "label": "Antennas"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "When you send a message",
+      "poi": "packet",
+      "move": "track",
+      "label": "Digital to radio"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "A nearby cellular tower",
+      "poi": "tower",
+      "move": "push",
+      "label": "The mobile network"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "And Wi-Fi works on a similar principle",
+      "poi": "router",
+      "move": "track",
+      "label": "Wi-Fi"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "Bluetooth handles shorter-range",
+      "poi": "earbuds",
+      "move": "push",
+      "label": "Bluetooth"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "And GPS?",
+      "poi": "satellites",
+      "move": "crane",
+      "label": "GPS"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "By comparing the arrival times",
+      "poi": "globe",
+      "move": "orbit",
+      "label": "Timing and position"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "Your phone does the calculations itself",
+      "poi": "clock",
+      "move": "push",
+      "label": "The calculation"
+    },
+    {
+      "chapter": "radio",
+      "anchor": "Especially considering",
+      "poi": "clock",
+      "move": "macro",
+      "label": "Precise timing"
+    }
+  ],
+  "sensors": [
+    {
+      "chapter": "sensors",
+      "anchor": "And while all this communication",
+      "poi": "phone",
+      "move": "reveal",
+      "label": "Sensing the world"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "Let's meet its hidden senses",
+      "poi": "senses",
+      "move": "orbit",
+      "label": "A suite of sensors"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "Ever wondered how your screen turns off",
+      "poi": "proximity",
+      "move": "push",
+      "label": "Proximity"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "It detects when something is very close",
+      "poi": "proximity",
+      "move": "macro",
+      "label": "A small distance"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "What about when you rotate",
+      "poi": "motion",
+      "move": "orbit",
+      "label": "Motion sensors"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "An accelerometer measures",
+      "poi": "accel",
+      "move": "macro",
+      "label": "Accelerometer"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "A gyroscope measures",
+      "poi": "gyro",
+      "move": "track",
+      "label": "Gyroscope"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "Together, they help",
+      "poi": "axes",
+      "move": "orbit",
+      "label": "Orientation"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "Your phone may also contain ambient light sensors",
+      "poi": "light",
+      "move": "reveal",
+      "label": "Ambient light"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "microphones",
+      "poi": "mic",
+      "move": "push",
+      "label": "Microphones"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "fingerprint sensors",
+      "poi": "fingerprint",
+      "move": "macro",
+      "label": "Fingerprint"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "Some devices use specialized facial recognition",
+      "poi": "face",
+      "move": "orbit",
+      "label": "Face"
+    },
+    {
+      "chapter": "sensors",
+      "anchor": "So your smartphone isn't just a computer",
+      "poi": "phone",
+      "move": "pull",
+      "label": "A collection of senses"
+    }
+  ],
+  "fab": [
+    {
+      "chapter": "fab",
+      "anchor": "Now, we've explored",
+      "poi": "wafer",
+      "move": "reveal",
+      "label": "The wafer"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "How do manufacturers",
+      "poi": "machine",
+      "move": "crane",
+      "label": "The cleanroom"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "The most important structures",
+      "poi": "wafer",
+      "move": "macro",
+      "label": "Nanometre scale"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "Let's travel into the world",
+      "poi": "litho",
+      "move": "orbit",
+      "label": "Photolithography"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "It begins with silicon",
+      "poi": "ingot",
+      "move": "push",
+      "label": "Silicon"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "Manufacturers produce",
+      "poi": "wafer",
+      "move": "track",
+      "label": "The wafer"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "Inside advanced fabrication plants",
+      "poi": "litho",
+      "move": "push",
+      "label": "Printing a blueprint"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "Think of it as printing",
+      "poi": "mask",
+      "move": "macro",
+      "label": "The reticle"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "A light-sensitive material",
+      "poi": "resist",
+      "move": "track",
+      "label": "Photoresist"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "Carefully controlled light",
+      "poi": "exposure",
+      "move": "push",
+      "label": "Exposure"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "The exposed material is then developed",
+      "poi": "etch",
+      "move": "orbit",
+      "label": "Etch and deposit"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "Layer after layer",
+      "poi": "layers",
+      "move": "crane",
+      "label": "Layer by layer"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "Some advanced manufacturing processes use extreme ultraviolet light",
+      "poi": "euv",
+      "move": "push",
+      "label": "EUV"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "The machines involved are enormous",
+      "poi": "machine",
+      "move": "pull",
+      "label": "A room-sized machine"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "Which is a funny contrast",
+      "poi": "contrast",
+      "move": "orbit",
+      "label": "A tiny chip"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "After fabrication",
+      "poi": "dicing",
+      "move": "reveal",
+      "label": "Separating the dies"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "The usable dies are packaged",
+      "poi": "package",
+      "move": "push",
+      "label": "Packaging"
+    },
+    {
+      "chapter": "fab",
+      "anchor": "And eventually",
+      "poi": "phone",
+      "move": "pull",
+      "label": "Into your phone"
+    }
+  ],
+  "tap": [
+    {
+      "chapter": "tap",
+      "anchor": "So let's bring everything together",
+      "poi": "system",
+      "move": "reveal",
+      "label": "A system"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "The battery supplies energy",
+      "poi": "battery",
+      "move": "push",
+      "label": "Power"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "The processor executes",
+      "poi": "soc",
+      "move": "push",
+      "label": "Processing"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "Memory stores",
+      "poi": "memory",
+      "move": "track",
+      "label": "Memory"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "The camera captures light",
+      "poi": "camera",
+      "move": "track",
+      "label": "Imaging"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "The display turns",
+      "poi": "display",
+      "move": "push",
+      "label": "Display"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "The antennas connect",
+      "poi": "antenna",
+      "move": "push",
+      "label": "Connectivity"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "And the sensors",
+      "poi": "sensors",
+      "move": "track",
+      "label": "Sensing"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "All of these systems work together",
+      "poi": "system",
+      "move": "orbit",
+      "label": "Coordination"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "When you tap an icon",
+      "poi": "tap",
+      "move": "push",
+      "label": "A tap"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "Your screen detects the touch",
+      "poi": "touch",
+      "move": "macro",
+      "label": "Touch"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "The system interprets",
+      "poi": "soc",
+      "move": "track",
+      "label": "Interpretation"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "The processor executes",
+      "poi": "soc",
+      "move": "push",
+      "label": "Execution"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "Data is fetched",
+      "poi": "memory",
+      "move": "track",
+      "label": "Data"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "The graphics system updates",
+      "poi": "gpu",
+      "move": "push",
+      "label": "Graphics"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "And light from millions",
+      "poi": "display",
+      "move": "macro",
+      "label": "Light"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "It feels instant",
+      "poi": "tap",
+      "move": "pull",
+      "label": "Instant"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "But underneath that simple tap",
+      "poi": "chain",
+      "move": "orbit",
+      "label": "The hidden chain"
+    },
+    {
+      "chapter": "tap",
+      "anchor": "And that's what makes",
+      "poi": "system",
+      "move": "pull",
+      "label": "Extraordinary"
+    }
+  ],
+  "outro": [
+    {
+      "chapter": "outro",
+      "anchor": "They're not magic",
+      "poi": "phone",
+      "move": "reveal",
+      "label": "Not magic"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "They're something arguably more impressive",
+      "poi": "phone",
+      "move": "orbit",
+      "label": "Engineering"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "They're the result of generations",
+      "poi": "phone",
+      "move": "pull",
+      "label": "Decades of progress"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "So the next time you pick up",
+      "poi": "phone",
+      "move": "push",
+      "label": "Remember"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "A rechargeable chemical power plant",
+      "poi": "battery",
+      "move": "track",
+      "label": "Chemical power"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "A computer with billions",
+      "poi": "soc",
+      "move": "push",
+      "label": "Computing"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "A miniature photography studio",
+      "poi": "camera",
+      "move": "track",
+      "label": "Photography"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "A wireless communication system",
+      "poi": "antenna",
+      "move": "push",
+      "label": "Wireless"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "A collection of electronic senses",
+      "poi": "sensors",
+      "move": "track",
+      "label": "Senses"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "And a microscopic manufacturing achievement",
+      "poi": "wafer",
+      "move": "push",
+      "label": "Manufacturing"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "All inside something",
+      "poi": "phone",
+      "move": "pull",
+      "label": "All inside"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "And perhaps the craziest thing",
+      "poi": "phone",
+      "move": "orbit",
+      "label": "Still improving"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "So the next time your phone freezes",
+      "poi": "phone",
+      "move": "push",
+      "label": "A complicated day"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "Just remember",
+      "poi": "transistor",
+      "move": "macro",
+      "label": "Billions of switches"
+    },
+    {
+      "chapter": "outro",
+      "anchor": "And that's the incredible world",
+      "poi": "phone",
+      "move": "pull",
+      "label": "The hidden world"
+    }
+  ]
+}

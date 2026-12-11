@@ -1,0 +1,80 @@
+[
+  {
+    "id": "vo-01",
+    "chapter": "cold-open",
+    "seconds": 60.175,
+    "chars": 954
+  },
+  {
+    "id": "vo-02",
+    "chapter": "teardown",
+    "seconds": 43.804,
+    "chars": 715
+  },
+  {
+    "id": "vo-03",
+    "chapter": "battery",
+    "seconds": 81.252,
+    "chars": 1368
+  },
+  {
+    "id": "vo-04",
+    "chapter": "brain",
+    "seconds": 87.698,
+    "chars": 1378
+  },
+  {
+    "id": "vo-05",
+    "chapter": "brain",
+    "seconds": 23.533,
+    "chars": 412
+  },
+  {
+    "id": "vo-06",
+    "chapter": "camera",
+    "seconds": 88.171,
+    "chars": 1450
+  },
+  {
+    "id": "vo-07",
+    "chapter": "display",
+    "seconds": 81.909,
+    "chars": 1350
+  },
+  {
+    "id": "vo-08",
+    "chapter": "radio",
+    "seconds": 83.551,
+    "chars": 1401
+  },
+  {
+    "id": "vo-09",
+    "chapter": "sensors",
+    "seconds": 70.831,
+    "chars": 1195
+  },
+  {
+    "id": "vo-10",
+    "chapter": "fab",
+    "seconds": 89.2,
+    "chars": 1443
+  },
+  {
+    "id": "vo-11",
+    "chapter": "fab",
+    "seconds": 64.763,
+    "chars": 1070
+  },
+  {
+    "id": "vo-12",
+    "chapter": "tap",
+    "seconds": 68.276,
+    "chars": 1106
+  },
+  {
+    "id": "vo-13",
+    "chapter": "outro",
+    "seconds": 55.949,
+    "chars": 952
+  }
+]

@@ -1,0 +1,1100 @@
+[
+  {
+    "text": "Imagine holding an entire technological universe in your hand.",
+    "start": 0.06,
+    "end": 4.895,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "Seriously.",
+    "start": 4.895,
+    "end": 6.345,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "This little rectangle can recognize your face, take professional-looking photographs, navigate across the planet, connect you to people thousands of kilometres away, and run games that look almost like real life.",
+    "start": 6.345,
+    "end": 18.24,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "And somehow, it fits inside your pocket.",
+    "start": 18.24,
+    "end": 21.16,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "But here's the strange part.",
+    "start": 21.16,
+    "end": 22.765,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "Everything that makes your smartphone so incredibly smart is hiding behind a piece of glass.",
+    "start": 22.765,
+    "end": 28.025,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "Inside are billions of microscopic switches, powerful processors, tiny cameras, invisible antennas, chemical energy storage, and sensors that can detect movements you probably don't even notice.",
+    "start": 28.025,
+    "end": 39.92,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "It's like carrying a miniature science laboratory everywhere you go.",
+    "start": 39.92,
+    "end": 45.315,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "So today, we're going to do something slightly unusual.",
+    "start": 45.315,
+    "end": 49.08,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "We're going to take your smartphone apart.",
+    "start": 49.08,
+    "end": 51.085,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "Not just remove the back cover and pull out the battery.",
+    "start": 51.085,
+    "end": 54.985,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "We're going deeper.",
+    "start": 54.985,
+    "end": 55.845,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "Much deeper.",
+    "start": 55.845,
+    "end": 57.205,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "Welcome to the hidden world inside your smartphone.",
+    "start": 57.205,
+    "end": 60.115,
+    "chapter": "cold-open"
+  },
+  {
+    "text": "Let's start with the most obvious question.",
+    "start": 70.235,
+    "end": 72.195,
+    "chapter": "teardown"
+  },
+  {
+    "text": "What happens when we actually take one apart?",
+    "start": 72.195,
+    "end": 75.6,
+    "chapter": "teardown"
+  },
+  {
+    "text": "First, the screen comes off.",
+    "start": 75.6,
+    "end": 76.885,
+    "chapter": "teardown"
+  },
+  {
+    "text": "Then the battery.",
+    "start": 76.885,
+    "end": 78.785,
+    "chapter": "teardown"
+  },
+  {
+    "text": "Then the cameras, speakers, vibration motor, antennas, and a whole collection of tiny components that look like they were designed for a robot built by someone with extremely steady hands.",
+    "start": 78.785,
+    "end": 90.735,
+    "chapter": "teardown"
+  },
+  {
+    "text": "And right in the middle sits one of the most important parts of the entire device: the motherboard.",
+    "start": 90.735,
+    "end": 95.475,
+    "chapter": "teardown"
+  },
+  {
+    "text": "Think of it as the city's central infrastructure.",
+    "start": 95.475,
+    "end": 98.985,
+    "chapter": "teardown"
+  },
+  {
+    "text": "It connects everything together.",
+    "start": 98.985,
+    "end": 101.1,
+    "chapter": "teardown"
+  },
+  {
+    "text": "The processor, memory, storage, cameras, sensors, and communication systems all depend on this tiny electronic highway.",
+    "start": 101.1,
+    "end": 108.765,
+    "chapter": "teardown"
+  },
+  {
+    "text": "But before we explore the brain of the phone, we need to answer a more basic question.",
+    "start": 108.765,
+    "end": 113.919,
+    "chapter": "teardown"
+  },
+  {
+    "text": "Where does all its energy come from?",
+    "start": 124.039,
+    "end": 126.484,
+    "chapter": "battery"
+  },
+  {
+    "text": "Meet the battery.",
+    "start": 126.484,
+    "end": 127.364,
+    "chapter": "battery"
+  },
+  {
+    "text": "This isn't just a metal box filled with electricity.",
+    "start": 127.364,
+    "end": 131.549,
+    "chapter": "battery"
+  },
+  {
+    "text": "Most modern smartphones use rechargeable lithium-ion batteries.",
+    "start": 131.549,
+    "end": 135.459,
+    "chapter": "battery"
+  },
+  {
+    "text": "Inside, there are carefully arranged layers containing two electrodes, separated by a thin material that allows certain ions to pass while preventing the electrodes from touching directly.",
+    "start": 135.459,
+    "end": 146.194,
+    "chapter": "battery"
+  },
+  {
+    "text": "When the battery powers your phone, lithium ions move from one side to the other through the electrolyte.",
+    "start": 146.194,
+    "end": 151.224,
+    "chapter": "battery"
+  },
+  {
+    "text": "At the same time, electrons travel through the external circuit, delivering electrical energy to the phone's components.",
+    "start": 151.224,
+    "end": 158.464,
+    "chapter": "battery"
+  },
+  {
+    "text": "And when you plug in your charger?",
+    "start": 158.464,
+    "end": 159.894,
+    "chapter": "battery"
+  },
+  {
+    "text": "The process is reversed.",
+    "start": 159.894,
+    "end": 162.414,
+    "chapter": "battery"
+  },
+  {
+    "text": "The charger supplies energy, and the battery stores it through reversible chemical changes.",
+    "start": 162.414,
+    "end": 168.089,
+    "chapter": "battery"
+  },
+  {
+    "text": "In other words, your phone is carrying a tiny rechargeable chemical energy system in your pocket.",
+    "start": 168.089,
+    "end": 174.554,
+    "chapter": "battery"
+  },
+  {
+    "text": "Pretty impressive.",
+    "start": 174.554,
+    "end": 176.429,
+    "chapter": "battery"
+  },
+  {
+    "text": "Although, if you've ever watched your battery percentage drop from twenty percent to one percent in what feels like three seconds, you might have a few complaints about its performance.",
+    "start": 176.429,
+    "end": 184.654,
+    "chapter": "battery"
+  },
+  {
+    "text": "The battery doesn't simply send power everywhere without supervision.",
+    "start": 184.654,
+    "end": 190.479,
+    "chapter": "battery"
+  },
+  {
+    "text": "A power management system controls how electricity is distributed, regulates voltage, and helps protect the battery from unsafe operating conditions.",
+    "start": 190.479,
+    "end": 199.184,
+    "chapter": "battery"
+  },
+  {
+    "text": "Because the processor needs a different electrical supply from the display, cameras, or wireless systems.",
+    "start": 199.184,
+    "end": 205.171,
+    "chapter": "battery"
+  },
+  {
+    "text": "Billions of these tiny switches work together to make your phone do everything from opening a calculator to generating complex images.",
+    "start": 215.291,
+    "end": 223.051,
+    "chapter": "brain"
+  },
+  {
+    "text": "And the really unbelievable part?",
+    "start": 223.051,
+    "end": 225.341,
+    "chapter": "brain"
+  },
+  {
+    "text": "Modern chips can contain billions of transistors in an area smaller than a postage stamp.",
+    "start": 225.341,
+    "end": 230.401,
+    "chapter": "brain"
+  },
+  {
+    "text": "So the next time someone says your phone is getting smarter, remember: there's an enormous amount of engineering happening at a scale you can't even see.",
+    "start": 230.401,
+    "end": 238.704,
+    "chapter": "brain"
+  },
+  {
+    "text": "Billions of these tiny switches work together to make your phone do everything from opening a calculator to generating complex images.",
+    "start": 302.989,
+    "end": 310.749,
+    "chapter": "brain"
+  },
+  {
+    "text": "And the really unbelievable part?",
+    "start": 310.749,
+    "end": 313.039,
+    "chapter": "brain"
+  },
+  {
+    "text": "Modern chips can contain billions of transistors in an area smaller than a postage stamp.",
+    "start": 313.039,
+    "end": 318.099,
+    "chapter": "brain"
+  },
+  {
+    "text": "So the next time someone says your phone is getting smarter, remember: there's an enormous amount of engineering happening at a scale you can't even see.",
+    "start": 318.099,
+    "end": 326.402,
+    "chapter": "brain"
+  },
+  {
+    "text": "But a brain is not much use if it can't see the world.",
+    "start": 336.522,
+    "end": 339.422,
+    "chapter": "camera"
+  },
+  {
+    "text": "That's where the cameras come in.",
+    "start": 339.422,
+    "end": 341.337,
+    "chapter": "camera"
+  },
+  {
+    "text": "Your smartphone camera is actually a remarkable combination of optics, electronics, and software.",
+    "start": 341.337,
+    "end": 348.442,
+    "chapter": "camera"
+  },
+  {
+    "text": "Light enters through a tiny lens system.",
+    "start": 348.442,
+    "end": 349.927,
+    "chapter": "camera"
+  },
+  {
+    "text": "The lenses bend and focus that light onto an image sensor.",
+    "start": 349.927,
+    "end": 353.512,
+    "chapter": "camera"
+  },
+  {
+    "text": "The sensor contains millions of photosensitive pixels, often called photosites.",
+    "start": 353.512,
+    "end": 359.222,
+    "chapter": "camera"
+  },
+  {
+    "text": "When light reaches these tiny regions, it creates electrical signals related to the incoming light.",
+    "start": 359.222,
+    "end": 364.897,
+    "chapter": "camera"
+  },
+  {
+    "text": "The phone then reads those signals and processes them into an image.",
+    "start": 364.897,
+    "end": 368.452,
+    "chapter": "camera"
+  },
+  {
+    "text": "But wait.",
+    "start": 368.452,
+    "end": 369.172,
+    "chapter": "camera"
+  },
+  {
+    "text": "If a camera sensor detects light, how does it know whether something is red, blue, or green?",
+    "start": 369.172,
+    "end": 375.282,
+    "chapter": "camera"
+  },
+  {
+    "text": "Many smartphone cameras use a colour filter array placed over the sensor.",
+    "start": 375.282,
+    "end": 379.502,
+    "chapter": "camera"
+  },
+  {
+    "text": "Different photosites receive different portions of the visible spectrum.",
+    "start": 379.502,
+    "end": 383.912,
+    "chapter": "camera"
+  },
+  {
+    "text": "The image processor combines this information to estimate the colours and details of the final photograph.",
+    "start": 383.912,
+    "end": 390.372,
+    "chapter": "camera"
+  },
+  {
+    "text": "And modern phones take things even further.",
+    "start": 390.372,
+    "end": 392.877,
+    "chapter": "camera"
+  },
+  {
+    "text": "They may capture multiple exposures, reduce noise, combine image information, adjust colours, and use computational photography to create an image that looks much better than a single raw sensor reading.",
+    "start": 392.877,
+    "end": 405.367,
+    "chapter": "camera"
+  },
+  {
+    "text": "That beautiful night photograph?",
+    "start": 405.367,
+    "end": 407.417,
+    "chapter": "camera"
+  },
+  {
+    "text": "It's not necessarily one simple snapshot.",
+    "start": 407.417,
+    "end": 410.197,
+    "chapter": "camera"
+  },
+  {
+    "text": "It's often a carefully calculated collaboration between lenses, sensors, processors, and software.",
+    "start": 410.197,
+    "end": 416.352,
+    "chapter": "camera"
+  },
+  {
+    "text": "Your camera isn't just taking pictures.",
+    "start": 416.352,
+    "end": 419.267,
+    "chapter": "camera"
+  },
+  {
+    "text": "It's doing mathematics at incredible speed to convince your eyes that the result looks natural.",
+    "start": 419.267,
+    "end": 424.573,
+    "chapter": "camera"
+  },
+  {
+    "text": "Now let's look at the part you spend most of your time staring at.",
+    "start": 434.694,
+    "end": 438.014,
+    "chapter": "display"
+  },
+  {
+    "text": "The screen.",
+    "start": 438.014,
+    "end": 439.064,
+    "chapter": "display"
+  },
+  {
+    "text": "Your smartphone display is a carefully controlled grid of tiny picture elements called pixels.",
+    "start": 439.064,
+    "end": 445.324,
+    "chapter": "display"
+  },
+  {
+    "text": "Zoom in far enough, and you'll discover that each pixel is made up of even smaller coloured subpixels.",
+    "start": 445.324,
+    "end": 450.999,
+    "chapter": "display"
+  },
+  {
+    "text": "Usually red, green, and blue.",
+    "start": 450.999,
+    "end": 453.809,
+    "chapter": "display"
+  },
+  {
+    "text": "By adjusting the intensity of these colours, the display can create an enormous range of colours and shades.",
+    "start": 453.809,
+    "end": 459.924,
+    "chapter": "display"
+  },
+  {
+    "text": "But different display technologies produce light in different ways.",
+    "start": 459.924,
+    "end": 463.519,
+    "chapter": "display"
+  },
+  {
+    "text": "An LCD uses a backlight shining through liquid crystal layers and colour filters.",
+    "start": 463.519,
+    "end": 468.534,
+    "chapter": "display"
+  },
+  {
+    "text": "An OLED display works differently.",
+    "start": 468.534,
+    "end": 471.224,
+    "chapter": "display"
+  },
+  {
+    "text": "Its pixels contain organic light-emitting materials that produce their own light when electrically driven.",
+    "start": 471.224,
+    "end": 477.214,
+    "chapter": "display"
+  },
+  {
+    "text": "That means individual OLED pixels can be switched off completely, creating very deep blacks.",
+    "start": 477.214,
+    "end": 482.629,
+    "chapter": "display"
+  },
+  {
+    "text": "And that's one reason OLED displays can look so impressive.",
+    "start": 482.629,
+    "end": 486.014,
+    "chapter": "display"
+  },
+  {
+    "text": "But the screen isn't just about colours.",
+    "start": 486.014,
+    "end": 489.364,
+    "chapter": "display"
+  },
+  {
+    "text": "It's constantly updating.",
+    "start": 489.364,
+    "end": 490.714,
+    "chapter": "display"
+  },
+  {
+    "text": "A display with a refresh rate of sixty hertz updates its image sixty times every second.",
+    "start": 490.714,
+    "end": 496.764,
+    "chapter": "display"
+  },
+  {
+    "text": "At higher refresh rates, scrolling and animations can appear smoother.",
+    "start": 496.764,
+    "end": 501.119,
+    "chapter": "display"
+  },
+  {
+    "text": "So while you're casually scrolling through videos, your phone is coordinating millions of tiny light-producing or light-controlling elements at remarkable speed.",
+    "start": 501.119,
+    "end": 510.019,
+    "chapter": "display"
+  },
+  {
+    "text": "And somehow, you still manage to spend forty minutes watching videos you didn't even intend to open.",
+    "start": 510.019,
+    "end": 516.483,
+    "chapter": "display"
+  },
+  {
+    "text": "But your phone doesn't only communicate with your eyes.",
+    "start": 526.603,
+    "end": 529.413,
+    "chapter": "radio"
+  },
+  {
+    "text": "It also communicates with the entire world.",
+    "start": 529.413,
+    "end": 532.998,
+    "chapter": "radio"
+  },
+  {
+    "text": "And it does that using something you cannot see.",
+    "start": 532.998,
+    "end": 535.093,
+    "chapter": "radio"
+  },
+  {
+    "text": "Radio waves.",
+    "start": 535.093,
+    "end": 536.453,
+    "chapter": "radio"
+  },
+  {
+    "text": "Hidden inside the phone are antennas that allow it to communicate with cellular networks, Wi-Fi routers, Bluetooth devices, and other wireless systems.",
+    "start": 536.453,
+    "end": 545.758,
+    "chapter": "radio"
+  },
+  {
+    "text": "When you send a message, your phone converts digital information into signals that can be transmitted through radio waves.",
+    "start": 545.758,
+    "end": 551.538,
+    "chapter": "radio"
+  },
+  {
+    "text": "A nearby cellular tower receives those signals and passes the information through the mobile network.",
+    "start": 551.538,
+    "end": 558.318,
+    "chapter": "radio"
+  },
+  {
+    "text": "Eventually, the message reaches the destination device.",
+    "start": 558.318,
+    "end": 561.313,
+    "chapter": "radio"
+  },
+  {
+    "text": "All without a physical cable connecting the two phones.",
+    "start": 561.313,
+    "end": 564.903,
+    "chapter": "radio"
+  },
+  {
+    "text": "And Wi-Fi works on a similar principle, except your phone communicates with a wireless router connected to a local network.",
+    "start": 564.903,
+    "end": 572.488,
+    "chapter": "radio"
+  },
+  {
+    "text": "Bluetooth handles shorter-range communication with devices like headphones, speakers, watches, and controllers.",
+    "start": 572.488,
+    "end": 578.643,
+    "chapter": "radio"
+  },
+  {
+    "text": "And GPS?",
+    "start": 578.643,
+    "end": 579.893,
+    "chapter": "radio"
+  },
+  {
+    "text": "That's a different story.",
+    "start": 579.893,
+    "end": 581.923,
+    "chapter": "radio"
+  },
+  {
+    "text": "Your phone receives signals from navigation satellites orbiting Earth.",
+    "start": 581.923,
+    "end": 585.393,
+    "chapter": "radio"
+  },
+  {
+    "text": "Those signals contain timing and orbital information.",
+    "start": 585.393,
+    "end": 589.908,
+    "chapter": "radio"
+  },
+  {
+    "text": "By comparing the arrival times of signals from multiple satellites, your phone can estimate its position.",
+    "start": 589.908,
+    "end": 595.573,
+    "chapter": "radio"
+  },
+  {
+    "text": "The satellites aren't directly telling your phone, \"You're standing outside a coffee shop.\"",
+    "start": 595.573,
+    "end": 600.328,
+    "chapter": "radio"
+  },
+  {
+    "text": "Your phone does the calculations itself.",
+    "start": 600.328,
+    "end": 603.018,
+    "chapter": "radio"
+  },
+  {
+    "text": "It's a rather impressive trick.",
+    "start": 603.018,
+    "end": 604.713,
+    "chapter": "radio"
+  },
+  {
+    "text": "Especially considering that the entire system depends on incredibly precise timing.",
+    "start": 604.713,
+    "end": 610.034,
+    "chapter": "radio"
+  },
+  {
+    "text": "And while all this communication is happening, your phone is also constantly sensing the world around it.",
+    "start": 620.154,
+    "end": 626.634,
+    "chapter": "sensors"
+  },
+  {
+    "text": "Let's meet its hidden senses.",
+    "start": 626.634,
+    "end": 627.624,
+    "chapter": "sensors"
+  },
+  {
+    "text": "Ever wondered how your screen turns off when you hold your phone against your ear?",
+    "start": 627.624,
+    "end": 631.649,
+    "chapter": "sensors"
+  },
+  {
+    "text": "That's often the work of a proximity sensor.",
+    "start": 631.649,
+    "end": 635.009,
+    "chapter": "sensors"
+  },
+  {
+    "text": "It detects when something is very close to the front of the phone.",
+    "start": 635.009,
+    "end": 638.874,
+    "chapter": "sensors"
+  },
+  {
+    "text": "What about when you rotate your phone and the screen automatically changes orientation?",
+    "start": 638.874,
+    "end": 644.474,
+    "chapter": "sensors"
+  },
+  {
+    "text": "That's where motion sensors come in.",
+    "start": 644.474,
+    "end": 646.829,
+    "chapter": "sensors"
+  },
+  {
+    "text": "An accelerometer measures acceleration, including changes in movement and orientation relative to gravity.",
+    "start": 646.829,
+    "end": 653.319,
+    "chapter": "sensors"
+  },
+  {
+    "text": "A gyroscope measures rotational movement.",
+    "start": 653.319,
+    "end": 656.834,
+    "chapter": "sensors"
+  },
+  {
+    "text": "Together, they help your phone understand how it's moving.",
+    "start": 656.834,
+    "end": 659.974,
+    "chapter": "sensors"
+  },
+  {
+    "text": "They can support screen rotation, motion controls, gaming, navigation, and stabilization.",
+    "start": 659.974,
+    "end": 665.779,
+    "chapter": "sensors"
+  },
+  {
+    "text": "Your phone may also contain ambient light sensors that help adjust screen brightness, microphones that detect sound, and fingerprint sensors that help verify your identity.",
+    "start": 665.779,
+    "end": 673.524,
+    "chapter": "sensors"
+  },
+  {
+    "text": "Some devices use specialized facial recognition systems too.",
+    "start": 673.524,
+    "end": 677.654,
+    "chapter": "sensors"
+  },
+  {
+    "text": "So your smartphone isn't just a computer.",
+    "start": 677.654,
+    "end": 679.504,
+    "chapter": "sensors"
+  },
+  {
+    "text": "It's also a camera, a motion detector, a microphone, a navigation receiver, and a collection of tiny electronic senses.",
+    "start": 679.504,
+    "end": 687.684,
+    "chapter": "sensors"
+  },
+  {
+    "text": "And somehow, it still fits inside your jeans.",
+    "start": 687.684,
+    "end": 690.865,
+    "chapter": "sensors"
+  },
+  {
+    "text": "Some advanced manufacturing processes use extreme ultraviolet light, or EUV, to create very small features.",
+    "start": 700.984,
+    "end": 707.549,
+    "chapter": "fab"
+  },
+  {
+    "text": "The machines involved are enormous, extraordinarily expensive, and require incredible engineering.",
+    "start": 707.549,
+    "end": 714.204,
+    "chapter": "fab"
+  },
+  {
+    "text": "Which is a funny contrast.",
+    "start": 714.204,
+    "end": 716.049,
+    "chapter": "fab"
+  },
+  {
+    "text": "The machine making your tiny phone chip can be bigger than a room, while the finished chip is small enough to sit on your fingertip.",
+    "start": 716.049,
+    "end": 723.564,
+    "chapter": "fab"
+  },
+  {
+    "text": "After fabrication, the wafer is tested and separated into individual dies.",
+    "start": 723.564,
+    "end": 729.204,
+    "chapter": "fab"
+  },
+  {
+    "text": "The usable dies are packaged, connected to the outside world through tiny electrical connections, and tested again.",
+    "start": 729.204,
+    "end": 735.889,
+    "chapter": "fab"
+  },
+  {
+    "text": "And eventually, some of these chips make their way into the smartphone you're holding right now.",
+    "start": 735.889,
+    "end": 740.874,
+    "chapter": "fab"
+  },
+  {
+    "text": "Of course, the processor isn't the only component manufactured this way.",
+    "start": 740.874,
+    "end": 744.544,
+    "chapter": "fab"
+  },
+  {
+    "text": "Your phone contains many other integrated circuits, memory chips, radio-frequency components, and controllers.",
+    "start": 744.544,
+    "end": 751.104,
+    "chapter": "fab"
+  },
+  {
+    "text": "Each one has its own specialized job.",
+    "start": 751.104,
+    "end": 753.579,
+    "chapter": "fab"
+  },
+  {
+    "text": "And all of them have to work together inside a device that is expected to survive daily use, heat, vibration, accidental drops, and the occasional meeting with a suspiciously deep sofa cushion.",
+    "start": 753.579,
+    "end": 765.627,
+    "chapter": "fab"
+  },
+  {
+    "text": "Some advanced manufacturing processes use extreme ultraviolet light, or EUV, to create very small features.",
+    "start": 790.184,
+    "end": 796.75,
+    "chapter": "fab"
+  },
+  {
+    "text": "The machines involved are enormous, extraordinarily expensive, and require incredible engineering.",
+    "start": 796.75,
+    "end": 803.404,
+    "chapter": "fab"
+  },
+  {
+    "text": "Which is a funny contrast.",
+    "start": 803.404,
+    "end": 805.25,
+    "chapter": "fab"
+  },
+  {
+    "text": "The machine making your tiny phone chip can be bigger than a room, while the finished chip is small enough to sit on your fingertip.",
+    "start": 805.25,
+    "end": 812.764,
+    "chapter": "fab"
+  },
+  {
+    "text": "After fabrication, the wafer is tested and separated into individual dies.",
+    "start": 812.764,
+    "end": 818.404,
+    "chapter": "fab"
+  },
+  {
+    "text": "The usable dies are packaged, connected to the outside world through tiny electrical connections, and tested again.",
+    "start": 818.404,
+    "end": 825.09,
+    "chapter": "fab"
+  },
+  {
+    "text": "And eventually, some of these chips make their way into the smartphone you're holding right now.",
+    "start": 825.09,
+    "end": 830.075,
+    "chapter": "fab"
+  },
+  {
+    "text": "Of course, the processor isn't the only component manufactured this way.",
+    "start": 830.075,
+    "end": 833.745,
+    "chapter": "fab"
+  },
+  {
+    "text": "Your phone contains many other integrated circuits, memory chips, radio-frequency components, and controllers.",
+    "start": 833.745,
+    "end": 840.304,
+    "chapter": "fab"
+  },
+  {
+    "text": "Each one has its own specialized job.",
+    "start": 840.304,
+    "end": 842.779,
+    "chapter": "fab"
+  },
+  {
+    "text": "And all of them have to work together inside a device that is expected to survive daily use, heat, vibration, accidental drops, and the occasional meeting with a suspiciously deep sofa cushion.",
+    "start": 842.779,
+    "end": 854.827,
+    "chapter": "fab"
+  },
+  {
+    "text": "So let's bring everything together.",
+    "start": 864.948,
+    "end": 866.778,
+    "chapter": "tap"
+  },
+  {
+    "text": "The battery supplies energy.",
+    "start": 866.778,
+    "end": 868.578,
+    "chapter": "tap"
+  },
+  {
+    "text": "The power management system distributes it.",
+    "start": 868.578,
+    "end": 872.368,
+    "chapter": "tap"
+  },
+  {
+    "text": "The processor executes instructions.",
+    "start": 872.368,
+    "end": 875.588,
+    "chapter": "tap"
+  },
+  {
+    "text": "Memory stores the information needed for active tasks.",
+    "start": 875.588,
+    "end": 878.743,
+    "chapter": "tap"
+  },
+  {
+    "text": "Storage holds your photos, applications, and files.",
+    "start": 878.743,
+    "end": 881.778,
+    "chapter": "tap"
+  },
+  {
+    "text": "The camera captures light.",
+    "start": 881.778,
+    "end": 883.958,
+    "chapter": "tap"
+  },
+  {
+    "text": "The image processor transforms sensor data into photographs.",
+    "start": 883.958,
+    "end": 887.237,
+    "chapter": "tap"
+  },
+  {
+    "text": "The display turns digital information into images you can see.",
+    "start": 887.237,
+    "end": 891.243,
+    "chapter": "tap"
+  },
+  {
+    "text": "The antennas connect your phone to the outside world.",
+    "start": 891.243,
+    "end": 892.953,
+    "chapter": "tap"
+  },
+  {
+    "text": "And the sensors help it understand what's happening around it.",
+    "start": 892.953,
+    "end": 897.818,
+    "chapter": "tap"
+  },
+  {
+    "text": "All of these systems work together, often in fractions of a second.",
+    "start": 897.818,
+    "end": 901.668,
+    "chapter": "tap"
+  },
+  {
+    "text": "When you tap an icon, a remarkable chain of events begins.",
+    "start": 901.668,
+    "end": 905.578,
+    "chapter": "tap"
+  },
+  {
+    "text": "Your screen detects the touch.",
+    "start": 905.578,
+    "end": 906.363,
+    "chapter": "tap"
+  },
+  {
+    "text": "The system interprets the input.",
+    "start": 906.363,
+    "end": 908.458,
+    "chapter": "tap"
+  },
+  {
+    "text": "The processor executes the necessary instructions.",
+    "start": 908.458,
+    "end": 912.508,
+    "chapter": "tap"
+  },
+  {
+    "text": "Data is fetched from memory or storage.",
+    "start": 912.508,
+    "end": 914.528,
+    "chapter": "tap"
+  },
+  {
+    "text": "The graphics system updates the display.",
+    "start": 914.528,
+    "end": 916.928,
+    "chapter": "tap"
+  },
+  {
+    "text": "And light from millions of pixels reaches your eyes.",
+    "start": 916.928,
+    "end": 920.178,
+    "chapter": "tap"
+  },
+  {
+    "text": "It feels instant.",
+    "start": 920.178,
+    "end": 922.078,
+    "chapter": "tap"
+  },
+  {
+    "text": "But underneath that simple tap is a carefully coordinated performance involving electronics, physics, chemistry, mathematics, and software.",
+    "start": 922.078,
+    "end": 930.218,
+    "chapter": "tap"
+  },
+  {
+    "text": "And that's what makes smartphones so extraordinary.",
+    "start": 930.218,
+    "end": 933.104,
+    "chapter": "tap"
+  },
+  {
+    "text": "They're not magic.",
+    "start": 933.224,
+    "end": 934.324,
+    "chapter": "outro"
+  },
+  {
+    "text": "They're something arguably more impressive.",
+    "start": 934.324,
+    "end": 937.139,
+    "chapter": "outro"
+  },
+  {
+    "text": "They're the result of generations of human engineering, scientific discovery, and an almost ridiculous amount of miniaturization.",
+    "start": 937.139,
+    "end": 945.094,
+    "chapter": "outro"
+  },
+  {
+    "text": "So the next time you pick up your phone, remember what's hiding behind that glass.",
+    "start": 945.094,
+    "end": 948.749,
+    "chapter": "outro"
+  },
+  {
+    "text": "A rechargeable chemical power plant.",
+    "start": 948.749,
+    "end": 951.124,
+    "chapter": "outro"
+  },
+  {
+    "text": "A computer with billions of transistors.",
+    "start": 951.124,
+    "end": 953.784,
+    "chapter": "outro"
+  },
+  {
+    "text": "A miniature photography studio.",
+    "start": 953.784,
+    "end": 955.969,
+    "chapter": "outro"
+  },
+  {
+    "text": "A wireless communication system.",
+    "start": 955.969,
+    "end": 958.064,
+    "chapter": "outro"
+  },
+  {
+    "text": "A collection of electronic senses.",
+    "start": 958.064,
+    "end": 960.204,
+    "chapter": "outro"
+  },
+  {
+    "text": "And a microscopic manufacturing achievement that took decades of scientific progress to make possible.",
+    "start": 960.204,
+    "end": 966.634,
+    "chapter": "outro"
+  },
+  {
+    "text": "All inside something that fits in your pocket.",
+    "start": 966.634,
+    "end": 969.204,
+    "chapter": "outro"
+  },
+  {
+    "text": "And perhaps the craziest thing?",
+    "start": 969.204,
+    "end": 971.764,
+    "chapter": "outro"
+  },
+  {
+    "text": "We're still finding ways to make it smaller, faster, and more capable.",
+    "start": 971.764,
+    "end": 975.029,
+    "chapter": "outro"
+  },
+  {
+    "text": "So the next time your phone freezes, don't get angry.",
+    "start": 975.029,
+    "end": 977.619,
+    "chapter": "outro"
+  },
+  {
+    "text": "Just remember...",
+    "start": 977.619,
+    "end": 978.974,
+    "chapter": "outro"
+  },
+  {
+    "text": "Somewhere inside that tiny technological universe, billions of microscopic switches are having a very complicated day.",
+    "start": 978.974,
+    "end": 985.769,
+    "chapter": "outro"
+  },
+  {
+    "text": "And that's the incredible world inside your smartphone.",
+    "start": 985.769,
+    "end": 989.052,
+    "chapter": "outro"
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "duration": 1079.113,
+  "voEnd": 989.113,
+  "outroSilence": 90.0,
+  "chapters": [
+    {
+      "id": "cold-open",
+      "title": "A Universe in Your Hand",
+      "subtitle": "One rectangle. Trillions of decisions.",
+      "gap": 0.0,
+      "gapStart": 0.0,
+      "t0": 0.0,
+      "voEnd": 60.175,
+      "duration": 60.175,
+      "end": 60.175
+    },
+    {
+      "id": "teardown",
+      "title": "Taking It Apart",
+      "subtitle": "The city beneath the glass",
+      "gap": 10.0,
+      "gapStart": 60.175,
+      "t0": 70.175,
+      "voEnd": 113.979,
+      "duration": 43.804,
+      "end": 113.979
+    },
+    {
+      "id": "battery",
+      "title": "The Chemical Heart",
+      "subtitle": "A reversible reaction in your pocket",
+      "gap": 10.0,
+      "gapStart": 113.979,
+      "t0": 123.979,
+      "voEnd": 205.231,
+      "duration": 81.252,
+      "end": 205.231
+    },
+    {
+      "id": "brain",
+      "title": "The Brain",
+      "subtitle": "A computer department on a fingertip",
+      "gap": 10.0,
+      "gapStart": 205.231,
+      "t0": 215.231,
+      "voEnd": 326.462,
+      "duration": 111.231,
+      "end": 326.462
+    },
+    {
+      "id": "camera",
+      "title": "Light Into Meaning",
+      "subtitle": "Optics, pixels, and computation",
+      "gap": 10.0,
+      "gapStart": 326.462,
+      "t0": 336.462,
+      "voEnd": 424.634,
+      "duration": 88.171,
+      "end": 424.634
+    },
+    {
+      "id": "display",
+      "title": "The Pixel Grid",
+      "subtitle": "Millions of tiny light switches",
+      "gap": 10.0,
+      "gapStart": 424.634,
+      "t0": 434.634,
+      "voEnd": 516.543,
+      "duration": 81.909,
+      "end": 516.543
+    },
+    {
+      "id": "radio",
+      "title": "The Invisible Network",
+      "subtitle": "Messages carried on waves",
+      "gap": 10.0,
+      "gapStart": 516.543,
+      "t0": 526.543,
+      "voEnd": 610.094,
+      "duration": 83.551,
+      "end": 610.094
+    },
+    {
+      "id": "sensors",
+      "title": "The Hidden Senses",
+      "subtitle": "Feeling light, motion, sound, and touch",
+      "gap": 10.0,
+      "gapStart": 610.094,
+      "t0": 620.094,
+      "voEnd": 690.924,
+      "duration": 70.831,
+      "end": 690.924
+    },
+    {
+      "id": "fab",
+      "title": "Building the Impossible",
+      "subtitle": "Patterns measured in nanometres",
+      "gap": 10.0,
+      "gapStart": 690.924,
+      "t0": 700.924,
+      "voEnd": 854.888,
+      "duration": 153.963,
+      "end": 854.888
+    },
+    {
+      "id": "tap",
+      "title": "The Tap",
+      "subtitle": "A chain of events in fractions of a second",
+      "gap": 10.0,
+      "gapStart": 854.888,
+      "t0": 864.888,
+      "voEnd": 933.164,
+      "duration": 68.276,
+      "end": 933.164
+    },
+    {
+      "id": "outro",
+      "title": "Behind the Glass",
+      "subtitle": "The incredible world inside your smartphone",
+      "gap": 0.0,
+      "gapStart": 933.164,
+      "t0": 933.164,
+      "voEnd": 989.113,
+      "duration": 55.949,
+      "end": 989.113,
+      "creditsStart": 989.113
+    }
+  ]
+}

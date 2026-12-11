@@ -1,0 +1,12 @@
+# Intermediates — the assembled master lives in public/audio/vo-full.mp3
+vo/*.mp3
+audio/vo-full.wav
+audio/vo-full.mp3
+
+# Dependencies and build output
+node_modules/
+dist/
+output/
+
+# Local scratch (contact-sheet captures, frame dumps)
+.smoke/
