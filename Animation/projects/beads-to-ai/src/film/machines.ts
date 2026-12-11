@@ -622,8 +622,22 @@ export function makeAnalyticalEngine() {
   barrel.rotation.z = Math.PI / 2;
   reader.add(barrel);
   const cards: THREE.Mesh[] = [];
+  const cardTex = drawTex(256, 160, (c, w, h) => {
+    c.fillStyle = "#d8c79a";
+    c.fillRect(0, 0, w, h);
+    const r = rng(11);
+    c.fillStyle = "rgba(120,98,64,0.35)";
+    for (let i = 0; i < 260; i++) c.fillRect(r() * w, r() * h, 2, 2);
+    c.fillStyle = "#241a10";
+    for (let col = 0; col < 22; col++)
+      for (let row = 0; row < 10; row++) if (r() > 0.7) c.fillRect(12 + col * 11, 14 + row * 14, 7, 9);
+    c.strokeStyle = "rgba(90,70,42,0.8)";
+    c.lineWidth = 2;
+    c.strokeRect(3, 3, w - 6, h - 6);
+  });
+  const cardMat = new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.92, side: THREE.DoubleSide });
   for (let i = 0; i < 16; i++) {
-    const c = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.004), MAT.paper(0xd8c79a));
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.38), cardMat);
     reader.add(c);
     cards.push(c);
   }
@@ -992,6 +1006,25 @@ export function makeEniacPanel(tubesPerPanel = 40, w = 0.62, h = 2.4) {
     s.position.set(-0.2 + i * 0.045, 0.5, 0.2);
     g.add(s);
   }
+  // a lit recess behind the tube windows, so a wall of panels reads as
+  // instrument faces rather than dark slabs
+  const recess = new THREE.Mesh(
+    new THREE.PlaneGeometry(w * 0.72, h * 0.42),
+    new THREE.MeshBasicMaterial({ map: texGlow(), color: 0xffa552, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
+  );
+  recess.position.set(0, h * 0.52, 0.166);
+  g.add(recess);
+  // enamel label plate and a row of indicator lamps
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.5, 0.09), MAT.plastic(0xd8d2be, 0.6));
+  plate.position.set(0, h - 0.12, 0.187);
+  g.add(plate);
+  const lamps: THREE.Mesh[] = [];
+  for (let i = 0; i < 6; i++) {
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.011, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd08a, toneMapped: false }));
+    l.position.set(-0.16 + i * 0.064, 0.62, 0.2);
+    g.add(l);
+    lamps.push(l);
+  }
   // tube window rows
   const tubes: ReturnType<typeof makeTube>[] = [];
   const rows = Math.ceil(tubesPerPanel / 8);
@@ -1019,6 +1052,7 @@ export function makeEniacPanel(tubesPerPanel = 40, w = 0.62, h = 2.4) {
     group: g,
     tubes,
     sockets,
+    lamps,
     update(t: number, phase = 0) {
       tubes.forEach((tb, i) => {
         const v = 0.35 + 0.65 * Math.max(0, Math.sin(t * (2.2 + (i % 4) * 0.7) + i * 1.3 + phase));

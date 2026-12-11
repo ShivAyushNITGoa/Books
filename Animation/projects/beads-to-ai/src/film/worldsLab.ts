@@ -6,12 +6,13 @@
  */
 import * as THREE from "three";
 import { World, ShotCtx } from "./types";
-import { texStone, texPlain } from "./tex";
+import { drawTex, texStone, texPlain } from "./tex";
 import { rng } from "./util";
 import { ENV, makeDust, makeShaft, glowSprite } from "./world";
 import { MAT, makeRoom, makeBench, makePipeRun, makeCrate } from "./kit";
 import { makeEniacPanel, makeRelayRack, makeTube, makeTubeRack, makePointContactTransistor, makeICDie, makeWafer } from "./machines";
 import { makePerson } from "./chars";
+
 import { makeChip } from "./assets";
 
 /* ================================================================== */
@@ -44,27 +45,29 @@ export function buildLab(): World {
 
   // ---------- ENIAC: a wall of panels, U-shaped, with cable trays ----------
   const panels: ReturnType<typeof makeEniacPanel>[] = [];
+  // a concave arc of panels, every instrument face turned toward the lens
   const N = 14;
+  const ARC_R = 5.6;
   for (let i = 0; i < N; i++) {
     const p = makeEniacPanel(36, 0.66, 2.6);
-    const a = -Math.PI * 0.5 + (i / (N - 1)) * Math.PI * 0.9;
-    const R = 4.4;
-    p.group.position.set(Math.cos(a) * R, 0, LAB.eniac.z + 2.4 + Math.sin(a) * R * 0.55);
-    p.group.rotation.y = -a + Math.PI;
+    const a = -0.48 * Math.PI + (i / (N - 1)) * 0.96 * Math.PI;
+    p.group.position.set(Math.sin(a) * ARC_R, 0, LAB.eniac.z - (1 - Math.cos(a)) * 3.4);
+    p.group.rotation.y = -a;
     scene.add(p.group);
     panels.push(p);
   }
   // cable trays overhead and bundles dropping to the panels
-  const tray = new THREE.Mesh(new THREE.BoxGeometry(12, 0.12, 0.5), MAT.ironPainted(0x2a2e30));
-  tray.position.set(0, 4.2, -1.2);
+  const tray = new THREE.Mesh(new THREE.BoxGeometry(13.5, 0.12, 0.5), MAT.ironPainted(0x2a2e30));
+  tray.position.set(0, 4.2, -3.0);
   scene.add(tray);
   const bundleM = MAT.fabric(0x1a1c1e, 4);
   for (let i = 0; i < 16; i++) {
     const x = -5.6 + i * 0.75;
+    const zb = -3.0 - Math.pow(Math.abs(x) / 5.6, 2) * 3.4;
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(x, 4.16, -1.2),
-      new THREE.Vector3(x + 0.1, 3.4, -1.6),
-      new THREE.Vector3(x + 0.3, 2.2, -1.9),
+      new THREE.Vector3(x, 4.16, -3.0),
+      new THREE.Vector3(x + 0.1, 3.4, (zb + -3.0) / 2),
+      new THREE.Vector3(x, 2.35, zb + 0.2),
     ]);
     scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 14, 0.05, 7, false), bundleM));
   }
@@ -94,6 +97,193 @@ export function buildLab(): World {
   crtGlow.position.set(-6.0, 1.35, 1.9);
   scene.add(crtGlow);
 
+  // ---------- the paperwork age: card files, ledger stacks, a clock ----------
+  const fileM = MAT.timber(0x6a4a30, 5);
+  for (let i = 0; i < 4; i++) {
+    const cab = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.35, 0.6), fileM);
+    body.position.y = 0.675;
+    body.castShadow = body.receiveShadow = true;
+    cab.add(body);
+    for (let d = 0; d < 5; d++) {
+      const dr = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.2, 0.03), MAT.timber(0x8a6440, 6 + d));
+      dr.position.set(0, 0.2 + d * 0.26, 0.31);
+      cab.add(dr);
+      const pull = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.03), MAT.brass());
+      pull.position.set(0, 0.2 + d * 0.26, 0.34);
+      cab.add(pull);
+    }
+    cab.position.set(2.2 + (i % 2) * 1.5, 0, -1.2 - Math.floor(i / 2) * 1.0);
+    cab.rotation.y = -0.16;
+    scene.add(cab);
+  }
+  // stacks of census ledgers on a table
+  const ledgerTable = makeBench(1.8, 0.7, 0.78, MAT.deck(0x7a6448, 7), MAT.timber(0x4a3424, 3));
+  ledgerTable.position.set(-1.4, 0, -2.0);
+  scene.add(ledgerTable);
+  for (let s2 = 0; s2 < 3; s2++) {
+    let y = 0.8;
+    for (let b = 0; b < 4 + s2; b++) {
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.055, 0.32), MAT.fabric([0x6a3a2a, 0x3a4a5a, 0x4a4436][s2], 3 + b));
+      led.position.set(-1.4 + (s2 - 1) * 0.52 + (b % 2) * 0.01, y, -2.0 + (b % 3) * 0.012);
+      led.rotation.y = (b % 2) * 0.05 - 0.02;
+      led.castShadow = true;
+      scene.add(led);
+      y += 0.056;
+    }
+  }
+  // a wall clock: the century's most honest computer
+  const clockFace = drawTex(512, 512, (c, w, h) => {
+    c.fillStyle = "#efe6cf";
+    c.fillRect(0, 0, w, h);
+    c.strokeStyle = "#2a2018";
+    c.lineWidth = 10;
+    c.beginPath();
+    c.arc(w / 2, h / 2, w * 0.44, 0, 7);
+    c.stroke();
+    c.fillStyle = "#2a2018";
+    c.font = "600 40px Georgia, serif";
+    c.textAlign = "center";
+    for (let i = 1; i <= 12; i++) {
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      c.fillText(String(i), w / 2 + Math.cos(a) * w * 0.36, h / 2 + Math.sin(a) * w * 0.36 + 14);
+    }
+    c.strokeStyle = "#2a2018";
+    c.lineWidth = 8;
+    c.beginPath();
+    c.moveTo(w / 2, h / 2);
+    c.lineTo(w / 2 + w * 0.2, h / 2 - w * 0.16);
+    c.stroke();
+    c.lineWidth = 5;
+    c.beginPath();
+    c.moveTo(w / 2, h / 2);
+    c.lineTo(w / 2 - w * 0.05, h / 2 - w * 0.32);
+    c.stroke();
+  });
+  const clock = new THREE.Group();
+  const clockRim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 10, 40), MAT.timber(0x4a3424, 4));
+  clock.add(clockRim);
+  const clockDial = new THREE.Mesh(new THREE.CircleGeometry(0.4, 40), new THREE.MeshStandardMaterial({ map: clockFace, roughness: 0.8 }));
+  clockDial.position.z = 0.01;
+  clock.add(clockDial);
+  clock.position.set(-6.6, 3.0, -2.2);
+  clock.rotation.y = 0.45;
+  clock.scale.setScalar(0.6);
+  scene.add(clock);
+
+  // punch cards, fanned across a table beside the reading press
+  const cardBench = makeBench(1.4, 0.66, 0.74, MAT.deck(0x8a7458, 9), MAT.ironPainted(0x3a4240));
+  cardBench.position.set(4.4, 0, -0.5);
+  scene.add(cardBench);
+  for (let i = 0; i < 11; i++) {
+    const crd = new THREE.Mesh(new THREE.PlaneGeometry(0.187, 0.083), new THREE.MeshStandardMaterial({ map: texPlain(0xd8c79a, 4, [1, 1], 0.06), roughness: 0.92 }));
+    crd.rotation.x = -Math.PI / 2;
+    crd.rotation.z = (rng(60 + i)() - 0.5) * 0.9;
+    crd.position.set(4.4 + (rng(70 + i)() - 0.5) * 0.5, 0.742 + i * 0.0008, -0.5 + (rng(80 + i)() - 0.5) * 0.3);
+    scene.add(crd);
+  }
+
+  // ---------- Turing's chalkboard: a tape machine drawn at human scale ----------
+  const board = new THREE.Group();
+  board.position.set(-5.6, 0, -0.6);
+  const boardSlab = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.8, 0.07), MAT.ironPainted(0x1e2a26));
+  boardSlab.position.y = 1.55;
+  board.add(boardSlab);
+  const chalk = drawTex(1024, 640, (c, w, h) => {
+    c.fillStyle = "#1b2a24";
+    c.fillRect(0, 0, w, h);
+    const r = rng(21);
+    c.globalAlpha = 0.1;
+    for (let i = 0; i < 40; i++) {
+      c.fillStyle = "#cfe8dd";
+      c.fillRect(r() * w, r() * h, 30 + r() * 180, 1.6);
+    }
+    c.globalAlpha = 1;
+    c.strokeStyle = "#e8f4ee";
+    c.fillStyle = "#e8f4ee";
+    c.lineWidth = 4;
+    // a strip of tape with cells
+    const y = h * 0.46;
+    c.beginPath();
+    c.moveTo(40, y);
+    c.lineTo(w - 40, y);
+    c.lineTo(w - 40, y + 150);
+    c.lineTo(40, y + 150);
+    c.closePath();
+    c.stroke();
+    for (let i = 1; i < 14; i++) {
+      const x = 40 + (i * (w - 80)) / 14;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x, y + 150);
+      c.stroke();
+    }
+    // a few symbols, 1s and 0s in chalk
+    c.font = "600 76px Georgia, serif";
+    for (let i = 0; i < 14; i++) {
+      const x = 40 + ((i + 0.5) * (w - 80)) / 14;
+      c.fillText(r() > 0.5 ? "1" : "0", x - 20, y + 100);
+    }
+    // the head, a box with a lens, and an arrow down onto the cell
+    const hx = 40 + (6.5 * (w - 80)) / 14;
+    c.lineWidth = 5;
+    c.strokeRect(hx - 52, y - 118, 104, 74);
+    c.font = "500 30px Georgia, serif";
+    c.fillText("q", hx - 12, y - 66);
+    c.beginPath();
+    c.moveTo(hx, y - 44);
+    c.lineTo(hx, y - 8);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(hx - 14, y - 22);
+    c.lineTo(hx, y - 6);
+    c.lineTo(hx + 14, y - 22);
+    c.stroke();
+    // rules, as a bulleted list at the top
+    c.lineWidth = 3;
+    c.font = "500 34px 'Courier New', monospace";
+    const rules = ["read symbol", "write symbol", "move left / right", "change state"];
+    rules.forEach((t, i) => {
+      c.fillText("· " + t, 60, 78 + i * 46);
+    });
+    // a small state diagram, circle and arrow, bottom right
+    c.beginPath();
+    c.arc(w - 190, h - 150, 62, 0, 7);
+    c.stroke();
+    c.font = "600 44px Georgia, serif";
+    c.fillText("q0", w - 220, h - 134);
+  });
+  const boardFace = new THREE.Mesh(new THREE.PlaneGeometry(2.86, 1.66), new THREE.MeshStandardMaterial({ map: chalk, roughness: 0.95 }));
+  boardFace.position.set(0, 1.55, 0.041);
+  board.add(boardFace);
+  for (const x of [-1.4, 1.4]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.5, 0.07), MAT.ironPainted(0x2a3230));
+    leg.position.set(x, 0.75, 0);
+    board.add(leg);
+  }
+  const chalkTray = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 0.12), MAT.ironPainted(0x2a3230));
+  chalkTray.position.set(-0.6, 0.63, 0.1);
+  board.add(chalkTray);
+  scene.add(board);
+  const turingRig = new THREE.Group();
+  turingRig.add(board);
+  scene.add(turingRig);
+
+  // the paper tape itself: a strip running off a spool over the bench
+  const tapeLine: THREE.Mesh[] = [];
+  const tapeMat = new THREE.MeshStandardMaterial({ map: texPlain(0xdcd2b4, 3, [24, 1], 0.1), roughness: 0.95 });
+  for (let i = 0; i < 26; i++) {
+    const cell = new THREE.Mesh(new THREE.PlaneGeometry(0.052, 0.075), tapeMat);
+    cell.rotation.x = -Math.PI / 2;
+    cell.position.set(-6.55 + (i % 13) * 0.055, 0.925, 1.42 + Math.floor(i / 13) * 0.09);
+    turingRig.add(cell);
+    tapeLine.push(cell);
+  }
+  const spool = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.03, 18), MAT.timber(0x6a4a30, 4));
+  spool.position.set(-6.15, 0.95, 1.5);
+  spool.rotation.x = Math.PI / 2;
+  turingRig.add(spool);
+
   // ---------- set dressing: tool carts, stools, spools of cable ----------
   for (let i = 0; i < 3; i++) {
     const c = makeCrate(0.5, 5 + i, MAT.ironPainted(0x3a4040));
@@ -109,7 +299,7 @@ export function buildLab(): World {
   const coats = [0xe8e4d8, 0xd8d2c2, 0xbfc4c8, 0xe0dcd0, 0xcdc6b4];
   for (let i = 0; i < 5; i++) {
     const p = makePerson({ tunic: coats[i], skin: i % 2 ? 0xd8b48c : 0xb0805c, hair: i % 3 ? 0x2a1c14 : 0x5a4432, female: i !== 1, apron: null, lod: 0.9 });
-    p.group.position.set(-2.6 + i * 1.5, 0, -0.2 + (i % 2) * 0.9);
+    p.group.position.set(-1.6 + i * 1.0, 0, -2.05 - (i % 2) * 0.6);
     p.group.rotation.y = Math.PI * 0.9 + i * 0.3;
     scene.add(p.group);
     ops.push(p);
@@ -124,7 +314,10 @@ export function buildLab(): World {
     scene.add(s);
     shafts.push(s);
   }
-  const wash = room.addLight([0, 1.6, -2.6], 0xff8a3a, 12, 12, 1.6);
+  const wash = room.addLight([0, 1.9, -6.2], 0xff8a3a, 9, 11, 1.8);
+  // a soft, cold front key so the panel faces and the people read
+  room.addSpot([1.4, 4.4, 4.6], [0, 1.2, -3.2], 0xa8c2ea, 15, 0.8, 0.7);
+  room.addLight([-2.2, 2.6, 2.2], 0x9fb8e8, 7, 14, 1.5);
   const cold = room.addLight([-7, 4.5, 2], 0x9fc4ff, 8, 16, 1.5);
 
   const dust = makeDust(420, new THREE.Vector3(18, 6, 14), new THREE.Vector3(0, 2.6, -2), 0.02, 0xdce8ff, 0.4, 0.05, 8);
@@ -134,7 +327,15 @@ export function buildLab(): World {
     scene,
     update(t: number, _cam: THREE.PerspectiveCamera, ctx: ShotCtx) {
       dust.update(t);
-      panels.forEach((p, i) => p.update(t, i * 0.7));
+      // Turing's diagram only exists in 1936: the hall is a records hall before that
+      turingRig.visible = /^B0(4[7-9]|5[01])$/.test(ctx.id);
+      panels.forEach((p, i) => {
+        p.update(t, i * 0.7);
+        p.lamps.forEach((l, k) => {
+          const on = Math.sin(t * (2.6 + (k % 3)) + i * 0.9 + k) > 0.35;
+          l.visible = on;
+        });
+      });
       racks.forEach((r, i) => r.update(t, 0.7 + 0.3 * Math.sin(t * 0.4 + i)));
       babyTubes.update(t);
       wash.intensity = 12 * (0.9 + 0.1 * Math.sin(t * 3.1));

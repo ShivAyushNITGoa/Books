@@ -61,7 +61,7 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
       text(
         ln,
         132,
-        h - 198 - (lines.length - 1 - i) * 62,
+        h - 430 + i * 62,
         a * (isSub ? 0.85 : 1),
         isSub ? 40 : 62,
         isSub ? "#d8c9a8" : "#f6e6c4",
@@ -75,7 +75,7 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
     c.save();
     c.globalAlpha = a * 0.5;
     c.fillStyle = "#e6c88a";
-    c.fillRect(130, h - 236 - (lines.length - 1) * 62, 3, 74 + (lines.length - 1) * 62);
+    c.fillRect(130, h - 460, 3, 78 + (lines.length - 1) * 62);
     c.restore();
   }
 
