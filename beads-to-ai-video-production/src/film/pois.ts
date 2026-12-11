@@ -21,7 +21,7 @@ export const POIS: Record<string, Record<string, POI>> = {
     diver: { c: [1.4, -29.4, -31.5], r: 2.2, az: 0.5, hgt: 0.4, fov: 34 },
     bed: { c: [2, -29, -31], r: 8, az: 0.3, hgt: 2, fov: 38 },
   },
-  agora: { wide: { c: [0, 1.4, -2], r: 12, az: 0.55, hgt: 5, fov: 38 }, stall: { c: [-0.2, 1.0, -1.95], r: 1.8, az: 0.3, hgt: 0.5, fov: 32 } },
+  agora: { wide: { c: [0, 1.4, -2], r: 12, az: 0.55, hgt: 5, fov: 38 }, stall: { c: [-0.05, 1.0, -2.25], r: 1.8, az: 0.3, hgt: 0.5, fov: 32 } },
   mech: POI_MECH, loom: POI_LOOM, ada: POI_ADA, census: POI_CENSUS, turing: POI_TURING, labs: POI_LABS,
   semi: POI_SEMI, pc: POI_PC, net: POI_NET, deep: POI_DEEP, ai: POI_AI, recap: POI_RECAP,
 };

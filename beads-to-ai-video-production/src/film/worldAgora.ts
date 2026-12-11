@@ -12,7 +12,7 @@ export function groundH(x: number, z: number) {
   const shore = -sstep(62, 84, z) * 3.4;
   return hill + side + shore;
 }
-export const HERO = { counter: new THREE.Vector3(0, 0.98, -2.0), abacus: new THREE.Vector3(-0.2, 1.0, -1.95) };
+export const HERO = { counter: new THREE.Vector3(0, 0.98, -2.25), abacus: new THREE.Vector3(-0.05, 1.0, -2.25) };
 
 const MOODS: Record<string, { sun: [number, number, number]; col: number; int: number; top: number; hor: number; fog: number; fogN: number; fogF: number; hemi: number; exposure?: number }> = {
   dawn: { sun: [0.15, 0.17, -0.97], col: 0xffb36a, int: 4.2, top: 0x4a6a9e, hor: 0xffc89a, fog: 0xf3c9a0, fogN: 40, fogF: 420, hemi: 0.55 },
@@ -338,7 +338,7 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
   scene.add(abG);
   shadowAll(abG);
   const cloth = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.006, 0.46), mat(0x7a2e2a, { roughness: 1, map: texCloth(0x7a2e2a, 0x9a4a38, 9, 4) }));
-  cloth.position.set(-0.2, 1.003, -1.95);
+  cloth.position.set(-0.05, 1.003, -2.25);
   cloth.receiveShadow = true;
   scene.add(cloth);
   const bal = makeBalance();
@@ -392,7 +392,7 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
   const shardM = mat(0xb3562f, { roughness: 0.95 });
   for (let i = 0; i < 7; i++) { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.05, 7, 1, false, 0, 2.2), shardM); sh.position.set(-2.5 + i * 0.8, groundH(-2.5 + i * 0.8, 2.6) + 0.03, 2.6 - (i % 3) * 0.5); sh.rotation.set(0.4, i * 1.3, 0.2); sh.castShadow = true; scene.add(sh); }
   const merchant = makePerson({ outfit: "ancient", top: 0xd1a158, bottom: 0xd8c49a, accent: 0x8a3b2a, hair: 0x3a2a20, hairStyle: "sidePart", facialHair: "beard", hat: "petasos", skin: 0xb9805a, cloak: 0x7a3a2a, build: "broad", accessories: ["belt", "pouch", "bracelet"] });
-  merchant.group.position.set(-0.1, 0, -2.95);
+  merchant.group.position.set(-0.1, 0, -2.74);
   scene.add(merchant.group);
   const customer = makePerson({ outfit: "ancient", top: 0x5a7fa8, bottom: 0xe8dcc0, accent: 0xe8dcc0, hair: 0x1c1610, hairStyle: "short", skin: 0xc58b62, cloak: 0xe8dcc0, accessories: ["belt"] });
   customer.group.position.set(0.55, 0, -0.55);
@@ -636,19 +636,19 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
       // abacus
       const st = abacusState(t);
       ab.set(st.digits);
-      // merchant arms: reach to the abacus (left/right alternate), macro hand on action
+      // merchant arms: his own right hand works the beads (tracking the moving
+      // rod) with the left braced on the counter; the detailed macro hand only
+      // takes over for true macro framings from the customer's side of the counter
       merchant.torso.rotation.x = 0.28;
       const rest = t < 56 || t > 71.8;
-      const lookTarget = tmp.set(-0.2, 1.2, -1.95);
-      void lookTarget;
       const bal2 = Math.sin(t * 0.7) * 0.04;
       bal.tilt(t > 45 ? Math.min(0.12, (t - 45) * 0.01) * Math.sin(t * 1.5) * 0.5 + bal2 : bal2);
       handG.visible = false;
       if (!rest) {
-        // active hand: finger on the beads of the moving rod
+        merchant.torso.rotation.x = 0.36;
         const rod = st.activeRod >= 0 ? st.activeRod : 0;
         const rx = -ab.rodX(rod) + abG.position.x;
-        let tz = abG.position.z + (st.activeRod >= 0 ? 0.01 + (st.op * 0.0 + Math.sin(t * 6) * 0.01) : -0.06);
+        let tz = abG.position.z + (st.activeRod >= 0 ? 0.01 + Math.sin(t * 6) * 0.01 : -0.06);
         let tx = rx;
         let tyy = 1.04;
         if (st.activeRod >= 0) {
@@ -661,17 +661,26 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
           tz = abG.position.z - 0.12;
           tyy = 1.1;
         }
-        handG.visible = true;
-        hand.pose(0.0, 1.0, 0.25);
-        // fingertip is at local (0.029, ~0.18, 0) -> world (+x, 0, +z) after rotation
-        handG.position.set(tx - 0.029, tyy, tz - 0.17);
-        handG.rotation.set(0, 0.0, 0);
-        // other arm rests near the counter
-        tmp.set(0.35, 1.03, -2.2);
+        const macro = cam.position.z - abG.position.z > 0.14 && cam.position.distanceTo(abG.position) < 0.78;
+        if (macro) {
+          handG.visible = true;
+          hand.pose(0.0, 1.0, 0.25);
+          // fingertip is at local (0.029, ~0.18, 0) -> world (+x, 0, +z) after rotation
+          handG.position.set(tx - 0.029, tyy, tz - 0.17);
+          handG.rotation.set(0, 0.0, 0);
+          // his forearm rests on the counter beside the abacus (never in mid-air)
+          tmp.set(0.32, 1.02, -2.44);
+          reachArm(merchant, "R", tmp);
+        } else {
+          // his own hand on the beads, following the rod that is moving
+          tmp.set(tx, tyy + 0.045, tz + 0.01);
+          reachArm(merchant, "R", tmp);
+        }
+        // left hand braces on the counter at the near corner of the abacus
+        tmp.set(-0.44, 1.03, -2.42);
         reachArm(merchant, "L", tmp);
-        // forearm of the macro hand stands in for the right arm: pull the model's arm out of frame
-        merchant.armR.s.rotation.set(0.1, 0, -0.2);
-        merchant.armR.e.rotation.set(-0.3, 0, 0);
+        merchant.head.rotation.x = 0.26;
+        merchant.head.rotation.y = clamp((tx - merchant.group.position.x) * 0.9, -0.3, 0.3);
       } else {
         // idle gestures: counting on fingers, scratching head, etc.
         const bR = t > 51.7 && t < 54.0;
@@ -680,10 +689,10 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
           reachArm(merchant, "R", tmp);
           merchant.head.rotation.x = 0.08;
         } else {
-          tmp.set(0.3 + Math.sin(t * 1.2) * 0.1, 1.08 + Math.sin(t * 2.0) * 0.03, -2.0);
+          tmp.set(0.3 + Math.sin(t * 1.2) * 0.1, 1.08 + Math.sin(t * 2.0) * 0.03, -2.28);
           reachArm(merchant, "R", tmp);
         }
-        tmp.set(-0.55, 1.05, -2.1);
+        tmp.set(-0.5, 1.05, -2.38);
         reachArm(merchant, "L", tmp);
       }
       // customer holds a purse out at the pay moment
