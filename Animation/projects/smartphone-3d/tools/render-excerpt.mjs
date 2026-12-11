@@ -123,6 +123,15 @@ await page.waitForFunction(() => {
   return el && Number.isFinite(el.duration) && el.duration > 0;
 }, {timeout: 10000}).catch(() => {});
 await page.waitForTimeout(1500);
+// Capture the canvas element itself: full-viewport screenshots composite the
+// page background around a letterboxed canvas at large viewports, which reads
+// as a black frame even when the render is correct.
+const canvas = await page.$('canvas');
+if (!canvas) {
+  console.error('Render blocked: the page exposed no canvas element.');
+  await browser.close();
+  process.exit(2);
+}
 
 for (let i = 0; i < frames; i++) {
   const t = opts.start + i / opts.fps;
@@ -133,7 +142,7 @@ for (let i = 0; i < frames; i++) {
     el.currentTime = Math.min(time, Math.max(0, el.duration - 0.05));
     return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, t);
-  await page.screenshot({path: resolve(FRAMES, `frame-${String(i).padStart(5, '0')}.png`)});
+  await canvas.screenshot({path: resolve(FRAMES, `frame-${String(i).padStart(5, '0')}.png`)});
   if (i % 60 === 0) console.log(`  frame ${i}/${frames} @ ${t.toFixed(2)}s`);
 }
 await browser.close();

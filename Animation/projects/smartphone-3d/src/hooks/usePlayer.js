@@ -14,6 +14,11 @@ export function usePlayer({total = 0, onFrame, onMeta} = {}) {
   const el = useMemo(() => {
     const audio = new Audio(SRC);
     audio.preload = 'auto';
+    // Keep the element in the document (hidden) so external tools — the frame
+    // renderer, devtools — can seek it and observe metadata; a detached
+    // HTMLAudioElement is invisible to document.querySelector.
+    audio.style.display = 'none';
+    if (audio.parentNode !== document.body) document.body.appendChild(audio);
     return audio;
   }, []);
   const elRef = useRef(el);
@@ -119,7 +124,9 @@ export function usePlayer({total = 0, onFrame, onMeta} = {}) {
     const onPause = () => setStatus(s => (s === 'ended' ? s : 'paused'));
     const onEnded = () => setStatus('ended');
     const onError = () => setStatus('error');
+    const onSeeked = () => onFrame?.(el.currentTime);
     el.addEventListener('loadedmetadata', onMeta);
+    el.addEventListener('seeked', onSeeked);
     el.addEventListener('playing', onPlaying);
     el.addEventListener('waiting', onWaiting);
     el.addEventListener('pause', onPause);
@@ -132,6 +139,7 @@ export function usePlayer({total = 0, onFrame, onMeta} = {}) {
       el.removeEventListener('pause', onPause);
       el.removeEventListener('ended', onEnded);
       el.removeEventListener('error', onError);
+      el.removeEventListener('seeked', onSeeked);
     };
   }, [el]);
 

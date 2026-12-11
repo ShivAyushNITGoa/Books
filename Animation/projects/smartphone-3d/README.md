@@ -14,6 +14,8 @@ npm run build      # single-file dist/index.html (all JS/CSS inlined)
 npm run preview    # serve dist/
 npm run qa         # contact-sheet capture (needs a browser — see below)
 npm run render:excerpt -- --seconds 30   # frame-exact excerpt (needs a browser + ffmpeg; uses the bundled @sparticuz/chromium when present, CHROMIUM_LIBS overrides its shared-library path)
+# ?quality=2k renders the 2560x1440 master canvas; frames are captured from the
+# canvas element, never the viewport, so large viewports cannot letterbox them.
 npm run test:player # transport regression test (no browser required)
 ```
 
@@ -121,5 +123,10 @@ That pass also found and fixed three runtime faults:
   dispose method aborted a chapter switch mid-draw. It is now optional.
 
 `tools/qa.mjs` remains the contact-sheet harness for full-resolution review; the
-midpoint sweep above is the automated black-frame check. No full render or export
-is claimed here.
+midpoint sweep above is the automated black-frame check.
+
+Resolution caveat: in this sandbox's software renderer (SwiftShader, no GPU), a
+2560x1440 canvas renders a black frame — the browser reports no error, the
+drawing buffer is simply not composited. 1920x1080 is the highest verified
+capture resolution here; the 2K master should be rendered on a GPU-backed
+machine (or a machine with `/dev/dri`).

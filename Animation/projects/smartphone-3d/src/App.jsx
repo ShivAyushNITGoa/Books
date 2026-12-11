@@ -7,7 +7,7 @@ import {usePlayer} from './hooks/usePlayer.js';
 import chaptersData from '../data/chapters.json';
 
 const PREFS_KEY = 'smartphone-3d/prefs';
-const QUALITY = {'540p': [960, 540], '720p': [1280, 720], '1080p': [1920, 1080]};
+const QUALITY = {'540p': [960, 540], '720p': [1280, 720], '1080p': [1920, 1080], '2k': [2560, 1440]};
 
 function fmt(n, tenths = false) {
   if (!Number.isFinite(n)) return '0:00';
@@ -55,7 +55,15 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [fullscreen, setFullscreen] = useState(false);
   const [chrome, setChrome] = useState(true);
-  const [quality, setQuality] = useState(prefsRef.current.quality);
+  const urlQuality = (() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('quality');
+      return q && QUALITY[q] ? q : null;
+    } catch {
+      return null;
+    }
+  })();
+  const [quality, setQuality] = useState(urlQuality || prefsRef.current.quality);
   const [fatalError, setFatalError] = useState('');
   const insetRef = useRef(150);
   const scrubbingRef = useRef(false);
@@ -70,7 +78,9 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(''), 3200);
   }, []);
 
+  const lastFrameRef = useRef(0);
   const drawAt = useCallback((t) => {
+    lastFrameRef.current = t;
     const renderer = rendererRef.current;
     if (renderer?.failed) {
       setFatalError('The WebGL context was lost — reload the page to restore the 3D view.');
@@ -178,6 +188,9 @@ export default function App() {
     const [width, height] = QUALITY[quality] || QUALITY['1080p'];
     rendererRef.current?.setResolution(width, height);
     overlayRef.current?.setResolution(width, height);
+    // Resizing a canvas clears its drawing buffer; repaint the last frame so
+    // switching quality (or opening ?quality=2k) never leaves a blank page.
+    if (rendererRef.current) drawAt(lastFrameRef.current);
   }, [quality]);
 
   // --- audio levels ------------------------------------------------------
@@ -296,7 +309,7 @@ export default function App() {
             {statusLabel}
           </span>
           <div className="flex items-center gap-1 rounded-full border border-white/15 bg-ink/55 px-1.5 py-1 text-[10px] backdrop-blur">
-            {Object.keys(QUALITY).map(q => (
+            {Object.keys(QUALITY).filter(q => q !== '2k').map(q => (
               <button key={q} onClick={() => setQuality(q)} className={`rounded-full px-2 py-0.5 ${quality === q ? 'bg-white/18 text-white' : 'text-white/50 hover:text-white/85'}`}>{q}</button>
             ))}
           </div>
