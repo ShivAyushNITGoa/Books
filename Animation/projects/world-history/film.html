@@ -284,6 +284,7 @@
     import * as THREE from './vendor/three.module.js';
     import { updateCinemaCamera } from './direction/camera.js';
     import { createScene01BigBang } from './world/scene01-bigbang.js';
+    import { drawScene02Prehistoric } from './world/scene02-prehistoric.js';
 
     let STAGES_META = [];
     fetch('./direction/stages.json').then(r => r.json()).then(d => { STAGES_META = d; }).catch(() => {});
@@ -846,7 +847,11 @@
         }
         renderer.render(scene3, camera3);
       } else if (s.mode === '2D') {
-        draw2DScene(s.visual, t);
+        if (s.visual === 'prehistoric') {
+          drawScene02Prehistoric(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
+        } else {
+          draw2DScene(s.visual, t);
+        }
       } else if (s.mode === 'MAP') {
         drawMapShotOverlay(s.id, t, prog);
         try {
