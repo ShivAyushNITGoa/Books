@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Entire History of the World — 3D + 2D + Live Atlas Documentary</title>
+  <style>
+    :root {
+      --bg: #050a14;
+      --panel: rgba(8, 16, 30, 0.86);
+      --border: rgba(148, 163, 184, 0.25);
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #030712;
+    }
+    #threeCanvas, #twoDCanvas, #mapFrame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      transition: opacity 0.65s ease;
+    }
+    #mapFrame { z-index: 1; opacity: 0; pointer-events: none; }
+    #threeCanvas { z-index: 2; opacity: 0; pointer-events: none; }
+    #twoDCanvas { z-index: 3; opacity: 0; pointer-events: none; }
+    .layer-visible { opacity: 1 !important; }
+    #mapFrame.layer-visible { pointer-events: auto; }
+
+    /* Top cinematic HUD */
+    .top-hud {
+      position: absolute;
+      top: 16px; left: 20px; right: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .badge-box {
+      pointer-events: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .scene-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .scene-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .nav-links {
+      pointer-events: auto;
+      display: flex;
+      gap: 8px;
+    }
+    .nav-links a, .ctrl-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover, .ctrl-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .ctrl-btn.primary {
+      background: var(--gold);
+      color: #0b1120;
+      border-color: var(--gold);
+    }
+    .ctrl-btn.primary:hover {
+      background: #fbbf24;
+      color: #0b1120;
+    }
+
+    /* Subtitle bar */
+    .subtitle-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      z-index: 20;
+      max-width: 820px;
+      width: calc(100% - 48px);
+      text-align: center;
+      pointer-events: none;
+    }
+    .subtitle-text {
+      display: inline-block;
+      background: rgba(3, 7, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #f8fafc;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    /* Bottom transport bar */
+    .transport {
+      position: absolute;
+      left: 20px; right: 20px; bottom: 16px;
+      z-index: 20;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .scrubber-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .scene-dots {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 4px;
+    }
+    .scene-dot {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .scene-dot:hover { background: rgba(245, 158, 11, 0.6); }
+    .scene-dot.done { background: rgba(56, 189, 248, 0.65); }
+    .scene-dot.active { background: var(--gold); box-shadow: 0 0 8px rgba(245, 158, 11, 0.8); }
+    .time-readout {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 78px;
+      text-align: right;
+    }
+
+    /* Start overlay */
+    #startOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.78), rgba(2, 6, 23, 0.94));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 16px;
+    }
+    #startOverlay h1 {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #f8fafc, #fbbf24, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    #startOverlay p {
+      max-width: 620px;
+      color: #cbd5e1;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    #startBtn {
+      margin-top: 8px;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold);
+      color: #0b1120;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.45);
+      transition: transform 0.15s ease;
+    }
+    #startBtn:hover { transform: scale(1.04); }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <iframe id="mapFrame" src="./index.html?render=1" title="Live 50m Political World History Map"></iframe>
+    <canvas id="threeCanvas"></canvas>
+    <canvas id="twoDCanvas"></canvas>
+
+    <div class="top-hud">
+      <div class="badge-box">
+        <div>
+          <div class="scene-num" id="sceneNum">SCENE 01 / 20</div>
+          <div class="scene-title" id="sceneTitle">The Big Bang & Formation of Earth</div>
+        </div>
+        <span class="mode-pill" id="modePill">3D Universe</span>
+      </div>
+      <div class="nav-links">
+        <a href="./index.html">🗺 Interactive 50m Atlas</a>
+      </div>
+    </div>
+
+    <div class="subtitle-wrap">
+      <div class="subtitle-text" id="subtitleText">Click Play Documentary to begin the 20-scene narrated 3D, 2D & Live Map journey.</div>
+    </div>
+
+    <div class="transport">
+      <button class="ctrl-btn" id="prevBtn">⏮ Prev</button>
+      <button class="ctrl-btn primary" id="playBtn">▶ Play</button>
+      <button class="ctrl-btn" id="nextBtn">Next ⏭</button>
+      <div class="scrubber-wrap">
+        <div class="scene-dots" id="sceneDots"></div>
+      </div>
+      <div class="time-readout" id="timeReadout">0:00 / 0:00</div>
+    </div>
+
+    <div id="startOverlay">
+      <h1>The Entire History of the World</h1>
+      <p>20-scene narrated documentary combining custom <strong>3D WebGL (Three.js)</strong> cosmic & planetary environments, <strong>2D Canvas</strong> historical dioramas, and our live <strong>50m Political World History Map</strong> (with 100 coastline-clipped empires & official Survey of India map).</p>
+      <button id="startBtn">▶ Start Narrated Documentary</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from './vendor/three.module.js';
+
+    const SCENES = [
+      { id: 1, title: 'The Big Bang & Formation of Earth', mode: '3D', badge: '3D Universe', visual: 'bigbang',
+        text: 'Before there were empires, borders, or even a single grain of sand, there was a hot, dense spark 13.8 billion years ago — forging stars, elements, and a rocky blue world called Earth.' },
+      { id: 2, title: 'Microbes, Cambrian Explosion & Dinosaurs', mode: '2D', badge: '2D Prehistoric', visual: 'prehistoric',
+        text: 'Cyanobacteria filled the sky with oxygen, the Cambrian Explosion filled the oceans with life, dinosaurs ruled for 160 million years, and a single asteroid 66 million years ago cleared the stage for mammals.' },
+      { id: 3, title: 'Homo Sapiens & Global Peopling', mode: 'MAP', badge: 'Live 50m Map', mapT: 0.03,
+        text: 'Around 300,000 years ago in Africa, Homo sapiens emerged — walking out of Africa across Asia, sailing to Australia 65,000 years ago, entering Europe, and crossing Beringia into the Americas.' },
+      { id: 4, title: 'End of the Ice Age & Origins of Agriculture', mode: '2D', badge: '2D River Valley', visual: 'agriculture',
+        text: 'Around 12,000 years ago, humans began planting wheat, rice, maize, and potatoes — allowing permanent villages, pottery, and the first cities to rise along great river valleys.' },
+      { id: 5, title: 'Writing, Bronze Age & Collapse', mode: 'MAP', badge: 'Live 50m Map', mapT: 0.14,
+        text: 'Around 3200 BCE, accountants in Sumer invented writing. Bronze metallurgy linked Mesopotamia, Egypt, the Indus, Hittites, and Minoan Crete until the Late Bronze Age Collapse around 1200 BCE.' },
+      { id: 6, title: 'Iron Age, Axial Age & Persian Empire', mode: 'MAP', badge: 'Live 50m Map', mapT: 0.34,
+        text: 'Around 500 BCE, the Buddha, Mahavira, Confucius, Laozi, and Greek philosophers transformed human thought while the Achaemenid Persian Empire built the first great transcontinental highway system.' },
+      { id: 7, title: 'Classical Empires', mode: 'MAP', badge: 'Live 50m Map', mapT: 0.46,
+        text: 'The Mauryan Empire unified South Asia, Qin and Han China opened the Silk Road, Rome built aqueducts and law from Britain to Egypt, and Teotihuacan and the Classic Maya raised pyramids across the Atlantic.' },
+      { id: 8, title: 'Afro-Eurasian Golden Ages', mode: 'MAP', badge: 'Live 50m Map', mapT: 0.62,
+        text: 'The Caliphates made Baghdad a beacon of science, Tang and Song China invented paper currency, the compass, movable type, and gunpowder, while the Chola, Khmer, and Ghana-Mali linked oceans and deserts.' },
+      { id: 9, title: 'Mongol Empire, Pax Mongolica & Black Death', mode: 'MAP', badge: 'Live 50m Map', mapT: 0.72,
+        text: 'In 1206, Genghis Khan united the Mongol steppe into the largest contiguous land empire in history — linking China, Persia, and Europe, and later carrying the Black Death across Afro-Eurasia.' },
+      { id: 10, title: '1492 & The Columbian Exchange', mode: '3D', badge: '3D Ocean Globe', visual: 'columbian',
+        text: 'In 1492, Iberian caravels crossed the Atlantic, permanently linking the Eastern and Western Hemispheres — reshaping global crops, ecosystems, empires, and human history.' },
+      { id: 11, title: 'Gunpowder Empires of Eurasia', mode: 'MAP', badge: 'Live 50m Map', mapT: 0.80,
+        text: 'The Ottomans, Safavids, Mughals, Marathas, Sikhs, and Ming-Qing China dominated Eurasian art, trade, and governance.' },
+      { id: 12, title: 'Scientific Revolution & Enlightenment', mode: '3D', badge: '3D Solar Orrery', visual: 'orrery',
+        text: 'The printing press, Copernicus, Galileo, and Newton rewrote the laws of the cosmos while the American, French, Haitian, and Latin American revolutions challenged monarchy and slavery.' },
+      { id: 13, title: 'Industrial Revolution & Global Resistance', mode: '2D', badge: '2D Industrial', visual: 'industrial',
+        text: 'Coal, steam, railways, and telegraphs shrank the planet and multiplied human energy, while fueling global imperialism met by fierce resistance across Asia and Africa.' },
+      { id: 14, title: 'World Wars & The Atomic Age (1914–1945)', mode: 'MAP', badge: 'Live 50m Map', mapT: 0.90,
+        text: 'Two mechanized world wars toppled empires, scarred humanity with the Holocaust, and inaugurated the Atomic Age in 1945 — leading nations to found the United Nations.' },
+      { id: 15, title: 'Decolonization, Cold War & Moon Landing', mode: '3D', badge: '3D Apollo 1969', visual: 'apollo',
+        text: 'Independence movements ended centuries of colonial rule across Asia and Africa, while the Cold War propelled humanity into orbit and onto the Moon in 1969.' },
+      { id: 16, title: 'Globalization & The World Wide Web', mode: '3D', badge: '3D Connected Earth', visual: 'connected',
+        text: 'After 1989–1991, fiber-optic cables, container ships, and the World Wide Web connected billions in real time, lifting hundreds of millions out of extreme poverty.' },
+      { id: 17, title: '21st-Century Climate & Clean Energy', mode: '2D', badge: '2D Clean Energy', visual: 'cleanenergy',
+        text: 'Shared 21st-century tests — financial crises, COVID-19, and rising global temperatures — accelerated a historic race toward solar power, grid batteries, and clean energy.' },
+      { id: 18, title: 'AI, Deep Space & Artemis (Mid-2020s)', mode: '3D', badge: '3D AI & Artemis', visual: 'ai_space',
+        text: 'Frontier AI began assisting scientists in protein folding, materials, and medicine, while reusable rockets and the Artemis program opened a new chapter beyond Earth.' },
+      { id: 19, title: 'Mosaic of Civilizations (December 2026)', mode: 'MAP', badge: 'Live 50m Map', mapT: 1.0,
+        text: 'From the first clay tablets of Sumer to December 2026, no single civilization built the modern world alone; it is a mosaic shaped by every continent.' },
+      { id: 20, title: 'The Next Chapter Belongs to Us', mode: '3D', badge: '3D Pale Blue Dot', visual: 'finale',
+        text: '13.8 billion years of cosmic history, 300,000 years of human ingenuity, and a hundred empires on one fragile blue world. The next chapter is not yet written — it belongs to us.' }
+    ];
+
+    const mapFrame = document.getElementById('mapFrame');
+    const threeCanvas = document.getElementById('threeCanvas');
+    const twoDCanvas = document.getElementById('twoDCanvas');
+    const ctx2d = twoDCanvas.getContext('2d');
+
+    const sceneNumEl = document.getElementById('sceneNum');
+    const sceneTitleEl = document.getElementById('sceneTitle');
+    const modePillEl = document.getElementById('modePill');
+    const subtitleEl = document.getElementById('subtitleText');
+    const timeReadout = document.getElementById('timeReadout');
+    const playBtn = document.getElementById('playBtn');
+    const dotsWrap = document.getElementById('sceneDots');
+
+    let currentIdx = 0;
+    let isPlaying = false;
+    const audio = new Audio();
+
+    // Build 20 scene dots
+    SCENES.forEach((s, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'scene-dot';
+      dot.title = `${i + 1}. ${s.title}`;
+      dot.onclick = () => loadScene(i, true);
+      dotsWrap.appendChild(dot);
+    });
+
+    // ===================== THREE.JS 3D ENGINE =====================
+    const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene3 = new THREE.Scene();
+    const camera3 = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera3.position.set(0, 1.5, 9);
+
+    const ambLight = new THREE.AmbientLight(0x64748b, 1.1);
+    const sunLight = new THREE.PointLight(0xfff4d6, 3.2, 100);
+    sunLight.position.set(10, 6, 10);
+    scene3.add(ambLight, sunLight);
+
+    // Persistent starfield
+    const starGeo = new THREE.BufferGeometry();
+    const starCount = 3000;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount * 3; i++) starPos[i] = (Math.random() - 0.5) * 140;
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.22, transparent: true, opacity: 0.85 });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene3.add(stars);
+
+    const activeGroup = new THREE.Group();
+    scene3.add(activeGroup);
+
+    function clear3D() {
+      while (activeGroup.children.length) activeGroup.remove(activeGroup.children[0]);
+    }
+
+    let current3DType = '';
+    function build3DScene(type) {
+      current3DType = type;
+      clear3D();
+      camera3.position.set(0, 1.5, 9);
+      camera3.lookAt(0, 0, 0);
+
+      if (type === 'bigbang') {
+        const core = new THREE.Mesh(
+          new THREE.SphereGeometry(1.1, 32, 32),
+          new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+        );
+        const halo = new THREE.Mesh(
+          new THREE.SphereGeometry(1.7, 32, 32),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28, wireframe: true })
+        );
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(3.2, 0.08, 16, 100),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65 })
+        );
+        ring.rotation.x = Math.PI * 0.42;
+        activeGroup.add(core, halo, ring);
+      } else if (type === 'columbian' || type === 'connected' || type === 'finale') {
+        const earth = new THREE.Mesh(
+          new THREE.SphereGeometry(2.3, 48, 48),
+          new THREE.MeshStandardMaterial({
+            color: type === 'columbian' ? 0x1d4ed8 : 0x0ea5e9,
+            roughness: 0.45, metalness: 0.15,
+            emissive: 0x082f49, emissiveIntensity: 0.5
+          })
+        );
+        const grid = new THREE.Mesh(
+          new THREE.SphereGeometry(2.36, 24, 18),
+          new THREE.MeshBasicMaterial({ color: type === 'connected' ? 0x38bdf8 : 0x22c55e, wireframe: true, transparent: true, opacity: 0.32 })
+        );
+        const atmo = new THREE.Mesh(
+          new THREE.SphereGeometry(2.55, 32, 32),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14 })
+        );
+        activeGroup.add(earth, grid, atmo);
+        if (type === 'connected') {
+          for (let i = 0; i < 6; i++) {
+            const arc = new THREE.Mesh(
+              new THREE.TorusGeometry(2.7 + i * 0.14, 0.02, 8, 80),
+              new THREE.MeshBasicMaterial({ color: i % 2 ? 0xfbbf24 : 0x38bdf8, transparent: true, opacity: 0.7 })
+            );
+            arc.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+            activeGroup.add(arc);
+          }
+        }
+      } else if (type === 'orrery') {
+        const sun = new THREE.Mesh(new THREE.SphereGeometry(0.95, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+        activeGroup.add(sun);
+        const planets = [
+          { r: 2.0, size: 0.25, col: 0x38bdf8 },
+          { r: 3.1, size: 0.22, col: 0xef4444 },
+          { r: 4.5, size: 0.45, col: 0xeab308, ring: true }
+        ];
+        planets.forEach((p, idx) => {
+          const orbit = new THREE.Mesh(
+            new THREE.TorusGeometry(p.r, 0.015, 8, 96),
+            new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.5 })
+          );
+          orbit.rotation.x = Math.PI / 2;
+          const pivot = new THREE.Group();
+          pivot.userData.speed = 0.7 / (idx + 1);
+          const mesh = new THREE.Mesh(new THREE.SphereGeometry(p.size, 24, 24), new THREE.MeshStandardMaterial({ color: p.col }));
+          mesh.position.x = p.r;
+          pivot.add(mesh);
+          if (p.ring) {
+            const sring = new THREE.Mesh(new THREE.TorusGeometry(p.size * 1.7, 0.05, 8, 48), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+            sring.rotation.x = Math.PI * 0.4;
+            mesh.add(sring);
+          }
+          activeGroup.add(orbit, pivot);
+        });
+      } else if (type === 'apollo') {
+        const earth = new THREE.Mesh(new THREE.SphereGeometry(1.7, 36, 36), new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x082f49 }));
+        earth.position.x = -3.0;
+        const moon = new THREE.Mesh(new THREE.SphereGeometry(0.7, 32, 32), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 }));
+        moon.position.x = 3.2;
+        const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-1.3, 0.4, 0), new THREE.Vector3(0.2, 2.4, 0.5), new THREE.Vector3(2.5, 0.2, 0));
+        const pts = curve.getPoints(60);
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xfbbf24 }));
+        const ship = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        ship.userData.curve = curve;
+        activeGroup.add(earth, moon, line, ship);
+      } else if (type === 'ai_space') {
+        const nodes = [];
+        for (let i = 0; i < 28; i++) {
+          const n = new THREE.Mesh(
+            new THREE.SphereGeometry(0.14, 16, 16),
+            new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xf59e0b : 0x38bdf8 })
+          );
+          n.position.set((Math.random() - 0.5) * 5.5, (Math.random() - 0.5) * 4.0, (Math.random() - 0.5) * 4.5);
+          nodes.push(n);
+          activeGroup.add(n);
+        }
+        const linePts = [];
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            if (nodes[i].position.distanceTo(nodes[j].position) < 2.4) {
+              linePts.push(nodes[i].position, nodes[j].position);
+            }
+          }
+        }
+        const net = new THREE.LineSegments(
+          new THREE.BufferGeometry().setFromPoints(linePts),
+          new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.38 })
+        );
+        activeGroup.add(net);
+      }
+    }
+
+    // ===================== 2D CANVAS DIORAMA ENGINE =====================
+    function draw2DScene(visual, t) {
+      const w = twoDCanvas.width, h = twoDCanvas.height;
+      ctx2d.clearRect(0, 0, w, h);
+
+      if (visual === 'prehistoric') {
+        const grad = ctx2d.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#042f2e'); grad.addColorStop(0.55, '#0f766e'); grad.addColorStop(1, '#020617');
+        ctx2d.fillStyle = grad; ctx2d.fillRect(0, 0, w, h);
+        // Rising oxygen bubbles
+        for (let i = 0; i < 45; i++) {
+          const x = ((i * 97) % w);
+          const y = h - ((t * 55 + i * 63) % h);
+          ctx2d.beginPath();
+          ctx2d.arc(x, y, 3 + (i % 5), 0, Math.PI * 2);
+          ctx2d.fillStyle = 'rgba(153, 246, 228, 0.35)';
+          ctx2d.fill();
+        }
+        // Prehistoric horizon & glowing Chicxulub meteor streak
+        ctx2d.fillStyle = '#064e3b';
+        ctx2d.beginPath(); ctx2d.moveTo(0, h * 0.78);
+        for (let x = 0; x <= w; x += 40) ctx2d.lineTo(x, h * 0.75 + Math.sin(x * 0.015) * 18);
+        ctx2d.lineTo(w, h); ctx2d.lineTo(0, h); ctx2d.fill();
+        const mx = w * (0.85 - ((t * 0.12) % 0.7));
+        const my = h * (0.12 + ((t * 0.12) % 0.7) * 0.7);
+        const mg = ctx2d.createLinearGradient(mx, my, mx + 120, my - 90);
+        mg.addColorStop(0, '#fef08a'); mg.addColorStop(0.4, '#f97316'); mg.addColorStop(1, 'transparent');
+        ctx2d.strokeStyle = mg; ctx2d.lineWidth = 8;
+        ctx2d.beginPath(); ctx2d.moveTo(mx, my); ctx2d.lineTo(mx + 120, my - 90); ctx2d.stroke();
+      } else if (visual === 'agriculture') {
+        const grad = ctx2d.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#1e3a8a'); grad.addColorStop(0.45, '#f59e0b'); grad.addColorStop(1, '#451a03');
+        ctx2d.fillStyle = grad; ctx2d.fillRect(0, 0, w, h);
+        // Sun
+        ctx2d.beginPath(); ctx2d.arc(w * 0.5, h * 0.44, 65, 0, Math.PI * 2);
+        ctx2d.fillStyle = 'rgba(254, 240, 138, 0.85)'; ctx2d.fill();
+        // River valley & golden wheat waves
+        ctx2d.fillStyle = '#92400e'; ctx2d.fillRect(0, h * 0.52, w, h * 0.48);
+        ctx2d.fillStyle = '#0284c7';
+        ctx2d.beginPath();
+        ctx2d.moveTo(w * 0.46, h * 0.52); ctx2d.quadraticCurveTo(w * 0.35, h * 0.75, w * 0.42, h);
+        ctx2d.lineTo(w * 0.58, h); ctx2d.quadraticCurveTo(w * 0.50, h * 0.75, w * 0.54, h * 0.52);
+        ctx2d.fill();
+        // Ziggurat silhouette
+        ctx2d.fillStyle = '#451a03';
+        ctx2d.fillRect(w * 0.68, h * 0.45, 130, 35);
+        ctx2d.fillRect(w * 0.695, h * 0.41, 100, 30);
+        ctx2d.fillRect(w * 0.715, h * 0.37, 60, 26);
+      } else if (visual === 'industrial') {
+        const grad = ctx2d.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#1f2937'); grad.addColorStop(0.55, '#9a3412'); grad.addColorStop(1, '#111827');
+        ctx2d.fillStyle = grad; ctx2d.fillRect(0, 0, w, h);
+        // Rotating brass gears
+        const drawGear = (cx, cy, r, teeth, rot, col) => {
+          ctx2d.save(); ctx2d.translate(cx, cy); ctx2d.rotate(rot);
+          ctx2d.strokeStyle = col; ctx2d.lineWidth = 10;
+          ctx2d.beginPath(); ctx2d.arc(0, 0, r, 0, Math.PI * 2); ctx2d.stroke();
+          for (let i = 0; i < teeth; i++) {
+            const a = (i / teeth) * Math.PI * 2;
+            ctx2d.beginPath(); ctx2d.moveTo(Math.cos(a) * (r - 8), Math.sin(a) * (r - 8));
+            ctx2d.lineTo(Math.cos(a) * (r + 16), Math.sin(a) * (r + 16)); ctx2d.stroke();
+          }
+          ctx2d.restore();
+        };
+        drawGear(w * 0.25, h * 0.48, 70, 12, t * 0.6, '#d97706');
+        drawGear(w * 0.36, h * 0.56, 50, 10, -t * 0.85, '#f59e0b');
+        drawGear(w * 0.75, h * 0.44, 85, 14, t * 0.45, '#b45309');
+        // Railway viaduct & moving train
+        ctx2d.fillStyle = '#0f172a'; ctx2d.fillRect(0, h * 0.74, w, 14);
+        const tx = ((t * 140) % (w + 260)) - 200;
+        ctx2d.fillStyle = '#f8fafc'; ctx2d.fillRect(tx, h * 0.68, 160, 32);
+      } else if (visual === 'cleanenergy') {
+        const grad = ctx2d.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#0c4a6e'); grad.addColorStop(0.55, '#0284c7'); grad.addColorStop(1, '#064e3b');
+        ctx2d.fillStyle = grad; ctx2d.fillRect(0, 0, w, h);
+        // Spinning wind turbines
+        [0.22, 0.48, 0.76].forEach((fx, idx) => {
+          const cx = w * fx, cy = h * 0.42;
+          ctx2d.strokeStyle = '#e2e8f0'; ctx2d.lineWidth = 6;
+          ctx2d.beginPath(); ctx2d.moveTo(cx, cy); ctx2d.lineTo(cx, h * 0.78); ctx2d.stroke();
+          ctx2d.save(); ctx2d.translate(cx, cy); ctx2d.rotate(t * (1.8 + idx * 0.25));
+          for (let b = 0; b < 3; b++) {
+            ctx2d.rotate((Math.PI * 2) / 3);
+            ctx2d.beginPath(); ctx2d.moveTo(0, 0); ctx2d.lineTo(0, -78); ctx2d.stroke();
+          }
+          ctx2d.restore();
+        });
+        // Solar panels grid
+        ctx2d.fillStyle = '#0f172a'; ctx2d.fillRect(0, h * 0.76, w, h * 0.24);
+        for (let x = 40; x < w - 40; x += 90) {
+          ctx2d.fillStyle = '#0ea5e9';
+          ctx2d.fillRect(x, h * 0.80, 68, 34);
+        }
+      }
+    }
+
+    // ===================== SCENE CONTROLLER =====================
+    function loadScene(idx, autoplay = false) {
+      currentIdx = Math.max(0, Math.min(SCENES.length - 1, idx));
+      const s = SCENES[currentIdx];
+
+      sceneNumEl.textContent = `SCENE ${String(s.id).padStart(2, '0')} / 20`;
+      sceneTitleEl.textContent = s.title;
+      modePillEl.textContent = s.badge;
+      subtitleEl.textContent = s.text;
+
+      // Update dots
+      Array.from(dotsWrap.children).forEach((el, i) => {
+        el.className = 'scene-dot' + (i < currentIdx ? ' done' : i === currentIdx ? ' active' : '');
+      });
+
+      // Toggle visual layers
+      mapFrame.classList.toggle('layer-visible', s.mode === 'MAP');
+      threeCanvas.classList.toggle('layer-visible', s.mode === '3D');
+      twoDCanvas.classList.toggle('layer-visible', s.mode === '2D');
+
+      if (s.mode === '3D') {
+        build3DScene(s.visual);
+      } else if (s.mode === 'MAP') {
+        try {
+          if (mapFrame.contentWindow && typeof mapFrame.contentWindow.setTimeline === 'function') {
+            mapFrame.contentWindow.setTimeline(s.mapT, 1.0);
+          }
+        } catch (e) {}
+      }
+
+      audio.src = `./audio/vo-${String(s.id).padStart(2, '0')}.mp3`;
+      if (autoplay) {
+        isPlaying = true;
+        playBtn.textContent = '⏸ Pause';
+        audio.play().catch(() => {});
+      }
+    }
+
+    audio.addEventListener('ended', () => {
+      if (isPlaying && currentIdx < SCENES.length - 1) {
+        loadScene(currentIdx + 1, true);
+      } else {
+        isPlaying = false;
+        playBtn.textContent = '▶ Replay';
+      }
+    });
+
+    const fmt = sec => {
+      if (!isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    };
+
+    document.getElementById('startBtn').onclick = () => {
+      document.getElementById('startOverlay').style.display = 'none';
+      loadScene(0, true);
+    };
+    playBtn.onclick = () => {
+      if (isPlaying) {
+        isPlaying = false; audio.pause(); playBtn.textContent = '▶ Play';
+      } else {
+        isPlaying = true; audio.play().catch(() => {}); playBtn.textContent = '⏸ Pause';
+      }
+    };
+    document.getElementById('prevBtn').onclick = () => loadScene(currentIdx - 1, isPlaying);
+    document.getElementById('nextBtn').onclick = () => loadScene(currentIdx + 1, isPlaying);
+
+    function resize() {
+      const w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h);
+      camera3.aspect = w / h;
+      camera3.updateProjectionMatrix();
+      twoDCanvas.width = w;
+      twoDCanvas.height = h;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    loadScene(0, false);
+
+    // Main animation loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const s = SCENES[currentIdx];
+
+      timeReadout.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+
+      if (s.mode === '3D') {
+        stars.rotation.y = t * 0.015;
+        if (current3DType === 'bigbang') {
+          activeGroup.rotation.y = t * 0.35;
+          const pulse = 1 + Math.sin(t * 2.5) * 0.12;
+          activeGroup.scale.set(pulse, pulse, pulse);
+        } else if (current3DType === 'orrery') {
+          activeGroup.children.forEach(c => { if (c.userData.speed) c.rotation.y = t * c.userData.speed; });
+        } else if (current3DType === 'apollo') {
+          activeGroup.children.forEach(c => {
+            if (c.userData.curve) {
+              const u = (t * 0.12) % 1;
+              const pos = c.userData.curve.getPoint(u);
+              c.position.copy(pos);
+            }
+          });
+        } else {
+          activeGroup.rotation.y = t * 0.22;
+          activeGroup.rotation.x = Math.sin(t * 0.3) * 0.12;
+        }
+        renderer.render(scene3, camera3);
+      } else if (s.mode === '2D') {
+        draw2DScene(s.visual, t);
+      } else if (s.mode === 'MAP') {
+        try {
+          if (mapFrame.contentWindow && typeof mapFrame.contentWindow.setTimeline === 'function') {
+            mapFrame.contentWindow.setTimeline(s.mapT, t);
+          }
+        } catch (e) {}
+      }
+    }
+    animate();
+  </script>
+</body>
+</html>
