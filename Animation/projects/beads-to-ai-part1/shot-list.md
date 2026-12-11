@@ -1,0 +1,42 @@
+# Shot list: From Beads to AI, part 1 (0:00-1:30)
+
+| # | Shot | Start | End | World |
+|---|---|---|---|---|
+| 1 | phone-1 | 0 | 1.4 | tech |
+| 2 | phone-2 | 1.4 | 3.9 | tech |
+| 3 | ins-books | 3.9 | 5.2 | tech |
+| 4 | ins-globe | 5.2 | 7.3 | tech |
+| 5 | ins-image | 7.3 | 8.1 | tech |
+| 6 | ins-music | 8.1 | 9.0 | tech |
+| 7 | chip-fly | 9.0 | 11.4 | tech |
+| 8 | ws-wide | 11.4 | 14.9 | workshop |
+| 9 | ws-gears | 14.9 | 17.1 | workshop |
+| 10 | ws-nopower | 17.1 | 18.3 | workshop |
+| 11 | ws-noscreen | 18.3 | 19.25 | workshop |
+| 12 | ws-nosoft | 19.25 | 20.2 | workshop |
+| 13 | ws-bronze | 20.2 | 23.95 | workshop |
+| 14 | abacus-first | 23.95 | 25.9 | market |
+| 15 | eras | 25.9 | 29.12 | tech |
+| 16 | globe-title | 29.12 | 33.0 | market |
+| 17 | calc-gears | 33.0 | 35.5 | tech |
+| 18 | calc-chip | 35.5 | 38.4 | tech |
+| 19 | mkt-crane | 38.4 | 44.2 | market |
+| 20 | mkt-pan | 44.2 | 48.0 | market |
+| 21 | mkt-customers | 48.0 | 50.3 | market |
+| 22 | mkt-merchant | 50.3 | 54.14 | market |
+| 23 | tally | 54.14 | 56.7 | market |
+| 24 | abacus-reveal | 56.7 | 58.85 | market |
+| 25 | beads-rows | 58.85 | 64.77 | market |
+| 26 | beads-add | 64.77 | 66.5 | market |
+| 27 | beads-sub | 66.5 | 69.2 | market |
+| 28 | mkt-power | 69.2 | 71.5 | market |
+| 29 | globe-pins | 71.5 | 76.14 | market |
+| 30 | dev-tally | 76.14 | 77.2 | market |
+| 31 | dev-cord | 77.2 | 78.3 | market |
+| 32 | dev-board | 78.3 | 79.4 | market |
+| 33 | dev-abacus | 79.4 | 80.4 | market |
+| 34 | mkt-wish | 80.4 | 82.62 | market |
+| 35 | ws-push | 82.62 | 85.45 | workshop |
+| 36 | ws-pullout | 85.45 | 87.2 | workshop |
+| 37 | sea-dusk | 87.2 | 88.7 | sea |
+| 38 | seabed | 88.7 | 90 | seabed |

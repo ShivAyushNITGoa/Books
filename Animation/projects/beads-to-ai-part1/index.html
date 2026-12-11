@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>From Beads to AI, part 1</title>
+<style>
+  body{margin:0;background:#06070a;color:#e8eef2;font:15px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+  main{display:grid;gap:12px;justify-items:center;width:min(96vw,1500px)}
+  canvas{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;box-shadow:0 16px 70px #0009;background:#000}
+  .bar{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%}
+  button{font:inherit;padding:8px 20px;border:0;border-radius:30px;background:#f2c365;color:#2b2112;cursor:pointer}
+  input{width:100%}
+  output{font:13px ui-monospace,monospace;color:#9fb1bd;min-width:7ch;text-align:right}
+</style>
+<main>
+  <canvas id="film" aria-label="From Beads to AI, part 1: a 3D documentary opening on the abacus and the Antikythera mechanism"></canvas>
+  <div class="bar">
+    <button id="play" type="button">Pause</button>
+    <input id="scrub" type="range" min="0" max="90" step="0.01" value="0" aria-label="Timeline">
+    <output id="time">0:00 / 1:30</output>
+  </div>
+</main>
+<script type="module" src="./main.js"></script>
+</html>
