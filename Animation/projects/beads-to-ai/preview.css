@@ -25,6 +25,12 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); 
 #cue.on { opacity: 1; }
 #cue::before { content: "♫ "; color: var(--accent); }
 
+/* why there may be no sound right now (loading, blocked, muted) */
+#status { position: absolute; z-index: 4; right: 18px; top: 20px; padding: 5px 9px; border-radius: 6px;
+  font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: #f0d9ae;
+  background: #0b0a0fd0; border: 1px solid #e8b25c33; opacity: 0; transition: opacity .25s; pointer-events: none; }
+#status.on { opacity: 1; }
+
 /* ---------- start card ---------- */
 #start { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center;
   background: radial-gradient(ellipse at 50% 45%, #0d0c1200 0%, #050507b8 72%),

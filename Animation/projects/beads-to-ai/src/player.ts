@@ -33,6 +33,7 @@ const stage = $("stage");
 const startEl = $("start");
 const hud = $("hud");
 const cueEl = $("cue");
+const statusEl = $("status");
 const bar = $("bar");
 const fill = $("fill");
 const ticks = $("ticks");
@@ -69,7 +70,8 @@ const state = {
   audible: { score: true, sfx: true },
 };
 let engine: Engine;
-let lastShot = { id: "", world: "" };
+type ShotRef = { id: string; world: string; t0: number; t1: number };
+let lastShot: ShotRef = { id: "", world: "", t0: 0, t1: 0 };
 
 /* ------------------------------------------------------------------ */
 /* the bar: one tinted strip per shot, a tick per chapter, a glow per   */
@@ -95,8 +97,21 @@ const TINT: Record<string, string> = {
 const tmpV = new THREE.Vector3();
 const ovc = ov.getContext("2d")!;
 
+let drawFailures = 0;
+const blankShot: ShotRef = { id: "", world: "", t0: 0, t1: 0 };
 function paint(t: number) {
-  const shot = engine.draw(t);
+  let shot;
+  try {
+    shot = engine.draw(t);
+  } catch (err) {
+    drawFailures++;
+    if (drawFailures === 1) {
+      console.error(`preview: could not draw ${lastShot.id || "the first shot"}`, err);
+      cueEl.textContent = "frame error";
+      cueEl.classList.add("on");
+    }
+    return lastShot.id ? lastShot : blankShot;
+  }
   drawOverlay(ovc, t, ov.width, ov.height, {
     captions: state.captions,
     project: (x, y, z) => {
@@ -109,7 +124,7 @@ function paint(t: number) {
 }
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-let shown = { time: "", where: "", on: null as boolean | null, pct: -1, playing: null as boolean | null, cue: null as string | null };
+let shown = { time: "", where: "", on: null as boolean | null, pct: -1, playing: null as boolean | null, cue: null as string | null, status: null as string | null };
 
 function syncUi(shotId: string, world: string) {
   const pct = Math.round((state.t / DURATION) * 2000) / 20;
@@ -141,6 +156,22 @@ function syncUi(shotId: string, world: string) {
     shown.cue = cue;
   }
   if (!panel.hidden) syncStats();
+  const status = audioStatus();
+  if (status !== shown.status) {
+    statusEl.textContent = status;
+    statusEl.classList.toggle("on", !!status);
+    shown.status = status;
+  }
+}
+
+/** one line that explains why there may be no sound right now */
+function audioStatus() {
+  if (!state.playing) return "";
+  if (audio.loadFailed) return "narration unavailable — picture only";
+  if (!audio.vo) return `narration loading ${Math.round(audio.loadProgress * 100)}%`;
+  if (audio.ctx && audio.ctx.state !== "running") return "sound blocked — tap to enable";
+  if (audio.muted) return "muted";
+  return "";
 }
 
 /* ------------------------------------------------------------------ */
@@ -155,7 +186,15 @@ function seek(t: number) {
 }
 
 async function ensureAudio() {
-  if (audio.vo) return true;
+  // the context must be resumed inside the gesture EVERY time, even when the
+  // narration was prefetched at boot — otherwise start() has nothing to play into
+  if (audio.vo) {
+    try {
+      return await audio.unlock();
+    } catch {
+      return false;
+    }
+  }
   progEl.hidden = false;
   (beginBtn.querySelector(".meta") as HTMLElement | null)?.setAttribute("hidden", "");
   const watchdog = setInterval(() => {
@@ -181,18 +220,18 @@ async function play() {
   startEl.classList.add("gone");
   hud.classList.add("on");
   pending = true;
-  // the picture clock does not wait for the 20 MB stem: it starts now, and the
-  // narration joins it at whatever frame the decode lands on
+  // the picture clock never waits for the narration: it starts now, and the
+  // audio joins at whatever frame the decode lands on
   state.playing = true;
+  prev = performance.now(); // don't count the time the click itself took
   syncUi(lastShot.id, lastShot.world);
   try {
     const ok = await ensureAudio();
-    if (!pending) return; // paused (or restarted) while the decode was in flight
+    if (!state.playing) return; // paused while the narration was arriving
     if (ok) {
-      // the wall clock ran during the decode; re-sync the picture to it so the
-      // narration joins on the frame the viewer is actually looking at
-      const skip = state.t;
-      audio.start(skip, { score: state.audible.score });
+      // the wall clock ran during the download; join the narration on the frame
+      // the viewer is actually looking at
+      audio.start(state.t, { score: state.audible.score });
       state.t = audio.time();
     } else {
       console.warn("preview: picture only — audio unavailable");
@@ -225,8 +264,10 @@ function frame(now: number) {
     if (audio.running) {
       state.t = audio.time();
       audio.pump(state.t);
-    } else if (!pending) {
-      state.t += dt; // picture-only or pre-decode wall clock
+    } else {
+      // picture-only, or the narration is still arriving: keep moving, and let
+      // play() re-sync the audio to whatever frame is on screen when it lands
+      state.t += dt;
     }
     if (state.t >= DURATION) {
       state.t = DURATION - 1e-3;
@@ -465,8 +506,23 @@ async function boot() {
   beginBtn.disabled = false;
   beginBtn.onclick = () => void play();
 
-  // narration is fetched on the first play; expose its length for tooling later
   Object.defineProperty(window, "__vo", { get: () => audio.voDuration, configurable: true });
+
+  // fetch the narration now, in the background: decoding needs no gesture, only
+  // playback does, so a press of Play finds the stem ready instead of waiting
+  void audio
+    .prefetch()
+    .then(() => beginBtn.querySelector(".meta")?.setAttribute("data-ready", "1"))
+    .catch(() => undefined);
 }
 
-void boot();
+void boot().catch((err) => {
+  // without this the page sits on a disabled Play button and says nothing
+  console.error("preview: boot failed", err);
+  beginBtn.disabled = false;
+  beginBtn.classList.add("failed");
+  (beginBtn.querySelector(".sub") as HTMLElement | null)!.textContent = "could not start";
+  (beginBtn.querySelector(".meta") as HTMLElement | null)!.textContent =
+    err instanceof Error ? err.message : "see the console";
+  beginBtn.onclick = () => location.reload();
+});

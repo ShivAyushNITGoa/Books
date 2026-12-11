@@ -33,6 +33,8 @@ export class FilmAudio {
   /** 0..1 decode progress driven by fetch stream progress */
   loadProgress = 0;
   loading: Promise<void> | null = null;
+  /** true when the narration could not be fetched/decoded (picture keeps going) */
+  loadFailed = false;
 
   levels: Levels = { ...DEFAULT_LEVELS };
   muted = false;
@@ -91,8 +93,14 @@ export class FilmAudio {
   loadVo(): Promise<void> {
     if (!this.loading) {
       this.loading = (async () => {
-        if (!this.ctx) throw new Error("audio context not unlocked");
-        const res = await fetch(voUrl);
+        const ctl = new AbortController();
+        const watchdog = setTimeout(() => ctl.abort(), 45000);
+        let res: Response;
+        try {
+          res = await fetch(voUrl, { signal: ctl.signal });
+        } finally {
+          clearTimeout(watchdog);
+        }
         const total = Number(res.headers.get("content-length")) || 0;
         const reader = res.body?.getReader();
         let ab: ArrayBuffer;
@@ -122,10 +130,21 @@ export class FilmAudio {
         this.loadProgress = 1;
       })();
       this.loading.catch(() => {
+        // a failed decode must not wedge every later play press
         this.loading = null;
+        this.loadFailed = true;
+        this.loadProgress = 0;
       });
     }
     return this.loading;
+  }
+
+  /**
+   * Fetch and decode the narration without needing a gesture (only playback
+   * does). Called at boot so the first Play press does not wait on 20 MB.
+   */
+  prefetch(): Promise<void> {
+    return this.loadVo();
   }
 
   get voDuration() {

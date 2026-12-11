@@ -163,7 +163,8 @@ class ANode {
   stop() {}
 }
 class AContext {
-  state = "running";
+  state = "suspended";
+  resumeCalls = 0;
   sampleRate = 44100;
   currentTime = 0;
   baseLatency = 0.01;
@@ -175,7 +176,11 @@ class AContext {
   createBufferSource() { return new ANode(); }
   createDynamicsCompressor() { return new ANode(); }
   createBuffer(_c: number, len: number) { return { length: len, duration: len / 44100, getChannelData: () => new Float32Array(len) }; }
-  resume() { return Promise.resolve(); }
+  resume() {
+    this.resumeCalls++;
+    this.state = "running";
+    return Promise.resolve();
+  }
 }
 (globalThis as any).AudioContext = AContext;
 
@@ -210,12 +215,24 @@ const during = api.transport.state;
 console.log("playing during decode:", during.playing, "| t", during.t.toFixed(2));
 
 // 3. finish the (stubbed) fetch so the decode can land
-while (!api.audio.vo) {
+for (let i = 0; i < 200 && !api.audio.vo && !api.audio.loadFailed; i++) {
   resolveFetch?.();
-  await sleep(25);
+  await sleep(10);
 }
 await p;
 console.log("narration decoded:", !!api.audio.vo, "| audio running", api.audio.running, "| t", api.transport.state.t.toFixed(2));
+
+// 3b. a second play must not touch the network again
+let fetches = 0;
+const realFetch = (globalThis as any).fetch;
+(globalThis as any).fetch = (...a: any[]) => { fetches++; return realFetch(...a); };
+api.transport.pause();
+await api.transport.play();
+await sleep(60);
+console.log("replays re-fetch the narration:", fetches, "(must be 0)");
+if (fetches !== 0) throw new Error("narration was fetched again on replay");
+api.transport.pause();
+(globalThis as any).fetch = realFetch;
 
 // 4. pause now that the clock is audio-driven, then resume
 api.transport.pause();
@@ -224,6 +241,9 @@ if (api.transport.state.playing) throw new Error("pause did not stop playback");
 if (api.audio.running) throw new Error("pause left the audio running");
 console.log("paused at", api.transport.state.t.toFixed(2), "| audio stopped", !api.audio.running);
 
+if (!api.audio.ctx) throw new Error("no AudioContext after play");
+if ((api.audio.ctx as any).state !== "running") throw new Error("AudioContext was never resumed — silent playback");
+console.log("context resumed on the gesture:", (api.audio.ctx as any).resumeCalls, "call(s), state", (api.audio.ctx as any).state);
 const tBefore = api.transport.state.t;
 await api.transport.play();
 await sleep(250);
