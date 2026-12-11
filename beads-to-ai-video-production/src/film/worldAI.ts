@@ -68,7 +68,7 @@ export function buildAI(): World {
     box(scene, 6.2, 2.3, 0.14, mat(0x3a2a1c, { roughness: 0.7 }), x0, 1.15, -1.5);
     const panels: THREE.Mesh[] = [];
     [-1.4, 1.4].forEach((dx, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.05), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(0.62) })); p.position.set(x0 + dx, 1.25, -1.42); scene.add(p); panels.push(p); void i; });
-    const ppl = makePerson({ tunic: 0x111111, trim: 0x111111, hair: 0x050505, skin: 0x0a0a0a, hat: "none" }); ppl.group.position.set(x0 - 1.4, 0.2, -2.0); scene.add(ppl.group);
+    const ppl = makePerson({ outfit: "modern", top: 0x111111, bottom: 0x0c0c0e, accent: 0x111111, hair: 0x050505, hairStyle: "short", skin: 0x0a0a0a, hat: "none", lower: "trousers" }); ppl.group.position.set(x0 - 1.4, 0.2, -2.0); scene.add(ppl.group);
     const cab = new THREE.Group(); cab.position.set(x0 + 1.4, 0, -2.0); scene.add(cab);
     box(cab, 0.9, 1.7, 0.5, mat(0x050505), 0, 0.85, 0); for (let i = 0; i < 12; i++) box(cab, 0.06, 0.06, 0.02, mat(0x050505), -0.3 + (i % 4) * 0.2, 0.4 + Math.floor(i / 4) * 0.4, 0.26);
     ["A", "B"].forEach((s, i) => { const l = labelPlane(s, 0.5, 0.5, { bg: "#16202c", fg: "#ffe0a8", px: 280, emissive: true, border: "#c8a050" }); l.position.set(x0 + (i ? 1.4 : -1.4), 2.55, -1.4); scene.add(l); });
@@ -76,7 +76,7 @@ export function buildAI(): World {
     const d = makeDesk(1.6, 0.8, 0.76, M.walnut()); d.position.set(x0, 0, 1.3); scene.add(d);
     const scr = new Screen(512, 384); const crt = makeCRT({ w: 0.5, h: 0.42, d: 0.45, color: 0x2a2a2e, screen: scr, sw: 0.4, sh: 0.3 }); crt.group.position.set(0, 0.78, 1.25); crt.group.position.x += x0; scene.add(crt.group);
     const kb = makeKeyboard(0.42, 0.15, 0x2a2a2e, 4); kb.position.set(x0, 0.78, 1.6); scene.add(kb);
-    const judge = makePerson({ tunic: 0x4a4a52, trim: 0xe0e0e0, hair: 0x3a2a1a, skin: 0xc79a78, beard: false }); judge.group.position.set(x0 + 1.05, 0, 2.7); judge.group.rotation.y = Math.PI; scene.add(judge.group);
+    const judge = makePerson({ outfit: "formal", top: 0x3c414b, bottom: 0x24272e, under: 0xe9e2d2, accent: 0x4b2e39, hair: 0x3a2a1a, hairStyle: "sidePart", skin: 0xc79a78, accessories: ["tie", "glasses", "pocketSquare"] }); judge.group.position.set(x0 + 1.05, 0, 2.7); judge.group.rotation.y = Math.PI; scene.add(judge.group);
     const ch = makeChair(0x3a2a1c); ch.position.set(x0 + 1.05, 0, 2.5); ch.rotation.y = Math.PI; scene.add(ch);
     spot(x0 - 3, 5, 4, x0, 1, 0, 0xffe0b0, 240, 0.8);
     const lines = ["Q: Write me a sonnet on the Forth Bridge.", "A: Count me out on this one. I never could write poetry.", "Q: Add 34957 to 70764.", "B: (pause 30 seconds) 105621.", "Q: Which of you is the machine?"];
@@ -97,7 +97,7 @@ export function buildAI(): World {
     const sh = makeShaft(7, 0.8, 2.2, 0xffe8b0, 0.18); sh.position.set(x0 + 4.5, 3.2, -1.5); sh.rotation.set(0, 0, 0.95); scene.add(sh);
     const tb = makeDesk(3.8, 1.3, 0.76, M.walnut()); tb.position.set(x0, 0, -0.5); scene.add(tb);
     const people: ReturnType<typeof makePerson>[] = [];
-    [[-1.4, -1.4], [0, -1.4], [1.4, -1.4], [-1.4, 0.4], [0, 0.4], [1.4, 0.4]].forEach(([dx, dz], i) => { const p = makePerson({ tunic: [0x2a2a30, 0x4a4036, 0x30384a, 0x3a3a3a, 0x5a4a3a, 0x24303a][i], trim: 0xe0e0e0, hair: [0x2a1c10, 0x6a6a6a, 0x1a1a1a, 0x8a6a3a, 0x3a3a3a, 0x2a2018][i], skin: 0xc79a78, beard: i === 2 } as any); p.group.position.set(x0 + dx, 0, dz - 0.5); p.group.rotation.y = dz < -1 ? 0 : Math.PI; scene.add(p.group); people.push(p); });
+    [[-1.4, -1.4], [0, -1.4], [1.4, -1.4], [-1.4, 0.4], [0, 0.4], [1.4, 0.4]].forEach(([dx, dz], i) => { const p = makePerson({ outfit: "formal", top: [0x2a2a30, 0x4a4036, 0x30384a, 0x3a3a3a, 0x5a4a3a, 0x24303a][i], bottom: [0x1e1e24, 0x2c251f, 0x202b38, 0x2a2a2a, 0x33291f, 0x1b2632][i], under: 0xe9e2d2, accent: [0x5d2430, 0x24384f, 0x6a5326, 0x333333, 0x47331f, 0x24443a][i], hair: [0x2a1c10, 0x9a9186, 0x1a1a1a, 0x8a6a3a, 0x6a625a, 0x2a2018][i], hairStyle: (["sidePart", "receding", "short", "sidePart", "receding", "short"] as const)[i], skin: [0xc79a78, 0xe0b896, 0xb98a64, 0xd8a67c, 0xc08a64, 0xe8c39a][i], facialHair: i === 2 ? "shortBeard" : "none", age: i === 1 || i === 4 ? "elder" : "adult", build: (["average", "slim", "broad", "average", "slim", "broad"] as const)[i], accessories: i % 2 ? ["tie", "glasses", "buttons"] : ["tie", "buttons", "pocketSquare"] } as any); p.group.position.set(x0 + dx, 0, dz - 0.5); p.group.rotation.y = dz < -1 ? 0 : Math.PI; scene.add(p.group); people.push(p); });
     for (let i = 0; i < 8; i++) { const pp = labelPlane(["A PROPOSAL FOR THE", "DARTMOUTH SUMMER", "RESEARCH PROJECT ON", "ARTIFICIAL INTELLIGENCE"], 0.22, 0.3, { px: 26 }); pp.rotation.set(-Math.PI / 2, 0, i * 0.7); pp.position.set(x0 - 1.4 + i * 0.4, 0.77 + i * 0.001, -0.5 + ((i * 7) % 3 - 1) * 0.25); scene.add(pp); }
     point(scene, [x0, 3.2, -1], 0xfff0d0, 46, 12, 2); point(scene, [x0 - 3, 3, -2], 0xffe0b0, 22, 10, 2);
     upd.push((t) => people.forEach((p, i) => { p.idle(t + i * 1.3); tgt.set(x0 + [-1.4, 0, 1.4, -1.4, 0, 1.4][i] + 0.3 * Math.sin(t + i), 0.82, -0.5 + (i < 3 ? -0.3 : 0.1)); reachArm(p, "R", tgt); }));
@@ -118,7 +118,7 @@ export function buildAI(): World {
     const card = labelPlane("A", 0.6, 0.7, { bg: "#f4f0e0", px: 400 }); card.position.set(x0 - 0.3, 1.4, -0.7); scene.add(card);
     const lamp2 = glowSprite(0xffeedd, 1.4, 0.7); lamp2.position.set(x0 - 0.3, 1.4, -0.5); scene.add(lamp2);
     const outL = [0, 1].map((i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), new THREE.MeshStandardMaterial({ color: 0x111, emissive: i ? 0x30ff60 : 0xff3030, emissiveIntensity: 0 })); m.position.set(x0 + 1.4 + i * 0.3, 1.9, -2.3); scene.add(m); return m; });
-    const rb = makePerson({ tunic: 0xd8d8d8, trim: 0x2a2a2a, hair: 0x2a2018, skin: 0xc79a78, apron: 0xe8e8e8 } as any); rb.group.position.set(x0 + 0.9, 0, -1.0); rb.group.rotation.y = -0.5; scene.add(rb.group);
+    const rb = makePerson({ outfit: "lab", top: 0xe8e8e2, bottom: 0x353a42, under: 0xd8d2c2, accent: 0x5d2430, hair: 0x2a2018, hairStyle: "sidePart", skin: 0xc79a78, accessories: ["tie", "glasses", "badge"] } as any); rb.group.position.set(x0 + 0.9, 0, -1.0); rb.group.rotation.y = -0.5; scene.add(rb.group);
     spot(x0, 4, 2, x0, 1.2, -2, 0xfff0e0, 500, 0.9);
     const colr = new THREE.Color(); let lk = -1;
     upd.push((t) => {
@@ -144,7 +144,7 @@ export function buildAI(): World {
     const grS = new Screen(512, 320); const gp = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.12), grS.material(1.1)); gp.position.set(x0 + 1.9, 1.8, -2.9); scene.add(gp);
     const SN = 600, sp = new Float32Array(SN * 3), sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(sp, 3)); const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xeaf4ff, size: 0.035, transparent: true, opacity: 0.85, depthWrite: false })); snow.frustumCulled = false; scene.add(snow);
     const bulb = new THREE.PointLight(0x9ac0ff, 30, 12, 2); bulb.position.set(x0, 3.0, -1); scene.add(bulb); scene.add(Object.assign(new THREE.HemisphereLight(0x8aa8e0, 0x101820, 0.4), {}));
-    const coat = makePerson({ tunic: 0x3a4a6a, trim: 0xd0d8e0, hair: 0x6a6a6a, skin: 0xc79a78, beard: true, hat: "cap" }); coat.group.position.set(x0 + 2.3, 0, 0.2); coat.group.rotation.y = -1.2; scene.add(coat.group);
+    const coat = makePerson({ outfit: "formal", top: 0x33455f, bottom: 0x252b35, under: 0xd8dde2, accent: 0x8a2f2f, hair: 0x8a8378, hairStyle: "receding", skin: 0xc79a78, facialHair: "beard", hat: "flatcap", age: "elder", build: "broad", accessories: ["scarf", "buttons"] }); coat.group.position.set(x0 + 2.3, 0, 0.2); coat.group.rotation.y = -1.2; scene.add(coat.group);
     const tL = T("Funding and enthusiasm declined");
     let lk = -1;
     upd.push((t) => {
@@ -251,7 +251,7 @@ export function buildAI(): World {
     mkScr(-3.2, -3.0, 0.5, imgS, "IMAGES"); mkScr(0, -3.6, 0, chatS, "CONVERSATION"); mkScr(3.2, -3.0, -0.5, musS, "MUSIC");
     const dsk = makeDesk(1.7, 0.8, 0.76, M.walnut()); dsk.position.set(x0, 0, 0.5); scene.add(dsk);
     const lk = makeKeyboard(0.38, 0.14, 0x9aa0a8, 4); lk.position.set(x0, 0.78, 0.5); scene.add(lk);
-    const user = makePerson({ tunic: 0x3a4a6a, trim: 0xe0e0e0, hair: 0x2a1a10, skin: 0xc79a78, female: true }); user.group.position.set(x0, 0, 1.4); user.group.rotation.y = Math.PI; scene.add(user.group);
+    const user = makePerson({ outfit: "modern", top: 0x4a3f63, bottom: 0x1f2733, accent: 0x8ad0ff, hair: 0x120d0b, hairStyle: "ponytail", skin: 0x9a6242, female: true, lower: "jeans", shoe: "sneakers", accessories: ["headphones", "watch"] }); user.group.position.set(x0, 0, 1.4); user.group.rotation.y = Math.PI; scene.add(user.group);
     const chr = makeChair(0x2a2a30); chr.position.set(x0, 0, 1.0); chr.rotation.y = Math.PI; scene.add(chr);
     spot(x0, 6, 4, x0, 1.5, -2, 0xcfe4ff, 800, 0.9); point(scene, [x0, 3.5, -1], 0x5aa0ff, 60, 14, 2);
     const tAsk = T("You could ask questions"), tPub = T("ChatGPT brought conversational generative AI");

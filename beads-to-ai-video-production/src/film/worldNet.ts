@@ -116,7 +116,7 @@ export function buildNet(): World {
   const kb = makeKeyboard(0.42, 0.15, 0x2a2a2e, 4); kb.position.set(0.1, 0.78, 0.35); cern.add(kb);
   const prop = labelPlane(["INFORMATION MANAGEMENT:", "A PROPOSAL", "", "“Vague, but exciting…”"], 0.3, 0.4, { bg: "#eee8d4", fg: "#1a1a24", px: 30 }); prop.rotation.set(-Math.PI / 2 + 0.15, 0, -0.2); prop.position.set(0.85, 0.77, 0.0); cern.add(prop);
   const board = labelPlane(["HyperText", "● → ●", "  ↘ ↗", "    ●"], 2.0, 1.2, { bg: "#f4f4ee", fg: "#2a4a9a", px: 60, border: "#888" }); board.position.set(1.8, 1.7, -1.28); cern.add(board);
-  const tim = makePerson({ tunic: 0x6a7a9a, trim: 0xeeeeee, hair: 0x6a4a2a, skin: 0xe0b896 }); tim.group.position.set(0.1, 0, 0.8); tim.group.rotation.y = Math.PI; cern.add(tim.group);
+  const tim = makePerson({ outfit: "formal", top: 0x46536b, bottom: 0x2f333a, under: 0xdce8ee, accent: 0x5d2f3a, hair: 0x5a3d26, hairStyle: "sidePart", skin: 0xe0b896, build: "slim", accessories: ["tie", "glasses", "buttons"] }); tim.group.position.set(0.1, 0, 0.8); tim.group.rotation.y = Math.PI; cern.add(tim.group);
   point(scene, [NX.cern, 2.7, -1], 0xfff4e0, 22, 9, 2);
   /* --- data centre --- */
   const dcT = drawTex(128, 256, (c, w, h) => {
@@ -139,7 +139,7 @@ export function buildNet(): World {
   for (let i = 0; i < 14; i++) { box(scene, 0.12, 0.05, 1.6, mat(0xffffff, { emissive: 0x7ac8ff, emissiveIntensity: 3 }), NX.dc - 0.9, 3.3, 0.5 - i * 2.6, false); box(scene, 0.12, 0.05, 1.6, mat(0xffffff, { emissive: 0x7ac8ff, emissiveIntensity: 3 }), NX.dc + 0.9, 3.3, 0.5 - i * 2.6, false); }
   for (let k = 0; k < 6; k++) cable([[NX.dc - 1.4 + k * 0.5, 3.0, 1], [NX.dc - 1.4 + k * 0.5, 3.05, -10], [NX.dc - 1.4 + k * 0.5, 3.0, -22]], 0.025, mat(k % 2 ? 0xff9a20 : 0x20c8ff, { emissive: k % 2 ? 0x883300 : 0x0a4a8a, emissiveIntensity: 1.2, roughness: 0.5 }), scene, 30);
   for (let i = 0; i < 9; i++) point(scene, [NX.dc, 3.0, -1 - i * 3.2], 0x6ab8ff, 7, 8, 2);
-  const tech = makePerson({ tunic: 0x2a3a5a, trim: 0x8a9ab8, hair: 0x2a2018, skin: 0xc79a78 }); tech.group.position.set(NX.dc + 0.0, 0, -9); tech.group.rotation.y = 0.3; scene.add(tech.group);
+  const tech = makePerson({ outfit: "modern", top: 0x24425f, bottom: 0x1d222b, accent: 0x6ab8ff, hair: 0x17110d, hairStyle: "short", skin: 0x8a5a36, lower: "trousers", shoe: "shoes", accessories: ["badge", "headphones", "watch"] }); tech.group.position.set(NX.dc + 0.0, 0, -9); tech.group.rotation.y = 0.3; scene.add(tech.group);
   /* --- device evolution: desktop → laptop → smartphone --- */
   const dv = new THREE.Group(); scene.add(dv);
   const stage = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 0.1, 64), new THREE.MeshStandardMaterial({ color: 0x10151d, roughness: 0.2, metalness: 0.8 })); stage.position.set(NX.devices, 0.05, 0); scene.add(stage);

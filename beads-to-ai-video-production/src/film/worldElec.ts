@@ -48,7 +48,7 @@ export function buildCensus(): World {
     const d = makeDesk(1.3, 0.7, 0.78, M.oak());
     d.position.set(-6 + c * 2.7, 0, 3 - r * 2.4); scene.add(d);
     for (let k = 0; k < 6; k++) { const cd = makeCard(k + c + r, 0.14, 0.064); cd.rotation.set(-Math.PI / 2, 0, 0.1 * k); cd.position.set(-6 + c * 2.7 + 0.3 - k * 0.012, 0.8 + k * 0.003, 3 - r * 2.4); scene.add(cd); }
-    const p = makePerson({ tunic: [0x5a5048, 0x3a3a44, 0x6a5a44, 0x4a4a3a][(r + c) % 4], trim: 0x2a2a2a, hair: [0x2a2018, 0x4a3a2a, 0x8a8a8a][(r * 3 + c) % 3], beard: (r + c) % 3 === 0, hat: (r + c) % 4 === 1 ? "cap" : "none", skin: [0xc08a64, 0xd8a67c, 0xb27a54][(r + c) % 3], apron: null } as any);
+    const p = makePerson({ outfit: "formal", top: [0x5a5048, 0x3a3a44, 0x6a5a44, 0x4a4a3a][(r + c) % 4], bottom: [0x2c2c30, 0x39322b, 0x242a33][(r + c) % 3], under: 0xe9e0ca, accent: [0x5b2330, 0x24384f, 0x3d3325][(r * 2 + c) % 3], hair: [0x2a2018, 0x4a3a2a, 0x9a9186][(r * 3 + c) % 3], hairStyle: (["sidePart", "short", "receding", "sidePart"] as const)[(r + c) % 4], facialHair: (r + c) % 3 === 0 ? "shortBeard" : (r + c) % 5 === 0 ? "moustache" : "none", skin: [0xc08a64, 0xd8a67c, 0xb27a54][(r + c) % 3], build: (["average", "slim", "broad"] as const)[(r + c) % 3], accessories: (r + c) % 4 === 0 ? ["tie", "waistcoat", "glasses"] : ["tie", "waistcoat", "buttons"] });
     p.group.position.set(-6 + c * 2.7, 0, 3 - r * 2.4 - 0.75); scene.add(p.group); clerks.push(p);
     const chr = makeChair(0x5a3a22); chr.position.set(-6 + c * 2.7, 0, 3 - r * 2.4 - 0.7); scene.add(chr);
   }
@@ -114,9 +114,9 @@ export function buildCensus(): World {
   const arm1 = box(scene, 0.7, 0.03, 0.04, M.brassClean(), -4.55, 1.08, -5.5);
   const arm2 = box(scene, 0.04, 0.03, 0.5, M.brassClean(), -4.9, 1.08, -5.3);
   void arm1; void arm2;
-  const punchP = makePerson({ tunic: 0x4a4038, trim: 0x2a2a2a, hair: 0x2a1c10, skin: 0xc08a64, female: true, apron: 0x8a8a7a } as any);
+  const punchP = makePerson({ outfit: "industrial", top: 0xe4dbc7, bottom: 0x39332d, under: 0xe4dbc7, accent: 0x6b4a3a, hair: 0x2a1c10, hairStyle: "bun", skin: 0xc08a64, female: true, apron: 0x8a8a7a, accessories: ["collar", "brooch"] });
   punchP.group.position.set(-4.4, 0, -6.4); scene.add(punchP.group);
-  const clerk = makePerson({ tunic: 0x3a4a5a, trim: 0x2a2a2a, hair: 0x1a1410, skin: 0xb27a54, beard: true, hat: "cap" });
+  const clerk = makePerson({ outfit: "formal", top: 0x2f3742, bottom: 0x20242c, under: 0xeee5cf, accent: 0x6e2432, hair: 0x1a1410, hairStyle: "sidePart", skin: 0xb27a54, facialHair: "shortBeard", hat: "bowler", accessories: ["bowtie", "waistcoat", "glasses", "pocketSquare"] });
   clerk.group.position.set(2.2, 0, -6.9); clerk.group.rotation.y = -0.2; scene.add(clerk.group);
   const dust = makeDust(300, new THREE.Vector3(18, 5, 18), new THREE.Vector3(0, 2.6, -3), 0.018, 0xfff0cc, 0.5, 0.03, 19); scene.add(dust.points);
   shadowAll(scene);
@@ -314,7 +314,7 @@ export function buildLabs(): World {
   box(zc, 0.9, 0.45, 0.04, M.iron(), 0, 1.05, -0.28).rotation.x = -0.2;
   const film = makeCardChain(14, new THREE.CatmullRomCurve3([[-0.3, 1.05, -0.2], [0, 1.3, -0.2], [0.3, 1.05, -0.2], [0, 0.95, -0.2]].map((p) => new THREE.Vector3(p[0] + LAB.z3 + 1.2, p[1], p[2])), true), 0.18);
   scene.add(film.group);
-  const zuse = makePerson({ tunic: 0x6a6358, trim: 0x2a2a2a, hair: 0x3a2a1a, skin: 0xc79a78 });
+  const zuse = makePerson({ outfit: "formal", top: 0x514a41, bottom: 0x2f2b26, under: 0xe9e0ca, accent: 0x50352b, hair: 0x3a2a1a, hairStyle: "sidePart", skin: 0xc79a78, build: "slim", accessories: ["tie", "buttons"] });
   zuse.group.position.set(LAB.z3 + 0.4, 0, 0.6); zuse.group.rotation.y = -0.4; scene.add(zuse.group);
   spot(LAB.z3, -1.5, 0xcfe0ff, 360);
   [[LAB.z3 - 3.4, -2.4], [LAB.z3 + 3.4, -2.4]].forEach(([x, z]) => box(scene, 1.4, 2.0, 0.5, M.walnut(), x, 1.0, z));
@@ -343,7 +343,7 @@ export function buildLabs(): World {
   const reader = glowSprite(0xffffff, 0.5, 0.9); reader.position.set(0, 2.22, 0.15); bed.add(reader);
   const readLamp = point(scene, [LAB.col + 1.9, 2.3, -1.0], 0xffffff, 4, 3, 2);
   const wrens: ReturnType<typeof makePerson>[] = [];
-  [0, 1].forEach((i) => { const w = makePerson({ tunic: 0x2a3550, trim: 0xd0d0d8, hair: [0x3a2a1a, 0x8a6a3a][i], skin: 0xe0b896, female: true, hat: "cap" } as any); w.group.position.set(LAB.col + 0.1 + i * 1.5, 0, 0.5); w.group.rotation.y = 0.2 - i * 0.5; scene.add(w.group); wrens.push(w); });
+  [0, 1].forEach((i) => { const w = makePerson({ outfit: "uniform", top: 0x2a3550, bottom: 0x222c44, under: 0xdfe5ea, accent: 0xb52b35, hair: [0x3a2a1a, 0x8a6a3a][i], hairStyle: i ? "bob" : "bun", skin: [0xe0b896, 0xd8a67c][i], female: true, hat: "cap", hatColor: 0x2a3550, accessories: ["tie", "badge", "earrings"] } as any); w.group.position.set(LAB.col + 0.1 + i * 1.5, 0, 0.5); w.group.rotation.y = 0.2 - i * 0.5; scene.add(w.group); wrens.push(w); });
   spot(LAB.col, -1.5, 0xffd0a0, 420);
   // plugboard behind
   const pb = labelPlane(["STEPPING · PLUGBOARD · LORENZ SZ40/42"], 1.6, 0.18, { bg: "#2a2e33", fg: "#c8c8c8", px: 30 }); pb.position.set(LAB.col - 1.5, 2.65, -1.85); scene.add(pb);
@@ -407,7 +407,7 @@ export function buildLabs(): World {
   point(scene, [LAB.eniac, 2.4, 10.5], 0xff8a30, 40, 12, 2);
   const ops: ReturnType<typeof makePerson>[] = [];
   [[-3, -5.6, 0x7a4a2a, true], [-2, -5.6, 0x4a5a7a, true], [0, -4.6, 0x5a5a5a, false]].forEach(([dx, z, color, fem], i) => {
-    const p = makePerson({ tunic: color as number, trim: 0xd8d0c0, hair: [0x2a1a10, 0x7a5a30, 0x1a1410][i], skin: [0xe0b896, 0xd8a67c, 0xc08a64][i], female: fem as boolean } as any);
+    const p = makePerson({ outfit: "formal", top: color as number, bottom: fem ? new THREE.Color(color as number).multiplyScalar(0.55).getHex() : 0x2d2b28, under: 0xf0e7d2, accent: 0x7a2f36, hair: [0x2a1a10, 0x7a5a30, 0x1a1410][i], hairStyle: fem ? (i ? "bob" : "bun") : "sidePart", skin: [0xe0b896, 0xd8a67c, 0xc08a64][i], female: fem as boolean, lower: fem ? "skirt" : "trousers", accessories: fem ? ["collar", "brooch", "earrings"] : ["tie", "glasses", "buttons"] } as any);
     p.group.position.set(LAB.eniac + 3.2 + (dx as number) * 1.4 + 3, 0, z as number); p.group.rotation.y = Math.PI + 0.1 * i; scene.add(p.group); ops.push(p);
   });
   spot(LAB.eniac, -5, 0xffe0b0, 900); spot(LAB.eniac - 6, -3, 0xffe0b0, 600); spot(LAB.eniac + 6, -3, 0xffe0b0, 600);

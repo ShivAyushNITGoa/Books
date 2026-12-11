@@ -124,7 +124,7 @@ export function buildSemi(): World {
   cyl(wf, 0.64, 0.64, 0.02, M.steel(), 0, 0.5, 0, 64); cyl(wf, 0.05, 0.05, 0.5, M.steel(), 0, 0.25, 0, 12);
   const cleanLight = new THREE.PointLight(0xffb040, 1.1, 14, 2); cleanLight.position.set(SX.wafer, 3, 1); scene.add(cleanLight);
   const bunny: ReturnType<typeof makePerson>[] = [];
-  [-2.6, 2.8].forEach((dx, i) => { const p = makePerson({ tunic: 0xe8e8e8, trim: 0xe0e0e0, hair: 0xe0e0e0, skin: 0xe0e0e0, hat: "cap", apron: 0xe8e8e8, cloak: undefined } as any); p.group.position.set(SX.wafer + dx, 0, -0.6 - i * 0.4); p.group.rotation.y = dx > 0 ? -0.6 : 0.6; scene.add(p.group); bunny.push(p); });
+  [-2.6, 2.8].forEach((dx, i) => { const p = makePerson({ outfit: "cleanroom", top: 0xe9edf0, bottom: 0xdfe5e8, accent: i ? 0x6ab8ff : 0xffc46a, skin: 0xd8c8b8, female: i === 1, build: i ? "petite" : "broad", accessories: ["badge"] } as any); p.group.position.set(SX.wafer + dx, 0, -0.6 - i * 0.4); p.group.rotation.y = dx > 0 ? -0.6 : 0.6; scene.add(p.group); bunny.push(p); });
   for (let i = 0; i < 5; i++) { box(scene, 1.4, 1.1, 0.8, mat(0x2a2e34, { metalness: 0.6, roughness: 0.4 }), SX.wafer - 4 + i * 2, 0.55, -3.2); box(scene, 1.2, 0.5, 0.05, mat(0xffe2b8, { emissive: 0xffb040, emissiveIntensity: 0.22 }), SX.wafer - 4 + i * 2, 0.9, -2.76); }
   /* CPU: 4004 on a fingertip, with ENIAC's room as a ghost behind */
   const cp = new THREE.Group(); cp.position.set(SX.cpu, 0.12, 0); scene.add(cp);
@@ -250,7 +250,7 @@ export function buildPC(): World {
   for (let i = 0; i < 3; i++) box(g, 0.7, 0.04, 0.5, M.oak(), -1.4, 1.5 + i * 0.5, -0.4);
   const peg = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.4), new THREE.MeshStandardMaterial({ color: 0x8a6a42, roughness: 0.9 })); peg.position.set(0.5, 1.9, -1.6 - 0.0 + 0.55); g.add(peg);
   for (let i = 0; i < 8; i++) box(g, 0.02, 0.2 + (i % 3) * 0.05, 0.02, M.steel(), -1 + i * 0.3, 1.9 + ((i * 7) % 3) * 0.2, -1.0);
-  const hobby = makePerson({ tunic: 0x7a3a2a, trim: 0x2a2a2a, hair: 0x2a1a10, beard: true, skin: 0xc79a78 });
+  const hobby = makePerson({ outfit: "casual", top: 0x6f4a34, bottom: 0x2f4a6a, under: 0xe3d3ae, accent: 0x27364f, hair: 0x2a1a10, hairStyle: "sidePart", facialHair: "beard", skin: 0xc79a78, build: "broad", sleeves: "rolled", accessories: ["collar", "belt", "watch"] });
   hobby.group.position.set(PX.garage - 0.05, 0, -2.5); scene.add(hobby.group);
   // ---- home: Apple II ----
   const h = new THREE.Group(); h.position.set(PX.home, 0, -1.6); scene.add(h);
@@ -265,9 +265,9 @@ export function buildPC(): World {
   const win2 = makeWindow(1.3, 1.5, 0xffd8a0, M.walnut(), 1.4); win2.position.set(PX.home + 3, 1.7, -3.4 + 0.1); scene.add(win2);
   const shelf = makeBooks(26, 3, 0.28, 0.2); shelf.group.position.set(PX.home - 3.5, 1.1, -3.3); scene.add(shelf.group); box(scene, 1.4, 0.03, 0.25, M.walnut(), PX.home - 3.5 + 0.5, 1.09, -3.3);
   const plant = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35, 1), mat(0x2f6a2f, { roughness: 0.9 })); plant.position.set(PX.home + 2.4, 0.9, -3.0); scene.add(plant); cyl(scene, 0.18, 0.14, 0.4, mat(0xa5522d), PX.home + 2.4, 0.25, -3.0, 16);
-  const kid = makePerson({ tunic: 0x2a6a8a, trim: 0xe0d0b0, hair: 0x4a2a10, skin: 0xe0b896, scale: 0.66 });
+  const kid = makePerson({ outfit: "casual", top: 0x2a6a8a, bottom: 0x8a3326, accent: 0xf0d060, hair: 0x4a2a10, hairStyle: "short", skin: 0xe0b896, scale: 0.66, lower: "shorts", shoe: "sneakers", age: "young", build: "slim", accessories: ["stripes"] });
   kid.group.position.set(PX.home - 0.1, 0.12, -0.55); scene.add(kid.group); const kstool = makeChair(0x7a5a32, 0.44); kstool.position.set(PX.home - 0.1, 0, -0.85); scene.add(kstool);
-  const parent = makePerson({ tunic: 0x7a4a3a, trim: 0x2a2a2a, hair: 0x3a2a1a, skin: 0xc79a78, female: true });
+  const parent = makePerson({ outfit: "casual", top: 0xb96a44, bottom: 0x5d3328, under: 0xf0dfc2, accent: 0x2a2a2a, hair: 0x3a2a1a, hairStyle: "bob", skin: 0xc79a78, female: true, accessories: ["necklace", "earrings", "watch"] });
   parent.group.position.set(PX.home + 1.3, 0, -0.9); parent.group.rotation.y = -0.4; scene.add(parent.group);
   // ---- office: IBM PC and rows ----
   const o = new THREE.Group(); o.position.set(PX.office, 0, -3.3); scene.add(o);
@@ -283,7 +283,7 @@ export function buildPC(): World {
   box(o, 0.5, 0.08, 0.42, mat(0xd6d0b8, { roughness: 0.55 }), 0.28, PCDESK + 0.13, -0.1);
   box(o, 0.15, 0.008, 0.012, mat(0x111111), 0.4, PCDESK + 0.11, 0.11);
   const kb2 = makeKeyboard(0.46, 0.18, 0xcfc9b2, 5); kb2.position.set(0.0, PCDESK + 0.0, 0.3); o.add(kb2);
-  const clerkO = makePerson({ tunic: 0x4a4a52, trim: 0xe0e0e0, hair: 0x3a2a1a, skin: 0xc79a78, beard: false });
+  const clerkO = makePerson({ outfit: "formal", top: 0x3e4652, bottom: 0x252a32, under: 0xeef0ee, accent: 0x27364f, hair: 0x3a2a1a, hairStyle: "sidePart", skin: 0xc79a78, accessories: ["tie", "glasses", "badge"] });
   clerkO.group.position.set(PX.office + 0.2, 0, -3.3 + 1.0); clerkO.group.rotation.y = Math.PI; scene.add(clerkO.group);
   // ---- mac ----
   const m = new THREE.Group(); m.position.set(PX.mac, 0, -1.2); scene.add(m);
@@ -299,7 +299,7 @@ export function buildPC(): World {
   cable([[0.4, 0.015, 0.25], [0.35, 0.01, 0.1], [0.1, 0.01, 0.0]], 0.0018, 0x1a1a1a, m, 14);
   const pad = box(m, 0.22, 0.003, 0.2, mat(0x2a2a30, { roughness: 0.9 }), 0.4, PCDESK + 0.0015, 0.3);
   void pad;
-  const macUser = makePerson({ tunic: 0x2a2a2a, trim: 0xf0f0f0, hair: 0x4a3a2a, skin: 0xe0b896, female: true });
+  const macUser = makePerson({ outfit: "modern", top: 0x1d1d20, bottom: 0x2c3e55, accent: 0xf0f0f0, hair: 0x4a3a2a, hairStyle: "bob", skin: 0xe0b896, female: true, lower: "jeans", shoe: "sneakers", accessories: ["watch"] });
   macUser.group.position.set(PX.mac, 0, 0.35); macUser.group.rotation.y = Math.PI; scene.add(macUser.group);
   const chair2 = makeChair(0x2a2a2a, 0.46); chair2.position.set(PX.mac, 0, 0.9); chair2.rotation.y = Math.PI; scene.add(chair2);
   shadowAll(scene);

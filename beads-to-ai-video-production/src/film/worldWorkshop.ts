@@ -283,7 +283,7 @@ export function buildWorkshop(): World {
     scene.add(c);
   }
   // craftsman
-  const smith = makePerson({ tunic: 0xcaa064, trim: 0x7c3a22, hair: 0x2c2018, beard: true, hat: "cap", apron: 0x5a3b22, skin: 0xb9805a });
+  const smith = makePerson({ outfit: "ancient", top: 0xcaa064, bottom: 0x8a6a42, accent: 0x7c3a22, hair: 0x2c2018, facialHair: "beard", hat: "headband", apron: 0x5a3b22, skin: 0xb9805a, build: "broad", sleeves: "rolled", accessories: ["belt", "pouch"] });
   smith.group.position.set(-0.3, 0, -1.55);
   scene.add(smith.group);
   const dust = makeDust(200, new THREE.Vector3(3.2, 2.6, 3.2), new THREE.Vector3(0.2, 1.6, -1.0), 0.016, 0xfff0cc, 0.6, 0.03, 8);

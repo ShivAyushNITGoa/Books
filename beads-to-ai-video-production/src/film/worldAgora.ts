@@ -385,14 +385,14 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
   sacks.forEach((s) => scene.add(s));
 
   /* ---- merchant, customer ---- */
-  const merchant = makePerson({ tunic: 0xd1a158, trim: 0x8a3b2a, hair: 0x3a2a20, beard: true, hat: "petasos", skin: 0xb9805a, cloak: 0x7a3a2a });
+  const merchant = makePerson({ outfit: "ancient", top: 0xd1a158, bottom: 0xd8c49a, accent: 0x8a3b2a, hair: 0x3a2a20, hairStyle: "sidePart", facialHair: "beard", hat: "petasos", skin: 0xb9805a, cloak: 0x7a3a2a, build: "broad", accessories: ["belt", "pouch", "bracelet"] });
   merchant.group.position.set(-0.1, 0, -2.95);
   scene.add(merchant.group);
-  const customer = makePerson({ tunic: 0x5a7fa8, trim: 0xe8dcc0, hair: 0x1c1610, skin: 0xc58b62, cloak: 0xe8dcc0 });
+  const customer = makePerson({ outfit: "ancient", top: 0x5a7fa8, bottom: 0xe8dcc0, accent: 0xe8dcc0, hair: 0x1c1610, hairStyle: "short", skin: 0xc58b62, cloak: 0xe8dcc0, accessories: ["belt"] });
   customer.group.position.set(0.55, 0, -0.55);
   customer.group.rotation.y = Math.PI + 0.25;
   scene.add(customer.group);
-  const customer2 = makePerson({ tunic: 0xa05050, trim: 0xe8dcc0, hair: 0x2a1c14, skin: 0xa8734f, female: true, cloak: 0xd8b8a0 });
+  const customer2 = makePerson({ outfit: "ancient", top: 0xa05050, bottom: 0xd8b8a0, accent: 0xe8dcc0, hair: 0x2a1c14, hairStyle: "bun", skin: 0xa8734f, female: true, cloak: 0xd8b8a0, accessories: ["belt", "earrings", "bracelet", "necklace"] });
   customer2.group.position.set(-1.4, 0, -0.2);
   customer2.group.rotation.y = Math.PI - 0.4;
   scene.add(customer2.group);
@@ -438,7 +438,7 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
       it.position.set(lx, 1.0, s.tableZ);
       s.group.add(it);
     }
-    const vendor = makePerson({ tunic: [0xc9a06a, 0x9aa86a, 0xb5754a, 0x7a8ca8][i % 4], trim: 0x8a3b2a, hair: 0x2a1c14, beard: i % 2 === 0, hat: i % 3 === 0 ? "petasos" : "none", skin: [0xc58b62, 0xa8734f, 0xb9805a][i % 3], lod: 0 });
+    const vendor = makePerson({ outfit: "ancient", top: [0xc9a06a, 0x9aa86a, 0xb5754a, 0x7a8ca8][i % 4], bottom: 0xe2d2ae, accent: 0x8a3b2a, hair: [0x2a1c14, 0x4a3420, 0x17120e][i % 3], hairStyle: (["sidePart", "short", "bun", "curly"] as const)[i % 4], facialHair: i % 2 === 0 ? "beard" : "none", hat: i % 3 === 0 ? "petasos" : i % 3 === 1 ? "headband" : "none", skin: [0xc58b62, 0xa8734f, 0xb9805a][i % 3], female: i % 4 === 2, lod: 0, accessories: ["belt"] });
     vendor.group.position.set(0, 0, -0.5);
     s.group.add(vendor.group);
     return { s, vendor };
@@ -496,14 +496,14 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
   const walkers: Walker[] = [];
   const palette = [0xe8dcc0, 0xc9a06a, 0x9aa86a, 0xb5754a, 0x7a8ca8, 0xa05050, 0xd8b878, 0x6a8a7a];
   for (let i = 0; i < 28; i++) {
-    const p = makePerson({ tunic: palette[i % palette.length], trim: 0x8a3b2a, hair: [0x2a1c14, 0x3a2a20, 0x8a7a68][i % 3], beard: i % 4 === 0, skin: [0xc58b62, 0xa8734f, 0xb9805a, 0xd49a70][i % 4], hat: i % 5 === 0 ? "petasos" : "none", lod: 0, scale: 0.94 + r() * 0.12, female: i % 5 === 3, cloak: i % 3 === 0 ? 0xe8dcc0 : null });
+    const p = makePerson({ outfit: "ancient", top: palette[i % palette.length], bottom: [0xe8dcc0, 0xcbb27f, 0x8a6a4a][i % 3], accent: 0x8a3b2a, hair: [0x2a1c14, 0x3a2a20, 0x8a7a68][i % 3], hairStyle: (["sidePart", "bun", "short", "curly", "long"] as const)[i % 5], facialHair: i % 4 === 0 ? "beard" : "none", skin: [0xc58b62, 0xa8734f, 0xb9805a, 0xd49a70][i % 4], hat: i % 5 === 0 ? "petasos" : i % 4 === 1 ? "headband" : "none", lod: 0, scale: 0.94 + r() * 0.12, female: i % 5 === 3, cloak: i % 3 === 0 ? 0xe8dcc0 : null, accessories: ["belt"] });
     scene.add(p.group);
     const z = -12 + r() * 28;
     walkers.push({ p, z: Math.abs(z + 2.5) < 1.6 ? z + 3 : z, x0: -22 + r() * 6, L: 26 + r() * 12, sp: 0.5 + r() * 0.8, off: r() * 60, phase: r() * 6 });
   }
   // street walkers toward the harbour
   for (let i = 0; i < 12; i++) {
-    const p = makePerson({ tunic: palette[(i * 3) % palette.length], trim: 0x8a3b2a, hair: 0x2a1c14, lod: 0, skin: 0xc58b62 });
+    const p = makePerson({ outfit: "ancient", top: palette[(i * 3) % palette.length], bottom: 0xdcc7a0, accent: 0x8a3b2a, hair: [0x2a1c14, 0x3a2a20, 0x0f0c09][i % 3], hairStyle: (["short", "sidePart", "bun"] as const)[i % 3], lod: 0, skin: [0xc58b62, 0xa8734f, 0x8a5a36][i % 3], female: i % 4 === 1, accessories: ["belt"] });
     scene.add(p.group);
     walkers.push({ p, z: 0, x0: -2.5 + r() * 5, L: 50, sp: 0.8 + r() * 0.5, off: r() * 100, phase: r() * 6 });
     (walkers[walkers.length - 1] as Walker & { street?: boolean }).street = true;

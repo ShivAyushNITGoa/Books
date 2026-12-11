@@ -291,7 +291,7 @@ export function buildStudy(): World {
   scene.add(beam);
   const dust = makeDust(160, new THREE.Vector3(3, 2.5, 3), new THREE.Vector3(0, 1.6, -1), 0.014, 0xfff0cc, 0.5, 0.03, 5);
   scene.add(dust.points);
-  const scholar = makePerson({ tunic: 0x6a4a7a, trim: 0xd8b878, hair: 0x8a8a8a, beard: true, skin: 0xb98660, scale: 1 });
+  const scholar = makePerson({ outfit: "ancient", top: 0x6a4a7a, bottom: 0x4a315e, accent: 0xd8b878, hair: 0xb8b0a2, hairStyle: "long", facialHair: "beard", skin: 0xb98660, scale: 1, age: "elder", accessories: ["belt", "bracelet"] });
   scholar.group.position.set(-1.7, 0, -0.1);
   scholar.group.rotation.y = 0.9;
   scene.add(scholar.group);
@@ -438,7 +438,7 @@ export function buildSea(): World {
   boat.add(pump);
   const crew: ReturnType<typeof makePerson>[] = [];
   for (let i = 0; i < 3; i++) {
-    const p = makePerson({ tunic: [0xe8dcc0, 0x7a8ca8, 0xb5754a][i], hair: 0x2a1c14, lod: 0, skin: 0xb9805a, hat: i === 1 ? "cap" : "none", beard: i === 0 });
+    const p = makePerson({ outfit: "ancient", top: [0xe8dcc0, 0x7a8ca8, 0xb5754a][i], bottom: 0xd8c49a, accent: 0x7c3a22, hair: [0x2a1c14, 0x3a2a20, 0x17120e][i], hairStyle: (["short", "sidePart", "curly"] as const)[i], lod: 0, skin: [0xb9805a, 0x9a6a42, 0xc58b62][i], hat: i === 1 ? "headband" : "none", facialHair: i === 0 ? "beard" : "none", build: i === 0 ? "broad" : "average", accessories: ["belt"] });
     p.group.position.set(-0.4 + i * 1.0, 0.58, 0.3 - (i % 2) * 0.6);
     p.group.rotation.y = i * 1.1;
     boat.add(p.group);

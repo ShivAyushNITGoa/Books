@@ -340,13 +340,13 @@ export function buildMech(): World {
   doc.position.set(X.binary - 0.05, DY + 0.07, DZ + 0.34);
   scene.add(doc);
   // ---------- people ----------
-  const pNap = makePerson({ tunic: 0x35303a, trim: 0xa88a52, hair: 0x6a6a6a, beard: true, hat: "cap", skin: 0xc79a78 });
+  const pNap = makePerson({ outfit: "earlyModern", top: 0x35303a, bottom: 0x24222a, under: 0xe8ddc8, accent: 0xa88a52, hair: 0x8a8378, hairStyle: "receding", facialHair: "beard", skin: 0xc79a78, age: "elder", accessories: ["collar", "buttons", "belt"] });
   pNap.group.position.set(X.napier, 0, DZ - 0.78);
-  const pPas = makePerson({ tunic: 0x6a2a2a, trim: 0xd0b070, hair: 0x2a1c10, skin: 0xcf9b78, scale: 0.88 });
+  const pPas = makePerson({ outfit: "earlyModern", top: 0x6a2a2a, bottom: 0x3a2024, under: 0xf0e4cc, accent: 0xd0b070, hair: 0x2a1c10, hairStyle: "shoulder", skin: 0xcf9b78, scale: 0.88, build: "slim", age: "young", accessories: ["collar", "buttons"] });
   pPas.group.position.set(X.pascal + 0.1, 0, DZ - 0.78);
-  const pLeib = makePerson({ tunic: 0x2a3a58, trim: 0xd0b070, hair: 0xd8d2c4, skin: 0xc79a78, bald: false });
+  const pLeib = makePerson({ outfit: "earlyModern", top: 0x2a3a58, bottom: 0x1e2c42, under: 0xf2ead6, accent: 0xd0b070, hair: 0xd8d2c4, hairStyle: "wig", skin: 0xc79a78, accessories: ["cravat", "buttons", "pocketSquare"] });
   pLeib.group.position.set(X.leibniz - 0.1, 0, DZ - 0.78);
-  const pSch = makePerson({ tunic: 0x3a4a2a, trim: 0xc8b070, hair: 0x4a3020, beard: true, skin: 0xc79a78 });
+  const pSch = makePerson({ outfit: "earlyModern", top: 0x3a4a2a, bottom: 0x29331f, under: 0xe9dfc6, accent: 0xc8b070, hair: 0x4a3020, hairStyle: "sidePart", facialHair: "beard", skin: 0xc79a78, build: "broad", accessories: ["collar", "buttons", "belt"] });
   pSch.group.position.set(X.schickard, 0, DZ - 0.78);
   [pNap, pPas, pLeib, pSch].forEach((p) => scene.add(p.group));
   const sack = makeSack(0xc8b78a, 0.9);

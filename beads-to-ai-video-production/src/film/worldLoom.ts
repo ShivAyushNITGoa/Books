@@ -178,7 +178,7 @@ export function buildLoomHall(): World {
   // weaver's bench & the weaver
   box(loom, 0.5, 0.05, 1.0, M.oak(), 1.6, 0.5, 0.2);
   for (const dz of [-0.4, 0.4]) for (const dx of [-0.2, 0.2]) box(loom, 0.05, 0.5, 0.05, M.oak(), 1.6 + dx, 0.25, 0.2 + dz);
-  const weaver = makePerson({ tunic: 0x6b5a3a, trim: 0x9a7a44, hair: 0x3a2a1a, skin: 0xc08a64, cap: undefined as never, hat: "cap", apron: 0x8a7a5a } as any);
+  const weaver = makePerson({ outfit: "industrial", top: 0x77694f, bottom: 0x3e362d, under: 0x4f4234, accent: 0x9a7a44, hair: 0x3a2a1a, hairStyle: "sidePart", skin: 0xc08a64, hat: "flatcap", apron: 0x8a7a5a, build: "broad", sleeves: "rolled", accessories: ["waistcoat", "belt"] });
   weaver.group.position.set(LOOM.x + 1.55, 0.2, LOOM.z + 0.15);
   weaver.group.rotation.y = -Math.PI / 2;
   scene.add(weaver.group);
@@ -256,7 +256,7 @@ export function buildLoomHall(): World {
   de.add(bigG);
   const pl = plaque("DIFFERENCE ENGINE · 1822");
   pl.position.set(0, 0.24, 0.52); pl.scale.setScalar(0.55); de.add(pl);
-  const babbage = makePerson({ tunic: 0x2a2a32, trim: 0x8a7a50, hair: 0xb8b2a6, skin: 0xc79a78 });
+  const babbage = makePerson({ outfit: "regency", top: 0x24242c, bottom: 0x1c1c22, under: 0xd9c9a3, accent: 0x8a7a50, hair: 0xb8b2a6, hairStyle: "sidePart", skin: 0xc79a78, age: "elder", build: "slim", accessories: ["cravat", "waistcoat", "buttons", "pocketSquare"] });
   babbage.group.position.set(DE.x + 1.4, 0, DE.z + 1.3);
   babbage.group.rotation.y = -0.7;
   scene.add(babbage.group);
@@ -416,11 +416,11 @@ export function buildLoomHall(): World {
   const steam: THREE.Sprite[] = [];
   for (let i = 0; i < 10; i++) { const s = glowSprite(0xe8e8e8, 1, 0.0); (s.material as THREE.SpriteMaterial).blending = THREE.NormalBlending; ae.add(s); steam.push(s); }
   // workers for scale
-  const wk1 = makePerson({ tunic: 0x5a5e66, trim: 0x3a3e44, hair: 0x2a2018, skin: 0xb98660, hat: "cap", apron: 0x44403a });
+  const wk1 = makePerson({ outfit: "industrial", top: 0xb9b0a0, bottom: 0x33373d, under: 0x5a5e66, accent: 0x3a3e44, hair: 0x2a2018, hairStyle: "short", skin: 0xb98660, hat: "flatcap", apron: 0x44403a, sleeves: "rolled", accessories: ["waistcoat", "belt"] });
   wk1.group.position.set(-2.2, 0.35, 2.6);
   wk1.group.rotation.y = 0.3;
   ae.add(wk1.group);
-  const wk2 = makePerson({ tunic: 0x6a5a44, trim: 0x3a3e44, hair: 0x3a2a1a, skin: 0xb98660, beard: true, apron: 0x44403a });
+  const wk2 = makePerson({ outfit: "industrial", top: 0x8f8578, bottom: 0x453b30, under: 0x6a5a44, accent: 0x3a3e44, hair: 0x3a2a1a, hairStyle: "sidePart", facialHair: "beard", skin: 0xa8734f, hat: "flatcap", apron: 0x44403a, build: "broad", sleeves: "rolled", accessories: ["waistcoat", "belt"] });
   wk2.group.position.set(5.0, 0.35, 2.6);
   wk2.group.rotation.y = -0.4;
   ae.add(wk2.group);
@@ -583,7 +583,7 @@ export function buildAda(): World {
   scene.add(gtG);
   box(scene, 0.4, 0.03, 0.2, M.walnut(), -0.45, 0.795, -0.85);
   // Ada
-  const ada = makePerson({ tunic: 0x4a2a5a, trim: 0xe0d0b0, hair: 0x2a1a10, skin: 0xe0b896, female: true });
+  const ada = makePerson({ outfit: "victorian", top: 0x4a2a5a, bottom: 0x38203f, under: 0xf1e6cf, accent: 0xe0d0b0, hair: 0x21130d, hairStyle: "bun", skin: 0xe0b896, female: true, build: "petite", accessories: ["collar", "necklace", "brooch", "earrings"] });
   ada.group.position.set(0, 0.0, -1.6);
   ada.group.scale.setScalar(0.96);
   scene.add(ada.group);
