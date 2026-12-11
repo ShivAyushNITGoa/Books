@@ -571,17 +571,24 @@
           ctx2d.fillStyle = 'rgba(153, 246, 228, 0.35)';
           ctx2d.fill();
         }
-        // Prehistoric horizon & glowing Chicxulub meteor streak
+        // Prehistoric horizon, dinosaur silhouette & blazing Chicxulub meteor
         ctx2d.fillStyle = '#064e3b';
         ctx2d.beginPath(); ctx2d.moveTo(0, h * 0.78);
-        for (let x = 0; x <= w; x += 40) ctx2d.lineTo(x, h * 0.75 + Math.sin(x * 0.015) * 18);
+        for (let x = 0; x <= w; x += 36) ctx2d.lineTo(x, h * 0.75 + Math.sin(x * 0.015) * 18);
         ctx2d.lineTo(w, h); ctx2d.lineTo(0, h); ctx2d.fill();
-        const mx = w * (0.85 - ((t * 0.12) % 0.7));
-        const my = h * (0.12 + ((t * 0.12) % 0.7) * 0.7);
-        const mg = ctx2d.createLinearGradient(mx, my, mx + 120, my - 90);
-        mg.addColorStop(0, '#fef08a'); mg.addColorStop(0.4, '#f97316'); mg.addColorStop(1, 'transparent');
-        ctx2d.strokeStyle = mg; ctx2d.lineWidth = 8;
-        ctx2d.beginPath(); ctx2d.moveTo(mx, my); ctx2d.lineTo(mx + 120, my - 90); ctx2d.stroke();
+        // Sauropod silhouette
+        ctx2d.fillStyle = '#022c22';
+        ctx2d.beginPath(); ctx2d.ellipse(w * 0.28, h * 0.75, 42, 20, 0, 0, Math.PI * 2); ctx2d.fill();
+        ctx2d.lineWidth = 10; ctx2d.strokeStyle = '#022c22';
+        ctx2d.beginPath(); ctx2d.moveTo(w * 0.31, h * 0.73); ctx2d.quadraticCurveTo(w * 0.35, h * 0.62, w * 0.38, h * 0.58); ctx2d.stroke();
+        const mx = w * (0.88 - ((t * 0.14) % 0.72));
+        const my = h * (0.10 + ((t * 0.14) % 0.72) * 0.72);
+        const mg = ctx2d.createLinearGradient(mx, my, mx + 140, my - 105);
+        mg.addColorStop(0, '#fef08a'); mg.addColorStop(0.35, '#f97316'); mg.addColorStop(1, 'transparent');
+        ctx2d.strokeStyle = mg; ctx2d.lineWidth = 10;
+        ctx2d.beginPath(); ctx2d.moveTo(mx, my); ctx2d.lineTo(mx + 140, my - 105); ctx2d.stroke();
+        ctx2d.beginPath(); ctx2d.arc(mx, my, 12 + Math.sin(t * 14) * 3, 0, Math.PI * 2);
+        ctx2d.fillStyle = '#fef9c3'; ctx2d.fill();
       } else if (visual === 'agriculture') {
         const grad = ctx2d.createLinearGradient(0, 0, 0, h);
         grad.addColorStop(0, '#1e3a8a'); grad.addColorStop(0.45, '#f59e0b'); grad.addColorStop(1, '#451a03');
