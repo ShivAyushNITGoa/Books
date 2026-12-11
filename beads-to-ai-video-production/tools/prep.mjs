@@ -1,7 +1,10 @@
 /**
  * prep.mjs — builds the timeline assets for the documentary from the raw VO.
- *   node tools/prep.mjs <dir-with vo-part-XX.mp3 + vo.words.json + script.json>
+ *   node tools/prep.mjs <dir-with vo.wav + vo.words.json>
  *
+ *  - SOURCE OF TRUTH is the single master `vo.wav` (885.29 s) + its forced-aligned `vo.words.json`
+ *    (2605 words, last word ends 885.278 s). The older `vo-part-*.mp3` chunks sum to 1104.8 s and do
+ *    NOT match the word timings — concatenating them drifted ~219 s against the captions. Do not use them.
  *  - VO is NEVER time-stretched (1.0x). Chapter-title sequences are inserted as silent gaps between
  *    sentences, an outro (credits / recap) is appended after the last word.
  *  - writes  src/assets/vo-full.mp3, src/film/words.json ([word,start,end] in FILM time), src/film/chapters.json
@@ -70,12 +73,11 @@ const shift = (tv) => {
 const out = W.map((x) => [x.w, +(x.s + shift(x.s)).toFixed(3), +(x.e + shift(x.s)).toFixed(3)]);
 
 // ---- build audio: segments of the original VO, silences between
-const parts = fs.readdirSync(dir).filter((f) => /^vo-part-\d+\.mp3$/.test(f)).sort();
-const args = [];
-parts.forEach((p) => args.push("-i", path.join(dir, p)));
-const n = parts.length;
-let fc = parts.map((_, i) => `[${i}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono[p${i}]`).join(";");
-fc += ";" + parts.map((_, i) => `[p${i}]`).join("") + `concat=n=${n}:v=0:a=1[full0]`;
+// Single master file only — see header. (vo-part-*.mp3 chunks are a slower, non-aligned render.)
+const master = path.join(dir, "vo.wav");
+if (!fs.existsSync(master)) { console.error("missing master VO:", master); process.exit(1); }
+const args = ["-i", master];
+let fc = `[0:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono[full0]`;
 const gaps = CHAPTERS.filter((c) => c.gap);
 fc += `;[full0]asplit=${gaps.length + 1}` + Array.from({ length: gaps.length + 1 }, (_, i) => `[full${i}]`).join("");
 const cuts = [0, ...gaps.map((c) => Math.max(0, c.vo - 0.12)), 1e6];
