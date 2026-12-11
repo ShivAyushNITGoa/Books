@@ -864,9 +864,24 @@ export function makeTubeRack(n = 12) {
   };
 }
 
-export function makeTube(scale = 1) {
+export function makeTube(scale = 1, crystal = false) {
   const g = new THREE.Group();
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xdfe9f2, transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0, clearcoat: 1, side: THREE.DoubleSide, transmission: 0.0 });
+  // `crystal` is for the macro display tube: real refraction, fewer instances
+  const glass = crystal
+    ? new THREE.MeshPhysicalMaterial({
+        color: 0xe8f4ff,
+        transparent: true,
+        opacity: 0.5,
+        roughness: 0.02,
+        metalness: 0,
+        clearcoat: 1,
+        ior: 1.46,
+        transmission: 0.92,
+        thickness: 0.22 * scale,
+        envMapIntensity: 1.5,
+        side: THREE.DoubleSide,
+      })
+    : new THREE.MeshPhysicalMaterial({ color: 0xdfe9f2, transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0, clearcoat: 1, side: THREE.DoubleSide, transmission: 0.0 });
   const profile = [
     [0, 0],
     [0.022, 0.002],
@@ -891,15 +906,27 @@ export function makeTube(scale = 1) {
   const grid = new THREE.Mesh(new THREE.CylinderGeometry(0.008 * scale, 0.008 * scale, 0.05 * scale, 10, 5, true), new THREE.MeshBasicMaterial({ color: 0x9a8a7a, wireframe: true }));
   grid.position.y = 0.05 * scale;
   g.add(grid);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: texGlow(), color: 0xff9a44, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.5 }));
-  glow.scale.setScalar(0.1 * scale);
+  if (crystal) {
+    // the mica "getter" flash at the crown, and a darker anode sleeve, so the
+    // envelope reads as glass with something inside it
+    const getter = new THREE.Mesh(new THREE.CircleGeometry(0.014 * scale, 16), new THREE.MeshStandardMaterial({ color: 0x1c2226, roughness: 0.4, metalness: 0.8 }));
+    getter.position.y = 0.098 * scale;
+    getter.rotation.x = Math.PI / 2;
+    g.add(getter);
+    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.017 * scale, 0.017 * scale, 0.05 * scale, 16, 1, true), MAT.steel());
+    sleeve.position.y = 0.048 * scale;
+    g.add(sleeve);
+  }
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: texGlow(), color: 0xff9a44, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: crystal ? 0.1 : 0.5 }));
+  glow.scale.setScalar((crystal ? 0.012 : 0.1) * (crystal ? 1 : Math.min(scale, 9)));
   glow.position.y = 0.05 * scale;
   g.add(glow);
   return {
     group: g,
     setGlow(v: number) {
-      glow.material.opacity = 0.12 + v * 0.7;
-      filMat.color.setRGB(0.15 + v * 1.6, 0.05 + v * 0.5, 0.02 + v * 0.1);
+      glow.material.opacity = (crystal ? 0.02 : 0.12) + v * (crystal ? 0.1 : 0.7);
+      const k = crystal ? 0.45 : 1;
+      filMat.color.setRGB((0.15 + v * 1.6) * k, (0.05 + v * 0.5) * k, (0.02 + v * 0.1) * k);
     },
   };
 }

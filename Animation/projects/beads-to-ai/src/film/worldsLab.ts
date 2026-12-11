@@ -418,76 +418,151 @@ export function buildLab(): World {
 export function buildMacro(): World {
   const scene = new THREE.Scene();
   scene.environment = ENV.dark ?? null;
-  scene.background = new THREE.Color(0x04070c);
+  scene.background = new THREE.Color(0x05080c);
   scene.fog = null;
 
-  // a dark, wet-looking studio plane with a soft falloff: macro work is all light
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(40, 64),
-    new THREE.MeshStandardMaterial({ color: 0x0a0e14, roughness: 0.18, metalness: 0.5 }),
-  );
+  // a dark gallery floor, wet enough to catch a reflection of each plinth
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x0a1016, roughness: 0.22, metalness: 0.55 }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
 
-  // key/rim lights deliberately placed for silhouette
-  const key = new THREE.SpotLight(0xdfe8ff, 60, 60, 0.5, 0.7, 1.3);
-  key.position.set(4, 8, 5);
-  key.target.position.set(0, 1.2, 0);
-  scene.add(key, key.target);
-  const rim = new THREE.SpotLight(0x66c8ff, 40, 50, 0.8, 0.85, 1.3);
-  rim.position.set(-7, 4, -7);
-  rim.target.position.set(0, 1.2, 0);
-  scene.add(rim, rim.target);
-  const warm = new THREE.PointLight(0xff9a44, 14, 14, 1.5);
-  warm.position.set(0, 1.5, 1.6);
-  scene.add(warm);
+  // back wall, so the room has a horizon instead of empty void
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 16), new THREE.MeshStandardMaterial({ color: 0x0b1218, roughness: 0.9 }));
+  wall.position.set(0, 8, -11);
+  scene.add(wall);
 
-  // --- a giant vacuum tube on a plinth (the size of a room) ---
-  const tubePlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.115, 1.15, 32), MAT.ironPainted(0x1e242a));
-  tubePlinth.position.set(0, 0.575, 0);
-  tubePlinth.castShadow = tubePlinth.receiveShadow = true;
-  scene.add(tubePlinth);
-  const bigTube = makeTube(3.4);
-  bigTube.group.position.set(0, 1.15, 0);
+  /* ---- a plinth per era-defining object; tops at y = 1.0 ---- */
+  const PLINTH = 1.0;
+  const objects: THREE.Group[] = [];
+  const plinth = (x: number, z: number, w = 1.5, d = 1.5) => {
+    w *= 0.62;
+    d *= 0.62;
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w, PLINTH, d), MAT.ironPainted(0x0e141a));
+    body.position.y = PLINTH / 2;
+    body.castShadow = body.receiveShadow = true;
+    g.add(body);
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), MAT.ironPainted(0x232a30));
+    lip.position.y = PLINTH + 0.02;
+    g.add(lip);
+    g.position.set(x, 0, z);
+    scene.add(g);
+    objects.push(g);
+    return g;
+  };
+
+  const keyLight = (x: number, y: number, z: number, target: [number, number, number], color = 0xfff0d8, intensity = 55, angle = 0.55) => {
+    const s = new THREE.SpotLight(color, intensity, 22, angle, 0.75, 1.5);
+    s.position.set(x, y, z);
+    s.target.position.set(...target);
+    scene.add(s, s.target);
+    return s;
+  };
+  const rimLight = (x: number, y: number, z: number, target: [number, number, number], color = 0x66c8ff, intensity = 26) => {
+    const s = new THREE.SpotLight(color, intensity, 24, 0.9, 0.9, 1.4);
+    s.position.set(x, y, z);
+    s.target.position.set(...target);
+    scene.add(s, s.target);
+    return s;
+  };
+
+  /* ---- 1. the vacuum tube (x = -4.6) ---- */
+  const tubeX = -4.6, tubeZ = -2.0;
+  plinth(tubeX, tubeZ, 1.4, 1.4);
+  const bigTube = makeTube(7.6, true);
+  bigTube.group.position.set(tubeX, PLINTH + 0.05, tubeZ);
   scene.add(bigTube.group);
+  keyLight(tubeX + 2.4, 5.2, tubeZ + 4.6, [tubeX, PLINTH + 0.55, tubeZ], 0xfff2e0, 26, 0.62);
+  rimLight(tubeX - 1.8, 2.4, tubeZ - 1.6, [tubeX, PLINTH + 0.6, tubeZ], 0x66c8ff, 16);
+  // a soft backlight in the tube wall so the "thousands" have a glow of their own
+  const wallGlow = new THREE.PointLight(0xff9a44, 14, 13, 1.6);
+  wallGlow.position.set(-3.6, 1.5, -3.4);
+  scene.add(wallGlow);
+  const wallGlow2 = new THREE.PointLight(0xffb266, 9, 11, 1.6);
+  wallGlow2.position.set(-6.4, 1.1, -3.2);
+  scene.add(wallGlow2);
+  // a wall of ordinary tubes behind it, out of focus: the thousands
+  const tubeWall = new THREE.Group();
+  const WALL_Z = -4.4;
+  for (let r = 0; r < 6; r++)
+    for (let cix = 0; cix < 22; cix++) {
+      const tb = makeTube(2.4);
+      tb.group.position.set(-8.4 + cix * 0.42, 0.2 + r * 0.44, WALL_Z - (r % 2) * 0.16);
+      tb.setGlow(0.12 + 0.38 * Math.max(0, Math.sin(r * 1.7 + cix * 0.8)));
+      tubeWall.add(tb.group);
+    }
+  // the rack they stand in: a chassis shelf per row, so they read as a machine
+  for (let r = 0; r < 6; r++) {
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.05, 0.5), MAT.ironPainted(0x1c2429));
+    shelf.position.set(-3.9, 0.14 + r * 0.44, WALL_Z - 0.02);
+    tubeWall.add(shelf);
+  }
+  scene.add(tubeWall);
 
-  // --- the transistor, in a lit groove ---
-  const tr = makePointContactTransistor(60);
-  tr.position.set(4.2, 0.02, 1.2);
+  /* ---- 2. the point-contact transistor (x = -1.5) ---- */
+  const trX = -1.5, trZ = -2.0;
+  plinth(trX, trZ, 1.3, 1.1);
+  const tr = makePointContactTransistor(22);
+  tr.position.set(trX, PLINTH + 0.03, trZ);
+  tr.rotation.y = 0.5;
   scene.add(tr);
+  keyLight(trX + 1.2, 2.4, trZ + 2.4, [trX, PLINTH + 0.2, trZ], 0xfff4e6, 42, 0.45);
+  rimLight(trX - 1.4, 1.8, trZ - 1.2, [trX, PLINTH + 0.2, trZ], 0x7fd8ff, 22);
 
-  // --- integrated circuit die, wafer, CPU package ---
-  const ic = makeICDie(60);
-  ic.position.set(-4.6, 0.02, 1.6);
+  /* ---- 3. the integrated circuit (x = 1.5) ---- */
+  const icX = 1.5, icZ = -2.0;
+  plinth(icX, icZ, 1.3, 1.1);
+  const ic = makeICDie(85);
+  ic.position.set(icX, PLINTH + 0.03, icZ);
+  ic.rotation.y = -0.35;
   scene.add(ic);
-  const wafer = makeWafer(0.16);
-  wafer.group.position.set(-4.4, 0.02, -2.0);
-  scene.add(wafer.group);
+  keyLight(icX - 1.1, 2.5, icZ + 2.6, [icX, PLINTH + 0.1, icZ], 0xfff6ea, 44, 0.42);
+  rimLight(icX + 1.5, 1.9, icZ - 1.3, [icX, PLINTH + 0.1, icZ], 0x8fe0ff, 24);
+
+  /* ---- 4. the microprocessor package (x = 4.6) ---- */
+  const cpuX = 4.6, cpuZ = -2.0;
+  plinth(cpuX, cpuZ, 1.3, 1.1);
   const cpu = new THREE.Group();
   const cpuBody = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.012, 0.09), MAT.silicon());
   cpuBody.position.y = 0.006;
   cpu.add(cpuBody);
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.004, 0.055), MAT.steel());
+  lid.position.y = 0.014;
+  cpu.add(lid);
   const socket = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.006, 0.12), MAT.black(0.5));
   socket.position.y = 0.003;
   cpu.add(socket);
   for (let i = 0; i < 24; i++) {
-    for (const s of [-1, 1]) {
-      const pin = new THREE.Mesh(new THREE.BoxGeometry(0.0012, 0.003, 0.006), MAT.brass());
-      pin.position.set(-0.045 + (i / 23) * 0.09, 0.0015, s * 0.062);
+    for (const sgn of [-1, 1]) {
+      const pin = new THREE.Mesh(new THREE.BoxGeometry(0.0016, 0.003, 0.007), MAT.brass());
+      pin.position.set(-0.045 + (i / 23) * 0.09, 0.0015, sgn * 0.062);
       cpu.add(pin);
     }
   }
-  cpu.position.set(6.2, 0.0, -1.2);
+  // an old chip beside it, for the before/after
+  const oldChip = makeChip(0.03, 0.008, 16);
+  oldChip.position.set(0.1, 0.002, 0.09);
+  cpu.add(oldChip);
+  cpu.scale.setScalar(11);
+  cpu.position.set(cpuX, PLINTH + 0.03, cpuZ);
+  cpu.rotation.y = -0.4;
   scene.add(cpu);
-  // a small forest of older chips behind it
-  for (let i = 0; i < 9; i++) {
-    const c = makeChip(0.03, 0.008, 16);
-    c.position.set(5.3 + (i % 3) * 0.5, 0.004, -2.4 + Math.floor(i / 3) * 0.45);
-    c.rotation.y = rng(i)() * 0.6;
-    scene.add(c);
-  }
-  // magnifier / probe stand as a foreground silhouette
+  keyLight(cpuX + 0.9, 2.4, cpuZ + 2.6, [cpuX, PLINTH + 0.06, cpuZ], 0xfff4e6, 40, 0.4);
+  rimLight(cpuX - 1.2, 1.7, cpuZ - 1.2, [cpuX, PLINTH + 0.06, cpuZ], 0x9fe4ff, 22);
+
+  /* ---- 5. the wafer, on a tilt stand in front of the row ---- */
+  const wafer = makeWafer(0.5);
+  wafer.group.position.set(-0.2, 1.28, 1.6);
+  wafer.group.rotation.x = -0.34;
+  scene.add(wafer.group);
+  const waferStand = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 1.2, 18), MAT.ironPainted(0x1a2028));
+  waferStand.position.set(-0.2, 0.6, 1.75);
+  scene.add(waferStand);
+  keyLight(-0.2, 3.4, 3.4, [-0.2, 1.3, 1.6], 0xe8f2ff, 50, 0.5);
+  rimLight(1.6, 2.2, 0.4, [-0.2, 1.3, 1.6], 0x7fd8ff, 20);
+
+  // a foreground silhouette (probe arm) for depth
   const probe = new THREE.Group();
   const arm = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 1.6), MAT.steel());
   arm.position.set(0, 0.9, 0);
@@ -496,22 +571,23 @@ export function buildMacro(): World {
   tip.position.set(0, 0.72, 0.7);
   tip.rotation.x = Math.PI;
   probe.add(tip);
-  probe.position.set(2.6, 0, 3.2);
+  probe.position.set(2.9, 0, 3.6);
   probe.rotation.y = -0.4;
   scene.add(probe);
 
-  const dust = makeDust(160, new THREE.Vector3(14, 3, 14), new THREE.Vector3(0, 1.2, 0), 0.01, 0xbfe0ff, 0.35, 0.02, 5);
+  const dust = makeDust(220, new THREE.Vector3(16, 3.4, 12), new THREE.Vector3(0, 1.4, -1.4), 0.012, 0xbfe0ff, 0.3, 0.02, 5);
   scene.add(dust.points);
 
   return {
     scene,
     update(t: number, _cam: THREE.PerspectiveCamera, ctx: ShotCtx) {
       dust.update(t);
-      // the tube's filament breathes; the chips pulse; the wafer's dies race
-      bigTube.setGlow(0.5 + 0.5 * Math.sin(t * 1.7));
+      bigTube.setGlow(0.45 + 0.5 * Math.sin(t * 1.7));
       wafer.update(t);
-      warm.intensity = 6 + 3 * Math.sin(t * 2.3);
-      // the tube glows harder when the narration talks about tubes
+      tubeWall.children.forEach((c, i) => {
+        const tl = c.children.find((k) => (k as unknown as { material?: THREE.SpriteMaterial }).material instanceof THREE.SpriteMaterial);
+        if (tl) (tl as THREE.Sprite).material.opacity = 0.2 + 0.35 * Math.max(0, Math.sin(t * 2.1 + i));
+      });
       void ctx;
     },
   };

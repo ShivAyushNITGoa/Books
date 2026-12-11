@@ -411,102 +411,102 @@ export const SHOTS_B: Shot[] = [
 
   /* ============ CH 7 — from enormous machines to tiny chips ============ */
   S("B080", hs("Early electronic"), at("These devices controlled"), "macro", "Reveal · the tube", "Early computers leaned on vacuum tubes.", [
-    K(0, [3.4, 1.7, 4.4], [0, 1.9, 0], 42),
-    K(1, [2.2, 1.5, 2.9], [0, 1.9, 0], 40),
-  ], { dof: { focus: 3.0, range: 2.2, max: 0.012 }, grade: G.night, exposure: 1.02, bloom: 0.46, ease: "io" }),
+    K(0, [-1.2, 2.1, 3.6], [-4.6, 1.45, -2.0], 40),
+    K(1, [-2.6, 1.85, 1.9], [-4.6, 1.45, -2.0], 38),
+  ], { dof: { focus: 3.4, range: 2.4, max: 0.012 }, grade: G.night, exposure: 1.02, bloom: 0.46, ease: "io" }),
 
   S("B081", at("These devices controlled"), at("Imagine building an"), "macro", "Macro · filament", "Glass, vacuum, and a filament: a switch you can see.", [
-    K(0, [0.62, 1.72, 1.5], [0, 1.78, 0], 30),
-    K(1, [0.5, 1.68, 1.2], [0, 1.76, 0], 28),
-  ], { dof: { focus: 1.1, range: 0.7, max: 0.016 }, grade: G.night, exposure: 1.05, bloom: 0.5 }),
+    K(0, [-3.5, 1.72, 0.55], [-4.6, 1.55, -1.98], 30),
+    K(1, [-3.7, 1.66, 0.2], [-4.6, 1.55, -1.98], 27),
+  ], { dof: { focus: 0.9, range: 0.55, max: 0.017 }, grade: G.night, exposure: 1.05, bloom: 0.5 }),
 
   S("B082", at("Imagine building an"), at("Not exactly convenient"), "macro", "Pull back · the plinth", "Bulky, hot, power-hungry, and prone to failing.", [
-    K(0, [2.0, 1.5, 2.6], [0, 1.6, 0], 38),
-    K(1, [3.6, 2.1, 4.8], [0, 1.5, 0], 44),
+    K(0, [-3.2, 1.8, 1.1], [-4.6, 1.4, -2.0], 36),
+    K(1, [-1.0, 2.4, 3.4], [-4.6, 1.3, -2.0], 42),
   ], { dof: { focus: 4.0, range: 3.0, max: 0.011 }, grade: G.night, exposure: 1.0, ease: "out" }),
 
   S("B083", at("Not exactly convenient"), at("Then came the transistor"), "macro", "Wide · thousands of bulbs", "An entire computer built from thousands of glass bulbs.", [
-    K(0, [4.2, 2.4, 5.4], [0, 1.3, 0], 48),
-    K(1, [5.2, 2.9, 6.4], [0, 1.2, 0], 48),
-  ], { dof: { focus: 8, range: 6, max: 0.009 }, grade: G.night, exposure: 0.96, ease: "io" }),
+    K(0, [-3.0, 2.4, 2.8], [-2.4, 1.5, -3.2], 46),
+    K(1, [-1.0, 2.7, 3.4], [-2.0, 1.4, -3.2], 46),
+  ], { dof: { focus: 7, range: 5, max: 0.009 }, grade: G.night, exposure: 0.98, ease: "io" }),
 
   S("B084", at("Then came the transistor"), at("In December 1947"), "macro", "Reveal · the transistor", "Then came the transistor.", [
-    K(0, [4.2, 0.62, 3.0], [4.2, 0.18, 1.2], 34),
-    K(1, [4.2, 0.5, 2.4], [4.2, 0.16, 1.2], 32),
-  ], { dof: { focus: 1.4, range: 0.9, max: 0.015 }, grade: G.night, exposure: 1.0, bloom: 0.4, ease: "io", title: "the transistor" }),
+    K(0, [0.4, 1.62, 1.4], [-1.5, 1.22, -2.0], 40),
+    K(1, [-0.7, 1.5, 0.6], [-1.5, 1.2, -2.0], 38),
+  ], { dof: { focus: 2.6, range: 1.8, max: 0.013 }, grade: G.night, exposure: 1.02, bloom: 0.4, ease: "io", title: "the transistor" }),
 
   S("B085", at("In December 1947"), at("A transistor could"), "macro", "Macro · point contact", "December 1947: Bardeen and Brattain's point-contact transistor.", [
-    K(0, [4.2, 0.33, 1.85], [4.2, 0.18, 1.2], 26),
-    K(1, [4.2, 0.28, 1.6], [4.2, 0.175, 1.2], 22),
-  ], { dof: { focus: 0.55, range: 0.34, max: 0.019 }, grade: G.night, exposure: 1.04, bloom: 0.42, title: "1947 · Bell Labs" }),
+    K(0, [-0.95, 1.5, 0.55], [-1.5, 1.22, -1.95], 30),
+    K(1, [-1.2, 1.42, 0.05], [-1.5, 1.2, -1.95], 27),
+  ], { dof: { focus: 1.1, range: 0.7, max: 0.016 }, grade: G.night, exposure: 1.04, bloom: 0.42, title: "1947 · Bell Labs" }),
 
   S("B086", at("A transistor could"), at("It was smaller"), "macro", "Insert · the junction", "A solid-state device, doing what a tube did — in miniature.", [
-    K(0, [4.2, 0.26, 1.5], [4.2, 0.17, 1.2], 18),
-    K(1, [4.2, 0.24, 1.4], [4.2, 0.168, 1.2], 16),
-  ], { dof: { focus: 0.22, range: 0.14, max: 0.022 }, grade: G.night, exposure: 1.06, bloom: 0.44 }),
+    K(0, [-1.32, 1.32, -0.28], [-1.5, 1.12, -1.95], 24),
+    K(1, [-1.4, 1.27, -0.55], [-1.5, 1.11, -1.95], 21),
+  ], { dof: { focus: 0.55, range: 0.4, max: 0.02 }, grade: G.night, exposure: 1.06, bloom: 0.44 }),
 
   S("B087", at("It was smaller"), at("And it would transform"), "macro", "Pull back · comparison", "Smaller, more reliable, more efficient than any tube.", [
-    K(0, [4.0, 0.6, 2.2], [4.2, 0.2, 1.2], 32),
-    K(1, [3.4, 1.1, 3.4], [3.6, 0.4, 1.0], 40),
-  ], { dof: { focus: 2.4, range: 1.6, max: 0.013 }, grade: G.night, exposure: 1.02, ease: "out" }),
+    K(0, [-1.4, 1.5, 0.1], [-1.5, 1.2, -1.95], 32),
+    K(1, [0.6, 2.1, 2.0], [-2.2, 1.3, -2.2], 42),
+  ], { dof: { focus: 3.0, range: 2.2, max: 0.012 }, grade: G.night, exposure: 1.01, ease: "out" }),
 
-  S("B088", at("And it would transform"), at("But engineers wanted"), "macro", "Orbit · the studio", "And it would transform electronics.", [
-    K(0, [2.4, 1.4, 3.6], [1.0, 0.6, 0.4], 44),
-    K(1, [0.6, 1.6, 2.6], [0.4, 0.5, 0.2], 44),
-  ], { dof: { focus: 6, range: 4.5, max: 0.01 }, grade: G.night, exposure: 1.0, ease: "io" }),
+  S("B088", at("And it would transform"), at("But engineers wanted"), "macro", "Orbit · the gallery", "And it would transform electronics.", [
+    K(0, [0.4, 1.9, 1.8], [0.0, 1.3, -2.2], 44),
+    K(1, [2.2, 2.0, 1.4], [1.0, 1.2, -2.2], 44),
+  ], { dof: { focus: 6, range: 4.5, max: 0.01 }, grade: G.night, exposure: 1.0, ease: "io", bloom: 0.38 }),
 
-  S("B089", at("But engineers wanted"), at("In 1958"), "macro", "Whip · to the wafer", "But engineers wanted to shrink computers further.", [
-    K(0, [-2.4, 1.3, 1.2], [-4.6, 0.2, 1.6], 40),
-    K(1, [-3.6, 0.7, 1.5], [-4.6, 0.15, 1.6], 36),
+  S("B089", at("But engineers wanted"), at("In 1958"), "macro", "Whip · to the die", "But engineers wanted to shrink computers further.", [
+    K(0, [2.4, 1.7, 0.9], [1.5, 1.15, -2.0], 40),
+    K(1, [1.9, 1.5, 0.1], [1.5, 1.1, -2.0], 38),
   ], { grade: G.night, exposure: 1.0, whipOut: 0.4, ease: "out" }),
 
   S("B090", at("In 1958"), at("In 1959"), "macro", "Macro · the first IC", "1958: Jack Kilby's early integrated circuit.", [
-    K(0, [-4.15, 0.42, 2.3], [-4.6, 0.12, 1.6], 30),
-    K(1, [-4.3, 0.32, 2.0], [-4.6, 0.11, 1.6], 26),
-  ], { dof: { focus: 0.9, range: 0.6, max: 0.017 }, grade: G.night, exposure: 1.04, bloom: 0.38, title: "1958 · the integrated circuit" }),
+    K(0, [2.5, 1.52, -0.55], [1.5, 1.09, -1.98], 32),
+    K(1, [2.15, 1.4, -0.85], [1.5, 1.08, -1.98], 28),
+  ], { dof: { focus: 1.2, range: 0.8, max: 0.016 }, grade: G.night, exposure: 1.04, bloom: 0.4, title: "1958 · the integrated circuit" }),
 
   S("B091", at("In 1959"), at("Instead of assembling"), "macro", "Rise · the die", "1959: Noyce's monolithic design on a slab of silicon.", [
-    K(0, [-4.6, 0.4, 2.2], [-4.6, 0.12, 1.6], 28),
-    K(1, [-4.6, 0.95, 2.6], [-4.6, 0.1, 1.6], 34),
-  ], { dof: { focus: 1.2, range: 0.8, max: 0.016 }, grade: G.night, exposure: 1.03, ease: "io", title: "1959 · monolithic" }),
+    K(0, [2.2, 1.36, -0.9], [1.5, 1.08, -1.98], 28),
+    K(1, [1.7, 2.0, -0.2], [1.5, 1.06, -1.98], 34),
+  ], { dof: { focus: 1.4, range: 0.9, max: 0.015 }, grade: G.night, exposure: 1.03, ease: "io", title: "1959 · monolithic" }),
 
   S("B092", at("Instead of assembling"), at("Now imagine shrinking"), "macro", "Macro · circuits", "Many components, etched together instead of wired apart.", [
-    K(0, [-4.35, 0.3, 1.95], [-4.6, 0.12, 1.6], 22),
-    K(1, [-4.45, 0.26, 1.85], [-4.6, 0.115, 1.6], 20),
-  ], { dof: { focus: 0.34, range: 0.22, max: 0.021 }, grade: G.night, exposure: 1.06, bloom: 0.4 }),
+    K(0, [1.85, 1.28, -1.05], [1.5, 1.07, -1.98], 22),
+    K(1, [1.7, 1.22, -1.3], [1.5, 1.065, -1.98], 19),
+  ], { dof: { focus: 0.6, range: 0.42, max: 0.02 }, grade: G.night, exposure: 1.05, bloom: 0.4 }),
 
   S("B093", at("Now imagine shrinking"), at("That was the revolution"), "macro", "Orbit · the wafer", "A whole electronic system, shrunk onto a chip.", [
-    K(0, [-4.4, 0.7, 0.4], [-4.4, 0.14, -2.0], 36),
-    K(1, [-3.9, 1.0, 0.0], [-4.4, 0.16, -2.0], 38),
-  ], { dof: { focus: 2.0, range: 1.4, max: 0.014 }, grade: G.night, exposure: 1.04, ease: "io", bloom: 0.38 }),
+    K(0, [0.9, 1.9, 3.2], [-0.2, 1.3, 1.6], 38),
+    K(1, [-1.4, 1.7, 3.0], [-0.2, 1.32, 1.6], 38),
+  ], { dof: { focus: 2.4, range: 1.8, max: 0.013 }, grade: G.night, exposure: 1.04, ease: "io", bloom: 0.38 }),
 
-  S("B094", at("That was the revolution"), at("And it kept accelerating"), "macro", "Macro · the wafer", "That was the revolution.", [
-    K(0, [-4.4, 0.42, -1.1], [-4.4, 0.16, -2.0], 30),
-    K(1, [-4.4, 0.34, -1.4], [-4.4, 0.16, -2.0], 28),
-  ], { dof: { focus: 0.8, range: 0.5, max: 0.017 }, grade: G.night, exposure: 1.05, bloom: 0.42 }),
+  S("B094", at("That was the revolution"), at("And it kept accelerating"), "macro", "Macro · the wafer", "That was the revolution: hundreds of dies on one disc.", [
+    K(0, [-0.2, 1.72, 2.62], [-0.2, 1.34, 1.6], 30),
+    K(1, [-0.2, 1.6, 2.3], [-0.2, 1.34, 1.6], 27),
+  ], { dof: { focus: 1.0, range: 0.7, max: 0.017 }, grade: G.night, exposure: 1.05, bloom: 0.42 }),
 
   S("B095", at("And it kept accelerating"), at("In 1971"), "macro", "Pull back · accelerating", "And it kept accelerating.", [
-    K(0, [-4.2, 0.5, 0.6], [-4.4, 0.14, -2.0], 40),
-    K(1, [-3.2, 0.9, 1.6], [-4.2, 0.12, -1.6], 44),
-  ], { dof: { focus: 3.0, range: 2.0, max: 0.012 }, grade: G.night, exposure: 1.0, ease: "out" }),
+    K(0, [-0.2, 1.8, 2.9], [-0.2, 1.34, 1.6], 40),
+    K(1, [1.6, 2.3, 2.6], [1.8, 1.2, -1.4], 44),
+  ], { dof: { focus: 4.5, range: 3.4, max: 0.011 }, grade: G.night, exposure: 1.0, ease: "out" }),
 
   S("B096", at("In 1971"), at("It placed the central"), "macro", "Reveal · the 4004", "1971: the Intel 4004, a CPU on a single chip.", [
-    K(0, [6.9, 0.34, -0.35], [6.2, 0.03, -1.2], 26),
-    K(1, [6.55, 0.22, -0.7], [6.2, 0.02, -1.2], 22),
-  ], { dof: { focus: 1.0, range: 0.7, max: 0.018 }, grade: G.night, exposure: 1.04, bloom: 0.4, title: "1971 · the microprocessor" }),
+    K(0, [5.9, 1.9, 0.9], [4.6, 1.1, -2.0], 36),
+    K(1, [5.25, 1.5, -0.4], [4.6, 1.08, -2.0], 30),
+  ], { dof: { focus: 2.2, range: 1.5, max: 0.014 }, grade: G.night, exposure: 1.04, bloom: 0.4, title: "1971 · the microprocessor" }),
 
   S("B097", at("It placed the central"), at("A machine that once"), "macro", "Macro · the die", "The whole central processing unit, on one piece of silicon.", [
-    K(0, [6.32, 0.16, -0.85], [6.2, 0.02, -1.2], 18),
-    K(1, [6.28, 0.12, -0.95], [6.2, 0.015, -1.2], 15),
-  ], { dof: { focus: 0.24, range: 0.16, max: 0.022 }, grade: G.night, exposure: 1.06, bloom: 0.46 }),
+    K(0, [5.05, 1.26, -1.0], [4.6, 1.09, -1.98], 22),
+    K(1, [4.86, 1.2, -1.22], [4.6, 1.085, -1.98], 18),
+  ], { dof: { focus: 0.6, range: 0.4, max: 0.021 }, grade: G.night, exposure: 1.06, bloom: 0.46 }),
 
   S("B098", at("A machine that once"), at("The computer was becoming"), "macro", "Pull back · a fingertip", "A room-sized machine's brain, smaller than a fingertip.", [
-    K(0, [6.2, 0.3, -0.2], [6.2, 0.03, -1.2], 30),
-    K(1, [5.6, 0.9, 1.4], [5.6, 0.2, -0.9], 42),
-  ], { dof: { focus: 2.6, range: 1.8, max: 0.013 }, grade: G.night, exposure: 1.01, ease: "out" }),
+    K(0, [4.95, 1.35, -0.7], [4.6, 1.1, -1.98], 28),
+    K(1, [5.2, 2.3, 2.4], [4.2, 1.1, -1.8], 44),
+  ], { dof: { focus: 3.4, range: 2.6, max: 0.012 }, grade: G.night, exposure: 1.01, ease: "out" }),
 
-  S("B099", at("The computer was becoming"), hs("In 1975"), "macro", "Wide · tiny", "The computer was becoming personal.", [
-    K(0, [5.0, 1.2, 2.4], [4.4, 0.3, -0.6], 46),
-    K(1, [4.2, 1.6, 3.6], [3.6, 0.3, -0.8], 48),
+  S("B099", at("The computer was becoming"), hs("In 1975"), "macro", "Wide · the gallery", "The computer was becoming personal.", [
+    K(0, [3.2, 2.6, 3.6], [1.4, 1.2, -1.8], 48),
+    K(1, [0.6, 2.9, 4.6], [0.4, 1.15, -1.9], 50),
   ], { dof: { focus: 8, range: 6, max: 0.009 }, grade: G.night, exposure: 0.97, ease: "io", fadeOut: 0.4 }),
 ];
