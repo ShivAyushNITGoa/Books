@@ -13,6 +13,7 @@ npm run dev        # preview at http://localhost:5173
 npm run build      # single-file dist/index.html (all JS/CSS inlined)
 npm run preview    # serve dist/
 npm run qa         # contact-sheet capture (needs a browser — see below)
+npm run test:player # transport regression test (no browser required)
 ```
 
 Playback starts on tap (browser autoplay policy). The Render button stays locked
