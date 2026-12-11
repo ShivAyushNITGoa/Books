@@ -237,6 +237,10 @@
       position: absolute; inset: 0; z-index: 15; pointer-events: none;
       background: radial-gradient(circle at center, transparent 58%, rgba(2, 6, 23, 0.55) 100%);
     }
+    #sceneFade {
+      position: absolute; inset: 0; z-index: 16; pointer-events: none;
+      background: #020617; opacity: 0; transition: opacity 0.25s linear;
+    }
   </style>
 </head>
 <body>
@@ -245,6 +249,7 @@
     <canvas id="threeCanvas"></canvas>
     <canvas id="twoDCanvas"></canvas>
     <div class="vignette"></div>
+    <div id="sceneFade"></div>
 
     <div class="top-hud">
       <div class="badge-box">
@@ -344,10 +349,13 @@
     const timeReadout = document.getElementById('timeReadout');
     const playBtn = document.getElementById('playBtn');
     const dotsWrap = document.getElementById('sceneDots');
+    const sceneFade = document.getElementById('sceneFade');
 
     let currentIdx = 0;
     let isPlaying = false;
     const audio = new Audio();
+    const preloadAudio = new Audio();
+    preloadAudio.preload = 'auto';
 
     // Build 20 scene dots
     SCENES.forEach((s, i) => {
@@ -706,6 +714,10 @@
       }
 
       audio.src = `./audio/vo-${String(s.id).padStart(2, '0')}.mp3`;
+      // Preload next VO clip for zero-gap scene continuity
+      if (currentIdx + 1 < SCENES.length) {
+        preloadAudio.src = `./audio/vo-${String(SCENES[currentIdx + 1].id).padStart(2, '0')}.mp3`;
+      }
       if (autoplay) {
         isPlaying = true;
         playBtn.textContent = '⏸ Pause';
@@ -816,6 +828,11 @@
       const prog = audio.duration ? (audio.currentTime / audio.duration) : ((t % 15) / 15);
       timeReadout.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
 
+      // Seamless crossfade dissolve at scene boundaries (first 5% & final 5% of each clip)
+      const fadeIn = currentIdx === 0 ? 0 : Math.max(0, 1 - prog / 0.05);
+      const fadeOut = currentIdx === SCENES.length - 1 ? 0 : Math.max(0, (prog - 0.95) / 0.05);
+      sceneFade.style.opacity = Math.min(0.92, Math.max(fadeIn, fadeOut)).toFixed(3);
+
       if (s.mode === '3D') {
         stars.rotation.y = t * 0.015;
         // True pitch-black cosmic void in Scene 01 opening until "a hot, dense spark..." ignites
@@ -858,9 +875,11 @@
         }
       } else if (s.mode === 'MAP') {
         drawMapShotOverlay(s.id, t, prog);
+        const startT = Math.max(0, s.mapT - 0.06);
+        const liveT = startT + (s.mapT - startT) * prog;
         try {
           if (mapFrame.contentWindow && typeof mapFrame.contentWindow.setTimeline === 'function') {
-            mapFrame.contentWindow.setTimeline(s.mapT, t);
+            mapFrame.contentWindow.setTimeline(liveT, t);
           }
         } catch (e) {}
       }
