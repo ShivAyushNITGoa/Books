@@ -171,6 +171,13 @@ function audioStatus() {
   if (!audio.vo) return `narration loading ${Math.round(audio.loadProgress * 100)}%`;
   if (audio.ctx && audio.ctx.state !== "running") return "sound blocked — tap to enable";
   if (audio.muted) return "muted";
+  // no line at the playhead: the film opens with 10 s of picture and score, and
+  // every chapter boundary has a music-only hold
+  const st = audio.status();
+  if (st.nextVoiceIn !== null && st.nextVoiceIn > 0.4 && audio.running) {
+    return `music only — voice in ${Math.ceil(st.nextVoiceIn)} s`;
+  }
+  if (audio.running && st.voicesScheduled === 0) return "no narration at this point";
   return "";
 }
 
@@ -227,7 +234,13 @@ async function play() {
   syncUi(lastShot.id, lastShot.world);
   try {
     const ok = await ensureAudio();
-    if (!state.playing) return; // paused while the narration was arriving
+    if (!state.playing) {
+      // paused mid-start: the clock ran without audio, so make sure the frame on
+      // screen matches the time we stopped at
+      lastShot = paint(state.t);
+      syncUi(lastShot.id, lastShot.world);
+      return;
+    }
     if (ok) {
       // the wall clock ran during the download; join the narration on the frame
       // the viewer is actually looking at
@@ -244,10 +257,16 @@ async function play() {
 
 function pause() {
   if (state.playing && audio.running) state.t = Math.min(audio.time(), DURATION - 1e-3);
+  const wasPlaying = state.playing;
   state.playing = false;
   pending = false;
   audio.stop();
-  if (state.t >= DURATION - 0.05) paint(state.t);
+  // always repaint the paused frame: the clock may have moved since the last
+  // paint (during the load, or by the audio clock between frames)
+  if (wasPlaying || state.t >= DURATION - 0.05) {
+    state.t = Math.max(0, Math.min(DURATION - 1e-3, state.t));
+    lastShot = paint(state.t);
+  }
   syncUi(lastShot.id, lastShot.world);
 }
 
@@ -416,13 +435,24 @@ function syncStats() {
     ["composite", `${Math.round(p.composite)} ms`],
     ["raster", `${res[1]} × ${Math.round((res[1] * 9) / 16)}`],
     ["grade", state.fx.full ? "full" : "lite"],
-    ["voice", audio.voDuration ? `${audio.voDuration.toFixed(1)} s` : "—"],
+    ["voice", voiceDiag()],
+    ["VO clock", `${audio.status().film.toFixed(2)} s`],
     ["score nodes", audio.running ? String(audio.scoreNodes) : "idle"],
     ["audio clock", audio.ctx ? `${(audio.ctx.currentTime - audio.ctx.baseLatency).toFixed(1)} s` : "—"],
     ["buffer", audio.voBytes ? `${audio.voBytes.toFixed(1)} MB` : "—"],
   ];
   statsEl.innerHTML = rows.map(([k, v, wide]) => `<span class="${wide ? "wide" : ""}">${k}</span><b class="${wide ? "wide" : ""}">${v}</b>`).join("");
 }
+/** decoded? running? how many narration sources are in the graph? */
+function voiceDiag() {
+  const st = audio.status();
+  if (st.fail) return "failed";
+  if (!st.decoded) return `loading ${Math.round(audio.loadProgress * 100)}%`;
+  if (!audio.running) return "idle";
+  if (st.state !== "running") return `ctx ${st.state}`;
+  return `on · ${st.voicesScheduled} src`;
+}
+
 /** the slowest world build so far — the one hitch on a cut you may have felt */
 function buildNote() {
   const tim = (window as unknown as { animations?: { worlds?: { timings: Record<string, number> } } }).animations?.worlds?.timings ?? {};

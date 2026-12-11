@@ -39,10 +39,32 @@ export class FilmAudio {
   levels: Levels = { ...DEFAULT_LEVELS };
   muted = false;
 
-  private voSources: AudioBufferSourceNode[] = [];
+  private voSources: { node: AudioBufferSourceNode; at: number; offset: number; dur: number }[] = [];
   private anchorFilm = 0;
   private anchorCtx = 0;
   running = false;
+
+  /* ---------------- diagnostics ---------------- */
+  /**
+   * What the narration bus is actually doing right now. A silent VO has three
+   * plausible causes that look identical from outside — the context is not
+   * running, the buffer never decoded, or the clock has not reached the first
+   * segment yet — so the player reports which one it is instead of guessing.
+   */
+  status(): { state: string; decoded: boolean; fail: boolean; film: number; nextVoiceIn: number | null; voicesScheduled: number } {
+    const film = this.time();
+    const c = this.ctx?.currentTime ?? 0;
+    let next: number | null = null;
+    for (const v of this.voSources) if (v.at >= c) next = next === null ? v.at - c : Math.min(next, v.at - c);
+    return {
+      state: this.ctx?.state ?? "none",
+      decoded: !!this.vo,
+      fail: this.loadFailed,
+      film,
+      nextVoiceIn: next,
+      voicesScheduled: this.voSources.filter((v) => v.at + v.dur >= c).length,
+    };
+  }
 
   /* ---------------- context + buses ---------------- */
   async unlock(): Promise<boolean> {
@@ -183,8 +205,9 @@ export class FilmAudio {
       const s = this.ctx.createBufferSource();
       s.buffer = this.vo;
       s.connect(this.busVo);
-      s.start(now + Math.max(0, seg.f0 - from), offset, dur);
-      this.voSources.push(s);
+      const at = now + Math.max(0, seg.f0 - from);
+      s.start(at, offset, dur);
+      this.voSources.push({ node: s, at, offset, dur });
     }
 
     if (opts.score) {
@@ -220,13 +243,13 @@ export class FilmAudio {
 
   stop() {
     if (this.running) this.anchorFilm = this.time();
-    for (const s of this.voSources) {
+    for (const v of this.voSources) {
       try {
-        s.stop();
+        v.node.stop();
       } catch {
         /* ended */
       }
-      s.disconnect();
+      v.node.disconnect();
     }
     this.voSources = [];
     this.graph?.stop();

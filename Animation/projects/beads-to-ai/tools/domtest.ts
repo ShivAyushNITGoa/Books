@@ -222,6 +222,15 @@ for (let i = 0; i < 200 && !api.audio.vo && !api.audio.loadFailed; i++) {
 await p;
 console.log("narration decoded:", !!api.audio.vo, "| audio running", api.audio.running, "| t", api.transport.state.t.toFixed(2));
 
+// 3a. pause during the load must leave the frame matching the clock
+{
+  api.transport.pause();
+  const before = api.transport.state.t;
+  api.transport.pause(); // idempotent
+  const shot = api.draw(before);
+  console.log("paused frame matches clock:", shot.id, "at", before.toFixed(2), "s");
+}
+
 // 3b. a second play must not touch the network again
 let fetches = 0;
 const realFetch = (globalThis as any).fetch;
@@ -260,6 +269,14 @@ const before = api.audio.scoreNodes;
 api.seek(700);
 await sleep(120);
 console.log("seek to 700 s: shot", api.transport.state.t.toFixed(1), "| score nodes", before, "→", api.audio.scoreNodes);
+
+// 5b. the narration graph: what is actually connected to the VO bus
+const st = api.audio.status();
+console.log("VO status:", JSON.stringify(st));
+if (!st.decoded) throw new Error("narration not decoded");
+if (st.state !== "running") throw new Error("audio context not running with playback");
+if (st.voicesScheduled < 1) throw new Error("no narration source scheduled at the playhead");
+if (st.nextVoiceIn === null) throw new Error("VO source timings were not recorded");
 
 // 6. mute the score: the graph must be torn down
 api.audio.setBus("score", false);

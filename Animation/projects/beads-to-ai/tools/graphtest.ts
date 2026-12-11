@@ -91,3 +91,20 @@ for (const from of [0, 250.5, 930, 1020]) {
   console.log("score:false -> nodes", gr.liveCount, "(percussion + foley only)");
 }
 console.log("seek/pause invariants OK");
+
+// --- the narration schedule: every word must be heard exactly when the picture cuts
+{
+  const { voSchedule } = await import("../src/film/voices");
+  const { WORDS, ft } = await import("../src/film/voices");
+  const segs = voSchedule();
+  let worst = 0;
+  for (const w of WORDS) {
+    let seg = null;
+    for (const s of segs) if (w.s >= s.va - 1e-9) seg = s;
+    if (!seg) continue;
+    worst = Math.max(worst, Math.abs(seg.f0 + (w.s - seg.va) - ft(w.s)));
+  }
+  console.log("narration schedule vs visual cuts: worst drift", worst.toFixed(4), "s over", WORDS.length, "words");
+  if (worst > 0.02) throw new Error("VO schedule and shot boundaries disagree");
+  console.log("first narration heard at", segs[0].f0.toFixed(2), "s of film (cold open is picture+score)");
+}
