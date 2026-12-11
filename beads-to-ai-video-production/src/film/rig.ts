@@ -49,7 +49,7 @@ export function rig(p: POI, move: Move, o: RigOpts = {}): CamKey[] {
     case "macro": return [key(0, pos(c, az, r * 0.52, hh * 0.48), L, fov * 0.86), key(1, pos(c, az + 0.07, r * 0.43, hh * 0.4), L, fov * 0.83)];
     case "dolly": return [key(0, pos(c, az - 0.09, r * 1.14, hh), L, fov), key(1, pos(c, az + 0.09, r * 1.0, hh * 1.05), L, fov)];
     case "whipTo": return [key(0, pos(c, az - 0.12, r * 1.12, hh), [L[0], L[1], L[2]], fov), key(1, pos(c, az, r, hh), L, fov)];
-    case "drift": return [key(0, pos(c, az, r, hh), L, fov), key(1, pos(c, az + 0.03, r * 0.985, hh * 1.03), L, fov)];
-    default: return [key(0, pos(c, az, r, hh), L, fov), key(1, pos(c, az + 0.012, r * 0.995, hh * 1.005), L, fov)];
+    case "drift": return [key(0, pos(c, az, r, hh), L, fov), key(1, pos(c, az + 0.1, r * 0.96, hh * 1.05), L, fov)];
+    default: return [key(0, pos(c, az, r, hh), L, fov), key(1, pos(c, az + 0.1, r * 0.96, hh * 1.05), L, fov)];
   }
 }

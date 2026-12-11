@@ -177,7 +177,17 @@ export class Engine {
     const lu = (t - shot.t0) / span;
     // smootherstep everywhere except true tracking/fly-through shots: the camera settles in and out
     // of every phrase instead of arriving at a cut still travelling at full speed.
-    const e = shot.ease === "lin" ? lu : smoother(lu);
+    // Carrington direction: the camera stays travelling through cuts (blend in linear
+    // motion) and large scale changes run on a logarithmic optical clock, so time is
+    // spent near the subject instead of crossing the last stretch in a few frames.
+    let e = shot.ease === "lin" ? lu : 0.65 * smoother(lu) + 0.35 * lu;
+    if (!shot.camFn && shot.cam && shot.cam.length > 1) {
+      const k0 = shot.cam[0], k1 = shot.cam[shot.cam.length - 1];
+      const da = Math.hypot(k0[1] - k0[4], k0[2] - k0[5], k0[3] - k0[6]);
+      const db = Math.hypot(k1[1] - k1[4], k1[2] - k1[5], k1[3] - k1[6]);
+      const rr = db / Math.max(da, 1e-6);
+      if (Math.max(rr, 1 / rr) >= 2.2) e = Math.expm1(Math.log(rr) * e) / (rr - 1);
+    }
     if (shot.camFn) {
       const r = shot.camFn(t);
       for (let i = 0; i < 7; i++) this.tmp[i] = r[i];

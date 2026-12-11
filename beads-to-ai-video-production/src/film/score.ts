@@ -45,7 +45,7 @@ export async function renderChunk(i: number, stem?: "music" | "sfx"): Promise<Au
   const sfx = ctx.createGain(); sfx.gain.value = 0.7; sfx.connect(master);
   // ---- ducking: low under narration, swell in the silent title sequences and the outro
   const R = (t: number) => Math.max(0, t - c0);
-  const SPEECH = 0.3, FREE = 1.0;
+  const SPEECH = 0.22, FREE = 1.0;
   const gaps = CHAPTERS.filter((c) => c.gap).map((c) => [c.gapStart, c.t0] as [number, number]);
   gaps.push([VO_END + 0.8, DURATION + 2]);
   let g0 = SPEECH;
@@ -136,12 +136,11 @@ export async function renderChunk(i: number, stem?: "music" | "sfx"): Promise<Au
       else { tt += 2; }
     }
   });
-  // ---- chapter-title impacts + the final swell
+  // ---- chapter-arrival punctuation (Carrington: arrivals are punctuated, not swelled) + the final swell
   CHAPTERS.forEach((c) => {
-    if (!c.gap || c.gapStart < c0 - 1 || c.gapStart > c1) return;
-    const a = c.gapStart - c0;
-    kick(a, 0.9, 80, 28, 1.4); burst(a, 2.5, 600, 0.6, 0.35, "lowpass", sfx, 0.2); tone("sine", mtof(81), a + 0.05, 0.1, 0.1, sfx, 0.002, 2.4);
-    kick(c.t0 - c0 - 0.3, 0.5, 90, 40, 0.8);
+    if (c.id === "C0" || c.t0 < c0 - 1 || c.t0 > c1) return;
+    const a = c.t0 - c0;
+    kick(a, 0.55, 80, 28, 1.1); burst(a, 2.2, 600, 0.5, 0.2, "lowpass", sfx, 0.2); tone("sine", mtof(81), a + 0.05, 0.1, 0.07, sfx, 0.002, 2.2);
   });
   if (VO_END + 1 >= c0 && VO_END + 1 < c1) { const a = VO_END + 1 - c0; kick(a, 0.9, 70, 28, 1.6); pad([40, 52, 59, 64, 71], a, 14, 0.03, 1800); }
   if (c1 >= DURATION) { const a = DURATION - 9 - c0; pad([40, 52, 56, 59, 64, 68], a, 9, 0.04, 2400); kick(DURATION - 4 - c0, 0.7, 60, 28, 2.0); }

@@ -22,29 +22,25 @@ export function drawOverlay2(c: CanvasRenderingContext2D, t: number, W: number, 
   const txt = (s: string, x: number, y: number, size: number, color: string, a: number, align: CanvasTextAlign = "left", font = SANS, weight = 600, sp = 0) => {
     c.save(); c.globalAlpha = clamp(a); c.font = `${weight} ${size}px ${font}`; c.textAlign = align; c.fillStyle = color; c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 22; (c as unknown as { letterSpacing: string }).letterSpacing = `${sp}px`; c.fillText(s, x, y); c.restore();
   };
-  // ---- chapter title sequence (legacy: only if a chapter ever regains a silent gap; the continuous cut has none, titles ride as chips)
-  for (let i = 0; i < CHAPTERS.length; i++) {
-    const ch = CHAPTERS[i];
-    if (!ch.gap || t < ch.gapStart || t >= ch.t0) continue;
-    const p = t - ch.gapStart, q = ch.t0 - t;
-    const a = clamp(Math.min(p / 1.2, q / 1.2));
-    const g = c.createRadialGradient(1280, 700, 200, 1280, 700, 1400); g.addColorStop(0, `rgba(4,6,10,${0.58 * a})`); g.addColorStop(1, `rgba(4,6,10,${0.2 * a})`);
-    c.fillStyle = g; c.fillRect(0, 0, 2560, 1440);
-    const n = i + 1;
-    txt(`CHAPTER ${String(n).padStart(2, "0")}`, 1280, 560, 44, "#f0b868", a, "center", SANS, 700, 18);
-    const words = ch.title.split(" "); let lines: string[] = [ch.title];
-    if (ch.title.length > 26) { const mid = Math.ceil(words.length / 2); lines = [words.slice(0, mid).join(" "), words.slice(mid).join(" ")]; }
-    lines.forEach((l, k) => txt(l, 1280 + (1 - easeOut(clamp(p / 1.6))) * 60, 690 + k * 130 - (lines.length - 1) * 45, 120, "#fff6e4", a * easeOut(clamp(p / 1.4)), "center", SERIF, 700, 2));
-    const yy = 690 + (lines.length - 1) * 85 + 90;
-    c.save(); c.globalAlpha = a; c.fillStyle = "#f0b868"; const wdt = 760 * easeOut(clamp(p / 1.8)); c.fillRect(1280 - wdt / 2, yy - 70, wdt, 3); c.restore();
-    txt(ch.sub, 1280, yy + 10, 48, "#e8d8b8", a * clamp((p - 0.6) / 1.0), "center", SANS, 500, 10);
+  // ---- opening premise card (Carrington: a small factual context card over the first seconds)
+  if (t > 0.4 && t < 5.0) {
+    const a = clamp(Math.min((t - 0.4) / 0.3, (5.0 - t) / 0.5));
+    c.save(); c.globalAlpha = a; c.fillStyle = "rgba(4,15,28,0.70)"; c.fillRect(70, 150, 970, 166); c.restore();
+    txt("FROM BEADS TO AI", 100, 210, 42, "#f2dcc0", a, "left", SANS, 650, 2);
+    txt("Five thousand years of computing \u2014 from counting beads to generative AI", 100, 272, 28, "#d3dfe0", a, "left", SANS, 450, 1);
   }
-  // ---- chapter chip for a few seconds after each chapter begins narrating
+  // ---- chapter title on arrival only (Carrington: title alone, cream, top-left, gone in 3.1 s;
+  //      no ordinal, no navigation furniture over the action)
   for (const ch of CHAPTERS) {
     if (ch.id === "C0") continue;
-    const s0 = ch.t0 + 0.4, p = t - s0;
-    if (p > 0 && p < 5 && !ch.gap) txt(`${ch.id.slice(1).padStart(2, "0")}  ${ch.title.toUpperCase()}`, 120, 120, 30, "#f0b868", Math.min(clamp(p / 0.6), clamp((5 - p) / 0.8)), "left", SANS, 700, 8);
-    if (p > 0 && p < 5 && ch.gap) txt(`${ch.id.slice(1).padStart(2, "0")}  ${ch.title.toUpperCase()}`, 120, 120, 30, "#f0b868", Math.min(clamp(p / 0.6), clamp((5 - p) / 0.8)) * 0.8, "left", SANS, 700, 8);
+    const age = t - ch.t0;
+    if (age < 0 || age >= 3.1) continue;
+    const a = clamp(Math.min(age / 0.3, (3.1 - age) / 0.5));
+    // soft corner scrim so the title never fights bright set dressing behind it
+    const sg = c.createLinearGradient(0, 0, 760, 190);
+    sg.addColorStop(0, `rgba(3,8,16,${0.55 * a})`); sg.addColorStop(1, "rgba(3,8,16,0)");
+    c.save(); c.fillStyle = sg; c.fillRect(0, 0, 760, 190); c.restore();
+    txt(ch.title.toUpperCase(), 76, 96, ch.title.length > 30 ? 28 : ch.title.length > 24 ? 34 : 42, "#f5ead6", a, "left", SANS, 650, 4);
   }
   // ---- lower-third for the shot's label
   if (shot?.label) {

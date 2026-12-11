@@ -118,3 +118,19 @@ defects, all fixed and re-shot:
   their first narration beat; the overlay chapter chip still announces each title.
   The 112 s outro/credits flight is unchanged. Film clock is still the VO element
   at playbackRate 1 (verified: 1009.29 s, joins silent-detect clean).
+
+## Carrington direction pass (2026-12-11)
+Full analysis and adoption table: `CARRINGTON.md`. Reference is this repo's own
+`Animation/projects/carrington-event/` (continuous authored camera route, quiet
+arrival titles, phrase captions, premise card, narration-first sound).
+Adopted: opening premise card (replacing the mid-film title card and C1 chyron),
+Carrington arrival chapter titles (title only, cream, 3.1 s, corner scrim, long
+titles step down), clean phrase captions (no karaoke highlight), all HUD/readout
+graphics removed (keywords, abacus HUD, place chips, question card, numeral
+swirl), constant vignette, camera motion floor for drift/hold, optical (log)
+re-timing of large scale changes plus cut-on-motion easing, descending `fall`
+arrivals at each chapter's first shot, hard cuts instead of world-change fades,
+music duck 0.30 → 0.22 with quiet arrival punctuation in the score.
+Not copied (documented in CARRINGTON.md): the single continuous take and the
+no-music rule — our worlds/narration/score make their grammar, not their form,
+the transferable part.

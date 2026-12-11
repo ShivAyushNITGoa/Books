@@ -57,11 +57,13 @@ function build(): Shot[] {
     if (!poi) { console.warn("[director] unknown POI", bt.w, bt.p); return; }
     for (let k = 0; k < n; k++) {
       const s0 = t0 + (dur * k) / n, s1 = t0 + (dur * (k + 1)) / n;
-      const move: Move = k === 0 ? bt.m : "drift";
+      let move: Move = k === 0 ? bt.m : "drift";
       const az = (bt.o?.az ?? poi.az ?? 0.5) + k * 0.08;
+      // Carrington grammar: a chapter is arrived at — the first shot descends into the new
+      // place (their transfers climb, then descend to work) instead of cutting in mid-height.
+      if (k === 0 && move !== "macro" && move !== "track" && move !== "trackR" && poi.r >= 1.2 && CHAPTERS.some((c) => c.id !== "C0" && Math.abs(t0 - (c.t0 - 0.08)) < 0.75)) move = "fall";
       const cam = rig(poi, move, { az, k: bt.o?.k, h: bt.o?.h, fov: bt.o?.fov, ly: bt.o?.ly });
       const r = poi.r * (bt.o?.k ?? 1);
-      const last = shots[shots.length - 1];
       const sh: Shot = {
         id: `B${String(i).padStart(3, "0")}${k ? "." + k : ""}`, t0: s0, t1: s1, world: bt.w, cam, type: TYPE[move] ?? "Medium",
         note: (k === 0 && bt.o?.label ? bt.o.label.replace("|", " — ") : `${bt.w} · ${bt.p}`),
@@ -71,7 +73,6 @@ function build(): Shot[] {
         label: k === 0 ? bt.o?.label : undefined,
         ...(k === 0 ? bt.o?.fx : {}),
       };
-      if (k === 0 && last && last.world !== bt.w && sh.whipIn === undefined && sh.fadeIn === undefined && typeof bt.at !== "number") sh.fadeIn = 0.38;
       shots.push(sh);
     }
   });
