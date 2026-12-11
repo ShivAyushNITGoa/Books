@@ -268,6 +268,12 @@ export function buildWorkshop(): World {
     p.position.set(3.0, 0, -1.8 + i * 0.9);
     scene.add(p);
   }
+  // woven rug in the middle of the floor, and cut bronze discs waiting by the bench leg
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(1.05, 28), mat(0x7a3b2a, { roughness: 1 }));
+  rug.rotation.x = -Math.PI / 2; rug.position.set(0.9, 0.012, 1.7); rug.receiveShadow = true; scene.add(rug);
+  const rugIn = new THREE.Mesh(new THREE.CircleGeometry(0.72, 28), mat(0xa87a44, { roughness: 1 }));
+  rugIn.rotation.x = -Math.PI / 2; rugIn.position.set(0.9, 0.016, 1.7); scene.add(rugIn);
+  for (let i = 0; i < 5; i++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.012, 22), M.bronze(i + 3, 0.35)); d.position.set(1.28, 0.1, -0.42 + i * 0.035); d.rotation.set(0.25, 0, 1.25); d.castShadow = true; scene.add(d); }
   const bs = makeBasket(true, 0.3, 0.3, 3);
   bs.position.set(2.5, 0, 1.2);
   scene.add(bs);

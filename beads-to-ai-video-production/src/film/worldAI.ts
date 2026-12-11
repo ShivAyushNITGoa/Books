@@ -173,13 +173,13 @@ export function buildAI(): World {
     void lIn; void lHid; void lOut;
     const lfb = labelPlane(["FORWARD PASS", "input → prediction"], 2.6, 0.5, { bg: "#06182c", fg: "#7fe0ff", px: 40, emissive: true, border: "#2a8ac8" }); lfb.position.set(AX.neural, 6.0, 0); scene.add(lfb);
     const lbk = labelPlane(["BACKPROPAGATION", "error → adjust weights"], 2.8, 0.5, { bg: "#241006", fg: "#ffb070", px: 40, emissive: true, border: "#c8742a" }); lbk.position.set(AX.neural, 6.0, 0); scene.add(lbk);
-    const tBp = T("including through the development and popularization of backpropagation"), tFwd = T("The idea of intelligent machines");
-    void tFwd;
+    const tBp = T("including through the development and popularization of backpropagation");
     point(scene, [AX.neural, 6, 6], 0x4aa8ff, 120, 30, 2);
     upd.push((t) => {
-      const ph = (t * 0.2) % 1; // 0..0.5 forward, 0.5..1 backward
-      const back = ph > 0.55 || t > tBp - 0.5 && t < tBp + 10 && ph > 0.4;
-      const wave = back ? (1 - (ph - 0.55) / 0.45) * 4.2 : (ph / 0.5) * 4.4;
+      const ph = (t * 0.2) % 1; // 0..0.5 forward, 0.5..1 backward — but the backward wave is only
+      // introduced once the narration names backpropagation; before that the network only runs forward.
+      const back = t >= tBp - 0.2 && ph >= 0.5;
+      const wave = back ? (1 - (ph - 0.5) / 0.5) * 4.2 : (ph / 0.5) * 4.4;
       nodes.forEach((layer, li) => layer.forEach((m, i) => {
         const act = Math.exp(-Math.pow((li - wave) * 1.2, 2)) * (0.45 + 0.55 * (((i * 37 + li * 11) % 10) / 10 > 0.4 ? 1 : 0.4));
         const mm = m.material as THREE.MeshStandardMaterial; mm.emissive.setHex(back ? 0xff8a40 : 0x3ab8ff); mm.emissiveIntensity = 0.25 + act * 3.2;
@@ -218,7 +218,7 @@ export function buildAI(): World {
     for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) { for (let l = 0; l < 4; l++) box(mod, 0.2, 0.012, 0.18, mat(0x2a2e34, { metalness: 0.8, roughness: 0.3 }), sx * 0.38, 0.045 + l * 0.014, -0.28 + k * 0.28); }
     point(scene, [x0 + 3.6, 2.0, 1.0], 0xcfe0ff, 40, 7, 2);
     const th = (t: number) => mats.forEach((tx, i) => (tx.offset.y = Math.floor(t * 6 + i * 3) * 0.137));
-    upd.push((t) => { th(t); fans.forEach((f, i) => (f.rotation.y = t * 14 * (i ? -1 : 1))); });
+    upd.push((t) => { th(t); fans.forEach((f, i) => (f.rotation.y = t * 5 * (i ? -1 : 1))); });
   }
   /* ===== Transformer attention ===== */
   {
@@ -276,6 +276,9 @@ export function buildAI(): World {
       musS.draw((c, w, h) => { c.fillStyle = "#12081c"; c.fillRect(0, 0, w, h); for (let i = 0; i < 64; i++) { const a = 20 + 130 * Math.abs(Math.sin(i * 0.35 + t * 3) * Math.sin(i * 0.13 + t * 1.3)); c.fillStyle = `hsl(${280 + i * 1.2},80%,${50 + a / 4}%)`; c.fillRect(20 + i * 7.4, h / 2 - a, 5, a * 2); } c.fillStyle = "#e0c8ff"; c.font = "bold 22px sans-serif"; c.fillText("♪ new melody · 92 bpm", 20, 40); });
     });
   }
+  // a cable trunk runs along the floor linking the era stations
+  cable([[AX.turing + 2, 0.04, 2.8], [AX.dart, 0.04, 3.1], [AX.perc - 1, 0.04, 2.8], [AX.winter, 0.04, 3.1], [AX.neural - 4, 0.04, 2.8], [AX.gpu - 3, 0.04, 3.0], [AX.attn - 2, 0.04, 2.8], [AX.gen - 3, 0.04, 3.0]], 0.035, mat(0x141a22, { roughness: 0.5, metalness: 0.4 }), scene, 80);
+  cable([[AX.turing + 2, 0.09, 2.95], [AX.dart, 0.09, 3.25], [AX.perc - 1, 0.09, 2.95], [AX.winter, 0.09, 3.25], [AX.neural - 4, 0.09, 2.95], [AX.gpu - 3, 0.09, 3.15], [AX.attn - 2, 0.09, 2.95], [AX.gen - 3, 0.09, 3.15]], 0.014, mat(0x2a6aa8, { emissive: 0x1a4a7a, emissiveIntensity: 0.7, roughness: 0.4 }), scene, 80);
   const dust = makeDust(500, new THREE.Vector3(160, 8, 40), new THREE.Vector3(58, 3, -8), 0.02, 0xcfe4ff, 0.3, 0.03, 7); scene.add(dust.points); dust.points.frustumCulled = false;
   shadowAll(scene);
   return { scene, update(t, cam) { dust.update(t); upd.forEach((f) => f(t, cam)); } };

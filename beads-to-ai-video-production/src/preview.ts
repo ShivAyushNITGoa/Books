@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { Engine } from "./film/engine";
-import { shotAt, Shot } from "./film/director";
+import { SHOTS, shotAt, Shot } from "./film/director";
 import { drawOverlay } from "./film/overlay";
 import { drawOverlay2 } from "./film/overlay2";
 import { CHAPTERS } from "./film/timeline";
@@ -420,6 +420,7 @@ window.addEventListener("keydown", (e) => {
 (window as unknown as { animations: unknown }).animations = {
   config: { width: FILM.width, height: FILM.height, fps: FILM.fps, duration: FILM.duration, frames: FILM.duration * FILM.fps, renderArmed: FILM.renderArmed, simple: true },
   draw: (t: number) => { paint(t); return t; },
+  shots: SHOTS,
   engine,
   audio: () => ({
     active: audioClock,

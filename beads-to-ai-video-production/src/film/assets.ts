@@ -389,7 +389,7 @@ export function makeAbacus() {
     18,
   );
   beadGeo.rotateX(0);
-  const beadMat = new THREE.MeshPhysicalMaterial({ color: 0xa8381f, roughness: 0.28, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+  const beadMat = new THREE.MeshPhysicalMaterial({ color: 0x8f4526, roughness: 0.52, clearcoat: 0.3, clearcoatRoughness: 0.35 }); // terracotta-wood, not candy
   const rodMat = M.brassClean();
   const upper: THREE.Mesh[] = [];
   const lower: THREE.Mesh[][] = [];

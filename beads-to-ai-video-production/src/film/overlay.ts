@@ -154,7 +154,7 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
   }
   /* --- globe place chips --- */
   const places = ["MESOPOTAMIA", "GREECE", "EGYPT", "ROME", "CHINA"];
-  const pt = [76.4, 76.0, 76.62, 77.24, 77.86];
+  const pt = [75.7, 76.3, 76.9, 77.5, 78.1];
   places.forEach((p, i) => {
     const a = sstep(pt[i], pt[i] + 0.4, t) * (1 - sstep(80.0, 80.3, t));
     if (a > 0) label(p, 170, h - 420 + i * 60, a, 36, "#fff3d8", "left", SANS, 10);
@@ -167,11 +167,7 @@ export function drawOverlay(c: CanvasRenderingContext2D, t: number, W: number, H
     label("ANTIKYTHERA · AEGEAN SEA", 170, 200, sa, 56, "#fff3d8", "left", SERIF, 8);
     label("A SPONGE-DIVERS' DISCOVERY, 1900", 170, 255, sa, 32, "#9fe6f2", "left", SANS, 10);
   }
-  const ea = window(88.7, 90.2, 0.5, 0.01);
-  if (ea > 0) {
-    label("TO BE CONTINUED", w / 2, h * 0.46, ea, 110, "#fff3d8", "center", SERIF, 22);
-    label("PART 2 · THE ANTIKYTHERA MECHANISM", w / 2, h * 0.46 + 84, ea, 40, "#e9b35a", "center", SANS, 12);
-  }
+  // (no end-card here: at ~90 s the film continues straight into the Antikythera chapter)
   }
   /* --- captions --- */
   if (o.captions) {

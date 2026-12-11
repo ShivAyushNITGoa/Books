@@ -21,10 +21,10 @@ export const POI_MECH: Record<string, POI> = {
   slide: { c: [X.slide, DY + 0.03, DZ], r: 0.5, az: 0.1, hgt: 0.25, fov: 30 },
   schickard: { c: [X.schickard, DY + 0.15, DZ], r: 0.85, az: 0.3, hgt: 0.3, fov: 32 },
   pascal: { c: [X.pascal, DY + 0.06, DZ + 0.05], r: 0.65, az: 0.15, hgt: 0.4, fov: 32 },
-  pascalP: { c: [X.pascal, 1.35, DZ - 0.6], r: 2.0, az: 0.15, hgt: 0.2, fov: 34 },
+  pascalP: { c: [X.pascal, 1.32, DZ - 0.6], r: 1.55, az: 0.15, hgt: 0.2, fov: 34 },
   carry: { c: [X.pascal - 0.55, DY + 0.14, DZ + 0.3], r: 0.55, az: 0.2, hgt: 0.15, fov: 30 },
   leibniz: { c: [X.leibniz, DY + 0.08, DZ], r: 0.8, az: 0.25, hgt: 0.5, fov: 32 },
-  leibnizP: { c: [X.leibniz, 1.35, DZ - 0.6], r: 2.0, az: -0.2, hgt: 0.2, fov: 34 },
+  leibnizP: { c: [X.leibniz, 1.32, DZ - 0.6], r: 1.55, az: -0.2, hgt: 0.2, fov: 34 },
   binary: { c: [X.binary, DY + 0.12, DZ + 0.02], r: 0.7, az: 0.1, hgt: 0.2, fov: 32 },
   window: { c: [-2.5, 2.2, -3.0], r: 3.2, az: 0.4, hgt: -0.4, fov: 38 },
 };

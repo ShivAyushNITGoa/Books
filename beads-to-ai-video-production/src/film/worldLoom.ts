@@ -268,6 +268,10 @@ export function buildLoomHall(): World {
     const p = labelPlane(["Mathematical Tables", "1 2 3 5 8 13 21 34", "x² + x + 41"], 0.3, 0.4, { px: 30 });
     p.rotation.set(-Math.PI / 2, 0, 0.2 * i - 0.2); p.position.set(DE.x - 2.2 + i * 0.3, 0.81 + i * 0.002, DE.z + 0.6); scene.add(p);
   }
+  // ink pot, quill and a brass rule beside the printed tables
+  cyl(scene, 0.035, 0.04, 0.07, mat(0x14100c, { roughness: 0.35 }), DE.x - 1.55, 0.85, DE.z + 0.35, 12);
+  const quill = cyl(scene, 0.002, 0.006, 0.26, mat(0xf0e8d8, { roughness: 0.8 }), DE.x - 1.62, 0.9, DE.z + 0.42, 6, "z"); quill.rotation.set(1.1, 0, 0.5);
+  box(scene, 0.34, 0.006, 0.03, M.brassClean(), DE.x - 2.35, 0.815, DE.z + 0.95);
   const polyAt = (x: number) => x * x * x * x * x * x * 0.01 + 3 * x * x * x + 41 * x + 40;
   const diffAt = (j: number, x: number) => {
     // j-th forward difference of poly at integer x
@@ -564,6 +568,10 @@ export function buildAda(): World {
   const nb = new THREE.Group();
   nb.position.set(-0.45, 0.78, -0.55);
   scene.add(nb);
+  box(nb, 0.3, 0.025, 0.21, mat(0x3a1a2a, { roughness: 0.6 }), 0, 0.0125, 0);
+  // a ribbon-tied stack of letters from Babbage, beside the notebook
+  for (let i = 0; i < 3; i++) { const l = box(scene, 0.24, 0.012, 0.16, mat(0xe9dfc2, { roughness: 0.85 }), -0.12 + i * 0.008, 0.79 + i * 0.013, -1.08); l.rotation.y = i * 0.14 - 0.1; }
+  box(scene, 0.26, 0.006, 0.03, mat(0x7a1f2a, { roughness: 0.7 }), -0.11, 0.832, -1.08); box(scene, 0.03, 0.006, 0.18, mat(0x7a1f2a, { roughness: 0.7 }), -0.11, 0.832, -1.08);
   box(nb, 0.3, 0.025, 0.21, mat(0x3a1a2a, { roughness: 0.6 }), 0, 0.0125, 0);
   const candles = [makeCandle(0.18), makeCandle(0.14)];
   candles[0].group.position.set(-0.7, 0.78, -1.05); candles[1].group.position.set(0.7, 0.78, -0.95);

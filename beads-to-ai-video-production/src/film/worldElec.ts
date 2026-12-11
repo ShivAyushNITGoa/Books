@@ -116,6 +116,9 @@ export function buildCensus(): World {
   void arm1; void arm2;
   const punchP = makePerson({ outfit: "industrial", top: 0xe4dbc7, bottom: 0x39332d, under: 0xe4dbc7, accent: 0x6b4a3a, hair: 0x2a1c10, hairStyle: "bun", skin: 0xc08a64, female: true, apron: 0x8a8a7a, accessories: ["collar", "brooch"] });
   punchP.group.position.set(-4.4, 0, -6.4); scene.add(punchP.group);
+  // sorted-card trays and tally sheets waiting beside the tabulator
+  for (let i = 0; i < 3; i++) { const tx = 1.15 + i * 0.55; box(scene, 0.44, 0.05, 0.3, M.walnut(), tx, 0.78, -5.15); for (let k = 0; k < 5; k++) { const c = makeCard(k + i, 0.36, 0.17); c.rotation.x = -Math.PI / 2; c.position.set(tx, 0.815 + k * 0.004, -5.15); scene.add(c); } }
+  const tally = labelPlane(["TALLY · DISTRICT 12", "males 1,204 · females 1,187", "farms 312 · dwellings 298"], 0.4, 0.3, { px: 30 }); tally.rotation.set(-Math.PI / 2 + 0.15, 0, 0.4); tally.position.set(-4.0, 0.82, -5.2); scene.add(tally);
   const clerk = makePerson({ outfit: "formal", top: 0x2f3742, bottom: 0x20242c, under: 0xeee5cf, accent: 0x6e2432, hair: 0x1a1410, hairStyle: "sidePart", skin: 0xb27a54, facialHair: "shortBeard", hat: "bowler", accessories: ["bowtie", "waistcoat", "glasses", "pocketSquare"] });
   clerk.group.position.set(2.2, 0, -6.9); clerk.group.rotation.y = -0.2; scene.add(clerk.group);
   const dust = makeDust(300, new THREE.Vector3(18, 5, 18), new THREE.Vector3(0, 2.6, -3), 0.018, 0xfff0cc, 0.5, 0.03, 19); scene.add(dust.points);
@@ -211,6 +214,9 @@ export function buildTuring(): World {
   const tt = labelPlane(["state  read  write  move  next", "q0     0     1     R     q1", "q1     1     0     R     q0", "q1     blank 1     L     q2", "q2     ·     ·     ·    HALT"], 1.5, 0.8, { bg: "#0b1c2c", fg: "#9fd6ff", px: 32, border: "#2a6aa8", emissive: true, font: "600 30px monospace" });
   table.add(tt);
   // desk props: lamp, papers
+  for (let i = 0; i < 2; i++) cyl(scene, 0.008, 0.008, 0.09, mat(0xf0f0e8, { roughness: 0.8 }), -0.6 + i * 0.15, 0.19, -6.9, 8, "x");
+  box(scene, 0.16, 0.03, 0.05, mat(0x4a2c14, { roughness: 0.8 }), 0.7, 0.18, -6.9);
+  for (let i = 0; i < 4; i++) { const pp = labelPlane(["δ(q3, 1) = (q5, 0, R)", "tape: …0110▮101…", "halts? — undecidable", "machine table, p.4"][i], 0.3, 0.2, { px: 26 }); pp.rotation.set(-Math.PI / 2, 0, i * 0.7); pp.position.set(1.3 + (i % 2) * 0.4, 0.012 + i * 0.001, 0.9 - Math.floor(i / 2) * 0.35); scene.add(pp); }
   const lampG = new THREE.Group(); lampG.position.set(-1.2, 0, -0.6); scene.add(lampG);
   cyl(lampG, 0.18, 0.2, 0.05, M.iron(), 0, 0.025, 0); cyl(lampG, 0.015, 0.015, 0.9, M.brassClean(), 0, 0.5, 0, 10);
   const shade = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.22, 24, 1, true), mat(0x1a4a2a, { side: THREE.DoubleSide, roughness: 0.4, metalness: 0.2 })); shade.position.y = 1.0; lampG.add(shade);
@@ -431,6 +437,10 @@ export function buildLabs(): World {
   const tele = new THREE.Group(); tele.position.set(2.5, 0, 0.8); ed.add(tele);
   box(tele, 0.6, 0.9, 0.5, M.iron(), 0, 0.45, 0); box(tele, 0.5, 0.2, 0.4, M.iron(), 0, 1.0, 0);
   const paperOut = labelPlane(["HELLO WORLD", "0 1 1 2 3 5 8 13"], 0.3, 0.4, { px: 28 }); paperOut.position.set(0, 1.25, 0.05); tele.add(paperOut);
+  // crates of spare valves and a fitter's tool cart by the ENIAC wall
+  for (let i = 0; i < 2; i++) { const cx = LAB.eniac - 6.5 + i * 0.85; box(scene, 0.7, 0.4, 0.5, M.walnut(), cx, 0.2, -4.2); for (let k = 0; k < 6; k++) cyl(scene, 0.045, 0.055, 0.22, mat(0xc8b89a, { roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.8 }), cx - 0.22 + (k % 3) * 0.22, 0.5, -4.2 + Math.floor(k / 3) * 0.18, 10); }
+  box(scene, 0.9, 0.06, 0.5, M.iron(), LAB.eniac + 5.4, 0.55, -3.4); for (const sx of [-0.4, 0.4]) for (const sz of [-0.2, 0.2]) cyl(scene, 0.03, 0.03, 0.52, M.steel(), LAB.eniac + 5.4 + sx, 0.27, -3.4 + sz, 8);
+  for (let i = 0; i < 5; i++) box(scene, 0.16, 0.03, 0.05, M.steel(), LAB.eniac + 5.15 + i * 0.13, 0.6, -3.35 + (i % 2) * 0.08);
   spot(LAB.baby, -1.5, 0xc0d8ff, 420); spot(LAB.baby + 7, -1.5, 0xffd8a8, 420);
   shadowAll(scene);
   const tgt = new THREE.Vector3();

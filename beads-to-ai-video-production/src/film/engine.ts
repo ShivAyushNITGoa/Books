@@ -16,7 +16,7 @@ import { buildSemi, buildPC } from "./worldSemi";
 import { buildNet, buildDeep, buildRecap } from "./worldNet";
 import { buildAI } from "./worldAI";
 import { SHOTS, Shot, shotAt } from "./director";
-import { CamKey, clamp, easeInOut, easeOut, sampleKeys, tnoise, FILM } from "./util";
+import { CamKey, clamp, sampleKeys, smoother, tnoise, FILM } from "./util";
 
 const GradeShader = {
   uniforms: {
@@ -175,17 +175,19 @@ export class Engine {
     const world = this.worlds[shot.world];
     const span = shot.t1 - shot.t0;
     const lu = (t - shot.t0) / span;
-    const e = shot.ease === "io" ? easeInOut(lu) : shot.ease === "out" ? easeOut(lu) : shot.ease === "lin" ? lu : lu * lu * (3 - 2 * lu) * 0.6 + lu * 0.4;
+    // smootherstep everywhere except true tracking/fly-through shots: the camera settles in and out
+    // of every phrase instead of arriving at a cut still travelling at full speed.
+    const e = shot.ease === "lin" ? lu : smoother(lu);
     if (shot.camFn) {
       const r = shot.camFn(t);
       for (let i = 0; i < 7; i++) this.tmp[i] = r[i];
     } else sampleKeys(shot.cam as CamKey[], e, this.tmp);
     const [px, py, pz, lx, ly, lz, fov] = this.tmp;
     const cam = this.camera;
-    const sh = shot.shake ?? 0.35;
-    const sc = Math.max(0.0015, Math.hypot(px - lx, py - ly, pz - lz)) * 0.0035 * sh;
-    cam.position.set(px + tnoise(t * 0.9, 1) * sc, py + tnoise(t * 0.8, 2) * sc, pz + tnoise(t * 0.85, 3) * sc);
-    cam.lookAt(lx + tnoise(t * 0.7, 4) * sc * 0.6, ly + tnoise(t * 0.75, 5) * sc * 0.6, lz + tnoise(t * 0.65, 6) * sc * 0.6);
+    const sh = shot.shake ?? 0.14;
+    const sc = Math.max(0.0012, Math.hypot(px - lx, py - ly, pz - lz)) * 0.0016 * sh;
+    cam.position.set(px + tnoise(t * 0.42, 1) * sc, py + tnoise(t * 0.38, 2) * sc, pz + tnoise(t * 0.4, 3) * sc);
+    cam.lookAt(lx + tnoise(t * 0.34, 4) * sc * 0.6, ly + tnoise(t * 0.36, 5) * sc * 0.6, lz + tnoise(t * 0.32, 6) * sc * 0.6);
     if (shot.roll) cam.rotateZ(shot.roll * (shot.rollEnd !== undefined ? (1 - e) + shot.rollEnd * e : 1));
     cam.fov = fov;
     cam.near = shot.near ?? 0.05;
@@ -215,8 +217,8 @@ export class Engine {
       dtOut = shot.t1 - t;
     if (shot.flashIn) flash = Math.max(flash, clamp(1 - dtIn / shot.flashIn) ** 2);
     if (shot.flashOut) flash = Math.max(flash, clamp(1 - dtOut / shot.flashOut) ** 3);
-    if (shot.whipIn) whip = Math.max(whip, 0.09 * clamp(1 - dtIn / shot.whipIn) ** 2);
-    if (shot.whipOut) whip = Math.max(whip, 0.09 * clamp(1 - dtOut / shot.whipOut) ** 2);
+    if (shot.whipIn) whip = Math.max(whip, 0.025 * clamp(1 - dtIn / shot.whipIn) ** 2);
+    if (shot.whipOut) whip = Math.max(whip, 0.025 * clamp(1 - dtOut / shot.whipOut) ** 2);
     if (shot.fadeIn) fade = Math.max(fade, clamp(1 - dtIn / shot.fadeIn));
     if (shot.fadeOut) fade = Math.max(fade, clamp(1 - dtOut / shot.fadeOut));
     const dof = this.fxLight || !this.fx.dof ? ([0, 0.3, 0.85] as [number, number, number]) : shot.dof ?? defaultDof(shot);

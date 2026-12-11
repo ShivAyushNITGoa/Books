@@ -385,6 +385,12 @@ export function buildAgora(): World & { hero: { merchant: Person } } {
   sacks.forEach((s) => scene.add(s));
 
   /* ---- merchant, customer ---- */
+  // barrels and a crate stack dress the side of the hero stall; broken shards litter the square
+  const barrel = (x: number, z: number, h = 0.85) => { const g2 = new THREE.Group(); const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, h, 14), M.oak()); bd.scale.set(1, 1, 1); bd.position.y = h / 2; bd.castShadow = true; g2.add(bd); for (const yy of [0.18, h - 0.18]) { const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.305, 0.016, 6, 20), M.iron()); hoop.rotation.x = Math.PI / 2; hoop.position.y = yy; g2.add(hoop); } g2.position.set(x, groundH(x, z), z); scene.add(g2); };
+  barrel(3.6, -0.6); barrel(4.25, -0.2, 0.7); barrel(3.9, 0.55, 0.95);
+  for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.4, 0.45), M.oak()); c.position.set(-3.9 + (i % 2) * 0.1, groundH(-3.9, 0.8) + 0.2 + Math.floor(i / 2) * 0.41, 0.8); c.rotation.y = i * 0.3; c.castShadow = c.receiveShadow = true; scene.add(c); }
+  const shardM = mat(0xb3562f, { roughness: 0.95 });
+  for (let i = 0; i < 7; i++) { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.05, 7, 1, false, 0, 2.2), shardM); sh.position.set(-2.5 + i * 0.8, groundH(-2.5 + i * 0.8, 2.6) + 0.03, 2.6 - (i % 3) * 0.5); sh.rotation.set(0.4, i * 1.3, 0.2); sh.castShadow = true; scene.add(sh); }
   const merchant = makePerson({ outfit: "ancient", top: 0xd1a158, bottom: 0xd8c49a, accent: 0x8a3b2a, hair: 0x3a2a20, hairStyle: "sidePart", facialHair: "beard", hat: "petasos", skin: 0xb9805a, cloak: 0x7a3a2a, build: "broad", accessories: ["belt", "pouch", "bracelet"] });
   merchant.group.position.set(-0.1, 0, -2.95);
   scene.add(merchant.group);

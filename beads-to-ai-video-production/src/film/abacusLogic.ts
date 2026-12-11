@@ -9,9 +9,9 @@ export interface AbSeg {
   label: string;
 }
 export const AB_SEGS: AbSeg[] = [
-  { t0: 59.2, t1: 62.4, from: 0, to: 1247, label: "SET" },
-  { t0: 64.9, t1: 66.3, from: 1247, to: 1603, label: "+ 356" },
-  { t0: 67.3, t1: 68.8, from: 1603, to: 1355, label: "− 248" },
+  { t0: 58.9, t1: 62.2, from: 0, to: 1247, label: "SET" },
+  { t0: 64.8, t1: 66.2, from: 1247, to: 1603, label: "+ 356" },
+  { t0: 66.9, t1: 68.6, from: 1603, to: 1355, label: "− 248" },
 ];
 export const digitsOf = (v: number) => Array.from({ length: 7 }, (_, r) => Math.floor(v / 10 ** r) % 10);
 

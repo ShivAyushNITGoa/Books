@@ -7,9 +7,16 @@ export type { Shot };
 
 const TYPE: Record<string, string> = {
   push: "Push-in", pull: "Pull-back", orbit: "Orbit", orbitR: "Orbit", crane: "Crane", low: "Low angle", top: "Overhead", track: "Tracking",
-  trackR: "Tracking", reveal: "Reveal", macro: "Macro", hold: "Medium", drift: "Medium", dolly: "Dolly", whipTo: "Whip", fall: "Crane",
+  trackR: "Tracking", reveal: "Reveal", macro: "Macro", hold: "Medium", drift: "Medium", dolly: "Dolly", whipTo: "Dolly", fall: "Crane",
 };
-const ALT: Move[] = ["orbit", "push", "crane", "track", "pull", "orbitR", "dolly", "low"];
+/** Narration-led direction: a phrase earns one calm, continuous move. Long phrases are not re-cut into a new
+ *  angle every few seconds; they continue as a near-imperceptible drift from the same framing, and whip
+ *  transitions are softened into short settles so cuts land on the words instead of calling attention to themselves. */
+function calmShot(sh: Shot) {
+  if (sh.whipIn !== undefined) { sh.fadeIn = Math.max(sh.fadeIn ?? 0, Math.min(0.32, sh.whipIn * 2.4)); delete sh.whipIn; }
+  if (sh.whipOut !== undefined) { sh.fadeOut = Math.max(sh.fadeOut ?? 0, Math.min(0.32, sh.whipOut * 2.4)); delete sh.whipOut; }
+  if (sh.shake !== undefined) sh.shake = Math.min(sh.shake, 0.18);
+}
 
 /** turn the phrase-anchored beats into timed shots (anchors are looked up in the VO word timing) */
 function build(): Shot[] {
@@ -38,14 +45,13 @@ function build(): Shot[] {
   const shots: Shot[] = [...SHOTS0];
   items.forEach(({ t0, bt }, i) => {
     const end = i + 1 < items.length ? items[i + 1].t0 : DURATION;
-    const dur = end - t0, max = bt.o?.max ?? 7.2, n = Math.max(1, Math.ceil(dur / max));
+    const dur = end - t0, max = bt.o?.max ?? 11.5, n = Math.max(1, Math.ceil(dur / max));
     const poi = POIS[bt.w]?.[bt.p];
     if (!poi) { console.warn("[director] unknown POI", bt.w, bt.p); return; }
     for (let k = 0; k < n; k++) {
       const s0 = t0 + (dur * k) / n, s1 = t0 + (dur * (k + 1)) / n;
-      const small = poi.r < 1.6;
-      const move: Move = k === 0 ? bt.m : small ? (["macro", "orbit", "push", "dolly"] as Move[])[(i + k) % 4] : (bt.o?.alt ?? ALT)[(i + k) % ALT.length];
-      const az = (bt.o?.az ?? poi.az ?? 0.5) + k * (small ? 0.28 : 0.55);
+      const move: Move = k === 0 ? bt.m : "drift";
+      const az = (bt.o?.az ?? poi.az ?? 0.5) + k * 0.08;
       const cam = rig(poi, move, { az, k: bt.o?.k, h: bt.o?.h, fov: bt.o?.fov, ly: bt.o?.ly });
       const r = poi.r * (bt.o?.k ?? 1);
       const last = shots[shots.length - 1];
@@ -53,12 +59,12 @@ function build(): Shot[] {
         id: `B${String(i).padStart(3, "0")}${k ? "." + k : ""}`, t0: s0, t1: s1, world: bt.w, cam, type: TYPE[move] ?? "Medium",
         note: (k === 0 && bt.o?.label ? bt.o.label.replace("|", " — ") : `${bt.w} · ${bt.p}`),
         near: r < 1.2 ? 0.01 : r < 4 ? 0.03 : 0.08, far: 600, ...LOOKS[bt.w],
-        ease: move === "hold" || move === "drift" ? "lin" : move === "reveal" || move === "crane" ? "io" : undefined,
+        ease: move === "track" || move === "trackR" ? "lin" : "io",
         dof: move === "macro" ? [0.45, 0.28, 0.85] : /reveal|crane|fall|pull|hold|drift|whipTo/.test(move) ? [0.2, 0.42, 1.15] : [0.4, 0.32, 1.0],
         label: k === 0 ? bt.o?.label : undefined,
         ...(k === 0 ? bt.o?.fx : {}),
       };
-      if (k === 0 && last && last.world !== bt.w && sh.whipIn === undefined && sh.fadeIn === undefined && typeof bt.at !== "number") sh.whipIn = 0.08;
+      if (k === 0 && last && last.world !== bt.w && sh.whipIn === undefined && sh.fadeIn === undefined && typeof bt.at !== "number") sh.fadeIn = 0.38;
       shots.push(sh);
     }
   });
@@ -68,6 +74,7 @@ function build(): Shot[] {
     const i = shots.findIndex((s) => s.t0 >= c.gapStart - 1e-3);
     if (i > 0) { shots[i].fadeIn = shots[i].fadeIn ?? 0.8; shots[i - 1].fadeOut = Math.max(shots[i - 1].fadeOut ?? 0, 0.7); }
   });
+  shots.forEach(calmShot);
   shots[shots.length - 1].t1 = DURATION;
   return shots;
 }

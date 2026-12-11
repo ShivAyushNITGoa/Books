@@ -204,6 +204,11 @@ export function buildStudy(): World {
   qs.scale.set(0.34, 0.34, 1);
   scene.add(qs);
   // clutter on table
+  // bound volumes and a brass compass beside the globe
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.035, 0.15), mat([0x5a2a1a, 0x2c3a2a, 0x3a2a4a, 0x6a4a22][i], { roughness: 0.8 })); b.position.set(-0.62, 0.97 + i * 0.037, -0.62); b.rotation.y = i * 0.16 - 0.2; b.castShadow = true; scene.add(b); }
+  const comp = new THREE.Group(); comp.position.set(0.78, 0.955, -0.55); scene.add(comp);
+  for (const sd of [-1, 1]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.0015, 0.17, 8), M.brassClean()); leg.position.set(sd * 0.028, 0.05, 0); leg.rotation.z = sd * 0.33; comp.add(leg); }
+  const hinge = new THREE.Mesh(new THREE.SphereGeometry(0.011, 10, 8), M.brassClean()); hinge.position.y = 0.1; comp.add(hinge);
   const lamp = makeOilLamp();
   lamp.group.position.set(-0.55, 0.95, -0.7);
   lamp.group.scale.setScalar(1.5);
@@ -537,6 +542,17 @@ export function buildSea(): World {
   lump.position.copy(SEA.lump);
   lump.castShadow = true;
   scene.add(lump);
+  // a broken bronze gear ring half-buried beside the lump — the first hint of the machine inside
+  const gearRing = new THREE.Group(); gearRing.position.set(SEA.lump.x - 0.42, SEA.bed + 0.1, SEA.lump.z + 0.3); gearRing.rotation.set(1.2, 0.4, 0.2); scene.add(gearRing);
+  const grm = new THREE.MeshStandardMaterial({ color: 0x5f7263, roughness: 0.85, metalness: 0.45 });
+  const gring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.028, 8, 28, Math.PI * 1.55), grm); gearRing.add(gring);
+  for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 1.55; const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.05, 0.03), grm); tooth.position.set(Math.cos(a) * 0.185, Math.sin(a) * 0.185, 0); tooth.rotation.z = a; gearRing.add(tooth); }
+  gearRing.traverse((o) => { const mm = o as THREE.Mesh; if (mm.isMesh) mm.castShadow = true; });
+  // pale encrustation spots on the lump, and shells scattered over the sediment mound
+  const mound = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.22, 20), mat(0x8a8266, { roughness: 1 }));
+  mound.position.set(SEA.lump.x, SEA.bed + 0.05, SEA.lump.z); mound.receiveShadow = true; scene.add(mound);
+  for (let i = 0; i < 9; i++) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.028 + (i % 3) * 0.012, 8, 6), mat(0xcabfa4, { roughness: 0.9 })); const a = i * 2.4; sp.position.set(SEA.lump.x + Math.cos(a) * 0.16, SEA.lump.y + 0.05 + (i % 4) * 0.045, SEA.lump.z + Math.sin(a) * 0.13); sp.scale.y = 0.55; scene.add(sp); }
+  for (let i = 0; i < 8; i++) { const sh = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.09, 9), mat(i % 2 ? 0xd8cbb0 : 0xb8a888, { roughness: 0.9 })); const a = i * 1.7 + 0.6; sh.position.set(SEA.lump.x + Math.cos(a) * (0.5 + (i % 3) * 0.22), SEA.bed + 0.1, SEA.lump.z + Math.sin(a) * (0.4 + (i % 2) * 0.2)); sh.rotation.set(1.2, a, 0.3); sh.castShadow = true; scene.add(sh); }
   const glint = glowSprite(0xffd890, 0.6, 0);
   glint.position.copy(SEA.lump).add(new THREE.Vector3(0.05, 0.12, 0.12));
   scene.add(glint);

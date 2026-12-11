@@ -73,7 +73,7 @@ export function buildNet(): World {
   const eTex = drawTex(1024, 512, (c, w, h) => { c.fillStyle = "#0e2236"; c.fillRect(0, 0, w, h); });
   { const img = new Image(); img.onload = () => { const c = (eTex as any).ctx as CanvasRenderingContext2D; c.drawImage(img, 0, 0, 1024, 512); const d = c.getImageData(0, 0, 1024, 512); for (let i = 0; i < d.data.length; i += 4) { const r = d.data[i], g = d.data[i + 1], b = d.data[i + 2]; const ocean = b > r * 1.12 && b > g * 0.95; if (ocean) { d.data[i] = 10; d.data[i + 1] = 28 + b * 0.1; d.data[i + 2] = 52 + b * 0.2; } else { const l = (r + g + b) / 3; d.data[i] = 30 + l * 0.2; d.data[i + 1] = 62 + l * 0.35; d.data[i + 2] = 70 + l * 0.2; } } c.putImageData(d, 0, 0); eTex.needsUpdate = true; }; img.src = earthUrl; }
   eTex.colorSpace = THREE.SRGBColorSpace;
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(GR, 96, 64), new THREE.MeshStandardMaterial({ map: eTex, roughness: 0.7, metalness: 0.05, emissive: 0x0a2038, emissiveIntensity: 0.6 }));
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(GR, 96, 64), new THREE.MeshStandardMaterial({ map: eTex, roughness: 0.7, metalness: 0.05, emissive: 0xbfd4e6, emissiveMap: eTex, emissiveIntensity: 1.6 }));
   earth.castShadow = true; globe.add(earth);
   const atmo = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.04, 48, 32), new THREE.MeshBasicMaterial({ color: 0x4aa8ff, transparent: true, opacity: 0.1, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false })); globe.add(atmo);
   const inet = new THREE.Group(); globe.add(inet);
@@ -133,7 +133,7 @@ export function buildNet(): World {
     // faces point to the aisle: remap which face shows the LEDs by rotating the box so that +z points to centre
     m.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
   }
-  for (let i = 0; i < 17; i++) { box(scene, 3.4, 0.05, 0.6, mat(0x1a1e26), NX.dc, 0.5, 0, false); void i; }
+  for (let i = 0; i < 17; i++) box(scene, 3.4, 0.05, 0.6, mat(0x1a1e26), NX.dc, 0.5, 0.5 - i * 1.1, false); // raised-floor cable trays down the aisle
   const dcFloor = new THREE.Mesh(new THREE.PlaneGeometry(6, 40), new THREE.MeshStandardMaterial({ color: 0x1a2430, roughness: 0.22, metalness: 0.7 })); dcFloor.rotation.x = -Math.PI / 2; dcFloor.position.set(NX.dc, 0.01, -8); scene.add(dcFloor);
   const dcCeil = box(scene, 6, 0.1, 40, mat(0x12161c), NX.dc, 3.4, -8, false); void dcCeil;
   for (let i = 0; i < 14; i++) { box(scene, 0.12, 0.05, 1.6, mat(0xffffff, { emissive: 0x7ac8ff, emissiveIntensity: 3 }), NX.dc - 0.9, 3.3, 0.5 - i * 2.6, false); box(scene, 0.12, 0.05, 1.6, mat(0xffffff, { emissive: 0x7ac8ff, emissiveIntensity: 3 }), NX.dc + 0.9, 3.3, 0.5 - i * 2.6, false); }
@@ -240,6 +240,8 @@ export function buildDeep(): World {
   const fish = instanced(new THREE.ConeGeometry(0.06, 0.28, 6).rotateX(Math.PI / 2), mat(0xcfe0e8, { metalness: 0.7, roughness: 0.3 }), fishM); scene.add(fish);
   const bub = new Float32Array(120 * 3), bg = new THREE.BufferGeometry(); bg.setAttribute("position", new THREE.BufferAttribute(bub, 3));
   const bubbles = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xcfffff, size: 0.04, transparent: true, opacity: 0.5, depthWrite: false })); bubbles.frustumCulled = false; scene.add(bubbles);
+  // kelp strands rising from the rocks
+  for (let i = 0; i < 7; i++) { const k = cyl(scene, 0.012, 0.045, 1.3 + (i % 3) * 0.35, mat(0x2a6a42, { roughness: 0.8 }), -4.5 + i * 1.4, -1.85 + (i % 3) * 0.17, -11 - (i % 2) * 2.5, 7); k.rotation.z = (i % 3 - 1) * 0.09; }
   const shafts = makeShaft(14, 1.2, 3.2, 0x9ae8ff, 0.14); shafts.position.set(2, 8, -6); shafts.rotation.set(0.2, 0.5, 0.25); scene.add(shafts);
   shadowAll(scene);
   const m4 = new THREE.Matrix4();
@@ -294,18 +296,18 @@ export function buildRecap(): World {
     pivot.add(g); shadowAll(pivot);
     if (f) upd.push((t) => f(t, pivot));
   };
-  const ab = makeAbacus(); ab.set([3, 7, 1, 8, 0, 4, 6]); const abG = new THREE.Group(); abG.add(ab.group); place(abG, 0, 1.6, 3.2, (t, p) => { p.rotation.y = t * 0.4; });
-  const ant = buildGearTrain([{ N: 28, x: 0, y: 0, z: 0, thick: 0.006, seed: 4, spokes: 4 }, { N: 18, x: Math.cos(0.5) * 0.0024 * 23, y: Math.sin(0.5) * 0.0024 * 23, z: 0, mesh: 0, alpha: 0.5, thick: 0.006, seed: 6 }] as any, 0.0024); const antG = new THREE.Group(); antG.add(ant.group); place(antG, 1, 1.6, 20, (t, p) => { ant.setAngle(t); p.rotation.y = t * 0.3; });
-  const wh = new THREE.Group(); for (let i = 0; i < 4; i++) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 36), new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.3 })); w.rotation.x = Math.PI / 2; w.position.x = (i - 1.5) * 0.12; wh.add(w); } place(wh, 2, 1.5, 9, (t, p) => { p.rotation.y = t * 0.4; });
-  const cards = new THREE.Group(); for (let i = 0; i < 7; i++) { const c = makeCard(i, 0.187, 0.083); c.position.set(i * 0.02, i * 0.006, -i * 0.03); c.rotation.y = -0.2 - i * 0.05; cards.add(c); } place(cards, 3, 1.5, 9, (t, p) => { p.rotation.y = t * 0.35; });
-  const gearsAE = buildGearTrain([{ N: 40, x: 0, y: 0, z: 0, thick: 0.01, seed: 3, spokes: 6 }, { N: 24, x: Math.cos(0.8) * 0.0024 * 32, y: Math.sin(0.8) * 0.0024 * 32, z: 0, mesh: 0, alpha: 0.8, thick: 0.01, seed: 8 }] as any, 0.0024); const aeG = new THREE.Group(); aeG.add(gearsAE.group); place(aeG, 4, 1.6, 20, (t, p) => { gearsAE.setAngle(t * 0.8); p.rotation.y = t * 0.25; });
-  const vt = makeVacuumTube(); const vtG = new THREE.Group(); vtG.add(vt.group); vt.group.position.y = -0.06; place(vtG, 5, 1.6, 14, (t, p) => { vt.setGlow(0.6 + 0.4 * Math.sin(t * 4)); p.rotation.y = t * 0.45; });
-  const tr = makeTransistorCan(); const trG = new THREE.Group(); tr.position.y = -0.01; trG.add(tr); const chip = makeChip(0.04, 0.012, 7); chip.position.set(0.014, -0.01, 0); chip.scale.setScalar(0.5); trG.add(chip); tr.position.x = -0.012; place(trG, 6, 1.5, 38, (t, p) => { p.rotation.y = t * 0.5; });
+  const ab = makeAbacus(); ab.set([3, 7, 1, 8, 0, 4, 6]); const abG = new THREE.Group(); abG.add(ab.group); place(abG, 0, 1.6, 3.2, (t, p) => { p.rotation.y = t * 0.14; });
+  const ant = buildGearTrain([{ N: 28, x: 0, y: 0, z: 0, thick: 0.006, seed: 4, spokes: 4 }, { N: 18, x: Math.cos(0.5) * 0.0024 * 23, y: Math.sin(0.5) * 0.0024 * 23, z: 0, mesh: 0, alpha: 0.5, thick: 0.006, seed: 6 }] as any, 0.0024); const antG = new THREE.Group(); antG.add(ant.group); place(antG, 1, 1.6, 20, (t, p) => { ant.setAngle(t); p.rotation.y = t * 0.12; });
+  const wh = new THREE.Group(); for (let i = 0; i < 4; i++) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 36), new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.3 })); w.rotation.x = Math.PI / 2; w.position.x = (i - 1.5) * 0.12; wh.add(w); } place(wh, 2, 1.5, 9, (t, p) => { p.rotation.y = t * 0.14; });
+  const cards = new THREE.Group(); for (let i = 0; i < 7; i++) { const c = makeCard(i, 0.187, 0.083); c.position.set(i * 0.02, i * 0.006, -i * 0.03); c.rotation.y = -0.2 - i * 0.05; cards.add(c); } place(cards, 3, 1.5, 9, (t, p) => { p.rotation.y = t * 0.12; });
+  const gearsAE = buildGearTrain([{ N: 40, x: 0, y: 0, z: 0, thick: 0.01, seed: 3, spokes: 6 }, { N: 24, x: Math.cos(0.8) * 0.0024 * 32, y: Math.sin(0.8) * 0.0024 * 32, z: 0, mesh: 0, alpha: 0.8, thick: 0.01, seed: 8 }] as any, 0.0024); const aeG = new THREE.Group(); aeG.add(gearsAE.group); place(aeG, 4, 1.6, 20, (t, p) => { gearsAE.setAngle(t * 0.8); p.rotation.y = t * 0.1; });
+  const vt = makeVacuumTube(); const vtG = new THREE.Group(); vtG.add(vt.group); vt.group.position.y = -0.06; place(vtG, 5, 1.6, 14, (t, p) => { vt.setGlow(0.6 + 0.4 * Math.sin(t * 4)); p.rotation.y = t * 0.16; });
+  const tr = makeTransistorCan(); const trG = new THREE.Group(); tr.position.y = -0.01; trG.add(tr); const chip = makeChip(0.04, 0.012, 7); chip.position.set(0.014, -0.01, 0); chip.scale.setScalar(0.5); trG.add(chip); tr.position.x = -0.012; place(trG, 6, 1.5, 38, (t, p) => { p.rotation.y = t * 0.16; });
   trG.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.material = mat(0x878f98, { metalness: 0.85, roughness: 0.48 }); });
   const die = makeDie(0.2); const dG = new THREE.Group(); dG.add(die.group); dG.rotation.x = Math.PI / 2.4; place(dG, 7, 1.6, 9, (t) => { die.update(t); });
   const pcs = new Screen(256, 192); const pcM = new THREE.Group(); const crt = makeCRT({ w: 0.36, h: 0.3, d: 0.36, screen: pcs }); crt.group.position.y = -0.15; pcM.add(crt.group); place(pcM, 8, 1.5, 6, (t, p) => { p.rotation.y = Math.sin(t * 0.5) * 0.6; pcs.draw((c, w, h) => { c.fillStyle = "#031a05"; c.fillRect(0, 0, w, h); c.fillStyle = "#6dff6d"; c.font = "bold 22px monospace"; c.fillText("HELLO, WORLD", 14, 50); c.fillText("] _", 14, 90); }); });
-  const ph = makePhone(); const phG = new THREE.Group(); phG.add(ph.group); place(phG, 9, 1.5, 6.5, (t, p) => { p.rotation.y = t * 0.5; });
-  const nn = makeNeural([4, 7, 7, 3], 0.06); place(nn.group, 10, 1.6, 9, (t, p) => { nn.update(t); p.rotation.y = t * 0.2; });
+  const ph = makePhone(); const phG = new THREE.Group(); phG.add(ph.group); place(phG, 9, 1.5, 6.5, (t, p) => { p.rotation.y = t * 0.16; });
+  const nn = makeNeural([4, 7, 7, 3], 0.06); place(nn.group, 10, 1.6, 9, (t, p) => { nn.update(t); p.rotation.y = t * 0.08; });
   const portal = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshBasicMaterial({ color: 0xfff3dd, toneMapped: false, fog: false })); portal.position.set(0, 3, -L + 28); scene.add(portal);
   const pg = glowSprite(0xffd9a0, 60, 0.9); pg.position.set(0, 3, -L + 27); scene.add(pg);
   const cl = new THREE.PointLight(0xffe0b0, 12, 22, 2); scene.add(cl); const cl2 = new THREE.PointLight(0x6ab8ff, 8, 22, 2); scene.add(cl2);

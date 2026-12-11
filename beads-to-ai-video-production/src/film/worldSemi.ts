@@ -122,6 +122,12 @@ export function buildSemi(): World {
   wDisc.rotation.x = 0.32; wDisc.position.y = 0.55; wDisc.castShadow = true; wf.add(wDisc);
   // flat cut of the wafer is implied by the texture; holder ring + stand
   cyl(wf, 0.64, 0.64, 0.02, M.steel(), 0, 0.5, 0, 64); cyl(wf, 0.05, 0.05, 0.5, M.steel(), 0, 0.25, 0, 12);
+  // a slotted wafer cassette and solvent jars dress the cleanroom bench
+  const cass = new THREE.Group(); cass.position.set(SX.wafer - 1.35, 0.02, -0.75); scene.add(cass);
+  box(cass, 0.55, 0.04, 0.4, mat(0xd8dde2, { roughness: 0.4 }), 0, 0.02, 0); box(cass, 0.55, 0.04, 0.4, mat(0xd8dde2, { roughness: 0.4 }), 0, 0.34, 0);
+  for (const sx of [-0.25, 0.25]) box(cass, 0.04, 0.34, 0.4, mat(0xc8ced4, { roughness: 0.4 }), sx, 0.19, 0);
+  for (let i = 0; i < 5; i++) { const w = cyl(cass, 0.16, 0.16, 0.008, mat(0x9aa4ae, { metalness: 0.9, roughness: 0.25 }), -0.18 + i * 0.09, 0.19, 0, 28, "x"); w.rotation.z = Math.PI / 2; }
+  for (let i = 0; i < 3; i++) { cyl(scene, 0.05, 0.05, 0.16, mat(0xb8c8d0, { roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.75 }), SX.ic - 1.1 + i * 0.16, 0.2, 0.55, 14); cyl(scene, 0.052, 0.052, 0.03, M.steel(), SX.ic - 1.1 + i * 0.16, 0.29, 0.55, 14); }
   const cleanLight = new THREE.PointLight(0xffb040, 1.1, 14, 2); cleanLight.position.set(SX.wafer, 3, 1); scene.add(cleanLight);
   const bunny: ReturnType<typeof makePerson>[] = [];
   [-2.6, 2.8].forEach((dx, i) => { const p = makePerson({ outfit: "cleanroom", top: 0xe9edf0, bottom: 0xdfe5e8, accent: i ? 0x6ab8ff : 0xffc46a, skin: 0xd8c8b8, female: i === 1, build: i ? "petite" : "broad", accessories: ["badge"] } as any); p.group.position.set(SX.wafer + dx, 0, -0.6 - i * 0.4); p.group.rotation.y = dx > 0 ? -0.6 : 0.6; scene.add(p.group); bunny.push(p); });
@@ -247,6 +253,11 @@ export function buildPC(): World {
   const iron = new THREE.Group(); iron.position.set(0.7, PCDESK + 0.05, 0.3); iron.rotation.y = 0.5; g.add(iron);
   cyl(iron, 0.007, 0.007, 0.24, mat(0x1a1a1a, { roughness: 0.5 }), 0, 0, 0, 8, "x"); cyl(iron, 0.002, 0.002, 0.05, M.steel(), -0.14, 0, 0, 6, "x");
   const smoke = glowSprite(0xdddddd, 0.15, 0); smoke.position.set(0.55, PCDESK + 0.15, 0.25); g.add(smoke);
+  for (let i = 0; i < 3; i++) box(g, 0.7, 0.04, 0.5, M.oak(), -1.4, 1.5 + i * 0.5, -0.4);
+  // the garage shelves earn their keep: manuals, parts boxes and an old radio
+  const shBooks = makeBooks(7, 11, 0.24, 0.17); shBooks.group.position.set(-1.72, 1.54, -0.42); g.add(shBooks.group);
+  box(g, 0.3, 0.18, 0.34, mat(0x7a6a4a, { roughness: 0.8 }), -1.3, 2.11, -0.4); box(g, 0.26, 0.14, 0.3, mat(0x5a6a7a, { roughness: 0.8 }), -1.32, 2.27, -0.4);
+  box(g, 0.34, 0.2, 0.12, mat(0x8a3b2a, { roughness: 0.6 }), -1.42, 2.64, -0.4); cyl(g, 0.035, 0.035, 0.05, M.steel(), -1.52, 2.66, -0.32, 12); cyl(g, 0.035, 0.035, 0.05, M.steel(), -1.34, 2.66, -0.32, 12);
   for (let i = 0; i < 3; i++) box(g, 0.7, 0.04, 0.5, M.oak(), -1.4, 1.5 + i * 0.5, -0.4);
   const peg = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.4), new THREE.MeshStandardMaterial({ color: 0x8a6a42, roughness: 0.9 })); peg.position.set(0.5, 1.9, -1.6 - 0.0 + 0.55); g.add(peg);
   for (let i = 0; i < 8; i++) box(g, 0.02, 0.2 + (i % 3) * 0.05, 0.02, M.steel(), -1 + i * 0.3, 1.9 + ((i * 7) % 3) * 0.2, -1.0);

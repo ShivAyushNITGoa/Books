@@ -3,6 +3,7 @@ import { ENV, World, glowSprite, makeDust, makeShaft } from "./world";
 import { M, makeAbacus, makeChip, makeDie, makeNeural, makePhone, makePunchCard, makeTransistorCan, makeVacuumTube, buildGearTrain, shadowAll } from "./assets";
 import { drawTex, texPlaster, texWood } from "./tex";
 import { clamp, easeInOut, fbm, lerp, mat, rng, sstep, range } from "./util";
+import { labelPlane } from "./kit";
 
 /* ------------------------------------------------------------------ */
 /* Phone screen content                                                */
@@ -348,6 +349,14 @@ export function buildModern() {
   nb.rotation.y = 0.2;
   nb.castShadow = nb.receiveShadow = true;
   scene.add(nb);
+  // sticky notes pinned by the window, and a pen cup on the desk
+  [[-1.55, 2.5, 0xf2d06b], [-1.38, 2.42, 0x8ad0ff], [-1.47, 2.3, 0xf2a0b8]].forEach(([x, y, cc]) => {
+    const n = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.11), mat(cc as number, { roughness: 0.9 }));
+    n.position.set(x as number, y as number, -2.14); n.rotation.z = (x as number) * 0.2; scene.add(n);
+  });
+  const penCup = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.07, 14), mat(0x2a4a6a, { roughness: 0.5 }));
+  penCup.position.set(-0.62, 0.785, -0.28); penCup.castShadow = true; scene.add(penCup);
+  for (let i = 0; i < 4; i++) { const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.11, 6), mat([0xd84a4a, 0x2a2a2a, 0x3a6ad8, 0x2a2a2a][i], { roughness: 0.4 })); pen.position.set(-0.635 + i * 0.011, 0.85, -0.28 + (i % 2) * 0.012); pen.rotation.z = (i - 1.5) * 0.13; scene.add(pen); }
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.045, 0.1, 16), mat(0xd6c9b2, { roughness: 0.8 }));
   pot.position.set(0.9, 0.8, -0.6);
   scene.add(pot);
@@ -435,6 +444,12 @@ export function buildSilicon(): World {
     p.rotation.y = side % 2 ? Math.PI / 2 : 0;
     scene.add(p);
   }
+  { // fine gold bond wires fanning from the die to the package pads
+    const pts: number[] = [];
+    for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2, r0 = 0.1, r1 = 0.155; pts.push(Math.cos(a) * r0, 0.006, Math.sin(a) * r0, Math.cos(a) * r1, 0.001, Math.sin(a) * r1); }
+    const wg = new THREE.BufferGeometry(); wg.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    scene.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0xd8b040, transparent: true, opacity: 0.85 })));
+  }
   const k = new THREE.DirectionalLight(0x9fd8ff, 0.6);
   k.position.set(0.5, 1, 0.4);
   scene.add(k);
@@ -455,7 +470,7 @@ export function buildSilicon(): World {
 /* ------------------------------------------------------------------ */
 /* The timeline corridor                                               */
 /* ------------------------------------------------------------------ */
-export const CORRIDOR = { T0: 23.95, T1: 28.9, LEN: 74 };
+export const CORRIDOR = { T0: 23.95, T1: 28.9, LEN: 52 };
 export function corridorZ(t: number) {
   const u = range(t, CORRIDOR.T0, CORRIDOR.T1);
   const e = lerp(u, easeInOut(u), 0.55);
@@ -472,7 +487,7 @@ export function buildCorridor(): World {
     new THREE.MeshStandardMaterial({ color: 0x0a0c10, roughness: 0.12, metalness: 0.85 }),
   );
   floor.rotation.x = -Math.PI / 2;
-  floor.position.z = -45;
+  floor.position.z = -32;
   scene.add(floor);
   // arch rings (era colour transition)
   const eras = [0xffb35c, 0xffa347, 0xd9a35a, 0xff7e3a, 0x6ad0ff, 0x4aa0ff, 0x7af0ff, 0xb59cff];
@@ -488,19 +503,30 @@ export function buildCorridor(): World {
     void halo;
   }
   // objects
-  const objs: { g: THREE.Object3D; spin: number; z: number; upd?: (t: number) => void }[] = [];
+  const objs: { g: THREE.Object3D; spin: number; z: number; y: number; upd?: (t: number) => void }[] = [];
+  const STATIONS = ["ABACUS", "GEARS", "PUNCHED CARDS", "VACUUM TUBE", "TRANSISTOR", "INTEGRATED CIRCUIT", "CPU DIE", "NEURAL NETWORK"];
   const place = (g: THREE.Object3D, z: number, x: number, y: number, sc: number, spin: number, upd?: (t: number) => void) => {
     g.position.set(x, y, z);
     g.scale.setScalar(sc);
     scene.add(g);
-    objs.push({ g, spin, z, upd });
+    objs.push({ g, spin, z, y, upd });
     shadowAll(g);
+    // museum plinth: a slim post, a glowing era-coloured ring and a name plate ground each exhibit
+    const i = objs.length - 1, col = eras[Math.min(eras.length - 1, Math.floor(i / 1.2))];
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.07, Math.max(0.1, y - 0.3), 10), mat(0x14181f, { metalness: 0.8, roughness: 0.35 }));
+    post.position.set(x, (y - 0.3) / 2, z); scene.add(post);
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.95, 36), new THREE.MeshStandardMaterial({ color: 0x0d1016, roughness: 0.25, metalness: 0.8 }));
+    disc.rotation.x = -Math.PI / 2; disc.position.set(x, 0.015, z); scene.add(disc);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.016, 8, 48), new THREE.MeshBasicMaterial({ color: col, toneMapped: false }));
+    ring.rotation.x = Math.PI / 2; ring.position.set(x, 0.02, z); scene.add(ring);
+    const plate = labelPlane(STATIONS[i] ?? "", 1.35, 0.24, { bg: "#0a0f16", fg: "#ffe2b0", px: 44, emissive: true, border: "#8a6a34" });
+    plate.position.set(x, 0.74, z + 1.3); scene.add(plate);
   };
   const ab = makeAbacus();
   ab.set([3, 7, 1, 8, 0, 4, 6]);
   const abG = new THREE.Group();
   abG.add(ab.group);
-  place(abG, -9, -0.9, 1.6, 6, 0.5);
+  place(abG, -6.5, -0.9, 1.6, 6, 0.5);
   const specs = [
     { N: 28, x: 0, y: 0, z: 0, thick: 0.006, seed: 4, spokes: 4 },
     { N: 18, x: 0.0, y: 0.0, z: 0, mesh: 0, alpha: 0.5, thick: 0.006, seed: 6 },
@@ -512,7 +538,7 @@ export function buildCorridor(): World {
   const gtG = new THREE.Group();
   gt.group.position.set(-0.04, -0.02, 0);
   gtG.add(gt.group);
-  place(gtG, -17, 0.9, 1.5, 22, 0.15, (t) => gt.setAngle(t * 1.2));
+  place(gtG, -12, 0.9, 1.5, 22, 0.15, (t) => gt.setAngle(t * 1.2));
   const cards = new THREE.Group();
   for (let i = 0; i < 7; i++) {
     const c = makePunchCard(i + 1);
@@ -521,39 +547,39 @@ export function buildCorridor(): World {
     cards.add(c);
   }
   cards.rotation.x = -0.2;
-  place(cards, -25, -0.5, 1.5, 9, 0.35);
+  place(cards, -17.5, -0.5, 1.5, 9, 0.35);
   const vt = makeVacuumTube();
   const vtG = new THREE.Group();
   vtG.add(vt.group);
   vt.group.position.y = -0.06;
-  place(vtG, -33, 0.8, 1.5, 13, 0.45, (t) => vt.setGlow(0.5 + 0.5 * Math.sin(t * 4)));
+  place(vtG, -23, 0.8, 1.5, 13, 0.45, (t) => vt.setGlow(0.5 + 0.5 * Math.sin(t * 4)));
   const tr = makeTransistorCan();
   tr.position.y = -0.01;
   const trG = new THREE.Group();
   trG.add(tr);
-  place(trG, -40, -0.8, 1.4, 90, 0.6);
+  place(trG, -28, -0.8, 1.4, 90, 0.6);
   const chip = makeChip(0.04, 0.012, 7);
-  place(chip, -47, 0.7, 1.5, 28, 0.4);
+  place(chip, -33, 0.7, 1.5, 28, 0.4);
   const die = makeDie(0.2);
   const dieG = new THREE.Group();
   dieG.add(die.group);
   dieG.rotation.x = Math.PI / 2.4;
-  place(dieG, -54, -0.4, 1.5, 9, 0.25, (t) => die.update(t));
+  place(dieG, -38, -0.4, 1.5, 9, 0.25, (t) => die.update(t));
   const nn = makeNeural([4, 7, 7, 3], 0.06);
-  place(nn.group, -62, 0.4, 1.5, 9, 0.2, (t) => nn.update(t));
+  place(nn.group, -44, 0.4, 1.5, 9, 0.2, (t) => nn.update(t));
   // portal
   const portal = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), new THREE.MeshBasicMaterial({ color: 0xfff3dd, toneMapped: false, fog: false }));
-  portal.position.set(0, 1.7, -78);
+  portal.position.set(0, 1.7, -56);
   scene.add(portal);
   const pg = glowSprite(0xffd9a0, 40, 0.9);
-  pg.position.set(0, 1.7, -77);
+  pg.position.set(0, 1.7, -55);
   scene.add(pg);
   // lights following the camera
   const camLight = new THREE.PointLight(0xffe0b0, 9, 16, 2);
   scene.add(camLight);
   const camLight2 = new THREE.PointLight(0x6ab8ff, 6, 16, 2);
   scene.add(camLight2);
-  const dust = makeDust(260, new THREE.Vector3(8, 5, 90), new THREE.Vector3(0, 1.8, -36), 0.05, 0xffe9c4, 0.55, 0.15, 9);
+  const dust = makeDust(260, new THREE.Vector3(8, 5, 64), new THREE.Vector3(0, 1.8, -25), 0.05, 0xffe9c4, 0.55, 0.15, 9);
   scene.add(dust.points);
   const shaft = makeShaft(0, 0, 0);
   void shaft;
@@ -563,8 +589,8 @@ export function buildCorridor(): World {
       camLight.position.set(cam.position.x + 0.8, 2.6, cam.position.z - 2);
       camLight2.position.set(cam.position.x - 1.2, 0.6, cam.position.z - 6);
       objs.forEach((o, i) => {
-        o.g.rotation.y = t * o.spin + i;
-        o.g.position.y += Math.sin(t * 1.3 + i) * 0.0008;
+        o.g.rotation.y = t * o.spin * 0.35 + i;
+        o.g.position.y = o.y + Math.sin(t * 0.65 + i) * 0.05;
         o.upd?.(t);
       });
       dust.update(t);

@@ -61,7 +61,7 @@ export const SHOTS0: Shot[] = [
     camFn: (t) => {
       const z = corridorZ(t);
       const zl = corridorZ(t + 0.5);
-      return [Math.sin(t * 0.9) * 0.55, 1.55 + Math.sin(t * 1.3) * 0.12, z, Math.sin(t * 0.7) * 0.25, 1.5, zl - 5, 56 + 8 * Math.sin((t - 23.95) / 4.9 * Math.PI)];
+      return [Math.sin(t * 0.42) * 0.26, 1.55 + Math.sin(t * 0.6) * 0.06, z, Math.sin(t * 0.34) * 0.12, 1.5, zl - 5, 56 + 3 * Math.sin((t - 23.95) / 4.9 * Math.PI)];
     },
     near: 0.05,
     exposure: 1.1,
@@ -72,14 +72,14 @@ export const SHOTS0: Shot[] = [
   }),
 
   /* ===== WORLD A — the agora ===== */
-  S("S14", 28.9, 32.1, "agora", "Crane · title", "FROM BEADS TO AI. Dawn crane over the harbour toward the ancient town.", [K(0, [-16, 21, 128], [0, 6, 62], 34), K(1, [-5, 13, 55], [0, 3.5, 12], 40)], { near: 0.3, exposure: 1.05, flashIn: 0.35, ease: "io", shake: 0.1 }),
-  S("S15", 32.1, 34.3, "agora", "Crane · descent", "Down over the rooftops into the market.", [K(0, [-5, 13, 55], [0, 3.5, 12], 40), K(1, [2.5, 5.8, 19], [0, 2.0, -4], 38)], { near: 0.2, ease: "lin", shake: 0.1 }),
-  S("S15b", 34.3, 35.95, "agora", "Dolly · low", "Low push toward the merchant's counter.", [K(0, [2.5, 5.8, 19], [0, 2.0, -4], 38), K(1, [1.4, 1.7, 3.6], [-0.2, 1.1, -2.0], 34)], { near: 0.05, ease: "io" }),
+  S("S14", 28.9, 32.1, "agora", "Crane · title", "FROM BEADS TO AI. Dawn crane over the harbour toward the ancient town.", [K(0, [-11, 16, 92], [0, 6, 62], 34), K(1, [-5, 13, 55], [0, 3.5, 12], 40)], { near: 0.3, exposure: 1.05, flashIn: 0.35, ease: "io", shake: 0.1 }),
+  S("S15", 32.1, 34.3, "agora", "Crane · descent", "Down over the rooftops into the market.", [K(0, [-5, 13, 55], [0, 3.5, 12], 40), K(1, [1.5, 7.0, 27], [0, 2.0, -4], 38)], { near: 0.2, ease: "lin", shake: 0.1 }),
+  S("S15b", 34.3, 35.95, "agora", "Dolly · low", "Low push toward the merchant's counter.", [K(0, [1.5, 7.0, 27], [0, 2.0, -4], 38), K(1, [1.2, 2.6, 10], [-0.2, 1.1, -2.0], 34)], { near: 0.05, ease: "io" }),
   S("S16a", 35.95, 36.75, "agora", "Macro · CALCULATE", "Beads of the abacus.", [K(0, [0.2, 1.12, -1.45], [-0.2, 1.03, -1.95], 24), K(1, [0.05, 1.09, -1.52], [-0.2, 1.03, -1.95], 22)], { near: 0.01, whipIn: 0.07 }),
   S("S16b", 36.75, 37.45, "agora", "Macro · STORE", "Wax tablet and scrolls: stored information.", [K(0, [-0.85, 1.22, -1.2], [-1.3, 1.02, -1.95], 28), K(1, [-1.1, 1.18, -1.2], [-1.35, 1.02, -1.95], 26)], { near: 0.01, whipIn: 0.07 }),
   S("S16c", 37.45, 38.4, "agora", "Macro · PROCESS", "A balance — weighing, comparing, processing.", [K(0, [0.55, 1.35, -1.15], [0.95, 1.3, -1.95], 28), K(1, [1.3, 1.3, -1.15], [0.95, 1.3, -1.95], 26)], { near: 0.01, whipIn: 0.07 }),
-  S("S17", 38.4, 41.1, "agora", "Tracking · colonnade", "Before electricity: a sunlit stoa, people passing.", [K(0, [-13, 1.7, -7], [-5, 2.2, -15], 38), K(1, [5, 1.7, -7], [13, 2.4, -15], 38)], { near: 0.05, ease: "lin" }),
-  S("S18", 41.1, 45.0, "agora", "Crane · into the crowd", "Imagine being a merchant: glide through the crowd toward the stall.", [K(0, [-9, 5.2, 13], [0, 1.6, -3], 38), K(0.55, [-4.5, 2.4, 7], [0, 1.5, -2.8], 36), K(1, [-1.9, 1.65, 2.3], [-0.1, 1.5, -2.9], 32)], { near: 0.05, ease: "io" }),
+  S("S17", 38.4, 41.1, "agora", "Tracking · colonnade", "Before electricity: a sunlit stoa, people passing.", [K(0, [-8, 1.7, -7], [-2, 2.2, -15], 38), K(1, [2, 1.7, -7], [8, 2.4, -15], 38)], { near: 0.05, ease: "lin" }),
+  S("S18", 41.1, 45.0, "agora", "Crane · into the crowd", "Imagine being a merchant: glide through the crowd toward the stall.", [K(0, [-6, 3.8, 9], [0, 1.6, -3], 38), K(0.55, [-3.4, 2.3, 5], [0, 1.5, -2.8], 36), K(1, [-1.9, 1.65, 2.3], [-0.1, 1.5, -2.9], 32)], { near: 0.05, ease: "io" }),
   S("S19a", 45.0, 46.3, "agora", "Insert · grain", "Baskets of grain.", [K(0, [-1.3, 0.85, -0.2], [-2.5, 0.2, -1.3], 36), K(1, [-1.8, 0.75, -0.4], [-2.6, 0.2, -1.4], 32)], { near: 0.02, whipIn: 0.08 }),
   S("S19b", 46.3, 47.2, "agora", "Insert · oil", "Jars of oil.", [K(0, [1.2, 1.0, 0.3], [2.5, 0.55, -1.3], 36), K(1, [1.5, 0.9, 0.2], [2.8, 0.55, -1.0], 32)], { near: 0.02, whipIn: 0.08 }),
   S("S19c", 47.2, 48.0, "agora", "Insert · livestock", "Livestock.", [K(0, [2.0, 0.9, 3.4], [4.0, 0.55, 0.9], 38), K(1, [2.6, 0.8, 3.0], [4.2, 0.55, 0.9], 34)], { near: 0.02, whipIn: 0.08 }),
@@ -94,7 +94,7 @@ export const SHOTS0: Shot[] = [
   S("S25", 61.5, 64.75, "agora", "Orbit · fingers", "Enormous calculations without writing every number.", [K(0, [-0.66, 1.1, -1.4], [-0.2, 1.03, -1.95], 26), K(0.6, [-0.1, 1.2, -1.2], [-0.2, 1.03, -1.95], 28), K(1, [0.3, 1.14, -1.3], [-0.2, 1.03, -1.95], 26)], { near: 0.01 }),
   S("S26", 64.75, 66.8, "agora", "Top-down", "Move a few beads — you've added.", [K(0, [-0.2, 1.5, -1.8], [-0.2, 1.0, -1.95], 26), K(1, [-0.2, 1.36, -1.84], [-0.2, 1.0, -1.95], 22)], { near: 0.01, whipIn: 0.07 }),
   S("S27", 66.8, 69.2, "agora", "Over-shoulder", "Move them again — you've subtracted.", [K(0, [-0.02, 1.5, -2.62], [-0.2, 1.0, -1.9], 30), K(1, [-0.3, 1.32, -2.45], [-0.2, 1.0, -1.92], 26)], { near: 0.01, whipIn: 0.07 }),
-  S("S28", 69.2, 71.5, "agora", "Crane · pull-back", "Simple but powerful — the whole market is running on it.", [K(0, [0.7, 1.95, -0.9], [0.0, 1.2, -2.0], 32), K(1, [7.5, 8.0, 11], [0, 1.4, -2.0], 38)], { near: 0.03, ease: "io" }),
+  S("S28", 69.2, 71.5, "agora", "Crane · pull-back", "Simple but powerful — the whole market is running on it.", [K(0, [0.7, 1.95, -0.9], [0.0, 1.2, -2.0], 32), K(1, [4.5, 5.2, 6.5], [0, 1.4, -2.0], 38)], { near: 0.03, ease: "io" }),
 
   /* ===== WORLD — the globe ===== */
   S("S29", 71.5, 75.9, "study", "Dolly · globe", "Who invented the abacus? One person, one place? A question mark.", [K(0, [-1.4, 1.8, 2.5], [0.3, 1.45, -0.9], 36), K(1, [0.55, 1.58, 1.05], [0.3, 1.42, -0.9], 34)], { near: 0.03, ease: "io", exposure: 1.2 }),
@@ -105,8 +105,8 @@ export const SHOTS0: Shot[] = [
   S("S32", 82.6, 85.4, "workshop", "Push-in · gears", "They wanted machines that could calculate — a crank turns meshing gears.", [K(0, [0.55, 1.38, 0.05], [-0.05, 1.0, -0.72], 32), K(1, [0.18, 1.14, -0.42], [-0.02, 0.99, -0.72], 24)], { near: 0.01, ease: "io", exposure: 1.1 }),
 
   /* ===== the Aegean ===== */
-  S("S33", 85.4, 87.3, "sea", "Low skim", "…where things get really interesting. Skimming the Aegean toward Antikythera.", [K(0, [30, 5.0, 54], [-6, 11, -140], 44), K(0.55, [18, 4.2, 28], [-3, 8, -100], 42), K(1, [7, 3.6, -2], [1.2, 4.5, -44], 40)], { near: 0.1, ease: "io", exposure: 1.05 }),
-  S("S34", 87.3, 90.0, "sea", "Plunge · descent", "Beneath the waves, a sponge-diver's world; a glint of bronze.", [K(0, [4, 5.5, -15], [0.8, -1, -34], 42), K(0.3, [2.0, 0.9, -25], [1.0, -10, -34], 50), K(0.52, [2.6, -9, -29.5], [1.4, -26, -32.5], 52), K(0.8, [3.5, -26.8, -28.7], [1.5, -29.4, -32], 46), K(1, [3.0, -29.1, -29.8], [2.35, -29.55, -30.9], 38)], { near: 0.03, fadeOut: 1.0, ease: "io", exposure: 1.2, bloom: 0.5 }),
+  S("S33", 85.4, 87.3, "sea", "Low skim", "…where things get really interesting. Skimming the Aegean toward Antikythera.", [K(0, [16, 4.4, 25], [-3, 7, -70], 44), K(0.55, [11, 4.0, 12], [-1.5, 6, -52], 42), K(1, [7, 3.6, -2], [1.2, 4.5, -44], 40)], { near: 0.1, ease: "io", exposure: 1.05 }),
+  S("S34", 87.3, 90.0, "sea", "Plunge · descent", "Beneath the waves, a sponge-diver's world; a glint of bronze.", [K(0, [4, 2.5, -20], [0.8, -1, -34], 42), K(0.3, [2.4, -3.5, -25], [1.0, -12, -34], 50), K(0.52, [2.6, -12, -29.5], [1.4, -26, -32.5], 52), K(0.8, [3.5, -26.8, -28.7], [1.5, -29.4, -32], 46), K(1, [3.0, -29.1, -29.8], [2.35, -29.55, -30.9], 38)], { near: 0.03, fadeOut: 1.0, ease: "io", exposure: 1.2, bloom: 0.5 }),
 ];
 
 function S02(id: string, t0: number, t1: number): Shot {
