@@ -237,18 +237,61 @@ export function createScene01BigBang() {
   const earthSurfaceTex = loader.load('./assets/earth/surface-8k.jpg');
   const earthReliefTex = loader.load('./assets/earth/relief-8k.jpg');
   const earthCloudsTex = loader.load('./assets/earth/clouds-4k.png');
+  const earthMaskTex = loader.load('./assets/earth/land-mask.png');
 
   const earthMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(1.6, 64, 64),
-    new THREE.MeshStandardMaterial({
+    new THREE.SphereGeometry(1.6, 72, 72),
+    new THREE.MeshPhongMaterial({
       map: earthSurfaceTex,
       bumpMap: earthReliefTex,
       bumpScale: 0.06,
-      roughness: 0.62,
-      metalness: 0.08
+      specularMap: earthMaskTex,
+      specular: new THREE.Color(0x38bdf8),
+      shininess: 22
     })
   );
   earthMesh.rotation.z = 23.4 * Math.PI / 180;
+
+  // 120 3D rocky planetesimals / asteroids orbiting in the protoplanetary disk
+  const asteroidGroup = new THREE.Group();
+  asteroidGroup.position.copy(yellowSun.position);
+  const rockGeo = new THREE.DodecahedronGeometry(0.06, 0);
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.92, metalness: 0.15 });
+  for (let i = 0; i < 120; i++) {
+    const r = 1.9 + Math.random() * 4.5;
+    const a = Math.random() * Math.PI * 2;
+    const rock = new THREE.Mesh(rockGeo, rockMat);
+    rock.position.set(Math.cos(a) * r, (Math.random() - 0.5) * 0.25, Math.sin(a) * r);
+    const s = 0.5 + Math.random() * 1.4;
+    rock.scale.set(s, s * 0.75, s * 0.9);
+    rock.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+    asteroidGroup.add(rock);
+  }
+
+  // Logarithmic 4,000-star Spiral Galaxy backdrop
+  const galCount = 4000;
+  const galPos = new Float32Array(galCount * 3);
+  const galCol = new Float32Array(galCount * 3);
+  for (let i = 0; i < galCount; i++) {
+    const arm = i % 3;
+    const r = Math.pow(Math.random(), 0.75) * 14.0;
+    const angle = r * 0.65 + (arm * Math.PI * 2) / 3 + (Math.random() - 0.5) * 0.45;
+    galPos[i * 3] = Math.cos(angle) * r;
+    galPos[i * 3 + 1] = (Math.random() - 0.5) * (0.8 / (1 + r * 0.2));
+    galPos[i * 3 + 2] = Math.sin(angle) * r;
+    const mixC = new THREE.Color(0xfef08a).lerp(new THREE.Color(0x60a5fa), Math.min(1, r / 10));
+    galCol[i * 3] = mixC.r; galCol[i * 3 + 1] = mixC.g; galCol[i * 3 + 2] = mixC.b;
+  }
+  const galGeo = new THREE.BufferGeometry();
+  galGeo.setAttribute('position', new THREE.BufferAttribute(galPos, 3));
+  galGeo.setAttribute('color', new THREE.BufferAttribute(galCol, 3));
+  const galaxyMesh = new THREE.Points(galGeo, new THREE.PointsMaterial({
+    size: 0.14, map: glowTex, vertexColors: true,
+    blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.32
+  }));
+  galaxyMesh.position.set(0, 1.5, -14);
+  galaxyMesh.rotation.x = 0.75;
+  root.add(galaxyMesh);
 
   const cloudsMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1.628, 56, 56),
@@ -274,7 +317,7 @@ export function createScene01BigBang() {
   moonPivot.add(moonMesh);
 
   earthPivot.add(earthMesh, cloudsMesh, atmoMesh, moonPivot);
-  solarGroup.add(yellowSun, sunCorona, solarLight, diskMesh, earthPivot);
+  solarGroup.add(yellowSun, sunCorona, solarLight, diskMesh, asteroidGroup, earthPivot);
   root.add(solarGroup);
 
   function update(t, progress) {
@@ -320,6 +363,9 @@ export function createScene01BigBang() {
     solarGroup.visible = b4 > 0.01;
     solarGroup.scale.setScalar(0.35 + b4 * 0.65);
     diskMesh.rotation.y = t * 0.22;
+    asteroidGroup.rotation.y = t * 0.16;
+    galaxyMesh.rotation.y = t * 0.025;
+    galaxyMesh.material.opacity = smoothstep(0.22, 0.45, progress) * 0.36;
     earthMesh.rotation.y = t * 0.18;
     cloudsMesh.rotation.y = t * 0.23;
     moonPivot.rotation.y = t * 0.55;
