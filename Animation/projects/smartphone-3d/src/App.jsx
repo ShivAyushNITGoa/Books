@@ -132,6 +132,9 @@ export default function App() {
       audioEngineRef.current = new AudioEngine();
       drawAt(0);
       metaAt(0);
+      if (rendererRef.current && rendererRef.current.info.render.calls === 0) {
+        setFatalError('The renderer produced no frames (WebGL or shader failure).');
+      }
     } catch (err) {
       console.error('[boot]', err);
       setFatalError(err?.message || String(err));
