@@ -133,6 +133,7 @@
       <button id="toggleLandmarks" class="active">Geography</button>
       <button id="toggleBattles" class="active">Battles</button>
       <button id="togglePanel" class="active">Panel</button>
+      <button id="toggleVO">🔊 VO</button>
     </div>
     <div class="year-block">
       <div class="year-badge" id="yearDisplay">117 CE</div>
@@ -763,6 +764,33 @@
       const hidden = document.getElementById('snapshotPanel').classList.toggle('hidden');
       e.target.classList.toggle('active', !hidden);
     };
+
+    // Synced 20-part Narrator VO player (audio/vo-01.mp3 .. vo-20.mp3)
+    let voEnabled = false, currentVoIdx = -1;
+    const voAudio = new Audio();
+    const syncVO = () => {
+      if (!voEnabled) return;
+      const idx = Math.min(20, Math.max(1, Math.floor(tNorm * 20) + 1));
+      if (idx !== currentVoIdx) {
+        currentVoIdx = idx;
+        voAudio.src = `./audio/vo-${String(idx).padStart(2, '0')}.mp3`;
+        voAudio.play().catch(() => {});
+      }
+    };
+    voAudio.addEventListener('ended', () => {
+      if (voEnabled && currentVoIdx < 20) {
+        tNorm = Math.min(1, currentVoIdx / 20 + 0.001);
+        slider.value = Math.round(tNorm * 1000);
+        syncVO();
+      }
+    });
+    document.getElementById('toggleVO').onclick = e => {
+      voEnabled = !voEnabled;
+      e.target.classList.toggle('active', voEnabled);
+      if (voEnabled) { currentVoIdx = -1; syncVO(); }
+      else { voAudio.pause(); }
+    };
+    setInterval(syncVO, 400);
 
     playBtn.onclick = () => { if (tNorm >= 1) tNorm = 0; playing = !playing; playBtn.textContent = playing ? '⏸ Pause' : '▶ Play Timeline'; };
     speedBtn.onclick = () => { speedMult = speedMult === 1 ? 2 : speedMult === 2 ? 4 : 1; speedBtn.textContent = `${speedMult}×`; };
