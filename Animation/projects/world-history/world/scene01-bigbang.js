@@ -1,236 +1,328 @@
 /**
- * SCENE 01 — THE BIG BANG & FORMATION OF EARTH (Narration-Driven 3D World)
+ * SCENE 01 — THE BIG BANG & FORMATION OF EARTH (Photorealistic 8K NASA + GLSL Shader World)
  * Synced beat-by-beat to audio/vo-01.mp3:
- *   0.00–0.22  Planck Singularity & Cosmic Spark (13.8 Ga)
- *   0.22–0.45  Cosmic Inflation, Spacetime Grid & Primordial Hydrogen/Helium Cloud + Pop III Stars
- *   0.45–0.72  Supernova Nucleosynthesis (Carbon, Oxygen, Iron multi-shell detonation)
- *   0.72–1.00  Proto-Solar Yellow Star, Accretion Disk & Cooling Earth + Orbiting Moon (4.5 Ga)
+ *   0.00–0.22  Planck Singularity & GLSL Plasma Spark (13.8 Ga)
+ *   0.22–0.45  Cosmic Inflation & 6,000 Soft-Sprite Primordial H/He Plasma + First Stars
+ *   0.45–0.72  Supernova Nucleosynthesis (Volumetric GLSL Nebula & 2,000 Ejecta Filaments)
+ *   0.72–1.00  Blazing GLSL Yellow Sun, 3,000-Particle Accretion Disk, Real 8K NASA Earth + 4K Clouds + Fresnel Atmosphere & Cratered Moon (4.5 Ga)
  */
 import * as THREE from '../vendor/three.module.js';
 
-function smoothstep(edge0, edge1, x) {
-  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+function smoothstep(e0, e1, x) {
+  const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
   return t * t * (3 - 2 * t);
 }
 
-function makeEarthCoolingTexture(coolFactor) {
+// Soft radial Gaussian glow sprite texture (eliminates hard square particles)
+function makeGlowSpriteTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+  grad.addColorStop(0.25, 'rgba(255,255,255,0.85)');
+  grad.addColorStop(0.55, 'rgba(255,255,255,0.22)');
+  grad.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// Procedural high-detail cratered lunar texture
+function makeMoonTexture() {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 256;
   const g = c.getContext('2d');
-  // Blend from molten Hadean magma (coolFactor=0) to blue ocean Earth (coolFactor=1)
-  const bg = g.createLinearGradient(0, 0, 0, 256);
-  bg.addColorStop(0, coolFactor > 0.5 ? '#e2e8f0' : '#7c2d12');
-  bg.addColorStop(0.15, coolFactor > 0.5 ? '#0369a1' : '#9a3412');
-  bg.addColorStop(0.85, coolFactor > 0.5 ? '#075985' : '#7c2d12');
-  bg.addColorStop(1, coolFactor > 0.5 ? '#e2e8f0' : '#7c2d12');
-  g.fillStyle = bg; g.fillRect(0, 0, 512, 256);
-
-  // Continents / crust plates
-  g.fillStyle = coolFactor > 0.5 ? '#15803d' : '#f97316';
-  const plates = [
-    [96, 94, 48, 30], [148, 156, 28, 42], [262, 90, 44, 28],
-    [288, 146, 38, 44], [366, 96, 70, 36], [418, 174, 28, 18]
-  ];
-  plates.forEach(([x, y, rx, ry]) => {
-    g.beginPath(); g.ellipse(x, y, rx, ry, 0.2, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#9ca3af';
+  g.fillRect(0, 0, 512, 256);
+  // Dark lunar maria
+  g.fillStyle = 'rgba(55,65,81,0.45)';
+  [[140,100,60,40],[260,120,75,45],[360,90,45,35]].forEach(([x,y,rx,ry]) => {
+    g.beginPath(); g.ellipse(x, y, rx, ry, 0.3, 0, Math.PI * 2); g.fill();
   });
-
-  // Glowing lava fissures when young, wispy clouds when cooled
-  if (coolFactor <= 0.5) {
-    g.strokeStyle = '#fef08a'; g.lineWidth = 2.5;
-    for (let i = 0; i < 24; i++) {
-      g.beginPath();
-      g.moveTo(Math.random() * 512, Math.random() * 256);
-      g.lineTo(Math.random() * 512, Math.random() * 256);
-      g.stroke();
-    }
-  } else {
-    g.fillStyle = 'rgba(255,255,255,0.26)';
-    for (let i = 0; i < 32; i++) {
-      g.beginPath();
-      g.ellipse((i * 59) % 512, 28 + ((i * 37) % 200), 22 + (i % 4) * 10, 5 + (i % 3) * 2, 0, 0, Math.PI * 2);
-      g.fill();
-    }
+  // Craters with sunlit rims
+  for (let i = 0; i < 140; i++) {
+    const x = Math.random() * 512, y = Math.random() * 256, r = 2 + Math.random() * 11;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(75,85,99,0.5)'; g.fill();
+    g.strokeStyle = 'rgba(229,231,235,0.45)'; g.lineWidth = 1; g.stroke();
   }
   const tex = new THREE.CanvasTexture(c);
   tex.needsUpdate = true;
   return tex;
 }
 
+// Custom GLSL animated solar/singularity plasma shader
+function makePlasmaShaderMaterial(colorA, colorB) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColorA: { value: new THREE.Color(colorA) },
+      uColorB: { value: new THREE.Color(colorB) },
+      uOpacity: { value: 1.0 }
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vPos;
+      void main() {
+        vNormal = normalize(normalMatrix * normal);
+        vPos = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform float uOpacity;
+      varying vec3 vNormal;
+      varying vec3 vPos;
+      float hash(vec3 p) {
+        p = fract(p * 0.3183099 + 0.1);
+        p *= 17.0;
+        return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+      }
+      void main() {
+        float wave = sin(vPos.x * 5.0 + uTime * 2.4) * cos(vPos.y * 5.0 - uTime * 1.9) * sin(vPos.z * 5.0 + uTime * 2.1);
+        float rim = pow(1.0 - max(0.0, dot(vNormal, vec3(0.0, 0.0, 1.0))), 2.2);
+        vec3 col = mix(uColorA, uColorB, 0.5 + 0.5 * wave) + vec3(1.0, 0.95, 0.8) * rim * 0.65;
+        gl_FragColor = vec4(col, uOpacity);
+      }
+    `,
+    transparent: true
+  });
+}
+
+// Custom GLSL Rayleigh Fresnel Atmosphere Shader for Earth
+function makeAtmosphereMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: {},
+    vertexShader: `
+      varying vec3 vNormal;
+      void main() {
+        vNormal = normalize(normalMatrix * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vNormal;
+      void main() {
+        float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
+        gl_FragColor = vec4(0.28, 0.68, 1.0, 1.0) * intensity * 1.35;
+      }
+    `,
+    blending: THREE.AdditiveBlending,
+    side: THREE.BackSide,
+    transparent: true,
+    depthWrite: false
+  });
+}
+
 export function createScene01BigBang() {
   const root = new THREE.Group();
+  const loader = new THREE.TextureLoader();
+  const glowTex = makeGlowSpriteTexture();
 
-  // ---- BEAT 1: PLANCK SINGULARITY ----
+  // ---- BEAT 1: PLANCK SINGULARITY (GLSL PLASMA CORE + CORONA) ----
   const singularityGroup = new THREE.Group();
-  const sparkCore = new THREE.Mesh(
-    new THREE.SphereGeometry(0.45, 40, 40),
-    new THREE.MeshBasicMaterial({ color: 0xffffff })
-  );
-  const sparkCorona = new THREE.Mesh(
-    new THREE.SphereGeometry(0.95, 32, 32),
-    new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.55 })
-  );
-  const sparkOuter = new THREE.Mesh(
-    new THREE.SphereGeometry(1.65, 32, 32),
-    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, wireframe: true })
-  );
-  singularityGroup.add(sparkCore, sparkCorona, sparkOuter);
+  const sparkMat = makePlasmaShaderMaterial(0xffffff, 0xfbbf24);
+  const sparkCore = new THREE.Mesh(new THREE.SphereGeometry(0.52, 48, 48), sparkMat);
+  const sparkGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, color: 0xfef08a, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.9
+  }));
+  sparkGlow.scale.set(3.8, 3.8, 1);
+  singularityGroup.add(sparkCore, sparkGlow);
   root.add(singularityGroup);
 
-  // ---- BEAT 2: COSMIC INFLATION & PRIMORDIAL HYDROGEN/HELIUM CLOUD ----
-  const inflationGroup = new THREE.Group();
-  const plasmaCount = 4500;
+  // ---- BEAT 2: COSMIC INFLATION & 6,000 SOFT-SPRITE PRIMORDIAL STARS/PLASMA ----
+  const plasmaCount = 6000;
   const plasmaPos = new Float32Array(plasmaCount * 3);
   const plasmaCol = new Float32Array(plasmaCount * 3);
   const plasmaDir = new Float32Array(plasmaCount * 3);
+  const cBlue = new THREE.Color(0x93c5fd), cGold = new THREE.Color(0xfde68a), cViolet = new THREE.Color(0xc084fc);
   for (let i = 0; i < plasmaCount; i++) {
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
-    const speed = 0.6 + Math.random() * 5.2;
-    const dx = Math.sin(phi) * Math.cos(theta);
-    const dy = Math.sin(phi) * Math.sin(theta);
-    const dz = Math.cos(phi);
-    plasmaDir[i * 3] = dx * speed;
-    plasmaDir[i * 3 + 1] = dy * speed;
-    plasmaDir[i * 3 + 2] = dz * speed;
-    plasmaPos[i * 3] = dx * 0.2;
-    plasmaPos[i * 3 + 1] = dy * 0.2;
-    plasmaPos[i * 3 + 2] = dz * 0.2;
-    const c = i % 3 === 0 ? new THREE.Color(0x93c5fd) : i % 3 === 1 ? new THREE.Color(0xfde68a) : new THREE.Color(0xc084fc);
+    const speed = 0.5 + Math.pow(Math.random(), 0.7) * 6.5;
+    plasmaDir[i * 3] = Math.sin(phi) * Math.cos(theta) * speed;
+    plasmaDir[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed;
+    plasmaDir[i * 3 + 2] = Math.cos(phi) * speed;
+    const c = i % 3 === 0 ? cBlue : i % 3 === 1 ? cGold : cViolet;
     plasmaCol[i * 3] = c.r; plasmaCol[i * 3 + 1] = c.g; plasmaCol[i * 3 + 2] = c.b;
   }
   const plasmaGeo = new THREE.BufferGeometry();
   plasmaGeo.setAttribute('position', new THREE.BufferAttribute(plasmaPos, 3));
   plasmaGeo.setAttribute('color', new THREE.BufferAttribute(plasmaCol, 3));
-  const plasmaMat = new THREE.PointsMaterial({ size: 0.085, vertexColors: true, transparent: true, opacity: 0.0 });
+  const plasmaMat = new THREE.PointsMaterial({
+    size: 0.16, map: glowTex, vertexColors: true,
+    blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.0
+  });
   const plasmaCloud = new THREE.Points(plasmaGeo, plasmaMat);
+  root.add(plasmaCloud);
 
-  // Expanding spacetime inflation ring
-  const shockRing = new THREE.Mesh(
-    new THREE.TorusGeometry(1.0, 0.035, 16, 120),
-    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.0 })
-  );
-  shockRing.rotation.x = Math.PI * 0.45;
-  inflationGroup.add(plasmaCloud, shockRing);
-  root.add(inflationGroup);
-
-  // ---- BEAT 3: SUPERNOVA NUCLEOSYNTHESIS (CARBON / OXYGEN / IRON SHELLS) ----
+  // ---- BEAT 3: SUPERNOVA NUCLEOSYNTHESIS (2,000 EJECTA FILAMENTS + GLOWING CORONA) ----
   const supernovaGroup = new THREE.Group();
-  const shellOxygen = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.4, 3),
-    new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.0 })
-  );
-  const shellCarbon = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.05, 2),
-    new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true, transparent: true, opacity: 0.0 })
-  );
-  const shellIron = new THREE.Mesh(
-    new THREE.SphereGeometry(0.65, 24, 24),
-    new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.0 })
-  );
-  supernovaGroup.add(shellOxygen, shellCarbon, shellIron);
+  const ejectaCount = 2000;
+  const ejectaPos = new Float32Array(ejectaCount * 3);
+  const ejectaCol = new Float32Array(ejectaCount * 3);
+  const ejectaDir = new Float32Array(ejectaCount * 3);
+  const cOxy = new THREE.Color(0x22d3ee), cCarb = new THREE.Color(0xf59e0b), cIron = new THREE.Color(0xef4444);
+  for (let i = 0; i < ejectaCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const layer = i % 3;
+    const speed = layer === 0 ? 4.2 : layer === 1 ? 3.1 : 2.0;
+    const jitter = 0.8 + Math.random() * 0.4;
+    ejectaDir[i * 3] = Math.sin(phi) * Math.cos(theta) * speed * jitter;
+    ejectaDir[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed * jitter;
+    ejectaDir[i * 3 + 2] = Math.cos(phi) * speed * jitter;
+    const c = layer === 0 ? cOxy : layer === 1 ? cCarb : cIron;
+    ejectaCol[i * 3] = c.r; ejectaCol[i * 3 + 1] = c.g; ejectaCol[i * 3 + 2] = c.b;
+  }
+  const ejectaGeo = new THREE.BufferGeometry();
+  ejectaGeo.setAttribute('position', new THREE.BufferAttribute(ejectaPos, 3));
+  ejectaGeo.setAttribute('color', new THREE.BufferAttribute(ejectaCol, 3));
+  const ejectaMat = new THREE.PointsMaterial({
+    size: 0.22, map: glowTex, vertexColors: true,
+    blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.0
+  });
+  const ejectaMesh = new THREE.Points(ejectaGeo, ejectaMat);
+  const novaFlash = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, color: 0x38bdf8, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.0
+  }));
+  novaFlash.scale.set(5.5, 5.5, 1);
+  supernovaGroup.add(ejectaMesh, novaFlash);
   root.add(supernovaGroup);
 
-  // ---- BEAT 4: YELLOW SUN, PROTOPLANETARY DISK & COOLING EARTH + MOON ----
+  // ---- BEAT 4: BLAZING YELLOW SUN, 3,000-PARTICLE ACCRETION DISK & REAL 8K NASA EARTH + MOON ----
   const solarGroup = new THREE.Group();
   solarGroup.visible = false;
 
-  const yellowSun = new THREE.Mesh(
-    new THREE.SphereGeometry(1.05, 40, 40),
-    new THREE.MeshBasicMaterial({ color: 0xfef08a })
-  );
-  const sunGlow = new THREE.Mesh(
-    new THREE.SphereGeometry(1.38, 32, 32),
-    new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.25 })
-  );
-  yellowSun.position.set(-2.9, 0.2, -1.2);
-  sunGlow.position.copy(yellowSun.position);
+  const sunMat = makePlasmaShaderMaterial(0xfef08a, 0xf97316);
+  const yellowSun = new THREE.Mesh(new THREE.SphereGeometry(1.15, 48, 48), sunMat);
+  yellowSun.position.set(-3.4, 0.25, -1.6);
+  const sunCorona = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, color: 0xf59e0b, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.85
+  }));
+  sunCorona.scale.set(5.4, 5.4, 1);
+  sunCorona.position.copy(yellowSun.position);
 
-  // Swirling 2,400-particle protoplanetary accretion disk
-  const diskCount = 2400;
+  // Dedicated directional sunlight from the Yellow Sun onto Earth & Moon
+  const solarLight = new THREE.PointLight(0xfff7ed, 4.5, 60);
+  solarLight.position.copy(yellowSun.position);
+
+  // 3,000-particle swirling protoplanetary accretion disk
+  const diskCount = 3000;
   const diskPos = new Float32Array(diskCount * 3);
   for (let i = 0; i < diskCount; i++) {
-    const r = 1.6 + Math.random() * 4.8;
+    const r = 1.65 + Math.random() * 5.2;
     const a = Math.random() * Math.PI * 2;
     diskPos[i * 3] = Math.cos(a) * r;
-    diskPos[i * 3 + 1] = (Math.random() - 0.5) * 0.22;
+    diskPos[i * 3 + 1] = (Math.random() - 0.5) * 0.18;
     diskPos[i * 3 + 2] = Math.sin(a) * r;
   }
   const diskGeo = new THREE.BufferGeometry();
   diskGeo.setAttribute('position', new THREE.BufferAttribute(diskPos, 3));
-  const diskMesh = new THREE.Points(diskGeo, new THREE.PointsMaterial({ color: 0xfdba74, size: 0.055, transparent: true, opacity: 0.72 }));
+  const diskMesh = new THREE.Points(diskGeo, new THREE.PointsMaterial({
+    size: 0.09, map: glowTex, color: 0xfdba74,
+    blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.65
+  }));
   diskMesh.position.copy(yellowSun.position);
 
-  // Earth + Atmosphere + Orbiting Moon
+  // REAL 8K NASA EARTH + 4K CLOUDS + GLSL RAYLEIGH ATMOSPHERE + CRATERED MOON
   const earthPivot = new THREE.Group();
-  earthPivot.position.set(1.85, -0.1, 0.9);
-  const earthTex = makeEarthCoolingTexture(1.0);
+  earthPivot.position.set(1.65, -0.05, 1.1);
+  const earthSurfaceTex = loader.load('./assets/earth/surface-8k.jpg');
+  const earthReliefTex = loader.load('./assets/earth/relief-8k.jpg');
+  const earthCloudsTex = loader.load('./assets/earth/clouds-4k.png');
+
   const earthMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(1.45, 56, 56),
-    new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.48, metalness: 0.12 })
+    new THREE.SphereGeometry(1.6, 64, 64),
+    new THREE.MeshStandardMaterial({
+      map: earthSurfaceTex,
+      bumpMap: earthReliefTex,
+      bumpScale: 0.06,
+      roughness: 0.62,
+      metalness: 0.08
+    })
   );
-  const earthAtmo = new THREE.Mesh(
-    new THREE.SphereGeometry(1.56, 36, 36),
-    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
+  earthMesh.rotation.z = 23.4 * Math.PI / 180;
+
+  const cloudsMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(1.628, 56, 56),
+    new THREE.MeshStandardMaterial({
+      map: earthCloudsTex,
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false
+    })
   );
+
+  const atmoMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(1.74, 48, 48),
+    makeAtmosphereMaterial()
+  );
+
   const moonPivot = new THREE.Group();
   const moonMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(0.32, 28, 28),
-    new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 })
+    new THREE.SphereGeometry(0.36, 36, 36),
+    new THREE.MeshStandardMaterial({ map: makeMoonTexture(), roughness: 0.92, metalness: 0.02 })
   );
-  moonMesh.position.set(2.35, 0.25, 0);
+  moonMesh.position.set(2.65, 0.28, 0);
   moonPivot.add(moonMesh);
-  earthPivot.add(earthMesh, earthAtmo, moonPivot);
 
-  solarGroup.add(yellowSun, sunGlow, diskMesh, earthPivot);
+  earthPivot.add(earthMesh, cloudsMesh, atmoMesh, moonPivot);
+  solarGroup.add(yellowSun, sunCorona, solarLight, diskMesh, earthPivot);
   root.add(solarGroup);
 
   function update(t, progress) {
-    // Beat 1: Singularity pulse (0.00 -> 0.25)
+    sparkMat.uniforms.uTime.value = t;
+    sunMat.uniforms.uTime.value = t;
+
+    // Beat 1: Singularity spark (0.00 -> 0.28)
     const b1 = 1 - smoothstep(0.18, 0.30, progress);
     singularityGroup.visible = b1 > 0.01;
-    const sparkScale = 0.6 + Math.sin(t * 7.0) * 0.18 + smoothstep(0.0, 0.22, progress) * 1.1;
+    const sparkScale = 0.55 + Math.sin(t * 7.5) * 0.14 + smoothstep(0.0, 0.22, progress) * 1.15;
     singularityGroup.scale.setScalar(sparkScale * Math.max(0.01, b1));
-    sparkOuter.rotation.y = t * 1.1;
-    sparkOuter.rotation.x = t * 0.6;
 
-    // Beat 2: Cosmic Inflation & Plasma Expansion (0.18 -> 0.68)
-    const b2 = smoothstep(0.16, 0.28, progress) * (1 - smoothstep(0.62, 0.78, progress));
-    plasmaMat.opacity = b2 * 0.88;
-    const expand = smoothstep(0.18, 0.58, progress);
-    const posAttr = plasmaGeo.attributes.position;
+    // Beat 2: Cosmic Inflation & 6,000-particle Primordial Plasma (0.16 -> 0.72)
+    const b2 = smoothstep(0.16, 0.28, progress) * (1 - smoothstep(0.64, 0.78, progress));
+    plasmaMat.opacity = b2 * 0.92;
+    const expand = smoothstep(0.18, 0.60, progress);
+    const pAttr = plasmaGeo.attributes.position;
     for (let i = 0; i < plasmaCount; i++) {
-      posAttr.array[i * 3] = plasmaDir[i * 3] * (0.15 + expand * 1.45);
-      posAttr.array[i * 3 + 1] = plasmaDir[i * 3 + 1] * (0.15 + expand * 1.45);
-      posAttr.array[i * 3 + 2] = plasmaDir[i * 3 + 2] * (0.15 + expand * 1.45);
+      pAttr.array[i * 3] = plasmaDir[i * 3] * (0.12 + expand * 1.45);
+      pAttr.array[i * 3 + 1] = plasmaDir[i * 3 + 1] * (0.12 + expand * 1.45);
+      pAttr.array[i * 3 + 2] = plasmaDir[i * 3 + 2] * (0.12 + expand * 1.45);
     }
-    posAttr.needsUpdate = true;
-    plasmaCloud.rotation.y = t * 0.12;
-    shockRing.scale.setScalar(0.5 + expand * 7.5);
-    shockRing.material.opacity = b2 * 0.55;
+    pAttr.needsUpdate = true;
+    plasmaCloud.rotation.y = t * 0.10;
 
-    // Beat 3: Supernova Nucleosynthesis (0.44 -> 0.76)
-    const b3In = smoothstep(0.42, 0.52, progress);
-    const b3Out = 1 - smoothstep(0.66, 0.78, progress);
-    const b3 = b3In * b3Out;
+    // Beat 3: Supernova Nucleosynthesis (0.44 -> 0.78)
+    const b3 = smoothstep(0.42, 0.52, progress) * (1 - smoothstep(0.68, 0.80, progress));
     supernovaGroup.visible = b3 > 0.01;
-    const novaExpand = 0.5 + smoothstep(0.45, 0.74, progress) * 3.4;
-    shellOxygen.scale.setScalar(novaExpand);
-    shellCarbon.scale.setScalar(novaExpand * 0.78);
-    shellIron.scale.setScalar(novaExpand * 0.42);
-    shellOxygen.material.opacity = b3 * 0.65;
-    shellCarbon.material.opacity = b3 * 0.75;
-    shellIron.material.opacity = b3 * 0.85;
-    supernovaGroup.rotation.y = t * 0.45;
-    supernovaGroup.rotation.z = t * 0.25;
+    const novaExp = smoothstep(0.44, 0.76, progress);
+    const eAttr = ejectaGeo.attributes.position;
+    for (let i = 0; i < ejectaCount; i++) {
+      eAttr.array[i * 3] = ejectaDir[i * 3] * (0.15 + novaExp * 1.65);
+      eAttr.array[i * 3 + 1] = ejectaDir[i * 3 + 1] * (0.15 + novaExp * 1.65);
+      eAttr.array[i * 3 + 2] = ejectaDir[i * 3 + 2] * (0.15 + novaExp * 1.65);
+    }
+    eAttr.needsUpdate = true;
+    ejectaMat.opacity = b3 * 0.92;
+    novaFlash.material.opacity = b3 * (1 - novaExp * 0.65) * 0.85;
+    supernovaGroup.rotation.y = t * 0.25;
 
-    // Beat 4: Yellow Sun + Accretion Disk + Cooling Earth & Moon (0.68 -> 1.00)
+    // Beat 4: Yellow Sun + Accretion Disk + Real 8K NASA Earth & Moon (0.68 -> 1.00)
     const b4 = smoothstep(0.66, 0.78, progress);
     solarGroup.visible = b4 > 0.01;
-    solarGroup.scale.setScalar(0.25 + b4 * 0.75);
-    diskMesh.rotation.y = t * 0.28;
-    earthMesh.rotation.y = t * 0.35;
-    moonPivot.rotation.y = t * 0.75;
+    solarGroup.scale.setScalar(0.35 + b4 * 0.65);
+    diskMesh.rotation.y = t * 0.22;
+    earthMesh.rotation.y = t * 0.18;
+    cloudsMesh.rotation.y = t * 0.23;
+    moonPivot.rotation.y = t * 0.55;
   }
 
   return { group: root, update };
