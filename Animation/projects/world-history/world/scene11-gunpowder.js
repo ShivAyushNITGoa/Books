@@ -9,6 +9,20 @@ export function drawScene11(ctx, w, h, t) {
   ctx.fillRect(0, 0, w, 12);
   ctx.fillRect(0, h - 12, w, 12);
 
+  // Eurasian Gunpowder Empires overland & maritime trade corridor
+  ctx.save();
+  ctx.strokeStyle = 'rgba(234, 88, 12, 0.85)';
+  ctx.lineWidth = 2.6;
+  ctx.setLineDash([9, 5]);
+  ctx.lineDashOffset = -t * 28;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.56, h * 0.40);
+  ctx.lineTo(w * 0.62, h * 0.44);
+  ctx.lineTo(w * 0.69, h * 0.47);
+  ctx.lineTo(w * 0.79, h * 0.42);
+  ctx.stroke();
+  ctx.restore();
+
   ctx.font = '700 11px Inter, system-ui, sans-serif';
   SCENE_11_CALLOUTS.forEach((c, idx) => {
     const cx = w * c.x, cy = h * c.y;
