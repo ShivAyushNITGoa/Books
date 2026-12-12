@@ -9,6 +9,23 @@ export function drawScene05(ctx, w, h, t) {
   ctx.fillRect(0, 0, w, 12);
   ctx.fillRect(0, h - 12, w, 12);
 
+  // Animated Bronze Age tin, copper & lapis lazuli trade network (Egypt <-> Sumer <-> Indus <-> Crete)
+  const links = [
+    [[0.55, 0.47], [0.59, 0.44], [0.67, 0.46]],
+    [[0.53, 0.42], [0.56, 0.41], [0.59, 0.44]]
+  ];
+  ctx.save();
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.78)';
+  ctx.lineWidth = 2.2;
+  ctx.setLineDash([7, 5]);
+  ctx.lineDashOffset = -t * 24;
+  links.forEach(pts => {
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(w * x, h * y) : ctx.lineTo(w * x, h * y)));
+    ctx.stroke();
+  });
+  ctx.restore();
+
   ctx.font = '700 11px Inter, system-ui, sans-serif';
   SCENE_05_CALLOUTS.forEach((c, idx) => {
     const cx = w * c.x, cy = h * c.y;
