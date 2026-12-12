@@ -9,6 +9,21 @@ export function drawScene08(ctx, w, h, t) {
   ctx.fillRect(0, 0, w, 12);
   ctx.fillRect(0, h - 12, w, 12);
 
+  // Indian Ocean Monsoon Trade + Trans-Saharan Gold Route
+  ctx.save();
+  ctx.strokeStyle = 'rgba(6, 182, 212, 0.82)';
+  ctx.lineWidth = 2.4;
+  ctx.setLineDash([8, 6]);
+  ctx.lineDashOffset = -t * 28;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.59, h * 0.44); ctx.lineTo(w * 0.69, h * 0.54); ctx.lineTo(w * 0.78, h * 0.55); ctx.lineTo(w * 0.79, h * 0.42);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+  ctx.beginPath();
+  ctx.moveTo(w * 0.47, h * 0.53); ctx.lineTo(w * 0.49, h * 0.44); ctx.lineTo(w * 0.55, h * 0.45);
+  ctx.stroke();
+  ctx.restore();
+
   ctx.font = '700 11px Inter, system-ui, sans-serif';
   SCENE_08_CALLOUTS.forEach((c, idx) => {
     const cx = w * c.x, cy = h * c.y;
