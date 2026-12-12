@@ -9,6 +9,19 @@ export function drawScene14(ctx, w, h, t) {
   ctx.fillRect(0, 0, w, 12);
   ctx.fillRect(0, h - 12, w, 12);
 
+  // Rotating radar sweep over European & Pacific theaters
+  [[0.52, 0.35], [0.84, 0.43]].forEach(([rx, ry]) => {
+    const cx = w * rx, cy = h * ry;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(t * 2.2) * 46, cy + Math.sin(t * 2.2) * 46);
+    ctx.stroke();
+    ctx.restore();
+  });
+
   ctx.font = '700 11px Inter, system-ui, sans-serif';
   SCENE_14_CALLOUTS.forEach((c, idx) => {
     const cx = w * c.x, cy = h * c.y;
