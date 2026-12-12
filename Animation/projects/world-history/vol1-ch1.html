@@ -75,14 +75,14 @@
     import * as THREE from './vendor/three.module.js';
     import { createScene01BigBang } from './world/scene01-bigbang.js';
     import { create3DWorldScene } from './world/scene10-16-20-globes.js';
-    import { drawScene02Prehistoric } from './world/scene02-prehistoric.js';
+    import { createTheiaCollision3D, createFirstOceans3D, createSnowballEarth3D, drawOriginOfLife2D } from './world/vol1-ch1-scenes.js';
 
     const PARTS = [
       { id:1, era:'2026 CE · OPENING', title:'The Modern World (8 Billion Humans)', mode:'3D', kind:'connected',
         sub:'Today, there are more than eight billion humans living on this rock — with nearly two hundred countries, satellites, and smartphones.' },
       { id:2, era:'99.99% OF EARTH HISTORY', title:'Before Borders, Kings, or Wi-Fi', mode:'3D', kind:'finale',
         sub:'For 99.99% of Earth\'s history, none of this existed. How did slightly anxious primates go from banging rocks to footprints on the Moon?' },
-      { id:3, era:'2026 CE → 13.8 Ga', title:'The Great Rewind', mode:'MAP_REWIND',
+      { id:3, era:'2026 CE → 13.8 Ga', title:'⏪ The Great Rewind', mode:'MAP_REWIND',
         sub:'Let\'s hit rewind. Watch the borders disappear, empires dissolve, and continents slide back together — all the way to Chapter One: Before Anything.' },
       { id:4, era:'13.8 BILLION YEARS AGO', title:'The Big Bang & Metric Expansion', mode:'3D', kind:'bigbang', bbStart:0.0, bbEnd:0.46,
         sub:'About 13.8 billion years ago, everything was packed into an unimaginably hot, dense spark — and then space itself began to expand.' },
@@ -90,13 +90,13 @@
         sub:'Gravity ignited the first blazing stars. Inside their cores they forged carbon, oxygen, and iron, scattering stardust in colossal supernovae.' },
       { id:6, era:'4.6 BILLION YEARS AGO', title:'The Yellow Sun & Proto-Earth', mode:'3D', kind:'bigbang', bbStart:0.72, bbEnd:0.90,
         sub:'A swirling cloud of supernova stardust collapsed to ignite our Yellow Sun, while rocky planetesimals coalesced into fiery young Earth.' },
-      { id:7, era:'4.5 BILLION YEARS AGO', title:'Theia Impact & Birth of the Moon', mode:'3D', kind:'apollo',
+      { id:7, era:'4.5 BILLION YEARS AGO', title:'Theia Impact & Birth of the Moon', mode:'3D', kind:'theia',
         sub:'A Mars-sized proto-planet called Theia slammed into young Earth, blasting molten rock into orbit that clumped together into our Moon.' },
-      { id:8, era:'4.2 — 4.0 BILLION YEARS AGO', title:'Millions of Years of Rain & First Oceans', mode:'3D', kind:'bigbang', bbStart:0.86, bbEnd:1.0,
+      { id:8, era:'4.2 — 4.0 BILLION YEARS AGO', title:'Millions of Years of Rain & First Oceans', mode:'3D', kind:'oceans',
         sub:'Earth\'s crust cooled and rain fell for millions of years, filling the basins to form our first global oceans above hydrothermal vents.' },
-      { id:9, era:'3.8 — 2.4 BILLION YEARS AGO', title:'Origin of Life & Cyanobacteria', mode:'2D', pStart:0.0, pEnd:0.26,
+      { id:9, era:'3.8 — 2.4 BILLION YEARS AGO', title:'Origin of Life & Cyanobacteria', mode:'2D', kind:'life',
         sub:'Around 3.8 billion years ago, the first microscopic cells flickered to life. Later, cyanobacteria invented photosynthesis and released oxygen.' },
-      { id:10, era:'2.4 — 0.6 BILLION YEARS AGO', title:'Snowball Earth & Complex Eukaryotes', mode:'2D', pStart:0.18, pEnd:0.45,
+      { id:10, era:'2.4 — 0.6 BILLION YEARS AGO', title:'Snowball Earth & Complex Eukaryotes', mode:'3D', kind:'snowball',
         sub:'Oxygen rusted the oceans, turned the sky blue, and triggered Snowball Earth — until the thaw gave rise to complex eukaryotic cells.' }
     ];
 
@@ -153,7 +153,11 @@
       while (activeGrp.children.length) activeGrp.remove(activeGrp.children[0]);
       ctrl3D = null;
       if (p.mode === '3D') {
-        ctrl3D = p.kind === 'bigbang' ? createScene01BigBang() : create3DWorldScene(p.kind);
+        if (p.kind === 'bigbang') ctrl3D = createScene01BigBang();
+        else if (p.kind === 'theia') ctrl3D = createTheiaCollision3D();
+        else if (p.kind === 'oceans') ctrl3D = createFirstOceans3D();
+        else if (p.kind === 'snowball') ctrl3D = createSnowballEarth3D();
+        else ctrl3D = create3DWorldScene(p.kind);
         activeGrp.add(ctrl3D.group);
       }
 
@@ -207,7 +211,7 @@
           }
         } catch (e) {}
       } else if (p.mode === '2D') {
-        drawScene02Prehistoric(ctx2d, twoDCanvas.width, twoDCanvas.height, t, p.pStart + (p.pEnd - p.pStart) * prog);
+        drawOriginOfLife2D(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
       }
     }
     loop();
