@@ -14,6 +14,11 @@ export function createScene15Apollo(loader, glowTex, makeRealEarth) {
     new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.92, metalness: 0.04 })
   );
   moon.position.x = 3.25;
+  const landingBeacon = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, color: 0xfef08a, blending: THREE.AdditiveBlending
+  }));
+  landingBeacon.position.set(2.58, 0.20, 0.32);
+  landingBeacon.scale.set(0.45, 0.45, 1);
 
   const curve = new THREE.QuadraticBezierCurve3(
     new THREE.Vector3(-1.35, 0.45, 0),
