@@ -28,7 +28,8 @@ if(!flag('--stills')&&!partial&&!flag('--confirm-render')){
 }
 const first=Math.round(range[0]*FPS),last=Math.round(range[1]*FPS),total=last-first;
 await mkdir(output,{recursive:true});await mkdir(path.join(project,'delivery'),{recursive:true});
-const silent=path.join(output,'video-silent.part.mp4');
+const tag=partial?`${range[0]}-${range[1]}`:'full';
+const silent=path.join(output,`video-silent.${tag}.part.mp4`);
 const final=path.join(project,'delivery/from-beads-to-ai-part1-2560x1440.mp4');
 const target=partial?path.join(output,`smoke-${range[0]}-${range[1]}.mp4`):final;
 const web=await serve({port:0});let browser,encoder,done;
@@ -66,7 +67,7 @@ try{
     const mux=spawn(await ffmpegPath(),['-y','-hide_banner','-loglevel','warning','-i',silent,'-ss',String(range[0]),'-t',String(range[1]-range[0]),'-i',path.join(project,'audio/mix-part1.mp3'),
       '-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af','apad','-shortest',target],{stdio:['ignore','ignore','inherit']});
     const [code]=await once(mux,'exit');assert.equal(code,0,'mux failed');
-    await writeFile(path.join(output,partial?'frame-audit-smoke.json':'frame-audit.json'),JSON.stringify({frames:total,fps:FPS,width:W,height:H,errors,deterministicSeeking:true,trace},null,2));
+    await writeFile(path.join(output,partial?`frame-audit-smoke-${tag}.json`:'frame-audit.json'),JSON.stringify({frames:total,fps:FPS,width:W,height:H,errors,deterministicSeeking:true,trace},null,2));
     console.log('Saved',target);
   }
 }finally{if(encoder&&encoder.exitCode===null)encoder.kill();await done?.catch(()=>{});await browser?.close();await web.close();await rm(silent,{force:true})}
