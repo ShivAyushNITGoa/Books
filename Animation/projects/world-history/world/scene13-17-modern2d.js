@@ -87,4 +87,13 @@ export function drawScene17CleanEnergy(ctx, w, h, t) {
     ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(52, 211, 153, 0.7)'; ctx.fill();
   }
+
+  // Grid-scale battery storage bank with animated charge bars
+  for (let b = 0; b < 3; b++) {
+    const bx = w * 0.80 + b * 44, by = h * 0.67;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, by, 34, 46);
+    const lvl = 0.45 + 0.45 * Math.sin(t * 2 + b);
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(bx + 5, by + 40 - lvl * 32, 24, lvl * 32);
+  }
 }
