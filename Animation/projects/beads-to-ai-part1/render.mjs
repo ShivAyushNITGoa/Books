@@ -1,5 +1,5 @@
 /**
- * "From Beads to AI" - Part 1 (0:00-1:30), 2560x1440 @ 30 fps, with the voice-over muxed in.
+ * "From Beads to AI" - Part 1 (0:00-1:30), 2560x1440 @ 30 fps, with the sound mix (voice-over, music, effects) muxed in.
  *
  *   node projects/beads-to-ai-part1/render.mjs --stills              # half-scale review stills, one per shot (cheap)
  *   node projects/beads-to-ai-part1/render.mjs --range 10 12         # 2K smoke test, writes to output/ only
@@ -62,8 +62,8 @@ try{
     encoder.stdin.end();await done;assert.deepEqual(errors,[]);
     const probe=Math.min(last-1,first+Math.floor(total/2))/FPS;
     const a=await grab(probe);await grab(first/FPS);const b=await grab(probe);assert.equal(a.data,b.data,'frame differs after out-of-order seek');
-    // mux the voice-over (starts at 0 s of part 1)
-    const mux=spawn(await ffmpegPath(),['-y','-hide_banner','-loglevel','warning','-i',silent,'-ss',String(range[0]),'-t',String(range[1]-range[0]),'-i',path.join(project,'audio/vo-part1.mp3'),
+    // mux the sound mix (VO + music + effects, built by audio/make-mix.py)
+    const mux=spawn(await ffmpegPath(),['-y','-hide_banner','-loglevel','warning','-i',silent,'-ss',String(range[0]),'-t',String(range[1]-range[0]),'-i',path.join(project,'audio/mix-part1.mp3'),
       '-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af','apad','-shortest',target],{stdio:['ignore','ignore','inherit']});
     const [code]=await once(mux,'exit');assert.equal(code,0,'mux failed');
     await writeFile(path.join(output,partial?'frame-audit-smoke.json':'frame-audit.json'),JSON.stringify({frames:total,fps:FPS,width:W,height:H,errors,deterministicSeeking:true,trace},null,2));

@@ -17,5 +17,13 @@ Layout: `main.js` engine and HUD (subtitles, title and chapter cards), `shots.js
 `kit.js` shared props (gear solver, abacus), `sets/` worlds (workshop, tech, market, sea, seabed).
 Reuses `asset-library/` for the character rig, particles and camera keyframes. Story content stays in this project.
 
-Known gaps: no sound design or music yet (VO only); no depth of field or bloom (the vendored three build has no post-processing);
-characters use the cartoon rig with simple hand targets.
+Sound: `audio/make-mix.py` builds `audio/mix-part1.mp3` (VO, a procedural music bed, and effects synced to `shots.js`:
+transition whooshes, gear ticks, bead clicks on the add and subtract beats, globe pings, title boom), with music ducked under the voice.
+It is generated, not hand-composed, so treat it as a working temp mix.
+
+Known limits:
+- Sound design is procedural and basic; there is no composed music or recorded foley.
+- No depth of field or bloom, because the bundled three.js build has no post-processing.
+- Characters use the simple cartoon rig, so the abacus close-ups show the merchant's hand as a plain ball.
+- Two `asset-library` tests already failed on this branch before this project was added: `vegetation/population.test.mjs` and
+  `vehicles/bulbous-bow-hull.test.mjs`. Those modules were not touched here.
