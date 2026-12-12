@@ -9,6 +9,20 @@ export function drawScene07(ctx, w, h, t) {
   ctx.fillRect(0, 0, w, 12);
   ctx.fillRect(0, h - 12, w, 12);
 
+  // Classical Silk Road (Rome <-> India <-> Han China) + Teotihuacan/Maya Western Hemisphere beacon
+  ctx.save();
+  ctx.strokeStyle = 'rgba(239, 68, 68, 0.82)';
+  ctx.lineWidth = 2.6;
+  ctx.setLineDash([9, 5]);
+  ctx.lineDashOffset = -t * 30;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.51, h * 0.39);
+  ctx.lineTo(w * 0.60, h * 0.42);
+  ctx.lineTo(w * 0.69, h * 0.44);
+  ctx.lineTo(w * 0.78, h * 0.42);
+  ctx.stroke();
+  ctx.restore();
+
   ctx.font = '700 11px Inter, system-ui, sans-serif';
   SCENE_07_CALLOUTS.forEach((c, idx) => {
     const cx = w * c.x, cy = h * c.y;
