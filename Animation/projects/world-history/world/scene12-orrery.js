@@ -51,6 +51,13 @@ export function createScene12Orrery(loader, glowTex, makeRealEarth) {
       );
       sring.rotation.x = Math.PI * 0.4;
       body.add(sring);
+      // 4 Galilean moons orbiting the outer giant
+      for (let m = 0; m < 4; m++) {
+        const moon = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), new THREE.MeshBasicMaterial({ color: 0xe2e8f0 }));
+        const ang = (m / 4) * Math.PI * 2;
+        moon.position.set(Math.cos(ang) * (p.size * 2.5), 0.05, Math.sin(ang) * (p.size * 2.5));
+        body.add(moon);
+      }
     }
     piv.add(body);
     pivots.push(piv);
