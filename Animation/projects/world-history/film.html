@@ -290,6 +290,10 @@
     import { updateCinemaCamera } from './direction/camera.js';
     import { createScene01BigBang } from './world/scene01-bigbang.js';
     import { drawScene02Prehistoric } from './world/scene02-prehistoric.js';
+    import { drawScene04Agriculture } from './world/scene04-agriculture.js';
+    import { create3DWorldScene } from './world/scene10-16-20-globes.js';
+    import { drawScene13Industrial, drawScene17CleanEnergy } from './world/scene13-17-modern2d.js';
+    import { drawMapShotOverlay as drawModularMapOverlay } from './world/map-overlays.js';
 
     let STAGES_META = [];
     fetch('./direction/stages.json').then(r => r.json()).then(d => { STAGES_META = d; }).catch(() => {});
@@ -444,9 +448,11 @@
 
     let current3DType = '';
     let scene01Controller = null;
+    let scene3DController = null;
     function build3DScene(type) {
       current3DType = type;
       scene01Controller = null;
+      scene3DController = null;
       clear3D();
       camera3.position.set(0, 1.5, 9);
       camera3.lookAt(0, 0, 0);
@@ -454,93 +460,9 @@
       if (type === 'bigbang') {
         scene01Controller = createScene01BigBang();
         activeGroup.add(scene01Controller.group);
-      } else if (type === 'columbian' || type === 'connected' || type === 'finale') {
-        const earth = new THREE.Mesh(
-          new THREE.SphereGeometry(2.35, 64, 64),
-          new THREE.MeshStandardMaterial({
-            map: type === 'connected' ? earthNightTex : earthTex,
-            roughness: 0.5, metalness: 0.12
-          })
-        );
-        const atmo = new THREE.Mesh(
-          new THREE.SphereGeometry(2.52, 40, 40),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14 })
-        );
-        activeGroup.add(earth, atmo);
-        if (type === 'connected') {
-          for (let i = 0; i < 7; i++) {
-            const arc = new THREE.Mesh(
-              new THREE.TorusGeometry(2.75 + i * 0.14, 0.018, 8, 96),
-              new THREE.MeshBasicMaterial({ color: i % 2 ? 0xfbbf24 : 0x38bdf8, transparent: true, opacity: 0.72 })
-            );
-            arc.rotation.set(i * 0.7, i * 1.1, 0);
-            activeGroup.add(arc);
-          }
-        }
-      } else if (type === 'orrery') {
-        const sun = new THREE.Mesh(new THREE.SphereGeometry(0.95, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
-        activeGroup.add(sun);
-        const planets = [
-          { r: 2.0, size: 0.28, map: earthTex },
-          { r: 3.1, size: 0.22, col: 0xef4444 },
-          { r: 4.6, size: 0.46, col: 0xeab308, ring: true }
-        ];
-        planets.forEach((p, idx) => {
-          const orbit = new THREE.Mesh(
-            new THREE.TorusGeometry(p.r, 0.015, 8, 96),
-            new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.5 })
-          );
-          orbit.rotation.x = Math.PI / 2;
-          const pivot = new THREE.Group();
-          pivot.userData.speed = 0.7 / (idx + 1);
-          const mesh = new THREE.Mesh(
-            new THREE.SphereGeometry(p.size, 28, 28),
-            p.map ? new THREE.MeshStandardMaterial({ map: p.map }) : new THREE.MeshStandardMaterial({ color: p.col })
-          );
-          mesh.position.x = p.r;
-          pivot.add(mesh);
-          if (p.ring) {
-            const sring = new THREE.Mesh(new THREE.TorusGeometry(p.size * 1.75, 0.06, 8, 64), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
-            sring.rotation.x = Math.PI * 0.4;
-            mesh.add(sring);
-          }
-          activeGroup.add(orbit, pivot);
-        });
-      } else if (type === 'apollo') {
-        const earth = new THREE.Mesh(new THREE.SphereGeometry(1.75, 48, 48), new THREE.MeshStandardMaterial({ map: earthTex }));
-        earth.position.x = -3.0;
-        const moon = new THREE.Mesh(new THREE.SphereGeometry(0.75, 36, 36), new THREE.MeshStandardMaterial({ map: moonTex, roughness: 0.9 }));
-        moon.position.x = 3.2;
-        const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-1.2, 0.4, 0), new THREE.Vector3(0.2, 2.5, 0.5), new THREE.Vector3(2.45, 0.2, 0));
-        const pts = curve.getPoints(64);
-        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xfbbf24 }));
-        const ship = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.52, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-        ship.userData.curve = curve;
-        activeGroup.add(earth, moon, line, ship);
-      } else if (type === 'ai_space') {
-        const nodes = [];
-        for (let i = 0; i < 36; i++) {
-          const n = new THREE.Mesh(
-            new THREE.SphereGeometry(0.13, 16, 16),
-            new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xf59e0b : 0x38bdf8 })
-          );
-          n.position.set((Math.random() - 0.5) * 6.0, (Math.random() - 0.5) * 4.2, (Math.random() - 0.5) * 4.8);
-          nodes.push(n);
-          activeGroup.add(n);
-        }
-        const linePts = [];
-        for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            if (nodes[i].position.distanceTo(nodes[j].position) < 2.45) {
-              linePts.push(nodes[i].position, nodes[j].position);
-            }
-          }
-        }
-        const net = new THREE.LineSegments(
-          new THREE.BufferGeometry().setFromPoints(linePts),
-          new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42 })
-        );
-        activeGroup.add(net);
+      } else {
+        scene3DController = create3DWorldScene(type);
+        activeGroup.add(scene3DController.group);
       }
     }
 
@@ -857,29 +779,18 @@
 
         if (current3DType === 'bigbang' && scene01Controller) {
           scene01Controller.update(t, prog);
-        } else if (current3DType === 'orrery') {
-          activeGroup.children.forEach(c => { if (c.userData.speed) c.rotation.y = t * c.userData.speed; });
-        } else if (current3DType === 'apollo') {
-          activeGroup.children.forEach(c => {
-            if (c.userData.curve) {
-              const u = (t * 0.12) % 1;
-              const pos = c.userData.curve.getPoint(u);
-              c.position.copy(pos);
-            }
-          });
-        } else {
-          activeGroup.rotation.y = t * 0.22;
-          activeGroup.rotation.x = Math.sin(t * 0.3) * 0.12;
+        } else if (scene3DController) {
+          scene3DController.update(t, prog);
         }
         renderer.render(scene3, camera3);
       } else if (s.mode === '2D') {
-        if (s.visual === 'prehistoric') {
-          drawScene02Prehistoric(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
-        } else {
-          draw2DScene(s.visual, t);
-        }
+        if (s.visual === 'prehistoric') drawScene02Prehistoric(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
+        else if (s.visual === 'agriculture') drawScene04Agriculture(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
+        else if (s.visual === 'industrial') drawScene13Industrial(ctx2d, twoDCanvas.width, twoDCanvas.height, t);
+        else if (s.visual === 'cleanenergy') drawScene17CleanEnergy(ctx2d, twoDCanvas.width, twoDCanvas.height, t);
+        else draw2DScene(s.visual, t);
       } else if (s.mode === 'MAP') {
-        drawMapShotOverlay(s.id, t, prog);
+        drawModularMapOverlay(ctx2d, twoDCanvas.width, twoDCanvas.height, s.id, t);
         const startT = Math.max(0, s.mapT - 0.06);
         const liveT = startT + (s.mapT - startT) * prog;
         try {
