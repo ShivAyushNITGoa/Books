@@ -37,13 +37,18 @@ export function createScene18AiArtemis(glowTex) {
   artemisRing.rotation.x = Math.PI * 0.38;
   const beacon = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xfef08a, blending: THREE.AdditiveBlending }));
   beacon.scale.set(0.85, 0.85, 1);
-  root.add(artemisRing, beacon);
+  const corePulse = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.55, 2),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.65 })
+  );
+  root.add(artemisRing, beacon, corePulse);
 
   return {
     group: root,
     update: (t) => {
       root.rotation.y = t * 0.18;
       root.rotation.x = Math.sin(t * 0.28) * 0.14;
+      corePulse.scale.setScalar(0.9 + Math.sin(t * 3.5) * 0.18);
       beacon.position.set(Math.cos(t * 1.4) * 3.8, Math.sin(t * 1.4) * 1.4, Math.sin(t * 1.4) * 3.4);
     }
   };

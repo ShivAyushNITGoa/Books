@@ -9,6 +9,19 @@ export function drawScene19(ctx, w, h, t) {
   ctx.fillRect(0, 0, w, 12);
   ctx.fillRect(0, h - 12, w, 12);
 
+  // Global 2026 constellation network linking all 6 inhabited continents
+  const hubs = [[0.24,0.38],[0.34,0.68],[0.51,0.35],[0.55,0.58],[0.71,0.46],[0.86,0.72]];
+  ctx.save();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([6, 6]);
+  ctx.lineDashOffset = -t * 24;
+  for (let i = 0; i < hubs.length; i++) {
+    const [x1, y1] = hubs[i], [x2, y2] = hubs[(i + 1) % hubs.length];
+    ctx.beginPath(); ctx.moveTo(w * x1, h * y1); ctx.lineTo(w * x2, h * y2); ctx.stroke();
+  }
+  ctx.restore();
+
   ctx.font = '700 11px Inter, system-ui, sans-serif';
   SCENE_19_CALLOUTS.forEach((c, idx) => {
     const cx = w * c.x, cy = h * c.y;
