@@ -196,15 +196,15 @@ export function createScene01BigBang() {
   solarGroup.visible = false;
 
   const sunMat = makePlasmaShaderMaterial(0xfef08a, 0xf97316);
-  const yellowSun = new THREE.Mesh(new THREE.SphereGeometry(1.15, 48, 48), sunMat);
-  yellowSun.position.set(-3.4, 0.2, -1.4);
+  const yellowSun = new THREE.Mesh(new THREE.SphereGeometry(2.6, 56, 56), sunMat);
+  yellowSun.position.set(-3.8, 0.2, -1.2);
   const sunCorona = new THREE.Sprite(new THREE.SpriteMaterial({
     map: glowTex, color: 0xf59e0b, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.85
   }));
-  sunCorona.scale.set(5.6, 5.6, 1);
+  sunCorona.scale.set(11.0, 11.0, 1);
   sunCorona.position.copy(yellowSun.position);
 
-  const solarLight = new THREE.PointLight(0xfff7ed, 4.6, 65);
+  const solarLight = new THREE.PointLight(0xfff7ed, 5.2, 75);
   solarLight.position.copy(yellowSun.position);
 
   // Keplerian protoplanetary disk (inner particles orbit faster than outer particles)
@@ -213,7 +213,7 @@ export function createScene01BigBang() {
   const diskR = new Float32Array(diskCount);
   const diskAng = new Float32Array(diskCount);
   for (let i = 0; i < diskCount; i++) {
-    const r = 1.65 + Math.random() * 5.2;
+    const r = 3.1 + Math.random() * 5.8;
     const a = Math.random() * Math.PI * 2;
     diskR[i] = r; diskAng[i] = a;
     diskPos[i * 3] = Math.cos(a) * r;
@@ -234,7 +234,7 @@ export function createScene01BigBang() {
   const rockGeo = new THREE.DodecahedronGeometry(0.055, 0);
   const rockMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.92, metalness: 0.15 });
   for (let i = 0; i < 120; i++) {
-    const r = 1.9 + Math.random() * 4.5, a = Math.random() * Math.PI * 2;
+    const r = 3.3 + Math.random() * 5.0, a = Math.random() * Math.PI * 2;
     const rock = new THREE.Mesh(rockGeo, rockMat);
     rock.position.set(Math.cos(a) * r, (Math.random() - 0.5) * 0.22, Math.sin(a) * r);
     const s = 0.5 + Math.random() * 1.3;
@@ -242,20 +242,20 @@ export function createScene01BigBang() {
     asteroidGroup.add(rock);
   }
 
-  // Earth: Molten Hadean Proto-Earth cooling smoothly into Real 8K NASA Blue Marble
+  // Earth: Molten Hadean Proto-Earth cooling smoothly into Real 8K NASA Blue Marble (properly scaled smaller than the Sun)
   const earthPivot = new THREE.Group();
-  earthPivot.position.set(1.65, -0.05, 1.1);
+  earthPivot.position.set(2.4, -0.1, 0.6);
   const earthSurfaceTex = loader.load('./assets/earth/surface-8k.jpg');
   const earthReliefTex = loader.load('./assets/earth/relief-8k.jpg');
   const earthCloudsTex = loader.load('./assets/earth/clouds-4k.png');
   const earthMaskTex = loader.load('./assets/earth/land-mask.png');
 
   const earthMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(1.6, 72, 72),
+    new THREE.SphereGeometry(0.95, 72, 72),
     new THREE.MeshPhongMaterial({
       map: earthSurfaceTex,
       bumpMap: earthReliefTex,
-      bumpScale: 0.06,
+      bumpScale: 0.05,
       specularMap: earthMaskTex,
       specular: new THREE.Color(0x38bdf8),
       shininess: 22
@@ -265,20 +265,20 @@ export function createScene01BigBang() {
 
   // Molten Hadean lava overlay shell that cools & fades away (0.72 -> 0.85)
   const moltenMat = makePlasmaShaderMaterial(0xf97316, 0x7c2d12);
-  const moltenShell = new THREE.Mesh(new THREE.SphereGeometry(1.615, 48, 48), moltenMat);
+  const moltenShell = new THREE.Mesh(new THREE.SphereGeometry(0.96, 48, 48), moltenMat);
 
   const cloudsMat = new THREE.MeshStandardMaterial({
     map: earthCloudsTex, transparent: true, opacity: 0.0, depthWrite: false
   });
-  const cloudsMesh = new THREE.Mesh(new THREE.SphereGeometry(1.63, 56, 56), cloudsMat);
-  const atmoMesh = new THREE.Mesh(new THREE.SphereGeometry(1.74, 48, 48), makeAtmosphereMaterial());
+  const cloudsMesh = new THREE.Mesh(new THREE.SphereGeometry(0.972, 56, 56), cloudsMat);
+  const atmoMesh = new THREE.Mesh(new THREE.SphereGeometry(1.04, 48, 48), makeAtmosphereMaterial());
 
   const moonPivot = new THREE.Group();
   const moonMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(0.36, 36, 36),
+    new THREE.SphereGeometry(0.24, 36, 36),
     new THREE.MeshStandardMaterial({ map: makeMoonTexture(), roughness: 0.92, metalness: 0.02 })
   );
-  moonMesh.position.set(2.65, 0.28, 0);
+  moonMesh.position.set(1.65, 0.2, 0);
   moonPivot.add(moonMesh);
 
   earthPivot.add(earthMesh, moltenShell, cloudsMesh, atmoMesh, moonPivot);
