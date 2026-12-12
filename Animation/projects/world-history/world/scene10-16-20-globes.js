@@ -61,17 +61,25 @@ export function create3DWorldScene(type) {
   if (type === 'columbian' || type === 'connected' || type === 'finale') {
     const earth = makeRealEarth(loader, 2.3);
     root.add(earth);
+    const satellites = [];
     if (type === 'columbian' || type === 'connected') {
       const count = type === 'connected' ? 10 : 5;
       for (let i = 0; i < count; i++) {
+        const r = 2.58 + i * 0.09;
         const arc = new THREE.Mesh(
-          new THREE.TorusGeometry(2.58 + i * 0.09, 0.016, 8, 96),
+          new THREE.TorusGeometry(r, 0.016, 8, 96),
           new THREE.MeshBasicMaterial({
             color: type === 'columbian' ? 0xf59e0b : (i % 2 ? 0x38bdf8 : 0xfbbf24),
             transparent: true, opacity: 0.72
           })
         );
         arc.rotation.set(i * 0.65, i * 1.05, 0);
+        const beacon = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: glowTex, color: type === 'columbian' ? 0xfef08a : 0x38bdf8, blending: THREE.AdditiveBlending
+        }));
+        beacon.scale.set(0.32, 0.32, 1);
+        arc.add(beacon);
+        satellites.push({ beacon, r, speed: 0.8 + i * 0.18 });
         root.add(arc);
       }
     }
@@ -80,6 +88,9 @@ export function create3DWorldScene(type) {
       update: (t) => {
         root.rotation.y = t * 0.16;
         if (earth.userData.clouds) earth.userData.clouds.rotation.y = t * 0.06;
+        satellites.forEach(s => {
+          s.beacon.position.set(Math.cos(t * s.speed) * s.r, Math.sin(t * s.speed) * s.r, 0);
+        });
       }
     };
   }
