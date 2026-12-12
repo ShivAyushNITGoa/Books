@@ -294,7 +294,10 @@
     import { drawScene04Agriculture } from './world/scene04-agriculture.js';
     import { create3DWorldScene } from './world/scene10-16-20-globes.js';
     import { drawScene13Industrial, drawScene17CleanEnergy } from './world/scene13-17-modern2d.js';
-    import { drawMapShotOverlay as drawModularMapOverlay } from './world/map-overlays.js';
+    import {
+      drawScene03, drawScene05, drawScene06, drawScene07,
+      drawScene08, drawScene09, drawScene11, drawScene14, drawScene19
+    } from './world/index.js';
     import { drawSceneAtmosphere } from './world/atmosphere.js';
     import { SCENE_ERAS } from './ui/overlay.js';
     import { ProceduralSFX } from './audio/sfx.js';
@@ -807,7 +810,8 @@
         else draw2DScene(s.visual, t);
         drawSceneAtmosphere(ctx2d, twoDCanvas.width, twoDCanvas.height, s.id, t);
       } else if (s.mode === 'MAP') {
-        drawModularMapOverlay(ctx2d, twoDCanvas.width, twoDCanvas.height, s.id, t);
+        const mapDrawers = { 3: drawScene03, 5: drawScene05, 6: drawScene06, 7: drawScene07, 8: drawScene08, 9: drawScene09, 11: drawScene11, 14: drawScene14, 19: drawScene19 };
+        if (mapDrawers[s.id]) mapDrawers[s.id](ctx2d, twoDCanvas.width, twoDCanvas.height, t);
         drawSceneAtmosphere(ctx2d, twoDCanvas.width, twoDCanvas.height, s.id, t);
         const startT = Math.max(0, s.mapT - 0.06);
         const liveT = startT + (s.mapT - startT) * prog;
