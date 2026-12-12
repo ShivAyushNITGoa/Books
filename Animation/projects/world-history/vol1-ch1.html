@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volume 1 · Chapter 1 — Before Anything (Continuous 3D Documentary)</title>
+  <style>
+    :root { --bg:#020617; --panel:rgba(8,16,30,0.88); --border:rgba(148,163,184,0.25); --gold:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:Inter,system-ui,sans-serif; overflow:hidden; height:100vh; width:100vw; }
+    #stage { position:relative; width:100vw; height:100vh; overflow:hidden; background:#020617; }
+    #mapFrame, #threeCanvas, #twoDCanvas { position:absolute; inset:0; width:100%; height:100%; border:none; transition:opacity 0.55s ease; }
+    #mapFrame { z-index:1; opacity:0; pointer-events:none; }
+    #threeCanvas { z-index:2; opacity:0; pointer-events:none; }
+    #twoDCanvas { z-index:3; opacity:0; pointer-events:none; }
+    .vis { opacity:1 !important; }
+    #fade { position:absolute; inset:0; z-index:15; pointer-events:none; background:#020617; opacity:0; }
+    .top-hud { position:absolute; top:16px; left:20px; right:20px; z-index:20; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
+    .box { pointer-events:auto; background:var(--panel); border:1px solid var(--border); backdrop-filter:blur(10px); padding:10px 16px; border-radius:10px; }
+    .era { font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase; }
+    .ttl { font-size:16px; font-weight:700; margin-top:2px; }
+    .nav { pointer-events:auto; display:flex; gap:8px; }
+    .btn { background:var(--panel); border:1px solid var(--border); color:var(--text); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; cursor:pointer; }
+    .btn.primary { background:var(--gold); color:#0b1120; border-color:var(--gold); }
+    .sub-wrap { position:absolute; left:50%; bottom:88px; transform:translateX(-50%); z-index:20; max-width:840px; width:calc(100% - 48px); text-align:center; pointer-events:none; }
+    .sub { display:inline-block; background:rgba(2,6,23,0.84); border:1px solid rgba(255,255,255,0.14); padding:10px 18px; border-radius:10px; font-size:16px; line-height:1.45; }
+    .bar { position:absolute; left:20px; right:20px; bottom:16px; z-index:20; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 16px; display:flex; align-items:center; gap:12px; }
+    .dots { flex:1; display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
+    .dot { height:8px; border-radius:999px; background:rgba(148,163,184,0.28); cursor:pointer; }
+    .dot.done { background:rgba(56,189,248,0.7); }
+    .dot.active { background:var(--gold); box-shadow:0 0 8px rgba(245,158,11,0.8); }
+    .time { font-size:12px; color:var(--muted); min-width:78px; text-align:right; font-variant-numeric:tabular-nums; }
+    #overlay { position:absolute; inset:0; z-index:30; background:radial-gradient(circle, rgba(15,23,42,0.82), rgba(2,6,23,0.96)); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:24px; }
+    #overlay h1 { font-size:clamp(26px,4vw,46px); font-weight:800; background:linear-gradient(90deg,#f8fafc,#fbbf24,#38bdf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    #overlay p { max-width:620px; color:#cbd5e1; font-size:16px; line-height:1.5; }
+    #startBtn { padding:14px 32px; font-size:16px; font-weight:700; border-radius:999px; border:none; background:var(--gold); color:#0b1120; cursor:pointer; box-shadow:0 0 28px rgba(245,158,11,0.45); }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <iframe id="mapFrame" src="./index.html?render=1"></iframe>
+    <canvas id="threeCanvas"></canvas>
+    <canvas id="twoDCanvas"></canvas>
+    <div id="fade"></div>
+
+    <div class="top-hud">
+      <div class="box">
+        <div class="era" id="eraEl">VOL 1 · PART 01 / 10 · 2026 CE</div>
+        <div class="ttl" id="titleEl">Opening: The Modern World</div>
+      </div>
+      <div class="nav">
+        <a class="btn" href="./film.html">🎬 20-Scene Overview</a>
+        <a class="btn" href="./index.html">🗺 50m Atlas</a>
+      </div>
+    </div>
+
+    <div class="sub-wrap"><div class="sub" id="subEl">Press Play to start Volume 1 — Chapter 1: Before Anything.</div></div>
+
+    <div class="bar">
+      <button class="btn" id="prevBtn">⏮</button>
+      <button class="btn primary" id="playBtn">▶ Play</button>
+      <button class="btn" id="nextBtn">⏭</button>
+      <div class="dots" id="dots"></div>
+      <div class="time" id="timeEl">0:00 / 0:00</div>
+    </div>
+
+    <div id="overlay">
+      <h1>Volume 1 · Chapter 1: Before Anything</h1>
+      <p>Continuous 10-part 3D WebGL + Live 50m Map documentary synced to <strong>audio/vol-01/part-01.mp3 – part-10.mp3</strong> (Modern 2026 Earth → The Great Rewind → Big Bang → Supernovae → Yellow Sun & Proto-Earth → Theia & Moon → First Oceans → Cyanobacteria & Snowball Earth).</p>
+      <button id="startBtn">▶ Play Volume 1 · Chapter 1</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from './vendor/three.module.js';
+    import { createScene01BigBang } from './world/scene01-bigbang.js';
+    import { create3DWorldScene } from './world/scene10-16-20-globes.js';
+    import { drawScene02Prehistoric } from './world/scene02-prehistoric.js';
+
+    const PARTS = [
+      { id:1, era:'2026 CE · OPENING', title:'The Modern World (8 Billion Humans)', mode:'3D', kind:'connected',
+        sub:'Today, there are more than eight billion humans living on this rock — with nearly two hundred countries, satellites, and smartphones.' },
+      { id:2, era:'99.99% OF EARTH HISTORY', title:'Before Borders, Kings, or Wi-Fi', mode:'3D', kind:'finale',
+        sub:'For 99.99% of Earth\'s history, none of this existed. How did slightly anxious primates go from banging rocks to footprints on the Moon?' },
+      { id:3, era:'2026 CE → 13.8 Ga', title:'The Great Rewind', mode:'MAP_REWIND',
+        sub:'Let\'s hit rewind. Watch the borders disappear, empires dissolve, and continents slide back together — all the way to Chapter One: Before Anything.' },
+      { id:4, era:'13.8 BILLION YEARS AGO', title:'The Big Bang & Metric Expansion', mode:'3D', kind:'bigbang', bbStart:0.0, bbEnd:0.46,
+        sub:'About 13.8 billion years ago, everything was packed into an unimaginably hot, dense spark — and then space itself began to expand.' },
+      { id:5, era:'13.6 — 5.0 BILLION YEARS AGO', title:'Cosmic Dawn & Supernova Stardust', mode:'3D', kind:'bigbang', bbStart:0.46, bbEnd:0.72,
+        sub:'Gravity ignited the first blazing stars. Inside their cores they forged carbon, oxygen, and iron, scattering stardust in colossal supernovae.' },
+      { id:6, era:'4.6 BILLION YEARS AGO', title:'The Yellow Sun & Proto-Earth', mode:'3D', kind:'bigbang', bbStart:0.72, bbEnd:0.90,
+        sub:'A swirling cloud of supernova stardust collapsed to ignite our Yellow Sun, while rocky planetesimals coalesced into fiery young Earth.' },
+      { id:7, era:'4.5 BILLION YEARS AGO', title:'Theia Impact & Birth of the Moon', mode:'3D', kind:'apollo',
+        sub:'A Mars-sized proto-planet called Theia slammed into young Earth, blasting molten rock into orbit that clumped together into our Moon.' },
+      { id:8, era:'4.2 — 4.0 BILLION YEARS AGO', title:'Millions of Years of Rain & First Oceans', mode:'3D', kind:'bigbang', bbStart:0.86, bbEnd:1.0,
+        sub:'Earth\'s crust cooled and rain fell for millions of years, filling the basins to form our first global oceans above hydrothermal vents.' },
+      { id:9, era:'3.8 — 2.4 BILLION YEARS AGO', title:'Origin of Life & Cyanobacteria', mode:'2D', pStart:0.0, pEnd:0.26,
+        sub:'Around 3.8 billion years ago, the first microscopic cells flickered to life. Later, cyanobacteria invented photosynthesis and released oxygen.' },
+      { id:10, era:'2.4 — 0.6 BILLION YEARS AGO', title:'Snowball Earth & Complex Eukaryotes', mode:'2D', pStart:0.18, pEnd:0.45,
+        sub:'Oxygen rusted the oceans, turned the sky blue, and triggered Snowball Earth — until the thaw gave rise to complex eukaryotic cells.' }
+    ];
+
+    const mapFrame = document.getElementById('mapFrame');
+    const threeCanvas = document.getElementById('threeCanvas');
+    const twoDCanvas = document.getElementById('twoDCanvas');
+    const ctx2d = twoDCanvas.getContext('2d');
+    const fadeEl = document.getElementById('fade');
+    const eraEl = document.getElementById('eraEl');
+    const titleEl = document.getElementById('titleEl');
+    const subEl = document.getElementById('subEl');
+    const timeEl = document.getElementById('timeEl');
+    const playBtn = document.getElementById('playBtn');
+    const dotsEl = document.getElementById('dots');
+
+    let idx = 0, playing = false;
+    const audio = new Audio(), preAudio = new Audio();
+    preAudio.preload = 'auto';
+
+    PARTS.forEach((p, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot'; d.title = `${i+1}. ${p.title}`;
+      d.onclick = () => loadPart(i, true);
+      dotsEl.appendChild(d);
+    });
+
+    const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene3 = new THREE.Scene();
+    const camera3 = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera3.position.set(0, 1.4, 9.2);
+    scene3.add(new THREE.AmbientLight(0x64748b, 1.1));
+    const dirLight = new THREE.PointLight(0xfff4d6, 3.2, 100);
+    dirLight.position.set(10, 6, 10);
+    scene3.add(dirLight);
+
+    const activeGrp = new THREE.Group();
+    scene3.add(activeGrp);
+    let ctrl3D = null;
+
+    function loadPart(i, autoplay = false) {
+      idx = Math.max(0, Math.min(PARTS.length - 1, i));
+      const p = PARTS[idx];
+      eraEl.textContent = `VOL 1 · PART ${String(p.id).padStart(2,'0')} / 10 · ${p.era}`;
+      titleEl.textContent = p.title;
+      subEl.textContent = p.sub;
+      Array.from(dotsEl.children).forEach((el, k) => {
+        el.className = 'dot' + (k < idx ? ' done' : k === idx ? ' active' : '');
+      });
+      mapFrame.classList.toggle('vis', p.mode === 'MAP_REWIND');
+      threeCanvas.classList.toggle('vis', p.mode === '3D');
+      twoDCanvas.classList.toggle('vis', p.mode === '2D');
+
+      while (activeGrp.children.length) activeGrp.remove(activeGrp.children[0]);
+      ctrl3D = null;
+      if (p.mode === '3D') {
+        ctrl3D = p.kind === 'bigbang' ? createScene01BigBang() : create3DWorldScene(p.kind);
+        activeGrp.add(ctrl3D.group);
+      }
+
+      audio.src = `./audio/vol-01/part-${String(p.id).padStart(2,'0')}.mp3`;
+      if (idx + 1 < PARTS.length) preAudio.src = `./audio/vol-01/part-${String(PARTS[idx+1].id).padStart(2,'0')}.mp3`;
+      if (autoplay) { playing = true; playBtn.textContent = '⏸ Pause'; audio.play().catch(() => {}); }
+    }
+
+    audio.addEventListener('ended', () => {
+      if (playing && idx < PARTS.length - 1) loadPart(idx + 1, true);
+      else { playing = false; playBtn.textContent = '▶ Replay'; }
+    });
+
+    const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00';
+    document.getElementById('startBtn').onclick = () => { document.getElementById('overlay').style.display = 'none'; loadPart(0, true); };
+    playBtn.onclick = () => { playing = !playing; if (playing) { audio.play().catch(()=>{}); playBtn.textContent='⏸ Pause'; } else { audio.pause(); playBtn.textContent='▶ Play'; } };
+    document.getElementById('prevBtn').onclick = () => loadPart(idx - 1, playing);
+    document.getElementById('nextBtn').onclick = () => loadPart(idx + 1, playing);
+
+    function resize() {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      camera3.aspect = window.innerWidth / window.innerHeight;
+      camera3.updateProjectionMatrix();
+      twoDCanvas.width = window.innerWidth; twoDCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize(); loadPart(0, false);
+
+    const clock = new THREE.Clock();
+    function loop() {
+      requestAnimationFrame(loop);
+      const t = clock.getElapsedTime() * 1.4;
+      const p = PARTS[idx];
+      const prog = (audio.duration && isFinite(audio.duration)) ? (audio.currentTime / audio.duration) : 0;
+      timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+
+      const fi = idx === 0 ? 0 : Math.max(0, 1 - prog / 0.03);
+      const fo = idx === PARTS.length - 1 ? 0 : Math.max(0, (prog - 0.97) / 0.03);
+      fadeEl.style.opacity = Math.min(0.9, Math.max(fi, fo)).toFixed(3);
+
+      if (p.mode === '3D' && ctrl3D) {
+        const subProg = p.kind === 'bigbang' ? (p.bbStart + (p.bbEnd - p.bbStart) * prog) : prog;
+        ctrl3D.update(t, subProg);
+        camera3.position.z = 9.2 - Math.sin(prog * Math.PI * 2) * 1.2;
+        camera3.lookAt(0, 0, 0);
+        renderer.render(scene3, camera3);
+      } else if (p.mode === 'MAP_REWIND') {
+        try {
+          if (mapFrame.contentWindow && typeof mapFrame.contentWindow.setTimeline === 'function') {
+            mapFrame.contentWindow.setTimeline(Math.max(0, 1.0 - prog), t);
+          }
+        } catch (e) {}
+      } else if (p.mode === '2D') {
+        drawScene02Prehistoric(ctx2d, twoDCanvas.width, twoDCanvas.height, t, p.pStart + (p.pEnd - p.pStart) * prog);
+      }
+    }
+    loop();
+  </script>
+</body>
+</html>
