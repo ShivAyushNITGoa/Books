@@ -170,7 +170,12 @@ export function drawScene02Prehistoric(ctx, w, h, t, progress) {
     ctx.lineTo(w, h * 0.55);
     ctx.lineTo(w, h); ctx.lineTo(0, h);
     ctx.fill();
-    // Volcano ash puffs
+    // Volcano lava glow + ash puffs
+    const ventGlow = ctx.createRadialGradient(w * 0.555, h * 0.44, 2, w * 0.555, h * 0.44, 34);
+    ventGlow.addColorStop(0, 'rgba(251, 146, 60, 0.85)');
+    ventGlow.addColorStop(1, 'transparent');
+    ctx.fillStyle = ventGlow;
+    ctx.beginPath(); ctx.arc(w * 0.555, h * 0.44, 34, 0, Math.PI * 2); ctx.fill();
     for (let v = 0; v < 5; v++) {
       const vy = h * 0.43 - ((t * 22 + v * 28) % 110);
       ctx.beginPath(); ctx.arc(w * 0.555 + (h * 0.43 - vy) * 0.3, vy, 12 + v * 5, 0, Math.PI * 2);
@@ -241,6 +246,18 @@ export function drawScene02Prehistoric(ctx, w, h, t, progress) {
         ctx.strokeStyle = `rgba(254, 240, 138, ${Math.max(0, 1 - (impProg - 0.62) * 2.5)})`;
         ctx.lineWidth = 14; ctx.stroke();
       }
+    }
+
+    // Dawn of tiny mammals emerging on the mossy ridge (0.90–1.00)
+    if (dawnPhase > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = dawnPhase;
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath(); ctx.ellipse(w * 0.52, h * 0.77, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(w * 0.535, h * 0.755, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(w * 0.505, h * 0.77); ctx.quadraticCurveTo(w * 0.48, h * 0.75, w * 0.47, h * 0.78); ctx.stroke();
+      ctx.restore();
     }
     ctx.restore();
   }
