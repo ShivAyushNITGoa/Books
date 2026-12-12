@@ -1,9 +1,22 @@
 // Dedicated bespoke 3D & 2D scenes for Volume 1 · Chapter 1 (Before Anything)
 // Synced beat-by-beat to audio/vol-01/part-01.mp3 .. part-10.mp3
 import * as THREE from '../vendor/three.module.js';
-import { createAtmosphereMesh } from './atmosphere.js';
 
 const texLoader = new THREE.TextureLoader();
+
+function createAtmosphereMesh(radius, colorHex, intensity = 1.2) {
+  return new THREE.Mesh(
+    new THREE.SphereGeometry(radius * 1.07, 48, 48),
+    new THREE.MeshBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: Math.min(0.28, 0.16 * intensity),
+      blending: THREE.AdditiveBlending,
+      side: THREE.BackSide,
+      depthWrite: false
+    })
+  );
+}
 
 export function createTheiaCollision3D() {
   const group = new THREE.Group();
