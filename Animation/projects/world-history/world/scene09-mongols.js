@@ -9,6 +9,24 @@ export function drawScene09(ctx, w, h, t) {
   ctx.fillRect(0, 0, w, 12);
   ctx.fillRect(0, h - 12, w, 12);
 
+  // Sweeping Mongol Yam postal relay & expansion arcs radiating from Karakorum
+  const vectors = [
+    [[0.74, 0.35], [0.62, 0.37], [0.54, 0.34]],
+    [[0.74, 0.35], [0.64, 0.43], [0.58, 0.44]],
+    [[0.74, 0.35], [0.79, 0.41], [0.81, 0.46]]
+  ];
+  ctx.save();
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
+  ctx.lineWidth = 2.6;
+  ctx.setLineDash([10, 6]);
+  ctx.lineDashOffset = -t * 34;
+  vectors.forEach(pts => {
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(w * x, h * y) : ctx.lineTo(w * x, h * y)));
+    ctx.stroke();
+  });
+  ctx.restore();
+
   ctx.font = '700 11px Inter, system-ui, sans-serif';
   SCENE_09_CALLOUTS.forEach((c, idx) => {
     const cx = w * c.x, cy = h * c.y;
