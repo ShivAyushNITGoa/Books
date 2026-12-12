@@ -294,6 +294,7 @@
     import { create3DWorldScene } from './world/scene10-16-20-globes.js';
     import { drawScene13Industrial, drawScene17CleanEnergy } from './world/scene13-17-modern2d.js';
     import { drawMapShotOverlay as drawModularMapOverlay } from './world/map-overlays.js';
+    import { drawSceneAtmosphere } from './world/atmosphere.js';
     import { SCENE_ERAS } from './ui/overlay.js';
 
     let STAGES_META = [];
@@ -791,8 +792,10 @@
         else if (s.visual === 'industrial') drawScene13Industrial(ctx2d, twoDCanvas.width, twoDCanvas.height, t);
         else if (s.visual === 'cleanenergy') drawScene17CleanEnergy(ctx2d, twoDCanvas.width, twoDCanvas.height, t);
         else draw2DScene(s.visual, t);
+        drawSceneAtmosphere(ctx2d, twoDCanvas.width, twoDCanvas.height, s.id, t);
       } else if (s.mode === 'MAP') {
         drawModularMapOverlay(ctx2d, twoDCanvas.width, twoDCanvas.height, s.id, t);
+        drawSceneAtmosphere(ctx2d, twoDCanvas.width, twoDCanvas.height, s.id, t);
         const startT = Math.max(0, s.mapT - 0.06);
         const liveT = startT + (s.mapT - startT) * prog;
         try {
