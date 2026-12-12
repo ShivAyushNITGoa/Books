@@ -207,6 +207,20 @@ export function createScene01BigBang() {
   const solarLight = new THREE.PointLight(0xfff7ed, 5.2, 75);
   solarLight.position.copy(yellowSun.position);
 
+  // Subtle solar prominence flare rings & Earth orbital path line
+  const flareRing = new THREE.Mesh(
+    new THREE.TorusGeometry(2.78, 0.045, 12, 96),
+    new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.45 })
+  );
+  flareRing.position.copy(yellowSun.position);
+  flareRing.rotation.set(0.8, 0.4, 0);
+  const earthOrbitRing = new THREE.Mesh(
+    new THREE.TorusGeometry(6.4, 0.014, 8, 128),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28 })
+  );
+  earthOrbitRing.position.copy(yellowSun.position);
+  earthOrbitRing.rotation.x = Math.PI / 2;
+
   // Keplerian protoplanetary disk (inner particles orbit faster than outer particles)
   const diskCount = 3000;
   const diskPos = new Float32Array(diskCount * 3);
@@ -282,7 +296,7 @@ export function createScene01BigBang() {
   moonPivot.add(moonMesh);
 
   earthPivot.add(earthMesh, moltenShell, cloudsMesh, atmoMesh, moonPivot);
-  solarGroup.add(yellowSun, sunCorona, solarLight, diskMesh, asteroidGroup, earthPivot);
+  solarGroup.add(yellowSun, sunCorona, flareRing, earthOrbitRing, solarLight, diskMesh, asteroidGroup, earthPivot);
   root.add(solarGroup);
 
   function update(t, progress) {
@@ -349,6 +363,8 @@ export function createScene01BigBang() {
     }
     dAttr.needsUpdate = true;
     asteroidGroup.rotation.y = t * 0.16;
+    flareRing.rotation.z = t * 0.35;
+    flareRing.material.opacity = 0.32 + Math.sin(t * 3.2) * 0.14;
 
     // Earth cools from molten Hadean (0.72) to blue-ocean 8K NASA Earth + clouds (0.85+)
     const cool = smoothstep(0.75, 0.87, progress);
