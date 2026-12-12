@@ -9,6 +9,20 @@ export function drawScene06(ctx, w, h, t) {
   ctx.fillRect(0, 0, w, 12);
   ctx.fillRect(0, h - 12, w, 12);
 
+  // Persian Royal Road (Sardis -> Susa -> Persepolis) & Axial Age philosophical arc
+  ctx.save();
+  ctx.strokeStyle = 'rgba(234, 179, 8, 0.85)';
+  ctx.lineWidth = 2.6;
+  ctx.setLineDash([10, 6]);
+  ctx.lineDashOffset = -t * 26;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.54, h * 0.41);
+  ctx.lineTo(w * 0.60, h * 0.44);
+  ctx.lineTo(w * 0.69, h * 0.48);
+  ctx.lineTo(w * 0.78, h * 0.42);
+  ctx.stroke();
+  ctx.restore();
+
   ctx.font = '700 11px Inter, system-ui, sans-serif';
   SCENE_06_CALLOUTS.forEach((c, idx) => {
     const cx = w * c.x, cy = h * c.y;
