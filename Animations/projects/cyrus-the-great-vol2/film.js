@@ -10,7 +10,7 @@ import { WORLD_META, withLook } from './sets.js';
 
 const F = (fr) => fr / FPS;
 // indoor ceiling clamps so cranes never punch through the roof
-const CEIL = { T: 3.6, P: 9, M: 5.4, L: 5.0, B: 7.0, E: 4.6, G: 9, S: 9, X: 4.6 };
+const CEIL = { T: 3.6, P: 9, M: 5.4, L: 5.0, B: 7.0, E: 4.6, G: 9, S: 9, X: 4.6, A: 6.4, C: 11 };
 
 // ------------------------------------------------------- stages on demand
 const need = new Set(SB.map((s) => s.storyObjects[0]));
@@ -187,20 +187,22 @@ const WORLD_CAM = {
   G: { pitch: -0.12, thirds: -0.30, drop: 0 },
   S: { pitch: 0.08, thirds: 0.30, drop: -0.08 },
   X: { pitch: -0.15, thirds: -0.10, drop: 0.10 },
+  A: { pitch: -0.05, thirds: 0.12, drop: 0 },
+  C: { pitch: 0.04, thirds: -0.12, drop: -0.05 },
 };
 
 // ------------------------------------------------------- burned captions
-// 2-3 word chunks, sentence-aware; the chunk containing t is shown with the
+// 4-5 word chunks, sentence-aware; the chunk containing t is shown with the
 // spoken word highlighted (winglets design, re-derived for 2560x1440).
 function chunkWords(words) {
   const out = [];
   let i = 0;
   while (i < words.length) {
-    let n = Math.min(3, words.length - i);
-    for (let j = 1; j <= n; j++) {
+    let n = Math.min(5, words.length - i);
+    for (let j = 4; j <= n; j++) {
       if (/[.!?]["']?$/.test(words[i + j - 1].w)) { n = j; break; }
     }
-    if (words.length - i - n === 1) n -= 1;
+    if (words.length - i - n > 0 && words.length - i - n < 3) n = words.length - i;
     if (n < 1) n = 1;
     out.push(words.slice(i, i + n));
     i += n;

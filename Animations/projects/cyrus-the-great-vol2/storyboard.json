@@ -146,66 +146,66 @@
   "shot": "vol2-s011",
   "startFrame": 1717,
   "endFrame": 1878,
-  "action": "Temple lamp burns low",
-  "camera": "orbit",
+  "action": "The cylinder rests under glass",
+  "camera": "macro-push",
   "storyObjects": [
-   "T"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Temple stone floor y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s012",
   "startFrame": 1878,
   "endFrame": 2007,
-  "action": "Clay cylinder turns on the table",
-  "camera": "dolly-in",
+  "action": "Museum spotlights find the clay",
+  "camera": "push-in",
   "storyObjects": [
-   "T"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Temple stone floor y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s013",
   "startFrame": 2007,
   "endFrame": 2124,
-  "action": "Cuneiform lines catch the lamp light",
-  "camera": "orbit",
+  "action": "Persepolis columns stand ruined",
+  "camera": "macro-push",
   "storyObjects": [
-   "T"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Temple stone floor y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s014",
   "startFrame": 2124,
   "endFrame": 2303,
-  "action": "Scribe presses the stylus",
-  "camera": "dolly-in",
+  "action": "Book pages turn to Cyrus",
+  "camera": "push-in",
   "storyObjects": [
-   "T"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Temple stone floor y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s015",
   "startFrame": 2303,
   "endFrame": 2437,
-  "action": "Temple lamp burns low",
-  "camera": "orbit",
+  "action": "The cylinder rests under glass",
+  "camera": "macro-push",
   "storyObjects": [
-   "T"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Temple stone floor y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s016",
@@ -237,53 +237,53 @@
   "shot": "vol2-s018",
   "startFrame": 2762,
   "endFrame": 2952,
-  "action": "Aramaic tablets stack up",
-  "camera": "pan-y",
+  "action": "Scribe presses the stylus",
+  "camera": "orbit",
   "storyObjects": [
-   "E"
+   "T"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Road dust y=0"
+  "ground": "Temple stone floor y=0"
  },
  {
   "shot": "vol2-s019",
   "startFrame": 2952,
   "endFrame": 3091,
-  "action": "Relay horses change hands",
-  "camera": "dolly-in",
+  "action": "Temple lamp burns low",
+  "camera": "pan-x",
   "storyObjects": [
-   "E"
+   "T"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Road dust y=0"
+  "ground": "Temple stone floor y=0"
  },
  {
   "shot": "vol2-s020",
   "startFrame": 3091,
   "endFrame": 3263,
-  "action": "Royal Road couriers ride on",
-  "camera": "pan-y",
+  "action": "Clay cylinder turns on the table",
+  "camera": "orbit",
   "storyObjects": [
-   "E"
+   "T"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Road dust y=0"
+  "ground": "Temple stone floor y=0"
  },
  {
   "shot": "vol2-s021",
   "startFrame": 3263,
   "endFrame": 3392,
-  "action": "Satrap collects the tribute",
-  "camera": "dolly-in",
+  "action": "Cuneiform lines catch the lamp light",
+  "camera": "pan-x",
   "storyObjects": [
-   "E"
+   "T"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Road dust y=0"
+  "ground": "Temple stone floor y=0"
  },
  {
   "shot": "vol2-s022",
@@ -731,73 +731,73 @@
   "shot": "vol2-s056",
   "startFrame": 8819,
   "endFrame": 9000,
-  "action": "Steppe grass bends in the wind",
-  "camera": "dolly-in",
+  "action": "Museum spotlights find the clay",
+  "camera": "push-in",
   "storyObjects": [
-   "S"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Steppe turf y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s057",
   "startFrame": 9000,
   "endFrame": 9177,
-  "action": "Massagetae riders gather",
-  "camera": "fly-through",
+  "action": "Persepolis columns stand ruined",
+  "camera": "orbit",
   "storyObjects": [
-   "S"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Steppe turf y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s058",
   "startFrame": 9177,
   "endFrame": 9389,
-  "action": "Wine camp sits waiting",
-  "camera": "dolly-in",
+  "action": "Book pages turn to Cyrus",
+  "camera": "push-in",
   "storyObjects": [
-   "S"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Steppe turf y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s059",
   "startFrame": 9389,
   "endFrame": 9476,
-  "action": "Horses graze beyond the river",
-  "camera": "fly-through",
+  "action": "The cylinder rests under glass",
+  "camera": "orbit",
   "storyObjects": [
-   "S"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Steppe turf y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s060",
   "startFrame": 9476,
   "endFrame": 9561,
-  "action": "Steppe grass bends in the wind",
-  "camera": "dolly-in",
+  "action": "Museum spotlights find the clay",
+  "camera": "push-in",
   "storyObjects": [
-   "S"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Steppe turf y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol2-s061",
   "startFrame": 9561,
   "endFrame": 9676,
   "action": "Persepolis columns stand ruined",
-  "camera": "push-in",
+  "camera": "orbit",
   "storyObjects": [
    "X"
   ],
@@ -810,7 +810,7 @@
   "startFrame": 9676,
   "endFrame": 9871,
   "action": "Book pages turn to Cyrus",
-  "camera": "orbit",
+  "camera": "push-in",
   "storyObjects": [
    "X"
   ],
@@ -823,7 +823,7 @@
   "startFrame": 9871,
   "endFrame": 9983,
   "action": "The cylinder rests under glass",
-  "camera": "push-in",
+  "camera": "orbit",
   "storyObjects": [
    "X"
   ],
@@ -836,7 +836,7 @@
   "startFrame": 9983,
   "endFrame": 10205,
   "action": "Museum spotlights find the clay",
-  "camera": "orbit",
+  "camera": "push-in",
   "storyObjects": [
    "X"
   ],
@@ -849,7 +849,7 @@
   "startFrame": 10205,
   "endFrame": 10301,
   "action": "Persepolis columns stand ruined",
-  "camera": "push-in",
+  "camera": "orbit",
   "storyObjects": [
    "X"
   ],
@@ -862,7 +862,7 @@
   "startFrame": 10301,
   "endFrame": 10450,
   "action": "Book pages turn to Cyrus",
-  "camera": "orbit",
+  "camera": "push-in",
   "storyObjects": [
    "X"
   ],
@@ -875,7 +875,7 @@
   "startFrame": 10450,
   "endFrame": 10591,
   "action": "The cylinder rests under glass",
-  "camera": "push-in",
+  "camera": "orbit",
   "storyObjects": [
    "X"
   ],
@@ -888,7 +888,7 @@
   "startFrame": 10591,
   "endFrame": 10708,
   "action": "Museum spotlights find the clay",
-  "camera": "orbit",
+  "camera": "push-in",
   "storyObjects": [
    "X"
   ],
@@ -901,7 +901,7 @@
   "startFrame": 10708,
   "endFrame": 10812,
   "action": "Persepolis columns stand ruined",
-  "camera": "push-in",
+  "camera": "orbit",
   "storyObjects": [
    "X"
   ],
@@ -914,7 +914,7 @@
   "startFrame": 10812,
   "endFrame": 10914,
   "action": "Book pages turn to Cyrus",
-  "camera": "orbit",
+  "camera": "push-in",
   "storyObjects": [
    "X"
   ],
@@ -927,7 +927,7 @@
   "startFrame": 10914,
   "endFrame": 10995,
   "action": "The cylinder rests under glass",
-  "camera": "push-in",
+  "camera": "orbit",
   "storyObjects": [
    "X"
   ],
@@ -939,39 +939,39 @@
   "shot": "vol2-s072",
   "startFrame": 10995,
   "endFrame": 11190,
-  "action": "Museum spotlights find the clay",
-  "camera": "orbit",
+  "action": "Clay cylinder turns on the table",
+  "camera": "pan-x",
   "storyObjects": [
-   "X"
+   "T"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Museum floor y=0"
+  "ground": "Temple stone floor y=0"
  },
  {
   "shot": "vol2-s073",
   "startFrame": 11190,
   "endFrame": 11272,
-  "action": "Persepolis columns stand ruined",
-  "camera": "push-in",
+  "action": "Cuneiform lines catch the lamp light",
+  "camera": "orbit",
   "storyObjects": [
-   "X"
+   "T"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Museum floor y=0"
+  "ground": "Temple stone floor y=0"
  },
  {
   "shot": "vol2-s074",
   "startFrame": 11272,
   "endFrame": 11488,
-  "action": "Book pages turn to Cyrus",
-  "camera": "orbit",
+  "action": "Scribe presses the stylus",
+  "camera": "pan-x",
   "storyObjects": [
-   "X"
+   "T"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Museum floor y=0"
+  "ground": "Temple stone floor y=0"
  }
 ]
