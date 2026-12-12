@@ -74,9 +74,25 @@ export function drawScene04Agriculture(ctx, w, h, t, progress) {
     ctx.fillRect(w * 0.66, h * 0.46, 150, 36);
     ctx.fillRect(w * 0.68, h * 0.41, 110, 32);
     ctx.fillRect(w * 0.705, h * 0.365, 62, 28);
-    // Village huts
+    // Village huts with warm torchlight windows
     for (let i = 0; i < 4; i++) {
-      ctx.fillRect(w * (0.58 + i * 0.09), h * 0.53, 34, 22);
+      const hx = w * (0.58 + i * 0.09);
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(hx, h * 0.53, 34, 22);
+      ctx.fillStyle = `rgba(253, 224, 71, ${0.65 + 0.3 * Math.sin(t * 5 + i)})`;
+      ctx.fillRect(hx + 12, h * 0.545, 8, 8);
+    }
+    // Migratory birds gliding across the golden sunset sky
+    ctx.strokeStyle = 'rgba(30, 41, 59, 0.72)';
+    ctx.lineWidth = 2;
+    for (let b = 0; b < 5; b++) {
+      const bx = ((t * 42 + b * 190) % (w + 100)) - 50;
+      const by = h * (0.18 + (b % 3) * 0.05) + Math.sin(t * 2.5 + b) * 6;
+      const wing = Math.sin(t * 6 + b) * 5;
+      ctx.beginPath();
+      ctx.moveTo(bx - 10, by + wing); ctx.quadraticCurveTo(bx - 4, by - 4, bx, by);
+      ctx.quadraticCurveTo(bx + 4, by - 4, bx + 10, by + wing);
+      ctx.stroke();
     }
     // Rising hearth smoke
     for (let s = 0; s < 6; s++) {
