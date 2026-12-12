@@ -749,15 +749,16 @@
 
     // Main animation loop
     const clock = new THREE.Clock();
-    function renderFrame(t) {
+    function renderFrame(rawT) {
+      const t = rawT * 1.45; // Fast-paced Carrington-style kinetic energy
       const s = SCENES[currentIdx];
       const prog = (audio.duration && isFinite(audio.duration)) ? (audio.currentTime / audio.duration) : 0;
       timeReadout.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
 
-      // Seamless crossfade dissolve at scene boundaries (first 5% & final 5% of each clip)
-      const fadeIn = currentIdx === 0 ? 0 : Math.max(0, 1 - prog / 0.05);
-      const fadeOut = currentIdx === SCENES.length - 1 ? 0 : Math.max(0, (prog - 0.95) / 0.05);
-      sceneFade.style.opacity = Math.min(0.92, Math.max(fadeIn, fadeOut)).toFixed(3);
+      // Snappy fast-paced crossfade dissolve (2.5% edges)
+      const fadeIn = currentIdx === 0 ? 0 : Math.max(0, 1 - prog / 0.025);
+      const fadeOut = currentIdx === SCENES.length - 1 ? 0 : Math.max(0, (prog - 0.975) / 0.025);
+      sceneFade.style.opacity = Math.min(0.88, Math.max(fadeIn, fadeOut)).toFixed(3);
 
       if (s.mode === '3D') {
         stars.rotation.y = t * 0.015;
@@ -770,7 +771,7 @@
           starMat.opacity = 0.85;
         }
         const stageMeta = STAGES_META[currentIdx];
-        const shotName = updateCinemaCamera(camera3, stageMeta, prog, 0.045);
+        const shotName = updateCinemaCamera(camera3, stageMeta, prog, 0.11);
         if (shotName) modePillEl.textContent = `${s.badge} · ${shotName}`;
         else {
           const targetZ = prog < 0.35 ? 9.5 : prog < 0.70 ? 6.2 : 11.2;
