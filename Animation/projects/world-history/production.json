@@ -2,7 +2,7 @@
   "slug": "world-history",
   "title": "The Entire History of the World — From the Beginning to December 2026",
   "architecture": "carrington-studio-v1",
-  "resolution": { "width": 1920, "height": 1080 },
+  "resolution": { "width": 2560, "height": 1440 },
   "fps": 24,
   "audio": {
     "voiceId": "voice-01",

@@ -260,6 +260,7 @@
         <span class="mode-pill" id="modePill">3D Universe</span>
       </div>
       <div class="nav-links">
+        <button class="ctrl-btn" id="sfxBtn">🎛 SFX: On</button>
         <a href="./index.html">🗺 Interactive 50m Atlas</a>
       </div>
     </div>
@@ -296,6 +297,9 @@
     import { drawMapShotOverlay as drawModularMapOverlay } from './world/map-overlays.js';
     import { drawSceneAtmosphere } from './world/atmosphere.js';
     import { SCENE_ERAS } from './ui/overlay.js';
+    import { ProceduralSFX } from './audio/sfx.js';
+
+    const sfx = new ProceduralSFX();
 
     let STAGES_META = [];
     fetch('./direction/stages.json').then(r => r.json()).then(d => { STAGES_META = d; }).catch(() => {});
@@ -610,6 +614,7 @@
 
     // ===================== SCENE CONTROLLER =====================
     function loadScene(idx, autoplay = false) {
+      sfx.resetScene();
       currentIdx = Math.max(0, Math.min(SCENES.length - 1, idx));
       const s = SCENES[currentIdx];
 
@@ -667,8 +672,14 @@
     };
 
     document.getElementById('startBtn').onclick = () => {
+      sfx.ensureContext();
       document.getElementById('startOverlay').style.display = 'none';
       loadScene(0, true);
+    };
+    document.getElementById('sfxBtn').onclick = e => {
+      sfx.ensureContext();
+      sfx.enabled = !sfx.enabled;
+      e.target.textContent = sfx.enabled ? '🎛 SFX: On' : '🔇 SFX: Off';
     };
     playBtn.onclick = () => {
       if (isPlaying) {
@@ -753,6 +764,7 @@
       const t = rawT * 1.45; // Fast-paced Carrington-style kinetic energy
       const s = SCENES[currentIdx];
       const prog = (audio.duration && isFinite(audio.duration)) ? (audio.currentTime / audio.duration) : 0;
+      if (isPlaying) sfx.update(s.id, prog);
       timeReadout.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
 
       // Snappy fast-paced crossfade dissolve (2.5% edges)

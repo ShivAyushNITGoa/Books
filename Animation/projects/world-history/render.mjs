@@ -21,8 +21,8 @@ const getArg = (name, def) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : def;
 };
 
-const width = Number(getArg('width', 1920));
-const height = Number(getArg('height', 1080));
+const width = Number(getArg('width', 2560));
+const height = Number(getArg('height', 1440));
 const fps = Number(getArg('fps', 24));
 const duration = Number(getArg('duration', 12));
 const isFilm = args.includes('--film');
