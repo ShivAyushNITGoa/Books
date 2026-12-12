@@ -43,6 +43,13 @@ export function drawScene13Industrial(ctx, w, h, t) {
   beam.addColorStop(0, 'rgba(254, 240, 138, 0.58)'); beam.addColorStop(1, 'transparent');
   ctx.fillStyle = beam;
   ctx.beginPath(); ctx.moveTo(tx + 165, h * 0.69); ctx.lineTo(tx + 320, h * 0.64); ctx.lineTo(tx + 320, h * 0.75); ctx.fill();
+
+  // Telegraph wire & electric Morse-code pulse zipping across the industrial sky
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, h * 0.24); ctx.quadraticCurveTo(w * 0.5, h * 0.29, w, h * 0.24); ctx.stroke();
+  const px = (t * 280) % w;
+  ctx.beginPath(); ctx.arc(px, h * 0.265, 5, 0, Math.PI * 2);
+  ctx.fillStyle = '#38bdf8'; ctx.fill();
 }
 
 export function drawScene17CleanEnergy(ctx, w, h, t) {
