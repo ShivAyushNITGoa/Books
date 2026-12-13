@@ -28,12 +28,12 @@
     }
     .btn {
       background:rgba(15,23,42,0.85); color:var(--text); border:1px solid rgba(255,255,255,0.16);
-      border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer;
+      border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;
     }
     .btn.primary { background:var(--gold); color:#0b1120; border-color:var(--gold); }
     .btn:hover { filter:brightness(1.12); }
     #scrub { flex:1; accent-color:var(--gold); cursor:pointer; }
-    .time { font-size:11px; color:var(--muted); min-width:62px; text-align:right; font-variant-numeric:tabular-nums; }
+    .time { font-size:11px; color:var(--muted); min-width:66px; text-align:right; font-variant-numeric:tabular-nums; }
   </style>
 </head>
 <body>
@@ -42,11 +42,9 @@
     <canvas id="hudCanvas" width="1080" height="1920"></canvas>
     <div id="captions">Have you ever noticed that bees build their honeycombs using perfect little hexagons?</div>
     <div id="controls">
-      <button class="btn" id="prevBtn" title="Previous">⏮</button>
       <button class="btn primary" id="playBtn">▶ Play</button>
-      <button class="btn" id="nextBtn" title="Next">⏭</button>
       <input type="range" id="scrub" min="0" max="1000" value="0" />
-      <span class="time" id="timeLbl">0:00 / 0:00</span>
+      <span class="time" id="timeLbl">0:00 / 1:22</span>
       <button class="btn" id="sfxBtn" title="Toggle SFX">🔊</button>
       <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
     </div>
@@ -56,9 +54,10 @@
     import { HoneycombSFX } from './sfx.js';
     import { createVastHoneycombWorld } from './world3d.js';
 
-    const PARTS = [
+    const TOTAL_DURATION = 82.155;
+    const SEGMENTS = [
       {
-        audio: './audio/part-01.mp3',
+        start: 0.000, end: 9.561,
         title: 'Why Are Honeycombs Hexagons?',
         sub: '🐝 BEES ARE ENGINEERS?!',
         cues: [
@@ -68,7 +67,7 @@
         ]
       },
       {
-        audio: './audio/part-02.mp3',
+        start: 9.561, end: 19.644,
         title: 'SMARTEST SHAPE IN NATURE',
         sub: 'Circles Leave Gaps ❌  •  Hexagons Fit ✅',
         cues: [
@@ -78,7 +77,7 @@
         ]
       },
       {
-        audio: './audio/part-03.mp3',
+        start: 19.644, end: 38.766,
         title: 'MAXIMUM PANTRY, MINIMUM WAX',
         sub: 'Zero Wasted Energy 🍯',
         cues: [
@@ -88,7 +87,7 @@
         ]
       },
       {
-        audio: './audio/part-04.mp3',
+        start: 38.766, end: 58.958,
         title: 'THE SCIENCE TWIST',
         sub: 'Warm Soft Wax Morphs Into 120° Hexagons ✨',
         cues: [
@@ -98,7 +97,7 @@
         ]
       },
       {
-        audio: './audio/part-05.mp3',
+        start: 58.958, end: 73.482,
         title: 'MASTERPIECE OF NATURE',
         sub: 'Wings • Teamwork • Zero Debt',
         cues: [
@@ -108,7 +107,7 @@
         ]
       },
       {
-        audio: './audio/part-06.mp3',
+        start: 73.482, end: 82.155,
         title: 'Mr. Syn',
         sub: 'Stay curious with… Mr. Syn! ✨',
         cues: [
@@ -124,8 +123,6 @@
     const hud = hudCanvas.getContext('2d');
     const captionsEl = document.getElementById('captions');
     const playBtn = document.getElementById('playBtn');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
     const scrub = document.getElementById('scrub');
     const timeLbl = document.getElementById('timeLbl');
     const sfxBtn = document.getElementById('sfxBtn');
@@ -133,19 +130,32 @@
 
     const world = createVastHoneycombWorld(glCanvas);
     const sfx = new HoneycombSFX();
-    const audio = new Audio();
-    let idx = 0, playing = false, clock = 0, lastTs = performance.now();
+    const audio = new Audio('./audio/full-vo.mp3');
+    audio.preload = 'auto';
 
-    const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00';
+    let playing = false, clock = 0, lastTs = performance.now();
+
+    const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
     const onResize = () => world.resize(glCanvas.clientWidth || 540, glCanvas.clientHeight || 960);
     window.addEventListener('resize', onResize);
     onResize();
 
+    function locateTime(t) {
+      const clamped = Math.max(0, Math.min(TOTAL_DURATION, t));
+      for (let i = 0; i < SEGMENTS.length; i++) {
+        const s = SEGMENTS[i];
+        if (clamped < s.end || i === SEGMENTS.length - 1) {
+          const prog = Math.max(0, Math.min(1, (clamped - s.start) / (s.end - s.start)));
+          return { partIdx: i, prog, seg: s };
+        }
+      }
+      return { partIdx: 0, prog: 0, seg: SEGMENTS[0] };
+    }
+
     function drawHUD(partIdx, prog) {
       hud.clearRect(0, 0, 1080, 1920);
-      const p = PARTS[partIdx];
+      const p = SEGMENTS[partIdx];
 
-      // Crisp top title pill
       hud.save();
       hud.textAlign = 'center';
       hud.fillStyle = 'rgba(15, 23, 42, 0.78)';
@@ -162,7 +172,6 @@
       hud.fillText(p.sub, 540, 188);
       hud.restore();
 
-      // Part 3: Wax-Saving Meter HUD
       if (partIdx === 2) {
         const m = Math.max(0, Math.min(1, (prog - 0.25) / 0.45));
         hud.save();
@@ -197,7 +206,6 @@
         hud.restore();
       }
 
-      // Part 5: "$0 STUDENT LOAN DEBT" stamp
       if (partIdx === 4 && prog > 0.52) {
         hud.save();
         hud.translate(540, 1440);
@@ -213,7 +221,6 @@
         hud.restore();
       }
 
-      // Part 6: Crisp Mr. Syn centered emblem text + CTA
       if (partIdx === 5) {
         hud.save();
         hud.textAlign = 'center';
@@ -255,41 +262,47 @@
       }
     }
 
-    function loadPart(i, autoplay) {
-      idx = Math.max(0, Math.min(PARTS.length - 1, i));
-      sfx.resetPart();
-      audio.src = PARTS[idx].audio;
-      audio.currentTime = 0;
-      captionsEl.textContent = PARTS[idx].cues[0][1];
-      if (autoplay) {
-        playing = true;
-        playBtn.textContent = '⏸ Pause';
-        audio.play().catch(() => {});
-      }
-    }
-
     audio.addEventListener('ended', () => {
-      if (idx < PARTS.length - 1) loadPart(idx + 1, true);
-      else { playing = false; sfx.setBuzz(false); playBtn.textContent = '▶ Replay'; }
+      playing = false;
+      sfx.setBuzz(false);
+      playBtn.textContent = '▶ Replay';
     });
 
     playBtn.onclick = () => {
       if (!playing) {
-        if (idx === PARTS.length - 1 && audio.ended) { loadPart(0, true); return; }
-        playing = true; playBtn.textContent = '⏸ Pause'; audio.play().catch(() => {});
+        if (audio.ended || audio.currentTime >= TOTAL_DURATION - 0.1) {
+          audio.currentTime = 0;
+          sfx.resetPart();
+        }
+        playing = true;
+        playBtn.textContent = '⏸ Pause';
+        audio.play().catch(() => {});
       } else {
-        playing = false; sfx.setBuzz(false); playBtn.textContent = '▶ Play'; audio.pause();
+        playing = false;
+        sfx.setBuzz(false);
+        playBtn.textContent = '▶ Play';
+        audio.pause();
       }
     };
-    prevBtn.onclick = () => loadPart(idx - 1, playing);
-    nextBtn.onclick = () => loadPart(idx + 1, playing);
-    scrub.oninput = () => { if (isFinite(audio.duration)) audio.currentTime = (scrub.value / 1000) * audio.duration; };
-    sfxBtn.onclick = () => { sfx.enabled = !sfx.enabled; if (!sfx.enabled) sfx.setBuzz(false); sfxBtn.textContent = sfx.enabled ? '🔊' : '🔇'; };
-    fsBtn.onclick = () => { if (!document.fullscreenElement) document.getElementById('stage').requestFullscreen?.(); else document.exitFullscreen?.(); };
+
+    scrub.oninput = () => {
+      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : TOTAL_DURATION;
+      audio.currentTime = (scrub.value / 1000) * dur;
+      sfx.resetPart();
+    };
+    sfxBtn.onclick = () => {
+      sfx.enabled = !sfx.enabled;
+      if (!sfx.enabled) sfx.setBuzz(false);
+      sfxBtn.textContent = sfx.enabled ? '🔊' : '🔇';
+    };
+    fsBtn.onclick = () => {
+      if (!document.fullscreenElement) document.getElementById('stage').requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
     window.addEventListener('keydown', e => {
       if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
-      if (e.code === 'ArrowRight') nextBtn.click();
-      if (e.code === 'ArrowLeft') prevBtn.click();
+      if (e.code === 'ArrowRight') { audio.currentTime = Math.min(TOTAL_DURATION, audio.currentTime + 5); sfx.resetPart(); }
+      if (e.code === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); sfx.resetPart(); }
     });
 
     function tick(ts) {
@@ -297,25 +310,24 @@
       lastTs = ts;
       clock += dt;
 
-      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 10;
+      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : TOTAL_DURATION;
       const cur = audio.currentTime || 0;
-      const prog = Math.max(0, Math.min(1, cur / dur));
+      const { partIdx, prog, seg } = locateTime(cur);
 
-      if (playing) {
-        scrub.value = Math.round(prog * 1000);
-        timeLbl.textContent = `${fmt(cur)} / ${fmt(dur)}`;
-        let activeCue = PARTS[idx].cues[0][1];
-        for (const [t, txt] of PARTS[idx].cues) if (prog >= t) activeCue = txt;
-        captionsEl.textContent = activeCue;
-        triggerSFX(idx, prog);
-      }
+      scrub.value = Math.round((cur / dur) * 1000);
+      timeLbl.textContent = `${fmt(cur)} / ${fmt(dur)}`;
 
-      world.update(idx, playing ? prog : 0.35, clock, dt);
-      drawHUD(idx, playing ? prog : 0.35);
+      let activeCue = seg.cues[0][1];
+      for (const [t, txt] of seg.cues) if (prog >= t) activeCue = txt;
+      captionsEl.textContent = activeCue;
+
+      if (playing) triggerSFX(partIdx, prog);
+
+      world.update(partIdx, prog, clock, dt);
+      drawHUD(partIdx, prog);
       requestAnimationFrame(tick);
     }
 
-    loadPart(0, false);
     requestAnimationFrame(tick);
   </script>
 </body>
