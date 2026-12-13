@@ -83,25 +83,75 @@
 
     const PARTS = [
       { id:1, era:'2026 CE · OPENING', title:'The Modern World (8 Billion Humans)', mode:'3D', kind:'connected',
-        sub:'Today, there are more than eight billion humans living on this rock — with nearly two hundred countries, satellites, and smartphones.' },
+        subs:[
+          'Today, there are more than eight billion humans living on this rock.',
+          'We have nearly two hundred countries, cities, skyscrapers, cargo ships, satellites, and a glowing rectangle in our pockets...',
+          '...which we mostly use to argue with strangers and stare at our fridge for ten minutes trying to decide what to eat for dinner.',
+          'It feels permanent, doesn\'t it? Like borders, money, and Monday mornings are natural laws of the universe. Except they aren\'t.'
+        ] },
       { id:2, era:'99.99% OF EARTH HISTORY', title:'Before Borders, Kings, or Wi-Fi', mode:'3D', kind:'finale',
-        sub:'For 99.99% of Earth\'s history, none of this existed. How did slightly anxious primates go from banging rocks to footprints on the Moon?' },
+        subs:[
+          'For 99.99% of Earth\'s history, none of this existed — no countries, no cities, no kings, no taxes, and nobody complaining the Wi-Fi was down.',
+          'So how did a species of relatively hairless, slightly anxious primates go from banging two rocks together...',
+          '...to building pyramids, conquering continents, connecting oceans, and putting footprints on the Moon?',
+          'Well, buckle up — because the biggest, wildest adventure story ever told starts way before humans even showed up.'
+        ] },
       { id:3, era:'2026 CE → 13.8 Ga', title:'⏪ The Great Rewind', mode:'MAP_REWIND',
-        sub:'Let\'s hit rewind. Watch the borders disappear, empires dissolve, and continents slide back together — all the way to Chapter One: Before Anything.' },
+        subs:[
+          'Let\'s hit rewind. Watch the borders disappear, cities shrink into villages, and villages melt back into forests and rivers.',
+          'Keep going — past the empires, the kings, the first farmers, and the dinosaurs.',
+          'Watch the continents slide back together like a giant jigsaw puzzle somebody is putting back in the box.',
+          'All the way back to the very beginning. Welcome to Chapter One: Before Anything.'
+        ] },
       { id:4, era:'13.8 BILLION YEARS AGO', title:'The Big Bang & Metric Expansion', mode:'3D', kind:'bigbang', bbStart:0.0, bbEnd:0.46,
-        sub:'About 13.8 billion years ago, everything was packed into an unimaginably hot, dense spark — and then space itself began to expand.' },
+        subs:[
+          'In the beginning, there was — well, not even a "where" for things to be in.',
+          'About 13.8 billion years ago, everything that would ever exist was packed into an unimaginably hot, dense state.',
+          'Then space itself began to expand — not an explosion into empty space, because space itself was stretching.',
+          'Within fractions of a second, quarks locked into protons and neutrons, and later hydrogen and helium atoms formed.'
+        ] },
       { id:5, era:'13.6 — 5.0 BILLION YEARS AGO', title:'Cosmic Dawn & Supernova Stardust', mode:'3D', kind:'bigbang', bbStart:0.46, bbEnd:0.72,
-        sub:'Gravity ignited the first blazing stars. Inside their cores they forged carbon, oxygen, and iron, scattering stardust in colossal supernovae.' },
+        subs:[
+          'For hundreds of millions of years, the cosmos was dark and quiet — until gravity pulled hydrogen clouds together.',
+          'Nuclear fusion ignited and the first blazing stars switched on, lighting up the Cosmic Dawn.',
+          'Inside those giant stars, fusion forged heavier elements: carbon, oxygen, silicon, and iron.',
+          'When they died in colossal supernovae, they scattered their stardust across space — seeding future planets, and eventually, us.'
+        ] },
       { id:6, era:'4.6 BILLION YEARS AGO', title:'The Yellow Sun & Proto-Earth', mode:'3D', kind:'bigbang', bbStart:0.72, bbEnd:0.90,
-        sub:'A swirling cloud of supernova stardust collapsed to ignite our Yellow Sun, while rocky planetesimals coalesced into fiery young Earth.' },
+        subs:[
+          'Fast-forward nine billion years, to about 4.6 billion years ago, in a quiet suburb of the Milky Way.',
+          'A swirling cloud of supernova stardust collapsed under gravity, igniting a brand-new yellow star: our Sun.',
+          'Leftover dust and ice flattened into a spinning disk around it.',
+          'Grains collided into pebbles, pebbles into boulders, and boulders into rocky proto-planets — including fiery young Earth.'
+        ] },
       { id:7, era:'4.5 BILLION YEARS AGO', title:'Theia Impact & Birth of the Moon', mode:'3D', kind:'theia',
-        sub:'A Mars-sized proto-planet called Theia slammed into young Earth, blasting molten rock into orbit that clumped together into our Moon.' },
+        subs:[
+          'Early Earth was not a vacation destination — it was a glowing ocean of molten magma bombarded by asteroids.',
+          'Then, 4.5 billion years ago, a Mars-sized proto-planet called Theia slammed into young Earth at a glancing angle.',
+          'The collision blasted trillions of tons of molten rock into orbit, which quickly clumped together into our Moon...',
+          '...stabilizing Earth\'s 23.5° axial tilt and giving us gentle seasons and ocean tides.'
+        ] },
       { id:8, era:'4.2 — 4.0 BILLION YEARS AGO', title:'Millions of Years of Rain & First Oceans', mode:'3D', kind:'oceans',
-        sub:'Earth\'s crust cooled and rain fell for millions of years, filling the basins to form our first global oceans above hydrothermal vents.' },
+        subs:[
+          'Over the next few hundred million years, Earth\'s surface cooled into a dark volcanic crust.',
+          'Volcanic steam and ice delivered by incoming comets condensed into the longest rainstorm in planetary history.',
+          'Rain fell for millions of years, filling the low basins and forming Earth\'s first global oceans.',
+          'Beneath those waves, hydrothermal vents pumped mineral-rich heat into the water — setting the chemistry lab for life.'
+        ] },
       { id:9, era:'3.8 — 2.4 BILLION YEARS AGO', title:'Origin of Life & Cyanobacteria', mode:'2D', kind:'life',
-        sub:'Around 3.8 billion years ago, the first microscopic cells flickered to life. Later, cyanobacteria invented photosynthesis and released oxygen.' },
+        subs:[
+          'Around 3.8 billion years ago, self-replicating molecules wrapped in fatty membranes, and the first cells flickered to life.',
+          'For more than two billion years, single-celled microbes had the entire planet to themselves.',
+          'Then, around 2.4 billion years ago, cyanobacteria invented oxygenic photosynthesis...',
+          '...turning sunlight, water, and carbon dioxide into food, and releasing a brand-new reactive gas: oxygen.'
+        ] },
       { id:10, era:'2.4 — 0.6 BILLION YEARS AGO', title:'Snowball Earth & Complex Eukaryotes', mode:'3D', kind:'snowball',
-        sub:'Oxygen rusted the oceans, turned the sky blue, and triggered Snowball Earth — until the thaw gave rise to complex eukaryotic cells.' }
+        subs:[
+          'That oxygen rusted the iron in the oceans, turned the sky blue, and formed a protective ozone layer.',
+          'It also triggered one of the deepest ice ages in Earth\'s history, turning our planet into a giant Snowball Earth.',
+          'Yet life survived around volcanic vents and beneath the ice — and when the planet thawed, cells learned to team up...',
+          '...giving rise to complex eukaryotic cells, the building blocks of every plant, dinosaur, and human who would ever live.'
+        ] }
     ];
 
     const mapFrame = document.getElementById('mapFrame');
@@ -207,6 +257,8 @@
       const p = PARTS[idx];
       const prog = (audio.duration && isFinite(audio.duration)) ? (audio.currentTime / audio.duration) : 0;
       timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+      const si = Math.min(p.subs.length - 1, Math.floor(prog * p.subs.length));
+      if (subEl.textContent !== p.subs[si]) subEl.textContent = p.subs[si];
 
       const fi = idx === 0 ? 0 : Math.max(0, 1 - prog / 0.03);
       const fo = idx === PARTS.length - 1 ? 0 : Math.max(0, (prog - 0.97) / 0.03);
