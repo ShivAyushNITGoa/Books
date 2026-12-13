@@ -10,6 +10,7 @@ import { buildArchitectureDetails } from './world/architecture-details.js';
 import { buildHarvestDetails } from './world/harvest-details.js';
 import { buildPlazaAndOrchard } from './world/plaza-and-orchard.js';
 import { buildBeekeeperProps } from './world/beekeeper-props.js';
+import { buildValleyLandmarks } from './world/valley-landmarks.js';
 import { animateBeeWings } from './world/bee.js';
 import { buildHoneycombWorld } from './world/honeycomb.js';
 import { createGoldenHourEnvMap } from './world/materials.js';
@@ -53,6 +54,7 @@ export function createVastHoneycombWorld(canvas) {
   const harvestDetails = buildHarvestDetails(scene);
   buildPlazaAndOrchard(scene);
   buildBeekeeperProps(scene);
+  buildValleyLandmarks(scene);
   const refs = buildHoneycombWorld(scene);
 
   const dayFog = new THREE.Color(0xcce4f7);
