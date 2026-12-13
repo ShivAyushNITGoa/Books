@@ -61,6 +61,7 @@ export function createSolarAccretion3D() {
     update(t, prog) {
       sun.scale.setScalar(0.85 + Math.min(0.25, prog * 0.4) + Math.sin(t * 4) * 0.02);
       corona.scale.setScalar(1.0 + Math.sin(t * 5) * 0.04);
+      flareGrp.rotation.y = t * 0.3;
       disk.rotation.y = t * 0.22;
       planets.forEach((pl) => {
         const a = pl.phase + t * pl.spd;

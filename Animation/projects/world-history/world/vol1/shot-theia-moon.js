@@ -67,7 +67,13 @@ export function createTheiaMoon3D() {
     new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.92, metalness: 0.05 })
   );
   moon.visible = false;
-  group.add(orbitRing, moon);
+  // Ocean tidal-bulge halo aligned with the Moon's gravity
+  const tideRing = new THREE.Mesh(
+    new THREE.RingGeometry(1.98, 2.18, 64),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })
+  );
+  tideRing.rotation.x = Math.PI / 2;
+  group.add(orbitRing, moon, tideRing);
 
   return {
     group,
@@ -105,6 +111,9 @@ export function createTheiaMoon3D() {
         moon.scale.setScalar(Math.min(1, (k - 0.38) / 0.45));
         orbitRing.material.opacity = Math.max(0, (k - 0.45) / 0.55) * 0.35;
         tiltRod.material.opacity = Math.max(0, (k - 0.52) / 0.48) * 0.7;
+        tideRing.material.opacity = Math.max(0, (k - 0.58) / 0.42) * 0.42;
+        tideRing.scale.set(1.12, 0.92, 1);
+        tideRing.rotation.z = -mAng;
       }
     }
   };
