@@ -131,8 +131,8 @@ export function buildComb(scene) {
     new T.MeshStandardMaterial({color: 0xc0882c, roughness: .75, metalness: 0})];
   const rim = new T.InstancedMesh(cellGeometry(), waxMats, n); rim.name = 'comb-cells';
   rim.castShadow = false; rim.receiveShadow = true; group.add(rim);
-  const glossy = new T.InstancedMesh(hexDisc(R * .86), new T.MeshStandardMaterial({color: 0xffffff, roughness: .18, metalness: .05, emissive: 0x8a4a00, emissiveIntensity: .45}), n);
-  const matte = new T.InstancedMesh(hexDisc(R * .87, .05), new T.MeshStandardMaterial({color: 0xffffff, roughness: .8, metalness: 0}), n);
+  const glossy = new T.InstancedMesh(hexDisc(R * .83), new T.MeshStandardMaterial({color: 0xffffff, roughness: .18, metalness: .05, emissive: 0x8a4a00, emissiveIntensity: .45}), n);
+  const matte = new T.InstancedMesh(hexDisc(R * .835, .05), new T.MeshStandardMaterial({color: 0xffffff, roughness: .8, metalness: 0}), n);
   // larvae only exist in larva cells: a compact instance list (zero-scaled instances still cost triangles)
   let nl = 0; for (const c of cells) c.li = c.kind === 'larva' ? nl++ : -1;
   const larvae = new T.InstancedMesh(new T.TorusGeometry(.17, .085, 6, 12, Math.PI * 1.6), mat(0xfbf6ea, .5, 0), Math.max(1, nl));
@@ -204,9 +204,9 @@ export function buildComb(scene) {
         if (c.pantry) { fill = clamp((t - c.fillAt) / .9); if (t < c.fillAt + 1.1) kind = fill > 0 ? 'honey' : 'empty'; }
         glossy.setMatrixAt(i, zero); matte.setMatrixAt(i, zero); if (c.li >= 0) larvae.setMatrixAt(c.li, zero);
         if (kind === 'honey') { place(glossy, i, c.x + ox, c.y + oy, oz + .08 + fill * (DEPTH - .16), 1, rot); glossy.setColorAt(i, HONEY); }
-        else if (kind === 'honeycap') { place(matte, i, c.x + ox, c.y + oy, oz + DEPTH - .03, 1, rot); matte.setColorAt(i, C.copy(CAP).multiplyScalar(.92 + c.k * .12)); }
+        else if (kind === 'honeycap') { place(matte, i, c.x + ox, c.y + oy, oz + DEPTH - .06, 1, rot); matte.setColorAt(i, C.copy(CAP).multiplyScalar(.92 + c.k * .12)); }
         else if (kind === 'pollen') { place(matte, i, c.x + ox, c.y + oy, oz + .24, 1, rot); matte.setColorAt(i, POLLEN[Math.floor(c.k * 97) % 5]); }
-        else if (kind === 'brood') { place(matte, i, c.x + ox, c.y + oy, oz + DEPTH - .01, 1.02, rot); matte.setColorAt(i, C.copy(BROOD).multiplyScalar(.9 + c.k * .2)); }
+        else if (kind === 'brood') { place(matte, i, c.x + ox, c.y + oy, oz + DEPTH - .05, 1, rot); matte.setColorAt(i, C.copy(BROOD).multiplyScalar(.9 + c.k * .2)); }
         else if (kind === 'larva') { place(larvae, c.li, c.x + ox, c.y + oy, oz + .14, 1, c.k * 6); }
         else if (kind === 'shallow') { rim.setMatrixAt(i, M.compose(P.set(c.x, c.y, 0), Q.identity(), S.set(1, 1, .45))); }
       }

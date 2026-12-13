@@ -51,11 +51,18 @@ export function sign(text, {w = 512, h = 128, bg = '#f6e7b8', ink = '#3a2410', s
 }
 
 /** Bee abdomen: warm yellow with three dark bands (sphere UV: v runs pole to pole). */
-export const beeStripes = (variant = 0) => canvasTex('stripes' + variant, 64, 256, (g, w, h) => {
+export const beeStripes = (variant = 0) => canvasTex('stripes' + variant, 256, 512, (g, w, h) => {
   g.fillStyle = ['#f6c234', '#f2b628', '#f8cc4a'][variant % 3]; g.fillRect(0, 0, w, h);
   g.fillStyle = '#2a1e16';
   for (const [a, b] of [[.30, .40], [.50, .60], [.70, .79]]) g.fillRect(0, a * h, w, (b - a) * h);
   g.fillRect(0, .9 * h, w, .1 * h);
+  // fuzz: short soft hair strokes, light on the yellow, warm on the dark bands; stripe edges feathered
+  for (let i = 0; i < 1400; i++) {
+    const x = hash(i, 91, variant) * w, y = hash(i, 92, variant) * h, v = y / h;
+    const dark = [[.30, .40], [.50, .60], [.70, .79], [.9, 1]].some(([a, b]) => v > a && v < b);
+    g.strokeStyle = dark ? `rgba(90,62,40,${.25 + hash(i, 93) * .25})` : `rgba(255,236,170,${.22 + hash(i, 93) * .3})`;
+    g.lineWidth = 1.5 + hash(i, 94) * 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (hash(i, 95) - .5) * 5, y + 4 + hash(i, 96) * 7); g.stroke();
+  }
 });
 
 export const bark = () => canvasTex('bark', 256, 512, (g, w, h) => {

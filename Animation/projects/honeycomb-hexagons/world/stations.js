@@ -36,11 +36,10 @@ export function buildStations(scene, comb) {
 
   // ---------------------------------------------------------------- the boardwalk
   const x0 = -46.5, x1 = 15.8;
-  box(statics, mat(0xd8a85a, .7, 0), [(x0 + x1) / 2, Y - .13, 0], [x1 - x0, .26, 6.2]);
+  // deck slab + plank seams now live in details.js as one wood-grain textured box (no thin seam geometry)
   box(statics, mat(0xa8763a, .7, 0), [(x0 + x1) / 2, Y - .1, 3.12], [x1 - x0, .3, .14]);
   box(statics, mat(0xa8763a, .7, 0), [(x0 + x1) / 2, Y - .1, -3.12], [x1 - x0, .3, .14]);
   for (let x = x0 + .6; x < x1; x += 2.4) {
-    box(statics, mat(0xc79a50, .75, 0), [x, Y + .003, 0], [.05, .02, 6.1]);  // plank seams
     for (const z of [-2.2, 2.2]) rod(statics, mat(0x7a5230, .7, 0), [x, Y - .25, z], [x, Y - 3.4, z * .4], .09);
   }
   for (const [k, text] of [['architect', 'ARCHITECT'], ['trials', 'SHAPE TRIALS'], ['compare', 'GAP CHECK'], ['meter', 'WAX METER'], ['wax', 'WAX WORKS'], ['ruler', 'DRAWING DEPT.']]) {

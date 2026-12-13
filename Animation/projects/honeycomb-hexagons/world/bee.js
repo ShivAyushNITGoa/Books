@@ -87,7 +87,7 @@ export function bee(parent, {name = 'bee', glasses = false, cap = false, hardhat
     const w = new T.Group(); w.position.set(s * .1, .66 - k * .06, -.17); body.add(w);
     const m = mesh(w, sphere, wingMat, [s * (k ? .2 : .28), .05, 0], k ? [.2, .1, .02] : [.3, .14, .02]);
     m.rotation.z = s * (k ? -.25 : .15);
-    m.renderOrder = 3; wings.push({w, s, k});
+    m.renderOrder = 3 + wings.length * .01; wings.push({w, s, k});   // fixed order: overlapping wings never swap sort order
   }
   // arms (front legs): shoulder -> elbow -> mitten hand
   const arms = [-1, 1].map(s => {
