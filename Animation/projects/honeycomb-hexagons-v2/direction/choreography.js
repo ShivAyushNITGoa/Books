@@ -1,5 +1,5 @@
 // Pure-Function-of-Time Camera Choreography + auditCamera() (Project Pigeon standard)
-import { SHOTS, DURATION } from '../story/shots.js';
+import { SHOTS, DURATION } from '../story/shots.js?rev=5';
 import { heightAt } from '../world/layout.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -7,37 +7,27 @@ const smooth = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
-function subjectToWorld(focus, key) {
-  const [, dist, bearDeg, elevDeg, lift = -0.3] = key;
-  const b = (bearDeg * Math.PI) / 180;
-  const e = (elevDeg * Math.PI) / 180;
-  const h = dist * Math.cos(e);
-  return {
-    eye: [focus[0] + Math.sin(b) * h, focus[1] + Math.sin(e) * dist, focus[2] + Math.cos(b) * h],
-    aim: [focus[0], focus[1] + lift, focus[2]],
-  };
-}
-
 export function stateAt(t) {
   const time = clamp(t, 0, DURATION);
-  let idx = SHOTS.findIndex(s => time < s.end);
+  let idx = SHOTS.findIndex(s => time < s.e);
   if (idx < 0) idx = SHOTS.length - 1;
   const shot = SHOTS[idx];
-  const k0 = shot.keys[0], k1 = shot.keys[shot.keys.length - 1];
-  const u = clamp((time - shot.start) / (shot.end - shot.start || 0.001));
-  const cur = subjectToWorld(shot.focus, [time, lerp(k0[1], k1[1], smooth(u)), lerp(k0[2], k1[2], smooth(u)), lerp(k0[3], k1[3], smooth(u)), lerp(k0[4], k1[4], smooth(u))]);
+  const u = smooth(clamp((time - shot.s) / (shot.e - shot.s || 0.001)));
 
-  let eye = cur.eye, aim = cur.aim;
-  const transferDur = Math.min(1.1, (shot.end - shot.start) * 0.35);
-  const since = time - shot.start;
+  let eye = lerp3(shot.aPos, shot.bPos, u);
+  let aim = lerp3(shot.aLook, shot.bLook, u);
+
+  // Smooth continuous transfer from previous shot
+  const transferDur = Math.min(0.85, (shot.e - shot.s) * 0.3);
+  const since = time - shot.s;
   if (idx > 0 && since < transferDur) {
     const prev = SHOTS[idx - 1];
-    const prevEnd = subjectToWorld(prev.focus, prev.keys[prev.keys.length - 1]);
-    eye = lerp3(prevEnd.eye, cur.eye, smooth(clamp(since / transferDur)));
-    aim = lerp3(prevEnd.aim, cur.aim, smooth(clamp(since / (transferDur * 0.65))));
+    eye = lerp3(prev.bPos, eye, smooth(clamp(since / transferDur)));
+    aim = lerp3(prev.bLook, aim, smooth(clamp(since / (transferDur * 0.7))));
   }
+
   const dusk = clamp((time - 68) / 12);
-  return { t: time, shotId: shot.id, eye, aim, focus: shot.focus, dusk };
+  return { t: time, shotId: idx, eye, aim, focus: aim, fov: shot.fov || 42, dusk };
 }
 
 export function auditCamera() {
