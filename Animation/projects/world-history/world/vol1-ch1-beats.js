@@ -81,44 +81,105 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
       ctx.fillText('CHAPTER ONE: BEFORE ANYTHING', W * 0.5, H * 0.5);
     }
   } else if (partId === 4) {
-    // Big Bang: Planck Spark -> Metric Expansion -> Quarks to H & He
+    // Big Bang: Planck Spark -> Metric Expansion -> Animated Quarks to H & He diagram
     if (prog < 0.35) pill(W * 0.5, H * 0.22, '✨ 13.8 Ga · PLANCK SINGULARITY (NO "WHERE" YET)', '#fde047');
-    else if (prog < 0.68) pill(W * 0.5, H * 0.22, '🌌 METRIC EXPANSION OF SPACE ITSELF', '#38bdf8');
+    else if (prog < 0.65) pill(W * 0.5, H * 0.22, '🌌 METRIC EXPANSION OF SPACE ITSELF', '#38bdf8');
     else {
-      pill(W * 0.28, H * 0.24, '⚛️ QUARKS → PROTONS & NEUTRONS', '#f472b6');
-      pill(W * 0.72, H * 0.24, '🫧 FIRST HYDROGEN (H) & HELIUM (He)', '#38bdf8');
+      pill(W * 0.5, H * 0.18, '⚛️ QUARKS → PROTONS & NEUTRONS → HYDROGEN (H) & HELIUM (He)', '#38bdf8');
+      // Animated Quark Triplet -> Proton (left) & Hydrogen Atom (right)
+      const lx = W * 0.28, rx = W * 0.72, cy = H * 0.56;
+      const qCols = ['#ef4444', '#22c55e', '#3b82f6'];
+      for (let i = 0; i < 3; i++) {
+        const a = t * 2.6 + i * (Math.PI * 2 / 3);
+        ctx.fillStyle = qCols[i];
+        ctx.beginPath(); ctx.arc(lx + Math.cos(a) * 18, cy + Math.sin(a) * 18, 9, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(244,114,182,0.75)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(lx, cy, 34, 0, Math.PI * 2); ctx.stroke();
+      // Hydrogen/Helium electron shell
+      ctx.fillStyle = '#f87171'; ctx.beginPath(); ctx.arc(rx, cy, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,0.8)'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(rx, cy, 44, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(rx + Math.cos(t * 3.5) * 44, cy + Math.sin(t * 3.5) * 44, 6, 0, Math.PI * 2); ctx.fill();
     }
   } else if (partId === 5) {
-    // Cosmic Dawn -> Stellar Fusion Elements -> Supernova
+    // Cosmic Dawn -> Animated Onion-Layer Stellar Fusion Core -> Supernova
     if (prog < 0.42) pill(W * 0.5, H * 0.22, '⭐ COSMIC DAWN · FIRST BLAZING STARS IGNITE', '#38bdf8');
     else if (prog < 0.74) {
-      pill(W * 0.24, H * 0.24, 'C · CARBON', '#fbbf24');
-      pill(W * 0.41, H * 0.24, 'O · OXYGEN', '#38bdf8');
-      pill(W * 0.59, H * 0.24, 'Si · SILICON', '#a78bfa');
-      pill(W * 0.76, H * 0.24, 'Fe · IRON', '#f87171');
+      pill(W * 0.5, H * 0.18, '🔥 STELLAR FUSION CORE: H → He → C → O → Si → Fe', '#fbbf24');
+      const cx = W * 0.80, cy = H * 0.56;
+      const layers = [[68,'#38bdf8','H'], [54,'#fbbf24','C'], [40,'#a78bfa','O'], [26,'#fb923c','Si'], [14,'#ef4444','Fe']];
+      layers.forEach(([r, col, lbl]) => {
+        ctx.fillStyle = col + '44'; ctx.strokeStyle = col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, r + Math.sin(t * 4) * 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.fillText(lbl, cx, cy - r + 14);
+      });
     } else pill(W * 0.5, H * 0.22, '💥 SUPERNOVA · SEEDING STARDUST ACROSS SPACE', '#fb923c');
   } else if (partId === 6) {
-    // Solar System & Proto-Earth
+    // Solar System & Animated Accretion Sequence
     if (prog < 0.45) pill(W * 0.5, H * 0.22, '☀️ 4.6 Ga · YELLOW SUN IGNITES IN MILKY WAY', '#fde047');
-    else pill(W * 0.5, H * 0.22, '🪨 GRAINS → PEBBLES → BOULDERS → PROTO-EARTH', '#fb923c');
+    else {
+      pill(W * 0.5, H * 0.20, '🪨 GRAINS → PEBBLES → BOULDERS → PROTO-EARTH', '#fb923c');
+      const steps = [['GRAINS', 6], ['PEBBLES', 12], ['BOULDERS', 22], ['PROTO-EARTH', 34]];
+      steps.forEach(([lbl, r], i) => {
+        const sx = W * (0.20 + i * 0.20), sy = H * 0.74;
+        ctx.fillStyle = i === 3 ? '#ea580c' : '#94a3b8';
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'center'; ctx.fillText(lbl, sx, sy + r + 18);
+      });
+    }
   } else if (partId === 7) {
-    // Theia Collision -> 23.5° Tilt & Moon
+    // Theia Collision -> 23.5° Axial Tilt & Ocean Tide diagram
     if (prog < 0.38) pill(W * 0.5, H * 0.22, '☄️ MARS-SIZED PROTO-PLANET THEIA APPROACHING', '#fb923c');
     else if (prog < 0.68) pill(W * 0.5, H * 0.22, '💥 4.5 Ga · THEIA IMPACT & MOLTEN DEBRIS RING', '#fef08a');
-    else pill(W * 0.5, H * 0.22, '🌕 OUR MOON FORMS · STABILIZES 23.5° TILT & TIDES', '#cbd5e1');
+    else {
+      pill(W * 0.5, H * 0.20, '🌕 OUR MOON FORMS · STABILIZES 23.5° TILT & OCEAN TIDES', '#cbd5e1');
+      // 23.5° tilt axis line across center Earth
+      const cx = W * 0.5, cy = H * 0.5;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.moveTo(cx - 58, cy + 140); ctx.lineTo(cx + 58, cy - 140); ctx.stroke();
+      ctx.setLineDash([]);
+      pill(cx + 95, cy - 125, '23.5° AXIAL TILT', '#38bdf8');
+    }
   } else if (partId === 8) {
-    // Cooling Crust -> Million-Year Rainstorm -> Hydrothermal Vents
-    if (prog < 0.40) pill(W * 0.5, H * 0.22, '🌋 VOLCANIC STEAM + COMET ICE CONDENSE', '#fb923c');
-    else if (prog < 0.76) pill(W * 0.5, H * 0.22, '🌧️ MILLIONS OF YEARS OF RAIN → FIRST GLOBAL OCEANS', '#38bdf8');
-    else pill(W * 0.5, H * 0.22, '🧪 HYDROTHERMAL VENTS · EARTH\'S CHEMISTRY LAB', '#34d399');
+    // Cooling Crust -> Comet Ice Streakers -> Million-Year Rainstorm -> Hydrothermal Vents
+    if (prog < 0.40) {
+      pill(W * 0.5, H * 0.22, '🌋 VOLCANIC STEAM + ICY COMETS DELIVER WATER', '#fb923c');
+      for (let i = 0; i < 5; i++) {
+        const p = (t * 0.8 + i * 0.22) % 1;
+        const x = W * (0.1 + i * 0.18) + p * 180, y = H * 0.12 + p * 220;
+        ctx.strokeStyle = 'rgba(125,211,252,0.85)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(x - 36, y - 42); ctx.lineTo(x, y); ctx.stroke();
+      }
+    } else if (prog < 0.76) {
+      pill(W * 0.5, H * 0.22, '🌧️ MILLIONS OF YEARS OF RAIN → FIRST GLOBAL OCEANS', '#38bdf8');
+      ctx.strokeStyle = 'rgba(125,211,252,0.45)'; ctx.lineWidth = 1.5;
+      for (let i = 0; i < 45; i++) {
+        const rx = (i * 97 + t * 40) % W, ry = (i * 61 + t * 520) % H;
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 22); ctx.stroke();
+      }
+    } else pill(W * 0.5, H * 0.22, '🧪 HYDROTHERMAL VENTS · EARTH\'S CHEMISTRY LAB', '#34d399');
   } else if (partId === 9) {
     // Origin of Life -> Cyanobacteria Photosynthesis
     if (prog < 0.50) pill(W * 0.5, H * 0.20, '🧬 3.8 Ga · FIRST MICROSCOPIC CELLS FLICKER TO LIFE', '#34d399');
     else pill(W * 0.5, H * 0.20, '🌿 2.4 Ga · CYANOBACTERIA: SUNLIGHT + H₂O + CO₂ → O₂', '#6ee7b7');
   } else if (partId === 10) {
-    // Great Oxidation -> Snowball Earth -> Eukaryotes
-    if (prog < 0.48) pill(W * 0.5, H * 0.22, '❄️ GREAT OXIDATION · BLUE SKY · OZONE · SNOWBALL EARTH', '#bae6fd');
-    else pill(W * 0.5, H * 0.22, '✨ THE THAW · COMPLEX EUKARYOTIC CELLS EMERGE', '#fde047');
+    // Great Oxidation -> Ozone Shield -> Snowball Earth -> Eukaryotic Cell Cutaway
+    if (prog < 0.48) {
+      pill(W * 0.5, H * 0.20, '❄️ GREAT OXIDATION · OZONE (O₃) SHIELD · SNOWBALL EARTH', '#bae6fd');
+      ctx.strokeStyle = 'rgba(56,189,248,0.65)'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, 195, -Math.PI * 0.8, -Math.PI * 0.2); ctx.stroke();
+    } else {
+      pill(W * 0.5, H * 0.20, '✨ THE THAW · COMPLEX EUKARYOTIC CELLS EMERGE', '#fde047');
+      // Animated Eukaryotic Cell cutaway (bottom-right)
+      const cx = W * 0.80, cy = H * 0.56;
+      ctx.fillStyle = 'rgba(16,185,129,0.22)'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 78, 56, Math.sin(t) * 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#a78bfa'; ctx.beginPath(); ctx.arc(cx - 10, cy, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.ellipse(cx + 34, cy - 12, 14, 7, 0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.fillText('EUKARYOTE', cx, cy + 74);
+    }
   }
   ctx.restore();
 }
