@@ -107,7 +107,7 @@ export function createVastHoneycombWorld(canvas) {
       refs.bee5.rotation.y = Math.sin(time * 1.2) * 0.28;
 
       refs.synOuter.rotation.z = time * 0.25;
-      refs.synInner.rotation.z = time * 0.25;
+      refs.synInner.rotation.z = 0;
       refs.synRing.rotation.z = -time * 0.4;
 
       renderer.render(scene, camera);

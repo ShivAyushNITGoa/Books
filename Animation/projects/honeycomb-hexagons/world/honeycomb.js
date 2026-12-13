@@ -1,41 +1,76 @@
-// Dedicated World Element: Honeycomb Canyon, Honey Stalactites, Pollen & 6 Story Zones
+// Dedicated World Element: Realistic Hollow Beeswax Honeycomb Cells, Wooden Langstroth Frame,
+// Recessed Glossy Amber Honey Pools, Geometry Lab, Warm Wax Morph, and Mr. Syn 3D Logo Medallion.
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 import { createDetailedBee } from './bee.js';
 
-export function makeHexPrism(radius, depth, mat, morph = 1) {
-  const shape = new THREE.Shape();
-  const steps = 48;
+// Build a morphable 2D contour (morph 0 = circle, morph 1 = crisp hexagon)
+function buildContourPoints(radius, morph, steps = 48) {
+  const pts = [];
   for (let i = 0; i <= steps; i++) {
     const a = (i / steps) * Math.PI * 2 - Math.PI / 6;
     const sector = ((a + Math.PI / 6) % (Math.PI / 3) + Math.PI / 3) % (Math.PI / 3) - Math.PI / 6;
     const hexR = (radius * Math.cos(Math.PI / 6)) / Math.cos(sector);
     const r = radius * (1 - morph) + hexR * morph;
-    const x = Math.cos(a) * r;
-    const y = Math.sin(a) * r;
-    if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+    pts.push(new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r));
   }
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 2,
+  return pts;
+}
+
+// REALISTIC HOLLOW HONEYCOMB CELL: thin beeswax wall (outer contour minus inner hole)
+// + recessed glossy translucent amber liquid honey pool inside!
+export function makeRealisticHoneycombCell(radius, depth, waxMat, liquidHoneyMat, morph = 1, fillLevel = 0.65) {
+  const group = new THREE.Group();
+  const wallThickness = radius * 0.14;
+
+  // Hollow extruded beeswax wall
+  const outerShape = new THREE.Shape(buildContourPoints(radius, morph));
+  const innerHole = new THREE.Path(buildContourPoints(radius - wallThickness, morph).reverse());
+  outerShape.holes.push(innerHole);
+
+  const wallGeo = new THREE.ExtrudeGeometry(outerShape, {
+    depth,
+    bevelEnabled: true,
+    bevelThickness: 0.035,
+    bevelSize: 0.025,
+    bevelSegments: 2,
   });
-  geo.center();
-  return new THREE.Mesh(geo, mat);
+  wallGeo.center();
+  group.add(new THREE.Mesh(wallGeo, waxMat));
+
+  // Recessed glossy amber honey pool seated inside the hollow cavity
+  if (fillLevel > 0) {
+    const poolShape = new THREE.Shape(buildContourPoints(radius - wallThickness * 0.92, morph));
+    const poolGeo = new THREE.ShapeGeometry(poolShape);
+    const pool = new THREE.Mesh(poolGeo, liquidHoneyMat);
+    pool.position.z = -depth * 0.5 + depth * fillLevel;
+    group.add(pool);
+  }
+
+  return group;
 }
 
 export function buildHoneycombWorld(scene) {
-  const honeyMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf59e0b, emissive: 0x78350f, emissiveIntensity: 0.24,
-    roughness: 0.18, metalness: 0.14, clearcoat: 0.88, clearcoatRoughness: 0.12
+  // Realistic warm pale-gold beeswax material
+  const waxMat = new THREE.MeshPhysicalMaterial({
+    color: 0xf4cf6b, emissive: 0x6b440a, emissiveIntensity: 0.14,
+    roughness: 0.42, metalness: 0.04, clearcoat: 0.35, clearcoatRoughness: 0.3
+  });
+  // Realistic deep translucent glossy amber liquid honey
+  const liquidHoneyMat = new THREE.MeshPhysicalMaterial({
+    color: 0xd97706, emissive: 0x92400e, emissiveIntensity: 0.28,
+    roughness: 0.06, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.05
   });
   const warmWaxMat = new THREE.MeshPhysicalMaterial({
-    color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.35,
-    roughness: 0.28, metalness: 0.05, clearcoat: 0.55
+    color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.32,
+    roughness: 0.35, metalness: 0.04, clearcoat: 0.5
   });
-  const circleMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.28, metalness: 0.2 });
+  const woodFrameMat = new THREE.MeshStandardMaterial({ color: 0xa47148, roughness: 0.78 });
+  const circleMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.28, metalness: 0.18 });
   const squareMat = new THREE.MeshStandardMaterial({ color: 0xfb923c, roughness: 0.3, metalness: 0.15 });
   const triMat = new THREE.MeshStandardMaterial({ color: 0xa78bfa, roughness: 0.3, metalness: 0.15 });
   const gapMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.85 });
 
-  // 1200 floating golden pollen motes
+  // 1200 floating sunlit pollen motes
   const pollenGeo = new THREE.BufferGeometry();
   const pollenPos = new Float32Array(1200 * 3);
   for (let i = 0; i < 1200; i++) {
@@ -46,13 +81,13 @@ export function buildHoneycombWorld(scene) {
   pollenGeo.setAttribute('position', new THREE.BufferAttribute(pollenPos, 3));
   const pollen = new THREE.Points(
     pollenGeo,
-    new THREE.PointsMaterial({ color: 0xfef08a, size: 0.18, transparent: true, opacity: 0.78 })
+    new THREE.PointsMaterial({ color: 0xfef08a, size: 0.16, transparent: true, opacity: 0.72 })
   );
   scene.add(pollen);
 
   // Twin Towering Honeycomb Canyon Walls & Honey Stalactites
-  const archMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.52, metalness: 0.18 });
-  const dropGeo = new THREE.ConeGeometry(0.28, 1.3, 8);
+  const archMat = new THREE.MeshStandardMaterial({ color: 0x7c4a1a, roughness: 0.62, metalness: 0.1 });
+  const dropGeo = new THREE.ConeGeometry(0.24, 1.15, 8);
   dropGeo.rotateX(Math.PI);
   for (let z = -16; z >= -196; z -= 14) {
     const arch = new THREE.Mesh(new THREE.TorusGeometry(12.2, 0.42, 8, 6), archMat);
@@ -60,12 +95,12 @@ export function buildHoneycombWorld(scene) {
     arch.rotation.z = Math.PI / 6;
     scene.add(arch);
     for (let dx = -3; dx <= 3; dx += 3) {
-      const drop = new THREE.Mesh(dropGeo, honeyMat);
+      const drop = new THREE.Mesh(dropGeo, liquidHoneyMat);
       drop.position.set(dx, 10.6, z);
       scene.add(drop);
     }
     [-10.8, 10.8].forEach(sx => {
-      const pillar = makeHexPrism(2.2, 4.5, honeyMat, 1);
+      const pillar = makeRealisticHoneycombCell(2.2, 3.8, waxMat, liquidHoneyMat, 1, 0.55);
       pillar.rotation.y = Math.PI / 2;
       pillar.position.set(sx, 0.5 + (Math.abs(z) % 3) * 1.1, z);
       scene.add(pillar);
@@ -82,16 +117,28 @@ export function buildHoneycombWorld(scene) {
     swarm.push(wb);
   }
 
-  // ZONE 1 (z = 0): Sunlit Meadow Hive Wall + Bee Architect
+  // ZONE 1 (z = 0): Realistic Hollow Honeycomb mounted inside a Wooden Langstroth Hive Frame!
   const z1 = new THREE.Group();
-  const r1 = 1.15, dx1 = r1 * Math.sqrt(3), dy1 = r1 * 1.5;
+  const r1 = 1.05, dx1 = r1 * Math.sqrt(3), dy1 = r1 * 1.5;
   for (let row = -2; row <= 2; row++) {
     for (let col = -1; col <= 2; col++) {
-      const cell = makeHexPrism(r1 - 0.04, 0.9, honeyMat, 1);
+      const fill = ((row + col + 6) % 3 === 0) ? 0.35 : 0.72;
+      const cell = makeRealisticHoneycombCell(r1, 0.95, waxMat, liquidHoneyMat, 1, fill);
       cell.position.set(1.6 + col * dx1 + (Math.abs(row) % 2 ? dx1 / 2 : 0), row * dy1, -1.8);
       z1.add(cell);
     }
   }
+  // Logical Wooden Langstroth Comb Frame holding the honeycomb
+  const frameTop = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.42, 1.25), woodFrameMat);
+  frameTop.position.set(2.8, 4.15, -1.8);
+  const frameBot = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.36, 1.25), woodFrameMat);
+  frameBot.position.set(2.8, -4.15, -1.8);
+  const frameL = new THREE.Mesh(new THREE.BoxGeometry(0.38, 8.6, 1.25), woodFrameMat);
+  frameL.position.set(-1.2, 0, -1.8);
+  const frameR = new THREE.Mesh(new THREE.BoxGeometry(0.38, 8.6, 1.25), woodFrameMat);
+  frameR.position.set(6.8, 0, -1.8);
+  z1.add(frameTop, frameBot, frameL, frameR);
+
   const bee1 = createDetailedBee({ glasses: true, hasCap: true });
   bee1.position.set(-1.35, -0.35, 1.4);
   bee1.rotation.y = 0.58;
@@ -99,18 +146,17 @@ export function buildHoneycombWorld(scene) {
   z1.add(bee1);
   scene.add(z1);
 
-  // ZONE 2 (z = -34): Geometry Lab
+  // ZONE 2 (z = -34): Geometry Lab (Hollow Cylinders + Squares + Triangles + Realistic Hollow Hexagons)
   const z2 = new THREE.Group();
   z2.position.set(0, 0, -34);
   const cr = 0.82;
   for (let row = 0; row < 2; row++) {
     for (let col = -1; col <= 1; col++) {
-      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(cr - 0.03, cr - 0.03, 0.7, 28), circleMat);
-      cyl.rotation.x = Math.PI / 2;
+      const cyl = makeRealisticHoneycombCell(cr, 0.7, circleMat, circleMat, 0.0, 0.0);
       cyl.position.set(col * cr * 2 + (row ? cr * 0.6 : 0), 2.5 - row * cr * 1.8, 0);
       z2.add(cyl);
       if (col < 1 && row === 0) {
-        const gap = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 12), gapMat);
+        const gap = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), gapMat);
         gap.position.set(col * cr * 2 + cr, 2.5 - cr * 0.75, 0.25);
         z2.add(gap);
       }
@@ -127,7 +173,7 @@ export function buildHoneycombWorld(scene) {
   const z2Hexes = [];
   const hr2 = 0.95, dx2 = hr2 * Math.sqrt(3), dy2 = hr2 * 1.5;
   [[-dx2, -1.3], [0, -1.3], [dx2, -1.3], [-dx2 / 2, -1.3 - dy2], [dx2 / 2, -1.3 - dy2], [0, -1.3 - dy2 * 2]].forEach(([tx, ty], i) => {
-    const h = makeHexPrism(hr2 - 0.03, 0.75, honeyMat, 1);
+    const h = makeRealisticHoneycombCell(hr2, 0.85, waxMat, liquidHoneyMat, 1, 0.68);
     h.userData = { tx, ty, i };
     h.position.set(tx, ty, 0);
     z2.add(h);
@@ -146,20 +192,20 @@ export function buildHoneycombWorld(scene) {
   z2.add(calc);
   scene.add(z2);
 
-  // ZONE 3 (z = -68): Towering Honeycomb Pantry Hall
+  // ZONE 3 (z = -68): Towering Realistic Hollow Honeycomb Pantry Hall
   const z3 = new THREE.Group();
   z3.position.set(0, 0, -68);
   const r3 = 1.0, dx3 = r3 * Math.sqrt(3), dy3 = r3 * 1.5;
   for (let row = -2; row <= 2; row++) {
     for (let col = -2; col <= 2; col++) {
-      const c = makeHexPrism(r3 - 0.03, 1.2 + Math.abs(col) * 0.2, honeyMat, 1);
+      const c = makeRealisticHoneycombCell(r3, 1.25, waxMat, liquidHoneyMat, 1, 0.72);
       c.position.set(col * dx3 + (Math.abs(row) % 2 ? dx3 / 2 : 0), 1.4 + row * dy3, -1.0);
       z3.add(c);
     }
   }
   scene.add(z3);
 
-  // ZONE 4 (z = -104): Warm Wax Physics Chamber
+  // ZONE 4 (z = -104): Warm Wax Physics Chamber (Hollow Rounded Tubes -> Hollow 120° Hexagons!)
   const z4 = new THREE.Group();
   z4.position.set(0, 0, -104);
   const warmLight = new THREE.PointLight(0xfb923c, 0.5, 24);
@@ -170,8 +216,12 @@ export function buildHoneycombWorld(scene) {
   const z4RoundGroup = new THREE.Group();
   const z4HexGroup = new THREE.Group();
   z4Coords.forEach(([x, y]) => {
-    const rc = makeHexPrism(r4 - 0.03, 1.1, warmWaxMat, 0.0); rc.position.set(x, y, 0); z4RoundGroup.add(rc);
-    const hc = makeHexPrism(r4 - 0.03, 1.1, warmWaxMat, 1.0); hc.position.set(x, y, 0); z4HexGroup.add(hc);
+    const rc = makeRealisticHoneycombCell(r4, 1.15, warmWaxMat, liquidHoneyMat, 0.0, 0.45);
+    rc.position.set(x, y, 0);
+    z4RoundGroup.add(rc);
+    const hc = makeRealisticHoneycombCell(r4, 1.15, warmWaxMat, liquidHoneyMat, 1.0, 0.65);
+    hc.position.set(x, y, 0);
+    z4HexGroup.add(hc);
   });
   z4.add(z4RoundGroup, z4HexGroup);
   const workerBee = createDetailedBee({ glasses: false, hasCap: false });
@@ -179,13 +229,14 @@ export function buildHoneycombWorld(scene) {
   z4.add(workerBee);
   scene.add(z4);
 
-  // ZONE 5 (z = -142): Grand Honeycomb Cathedral + Proud Bee Architect
+  // ZONE 5 (z = -142): Grand Realistic Honeycomb Cathedral + Proud Bee Architect
   const z5 = new THREE.Group();
   z5.position.set(0, 0, -142);
   const r5 = 0.92, dx5 = r5 * Math.sqrt(3), dy5 = r5 * 1.5;
   for (let row = -3; row <= 3; row++) {
     for (let col = -3; col <= 3; col++) {
-      const c = makeHexPrism(r5 - 0.03, 1.1, honeyMat, 1);
+      const fill = ((row + col + 10) % 4 === 0) ? 0.35 : 0.78;
+      const c = makeRealisticHoneycombCell(r5, 1.1, waxMat, liquidHoneyMat, 1, fill);
       c.position.set(col * dx5 + (Math.abs(row) % 2 ? dx5 / 2 : 0), row * dy5, -2.5);
       z5.add(c);
     }
@@ -198,12 +249,21 @@ export function buildHoneycombWorld(scene) {
   z5.add(bee5);
   scene.add(z5);
 
-  // ZONE 6 (z = -182): Mr. Syn Branded Sanctuary
+  // ZONE 6 (z = -182): Mr. Syn Branded Sanctuary with the ACTUAL Attached Circular Mascot Logo!
   const z6 = new THREE.Group();
   z6.position.set(0, 0, -182);
-  const synOuter = makeHexPrism(2.8, 0.65, honeyMat, 1);
-  const synInner = makeHexPrism(2.25, 0.78, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.4 }), 1);
-  const synRing = new THREE.Mesh(new THREE.TorusGeometry(3.5, 0.08, 12, 6), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+  const logoTex = new THREE.TextureLoader().load('./assets/mr-syn-logo.png');
+  logoTex.colorSpace = THREE.SRGBColorSpace;
+  const synOuter = makeRealisticHoneycombCell(3.3, 0.65, waxMat, liquidHoneyMat, 1, 0.0);
+  const synInner = new THREE.Mesh(
+    new THREE.CircleGeometry(2.55, 64),
+    new THREE.MeshBasicMaterial({ map: logoTex })
+  );
+  synInner.position.z = 0.38;
+  const synRing = new THREE.Mesh(
+    new THREE.TorusGeometry(3.65, 0.08, 12, 6),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+  );
   synRing.rotation.z = Math.PI / 6;
   z6.add(synOuter, synInner, synRing);
   scene.add(z6);
