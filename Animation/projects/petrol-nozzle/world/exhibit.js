@@ -162,6 +162,29 @@ function buildNozzle(items) {
   caution.position.set(5.6, -0.28, 0.49);
   g.add(caution);
 
+  // ── machined furniture: segment collars, stiffener ribs, brand paint ──
+  for (const cx of [1.4, 3.8, 6.4]) {
+    const collar = arcBandX(0.63, 0.545, Math.PI / 2, Math.PI * 2, 0.16, M.steelDark);
+    collar.position.x = cx;
+    g.add(collar);
+  }
+  // painted brand band near the butt (station identity on the hero prop)
+  const redBand = arcBandX(0.575, 0.545, Math.PI / 2, Math.PI * 2, 2.2, M.paintRedDeep);
+  redBand.position.x = 6.9;
+  g.add(redBand);
+  // longitudinal ribs on the closed quadrants (never across the cut window)
+  for (const phi of [Math.PI, Math.PI * 3 / 4, Math.PI * 5 / 4, Math.PI * 3 / 2]) {
+    const rib = box(9.5, 0.05, 0.13, M.steelDark, 4.75,
+      Math.sin(phi) * 0.565, Math.cos(phi) * 0.565);
+    rib.rotation.x = Math.PI / 2 - phi;
+    g.add(rib);
+  }
+  // tube→handle transition cone (painted, joins the spout to the grip body)
+  const transition = cyl(0.75, 0.55, 0.9, M.paintRedDeep, 24);
+  transition.rotation.z = -Math.PI / 2;
+  transition.position.x = 9.95;
+  g.add(transition);
+
   // tip face: ring with the big outlet bore
   const face = new T.Shape();
   face.absarc(0, 0, 0.55, 0, Math.PI * 2, false);
@@ -174,6 +197,15 @@ function buildNozzle(items) {
   faceMesh.position.x = -0.07;
   faceMesh.castShadow = faceMesh.receiveShadow = true;
   g.add(faceMesh);
+  // chrome mouth lip + underside latch hook (classic spout furniture)
+  const lipRing = new T.Mesh(new T.TorusGeometry(0.55, 0.05, 8, 36), M.chrome);
+  lipRing.rotation.y = Math.PI / 2;
+  lipRing.position.x = 0.01;
+  g.add(lipRing);
+  g.add(at(box(0.34, 0.16, 0.14, dark, 0.5, -0.58, 0)));
+  const hookBump = ball(0.07, M.chrome, 10);
+  hookBump.position.set(0.32, -0.62, 0);
+  g.add(hookBump);
   // dark outlet throat
   const throat = cyl(0.40, 0.36, 0.5, fresh({color: 0x0a0c10, roughness: 0.9, side: T.DoubleSide}), 24);
   throat.rotation.z = -Math.PI / 2; throat.position.x = 0.18;
@@ -234,9 +266,11 @@ function buildNozzle(items) {
   }
 
   // sensing passage: glass tube from the hole back to the handle chamber
+  // Radius ~0.60: the tube must ride PROUD of the shell (r 0.55) or the hero
+  // passage is buried in the wall — pass-5 fix.
   const sensePts = [
-    [0.35, -0.383, 0.282], [1.6, -0.40, 0.24], [4.5, -0.40, 0.24],
-    [7.5, -0.40, 0.24], [9.6, -0.34, 0.24], [10.6, -0.2, 0.22], [11.12, -0.02, 0.12],
+    [0.35, -0.50, 0.37], [1.6, -0.52, 0.31], [4.5, -0.52, 0.31],
+    [7.5, -0.52, 0.31], [9.6, -0.45, 0.31], [10.6, -0.2, 0.22], [11.12, -0.02, 0.12],
   ].map(p => new T.Vector3(...p));
   const senseCurve = new T.CatmullRomCurve3(sensePts);
   const senseTube = new T.Mesh(
@@ -252,6 +286,9 @@ function buildNozzle(items) {
   g.add(senseCore);
   items.senseCore = senseCore;
   items.senseCurve = senseCurve;
+  // glass stub bridging the wall hole out to the external tube
+  g.add(rod([0.38, -0.35, 0.28], [0.35, -0.50, 0.37], 0.05,
+    fresh({color: 0xdfeef7, roughness: 0.2, transparent: true, opacity: 0.6})));
   // chevrons race down the passage while the air is drawn (hole → handle)
   items.airChevrons = [];
   const chevM = emissive(0x9ff2ff, 2.2);
@@ -288,7 +325,7 @@ function buildNozzle(items) {
 
   /* ---------------- handle: cutaway shell + mechanism ---------------- */
   const handle = new T.Group();
-  const hShell = mat(0x2c3036, 0.6, 0.6);
+  const hShell = M.paintRedDeep;         // painted grip body (redesign)
   handle.add(at(box(4.3, 2.0, 0.18, hShell), 12.45, 0.1, -0.91));            // north wall
   handle.add(at(box(4.3, 0.18, 2.0, hShell), 12.45, 1.01, 0));               // top
   handle.add(at(box(4.3, 0.18, 2.0, hShell), 12.45, -0.81, 0));              // bottom
@@ -314,9 +351,9 @@ function buildNozzle(items) {
     }
   }
   // back wall + screws (the shell is a machined part)
-  handle.add(at(box(4.0, 1.7, 0.04, fresh({color: 0x9aa6b4, roughness: 0.3, metalness: 0.7, transparent: true, opacity: 0.16, depthWrite: false})), 12.45, 0.1, -0.8));
+  handle.add(at(box(4.0, 1.7, 0.04, fresh({color: 0x141c26, roughness: 0.15, metalness: 0.5, transparent: true, opacity: 0.55, depthWrite: false})), 12.45, 0.1, -0.8));
   for (const [sx, sy] of [[10.7, 0.75], [14.2, 0.75], [10.7, -0.55], [14.2, -0.55]]) {
-    const screw = cyl(0.05, 0.05, 0.04, mat(0x8f959e, 0.3, 0.85), 10);
+    const screw = cyl(0.05, 0.05, 0.04, M.brass, 10);
     screw.rotation.x = Math.PI / 2; screw.position.set(sx, sy, -0.78);
     handle.add(screw);
   }
@@ -442,6 +479,45 @@ function buildTankNeck(items) {
   lip.position.set(7.0, 7.3, 6.0);
   g.add(lip);
 
+  // ── structure & identity: corner posts, flanges, skirt, painted band ──
+  for (const [px, pz] of [[4.62, 3.62], [9.38, 3.62]]) {
+    g.add(at(box(0.3, 4.2, 0.3, M.steelDark), px, 2.95, pz));   // north corners
+  }
+  g.add(at(box(5.5, 0.14, 0.4, M.steelDark), 7.0, 5.06, 3.62)); // north flange
+  g.add(at(box(0.4, 0.14, 5.4, M.steelDark), 4.62, 5.06, 6.0)); // west flange
+  g.add(at(box(0.4, 0.14, 5.4, M.steelDark), 9.38, 5.06, 6.0)); // east flange
+  g.add(at(box(5.4, 0.24, 5.4, M.steelDark), 7.0, 0.98, 6.0));  // base skirt
+  // painted identity band (reads on the SW approach and the return)
+  g.add(at(box(0.05, 0.55, 4.9, M.paintRedDeep), 4.47, 4.3, 6.0));
+  g.add(at(box(4.9, 0.55, 0.05, M.paintRedDeep), 7.0, 4.3, 3.47));
+  g.add(at(box(0.05, 0.55, 4.9, M.paintRedDeep), 9.53, 4.3, 6.0));
+  const tankPlaque = new T.Mesh(new T.PlaneGeometry(1.9, 0.7), fresh({
+    map: canvasTex('tank-plaque', 384, 140, (c, w, h) => {
+      c.fillStyle = '#8e2721'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = '#e8e0cd'; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16);
+      c.fillStyle = '#f4f1e8'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '900 52px system-ui, sans-serif';
+      c.fillText('UNLEADED', w / 2, h * 0.38);
+      c.font = '700 32px system-ui, sans-serif';
+      c.fillText('TANK · 30:1 SCALE', w / 2, h * 0.75);
+    }), roughness: 0.6,
+  }));
+  tankPlaque.position.set(4.44, 3.3, 6.4);
+  tankPlaque.rotation.y = -Math.PI / 2;
+  g.add(tankPlaque);
+  // open filler lid on a hinge + hanging chain (the cap the nozzle dives past)
+  const lid = cyl(0.52, 0.52, 0.07, M.chrome, 24);
+  lid.position.set(7.0, 7.62, 4.85);
+  lid.rotation.x = 1.15;
+  g.add(lid);
+  g.add(rod([7.0, 7.3, 5.35], [7.0, 7.55, 5.02], 0.04, M.steelDark));
+  for (let i = 0; i < 5; i++) {
+    const link = new T.Mesh(new T.TorusGeometry(0.05, 0.014, 6, 12), M.chrome);
+    link.position.set(7.38, 7.3 - i * 0.09, 5.12 + i * 0.025);
+    link.rotation.y = i * 0.9;
+    g.add(link);
+  }
+
   // fuel body inside the tank: rises to cover the sensing hole (t≈48)
   const fuelM = fresh({
     color: 0xd9a441, emissive: 0x7a5a14, emissiveIntensity: 0.45,
@@ -501,6 +577,15 @@ function buildPlinth(scene, items) {
   diamond.rotation.z = Math.PI / 4;
   diamond.position.set(24.6, 0.5, 10.03);
   g.add(diamond);
+  // hazard band also on the plinth's west/east faces (seen on approach/exit)
+  const hazardW = new T.Mesh(new T.PlaneGeometry(7.9, 0.3), hazard.material);
+  hazardW.rotation.y = -Math.PI / 2;
+  hazardW.position.set(3.93, 0.42, 6);
+  g.add(hazardW);
+  const hazardE = new T.Mesh(new T.PlaneGeometry(7.9, 0.3), hazard.material);
+  hazardE.rotation.y = Math.PI / 2;
+  hazardE.position.set(27.07, 0.42, 6);
+  g.add(hazardE);
   // recessed uplights along the plinth base
   for (const ux of [6.5, 11.5, 16.5, 21.5, 26.0]) {
     const up = cyl(0.08, 0.08, 0.04, emissive(0xffe6c0, 1.9), 10);

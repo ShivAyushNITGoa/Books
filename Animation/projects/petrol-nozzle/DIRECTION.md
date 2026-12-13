@@ -256,3 +256,24 @@ caption band min 0.131) · audio probe OK. Render still `preview-only`.
   worst black0.0011, worst blown0.0057, captions on every frame.
 - Note: `read_file` image display served stale frames this pass; content verified
   via PIL row samples + ASCII luminance maps (files themselves are correct).
+
+## Pass 6 — nozzle & tank hero fix (user: "petrol nozzle and tank are very bad looking — fix all")
+
+- **Bug fixed:** the sensing tube/chevrons/traveller curve sat at radius 0.47 INSIDE
+  the shell wall (0.40–0.55) — the film's hero "tiny passage" was buried and invisible.
+  Curve rescaled to radius ≈0.60 (rides proud of the shell) + glass stub bridging the
+  wall hole to the external tube; all air-beat visuals follow the same curve.
+- **Nozzle dressed:** three machined segment collars (sectioned like the shell),
+  four longitudinal stiffener ribs on closed quadrants only, painted deep-red brand
+  band near the butt, red transition cone joining spout→grip, chrome mouth lip,
+  underside latch hook + chrome bump. Handle grip body repainted deep red, back
+  glass panel darkened to smoke (was a pale sky-mirror), screws → brass.
+- **Tank dressed:** north corner posts, top flanges (N/W/E), base skirt, painted
+  red identity band on three exterior faces, "UNLEADED ·30:1 SCALE" plaque on the
+  west face, open chrome filler lid on a hinge with hanging chain links. Cut rims +
+  bolt rows (section convention) left untouched.
+- **Plinth:** hazard band added to west/east faces (approach/exit views).
+- **Gates:** production **10/10**; browser **PASS** (0 issues, 478 meshes, 0 errors);
+  QA `output/pass6/`28 frames — worst black0.0011, worst blown0.0157 (<0.04 gate),
+  captions on every frame. Hero checks: red paint2.1% of the demo-wide frame,
+  air-blue12% on the air beat.
