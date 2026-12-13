@@ -930,6 +930,52 @@ function buildI(scene) {
   } };
 }
 
+function buildY(scene) {
+  const G = new THREE.Group(); scene.add(G);
+  G.add(groundPlane(36, 36, groundTex('#c8bda4', ['#d6ccb4', '#b8ad94', '#e0d6be'], 133)));
+  // Aegean sea: broad teal slab covering the back half, surface just above the sand
+  G.add(at(box(40, 0.5, 16, flat(0x2f6f86, 0.98)), 0, -0.2, -14.5));
+  // headland platform on the left
+  G.add(at(box(9, 1.4, 7, flat(0xb5a88c, 1)), -4.5, 0.7, -9.5));
+  // small Greek temple on the headland
+  const tem = new THREE.Group();
+  tem.add(at(box(4.6, 0.34, 3.2, flat(0xd8d2c2, 0.92)), 0, 0.17, 0));
+  tem.add(at(box(4.1, 0.3, 2.7, flat(0xe2dccc, 0.92)), 0, 0.49, 0));
+  for (const [x, z] of [[-1.6, -0.95], [-0.53, -0.95], [0.53, -0.95], [1.6, -0.95], [-1.6, 0.95], [1.6, 0.95]])
+    tem.add(at(cyl(0.15, 0.18, 2.1, flat(0xe8e1d4, 0.9), 12), x, 1.7, z));
+  tem.add(at(box(4.3, 0.34, 2.9, flat(0xd9d2c4, 0.9)), 0, 2.9, 0));
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 2.2, 0.95, 3), flat(0xe4ddd0, 0.9));
+  ped.rotation.x = Math.PI / 2; ped.position.set(0, 3.5, 0); tem.add(ped);
+  tem.position.set(-4.6, 1.4, -9.6); tem.rotation.y = 0.18; G.add(tem);
+  // HERO: merchant ship with square sail
+  const ship = new THREE.Group();
+  const hull = box(3.2, 0.62, 1.0, flat(0x6a4a30, 0.9)); hull.position.set(0, 0.1, 0); ship.add(hull);
+  ship.add(at(box(0.9, 0.5, 0.86, flat(0x7a5a3c, 0.9)), -1.3, 0.5, 0));
+  const bow = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.1, 4), flat(0x6a4a30, 0.9));
+  bow.rotation.z = -Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.position.set(1.9, 0.1, 0); ship.add(bow);
+  ship.add(at(cyl(0.05, 0.06, 2.7, flat(0x5a4a34, 0.8), 8), 0, 1.7, 0));
+  ship.add(at(box(2.2, 0.07, 0.07, flat(0x5a4a34, 0.8)), 0, 2.6, 0));
+  const sail = box(1.9, 1.5, 0.05, flat(0xe8dfc8, 0.95)); sail.position.set(0, 1.75, 0); ship.add(sail);
+  ship.position.set(2.6, 0.0, -8.6); ship.rotation.y = -0.35; G.add(ship);
+  // quay stones + amphorae + crate on the beach
+  for (let i = 0; i < 4; i++) G.add(at(box(0.8, 0.25, 0.6, flat(0xc4b89c, 0.95)), 4.0 + (i % 2) * 1.1, 0.12, -3.6 - Math.floor(i / 2) * 0.7));
+  for (let i = 0; i < 4; i++)
+    G.add(at(cyl(0.14, 0.09, 0.46, flat(0xb5764c, 0.9), 10), 3.5 + i * 0.4, 0.5, -3.2 + (i % 2) * 0.3));
+  G.add(at(box(0.6, 0.44, 0.6, flat(0xa8845c, 0.92)), 5.3, 0.22, -3.0));
+  // distant islands
+  G.add(at(box(9, 1.5, 3, flat(0x6f8a7a, 1)), -7, 0.5, -19));
+  G.add(at(box(7, 0.9, 2.6, flat(0x7a9484, 1)), 9, 0.3, -20));
+  // front parallax
+  G.add(at(cyl(0.2, 0.28, 0.55, flat(0xc0b49a, 0.9), 12), -5.2, 0.28, 0.5));
+  G.add(at(box(0.9, 0.55, 0.7, flat(0xb9ad92, 0.92)), 5.3, 0.28, 0.6));
+  lacquer(G);
+  return { group: G, at: { hero: V3(2.6, 1.4, -8.6), temple: V3(-4.6, 3.2, -9.6), quay: V3(4.5, 0.5, -3.4) }, items: {}, anim(t) {
+    ship.position.y = Math.sin(t * 0.9) * 0.06;
+    ship.rotation.z = Math.sin(t * 0.9 + 0.6) * 0.03;
+    sail.rotation.y = Math.sin(t * 1.3) * 0.05;
+  } };
+}
+
 // ------------------------------------------------------------- stage moods
 export const WORLD_META = {
   T: { build: buildT, mood: 'dusk', where: 'indoor', fov: 46, halfW: 3.6, zMin: -4.6 },
@@ -947,6 +993,7 @@ export const WORLD_META = {
   O: { build: buildO, mood: 'night', where: 'outdoor', fov: 47, halfW: 7.0, zMin: -6.0 },
   J: { build: buildJ, mood: 'day', where: 'outdoor', fov: 47, halfW: 6.5, zMin: -5.5 },
   I: { build: buildI, mood: 'day', where: 'outdoor', fov: 46, halfW: 7.5, zMin: -6.0 },
+  Y: { build: buildY, mood: 'day', where: 'outdoor', fov: 47, halfW: 6.5, zMin: -5.5 },
 };
 
 export const LOOK = {

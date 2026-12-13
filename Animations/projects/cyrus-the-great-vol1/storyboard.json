@@ -41,7 +41,7 @@
  {
   "shot": "vol1-s003",
   "startFrame": 216,
-  "endFrame": 315,
+  "endFrame": 268,
   "action": "Temple lamp burns low",
   "camera": "dolly-in",
   "storyObjects": [
@@ -53,35 +53,9 @@
  },
  {
   "shot": "vol1-s004",
-  "startFrame": 315,
-  "endFrame": 417,
+  "startFrame": 268,
+  "endFrame": 315,
   "action": "Clay cylinder turns on the table",
-  "camera": "push-in",
-  "storyObjects": [
-   "T"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Temple stone floor y=0"
- },
- {
-  "shot": "vol1-s005",
-  "startFrame": 417,
-  "endFrame": 471,
-  "action": "Cuneiform lines catch the lamp light",
-  "camera": "dolly-in",
-  "storyObjects": [
-   "T"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Temple stone floor y=0"
- },
- {
-  "shot": "vol1-s006",
-  "startFrame": 471,
-  "endFrame": 533,
-  "action": "Scribe presses the stylus",
   "camera": "pan-x",
   "storyObjects": [
    "T"
@@ -91,35 +65,113 @@
   "ground": "Temple stone floor y=0"
  },
  {
-  "shot": "vol1-s007",
-  "startFrame": 533,
-  "endFrame": 636,
-  "action": "Temple lamp burns low",
-  "camera": "push-in",
+  "shot": "vol1-s005",
+  "startFrame": 315,
+  "endFrame": 370,
+  "action": "Persepolis columns stand ruined",
+  "camera": "orbit",
   "storyObjects": [
-   "T"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Temple stone floor y=0"
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol1-s006",
+  "startFrame": 370,
+  "endFrame": 417,
+  "action": "Book pages turn to Cyrus",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol1-s007",
+  "startFrame": 417,
+  "endFrame": 471,
+  "action": "The cylinder rests under glass",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol1-s008",
-  "startFrame": 636,
-  "endFrame": 735,
-  "action": "Clay cylinder turns on the table",
-  "camera": "orbit",
+  "startFrame": 471,
+  "endFrame": 533,
+  "action": "Museum spotlights find the clay",
+  "camera": "macro-push",
   "storyObjects": [
-   "T"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Temple stone floor y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol1-s009",
+  "startFrame": 533,
+  "endFrame": 590,
+  "action": "Persepolis columns stand ruined",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol1-s010",
+  "startFrame": 590,
+  "endFrame": 636,
+  "action": "Book pages turn to Cyrus",
+  "camera": "pan-y",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol1-s011",
+  "startFrame": 636,
+  "endFrame": 687,
+  "action": "The cylinder rests under glass",
+  "camera": "orbit",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol1-s012",
+  "startFrame": 687,
+  "endFrame": 735,
+  "action": "Museum spotlights find the clay",
+  "camera": "push-in",
+  "storyObjects": [
+   "X"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Museum floor y=0"
+ },
+ {
+  "shot": "vol1-s013",
   "startFrame": 735,
-  "endFrame": 831,
+  "endFrame": 788,
   "action": "Fire altar flame rises",
   "camera": "crane-down",
   "storyObjects": [
@@ -130,11 +182,11 @@
   "ground": "Highland earth y=0"
  },
  {
-  "shot": "vol1-s010",
-  "startFrame": 831,
-  "endFrame": 921,
+  "shot": "vol1-s014",
+  "startFrame": 788,
+  "endFrame": 831,
   "action": "Herders drive the flocks",
-  "camera": "track-x",
+  "camera": "dolly-in",
   "storyObjects": [
    "P"
   ],
@@ -143,9 +195,9 @@
   "ground": "Highland earth y=0"
  },
  {
-  "shot": "vol1-s011",
-  "startFrame": 921,
-  "endFrame": 1009,
+  "shot": "vol1-s015",
+  "startFrame": 831,
+  "endFrame": 921,
   "action": "Persian standard unfurls",
   "camera": "crane-down",
   "storyObjects": [
@@ -156,9 +208,61 @@
   "ground": "Highland earth y=0"
  },
  {
-  "shot": "vol1-s012",
+  "shot": "vol1-s016",
+  "startFrame": 921,
+  "endFrame": 1009,
+  "action": "Mountain wind crosses the highlands",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "P"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Highland earth y=0"
+ },
+ {
+  "shot": "vol1-s017",
   "startFrame": 1009,
   "endFrame": 1078,
+  "action": "Fire altar flame rises",
+  "camera": "crane-down",
+  "storyObjects": [
+   "P"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Highland earth y=0"
+ },
+ {
+  "shot": "vol1-s018",
+  "startFrame": 1078,
+  "endFrame": 1155,
+  "action": "Herders drive the flocks",
+  "camera": "orbit",
+  "storyObjects": [
+   "P"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Highland earth y=0"
+ },
+ {
+  "shot": "vol1-s019",
+  "startFrame": 1155,
+  "endFrame": 1231,
+  "action": "Persian standard unfurls",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "P"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Highland earth y=0"
+ },
+ {
+  "shot": "vol1-s020",
+  "startFrame": 1231,
+  "endFrame": 1308,
   "action": "Mountain wind crosses the highlands",
   "camera": "track-x",
   "storyObjects": [
@@ -169,115 +273,11 @@
   "ground": "Highland earth y=0"
  },
  {
-  "shot": "vol1-s013",
-  "startFrame": 1078,
-  "endFrame": 1155,
-  "action": "Fire altar flame rises",
-  "camera": "dolly-in",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s014",
-  "startFrame": 1155,
-  "endFrame": 1231,
-  "action": "Herders drive the flocks",
-  "camera": "crane-down",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s015",
-  "startFrame": 1231,
-  "endFrame": 1308,
-  "action": "Persian standard unfurls",
-  "camera": "orbit",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s016",
+  "shot": "vol1-s021",
   "startFrame": 1308,
   "endFrame": 1360,
-  "action": "Median cavalry gathers",
-  "camera": "push-in",
-  "storyObjects": [
-   "M"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Palace plaster floor y=0"
- },
- {
-  "shot": "vol1-s017",
-  "startFrame": 1360,
-  "endFrame": 1430,
   "action": "Ecbatana gates stand open",
-  "camera": "track-x",
-  "storyObjects": [
-   "M"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Palace plaster floor y=0"
- },
- {
-  "shot": "vol1-s018",
-  "startFrame": 1430,
-  "endFrame": 1499,
-  "action": "Royal standards line the hall",
   "camera": "push-in",
-  "storyObjects": [
-   "M"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Palace plaster floor y=0"
- },
- {
-  "shot": "vol1-s019",
-  "startFrame": 1499,
-  "endFrame": 1574,
-  "action": "Rebel banners turn south",
-  "camera": "crane-rise",
-  "storyObjects": [
-   "M"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Palace plaster floor y=0"
- },
- {
-  "shot": "vol1-s020",
-  "startFrame": 1574,
-  "endFrame": 1675,
-  "action": "Median cavalry gathers",
-  "camera": "track-x",
-  "storyObjects": [
-   "M"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Palace plaster floor y=0"
- },
- {
-  "shot": "vol1-s021",
-  "startFrame": 1675,
-  "endFrame": 1780,
-  "action": "Ecbatana gates stand open",
-  "camera": "orbit",
   "storyObjects": [
    "M"
   ],
@@ -287,8 +287,8 @@
  },
  {
   "shot": "vol1-s022",
-  "startFrame": 1780,
-  "endFrame": 1856,
+  "startFrame": 1360,
+  "endFrame": 1430,
   "action": "Royal standards line the hall",
   "camera": "crane-rise",
   "storyObjects": [
@@ -300,10 +300,10 @@
  },
  {
   "shot": "vol1-s023",
-  "startFrame": 1856,
-  "endFrame": 1940,
+  "startFrame": 1430,
+  "endFrame": 1499,
   "action": "Rebel banners turn south",
-  "camera": "push-in",
+  "camera": "track-x",
   "storyObjects": [
    "M"
   ],
@@ -313,8 +313,8 @@
  },
  {
   "shot": "vol1-s024",
-  "startFrame": 1940,
-  "endFrame": 1995,
+  "startFrame": 1499,
+  "endFrame": 1574,
   "action": "Median cavalry gathers",
   "camera": "orbit",
   "storyObjects": [
@@ -326,8 +326,60 @@
  },
  {
   "shot": "vol1-s025",
-  "startFrame": 1995,
-  "endFrame": 2049,
+  "startFrame": 1574,
+  "endFrame": 1624,
+  "action": "Ecbatana gates stand open",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s026",
+  "startFrame": 1624,
+  "endFrame": 1675,
+  "action": "Royal standards line the hall",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s027",
+  "startFrame": 1675,
+  "endFrame": 1724,
+  "action": "Rebel banners turn south",
+  "camera": "track-x",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s028",
+  "startFrame": 1724,
+  "endFrame": 1780,
+  "action": "Median cavalry gathers",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s029",
+  "startFrame": 1780,
+  "endFrame": 1856,
   "action": "Ecbatana gates stand open",
   "camera": "track-x",
   "storyObjects": [
@@ -338,74 +390,74 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s026",
-  "startFrame": 2049,
-  "endFrame": 2118,
-  "action": "Royal fire burns on the dais",
-  "camera": "pan-x",
-  "storyObjects": [
-   "A"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Hall stone floor y=0"
- },
- {
-  "shot": "vol1-s027",
-  "startFrame": 2118,
-  "endFrame": 2190,
-  "action": "Envoys approach the king",
-  "camera": "orbit",
-  "storyObjects": [
-   "A"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Hall stone floor y=0"
- },
- {
-  "shot": "vol1-s028",
-  "startFrame": 2190,
-  "endFrame": 2253,
-  "action": "The throne sits in state",
-  "camera": "pan-x",
-  "storyObjects": [
-   "A"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Hall stone floor y=0"
- },
- {
-  "shot": "vol1-s029",
-  "startFrame": 2253,
-  "endFrame": 2322,
-  "action": "Tribute vessels line the hall",
-  "camera": "dolly-in",
-  "storyObjects": [
-   "A"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Hall stone floor y=0"
- },
- {
   "shot": "vol1-s030",
-  "startFrame": 2322,
-  "endFrame": 2387,
-  "action": "Royal fire burns on the dais",
+  "startFrame": 1856,
+  "endFrame": 1940,
+  "action": "Royal standards line the hall",
   "camera": "orbit",
   "storyObjects": [
-   "A"
+   "M"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Hall stone floor y=0"
+  "ground": "Palace plaster floor y=0"
  },
  {
   "shot": "vol1-s031",
-  "startFrame": 2387,
-  "endFrame": 2454,
+  "startFrame": 1940,
+  "endFrame": 1995,
+  "action": "Rebel banners turn south",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s032",
+  "startFrame": 1995,
+  "endFrame": 2049,
+  "action": "Median cavalry gathers",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s033",
+  "startFrame": 2049,
+  "endFrame": 2118,
+  "action": "Tribute vessels line the hall",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Hall stone floor y=0"
+ },
+ {
+  "shot": "vol1-s034",
+  "startFrame": 2118,
+  "endFrame": 2190,
+  "action": "Royal fire burns on the dais",
+  "camera": "pan-x",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Hall stone floor y=0"
+ },
+ {
+  "shot": "vol1-s035",
+  "startFrame": 2190,
+  "endFrame": 2253,
   "action": "Envoys approach the king",
   "camera": "crane-rise",
   "storyObjects": [
@@ -416,10 +468,36 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s032",
-  "startFrame": 2454,
-  "endFrame": 2545,
+  "shot": "vol1-s036",
+  "startFrame": 2253,
+  "endFrame": 2322,
   "action": "The throne sits in state",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Hall stone floor y=0"
+ },
+ {
+  "shot": "vol1-s037",
+  "startFrame": 2322,
+  "endFrame": 2387,
+  "action": "Tribute vessels line the hall",
+  "camera": "pan-x",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Hall stone floor y=0"
+ },
+ {
+  "shot": "vol1-s038",
+  "startFrame": 2387,
+  "endFrame": 2454,
+  "action": "Royal fire burns on the dais",
   "camera": "dolly-in",
   "storyObjects": [
    "A"
@@ -429,7 +507,33 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s033",
+  "shot": "vol1-s039",
+  "startFrame": 2454,
+  "endFrame": 2499,
+  "action": "Envoys approach the king",
+  "camera": "orbit",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Hall stone floor y=0"
+ },
+ {
+  "shot": "vol1-s040",
+  "startFrame": 2499,
+  "endFrame": 2545,
+  "action": "The throne sits in state",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "A"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Hall stone floor y=0"
+ },
+ {
+  "shot": "vol1-s041",
   "startFrame": 2545,
   "endFrame": 2623,
   "action": "Tribute vessels line the hall",
@@ -442,7 +546,7 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s034",
+  "shot": "vol1-s042",
   "startFrame": 2623,
   "endFrame": 2672,
   "action": "Royal fire burns on the dais",
@@ -455,7 +559,7 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s035",
+  "shot": "vol1-s043",
   "startFrame": 2672,
   "endFrame": 2732,
   "action": "Envoys approach the king",
@@ -468,7 +572,7 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s036",
+  "shot": "vol1-s044",
   "startFrame": 2732,
   "endFrame": 2793,
   "action": "The throne sits in state",
@@ -481,7 +585,7 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s037",
+  "shot": "vol1-s045",
   "startFrame": 2793,
   "endFrame": 2864,
   "action": "Tribute vessels line the hall",
@@ -494,9 +598,9 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s038",
+  "shot": "vol1-s046",
   "startFrame": 2864,
-  "endFrame": 2969,
+  "endFrame": 2916,
   "action": "Royal fire burns on the dais",
   "camera": "orbit",
   "storyObjects": [
@@ -507,23 +611,10 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s039",
-  "startFrame": 2969,
-  "endFrame": 3054,
+  "shot": "vol1-s047",
+  "startFrame": 2916,
+  "endFrame": 2969,
   "action": "Envoys approach the king",
-  "camera": "dolly-in",
-  "storyObjects": [
-   "A"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Hall stone floor y=0"
- },
- {
-  "shot": "vol1-s040",
-  "startFrame": 3054,
-  "endFrame": 3105,
-  "action": "The throne sits in state",
   "camera": "crane-rise",
   "storyObjects": [
    "A"
@@ -533,191 +624,48 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s041",
-  "startFrame": 3105,
-  "endFrame": 3160,
-  "action": "Tribute vessels line the hall",
-  "camera": "pan-x",
-  "storyObjects": [
-   "A"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Hall stone floor y=0"
- },
- {
-  "shot": "vol1-s042",
-  "startFrame": 3160,
-  "endFrame": 3230,
-  "action": "Herders drive the flocks",
-  "camera": "track-x",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s043",
-  "startFrame": 3230,
-  "endFrame": 3304,
-  "action": "Persian standard unfurls",
-  "camera": "crane-down",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s044",
-  "startFrame": 3304,
-  "endFrame": 3372,
-  "action": "Mountain wind crosses the highlands",
-  "camera": "track-x",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s045",
-  "startFrame": 3372,
-  "endFrame": 3432,
-  "action": "Fire altar flame rises",
-  "camera": "dolly-in",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s046",
-  "startFrame": 3432,
-  "endFrame": 3508,
-  "action": "Herders drive the flocks",
-  "camera": "crane-down",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s047",
-  "startFrame": 3508,
-  "endFrame": 3572,
-  "action": "Persian standard unfurls",
-  "camera": "dolly-in",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
   "shot": "vol1-s048",
-  "startFrame": 3572,
-  "endFrame": 3644,
-  "action": "Mountain wind crosses the highlands",
-  "camera": "orbit",
+  "startFrame": 2969,
+  "endFrame": 3054,
+  "action": "Museum spotlights find the clay",
+  "camera": "pan-y",
   "storyObjects": [
-   "P"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Highland earth y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol1-s049",
-  "startFrame": 3644,
-  "endFrame": 3717,
-  "action": "Fire altar flame rises",
-  "camera": "dolly-in",
+  "startFrame": 3054,
+  "endFrame": 3105,
+  "action": "Persepolis columns stand ruined",
+  "camera": "orbit",
   "storyObjects": [
-   "P"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Highland earth y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol1-s050",
-  "startFrame": 3717,
-  "endFrame": 3788,
-  "action": "Herders drive the flocks",
-  "camera": "track-x",
+  "startFrame": 3105,
+  "endFrame": 3160,
+  "action": "Book pages turn to Cyrus",
+  "camera": "push-in",
   "storyObjects": [
-   "P"
+   "X"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Highland earth y=0"
+  "ground": "Museum floor y=0"
  },
  {
   "shot": "vol1-s051",
-  "startFrame": 3788,
-  "endFrame": 3842,
-  "action": "Persian standard unfurls",
-  "camera": "orbit",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s052",
-  "startFrame": 3842,
-  "endFrame": 3896,
-  "action": "Mountain wind crosses the highlands",
-  "camera": "track-x",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s053",
-  "startFrame": 3896,
-  "endFrame": 3988,
-  "action": "Fire altar flame rises",
-  "camera": "orbit",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s054",
-  "startFrame": 3988,
-  "endFrame": 4087,
-  "action": "Herders drive the flocks",
-  "camera": "crane-down",
-  "storyObjects": [
-   "P"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Highland earth y=0"
- },
- {
-  "shot": "vol1-s055",
-  "startFrame": 4087,
-  "endFrame": 4168,
+  "startFrame": 3160,
+  "endFrame": 3230,
   "action": "Rebel banners turn south",
   "camera": "crane-rise",
   "storyObjects": [
@@ -728,11 +676,11 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s056",
-  "startFrame": 4168,
-  "endFrame": 4262,
+  "shot": "vol1-s052",
+  "startFrame": 3230,
+  "endFrame": 3304,
   "action": "Median cavalry gathers",
-  "camera": "track-x",
+  "camera": "orbit",
   "storyObjects": [
    "M"
   ],
@@ -741,9 +689,9 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s057",
-  "startFrame": 4262,
-  "endFrame": 4331,
+  "shot": "vol1-s053",
+  "startFrame": 3304,
+  "endFrame": 3372,
   "action": "Ecbatana gates stand open",
   "camera": "crane-rise",
   "storyObjects": [
@@ -754,7 +702,215 @@
   "ground": "Palace plaster floor y=0"
  },
  {
+  "shot": "vol1-s054",
+  "startFrame": 3372,
+  "endFrame": 3432,
+  "action": "Royal standards line the hall",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s055",
+  "startFrame": 3432,
+  "endFrame": 3508,
+  "action": "Rebel banners turn south",
+  "camera": "orbit",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s056",
+  "startFrame": 3508,
+  "endFrame": 3572,
+  "action": "Median cavalry gathers",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s057",
+  "startFrame": 3572,
+  "endFrame": 3644,
+  "action": "Ecbatana gates stand open",
+  "camera": "track-x",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
   "shot": "vol1-s058",
+  "startFrame": 3644,
+  "endFrame": 3717,
+  "action": "Herders drive the flocks",
+  "camera": "orbit",
+  "storyObjects": [
+   "P"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Highland earth y=0"
+ },
+ {
+  "shot": "vol1-s059",
+  "startFrame": 3717,
+  "endFrame": 3788,
+  "action": "Persian standard unfurls",
+  "camera": "crane-down",
+  "storyObjects": [
+   "P"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Highland earth y=0"
+ },
+ {
+  "shot": "vol1-s060",
+  "startFrame": 3788,
+  "endFrame": 3842,
+  "action": "Mountain wind crosses the highlands",
+  "camera": "track-x",
+  "storyObjects": [
+   "P"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Highland earth y=0"
+ },
+ {
+  "shot": "vol1-s061",
+  "startFrame": 3842,
+  "endFrame": 3896,
+  "action": "Fire altar flame rises",
+  "camera": "crane-down",
+  "storyObjects": [
+   "P"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Highland earth y=0"
+ },
+ {
+  "shot": "vol1-s062",
+  "startFrame": 3896,
+  "endFrame": 3934,
+  "action": "Royal standards line the hall",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s063",
+  "startFrame": 3934,
+  "endFrame": 3988,
+  "action": "Rebel banners turn south",
+  "camera": "orbit",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s064",
+  "startFrame": 3988,
+  "endFrame": 4043,
+  "action": "Median cavalry gathers",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s065",
+  "startFrame": 4043,
+  "endFrame": 4087,
+  "action": "Ecbatana gates stand open",
+  "camera": "track-x",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s066",
+  "startFrame": 4087,
+  "endFrame": 4168,
+  "action": "Royal standards line the hall",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s067",
+  "startFrame": 4168,
+  "endFrame": 4222,
+  "action": "Rebel banners turn south",
+  "camera": "track-x",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s068",
+  "startFrame": 4222,
+  "endFrame": 4262,
+  "action": "Median cavalry gathers",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s069",
+  "startFrame": 4262,
+  "endFrame": 4331,
+  "action": "Ecbatana gates stand open",
+  "camera": "track-x",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s070",
   "startFrame": 4331,
   "endFrame": 4408,
   "action": "Royal standards line the hall",
@@ -767,7 +923,7 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s059",
+  "shot": "vol1-s071",
   "startFrame": 4408,
   "endFrame": 4468,
   "action": "Rebel banners turn south",
@@ -780,7 +936,7 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s060",
+  "shot": "vol1-s072",
   "startFrame": 4468,
   "endFrame": 4550,
   "action": "Median cavalry gathers",
@@ -793,7 +949,7 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s061",
+  "shot": "vol1-s073",
   "startFrame": 4550,
   "endFrame": 4602,
   "action": "Ecbatana gates stand open",
@@ -806,7 +962,7 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s062",
+  "shot": "vol1-s074",
   "startFrame": 4602,
   "endFrame": 4663,
   "action": "Royal standards line the hall",
@@ -819,9 +975,9 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s063",
+  "shot": "vol1-s075",
   "startFrame": 4663,
-  "endFrame": 4766,
+  "endFrame": 4719,
   "action": "Rebel banners turn south",
   "camera": "push-in",
   "storyObjects": [
@@ -832,10 +988,23 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s064",
+  "shot": "vol1-s076",
+  "startFrame": 4719,
+  "endFrame": 4766,
+  "action": "Median cavalry gathers",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s077",
   "startFrame": 4766,
   "endFrame": 4836,
-  "action": "Median cavalry gathers",
+  "action": "Ecbatana gates stand open",
   "camera": "track-x",
   "storyObjects": [
    "M"
@@ -845,36 +1014,10 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s065",
+  "shot": "vol1-s078",
   "startFrame": 4836,
   "endFrame": 4897,
-  "action": "Ecbatana gates stand open",
-  "camera": "crane-rise",
-  "storyObjects": [
-   "M"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Palace plaster floor y=0"
- },
- {
-  "shot": "vol1-s066",
-  "startFrame": 4897,
-  "endFrame": 4961,
   "action": "Royal standards line the hall",
-  "camera": "track-x",
-  "storyObjects": [
-   "M"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Palace plaster floor y=0"
- },
- {
-  "shot": "vol1-s067",
-  "startFrame": 4961,
-  "endFrame": 5029,
-  "action": "Rebel banners turn south",
   "camera": "orbit",
   "storyObjects": [
    "M"
@@ -884,23 +1027,62 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s068",
-  "startFrame": 5029,
-  "endFrame": 5082,
-  "action": "Median cavalry gathers",
-  "camera": "crane-rise",
+  "shot": "vol1-s079",
+  "startFrame": 4897,
+  "endFrame": 4961,
+  "action": "Standards wheel across the plain",
+  "camera": "push-in",
   "storyObjects": [
-   "M"
+   "C"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Palace plaster floor y=0"
+  "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s069",
+  "shot": "vol1-s080",
+  "startFrame": 4961,
+  "endFrame": 5029,
+  "action": "Camels stand before the line",
+  "camera": "crane-down",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s081",
+  "startFrame": 5029,
+  "endFrame": 5082,
+  "action": "Sardis walls smolder",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s082",
   "startFrame": 5082,
   "endFrame": 5142,
-  "action": "Ecbatana gates stand open",
+  "action": "Horses bolt in the dust",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s083",
+  "startFrame": 5142,
+  "endFrame": 5216,
+  "action": "Rebel banners turn south",
   "camera": "push-in",
   "storyObjects": [
    "M"
@@ -910,9 +1092,35 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s070",
-  "startFrame": 5142,
-  "endFrame": 5216,
+  "shot": "vol1-s084",
+  "startFrame": 5216,
+  "endFrame": 5276,
+  "action": "Median cavalry gathers",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s085",
+  "startFrame": 5276,
+  "endFrame": 5363,
+  "action": "Ecbatana gates stand open",
+  "camera": "track-x",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s086",
+  "startFrame": 5363,
+  "endFrame": 5406,
   "action": "Royal standards line the hall",
   "camera": "orbit",
   "storyObjects": [
@@ -923,10 +1131,36 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s071",
-  "startFrame": 5216,
-  "endFrame": 5276,
+  "shot": "vol1-s087",
+  "startFrame": 5406,
+  "endFrame": 5454,
   "action": "Rebel banners turn south",
+  "camera": "push-in",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s088",
+  "startFrame": 5454,
+  "endFrame": 5500,
+  "action": "Median cavalry gathers",
+  "camera": "orbit",
+  "storyObjects": [
+   "M"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Palace plaster floor y=0"
+ },
+ {
+  "shot": "vol1-s089",
+  "startFrame": 5500,
+  "endFrame": 5548,
+  "action": "Ecbatana gates stand open",
   "camera": "track-x",
   "storyObjects": [
    "M"
@@ -936,35 +1170,9 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s072",
-  "startFrame": 5276,
-  "endFrame": 5363,
-  "action": "The throne sits in state",
-  "camera": "pan-x",
-  "storyObjects": [
-   "A"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Hall stone floor y=0"
- },
- {
-  "shot": "vol1-s073",
-  "startFrame": 5363,
-  "endFrame": 5454,
-  "action": "Tribute vessels line the hall",
-  "camera": "orbit",
-  "storyObjects": [
-   "A"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Hall stone floor y=0"
- },
- {
-  "shot": "vol1-s074",
-  "startFrame": 5454,
-  "endFrame": 5548,
+  "shot": "vol1-s090",
+  "startFrame": 5548,
+  "endFrame": 5631,
   "action": "Royal fire burns on the dais",
   "camera": "pan-x",
   "storyObjects": [
@@ -975,22 +1183,22 @@
   "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s075",
-  "startFrame": 5548,
-  "endFrame": 5631,
-  "action": "Rebel banners turn south",
+  "shot": "vol1-s091",
+  "startFrame": 5631,
+  "endFrame": 5708,
+  "action": "Envoys approach the king",
   "camera": "crane-rise",
   "storyObjects": [
-   "M"
+   "A"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Palace plaster floor y=0"
+  "ground": "Hall stone floor y=0"
  },
  {
-  "shot": "vol1-s076",
-  "startFrame": 5631,
-  "endFrame": 5708,
+  "shot": "vol1-s092",
+  "startFrame": 5708,
+  "endFrame": 5748,
   "action": "Median cavalry gathers",
   "camera": "track-x",
   "storyObjects": [
@@ -1001,8 +1209,8 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s077",
-  "startFrame": 5708,
+  "shot": "vol1-s093",
+  "startFrame": 5748,
   "endFrame": 5805,
   "action": "Ecbatana gates stand open",
   "camera": "crane-rise",
@@ -1014,7 +1222,7 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s078",
+  "shot": "vol1-s094",
   "startFrame": 5805,
   "endFrame": 5868,
   "action": "Royal standards line the hall",
@@ -1027,7 +1235,7 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s079",
+  "shot": "vol1-s095",
   "startFrame": 5868,
   "endFrame": 5934,
   "action": "Rebel banners turn south",
@@ -1040,7 +1248,7 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s080",
+  "shot": "vol1-s096",
   "startFrame": 5934,
   "endFrame": 6017,
   "action": "Median cavalry gathers",
@@ -1053,7 +1261,7 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s081",
+  "shot": "vol1-s097",
   "startFrame": 6017,
   "endFrame": 6107,
   "action": "Ecbatana gates stand open",
@@ -1066,9 +1274,9 @@
   "ground": "Palace plaster floor y=0"
  },
  {
-  "shot": "vol1-s082",
+  "shot": "vol1-s098",
   "startFrame": 6107,
-  "endFrame": 6209,
+  "endFrame": 6157,
   "action": "Tomb steps catch the sun",
   "camera": "dive-in",
   "storyObjects": [
@@ -1079,9 +1287,9 @@
   "ground": "Garden ground y=0"
  },
  {
-  "shot": "vol1-s083",
-  "startFrame": 6209,
-  "endFrame": 6284,
+  "shot": "vol1-s099",
+  "startFrame": 6157,
+  "endFrame": 6209,
   "action": "Paradise walls enclose the green",
   "camera": "track-x",
   "storyObjects": [
@@ -1092,23 +1300,10 @@
   "ground": "Garden ground y=0"
  },
  {
-  "shot": "vol1-s084",
-  "startFrame": 6284,
-  "endFrame": 6344,
+  "shot": "vol1-s100",
+  "startFrame": 6209,
+  "endFrame": 6284,
   "action": "Paired-bull columns rise",
-  "camera": "dive-in",
-  "storyObjects": [
-   "G"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Garden ground y=0"
- },
- {
-  "shot": "vol1-s085",
-  "startFrame": 6344,
-  "endFrame": 6403,
-  "action": "Garden channels run with water",
   "camera": "crane-rise",
   "storyObjects": [
    "G"
@@ -1118,10 +1313,10 @@
   "ground": "Garden ground y=0"
  },
  {
-  "shot": "vol1-s086",
-  "startFrame": 6403,
-  "endFrame": 6462,
-  "action": "Tomb steps catch the sun",
+  "shot": "vol1-s101",
+  "startFrame": 6284,
+  "endFrame": 6344,
+  "action": "Garden channels run with water",
   "camera": "track-x",
   "storyObjects": [
    "G"
@@ -1131,22 +1326,35 @@
   "ground": "Garden ground y=0"
  },
  {
-  "shot": "vol1-s087",
-  "startFrame": 6462,
-  "endFrame": 6532,
-  "action": "Sardis walls smolder",
-  "camera": "pan-x",
+  "shot": "vol1-s102",
+  "startFrame": 6344,
+  "endFrame": 6403,
+  "action": "Tomb steps catch the sun",
+  "camera": "orbit",
   "storyObjects": [
-   "L"
+   "G"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Sardis stone floor y=0"
+  "ground": "Garden ground y=0"
  },
  {
-  "shot": "vol1-s088",
-  "startFrame": 6532,
-  "endFrame": 6601,
+  "shot": "vol1-s103",
+  "startFrame": 6403,
+  "endFrame": 6462,
+  "action": "Paradise walls enclose the green",
+  "camera": "crane-rise",
+  "storyObjects": [
+   "G"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Garden ground y=0"
+ },
+ {
+  "shot": "vol1-s104",
+  "startFrame": 6462,
+  "endFrame": 6532,
   "action": "Gold coins stack at the mint",
   "camera": "push-in",
   "storyObjects": [
@@ -1157,23 +1365,10 @@
   "ground": "Sardis stone floor y=0"
  },
  {
-  "shot": "vol1-s089",
-  "startFrame": 6601,
-  "endFrame": 6674,
+  "shot": "vol1-s105",
+  "startFrame": 6532,
+  "endFrame": 6601,
   "action": "Lydian horsemen wheel away",
-  "camera": "pan-x",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s090",
-  "startFrame": 6674,
-  "endFrame": 6749,
-  "action": "Camels advance before the line",
   "camera": "tilt-up",
   "storyObjects": [
    "L"
@@ -1183,48 +1378,9 @@
   "ground": "Sardis stone floor y=0"
  },
  {
-  "shot": "vol1-s091",
-  "startFrame": 6749,
-  "endFrame": 6817,
-  "action": "Sardis walls smolder",
-  "camera": "push-in",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s092",
-  "startFrame": 6817,
-  "endFrame": 6870,
-  "action": "Gold coins stack at the mint",
-  "camera": "orbit",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s093",
-  "startFrame": 6870,
-  "endFrame": 6928,
-  "action": "Lydian horsemen wheel away",
-  "camera": "pan-x",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s094",
-  "startFrame": 6928,
-  "endFrame": 6982,
+  "shot": "vol1-s106",
+  "startFrame": 6601,
+  "endFrame": 6674,
   "action": "Camels advance before the line",
   "camera": "push-in",
   "storyObjects": [
@@ -1235,11 +1391,11 @@
   "ground": "Sardis stone floor y=0"
  },
  {
-  "shot": "vol1-s095",
-  "startFrame": 6982,
-  "endFrame": 7056,
+  "shot": "vol1-s107",
+  "startFrame": 6674,
+  "endFrame": 6749,
   "action": "Sardis walls smolder",
-  "camera": "pan-x",
+  "camera": "orbit",
   "storyObjects": [
    "L"
   ],
@@ -1248,7 +1404,59 @@
   "ground": "Sardis stone floor y=0"
  },
  {
-  "shot": "vol1-s096",
+  "shot": "vol1-s108",
+  "startFrame": 6749,
+  "endFrame": 6817,
+  "action": "Gold coins stack at the mint",
+  "camera": "tilt-up",
+  "storyObjects": [
+   "L"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sardis stone floor y=0"
+ },
+ {
+  "shot": "vol1-s109",
+  "startFrame": 6817,
+  "endFrame": 6900,
+  "action": "Merchant ship heels in the wind",
+  "camera": "orbit",
+  "storyObjects": [
+   "Y"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Cliff rock and sand y=0"
+ },
+ {
+  "shot": "vol1-s110",
+  "startFrame": 6900,
+  "endFrame": 6982,
+  "action": "Amphoras wait on the quay",
+  "camera": "pan-x",
+  "storyObjects": [
+   "Y"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Cliff rock and sand y=0"
+ },
+ {
+  "shot": "vol1-s111",
+  "startFrame": 6982,
+  "endFrame": 7056,
+  "action": "Sardis walls smolder",
+  "camera": "orbit",
+  "storyObjects": [
+   "L"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sardis stone floor y=0"
+ },
+ {
+  "shot": "vol1-s112",
   "startFrame": 7056,
   "endFrame": 7109,
   "action": "Gold coins stack at the mint",
@@ -1261,7 +1469,7 @@
   "ground": "Sardis stone floor y=0"
  },
  {
-  "shot": "vol1-s097",
+  "shot": "vol1-s113",
   "startFrame": 7109,
   "endFrame": 7194,
   "action": "Laurel leaves stir in the wind",
@@ -1274,7 +1482,7 @@
   "ground": "Sanctuary stone y=0"
  },
  {
-  "shot": "vol1-s098",
+  "shot": "vol1-s114",
   "startFrame": 7194,
   "endFrame": 7277,
   "action": "Offerings smoke at the shrine",
@@ -1287,7 +1495,7 @@
   "ground": "Sanctuary stone y=0"
  },
  {
-  "shot": "vol1-s099",
+  "shot": "vol1-s115",
   "startFrame": 7277,
   "endFrame": 7358,
   "action": "The omphalos catches the sun",
@@ -1300,7 +1508,7 @@
   "ground": "Sanctuary stone y=0"
  },
  {
-  "shot": "vol1-s100",
+  "shot": "vol1-s116",
   "startFrame": 7358,
   "endFrame": 7441,
   "action": "The priestess speaks at the tripod",
@@ -1313,7 +1521,7 @@
   "ground": "Sanctuary stone y=0"
  },
  {
-  "shot": "vol1-s101",
+  "shot": "vol1-s117",
   "startFrame": 7441,
   "endFrame": 7511,
   "action": "Laurel leaves stir in the wind",
@@ -1326,7 +1534,7 @@
   "ground": "Sanctuary stone y=0"
  },
  {
-  "shot": "vol1-s102",
+  "shot": "vol1-s118",
   "startFrame": 7511,
   "endFrame": 7560,
   "action": "Horses bolt in the dust",
@@ -1339,7 +1547,7 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s103",
+  "shot": "vol1-s119",
   "startFrame": 7560,
   "endFrame": 7621,
   "action": "Standards wheel across the plain",
@@ -1352,7 +1560,7 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s104",
+  "shot": "vol1-s120",
   "startFrame": 7621,
   "endFrame": 7699,
   "action": "Camels stand before the line",
@@ -1365,7 +1573,7 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s105",
+  "shot": "vol1-s121",
   "startFrame": 7699,
   "endFrame": 7764,
   "action": "Sardis walls smolder",
@@ -1378,7 +1586,7 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s106",
+  "shot": "vol1-s122",
   "startFrame": 7764,
   "endFrame": 7825,
   "action": "Horses bolt in the dust",
@@ -1391,11 +1599,24 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s107",
+  "shot": "vol1-s123",
   "startFrame": 7825,
+  "endFrame": 7860,
+  "action": "Standards wheel across the plain",
+  "camera": "crane-down",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s124",
+  "startFrame": 7860,
   "endFrame": 7919,
-  "action": "Standards wheel across the plain",
-  "camera": "crane-down",
+  "action": "Camels stand before the line",
+  "camera": "track-x",
   "storyObjects": [
    "C"
   ],
@@ -1404,62 +1625,10 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s108",
+  "shot": "vol1-s125",
   "startFrame": 7919,
-  "endFrame": 8012,
-  "action": "Camels stand before the line",
-  "camera": "track-x",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s109",
-  "startFrame": 8012,
-  "endFrame": 8075,
+  "endFrame": 7965,
   "action": "Sardis walls smolder",
-  "camera": "crane-down",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s110",
-  "startFrame": 8075,
-  "endFrame": 8135,
-  "action": "Horses bolt in the dust",
-  "camera": "track-x",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s111",
-  "startFrame": 8135,
-  "endFrame": 8192,
-  "action": "Standards wheel across the plain",
-  "camera": "crane-down",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s112",
-  "startFrame": 8192,
-  "endFrame": 8243,
-  "action": "Camels stand before the line",
   "camera": "push-in",
   "storyObjects": [
    "C"
@@ -1469,22 +1638,9 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s113",
-  "startFrame": 8243,
-  "endFrame": 8332,
-  "action": "Sardis walls smolder",
-  "camera": "track-x",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s114",
-  "startFrame": 8332,
-  "endFrame": 8415,
+  "shot": "vol1-s126",
+  "startFrame": 7965,
+  "endFrame": 8012,
   "action": "Horses bolt in the dust",
   "camera": "orbit",
   "storyObjects": [
@@ -1495,9 +1651,9 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s115",
-  "startFrame": 8415,
-  "endFrame": 8511,
+  "shot": "vol1-s127",
+  "startFrame": 8012,
+  "endFrame": 8075,
   "action": "Standards wheel across the plain",
   "camera": "push-in",
   "storyObjects": [
@@ -1508,8 +1664,112 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s116",
+  "shot": "vol1-s128",
+  "startFrame": 8075,
+  "endFrame": 8135,
+  "action": "Camels stand before the line",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s129",
+  "startFrame": 8135,
+  "endFrame": 8192,
+  "action": "Sardis walls smolder",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s130",
+  "startFrame": 8192,
+  "endFrame": 8243,
+  "action": "Horses bolt in the dust",
+  "camera": "crane-down",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s131",
+  "startFrame": 8243,
+  "endFrame": 8332,
+  "action": "Standards wheel across the plain",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s132",
+  "startFrame": 8332,
+  "endFrame": 8415,
+  "action": "Camels stand before the line",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s133",
+  "startFrame": 8415,
+  "endFrame": 8466,
+  "action": "Sardis walls smolder",
+  "camera": "crane-down",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s134",
+  "startFrame": 8466,
+  "endFrame": 8511,
+  "action": "Horses bolt in the dust",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s135",
   "startFrame": 8511,
+  "endFrame": 8570,
+  "action": "Standards wheel across the plain",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s136",
+  "startFrame": 8570,
   "endFrame": 8614,
   "action": "Camels stand before the line",
   "camera": "orbit",
@@ -1521,9 +1781,9 @@
   "ground": "Battle plain earth y=0"
  },
  {
-  "shot": "vol1-s117",
+  "shot": "vol1-s137",
   "startFrame": 8614,
-  "endFrame": 8719,
+  "endFrame": 8668,
   "action": "Sardis walls smolder",
   "camera": "crane-down",
   "storyObjects": [
@@ -1532,363 +1792,12 @@
   "gagProps": [],
   "carryReason": "",
   "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s118",
-  "startFrame": 8719,
-  "endFrame": 8816,
-  "action": "Camels advance before the line",
-  "camera": "tilt-up",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s119",
-  "startFrame": 8816,
-  "endFrame": 8886,
-  "action": "Sardis walls smolder",
-  "camera": "push-in",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s120",
-  "startFrame": 8886,
-  "endFrame": 8955,
-  "action": "Gold coins stack at the mint",
-  "camera": "orbit",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s121",
-  "startFrame": 8955,
-  "endFrame": 9014,
-  "action": "Lydian horsemen wheel away",
-  "camera": "tilt-up",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s122",
-  "startFrame": 9014,
-  "endFrame": 9082,
-  "action": "Camels advance before the line",
-  "camera": "pan-x",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s123",
-  "startFrame": 9082,
-  "endFrame": 9169,
-  "action": "Sardis walls smolder",
-  "camera": "orbit",
-  "storyObjects": [
-   "L"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Sardis stone floor y=0"
- },
- {
-  "shot": "vol1-s124",
-  "startFrame": 9169,
-  "endFrame": 9229,
-  "action": "Ishtar Gate tiles blaze blue",
-  "camera": "crane-down",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s125",
-  "startFrame": 9229,
-  "endFrame": 9288,
-  "action": "Processional Way lies empty",
-  "camera": "dolly-in",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s126",
-  "startFrame": 9288,
-  "endFrame": 9368,
-  "action": "Babylon opens its gates",
-  "camera": "crane-down",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s127",
-  "startFrame": 9368,
-  "endFrame": 9451,
-  "action": "Marduk temple lamps kindle",
-  "camera": "orbit",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s128",
-  "startFrame": 9451,
-  "endFrame": 9533,
-  "action": "Ishtar Gate tiles blaze blue",
-  "camera": "dolly-in",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s129",
-  "startFrame": 9533,
-  "endFrame": 9621,
-  "action": "Processional Way lies empty",
-  "camera": "pan-y",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s130",
-  "startFrame": 9621,
-  "endFrame": 9690,
-  "action": "Babylon opens its gates",
-  "camera": "orbit",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s131",
-  "startFrame": 9690,
-  "endFrame": 9756,
-  "action": "Marduk temple lamps kindle",
-  "camera": "crane-down",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s132",
-  "startFrame": 9756,
-  "endFrame": 9817,
-  "action": "The moon god watches the oasis",
-  "camera": "orbit",
-  "storyObjects": [
-   "O"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Oasis sand y=0"
- },
- {
-  "shot": "vol1-s133",
-  "startFrame": 9817,
-  "endFrame": 9878,
-  "action": "Palm shadows cross the pool",
-  "camera": "pan-y",
-  "storyObjects": [
-   "O"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Oasis sand y=0"
- },
- {
-  "shot": "vol1-s134",
-  "startFrame": 9878,
-  "endFrame": 9944,
-  "action": "Nabonidus prays at the shrine",
-  "camera": "orbit",
-  "storyObjects": [
-   "O"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Oasis sand y=0"
- },
- {
-  "shot": "vol1-s135",
-  "startFrame": 9944,
-  "endFrame": 10006,
-  "action": "Crescent standards gleam dark",
-  "camera": "track-x",
-  "storyObjects": [
-   "O"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Oasis sand y=0"
- },
- {
-  "shot": "vol1-s136",
-  "startFrame": 10006,
-  "endFrame": 10061,
-  "action": "Clay cylinder turns on the table",
-  "camera": "push-in",
-  "storyObjects": [
-   "T"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Temple stone floor y=0"
- },
- {
-  "shot": "vol1-s137",
-  "startFrame": 10061,
-  "endFrame": 10112,
-  "action": "Cuneiform lines catch the lamp light",
-  "camera": "pan-x",
-  "storyObjects": [
-   "T"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Temple stone floor y=0"
  },
  {
   "shot": "vol1-s138",
-  "startFrame": 10112,
-  "endFrame": 10182,
-  "action": "Scribe presses the stylus",
-  "camera": "push-in",
-  "storyObjects": [
-   "T"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Temple stone floor y=0"
- },
- {
-  "shot": "vol1-s139",
-  "startFrame": 10182,
-  "endFrame": 10246,
-  "action": "Temple lamp burns low",
-  "camera": "orbit",
-  "storyObjects": [
-   "T"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Temple stone floor y=0"
- },
- {
-  "shot": "vol1-s140",
-  "startFrame": 10246,
-  "endFrame": 10304,
-  "action": "Camels stand before the line",
-  "camera": "push-in",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s141",
-  "startFrame": 10304,
-  "endFrame": 10382,
-  "action": "Sardis walls smolder",
-  "camera": "orbit",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s142",
-  "startFrame": 10382,
-  "endFrame": 10449,
+  "startFrame": 8668,
+  "endFrame": 8719,
   "action": "Horses bolt in the dust",
-  "camera": "push-in",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s143",
-  "startFrame": 10449,
-  "endFrame": 10525,
-  "action": "Standards wheel across the plain",
-  "camera": "crane-down",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s144",
-  "startFrame": 10525,
-  "endFrame": 10594,
-  "action": "Camels stand before the line",
-  "camera": "orbit",
-  "storyObjects": [
-   "C"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Battle plain earth y=0"
- },
- {
-  "shot": "vol1-s145",
-  "startFrame": 10594,
-  "endFrame": 10679,
-  "action": "Sardis walls smolder",
   "camera": "track-x",
   "storyObjects": [
    "C"
@@ -1898,11 +1807,102 @@
   "ground": "Battle plain earth y=0"
  },
  {
+  "shot": "vol1-s139",
+  "startFrame": 8719,
+  "endFrame": 8762,
+  "action": "Sardis walls smolder",
+  "camera": "orbit",
+  "storyObjects": [
+   "L"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sardis stone floor y=0"
+ },
+ {
+  "shot": "vol1-s140",
+  "startFrame": 8762,
+  "endFrame": 8816,
+  "action": "Gold coins stack at the mint",
+  "camera": "pan-x",
+  "storyObjects": [
+   "L"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sardis stone floor y=0"
+ },
+ {
+  "shot": "vol1-s141",
+  "startFrame": 8816,
+  "endFrame": 8886,
+  "action": "Lydian horsemen wheel away",
+  "camera": "orbit",
+  "storyObjects": [
+   "L"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sardis stone floor y=0"
+ },
+ {
+  "shot": "vol1-s142",
+  "startFrame": 8886,
+  "endFrame": 8955,
+  "action": "Camels advance before the line",
+  "camera": "push-in",
+  "storyObjects": [
+   "L"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Sardis stone floor y=0"
+ },
+ {
+  "shot": "vol1-s143",
+  "startFrame": 8955,
+  "endFrame": 9014,
+  "action": "Waves break against the headland",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "Y"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Cliff rock and sand y=0"
+ },
+ {
+  "shot": "vol1-s144",
+  "startFrame": 9014,
+  "endFrame": 9082,
+  "action": "Greek columns stand above the sea",
+  "camera": "track-x",
+  "storyObjects": [
+   "Y"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Cliff rock and sand y=0"
+ },
+ {
+  "shot": "vol1-s145",
+  "startFrame": 9082,
+  "endFrame": 9169,
+  "action": "Merchant ship heels in the wind",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "Y"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Cliff rock and sand y=0"
+ },
+ {
   "shot": "vol1-s146",
-  "startFrame": 10679,
-  "endFrame": 10766,
+  "startFrame": 9169,
+  "endFrame": 9229,
   "action": "Babylon opens its gates",
-  "camera": "pan-y",
+  "camera": "orbit",
   "storyObjects": [
    "B"
   ],
@@ -1912,22 +1912,9 @@
  },
  {
   "shot": "vol1-s147",
-  "startFrame": 10766,
-  "endFrame": 10861,
+  "startFrame": 9229,
+  "endFrame": 9288,
   "action": "Marduk temple lamps kindle",
-  "camera": "orbit",
-  "storyObjects": [
-   "B"
-  ],
-  "gagProps": [],
-  "carryReason": "",
-  "ground": "Babylon brick floor y=0"
- },
- {
-  "shot": "vol1-s148",
-  "startFrame": 10861,
-  "endFrame": 10948,
-  "action": "Ishtar Gate tiles blaze blue",
   "camera": "pan-y",
   "storyObjects": [
    "B"
@@ -1937,9 +1924,22 @@
   "ground": "Babylon brick floor y=0"
  },
  {
+  "shot": "vol1-s148",
+  "startFrame": 9288,
+  "endFrame": 9368,
+  "action": "Ishtar Gate tiles blaze blue",
+  "camera": "orbit",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
   "shot": "vol1-s149",
-  "startFrame": 10948,
-  "endFrame": 11028,
+  "startFrame": 9368,
+  "endFrame": 9451,
   "action": "Processional Way lies empty",
   "camera": "crane-down",
   "storyObjects": [
@@ -1951,8 +1951,8 @@
  },
  {
   "shot": "vol1-s150",
-  "startFrame": 11028,
-  "endFrame": 11095,
+  "startFrame": 9451,
+  "endFrame": 9533,
   "action": "Babylon opens its gates",
   "camera": "pan-y",
   "storyObjects": [
@@ -1964,8 +1964,8 @@
  },
  {
   "shot": "vol1-s151",
-  "startFrame": 11095,
-  "endFrame": 11150,
+  "startFrame": 9533,
+  "endFrame": 9621,
   "action": "Marduk temple lamps kindle",
   "camera": "dolly-in",
   "storyObjects": [
@@ -1977,22 +1977,217 @@
  },
  {
   "shot": "vol1-s152",
-  "startFrame": 11150,
-  "endFrame": 11232,
-  "action": "Ishtar Gate tiles blaze blue",
-  "camera": "crane-down",
+  "startFrame": 9621,
+  "endFrame": 9690,
+  "action": "The moon god watches the oasis",
+  "camera": "pan-y",
   "storyObjects": [
-   "B"
+   "O"
   ],
   "gagProps": [],
   "carryReason": "",
-  "ground": "Babylon brick floor y=0"
+  "ground": "Oasis sand y=0"
  },
  {
   "shot": "vol1-s153",
-  "startFrame": 11232,
-  "endFrame": 11291,
-  "action": "Processional Way lies empty",
+  "startFrame": 9690,
+  "endFrame": 9756,
+  "action": "Palm shadows cross the pool",
+  "camera": "track-x",
+  "storyObjects": [
+   "O"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Oasis sand y=0"
+ },
+ {
+  "shot": "vol1-s154",
+  "startFrame": 9756,
+  "endFrame": 9817,
+  "action": "Nabonidus prays at the shrine",
+  "camera": "pan-y",
+  "storyObjects": [
+   "O"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Oasis sand y=0"
+ },
+ {
+  "shot": "vol1-s155",
+  "startFrame": 9817,
+  "endFrame": 9878,
+  "action": "Crescent standards gleam dark",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "O"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Oasis sand y=0"
+ },
+ {
+  "shot": "vol1-s156",
+  "startFrame": 9878,
+  "endFrame": 9944,
+  "action": "The moon god watches the oasis",
+  "camera": "track-x",
+  "storyObjects": [
+   "O"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Oasis sand y=0"
+ },
+ {
+  "shot": "vol1-s157",
+  "startFrame": 9944,
+  "endFrame": 10006,
+  "action": "Palm shadows cross the pool",
+  "camera": "orbit",
+  "storyObjects": [
+   "O"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Oasis sand y=0"
+ },
+ {
+  "shot": "vol1-s158",
+  "startFrame": 10006,
+  "endFrame": 10061,
+  "action": "Scribe presses the stylus",
+  "camera": "pan-x",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol1-s159",
+  "startFrame": 10061,
+  "endFrame": 10112,
+  "action": "Temple lamp burns low",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol1-s160",
+  "startFrame": 10112,
+  "endFrame": 10182,
+  "action": "Clay cylinder turns on the table",
+  "camera": "orbit",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol1-s161",
+  "startFrame": 10182,
+  "endFrame": 10246,
+  "action": "Cuneiform lines catch the lamp light",
+  "camera": "push-in",
+  "storyObjects": [
+   "T"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Temple stone floor y=0"
+ },
+ {
+  "shot": "vol1-s162",
+  "startFrame": 10246,
+  "endFrame": 10304,
+  "action": "Horses bolt in the dust",
+  "camera": "crane-down",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s163",
+  "startFrame": 10304,
+  "endFrame": 10382,
+  "action": "Standards wheel across the plain",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s164",
+  "startFrame": 10382,
+  "endFrame": 10449,
+  "action": "Camels stand before the line",
+  "camera": "crane-down",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s165",
+  "startFrame": 10449,
+  "endFrame": 10525,
+  "action": "Sardis walls smolder",
+  "camera": "push-in",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s166",
+  "startFrame": 10525,
+  "endFrame": 10594,
+  "action": "Horses bolt in the dust",
+  "camera": "track-x",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s167",
+  "startFrame": 10594,
+  "endFrame": 10679,
+  "action": "Standards wheel across the plain",
+  "camera": "orbit",
+  "storyObjects": [
+   "C"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Battle plain earth y=0"
+ },
+ {
+  "shot": "vol1-s168",
+  "startFrame": 10679,
+  "endFrame": 10766,
+  "action": "Ishtar Gate tiles blaze blue",
   "camera": "dolly-in",
   "storyObjects": [
    "B"
@@ -2002,9 +2197,22 @@
   "ground": "Babylon brick floor y=0"
  },
  {
-  "shot": "vol1-s154",
-  "startFrame": 11291,
-  "endFrame": 11349,
+  "shot": "vol1-s169",
+  "startFrame": 10766,
+  "endFrame": 10809,
+  "action": "Processional Way lies empty",
+  "camera": "crane-down",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s170",
+  "startFrame": 10809,
+  "endFrame": 10861,
   "action": "Babylon opens its gates",
   "camera": "orbit",
   "storyObjects": [
@@ -2015,9 +2223,9 @@
   "ground": "Babylon brick floor y=0"
  },
  {
-  "shot": "vol1-s155",
-  "startFrame": 11349,
-  "endFrame": 11441,
+  "shot": "vol1-s171",
+  "startFrame": 10861,
+  "endFrame": 10948,
   "action": "Marduk temple lamps kindle",
   "camera": "dolly-in",
   "storyObjects": [
@@ -2028,10 +2236,23 @@
   "ground": "Babylon brick floor y=0"
  },
  {
-  "shot": "vol1-s156",
-  "startFrame": 11441,
-  "endFrame": 11526,
+  "shot": "vol1-s172",
+  "startFrame": 10948,
+  "endFrame": 11028,
   "action": "Ishtar Gate tiles blaze blue",
+  "camera": "pan-y",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s173",
+  "startFrame": 11028,
+  "endFrame": 11095,
+  "action": "Processional Way lies empty",
   "camera": "orbit",
   "storyObjects": [
    "B"
@@ -2041,7 +2262,98 @@
   "ground": "Babylon brick floor y=0"
  },
  {
-  "shot": "vol1-s157",
+  "shot": "vol1-s174",
+  "startFrame": 11095,
+  "endFrame": 11150,
+  "action": "Babylon opens its gates",
+  "camera": "crane-down",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s175",
+  "startFrame": 11150,
+  "endFrame": 11232,
+  "action": "Marduk temple lamps kindle",
+  "camera": "pan-y",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s176",
+  "startFrame": 11232,
+  "endFrame": 11291,
+  "action": "Ishtar Gate tiles blaze blue",
+  "camera": "crane-down",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s177",
+  "startFrame": 11291,
+  "endFrame": 11349,
+  "action": "Processional Way lies empty",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s178",
+  "startFrame": 11349,
+  "endFrame": 11395,
+  "action": "Babylon opens its gates",
+  "camera": "crane-down",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s179",
+  "startFrame": 11395,
+  "endFrame": 11441,
+  "action": "Marduk temple lamps kindle",
+  "camera": "orbit",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s180",
+  "startFrame": 11441,
+  "endFrame": 11526,
+  "action": "Ishtar Gate tiles blaze blue",
+  "camera": "dolly-in",
+  "storyObjects": [
+   "B"
+  ],
+  "gagProps": [],
+  "carryReason": "",
+  "ground": "Babylon brick floor y=0"
+ },
+ {
+  "shot": "vol1-s181",
   "startFrame": 11526,
   "endFrame": 11591,
   "action": "Processional Way lies empty",
