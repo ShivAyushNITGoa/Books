@@ -59,12 +59,10 @@
 
   <script type="module">
     import * as THREE from './vendor/three.module.js';
-    import { createModernEarth3D } from './world/vol1/shot-modern-earth.js';
-    import { createBigBangQuarks3D } from './world/vol1/shot-bigbang-quarks.js';
-    import { createCosmicDawn3D } from './world/vol1/shot-cosmic-dawn.js';
-    import { createSolarAccretion3D } from './world/vol1/shot-solar-accretion.js';
-    import { createSnowballEukaryotes3D } from './world/vol1/shot-snowball-eukaryotes.js';
-    import { createTheiaCollision3D, createFirstOceans3D, drawOriginOfLife2D } from './world/vol1-ch1-scenes.js?v=2';
+    import {
+      createModernEarth3D, createBigBangQuarks3D, createCosmicDawn3D, createSolarAccretion3D,
+      createTheiaMoon3D, createFirstOceansWorld3D, drawOriginLifeWorld2D, createSnowballEukaryotes3D
+    } from './world/vol1/index.js';
     import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=7';
     import { ProceduralSFX } from './audio/sfx.js';
 
@@ -204,8 +202,8 @@
         else if (p.id === 4) ctrl3D = createBigBangQuarks3D();
         else if (p.id === 5) ctrl3D = createCosmicDawn3D();
         else if (p.id === 6) ctrl3D = createSolarAccretion3D();
-        else if (p.kind === 'theia') ctrl3D = createTheiaCollision3D();
-        else if (p.kind === 'oceans') ctrl3D = createFirstOceans3D();
+        else if (p.kind === 'theia') ctrl3D = createTheiaMoon3D();
+        else if (p.kind === 'oceans') ctrl3D = createFirstOceansWorld3D();
         else if (p.kind === 'snowball') ctrl3D = createSnowballEukaryotes3D();
         activeGrp.add(ctrl3D.group);
       }
@@ -277,7 +275,7 @@
           }
         } catch (e) {}
       } else if (p.mode === '2D') {
-        drawOriginOfLife2D(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
+        drawOriginLifeWorld2D(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
       }
       drawChapter1BeatOverlay(beatCtx, beatCanvas.width, beatCanvas.height, p.id, t, prog);
     }
