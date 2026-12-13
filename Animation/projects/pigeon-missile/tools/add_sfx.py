@@ -20,7 +20,8 @@ Every time comes from tools/sfx-cues.mjs (the same clocks the picture uses).
 Volume: each event is levelled to a target re the measured speech RMS (loudest
 300 ms) and peak-capped at -6 dB re the speech peak; beds are ducked up to
 ~-6 dB under speech. The effect bus never touches the voice samples.
-Outputs (narration clock, 48 kHz mono):
+Outputs (VIDEO clock = voice-28 at original speed, 48 kHz mono; cue times are
+mapped from the authored clock through audio/timewarp.json):
   audio/sfx.flac        effect bus only
   audio/sfx.json        manifest: every event, level re speech, margin under voice
   delivery/mix.flac     voice-over + effects (what the live player and finish.py use)
@@ -37,11 +38,17 @@ FF = imageio_ffmpeg.get_ffmpeg_exe()
 SR = 48000
 rng = np.random.default_rng(28)
 cues = json.loads((P / 'audio/sfx-cues.json').read_text())
-VO = P / 'delivery/voiceover.flac'
+# Video clock: voice-28 at its original speed (tools/natural_voice.py). Cues are
+# authored-clock times; they are mapped onto the video clock through the time map.
+WARP = json.loads((P / 'audio/timewarp.json').read_text())
+KT = np.array([k[0] for k in WARP['knots']]); KA = np.array([k[1] for k in WARP['knots']])
+U = lambda a: float(np.interp(a, KA, KT))   # authored -> video
+VO = P / 'delivery/voiceover-natural.flac'
 raw = subprocess.check_output([FF, '-v', 'error', '-i', str(VO), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'])
 voice = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
 N = len(voice)
 t = np.arange(N) / SR
+ta = np.interp(t, KT, KA)  # authored time of every audio sample (bed windows, gust swells)
 
 
 def db(x):
@@ -85,7 +92,8 @@ def smoothstep(x):
 
 
 def window(a, b, fade=0.4):
-    return smoothstep((t - a) / fade + 1) * (1 - smoothstep((t - b) / fade))
+    """Bed window given in authored seconds, evaluated on the video clock."""
+    return smoothstep((ta - a) / fade + 1) * (1 - smoothstep((ta - b) / fade))
 
 
 # ---- speech level and ducking ------------------------------------------------
@@ -95,7 +103,7 @@ speech_rms = float(np.sqrt(np.mean(voice[speech] ** 2)))
 speech_peak = float(np.abs(voice).max())
 duck = movavg(movavg(np.clip(rms_env / (speech_rms + 1e-9), 0, 1), int(.05 * SR)), int(.3 * SR))
 duck_gain = 1 - .5 * np.clip(duck, 0, 1)
-D = cues['duration']
+D = WARP['videoDuration']
 
 # ---- one-shot synthesis --------------------------------------------------------
 def tick(bright=1.0, body=900):
@@ -206,6 +214,7 @@ def loud300(x):
 
 def place(sig, at, target_db, kind, log=True):
     g = min(speech_rms * db(target_db) / (loud300(sig) + 1e-12), speech_peak * db(-6) / (np.abs(sig).max() + 1e-12))
+    at = U(at)
     i0 = int(round(at * SR)); j0, j1 = max(0, -i0), min(len(sig), N - i0)
     if j1 <= j0:
         return
@@ -225,7 +234,7 @@ def group(times, make, target_db, kind):
     for k, at in enumerate(times):
         place(make(k), at, target_db, kind, log=False)
     if times:
-        events.append(dict(kind=kind, count=len(times), first=round(times[0], 3), last=round(times[-1], 3), targetReSpeechDb=target_db))
+        events.append(dict(kind=kind, count=len(times), first=round(U(times[0]), 3), last=round(U(times[-1]), 3), targetReSpeechDb=target_db))
 
 
 # ---- beds ------------------------------------------------------------------------
@@ -248,7 +257,7 @@ add_bed(flutter, window(0, 1.6, .3), -31, 'flag flutter')
 # Glide air rush, swelling through each gust the birds correct.
 gust = np.zeros(N)
 for a, b, lat, vert in H['gusts']:
-    u = np.clip((t - a) / (b - a), 0, 1); gust += (abs(lat) / 22) * np.sin(np.pi * u) ** 2
+    u = np.clip((ta - a) / (b - a), 0, 1); gust += (abs(lat) / 22) * np.sin(np.pi * u) ** 2
 rush = noise(D + 1, 250, 3200, .6)[:N] * (1 + .6 * gust)
 add_bed(rush, window(H['railEnd'], H['impact'], .25) * (1 - .35 * window(9.95, 11.45, .2)), -27, 'glide air rush (swells with each gust)')
 # Bomber drone: four radial engines with slow beating.
@@ -270,12 +279,12 @@ whirr /= np.sqrt(np.mean(whirr ** 2))
 add_bed(whirr, window(*S['reels'], .3), -37, 'newsreel camera')
 # Convoy: three trucks passing the workshop door (closest ~83.1 s).
 truck = band(noise(D + 1, 40, 900, 1.5)[:N] * (1 + .4 * np.sin(2 * np.pi * 26 * t)), 40, 1600)
-add_bed(truck, window(*S['convoy'], .8) * np.exp(-((t - 83.1) / 2.2) ** 2), -27, 'convoy trucks passing')
+add_bed(truck, window(*S['convoy'], .8) * np.exp(-((ta - 83.1) / 2.2) ** 2), -27, 'convoy trucks passing')
 hum = np.sin(2 * np.pi * 60 * t) + .5 * np.sin(2 * np.pi * 120 * t) + .25 * np.sin(2 * np.pi * 180 * t)
 hum = hum / np.sqrt(np.mean(hum ** 2)) + .4 * noise(D + 1, 2000, 8000)[:N]
 add_bed(hum, window(*Q['room'], .4), -35, 'HQ electronics hum')
 traffic = noise(D + 1, 30, 700, 1.7)[:N] * (1 + .25 * np.sin(2 * np.pi * .09 * t))
-add_bed(traffic, window(C['show'], D, 1.2), -33, 'modern traffic around the parking lot')
+add_bed(traffic, window(C['show'], WARP['authoredDuration'], 1.2), -33, 'modern traffic around the parking lot')
 bed *= smoothstep(t / .5) * (1 - smoothstep((t - (D - 1.5)) / 1.5))
 
 # ---- events ------------------------------------------------------------------------

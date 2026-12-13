@@ -1,0 +1,164 @@
+{
+ "description": "Video time T (voice-28 at original speed, 1.0x) -> authored narration time A; piecewise linear.",
+ "videoDuration": 113.16666666666667,
+ "videoFrames": 2716,
+ "fps": 24,
+ "authoredDuration": 115.08333333333333,
+ "knots": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   0.49,
+   0.49
+  ],
+  [
+   13.67,
+   12.83
+  ],
+  [
+   14.2765,
+   13.4365
+  ],
+  [
+   28.6965,
+   28.0965
+  ],
+  [
+   29.246937,
+   28.646937
+  ],
+  [
+   44.826937,
+   45.166937
+  ],
+  [
+   45.453021,
+   45.793021
+  ],
+  [
+   62.733021,
+   64.353021
+  ],
+  [
+   63.21475,
+   64.83475
+  ],
+  [
+   72.69475,
+   74.43475
+  ],
+  [
+   73.306458,
+   75.046458
+  ],
+  [
+   78.426458,
+   80.126458
+  ],
+  [
+   79.001896,
+   80.701896
+  ],
+  [
+   92.361896,
+   93.981896
+  ],
+  [
+   92.962354,
+   94.582354
+  ],
+  [
+   98.702354,
+   100.482354
+  ],
+  [
+   99.278875,
+   101.058875
+  ],
+  [
+   111.998875,
+   113.918875
+  ],
+  [
+   113.16666666666667,
+   115.08333333333333
+  ]
+ ],
+ "takes": [
+  {
+   "take": "01.flac",
+   "videoStart": 0.49,
+   "videoEnd": 13.67,
+   "authoredStart": 0.49,
+   "authoredEnd": 12.83,
+   "pictureRate": 0.9363
+  },
+  {
+   "take": "02.flac",
+   "videoStart": 14.2765,
+   "videoEnd": 28.6965,
+   "authoredStart": 13.4365,
+   "authoredEnd": 28.0965,
+   "pictureRate": 1.0166
+  },
+  {
+   "take": "03.flac",
+   "videoStart": 29.2469,
+   "videoEnd": 44.8269,
+   "authoredStart": 28.6469,
+   "authoredEnd": 45.1669,
+   "pictureRate": 1.0603
+  },
+  {
+   "take": "04.flac",
+   "videoStart": 45.453,
+   "videoEnd": 62.733,
+   "authoredStart": 45.793,
+   "authoredEnd": 64.353,
+   "pictureRate": 1.0741
+  },
+  {
+   "take": "05.flac",
+   "videoStart": 63.2148,
+   "videoEnd": 72.6947,
+   "authoredStart": 64.8347,
+   "authoredEnd": 74.4348,
+   "pictureRate": 1.0127
+  },
+  {
+   "take": "06.flac",
+   "videoStart": 73.3065,
+   "videoEnd": 78.4265,
+   "authoredStart": 75.0465,
+   "authoredEnd": 80.1265,
+   "pictureRate": 0.9922
+  },
+  {
+   "take": "07.flac",
+   "videoStart": 79.0019,
+   "videoEnd": 92.3619,
+   "authoredStart": 80.7019,
+   "authoredEnd": 93.9819,
+   "pictureRate": 0.994
+  },
+  {
+   "take": "08.flac",
+   "videoStart": 92.9624,
+   "videoEnd": 98.7024,
+   "authoredStart": 94.5824,
+   "authoredEnd": 100.4824,
+   "pictureRate": 1.0279
+  },
+  {
+   "take": "09.flac",
+   "videoStart": 99.2789,
+   "videoEnd": 111.9989,
+   "authoredStart": 101.0589,
+   "authoredEnd": 113.9189,
+   "pictureRate": 1.011
+  }
+ ],
+ "voiceSha256": "fce25b8367ebe412e83ba785a5c842dd815ee082b55f61208ec052b6c813e578"
+}

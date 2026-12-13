@@ -244,7 +244,7 @@ def main():
         '-af', 'loudnorm=I=-16:TP=-1.5:LRA=7', '-ar', RATE, '-c:a', 'flac', voice)
     metadata = {
         'title': 'The US Military Tried Using Pigeons to Guide Missiles',
-        'voice': 'User-selected male narration voice-28 (replaces voice-04; each take fitted to the voice-04 narration clock by tools/fit_voice.py); delivered at 1.15x original pace',
+        'voice': 'User-selected male narration voice-28 (replaces voice-04; each take fitted to the voice-04 narration clock by tools/fit_voice.py) — this fitted take is the AUTHORED clock only; delivery plays the raw takes at original speed (tools/natural_voice.py, audio/timewarp.json)',
         'fps': FPS, 'duration': duration, 'frames': frames,
         'chapters': chapters, 'captions': captions,
         'captionTiming': ('2–3 word cues with per-word times from PocketSphinx forced alignment (audio/words.json)'
@@ -253,9 +253,14 @@ def main():
     }
     (PROJECT / 'narration.json').write_text(json.dumps(metadata, indent=2) + '\n')
     (PROJECT / 'audio/amplitude.json').write_text(json.dumps(amplitudes) + '\n')
-    # Sidecar speaks delivered-video time: the film runs at SPEED.
-    speed = float(re.search(r'SPEED\s*=\s*([0-9.]+)', (PROJECT / 'speed.js').read_text()).group(1))
-    srt = '\n\n'.join(f"{i}\n{timestamp(c['start'] / speed)} --> {timestamp(c['end'] / speed)}\n{c['text']}"
+    # Sidecar speaks delivered-video time: voice at original speed, reached
+    # through the authored->video map written by tools/natural_voice.py.
+    knots = json.loads((PROJECT / 'audio/timewarp.json').read_text())['knots']
+    def video(a):
+        for (t0, a0), (t1, a1) in zip(knots, knots[1:]):
+            if a <= a1: return t0 + (a - a0) * (t1 - t0) / (a1 - a0) if a1 > a0 else t0
+        return knots[-1][0]
+    srt = '\n\n'.join(f"{i}\n{timestamp(video(c['start']))} --> {timestamp(video(c['end']))}\n{c['text']}"
                        for i, c in enumerate(captions, 1)) + '\n'
     (PROJECT / 'delivery/captions.srt').write_text(srt)
     print(json.dumps({'duration': duration, 'frames': frames, 'captions': len(captions),

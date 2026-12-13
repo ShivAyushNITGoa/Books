@@ -370,3 +370,65 @@ historically shaped and causal:
 4. `.venv/bin/python projects/pigeon-missile/tools/finish.py --width 1440` → `output/pigeon-missile/pigeon-missile-2k.mp4`
    plus `.json` (mix.flac, atempo 1.15, loudnorm −16 LUFS).
 5. Set the policy back to `preview-only`.
+
+## Rev 5 — voice at its original speed
+
+User: "use VO at its original speed and adjust all other things accordingly."
+
+**Voice.** All nine raw voice-28 takes play unstretched at 1.0×. The per-take
+atempo fit (0.93–1.07, `tools/fit_voice.py`) and the whole-programme 1.15× speed-up
+are gone. `tools/natural_voice.py` lays each raw take's speech span on a new
+**video clock** and keeps the authored lead-in, the pauses between takes and the
+tail. Output: `delivery/voiceover-natural.flac` (48 kHz, loudnorm I −16).
+**Video length: 113.167 s = 2716 frames at 24 fps** (was 100.07 s / 2402 frames).
+
+**Picture follows the voice through a time map, not a re-author.** The scenes,
+camera keys, peck clocks and captions stay on the authored narration clock
+(115.083 s, `narration.json`). `audio/timewarp.json` / `timewarp.js` hold a
+piecewise-linear map from video time T to authored time A:
+- inside a take, the map is the exact inverse of that take's old stretch, so
+  every word lands on the beat it was directed to;
+- between takes and in the tail it is 1:1.
+`speed.js` exposes `toNarration(T)` / `toVideoTime(A)`. `SPEED` = 1.0 is the audio
+playback rate only.
+
+| Take | Video s | Authored s | Picture rate |
+|---|---|---|---|
+| 01 | 0.49–13.67 | 0.49–12.83 | 0.936 |
+| 02 | 14.28–28.70 | 13.44–28.10 | 1.017 |
+| 03 | 29.25–44.83 | 28.65–45.17 | 1.060 |
+| 04 | 45.45–62.73 | 45.79–64.35 | 1.074 |
+| 05 | 63.21–72.69 | 64.83–74.43 | 1.013 |
+| 06 | 73.31–78.43 | 75.05–80.13 | 0.992 |
+| 07 | 79.00–92.36 | 80.70–93.98 | 0.994 |
+| 08 | 92.96–98.70 | 94.58–100.48 | 1.028 |
+| 09 | 99.28–112.00 | 101.06–113.92 | 1.011 |
+
+The picture never changes speed by more than 7.4 % (take 04), and only between
+takes, where there is no speech.
+
+**Wired through:**
+- **Live player (`film.js`):** audio at `playbackRate` 1. Each frame renders
+  `stateAt(toNarration(audio.currentTime))`. The seek bar and clock run in video
+  time (max 113.17). The scene menu and the `?t=` URL parameter stay in authored time.
+- **Renderer (`tools/render.mjs`):** frames = round((toVideoTime(end) − toVideoTime(start)) × fps).
+  Frame f captures `toNarration(v0 + f/fps)`; burned-in caption cues are mapped
+  through `toVideoTime`. `--still T` and `--review` are unchanged (authored time).
+- **Finisher (`tools/finish.py`):** no atempo. Duration, frame count and the trace
+  continuity check come from `timewarp.json`; the manifest records the per-take map.
+- **SFX (`tools/add_sfx.py`):** cue times (authored, from `sfx-cues.mjs`) are mapped
+  to video time. Bed windows and gust swells are evaluated on the authored time
+  of each audio sample. Level reference and ducking use `voiceover-natural.flac`.
+  The rebuilt `delivery/mix.flac` is 113.17 s: 48 events, 15 beds, effects −27.2 dB
+  re speech.
+- **`delivery/captions.srt`** is in video time; `prepare_audio.py` now writes it
+  through the map too.
+- **`render-policy.json`:** speed 1.0, frames 2716. Still `preview-only`.
+
+**Sync check:** the speech onsets and offsets measured in `voiceover-natural.flac`
+match the map's take boundaries to within ±0.07 s (detector threshold), and 113
+of 117 caption cues start on detected speech within 250 ms.
+
+**2K runbook (unchanged, only after the user approves):** set the policy to
+`authorized-full-2k` → `render.mjs --width 1440 --out output/pigeon-missile/pigeon-missile-clean-2k.mp4`
+→ `browser.mjs` → `finish.py --width 1440` → reset the policy to `preview-only`.

@@ -1,7 +1,7 @@
 import * as T from '../../engine/vendor/three.module.js';
 import {buildWorld} from './world.js';
 import {stateAt, DURATION, FPS, BEARING_WINDOWS} from './direction/choreography.js';
-import {SPEED} from './speed.js';
+import {SPEED, toNarration, toVideoTime, VIDEO_DURATION} from './speed.js';
 import {setCamera, focusPoints, projectedEnvelope} from './direction/camera.js';
 import {heightAt, SOLIDS} from './world/layout.js';
 import {drawOverlay} from './ui/overlay.js';
@@ -43,7 +43,7 @@ function render(t) {
   ctx.drawImage(renderer.domElement, 0, 0, WIDTH, HEIGHT);
   drawOverlay(ctx, WIDTH, state, camera, narration, cc);
   window.frameInfo = telemetry(state, underwater);
-  const videoTime = time / SPEED;
+  const videoTime = toVideoTime(time);
   document.querySelector('#seek').value = videoTime;
   document.querySelector('#clock').textContent =
     `${Math.floor(videoTime / 60)}:${String(Math.floor(videoTime % 60)).padStart(2, '0')}`;
@@ -94,31 +94,31 @@ function playback() {
   const audio = document.querySelector('#vo'), button = document.querySelector('#play');
   audio.playbackRate = SPEED;
   const seek = document.querySelector('#seek');
-  seek.max = String(DURATION / SPEED);
+  seek.max = String(VIDEO_DURATION);
   button.onclick = async () => {
     if (playing) { audio.pause(); playing = false; button.textContent = 'Play'; return; }
     if (time > DURATION - 0.1) time = 0;
     audio.playbackRate = SPEED;
-    audio.currentTime = time;
+    audio.currentTime = toVideoTime(time);
     await audio.play(); playing = true; button.textContent = 'Pause'; requestAnimationFrame(tick);
   };
   seek.oninput = event => {
-    time = Number(event.target.value) * SPEED;
-    audio.currentTime = time;
+    time = toNarration(Number(event.target.value));
+    audio.currentTime = Number(event.target.value);
     render(time);
   };
   document.querySelector('#cc').onclick = () => { cc = !cc; render(time); };
   const shots=document.querySelector('#shot');
   const nearest=[...shots.options].filter(o=>Number(o.value)<=time).at(-1);
   if(nearest)shots.value=nearest.value;
-  shots.onchange=()=>{time=Number(shots.value);audio.currentTime=time;render(time);};
+  shots.onchange=()=>{time=Number(shots.value);audio.currentTime=toVideoTime(time);render(time);};
   const quality=document.querySelector('#quality');quality.value=String(WIDTH);
   quality.onchange=()=>{
     const url=new URL(location.href);url.searchParams.set('width',quality.value);
     url.searchParams.set('t',String(time));location.assign(url);
   };
   function tick() {
-    if (!playing) return; render(audio.currentTime);
+    if (!playing) return; render(toNarration(audio.currentTime));
     if (audio.ended || time >= DURATION - 0.05) { playing = false; audio.pause(); button.textContent = 'Play'; }
     else requestAnimationFrame(tick);
   }

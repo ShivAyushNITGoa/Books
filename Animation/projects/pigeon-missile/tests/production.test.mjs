@@ -33,7 +33,7 @@ test('caption timing is finite, ordered, non-overlapping and in the programme', 
     // Short captions: 2–3 words each, on screen long enough to read.
     const count = c.text.split(/\s+/).length;
     assert.ok(count >= 2 && count <= 3, `caption "${c.text}" has ${count} words`);
-    // >= 0.35 narration s (about 8 frames of 1.15x video), never late for its first word
+    // >= 0.35 narration s (about 8 video frames), never late for its first word
     assert.ok(c.end - c.start >= 0.35, `caption "${c.text}" flashes`);
     assert.equal(c.words?.length, count);
     let previous = -Infinity;
@@ -180,20 +180,37 @@ test('scene state carries time-of-day and story schedule', () => {
   }
 });
 
-test('1.15x delivery speed is wired through player, renderer and finalizer', async () => {
-  const {SPEED, toVideoTime, videoFrames} = await import('../speed.js');
-  assert.equal(SPEED, 1.15);
-  assert.equal(videoFrames(2762), 2402);
-  assert.equal(Math.round(toVideoTime(115.08333333333333) * 100) / 100, 100.07);
+test('voice plays at original speed; picture follows it through the time map', async () => {
+  const {SPEED, toVideoTime, toNarration, VIDEO_FRAMES, VIDEO_DURATION, KNOTS} = await import('../speed.js');
+  assert.equal(SPEED, 1.0);  // never sped up
+  assert.equal(VIDEO_FRAMES, Math.round(VIDEO_DURATION * 24));
+  assert.equal(Math.round(toNarration(VIDEO_DURATION) * 1e4) / 1e4, Math.round(narration.duration * 1e4) / 1e4);
+  assert.equal(toVideoTime(0), 0);
+  for (let i = 1; i < KNOTS.length; i++) {  // monotonic, gentle (within the old 0.93-1.07 stretch)
+    const dt = KNOTS[i][0] - KNOTS[i - 1][0], da = KNOTS[i][1] - KNOTS[i - 1][1];
+    assert.ok(dt > 0 && da > 0 && da / dt > 0.9 && da / dt < 1.1, `knot ${i} rate ${da / dt}`);
+  }
+  for (const t of [0.3, 12.4, 33.3, 64.8, 99.5, 112.3]) assert.ok(Math.abs(toNarration(toVideoTime(t)) - t) < 1e-9);
+  // Inside each take the picture (not the voice) absorbs the old stretch.
+  const warp = JSON.parse(readFileSync(file('audio/timewarp.json'), 'utf8'));
+  assert.equal(warp.takes.length, 9);
+  for (const k of warp.takes) {
+    assert.ok(Math.abs((k.authoredEnd - k.authoredStart) / (k.videoEnd - k.videoStart) - k.pictureRate) < 0.002, k.take);
+    assert.ok(Math.abs(toNarration(k.videoStart) - k.authoredStart) < 0.02 && Math.abs(toNarration(k.videoEnd) - k.authoredEnd) < 0.02, k.take);
+  }
   const film = readFileSync(file('film.js'), 'utf8');
   assert.match(film, /audio\.playbackRate = SPEED/);
-  assert.match(film, /time \/ SPEED/);
+  assert.match(film, /render\(toNarration\(audio\.currentTime\)\)/);
+  assert.match(film, /seek\.max = String\(VIDEO_DURATION\)/);
   const render = readFileSync(file('tools/render.mjs'), 'utf8');
-  assert.match(render, /f\s*\*\s*SPEED\s*\/\s*fps/);
-  assert.match(render, /fps\/SPEED/);
+  assert.match(render, /capture\(toNarration\(v0\+f\/fps\)\)/);
+  assert.match(render, /frames=Math\.round\(\(v1-v0\)\*fps\)/);
   const finish = readFileSync(file('tools/finish.py'), 'utf8');
-  assert.match(finish, /atempo=\{SPEED\}/);
-  assert.match(finish, /n\['duration'\]\/SPEED/);
+  assert.doesNotMatch(finish, /atempo=/);
+  assert.match(finish, /WARP\['videoDuration'\]/);
+  const policy = JSON.parse(readFileSync(file('render-policy.json'), 'utf8'));
+  assert.equal(policy.target.frames, VIDEO_FRAMES);
+  assert.equal(policy.target.speed, 1.0);
   const overlay = readFileSync(file('ui/overlay.js'), 'utf8');
   assert.match(overlay, /isActive \? '#ffd97a'/);
   assert.match(overlay, /cue\.words\.map\(w => \[w\.start, w\.end\]\)/);
