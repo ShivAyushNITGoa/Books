@@ -1,9 +1,16 @@
 {
   "film": "honeycomb-hexagons",
-  "mode": "authorized-full-2k",
-  "note": "User 2026-11-22: \"add relevent sfx/sound effects with requuired volume. then render thie video at 2K and continuously monitor until it finished, then open rendered vifdeo in preview.\" Set back to \"preview-only\" after delivery.",
+  "mode": "preview-only",
+  "note": "2K render needs an explicit user request for this film. Set mode to \"authorized-full-2k\" when the user authorizes a render, and back to \"preview-only\" after delivery.",
   "target": {"width": 1440, "height": 2560, "fps": 24, "speed": 1.0, "frames": 2095,
     "clean": "output/honeycomb-hexagons/honeycomb-hexagons-clean-2k.mp4",
     "final": "output/honeycomb-hexagons/honeycomb-hexagons-2k.mp4",
-    "audio": "projects/honeycomb-hexagons/delivery/mix.flac"}
+    "audio": "projects/honeycomb-hexagons/delivery/mix.flac"},
+  "delivered": [
+    {"revision": "hc4 (detail pass, wider shots, anti-flicker, extra SFX)", "date": "2026-11-22",
+     "file": "output/honeycomb-hexagons/honeycomb-hexagons-2k.mp4", "width": 1440, "height": 2560, "fps": 24,
+     "frames": 2095, "durationSeconds": 87.29167, "bytes": 169473520,
+     "sha256": "625d790099b2d099ecca09b92ca845281bb0d1980ae55c4acb96b68c035b5d8c", "integratedLufs": -15.94,
+     "authorization": "User 2026-11-22: \"add relevent sfx/sound effects with requuired volume. then render thie video at 2K and continuously monitor until it finished, then open rendered vifdeo in preview.\""}
+  ]
 }
