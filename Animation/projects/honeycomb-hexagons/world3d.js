@@ -5,6 +5,8 @@ import { createSkyDome, buildTerrain } from './world/terrain.js';
 import { buildFlora } from './world/flora.js';
 import { buildApiaryVillage } from './world/apiary.js';
 import { buildCampusProps } from './world/campus-props.js';
+import { buildMeadowLife } from './world/meadow-life.js';
+import { buildArchitectureDetails } from './world/architecture-details.js';
 import { animateBeeWings } from './world/bee.js';
 import { buildHoneycombWorld } from './world/honeycomb.js';
 import { createGoldenHourEnvMap } from './world/materials.js';
