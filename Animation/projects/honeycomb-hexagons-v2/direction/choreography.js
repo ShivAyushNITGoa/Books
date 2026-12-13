@@ -1,9 +1,10 @@
-// Pure-Function-of-Time Camera Choreography + auditCamera() (Project Pigeon standard)
+// Pure-Function-of-Time Dynamic Camera Choreography + Parabolic Zone-Swoop Transitions + auditCamera()
 import { SHOTS, DURATION } from '../story/shots.js?rev=5';
 import { heightAt } from '../world/layout.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const smooth = t => t * t * (3 - 2 * t);
+const easeCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const lerp = (a, b, t) => a + (b - a) * t;
 const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
@@ -16,18 +17,34 @@ export function stateAt(t) {
 
   let eye = lerp3(shot.aPos, shot.bPos, u);
   let aim = lerp3(shot.aLook, shot.bLook, u);
+  let fov = shot.fov || 42;
 
-  // Smooth continuous transfer from previous shot
-  const transferDur = Math.min(0.85, (shot.e - shot.s) * 0.3);
-  const since = time - shot.s;
-  if (idx > 0 && since < transferDur) {
+  // Dynamic redesigned transitions:
+  // - Cross-zone transitions get a sweeping parabolic crane swoop (+altitude arc + wide FOV breath)
+  // - Intra-zone cuts get a crisp, snappy cubic whip-glide (0.42s)
+  if (idx > 0) {
     const prev = SHOTS[idx - 1];
-    eye = lerp3(prev.bPos, eye, smooth(clamp(since / transferDur)));
-    aim = lerp3(prev.bLook, aim, smooth(clamp(since / (transferDur * 0.7))));
+    const isCrossZone = prev.zone !== shot.zone;
+    const transferDur = isCrossZone ? 1.15 : 0.42;
+    const since = time - shot.s;
+    if (since < transferDur) {
+      const p = clamp(since / transferDur);
+      const k = easeCubic(p);
+      eye = lerp3(prev.bPos, eye, k);
+      aim = lerp3(prev.bLook, aim, easeCubic(clamp(p * 1.15)));
+      if (isCrossZone) {
+        const arc = Math.sin(p * Math.PI);
+        eye[1] += arc * 4.8; // sweeping aerial crane arc between sets!
+        eye[2] += arc * 3.5; // pull back slightly so the whole sunlit campus flows past
+        fov = lerp(prev.fov || 42, fov, k) + arc * 6.0;
+      } else {
+        fov = lerp(prev.fov || 42, fov, k);
+      }
+    }
   }
 
   const dusk = clamp((time - 68) / 12);
-  return { t: time, shotId: idx, eye, aim, focus: aim, fov: shot.fov || 42, dusk };
+  return { t: time, shotId: idx, eye, aim, focus: aim, fov, dusk };
 }
 
 export function auditCamera() {

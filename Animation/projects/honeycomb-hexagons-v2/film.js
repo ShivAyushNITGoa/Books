@@ -4,8 +4,8 @@ import { T } from './world/kit.js';
 import { buildSky } from './world/sky.js';
 import { buildTerrain } from './world/terrain.js';
 import { buildDressing } from './world/dressing.js';
-import { buildAllSets } from './world/sets.js?rev=4';
-import { stateAt, auditCamera } from './direction/choreography.js?rev=5';
+import { buildAllSets } from './world/sets.js?rev=6';
+import { stateAt, auditCamera } from './direction/choreography.js?rev=6';
 import { DURATION } from './story/shots.js';
 import { drawOverlay } from './ui/overlay.js?rev=2';
 

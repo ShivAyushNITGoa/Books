@@ -85,7 +85,7 @@ export function buildAllSets(scene) {
   box(s3, 0x5c4033, [-3.2, 2.6, 0], [0.24, 4.4, 0.8]);
   box(s3, 0x5c4033, [3.2, 2.6, 0], [0.24, 4.4, 0.8]);
   box(s3, 0x5c4033, [0, 4.8, 0], [6.8, 0.24, 0.9]);
-  const comb3 = makeContinuousHoneycombSheet(6, 9, 0.36, 0.55, waxMat, honeyMat);
+  const comb3 = makeContinuousHoneycombSheet(12, 18, 0.15, 0.30, waxMat, honeyMat);
   comb3.position.set(0, 2.8, 0);
   s3.add(comb3);
   // 3D Animated Wax-Saving Meter mounted beside the Pantry Rack (matches narration!)
@@ -116,7 +116,7 @@ export function buildAllSets(scene) {
   // =========================================================================
   const s5 = new T.Group(); s5.position.set(ZONES.cathedral.x, 0, ZONES.cathedral.z);
   box(s5, 0x8c5a3c, [0, 0.5, -1.2], [9.6, 1.0, 1.8]);
-  const comb5 = makeContinuousHoneycombSheet(7, 11, 0.42, 0.55, waxMat, honeyMat);
+  const comb5 = makeContinuousHoneycombSheet(14, 22, 0.17, 0.32, waxMat, honeyMat);
   comb5.position.set(0, 3.4, -1.2);
   s5.add(comb5);
   const bee5 = createBee(s5, { glasses: true, hasCap: true, scale: 1.1 });
