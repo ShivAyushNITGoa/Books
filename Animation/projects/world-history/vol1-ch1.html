@@ -79,6 +79,7 @@
     import { create3DWorldScene } from './world/scene10-16-20-globes.js';
     import { createTheiaCollision3D, createFirstOceans3D, createSnowballEarth3D, drawOriginOfLife2D } from './world/vol1-ch1-scenes.js?v=2';
     import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=3';
+    import { ProceduralSFX } from './audio/sfx.js';
 
     const PARTS = [
       { id:1, era:'2026 CE · OPENING', title:'The Modern World (8 Billion Humans)', mode:'3D', kind:'connected',
@@ -120,6 +121,9 @@
     let idx = 0, playing = false;
     const audio = new Audio(), preAudio = new Audio();
     preAudio.preload = 'auto';
+    const sfx = new ProceduralSFX();
+    const sfxBtn = document.getElementById('sfxBtn');
+    sfxBtn.onclick = () => { const on = sfx.toggle(); sfxBtn.textContent = on ? '🎛 SFX: On' : '🔇 SFX: Off'; };
 
     PARTS.forEach((p, i) => {
       const d = document.createElement('div');
@@ -168,7 +172,11 @@
 
       audio.src = `./audio/vol-01/part-${String(p.id).padStart(2,'0')}.mp3`;
       if (idx + 1 < PARTS.length) preAudio.src = `./audio/vol-01/part-${String(PARTS[idx+1].id).padStart(2,'0')}.mp3`;
-      if (autoplay) { playing = true; playBtn.textContent = '⏸ Pause'; audio.play().catch(() => {}); }
+      if (autoplay) {
+        playing = true; playBtn.textContent = '⏸ Pause';
+        audio.play().catch(() => {});
+        sfx.playForScene(p.id === 4 ? 1 : p.id === 7 ? 2 : p.id === 3 ? 10 : 16);
+      }
     }
 
     audio.addEventListener('ended', () => {
@@ -207,7 +215,11 @@
       if (p.mode === '3D' && ctrl3D) {
         const subProg = p.kind === 'bigbang' ? (p.bbStart + (p.bbEnd - p.bbStart) * prog) : prog;
         ctrl3D.update(t, subProg);
-        camera3.position.z = 9.2 - Math.sin(prog * Math.PI * 2) * 1.2;
+        // Dynamic Carrington-style per-shot 3D camera angles
+        if (p.id === 4) { camera3.position.set(Math.sin(t * 0.25) * 1.4, 0.8, 6.2 + prog * 3.0); }
+        else if (p.id === 7) { camera3.position.set(Math.cos(prog * Math.PI) * 2.4, 1.8 - prog * 0.8, 8.6 - prog * 1.4); }
+        else if (p.id === 10) { camera3.position.set(Math.sin(t * 0.2) * 1.8, 2.2 - prog * 1.4, 7.8); }
+        else { camera3.position.set(Math.sin(t * 0.18) * 1.2, 1.3, 9.0 - Math.sin(prog * Math.PI * 2) * 1.3); }
         camera3.lookAt(0, 0, 0);
         renderer.render(scene3, camera3);
       } else if (p.mode === 'MAP_REWIND') {
