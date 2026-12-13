@@ -13,6 +13,7 @@
     #mapFrame { z-index:1; opacity:0; pointer-events:none; }
     #threeCanvas { z-index:2; opacity:0; pointer-events:none; }
     #twoDCanvas { z-index:3; opacity:0; pointer-events:none; }
+    #beatCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:6; pointer-events:none; }
     .vis { opacity:1 !important; }
     #fade { position:absolute; inset:0; z-index:15; pointer-events:none; background:#020617; opacity:0; }
     .top-hud { position:absolute; top:16px; left:20px; right:20px; z-index:20; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
@@ -25,7 +26,7 @@
     .sub-wrap { position:absolute; left:50%; bottom:88px; transform:translateX(-50%); z-index:20; max-width:840px; width:calc(100% - 48px); text-align:center; pointer-events:none; }
     .sub { display:inline-block; background:rgba(2,6,23,0.84); border:1px solid rgba(255,255,255,0.14); padding:10px 18px; border-radius:10px; font-size:16px; line-height:1.45; }
     .bar { position:absolute; left:20px; right:20px; bottom:16px; z-index:20; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 16px; display:flex; align-items:center; gap:12px; }
-    .dots { flex:1; display:grid; grid-template-columns:repeat(15,1fr); gap:5px; }
+    .dots { flex:1; display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
     .dot { height:8px; border-radius:999px; background:rgba(148,163,184,0.28); cursor:pointer; }
     .dot.done { background:rgba(56,189,248,0.7); }
     .dot.active { background:var(--gold); box-shadow:0 0 8px rgba(245,158,11,0.8); }
@@ -41,6 +42,7 @@
     <iframe id="mapFrame" src="./index.html?render=1"></iframe>
     <canvas id="threeCanvas"></canvas>
     <canvas id="twoDCanvas"></canvas>
+    <canvas id="beatCanvas"></canvas>
     <div id="fade"></div>
 
     <div class="top-hud">
@@ -76,7 +78,7 @@
     import { createScene01BigBang } from './world/scene01-bigbang.js';
     import { create3DWorldScene } from './world/scene10-16-20-globes.js';
     import { createTheiaCollision3D, createFirstOceans3D, createSnowballEarth3D, drawOriginOfLife2D } from './world/vol1-ch1-scenes.js?v=2';
-    import { drawScene02Prehistoric } from './world/scene02-prehistoric.js';
+    import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=1';
 
     const PARTS = [
       { id:1, era:'2026 CE · OPENING', title:'The Modern World (8 Billion Humans)', mode:'3D', kind:'connected',
@@ -98,23 +100,15 @@
       { id:9, era:'3.8 — 2.4 BILLION YEARS AGO', title:'Origin of Life & Cyanobacteria', mode:'2D', kind:'life',
         sub:'Around 3.8 billion years ago, the first microscopic cells flickered to life. Later, cyanobacteria invented photosynthesis and released oxygen.' },
       { id:10, era:'2.4 — 0.6 BILLION YEARS AGO', title:'Snowball Earth & Complex Eukaryotes', mode:'3D', kind:'snowball',
-        sub:'Oxygen rusted the oceans, turned the sky blue, and triggered Snowball Earth — until the thaw gave rise to complex eukaryotic cells.' },
-      { id:11, era:'541 MILLION YEARS AGO · CH 2', title:'The Cambrian Explosion', mode:'2D', kind:'prehist', pStart:0.18, pEnd:0.35,
-        sub:'Around 541 million years ago, Earth\'s oceans staged the Cambrian Explosion — inventing eyes, shells, claws, jaws, and backbones.' },
-      { id:12, era:'375 MILLION YEARS AGO · CH 2', title:'Fish Walk onto Land (Tiktaalik)', mode:'2D', kind:'prehist', pStart:0.35, pEnd:0.50,
-        sub:'Plants turned the continents emerald green, and lobe-finned fish like Tiktaalik hauled themselves out of swamps to breathe open air.' },
-      { id:13, era:'250 — 66 MILLION YEARS AGO · CH 2', title:'Pangaea & Age of Dinosaurs', mode:'2D', kind:'prehist', pStart:0.50, pEnd:0.68,
-        sub:'Continents collided into Pangaea, and for over 160 million years dinosaurs ruled every corner of Earth as the continents drifted apart.' },
-      { id:14, era:'66 MILLION YEARS AGO · CH 2', title:'The Chicxulub Asteroid Impact', mode:'2D', kind:'prehist', pStart:0.68, pEnd:0.86,
-        sub:'A 10-kilometer-wide asteroid slammed into Mexico at 20 km/s, unleashing mega-tsunamis, wildfires, and an impact winter that ended the dinosaurs.' },
-      { id:15, era:'66 — 2 MILLION YEARS AGO · CH 2', title:'Rise of Mammals & Early Primates', mode:'2D', kind:'prehist', pStart:0.86, pEnd:1.00,
-        sub:'Small, warm-blooded mammals emerged from underground burrows, radiating into whales, elephants, and clever tree-dwelling primates in Africa.' }
+        sub:'Oxygen rusted the oceans, turned the sky blue, and triggered Snowball Earth — until the thaw gave rise to complex eukaryotic cells.' }
     ];
 
     const mapFrame = document.getElementById('mapFrame');
     const threeCanvas = document.getElementById('threeCanvas');
     const twoDCanvas = document.getElementById('twoDCanvas');
     const ctx2d = twoDCanvas.getContext('2d');
+    const beatCanvas = document.getElementById('beatCanvas');
+    const beatCtx = beatCanvas.getContext('2d');
     const fadeEl = document.getElementById('fade');
     const eraEl = document.getElementById('eraEl');
     const titleEl = document.getElementById('titleEl');
@@ -193,6 +187,7 @@
       camera3.aspect = window.innerWidth / window.innerHeight;
       camera3.updateProjectionMatrix();
       twoDCanvas.width = window.innerWidth; twoDCanvas.height = window.innerHeight;
+      beatCanvas.width = window.innerWidth; beatCanvas.height = window.innerHeight;
     }
     window.addEventListener('resize', resize);
     resize(); loadPart(0, false);
@@ -222,9 +217,9 @@
           }
         } catch (e) {}
       } else if (p.mode === '2D') {
-        if (p.kind === 'prehist') drawScene02Prehistoric(ctx2d, twoDCanvas.width, twoDCanvas.height, t, p.pStart + (p.pEnd - p.pStart) * prog);
-        else drawOriginOfLife2D(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
+        drawOriginOfLife2D(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
       }
+      drawChapter1BeatOverlay(beatCtx, beatCanvas.width, beatCanvas.height, p.id, t, prog);
     }
     loop();
   </script>
