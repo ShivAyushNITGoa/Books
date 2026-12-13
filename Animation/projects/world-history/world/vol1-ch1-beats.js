@@ -70,6 +70,10 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
       pill(cx + 95, cy - 92, '🍕 "What should I eat for dinner?"', '#fde047');
     } else {
       pill(W * 0.5, H * 0.24, 'IT FEELS PERMANENT... EXCEPT IT ISN\'T', '#f87171');
+      // Pulsing border illusion wireframe grid
+      ctx.strokeStyle = `rgba(248,113,113,${0.18 + Math.sin(t * 5) * 0.12})`; ctx.lineWidth = 1;
+      for (let x = W * 0.25; x <= W * 0.75; x += 64) { ctx.beginPath(); ctx.moveTo(x, H * 0.28); ctx.lineTo(x, H * 0.74); ctx.stroke(); }
+      for (let y = H * 0.28; y <= H * 0.74; y += 52) { ctx.beginPath(); ctx.moveTo(W * 0.25, y); ctx.lineTo(W * 0.75, y); ctx.stroke(); }
     }
   } else if (partId === 2) {
     // Shot 2A (0..0.42): Dissolving modern concepts
@@ -132,7 +136,15 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
   } else if (partId === 4) {
     // Big Bang: Planck Spark -> Metric Expansion -> Animated Quarks to H & He diagram
     if (prog < 0.35) pill(W * 0.5, H * 0.22, '✨ 13.8 Ga · PLANCK SINGULARITY (NO "WHERE" YET)', '#fde047');
-    else if (prog < 0.65) pill(W * 0.5, H * 0.22, '🌌 METRIC EXPANSION OF SPACE ITSELF', '#38bdf8');
+    else if (prog < 0.65) {
+      pill(W * 0.5, H * 0.22, '🌌 METRIC EXPANSION OF SPACE ITSELF', '#38bdf8');
+      // Stretching spacetime metric rings
+      for (let r = 1; r <= 5; r++) {
+        const rad = ((t * 90 + r * 55) % 280) + 30;
+        ctx.strokeStyle = `rgba(56,189,248,${Math.max(0, 0.45 - rad / 650)})`; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, rad, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
     else {
       pill(W * 0.5, H * 0.18, '⚛️ QUARKS → PROTONS & NEUTRONS → HYDROGEN (H) & HELIUM (He)', '#38bdf8');
       // Animated Quark Triplet -> Proton (left) & Hydrogen Atom (right)
@@ -164,7 +176,14 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
         ctx.beginPath(); ctx.arc(cx, cy, r + Math.sin(t * 4) * 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.fillText(lbl, cx, cy - r + 14);
       });
-    } else pill(W * 0.5, H * 0.22, '💥 SUPERNOVA · SEEDING STARDUST ACROSS SPACE', '#fb923c');
+    } else {
+      pill(W * 0.5, H * 0.22, '💥 SUPERNOVA · SEEDING STARDUST ACROSS SPACE', '#fb923c');
+      for (let r = 1; r <= 3; r++) {
+        const rad = ((t * 140 + r * 80) % 260) + 40;
+        ctx.strokeStyle = `rgba(251,146,60,${Math.max(0, 0.55 - rad / 500)})`; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, rad, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
   } else if (partId === 6) {
     // Solar System & Animated Accretion Sequence
     if (prog < 0.45) pill(W * 0.5, H * 0.22, '☀️ 4.6 Ga · YELLOW SUN IGNITES IN MILKY WAY', '#fde047');
