@@ -46,47 +46,87 @@ export function missile(parent, opt = {}) {
     const w = box(shell, mat(OLIVE_D, .6, .2), [0.1, -0.08, s * 1.05], [0.95, 0.06, 1.75]); w.rotation.x = s * 0.06;
     roundel(shell, [0.1, -0.035 + 0.05, s * 1.25], 0.26);
   }
-  // Booster under the belly.
-  mesh(shell, new T.CylinderGeometry(0.14, 0.14, 1.4, 12), mat(0x7c7a70, .5, .4), [-0.9, -0.56, 0]).rotation.z = Math.PI / 2;
-  for (const s of [-1, 1]) rod(shell, mat(0x3e4836), [-0.6, -0.48, s * .05], [-0.6, -0.36, s * .05], .03);
   // Tail: stabiliser + twin fins.
   box(shell, mat(OLIVE_D, .6, .2), [-2.25, 0, 0], [0.5, 0.045, 1.6]);
   for (const s of [-1, 1]) box(shell, mat(OLIVE_D, .6, .2), [-2.25, 0.22, s * 0.8], [0.55, 0.62, 0.045]);
-  // Peek canopy seat + screen.
-  box(shell, mat(0x2a2f2c, .8), [1.9, 0.34, 0], [0.7, 0.03, 0.42]);
-  // Three lenses on the nose.
+  // Guidance bay under the peek canopy: deck, two low partitions → three
+  // compartments, a translucent screen in front of each bird (the image from
+  // its own nose lens lands there), and the pneumatic pickup tubes that carry
+  // each screen's tilt back to the combiner valve and on to the tail servos.
+  box(shell, mat(0x2a2f2c, .8), [1.75, 0.34, 0], [0.95, 0.03, 0.66]);
+  for (const z of [-0.13, 0.13]) box(shell, mat(0xb7a98e, .7), [1.68, 0.42, z], [0.62, 0.13, 0.018]);
+  const BAYS = [{x: 1.74, z: 0, s: 0.9, sx: 2.13}, {x: 1.56, z: -0.24, s: 0.78, sx: 1.92}, {x: 1.56, z: 0.24, s: 0.78, sx: 1.92}];
+  const tubeM = mat(0x2b2b2b, .6);
+  for (const b of BAYS) {
+    box(shell, mat(0x3a3f3a, .6, .3), [b.sx + 0.012, 0.5, b.z], [0.012, 0.19, 0.24]);           // screen frame
+    rod(shell, tubeM, [b.sx, 0.4, b.z], [1.32, 0.37, b.z * 0.4], 0.008);                         // pickup tube aft
+  }
+  rod(shell, tubeM, [1.32, 0.37, 0], [-2.2, 0.37, 0], 0.012);                                   // main line to the tail servo
+  box(shell, mat(0xb08a42, .35, .7), [1.28, 0.39, 0], [0.12, 0.08, 0.16]);                      // combiner valve block
+  // Three lenses on the nose, one per bird.
   const lensM = mat(0x16242c, .08, .6);
   [[0, 0.11], [-0.1, -0.06], [0.1, -0.06]].forEach(([z, y]) => {
     mesh(shell, new T.CylinderGeometry(0.06, 0.07, 0.06, 16), mat(0x9a8f62, .3, .8), [2.98, y, z]).rotation.z = Math.PI / 2;
     mesh(shell, new T.SphereGeometry(0.052, 14, 8), lensM, [3.01, y, z], [0.5, 1, 1]);
   });
   batch(shell);
+  // Strap-on launch booster (jettisoned at burnout; the guided phase is an
+  // unpowered glide, like Skinner's Pelican glide bomb).
+  const booster = new T.Group(); booster.position.set(-0.9, -0.56, 0); root.add(booster);
+  mesh(booster, new T.CylinderGeometry(0.14, 0.14, 1.4, 12), mat(0x7c7a70, .5, .4), [0, 0, 0]).rotation.z = Math.PI / 2;
+  mesh(booster, new T.ConeGeometry(0.14, 0.22, 12), mat(0x7c7a70, .5, .4), [0.81, 0, 0]).rotation.z = -Math.PI / 2;
+  for (const s of [-1, 1]) rod(booster, mat(0x3e4836), [0.3, 0.08, s * .05], [0.3, 0.2, s * .05], .03);
   // Moving controls.
   const elev = new T.Group(); elev.position.set(-2.5, 0, 0); root.add(elev); box(elev, mat(0x6d7a58), [-0.1, 0, 0], [0.2, 0.035, 1.5]);
   const rudders = [-1, 1].map(s => { const r = new T.Group(); r.position.set(-2.52, 0.22, s * 0.8); root.add(r); box(r, mat(0x6d7a58), [-0.1, 0, 0], [0.2, 0.55, 0.035]); return r; });
-  // Pigeon pilot under the canopy, facing its little screen.
-  const bird = pigeon(root, {scale: 0.95, harness: true, name: (opt.name || 'missile') + '-pigeon'});
-  bird.root.position.set(1.72, 0.355, 0); bird.root.rotation.y = Math.PI / 2;
-  const scr = mesh(root, new T.PlaneGeometry(0.2, 0.15), new T.MeshBasicMaterial({map: seaPhoto(), toneMapped: false}), [2.12, 0.5, 0]);
-  scr.rotation.y = -Math.PI / 2; scr.rotation.order = 'YXZ'; scr.rotation.x = 0.0;
-  const ship = mesh(root, new T.PlaneGeometry(0.11, 0.055), new T.MeshBasicMaterial({map: shipSprite(), transparent: true, alphaTest: .05, toneMapped: false}), [2.115, 0.5, 0]);
-  ship.rotation.y = -Math.PI / 2;
+  // Three harnessed pigeons, one per compartment, each facing its own screen.
+  const base = opt.name || 'missile';
+  const birds = BAYS.map((b, i) => {
+    const p = pigeon(root, {scale: b.s, harness: true, phase: i * 1.3, palette: ['rock', 'checker', 'dark'][i], name: i ? `${base}-pigeon-${i === 1 ? 'l' : 'r'}` : `${base}-pigeon`});
+    p.root.position.set(b.x, 0.355, b.z); p.root.rotation.y = Math.PI / 2; return p;
+  });
+  const screens = BAYS.map(b => {
+    const scr = mesh(root, new T.PlaneGeometry(0.2, 0.15), new T.MeshBasicMaterial({map: seaPhoto(), toneMapped: false}), [b.sx, 0.5, b.z]);
+    scr.rotation.y = -Math.PI / 2;
+    const ship = mesh(root, new T.PlaneGeometry(0.13, 0.065), new T.MeshBasicMaterial({map: shipSprite(), transparent: true, alphaTest: .05, toneMapped: false}), [b.sx - 0.005, 0.5, b.z]);
+    ship.rotation.y = -Math.PI / 2;
+    // Null crosshair: the bird keeps the ship pecked onto it.
+    const cm = glow(0xf3e9a8, 0.7);
+    for (const [w, h] of [[0.2, 0.004], [0.004, 0.15]]) mesh(root, new T.PlaneGeometry(w, h), cm, [b.sx - 0.008, 0.5, b.z]).rotation.y = -Math.PI / 2;
+    const hit = mesh(root, new T.RingGeometry(0.012, 0.022, 16), glow(0xffe36a, 0.95), [b.sx - 0.011, 0.5, b.z]);
+    hit.rotation.y = -Math.PI / 2;
+    return {ship, hit, b};
+  });
   const canopy = mesh(root, new T.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-    new T.MeshPhysicalMaterial({color: 0xcfe9ef, roughness: .05, metalness: 0, transparent: true, opacity: .22, depthWrite: false}), [1.95, 0.35, 0], [0.62, 0.42, 0.3]);
+    new T.MeshPhysicalMaterial({color: 0xcfe9ef, roughness: .05, metalness: 0, transparent: true, opacity: .2, depthWrite: false}), [1.78, 0.35, 0], [0.62, 0.44, 0.4]);
   canopy.renderOrder = 2;
-  mesh(root, new T.TorusGeometry(1, 0.025, 6, 30), mat(0x3e4836, .4, .4), [1.95, 0.35, 0], [0.62, 0.3, 1]).rotation.x = Math.PI / 2;
+  mesh(root, new T.TorusGeometry(1, 0.025, 6, 30), mat(0x3e4836, .4, .4), [1.78, 0.35, 0], [0.62, 0.4, 1]).rotation.x = Math.PI / 2;
   // Booster flame (shown while burning).
-  const flame = new T.Group(); flame.position.set(-1.65, -0.56, 0); root.add(flame);
+  const flame = new T.Group(); flame.position.set(-0.75, 0, 0); booster.add(flame);
   const f1 = mesh(flame, new T.ConeGeometry(0.13, 0.9, 12, 1, true), glow(0xffc35a, .9), [-0.45, 0, 0]); f1.rotation.z = Math.PI / 2;
   const f2 = mesh(flame, new T.ConeGeometry(0.075, 0.55, 10, 1, true), glow(0xfff2c8), [-0.28, 0, 0]); f2.rotation.z = Math.PI / 2;
+  const FOV = 0.21, HALF = [0.075, 0.055]; // lens half-field (rad) → screen half-size (m)
   return {
-    root, bird, flame,
+    root, bird: birds[0], birds, booster, flame,
+    /** o.err = [yaw, pitch] target bearing off the nose (rad); o.close = 0..1 range closing;
+     *  o.steer overrides the servo deflection (default: driven by the pecked error). */
     update(t, o = {}) {
-      const [pitch, yaw] = o.steer || [0, 0];
-      elev.rotation.z = pitch * 0.45; for (const r of rudders) r.rotation.y = yaw * 0.45;
+      const [ey, ep] = o.err || [0.02 * Math.sin(t * 0.9), 0.015 * Math.sin(t * 1.3)];
+      const sz = Math.max(-1, Math.min(1, ey / FOV)), sy = Math.max(-1, Math.min(1, ep / FOV));
+      const [pitch, yaw] = o.steer || [sy * 1.6, sz * 1.6];
+      elev.rotation.z = pitch * 0.45; for (const r of rudders) r.rotation.y = -yaw * 0.45;
+      booster.visible = o.booster ?? true;
       flame.visible = (o.burn ?? 0) > 0.02; flame.scale.set(0.6 + 0.4 * (o.burn ?? 0) + 0.08 * Math.sin(t * 40), 1, 1);
-      bird.update(t, {peck: o.peck ?? peckWave(t, 2.4), look: 0});
-      ship.position.set(2.112, 0.5 + 0.02 * Math.sin(t * 1.3), 0.03 * Math.sin(t * 0.9));
+      const grow = 0.7 + 0.9 * (o.close ?? 0), off = Math.hypot(sz, sy);
+      screens.forEach(({ship, hit, b}, i) => {
+        // The lens image on each screen: ship offset from the crosshair by the bearing error.
+        const dz = sz * HALF[0] + 0.004 * Math.sin(t * 0.9 + i), dy = sy * HALF[1] + 0.003 * Math.sin(t * 1.3 + i);
+        ship.position.set(b.sx - 0.005, 0.5 + dy, b.z + dz); ship.scale.setScalar(grow);
+        // Pecks: faster the further the image is off centre; each strike lands on the ship.
+        const pk = o.peck === 0 ? 0 : o.phase !== undefined ? peckWave(o.phase, 1, i * 0.37) : peckWave(t, 2.6, i * 0.37);
+        birds[i].update(t, {peck: pk, look: -dz * 5, tilt: -dy * 4});
+        hit.visible = pk > 0.8; hit.position.set(b.sx - 0.011, 0.5 + dy, b.z + dz); hit.scale.setScalar(0.8 + pk);
+      });
     },
   };
 }

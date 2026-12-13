@@ -80,7 +80,7 @@ export const SOLIDS = [
   // interiors (thin slabs): the camera enters only through the openings.
   {name: 'hq-west', x1: -107, x2: -106.4, z1: -54, z2: -38, y2: 8.2},
   {name: 'hq-east', x1: -73.6, x2: -73, z1: -54, z2: -38, y2: 8.2},
-  {name: 'hq-partition', x1: -90.4, x2: -89.6, z1: -54, z2: -42, y2: 8},
+  {name: 'hq-partition', x1: -90.4, x2: -89.6, z1: -54, z2: -42, y2: 1.4}, // counter wall; glazed above
   {name: 'workshop-west', x1: 277, x2: 277.7, z1: -67, z2: -37, y2: 13},
   {name: 'workshop-east', x1: 322.3, x2: 323, z1: -67, z2: -37, y2: 13},
   {name: 'workshop-front-w', x1: 277, x2: 288, z1: -37.7, z2: -36.9, y2: 13},

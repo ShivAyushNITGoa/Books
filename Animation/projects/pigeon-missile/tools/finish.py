@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mux the actual rendered pictures with the selected voice; validate delivery."""
-import hashlib,json,math,os,re,shutil,subprocess
+import argparse,hashlib,json,math,os,re,shutil,subprocess
 from pathlib import Path
 P=Path(__file__).resolve().parents[1]
 R=P.parents[2]
@@ -18,9 +18,12 @@ def picture_hash(p):
     return run('-v','error','-i',p,'-map','0:v:0','-c','copy','-f','hash','-hash','sha256','-').stdout.strip()
 
 def main():
+    ap=argparse.ArgumentParser(description='Mux a finished clean render with the VO + SFX mix and validate it.')
+    ap.add_argument('--width',type=int,default=1080,help='1080 (delivery/ 1080p) or 1440 (2K, output/)')
+    W=ap.parse_args().width;Hh=W*16//9;tag='2k' if W==1440 else f'{Hh}p'
     n=json.loads((P/'narration.json').read_text())
     output=R/'Animation/output/pigeon-missile'
-    clean=output/'pigeon-missile-clean-1080p.mp4'
+    clean=output/f'pigeon-missile-clean-{tag}.mp4'
     trace=json.loads(clean.with_suffix('.camera.json').read_text())
     audit=json.loads(clean.with_suffix('.audit.json').read_text())
     if audit['issues'] or audit['settledBounds'] or audit['repeatedOrbits']:raise ValueError('Camera audit failed')
@@ -30,22 +33,20 @@ def main():
         if abs(f['time']-i*SPEED/n['fps'])>1e-5:raise ValueError('Non-contiguous camera trace')
         if not f['continuousTake'] or f['orbitController']:raise ValueError('Wrong camera rig')
         if not all(math.isfinite(v) for v in f['camera']+f['rotation']):raise ValueError('Nonfinite pose')
-    final=P/'delivery/pigeon-missile-narrated-1080p.mp4'
-    part=final.with_name('.pigeon-missile.part.mp4')
-    foley=P/'audio/foley.flac'
-    inputs=['-i',str(clean),'-i',str(P/'delivery/voiceover.flac')]
-    if foley.exists():inputs+=['-i',str(foley)]
-    if foley.exists():
-        maps=['-map','0:v:0','-map','[a]','-filter_complex',f'[1:a][2:a]amix=inputs=2:duration=first:normalize=0,atempo={SPEED},loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000[a]']
-    else:
-        maps=['-map','0:v:0','-map','1:a:0','-filter:a',f'atempo={SPEED},loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000']
+    final=P/'delivery/pigeon-missile-narrated-1080p.mp4' if W==1080 else output/f'pigeon-missile-{tag}.mp4'
+    part=final.with_name(f'.pigeon-missile-{tag}.part.mp4')
+    # delivery/mix.flac = voice-28 + picture-locked SFX (tools/add_sfx.py); the bare VO is the fallback.
+    mix=P/'delivery/mix.flac'
+    audio=mix if mix.exists() else P/'delivery/voiceover.flac'
+    inputs=['-i',str(clean),'-i',str(audio)]
+    maps=['-map','0:v:0','-map','1:a:0','-filter:a',f'atempo={SPEED},loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000']
     run('-y','-v','error',*inputs,*maps,
         '-c:v','copy','-c:a','aac','-b:a','160k',
         '-t',str(n['duration']/SPEED),'-movflags','+faststart','-metadata','title='+n['title'],part)
     probe=run('-i',part,'-map','0:v:0','-map','0:a:0','-xerror',
               '-vf','blackdetect=d=0.1:pix_th=0.025','-progress','pipe:1','-f','null','-')
     if int(re.findall(r'^frame=(\d+)$',probe.stdout,re.M)[-1])!=expected_frames:raise ValueError('Incorrect frame count')
-    if '1080x1920' not in probe.stderr or '24 fps' not in probe.stderr:raise ValueError('Wrong picture dimensions/rate')
+    if f'{W}x{Hh}' not in probe.stderr or '24 fps' not in probe.stderr:raise ValueError('Wrong picture dimensions/rate')
     if '48000 Hz, mono' not in probe.stderr or 'Audio: aac' not in probe.stderr:raise ValueError('Wrong audio stream')
     if 'black_start:' in probe.stderr:raise ValueError('Unexpected black interval')
     if picture_hash(part)!=picture_hash(clean):raise ValueError('Pictures changed in mux')
@@ -90,25 +91,25 @@ def main():
         'file':final.name,'sha256':digest(final),'bytes':final.stat().st_size,
         'title':n['title'],'durationSeconds':round(n['duration']/SPEED,5),'frames':expected_frames,
         'speed':SPEED,'speedNote':('Picture and narration delivered at 1.0x; the 1.2x fast pace is baked into the voice-04 takes.' if SPEED==1.0 else f'Whole programme delivered at {SPEED}x: narration atempo={SPEED}, picture sampled every {SPEED} narration seconds per frame'),
-        'width':1080,'height':1920,'fps':24,'videoCodec':'H.264','audioCodec':'AAC mono 48kHz',
+        'width':W,'height':Hh,'fps':24,'videoCodec':'H.264','audioCodec':'AAC mono 48kHz',
         'integratedLufs':float(levels['input_i']),'truePeakDbtp':float(levels['input_tp']),
         'fullFileDecode':'passed','unexpectedBlackIntervals':0,'pictureUnchangedDuringMux':True,
         'encodedFeatureChecks':feature_checks,
         'depthTestedVisibilityChecks':browser_review['visibility'],
-        'scriptWords':309,'scriptPreserved':True,'voice':'voice-04 (user-selected; whole programme delivered at 1.15x original pace)',
+        'scriptWords':309,'scriptPreserved':True,'voice':'voice-28 (user-selected male narration; whole programme delivered at 1.15x original pace)',
         'cameraAudit':audit,'cameraTraceSha256':digest(clean.with_suffix('.camera.json')),
         'renderAssembly':json.loads(clean.with_suffix('.assembly.json').read_text()) if clean.with_suffix('.assembly.json').exists() else 'Full deterministic export',
         'captions':{'count':len(n['captions']),'language':'English','method':n['captionTiming'],'activeWordHighlight':'Forced-aligned per-word times; the spoken word is tinted amber. 2-3 word cues, no background band'},
-        'foley':json.loads((P/'audio/foley.json').read_text()) if foley.exists() else None,
+        'audio':str(audio.relative_to(P)),'sfx':json.loads((P/'audio/sfx.json').read_text()) if mix.exists() else None,
         'scientificScope':'Stylised retelling of the historical Project Pigeon (Skinner, 1944). The nose-cone cutaway and signal lines are explanatory illustrations, not blueprints or measured performance.',
         'environments':['airfield runway and hangars','bombing range','Skinner training lab and cages','exhibition hangar nose-cone cutaway','three pigeon compartments','engineer desk','launch-pad demonstration','cancellation corner','modern parking lot'],
         'world':'One continuous World War Two airfield plain: runway, range, lab, hangar, pad and the modern parking lot share a single heightfield; the camera travels one-way between them with no rolling or pendulum moves.',
-        'reviewRevision':'World and direction overhaul: native 1080x1920, bounded foothill skyline, vertex-coloured terrain, focus-following soft shadows, open wire cages, rebuilt feathered pigeons, unobstructed target screen, 64 trees, 6 aircraft, 11 cast, 7 lot cars, richer laboratory / hangar / launch / office sets, tighter portrait rails. Electronics-sentence camera re-staged north of the hangar, sentence-length eyeline hold, detailed analog cabinet and visible cancellation stamp. Original voice and foley retained.',
+        'reviewRevision':'Redesign rev 4: narration-following continuous world, rev-3 camera with the 42-45 s / 89-92 s / 97.5 s fixes, detailed three-bird guidance hook (lens image on each screen, peck-driven fins, gust corrections, booster jettison then pecked glide), picture-locked procedural SFX under voice-28.',
         'worldStatistics':json.loads((output/'browser-test.json').read_text())['stats'] if (output/'browser-test.json').exists() else None,
         'reviewLimits':{'manualAudioListening':False,'everyFramePerceptuallyReviewed':False,'referenceParityClaimed':False,'checks':f'All {n["frames"]} authored narration-time poses ({expected_frames} delivered frames at {SPEED}x), complete encoded-file decode and representative visual samples'},
         'sourceSha256':{str(p.relative_to(P)):digest(p) for p in sources},
         'voiceoverSha256':digest(P/'delivery/voiceover.flac'),
     }
-    (P/'delivery/production.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    (P/'delivery/production.json' if W==1080 else final.with_suffix('.json')).write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps(manifest,indent=2))
 if __name__=='__main__':main()

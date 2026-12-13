@@ -117,6 +117,43 @@ export function buildLab(scene) {
   table(group, L.x - 6, L.z + 1.5, 2.4, 1.1, 0.9, 0x6a4f34); table(group, L.x + 1, L.z + 2, 2.4, 1.1, 0.9, 0x6a4f34);
   for (const [x, z] of [[L.x - 6.6, L.z + 1.4], [L.x + 0.6, L.z + 2.1]]) { box(group, mat(0xf2ead2, .9), [x, 0.91, z], [0.32, 0.02, 0.42]); box(group, mat(0x2a3a40, .7), [x + 0.6, 0.93, z + 0.1], [0.2, 0.06, 0.28]); }
   for (const x of [L.x - 10, L.x - 3, L.x + 4, L.x + 11]) lamp(group, [x, 8.6, L.z - 1], 3.2);
+  // East end of the back wall (the turn from the row to the payroll sweeps
+  // across it): Skinner's cumulative recorders inking each bird's peck count
+  // on paper rolls, a PECKS-PER-MINUTE wall chart, binders, and the seed store.
+  const rec = new T.Group(); group.add(rec); const recZ = zb + 1.05;
+  box(rec, mat(0x6a4f34, .7), [x1 - 6.2, benchY - 0.04, recZ], [8.6, 0.08, 0.9]);
+  for (const x of [x1 - 10, x1 - 6.2, x1 - 2.4]) box(rec, mat(0x5a3f2c, .7), [x, benchY / 2, recZ], [0.12, benchY - 0.08, 0.8]);
+  box(rec, mat(0x6a4f34, .7), [x1 - 6.2, 2.75, zb + 0.75], [8.6, 0.05, 0.4]);
+  for (let k = 0; k < 14; k++) box(rec, mat([0x2b3a55, 0x7a2a22, 0x3c5a3a, 0xb08a42][k % 4], .7), [x1 - 9.9 + k * 0.26 + (k > 6 ? 1.6 : 0), 3.0, zb + 0.75], [0.07, 0.42, 0.3]);
+  for (let i = 0; i < 3; i++) {
+    const rx = x1 - 9.4 + i * 1.5;
+    box(rec, mat(0x3a4448, .45, .5), [rx, benchY + 0.16, recZ], [0.9, 0.32, 0.5]);
+    for (const dx of [-0.32, 0.32]) mesh(rec, new T.CylinderGeometry(0.08, 0.08, 0.36, 14), mat(0xece6d4, .8), [rx + dx, benchY + 0.4, recZ - 0.02]).rotation.x = Math.PI / 2;
+  }
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) mesh(rec, new T.SphereGeometry(0.4, 12, 8), mat(0xc9b58a, .95), [x1 - 2.6 + k * 0.85, 0.4, recZ + 0.1 + i * 0.05 - (i ? 0 : 0)], [1, 1.1 + 0.1 * i, 0.8]).position.z = zb + 1.0 + i * 0.95;
+  batch(rec);
+  const recPaper = [0, 1, 2].map(i => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
+    g.fillStyle = '#f4efe0'; g.fillRect(0, 0, 256, 128); g.strokeStyle = '#c9d6dc'; g.lineWidth = 1;
+    for (let x = 0; x < 256; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); }
+    g.strokeStyle = '#1d3a6a'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 118);
+    let y = 118; for (let x = 0; x <= 256; x += 4) { y -= (hash(x, i + 7) > 0.35 ? 1.6 + i * 0.4 : 0); if (y < 10) y = 118; g.lineTo(x, y); } g.stroke();
+    const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.RepeatWrapping; tx.repeat.set(0.5, 1);
+    const m = mesh(group, new T.PlaneGeometry(0.62, 0.3), new T.MeshBasicMaterial({map: tx, toneMapped: false}), [x1 - 9.4 + i * 1.5, benchY + 0.33, recZ + 0.26]);
+    m.rotation.x = -0.9; return tx;
+  });
+  {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 384; const g = c.getContext('2d');
+    g.fillStyle = '#ece4cc'; g.fillRect(0, 0, 512, 384); g.strokeStyle = '#2a3a40'; g.lineWidth = 6; g.strokeRect(3, 3, 506, 378);
+    g.fillStyle = '#2a3a40'; g.font = 'bold 40px Caption, Arial Black, sans-serif'; g.textAlign = 'center'; g.fillText('PECKS PER MINUTE', 256, 52);
+    g.lineWidth = 4; g.beginPath(); g.moveTo(60, 80); g.lineTo(60, 340); g.lineTo(480, 340); g.stroke();
+    g.strokeStyle = '#b8322a'; g.lineWidth = 8; g.beginPath(); g.moveTo(60, 330);
+    for (let k = 1; k <= 10; k++) g.lineTo(60 + k * 42, 330 - 240 * (1 - Math.exp(-k / 3.2)));
+    g.stroke(); g.fillStyle = '#2a3a40'; g.font = 'bold 26px Caption, Arial Black, sans-serif'; g.fillText('WEEKS OF TRAINING', 280, 372);
+    const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace;
+    mesh(group, new T.PlaneGeometry(2.4, 1.8), new T.MeshStandardMaterial({map: tx, roughness: .8}), [x1 - 4.6, 4.4, zb + 0.59]);
+  }
+  signPlane(group, 'SEED STORE', [x1 - 2.2, 2.0, zb + 0.59], [1.8, 0.4], 0, {bg: '#2a3a40', ink: '#ffd97a', font: 'bold 56px Caption, Arial Black, sans-serif'});
   // Payroll desk: counter, sign, seed sack, three capped pigeons queueing.
   const PX = x1 - 4.5, PZ = L.z + 2.5;
   box(group, mat(0x7a5a3a, .7), [PX, 0.55, PZ], [2.6, 1.1, 0.9]);
@@ -133,7 +170,7 @@ export function buildLab(scene) {
   // Missile model on a little stand for the pitch outside.
   const stand = new T.Group(); stand.position.set(L.x - 2.2, 0, zf + 1.6); group.add(stand);
   table(stand, 0, 0, 0.8, 0.6, 1.0, 0x5a3f2c);
-  const model = missile(stand, {name: 'model-missile'}); model.root.scale.setScalar(0.12); model.root.position.set(0, 1.12, 0); model.root.rotation.y = 0.5; model.bird.root.visible = false;
+  const model = missile(stand, {name: 'model-missile'}); model.root.scale.setScalar(0.12); model.root.position.set(0, 1.12, 0); model.root.rotation.y = 0.5; model.birds.forEach(b => { b.root.visible = false; });
   rod(stand, mat(0x2a2e30), [0, 1.0, 0], [0, 1.1, 0], 0.01);
 
   /* ---------------------------------------------------------- people */
@@ -157,6 +194,7 @@ export function buildLab(scene) {
       // Pigeon perched on Skinner's raised hand.
       pitchBird.root.visible = !outside(t);
       if (pitchBird.root.visible) { const h = handWorld(sk, 1, 0.12); pitchBird.root.position.set(h.x, h.y + 0.02, h.z); pitchBird.root.rotation.y = t > 25.2 ? 0.6 : 0.2; pitchBird.update(t, {look: t > 21.9 && t < 25 ? 0.6 * Math.sin(t * 3) : 0, flap: t > 25.25 && t < 25.8 ? 0.6 : 0}); }
+      recPaper.forEach((tx, i) => { tx.offset.x = (t * (0.03 + i * 0.01)) % 1; });
       // Slides: ship → harbour → bridge at "pictures of targets".
       slide.material.map = photos[t < 32.85 ? 0 : t < 33.7 ? 1 : 2];
       beam.material.opacity = t > 28 && t < 46 ? 0.08 : 0.0;

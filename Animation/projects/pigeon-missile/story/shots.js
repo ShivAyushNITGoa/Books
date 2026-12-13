@@ -67,7 +67,7 @@ export const SHOTS = [
   {id: 'chase', start: 7.4, end: 12.4, kind: 'missile', label: 'Straight into its target', focus: 'hook',
     rel: [[7.5, [-12, 3, 6], [2, 0, 0]], [8.6, [-9, 2.4, 4.5], [3, 0, 0]], [9.5, [-3, 1.6, 2.6], [2.2, 0.3, 0]],
       // "And the strangest part?" — the pigeon at the controls, pecking its screen
-      [10.1, [0.45, 0.95, 1.4], [1.9, 0.4, 0]], [10.9, [0.8, 0.9, 1.3], [1.95, 0.42, 0]],
+      [10.1, [0.5, 1.02, 0.95], [2.0, 0.44, -0.15]], [10.9, [0.8, 0.96, 0.8], [2.05, 0.46, -0.15]],
       // "The birds were actually pretty good at it."
       [11.6, [-5, 2, 3.5], [3, 0, 0]]]},
   {id: 'impact', start: 12.4, end: 13.3, kind: 'ship', label: 'Direct hit', focus: P.ship,
@@ -102,10 +102,13 @@ export const SHOTS = [
   // "And soon, the pigeons were pecking away like tiny military employees…" — truck down the row.
   {id: 'employees', start: 38.9, end: 43.6, kind: 'row', label: 'Tiny military employees', focus: 'aim',
     via: [[39.05, [438.4, 2.6, -49.4]]],
-    keys: [[39.5, [434.5, 3.3, -48.3], [436.8, 1.25, -53]], [43.3, [443.3, 3.5, -47.9], [442.0, 1.25, -53]]]},
+    // The eye rises as it passes Skinner (so he stays low in the foreground
+    // instead of crossing the lens), then turns with the line onto the queue.
+    keys: [[39.5, [434.5, 3.3, -48.3], [436.8, 1.25, -53]], [41.7, [439.6, 4.95, -46.9], [440.3, 1.2, -53]],
+      [42.55, [442.5, 4.5, -46.5], [449.8, 1.45, -53.6]], [43.35, [445.3, 4.2, -46.0], [452.6, 1.5, -44.2]]]},
   // "…who worked exclusively for snacks."
   {id: 'payroll', start: 43.6, end: 45.8, kind: 'payroll', label: 'Paid in snacks', focus: P.payroll,
-    keys: K(P.payroll, [44.15, 3.8, -30, 10], [45.5, 3.2, 4, 6])},
+    keys: K(P.payroll, [44.15, 3.9, -52, 11], [45.5, 3.4, 0, 6])},
   // ── Ch4 · "But Skinner had a bigger plan." — back out of the lab door, swing west, into the workshop.
   {id: 'bigger-plan', start: 45.8, end: 47.9, kind: 'workshop', label: 'A bigger plan', focus: 'aim', settle: [46.0, 46.12], travel: true,
     keys: [[46.0, [441.0, 2.9, -41.5], [440, 2.4, -52]], [46.45, [440.4, 4.6, -28.5], [440, 3.6, -46]],
@@ -176,12 +179,14 @@ export const SHOTS = [
     via: [[94.5, [76.0, 8.5, 99.0]]],
     keys: [[95.3, [-42, 22, -4], [-112, 8, -62]]]},
   {id: 'electronics', start: 95.9, end: 97.4, kind: 'electronics', label: 'Electronics improved', focus: P.hq,
+    // Dollhouse view through the open south front: the electronics room…
     via: [[95.72, [-96.5, 5.6, -31]]],
-    keys: K(P.hq, [96.35, 6.4, 8, 14], [97.2, 4.3, 14, 9])},
+    keys: [[96.35, [-97.2, 3.4, -35.0], [-97.0, 1.6, -49.5]], [97.15, [-95.2, 3.0, -34.0], [-96.0, 1.5, -49.2]]]},
   // "…the project was eventually cancelled…"
   {id: 'cancel', start: 97.4, end: 98.6, kind: 'cancel', label: 'Cancelled', focus: P.desk,
-    via: [[97.55, [-88.0, 3.0, -38.7]]],
-    keys: K(P.desk, [97.9, 4.1, -20, 24], [98.45, 3.4, -14, 21])},
+    // …then a truck east along the front (the partition only wipes past as a
+    // thin edge) and in onto the director's desk as the stamp comes down.
+    keys: [[97.85, [-84.8, 3.0, -34.4], [-81.6, 1.0, -47.2]], ...K(P.desk, [98.45, 3.4, -14, 21])]},
   // "…in 1944." — tilt up from the stamped folder to the wall calendar.
   {id: '1944', start: 98.6, end: 99.5, kind: 'calendar', label: '1944', focus: [-81.3, 2.2, -50.4],
     keys: [[98.95, [-82.0, 2.45, -43.4], [-81.3, 2.15, -50]], [99.35, [-81.95, 2.47, -43.5], [-81.3, 2.2, -50]]]},

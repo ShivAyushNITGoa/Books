@@ -21,8 +21,53 @@ const SHIP = ZONES.ship;
 const hookCurve = flight([railPoint(1), [150, 15, 60], [300, 40, 46], [520, 58, 30], [730, 62, 22], [930, 52, 8], [1100, 30, -10], [SHIP.x - 40, 7, SHIP.z + 1], [SHIP.x - 4, 3.2, SHIP.z]]);
 export const HOOK_LENGTH = hookCurve.getLength();
 
-/** Pose of the hook missile: {p:[x,y,z], d:[dx,dy,dz], phase}. */
+/** Where the pigeons are aiming: the ship's waterline amidships. */
+export const HOOK_TARGET = [SHIP.x - 4, 3.2, SHIP.z];
+/** Off-course disturbances the birds correct [start, end, lateral m, vertical m]:
+ *  a cross-wind gust pushes the glide bomb right at ~8 s and the pigeons peck the
+ *  drifting ship image back to centre; at ~10.5 s an updraft lifts it while it
+ *  swings left, and they pull it back down onto the ship. */
+export const HOOK_GUSTS = [[7.9, 9.7, 22, 0], [10.0, 11.5, -10, 6]];
+const gust = (t, k) => HOOK_GUSTS.reduce((s, g) => { const u = (t - g[0]) / (g[1] - g[0]); return u > 0 && u < 1 ? s + g[k] * Math.sin(Math.PI * u) ** 2 : s; }, 0);
+const hookOff = t => gust(t, 2) || gust(t, 3);
+const sideOf = d => { const l = Math.hypot(d[0], d[2]) || 1; return [-d[2] / l, 0, d[0] / l]; };
+
+/** Pose of the hook missile: {p:[x,y,z], d:[dx,dy,dz], phase}, including the
+ *  gust drift and the pigeon-steered correction back onto the collision course. */
 export function hookMissile(t) {
+  const m = hookNominal(t);
+  if (m.phase !== 'flight' || !(hookOff(t) || hookOff(t - 0.02) || hookOff(t + 0.02))) return m;
+  const at = tt => { const n = hookNominal(tt), s = sideOf(n.d), o = gust(tt, 2); return n.p.map((v, k) => v + s[k] * o + (k === 1 ? gust(tt, 3) : 0)); };
+  const p = at(t), a = at(t - 0.01), b = at(t + 0.01), d = b.map((v, k) => v - a[k]), l = Math.hypot(...d);
+  return {p, d: d.map(v => v / l), phase: m.phase};
+}
+
+/** Guidance error the birds see: bearing of the target off the nose [yaw, pitch]
+ *  (radians, +yaw = target to the right, +pitch = target above), relative to
+ *  the planned glide (so the planned dive itself reads as "on target"). */
+export function hookGuidance(t) {
+  const look = m => {
+    const f = m.d, r = sideOf(f), u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    const v = HOOK_TARGET.map((x, k) => x - m.p[k]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], fw = dot(v, f);
+    return [Math.atan2(dot(v, r), fw), Math.atan2(dot(v, u), fw)];
+  };
+  if (t < HOOK.railEnd || t >= HOOK.impact) return [0, 0];
+  const a = look(hookMissile(t)), b = look(hookNominal(t));
+  return [a[0] - b[0], a[1] - b[1]];
+}
+
+/** Peck rate of the nose-cone birds (strikes/s): faster the further the ship
+ *  image sits off the crosshair (lens half-field 0.21 rad). */
+export const hookPeckRate = t => { const [y, p] = hookGuidance(t); return 2.4 + 2.2 * Math.min(1, Math.hypot(y, p) / 0.21); };
+/** Integrated peck phase (cycles) — a pure function of time, so a varying rate never jumps. */
+export function hookPeckPhase(t) {
+  const a = HOOK.railEnd; if (t <= a) return 2.4 * t;
+  const n = Math.max(4, Math.ceil((t - a) * 24)), h = (t - a) / n; let s = 0;
+  for (let i = 0; i < n; i++) s += hookPeckRate(a + (i + 0.5) * h);
+  return 2.4 * a + s * h;
+}
+
+function hookNominal(t) {
   if (t < HOOK.launch) return {p: railPoint(0), d: [Math.cos(RAIL_PITCH), Math.sin(RAIL_PITCH), 0], phase: 'rail'};
   if (t < HOOK.railEnd) {
     const u = ((t - HOOK.launch) / (HOOK.railEnd - HOOK.launch)) ** 2;

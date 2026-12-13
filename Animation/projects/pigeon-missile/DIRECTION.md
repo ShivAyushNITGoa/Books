@@ -314,3 +314,59 @@ Requested: "keep only 2-3 words in caption at a time without background."
   sky, grass, asphalt, hangar and dusk-lot backgrounds.
 - As before, this changes the live source only. The delivered MP4 still has
   burned-in voice-04 captions.
+
+## Rev 4 — detailed guidance opening, camera fixes, SFX, 2K-ready (not rendered)
+
+**Opening guidance (0–13 s), "best of both" as the user asked.** The ramp staging stays, and the guidance is now
+historically shaped and causal:
+- **Three pigeons** sit in three compartments under the nose canopy (low partitions; the centre bird is
+  `hook-missile-pigeon`, with `-l`/`-r` either side). Each bird has its **own screen** fed by its own nose lens.
+  The screens show the sea, the target ship and a null crosshair.
+- **The ship's image is real geometry.** `story/paths.js hookGuidance(t)` gives the target bearing off the nose,
+  relative to the planned glide. The ship sprite on every screen is offset by that error (lens half-field
+  0.21 rad) and grows as the range closes.
+- **The pecks steer.** Pecks land on the ship image (a yellow strike ring shows each one). Peck rate rises with
+  the error, using the integrated `hookPeckPhase`, so the strokes never jump. The elevators and rudders deflect
+  from the pecked error. Pneumatic pickup tubes run from each screen to a combiner block and down the main line
+  to the tail.
+- **Gusts the birds correct** (`HOOK_GUSTS`):
+  - At about 8 s a cross-wind pushes the bomb 22 m right. The ship drifts about 11° off the crosshair and is
+    pecked back.
+  - At about 10.5 s an updraft (+6 m) and a swing left. The birds pull it back down onto the ship (the
+    close-up).
+- **Booster:** it burns from 6.83 s and is **jettisoned at 8.83 s**. It tumbles away and the smoke stops, so the
+  guided phase is an **unpowered glide**, like Skinner's Pelican glide bomb.
+- **Close-up (10.1–10.9 s):** the camera moved aft and above the birds, so all three birds face their screens
+  in the frame.
+
+**Camera weak spots fixed:**
+- **42 s:** the employees truck rises to 4.95 m as it passes Skinner, so he stays low in the foreground instead
+  of crossing the lens.
+- **42.6–43.5 s:** the turn to the payroll sweeps a newly dressed back wall instead of blank plaster. The wall
+  now holds Skinner's cumulative recorders inking peck counts, binders, a PECKS-PER-MINUTE chart and the seed
+  store. The payroll arc starts at bearing −52.
+- **89 s and 92 s:** turns between the screen, the stand and the crate now cross the demonstration's support
+  crew instead of empty grass: a Signal Corps newsreel camera and operator, the field radio table with its
+  operator and cable to the screen, a TRACKING TEST easel, and the radio jeep.
+- **97.5 s:** the HQ partition is now a waist-high counter wall with glazing above. Electronics → cancel is a
+  dollhouse truck along the open front, 4 m outside, so only the front post wipes past.
+
+**SFX.** Picture-locked procedural sound design at controlled volume:
+- `tools/sfx-cues.mjs` reads the picture clocks (paths, peck waves, stamp, convoy) into `audio/sfx-cues.json`.
+- `tools/add_sfx.py` (numpy, seed 28) builds 48 events and 15 beds. Each event is levelled re speech RMS,
+  peak-capped at −6 dB re the speech peak, and beds are ducked under speech. Every event sits at least 16 dB
+  under the voice; the effects bus averages −27 dB re speech while the narrator talks.
+- Outputs: `audio/sfx.flac` (bus), `audio/sfx.json` (manifest) and `delivery/mix.flac` (VO + SFX). The live
+  player and `finish.py` use `mix.flac`.
+- The old foley (`audio/foley.*`, `tools/mix_foley.py`) was timed to the pre-redesign cut and has been removed.
+
+**2K readiness — do NOT render until the user says so.** `render-policy.json` is `preview-only`, and
+`tools/render.mjs` refuses a full video export in that mode. Stills and review frames still work; native
+1440×2560 stills were verified. When authorized:
+1. Set `render-policy.json` → `"mode": "authorized-full-2k"`.
+2. `CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/lib node projects/pigeon-missile/tools/render.mjs --width 1440 --out output/pigeon-missile/pigeon-missile-clean-2k.mp4`
+   (2402 frames at 24 fps, writes `.camera.json`, `.audit.json` and `.srt`).
+3. `CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/lib node projects/pigeon-missile/tests/browser.mjs`.
+4. `.venv/bin/python projects/pigeon-missile/tools/finish.py --width 1440` → `output/pigeon-missile/pigeon-missile-2k.mp4`
+   plus `.json` (mix.flac, atempo 1.15, loudnorm −16 LUFS).
+5. Set the policy back to `preview-only`.

@@ -12,7 +12,9 @@ import {missile} from './missile.js';
 import {pigeon, peckWave} from './pigeon.js';
 import {person} from './people.js';
 import {usFlag, seaPhoto, shipSprite, calendar, sign, concrete} from './textures.js';
-import {RAIL, RAIL_PITCH, hookMissile, demoMissile, HOOK, DEMO, convoyX} from '../story/paths.js';
+import {RAIL, RAIL_PITCH, hookMissile, hookGuidance, hookPeckPhase, demoMissile, HOOK, DEMO, convoyX} from '../story/paths.js';
+/** Hook booster burnout + jettison (narration s); the rest of the flight is a pecked glide. */
+export const HOOK_JETTISON = HOOK.launch + 2.0;
 import {ramp, clamp, hash} from '../direction/math.js';
 
 const glow = c => new T.MeshBasicMaterial({color: c, toneMapped: false});
@@ -142,9 +144,37 @@ export function buildBase(scene) {
   mesh(crS, new T.CylinderGeometry(0.12, 0.09, 0.05, 16), mat(0xd9d2bf, .4), [0.85, 0.03, 0.05]);
   batch(crS);
   const hungry = [0, 1, 2].map(i => { const p = pigeon(cr, {scale: 0.95, palette: ['rock', 'dark', 'checker'][i], phase: i, name: `hungry-pigeon-${i}`}); p.root.position.set(-0.36 + i * 0.36, 0.04, 0.0); return p; });
+  // West of the demo table: the demonstration's support crew. A Signal Corps
+  // newsreel camera filming the tracking screen, the field radio table that
+  // talks to the range (its cable runs to the screen), a briefing easel, and
+  // the radio jeep — so turns between the screen, the stand and the crate
+  // always travel across the demonstration, never across empty grass.
+  const NR = [ST.x - 7.2, ST.z - 5.8], nrYaw = Math.atan2(ST.x - 5 - NR[0], ST.z - 14 - NR[1]);
+  const newsreel = new T.Group(); newsreel.position.set(NR[0], 0, NR[1]); newsreel.rotation.y = nrYaw; group.add(newsreel);
+  const nrS = new T.Group(); newsreel.add(nrS);
+  for (const a of [0, 2.1, 4.2]) rod(nrS, mat(0x3a3530, .6), [0, 1.3, 0], [Math.sin(a) * 0.55, 0, Math.cos(a) * 0.55 - 0.1], 0.025);
+  box(nrS, mat(0x2a2e30, .45, .5), [0, 1.48, 0], [0.3, 0.32, 0.5]);
+  mesh(nrS, new T.CylinderGeometry(0.07, 0.08, 0.22, 14), mat(0x1d2124, .3, .6), [0, 1.48, 0.34]).rotation.x = Math.PI / 2;
+  mesh(nrS, new T.CircleGeometry(0.055, 14), mat(0x6a8a9a, .05, .6), [0, 1.48, 0.452]);
+  batch(nrS);
+  const reels = [0.16, -0.16].map(z => { const r = mesh(newsreel, new T.CylinderGeometry(0.17, 0.17, 0.06, 18), mat(0x4a4f52, .4, .6), [0, 1.82, z]); r.rotation.z = Math.PI / 2; return r; });
+  const dressS = new T.Group(); group.add(dressS);
+  table(dressS, ST.x - 8.5, ST.z - 9.0, 1.5, 0.75, 0.8, 0x5a4a3a);
+  box(dressS, mat(0x4f5a44, .6, .3), [ST.x - 8.8, 1.0, ST.z - 9.05], [0.6, 0.38, 0.4]);
+  for (let k = 0; k < 3; k++) mesh(dressS, new T.CircleGeometry(0.035, 12), mat(0xe9e4d6, .4), [ST.x - 9.0 + k * 0.15, 1.06, ST.z - 8.84]);
+  rod(dressS, mat(0x8a8f92, .3, .7), [ST.x - 9.0, 1.18, ST.z - 9.15], [ST.x - 9.0, 3.2, ST.z - 9.15], 0.008);
+  box(dressS, mat(0x1d2124, .5), [ST.x - 8.2, 0.84, ST.z - 9.0], [0.22, 0.07, 0.1]);
+  rod(dressS, mat(0x1d2124), [ST.x - 8.8, 0.03, ST.z - 9.3], [ST.x - 8, 0.03, ST.z - 14], 0.012);
+  for (const a of [[-0.45, 0.2], [0.45, 0.2], [0, -0.45]]) rod(dressS, mat(0x6a4f34, .8), [ST.x - 5.5, 2.25, ST.z - 3.4], [ST.x - 5.5 + a[1], 0, ST.z - 3.4 + a[0]], 0.03);
+  batch(dressS);
+  signPlane(group, 'DEMONSTRATION', [ST.x - 5.33, 1.55, ST.z - 3.4], [1.3, 1.25], Math.PI / 2,
+    {w: 512, h: 492, bg: '#e9e1c8', ink: '#2a3a40', font: 'bold 54px Caption, Arial Black, sans-serif', lines: ['TRACKING TEST', 'TARGET: SHIP', 'GUIDANCE:', '3 PIGEONS']});
+  jeep(group, {x: ST.x - 15, z: ST.z - 11, yaw: 0.4});
   // Missiles on the ramp: the hook flight and the demonstration flight.
   const hook = missile(group, {name: 'hook-missile'});
   const demo = missile(group, {name: 'demo-missile'});
+  // The hook's spent booster, tumbling away after the jettison.
+  const spent = hook.booster.clone(); spent.traverse(o => { if (o !== spent && o.parent === spent && o.children.length) o.visible = false; }); group.add(spent); spent.visible = false;
   const flash = mesh(group, new T.SphereGeometry(1, 16, 10), new T.MeshBasicMaterial({color: 0xfff1c0, transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false}), [0, -50, 0]);
   const smoke = Array.from({length: 26}, () => mesh(group, new T.SphereGeometry(1, 10, 8), new T.MeshStandardMaterial({color: 0xe9e6de, transparent: true, opacity: 0.55, depthWrite: false, roughness: 1}), [0, -60, 0]));
   // Convoy and staff cars.
@@ -159,7 +189,13 @@ export function buildBase(scene) {
   box(hqS, mat(0x9a958a, .9), [H.x, 0.15, H.z], [H.w + 1, 0.3, H.d + 1]);
   box(hqS, wallM, [H.x, 4.15, zb + 0.25], [H.w, 7.7, 0.5]);
   for (const x of [x0 + 0.25, x1 - 0.25]) box(hqS, wallM, [x, 4.15, H.z], [0.5, 7.7, H.d]);
-  box(hqS, inWall, [H.x, 4.15, H.z - 2], [0.3, 7.7, H.d - 4]);
+  // Partition between electronics and the director's office: a waist-high
+  // counter wall with glazing above (wired-glass office screen), so the view
+  // carries from the radio racks straight to the desk where the stamp falls.
+  box(hqS, inWall, [H.x, 0.8, H.z - 2], [0.3, 1.0, H.d - 4]);
+  box(hqS, mat(0x8a7a62, .7), [H.x, 1.33, H.z - 2], [0.42, 0.06, H.d - 4]);
+  box(hqS, mat(0x6a5a48, .7), [H.x, 7.75, H.z - 2], [0.2, 0.3, H.d - 4]);
+  for (let k = 0; k <= 4; k++) box(hqS, mat(0x6a5a48, .7), [H.x, 4.55, H.z - 8 + k * 3], [0.12, 6.1, 0.12]);
   box(hqS, mat(0x6a6f72, .6), [H.x, 8.15, H.z + 0.4], [H.w + 1.6, 0.5, H.d + 1.6]);
   box(hqS, mat(0xd9d0b8, .85), [H.x, 7.35, zf + 0.1], [H.w, 1.1, 0.4]);
   for (const x of [x0 + 0.3, H.x, x1 - 0.3]) box(hqS, wallM, [x, 3.7, zf], [0.6, 6.8, 0.6]);
@@ -186,6 +222,7 @@ export function buildBase(scene) {
   for (const x of [H.x + 2, x1 - 5]) { chair(hqS, x, H.z + 2, 0.4); }
   chair(hqS, DX, DZ - 1.1, 0);
   batch(hqS);
+  mesh(hq, new T.PlaneGeometry(H.d - 4, 6.1), new T.MeshPhysicalMaterial({color: 0xcfe3e6, roughness: .1, transparent: true, opacity: .12, depthWrite: false, side: T.DoubleSide}), [H.x, 4.55, H.z - 2]).rotation.y = Math.PI / 2;
   const hqFlag = mesh(hq, new T.PlaneGeometry(1.2, 0.7), new T.MeshStandardMaterial({map: usFlag(), side: T.DoubleSide}), [x1 - 1.0, 2.9, H.z + 4]);
   // Desk props that act.
   const folder = new T.Group(); folder.position.set(DX + 0.1, 0.87, DZ + 0.05); hq.add(folder);
@@ -249,6 +286,8 @@ export function buildBase(scene) {
     return {look: t > 86.6 && t < 89 ? -0.5 : 0, pose: t > 87.2 && t < 88.4 && i % 2 ? 'point' : null};
   }, {y: row ? 1.2 : 0.6})));
   cast.push(person(group, 'demo-skinner', 'skinner', ST.x + 0.2, ST.z - 11.6, 0, t => ({hidden: t < 80, pose: t > 84.9 && t < 86.4 ? 'present' : t > 86.4 && t < 88.6 ? 'point' : null, look: t > 86.4 && t < 88.6 ? 1.2 : 0})));
+  cast.push(person(group, 'newsreel-cameraman', 'officer2', NR[0] - 0.62 * Math.sin(nrYaw), NR[1] - 0.62 * Math.cos(nrYaw), nrYaw, t => ({hidden: t < 80, pose: 'hold', look: t > 88.8 && t < 91 ? -0.6 : 0})));
+  cast.push(person(group, 'signal-radioman', 'radioman', ST.x - 8.5, ST.z - 8.25, Math.PI, t => ({hidden: t < 80, arms: [-0.9, -0.7, 0.2, -0.2], mouth: t > 86.4 && t < 88.4, look: t > 86.4 && t < 88.6 ? 0.5 : 0})));
   cast.push(person(group, 'demo-assistant', 'assistant', ST.x - 2.9, ST.z - 11.2, 0.3, () => ({}), {spec: {accessory: 'clipboard'}}));
   // HQ: radioman at the scopes, director at the desk with the stamp.
   cast.push(person(group, 'hq-radioman', 'radioman', x0 + 9.3, zb + 5.7, Math.PI, t => ({look: -0.3 + 0.2 * Math.sin(t * 0.5), arms: [-0.9, -0.7, 0.2, -0.2]})));
@@ -269,14 +308,23 @@ export function buildBase(scene) {
       const hm = hookMissile(t), dm = demoMissile(t);
       hook.root.visible = t < HOOK.impact + 0.05;
       hook.root.position.fromArray(hm.p); orient(hook.root, hm.d);
-      hook.update(t, {burn: t > HOOK.launch && t < HOOK.launch + 2.6 ? 1 : 0, steer: [0.3 * Math.sin(t * 3) * (t > 8 ? 1 : 0), 0.25 * Math.sin(t * 2.3)], peck: t > 3.1 ? peckWave(t, 2.6) : 0});
+      const closing = clamp((t - HOOK.railEnd) / (HOOK.impact - HOOK.railEnd));
+      hook.update(t, {burn: t > HOOK.launch && t < HOOK_JETTISON ? 1 : 0, booster: t < HOOK_JETTISON, err: t > HOOK.railEnd ? hookGuidance(t) : undefined, close: closing, phase: hookPeckPhase(t), peck: t > 3.1 ? undefined : 0});
       hook.bird.root.visible = t > 3.1;
+      // Spent booster: drops away below and behind the gliding bomb, tumbling.
+      const jd = t - HOOK_JETTISON; spent.visible = jd > 0 && jd < 1.6;
+      if (spent.visible) {
+        const q = hookMissile(HOOK_JETTISON + jd - 0.32 * jd * jd), j0 = hookMissile(HOOK_JETTISON);
+        const o = new T.Vector3(-0.9, -0.56, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(1, 0, 0), new T.Vector3(...j0.d).normalize()));
+        spent.position.set(q.p[0] + o.x, q.p[1] + o.y - 1.1 * jd - 4.9 * jd * jd, q.p[2] + o.z);
+        orient(spent, q.d); spent.rotateZ(-2.4 * jd); spent.rotateX(1.1 * jd);
+      }
       demo.root.visible = t > 79.5 && t < DEMO.end;
       demo.root.position.fromArray(dm.p); orient(demo.root, dm.d);
-      demo.update(t, {burn: t > DEMO.launch && t < DEMO.launch + 3 ? 1 : 0, steer: [0, 0.2 * Math.sin(t * 2)]});
+      demo.update(t, {burn: t > DEMO.launch && t < DEMO.launch + 3 ? 1 : 0, booster: t < DEMO.launch + 3});
       // Booster smoke trail from the active launch.
-      const trail = (path, t0, list) => { list.forEach((s, i) => { const tt = t0 + i * 0.09; const age = t - tt; if (age < 0 || age > 2.6) { s.visible = false; return; } s.visible = true; const p = path(tt).p; s.position.set(p[0] - 1.6, p[1] - 0.5 + age * 1.2, p[2]); s.scale.setScalar(0.4 + age * 1.6); s.material.opacity = 0.55 * (1 - age / 2.6); }); };
-      if (t > HOOK.launch - 0.2 && t < HOOK.launch + 5.5) trail(hookMissile, HOOK.launch, smoke);
+      const trail = (path, t0, list, stop = Infinity) => { list.forEach((s, i) => { const tt = t0 + i * 0.09; const age = t - tt; if (age < 0 || age > 2.6 || tt > stop) { s.visible = false; return; } s.visible = true; const p = path(tt).p; s.position.set(p[0] - 1.6, p[1] - 0.5 + age * 1.2, p[2]); s.scale.setScalar(0.4 + age * 1.6); s.material.opacity = 0.55 * (1 - age / 2.6); }); };
+      if (t > HOOK.launch - 0.2 && t < HOOK.launch + 5.5) trail(hookMissile, HOOK.launch, smoke, HOOK_JETTISON);
       else if (t > DEMO.launch - 0.2 && t < DEMO.launch + 6) trail(demoMissile, DEMO.launch, smoke);
       else smoke.forEach(s => { s.visible = false; });
       // Ship impact flash (the ship set adds the splash).
@@ -312,6 +360,7 @@ export function buildBase(scene) {
       stamp.rotation.z = (1 - sd) * 0.3;
       stampMark.visible = t >= 98.45;
       dish.rotation.y = t * 0.9;
+      for (const r of reels) r.rotation.x = t > 84.6 && t < 94.5 ? t * 4 : 0;
     },
   };
 }

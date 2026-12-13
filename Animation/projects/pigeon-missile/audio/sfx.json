@@ -1,0 +1,443 @@
+{
+ "description": "Picture-locked sound design under the voice-28 narration (pigeon-missile).",
+ "method": "Procedural (numpy, seed 28), picture-locked to tools/sfx-cues.mjs; levels re speech RMS, peak cap -6 dB re speech peak, beds ducked under speech.",
+ "speechRms": 0.17554,
+ "mixScale": 1.0,
+ "effectsUnderSpeechDb": -27.4,
+ "voiceoverSha256": "fa709da920a7aed1ba15558aae9983459741cbeb699b5bc049b346093f3a5cc6",
+ "beds": [
+  {
+   "bed": "airfield wind (flag, ramp, loft)",
+   "levelReSpeechDb": -33
+  },
+  {
+   "bed": "flag flutter",
+   "levelReSpeechDb": -31
+  },
+  {
+   "bed": "glide air rush (swells with each gust)",
+   "levelReSpeechDb": -27
+  },
+  {
+   "bed": "bomber drone (four radial engines)",
+   "levelReSpeechDb": -27
+  },
+  {
+   "bed": "range wind",
+   "levelReSpeechDb": -35
+  },
+  {
+   "bed": "outdoor air at the lab",
+   "levelReSpeechDb": -35
+  },
+  {
+   "bed": "lab room tone",
+   "levelReSpeechDb": -36
+  },
+  {
+   "bed": "slide projector fan",
+   "levelReSpeechDb": -35
+  },
+  {
+   "bed": "workshop room tone",
+   "levelReSpeechDb": -36
+  },
+  {
+   "bed": "air at the viewing stand",
+   "levelReSpeechDb": -34
+  },
+  {
+   "bed": "crowd murmur on the stand",
+   "levelReSpeechDb": -34
+  },
+  {
+   "bed": "newsreel camera",
+   "levelReSpeechDb": -37
+  },
+  {
+   "bed": "convoy trucks passing",
+   "levelReSpeechDb": -27
+  },
+  {
+   "bed": "HQ electronics hum",
+   "levelReSpeechDb": -35
+  },
+  {
+   "bed": "modern traffic around the parking lot",
+   "levelReSpeechDb": -33
+  }
+ ],
+ "events": [
+  {
+   "kind": "messenger pigeon coo (refuses the letter)",
+   "time": 4.15,
+   "duration": 0.9,
+   "targetReSpeechDb": -25,
+   "levelReSpeechDb": -25.0,
+   "marginUnderVoiceDb": 27.9
+  },
+  {
+   "kind": "messenger pigeon huff",
+   "time": 5.25,
+   "duration": 0.8,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 27.8
+  },
+  {
+   "kind": "loft wing ruffle",
+   "time": 5.65,
+   "duration": 0.5,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 30.6
+  },
+  {
+   "kind": "booster ignition and burn",
+   "time": 6.83,
+   "duration": 2.6,
+   "targetReSpeechDb": -16,
+   "levelReSpeechDb": -16.0,
+   "marginUnderVoiceDb": 19.3
+  },
+  {
+   "kind": "cradle scraping up the launch rail",
+   "time": 6.83,
+   "duration": 0.67,
+   "targetReSpeechDb": -25,
+   "levelReSpeechDb": -25.0,
+   "marginUnderVoiceDb": 28.3
+  },
+  {
+   "kind": "booster jettison clank",
+   "time": 8.83,
+   "duration": 0.5,
+   "targetReSpeechDb": -21,
+   "levelReSpeechDb": -21.0,
+   "marginUnderVoiceDb": 20.5
+  },
+  {
+   "kind": "nose-cone bird 1 pecking its screen",
+   "count": 5,
+   "first": 9.994,
+   "last": 11.26,
+   "targetReSpeechDb": -24
+  },
+  {
+   "kind": "nose-cone bird 2 pecking its screen",
+   "count": 5,
+   "first": 10.212,
+   "last": 11.475,
+   "targetReSpeechDb": -30
+  },
+  {
+   "kind": "nose-cone bird 3 pecking its screen",
+   "count": 5,
+   "first": 10.094,
+   "last": 11.344,
+   "targetReSpeechDb": -30
+  },
+  {
+   "kind": "ship impact",
+   "time": 12.7,
+   "duration": 2.6,
+   "targetReSpeechDb": -12,
+   "levelReSpeechDb": -12.0,
+   "marginUnderVoiceDb": 16.5
+  },
+  {
+   "kind": "water column splash",
+   "time": 12.76,
+   "duration": 1.6,
+   "targetReSpeechDb": -20,
+   "levelReSpeechDb": -20.0,
+   "marginUnderVoiceDb": 24.5
+  },
+  {
+   "kind": "falling bomb whistle 1",
+   "time": 15.05,
+   "duration": 1.8,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 31.7
+  },
+  {
+   "kind": "falling bomb whistle 2",
+   "time": 15.17,
+   "duration": 1.8,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 31.7
+  },
+  {
+   "kind": "falling bomb whistle 3",
+   "time": 15.25,
+   "duration": 1.8,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 31.3
+  },
+  {
+   "kind": "bombs missing the bullseye",
+   "count": 10,
+   "first": 16.95,
+   "last": 18.39,
+   "targetReSpeechDb": -21
+  },
+  {
+   "kind": "slide projector clack",
+   "time": 32.85,
+   "duration": 0.25,
+   "targetReSpeechDb": -26,
+   "levelReSpeechDb": -26.0,
+   "marginUnderVoiceDb": 24.5
+  },
+  {
+   "kind": "slide projector clack",
+   "time": 33.7,
+   "duration": 0.25,
+   "targetReSpeechDb": -26,
+   "levelReSpeechDb": -26.0,
+   "marginUnderVoiceDb": 23.9
+  },
+  {
+   "kind": "trainee pecks the ship card",
+   "count": 4,
+   "first": 35.083,
+   "last": 36.75,
+   "targetReSpeechDb": -23
+  },
+  {
+   "kind": "food hopper opens",
+   "time": 37.3,
+   "duration": 0.3,
+   "targetReSpeechDb": -25,
+   "levelReSpeechDb": -25.0,
+   "marginUnderVoiceDb": 27.4
+  },
+  {
+   "kind": "grain rattles into the tray",
+   "time": 37.35,
+   "duration": 0.45,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 30.6
+  },
+  {
+   "kind": "pigeon employees pecking down the row",
+   "count": 61,
+   "first": 38.929,
+   "last": 43.571,
+   "targetReSpeechDb": -31
+  },
+  {
+   "kind": "pigeon pecks for its pay",
+   "count": 5,
+   "first": 43.904,
+   "last": 45.442,
+   "targetReSpeechDb": -26
+  },
+  {
+   "kind": "seeds poured on the pay plate",
+   "time": 44.05,
+   "duration": 0.6,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 30.5
+  },
+  {
+   "kind": "pigeon settles into its compartment",
+   "time": 54.33,
+   "duration": 0.4,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 26.3
+  },
+  {
+   "kind": "pigeon settles into its compartment",
+   "time": 68.48,
+   "duration": 0.4,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 28.7
+  },
+  {
+   "kind": "pigeon settles into its compartment",
+   "time": 68.95,
+   "duration": 0.4,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 28.6
+  },
+  {
+   "kind": "mock-up bird 1 pecking its screen",
+   "count": 17,
+   "first": 57.456,
+   "last": 64.412,
+   "targetReSpeechDb": -27
+  },
+  {
+   "kind": "mock-up bird 2 pecking its screen",
+   "count": 14,
+   "first": 69.497,
+   "last": 75.149,
+   "targetReSpeechDb": -32
+  },
+  {
+   "kind": "mock-up bird 3 pecking its screen",
+   "count": 13,
+   "first": 69.796,
+   "last": 75.012,
+   "targetReSpeechDb": -32
+  },
+  {
+   "kind": "pneumatic signal pulses along the line",
+   "count": 13,
+   "first": 60.0,
+   "last": 74.4,
+   "targetReSpeechDb": -33
+  },
+  {
+   "kind": "tail servo engages",
+   "time": 60.6,
+   "duration": 0.2,
+   "targetReSpeechDb": -26,
+   "levelReSpeechDb": -26.0,
+   "marginUnderVoiceDb": 28.2
+  },
+  {
+   "kind": "tail servo engages",
+   "time": 72.6,
+   "duration": 0.2,
+   "targetReSpeechDb": -26,
+   "levelReSpeechDb": -26.0,
+   "marginUnderVoiceDb": 25.2
+  },
+  {
+   "kind": "combiner lamp turns green",
+   "time": 72.5,
+   "duration": 0.6,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 31.7
+  },
+  {
+   "kind": "demonstration launch",
+   "time": 86.6,
+   "duration": 3.2,
+   "targetReSpeechDb": -19,
+   "levelReSpeechDb": -19.0,
+   "marginUnderVoiceDb": 22.8
+  },
+  {
+   "kind": "demo cradle on the rail",
+   "time": 86.6,
+   "duration": 0.65,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 26.8
+  },
+  {
+   "kind": "demo pigeon pecking the simulator screen",
+   "count": 22,
+   "first": 85.062,
+   "last": 93.812,
+   "targetReSpeechDb": -28
+  },
+  {
+   "kind": "hungry pigeon grumble 1",
+   "time": 92.5,
+   "duration": 0.75,
+   "targetReSpeechDb": -25,
+   "levelReSpeechDb": -25.0,
+   "marginUnderVoiceDb": 26.4
+  },
+  {
+   "kind": "hungry pigeon grumble 2",
+   "time": 93.25,
+   "duration": 0.75,
+   "targetReSpeechDb": -25,
+   "levelReSpeechDb": -25.0,
+   "marginUnderVoiceDb": 24.2
+  },
+  {
+   "kind": "hungry pigeon grumble 3",
+   "time": 93.95,
+   "duration": 0.75,
+   "targetReSpeechDb": -25,
+   "levelReSpeechDb": -25.0,
+   "marginUnderVoiceDb": 19.2
+  },
+  {
+   "kind": "CANCELLED stamp",
+   "time": 98.05,
+   "duration": 0.5,
+   "targetReSpeechDb": -16,
+   "levelReSpeechDb": -16.0,
+   "marginUnderVoiceDb": 18.8
+  },
+  {
+   "kind": "parking-lot pigeon coo",
+   "time": 104.95,
+   "duration": 0.95,
+   "targetReSpeechDb": -24,
+   "levelReSpeechDb": -24.0,
+   "marginUnderVoiceDb": 29.5
+  },
+  {
+   "kind": "parking-lot pigeon coo",
+   "time": 108.4,
+   "duration": 0.95,
+   "targetReSpeechDb": -24,
+   "levelReSpeechDb": -24.0,
+   "marginUnderVoiceDb": 25.4
+  },
+  {
+   "kind": "parking-lot pigeon coo",
+   "time": 111.6,
+   "duration": 0.95,
+   "targetReSpeechDb": -24,
+   "levelReSpeechDb": -24.0,
+   "marginUnderVoiceDb": 26.6
+  },
+  {
+   "kind": "wing flap (hop)",
+   "time": 110.3,
+   "duration": 0.45,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 29.3
+  },
+  {
+   "kind": "wing flap (hop)",
+   "time": 112.6,
+   "duration": 0.45,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 24.3
+  },
+  {
+   "kind": "pay-screen chirp under each peck",
+   "count": 5,
+   "first": 110.85,
+   "last": 112.365,
+   "targetReSpeechDb": -27
+  },
+  {
+   "kind": "seeds scatter on the kerb",
+   "time": 112.7,
+   "duration": 0.7,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 25.2
+  },
+  {
+   "kind": "flock flutters in",
+   "time": 112.8,
+   "duration": 1.2,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 28.1
+  }
+ ]
+}

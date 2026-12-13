@@ -218,11 +218,12 @@ test('foothills leave a skyline instead of enclosing the camera in a mountain bo
     assert.ok(heightAt(x,z)<180);
 });
 
-test('native Full HD delivery is the renderer and finalizer default', () => {
+test('Full HD stays the default; native 2K (1440x2560) is wired through render and finish', () => {
   const render=readFileSync(file('tools/render.mjs'),'utf8');
   const finish=readFileSync(file('tools/finish.py'),'utf8');
-  assert.match(render,/Number\(o.width\|\|1080\)/);
-  assert.match(finish,/'1080x1920'/);assert.match(finish,/'width':1080,'height':1920/);
+  assert.match(render,/Number\(o.width\|\|1080\)/);assert.match(render,/width>2160/);
+  assert.match(finish,/default=1080/);assert.match(finish,/'2k' if W==1440/);assert.match(finish,/f'\{W\}x\{Hh\}'/);
+  assert.match(finish,/delivery'\/'mix.flac'|P\/'delivery\/mix.flac'/);
 });
 
 
@@ -248,4 +249,32 @@ test('headquarters beats look into the open south front: electronics, stamp, the
     const p=new T.Vector3(...target).project(camera);
     assert.ok(Math.abs(p.x)<.8&&Math.abs(p.y)<.85&&p.z<1,`subject out of frame at ${t}`);
   }
+});
+
+test('opening guidance is causal: three birds, a gust error the pecks correct, booster gone before the glide', async () => {
+  const {hookGuidance, hookPeckPhase, HOOK_GUSTS} = await import('../story/paths.js');
+  const deg = r => r * 180 / Math.PI;
+  const err = t => Math.hypot(...hookGuidance(t));
+  assert.ok(deg(err(8.4)) > 5, 'cross-wind gust visibly pushes the ship image off the crosshair');
+  assert.ok(deg(err(10.0)) < 1 && deg(err(11.6)) < 1, 'the birds peck it back onto the collision course');
+  assert.equal(HOOK_GUSTS.length, 2);
+  for (let t = 7.5; t < 12.6; t += 1 / 24) assert.ok(hookPeckPhase(t + 1 / 24) - hookPeckPhase(t) < 0.3, `peck phase never jumps at ${t}`);
+  const src = readFileSync(file('world/missile.js'), 'utf8');
+  assert.match(src, /BAYS = \[\{.*\}, \{.*\}, \{.*\}\]/, 'three compartments in the nose');
+  assert.match(readFileSync(file('world/base.js'), 'utf8'), /HOOK_JETTISON = HOOK\.launch \+ 2\.0/);
+});
+
+test('SFX are picture-locked and sit under the voice; render stays gated until the user authorizes it', () => {
+  const sfx = JSON.parse(readFileSync(file('audio/sfx.json'), 'utf8'));
+  assert.ok(existsSync(file('delivery/mix.flac')) && existsSync(file('audio/sfx.flac')));
+  assert.equal(sfx.voiceoverSha256.length, 64);
+  assert.ok(sfx.effectsUnderSpeechDb < -20, `effects bus under speech: ${sfx.effectsUnderSpeechDb} dB`);
+  for (const e of sfx.events) {
+    if (e.levelReSpeechDb !== undefined) assert.ok(e.levelReSpeechDb <= -11.9, `${e.kind} too loud`);
+    if (e.marginUnderVoiceDb != null) assert.ok(e.marginUnderVoiceDb >= 12, `${e.kind} masks the voice`);
+  }
+  assert.match(readFileSync(file('index.html'), 'utf8'), /src="delivery\/mix\.flac"/);
+  const policy = JSON.parse(readFileSync(file('render-policy.json'), 'utf8'));
+  assert.equal(policy.mode, 'preview-only');
+  assert.deepEqual([policy.target.width, policy.target.height], [1440, 2560]);
 });

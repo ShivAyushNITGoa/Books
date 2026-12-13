@@ -1,0 +1,8 @@
+{
+  "film": "pigeon-missile",
+  "mode": "preview-only",
+  "note": "User (2026-11-22): make ready for a 2K render but do not render until I say. A full-length video export stays blocked until the user authorizes it; then set mode to \"authorized-full-2k\" (and back to \"preview-only\" after delivery). Stills, review frames and the live preview are always allowed.",
+  "target": {"width": 1440, "height": 2560, "fps": 24, "speed": 1.15, "frames": 2402,
+    "clean": "output/pigeon-missile/pigeon-missile-clean-2k.mp4", "final": "output/pigeon-missile/pigeon-missile-2k.mp4",
+    "audio": "projects/pigeon-missile/delivery/mix.flac"}
+}
