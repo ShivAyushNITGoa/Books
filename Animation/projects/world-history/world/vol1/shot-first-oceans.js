@@ -47,6 +47,8 @@ export function createFirstOceansWorld3D() {
       earth.rotation.y = t * 0.22;
       clouds.rotation.y = t * 0.34;
       clouds.material.opacity = 0.55 + Math.sin(prog * Math.PI) * 0.35;
+      volcMat.opacity = Math.max(0.1, 0.9 - prog * 0.8);
+      lightning.material.opacity = (prog > 0.3 && prog < 0.8 && Math.sin(t * 23) > 0.92) ? 0.22 : 0;
       rain.rotation.y = -t * 0.25;
       rain.scale.setScalar(1.0 - (t * 0.18 % 0.25));
       comets.forEach((cm) => {
