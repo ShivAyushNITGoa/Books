@@ -222,3 +222,37 @@ caption band min 0.131) · audio probe OK. Render still `preview-only`.
 - User approval of preview + QA sheet.
 - Render only after explicit authorization (flip render-policy.json).
 - Final delivery (mix already built; re-run build_sfx after any VO change).
+
+## Pass 5 — from-scratch visual redesign (user: "visuals are very bad, redesign all world and visuals from scratch according to narration")
+
+- **kit.js rewritten** — procedural material library: worn asphalt, poured concrete,
+  brushed/vertical steel, chrome, brass, rubber/tyre, foliage, brick, painted-metal
+  (cream/red/amber/teal/slate/yellow) with seeded noise textures; new `tube()`,
+  `lathe()`, `decal()`, `M.*` library. All primitives/exports preserved.
+- **sky.js rewritten** — deeper blue vault, grey-bellied/sunlit cumulus, cirrus,
+  sun disc + glow, two hazy hill ridges closing the horizon; lighting retuned for
+  CONTRAST: warm key `#ffeecd` I2.5 at (12,56,50) + cool north bounce0.45,
+  hemi0.5 (was0.8), env0.85, fog `#d9e7f3` 0.0044.
+- **station.js rebuilt from scratch** — textured asphalt court + concrete apron,
+  kerbed pump island, brand canopy (fascia bands, soffit, columns w/ collars,
+  recessed downlights, lit price board), detailed two-tone pumps (screens,
+  STOPPED plates, holsters, real curved hoses, keypads, decals), rebuilt hatchback
+  (arches, spoked south wheels, glass, mirrors, hero filler at world (−1.0,1.0,−5.06)),
+  brick store w/ glass front + awning + sign, price totem, trees, street lamps,
+  manhole/drains/oil/damp patches, zebra + arrows + bay lines. Pigeons, signal
+  rings, NOPE stamp, STOPPED flip all ported unchanged (pure f(t)).
+- **Opening camera fixed (root cause of "bad visuals")** — establish keys t0/t1.3
+  previously dove straight THROUGH the exhibit tank (ray crossed x≈5.9 at z8.5;
+  every early QA frame was a wall). New keys start SW-high (−6,7.5,19)→(−2.5,4.5,13.5)
+  so the opening ray clears the tank (x4.5–9.5, z3.5–8.5); skim/closeup keys kept.
+- **Exhibit upgraded** — shell/tank walls → shared brushed-steel materials, plinth
+  deck → concrete, fuel glossier (rough0.14/metal0.18), three warm hero point
+  lights (60/50/26 cd) so the hero reads against the day court. Mechanics,
+  POINTS, cut edges, all state animations untouched.
+- **Browser pixel gate updated for day** — old `bright<0.995` (night-calibrated)
+  is impossible in daylight; now `bright>0.02 && blown<0.04` (clipped-white check).
+- **Gates:** production **10/10**; browser **PASS** (0 issues, maxAngle1.50°,
+  maxStep1.48, cutaways2, meshes446,0 page errors); QA `output/pass5/` 28 frames:
+  worst black0.0011, worst blown0.0057, captions on every frame.
+- Note: `read_file` image display served stale frames this pass; content verified
+  via PIL row samples + ASCII luminance maps (files themselves are correct).

@@ -47,12 +47,14 @@ for (const t of [1.5, 11, 18, 28, 40, 48, 58, 64.4, 69, 74, 79.5, 85]) {
     const c = document.querySelector('#film');
     const g = c.getContext('2d');
     const d = g.getImageData(0, 0, c.width, c.height).data;
-    let bright = 0, total = 0;
+    let bright = 0, blown = 0, total = 0;
     for (let i = 0; i < d.length; i += 16) {
       total++;
       if (d[i] + d[i + 1] + d[i + 2] > 90) bright++;
+      // day scene: the failure mode is clipped white, not darkness
+      if (d[i] > 240 && d[i + 1] > 240 && d[i + 2] > 240) blown++;
     }
-    return {brightFraction: bright / total};
+    return {brightFraction: bright / total, blownFraction: blown / total};
   });
   pixels.push({t, ...stat});
 }
@@ -70,7 +72,7 @@ const result = {
     && !audit.repeatedOrbits
     && errors.length === 0
     && poses.every(p => p.drawCalls > 0 && p.clearance > 0.7 && !p.inside)
-    && pixels.every(p => p.brightFraction > 0.02 && p.brightFraction < 0.995),
+    && pixels.every(p => p.brightFraction > 0.02 && p.blownFraction < 0.04),
 };
 mkdirSync('output/petrol-nozzle', {recursive: true});
 writeFileSync('output/petrol-nozzle/browser-test.json', JSON.stringify(result, null, 1));
@@ -78,7 +80,8 @@ console.log(JSON.stringify({pass: result.pass, issues: audit.issues.length,
   settledBounds: audit.settledBounds.length, maxAngle: +audit.maximumOrientationStep.toFixed(2),
   maxStep: +audit.maximumPositionStep.toFixed(2), repeatedOrbits: audit.repeatedOrbits,
   world: {cutaways: stats.cutaways, mechanismParts: stats.mechanismParts, meshes: stats.meshes},
-  bright: pixels.map(p => +p.brightFraction.toFixed(2)), errors: errors.slice(0, 3)}, null, 1));
+  bright: pixels.map(p => +p.brightFraction.toFixed(2)),
+  blown: pixels.map(p => +p.blownFraction.toFixed(3)), errors: errors.slice(0, 3)}, null, 1));
 await browser.close();
 close();
 process.exit(result.pass ? 0 : 1);

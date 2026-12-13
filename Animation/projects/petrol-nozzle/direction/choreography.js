@@ -25,11 +25,12 @@ export {DURATION, FPS, FRAMES, CHAPTERS, T};
  *  - the return home cranes through an intermediate key with a staged aim.
  */
 export const KEYS = [
-  // — establish: high wide, accelerating dive, then a LOW SKIM across the
-  //   forecourt (bay lines + pigeons whip past for parallax), acquiring the
-  //   car's rear and settling into the filler closeup —
-  [0.0,   10.5, 4.6, 14.5,  -6.5, 2.4, -7.5],
-  [1.3,    7.0, 2.6, 10.4,  -3.5, 1.7, -6.5],
+  // — establish: high wide from the SOUTH-WEST of the tank (the opening ray
+  //   must clear the exhibit: tank occupies x 4.5–9.5, z 3.5–8.5), accelerating
+  //   dive, then a LOW SKIM across the forecourt (bay lines + pigeons whip
+  //   past for parallax), acquiring the car's rear and the filler closeup —
+  [0.0,   -6.0, 7.5, 19.0,  -6.0, 1.8, -7.0],
+  [1.3,   -2.5, 4.5, 13.5,  -4.0, 1.6, -6.5],
   [2.5,    3.4, 1.4,  9.4,  -0.8, 1.2, -4.8],
   [3.6,    3.0, 1.9,  6.4,  -1.0, 1.2, -5.0],
   [4.6,    2.6, 2.2,  3.0,  -1.0, 1.1, -5.1],

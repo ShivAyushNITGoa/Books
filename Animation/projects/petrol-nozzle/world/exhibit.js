@@ -10,7 +10,7 @@
  * +y up, +z south (the open cut faces up-south, toward the camera rail).
  */
 import {
-  T, mat, fresh, emissive, box, cyl, ball, at, rod, arcBand, canvasTex, sign, haloSprite,
+  T, mat, fresh, emissive, box, cyl, ball, at, rod, arcBand, canvasTex, sign, haloSprite, M,
 } from './kit.js';
 import {T as TIMES} from '../direction/timing.js';
 
@@ -129,7 +129,7 @@ function helixCurve(x0, x1, radius, turns) {
 
 function buildNozzle(items) {
   const g = new T.Group();
-  const shellM = mat(0xb8c4d0, 0.32, 0.85);
+  const shellM = M.steel;               // textured brushed steel (redesign)
   const steel = mat(0x7d8894, 0.4, 0.8);
   const dark = mat(0x1a1c20, 0.85);
 
@@ -399,7 +399,7 @@ function buildNozzle(items) {
 
 function buildTankNeck(items) {
   const g = new T.Group();
-  const wallM = mat(0x9aa6b4, 0.35, 0.75);
+  const wallM = M.steelV;               // vertically brushed tank plate (redesign)
   const innerM = mat(0x3c434c, 0.7, 0.4);
   // tank box: west/north/east walls + floor, south side open (cutaway)
   g.add(at(box(0.25, 4.1, 5.0, wallM), 4.62, 2.95, 6.0));
@@ -445,7 +445,7 @@ function buildTankNeck(items) {
   // fuel body inside the tank: rises to cover the sensing hole (t≈48)
   const fuelM = fresh({
     color: 0xd9a441, emissive: 0x7a5a14, emissiveIntensity: 0.45,
-    transparent: true, opacity: 0.88, roughness: 0.3,
+    transparent: true, opacity: 0.88, roughness: 0.14, metalness: 0.18,
   });
   const fuel = box(4.4, 3.9, 4.4, fuelM, 0, 0, 0);
   fuel.geometry.translate(0, 1.95, 0);
@@ -472,9 +472,9 @@ function buildTankNeck(items) {
 
 function buildPlinth(scene, items) {
   const g = new T.Group();
-  const deck = mat(0x2b2f36, 0.9);
+  const deck = M.concreteFine;          // poured concrete deck (redesign)
   g.add(at(box(23, 0.9, 8, deck), 15.5, 0.45, 6));
-  g.add(at(box(23.2, 0.1, 8.2, mat(0x383f4a, 0.85)), 15.5, 0.9, 6));
+  g.add(at(box(23.2, 0.1, 8.2, M.concrete), 15.5, 0.9, 6));
   g.add(at(box(23, 0.07, 0.35, mat(0xd8b23c, 0.7)), 15.5, 0.94, 9.8));
   // brushed trim along the deck edges + hazard stripe along the base
   const trimM = mat(0x9aa6b4, 0.3, 0.9);
@@ -586,6 +586,17 @@ export function buildExhibit(scene) {
   const items = {};
   const group = new T.Group();
   scene.add(group);
+
+  // warm hero lights: the exhibit must read against the bright day court
+  const heroA = new T.PointLight(0xffe2b8, 60, 17, 1.8);
+  heroA.position.set(8.5, 8.5, 8.6);
+  group.add(heroA);
+  const heroB = new T.PointLight(0xffddb0, 50, 15, 1.8);
+  heroB.position.set(19.5, 8.8, 8.7);
+  group.add(heroB);
+  const heroFill = new T.PointLight(0xd4e6ff, 26, 19, 1.9);
+  heroFill.position.set(14, 3.6, 11.8);
+  group.add(heroFill);
 
   buildPlinth(group, items);
 
