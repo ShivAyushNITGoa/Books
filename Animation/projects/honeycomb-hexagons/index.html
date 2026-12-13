@@ -12,23 +12,14 @@
     #glCanvas, #hudCanvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
     #hudCanvas { pointer-events:none; z-index:5; }
 
-    #captions {
-      position:absolute; left:50%; bottom:74px; transform:translateX(-50%); z-index:12;
-      width:88%; text-align:center; pointer-events:none;
-      font-size:clamp(14px, 2.2vh, 22px); font-weight:800; line-height:1.3;
-      color:#fff; text-shadow:0 2px 12px rgba(0,0,0,0.95), 0 0 3px #000;
-      background:rgba(2,6,23,0.68); backdrop-filter:blur(6px);
-      padding:10px 16px; border-radius:14px; border:1px solid rgba(251,191,36,0.35);
-    }
-
     #controls {
       position:absolute; left:0; right:0; bottom:0; z-index:20;
       display:flex; align-items:center; gap:8px; padding:10px 12px;
-      background:linear-gradient(0deg, rgba(2,6,23,0.94), rgba(2,6,23,0.35), transparent);
+      background:linear-gradient(0deg, rgba(2,6,23,0.92), rgba(2,6,23,0.32), transparent);
     }
     .btn {
       background:rgba(15,23,42,0.85); color:var(--text); border:1px solid rgba(255,255,255,0.16);
-      border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;
+      border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer;
     }
     .btn.primary { background:var(--gold); color:#0b1120; border-color:var(--gold); }
     .btn:hover { filter:brightness(1.12); }
@@ -40,11 +31,11 @@
   <div id="stage">
     <canvas id="glCanvas"></canvas>
     <canvas id="hudCanvas" width="1080" height="1920"></canvas>
-    <div id="captions">Have you ever noticed that bees build their honeycombs using perfect little hexagons?</div>
     <div id="controls">
       <button class="btn primary" id="playBtn">▶ Play</button>
       <input type="range" id="scrub" min="0" max="1000" value="0" />
       <span class="time" id="timeLbl">0:00 / 1:22</span>
+      <button class="btn" id="ccBtn" title="Toggle Captions">CC</button>
       <button class="btn" id="sfxBtn" title="Toggle SFX">🔊</button>
       <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
     </div>
@@ -61,78 +52,16 @@
   <script type="module">
     import { HoneycombSFX } from './sfx.js';
     import { createVastHoneycombWorld } from './world3d.js';
-
-    const TOTAL_DURATION = 82.155;
-    const SEGMENTS = [
-      {
-        start: 0.000, end: 9.561,
-        title: 'Why Are Honeycombs Hexagons?',
-        sub: '🐝 BEES ARE ENGINEERS?!',
-        cues: [
-          [0.00, 'Have you ever noticed that bees build their honeycombs using perfect little hexagons?'],
-          [0.45, 'Seriously… who taught these bees geometry?!'],
-          [0.72, 'Did they go to architecture school? 🎓🐝']
-        ]
-      },
-      {
-        start: 9.561, end: 19.644,
-        title: 'SMARTEST SHAPE IN NATURE',
-        sub: 'Circles Leave Gaps ❌  •  Hexagons Fit ✅',
-        cues: [
-          [0.00, "Here's the crazy part: hexagons aren't just for looking pretty."],
-          [0.42, "They're actually one of the smartest shapes in nature!"],
-          [0.74, "And bees don't even need calculators. 🧮❌"]
-        ]
-      },
-      {
-        start: 19.644, end: 38.766,
-        title: 'MAXIMUM PANTRY, MINIMUM WAX',
-        sub: 'Zero Wasted Energy 🍯',
-        cues: [
-          [0.00, 'Why hexagons? They fit together without leaving gaps, like a giant natural puzzle.'],
-          [0.36, 'Plenty of storage space while using surprisingly little wax!'],
-          [0.68, 'Making wax takes energy — bees build the biggest pantry without wasting materials! 🍯']
-        ]
-      },
-      {
-        start: 38.766, end: 58.958,
-        title: 'THE SCIENCE TWIST',
-        sub: 'Warm Soft Wax Morphs Into 120° Hexagons ✨',
-        cues: [
-          [0.00, "But wait… bees don't sit around drawing hexagons with tiny rulers."],
-          [0.38, 'They build warm, soft rounded wax cells…'],
-          [0.68, 'And physics pulls the walls into hexagons — nature does the engineering! ✨']
-        ]
-      },
-      {
-        start: 58.958, end: 73.482,
-        title: 'MASTERPIECE OF NATURE',
-        sub: 'Wings • Teamwork • Zero Debt',
-        cues: [
-          [0.00, "Next time you see a honeycomb, it's not just tiny rooms filled with honey."],
-          [0.45, "It's an incredibly efficient structure built with wings, teamwork…"],
-          [0.74, '…and absolutely NO student loan debt! 🎓🐝']
-        ]
-      },
-      {
-        start: 73.482, end: 82.155,
-        title: 'Mr. Syn',
-        sub: 'Stay curious with… Mr. Syn! ✨',
-        cues: [
-          [0.00, 'Nature really knows how to build smart.'],
-          [0.36, 'Follow for more amazing mysteries hiding in everyday life.'],
-          [0.70, 'Stay curious with… Mr. Syn! ✨']
-        ]
-      }
-    ];
+    import { DURATION } from './story/shots.js';
+    import { NARRATION_SEGMENTS, drawOverlay } from './ui/overlay.js';
 
     const glCanvas = document.getElementById('glCanvas');
     const hudCanvas = document.getElementById('hudCanvas');
     const hud = hudCanvas.getContext('2d');
-    const captionsEl = document.getElementById('captions');
     const playBtn = document.getElementById('playBtn');
     const scrub = document.getElementById('scrub');
     const timeLbl = document.getElementById('timeLbl');
+    const ccBtn = document.getElementById('ccBtn');
     const sfxBtn = document.getElementById('sfxBtn');
     const fsBtn = document.getElementById('fsBtn');
 
@@ -141,7 +70,8 @@
     const audio = new Audio('./audio/full-vo.mp3');
     audio.preload = 'auto';
 
-    let playing = false, clock = 0, lastTs = performance.now();
+    let playing = false;
+    let showCC = true;
 
     const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
     const onResize = () => world.resize(glCanvas.clientWidth || 540, glCanvas.clientHeight || 960);
@@ -149,96 +79,15 @@
     onResize();
 
     function locateTime(t) {
-      const clamped = Math.max(0, Math.min(TOTAL_DURATION, t));
-      for (let i = 0; i < SEGMENTS.length; i++) {
-        const s = SEGMENTS[i];
-        if (clamped < s.end || i === SEGMENTS.length - 1) {
+      const clamped = Math.max(0, Math.min(DURATION, t));
+      for (let i = 0; i < NARRATION_SEGMENTS.length; i++) {
+        const s = NARRATION_SEGMENTS[i];
+        if (clamped < s.end || i === NARRATION_SEGMENTS.length - 1) {
           const prog = Math.max(0, Math.min(1, (clamped - s.start) / (s.end - s.start)));
-          return { partIdx: i, prog, seg: s };
+          return { partIdx: i, prog };
         }
       }
-      return { partIdx: 0, prog: 0, seg: SEGMENTS[0] };
-    }
-
-    function drawHUD(partIdx, prog) {
-      hud.clearRect(0, 0, 1080, 1920);
-      const p = SEGMENTS[partIdx];
-
-      hud.save();
-      hud.textAlign = 'center';
-      hud.fillStyle = 'rgba(15, 23, 42, 0.78)';
-      hud.strokeStyle = 'rgba(251, 191, 36, 0.65)';
-      hud.lineWidth = 3;
-      hud.beginPath();
-      hud.roundRect(100, 76, 880, 140, 26);
-      hud.fill(); hud.stroke();
-      hud.font = '900 46px system-ui, -apple-system, sans-serif';
-      hud.fillStyle = '#fef08a';
-      hud.fillText(p.title, 540, 138);
-      hud.font = '700 28px system-ui, -apple-system, sans-serif';
-      hud.fillStyle = '#cbd5e1';
-      hud.fillText(p.sub, 540, 188);
-      hud.restore();
-
-      if (partIdx === 2) {
-        const m = Math.max(0, Math.min(1, (prog - 0.25) / 0.45));
-        hud.save();
-        hud.fillStyle = 'rgba(15, 23, 42, 0.85)';
-        hud.strokeStyle = '#f59e0b';
-        hud.lineWidth = 4;
-        hud.beginPath();
-        hud.roundRect(110, 1140, 860, 310, 28);
-        hud.fill(); hud.stroke();
-        hud.font = '900 34px system-ui, sans-serif';
-        hud.fillStyle = '#fef08a';
-        hud.fillText('WAX-SAVING METER', 155, 1205);
-        [
-          ['Triangles', 0.58, '#f87171', 'HIGH WAX'],
-          ['Squares', 0.74, '#fb923c', 'MEDIUM'],
-          ['Hexagons', 0.98, '#4ade80', 'BEST! -18% WAX']
-        ].forEach(([lbl, pct, col, val], i) => {
-          const y = 1245 + i * 66;
-          hud.font = '700 26px system-ui, sans-serif';
-          hud.fillStyle = '#e2e8f0';
-          hud.fillText(lbl, 155, y + 26);
-          hud.fillStyle = 'rgba(255,255,255,0.1)';
-          hud.beginPath(); hud.roundRect(335, y, 580, 36, 18); hud.fill();
-          hud.fillStyle = col;
-          hud.beginPath(); hud.roundRect(335, y, 580 * pct * m, 36, 18); hud.fill();
-          if (m > 0.4) {
-            hud.font = '800 22px system-ui, sans-serif';
-            hud.fillStyle = '#0f172a';
-            hud.fillText(val, 358, y + 26);
-          }
-        });
-        hud.restore();
-      }
-
-      if (partIdx === 4 && prog > 0.52) {
-        hud.save();
-        hud.translate(540, 1440);
-        hud.rotate(-0.04);
-        hud.fillStyle = '#16a34a';
-        hud.strokeStyle = '#dcfce7';
-        hud.lineWidth = 6;
-        hud.beginPath(); hud.roundRect(-330, -48, 660, 96, 22); hud.fill(); hud.stroke();
-        hud.textAlign = 'center';
-        hud.font = '900 38px system-ui, sans-serif';
-        hud.fillStyle = '#ffffff';
-        hud.fillText('$0 STUDENT LOAN DEBT 🎓', 0, 14);
-        hud.restore();
-      }
-
-      if (partIdx === 5) {
-        hud.save();
-        hud.textAlign = 'center';
-        hud.fillStyle = '#f59e0b';
-        hud.beginPath(); hud.roundRect(280, 1290, 520, 84, 42); hud.fill();
-        hud.font = '900 34px system-ui, sans-serif';
-        hud.fillStyle = '#0f172a';
-        hud.fillText('FOLLOW FOR MORE 🐝✨', 540, 1344);
-        hud.restore();
-      }
+      return { partIdx: 0, prog: 0 };
     }
 
     function triggerSFX(partIdx, prog) {
@@ -275,7 +124,7 @@
 
     playBtn.onclick = () => {
       if (!playing) {
-        if (audio.ended || audio.currentTime >= TOTAL_DURATION - 0.1) {
+        if (audio.ended || audio.currentTime >= DURATION - 0.1) {
           audio.currentTime = 0;
           sfx.resetPart();
         }
@@ -291,45 +140,38 @@
     };
 
     scrub.oninput = () => {
-      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : TOTAL_DURATION;
+      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : DURATION;
       audio.currentTime = (scrub.value / 1000) * dur;
       sfx.resetPart();
     };
-    sfxBtn.onclick = () => {
-      sfx.enabled = !sfx.enabled;
-      if (!sfx.enabled) sfx.setBuzz(false);
-      sfxBtn.textContent = sfx.enabled ? '🔊' : '🔇';
-    };
-    fsBtn.onclick = () => {
-      if (!document.fullscreenElement) document.getElementById('stage').requestFullscreen?.();
-      else document.exitFullscreen?.();
-    };
+    ccBtn.onclick = () => { showCC = !showCC; ccBtn.style.opacity = showCC ? '1' : '0.45'; };
+    sfxBtn.onclick = () => { sfx.enabled = !sfx.enabled; if (!sfx.enabled) sfx.setBuzz(false); sfxBtn.textContent = sfx.enabled ? '🔊' : '🔇'; };
+    fsBtn.onclick = () => { if (!document.fullscreenElement) document.getElementById('stage').requestFullscreen?.(); else document.exitFullscreen?.(); };
     window.addEventListener('keydown', e => {
       if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
-      if (e.code === 'ArrowRight') { audio.currentTime = Math.min(TOTAL_DURATION, audio.currentTime + 5); sfx.resetPart(); }
+      if (e.code === 'ArrowRight') { audio.currentTime = Math.min(DURATION, audio.currentTime + 5); sfx.resetPart(); }
       if (e.code === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); sfx.resetPart(); }
     });
 
-    function tick(ts) {
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
-      lastTs = ts;
-      clock += dt;
+    // Expose deterministic frame setter (pigeon-missile standard)
+    window.setT = (t) => {
+      const { partIdx, prog } = locateTime(t);
+      world.update(partIdx, prog, t);
+      drawOverlay(hud, 1080, 1920, t, partIdx, prog, showCC);
+    };
 
-      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : TOTAL_DURATION;
+    function tick() {
+      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : DURATION;
       const cur = audio.currentTime || 0;
-      const { partIdx, prog, seg } = locateTime(cur);
+      const { partIdx, prog } = locateTime(cur);
 
       scrub.value = Math.round((cur / dur) * 1000);
       timeLbl.textContent = `${fmt(cur)} / ${fmt(dur)}`;
 
-      let activeCue = seg.cues[0][1];
-      for (const [t, txt] of seg.cues) if (prog >= t) activeCue = txt;
-      captionsEl.textContent = activeCue;
-
       if (playing) triggerSFX(partIdx, prog);
 
-      world.update(partIdx, prog, clock, dt);
-      drawHUD(partIdx, prog);
+      world.update(partIdx, prog, cur);
+      drawOverlay(hud, 1080, 1920, cur, partIdx, prog, showCC);
       requestAnimationFrame(tick);
     }
 

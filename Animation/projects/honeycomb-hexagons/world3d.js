@@ -1,6 +1,6 @@
 // Clean 3D World Orchestrator — imports each dedicated world element module separately
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
-import { cameraAt } from './direction.js';
+import { stateAt } from './direction/choreography.js';
 import { createSkyDome, buildTerrain } from './world/terrain.js';
 import { buildFlora } from './world/flora.js';
 import { buildApiaryVillage } from './world/apiary.js';
@@ -53,13 +53,13 @@ export function createVastHoneycombWorld(canvas) {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     },
-    update(partIdx, prog, time) {
-      const cam = cameraAt(partIdx, prog);
-      camera.position.set(cam.position[0], cam.position[1], cam.position[2]);
-      camera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
-      // Dynamic cinematic lens FOV: wide 54° aerials, 40° telephoto close-ups, 48° cathedral reveals
-      const targetFov = partIdx === 0 && prog < 0.25 ? 54 : (partIdx === 0 && prog > 0.45 && prog < 0.85 ? 40 : (partIdx === 3 && prog > 0.35 ? 39 : 48));
-      camera.fov += (targetFov - camera.fov) * 0.08;
+    update(partIdx, prog, videoTime) {
+      // Pure-function-of-time camera choreography (pigeon-missile house grammar: subject-space + portrait lift + lens-led transfers)
+      const cam = stateAt(videoTime);
+      const time = videoTime;
+      camera.position.set(cam.eye[0], cam.eye[1], cam.eye[2]);
+      camera.lookAt(cam.aim[0], cam.aim[1], cam.aim[2]);
+      camera.fov = cam.fov;
       camera.updateProjectionMatrix();
       sky.mesh.position.copy(camera.position);
 
