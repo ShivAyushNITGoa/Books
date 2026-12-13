@@ -4,7 +4,7 @@ import { T } from './world/kit.js';
 import { buildSky } from './world/sky.js';
 import { buildTerrain } from './world/terrain.js';
 import { buildDressing } from './world/dressing.js';
-import { buildAllSets } from './world/sets.js?rev=7';
+import { buildAllSets } from './world/sets.js?rev=9';
 import { stateAt, auditCamera } from './direction/choreography.js?rev=8';
 import { DURATION } from './story/shots.js';
 import { drawOverlay } from './ui/overlay.js?rev=2';
@@ -37,13 +37,17 @@ const clockLbl = document.getElementById('clock');
 const ccBtn = document.getElementById('cc');
 seek.max = DURATION;
 
-let playing = false, cc = true;
+let playing = false, cc = true, curT = 0, lastNow = performance.now();
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 function render(t) {
   const st = stateAt(t);
   sky.update(st.dusk);
   sets.update(st.t);
+  if (st.fov && Math.abs(camera.fov - st.fov) > 0.05) {
+    camera.fov = st.fov;
+    camera.updateProjectionMatrix();
+  }
   camera.position.set(...st.eye);
   camera.lookAt(...st.aim);
   renderer.render(scene, camera);
@@ -58,15 +62,28 @@ window.auditCamera = auditCamera;
 window.renderSafe = true;
 
 playBtn.onclick = () => {
-  if (playing) { audio.pause(); playing = false; playBtn.textContent = '▶ Play'; }
-  else { audio.play().catch(() => {}); playing = true; playBtn.textContent = '⏸ Pause'; }
+  if (playing) {
+    audio.pause(); playing = false; playBtn.textContent = '▶ Play';
+  } else {
+    if (curT >= DURATION - 0.05) { curT = 0; audio.currentTime = 0; }
+    lastNow = performance.now();
+    playing = true; playBtn.textContent = '⏸ Pause';
+    audio.play().catch(() => {});
+  }
 };
-seek.oninput = () => { audio.currentTime = Number(seek.value); render(audio.currentTime); };
-ccBtn.onclick = () => { cc = !cc; ccBtn.style.opacity = cc ? '1' : '0.45'; render(audio.currentTime); };
+seek.oninput = () => { curT = Number(seek.value); audio.currentTime = curT; render(curT); };
+ccBtn.onclick = () => { cc = !cc; ccBtn.style.opacity = cc ? '1' : '0.45'; render(curT); };
 audio.onended = () => { playing = false; playBtn.textContent = '▶ Replay'; };
 
-function tick() {
-  render(audio.currentTime || 0);
+function tick(now) {
+  const dt = Math.min(0.1, Math.max(0, (now - lastNow) / 1000));
+  lastNow = now;
+  if (playing) {
+    if (!audio.paused && audio.readyState >= 2 && audio.currentTime > 0) curT = audio.currentTime;
+    else curT = Math.min(DURATION, curT + dt);
+    if (curT >= DURATION) { playing = false; playBtn.textContent = '▶ Replay'; }
+  }
+  render(curT);
   requestAnimationFrame(tick);
 }
 render(0);

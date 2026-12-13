@@ -1,5 +1,5 @@
 // All 6 Grounded Sets — Set 1 (Opening) preserved, Sets 2-6 recreated for physical logic & realism
-import { T, box, rod, makeHollowCell, makeContinuousHoneycombSheet } from './kit.js?rev=4';
+import { T, box, rod, makeHollowCell, makeContinuousHoneycombSheet } from './kit.js';
 import { ZONES } from './layout.js';
 import { createBeekeeper } from './characters.js';
 import { createBee } from './bee.js';
