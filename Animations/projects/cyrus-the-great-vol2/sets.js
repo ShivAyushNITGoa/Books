@@ -976,6 +976,134 @@ function buildY(scene) {
   } };
 }
 
+function buildW(scene) {
+  const G = new THREE.Group(); scene.add(G);
+  G.add(groundPlane(44, 44, groundTex('#7f8a5c', ['#8f9a6c', '#6f7a4c', '#9faa7c'], 141)));
+  // tent row along the back
+  const tent = (x, z, r, h, col) => {
+    const t = new THREE.Group();
+    const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 10), flat(col, 0.95));
+    c.position.set(0, h / 2, 0); t.add(c);
+    t.add(at(cyl(0.04, 0.05, h + 0.5, flat(0x5a4a34, 0.8), 6), 0, (h + 0.5) / 2, 0));
+    t.position.set(x, 0, z); return t;
+  };
+  G.add(tent(-4.2, -9.2, 2.2, 3.2, 0xd8cbb0));
+  G.add(tent(0.2, -10.2, 2.6, 3.8, 0xcfc0a4));
+  G.add(tent(4.0, -9.4, 1.9, 2.8, 0xd2c4a8));
+  // HERO: the wine jars of the trap
+  const jars = new THREE.Group();
+  const jx = [-0.75, 0.0, 0.75, -0.4, 0.45];
+  const jh = [0.9, 1.1, 0.9, 1.3, 1.0];
+  for (let i = 0; i < 5; i++) {
+    const j = cyl(0.3, 0.2, jh[i], flat(0x9a6a48, 0.9), 12);
+    j.position.set(jx[i], jh[i] / 2, i < 3 ? -0.35 : 0.4);
+    jars.add(j);
+    const neck = cyl(0.12, 0.17, 0.26, flat(0x8a5a3c, 0.9), 10);
+    neck.position.set(jx[i], jh[i] + 0.13, i < 3 ? -0.35 : 0.4);
+    jars.add(neck);
+    if (i % 2 === 0) jars.add(at(sph(0.13, flat(0x7a2c2c, 0.9), 8), jx[i], jh[i] + 0.3, i < 3 ? -0.35 : 0.4));
+  }
+  jars.position.set(1.8, 0, -7.4); G.add(jars);
+  // campfire with stone ring
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    G.add(at(sph(0.16, flat(0x9a9080, 0.95), 8), -1.6 + Math.cos(a) * 0.55, 0.1, -7.0 + Math.sin(a) * 0.55));
+  }
+  G.add(at(cyl(0.09, 0.09, 0.8, flat(0x5a4a34, 0.85), 7), -1.75, 0.22, -7.0));
+  const log2 = cyl(0.09, 0.09, 0.8, flat(0x6a5a44, 0.85), 7);
+  log2.rotation.z = Math.PI / 2; log2.position.set(-1.45, 0.22, -7.0); G.add(log2);
+  const fireW = sph(0.2, emissive(0xffa050, 2.2), 10); fireW.position.set(-1.6, 0.4, -7.0); G.add(fireW);
+  const fireL = new THREE.PointLight(0xffa050, 8, 7, 1.8); fireL.position.set(-1.6, 0.7, -7.0); G.add(fireL);
+  // provisions crates + spear rack + standard
+  G.add(at(box(0.9, 0.6, 0.7, flat(0xa8845c, 0.92)), 3.6, 0.3, -6.6));
+  G.add(at(box(0.7, 0.5, 0.6, flat(0xb08c64, 0.92)), 4.3, 0.25, -6.9));
+  for (let i = 0; i < 4; i++) {
+    const sp = cyl(0.03, 0.035, 2.4, flat(0x6a5a40, 0.75), 6);
+    sp.position.set(-4.8 + i * 0.16, 1.1, -6.8);
+    sp.rotation.z = 0.22; G.add(sp);
+  }
+  G.add(at(box(1.0, 0.08, 0.08, flat(0x5a4a34, 0.85)), -4.5, 0.5, -6.8));
+  const stdW = new THREE.Group();
+  stdW.add(at(cyl(0.035, 0.045, 3.0, flat(0x6a5a40, 0.6), 8), 0, 1.5, 0));
+  stdW.add(at(box(0.6, 0.45, 0.03, flat(0x8a3c3c, 0.85)), 0.12, 2.75, 0));
+  stdW.position.set(5.2, 0, -8.0); G.add(stdW);
+  // grass tufts + front parallax
+  for (let i = 0; i < 8; i++) {
+    const g = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 5), flat(0x6f7a4c, 0.95));
+    g.position.set(-6 + (i * 1.7) % 12, 0.25, -4.5 - (i % 3) * 1.4); G.add(g);
+  }
+  G.add(at(box(0.8, 0.5, 0.6, flat(0xa8845c, 0.92)), -5.4, 0.25, 0.5));
+  G.add(at(cyl(0.26, 0.34, 0.7, flat(0x9a6a48, 0.9), 12), 5.6, 0.35, 0.6));
+  lacquer(G);
+  return { group: G, at: { hero: V3(1.8, 1.0, -7.4), fire: V3(-1.6, 0.5, -7.0), tent: V3(0.2, 2.0, -10.2) }, items: {}, anim(t) {
+    fireW.scale.setScalar(1 + Math.sin(t * 9.4) * 0.14);
+    fireL.intensity = 8 + Math.sin(t * 11.3) * 2.2;
+    stdW.rotation.y = Math.sin(t * 0.6) * 0.05;
+  } };
+}
+
+function buildV(scene) {
+  const G = new THREE.Group(); scene.add(G);
+  G.add(groundPlane(40, 40, groundTex('#2c3050', ['#3a3f64', '#242844', '#464b74'], 151)));
+  // glowing horizon: the dream covering Asia
+  const glow = at(box(34, 3.2, 0.4, emissive(0xffc878, 1.1)), 0, 1.6, -18); G.add(glow);
+  // dark hills
+  G.add(at(box(14, 2.6, 2, flat(0x2a3050, 1)), -9, 1.2, -16));
+  G.add(at(box(12, 1.9, 2, flat(0x323a5c, 1)), 10, 0.9, -17));
+  // stars
+  const starPos = [[-7, 7.5, -15], [-3.5, 9, -16], [0.5, 8.2, -14], [4, 9.4, -17], [7.5, 7.8, -15],
+                   [-5.5, 6.2, -13], [2.5, 6.8, -13.5], [6, 6.4, -14], [-1.5, 10.2, -18], [9, 8.6, -18]];
+  for (const [x, y, z] of starPos) G.add(at(led(0xfff4d0, 0.11), x, y, z));
+  // the princess at the root
+  const fig = new THREE.Group();
+  const robe = new THREE.Mesh(new THREE.ConeGeometry(0.36, 1.1, 8), flat(0xd8cfc0, 0.9));
+  robe.position.set(0, 0.55, 0); fig.add(robe);
+  fig.add(at(sph(0.18, flat(0xc9b8a0, 0.9), 10), 0, 1.28, 0));
+  fig.position.set(-0.9, 0, -6.9); G.add(fig);
+  // HERO: the great vine curving up out of the dream
+  const vine = new THREE.Group();
+  let vx = 0, vy = 0, ang = 0;
+  const seg = (len, r0, r1, da, col) => {
+    ang += da;
+    const m = cyl(r1, r0, len, flat(col, 0.9), 10);
+    m.position.set(vx + Math.sin(ang) * len / 2, vy + Math.cos(ang) * len / 2, 0);
+    m.rotation.z = -ang;
+    vine.add(m);
+    vx += Math.sin(ang) * len; vy += Math.cos(ang) * len;
+    return [vx, vy];
+  };
+  seg(1.7, 0.44, 0.37, 0.16, 0x4a6a3a);
+  const b1 = seg(1.5, 0.37, 0.3, 0.3, 0x4a6a3a);
+  seg(1.3, 0.3, 0.22, 0.36, 0x54744a);
+  seg(1.1, 0.22, 0.13, 0.42, 0x54744a);
+  // leaf clusters along the vine
+  for (const [lx, ly, r] of [[0.4, 1.6, 0.75], [b1[0] - 0.5, b1[1] + 0.3, 0.85],
+                             [vx - 1.2, vy - 0.6, 0.8], [vx - 0.2, vy + 0.4, 0.7]]) {
+    const leaf = sph(r, flat(0x3f7a3a, 0.92), 10);
+    leaf.scale.set(1.2, 0.55, 1.0);
+    leaf.position.set(lx, ly, 0.1);
+    vine.add(leaf);
+  }
+  // grape bunches
+  for (const [gx, gy] of [[b1[0] + 0.3, b1[1] - 0.5], [vx - 0.8, vy - 0.9]])
+    for (let i = 0; i < 5; i++)
+      vine.add(at(sph(0.11, flat(0x5a3a7a, 0.85), 8), gx + (i % 2) * 0.16, gy - Math.floor(i / 2) * 0.17, 0.15));
+  // side tendril spreading left (covering the plain)
+  vine.add(at(cyl(0.07, 0.1, 2.6, flat(0x4a6a3a, 0.9), 8), b1[0] - 1.3, b1[1] + 0.4, 0));
+  vine.children[vine.children.length - 1].rotation.z = 1.25;
+  vine.position.set(-0.4, 0.9, -7.2);
+  G.add(vine);
+  // front parallax
+  G.add(at(box(1.0, 0.6, 0.7, flat(0x3a3f64, 0.95)), -5.6, 0.3, 0.5));
+  G.add(at(sph(0.4, flat(0x323a5c, 0.95), 10), 5.7, 0.3, 0.6));
+  lacquer(G);
+  return { group: G, at: { hero: V3(0.3, 3.4, -7.2), fig: V3(-0.9, 1.2, -6.9), glow: V3(0, 1.6, -18) }, items: {}, anim(t) {
+    vine.rotation.z = Math.sin(t * 0.5) * 0.02;
+    glow.material.emissiveIntensity = 1.1 + Math.sin(t * 1.7) * 0.25;
+    fig.rotation.y = Math.sin(t * 0.4) * 0.06;
+  } };
+}
+
 // ------------------------------------------------------------- stage moods
 export const WORLD_META = {
   T: { build: buildT, mood: 'dusk', where: 'indoor', fov: 46, halfW: 3.6, zMin: -4.6 },
@@ -994,6 +1122,8 @@ export const WORLD_META = {
   J: { build: buildJ, mood: 'day', where: 'outdoor', fov: 47, halfW: 6.5, zMin: -5.5 },
   I: { build: buildI, mood: 'day', where: 'outdoor', fov: 46, halfW: 7.5, zMin: -6.0 },
   Y: { build: buildY, mood: 'day', where: 'outdoor', fov: 47, halfW: 6.5, zMin: -5.5 },
+  W: { build: buildW, mood: 'day', where: 'outdoor', fov: 47, halfW: 7.0, zMin: -5.5 },
+  V: { build: buildV, mood: 'night', where: 'outdoor', fov: 47, halfW: 6.5, zMin: -5.5 },
 };
 
 export const LOOK = {

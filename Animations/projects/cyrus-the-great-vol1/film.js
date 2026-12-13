@@ -10,7 +10,7 @@ import { WORLD_META, withLook } from './sets.js';
 
 const F = (fr) => fr / FPS;
 // indoor ceiling clamps so cranes never punch through the roof
-const CEIL = { T: 3.6, P: 9, M: 5.4, L: 5.0, B: 7.0, E: 4.6, G: 9, S: 9, X: 4.6, A: 6.4, C: 11, D: 9, O: 9, J: 8, I: 10, Y: 7 };
+const CEIL = { T: 3.6, P: 9, M: 5.4, L: 5.0, B: 7.0, E: 4.6, G: 9, S: 9, X: 4.6, A: 6.4, C: 11, D: 9, O: 9, J: 8, I: 10, Y: 7, W: 7, V: 9 };
 
 // ------------------------------------------------------- stages on demand
 const need = new Set(SB.map((s) => s.storyObjects[0]));
@@ -194,6 +194,8 @@ const WORLD_CAM = {
   J: { pitch: -0.08, thirds: 0.1, drop: -0.05 },
   I: { pitch: 0.03, thirds: -0.14, drop: 0 },
   Y: { pitch: -0.06, thirds: 0.18, drop: 0 },
+  W: { pitch: -0.04, thirds: 0.15, drop: 0 },
+  V: { pitch: 0.12, thirds: -0.15, drop: 0 },
 };
 
 // ------------------------------------------------------- burned captions
