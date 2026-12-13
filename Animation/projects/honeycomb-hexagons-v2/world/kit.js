@@ -71,3 +71,44 @@ export function makeHollowCell(radius, depth, waxMat, honeyMat, morph = 1, fill 
   }
   return g;
 }
+
+// REALISTIC CONTINUOUS SHARED-WALL HONEYCOMB SHEET:
+// One continuous beeswax midrib backing + tightly shared 120° hexagonal walls (zero gaps!)
+// + mixed deep glossy amber honey cells AND pale domed wax-capped honey cells.
+export function makeContinuousHoneycombSheet(rows, cols, r, depth, waxMat, honeyMat) {
+  const g = new THREE.Group();
+  const capMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.62, metalness: 0.02 });
+  const dx = r * Math.sqrt(3);
+  const dy = r * 1.5;
+
+  // Continuous beeswax midrib foundation backing sheet
+  const sheetW = (cols + 0.6) * dx;
+  const sheetH = (rows + 0.4) * dy;
+  const midrib = new THREE.Mesh(new THREE.BoxGeometry(sheetW, sheetH, depth * 0.22), waxMat);
+  midrib.position.z = -depth * 0.38;
+  midrib.castShadow = midrib.receiveShadow = true;
+  g.add(midrib);
+
+  // Tightly interlocking shared-wall hexagonal cavities (overlapping wall thickness so walls fuse seamlessly)
+  const wallR = r * 1.04;
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const cx = (col - (cols - 1) / 2) * dx + (row % 2 ? dx / 2 : 0) - (rows > 1 ? dx * 0.25 : 0);
+      const cy = (row - (rows - 1) / 2) * dy;
+      const hash = ((row * 31 + col * 17) % 10);
+      const isCapped = hash < 3; // ~30% sealed with pale domed beeswax caps (real honeycomb look!)
+      const fill = isCapped ? 0.0 : (hash < 6 ? 0.78 : 0.42);
+      const cell = makeHollowCell(wallR, depth, waxMat, honeyMat, 1, fill);
+      cell.position.set(cx, cy, 0);
+      if (isCapped) {
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.86, r * 0.88, depth * 0.14, 6), capMat);
+        cap.rotation.x = Math.PI / 2;
+        cap.rotation.y = Math.PI / 6;
+        cap.position.z = depth * 0.38;
+        cell.add(cap);
+      }
+      g.add(cell);
+    }
+  }
+  return g;
+}

@@ -1,7 +1,7 @@
 // All 6 Grounded Sets on the Level y = 0 Plain (west x = 0 -> east x = 246)
 // Every honeycomb is logically placed inside a wooden Langstroth hive box, on a
 // workshop table, or inside a grounded timber pavilion.
-import { T, box, rod, makeHollowCell } from './kit.js';
+import { T, box, rod, makeHollowCell, makeContinuousHoneycombSheet } from './kit.js?rev=4';
 import { ZONES } from './layout.js';
 import { createBeekeeper } from './characters.js';
 import { createBee } from './bee.js';
@@ -23,18 +23,13 @@ export function buildAllSets(scene) {
   const s1 = new T.Group(); s1.position.set(ZONES.meadow.x, 0, ZONES.meadow.z);
   // Grounded Langstroth wooden beehive box resting at y = 0
   box(s1, 0xb07d4f, [0, 0.75, 0], [3.6, 1.5, 1.8]);
-  // Pulled-out wooden comb frame seated upright in the open hive box
+  // Pulled-out wooden comb frame filled with ONE continuous shared-wall beeswax honeycomb sheet
   box(s1, 0x8c5a3c, [0, 3.65, 0], [3.3, 0.16, 0.5]);
   box(s1, 0x8c5a3c, [-1.58, 2.55, 0], [0.16, 2.2, 0.5]);
   box(s1, 0x8c5a3c, [1.58, 2.55, 0], [0.16, 2.2, 0.5]);
-  const r1 = 0.36, dx1 = r1 * Math.sqrt(3) + 0.015, dy1 = r1 * 1.5 + 0.015;
-  for (let row = -1; row <= 1; row++) {
-    for (let col = -2; col <= 1; col++) {
-      const c = makeHollowCell(r1, 0.36, waxMat, honeyMat, 1, ((row + col + 6) % 3 === 0) ? 0.35 : 0.72);
-      c.position.set(0.18 + col * dx1 + (Math.abs(row) % 2 ? dx1 / 2 : 0), 2.55 + row * dy1, 0);
-      s1.add(c);
-    }
-  }
+  const comb1 = makeContinuousHoneycombSheet(5, 7, 0.24, 0.34, waxMat, honeyMat);
+  comb1.position.set(0, 2.55, 0);
+  s1.add(comb1);
   const bee1 = createBee(s1, { glasses: true, hasCap: true, scale: 0.95 });
   bee1.group.position.set(-1.1, 2.45, 1.35);
   bee1.group.rotation.y = 0.55;
@@ -90,14 +85,9 @@ export function buildAllSets(scene) {
   box(s3, 0x5c4033, [-3.2, 2.6, 0], [0.24, 4.4, 0.8]);
   box(s3, 0x5c4033, [3.2, 2.6, 0], [0.24, 4.4, 0.8]);
   box(s3, 0x5c4033, [0, 4.8, 0], [6.8, 0.24, 0.9]);
-  const r3 = 0.52, dx3 = r3 * Math.sqrt(3) + 0.02, dy3 = r3 * 1.5 + 0.02;
-  for (let row = -1; row <= 1; row++) {
-    for (let col = -2; col <= 2; col++) {
-      const c = makeHollowCell(r3, 0.65, waxMat, honeyMat, 1, 0.75);
-      c.position.set(col * dx3 + (Math.abs(row) % 2 ? dx3 / 2 : 0), 2.8 + row * dy3, 0);
-      s3.add(c);
-    }
-  }
+  const comb3 = makeContinuousHoneycombSheet(6, 9, 0.36, 0.55, waxMat, honeyMat);
+  comb3.position.set(0, 2.8, 0);
+  s3.add(comb3);
   // 3D Animated Wax-Saving Meter mounted beside the Pantry Rack (matches narration!)
   box(s3, 0x1e293b, [4.6, 2.6, 0.2], [1.4, 3.2, 0.24]);
   const meterBar = box(s3, 0x4ade80, [4.6, 1.3, 0.36], [0.65, 2.4, 0.14]);
@@ -126,14 +116,9 @@ export function buildAllSets(scene) {
   // =========================================================================
   const s5 = new T.Group(); s5.position.set(ZONES.cathedral.x, 0, ZONES.cathedral.z);
   box(s5, 0x8c5a3c, [0, 0.5, -1.2], [9.6, 1.0, 1.8]);
-  const r5 = 0.54, dx5 = r5 * Math.sqrt(3) + 0.02, dy5 = r5 * 1.5 + 0.02;
-  for (let row = -2; row <= 2; row++) {
-    for (let col = -3; col <= 3; col++) {
-      const c = makeHollowCell(r5, 0.6, waxMat, honeyMat, 1, ((row + col + 10) % 4 === 0) ? 0.35 : 0.78);
-      c.position.set(col * dx5 + (Math.abs(row) % 2 ? dx5 / 2 : 0), 3.4 + row * dy5, -1.2);
-      s5.add(c);
-    }
-  }
+  const comb5 = makeContinuousHoneycombSheet(7, 11, 0.42, 0.55, waxMat, honeyMat);
+  comb5.position.set(0, 3.4, -1.2);
+  s5.add(comb5);
   const bee5 = createBee(s5, { glasses: true, hasCap: true, scale: 1.1 });
   bee5.group.position.set(0, 1.85, 1.8);
   bee5.cap.visible = true;
