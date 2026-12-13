@@ -35,17 +35,38 @@ export function createCosmicDawn3D() {
     return m;
   });
 
+  // 12 surrounding Pop-III blue companion stars igniting across the hydrogen web
+  const companions = [];
+  for (let i = 0; i < 12; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), new THREE.MeshBasicMaterial({ color: 0xbae6fd }));
+    const a = (i / 12) * Math.PI * 2, r = 3.2 + (i % 3) * 1.4;
+    m.position.set(Math.cos(a) * r, ((i % 4) - 1.5) * 1.2, Math.sin(a) * r);
+    group.add(m);
+    companions.push({ mesh: m, thresh: 0.08 + i * 0.04 });
+  }
+
+  // Polar gamma-ray supernova jets
+  const jetMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
+  const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.35, 11, 16, 1, true), jetMat);
+  group.add(jet);
+
   return {
     group,
     update(t, prog) {
       cloud.rotation.y = t * 0.12;
+      companions.forEach((c) => {
+        const s = Math.max(0, Math.min(1, (prog - c.thresh) * 5));
+        c.mesh.scale.setScalar(s * (1 + Math.sin(t * 7 + c.thresh * 20) * 0.12));
+      });
       if (prog < 0.72) {
         const s = 0.2 + Math.min(1, prog / 0.45) * 1.15 + Math.sin(t * 6) * 0.05;
         star.scale.setScalar(s);
+        jetMat.opacity = 0;
         shells.forEach((sh) => { sh.material.opacity = 0; });
       } else {
         const k = (prog - 0.72) / 0.28;
         star.scale.setScalar(Math.max(0.05, 1.35 * (1 - k * 1.2)));
+        jetMat.opacity = Math.sin(Math.min(1, k) * Math.PI) * 0.75;
         shells.forEach((sh, i) => {
           sh.scale.setScalar(1 + k * (7.5 + i * 2.4));
           sh.material.opacity = Math.max(0, 0.75 - k * 0.8);

@@ -27,6 +27,17 @@ export function createSnowballEukaryotes3D() {
   auroraS.rotation.x = Math.PI / 2; auroraS.position.y = -2.15;
   group.add(auroraN, auroraS);
 
+  // 12 pulsing equatorial volcanic rift vents piercing Snowball Earth ice sheet
+  const ventMat = new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.85 });
+  const ventGrp = new THREE.Group();
+  for (let i = 0; i < 12; i++) {
+    const v = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), ventMat);
+    const a = (i / 12) * Math.PI * 2;
+    v.position.set(Math.cos(a) * 2.36, ((i % 3) - 1) * 0.35, Math.sin(a) * 2.36);
+    ventGrp.add(v);
+  }
+  iceShell.add(ventGrp);
+
   // 1,200 golden eukaryotic life sparks emerging on thaw
   const N = 1200, pos = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {
