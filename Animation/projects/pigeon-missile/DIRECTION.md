@@ -432,3 +432,40 @@ of 117 caption cues start on detected speech within 250 ms.
 **2K runbook (unchanged, only after the user approves):** set the policy to
 `authorized-full-2k` → `render.mjs --width 1440 --out output/pigeon-missile/pigeon-missile-clean-2k.mp4`
 → `browser.mjs` → `finish.py --width 1440` → reset the policy to `preview-only`.
+
+## Rev 6 — pecks hit the target on the display
+
+User: "make sure pigeons point to target by hitting display as required."
+
+Before this rev a peck was a fixed head-bob. It ignored where the target image
+was, and in several setups the beak could not reach the screen at all (the
+mock-up birds stood about 0.5 m away).
+
+**Aimed peck (`world/pigeon.js`, `update(t, {peck, aim})`):**
+- **Between strikes:** the beak points straight at the target.
+- **At the strike (peck = 1):** the beak tip lands exactly on it.
+- **Lean:** a small solver leans the body forward (or rears it up) so the neck
+  stretch stays smallest.
+- **Neck:** a neck segment keeps the head connected.
+- **`aimPoint(obj, local, standoff)`** gives the world contact point on a display
+  element, 2–3 mm off its surface.
+
+**Where it is used:**
+
+| Scene | Target | Layout change |
+|---|---|---|
+| Hook glide bomb (3–12.4 s, close-up 10.1–10.9) | each bird's ship image; yellow hit ring on contact | screens moved to one neck-length: sx 2.13→1.96, 1.92→1.76 |
+| Lab training boxes (30–46) | the ship (hero: ship photo on the choice card); reward flash sits on the contact point | cards lowered to head height (benchY+0.32), birds 13 cm forward, reward lamp above the card |
+| Guidance mock-up (51–76) | ship on each screen; the peck mark now sits on the ship (no lag) | birds moved from x 0.42 to 0.80 on taller perch blocks (head level with the screen) |
+| Demo simulator (84.9–94) | ship on the sim screen; big-screen crosshair pulses with the same strikes | screen at head height, bird 11 cm forward, ship travel halved |
+| City pay kiosk (110.8–112.6) | the ◎ PAY button | pigeon stands at the button, ledge deepened |
+
+The hopper-eating, seed and ground pecks are not displays and stay unaimed.
+
+**Check (`tests/peck-contact.mjs`):** every frame of every peck window is checked.
+- **Strike error:** at most 0.05 mm (beak tip to image).
+- **Rest aim:** the beak points at the target to within 0.0001°.
+- **Neck stretch:** at most 2.4 cm.
+
+Run from `Animation/`:
+`CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/lib node projects/pigeon-missile/tests/peck-contact.mjs`

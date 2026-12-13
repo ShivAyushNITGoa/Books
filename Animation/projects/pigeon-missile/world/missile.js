@@ -11,7 +11,7 @@
 //    the tail servo, push-rods and the moving elevators. Signal pulses run
 //    the whole route when the narration explains it.
 import {T, mat, mesh, box, ball, rod, batch} from './kit.js';
-import {pigeon, peckWave} from './pigeon.js';
+import {pigeon, peckWave, aimPoint} from './pigeon.js';
 import {seaPhoto, shipSprite, sign} from './textures.js';
 import {ramp, clamp} from '../direction/math.js';
 
@@ -55,7 +55,8 @@ export function missile(parent, opt = {}) {
   // each screen's tilt back to the combiner valve and on to the tail servos.
   box(shell, mat(0x2a2f2c, .8), [1.75, 0.34, 0], [0.95, 0.03, 0.66]);
   for (const z of [-0.13, 0.13]) box(shell, mat(0xb7a98e, .7), [1.68, 0.42, z], [0.62, 0.13, 0.018]);
-  const BAYS = [{x: 1.74, z: 0, s: 0.9, sx: 2.13}, {x: 1.56, z: -0.24, s: 0.78, sx: 1.92}, {x: 1.56, z: 0.24, s: 0.78, sx: 1.92}];
+  // Screens sit one neck-length in front of each bird so every peck physically lands on the image.
+  const BAYS = [{x: 1.74, z: 0, s: 0.9, sx: 1.96}, {x: 1.56, z: -0.24, s: 0.78, sx: 1.76}, {x: 1.56, z: 0.24, s: 0.78, sx: 1.76}];
   const tubeM = mat(0x2b2b2b, .6);
   for (const b of BAYS) {
     box(shell, mat(0x3a3f3a, .6, .3), [b.sx + 0.012, 0.5, b.z], [0.012, 0.19, 0.24]);           // screen frame
@@ -105,9 +106,10 @@ export function missile(parent, opt = {}) {
   const flame = new T.Group(); flame.position.set(-0.75, 0, 0); booster.add(flame);
   const f1 = mesh(flame, new T.ConeGeometry(0.13, 0.9, 12, 1, true), glow(0xffc35a, .9), [-0.45, 0, 0]); f1.rotation.z = Math.PI / 2;
   const f2 = mesh(flame, new T.ConeGeometry(0.075, 0.55, 10, 1, true), glow(0xfff2c8), [-0.28, 0, 0]); f2.rotation.z = Math.PI / 2;
+  const aims = BAYS.map(() => new T.Vector3());
   const FOV = 0.21, HALF = [0.075, 0.055]; // lens half-field (rad) → screen half-size (m)
   return {
-    root, bird: birds[0], birds, booster, flame,
+    root, bird: birds[0], birds, booster, flame, screens,
     /** o.err = [yaw, pitch] target bearing off the nose (rad); o.close = 0..1 range closing;
      *  o.steer overrides the servo deflection (default: driven by the pecked error). */
     update(t, o = {}) {
@@ -124,7 +126,8 @@ export function missile(parent, opt = {}) {
         ship.position.set(b.sx - 0.005, 0.5 + dy, b.z + dz); ship.scale.setScalar(grow);
         // Pecks: faster the further the image is off centre; each strike lands on the ship.
         const pk = o.peck === 0 ? 0 : o.phase !== undefined ? peckWave(o.phase, 1, i * 0.37) : peckWave(t, 2.6, i * 0.37);
-        birds[i].update(t, {peck: pk, look: -dz * 5, tilt: -dy * 4});
+        // Aimed: the beak points at the ship image and each strike lands on it.
+        birds[i].update(t, {peck: pk, aim: aimPoint(ship, [0, 0, 0], 0.003, aims[i])});
         hit.visible = pk > 0.8; hit.position.set(b.sx - 0.011, 0.5 + dy, b.z + dz); hit.scale.setScalar(0.8 + pk);
       });
     },
@@ -191,7 +194,8 @@ export function mockup(parent) {
   batch(statics);
   // Screens (rear projection) — each a group facing the bird (−x).
   const screens = [], beams = [], ships = [], marks = [], birds = [], tubes = [];
-  const bayZ = [-0.5, 0, 0.5];
+  const bayZ = [-0.5, 0, 0.5], PERCH_X = 0.80, PERCH_Y = deckY + 0.11;  // head level with the screen
+  const aims = bayZ.map(() => new T.Vector3());
   bayZ.forEach((z, i) => {
     const g = new T.Group(); g.position.set(1.0, deckY + 0.3, z); g.rotation.y = -Math.PI / 2; root.add(g);
     const tilt = new T.Group(); tilt.rotation.x = -0.32; g.add(tilt);
@@ -210,8 +214,9 @@ export function mockup(parent) {
     beam.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), v.normalize()); beams.push(beam);
     // Pigeon on its perch.
     const b = pigeon(root, {scale: 0.92, harness: true, palette: ['checker', 'rock', 'dark'][i], phase: i * 0.7, name: `bay-pigeon-${i}`});
-    b.root.position.set(0.42, deckY + 0.02, z); b.root.rotation.y = Math.PI / 2; birds.push(b);
-    box(root, mat(0x8a6f4c, .8), [0.42, deckY + 0.04, z], [0.06, 0.04, 0.22]);
+    // Perched one neck-length from its screen, so every peck lands on the projected image.
+    b.root.position.set(PERCH_X, PERCH_Y, z); b.root.rotation.y = Math.PI / 2; birds.push(b);
+    box(root, mat(0x8a6f4c, .8), [PERCH_X, deckY + 0.02 + 0.045, z], [0.14, 0.09, 0.24]);  // perch block
     // Pickup tube to the combiner.
     const curve = new T.CatmullRomCurve3([
       new T.Vector3(1.04, deckY + 0.14, z), new T.Vector3(1.02, deckY + 0.04, z * 1.02), new T.Vector3(0.4, deckY + 0.035, z * 0.95 + (i - 1) * 0.08),
@@ -245,13 +250,6 @@ export function mockup(parent) {
     update(t) {
       const lens = ramp(51.3, 52.1, t);
       const signals1 = t > 59.3 && t < 64.7, signals3 = t > 71.6 && t < 75.2;
-      birds.forEach((b, i) => {
-        const at = presentAt[i], u = clamp((t - at) / 0.5);
-        b.root.visible = t >= at;
-        b.root.position.y = deckY + 0.02 + (1 - u) * (1 - u) * 0.38 + Math.abs(Math.sin(u * Math.PI)) * 0.03 * (u < 1 ? 1 : 0);
-        const pecking = i === 1 ? t > 57.15 : t > at + 0.7;
-        b.update(t, {peck: pecking ? peckWave(t, 2.3, i * 0.31) : 0, flap: u < 1 ? 0.6 : 0, look: pecking ? 0 : 0.25 * Math.sin(t * 1.4 + i)});
-      });
       screens.forEach((s, i) => {
         const on = lens * (i === 1 ? 1 : ramp(presentAt[i] - 0.3, presentAt[i] + 0.2, t));
         s.material.color.setScalar(0.13 + 0.87 * on);
@@ -260,8 +258,18 @@ export function mockup(parent) {
         ships[i].visible = on > 0.4; ships[i].position.set(sx, sy, 0.006);
         const peckOn = birds[i].root.visible && (i === 1 ? t > 57.15 : t > presentAt[i] + 0.7);
         marks[i].visible = peckOn && on > 0.4;
-        const lag = 0.25; marks[i].position.set(0.075 * Math.sin((t - lag) * 0.8 + i * 1.9), 0.045 * Math.sin((t - lag) * 0.63 + i), 0.012);
+        marks[i].position.set(sx, sy, 0.012);  // the peck mark sits where the beak lands: on the ship
         marks[i].scale.setScalar(1 + 0.6 * peckWave(t, 2.3, i * 0.31));
+      });
+      // Birds (after the ships move): once pecking, the beak tracks the ship image and every
+      // strike lands on it; before that they glance about.
+      birds.forEach((b, i) => {
+        const at = presentAt[i], u = clamp((t - at) / 0.5);
+        b.root.visible = t >= at;
+        b.root.position.y = PERCH_Y + (1 - u) * (1 - u) * 0.38 + Math.abs(Math.sin(u * Math.PI)) * 0.03 * (u < 1 ? 1 : 0);
+        const pecking = i === 1 ? t > 57.15 : t > at + 0.7;
+        if (pecking && ships[i].visible) b.update(t, {peck: peckWave(t, 2.3, i * 0.31), aim: aimPoint(ships[i], [0, 0, 0], 0.003, aims[i])});
+        else b.update(t, {peck: 0, flap: u < 1 ? 0.6 : 0, look: 0.25 * Math.sin(t * 1.4 + i)});
       });
       // Pulses: bay tubes then main line.
       let n = 0;

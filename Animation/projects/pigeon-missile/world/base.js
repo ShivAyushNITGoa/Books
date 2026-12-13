@@ -9,7 +9,7 @@ import {ZONES} from './layout.js';
 import {gableHut, quonset, crate, sandbags, barrel, signPlane, chair, table, lamp} from './build.js';
 import {jeep, truck, fighter, bomber} from './vehicles.js';
 import {missile} from './missile.js';
-import {pigeon, peckWave} from './pigeon.js';
+import {pigeon, peckWave, aimPoint} from './pigeon.js';
 import {person} from './people.js';
 import {usFlag, seaPhoto, shipSprite, calendar, sign, concrete} from './textures.js';
 import {RAIL, RAIL_PITCH, hookMissile, hookGuidance, hookPeckPhase, demoMissile, HOOK, DEMO, convoyX} from '../story/paths.js';
@@ -124,15 +124,16 @@ export function buildBase(scene) {
   const trackLabel = signPlane(group, 'TRACKING', [ST.x - 5, 5.05, ST.z - 13.93], [1.8, 0.32], 0, {bg: null, ink: '#6dff8a', font: 'bold 70px Caption, Arial Black, sans-serif'});
   // Simulator box on the demo table: open front, small screen, harnessed pigeon.
   const sim = new T.Group(); sim.position.set(ST.x + 1.1, 0.85, ST.z - 10); group.add(sim);
-  const simS = new T.Group(); sim.add(simS);
+  // The bird stands a neck-length from the screen (screen at its head height) so each peck lands on the ship.
+  const simS = new T.Group(); sim.add(simS); const SIM_Y = 0.27;
   box(simS, mat(0x9a7a50, .8), [0, 0.36, -0.3], [0.9, 0.72, 0.04]);
   for (const sx of [-1, 1]) box(simS, mat(0x9a7a50, .8), [sx * 0.45, 0.36, 0], [0.04, 0.72, 0.64]);
   box(simS, mat(0x9a7a50, .8), [0, 0.74, 0], [0.94, 0.04, 0.68]);
   box(simS, mat(0x6a5a3a, .8), [0, 0.02, 0], [0.94, 0.04, 0.68]);
   batch(simS);
-  const simScreen = mesh(sim, new T.PlaneGeometry(0.4, 0.3), new T.MeshBasicMaterial({map: seaPhoto(), toneMapped: false}), [0, 0.42, -0.27]);
-  const simShip = mesh(sim, new T.PlaneGeometry(0.17, 0.085), new T.MeshBasicMaterial({map: shipSprite(), transparent: true, alphaTest: .05, toneMapped: false}), [0, 0.42, -0.265]);
-  const simBird = pigeon(sim, {scale: 0.9, harness: true, name: 'demo-pigeon'}); simBird.root.position.set(0, 0.05, 0.08); simBird.root.rotation.y = Math.PI;
+  const simScreen = mesh(sim, new T.PlaneGeometry(0.4, 0.3), new T.MeshBasicMaterial({map: seaPhoto(), toneMapped: false}), [0, SIM_Y, -0.27]);
+  const simShip = mesh(sim, new T.PlaneGeometry(0.17, 0.085), new T.MeshBasicMaterial({map: shipSprite(), transparent: true, alphaTest: .05, toneMapped: false}), [0, SIM_Y, -0.265]);
+  const simBird = pigeon(sim, {scale: 0.9, harness: true, name: 'demo-pigeon'}); simBird.root.position.set(0, 0.05, -0.07); simBird.root.rotation.y = Math.PI; const simAim = new T.Vector3();
   rod(group, mat(0x1d2124), [ST.x + 1.1, 0.9, ST.z - 10.3], [ST.x - 5, 1.2, ST.z - 13.9], 0.015);
   // Crate of three hungry pigeons + empty seed dish.
   const cr = new T.Group(); cr.position.set(ST.x - 1.1, 0.85, ST.z - 10); group.add(cr);
@@ -345,8 +346,8 @@ export function buildBase(scene) {
       const lag = t > 85.2 ? 0.18 : 1.4, dc = [1.6 * Math.sin((t - lag) * 0.55), 0.7 * Math.sin((t - lag) * 0.8 + 1)];
       cross.position.set(ST.x - 5 + dc[0], 3.25 + dc[1], ST.z - 13.9);
       cross.scale.setScalar(1 + 0.25 * peckWave(t, 2.4));
-      simShip.position.set(ds[0] * 0.1, 0.42 + ds[1] * 0.1, -0.265);
-      simBird.update(t, {peck: t > 84.9 && t < 94 ? peckWave(t, 2.4) : 0});
+      simShip.position.set(ds[0] * 0.05, SIM_Y + ds[1] * 0.05, -0.265);
+      simBird.update(t, {peck: t > 84.9 && t < 94 ? peckWave(t, 2.4) : 0, aim: aimPoint(simShip, [0, 0, 0], 0.003, simAim)});
       hungry.forEach((b, i) => b.update(t, {look: t > 92.3 ? 0.3 * (i - 1) : 0.5 * Math.sin(t * 0.8 + i), lean: t > 92.4 ? 0.35 : 0, open: t > 92.5 && Math.sin(t * 8 + i * 2) > 0, tilt: t > 92.4 ? -0.4 : 0}));
       // Convoy.
       convoy.forEach((v, i) => { v.root.position.x = convoyX(t, i); for (const w of v.wheels) w.rotation.x = -convoyX(t, i) / 0.5; });

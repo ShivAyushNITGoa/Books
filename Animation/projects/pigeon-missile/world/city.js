@@ -10,7 +10,7 @@ import {T, mat, mesh, box, ball, rod, batch} from './kit.js';
 import {ZONES} from './layout.js';
 import {signPlane, table} from './build.js';
 import {car} from './vehicles.js';
-import {pigeon, peckWave} from './pigeon.js';
+import {pigeon, peckWave, aimPoint} from './pigeon.js';
 import {person, handWorld} from './people.js';
 import {facade, lotMarkings, poster, sign, asphalt} from './textures.js';
 import {ramp, clamp, hash} from '../direction/math.js';
@@ -109,7 +109,7 @@ export function buildCity(scene) {
   // Pay station.
   box(island, mat(0x3a5a7a, .4, .5), [LOT.x + 2.5, 0.85, IZ - 0.1], [0.8, 1.4, 0.55]);
   box(island, mat(0x2a2e33, .4, .5), [LOT.x + 2.5, 1.62, IZ - 0.08], [0.9, 0.14, 0.62]);
-  box(island, mat(0x9aa4a8, .3, .7), [LOT.x + 2.5, 1.0, IZ + 0.27], [0.66, 0.06, 0.18]);
+  box(island, mat(0x9aa4a8, .3, .7), [LOT.x + 2.5, 1.0, IZ + 0.29], [0.66, 0.06, 0.22]);
   // Bench.
   box(island, mat(0x8a6a44, .8), [LOT.x + 5.0, 0.6, IZ + 0.2], [1.8, 0.06, 0.5]);
   box(island, mat(0x8a6a44, .8), [LOT.x + 5.0, 0.9, IZ - 0.05], [1.8, 0.4, 0.05]);
@@ -119,7 +119,8 @@ export function buildCity(scene) {
   post.name = 'museum-poster';
   const payScreen = mesh(group, new T.PlaneGeometry(0.5, 0.36), new T.MeshBasicMaterial({map: sign('PAY HERE', {w: 256, h: 180, bg: '#1d4a6a', ink: '#ffffff', font: 'bold 50px Caption, Arial Black, sans-serif', lines: ['PAY', 'HERE ◎']}), toneMapped: false}), [LOT.x + 2.5, 1.32, IZ + 0.185]);
   payScreen.name = 'pay-screen';
-  const payFlash = mesh(group, new T.RingGeometry(0.03, 0.05, 20), new T.MeshBasicMaterial({color: 0xffe08a, toneMapped: false}), [LOT.x + 2.5, 1.3, IZ + 0.19]);
+  const payFlash = mesh(group, new T.RingGeometry(0.03, 0.05, 20), new T.MeshBasicMaterial({color: 0xffe08a, toneMapped: false}), [LOT.x + 2.635, 1.22, IZ + 0.19]);  // on the ◎ pay button
+  const payAim = new T.Vector3();
   // Parked cars.
   const cars = [];
   const bay = LOT.w / 13;
@@ -184,7 +185,7 @@ export function buildCity(scene) {
       mover.root.position.x = LOT.x + 30 - clamp((t - 102.2) / 7) * 60;
       // Hero pigeon.
       const hopUp = clamp((t - 110.3) / 0.45), hopDown = clamp((t - 112.6) / 0.45);
-      const A = [LOT.x - 0.6, 0.165, IZ + 1.0], B = [LOT.x + 2.5, 1.03, IZ + 0.27], Cc = [LOT.x + 1.1, 0.165, IZ + 1.25];
+      const A = [LOT.x - 0.6, 0.165, IZ + 1.0], B = [LOT.x + 2.6, 1.03, IZ + 0.365], Cc = [LOT.x + 1.1, 0.165, IZ + 1.25];
       let p = A, yaw = 0, o = {look: 0};
       if (t < 110.3) {
         const stroll = clamp((t - 101.4) / 2.2);
@@ -193,6 +194,8 @@ export function buildCity(scene) {
       } else if (t < 112.6) {
         const u = hopUp; p = [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u + Math.sin(u * Math.PI) * 0.5, A[2] + (B[2] - A[2]) * u];
         yaw = Math.PI * (u > 0.5 ? 1 : u * 2) ; o = {flap: u < 1 ? 0.8 : 0, peck: t > 110.85 ? peckWave(t, 2.6) : 0};
+        // On the ledge: beak on the PAY HERE screen, each strike landing on the flash point.
+        if (t > 110.75) o.aim = aimPoint(payFlash, [0, 0, 0], 0.002, payAim);
       } else {
         const u = hopDown; p = [B[0] + (Cc[0] - B[0]) * u, B[1] + (Cc[1] - B[1]) * u + Math.sin(u * Math.PI) * 0.4, B[2] + (Cc[2] - B[2]) * u];
         yaw = Math.PI * (1 - u); o = {flap: u < 1 ? 0.8 : 0, peck: u >= 1 ? peckWave(t, 2.8) : 0};

@@ -14,7 +14,26 @@ const PALETTES = {
   pale: {body: 0xc9c6bf, breast: 0xd8d4cb, neck: 0x6f9f8f, band: 0x9a82a8, head: 0xbfbab2, wing: 0xd6d1c7, bar: 0x7b6a5a, tail: 0xa9a196},
   checker: {body: 0x7a7f8c, breast: 0x8a8f9b, neck: 0x467f74, band: 0x6e5590, head: 0x6c7280, wing: 0x8c919b, bar: 0x3a3f4a, tail: 0x4d5462},
 };
+// Aimed pecks. Head-local beak tip (cone apex) and the head pivot at rest, in pigeon units.
+const TIP = new T.Vector3(0, 0.10, 0.315), TIP_DIR = TIP.clone().normalize(), TIP_LEN = TIP.length();
+const H0 = new T.Vector3(0, 0.73, 0.23), NECK0 = new T.Vector3(0, 0.66, 0.19), HEAD_C = new T.Vector3(0, 0.11, 0.07);
+const AX = new T.Vector3(1, 0, 0), UP = new T.Vector3(0, 1, 0);
+const _q = new T.Vector3(), _p = new T.Vector3(), _d = new T.Vector3(), _s = new T.Vector3(), _qs = new T.Quaternion(), _qr = new T.Quaternion();
+
+/** World-space peck point on a display element: obj-local point (default its centre) pushed
+ *  `standoff` metres off the surface toward the viewer side (+z of a plane), so the beak
+ *  touches the image instead of sinking into it. */
+export function aimPoint(obj, local = [0, 0, 0], standoff = 0.003, out = new T.Vector3()) {
+  obj.updateWorldMatrix(true, false);
+  out.set(...local).applyMatrix4(obj.matrixWorld);
+  _d.set(0, 0, 1).transformDirection(obj.matrixWorld);
+  return out.addScaledVector(_d, standoff);
+}
+
 const blink = (t, ph) => { const c = (t * 1.0 + ph) % 2.9; return c < 0.09 ? 0.15 : 1; };
+
+/** Every pigeon built (for the peck-contact check). */
+export const PIGEONS = [];
 
 export function pigeon(parent, opt = {}) {
   const {scale = 1, palette = 'rock', cap = false, harness = false, canister = false, helmet = false, phase = 0} = opt;
@@ -87,13 +106,55 @@ export function pigeon(parent, opt = {}) {
     eyes.push(e);
   }
   const mouth = ball(head, mat(0xb85a5a, 0.6), [0, 0.085, 0.24], [0.022, 0.016, 0.03]); mouth.visible = false;
-  return {
-    root, body, head, wings, eyes,
-    /** peck: 0..1 strike depth; look: yaw; walk: phase speed; flap: 0..1; open: beak open */
+  let neck = null; // stretch segment between neck and head, added the first time a bird aims
+  const k = U * scale;
+  const reach = {ext: 0, lean: 0, aimed: false, peck: 0, target: new T.Vector3()};
+  /** Aimed peck: rest = beak pointed at the target; strike (peck = 1) = beak tip exactly on it.
+   *  The body leans (forward or rearing up) to keep the neck stretch smallest. */
+  function aimed(aim, peck, t) {
+    reach.t = t;
+    root.updateWorldMatrix(true, false);
+    _q.copy(aim); root.worldToLocal(_q).divideScalar(k);  // body units, unleaned
+    let lean = 0, best = Infinity;
+    for (let l = -0.35; l <= 0.9001; l += 0.025) {
+      const ext = _p.copy(_q).applyAxisAngle(AX, -l).distanceTo(H0) - TIP_LEN;
+      const c = ext * ext + 0.0015 * l * l;
+      if (c < best) { best = c; lean = l; }
+    }
+    _p.copy(_q).applyAxisAngle(AX, -lean);                     // target in the leaned body frame
+    reach.ext = (_p.distanceTo(H0) - TIP_LEN) * k; reach.lean = lean; reach.aimed = true; reach.peck = peck; reach.target.copy(aim);
+    _qs.setFromUnitVectors(TIP_DIR, _d.copy(_p).sub(H0).normalize());
+    _s.copy(TIP).applyQuaternion(_qs); _s.subVectors(_p, _s);   // strike pivot: tip lands on target
+    _qr.setFromUnitVectors(TIP_DIR, _d.copy(_q).sub(H0).normalize());
+    body.rotation.set(lean * peck, 0, 0);
+    head.position.lerpVectors(H0, _s, peck);
+    head.quaternion.slerpQuaternions(_qr, _qs, peck);
+    if (!neck) neck = ball(body, mat(P.neck, 0.35, 0.35), [0, 0, 0], 1);
+    _d.copy(HEAD_C).applyQuaternion(head.quaternion).add(head.position).sub(NECK0);
+    const len = _d.length();
+    neck.position.copy(NECK0).addScaledVector(_d, 0.5);
+    neck.quaternion.setFromUnitVectors(UP, _d.normalize());
+    neck.scale.set(0.105, len / 2 + 0.06, 0.105);
+  }
+  const api = {
+    root, body, head, wings, eyes, reach,
+    /** World position of the beak tip (for checks). */
+    beakTip(out = new T.Vector3()) { head.updateWorldMatrix(true, false); return out.copy(TIP).applyMatrix4(head.matrixWorld); },
+    /** peck: 0..1 strike depth; look: yaw; walk: phase speed; flap: 0..1; open: beak open;
+     *  aim: world-space Vector3 the beak points at and strikes (see aimPoint). */
     update(t, o = {}) {
       const open = blink(t, phase);
       for (const e of eyes) e.scale.y = open;
       const peck = o.peck ?? 0, walk = o.walk ?? 0, flap = o.flap ?? 0;
+      if (o.aim) {
+        aimed(o.aim, peck, t);
+        const fl = flap ? Math.sin(t * 22 + phase) : 0;
+        wings.forEach((w, i) => { const s = i ? 1 : -1; w.rotation.z = s * (flap * (0.9 + 0.7 * fl)); w.rotation.x = -flap * 0.4; });
+        mouth.visible = !!o.open;
+        return;
+      }
+      reach.aimed = false;
+      if (neck) { neck.position.set(0, 0.75, 0.22); neck.quaternion.identity(); neck.scale.setScalar(0.1); }
       const bob = walk ? Math.sin(t * walk * 2 * Math.PI) : 0;
       head.position.set(0, 0.73 - peck * 0.08, 0.23 + peck * 0.10 + bob * 0.05);
       head.rotation.set(peck * 1.05 + (o.tilt ?? 0), (o.look ?? 0) + Math.sin(t * 0.9 + phase) * 0.08, (o.roll ?? 0));
@@ -103,6 +164,8 @@ export function pigeon(parent, opt = {}) {
       mouth.visible = !!o.open;
     },
   };
+  PIGEONS.push(api);
+  return api;
 }
 
 /** Peck stroke helper: periodic strike envelope (0 rest → 1 strike). */

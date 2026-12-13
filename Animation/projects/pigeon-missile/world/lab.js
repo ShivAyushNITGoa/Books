@@ -8,7 +8,7 @@
 import {T, mat, mesh, box, ball, rod, batch} from './kit.js';
 import {ZONES} from './layout.js';
 import {signPlane, crate, chair, table, lamp, barrel} from './build.js';
-import {pigeon, peckWave} from './pigeon.js';
+import {pigeon, peckWave, aimPoint} from './pigeon.js';
 import {missile} from './missile.js';
 import {person, handWorld} from './people.js';
 import {brick, choiceCard, seaPhoto, shipSprite, sign, planks} from './textures.js';
@@ -56,10 +56,12 @@ export function buildLab(scene) {
   for (const s of [-1, 1]) { box(dress, mat(0x6a5a3a, .9), [L.x + s * 9, 0.2, zf + 1.4], [6, 0.4, 1.2]); for (let i = 0; i < 6; i++) ball(dress, mat([0xd8573a, 0xe9c84a, 0xf1eee4][i % 3], .8), [L.x + s * 9 - 2.5 + i, 0.6, zf + 1.4], 0.32); }
   for (let i = 0; i < 4; i++) crate(dress, [x1 + 2, 0.45 + (i > 2 ? 0.9 : 0), zf - 3 - i * 1.2], [1, 0.9, 1]);
   // Interior: back bench with six training boxes.
-  const benchY = 0.95, boxZ = zb + 2.1, X = i => L.x - 3.75 + i * 1.5;
+  const benchY = 0.95, boxZ = zb + 2.1, X = i => L.x - 3.75 + i * 1.5, BIRD_Z = boxZ - 0.15;
   box(dress, mat(0x6a4f34, .7), [L.x, benchY - 0.04, boxZ - 0.05], [11, 0.08, 1.1]);
   for (const x of [L.x - 5.3, L.x - 1.8, L.x + 1.8, L.x + 5.3]) box(dress, mat(0x5a3f2c, .7), [x, benchY / 2, boxZ - 0.05], [0.12, benchY - 0.08, 1.0]);
-  const choice = choiceCard(), employees = [], trays = [], flashes = [], lamps = [];
+  // Cards sit at the birds' head height, one neck-length ahead, so each peck lands on the picture.
+  const choice = choiceCard(), employees = [], trays = [], flashes = [], lamps = [], cards = [], targets = [], CARD_Y = benchY + 0.32;
+  const aims = Array.from({length: 6}, () => new T.Vector3());
   for (let i = 0; i < 6; i++) {
     const x = X(i), bx = new T.Group(); bx.position.set(x, benchY, boxZ); dress.add(bx);
     const wood = mat(0xb08a5a, .8);
@@ -73,17 +75,20 @@ export function buildLab(scene) {
   batch(dress);
   for (let i = 0; i < 6; i++) {
     const x = X(i);
-    const card = mesh(group, new T.PlaneGeometry(0.8, 0.4), new T.MeshBasicMaterial({map: i === 2 ? choice : seaPhoto(), toneMapped: false}), [x, benchY + 0.42, boxZ - 0.335]);
-    if (i !== 2) mesh(group, new T.PlaneGeometry(0.36, 0.18), new T.MeshBasicMaterial({map: shipSprite(), transparent: true, alphaTest: .05, toneMapped: false}), [x + 0.05 * Math.sin(i), benchY + 0.42, boxZ - 0.33]);
+    const card = mesh(group, new T.PlaneGeometry(0.8, 0.4), new T.MeshBasicMaterial({map: i === 2 ? choice : seaPhoto(), toneMapped: false}), [x, CARD_Y, boxZ - 0.335]);
+    cards.push(card);
+    // Peck target: the ship. On the choice card it is the left photo (canvas x 270 of 1024 → −0.189 m).
+    if (i !== 2) targets.push([mesh(group, new T.PlaneGeometry(0.36, 0.18), new T.MeshBasicMaterial({map: shipSprite(), transparent: true, alphaTest: .05, toneMapped: false}), [x + 0.05 * Math.sin(i), CARD_Y, boxZ - 0.33]), [0, 0, 0]]);
+    else targets.push([card, [(270 / 1024 - 0.5) * 0.8, 0, 0]]);
     if (i === 2) card.name = 'choice-card';
-    const fl = mesh(group, new T.RingGeometry(0.03, 0.05, 20), glow(0xffe08a), [x - 0.2, benchY + 0.42, boxZ - 0.325]); flashes.push(fl);
+    const fl = mesh(group, new T.RingGeometry(0.03, 0.05, 20), glow(0xffe08a), [x - 0.2, CARD_Y, boxZ - 0.325]); flashes.push(fl);
     const tray = new T.Group(); tray.position.set(x + 0.3, benchY + 0.02, boxZ - 0.26); group.add(tray);
     box(tray, mat(0x6a6f72, .4, .6), [0, 0, 0], [0.18, 0.04, 0.12]);
     for (let k = 0; k < 9; k++) ball(tray, mat(0xe0b55a, .7), [-0.06 + (k % 3) * 0.06, 0.03, -0.03 + Math.floor(k / 3) * 0.03], 0.016);
     trays.push(tray);
-    const lt = ball(group, new T.MeshBasicMaterial({color: 0x554a30, toneMapped: false}), [x + 0.3, benchY + 0.2, boxZ - 0.33], 0.03); lamps.push(lt);
+    const lt = ball(group, new T.MeshBasicMaterial({color: 0x554a30, toneMapped: false}), [x + 0.3, benchY + 0.6, boxZ - 0.33], 0.03); lamps.push(lt);
     const b = pigeon(group, {scale: 1, cap: true, palette: ['rock', 'checker', 'rock', 'dark', 'pale', 'rock'][i], phase: i * 0.37, name: i === 2 ? 'hero-trainee' : `employee-${i}`});
-    b.root.position.set(x - (i === 2 ? 0.16 : 0.05), benchY + 0.02, boxZ - 0.02); b.root.rotation.y = Math.PI + (i === 2 ? 0.0 : 0);
+    b.root.position.set(x - (i === 2 ? 0.16 : 0.05), benchY + 0.02, BIRD_Z); b.root.rotation.y = Math.PI + (i === 2 ? 0.0 : 0);
     employees.push(b);
   }
   signPlane(group, 'TRAINING', [L.x, benchY + 1.55, zb + 0.56], [3, 0.5], 0, {bg: '#2a3a40', ink: '#ffd97a', font: 'bold 60px Caption, Arial Black, sans-serif'});
@@ -201,16 +206,23 @@ export function buildLab(scene) {
       // Training: hero bird pecks the ship side, flash, hopper rises with grain.
       employees.forEach((b, i) => {
         const hero = i === 2;
-        let peck = 0, look = 0;
+        let peck = 0, look = 0, aim = null;
+        const [tgt, local] = targets[i];
         if (hero) {
-          if (t > 34.9 && t < 37.3) peck = peckWave(t, 1.8);
-          else if (t >= 37.3 && t < 39.0) { peck = 0.5 + 0.5 * peckWave(t, 3); look = -0.75; }
-          else if (t >= 39.0) peck = peckWave(t, 2.4, 0.2);
           b.root.position.x = X(2) - 0.16 + (t > 37.3 && t < 39 ? 0.28 : 0);
-        } else peck = t > 38.9 ? peckWave(t, 2.3 + 0.1 * i, i * 0.23) : (t > 30 ? peckWave(t, 1.2, i * 0.3) * 0.6 : 0);
-        b.update(t, {peck, look});
-        const hit = hero ? (t > 34.9 && t < 37.3 && peckWave(t, 1.8) > 0.8) : (t > 38.9 && peck > 0.85);
-        flashes[i].visible = hit; flashes[i].scale.setScalar(1 + peck);
+          if (t > 34.9 && t < 37.3) peck = peckWave(t, 1.8);
+          else if (t >= 37.3 && t < 39.0) { peck = 0.5 + 0.5 * peckWave(t, 3); look = -0.75; }  // eating at the hopper
+          else if (t >= 39.0) peck = peckWave(t, 2.4, 0.2);
+          if (!(t >= 37.3 && t < 39.0)) aim = aimPoint(tgt, local, 0.003, aims[i]);
+        } else {
+          peck = t > 38.9 ? peckWave(t, 2.3 + 0.1 * i, i * 0.23) : (t > 30 ? peckWave(t, 1.2, i * 0.3) : 0);
+          aim = aimPoint(tgt, local, 0.003, aims[i]);
+        }
+        b.update(t, aim ? {peck, aim} : {peck, look});
+        // Reward flash exactly where the beak strikes the ship.
+        const hit = aim && peck > 0.85 && (hero ? t > 34.9 : t > 30);
+        flashes[i].visible = !!hit; flashes[i].scale.setScalar(1 + peck);
+        if (hit) flashes[i].position.copy(aims[i]).addScaledVector(new T.Vector3(0, 0, 1), 0.002);
         const reward = hero ? ramp(37.3, 37.6, t) * (1 - ramp(38.8, 39.1, t)) : (t > 39 && ((t * 0.7 + i * 0.29) % 1) < 0.18 ? 1 : 0);
         trays[i].position.y = benchY + 0.02 + reward * 0.07;
         lamps[i].material.color.set(reward > 0.5 ? 0xfff0a0 : 0x554a30);
