@@ -66,6 +66,47 @@ runs over all 2601 frames and blocks any render on issues.
   shrinking the demo protected extent (the fit-dolly had overridden the closer
   authored key).
 
+## Pass 2 — detail + camera direction (this round)
+
+**Camera direction rewritten** (59 keys, was 46):
+- Establish is a drifting arc crane (1.4/2.8/4.2 keys), not a straight push;
+  the arc is steered west of the tank (a t=4.2 key at x=4.9 clipped the tank
+  west wall — caught by the per-frame solid audit, moved to x=3.9).
+- Transfer to the exhibit is a **staged lens whip**: aim swings in three hops
+  (7.4 → 7.65 → 7.9) while the eye passes low over the new A-frame sign and
+  rises across the forecourt.
+- Reveal floats an S-approach (west → east → settle) with two extra drift keys.
+- "Here's what happens" now **pulls back** (z 8.6 → 10.6) to open the venturi
+  chapter; venturi track dips to throat level (y 6.3, z 7.85) on "low-pressure".
+- Riser sways and cranes down with the fuel level (3 keys + aim pre-turn).
+- Mechanism walk: five micro-keys; **CLICK punches in** (64.1 → 64.35 →
+  settle 64.9) plus a deterministic 4 cm camera pop in `stateAt`
+  (exp decay, pure function of t).
+- Return home cranes through t=77.5 with a staged aim swing.
+- **Compositional bias** (`BIAS` track, applied as a two-pass lookAt in
+  `orientationAt`): subjects sit on the thirds — station left third, hole
+  upper-left (leader line has room right), air beat subject right, neck
+  high-left, click gets the centre. The fit-dolly protects the biased
+  projection, so settled envelope bounds still hold.
+- Window `[8.3,13.3]` → `[9.6,13.3]` and `FOCUS_SIZE.station` 5.0 → 3.8:
+  the fit-dolly was engaging while the transfer eye was still moving
+  (2.04 m/frame peak, limit 2.0). Now maxStep ≤ 1.9, maxAngle 1.49°.
+
+**Detail pass** (~90 new meshes/decals, all deterministic):
+- Station: tiling asphalt with oil stains + tyre scuffs, fascia **price board**
+  (187.9/184.5 ¢/L), NO-SMOKING roundel, pump "LIFT/SQUEEZE/FUEL" decal,
+  yellow bay lines, zebra crossing, 3 wet reflective puddles, rooftop AC/antenna/
+  water-tank silhouettes, slack **cables** from the lamp, A-frame wet-floor sign
+  on the transfer path (foreground parallax at t≈6.6–7.7), car spokes/wipers/
+  headrests/dash glow.
+- Exhibit: brushed deck trim + hazard stripe + floor inlay
+  ("◀ FUEL FLOW · SCALE 8:1"), NFPA hazard diamond, plaque rivets + mechanism
+  flow line, **litre scale** on the tank's inner north wall (reads over the
+  fuel during the riser), bolt heads along every red cut rim, spout weld seams,
+  FLOWLINE 200 brand plate + caution triangle on the shell, trigger grip
+  ridges, supply-post meter face (42.70 L) + red status LED,
+  **air chevrons** racing down the sensing passage during the draw.
+
 ## Pending
 
 - User approval of preview + QA sheet.

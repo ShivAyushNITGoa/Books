@@ -9,7 +9,7 @@ export const FILM_FOV = 50;
  * about — never the whole 17 m exhibit — so the fit-dolly stays a few metres.
  */
 export const FOCUS_SIZE = {
-  station: [5.0, 3.0, 5.0],
+  station: [3.8, 2.8, 4.2],
   car: [2.4, 1.5, 2.2],
   nozzle: [3.4, 2.4, 2.2],
   tip: [2.0, 1.5, 1.5],
@@ -26,9 +26,22 @@ function orientationAt(time) {
   if (!track) {
     track = [];
     const up = new T.Vector3(0, 1, 0), matrix = new T.Matrix4();
+    const eyeV = new T.Vector3(), aimV = new T.Vector3(), target = new T.Vector3();
+    const right = new T.Vector3(), camUp = new T.Vector3();
     for (let i = 0; i <= Math.ceil(DURATION * rate); i++) {
       const state = stateAt(i / rate);
-      matrix.lookAt(new T.Vector3(...state.eye), new T.Vector3(...state.aim), up);
+      eyeV.set(...state.eye);
+      aimV.set(...state.aim);
+      // compositional bias: aim off the subject along the camera's own axes
+      // so it sits on the thirds; two-pass lookAt keeps the horizon level.
+      matrix.lookAt(eyeV, aimV, up);
+      const q0 = new T.Quaternion().setFromRotationMatrix(matrix);
+      right.set(1, 0, 0).applyQuaternion(q0);
+      camUp.set(0, 1, 0).applyQuaternion(q0);
+      target.copy(aimV)
+        .addScaledVector(right, state.bias[0])
+        .addScaledVector(camUp, state.bias[1]);
+      matrix.lookAt(eyeV, target, up);
       const q = new T.Quaternion().setFromRotationMatrix(matrix);
       if (track.length && track.at(-1).dot(q) < 0) q.set(-q.x, -q.y, -q.z, -q.w);
       track.push(q);

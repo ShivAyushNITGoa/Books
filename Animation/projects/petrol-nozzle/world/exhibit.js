@@ -15,9 +15,106 @@ import {
 import {T as TIMES} from '../direction/timing.js';
 
 const CUT = emissive(0xff4433, 1.1);
+const CHEV_UP = new T.Vector3(0, 1, 0);
 
 function arcBandX(rOut, rIn, a0, a1, depth, material) {
   return arcBand(rOut, rIn, a0, a1, depth, material, 'x');
+}
+
+/** Small machined-part decals: brand plate + caution triangle. */
+function brandTex() {
+  return canvasTex('brand-plate', 256, 64, (g, W, H) => {
+    g.fillStyle = '#171a1f'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#9fb4c8'; g.lineWidth = 4; g.strokeRect(4, 4, W - 8, H - 8);
+    g.fillStyle = '#e8eef7'; g.font = 'bold 30px Caption, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('FLOWLINE 200', W / 2, H / 2 - 9);
+    g.fillStyle = '#8fd0ff'; g.font = '16px sans-serif';
+    g.fillText('MECHANICAL SHUTOFF', W / 2, H / 2 + 17);
+  });
+}
+function cautionTex() {
+  return canvasTex('caution-tri', 128, 116, (g, W, H) => {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#e8c21a';
+    g.beginPath(); g.moveTo(W / 2, 8); g.lineTo(W - 8, H - 8); g.lineTo(8, H - 8); g.closePath(); g.fill();
+    g.strokeStyle = '#14161a'; g.lineWidth = 7; g.stroke();
+    g.fillStyle = '#14161a'; g.font = 'bold 62px sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('!', W / 2, H * 0.66);
+  });
+}
+
+/** Hazard stripe, floor inlay and NFPA diamond for the plinth faces. */
+function hazardTex() {
+  return canvasTex('hazard-stripe', 512, 32, (g, W, H) => {
+    g.fillStyle = '#14161a'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#d8b23c';
+    for (let x = -H; x < W + H; x += 32) {
+      g.beginPath(); g.moveTo(x, H); g.lineTo(x + H, 0); g.lineTo(x + H + 16, 0); g.lineTo(x + 16, H);
+      g.closePath(); g.fill();
+    }
+  });
+}
+function inlayTex() {
+  return canvasTex('plinth-inlay', 512, 96, (g, W, H) => {
+    g.fillStyle = '#1b2029'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#8fd0ff'; g.lineWidth = 6; g.strokeRect(6, 6, W - 12, H - 12);
+    g.fillStyle = '#e8eef7'; g.font = 'bold 40px Caption, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('◀  FUEL FLOW  ·  SCALE 8:1', W / 2, H / 2);
+  });
+}
+function hazardDiamondTex() {
+  return canvasTex('hazard-diamond', 160, 160, (g, W, H) => {
+    g.clearRect(0, 0, W, H);
+    const c = W / 2, q = W * 0.24;
+    const quad = (dx, dy, color, label, fg) => {
+      g.fillStyle = color;
+      g.beginPath(); g.moveTo(c, c); g.lineTo(c + dx * q, c); g.lineTo(c, c + dy * q); g.closePath(); g.fill();
+      g.fillStyle = fg; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, c + dx * q * 0.45, c + dy * q * 0.45);
+    };
+    quad(-1, -1, '#2f6db3', '3', '#fff');   // health
+    quad(1, -1, '#e8c21a', '0', '#14161a'); // flammability
+    quad(-1, 1, '#d92b2b', '0', '#fff');    // instability
+    quad(1, 1, '#e8eef7', '', '#14161a');
+    g.strokeStyle = '#14161a'; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(c, 4); g.lineTo(W - 4, c); g.lineTo(c, H - 4); g.lineTo(4, c); g.closePath(); g.stroke();
+    g.beginPath(); g.moveTo(c, 4); g.lineTo(c, H - 4); g.moveTo(4, c); g.lineTo(W - 4, c); g.stroke();
+  });
+}
+
+/** Supply-post meter face. */
+function meterTex() {
+  return canvasTex('meter-face', 192, 76, (g, W, H) => {
+    g.fillStyle = '#06110d'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#1d5c3a'; g.lineWidth = 5; g.strokeRect(5, 5, W - 10, H - 10);
+    g.fillStyle = '#74ff9e'; g.font = 'bold 40px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('42.70 L', W / 2, H / 2);
+  });
+}
+
+/** Fuel scale for the tank's inner north wall. */
+function fuelScaleTex() {
+  return canvasTex('fuel-scale', 256, 256, (g, W, H) => {
+    g.fillStyle = '#8d99a6'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#14161a'; g.fillStyle = '#14161a';
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let i = 0; i <= 10; i++) {
+      const y = H - 16 - (i / 10) * (H - 32);
+      const major = i % 2 === 0;
+      g.lineWidth = major ? 5 : 3;
+      g.beginPath(); g.moveTo(W - 14, y); g.lineTo(W - 14 - (major ? 44 : 24), y); g.stroke();
+      if (major && i > 0) {
+        g.font = 'bold 26px monospace';
+        g.fillText(String(i * 4), W - 66, y);
+      }
+    }
+    g.font = 'bold 22px Caption, sans-serif'; g.textAlign = 'left';
+    g.fillText('LITRES', 16, 26);
+    g.lineWidth = 6; g.strokeRect(3, 3, W - 6, H - 6);
+  });
 }
 
 function helixCurve(x0, x1, radius, turns) {
@@ -46,6 +143,24 @@ function buildNozzle(items) {
   // red cut edges along the two rims of the window
   g.add(at(box(9.5, 0.055, 0.055, CUT), 4.75, 0.55, 0));
   g.add(at(box(9.5, 0.055, 0.055, CUT), 4.75, 0, 0.55));
+
+  // weld seams around the spout + brand/caution decals on the lower south face
+  const seamM = mat(0x8f959e, 0.4, 0.85);
+  for (const sx of [6.0, 8.6]) {
+    const seam = new T.Mesh(new T.TorusGeometry(0.555, 0.018, 6, 30), seamM);
+    seam.rotation.y = Math.PI / 2; seam.position.x = sx;
+    g.add(seam);
+  }
+  const brand = new T.Mesh(new T.PlaneGeometry(1.2, 0.3), fresh({
+    map: brandTex(), roughness: 0.6,
+  }));
+  brand.position.set(7.9, -0.1, 0.56);
+  g.add(brand);
+  const caution = new T.Mesh(new T.PlaneGeometry(0.5, 0.45), fresh({
+    map: cautionTex(), roughness: 0.6,
+  }));
+  caution.position.set(5.6, -0.28, 0.49);
+  g.add(caution);
 
   // tip face: ring with the big outlet bore
   const face = new T.Shape();
@@ -108,6 +223,16 @@ function buildNozzle(items) {
   );
   g.add(senseCore);
   items.senseCore = senseCore;
+  items.senseCurve = senseCurve;
+  // chevrons race down the passage while the air is drawn (hole → handle)
+  items.airChevrons = [];
+  const chevM = emissive(0x9ff2ff, 2.2);
+  for (let i = 0; i < 5; i++) {
+    const chev = new T.Mesh(new T.ConeGeometry(0.05, 0.17, 8), chevM);
+    chev.visible = false;
+    g.add(chev);
+    items.airChevrons.push(chev);
+  }
 
   // fuel flow segments inside the bore
   const flowM = emissive(0x59e6ff, 2.0);
@@ -144,6 +269,16 @@ function buildNozzle(items) {
   handle.add(at(box(4.3, 0.06, 0.06, CUT), 12.45, -0.72, 0.99));
   handle.add(at(box(0.06, 1.64, 0.06, CUT), 10.39, 0.1, 0.99));
   handle.add(at(box(0.06, 1.64, 0.06, CUT), 14.51, 0.1, 0.99));
+  // bolt heads along the horizontal cut rims
+  const hbM = mat(0x1a1c20, 0.6, 0.7);
+  for (let hx = 10.6; hx <= 14.3; hx += 0.55) {
+    for (const hy of [0.92, -0.72]) {
+      const hb = cyl(0.04, 0.04, 0.09, hbM, 8);
+      hb.rotation.x = Math.PI / 2;
+      hb.position.set(hx, hy, 1.02);
+      handle.add(hb);
+    }
+  }
   // back wall + screws (the shell is a machined part)
   handle.add(at(box(4.0, 1.7, 0.04, fresh({color: 0x9aa6b4, roughness: 0.3, metalness: 0.7, transparent: true, opacity: 0.16, depthWrite: false})), 12.45, 0.1, -0.8));
   for (const [sx, sy] of [[10.7, 0.75], [14.2, 0.75], [10.7, -0.55], [14.2, -0.55]]) {
@@ -193,6 +328,10 @@ function buildNozzle(items) {
   const triggerGroup = new T.Group();
   triggerGroup.position.set(13.35, -0.7, 0);
   triggerGroup.add(at(box(0.16, 0.6, 0.34, mat(0x3c434c, 0.6)), 0, -0.3, 0));
+  // grip ridges on the trigger face
+  for (const gy of [-0.16, -0.3, -0.44]) {
+    triggerGroup.add(at(box(0.17, 0.03, 0.35, mat(0x2c3036, 0.55)), 0, gy, 0));
+  }
   handle.add(triggerGroup);
   items.trigger = triggerGroup;
   const guard = new T.Mesh(new T.TorusGeometry(0.44, 0.05, 8, 20, Math.PI), dark);
@@ -242,6 +381,21 @@ function buildTankNeck(items) {
   g.add(at(box(5.0, 0.07, 0.07, CUT), 7.0, 5.0, 8.45));
   g.add(at(box(0.07, 4.1, 0.07, CUT), 4.62, 2.95, 8.45));
   g.add(at(box(0.07, 4.1, 0.07, CUT), 9.38, 2.95, 8.45));
+  // bolt heads along the cut rims (machined section, not a torn box)
+  const boltM = mat(0x1a1c20, 0.6, 0.7);
+  for (let bx = 5.0; bx <= 9.0; bx += 0.55) g.add(at(cyl(0.045, 0.045, 0.1, boltM, 8), bx, 5.04, 8.45));
+  for (const wx of [4.62, 9.38]) for (let by = 1.3; by <= 4.7; by += 0.55) {
+    const b = cyl(0.045, 0.045, 0.1, boltM, 8);
+    b.rotation.x = Math.PI / 2;
+    b.position.set(wx, by, 8.47);
+    g.add(b);
+  }
+  // litre scale painted on the north wall — the camera reads it over the fuel
+  const scale = new T.Mesh(new T.PlaneGeometry(3.4, 3.4), fresh({
+    map: fuelScaleTex(), roughness: 0.8,
+  }));
+  scale.position.set(7.0, 3.0, 3.79);
+  g.add(scale);
   // filler neck: north half only, south half open
   const neck = arcBand(1.0, 0.85, Math.PI / 2, Math.PI * 1.5, 2.3, wallM, 'y');
   neck.position.set(7.0, 5.0, 6.0);
@@ -288,7 +442,33 @@ function buildPlinth(scene, items) {
   g.add(at(box(23, 0.9, 8, deck), 15.5, 0.45, 6));
   g.add(at(box(23.2, 0.1, 8.2, mat(0x383f4a, 0.85)), 15.5, 0.9, 6));
   g.add(at(box(23, 0.07, 0.35, mat(0xd8b23c, 0.7)), 15.5, 0.94, 9.8));
-  // plaque
+  // brushed trim along the deck edges + hazard stripe along the base
+  const trimM = mat(0x9aa6b4, 0.3, 0.9);
+  g.add(at(box(23.34, 0.05, 0.14, trimM), 15.5, 0.965, 10.07));
+  g.add(at(box(23.34, 0.05, 0.14, trimM), 15.5, 0.965, 1.93));
+  g.add(at(box(0.14, 0.05, 8.3, trimM), 3.94, 0.965, 6));
+  g.add(at(box(0.14, 0.05, 8.3, trimM), 27.06, 0.965, 6));
+  const hazard = new T.Mesh(new T.PlaneGeometry(23, 0.3), fresh({
+    map: hazardTex(), roughness: 0.8,
+  }));
+  hazard.position.set(15.5, 0.42, 10.02);
+  g.add(hazard);
+  // floor inlay under the butt end: flow arrow + scale line
+  const inlay = new T.Mesh(new T.PlaneGeometry(5.2, 0.95), fresh({
+    map: inlayTex(), roughness: 0.7,
+  }));
+  inlay.rotation.x = -Math.PI / 2;
+  inlay.position.set(17.5, 0.958, 9.1);
+  g.add(inlay);
+  // hazard diamond on the plinth face
+  const diamond = new T.Mesh(new T.PlaneGeometry(0.66, 0.66), fresh({
+    map: hazardDiamondTex(), roughness: 0.7,
+  }));
+  diamond.rotation.z = Math.PI / 4;
+  diamond.position.set(24.6, 0.5, 10.03);
+  g.add(diamond);
+  // plaque (grouped so rivets share its tilt)
+  const plaqueG = new T.Group();
   const plaque = sign(2.4, 1.1, function plaqueArt(g2, W, H) {
     g2.fillStyle = '#14202f'; g2.fillRect(0, 0, W, H);
     g2.strokeStyle = '#8fd0ff'; g2.lineWidth = 10; g2.strokeRect(10, 10, W - 20, H - 20);
@@ -298,10 +478,25 @@ function buildPlinth(scene, items) {
     g2.fillText('NOZZLE', W / 2, H * 0.58);
     g2.fillStyle = '#8fd0ff'; g2.font = 'bold 44px Caption, sans-serif';
     g2.fillText('TRAINING EXHIBIT · 30:1', W / 2, H * 0.84);
+    // mechanism flow line: air → diaphragm → valve
+    g2.strokeStyle = '#5fa8dd'; g2.lineWidth = 5;
+    g2.beginPath(); g2.moveTo(W * 0.2, H * 0.94); g2.lineTo(W * 0.8, H * 0.94); g2.stroke();
+    for (const fx of [0.2, 0.5, 0.8]) {
+      g2.fillStyle = '#8fd0ff';
+      g2.beginPath(); g2.arc(W * fx, H * 0.94, 9, 0, Math.PI * 2); g2.fill();
+    }
   }, {emissive: 0.35});
-  plaque.position.set(13.5, 1.6, 9.55);
-  plaque.rotation.x = -0.55;
-  g.add(plaque);
+  plaqueG.add(plaque);
+  const rivetM = mat(0x8f959e, 0.3, 0.85);
+  for (const [rx, ry] of [[-1.08, 0.46], [1.08, 0.46], [-1.08, -0.46], [1.08, -0.46]]) {
+    const rivet = cyl(0.035, 0.035, 0.04, rivetM, 8);
+    rivet.rotation.x = Math.PI / 2;
+    rivet.position.set(rx, ry, 0.035);
+    plaqueG.add(rivet);
+  }
+  plaqueG.position.set(13.5, 1.6, 9.55);
+  plaqueG.rotation.x = -0.55;
+  g.add(plaqueG);
   g.add(at(box(0.12, 1.0, 0.12, mat(0x3a4148, 0.7)), 12.6, 1.1, 9.5));
   g.add(at(box(0.12, 1.0, 0.12, mat(0x3a4148, 0.7)), 14.4, 1.1, 9.5));
   // stanchions + rope along the south edge
@@ -334,7 +529,13 @@ function buildPlinth(scene, items) {
   g.add(at(box(1.6, 2.6, 2.2, mat(0x2f6db3, 0.55, 0.3)), 27.4, 1.3, 6));
   g.add(at(box(1.7, 0.16, 2.3, mat(0x224a7c, 0.6)), 27.4, 2.66, 6));
   g.add(at(box(1.2, 0.7, 0.08, mat(0x14161a, 0.8)), 27.4, 1.8, 7.12));
-  g.add(at(box(1.0, 0.4, 0.03, emissive(0x74ff9e, 0.9)), 27.4, 1.8, 7.17));
+  const meter = new T.Mesh(new T.PlaneGeometry(1.0, 0.4), fresh({
+    map: meterTex(), emissive: 0xffffff, emissiveMap: meterTex(),
+    emissiveIntensity: 0.95, toneMapped: false,
+  }));
+  meter.position.set(27.4, 1.8, 7.17);
+  g.add(meter);
+  g.add(at(ball(0.045, emissive(0xff5c5c, 1.6)), 27.9, 2.2, 7.15));
   g.add(at(box(1.62, 0.1, 2.22, emissive(0x4fa8ff, 0.8)), 27.4, 2.78, 6));
   scene.add(g);
   return g;
@@ -410,6 +611,17 @@ export function buildExhibit(scene) {
     }
     if (items.senseTube) {
       items.senseTube.material.emissiveIntensity = state.airDraw ? 0.35 : 0.1;
+    }
+    // chevrons race down the passage while the air is drawn (hole → handle)
+    if (items.airChevrons && items.senseCurve) {
+      for (let i = 0; i < items.airChevrons.length; i++) {
+        const chev = items.airChevrons[i];
+        if (!state.airDraw) { chev.visible = false; continue; }
+        chev.visible = true;
+        const u = (t * 1.3 + i / items.airChevrons.length) % 1;
+        chev.position.copy(items.senseCurve.getPointAt(u));
+        chev.quaternion.setFromUnitVectors(CHEV_UP, items.senseCurve.getTangentAt(u));
+      }
     }
     // hero halo on the sensing hole: pulses, flares on the click
     if (items.halo) {

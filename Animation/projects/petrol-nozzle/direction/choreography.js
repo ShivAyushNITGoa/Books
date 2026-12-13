@@ -12,47 +12,131 @@ export {DURATION, FPS, FRAMES, CHAPTERS, T};
  * next subject before the eye arrives.
  *
  * Keys: [t, eyeX,eyeY,eyeZ, aimX,aimY,aimZ]
+ *
+ * Direction notes (pass 2 — arcs, staging, punctuation):
+ *  - the establish is a drifting arc crane, not a straight push;
+ *  - the transfer to the exhibit is a STAGED lens whip (7.4 → 7.65 → 7.9)
+ *    that passes the wet-floor sign low, then rises over the forecourt;
+ *  - the reveal floats an S (west → east → settle) instead of dolly-straight;
+ *  - 'what happens' pulls back to open the venturi chapter;
+ *  - the riser sways and cranes down with the fuel level;
+ *  - the mechanism walk has five micro-keys; the CLICK punches in 0.25 s and
+ *    settles back (plus a 4 cm deterministic camera pop in stateAt);
+ *  - the return home cranes through an intermediate key with a staged aim.
  */
 export const KEYS = [
+  // — establish: high wide, drifting arc down toward the forecourt —
   [0.0,   10.5, 4.6, 14.5,  -6.5, 2.4, -7.5],
-  [2.0,    8.0, 3.8, 11.0,  -4.5, 2.0, -7.0],
-  [3.6,    4.0, 3.1, 11.0,  -2.0, 1.5, -6.5],
-  [5.6,    3.6, 2.5,  4.4,   0.4, 1.15, -5.9],
+  [1.4,    9.2, 4.15,13.2,  -5.6, 2.15,-7.2],
+  [2.8,    7.2, 3.6, 12.0,  -4.2, 1.9, -6.9],
+  [4.2,    3.9, 3.1, 10.9,  -2.6, 1.6, -6.6],
+  [5.6,    3.6, 2.5,  4.4,   0.4, 1.15,-5.9],
+  [6.6,    3.0, 2.2,  2.8,  -0.6, 1.05,-5.5],
   [7.4,    2.4, 2.0,  1.6,  -1.3, 1.0, -5.1],
-  [8.0,    4.8, 6.4,  6.5,  12.0, 6.0,  6.0],
-  [9.2,    8.0, 6.3, 16.0,  10.0, 5.9,  6.0],
-  [10.8,   8.8, 6.6, 13.5,   9.0, 5.85, 6.0],
-  [13.4,   8.6, 6.4, 11.5,   9.6, 5.9,  6.0],
-  [15.6,   9.0, 6.1,  9.4,   7.6, 5.75, 6.0],
-  [17.6,   8.2, 6.35, 8.7,   7.2, 5.55, 6.05],
-  [21.0,   8.6, 6.2,  8.8,   7.9, 5.7,  6.0],
-  [24.6,   8.9, 6.15, 8.6,   8.6, 5.8,  6.0],
-  [26.6,   9.8, 6.5,  8.5,  10.6, 5.95, 6.0],
-  [28.5,  11.6, 6.6,  8.3,  12.6, 6.05, 6.0],
-  [31.4,  13.2, 6.5,  8.15, 13.75, 6.1, 6.0],
-  [33.4,  13.5, 6.35, 7.9,  13.8, 6.08, 6.0],
-  [36.4,  12.2, 6.45, 8.1,  11.4, 5.95, 6.0],
-  [39.0,  10.6, 6.35, 8.4,   9.2, 5.8,  6.0],
-  [41.5,   9.4, 6.3,  8.7,   7.9, 5.7,  6.0],
-  [44.6,   8.6, 6.5,  9.4,   7.3, 5.8,  6.0],
-  [46.8,   7.5, 6.5,  9.5,   7.0, 5.85, 6.0],
-  [50.4,   7.3, 6.3,  9.1,   7.05, 5.7, 6.0],
-  [53.8,   8.6, 6.6,  9.0,  11.0, 6.0,  6.0],
-  [55.8,  14.5, 6.9,  8.6,  16.8, 6.35, 6.0],
-  [57.8,  17.7, 6.95, 8.3,  18.4, 6.5,  6.0],
-  [60.0,  18.9, 6.9,  8.25, 19.6, 6.5,  6.0],
-  [62.4,  20.2, 6.85, 8.0,  21.0, 6.6,  6.0],
-  [64.1,  20.7, 6.8,  7.8,  21.35, 6.62, 6.0],
-  [65.4,  20.9, 6.9,  8.2,  21.4, 6.65, 6.0],
-  [67.4,  15.5, 8.0, 17.0,  15.3, 6.15, 6.0],
-  [70.4,  12.0, 7.2, 15.0,  11.5, 5.9,  6.0],
-  [73.4,   8.8, 6.5, 10.8,   7.35, 5.6, 6.05],
-  [76.4,   7.0, 6.0, 10.0,   4.0, 4.5,  3.0],
-  [78.6,   1.5, 4.2, 10.5,  -3.5, 1.7, -6.4],
-  [81.0,  -0.3, 3.3,  7.6,  -3.8, 1.6, -6.3],
-  [83.6,  -1.6, 2.7,  4.8,  -1.7, 1.1, -5.2],
-  [86.7,  -0.8, 3.1,  6.4,  -3.0, 1.5, -6.0],
+  // — transfer: staged lens whip, low past the A-frame, rise over the court —
+  [7.65,   3.3, 2.7,  3.0,   3.5, 3.2,  0.8],
+  [7.9,    3.9, 5.5,  5.0,  10.0, 5.4,  4.6],
+  [8.35,   6.0, 6.3,  8.8,  11.5, 5.9,  6.0],
+  // — reveal: floating S-approach from the south-west —
+  [9.2,    7.4, 6.4, 16.5,  10.0, 5.9,  6.0],
+  [10.1,   9.7, 6.65,14.8,   9.4, 5.87,6.0],
+  [10.8,   8.9, 6.55,13.2,   9.0, 5.85,6.0],
+  [12.2,   8.5, 6.45,12.2,   9.3, 5.88,6.0],
+  [13.4,   8.7, 6.4, 11.5,   9.6, 5.9, 6.0],
+  [14.6,   8.9, 6.25,10.3,   8.6, 5.82,6.0],
+  // — outlet / hole beats: micro-drifts on the tip —
+  [15.6,   9.0, 6.1,  9.4,   7.6, 5.75,6.0],
+  [17.6,   8.2, 6.35, 8.7,   7.2, 5.55,6.05],
+  [19.4,   8.4, 6.3,  8.75,  7.5, 5.6, 6.0],
+  [21.0,   8.6, 6.2,  8.8,   7.9, 5.7, 6.0],
+  [22.8,   8.75,6.15, 8.7,   8.3, 5.75,6.0],
+  [24.6,   8.9, 6.15, 8.6,   8.6, 5.8, 6.0],
+  // — pull back to open the mechanism chapter —
+  [26.6,  10.6, 6.6, 10.6,  10.6, 5.95,6.0],
+  // — venturi: track east, dip to throat level on 'low-pressure' —
+  [28.5,  11.6, 6.6,  8.3,  12.6, 6.05,6.0],
+  [30.0,  12.6, 6.55, 8.2,  13.3, 6.08,6.0],
+  [31.4,  13.2, 6.5,  8.15, 13.75,6.1, 6.0],
+  [32.7,  13.5, 6.3,  7.85, 13.8, 6.05,6.0],
+  [34.2,  13.6, 6.4,  7.95, 13.8, 6.1, 6.0],
+  // — reverse: track back west along the spout —
+  [36.4,  12.2, 6.45, 8.1,  11.4, 5.95,6.0],
+  [39.0,  10.6, 6.35, 8.4,   9.2, 5.8, 6.0],
+  [41.5,   9.4, 6.3,  8.7,   7.9, 5.7, 6.0],
+  [43.2,   8.9, 6.4,  9.0,   7.5, 5.72,6.0],
+  [44.6,   8.6, 6.5,  9.4,   7.3, 5.8, 6.0],
+  // — riser: sway and crane down with the fuel level —
+  [46.8,   7.5, 6.5,  9.5,   7.0, 5.85,6.0],
+  [48.6,   7.9, 6.4,  9.2,   7.05,5.8, 6.0],
+  [50.4,   7.3, 6.25, 9.0,   7.05,5.7, 6.0],
+  [52.2,   7.6, 6.3,  9.0,   8.4, 5.8, 6.0],
+  // — mechanism walk: five micro-keys to the valve —
+  [53.8,   8.6, 6.6,  9.0,  11.0, 6.0, 6.0],
+  [55.8,  14.5, 6.9,  8.6,  16.8, 6.35,6.0],
+  [57.8,  17.7, 6.95, 8.3,  18.4, 6.5, 6.0],
+  [59.0,  18.3, 6.95, 8.28, 19.0, 6.52,6.0],
+  [60.0,  18.9, 6.9,  8.25, 19.6, 6.5, 6.0],
+  [61.2,  19.6, 6.87, 8.15, 20.4, 6.55,6.0],
+  [62.4,  20.2, 6.85, 8.0,  21.0, 6.6, 6.0],
+  [63.6,  20.55,6.82, 7.9,  21.3, 6.61,6.0],
+  // — the CLICK: punch in, hold, settle back —
+  [64.1,  20.7, 6.8,  7.8,  21.35,6.62,6.0],
+  [64.35, 20.9, 6.78, 7.7,  21.4, 6.63,6.0],
+  [64.9,  20.8, 6.84, 7.9,  21.4, 6.64,6.0],
+  [65.4,  20.9, 6.9,  8.2,  21.4, 6.65,6.0],
+  // — crane out to the transparent demo —
+  [66.5,  18.6, 7.7, 12.6,  17.5, 6.3, 6.0],
+  [67.4,  15.5, 8.0, 17.0,  15.3, 6.15,6.0],
+  [68.9,  13.6, 7.6, 16.0,  13.3, 6.0, 6.0],
+  [70.4,  12.0, 7.2, 15.0,  11.5, 5.9, 6.0],
+  // — answer sweep back to the tip —
+  [73.4,   8.8, 6.5, 10.8,   7.35,5.6, 6.05],
+  [75.0,   7.9, 6.25,10.3,   6.0, 5.2, 4.6],
+  [76.4,   7.0, 6.0, 10.0,   4.0, 4.5, 3.0],
+  // — return home: crane through the court with a staged aim —
+  [77.5,   4.2, 5.1, 10.8,   0.6, 3.1,-1.4],
+  [78.6,   1.5, 4.2, 10.5,  -3.5, 1.7,-6.4],
+  [81.0,  -0.3, 3.3,  7.6,  -3.8, 1.6,-6.3],
+  [82.4,  -1.0, 3.0,  6.2,  -3.4, 1.4,-5.9],
+  [83.6,  -1.6, 2.7,  4.8,  -1.7, 1.1,-5.2],
+  [85.2,  -1.3, 2.85, 5.5,  -1.9, 1.15,-5.3],
+  [86.7,  -0.8, 3.1,  6.4,  -3.0, 1.5,-6.0],
 ];
+
+/**
+ * Compositional bias: metres of aim offset along the camera's right/up axes
+ * at the focus distance, so subjects sit on the thirds instead of dead centre.
+ * bx > 0 pushes the subject LEFT in frame, by > 0 pushes it DOWN.
+ */
+export const BIAS = [
+  [0.0,   1.30,  0.25],   // station on the left third, horizon low
+  [4.98,  1.00,  0.15],
+  [7.63,  0.30, -0.10],   // hand the hero the centre as we swing to it
+  [15.89, 0.55, -0.28],   // hole upper-left third, leader line has room right
+  [25.26, 0.35, -0.10],
+  [36.67, -0.35, -0.15],  // air beat: subject right, flow has space left
+  [45.19, 0.50, -0.20],   // neck high-left, fuel level crosses the lower frame
+  [54.12, 0.30,  0.0],
+  [63.85, 0.05,  0.0],    // the click gets the centre
+  [66.73, 0.60,  0.10],
+  [71.69, 0.45, -0.20],
+  [76.93, 1.10,  0.20],   // closing station on the left third again
+  [83.14, 0.70,  0.10],
+  [86.7,  0.70,  0.10],
+];
+
+function biasAt(t) {
+  if (t <= BIAS[0][0]) return [BIAS[0][1], BIAS[0][2]];
+  for (let i = 1; i < BIAS.length; i++) {
+    if (t < BIAS[i][0]) {
+      const [t0, x0, y0] = BIAS[i - 1], [t1, x1, y1] = BIAS[i];
+      const u = (t - t0) / (t1 - t0);
+      return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u];
+    }
+  }
+  const last = BIAS[BIAS.length - 1];
+  return [last[1], last[2]];
+}
 
 /**
  * Settled windows: the focus-protection dolly only runs inside these.
@@ -60,7 +144,7 @@ export const KEYS = [
  * so the protected extent never changes while the dolly is engaged.
  */
 const WINDOWS = [
-  [8.3, 13.3], [16.3, 20.7], [21.6, 25.6], [30.2, 35.0], [38.4, 44.4],
+  [9.6, 13.3], [16.3, 20.7], [21.6, 25.6], [30.2, 35.0], [38.4, 44.4],
   [45.8, 52.8], [56.8, 61.1], [62.8, 66.2], [67.8, 70.2], [71.9, 75.8],
   [78.8, 80.4], [81.4, 82.9], [84.2, 86.7],
 ];
@@ -72,9 +156,17 @@ export function stateAt(time) {
   const beat = beatAt(t);
   const eye = sample(KEYS, t, 1);
   const aim = sample(KEYS, t, 4);
+  // deterministic click pop: 4 cm, decays in 0.45 s (pure function of t)
+  const clickDt = t - T.click;
+  if (clickDt >= 0 && clickDt < 0.45) {
+    const decay = Math.exp(-clickDt * 9);
+    eye[1] += 0.05 * decay * Math.sin(clickDt * 64);
+    eye[2] += 0.04 * decay * Math.sin(clickDt * 51 + 1.7);
+  }
   const focusWeight = Math.max(...WINDOWS.map(([a, b]) => ramp(a, a + 0.55, t) * (1 - ramp(b - 0.55, b, t))));
   return {
     t, chapter, eye, aim,
+    bias: biasAt(t),
     focus: aim,                       // protected subject sits on the authored aim
     focusKind: beat.kind,
     beat: beat.id,
