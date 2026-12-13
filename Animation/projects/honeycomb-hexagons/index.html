@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Are Honeycombs Made of Perfect Hexagons? — Mr. Syn</title>
+  <style>
+    :root { --bg:#050814; --gold:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; display:flex; align-items:center; justify-content:center; }
+    #stage { position:relative; height:100vh; max-height:100vh; aspect-ratio:9 / 16; max-width:100vw; background:#0f172a; overflow:hidden; box-shadow:0 0 60px rgba(0,0,0,0.85); }
+    canvas { width:100%; height:100%; display:block; }
+
+    #captions {
+      position:absolute; left:50%; bottom:74px; transform:translateX(-50%); z-index:12;
+      width:88%; text-align:center; pointer-events:none;
+      font-size:clamp(14px, 2.2vh, 22px); font-weight:800; line-height:1.3;
+      color:#fff; text-shadow:0 2px 12px rgba(0,0,0,0.95), 0 0 3px #000;
+      background:rgba(2,6,23,0.68); backdrop-filter:blur(6px);
+      padding:10px 16px; border-radius:14px; border:1px solid rgba(251,191,36,0.35);
+    }
+
+    #controls {
+      position:absolute; left:0; right:0; bottom:0; z-index:20;
+      display:flex; align-items:center; gap:8px; padding:10px 12px;
+      background:linear-gradient(0deg, rgba(2,6,23,0.94), rgba(2,6,23,0.35), transparent);
+    }
+    .btn {
+      background:rgba(15,23,42,0.85); color:var(--text); border:1px solid rgba(255,255,255,0.16);
+      border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer;
+    }
+    .btn.primary { background:var(--gold); color:#0b1120; border-color:var(--gold); }
+    .btn:hover { filter:brightness(1.12); }
+    #scrub { flex:1; accent-color:var(--gold); cursor:pointer; }
+    .time { font-size:11px; color:var(--muted); min-width:62px; text-align:right; font-variant-numeric:tabular-nums; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="canvas" width="1080" height="1920"></canvas>
+    <div id="captions">Have you ever noticed that bees build their honeycombs using perfect little hexagons?</div>
+    <div id="controls">
+      <button class="btn" id="prevBtn" title="Previous">⏮</button>
+      <button class="btn primary" id="playBtn">▶ Play</button>
+      <button class="btn" id="nextBtn" title="Next">⏭</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" />
+      <span class="time" id="timeLbl">0:00 / 0:00</span>
+      <button class="btn" id="sfxBtn" title="Toggle SFX">🔊</button>
+      <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { HoneycombSFX } from './sfx.js';
+    import { renderHoneycombFrame } from './scenes.js';
+
+    const PARTS = [
+      {
+        audio: './audio/part-01.mp3',
+        cues: [
+          [0.00, 'Have you ever noticed that bees build their honeycombs using perfect little hexagons?'],
+          [0.45, 'Seriously… who taught these bees geometry?!'],
+          [0.72, 'Did they go to architecture school? 🎓🐝']
+        ]
+      },
+      {
+        audio: './audio/part-02.mp3',
+        cues: [
+          [0.00, "Here's the crazy part: hexagons aren't just for looking pretty."],
+          [0.42, "They're actually one of the smartest shapes in nature!"],
+          [0.74, "And bees don't even need calculators. 🧮❌"]
+        ]
+      },
+      {
+        audio: './audio/part-03.mp3',
+        cues: [
+          [0.00, 'Why hexagons? They fit together without leaving gaps, like a giant natural puzzle.'],
+          [0.36, 'Plenty of storage space while using surprisingly little wax!'],
+          [0.68, 'Making wax takes energy — bees build the biggest pantry without wasting materials! 🍯']
+        ]
+      },
+      {
+        audio: './audio/part-04.mp3',
+        cues: [
+          [0.00, "But wait… bees don't sit around drawing hexagons with tiny rulers."],
+          [0.38, 'They build warm, soft rounded wax cells…'],
+          [0.68, 'And physics pulls the walls into hexagons — nature does the engineering! ✨']
+        ]
+      },
+      {
+        audio: './audio/part-05.mp3',
+        cues: [
+          [0.00, "Next time you see a honeycomb, it's not just tiny rooms filled with honey."],
+          [0.45, "It's an incredibly efficient structure built with wings, teamwork…"],
+          [0.74, '…and absolutely NO student loan debt! 🎓🐝']
+        ]
+      },
+      {
+        audio: './audio/part-06.mp3',
+        cues: [
+          [0.00, 'Nature really knows how to build smart.'],
+          [0.36, 'Follow for more amazing mysteries hiding in everyday life.'],
+          [0.70, 'Stay curious with… Mr. Syn! ✨']
+        ]
+      }
+    ];
+
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const captionsEl = document.getElementById('captions');
+    const playBtn = document.getElementById('playBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const scrub = document.getElementById('scrub');
+    const timeLbl = document.getElementById('timeLbl');
+    const sfxBtn = document.getElementById('sfxBtn');
+    const fsBtn = document.getElementById('fsBtn');
+
+    const sfx = new HoneycombSFX();
+    const audio = new Audio();
+    let idx = 0;
+    let playing = false;
+    let clock = 0;
+    let lastTs = performance.now();
+
+    const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00';
+
+    function loadPart(i, autoplay) {
+      idx = Math.max(0, Math.min(PARTS.length - 1, i));
+      sfx.resetPart();
+      audio.src = PARTS[idx].audio;
+      audio.currentTime = 0;
+      captionsEl.textContent = PARTS[idx].cues[0][1];
+      if (autoplay) {
+        playing = true;
+        playBtn.textContent = '⏸ Pause';
+        audio.play().catch(() => {});
+      }
+    }
+
+    audio.addEventListener('ended', () => {
+      if (idx < PARTS.length - 1) {
+        loadPart(idx + 1, true);
+      } else {
+        playing = false;
+        sfx.setBuzz(false);
+        playBtn.textContent = '▶ Replay';
+      }
+    });
+
+    playBtn.onclick = () => {
+      if (!playing) {
+        if (idx === PARTS.length - 1 && audio.ended) {
+          loadPart(0, true);
+          return;
+        }
+        playing = true;
+        playBtn.textContent = '⏸ Pause';
+        audio.play().catch(() => {});
+      } else {
+        playing = false;
+        sfx.setBuzz(false);
+        playBtn.textContent = '▶ Play';
+        audio.pause();
+      }
+    };
+
+    prevBtn.onclick = () => loadPart(idx - 1, playing);
+    nextBtn.onclick = () => loadPart(idx + 1, playing);
+    scrub.oninput = () => {
+      if (isFinite(audio.duration)) audio.currentTime = (scrub.value / 1000) * audio.duration;
+    };
+    sfxBtn.onclick = () => {
+      sfx.enabled = !sfx.enabled;
+      if (!sfx.enabled) sfx.setBuzz(false);
+      sfxBtn.textContent = sfx.enabled ? '🔊' : '🔇';
+    };
+    fsBtn.onclick = () => {
+      if (!document.fullscreenElement) document.getElementById('stage').requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
+      if (e.code === 'ArrowRight') nextBtn.click();
+      if (e.code === 'ArrowLeft') prevBtn.click();
+    });
+
+    function tick(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      clock += dt;
+
+      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 10;
+      const cur = audio.currentTime || 0;
+      const prog = Math.max(0, Math.min(1, cur / dur));
+
+      if (playing) {
+        scrub.value = Math.round(prog * 1000);
+        timeLbl.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+        const cues = PARTS[idx].cues;
+        let activeCue = cues[0][1];
+        for (const [t, txt] of cues) {
+          if (prog >= t) activeCue = txt;
+        }
+        captionsEl.textContent = activeCue;
+      }
+
+      renderHoneycombFrame(ctx, idx, playing ? prog : 0.35, clock, playing ? sfx : { once(){}, setBuzz(){} });
+      requestAnimationFrame(tick);
+    }
+
+    loadPart(0, false);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
