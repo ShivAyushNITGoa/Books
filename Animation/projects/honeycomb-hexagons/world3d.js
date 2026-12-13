@@ -5,6 +5,7 @@
 // hives & fences, plus 6 seamlessly connected 3D hive zones and C1-smooth camera.
 
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+import { cameraAt } from './direction.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -483,17 +484,6 @@ export function createVastHoneycombWorld(canvas) {
   z6.add(synOuter, synInner, synRing);
   scene.add(z6);
 
-  const ZONES = [
-    { pos: [0, 0.4, 11.2], look: [0, 0.0, 0] },
-    { pos: [0, 0.2, -22.5], look: [0, 0.0, -34] },
-    { pos: [0, 0.6, -56.2], look: [0, 0.8, -68] },
-    { pos: [0, 0.0, -92.5], look: [0, 0.0, -104] },
-    { pos: [0, -0.4, -129.0], look: [0, -0.4, -142] },
-    { pos: [0, 0.2, -170.0], look: [0, 0.2, -182] },
-  ];
-
-  const curPos = new THREE.Vector3(...ZONES[0].pos);
-  const curLook = new THREE.Vector3(...ZONES[0].look);
   const dayFog = new THREE.Color(0xd8e8f8);
   const hiveFog = new THREE.Color(0x231409);
 
@@ -511,22 +501,14 @@ export function createVastHoneycombWorld(canvas) {
       camera.updateProjectionMatrix();
     },
     update(partIdx, prog, time, dt) {
-      const target = ZONES[partIdx] || ZONES[0];
-      const driftX = Math.sin(time * 0.65) * 0.75;
-      const driftY = Math.cos(time * 0.5) * 0.35;
-      const zoomZ = partIdx === 3 ? -prog * 2.2 : (partIdx === 4 ? prog * 2.6 : 0);
-
-      const goalPos = new THREE.Vector3(target.pos[0] + driftX, target.pos[1] + driftY, target.pos[2] + zoomZ);
-      const goalLook = new THREE.Vector3(target.look[0], target.look[1], target.look[2]);
-      const alpha = 1 - Math.exp(-dt * 3.8);
-      curPos.lerp(goalPos, alpha);
-      curLook.lerp(goalLook, alpha);
-      camera.position.copy(curPos);
-      camera.lookAt(curLook);
-      skyDome.position.copy(curPos);
+      // Carrington-Event-style authored Hermite camera direction (24 narration-synced world-space shots, zero sine wobble)
+      const cam = cameraAt(partIdx, prog);
+      camera.position.set(cam.position[0], cam.position[1], cam.position[2]);
+      camera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
+      skyDome.position.copy(camera.position);
 
       // Smoothly transition atmosphere from sunlit meadow (Zone 1) into warm golden hive (Zones 2-6)
-      const indoorFactor = clamp((-curPos.z - 6) / 26);
+      const indoorFactor = clamp((-camera.position.z - 6) / 26);
       scene.fog.color.copy(dayFog).lerp(hiveFog, indoorFactor);
       scene.fog.density = 0.0085 + indoorFactor * 0.006;
 
