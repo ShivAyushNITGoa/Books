@@ -13,3 +13,7 @@ export { createMilkyWayGalaxy } from './galaxy-spiral.js';
 export { createHydrogenHeliumAtoms } from './atom-clusters.js';
 export { createEukaryoteCell3D } from './eukaryote-cell.js';
 export { createHydrothermalVent3D } from './hydrothermal-vent.js';
+export { createGreatPyramid3D } from './pyramid.js';
+export { createCaravelShip3D } from './caravel.js';
+export { createApolloLander3D } from './apollo-lander.js';
+export { createDnaHelix3D } from './dna-helix.js';
