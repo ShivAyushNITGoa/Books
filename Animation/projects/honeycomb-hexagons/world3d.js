@@ -4,6 +4,7 @@ import { stateAt } from './direction/choreography.js';
 import { createSkyDome, buildTerrain } from './world/terrain.js';
 import { buildFlora } from './world/flora.js';
 import { buildApiaryVillage } from './world/apiary.js';
+import { buildCampusProps } from './world/campus-props.js';
 import { animateBeeWings } from './world/bee.js';
 import { buildHoneycombWorld } from './world/honeycomb.js';
 import { createGoldenHourEnvMap } from './world/materials.js';
@@ -41,6 +42,7 @@ export function createVastHoneycombWorld(canvas) {
   buildTerrain(scene);
   buildFlora(scene);
   buildApiaryVillage(scene);
+  const props = buildCampusProps(scene);
   const refs = buildHoneycombWorld(scene);
 
   const dayFog = new THREE.Color(0xcce4f7);
@@ -70,6 +72,7 @@ export function createVastHoneycombWorld(canvas) {
       scene.fog.density = 0.0038;
 
       refs.pollen.rotation.z = Math.sin(time * 0.15) * 0.04;
+      props.clouds.position.x = Math.sin(time * 0.04) * 8.0;
 
       refs.swarm.forEach(wb => {
         const o = wb.userData.orbit;
