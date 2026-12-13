@@ -610,8 +610,8 @@ export function buildExhibit(scene) {
   hose.castShadow = true;
   group.add(hose);
 
-  // exhibit lighting: warm key from the south, cool rim, interior fill
-  const key = new T.PointLight(0xffe0b0, 90, 30, 1.7);
+  // exhibit lighting: the day sun keys the shell; this warm point only sculpts
+  const key = new T.PointLight(0xffe0b0, 55, 30, 1.7);
   key.position.set(13, 10.5, 13);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);

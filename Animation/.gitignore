@@ -1,6 +1,9 @@
 node_modules
 output
 projects/*/media
+# regenerable sound-design artifacts (projects/petrol-nozzle/tools/build_sfx.py)
+projects/petrol-nozzle/delivery/mix.wav
+projects/petrol-nozzle/delivery/mix.flac
 locked/source/renders
 __pycache__
 *.pyc

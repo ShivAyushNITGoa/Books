@@ -25,13 +25,17 @@ export {DURATION, FPS, FRAMES, CHAPTERS, T};
  *  - the return home cranes through an intermediate key with a staged aim.
  */
 export const KEYS = [
-  // — establish: high wide, drifting arc down toward the forecourt —
+  // — establish: high wide, accelerating dive, then a LOW SKIM across the
+  //   forecourt (bay lines + pigeons whip past for parallax), acquiring the
+  //   car's rear and settling into the filler closeup —
   [0.0,   10.5, 4.6, 14.5,  -6.5, 2.4, -7.5],
-  [1.4,    9.2, 4.15,13.2,  -5.6, 2.15,-7.2],
-  [2.8,    7.2, 3.6, 12.0,  -4.2, 1.9, -6.9],
-  [4.2,    3.9, 3.1, 10.9,  -2.6, 1.6, -6.6],
-  [5.6,    3.6, 2.5,  4.4,  -0.4, 1.1, -5.4],
-  [6.6,    3.0, 2.2,  2.8,  -1.0, 1.0, -5.1],
+  [1.3,    7.0, 2.6, 10.4,  -3.5, 1.7, -6.5],
+  [2.5,    3.4, 1.4,  9.4,  -0.8, 1.2, -4.8],
+  [3.6,    3.0, 1.9,  6.4,  -1.0, 1.2, -5.0],
+  [4.6,    2.6, 2.2,  3.0,  -1.0, 1.1, -5.1],
+  // — filler closeup: pushed in on the flap/nozzle (3 m), holds for the beat —
+  [5.6,    1.6, 1.7, -1.6,  -0.75, 1.05, -5.25],
+  [6.6,    1.1, 1.6, -2.0,  -1.0, 1.0, -5.06],
   // held +0.55 s total so the gaussian pre-roll keeps the car (and the red X
   // stamp) in frame while NOPE! pops at 7.27, then transfers before the S-arc
   [7.95,   2.4, 2.0,  1.6,  -1.3, 1.0, -5.1],
@@ -50,9 +54,9 @@ export const KEYS = [
   [15.6,   9.0, 6.1,  9.4,   7.6, 5.75,6.0],
   [17.6,   8.2, 6.35, 8.7,   7.2, 5.55,6.05],
   [19.4,   8.4, 6.3,  8.75,  7.5, 5.6, 6.0],
-  [21.0,   8.6, 6.2,  8.8,   7.9, 5.7, 6.0],
-  [22.8,   8.75,6.15, 8.7,   8.3, 5.75,6.0],
-  [24.6,   8.9, 6.15, 8.6,   8.6, 5.8, 6.0],
+  [21.0,   8.6, 6.2,  8.8,   7.7, 5.5, 6.1],
+  [22.8,   8.75,6.15, 8.7,   7.72, 5.5, 6.1],
+  [24.6,   8.9, 6.15, 8.6,   8.0, 5.6, 6.05],
   // — pull back to open the mechanism chapter —
   [26.6,  10.6, 6.6, 10.6,  10.6, 5.95,6.0],
   // — venturi: track east, dip to throat level on 'low-pressure' —
@@ -61,12 +65,13 @@ export const KEYS = [
   [31.4,  13.2, 6.5,  8.15, 13.75,6.1, 6.0],
   [32.7,  13.5, 6.3,  7.85, 13.8, 6.05,6.0],
   [34.2,  13.6, 6.4,  7.95, 13.8, 6.1, 6.0],
-  // — reverse: track back west along the spout —
+  // — air beat: hold mid-passage so the chevron stream sweeps THROUGH the
+  //   frame (hole → handle), then ease back west for the riser —
   [36.4,  12.2, 6.45, 8.1,  11.4, 5.95,6.0],
-  [39.0,  10.6, 6.35, 8.4,   9.2, 5.8, 6.0],
-  [41.5,   9.4, 6.3,  8.7,   7.9, 5.7, 6.0],
-  [43.2,   8.9, 6.4,  9.0,   7.5, 5.72,6.0],
-  [44.6,   8.6, 6.5,  9.4,   7.3, 5.8, 6.0],
+  [39.0,  10.6, 6.35, 8.4,  11.6, 5.9, 6.0],
+  [41.5,   9.4, 6.3,  8.7,  11.6, 5.9, 6.0],
+  [43.2,   8.9, 6.4,  9.0,  11.4, 5.92,6.0],
+  [44.6,   8.6, 6.5,  9.4,  10.6, 5.95,6.0],
   // — riser: crane UP to look into the tank while the fuel climbs, then settle —
   [46.8,   7.5, 6.5,  9.5,   7.0, 5.85,6.0],
   [47.9,   7.9, 9.3, 10.6,   7.15,5.5, 6.05],
@@ -74,8 +79,9 @@ export const KEYS = [
   [50.4,   7.3, 6.25, 9.0,   7.05,5.7, 6.0],
   [52.2,   7.6, 6.3,  9.0,   8.4, 5.8, 6.0],
   // — mechanism walk: five micro-keys to the valve —
-  [53.8,   8.6, 6.6,  9.0,  11.0, 6.0, 6.0],
-  [55.8,  14.5, 6.9,  8.6,  16.8, 6.35,6.0],
+  [53.8,   8.6, 6.6,  9.0,  15.0, 6.2, 6.0],
+  [54.8,  12.6, 6.9,  8.7,  17.6, 6.4, 6.0],
+  [55.8,  14.5, 6.9,  8.6,  17.8, 6.4, 6.0],
   [57.8,  17.7, 6.95, 8.3,  18.4, 6.5, 6.0],
   [59.0,  18.3, 6.95, 8.28, 19.0, 6.52,6.0],
   [60.0,  18.9, 6.9,  8.25, 19.6, 6.5, 6.0],
@@ -113,9 +119,9 @@ export const KEYS = [
  */
 export const BIAS = [
   [0.0,   1.30,  0.25],   // station on the left third, horizon low
-  [4.98,  1.00,  0.15],
+  [4.98,  0.30,  0.08],   // sensor closeup: subject near the left third
   [7.63,  0.30, -0.10],   // hand the hero the centre as we swing to it
-  [15.89, 0.55, -0.28],   // hole upper-left third, leader line has room right
+  [15.89, 0.30, -0.22],   // hole upper-left third, leader line has room right
   [25.26, 0.35, -0.10],
   [36.67, -0.35, -0.15],  // air beat: subject right, flow has space left
   [45.19, 0.50, -0.20],   // neck high-left, fuel level crosses the lower frame

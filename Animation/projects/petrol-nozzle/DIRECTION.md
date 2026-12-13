@@ -160,9 +160,65 @@ frame (min 0.094), pops verified at 7.4 / 24.6 / 64.4 / 67.3 / 86.3
 **Debug hooks kept:** `window.__scene` / `window.__camera` in `film.js`
 (projection probes; harmless in preview).
 
+## Pass 4 — daylight, clean top, sound design, livelier opening, camera accuracy
+
+**Request (5 items):** day time · remove chapter titles from top · detailed
+sound designing · engaging opening scene · better/more accurate camera
+direction per narration.
+
+**1 · Day time** (`world/sky.js` rewritten): blue gradient dome with
+deterministic cumulus + sun glow, haze fog `#cfe0ee`, hemisphere fill, sun
+`#fff3e0` from high south (12, 56, 50) so hero south faces are front-lit and
+the canopy shadow falls z ≤ −8.5 (off the car's rear/filler). Day PMREM
+environment (blue sky / light ground). Station converts to day: windows →
+dark glass, canopy strip lights/streetlamp dimmed, downlights + kerb +
+filler pool lights removed (fixtures kept), exhibit key 90 → 55 (sun does
+the shell). QA: 29 frames, worst black 0.002, blown pixels ≤ 0.6 %.
+
+**2 · Top overlay** (`ui/overlay.js`): the chapter + view-label chip
+(`THE QUESTION · NOPE!` etc.) is gone. Title chip, captions, leaders,
+pops and progress bar remain.
+
+**3 · Sound design** (`tools/build_sfx.py` → `delivery/mix.wav`,
+`mix.flac`, `sfx-cues.json`): 28 picture-cued events + 9 beds, all
+synthesized from the studio `sfx_lib` (pigeon flutter, ring pings, flap
+knock, NOPE boing + X stamp, whip whoosh, hole ding, outlet/sweep whooshes,
+venturi pressure, air suck, crane/riser whooshes, cover thud, pressure push,
+spring/latch/valve, THE click, pump-stop thud + STOPPED beeps, demo callback,
+closing dings). Events sit at their cue level under the voice's momentary
+peak; the stem is then guaranteed ≥16 LU under the voice (measured
+**16.5 LU**, sfx −32.5 vs voice −16.0 LUFS). Mix: **−14.6 LUFS, true peak
+−1.5 dBTP, LRA 2.7** with a soft-knee ceiling. `index.html` now plays
+`delivery/mix.wav` (verified: 86.700 s, real-time playback, 0 failed
+requests). Regenerate: `.venv/bin/python3 projects/petrol-nozzle/tools/build_sfx.py`.
+
+**4 · Opening** (`choreography.js` + `station.js`): establish re-choreographed
+as an accelerating dive → **low skim** across the forecourt at y 1.4 (bay
+lines, puddle and pigeons whip past for parallax) → acquire the car's rear →
+push into the filler closeup (eye 1.1–1.6 m from the flap at ~3 m). Two
+deterministic **pigeons** added: one wanders/pecks the bay line, one bursts
+at t1.9 in a flapping arc to the canopy roof (SFX-cued at 1.95).
+
+**5 · Camera accuracy** (beat-by-beat projection audit — every narration
+subject projected at its beat time, |ndc| < 0.78):
+- filler closeup keys pushed in (5.6/6.6) + sensor bias 1.00 → 0.30 (was
+  pinning the subject to the envelope edge);
+- hole beat aims re-centred on POINTS.hole (was 0.9 m east + bias →
+  off-frame), hole bias 0.55 → 0.30 — leader now lands on-screen;
+- air beat re-aimed mid-passage (11.4–11.6) so the chevron stream sweeps
+  **through** the frame instead of flying off right; bearings stay ≤ 78°;
+- mechanism walk gains a key at 54.8 (aim 17.6) so the diaphragm push
+  (54.12) is framed (+0.46 ndc, was +1.33 off-frame); t53.8 aim → 15.0;
+- audit result: all19 probe subjects in-frame (t5.6 approach moment at
+  −0.84 accepted — subject slides in during the move).
+
+**Gates:** production **10/10** (maxAngle 1.50°, maxStep 1.48) · browser
+**PASS** 400 meshes / cutaways 2 / mechanism intact / 0 issues / 0 page
+errors · QA re-shoot 29 frames healthy (worst black 0.002, blown 0.006,
+caption band min 0.131) · audio probe OK. Render still `preview-only`.
+
 ## Pending
 
 - User approval of preview + QA sheet.
 - Render only after explicit authorization (flip render-policy.json).
-- SFX pass against picture cues (≥16 dB under voice) → `delivery/mix.flac`,
-  then final delivery.
+- Final delivery (mix already built; re-run build_sfx after any VO change).

@@ -101,20 +101,12 @@ export function drawOverlay(c, width, state, camera, narration, cc) {
   vignette.addColorStop(1, 'rgba(10,16,28,0.30)');
   c.fillStyle = vignette; c.fillRect(0, 0, 720, 1280);
 
-  // title chip
+  // title chip (chapter/view labels removed on request — nothing else up top)
   c.fillStyle = 'rgba(12,24,40,0.90)';
   c.beginPath(); c.roundRect(29, 28, 372, 44, 7); c.fill();
   c.fillStyle = '#8fd0ff'; c.fillRect(29, 28, 5, 44);
   c.fillStyle = '#f2f7ff'; c.font = '21px Caption';
   c.fillText('HOW PETROL PUMPS KNOW', 45, 58);
-  // chapter + view label
-  const chapter = narration.chapters[state.chapter - 1];
-  c.font = '16px Caption';
-  const title = `${chapter.label.toUpperCase()} · ${state.viewLabel.toUpperCase()}`;
-  c.fillStyle = 'rgba(12,24,40,0.86)';
-  c.fillRect(29, 84, Math.min(662, c.measureText(title).width + 22), 31);
-  c.fillStyle = '#dce8f5';
-  c.fillText(title, 40, 106);
 
   // science disclaimer during the mechanism chapters
   if (state.t >= 26.8 && state.t < 66.7) {

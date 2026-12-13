@@ -141,8 +141,9 @@ function forecourtSign() {
 function buildingRow(group) {
   const wallM = mat(0x23262e, 0.92);
   const wallB = mat(0x1c1f27, 0.92);
-  const winOn = emissive(0xffe9a8, 1.3);
-  const winCool = emissive(0xcfe4ff, 1.0);
+  // daytime: windows are dark reflective glass, not light sources
+  const winOn = emissive(0x1c2532, 0.4);
+  const winCool = emissive(0x18222e, 0.4);
   const specs = [
     [-19, -20, 7, 9, wallM, true],
     [-11, -21, 6, 6.5, wallB, false],
@@ -242,6 +243,31 @@ function buildCar() {
   return car;
 }
 
+/** Low-poly pigeon: body, head, beak, tail, two shoulder-pivoted wings. */
+function buildPigeon() {
+  const g = new T.Group();
+  const bodyM = mat(0x8a93a5, 0.85);
+  const wingM = mat(0x59616f, 0.85);
+  const body = new T.Mesh(new T.SphereGeometry(0.11, 10, 8), bodyM);
+  body.scale.set(1.5, 1.0, 1.0); body.position.y = 0.15;
+  body.castShadow = true;
+  g.add(body);
+  const head = new T.Mesh(new T.SphereGeometry(0.06, 8, 6), bodyM);
+  head.position.set(0.15, 0.26, 0); head.castShadow = true;
+  g.add(head);
+  const beak = new T.Mesh(new T.ConeGeometry(0.018, 0.06, 6), mat(0xe8a13a, 0.7));
+  beak.rotation.z = -Math.PI / 2; beak.position.set(0.21, 0.25, 0);
+  g.add(beak);
+  const tail = box(0.1, 0.02, 0.07, wingM, -0.19, 0.17, 0);
+  tail.rotation.z = 0.28; g.add(tail);
+  const wL = new T.Group(); wL.position.set(0.02, 0.19, 0.05);
+  wL.add(at(box(0.13, 0.015, 0.1, wingM), 0, 0, 0.05));
+  const wR = new T.Group(); wR.position.set(0.02, 0.19, -0.05);
+  wR.add(at(box(0.13, 0.015, 0.1, wingM), 0, 0, -0.05));
+  g.add(wL, wR);
+  return {g, head, wL, wR};
+}
+
 function buildPump(index) {
   const pump = new T.Group();
   const body = mat(0x2f6db3, 0.55, 0.3);
@@ -330,14 +356,9 @@ export function buildStation(scene) {
   const roofM = mat(0x2c313b, 0.9);
   group.add(at(box(14.4, 0.5, 8.4, roofM), -8, 5.2, -8));
   group.add(at(box(14.8, 0.36, 8.8, mat(0x383f4a, 0.85)), -8, 5.55, -8));
-  group.add(at(box(14.5, 0.1, 0.08, emissive(0xfff2d8, 1.5)), -8, 4.98, -3.78));
-  group.add(at(box(14.5, 0.1, 0.08, emissive(0xfff2d8, 1.5)), -8, 4.98, -12.22));
-  // real downlight pools: emissive discs alone leave the forecourt pitch black
-  for (const [lx, lz] of [[-4.5, -6], [-11.5, -10]]) {
-    const down = new T.PointLight(0xffe6c0, 85, 24, 1.7);
-    down.position.set(lx, 4.8, lz);
-    group.add(down);
-  }
+  group.add(at(box(14.5, 0.1, 0.08, emissive(0xfff2d8, 0.3)), -8, 4.98, -3.78));
+  group.add(at(box(14.5, 0.1, 0.08, emissive(0xfff2d8, 0.3)), -8, 4.98, -12.22));
+  // downlight fixtures stay (geometry), but the day sun carries the court
   // fascia price board on the canopy's south face
   const priceBoard = new T.Mesh(new T.PlaneGeometry(6.4, 1.1), fresh({
     map: priceBoardTex(), emissive: 0xffffff, emissiveMap: priceBoardTex(),
@@ -388,10 +409,7 @@ export function buildStation(scene) {
   nopeX.position.set(1.4, 1.15, -4.7);
   nopeX.visible = false;
   group.add(nopeX);
-  // warm pool at the car's filler — the closing beats live here
-  const pumpGlow = new T.PointLight(0xffe2b8, 45, 14, 1.7);
-  pumpGlow.position.set(-1.3, 2.4, -5.15);
-  group.add(pumpGlow);
+  // (daytime: the sun front-lights the filler — no warm pool needed)
 
   // car
   const car = buildCar();
@@ -406,9 +424,7 @@ export function buildStation(scene) {
   // street lamp
   group.add(at(cyl(0.07, 0.09, 5.4, mat(0x23262b, 0.7), 10), -13, 2.7, -12.5));
   group.add(at(box(0.8, 0.09, 0.12, mat(0x23262b, 0.7)), -12.6, 5.35, -12.5));
-  group.add(at(box(0.34, 0.12, 0.18, emissive(0xffe9a8, 1.6)), -12.25, 5.28, -12.5));
-  const kerb = new T.PointLight(0xffdf9e, 55, 20, 1.9);
-  kerb.position.set(-11.8, 5.0, -12.0); group.add(kerb);
+  group.add(at(box(0.34, 0.12, 0.18, emissive(0xffe9a8, 0.3)), -12.25, 5.28, -12.5));
   // slack cables from the lamp to the backdrop roofs
   const cableM = mat(0x0e0f12, 0.9);
   for (const [ex, ey, ez] of [[-15.5, 7.0, -17.5], [-7.5, 6.6, -18.0]]) {
@@ -444,11 +460,46 @@ export function buildStation(scene) {
   aFrame.rotation.y = -0.55;
   group.add(aFrame);
 
+  // pigeons: one pecks on the court through the dive, one bursts to the
+  // canopy roof as the camera skims past (all motion is a pure function of t)
+  const pw = buildPigeon();
+  pw.g.position.set(1.6, 0, 6.2);
+  group.add(pw.g);
+  const pf = buildPigeon();
+  group.add(pf.g);
+
   return {
     group,
     stats: {pumps: 2, canopy: true, car: true, litWindows: true},
     update(state) {
       const t = state.t;
+      // pecking pigeon wanders the bay line
+      pw.g.position.x = 1.6 + 0.3 * Math.sin(t * 0.5);
+      pw.g.position.z = 6.2 + 0.22 * Math.sin(t * 0.37 + 1.3);
+      pw.g.position.y = 0.012 * Math.sin(t * 9);
+      pw.g.rotation.y = 0.5 * Math.sin(t * 0.4);
+      pw.head.position.y = 0.26 - 0.07 * Math.max(0, Math.sin(t * 4.6));
+      // flying pigeon: perch → arc to the canopy roof over t1.9–3.9 → idle
+      if (t < 1.9) {
+        pf.g.position.set(0.6, 0.02, 4.6);
+        pf.g.rotation.y = -0.7;
+        pf.wL.rotation.x = 0.15; pf.wR.rotation.x = -0.15;
+        pf.head.position.x = 0.15;
+        pf.head.position.y = 0.26 - 0.06 * Math.max(0, Math.sin(t * 5.1 + 2));
+      } else if (t < 3.9) {
+        const u = (t - 1.9) / 2;
+        pf.g.position.set(0.6 - 8.6 * u, 0.05 + 5.75 * u + 1.5 * Math.sin(Math.PI * u), 4.6 - 12.6 * u);
+        pf.g.rotation.y = Math.atan2(12.6, -8.6);
+        const f = 0.5 + 0.6 * Math.sin(t * 40);
+        pf.wL.rotation.x = f; pf.wR.rotation.x = -f;
+        pf.head.position.x = 0.19; pf.head.position.y = 0.28;
+      } else {
+        pf.g.position.set(-8, 5.78, -8);
+        pf.g.rotation.y = 1.1;
+        pf.wL.rotation.x = 0.15; pf.wR.rotation.x = -0.15;
+        pf.head.position.x = 0.15;
+        pf.head.position.y = 0.26 - 0.06 * Math.max(0, Math.sin(t * 4.2 + 1));
+      }
       // signal rings only during the question, travelling west toward the pumps
       const asking = t >= 3.15 && t < 4.98;
       const u = asking ? (t - 3.15) / 1.83 : 0;

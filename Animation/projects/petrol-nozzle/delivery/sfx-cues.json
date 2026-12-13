@@ -1,0 +1,289 @@
+{
+ "dur": 86.7,
+ "voice_lufs": -16.0,
+ "sfx_lufs": -32.5,
+ "gap_lu": 16.5,
+ "mix_lufs": -14.6,
+ "true_peak_dbtp": -1.5,
+ "events": [
+  {
+   "t": 1.95,
+   "name": "paper_flutter",
+   "opts": {
+    "dur": 1.4
+   },
+   "level": -13,
+   "why": "pigeon bursts across the opening dive"
+  },
+  {
+   "t": 3.3,
+   "name": "camera_beep",
+   "opts": {
+    "n": 3
+   },
+   "level": -14,
+   "why": "signal rings ping at the car"
+  },
+  {
+   "t": 5.1,
+   "name": "knock",
+   "opts": {
+    "n": 1
+   },
+   "level": -11,
+   "why": "filler flap pops open"
+  },
+  {
+   "t": 6.1,
+   "name": "tap",
+   "opts": {
+    "n": 1
+   },
+   "level": -13,
+   "why": "cap tinkers on its tether"
+  },
+  {
+   "t": 7.27,
+   "name": "boing",
+   "opts": {},
+   "level": -12,
+   "why": "comedic reject: NOPE!"
+  },
+  {
+   "t": 7.34,
+   "name": "stamp",
+   "opts": {},
+   "level": -11,
+   "why": "red X slams onto the car"
+  },
+  {
+   "t": 7.95,
+   "name": "whoosh",
+   "opts": {
+    "dur": 0.7
+   },
+   "level": -15,
+   "why": "lens whip to the nozzle"
+  },
+  {
+   "t": 11.46,
+   "name": "ding",
+   "opts": {},
+   "level": -13,
+   "why": "the sensing hole reveal"
+  },
+  {
+   "t": 15.89,
+   "name": "whoosh_soft",
+   "opts": {},
+   "level": -19,
+   "why": "outlet pulse blooms"
+  },
+  {
+   "t": 21.5,
+   "name": "whoosh_soft",
+   "opts": {},
+   "level": -17,
+   "why": "sweep runs the passage"
+  },
+  {
+   "t": 24.49,
+   "name": "mech_click",
+   "opts": {
+    "bright": 1.1
+   },
+   "level": -7,
+   "why": "first satisfying click"
+  },
+  {
+   "t": 31.18,
+   "name": "pressure_shift",
+   "opts": {},
+   "level": -12,
+   "why": "venturi low pressure"
+  },
+  {
+   "t": 32.7,
+   "name": "whoosh",
+   "opts": {
+    "dur": 0.8
+   },
+   "level": -15,
+   "why": "dip to the throat"
+  },
+  {
+   "t": 36.8,
+   "name": "air_suck",
+   "opts": {},
+   "level": -14,
+   "why": "air drawn through the passage"
+  },
+  {
+   "t": 46.24,
+   "name": "whoosh_soft",
+   "opts": {},
+   "level": -19,
+   "why": "fuel rises in the riser"
+  },
+  {
+   "t": 47.9,
+   "name": "whoosh_soft",
+   "opts": {},
+   "level": -18,
+   "why": "crane up over the tank"
+  },
+  {
+   "t": 48.33,
+   "name": "thud",
+   "opts": {},
+   "level": -12,
+   "why": "cover word \u2014 muffled"
+  },
+  {
+   "t": 54.12,
+   "name": "pressure_shift",
+   "opts": {},
+   "level": -9,
+   "why": "the big pressure push"
+  },
+  {
+   "t": 54.55,
+   "name": "spring_set",
+   "opts": {},
+   "level": -13,
+   "why": "diaphragm moves"
+  },
+  {
+   "t": 59.84,
+   "name": "latch_snap",
+   "opts": {},
+   "level": -9,
+   "why": "latch releases the trigger"
+  },
+  {
+   "t": 62.4,
+   "name": "valve_thunk",
+   "opts": {},
+   "level": -10,
+   "why": "valve closes"
+  },
+  {
+   "t": 64.189,
+   "name": "mech_click",
+   "opts": {
+    "bright": 1.2
+   },
+   "level": -4,
+   "why": "THE click \u2014 strongest moment"
+  },
+  {
+   "t": 65.54,
+   "name": "thud",
+   "opts": {},
+   "level": -11,
+   "why": "pump stops"
+  },
+  {
+   "t": 65.72,
+   "name": "camera_beep",
+   "opts": {
+    "n": 2
+   },
+   "level": -16,
+   "why": "STOPPED display beeps"
+  },
+  {
+   "t": 70.08,
+   "name": "mech_click",
+   "opts": {},
+   "level": -9,
+   "why": "sensor callback in the demo"
+  },
+  {
+   "t": 74.0,
+   "name": "whoosh_soft",
+   "opts": {},
+   "level": -19,
+   "why": "crane out home"
+  },
+  {
+   "t": 78.5,
+   "name": "ding",
+   "opts": {},
+   "level": -13,
+   "why": "clever engineering"
+  },
+  {
+   "t": 86.0,
+   "name": "ding",
+   "opts": {},
+   "level": -16,
+   "why": "final tag on 'the opening!'"
+  }
+ ],
+ "beds": [
+  {
+   "t": 0.0,
+   "name": "station",
+   "span": 15.4,
+   "level": -20,
+   "why": "forecourt ambience"
+  },
+  {
+   "t": 15.4,
+   "name": "fuel",
+   "span": 11.6,
+   "level": -20,
+   "why": "fuel flowing"
+  },
+  {
+   "t": 27.0,
+   "name": "airflow",
+   "span": 9.7,
+   "level": -19,
+   "why": "venturi region"
+  },
+  {
+   "t": 36.7,
+   "name": "station",
+   "span": 8.5,
+   "level": -22,
+   "why": "quiet continuity under the air beat"
+  },
+  {
+   "t": 45.2,
+   "name": "fuel",
+   "span": 8.9,
+   "level": -20,
+   "why": "riser climbing"
+  },
+  {
+   "t": 54.1,
+   "name": "room",
+   "span": 7.6,
+   "level": -27,
+   "why": "interior mechanism tone"
+  },
+  {
+   "t": 61.7,
+   "name": "station",
+   "span": 5.0,
+   "level": -22,
+   "why": "valve/click continuity"
+  },
+  {
+   "t": 66.7,
+   "name": "airflow",
+   "span": 5.0,
+   "level": -19,
+   "why": "demo window"
+  },
+  {
+   "t": 71.7,
+   "name": "station",
+   "span": 15.0,
+   "level": -20,
+   "why": "return to the forecourt"
+  }
+ ]
+}
