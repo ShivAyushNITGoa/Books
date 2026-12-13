@@ -1,0 +1,1742 @@
+{
+ "title": "How Petrol Pumps Know Your Tank Is Full",
+ "voice": "Selected English narration (voice-16), reused unchanged",
+ "fps": 30,
+ "duration": 86.7,
+ "frames": 2601,
+ "voiceover": {
+  "source": "delivery/voiceover.wav",
+  "sha256": "aa2cc37dce6786e8d0c35be9887fcff8013f18b882629974da3c4cf96187009f",
+  "seconds": 86.673
+ },
+ "chapters": [
+  {
+   "index": 1,
+   "label": "The question",
+   "speechStart": 0.11,
+   "speechEnd": 7.62,
+   "text": "Ever wondered how a petrol pump knows when your tank is full? Does your car send it a signal? Does the nozzle have some secret sensor? Nope!",
+   "start": 0.0,
+   "end": 7.51,
+   "duration": 7.51
+  },
+  {
+   "index": 2,
+   "label": "The nozzle",
+   "speechStart": 7.63,
+   "speechEnd": 26.12,
+   "text": "The answer is surprisingly clever, and it involves a tiny hole you probably never noticed. Look closely at a petrol nozzle. Besides the big opening where fuel comes out, there's a much smaller sensing passage near the tip. And this little passage is the secret behind that satisfying CLICK! Here's what happens.",
+   "start": 7.51,
+   "end": 26.863,
+   "duration": 19.353
+  },
+  {
+   "index": 3,
+   "label": "The flow",
+   "speechStart": 26.983,
+   "speechEnd": 45.183,
+   "text": "While fuel flows, the nozzle uses a clever physical effect called the Venturi effect. Inside the nozzle, flowing fuel creates a low-pressure region. This helps draw air through that tiny sensing passage. As long as the passage remains open, the automatic shutoff mechanism stays engaged.",
+   "start": 26.863,
+   "end": 45.073,
+   "duration": 18.21
+  },
+  {
+   "index": 4,
+   "label": "The click",
+   "speechStart": 45.193,
+   "speechEnd": 66.359,
+   "text": "But when fuel rises high enough to cover that tiny opening, the airflow gets blocked. The pressure inside the sensing system changes dramatically. That pressure change moves a small diaphragm mechanism inside the handle. A spring-loaded mechanism releases the trigger. The internal valve snaps shut. And CLICK! Fuel stops flowing.",
+   "start": 45.073,
+   "end": 66.609,
+   "duration": 21.536
+  },
+  {
+   "index": 5,
+   "label": "The answer",
+   "speechStart": 66.729,
+   "speechEnd": 86.479,
+   "text": "No communication with your car. No electronic fuel-level sensor inside the nozzle. Just a tiny hole, airflow, pressure, and some brilliantly clever engineering. So the next time your petrol pump clicks off, remember... It isn't measuring how much fuel is in your tank. It's detecting when fuel reaches a tiny sensing opening!",
+   "start": 66.609,
+   "end": 86.7,
+   "duration": 20.091
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.11,
+   "end": 0.89,
+   "text": "Ever wondered how",
+   "words": [
+    {
+     "w": "Ever",
+     "start": 0.11,
+     "end": 0.31
+    },
+    {
+     "w": "wondered",
+     "start": 0.32,
+     "end": 0.68
+    },
+    {
+     "w": "how",
+     "start": 0.69,
+     "end": 0.88
+    }
+   ]
+  },
+  {
+   "start": 0.89,
+   "end": 1.53,
+   "text": "a petrol pump",
+   "words": [
+    {
+     "w": "a",
+     "start": 0.89,
+     "end": 0.92
+    },
+    {
+     "w": "petrol",
+     "start": 0.93,
+     "end": 1.28
+    },
+    {
+     "w": "pump",
+     "start": 1.29,
+     "end": 1.52
+    }
+   ]
+  },
+  {
+   "start": 1.53,
+   "end": 2.1,
+   "text": "knows when your",
+   "words": [
+    {
+     "w": "knows",
+     "start": 1.53,
+     "end": 1.86
+    },
+    {
+     "w": "when",
+     "start": 1.87,
+     "end": 1.98
+    },
+    {
+     "w": "your",
+     "start": 1.99,
+     "end": 2.09
+    }
+   ]
+  },
+  {
+   "start": 2.1,
+   "end": 3.15,
+   "text": "tank is full?",
+   "words": [
+    {
+     "w": "tank",
+     "start": 2.1,
+     "end": 2.35
+    },
+    {
+     "w": "is",
+     "start": 2.36,
+     "end": 2.49
+    },
+    {
+     "w": "full?",
+     "start": 2.5,
+     "end": 2.8
+    }
+   ]
+  },
+  {
+   "start": 3.15,
+   "end": 3.79,
+   "text": "Does your car",
+   "words": [
+    {
+     "w": "Does",
+     "start": 3.15,
+     "end": 3.34
+    },
+    {
+     "w": "your",
+     "start": 3.35,
+     "end": 3.48
+    },
+    {
+     "w": "car",
+     "start": 3.49,
+     "end": 3.78
+    }
+   ]
+  },
+  {
+   "start": 3.79,
+   "end": 4.18,
+   "text": "send it a",
+   "words": [
+    {
+     "w": "send",
+     "start": 3.79,
+     "end": 4.02
+    },
+    {
+     "w": "it",
+     "start": 4.03,
+     "end": 4.13
+    },
+    {
+     "w": "a",
+     "start": 4.14,
+     "end": 4.17
+    }
+   ]
+  },
+  {
+   "start": 4.18,
+   "end": 5.24,
+   "text": "signal? Does the",
+   "words": [
+    {
+     "w": "signal?",
+     "start": 4.18,
+     "end": 4.59
+    },
+    {
+     "w": "Does",
+     "start": 4.98,
+     "end": 5.15
+    },
+    {
+     "w": "the",
+     "start": 5.16,
+     "end": 5.23
+    }
+   ]
+  },
+  {
+   "start": 5.24,
+   "end": 6.02,
+   "text": "nozzle have some",
+   "words": [
+    {
+     "w": "nozzle",
+     "start": 5.24,
+     "end": 5.61
+    },
+    {
+     "w": "have",
+     "start": 5.62,
+     "end": 5.78
+    },
+    {
+     "w": "some",
+     "start": 5.79,
+     "end": 6.01
+    }
+   ]
+  },
+  {
+   "start": 6.02,
+   "end": 7.63,
+   "text": "secret sensor? Nope!",
+   "words": [
+    {
+     "w": "secret",
+     "start": 6.02,
+     "end": 6.37
+    },
+    {
+     "w": "sensor?",
+     "start": 6.38,
+     "end": 6.84
+    },
+    {
+     "w": "Nope!",
+     "start": 7.27,
+     "end": 7.62
+    }
+   ]
+  },
+  {
+   "start": 7.63,
+   "end": 8.46,
+   "text": "The answer is",
+   "words": [
+    {
+     "w": "The",
+     "start": 7.63,
+     "end": 7.99
+    },
+    {
+     "w": "answer",
+     "start": 8.0,
+     "end": 8.36
+    },
+    {
+     "w": "is",
+     "start": 8.37,
+     "end": 8.45
+    }
+   ]
+  },
+  {
+   "start": 8.46,
+   "end": 10.18,
+   "text": "surprisingly clever, and",
+   "words": [
+    {
+     "w": "surprisingly",
+     "start": 8.46,
+     "end": 9.14
+    },
+    {
+     "w": "clever,",
+     "start": 9.15,
+     "end": 9.66
+    },
+    {
+     "w": "and",
+     "start": 10.02,
+     "end": 10.17
+    }
+   ]
+  },
+  {
+   "start": 10.18,
+   "end": 10.97,
+   "text": "it involves a",
+   "words": [
+    {
+     "w": "it",
+     "start": 10.18,
+     "end": 10.31
+    },
+    {
+     "w": "involves",
+     "start": 10.32,
+     "end": 10.89
+    },
+    {
+     "w": "a",
+     "start": 10.9,
+     "end": 10.96
+    }
+   ]
+  },
+  {
+   "start": 10.97,
+   "end": 12.09,
+   "text": "tiny hole you",
+   "words": [
+    {
+     "w": "tiny",
+     "start": 10.97,
+     "end": 11.45
+    },
+    {
+     "w": "hole",
+     "start": 11.46,
+     "end": 11.92
+    },
+    {
+     "w": "you",
+     "start": 11.93,
+     "end": 12.08
+    }
+   ]
+  },
+  {
+   "start": 12.09,
+   "end": 13.78,
+   "text": "probably never noticed.",
+   "words": [
+    {
+     "w": "probably",
+     "start": 12.09,
+     "end": 12.55
+    },
+    {
+     "w": "never",
+     "start": 12.56,
+     "end": 12.81
+    },
+    {
+     "w": "noticed.",
+     "start": 12.82,
+     "end": 13.41
+    }
+   ]
+  },
+  {
+   "start": 13.78,
+   "end": 14.69,
+   "text": "Look closely at",
+   "words": [
+    {
+     "w": "Look",
+     "start": 13.78,
+     "end": 13.94
+    },
+    {
+     "w": "closely",
+     "start": 13.95,
+     "end": 14.53
+    },
+    {
+     "w": "at",
+     "start": 14.54,
+     "end": 14.68
+    }
+   ]
+  },
+  {
+   "start": 14.69,
+   "end": 15.89,
+   "text": "a petrol nozzle.",
+   "words": [
+    {
+     "w": "a",
+     "start": 14.69,
+     "end": 14.72
+    },
+    {
+     "w": "petrol",
+     "start": 14.73,
+     "end": 15.15
+    },
+    {
+     "w": "nozzle.",
+     "start": 15.16,
+     "end": 15.62
+    }
+   ]
+  },
+  {
+   "start": 15.89,
+   "end": 16.46,
+   "text": "Besides the",
+   "words": [
+    {
+     "w": "Besides",
+     "start": 15.89,
+     "end": 16.37
+    },
+    {
+     "w": "the",
+     "start": 16.38,
+     "end": 16.45
+    }
+   ]
+  },
+  {
+   "start": 16.46,
+   "end": 17.3,
+   "text": "big opening where",
+   "words": [
+    {
+     "w": "big",
+     "start": 16.46,
+     "end": 16.68
+    },
+    {
+     "w": "opening",
+     "start": 16.69,
+     "end": 17.13
+    },
+    {
+     "w": "where",
+     "start": 17.14,
+     "end": 17.29
+    }
+   ]
+  },
+  {
+   "start": 17.3,
+   "end": 18.37,
+   "text": "fuel comes out,",
+   "words": [
+    {
+     "w": "fuel",
+     "start": 17.3,
+     "end": 17.6
+    },
+    {
+     "w": "comes",
+     "start": 17.61,
+     "end": 17.89
+    },
+    {
+     "w": "out,",
+     "start": 17.9,
+     "end": 18.36
+    }
+   ]
+  },
+  {
+   "start": 18.37,
+   "end": 18.85,
+   "text": "there's a much",
+   "words": [
+    {
+     "w": "there's",
+     "start": 18.37,
+     "end": 18.54
+    },
+    {
+     "w": "a",
+     "start": 18.55,
+     "end": 18.57
+    },
+    {
+     "w": "much",
+     "start": 18.58,
+     "end": 18.84
+    }
+   ]
+  },
+  {
+   "start": 18.85,
+   "end": 20.28,
+   "text": "smaller sensing passage",
+   "words": [
+    {
+     "w": "smaller",
+     "start": 18.85,
+     "end": 19.34
+    },
+    {
+     "w": "sensing",
+     "start": 19.35,
+     "end": 19.78
+    },
+    {
+     "w": "passage",
+     "start": 19.79,
+     "end": 20.27
+    }
+   ]
+  },
+  {
+   "start": 20.28,
+   "end": 21.28,
+   "text": "near the tip.",
+   "words": [
+    {
+     "w": "near",
+     "start": 20.28,
+     "end": 20.4
+    },
+    {
+     "w": "the",
+     "start": 20.41,
+     "end": 20.5
+    },
+    {
+     "w": "tip.",
+     "start": 20.51,
+     "end": 20.89
+    }
+   ]
+  },
+  {
+   "start": 21.28,
+   "end": 21.95,
+   "text": "And this little",
+   "words": [
+    {
+     "w": "And",
+     "start": 21.28,
+     "end": 21.44
+    },
+    {
+     "w": "this",
+     "start": 21.45,
+     "end": 21.61
+    },
+    {
+     "w": "little",
+     "start": 21.62,
+     "end": 21.94
+    }
+   ]
+  },
+  {
+   "start": 21.95,
+   "end": 22.59,
+   "text": "passage is",
+   "words": [
+    {
+     "w": "passage",
+     "start": 21.95,
+     "end": 22.46
+    },
+    {
+     "w": "is",
+     "start": 22.47,
+     "end": 22.58
+    }
+   ]
+  },
+  {
+   "start": 22.59,
+   "end": 23.55,
+   "text": "the secret behind",
+   "words": [
+    {
+     "w": "the",
+     "start": 22.59,
+     "end": 22.66
+    },
+    {
+     "w": "secret",
+     "start": 22.67,
+     "end": 23.12
+    },
+    {
+     "w": "behind",
+     "start": 23.13,
+     "end": 23.54
+    }
+   ]
+  },
+  {
+   "start": 23.55,
+   "end": 25.26,
+   "text": "that satisfying CLICK!",
+   "words": [
+    {
+     "w": "that",
+     "start": 23.55,
+     "end": 23.71
+    },
+    {
+     "w": "satisfying",
+     "start": 23.72,
+     "end": 24.48
+    },
+    {
+     "w": "CLICK!",
+     "start": 24.49,
+     "end": 24.97
+    }
+   ]
+  },
+  {
+   "start": 25.26,
+   "end": 26.983,
+   "text": "Here's what happens.",
+   "words": [
+    {
+     "w": "Here's",
+     "start": 25.26,
+     "end": 25.45
+    },
+    {
+     "w": "what",
+     "start": 25.46,
+     "end": 25.58
+    },
+    {
+     "w": "happens.",
+     "start": 25.59,
+     "end": 26.12
+    }
+   ]
+  },
+  {
+   "start": 26.983,
+   "end": 27.603,
+   "text": "While fuel",
+   "words": [
+    {
+     "w": "While",
+     "start": 26.983,
+     "end": 27.273
+    },
+    {
+     "w": "fuel",
+     "start": 27.283,
+     "end": 27.593
+    }
+   ]
+  },
+  {
+   "start": 27.603,
+   "end": 28.803,
+   "text": "flows, the nozzle",
+   "words": [
+    {
+     "w": "flows,",
+     "start": 27.603,
+     "end": 28.163
+    },
+    {
+     "w": "the",
+     "start": 28.343,
+     "end": 28.433
+    },
+    {
+     "w": "nozzle",
+     "start": 28.443,
+     "end": 28.793
+    }
+   ]
+  },
+  {
+   "start": 28.803,
+   "end": 29.653,
+   "text": "uses a clever",
+   "words": [
+    {
+     "w": "uses",
+     "start": 28.803,
+     "end": 29.173
+    },
+    {
+     "w": "a",
+     "start": 29.183,
+     "end": 29.223
+    },
+    {
+     "w": "clever",
+     "start": 29.233,
+     "end": 29.643
+    }
+   ]
+  },
+  {
+   "start": 29.653,
+   "end": 31.073,
+   "text": "physical effect called",
+   "words": [
+    {
+     "w": "physical",
+     "start": 29.653,
+     "end": 30.113
+    },
+    {
+     "w": "effect",
+     "start": 30.123,
+     "end": 30.663
+    },
+    {
+     "w": "called",
+     "start": 30.673,
+     "end": 31.063
+    }
+   ]
+  },
+  {
+   "start": 31.073,
+   "end": 32.693,
+   "text": "the Venturi effect.",
+   "words": [
+    {
+     "w": "the",
+     "start": 31.073,
+     "end": 31.173
+    },
+    {
+     "w": "Venturi",
+     "start": 31.183,
+     "end": 31.813
+    },
+    {
+     "w": "effect.",
+     "start": 31.823,
+     "end": 32.283
+    }
+   ]
+  },
+  {
+   "start": 32.693,
+   "end": 33.893,
+   "text": "Inside the nozzle,",
+   "words": [
+    {
+     "w": "Inside",
+     "start": 32.693,
+     "end": 33.173
+    },
+    {
+     "w": "the",
+     "start": 33.183,
+     "end": 33.243
+    },
+    {
+     "w": "nozzle,",
+     "start": 33.253,
+     "end": 33.713
+    }
+   ]
+  },
+  {
+   "start": 33.893,
+   "end": 35.193,
+   "text": "flowing fuel creates",
+   "words": [
+    {
+     "w": "flowing",
+     "start": 33.893,
+     "end": 34.283
+    },
+    {
+     "w": "fuel",
+     "start": 34.293,
+     "end": 34.713
+    },
+    {
+     "w": "creates",
+     "start": 34.723,
+     "end": 35.183
+    }
+   ]
+  },
+  {
+   "start": 35.193,
+   "end": 36.673,
+   "text": "a low-pressure region.",
+   "words": [
+    {
+     "w": "a",
+     "start": 35.193,
+     "end": 35.243
+    },
+    {
+     "w": "low-pressure",
+     "start": 35.253,
+     "end": 35.903
+    },
+    {
+     "w": "region.",
+     "start": 35.913,
+     "end": 36.373
+    }
+   ]
+  },
+  {
+   "start": 36.673,
+   "end": 37.633,
+   "text": "This helps draw",
+   "words": [
+    {
+     "w": "This",
+     "start": 36.673,
+     "end": 36.893
+    },
+    {
+     "w": "helps",
+     "start": 36.903,
+     "end": 37.253
+    },
+    {
+     "w": "draw",
+     "start": 37.263,
+     "end": 37.623
+    }
+   ]
+  },
+  {
+   "start": 37.633,
+   "end": 38.503,
+   "text": "air through that",
+   "words": [
+    {
+     "w": "air",
+     "start": 37.633,
+     "end": 37.983
+    },
+    {
+     "w": "through",
+     "start": 37.993,
+     "end": 38.263
+    },
+    {
+     "w": "that",
+     "start": 38.273,
+     "end": 38.493
+    }
+   ]
+  },
+  {
+   "start": 38.503,
+   "end": 40.293,
+   "text": "tiny sensing passage.",
+   "words": [
+    {
+     "w": "tiny",
+     "start": 38.503,
+     "end": 38.933
+    },
+    {
+     "w": "sensing",
+     "start": 38.943,
+     "end": 39.403
+    },
+    {
+     "w": "passage.",
+     "start": 39.413,
+     "end": 39.943
+    }
+   ]
+  },
+  {
+   "start": 40.293,
+   "end": 40.743,
+   "text": "As long as",
+   "words": [
+    {
+     "w": "As",
+     "start": 40.293,
+     "end": 40.403
+    },
+    {
+     "w": "long",
+     "start": 40.413,
+     "end": 40.613
+    },
+    {
+     "w": "as",
+     "start": 40.623,
+     "end": 40.733
+    }
+   ]
+  },
+  {
+   "start": 40.743,
+   "end": 41.713,
+   "text": "the passage remains",
+   "words": [
+    {
+     "w": "the",
+     "start": 40.743,
+     "end": 40.813
+    },
+    {
+     "w": "passage",
+     "start": 40.823,
+     "end": 41.293
+    },
+    {
+     "w": "remains",
+     "start": 41.303,
+     "end": 41.703
+    }
+   ]
+  },
+  {
+   "start": 41.713,
+   "end": 43.293,
+   "text": "open, the automatic",
+   "words": [
+    {
+     "w": "open,",
+     "start": 41.713,
+     "end": 42.223
+    },
+    {
+     "w": "the",
+     "start": 42.533,
+     "end": 42.643
+    },
+    {
+     "w": "automatic",
+     "start": 42.653,
+     "end": 43.283
+    }
+   ]
+  },
+  {
+   "start": 43.293,
+   "end": 44.503,
+   "text": "shutoff mechanism stays",
+   "words": [
+    {
+     "w": "shutoff",
+     "start": 43.293,
+     "end": 43.643
+    },
+    {
+     "w": "mechanism",
+     "start": 43.653,
+     "end": 44.153
+    },
+    {
+     "w": "stays",
+     "start": 44.163,
+     "end": 44.493
+    }
+   ]
+  },
+  {
+   "start": 44.503,
+   "end": 45.963,
+   "text": "engaged. But when",
+   "words": [
+    {
+     "w": "engaged.",
+     "start": 44.503,
+     "end": 45.183
+    },
+    {
+     "w": "But",
+     "start": 45.193,
+     "end": 45.753
+    },
+    {
+     "w": "when",
+     "start": 45.763,
+     "end": 45.953
+    }
+   ]
+  },
+  {
+   "start": 45.963,
+   "end": 47.003,
+   "text": "fuel rises high",
+   "words": [
+    {
+     "w": "fuel",
+     "start": 45.963,
+     "end": 46.233
+    },
+    {
+     "w": "rises",
+     "start": 46.243,
+     "end": 46.743
+    },
+    {
+     "w": "high",
+     "start": 46.753,
+     "end": 46.993
+    }
+   ]
+  },
+  {
+   "start": 47.003,
+   "end": 47.753,
+   "text": "enough to cover",
+   "words": [
+    {
+     "w": "enough",
+     "start": 47.003,
+     "end": 47.293
+    },
+    {
+     "w": "to",
+     "start": 47.303,
+     "end": 47.403
+    },
+    {
+     "w": "cover",
+     "start": 47.413,
+     "end": 47.743
+    }
+   ]
+  },
+  {
+   "start": 47.753,
+   "end": 49.133,
+   "text": "that tiny opening,",
+   "words": [
+    {
+     "w": "that",
+     "start": 47.753,
+     "end": 47.943
+    },
+    {
+     "w": "tiny",
+     "start": 47.953,
+     "end": 48.323
+    },
+    {
+     "w": "opening,",
+     "start": 48.333,
+     "end": 48.883
+    }
+   ]
+  },
+  {
+   "start": 49.133,
+   "end": 50.003,
+   "text": "the airflow gets",
+   "words": [
+    {
+     "w": "the",
+     "start": 49.133,
+     "end": 49.263
+    },
+    {
+     "w": "airflow",
+     "start": 49.273,
+     "end": 49.753
+    },
+    {
+     "w": "gets",
+     "start": 49.763,
+     "end": 49.993
+    }
+   ]
+  },
+  {
+   "start": 50.003,
+   "end": 51.323,
+   "text": "blocked. The pressure",
+   "words": [
+    {
+     "w": "blocked.",
+     "start": 50.003,
+     "end": 50.513
+    },
+    {
+     "w": "The",
+     "start": 50.763,
+     "end": 50.863
+    },
+    {
+     "w": "pressure",
+     "start": 50.873,
+     "end": 51.313
+    }
+   ]
+  },
+  {
+   "start": 51.323,
+   "end": 52.203,
+   "text": "inside the sensing",
+   "words": [
+    {
+     "w": "inside",
+     "start": 51.323,
+     "end": 51.663
+    },
+    {
+     "w": "the",
+     "start": 51.673,
+     "end": 51.753
+    },
+    {
+     "w": "sensing",
+     "start": 51.763,
+     "end": 52.193
+    }
+   ]
+  },
+  {
+   "start": 52.203,
+   "end": 54.123,
+   "text": "system changes dramatically.",
+   "words": [
+    {
+     "w": "system",
+     "start": 52.203,
+     "end": 52.633
+    },
+    {
+     "w": "changes",
+     "start": 52.643,
+     "end": 53.143
+    },
+    {
+     "w": "dramatically.",
+     "start": 53.153,
+     "end": 53.893
+    }
+   ]
+  },
+  {
+   "start": 54.123,
+   "end": 54.713,
+   "text": "That pressure",
+   "words": [
+    {
+     "w": "That",
+     "start": 54.123,
+     "end": 54.313
+    },
+    {
+     "w": "pressure",
+     "start": 54.323,
+     "end": 54.703
+    }
+   ]
+  },
+  {
+   "start": 54.713,
+   "end": 55.593,
+   "text": "change moves a",
+   "words": [
+    {
+     "w": "change",
+     "start": 54.713,
+     "end": 55.183
+    },
+    {
+     "w": "moves",
+     "start": 55.193,
+     "end": 55.503
+    },
+    {
+     "w": "a",
+     "start": 55.513,
+     "end": 55.583
+    }
+   ]
+  },
+  {
+   "start": 55.593,
+   "end": 57.153,
+   "text": "small diaphragm mechanism",
+   "words": [
+    {
+     "w": "small",
+     "start": 55.593,
+     "end": 56.023
+    },
+    {
+     "w": "diaphragm",
+     "start": 56.033,
+     "end": 56.603
+    },
+    {
+     "w": "mechanism",
+     "start": 56.613,
+     "end": 57.143
+    }
+   ]
+  },
+  {
+   "start": 57.153,
+   "end": 58.553,
+   "text": "inside the handle.",
+   "words": [
+    {
+     "w": "inside",
+     "start": 57.153,
+     "end": 57.643
+    },
+    {
+     "w": "the",
+     "start": 57.653,
+     "end": 57.723
+    },
+    {
+     "w": "handle.",
+     "start": 57.733,
+     "end": 58.163
+    }
+   ]
+  },
+  {
+   "start": 58.553,
+   "end": 59.843,
+   "text": "A spring-loaded mechanism",
+   "words": [
+    {
+     "w": "A",
+     "start": 58.553,
+     "end": 58.593
+    },
+    {
+     "w": "spring-loaded",
+     "start": 58.603,
+     "end": 59.273
+    },
+    {
+     "w": "mechanism",
+     "start": 59.283,
+     "end": 59.833
+    }
+   ]
+  },
+  {
+   "start": 59.843,
+   "end": 61.689,
+   "text": "releases the trigger.",
+   "words": [
+    {
+     "w": "releases",
+     "start": 59.843,
+     "end": 60.373
+    },
+    {
+     "w": "the",
+     "start": 60.383,
+     "end": 60.463
+    },
+    {
+     "w": "trigger.",
+     "start": 60.473,
+     "end": 60.863
+    }
+   ]
+  },
+  {
+   "start": 61.689,
+   "end": 62.309,
+   "text": "The internal",
+   "words": [
+    {
+     "w": "The",
+     "start": 61.689,
+     "end": 61.849
+    },
+    {
+     "w": "internal",
+     "start": 61.859,
+     "end": 62.299
+    }
+   ]
+  },
+  {
+   "start": 62.309,
+   "end": 63.849,
+   "text": "valve snaps shut.",
+   "words": [
+    {
+     "w": "valve",
+     "start": 62.309,
+     "end": 62.709
+    },
+    {
+     "w": "snaps",
+     "start": 62.719,
+     "end": 63.039
+    },
+    {
+     "w": "shut.",
+     "start": 63.049,
+     "end": 63.459
+    }
+   ]
+  },
+  {
+   "start": 63.849,
+   "end": 65.159,
+   "text": "And CLICK!",
+   "words": [
+    {
+     "w": "And",
+     "start": 63.849,
+     "end": 64.179
+    },
+    {
+     "w": "CLICK!",
+     "start": 64.189,
+     "end": 64.739
+    }
+   ]
+  },
+  {
+   "start": 65.159,
+   "end": 66.729,
+   "text": "Fuel stops flowing.",
+   "words": [
+    {
+     "w": "Fuel",
+     "start": 65.159,
+     "end": 65.529
+    },
+    {
+     "w": "stops",
+     "start": 65.539,
+     "end": 65.869
+    },
+    {
+     "w": "flowing.",
+     "start": 65.879,
+     "end": 66.359
+    }
+   ]
+  },
+  {
+   "start": 66.729,
+   "end": 67.589,
+   "text": "No communication",
+   "words": [
+    {
+     "w": "No",
+     "start": 66.729,
+     "end": 66.879
+    },
+    {
+     "w": "communication",
+     "start": 66.889,
+     "end": 67.579
+    }
+   ]
+  },
+  {
+   "start": 67.589,
+   "end": 68.659,
+   "text": "with your car.",
+   "words": [
+    {
+     "w": "with",
+     "start": 67.589,
+     "end": 67.709
+    },
+    {
+     "w": "your",
+     "start": 67.719,
+     "end": 67.849
+    },
+    {
+     "w": "car.",
+     "start": 67.859,
+     "end": 68.349
+    }
+   ]
+  },
+  {
+   "start": 68.659,
+   "end": 70.079,
+   "text": "No electronic fuel-level",
+   "words": [
+    {
+     "w": "No",
+     "start": 68.659,
+     "end": 68.889
+    },
+    {
+     "w": "electronic",
+     "start": 68.899,
+     "end": 69.479
+    },
+    {
+     "w": "fuel-level",
+     "start": 69.489,
+     "end": 70.069
+    }
+   ]
+  },
+  {
+   "start": 70.079,
+   "end": 71.079,
+   "text": "sensor inside the",
+   "words": [
+    {
+     "w": "sensor",
+     "start": 70.079,
+     "end": 70.549
+    },
+    {
+     "w": "inside",
+     "start": 70.559,
+     "end": 70.999
+    },
+    {
+     "w": "the",
+     "start": 71.009,
+     "end": 71.069
+    }
+   ]
+  },
+  {
+   "start": 71.079,
+   "end": 71.979,
+   "text": "nozzle. Just a",
+   "words": [
+    {
+     "w": "nozzle.",
+     "start": 71.079,
+     "end": 71.509
+    },
+    {
+     "w": "Just",
+     "start": 71.689,
+     "end": 71.919
+    },
+    {
+     "w": "a",
+     "start": 71.929,
+     "end": 71.969
+    }
+   ]
+  },
+  {
+   "start": 71.979,
+   "end": 73.839,
+   "text": "tiny hole, airflow,",
+   "words": [
+    {
+     "w": "tiny",
+     "start": 71.979,
+     "end": 72.309
+    },
+    {
+     "w": "hole,",
+     "start": 72.319,
+     "end": 72.729
+    },
+    {
+     "w": "airflow,",
+     "start": 72.999,
+     "end": 73.619
+    }
+   ]
+  },
+  {
+   "start": 73.839,
+   "end": 75.039,
+   "text": "pressure, and some",
+   "words": [
+    {
+     "w": "pressure,",
+     "start": 73.839,
+     "end": 74.299
+    },
+    {
+     "w": "and",
+     "start": 74.519,
+     "end": 74.759
+    },
+    {
+     "w": "some",
+     "start": 74.769,
+     "end": 75.029
+    }
+   ]
+  },
+  {
+   "start": 75.039,
+   "end": 76.929,
+   "text": "brilliantly clever engineering.",
+   "words": [
+    {
+     "w": "brilliantly",
+     "start": 75.039,
+     "end": 75.599
+    },
+    {
+     "w": "clever",
+     "start": 75.609,
+     "end": 75.959
+    },
+    {
+     "w": "engineering.",
+     "start": 75.969,
+     "end": 76.659
+    }
+   ]
+  },
+  {
+   "start": 76.929,
+   "end": 77.279,
+   "text": "So the",
+   "words": [
+    {
+     "w": "So",
+     "start": 76.929,
+     "end": 77.169
+    },
+    {
+     "w": "the",
+     "start": 77.179,
+     "end": 77.269
+    }
+   ]
+  },
+  {
+   "start": 77.279,
+   "end": 77.899,
+   "text": "next time your",
+   "words": [
+    {
+     "w": "next",
+     "start": 77.279,
+     "end": 77.509
+    },
+    {
+     "w": "time",
+     "start": 77.519,
+     "end": 77.749
+    },
+    {
+     "w": "your",
+     "start": 77.759,
+     "end": 77.889
+    }
+   ]
+  },
+  {
+   "start": 77.899,
+   "end": 78.839,
+   "text": "petrol pump clicks",
+   "words": [
+    {
+     "w": "petrol",
+     "start": 77.899,
+     "end": 78.259
+    },
+    {
+     "w": "pump",
+     "start": 78.269,
+     "end": 78.519
+    },
+    {
+     "w": "clicks",
+     "start": 78.529,
+     "end": 78.829
+    }
+   ]
+  },
+  {
+   "start": 78.839,
+   "end": 80.479,
+   "text": "off, remember... It",
+   "words": [
+    {
+     "w": "off,",
+     "start": 78.839,
+     "end": 79.129
+    },
+    {
+     "w": "remember...",
+     "start": 79.449,
+     "end": 79.979
+    },
+    {
+     "w": "It",
+     "start": 80.369,
+     "end": 80.469
+    }
+   ]
+  },
+  {
+   "start": 80.479,
+   "end": 81.439,
+   "text": "isn't measuring how",
+   "words": [
+    {
+     "w": "isn't",
+     "start": 80.479,
+     "end": 80.769
+    },
+    {
+     "w": "measuring",
+     "start": 80.779,
+     "end": 81.189
+    },
+    {
+     "w": "how",
+     "start": 81.199,
+     "end": 81.429
+    }
+   ]
+  },
+  {
+   "start": 81.439,
+   "end": 82.169,
+   "text": "much fuel is",
+   "words": [
+    {
+     "w": "much",
+     "start": 81.439,
+     "end": 81.709
+    },
+    {
+     "w": "fuel",
+     "start": 81.719,
+     "end": 82.039
+    },
+    {
+     "w": "is",
+     "start": 82.049,
+     "end": 82.159
+    }
+   ]
+  },
+  {
+   "start": 82.169,
+   "end": 83.139,
+   "text": "in your tank.",
+   "words": [
+    {
+     "w": "in",
+     "start": 82.169,
+     "end": 82.239
+    },
+    {
+     "w": "your",
+     "start": 82.249,
+     "end": 82.369
+    },
+    {
+     "w": "tank.",
+     "start": 82.379,
+     "end": 82.769
+    }
+   ]
+  },
+  {
+   "start": 83.139,
+   "end": 84.169,
+   "text": "It's detecting when",
+   "words": [
+    {
+     "w": "It's",
+     "start": 83.139,
+     "end": 83.289
+    },
+    {
+     "w": "detecting",
+     "start": 83.299,
+     "end": 83.889
+    },
+    {
+     "w": "when",
+     "start": 83.899,
+     "end": 84.159
+    }
+   ]
+  },
+  {
+   "start": 84.169,
+   "end": 85.059,
+   "text": "fuel reaches a",
+   "words": [
+    {
+     "w": "fuel",
+     "start": 84.169,
+     "end": 84.539
+    },
+    {
+     "w": "reaches",
+     "start": 84.549,
+     "end": 84.979
+    },
+    {
+     "w": "a",
+     "start": 84.989,
+     "end": 85.049
+    }
+   ]
+  },
+  {
+   "start": 85.059,
+   "end": 86.7,
+   "text": "tiny sensing opening!",
+   "words": [
+    {
+     "w": "tiny",
+     "start": 85.059,
+     "end": 85.549
+    },
+    {
+     "w": "sensing",
+     "start": 85.559,
+     "end": 85.999
+    },
+    {
+     "w": "opening!",
+     "start": 86.009,
+     "end": 86.479
+    }
+   ]
+  }
+ ]
+}

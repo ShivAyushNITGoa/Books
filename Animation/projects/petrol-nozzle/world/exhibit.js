@@ -1,0 +1,497 @@
+/**
+ * WORLD exhibit — a giant walk-through petrol-nozzle training exhibit on the
+ * forecourt plinth: cutaway tank + filler neck (fuel rises around the tip),
+ * the nozzle with its outlet, sensing passage and Venturi constriction, and
+ * the handle mechanism (diaphragm, spring, trigger, valve). The camera's
+ * continuous journey travels the real openings — top-near quadrants removed,
+ * red cut edges — so every narrated part is shown, not implied.
+ *
+ * Nozzle local frame: origin at the tip on the axis, +x toward the butt,
+ * +y up, +z south (the open cut faces up-south, toward the camera rail).
+ */
+import {
+  T, mat, fresh, emissive, box, cyl, ball, at, rod, arcBand, canvasTex, sign, haloSprite,
+} from './kit.js';
+import {T as TIMES} from '../direction/timing.js';
+
+const CUT = emissive(0xff4433, 1.1);
+
+function arcBandX(rOut, rIn, a0, a1, depth, material) {
+  return arcBand(rOut, rIn, a0, a1, depth, material, 'x');
+}
+
+function helixCurve(x0, x1, radius, turns) {
+  const pts = [];
+  const n = Math.max(32, turns * 12);
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, a = u * turns * Math.PI * 2;
+    pts.push(new T.Vector3(x0 + (x1 - x0) * u, Math.cos(a) * radius, Math.sin(a) * radius));
+  }
+  return new T.CatmullRomCurve3(pts);
+}
+
+function buildNozzle(items) {
+  const g = new T.Group();
+  const shellM = mat(0xb8c4d0, 0.32, 0.85);
+  const steel = mat(0x7d8894, 0.4, 0.8);
+  const dark = mat(0x1a1c20, 0.85);
+
+  // outer shell: 270° band, missing the up-south quadrant (φ 0..π/2)
+  const shell = arcBandX(0.55, 0.40, Math.PI / 2, Math.PI * 2, 9.5, shellM);
+  g.add(shell);
+  // full inner bore (the fuel channel the cut window looks into)
+  const bore = cyl(0.40, 0.40, 9.5, fresh({color: 0x232830, roughness: 0.6, side: T.DoubleSide}), 24);
+  bore.rotation.z = -Math.PI / 2; bore.position.x = 4.75;
+  g.add(bore);
+  // red cut edges along the two rims of the window
+  g.add(at(box(9.5, 0.055, 0.055, CUT), 4.75, 0.55, 0));
+  g.add(at(box(9.5, 0.055, 0.055, CUT), 4.75, 0, 0.55));
+
+  // tip face: ring with the big outlet bore
+  const face = new T.Shape();
+  face.absarc(0, 0, 0.55, 0, Math.PI * 2, false);
+  const boreHole = new T.Path();
+  boreHole.absarc(0, 0, 0.40, 0, Math.PI * 2, true);
+  face.holes.push(boreHole);
+  const faceGeo = new T.ExtrudeGeometry(face, {depth: 0.07, bevelEnabled: false, curveSegments: 24});
+  faceGeo.rotateY(Math.PI / 2);
+  const faceMesh = new T.Mesh(faceGeo, shellM);
+  faceMesh.position.x = -0.07;
+  faceMesh.castShadow = faceMesh.receiveShadow = true;
+  g.add(faceMesh);
+  // dark outlet throat
+  const throat = cyl(0.40, 0.36, 0.5, fresh({color: 0x0a0c10, roughness: 0.9, side: T.DoubleSide}), 24);
+  throat.rotation.z = -Math.PI / 2; throat.position.x = 0.18;
+  g.add(throat);
+
+  // the tiny sensing hole in the wall near the tip (the film's hero detail)
+  const holeDir = new T.Vector3(0, -0.383, 0.282).normalize();
+  const holeRing = cyl(0.1, 0.1, 0.16, dark, 14);
+  holeRing.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), holeDir);
+  holeRing.position.set(0.35, holeDir.y * 0.475, holeDir.z * 0.475);
+  g.add(holeRing);
+  const holeCore = cyl(0.065, 0.065, 0.18, fresh({color: 0x05070a, roughness: 1}), 12);
+  holeCore.quaternion.copy(holeRing.quaternion);
+  holeCore.position.copy(holeRing.position);
+  g.add(holeCore);
+  const halo = haloSprite(0x4fd8ff, 0.55);
+  halo.position.set(0.35, holeDir.y * 0.6, holeDir.z * 0.6);
+  g.add(halo);
+  items.halo = halo;
+
+  // Venturi constriction mid-spout (flow runs butt → tip, i.e. +x → −x)
+  const throatCone = cyl(0.17, 0.40, 0.6, steel, 20);
+  throatCone.rotation.z = -Math.PI / 2; throatCone.position.x = 6.3;
+  const flareCone = cyl(0.40, 0.17, 0.6, steel, 20);
+  flareCone.rotation.z = -Math.PI / 2; flareCone.position.x = 6.9;
+  g.add(throatCone, flareCone);
+  const ventRing = new T.Mesh(new T.TorusGeometry(0.41, 0.03, 8, 26), emissive(0x4fd8ff, 0.9));
+  ventRing.rotation.y = Math.PI / 2; ventRing.position.x = 6.6;
+  g.add(ventRing);
+  items.ventRing = ventRing;
+
+  // sensing passage: glass tube from the hole back to the handle chamber
+  const sensePts = [
+    [0.35, -0.383, 0.282], [1.6, -0.40, 0.24], [4.5, -0.40, 0.24],
+    [7.5, -0.40, 0.24], [9.6, -0.34, 0.24], [10.6, -0.2, 0.22], [11.12, -0.02, 0.12],
+  ].map(p => new T.Vector3(...p));
+  const senseCurve = new T.CatmullRomCurve3(sensePts);
+  const senseTube = new T.Mesh(
+    new T.TubeGeometry(senseCurve, 60, 0.07, 10),
+    fresh({color: 0xdfeef7, roughness: 0.2, transparent: true, opacity: 0.55, emissive: 0x8fd8ff, emissiveIntensity: 0.12}),
+  );
+  g.add(senseTube);
+  items.senseTube = senseTube;
+  const senseCore = new T.Mesh(
+    new T.TubeGeometry(senseCurve, 60, 0.03, 8),
+    emissive(0x8fd8ff, 0.4),
+  );
+  g.add(senseCore);
+  items.senseCore = senseCore;
+
+  // fuel flow segments inside the bore
+  const flowM = emissive(0x59e6ff, 2.0);
+  items.flow = [];
+  for (let i = 0; i < 10; i++) {
+    const seg = cyl(0.33, 0.33, 0.14, flowM, 16);
+    seg.rotation.z = -Math.PI / 2;
+    seg.position.x = 14 - i * 1.4;
+    g.add(seg);
+    items.flow.push(seg);
+  }
+
+  // fuel inlet stub at the butt (glows while fuel flows)
+  const stubM = fresh({color: 0x123a4a, emissive: 0x0e5f7a, emissiveIntensity: 0.9});
+  const stub = cyl(0.3, 0.3, 0.4, stubM, 16);
+  stub.rotation.z = -Math.PI / 2; stub.position.x = 14.8;
+  g.add(stub);
+  items.stubMat = stubM;
+
+  /* ---------------- handle: cutaway shell + mechanism ---------------- */
+  const handle = new T.Group();
+  const hShell = mat(0x2c3036, 0.6, 0.6);
+  handle.add(at(box(4.3, 2.0, 0.18, hShell), 12.45, 0.1, -0.91));            // north wall
+  handle.add(at(box(4.3, 0.18, 2.0, hShell), 12.45, 1.01, 0));               // top
+  handle.add(at(box(4.3, 0.18, 2.0, hShell), 12.45, -0.81, 0));              // bottom
+  handle.add(at(box(0.18, 2.0, 2.0, hShell), 14.51, 0.1, 0));                // butt end
+  // west face around the spout entry
+  handle.add(at(box(0.18, 0.55, 2.0, hShell), 10.39, 0.83, 0));
+  handle.add(at(box(0.18, 0.35, 2.0, hShell), 10.39, -0.73, 0));
+  handle.add(at(box(0.18, 1.65, 0.45, hShell), 10.39, 0.1, -0.77));
+  handle.add(at(box(0.18, 1.65, 0.45, hShell), 10.39, 0.1, 0.77));
+  // red cut edges around the open south face
+  handle.add(at(box(4.3, 0.06, 0.06, CUT), 12.45, 0.92, 0.99));
+  handle.add(at(box(4.3, 0.06, 0.06, CUT), 12.45, -0.72, 0.99));
+  handle.add(at(box(0.06, 1.64, 0.06, CUT), 10.39, 0.1, 0.99));
+  handle.add(at(box(0.06, 1.64, 0.06, CUT), 14.51, 0.1, 0.99));
+  // back wall + screws (the shell is a machined part)
+  handle.add(at(box(4.0, 1.7, 0.04, fresh({color: 0x9aa6b4, roughness: 0.3, metalness: 0.7, transparent: true, opacity: 0.16, depthWrite: false})), 12.45, 0.1, -0.8));
+  for (const [sx, sy] of [[10.7, 0.75], [14.2, 0.75], [10.7, -0.55], [14.2, -0.55]]) {
+    const screw = cyl(0.05, 0.05, 0.04, mat(0x8f959e, 0.3, 0.85), 10);
+    screw.rotation.x = Math.PI / 2; screw.position.set(sx, sy, -0.78);
+    handle.add(screw);
+  }
+
+  // diaphragm chamber
+  const chamberRing = new T.Mesh(new T.TorusGeometry(0.55, 0.07, 10, 28), steel);
+  chamberRing.rotation.y = Math.PI / 2; chamberRing.position.x = 11.2;
+  handle.add(chamberRing);
+  const diaGroup = new T.Group();
+  diaGroup.position.x = 11.2;
+  const dia = cyl(0.53, 0.53, 0.06, fresh({color: 0x1d2024, roughness: 0.85}), 26);
+  dia.rotation.z = -Math.PI / 2;
+  diaGroup.add(dia);
+  diaGroup.add(at(cyl(0.16, 0.16, 0.1, steel, 14), 0, 0, 0));
+  const diaRod = cyl(0.05, 0.05, 0.7, steel, 10);
+  diaRod.rotation.z = -Math.PI / 2; diaRod.position.x = 0.35;
+  diaGroup.add(diaRod);
+  handle.add(diaGroup);
+  items.diaphragm = diaGroup;
+
+  // spring (pivot at its west seat so compression reads)
+  const springGroup = new T.Group();
+  springGroup.position.x = 11.95;
+  const spring = new T.Mesh(
+    new T.TubeGeometry(helixCurve(0, 1.1, 0.28, 7), 120, 0.05, 8),
+    fresh({color: 0xff5c5c, roughness: 0.4, metalness: 0.6}),
+  );
+  springGroup.add(spring);
+  handle.add(springGroup);
+  items.springGroup = springGroup;
+  handle.add(at(cyl(0.34, 0.34, 0.05, steel, 16), 11.95, 0, 0));   // spring seat west
+  const seatE = cyl(0.34, 0.34, 0.05, steel, 16);
+  seatE.rotation.z = -Math.PI / 2; seatE.position.x = 13.1;
+  handle.add(seatE);
+
+  // latch + trigger on a pivot
+  const latchGroup = new T.Group();
+  latchGroup.position.set(13.1, -0.3, 0);
+  latchGroup.add(at(box(0.7, 0.16, 0.4, steel), -0.1, 0, 0));
+  latchGroup.add(at(ball(0.12, steel), -0.45, 0, 0));
+  handle.add(latchGroup);
+  items.latch = latchGroup;
+  const triggerGroup = new T.Group();
+  triggerGroup.position.set(13.35, -0.7, 0);
+  triggerGroup.add(at(box(0.16, 0.6, 0.34, mat(0x3c434c, 0.6)), 0, -0.3, 0));
+  handle.add(triggerGroup);
+  items.trigger = triggerGroup;
+  const guard = new T.Mesh(new T.TorusGeometry(0.44, 0.05, 8, 20, Math.PI), dark);
+  guard.position.set(13.35, -1.0, 0); guard.rotation.z = Math.PI;
+  handle.add(guard);
+  for (const pz of [0.18, -0.18]) {
+    const pin = cyl(0.035, 0.035, 0.5, mat(0x8f959e, 0.3, 0.85), 8);
+    pin.rotation.x = Math.PI / 2; pin.position.set(13.35, -0.7, pz);
+    handle.add(pin);
+  }
+
+  // inlet valve: seat ring + poppet (snaps shut on the click)
+  const seat = new T.Mesh(new T.TorusGeometry(0.21, 0.05, 8, 24), dark);
+  seat.rotation.y = Math.PI / 2; seat.position.x = 14.1;
+  handle.add(seat);
+  const poppetGroup = new T.Group();
+  const poppet = cyl(0.19, 0.19, 0.08, fresh({color: 0xd8b23c, roughness: 0.4, metalness: 0.7}), 18);
+  poppet.rotation.z = -Math.PI / 2;
+  poppetGroup.add(poppet);
+  const stem = cyl(0.05, 0.05, 0.5, steel, 8);
+  stem.rotation.z = -Math.PI / 2; stem.position.x = 0.25;
+  poppetGroup.add(stem);
+  poppetGroup.position.x = 14.23;
+  handle.add(poppetGroup);
+  items.poppet = poppetGroup;
+
+  g.add(handle);
+  items.handle = handle;
+  return g;
+}
+
+function buildTankNeck(items) {
+  const g = new T.Group();
+  const wallM = mat(0x9aa6b4, 0.35, 0.75);
+  const innerM = mat(0x3c434c, 0.7, 0.4);
+  // tank box: west/north/east walls + floor, south side open (cutaway)
+  g.add(at(box(0.25, 4.1, 5.0, wallM), 4.62, 2.95, 6.0));
+  g.add(at(box(5.0, 4.1, 0.25, wallM), 7.0, 2.95, 3.62));
+  g.add(at(box(0.25, 4.1, 5.0, wallM), 9.38, 2.95, 6.0));
+  g.add(at(box(5.0, 0.25, 5.0, innerM), 7.0, 1.02, 6.0));
+  // top strips around the neck opening (x 6..8, z 5..7)
+  g.add(at(box(1.4, 0.25, 5.0, wallM), 5.2, 4.88, 6.0));
+  g.add(at(box(1.4, 0.25, 5.0, wallM), 8.8, 4.88, 6.0));
+  g.add(at(box(2.0, 0.25, 1.5, wallM), 7.0, 4.88, 4.25));
+  g.add(at(box(2.0, 0.25, 1.5, wallM), 7.0, 4.88, 7.75));
+  // red cut edges along the open south rim
+  g.add(at(box(5.0, 0.07, 0.07, CUT), 7.0, 5.0, 8.45));
+  g.add(at(box(0.07, 4.1, 0.07, CUT), 4.62, 2.95, 8.45));
+  g.add(at(box(0.07, 4.1, 0.07, CUT), 9.38, 2.95, 8.45));
+  // filler neck: north half only, south half open
+  const neck = arcBand(1.0, 0.85, Math.PI / 2, Math.PI * 1.5, 2.3, wallM, 'y');
+  neck.position.set(7.0, 5.0, 6.0);
+  g.add(neck);
+  g.add(at(box(0.06, 2.3, 0.06, CUT), 8.0, 6.15, 6.0));
+  g.add(at(box(0.06, 2.3, 0.06, CUT), 6.0, 6.15, 6.0));
+  // neck rim ring (top lip)
+  const lip = new T.Mesh(new T.TorusGeometry(0.925, 0.07, 8, 30, Math.PI), wallM);
+  lip.rotation.x = Math.PI / 2; lip.rotation.z = 0;
+  lip.position.set(7.0, 7.3, 6.0);
+  g.add(lip);
+
+  // fuel body inside the tank: rises to cover the sensing hole (t≈48)
+  const fuelM = fresh({
+    color: 0xd9a441, emissive: 0x7a5a14, emissiveIntensity: 0.45,
+    transparent: true, opacity: 0.88, roughness: 0.3,
+  });
+  const fuel = box(4.4, 3.9, 4.4, fuelM, 0, 0, 0);
+  fuel.geometry.translate(0, 1.95, 0);
+  fuel.position.set(7.0, 0.98, 6.0);
+  fuel.castShadow = false;
+  g.add(fuel);
+  items.fuel = fuel;
+  const surface = new T.Mesh(new T.PlaneGeometry(4.3, 4.3), fresh({
+    color: 0xf2c14e, emissive: 0xa87a1a, emissiveIntensity: 0.7, roughness: 0.25,
+  }));
+  surface.rotation.x = -Math.PI / 2;
+  surface.position.set(7.0, 4.85, 6.0);
+  surface.visible = false;
+  g.add(surface);
+  items.surface = surface;
+  const ripple = new T.Mesh(new T.TorusGeometry(0.5, 0.04, 8, 26), emissive(0x9ff0ff, 1.4));
+  ripple.rotation.x = Math.PI / 2;
+  ripple.position.set(7.4, 4.86, 6.15);
+  ripple.visible = false;
+  g.add(ripple);
+  items.ripple = ripple;
+  return g;
+}
+
+function buildPlinth(scene, items) {
+  const g = new T.Group();
+  const deck = mat(0x2b2f36, 0.9);
+  g.add(at(box(23, 0.9, 8, deck), 15.5, 0.45, 6));
+  g.add(at(box(23.2, 0.1, 8.2, mat(0x383f4a, 0.85)), 15.5, 0.9, 6));
+  g.add(at(box(23, 0.07, 0.35, mat(0xd8b23c, 0.7)), 15.5, 0.94, 9.8));
+  // plaque
+  const plaque = sign(2.4, 1.1, function plaqueArt(g2, W, H) {
+    g2.fillStyle = '#14202f'; g2.fillRect(0, 0, W, H);
+    g2.strokeStyle = '#8fd0ff'; g2.lineWidth = 10; g2.strokeRect(10, 10, W - 20, H - 20);
+    g2.fillStyle = '#eef4ff'; g2.textAlign = 'center';
+    g2.font = 'bold 74px Caption, sans-serif';
+    g2.fillText('WALK-THROUGH', W / 2, H * 0.34);
+    g2.fillText('NOZZLE', W / 2, H * 0.58);
+    g2.fillStyle = '#8fd0ff'; g2.font = 'bold 44px Caption, sans-serif';
+    g2.fillText('TRAINING EXHIBIT · 30:1', W / 2, H * 0.84);
+  }, {emissive: 0.35});
+  plaque.position.set(13.5, 1.6, 9.55);
+  plaque.rotation.x = -0.55;
+  g.add(plaque);
+  g.add(at(box(0.12, 1.0, 0.12, mat(0x3a4148, 0.7)), 12.6, 1.1, 9.5));
+  g.add(at(box(0.12, 1.0, 0.12, mat(0x3a4148, 0.7)), 14.4, 1.1, 9.5));
+  // stanchions + rope along the south edge
+  const postM = mat(0x8f959e, 0.35, 0.85);
+  const ropeM = mat(0x7e2b2b, 0.9);
+  const xs = [6, 12, 18, 24];
+  for (const x of xs) {
+    g.add(at(cyl(0.06, 0.08, 1.1, postM, 12), x, 1.45, 9.5));
+    g.add(at(ball(0.09, postM), x, 2.02, 9.5));
+  }
+  for (let i = 0; i < xs.length - 1; i++) {
+    const rope = new T.CatmullRomCurve3([
+      new T.Vector3(xs[i], 1.9, 9.5),
+      new T.Vector3((xs[i] + xs[i + 1]) / 2, 1.62, 9.5),
+      new T.Vector3(xs[i + 1], 1.9, 9.5),
+    ]);
+    g.add(new T.Mesh(new T.TubeGeometry(rope, 20, 0.03, 8), ropeM));
+  }
+  // nozzle support saddles
+  for (const [sx, topY] of [[11.0, 6.05], [19.5, 5.75]]) {
+    g.add(at(box(0.4, topY - 0.9, 0.4, mat(0x3a4148, 0.7)), sx, (topY + 0.9) / 2, 4.9));
+    g.add(at(box(0.4, topY - 0.9, 0.4, mat(0x3a4148, 0.7)), sx, (topY + 0.9) / 2, 7.0));
+    g.add(at(box(0.5, 0.3, 2.6, mat(0x3a4148, 0.7)), sx, topY - 0.15, 5.95));
+    const cradle = new T.Mesh(new T.TorusGeometry(0.7, 0.09, 8, 20, Math.PI), mat(0x1a1c20, 0.85));
+    cradle.position.set(sx, topY + 0.1, 6.0);
+    cradle.rotation.z = Math.PI;
+    g.add(cradle);
+  }
+  // supply post + meter
+  g.add(at(box(1.6, 2.6, 2.2, mat(0x2f6db3, 0.55, 0.3)), 27.4, 1.3, 6));
+  g.add(at(box(1.7, 0.16, 2.3, mat(0x224a7c, 0.6)), 27.4, 2.66, 6));
+  g.add(at(box(1.2, 0.7, 0.08, mat(0x14161a, 0.8)), 27.4, 1.8, 7.12));
+  g.add(at(box(1.0, 0.4, 0.03, emissive(0x74ff9e, 0.9)), 27.4, 1.8, 7.17));
+  g.add(at(box(1.62, 0.1, 2.22, emissive(0x4fa8ff, 0.8)), 27.4, 2.78, 6));
+  scene.add(g);
+  return g;
+}
+
+export function buildExhibit(scene) {
+  const items = {};
+  const group = new T.Group();
+  scene.add(group);
+
+  buildPlinth(group, items);
+
+  // tank + neck
+  const tank = buildTankNeck(items);
+  group.add(tank);
+
+  // the giant nozzle: tip enters the filler neck from the east
+  const nozzle = buildNozzle(items);
+  nozzle.position.set(7.2, 5.7, 6.0);
+  nozzle.rotation.z = 0.075;    // butt rides slightly higher than the tip
+  group.add(nozzle);
+  items.nozzle = nozzle;
+
+  // hose from the butt to the supply post (world coordinates)
+  const hoseCurve = new T.CatmullRomCurve3([
+    new T.Vector3(21.9, 6.8, 6.0), new T.Vector3(23.6, 6.1, 6.4),
+    new T.Vector3(25.3, 4.4, 6.6), new T.Vector3(26.7, 2.9, 6.3),
+    new T.Vector3(27.3, 2.3, 6.1),
+  ]);
+  const hose = new T.Mesh(new T.TubeGeometry(hoseCurve, 40, 0.15, 10), mat(0x14161a, 0.9));
+  hose.castShadow = true;
+  group.add(hose);
+
+  // exhibit lighting: warm key from the south, cool rim, interior fill
+  const key = new T.PointLight(0xffe0b0, 90, 30, 1.7);
+  key.position.set(13, 10.5, 13);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  group.add(key);
+  const rim = new T.PointLight(0x8fb8ff, 42, 26, 1.8);
+  rim.position.set(22, 9, 1);
+  group.add(rim);
+  const inner = new T.PointLight(0xcfe4ff, 20, 12, 1.9);
+  inner.position.set(18.6, 7.4, 7.6);
+  group.add(inner);
+  const neckLight = new T.PointLight(0xffd9a0, 22, 12, 1.9);
+  neckLight.position.set(7.2, 7.6, 8.4);
+  group.add(neckLight);
+  // cool fill over the venturi throat so the squeeze reads from the south
+  const ventFill = new T.PointLight(0xdff0ff, 18, 14, 1.8);
+  ventFill.position.set(13.8, 7.6, 7.2);
+  group.add(ventFill);
+  // the click gets a visual punch to match the loudest sound
+  const clickLight = new T.PointLight(0xffffff, 0, 10, 1.6);
+  clickLight.position.set(21.3, 7.7, 7.1);
+  group.add(clickLight);
+
+  function update(state) {
+    const t = state.t;
+    // fuel flow: segments travel butt → tip while fuel flows
+    const phase = t * 0.6;
+    for (let i = 0; i < items.flow.length; i++) {
+      const seg = items.flow[i];
+      const u = ((phase + i / items.flow.length) % 1);
+      seg.position.x = 14.4 - u * 14.4;
+      seg.visible = state.flow;
+    }
+    // air pulse racing through the sensing passage
+    if (items.senseCore) {
+      items.senseCore.material.emissiveIntensity = state.airDraw
+        ? 1.1 + 0.9 * Math.sin(t * 9.5)
+        : 0.35;
+    }
+    if (items.senseTube) {
+      items.senseTube.material.emissiveIntensity = state.airDraw ? 0.35 : 0.1;
+    }
+    // hero halo on the sensing hole: pulses, flares on the click
+    if (items.halo) {
+      items.halo.material.opacity = 0.3 + 0.18 * Math.sin(t * 3.1)
+        + (state.clicked && t < TIMES.click + 0.35 ? 0.55 : 0);
+    }
+    if (items.ventRing) {
+      items.ventRing.material.emissiveIntensity = 0.7 + 0.5 * Math.sin(t * 4.2);
+    }
+    // fuel rises in the tank until it covers the tiny opening, then holds
+    if (items.fuel) {
+      const u = state.riser;
+      items.fuel.scale.y = 0.04 + 0.94 * u;
+      items.fuel.visible = u > 0.02;
+    }
+    if (items.surface) {
+      items.surface.visible = state.riser > 0.03 && state.riser < 0.995;
+      items.surface.position.y = 0.98 + 3.9 * (0.04 + 0.94 * state.riser) + 0.01;
+    }
+    if (items.ripple) {
+      items.ripple.visible = state.riser > 0.05 && state.riser < 0.99;
+      const top = 0.98 + 3.9 * (0.04 + 0.94 * state.riser) + 0.03;
+      items.ripple.position.set(7.4, top, 6.15);
+      const pr = 1 + 0.3 * Math.sin(t * 8.5);
+      items.ripple.scale.set(pr, pr, 1);
+      items.ripple.material.emissiveIntensity = 1.2 + 0.7 * Math.sin(t * 8.5);
+    }
+    // diaphragm: pressure wave pushes it once the sensing system changes
+    if (items.diaphragm) {
+      let push = 0;
+      if (state.pressure) {
+        const dt = t - TIMES.press;
+        push = 0.09 * (1 - Math.exp(-dt * 6)) * (1 + 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 1.6));
+      }
+      if (state.clicked) push *= Math.max(0, 1 - (t - TIMES.click) * 2);
+      items.diaphragm.position.x = 11.2 + push;
+      items.diaphragm.rotation.y = push * 0.8;
+    }
+    // spring releases: compress toward the latch with a small after-ring
+    if (items.springGroup) {
+      let s = 1;
+      if (state.springRelease) {
+        const u = Math.min(1, (t - TIMES.spring) / 0.3);
+        s = 1 - 0.26 * (u * u * (3 - 2 * u));
+        if (t > TIMES.spring + 0.3) s += 0.02 * Math.sin((t - TIMES.spring - 0.3) * 16) * Math.exp(-(t - TIMES.spring - 0.3) * 3);
+      }
+      items.springGroup.scale.x = s;
+    }
+    // latch drops, then the trigger swings back
+    if (items.latch) {
+      const u = state.springRelease ? Math.min(1, (t - TIMES.spring) / 0.25) : 0;
+      items.latch.rotation.z = 0.5 * u * u * (3 - 2 * u);
+    }
+    if (items.trigger) {
+      const u = state.triggerRelease ? Math.min(1, (t - TIMES.trigger) / 0.28) : 0;
+      let a = 0.5 * u * u * (3 - 2 * u);
+      if (state.triggerRelease && t > TIMES.trigger + 0.28) {
+        a += 0.03 * Math.sin((t - TIMES.trigger - 0.28) * 15) * Math.exp(-(t - TIMES.trigger - 0.28) * 3.5);
+      }
+      items.trigger.rotation.z = a;
+    }
+    // valve poppet slams onto its seat (the loudest visual moment)
+    if (items.poppet) {
+      let x = 14.23;
+      if (state.valveShut) {
+        const u = Math.min(1, (t - TIMES.snap) / 0.11);
+        x = 14.23 - 0.17 * u * u * (3 - 2 * u);
+        if (t > TIMES.snap + 0.11) x += 0.025 * Math.sin((t - TIMES.snap - 0.11) * 22) * Math.exp(-(t - TIMES.snap - 0.11) * 4);
+      }
+      items.poppet.position.x = x;
+    }
+    // fuel glow in the inlet dies with the flow
+    if (items.stubMat) {
+      items.stubMat.emissiveIntensity = state.stopped ? 0.1 : 0.9;
+    }
+    // click punch: a brief white pop on the valve, then dark
+    const clickDt = t - TIMES.click;
+    clickLight.intensity = clickDt >= 0 && clickDt < 0.3 ? 90 * (1 - clickDt / 0.3) : 0;
+  }
+
+  return {
+    group, items, update,
+    stats: {cutaways: 2, mechanismParts: ['diaphragm', 'spring', 'latch', 'trigger', 'valve'], scale: '30:1'},
+  };
+}

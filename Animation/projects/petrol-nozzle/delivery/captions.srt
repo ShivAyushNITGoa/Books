@@ -1,0 +1,311 @@
+1
+00:00:00,110 --> 00:00:00,890
+Ever wondered how
+
+2
+00:00:00,890 --> 00:00:01,530
+a petrol pump
+
+3
+00:00:01,530 --> 00:00:02,100
+knows when your
+
+4
+00:00:02,100 --> 00:00:03,150
+tank is full?
+
+5
+00:00:03,150 --> 00:00:03,790
+Does your car
+
+6
+00:00:03,790 --> 00:00:04,180
+send it a
+
+7
+00:00:04,180 --> 00:00:05,240
+signal? Does the
+
+8
+00:00:05,240 --> 00:00:06,020
+nozzle have some
+
+9
+00:00:06,020 --> 00:00:07,630
+secret sensor? Nope!
+
+10
+00:00:07,630 --> 00:00:08,460
+The answer is
+
+11
+00:00:08,460 --> 00:00:10,180
+surprisingly clever, and
+
+12
+00:00:10,180 --> 00:00:10,970
+it involves a
+
+13
+00:00:10,970 --> 00:00:12,090
+tiny hole you
+
+14
+00:00:12,090 --> 00:00:13,780
+probably never noticed.
+
+15
+00:00:13,780 --> 00:00:14,690
+Look closely at
+
+16
+00:00:14,690 --> 00:00:15,890
+a petrol nozzle.
+
+17
+00:00:15,890 --> 00:00:16,460
+Besides the
+
+18
+00:00:16,460 --> 00:00:17,300
+big opening where
+
+19
+00:00:17,300 --> 00:00:18,370
+fuel comes out,
+
+20
+00:00:18,370 --> 00:00:18,850
+there's a much
+
+21
+00:00:18,850 --> 00:00:20,280
+smaller sensing passage
+
+22
+00:00:20,280 --> 00:00:21,280
+near the tip.
+
+23
+00:00:21,280 --> 00:00:21,950
+And this little
+
+24
+00:00:21,950 --> 00:00:22,590
+passage is
+
+25
+00:00:22,590 --> 00:00:23,550
+the secret behind
+
+26
+00:00:23,550 --> 00:00:25,260
+that satisfying CLICK!
+
+27
+00:00:25,260 --> 00:00:26,983
+Here's what happens.
+
+28
+00:00:26,983 --> 00:00:27,603
+While fuel
+
+29
+00:00:27,603 --> 00:00:28,803
+flows, the nozzle
+
+30
+00:00:28,803 --> 00:00:29,653
+uses a clever
+
+31
+00:00:29,653 --> 00:00:31,073
+physical effect called
+
+32
+00:00:31,073 --> 00:00:32,693
+the Venturi effect.
+
+33
+00:00:32,693 --> 00:00:33,893
+Inside the nozzle,
+
+34
+00:00:33,893 --> 00:00:35,193
+flowing fuel creates
+
+35
+00:00:35,193 --> 00:00:36,673
+a low-pressure region.
+
+36
+00:00:36,673 --> 00:00:37,633
+This helps draw
+
+37
+00:00:37,633 --> 00:00:38,503
+air through that
+
+38
+00:00:38,503 --> 00:00:40,293
+tiny sensing passage.
+
+39
+00:00:40,293 --> 00:00:40,743
+As long as
+
+40
+00:00:40,743 --> 00:00:41,713
+the passage remains
+
+41
+00:00:41,713 --> 00:00:43,293
+open, the automatic
+
+42
+00:00:43,293 --> 00:00:44,503
+shutoff mechanism stays
+
+43
+00:00:44,503 --> 00:00:45,963
+engaged. But when
+
+44
+00:00:45,963 --> 00:00:47,003
+fuel rises high
+
+45
+00:00:47,003 --> 00:00:47,753
+enough to cover
+
+46
+00:00:47,753 --> 00:00:49,133
+that tiny opening,
+
+47
+00:00:49,133 --> 00:00:50,003
+the airflow gets
+
+48
+00:00:50,003 --> 00:00:51,323
+blocked. The pressure
+
+49
+00:00:51,323 --> 00:00:52,203
+inside the sensing
+
+50
+00:00:52,203 --> 00:00:54,123
+system changes dramatically.
+
+51
+00:00:54,123 --> 00:00:54,713
+That pressure
+
+52
+00:00:54,713 --> 00:00:55,593
+change moves a
+
+53
+00:00:55,593 --> 00:00:57,153
+small diaphragm mechanism
+
+54
+00:00:57,153 --> 00:00:58,553
+inside the handle.
+
+55
+00:00:58,553 --> 00:00:59,843
+A spring-loaded mechanism
+
+56
+00:00:59,843 --> 00:01:01,689
+releases the trigger.
+
+57
+00:01:01,689 --> 00:01:02,309
+The internal
+
+58
+00:01:02,309 --> 00:01:03,849
+valve snaps shut.
+
+59
+00:01:03,849 --> 00:01:05,159
+And CLICK!
+
+60
+00:01:05,159 --> 00:01:06,729
+Fuel stops flowing.
+
+61
+00:01:06,729 --> 00:01:07,589
+No communication
+
+62
+00:01:07,589 --> 00:01:08,659
+with your car.
+
+63
+00:01:08,659 --> 00:01:10,079
+No electronic fuel-level
+
+64
+00:01:10,079 --> 00:01:11,079
+sensor inside the
+
+65
+00:01:11,079 --> 00:01:11,979
+nozzle. Just a
+
+66
+00:01:11,979 --> 00:01:13,839
+tiny hole, airflow,
+
+67
+00:01:13,839 --> 00:01:15,039
+pressure, and some
+
+68
+00:01:15,039 --> 00:01:16,929
+brilliantly clever engineering.
+
+69
+00:01:16,929 --> 00:01:17,279
+So the
+
+70
+00:01:17,279 --> 00:01:17,899
+next time your
+
+71
+00:01:17,899 --> 00:01:18,839
+petrol pump clicks
+
+72
+00:01:18,839 --> 00:01:20,479
+off, remember... It
+
+73
+00:01:20,479 --> 00:01:21,439
+isn't measuring how
+
+74
+00:01:21,439 --> 00:01:22,169
+much fuel is
+
+75
+00:01:22,169 --> 00:01:23,139
+in your tank.
+
+76
+00:01:23,139 --> 00:01:24,169
+It's detecting when
+
+77
+00:01:24,169 --> 00:01:25,059
+fuel reaches a
+
+78
+00:01:25,059 --> 00:01:26,700
+tiny sensing opening!

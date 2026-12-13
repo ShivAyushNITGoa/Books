@@ -1,0 +1,9 @@
+Ever wondered how a petrol pump knows when your tank is full? Does your car send it a signal? Does the nozzle have some secret sensor? Nope!
+
+The answer is surprisingly clever, and it involves a tiny hole you probably never noticed. Look closely at a petrol nozzle. Besides the big opening where fuel comes out, there's a much smaller sensing passage near the tip. And this little passage is the secret behind that satisfying CLICK! Here's what happens.
+
+While fuel flows, the nozzle uses a clever physical effect called the Venturi effect. Inside the nozzle, flowing fuel creates a low-pressure region. This helps draw air through that tiny sensing passage. As long as the passage remains open, the automatic shutoff mechanism stays engaged.
+
+But when fuel rises high enough to cover that tiny opening, the airflow gets blocked. The pressure inside the sensing system changes dramatically. That pressure change moves a small diaphragm mechanism inside the handle. A spring-loaded mechanism releases the trigger. The internal valve snaps shut. And CLICK! Fuel stops flowing.
+
+No communication with your car. No electronic fuel-level sensor inside the nozzle. Just a tiny hole, airflow, pressure, and some brilliantly clever engineering. So the next time your petrol pump clicks off, remember... It isn't measuring how much fuel is in your tank. It's detecting when fuel reaches a tiny sensing opening!
