@@ -1,5 +1,5 @@
 import * as T from '../../../engine/vendor/three.module.js';
-import {stateAt, DURATION, FOCUS_WINDOWS} from './choreography.js';
+import {stateAt, DURATION, FOCUS_WINDOWS, anchorWeight} from './choreography.js';
 
 const WIDTH = 720, HEIGHT = 1280, ASPECT = WIDTH / HEIGHT;
 const FPS = 24, RATE = 60;
@@ -8,18 +8,17 @@ const TAN_Y = Math.tan(46 * Math.PI / 360), TAN_X = TAN_Y * ASPECT;
 // the camera much farther back than a landscape shot would. Sizes below are the
 // protected slice of each feature; the dolly pulls back until the slice fits.
 const FOCUS_SIZE = {
-  missile: [14, 7, 14],
-  range: [26, 5, 26],
-  lab: [30, 12, 22],
-  training: [5, 4, 4],
-  nosecone: [20, 10, 12],
-  signals: [20, 10, 12],
-  bays: [12, 6, 8],
-  engineer: [6, 6, 5],
-  demo: [18, 10, 18],
-  cancel: [5.8, 3.5, 3.5],
-  lot: [24, 10, 24],
-  pigeon: [4, 3.5, 4],
+  // Protected half-extents of each beat's subject (portrait crop audit).
+  flag: [0.8, 1.2, 0.8], loading: [0.5, 0.4, 0.5], messenger: [0.25, 0.25, 0.25], launch: [2, 1, 2],
+  missile: [0.15, 0.12, 0.15], ship: [6, 4, 6], bombers: [8, 3, 8], range: [14, 3, 14], observer: [0.3, 0.3, 0.3],
+  skinner: [0.25, 0.3, 0.25], laugh: [1.2, 0.6, 0.6], whatif: [0.2, 0.2, 0.2], lab: [0.5, 0.4, 0.5], slides: [0.8, 0.6, 0.3],
+  training: [0.12, 0.12, 0.12], row: [0.4, 0.25, 0.3], payroll: [0.4, 0.3, 0.4], workshop: [1, 1, 1],
+  blueprint: [0.5, 0.2, 0.5], nosecone: [0.8, 0.6, 0.6], screen: [0.08, 0.07, 0.08], signals: [0.2, 0.15, 0.2],
+  mockup: [2.6, 0.7, 0.7], bays: [0.2, 0.12, 0.4], combiner: [0.15, 0.12, 0.15], engineer: [0.8, 0.6, 0.6],
+  feathers: [0.2, 0.2, 0.2], banner: [3, 1, 1], convoy: [3, 1.2, 1.5], stand: [2, 1, 2], tracking: [0.8, 0.5, 0.8],
+  general: [0.25, 0.3, 0.25], hungry: [0.3, 0.12, 0.3], radar: [3, 3, 3], electronics: [1, 0.6, 0.6],
+  cancel: [0.25, 0.1, 0.25], calendar: [0.5, 0.6, 0.1], city: [2, 1, 2], lot: [0.3, 0.2, 0.3],
+  pigeon: [0.08, 0.08, 0.08], poster: [0.3, 0.3, 0.1], pay: [0.2, 0.2, 0.2], seeds: [0.6, 0.2, 0.6],
 };
 const FOVEDGE = 0.94;
 
@@ -84,9 +83,12 @@ for (let i = 0; i <= Math.ceil(DURATION * RATE); i++) {
   RAW.push({eye: state.eye.slice(), aim:state.aim.slice(), q, focus: state.focus, weight: state.focusWeight, kind: state.focusKind});
 }
 
-const SIGMA = 0.82, RADIUS = Math.ceil(SIGMA * RATE * 3);
-function gaussAt(getter, comps, index, sigma = SIGMA) {
-  const radius = Math.ceil(sigma * RATE * 3);
+const SIGMA = 0.16, RADIUS = Math.ceil(SIGMA * RATE * 3);
+// The hook chase is authored in the missile's frame: smoothing it in world
+// space would drag the camera off a 250 m/s subject, so the kernel narrows.
+const sigmaAt = (i, base) => base * (1 - 0.85 * anchorWeight(i / RATE));
+function gaussAt(getter, comps, index, base = SIGMA) {
+  const sigma = sigmaAt(index, base), radius = Math.ceil(sigma * RATE * 3);
   let wsum = 0; const acc = new Array(comps).fill(0);
   for (let j = -radius; j <= radius; j++) {
     const k = Math.max(0, Math.min(RAW.length - 1, index + j));
@@ -99,17 +101,8 @@ function gaussAt(getter, comps, index, sigma = SIGMA) {
 }
 const eyeTrack = RAW.map((_, i) => gaussAt(r => r.eye, 3, i));
 const quatTrack = RAW.map((_, i) => {
-  const s = gaussAt(r => [r.q.x, r.q.y, r.q.z, r.q.w], 4, i, 1.02);
+  const s = gaussAt(r => [r.q.x, r.q.y, r.q.z, r.q.w], 4, i, 0.2);
   const q = new T.Quaternion(s[0], s[1], s[2], s[3]).normalize();
-  // An explanatory close-up must not aim at its NEXT destination. Re-anchor
-  // the office eyeline to the smoothed eye until the sentence finishes, then
-  // release it continuously before the forward journey to the lot.
-  const t=i/RATE,hold=.95*ramp(93.6,94.6,t)*(1-ramp(100.45,103.2,t));
-  if(hold>0){
-    const locked=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(
-      new T.Vector3(...eyeTrack[Math.min(i,Math.round(100.4*RATE))]),new T.Vector3(...RAW[Math.min(i,Math.round(100.4*RATE))].aim),new T.Vector3(0,1,0)));
-    q.slerp(locked,hold);
-  }
   // Quaternion averaging may introduce roll even when every authored key is
   // level. Reconstruct from the filtered direction and a fixed world up.
   const forward = new T.Vector3(0, 0, -1).applyQuaternion(q);
@@ -117,53 +110,10 @@ const quatTrack = RAW.map((_, i) => {
   q.setFromRotationMatrix(level);
   return [q.x, q.y, q.z, q.w];
 });
-// Full-fit portrait dolly, Gaussian-smoothed in time; the focus weight is
-// applied at sample time so settled frames always carry the exact fit (the
-// plateau must not be dragged down by the neighbouring window ramps).
-const fitCamera = new T.PerspectiveCamera(46, ASPECT, 0.15, 13000);
-const rawDolly = RAW.map((r, i) => {
-  // Fixed-point solve: an oblique corner's depth grows by only dolly·cosθ, so a
-  // single fit step undershoots; re-evaluate at the backed-off pose until the
-  // residual need is ~0 (3 iterations converge well inside the 0.94 edge).
-  const size = FOCUS_SIZE[r.kind] || [24, 12, 24];
-  let d = 0;
-  for (let k = 0; k < 3; k++) {
-    fitCamera.position.set(...eyeTrack[i]);
-    fitCamera.quaternion.set(...quatTrack[i]);
-    fitCamera.updateMatrixWorld(true);
-    if (d > 0) {
-      const dir = fitCamera.getWorldDirection(new T.Vector3());
-      fitCamera.position.addScaledVector(dir, -d);
-      fitCamera.updateMatrixWorld(true);
-    }
-    const need = fitDepth(r.focus, size, fitCamera);
-    if (!(need > 0)) break;
-    d += need;
-  }
-  // Hard cap: legitimate fits stay ≤ 50 m for this film's shot distances; a
-  // box viewed edge-on during an aim swing can demand absurd backoffs, which
-  // must not leak into the track.
-  d = Math.min(d, 100);
-  const t = i / RATE;
-  let gate = 0;
-  for (const [start, end] of FOCUS_WINDOWS) {
-    gate = Math.max(gate, ramp(start - 3, start, t) * (1 - ramp(end, end + 0.5, t)));
-  }
-  return d * gate;
-});
-// The fit is gated (3 s lead-in, 1 s tail) BEFORE the Gaussian so travel-leg
-// fits never pollute a window plateau and releases stay gentle; the envelope
-// window's own 0.8 s ramp sits well inside the gate's plateau.
-const dollyTrack = RAW.map((_, i) => {
-  let wsum = 0, sum = 0;
-  for (let j = -RADIUS; j <= RADIUS; j++) {
-    const k = Math.max(0, Math.min(RAW.length - 1, i + j));
-    const w = Math.exp(-0.5 * (j / (SIGMA * RATE)) ** 2);
-    wsum += w; sum += rawDolly[k] * w;
-  }
-  return sum / wsum;
-});
-
+// Every beat is framed by hand in story/shots.js (many are inside buildings),
+// so the automatic portrait backoff is disabled: a dolly could only push the
+// lens through a wall. The track is kept for telemetry compatibility.
+const dollyTrack = RAW.map(() => 0);
 function sampleScalar(values, time) {
   const index = Math.max(0, Math.min(values.length - 1, time * RATE));
   const a = Math.floor(index), b = Math.min(values.length - 1, a + 1), u = index - a;
@@ -179,6 +129,7 @@ function sampleVec(values, time, comps) {
 
 export function setCamera(camera, state) {
   camera.aspect = ASPECT;
+  if (state.fov) camera.fov = state.fov;
   camera.updateProjectionMatrix();
   const eye = sampleVec(eyeTrack, state.t, 3);
   camera.position.set(eye[0], eye[1], eye[2]);

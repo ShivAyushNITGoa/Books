@@ -3,7 +3,7 @@ import {buildWorld} from './world.js';
 import {stateAt, DURATION, FPS, BEARING_WINDOWS} from './direction/choreography.js';
 import {SPEED} from './speed.js';
 import {setCamera, focusPoints, projectedEnvelope} from './direction/camera.js';
-import {heightAt, SOLIDS} from './environment/geography.js';
+import {heightAt, SOLIDS} from './world/layout.js';
 import {drawOverlay} from './ui/overlay.js';
 import {clamp} from './direction/math.js';
 import {personBounds, overlap} from '../black-box-journey/camera-rig.js';
@@ -60,7 +60,7 @@ function auditCamera() {
     minimumTerrain = Math.min(minimumTerrain, clearance);
     if (clearance < 0.7) issues.push({time: state.t, problem: 'terrain', clearance});
     for (const box of SOLIDS) {
-      if (p.x > box.x1 && p.x < box.x2 && p.z > box.z1 && p.z < box.z2 && p.y < box.y2) {
+      if (p.x > box.x1 && p.x < box.x2 && p.z > box.z1 && p.z < box.z2 && p.y < box.y2 && p.y > (box.y1 ?? -1e9)) {
         issues.push({time: state.t, problem: box.name});
       }
     }

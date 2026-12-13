@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import * as T from '../../../engine/vendor/three.module.js';
-import {stateAt, KEYS, DURATION, FPS, CHAPTERS, BEARING_WINDOWS} from '../direction/choreography.js';
+import {stateAt, KEYS, DURATION, FPS, CHAPTERS, BEARING_WINDOWS, SHOTS} from '../direction/choreography.js';
 import {setCamera, focusPoints, projectedEnvelope} from '../direction/camera.js';
-import {conformRect, conformDisc} from '../environment/props.js';
-import {heightAt, SETS, SOLIDS} from '../environment/geography.js';
+import {heightAt, ZONES, SOLIDS, shoreX, SEA_LEVEL} from '../world/layout.js';
+import {hookMissile, HOOK} from '../story/paths.js';
 const file = name => new URL('../' + name, import.meta.url);
 const narration = JSON.parse(readFileSync(file('narration.json'), 'utf8'));
 const normalize = s => s.replace(/\s+/g, ' ').trim();
@@ -49,17 +49,32 @@ test('caption timing is finite, ordered, non-overlapping and in the programme', 
   }
 });
 
-test('airfield world: gentle plain, rim hills, flat runway, grounded sets', () => {
-  const mid = heightAt(0, 0);
-  assert.ok(Number.isFinite(mid) && mid > 0 && mid < 20, 'plain is low and gentle');
-  assert.ok(heightAt(0, 1300) > 70, 'rim hills rise at the world edge');
-  const rw1 = heightAt(SETS.runway.x - 250, SETS.runway.z);
-  const rw2 = heightAt(SETS.runway.x + 250, SETS.runway.z);
-  assert.ok(Math.abs(rw1 - rw2) < 6, 'runway grade stays gentle');
-  for (const s of [SETS.lab, SETS.hangar, SETS.pad, SETS.lot, SETS.range]) {
-    assert.ok(Number.isFinite(heightAt(s.x, s.z)));
-  }
-  assert.ok(SOLIDS.length >= 7, 'audit volumes cover every building');
+test('one continuous world: level base and city, sea to the east, foothills inland', () => {
+  assert.equal(heightAt(0, 0), 0, 'base plain is level');
+  assert.equal(heightAt(ZONES.lot.x, ZONES.lot.z), 0, 'city plain is level');
+  for (const k of ['flag', 'ramp', 'loft', 'stand', 'hq', 'radar', 'workshop', 'lab', 'range', 'bunker', 'lot'])
+    assert.ok(Math.abs(heightAt(ZONES[k].x, ZONES[k].z)) < 0.01, `${k} is grounded on the plain`);
+  assert.ok(heightAt(ZONES.ship.x, ZONES.ship.z) < SEA_LEVEL - 3, 'the target ship floats on open sea');
+  assert.ok(shoreX(0) > ZONES.range.x + 100, 'the range sits on the coastal plain');
+  assert.ok(heightAt(-1500, 0) > 60, 'foothills rise inland');
+  assert.ok(SOLIDS.length >= 10, 'audit volumes cover the closed buildings');
+});
+
+test('every narration beat has a shot, in order, covering the whole programme', () => {
+  assert.equal(SHOTS[0].start, 0);
+  assert.ok(Math.abs(SHOTS.at(-1).end - DURATION) < 1e-9);
+  SHOTS.forEach((s, i) => {
+    if (i) assert.ok(Math.abs(s.start - SHOTS[i - 1].end) < 1e-9, `${s.id} starts where ${SHOTS[i - 1].id} ends`);
+    assert.ok(s.end > s.start && s.label.length > 2 && s.kind);
+    for (const [t] of (s.rel || s.keys)) assert.ok(t >= s.start - 0.01 && t <= s.end + 0.01, `${s.id} key ${t} inside its beat`);
+  });
+  const at = t => stateAt(t).shot;
+  // Spot-check that the picture is on the words being spoken.
+  for (const [t, id] of [[2.5, 'loading'], [5, 'messenger'], [10.4, 'chase'], [14.5, 'bombers'], [17, 'bombs'], [20.5, 'skinner'],
+    [23, 'laugh'], [26.5, 'whatif'], [33, 'slides'], [36, 'peck'], [41, 'employees'], [44.5, 'payroll'], [52, 'screen'], [58, 'pecking'],
+    [61, 'signals'], [68.5, 'three'], [70.5, 'compartments'], [73, 'combined'], [76, 'engineer'], [80, 'feathers'], [81.8, 'banner'],
+    [83.5, 'support'], [85.5, 'demo'], [87.5, 'track'], [90.5, 'general'], [93.5, 'hungry'], [98, 'cancel'], [99.2, '1944'],
+    [103.5, 'see-pigeon'], [105.4, 'remember'], [108, 'ancestor'], [111, 'pay'], [113.5, 'seeds']]) assert.equal(at(t), id, `beat at ${t}s`);
 });
 
 test('authored rail has strictly increasing times, no implicit teleport keys', () => {
@@ -81,14 +96,17 @@ test('all 2762 delivery poses protect focus, ground and buildings', () => {
     const s = stateAt(frame / FPS); setCamera(c, s);
     const [x, y, z] = c.position.toArray();
     assert.ok([x, y, z, ...c.quaternion.toArray()].every(Number.isFinite));
-    assert.ok(y - heightAt(x, z) > 0.7, `terrain ${s.t}`);
+    const clearance = y - heightAt(x, z);
+    assert.ok(clearance > 0.7, `terrain ${s.t}`);
     for (const box of SOLIDS) {
-      assert.ok(!(x > box.x1 && x < box.x2 && z > box.z1 && z < box.z2 && y < box.y2),
+      assert.ok(!(x > box.x1 && x < box.x2 && z > box.z1 && z < box.z2 && y < box.y2 && y > (box.y1 ?? -1e9)),
         `${box.name} ${s.t}`);
     }
     if (previous) {
       maxAngle = Math.max(maxAngle, c.quaternion.angleTo(previous.quaternion) * 180 / Math.PI);
-      maxStep = Math.max(maxStep, c.position.distanceTo(previous.position));
+      // Fast transfers may run quicker only high above the ground.
+      const step = c.position.distanceTo(previous.position);
+      maxStep = Math.max(maxStep, clearance > 30 ? step * 11 / 16 : step);
     }
     previous = c.clone();
     if (s.settled) {
@@ -102,7 +120,8 @@ test('all 2762 delivery poses protect focus, ground and buildings', () => {
     });
   }
   assert.ok(settled > 1400, `settled frames ${settled}`);
-  assert.ok(maxAngle < 3.1, `max angle ${maxAngle}`);
+  // Fast transfer → settle: whip-free turns (< 108°/s at 24 fps).
+  assert.ok(maxAngle < 4.5, `max angle ${maxAngle}`);
   assert.ok(maxStep < 11, `max step ${maxStep}`);
   // One-way sweep per settled beat; never turntable or reverse.
   BEARING_WINDOWS.forEach((w, i) => {
@@ -137,8 +156,10 @@ test('camera never parks: the rendered position keeps moving in every scene', ()
   for (let t = 0; t <= DURATION + 0.001; t += 0.25) {
     const s = stateAt(Math.min(t, DURATION)); setCamera(c, s);
     if (previous) {
+      // Close-ups drift slowly in metres but not in frame: scale by subject distance.
       const speed = c.position.distanceTo(previous) / 0.25;
-      if (speed < 0.2) {
+      const distance = c.position.distanceTo(new T.Vector3(...s.focus));
+      if (speed < Math.min(0.2, 0.03 * distance)) {
         run = run ? {start: run.start, end: t} : {start: t - 0.25, end: t};
         if (run.end - run.start >= 1.5) throw new Error(`camera parks at ${run.start.toFixed(2)}→${run.end.toFixed(2)}s`);
       } else run = null;
@@ -180,18 +201,14 @@ test('1.15x delivery speed is wired through player, renderer and finalizer', asy
 });
 
 
-test('surface meshes are placed at their authored world coordinates, not the origin', () => {
-  for (const [geometry,x,z] of [
-    [conformRect(-230,260,560,44),-230,260],
-    [conformRect(515,515,84,64),515,515],
-    [conformDisc(450,-50,30),450,-50],
-  ]) {
-    geometry.computeBoundingBox(); const center=new T.Vector3();geometry.boundingBox.getCenter(center);
-    assert.ok(Math.abs(center.x-x)<.001 && Math.abs(center.z-z)<.001);
-    const pos=geometry.attributes.position;
-    for(let i=0;i<pos.count;i++)assert.ok(Math.abs(pos.getY(i)-heightAt(pos.getX(i),pos.getZ(i)))<.5);
-    geometry.dispose();
+test('the hook chase keeps the pigeon missile in frame all the way to the ship', () => {
+  const c = new T.PerspectiveCamera(46, 9 / 16, .15, 13000);
+  for (let t = 7.7; t < 11.5; t += 1 / 24) {
+    const s = stateAt(t); setCamera(c, s);
+    const p = new T.Vector3(...s.focus).project(c);  // the canopy and its pigeon pilot
+    assert.ok(p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1, `missile out of frame at ${t.toFixed(2)}`);
   }
+  assert.ok(HOOK.impact > 12 && HOOK.impact < 13.3, 'impact lands on "pretty good at it"');
 });
 
 test('foothills leave a skyline instead of enclosing the camera in a mountain bowl', () => {
@@ -217,18 +234,16 @@ test('filtered camera keeps the horizon level throughout the full take', () => {
 });
 
 
-test('electronics sentence keeps a clear north-side eyeline instead of looking through the hangar', () => {
+test('headquarters beats look into the open south front: electronics, stamp, then the 1944 calendar', () => {
   const camera=new T.PerspectiveCamera(46,9/16,.15,13000);
-  const target=new T.Vector3(159.8,7,-108);
-  const hangar=new T.Box3(new T.Vector3(124,-100,-96),new T.Vector3(176,19,-64));
-  for(let t=94.6;t<=100.46;t+=1/24){
+  const H=ZONES.hq;
+  for(let t=96.2;t<=99.4;t+=1/24){
     setCamera(camera,stateAt(t));
-    assert.ok(camera.position.z<-118,`office camera on wrong side at ${t}`);
-    const toTarget=target.clone().sub(camera.position);
-    const ray=new T.Ray(camera.position.clone(),toTarget.clone().normalize());
-    const hit=ray.intersectBox(hangar,new T.Vector3());
-    assert.ok(!hit||hit.distanceTo(camera.position)>toTarget.length(),`hangar blocks electronics at ${t}`);
-    const projected=target.clone().project(camera);
-    assert.ok(Math.abs(projected.x)<.72&&Math.abs(projected.y)<.55,`electronics drifts out of frame at ${t}`);
+    assert.ok(camera.position.z>H.z-H.d/2+1&&camera.position.x>H.x-H.w/2&&camera.position.x<H.x+H.w/2,`office camera outside the cutaway at ${t}`);
+  }
+  for(const [t,target] of [[96.8,[-97.5,1.5,-50.5]],[98.1,[-81.4,0.95,-47.4]],[99.2,[-81.1,3.5,-53.4]]]){
+    setCamera(camera,stateAt(t));
+    const p=new T.Vector3(...target).project(camera);
+    assert.ok(Math.abs(p.x)<.8&&Math.abs(p.y)<.85&&p.z<1,`subject out of frame at ${t}`);
   }
 });

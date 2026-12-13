@@ -1,23 +1,11 @@
 /** Browser-side depth-tested ID pass: unlike a colour heuristic, this proves
  * the intended mesh is on screen rather than a similar patch of sky/terrain.
  * No screenshot viewer/cache is involved. Called with page.evaluate(). */
-export async function measureVisibility(time) {
+export async function measureVisibility({time, names}) {
   window.setT(time);
   const T = await import('/engine/vendor/three.module.js');
   const {scene, camera, renderer} = window.__dbg;
-  const focus = new T.Vector3(...window.frameInfo.focus);
-  const targets = [];
-  scene.traverse(object => {
-    const name = object.name;
-    const nearFocus = object.getWorldPosition(new T.Vector3()).distanceTo(focus) < 15;
-    if (time < 14 && name === 'missile' && object.visible ||
-        time >= 30 && time < 45 && name === 'pigeon' && nearFocus ||
-        time >= 47 && time < 64 && name === 'guidance-screen' ||
-        time >= 66 && time < 75 && name === 'pigeon' && nearFocus ||
-        time >= 94.5 && time <= 100.5 && ['electronic-guidance-unit','cancel-pigeon-crate'].includes(name) ||
-        time >= 99.2 && time <= 100.5 && name === 'cancellation-stamp' ||
-        time >= 108 && name === 'hero-pigeon') targets.push(object);
-  });
+  const targets = names.map(name => scene.getObjectByName(name)).filter(Boolean);
   const saved = [];
   scene.traverse(object => {
     if (!object.isMesh) return;
@@ -47,7 +35,7 @@ export async function measureVisibility(time) {
       let count = 0; const bounds = [360, 640, 0, 0];
       for (let y = 0; y < 640; y++) for (let x = 0; x < 360; x++) {
         const i = (y * 360 + x) * 4;
-        if (pixels[i] > 200 && pixels[i + 1] < 10 && pixels[i + 2] < 10) {
+        if (pixels[i] > 150 && pixels[i + 1] < 10 && pixels[i + 2] < 10) {
           count++; bounds[0] = Math.min(x, bounds[0]); bounds[1] = Math.min(y, bounds[1]);
           bounds[2] = Math.max(x, bounds[2]); bounds[3] = Math.max(y, bounds[3]);
         }

@@ -16,52 +16,40 @@ try{
  assert.equal(await page.evaluate(()=>window.renderError),undefined);
  const audit=await page.evaluate(()=>window.auditCamera());
  assert.equal(audit.issues.length,0);assert.equal(audit.settledBounds.length,0);assert.equal(audit.repeatedOrbits,false);
- for(const t of [0,4,8,12,16,19,24,27,31,36,41,45,49,51,53,58,62,67,71,75,78,83,87,91,94.6,95.2,96,97,98.2,99,99.5,100.3,101.5,103,105.4,107,110,113]){
+ for(const t of [0,2.6,5,8,10.5,13,14.5,17,20.5,23.5,26.5,30,33,36,38,41,44.5,47,48.5,50,52.5,55.5,58.5,61,63.5,66.5,70.7,73.5,76,78.3,80,82.3,83.6,85.7,87.7,90.5,93.5,95.2,96.8,98.2,99.2,101,103.3,105.4,108,111,114]){
   const frame=await page.evaluate(t=>{window.setT(t);return window.frameInfo},t);
   assert.equal(frame.time,t);assert.ok(frame.drawCalls>0&&frame.triangles>0);
   assert.ok(frame.terrainClearance>.7,`camera must clear terrain at ${t}s; clearance=${frame.terrainClearance}`);samples.push(frame);
-  if(t===8||t===51||t===110){
-   const visible=await page.evaluate(t=>{
-    const c=document.querySelector('#film').getContext('2d');
-    const k=c.canvas.width/360;
-    const base=t===8?[120,280,120,70]:t===51?[192,295,44,34]:[140,215,85,110];
-    const rect=base.map(v=>Math.round(v*k));
-    const a=c.getImageData(...rect).data;
-    let count=0;for(let i=0;i<a.length;i+=4){const [r,g,b]=[a[i],a[i+1],a[i+2]];
-     if(t===8){const sum=r+g+b,gb=g-b,gr=g-r;if(sum<500&&gb>15&&gb<55&&gr>4&&gr<48&&r>50)count++;} // lit olive missile
-     else if(t===51){if(g>200&&b>185&&g-r>60)count++;}                // vivid teal target screen
-     else{const rb=r-b,rg=r-g;if(rb>28&&rb<95&&rg>10&&rg<55&&r>95&&r<205)count++;}} // dusk-lit pigeon
-    return count;
-   },t);
-   const need=t===8?250:t===51?200:500;
-   const what=t===8?'The pigeon missile on the hook flight':t===51?'The teal nose-cone target screen':'The parking-lot pigeon';
-   assert.ok(visible>need,`${what} must remain visibly present at ${t}s; pixels=${visible} need>${need}`);
-  }
  }
+ // Golden hour: the parking-lot ending is warmer than the daylight lab.
+ const warmth=await page.evaluate(ts=>ts.map(t=>{window.setT(t);const c=document.querySelector('#film').getContext('2d');
+   const a=c.getImageData(0,0,c.canvas.width,Math.round(c.canvas.height*.3)).data;let r=0,b=0;for(let i=0;i<a.length;i+=4){r+=a[i];b+=a[i+2];}return r/b;}),[8,112]);
+ assert.ok(warmth[1]>warmth[0]+.08,`dusk ending must be warmer: ${warmth}`);
  await page.selectOption('#shot','36');
  assert.equal(await page.evaluate(()=>window.frameInfo.time),36);
  assert.equal(await page.locator('#quality option').count(),3);
  await page.evaluate(()=>window.setCaptions(false));await page.evaluate(()=>window.setCaptions(true));
+ // Depth-tested ID pass: the object the narration names is really on screen.
  const visibility=[];
- for(const [t,need] of [[6,1500],[36,550],[51,250],[70,200],[94.6,1200],[96,1500],[98.2,2000],[99.5,500],[100.3,650],[110,2500]]) {
-   const mask=await page.evaluate(measureVisibility,t);visibility.push(mask);
-   const expected=t===70||t===99.5||t===100.3?3:t>=94.5&&t<=100.5?2:1;
-   assert.equal(mask.results.length,expected,`intended subject count at ${t}s`);
+ for(const [t,names,need] of [
+  [2.6,['hook-missile'],1500],[5.2,['messenger-pigeon'],600],[8,['hook-missile'],400],[10.5,['hook-missile-pigeon'],1500],
+  [26.5,['pitch-pigeon'],300],[36,['choice-card'],500],[44.5,['payroll-pigeon-0'],300],[52.5,['guidance-screen'],2000],
+  [70.7,['bay-pigeon-0','bay-pigeon-1','bay-pigeon-2'],300],[80,['briefing-pigeon'],300],[82.3,['project-pigeon-banner'],1500],
+  [93.5,['hungry-pigeon-0','hungry-pigeon-1','hungry-pigeon-2'],80],[98.6,['cancellation-stamp'],300],[99.2,['calendar-1944'],800],
+  [105.4,['hero-pigeon'],5000],[108,['museum-poster'],5000],[111,['hero-pigeon','pay-screen'],300]]) {
+   const mask=await page.evaluate(measureVisibility,{time:t,names});visibility.push(mask);
+   assert.equal(mask.results.length,names.length,`named subjects exist at ${t}s`);
    for(const r of mask.results)assert.ok(r.pixels>need,`${r.name} depth-tested visibility at ${t}s: ${r.pixels} > ${need}`);
  }
- for(const [t,expected] of [[98.4,false],[99.2,true]]) {
+ for(const [t,expected] of [[98.4,false],[98.6,true]]) {
    const shown=await page.evaluate(t=>{window.setT(t);return window.__dbg.scene.getObjectByName('cancellation-stamp').visible;},t);
    assert.equal(shown,expected,`stamp must follow the spoken cancellation cue at ${t}s`);
  }
  const stats=await page.evaluate(()=>window.worldStats);
- assert.equal(stats.pigeonCompartments,3);assert.equal(stats.trainingCages,3);
- assert.equal(stats.parkedAircraft,6);assert.equal(stats.lotCars,7);
- assert.equal(stats.worldSets,7);assert.equal(stats.cast,11);
- assert.ok(stats.sharedLandAndSeabed);
- assert.ok(stats.grassTufts>2500);assert.equal(stats.landscapeStones,320);
- assert.equal(stats.dressingTrees,64);assert.equal(stats.groundSegments,40000);
- assert.ok(stats.staticDressingBatches<40,'rich dressing is GPU-batched');
- assert.equal(stats.runwayLengthMeters,560);assert.equal(stats.rangeRadiusMeters,30);
+ assert.equal(stats.pigeonCompartments,3);assert.equal(stats.trainingBoxes,6);assert.equal(stats.holdingCages,8);
+ assert.equal(stats.worldSets,6);assert.ok(stats.cast>=45,'populated with rigged cartoon characters');
+ assert.equal(stats.bombers,3);assert.equal(stats.craters,10);assert.ok(stats.cityBuildings>300);
+ assert.ok(stats.trees>1000&&stats.grassTufts>5000);assert.ok(stats.lotCars>=10);
  assert.equal(stats.repeatedOrbitController,false);
  assert.deepEqual(errors,[],'No WebGL shader compilation or JavaScript runtime errors');
  const output=path.join(ROOT,'output/pigeon-missile/browser-test.json');await mkdir(path.dirname(output),{recursive:true});

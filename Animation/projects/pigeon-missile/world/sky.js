@@ -18,7 +18,7 @@ function palette(env) {
   return p;
 }
 
-export function buildAtmosphere(scene) {
+export function buildSky(scene) {
   const day = new T.Color(DAY.sky);
   scene.background = day.clone(); scene.fog = new T.Fog(day, 650, 3600);
   const hemi = new T.HemisphereLight(DAY.hemi, DAY.ground, DAY.hemiI); scene.add(hemi);

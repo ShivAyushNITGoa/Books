@@ -16,16 +16,42 @@ Cue transcription (direction only, never spoken). Spoken text lives in script.tx
 | Ch7 | [DRAMATIC] |
 | Ch9 | [ENDING, WITTY] |
 
-## Visual direction
+## Visual direction (narration-driven redesign)
 
-- Continuous WWII-era world: airfield, bombing range, Skinner's training lab, exhibition
-  hangar with nose-cone cutaway, launch pad, cancellation desk corner, modern parking lot —
-  one heightfield, camera travels between them one-way.
-- Fast, professional pace: short settled beats (4–9 s), crisp transit legs, no barrel-roll,
-  no pendulum sway, no orbiting. Smooth Gaussian-aimed one-way rails only.
-- Captions-only overlay (no panels/labels); word highlight `#ffd97a`.
-- Tone: playful, dry, a little absurd — light palette by day, warm dusk for the cancellation,
-  ordinary modern parking lot for the punchline.
+The picture follows the voice-over beat by beat. `story/shots.js` is the shot list: one
+entry per narration beat (word times from `audio/words.json`) naming the place, the
+subject, and the camera keys. `direction/choreography.js` turns it into one continuous
+take; `tests/production.test.mjs` spot-checks that the right beat is on screen at 33
+narration times.
+
+**One continuous world** (`world/layout.js` map, metres, +x east, +z south), built from
+dimensional geometry with rigged Dario-style cartoon characters (51 people) and pigeons:
+
+- Airfield: runway, hangars, tower, barracks, parked aircraft, flag party, marching squad.
+- Launch ramp with the hook missile (technician loads the pigeon), messenger loft.
+- Viewing stand + demo table, tracking screen, hungry-pigeon cage; supply convoy road.
+- HQ with open south front: electronics room (radar PPI, oscilloscope, tubes), director's
+  desk (CANCELLED stamp at 98.05 s), 1944 calendar; radar tower behind.
+- Workshop hangar: PROJECT PIGEON banner, Skinner's blueprint table, cutaway nose-cone
+  mock-up (three screens, three harnessed pigeons, partitions, pulses to the tail servos),
+  engineer's chalkboard briefing with officers and the walking "feathers" pigeon.
+- Skinner's laboratory: pitch outside (laughing officers), slide screen, six training
+  boxes with employee pigeons, payroll desk paid in seeds.
+- Bombing range, bunker with observers, beach, lighthouse, sea with the target ship;
+  three bombers and ten off-target craters.
+- South of the highway: the modern city (364 buildings rise as the camera flies over at
+  ~100–102 s), parking lot with the hero pigeon, museum poster, pay station, kid with seeds.
+
+**Camera grammar:** establish → enter → reveal; fast transfer → settle. Nearly every set
+faces south, so the lens mostly looks north and crabs between sets instead of
+whip-panning. The hook flight is shot in the missile's own frame (close-up on the pigeon
+pilot at 10.1–10.9 s). The stand chapter narrows the lens to 30° so Skinner, the screen
+and the general are framed from one side. Limits (tested): < 4.5°/frame, < 11 m/frame
+(< 16 m/frame only above 30 m), no roll, terrain clearance > 0.7 m, never inside a
+building shell.
+
+Captions-only overlay: 2–3 words, no background, active word `#ffd97a`.
+
 
 
 ## Visual rebuild — Full HD revision
