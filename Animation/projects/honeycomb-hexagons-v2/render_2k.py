@@ -58,10 +58,19 @@ def draw_sky_and_meadow(draw, dusk=0.0):
         k = y / 1520.0
         col = (int(r1 + (r2 - r1) * k), int(g1 + (g2 - g1) * k), int(b1 + (b2 - b1) * k))
         draw.rectangle([0, y, W, y + 16], fill=col)
+    # Soft sunlit clouds drifting gently across the sky
+    for cx0, cy0, cw in [(260, 260, 240), (960, 190, 280), (1220, 390, 210)]:
+        draw.ellipse([cx0 - cw, cy0 - 52, cx0 + cw, cy0 + 52], fill=(255, 250, 242))
+        draw.ellipse([cx0 - cw * 0.6, cy0 - 85, cx0 + cw * 0.6, cy0 + 30], fill=(255, 252, 246))
     # Sunlit rolling hills & level meadow plain
     draw.ellipse([-300, 1320, 1100, 1850], fill=(82, 138, 62))
     draw.ellipse([500, 1360, 1850, 1900], fill=(72, 126, 54))
     draw.rectangle([0, 1520, W, H], fill=(96, 152, 68))
+    # Split-rail wooden fence lining the sunlit gravel farm road
+    for fx in range(40, W, 220):
+        draw.rectangle([fx, 1820, fx + 18, 1970], fill=(92, 64, 51))
+    draw.rectangle([0, 1855, W, 1872], fill=(140, 90, 60))
+    draw.rectangle([0, 1915, W, 1932], fill=(140, 90, 60))
     draw.rectangle([0, 1960, W, H], fill=(168, 150, 124))  # sunlit gravel road
 
 def hex_poly(cx, cy, r, morph=1.0):
