@@ -60,7 +60,7 @@
   <script type="module">
     import * as THREE from './vendor/three.module.js';
     import {
-      createModernEarth3D, createBigBangQuarks3D, createCosmicDawn3D, createSolarAccretion3D,
+      createCosmicBackdrop3D, createModernEarth3D, createBigBangQuarks3D, createCosmicDawn3D, createSolarAccretion3D,
       createTheiaMoon3D, createFirstOceansWorld3D, drawOriginLifeWorld2D, createSnowballEukaryotes3D
     } from './world/vol1/index.js';
     import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=7';
@@ -179,6 +179,8 @@
     dirLight.position.set(10, 6, 10);
     scene3.add(dirLight);
 
+    const cosmicBackdrop = createCosmicBackdrop3D();
+    scene3.add(cosmicBackdrop.group);
     const activeGrp = new THREE.Group();
     scene3.add(activeGrp);
     let ctrl3D = null;
@@ -260,6 +262,8 @@
 
       if (p.mode === '3D' && ctrl3D) {
         const subProg = p.kind === 'bigbang' ? (p.bbStart + (p.bbEnd - p.bbStart) * prog) : prog;
+        // Strictly zero stars during Part 4 Big Bang; vast continuous Milky Way cosmos everywhere else
+        cosmicBackdrop.update(t, p.id !== 4);
         ctrl3D.update(t, subProg);
         // Dynamic Carrington-style per-shot 3D camera angles
         if (p.id === 4) { camera3.position.set(Math.sin(t * 0.25) * 1.4, 0.8, 6.2 + prog * 3.0); }

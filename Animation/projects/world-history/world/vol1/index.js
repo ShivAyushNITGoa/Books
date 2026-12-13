@@ -1,4 +1,5 @@
 // Barrel registry for all Volume 1 · Chapter 1 dedicated visual world modules
+export { createCosmicBackdrop3D } from './cosmic-backdrop.js';
 export { createModernEarth3D } from './shot-modern-earth.js';
 export { createBigBangQuarks3D } from './shot-bigbang-quarks.js';
 export { createCosmicDawn3D } from './shot-cosmic-dawn.js';
