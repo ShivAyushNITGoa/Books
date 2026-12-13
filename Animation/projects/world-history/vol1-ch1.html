@@ -60,8 +60,7 @@
   <script type="module">
     import * as THREE from './vendor/three.module.js';
     import {
-      createCosmicBackdrop3D, createModernEarth3D, drawGreatRewindOverlay, createBigBangQuarks3D, createCosmicDawn3D, createSolarAccretion3D,
-      createTheiaMoon3D, createFirstOceansWorld3D, drawOriginLifeWorld2D, createSnowballEukaryotes3D
+      createCosmicBackdrop3D, createUnifiedChapter1World, drawGreatRewindOverlay, drawOriginLifeWorld2D
     } from './world/vol1/index.js';
     import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=7';
     import { ProceduralSFX } from './audio/sfx.js';
@@ -181,9 +180,8 @@
 
     const cosmicBackdrop = createCosmicBackdrop3D();
     scene3.add(cosmicBackdrop.group);
-    const activeGrp = new THREE.Group();
-    scene3.add(activeGrp);
-    let ctrl3D = null;
+    const unifiedWorld = createUnifiedChapter1World();
+    scene3.add(unifiedWorld.root);
 
     function loadPart(i, autoplay = false) {
       idx = Math.max(0, Math.min(PARTS.length - 1, i));
@@ -195,20 +193,6 @@
       mapFrame.classList.toggle('vis', p.mode === 'MAP_REWIND');
       threeCanvas.classList.toggle('vis', p.mode === '3D');
       twoDCanvas.classList.toggle('vis', p.mode === '2D');
-
-      while (activeGrp.children.length) activeGrp.remove(activeGrp.children[0]);
-      ctrl3D = null;
-      if (p.mode === '3D') {
-        if (p.id === 1) ctrl3D = createModernEarth3D(false);
-        else if (p.id === 2) ctrl3D = createModernEarth3D(true);
-        else if (p.id === 4) ctrl3D = createBigBangQuarks3D();
-        else if (p.id === 5) ctrl3D = createCosmicDawn3D();
-        else if (p.id === 6) ctrl3D = createSolarAccretion3D();
-        else if (p.kind === 'theia') ctrl3D = createTheiaMoon3D();
-        else if (p.kind === 'oceans') ctrl3D = createFirstOceansWorld3D();
-        else if (p.kind === 'snowball') ctrl3D = createSnowballEukaryotes3D();
-        activeGrp.add(ctrl3D.group);
-      }
 
       audio.src = `./audio/vol-01/part-${String(p.id).padStart(2,'0')}.mp3`;
       if (idx + 1 < PARTS.length) preAudio.src = `./audio/vol-01/part-${String(PARTS[idx+1].id).padStart(2,'0')}.mp3`;
@@ -260,17 +244,10 @@
       const fo = idx === PARTS.length - 1 ? 0 : Math.max(0, (prog - 0.97) / 0.03);
       fadeEl.style.opacity = Math.min(0.9, Math.max(fi, fo)).toFixed(3);
 
-      if (p.mode === '3D' && ctrl3D) {
-        const subProg = p.kind === 'bigbang' ? (p.bbStart + (p.bbEnd - p.bbStart) * prog) : prog;
+      if (p.mode === '3D') {
         // Strictly zero stars during Part 4 Big Bang; vast continuous Milky Way cosmos everywhere else
         cosmicBackdrop.update(t, p.id !== 4);
-        ctrl3D.update(t, subProg);
-        // Dynamic Carrington-style per-shot 3D camera angles
-        if (p.id === 4) { camera3.position.set(Math.sin(t * 0.25) * 1.4, 0.8, 6.2 + prog * 3.0); }
-        else if (p.id === 7) { camera3.position.set(Math.cos(prog * Math.PI) * 2.4, 1.8 - prog * 0.8, 8.6 - prog * 1.4); }
-        else if (p.id === 10) { camera3.position.set(Math.sin(t * 0.2) * 1.8, 2.2 - prog * 1.4, 7.8); }
-        else { camera3.position.set(Math.sin(t * 0.18) * 1.2, 1.3, 9.0 - Math.sin(prog * Math.PI * 2) * 1.3); }
-        camera3.lookAt(0, 0, 0);
+        unifiedWorld.update(t, p.id, prog, camera3);
         renderer.render(scene3, camera3);
       } else if (p.mode === 'MAP_REWIND') {
         try {

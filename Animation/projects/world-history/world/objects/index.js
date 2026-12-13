@@ -23,3 +23,4 @@ export { createSkyscraperCity3D } from './skyscraper-city.js';
 export { createStromatoliteReef3D } from './stromatolite-reef.js';
 export { createRefrigerator3D } from './refrigerator-gag.js';
 export { createFlintSparks3D } from './flint-sparks.js';
+export { createDarioCharacter3D } from './dario-character.js';
