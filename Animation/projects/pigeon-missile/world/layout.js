@@ -76,6 +76,23 @@ export const SOLIDS = [
   {name: 'workshop-back', x1: 277, x2: 323, z1: -68, z2: -64, y2: 15},
   {name: 'lab-roof', x1: 422, x2: 458, z1: -55, z2: -37, y2: 10.4, y1: 8.6},
   {name: 'lab-back', x1: 422, x2: 458, z1: -56, z2: -52, y2: 10},
+  // Side walls, front wall pieces, door leaves and partitions of the open
+  // interiors (thin slabs): the camera enters only through the openings.
+  {name: 'hq-west', x1: -107, x2: -106.4, z1: -54, z2: -38, y2: 8.2},
+  {name: 'hq-east', x1: -73.6, x2: -73, z1: -54, z2: -38, y2: 8.2},
+  {name: 'hq-partition', x1: -90.4, x2: -89.6, z1: -54, z2: -42, y2: 8},
+  {name: 'workshop-west', x1: 277, x2: 277.7, z1: -67, z2: -37, y2: 13},
+  {name: 'workshop-east', x1: 322.3, x2: 323, z1: -67, z2: -37, y2: 13},
+  {name: 'workshop-front-w', x1: 277, x2: 288, z1: -37.7, z2: -36.9, y2: 13},
+  {name: 'workshop-front-e', x1: 312, x2: 323, z1: -37.7, z2: -36.9, y2: 13},
+  {name: 'workshop-gable', x1: 277, x2: 323, z1: -37.7, z2: -36.9, y1: 10.4, y2: 15.5},
+  {name: 'workshop-leaf-w', x1: 280.8, x2: 288.2, z1: -36.8, z2: -36.1, y2: 10.5},
+  {name: 'workshop-leaf-e', x1: 311.8, x2: 319.2, z1: -36.8, z2: -36.1, y2: 10.5},
+  {name: 'lab-west', x1: 422, x2: 422.6, z1: -55, z2: -37, y2: 10.4},
+  {name: 'lab-east', x1: 457.4, x2: 458, z1: -55, z2: -37, y2: 10.4},
+  {name: 'lab-front-w', x1: 422, x2: 437, z1: -37.6, z2: -36.9, y2: 10.4},
+  {name: 'lab-front-e', x1: 443, x2: 458, z1: -37.6, z2: -36.9, y2: 10.4},
+  {name: 'lab-door-head', x1: 437, x2: 443, z1: -37.6, z2: -36.9, y1: 5.1, y2: 10.4},
   {name: 'radar-tower', x1: -132, x2: -124, z1: -78, z2: -70, y2: 15},
   {name: 'lighthouse', x1: 984, x2: 996, z1: -336, z2: -324, y2: 34},
 ];

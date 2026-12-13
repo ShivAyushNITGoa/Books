@@ -42,13 +42,31 @@ dimensional geometry with rigged Dario-style cartoon characters (51 people) and 
 - South of the highway: the modern city (364 buildings rise as the camera flies over at
   ~100–102 s), parking lot with the hero pigeon, museum poster, pay station, kid with seeds.
 
-**Camera grammar:** establish → enter → reveal; fast transfer → settle. Nearly every set
-faces south, so the lens mostly looks north and crabs between sets instead of
-whip-panning. The hook flight is shot in the missile's own frame (close-up on the pigeon
-pilot at 10.1–10.9 s). The stand chapter narrows the lens to 30° so Skinner, the screen
-and the general are framed from one side. Limits (tested): < 4.5°/frame, < 11 m/frame
-(< 16 m/frame only above 30 m), no roll, terrain clearance > 0.7 m, never inside a
-building shell.
+**Camera grammar (rev 3 direction):** establish → enter → reveal; fast transfer → settle.
+
+- *No parked holds.* Every beat carries one motivated move authored in subject
+  space (`orbit` keys: distance, bearing, elevation around the subject): push-ins
+  on the line that matters (Skinner, the hero pigeon), slow arcs for parallax
+  (laugh trio, loft, payroll), crane reveals ("The design included three" rises
+  from one bird to all three, then top-down over the partitions), trucks along
+  rows (training boxes, the convoy), and an orbit around the parking-lot pigeon.
+- *Composition:* the aim sits slightly below the subject so it reads in the
+  upper-middle of the portrait frame, clear of the 2–3 word captions.
+- *Transfers look where they are going:* as soon as a beat ends the lens swings
+  (rate-limited) onto the NEXT subject and travels toward it, so transfers show
+  the destination arriving instead of empty ground or blank walls. `travel`
+  shots (out of the lab to the workshop, out of the workshop to the banner, the
+  climb from HQ to the city) slerp the view direction between their keys.
+- *Doorways and props:* eye-only `via` waypoints thread the lab door, the
+  workshop door, around the HQ partition, over the blast wall and the demo
+  screen. Side walls, front wall pieces, door leaves and the HQ partition are
+  camera no-go slabs in `SOLIDS`, so the tests catch any pass through a wall.
+- *Signals:* the pulse is followed from the screens down the main line to the
+  tail servo, looking aft along the hull so the line runs up the portrait frame.
+
+Limits (tested): < 4.5°/frame, < 11 m/frame (< 16 m/frame only above 30 m), no
+roll, terrain clearance > 0.7 m, never inside a solid, one-way bearing sweep per
+settled beat (75°, or the shot's `sweep` for the lot orbit and poster arc).
 
 Captions-only overlay: 2–3 words, no background, active word `#ffd97a`.
 

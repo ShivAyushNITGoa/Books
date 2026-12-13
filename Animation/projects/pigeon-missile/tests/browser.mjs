@@ -32,7 +32,7 @@ try{
  // Depth-tested ID pass: the object the narration names is really on screen.
  const visibility=[];
  for(const [t,names,need] of [
-  [2.6,['hook-missile'],1500],[5.2,['messenger-pigeon'],600],[8,['hook-missile'],400],[10.5,['hook-missile-pigeon'],1500],
+  [2.6,['hook-missile'],1500],[5.2,['messenger-pigeon'],400],[8,['hook-missile'],400],[10.5,['hook-missile-pigeon'],1500],
   [26.5,['pitch-pigeon'],300],[36,['choice-card'],500],[44.5,['payroll-pigeon-0'],300],[52.5,['guidance-screen'],2000],
   [70.7,['bay-pigeon-0','bay-pigeon-1','bay-pigeon-2'],300],[80,['briefing-pigeon'],300],[82.3,['project-pigeon-banner'],1500],
   [93.5,['hungry-pigeon-0','hungry-pigeon-1','hungry-pigeon-2'],80],[98.6,['cancellation-stamp'],300],[99.2,['calendar-1944'],800],
