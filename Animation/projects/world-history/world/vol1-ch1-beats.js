@@ -1,8 +1,29 @@
 // Dense beat-by-beat narration-synced visual overlay shots for Volume 1 · Chapter 1 (Parts 1..10)
+const SHOT_NAMES = {
+  1: ['ORBITAL 2026 EARTH', 'SMARTPHONES & NETWORKS', 'THE REFRIGERATOR GAG', 'BORDER ILLUSION'],
+  2: ['99.99% BORDERLESS', 'NO KINGS · NO WI-FI', 'ROCKS TO PYRAMIDS', 'OCEANS TO THE MOON'],
+  3: ['BORDERS DISSOLVE', 'PYRAMIDS UN-BUILD', 'MAMMOTH & PANGAEA', 'CHAPTER 1 TITLE'],
+  4: ['PLANCK SINGULARITY', 'METRIC EXPANSION', 'QUARKS → PROTONS', 'HYDROGEN & HELIUM'],
+  5: ['DARK COSMOS', 'COSMIC DAWN STARS', 'FUSION CORE (C·O·Fe)', 'SUPERNOVA STARDUST'],
+  6: ['MILKY WAY NEBULA', 'YELLOW SUN IGNITES', 'ACCRETION DISK', 'MOLTEN PROTO-EARTH'],
+  7: ['HADEAN MAGMA EARTH', 'THEIA APPROACHES', 'THEIA IMPACT RING', 'MOON & 23.5° TILT'],
+  8: ['VOLCANIC CRUST', 'COMET ICE DELIVERY', 'MILLION-YEAR RAIN', 'HYDROTHERMAL VENTS'],
+  9: ['RNA & FIRST CELLS', 'MICROBIAL PLANET', 'CYANOBACTERIA RISE', 'OXYGEN RELEASE (O₂)'],
+  10: ['RUSTED OCEANS & O₃', 'SNOWBALL EARTH', 'VOLCANIC THAW', 'EUKARYOTIC CELLS']
+};
+
 export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
   ctx.clearRect(0, 0, W, H);
   ctx.save();
   ctx.font = '700 14px Inter, system-ui, sans-serif';
+
+  // Broadcast Shot-ID Pill (bottom-left above control bar)
+  const bi = Math.min(3, Math.floor(prog * 4));
+  const shotLbl = `SHOT ${String(partId).padStart(2,'0')}.${bi + 1} · ${(SHOT_NAMES[partId] || [])[bi] || ''}`;
+  ctx.fillStyle = 'rgba(2,6,23,0.78)'; ctx.strokeStyle = 'rgba(245,158,11,0.55)'; ctx.lineWidth = 1.2;
+  const sw = ctx.measureText(shotLbl).width + 24;
+  ctx.beginPath(); ctx.roundRect(20, H - 118, sw, 28, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'left'; ctx.fillText(shotLbl, 32, H - 99);
 
   const pill = (x, y, text, color = '#fbbf24', bg = 'rgba(2,6,23,0.82)') => {
     const w = ctx.measureText(text).width + 26;
