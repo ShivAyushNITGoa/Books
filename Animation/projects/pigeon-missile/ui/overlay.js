@@ -16,27 +16,25 @@ function captions(c, time, cues) {
   // cue shows with no highlight (it may appear a beat early to stay readable).
   let active = -1;
   for (let i = 0; i < spans.length; i++) if (time >= spans[i][0]) active = i;
-  // 2–3 words on one line, no background band: large heavy type, dark outline
-  // and a soft shadow keep it readable over sky, grass and interiors.
-  let size = 56;
+  // 2–3 words on one line, no background of any kind (no band, no dark
+  // outline, no blurred halo): large type with only a thin, crisp drop shadow.
+  let size = 80;
   const fit = () => { c.font = `${size}px Caption`; const space = c.measureText(' ').width;
     return {space, widths: words.map(word => c.measureText(word).width)}; };
   let {space, widths} = fit();
   const lineWidth = () => widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
-  while (lineWidth() > 640 && size > 38) { size -= 2; ({space, widths} = fit()); }
+  while (lineWidth() > 660 && size > 56) { size -= 2; ({space, widths} = fit()); }
   let x = 360 - lineWidth() / 2;
   const baseY = 1090;
   c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.miterLimit = 2;
   words.forEach((word, index) => {
     const isActive = index === active;
-    const wy = isActive ? baseY - 3 : baseY;
+    const wy = isActive ? baseY - 4 : baseY;
     c.save();
-    c.shadowColor = '#0a1a22b0'; c.shadowBlur = 14; c.shadowOffsetY = 3;
-    c.lineWidth = size * 0.2; c.strokeStyle = '#10262f';
-    c.strokeText(word, x, wy);
-    c.restore();
+    c.shadowColor = '#0a1a22cc'; c.shadowBlur = 0; c.shadowOffsetX = 2; c.shadowOffsetY = 3;
     c.fillStyle = isActive ? '#ffd97a' : '#fffaf0';
     c.fillText(word, x, wy);
+    c.restore();
     x += widths[index] + space;
   });
 }

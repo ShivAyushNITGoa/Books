@@ -198,6 +198,8 @@ test('1.15x delivery speed is wired through player, renderer and finalizer', asy
   assert.match(overlay, /isActive \? '#ffd97a'/);
   assert.match(overlay, /cue\.words\.map\(w => \[w\.start, w\.end\]\)/);
   assert.doesNotMatch(overlay, /createLinearGradient\(0, 950/);  // no caption background band
+  assert.doesNotMatch(overlay, /strokeText|shadowBlur = [1-9]/);   // no outline or blurred halo behind captions
+  assert.match(overlay, /let size = 80;/);                          // large caption type
 });
 
 
