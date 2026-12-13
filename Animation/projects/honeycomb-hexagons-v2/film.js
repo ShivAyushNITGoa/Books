@@ -3,7 +3,8 @@
 import { T } from './world/kit.js';
 import { buildSky } from './world/sky.js';
 import { buildTerrain } from './world/terrain.js';
-import { buildAllSets } from './world/sets.js';
+import { buildDressing } from './world/dressing.js';
+import { buildAllSets } from './world/sets.js?rev=3';
 import { stateAt, auditCamera } from './direction/choreography.js';
 import { DURATION } from './story/shots.js';
 import { drawOverlay } from './ui/overlay.js?rev=2';
@@ -26,6 +27,7 @@ const scene = new T.Scene();
 const camera = new T.PerspectiveCamera(46, W / H, 0.15, 2000);
 const sky = buildSky(scene);
 buildTerrain(scene);
+buildDressing(scene);
 const sets = buildAllSets(scene);
 
 const audio = document.getElementById('vo');

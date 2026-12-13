@@ -71,7 +71,9 @@ export function buildAllSets(scene) {
     s2.add(h);
     z2Hexes.push(h);
   });
-  // Crossed-out 3D calculator resting on the table
+  // Crossed-out 3D calculator + 3D Square & Triangle props resting on the table
+  box(s2, 0xfb923c, [-2.7, 1.45, 0.55], [0.65, 0.65, 0.35]);
+  rod(s2, 0xa78bfa, [-0.3, 1.45, 0.55], 0.42, 0.42, 0.35, [Math.PI / 2, 0, 0]);
   const calc = new T.Group();
   calc.position.set(2.5, 1.5, 0.75);
   box(calc, 0x334155, [0, 0, 0], [0.65, 0.85, 0.14]);
@@ -96,6 +98,9 @@ export function buildAllSets(scene) {
       s3.add(c);
     }
   }
+  // 3D Animated Wax-Saving Meter mounted beside the Pantry Rack (matches narration!)
+  box(s3, 0x1e293b, [4.6, 2.6, 0.2], [1.4, 3.2, 0.24]);
+  const meterBar = box(s3, 0x4ade80, [4.6, 1.3, 0.36], [0.65, 2.4, 0.14]);
   scene.add(s3);
 
   // =========================================================================
@@ -167,6 +172,11 @@ export function buildAllSets(scene) {
         h.position.set(h.userData.tx + (h.userData.i % 2 === 0 ? -1 : 1) * 1.6 * (1 - p), h.userData.ty, 0);
       });
       calc.visible = t > 16.5;
+
+      // Animate 3D Wax-Saving Meter during Part 3 (19.6s - 38.7s)
+      const mP = clamp((t - 23.0) / 8.0);
+      meterBar.scale.y = Math.max(0.05, mP);
+      meterBar.position.y = 1.4 + 1.2 * mP;
 
       const morph = easeInOut(clamp((t - 47.0) / 6.5));
       z4Round.scale.setScalar(1 - morph * 0.99);
