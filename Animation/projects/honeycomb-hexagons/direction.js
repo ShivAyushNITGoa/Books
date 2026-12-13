@@ -1,6 +1,6 @@
-// Carrington-Event-style authored camera direction for Honeycomb Hexagons Short
-// Bounded local-tangent Hermite spline + opticalParameter + 25 narration-synced world-space shots.
-// Zero periodic sine wobble; every shot is authored to match the exact narration beat.
+// Upgraded Carrington-Event-style authored camera direction for the Vast 3D World
+// Opens with a sweeping aerial crane shot over the sunlit valley, mountains, forest,
+// and apiary barn before diving smoothly into the monumental honeycomb canyon.
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -31,59 +31,55 @@ function opticalParameter(u, near, far) {
   return Math.expm1(Math.log(ratio) * u) / (ratio - 1);
 }
 
-// 6 parts mapped to normalized global timeline [0..6]
-// Each entry: [fractionInPart, cameraPosition, cameraTarget]
 export const PART_SHOTS = [
-  // PART 0 — THE HOOK (Zone 1: z = 0, Sunlit Meadow & Bee Architect)
+  // PART 0 — THE HOOK: Sweeping aerial valley crane -> dive to Bee Architect & Honeycomb
   [
-    [0.00, [-4.8, 2.8, 16.5], [0.5, -0.2, 0.0]],     // Wide sunlit meadow establishing shot
-    [0.24, [2.6, 1.0, 6.2], [2.2, 0.2, -1.6]],       // Push in on glowing 3D hexagonal cells
-    [0.50, [-3.6, 0.5, 5.4], [-1.35, -0.1, 1.4]],    // Swing to close-up of Bee Architect's glasses
-    [0.78, [-2.4, -0.4, 4.4], [-1.35, 0.35, 1.4]],   // Low-angle hero shot as graduation cap drops
-    [0.96, [0.0, 4.2, -6.5], [0.0, 1.2, -26.0]],     // Lift UP through hive arch toward Zone 2
+    [0.00, [-14.0, 9.5, 32.0], [0.0, 0.5, 0.0]],     // High sweeping aerial over sunlit valley, barn & forest
+    [0.24, [3.2, 1.4, 7.0], [2.0, 0.2, -1.6]],       // Swoop in on glowing 3D hexagonal cells
+    [0.50, [-3.8, 0.6, 5.2], [-1.35, -0.1, 1.4]],    // Intimate close-up on Bee Architect's glasses
+    [0.78, [-2.2, -0.5, 4.3], [-1.35, 0.35, 1.4]],   // Low-angle hero shot as graduation cap drops
+    [0.96, [2.4, 4.8, -8.0], [0.0, 1.2, -28.0]],     // Banked lift through grand hive arch into Zone 2
   ],
-  // PART 1 — THE MYSTERY (Zone 2: z = -34, Geometry Lab)
+  // PART 1 — THE MYSTERY: Geometry Lab (Circles, Squares, Triangles vs Hexagons + Calculator)
   [
-    [0.04, [-2.8, 2.9, -23.5], [0.0, 1.8, -34.0]],   // Descend facing blue cylinders & red gaps
-    [0.36, [2.2, -0.4, -24.2], [0.0, -1.6, -34.0]],  // Tilt down to golden hexagons snapping together
-    [0.68, [4.6, -2.8, -26.8], [2.8, -3.5, -32.8]],  // Frame crossed-out 3D calculator
-    [0.95, [0.0, 3.6, -44.0], [0.0, 1.0, -64.0]],    // Transfer forward into Pantry Hall
+    [0.04, [-3.4, 3.0, -23.0], [0.0, 1.8, -34.0]],   // Descend facing blue cylinders, squares & triangles
+    [0.36, [2.6, -0.4, -24.0], [0.0, -1.6, -34.0]],  // Tilt down to golden hexagons snapping together
+    [0.68, [4.6, -2.7, -26.8], [2.8, -3.5, -32.8]],  // Swing right to frame crossed-out 3D calculator
+    [0.95, [-2.6, 4.2, -45.0], [0.0, 1.0, -64.0]],   // Sweeping banked flight down the honeycomb canyon
   ],
-  // PART 2 — THE BIG REVEAL (Zone 3: z = -68, Towering Honeycomb Pantry Hall)
+  // PART 2 — THE BIG REVEAL: Towering Honeycomb Pantry Hall
   [
-    [0.04, [-4.5, 2.2, -55.5], [0.0, 1.2, -68.0]],   // Sweeping wide angle across pantry vaults
-    [0.44, [3.2, 1.8, -58.0], [0.0, 1.4, -68.0]],    // Diagonal push along golden honey cells
-    [0.78, [0.2, 0.4, -54.5], [0.0, 0.6, -68.0]],    // Balanced frame for Wax-Saving Meter
-    [0.96, [0.0, 3.2, -79.0], [0.0, 0.4, -100.0]],   // Glide into Warm Wax Physics Chamber
+    [0.04, [-5.2, 2.6, -54.5], [0.0, 1.2, -68.0]],   // Wide dramatic angle across towering pantry vaults
+    [0.44, [3.6, 1.9, -57.5], [0.0, 1.4, -68.0]],    // Diagonal push along glistening honey cells
+    [0.78, [0.2, 0.4, -54.2], [0.0, 0.6, -68.0]],    // Balanced frame for Wax-Saving Meter
+    [0.96, [2.8, 3.8, -80.0], [0.0, 0.4, -100.0]],   // Banked glide into Warm Wax Physics Chamber
   ],
-  // PART 3 — THE SCIENCE TWIST (Zone 4: z = -104, Warm Wax Morph Chamber)
+  // PART 3 — THE SCIENCE TWIST: Warm Wax Morph Chamber
   [
-    [0.04, [-3.0, 1.2, -92.5], [0.0, 0.0, -104.0]],  // Medium shot of rounded wax tubes + worker bee
-    [0.40, [0.8, 0.4, -95.8], [0.0, 0.0, -104.0]],   // Macro push-in as warm amber glow rises
-    [0.76, [-1.4, -0.3, -97.2], [0.0, 0.0, -104.0]], // Slow hero inspect of crisp 120° hexagonal walls
-    [0.96, [0.0, 2.8, -116.0], [0.0, -0.6, -138.0]], // Sweep toward Grand Honeycomb Cathedral
+    [0.04, [-3.4, 1.4, -92.0], [0.0, 0.0, -104.0]],  // Medium shot of rounded wax tubes + worker bee
+    [0.40, [1.0, 0.4, -95.5], [0.0, 0.0, -104.0]],   // Macro push-in as warm amber glow rises
+    [0.76, [-1.5, -0.3, -97.0], [0.0, 0.0, -104.0]], // Hero inspect of crisp 120° hexagonal walls
+    [0.96, [-2.6, 3.2, -116.0], [0.0, -0.6, -138.0]],// Sweep toward Grand Honeycomb Cathedral
   ],
-  // PART 4 — THE PAYOFF (Zone 5: z = -142, Grand Cathedral + Proud Bee Architect)
+  // PART 4 — THE PAYOFF: Grand Honeycomb Cathedral + Proud Bee Architect
   [
-    [0.04, [-1.8, -0.9, -135.2], [0.0, -1.4, -139.8]], // Intimate close-up on proud Bee Architect
-    [0.46, [1.6, 0.4, -129.0], [0.0, -0.5, -142.0]],   // Sweeping pull-back revealing giant cathedral
-    [0.82, [0.0, -0.8, -125.5], [0.0, -0.8, -142.0]],  // Heroic wide frame with $0 Debt stamp
-    [0.97, [0.0, 2.4, -155.0], [0.0, 0.2, -178.0]],    // Final glide into Mr. Syn Sanctuary
+    [0.04, [-1.9, -0.9, -135.0], [0.0, -1.4, -139.8]], // Intimate close-up on proud Bee Architect
+    [0.46, [2.2, 0.6, -128.0], [0.0, -0.5, -142.0]],   // Sweeping pull-back revealing giant cathedral
+    [0.82, [0.0, -0.8, -124.8], [0.0, -0.8, -142.0]],  // Heroic wide frame with $0 Debt stamp
+    [0.97, [2.2, 2.8, -155.0], [0.0, 0.2, -178.0]],    // Final glide into Mr. Syn Sanctuary
   ],
-  // PART 5 — THE ENDING (Zone 6: z = -182, Mr. Syn Branded Sanctuary)
+  // PART 5 — THE ENDING: Mr. Syn Branded Sanctuary
   [
-    [0.05, [-2.6, 1.2, -169.0], [0.0, 0.2, -182.0]],   // Smooth arrival on rotating hexagonal emblem
-    [0.52, [0.0, 0.2, -170.5], [0.0, 0.2, -182.0]],    // Centered iconic hero frame for Mr. Syn
-    [1.00, [0.0, 0.2, -168.0], [0.0, 0.2, -182.0]],    // Gentle continuous pull-back outro
+    [0.05, [-3.0, 1.4, -168.5], [0.0, 0.2, -182.0]],   // Smooth arrival on rotating hexagonal emblem
+    [0.52, [0.0, 0.2, -170.2], [0.0, 0.2, -182.0]],    // Centered iconic hero frame for Mr. Syn
+    [1.00, [0.0, 0.3, -167.2], [0.0, 0.2, -182.0]],    // Gentle continuous pull-back outro
   ],
 ];
 
-// Flatten into global keys on timeline t in [0..6]
 const KEYS = PART_SHOTS.flatMap((shots, partIdx) =>
   shots.map(([frac, position, target]) => ({ t: partIdx + frac, position, target }))
 );
 
-// Carrington Event bounded local tangents (prevents fast-transfer overshoot)
 function computeTangent(i) {
   const k = KEYS[i];
   const left = KEYS[Math.max(0, i - 1)];

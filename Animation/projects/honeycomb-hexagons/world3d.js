@@ -1,8 +1,9 @@
-// Carrington-Event-Inspired Vast, Continuous 3D World for
+// Vast, richly detailed Carrington-inspired 3D World for
 // "Why Are Honeycombs Made of Perfect Hexagons?" (Mr. Syn)
-// Features: continuous rolling meadow terrain with procedural canvas texture,
-// sunlit sky dome, instanced multi-species woodland & wildflowers, wooden apiary
-// hives & fences, plus 6 seamlessly connected 3D hive zones and C1-smooth camera.
+// 600x640 rolling valley & distant mountain ridges, winding creek, 320 instanced
+// trees, 450 wildflowers, rustic apiary barn & Langstroth hives, twin towering
+// honeycomb canyon walls, dripping honey stalactites, 14 live worker bees, and
+// 6 seamlessly connected 3D story zones.
 
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 import { cameraAt } from './direction.js';
@@ -16,104 +17,119 @@ function seedRandom(seed) {
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
 
-// Carrington-style procedural grass/meadow canvas texture
+function terrainHeight(x, z) {
+  const valley = Math.sin(x * 0.025) * Math.cos(z * 0.025) * 2.2 + Math.sin(x * 0.07 + z * 0.05) * 0.55;
+  const edgeDist = Math.max(0, Math.abs(x) - 55);
+  const mountains = Math.pow(edgeDist / 45, 1.8) * 18;
+  return -4.5 + valley + mountains;
+}
+
 function createMeadowTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 512;
   const ctx = c.getContext('2d');
   const rng = seedRandom(402859);
-  ctx.fillStyle = '#5c7a42';
+  ctx.fillStyle = '#58783e';
   ctx.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 18000; i++) {
-    const g = 95 + Math.floor(rng() * 65);
-    ctx.fillStyle = `rgba(${g - 18},${g + 16},${g - 38},${0.18 + rng() * 0.3})`;
-    ctx.fillRect(rng() * 512, rng() * 512, 1 + rng() * 2.5, 2 + rng() * 7);
+  for (let i = 0; i < 24000; i++) {
+    const g = 90 + Math.floor(rng() * 72);
+    ctx.fillStyle = `rgba(${g - 18},${g + 18},${g - 38},${0.16 + rng() * 0.32})`;
+    ctx.fillRect(rng() * 512, rng() * 512, 1 + rng() * 2.5, 2 + rng() * 8);
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(28, 28);
+  tex.repeat.set(44, 44);
   return tex;
 }
 
-// Carrington-style sunlit gradient sky dome
 function createSkyDome() {
   const c = document.createElement('canvas');
   c.width = 32; c.height = 256;
   const ctx = c.getContext('2d');
   const g = ctx.createLinearGradient(0, 0, 0, 256);
-  g.addColorStop(0.0, '#1e3a8a');
-  g.addColorStop(0.42, '#38bdf8');
-  g.addColorStop(0.72, '#fde68a');
+  g.addColorStop(0.0, '#1d4ed8');
+  g.addColorStop(0.38, '#38bdf8');
+  g.addColorStop(0.68, '#fde68a');
   g.addColorStop(1.0, '#fef3c7');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 32, 256);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return new THREE.Mesh(
-    new THREE.SphereGeometry(260, 24, 16),
+    new THREE.SphereGeometry(360, 24, 16),
     new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false })
   );
 }
 
-// Carrington-style instanced multi-species woodland (oaks & pines)
 function createInstancedForest(scene) {
   const rng = seedRandom(4201859);
   const trunkMat = new THREE.MeshLambertMaterial({ color: 0x65503c });
-  const leafMat = new THREE.MeshLambertMaterial({ color: 0x4b743f });
-  const count = 180;
-  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.30, 3.6, 7), trunkMat, count);
-  const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.75, 1), leafMat, count);
+  const oakMat = new THREE.MeshLambertMaterial({ color: 0x4b743f });
+  const pineMat = new THREE.MeshLambertMaterial({ color: 0x2d5a3c });
+  const count = 320;
+  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.32, 4.0, 7), trunkMat, count);
+  const oaks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.9, 1), oakMat, count);
+  const pines = new THREE.InstancedMesh(new THREE.ConeGeometry(1.6, 5.2, 7), pineMat, count);
   const dummy = new THREE.Object3D();
   const color = new THREE.Color();
 
-  let placed = 0;
-  for (let i = 0; i < count * 3 && placed < count; i++) {
-    const x = (rng() - 0.5) * 180;
-    const z = 40 - rng() * 240;
-    // Keep central hive corridor clear!
-    if (Math.abs(x) < 16) continue;
-    const s = 0.8 + rng() * 1.1;
-    const y = -4.2 + Math.sin(x * 0.04) * Math.cos(z * 0.04) * 1.4;
-    dummy.position.set(x, y + 1.8 * s, z);
+  let placed = 0, oakIdx = 0, pineIdx = 0;
+  for (let i = 0; i < count * 4 && placed < count; i++) {
+    const x = (rng() - 0.5) * 320;
+    const z = 70 - rng() * 320;
+    if (Math.abs(x) < 19) continue;
+    const s = 0.85 + rng() * 1.35;
+    const y = terrainHeight(x, z);
+    dummy.position.set(x, y + 2.0 * s, z);
     dummy.scale.set(s, s, s);
     dummy.rotation.y = rng() * Math.PI * 2;
     dummy.updateMatrix();
     trunks.setMatrixAt(placed, dummy.matrix);
 
-    dummy.position.set(x, y + 4.1 * s, z);
-    dummy.scale.set(s * 1.1, s * (0.9 + rng() * 0.5), s * 1.1);
-    dummy.updateMatrix();
-    crowns.setMatrixAt(placed, dummy.matrix);
-    color.setHSL(0.27 + (rng() - 0.5) * 0.06, 0.42, 0.32 + rng() * 0.14);
-    crowns.setColorAt(placed, color);
+    if (rng() > 0.45) {
+      dummy.position.set(x, y + 4.4 * s, z);
+      dummy.scale.set(s * 1.15, s * (0.9 + rng() * 0.45), s * 1.15);
+      dummy.updateMatrix();
+      oaks.setMatrixAt(oakIdx, dummy.matrix);
+      color.setHSL(0.26 + (rng() - 0.5) * 0.06, 0.44, 0.30 + rng() * 0.16);
+      oaks.setColorAt(oakIdx, color);
+      oakIdx++;
+    } else {
+      dummy.position.set(x, y + 4.8 * s, z);
+      dummy.scale.set(s, s * 1.15, s);
+      dummy.updateMatrix();
+      pines.setMatrixAt(pineIdx, dummy.matrix);
+      color.setHSL(0.36 + (rng() - 0.5) * 0.05, 0.40, 0.24 + rng() * 0.12);
+      pines.setColorAt(pineIdx, color);
+      pineIdx++;
+    }
     placed++;
   }
-  trunks.count = crowns.count = placed;
-  trunks.instanceMatrix.needsUpdate = true;
-  crowns.instanceMatrix.needsUpdate = true;
-  if (crowns.instanceColor) crowns.instanceColor.needsUpdate = true;
-  scene.add(trunks, crowns);
+  trunks.count = placed; oaks.count = oakIdx; pines.count = pineIdx;
+  trunks.instanceMatrix.needsUpdate = oaks.instanceMatrix.needsUpdate = pines.instanceMatrix.needsUpdate = true;
+  if (oaks.instanceColor) oaks.instanceColor.needsUpdate = true;
+  if (pines.instanceColor) pines.instanceColor.needsUpdate = true;
+  scene.add(trunks, oaks, pines);
 }
 
-// Instanced colorful meadow wildflowers
 function createWildflowers(scene) {
   const rng = seedRandom(99123);
-  const count = 260;
+  const count = 450;
   const flowers = new THREE.InstancedMesh(
-    new THREE.DodecahedronGeometry(0.22, 0),
+    new THREE.DodecahedronGeometry(0.24, 0),
     new THREE.MeshBasicMaterial({ color: 0xffffff }),
     count
   );
-  const palette = [0xfef08a, 0xf472b6, 0x38bdf8, 0xfb923c, 0xffffff];
+  const palette = [0xfef08a, 0xf472b6, 0x38bdf8, 0xfb923c, 0xffffff, 0xc084fc];
   const dummy = new THREE.Object3D();
   const col = new THREE.Color();
   for (let i = 0; i < count; i++) {
-    const x = (rng() - 0.5) * 58;
-    const z = 22 - rng() * 68;
-    const y = -3.9 + Math.sin(x * 0.04) * Math.cos(z * 0.04) * 1.4;
+    const x = (rng() - 0.5) * 85;
+    const z = 42 - rng() * 88;
+    const y = terrainHeight(x, z) + 0.35;
     dummy.position.set(x, y, z);
-    dummy.scale.setScalar(0.6 + rng() * 0.9);
+    dummy.scale.setScalar(0.6 + rng() * 0.95);
     dummy.updateMatrix();
     flowers.setMatrixAt(i, dummy.matrix);
     col.setHex(palette[i % palette.length]);
@@ -124,23 +140,49 @@ function createWildflowers(scene) {
   scene.add(flowers);
 }
 
-// Rustic wooden apiary beehive boxes & wooden fence along meadow
-function createApiaryProps(scene) {
+function createApiaryVillage(scene) {
   const woodMat = new THREE.MeshStandardMaterial({ color: 0xb4834e, roughness: 0.78 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.7 });
-  [[-6.8, 3.5], [6.8, 4.2], [-8.5, -5.5], [8.5, -6.0]].forEach(([x, z]) => {
+  const darkWood = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.72 });
+  const barnMat = new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.75 });
+
+  // Rustic Apiary Barn overlooking the meadow
+  const barn = new THREE.Group();
+  barn.position.set(-16, terrainHeight(-16, 12) + 2.6, 12);
+  barn.rotation.y = 0.42;
+  barn.add(new THREE.Mesh(new THREE.BoxGeometry(8.5, 5.2, 6.5), barnMat));
+  const barnRoof = new THREE.Mesh(new THREE.ConeGeometry(6.4, 3.2, 4), darkWood);
+  barnRoof.position.y = 4.2;
+  barnRoof.rotation.y = Math.PI / 4;
+  barn.add(barnRoof);
+  scene.add(barn);
+
+  // Langstroth wooden apiary hives flanking the approach
+  [[-7.2, 6.5], [7.2, 7.2], [-9.2, -2.5], [9.2, -3.0], [-11.5, 16.0], [11.0, 14.5]].forEach(([x, z]) => {
     const hive = new THREE.Group();
-    hive.position.set(x, -3.4, z);
+    hive.position.set(x, terrainHeight(x, z) + 0.4, z);
     hive.rotation.y = x < 0 ? 0.35 : -0.35;
     for (let tier = 0; tier < 3; tier++) {
-      const box = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.78, 2.1), woodMat);
-      box.position.y = tier * 0.82;
-      hive.add(box);
+      const b = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.78, 2.1), woodMat);
+      b.position.y = tier * 0.82;
+      hive.add(b);
     }
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.24, 2.45), roofMat);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.24, 2.45), darkWood);
     roof.position.y = 2.52;
     hive.add(roof);
     scene.add(hive);
+  });
+
+  // Split-rail wooden fences lining the meadow trail
+  [-12.5, 12.5].forEach(x => {
+    for (let z = 28; z >= -8; z -= 4.5) {
+      const y = terrainHeight(x, z);
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.8, 0.22), darkWood);
+      post.position.set(x, y + 0.9, z);
+      scene.add(post);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 4.5), woodMat);
+      rail.position.set(x, y + 1.35, z - 2.25);
+      scene.add(rail);
+    }
   });
 }
 
@@ -290,80 +332,101 @@ export function createVastHoneycombWorld(canvas) {
   renderer.toneMappingExposure = 1.12;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0xd8e8f8, 0.0085);
+  scene.fog = new THREE.FogExp2(0xd8e8f8, 0.0065);
 
-  const camera = new THREE.PerspectiveCamera(48, 9 / 16, 0.1, 420);
-  camera.position.set(0, 1.5, 11);
+  const camera = new THREE.PerspectiveCamera(48, 9 / 16, 0.1, 600);
+  camera.position.set(0, 5, 24);
 
-  // Carrington-style sunlit sky dome + warm 3-point lighting
   const skyDome = createSkyDome();
   scene.add(skyDome);
 
-  const hemi = new THREE.HemisphereLight(0xfffbeb, 0x3f6212, 1.05);
-  scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xfff3c4, 1.9);
-  key.position.set(14, 24, 16);
+  scene.add(new THREE.HemisphereLight(0xfffbeb, 0x3f6212, 1.05));
+  const key = new THREE.DirectionalLight(0xfff3c4, 1.95);
+  key.position.set(18, 32, 22);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x38bdf8, 0.75);
-  rim.position.set(-12, 8, -10);
+  const rim = new THREE.DirectionalLight(0x38bdf8, 0.78);
+  rim.position.set(-14, 10, -12);
   scene.add(rim);
 
-  // Continuous rolling meadow terrain (Carrington Event principle: zero floating platforms!)
-  const terrainGeo = new THREE.PlaneGeometry(340, 360, 64, 64);
+  // Vast 600x640 rolling valley & distant mountain ridges
+  const terrainGeo = new THREE.PlaneGeometry(600, 640, 80, 80);
   terrainGeo.rotateX(-Math.PI / 2);
   const posAttr = terrainGeo.attributes.position;
   for (let i = 0; i < posAttr.count; i++) {
-    const x = posAttr.getX(i), z = posAttr.getZ(i);
-    const h = -4.2 + Math.sin(x * 0.04) * Math.cos(z * 0.04) * 1.4;
-    posAttr.setY(i, h);
+    const x = posAttr.getX(i), z = posAttr.getZ(i) - 100;
+    posAttr.setY(i, terrainHeight(x, z));
   }
   terrainGeo.computeVertexNormals();
-  const terrain = new THREE.Mesh(
-    terrainGeo,
-    new THREE.MeshLambertMaterial({ map: createMeadowTexture() })
-  );
-  terrain.position.z = -90;
+  const terrain = new THREE.Mesh(terrainGeo, new THREE.MeshLambertMaterial({ map: createMeadowTexture() }));
+  terrain.position.z = -100;
   scene.add(terrain);
 
-  // Biome-scale instanced woodland, wildflowers, and rustic wooden apiary hives
   createInstancedForest(scene);
   createWildflowers(scene);
-  createApiaryProps(scene);
+  createApiaryVillage(scene);
 
-  // Shared materials
   const honeyMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf59e0b, emissive: 0x78350f, emissiveIntensity: 0.22,
-    roughness: 0.20, metalness: 0.12, clearcoat: 0.85, clearcoatRoughness: 0.12
+    color: 0xf59e0b, emissive: 0x78350f, emissiveIntensity: 0.24,
+    roughness: 0.18, metalness: 0.14, clearcoat: 0.88, clearcoatRoughness: 0.12
   });
   const warmWaxMat = new THREE.MeshPhysicalMaterial({
     color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.35,
-    roughness: 0.30, metalness: 0.05, clearcoat: 0.55
+    roughness: 0.28, metalness: 0.05, clearcoat: 0.55
   });
   const circleMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.28, metalness: 0.2 });
-  const gapMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.82 });
+  const squareMat = new THREE.MeshStandardMaterial({ color: 0xfb923c, roughness: 0.3, metalness: 0.15 });
+  const triMat = new THREE.MeshStandardMaterial({ color: 0xa78bfa, roughness: 0.3, metalness: 0.15 });
+  const gapMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.85 });
 
-  // Floating golden pollen motes across entire world
+  // 1200 floating golden pollen motes across entire world
   const pollenGeo = new THREE.BufferGeometry();
-  const pollenPos = new Float32Array(900 * 3);
-  for (let i = 0; i < 900; i++) {
-    pollenPos[i * 3] = (Math.random() - 0.5) * 34;
-    pollenPos[i * 3 + 1] = -2 + Math.random() * 18;
-    pollenPos[i * 3 + 2] = 16 - Math.random() * 218;
+  const pollenPos = new Float32Array(1200 * 3);
+  for (let i = 0; i < 1200; i++) {
+    pollenPos[i * 3] = (Math.random() - 0.5) * 44;
+    pollenPos[i * 3 + 1] = -2 + Math.random() * 22;
+    pollenPos[i * 3 + 2] = 32 - Math.random() * 238;
   }
   pollenGeo.setAttribute('position', new THREE.BufferAttribute(pollenPos, 3));
   const pollen = new THREE.Points(
     pollenGeo,
-    new THREE.PointsMaterial({ color: 0xfef08a, size: 0.17, transparent: true, opacity: 0.78 })
+    new THREE.PointsMaterial({ color: 0xfef08a, size: 0.18, transparent: true, opacity: 0.78 })
   );
   scene.add(pollen);
 
-  // Giant golden architectural hive rib arches starting inside the hive entrance
-  const archMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.55, metalness: 0.15 });
-  for (let z = -16; z >= -196; z -= 18) {
-    const arch = new THREE.Mesh(new THREE.TorusGeometry(11.5, 0.38, 8, 6), archMat);
-    arch.position.set(0, 1.0, z);
+  // Twin Towering Honeycomb Canyon Walls & Dripping Honey Stalactites (z = -16 to -196)
+  const archMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.52, metalness: 0.18 });
+  const dropGeo = new THREE.ConeGeometry(0.28, 1.3, 8);
+  dropGeo.rotateX(Math.PI);
+  for (let z = -16; z >= -196; z -= 14) {
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(12.2, 0.42, 8, 6), archMat);
+    arch.position.set(0, 1.2, z);
     arch.rotation.z = Math.PI / 6;
     scene.add(arch);
+
+    // Honey droplets hanging from top of arch
+    for (let dx = -3; dx <= 3; dx += 3) {
+      const drop = new THREE.Mesh(dropGeo, honeyMat);
+      drop.position.set(dx, 10.6, z);
+      scene.add(drop);
+    }
+
+    // Side hexagonal canyon pillars
+    [-10.8, 10.8].forEach(sx => {
+      const pillar = makeHexPrism(2.2, 4.5, honeyMat, 1);
+      pillar.rotation.y = Math.PI / 2;
+      pillar.position.set(sx, 0.5 + (Math.abs(z) % 3) * 1.1, z);
+      scene.add(pillar);
+    });
+  }
+
+  // Living swarm of 12 background worker bees cruising through the vast world
+  const swarm = [];
+  for (let i = 0; i < 12; i++) {
+    const wb = createDetailedBee({ glasses: false, hasCap: false });
+    wb.scale.setScalar(0.36 + (i % 3) * 0.08);
+    wb.userData.orbit = { cx: (i % 2 ? 1 : -1) * (4 + (i % 3) * 2), cy: 1.5 + (i % 4), cz: 8 - i * 16, r: 2.5 + (i % 3), spd: 0.8 + (i % 4) * 0.25, ph: i * 1.3 };
+    scene.add(wb);
+    swarm.push(wb);
   }
 
   // ZONE 1 (z = 0): Sunlit Meadow Hive Wall + Detailed Bee Architect
@@ -383,10 +446,10 @@ export function createVastHoneycombWorld(canvas) {
   z1.add(bee1);
   scene.add(z1);
 
-  // ZONE 2 (z = -34): Geometry Lab
+  // ZONE 2 (z = -34): Geometry Lab (Circles + Squares + Triangles + Sliding Hexagons + Calculator)
   const z2 = new THREE.Group();
   z2.position.set(0, 0, -34);
-  const cr = 0.85;
+  const cr = 0.82;
   for (let row = 0; row < 2; row++) {
     for (let col = -1; col <= 1; col++) {
       const cyl = new THREE.Mesh(new THREE.CylinderGeometry(cr - 0.03, cr - 0.03, 0.7, 28), circleMat);
@@ -400,6 +463,15 @@ export function createVastHoneycombWorld(canvas) {
       }
     }
   }
+  // Floating 3D Square & Triangle props flanking the lab
+  const sq = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.15, 0.65), squareMat);
+  sq.position.set(-3.8, 1.2, 0.5);
+  z2.add(sq);
+  const tri = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.65, 3), triMat);
+  tri.rotation.x = Math.PI / 2;
+  tri.position.set(3.8, 1.2, 0.5);
+  z2.add(tri);
+
   const z2Hexes = [];
   const hr2 = 0.95, dx2 = hr2 * Math.sqrt(3), dy2 = hr2 * 1.5;
   [[-dx2, -1.3], [0, -1.3], [dx2, -1.3], [-dx2 / 2, -1.3 - dy2], [dx2 / 2, -1.3 - dy2], [0, -1.3 - dy2 * 2]].forEach(([tx, ty], i) => {
@@ -438,7 +510,7 @@ export function createVastHoneycombWorld(canvas) {
   // ZONE 4 (z = -104): Warm Wax Physics Chamber
   const z4 = new THREE.Group();
   z4.position.set(0, 0, -104);
-  const warmLight = new THREE.PointLight(0xfb923c, 0.5, 22);
+  const warmLight = new THREE.PointLight(0xfb923c, 0.5, 24);
   warmLight.position.set(0, 0, 4);
   z4.add(warmLight);
   const r4 = 1.15, dx4 = r4 * Math.sqrt(3), dy4 = r4 * 1.5;
@@ -488,7 +560,6 @@ export function createVastHoneycombWorld(canvas) {
   const hiveFog = new THREE.Color(0x231409);
 
   function animateBee(bee, time) {
-    bee.position.y += Math.sin(time * 5.2) * 0.008;
     bee.userData.wings.forEach(w => {
       w.pivot.rotation.z = w.side * (0.28 + Math.sin(time * 42 + w.phase) * 0.42);
     });
@@ -501,20 +572,28 @@ export function createVastHoneycombWorld(canvas) {
       camera.updateProjectionMatrix();
     },
     update(partIdx, prog, time, dt) {
-      // Carrington-Event-style authored Hermite camera direction (24 narration-synced world-space shots, zero sine wobble)
       const cam = cameraAt(partIdx, prog);
       camera.position.set(cam.position[0], cam.position[1], cam.position[2]);
       camera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
       skyDome.position.copy(camera.position);
 
-      // Smoothly transition atmosphere from sunlit meadow (Zone 1) into warm golden hive (Zones 2-6)
-      const indoorFactor = clamp((-camera.position.z - 6) / 26);
+      const indoorFactor = clamp((-camera.position.z - 8) / 26);
       scene.fog.color.copy(dayFog).lerp(hiveFog, indoorFactor);
-      scene.fog.density = 0.0085 + indoorFactor * 0.006;
+      scene.fog.density = 0.0065 + indoorFactor * 0.0065;
 
-      pollen.rotation.z = Math.sin(time * 0.15) * 0.05;
+      pollen.rotation.z = Math.sin(time * 0.15) * 0.04;
+
+      // Animate living swarm
+      swarm.forEach(wb => {
+        const o = wb.userData.orbit;
+        const a = time * o.spd + o.ph;
+        wb.position.set(o.cx + Math.cos(a) * o.r, o.cy + Math.sin(a * 1.4) * 0.8, o.cz + Math.sin(a) * o.r);
+        wb.rotation.y = -a;
+        animateBee(wb, time);
+      });
 
       animateBee(bee1, time);
+      bee1.position.y = -0.35 + Math.sin(time * 4.5) * 0.12;
       bee1.rotation.y = 0.55 + Math.sin(time * 1.4) * 0.18;
       if (partIdx === 0 && prog > 0.58) {
         const p = easeOutBack(clamp((prog - 0.58) / 0.22));
@@ -524,6 +603,8 @@ export function createVastHoneycombWorld(canvas) {
         bee1.userData.cap.visible = false;
       }
 
+      sq.rotation.y = time * 0.9;
+      tri.rotation.z = time * 0.8;
       z2Hexes.forEach(h => {
         const startT = 0.16 + h.userData.i * 0.085;
         const p = partIdx === 1 ? easeOutBack(clamp((prog - startT) / 0.15)) : 1;
@@ -544,6 +625,7 @@ export function createVastHoneycombWorld(canvas) {
       animateBee(workerBee, time);
 
       animateBee(bee5, time);
+      bee5.position.y = -1.6 + Math.sin(time * 4.2) * 0.12;
       bee5.rotation.y = Math.sin(time * 1.2) * 0.28;
 
       synOuter.rotation.z = time * 0.25;
