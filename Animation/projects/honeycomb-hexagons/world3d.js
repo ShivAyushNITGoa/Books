@@ -43,6 +43,7 @@ export function createVastHoneycombWorld(canvas) {
   buildFlora(scene);
   buildApiaryVillage(scene);
   const props = buildCampusProps(scene);
+  const meadowLife = buildMeadowLife(scene);
   const refs = buildHoneycombWorld(scene);
 
   const dayFog = new THREE.Color(0xcce4f7);
@@ -73,6 +74,7 @@ export function createVastHoneycombWorld(canvas) {
 
       refs.pollen.rotation.z = Math.sin(time * 0.15) * 0.04;
       props.clouds.position.x = Math.sin(time * 0.04) * 8.0;
+      meadowLife.update(time);
 
       refs.swarm.forEach(wb => {
         const o = wb.userData.orbit;
