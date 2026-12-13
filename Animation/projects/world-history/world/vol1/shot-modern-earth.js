@@ -1,6 +1,6 @@
 // Dedicated 3D visual module for Volume 1 · Chapter 1 · Parts 1 & 2 (2026 Modern Earth -> Borderless Earth)
 import * as THREE from '../../vendor/three.module.js';
-import { createSmartphone3D, createGreatPyramid3D, createApolloLander3D } from '../objects/index.js';
+import { createSmartphone3D, createRefrigerator3D, createFlintSparks3D, createGreatPyramid3D, createApolloLander3D } from '../objects/index.js';
 
 const loader = new THREE.TextureLoader();
 
@@ -75,14 +75,13 @@ export function createModernEarth3D(dissolveMode = false) {
   group.add(ring1, ring2);
 
   // Foreground narrative 3D props synced to Parts 1 & 2
-  const phone = createSmartphone3D(0.65);
-  phone.group.position.set(3.6, -0.4, 1.4);
-  const pyramid = createGreatPyramid3D(0.45);
-  pyramid.group.position.set(-3.8, -0.9, 1.2);
-  const apollo = createApolloLander3D(0.65);
-  apollo.group.position.set(3.8, 0.9, 1.2);
-  if (!dissolveMode) group.add(phone.group);
-  else group.add(pyramid.group, apollo.group);
+  const phone = createSmartphone3D(0.65); phone.group.position.set(3.6, -0.4, 1.4);
+  const fridge = createRefrigerator3D(0.65); fridge.group.position.set(-3.7, -0.2, 1.3);
+  const flint = createFlintSparks3D(0.85); flint.group.position.set(-3.8, 0.9, 1.2);
+  const pyramid = createGreatPyramid3D(0.45); pyramid.group.position.set(-3.8, -0.9, 1.2);
+  const apollo = createApolloLander3D(0.65); apollo.group.position.set(3.8, 0.9, 1.2);
+  if (!dissolveMode) group.add(phone.group, fridge.group);
+  else group.add(flint.group, pyramid.group, apollo.group);
 
   return {
     group,
@@ -91,11 +90,13 @@ export function createModernEarth3D(dissolveMode = false) {
       clouds.rotation.y = t * 0.24;
       if (!dissolveMode) {
         phone.group.visible = prog > 0.12 && prog < 0.44;
-        phone.update(t);
+        fridge.group.visible = prog >= 0.44 && prog < 0.76;
+        phone.update(t); fridge.update(t);
       } else {
+        flint.group.visible = prog > 0.40 && prog < 0.65;
         pyramid.group.visible = prog > 0.55;
         apollo.group.visible = prog > 0.78;
-        pyramid.update(t); apollo.update(t);
+        flint.update(t); pyramid.update(t); apollo.update(t);
       }
       const vis = dissolveMode ? Math.max(0, 1.0 - prog * 2.2) : 1.0;
       satMat.opacity = vis;

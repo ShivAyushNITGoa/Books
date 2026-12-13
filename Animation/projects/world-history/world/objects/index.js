@@ -21,3 +21,5 @@ export { createSmartphone3D } from './smartphone.js';
 export { createCargoShip3D } from './cargo-ship.js';
 export { createSkyscraperCity3D } from './skyscraper-city.js';
 export { createStromatoliteReef3D } from './stromatolite-reef.js';
+export { createRefrigerator3D } from './refrigerator-gag.js';
+export { createFlintSparks3D } from './flint-sparks.js';
