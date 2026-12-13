@@ -16,25 +16,19 @@
     #beatCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:6; pointer-events:none; }
     .vis { opacity:1 !important; }
     #fade { position:absolute; inset:0; z-index:15; pointer-events:none; background:#020617; opacity:0; }
-    .top-hud { position:absolute; top:16px; left:20px; right:20px; z-index:20; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
-    .box { pointer-events:auto; background:var(--panel); border:1px solid var(--border); backdrop-filter:blur(10px); padding:10px 16px; border-radius:10px; }
-    .era { font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase; }
-    .ttl { font-size:16px; font-weight:700; margin-top:2px; }
-    .nav { pointer-events:auto; display:flex; gap:8px; }
-    .btn { background:var(--panel); border:1px solid var(--border); color:var(--text); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; cursor:pointer; }
+    .sub-wrap { position:absolute; left:50%; bottom:72px; transform:translateX(-50%); z-index:20; max-width:860px; width:calc(100% - 48px); text-align:center; pointer-events:none; }
+    .sub { display:inline-block; background:rgba(2,6,23,0.78); border:1px solid rgba(255,255,255,0.12); padding:8px 16px; border-radius:8px; font-size:15px; line-height:1.45; }
+    .bar { position:absolute; left:18px; right:18px; bottom:14px; z-index:20; background:rgba(8,16,30,0.78); border:1px solid rgba(148,163,184,0.2); backdrop-filter:blur(10px); border-radius:10px; padding:8px 14px; display:flex; align-items:center; gap:10px; transition:opacity 0.25s ease; }
+    .btn { background:rgba(15,23,42,0.85); border:1px solid rgba(148,163,184,0.25); color:var(--text); padding:6px 11px; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; }
     .btn.primary { background:var(--gold); color:#0b1120; border-color:var(--gold); }
-    .sub-wrap { position:absolute; left:50%; bottom:88px; transform:translateX(-50%); z-index:20; max-width:840px; width:calc(100% - 48px); text-align:center; pointer-events:none; }
-    .sub { display:inline-block; background:rgba(2,6,23,0.84); border:1px solid rgba(255,255,255,0.14); padding:10px 18px; border-radius:10px; font-size:16px; line-height:1.45; }
-    .bar { position:absolute; left:20px; right:20px; bottom:16px; z-index:20; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 16px; display:flex; align-items:center; gap:12px; }
-    .dots { flex:1; display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
-    .dot { height:8px; border-radius:999px; background:rgba(148,163,184,0.28); cursor:pointer; }
-    .dot.done { background:rgba(56,189,248,0.7); }
+    .dots { flex:1; display:grid; grid-template-columns:repeat(10,1fr); gap:5px; }
+    .dot { height:6px; border-radius:999px; background:rgba(148,163,184,0.28); cursor:pointer; }
+    .dot.done { background:rgba(56,189,248,0.75); }
     .dot.active { background:var(--gold); box-shadow:0 0 8px rgba(245,158,11,0.8); }
-    .time { font-size:12px; color:var(--muted); min-width:78px; text-align:right; font-variant-numeric:tabular-nums; }
-    #overlay { position:absolute; inset:0; z-index:30; background:radial-gradient(circle, rgba(15,23,42,0.82), rgba(2,6,23,0.96)); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:24px; }
-    #overlay h1 { font-size:clamp(26px,4vw,46px); font-weight:800; background:linear-gradient(90deg,#f8fafc,#fbbf24,#38bdf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    #overlay p { max-width:620px; color:#cbd5e1; font-size:16px; line-height:1.5; }
-    #startBtn { padding:14px 32px; font-size:16px; font-weight:700; border-radius:999px; border:none; background:var(--gold); color:#0b1120; cursor:pointer; box-shadow:0 0 28px rgba(245,158,11,0.45); }
+    .time { font-size:12px; color:var(--muted); min-width:74px; text-align:right; font-variant-numeric:tabular-nums; }
+    #overlay { position:absolute; inset:0; z-index:30; background:radial-gradient(circle, rgba(15,23,42,0.75), rgba(2,6,23,0.95)); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px; padding:24px; }
+    #overlay h1 { font-size:clamp(26px,4vw,44px); font-weight:800; background:linear-gradient(90deg,#f8fafc,#fbbf24,#38bdf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    #startBtn { padding:14px 34px; font-size:16px; font-weight:700; border-radius:999px; border:none; background:var(--gold); color:#0b1120; cursor:pointer; box-shadow:0 0 28px rgba(245,158,11,0.45); }
   </style>
 </head>
 <body>
@@ -45,31 +39,21 @@
     <canvas id="beatCanvas"></canvas>
     <div id="fade"></div>
 
-    <div class="top-hud">
-      <div class="box">
-        <div class="era" id="eraEl">VOL 1 · PART 01 / 10 · 2026 CE</div>
-        <div class="ttl" id="titleEl">Opening: The Modern World</div>
-      </div>
-      <div class="nav">
-        <a class="btn" href="./film.html">🎬 20-Scene Overview</a>
-        <a class="btn" href="./index.html">🗺 50m Atlas</a>
-      </div>
-    </div>
-
-    <div class="sub-wrap"><div class="sub" id="subEl">Press Play to start Volume 1 — Chapter 1: Before Anything.</div></div>
+    <div class="sub-wrap"><div class="sub" id="subEl">Press Play to start.</div></div>
 
     <div class="bar">
-      <button class="btn" id="prevBtn">⏮</button>
+      <button class="btn" id="prevBtn" title="Previous">⏮</button>
       <button class="btn primary" id="playBtn">▶ Play</button>
-      <button class="btn" id="nextBtn">⏭</button>
+      <button class="btn" id="nextBtn" title="Next">⏭</button>
       <div class="dots" id="dots"></div>
       <div class="time" id="timeEl">0:00 / 0:00</div>
+      <button class="btn" id="sfxBtn" title="Toggle SFX">🔊</button>
+      <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
     </div>
 
     <div id="overlay">
       <h1>Volume 1 · Chapter 1: Before Anything</h1>
-      <p>Continuous 10-part 3D WebGL + Live 50m Map documentary synced to <strong>audio/vol-01/part-01.mp3 – part-10.mp3</strong> (Modern 2026 Earth → The Great Rewind → Big Bang → Supernovae → Yellow Sun & Proto-Earth → Theia & Moon → First Oceans → Cyanobacteria & Snowball Earth).</p>
-      <button id="startBtn">▶ Play Volume 1 · Chapter 1</button>
+      <button id="startBtn">▶ Play</button>
     </div>
   </div>
 
@@ -161,8 +145,6 @@
     const beatCanvas = document.getElementById('beatCanvas');
     const beatCtx = beatCanvas.getContext('2d');
     const fadeEl = document.getElementById('fade');
-    const eraEl = document.getElementById('eraEl');
-    const titleEl = document.getElementById('titleEl');
     const subEl = document.getElementById('subEl');
     const timeEl = document.getElementById('timeEl');
     const playBtn = document.getElementById('playBtn');
@@ -173,7 +155,11 @@
     preAudio.preload = 'auto';
     const sfx = new ProceduralSFX();
     const sfxBtn = document.getElementById('sfxBtn');
-    sfxBtn.onclick = () => { const on = sfx.toggle(); sfxBtn.textContent = on ? '🎛 SFX: On' : '🔇 SFX: Off'; };
+    sfxBtn.onclick = () => { const on = sfx.toggle(); sfxBtn.textContent = on ? '🔊' : '🔇'; };
+    document.getElementById('fsBtn').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    };
 
     PARTS.forEach((p, i) => {
       const d = document.createElement('div');
@@ -199,9 +185,7 @@
     function loadPart(i, autoplay = false) {
       idx = Math.max(0, Math.min(PARTS.length - 1, i));
       const p = PARTS[idx];
-      eraEl.textContent = `VOL 1 · PART ${String(p.id).padStart(2,'0')} / ${PARTS.length} · ${p.era}`;
-      titleEl.textContent = p.title;
-      subEl.textContent = p.sub;
+      subEl.textContent = p.subs ? p.subs[0] : (p.sub || '');
       Array.from(dotsEl.children).forEach((el, k) => {
         el.className = 'dot' + (k < idx ? ' done' : k === idx ? ' active' : '');
       });
