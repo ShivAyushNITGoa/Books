@@ -7,6 +7,8 @@ import { buildApiaryVillage } from './world/apiary.js';
 import { animateBeeWings } from './world/bee.js';
 import { buildHoneycombWorld } from './world/honeycomb.js';
 import { createGoldenHourEnvMap } from './world/materials.js';
+import { createAtmosphericSky } from './cinema/shaders.js';
+import { createCinemaComposer } from './cinema/postprocessing.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -28,8 +30,10 @@ export function createVastHoneycombWorld(canvas) {
   const camera = new THREE.PerspectiveCamera(48, 9 / 16, 0.1, 600);
   camera.position.set(0, 5, 24);
 
-  const skyDome = createSkyDome();
-  scene.add(skyDome);
+  const sky = createAtmosphericSky();
+  scene.add(sky.mesh);
+
+  const cinema = createCinemaComposer(renderer, scene, camera, canvas.clientWidth || 540, canvas.clientHeight || 960);
 
   scene.add(new THREE.HemisphereLight(0xfffbeb, 0x3f6212, 0.95));
   const key = new THREE.DirectionalLight(0xffebc2, 2.3);
@@ -70,6 +74,7 @@ export function createVastHoneycombWorld(canvas) {
   return {
     resize(w, h) {
       renderer.setSize(w, h, false);
+      cinema.resize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     },
@@ -81,9 +86,10 @@ export function createVastHoneycombWorld(canvas) {
       const targetFov = partIdx === 0 && prog < 0.25 ? 54 : (partIdx === 0 && prog > 0.45 && prog < 0.85 ? 40 : (partIdx === 3 && prog > 0.35 ? 39 : 48));
       camera.fov += (targetFov - camera.fov) * 0.08;
       camera.updateProjectionMatrix();
-      skyDome.position.copy(camera.position);
+      sky.mesh.position.copy(camera.position);
 
       const indoorFactor = clamp((-camera.position.z - 8) / 26);
+      sky.mat.uniforms.uIndoor.value = indoorFactor;
       scene.fog.color.copy(dayFog).lerp(hiveFog, indoorFactor);
       scene.fog.density = 0.0065 + indoorFactor * 0.0065;
 
@@ -137,7 +143,7 @@ export function createVastHoneycombWorld(canvas) {
       refs.synInner.rotation.z = 0;
       refs.synRing.rotation.z = -time * 0.4;
 
-      renderer.render(scene, camera);
+      cinema.render();
     }
   };
 }
