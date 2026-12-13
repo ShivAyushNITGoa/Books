@@ -29,21 +29,49 @@ export function createSolarAccretion3D() {
   const disk = new THREE.Points(dGeo, new THREE.PointsMaterial({ size: 0.1, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending }));
   group.add(disk);
 
-  // Molten Proto-Earth orbiting in disk
-  const protoEarth = new THREE.Mesh(
-    new THREE.SphereGeometry(0.48, 36, 36),
-    new THREE.MeshStandardMaterial({ color: 0x9a3412, emissive: 0xea580c, emissiveIntensity: 0.9, roughness: 0.65 })
-  );
-  group.add(protoEarth);
+  // 4 Inner Rocky Proto-Planets (Mercury, Venus, Molten Proto-Earth, Mars)
+  const planets = [
+    { r: 0.22, dist: 3.1, spd: 1.15, col: 0x94a3b8, em: 0x475569 },
+    { r: 0.38, dist: 3.85, spd: 0.82, col: 0xd97706, em: 0xb45309 },
+    { r: 0.50, dist: 4.75, spd: 0.58, col: 0x9a3412, em: 0xea580c },
+    { r: 0.30, dist: 5.75, spd: 0.42, col: 0xb91c1c, em: 0x7f1d1d }
+  ].map((cfg, i) => {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(cfg.r, 32, 32),
+      new THREE.MeshStandardMaterial({ color: cfg.col, emissive: cfg.em, emissiveIntensity: 0.75, roughness: 0.65 })
+    );
+    group.add(mesh);
+    return { ...cfg, mesh, phase: i * 1.6 };
+  });
+
+  // 80 tumbling 3D rocky planetesimals / asteroids
+  const astGeo = new THREE.DodecahedronGeometry(0.09, 0);
+  const astMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.9 });
+  const asteroids = [];
+  for (let i = 0; i < 80; i++) {
+    const m = new THREE.Mesh(astGeo, astMat);
+    const dist = 3.0 + Math.random() * 4.5, ang = Math.random() * Math.PI * 2, y = (Math.random() - 0.5) * 0.5;
+    m.scale.setScalar(0.5 + Math.random() * 1.1);
+    group.add(m);
+    asteroids.push({ mesh: m, dist, ang, y, spd: 0.3 + Math.random() * 0.5 });
+  }
 
   return {
     group,
     update(t, prog) {
       sun.scale.setScalar(0.85 + Math.min(0.25, prog * 0.4) + Math.sin(t * 4) * 0.02);
-      disk.rotation.y = t * 0.25;
-      const a = t * 0.55;
-      protoEarth.position.set(Math.cos(a) * 4.6, 0.05, Math.sin(a) * 4.6);
-      protoEarth.rotation.y = t * 0.9;
+      corona.scale.setScalar(1.0 + Math.sin(t * 5) * 0.04);
+      disk.rotation.y = t * 0.22;
+      planets.forEach((pl) => {
+        const a = pl.phase + t * pl.spd;
+        pl.mesh.position.set(Math.cos(a) * pl.dist, 0.04, Math.sin(a) * pl.dist);
+        pl.mesh.rotation.y = t * 0.9;
+      });
+      asteroids.forEach((as) => {
+        const a = as.ang + t * as.spd;
+        as.mesh.position.set(Math.cos(a) * as.dist, as.y, Math.sin(a) * as.dist);
+        as.mesh.rotation.x = t * 1.4; as.mesh.rotation.y = t * 1.1;
+      });
     }
   };
 }

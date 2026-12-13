@@ -50,6 +50,7 @@ export function createModernEarth3D(dissolveMode = false) {
       const vis = dissolveMode ? Math.max(0, 1.0 - prog * 2.2) : 1.0;
       satMat.opacity = vis;
       ringMat.opacity = vis * 0.35;
+      arcMat.opacity = vis * 0.65;
       sats.forEach((s) => {
         const a = s.ang + t * s.spd;
         s.mesh.position.set(Math.cos(a) * s.rad, Math.sin(a) * Math.sin(s.inc) * s.rad, Math.sin(a) * Math.cos(s.inc) * s.rad);
