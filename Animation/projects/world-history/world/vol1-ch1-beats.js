@@ -12,13 +12,19 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
   };
 
   if (partId === 1) {
-    // Shot 1A (0..0.42): 2026 Orbital callout pills
+    // Shot 1A (0..0.44): 2026 Orbital callouts + glowing smartphone vignette
     if (prog < 0.44) {
       const a = Math.min(1, prog * 5);
       ctx.globalAlpha = a;
       pill(W * 0.22, H * 0.26, '🌍 8+ BILLION HUMANS', '#38bdf8');
       pill(W * 0.78, H * 0.30, '🏳️ ~200 COUNTRIES & CITIES', '#fbbf24');
       pill(W * 0.50, H * 0.74, '🛰️ SATELLITES · CARGO SHIPS · SMARTPHONES', '#a78bfa');
+      // Glowing pocket smartphone vignette (bottom-right)
+      const px = W * 0.84, py = H * 0.62;
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(px - 26, py - 46, 52, 92, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fillRect(px - 20, py - 34, 40, 64);
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(px, py - 2, 10 + Math.sin(t * 5) * 2, 0, Math.PI * 2); ctx.fill();
     } else if (prog < 0.76) {
       // Shot 1B (0.44..0.76): Visual Gag — Cartoon human staring into open glowing refrigerator!
       const k = Math.min(1, (prog - 0.44) / 0.08);
@@ -52,14 +58,31 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
         if (prog > i * 0.07) pill(W * (0.18 + i * 0.16), H * (0.28 + (i % 2) * 0.08), '✕ ' + lbl, '#f87171');
       });
     } else {
-      // Shot 2B (0.44..1.0): Human adventure montage pills
+      // Shot 2B (0.44..1.0): Human adventure illustrated vignettes
       const beats = [
         [0.44, W * 0.20, H * 0.30, '🪨 BANGING TWO ROCKS'],
         [0.58, W * 0.40, H * 0.24, '🔺 BUILDING PYRAMIDS'],
         [0.72, W * 0.62, H * 0.30, '⛵ CONNECTING OCEANS'],
         [0.84, W * 0.82, H * 0.24, '👨‍🚀 FOOTPRINTS ON THE MOON']
       ];
-      beats.forEach(([p0, x, y, lbl]) => { if (prog >= p0) pill(x, y, lbl, '#fbbf24'); });
+      beats.forEach(([p0, x, y, lbl], bi) => {
+        if (prog >= p0) {
+          pill(x, y, lbl, '#fbbf24');
+          // Illustrated mini-icon beneath each beat
+          const iy = y + 48;
+          if (bi === 0) {
+            ctx.fillStyle = '#fde047';
+            for (let s = 0; s < 5; s++) { const a = t * 6 + s * 1.2; ctx.fillRect(x + Math.cos(a) * 14, iy + Math.sin(a) * 10, 4, 4); }
+          } else if (bi === 1) {
+            ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.moveTo(x, iy - 22); ctx.lineTo(x + 26, iy + 16); ctx.lineTo(x - 26, iy + 16); ctx.fill();
+          } else if (bi === 2) {
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(x, iy - 22); ctx.lineTo(x + 20, iy + 6); ctx.lineTo(x, iy + 6); ctx.fill();
+            ctx.fillStyle = '#92400e'; ctx.fillRect(x - 18, iy + 8, 36, 8);
+          } else {
+            ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(x, iy, 12, 20, 0.2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      });
     }
   } else if (partId === 3) {
     // Shot 3: VHS Great Rewind HUD + rapid backward year counter
@@ -73,6 +96,11 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
     ctx.beginPath(); ctx.roundRect(W * 0.5 - 210, H * 0.14, 420, 62, 14); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fbbf24'; ctx.font = '800 22px Inter, system-ui, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(`⏪ REWIND · ${years[yi]}`, W * 0.5, H * 0.14 + 39);
+    // Reverse-timelapse sub-shot label
+    ctx.font = '700 14px Inter, system-ui, sans-serif';
+    if (prog > 0.18 && prog < 0.48) pill(W * 0.5, H * 0.26, '🔺 PYRAMIDS UN-BUILDING · ROMAN ROADS ROLLING UP', '#fbbf24');
+    else if (prog >= 0.48 && prog < 0.72) pill(W * 0.5, H * 0.26, '🦣 WOOLLY MAMMOTHS & DINOSAURS WAVING GOODBYE', '#38bdf8');
+    else if (prog >= 0.72 && prog < 0.88) pill(W * 0.5, H * 0.26, '🧩 CONTINENTS SLIDING BACK INTO PANGAEA', '#34d399');
     // Snap to darkness on final beat ("Welcome to Chapter One: Before Anything")
     if (prog > 0.88) {
       ctx.fillStyle = `rgba(2,6,23,${Math.min(1, (prog - 0.88) / 0.10)})`;
@@ -161,9 +189,20 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
       }
     } else pill(W * 0.5, H * 0.22, '🧪 HYDROTHERMAL VENTS · EARTH\'S CHEMISTRY LAB', '#34d399');
   } else if (partId === 9) {
-    // Origin of Life -> Cyanobacteria Photosynthesis
-    if (prog < 0.50) pill(W * 0.5, H * 0.20, '🧬 3.8 Ga · FIRST MICROSCOPIC CELLS FLICKER TO LIFE', '#34d399');
-    else pill(W * 0.5, H * 0.20, '🌿 2.4 Ga · CYANOBACTERIA: SUNLIGHT + H₂O + CO₂ → O₂', '#6ee7b7');
+    // Origin of Life -> Animated RNA Helix & Cyanobacteria Photosynthesis
+    if (prog < 0.50) {
+      pill(W * 0.5, H * 0.20, '🧬 3.8 Ga · SELF-REPLICATING MOLECULES & FIRST CELLS', '#34d399');
+      // Animated RNA helix wave (top-right)
+      const hx = W * 0.80, hy = H * 0.42;
+      for (let i = 0; i < 16; i++) {
+        const y = hy - 70 + i * 9;
+        const dx = Math.sin(t * 3.5 + i * 0.55) * 26;
+        ctx.strokeStyle = 'rgba(56,189,248,0.6)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(hx - dx, y); ctx.lineTo(hx + dx, y); ctx.stroke();
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(hx - dx, y, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(hx + dx, y, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+    } else pill(W * 0.5, H * 0.20, '🌿 2.4 Ga · CYANOBACTERIA: SUNLIGHT + H₂O + CO₂ → O₂', '#6ee7b7');
   } else if (partId === 10) {
     // Great Oxidation -> Ozone Shield -> Snowball Earth -> Eukaryotic Cell Cutaway
     if (prog < 0.48) {
