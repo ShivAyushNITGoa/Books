@@ -151,6 +151,10 @@ def main():
     subprocess.run([str(FFMPEG), "-y", "-loglevel", "error",
                     "-i", str(out / "mix.wav"), "-c:a", "flac",
                     str(out / "mix.flac")], check=True)
+    # browser preview copy: AAC (~2 MB) so the live preview loads fast
+    subprocess.run([str(FFMPEG), "-y", "-loglevel", "error",
+                    "-i", str(out / "mix.wav"), "-c:a", "aac", "-b:a", "192k",
+                    "-movflags", "+faststart", str(out / "mix.m4a")], check=True)
     (out / "sfx-cues.json").write_text(json.dumps(
         {"dur": DUR, "voice_lufs": round(I_vo, 1),
          "sfx_lufs": round(I_sfx, 1), "gap_lu": round(gap, 1),

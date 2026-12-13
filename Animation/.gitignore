@@ -4,6 +4,7 @@ projects/*/media
 # regenerable sound-design artifacts (projects/petrol-nozzle/tools/build_sfx.py)
 projects/petrol-nozzle/delivery/mix.wav
 projects/petrol-nozzle/delivery/mix.flac
+projects/petrol-nozzle/delivery/mix.m4a
 locked/source/renders
 __pycache__
 *.pyc
