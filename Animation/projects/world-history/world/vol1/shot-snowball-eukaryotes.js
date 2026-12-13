@@ -1,5 +1,6 @@
 // Dedicated 3D visual module for Volume 1 · Chapter 1 · Part 10 (Snowball Earth, Ozone Aurora & Eukaryotic Thaw)
 import * as THREE from '../../vendor/three.module.js';
+import { createEukaryoteCell3D } from '../objects/index.js';
 
 const loader = new THREE.TextureLoader();
 
@@ -47,7 +48,10 @@ export function createSnowballEukaryotes3D() {
   const sGeo = new THREE.BufferGeometry();
   sGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const sparks = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xfde047, size: 0.09, transparent: true, opacity: 0, blending: THREE.AdditiveBlending }));
-  group.add(sparks);
+  const cell = createEukaryoteCell3D(0.85);
+  cell.group.position.set(3.7, -0.3, 1.3);
+  cell.group.visible = false;
+  group.add(sparks, cell.group);
 
   return {
     group,
@@ -59,6 +63,8 @@ export function createSnowballEukaryotes3D() {
       iceShell.material.opacity = Math.max(0.10, 0.96 - thaw * 0.86);
       sparks.material.opacity = thaw * 0.95;
       sparks.rotation.y = -t * 0.32;
+      cell.group.visible = prog > 0.58;
+      cell.update(t);
     }
   };
 }
