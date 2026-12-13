@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Why are honeycombs made of perfect hexagons? A playful vertical 3D explainer: shape trials, wasted gaps, wax savings and the warm-wax twist — told in one continuous bee-scale world.">
+  <title>Why Are Honeycombs Hexagons? · Mr. Syn</title>
+  <style>
+    @font-face { font-family: Caption; src: url('../alexandria/assets/Caption-Heavy.ttf'); font-display: block; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #2a1a0c; color: #fbefd0; font: 14px system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+    main { width: min(100%, 430px); }
+    canvas { display: block; width: 100%; height: auto; }
+    nav { display: flex; gap: 9px; align-items: center; padding: 12px; background: #4a2e12; }
+    button { background: #7a4e1c; color: white; border: 1px solid #c79a50; padding: 8px; border-radius: 6px; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ffd97a; }
+    input { flex: 1; min-width: 40px; accent-color: #f2b234; }
+    .review { display: flex; gap: 12px; padding: 10px 12px; background: #3a2410; }
+    .review label { display: grid; gap: 5px; flex: 1; color: #e6cfa0; font-size: 11px; }
+    select { min-width: 0; width: 100%; color: #fbefd0; background: #2a1a0c; border: 1px solid #7a5a30; border-radius: 5px; padding: 7px 5px; }
+    small { display: block; padding: 10px; color: #e6cfa0; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="film" aria-label="One continuous camera journey through a bee-scale world: a meadow oak, its hanging honeycomb, the architect bee's boardwalk of experiments, the warm growing edge of the comb and the Mr. Syn logo"></canvas>
+    <nav aria-label="Film playback controls">
+      <button id="play" type="button">Play</button>
+      <input id="seek" aria-label="Film timeline" type="range" min="0" max="87.29" step="0.01" value="0">
+      <button id="cc" type="button" aria-label="Toggle English captions">CC</button>
+      <span id="clock">0:00</span>
+    </nav>
+    <div class="review" aria-label="Preview review controls">
+      <label>Jump to beat <select id="shot"></select></label>
+      <label>Preview quality
+        <select id="quality"><option value="360">360 × 640 (fast)</option><option value="540">540 × 960</option><option value="720">720 × 1280</option><option value="1080">1080 × 1920</option></select>
+      </label>
+    </div>
+    <small>Live, unrendered preview. Voice-28 at original speed with relevant SFX (delivery/mix.flac). Everything is code: world, bees, camera, captions.</small>
+    <audio id="vo" src="delivery/mix.flac" preload="auto"></audio>
+  </main>
+  <script type="module" src="film.js"></script>
+</body>
+</html>

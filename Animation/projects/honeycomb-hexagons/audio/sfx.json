@@ -1,0 +1,331 @@
+{
+ "description": "Picture-locked sound design under the voice-28 narration (honeycomb-hexagons).",
+ "method": "Procedural (numpy, seed 28), picture-locked to tools/sfx-cues.mjs; levels re speech RMS, peak cap -6 dB re speech peak, beds ducked under speech.",
+ "speechRms": 0.17485,
+ "mixScale": 1.0,
+ "effectsUnderSpeechDb": -31.8,
+ "minimumMarginUnderVoiceDb": 16.6,
+ "voiceoverSha256": "349483aa656cc569713630b10f433602fff2976b5c698239e9c9d024fd5231e8",
+ "beds": [
+  {
+   "bed": "soft colony buzz (comb and boardwalk)",
+   "levelReSpeechDb": -35
+  },
+  {
+   "bed": "teamwork swarm on the wing",
+   "levelReSpeechDb": -29
+  },
+  {
+   "bed": "meadow air (wide shots)",
+   "levelReSpeechDb": -36
+  },
+  {
+   "bed": "pencil scribbling hexagons",
+   "levelReSpeechDb": -33
+  }
+ ],
+ "events": [
+  {
+   "kind": "title pop",
+   "time": 0.12,
+   "duration": 0.12,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "outline wave over the hexagons",
+   "time": 3.38,
+   "duration": 1.3,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 30.8
+  },
+  {
+   "kind": "graduation cap falls",
+   "time": 8.77,
+   "duration": 0.5,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 31.2
+  },
+  {
+   "kind": "cartoon POP: cap lands on the architect",
+   "time": 9.24,
+   "duration": 0.2,
+   "targetReSpeechDb": -19,
+   "levelReSpeechDb": -19.0,
+   "marginUnderVoiceDb": 19.1
+  },
+  {
+   "kind": "graduation sparkle",
+   "time": 9.32,
+   "duration": 0.7,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 29.6
+  },
+  {
+   "kind": "circle discs drop into the tray",
+   "count": 19,
+   "first": 11.922,
+   "last": 11.966,
+   "targetReSpeechDb": -33
+  },
+  {
+   "kind": "circles do not fit (boing)",
+   "time": 13.221,
+   "duration": 0.55,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 31.8
+  },
+  {
+   "kind": "squares and triangles clatter, misfit",
+   "count": 19,
+   "first": 14.23,
+   "last": 14.405,
+   "targetReSpeechDb": -32
+  },
+  {
+   "kind": "hexagons click into place",
+   "count": 19,
+   "first": 17.425,
+   "last": 15.701,
+   "targetReSpeechDb": -25
+  },
+  {
+   "kind": "perfect-fit sparkle",
+   "time": 17.471,
+   "duration": 1.0,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 29.8
+  },
+  {
+   "kind": "calculator pushed across the table",
+   "time": 19.241,
+   "duration": 0.5,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 32.2
+  },
+  {
+   "kind": "calculator tumbles off the boardwalk",
+   "time": 19.851,
+   "duration": 0.7,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 26.2
+  },
+  {
+   "kind": "\"?\" sign pops up",
+   "time": 20.874,
+   "duration": 0.14,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "board cells settle into hexagons (gaps vanish)",
+   "count": 3,
+   "first": 23.884,
+   "last": 24.124,
+   "targetReSpeechDb": -31
+  },
+  {
+   "kind": "puzzle pieces snap into the comb",
+   "count": 19,
+   "first": 25.074,
+   "last": 25.719,
+   "targetReSpeechDb": -27
+  },
+  {
+   "kind": "honey pours into the three cups",
+   "time": 27.874,
+   "duration": 0.5,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 29.8
+  },
+  {
+   "kind": "meter needle ticks",
+   "count": 3,
+   "first": 29.144,
+   "last": 30.544,
+   "targetReSpeechDb": -28
+  },
+  {
+   "kind": "least-wax success ding",
+   "time": 30.994,
+   "duration": 0.9,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 26.2
+  },
+  {
+   "kind": "worker gulps honey",
+   "time": 33.364,
+   "duration": 0.3,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 34.6
+  },
+  {
+   "kind": "wax flakes land in the tray",
+   "count": 8,
+   "first": 33.824,
+   "last": 34.804,
+   "targetReSpeechDb": -35
+  },
+  {
+   "kind": "energy meter drains",
+   "time": 34.274,
+   "duration": 0.8,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 29.7
+  },
+  {
+   "kind": "pantry cells fill with honey",
+   "count": 16,
+   "first": 35.354,
+   "last": 38.683,
+   "targetReSpeechDb": -34
+  },
+  {
+   "kind": "\"But wait\" whoosh",
+   "time": 40.778,
+   "duration": 0.55,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 27.7
+  },
+  {
+   "kind": "NOPE sign slams on",
+   "time": 47.428,
+   "duration": 0.4,
+   "targetReSpeechDb": -22,
+   "levelReSpeechDb": -22.0,
+   "marginUnderVoiceDb": 24.2
+  },
+  {
+   "kind": "wrong-answer buzzer",
+   "time": 47.478,
+   "duration": 0.45,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 31.9
+  },
+  {
+   "kind": "dive down the comb to the growing edge",
+   "time": 47.148,
+   "duration": 1.0,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 32.6
+  },
+  {
+   "kind": "bees shaping soft wax",
+   "count": 4,
+   "first": 48.748,
+   "last": 51.348,
+   "targetReSpeechDb": -32
+  },
+  {
+   "kind": "heat rises (thermometer)",
+   "time": 52.528,
+   "duration": 1.3,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": 35.1
+  },
+  {
+   "kind": "dramatic reveal: riser",
+   "time": 53.208,
+   "duration": 1.5,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 27.2
+  },
+  {
+   "kind": "dramatic reveal: cells settle into hexagons",
+   "time": 54.708,
+   "duration": 1.8,
+   "targetReSpeechDb": -22,
+   "levelReSpeechDb": -22.0,
+   "marginUnderVoiceDb": 25.8
+  },
+  {
+   "kind": "NATURE AT WORK sign drops in",
+   "time": 57.198,
+   "duration": 0.18,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 30.5
+  },
+  {
+   "kind": "pull back to reveal the giant comb",
+   "time": 60.263,
+   "duration": 1.2,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 31.9
+  },
+  {
+   "kind": "napping bee snores",
+   "time": 64.293,
+   "duration": 1.4,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": 35.9
+  },
+  {
+   "kind": "glow sweep over the structure",
+   "time": 66.873,
+   "duration": 1.6,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 30.9
+  },
+  {
+   "kind": "DEBT FREE stamp",
+   "time": 73.763,
+   "duration": 0.35,
+   "targetReSpeechDb": -21,
+   "levelReSpeechDb": -21.0,
+   "marginUnderVoiceDb": 16.6
+  },
+  {
+   "kind": "debt-free ding",
+   "time": 74.233,
+   "duration": 0.8,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": 34.2
+  },
+  {
+   "kind": "cells lift off the comb",
+   "time": 77.957,
+   "duration": 1.4,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 34.7
+  },
+  {
+   "kind": "logo tiles click together",
+   "count": 19,
+   "first": 80.353,
+   "last": 81.554,
+   "targetReSpeechDb": -30
+  },
+  {
+   "kind": "Mr. Syn brand chime",
+   "time": 83.877,
+   "duration": 2.2,
+   "targetReSpeechDb": -21,
+   "levelReSpeechDb": -21.0,
+   "marginUnderVoiceDb": 20.4
+  }
+ ]
+}

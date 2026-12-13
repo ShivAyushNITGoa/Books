@@ -1,0 +1,1684 @@
+{
+ "title": "Why Are Honeycombs Hexagons?",
+ "thumbnail": "BEES ARE ENGINEERS?!",
+ "voice": "voice-28 (same user-selected male voice as pigeon-missile), six takes at original speed",
+ "fps": 24,
+ "duration": 87.29166666666667,
+ "frames": 2095,
+ "chapters": [
+  {
+   "index": 1,
+   "name": "hook",
+   "start": 0.45,
+   "speechStart": 0.57,
+   "speechEnd": 9.6,
+   "end": 10.2809,
+   "duration": 9.3809,
+   "text": "Have you ever noticed that bees build their honeycombs using perfect little hexagons? Seriously... who taught these bees geometry?! Did they go to architecture school?",
+   "source": "audio/01.flac",
+   "sha256": "d61c94584b5fe5988168e2b0d10157fa4e457332e0b6c42ed449a698c24a168e"
+  },
+  {
+   "index": 2,
+   "name": "mystery",
+   "start": 10.2809,
+   "speechStart": 10.2809,
+   "speechEnd": 20.2709,
+   "end": 20.9244,
+   "duration": 10.1936,
+   "text": "But here's the crazy part: those little hexagons aren't just for looking pretty. They're actually one of the smartest shapes in nature! And bees don't even need calculators.",
+   "source": "audio/02.flac",
+   "sha256": "3154a7a03801df7101e4f8ca9c7e2961516aac2af728f8cd696210fce9e5c285"
+  },
+  {
+   "index": 3,
+   "name": "reveal",
+   "start": 20.9244,
+   "speechStart": 20.9244,
+   "speechEnd": 40.1144,
+   "end": 40.7283,
+   "duration": 19.3538,
+   "text": "Why hexagons? Because they fit together without leaving gaps, like a giant natural puzzle. And they can create plenty of storage space while using surprisingly little wax. That's important because making wax takes energy. Basically, bees are trying to build the biggest pantry without wasting their building materials!",
+   "source": "audio/03.flac",
+   "sha256": "b74643494641233ee162901e883de44c34c8f1efdc73393960d56c70acfc1f46"
+  },
+  {
+   "index": 4,
+   "name": "twist",
+   "start": 40.7283,
+   "speechStart": 40.7283,
+   "speechEnd": 59.6483,
+   "end": 60.1025,
+   "duration": 18.9243,
+   "text": "But wait... here's where things get even more interesting. Bees don't sit around drawing perfect hexagons with tiny rulers. They build wax cells, and their movements, together with the physical properties of warm, soft wax, help shape the familiar hexagonal pattern. Nature is doing some of the engineering for them!",
+   "source": "audio/04.flac",
+   "sha256": "79ab1361c99c7d4693c29eac07297df5ccaa438e8384fce868b1e1b5d82b3e03"
+  },
+  {
+   "index": 5,
+   "name": "payoff",
+   "start": 60.1025,
+   "speechStart": 60.2625,
+   "speechEnd": 74.2625,
+   "end": 74.7167,
+   "duration": 14.1642,
+   "text": "So the next time you see a honeycomb, remember: It's not just a bunch of tiny rooms filled with honey. It's an incredibly efficient structure, built by insects with wings, teamwork... and absolutely no student loan debt!",
+   "source": "audio/05.flac",
+   "sha256": "7ca5e6bcd7bb086a5b93545a0fde4c08aa9196cdd1edaaf3f3d2ea6009faa0c0"
+  },
+  {
+   "index": 6,
+   "name": "ending",
+   "start": 74.7167,
+   "speechStart": 74.8667,
+   "speechEnd": 84.9167,
+   "end": 87.2667,
+   "duration": 10.4025,
+   "text": "Nature really knows how to build smart. Follow for more amazing mysteries hiding in everyday life. Stay curious with... Mister Syn!",
+   "source": "audio/06.flac",
+   "sha256": "26f74bbcff8096c9373a7686ea0c126e4c1c620b61b5fdbf471f3c8791dce079"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.51,
+   "end": 0.87,
+   "text": "Have you",
+   "words": [
+    {
+     "text": "Have",
+     "start": 0.57,
+     "end": 0.76
+    },
+    {
+     "text": "you",
+     "start": 0.76,
+     "end": 0.87
+    }
+   ]
+  },
+  {
+   "start": 0.87,
+   "end": 1.55,
+   "text": "ever noticed",
+   "words": [
+    {
+     "text": "ever",
+     "start": 0.87,
+     "end": 1.03
+    },
+    {
+     "text": "noticed",
+     "start": 1.03,
+     "end": 1.55
+    }
+   ]
+  },
+  {
+   "start": 1.55,
+   "end": 2.41,
+   "text": "that bees build",
+   "words": [
+    {
+     "text": "that",
+     "start": 1.55,
+     "end": 1.67
+    },
+    {
+     "text": "bees",
+     "start": 1.67,
+     "end": 2.12
+    },
+    {
+     "text": "build",
+     "start": 2.12,
+     "end": 2.41
+    }
+   ]
+  },
+  {
+   "start": 2.41,
+   "end": 3.48,
+   "text": "their honeycombs using",
+   "words": [
+    {
+     "text": "their",
+     "start": 2.41,
+     "end": 2.57
+    },
+    {
+     "text": "honeycombs",
+     "start": 2.57,
+     "end": 3.2
+    },
+    {
+     "text": "using",
+     "start": 3.2,
+     "end": 3.48
+    }
+   ]
+  },
+  {
+   "start": 3.48,
+   "end": 5.22,
+   "text": "perfect little hexagons?",
+   "words": [
+    {
+     "text": "perfect",
+     "start": 3.48,
+     "end": 3.93
+    },
+    {
+     "text": "little",
+     "start": 3.93,
+     "end": 4.13
+    },
+    {
+     "text": "hexagons?",
+     "start": 4.13,
+     "end": 4.82
+    }
+   ]
+  },
+  {
+   "start": 5.22,
+   "end": 6.68,
+   "text": "Seriously... who taught",
+   "words": [
+    {
+     "text": "Seriously...",
+     "start": 5.28,
+     "end": 6.0
+    },
+    {
+     "text": "who",
+     "start": 6.26,
+     "end": 6.38
+    },
+    {
+     "text": "taught",
+     "start": 6.38,
+     "end": 6.68
+    }
+   ]
+  },
+  {
+   "start": 6.68,
+   "end": 8.05,
+   "text": "these bees geometry?!",
+   "words": [
+    {
+     "text": "these",
+     "start": 6.68,
+     "end": 6.86
+    },
+    {
+     "text": "bees",
+     "start": 6.86,
+     "end": 7.09
+    },
+    {
+     "text": "geometry?!",
+     "start": 7.09,
+     "end": 7.78
+    }
+   ]
+  },
+  {
+   "start": 8.05,
+   "end": 8.57,
+   "text": "Did they go",
+   "words": [
+    {
+     "text": "Did",
+     "start": 8.11,
+     "end": 8.26
+    },
+    {
+     "text": "they",
+     "start": 8.26,
+     "end": 8.38
+    },
+    {
+     "text": "go",
+     "start": 8.38,
+     "end": 8.57
+    }
+   ]
+  },
+  {
+   "start": 8.57,
+   "end": 9.9,
+   "text": "to architecture school?",
+   "words": [
+    {
+     "text": "to",
+     "start": 8.57,
+     "end": 8.73
+    },
+    {
+     "text": "architecture",
+     "start": 8.73,
+     "end": 9.22
+    },
+    {
+     "text": "school?",
+     "start": 9.22,
+     "end": 9.6
+    }
+   ]
+  },
+  {
+   "start": 10.2809,
+   "end": 10.7609,
+   "text": "But here's",
+   "words": [
+    {
+     "text": "But",
+     "start": 10.2809,
+     "end": 10.5409
+    },
+    {
+     "text": "here's",
+     "start": 10.5409,
+     "end": 10.7609
+    }
+   ]
+  },
+  {
+   "start": 10.7609,
+   "end": 11.9209,
+   "text": "the crazy part:",
+   "words": [
+    {
+     "text": "the",
+     "start": 10.7609,
+     "end": 10.8309
+    },
+    {
+     "text": "crazy",
+     "start": 10.8309,
+     "end": 11.2509
+    },
+    {
+     "text": "part:",
+     "start": 11.2509,
+     "end": 11.6209
+    }
+   ]
+  },
+  {
+   "start": 12.1809,
+   "end": 13.3209,
+   "text": "those little hexagons",
+   "words": [
+    {
+     "text": "those",
+     "start": 12.2409,
+     "end": 12.4809
+    },
+    {
+     "text": "little",
+     "start": 12.4809,
+     "end": 12.7009
+    },
+    {
+     "text": "hexagons",
+     "start": 12.7009,
+     "end": 13.3209
+    }
+   ]
+  },
+  {
+   "start": 13.3209,
+   "end": 13.8309,
+   "text": "aren't just",
+   "words": [
+    {
+     "text": "aren't",
+     "start": 13.3209,
+     "end": 13.5709
+    },
+    {
+     "text": "just",
+     "start": 13.5709,
+     "end": 13.8309
+    }
+   ]
+  },
+  {
+   "start": 13.8309,
+   "end": 14.7509,
+   "text": "for looking pretty.",
+   "words": [
+    {
+     "text": "for",
+     "start": 13.8309,
+     "end": 13.9209
+    },
+    {
+     "text": "looking",
+     "start": 13.9209,
+     "end": 14.3609
+    },
+    {
+     "text": "pretty.",
+     "start": 14.3609,
+     "end": 14.7509
+    }
+   ]
+  },
+  {
+   "start": 14.7509,
+   "end": 15.9409,
+   "text": "They're actually one",
+   "words": [
+    {
+     "text": "They're",
+     "start": 14.7509,
+     "end": 15.3509
+    },
+    {
+     "text": "actually",
+     "start": 15.3509,
+     "end": 15.7709
+    },
+    {
+     "text": "one",
+     "start": 15.7709,
+     "end": 15.9409
+    }
+   ]
+  },
+  {
+   "start": 15.9409,
+   "end": 16.7209,
+   "text": "of the smartest",
+   "words": [
+    {
+     "text": "of",
+     "start": 15.9409,
+     "end": 16.0209
+    },
+    {
+     "text": "the",
+     "start": 16.0209,
+     "end": 16.1009
+    },
+    {
+     "text": "smartest",
+     "start": 16.1009,
+     "end": 16.7209
+    }
+   ]
+  },
+  {
+   "start": 16.7209,
+   "end": 18.0909,
+   "text": "shapes in nature!",
+   "words": [
+    {
+     "text": "shapes",
+     "start": 16.7209,
+     "end": 17.1109
+    },
+    {
+     "text": "in",
+     "start": 17.1109,
+     "end": 17.2209
+    },
+    {
+     "text": "nature!",
+     "start": 17.2209,
+     "end": 17.6909
+    }
+   ]
+  },
+  {
+   "start": 18.0909,
+   "end": 18.9809,
+   "text": "And bees don't",
+   "words": [
+    {
+     "text": "And",
+     "start": 18.1509,
+     "end": 18.3309
+    },
+    {
+     "text": "bees",
+     "start": 18.3309,
+     "end": 18.6909
+    },
+    {
+     "text": "don't",
+     "start": 18.6909,
+     "end": 18.9809
+    }
+   ]
+  },
+  {
+   "start": 18.9809,
+   "end": 20.5709,
+   "text": "even need calculators.",
+   "words": [
+    {
+     "text": "even",
+     "start": 18.9809,
+     "end": 19.2409
+    },
+    {
+     "text": "need",
+     "start": 19.2409,
+     "end": 19.4509
+    },
+    {
+     "text": "calculators.",
+     "start": 19.4509,
+     "end": 20.2709
+    }
+   ]
+  },
+  {
+   "start": 20.9244,
+   "end": 22.1744,
+   "text": "Why hexagons?",
+   "words": [
+    {
+     "text": "Why",
+     "start": 20.9244,
+     "end": 21.2444
+    },
+    {
+     "text": "hexagons?",
+     "start": 21.2444,
+     "end": 21.9344
+    }
+   ]
+  },
+  {
+   "start": 22.1744,
+   "end": 22.6144,
+   "text": "Because they",
+   "words": [
+    {
+     "text": "Because",
+     "start": 22.2344,
+     "end": 22.4944
+    },
+    {
+     "text": "they",
+     "start": 22.4944,
+     "end": 22.6144
+    }
+   ]
+  },
+  {
+   "start": 22.6144,
+   "end": 23.3344,
+   "text": "fit together",
+   "words": [
+    {
+     "text": "fit",
+     "start": 22.6144,
+     "end": 22.8944
+    },
+    {
+     "text": "together",
+     "start": 22.8944,
+     "end": 23.3344
+    }
+   ]
+  },
+  {
+   "start": 23.3344,
+   "end": 24.6544,
+   "text": "without leaving gaps,",
+   "words": [
+    {
+     "text": "without",
+     "start": 23.3344,
+     "end": 23.6944
+    },
+    {
+     "text": "leaving",
+     "start": 23.6944,
+     "end": 24.0144
+    },
+    {
+     "text": "gaps,",
+     "start": 24.0144,
+     "end": 24.5244
+    }
+   ]
+  },
+  {
+   "start": 24.6544,
+   "end": 25.4044,
+   "text": "like a giant",
+   "words": [
+    {
+     "text": "like",
+     "start": 24.7144,
+     "end": 24.8944
+    },
+    {
+     "text": "a",
+     "start": 24.8944,
+     "end": 24.9544
+    },
+    {
+     "text": "giant",
+     "start": 24.9544,
+     "end": 25.4044
+    }
+   ]
+  },
+  {
+   "start": 25.4044,
+   "end": 26.6144,
+   "text": "natural puzzle.",
+   "words": [
+    {
+     "text": "natural",
+     "start": 25.4044,
+     "end": 25.7744
+    },
+    {
+     "text": "puzzle.",
+     "start": 25.7744,
+     "end": 26.2344
+    }
+   ]
+  },
+  {
+   "start": 26.6144,
+   "end": 27.1744,
+   "text": "And they can",
+   "words": [
+    {
+     "text": "And",
+     "start": 26.6744,
+     "end": 26.9144
+    },
+    {
+     "text": "they",
+     "start": 26.9144,
+     "end": 27.0144
+    },
+    {
+     "text": "can",
+     "start": 27.0144,
+     "end": 27.1744
+    }
+   ]
+  },
+  {
+   "start": 27.1744,
+   "end": 27.9944,
+   "text": "create plenty",
+   "words": [
+    {
+     "text": "create",
+     "start": 27.1744,
+     "end": 27.5444
+    },
+    {
+     "text": "plenty",
+     "start": 27.5444,
+     "end": 27.9944
+    }
+   ]
+  },
+  {
+   "start": 27.9944,
+   "end": 29.0844,
+   "text": "of storage space",
+   "words": [
+    {
+     "text": "of",
+     "start": 27.9944,
+     "end": 28.0744
+    },
+    {
+     "text": "storage",
+     "start": 28.0744,
+     "end": 28.5144
+    },
+    {
+     "text": "space",
+     "start": 28.5144,
+     "end": 29.0544
+    }
+   ]
+  },
+  {
+   "start": 29.0844,
+   "end": 30.5444,
+   "text": "while using surprisingly",
+   "words": [
+    {
+     "text": "while",
+     "start": 29.1444,
+     "end": 29.3444
+    },
+    {
+     "text": "using",
+     "start": 29.3444,
+     "end": 29.7544
+    },
+    {
+     "text": "surprisingly",
+     "start": 29.7544,
+     "end": 30.5444
+    }
+   ]
+  },
+  {
+   "start": 30.5444,
+   "end": 31.3544,
+   "text": "little wax.",
+   "words": [
+    {
+     "text": "little",
+     "start": 30.5444,
+     "end": 30.8044
+    },
+    {
+     "text": "wax.",
+     "start": 30.8044,
+     "end": 31.3544
+    }
+   ]
+  },
+  {
+   "start": 31.3544,
+   "end": 32.7044,
+   "text": "That's important",
+   "words": [
+    {
+     "text": "That's",
+     "start": 31.3544,
+     "end": 31.8444
+    },
+    {
+     "text": "important",
+     "start": 31.8444,
+     "end": 32.5144
+    }
+   ]
+  },
+  {
+   "start": 32.7044,
+   "end": 33.9644,
+   "text": "because making wax",
+   "words": [
+    {
+     "text": "because",
+     "start": 32.7644,
+     "end": 33.0844
+    },
+    {
+     "text": "making",
+     "start": 33.0844,
+     "end": 33.4744
+    },
+    {
+     "text": "wax",
+     "start": 33.4744,
+     "end": 33.9644
+    }
+   ]
+  },
+  {
+   "start": 33.9644,
+   "end": 35.0144,
+   "text": "takes energy.",
+   "words": [
+    {
+     "text": "takes",
+     "start": 33.9644,
+     "end": 34.3244
+    },
+    {
+     "text": "energy.",
+     "start": 34.3244,
+     "end": 34.8544
+    }
+   ]
+  },
+  {
+   "start": 35.0144,
+   "end": 36.2344,
+   "text": "Basically, bees are",
+   "words": [
+    {
+     "text": "Basically,",
+     "start": 35.0744,
+     "end": 35.7644
+    },
+    {
+     "text": "bees",
+     "start": 35.9344,
+     "end": 36.1844
+    },
+    {
+     "text": "are",
+     "start": 36.1844,
+     "end": 36.2344
+    }
+   ]
+  },
+  {
+   "start": 36.2344,
+   "end": 36.9444,
+   "text": "trying to build",
+   "words": [
+    {
+     "text": "trying",
+     "start": 36.2344,
+     "end": 36.5244
+    },
+    {
+     "text": "to",
+     "start": 36.5244,
+     "end": 36.6144
+    },
+    {
+     "text": "build",
+     "start": 36.6144,
+     "end": 36.9444
+    }
+   ]
+  },
+  {
+   "start": 36.9444,
+   "end": 38.0144,
+   "text": "the biggest pantry",
+   "words": [
+    {
+     "text": "the",
+     "start": 36.9444,
+     "end": 37.0244
+    },
+    {
+     "text": "biggest",
+     "start": 37.0244,
+     "end": 37.4944
+    },
+    {
+     "text": "pantry",
+     "start": 37.4944,
+     "end": 38.0144
+    }
+   ]
+  },
+  {
+   "start": 38.0144,
+   "end": 38.9444,
+   "text": "without wasting",
+   "words": [
+    {
+     "text": "without",
+     "start": 38.0144,
+     "end": 38.4344
+    },
+    {
+     "text": "wasting",
+     "start": 38.4344,
+     "end": 38.9444
+    }
+   ]
+  },
+  {
+   "start": 38.9444,
+   "end": 40.4144,
+   "text": "their building materials!",
+   "words": [
+    {
+     "text": "their",
+     "start": 38.9444,
+     "end": 39.0744
+    },
+    {
+     "text": "building",
+     "start": 39.0744,
+     "end": 39.4044
+    },
+    {
+     "text": "materials!",
+     "start": 39.4044,
+     "end": 40.1144
+    }
+   ]
+  },
+  {
+   "start": 40.7283,
+   "end": 41.6883,
+   "text": "But wait...",
+   "words": [
+    {
+     "text": "But",
+     "start": 40.7283,
+     "end": 40.9783
+    },
+    {
+     "text": "wait...",
+     "start": 40.9783,
+     "end": 41.4183
+    }
+   ]
+  },
+  {
+   "start": 41.6883,
+   "end": 42.5283,
+   "text": "here's where things",
+   "words": [
+    {
+     "text": "here's",
+     "start": 41.7483,
+     "end": 42.0183
+    },
+    {
+     "text": "where",
+     "start": 42.0183,
+     "end": 42.1783
+    },
+    {
+     "text": "things",
+     "start": 42.1783,
+     "end": 42.5283
+    }
+   ]
+  },
+  {
+   "start": 42.5283,
+   "end": 42.9383,
+   "text": "get even",
+   "words": [
+    {
+     "text": "get",
+     "start": 42.5283,
+     "end": 42.6883
+    },
+    {
+     "text": "even",
+     "start": 42.6883,
+     "end": 42.9383
+    }
+   ]
+  },
+  {
+   "start": 42.9383,
+   "end": 44.0083,
+   "text": "more interesting.",
+   "words": [
+    {
+     "text": "more",
+     "start": 42.9383,
+     "end": 43.2283
+    },
+    {
+     "text": "interesting.",
+     "start": 43.2283,
+     "end": 43.7483
+    }
+   ]
+  },
+  {
+   "start": 44.0083,
+   "end": 45.0183,
+   "text": "Bees don't sit",
+   "words": [
+    {
+     "text": "Bees",
+     "start": 44.0683,
+     "end": 44.4983
+    },
+    {
+     "text": "don't",
+     "start": 44.4983,
+     "end": 44.7683
+    },
+    {
+     "text": "sit",
+     "start": 44.7683,
+     "end": 45.0183
+    }
+   ]
+  },
+  {
+   "start": 45.0183,
+   "end": 45.8183,
+   "text": "around drawing",
+   "words": [
+    {
+     "text": "around",
+     "start": 45.0183,
+     "end": 45.4183
+    },
+    {
+     "text": "drawing",
+     "start": 45.4183,
+     "end": 45.8183
+    }
+   ]
+  },
+  {
+   "start": 45.8183,
+   "end": 46.9083,
+   "text": "perfect hexagons",
+   "words": [
+    {
+     "text": "perfect",
+     "start": 45.8183,
+     "end": 46.2883
+    },
+    {
+     "text": "hexagons",
+     "start": 46.2883,
+     "end": 46.9083
+    }
+   ]
+  },
+  {
+   "start": 46.9083,
+   "end": 48.1283,
+   "text": "with tiny rulers.",
+   "words": [
+    {
+     "text": "with",
+     "start": 46.9083,
+     "end": 47.0383
+    },
+    {
+     "text": "tiny",
+     "start": 47.0383,
+     "end": 47.4583
+    },
+    {
+     "text": "rulers.",
+     "start": 47.4583,
+     "end": 47.9583
+    }
+   ]
+  },
+  {
+   "start": 48.1283,
+   "end": 48.5983,
+   "text": "They build",
+   "words": [
+    {
+     "text": "They",
+     "start": 48.1883,
+     "end": 48.3483
+    },
+    {
+     "text": "build",
+     "start": 48.3483,
+     "end": 48.5983
+    }
+   ]
+  },
+  {
+   "start": 48.5983,
+   "end": 49.6583,
+   "text": "wax cells,",
+   "words": [
+    {
+     "text": "wax",
+     "start": 48.5983,
+     "end": 48.9183
+    },
+    {
+     "text": "cells,",
+     "start": 48.9183,
+     "end": 49.3783
+    }
+   ]
+  },
+  {
+   "start": 49.6583,
+   "end": 50.9483,
+   "text": "and their movements,",
+   "words": [
+    {
+     "text": "and",
+     "start": 49.7183,
+     "end": 49.9283
+    },
+    {
+     "text": "their",
+     "start": 49.9283,
+     "end": 50.0483
+    },
+    {
+     "text": "movements,",
+     "start": 50.0483,
+     "end": 50.7283
+    }
+   ]
+  },
+  {
+   "start": 50.9483,
+   "end": 51.6483,
+   "text": "together with the",
+   "words": [
+    {
+     "text": "together",
+     "start": 51.0083,
+     "end": 51.3683
+    },
+    {
+     "text": "with",
+     "start": 51.3683,
+     "end": 51.5683
+    },
+    {
+     "text": "the",
+     "start": 51.5683,
+     "end": 51.6483
+    }
+   ]
+  },
+  {
+   "start": 51.6483,
+   "end": 52.7283,
+   "text": "physical properties of",
+   "words": [
+    {
+     "text": "physical",
+     "start": 51.6483,
+     "end": 52.0783
+    },
+    {
+     "text": "properties",
+     "start": 52.0783,
+     "end": 52.5683
+    },
+    {
+     "text": "of",
+     "start": 52.5683,
+     "end": 52.7283
+    }
+   ]
+  },
+  {
+   "start": 52.7283,
+   "end": 54.4483,
+   "text": "warm, soft wax,",
+   "words": [
+    {
+     "text": "warm,",
+     "start": 52.7283,
+     "end": 53.1883
+    },
+    {
+     "text": "soft",
+     "start": 53.3883,
+     "end": 53.7783
+    },
+    {
+     "text": "wax,",
+     "start": 53.7783,
+     "end": 54.3083
+    }
+   ]
+  },
+  {
+   "start": 54.4483,
+   "end": 55.1483,
+   "text": "help shape",
+   "words": [
+    {
+     "text": "help",
+     "start": 54.5083,
+     "end": 54.7683
+    },
+    {
+     "text": "shape",
+     "start": 54.7683,
+     "end": 55.1483
+    }
+   ]
+  },
+  {
+   "start": 55.1483,
+   "end": 55.7583,
+   "text": "the familiar",
+   "words": [
+    {
+     "text": "the",
+     "start": 55.1483,
+     "end": 55.2483
+    },
+    {
+     "text": "familiar",
+     "start": 55.2483,
+     "end": 55.7583
+    }
+   ]
+  },
+  {
+   "start": 55.7583,
+   "end": 57.1883,
+   "text": "hexagonal pattern.",
+   "words": [
+    {
+     "text": "hexagonal",
+     "start": 55.7583,
+     "end": 56.3683
+    },
+    {
+     "text": "pattern.",
+     "start": 56.3683,
+     "end": 56.8383
+    }
+   ]
+  },
+  {
+   "start": 57.1883,
+   "end": 58.0683,
+   "text": "Nature is doing",
+   "words": [
+    {
+     "text": "Nature",
+     "start": 57.2483,
+     "end": 57.6883
+    },
+    {
+     "text": "is",
+     "start": 57.6883,
+     "end": 57.8183
+    },
+    {
+     "text": "doing",
+     "start": 57.8183,
+     "end": 58.0683
+    }
+   ]
+  },
+  {
+   "start": 58.0683,
+   "end": 58.5283,
+   "text": "some of the",
+   "words": [
+    {
+     "text": "some",
+     "start": 58.0683,
+     "end": 58.3183
+    },
+    {
+     "text": "of",
+     "start": 58.3183,
+     "end": 58.4183
+    },
+    {
+     "text": "the",
+     "start": 58.4183,
+     "end": 58.5283
+    }
+   ]
+  },
+  {
+   "start": 58.5283,
+   "end": 59.9483,
+   "text": "engineering for them!",
+   "words": [
+    {
+     "text": "engineering",
+     "start": 58.5283,
+     "end": 59.0983
+    },
+    {
+     "text": "for",
+     "start": 59.0983,
+     "end": 59.3283
+    },
+    {
+     "text": "them!",
+     "start": 59.3283,
+     "end": 59.6483
+    }
+   ]
+  },
+  {
+   "start": 60.2025,
+   "end": 60.7925,
+   "text": "So the next",
+   "words": [
+    {
+     "text": "So",
+     "start": 60.2625,
+     "end": 60.4725
+    },
+    {
+     "text": "the",
+     "start": 60.4725,
+     "end": 60.5625
+    },
+    {
+     "text": "next",
+     "start": 60.5625,
+     "end": 60.7925
+    }
+   ]
+  },
+  {
+   "start": 60.7925,
+   "end": 61.3025,
+   "text": "time you see",
+   "words": [
+    {
+     "text": "time",
+     "start": 60.7925,
+     "end": 61.0025
+    },
+    {
+     "text": "you",
+     "start": 61.0025,
+     "end": 61.1325
+    },
+    {
+     "text": "see",
+     "start": 61.1325,
+     "end": 61.3025
+    }
+   ]
+  },
+  {
+   "start": 61.3025,
+   "end": 63.2725,
+   "text": "a honeycomb, remember:",
+   "words": [
+    {
+     "text": "a",
+     "start": 61.3025,
+     "end": 61.3525
+    },
+    {
+     "text": "honeycomb,",
+     "start": 61.3525,
+     "end": 62.1125
+    },
+    {
+     "text": "remember:",
+     "start": 62.3425,
+     "end": 62.9325
+    }
+   ]
+  },
+  {
+   "start": 63.2725,
+   "end": 64.0325,
+   "text": "It's not just",
+   "words": [
+    {
+     "text": "It's",
+     "start": 63.3325,
+     "end": 63.5125
+    },
+    {
+     "text": "not",
+     "start": 63.5125,
+     "end": 63.7425
+    },
+    {
+     "text": "just",
+     "start": 63.7425,
+     "end": 64.0325
+    }
+   ]
+  },
+  {
+   "start": 64.0325,
+   "end": 64.3925,
+   "text": "a bunch",
+   "words": [
+    {
+     "text": "a",
+     "start": 64.0325,
+     "end": 64.0725
+    },
+    {
+     "text": "bunch",
+     "start": 64.0725,
+     "end": 64.3925
+    }
+   ]
+  },
+  {
+   "start": 64.3925,
+   "end": 65.3625,
+   "text": "of tiny rooms",
+   "words": [
+    {
+     "text": "of",
+     "start": 64.3925,
+     "end": 64.4925
+    },
+    {
+     "text": "tiny",
+     "start": 64.4925,
+     "end": 64.9125
+    },
+    {
+     "text": "rooms",
+     "start": 64.9125,
+     "end": 65.3625
+    }
+   ]
+  },
+  {
+   "start": 65.3625,
+   "end": 66.5525,
+   "text": "filled with honey.",
+   "words": [
+    {
+     "text": "filled",
+     "start": 65.3625,
+     "end": 65.6325
+    },
+    {
+     "text": "with",
+     "start": 65.6325,
+     "end": 65.7625
+    },
+    {
+     "text": "honey.",
+     "start": 65.7625,
+     "end": 66.2225
+    }
+   ]
+  },
+  {
+   "start": 66.5525,
+   "end": 67.5325,
+   "text": "It's an incredibly",
+   "words": [
+    {
+     "text": "It's",
+     "start": 66.6125,
+     "end": 66.8025
+    },
+    {
+     "text": "an",
+     "start": 66.8025,
+     "end": 66.8725
+    },
+    {
+     "text": "incredibly",
+     "start": 66.8725,
+     "end": 67.5325
+    }
+   ]
+  },
+  {
+   "start": 67.5325,
+   "end": 68.8525,
+   "text": "efficient structure,",
+   "words": [
+    {
+     "text": "efficient",
+     "start": 67.5325,
+     "end": 68.0025
+    },
+    {
+     "text": "structure,",
+     "start": 68.0025,
+     "end": 68.6125
+    }
+   ]
+  },
+  {
+   "start": 68.8525,
+   "end": 70.0325,
+   "text": "built by insects",
+   "words": [
+    {
+     "text": "built",
+     "start": 68.9125,
+     "end": 69.1925
+    },
+    {
+     "text": "by",
+     "start": 69.1925,
+     "end": 69.4125
+    },
+    {
+     "text": "insects",
+     "start": 69.4125,
+     "end": 70.0325
+    }
+   ]
+  },
+  {
+   "start": 70.0325,
+   "end": 71.9525,
+   "text": "with wings, teamwork...",
+   "words": [
+    {
+     "text": "with",
+     "start": 70.0325,
+     "end": 70.1825
+    },
+    {
+     "text": "wings,",
+     "start": 70.1825,
+     "end": 70.8125
+    },
+    {
+     "text": "teamwork...",
+     "start": 71.0625,
+     "end": 71.7225
+    }
+   ]
+  },
+  {
+   "start": 71.9525,
+   "end": 73.1325,
+   "text": "and absolutely no",
+   "words": [
+    {
+     "text": "and",
+     "start": 72.0125,
+     "end": 72.2025
+    },
+    {
+     "text": "absolutely",
+     "start": 72.2025,
+     "end": 72.8325
+    },
+    {
+     "text": "no",
+     "start": 72.8325,
+     "end": 73.1325
+    }
+   ]
+  },
+  {
+   "start": 73.1325,
+   "end": 74.8067,
+   "text": "student loan debt!",
+   "words": [
+    {
+     "text": "student",
+     "start": 73.1325,
+     "end": 73.5425
+    },
+    {
+     "text": "loan",
+     "start": 73.5425,
+     "end": 73.7825
+    },
+    {
+     "text": "debt!",
+     "start": 73.7825,
+     "end": 74.2625
+    }
+   ]
+  },
+  {
+   "start": 74.8067,
+   "end": 75.7567,
+   "text": "Nature really",
+   "words": [
+    {
+     "text": "Nature",
+     "start": 74.8667,
+     "end": 75.3467
+    },
+    {
+     "text": "really",
+     "start": 75.3467,
+     "end": 75.7567
+    }
+   ]
+  },
+  {
+   "start": 75.7567,
+   "end": 76.3567,
+   "text": "knows how",
+   "words": [
+    {
+     "text": "knows",
+     "start": 75.7567,
+     "end": 76.1567
+    },
+    {
+     "text": "how",
+     "start": 76.1567,
+     "end": 76.3567
+    }
+   ]
+  },
+  {
+   "start": 76.3567,
+   "end": 77.6367,
+   "text": "to build smart.",
+   "words": [
+    {
+     "text": "to",
+     "start": 76.3567,
+     "end": 76.4967
+    },
+    {
+     "text": "build",
+     "start": 76.4967,
+     "end": 76.7367
+    },
+    {
+     "text": "smart.",
+     "start": 76.7367,
+     "end": 77.3367
+    }
+   ]
+  },
+  {
+   "start": 77.8967,
+   "end": 78.9367,
+   "text": "Follow for more",
+   "words": [
+    {
+     "text": "Follow",
+     "start": 77.9567,
+     "end": 78.4567
+    },
+    {
+     "text": "for",
+     "start": 78.4567,
+     "end": 78.6167
+    },
+    {
+     "text": "more",
+     "start": 78.6167,
+     "end": 78.9367
+    }
+   ]
+  },
+  {
+   "start": 78.9367,
+   "end": 80.5267,
+   "text": "amazing mysteries hiding",
+   "words": [
+    {
+     "text": "amazing",
+     "start": 78.9367,
+     "end": 79.5267
+    },
+    {
+     "text": "mysteries",
+     "start": 79.5267,
+     "end": 80.0767
+    },
+    {
+     "text": "hiding",
+     "start": 80.0767,
+     "end": 80.5267
+    }
+   ]
+  },
+  {
+   "start": 80.5267,
+   "end": 82.0067,
+   "text": "in everyday life.",
+   "words": [
+    {
+     "text": "in",
+     "start": 80.5267,
+     "end": 80.6367
+    },
+    {
+     "text": "everyday",
+     "start": 80.6367,
+     "end": 81.0467
+    },
+    {
+     "text": "life.",
+     "start": 81.0467,
+     "end": 81.5267
+    }
+   ]
+  },
+  {
+   "start": 82.0067,
+   "end": 83.8267,
+   "text": "Stay curious with...",
+   "words": [
+    {
+     "text": "Stay",
+     "start": 82.0667,
+     "end": 82.4267
+    },
+    {
+     "text": "curious",
+     "start": 82.4267,
+     "end": 83.0367
+    },
+    {
+     "text": "with...",
+     "start": 83.0367,
+     "end": 83.4467
+    }
+   ]
+  },
+  {
+   "start": 83.8267,
+   "end": 85.2167,
+   "text": "Mr. Syn!",
+   "words": [
+    {
+     "text": "Mr.",
+     "start": 83.8867,
+     "end": 84.3267
+    },
+    {
+     "text": "Syn!",
+     "start": 84.3267,
+     "end": 84.9167
+    }
+   ]
+  }
+ ],
+ "captionTiming": "2\u20133 word cues, per-word times from PocketSphinx forced alignment (audio/words.json)",
+ "voiceoverSha256": "349483aa656cc569713630b10f433602fff2976b5c698239e9c9d024fd5231e8"
+}
