@@ -185,9 +185,24 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
       }
     }
   } else if (partId === 6) {
-    // Solar System & Animated Accretion Sequence
-    if (prog < 0.45) pill(W * 0.5, H * 0.22, '☀️ 4.6 Ga · YELLOW SUN IGNITES IN MILKY WAY', '#fde047');
-    else {
+    // Solar System: Milky Way spiral arm -> Animated Accretion Sequence
+    if (prog < 0.45) {
+      pill(W * 0.5, H * 0.22, '☀️ 4.6 Ga · YELLOW SUN IGNITES IN MILKY WAY', '#fde047');
+      // Animated Milky Way spiral arm vignette (top-right)
+      const gx = W * 0.82, gy = H * 0.42;
+      ctx.strokeStyle = 'rgba(186,230,253,0.45)'; ctx.lineWidth = 2;
+      for (let arm = 0; arm < 3; arm++) {
+        ctx.beginPath();
+        for (let s = 0; s < 35; s++) {
+          const a = t * 0.5 + arm * (Math.PI * 2 / 3) + s * 0.16;
+          const r = s * 1.8;
+          if (s === 0) ctx.moveTo(gx + Math.cos(a) * r, gy + Math.sin(a) * r * 0.6);
+          else ctx.lineTo(gx + Math.cos(a) * r, gy + Math.sin(a) * r * 0.6);
+        }
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(gx + 28, gy + 8, 5, 0, Math.PI * 2); ctx.fill();
+    } else {
       pill(W * 0.5, H * 0.20, '🪨 GRAINS → PEBBLES → BOULDERS → PROTO-EARTH', '#fb923c');
       const steps = [['GRAINS', 6], ['PEBBLES', 12], ['BOULDERS', 22], ['PROTO-EARTH', 34]];
       steps.forEach(([lbl, r], i) => {
@@ -242,7 +257,16 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
         ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(hx - dx, y, 3.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(hx + dx, y, 3.5, 0, Math.PI * 2); ctx.fill();
       }
-    } else pill(W * 0.5, H * 0.20, '🌿 2.4 Ga · CYANOBACTERIA: SUNLIGHT + H₂O + CO₂ → O₂', '#6ee7b7');
+    } else {
+      pill(W * 0.5, H * 0.20, '🌿 2.4 Ga · CYANOBACTERIA: SUNLIGHT + H₂O + CO₂ → O₂', '#6ee7b7');
+      // Floating O2 molecule pairs rising
+      for (let m = 0; m < 8; m++) {
+        const mx = W * (0.14 + m * 0.10) + Math.sin(t * 2 + m) * 14;
+        const my = H * 0.78 - ((t * 60 + m * 75) % (H * 0.52));
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(mx - 4, my, 4.5, 0, Math.PI * 2); ctx.arc(mx + 4, my, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
   } else if (partId === 10) {
     // Great Oxidation -> Ozone Shield -> Snowball Earth -> Eukaryotic Cell Cutaway
     if (prog < 0.48) {

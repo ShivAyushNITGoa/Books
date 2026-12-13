@@ -62,7 +62,7 @@
     import { createScene01BigBang } from './world/scene01-bigbang.js';
     import { create3DWorldScene } from './world/scene10-16-20-globes.js';
     import { createTheiaCollision3D, createFirstOceans3D, createSnowballEarth3D, drawOriginOfLife2D } from './world/vol1-ch1-scenes.js?v=2';
-    import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=5';
+    import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=6';
     import { ProceduralSFX } from './audio/sfx.js';
 
     const PARTS = [
@@ -223,6 +223,12 @@
     playBtn.onclick = () => { playing = !playing; if (playing) { audio.play().catch(()=>{}); playBtn.textContent='⏸ Pause'; } else { audio.pause(); playBtn.textContent='▶ Play'; } };
     document.getElementById('prevBtn').onclick = () => loadPart(idx - 1, playing);
     document.getElementById('nextBtn').onclick = () => loadPart(idx + 1, playing);
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
+      else if (e.code === 'ArrowRight') loadPart(idx + 1, playing);
+      else if (e.code === 'ArrowLeft') loadPart(idx - 1, playing);
+      else if (e.key === 'f' || e.key === 'F') document.getElementById('fsBtn').click();
+    });
 
     function resize() {
       renderer.setSize(window.innerWidth, window.innerHeight);
