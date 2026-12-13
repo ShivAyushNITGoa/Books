@@ -14,7 +14,7 @@ export async function serve({port=3333,entry='/engine/index.html',root=ROOT,host
    if(url.pathname==='/'){res.writeHead(302,{Location:entry});res.end();return}
    const decoded=decodeURIComponent(url.pathname);if(decoded.split('/').some(s=>s.startsWith('.')||s==='node_modules'))throw new Error('Private path');
    const file=await localFile('.'+decoded,root);const info=await stat(file);if(!info.isFile())throw new Error('Not a file');
-   const headers={'Content-Type':MIME[path.extname(file)]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'};
+   const headers={'Content-Type':MIME[path.extname(file)]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff'};
    let start=0,end=info.size-1,code=200;
    if(req.headers.range){const m=req.headers.range.match(/^bytes=(\d*)-(\d*)$/);if(!m||!m[1]&&!m[2]){res.writeHead(416,{'Content-Range':`bytes */${info.size}`});res.end();return}
     if(!m[1])start=Math.max(0,info.size-Number(m[2]));else{start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]))}
