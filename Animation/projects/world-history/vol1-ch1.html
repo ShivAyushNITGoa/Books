@@ -60,7 +60,7 @@
   <script type="module">
     import * as THREE from './vendor/three.module.js';
     import {
-      createCosmicBackdrop3D, createModernEarth3D, createBigBangQuarks3D, createCosmicDawn3D, createSolarAccretion3D,
+      createCosmicBackdrop3D, createModernEarth3D, drawGreatRewindOverlay, createBigBangQuarks3D, createCosmicDawn3D, createSolarAccretion3D,
       createTheiaMoon3D, createFirstOceansWorld3D, drawOriginLifeWorld2D, createSnowballEukaryotes3D
     } from './world/vol1/index.js';
     import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=7';
@@ -282,6 +282,7 @@
         drawOriginLifeWorld2D(ctx2d, twoDCanvas.width, twoDCanvas.height, t, prog);
       }
       drawChapter1BeatOverlay(beatCtx, beatCanvas.width, beatCanvas.height, p.id, t, prog);
+      if (p.id === 3) drawGreatRewindOverlay(beatCtx, beatCanvas.width, beatCanvas.height, t, prog);
     }
     loop();
   </script>
