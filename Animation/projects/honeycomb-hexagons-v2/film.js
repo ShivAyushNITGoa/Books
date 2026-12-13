@@ -38,6 +38,7 @@ const playBtn = document.getElementById('play');
 const seek = document.getElementById('seek');
 const clockLbl = document.getElementById('clock');
 const ccBtn = document.getElementById('cc');
+const recBtn = document.getElementById('rec2k');
 seek.max = DURATION;
 
 let playing = false, cc = true, curT = 0, lastNow = performance.now();
@@ -77,6 +78,33 @@ playBtn.onclick = () => {
 seek.oninput = () => { curT = Number(seek.value); audio.currentTime = curT; render(curT); };
 ccBtn.onclick = () => { cc = !cc; ccBtn.style.opacity = cc ? '1' : '0.45'; render(curT); };
 audio.onended = () => { playing = false; playBtn.textContent = '▶ Replay'; };
+
+// Built-in 1-click 2K (1440x2560) 3D WebGL + VO Audio Recorder
+if (recBtn) {
+  recBtn.onclick = async () => {
+    recBtn.disabled = true; recBtn.textContent = '⏺ 2K...';
+    canvas.width = 1440; canvas.height = 2560;
+    renderer.setSize(1440, 2560, false);
+    const vStream = canvas.captureStream(30);
+    const aCtx = new AudioContext();
+    const src = aCtx.createMediaElementSource(audio);
+    const dest = aCtx.createMediaStreamDestination();
+    src.connect(dest); src.connect(aCtx.destination);
+    const combined = new MediaStream([...vStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    const chunks = [];
+    const mr = new MediaRecorder(combined, { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 14_000_000 });
+    mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    mr.onstop = () => {
+      const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'honeycomb-hexagons-3d-2k.webm'; a.click();
+      canvas.width = W; canvas.height = H; renderer.setSize(W, H, false);
+      recBtn.disabled = false; recBtn.textContent = '⬇ 2K';
+    };
+    curT = 0; audio.currentTime = 0; lastNow = performance.now(); playing = true;
+    mr.start(); audio.play().catch(() => {});
+    audio.addEventListener('ended', () => { if (mr.state === 'recording') mr.stop(); }, { once: true });
+  };
+}
 
 function tick(now) {
   const dt = Math.min(0.1, Math.max(0, (now - lastNow) / 1000));
