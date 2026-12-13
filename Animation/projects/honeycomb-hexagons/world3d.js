@@ -43,8 +43,8 @@ export function createVastHoneycombWorld(canvas) {
   buildApiaryVillage(scene);
   const refs = buildHoneycombWorld(scene);
 
-  const dayFog = new THREE.Color(0xd8e8f8);
-  const hiveFog = new THREE.Color(0x231409);
+  const dayFog = new THREE.Color(0xcce4f7);
+  const duskFog = new THREE.Color(0xf6d39c);
 
   return {
     resize(w, h) {
@@ -63,10 +63,11 @@ export function createVastHoneycombWorld(canvas) {
       camera.updateProjectionMatrix();
       sky.mesh.position.copy(camera.position);
 
-      const indoorFactor = clamp((-camera.position.z - 8) / 26);
-      sky.mat.uniforms.uIndoor.value = indoorFactor;
-      scene.fog.color.copy(dayFog).lerp(hiveFog, indoorFactor);
-      scene.fog.density = 0.0065 + indoorFactor * 0.0065;
+      // Bright sunlit sky all the way through, warming smoothly to golden-hour dusk for the Mr. Syn ending (pigeon-missile sky curve)
+      const dusk = clamp((videoTime - 66) / 14);
+      sky.mat.uniforms.uIndoor.value = dusk * 0.22;
+      scene.fog.color.copy(dayFog).lerp(duskFog, dusk);
+      scene.fog.density = 0.0038;
 
       refs.pollen.rotation.z = Math.sin(time * 0.15) * 0.04;
 
