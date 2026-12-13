@@ -33,6 +33,23 @@ export function createBigBangQuarks3D() {
   const plasma = new THREE.Points(pGeo, plasmaMat);
   group.add(plasma);
 
+  // Cosmic Microwave Background (CMB) thermal sphere glow
+  const cmbMat = new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0, side: THREE.BackSide, blending: THREE.AdditiveBlending });
+  const cmb = new THREE.Mesh(new THREE.SphereGeometry(9.5, 48, 48), cmbMat);
+  group.add(cmb);
+
+  // 16 3D Hydrogen/Helium atom clusters condensing in final beat (prog > 0.65)
+  const atomGrp = new THREE.Group();
+  const atomMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
+  for (let i = 0; i < 16; i++) {
+    const a = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.02, 8, 24), atomMat);
+    const th = (i / 16) * Math.PI * 2, r = 2.2 + (i % 3) * 1.1;
+    a.position.set(Math.cos(th) * r, ((i % 4) - 1.5) * 1.1, Math.sin(th) * r);
+    a.rotation.set(i * 0.5, i * 0.8, 0);
+    atomGrp.add(a);
+  }
+  group.add(atomGrp);
+
   return {
     group,
     update(t, prog) {
@@ -42,6 +59,8 @@ export function createBigBangQuarks3D() {
         spark.scale.setScalar(0.3 + prog * 4);
         lattice.material.opacity = 0;
         plasmaMat.opacity = 0;
+        cmbMat.opacity = 0;
+        atomMat.opacity = 0;
         return;
       }
       const k = (prog - 0.12) / 0.88;
@@ -51,6 +70,10 @@ export function createBigBangQuarks3D() {
       lattice.scale.setScalar(0.4 + k * 7.2);
       lattice.rotation.y = t * 0.25; lattice.rotation.x = t * 0.15;
       lattice.material.opacity = Math.sin(Math.min(1, k) * Math.PI) * 0.35;
+
+      cmbMat.opacity = Math.sin(Math.min(1, k) * Math.PI) * 0.14;
+      atomMat.opacity = Math.max(0, (prog - 0.62) / 0.38) * 0.85;
+      atomGrp.rotation.y = -t * 0.35;
 
       plasmaMat.opacity = Math.min(0.95, k * 2.5);
       const arr = pGeo.attributes.position.array;
