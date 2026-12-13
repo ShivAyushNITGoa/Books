@@ -1,1 +1,9 @@
-{"mode": "preview-only", "note": "2K render needs an explicit user request for this film."}
+{
+  "film": "honeycomb-hexagons",
+  "mode": "authorized-full-2k",
+  "note": "User 2026-11-22: \"add relevent sfx/sound effects with requuired volume. then render thie video at 2K and continuously monitor until it finished, then open rendered vifdeo in preview.\" Set back to \"preview-only\" after delivery.",
+  "target": {"width": 1440, "height": 2560, "fps": 24, "speed": 1.0, "frames": 2095,
+    "clean": "output/honeycomb-hexagons/honeycomb-hexagons-clean-2k.mp4",
+    "final": "output/honeycomb-hexagons/honeycomb-hexagons-2k.mp4",
+    "audio": "projects/honeycomb-hexagons/delivery/mix.flac"}
+}

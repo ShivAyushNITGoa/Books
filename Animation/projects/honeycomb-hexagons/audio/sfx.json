@@ -3,7 +3,7 @@
  "method": "Procedural (numpy, seed 28), picture-locked to tools/sfx-cues.mjs; levels re speech RMS, peak cap -6 dB re speech peak, beds ducked under speech.",
  "speechRms": 0.17485,
  "mixScale": 1.0,
- "effectsUnderSpeechDb": -31.7,
+ "effectsUnderSpeechDb": -31.5,
  "minimumMarginUnderVoiceDb": 16.6,
  "voiceoverSha256": "349483aa656cc569713630b10f433602fff2976b5c698239e9c9d024fd5231e8",
  "beds": [
@@ -25,6 +25,37 @@
   }
  ],
  "events": [
+  {
+   "kind": "meadow birdsong (wide outdoor shots)",
+   "count": 8,
+   "first": 0.25,
+   "last": 78.357,
+   "targetReSpeechDb": -35
+  },
+  {
+   "kind": "camera flies in to the comb",
+   "time": 4.38,
+   "duration": 1.2,
+   "targetReSpeechDb": -34,
+   "levelReSpeechDb": -34.0,
+   "marginUnderVoiceDb": 35.4
+  },
+  {
+   "kind": "camera swings to the shape trials",
+   "time": 10.4,
+   "duration": 0.9,
+   "targetReSpeechDb": -35,
+   "levelReSpeechDb": -35.0,
+   "marginUnderVoiceDb": 39.0
+  },
+  {
+   "kind": "camera arcs round to the architect",
+   "time": 62.08,
+   "duration": 0.8,
+   "targetReSpeechDb": -35,
+   "levelReSpeechDb": -35.0,
+   "marginUnderVoiceDb": 39.7
+  },
   {
    "kind": "title pop",
    "time": 0.12,
@@ -342,6 +373,14 @@
    "targetReSpeechDb": -21,
    "levelReSpeechDb": -21.0,
    "marginUnderVoiceDb": 20.4
+  },
+  {
+   "kind": "\"STAY CURIOUS\" sparkles in",
+   "time": 85.277,
+   "duration": 0.9,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": null
   }
  ]
 }

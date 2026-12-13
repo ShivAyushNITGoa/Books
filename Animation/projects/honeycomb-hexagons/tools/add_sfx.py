@@ -14,7 +14,9 @@ only sounds that belong to something on screen:
     plips, "but wait" whoosh, NOPE stamp + buzzer, wax squishes, rising heat
     tone, the dramatic hexagon reveal (riser + shimmer hit), sign pop, pull-back
     whoosh, snore, glow sweep, DEBT FREE stamp, logo whoosh, tile clicks and the
-    brand chime.
+    brand chime, the STAY CURIOUS sparkle;
+  * meadow birdsong on the wide outdoor shots and soft air whooshes on the
+    three fastest camera transfers.
 Every time comes from tools/sfx-cues.mjs (the same functions the picture uses).
 
 Volume: each event is levelled to a target re the measured speech RMS (loudest
@@ -117,6 +119,14 @@ def riser(length=1.4):
     return (tone * .6 + noise(length, 1500, 9000) * .6 * u) * u ** 2.2
 def snore(length=1.4):
     k = K(length); return band(noise(length, 80, 700) * (np.sin(np.pi * np.clip(k / (length * .6), 0, 1)) ** 2), 80, 800)
+def chirp(seed, n=3):
+    """Small songbird phrase: n fast downward FM sweeps (2.6-5.2 kHz), soft attack."""
+    r = np.random.default_rng(seed); parts = []
+    for _ in range(n):
+        L = .05 + r.random() * .06; k = K(L); f0 = 3600 + r.random() * 1600; f1 = f0 * (.55 + r.random() * .2)
+        ph = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * (k / L) ** .7) / SR
+        parts.append(np.sin(ph) * np.sin(np.pi * k / L) ** 1.5); parts.append(np.zeros(int((.04 + r.random() * .07) * SR)))
+    return np.concatenate(parts)
 def buzz_tone(sec, f0=230, voices=5, seed=1):
     k = np.arange(int(sec * SR)) / SR; out = np.zeros(len(k)); r = np.random.default_rng(seed)
     for i in range(voices):
@@ -160,6 +170,13 @@ air = noise(D + 1, 120, 2200, 1.0)
 add_bed(air, window(-1, 1.6, .5) + window(C['payoff'], C['payoff'] + 2.4, .5) + window(C['smart'], C['logoLift'] + 1.5, .6), -36, 'meadow air (wide shots)')
 scribble = noise(D + 1, 1800, 7000)[:N] * (np.clip(np.sin(2 * np.pi * 3.5 * t), 0, 1) ** 2)
 add_bed(scribble, window(C['ruler'] - .2, C['rulerNo'], .2), -33, 'pencil scribbling hexagons')
+# meadow birdsong: sparse phrases only while the wide outdoor shots are on screen (opening, payoff pull-back, outro)
+birds = [.25, .95, 1.5, C['payoff'] + .35, C['payoff'] + 1.5, C['smart'] + .6, C['smart'] + 1.9, C['logoLift'] + .4]
+group(birds, lambda i: chirp(100 + i, 2 + i % 3), -35, 'meadow birdsong (wide outdoor shots)')
+# camera transfers: soft air past the lens on the three fastest moves (camera-profile.mjs)
+place(whoosh(1.2, 250, 3000), 4.38, -34, 'camera flies in to the comb')
+place(whoosh(.9, 300, 3500), 10.4, -35, 'camera swings to the shape trials')
+place(whoosh(.8, 300, 3500), 62.08, -35, 'camera arcs round to the architect')
 # hook
 place(pop(700, .12), .12, -30, 'title pop')
 place(shimmer(1.3), C['hookWave'] - .1, -31, 'outline wave over the hexagons')
@@ -207,6 +224,7 @@ group(C['logoTiles'], lambda i: click(.9, 1100 + 40 * (i % 6)), -30, 'logo tiles
 place(shimmer(1.1, 2000, 9000), C['logoMorph'], -29, 'cells swirl out into the honeycomb ring')
 place(whoosh(.8, 500, 6000), C['logoCoin'], -27, 'channel logo coin-flips in')
 place(chime((1047, 1319, 1568, 2093), 2.2, .06), C['brand'] - .45, -21, 'Mr. Syn brand chime')
+place(shimmer(.9, 3000, 11000), C['brand'] + .95, -33, '"STAY CURIOUS" sparkles in')
 
 bus = bed + fx; mix = voice + bus
 scale = min(1.0, db(-1) / np.abs(mix).max()); mix *= scale; bus *= scale
