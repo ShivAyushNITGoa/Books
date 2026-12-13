@@ -1,5 +1,5 @@
 // Pure-Function-of-Time Dynamic Camera Choreography + Parabolic Zone-Swoop Transitions + auditCamera()
-import { SHOTS, DURATION } from '../story/shots.js?rev=5';
+import { SHOTS, DURATION } from '../story/shots.js?rev=8';
 import { heightAt } from '../world/layout.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));

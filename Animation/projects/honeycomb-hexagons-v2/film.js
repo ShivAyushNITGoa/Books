@@ -5,7 +5,7 @@ import { buildSky } from './world/sky.js';
 import { buildTerrain } from './world/terrain.js';
 import { buildDressing } from './world/dressing.js';
 import { buildAllSets } from './world/sets.js?rev=7';
-import { stateAt, auditCamera } from './direction/choreography.js?rev=6';
+import { stateAt, auditCamera } from './direction/choreography.js?rev=8';
 import { DURATION } from './story/shots.js';
 import { drawOverlay } from './ui/overlay.js?rev=2';
 
