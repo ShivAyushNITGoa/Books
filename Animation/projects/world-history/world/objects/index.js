@@ -17,3 +17,7 @@ export { createGreatPyramid3D } from './pyramid.js';
 export { createCaravelShip3D } from './caravel.js';
 export { createApolloLander3D } from './apollo-lander.js';
 export { createDnaHelix3D } from './dna-helix.js';
+export { createSmartphone3D } from './smartphone.js';
+export { createCargoShip3D } from './cargo-ship.js';
+export { createSkyscraperCity3D } from './skyscraper-city.js';
+export { createStromatoliteReef3D } from './stromatolite-reef.js';
