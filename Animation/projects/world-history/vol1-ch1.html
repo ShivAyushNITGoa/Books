@@ -59,11 +59,12 @@
 
   <script type="module">
     import * as THREE from './vendor/three.module.js';
-    import { createScene01BigBang } from './world/scene01-bigbang.js';
     import { createModernEarth3D } from './world/vol1/shot-modern-earth.js';
+    import { createBigBangQuarks3D } from './world/vol1/shot-bigbang-quarks.js';
     import { createCosmicDawn3D } from './world/vol1/shot-cosmic-dawn.js';
     import { createSolarAccretion3D } from './world/vol1/shot-solar-accretion.js';
-    import { createTheiaCollision3D, createFirstOceans3D, createSnowballEarth3D, drawOriginOfLife2D } from './world/vol1-ch1-scenes.js?v=2';
+    import { createSnowballEukaryotes3D } from './world/vol1/shot-snowball-eukaryotes.js';
+    import { createTheiaCollision3D, createFirstOceans3D, drawOriginOfLife2D } from './world/vol1-ch1-scenes.js?v=2';
     import { drawChapter1BeatOverlay } from './world/vol1-ch1-beats.js?v=7';
     import { ProceduralSFX } from './audio/sfx.js';
 
@@ -200,12 +201,12 @@
       if (p.mode === '3D') {
         if (p.id === 1) ctrl3D = createModernEarth3D(false);
         else if (p.id === 2) ctrl3D = createModernEarth3D(true);
+        else if (p.id === 4) ctrl3D = createBigBangQuarks3D();
         else if (p.id === 5) ctrl3D = createCosmicDawn3D();
         else if (p.id === 6) ctrl3D = createSolarAccretion3D();
-        else if (p.kind === 'bigbang') ctrl3D = createScene01BigBang();
         else if (p.kind === 'theia') ctrl3D = createTheiaCollision3D();
         else if (p.kind === 'oceans') ctrl3D = createFirstOceans3D();
-        else if (p.kind === 'snowball') ctrl3D = createSnowballEarth3D();
+        else if (p.kind === 'snowball') ctrl3D = createSnowballEukaryotes3D();
         activeGrp.add(ctrl3D.group);
       }
 
