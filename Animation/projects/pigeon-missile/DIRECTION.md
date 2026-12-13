@@ -469,3 +469,37 @@ The hopper-eating, seed and ground pecks are not displays and stay unaimed.
 
 Run from `Animation/`:
 `CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/lib node projects/pigeon-missile/tests/peck-contact.mjs`
+
+## 2K render — delivered (rev 6)
+
+User: "now render this video at 2K and continuously monitor until it finished,
+then open rendered video in preview."
+
+**Render**
+- `render-policy.json` was set to `authorized-full-2k` for this render and
+  re-locked to `preview-only` afterwards. The delivery is recorded under
+  `delivered`.
+- `render.mjs --width 1440` rendered 2716 native 1440×2560 frames under
+  headless SwiftShader. It took 2 h 25 min (about 3.2 s per frame) after the
+  camera audit passed.
+- ffmpeg isn't on PATH in the sandbox. `FFMPEG_PATH` is set to the
+  imageio-ffmpeg binary.
+
+**Finish** (`finish.py --width 1440`)
+- Muxed with `delivery/mix.flac` (voice at original speed + SFX).
+- Checks passed: frame count 2716, camera trace continuous through the time
+  map, full-file decode, 0 black intervals, picture unchanged by the mux,
+  voice levels within bounds.
+- **Stale probes replaced.** Three encoded-feature probes were still
+  positioned for an earlier composition. The picture was not changed; only
+  the probes were moved to where the features now are:
+  - hook missile: the old 6 s probe pointed at what is now the messenger
+    loft beat; now 8 s (7285 px);
+  - pecked screen at 58 s: 9475 px vs 0 px for the same box at 6 s;
+  - CANCELLED stamp on the desk at 99.5 s: 335 px.
+
+**Output**
+- `output/pigeon-missile/pigeon-missile-2k.mp4` (git-ignored): 113.167 s,
+  H.264 + AAC 48 kHz, 126,462,574 bytes, sha256 `428be659…62e1`.
+- Contact sheet: `output/pigeon-missile/final-contact-sheet.jpg`, reviewed.
+- Watch page: `output/pigeon-missile/watch.html`.

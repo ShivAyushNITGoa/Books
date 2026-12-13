@@ -64,9 +64,11 @@ def main():
     feature_checks=[]
     # Rects are in the 360x640 probe space (frames are scaled before sampling).
     for t,x,y,w,h,pred,need,name in [
-            (6,130,280,110,70,'olive',250,'pigeon missile on the hook flight'),
-            (58,228,295,44,32,'teal',200,'nose-cone target screen'),
-            (99.5,218,300,70,62,'redstamp',120,'cancellation mark at the corrected electronics passage'),
+            # Rev 6 composition (authored s): the hook flight is at 8 s (6 s is now the messenger loft),
+            # the pecked screen fills the right of frame at 58 s, the CANCELLED stamp sits on the desk at 99.5 s.
+            (8,10,295,225,125,'olive',250,'pigeon missile on the hook flight'),
+            (58,265,70,80,130,'sea',2000,'nose-cone target screen (lens image being pecked)'),
+            (99.5,248,515,60,24,'redstamp',120,"CANCELLED stamp on the director's desk"),
             (110,140,215,85,110,'duskpigeon',500,'parking-lot pigeon')]:
         vt=to_video(t)
         image=subprocess.run([FF,'-v','error','-ss',str(vt),'-i',str(part),'-frames:v','1',
@@ -77,6 +79,7 @@ def main():
             for xx in range(x,x+w):
                 i=(yy*360+xx)*3;r,g,b=image[i:i+3]
                 if pred=='teal':visible+=int(g>200 and b>185 and g-r>60)
+                elif pred=='sea':visible+=int(b>90 and g>70 and b>r+50 and g>r+40)
                 elif pred=='redstamp':visible+=int(r>110 and r>g*1.4 and r>b*1.4)
                 elif pred=='olive':
                     gb,gr=g-b,g-r

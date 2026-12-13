@@ -2,7 +2,30 @@
   "film": "pigeon-missile",
   "mode": "preview-only",
   "note": "User (2026-11-22): make ready for a 2K render but do not render until I say. A full-length video export stays blocked until the user authorizes it; then set mode to \"authorized-full-2k\" (and back to \"preview-only\" after delivery). Stills, review frames and the live preview are always allowed.",
-  "target": {"width": 1440, "height": 2560, "fps": 24, "speed": 1.0, "frames": 2716, "timebase": "voice-28 at original speed; picture via audio/timewarp.json",
-    "clean": "output/pigeon-missile/pigeon-missile-clean-2k.mp4", "final": "output/pigeon-missile/pigeon-missile-2k.mp4",
-    "audio": "projects/pigeon-missile/delivery/mix.flac"}
+  "target": {
+    "width": 1440,
+    "height": 2560,
+    "fps": 24,
+    "speed": 1.0,
+    "frames": 2716,
+    "timebase": "voice-28 at original speed; picture via audio/timewarp.json",
+    "clean": "output/pigeon-missile/pigeon-missile-clean-2k.mp4",
+    "final": "output/pigeon-missile/pigeon-missile-2k.mp4",
+    "audio": "projects/pigeon-missile/delivery/mix.flac"
+  },
+  "delivered": [
+    {
+      "revision": "rev 6 (aimed pecks, natural-speed VO)",
+      "date": "2026-12-13",
+      "file": "output/pigeon-missile/pigeon-missile-2k.mp4",
+      "width": 1440,
+      "height": 2560,
+      "fps": 24,
+      "frames": 2716,
+      "durationSeconds": 113.16667,
+      "bytes": 126462574,
+      "sha256": "428be65941430aca61ea58b19eb019958a9838f96337174cf3b389f5b78a62e1",
+      "authorization": "User 2026-11-22: \"now render this video at 2K and continuously monitor until it finished, then open rendered video in preview.\""
+    }
+  ]
 }
