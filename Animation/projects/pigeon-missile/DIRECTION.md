@@ -206,3 +206,35 @@ Its globally filtered eyeline also anticipated the journey to the lot.
   This additional lossy generation is recorded in `delivery/production.json`.
 - `delivery/index.html` now plays/downloads this Full HD file. The older 720p
   file is retained for history but is no longer the player source.
+
+
+## Voice replacement — voice-28 (live preview)
+
+The narration is re-voiced with **voice-28** (user-selected male voice, replacing
+voice-04). Script text is unchanged, word for word, from `audio/takes.json`.
+
+- Why fitting is needed: the picture is authored on the voice-04 narration clock.
+  That covers the chapter boundaries in `direction/timing.js`, the camera key rows,
+  world animations such as the 1944 stamp at 98.45–99.15 s, and the foley events.
+- `tools/fit_voice.py` measures each new take's speech span with the same 20 ms
+  RMS detector as `prepare_audio.py`. It then time-stretches the span with `atempo`
+  so it covers the original take's speech span exactly, at the original lead-in,
+  in a take of the original sample count. Factors used, by take:
+  01 1.068 · 02 0.984 · 03 0.943 · 04 0.931 · 05 0.988 · 06 1.008 · 07 1.006 ·
+  08 0.973 · 09 0.989. The tool refuses anything beyond ±12%.
+- `prepare_audio.py` rebuilt `delivery/voiceover.flac` (−16.1 LUFS, −1.5 dBFS peak),
+  `narration.json`, `audio/amplitude.json` and `delivery/captions.srt`.
+  - Chapter starts and ends are identical, and speech start/end are within one 20 ms bin.
+  - DURATION is still 115.0833 s (2,762 frames).
+  - The 47 captions now follow the new voice's phrasing (shifts up to ±0.5 s).
+  - Cue words stay on their picture beats: "cancelled in 1944" −0.04 s,
+    "three" −0.08 s, "Project Pigeon" 0.00 s, "seeds" 0.00 s.
+- The original voice-04 takes are kept in `audio/voice-04/` for A/B comparison and
+  re-fitting. The raw voice-28 TTS takes are in the ignored
+  `output/pigeon-missile/voice-28-raw/`.
+- Validation: 15/15 production tests. In headless Chromium, the live preview loads
+  and plays the new track at 1.15× with no errors.
+- **Not re-rendered.** `delivery/pigeon-missile-narrated-1080p.mp4`, its 720p
+  sibling and `delivery/production.json` still describe the voice-04 delivery.
+  Its captions are burned in with voice-04 timing, so a voice-28 video needs a
+  new render plus `finish.py`.

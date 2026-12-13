@@ -1,6 +1,6 @@
 {
   "title": "The US Military Tried Using Pigeons to Guide Missiles",
-  "voice": "User-selected energetic male narration voice-04; delivered at 1.15x original pace",
+  "voice": "User-selected male narration voice-28 (replaces voice-04; each take fitted to the voice-04 narration clock by tools/fit_voice.py); delivered at 1.15x original pace",
   "fps": 24,
   "duration": 115.08333333333333,
   "frames": 2762,
@@ -14,7 +14,7 @@
       "duration": 12.6665,
       "text": "The American military once tried putting pigeons inside missiles. And no, they weren't delivering messages. They were supposed to steer the weapon straight into its target. And the strangest part? The birds were actually pretty good at it.",
       "source": "audio/01.flac",
-      "sha256": "f73515f48370e58474de2a8e522b059995574622656b5168d85ede49a1f6fbda"
+      "sha256": "7f01267e267857e779b67959a8221e7a053647e3fd5fa8666ce75d43daec95fe"
     },
     {
       "index": 2,
@@ -25,29 +25,29 @@
       "duration": 14.9304375,
       "text": "It was World War Two. Missiles and bombs weren't nearly as accurate as they are today. So a psychologist named B. F. Skinner came up with an idea that sounded completely ridiculous. What if... a pigeon could control a missile?",
       "source": "audio/02.flac",
-      "sha256": "596bf09815c26d799e221575fa081c3448db0d2b5872130093ab586310504f53"
+      "sha256": "618d31047fbc75ef821522857783bb893786240114c978bc755a22ede0d134ef"
     },
     {
       "index": 3,
       "start": 28.546937,
       "speechStart": 28.666937,
-      "speechEnd": 45.146937,
+      "speechEnd": 45.126937,
       "end": 45.693021,
       "duration": 16.846083333333333,
       "text": "Instead of laughing, he started training them. First, he showed pigeons pictures of targets. Whenever a bird pecked at the correct image, it received a little food. And soon, the pigeons were pecking away like tiny military employees who worked exclusively for snacks.",
       "source": "audio/03.flac",
-      "sha256": "1f5ae2fed443993a9894e9667720136320c1911289f2887b5a2b73664af5c0a3"
+      "sha256": "1b4a06021f6157eeec5adfe74820c58058b9d042c164b207511de9b8ddf864ed"
     },
     {
       "index": 4,
       "start": 45.693021,
-      "speechStart": 45.813021,
-      "speechEnd": 64.333021,
+      "speechStart": 45.793021,
+      "speechEnd": 64.313021,
       "end": 64.75475,
       "duration": 18.761729166666665,
       "text": "But Skinner had a bigger plan. He designed a missile nose cone with a screen inside. The image of the target would appear on that screen. And a trained pigeon would sit right in front of it, pecking wherever the target appeared. Its pecks would send signals to the missile's steering system, helping keep it on course.",
       "source": "audio/04.flac",
-      "sha256": "8da0dd5ce1ae4c7213a68527cacc0244d75b46530e113f7696f3569f958d2eeb"
+      "sha256": "0a112e5ea9867a5ac67a8020dc5f67b51397366a822da33d6af4463f09c01aee"
     },
     {
       "index": 5,
@@ -58,7 +58,7 @@
       "duration": 9.891708333333334,
       "text": "And because apparently one pigeon wasn't enough... The design included three. Each bird had its own compartment, and their pecks could be combined to improve reliability.",
       "source": "audio/05.flac",
-      "sha256": "f5c0c24fdd5ad146efc99b7730fb9b541fc7407e2cc5d69440f2ca1248d509b6"
+      "sha256": "c356e508d2e3b82e42ad3495b714c06da572215824fc066ea94688b1ca856c4d"
     },
     {
       "index": 6,
@@ -69,7 +69,7 @@
       "duration": 5.3754375,
       "text": "Imagine being a missile engineer and having to explain that your guidance system has feathers.",
       "source": "audio/06.flac",
-      "sha256": "2e3bf50e1573d7951ea252438c700bb4142a98d826c827c96544311f0051b7ae"
+      "sha256": "12fc9ad1b4012a870cfb1d5567e6b7ea1a887040f03feb021d977a9694839c01"
     },
     {
       "index": 7,
@@ -80,7 +80,7 @@
       "duration": 13.560458333333333,
       "text": "The project was called Project Pigeon. It received military support, and Skinner demonstrated that trained birds could track targets. But there was one problem. The military wasn't quite ready to trust its weapons to three hungry pigeons.",
       "source": "audio/07.flac",
-      "sha256": "88777df88563a9065db44cff62ca2241ceb6343951f79ec3c4b19a39d8deaa76"
+      "sha256": "ec33982c3ecebd3a569aad6441634a4995695f42f5307296c4ffbf63b99a3ac2"
     },
     {
       "index": 8,
@@ -91,257 +91,257 @@
       "duration": 6.176520833333333,
       "text": "And as electronic guidance systems improved, the project was eventually cancelled in 1944.",
       "source": "audio/08.flac",
-      "sha256": "7cd4d16be77c193b2d80050792aa6b7f79dbc05b5258fdf011b7c73bfc43db91"
+      "sha256": "a468a2de8cc3c30802092097e7b8d106d4024004793b38a2836910838bf0c188"
     },
     {
       "index": 9,
       "start": 100.958875,
       "speechStart": 101.078875,
-      "speechEnd": 113.898875,
+      "speechEnd": 113.878875,
       "end": 114.354938,
       "duration": 13.0960625,
       "text": "So the next time you see a pigeon standing around in a parking lot... Remember. One of its ancestors might have been preparing for a career in missile guidance. And honestly... It probably still expects to be paid in seeds.",
       "source": "audio/09.flac",
-      "sha256": "d2601ba4ab49fe062595b7bd2fa5dd759dbd80eb10de6755fcb9c45cb8b32b90"
+      "sha256": "7d5791777821617959701912dffa893107dff4313fc07fe83e81d79843e2c544"
     }
   ],
   "captions": [
     {
       "start": 0.51,
-      "end": 3.05,
+      "end": 3.07,
       "text": "The American military once tried putting pigeons inside"
     },
     {
-      "start": 3.05,
-      "end": 5.67,
+      "start": 3.07,
+      "end": 5.79,
       "text": "missiles. And no, they weren't delivering messages."
     },
     {
-      "start": 5.67,
-      "end": 8.07,
+      "start": 5.79,
+      "end": 8.47,
       "text": "They were supposed to steer the weapon straight"
     },
     {
-      "start": 8.07,
-      "end": 9.05,
+      "start": 8.47,
+      "end": 9.23,
       "text": "into its target."
     },
     {
-      "start": 9.05,
-      "end": 10.45,
+      "start": 9.23,
+      "end": 10.55,
       "text": "And the strangest part?"
     },
     {
-      "start": 10.45,
+      "start": 10.55,
       "end": 12.81,
       "text": "The birds were actually pretty good at it."
     },
     {
       "start": 13.4565,
-      "end": 14.7765,
+      "end": 15.1365,
       "text": "It was World War Two."
     },
     {
-      "start": 14.7765,
-      "end": 17.8365,
+      "start": 15.1365,
+      "end": 17.9565,
       "text": "Missiles and bombs weren't nearly as accurate as"
     },
     {
-      "start": 17.8365,
-      "end": 18.9565,
+      "start": 17.9565,
+      "end": 19.2165,
       "text": "they are today."
     },
     {
-      "start": 18.9565,
-      "end": 20.5165,
+      "start": 19.2165,
+      "end": 20.8165,
       "text": "So a psychologist named B."
     },
     {
-      "start": 20.5165,
-      "end": 23.3765,
+      "start": 20.8165,
+      "end": 23.2965,
       "text": "F. Skinner came up with an idea that"
     },
     {
-      "start": 23.3765,
-      "end": 25.0565,
+      "start": 23.2965,
+      "end": 25.2965,
       "text": "sounded completely ridiculous."
     },
     {
-      "start": 25.0565,
+      "start": 25.2965,
       "end": 28.0765,
       "text": "What if... a pigeon could control a missile?"
     },
     {
       "start": 28.666937,
-      "end": 31.926937,
+      "end": 31.846937,
       "text": "Instead of laughing, he started training them."
     },
     {
-      "start": 31.926937,
-      "end": 34.966938,
+      "start": 31.846937,
+      "end": 34.466938,
       "text": "First, he showed pigeons pictures of targets."
     },
     {
-      "start": 34.966938,
-      "end": 37.626937,
+      "start": 34.466938,
+      "end": 37.546937,
       "text": "Whenever a bird pecked at the correct image,"
     },
     {
-      "start": 37.626937,
-      "end": 39.606938,
+      "start": 37.546937,
+      "end": 39.266937,
       "text": "it received a little food."
     },
     {
-      "start": 39.606938,
-      "end": 41.986937,
+      "start": 39.266937,
+      "end": 41.906937,
       "text": "And soon, the pigeons were pecking away like"
     },
     {
-      "start": 41.986937,
-      "end": 45.146937,
+      "start": 41.906937,
+      "end": 45.126937,
       "text": "tiny military employees who worked exclusively for snacks."
     },
     {
-      "start": 45.813021,
-      "end": 47.453021,
+      "start": 45.793021,
+      "end": 47.913021,
       "text": "But Skinner had a bigger plan."
     },
     {
-      "start": 47.453021,
-      "end": 49.973021,
+      "start": 47.913021,
+      "end": 50.013021,
       "text": "He designed a missile nose cone with a"
     },
     {
-      "start": 49.973021,
-      "end": 52.693021,
+      "start": 50.013021,
+      "end": 52.853021,
       "text": "screen inside. The image of the target would"
     },
     {
-      "start": 52.693021,
-      "end": 53.893021,
+      "start": 52.853021,
+      "end": 54.013021,
       "text": "appear on that screen."
     },
     {
-      "start": 53.893021,
+      "start": 54.013021,
       "end": 56.413021,
       "text": "And a trained pigeon would sit right in"
     },
     {
       "start": 56.413021,
-      "end": 59.193021,
+      "end": 59.453021,
       "text": "front of it, pecking wherever the target appeared."
     },
     {
-      "start": 59.193021,
-      "end": 61.893021,
+      "start": 59.453021,
+      "end": 61.833021,
       "text": "Its pecks would send signals to the missile's"
     },
     {
-      "start": 61.893021,
-      "end": 64.333021,
+      "start": 61.833021,
+      "end": 64.313021,
       "text": "steering system, helping keep it on course."
     },
     {
       "start": 64.85475,
-      "end": 67.37475,
+      "end": 67.29475,
       "text": "And because apparently one pigeon wasn't enough..."
     },
     {
-      "start": 67.37475,
-      "end": 68.99475,
+      "start": 67.29475,
+      "end": 69.03475,
       "text": "The design included three."
     },
     {
-      "start": 68.99475,
-      "end": 71.87475,
+      "start": 69.03475,
+      "end": 71.95475,
       "text": "Each bird had its own compartment, and their"
     },
     {
-      "start": 71.87475,
+      "start": 71.95475,
       "end": 74.41475,
       "text": "pecks could be combined to improve reliability."
     },
     {
       "start": 75.066458,
-      "end": 77.646458,
+      "end": 77.686458,
       "text": "Imagine being a missile engineer and having to"
     },
     {
-      "start": 77.646458,
+      "start": 77.686458,
       "end": 80.106458,
       "text": "explain that your guidance system has feathers."
     },
     {
       "start": 80.721896,
-      "end": 83.101896,
+      "end": 83.001896,
       "text": "The project was called Project Pigeon."
     },
     {
-      "start": 83.101896,
-      "end": 86.161896,
+      "start": 83.001896,
+      "end": 86.141896,
       "text": "It received military support, and Skinner demonstrated that"
     },
     {
-      "start": 86.161896,
-      "end": 87.821896,
+      "start": 86.141896,
+      "end": 87.861896,
       "text": "trained birds could track targets."
     },
     {
-      "start": 87.821896,
+      "start": 87.861896,
       "end": 89.821896,
       "text": "But there was one problem."
     },
     {
       "start": 89.821896,
-      "end": 92.361896,
+      "end": 92.301896,
       "text": "The military wasn't quite ready to trust its"
     },
     {
-      "start": 92.361896,
+      "start": 92.301896,
       "end": 93.961896,
       "text": "weapons to three hungry pigeons."
     },
     {
       "start": 94.602354,
-      "end": 98.402354,
+      "end": 98.362354,
       "text": "And as electronic guidance systems improved, the project"
     },
     {
-      "start": 98.402354,
+      "start": 98.362354,
       "end": 100.462354,
       "text": "was eventually cancelled in 1944."
     },
     {
       "start": 101.078875,
-      "end": 103.038875,
+      "end": 103.018875,
       "text": "So the next time you see a pigeon"
     },
     {
-      "start": 103.038875,
-      "end": 105.058875,
+      "start": 103.018875,
+      "end": 105.138875,
       "text": "standing around in a parking lot..."
     },
     {
-      "start": 105.058875,
-      "end": 107.758875,
+      "start": 105.138875,
+      "end": 107.818875,
       "text": "Remember. One of its ancestors might have been"
     },
     {
-      "start": 107.758875,
-      "end": 110.318875,
+      "start": 107.818875,
+      "end": 110.398875,
       "text": "preparing for a career in missile guidance."
     },
     {
-      "start": 110.318875,
+      "start": 110.398875,
       "end": 113.078875,
       "text": "And honestly... It probably still expects to be"
     },
     {
       "start": 113.078875,
-      "end": 113.898875,
+      "end": 113.878875,
       "text": "paid in seeds."
     }
   ],
   "captionTiming": "Measured speech activity plus word weights; not forced aligned",
-  "voiceoverSha256": "50ab0e2e0d468e27f8c57e814b1210208b5a2cd6751b9d303c8acb76171a244e"
+  "voiceoverSha256": "fa709da920a7aed1ba15558aae9983459741cbeb699b5bc049b346093f3a5cc6"
 }

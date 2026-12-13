@@ -2,7 +2,8 @@
 """Reproducible selected-voice assembly, measurements and pause-aware captions.
 
 Caption timing follows measured speech activity and word weights, not forced
-phonetic alignment. No words are rewritten and no take is sped up to fit a shot.
+phonetic alignment. No words are rewritten. Re-voiced takes are fitted to the original clock
+beforehand by tools/fit_voice.py (gentle whole-take atempo, reported per take).
 """
 import array
 import hashlib
@@ -119,7 +120,7 @@ def main():
         '-af', 'loudnorm=I=-16:TP=-1.5:LRA=7', '-ar', RATE, '-c:a', 'flac', voice)
     metadata = {
         'title': 'The US Military Tried Using Pigeons to Guide Missiles',
-        'voice': 'User-selected energetic male narration voice-04; delivered at 1.15x original pace',
+        'voice': 'User-selected male narration voice-28 (replaces voice-04; each take fitted to the voice-04 narration clock by tools/fit_voice.py); delivered at 1.15x original pace',
         'fps': FPS, 'duration': duration, 'frames': frames,
         'chapters': chapters, 'captions': captions,
         'captionTiming': 'Measured speech activity plus word weights; not forced aligned',
