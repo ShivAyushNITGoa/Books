@@ -21,7 +21,6 @@ for (const seg of SEGMENTS) {
 }
 
 export function drawOverlay(ctx, W, H, t, showCC = true) {
-  ctx.clearRect(0, 0, W, H);
   if (!showCC) return;
   const chunk = CHUNKS.find(c => t >= c.start && t < c.end);
   if (!chunk) return;

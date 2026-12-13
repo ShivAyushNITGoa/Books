@@ -6,7 +6,7 @@ import { buildTerrain } from './world/terrain.js';
 import { buildAllSets } from './world/sets.js';
 import { stateAt, auditCamera } from './direction/choreography.js';
 import { DURATION } from './story/shots.js';
-import { drawOverlay } from './ui/overlay.js';
+import { drawOverlay } from './ui/overlay.js?rev=2';
 
 const W = 720, H = 1280;
 const canvas = document.getElementById('film');
