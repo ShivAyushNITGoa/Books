@@ -34,6 +34,37 @@ export function createModernEarth3D(dissolveMode = false) {
   }
   group.add(satGrp);
 
+  // 8 glowing 3D great-circle flight arcs + city hub beacons + moving airliners
+  const arcMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 });
+  const planeGeo = new THREE.SphereGeometry(0.04, 10, 10);
+  const planeMat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.95 });
+  const hubGeo = new THREE.SphereGeometry(0.05, 10, 10);
+  const hubMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.9 });
+  const arcPairs = [
+    [[40.7,-74],[51.5,-0.1]], [[51.5,-0.1],[28.6,77.2]], [[28.6,77.2],[35.7,139.7]],
+    [[35.7,139.7],[37.8,-122.4]], [[40.7,-74],[-23.5,-46.6]], [[51.5,-0.1],[-33.9,18.4]],
+    [[28.6,77.2],[-33.8,151.2]], [[1.3,103.8],[25.2,55.3]]
+  ];
+  const ll3 = (lat, lon, r) => {
+    const ph = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180;
+    return new THREE.Vector3(-r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th));
+  };
+  const arcGrp = new THREE.Group();
+  const planes = [];
+  arcPairs.forEach(([a, b], idx) => {
+    const v0 = ll3(a[0], a[1], 2.33), v1 = ll3(b[0], b[1], 2.33);
+    const mid = v0.clone().add(v1).multiplyScalar(0.5).normalize().multiplyScalar(2.92);
+    const curve = new THREE.QuadraticBezierCurve3(v0, mid, v1);
+    arcGrp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)), arcMat));
+    const h0 = new THREE.Mesh(hubGeo, hubMat); h0.position.copy(v0);
+    const h1 = new THREE.Mesh(hubGeo, hubMat); h1.position.copy(v1);
+    arcGrp.add(h0, h1);
+    const pl = new THREE.Mesh(planeGeo, planeMat);
+    arcGrp.add(pl);
+    planes.push({ mesh: pl, curve, phase: idx * 0.13 });
+  });
+  earth.add(arcGrp);
+
   // Glowing orbital network rings
   const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
   const ring1 = new THREE.Mesh(new THREE.RingGeometry(2.84, 2.87, 96), ringMat);
@@ -51,6 +82,12 @@ export function createModernEarth3D(dissolveMode = false) {
       satMat.opacity = vis;
       ringMat.opacity = vis * 0.35;
       arcMat.opacity = vis * 0.65;
+      planeMat.opacity = vis * 0.95;
+      hubMat.opacity = vis * 0.9;
+      planes.forEach((p) => {
+        const u = (t * 0.28 + p.phase) % 1;
+        p.mesh.position.copy(p.curve.getPoint(u));
+      });
       sats.forEach((s) => {
         const a = s.ang + t * s.spd;
         s.mesh.position.set(Math.cos(a) * s.rad, Math.sin(a) * Math.sin(s.inc) * s.rad, Math.sin(a) * Math.cos(s.inc) * s.rad);
