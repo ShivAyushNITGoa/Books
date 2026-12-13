@@ -139,3 +139,12 @@ test("the outro uses the user's channel logo (assets/mr-syn-logo.png), loaded be
   assert.match(readFileSync(file('film.js'), 'utf8'), /await texturesReady\(\);/);
   assert.match(readFileSync(file('world/stations.js'), 'utf8'), /coin\.name = 'channel-logo'/);
 });
+
+test('player fits short preview panes: frame + controls inside the viewport, visible loading/error status', () => {
+  const html = readFileSync(file('index.html'), 'utf8'), film = readFileSync(file('film.js'), 'utf8');
+  assert.match(html, /main \{ width: min\(100%, 430px, calc\(\(100vh - 128px\) \* 9 \/ 16\)\)/);
+  assert.match(html, /<div id="status" role="status">Loading film…<\/div>/);
+  assert.match(html, /@media \(max-height: 820px\) \{ small \{ display: none; \} \}\n  <\/style>/);
+  assert.match(film, /querySelector\('#status'\)\.hidden = true/);
+  assert.match(readFileSync(file('world/textures.js'), 'utf8'), /Promise\.race\(\[Promise\.all\(pending\), new Promise\(r => setTimeout\(r, 15000\)\)\]\)/);
+});

@@ -9,7 +9,11 @@
     @font-face { font-family: Caption; src: url('../alexandria/assets/Caption-Heavy.ttf'); font-display: block; }
     * { box-sizing: border-box; }
     body { margin: 0; background: #2a1a0c; color: #fbefd0; font: 14px system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
-    main { width: min(100%, 430px); }
+    /* Fit the 9:16 frame AND the controls inside the viewport (preview panes are often short). */
+    main { width: min(100%, 430px, calc((100vh - 128px) * 9 / 16)); width: min(100%, 430px, calc((100dvh - 128px) * 9 / 16)); position: relative; }
+    #status { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 9 / 16; display: grid; place-items: center; text-align: center; padding: 24px; background: #2a1a0c; color: #ffd97a; font: 600 16px system-ui, sans-serif; white-space: pre-wrap; }
+    #status[hidden] { display: none; }
+    small { font-size: 11px; }
     canvas { display: block; width: 100%; height: auto; }
     nav { display: flex; gap: 9px; align-items: center; padding: 12px; background: #4a2e12; }
     button { background: #7a4e1c; color: white; border: 1px solid #c79a50; padding: 8px; border-radius: 6px; cursor: pointer; }
@@ -19,10 +23,12 @@
     .review label { display: grid; gap: 5px; flex: 1; color: #e6cfa0; font-size: 11px; }
     select { min-width: 0; width: 100%; color: #fbefd0; background: #2a1a0c; border: 1px solid #7a5a30; border-radius: 5px; padding: 7px 5px; }
     small { display: block; padding: 10px; color: #e6cfa0; line-height: 1.5; }
+    @media (max-height: 820px) { small { display: none; } }
   </style>
 </head>
 <body>
   <main>
+    <div id="status" role="status">Loading film…</div>
     <canvas id="film" aria-label="One continuous camera journey through a bee-scale world: a meadow oak, its hanging honeycomb, the architect bee's boardwalk of experiments, the warm growing edge of the comb and the Mr. Syn logo"></canvas>
     <nav aria-label="Film playback controls">
       <button id="play" type="button">Play</button>

@@ -72,6 +72,11 @@ async function init() {
     render(Number.isFinite(t0) ? t0 : 0); playback();
     document.querySelector('#vo').currentTime = time;
     window.renderSafe = true;
-  } catch (error) { window.renderError = error.stack; console.error(error); }
+    document.querySelector('#status').hidden = true;
+  } catch (error) {
+    window.renderError = error.stack; console.error(error);
+    const s = document.querySelector('#status'); s.hidden = false;
+    s.textContent = 'The film could not start in this browser.\n\n' + String(error.message || error).slice(0, 300) + '\n\nTry reloading, or pick 360 × 640 quality.';
+  }
 }
 init();

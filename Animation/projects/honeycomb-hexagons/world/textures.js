@@ -28,7 +28,8 @@ export function imageTex(key, url) {
   }));
   cache.set(key, t); return t;
 }
-export const ready = () => Promise.all(pending);
+// Never hang the player on an asset: after 15 s start anyway (the logo fills in when it arrives).
+export const ready = () => Promise.race([Promise.all(pending), new Promise(r => setTimeout(r, 15000))]);
 /** The Mr. Syn channel logo (assets/mr-syn-logo.png, circular badge with transparent corners). */
 export const channelLogo = () => imageTex('channel-logo', '../assets/mr-syn-logo.png');
 
