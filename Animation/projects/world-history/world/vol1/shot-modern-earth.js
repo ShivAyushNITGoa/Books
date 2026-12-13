@@ -1,6 +1,6 @@
 // Dedicated 3D visual module for Volume 1 · Chapter 1 · Parts 1 & 2 (2026 Modern Earth -> Borderless Earth)
 import * as THREE from '../../vendor/three.module.js';
-import { createSmartphone3D, createRefrigerator3D, createFlintSparks3D, createGreatPyramid3D, createApolloLander3D } from '../objects/index.js';
+import { createSmartphone3D, createSkyscraperCity3D, createCargoShip3D, createRefrigerator3D, createFlintSparks3D, createGreatPyramid3D, createCaravelShip3D, createApolloLander3D } from '../objects/index.js';
 
 const loader = new THREE.TextureLoader();
 
@@ -76,12 +76,15 @@ export function createModernEarth3D(dissolveMode = false) {
 
   // Foreground narrative 3D props synced to Parts 1 & 2
   const phone = createSmartphone3D(0.65); phone.group.position.set(3.6, -0.4, 1.4);
+  const city = createSkyscraperCity3D(0.38); city.group.position.set(-3.7, -0.8, 1.2);
+  const cargo = createCargoShip3D(0.45); cargo.group.position.set(3.7, 1.0, 1.2);
   const fridge = createRefrigerator3D(0.65); fridge.group.position.set(-3.7, -0.2, 1.3);
   const flint = createFlintSparks3D(0.85); flint.group.position.set(-3.8, 0.9, 1.2);
   const pyramid = createGreatPyramid3D(0.45); pyramid.group.position.set(-3.8, -0.9, 1.2);
+  const caravel = createCaravelShip3D(0.55); caravel.group.position.set(3.8, -0.8, 1.2);
   const apollo = createApolloLander3D(0.65); apollo.group.position.set(3.8, 0.9, 1.2);
-  if (!dissolveMode) group.add(phone.group, fridge.group);
-  else group.add(flint.group, pyramid.group, apollo.group);
+  if (!dissolveMode) group.add(phone.group, city.group, cargo.group, fridge.group);
+  else group.add(flint.group, pyramid.group, caravel.group, apollo.group);
 
   return {
     group,
@@ -89,14 +92,17 @@ export function createModernEarth3D(dissolveMode = false) {
       earth.rotation.y = t * 0.18;
       clouds.rotation.y = t * 0.24;
       if (!dissolveMode) {
-        phone.group.visible = prog > 0.12 && prog < 0.44;
+        city.group.visible = prog < 0.44;
+        cargo.group.visible = prog > 0.08 && prog < 0.44;
+        phone.group.visible = prog > 0.14 && prog < 0.44;
         fridge.group.visible = prog >= 0.44 && prog < 0.76;
-        phone.update(t); fridge.update(t);
+        city.update(t); cargo.update(t); phone.update(t); fridge.update(t);
       } else {
         flint.group.visible = prog > 0.40 && prog < 0.65;
         pyramid.group.visible = prog > 0.55;
+        caravel.group.visible = prog > 0.68;
         apollo.group.visible = prog > 0.78;
-        flint.update(t); pyramid.update(t); apollo.update(t);
+        flint.update(t); pyramid.update(t); caravel.update(t); apollo.update(t);
       }
       const vis = dissolveMode ? Math.max(0, 1.0 - prog * 2.2) : 1.0;
       satMat.opacity = vis;
