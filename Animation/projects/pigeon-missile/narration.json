@@ -107,241 +107,2370 @@
   ],
   "captions": [
     {
-      "start": 0.51,
-      "end": 3.07,
-      "text": "The American military once tried putting pigeons inside"
+      "start": 0.47,
+      "end": 1.48,
+      "text": "The American military",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.51,
+          "end": 0.63
+        },
+        {
+          "text": "American",
+          "start": 0.63,
+          "end": 1.04
+        },
+        {
+          "text": "military",
+          "start": 1.04,
+          "end": 1.48
+        }
+      ]
     },
     {
-      "start": 3.07,
-      "end": 5.79,
-      "text": "missiles. And no, they weren't delivering messages."
+      "start": 1.48,
+      "end": 2.31,
+      "text": "once tried putting",
+      "words": [
+        {
+          "text": "once",
+          "start": 1.48,
+          "end": 1.76
+        },
+        {
+          "text": "tried",
+          "start": 1.76,
+          "end": 2.03
+        },
+        {
+          "text": "putting",
+          "start": 2.03,
+          "end": 2.31
+        }
+      ]
     },
     {
-      "start": 5.79,
-      "end": 8.47,
-      "text": "They were supposed to steer the weapon straight"
+      "start": 2.31,
+      "end": 3.96,
+      "text": "pigeons inside missiles.",
+      "words": [
+        {
+          "text": "pigeons",
+          "start": 2.31,
+          "end": 2.77
+        },
+        {
+          "text": "inside",
+          "start": 2.77,
+          "end": 3.13
+        },
+        {
+          "text": "missiles.",
+          "start": 3.13,
+          "end": 3.76
+        }
+      ]
     },
     {
-      "start": 8.47,
-      "end": 9.23,
-      "text": "into its target."
+      "start": 3.96,
+      "end": 5.05,
+      "text": "And no, they",
+      "words": [
+        {
+          "text": "And",
+          "start": 4.0,
+          "end": 4.2
+        },
+        {
+          "text": "no,",
+          "start": 4.2,
+          "end": 4.48
+        },
+        {
+          "text": "they",
+          "start": 4.48,
+          "end": 5.05
+        }
+      ]
     },
     {
-      "start": 9.23,
-      "end": 10.55,
-      "text": "And the strangest part?"
+      "start": 5.05,
+      "end": 6.79,
+      "text": "weren't delivering messages.",
+      "words": [
+        {
+          "text": "weren't",
+          "start": 5.05,
+          "end": 5.38
+        },
+        {
+          "text": "delivering",
+          "start": 5.38,
+          "end": 5.78
+        },
+        {
+          "text": "messages.",
+          "start": 5.78,
+          "end": 6.36
+        }
+      ]
     },
     {
-      "start": 10.55,
-      "end": 12.81,
-      "text": "The birds were actually pretty good at it."
+      "start": 6.79,
+      "end": 7.53,
+      "text": "They were supposed",
+      "words": [
+        {
+          "text": "They",
+          "start": 6.83,
+          "end": 6.95
+        },
+        {
+          "text": "were",
+          "start": 6.95,
+          "end": 7.06
+        },
+        {
+          "text": "supposed",
+          "start": 7.06,
+          "end": 7.53
+        }
+      ]
     },
     {
-      "start": 13.4565,
-      "end": 15.1365,
-      "text": "It was World War Two."
+      "start": 7.53,
+      "end": 7.91,
+      "text": "to steer",
+      "words": [
+        {
+          "text": "to",
+          "start": 7.53,
+          "end": 7.6
+        },
+        {
+          "text": "steer",
+          "start": 7.6,
+          "end": 7.91
+        }
+      ]
     },
     {
-      "start": 15.1365,
-      "end": 17.9565,
-      "text": "Missiles and bombs weren't nearly as accurate as"
+      "start": 7.91,
+      "end": 8.74,
+      "text": "the weapon straight",
+      "words": [
+        {
+          "text": "the",
+          "start": 7.91,
+          "end": 8.0
+        },
+        {
+          "text": "weapon",
+          "start": 8.0,
+          "end": 8.36
+        },
+        {
+          "text": "straight",
+          "start": 8.36,
+          "end": 8.74
+        }
+      ]
     },
     {
-      "start": 17.9565,
-      "end": 19.2165,
-      "text": "they are today."
+      "start": 8.74,
+      "end": 9.57,
+      "text": "into its target.",
+      "words": [
+        {
+          "text": "into",
+          "start": 8.74,
+          "end": 8.95
+        },
+        {
+          "text": "its",
+          "start": 8.95,
+          "end": 9.08
+        },
+        {
+          "text": "target.",
+          "start": 9.08,
+          "end": 9.57
+        }
+      ]
     },
     {
-      "start": 19.2165,
-      "end": 20.8165,
-      "text": "So a psychologist named B."
+      "start": 9.57,
+      "end": 10.02,
+      "text": "And the",
+      "words": [
+        {
+          "text": "And",
+          "start": 9.8,
+          "end": 9.96
+        },
+        {
+          "text": "the",
+          "start": 9.96,
+          "end": 10.02
+        }
+      ]
     },
     {
-      "start": 20.8165,
-      "end": 23.2965,
-      "text": "F. Skinner came up with an idea that"
+      "start": 10.02,
+      "end": 11.02,
+      "text": "strangest part?",
+      "words": [
+        {
+          "text": "strangest",
+          "start": 10.02,
+          "end": 10.46
+        },
+        {
+          "text": "part?",
+          "start": 10.46,
+          "end": 10.85
+        }
+      ]
     },
     {
-      "start": 23.2965,
-      "end": 25.2965,
-      "text": "sounded completely ridiculous."
+      "start": 11.02,
+      "end": 11.54,
+      "text": "The birds",
+      "words": [
+        {
+          "text": "The",
+          "start": 11.06,
+          "end": 11.16
+        },
+        {
+          "text": "birds",
+          "start": 11.16,
+          "end": 11.54
+        }
+      ]
     },
     {
-      "start": 25.2965,
-      "end": 28.0765,
-      "text": "What if... a pigeon could control a missile?"
+      "start": 11.54,
+      "end": 12.28,
+      "text": "were actually pretty",
+      "words": [
+        {
+          "text": "were",
+          "start": 11.54,
+          "end": 11.65
+        },
+        {
+          "text": "actually",
+          "start": 11.65,
+          "end": 12.05
+        },
+        {
+          "text": "pretty",
+          "start": 12.05,
+          "end": 12.28
+        }
+      ]
     },
     {
-      "start": 28.666937,
-      "end": 31.846937,
-      "text": "Instead of laughing, he started training them."
+      "start": 12.28,
+      "end": 13.13,
+      "text": "good at it.",
+      "words": [
+        {
+          "text": "good",
+          "start": 12.28,
+          "end": 12.45
+        },
+        {
+          "text": "at",
+          "start": 12.45,
+          "end": 12.57
+        },
+        {
+          "text": "it.",
+          "start": 12.57,
+          "end": 12.78
+        }
+      ]
     },
     {
-      "start": 31.846937,
-      "end": 34.466938,
-      "text": "First, he showed pigeons pictures of targets."
+      "start": 13.2465,
+      "end": 13.7465,
+      "text": "It was",
+      "words": [
+        {
+          "text": "It",
+          "start": 13.4565,
+          "end": 13.5765
+        },
+        {
+          "text": "was",
+          "start": 13.5765,
+          "end": 13.7465
+        }
+      ]
     },
     {
-      "start": 34.466938,
-      "end": 37.546937,
-      "text": "Whenever a bird pecked at the correct image,"
+      "start": 13.7465,
+      "end": 15.0465,
+      "text": "World War Two.",
+      "words": [
+        {
+          "text": "World",
+          "start": 13.7465,
+          "end": 14.0565
+        },
+        {
+          "text": "War",
+          "start": 14.0565,
+          "end": 14.2665
+        },
+        {
+          "text": "Two.",
+          "start": 14.2665,
+          "end": 14.7465
+        }
+      ]
     },
     {
-      "start": 37.546937,
-      "end": 39.266937,
-      "text": "it received a little food."
+      "start": 15.0465,
+      "end": 16.2665,
+      "text": "Missiles and bombs",
+      "words": [
+        {
+          "text": "Missiles",
+          "start": 15.0865,
+          "end": 15.6565
+        },
+        {
+          "text": "and",
+          "start": 15.6565,
+          "end": 15.7965
+        },
+        {
+          "text": "bombs",
+          "start": 15.7965,
+          "end": 16.2665
+        }
+      ]
     },
     {
-      "start": 39.266937,
-      "end": 41.906937,
-      "text": "And soon, the pigeons were pecking away like"
+      "start": 16.2665,
+      "end": 17.0565,
+      "text": "weren't nearly as",
+      "words": [
+        {
+          "text": "weren't",
+          "start": 16.2665,
+          "end": 16.5065
+        },
+        {
+          "text": "nearly",
+          "start": 16.5065,
+          "end": 16.9265
+        },
+        {
+          "text": "as",
+          "start": 16.9265,
+          "end": 17.0565
+        }
+      ]
     },
     {
-      "start": 41.906937,
-      "end": 45.126937,
-      "text": "tiny military employees who worked exclusively for snacks."
+      "start": 17.0565,
+      "end": 17.7365,
+      "text": "accurate as they",
+      "words": [
+        {
+          "text": "accurate",
+          "start": 17.0565,
+          "end": 17.4665
+        },
+        {
+          "text": "as",
+          "start": 17.4665,
+          "end": 17.5765
+        },
+        {
+          "text": "they",
+          "start": 17.5765,
+          "end": 17.7365
+        }
+      ]
     },
     {
-      "start": 45.793021,
-      "end": 47.913021,
-      "text": "But Skinner had a bigger plan."
+      "start": 17.7365,
+      "end": 18.4165,
+      "text": "are today.",
+      "words": [
+        {
+          "text": "are",
+          "start": 17.7365,
+          "end": 17.8465
+        },
+        {
+          "text": "today.",
+          "start": 17.8465,
+          "end": 18.3665
+        }
+      ]
     },
     {
-      "start": 47.913021,
-      "end": 50.013021,
-      "text": "He designed a missile nose cone with a"
+      "start": 18.4165,
+      "end": 18.9165,
+      "text": "So a",
+      "words": [
+        {
+          "text": "So",
+          "start": 18.7065,
+          "end": 18.8765
+        },
+        {
+          "text": "a",
+          "start": 18.8765,
+          "end": 18.9165
+        }
+      ]
     },
     {
-      "start": 50.013021,
-      "end": 52.853021,
-      "text": "screen inside. The image of the target would"
+      "start": 18.9165,
+      "end": 19.9565,
+      "text": "psychologist named",
+      "words": [
+        {
+          "text": "psychologist",
+          "start": 18.9165,
+          "end": 19.6365
+        },
+        {
+          "text": "named",
+          "start": 19.6365,
+          "end": 19.9565
+        }
+      ]
     },
     {
-      "start": 52.853021,
-      "end": 54.013021,
-      "text": "appear on that screen."
+      "start": 19.9565,
+      "end": 21.8565,
+      "text": "B. F. Skinner",
+      "words": [
+        {
+          "text": "B.",
+          "start": 19.9565,
+          "end": 20.4665
+        },
+        {
+          "text": "F.",
+          "start": 20.5865,
+          "end": 20.9565
+        },
+        {
+          "text": "Skinner",
+          "start": 21.0965,
+          "end": 21.7365
+        }
+      ]
     },
     {
-      "start": 54.013021,
-      "end": 56.413021,
-      "text": "And a trained pigeon would sit right in"
+      "start": 21.8565,
+      "end": 22.3865,
+      "text": "came up with",
+      "words": [
+        {
+          "text": "came",
+          "start": 21.8965,
+          "end": 22.1465
+        },
+        {
+          "text": "up",
+          "start": 22.1465,
+          "end": 22.2565
+        },
+        {
+          "text": "with",
+          "start": 22.2565,
+          "end": 22.3865
+        }
+      ]
     },
     {
-      "start": 56.413021,
-      "end": 59.453021,
-      "text": "front of it, pecking wherever the target appeared."
+      "start": 22.3865,
+      "end": 23.0965,
+      "text": "an idea that",
+      "words": [
+        {
+          "text": "an",
+          "start": 22.3865,
+          "end": 22.4765
+        },
+        {
+          "text": "idea",
+          "start": 22.4765,
+          "end": 22.9465
+        },
+        {
+          "text": "that",
+          "start": 22.9465,
+          "end": 23.0965
+        }
+      ]
     },
     {
-      "start": 59.453021,
-      "end": 61.833021,
-      "text": "Its pecks would send signals to the missile's"
+      "start": 23.0965,
+      "end": 25.2465,
+      "text": "sounded completely ridiculous.",
+      "words": [
+        {
+          "text": "sounded",
+          "start": 23.0965,
+          "end": 23.4565
+        },
+        {
+          "text": "completely",
+          "start": 23.4565,
+          "end": 24.1665
+        },
+        {
+          "text": "ridiculous.",
+          "start": 24.1665,
+          "end": 24.9265
+        }
+      ]
     },
     {
-      "start": 61.833021,
-      "end": 64.313021,
-      "text": "steering system, helping keep it on course."
+      "start": 25.2465,
+      "end": 26.1665,
+      "text": "What if...",
+      "words": [
+        {
+          "text": "What",
+          "start": 25.2865,
+          "end": 25.5565
+        },
+        {
+          "text": "if...",
+          "start": 25.5565,
+          "end": 25.9165
+        }
+      ]
     },
     {
-      "start": 64.85475,
-      "end": 67.29475,
-      "text": "And because apparently one pigeon wasn't enough..."
+      "start": 26.1665,
+      "end": 26.9565,
+      "text": "a pigeon could",
+      "words": [
+        {
+          "text": "a",
+          "start": 26.2065,
+          "end": 26.2665
+        },
+        {
+          "text": "pigeon",
+          "start": 26.2665,
+          "end": 26.7865
+        },
+        {
+          "text": "could",
+          "start": 26.7865,
+          "end": 26.9565
+        }
+      ]
     },
     {
-      "start": 67.29475,
-      "end": 69.03475,
-      "text": "The design included three."
+      "start": 26.9565,
+      "end": 28.3865,
+      "text": "control a missile?",
+      "words": [
+        {
+          "text": "control",
+          "start": 26.9565,
+          "end": 27.4265
+        },
+        {
+          "text": "a",
+          "start": 27.4265,
+          "end": 27.4665
+        },
+        {
+          "text": "missile?",
+          "start": 27.4665,
+          "end": 28.0365
+        }
+      ]
     },
     {
-      "start": 69.03475,
-      "end": 71.95475,
-      "text": "Each bird had its own compartment, and their"
+      "start": 28.636937,
+      "end": 29.926937,
+      "text": "Instead of laughing,",
+      "words": [
+        {
+          "text": "Instead",
+          "start": 28.676937,
+          "end": 29.046937
+        },
+        {
+          "text": "of",
+          "start": 29.046937,
+          "end": 29.136937
+        },
+        {
+          "text": "laughing,",
+          "start": 29.136937,
+          "end": 29.786937
+        }
+      ]
     },
     {
-      "start": 71.95475,
-      "end": 74.41475,
-      "text": "pecks could be combined to improve reliability."
+      "start": 29.926937,
+      "end": 30.516937,
+      "text": "he started",
+      "words": [
+        {
+          "text": "he",
+          "start": 29.966938,
+          "end": 30.106937
+        },
+        {
+          "text": "started",
+          "start": 30.106937,
+          "end": 30.516937
+        }
+      ]
     },
     {
-      "start": 75.066458,
-      "end": 77.686458,
-      "text": "Imagine being a missile engineer and having to"
+      "start": 30.516937,
+      "end": 31.636937,
+      "text": "training them.",
+      "words": [
+        {
+          "text": "training",
+          "start": 30.516937,
+          "end": 30.936937
+        },
+        {
+          "text": "them.",
+          "start": 30.936937,
+          "end": 31.156937
+        }
+      ]
     },
     {
-      "start": 77.686458,
-      "end": 80.106458,
-      "text": "explain that your guidance system has feathers."
+      "start": 31.636937,
+      "end": 32.886938,
+      "text": "First, he showed",
+      "words": [
+        {
+          "text": "First,",
+          "start": 31.676937,
+          "end": 32.246938
+        },
+        {
+          "text": "he",
+          "start": 32.436937,
+          "end": 32.586937
+        },
+        {
+          "text": "showed",
+          "start": 32.586937,
+          "end": 32.886938
+        }
+      ]
     },
     {
-      "start": 80.721896,
-      "end": 83.001896,
-      "text": "The project was called Project Pigeon."
+      "start": 32.886938,
+      "end": 33.766937,
+      "text": "pigeons pictures",
+      "words": [
+        {
+          "text": "pigeons",
+          "start": 32.886938,
+          "end": 33.386938
+        },
+        {
+          "text": "pictures",
+          "start": 33.386938,
+          "end": 33.766937
+        }
+      ]
     },
     {
-      "start": 83.001896,
-      "end": 86.141896,
-      "text": "It received military support, and Skinner demonstrated that"
+      "start": 33.766937,
+      "end": 34.936937,
+      "text": "of targets.",
+      "words": [
+        {
+          "text": "of",
+          "start": 33.766937,
+          "end": 33.846937
+        },
+        {
+          "text": "targets.",
+          "start": 33.846937,
+          "end": 34.556937
+        }
+      ]
     },
     {
-      "start": 86.141896,
-      "end": 87.861896,
-      "text": "trained birds could track targets."
+      "start": 34.936937,
+      "end": 35.756937,
+      "text": "Whenever a bird",
+      "words": [
+        {
+          "text": "Whenever",
+          "start": 34.976937,
+          "end": 35.356938
+        },
+        {
+          "text": "a",
+          "start": 35.356938,
+          "end": 35.396937
+        },
+        {
+          "text": "bird",
+          "start": 35.396937,
+          "end": 35.756937
+        }
+      ]
     },
     {
-      "start": 87.861896,
-      "end": 89.821896,
-      "text": "But there was one problem."
+      "start": 35.756937,
+      "end": 36.166937,
+      "text": "pecked at",
+      "words": [
+        {
+          "text": "pecked",
+          "start": 35.756937,
+          "end": 36.096937
+        },
+        {
+          "text": "at",
+          "start": 36.096937,
+          "end": 36.166937
+        }
+      ]
     },
     {
-      "start": 89.821896,
-      "end": 92.301896,
-      "text": "The military wasn't quite ready to trust its"
+      "start": 36.166937,
+      "end": 37.296937,
+      "text": "the correct image,",
+      "words": [
+        {
+          "text": "the",
+          "start": 36.166937,
+          "end": 36.246938
+        },
+        {
+          "text": "correct",
+          "start": 36.246938,
+          "end": 36.636938
+        },
+        {
+          "text": "image,",
+          "start": 36.636938,
+          "end": 37.116937
+        }
+      ]
     },
     {
-      "start": 92.301896,
-      "end": 93.961896,
-      "text": "weapons to three hungry pigeons."
+      "start": 37.296937,
+      "end": 37.906937,
+      "text": "it received",
+      "words": [
+        {
+          "text": "it",
+          "start": 37.336937,
+          "end": 37.446937
+        },
+        {
+          "text": "received",
+          "start": 37.446937,
+          "end": 37.906937
+        }
+      ]
+    },
+    {
+      "start": 37.906937,
+      "end": 38.916938,
+      "text": "a little food.",
+      "words": [
+        {
+          "text": "a",
+          "start": 37.906937,
+          "end": 37.976937
+        },
+        {
+          "text": "little",
+          "start": 37.976937,
+          "end": 38.216938
+        },
+        {
+          "text": "food.",
+          "start": 38.216938,
+          "end": 38.696937
+        }
+      ]
+    },
+    {
+      "start": 38.916938,
+      "end": 39.826937,
+      "text": "And soon,",
+      "words": [
+        {
+          "text": "And",
+          "start": 38.956937,
+          "end": 39.116937
+        },
+        {
+          "text": "soon,",
+          "start": 39.116937,
+          "end": 39.686937
+        }
+      ]
+    },
+    {
+      "start": 39.826937,
+      "end": 40.486937,
+      "text": "the pigeons",
+      "words": [
+        {
+          "text": "the",
+          "start": 39.866937,
+          "end": 39.966938
+        },
+        {
+          "text": "pigeons",
+          "start": 39.966938,
+          "end": 40.486937
+        }
+      ]
+    },
+    {
+      "start": 40.486937,
+      "end": 41.266937,
+      "text": "were pecking away",
+      "words": [
+        {
+          "text": "were",
+          "start": 40.486937,
+          "end": 40.556937
+        },
+        {
+          "text": "pecking",
+          "start": 40.556937,
+          "end": 40.916937
+        },
+        {
+          "text": "away",
+          "start": 40.916937,
+          "end": 41.266937
+        }
+      ]
+    },
+    {
+      "start": 41.266937,
+      "end": 42.346937,
+      "text": "like tiny military",
+      "words": [
+        {
+          "text": "like",
+          "start": 41.266937,
+          "end": 41.496938
+        },
+        {
+          "text": "tiny",
+          "start": 41.496938,
+          "end": 41.906937
+        },
+        {
+          "text": "military",
+          "start": 41.906937,
+          "end": 42.346937
+        }
+      ]
+    },
+    {
+      "start": 42.346937,
+      "end": 43.676938,
+      "text": "employees who worked",
+      "words": [
+        {
+          "text": "employees",
+          "start": 42.346937,
+          "end": 43.226937
+        },
+        {
+          "text": "who",
+          "start": 43.226937,
+          "end": 43.376937
+        },
+        {
+          "text": "worked",
+          "start": 43.376937,
+          "end": 43.676938
+        }
+      ]
+    },
+    {
+      "start": 43.676938,
+      "end": 45.476937,
+      "text": "exclusively for snacks.",
+      "words": [
+        {
+          "text": "exclusively",
+          "start": 43.676938,
+          "end": 44.426938
+        },
+        {
+          "text": "for",
+          "start": 44.426938,
+          "end": 44.576937
+        },
+        {
+          "text": "snacks.",
+          "start": 44.576937,
+          "end": 45.126937
+        }
+      ]
+    },
+    {
+      "start": 45.753021,
+      "end": 46.633021,
+      "text": "But Skinner had",
+      "words": [
+        {
+          "text": "But",
+          "start": 45.793021,
+          "end": 45.953021
+        },
+        {
+          "text": "Skinner",
+          "start": 45.953021,
+          "end": 46.433021
+        },
+        {
+          "text": "had",
+          "start": 46.433021,
+          "end": 46.633021
+        }
+      ]
+    },
+    {
+      "start": 46.633021,
+      "end": 47.893021,
+      "text": "a bigger plan.",
+      "words": [
+        {
+          "text": "a",
+          "start": 46.633021,
+          "end": 46.683021
+        },
+        {
+          "text": "bigger",
+          "start": 46.683021,
+          "end": 46.953021
+        },
+        {
+          "text": "plan.",
+          "start": 46.953021,
+          "end": 47.413021
+        }
+      ]
+    },
+    {
+      "start": 47.893021,
+      "end": 48.603021,
+      "text": "He designed",
+      "words": [
+        {
+          "text": "He",
+          "start": 47.933021,
+          "end": 48.143021
+        },
+        {
+          "text": "designed",
+          "start": 48.143021,
+          "end": 48.603021
+        }
+      ]
+    },
+    {
+      "start": 48.603021,
+      "end": 49.113021,
+      "text": "a missile",
+      "words": [
+        {
+          "text": "a",
+          "start": 48.603021,
+          "end": 48.653021
+        },
+        {
+          "text": "missile",
+          "start": 48.653021,
+          "end": 49.113021
+        }
+      ]
+    },
+    {
+      "start": 49.113021,
+      "end": 49.883021,
+      "text": "nose cone with",
+      "words": [
+        {
+          "text": "nose",
+          "start": 49.113021,
+          "end": 49.423021
+        },
+        {
+          "text": "cone",
+          "start": 49.423021,
+          "end": 49.733021
+        },
+        {
+          "text": "with",
+          "start": 49.733021,
+          "end": 49.883021
+        }
+      ]
+    },
+    {
+      "start": 49.883021,
+      "end": 51.333021,
+      "text": "a screen inside.",
+      "words": [
+        {
+          "text": "a",
+          "start": 49.883021,
+          "end": 49.913021
+        },
+        {
+          "text": "screen",
+          "start": 49.913021,
+          "end": 50.323021
+        },
+        {
+          "text": "inside.",
+          "start": 50.323021,
+          "end": 50.893021
+        }
+      ]
+    },
+    {
+      "start": 51.333021,
+      "end": 51.913021,
+      "text": "The image",
+      "words": [
+        {
+          "text": "The",
+          "start": 51.373021,
+          "end": 51.553021
+        },
+        {
+          "text": "image",
+          "start": 51.553021,
+          "end": 51.913021
+        }
+      ]
+    },
+    {
+      "start": 51.913021,
+      "end": 52.633021,
+      "text": "of the target",
+      "words": [
+        {
+          "text": "of",
+          "start": 51.913021,
+          "end": 52.003021
+        },
+        {
+          "text": "the",
+          "start": 52.003021,
+          "end": 52.103021
+        },
+        {
+          "text": "target",
+          "start": 52.103021,
+          "end": 52.633021
+        }
+      ]
+    },
+    {
+      "start": 52.633021,
+      "end": 53.243021,
+      "text": "would appear",
+      "words": [
+        {
+          "text": "would",
+          "start": 52.633021,
+          "end": 52.763021
+        },
+        {
+          "text": "appear",
+          "start": 52.763021,
+          "end": 53.243021
+        }
+      ]
+    },
+    {
+      "start": 53.243021,
+      "end": 54.293021,
+      "text": "on that screen.",
+      "words": [
+        {
+          "text": "on",
+          "start": 53.243021,
+          "end": 53.363021
+        },
+        {
+          "text": "that",
+          "start": 53.363021,
+          "end": 53.513021
+        },
+        {
+          "text": "screen.",
+          "start": 53.513021,
+          "end": 54.073021
+        }
+      ]
+    },
+    {
+      "start": 54.293021,
+      "end": 55.103021,
+      "text": "And a trained",
+      "words": [
+        {
+          "text": "And",
+          "start": 54.333021,
+          "end": 54.573021
+        },
+        {
+          "text": "a",
+          "start": 54.573021,
+          "end": 54.643021
+        },
+        {
+          "text": "trained",
+          "start": 54.643021,
+          "end": 55.103021
+        }
+      ]
+    },
+    {
+      "start": 55.103021,
+      "end": 55.993021,
+      "text": "pigeon would sit",
+      "words": [
+        {
+          "text": "pigeon",
+          "start": 55.103021,
+          "end": 55.533021
+        },
+        {
+          "text": "would",
+          "start": 55.533021,
+          "end": 55.723021
+        },
+        {
+          "text": "sit",
+          "start": 55.723021,
+          "end": 55.993021
+        }
+      ]
+    },
+    {
+      "start": 55.993021,
+      "end": 56.713021,
+      "text": "right in front",
+      "words": [
+        {
+          "text": "right",
+          "start": 55.993021,
+          "end": 56.353021
+        },
+        {
+          "text": "in",
+          "start": 56.353021,
+          "end": 56.453021
+        },
+        {
+          "text": "front",
+          "start": 56.453021,
+          "end": 56.713021
+        }
+      ]
+    },
+    {
+      "start": 56.713021,
+      "end": 57.213021,
+      "text": "of it,",
+      "words": [
+        {
+          "text": "of",
+          "start": 56.713021,
+          "end": 56.783021
+        },
+        {
+          "text": "it,",
+          "start": 56.783021,
+          "end": 57.013021
+        }
+      ]
+    },
+    {
+      "start": 57.213021,
+      "end": 58.053021,
+      "text": "pecking wherever",
+      "words": [
+        {
+          "text": "pecking",
+          "start": 57.243021,
+          "end": 57.683021
+        },
+        {
+          "text": "wherever",
+          "start": 57.683021,
+          "end": 58.053021
+        }
+      ]
+    },
+    {
+      "start": 58.053021,
+      "end": 59.353021,
+      "text": "the target appeared.",
+      "words": [
+        {
+          "text": "the",
+          "start": 58.053021,
+          "end": 58.153021
+        },
+        {
+          "text": "target",
+          "start": 58.153021,
+          "end": 58.583021
+        },
+        {
+          "text": "appeared.",
+          "start": 58.583021,
+          "end": 59.083021
+        }
+      ]
+    },
+    {
+      "start": 59.353021,
+      "end": 60.093021,
+      "text": "Its pecks",
+      "words": [
+        {
+          "text": "Its",
+          "start": 59.393021,
+          "end": 59.623021
+        },
+        {
+          "text": "pecks",
+          "start": 59.623021,
+          "end": 60.093021
+        }
+      ]
+    },
+    {
+      "start": 60.093021,
+      "end": 61.073021,
+      "text": "would send signals",
+      "words": [
+        {
+          "text": "would",
+          "start": 60.093021,
+          "end": 60.253021
+        },
+        {
+          "text": "send",
+          "start": 60.253021,
+          "end": 60.553021
+        },
+        {
+          "text": "signals",
+          "start": 60.553021,
+          "end": 61.073021
+        }
+      ]
+    },
+    {
+      "start": 61.073021,
+      "end": 61.703021,
+      "text": "to the missile's",
+      "words": [
+        {
+          "text": "to",
+          "start": 61.073021,
+          "end": 61.173021
+        },
+        {
+          "text": "the",
+          "start": 61.173021,
+          "end": 61.273021
+        },
+        {
+          "text": "missile's",
+          "start": 61.273021,
+          "end": 61.703021
+        }
+      ]
+    },
+    {
+      "start": 61.703021,
+      "end": 62.923021,
+      "text": "steering system,",
+      "words": [
+        {
+          "text": "steering",
+          "start": 61.703021,
+          "end": 62.133021
+        },
+        {
+          "text": "system,",
+          "start": 62.133021,
+          "end": 62.633021
+        }
+      ]
+    },
+    {
+      "start": 62.923021,
+      "end": 63.603021,
+      "text": "helping keep it",
+      "words": [
+        {
+          "text": "helping",
+          "start": 62.963021,
+          "end": 63.293021
+        },
+        {
+          "text": "keep",
+          "start": 63.293021,
+          "end": 63.513021
+        },
+        {
+          "text": "it",
+          "start": 63.513021,
+          "end": 63.603021
+        }
+      ]
+    },
+    {
+      "start": 63.603021,
+      "end": 64.79475,
+      "text": "on course.",
+      "words": [
+        {
+          "text": "on",
+          "start": 63.603021,
+          "end": 63.743021
+        },
+        {
+          "text": "course.",
+          "start": 63.743021,
+          "end": 64.303021
+        }
+      ]
+    },
+    {
+      "start": 64.79475,
+      "end": 66.08475,
+      "text": "And because apparently",
+      "words": [
+        {
+          "text": "And",
+          "start": 64.83475,
+          "end": 65.15475
+        },
+        {
+          "text": "because",
+          "start": 65.15475,
+          "end": 65.49475
+        },
+        {
+          "text": "apparently",
+          "start": 65.49475,
+          "end": 66.08475
+        }
+      ]
+    },
+    {
+      "start": 66.08475,
+      "end": 66.83475,
+      "text": "one pigeon",
+      "words": [
+        {
+          "text": "one",
+          "start": 66.08475,
+          "end": 66.42475
+        },
+        {
+          "text": "pigeon",
+          "start": 66.42475,
+          "end": 66.83475
+        }
+      ]
+    },
+    {
+      "start": 66.83475,
+      "end": 67.89475,
+      "text": "wasn't enough...",
+      "words": [
+        {
+          "text": "wasn't",
+          "start": 66.83475,
+          "end": 67.15475
+        },
+        {
+          "text": "enough...",
+          "start": 67.15475,
+          "end": 67.60475
+        }
+      ]
+    },
+    {
+      "start": 67.89475,
+      "end": 68.48475,
+      "text": "The design",
+      "words": [
+        {
+          "text": "The",
+          "start": 67.93475,
+          "end": 68.03475
+        },
+        {
+          "text": "design",
+          "start": 68.03475,
+          "end": 68.48475
+        }
+      ]
+    },
+    {
+      "start": 68.48475,
+      "end": 69.71475,
+      "text": "included three.",
+      "words": [
+        {
+          "text": "included",
+          "start": 68.48475,
+          "end": 68.92475
+        },
+        {
+          "text": "three.",
+          "start": 68.92475,
+          "end": 69.40475
+        }
+      ]
+    },
+    {
+      "start": 69.71475,
+      "end": 70.52475,
+      "text": "Each bird had",
+      "words": [
+        {
+          "text": "Each",
+          "start": 69.75475,
+          "end": 69.99475
+        },
+        {
+          "text": "bird",
+          "start": 69.99475,
+          "end": 70.35475
+        },
+        {
+          "text": "had",
+          "start": 70.35475,
+          "end": 70.52475
+        }
+      ]
+    },
+    {
+      "start": 70.52475,
+      "end": 71.67475,
+      "text": "its own compartment,",
+      "words": [
+        {
+          "text": "its",
+          "start": 70.52475,
+          "end": 70.67475
+        },
+        {
+          "text": "own",
+          "start": 70.67475,
+          "end": 70.81475
+        },
+        {
+          "text": "compartment,",
+          "start": 70.81475,
+          "end": 71.45475
+        }
+      ]
+    },
+    {
+      "start": 71.67475,
+      "end": 72.38475,
+      "text": "and their pecks",
+      "words": [
+        {
+          "text": "and",
+          "start": 71.71475,
+          "end": 71.83475
+        },
+        {
+          "text": "their",
+          "start": 71.83475,
+          "end": 71.96475
+        },
+        {
+          "text": "pecks",
+          "start": 71.96475,
+          "end": 72.38475
+        }
+      ]
+    },
+    {
+      "start": 72.38475,
+      "end": 73.13475,
+      "text": "could be combined",
+      "words": [
+        {
+          "text": "could",
+          "start": 72.38475,
+          "end": 72.55475
+        },
+        {
+          "text": "be",
+          "start": 72.55475,
+          "end": 72.64475
+        },
+        {
+          "text": "combined",
+          "start": 72.64475,
+          "end": 73.13475
+        }
+      ]
+    },
+    {
+      "start": 73.13475,
+      "end": 74.74475,
+      "text": "to improve reliability.",
+      "words": [
+        {
+          "text": "to",
+          "start": 73.13475,
+          "end": 73.23475
+        },
+        {
+          "text": "improve",
+          "start": 73.23475,
+          "end": 73.63475
+        },
+        {
+          "text": "reliability.",
+          "start": 73.63475,
+          "end": 74.39475
+        }
+      ]
+    },
+    {
+      "start": 75.026458,
+      "end": 75.956458,
+      "text": "Imagine being",
+      "words": [
+        {
+          "text": "Imagine",
+          "start": 75.066458,
+          "end": 75.626458
+        },
+        {
+          "text": "being",
+          "start": 75.626458,
+          "end": 75.956458
+        }
+      ]
+    },
+    {
+      "start": 75.956458,
+      "end": 77.076458,
+      "text": "a missile engineer",
+      "words": [
+        {
+          "text": "a",
+          "start": 75.956458,
+          "end": 75.986458
+        },
+        {
+          "text": "missile",
+          "start": 75.986458,
+          "end": 76.456458
+        },
+        {
+          "text": "engineer",
+          "start": 76.456458,
+          "end": 76.806458
+        }
+      ]
+    },
+    {
+      "start": 77.076458,
+      "end": 77.576458,
+      "text": "and having",
+      "words": [
+        {
+          "text": "and",
+          "start": 77.166458,
+          "end": 77.266458
+        },
+        {
+          "text": "having",
+          "start": 77.266458,
+          "end": 77.576458
+        }
+      ]
+    },
+    {
+      "start": 77.576458,
+      "end": 78.366458,
+      "text": "to explain that",
+      "words": [
+        {
+          "text": "to",
+          "start": 77.576458,
+          "end": 77.696458
+        },
+        {
+          "text": "explain",
+          "start": 77.696458,
+          "end": 78.266458
+        },
+        {
+          "text": "that",
+          "start": 78.266458,
+          "end": 78.366458
+        }
+      ]
+    },
+    {
+      "start": 78.366458,
+      "end": 79.336458,
+      "text": "your guidance system",
+      "words": [
+        {
+          "text": "your",
+          "start": 78.366458,
+          "end": 78.546458
+        },
+        {
+          "text": "guidance",
+          "start": 78.546458,
+          "end": 78.976458
+        },
+        {
+          "text": "system",
+          "start": 78.976458,
+          "end": 79.336458
+        }
+      ]
+    },
+    {
+      "start": 79.336458,
+      "end": 80.671896,
+      "text": "has feathers.",
+      "words": [
+        {
+          "text": "has",
+          "start": 79.336458,
+          "end": 79.596458
+        },
+        {
+          "text": "feathers.",
+          "start": 79.596458,
+          "end": 80.086458
+        }
+      ]
+    },
+    {
+      "start": 80.671896,
+      "end": 81.391896,
+      "text": "The project was",
+      "words": [
+        {
+          "text": "The",
+          "start": 80.711896,
+          "end": 80.811896
+        },
+        {
+          "text": "project",
+          "start": 80.811896,
+          "end": 81.281896
+        },
+        {
+          "text": "was",
+          "start": 81.281896,
+          "end": 81.391896
+        }
+      ]
+    },
+    {
+      "start": 81.391896,
+      "end": 82.981896,
+      "text": "called Project Pigeon.",
+      "words": [
+        {
+          "text": "called",
+          "start": 81.391896,
+          "end": 81.751896
+        },
+        {
+          "text": "Project",
+          "start": 81.751896,
+          "end": 82.261896
+        },
+        {
+          "text": "Pigeon.",
+          "start": 82.261896,
+          "end": 82.681896
+        }
+      ]
+    },
+    {
+      "start": 82.981896,
+      "end": 83.721896,
+      "text": "It received",
+      "words": [
+        {
+          "text": "It",
+          "start": 83.021896,
+          "end": 83.151896
+        },
+        {
+          "text": "received",
+          "start": 83.151896,
+          "end": 83.721896
+        }
+      ]
+    },
+    {
+      "start": 83.721896,
+      "end": 84.861896,
+      "text": "military support,",
+      "words": [
+        {
+          "text": "military",
+          "start": 83.721896,
+          "end": 84.131896
+        },
+        {
+          "text": "support,",
+          "start": 84.131896,
+          "end": 84.731896
+        }
+      ]
+    },
+    {
+      "start": 84.861896,
+      "end": 86.231896,
+      "text": "and Skinner demonstrated",
+      "words": [
+        {
+          "text": "and",
+          "start": 84.901896,
+          "end": 85.041896
+        },
+        {
+          "text": "Skinner",
+          "start": 85.041896,
+          "end": 85.461896
+        },
+        {
+          "text": "demonstrated",
+          "start": 85.461896,
+          "end": 86.231896
+        }
+      ]
+    },
+    {
+      "start": 86.231896,
+      "end": 87.141896,
+      "text": "that trained birds",
+      "words": [
+        {
+          "text": "that",
+          "start": 86.231896,
+          "end": 86.361896
+        },
+        {
+          "text": "trained",
+          "start": 86.361896,
+          "end": 86.751896
+        },
+        {
+          "text": "birds",
+          "start": 86.751896,
+          "end": 87.141896
+        }
+      ]
+    },
+    {
+      "start": 87.141896,
+      "end": 88.581896,
+      "text": "could track targets.",
+      "words": [
+        {
+          "text": "could",
+          "start": 87.141896,
+          "end": 87.321896
+        },
+        {
+          "text": "track",
+          "start": 87.321896,
+          "end": 87.621896
+        },
+        {
+          "text": "targets.",
+          "start": 87.621896,
+          "end": 88.291896
+        }
+      ]
+    },
+    {
+      "start": 88.581896,
+      "end": 89.081896,
+      "text": "But there",
+      "words": [
+        {
+          "text": "But",
+          "start": 88.871896,
+          "end": 88.991896
+        },
+        {
+          "text": "there",
+          "start": 88.991896,
+          "end": 89.081896
+        }
+      ]
+    },
+    {
+      "start": 89.081896,
+      "end": 90.111896,
+      "text": "was one problem.",
+      "words": [
+        {
+          "text": "was",
+          "start": 89.081896,
+          "end": 89.221896
+        },
+        {
+          "text": "one",
+          "start": 89.221896,
+          "end": 89.461896
+        },
+        {
+          "text": "problem.",
+          "start": 89.461896,
+          "end": 89.941896
+        }
+      ]
+    },
+    {
+      "start": 90.111896,
+      "end": 91.011896,
+      "text": "The military wasn't",
+      "words": [
+        {
+          "text": "The",
+          "start": 90.151896,
+          "end": 90.251896
+        },
+        {
+          "text": "military",
+          "start": 90.251896,
+          "end": 90.701896
+        },
+        {
+          "text": "wasn't",
+          "start": 90.701896,
+          "end": 91.011896
+        }
+      ]
+    },
+    {
+      "start": 91.011896,
+      "end": 91.631896,
+      "text": "quite ready to",
+      "words": [
+        {
+          "text": "quite",
+          "start": 91.011896,
+          "end": 91.241896
+        },
+        {
+          "text": "ready",
+          "start": 91.241896,
+          "end": 91.511896
+        },
+        {
+          "text": "to",
+          "start": 91.511896,
+          "end": 91.631896
+        }
+      ]
+    },
+    {
+      "start": 91.631896,
+      "end": 92.521896,
+      "text": "trust its weapons",
+      "words": [
+        {
+          "text": "trust",
+          "start": 91.631896,
+          "end": 91.961896
+        },
+        {
+          "text": "its",
+          "start": 91.961896,
+          "end": 92.071896
+        },
+        {
+          "text": "weapons",
+          "start": 92.071896,
+          "end": 92.521896
+        }
+      ]
+    },
+    {
+      "start": 92.521896,
+      "end": 92.971896,
+      "text": "to three",
+      "words": [
+        {
+          "text": "to",
+          "start": 92.521896,
+          "end": 92.621896
+        },
+        {
+          "text": "three",
+          "start": 92.621896,
+          "end": 92.971896
+        }
+      ]
+    },
+    {
+      "start": 92.971896,
+      "end": 94.291896,
+      "text": "hungry pigeons.",
+      "words": [
+        {
+          "text": "hungry",
+          "start": 92.971896,
+          "end": 93.381896
+        },
+        {
+          "text": "pigeons.",
+          "start": 93.381896,
+          "end": 93.941896
+        }
+      ]
     },
     {
       "start": 94.602354,
-      "end": 98.362354,
-      "text": "And as electronic guidance systems improved, the project"
+      "end": 95.682354,
+      "text": "And as electronic",
+      "words": [
+        {
+          "text": "And",
+          "start": 94.642354,
+          "end": 94.952354
+        },
+        {
+          "text": "as",
+          "start": 94.952354,
+          "end": 95.162354
+        },
+        {
+          "text": "electronic",
+          "start": 95.162354,
+          "end": 95.682354
+        }
+      ]
     },
     {
-      "start": 98.362354,
-      "end": 100.462354,
-      "text": "was eventually cancelled in 1944."
+      "start": 95.682354,
+      "end": 97.432354,
+      "text": "guidance systems improved,",
+      "words": [
+        {
+          "text": "guidance",
+          "start": 95.682354,
+          "end": 96.142354
+        },
+        {
+          "text": "systems",
+          "start": 96.142354,
+          "end": 96.572354
+        },
+        {
+          "text": "improved,",
+          "start": 96.572354,
+          "end": 97.162354
+        }
+      ]
     },
     {
-      "start": 101.078875,
-      "end": 103.018875,
-      "text": "So the next time you see a pigeon"
+      "start": 97.432354,
+      "end": 98.052354,
+      "text": "the project",
+      "words": [
+        {
+          "text": "the",
+          "start": 97.472354,
+          "end": 97.542354
+        },
+        {
+          "text": "project",
+          "start": 97.542354,
+          "end": 98.052354
+        }
+      ]
     },
     {
-      "start": 103.018875,
-      "end": 105.138875,
-      "text": "standing around in a parking lot..."
+      "start": 98.052354,
+      "end": 99.172354,
+      "text": "was eventually cancelled",
+      "words": [
+        {
+          "text": "was",
+          "start": 98.052354,
+          "end": 98.212354
+        },
+        {
+          "text": "eventually",
+          "start": 98.212354,
+          "end": 98.622354
+        },
+        {
+          "text": "cancelled",
+          "start": 98.622354,
+          "end": 99.172354
+        }
+      ]
     },
     {
-      "start": 105.138875,
-      "end": 107.818875,
-      "text": "Remember. One of its ancestors might have been"
+      "start": 99.172354,
+      "end": 100.722354,
+      "text": "in 1944.",
+      "words": [
+        {
+          "text": "in",
+          "start": 99.172354,
+          "end": 99.302354
+        },
+        {
+          "text": "1944.",
+          "start": 99.302354,
+          "end": 100.372354
+        }
+      ]
     },
     {
-      "start": 107.818875,
-      "end": 110.398875,
-      "text": "preparing for a career in missile guidance."
+      "start": 101.058875,
+      "end": 101.808875,
+      "text": "So the next",
+      "words": [
+        {
+          "text": "So",
+          "start": 101.098875,
+          "end": 101.438875
+        },
+        {
+          "text": "the",
+          "start": 101.438875,
+          "end": 101.558875
+        },
+        {
+          "text": "next",
+          "start": 101.558875,
+          "end": 101.808875
+        }
+      ]
     },
     {
-      "start": 110.398875,
-      "end": 113.078875,
-      "text": "And honestly... It probably still expects to be"
+      "start": 101.808875,
+      "end": 102.378875,
+      "text": "time you see",
+      "words": [
+        {
+          "text": "time",
+          "start": 101.808875,
+          "end": 102.078875
+        },
+        {
+          "text": "you",
+          "start": 102.078875,
+          "end": 102.188875
+        },
+        {
+          "text": "see",
+          "start": 102.188875,
+          "end": 102.378875
+        }
+      ]
     },
     {
-      "start": 113.078875,
-      "end": 113.878875,
-      "text": "paid in seeds."
+      "start": 102.378875,
+      "end": 103.328875,
+      "text": "a pigeon standing",
+      "words": [
+        {
+          "text": "a",
+          "start": 102.378875,
+          "end": 102.428875
+        },
+        {
+          "text": "pigeon",
+          "start": 102.428875,
+          "end": 102.908875
+        },
+        {
+          "text": "standing",
+          "start": 102.908875,
+          "end": 103.328875
+        }
+      ]
+    },
+    {
+      "start": 103.328875,
+      "end": 103.758875,
+      "text": "around in",
+      "words": [
+        {
+          "text": "around",
+          "start": 103.328875,
+          "end": 103.678875
+        },
+        {
+          "text": "in",
+          "start": 103.678875,
+          "end": 103.758875
+        }
+      ]
+    },
+    {
+      "start": 103.758875,
+      "end": 104.898875,
+      "text": "a parking lot...",
+      "words": [
+        {
+          "text": "a",
+          "start": 103.758875,
+          "end": 103.798875
+        },
+        {
+          "text": "parking",
+          "start": 103.798875,
+          "end": 104.238875
+        },
+        {
+          "text": "lot...",
+          "start": 104.238875,
+          "end": 104.548875
+        }
+      ]
+    },
+    {
+      "start": 104.898875,
+      "end": 105.998875,
+      "text": "Remember. One of",
+      "words": [
+        {
+          "text": "Remember.",
+          "start": 104.938875,
+          "end": 105.448875
+        },
+        {
+          "text": "One",
+          "start": 105.728875,
+          "end": 105.908875
+        },
+        {
+          "text": "of",
+          "start": 105.908875,
+          "end": 105.998875
+        }
+      ]
+    },
+    {
+      "start": 105.998875,
+      "end": 107.158875,
+      "text": "its ancestors might",
+      "words": [
+        {
+          "text": "its",
+          "start": 105.998875,
+          "end": 106.148875
+        },
+        {
+          "text": "ancestors",
+          "start": 106.148875,
+          "end": 106.888875
+        },
+        {
+          "text": "might",
+          "start": 106.888875,
+          "end": 107.158875
+        }
+      ]
+    },
+    {
+      "start": 107.158875,
+      "end": 108.088875,
+      "text": "have been preparing",
+      "words": [
+        {
+          "text": "have",
+          "start": 107.158875,
+          "end": 107.248875
+        },
+        {
+          "text": "been",
+          "start": 107.248875,
+          "end": 107.458875
+        },
+        {
+          "text": "preparing",
+          "start": 107.458875,
+          "end": 108.088875
+        }
+      ]
+    },
+    {
+      "start": 108.088875,
+      "end": 108.788875,
+      "text": "for a career",
+      "words": [
+        {
+          "text": "for",
+          "start": 108.088875,
+          "end": 108.288875
+        },
+        {
+          "text": "a",
+          "start": 108.288875,
+          "end": 108.328875
+        },
+        {
+          "text": "career",
+          "start": 108.328875,
+          "end": 108.788875
+        }
+      ]
+    },
+    {
+      "start": 108.788875,
+      "end": 110.318875,
+      "text": "in missile guidance.",
+      "words": [
+        {
+          "text": "in",
+          "start": 108.788875,
+          "end": 108.998875
+        },
+        {
+          "text": "missile",
+          "start": 108.998875,
+          "end": 109.458875
+        },
+        {
+          "text": "guidance.",
+          "start": 109.458875,
+          "end": 110.078875
+        }
+      ]
+    },
+    {
+      "start": 110.318875,
+      "end": 111.468875,
+      "text": "And honestly...",
+      "words": [
+        {
+          "text": "And",
+          "start": 110.358875,
+          "end": 110.688875
+        },
+        {
+          "text": "honestly...",
+          "start": 110.688875,
+          "end": 111.278875
+        }
+      ]
+    },
+    {
+      "start": 111.468875,
+      "end": 112.348875,
+      "text": "It probably still",
+      "words": [
+        {
+          "text": "It",
+          "start": 111.508875,
+          "end": 111.668875
+        },
+        {
+          "text": "probably",
+          "start": 111.668875,
+          "end": 112.088875
+        },
+        {
+          "text": "still",
+          "start": 112.088875,
+          "end": 112.348875
+        }
+      ]
+    },
+    {
+      "start": 112.348875,
+      "end": 112.978875,
+      "text": "expects to be",
+      "words": [
+        {
+          "text": "expects",
+          "start": 112.348875,
+          "end": 112.768875
+        },
+        {
+          "text": "to",
+          "start": 112.768875,
+          "end": 112.858875
+        },
+        {
+          "text": "be",
+          "start": 112.858875,
+          "end": 112.978875
+        }
+      ]
+    },
+    {
+      "start": 112.978875,
+      "end": 114.218875,
+      "text": "paid in seeds.",
+      "words": [
+        {
+          "text": "paid",
+          "start": 112.978875,
+          "end": 113.228875
+        },
+        {
+          "text": "in",
+          "start": 113.228875,
+          "end": 113.348875
+        },
+        {
+          "text": "seeds.",
+          "start": 113.348875,
+          "end": 113.868875
+        }
+      ]
     }
   ],
-  "captionTiming": "Measured speech activity plus word weights; not forced aligned",
+  "captionTiming": "2\u20133 word cues with per-word times from PocketSphinx forced alignment (audio/words.json)",
   "voiceoverSha256": "fa709da920a7aed1ba15558aae9983459741cbeb699b5bc049b346093f3a5cc6"
 }

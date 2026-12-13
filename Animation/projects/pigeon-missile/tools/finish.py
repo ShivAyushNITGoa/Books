@@ -98,7 +98,7 @@ def main():
         'scriptWords':309,'scriptPreserved':True,'voice':'voice-04 (user-selected; whole programme delivered at 1.15x original pace)',
         'cameraAudit':audit,'cameraTraceSha256':digest(clean.with_suffix('.camera.json')),
         'renderAssembly':json.loads(clean.with_suffix('.assembly.json').read_text()) if clean.with_suffix('.assembly.json').exists() else 'Full deterministic export',
-        'captions':{'count':len(n['captions']),'language':'English','method':n['captionTiming'],'activeWordHighlight':'Per-word spans inside each cue; the spoken word is tinted amber'},
+        'captions':{'count':len(n['captions']),'language':'English','method':n['captionTiming'],'activeWordHighlight':'Forced-aligned per-word times; the spoken word is tinted amber. 2-3 word cues, no background band'},
         'foley':json.loads((P/'audio/foley.json').read_text()) if foley.exists() else None,
         'scientificScope':'Stylised retelling of the historical Project Pigeon (Skinner, 1944). The nose-cone cutaway and signal lines are explanatory illustrations, not blueprints or measured performance.',
         'environments':['airfield runway and hangars','bombing range','Skinner training lab and cages','exhibition hangar nose-cone cutaway','three pigeon compartments','engineer desk','launch-pad demonstration','cancellation corner','modern parking lot'],

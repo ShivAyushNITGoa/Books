@@ -1,0 +1,1595 @@
+{
+ "method": "PocketSphinx forced alignment (en-us acoustic model, CMU dictionary), 10 ms frames",
+ "takes": [
+  {
+   "file": "01.flac",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.16,
+     "end": 0.28
+    },
+    {
+     "text": "American",
+     "start": 0.28,
+     "end": 0.69
+    },
+    {
+     "text": "military",
+     "start": 0.69,
+     "end": 1.13
+    },
+    {
+     "text": "once",
+     "start": 1.13,
+     "end": 1.41
+    },
+    {
+     "text": "tried",
+     "start": 1.41,
+     "end": 1.68
+    },
+    {
+     "text": "putting",
+     "start": 1.68,
+     "end": 1.96
+    },
+    {
+     "text": "pigeons",
+     "start": 1.96,
+     "end": 2.42
+    },
+    {
+     "text": "inside",
+     "start": 2.42,
+     "end": 2.78
+    },
+    {
+     "text": "missiles.",
+     "start": 2.78,
+     "end": 3.41
+    },
+    {
+     "text": "And",
+     "start": 3.65,
+     "end": 3.85
+    },
+    {
+     "text": "no,",
+     "start": 3.85,
+     "end": 4.13
+    },
+    {
+     "text": "they",
+     "start": 4.13,
+     "end": 4.7
+    },
+    {
+     "text": "weren't",
+     "start": 4.7,
+     "end": 5.03
+    },
+    {
+     "text": "delivering",
+     "start": 5.03,
+     "end": 5.43
+    },
+    {
+     "text": "messages.",
+     "start": 5.43,
+     "end": 6.01
+    },
+    {
+     "text": "They",
+     "start": 6.48,
+     "end": 6.6
+    },
+    {
+     "text": "were",
+     "start": 6.6,
+     "end": 6.71
+    },
+    {
+     "text": "supposed",
+     "start": 6.71,
+     "end": 7.18
+    },
+    {
+     "text": "to",
+     "start": 7.18,
+     "end": 7.25
+    },
+    {
+     "text": "steer",
+     "start": 7.25,
+     "end": 7.56
+    },
+    {
+     "text": "the",
+     "start": 7.56,
+     "end": 7.65
+    },
+    {
+     "text": "weapon",
+     "start": 7.65,
+     "end": 8.01
+    },
+    {
+     "text": "straight",
+     "start": 8.01,
+     "end": 8.39
+    },
+    {
+     "text": "into",
+     "start": 8.39,
+     "end": 8.6
+    },
+    {
+     "text": "its",
+     "start": 8.6,
+     "end": 8.73
+    },
+    {
+     "text": "target.",
+     "start": 8.73,
+     "end": 9.22
+    },
+    {
+     "text": "And",
+     "start": 9.45,
+     "end": 9.61
+    },
+    {
+     "text": "the",
+     "start": 9.61,
+     "end": 9.67
+    },
+    {
+     "text": "strangest",
+     "start": 9.67,
+     "end": 10.11
+    },
+    {
+     "text": "part?",
+     "start": 10.11,
+     "end": 10.5
+    },
+    {
+     "text": "The",
+     "start": 10.71,
+     "end": 10.81
+    },
+    {
+     "text": "birds",
+     "start": 10.81,
+     "end": 11.19
+    },
+    {
+     "text": "were",
+     "start": 11.19,
+     "end": 11.3
+    },
+    {
+     "text": "actually",
+     "start": 11.3,
+     "end": 11.7
+    },
+    {
+     "text": "pretty",
+     "start": 11.7,
+     "end": 11.93
+    },
+    {
+     "text": "good",
+     "start": 11.93,
+     "end": 12.1
+    },
+    {
+     "text": "at",
+     "start": 12.1,
+     "end": 12.22
+    },
+    {
+     "text": "it.",
+     "start": 12.22,
+     "end": 12.43
+    }
+   ]
+  },
+  {
+   "file": "02.flac",
+   "words": [
+    {
+     "text": "It",
+     "start": 0.14,
+     "end": 0.26
+    },
+    {
+     "text": "was",
+     "start": 0.26,
+     "end": 0.43
+    },
+    {
+     "text": "World",
+     "start": 0.43,
+     "end": 0.74
+    },
+    {
+     "text": "War",
+     "start": 0.74,
+     "end": 0.95
+    },
+    {
+     "text": "Two.",
+     "start": 0.95,
+     "end": 1.43
+    },
+    {
+     "text": "Missiles",
+     "start": 1.77,
+     "end": 2.34
+    },
+    {
+     "text": "and",
+     "start": 2.34,
+     "end": 2.48
+    },
+    {
+     "text": "bombs",
+     "start": 2.48,
+     "end": 2.95
+    },
+    {
+     "text": "weren't",
+     "start": 2.95,
+     "end": 3.19
+    },
+    {
+     "text": "nearly",
+     "start": 3.19,
+     "end": 3.61
+    },
+    {
+     "text": "as",
+     "start": 3.61,
+     "end": 3.74
+    },
+    {
+     "text": "accurate",
+     "start": 3.74,
+     "end": 4.15
+    },
+    {
+     "text": "as",
+     "start": 4.15,
+     "end": 4.26
+    },
+    {
+     "text": "they",
+     "start": 4.26,
+     "end": 4.42
+    },
+    {
+     "text": "are",
+     "start": 4.42,
+     "end": 4.53
+    },
+    {
+     "text": "today.",
+     "start": 4.53,
+     "end": 5.05
+    },
+    {
+     "text": "So",
+     "start": 5.39,
+     "end": 5.56
+    },
+    {
+     "text": "a",
+     "start": 5.56,
+     "end": 5.6
+    },
+    {
+     "text": "psychologist",
+     "start": 5.6,
+     "end": 6.32
+    },
+    {
+     "text": "named",
+     "start": 6.32,
+     "end": 6.64
+    },
+    {
+     "text": "B.",
+     "start": 6.64,
+     "end": 7.15
+    },
+    {
+     "text": "F.",
+     "start": 7.27,
+     "end": 7.64
+    },
+    {
+     "text": "Skinner",
+     "start": 7.78,
+     "end": 8.42
+    },
+    {
+     "text": "came",
+     "start": 8.58,
+     "end": 8.83
+    },
+    {
+     "text": "up",
+     "start": 8.83,
+     "end": 8.94
+    },
+    {
+     "text": "with",
+     "start": 8.94,
+     "end": 9.07
+    },
+    {
+     "text": "an",
+     "start": 9.07,
+     "end": 9.16
+    },
+    {
+     "text": "idea",
+     "start": 9.16,
+     "end": 9.63
+    },
+    {
+     "text": "that",
+     "start": 9.63,
+     "end": 9.78
+    },
+    {
+     "text": "sounded",
+     "start": 9.78,
+     "end": 10.14
+    },
+    {
+     "text": "completely",
+     "start": 10.14,
+     "end": 10.85
+    },
+    {
+     "text": "ridiculous.",
+     "start": 10.85,
+     "end": 11.61
+    },
+    {
+     "text": "What",
+     "start": 11.97,
+     "end": 12.24
+    },
+    {
+     "text": "if...",
+     "start": 12.24,
+     "end": 12.6
+    },
+    {
+     "text": "a",
+     "start": 12.89,
+     "end": 12.95
+    },
+    {
+     "text": "pigeon",
+     "start": 12.95,
+     "end": 13.47
+    },
+    {
+     "text": "could",
+     "start": 13.47,
+     "end": 13.64
+    },
+    {
+     "text": "control",
+     "start": 13.64,
+     "end": 14.11
+    },
+    {
+     "text": "a",
+     "start": 14.11,
+     "end": 14.15
+    },
+    {
+     "text": "missile?",
+     "start": 14.15,
+     "end": 14.72
+    }
+   ]
+  },
+  {
+   "file": "03.flac",
+   "words": [
+    {
+     "text": "Instead",
+     "start": 0.13,
+     "end": 0.5
+    },
+    {
+     "text": "of",
+     "start": 0.5,
+     "end": 0.59
+    },
+    {
+     "text": "laughing,",
+     "start": 0.59,
+     "end": 1.24
+    },
+    {
+     "text": "he",
+     "start": 1.42,
+     "end": 1.56
+    },
+    {
+     "text": "started",
+     "start": 1.56,
+     "end": 1.97
+    },
+    {
+     "text": "training",
+     "start": 1.97,
+     "end": 2.39
+    },
+    {
+     "text": "them.",
+     "start": 2.39,
+     "end": 2.61
+    },
+    {
+     "text": "First,",
+     "start": 3.13,
+     "end": 3.7
+    },
+    {
+     "text": "he",
+     "start": 3.89,
+     "end": 4.04
+    },
+    {
+     "text": "showed",
+     "start": 4.04,
+     "end": 4.34
+    },
+    {
+     "text": "pigeons",
+     "start": 4.34,
+     "end": 4.84
+    },
+    {
+     "text": "pictures",
+     "start": 4.84,
+     "end": 5.22
+    },
+    {
+     "text": "of",
+     "start": 5.22,
+     "end": 5.3
+    },
+    {
+     "text": "targets.",
+     "start": 5.3,
+     "end": 6.01
+    },
+    {
+     "text": "Whenever",
+     "start": 6.43,
+     "end": 6.81
+    },
+    {
+     "text": "a",
+     "start": 6.81,
+     "end": 6.85
+    },
+    {
+     "text": "bird",
+     "start": 6.85,
+     "end": 7.21
+    },
+    {
+     "text": "pecked",
+     "start": 7.21,
+     "end": 7.55
+    },
+    {
+     "text": "at",
+     "start": 7.55,
+     "end": 7.62
+    },
+    {
+     "text": "the",
+     "start": 7.62,
+     "end": 7.7
+    },
+    {
+     "text": "correct",
+     "start": 7.7,
+     "end": 8.09
+    },
+    {
+     "text": "image,",
+     "start": 8.09,
+     "end": 8.57
+    },
+    {
+     "text": "it",
+     "start": 8.79,
+     "end": 8.9
+    },
+    {
+     "text": "received",
+     "start": 8.9,
+     "end": 9.36
+    },
+    {
+     "text": "a",
+     "start": 9.36,
+     "end": 9.43
+    },
+    {
+     "text": "little",
+     "start": 9.43,
+     "end": 9.67
+    },
+    {
+     "text": "food.",
+     "start": 9.67,
+     "end": 10.15
+    },
+    {
+     "text": "And",
+     "start": 10.41,
+     "end": 10.57
+    },
+    {
+     "text": "soon,",
+     "start": 10.57,
+     "end": 11.14
+    },
+    {
+     "text": "the",
+     "start": 11.32,
+     "end": 11.42
+    },
+    {
+     "text": "pigeons",
+     "start": 11.42,
+     "end": 11.94
+    },
+    {
+     "text": "were",
+     "start": 11.94,
+     "end": 12.01
+    },
+    {
+     "text": "pecking",
+     "start": 12.01,
+     "end": 12.37
+    },
+    {
+     "text": "away",
+     "start": 12.37,
+     "end": 12.72
+    },
+    {
+     "text": "like",
+     "start": 12.72,
+     "end": 12.95
+    },
+    {
+     "text": "tiny",
+     "start": 12.95,
+     "end": 13.36
+    },
+    {
+     "text": "military",
+     "start": 13.36,
+     "end": 13.8
+    },
+    {
+     "text": "employees",
+     "start": 13.8,
+     "end": 14.68
+    },
+    {
+     "text": "who",
+     "start": 14.68,
+     "end": 14.83
+    },
+    {
+     "text": "worked",
+     "start": 14.83,
+     "end": 15.13
+    },
+    {
+     "text": "exclusively",
+     "start": 15.13,
+     "end": 15.88
+    },
+    {
+     "text": "for",
+     "start": 15.88,
+     "end": 16.03
+    },
+    {
+     "text": "snacks.",
+     "start": 16.03,
+     "end": 16.58
+    }
+   ]
+  },
+  {
+   "file": "04.flac",
+   "words": [
+    {
+     "text": "But",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "text": "Skinner",
+     "start": 0.26,
+     "end": 0.74
+    },
+    {
+     "text": "had",
+     "start": 0.74,
+     "end": 0.94
+    },
+    {
+     "text": "a",
+     "start": 0.94,
+     "end": 0.99
+    },
+    {
+     "text": "bigger",
+     "start": 0.99,
+     "end": 1.26
+    },
+    {
+     "text": "plan.",
+     "start": 1.26,
+     "end": 1.72
+    },
+    {
+     "text": "He",
+     "start": 2.24,
+     "end": 2.45
+    },
+    {
+     "text": "designed",
+     "start": 2.45,
+     "end": 2.91
+    },
+    {
+     "text": "a",
+     "start": 2.91,
+     "end": 2.96
+    },
+    {
+     "text": "missile",
+     "start": 2.96,
+     "end": 3.42
+    },
+    {
+     "text": "nose",
+     "start": 3.42,
+     "end": 3.73
+    },
+    {
+     "text": "cone",
+     "start": 3.73,
+     "end": 4.04
+    },
+    {
+     "text": "with",
+     "start": 4.04,
+     "end": 4.19
+    },
+    {
+     "text": "a",
+     "start": 4.19,
+     "end": 4.22
+    },
+    {
+     "text": "screen",
+     "start": 4.22,
+     "end": 4.63
+    },
+    {
+     "text": "inside.",
+     "start": 4.63,
+     "end": 5.2
+    },
+    {
+     "text": "The",
+     "start": 5.68,
+     "end": 5.86
+    },
+    {
+     "text": "image",
+     "start": 5.86,
+     "end": 6.22
+    },
+    {
+     "text": "of",
+     "start": 6.22,
+     "end": 6.31
+    },
+    {
+     "text": "the",
+     "start": 6.31,
+     "end": 6.41
+    },
+    {
+     "text": "target",
+     "start": 6.41,
+     "end": 6.94
+    },
+    {
+     "text": "would",
+     "start": 6.94,
+     "end": 7.07
+    },
+    {
+     "text": "appear",
+     "start": 7.07,
+     "end": 7.55
+    },
+    {
+     "text": "on",
+     "start": 7.55,
+     "end": 7.67
+    },
+    {
+     "text": "that",
+     "start": 7.67,
+     "end": 7.82
+    },
+    {
+     "text": "screen.",
+     "start": 7.82,
+     "end": 8.38
+    },
+    {
+     "text": "And",
+     "start": 8.64,
+     "end": 8.88
+    },
+    {
+     "text": "a",
+     "start": 8.88,
+     "end": 8.95
+    },
+    {
+     "text": "trained",
+     "start": 8.95,
+     "end": 9.41
+    },
+    {
+     "text": "pigeon",
+     "start": 9.41,
+     "end": 9.84
+    },
+    {
+     "text": "would",
+     "start": 9.84,
+     "end": 10.03
+    },
+    {
+     "text": "sit",
+     "start": 10.03,
+     "end": 10.3
+    },
+    {
+     "text": "right",
+     "start": 10.3,
+     "end": 10.66
+    },
+    {
+     "text": "in",
+     "start": 10.66,
+     "end": 10.76
+    },
+    {
+     "text": "front",
+     "start": 10.76,
+     "end": 11.02
+    },
+    {
+     "text": "of",
+     "start": 11.02,
+     "end": 11.09
+    },
+    {
+     "text": "it,",
+     "start": 11.09,
+     "end": 11.32
+    },
+    {
+     "text": "pecking",
+     "start": 11.55,
+     "end": 11.99
+    },
+    {
+     "text": "wherever",
+     "start": 11.99,
+     "end": 12.36
+    },
+    {
+     "text": "the",
+     "start": 12.36,
+     "end": 12.46
+    },
+    {
+     "text": "target",
+     "start": 12.46,
+     "end": 12.89
+    },
+    {
+     "text": "appeared.",
+     "start": 12.89,
+     "end": 13.39
+    },
+    {
+     "text": "Its",
+     "start": 13.7,
+     "end": 13.93
+    },
+    {
+     "text": "pecks",
+     "start": 13.93,
+     "end": 14.4
+    },
+    {
+     "text": "would",
+     "start": 14.4,
+     "end": 14.56
+    },
+    {
+     "text": "send",
+     "start": 14.56,
+     "end": 14.86
+    },
+    {
+     "text": "signals",
+     "start": 14.86,
+     "end": 15.38
+    },
+    {
+     "text": "to",
+     "start": 15.38,
+     "end": 15.48
+    },
+    {
+     "text": "the",
+     "start": 15.48,
+     "end": 15.58
+    },
+    {
+     "text": "missile's",
+     "start": 15.58,
+     "end": 16.01
+    },
+    {
+     "text": "steering",
+     "start": 16.01,
+     "end": 16.44
+    },
+    {
+     "text": "system,",
+     "start": 16.44,
+     "end": 16.94
+    },
+    {
+     "text": "helping",
+     "start": 17.27,
+     "end": 17.6
+    },
+    {
+     "text": "keep",
+     "start": 17.6,
+     "end": 17.82
+    },
+    {
+     "text": "it",
+     "start": 17.82,
+     "end": 17.91
+    },
+    {
+     "text": "on",
+     "start": 17.91,
+     "end": 18.05
+    },
+    {
+     "text": "course.",
+     "start": 18.05,
+     "end": 18.61
+    }
+   ]
+  },
+  {
+   "file": "05.flac",
+   "words": [
+    {
+     "text": "And",
+     "start": 0.08,
+     "end": 0.4
+    },
+    {
+     "text": "because",
+     "start": 0.4,
+     "end": 0.74
+    },
+    {
+     "text": "apparently",
+     "start": 0.74,
+     "end": 1.33
+    },
+    {
+     "text": "one",
+     "start": 1.33,
+     "end": 1.67
+    },
+    {
+     "text": "pigeon",
+     "start": 1.67,
+     "end": 2.08
+    },
+    {
+     "text": "wasn't",
+     "start": 2.08,
+     "end": 2.4
+    },
+    {
+     "text": "enough...",
+     "start": 2.4,
+     "end": 2.85
+    },
+    {
+     "text": "The",
+     "start": 3.18,
+     "end": 3.28
+    },
+    {
+     "text": "design",
+     "start": 3.28,
+     "end": 3.73
+    },
+    {
+     "text": "included",
+     "start": 3.73,
+     "end": 4.17
+    },
+    {
+     "text": "three.",
+     "start": 4.17,
+     "end": 4.65
+    },
+    {
+     "text": "Each",
+     "start": 5.0,
+     "end": 5.24
+    },
+    {
+     "text": "bird",
+     "start": 5.24,
+     "end": 5.6
+    },
+    {
+     "text": "had",
+     "start": 5.6,
+     "end": 5.77
+    },
+    {
+     "text": "its",
+     "start": 5.77,
+     "end": 5.92
+    },
+    {
+     "text": "own",
+     "start": 5.92,
+     "end": 6.06
+    },
+    {
+     "text": "compartment,",
+     "start": 6.06,
+     "end": 6.7
+    },
+    {
+     "text": "and",
+     "start": 6.96,
+     "end": 7.08
+    },
+    {
+     "text": "their",
+     "start": 7.08,
+     "end": 7.21
+    },
+    {
+     "text": "pecks",
+     "start": 7.21,
+     "end": 7.63
+    },
+    {
+     "text": "could",
+     "start": 7.63,
+     "end": 7.8
+    },
+    {
+     "text": "be",
+     "start": 7.8,
+     "end": 7.89
+    },
+    {
+     "text": "combined",
+     "start": 7.89,
+     "end": 8.38
+    },
+    {
+     "text": "to",
+     "start": 8.38,
+     "end": 8.48
+    },
+    {
+     "text": "improve",
+     "start": 8.48,
+     "end": 8.88
+    },
+    {
+     "text": "reliability.",
+     "start": 8.88,
+     "end": 9.64
+    }
+   ]
+  },
+  {
+   "file": "06.flac",
+   "words": [
+    {
+     "text": "Imagine",
+     "start": 0.12,
+     "end": 0.68
+    },
+    {
+     "text": "being",
+     "start": 0.68,
+     "end": 1.01
+    },
+    {
+     "text": "a",
+     "start": 1.01,
+     "end": 1.04
+    },
+    {
+     "text": "missile",
+     "start": 1.04,
+     "end": 1.51
+    },
+    {
+     "text": "engineer",
+     "start": 1.51,
+     "end": 1.86
+    },
+    {
+     "text": "and",
+     "start": 2.22,
+     "end": 2.32
+    },
+    {
+     "text": "having",
+     "start": 2.32,
+     "end": 2.63
+    },
+    {
+     "text": "to",
+     "start": 2.63,
+     "end": 2.75
+    },
+    {
+     "text": "explain",
+     "start": 2.75,
+     "end": 3.32
+    },
+    {
+     "text": "that",
+     "start": 3.32,
+     "end": 3.42
+    },
+    {
+     "text": "your",
+     "start": 3.42,
+     "end": 3.6
+    },
+    {
+     "text": "guidance",
+     "start": 3.6,
+     "end": 4.03
+    },
+    {
+     "text": "system",
+     "start": 4.03,
+     "end": 4.39
+    },
+    {
+     "text": "has",
+     "start": 4.39,
+     "end": 4.65
+    },
+    {
+     "text": "feathers.",
+     "start": 4.65,
+     "end": 5.14
+    }
+   ]
+  },
+  {
+   "file": "07.flac",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.09,
+     "end": 0.19
+    },
+    {
+     "text": "project",
+     "start": 0.19,
+     "end": 0.66
+    },
+    {
+     "text": "was",
+     "start": 0.66,
+     "end": 0.77
+    },
+    {
+     "text": "called",
+     "start": 0.77,
+     "end": 1.13
+    },
+    {
+     "text": "Project",
+     "start": 1.13,
+     "end": 1.64
+    },
+    {
+     "text": "Pigeon.",
+     "start": 1.64,
+     "end": 2.06
+    },
+    {
+     "text": "It",
+     "start": 2.4,
+     "end": 2.53
+    },
+    {
+     "text": "received",
+     "start": 2.53,
+     "end": 3.1
+    },
+    {
+     "text": "military",
+     "start": 3.1,
+     "end": 3.51
+    },
+    {
+     "text": "support,",
+     "start": 3.51,
+     "end": 4.11
+    },
+    {
+     "text": "and",
+     "start": 4.28,
+     "end": 4.42
+    },
+    {
+     "text": "Skinner",
+     "start": 4.42,
+     "end": 4.84
+    },
+    {
+     "text": "demonstrated",
+     "start": 4.84,
+     "end": 5.61
+    },
+    {
+     "text": "that",
+     "start": 5.61,
+     "end": 5.74
+    },
+    {
+     "text": "trained",
+     "start": 5.74,
+     "end": 6.13
+    },
+    {
+     "text": "birds",
+     "start": 6.13,
+     "end": 6.52
+    },
+    {
+     "text": "could",
+     "start": 6.52,
+     "end": 6.7
+    },
+    {
+     "text": "track",
+     "start": 6.7,
+     "end": 7.0
+    },
+    {
+     "text": "targets.",
+     "start": 7.0,
+     "end": 7.67
+    },
+    {
+     "text": "But",
+     "start": 8.25,
+     "end": 8.37
+    },
+    {
+     "text": "there",
+     "start": 8.37,
+     "end": 8.46
+    },
+    {
+     "text": "was",
+     "start": 8.46,
+     "end": 8.6
+    },
+    {
+     "text": "one",
+     "start": 8.6,
+     "end": 8.84
+    },
+    {
+     "text": "problem.",
+     "start": 8.84,
+     "end": 9.32
+    },
+    {
+     "text": "The",
+     "start": 9.53,
+     "end": 9.63
+    },
+    {
+     "text": "military",
+     "start": 9.63,
+     "end": 10.08
+    },
+    {
+     "text": "wasn't",
+     "start": 10.08,
+     "end": 10.39
+    },
+    {
+     "text": "quite",
+     "start": 10.39,
+     "end": 10.62
+    },
+    {
+     "text": "ready",
+     "start": 10.62,
+     "end": 10.89
+    },
+    {
+     "text": "to",
+     "start": 10.89,
+     "end": 11.01
+    },
+    {
+     "text": "trust",
+     "start": 11.01,
+     "end": 11.34
+    },
+    {
+     "text": "its",
+     "start": 11.34,
+     "end": 11.45
+    },
+    {
+     "text": "weapons",
+     "start": 11.45,
+     "end": 11.9
+    },
+    {
+     "text": "to",
+     "start": 11.9,
+     "end": 12.0
+    },
+    {
+     "text": "three",
+     "start": 12.0,
+     "end": 12.35
+    },
+    {
+     "text": "hungry",
+     "start": 12.35,
+     "end": 12.76
+    },
+    {
+     "text": "pigeons.",
+     "start": 12.76,
+     "end": 13.32
+    }
+   ]
+  },
+  {
+   "file": "08.flac",
+   "words": [
+    {
+     "text": "And",
+     "start": 0.16,
+     "end": 0.47
+    },
+    {
+     "text": "as",
+     "start": 0.47,
+     "end": 0.68
+    },
+    {
+     "text": "electronic",
+     "start": 0.68,
+     "end": 1.2
+    },
+    {
+     "text": "guidance",
+     "start": 1.2,
+     "end": 1.66
+    },
+    {
+     "text": "systems",
+     "start": 1.66,
+     "end": 2.09
+    },
+    {
+     "text": "improved,",
+     "start": 2.09,
+     "end": 2.68
+    },
+    {
+     "text": "the",
+     "start": 2.99,
+     "end": 3.06
+    },
+    {
+     "text": "project",
+     "start": 3.06,
+     "end": 3.57
+    },
+    {
+     "text": "was",
+     "start": 3.57,
+     "end": 3.73
+    },
+    {
+     "text": "eventually",
+     "start": 3.73,
+     "end": 4.14
+    },
+    {
+     "text": "cancelled",
+     "start": 4.14,
+     "end": 4.69
+    },
+    {
+     "text": "in",
+     "start": 4.69,
+     "end": 4.82
+    },
+    {
+     "text": "1944.",
+     "start": 4.82,
+     "end": 5.89
+    }
+   ]
+  },
+  {
+   "file": "09.flac",
+   "words": [
+    {
+     "text": "So",
+     "start": 0.14,
+     "end": 0.48
+    },
+    {
+     "text": "the",
+     "start": 0.48,
+     "end": 0.6
+    },
+    {
+     "text": "next",
+     "start": 0.6,
+     "end": 0.85
+    },
+    {
+     "text": "time",
+     "start": 0.85,
+     "end": 1.12
+    },
+    {
+     "text": "you",
+     "start": 1.12,
+     "end": 1.23
+    },
+    {
+     "text": "see",
+     "start": 1.23,
+     "end": 1.42
+    },
+    {
+     "text": "a",
+     "start": 1.42,
+     "end": 1.47
+    },
+    {
+     "text": "pigeon",
+     "start": 1.47,
+     "end": 1.95
+    },
+    {
+     "text": "standing",
+     "start": 1.95,
+     "end": 2.37
+    },
+    {
+     "text": "around",
+     "start": 2.37,
+     "end": 2.72
+    },
+    {
+     "text": "in",
+     "start": 2.72,
+     "end": 2.8
+    },
+    {
+     "text": "a",
+     "start": 2.8,
+     "end": 2.84
+    },
+    {
+     "text": "parking",
+     "start": 2.84,
+     "end": 3.28
+    },
+    {
+     "text": "lot...",
+     "start": 3.28,
+     "end": 3.59
+    },
+    {
+     "text": "Remember.",
+     "start": 3.98,
+     "end": 4.49
+    },
+    {
+     "text": "One",
+     "start": 4.77,
+     "end": 4.95
+    },
+    {
+     "text": "of",
+     "start": 4.95,
+     "end": 5.04
+    },
+    {
+     "text": "its",
+     "start": 5.04,
+     "end": 5.19
+    },
+    {
+     "text": "ancestors",
+     "start": 5.19,
+     "end": 5.93
+    },
+    {
+     "text": "might",
+     "start": 5.93,
+     "end": 6.2
+    },
+    {
+     "text": "have",
+     "start": 6.2,
+     "end": 6.29
+    },
+    {
+     "text": "been",
+     "start": 6.29,
+     "end": 6.5
+    },
+    {
+     "text": "preparing",
+     "start": 6.5,
+     "end": 7.13
+    },
+    {
+     "text": "for",
+     "start": 7.13,
+     "end": 7.33
+    },
+    {
+     "text": "a",
+     "start": 7.33,
+     "end": 7.37
+    },
+    {
+     "text": "career",
+     "start": 7.37,
+     "end": 7.83
+    },
+    {
+     "text": "in",
+     "start": 7.83,
+     "end": 8.04
+    },
+    {
+     "text": "missile",
+     "start": 8.04,
+     "end": 8.5
+    },
+    {
+     "text": "guidance.",
+     "start": 8.5,
+     "end": 9.12
+    },
+    {
+     "text": "And",
+     "start": 9.4,
+     "end": 9.73
+    },
+    {
+     "text": "honestly...",
+     "start": 9.73,
+     "end": 10.32
+    },
+    {
+     "text": "It",
+     "start": 10.55,
+     "end": 10.71
+    },
+    {
+     "text": "probably",
+     "start": 10.71,
+     "end": 11.13
+    },
+    {
+     "text": "still",
+     "start": 11.13,
+     "end": 11.39
+    },
+    {
+     "text": "expects",
+     "start": 11.39,
+     "end": 11.81
+    },
+    {
+     "text": "to",
+     "start": 11.81,
+     "end": 11.9
+    },
+    {
+     "text": "be",
+     "start": 11.9,
+     "end": 12.02
+    },
+    {
+     "text": "paid",
+     "start": 12.02,
+     "end": 12.27
+    },
+    {
+     "text": "in",
+     "start": 12.27,
+     "end": 12.39
+    },
+    {
+     "text": "seeds.",
+     "start": 12.39,
+     "end": 12.91
+    }
+   ]
+  }
+ ]
+}

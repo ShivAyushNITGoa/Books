@@ -28,8 +28,20 @@ test('full-duration 24 fps delivery with nine selected-voice takes', () => {
 
 test('caption timing is finite, ordered, non-overlapping and in the programme', () => {
   let end = 0;
-  assert.equal(narration.captions.length, 47);
+  assert.ok(narration.captions.length >= 100);
   for (const c of narration.captions) {
+    // Short captions: 2–3 words each, on screen long enough to read.
+    const count = c.text.split(/\s+/).length;
+    assert.ok(count >= 2 && count <= 3, `caption "${c.text}" has ${count} words`);
+    // >= 0.35 narration s (about 8 frames of 1.15x video), never late for its first word
+    assert.ok(c.end - c.start >= 0.35, `caption "${c.text}" flashes`);
+    assert.equal(c.words?.length, count);
+    let previous = -Infinity;
+    for (const w of c.words) {
+      assert.ok(w.start >= previous - 1e-6 && w.end > w.start);
+      assert.ok(w.start >= c.start - 1e-6 && w.start < c.end, `word "${w.text}" outside its cue`);
+      previous = w.end;
+    }
     assert.ok(Number.isFinite(c.start) && Number.isFinite(c.end));
     assert.ok(c.start >= end - 0.001);
     assert.ok(c.end > c.start && c.end <= DURATION);
@@ -163,7 +175,8 @@ test('1.15x delivery speed is wired through player, renderer and finalizer', asy
   assert.match(finish, /n\['duration'\]\/SPEED/);
   const overlay = readFileSync(file('ui/overlay.js'), 'utf8');
   assert.match(overlay, /isActive \? '#ffd97a'/);
-  assert.match(overlay, /const spans = weights\.map/);
+  assert.match(overlay, /cue\.words\.map\(w => \[w\.start, w\.end\]\)/);
+  assert.doesNotMatch(overlay, /createLinearGradient\(0, 950/);  // no caption background band
 });
 
 

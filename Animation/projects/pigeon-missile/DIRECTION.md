@@ -238,3 +238,35 @@ voice-04). Script text is unchanged, word for word, from `audio/takes.json`.
   sibling and `delivery/production.json` still describe the voice-04 delivery.
   Its captions are burned in with voice-04 timing, so a voice-28 video needs a
   new render plus `finish.py`.
+
+
+## Captions — 2–3 words, no background
+
+Requested: "keep only 2-3 words in caption at a time without background."
+
+- **Word timing:** `tools/align_words.py` force-aligns the exact script words of each
+  voice-28 take. It uses PocketSphinx with the en-us model and CMU dictionary, adds
+  "pecked"/"pecks" and "1944" → "nineteen forty four", and runs on `.venv`. The
+  result is `audio/words.json`. All 309 words are aligned, and every gap over
+  0.15 s falls on punctuation.
+- **Grouping:** `prepare_audio.py` builds cues by dynamic programming. Every cue
+  is 2 or 3 words (117 cues: 75 × 3, 42 × 2).
+  - Breaks are preferred at sentence ends, commas and measured pauses.
+  - A cue rarely ends on an article or possessive, and never after an initial
+    ("B. F. Skinner").
+  - Pairs that read as one unit stay together (World War Two, nose cone,
+    Project Pigeon, parking lot…).
+- **Timing:** a cue starts at most 0.04 s before its first word. A short cue then
+  borrows display time from its neighbours: up to 0.3 s early, never before the
+  previous cue's last word ends, and never late for its own first word. The
+  shortest cue is 0.38 narration-s (≈ 8 frames at 1.15×). Each cue stores its
+  aligned `words`, and the SRT sidecar is regenerated.
+- **Drawing (`ui/overlay.js`):** the gradient band is gone. Each cue is one line
+  of 56 px Caption-Heavy (it shrinks only if a cue is wider than 640 px), with a
+  dark outline (0.2 × size) and a soft shadow. The active word is the last
+  aligned word that has started, tinted `#ffd97a`.
+- **Tests:** each cue is 2–3 words, at least 0.35 s long, with ordered words
+  inside it; the overlay has no band. 15/15 pass. Live frames were checked over
+  sky, grass, asphalt, hangar and dusk-lot backgrounds.
+- As before, this changes the live source only. The delivered MP4 still has
+  burned-in voice-04 captions.

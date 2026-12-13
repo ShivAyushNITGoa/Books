@@ -1,52 +1,43 @@
+function wordSpans(cue) {
+  // Forced-aligned per-word times when present (audio/words.json via
+  // prepare_audio.py); otherwise share the cue out by word length.
+  if (cue.words) return cue.words.map(w => [w.start, w.end]);
+  const words = cue.text.split(/\s+/), weights = words.map(word => Math.max(2, word.length));
+  const total = weights.reduce((a, b) => a + b, 0);
+  let cursor = cue.start;
+  return weights.map(weight => { const start = cursor; cursor += (cue.end - cue.start) * weight / total; return [start, cursor]; });
+}
+
 function captions(c, time, cues) {
   const cue = cues.find(item => time >= item.start && time < item.end);
   if (!cue) return;
-  c.font = '31px Caption';
-  const words = cue.text.split(/\s+/);
-  // Per-word spans: each cue's duration is shared out by word length
-  // (measured speech activity, not forced alignment). The span containing
-  // the current narration time is the word being spoken right now.
-  const weights = words.map(word => Math.max(2, word.length));
-  const total = weights.reduce((a, b) => a + b, 0);
-  let cursor = cue.start;
-  const spans = weights.map(weight => {
-    const start = cursor;
-    cursor += (cue.end - cue.start) * weight / total;
-    return [start, cursor];
-  });
+  const words = cue.text.split(/\s+/), spans = wordSpans(cue);
+  // Active word = the last word that has started; before the first word the
+  // cue shows with no highlight (it may appear a beat early to stay readable).
   let active = -1;
-  for (let i = 0; i < spans.length; i++) if (time >= spans[i][0] && time < spans[i][1]) active = i;
-  if (active < 0 && time >= cue.end) active = spans.length - 1;
-  const space = c.measureText(' ').width;
-  const lines = [[]];
-  let lineWidth = 0;
+  for (let i = 0; i < spans.length; i++) if (time >= spans[i][0]) active = i;
+  // 2–3 words on one line, no background band: large heavy type, dark outline
+  // and a soft shadow keep it readable over sky, grass and interiors.
+  let size = 56;
+  const fit = () => { c.font = `${size}px Caption`; const space = c.measureText(' ').width;
+    return {space, widths: words.map(word => c.measureText(word).width)}; };
+  let {space, widths} = fit();
+  const lineWidth = () => widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
+  while (lineWidth() > 640 && size > 38) { size -= 2; ({space, widths} = fit()); }
+  let x = 360 - lineWidth() / 2;
+  const baseY = 1090;
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.miterLimit = 2;
   words.forEach((word, index) => {
-    const width = c.measureText(word).width;
-    const add = lines.at(-1).length ? space + width : width;
-    if (lines.at(-1).length && lineWidth + add > 625) { lines.push([index]); lineWidth = width; }
-    else { lines.at(-1).push(index); lineWidth += add; }
-  });
-  const y = 1083 - (lines.length - 1) * 21;
-  const gradient = c.createLinearGradient(0, 950, 0, 1205);
-  gradient.addColorStop(0, '#0c293600');
-  gradient.addColorStop(0.5, '#0c2936c5');
-  gradient.addColorStop(1, '#0c293640');
-  c.fillStyle = gradient; c.fillRect(0, 950, 720, 255);
-  c.textAlign = 'left'; c.lineWidth = 4.5; c.lineJoin = 'round';
-  lines.forEach((line, row) => {
-    const widths = line.map(index => c.measureText(words[index]).width);
-    const totalWidth = widths.reduce((a, b) => a + b, 0) + space * (line.length - 1);
-    let x = 360 - totalWidth / 2;
-    const baseY = y + row * 42;
-    line.forEach((index, i) => {
-      const isActive = index === active;
-      const wy = isActive ? baseY - 2 : baseY;
-      c.strokeStyle = '#183946';
-      c.strokeText(words[index], x, wy);
-      c.fillStyle = isActive ? '#ffd97a' : '#fff6db';
-      c.fillText(words[index], x, wy);
-      x += widths[i] + space;
-    });
+    const isActive = index === active;
+    const wy = isActive ? baseY - 3 : baseY;
+    c.save();
+    c.shadowColor = '#0a1a22b0'; c.shadowBlur = 14; c.shadowOffsetY = 3;
+    c.lineWidth = size * 0.2; c.strokeStyle = '#10262f';
+    c.strokeText(word, x, wy);
+    c.restore();
+    c.fillStyle = isActive ? '#ffd97a' : '#fffaf0';
+    c.fillText(word, x, wy);
+    x += widths[index] + space;
   });
 }
 

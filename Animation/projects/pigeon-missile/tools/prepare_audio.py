@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Reproducible selected-voice assembly, measurements and pause-aware captions.
 
-Caption timing follows measured speech activity and word weights, not forced
-phonetic alignment. No words are rewritten. Re-voiced takes are fitted to the original clock
+Captions are 2–3 word cues timed from audio/words.json (forced alignment by
+tools/align_words.py); without that file they fall back to measured speech
+activity plus word weights. No words are rewritten. Re-voiced takes are fitted to the original clock
 beforehand by tools/fit_voice.py (gentle whole-take atempo, reported per take).
 """
 import array
@@ -56,6 +57,7 @@ def speech_bins(pcm):
 
 
 def caption_groups(text):
+    """Legacy long groups (up to 8 words) for takes without forced alignment."""
     words = text.split()
     result = []
     current = []
@@ -73,6 +75,77 @@ def caption_groups(text):
     return result
 
 
+# Short-cue captions: 2–3 words per cue, chosen by dynamic programming so cues
+# break at sentence ends, commas and measured pauses and never strand a
+# function word at the end of a cue.
+ARTICLES = set('a an the its his her their your my our this'.split())
+FUNCTION_WORDS = set('''of to in on at for with and but so or that was were would could had has have
+    is be as from like into than then'''.split())
+# Word pairs that read as one unit and should not be split across cues.
+KEEP_TOGETHER = {('World', 'War'), ('War', 'Two.'), ('B.', 'F.'), ('F.', 'Skinner'), ('nose', 'cone'),
+                 ('Project', 'Pigeon.'), ('parking', 'lot...'), ('steering', 'system,'),
+                 ('guidance', 'system'), ('guidance', 'systems'), ('missile', 'guidance.')}
+SENTENCE_END = re.compile(r'(?<!\b[A-Z])[.!?…]$')  # initials such as 'B.' are not sentence ends
+
+
+def short_groups(words):
+    """words: [{'text','start','end'}] for one take -> list of (first, last) index ranges."""
+    n = len(words)
+
+    def boundary_cost(i):
+        if i == n - 1:
+            return 0.0
+        text = words[i]['text']
+        pause = words[i + 1]['start'] - words[i]['end']
+        if SENTENCE_END.search(text):
+            cost = 0.0
+        elif re.search(r'[,;:]$', text):
+            cost = 0.5
+        elif pause > 0.25:
+            cost = 0.5
+        elif pause > 0.15:
+            cost = 1.0
+        else:
+            cost = 2.0
+        bare = re.sub(r"[^a-z']", '', text.lower())
+        if not re.search(r'[.,!?…;:]$', text):
+            cost += 4.0 if bare in ARTICLES else 1.5 if bare in FUNCTION_WORDS else 0.0
+        if re.fullmatch(r'[A-Z]\.', text):
+            cost += 5.0
+        if (text, words[i + 1]['text']) in KEEP_TOGETHER:
+            cost += 4.0
+        return cost
+
+    def group_cost(a, b):
+        size = b - a + 1
+        cost = {1: 20.0, 2: 0.6, 3: 0.0}[size]
+        spoken = words[b]['end'] - words[a]['start']
+        if spoken < 0.35:  # would flash; display borrowing below fixes the rest
+            cost += 10.0 * (0.35 - spoken)
+        for k in range(a, b):
+            if SENTENCE_END.search(words[k]['text']):
+                cost += 8.0
+            elif re.search(r'[,;:]$', words[k]['text']):
+                cost += 1.5
+        return cost + boundary_cost(b)
+
+    best = [0.0] + [float('inf')] * n
+    back = [0] * (n + 1)
+    for end in range(1, n + 1):
+        for size in (1, 2, 3):
+            start = end - size
+            if start < 0:
+                continue
+            value = best[start] + group_cost(start, end - 1)
+            if value < best[end]:
+                best[end], back[end] = value, start
+    groups, end = [], n
+    while end:
+        groups.append((back[end], end - 1))
+        end = back[end]
+    return groups[::-1]
+
+
 def main():
     takes = json.loads((PROJECT / 'audio/takes.json').read_text())
     body = (PROJECT / 'script.txt').read_text().split('\n\n', 1)[1]
@@ -82,21 +155,39 @@ def main():
     silence = bytes(round(0.30 * RATE) * 2)
     data = bytearray(bytes(round(0.35 * RATE) * 2))
     chapters, captions, amplitudes = [], [], []
+    words_file = PROJECT / 'audio/words.json'
+    alignment = ({t['file']: t['words'] for t in json.loads(words_file.read_text())['takes']}
+                 if words_file.exists() else {})
     for take in takes:
         path = PROJECT / 'audio' / take['file']
         pcm = run('-i', path, '-ac', 1, '-ar', RATE, '-f', 's16le', '-', binary=True)
         duration = len(pcm) / (RATE * 2)
         start = len(data) / (RATE * 2)
         rms, bins = speech_bins(pcm)
-        groups = caption_groups(take['text'])
-        weights = [len(re.sub(r'[^a-zA-Z0-9]', '', group)) + len(group.split()) * 2 for group in groups]
-        total = sum(weights)
-        consumed = 0
-        for group, weight in zip(groups, weights):
-            a = bins[min(len(bins) - 1, round(consumed / total * (len(bins) - 1)))] / 50
-            consumed += weight
-            b = (bins[min(len(bins) - 1, round(consumed / total * (len(bins) - 1)))] + 1) / 50
-            captions.append({'start': round(start + a, 6), 'end': round(start + b, 6), 'text': group})
+        aligned = alignment.get(take['file'])
+        if aligned:
+            assert [w['text'] for w in aligned] == take['text'].split(), take['file']
+            for a, b in short_groups(aligned):
+                lead = aligned[a]['start'] - 0.04
+                if a:  # never reach back into the previous word
+                    lead = max(lead, aligned[a - 1]['end'])
+                captions.append({
+                    'start': round(start + max(0.0, lead), 6),
+                    'end': round(start + aligned[b]['end'] + 0.35, 6),
+                    'text': ' '.join(w['text'] for w in aligned[a:b + 1]),
+                    'words': [{'text': w['text'], 'start': round(start + w['start'], 6),
+                               'end': round(start + w['end'], 6)} for w in aligned[a:b + 1]],
+                })
+        else:
+            groups = caption_groups(take['text'])
+            weights = [len(re.sub(r'[^a-zA-Z0-9]', '', group)) + len(group.split()) * 2 for group in groups]
+            total = sum(weights)
+            consumed = 0
+            for group, weight in zip(groups, weights):
+                a = bins[min(len(bins) - 1, round(consumed / total * (len(bins) - 1)))] / 50
+                consumed += weight
+                b = (bins[min(len(bins) - 1, round(consumed / total * (len(bins) - 1)))] + 1) / 50
+                captions.append({'start': round(start + a, 6), 'end': round(start + b, 6), 'text': group})
         chapters.append({
             'index': take['index'], 'start': round(start, 6),
             'speechStart': round(start + bins[0] / 50, 6),
@@ -109,7 +200,40 @@ def main():
         data.extend(pcm)
         data.extend(silence)
     for cue, following in zip(captions, captions[1:]):
+        # Hold each cue until the next one inside a phrase; clear it in real pauses.
+        if following['start'] - cue['end'] < 0.25:
+            cue['end'] = following['start']
         cue['end'] = min(cue['end'], following['start'])
+    # Minimum on-screen time: a cue still shorter than MIN_CUE borrows display time
+    # from its neighbours: first shown up to 0.3 s early (never before the previous
+    # cue's last word has been spoken), else held up to 0.2 s late, while the
+    # neighbours keep at least MIN_CUE themselves.
+    MIN_CUE = 0.5  # target; borrowing never makes a cue late, so a few stay ~0.4 s
+    for i, cue in enumerate(captions):
+        short = MIN_CUE - (cue['end'] - cue['start'])
+        if short <= 0:
+            continue
+        if i and abs(captions[i - 1]['end'] - cue['start']) < 1e-6:
+            previous = captions[i - 1]
+            spoken_end = previous['words'][-1]['end'] if previous.get('words') else previous['start'] + MIN_CUE
+            give = max(0.0, min(short, 0.3, previous['end'] - previous['start'] - MIN_CUE,
+                                cue['start'] - spoken_end))
+        else:
+            give = min(short, 0.3, cue['start'] - (captions[i - 1]['end'] if i else 0.0))
+        cue['start'] = round(cue['start'] - give, 6)
+        if i:
+            captions[i - 1]['end'] = min(captions[i - 1]['end'], cue['start'])
+        short -= give
+        if short > 0 and i + 1 < len(captions):
+            nxt = captions[i + 1]
+            if abs(nxt['start'] - cue['end']) < 1e-6:
+                first_word = nxt['words'][0]['start'] if nxt.get('words') else nxt['end']
+                take = max(0.0, min(short, 0.2, nxt['end'] - nxt['start'] - MIN_CUE,
+                                    first_word - nxt['start']))
+                nxt['start'] = round(nxt['start'] + take, 6)
+            else:
+                take = min(short, 0.2, nxt['start'] - cue['end'])
+            cue['end'] = round(cue['end'] + take, 6)
     frames = math.ceil((len(data) / (RATE * 2) + 0.7) * FPS)
     duration = frames / FPS
     data.extend(bytes(round(duration * RATE) * 2 - len(data)))
@@ -123,7 +247,8 @@ def main():
         'voice': 'User-selected male narration voice-28 (replaces voice-04; each take fitted to the voice-04 narration clock by tools/fit_voice.py); delivered at 1.15x original pace',
         'fps': FPS, 'duration': duration, 'frames': frames,
         'chapters': chapters, 'captions': captions,
-        'captionTiming': 'Measured speech activity plus word weights; not forced aligned',
+        'captionTiming': ('2–3 word cues with per-word times from PocketSphinx forced alignment (audio/words.json)'
+                          if alignment else 'Measured speech activity plus word weights; not forced aligned'),
         'voiceoverSha256': hashlib.sha256(voice.read_bytes()).hexdigest(),
     }
     (PROJECT / 'narration.json').write_text(json.dumps(metadata, indent=2) + '\n')
