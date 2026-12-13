@@ -107,6 +107,59 @@ runs over all 2601 frames and blocks any render on issues.
   ridges, supply-post meter face (42.70 L) + red status LED,
   **air chevrons** racing down the sensing passage during the draw.
 
+## Pass 3 — narrated scene beats ("add more details and more scenes across
+video according to narration")
+
+**Request:** more detail + more scenes synced to the narration, whole video.
+No VO, beat, caption or no-cuts changes; still no render until explicit
+approval.
+
+**2D word pops** (`story/shots.js` `POPS`, drawn by `ui/overlay.js::pops`,
+scale-in + fade, y 330, above the caption band):
+`NOPE!` 7.27–8.30 (#ff6a5e) · `CLICK!` 24.49–25.30 · `CLICK!` 64.19–65.20
+(#ffd97a) · `NO ELECTRONICS` 66.90–68.60 (#8fd0ff) · `THE OPENING!`
+86.00–86.70. All five timed from `vo.words.json`.
+
+**Station scenes** (`world/station.js::update(state)`):
+- Signal rings — 3 cyan tori travel car → pumps while the narration asks
+  "does your car send a signal?" (3.15–4.98), scale/opacity fade with phase.
+- **NOPE stamp** — a 1.55 m red X slams onto the car's rear-south panel
+  (7.27–7.9, scale-pop in, fade on exit) exactly as the word pops.
+- Pump displays flip READY → **STOPPED** (`stoppedTex`) once `state.stopped`
+  (t ≥ 65.54); pump 2 was re-facing south so the closing camera reads it.
+
+**Exhibit scenes** (`world/exhibit.js::update(state)`):
+- **Outlet pulse** ring blooms off the tip over `T.outlet` +1.1 s.
+- **Passage sweep** — one bright traveller runs `senseCurve` on
+  "sensing passage" (21.5–22.7) and again as the pressure wave
+  (54.12–54.70).
+- **Venturi speed lines** ×6 (stretch near the throat) + **squeeze rings**
+  ×2 pinching inward, 26.98–37.7.
+- **Diaphragm hold** — pressed 0.05 m from the air-draw (ramp 1.5 s) until
+  the narrated big push at 54.12 (was: no motion until press).
+- Halo first-click flare (`T.firstClick`) + cover douse/flicker after
+  `T.coverWord`; plinth **uplight discs** ×5 along the base.
+
+**Camera scenes** (`direction/choreography.js`):
+- New **riser crane-up** key t47.9 eye(7.9, 9.3, 10.6) aim(7.15, 5.5, 6.05)
+  — looks down into the tank while "fuel rises in the filler neck".
+- The whip-pan was **delayed +0.55 s** (keys 7.95/8.2/8.45/8.85): the
+  gaussian σ0.9 pre-roll was leaving the filler before NOPE! popped, so the
+  world X never read. Flap-beat aims re-centred on the true filler
+  (world −1.0, 1.0, −5.06 — the car is unrotated; earlier z-sign "fix"
+  briefly hid the assembly on the north face and was reverted).
+
+**Gates:** `node --test` production **10/10** (maxAngle 1.44°, maxStep 1.48,
+no solid/crop/bearing regressions). Browser **PASS** — 389 meshes, cutaways 2,
+mechanism parts intact, 0 issues, 0 page errors. QA re-shoot 28 frames:
+worst black 0.619 @ t8.6 (fast transfer, accepted), caption band lit every
+frame (min 0.094), pops verified at 7.4 / 24.6 / 64.4 / 67.3 / 86.3
+(0.08–0.28 bright-band), STOPPED plate red visible t79.5+, filler cluster
+(flap/cap/nozzle) confirmed in frame at the sensor beat.
+
+**Debug hooks kept:** `window.__scene` / `window.__camera` in `film.js`
+(projection probes; harmless in preview).
+
 ## Pending
 
 - User approval of preview + QA sheet.

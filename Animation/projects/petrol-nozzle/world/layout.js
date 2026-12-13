@@ -20,7 +20,7 @@ export const ZONES = {
 export const POINTS = {
   pump: [-5.0, 1.5, -6.5],
   car: [0.5, 1.1, -6.0],
-  filler: [-1.5, 1.0, -5.0],
+  filler: [-1.0, 1.0, -5.06],
   nozzleSide: [15.5, 6.2, 6.0],
   outlet: [7.15, 5.7, 6.0],
   hole: [7.58, 5.35, 6.28],

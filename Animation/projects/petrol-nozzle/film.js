@@ -125,6 +125,8 @@ async function init() {
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     world = buildWorld(scene, renderer);
     window.setT = render;
+    window.__scene = scene;
+    window.__camera = camera;
     window.setCaptions = enabled => { cc = enabled; render(time); };
     window.auditCamera = auditCamera;
     window.worldStats = world.stats;

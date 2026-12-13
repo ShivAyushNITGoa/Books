@@ -63,3 +63,16 @@ export function beatAt(t) {
   for (const beat of BEATS) if (t >= beat.start && t < beat.end) return beat;
   return BEATS[BEATS.length - 1];
 }
+
+/**
+ * Hero word pops — the exclamation the narration actually speaks, thrown big
+ * for a beat (donor style: NOPE / CLICK!). Timed from vo.words.json.
+ * [start, end, text, colour]
+ */
+export const POPS = [
+  [7.27, 8.30, 'NOPE!', '#ff6a5e'],
+  [24.49, 25.30, 'CLICK!', '#ffd97a'],
+  [64.19, 65.20, 'CLICK!', '#ffd97a'],
+  [66.90, 68.60, 'NO ELECTRONICS', '#8fd0ff'],
+  [86.00, 86.70, 'THE OPENING!', '#ffd97a'],
+];

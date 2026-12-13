@@ -194,6 +194,15 @@ function buildNozzle(items) {
   g.add(halo);
   items.halo = halo;
 
+  // outlet pulse: a ring blooms off the tip when the narration says 'main opening'
+  const outletPulse = new T.Mesh(new T.TorusGeometry(0.58, 0.035, 8, 30), fresh({
+    color: 0x4fd8ff, emissive: 0x4fd8ff, emissiveIntensity: 2.4, transparent: true, opacity: 0,
+  }));
+  outletPulse.rotation.y = Math.PI / 2;
+  outletPulse.position.x = -0.06;
+  g.add(outletPulse);
+  items.outletPulse = outletPulse;
+
   // Venturi constriction mid-spout (flow runs butt → tip, i.e. +x → −x)
   const throatCone = cyl(0.17, 0.40, 0.6, steel, 20);
   throatCone.rotation.z = -Math.PI / 2; throatCone.position.x = 6.3;
@@ -204,6 +213,25 @@ function buildNozzle(items) {
   ventRing.rotation.y = Math.PI / 2; ventRing.position.x = 6.6;
   g.add(ventRing);
   items.ventRing = ventRing;
+  // low-pressure squeeze rings pinch inward while the region is narrated
+  items.squeeze = [];
+  for (const sx of [6.42, 6.78]) {
+    const ring = new T.Mesh(new T.TorusGeometry(0.43, 0.028, 8, 26), emissive(0x3f7dff, 1.7));
+    ring.rotation.y = Math.PI / 2;
+    ring.position.x = sx;
+    ring.visible = false;
+    g.add(ring);
+    items.squeeze.push(ring);
+  }
+  // speed lines: streaks that stretch as they whip through the throat
+  items.speed = [];
+  const speedM = emissive(0x7ff0ff, 1.8);
+  for (let i = 0; i < 6; i++) {
+    const sl = box(0.8, 0.045, 0.045, speedM);
+    sl.visible = false;
+    g.add(sl);
+    items.speed.push(sl);
+  }
 
   // sensing passage: glass tube from the hole back to the handle chamber
   const sensePts = [
@@ -233,6 +261,12 @@ function buildNozzle(items) {
     g.add(chev);
     items.airChevrons.push(chev);
   }
+  // one bright traveller: sweeps the passage on 'sensing passage', races it
+  // again as the pressure wave at t=54.12
+  const sweep = ball(0.09, emissive(0xeaffff, 2.8));
+  sweep.visible = false;
+  g.add(sweep);
+  items.sweep = sweep;
 
   // fuel flow segments inside the bore
   const flowM = emissive(0x59e6ff, 2.0);
@@ -467,6 +501,13 @@ function buildPlinth(scene, items) {
   diamond.rotation.z = Math.PI / 4;
   diamond.position.set(24.6, 0.5, 10.03);
   g.add(diamond);
+  // recessed uplights along the plinth base
+  for (const ux of [6.5, 11.5, 16.5, 21.5, 26.0]) {
+    const up = cyl(0.08, 0.08, 0.04, emissive(0xffe6c0, 1.9), 10);
+    up.rotation.x = Math.PI / 2;
+    up.position.set(ux, 0.16, 10.05);
+    g.add(up);
+  }
   // plaque (grouped so rivets share its tilt)
   const plaqueG = new T.Group();
   const plaque = sign(2.4, 1.1, function plaqueArt(g2, W, H) {
@@ -623,13 +664,63 @@ export function buildExhibit(scene) {
         chev.quaternion.setFromUnitVectors(CHEV_UP, items.senseCurve.getTangentAt(u));
       }
     }
-    // hero halo on the sensing hole: pulses, flares on the click
+    // hero halo on the sensing hole: pulses, flares on both clicks, dies when covered
     if (items.halo) {
-      items.halo.material.opacity = 0.3 + 0.18 * Math.sin(t * 3.1)
-        + (state.clicked && t < TIMES.click + 0.35 ? 0.55 : 0);
+      let ho = 0.3 + 0.18 * Math.sin(t * 3.1);
+      if (state.clicked && t < TIMES.click + 0.35) ho += 0.55;
+      const fdt = t - TIMES.firstClick;
+      if (fdt >= 0 && fdt < 0.3) ho += 0.6 * (1 - fdt / 0.3);
+      if (state.covered) {
+        const cdt = t - TIMES.coverWord;
+        if (cdt < 0.45) ho *= Math.max(0, 1 - cdt / 0.45) * (0.4 + 0.6 * Math.abs(Math.sin(cdt * 26)));
+        else ho = 0.06 + 0.03 * Math.sin(t * 7);
+      }
+      items.halo.material.opacity = ho;
     }
     if (items.ventRing) {
       items.ventRing.material.emissiveIntensity = 0.7 + 0.5 * Math.sin(t * 4.2);
+    }
+    // outlet pulse bloom on 'main opening at the tip'
+    if (items.outletPulse) {
+      const ou = (t - TIMES.outlet) / 1.1;
+      if (ou >= 0 && ou < 1) {
+        items.outletPulse.visible = true;
+        items.outletPulse.material.opacity = 0.85 * (1 - ou);
+        const s = 1 + ou * 0.8;
+        items.outletPulse.scale.set(1, s, s);
+      } else items.outletPulse.visible = false;
+    }
+    // passage sweep / pressure-wave traveller
+    if (items.sweep && items.senseCurve) {
+      let u = -1;
+      if (t >= 21.5 && t <= 22.7) u = (t - 21.5) / 1.2;
+      else if (t >= TIMES.press && t < TIMES.press + 0.58) u = (t - TIMES.press) / 0.58;
+      if (u < 0) items.sweep.visible = false;
+      else {
+        items.sweep.visible = true;
+        items.sweep.position.copy(items.senseCurve.getPointAt(Math.min(1, u)));
+      }
+    }
+    // venturi speed lines + low-pressure squeeze rings
+    const inVent = t > TIMES.venturi - 1.2 && t < TIMES.drawAir + 1.0;
+    if (items.speed) {
+      for (let i = 0; i < items.speed.length; i++) {
+        const sl = items.speed[i];
+        if (!inVent || !state.flow) { sl.visible = false; continue; }
+        sl.visible = true;
+        const u = (t * 1.7 + i / items.speed.length) % 1;
+        const x = 14.5 - u * 14.5;
+        sl.position.set(x, 0.1 * Math.sin(u * 12 + i), 0.1 * Math.cos(u * 9 + i));
+        sl.scale.x = 1 + 1.4 * Math.exp(-(((x - 6.6) / 1.5) ** 2));
+      }
+    }
+    if (items.squeeze) {
+      const pinching = t > TIMES.venturi - 1.0 && t < TIMES.drawAir + 0.8;
+      const s = 1 - 0.3 * (0.5 + 0.5 * Math.sin(t * 6.2));
+      for (const ring of items.squeeze) {
+        ring.visible = pinching;
+        if (pinching) ring.scale.set(1, s, s);
+      }
     }
     // fuel rises in the tank until it covers the tiny opening, then holds
     if (items.fuel) {
@@ -649,9 +740,14 @@ export function buildExhibit(scene) {
       items.ripple.scale.set(pr, pr, 1);
       items.ripple.material.emissiveIntensity = 1.2 + 0.7 * Math.sin(t * 8.5);
     }
-    // diaphragm: pressure wave pushes it once the sensing system changes
+    // diaphragm: the drawn air HOLDS it pressed from the draw until the
+    // pressure wave, then the narrated big push arrives
     if (items.diaphragm) {
       let push = 0;
+      const holdStart = TIMES.drawAir - 0.6;
+      if (t >= holdStart && !state.pressure) {
+        push = 0.05 * Math.min(1, (t - holdStart) / 1.5);
+      }
       if (state.pressure) {
         const dt = t - TIMES.press;
         push = 0.09 * (1 - Math.exp(-dt * 6)) * (1 + 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 1.6));

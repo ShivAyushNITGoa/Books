@@ -6,9 +6,33 @@
  */
 import * as T from '../../../engine/vendor/three.module.js';
 import {POINTS} from '../world/layout.js';
+import {POPS} from '../story/shots.js';
 
 const GOLD = '#ffd97a';
 const INK = '#fff8e7';
+
+/** Big narrated word pops, upper-centre, scale-in + fade-out. */
+function pops(c, time) {
+  for (const [t0, t1, text, color] of POPS) {
+    if (time < t0 || time >= t1) continue;
+    const u = (time - t0) / (t1 - t0);
+    const pop = u < 0.18 ? 0.6 + (u / 0.18) * 0.55 : 1.15 - ((u - 0.18) / 0.82) * 0.15;
+    const alpha = u < 0.12 ? u / 0.12 : u > 0.75 ? (1 - u) / 0.25 : 1;
+    c.save();
+    c.globalAlpha = Math.max(0, Math.min(1, alpha));
+    c.translate(360, 330);
+    c.rotate(-0.05);
+    c.scale(pop, pop);
+    c.font = '92px Caption';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.shadowColor = 'rgba(0,0,0,0.85)'; c.shadowBlur = 14; c.shadowOffsetY = 5;
+    c.lineWidth = 12; c.lineJoin = 'round'; c.strokeStyle = '#0c1520';
+    c.strokeText(text, 0, 0);
+    c.fillStyle = color;
+    c.fillText(text, 0, 0);
+    c.restore();
+  }
+}
 
 function captions(c, time, cues) {
   const cue = cues.find(item => time >= item.start && time < item.end);
@@ -99,6 +123,9 @@ export function drawOverlay(c, width, state, camera, narration, cc) {
     c.fillStyle = '#9fc6e8'; c.font = '13px Caption';
     c.fillText('MECHANICAL SHUTOFF · NO ELECTRONICS INVOLVED', 39, 1214);
   }
+
+  // hero word pops on the narrated exclamations
+  pops(c, state.t);
 
   // leader labels on the narrated hero details
   if (state.holeLeader) {

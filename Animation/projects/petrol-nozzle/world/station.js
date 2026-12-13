@@ -52,6 +52,18 @@ function priceBoardTex() {
   });
 }
 
+/** Pump display after the shutoff. */
+function stoppedTex() {
+  return canvasTex('pump-stopped', 256, 128, (g, W, H) => {
+    g.fillStyle = '#16060a'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#7a1f26'; g.lineWidth = 6; g.strokeRect(6, 6, W - 12, H - 12);
+    g.fillStyle = '#ff5c5c'; g.font = 'bold 44px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('STOPPED', W / 2, H * 0.4);
+    g.fillStyle = '#8fd0ff'; g.font = '24px monospace';
+    g.fillText('0.00  L', W / 2, H * 0.75);
+  });
+}
+
 /** Pump face instruction sticker: lift → squeeze → fuel. */
 function pumpDecalTex() {
   return canvasTex('pump-decal', 96, 196, (g, W, H) => {
@@ -212,8 +224,10 @@ function buildCar() {
   const exh = cyl(0.05, 0.05, 0.2, mat(0x8f959e, 0.35, 0.85), 12);
   exh.rotation.z = Math.PI / 2; exh.position.set(-2.4, 0.34, -0.55); car.add(exh);
 
-  // rear-left filler: open flap, dark recess, inserted nozzle, cap on a tether
-  car.add(at(box(0.34, 0.3, 0.05, paintDark), -1.5, 1.0, 0.95));
+  // rear-left filler: open flap, dark recess, inserted nozzle, cap on a tether.
+  // Car sits unrotated at (0.5,0,−6): local +z is world south, so the z signs
+  // below are POSITIVE (world z ≈ −5.0, proud of the south face).
+  car.add(at(box(0.34, 0.3, 0.05, paintDark), -1.5, 1.0, 0.97));
   const flap = box(0.3, 0.26, 0.03, paint, -1.5, 1.0, 1.06); flap.rotation.x = -1.9; car.add(flap);
   const recess = cyl(0.14, 0.14, 0.1, mat(0x0d0e11, 0.95), 16);
   recess.rotation.x = Math.PI / 2; recess.position.set(-1.5, 1.0, 0.92); car.add(recess);
@@ -237,6 +251,15 @@ function buildPump(index) {
   pump.add(at(box(1.0, 0.5, 0.06, dark), 0, 1.45, 0.35));
   const screen = new T.Mesh(new T.PlaneGeometry(0.86, 0.42), fresh({map: pumpScreenTex(), emissive: 0xffffff, emissiveMap: pumpScreenTex(), emissiveIntensity: 1.1, toneMapped: false}));
   screen.position.set(0, 1.45, 0.39); pump.add(screen);
+  // 'STOPPED' plate drops over the display once the shutoff fires (t ≥ 65.54)
+  const stopped = new T.Mesh(new T.PlaneGeometry(0.86, 0.42), fresh({
+    map: stoppedTex(), emissive: 0xffffff, emissiveMap: stoppedTex(),
+    emissiveIntensity: 1.1, toneMapped: false,
+  }));
+  stopped.position.set(0, 1.45, 0.395);
+  stopped.visible = false;
+  pump.add(stopped);
+  pump.userData.stopped = stopped;
   pump.add(at(box(0.92, 0.07, 0.03, emissive(0x4fa8ff, 1.1)), 0, 1.98, 0.3));
   // instruction decal down the face
   const decal = new T.Mesh(new T.PlaneGeometry(0.3, 0.62), fresh({
@@ -339,10 +362,35 @@ export function buildStation(scene) {
 
   // pumps
   const pump1 = buildPump(1); pump1.position.set(-9, 0, -6.5); group.add(pump1);
-  const pump2 = buildPump(2); pump2.position.set(-5, 0, -6.5); pump2.rotation.y = Math.PI; group.add(pump2);
+  // both pumps face south so the READY → STOPPED display reads on the return
+  const pump2 = buildPump(2); pump2.position.set(-5, 0, -6.5); group.add(pump2);
+  const stoppedPlates = [pump1.userData.stopped, pump2.userData.stopped];
+
+  // 'does your car send a signal?' — radio rings travel car → pump, then die
+  const signalRings = [];
+  for (let i = 0; i < 3; i++) {
+    const ring = new T.Mesh(new T.TorusGeometry(0.5, 0.05, 8, 30), fresh({
+      color: 0x4fd8ff, emissive: 0x4fd8ff, emissiveIntensity: 2.4,
+      transparent: true, opacity: 0,
+    }));
+    ring.position.set(0.5, 1.7, -6.2);
+    ring.visible = false;
+    group.add(ring);
+    signalRings.push(ring);
+  }
+
+  // 'Nope!' — red X stamps over the filler as the camera arrives
+  const nopeX = new T.Group();
+  const xM = fresh({color: 0xff4433, emissive: 0xff2a20, emissiveIntensity: 2.6, transparent: true, opacity: 1});
+  const xa = box(1.55, 0.2, 0.02, xM); xa.rotation.z = 0.78;
+  const xb = box(1.55, 0.2, 0.02, xM); xb.rotation.z = -0.78;
+  nopeX.add(xa, xb);
+  nopeX.position.set(1.4, 1.15, -4.7);
+  nopeX.visible = false;
+  group.add(nopeX);
   // warm pool at the car's filler — the closing beats live here
   const pumpGlow = new T.PointLight(0xffe2b8, 45, 14, 1.7);
-  pumpGlow.position.set(-1.6, 2.4, -5.2);
+  pumpGlow.position.set(-1.3, 2.4, -5.15);
   group.add(pumpGlow);
 
   // car
@@ -399,6 +447,31 @@ export function buildStation(scene) {
   return {
     group,
     stats: {pumps: 2, canopy: true, car: true, litWindows: true},
-    update() {},
+    update(state) {
+      const t = state.t;
+      // signal rings only during the question, travelling west toward the pumps
+      const asking = t >= 3.15 && t < 4.98;
+      const u = asking ? (t - 3.15) / 1.83 : 0;
+      signalRings.forEach((ring, i) => {
+        if (!asking) { ring.visible = false; return; }
+        const phase = (u * 1.6 + i / 3) % 1;
+        ring.visible = phase < 0.97;
+        const s = 0.4 + phase * 2.4;
+        ring.scale.set(s, s, 1);
+        ring.position.x = 0.5 - phase * 4.6;
+        ring.material.opacity = (1 - phase) * 0.8;
+      });
+      // NOPE stamp: slams on while the camera still holds the filler, fades
+      // as the gaussian pre-roll starts the eastward whip (~7.7)
+      if (t >= 7.27 && t < 7.9) {
+        nopeX.visible = true;
+        const inU = Math.min(1, (t - 7.27) / 0.12);
+        const s = 0.4 + 0.6 * inU + 0.15 * Math.sin(inU * Math.PI);
+        nopeX.scale.set(s, s, 1);
+        xM.opacity = t > 7.7 ? (7.9 - t) / 0.2 : 1;
+      } else nopeX.visible = false;
+      // pump displays flip to STOPPED once the valve has snapped
+      for (const plate of stoppedPlates) if (plate) plate.visible = state.stopped;
+    },
   };
 }
