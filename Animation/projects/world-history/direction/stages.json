@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1, "slug": "big-bang-earth", "title": "The Big Bang & Formation of Earth",
+    "mode": "3D", "badge": "3D Universe", "visual": "bigbang", "mood": "cosmic-gold",
+    "shots": [
+      { "name": "Singularity Flash", "at": 0.0, "cam": [0, 1.2, 10.5], "look": [0, 0, 0] },
+      { "name": "Accretion Disk Close-Up", "at": 0.35, "cam": [2.8, 0.7, 5.6], "look": [0, 0, 0] },
+      { "name": "Proto-Earth Pullback", "at": 0.70, "cam": [-2.2, 2.8, 11.4], "look": [0, 0, 0] }
+    ]
+  },
+  {
+    "id": 2, "slug": "prehistoric-life", "title": "Microbes, Cambrian Explosion & Dinosaurs",
+    "mode": "2D", "badge": "2D Prehistoric", "visual": "prehistoric", "mood": "deep-teal",
+    "shots": [
+      { "name": "Cambrian Ocean", "at": 0.0 },
+      { "name": "Cretaceous Horizon", "at": 0.40 },
+      { "name": "Chicxulub Impact", "at": 0.72 }
+    ]
+  },
+  {
+    "id": 3, "slug": "homo-sapiens", "title": "Homo Sapiens & Global Peopling",
+    "mode": "MAP", "badge": "Live 50m Map", "mapT": 0.03, "mood": "firelight-amber"
+  },
+  {
+    "id": 4, "slug": "agriculture", "title": "End of the Ice Age & Origins of Agriculture",
+    "mode": "2D", "badge": "2D River Valley", "visual": "agriculture", "mood": "golden-harvest",
+    "shots": [
+      { "name": "River Valley Dawn", "at": 0.0 },
+      { "name": "Ziggurat & Hearth Smoke", "at": 0.45 },
+      { "name": "Golden Wheat Harvest", "at": 0.75 }
+    ]
+  },
+  { "id": 5, "slug": "bronze-age", "title": "Writing, Bronze Age & Collapse", "mode": "MAP", "badge": "Live 50m Map", "mapT": 0.14, "mood": "bronze-ochre" },
+  { "id": 6, "slug": "axial-age", "title": "Iron Age, Axial Age & Persian Empire", "mode": "MAP", "badge": "Live 50m Map", "mapT": 0.34, "mood": "royal-gold" },
+  { "id": 7, "slug": "classical-empires", "title": "Classical Empires", "mode": "MAP", "badge": "Live 50m Map", "mapT": 0.46, "mood": "imperial-crimson" },
+  { "id": 8, "slug": "golden-ages", "title": "Afro-Eurasian Golden Ages", "mode": "MAP", "badge": "Live 50m Map", "mapT": 0.62, "mood": "silk-turquoise" },
+  { "id": 9, "slug": "mongol-empire", "title": "Mongol Empire, Pax Mongolica & Black Death", "mode": "MAP", "badge": "Live 50m Map", "mapT": 0.72, "mood": "steppe-amber" },
+  {
+    "id": 10, "slug": "columbian-exchange", "title": "1492 & The Columbian Exchange",
+    "mode": "3D", "badge": "3D Ocean Globe", "visual": "columbian", "mood": "atlantic-blue",
+    "shots": [
+      { "name": "Hemispheric Wide", "at": 0.0, "cam": [0, 1.4, 9.2], "look": [0, 0, 0] },
+      { "name": "Atlantic Crossing Close-Up", "at": 0.35, "cam": [3.2, 0.9, 5.8], "look": [0, 0, 0] },
+      { "name": "Global Trade Orbit", "at": 0.70, "cam": [-2.8, 2.4, 10.6], "look": [0, 0, 0] }
+    ]
+  },
+  { "id": 11, "slug": "gunpowder-empires", "title": "Gunpowder Empires of Eurasia", "mode": "MAP", "badge": "Live 50m Map", "mapT": 0.80, "mood": "saffron-gold" },
+  {
+    "id": 12, "slug": "scientific-revolution", "title": "Scientific Revolution & Enlightenment",
+    "mode": "3D", "badge": "3D Solar Orrery", "visual": "orrery", "mood": "brass-starlight",
+    "shots": [
+      { "name": "Heliocentric Establishing", "at": 0.0, "cam": [0, 3.8, 10.0], "look": [0, 0, 0] },
+      { "name": "Planetary Rings Close-Up", "at": 0.35, "cam": [3.5, 1.4, 6.2], "look": [0, 0, 0] },
+      { "name": "Orbital Zenith Pullback", "at": 0.70, "cam": [-3.0, 5.2, 11.5], "look": [0, 0, 0] }
+    ]
+  },
+  {
+    "id": 13, "slug": "industrial-revolution", "title": "Industrial Revolution & Global Resistance",
+    "mode": "2D", "badge": "2D Industrial", "visual": "industrial", "mood": "iron-ember",
+    "shots": [
+      { "name": "Clockwork & Chimneys", "at": 0.0 },
+      { "name": "Viaduct Steam Express", "at": 0.45 },
+      { "name": "Global Steam Horizon", "at": 0.75 }
+    ]
+  },
+  { "id": 14, "slug": "world-wars", "title": "World Wars & The Atomic Age (1914–1945)", "mode": "MAP", "badge": "Live 50m Map", "mapT": 0.90, "mood": "iron-slate" },
+  {
+    "id": 15, "slug": "apollo-1969", "title": "Decolonization, Cold War & Moon Landing",
+    "mode": "3D", "badge": "3D Apollo 1969", "visual": "apollo", "mood": "lunar-silver",
+    "shots": [
+      { "name": "Earth-Moon Corridor", "at": 0.0, "cam": [0, 1.5, 9.5], "look": [0, 0, 0] },
+      { "name": "Translunar Arc Close-Up", "at": 0.35, "cam": [1.8, 1.2, 6.4], "look": [0.8, 0.6, 0] },
+      { "name": "Lunar Beacon Pullback", "at": 0.70, "cam": [-1.6, 2.6, 10.8], "look": [0, 0, 0] }
+    ]
+  },
+  {
+    "id": 16, "slug": "globalization-web", "title": "Globalization & The World Wide Web",
+    "mode": "3D", "badge": "3D Connected Earth", "visual": "connected", "mood": "fiber-cyan",
+    "shots": [
+      { "name": "Night Lights Wide", "at": 0.0, "cam": [0, 1.2, 9.0], "look": [0, 0, 0] },
+      { "name": "Orbital Fiber Close-Up", "at": 0.35, "cam": [2.6, 0.8, 5.8], "look": [0, 0, 0] },
+      { "name": "Connected Planet Pullback", "at": 0.70, "cam": [-2.4, 2.2, 10.4], "look": [0, 0, 0] }
+    ]
+  },
+  {
+    "id": 17, "slug": "clean-energy", "title": "21st-Century Climate & Clean Energy",
+    "mode": "2D", "badge": "2D Clean Energy", "visual": "cleanenergy", "mood": "emerald-sky",
+    "shots": [
+      { "name": "Wind & Solar Horizon", "at": 0.0 },
+      { "name": "Grid Storage Pulse", "at": 0.50 }
+    ]
+  },
+  {
+    "id": 18, "slug": "ai-artemis", "title": "AI, Deep Space & Artemis (Mid-2020s)",
+    "mode": "3D", "badge": "3D AI & Artemis", "visual": "ai_space", "mood": "neural-cobalt",
+    "shots": [
+      { "name": "Neural Lattice Wide", "at": 0.0, "cam": [0, 1.4, 9.2], "look": [0, 0, 0] },
+      { "name": "Synaptic Core Close-Up", "at": 0.35, "cam": [2.4, 0.6, 5.4], "look": [0, 0, 0] },
+      { "name": "Deep Space Pullback", "at": 0.70, "cam": [-2.0, 2.5, 10.8], "look": [0, 0, 0] }
+    ]
+  },
+  { "id": 19, "slug": "mosaic-2026", "title": "Mosaic of Civilizations (December 2026)", "mode": "MAP", "badge": "Live 50m Map", "mapT": 1.0, "mood": "global-gold" },
+  {
+    "id": 20, "slug": "pale-blue-dot", "title": "The Next Chapter Belongs to Us",
+    "mode": "3D", "badge": "3D Pale Blue Dot", "visual": "finale", "mood": "pale-blue",
+    "shots": [
+      { "name": "Blue Marble Close", "at": 0.0, "cam": [0, 0.8, 6.8], "look": [0, 0, 0] },
+      { "name": "Orbital Horizon", "at": 0.45, "cam": [1.8, 1.5, 9.6], "look": [0, 0, 0] },
+      { "name": "Pale Blue Dot Pullback", "at": 0.75, "cam": [0, 2.2, 13.5], "look": [0, 0, 0] }
+    ]
+  }
+]

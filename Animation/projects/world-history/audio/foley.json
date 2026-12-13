@@ -1,0 +1,27 @@
+{
+  "title": "World History Documentary — Procedural Foley & SFX Cue Sheet",
+  "seed": 2026,
+  "music": false,
+  "scenes": [
+    { "scene": 1, "cues": [{ "at": 0.14, "kind": "bigbang_boom", "gain": 0.35 }, { "at": 0.34, "kind": "whoosh", "gain": 0.22 }, { "at": 0.59, "kind": "supernova_burst", "gain": 0.32 }] },
+    { "scene": 2, "cues": [{ "at": 0.05, "kind": "ocean_bubbles", "gain": 0.18 }, { "at": 0.78, "kind": "asteroid_impact", "gain": 0.38 }] },
+    { "scene": 3, "cues": [{ "at": 0.04, "kind": "whoosh", "gain": 0.16 }, { "at": 0.30, "kind": "ambient_chime", "gain": 0.12 }] },
+    { "scene": 4, "cues": [{ "at": 0.06, "kind": "wind_swell", "gain": 0.16 }, { "at": 0.55, "kind": "ambient_chime", "gain": 0.12 }] },
+    { "scene": 5, "cues": [{ "at": 0.04, "kind": "whoosh", "gain": 0.16 }, { "at": 0.45, "kind": "bronze_chime", "gain": 0.18 }] },
+    { "scene": 6, "cues": [{ "at": 0.04, "kind": "whoosh", "gain": 0.16 }, { "at": 0.35, "kind": "bronze_chime", "gain": 0.16 }] },
+    { "scene": 7, "cues": [{ "at": 0.04, "kind": "whoosh", "gain": 0.18 }, { "at": 0.50, "kind": "bronze_chime", "gain": 0.14 }] },
+    { "scene": 8, "cues": [{ "at": 0.04, "kind": "whoosh", "gain": 0.16 }, { "at": 0.42, "kind": "ambient_chime", "gain": 0.15 }] },
+    { "scene": 9, "cues": [{ "at": 0.04, "kind": "wind_swell", "gain": 0.22 }, { "at": 0.40, "kind": "bigbang_boom", "gain": 0.18 }] },
+    { "scene": 10, "cues": [{ "at": 0.04, "kind": "ocean_bubbles", "gain": 0.18 }, { "at": 0.45, "kind": "whoosh", "gain": 0.20 }] },
+    { "scene": 11, "cues": [{ "at": 0.04, "kind": "whoosh", "gain": 0.18 }, { "at": 0.35, "kind": "bronze_chime", "gain": 0.16 }] },
+    { "scene": 12, "cues": [{ "at": 0.04, "kind": "clockwork_tick", "gain": 0.18 }, { "at": 0.45, "kind": "ambient_chime", "gain": 0.16 }] },
+    { "scene": 13, "cues": [{ "at": 0.05, "kind": "steam_chug", "gain": 0.22 }, { "at": 0.55, "kind": "steam_chug", "gain": 0.20 }] },
+    { "scene": 14, "cues": [{ "at": 0.04, "kind": "radar_ping", "gain": 0.18 }, { "at": 0.55, "kind": "bigbang_boom", "gain": 0.24 }] },
+    { "scene": 15, "cues": [{ "at": 0.06, "kind": "rocket_roar", "gain": 0.24 }, { "at": 0.60, "kind": "radar_ping", "gain": 0.16 }] },
+    { "scene": 16, "cues": [{ "at": 0.05, "kind": "fiber_pulse", "gain": 0.18 }, { "at": 0.50, "kind": "fiber_pulse", "gain": 0.16 }] },
+    { "scene": 17, "cues": [{ "at": 0.05, "kind": "wind_swell", "gain": 0.18 }, { "at": 0.50, "kind": "ambient_chime", "gain": 0.14 }] },
+    { "scene": 18, "cues": [{ "at": 0.05, "kind": "fiber_pulse", "gain": 0.18 }, { "at": 0.45, "kind": "neural_chime", "gain": 0.18 }] },
+    { "scene": 19, "cues": [{ "at": 0.04, "kind": "whoosh", "gain": 0.18 }, { "at": 0.50, "kind": "ambient_chime", "gain": 0.16 }] },
+    { "scene": 20, "cues": [{ "at": 0.05, "kind": "neural_chime", "gain": 0.18 }, { "at": 0.65, "kind": "ambient_chime", "gain": 0.20 }] }
+  ]
+}
