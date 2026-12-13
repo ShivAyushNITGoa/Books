@@ -135,7 +135,16 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
     }
   } else if (partId === 4) {
     // Big Bang: Planck Spark -> Metric Expansion -> Animated Quarks to H & He diagram
-    if (prog < 0.35) pill(W * 0.5, H * 0.22, '✨ 13.8 Ga · PLANCK SINGULARITY (NO "WHERE" YET)', '#fde047');
+    if (prog < 0.35) {
+      pill(W * 0.5, H * 0.22, '✨ 13.8 Ga · PLANCK SINGULARITY (NO "WHERE" YET)', '#fde047');
+      // Pulsing Planck pinpoint rays
+      const cx = W * 0.5, cy = H * 0.5, ray = 28 + Math.sin(t * 10) * 14;
+      ctx.strokeStyle = 'rgba(254,240,138,0.65)'; ctx.lineWidth = 2;
+      for (let i = 0; i < 8; i++) {
+        const a = t * 0.6 + i * (Math.PI / 4);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * ray, cy + Math.sin(a) * ray); ctx.stroke();
+      }
+    }
     else if (prog < 0.65) {
       pill(W * 0.5, H * 0.22, '🌌 METRIC EXPANSION OF SPACE ITSELF', '#38bdf8');
       // Stretching spacetime metric rings
@@ -282,6 +291,14 @@ export function drawChapter1BeatOverlay(ctx, W, H, partId, t, prog) {
       ctx.fillStyle = '#a78bfa'; ctx.beginPath(); ctx.arc(cx - 10, cy, 20, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.ellipse(cx + 34, cy - 12, 14, 7, 0.4, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.fillText('EUKARYOTE', cx, cy + 74);
+      if (prog > 0.84) {
+        const a = Math.min(1, (prog - 0.84) / 0.12);
+        ctx.fillStyle = `rgba(2,6,23,${a * 0.82})`; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#fbbf24'; ctx.font = '800 26px Inter, system-ui, sans-serif';
+        ctx.fillText('END OF CHAPTER ONE: BEFORE ANYTHING', W * 0.5, H * 0.47);
+        ctx.fillStyle = '#38bdf8'; ctx.font = '600 16px Inter, system-ui, sans-serif';
+        ctx.fillText('NEXT UP · CHAPTER TWO: LIFE EXPLODES', W * 0.5, H * 0.54);
+      }
     }
   }
   ctx.restore();
