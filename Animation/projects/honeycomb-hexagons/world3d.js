@@ -7,6 +7,7 @@ import { buildApiaryVillage } from './world/apiary.js';
 import { buildCampusProps } from './world/campus-props.js';
 import { buildMeadowLife } from './world/meadow-life.js';
 import { buildArchitectureDetails } from './world/architecture-details.js';
+import { buildHarvestDetails } from './world/harvest-details.js';
 import { animateBeeWings } from './world/bee.js';
 import { buildHoneycombWorld } from './world/honeycomb.js';
 import { createGoldenHourEnvMap } from './world/materials.js';
@@ -47,6 +48,7 @@ export function createVastHoneycombWorld(canvas) {
   const props = buildCampusProps(scene);
   const meadowLife = buildMeadowLife(scene);
   const archDetails = buildArchitectureDetails(scene);
+  const harvestDetails = buildHarvestDetails(scene);
   const refs = buildHoneycombWorld(scene);
 
   const dayFog = new THREE.Color(0xcce4f7);
@@ -79,6 +81,7 @@ export function createVastHoneycombWorld(canvas) {
       props.clouds.position.x = Math.sin(time * 0.04) * 8.0;
       meadowLife.update(time);
       archDetails.update(time);
+      harvestDetails.update(time);
 
       refs.swarm.forEach(wb => {
         const o = wb.userData.orbit;
