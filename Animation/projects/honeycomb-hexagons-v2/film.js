@@ -9,7 +9,10 @@ import { stateAt, auditCamera } from './direction/choreography.js?rev=8';
 import { DURATION } from './story/shots.js';
 import { drawOverlay } from './ui/overlay.js?rev=2';
 
-const W = 720, H = 1280;
+const params = new URLSearchParams(location.search);
+const W = Number(params.get('w')) || 720;
+const H = Number(params.get('h')) || 1280;
+const IS_RENDER = params.get('render') === '1';
 const canvas = document.getElementById('film');
 canvas.width = W; canvas.height = H;
 const ctx = canvas.getContext('2d', { alpha: false });
@@ -87,4 +90,4 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 render(0);
-requestAnimationFrame(tick);
+if (!IS_RENDER) requestAnimationFrame(tick);

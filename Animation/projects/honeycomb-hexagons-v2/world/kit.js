@@ -81,11 +81,11 @@ export function makeContinuousHoneycombSheet(rows, cols, r, depth, waxMat, honey
   const dx = r * Math.sqrt(3);
   const dy = r * 1.5;
 
-  // Continuous beeswax midrib foundation backing sheet
+  // Continuous beeswax midrib foundation backing sheet (offset behind cell backs for zero z-fighting)
   const sheetW = (cols + 0.6) * dx;
   const sheetH = (rows + 0.4) * dy;
-  const midrib = new THREE.Mesh(new THREE.BoxGeometry(sheetW, sheetH, depth * 0.22), waxMat);
-  midrib.position.z = -depth * 0.38;
+  const midrib = new THREE.Mesh(new THREE.BoxGeometry(sheetW, sheetH, depth * 0.16), waxMat);
+  midrib.position.z = -depth * 0.62;
   midrib.castShadow = midrib.receiveShadow = true;
   g.add(midrib);
 
