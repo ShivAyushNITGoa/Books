@@ -1,0 +1,773 @@
+{
+ "description": "Picture-locked sound design under the voice-28 narration (elevator-doors).",
+ "method": "Procedural (numpy, seed 28), picture-locked to tools/sfx-cues.mjs; levels re speech RMS, peak cap -6 dB re speech peak, beds ducked under speech.",
+ "speechRms": 0.18043,
+ "mixScale": 1.0,
+ "effectsUnderSpeechDb": -33.6,
+ "minimumMarginUnderVoiceDb": 17.5,
+ "voiceoverSha256": "d8a5993539357e1f89d72c50d2757d0d1862ef3e1e07cf33543629ea6923959a",
+ "beds": [
+  {
+   "bed": "lobby room tone (air handling)",
+   "levelReSpeechDb": -39
+  },
+  {
+   "bed": "door operator motor whir (driven by the leaf speed of A, B, C)",
+   "levelReSpeechDb": -30
+  },
+  {
+   "bed": "vintage car D: gear rattle while its brass leaves run",
+   "levelReSpeechDb": -29
+  },
+  {
+   "bed": "faint infrared beam hum (beams visible)",
+   "levelReSpeechDb": -41
+  },
+  {
+   "bed": "suitcase wheels rolling",
+   "levelReSpeechDb": -33
+  },
+  {
+   "bed": "twelve shopping bags rustling",
+   "levelReSpeechDb": -31
+  }
+ ],
+ "events": [
+  {
+   "kind": "car A: leaves meet (close thud)",
+   "count": 1,
+   "first": 45.86,
+   "last": 45.86,
+   "targetReSpeechDb": -29,
+   "marginUnderVoiceDb": 30.4
+  },
+  {
+   "kind": "car A: closing leaves halt (bumper stop)",
+   "count": 6,
+   "first": 4.05,
+   "last": 193.56,
+   "targetReSpeechDb": -30,
+   "marginUnderVoiceDb": 28.0
+  },
+  {
+   "kind": "car B: leaves meet (close thud)",
+   "count": 1,
+   "first": 89.3,
+   "last": 89.3,
+   "targetReSpeechDb": -29,
+   "marginUnderVoiceDb": 30.0
+  },
+  {
+   "kind": "car B: closing leaves halt (bumper stop)",
+   "count": 1,
+   "first": 85.8,
+   "last": 85.8,
+   "targetReSpeechDb": -30,
+   "marginUnderVoiceDb": 30.0
+  },
+  {
+   "kind": "car C: closing leaves halt (bumper stop)",
+   "count": 1,
+   "first": 107.39,
+   "last": 107.39,
+   "targetReSpeechDb": -30,
+   "marginUnderVoiceDb": 29.1
+  },
+  {
+   "kind": "car D: leaves meet (close thud)",
+   "count": 2,
+   "first": 135.65,
+   "last": 139.63,
+   "targetReSpeechDb": -26,
+   "marginUnderVoiceDb": 24.1
+  },
+  {
+   "kind": "car D: closing leaves halt (bumper stop)",
+   "count": 2,
+   "first": 144.68,
+   "last": 158.6,
+   "targetReSpeechDb": -30,
+   "marginUnderVoiceDb": 24.3
+  },
+  {
+   "kind": "reopen chime",
+   "count": 9,
+   "first": 5.08,
+   "last": 193.93,
+   "targetReSpeechDb": -31,
+   "marginUnderVoiceDb": 30.1
+  },
+  {
+   "kind": "hero footsteps",
+   "count": 34,
+   "first": 0.08,
+   "last": 191.885,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 17.6
+  },
+  {
+   "kind": "traveler footsteps",
+   "count": 11,
+   "first": 74.18,
+   "last": 78.792,
+   "targetReSpeechDb": -34,
+   "marginUnderVoiceDb": 24.4
+  },
+  {
+   "kind": "shopper footsteps",
+   "count": 9,
+   "first": 79.08,
+   "last": 85.969,
+   "targetReSpeechDb": -36,
+   "marginUnderVoiceDb": 17.7
+  },
+  {
+   "kind": "camera flies across the lobby to the vintage car",
+   "time": 128.7,
+   "duration": 1.4,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": 38.2
+  },
+  {
+   "kind": "camera slips into the vintage car",
+   "time": 155.6,
+   "duration": 1.1,
+   "targetReSpeechDb": -34,
+   "levelReSpeechDb": -34.0,
+   "marginUnderVoiceDb": 36.6
+  },
+  {
+   "kind": "camera backs out to the whole bank",
+   "time": 161.2,
+   "duration": 1.6,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": 31.1
+  },
+  {
+   "kind": "camera glides to elevator B",
+   "time": 63.9,
+   "duration": 0.9,
+   "targetReSpeechDb": -34,
+   "levelReSpeechDb": -34.0,
+   "marginUnderVoiceDb": 36.1
+  },
+  {
+   "kind": "title pop",
+   "time": 0.1,
+   "duration": 0.12,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "hall-lantern ding at elevator A",
+   "time": 0.45,
+   "duration": 1.2,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 31.8
+  },
+  {
+   "kind": "hand shoots into the gap",
+   "time": 3.45,
+   "duration": 0.35,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 26.7
+  },
+  {
+   "kind": "DRAMATIC PAUSE: action-music sting (brass stab + timpani roll)",
+   "time": 4.26,
+   "duration": 0.85,
+   "targetReSpeechDb": -21,
+   "levelReSpeechDb": -21.0,
+   "marginUnderVoiceDb": 25.1
+  },
+  {
+   "kind": "BOOM hit",
+   "time": 5.07,
+   "duration": 1.2,
+   "targetReSpeechDb": -20,
+   "levelReSpeechDb": -20.0,
+   "marginUnderVoiceDb": 25.4
+  },
+  {
+   "kind": "doors spring back open",
+   "time": 5.12,
+   "duration": 0.5,
+   "targetReSpeechDb": -26,
+   "levelReSpeechDb": -26.0,
+   "marginUnderVoiceDb": 30.6
+  },
+  {
+   "kind": "cartoon eyes pop out",
+   "time": 10.11,
+   "duration": 0.18,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 23.2
+  },
+  {
+   "kind": "x-ray sweep through the wall",
+   "time": 11.2,
+   "duration": 1.2,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 34.8
+  },
+  {
+   "kind": "hatch creaks open",
+   "time": 12.91,
+   "duration": 0.35,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 27.9
+  },
+  {
+   "kind": "tiny guard pops out",
+   "time": 13.21,
+   "duration": 0.12,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 17.5
+  },
+  {
+   "kind": "megaphone feedback squeal",
+   "time": 15.39,
+   "duration": 0.35,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 26.5
+  },
+  {
+   "kind": "hatch snaps shut",
+   "time": 19.28,
+   "duration": 0.07,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "door edges glow on",
+   "time": 22.02,
+   "duration": 1.4,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 31.8
+  },
+  {
+   "kind": "heart-eyed \"hug\" boings",
+   "count": 2,
+   "first": 27.01,
+   "last": 27.36,
+   "targetReSpeechDb": -30,
+   "marginUnderVoiceDb": 27.6
+  },
+  {
+   "kind": "callout tick: DOOR SENSOR",
+   "time": 33.198,
+   "duration": 0.07,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 21.4
+  },
+  {
+   "kind": "infrared beams zap on one by one",
+   "count": 9,
+   "first": 35.108,
+   "last": 36.093,
+   "targetReSpeechDb": -34,
+   "marginUnderVoiceDb": 17.6
+  },
+  {
+   "kind": "beam break: sensor alarm chirps",
+   "time": 49.058,
+   "duration": 0.39,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 27.7
+  },
+  {
+   "kind": "eyes pop wide",
+   "time": 52.378,
+   "duration": 0.18,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "controller STOP",
+   "time": 55.148,
+   "duration": 0.3,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 30.1
+  },
+  {
+   "kind": "party popper",
+   "time": 57.088,
+   "duration": 0.2,
+   "targetReSpeechDb": -24,
+   "levelReSpeechDb": -24.0,
+   "marginUnderVoiceDb": 23.3
+  },
+  {
+   "kind": "confetti flutter",
+   "time": 57.138,
+   "duration": 2.5,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": 34.9
+  },
+  {
+   "kind": "victory fanfare",
+   "time": 57.438,
+   "duration": 1.4,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 27.7
+  },
+  {
+   "kind": "flex sparkle",
+   "time": 61.538,
+   "duration": 0.6,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 30.8
+  },
+  {
+   "kind": "light-curtain beams zip on",
+   "count": 17,
+   "first": 66.501,
+   "last": 68.854,
+   "targetReSpeechDb": -32,
+   "marginUnderVoiceDb": 18.1
+  },
+  {
+   "kind": "light curtain hums into a sheet",
+   "time": 69.411,
+   "duration": 1.6,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 35.2
+  },
+  {
+   "kind": "toy ball rolls across the floor",
+   "time": 72.581,
+   "duration": 1.4,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 34.2
+  },
+  {
+   "kind": "low beams catch the ball",
+   "time": 73.791,
+   "duration": 0.15,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 22.4
+  },
+  {
+   "kind": "scanner beeps",
+   "count": 2,
+   "first": 76.241,
+   "last": 78.211,
+   "targetReSpeechDb": -27,
+   "marginUnderVoiceDb": 26.9
+  },
+  {
+   "kind": "DETECTED stamps",
+   "count": 2,
+   "first": 76.261,
+   "last": 78.231,
+   "targetReSpeechDb": -24,
+   "marginUnderVoiceDb": 23.9
+  },
+  {
+   "kind": "airport-scanner sweep",
+   "time": 82.3,
+   "duration": 2.1,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 34.6
+  },
+  {
+   "kind": "bag counter ticks (12/12)",
+   "count": 12,
+   "first": 82.3,
+   "last": 83.84,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 22.3
+  },
+  {
+   "kind": "PLEASE... DETECTED alarm",
+   "time": 82.941,
+   "duration": 0.57,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 27.2
+  },
+  {
+   "kind": "big DETECTED stamp",
+   "time": 82.991,
+   "duration": 0.4,
+   "targetReSpeechDb": -22,
+   "levelReSpeechDb": -22.0,
+   "marginUnderVoiceDb": 22.2
+  },
+  {
+   "kind": "shopping bag plops on the sill",
+   "time": 85.55,
+   "duration": 0.3,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 28.9
+  },
+  {
+   "kind": "bag snatched back up",
+   "time": 86.8,
+   "duration": 0.5,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 32.8
+  },
+  {
+   "kind": "beam-ghost guard materialises",
+   "time": 89.151,
+   "duration": 1.8,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 32.2
+  },
+  {
+   "kind": "NO LUNCH BREAKS sign pops up",
+   "time": 91.931,
+   "duration": 0.16,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 30.3
+  },
+  {
+   "kind": "\"But wait!\" whoosh",
+   "time": 93.781,
+   "duration": 0.55,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 31.0
+  },
+  {
+   "kind": "sneaky pizzicato: umbrella slips between the beams",
+   "count": 3,
+   "first": 94.991,
+   "last": 95.691,
+   "targetReSpeechDb": -31,
+   "marginUnderVoiceDb": 26.6
+  },
+  {
+   "kind": "header cover turns to glass",
+   "time": 103.141,
+   "duration": 1.2,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 31.2
+  },
+  {
+   "kind": "controller SENSE",
+   "time": 105.831,
+   "duration": 0.32,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 28.8
+  },
+  {
+   "kind": "leaves pinch the umbrella",
+   "time": 107.39,
+   "duration": 0.3,
+   "targetReSpeechDb": -26,
+   "levelReSpeechDb": -26.0,
+   "marginUnderVoiceDb": 25.7
+  },
+  {
+   "kind": "motor strains against the resistance",
+   "time": 107.761,
+   "duration": 1.6,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 31.5
+  },
+  {
+   "kind": "STOP warning",
+   "time": 108.011,
+   "duration": 0.4,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 27.0
+  },
+  {
+   "kind": "controller computes: REOPEN",
+   "count": 5,
+   "first": 112.091,
+   "last": 112.611,
+   "targetReSpeechDb": -31,
+   "marginUnderVoiceDb": 30.6
+  },
+  {
+   "kind": "safety-plans board pops up",
+   "time": 118.651,
+   "duration": 0.18,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 27.9
+  },
+  {
+   "kind": "plan check ticks",
+   "count": 4,
+   "first": 119.451,
+   "last": 120.801,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 17.7
+  },
+  {
+   "kind": "pocket pats",
+   "count": 7,
+   "first": 124.95,
+   "last": 127.044,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 27.5
+  },
+  {
+   "kind": "keys jingle on his head",
+   "time": 127.161,
+   "duration": 0.6,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 25.6
+  },
+  {
+   "kind": "vintage gate latch releases",
+   "time": 133.353,
+   "duration": 0.1,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "hand wave",
+   "time": 132.163,
+   "duration": 0.4,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": 36.7
+  },
+  {
+   "kind": "bored eyes pop out",
+   "time": 135.953,
+   "duration": 0.2,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 29.2
+  },
+  {
+   "kind": "sad trombone: NOT TODAY, HUMAN!",
+   "time": 136.503,
+   "duration": 1.5,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 26.1
+  },
+  {
+   "kind": "floor dial ticks as the car leaves",
+   "count": 7,
+   "first": 136.2,
+   "last": 138.9,
+   "targetReSpeechDb": -35,
+   "marginUnderVoiceDb": 21.6
+  },
+  {
+   "kind": "brass arrival bell (car D returns)",
+   "time": 140.283,
+   "duration": 1.3,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 31.7
+  },
+  {
+   "kind": "rubber safety edge squishes the cone",
+   "time": 144.68,
+   "duration": 0.35,
+   "targetReSpeechDb": -25,
+   "levelReSpeechDb": -25.0,
+   "marginUnderVoiceDb": 26.5
+  },
+  {
+   "kind": "mechanical edge trips: doors reverse",
+   "time": 144.98,
+   "duration": 0.25,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 28.4
+  },
+  {
+   "kind": "NEVER! stamp",
+   "time": 150.983,
+   "duration": 0.4,
+   "targetReSpeechDb": -22,
+   "levelReSpeechDb": -22.0,
+   "marginUnderVoiceDb": 24.7
+  },
+  {
+   "kind": "cross-out swipes",
+   "count": 3,
+   "first": 152.183,
+   "last": 153.643,
+   "targetReSpeechDb": -29,
+   "marginUnderVoiceDb": 25.5
+  },
+  {
+   "kind": "superhero sting (cape out)",
+   "time": 151.3,
+   "duration": 1.0,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 29.9
+  },
+  {
+   "kind": "cape flaps out",
+   "time": 151.25,
+   "duration": 0.5,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 31.6
+  },
+  {
+   "kind": "door-open button click",
+   "time": 158.553,
+   "duration": 0.15,
+   "targetReSpeechDb": -24,
+   "levelReSpeechDb": -24.0,
+   "marginUnderVoiceDb": 21.8
+  },
+  {
+   "kind": "vintage car answers with a bell",
+   "time": 158.703,
+   "duration": 1.0,
+   "targetReSpeechDb": -31,
+   "levelReSpeechDb": -31.0,
+   "marginUnderVoiceDb": 30.1
+  },
+  {
+   "kind": "NOT CERTIFIED stamp",
+   "time": 160.813,
+   "duration": 0.35,
+   "targetReSpeechDb": -22,
+   "levelReSpeechDb": -22.0,
+   "marginUnderVoiceDb": 22.3
+  },
+  {
+   "kind": "pull back to the whole bank",
+   "time": 163.329,
+   "duration": 1.0,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 33.4
+  },
+  {
+   "kind": "THE SECRET: SAFETY SENSORS! lands",
+   "time": 167.419,
+   "duration": 0.3,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 23.2
+  },
+  {
+   "kind": "headline shine",
+   "time": 167.589,
+   "duration": 1.0,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 32.7
+  },
+  {
+   "kind": "door controller blips",
+   "count": 4,
+   "first": 171.959,
+   "last": 172.409,
+   "targetReSpeechDb": -32,
+   "marginUnderVoiceDb": 22.6
+  },
+  {
+   "kind": "test dummy pops into the doorway",
+   "time": 181.0,
+   "duration": 0.2,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "beams catch the dummy",
+   "time": 182.5,
+   "duration": 0.39,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 27.4
+  },
+  {
+   "kind": "\"not magic\" sparkle",
+   "time": 189.559,
+   "duration": 1.4,
+   "targetReSpeechDb": -30,
+   "levelReSpeechDb": -30.0,
+   "marginUnderVoiceDb": 30.6
+  },
+  {
+   "kind": "\"engineering!\" ratchet clank",
+   "time": 190.849,
+   "duration": 0.43,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 32.2
+  },
+  {
+   "kind": "heart-eyes boings",
+   "count": 2,
+   "first": 192.459,
+   "last": 192.809,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 19.1
+  },
+  {
+   "kind": "friends tapping their phones",
+   "count": 8,
+   "first": 193.159,
+   "last": 194.629,
+   "targetReSpeechDb": -34,
+   "marginUnderVoiceDb": 22.1
+  },
+  {
+   "kind": "logo glides in",
+   "time": 196.389,
+   "duration": 1.2,
+   "targetReSpeechDb": -28,
+   "levelReSpeechDb": -28.0,
+   "marginUnderVoiceDb": 31.2
+  },
+  {
+   "kind": "Mr. Syn brand chime",
+   "time": 198.689,
+   "duration": 2.2,
+   "targetReSpeechDb": -21,
+   "levelReSpeechDb": -21.0,
+   "marginUnderVoiceDb": 23.6
+  },
+  {
+   "kind": "\"STAY CURIOUS\" sparkles in",
+   "time": 197.089,
+   "duration": 1.1,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 35.3
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"film": "elevator-doors", "mode": "preview-only", "note": "2K render needs an explicit user request for this film. Set mode to \"authorized-full-2k\" when the user authorizes a render, and back to \"preview-only\" after delivery."}

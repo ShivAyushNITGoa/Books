@@ -1,0 +1,4023 @@
+{
+ "title": "Why Don't Elevator Doors Close on You?",
+ "thumbnail": "THE SECRET: SAFETY SENSORS!",
+ "voice": "voice-28 (same user-selected male voice as pigeon-missile), six takes at original speed",
+ "fps": 24,
+ "duration": 201.875,
+ "frames": 4845,
+ "chapters": [
+  {
+   "index": 1,
+   "name": "hook",
+   "start": 0.45,
+   "speechStart": 0.54,
+   "speechEnd": 27.92,
+   "end": 28.5782,
+   "duration": 27.6782,
+   "text": "Ever tried to stop elevator doors from closing? You quickly stick your hand out... And BOOM! The doors open again! But how did the elevator know something was there? Does it have eyes? Can it see through walls? Or is there a tiny security guard living inside? \"EXCUSE ME! ONE PASSENGER IS STILL OUTSIDE!\" Well... not exactly! Elevator doors have a clever little safety system. And it's basically designed to stop the elevator from giving you the world's worst hug!",
+   "source": "audio/01.flac",
+   "sha256": "0e5515e4aa9fe82fa3a7b639e3a8e452c4023462969b5c125273ac5daeb45125"
+  },
+  {
+   "index": 2,
+   "name": "sensor",
+   "start": 28.5782,
+   "speechStart": 28.5782,
+   "speechEnd": 63.2082,
+   "end": 63.6608,
+   "duration": 34.6326,
+   "text": "Look closely at the entrance of a modern elevator. You'll often find something called a door sensor. Many elevators use infrared light beams to detect objects between the doors. Imagine a bunch of invisible laser tripwires stretching across the doorway. When nothing is blocking them, the doors can close normally. But when you walk through... your body interrupts some of those beams! And the elevator goes... \"WAIT! SOMETHING'S THERE!\" The doors stop closing and reopen. Congratulations! You've just defeated a machine using nothing but your body. Take that, robots!",
+   "source": "audio/02.flac",
+   "sha256": "dcdd223e8b62df08d75bc796cb8b7f6171d986ec41352f865c0ee92370da2c8c"
+  },
+  {
+   "index": 3,
+   "name": "curtain",
+   "start": 63.6608,
+   "speechStart": 63.7707,
+   "speechEnd": 93.0108,
+   "end": 93.751,
+   "duration": 29.6403,
+   "text": "Now here's the clever part. Some elevator systems use multiple infrared beams, or a light curtain that covers much of the doorway. That means they can detect more than just something directly in the middle. A person? Detected! A suitcase? Detected! Someone trying to squeeze in with twelve shopping bags? PLEASE... DETECTED! The system is designed to notice objects in the doorway before the doors close on them. It's like having an invisible security guard... except this guard doesn't take lunch breaks!",
+   "source": "audio/03.flac",
+   "sha256": "be7a4a47d63780f7dceb6d6c89714e02cad4a3f8589f3f8ace9a3b2b4416b8f4"
+  },
+  {
+   "index": 4,
+   "name": "backup",
+   "start": 93.751,
+   "speechStart": 93.751,
+   "speechEnd": 127.941,
+   "end": 128.613,
+   "duration": 34.412,
+   "text": "But wait! What if the sensor doesn't detect an object? Don't worry. Elevators can also have other safety features. For example, the door system monitors how the doors move, and can detect certain obstructions or abnormal resistance. If something prevents the doors from moving as expected, the controller may stop them and reopen them. So even if the invisible light curtain doesn't catch everything... there's another layer of protection! Basically, the elevator has backup plans for its backup plans. Meanwhile, I can't even remember where I put my keys.",
+   "source": "audio/04.flac",
+   "sha256": "ef28c5416a36aeedec7c60e79ef93f7920882a77a1e94da88098f2989ef0a531"
+  },
+  {
+   "index": 5,
+   "name": "twist",
+   "start": 128.613,
+   "speechStart": 128.763,
+   "speechEnd": 162.773,
+   "end": 163.4286,
+   "duration": 34.3655,
+   "text": "Now, have you ever stood in front of an elevator... waved your hand... and watched the doors continue closing like they couldn't care less? Well, not every elevator uses the same sensor technology. Some older systems use simpler door-edge sensors or mechanical safety edges. And sensors don't detect every possible object in every situation. That's why you should NEVER rely on your hand, foot, or superhero reflexes to stop closing elevator doors. Use the door-open button instead! Your fingers are not certified elevator equipment!",
+   "source": "audio/05.flac",
+   "sha256": "0b5e13114be64928858169de79cd3693c10ac89d28b8d2a8e11624ff4bc4f8f1"
+  },
+  {
+   "index": 6,
+   "name": "payoff",
+   "start": 163.4286,
+   "speechStart": 163.4286,
+   "speechEnd": 199.5186,
+   "end": 201.8686,
+   "duration": 36.2928,
+   "text": "So why don't elevator doors close when something is in the way? Because safety sensors detect objects in the doorway, and the elevator's door controller can stop and reopen the doors. Some systems use infrared light curtains. Others use different sensor arrangements and additional safety features. All to prevent one thing... YOU becoming part of the elevator door! So next time those doors reopen automatically... remember, it's not magic. It's engineering! And apparently, the elevator is better at noticing you than your friends are. Stay curious with... Mister Syn!",
+   "source": "audio/06.flac",
+   "sha256": "ff3bc6e7c208e0e9ab47c50d24c5fea95c78b98e9144d8f847bab005ec9ba66b"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.48,
+   "end": 1.13,
+   "text": "Ever tried to",
+   "words": [
+    {
+     "text": "Ever",
+     "start": 0.54,
+     "end": 0.76
+    },
+    {
+     "text": "tried",
+     "start": 0.76,
+     "end": 1.05
+    },
+    {
+     "text": "to",
+     "start": 1.05,
+     "end": 1.13
+    }
+   ]
+  },
+  {
+   "start": 1.13,
+   "end": 2.14,
+   "text": "stop elevator doors",
+   "words": [
+    {
+     "text": "stop",
+     "start": 1.13,
+     "end": 1.44
+    },
+    {
+     "text": "elevator",
+     "start": 1.44,
+     "end": 1.86
+    },
+    {
+     "text": "doors",
+     "start": 1.86,
+     "end": 2.14
+    }
+   ]
+  },
+  {
+   "start": 2.14,
+   "end": 3.01,
+   "text": "from closing?",
+   "words": [
+    {
+     "text": "from",
+     "start": 2.14,
+     "end": 2.29
+    },
+    {
+     "text": "closing?",
+     "start": 2.29,
+     "end": 2.81
+    }
+   ]
+  },
+  {
+   "start": 3.01,
+   "end": 3.86,
+   "text": "You quickly stick",
+   "words": [
+    {
+     "text": "You",
+     "start": 3.07,
+     "end": 3.2
+    },
+    {
+     "text": "quickly",
+     "start": 3.2,
+     "end": 3.6
+    },
+    {
+     "text": "stick",
+     "start": 3.6,
+     "end": 3.86
+    }
+   ]
+  },
+  {
+   "start": 3.86,
+   "end": 4.71,
+   "text": "your hand out...",
+   "words": [
+    {
+     "text": "your",
+     "start": 3.86,
+     "end": 3.97
+    },
+    {
+     "text": "hand",
+     "start": 3.97,
+     "end": 4.23
+    },
+    {
+     "text": "out...",
+     "start": 4.23,
+     "end": 4.53
+    }
+   ]
+  },
+  {
+   "start": 4.71,
+   "end": 5.78,
+   "text": "And BOOM!",
+   "words": [
+    {
+     "text": "And",
+     "start": 4.77,
+     "end": 5.07
+    },
+    {
+     "text": "BOOM!",
+     "start": 5.07,
+     "end": 5.59
+    }
+   ]
+  },
+  {
+   "start": 5.78,
+   "end": 6.26,
+   "text": "The doors",
+   "words": [
+    {
+     "text": "The",
+     "start": 5.84,
+     "end": 5.91
+    },
+    {
+     "text": "doors",
+     "start": 5.91,
+     "end": 6.26
+    }
+   ]
+  },
+  {
+   "start": 6.26,
+   "end": 7.15,
+   "text": "open again!",
+   "words": [
+    {
+     "text": "open",
+     "start": 6.26,
+     "end": 6.54
+    },
+    {
+     "text": "again!",
+     "start": 6.54,
+     "end": 6.89
+    }
+   ]
+  },
+  {
+   "start": 7.15,
+   "end": 7.68,
+   "text": "But how did",
+   "words": [
+    {
+     "text": "But",
+     "start": 7.21,
+     "end": 7.34
+    },
+    {
+     "text": "how",
+     "start": 7.34,
+     "end": 7.54
+    },
+    {
+     "text": "did",
+     "start": 7.54,
+     "end": 7.68
+    }
+   ]
+  },
+  {
+   "start": 7.68,
+   "end": 8.52,
+   "text": "the elevator know",
+   "words": [
+    {
+     "text": "the",
+     "start": 7.68,
+     "end": 7.81
+    },
+    {
+     "text": "elevator",
+     "start": 7.81,
+     "end": 8.23
+    },
+    {
+     "text": "know",
+     "start": 8.23,
+     "end": 8.52
+    }
+   ]
+  },
+  {
+   "start": 8.52,
+   "end": 9.59,
+   "text": "something was there?",
+   "words": [
+    {
+     "text": "something",
+     "start": 8.52,
+     "end": 8.89
+    },
+    {
+     "text": "was",
+     "start": 8.89,
+     "end": 9.05
+    },
+    {
+     "text": "there?",
+     "start": 9.05,
+     "end": 9.29
+    }
+   ]
+  },
+  {
+   "start": 9.59,
+   "end": 9.99,
+   "text": "Does it",
+   "words": [
+    {
+     "text": "Does",
+     "start": 9.74,
+     "end": 9.92
+    },
+    {
+     "text": "it",
+     "start": 9.92,
+     "end": 9.99
+    }
+   ]
+  },
+  {
+   "start": 9.99,
+   "end": 10.8,
+   "text": "have eyes?",
+   "words": [
+    {
+     "text": "have",
+     "start": 9.99,
+     "end": 10.21
+    },
+    {
+     "text": "eyes?",
+     "start": 10.21,
+     "end": 10.61
+    }
+   ]
+  },
+  {
+   "start": 10.8,
+   "end": 11.46,
+   "text": "Can it see",
+   "words": [
+    {
+     "text": "Can",
+     "start": 10.86,
+     "end": 11.1
+    },
+    {
+     "text": "it",
+     "start": 11.1,
+     "end": 11.2
+    },
+    {
+     "text": "see",
+     "start": 11.2,
+     "end": 11.46
+    }
+   ]
+  },
+  {
+   "start": 11.46,
+   "end": 12.52,
+   "text": "through walls?",
+   "words": [
+    {
+     "text": "through",
+     "start": 11.46,
+     "end": 11.73
+    },
+    {
+     "text": "walls?",
+     "start": 11.73,
+     "end": 12.31
+    }
+   ]
+  },
+  {
+   "start": 12.52,
+   "end": 13.17,
+   "text": "Or is there",
+   "words": [
+    {
+     "text": "Or",
+     "start": 12.58,
+     "end": 12.87
+    },
+    {
+     "text": "is",
+     "start": 12.87,
+     "end": 12.99
+    },
+    {
+     "text": "there",
+     "start": 12.99,
+     "end": 13.17
+    }
+   ]
+  },
+  {
+   "start": 13.17,
+   "end": 13.63,
+   "text": "a tiny",
+   "words": [
+    {
+     "text": "a",
+     "start": 13.17,
+     "end": 13.21
+    },
+    {
+     "text": "tiny",
+     "start": 13.21,
+     "end": 13.63
+    }
+   ]
+  },
+  {
+   "start": 13.63,
+   "end": 14.53,
+   "text": "security guard",
+   "words": [
+    {
+     "text": "security",
+     "start": 13.63,
+     "end": 14.23
+    },
+    {
+     "text": "guard",
+     "start": 14.23,
+     "end": 14.53
+    }
+   ]
+  },
+  {
+   "start": 14.53,
+   "end": 15.63,
+   "text": "living inside?",
+   "words": [
+    {
+     "text": "living",
+     "start": 14.53,
+     "end": 14.8
+    },
+    {
+     "text": "inside?",
+     "start": 14.8,
+     "end": 15.39
+    }
+   ]
+  },
+  {
+   "start": 15.63,
+   "end": 16.64,
+   "text": "\"EXCUSE ME!",
+   "words": [
+    {
+     "text": "\"EXCUSE",
+     "start": 15.69,
+     "end": 16.16
+    },
+    {
+     "text": "ME!",
+     "start": 16.16,
+     "end": 16.51
+    }
+   ]
+  },
+  {
+   "start": 16.64,
+   "end": 17.5,
+   "text": "ONE PASSENGER IS",
+   "words": [
+    {
+     "text": "ONE",
+     "start": 16.7,
+     "end": 16.92
+    },
+    {
+     "text": "PASSENGER",
+     "start": 16.92,
+     "end": 17.42
+    },
+    {
+     "text": "IS",
+     "start": 17.42,
+     "end": 17.5
+    }
+   ]
+  },
+  {
+   "start": 17.5,
+   "end": 19.62,
+   "text": "STILL OUTSIDE!\" Well...",
+   "words": [
+    {
+     "text": "STILL",
+     "start": 17.5,
+     "end": 17.73
+    },
+    {
+     "text": "OUTSIDE!\"",
+     "start": 17.73,
+     "end": 18.38
+    },
+    {
+     "text": "Well...",
+     "start": 18.73,
+     "end": 19.32
+    }
+   ]
+  },
+  {
+   "start": 19.62,
+   "end": 20.79,
+   "text": "not exactly!",
+   "words": [
+    {
+     "text": "not",
+     "start": 19.68,
+     "end": 19.9
+    },
+    {
+     "text": "exactly!",
+     "start": 19.9,
+     "end": 20.59
+    }
+   ]
+  },
+  {
+   "start": 20.79,
+   "end": 21.81,
+   "text": "Elevator doors",
+   "words": [
+    {
+     "text": "Elevator",
+     "start": 20.85,
+     "end": 21.32
+    },
+    {
+     "text": "doors",
+     "start": 21.32,
+     "end": 21.81
+    }
+   ]
+  },
+  {
+   "start": 21.81,
+   "end": 22.38,
+   "text": "have a clever",
+   "words": [
+    {
+     "text": "have",
+     "start": 21.81,
+     "end": 21.98
+    },
+    {
+     "text": "a",
+     "start": 21.98,
+     "end": 22.02
+    },
+    {
+     "text": "clever",
+     "start": 22.02,
+     "end": 22.38
+    }
+   ]
+  },
+  {
+   "start": 22.38,
+   "end": 23.71,
+   "text": "little safety system.",
+   "words": [
+    {
+     "text": "little",
+     "start": 22.38,
+     "end": 22.65
+    },
+    {
+     "text": "safety",
+     "start": 22.65,
+     "end": 23.07
+    },
+    {
+     "text": "system.",
+     "start": 23.07,
+     "end": 23.51
+    }
+   ]
+  },
+  {
+   "start": 23.71,
+   "end": 24.69,
+   "text": "And it's basically",
+   "words": [
+    {
+     "text": "And",
+     "start": 23.77,
+     "end": 23.98
+    },
+    {
+     "text": "it's",
+     "start": 23.98,
+     "end": 24.14
+    },
+    {
+     "text": "basically",
+     "start": 24.14,
+     "end": 24.69
+    }
+   ]
+  },
+  {
+   "start": 24.69,
+   "end": 25.47,
+   "text": "designed to stop",
+   "words": [
+    {
+     "text": "designed",
+     "start": 24.69,
+     "end": 25.11
+    },
+    {
+     "text": "to",
+     "start": 25.11,
+     "end": 25.19
+    },
+    {
+     "text": "stop",
+     "start": 25.19,
+     "end": 25.47
+    }
+   ]
+  },
+  {
+   "start": 25.47,
+   "end": 26.06,
+   "text": "the elevator",
+   "words": [
+    {
+     "text": "the",
+     "start": 25.47,
+     "end": 25.59
+    },
+    {
+     "text": "elevator",
+     "start": 25.59,
+     "end": 26.06
+    }
+   ]
+  },
+  {
+   "start": 26.06,
+   "end": 26.68,
+   "text": "from giving you",
+   "words": [
+    {
+     "text": "from",
+     "start": 26.06,
+     "end": 26.29
+    },
+    {
+     "text": "giving",
+     "start": 26.29,
+     "end": 26.53
+    },
+    {
+     "text": "you",
+     "start": 26.53,
+     "end": 26.68
+    }
+   ]
+  },
+  {
+   "start": 26.68,
+   "end": 27.21,
+   "text": "the world's",
+   "words": [
+    {
+     "text": "the",
+     "start": 26.68,
+     "end": 26.75
+    },
+    {
+     "text": "world's",
+     "start": 26.75,
+     "end": 27.21
+    }
+   ]
+  },
+  {
+   "start": 27.21,
+   "end": 28.22,
+   "text": "worst hug!",
+   "words": [
+    {
+     "text": "worst",
+     "start": 27.21,
+     "end": 27.58
+    },
+    {
+     "text": "hug!",
+     "start": 27.58,
+     "end": 27.92
+    }
+   ]
+  },
+  {
+   "start": 28.5782,
+   "end": 29.5082,
+   "text": "Look closely at",
+   "words": [
+    {
+     "text": "Look",
+     "start": 28.5782,
+     "end": 28.8982
+    },
+    {
+     "text": "closely",
+     "start": 28.8982,
+     "end": 29.4282
+    },
+    {
+     "text": "at",
+     "start": 29.4282,
+     "end": 29.5082
+    }
+   ]
+  },
+  {
+   "start": 29.5082,
+   "end": 30.1682,
+   "text": "the entrance of",
+   "words": [
+    {
+     "text": "the",
+     "start": 29.5082,
+     "end": 29.6282
+    },
+    {
+     "text": "entrance",
+     "start": 29.6282,
+     "end": 30.0882
+    },
+    {
+     "text": "of",
+     "start": 30.0882,
+     "end": 30.1682
+    }
+   ]
+  },
+  {
+   "start": 30.1682,
+   "end": 31.5682,
+   "text": "a modern elevator.",
+   "words": [
+    {
+     "text": "a",
+     "start": 30.1682,
+     "end": 30.2282
+    },
+    {
+     "text": "modern",
+     "start": 30.2282,
+     "end": 30.6282
+    },
+    {
+     "text": "elevator.",
+     "start": 30.6282,
+     "end": 31.3182
+    }
+   ]
+  },
+  {
+   "start": 31.5682,
+   "end": 32.4382,
+   "text": "You'll often find",
+   "words": [
+    {
+     "text": "You'll",
+     "start": 31.6282,
+     "end": 31.7882
+    },
+    {
+     "text": "often",
+     "start": 31.7882,
+     "end": 32.1782
+    },
+    {
+     "text": "find",
+     "start": 32.1782,
+     "end": 32.4382
+    }
+   ]
+  },
+  {
+   "start": 32.4382,
+   "end": 33.1382,
+   "text": "something called",
+   "words": [
+    {
+     "text": "something",
+     "start": 32.4382,
+     "end": 32.8482
+    },
+    {
+     "text": "called",
+     "start": 32.8482,
+     "end": 33.1382
+    }
+   ]
+  },
+  {
+   "start": 33.1382,
+   "end": 34.3682,
+   "text": "a door sensor.",
+   "words": [
+    {
+     "text": "a",
+     "start": 33.1382,
+     "end": 33.1982
+    },
+    {
+     "text": "door",
+     "start": 33.1982,
+     "end": 33.5182
+    },
+    {
+     "text": "sensor.",
+     "start": 33.5182,
+     "end": 33.9882
+    }
+   ]
+  },
+  {
+   "start": 34.3682,
+   "end": 35.5082,
+   "text": "Many elevators use",
+   "words": [
+    {
+     "text": "Many",
+     "start": 34.4282,
+     "end": 34.7082
+    },
+    {
+     "text": "elevators",
+     "start": 34.7082,
+     "end": 35.2782
+    },
+    {
+     "text": "use",
+     "start": 35.2782,
+     "end": 35.5082
+    }
+   ]
+  },
+  {
+   "start": 35.5082,
+   "end": 36.7682,
+   "text": "infrared light beams",
+   "words": [
+    {
+     "text": "infrared",
+     "start": 35.5082,
+     "end": 36.1682
+    },
+    {
+     "text": "light",
+     "start": 36.1682,
+     "end": 36.4382
+    },
+    {
+     "text": "beams",
+     "start": 36.4382,
+     "end": 36.7682
+    }
+   ]
+  },
+  {
+   "start": 36.7682,
+   "end": 37.7782,
+   "text": "to detect objects",
+   "words": [
+    {
+     "text": "to",
+     "start": 36.7682,
+     "end": 36.8782
+    },
+    {
+     "text": "detect",
+     "start": 36.8782,
+     "end": 37.3082
+    },
+    {
+     "text": "objects",
+     "start": 37.3082,
+     "end": 37.7782
+    }
+   ]
+  },
+  {
+   "start": 37.7782,
+   "end": 39.0682,
+   "text": "between the doors.",
+   "words": [
+    {
+     "text": "between",
+     "start": 37.7782,
+     "end": 38.2282
+    },
+    {
+     "text": "the",
+     "start": 38.2282,
+     "end": 38.3082
+    },
+    {
+     "text": "doors.",
+     "start": 38.3082,
+     "end": 38.8682
+    }
+   ]
+  },
+  {
+   "start": 39.0682,
+   "end": 40.0082,
+   "text": "Imagine a bunch",
+   "words": [
+    {
+     "text": "Imagine",
+     "start": 39.1282,
+     "end": 39.5682
+    },
+    {
+     "text": "a",
+     "start": 39.5682,
+     "end": 39.6282
+    },
+    {
+     "text": "bunch",
+     "start": 39.6282,
+     "end": 40.0082
+    }
+   ]
+  },
+  {
+   "start": 40.0082,
+   "end": 40.5882,
+   "text": "of invisible",
+   "words": [
+    {
+     "text": "of",
+     "start": 40.0082,
+     "end": 40.1082
+    },
+    {
+     "text": "invisible",
+     "start": 40.1082,
+     "end": 40.5882
+    }
+   ]
+  },
+  {
+   "start": 40.5882,
+   "end": 42.1282,
+   "text": "laser tripwires stretching",
+   "words": [
+    {
+     "text": "laser",
+     "start": 40.5882,
+     "end": 40.9582
+    },
+    {
+     "text": "tripwires",
+     "start": 40.9582,
+     "end": 41.6282
+    },
+    {
+     "text": "stretching",
+     "start": 41.6282,
+     "end": 42.1282
+    }
+   ]
+  },
+  {
+   "start": 42.1282,
+   "end": 43.3382,
+   "text": "across the doorway.",
+   "words": [
+    {
+     "text": "across",
+     "start": 42.1282,
+     "end": 42.4682
+    },
+    {
+     "text": "the",
+     "start": 42.4682,
+     "end": 42.5582
+    },
+    {
+     "text": "doorway.",
+     "start": 42.5582,
+     "end": 43.1082
+    }
+   ]
+  },
+  {
+   "start": 43.3382,
+   "end": 43.8882,
+   "text": "When nothing",
+   "words": [
+    {
+     "text": "When",
+     "start": 43.3982,
+     "end": 43.5582
+    },
+    {
+     "text": "nothing",
+     "start": 43.5582,
+     "end": 43.8882
+    }
+   ]
+  },
+  {
+   "start": 43.8882,
+   "end": 44.7982,
+   "text": "is blocking them,",
+   "words": [
+    {
+     "text": "is",
+     "start": 43.8882,
+     "end": 43.9882
+    },
+    {
+     "text": "blocking",
+     "start": 43.9882,
+     "end": 44.3882
+    },
+    {
+     "text": "them,",
+     "start": 44.3882,
+     "end": 44.6882
+    }
+   ]
+  },
+  {
+   "start": 44.7982,
+   "end": 45.4682,
+   "text": "the doors can",
+   "words": [
+    {
+     "text": "the",
+     "start": 44.8582,
+     "end": 44.9482
+    },
+    {
+     "text": "doors",
+     "start": 44.9482,
+     "end": 45.2982
+    },
+    {
+     "text": "can",
+     "start": 45.2982,
+     "end": 45.4682
+    }
+   ]
+  },
+  {
+   "start": 45.4682,
+   "end": 46.5082,
+   "text": "close normally.",
+   "words": [
+    {
+     "text": "close",
+     "start": 45.4682,
+     "end": 45.7682
+    },
+    {
+     "text": "normally.",
+     "start": 45.7682,
+     "end": 46.2682
+    }
+   ]
+  },
+  {
+   "start": 46.5082,
+   "end": 46.9982,
+   "text": "But when you",
+   "words": [
+    {
+     "text": "But",
+     "start": 46.5682,
+     "end": 46.7182
+    },
+    {
+     "text": "when",
+     "start": 46.7182,
+     "end": 46.8682
+    },
+    {
+     "text": "you",
+     "start": 46.8682,
+     "end": 46.9982
+    }
+   ]
+  },
+  {
+   "start": 46.9982,
+   "end": 48.0682,
+   "text": "walk through...",
+   "words": [
+    {
+     "text": "walk",
+     "start": 46.9982,
+     "end": 47.2782
+    },
+    {
+     "text": "through...",
+     "start": 47.2782,
+     "end": 47.8082
+    }
+   ]
+  },
+  {
+   "start": 48.0682,
+   "end": 48.8982,
+   "text": "your body",
+   "words": [
+    {
+     "text": "your",
+     "start": 48.1282,
+     "end": 48.3082
+    },
+    {
+     "text": "body",
+     "start": 48.3082,
+     "end": 48.8182
+    }
+   ]
+  },
+  {
+   "start": 48.8982,
+   "end": 49.8582,
+   "text": "interrupts some",
+   "words": [
+    {
+     "text": "interrupts",
+     "start": 48.9582,
+     "end": 49.6282
+    },
+    {
+     "text": "some",
+     "start": 49.6282,
+     "end": 49.8582
+    }
+   ]
+  },
+  {
+   "start": 49.8582,
+   "end": 51.0482,
+   "text": "of those beams!",
+   "words": [
+    {
+     "text": "of",
+     "start": 49.8582,
+     "end": 49.9582
+    },
+    {
+     "text": "those",
+     "start": 49.9582,
+     "end": 50.1782
+    },
+    {
+     "text": "beams!",
+     "start": 50.1782,
+     "end": 50.7482
+    }
+   ]
+  },
+  {
+   "start": 51.0482,
+   "end": 51.8582,
+   "text": "And the elevator",
+   "words": [
+    {
+     "text": "And",
+     "start": 51.1082,
+     "end": 51.3482
+    },
+    {
+     "text": "the",
+     "start": 51.3482,
+     "end": 51.4682
+    },
+    {
+     "text": "elevator",
+     "start": 51.4682,
+     "end": 51.8582
+    }
+   ]
+  },
+  {
+   "start": 51.8582,
+   "end": 53.3482,
+   "text": "goes... \"WAIT!",
+   "words": [
+    {
+     "text": "goes...",
+     "start": 51.8582,
+     "end": 52.2982
+    },
+    {
+     "text": "\"WAIT!",
+     "start": 52.5782,
+     "end": 53.1682
+    }
+   ]
+  },
+  {
+   "start": 53.3482,
+   "end": 54.6682,
+   "text": "SOMETHING'S THERE!\"",
+   "words": [
+    {
+     "text": "SOMETHING'S",
+     "start": 53.4082,
+     "end": 53.9382
+    },
+    {
+     "text": "THERE!\"",
+     "start": 53.9382,
+     "end": 54.3582
+    }
+   ]
+  },
+  {
+   "start": 54.6682,
+   "end": 55.4982,
+   "text": "The doors stop",
+   "words": [
+    {
+     "text": "The",
+     "start": 54.7282,
+     "end": 54.8182
+    },
+    {
+     "text": "doors",
+     "start": 54.8182,
+     "end": 55.1982
+    },
+    {
+     "text": "stop",
+     "start": 55.1982,
+     "end": 55.4982
+    }
+   ]
+  },
+  {
+   "start": 55.4982,
+   "end": 57.0782,
+   "text": "closing and reopen.",
+   "words": [
+    {
+     "text": "closing",
+     "start": 55.4982,
+     "end": 56.0782
+    },
+    {
+     "text": "and",
+     "start": 56.0782,
+     "end": 56.3082
+    },
+    {
+     "text": "reopen.",
+     "start": 56.3082,
+     "end": 56.8782
+    }
+   ]
+  },
+  {
+   "start": 57.0782,
+   "end": 59.0582,
+   "text": "Congratulations! You've just",
+   "words": [
+    {
+     "text": "Congratulations!",
+     "start": 57.1382,
+     "end": 58.2882
+    },
+    {
+     "text": "You've",
+     "start": 58.5782,
+     "end": 58.8382
+    },
+    {
+     "text": "just",
+     "start": 58.8382,
+     "end": 59.0582
+    }
+   ]
+  },
+  {
+   "start": 59.0582,
+   "end": 59.9282,
+   "text": "defeated a machine",
+   "words": [
+    {
+     "text": "defeated",
+     "start": 59.0582,
+     "end": 59.4782
+    },
+    {
+     "text": "a",
+     "start": 59.4782,
+     "end": 59.5182
+    },
+    {
+     "text": "machine",
+     "start": 59.5182,
+     "end": 59.9282
+    }
+   ]
+  },
+  {
+   "start": 59.9282,
+   "end": 60.5882,
+   "text": "using nothing",
+   "words": [
+    {
+     "text": "using",
+     "start": 59.9282,
+     "end": 60.2182
+    },
+    {
+     "text": "nothing",
+     "start": 60.2182,
+     "end": 60.5882
+    }
+   ]
+  },
+  {
+   "start": 60.5882,
+   "end": 61.5782,
+   "text": "but your body.",
+   "words": [
+    {
+     "text": "but",
+     "start": 60.5882,
+     "end": 60.6782
+    },
+    {
+     "text": "your",
+     "start": 60.6782,
+     "end": 60.8582
+    },
+    {
+     "text": "body.",
+     "start": 60.8582,
+     "end": 61.3282
+    }
+   ]
+  },
+  {
+   "start": 61.5782,
+   "end": 63.7107,
+   "text": "Take that, robots!",
+   "words": [
+    {
+     "text": "Take",
+     "start": 61.6382,
+     "end": 61.9282
+    },
+    {
+     "text": "that,",
+     "start": 61.9282,
+     "end": 62.5082
+    },
+    {
+     "text": "robots!",
+     "start": 62.5082,
+     "end": 63.2082
+    }
+   ]
+  },
+  {
+   "start": 63.7107,
+   "end": 64.4507,
+   "text": "Now here's",
+   "words": [
+    {
+     "text": "Now",
+     "start": 63.7707,
+     "end": 64.0307
+    },
+    {
+     "text": "here's",
+     "start": 64.0307,
+     "end": 64.4507
+    }
+   ]
+  },
+  {
+   "start": 64.4507,
+   "end": 65.4008,
+   "text": "the clever part.",
+   "words": [
+    {
+     "text": "the",
+     "start": 64.4507,
+     "end": 64.5408
+    },
+    {
+     "text": "clever",
+     "start": 64.5408,
+     "end": 64.8007
+    },
+    {
+     "text": "part.",
+     "start": 64.8007,
+     "end": 65.1808
+    }
+   ]
+  },
+  {
+   "start": 65.4008,
+   "end": 66.7807,
+   "text": "Some elevator systems",
+   "words": [
+    {
+     "text": "Some",
+     "start": 65.4608,
+     "end": 65.8208
+    },
+    {
+     "text": "elevator",
+     "start": 65.8208,
+     "end": 66.2507
+    },
+    {
+     "text": "systems",
+     "start": 66.2507,
+     "end": 66.7807
+    }
+   ]
+  },
+  {
+   "start": 66.7807,
+   "end": 68.0607,
+   "text": "use multiple infrared",
+   "words": [
+    {
+     "text": "use",
+     "start": 66.7807,
+     "end": 67.0007
+    },
+    {
+     "text": "multiple",
+     "start": 67.0007,
+     "end": 67.5507
+    },
+    {
+     "text": "infrared",
+     "start": 67.5507,
+     "end": 68.0607
+    }
+   ]
+  },
+  {
+   "start": 68.0607,
+   "end": 69.0307,
+   "text": "beams, or",
+   "words": [
+    {
+     "text": "beams,",
+     "start": 68.0607,
+     "end": 68.5907
+    },
+    {
+     "text": "or",
+     "start": 68.7608,
+     "end": 69.0307
+    }
+   ]
+  },
+  {
+   "start": 69.0307,
+   "end": 69.8907,
+   "text": "a light curtain",
+   "words": [
+    {
+     "text": "a",
+     "start": 69.0307,
+     "end": 69.1107
+    },
+    {
+     "text": "light",
+     "start": 69.1107,
+     "end": 69.4108
+    },
+    {
+     "text": "curtain",
+     "start": 69.4108,
+     "end": 69.8907
+    }
+   ]
+  },
+  {
+   "start": 69.8907,
+   "end": 70.6508,
+   "text": "that covers much",
+   "words": [
+    {
+     "text": "that",
+     "start": 69.8907,
+     "end": 70.0307
+    },
+    {
+     "text": "covers",
+     "start": 70.0307,
+     "end": 70.3907
+    },
+    {
+     "text": "much",
+     "start": 70.3907,
+     "end": 70.6508
+    }
+   ]
+  },
+  {
+   "start": 70.6508,
+   "end": 71.6107,
+   "text": "of the doorway.",
+   "words": [
+    {
+     "text": "of",
+     "start": 70.6508,
+     "end": 70.7308
+    },
+    {
+     "text": "the",
+     "start": 70.7308,
+     "end": 70.8208
+    },
+    {
+     "text": "doorway.",
+     "start": 70.8208,
+     "end": 71.3708
+    }
+   ]
+  },
+  {
+   "start": 71.6107,
+   "end": 72.3508,
+   "text": "That means they",
+   "words": [
+    {
+     "text": "That",
+     "start": 71.6707,
+     "end": 71.9108
+    },
+    {
+     "text": "means",
+     "start": 71.9108,
+     "end": 72.2308
+    },
+    {
+     "text": "they",
+     "start": 72.2308,
+     "end": 72.3508
+    }
+   ]
+  },
+  {
+   "start": 72.3508,
+   "end": 73.2608,
+   "text": "can detect more",
+   "words": [
+    {
+     "text": "can",
+     "start": 72.3508,
+     "end": 72.5007
+    },
+    {
+     "text": "detect",
+     "start": 72.5007,
+     "end": 72.9808
+    },
+    {
+     "text": "more",
+     "start": 72.9808,
+     "end": 73.2608
+    }
+   ]
+  },
+  {
+   "start": 73.2608,
+   "end": 73.6907,
+   "text": "than just",
+   "words": [
+    {
+     "text": "than",
+     "start": 73.2608,
+     "end": 73.4507
+    },
+    {
+     "text": "just",
+     "start": 73.4507,
+     "end": 73.6907
+    }
+   ]
+  },
+  {
+   "start": 73.6907,
+   "end": 74.5907,
+   "text": "something directly",
+   "words": [
+    {
+     "text": "something",
+     "start": 73.6907,
+     "end": 74.0607
+    },
+    {
+     "text": "directly",
+     "start": 74.0607,
+     "end": 74.5907
+    }
+   ]
+  },
+  {
+   "start": 74.5907,
+   "end": 75.3208,
+   "text": "in the middle.",
+   "words": [
+    {
+     "text": "in",
+     "start": 74.5907,
+     "end": 74.6907
+    },
+    {
+     "text": "the",
+     "start": 74.6907,
+     "end": 74.7608
+    },
+    {
+     "text": "middle.",
+     "start": 74.7608,
+     "end": 75.1407
+    }
+   ]
+  },
+  {
+   "start": 75.3208,
+   "end": 77.1407,
+   "text": "A person? Detected!",
+   "words": [
+    {
+     "text": "A",
+     "start": 75.3808,
+     "end": 75.4407
+    },
+    {
+     "text": "person?",
+     "start": 75.4407,
+     "end": 75.9707
+    },
+    {
+     "text": "Detected!",
+     "start": 76.2408,
+     "end": 76.8508
+    }
+   ]
+  },
+  {
+   "start": 77.1407,
+   "end": 79.0607,
+   "text": "A suitcase? Detected!",
+   "words": [
+    {
+     "text": "A",
+     "start": 77.2007,
+     "end": 77.2608
+    },
+    {
+     "text": "suitcase?",
+     "start": 77.2608,
+     "end": 77.9707
+    },
+    {
+     "text": "Detected!",
+     "start": 78.2108,
+     "end": 78.8007
+    }
+   ]
+  },
+  {
+   "start": 79.0607,
+   "end": 79.8607,
+   "text": "Someone trying to",
+   "words": [
+    {
+     "text": "Someone",
+     "start": 79.1208,
+     "end": 79.5007
+    },
+    {
+     "text": "trying",
+     "start": 79.5007,
+     "end": 79.7608
+    },
+    {
+     "text": "to",
+     "start": 79.7608,
+     "end": 79.8607
+    }
+   ]
+  },
+  {
+   "start": 79.8607,
+   "end": 80.6808,
+   "text": "squeeze in with",
+   "words": [
+    {
+     "text": "squeeze",
+     "start": 79.8607,
+     "end": 80.3307
+    },
+    {
+     "text": "in",
+     "start": 80.3307,
+     "end": 80.4808
+    },
+    {
+     "text": "with",
+     "start": 80.4808,
+     "end": 80.6808
+    }
+   ]
+  },
+  {
+   "start": 80.6808,
+   "end": 82.1208,
+   "text": "twelve shopping bags?",
+   "words": [
+    {
+     "text": "twelve",
+     "start": 80.6808,
+     "end": 81.1308
+    },
+    {
+     "text": "shopping",
+     "start": 81.1308,
+     "end": 81.4907
+    },
+    {
+     "text": "bags?",
+     "start": 81.4907,
+     "end": 81.9207
+    }
+   ]
+  },
+  {
+   "start": 82.1208,
+   "end": 84.1107,
+   "text": "PLEASE... DETECTED!",
+   "words": [
+    {
+     "text": "PLEASE...",
+     "start": 82.1808,
+     "end": 82.7507
+    },
+    {
+     "text": "DETECTED!",
+     "start": 82.9907,
+     "end": 83.7207
+    }
+   ]
+  },
+  {
+   "start": 84.1107,
+   "end": 84.6407,
+   "text": "The system",
+   "words": [
+    {
+     "text": "The",
+     "start": 84.1707,
+     "end": 84.2608
+    },
+    {
+     "text": "system",
+     "start": 84.2608,
+     "end": 84.6407
+    }
+   ]
+  },
+  {
+   "start": 84.6407,
+   "end": 85.2108,
+   "text": "is designed",
+   "words": [
+    {
+     "text": "is",
+     "start": 84.6407,
+     "end": 84.7507
+    },
+    {
+     "text": "designed",
+     "start": 84.7507,
+     "end": 85.2108
+    }
+   ]
+  },
+  {
+   "start": 85.2108,
+   "end": 86.2308,
+   "text": "to notice objects",
+   "words": [
+    {
+     "text": "to",
+     "start": 85.2108,
+     "end": 85.2908
+    },
+    {
+     "text": "notice",
+     "start": 85.2908,
+     "end": 85.6908
+    },
+    {
+     "text": "objects",
+     "start": 85.6908,
+     "end": 86.2308
+    }
+   ]
+  },
+  {
+   "start": 86.2308,
+   "end": 86.9308,
+   "text": "in the doorway",
+   "words": [
+    {
+     "text": "in",
+     "start": 86.2308,
+     "end": 86.3607
+    },
+    {
+     "text": "the",
+     "start": 86.3607,
+     "end": 86.4308
+    },
+    {
+     "text": "doorway",
+     "start": 86.4308,
+     "end": 86.9308
+    }
+   ]
+  },
+  {
+   "start": 86.9308,
+   "end": 87.7108,
+   "text": "before the doors",
+   "words": [
+    {
+     "text": "before",
+     "start": 86.9308,
+     "end": 87.2207
+    },
+    {
+     "text": "the",
+     "start": 87.2207,
+     "end": 87.2908
+    },
+    {
+     "text": "doors",
+     "start": 87.2908,
+     "end": 87.7108
+    }
+   ]
+  },
+  {
+   "start": 87.7108,
+   "end": 88.6808,
+   "text": "close on them.",
+   "words": [
+    {
+     "text": "close",
+     "start": 87.7108,
+     "end": 88.0307
+    },
+    {
+     "text": "on",
+     "start": 88.0307,
+     "end": 88.1707
+    },
+    {
+     "text": "them.",
+     "start": 88.1707,
+     "end": 88.4108
+    }
+   ]
+  },
+  {
+   "start": 88.6808,
+   "end": 89.5708,
+   "text": "It's like having",
+   "words": [
+    {
+     "text": "It's",
+     "start": 88.7407,
+     "end": 89.0207
+    },
+    {
+     "text": "like",
+     "start": 89.0207,
+     "end": 89.2807
+    },
+    {
+     "text": "having",
+     "start": 89.2807,
+     "end": 89.5708
+    }
+   ]
+  },
+  {
+   "start": 89.5708,
+   "end": 90.1707,
+   "text": "an invisible",
+   "words": [
+    {
+     "text": "an",
+     "start": 89.5708,
+     "end": 89.6508
+    },
+    {
+     "text": "invisible",
+     "start": 89.6508,
+     "end": 90.1707
+    }
+   ]
+  },
+  {
+   "start": 90.1707,
+   "end": 91.3007,
+   "text": "security guard...",
+   "words": [
+    {
+     "text": "security",
+     "start": 90.1707,
+     "end": 90.6808
+    },
+    {
+     "text": "guard...",
+     "start": 90.6808,
+     "end": 91.0307
+    }
+   ]
+  },
+  {
+   "start": 91.3007,
+   "end": 92.0607,
+   "text": "except this guard",
+   "words": [
+    {
+     "text": "except",
+     "start": 91.3607,
+     "end": 91.6407
+    },
+    {
+     "text": "this",
+     "start": 91.6407,
+     "end": 91.8107
+    },
+    {
+     "text": "guard",
+     "start": 91.8107,
+     "end": 92.0607
+    }
+   ]
+  },
+  {
+   "start": 92.0607,
+   "end": 92.4308,
+   "text": "doesn't take",
+   "words": [
+    {
+     "text": "doesn't",
+     "start": 92.0607,
+     "end": 92.2608
+    },
+    {
+     "text": "take",
+     "start": 92.2608,
+     "end": 92.4308
+    }
+   ]
+  },
+  {
+   "start": 92.4308,
+   "end": 93.3107,
+   "text": "lunch breaks!",
+   "words": [
+    {
+     "text": "lunch",
+     "start": 92.4308,
+     "end": 92.6707
+    },
+    {
+     "text": "breaks!",
+     "start": 92.6707,
+     "end": 93.0108
+    }
+   ]
+  },
+  {
+   "start": 93.751,
+   "end": 94.831,
+   "text": "But wait!",
+   "words": [
+    {
+     "text": "But",
+     "start": 93.751,
+     "end": 93.981
+    },
+    {
+     "text": "wait!",
+     "start": 93.981,
+     "end": 94.451
+    }
+   ]
+  },
+  {
+   "start": 94.831,
+   "end": 95.251,
+   "text": "What if",
+   "words": [
+    {
+     "text": "What",
+     "start": 94.891,
+     "end": 95.131
+    },
+    {
+     "text": "if",
+     "start": 95.131,
+     "end": 95.251
+    }
+   ]
+  },
+  {
+   "start": 95.251,
+   "end": 96.241,
+   "text": "the sensor doesn't",
+   "words": [
+    {
+     "text": "the",
+     "start": 95.251,
+     "end": 95.351
+    },
+    {
+     "text": "sensor",
+     "start": 95.351,
+     "end": 95.811
+    },
+    {
+     "text": "doesn't",
+     "start": 95.811,
+     "end": 96.241
+    }
+   ]
+  },
+  {
+   "start": 96.241,
+   "end": 97.561,
+   "text": "detect an object?",
+   "words": [
+    {
+     "text": "detect",
+     "start": 96.241,
+     "end": 96.641
+    },
+    {
+     "text": "an",
+     "start": 96.641,
+     "end": 96.721
+    },
+    {
+     "text": "object?",
+     "start": 96.721,
+     "end": 97.271
+    }
+   ]
+  },
+  {
+   "start": 97.561,
+   "end": 98.581,
+   "text": "Don't worry.",
+   "words": [
+    {
+     "text": "Don't",
+     "start": 97.621,
+     "end": 97.821
+    },
+    {
+     "text": "worry.",
+     "start": 97.821,
+     "end": 98.241
+    }
+   ]
+  },
+  {
+   "start": 98.581,
+   "end": 99.651,
+   "text": "Elevators can also",
+   "words": [
+    {
+     "text": "Elevators",
+     "start": 98.641,
+     "end": 99.131
+    },
+    {
+     "text": "can",
+     "start": 99.131,
+     "end": 99.281
+    },
+    {
+     "text": "also",
+     "start": 99.281,
+     "end": 99.651
+    }
+   ]
+  },
+  {
+   "start": 99.651,
+   "end": 100.251,
+   "text": "have other",
+   "words": [
+    {
+     "text": "have",
+     "start": 99.651,
+     "end": 99.961
+    },
+    {
+     "text": "other",
+     "start": 99.961,
+     "end": 100.251
+    }
+   ]
+  },
+  {
+   "start": 100.251,
+   "end": 101.351,
+   "text": "safety features.",
+   "words": [
+    {
+     "text": "safety",
+     "start": 100.251,
+     "end": 100.661
+    },
+    {
+     "text": "features.",
+     "start": 100.661,
+     "end": 101.201
+    }
+   ]
+  },
+  {
+   "start": 101.351,
+   "end": 102.481,
+   "text": "For example,",
+   "words": [
+    {
+     "text": "For",
+     "start": 101.411,
+     "end": 101.561
+    },
+    {
+     "text": "example,",
+     "start": 101.561,
+     "end": 102.121
+    }
+   ]
+  },
+  {
+   "start": 102.481,
+   "end": 103.341,
+   "text": "the door system",
+   "words": [
+    {
+     "text": "the",
+     "start": 102.541,
+     "end": 102.631
+    },
+    {
+     "text": "door",
+     "start": 102.631,
+     "end": 102.871
+    },
+    {
+     "text": "system",
+     "start": 102.871,
+     "end": 103.341
+    }
+   ]
+  },
+  {
+   "start": 103.341,
+   "end": 104.021,
+   "text": "monitors how",
+   "words": [
+    {
+     "text": "monitors",
+     "start": 103.341,
+     "end": 103.861
+    },
+    {
+     "text": "how",
+     "start": 103.861,
+     "end": 104.021
+    }
+   ]
+  },
+  {
+   "start": 104.021,
+   "end": 105.351,
+   "text": "the doors move,",
+   "words": [
+    {
+     "text": "the",
+     "start": 104.021,
+     "end": 104.121
+    },
+    {
+     "text": "doors",
+     "start": 104.121,
+     "end": 104.541
+    },
+    {
+     "text": "move,",
+     "start": 104.541,
+     "end": 105.021
+    }
+   ]
+  },
+  {
+   "start": 105.351,
+   "end": 106.121,
+   "text": "and can detect",
+   "words": [
+    {
+     "text": "and",
+     "start": 105.411,
+     "end": 105.551
+    },
+    {
+     "text": "can",
+     "start": 105.551,
+     "end": 105.681
+    },
+    {
+     "text": "detect",
+     "start": 105.681,
+     "end": 106.121
+    }
+   ]
+  },
+  {
+   "start": 106.121,
+   "end": 107.221,
+   "text": "certain obstructions",
+   "words": [
+    {
+     "text": "certain",
+     "start": 106.121,
+     "end": 106.501
+    },
+    {
+     "text": "obstructions",
+     "start": 106.501,
+     "end": 107.221
+    }
+   ]
+  },
+  {
+   "start": 107.221,
+   "end": 108.891,
+   "text": "or abnormal resistance.",
+   "words": [
+    {
+     "text": "or",
+     "start": 107.221,
+     "end": 107.431
+    },
+    {
+     "text": "abnormal",
+     "start": 107.431,
+     "end": 107.961
+    },
+    {
+     "text": "resistance.",
+     "start": 107.961,
+     "end": 108.651
+    }
+   ]
+  },
+  {
+   "start": 108.891,
+   "end": 109.871,
+   "text": "If something prevents",
+   "words": [
+    {
+     "text": "If",
+     "start": 108.951,
+     "end": 109.071
+    },
+    {
+     "text": "something",
+     "start": 109.071,
+     "end": 109.471
+    },
+    {
+     "text": "prevents",
+     "start": 109.471,
+     "end": 109.871
+    }
+   ]
+  },
+  {
+   "start": 109.871,
+   "end": 110.481,
+   "text": "the doors from",
+   "words": [
+    {
+     "text": "the",
+     "start": 109.871,
+     "end": 109.951
+    },
+    {
+     "text": "doors",
+     "start": 109.951,
+     "end": 110.261
+    },
+    {
+     "text": "from",
+     "start": 110.261,
+     "end": 110.481
+    }
+   ]
+  },
+  {
+   "start": 110.481,
+   "end": 111.941,
+   "text": "moving as expected,",
+   "words": [
+    {
+     "text": "moving",
+     "start": 110.481,
+     "end": 110.851
+    },
+    {
+     "text": "as",
+     "start": 110.851,
+     "end": 111.051
+    },
+    {
+     "text": "expected,",
+     "start": 111.051,
+     "end": 111.701
+    }
+   ]
+  },
+  {
+   "start": 111.941,
+   "end": 112.721,
+   "text": "the controller may",
+   "words": [
+    {
+     "text": "the",
+     "start": 112.001,
+     "end": 112.091
+    },
+    {
+     "text": "controller",
+     "start": 112.091,
+     "end": 112.531
+    },
+    {
+     "text": "may",
+     "start": 112.531,
+     "end": 112.721
+    }
+   ]
+  },
+  {
+   "start": 112.721,
+   "end": 113.441,
+   "text": "stop them",
+   "words": [
+    {
+     "text": "stop",
+     "start": 112.721,
+     "end": 113.061
+    },
+    {
+     "text": "them",
+     "start": 113.061,
+     "end": 113.441
+    }
+   ]
+  },
+  {
+   "start": 113.441,
+   "end": 114.561,
+   "text": "and reopen them.",
+   "words": [
+    {
+     "text": "and",
+     "start": 113.441,
+     "end": 113.611
+    },
+    {
+     "text": "reopen",
+     "start": 113.611,
+     "end": 114.061
+    },
+    {
+     "text": "them.",
+     "start": 114.061,
+     "end": 114.261
+    }
+   ]
+  },
+  {
+   "start": 114.561,
+   "end": 115.541,
+   "text": "So even if",
+   "words": [
+    {
+     "text": "So",
+     "start": 114.621,
+     "end": 115.031
+    },
+    {
+     "text": "even",
+     "start": 115.031,
+     "end": 115.391
+    },
+    {
+     "text": "if",
+     "start": 115.391,
+     "end": 115.541
+    }
+   ]
+  },
+  {
+   "start": 115.541,
+   "end": 116.141,
+   "text": "the invisible",
+   "words": [
+    {
+     "text": "the",
+     "start": 115.541,
+     "end": 115.641
+    },
+    {
+     "text": "invisible",
+     "start": 115.641,
+     "end": 116.141
+    }
+   ]
+  },
+  {
+   "start": 116.141,
+   "end": 117.211,
+   "text": "light curtain doesn't",
+   "words": [
+    {
+     "text": "light",
+     "start": 116.141,
+     "end": 116.451
+    },
+    {
+     "text": "curtain",
+     "start": 116.451,
+     "end": 116.871
+    },
+    {
+     "text": "doesn't",
+     "start": 116.871,
+     "end": 117.211
+    }
+   ]
+  },
+  {
+   "start": 117.211,
+   "end": 118.241,
+   "text": "catch everything...",
+   "words": [
+    {
+     "text": "catch",
+     "start": 117.211,
+     "end": 117.541
+    },
+    {
+     "text": "everything...",
+     "start": 117.541,
+     "end": 118.061
+    }
+   ]
+  },
+  {
+   "start": 118.241,
+   "end": 119.401,
+   "text": "there's another layer",
+   "words": [
+    {
+     "text": "there's",
+     "start": 118.301,
+     "end": 118.641
+    },
+    {
+     "text": "another",
+     "start": 118.641,
+     "end": 119.051
+    },
+    {
+     "text": "layer",
+     "start": 119.051,
+     "end": 119.401
+    }
+   ]
+  },
+  {
+   "start": 119.401,
+   "end": 120.411,
+   "text": "of protection!",
+   "words": [
+    {
+     "text": "of",
+     "start": 119.401,
+     "end": 119.471
+    },
+    {
+     "text": "protection!",
+     "start": 119.471,
+     "end": 120.101
+    }
+   ]
+  },
+  {
+   "start": 120.411,
+   "end": 122.121,
+   "text": "Basically, the elevator",
+   "words": [
+    {
+     "text": "Basically,",
+     "start": 120.471,
+     "end": 121.141
+    },
+    {
+     "text": "the",
+     "start": 121.411,
+     "end": 121.561
+    },
+    {
+     "text": "elevator",
+     "start": 121.561,
+     "end": 122.121
+    }
+   ]
+  },
+  {
+   "start": 122.121,
+   "end": 123.311,
+   "text": "has backup plans",
+   "words": [
+    {
+     "text": "has",
+     "start": 122.121,
+     "end": 122.401
+    },
+    {
+     "text": "backup",
+     "start": 122.401,
+     "end": 122.901
+    },
+    {
+     "text": "plans",
+     "start": 122.901,
+     "end": 123.311
+    }
+   ]
+  },
+  {
+   "start": 123.311,
+   "end": 124.011,
+   "text": "for its backup",
+   "words": [
+    {
+     "text": "for",
+     "start": 123.311,
+     "end": 123.431
+    },
+    {
+     "text": "its",
+     "start": 123.431,
+     "end": 123.531
+    },
+    {
+     "text": "backup",
+     "start": 123.531,
+     "end": 124.011
+    }
+   ]
+  },
+  {
+   "start": 124.011,
+   "end": 125.751,
+   "text": "plans. Meanwhile,",
+   "words": [
+    {
+     "text": "plans.",
+     "start": 124.011,
+     "end": 124.571
+    },
+    {
+     "text": "Meanwhile,",
+     "start": 124.911,
+     "end": 125.551
+    }
+   ]
+  },
+  {
+   "start": 125.751,
+   "end": 126.361,
+   "text": "I can't even",
+   "words": [
+    {
+     "text": "I",
+     "start": 125.811,
+     "end": 125.901
+    },
+    {
+     "text": "can't",
+     "start": 125.901,
+     "end": 126.201
+    },
+    {
+     "text": "even",
+     "start": 126.201,
+     "end": 126.361
+    }
+   ]
+  },
+  {
+   "start": 126.361,
+   "end": 127.091,
+   "text": "remember where I",
+   "words": [
+    {
+     "text": "remember",
+     "start": 126.361,
+     "end": 126.761
+    },
+    {
+     "text": "where",
+     "start": 126.761,
+     "end": 127.021
+    },
+    {
+     "text": "I",
+     "start": 127.021,
+     "end": 127.091
+    }
+   ]
+  },
+  {
+   "start": 127.091,
+   "end": 128.241,
+   "text": "put my keys.",
+   "words": [
+    {
+     "text": "put",
+     "start": 127.091,
+     "end": 127.271
+    },
+    {
+     "text": "my",
+     "start": 127.271,
+     "end": 127.411
+    },
+    {
+     "text": "keys.",
+     "start": 127.411,
+     "end": 127.941
+    }
+   ]
+  },
+  {
+   "start": 128.703,
+   "end": 129.903,
+   "text": "Now, have you",
+   "words": [
+    {
+     "text": "Now,",
+     "start": 128.763,
+     "end": 129.063
+    },
+    {
+     "text": "have",
+     "start": 129.453,
+     "end": 129.663
+    },
+    {
+     "text": "you",
+     "start": 129.663,
+     "end": 129.903
+    }
+   ]
+  },
+  {
+   "start": 129.903,
+   "end": 130.463,
+   "text": "ever stood",
+   "words": [
+    {
+     "text": "ever",
+     "start": 129.903,
+     "end": 130.163
+    },
+    {
+     "text": "stood",
+     "start": 130.163,
+     "end": 130.463
+    }
+   ]
+  },
+  {
+   "start": 130.463,
+   "end": 130.853,
+   "text": "in front",
+   "words": [
+    {
+     "text": "in",
+     "start": 130.463,
+     "end": 130.603
+    },
+    {
+     "text": "front",
+     "start": 130.603,
+     "end": 130.853
+    }
+   ]
+  },
+  {
+   "start": 130.853,
+   "end": 132.003,
+   "text": "of an elevator...",
+   "words": [
+    {
+     "text": "of",
+     "start": 130.853,
+     "end": 130.923
+    },
+    {
+     "text": "an",
+     "start": 130.923,
+     "end": 131.023
+    },
+    {
+     "text": "elevator...",
+     "start": 131.023,
+     "end": 131.603
+    }
+   ]
+  },
+  {
+   "start": 132.003,
+   "end": 133.403,
+   "text": "waved your hand...",
+   "words": [
+    {
+     "text": "waved",
+     "start": 132.063,
+     "end": 132.433
+    },
+    {
+     "text": "your",
+     "start": 132.433,
+     "end": 132.613
+    },
+    {
+     "text": "hand...",
+     "start": 132.613,
+     "end": 133.143
+    }
+   ]
+  },
+  {
+   "start": 133.403,
+   "end": 133.943,
+   "text": "and watched",
+   "words": [
+    {
+     "text": "and",
+     "start": 133.463,
+     "end": 133.603
+    },
+    {
+     "text": "watched",
+     "start": 133.603,
+     "end": 133.943
+    }
+   ]
+  },
+  {
+   "start": 133.943,
+   "end": 134.893,
+   "text": "the doors continue",
+   "words": [
+    {
+     "text": "the",
+     "start": 133.943,
+     "end": 134.013
+    },
+    {
+     "text": "doors",
+     "start": 134.013,
+     "end": 134.383
+    },
+    {
+     "text": "continue",
+     "start": 134.383,
+     "end": 134.893
+    }
+   ]
+  },
+  {
+   "start": 134.893,
+   "end": 135.823,
+   "text": "closing like they",
+   "words": [
+    {
+     "text": "closing",
+     "start": 134.893,
+     "end": 135.453
+    },
+    {
+     "text": "like",
+     "start": 135.453,
+     "end": 135.703
+    },
+    {
+     "text": "they",
+     "start": 135.703,
+     "end": 135.823
+    }
+   ]
+  },
+  {
+   "start": 135.823,
+   "end": 137.183,
+   "text": "couldn't care less?",
+   "words": [
+    {
+     "text": "couldn't",
+     "start": 135.823,
+     "end": 136.153
+    },
+    {
+     "text": "care",
+     "start": 136.153,
+     "end": 136.383
+    },
+    {
+     "text": "less?",
+     "start": 136.383,
+     "end": 136.883
+    }
+   ]
+  },
+  {
+   "start": 137.183,
+   "end": 138.443,
+   "text": "Well, not every",
+   "words": [
+    {
+     "text": "Well,",
+     "start": 137.243,
+     "end": 137.623
+    },
+    {
+     "text": "not",
+     "start": 137.923,
+     "end": 138.193
+    },
+    {
+     "text": "every",
+     "start": 138.193,
+     "end": 138.443
+    }
+   ]
+  },
+  {
+   "start": 138.443,
+   "end": 139.413,
+   "text": "elevator uses",
+   "words": [
+    {
+     "text": "elevator",
+     "start": 138.443,
+     "end": 138.943
+    },
+    {
+     "text": "uses",
+     "start": 138.943,
+     "end": 139.413
+    }
+   ]
+  },
+  {
+   "start": 139.413,
+   "end": 139.873,
+   "text": "the same",
+   "words": [
+    {
+     "text": "the",
+     "start": 139.413,
+     "end": 139.523
+    },
+    {
+     "text": "same",
+     "start": 139.523,
+     "end": 139.873
+    }
+   ]
+  },
+  {
+   "start": 139.873,
+   "end": 141.143,
+   "text": "sensor technology.",
+   "words": [
+    {
+     "text": "sensor",
+     "start": 139.873,
+     "end": 140.263
+    },
+    {
+     "text": "technology.",
+     "start": 140.263,
+     "end": 140.933
+    }
+   ]
+  },
+  {
+   "start": 141.143,
+   "end": 142.403,
+   "text": "Some older systems",
+   "words": [
+    {
+     "text": "Some",
+     "start": 141.203,
+     "end": 141.583
+    },
+    {
+     "text": "older",
+     "start": 141.583,
+     "end": 141.853
+    },
+    {
+     "text": "systems",
+     "start": 141.853,
+     "end": 142.403
+    }
+   ]
+  },
+  {
+   "start": 142.403,
+   "end": 143.533,
+   "text": "use simpler door-edge",
+   "words": [
+    {
+     "text": "use",
+     "start": 142.403,
+     "end": 142.663
+    },
+    {
+     "text": "simpler",
+     "start": 142.663,
+     "end": 143.043
+    },
+    {
+     "text": "door-edge",
+     "start": 143.043,
+     "end": 143.533
+    }
+   ]
+  },
+  {
+   "start": 143.533,
+   "end": 144.993,
+   "text": "sensors or mechanical",
+   "words": [
+    {
+     "text": "sensors",
+     "start": 143.533,
+     "end": 144.173
+    },
+    {
+     "text": "or",
+     "start": 144.173,
+     "end": 144.423
+    },
+    {
+     "text": "mechanical",
+     "start": 144.423,
+     "end": 144.993
+    }
+   ]
+  },
+  {
+   "start": 144.993,
+   "end": 146.233,
+   "text": "safety edges.",
+   "words": [
+    {
+     "text": "safety",
+     "start": 144.993,
+     "end": 145.403
+    },
+    {
+     "text": "edges.",
+     "start": 145.403,
+     "end": 145.823
+    }
+   ]
+  },
+  {
+   "start": 146.233,
+   "end": 147.133,
+   "text": "And sensors don't",
+   "words": [
+    {
+     "text": "And",
+     "start": 146.293,
+     "end": 146.453
+    },
+    {
+     "text": "sensors",
+     "start": 146.453,
+     "end": 146.933
+    },
+    {
+     "text": "don't",
+     "start": 146.933,
+     "end": 147.133
+    }
+   ]
+  },
+  {
+   "start": 147.133,
+   "end": 147.853,
+   "text": "detect every",
+   "words": [
+    {
+     "text": "detect",
+     "start": 147.133,
+     "end": 147.553
+    },
+    {
+     "text": "every",
+     "start": 147.553,
+     "end": 147.853
+    }
+   ]
+  },
+  {
+   "start": 147.853,
+   "end": 148.713,
+   "text": "possible object",
+   "words": [
+    {
+     "text": "possible",
+     "start": 147.853,
+     "end": 148.323
+    },
+    {
+     "text": "object",
+     "start": 148.323,
+     "end": 148.713
+    }
+   ]
+  },
+  {
+   "start": 148.713,
+   "end": 149.713,
+   "text": "in every situation.",
+   "words": [
+    {
+     "text": "in",
+     "start": 148.713,
+     "end": 148.803
+    },
+    {
+     "text": "every",
+     "start": 148.803,
+     "end": 149.013
+    },
+    {
+     "text": "situation.",
+     "start": 149.013,
+     "end": 149.713
+    }
+   ]
+  },
+  {
+   "start": 149.713,
+   "end": 150.743,
+   "text": "That's why you",
+   "words": [
+    {
+     "text": "That's",
+     "start": 149.713,
+     "end": 150.273
+    },
+    {
+     "text": "why",
+     "start": 150.273,
+     "end": 150.553
+    },
+    {
+     "text": "you",
+     "start": 150.553,
+     "end": 150.743
+    }
+   ]
+  },
+  {
+   "start": 150.743,
+   "end": 151.883,
+   "text": "should NEVER rely",
+   "words": [
+    {
+     "text": "should",
+     "start": 150.743,
+     "end": 150.983
+    },
+    {
+     "text": "NEVER",
+     "start": 150.983,
+     "end": 151.523
+    },
+    {
+     "text": "rely",
+     "start": 151.523,
+     "end": 151.883
+    }
+   ]
+  },
+  {
+   "start": 151.883,
+   "end": 152.773,
+   "text": "on your hand,",
+   "words": [
+    {
+     "text": "on",
+     "start": 151.883,
+     "end": 152.013
+    },
+    {
+     "text": "your",
+     "start": 152.013,
+     "end": 152.183
+    },
+    {
+     "text": "hand,",
+     "start": 152.183,
+     "end": 152.703
+    }
+   ]
+  },
+  {
+   "start": 152.773,
+   "end": 154.333,
+   "text": "foot, or superhero",
+   "words": [
+    {
+     "text": "foot,",
+     "start": 152.833,
+     "end": 153.263
+    },
+    {
+     "text": "or",
+     "start": 153.433,
+     "end": 153.643
+    },
+    {
+     "text": "superhero",
+     "start": 153.643,
+     "end": 154.333
+    }
+   ]
+  },
+  {
+   "start": 154.333,
+   "end": 155.763,
+   "text": "reflexes to stop",
+   "words": [
+    {
+     "text": "reflexes",
+     "start": 154.333,
+     "end": 155.103
+    },
+    {
+     "text": "to",
+     "start": 155.303,
+     "end": 155.413
+    },
+    {
+     "text": "stop",
+     "start": 155.413,
+     "end": 155.763
+    }
+   ]
+  },
+  {
+   "start": 155.763,
+   "end": 157.503,
+   "text": "closing elevator doors.",
+   "words": [
+    {
+     "text": "closing",
+     "start": 155.763,
+     "end": 156.293
+    },
+    {
+     "text": "elevator",
+     "start": 156.293,
+     "end": 156.753
+    },
+    {
+     "text": "doors.",
+     "start": 156.753,
+     "end": 157.283
+    }
+   ]
+  },
+  {
+   "start": 157.503,
+   "end": 158.603,
+   "text": "Use the door-open",
+   "words": [
+    {
+     "text": "Use",
+     "start": 157.563,
+     "end": 157.863
+    },
+    {
+     "text": "the",
+     "start": 157.863,
+     "end": 157.953
+    },
+    {
+     "text": "door-open",
+     "start": 157.953,
+     "end": 158.603
+    }
+   ]
+  },
+  {
+   "start": 158.603,
+   "end": 159.773,
+   "text": "button instead!",
+   "words": [
+    {
+     "text": "button",
+     "start": 158.603,
+     "end": 158.913
+    },
+    {
+     "text": "instead!",
+     "start": 158.913,
+     "end": 159.493
+    }
+   ]
+  },
+  {
+   "start": 159.773,
+   "end": 160.663,
+   "text": "Your fingers are",
+   "words": [
+    {
+     "text": "Your",
+     "start": 159.833,
+     "end": 159.973
+    },
+    {
+     "text": "fingers",
+     "start": 159.973,
+     "end": 160.513
+    },
+    {
+     "text": "are",
+     "start": 160.513,
+     "end": 160.663
+    }
+   ]
+  },
+  {
+   "start": 160.663,
+   "end": 161.593,
+   "text": "not certified",
+   "words": [
+    {
+     "text": "not",
+     "start": 160.663,
+     "end": 160.863
+    },
+    {
+     "text": "certified",
+     "start": 160.863,
+     "end": 161.593
+    }
+   ]
+  },
+  {
+   "start": 161.593,
+   "end": 163.073,
+   "text": "elevator equipment!",
+   "words": [
+    {
+     "text": "elevator",
+     "start": 161.593,
+     "end": 162.123
+    },
+    {
+     "text": "equipment!",
+     "start": 162.123,
+     "end": 162.773
+    }
+   ]
+  },
+  {
+   "start": 163.4286,
+   "end": 164.4486,
+   "text": "So why don't",
+   "words": [
+    {
+     "text": "So",
+     "start": 163.4286,
+     "end": 163.9186
+    },
+    {
+     "text": "why",
+     "start": 163.9186,
+     "end": 164.1986
+    },
+    {
+     "text": "don't",
+     "start": 164.1986,
+     "end": 164.4486
+    }
+   ]
+  },
+  {
+   "start": 164.4486,
+   "end": 165.7686,
+   "text": "elevator doors close",
+   "words": [
+    {
+     "text": "elevator",
+     "start": 164.4486,
+     "end": 164.8986
+    },
+    {
+     "text": "doors",
+     "start": 164.8986,
+     "end": 165.2186
+    },
+    {
+     "text": "close",
+     "start": 165.2186,
+     "end": 165.7686
+    }
+   ]
+  },
+  {
+   "start": 165.7686,
+   "end": 166.5086,
+   "text": "when something is",
+   "words": [
+    {
+     "text": "when",
+     "start": 165.7686,
+     "end": 165.9586
+    },
+    {
+     "text": "something",
+     "start": 165.9586,
+     "end": 166.3886
+    },
+    {
+     "text": "is",
+     "start": 166.3886,
+     "end": 166.5086
+    }
+   ]
+  },
+  {
+   "start": 166.5086,
+   "end": 167.3786,
+   "text": "in the way?",
+   "words": [
+    {
+     "text": "in",
+     "start": 166.5086,
+     "end": 166.6086
+    },
+    {
+     "text": "the",
+     "start": 166.6086,
+     "end": 166.6786
+    },
+    {
+     "text": "way?",
+     "start": 166.6786,
+     "end": 167.1286
+    }
+   ]
+  },
+  {
+   "start": 167.3786,
+   "end": 168.5986,
+   "text": "Because safety sensors",
+   "words": [
+    {
+     "text": "Because",
+     "start": 167.4386,
+     "end": 167.7486
+    },
+    {
+     "text": "safety",
+     "start": 167.7486,
+     "end": 168.1486
+    },
+    {
+     "text": "sensors",
+     "start": 168.1486,
+     "end": 168.5986
+    }
+   ]
+  },
+  {
+   "start": 168.5986,
+   "end": 169.5586,
+   "text": "detect objects",
+   "words": [
+    {
+     "text": "detect",
+     "start": 168.5986,
+     "end": 169.0486
+    },
+    {
+     "text": "objects",
+     "start": 169.0486,
+     "end": 169.5586
+    }
+   ]
+  },
+  {
+   "start": 169.5586,
+   "end": 170.5486,
+   "text": "in the doorway,",
+   "words": [
+    {
+     "text": "in",
+     "start": 169.5586,
+     "end": 169.6586
+    },
+    {
+     "text": "the",
+     "start": 169.6586,
+     "end": 169.7386
+    },
+    {
+     "text": "doorway,",
+     "start": 169.7386,
+     "end": 170.2986
+    }
+   ]
+  },
+  {
+   "start": 170.5486,
+   "end": 171.4286,
+   "text": "and the elevator's",
+   "words": [
+    {
+     "text": "and",
+     "start": 170.6086,
+     "end": 170.7386
+    },
+    {
+     "text": "the",
+     "start": 170.7386,
+     "end": 170.8486
+    },
+    {
+     "text": "elevator's",
+     "start": 170.8486,
+     "end": 171.4286
+    }
+   ]
+  },
+  {
+   "start": 171.4286,
+   "end": 172.3686,
+   "text": "door controller can",
+   "words": [
+    {
+     "text": "door",
+     "start": 171.4286,
+     "end": 171.6586
+    },
+    {
+     "text": "controller",
+     "start": 171.6586,
+     "end": 172.1686
+    },
+    {
+     "text": "can",
+     "start": 172.1686,
+     "end": 172.3686
+    }
+   ]
+  },
+  {
+   "start": 172.3686,
+   "end": 173.5886,
+   "text": "stop and reopen",
+   "words": [
+    {
+     "text": "stop",
+     "start": 172.3686,
+     "end": 172.8886
+    },
+    {
+     "text": "and",
+     "start": 172.8886,
+     "end": 173.0586
+    },
+    {
+     "text": "reopen",
+     "start": 173.0586,
+     "end": 173.5886
+    }
+   ]
+  },
+  {
+   "start": 173.5886,
+   "end": 174.4486,
+   "text": "the doors.",
+   "words": [
+    {
+     "text": "the",
+     "start": 173.5886,
+     "end": 173.6686
+    },
+    {
+     "text": "doors.",
+     "start": 173.6686,
+     "end": 174.2286
+    }
+   ]
+  },
+  {
+   "start": 174.4486,
+   "end": 175.5086,
+   "text": "Some systems use",
+   "words": [
+    {
+     "text": "Some",
+     "start": 174.5086,
+     "end": 174.7886
+    },
+    {
+     "text": "systems",
+     "start": 174.7886,
+     "end": 175.3086
+    },
+    {
+     "text": "use",
+     "start": 175.3086,
+     "end": 175.5086
+    }
+   ]
+  },
+  {
+   "start": 175.5086,
+   "end": 177.1486,
+   "text": "infrared light curtains.",
+   "words": [
+    {
+     "text": "infrared",
+     "start": 175.5086,
+     "end": 176.0386
+    },
+    {
+     "text": "light",
+     "start": 176.0386,
+     "end": 176.2686
+    },
+    {
+     "text": "curtains.",
+     "start": 176.2686,
+     "end": 176.9486
+    }
+   ]
+  },
+  {
+   "start": 177.1486,
+   "end": 178.3186,
+   "text": "Others use different",
+   "words": [
+    {
+     "text": "Others",
+     "start": 177.2086,
+     "end": 177.6886
+    },
+    {
+     "text": "use",
+     "start": 177.6886,
+     "end": 177.9186
+    },
+    {
+     "text": "different",
+     "start": 177.9186,
+     "end": 178.3186
+    }
+   ]
+  },
+  {
+   "start": 178.3186,
+   "end": 179.5886,
+   "text": "sensor arrangements and",
+   "words": [
+    {
+     "text": "sensor",
+     "start": 178.3186,
+     "end": 178.7586
+    },
+    {
+     "text": "arrangements",
+     "start": 178.7586,
+     "end": 179.3886
+    },
+    {
+     "text": "and",
+     "start": 179.3886,
+     "end": 179.5886
+    }
+   ]
+  },
+  {
+   "start": 179.5886,
+   "end": 181.1986,
+   "text": "additional safety features.",
+   "words": [
+    {
+     "text": "additional",
+     "start": 179.5886,
+     "end": 180.0586
+    },
+    {
+     "text": "safety",
+     "start": 180.0586,
+     "end": 180.4186
+    },
+    {
+     "text": "features.",
+     "start": 180.4186,
+     "end": 180.9286
+    }
+   ]
+  },
+  {
+   "start": 181.1986,
+   "end": 182.0986,
+   "text": "All to prevent",
+   "words": [
+    {
+     "text": "All",
+     "start": 181.2586,
+     "end": 181.6286
+    },
+    {
+     "text": "to",
+     "start": 181.6286,
+     "end": 181.7486
+    },
+    {
+     "text": "prevent",
+     "start": 181.7486,
+     "end": 182.0986
+    }
+   ]
+  },
+  {
+   "start": 182.0986,
+   "end": 183.1486,
+   "text": "one thing...",
+   "words": [
+    {
+     "text": "one",
+     "start": 182.0986,
+     "end": 182.3586
+    },
+    {
+     "text": "thing...",
+     "start": 182.3586,
+     "end": 182.7886
+    }
+   ]
+  },
+  {
+   "start": 183.1486,
+   "end": 183.9786,
+   "text": "YOU becoming",
+   "words": [
+    {
+     "text": "YOU",
+     "start": 183.2086,
+     "end": 183.5786
+    },
+    {
+     "text": "becoming",
+     "start": 183.5786,
+     "end": 183.9786
+    }
+   ]
+  },
+  {
+   "start": 183.9786,
+   "end": 184.4386,
+   "text": "part of",
+   "words": [
+    {
+     "text": "part",
+     "start": 183.9786,
+     "end": 184.3686
+    },
+    {
+     "text": "of",
+     "start": 184.3686,
+     "end": 184.4386
+    }
+   ]
+  },
+  {
+   "start": 184.4386,
+   "end": 185.5786,
+   "text": "the elevator door!",
+   "words": [
+    {
+     "text": "the",
+     "start": 184.4386,
+     "end": 184.5686
+    },
+    {
+     "text": "elevator",
+     "start": 184.5686,
+     "end": 184.9786
+    },
+    {
+     "text": "door!",
+     "start": 184.9786,
+     "end": 185.2986
+    }
+   ]
+  },
+  {
+   "start": 185.5786,
+   "end": 186.3886,
+   "text": "So next time",
+   "words": [
+    {
+     "text": "So",
+     "start": 185.6386,
+     "end": 185.7986
+    },
+    {
+     "text": "next",
+     "start": 185.7986,
+     "end": 186.1186
+    },
+    {
+     "text": "time",
+     "start": 186.1186,
+     "end": 186.3886
+    }
+   ]
+  },
+  {
+   "start": 186.3886,
+   "end": 186.8986,
+   "text": "those doors",
+   "words": [
+    {
+     "text": "those",
+     "start": 186.3886,
+     "end": 186.6086
+    },
+    {
+     "text": "doors",
+     "start": 186.6086,
+     "end": 186.8986
+    }
+   ]
+  },
+  {
+   "start": 186.8986,
+   "end": 188.3486,
+   "text": "reopen automatically...",
+   "words": [
+    {
+     "text": "reopen",
+     "start": 186.8986,
+     "end": 187.3586
+    },
+    {
+     "text": "automatically...",
+     "start": 187.3586,
+     "end": 188.1786
+    }
+   ]
+  },
+  {
+   "start": 188.3486,
+   "end": 189.4786,
+   "text": "remember, it's",
+   "words": [
+    {
+     "text": "remember,",
+     "start": 188.4086,
+     "end": 188.9886
+    },
+    {
+     "text": "it's",
+     "start": 189.2986,
+     "end": 189.4786
+    }
+   ]
+  },
+  {
+   "start": 189.4786,
+   "end": 190.5886,
+   "text": "not magic.",
+   "words": [
+    {
+     "text": "not",
+     "start": 189.4786,
+     "end": 189.6586
+    },
+    {
+     "text": "magic.",
+     "start": 189.6586,
+     "end": 190.1786
+    }
+   ]
+  },
+  {
+   "start": 190.5886,
+   "end": 192.0586,
+   "text": "It's engineering!",
+   "words": [
+    {
+     "text": "It's",
+     "start": 190.6486,
+     "end": 190.8986
+    },
+    {
+     "text": "engineering!",
+     "start": 190.8986,
+     "end": 191.7386
+    }
+   ]
+  },
+  {
+   "start": 192.0586,
+   "end": 192.9486,
+   "text": "And apparently,",
+   "words": [
+    {
+     "text": "And",
+     "start": 192.1186,
+     "end": 192.2586
+    },
+    {
+     "text": "apparently,",
+     "start": 192.2586,
+     "end": 192.9486
+    }
+   ]
+  },
+  {
+   "start": 192.9486,
+   "end": 194.0586,
+   "text": "the elevator is",
+   "words": [
+    {
+     "text": "the",
+     "start": 192.9486,
+     "end": 193.2786
+    },
+    {
+     "text": "elevator",
+     "start": 193.2786,
+     "end": 193.8886
+    },
+    {
+     "text": "is",
+     "start": 193.8886,
+     "end": 194.0586
+    }
+   ]
+  },
+  {
+   "start": 194.0586,
+   "end": 194.9786,
+   "text": "better at noticing",
+   "words": [
+    {
+     "text": "better",
+     "start": 194.0586,
+     "end": 194.3986
+    },
+    {
+     "text": "at",
+     "start": 194.3986,
+     "end": 194.4586
+    },
+    {
+     "text": "noticing",
+     "start": 194.4586,
+     "end": 194.9786
+    }
+   ]
+  },
+  {
+   "start": 194.9786,
+   "end": 195.6386,
+   "text": "you than",
+   "words": [
+    {
+     "text": "you",
+     "start": 194.9786,
+     "end": 195.4586
+    },
+    {
+     "text": "than",
+     "start": 195.4586,
+     "end": 195.6386
+    }
+   ]
+  },
+  {
+   "start": 195.6386,
+   "end": 196.8286,
+   "text": "your friends are.",
+   "words": [
+    {
+     "text": "your",
+     "start": 195.6386,
+     "end": 195.7786
+    },
+    {
+     "text": "friends",
+     "start": 195.7786,
+     "end": 196.1686
+    },
+    {
+     "text": "are.",
+     "start": 196.1686,
+     "end": 196.4186
+    }
+   ]
+  },
+  {
+   "start": 196.8286,
+   "end": 198.5586,
+   "text": "Stay curious with...",
+   "words": [
+    {
+     "text": "Stay",
+     "start": 196.8886,
+     "end": 197.2286
+    },
+    {
+     "text": "curious",
+     "start": 197.2286,
+     "end": 197.7286
+    },
+    {
+     "text": "with...",
+     "start": 197.7286,
+     "end": 198.1086
+    }
+   ]
+  },
+  {
+   "start": 198.5586,
+   "end": 199.8186,
+   "text": "Mr. Syn!",
+   "words": [
+    {
+     "text": "Mr.",
+     "start": 198.6186,
+     "end": 198.9886
+    },
+    {
+     "text": "Syn!",
+     "start": 198.9886,
+     "end": 199.5186
+    }
+   ]
+  }
+ ],
+ "captionTiming": "2\u20133 word cues, per-word times from PocketSphinx forced alignment (audio/words.json)",
+ "voiceoverSha256": "d8a5993539357e1f89d72c50d2757d0d1862ef3e1e07cf33543629ea6923959a"
+}
