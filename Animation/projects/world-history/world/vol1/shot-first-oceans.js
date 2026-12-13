@@ -1,5 +1,6 @@
 // Standalone high-detail 3D visual module for Volume 1 · Chapter 1 · Part 8 (First Oceans, Comets & Million-Year Rain)
 import * as THREE from '../../vendor/three.module.js';
+import { createHydrothermalVent3D } from '../objects/index.js';
 
 const loader = new THREE.TextureLoader();
 
@@ -41,10 +42,19 @@ export function createFirstOceansWorld3D() {
   const rain = new THREE.Points(rGeo, new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.08, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending }));
   group.add(rain);
 
+  // Foreground 3D Hydrothermal Vent Chimney emerging in final beat (prog > 0.72)
+  const vent3D = createHydrothermalVent3D();
+  vent3D.group.scale.setScalar(0.52);
+  vent3D.group.position.set(3.6, -1.6, 1.4);
+  vent3D.group.visible = false;
+  group.add(vent3D.group);
+
   return {
     group,
     update(t, prog) {
       earth.rotation.y = t * 0.22;
+      vent3D.group.visible = prog > 0.72;
+      vent3D.update(t);
       clouds.rotation.y = t * 0.34;
       clouds.material.opacity = 0.55 + Math.sin(prog * Math.PI) * 0.35;
       volcMat.opacity = Math.max(0.1, 0.9 - prog * 0.8);

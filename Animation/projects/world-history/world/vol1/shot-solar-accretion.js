@@ -56,9 +56,17 @@ export function createSolarAccretion3D() {
     asteroids.push({ mesh: m, dist, ang, y, spd: 0.3 + Math.random() * 0.5 });
   }
 
+  // Background Milky Way spiral galaxy visible during opening beat
+  const galaxy = createMilkyWayGalaxy(2400, 9.5);
+  galaxy.group.position.set(0, 1.8, -8.5);
+  galaxy.group.rotation.x = 0.55;
+  group.add(galaxy.group);
+
   return {
     group,
     update(t, prog) {
+      galaxy.group.visible = prog < 0.52;
+      galaxy.update(t);
       sun.scale.setScalar(0.85 + Math.min(0.25, prog * 0.4) + Math.sin(t * 4) * 0.02);
       corona.scale.setScalar(1.0 + Math.sin(t * 5) * 0.04);
       flareGrp.rotation.y = t * 0.3;
