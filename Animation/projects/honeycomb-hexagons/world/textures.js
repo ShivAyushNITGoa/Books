@@ -14,6 +14,24 @@ export function canvasTex(key, w, h, draw, opts = {}) {
 }
 export const FONT = 'Caption, Arial Black, sans-serif';
 
+// Image assets (the user's channel logo). film.js awaits ready() before the first frame,
+// so every rendered frame has the real pixels (no half-loaded textures in a render).
+const pending = [];
+export function imageTex(key, url) {
+  if (cache.has(key)) return cache.get(key);
+  const t = new T.Texture(); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+  pending.push(new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => { t.image = img; t.needsUpdate = true; resolve(); };
+    img.onerror = () => reject(new Error('image texture failed: ' + url));
+    img.src = new URL(url, import.meta.url).href;
+  }));
+  cache.set(key, t); return t;
+}
+export const ready = () => Promise.all(pending);
+/** The Mr. Syn channel logo (assets/mr-syn-logo.png, circular badge with transparent corners). */
+export const channelLogo = () => imageTex('channel-logo', '../assets/mr-syn-logo.png');
+
 function hexPath(g, x, y, r, rot = Math.PI / 6) {
   g.beginPath();
   for (let i = 0; i < 6; i++) { const a = rot + i * Math.PI / 3; g[i ? 'lineTo' : 'moveTo'](x + r * Math.cos(a), y + r * Math.sin(a)); }

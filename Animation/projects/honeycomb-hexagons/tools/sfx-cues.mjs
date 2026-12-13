@@ -22,6 +22,7 @@ const fills = cells.filter(isPantry).map(c => B.pantryFill + (c.x - 1) / 16.5 * 
 const plips = []; for (const f of fills.sort((a, b) => a - b)) if (!plips.length || f - plips.at(-1) > .2) plips.push(f);
 const logoTiles = Array.from({length: 19}, (_, i) => B.logoLift + .2 + hash(i, 7) * 1.4 + 2.0);
 const flakes = Array.from({length: 8}, (_, i) => B.waxFlakes - .2 + i * .14 + .55);
-const cues = {...B, circleDrops: circles, misfitDrops: misfits, hexClicks: hexes, board, puzzleClicks: puzzle.sort((a, b) => a - b), pantryPlips: plips, logoTiles: logoTiles.sort((a, b) => a - b), flakes};
+const cues = {...B, circleDrops: circles, misfitDrops: misfits, hexClicks: hexes, board, puzzleClicks: puzzle.sort((a, b) => a - b), pantryPlips: plips, logoTiles: logoTiles.sort((a, b) => a - b), flakes,
+  logoMorph: B.backdrop - .15, logoCoin: B.backdrop - .15 + .3};  // same constants as stations.js MORPH / coin pop
 writeFileSync(new URL('../audio/sfx-cues.json', import.meta.url), JSON.stringify(cues, null, 1) + '\n');
 console.log(Object.entries(cues).map(([k, v]) => `${k}:${Array.isArray(v) ? v.length + 'x' : (+v).toFixed(2)}`).join(' '));

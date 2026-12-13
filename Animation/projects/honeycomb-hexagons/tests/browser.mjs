@@ -29,6 +29,12 @@ try {
   // Story props follow the words: the cap is on Archie after "school"; NOPE and DEBT FREE gags are live.
   const names = await page.evaluate(() => { const s = window.__dbg.scene; return ['archie-architect', 'logo-bee', 'comb-cells', 'napper'].map(n => !!s.getObjectByName(n)); });
   assert.deepEqual(names, [true, true, true, true]);
+  // The channel logo is the real uploaded image (fully loaded) and is on screen for the brand line.
+  const logo = await page.evaluate(() => { window.setT(84.6); const o = window.__dbg.scene.getObjectByName('channel-logo');
+    const img = o.children[0].material.map.image; return {visible: o.visible, w: img?.naturalWidth, h: img?.naturalHeight}; });
+  assert.deepEqual(logo, {visible: true, w: 1024, h: 1024});
+  const hidden = await page.evaluate(() => { window.setT(80); return window.__dbg.scene.getObjectByName('channel-logo').visible; });
+  assert.equal(hidden, false, 'logo appears only when the cells transform');
   // Golden hour: the ending sky is warmer than the reveal-chapter daylight.
   const warmth = await page.evaluate(ts => ts.map(t => { window.setT(t); const c = document.querySelector('#film').getContext('2d');
     const a = c.getImageData(0, 0, c.canvas.width, Math.round(c.canvas.height * .75)).data; let r = 0, b = 0; for (let i = 0; i < a.length; i += 4) { r += a[i]; b += a[i + 2]; } return r / b; }), [1, 77.5]);

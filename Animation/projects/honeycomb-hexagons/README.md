@@ -12,7 +12,7 @@ On-screen title: "Why Are Honeycombs Hexagons?" Thumbnail: "BEES ARE ENGINEERS?!
 | reveal | 20.9–40.7 | RED = WASTED GAPS board morphs to hexagons, puzzle pieces snap into the comb, a WAX-SAVING METER compares shapes, a worker eats honey to make wax (energy meter), the pantry fills |
 | twist | 40.7–60.1 | "But wait", the ruler bee gets a NOPE; macro on the growing edge: round soft cells, a heat meter, shared walls settle into hexagons; NATURE AT WORK |
 | payoff | 60.1–74.7 | Pull back to the giant comb, Archie poses, tiny rooms (napper), the efficient structure, a teamwork swarm, DEBT FREE student-loan statement |
-| ending | 74.7–87.3 | Golden-hour wide, then the cells fly into the MR. SYN logo with a clean outro |
+| ending | 74.7–87.3 | Golden-hour wide; 19 comb cells fly off into a honeycomb cluster, which then transforms: the cells spin out into a honeycomb ring and the **Mr. Syn channel logo** (`assets/mr-syn-logo.png`, the user's badge) coin-flips in at the centre. Archie perches on top, with STAY CURIOUS below |
 
 ## Pipeline (from `Animation/`)
 ```
@@ -29,6 +29,6 @@ node projects/honeycomb-hexagons/tools/render.mjs --width 1440             # BLO
 
 **Sound.** The voice sits at −16 LUFS. Every effect is at least 16 dB under the voice (see `audio/sfx.json`), and the effect bus is about −32 dB relative to speech.
 - **Beds:** soft colony buzz, teamwork swarm, meadow air, pencil scribble.
-- **One-shots:** cap POP, disc tocks, misfit clacks and boing, hexagon clicks and sparkle, puzzle snaps, meter ticks and ding, NOPE stamp and buzzer, wax squishes, the dramatic reveal riser and shimmer at the wax transformation, DEBT FREE stamp, logo tile clicks, brand chime.
+- **One-shots:** cap POP, disc tocks, misfit clacks and boing, hexagon clicks and sparkle, puzzle snaps, meter ticks and ding, NOPE stamp and buzzer, wax squishes, the dramatic reveal riser and shimmer at the wax transformation, DEBT FREE stamp, logo tile clicks, ring swirl, logo coin-flip whoosh, brand chime.
 
 **Science scope.** This is a stylised explainer. It follows the current view that bees build roughly round cells and that warm, soft wax and the bees' work settle the shared walls into hexagons. The meters are illustrative, not measurements.

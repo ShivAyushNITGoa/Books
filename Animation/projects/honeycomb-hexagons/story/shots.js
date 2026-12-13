@@ -66,7 +66,7 @@ export const SHOTS = [
   // ───────── ENDING
   {id: 'smart', label: 'Nature builds smart (golden hour)', kind: 'wide', focus: [8, 206, 0], keys: [
     [B.smart + 1.7, [80, 178, 196], [6, 208, 0]], [B.logoLift + .2, [62, 188, 150], [8, 207, 6]]]},
-  {id: 'logo', label: 'Cells become the Mr. Syn logo', kind: 'logo', focus: [LOGO.x, LOGO.y + .2, LOGO.z], keys: [
-    [B.logoLift + 2.3, [12, 207.4, 44], [10, 206.4, 10]], [B.logoDone + .1, [10, 206.4, 29.4], [10, 205.7, 15]],
-    [B.end, [10, 206.3, 28.4], [10, 205.7, 15]]]},
+  {id: 'logo', label: 'Cells become the Mr. Syn logo', kind: 'logo', focus: [LOGO.x, LOGO.y + .9, LOGO.z], keys: [
+    [B.logoLift + 2.3, [12, 207.4, 44], [10, 206.4, 10]], [B.logoDone + .1, [10, 207.0, 31.6], [10, 206.4, 15]],
+    [B.end, [10, 206.95, 30.6], [10, 206.4, 15]]]},
 ];

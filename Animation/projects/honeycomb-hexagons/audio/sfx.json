@@ -3,7 +3,7 @@
  "method": "Procedural (numpy, seed 28), picture-locked to tools/sfx-cues.mjs; levels re speech RMS, peak cap -6 dB re speech peak, beds ducked under speech.",
  "speechRms": 0.17485,
  "mixScale": 1.0,
- "effectsUnderSpeechDb": -31.8,
+ "effectsUnderSpeechDb": -31.7,
  "minimumMarginUnderVoiceDb": 16.6,
  "voiceoverSha256": "349483aa656cc569713630b10f433602fff2976b5c698239e9c9d024fd5231e8",
  "beds": [
@@ -318,6 +318,22 @@
    "first": 80.353,
    "last": 81.554,
    "targetReSpeechDb": -30
+  },
+  {
+   "kind": "cells swirl out into the honeycomb ring",
+   "time": 82.277,
+   "duration": 1.1,
+   "targetReSpeechDb": -29,
+   "levelReSpeechDb": -29.0,
+   "marginUnderVoiceDb": 31.3
+  },
+  {
+   "kind": "channel logo coin-flips in",
+   "time": 82.577,
+   "duration": 0.8,
+   "targetReSpeechDb": -27,
+   "levelReSpeechDb": -27.0,
+   "marginUnderVoiceDb": 29.3
   },
   {
    "kind": "Mr. Syn brand chime",

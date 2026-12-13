@@ -229,11 +229,24 @@ export function buildStations(scene, comb) {
     mesh(g, new T.CylinderGeometry(R * 1.02, R * 1.02, .4, 6, 1, true).rotateX(Math.PI / 2), tileEdge, [0, 0, -.03]).rotation.z = Math.PI / 6;
     const dc = c.col - 0, dr = c.row - 30;
     const [tx, ty] = cellCenter(dc, 30 + dr), [ox, oy] = cellCenter(0, 30);
-    return {g, from: [c.x, c.y, DEPTH * .5], to: [LOGO.x + (tx - ox) * 1.18, LOGO.y + .9 + (ty - oy) * 1.18, LOGO.z], seed: hash(i, 7)};
+    return {g, off: [(tx - ox) * 1.18, (ty - oy) * 1.18], from: [c.x, c.y, DEPTH * .5], to: [LOGO.x + (tx - ox) * 1.18, LOGO.y + .9 + (ty - oy) * 1.18, LOGO.z], seed: hash(i, 7)};
   });
+  // The honeycomb cluster then transforms into the channel badge: the centre cell sinks into the
+  // logo, the other cells spin out into a honeycomb ring around it (top slot left for Archie).
+  const BADGE = [LOGO.x, LOGO.y + .9, LOGO.z], LOGO_R = 2.0, RING_R = 2.52;
+  const outer = tiles.filter(tl => Math.hypot(...tl.off) > .1).sort((a, b) => Math.atan2(a.off[1], a.off[0]) - Math.atan2(b.off[1], b.off[0]));
+  outer.forEach((tl, k) => { const a = Math.PI / 2 + Math.PI / outer.length + k * 2 * Math.PI / outer.length;
+    tl.ring = [BADGE[0] + RING_R * Math.cos(a), BADGE[1] + RING_R * Math.sin(a), BADGE[2]]; });
+  for (const tl of tiles) if (!tl.ring) { tl.ring = [...BADGE]; tl.centre = true; }
+  const coin = new T.Group(); coin.name = 'channel-logo'; group.add(coin); coin.position.set(BADGE[0], BADGE[1], BADGE[2] + .12);
+  const logoFace = new T.Mesh(new T.PlaneGeometry(2 * LOGO_R / .985, 2 * LOGO_R / .985),
+    new T.MeshBasicMaterial({map: TX.channelLogo(), transparent: true, alphaTest: .5, toneMapped: false, fog: false}));
+  logoFace.position.z = .24; coin.add(logoFace);
+  mesh(coin, new T.CylinderGeometry(LOGO_R * .995, LOGO_R * .995, .46, 64, 1, true).rotateX(Math.PI / 2), new T.MeshStandardMaterial({color: 0x0a3ccf, roughness: .35, metalness: .2, emissive: 0x06205a, emissiveIntensity: .4}));
+  mesh(coin, new T.CircleGeometry(LOGO_R * .995, 64), new T.MeshStandardMaterial({color: 0xf2b234, roughness: .35, emissive: 0x7a3a00, emissiveIntensity: .3}), [0, 0, -.235], [0, Math.PI, 0]);
+  const MORPH = TIMES.backdrop - .15;
   const backdrop = plane(group, TX.outroBackdrop(), 60, 60, [LOGO.x, LOGO.y, LOGO.z - 6], [0, 0, 0], {transparent: true, opacity: 0, depthWrite: false, emissive: 0xffffff, emissiveMap: TX.outroBackdrop(), emissiveIntensity: .75, fog: false});
   backdrop.renderOrder = -1;
-  const word = plane(group, TX.wordmark(), 6.2, 1.55, [LOGO.x, LOGO.y - 2.75, LOGO.z + .3], [0, 0, 0], {transparent: true, depthWrite: false, emissive: 0xffffff, emissiveMap: TX.wordmark(), emissiveIntensity: .35});
   const tag = plane(group, TX.tagline('STAY CURIOUS'), 5.4, .67, [LOGO.x, LOGO.y - 4.0, LOGO.z + .3], [0, 0, 0], {transparent: true, depthWrite: false, emissive: 0xffffff, emissiveMap: TX.tagline('STAY CURIOUS'), emissiveIntensity: .12});
   const logoBee = bee(group, {name: 'logo-bee', glasses: true, cap: true, scale: .8});
 
@@ -417,19 +430,24 @@ export function buildStations(scene, comb) {
       tiles.forEach((tl, i) => {
         const t0 = TIMES.logoLift + .2 + tl.seed * 1.4, u = smooth(clamp((t - t0) / 2.0));
         const arc = Math.sin(u * Math.PI);
-        tl.g.position.set(mix(tl.from[0], tl.to[0], u) + arc * (tl.seed - .5) * 6, mix(tl.from[1], tl.to[1], u) + arc * 2.5, mix(tl.from[2], tl.to[2], u));
-        const s = 1 + u * .18; tl.g.scale.set(s, s, s);
-        tl.g.rotation.set(arc * 1.5 * (tl.seed - .5), arc * 2.5, 0);
+        const v = smooth(clamp((t - MORPH - tl.seed * .25) / 1.1)), swirl = Math.sin(v * Math.PI);
+        const cx = mix(tl.from[0], tl.to[0], u) + arc * (tl.seed - .5) * 6, cy = mix(tl.from[1], tl.to[1], u) + arc * 2.5, cz = mix(tl.from[2], tl.to[2], u);
+        tl.g.position.set(mix(cx, tl.ring[0], v), mix(cy, tl.ring[1], v), mix(cz, tl.ring[2], v) + swirl * .8);
+        const s = (1 + u * .18) * (tl.centre ? 1 - v : 1 - .42 * v) * (1 + .05 * Math.sin(t * 3 + tl.seed * 6) * v); tl.g.scale.setScalar(Math.max(.001, s));
+        tl.g.rotation.set(arc * 1.5 * (tl.seed - .5), arc * 2.5, v * Math.PI * 2 / 3);
       });
       const bd = ramp(TIMES.backdrop - .6, TIMES.backdrop + .9, t);
       backdrop.material.opacity = bd; backdrop.visible = bd > 0;
       tileM.emissiveIntensity = .25 + .35 * bd + .6 * Math.exp(-Math.max(0, t - TIMES.brand) * 4) * (t > TIMES.brand ? 1 : 0);
-      const wm = pop(t, TIMES.brand - .45, .4);
-      word.visible = wm > 0; word.scale.setScalar(Math.max(.001, wm));
-      const tg = ramp(TIMES.brand + .4, TIMES.brand + 1.0, t);
+      // channel logo: coin-flips in from its honey back while the cells ring out; pulses on "Syn"
+      const lv = pop(t, MORPH + .3, .75);
+      coin.visible = lv > 0;
+      coin.scale.setScalar(Math.max(.001, lv) * (1 + .07 * (t > TIMES.brand ? Math.exp(-(t - TIMES.brand) * 5) : 0)));
+      coin.rotation.y = -Math.PI * (1 - smooth(clamp((t - MORPH - .3) / 1.05)));
+      const tg = ramp(TIMES.brand + .95, TIMES.brand + 1.5, t);
       tag.visible = tg > 0; tag.material.opacity = tg;
-      const lb = pop(t, TIMES.logoDone, .5);
-      logoBee.update(t, {hidden: lb <= 0, x: LOGO.x + 2.25, y: LOGO.y + 3.35 + Math.sin(t * 2.4) * .08, z: LOGO.z + .6, yaw: -.5, fly: 1, pitch: .15, cap: true, mouth: 'grin', armR: [-2.6, .4, .2 + Math.sin(t * 8) * .3], armL: [-.4, .3, .8]});
+      const lb = pop(t, MORPH + 1.15, .5);
+      logoBee.update(t, {hidden: lb <= 0, x: BADGE[0], y: BADGE[1] + RING_R + .55 + Math.sin(t * 2.4) * .06, z: LOGO.z + .5, yaw: 0, fly: 1, pitch: .15, cap: true, mouth: 'grin', armR: [-2.6, .4, .2 + Math.sin(t * 8) * .3], armL: [-.4, .3, .8]});
       logoBee.root.scale.setScalar(.8 * Math.max(.001, lb));
     },
   };

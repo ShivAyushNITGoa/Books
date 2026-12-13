@@ -3,6 +3,7 @@ import {buildWorld} from './world.js';
 import {stateAt, DURATION, FPS, SHOTS} from './direction/choreography.js';
 import {setCamera, auditCamera, project, FOV} from './direction/camera.js';
 import {drawOverlay} from './ui/overlay.js';
+import {ready as texturesReady} from './world/textures.js';
 import {clamp} from './direction/math.js';
 
 // The voice plays at its ORIGINAL speed and IS the clock: narration time == video time.
@@ -62,6 +63,7 @@ async function init() {
     renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
     world = buildWorld(scene);
+    await texturesReady();
     window.__dbg = {scene, camera, renderer, world, stateAt};
     window.setT = render; window.setCaptions = on => { cc = on; render(time); };
     window.auditCamera = () => auditCamera(WIDTH / HEIGHT);

@@ -204,6 +204,8 @@ place(chime((1319, 1661, 1976), .8), C['debt'] + .45, -33, 'debt-free ding')
 # ending
 place(whoosh(1.4, 300, 4500), C['logoLift'], -29, 'cells lift off the comb')
 group(C['logoTiles'], lambda i: click(.9, 1100 + 40 * (i % 6)), -30, 'logo tiles click together')
+place(shimmer(1.1, 2000, 9000), C['logoMorph'], -29, 'cells swirl out into the honeycomb ring')
+place(whoosh(.8, 500, 6000), C['logoCoin'], -27, 'channel logo coin-flips in')
 place(chime((1047, 1319, 1568, 2093), 2.2, .06), C['brand'] - .45, -21, 'Mr. Syn brand chime')
 
 bus = bed + fx; mix = voice + bus

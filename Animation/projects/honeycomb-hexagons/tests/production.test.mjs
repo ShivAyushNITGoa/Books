@@ -115,6 +115,8 @@ test('SFX are picture-locked, cover the brief and sit >= 16 dB under the voice',
   }
   const cues = JSON.parse(readFileSync(file('audio/sfx-cues.json'), 'utf8'));
   for (const [k, v] of Object.entries(TIMES)) assert.equal(cues[k], v, `cue ${k} matches the picture`);
+  assert.ok(Math.abs(cues.logoMorph - (TIMES.backdrop - .15)) < 1e-9, 'logo morph cue = stations.js MORPH');
+  assert.match(readFileSync(file('world/stations.js'), 'utf8'), /const MORPH = TIMES\.backdrop - \.15;/);
   assert.equal(sfx.voiceoverSha256.length, 64);
   assert.match(readFileSync(file('index.html'), 'utf8'), /src="delivery\/mix\.flac"/);
 });
@@ -127,4 +129,13 @@ test('render stays gated until the user authorizes this film; 2K wired through r
   assert.match(render, /Number\(o\.width\|\|1080\)/);
   assert.match(finish, /'2k' if W == 1440/);
   assert.doesNotMatch(finish, /atempo=/);
+});
+
+test("the outro uses the user's channel logo (assets/mr-syn-logo.png), loaded before the first frame", () => {
+  assert.ok(existsSync(file('assets/mr-syn-logo.png')));
+  const png = readFileSync(file('assets/mr-syn-logo.png'));
+  assert.equal(png.readUInt32BE(16), 1024); assert.equal(png.readUInt32BE(20), 1024);
+  assert.match(readFileSync(file('world/textures.js'), 'utf8'), /imageTex\('channel-logo', '\.\.\/assets\/mr-syn-logo\.png'\)/);
+  assert.match(readFileSync(file('film.js'), 'utf8'), /await texturesReady\(\);/);
+  assert.match(readFileSync(file('world/stations.js'), 'utf8'), /coin\.name = 'channel-logo'/);
 });
