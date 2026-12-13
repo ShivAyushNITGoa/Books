@@ -2,6 +2,7 @@
 // Recessed Glossy Amber Honey Pools, Geometry Lab, Warm Wax Morph, and Mr. Syn 3D Logo Medallion.
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 import { createDetailedBee } from './bee.js';
+import { createBeeswaxMaterial, createLiquidHoneyMaterial, createWoodMaterial } from './materials.js';
 
 // Build a morphable 2D contour (morph 0 = circle, morph 1 = crisp hexagon)
 function buildContourPoints(radius, morph, steps = 48) {
@@ -50,21 +51,14 @@ export function makeRealisticHoneycombCell(radius, depth, waxMat, liquidHoneyMat
 }
 
 export function buildHoneycombWorld(scene) {
-  // Realistic warm pale-gold beeswax material
-  const waxMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf4cf6b, emissive: 0x6b440a, emissiveIntensity: 0.14,
-    roughness: 0.42, metalness: 0.04, clearcoat: 0.35, clearcoatRoughness: 0.3
-  });
-  // Realistic deep translucent glossy amber liquid honey
-  const liquidHoneyMat = new THREE.MeshPhysicalMaterial({
-    color: 0xd97706, emissive: 0x92400e, emissiveIntensity: 0.28,
-    roughness: 0.06, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.05
-  });
+  // Cinematic PBR organic mottled beeswax + glossy liquid amber honey + wood grain
+  const waxMat = createBeeswaxMaterial();
+  const liquidHoneyMat = createLiquidHoneyMaterial();
   const warmWaxMat = new THREE.MeshPhysicalMaterial({
-    color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.32,
-    roughness: 0.35, metalness: 0.04, clearcoat: 0.5
+    color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.34,
+    roughness: 0.28, metalness: 0.04, clearcoat: 0.6, envMapIntensity: 1.5
   });
-  const woodFrameMat = new THREE.MeshStandardMaterial({ color: 0xa47148, roughness: 0.78 });
+  const woodFrameMat = createWoodMaterial('#9c6644');
   const circleMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.28, metalness: 0.18 });
   const squareMat = new THREE.MeshStandardMaterial({ color: 0xfb923c, roughness: 0.3, metalness: 0.15 });
   const triMat = new THREE.MeshStandardMaterial({ color: 0xa78bfa, roughness: 0.3, metalness: 0.15 });

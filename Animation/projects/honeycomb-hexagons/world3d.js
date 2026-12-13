@@ -6,6 +6,7 @@ import { buildFlora } from './world/flora.js';
 import { buildApiaryVillage } from './world/apiary.js';
 import { animateBeeWings } from './world/bee.js';
 import { buildHoneycombWorld } from './world/honeycomb.js';
+import { createGoldenHourEnvMap } from './world/materials.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -16,9 +17,12 @@ export function createVastHoneycombWorld(canvas) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(canvas.clientWidth || 540, canvas.clientHeight || 960, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.18;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
+  scene.environment = createGoldenHourEnvMap(renderer);
   scene.fog = new THREE.FogExp2(0xd8e8f8, 0.0065);
 
   const camera = new THREE.PerspectiveCamera(48, 9 / 16, 0.1, 600);
@@ -27,13 +31,32 @@ export function createVastHoneycombWorld(canvas) {
   const skyDome = createSkyDome();
   scene.add(skyDome);
 
-  scene.add(new THREE.HemisphereLight(0xfffbeb, 0x3f6212, 1.05));
-  const key = new THREE.DirectionalLight(0xfff3c4, 1.95);
-  key.position.set(18, 32, 22);
+  scene.add(new THREE.HemisphereLight(0xfffbeb, 0x3f6212, 0.95));
+  const key = new THREE.DirectionalLight(0xffebc2, 2.3);
+  key.position.set(22, 34, 24);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.near = 2;
+  key.shadow.camera.far = 120;
+  key.shadow.camera.left = -28;
+  key.shadow.camera.right = 28;
+  key.shadow.camera.top = 28;
+  key.shadow.camera.bottom = -28;
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x38bdf8, 0.78);
-  rim.position.set(-14, 10, -12);
+  const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
+  rim.position.set(-16, 12, -14);
   scene.add(rim);
+
+  // Subtle Volumetric Golden-Hour Sunbeam Light Shafts
+  const beamMat = new THREE.MeshBasicMaterial({
+    color: 0xfef08a, transparent: true, opacity: 0.065, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending
+  });
+  for (let i = 0; i < 6; i++) {
+    const beam = new THREE.Mesh(new THREE.ConeGeometry(4.5, 32, 16, 1, true), beamMat);
+    beam.position.set(-6 + i * 3.5, 11, 14 - i * 34);
+    beam.rotation.z = -0.32;
+    scene.add(beam);
+  }
 
   // Assemble each dedicated world element module
   buildTerrain(scene);
@@ -54,6 +77,10 @@ export function createVastHoneycombWorld(canvas) {
       const cam = cameraAt(partIdx, prog);
       camera.position.set(cam.position[0], cam.position[1], cam.position[2]);
       camera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
+      // Dynamic cinematic lens FOV: wide 54° aerials, 40° telephoto close-ups, 48° cathedral reveals
+      const targetFov = partIdx === 0 && prog < 0.25 ? 54 : (partIdx === 0 && prog > 0.45 && prog < 0.85 ? 40 : (partIdx === 3 && prog > 0.35 ? 39 : 48));
+      camera.fov += (targetFov - camera.fov) * 0.08;
+      camera.updateProjectionMatrix();
       skyDome.position.copy(camera.position);
 
       const indoorFactor = clamp((-camera.position.z - 8) / 26);
