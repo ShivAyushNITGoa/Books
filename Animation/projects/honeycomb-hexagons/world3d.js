@@ -36,7 +36,7 @@ export function createVastHoneycombWorld(canvas) {
   scene.environment = createGoldenHourEnvMap(renderer);
   scene.fog = new THREE.FogExp2(0xd8e8f8, 0.0065);
 
-  const camera = new THREE.PerspectiveCamera(48, 9 / 16, 0.1, 600);
+  const camera = new THREE.PerspectiveCamera(48, 9 / 16, 0.25, 450);
   camera.position.set(0, 5, 24);
 
   const sky = createAtmosphericSky();

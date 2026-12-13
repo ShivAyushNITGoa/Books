@@ -35,9 +35,10 @@ export function makeRealisticHoneycombCell(radius, depth, waxMat, liquidHoneyMat
   group.add(new THREE.Mesh(wallGeo, waxMat));
 
   if (fillLevel > 0) {
-    const poolShape = new THREE.Shape(buildContourPoints(radius - wallThickness * 0.92, morph));
+    const poolShape = new THREE.Shape(buildContourPoints(radius - wallThickness * 0.96, morph));
     const pool = new THREE.Mesh(new THREE.ShapeGeometry(poolShape), liquidHoneyMat);
-    pool.position.z = -depth * 0.5 + depth * fillLevel;
+    // Clean z-offset prevents coplanar z-fighting flicker
+    pool.position.z = -depth * 0.5 + depth * fillLevel + 0.02;
     group.add(pool);
   }
   return group;

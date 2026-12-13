@@ -11,9 +11,9 @@ export function buildZone6Outro(scene, { makeRealisticHoneycombCell, waxMat, liq
   const synOuter = makeRealisticHoneycombCell(3.3, 0.65, waxMat, liquidHoneyMat, 1, 0.0);
   const synInner = new THREE.Mesh(
     new THREE.CircleGeometry(2.55, 64),
-    new THREE.MeshBasicMaterial({ map: logoTex })
+    new THREE.MeshBasicMaterial({ map: logoTex, polygonOffset: true, polygonOffsetFactor: -1 })
   );
-  synInner.position.z = 0.38;
+  synInner.position.z = 0.52;
 
   const synRing = new THREE.Mesh(
     new THREE.TorusGeometry(3.65, 0.08, 12, 6),
