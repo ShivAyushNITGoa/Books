@@ -50,11 +50,6 @@
       <button class="btn" id="sfxBtn" title="Toggle SFX">🔊</button>
       <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
     </div>
-
-    <div id="overlay">
-      <h1>Volume 1 · Chapter 1: Before Anything</h1>
-      <button id="startBtn">▶ Play</button>
-    </div>
   </div>
 
   <script type="module">
@@ -209,7 +204,6 @@
     });
 
     const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00';
-    document.getElementById('startBtn').onclick = () => { document.getElementById('overlay').style.display = 'none'; loadPart(0, true); };
     playBtn.onclick = () => { playing = !playing; if (playing) { audio.play().catch(()=>{}); playBtn.textContent='⏸ Pause'; } else { audio.pause(); playBtn.textContent='▶ Play'; } };
     document.getElementById('prevBtn').onclick = () => loadPart(idx - 1, playing);
     document.getElementById('nextBtn').onclick = () => loadPart(idx + 1, playing);
