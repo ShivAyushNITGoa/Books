@@ -771,8 +771,33 @@ export const p5WallBridge = {
   framings:[{x:0,y:-36,zoom:1.14},{x:-30,y:-46,zoom:1.26}],
   draw(ctx,t,shot){
     D.skyGradient('#dfeaf3', '#f7f3e7');
-    D.hills(520, 54, 3.3, C.hillFar, -0.7, 80);
-    D.hills(560, 40, 6.1, C.hillMid, -0.45, 70);
+    // low cloud, and a valley roofscape seen through the arch: this is a crossing
+    for (let i=0;i<4;i++){
+      const bx0 = -600+i*380 + Math.sin(t*0.1+i)*36, by0 = 150 + (i%2)*24;
+      for (let k=0;k<4;k++)
+        circle(bx0+(k-1.5)*52, by0-Math.sin(k)*10, 28+((k*7)%9), withAlpha('#ffffff',0.55), null, 0, -0.8);
+    }
+    D.hills(452, 40, 3.3, C.hillFar, -0.74, 86);
+    D.hills(486, 30, 6.1, C.hillMid, -0.5, 74);
+    // the town the bridge serves: rooftops, a spire and smoke
+    for (let i=0;i<11;i++){
+      const hx = -300 + i*56, hh = 30 + ((i*37)%26);
+      poly([[hx-22,462],[hx-22,462-hh],[hx,462-hh-16],[hx+22,462-hh],[hx+22,462]],
+           withAlpha(i%2?'#d9cbb4':'#cbbda6',0.95), null, 0, 0.02);
+      poly([[hx-24,462-hh],[hx+24,462-hh],[hx,462-hh-16]], withAlpha('#a8553f',0.9), null, 0, 0.021);
+      if (i%4===2){
+        for (let k=0;k<3;k++)
+          line([[hx+8,462-hh-18-k*12],[hx+14+Math.sin(t+k)*8,462-hh-30-k*12]], withAlpha('#ffffff',0.30), 5, 0.022);
+      }
+    }
+    poly([[132,462],[132,382],[152,382],[152,462]], withAlpha('#cfc2aa',0.95), null, 0, 0.022);
+    poly([[126,382],[158,382],[142,344]], withAlpha('#8b6a4f',0.95), null, 0, 0.023);
+    // the river running under the arch
+    poly([[-360,466],[360,466],[420,520],[-420,520]], withAlpha('#7fa8c4',0.9), null, 0, 0.03);
+    for (let i=0;i<9;i++){
+      const ry = 472+((i*7)%42);
+      line([[-320+((i*71)%600), ry],[-260+((i*71)%600), ry]], withAlpha('#ffffff',0.22), 2, 0.032);
+    }
     const dy = 482, span = 700, rise = 250, thick = 42;
 
     // abutments first, so the arch can bury itself in them
@@ -987,23 +1012,45 @@ export const p5Orchestra = {
   framings:[{x:0,y:-6,zoom:1.04},{x:-40,y:-14,zoom:1.14}],
   draw(ctx,t,shot){
     D.skyGradient('#f6e7cf', '#fdf6e8');
-    D.hills(520, 40, 2.2, C.hillFar, -0.6, 80);
-    const dy = 470, tw = 240;
-    // one cable-stayed bridge, seen as a harp
+    D.hills(392,46,2.2,C.hillFar,-0.74,86);
+    D.hills(424,32,6.1,C.hillMid,-0.58,76);
+    water(500,t,{depth:0.18,calm:0.8,h:900});
+    const dy = 356, tw = 310;
+    // one cable-stayed bridge, seen as a harp: two pylon legs, stays fanning DOWN
+    // from the heads to the deck. (This used to be drawn inverted.)
     for (const s of [-1,1]){
-      box(s*tw, dy-260, 30, 520, C.concreteLight || C.concrete,
+      pier(s*tw, dy+18, 506, 30, {depth:0.06, color:C.concreteDark});
+      box(s*tw, dy-150, 26, 336, C.concreteLight || C.concrete,
         {top:shade(C.concrete,0.16), side:shade(C.concrete,-0.22), sideW:12, sideH:8,
          stroke:withAlpha(C.ink,0.4), lw:1.4, depth:0.1});
-      for (let i=1;i<=7;i++){
-        const x1 = s*(tw-14), y1 = dy-470 + i*46;
-        const x2 = s*(tw-24 - i*52), y2 = dy-14;
-        line([[x1,y1],[x2,y2]], withAlpha(C.steelDark,0.85), 2.4, 0.11);
+      // stays fan out along the deck instead of piling up at midspan
+      for (let i=1;i<=5;i++){
+        const x1 = s*(tw-6), y1 = dy-268 + i*36;
+        // keep every stay on its own side of the pylon
+        const reach = (tw-60) * (1 - (i-0.6)/5.4);
+        const x2 = s*Math.max(44, reach), y2 = dy-16;
+        line([[x1,y1],[x2,y2]], withAlpha(C.steelDark,0.85), 2.2, 0.11);
+        circle(x2, dy-16, 3.2, withAlpha(C.steelDark,0.9), null, 0, 0.112);
       }
     }
     deck(-560, 560, dy, {depth:0.05, thick:16, rail:false});
+    // kerb and lamps, and a couple of vehicles crossing the harp
+    line([[-560,dy-18],[560,dy-18]], C.concreteLight||C.concrete, 2.4, 0.115);
+    for (let x=-520;x<520;x+=56) line([[x,dy-18],[x,dy-6]], withAlpha(C.ink,0.24), 1.5, 0.115);
+    for (let i=0;i<2;i++)
+      vehicle(i?'truck':'car', -420+i*640+((t*90)%160), dy-26, 0.85, {depth:0.12, squash:0.2, t});
+    // a podium under the conductor, so they are not floating over the water
+    box(0, 570, 156, 26, '#8a5a34',
+      {top:'#a06a3e', side:'#6b4425', sideW:12, sideH:7, stroke:withAlpha(C.ink,0.4), lw:1.5, depth:0.19});
+    D.groundShadow(0, 592, 96, 11, 0.2, 0.19);
+    // legs and shoes, so he is standing on the podium
+    for (const s2 of [-1,1]){
+      line([[s2*12, 560],[s2*15, 596]], C.navy, 13, 0.23);
+      roundRect(s2*16, 600, 24, 12, 5, C.ink, null, 0, 0.24);
+    }
     // a conductor's baton, and a tiny conductor who has lost control
     const wave = Math.sin(t*6.2);
-    const cxp = 0, cyp = 300;
+    const cxp = 0, cyp = 448;
     circle(cxp, cyp, 34, '#f2d8bb', C.ink, 2.6, 0.24);
     for (const [hx,hy,r] of [[-22,-24,15],[0,-31,17],[22,-24,14]])
       circle(cxp+hx, cyp+hy, r, '#2c3550', null, 0, 0.25);
@@ -1021,8 +1068,8 @@ export const p5Orchestra = {
       circle(x, y, 8, withAlpha(C.ink, 0.8*(1-u)), null, 0, 0.2);
       line([[x+8,y],[x+8,y-30]], withAlpha(C.ink, 0.8*(1-u)), 3, 0.2);
     }
-    BD.kapow('NOT A PIANO', -300, 130, {size:38, color:'#d94f45', rot:-0.05, alpha:0.9});
-    label('CABLE-STAYED, 7 STRINGS PER SIDE', 0, dy+70, '#fff', 0.12, 13);
+    BD.kapow('NOT A PIANO', -330, 128, {size:36, color:'#d94f45', rot:-0.05, alpha:0.9});
+    label('CABLE-STAYED · THE STAYS ARE THE STRINGS', 0, 644, '#fff', 0.12, 13);
   }
 };
 
@@ -1032,6 +1079,12 @@ export const p8Tired = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-6,zoom:1.12}],
   draw(ctx,t,shot){
     plate('#8fb0a6');
+    // a workshop floor, a skirting line, and a shadow under each half
+    poly([[-660,556],[660,556],[660,700],[-660,700]], withAlpha('#5f7d73',0.40), null, 0, 0.05);
+    line([[-660,556],[660,556]], withAlpha('#22303f',0.28), 2.8, 0.055);
+    for (let i=0;i<16;i++)
+      line([[-640+i*84,560],[-620+i*84,556]], withAlpha('#22303f',0.16), 2, 0.055);
+    line([[0,120],[0,556]], withAlpha(C.ink,0.18), 2, 0.05);
     const ground = 540;
     const halves = [
       {x:-330, label:'NEW', fresh:1},
