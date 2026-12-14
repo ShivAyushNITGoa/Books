@@ -9,11 +9,11 @@ export function buildSky(scene, renderer) {
   /* ── sky vault ─────────────────────────────────────────────────────── */
   const tex = canvasTex('day-sky-v2', 1024, 512, (g, W, H) => {
     const grad = g.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0.00, '#2b64c4');
-    grad.addColorStop(0.30, '#4f8ed8');
-    grad.addColorStop(0.58, '#8fc0ea');
-    grad.addColorStop(0.80, '#cfe4f4');
-    grad.addColorStop(1.00, '#f2ede2');
+    grad.addColorStop(0.00, '#2560c8');
+    grad.addColorStop(0.30, '#4d8ed8');
+    grad.addColorStop(0.58, '#87bce8');
+    grad.addColorStop(0.80, '#c9e0f2');
+    grad.addColorStop(1.00, '#e6edf2');
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
 
     const rnd = rng(20260125);
@@ -31,9 +31,10 @@ export function buildSky(scene, renderer) {
     }
     g.globalAlpha = 1;
 
-    // fair-weather cumulus: grey bellies, bright tops
-    for (let i = 0; i < 16; i++) {
-      const cx = rnd() * W, cy = H * (0.34 + rnd() * 0.30), s = 30 + rnd() * 70;
+    // fair-weather cumulus: kept HIGH (canvas y .22–.44 ≈ 40–60° elevation) so
+    // eye-level beats see blue sky, not cloud bellies
+    for (let i = 0; i < 8; i++) {
+      const cx = rnd() * W, cy = H * (0.22 + rnd() * 0.22), s = 20 + rnd() * 40;
       // shadow belly
       for (let p = 0; p < 5; p++) {
         const px = cx + (rnd() - 0.5) * s * 2.2, py = cy + s * 0.16 + (rnd() - 0.5) * s * 0.4;
@@ -101,13 +102,13 @@ export function buildSky(scene, renderer) {
   hills.position.y = 9;
   scene.add(hills);
 
-  scene.fog = new T.FogExp2(0xd9e7f3, 0.0044);
+  scene.fog = new T.FogExp2(0xcfe2f2, 0.0032);
 
   /* ── lighting: warm key, cool restrained fill ──────────────────────── */
-  const hemi = new T.HemisphereLight(0xbfd8ff, 0x8f8874, 0.5);
+  const hemi = new T.HemisphereLight(0xbfd8ff, 0x8f8874, 0.4);
   scene.add(hemi);
 
-  const sunLight = new T.DirectionalLight(0xffeecd, 2.5);
+  const sunLight = new T.DirectionalLight(0xfff0d8, 2.65);
   sunLight.position.set(12, 56, 50);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
@@ -119,7 +120,7 @@ export function buildSky(scene, renderer) {
   scene.add(sunLight);
 
   // gentle cool bounce from the north so shadow sides stay readable
-  const bounce = new T.DirectionalLight(0xcfe0f4, 0.45);
+  const bounce = new T.DirectionalLight(0xcfe0f4, 0.32);
   bounce.position.set(-18, 22, -30);
   scene.add(bounce);
 
@@ -143,7 +144,7 @@ export function buildSky(scene, renderer) {
   const pmrem = new T.PMREMGenerator(renderer);
   const envRT = pmrem.fromEquirectangular(envTex);
   scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.85;
+  scene.environmentIntensity = 0.68;
   pmrem.dispose();
 
   return {dome, update() {}};

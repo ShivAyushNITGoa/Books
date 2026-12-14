@@ -623,6 +623,25 @@ export function buildStation(scene) {
   aFrame.position.set(3.1, 0, 2.6);
   aFrame.rotation.y = -0.55;
   group.add(aFrame);
+  // floor roundel + cone: focal point for the t75-77 return sweep across the court
+  const roundel = decal(2.6, 2.6, (g, W, H) => {
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(232,163,60,0.95)'; g.lineWidth = 16;
+    g.beginPath(); g.arc(W / 2, H / 2, W * 0.4, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = 'rgba(232,163,60,0.95)';
+    g.font = '900 54px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('KEEP CLEAR', W / 2, H / 2);
+  }, 'roundel', 0.013);
+  roundel.position.set(5.6, 0.013, 4.4);
+  group.add(roundel);
+  const coneG = new T.Group();
+  const coneBody = new T.Mesh(new T.ConeGeometry(0.16, 0.5, 12), M.paintAmber);
+  coneBody.position.y = 0.3;
+  coneBody.castShadow = true;
+  coneG.add(coneBody);
+  coneG.add(at(box(0.36, 0.05, 0.36, mat(0x1a1c20, 0.8)), 0, 0.03, 0));
+  coneG.position.set(4.6, 0, 3.6);
+  group.add(coneG);
 
   /* pigeons: one pecks on the court through the dive, one bursts to the
      canopy roof as the camera skims past (all motion = pure function of t) */

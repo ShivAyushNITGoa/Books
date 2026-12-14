@@ -36,6 +36,18 @@ function render(t) {
   world.update(state, camera);
   renderer.render(scene, camera);
   ctx.drawImage(renderer.domElement, 0, 0, WIDTH, HEIGHT);
+  // grade: gentle vignette + warm overlay lift (cheap, two fills)
+  const vg = ctx.createRadialGradient(
+    WIDTH / 2, HEIGHT / 2, Math.min(WIDTH, HEIGHT) * 0.45,
+    WIDTH / 2, HEIGHT / 2, Math.max(WIDTH, HEIGHT) * 0.78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(8,12,20,0.26)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.fillStyle = 'rgba(255,172,84,0.085)';
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.globalCompositeOperation = 'source-over';
   drawOverlay(ctx, WIDTH, state, camera, narration, cc);
   window.frameInfo = telemetry(state);
   document.querySelector('#seek').value = time;
@@ -119,8 +131,8 @@ async function init() {
     renderer.setSize(WIDTH, HEIGHT, false);
     renderer.setPixelRatio(1);
     renderer.outputColorSpace = T.SRGBColorSpace;
-    renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     world = buildWorld(scene, renderer);

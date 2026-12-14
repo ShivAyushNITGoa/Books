@@ -37,7 +37,7 @@ export function canvasTex(key, w, h, draw) {
   draw(c.getContext('2d'), w, h);
   const tex = new T.CanvasTexture(c);
   tex.colorSpace = T.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   tex.name = key;
   return tex;
 }
@@ -91,12 +91,12 @@ function mottle(g, W, H, seed, n, r0, r1, col, alpha) {
 
 /** Worn asphalt: aggregate speckle, patches, hairline cracks. */
 export function asphaltTex(repeat = 1) {
-  const tex = procTex('asphalt-v2', 512, 512, (g, W, H) => {
-    g.fillStyle = '#43464d'; g.fillRect(0, 0, W, H);
-    mottle(g, W, H, 11, 60, 30, 90, '58,60,66', 0.5);
-    mottle(g, W, H, 12, 40, 20, 70, '30,31,35', 0.55);
-    speckle(g, W, H, 13, 9000, 52, 118, 0.5);
-    speckle(g, W, H, 14, 2600, 24, 40, 0.6);
+  const tex = procTex('asphalt-v3', 512, 512, (g, W, H) => {
+    g.fillStyle = '#33363d'; g.fillRect(0, 0, W, H);
+    mottle(g, W, H, 11, 60, 30, 90, '52,55,62', 0.6);
+    mottle(g, W, H, 12, 40, 20, 70, '22,23,27', 0.65);
+    speckle(g, W, H, 13, 11000, 58, 132, 0.6);
+    speckle(g, W, H, 14, 3200, 18, 34, 0.7);
     // tar seams + hairline cracks
     const rnd = rng(15);
     g.strokeStyle = 'rgba(24,25,28,0.7)'; g.lineWidth = 1.4;
@@ -121,13 +121,13 @@ export function asphaltTex(repeat = 1) {
 
 /** Poured concrete: warm grey with mottling and control joints. */
 export function concreteTex(repeat = 1, seed = 21) {
-  const tex = procTex(`concrete-${seed}`, 512, 512, (g, W, H) => {
-    g.fillStyle = '#b7b1a4'; g.fillRect(0, 0, W, H);
-    mottle(g, W, H, seed, 70, 26, 80, '150,144,132', 0.5);
-    mottle(g, W, H, seed + 1, 50, 20, 60, '205,199,186', 0.55);
-    speckle(g, W, H, seed + 2, 6000, 120, 175, 0.4);
-    speckle(g, W, H, seed + 3, 1500, 88, 110, 0.5);
-    g.strokeStyle = 'rgba(90,86,78,0.55)'; g.lineWidth = 2;
+  const tex = procTex(`concrete-${seed}-v2`, 512, 512, (g, W, H) => {
+    g.fillStyle = '#aca595'; g.fillRect(0, 0, W, H);
+    mottle(g, W, H, seed, 70, 26, 80, '136,130,118', 0.6);
+    mottle(g, W, H, seed + 1, 50, 20, 60, '198,192,178', 0.6);
+    speckle(g, W, H, seed + 2, 7500, 118, 182, 0.5);
+    speckle(g, W, H, seed + 3, 2000, 78, 102, 0.6);
+    g.strokeStyle = 'rgba(74,70,62,0.7)'; g.lineWidth = 2.5;
     g.strokeRect(0.5, 0.5, W - 1, H - 1);
     g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke();
     g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
@@ -245,7 +245,10 @@ lazy('concreteFine', () => fresh({map: concreteTex(2, 23), roughness: 0.9}));
 lazy('kerb', () => fresh({map: concreteTex(1, 27), color: 0xd9d4c6, roughness: 0.88}));
 lazy('steel', () => fresh({map: brushedTex('h'), color: 0xb9bec6, roughness: 0.42, metalness: 0.85}));
 lazy('steelV', () => fresh({map: brushedTex('v', 33), color: 0xb2b7bf, roughness: 0.45, metalness: 0.85}));
+lazy('steelVDark', () => fresh({map: brushedTex('v', 34), color: 0x79818c, roughness: 0.44, metalness: 0.88}));
+lazy('deckDark', () => fresh({map: concreteTex(2, 23), color: 0x8d887c, roughness: 0.92}));
 lazy('steelDark', () => fresh({map: brushedTex('h', 35), color: 0x565b63, roughness: 0.5, metalness: 0.8}));
+lazy('gunmetal', () => fresh({map: brushedTex('h', 39), color: 0x69727d, roughness: 0.36, metalness: 0.92}));
 lazy('chrome', () => fresh({color: 0xdfe3e8, roughness: 0.16, metalness: 1.0}));
 lazy('alu', () => fresh({map: brushedTex('h', 37), color: 0xd4d8dd, roughness: 0.34, metalness: 0.9}));
 lazy('brass', () => fresh({color: 0xc9a24a, roughness: 0.3, metalness: 0.95}));
@@ -259,7 +262,7 @@ lazy('brick', () => fresh({map: brickTex('warm'), roughness: 0.95}));
 lazy('brickCool', () => fresh({map: brickTex('cool', 73), roughness: 0.95}));
 lazy('paintCream', () => fresh({map: paintTex('#e8e0cd'), color: 0xffffff, roughness: 0.55, metalness: 0.15}));
 lazy('paintRed', () => fresh({map: paintTex('#c23a2e'), color: 0xffffff, roughness: 0.5, metalness: 0.2}));
-lazy('paintRedDeep', () => fresh({map: paintTex('#8e2721'), color: 0xffffff, roughness: 0.52, metalness: 0.2}));
+lazy('paintRedDeep', () => fresh({map: paintTex('#b0352c'), color: 0xffffff, roughness: 0.5, metalness: 0.2}));
 lazy('paintAmber', () => fresh({map: paintTex('#e8a33c'), color: 0xffffff, roughness: 0.55, metalness: 0.15}));
 lazy('paintTeal', () => fresh({map: paintTex('#2e6f74'), color: 0xffffff, roughness: 0.55, metalness: 0.18}));
 lazy('paintSlate', () => fresh({map: paintTex('#3a4149'), color: 0xffffff, roughness: 0.6, metalness: 0.2}));

@@ -14,7 +14,7 @@ import {
 } from './kit.js';
 import {T as TIMES} from '../direction/timing.js';
 
-const CUT = emissive(0xff4433, 1.1);
+const CUT = emissive(0xff4433, 1.5);
 const CHEV_UP = new T.Vector3(0, 1, 0);
 
 function arcBandX(rOut, rIn, a0, a1, depth, material) {
@@ -129,7 +129,7 @@ function helixCurve(x0, x1, radius, turns) {
 
 function buildNozzle(items) {
   const g = new T.Group();
-  const shellM = M.steel;               // textured brushed steel (redesign)
+  const shellM = M.gunmetal;            // dark gunmetal: hero silhouette (rebuild)
   const steel = mat(0x7d8894, 0.4, 0.8);
   const dark = mat(0x1a1c20, 0.85);
 
@@ -154,12 +154,12 @@ function buildNozzle(items) {
   const brand = new T.Mesh(new T.PlaneGeometry(1.2, 0.3), fresh({
     map: brandTex(), roughness: 0.6,
   }));
-  brand.position.set(7.9, -0.1, 0.56);
+  brand.position.set(7.9, -0.11, 0.578);   // proud of the red band (rebuild)
   g.add(brand);
   const caution = new T.Mesh(new T.PlaneGeometry(0.5, 0.45), fresh({
     map: cautionTex(), roughness: 0.6,
   }));
-  caution.position.set(5.6, -0.28, 0.49);
+  caution.position.set(5.6, -0.31, 0.53);  // proud of the red band (rebuild)
   g.add(caution);
 
   // ── machined furniture: segment collars, stiffener ribs, brand paint ──
@@ -168,10 +168,14 @@ function buildNozzle(items) {
     collar.position.x = cx;
     g.add(collar);
   }
-  // painted brand band near the butt (station identity on the hero prop)
-  const redBand = arcBandX(0.575, 0.545, Math.PI / 2, Math.PI * 2, 2.2, M.paintRedDeep);
-  redBand.position.x = 6.9;
+  // painted brand band — spans mid-body so venturi/air/tip frames all carry colour
+  const redBand = arcBandX(0.568, 0.545, Math.PI / 2, Math.PI * 2, 6.1, M.paintRedDeep);
+  redBand.position.x = 3.0;
   g.add(redBand);
+  // black scuff band right behind the tip: contrast anchor for the closeups
+  const scuff = arcBandX(0.566, 0.545, Math.PI / 2, Math.PI * 2, 0.9, M.rubber);
+  scuff.position.x = 1.7;
+  g.add(scuff);
   // longitudinal ribs on the closed quadrants (never across the cut window)
   for (const phi of [Math.PI, Math.PI * 3 / 4, Math.PI * 5 / 4, Math.PI * 3 / 2]) {
     const rib = box(9.5, 0.05, 0.13, M.steelDark, 4.75,
@@ -352,6 +356,17 @@ function buildNozzle(items) {
   }
   // back wall + screws (the shell is a machined part)
   handle.add(at(box(4.0, 1.7, 0.04, fresh({color: 0x141c26, roughness: 0.15, metalness: 0.5, transparent: true, opacity: 0.55, depthWrite: false})), 12.45, 0.1, -0.8));
+  // machined faceplate behind the mechanism: panel lines + rivet rows
+  handle.add(at(box(3.7, 1.4, 0.05, M.steelDark), 12.45, 0.1, -0.74));
+  for (let rx = 10.75; rx <= 14.15; rx += 0.48) {
+    for (const ry of [0.68, -0.48]) {
+      const riv = cyl(0.03, 0.03, 0.05, M.chrome, 8);
+      riv.rotation.x = Math.PI / 2;
+      riv.position.set(rx, ry, -0.7);
+      handle.add(riv);
+    }
+  }
+  handle.add(at(box(3.7, 0.04, 0.05, M.chrome), 12.45, 0.1, -0.7));
   for (const [sx, sy] of [[10.7, 0.75], [14.2, 0.75], [10.7, -0.55], [14.2, -0.55]]) {
     const screw = cyl(0.05, 0.05, 0.04, M.brass, 10);
     screw.rotation.x = Math.PI / 2; screw.position.set(sx, sy, -0.78);
@@ -436,7 +451,7 @@ function buildNozzle(items) {
 
 function buildTankNeck(items) {
   const g = new T.Group();
-  const wallM = M.steelV;               // vertically brushed tank plate (redesign)
+  const wallM = M.steelVDark;           // dark brushed tank plate (rebuild: tip-zone contrast)
   const innerM = mat(0x3c434c, 0.7, 0.4);
   // tank box: west/north/east walls + floor, south side open (cutaway)
   g.add(at(box(0.25, 4.1, 5.0, wallM), 4.62, 2.95, 6.0));
@@ -548,9 +563,9 @@ function buildTankNeck(items) {
 
 function buildPlinth(scene, items) {
   const g = new T.Group();
-  const deck = M.concreteFine;          // poured concrete deck (redesign)
+  const deck = M.deckDark;              // darker poured deck (rebuild: tip-zone contrast)
   g.add(at(box(23, 0.9, 8, deck), 15.5, 0.45, 6));
-  g.add(at(box(23.2, 0.1, 8.2, M.concrete), 15.5, 0.9, 6));
+  g.add(at(box(23.2, 0.1, 8.2, M.deckDark), 15.5, 0.9, 6));
   g.add(at(box(23, 0.07, 0.35, mat(0xd8b23c, 0.7)), 15.5, 0.94, 9.8));
   // brushed trim along the deck edges + hazard stripe along the base
   const trimM = mat(0x9aa6b4, 0.3, 0.9);
@@ -676,7 +691,7 @@ export function buildExhibit(scene) {
   const heroA = new T.PointLight(0xffe2b8, 60, 17, 1.8);
   heroA.position.set(8.5, 8.5, 8.6);
   group.add(heroA);
-  const heroB = new T.PointLight(0xffddb0, 50, 15, 1.8);
+  const heroB = new T.PointLight(0xffddb0, 75, 15, 1.8);
   heroB.position.set(19.5, 8.8, 8.7);
   group.add(heroB);
   const heroFill = new T.PointLight(0xd4e6ff, 26, 19, 1.9);
@@ -715,7 +730,7 @@ export function buildExhibit(scene) {
   const rim = new T.PointLight(0x8fb8ff, 42, 26, 1.8);
   rim.position.set(22, 9, 1);
   group.add(rim);
-  const inner = new T.PointLight(0xcfe4ff, 20, 12, 1.9);
+  const inner = new T.PointLight(0xcfe4ff, 35, 12, 1.9);
   inner.position.set(18.6, 7.4, 7.6);
   group.add(inner);
   const neckLight = new T.PointLight(0xffd9a0, 22, 12, 1.9);

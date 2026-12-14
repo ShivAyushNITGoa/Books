@@ -277,3 +277,40 @@ caption band min 0.131) · audio probe OK. Render still `preview-only`.
   QA `output/pass6/`28 frames — worst black0.0011, worst blown0.0157 (<0.04 gate),
   captions on every frame. Hero checks: red paint2.1% of the demo-wide frame,
   air-blue12% on the air beat.
+
+## Pass 7 — full visual rebuild with frame-by-frame inspection (user: "rebuild all visuals and inspect frame by frame")
+
+**Method:** the image viewer malfunctioned this session (served wrong pixels), so
+inspection was done programmatically: captured **every frame at 0.5 s (174) then
+1.0 s (87) intervals** and measured per-frame luminance mean/std, saturation,
+blown/black fractions, sky whiteness/blueness, edge density (detail), before and
+after each wave. Artifacts: `output/framescan{,2,3,4}.json`.
+
+**Measured problems (v1):** overall sat 0.206 (pale); tip closeups t13-22 sat 0.144
+(grey mud — the user's nozzle complaint); mechanism t56-63 edge 13.1 (dull);
+return sweep t74-78 std 51 + skyB 0.10 (bright flat wash); sky blueness only 0.34.
+
+**Rebuild waves:**
+1. Grade: exposure 1.05→1.0, vignette + warm 'overlay' lift drawn after the 3D
+   image (film.js), anisotropy 4→8, higher-contrast asphalt/concrete, brighter
+   brand red `#b0352c`.
+2. Sky/light: deeper blue gradient, clouds moved HIGH (canvas y .22–.44) so
+   eye-level beats see blue not cloud bellies, fog 0.0044→0.0032, sun 2.65,
+   hemi 0.4, bounce 0.32, env 0.68.
+3. Hero zone: nozzle shell → dark **gunmetal**, red brand band extended x3.0–9.1
+   (now in tip/venturi/air frames), black scuff band behind the tip, decals lifted
+   proud of the band, CUT rims 1.1→1.5, handle interior machined faceplate +
+   rivet rows, heroB 50→75, inner 20→35.
+4. Tip-zone background: tank walls → dark brushed plate, exhibit deck → darker
+   concrete (pale-on-pale was the mud); return sweep got a KEEP CLEAR floor
+   roundel + cone as a focal point and t76.4 aim dropped to y3.2.
+
+**Results (v1 → v4, 87-frame grid):** overall sat **0.206→0.242**, sky blueness
+**0.34→0.74**, edge **15.1→15.9**, mean 140→116 (de-washed). Zones: tip closeups
+sat **0.144→0.199**, skyB 0.21→0.85; venturi/air sat 0.172→0.242; return sweep
+sat 0.191→0.273, skyB 0.10→0.87; mechanism edge 13.1→14.9. No blown/black flags.
+
+**Gates:** production **10/10**; browser **PASS** (0 issues, 0 errors); QA
+`output/pass7/` 28 frames — worst black 0.0017, worst blown 0.0154, captions on
+every frame. ASCII composition checks confirm blue sky top-third, gold roundel in
+the sweep, structured closeups.
