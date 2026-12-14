@@ -10,7 +10,7 @@
  * +y up, +z south (the open cut faces up-south, toward the camera rail).
  */
 import {
-  T, mat, fresh, emissive, box, cyl, ball, at, rod, arcBand, canvasTex, sign, haloSprite, M,
+  T, mat, fresh, emissive, box, cyl, ball, at, rod, arcBand, canvasTex, sign, haloSprite, decal, M,
 } from './kit.js';
 import {T as TIMES} from '../direction/timing.js';
 
@@ -592,6 +592,24 @@ function buildPlinth(scene, items) {
   diamond.rotation.z = Math.PI / 4;
   diamond.position.set(24.6, 0.5, 10.03);
   g.add(diamond);
+  // contact AO pools around the plinth base (grounded, not sticker-floating)
+  const aoDraw = (g, W, H) => {
+    const gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.1,
+      W / 2, H / 2, Math.min(W, H) * 0.5);
+    gr.addColorStop(0, 'rgba(8,10,14,0.5)');
+    gr.addColorStop(0.6, 'rgba(8,10,14,0.22)');
+    gr.addColorStop(1, 'rgba(8,10,14,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  };
+  for (const [k, w, h, x, z] of [
+    ['ao-pl-s', 24, 1.6, 15.5, 10.85], ['ao-pl-n', 24, 1.6, 15.5, 1.15],
+    ['ao-pl-w', 1.6, 9.6, 3.2, 6], ['ao-pl-e', 1.6, 9.6, 27.9, 6],
+    ['ao-post', 1.8, 1.8, 27.4, 6],
+  ]) {
+    const d = decal(w, h, aoDraw, k, 0.017);
+    d.position.set(x, 0.017, z);
+    g.add(d);
+  }
   // hazard band also on the plinth's west/east faces (seen on approach/exit)
   const hazardW = new T.Mesh(new T.PlaneGeometry(7.9, 0.3), hazard.material);
   hazardW.rotation.y = -Math.PI / 2;

@@ -569,6 +569,43 @@ export function buildStation(scene) {
   car.position.set(0.5, 0, -6);
   group.add(car);
 
+  /* 'every time you fill up' — the live fuel line: pump holster → ground sag
+     → up into the car's open filler (narration-correct story detail) */
+  const feedHose = tube([
+    [-4.36, 1.10, -6.40], [-3.90, 0.60, -6.15], [-3.20, 0.32, -5.85],
+    [-2.30, 0.34, -5.50], [-1.60, 0.62, -5.28], [-1.05, 1.05, -4.85],
+  ], 0.05, M.rubber, 48, 10);
+  group.add(feedHose);
+
+  /* contact ambient occlusion: soft ground pools so nothing reads as a sticker */
+  const ao = (key, w, h, x, y, z) => {
+    const d = decal(w, h, (g, W, H) => {
+      const gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.1,
+        W / 2, H / 2, Math.min(W, H) * 0.5);
+      gr.addColorStop(0, 'rgba(8,10,14,0.5)');
+      gr.addColorStop(0.6, 'rgba(8,10,14,0.22)');
+      gr.addColorStop(1, 'rgba(8,10,14,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    }, key, y);
+    d.position.set(x, y, z);
+    group.add(d);
+  };
+  ao('ao-car', 5.2, 3.0, 0.5, 0.017, -6);
+  ao('ao-pump1', 1.9, 1.6, -9, 0.161, -6.5);
+  ao('ao-pump2', 1.9, 1.6, -5, 0.161, -6.5);
+  for (const [i, [cx, cz]] of [[-14, -11], [-2, -11], [-14, -5], [-2, -5]].entries())
+    ao(`ao-col${i}`, 1.3, 1.3, cx, 0.017, cz);
+  ao('ao-totem', 2.2, 2.2, -16.5, 0.017, -13.4);
+  ao('ao-lampW', 1.2, 1.2, -13, 0.165, -12.5);
+  ao('ao-lampE', 1.2, 1.2, 8.5, 0.165, -12.6);
+  ao('ao-bin', 1.0, 1.0, -12.6, 0.017, -6.4);
+  ao('ao-tree1', 3.0, 3.0, -22, 0.017, -15.5);
+  ao('ao-tree2', 3.0, 3.0, 16.5, 0.017, -14.5);
+  ao('ao-tree3', 3.6, 3.6, 20, 0.017, -24);
+  ao('ao-tree4', 3.6, 3.6, -24, 0.017, -24);
+  ao('ao-aframe', 1.2, 1.0, 3.1, 0.017, 2.6);
+  ao('ao-cone', 0.8, 0.8, 4.6, 0.017, 3.6);
+
   /* street + backdrop */
   group.add(at(box(60, 0.02, 6, mat(0x101114, 0.95)), -2, 0.008, -15));
   for (let i = 0; i < 10; i++) group.add(at(box(1.6, 0.014, 0.12, mat(0xcfc9a8, 0.9)), -20 + i * 4.4, 0.014, -15));

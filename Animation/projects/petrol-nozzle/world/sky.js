@@ -9,11 +9,11 @@ export function buildSky(scene, renderer) {
   /* ── sky vault ─────────────────────────────────────────────────────── */
   const tex = canvasTex('day-sky-v2', 1024, 512, (g, W, H) => {
     const grad = g.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0.00, '#2560c8');
-    grad.addColorStop(0.30, '#4d8ed8');
-    grad.addColorStop(0.58, '#87bce8');
-    grad.addColorStop(0.80, '#c9e0f2');
-    grad.addColorStop(1.00, '#e6edf2');
+    grad.addColorStop(0.00, '#225ec9');
+    grad.addColorStop(0.30, '#4488d6');
+    grad.addColorStop(0.58, '#7fb8e6');
+    grad.addColorStop(0.80, '#c4ddf1');
+    grad.addColorStop(1.00, '#dce8f1');
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
 
     const rnd = rng(20260125);
@@ -31,10 +31,10 @@ export function buildSky(scene, renderer) {
     }
     g.globalAlpha = 1;
 
-    // fair-weather cumulus: kept HIGH (canvas y .22–.44 ≈ 40–60° elevation) so
+    // fair-weather cumulus: kept HIGH (canvas y .18–.38 ≈ 47–67° elevation) so
     // eye-level beats see blue sky, not cloud bellies
     for (let i = 0; i < 8; i++) {
-      const cx = rnd() * W, cy = H * (0.22 + rnd() * 0.22), s = 20 + rnd() * 40;
+      const cx = rnd() * W, cy = H * (0.18 + rnd() * 0.20), s = 20 + rnd() * 38;
       // shadow belly
       for (let p = 0; p < 5; p++) {
         const px = cx + (rnd() - 0.5) * s * 2.2, py = cy + s * 0.16 + (rnd() - 0.5) * s * 0.4;

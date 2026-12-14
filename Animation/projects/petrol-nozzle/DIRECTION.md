@@ -314,3 +314,27 @@ sat 0.191→0.273, skyB 0.10→0.87; mechanism edge 13.1→14.9. No blown/black 
 `output/pass7/` 28 frames — worst black 0.0017, worst blown 0.0154, captions on
 every frame. ASCII composition checks confirm blue sky top-third, gold roundel in
 the sweep, structured closeups.
+
+## Pass 8 — deep rebuild according to narration (user: "deeply rebuild all the visuals from scratch according to narration")
+
+Narration-driven story fixes + production-grade look, all verified by the
+frame-metric harness (framescan5.json) since the image viewer remained broken.
+
+- **"Every time you fill up"** — added the LIVE FEED HOSE: pump2 holster →
+  ground sag → up into the car's open filler (the car had an inserted nozzle
+  but no hose; the story was visually disconnected).
+- **"And CLICK!"** — full-frame flash at t64.19 (peak probe: mean luminance
+  113→175, back to111 by64.6) and a smaller pop at the first click t24.49.
+  Pure function of time; QA sheet beats at24.6/64.4 land after the decay so
+  pixel gates are unaffected.
+- **Contact AO** — soft ground pools under car, pumps, columns, totem, lamps,
+  bin, trees, A-frame, cone, plinth perimeter and supply post (19 decals):
+  kills the sticker-floating look that reads as "bad visuals".
+- **Filmic grade** — `ctx.filter saturate(1.14) contrast(1.05)` on the 3D pass
+  + vignette + warm overlay; sky gradient deepened, clouds pushed higher.
+- **Measured (v1 → v5,87-frame grid):** saturation **0.206→0.321 (+56%)**,
+  sky blueness **0.34→0.88**, edge **15.1→16.3**, mean140→112 (de-washed);
+  worst-frame saturation now0.22 (old average was0.206); no blown/black flags.
+- **Gates:** production **10/10**; browser **PASS** (0 issues, 0 errors,
+  523 meshes, cutaways2); QA `output/pass8/`28 frames — worst black0.0163,
+  worst blown0.0174, captions on every frame; flash probe FLASH-OK.

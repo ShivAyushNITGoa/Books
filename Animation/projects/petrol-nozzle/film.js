@@ -35,7 +35,10 @@ function render(t) {
   setCamera(camera, state);
   world.update(state, camera);
   renderer.render(scene, camera);
+  // filmic grade on the 3D pass: saturation + contrast lift
+  ctx.filter = 'saturate(1.14) contrast(1.05)';
   ctx.drawImage(renderer.domElement, 0, 0, WIDTH, HEIGHT);
+  ctx.filter = 'none';
   // grade: gentle vignette + warm overlay lift (cheap, two fills)
   const vg = ctx.createRadialGradient(
     WIDTH / 2, HEIGHT / 2, Math.min(WIDTH, HEIGHT) * 0.45,
@@ -45,10 +48,19 @@ function render(t) {
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.globalCompositeOperation = 'overlay';
-  ctx.fillStyle = 'rgba(255,172,84,0.085)';
+  ctx.fillStyle = 'rgba(255,172,84,0.06)';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.globalCompositeOperation = 'source-over';
   drawOverlay(ctx, WIDTH, state, camera, narration, cc);
+  // the CLICK gets a full-frame flash — the narration's loudest moment
+  const fd1 = time - 64.19, fd2 = time - 24.49;
+  let flash = 0;
+  if (fd1 >= 0 && fd1 < 0.16) flash = 0.62 * (1 - fd1 / 0.16) ** 2;
+  if (fd2 >= 0 && fd2 < 0.11) flash = Math.max(flash, 0.34 * (1 - fd2 / 0.11) ** 2);
+  if (flash > 0) {
+    ctx.fillStyle = `rgba(255,250,240,${flash.toFixed(3)})`;
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  }
   window.frameInfo = telemetry(state);
   document.querySelector('#seek').value = time;
   document.querySelector('#clock').textContent =
