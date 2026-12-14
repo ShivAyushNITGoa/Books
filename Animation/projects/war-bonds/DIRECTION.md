@@ -99,3 +99,25 @@ min color 22.7, every Δ>60 lands on a cut boundary (no mid-scene flashes).
 
 **Render still FORBIDDEN until the user says otherwise.** Preview :3491 serves the
 new cut live (no-store headers).
+
+## Pass-3 (2026-11-25) — captions to 2-3 words + sound-design volume balance
+
+**User:** (1) 2-3 words per caption with the spoken word highlighted, (2) adjust the
+sound-design volume.
+
+**Captions** — regrouped `narration.json` from 3-4 → **strict 2-3 words**
+(105 cues: 92×3 + 13×2, VAD word times preserved, no overlaps, all inside the VO).
+Karaoke unchanged: active word gold + 1.1× pop, spoken cream, upcoming dimmed.
+Tests tightened: production asserts 2-3 words & ≥90 cues; browser probe asserts
+2-3 items with a valid active index at 15 timestamps.
+
+**Sound volume** — sound design brought forward in the mix: bed ×1.25, events ×1.45,
+VO duck depth 0.62 → **0.42** (music/SFX stay present under narration instead of
+being buried). Delivery chain hardened after true-peak chasing:
+`build_sfx` → python gain-to-target → **4× oversampled tanh ceiling −4 dBFS** →
+linear trim to wav TP −2.5 → encode `lowpass 16.5k + volume +0.8 dB + AAC 256k`
+(the lowpass removed the HF that made AAC overshoot +1.4 dBTP).
+**Final `mix.m4a`: −15.6 LUFS / −1.6 dBTP** (ebur128).
+
+**Gates** — production **8/8**; browser **PASS** (0 errors, captionIssues empty,
+29 scenes, probes in gate). Render still forbidden.

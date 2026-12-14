@@ -57,7 +57,7 @@ try {
   for (const c of out.captions) {
     if (!c.ready) { capIssues.push(`narration not ready @${c.t}`); continue; }
     if (!c.cue) continue; // gap between cues is fine
-    if (c.items.length < 3 || c.items.length > 4) capIssues.push(`word count ${c.items.length} @${c.t}`);
+    if (c.items.length < 2 || c.items.length > 3) capIssues.push(`word count ${c.items.length} @${c.t}`);
     for (const it of c.items) {
       if (!it.text || it.text === 'undefined' || it.text.includes('undefined')) {
         capIssues.push(`bad word "${it.text}" @${c.t}`);

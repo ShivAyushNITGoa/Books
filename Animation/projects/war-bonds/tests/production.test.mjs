@@ -22,13 +22,13 @@ test('voiceover is the sped delivery and matches narration', () => {
 
 test('captions: inside VO, non-overlapping, short, word-aligned', () => {
   const caps = narration.captions;
-  assert.ok(caps.length >= 60, `captions (${caps.length})`);
+  assert.ok(caps.length >= 90, `captions (${caps.length})`);
   let prevEnd = 0;
   for (const c of caps) {
     assert.ok(c.start >= prevEnd - 1e-6, `overlap at ${c.start}`);
     assert.ok(c.end <= narration.duration + 1e-6, 'inside VO');
     assert.ok(c.end - c.start >= 0.34, `too short: ${c.text}`);
-    assert.ok(c.words.length <= 5, `too many words: ${c.text}`);
+    assert.ok(c.words.length >= 2 && c.words.length <= 3, `caption must be 2-3 words: ${c.text}`);
     for (const w of c.words) {
       const text = typeof w.w === 'string' ? w.w : typeof w.text === 'string' ? w.text : '';
       assert.ok(text.length > 0 && text !== 'undefined', `word text unresolved in cue "${c.text}"`);
