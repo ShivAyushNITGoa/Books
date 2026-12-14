@@ -29,29 +29,32 @@ function telemetry(state) {
   };
 }
 
-/* ── chapter color script: the LOOK follows the narration (pure function of t) ──
-   ch1 question = cool mystery · ch2 nozzle = neutral steel focus ·
-   ch3 flow = cyan energy · ch4 click = amber tension · ch5 answer = bright warmth.
-   Boundaries are the narration.json chapter ends; crossfade ±0.7 s. */
-const CHAPTER_GRADE = [
-  {t: 0.00,  tint: [70, 95, 150],   a: 0.16, sat: 1.05, con: 1.03},
-  {t: 7.51,  tint: [140, 160, 180], a: 0.05, sat: 1.14, con: 1.05},
-  {t: 26.86, tint: [50, 175, 205],  a: 0.16, sat: 1.24, con: 1.06},
-  {t: 45.07, tint: [255, 155, 60],  a: 0.15, sat: 1.18, con: 1.09},
-  {t: 66.61, tint: [255, 238, 200], a: 0.13, sat: 1.22, con: 1.04},
+/* ── GRADE SCRIPT v3 — built from scratch: a per-chapter LOOK with shadow
+   lift, its own vignette weight, and a t-seeded film grain. Pure function
+   of t; boundaries are the narration.json chapter ends; crossfade ±0.8 s.
+   ch1 question = indigo dusk · ch2 nozzle = clean steel ·
+   ch3 flow = electric teal · ch4 click = ember · ch5 answer = warm gold. */
+const GRADE_SCRIPT = [
+  {t: 0.00,  tint: [58, 74, 132],   a: 0.20, sat: 0.98, con: 1.05, lift: [10, 14, 34],  la: 0.10, vig: 0.32},
+  {t: 7.51,  tint: [150, 160, 168], a: 0.06, sat: 1.10, con: 1.06, lift: [8, 10, 12],   la: 0.05, vig: 0.24},
+  {t: 26.86, tint: [38, 150, 168],  a: 0.18, sat: 1.26, con: 1.05, lift: [4, 20, 26],   la: 0.09, vig: 0.22},
+  {t: 45.07, tint: [214, 118, 44],  a: 0.17, sat: 1.16, con: 1.10, lift: [28, 12, 4],   la: 0.08, vig: 0.29},
+  {t: 66.61, tint: [255, 226, 170], a: 0.15, sat: 1.20, con: 1.03, lift: [24, 18, 10],  la: 0.07, vig: 0.19},
 ];
 function gradeAt(t) {
-  const G = CHAPTER_GRADE;
+  const G = GRADE_SCRIPT;
   for (let i = 1; i < G.length; i++) {
     const B = G[i].t;
-    if (t > B - 0.7 && t < B + 0.7) {
-      const u = clamp((t - (B - 0.7)) / 1.4, 0, 1);
+    if (t > B - 0.8 && t < B + 0.8) {
+      const u = clamp((t - (B - 0.8)) / 1.6, 0, 1);
       const e = u * u * (3 - 2 * u);
       const a = G[i - 1], b = G[i];
       const mix = (x, y) => x + (y - x) * e;
       return {
         tint: [0, 1, 2].map(k => Math.round(mix(a.tint[k], b.tint[k]))),
+        lift: [0, 1, 2].map(k => Math.round(mix(a.lift[k], b.lift[k]))),
         a: mix(a.a, b.a), sat: mix(a.sat, b.sat), con: mix(a.con, b.con),
+        la: mix(a.la, b.la), vig: mix(a.vig, b.vig),
       };
     }
   }
@@ -60,42 +63,74 @@ function gradeAt(t) {
   return G[i];
 }
 
+/* deterministic film grain: a noise tile offset by the frame clock (pure) */
+const grainTile = document.createElement('canvas');
+grainTile.width = grainTile.height = 128;
+{
+  const gc = grainTile.getContext('2d');
+  const img = gc.createImageData(128, 128);
+  let seed = 20261125;
+  for (let i = 0; i < img.data.length; i += 4) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const v = 118 + (seed >>> 24) % 40;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  gc.putImageData(img, 0, 0);
+}
+const grainPattern = ctx.createPattern(grainTile, 'repeat');
+
 function render(t) {
   time = clamp(t, 0, DURATION);
   const state = stateAt(time);
   setCamera(camera, state);
   world.update(state, camera);
   renderer.render(scene, camera);
-  // filmic grade on the 3D pass — chapter-driven saturation + contrast
+  // GRADE SCRIPT v3 — saturation/contrast, chapter tint, shadow lift,
+  // per-chapter vignette, film grain (all pure functions of t)
   const gr = gradeAt(time);
   ctx.filter = `saturate(${gr.sat.toFixed(3)}) contrast(${gr.con.toFixed(3)})`;
   ctx.drawImage(renderer.domElement, 0, 0, WIDTH, HEIGHT);
   ctx.filter = 'none';
-  // grade: gentle vignette + warm overlay lift (cheap, two fills)
-  const vg = ctx.createRadialGradient(
-    WIDTH / 2, HEIGHT / 2, Math.min(WIDTH, HEIGHT) * 0.45,
-    WIDTH / 2, HEIGHT / 2, Math.max(WIDTH, HEIGHT) * 0.78);
-  vg.addColorStop(0, 'rgba(0,0,0,0)');
-  vg.addColorStop(1, 'rgba(8,12,20,0.26)');
-  ctx.fillStyle = vg;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  ctx.globalCompositeOperation = 'overlay';
-  ctx.fillStyle = 'rgba(255,172,84,0.06)';
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  // chapter tint — each narration chapter has its own identity
   ctx.globalCompositeOperation = 'soft-light';
   ctx.fillStyle = `rgba(${gr.tint[0]},${gr.tint[1]},${gr.tint[2]},${gr.a.toFixed(3)})`;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.globalCompositeOperation = 'screen';
+  ctx.fillStyle = `rgba(${gr.lift[0]},${gr.lift[1]},${gr.lift[2]},${gr.la.toFixed(3)})`;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.globalCompositeOperation = 'source-over';
+  const vg = ctx.createRadialGradient(
+    WIDTH / 2, HEIGHT * 0.46, Math.min(WIDTH, HEIGHT) * 0.42,
+    WIDTH / 2, HEIGHT * 0.5, Math.max(WIDTH, HEIGHT) * 0.75);
+  vg.addColorStop(0, 'rgba(6,9,16,0)');
+  vg.addColorStop(1, `rgba(6,9,16,${gr.vig.toFixed(3)})`);
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.globalAlpha = 0.05;
+  ctx.globalCompositeOperation = 'overlay';
+  const gs = 2 + Math.floor(time * 24) % 5;
+  ctx.translate((Math.floor(time * 24) * 37) % 128, (Math.floor(time * 24) * 61) % 128);
+  ctx.scale(gs, gs);
+  ctx.fillStyle = grainPattern;
+  ctx.fillRect(-160, -160, (WIDTH + 256) / gs, (HEIGHT + 256) / gs);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
   drawOverlay(ctx, WIDTH, state, camera, narration, cc);
-  // the CLICK gets a full-frame flash — the narration's loudest moment
+  // the CLICK gets a hard white flash with a quick amber decay tail
   const fd1 = time - 64.19, fd2 = time - 24.49;
   let flash = 0;
-  if (fd1 >= 0 && fd1 < 0.16) flash = 0.62 * (1 - fd1 / 0.16) ** 2;
-  if (fd2 >= 0 && fd2 < 0.11) flash = Math.max(flash, 0.34 * (1 - fd2 / 0.11) ** 2);
+  if (fd1 >= 0 && fd1 < 0.22) flash = 0.70 * (1 - fd1 / 0.22) ** 1.6;
+  if (fd2 >= 0 && fd2 < 0.14) flash = Math.max(flash, 0.38 * (1 - fd2 / 0.14) ** 1.5);
   if (flash > 0) {
-    ctx.fillStyle = `rgba(255,250,240,${flash.toFixed(3)})`;
+    ctx.fillStyle = `rgba(255,252,246,${flash.toFixed(3)})`;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    if (fd1 >= 0 && fd1 < 0.5) {
+      ctx.globalAlpha = 0.30 * (1 - fd1 / 0.5);
+      ctx.fillStyle = 'rgba(255,176,72,1)';
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+      ctx.globalAlpha = 1;
+    }
   }
   window.frameInfo = telemetry(state);
   document.querySelector('#seek').value = time;

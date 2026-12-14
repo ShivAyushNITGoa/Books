@@ -1,481 +1,329 @@
 /**
- * WORLD exhibit — a giant walk-through petrol-nozzle training exhibit on the
- * forecourt plinth: cutaway tank + filler neck (fuel rises around the tip),
- * the nozzle with its outlet, sensing passage and Venturi constriction, and
- * the handle mechanism (diaphragm, spring, trigger, valve). The camera's
- * continuous journey travels the real openings — top-near quadrants removed,
- * red cut edges — so every narrated part is shown, not implied.
+ * Walk-through nozzle exhibit — FROM SCRATCH (pass 10).
  *
- * Nozzle local frame: origin at the tip on the axis, +x toward the butt,
- * +y up, +z south (the open cut faces up-south, toward the camera rail).
+ * New staging: an ELLIPTICAL drum plinth with an industrial GANTRY that
+ * suspends the giant nozzle on rods (no museum box). New palette:
+ * brushed stainless + safety amber + graphite; fuel runs amber-gold, air
+ * stays ice-blue. The anatomy and every picture-driven movement are the
+ * narration's contract: outlet → sensing hole → venturi → diaphragm →
+ * spring → trigger → valve, with the tank rising to cover the hole.
  */
 import {
-  T, mat, fresh, emissive, box, cyl, ball, at, rod, arcBand, canvasTex, sign, haloSprite, decal, M,
+  T, mat, fresh, emissive, box, cyl, ball, at, rod, tube, arcBand,
+  canvasTex, sign, decal, haloSprite, M,
 } from './kit.js';
 import {T as TIMES} from '../direction/timing.js';
 
-const CUT = emissive(0xff4433, 1.5);
-const CHEV_UP = new T.Vector3(0, 1, 0);
+const CUT = emissive(0xf0a11d, 0.85);          // amber cut rims
+const FUEL = emissive(0xf7b23c, 2.0);          // amber-gold fuel
+const AIR = emissive(0x7fe8ff, 1.6);           // ice-blue air
 
-function arcBandX(rOut, rIn, a0, a1, depth, material) {
-  return arcBand(rOut, rIn, a0, a1, depth, material, 'x');
-}
-
-/** Small machined-part decals: brand plate + caution triangle. */
-function brandTex() {
-  return canvasTex('brand-plate', 256, 64, (g, W, H) => {
-    g.fillStyle = '#171a1f'; g.fillRect(0, 0, W, H);
-    g.strokeStyle = '#9fb4c8'; g.lineWidth = 4; g.strokeRect(4, 4, W - 8, H - 8);
-    g.fillStyle = '#e8eef7'; g.font = 'bold 30px Caption, sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('FLOWLINE 200', W / 2, H / 2 - 9);
-    g.fillStyle = '#8fd0ff'; g.font = '16px sans-serif';
-    g.fillText('MECHANICAL SHUTOFF', W / 2, H / 2 + 17);
-  });
-}
-function cautionTex() {
-  return canvasTex('caution-tri', 128, 116, (g, W, H) => {
-    g.clearRect(0, 0, W, H);
-    g.fillStyle = '#e8c21a';
-    g.beginPath(); g.moveTo(W / 2, 8); g.lineTo(W - 8, H - 8); g.lineTo(8, H - 8); g.closePath(); g.fill();
-    g.strokeStyle = '#14161a'; g.lineWidth = 7; g.stroke();
-    g.fillStyle = '#14161a'; g.font = 'bold 62px sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('!', W / 2, H * 0.66);
-  });
-}
-
-/** Hazard stripe, floor inlay and NFPA diamond for the plinth faces. */
-function hazardTex() {
-  return canvasTex('hazard-stripe', 512, 32, (g, W, H) => {
-    g.fillStyle = '#14161a'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#d8b23c';
-    for (let x = -H; x < W + H; x += 32) {
-      g.beginPath(); g.moveTo(x, H); g.lineTo(x + H, 0); g.lineTo(x + H + 16, 0); g.lineTo(x + 16, H);
-      g.closePath(); g.fill();
-    }
-  });
-}
-function inlayTex() {
-  return canvasTex('plinth-inlay', 512, 96, (g, W, H) => {
-    g.fillStyle = '#1b2029'; g.fillRect(0, 0, W, H);
-    g.strokeStyle = '#8fd0ff'; g.lineWidth = 6; g.strokeRect(6, 6, W - 12, H - 12);
-    g.fillStyle = '#e8eef7'; g.font = 'bold 40px Caption, sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('◀  FUEL FLOW  ·  SCALE 8:1', W / 2, H / 2);
-  });
-}
-function hazardDiamondTex() {
-  return canvasTex('hazard-diamond', 160, 160, (g, W, H) => {
-    g.clearRect(0, 0, W, H);
-    const c = W / 2, q = W * 0.24;
-    const quad = (dx, dy, color, label, fg) => {
-      g.fillStyle = color;
-      g.beginPath(); g.moveTo(c, c); g.lineTo(c + dx * q, c); g.lineTo(c, c + dy * q); g.closePath(); g.fill();
-      g.fillStyle = fg; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(label, c + dx * q * 0.45, c + dy * q * 0.45);
-    };
-    quad(-1, -1, '#2f6db3', '3', '#fff');   // health
-    quad(1, -1, '#e8c21a', '0', '#14161a'); // flammability
-    quad(-1, 1, '#d92b2b', '0', '#fff');    // instability
-    quad(1, 1, '#e8eef7', '', '#14161a');
-    g.strokeStyle = '#14161a'; g.lineWidth = 6;
-    g.beginPath(); g.moveTo(c, 4); g.lineTo(W - 4, c); g.lineTo(c, H - 4); g.lineTo(4, c); g.closePath(); g.stroke();
-    g.beginPath(); g.moveTo(c, 4); g.lineTo(c, H - 4); g.moveTo(4, c); g.lineTo(W - 4, c); g.stroke();
-  });
-}
-
-/** Supply-post meter face. */
-function meterTex() {
-  return canvasTex('meter-face', 192, 76, (g, W, H) => {
-    g.fillStyle = '#06110d'; g.fillRect(0, 0, W, H);
-    g.strokeStyle = '#1d5c3a'; g.lineWidth = 5; g.strokeRect(5, 5, W - 10, H - 10);
-    g.fillStyle = '#74ff9e'; g.font = 'bold 40px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('42.70 L', W / 2, H / 2);
-  });
-}
-
-/** Fuel scale for the tank's inner north wall. */
-function fuelScaleTex() {
-  return canvasTex('fuel-scale', 256, 256, (g, W, H) => {
-    g.fillStyle = '#8d99a6'; g.fillRect(0, 0, W, H);
-    g.strokeStyle = '#14161a'; g.fillStyle = '#14161a';
-    g.textAlign = 'right'; g.textBaseline = 'middle';
-    for (let i = 0; i <= 10; i++) {
-      const y = H - 16 - (i / 10) * (H - 32);
-      const major = i % 2 === 0;
-      g.lineWidth = major ? 5 : 3;
-      g.beginPath(); g.moveTo(W - 14, y); g.lineTo(W - 14 - (major ? 44 : 24), y); g.stroke();
-      if (major && i > 0) {
-        g.font = 'bold 26px monospace';
-        g.fillText(String(i * 4), W - 66, y);
-      }
-    }
-    g.font = 'bold 22px Caption, sans-serif'; g.textAlign = 'left';
-    g.fillText('LITRES', 16, 26);
-    g.lineWidth = 6; g.strokeRect(3, 3, W - 6, H - 6);
-  });
-}
-
-function helixCurve(x0, x1, radius, turns) {
+function helixCurve(x0, len, r, turns) {
   const pts = [];
-  const n = Math.max(32, turns * 12);
-  for (let i = 0; i <= n; i++) {
-    const u = i / n, a = u * turns * Math.PI * 2;
-    pts.push(new T.Vector3(x0 + (x1 - x0) * u, Math.cos(a) * radius, Math.sin(a) * radius));
+  for (let i = 0; i <= 90; i++) {
+    const u = i / 90, a = u * Math.PI * 2 * turns;
+    pts.push(new T.Vector3(x0 + u * len, Math.sin(a) * r, Math.cos(a) * r));
   }
   return new T.CatmullRomCurve3(pts);
 }
 
+/* ═══════════════ NOZZLE (local origin = world (7.2, 5.7, 6)) ═══════════ */
 function buildNozzle(items) {
   const g = new T.Group();
-  const shellM = M.gunmetal;            // dark gunmetal: hero silhouette (rebuild)
-  const steel = mat(0x7d8894, 0.4, 0.8);
-  const dark = mat(0x1a1c20, 0.85);
+  const shellM = M.steel;                      // brushed stainless (new)
 
-  // outer shell: 270° band, missing the up-south quadrant (φ 0..π/2)
-  const shell = arcBandX(0.55, 0.40, Math.PI / 2, Math.PI * 2, 9.5, shellM);
+  /* — shell: one arc segment leaving a big SOUTH window (cutaway 1) — */
+  const shell = arcBand(0.475, 0.40, Math.PI + 0.6, 3 * Math.PI - 1.25, 9.6, shellM, 'x');
+  shell.position.x = 0.4;                      // spans local x 0.4 → 10.0
+  shell.castShadow = true;
   g.add(shell);
-  // full inner bore (the fuel channel the cut window looks into)
-  const bore = cyl(0.40, 0.40, 9.5, fresh({color: 0x232830, roughness: 0.6, side: T.DoubleSide}), 24);
-  bore.rotation.z = -Math.PI / 2; bore.position.x = 4.75;
-  g.add(bore);
-  // red cut edges along the two rims of the window
-  g.add(at(box(9.5, 0.055, 0.055, CUT), 4.75, 0.55, 0));
-  g.add(at(box(9.5, 0.055, 0.055, CUT), 4.75, 0, 0.55));
-
-  // weld seams around the spout + brand/caution decals on the lower south face
-  const seamM = mat(0x8f959e, 0.4, 0.85);
-  for (const sx of [6.0, 8.6]) {
-    const seam = new T.Mesh(new T.TorusGeometry(0.555, 0.018, 6, 30), seamM);
-    seam.rotation.y = Math.PI / 2; seam.position.x = sx;
-    g.add(seam);
+  // amber cut rims along the window edges (new identity)
+  g.add(at(box(9.6, 0.07, 0.07, CUT), 5.2, 0.45, 0.16));
+  g.add(at(box(9.6, 0.07, 0.07, CUT), 5.2, -0.27, 0.39));
+  for (const ex of [0.4, 10.0]) {
+    const rim = arcBand(0.5, 0.44, Math.PI - 1.25, Math.PI + 0.6, 0.09, CUT, 'x');
+    rim.position.x = ex;
+    g.add(rim);
   }
-  const brand = new T.Mesh(new T.PlaneGeometry(1.2, 0.3), fresh({
-    map: brandTex(), roughness: 0.6,
-  }));
-  brand.position.set(7.9, -0.11, 0.578);   // proud of the red band (rebuild)
-  g.add(brand);
-  const caution = new T.Mesh(new T.PlaneGeometry(0.5, 0.45), fresh({
-    map: cautionTex(), roughness: 0.6,
-  }));
-  caution.position.set(5.6, -0.31, 0.53);  // proud of the red band (rebuild)
-  g.add(caution);
 
-  // ── machined furniture: segment collars, stiffener ribs, brand paint ──
-  for (const cx of [1.4, 3.8, 6.4]) {
-    const collar = arcBandX(0.63, 0.545, Math.PI / 2, Math.PI * 2, 0.16, M.steelDark);
+  /* — bore trough: bottom half-pipe carrying the fuel — */
+  const trough = arcBand(0.34, 0.29, Math.PI + 0.25, 2 * Math.PI - 0.25, 8.8, M.steelV, 'x');
+  trough.position.x = 0.7;
+  g.add(trough);
+
+  /* — collars + amber brand band (new livery) — */
+  for (const cx of [2.0, 4.6, 7.4]) {
+    const collar = new T.Mesh(new T.TorusGeometry(0.49, 0.05, 8, 30), M.graphite);
+    collar.rotation.y = Math.PI / 2;
     collar.position.x = cx;
     g.add(collar);
   }
-  // painted brand band — spans mid-body so venturi/air/tip frames all carry colour
-  const redBand = arcBandX(0.568, 0.545, Math.PI / 2, Math.PI * 2, 6.1, M.paintRedDeep);
-  redBand.position.x = 3.0;
-  g.add(redBand);
-  // black scuff band right behind the tip: contrast anchor for the closeups
-  const scuff = arcBandX(0.566, 0.545, Math.PI / 2, Math.PI * 2, 0.9, M.rubber);
-  scuff.position.x = 1.7;
-  g.add(scuff);
-  // longitudinal ribs on the closed quadrants (never across the cut window)
-  for (const phi of [Math.PI, Math.PI * 3 / 4, Math.PI * 5 / 4, Math.PI * 3 / 2]) {
-    const rib = box(9.5, 0.05, 0.13, M.steelDark, 4.75,
-      Math.sin(phi) * 0.565, Math.cos(phi) * 0.565);
-    rib.rotation.x = Math.PI / 2 - phi;
-    g.add(rib);
+  const band = cyl(0.49, 0.49, 2.1, M.amber, 24);
+  band.rotation.z = Math.PI / 2;
+  band.position.x = 3.2;
+  g.add(band);
+  const brand = sign(1.7, 0.42, (c, w, h) => {
+    c.fillStyle = '#f0a11d'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#141a20';
+    c.font = '900 54px system-ui, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('AURORA FUEL', w / 2, h / 2);
+  });
+  brand.position.set(3.2, -0.1, 0.5);
+  g.add(brand);
+  const caution = sign(1.2, 0.3, (c, w, h) => {
+    c.fillStyle = '#141a20'; c.fillRect(0, 0, w, h);
+    for (let x = -h; x < w + h; x += 26) {
+      c.fillStyle = '#f0a11d';
+      c.beginPath();
+      c.moveTo(x, h); c.lineTo(x + h * 0.6, 0); c.lineTo(x + h * 0.6 + 13, 0);
+      c.lineTo(x + 13, h); c.closePath(); c.fill();
+    }
+  });
+  caution.position.set(6.4, -0.16, 0.47);
+  g.add(caution);
+
+  /* — tip furniture: outlet ring, skid, bore — */
+  const outletRing = new T.Mesh(new T.TorusGeometry(0.44, 0.07, 10, 34), M.chrome);
+  outletRing.rotation.y = Math.PI / 2;
+  outletRing.position.x = 0.02;
+  g.add(outletRing);
+  const lip = new T.Mesh(new T.CylinderGeometry(0.36, 0.30, 0.3, 22, 1, true), M.alu);
+  lip.rotation.z = Math.PI / 2;
+  lip.position.x = -0.1;
+  g.add(lip);
+  for (const z of [0.3, -0.3]) {                 // skid rods under the tip
+    const skid = cyl(0.035, 0.035, 1.3, M.graphite, 8);
+    skid.rotation.z = Math.PI / 2;
+    skid.position.set(0.65, -0.56, z);
+    g.add(skid);
+    g.add(at(box(0.06, 0.2, 0.06, M.graphite), 0.1, -0.47, z));
+    g.add(at(box(0.06, 0.2, 0.06, M.graphite), 1.2, -0.47, z));
   }
-  // tube→handle transition cone (painted, joins the spout to the grip body)
-  const transition = cyl(0.75, 0.55, 0.9, M.paintRedDeep, 24);
-  transition.rotation.z = -Math.PI / 2;
-  transition.position.x = 9.95;
-  g.add(transition);
+  const outletPulse = new T.Mesh(new T.TorusGeometry(0.5, 0.03, 8, 30), emissive(0xffe9b0, 2.2, {
+    transparent: true, opacity: 0,
+  }));
+  outletPulse.rotation.y = Math.PI / 2;
+  outletPulse.position.x = 0.05;
+  outletPulse.visible = false;
+  g.add(outletPulse);
+  items.outletPulse = outletPulse;
 
-  // tip face: ring with the big outlet bore
-  const face = new T.Shape();
-  face.absarc(0, 0, 0.55, 0, Math.PI * 2, false);
-  const boreHole = new T.Path();
-  boreHole.absarc(0, 0, 0.40, 0, Math.PI * 2, true);
-  face.holes.push(boreHole);
-  const faceGeo = new T.ExtrudeGeometry(face, {depth: 0.07, bevelEnabled: false, curveSegments: 24});
-  faceGeo.rotateY(Math.PI / 2);
-  const faceMesh = new T.Mesh(faceGeo, shellM);
-  faceMesh.position.x = -0.07;
-  faceMesh.castShadow = faceMesh.receiveShadow = true;
-  g.add(faceMesh);
-  // chrome mouth lip + underside latch hook (classic spout furniture)
-  const lipRing = new T.Mesh(new T.TorusGeometry(0.55, 0.05, 8, 36), M.chrome);
-  lipRing.rotation.y = Math.PI / 2;
-  lipRing.position.x = 0.01;
-  g.add(lipRing);
-  g.add(at(box(0.34, 0.16, 0.14, dark, 0.5, -0.58, 0)));
-  const hookBump = ball(0.07, M.chrome, 10);
-  hookBump.position.set(0.32, -0.62, 0);
-  g.add(hookBump);
-  // dark outlet throat
-  const throat = cyl(0.40, 0.36, 0.5, fresh({color: 0x0a0c10, roughness: 0.9, side: T.DoubleSide}), 24);
-  throat.rotation.z = -Math.PI / 2; throat.position.x = 0.18;
-  g.add(throat);
-
-  // the tiny sensing hole in the wall near the tip (the film's hero detail)
-  const holeDir = new T.Vector3(0, -0.383, 0.282).normalize();
-  const holeRing = cyl(0.1, 0.1, 0.16, dark, 14);
-  holeRing.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), holeDir);
-  holeRing.position.set(0.35, holeDir.y * 0.475, holeDir.z * 0.475);
+  /* — the tiny sensing hole (narration hero) — */
+  const holeDir = {y: -0.737, z: 0.589};        // → world (7.58, 5.35, 6.28)
+  const bore = cyl(0.15, 0.15, 0.2, mat(0x0a0c0f, 0.9), 14);
+  bore.rotation.x = Math.PI / 2 - Math.atan2(holeDir.y, holeDir.z) + Math.PI / 2;
+  bore.rotation.set(Math.PI / 2 + Math.atan2(-holeDir.y, holeDir.z), 0, 0);
+  bore.position.set(0.38, holeDir.y * 0.44, holeDir.z * 0.44);
+  g.add(bore);
+  const holeRing = new T.Mesh(new T.TorusGeometry(0.16, 0.03, 8, 24), M.graphite);
+  holeRing.position.set(0.38, holeDir.y * 0.47, holeDir.z * 0.47);
+  holeRing.lookAt(new T.Vector3(0.38 + 2, holeDir.y * 0.47 + holeDir.y, holeDir.z * 0.47 + holeDir.z));
   g.add(holeRing);
-  const holeCore = cyl(0.065, 0.065, 0.18, fresh({color: 0x05070a, roughness: 1}), 12);
-  holeCore.quaternion.copy(holeRing.quaternion);
-  holeCore.position.copy(holeRing.position);
-  g.add(holeCore);
-  const halo = haloSprite(0x4fd8ff, 0.55);
-  halo.position.set(0.35, holeDir.y * 0.6, holeDir.z * 0.6);
+  const halo = haloSprite(0x7fe8ff, 0.55);
+  halo.position.set(0.38, holeDir.y * 0.6, holeDir.z * 0.6);
   g.add(halo);
   items.halo = halo;
-  // white puff for the instant the airflow is BLOCKED by the fuel — placed
-  // SOUTH of the foam disc (z6.5) so it is never occluded by it
   const puff = haloSprite(0xffffff, 0.5);
-  puff.position.set(0.35, holeDir.y * 0.64, 0.56);
+  puff.position.set(0.38, holeDir.y * 0.62, 0.58);
   puff.renderOrder = 10;
   puff.visible = false;
   g.add(puff);
   items.puff = puff;
 
-  // outlet pulse: a ring blooms off the tip when the narration says 'main opening'
-  const outletPulse = new T.Mesh(new T.TorusGeometry(0.58, 0.035, 8, 30), fresh({
-    color: 0x4fd8ff, emissive: 0x4fd8ff, emissiveIntensity: 2.4, transparent: true, opacity: 0,
-  }));
-  outletPulse.rotation.y = Math.PI / 2;
-  outletPulse.position.x = -0.06;
-  g.add(outletPulse);
-  items.outletPulse = outletPulse;
-
-  // Venturi constriction mid-spout (flow runs butt → tip, i.e. +x → −x)
-  const throatCone = cyl(0.17, 0.40, 0.6, steel, 20);
-  throatCone.rotation.z = -Math.PI / 2; throatCone.position.x = 6.3;
-  const flareCone = cyl(0.40, 0.17, 0.6, steel, 20);
-  flareCone.rotation.z = -Math.PI / 2; flareCone.position.x = 6.9;
-  g.add(throatCone, flareCone);
-  const ventRing = new T.Mesh(new T.TorusGeometry(0.41, 0.03, 8, 26), emissive(0x4fd8ff, 0.9));
-  ventRing.rotation.y = Math.PI / 2; ventRing.position.x = 6.6;
+  /* — venturi throat at local x 6.49 (world 13.69) — */
+  const throatIn = new T.Mesh(new T.CylinderGeometry(0.15, 0.32, 0.9, 20, 1, true), M.alu);
+  throatIn.rotation.z = Math.PI / 2;
+  throatIn.position.x = 6.0;
+  g.add(throatIn);
+  const throatOut = new T.Mesh(new T.CylinderGeometry(0.32, 0.15, 0.9, 20, 1, true), M.alu);
+  throatOut.rotation.z = Math.PI / 2;
+  throatOut.position.x = 6.95;
+  g.add(throatOut);
+  const ventRing = new T.Mesh(new T.TorusGeometry(0.18, 0.035, 8, 26), emissive(0x7fe8ff, 1.2));
+  ventRing.rotation.y = Math.PI / 2;
+  ventRing.position.x = 6.49;
   g.add(ventRing);
   items.ventRing = ventRing;
-  // low-pressure squeeze rings pinch inward while the region is narrated
   items.squeeze = [];
-  for (const sx of [6.42, 6.78]) {
-    const ring = new T.Mesh(new T.TorusGeometry(0.43, 0.028, 8, 26), emissive(0x3f7dff, 1.7));
+  for (const sx of [5.6, 6.49, 7.4]) {
+    const ring = new T.Mesh(new T.TorusGeometry(0.37, 0.03, 8, 26), emissive(0x9fd8ff, 1.0, {
+      transparent: true, opacity: 0.8,
+    }));
     ring.rotation.y = Math.PI / 2;
     ring.position.x = sx;
     ring.visible = false;
     g.add(ring);
     items.squeeze.push(ring);
   }
-  // speed lines: streaks that stretch as they whip through the throat
+
+  /* — speed lines inside the body (fuel squeezing through) — */
   items.speed = [];
-  const speedM = emissive(0x7ff0ff, 1.8);
-  for (let i = 0; i < 6; i++) {
-    const sl = box(0.8, 0.045, 0.045, speedM);
+  for (let i = 0; i < 8; i++) {
+    const sl = box(0.9, 0.03, 0.03, emissive(0xffd98a, 1.6, {transparent: true, opacity: 0.85}));
     sl.visible = false;
     g.add(sl);
     items.speed.push(sl);
   }
 
-  // sensing passage: glass tube from the hole back to the handle chamber
-  // Radius ~0.60: the tube must ride PROUD of the shell (r 0.55) or the hero
-  // passage is buried in the wall — pass-5 fix.
+  /* — fuel flow discs travelling butt → tip — */
+  items.flow = [];
+  for (let i = 0; i < 10; i++) {
+    const seg = cyl(0.28, 0.28, 0.13, FUEL, 16);
+    seg.rotation.z = Math.PI / 2;
+    seg.visible = false;
+    g.add(seg);
+    items.flow.push(seg);
+  }
+
+  /* — sensing passage: glass tube + glowing core + chevrons + sweep — */
   const sensePts = [
-    [0.35, -0.50, 0.37], [1.6, -0.52, 0.31], [4.5, -0.52, 0.31],
-    [7.5, -0.52, 0.31], [9.6, -0.45, 0.31], [10.6, -0.2, 0.22], [11.12, -0.02, 0.12],
-  ].map(p => new T.Vector3(...p));
+    new T.Vector3(0.38, holeDir.y * 0.5, holeDir.z * 0.5),
+    new T.Vector3(1.3, 0.1, 0.34),
+    new T.Vector3(3.2, 0.38, 0.26),
+    new T.Vector3(6.5, 0.42, 0.2),
+    new T.Vector3(9.2, 0.4, 0.12),
+    new T.Vector3(11.17, 0.4, 0.04),
+  ];
   const senseCurve = new T.CatmullRomCurve3(sensePts);
   const senseTube = new T.Mesh(
-    new T.TubeGeometry(senseCurve, 60, 0.07, 10),
-    fresh({color: 0xdfeef7, roughness: 0.2, transparent: true, opacity: 0.55, emissive: 0x8fd8ff, emissiveIntensity: 0.12}),
+    new T.TubeGeometry(senseCurve, 60, 0.075, 10),
+    fresh({color: 0xbfe6f2, roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.45}),
   );
   g.add(senseTube);
   items.senseTube = senseTube;
   const senseCore = new T.Mesh(
     new T.TubeGeometry(senseCurve, 60, 0.03, 8),
-    emissive(0x8fd8ff, 0.4),
+    emissive(0x7fe8ff, 0.35),
   );
   g.add(senseCore);
   items.senseCore = senseCore;
   items.senseCurve = senseCurve;
-  // glass stub bridging the wall hole out to the external tube
-  g.add(rod([0.38, -0.35, 0.28], [0.35, -0.50, 0.37], 0.05,
-    fresh({color: 0xdfeef7, roughness: 0.2, transparent: true, opacity: 0.6})));
-  // chevrons race down the passage while the air is drawn (hole → handle)
   items.airChevrons = [];
-  const chevM = emissive(0x9ff2ff, 2.2);
-  for (let i = 0; i < 5; i++) {
-    const chev = new T.Mesh(new T.ConeGeometry(0.05, 0.17, 8), chevM);
+  for (let i = 0; i < 7; i++) {
+    const chev = new T.Mesh(new T.ConeGeometry(0.06, 0.16, 6), AIR);
     chev.visible = false;
     g.add(chev);
     items.airChevrons.push(chev);
   }
-  // one bright traveller: sweeps the passage on 'sensing passage', races it
-  // again as the pressure wave at t=54.12
   const sweep = ball(0.09, emissive(0xeaffff, 2.8));
   sweep.visible = false;
   g.add(sweep);
   items.sweep = sweep;
 
-  // fuel flow segments inside the bore
-  const flowM = emissive(0x59e6ff, 2.0);
-  items.flow = [];
-  for (let i = 0; i < 10; i++) {
-    const seg = cyl(0.33, 0.33, 0.14, flowM, 16);
-    seg.rotation.z = -Math.PI / 2;
-    seg.position.x = 14 - i * 1.4;
-    g.add(seg);
-    items.flow.push(seg);
-  }
-
-  // fuel inlet stub at the butt (glows while fuel flows)
-  const stubM = fresh({color: 0x123a4a, emissive: 0x0e5f7a, emissiveIntensity: 0.9});
-  const stub = cyl(0.3, 0.3, 0.4, stubM, 16);
-  stub.rotation.z = -Math.PI / 2; stub.position.x = 14.8;
-  g.add(stub);
-  items.stubMat = stubM;
-
-  /* ---------------- handle: cutaway shell + mechanism ---------------- */
+  /* — handle (cutaway 2): open south face, amber rims — */
   const handle = new T.Group();
-  const hShell = M.paintRedDeep;         // painted grip body (redesign)
-  handle.add(at(box(4.3, 2.0, 0.18, hShell), 12.45, 0.1, -0.91));            // north wall
-  handle.add(at(box(4.3, 0.18, 2.0, hShell), 12.45, 1.01, 0));               // top
-  handle.add(at(box(4.3, 0.18, 2.0, hShell), 12.45, -0.81, 0));              // bottom
-  handle.add(at(box(0.18, 2.0, 2.0, hShell), 14.51, 0.1, 0));                // butt end
-  // west face around the spout entry
-  handle.add(at(box(0.18, 0.55, 2.0, hShell), 10.39, 0.83, 0));
-  handle.add(at(box(0.18, 0.35, 2.0, hShell), 10.39, -0.73, 0));
-  handle.add(at(box(0.18, 1.65, 0.45, hShell), 10.39, 0.1, -0.77));
-  handle.add(at(box(0.18, 1.65, 0.45, hShell), 10.39, 0.1, 0.77));
-  // red cut edges around the open south face
-  handle.add(at(box(4.3, 0.06, 0.06, CUT), 12.45, 0.92, 0.99));
-  handle.add(at(box(4.3, 0.06, 0.06, CUT), 12.45, -0.72, 0.99));
-  handle.add(at(box(0.06, 1.64, 0.06, CUT), 10.39, 0.1, 0.99));
-  handle.add(at(box(0.06, 1.64, 0.06, CUT), 14.51, 0.1, 0.99));
-  // bolt heads along the horizontal cut rims
-  const hbM = mat(0x1a1c20, 0.6, 0.7);
-  for (let hx = 10.6; hx <= 14.3; hx += 0.55) {
-    for (const hy of [0.92, -0.72]) {
-      const hb = cyl(0.04, 0.04, 0.09, hbM, 8);
-      hb.rotation.x = Math.PI / 2;
-      hb.position.set(hx, hy, 1.02);
-      handle.add(hb);
-    }
-  }
-  // back wall + screws (the shell is a machined part)
-  handle.add(at(box(4.0, 1.7, 0.04, fresh({color: 0x141c26, roughness: 0.15, metalness: 0.5, transparent: true, opacity: 0.55, depthWrite: false})), 12.45, 0.1, -0.8));
-  // machined faceplate behind the mechanism: panel lines + rivet rows
-  handle.add(at(box(3.7, 1.4, 0.05, M.steelDark), 12.45, 0.1, -0.74));
-  for (let rx = 10.75; rx <= 14.15; rx += 0.48) {
-    for (const ry of [0.68, -0.48]) {
-      const riv = cyl(0.03, 0.03, 0.05, M.chrome, 8);
-      riv.rotation.x = Math.PI / 2;
-      riv.position.set(rx, ry, -0.7);
-      handle.add(riv);
-    }
-  }
-  handle.add(at(box(3.7, 0.04, 0.05, M.chrome), 12.45, 0.1, -0.7));
-  for (const [sx, sy] of [[10.7, 0.75], [14.2, 0.75], [10.7, -0.55], [14.2, -0.55]]) {
-    const screw = cyl(0.05, 0.05, 0.04, M.brass, 10);
-    screw.rotation.x = Math.PI / 2; screw.position.set(sx, sy, -0.78);
-    handle.add(screw);
+  const hM = M.graphitePaint;
+  handle.add(at(box(4.4, 0.2, 2.0, hM), 12.5, 1.0, 0));                 // top
+  handle.add(at(box(4.4, 0.2, 2.0, hM), 12.5, -0.8, 0));                // bottom
+  handle.add(at(box(0.2, 2.0, 2.0, hM), 10.5, 0.1, 0));                 // west wall
+  handle.add(at(box(0.2, 2.0, 2.0, hM), 14.6, 0.1, 0));                 // butt wall
+  handle.add(at(box(4.4, 2.0, 0.2, hM), 12.5, 0.1, -0.9));              // north wall
+  handle.add(at(box(4.4, 0.08, 0.08, CUT), 12.5, 0.92, 0.99));          // amber rims
+  handle.add(at(box(4.4, 0.08, 0.08, CUT), 12.5, -0.72, 0.99));
+  handle.add(at(box(0.08, 1.64, 0.08, CUT), 10.5, 0.1, 0.99));
+  handle.add(at(box(0.08, 1.64, 0.08, CUT), 14.6, 0.1, 0.99));
+  // grip ridges on the butt (new texture detail)
+  for (let gy = -0.5; gy <= 0.7; gy += 0.3) {
+    handle.add(at(box(0.1, 0.07, 1.7, M.graphite), 14.72, gy, 0));
   }
 
-  // diaphragm chamber
-  const chamberRing = new T.Mesh(new T.TorusGeometry(0.55, 0.07, 10, 28), steel);
-  chamberRing.rotation.y = Math.PI / 2; chamberRing.position.x = 11.2;
+  /* diaphragm chamber */
+  const chamberRing = new T.Mesh(new T.TorusGeometry(0.55, 0.07, 10, 28), M.alu);
+  chamberRing.rotation.y = Math.PI / 2;
+  chamberRing.position.x = 11.17;
   handle.add(chamberRing);
   const diaGroup = new T.Group();
-  diaGroup.position.x = 11.2;
+  diaGroup.position.x = 11.17;
   const dia = cyl(0.53, 0.53, 0.06, fresh({color: 0x1d2024, roughness: 0.85}), 26);
   dia.rotation.z = -Math.PI / 2;
   diaGroup.add(dia);
-  diaGroup.add(at(cyl(0.16, 0.16, 0.1, steel, 14), 0, 0, 0));
-  const diaRod = cyl(0.05, 0.05, 0.7, steel, 10);
-  diaRod.rotation.z = -Math.PI / 2; diaRod.position.x = 0.35;
+  diaGroup.add(at(cyl(0.16, 0.16, 0.1, M.brass, 14), 0, 0, 0));
+  const diaRod = cyl(0.05, 0.05, 0.7, M.alu, 10);
+  diaRod.rotation.z = -Math.PI / 2;
+  diaRod.position.x = 0.35;
   diaGroup.add(diaRod);
   handle.add(diaGroup);
   items.diaphragm = diaGroup;
 
-  // spring (pivot at its west seat so compression reads)
+  /* spring (safety amber coil) */
   const springGroup = new T.Group();
   springGroup.position.x = 11.95;
   const spring = new T.Mesh(
     new T.TubeGeometry(helixCurve(0, 1.1, 0.28, 7), 120, 0.05, 8),
-    fresh({color: 0xff5c5c, roughness: 0.4, metalness: 0.6}),
+    fresh({color: 0xf0a11d, roughness: 0.4, metalness: 0.6}),
   );
   springGroup.add(spring);
   handle.add(springGroup);
   items.springGroup = springGroup;
-  handle.add(at(cyl(0.34, 0.34, 0.05, steel, 16), 11.95, 0, 0));   // spring seat west
-  const seatE = cyl(0.34, 0.34, 0.05, steel, 16);
-  seatE.rotation.z = -Math.PI / 2; seatE.position.x = 13.1;
+  handle.add(at(cyl(0.34, 0.34, 0.05, M.alu, 16), 11.95, 0, 0));
+  const seatE = cyl(0.34, 0.34, 0.05, M.alu, 16);
+  seatE.rotation.z = -Math.PI / 2;
+  seatE.position.x = 13.1;
   handle.add(seatE);
 
-  // latch + trigger on a pivot
+  /* latch + trigger on a pivot */
   const latchGroup = new T.Group();
   latchGroup.position.set(13.1, -0.3, 0);
-  latchGroup.add(at(box(0.7, 0.16, 0.4, steel), -0.1, 0, 0));
-  latchGroup.add(at(ball(0.12, steel), -0.45, 0, 0));
+  latchGroup.add(at(box(0.7, 0.16, 0.4, M.alu), -0.1, 0, 0));
+  latchGroup.add(at(ball(0.12, M.alu), -0.45, 0, 0));
   handle.add(latchGroup);
   items.latch = latchGroup;
   const triggerGroup = new T.Group();
   triggerGroup.position.set(13.35, -0.7, 0);
-  triggerGroup.add(at(box(0.16, 0.6, 0.34, mat(0x3c434c, 0.6)), 0, -0.3, 0));
-  // grip ridges on the trigger face
+  triggerGroup.add(at(box(0.16, 0.6, 0.34, M.graphite), 0, -0.3, 0));
   for (const gy of [-0.16, -0.3, -0.44]) {
-    triggerGroup.add(at(box(0.17, 0.03, 0.35, mat(0x2c3036, 0.55)), 0, gy, 0));
+    triggerGroup.add(at(box(0.17, 0.03, 0.35, M.alu), 0, gy, 0));
   }
   handle.add(triggerGroup);
   items.trigger = triggerGroup;
-  const guard = new T.Mesh(new T.TorusGeometry(0.44, 0.05, 8, 20, Math.PI), dark);
-  guard.position.set(13.35, -1.0, 0); guard.rotation.z = Math.PI;
+  const guard = new T.Mesh(new T.TorusGeometry(0.44, 0.05, 8, 20, Math.PI), M.graphite);
+  guard.position.set(13.35, -1.0, 0);
+  guard.rotation.z = Math.PI;
   handle.add(guard);
-  for (const pz of [0.18, -0.18]) {
-    const pin = cyl(0.035, 0.035, 0.5, mat(0x8f959e, 0.3, 0.85), 8);
-    pin.rotation.x = Math.PI / 2; pin.position.set(13.35, -0.7, pz);
-    handle.add(pin);
-  }
 
-  // inlet valve: seat ring + poppet (snaps shut on the click)
-  const seat = new T.Mesh(new T.TorusGeometry(0.21, 0.05, 8, 24), dark);
-  seat.rotation.y = Math.PI / 2; seat.position.x = 14.1;
+  /* inlet valve: seat + poppet (snaps shut on the click) */
+  const seat = new T.Mesh(new T.TorusGeometry(0.21, 0.05, 8, 24), M.graphite);
+  seat.rotation.y = Math.PI / 2;
+  seat.position.x = 14.1;
   handle.add(seat);
   const poppetGroup = new T.Group();
-  const poppet = cyl(0.19, 0.19, 0.08, fresh({color: 0xd8b23c, roughness: 0.4, metalness: 0.7}), 18);
-  poppet.rotation.z = -Math.PI / 2;
+  const poppet = cyl(0.2, 0.2, 0.07, M.brass, 18);
+  poppet.rotation.z = Math.PI / 2;
   poppetGroup.add(poppet);
-  const stem = cyl(0.05, 0.05, 0.5, steel, 8);
-  stem.rotation.z = -Math.PI / 2; stem.position.x = 0.25;
+  const stem = cyl(0.05, 0.05, 0.5, M.alu, 8);
+  stem.rotation.z = -Math.PI / 2;
+  stem.position.x = 0.25;
   poppetGroup.add(stem);
   poppetGroup.position.x = 14.23;
   handle.add(poppetGroup);
   items.poppet = poppetGroup;
-
   g.add(handle);
   items.handle = handle;
+
   return g;
 }
 
-function buildTankNeck(items) {
+/* ═══════════════ TANK CUTAWAY (world coords, south open) ═══════════════ */
+function buildTank(items) {
   const g = new T.Group();
-  const wallM = M.steelVDark;           // dark brushed tank plate (rebuild: tip-zone contrast)
+  const wallM = M.graphitePaint;
   const innerM = mat(0x3c434c, 0.7, 0.4);
-  // tank box: west/north/east walls + floor, south side open (cutaway)
+  // west / north / east walls + floor (south open — cutaway)
   g.add(at(box(0.25, 4.1, 5.0, wallM), 4.62, 2.95, 6.0));
   g.add(at(box(5.0, 4.1, 0.25, wallM), 7.0, 2.95, 3.62));
   g.add(at(box(0.25, 4.1, 5.0, wallM), 9.38, 2.95, 6.0));
   g.add(at(box(5.0, 0.25, 5.0, innerM), 7.0, 1.02, 6.0));
-  // top strips around the neck opening (x 6..8, z 5..7)
+  // top strips around the neck opening
   g.add(at(box(1.4, 0.25, 5.0, wallM), 5.2, 4.88, 6.0));
   g.add(at(box(1.4, 0.25, 5.0, wallM), 8.8, 4.88, 6.0));
   g.add(at(box(2.0, 0.25, 1.5, wallM), 7.0, 4.88, 4.25));
   g.add(at(box(2.0, 0.25, 1.5, wallM), 7.0, 4.88, 7.75));
-  // red cut edges along the open south rim
-  g.add(at(box(5.0, 0.07, 0.07, CUT), 7.0, 5.0, 8.45));
-  g.add(at(box(0.07, 4.1, 0.07, CUT), 4.62, 2.95, 8.45));
-  g.add(at(box(0.07, 4.1, 0.07, CUT), 9.38, 2.95, 8.45));
-  // bolt heads along the cut rims (machined section, not a torn box)
+  // amber cut edges along the open south rim (new identity)
+  g.add(at(box(5.0, 0.08, 0.08, CUT), 7.0, 5.0, 8.45));
+  g.add(at(box(0.08, 4.1, 0.08, CUT), 4.62, 2.95, 8.45));
+  g.add(at(box(0.08, 4.1, 0.08, CUT), 9.38, 2.95, 8.45));
+  // bolt heads along the cut rims
   const boltM = mat(0x1a1c20, 0.6, 0.7);
   for (let bx = 5.0; bx <= 9.0; bx += 0.55) g.add(at(cyl(0.045, 0.045, 0.1, boltM, 8), bx, 5.04, 8.45));
   for (const wx of [4.62, 9.38]) for (let by = 1.3; by <= 4.7; by += 0.55) {
@@ -484,70 +332,81 @@ function buildTankNeck(items) {
     b.position.set(wx, by, 8.47);
     g.add(b);
   }
-  // litre scale painted on the north wall — the camera reads it over the fuel
-  const scale = new T.Mesh(new T.PlaneGeometry(3.4, 3.4), fresh({
-    map: fuelScaleTex(), roughness: 0.8,
-  }));
-  scale.position.set(7.0, 3.0, 3.79);
-  g.add(scale);
-  // filler neck: north half only, south half open
-  const neck = arcBand(1.0, 0.85, Math.PI / 2, Math.PI * 1.5, 2.3, wallM, 'y');
-  neck.position.set(7.0, 5.0, 6.0);
-  g.add(neck);
-  g.add(at(box(0.06, 2.3, 0.06, CUT), 8.0, 6.15, 6.0));
-  g.add(at(box(0.06, 2.3, 0.06, CUT), 6.0, 6.15, 6.0));
-  // neck rim ring (top lip)
-  const lip = new T.Mesh(new T.TorusGeometry(0.925, 0.07, 8, 30, Math.PI), wallM);
-  lip.rotation.x = Math.PI / 2; lip.rotation.z = 0;
-  lip.position.set(7.0, 7.3, 6.0);
-  g.add(lip);
-
-  // ── structure & identity: corner posts, flanges, skirt, painted band ──
-  for (const [px, pz] of [[4.62, 3.62], [9.38, 3.62]]) {
-    g.add(at(box(0.3, 4.2, 0.3, M.steelDark), px, 2.95, pz));   // north corners
-  }
-  g.add(at(box(5.5, 0.14, 0.4, M.steelDark), 7.0, 5.06, 3.62)); // north flange
-  g.add(at(box(0.4, 0.14, 5.4, M.steelDark), 4.62, 5.06, 6.0)); // west flange
-  g.add(at(box(0.4, 0.14, 5.4, M.steelDark), 9.38, 5.06, 6.0)); // east flange
-  g.add(at(box(5.4, 0.24, 5.4, M.steelDark), 7.0, 0.98, 6.0));  // base skirt
-  // painted identity band (reads on the SW approach and the return)
-  g.add(at(box(0.05, 0.55, 4.9, M.paintRedDeep), 4.47, 4.3, 6.0));
-  g.add(at(box(4.9, 0.55, 0.05, M.paintRedDeep), 7.0, 4.3, 3.47));
-  g.add(at(box(0.05, 0.55, 4.9, M.paintRedDeep), 9.53, 4.3, 6.0));
-  const tankPlaque = new T.Mesh(new T.PlaneGeometry(1.9, 0.7), fresh({
-    map: canvasTex('tank-plaque', 384, 140, (c, w, h) => {
-      c.fillStyle = '#8e2721'; c.fillRect(0, 0, w, h);
-      c.strokeStyle = '#e8e0cd'; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16);
-      c.fillStyle = '#f4f1e8'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = '900 52px system-ui, sans-serif';
+  // amber identity band + plaque (new livery)
+  g.add(at(box(0.06, 0.5, 4.9, M.amber), 4.47, 4.3, 6.0));
+  g.add(at(box(4.9, 0.5, 0.06, M.amber), 7.0, 4.3, 3.47));
+  g.add(at(box(0.06, 0.5, 4.9, M.amber), 9.53, 4.3, 6.0));
+  const plaque = new T.Mesh(new T.PlaneGeometry(1.9, 0.7), fresh({
+    map: canvasTex('tank-plaque-v2', 384, 140, (c, w, h) => {
+      c.fillStyle = '#141a20'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = '#f0a11d'; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16);
+      c.fillStyle = '#ece7db'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '900 50px system-ui, sans-serif';
       c.fillText('UNLEADED', w / 2, h * 0.38);
       c.font = '700 32px system-ui, sans-serif';
       c.fillText('TANK · 30:1 SCALE', w / 2, h * 0.75);
     }), roughness: 0.6,
   }));
-  tankPlaque.position.set(4.44, 3.3, 6.4);
-  tankPlaque.rotation.y = -Math.PI / 2;
-  g.add(tankPlaque);
-  // open filler lid on a hinge + hanging chain (the cap the nozzle dives past)
-  const lid = cyl(0.52, 0.52, 0.07, M.chrome, 24);
+  plaque.position.set(4.44, 3.3, 6.4);
+  plaque.rotation.y = -Math.PI / 2;
+  g.add(plaque);
+  // corner posts + flanges (industrial, amber-capped)
+  for (const [px, pz] of [[4.62, 3.62], [9.38, 3.62]]) {
+    g.add(at(box(0.3, 4.2, 0.3, M.graphite), px, 2.95, pz));
+    g.add(at(box(0.34, 0.18, 0.34, M.amber), px, 5.1, pz));
+  }
+  g.add(at(box(5.5, 0.14, 0.4, M.graphite), 7.0, 5.06, 3.62));
+  g.add(at(box(0.4, 0.14, 5.4, M.graphite), 4.62, 5.06, 6.0));
+  g.add(at(box(0.4, 0.14, 5.4, M.graphite), 9.38, 5.06, 6.0));
+  g.add(at(box(5.4, 0.24, 5.4, M.graphite), 7.0, 0.98, 6.0));
+
+  // filler neck (north half) + lip
+  const neck = arcBand(1.0, 0.85, Math.PI / 2, Math.PI * 1.5, 2.3, wallM, 'y');
+  neck.position.set(7.0, 5.0, 6.0);
+  g.add(neck);
+  g.add(at(box(0.06, 2.3, 0.06, CUT), 8.0, 6.15, 6.0));
+  g.add(at(box(0.06, 2.3, 0.06, CUT), 6.0, 6.15, 6.0));
+  const lip = new T.Mesh(new T.TorusGeometry(0.925, 0.07, 8, 30, Math.PI), wallM);
+  lip.rotation.x = Math.PI / 2;
+  lip.position.set(7.0, 7.3, 6.0);
+  g.add(lip);
+  // lid + chain
+  const lid = cyl(0.95, 0.95, 0.14, M.graphite, 22);
   lid.position.set(7.0, 7.62, 4.85);
-  lid.rotation.x = 1.15;
+  lid.rotation.x = 0.5;
   g.add(lid);
-  g.add(rod([7.0, 7.3, 5.35], [7.0, 7.55, 5.02], 0.04, M.steelDark));
-  for (let i = 0; i < 5; i++) {
-    const link = new T.Mesh(new T.TorusGeometry(0.05, 0.014, 6, 12), M.chrome);
+  for (let i = 0; i < 6; i++) {
+    const link = new T.Mesh(new T.TorusGeometry(0.07, 0.02, 6, 14), M.steelDark ?? M.steel);
     link.position.set(7.38, 7.3 - i * 0.09, 5.12 + i * 0.025);
-    link.rotation.y = i * 0.9;
+    link.rotation.y = i * 0.7;
     g.add(link);
   }
 
-  // fuel body inside the tank: rises to cover the sensing hole (t≈48)
+  // litre scale on the inner north wall + gauge strip
+  const scale = new T.Mesh(new T.PlaneGeometry(3.4, 3.4), fresh({
+    map: canvasTex('fuel-scale-v2', 384, 384, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = 'rgba(20,26,32,0.85)';
+      c.fillRect(0, 0, w, h);
+      c.strokeStyle = '#ece7db'; c.lineWidth = 6;
+      c.beginPath(); c.moveTo(w * 0.7, h * 0.06); c.lineTo(w * 0.7, h * 0.94); c.stroke();
+      c.fillStyle = '#f0a11d';
+      c.font = '700 40px system-ui, sans-serif';
+      c.textAlign = 'right';
+      for (const [txt, fy] of [['200L', 0.12], ['150L', 0.35], ['100L', 0.58], ['50L', 0.81]]) {
+        c.fillText(txt, w * 0.58, h * fy + 12);
+        c.beginPath(); c.moveTo(w * 0.62, h * fy); c.lineTo(w * 0.76, h * fy); c.stroke();
+      }
+    }), roughness: 0.8,
+  }));
+  scale.position.set(7.0, 3.0, 3.79);
+  g.add(scale);
+
+  // fuel body: h=4.6 so the surface PHYSICALLY reaches the hole (y5.35)
   const fuelM = fresh({
     color: 0xd9a441, emissive: 0x7a5a14, emissiveIntensity: 0.45,
     transparent: true, opacity: 0.88, roughness: 0.14, metalness: 0.18,
   });
-  // h=4.6 so the surface PHYSICALLY reaches the sensing hole at y5.35 when
-  // riser=1 (narration: 'fuel rises high enough to cover that tiny opening')
   const fuel = box(4.4, 4.6, 4.4, fuelM, 0, 0, 0);
   fuel.geometry.translate(0, 2.3, 0);
   fuel.position.set(7.0, 0.98, 6.0);
@@ -568,7 +427,7 @@ function buildTankNeck(items) {
   ripple.visible = false;
   g.add(ripple);
   items.ripple = ripple;
-  // foam ring that forms around the sensing hole as the surface covers it
+  // foam ring at the sensing hole as the surface covers it
   const foam = new T.Mesh(new T.CircleGeometry(0.34, 24), fresh({
     color: 0xffffff, emissive: 0xcfe8ff, emissiveIntensity: 0.9,
     transparent: true, opacity: 0, roughness: 0.6,
@@ -577,249 +436,169 @@ function buildTankNeck(items) {
   foam.visible = false;
   g.add(foam);
   items.foam = foam;
-  // fuel-level gauge on the inner north wall (reads during the rise)
-  const gauge = sign(0.62, 2.1, function gaugeArt(g2, W, H) {
-    g2.fillStyle = 'rgba(16,18,22,0.94)';
-    g2.fillRect(0, 0, W, H);
-    g2.strokeStyle = '#e8e8e8';
-    g2.lineWidth = 6;
-    g2.beginPath(); g2.moveTo(W * 0.74, H * 0.07); g2.lineTo(W * 0.74, H * 0.93); g2.stroke();
-    g2.fillStyle = '#ffd97a';
-    g2.font = 'bold 46px system-ui, sans-serif';
-    g2.textAlign = 'right';
-    for (const [txt, fy] of [['F', 0.12], ['3/4', 0.35], ['1/2', 0.57], ['1/4', 0.78], ['E', 0.95]]) {
-      g2.fillText(txt, W * 0.6, H * fy + 15);
-      g2.beginPath(); g2.moveTo(W * 0.66, H * fy); g2.lineTo(W * 0.82, H * fy); g2.stroke();
-    }
-  });
-  gauge.position.set(4.9, 3.9, 3.74);
-  g.add(gauge);
   return g;
 }
 
-function buildPlinth(scene, items) {
+/* ═══════════════ DRUM + GANTRY + DECK DRESSING ═══════════════ */
+function buildStage(items) {
   const g = new T.Group();
-  const deck = M.deckDark;              // darker poured deck (rebuild: tip-zone contrast)
-  g.add(at(box(23, 0.9, 8, deck), 15.5, 0.45, 6));
-  g.add(at(box(23.2, 0.1, 8.2, M.deckDark), 15.5, 0.9, 6));
-  g.add(at(box(23, 0.07, 0.35, mat(0xd8b23c, 0.7)), 15.5, 0.94, 9.8));
-  // brushed trim along the deck edges + hazard stripe along the base
-  const trimM = mat(0x9aa6b4, 0.3, 0.9);
-  g.add(at(box(23.34, 0.05, 0.14, trimM), 15.5, 0.965, 10.07));
-  g.add(at(box(23.34, 0.05, 0.14, trimM), 15.5, 0.965, 1.93));
-  g.add(at(box(0.14, 0.05, 8.3, trimM), 3.94, 0.965, 6));
-  g.add(at(box(0.14, 0.05, 8.3, trimM), 27.06, 0.965, 6));
-  const hazard = new T.Mesh(new T.PlaneGeometry(23, 0.3), fresh({
-    map: hazardTex(), roughness: 0.8,
+
+  /* elliptical drum plinth (new silhouette) */
+  const drum = cyl(1, 1, 0.9, M.deckDark ?? M.concreteFine, 48);
+  drum.scale.set(11.4, 1, 4.4);
+  drum.position.set(15.5, 0.45, 6.0);
+  drum.receiveShadow = true;
+  drum.castShadow = true;
+  g.add(drum);
+  const deck = cyl(1, 1, 0.06, M.concreteFine, 48);
+  deck.scale.set(11.3, 1, 4.3);
+  deck.position.set(15.5, 0.93, 6.0);
+  deck.receiveShadow = true;
+  g.add(deck);
+  // amber runway stripe under the suspended nozzle (new design element)
+  g.add(at(box(17.6, 0.02, 0.8, M.amber), 15.9, 0.97, 6.0));
+  g.add(at(box(17.6, 0.02, 0.1, emissive(0xffe9b0, 0.7)), 15.9, 0.98, 6.0));
+  // hazard chevron strip along the drum's south edge
+  const hazard = new T.Mesh(new T.PlaneGeometry(18, 0.42), fresh({
+    map: canvasTex('hazard-v2', 512, 64, (c, w, h) => {
+      c.fillStyle = '#141a20'; c.fillRect(0, 0, w, h);
+      for (let x = -h; x < w + h; x += 44) {
+        c.fillStyle = '#f0a11d';
+        c.beginPath();
+        c.moveTo(x, h); c.lineTo(x + h * 0.7, 0); c.lineTo(x + h * 0.7 + 20, 0);
+        c.lineTo(x + 20, h); c.closePath(); c.fill();
+      }
+    }), roughness: 0.8,
   }));
-  hazard.position.set(15.5, 0.42, 10.02);
+  hazard.position.set(15.5, 0.6, 10.32);
   g.add(hazard);
-  // floor inlay under the butt end: flow arrow + scale line
-  const inlay = new T.Mesh(new T.PlaneGeometry(5.2, 0.95), fresh({
-    map: inlayTex(), roughness: 0.7,
-  }));
-  inlay.rotation.x = -Math.PI / 2;
-  inlay.position.set(17.5, 0.958, 9.1);
-  g.add(inlay);
-  // hazard diamond on the plinth face
-  const diamond = new T.Mesh(new T.PlaneGeometry(0.66, 0.66), fresh({
-    map: hazardDiamondTex(), roughness: 0.7,
-  }));
-  diamond.rotation.z = Math.PI / 4;
-  diamond.position.set(24.6, 0.5, 10.03);
-  g.add(diamond);
-  // contact AO pools around the plinth base (grounded, not sticker-floating)
-  const aoDraw = (g, W, H) => {
-    const gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.1,
-      W / 2, H / 2, Math.min(W, H) * 0.5);
+  // KEEP CLEAR roundel + cone on the deck (tip-zone foreground)
+  const roundel = decal(2.4, 2.4, (c, w, h) => {
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = '#f0a11d';
+    c.beginPath(); c.arc(w / 2, h / 2, w * 0.46, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#141a20';
+    c.beginPath(); c.arc(w / 2, h / 2, w * 0.36, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#f0a11d';
+    c.font = '800 34px system-ui, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('KEEP', w / 2, h * 0.42);
+    c.fillText('CLEAR', w / 2, h * 0.6);
+  }, 'keep-clear-v2', 0.975);
+  roundel.position.set(12.6, 0.975, 8.7);
+  roundel.rotation.z = 0.3;
+  g.add(roundel);
+  const cone = new T.Mesh(new T.ConeGeometry(0.34, 0.9, 12), M.amber);
+  cone.position.set(11.4, 1.4, 9.1);
+  cone.castShadow = true;
+  g.add(cone);
+  g.add(at(cyl(0.4, 0.4, 0.05, M.graphite, 12), 11.4, 0.99, 9.1));
+
+  /* gantry: four legs, two portals, a spine — the nozzle HANGS from it */
+  const legM = M.graphite;
+  for (const [lx, lz] of [[9.8, 2.5], [9.8, 9.5], [18.2, 2.5], [18.2, 9.5]]) {
+    const leg = box(0.55, 7.6, 0.55, legM, lx, 4.7, lz);
+    leg.castShadow = true;
+    g.add(leg);
+    g.add(at(box(0.7, 0.5, 0.7, M.graphitePaint), lx, 1.15, lz));      // foot
+    g.add(at(box(0.58, 0.2, 0.58, M.amber), lx, 7.9, lz));             // amber cap band
+  }
+  for (const px of [9.8, 18.2]) {
+    g.add(at(box(0.34, 0.4, 7.6, legM), px, 8.5, 6.0));                // crossbeam
+    // X-braces on both faces
+    for (const z0 of [2.5, 9.5]) {
+      const brace = rod([px, 5.4, 6.0], [px, 8.3, z0], 0.05, M.steel);
+      g.add(brace);
+    }
+  }
+  g.add(at(box(17.6, 0.44, 0.36, legM), 15.9, 8.78, 6.0));            // spine beam
+  // suspension rods + saddle clamps down onto the nozzle
+  for (const rx of [8.6, 13.0, 16.2, 19.6, 23.2]) {
+    const topY = rx > 17.4 && rx < 22 ? 7.0 : (rx >= 22 ? 6.4 : 6.2);
+    g.add(at(cyl(0.045, 0.045, 8.6 - topY, M.steel, 8), rx, (8.6 + topY) / 2, 6.0));
+    g.add(at(box(0.3, 0.12, 0.5, M.graphite), rx, topY + 0.05, 6.0));  // clamp
+  }
+
+  /* supply post east (kept, restyled) */
+  const post = box(1.6, 2.6, 2.2, M.graphitePaint, 27.4, 1.3, 6.0);
+  post.castShadow = true;
+  g.add(post);
+  g.add(at(box(1.7, 0.18, 2.3, M.amber), 27.4, 2.66, 6.0));
+  const postSign = sign(1.3, 0.8, (c, w, h) => {
+    c.fillStyle = '#141a20'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#57d98f';
+    c.font = '800 40px system-ui, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('ON', w / 2, h * 0.34);
+    c.fillText('FLOW', w / 2, h * 0.72);
+  }, {emissive: 0.4});
+  postSign.position.set(27.4, 1.6, 7.12);
+  g.add(postSign);
+  // drum-edge AO pools + deck plaque
+  const aoDraw = (c, w, h) => {
+    const gr = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.1, w / 2, h / 2, Math.min(w, h) * 0.5);
     gr.addColorStop(0, 'rgba(8,10,14,0.5)');
     gr.addColorStop(0.6, 'rgba(8,10,14,0.22)');
     gr.addColorStop(1, 'rgba(8,10,14,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    c.fillStyle = gr; c.fillRect(0, 0, w, h);
   };
   for (const [k, w, h, x, z] of [
-    ['ao-pl-s', 24, 1.6, 15.5, 10.85], ['ao-pl-n', 24, 1.6, 15.5, 1.15],
-    ['ao-pl-w', 1.6, 9.6, 3.2, 6], ['ao-pl-e', 1.6, 9.6, 27.9, 6],
-    ['ao-post', 1.8, 1.8, 27.4, 6],
+    ['ao-post-v2', 2.4, 2.4, 27.4, 6.0],
+    ['ao-cone-v2', 1.1, 1.1, 11.4, 9.1],
   ]) {
     const d = decal(w, h, aoDraw, k, 0.017);
     d.position.set(x, 0.017, z);
     g.add(d);
   }
-  // hazard band also on the plinth's west/east faces (seen on approach/exit)
-  const hazardW = new T.Mesh(new T.PlaneGeometry(7.9, 0.3), hazard.material);
-  hazardW.rotation.y = -Math.PI / 2;
-  hazardW.position.set(3.93, 0.42, 6);
-  g.add(hazardW);
-  const hazardE = new T.Mesh(new T.PlaneGeometry(7.9, 0.3), hazard.material);
-  hazardE.rotation.y = Math.PI / 2;
-  hazardE.position.set(27.07, 0.42, 6);
-  g.add(hazardE);
-  // recessed uplights along the plinth base
-  for (const ux of [6.5, 11.5, 16.5, 21.5, 26.0]) {
-    const up = cyl(0.08, 0.08, 0.04, emissive(0xffe6c0, 1.9), 10);
-    up.rotation.x = Math.PI / 2;
-    up.position.set(ux, 0.16, 10.05);
-    g.add(up);
-  }
-  // plaque (grouped so rivets share its tilt)
-  const plaqueG = new T.Group();
-  const plaque = sign(2.4, 1.1, function plaqueArt(g2, W, H) {
-    g2.fillStyle = '#14202f'; g2.fillRect(0, 0, W, H);
-    g2.strokeStyle = '#8fd0ff'; g2.lineWidth = 10; g2.strokeRect(10, 10, W - 20, H - 20);
-    g2.fillStyle = '#eef4ff'; g2.textAlign = 'center';
-    g2.font = 'bold 74px Caption, sans-serif';
-    g2.fillText('WALK-THROUGH', W / 2, H * 0.34);
-    g2.fillText('NOZZLE', W / 2, H * 0.58);
-    g2.fillStyle = '#8fd0ff'; g2.font = 'bold 44px Caption, sans-serif';
-    g2.fillText('TRAINING EXHIBIT · 30:1', W / 2, H * 0.84);
-    // mechanism flow line: air → diaphragm → valve
-    g2.strokeStyle = '#5fa8dd'; g2.lineWidth = 5;
-    g2.beginPath(); g2.moveTo(W * 0.2, H * 0.94); g2.lineTo(W * 0.8, H * 0.94); g2.stroke();
-    for (const fx of [0.2, 0.5, 0.8]) {
-      g2.fillStyle = '#8fd0ff';
-      g2.beginPath(); g2.arc(W * fx, H * 0.94, 9, 0, Math.PI * 2); g2.fill();
-    }
-  }, {emissive: 0.35});
-  plaqueG.add(plaque);
-  const rivetM = mat(0x8f959e, 0.3, 0.85);
-  for (const [rx, ry] of [[-1.08, 0.46], [1.08, 0.46], [-1.08, -0.46], [1.08, -0.46]]) {
-    const rivet = cyl(0.035, 0.035, 0.04, rivetM, 8);
-    rivet.rotation.x = Math.PI / 2;
-    rivet.position.set(rx, ry, 0.035);
-    plaqueG.add(rivet);
-  }
-  plaqueG.position.set(13.5, 1.6, 9.55);
-  plaqueG.rotation.x = -0.55;
-  g.add(plaqueG);
-  g.add(at(box(0.12, 1.0, 0.12, mat(0x3a4148, 0.7)), 12.6, 1.1, 9.5));
-  g.add(at(box(0.12, 1.0, 0.12, mat(0x3a4148, 0.7)), 14.4, 1.1, 9.5));
-  // stanchions + rope along the south edge
-  const postM = mat(0x8f959e, 0.35, 0.85);
-  const ropeM = mat(0x7e2b2b, 0.9);
-  const xs = [6, 12, 18, 24];
-  for (const x of xs) {
-    g.add(at(cyl(0.06, 0.08, 1.1, postM, 12), x, 1.45, 9.5));
-    g.add(at(ball(0.09, postM), x, 2.02, 9.5));
-  }
-  for (let i = 0; i < xs.length - 1; i++) {
-    const rope = new T.CatmullRomCurve3([
-      new T.Vector3(xs[i], 1.9, 9.5),
-      new T.Vector3((xs[i] + xs[i + 1]) / 2, 1.62, 9.5),
-      new T.Vector3(xs[i + 1], 1.9, 9.5),
-    ]);
-    g.add(new T.Mesh(new T.TubeGeometry(rope, 20, 0.03, 8), ropeM));
-  }
-  // nozzle support saddles
-  for (const [sx, topY] of [[11.0, 6.05], [19.5, 5.75]]) {
-    g.add(at(box(0.4, topY - 0.9, 0.4, mat(0x3a4148, 0.7)), sx, (topY + 0.9) / 2, 4.9));
-    g.add(at(box(0.4, topY - 0.9, 0.4, mat(0x3a4148, 0.7)), sx, (topY + 0.9) / 2, 7.0));
-    g.add(at(box(0.5, 0.3, 2.6, mat(0x3a4148, 0.7)), sx, topY - 0.15, 5.95));
-    const cradle = new T.Mesh(new T.TorusGeometry(0.7, 0.09, 8, 20, Math.PI), mat(0x1a1c20, 0.85));
-    cradle.position.set(sx, topY + 0.1, 6.0);
-    cradle.rotation.z = Math.PI;
-    g.add(cradle);
-  }
-  // supply post + meter
-  g.add(at(box(1.6, 2.6, 2.2, mat(0x2f6db3, 0.55, 0.3)), 27.4, 1.3, 6));
-  g.add(at(box(1.7, 0.16, 2.3, mat(0x224a7c, 0.6)), 27.4, 2.66, 6));
-  g.add(at(box(1.2, 0.7, 0.08, mat(0x14161a, 0.8)), 27.4, 1.8, 7.12));
-  const meter = new T.Mesh(new T.PlaneGeometry(1.0, 0.4), fresh({
-    map: meterTex(), emissive: 0xffffff, emissiveMap: meterTex(),
-    emissiveIntensity: 0.95, toneMapped: false,
-  }));
-  meter.position.set(27.4, 1.8, 7.17);
-  g.add(meter);
-  g.add(at(ball(0.045, emissive(0xff5c5c, 1.6)), 27.9, 2.2, 7.15));
-  g.add(at(box(1.62, 0.1, 2.22, emissive(0x4fa8ff, 0.8)), 27.4, 2.78, 6));
-  scene.add(g);
   return g;
 }
 
+/* ═══════════════ ASSEMBLY ═══════════════ */
 export function buildExhibit(scene) {
   const items = {};
   const group = new T.Group();
-  scene.add(group);
-
-  // warm hero lights: the exhibit must read against the bright day court
-  const heroA = new T.PointLight(0xffe2b8, 60, 17, 1.8);
-  heroA.position.set(8.5, 8.5, 8.6);
-  group.add(heroA);
-  const heroB = new T.PointLight(0xffddb0, 75, 15, 1.8);
-  heroB.position.set(19.5, 8.8, 8.7);
-  group.add(heroB);
-  const heroFill = new T.PointLight(0xd4e6ff, 26, 19, 1.9);
-  heroFill.position.set(14, 3.6, 11.8);
-  group.add(heroFill);
-
-  buildPlinth(group, items);
-
-  // tank + neck
-  const tank = buildTankNeck(items);
-  group.add(tank);
-
-  // the giant nozzle: tip enters the filler neck from the east
+  const stage = buildStage(items);
   const nozzle = buildNozzle(items);
   nozzle.position.set(7.2, 5.7, 6.0);
-  nozzle.rotation.z = 0.075;    // butt rides slightly higher than the tip
-  group.add(nozzle);
-  items.nozzle = nozzle;
+  const tank = buildTank(items);
+  group.add(stage, nozzle, tank);
 
-  // hose from the butt to the supply post (world coordinates)
-  const hoseCurve = new T.CatmullRomCurve3([
-    new T.Vector3(21.9, 6.8, 6.0), new T.Vector3(23.6, 6.1, 6.4),
-    new T.Vector3(25.3, 4.4, 6.6), new T.Vector3(26.7, 2.9, 6.3),
-    new T.Vector3(27.3, 2.3, 6.1),
-  ]);
-  const hose = new T.Mesh(new T.TubeGeometry(hoseCurve, 40, 0.15, 10), mat(0x14161a, 0.9));
-  hose.castShadow = true;
-  group.add(hose);
-
-  // exhibit lighting: the day sun keys the shell; this warm point only sculpts
-  const key = new T.PointLight(0xffe0b0, 55, 30, 1.7);
-  key.position.set(13, 10.5, 13);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  group.add(key);
-  const rim = new T.PointLight(0x8fb8ff, 42, 26, 1.8);
-  rim.position.set(22, 9, 1);
-  group.add(rim);
-  const inner = new T.PointLight(0xcfe4ff, 35, 12, 1.9);
-  inner.position.set(18.6, 7.4, 7.6);
-  group.add(inner);
-  const neckLight = new T.PointLight(0xffd9a0, 22, 12, 1.9);
-  neckLight.position.set(7.2, 7.6, 8.4);
-  group.add(neckLight);
-  // cool fill over the venturi throat so the squeeze reads from the south
-  const ventFill = new T.PointLight(0xdff0ff, 18, 14, 1.8);
-  ventFill.position.set(13.8, 7.6, 7.2);
-  group.add(ventFill);
-  // the click gets a visual punch to match the loudest sound
+  /* lights: two heroes + click flash */
+  const heroA = new T.PointLight(0xfff1d8, 55, 16, 1.7);
+  heroA.position.set(13.0, 10.5, 13.0);
+  group.add(heroA);
+  const heroB = new T.PointLight(0xd8ecff, 75, 18, 1.7);
+  heroB.position.set(20.0, 9.0, 11.5);
+  group.add(heroB);
   const clickLight = new T.PointLight(0xffffff, 0, 10, 1.6);
   clickLight.position.set(21.3, 7.7, 7.1);
   group.add(clickLight);
+  scene.add(group);
+
+  const CHEV_UP = new T.Vector3(1, 0, 0);
 
   function update(state) {
     const t = state.t;
-    // fuel flow: segments travel butt → tip while fuel flows
+    const chWin = (a, b) =>
+      Math.max(0, Math.min(1, (t - a) / 0.8)) * Math.max(0, Math.min(1, (b - t) / 0.8));
+
+    /* fuel flow: discs travel butt → tip (amber-gold fuel) */
     const phase = t * 0.6;
     for (let i = 0; i < items.flow.length; i++) {
       const seg = items.flow[i];
-      const u = ((phase + i / items.flow.length) % 1);
-      seg.position.x = 14.4 - u * 14.4;
+      const u = (phase + i / items.flow.length) % 1;
+      seg.position.x = 7.2 - u * 7.2;
+      seg.position.y = -0.1;
       seg.visible = state.flow;
     }
-    // chapter energy (pure functions of t): cyan surge through 'the flow'
-    // (ch3), amber glow on the fuel through 'the click' (ch4)
-    const chWin = (a, b) =>
-      Math.max(0, Math.min(1, (t - a) / 0.8)) * Math.max(0, Math.min(1, (b - t) / 0.8));
     if (items.flow.length && items.flow[0].material) {
       items.flow[0].material.emissiveIntensity = 2.0 + 1.7 * chWin(26.86, 45.07);
     }
     if (items.fuel && items.fuel.material) {
       items.fuel.material.emissiveIntensity = 0.45 + 0.55 * chWin(45.07, 66.61);
     }
-    // air pulse racing through the sensing passage
+
+    /* sensing passage: air pulse + chevrons (hole → handle) */
     if (items.senseCore) {
       items.senseCore.material.emissiveIntensity = state.airDraw
         ? 1.1 + 0.9 * Math.sin(t * 9.5)
@@ -828,7 +607,6 @@ export function buildExhibit(scene) {
     if (items.senseTube) {
       items.senseTube.material.emissiveIntensity = state.airDraw ? 0.35 : 0.1;
     }
-    // chevrons race down the passage while the air is drawn (hole → handle)
     if (items.airChevrons && items.senseCurve) {
       for (let i = 0; i < items.airChevrons.length; i++) {
         const chev = items.airChevrons[i];
@@ -839,31 +617,8 @@ export function buildExhibit(scene) {
         chev.quaternion.setFromUnitVectors(CHEV_UP, items.senseCurve.getTangentAt(u));
       }
     }
-    // foam forms as the surface reaches the hole, holds while covered, then
-    // fades as the pressure wave departs
-    if (items.foam) {
-      const fu = state.riser;
-      let fo = 0;
-      if (fu > 0.9 && fu < 1) fo = ((fu - 0.9) / 0.1) * 0.85;
-      else if (fu >= 1) fo = 0.85;
-      if (state.pressure) fo *= Math.max(0, 1 - (t - TIMES.press) / 1.2);
-      items.foam.visible = fo > 0.02;
-      items.foam.material.opacity = fo * (0.8 + 0.2 * Math.sin(t * 9));
-      const fs = 1 + 0.06 * Math.sin(t * 11);
-      items.foam.scale.set(fs, fs, 1);
-    }
-    // 'the airflow gets blocked' — one white puff at the hole (49.13)
-    if (items.puff) {
-      const pdt = t - (TIMES.coverWord + 0.8);
-      if (pdt >= 0 && pdt < 0.5) {
-        items.puff.visible = true;
-        const pu = pdt / 0.5;
-        items.puff.material.opacity = Math.sin(Math.PI * pu);
-        const ps = 0.5 + 1.6 * pu;
-        items.puff.scale.set(ps, ps, ps);
-      } else items.puff.visible = false;
-    }
-    // hero halo on the sensing hole: pulses, flares on both clicks, dies when covered
+
+    /* hero halo: pulses, flares on clicks, dies when covered */
     if (items.halo) {
       let ho = 0.3 + 0.18 * Math.sin(t * 3.1);
       if (state.clicked && t < TIMES.click + 0.35) ho += 0.55;
@@ -876,10 +631,33 @@ export function buildExhibit(scene) {
       }
       items.halo.material.opacity = ho;
     }
-    if (items.ventRing) {
-      items.ventRing.material.emissiveIntensity = 0.7 + 0.5 * Math.sin(t * 4.2);
+
+    /* foam as the surface reaches the hole, fades with the wave */
+    if (items.foam) {
+      const fu = state.riser;
+      let fo = 0;
+      if (fu > 0.9 && fu < 1) fo = ((fu - 0.9) / 0.1) * 0.85;
+      else if (fu >= 1) fo = 0.85;
+      if (state.pressure) fo *= Math.max(0, 1 - (t - TIMES.press) / 1.2);
+      items.foam.visible = fo > 0.02;
+      items.foam.material.opacity = fo * (0.8 + 0.2 * Math.sin(t * 9));
+      const fs = 1 + 0.06 * Math.sin(t * 11);
+      items.foam.scale.set(fs, fs, 1);
     }
-    // outlet pulse bloom on 'main opening at the tip'
+
+    /* 'the airflow gets blocked' — white puff at the hole (49.13) */
+    if (items.puff) {
+      const pdt = t - (TIMES.coverWord + 0.8);
+      if (pdt >= 0 && pdt < 0.5) {
+        items.puff.visible = true;
+        const pu = pdt / 0.5;
+        items.puff.material.opacity = Math.sin(Math.PI * pu);
+        const ps = 0.5 + 1.6 * pu;
+        items.puff.scale.set(ps, ps, ps);
+      } else items.puff.visible = false;
+    }
+
+    /* outlet pulse on 'big opening' */
     if (items.outletPulse) {
       const ou = (t - TIMES.outlet) / 1.1;
       if (ou >= 0 && ou < 1) {
@@ -889,13 +667,11 @@ export function buildExhibit(scene) {
         items.outletPulse.scale.set(1, s, s);
       } else items.outletPulse.visible = false;
     }
-    // passage sweep / pressure-wave traveller
+
+    /* passage sweep: story wave (21.5), pressure change (50.8–54.0), press */
     if (items.sweep && items.senseCurve) {
       let u = -1;
       if (t >= 21.5 && t <= 22.7) u = (t - 21.5) / 1.2;
-      // narration 'the pressure inside the sensing system changes dramatically'
-      // (caption 50.8–53.9): a slow wave departs the covered hole, then the
-      // fast wave on 'That pressure change moves…' (T.press) hits the diaphragm
       else if (t >= 50.8 && t < 54.0) u = (t - 50.8) / 3.2;
       else if (t >= TIMES.press && t < TIMES.press + 0.58) u = (t - TIMES.press) / 0.58;
       if (u < 0) items.sweep.visible = false;
@@ -904,7 +680,8 @@ export function buildExhibit(scene) {
         items.sweep.position.copy(items.senseCurve.getPointAt(Math.min(1, u)));
       }
     }
-    // venturi speed lines + low-pressure squeeze rings
+
+    /* venturi speed lines + squeeze rings */
     const inVent = t > TIMES.venturi - 1.2 && t < TIMES.drawAir + 1.0;
     if (items.speed) {
       for (let i = 0; i < items.speed.length; i++) {
@@ -912,9 +689,9 @@ export function buildExhibit(scene) {
         if (!inVent || !state.flow) { sl.visible = false; continue; }
         sl.visible = true;
         const u = (t * 1.7 + i / items.speed.length) % 1;
-        const x = 14.5 - u * 14.5;
-        sl.position.set(x, 0.1 * Math.sin(u * 12 + i), 0.1 * Math.cos(u * 9 + i));
-        sl.scale.x = 1 + 1.4 * Math.exp(-(((x - 6.6) / 1.5) ** 2));
+        const x = 9.3 - u * 9.0;
+        sl.position.set(x, 0.05 * Math.sin(u * 12 + i), 0.05 * Math.cos(u * 9 + i));
+        sl.scale.x = 1 + 1.4 * Math.exp(-(((x - 6.49) / 1.5) ** 2));
       }
     }
     if (items.squeeze) {
@@ -925,7 +702,11 @@ export function buildExhibit(scene) {
         if (pinching) ring.scale.set(1, s, s);
       }
     }
-    // fuel rises in the tank until it covers the tiny opening, then holds
+    if (items.ventRing) {
+      items.ventRing.material.emissiveIntensity = 0.7 + 0.5 * Math.sin(t * 4.2);
+    }
+
+    /* fuel rises until it covers the tiny opening, then holds */
     if (items.fuel) {
       const u = state.riser;
       items.fuel.scale.y = 0.04 + 0.94 * u;
@@ -943,8 +724,8 @@ export function buildExhibit(scene) {
       items.ripple.scale.set(pr, pr, 1);
       items.ripple.material.emissiveIntensity = 1.2 + 0.7 * Math.sin(t * 8.5);
     }
-    // diaphragm: the drawn air HOLDS it pressed from the draw until the
-    // pressure wave, then the narrated big push arrives
+
+    /* diaphragm: held by the draw, pushed by the pressure wave */
     if (items.diaphragm) {
       let push = 0;
       const holdStart = TIMES.drawAir - 0.6;
@@ -956,53 +737,68 @@ export function buildExhibit(scene) {
         push = 0.09 * (1 - Math.exp(-dt * 6)) * (1 + 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 1.6));
       }
       if (state.clicked) push *= Math.max(0, 1 - (t - TIMES.click) * 2);
-      items.diaphragm.position.x = 11.2 + push;
+      items.diaphragm.position.x = 11.17 + push;
       items.diaphragm.rotation.y = push * 0.8;
     }
-    // spring releases: compress toward the latch with a small after-ring
+    /* spring releases */
     if (items.springGroup) {
       let s = 1;
       if (state.springRelease) {
         const u = Math.min(1, (t - TIMES.spring) / 0.3);
         s = 1 - 0.26 * (u * u * (3 - 2 * u));
-        if (t > TIMES.spring + 0.3) s += 0.02 * Math.sin((t - TIMES.spring - 0.3) * 16) * Math.exp(-(t - TIMES.spring - 0.3) * 3);
+        if (t > TIMES.spring + 0.3) {
+          s += 0.02 * Math.sin((t - TIMES.spring - 0.3) * 16) * Math.exp(-(t - TIMES.spring - 0.3) * 3);
+        }
       }
       items.springGroup.scale.x = s;
     }
-    // latch drops, then the trigger swings back
+    /* latch drops, then the trigger swings back */
     if (items.latch) {
-      const u = state.springRelease ? Math.min(1, (t - TIMES.spring) / 0.25) : 0;
-      items.latch.rotation.z = 0.5 * u * u * (3 - 2 * u);
+      let a = 0;
+      if (state.springRelease) {
+        const u = Math.min(1, (t - TIMES.spring) / 0.22);
+        a = -0.38 * (u * u * (3 - 2 * u));
+      }
+      items.latch.rotation.z = a;
     }
     if (items.trigger) {
-      const u = state.triggerRelease ? Math.min(1, (t - TIMES.trigger) / 0.28) : 0;
-      let a = 0.5 * u * u * (3 - 2 * u);
-      if (state.triggerRelease && t > TIMES.trigger + 0.28) {
-        a += 0.03 * Math.sin((t - TIMES.trigger - 0.28) * 15) * Math.exp(-(t - TIMES.trigger - 0.28) * 3.5);
+      let a = 0;
+      if (state.triggerRelease) {
+        const u = Math.min(1, (t - TIMES.trigger) / 0.28);
+        a = 0.55 * (u * u * (3 - 2 * u));
+        if (t > TIMES.trigger + 0.28) {
+          a += 0.03 * Math.sin((t - TIMES.trigger - 0.28) * 15) * Math.exp(-(t - TIMES.trigger - 0.28) * 3.5);
+        }
       }
       items.trigger.rotation.z = a;
     }
-    // valve poppet slams onto its seat (the loudest visual moment)
+    /* valve snaps shut */
     if (items.poppet) {
       let x = 14.23;
       if (state.valveShut) {
-        const u = Math.min(1, (t - TIMES.snap) / 0.11);
-        x = 14.23 - 0.17 * u * u * (3 - 2 * u);
-        if (t > TIMES.snap + 0.11) x += 0.025 * Math.sin((t - TIMES.snap - 0.11) * 22) * Math.exp(-(t - TIMES.snap - 0.11) * 4);
+        const u = Math.min(1, (t - TIMES.snap) / 0.16);
+        x = 14.23 - 0.3 * (u * u * (3 - 2 * u));
+        if (t > TIMES.snap + 0.16) {
+          x += 0.015 * Math.sin((t - TIMES.snap - 0.16) * 40) * Math.exp(-(t - TIMES.snap - 0.16) * 8);
+        }
       }
       items.poppet.position.x = x;
     }
-    // fuel glow in the inlet dies with the flow
-    if (items.stubMat) {
-      items.stubMat.emissiveIntensity = state.stopped ? 0.1 : 0.9;
+    /* the CLICK light kick */
+    if (clickLight) {
+      const cdt = t - TIMES.click;
+      clickLight.intensity = cdt >= 0 && cdt < 0.4 ? 90 * Math.exp(-cdt * 7) : 0;
     }
-    // click punch: a brief white pop on the valve, then dark
-    const clickDt = t - TIMES.click;
-    clickLight.intensity = clickDt >= 0 && clickDt < 0.3 ? 90 * (1 - clickDt / 0.3) : 0;
   }
 
+  update({
+    t: 0, flow: false, airDraw: false, riser: 0, covered: false, pressure: false,
+    springRelease: false, triggerRelease: false, valveShut: false, clicked: false,
+  });
+
   return {
-    group, items, update,
-    stats: {cutaways: 2, mechanismParts: ['diaphragm', 'spring', 'latch', 'trigger', 'valve'], scale: '30:1'},
+    group,
+    stats: {cutaways: 2, mechanismParts: ['diaphragm', 'spring', 'latch', 'trigger', 'valve'], scale: '30:1', staging: 'gantry'},
+    update,
   };
 }

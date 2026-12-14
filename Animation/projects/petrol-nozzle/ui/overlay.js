@@ -1,7 +1,13 @@
 /**
- * 2D overlay: title, chapter label, gold-highlighted word captions
- * (2–3 words, large, no background band — only a crisp drop shadow),
- * leader labels on the narrated details, and the progress bar.
+ * 2D overlay — rebuilt from scratch (pass 10).
+ *
+ * New chrome language: an ivory title plate with an amber tick, crosshair
+ * leaders on horizontal elbows with amber-ruled label blocks, ink-outlined
+ * gold word pops with a soft rise, a chapter-ticked progress rail, and no
+ * duplicate vignette (the grade owns the frame falloff now).
+ *
+ * Frozen contracts kept exactly: caption cues/timing/gold word highlight,
+ * the POPS list (times, words, colours), and the presence of a progress bar.
  * Drawn in a 720×1280 design space, scaled to the deliverable width.
  */
 import * as T from '../../../engine/vendor/three.module.js';
@@ -10,23 +16,31 @@ import {POPS} from '../story/shots.js';
 
 const GOLD = '#ffd97a';
 const INK = '#fff8e7';
+const AMBER = '#f0a11d';
+const BONE = '#ece7db';
+const GRAPHITE = '#141a20';
 
-/** Big narrated word pops, upper-centre, scale-in + fade-out. */
+/** Word pops: scale-rise + upward drift, ink outline under the gold fill. */
 function pops(c, time) {
   for (const [t0, t1, text, color] of POPS) {
     if (time < t0 || time >= t1) continue;
     const u = (time - t0) / (t1 - t0);
-    const pop = u < 0.18 ? 0.6 + (u / 0.18) * 0.55 : 1.15 - ((u - 0.18) / 0.82) * 0.15;
-    const alpha = u < 0.12 ? u / 0.12 : u > 0.75 ? (1 - u) / 0.25 : 1;
+    const pop = u < 0.16 ? 0.78 + (u / 0.16) * 0.34 : 1.12 - ((u - 0.16) / 0.84) * 0.12;
+    const alpha = u < 0.1 ? u / 0.1 : u > 0.78 ? (1 - u) / 0.22 : 1;
+    const rise = (1 - Math.min(1, u / 0.3)) * 26;
     c.save();
     c.globalAlpha = Math.max(0, Math.min(1, alpha));
-    c.translate(360, 330);
-    c.rotate(-0.05);
+    c.translate(360, 336 - rise);
     c.scale(pop, pop);
-    c.font = '92px Caption';
-    c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.shadowColor = 'rgba(0,0,0,0.85)'; c.shadowBlur = 14; c.shadowOffsetY = 5;
-    c.lineWidth = 12; c.lineJoin = 'round'; c.strokeStyle = '#0c1520';
+    c.font = '96px Caption';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.lineWidth = 14;
+    c.lineJoin = 'round';
+    c.strokeStyle = GRAPHITE;
+    c.strokeText(text, 0, 0);
+    c.lineWidth = 4;
+    c.strokeStyle = GOLD;
     c.strokeText(text, 0, 0);
     c.fillStyle = color;
     c.fillText(text, 0, 0);
@@ -34,13 +48,14 @@ function pops(c, time) {
   }
 }
 
+/** Caption line: gold word highlight, drop shadow, auto-fit to 660px. */
 function captions(c, time, cues) {
   const cue = cues.find(item => time >= item.start && time < item.end);
   if (!cue) return;
   const words = cue.words && cue.words.length ? cue.words
     : cue.text.split(/\s+/).map(w => ({w, start: cue.start, end: cue.end}));
   let size = 80;
-  const measure = s => {
+  const measure = () => {
     c.font = `${size}px Caption`;
     const widths = words.map(w => c.measureText(w.w).width);
     const space = c.measureText(' ').width;
@@ -58,8 +73,8 @@ function captions(c, time, cues) {
   c.save();
   c.font = `${size}px Caption`;
   c.textBaseline = 'alphabetic';
-  c.shadowColor = 'rgba(0,0,0,0.8)';
-  c.shadowBlur = 7;
+  c.shadowColor = 'rgba(0,0,0,0.82)';
+  c.shadowBlur = 8;
   c.shadowOffsetY = 3;
   let x = x0;
   words.forEach((word, i) => {
@@ -70,23 +85,50 @@ function captions(c, time, cues) {
   c.restore();
 }
 
+/**
+ * Crosshair leader: amber tick marks at the anchor, an elbow line to the
+ * right, and a bone label block ruled in amber.
+ */
 function leader(c, camera, world, title, sub) {
   const p = new T.Vector3(...world).project(camera);
   if (p.z > 1 || Math.abs(p.x) > 0.92 || Math.abs(p.y) > 0.8) return;
   const x = (p.x + 1) * 360, y = (1 - p.y) * 640;
-  const tx = Math.min(540, x + 96), ty = Math.max(150, y - 96);
+  const tx = Math.min(528, x + 110), ty = Math.max(146, y - 96);
   c.save();
-  c.strokeStyle = '#8fd0ff'; c.lineWidth = 2.5;
-  c.beginPath(); c.arc(x, y, 9, 0, Math.PI * 2); c.stroke();
-  c.beginPath(); c.moveTo(x + 8, y - 6); c.lineTo(tx, ty + 8); c.stroke();
+  // crosshair ticks at the anchor
+  c.strokeStyle = AMBER;
+  c.lineWidth = 2.5;
+  c.beginPath();
+  c.moveTo(x - 14, y); c.lineTo(x - 5, y);
+  c.moveTo(x + 5, y); c.lineTo(x + 14, y);
+  c.moveTo(x, y - 14); c.lineTo(x, y - 5);
+  c.moveTo(x, y + 5); c.lineTo(x, y + 14);
+  c.stroke();
+  c.fillStyle = AMBER;
+  c.beginPath(); c.arc(x, y, 3, 0, Math.PI * 2); c.fill();
+  // elbow: out from the ticks, then flat into the label
+  c.strokeStyle = 'rgba(236,231,219,0.9)';
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(x + 16, y - 8);
+  c.lineTo(x + 44, ty + 10);
+  c.lineTo(tx - 8, ty + 10);
+  c.stroke();
+  // label block with amber rule
   c.font = '24px Caption';
-  c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = '#0c1520';
-  c.strokeText(title, tx, ty);
-  c.fillStyle = '#eaf4ff'; c.fillText(title, tx, ty);
+  const w = Math.max(c.measureText(title).width, sub ? c.measureText(sub).width * 0.92 : 0) + 26;
+  c.fillStyle = 'rgba(20,26,32,0.86)';
+  c.beginPath();
+  c.roundRect(tx - 4, ty - 12, w, sub ? 46 : 30, 5);
+  c.fill();
+  c.fillStyle = AMBER;
+  c.fillRect(tx - 4, ty - 12, 4, sub ? 46 : 30);
+  c.fillStyle = BONE;
+  c.fillText(title, tx + 10, ty + 8);
   if (sub) {
     c.font = '16px Caption';
-    c.strokeText(sub, tx, ty + 24);
-    c.fillStyle = '#9fc6e8'; c.fillText(sub, tx, ty + 24);
+    c.fillStyle = '#a8b4c0';
+    c.fillText(sub, tx + 10, ty + 27);
   }
   c.restore();
 }
@@ -95,31 +137,35 @@ export function drawOverlay(c, width, state, camera, narration, cc) {
   const k = width / 720;
   c.save();
   c.scale(k, k);
-  // vignette
-  const vignette = c.createRadialGradient(360, 570, 300, 360, 640, 930);
-  vignette.addColorStop(0, 'rgba(10,16,28,0)');
-  vignette.addColorStop(1, 'rgba(10,16,28,0.30)');
-  c.fillStyle = vignette; c.fillRect(0, 0, 720, 1280);
 
-  // title chip (chapter/view labels removed on request — nothing else up top)
-  c.fillStyle = 'rgba(12,24,40,0.90)';
-  c.beginPath(); c.roundRect(29, 28, 372, 44, 7); c.fill();
-  c.fillStyle = '#8fd0ff'; c.fillRect(29, 28, 5, 44);
-  c.fillStyle = '#f2f7ff'; c.font = '21px Caption';
-  c.fillText('HOW PETROL PUMPS KNOW', 45, 58);
+  // ivory title plate with amber tick (new identity)
+  c.fillStyle = 'rgba(236,231,219,0.94)';
+  c.beginPath();
+  c.roundRect(29, 28, 356, 42, 6);
+  c.fill();
+  c.fillStyle = AMBER;
+  c.fillRect(29, 28, 7, 42);
+  c.fillStyle = GRAPHITE;
+  c.font = '800 21px Caption';
+  c.textBaseline = 'alphabetic';
+  c.fillText('HOW PETROL PUMPS KNOW', 48, 57);
 
-  // science disclaimer during the mechanism chapters
+  // mechanical-shutoff tag (right edge, amber-ruled)
   if (state.t >= 26.8 && state.t < 66.7) {
-    c.fillStyle = 'rgba(12,24,40,0.72)';
-    c.fillRect(29, 1196, 400, 25);
-    c.fillStyle = '#9fc6e8'; c.font = '13px Caption';
-    c.fillText('MECHANICAL SHUTOFF · NO ELECTRONICS INVOLVED', 39, 1214);
+    c.fillStyle = 'rgba(20,26,32,0.82)';
+    c.beginPath();
+    c.roundRect(455, 1188, 236, 30, 5);
+    c.fill();
+    c.fillStyle = AMBER;
+    c.fillRect(455, 1188, 4, 30);
+    c.fillStyle = BONE;
+    c.font = '14px Caption';
+    c.fillText('MECHANICAL SHUTOFF · NO ELECTRONICS', 468, 1208);
   }
 
-  // hero word pops on the narrated exclamations
   pops(c, state.t);
 
-  // leader labels on the narrated hero details
+  // leaders on the narrated hero details
   if (state.holeLeader) {
     leader(c, camera, POINTS.outlet, 'MAIN FUEL OUTLET', 'where the fuel comes out');
     leader(c, camera, POINTS.hole, 'SENSING HOLE', 'the tiny passage behind the click');
@@ -148,10 +194,15 @@ export function drawOverlay(c, width, state, camera, narration, cc) {
 
   if (cc) captions(c, state.t, narration.captions);
 
-  // progress bar
-  c.fillStyle = 'rgba(200,220,240,0.33)';
-  c.fillRect(29, 1240, 662, 3);
-  c.fillStyle = '#8fd0ff';
-  c.fillRect(29, 1240, 662 * state.t / narration.duration, 3);
+  // progress rail: bone track, amber fill, chapter ticks
+  const barX = 29, barY = 1240, barW = 662;
+  c.fillStyle = 'rgba(236,231,219,0.30)';
+  c.fillRect(barX, barY, barW, 3);
+  c.fillStyle = AMBER;
+  c.fillRect(barX, barY, barW * state.t / narration.duration, 3);
+  c.fillStyle = 'rgba(236,231,219,0.65)';
+  for (const ct of [7.51, 26.86, 45.07, 66.61]) {
+    c.fillRect(barX + barW * ct / narration.duration - 1, barY - 3, 2, 9);
+  }
   c.restore();
 }

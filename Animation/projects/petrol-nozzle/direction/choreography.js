@@ -4,116 +4,92 @@ import {beatAt} from '../story/shots.js';
 export {DURATION, FPS, FRAMES, CHAPTERS, T};
 
 /**
- * One continuous authored take — establish → enter → reveal, with lens-led
- * transfers. No cuts, no teleports, no orbit controller. The camera visits
- * the station, the walk-through nozzle exhibit, its cutaway interior, the
- * filler neck, the handle mechanism, then returns home. Eye and aim are
- * authored independently: during every transfer the lens swings onto the
- * next subject before the eye arrives.
+ * One continuous authored take — FROM SCRATCH (pass 10).
+ *
+ * New rhythm vs the old rail: the film OPENS at ground level behind the
+ * filling car (intimate, not a high crane), rises straight up over the roof,
+ * flies to the tip from the south-east, then trucks the south corridor
+ * (outlet → hole → venturi → air → tank crane), walks the mechanism from a
+ * LOW hero angle, punches the click from the east, reverses out to the demo,
+ * dives back to the tip, and settles to ground level behind the pumps.
+ * Eye and aim are authored independently: the lens always leads the eye.
  *
  * Keys: [t, eyeX,eyeY,eyeZ, aimX,aimY,aimZ]
- *
- * Direction notes (pass 2 — arcs, staging, punctuation):
- *  - the establish is a drifting arc crane, not a straight push;
- *  - the transfer to the exhibit is a STAGED lens whip (7.4 → 7.65 → 7.9)
- *    that passes the wet-floor sign low, then rises over the forecourt;
- *  - the reveal floats an S (west → east → settle) instead of dolly-straight;
- *  - 'what happens' pulls back to open the venturi chapter;
- *  - the riser sways and cranes down with the fuel level;
- *  - the mechanism walk has five micro-keys; the CLICK punches in 0.25 s and
- *    settles back (plus a 4 cm deterministic camera pop in stateAt);
- *  - the return home cranes through an intermediate key with a staged aim.
  */
 export const KEYS = [
-  // — establish: high wide from the SOUTH-WEST of the tank (the opening ray
-  //   must clear the exhibit: tank occupies x 4.5–9.5, z 3.5–8.5), accelerating
-  //   dive, then a LOW SKIM across the forecourt (bay lines + pigeons whip
-  //   past for parallax), acquiring the car's rear and the filler closeup —
-  [0.0,   -6.0, 7.5, 19.0,  -6.0, 1.8, -7.0],
-  [1.3,   -2.5, 4.5, 13.5,  -4.0, 1.6, -6.5],
-  [2.5,    3.4, 1.4,  9.4,  -0.8, 1.2, -4.8],
-  [3.6,    3.0, 1.9,  6.4,  -1.0, 1.2, -5.0],
-  [4.6,    2.6, 2.2,  3.0,  -1.0, 1.1, -5.1],
-  // — filler closeup: pushed in on the flap/nozzle (3 m), holds for the beat —
-  [5.6,    1.6, 1.7, -1.6,  -0.75, 1.05, -5.25],
-  [6.6,    1.1, 1.6, -2.0,  -1.0, 1.0, -5.06],
-  // held +0.55 s total so the gaussian pre-roll keeps the car (and the red X
-  // stamp) in frame while NOPE! pops at 7.27, then transfers before the S-arc
-  [7.95,   2.4, 2.0,  1.6,  -1.3, 1.0, -5.1],
-  // — transfer: staged lens whip, low past the A-frame, rise over the court —
-  [8.2,    3.3, 2.7,  3.0,   3.5, 3.2,  0.8],
-  [8.45,   3.9, 5.5,  5.0,  10.0, 5.4,  4.6],
-  [8.85,   6.0, 6.3,  8.8,  11.5, 5.9,  6.0],
-  // — reveal: floating S-approach from the south-west —
-  [9.2,    7.4, 6.4, 16.5,  10.0, 5.9,  6.0],
-  [10.1,   9.7, 6.65,14.8,   9.4, 5.87,6.0],
-  [10.8,   8.9, 6.55,13.2,   9.0, 5.85,6.0],
-  [12.2,   8.5, 6.45,12.2,   9.3, 5.88,6.0],
-  [13.4,   8.7, 6.4, 11.5,   8.0, 5.9, 6.0],   // 'Look closely' — lens turns west onto the tip
-  [14.6,   8.9, 6.25,10.3,   7.3, 5.82,6.0],
-  // — outlet / hole beats: micro-drifts on the tip —
-  [15.6,   9.0, 6.1,  9.4,   7.6, 5.75,6.0],
-  [17.6,   8.2, 6.35, 8.7,   7.2, 5.55,6.05],
-  [19.4,   8.4, 6.3,  8.75,  7.5, 5.6, 6.0],
-  [21.0,   8.6, 6.2,  8.8,   7.7, 5.5, 6.1],
-  [22.8,   8.75,6.15, 8.7,   7.72, 5.5, 6.1],
-  [24.6,   8.9, 6.15, 8.6,   8.0, 5.6, 6.05],
-  // — pull back to open the mechanism chapter —
-  [26.6,  10.6, 6.6, 10.6,  10.6, 5.95,6.0],
-  // — venturi: track east, dip to throat level on 'low-pressure' —
-  [28.5,  11.6, 6.6,  8.3,  12.6, 6.05,6.0],
-  [30.0,  12.6, 6.55, 8.2,  13.3, 6.08,6.0],
-  [31.4,  13.2, 6.5,  8.15, 13.75,6.1, 6.0],
-  [32.7,  13.5, 6.3,  7.85, 13.8, 6.05,6.0],
-  [34.2,  13.6, 6.4,  7.95, 13.8, 6.1, 6.0],
-  // — air beat: HOLD the throat through 'a low-pressure region' (caption runs
-  //   to 36.67), then ease west so the chevron stream sweeps THROUGH the frame
-  //   (hole → handle), then back for the riser —
-  [36.4,  13.2, 6.4,  8.0,  13.7, 6.05,6.0],
-  [39.0,  10.6, 6.35, 8.4,  11.6, 5.9, 6.0],
-  [41.5,   9.4, 6.3,  8.7,  11.6, 5.9, 6.0],
-  [43.2,   8.9, 6.4,  9.0,  11.4, 5.92,6.0],
-  [44.6,   8.6, 6.5,  9.4,  10.6, 5.95,6.0],
-  // — riser: crane UP to look into the tank while the fuel climbs, then settle —
-  [46.8,   7.5, 6.5,  9.5,   7.0, 5.85,6.0],
-  [47.9,   7.9, 9.3, 10.6,   7.15,5.5, 6.05],
-  [48.6,   7.9, 6.4,  9.2,   7.05,5.8, 6.0],
-  [50.4,   7.3, 6.25, 9.0,   7.05,5.7, 6.0],
-  // 'pressure inside the sensing system changes' — stay on the covered hole
-  // (where it starts) while the pressure pulse departs east, then chase it —
-  [52.2,   7.5, 6.2,  8.8,   7.9, 5.6, 6.05],
-  // — mechanism walk: five micro-keys to the valve —
-  [53.8,   8.6, 6.6,  9.0,  15.0, 6.2, 6.0],
-  [54.8,  12.6, 6.9,  8.7,  17.6, 6.4, 6.0],
-  [55.8,  14.5, 6.9,  8.6,  17.8, 6.4, 6.0],
-  [57.8,  17.7, 6.95, 8.3,  18.4, 6.5, 6.0],
-  [59.0,  18.3, 6.95, 8.28, 19.0, 6.52,6.0],
-  [60.0,  18.9, 6.9,  8.25, 19.6, 6.5, 6.0],
-  [61.2,  19.6, 6.87, 8.15, 20.4, 6.55,6.0],
-  [62.4,  20.2, 6.85, 8.0,  21.0, 6.6, 6.0],
-  [63.6,  20.55,6.82, 7.9,  21.3, 6.61,6.0],
-  // — the CLICK: punch in, hold, settle back —
-  [64.1,  20.7, 6.8,  7.8,  21.35,6.62,6.0],
-  [64.35, 20.9, 6.78, 7.7,  21.4, 6.63,6.0],
-  [64.9,  20.8, 6.84, 7.9,  21.4, 6.64,6.0],
-  [65.4,  20.9, 6.9,  8.2,  21.4, 6.65,6.0],
-  // — crane out to the transparent demo —
-  [66.5,  18.6, 7.7, 12.6,  17.5, 6.3, 6.0],
-  [67.4,  15.5, 8.0, 17.0,  15.3, 6.15,6.0],
-  [68.9,  13.6, 7.6, 16.0,  13.3, 6.0, 6.0],
-  [70.4,  12.0, 7.2, 15.0,  11.5, 5.9, 6.0],
-  // — answer sweep back to the tip —
-  [73.4,   8.8, 6.5, 10.8,   7.35,5.6, 6.05],
-  [75.0,   7.9, 6.25,10.3,   6.0, 5.2, 4.6],
-  [76.4,   7.0, 6.0, 10.0,   4.4, 3.2, 3.4],
-  // — return home: crane through the court with a staged aim —
-  [77.5,   4.2, 5.1, 10.8,   0.6, 3.1,-1.4],
-  [78.6,   1.5, 4.2, 10.5,  -3.5, 1.7,-6.4],
-  [81.0,  -0.3, 3.3,  7.6,  -3.8, 1.6,-6.3],
-  [82.4,  -1.0, 3.0,  6.2,  -3.4, 1.4,-5.9],
-  [83.6,  -1.6, 2.7,  4.8,  -1.7, 1.1,-5.2],
-  [85.2,  -1.3, 2.85, 5.5,  -1.9, 1.15,-5.3],
-  [86.7,  -0.8, 3.1,  6.4,  -3.0, 1.5,-6.0],
+  // — open LOW on the forecourt, pushing at the car mid-fill —
+  [0.0,    5.8, 1.7,  0.8,  -1.5, 1.2, -6.0],   // wide: car AND pump both in frame
+  [1.0,    5.0, 1.68, -0.4, -6.0, 1.5, -7.2],   // push-in swings ONTO the pump
+  [1.6,    4.4, 1.65, -0.9, -5.0, 1.45, -7.8],
+  [2.2,    3.6, 1.6, -1.6,  -0.4, 1.1, -5.2],
+  [4.4,    1.6, 1.5, -2.6,  -0.9, 1.05, -5.1],
+  // — filler closeup, held through NOPE! —
+  [6.4,    0.5, 1.45, -3.0, -1.0, 1.0, -5.06],
+  [7.6,    0.4, 1.5, -2.9,  -1.0, 1.0, -5.06],
+  // — rise straight up over the roof, aim leading east (z-plane kept stable) —
+  [8.5,    1.4, 4.4, -3.2,  -0.3, 2.5, -6.8],
+  [9.1,    3.0, 6.0, -0.9,   2.1, 4.4, -5.3],
+  [9.9,    4.8, 6.6,  3.6,   5.5, 5.4, -1.4],
+  // — arrive at the tip from the south-east (new approach) —
+  [10.6,   6.8, 6.6,  9.6,   7.4, 5.7,  6.0],
+  [12.4,   7.9, 6.4,  9.0,   7.5, 5.6,  6.1],
+  [14.4,   8.0, 6.2,  8.5,   7.15, 5.5, 6.1],
+  [15.8,   8.1, 6.1,  8.4,   7.2, 5.5,  6.15],
+  // — tip zone: slow westward drift off the outlet onto the hole —
+  [17.6,   8.0, 6.3,  8.6,   7.35, 5.55, 6.1],
+  [19.6,   7.9, 6.35, 8.7,   7.55, 5.4,  6.2],
+  [21.6,   8.0, 6.25, 8.65,  7.6,  5.4,  6.25],
+  [23.6,   8.1, 6.2,  8.55,  7.7,  5.45, 6.2],
+  [25.4,   8.4, 6.2,  8.5,   8.0,  5.6,  6.1],
+  // — pull back wide south-east to open the flow chapter —
+  [26.0,   8.5, 6.35, 10.3,  9.0, 5.75, 6.05],
+  [26.7,  10.6, 6.5, 10.7,  10.6, 5.9,  6.0],
+  // — venturi: east truck, dip to the throat, HOLD through 'low-pressure' —
+  [28.6,  11.8, 6.6,  8.7,  12.8, 6.05, 6.0],
+  [30.4,  12.9, 6.5,  8.4,  13.5, 6.1,  6.0],
+  [31.8,  13.4, 6.4,  8.2,  13.7, 6.1,  6.0],
+  [33.4,  13.7, 6.3,  8.0,  13.8, 6.05, 6.0],
+  [35.2,  13.6, 6.4,  8.1,  13.75, 6.1, 6.0],
+  [36.6,  13.2, 6.45, 8.2,  13.3, 6.05, 6.0],
+  // — air beat: ease west so the chevrons sweep THROUGH the frame —
+  [38.6,  11.4, 6.4,  8.5,  11.6, 5.95, 6.0],
+  [40.6,  10.2, 6.35, 8.6,  11.4, 5.9,  6.0],
+  [42.6,   9.4, 6.3,  8.7,  11.3, 5.9,  6.0],
+  [44.6,   8.8, 6.4,  8.9,  10.8, 5.95, 6.0],
+  // — tank: crane straight up over the south rim while the fuel climbs —
+  [46.6,   7.9, 6.6,  9.6,   7.3, 5.6, 6.1],
+  [47.9,   7.6, 9.4, 10.8,   7.2, 5.2, 6.1],
+  [49.2,   7.7, 7.2,  9.8,   7.3, 5.4, 6.15],
+  [51.0,   7.9, 6.6,  9.2,   7.6, 5.5, 6.2],
+  [52.8,   8.6, 6.5,  8.9,   9.6, 5.8, 6.1],   // chase the pressure wave east
+  // — mechanism: LOW hero angle looking up the rail —
+  [54.4,  13.8, 6.1,  8.5,  17.4, 6.5, 6.0],
+  [56.2,  15.6, 6.0,  8.4,  18.2, 6.5, 6.0],
+  [58.2,  17.2, 6.0,  8.3,  19.3, 6.4, 6.0],
+  [60.2,  19.7, 6.0,  8.25,  19.9, 6.3, 6.0],
+  [62.2,  19.8, 6.1,  8.1,  21.1, 6.6, 6.0],
+  [63.8,  20.4, 6.15, 8.0,  21.3, 6.6, 6.0],
+  // — THE CLICK: punch in from the east, settle back —
+  [64.15, 20.7, 6.2,  7.9,  21.35, 6.6, 6.0],
+  [64.4,  21.0, 6.2,  7.8,  21.4, 6.6, 6.0],
+  [65.0,  20.7, 6.3,  8.1,  21.4, 6.6, 6.0],
+  [66.4,  19.6, 6.6,  9.4,  16.8, 6.4, 6.0],
+  // — demo: reverse crane straight back and up the corridor —
+  [67.6,  17.0, 7.4, 12.4,  14.2, 6.2, 6.0],
+  [69.2,  14.6, 7.8, 14.6,  13.6, 6.0, 6.0],
+  [70.8,  12.6, 7.4, 14.8,  11.8, 5.9, 6.0],
+  // — answer: descending dive back to the tip, farewell on the outlet —
+  [73.4,   9.6, 6.6, 11.4,   7.6, 5.6, 6.1],
+  [75.2,   8.6, 6.3, 10.4,   7.3, 5.7, 6.0],
+  [76.6,   7.9, 6.0, 10.0,   7.1, 5.6, 5.9],
+  // — return home: swing west and DESCEND to ground level behind the pumps —
+  [78.0,   5.4, 4.8,  9.4,   1.2, 2.4, -1.6],
+  [78.7,   4.0, 4.2,  9.0,   0.0, 2.1, -3.4],   // swing wide of the tank corner
+  [79.6,   2.6, 3.4,  7.2,  -2.2, 1.8, -6.0],
+  [81.4,   0.6, 2.6,  5.6,  -2.4, 1.4, -5.8],
+  [83.4,  -1.4, 2.2,  4.2,  -1.8, 1.2, -5.4],
+  [85.2,  -2.2, 2.0,  3.6,  -1.4, 1.1, -5.2],
+  [86.7,  -1.6, 2.3,  4.6,  -2.6, 1.4, -5.8],
 ];
 
 /**
@@ -122,20 +98,22 @@ export const KEYS = [
  * bx > 0 pushes the subject LEFT in frame, by > 0 pushes it DOWN.
  */
 export const BIAS = [
-  [0.0,   1.30,  0.25],   // station on the left third, horizon low
-  [4.98,  0.30,  0.08],   // sensor closeup: subject near the left third
-  [7.63,  0.30, -0.10],   // hand the hero the centre as we swing to it
-  [15.89, 0.30, -0.22],   // hole upper-left third, leader line has room right
-  [25.26, 0.35, -0.10],
-  [36.67, -0.35, -0.15],  // air beat: subject right, flow has space left
-  [45.19, 0.50, -0.20],   // neck high-left, fuel level crosses the lower frame
-  [54.12, 0.30,  0.0],
-  [63.85, 0.05,  0.0],    // the click gets the centre
-  [66.73, 0.60,  0.10],
-  [71.69, 0.45, -0.20],
-  [76.93, 1.10,  0.20],   // closing station on the left third again
-  [83.14, 0.70,  0.10],
-  [86.7,  0.70,  0.10],
+  [0.0,    0.42,  0.15],   // car/pump share the wide, low horizon
+  [3.0,    0.30,  0.10],   // let the filler drift toward centre on approach
+  [3.8,    0.52,  0.10],
+  [4.98,   0.25,  0.05],   // sensor closeup near the left third
+  [7.63,   0.30, -0.10],   // hand the hero the centre as we swing east
+  [15.89,  0.30, -0.20],   // hole upper-left third, leader has room right
+  [25.26,  0.30, -0.10],
+  [36.67, -0.30, -0.12],   // air beat: subject right, flow has space left
+  [45.19,  0.40, -0.18],   // neck high-left, fuel crosses the lower frame
+  [54.12,  0.25,  0.0],
+  [63.85,  0.05,  0.0],    // the click gets the centre
+  [66.73,  0.50,  0.08],
+  [71.69,  0.40, -0.15],
+  [76.93,  0.90,  0.15],   // closing court on the left third again
+  [83.14,  0.60,  0.08],
+  [86.7,   0.60,  0.08],
 ];
 
 function biasAt(t) {
@@ -188,7 +166,7 @@ export function stateAt(time) {
     settled: focusWeight > 0.999,
     // picture-driven world state (pure functions of t)
     flow: t < T.stop,
-    airDraw: t > T.drawAir - 0.6 && t < T.coverWord + 0.8,   // chevrons stop exactly on 'airflow gets blocked' (49.13)
+    airDraw: t > T.drawAir - 0.6 && t < T.coverWord + 0.8,   // chevrons stop on 'airflow gets blocked'
     riser: clamp((t - (T.rise - 0.4)) / 3.4),
     covered: t >= T.coverWord,
     pressure: t >= T.press,

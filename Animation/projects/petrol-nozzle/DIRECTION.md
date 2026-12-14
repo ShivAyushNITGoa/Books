@@ -422,3 +422,53 @@ each narration chapter is visibly its own thing:
 - **Gates:** production **10/10** · browser **PASS** (0 issues) · framing
   audit **30/30** · preview https://3482-sandbox.e2b.app/ (no-store headers
   verified with curl -I).
+
+## Pass 10 — TOTAL WIPE: "delete all visuals of this video and direction also, then build all from scratch"
+
+Scope decided with the frozen contracts kept intact: VO/sha, captions, timing,
+BEATS sheet, T-keys, SFX mix, tests, tools all survive (they are narration and
+delivery, not visuals). Everything VISUAL and every authored CAMERA decision is
+deleted and rebuilt from zero:
+- world/{kit palette, layout, sky, station, exhibit} → full rewrites (new
+  staging: pergola canopy, monolith pumps, emerald fastback, garage + pylon
+  background, GANTRY-SUSPENDED exhibit on a drum plinth, stainless+yellow
+  nozzle, cylindrical-tank restyle);
+- direction/choreography KEYS/BIAS/WINDOWS → brand-new path (kept: stateAt,
+  T, picture flags — those are narration, not direction);
+- film.js grade + overlay chrome → re-authored (captions/pops/progress stay:
+  frozen contract).
+Acceptance = the unchanged gates: production 10/10, browser PASS, framing
+audit 30/30, pixel scans, QA sheet.
+
+### Pass 10 — BUILD RESULTS (from scratch, all new)
+
+- **World (all rewritten):** kit palette now `graphite/graphitePaint/emerald/
+  amber/amberDeep/bone/navy` (cream/red/teal/slate paints deleted); layout
+  SOLIDS rebuilt to **29** (pergola canopy + 4 columns, 2 monolith pumps with
+  READY/STOPPED screens, emerald fastback, drum deck, tank, neck, nozzle,
+  4 gantry legs, garage, street block, price pylon, lamp); sky = azure→ivory
+  with lenticular cloud bands + teal ridges; station = pergola forecourt,
+  journey arrow, hatch bay, garage SERVICE, pylon 87.9/OPEN 24H, 3 pigeons;
+  exhibit = **elliptical drum + industrial gantry suspending the nozzle on
+  rods**, brushed-stainless shell with amber cut rims, AURORA FUEL brand band,
+  amber-gold fuel, ice-blue air, skid rods, KEEP CLEAR roundel — 2 cutaways,
+  mechanism parts intact.
+- **Direction (new rail):** ground-level opening push on the filling car →
+  vertical rise over the roof → arrive at the tip from the south-east →
+  south-corridor truck (outlet → hole → venturi → air → tank crane) →
+  LOW hero angle on the mechanism → east punch on the click → reverse-crane
+  demo → descending answer dive → ground-level closing behind the pumps.
+  First pass hit 4 framing misses + gantry-leg solids + a 6.7°/frame rise
+  whip (eye/aim z-plane reversal); all fixed by aim/BIAS tuning, rerouting the
+  tip corridor west of the leg, and a monotonic north-facing rise.
+- **Grade v3 + chrome (new):** GRADE_SCRIPT with per-chapter tint + shadow
+  lift + vignette weight + t-seeded film grain (ch1 indigo dusk · ch2 steel ·
+  ch3 electric teal · ch4 ember · ch5 warm gold); click flash = hard white +
+  amber tail; overlay = ivory title plate, amber crosshair leaders on elbows,
+  ink-outlined gold pops with rise, chapter-ticked progress rail.
+- **Gates (acceptance met):** production **10/10** · framing audit **30/30** ·
+  browser **PASS** (issues 0, settledBounds 0, no orbits, console errors 0,
+  maxAngle 0.73° < 3.0, maxStep 1.50 < 2.0, solid hits 0) · **framescan8**
+  87 frames **zero flags** (chapter means 97/96/124/104/124, warmth follows
+  the script) · **QA10** 34 anchor frames all OK, click-flash spike verified
+  (203.9 vs 100.5 pre / 153.4 post).
