@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Mux the rendered pictures with delivery/mix.flac (voice-28 + SFX) and validate the delivery.
 
-Voice clock == video clock (no atempo, no time map). From Animation/:
+The film is authored on the voice clock and delivered at SPEED (speed.js): the renderer samples narration
+time f*SPEED/fps per frame and the voice + SFX mix gets atempo={SPEED} (pitch preserved). From Animation/:
   FFMPEG_PATH=... .venv/bin/python projects/elevator-doors/tools/finish.py --width 1440
 """
 import argparse, hashlib, json, math, os, re, shutil, subprocess
@@ -10,6 +11,7 @@ from pathlib import Path
 P = Path(__file__).resolve().parents[1]
 R = P.parents[2]
 SLUG = 'elevator-doors'
+SPEED = float(re.search(r'SPEED\s*=\s*([0-9.]+)', (P / 'speed.js').read_text()).group(1))
 FF = os.environ.get('FFMPEG_PATH') or shutil.which('ffmpeg')
 if not FF:
     import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -39,17 +41,17 @@ def main():
     trace = json.loads(clean.with_suffix('.camera.json').read_text())
     audit = json.loads(clean.with_suffix('.audit.json').read_text())
     if not audit['pass'] or audit['issues'] or audit['framing']: raise ValueError('Camera audit failed')
-    expected_frames = n['frames']
+    expected_frames = round(n['frames'] / SPEED)
     if len(trace) != expected_frames: raise ValueError(f'Incomplete rendered trace {len(trace)} != {expected_frames}')
     for i, f in enumerate(trace):
-        if abs(f['time'] - min(i / n['fps'], n['duration'])) > 1e-4: raise ValueError('Non-contiguous camera trace')
+        if abs(f['time'] - min(i * SPEED / n['fps'], n['duration'])) > 1e-4: raise ValueError('Non-contiguous camera trace')
         if not f['continuousTake'] or f['orbitController']: raise ValueError('Wrong camera rig')
         if not all(math.isfinite(v) for v in f['camera']): raise ValueError('Nonfinite pose')
     final = output / f'{SLUG}-{tag}.mp4'
     part = final.with_name(f'.{SLUG}-{tag}.part.mp4')
     mix = P / 'delivery/mix.flac'
     run('-y', '-v', 'error', '-i', clean, '-i', mix, '-map', '0:v:0', '-map', '1:a:0',
-        '-filter:a', 'loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
+        '-filter:a', f'atempo={SPEED},loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
         '-t', str(expected_frames / n['fps']), '-movflags', '+faststart', '-metadata', 'title=' + n['title'], part)
     probe = run('-i', part, '-map', '0:v:0', '-map', '0:a:0', '-xerror', '-vf', 'blackdetect=d=0.1:pix_th=0.025', '-progress', 'pipe:1', '-f', 'null', '-')
     if int(re.findall(r'^frame=(\d+)$', probe.stdout, re.M)[-1]) != expected_frames: raise ValueError('Incorrect frame count')
@@ -63,13 +65,13 @@ def main():
     os.replace(part, final)
     times = [1, 4.5, 11, 16, 27.8, 34, 40, 49.5, 54, 58, 62.6, 71, 76.4, 83.2, 91, 98, 109, 122, 126.5, 137.5, 146, 153, 158.8, 169, 183, 194, 199, 201.5]
     for i, t in enumerate(times):
-        run('-y', '-v', 'error', '-ss', t, '-i', final, '-frames:v', '1', '-vf', 'scale=270:480', output / f'final-review-{i:02d}.jpg')
+        run('-y', '-v', 'error', '-ss', round(t / SPEED, 3), '-i', final, '-frames:v', '1', '-vf', 'scale=270:480', output / f'final-review-{i:02d}.jpg')
     run('-y', '-v', 'error', '-pattern_type', 'glob', '-i', str(output / 'final-review-*.jpg'), '-vf', 'tile=7x4', '-frames:v', '1', output / 'final-contact-sheet.jpg')
     sources = [p for p in P.rglob('*') if p.is_file() and p.suffix in {'.js', '.mjs', '.py', '.html', '.txt', '.json'} and 'delivery' not in p.parts]
     manifest = {
         'file': final.name, 'sha256': digest(final), 'bytes': final.stat().st_size, 'title': n['title'],
-        'durationSeconds': round(expected_frames / n['fps'], 5), 'frames': expected_frames, 'speed': 1.0,
-        'speedNote': 'Voice-28 at its original speed (no atempo); the picture is authored on the voice clock.',
+        'durationSeconds': round(expected_frames / n['fps'], 5), 'frames': expected_frames, 'speed': SPEED,
+        'speedNote': f'Whole programme delivered at {SPEED}x: voice-28 + SFX mix atempo={SPEED} (pitch preserved), picture sampled every {SPEED} narration seconds per second of video',
         'width': W, 'height': Hh, 'fps': 24, 'videoCodec': 'H.264', 'audioCodec': 'AAC mono 48kHz',
         'integratedLufs': float(levels['input_i']), 'truePeakDbtp': float(levels['input_tp']),
         'fullFileDecode': 'passed', 'unexpectedBlackIntervals': 0, 'pictureUnchangedDuringMux': True,

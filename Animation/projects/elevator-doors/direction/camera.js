@@ -16,12 +16,12 @@ export function project(point, camera) {
   return {x: v.x, y: v.y, inFront};
 }
 /** Every frame: terrain/solid clearance, orientation step, focus framing while settled. */
-export function auditCamera(aspect = 9 / 16) {
+export function auditCamera(aspect = 9 / 16, speed = 1) {   // audits the DELIVERED frames (narration time f*speed/FPS)
   const c = new T.PerspectiveCamera(FOV, aspect, .05, 20000);
-  const frames = Math.round(DURATION * FPS), issues = [], framing = [];
+  const frames = Math.round(DURATION * FPS / speed), issues = [], framing = [];
   let prev = null, maxAngle = 0, maxStep = 0, minClear = Infinity;
   for (let f = 0; f < frames; f++) {
-    const s = stateAt(f / FPS); setCamera(c, s);
+    const s = stateAt(Math.min(DURATION, f * speed / FPS)); setCamera(c, s);
     const p = c.position;
     minClear = Math.min(minClear, p.y - heightAt(p.x, p.z));
     for (const b of SOLIDS) if (!(b.holes || []).some(([h0, h1, top]) => p.x > h0 && p.x < h1 && p.y < top) && p.x > b.x1 && p.x < b.x2 && p.y > b.y1 && p.y < b.y2 && p.z > b.z1 && p.z < b.z2) issues.push({t: s.t, problem: b.name});
@@ -33,6 +33,6 @@ export function auditCamera(aspect = 9 / 16) {
     }
     if (![...p.toArray(), ...s.aim].every(Number.isFinite)) issues.push({t: s.t, problem: 'non-finite pose'});
   }
-  return {frames, issues, framing, maximumOrientationStep: maxAngle, maximumPositionStep: maxStep, minimumClearance: minClear,
+  return {frames, speed, issues, framing, maximumOrientationStep: maxAngle, maximumPositionStep: maxStep, minimumClearance: minClear,
     pass: !issues.length && !framing.length && maxAngle <= 4.5};
 }

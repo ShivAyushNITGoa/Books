@@ -19,7 +19,7 @@ test('every supplied script word survives into narration and captions, in order'
   assert.equal(normalize(narration.captions.map(c => c.text).join(' ')), normalize(body).replace('Mister Syn', 'Mr. Syn'));
 });
 
-test('voice-28 at original speed is the clock: six takes, 24 fps, ~3:22', () => {
+test('voice-28 (narration clock) drives the film: six takes, 24 fps, ~3:22 authored / ~2:53 delivered', () => {
   assert.ok(Math.abs(DURATION - 201.875) < 1e-3);
   assert.equal(FPS, 24);
   assert.equal(narration.frames, Math.round(DURATION * FPS));
@@ -27,7 +27,7 @@ test('voice-28 at original speed is the clock: six takes, 24 fps, ~3:22', () => 
   for (const c of narration.chapters) assert.ok(existsSync(file(c.source)), c.source);
   assert.match(narration.voice, /voice-28/);
   const film = readFileSync(file('film.js'), 'utf8');
-  assert.match(film, /audio\.playbackRate = 1;/);
+  assert.match(film, /audio\.playbackRate = SPEED;/);
   assert.match(film, /render\(audio\.currentTime\)/);
 });
 
@@ -125,7 +125,24 @@ test('render stays gated until the user authorizes this film; 2K wired through r
   assert.match(render, /policy\.mode!=='authorized-full-2k'/);
   assert.match(render, /Number\(o\.width\|\|1080\)/);
   assert.match(finish, /'2k' if W == 1440/);
-  assert.doesNotMatch(finish, /atempo=/);
+  assert.match(finish, /atempo=\{SPEED\}/);
+});
+
+test('1.17x delivery speed is wired through player, camera audit, renderer and finalizer', async () => {
+  const {SPEED, toVideoTime, videoFrames} = await import('../speed.js');
+  assert.equal(SPEED, 1.17);
+  assert.ok(Math.abs(toVideoTime(DURATION) - 172.543) < 1e-2);
+  assert.equal(videoFrames(narration.frames), 4141);
+  const film = readFileSync(file('film.js'), 'utf8'), render = readFileSync(file('tools/render.mjs'), 'utf8'), finish = readFileSync(file('tools/finish.py'), 'utf8');
+  assert.match(film, /preservesPitch = true/);
+  assert.match(film, /time \/ SPEED/);
+  assert.match(film, /auditCamera\(WIDTH \/ HEIGHT, SPEED\)/);
+  assert.match(render, /f\*SPEED\/fps/);
+  assert.match(render, /fps\/SPEED/);
+  assert.match(finish, /n\['frames'\] \/ SPEED/);
+  const a = auditCamera(9 / 16, SPEED);   // delivered frames still swing <= 4.5 deg/frame
+  assert.equal(a.frames, 4141);
+  assert.ok(a.pass, `swing ${a.maximumOrientationStep}`);
 });
 
 test("the payoff uses the user's channel logo (assets/mr-syn-logo.png), loaded before the first frame", () => {

@@ -6,8 +6,10 @@ import {drawOverlay} from './ui/overlay.js';
 import {ready as texturesReady} from './world/textures.js';
 import {applyEnvironment} from './world/env.js';
 import {clamp} from './direction/math.js';
+import {SPEED} from './speed.js';
 
-// The voice plays at its ORIGINAL speed and IS the clock: narration time == video time.
+// The voice IS the clock (narration seconds); delivery runs it SPEED× faster (speed.js): the mix plays at
+// playbackRate SPEED with pitch preserved, and the seek bar / clock show video time = narration time / SPEED.
 const canvas = document.querySelector('#film'), ctx = canvas.getContext('2d', {alpha: false});
 const query = new URLSearchParams(location.search);
 const WIDTH = Number(query.get('width') || 720), HEIGHT = Math.round(WIDTH * 16 / 9);
@@ -29,18 +31,19 @@ function render(t) {
   ctx.drawImage(renderer.domElement, 0, 0, WIDTH, HEIGHT);
   drawOverlay(ctx, WIDTH, state, narration, cc);
   window.frameInfo = telemetry(state);
-  document.querySelector('#seek').value = time;
-  document.querySelector('#clock').textContent = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
+  const videoTime = time / SPEED;
+  document.querySelector('#seek').value = videoTime;
+  document.querySelector('#clock').textContent = `${Math.floor(videoTime / 60)}:${String(Math.floor(videoTime % 60)).padStart(2, '0')}`;
 }
 function playback() {
   const audio = document.querySelector('#vo'), button = document.querySelector('#play'), seek = document.querySelector('#seek');
-  audio.playbackRate = 1; seek.max = String(DURATION);
+  audio.preservesPitch = true; audio.playbackRate = SPEED; seek.max = String(DURATION / SPEED);
   button.onclick = async () => {
     if (playing) { audio.pause(); playing = false; button.textContent = 'Play'; return; }
     if (time > DURATION - .1) time = 0;
-    audio.currentTime = time; await audio.play(); playing = true; button.textContent = 'Pause'; requestAnimationFrame(tick);
+    audio.currentTime = time; audio.playbackRate = SPEED; await audio.play(); playing = true; button.textContent = 'Pause'; requestAnimationFrame(tick);
   };
-  seek.oninput = e => { time = Number(e.target.value); audio.currentTime = time; render(time); };
+  seek.oninput = e => { time = Number(e.target.value) * SPEED; audio.currentTime = time; render(time); };
   document.querySelector('#cc').onclick = () => { cc = !cc; render(time); };
   const shots = document.querySelector('#shot');
   SHOTS.forEach((s, i) => { const o = document.createElement('option'); o.value = String(s.keys.find(k => k[3] !== 'via')[0]); o.textContent = `${i + 1}. ${s.label}`; shots.append(o); });
@@ -68,8 +71,8 @@ async function init() {
     await texturesReady();
     window.__dbg = {scene, camera, renderer, world, stateAt};
     window.setT = render; window.setCaptions = on => { cc = on; render(time); };
-    window.auditCamera = () => auditCamera(WIDTH / HEIGHT);
-    window.worldStats = world.stats; window.filmDuration = DURATION; window.filmFps = FPS;
+    window.auditCamera = () => auditCamera(WIDTH / HEIGHT, SPEED);
+    window.worldStats = world.stats; window.filmDuration = DURATION; window.filmFps = FPS; window.filmSpeed = SPEED;
     const t0 = Number(query.get('t') || 0);
     render(Number.isFinite(t0) ? t0 : 0); playback();
     document.querySelector('#vo').currentTime = time;
