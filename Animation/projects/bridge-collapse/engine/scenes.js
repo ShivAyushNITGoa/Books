@@ -2407,6 +2407,43 @@ export const endCard = {
       circle(x, dy-8, 3.4, i%2?'#ffe2a8':'#fff3cf', null,0,-0.18);
     }
     water(560, t, {depth:-0.1, calm:0.7, color:'#43637f', h:900});
+    // the far half of the card was an empty blue band: fill it with the city's
+    // reflection, a moored boat and the chop off the embankment
+    for(let i=0;i<16;i++){
+      const x=-620+i*84, h=40+((i*97)%120);
+      const w=22+((i*31)%16);
+      for(let k=0;k<4;k++){
+        const yy=566+k*15+((i*7+k*5)%7);
+        const wob=Math.sin(t*1.6+i*0.7+k)*3;
+        line([[x-w+wob,yy],[x+w+wob,yy]], withAlpha('#22314d',0.20-k*0.035), 3.4, -0.09);
+      }
+    }
+    // embankment edge and its shadow on the water
+    line([[-660,562],[660,562]], withAlpha('#f0dcb4',0.5), 3, -0.12);
+    line([[-660,570],[660,570]], withAlpha('#1b2a44',0.30), 5, -0.11);
+    // a moored boat with a mast, plus its reflection
+    {
+      const bx=-250+Math.sin(t*0.3)*14, by=632+Math.sin(t*0.9)*2;
+      poly([[bx-58,by],[bx-42,by+18],[bx+46,by+18],[bx+58,by]], '#2f4560',
+           withAlpha('#16233b',0.8), 1.6, -0.06);
+      poly([[bx-38,by],[bx-38,by-8],[bx+34,by-8],[bx+34,by]], '#3d5a78', null, 0, -0.058);
+      line([[bx-2,by-8],[bx-2,by-96]], withAlpha('#22314d',0.9), 3, -0.058);
+      poly([[bx,by-92],[bx,by-34],[bx+40,by-38]], withAlpha('#f2e4c8',0.72), null, 0, -0.057);
+      for(let k=0;k<3;k++)
+        line([[bx-52-k*6,by+24+k*10],[bx+52+k*6,by+24+k*10]], withAlpha('#1b2a44',0.16-k*0.03), 2.4, -0.055);
+    }
+    // chop lines drifting across the open water
+    for(let i=0;i<7;i++){
+      const yy=590+i*20, ph=(t*0.35+i*0.13)%1;
+      const x0=-680+ph*1360;
+      line([[x0,yy],[x0+120,yy]], withAlpha('#dcebf6',0.16), 3, -0.07);
+    }
+    // warm rim light under the sun, feathered by hand so it has no hard edge
+    for(let k=0;k<9;k++){
+      const w=190-k*17;
+      poly([[270-w,566],[270+w,566],[270+w*0.55,700],[270-w*0.55,700]],
+           withAlpha('#f4c98a',0.030), null, 0, -0.075+k*0.0004);
+    }
     // end badge
     const a=clamp((shot.p-0.12)/0.3);
     if(a>0){
@@ -2418,11 +2455,13 @@ export const endCard = {
     // logo bug slides in bottom-right
     const la=clamp((shot.p-0.25)/0.3);
     if(la>0 && shot.logo){
-      const s=112, pad=34;
+      const s=104, pad=26;
+      const bx=D.WIDTH-pad-s+(1-easeOut(la))*70, by=D.HEIGHT-pad-s+(1-easeOut(la))*70;
       ctx.save();
       ctx.globalAlpha=easeOut(la)*0.97;
-      const slide=(1-easeOut(la))*70;
-      ctx.drawImage(shot.logo, D.WIDTH-pad-s+slide, D.HEIGHT-186-s+slide, s, s);
+      // soft shadow, so the bug reads on the water as well as on the skyline
+      ctx.shadowColor='rgba(8,14,26,0.45)'; ctx.shadowBlur=14; ctx.shadowOffsetY=3;
+      ctx.drawImage(shot.logo, bx, by, s, s);
       ctx.restore();
     }
   }
