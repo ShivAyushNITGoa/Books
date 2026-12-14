@@ -82,55 +82,106 @@ export const openCliffs = {
 /* ------------------------------------------------------------- the bridge gives up and quits */
 export const openQuit = {
   part:'open', profile:{min:2.0,target:2.8,max:5.0},
-  framings:[{x:0,y:0,zoom:1.05},{x:0,y:-10,zoom:1.2}],
+  framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.14}],
   draw(ctx,t,shot){
     plate('#d94f45');
-    const dy=400, L=-520, R=520;
-    // a bridge with a face on the deck, arms folded, turning its back
-    const slump = easeInOut(clamp((shot.p-0.1)/0.5));
-    const P = D.ctx();
-    // deck, tipping down at one end as it "resigns"
-    P.save();
-    const [ox,oy] = D.p(0, dy, 0.1);
-    P.translate(ox,oy); P.rotate(-slump*0.13); P.translate(-ox,-oy);
-    box(0, dy, 1000, 26, C.concreteMid,
-      {top:shade(C.asphalt,0.15), side:C.concreteDark, sideW:26, sideH:14,
-       stroke:withAlpha(C.ink,0.4), lw:1.6, depth:0.1});
-    for (const x of [-340,-120,120,340]) box(x, dy+40, 26, 90, C.concreteMid,
-      {top:shade(C.concreteMid,0.12), side:shade(C.concreteMid,-0.24), sideW:10, sideH:6, depth:0.1});
-    // face on the deck: two eyes and a flat unimpressed mouth
-    for (const ex of [-70,70]) {
-      circle(ex, dy-58, 26, '#f4e3cd', C.ink, 3, 0.22);
-      circle(ex-8, dy-62, 9, C.ink, null, 0, 0.23);
+    const dy=372, waterY=566, L=-500, R=500;
+    const give = easeInOut(clamp((shot.p-0.12)/0.5));   // 0..1 as it gives up
+    // the river it has decided it no longer wants to span
+    water(waterY, t, {depth:0.2, calm:0.8, h:900});
+    line([[-660,waterY],[660,waterY]], withAlpha('#ffffff',0.26), 2.4, 0.05);
+    for (let i=0;i<6;i++){
+      const u=(t*0.3+i*0.17)%1;
+      line([[-620+u*1240, waterY+26+i*22],[-560+u*1240, waterY+26+i*22]],
+           withAlpha('#dcebf6',0.13), 3, 0.052);
     }
-    line([[-56,dy+64],[56,dy+60]], C.ink, 7, 0.22);
-    // folded arms
-    line([[-140,dy+8],[0,dy+34]], C.ink, 9, 0.21);
-    line([[140,dy+8],[0,dy+34]], C.ink, 9, 0.21);
-    P.restore();
-    // speech bubble: "You know what? I'm done."
-    const a = clamp((shot.p-0.34)/0.24);
+    // the deck bows: centre-line of the span, sagging more as it gives up
+    const TH=34;
+    const midY=(x)=> dy + give*26*(1-Math.pow(Math.abs(x)/R,2));
+    const pierXs=[-400,-140,140,400];
+    // piers, planted in the river, each carrying a bearing under the deck
+    for (const x of pierXs){
+      const topY = midY(x)+TH/2+12;
+      box(x, (topY+700)/2, 38, 700-topY, C.concreteMid,
+        {top:shade(C.concreteMid,0.14), side:shade(C.concreteMid,-0.26), sideW:13, sideH:8,
+         stroke:withAlpha(C.ink,0.35), lw:1.4, depth:0.09});
+      box(x, topY, 58, 14, C.concreteDark,
+        {top:shade(C.concreteMid,0.2), side:shade(C.concreteDark,-0.22), sideW:9, sideH:6,
+         stroke:withAlpha(C.ink,0.3), lw:1.2, depth:0.1});
+      // splash where the pier meets the river
+      for (let k=0;k<2;k++)
+        circle(x, waterY+2, 28+k*11, null, withAlpha('#ffffff',0.20-k*0.07), 2, 0.055);
+    }
+    // the span itself: a polygon so the bow is real, not a rotated straight box
+    {
+      const pts=[];
+      for (let i=0;i<=24;i++){
+        const x=L+(R-L)*i/24;
+        pts.push([x, midY(x)-TH/2]);
+      }
+      for (let i=24;i>=0;i--){
+        const x=L+(R-L)*i/24;
+        pts.push([x, midY(x)+TH/2]);
+      }
+      poly(pts, C.concreteMid, withAlpha(C.ink,0.4), 1.8, 0.1);
+      // asphalt running surface on top, with a kerb line each side
+      const top=[];
+      for (let i=0;i<=24;i++){
+        const x=L+(R-L)*i/24;
+        top.push([x, midY(x)-TH/2]);
+      }
+      // asphalt band as a thick stroke along the bowed centre-line top
+      for (let i=0;i<24;i++){
+        const x=L+(R-L)*i/24, x2=L+(R-L)*(i+1)/24;
+        line([[x,midY(x)-TH/2-6],[x2,midY(x2)-TH/2-6]], '#5f656d', 13, 0.101);
+      }
+      for (let i=0;i<24;i++){
+        const x=L+(R-L)*i/24, x2=L+(R-L)*(i+1)/24;
+        line([[x,midY(x)-TH/2-13],[x2,midY(x2)-TH/2-13]], withAlpha('#ffffff',0.36), 2.2, 0.102);
+      }
+      // a fascia joint every few metres
+      for (let x=-460;x<=460;x+=92)
+        line([[x, midY(x)+4],[x, midY(x)+TH/2]], withAlpha(C.ink,0.16), 1.6, 0.103);
+    }
+    // face on the fascia: eyes straddling the top edge, mouth below
+    for (const ex of [-64,64]){
+      circle(ex, midY(ex)+6, 26, '#f6ece0', C.ink, 3.2, 0.22);
+      circle(ex-7, midY(ex)+9, 9, C.ink, null, 0, 0.23);
+      line([[ex-25, midY(ex)-2],[ex+22, midY(ex)-10]], C.ink, 5, 0.231);
+    }
+    // flat mouth, kinked down at one corner
+    {
+      const p0=[-52, midY(-52)+46], p1=[4, midY(4)+42], p2=[52, midY(52)+50];
+      line([p0,p1,p2], C.ink, 6, 0.225);
+    }
+    // speech bubble, well inside the frame
+    const a = clamp((shot.p-0.30)/0.24);
     if (a>0){
       ctx.save(); ctx.globalAlpha = easeOut(a);
-      const bx=170, by=120;
-      roundRect(bx, by, 430, 150, 26, '#fffdf6', C.ink, 3.4, 0.3);
-      poly([[bx-150,by+96],[bx-86,by+92],[bx-120,by+140]], '#fffdf6', C.ink, 3.4, 0.3);
+      const bx=120, by=176;
+      roundRect(bx, by, 400, 140, 24, '#fffdf6', C.ink, 3.2, 0.3);
+      poly([[bx-150,by+92],[bx-96,by+84],[bx-124,by+158]], '#fffdf6', C.ink, 3.2, 0.3);
+      poly([[bx-148,by+88],[bx-100,by+82],[bx-108,by+94]], '#fffdf6', null, 0, 0.301);
       const [tx,ty] = D.p(bx, by, 0.31);
       ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillStyle=C.ink; ctx.font='32px "CaptionHeavy"';
-      ctx.fillText("You know what?", tx, ty-26);
-      ctx.fillStyle=C.tension; ctx.font='34px "CaptionHeavy"';
-      ctx.fillText("I'm done.", tx, ty+30);
+      ctx.fillStyle=C.ink; ctx.font='29px "CaptionHeavy"';
+      ctx.fillText("You know what?", tx, ty-24);
+      ctx.fillStyle=C.tension; ctx.font='31px "CaptionHeavy"';
+      ctx.fillText("I'm done.", tx, ty+28);
       ctx.restore();
     }
-    // the deck cracking off and dropping
-    if (shot.p>0.7){
-      const u = clamp((shot.p-0.7)/0.3);
-      const P2 = D.ctx();
-      P2.save(); P2.globalAlpha = u;
-      line([[-520+u*30, dy-30],[ -300+u*10, dy+30]], C.ink, 3, 0.2);
-      ctx.fillStyle = withAlpha(C.tension, 0.9*(1-u));
-      ctx.restore();
+    // plaster dust shaking off the fascia, and a couple of splinters
+    if (shot.p>0.66){
+      const u = clamp((shot.p-0.66)/0.34);
+      for (let k=0;k<10;k++){
+        const sx=-460+k*100, sy=midY(sx)+40+u*u*120+((k*37)%20);
+        circle(sx+Math.sin(t*3+k)*3, sy, 2.2, withAlpha(C.concreteDark,0.4*(1-u)), null, 0, 0.24);
+      }
+      for (let k=0;k<3;k++){
+        const yy = midY(-470)-40+k*24;
+        line([[-492-u*10, yy],[-470-u*16, yy+12],[-448-u*12, yy-2]],
+             withAlpha(C.ink,0.45), 2.4, 0.24);
+      }
     }
   }
 };
