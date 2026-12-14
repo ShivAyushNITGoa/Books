@@ -2200,7 +2200,8 @@ export const p8Inspect = {
     }
     water(480,t,{depth:0.3,calm:0.7, h:900});
     const dy=400,L=-560,R=560;
-    deck(L,R,dy,{depth:0.1});
+    deck(L,R,dy,{depth:0.1, thick:18});
+    girder(L+20,R-20,dy+26,{depth:0.1,d:14});
     // deck furniture: parapet, lamps, and a sign
     line([[L,dy-16],[R,dy-16]], C.concreteLight||C.concrete, 2.6, 0.12);
     for (let x=L;x<=R;x+=58) line([[x,dy-16],[x,dy-6]], withAlpha(C.ink,0.26), 1.6, 0.12);
@@ -2238,7 +2239,7 @@ export const p8Inspect = {
       {u:0.32, y:dy+16,  kind:'crack', label:'CRACK',      d:0},
       {u:0.52, y:dy+18,  kind:'rust',  label:'CORROSION',  d:1},
       {u:0.70, y:dy+18,  kind:'bolt',  label:'CONNECTION', d:2},
-      {u:0.72, y:452, kind:'scour', label:'SCOUR',      d:3},
+      {u:0.50, y:470, kind:'scour', label:'SCOUR AT THE BASE', d:3},
     ];
     for (const f of finds){
       const a = clamp((shot.p*4.2 - f.d*0.75)/0.5);
@@ -2262,7 +2263,8 @@ export const p8Inspect = {
       // a pulsing ring so the eye lands on it
       const pr = 12 + 8*Math.sin(t*4 + f.d);
       circle(x, f.y+8, pr, null, withAlpha(C.tension, 0.55*(1-Math.sin(t*4+f.d)*0.3)), 2.2, 0.205);
-      label(f.label, x, f.y - 40, '#fff', 0.22, 11);
+      const labY = f.kind==='scour' ? f.y+52 : f.y-40;
+      label(f.label, f.kind==='scour' ? x+120 : x, labY, '#fff', 0.22, f.kind==='scour'?10.5:11);
       ctx.restore();
     }
     for(let i=0;i<3;i++){
@@ -2277,6 +2279,7 @@ export const p8Inspect = {
       roundRect(x, by-60, 24, 9, 4, i===0?C.amberLight:C.okay, C.ink, 1.5, 0.31);
     }
     // checklist, pinned to screen coordinates
+    D.textScreen('INSPECTION CHECKLIST', D.WIDTH-176, 96, {size:13, color:withAlpha(C.ink,0.55), align:'center'});
     const items=['CRACKS','CORROSION','CONNECTIONS','BEARINGS','WATER DAMAGE'];
     items.forEach((s,i)=>{
       const a=clamp(shot.p*4.2-i*0.75);
