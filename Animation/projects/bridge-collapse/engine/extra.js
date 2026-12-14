@@ -250,7 +250,7 @@ export const openGravityBribe = {
     plate('#e8873a');
     // gravity as a boulder with a face, being offered a sandwich
     const bob = Math.sin(t*1.6)*4;
-    const gy = 400 + bob;
+    const gy = 414 + bob;
     // boulder
     const P=D.ctx();
     const [bx,by] = D.p(120, gy, 0.12);
@@ -267,9 +267,12 @@ export const openGravityBribe = {
     // sleepy eyes + a small smile
     for (const ex of [-40, 24]) { circle(120+ex, gy-40, 13, '#fff', null, 0, 0.16); circle(120+ex+2, gy-38, 6, C.ink, null, 0, 0.17); }
     line([[96, gy+4],[146, gy+2]], C.ink, 4.4, 0.17);
-    label('GRAVITY', 120, gy+112, '#fff', 0.18, 15);
+    // museum-style placard, because that is what a boulder with a face deserves
+    box(120, 546, 184, 32, '#f7f2e6',
+      {top:'#fffdf8', side:'#ded6c4', sideW:9, sideH:5, stroke:withAlpha('#4a2f1c',0.5), lw:1.4, depth:0.2});
+    D.text('GRAVITY', 120, 546, {size:15, color:C.ink, depth:0.21});
     // the engineer, holding out a sandwich on a plate
-    const ex = -330, ey = 430;
+    const ex = -330, ey = 446;
     line([[ex-12,ey],[ex-20,ey+40]], C.ink, 7, 0.3);
     line([[ex+12,ey],[ex+20,ey+40]], C.ink, 7, 0.3);
     roundRect(ex, ey-40, 56, 84, 18, C.amber, C.ink, 2.6, 0.3);
@@ -302,6 +305,18 @@ export const openGravityBribe = {
       ctx.restore();
     }
     label('BEHAVE', -60, 190, '#fff', 0.1, 15);
+    // the negotiation needs a room: a floor at foot level, shadows, and a lamp
+    poly([[-700,486],[700,486],[700,700],[-700,700]], withAlpha('#c99a63',0.30), null, 0, 0.04);
+    line([[-700,486],[700,486]], withAlpha('#4a2f1c',0.4), 2.6, 0.045);
+    D.groundShadow(ex, 472, 58, 11, 0.18, 0.05);
+    D.groundShadow(120, gy+70, 100, 18, 0.22, 0.16);
+    {
+      const lx = 20;
+      line([[lx,-60],[lx,168]], withAlpha(C.ink,0.5), 2.2, 0.26);
+      poly([[lx-38,168],[lx+38,168],[lx+22,200],[lx-22,200]], '#c8552f',
+           withAlpha('#4a2f1c',0.4), 1.4, 0.265);
+      circle(lx, 202, 7, withAlpha('#ffe9b0',0.95), null, 0, 0.266);
+    }
   }
 };
 

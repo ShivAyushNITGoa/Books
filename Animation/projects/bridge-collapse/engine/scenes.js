@@ -238,10 +238,71 @@ export const openLookDown = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:60,zoom:1.3}],
   draw(ctx,t,shot){
     const p=shot.p;
-    sky('day');
+    sky('day'); clouds(120,-0.75,t,5,0.55);
     // high angle: river with the bridge as a thin ribbon + shadow
-    const horizon=210;
+    const horizon=268;
+    D.hills(258,30,5.4,C.hillFar,-0.78,80);
     water(horizon, t, {depth:-0.2, calm:1.2, h:760});
+    // banks each side of the channel: a coastline, a sand lip and grass above it
+    const coast = (sx)=>{
+      const pts = [[sx*1400, horizon-8]];
+      for (let i=0;i<=9;i++){
+        const u=i/9;
+        pts.push([sx*(1350-u*930), horizon-8 + Math.sin(u*4.2+1)*10 + u*u*250]);
+      }
+      pts.push([sx*420, 900], [sx*1400, 900]);
+      return pts;
+    };
+    for (const sx of [-1,1]){
+      poly(coast(sx), '#9cae84', null, 0, -0.16);
+      // mown stripes and a shoreline lip, so the bank is land not a swatch
+      for (let i=0;i<9;i++){
+        const u=i/8, gx=sx*(1300-u*880), gyv=horizon+Math.sin(u*4.2+1)*10+u*u*240;
+        line([[gx,gyv+26],[gx-sx*46,gyv+52]], withAlpha('#8a9d72',0.16), 7, -0.157);
+      }
+      for (let i=0;i<18;i++){
+        const u=i/17, gx=sx*(1330-u*900), gyv=horizon+Math.sin(u*4.2+1)*10+u*u*250-4;
+        line([[gx,gyv+4],[gx-sx*3,gyv+9]], withAlpha('#d8c9a4',0.75), 3.4, -0.156);
+        if (i%3===0){
+          const tr = 12+((i*7)%9);
+          circle(gx-sx*18, gyv+22, tr, withAlpha('#6f8358',0.85), null, 0, -0.155);
+          circle(gx-sx*18+tr*0.4, gyv+16, tr*0.66, withAlpha('#7d9463',0.85), null, 0, -0.154);
+        }
+      }
+    }
+    for (let i=0;i<16;i++){
+      const yy = horizon+26+((i*61)%250);
+      const xx = -700+((i*173+t*10)%1400);
+      line([[xx,yy],[xx+70+((i*29)%50),yy+2]], withAlpha('#ffffff',0.10+((i%3)*0.03)), 2.2, -0.17);
+    }
+    // a barge working the channel, tiny, which is the whole point of the shot
+    {
+      const bxx = -240+((t*14)%480), byy = horizon+62;
+      poly([[bxx-40,byy],[bxx-35,byy-12],[bxx+32,byy-12],[bxx+37,byy]], withAlpha('#41525f',0.92), null, 0, -0.15);
+      for (let k=0;k<3;k++)
+        poly([[bxx-24+k*18,byy-12],[bxx-24+k*18,byy-22],[bxx-12+k*18,byy-22],[bxx-12+k*18,byy-12]],
+             withAlpha(k%2?'#cf6a56':'#3f7a8e',0.9), null, 0, -0.15);
+      line([[bxx-64,byy+5],[bxx-38,byy+5]], withAlpha('#ffffff',0.4), 2, -0.15);
+      line([[bxx+38,byy+4],[bxx+62,byy+4]], withAlpha('#ffffff',0.3), 2, -0.15);
+    }
+    // foreground water: a moored dinghy and ripples, so the bottom reads as river
+    {
+      const dx0 = -150, dy0 = 664;
+      poly([[dx0-40,dy0],[dx0+40,dy0],[dx0+27,dy0+16],[dx0-29,dy0+16]],
+           withAlpha('#e8eef4',0.92), withAlpha('#41525f',0.7), 2, 0.02);
+      line([[dx0-22,dy0+6],[dx0+22,dy0+6]], withAlpha('#41525f',0.5), 2.2, 0.02);
+      for (let k=0;k<3;k++)
+        line([[dx0-54-k*12,dy0+22+k*7],[dx0+54+k*12,dy0+22+k*7]], withAlpha('#ffffff',0.16-k*0.04), 2, 0.02);
+      line([[dx0+4,dy0],[dx0+4,dy0-24]], withAlpha('#8a6740',0.9), 2.6, 0.02);
+      // a couple of white sails further up the channel
+      for (const [sx0,sy0,sc] of [[240,572,1],[330,596,0.8]]){
+        const wob = Math.sin(t*0.8+sy0)*3;
+        poly([[sx0-16*sc+wob,sy0],[sx0+16*sc+wob,sy0],[sx0+11*sc+wob,sy0+7*sc],[sx0-12*sc+wob,sy0+7*sc]],
+             withAlpha('#ffffff',0.9), null, 0, 0.01);
+        line([[sx0+wob,sy0-2],[sx0+wob,sy0-28*sc]], withAlpha('#e8eef4',0.9), 2, 0.01);
+        poly([[sx0+wob,sy0-6],[sx0+wob,sy0-26*sc],[sx0+13*sc+wob,sy0-7]], withAlpha('#ffffff',0.85), null, 0, 0.012);
+      }
+    }
     // bridge seen from above, wide enough to read
     const yR = 400 + Math.sin(p*Math.PI)*16;
     poly([[-780,yR-40],[780,yR-70],[780,yR+30],[-780,yR+60]], C.concreteMid, withAlpha(C.ink,0.35),1.6,0.0);
@@ -261,9 +322,23 @@ export const openLookDown = {
       const k=i%2?'truck':'car';
       vehicle(k, x, yy, 0.42, {depth:0.03, squash:0.2, t});
     }
-    // the viewer's own shadow on the deck
+    // the viewer's own shadow on the deck, with a ring and a pin so it reads
     groundShadow(150, yR+18, 46, 17, 0.42, 0.05);
+    for (let k=0;k<2;k++)
+      line([[150-52-k*10, yR+20],[150+52+k*10, yR+20]], withAlpha(C.tension,0.55-k*0.2), 2.6, 0.06);
+    line([[150, yR-4],[150, yR-58]], C.tension, 3.4, 0.06);
+    circle(150, yR-64, 9, C.tension, null, 0, 0.06);
     label('YOU ARE HERE', 150, yR+82, '#fff', 0.06, 14);
+    // ...and a scale bar, so the ribbon has a length
+    D.textScreen('2.4 km', D.WIDTH/2, 92, {size:20, color:withAlpha(C.ink,0.55), align:'center'});
+    {
+      const P1 = D.ctx(); P1.save(); P1.strokeStyle=withAlpha(C.ink,0.4); P1.lineWidth=2;
+      P1.beginPath();
+      P1.moveTo(D.WIDTH/2-170, 108); P1.lineTo(D.WIDTH/2+170, 108);
+      P1.moveTo(D.WIDTH/2-170, 100); P1.lineTo(D.WIDTH/2-170, 116);
+      P1.moveTo(D.WIDTH/2+170, 100); P1.lineTo(D.WIDTH/2+170, 116);
+      P1.stroke(); P1.restore();
+    }
   }
 };
 
@@ -2377,7 +2452,19 @@ export const openPlatform = {
       {top:shade(C.asphalt,0.05), side:shade(C.concreteDark,-0.1), sideW:36, sideH:20,
        stroke:withAlpha(C.ink,0.35), lw:1.4, depth:0.12});
     deck(L,R,dy,{depth:0.12, thick:8, rail:true});
-    for (let i=0;i<5;i++) pier(L+(R-L)*(i+0.5)/5, dy+100, dy+300, 30,{depth:0.12});
+    for (let i=0;i<5;i++){
+      const px = L+(R-L)*(i+0.5)/5;
+      pier(px, dy+100, dy+300, 30,{depth:0.12});
+      // pier caps, and reflection streaks on the water
+      box(px, dy+152, 48, 16, C.concreteDark,
+        {top:shade(C.concreteMid,0.08), side:shade(C.concreteDark,-0.2), sideW:8, sideH:5,
+         stroke:withAlpha(C.ink,0.32), lw:1.1, depth:0.122});
+      for (let k=0;k<5;k++)
+        line([[px-14,dy+232+k*12],[px+14,dy+232+k*12]], withAlpha('#ffffff',0.16-k*0.025), 3, 0.118);
+      D.groundShadow(px, 432, 46, 9, 0.16, 0.118);
+    }
+    for (let i=0;i<7;i++)
+      line([[L+i*190,dy-30],[L+i*190+90,dy-30]], withAlpha('#ffffff',0.22), 2, 0.115);
     for (let i=0;i<4;i++){
       const x=((i*340 + t*120) % 1300)-650;
       vehicle(i%2?'car':'truck', x, dy-14, 0.95, {depth:0.12, squash:0.3, t});
@@ -2386,8 +2473,17 @@ export const openPlatform = {
     if (shot.p>0.25){
       const a=clamp((shot.p-0.25)/0.3);
       ctx.save(); ctx.globalAlpha=a;
-      line([[-470,dy-40],[-470,dy+100]], C.tension, 2.5, 0.14, [8,6]);
-      line([[470,dy-40],[470,dy+100]], C.tension, 2.5, 0.14, [8,6]);
+      // dashes drawn as short segments: setLineDash crashes this canvas build
+      for (let k=0;k<8;k++){
+        const yy = dy-40+k*18;
+        for (const xx of [-470,470])
+          line([[xx,yy],[xx,yy+10]], C.tension, 2.5, 0.14);
+      }
+      for (const xx of [-470,470]){
+        line([[xx,dy-40],[xx+34,dy-40]], C.tension, 2.5, 0.14);
+        line([[xx,dy+100],[xx+34,dy+100]], C.tension, 2.5, 0.14);
+      }
+      D.text('2.4 m DEEP', -470+112, dy+96, {size:13, color:withAlpha(C.tension,0.95), depth:0.14});
       label('THE PLATFORM', 0, dy+150, '#fff', 0.2, 14);
       ctx.restore();
     }
@@ -2512,13 +2608,50 @@ export const openMuscles = {
     // scan line
     // scan line sweeps the whole pier, drawn after it
     const sy=top+((t*90)%(bot-top));
-    line([[-124,sy],[124,sy]], withAlpha(C.compression,0.55), 2.4, 0.25, [7,7]);
-    label('X-RAY', 0, bot+56, '#fff', 0.25, 14);
-    // magnifier ring
-    circle(190, 400, 78, null, C.ink, 4, 0.3);
+    for (let k=0;k<14;k++)
+      line([[-124+k*19,sy],[-124+k*19+11,sy]], withAlpha(C.compression,0.6), 2.6, 0.25);
+    // a glowing band behind the scan, so the sweep reads at small size
+    poly([[-128,sy-4],[128,sy-4],[128,sy+4],[-128,sy+4]], withAlpha(C.compression,0.16), null, 0, 0.24);
+    label('X-RAY', -206, bot-132, '#fff', 0.25, 14);
+    // the pier needed a base and something above it to be a pier
+    box(x, top-30, 190, 34, C.concreteDark,
+      {top:shade(C.concreteMid,0.1), side:shade(C.concreteDark,-0.24), sideW:16, sideH:9,
+       stroke:withAlpha(C.ink,0.4), lw:1.4, depth:0.14});
+    deck(-520, 520, top-52, {depth:0.13, thick:14});
+    for (let i=0;i<4;i++)
+      vehicle(i%2?'truck':'car', -400+i*260+((t*70)%120), top-70, 0.82, {depth:0.135, squash:0.2, t});
+    box(x, bot+22, 220, 40, C.concreteDark,
+      {top:shade(C.concreteMid,0.08), side:shade(C.concreteDark,-0.26), sideW:18, sideH:10,
+       stroke:withAlpha(C.ink,0.4), lw:1.4, depth:0.13});
+    for (let i=0;i<5;i++)
+      line([[-108+i*54, bot-10],[ -108+i*54, bot+8]], withAlpha(C.ink,0.14), 1.8, 0.16);
+    // magnified fibre inside the ring, clipped to the lens
+    {
+      const P3=D.ctx(); const [lx0,ly0]=D.p(190,400,0.3); const RR=D.sc(78,0.3);
+      P3.save(); P3.beginPath(); P3.arc(lx0,ly0,RR,0,TAU); P3.clip();
+      P3.fillStyle='rgba(255,255,255,0.55)'; P3.fillRect(lx0-RR,ly0-RR,RR*2,RR*2);
+      for (let i=-1;i<=1;i++){
+        const g2=P3.createLinearGradient(lx0-RR,0,lx0+RR,0);
+        g2.addColorStop(0,shade(C.tension,-0.28)); g2.addColorStop(0.5,shade(C.tension,0.24)); g2.addColorStop(1,shade(C.tension,-0.28));
+        P3.fillStyle=g2;
+        P3.beginPath(); P3.ellipse(lx0, ly0+i*46*pump, RR*0.86, 17*pump, 0, 0, TAU); P3.fill();
+        P3.strokeStyle=shade(C.tension,-0.45); P3.lineWidth=1.8; P3.stroke();
+      }
+      P3.strokeStyle='rgba(40,32,20,0.20)'; P3.lineWidth=2;
+      for (let i=0;i<4;i++){
+        P3.beginPath(); P3.moveTo(lx0-RR, ly0-18+i*13); P3.lineTo(lx0+RR, ly0-18+i*13); P3.stroke();
+      }
+      P3.restore();
+    }
+    // magnifier ring, with a highlight arc so it reads as glass
+    circle(190, 400, 78, withAlpha('#ffffff',0.10), C.ink, 4, 0.3);
+    line([[190-52,400-50],[190-34,400-62]], withAlpha('#ffffff',0.7), 4, 0.305);
+    line([[190-62,400-16],[190-58,400-38]], withAlpha('#ffffff',0.5), 3, 0.305);
+    // a leader from the ring to the fibres it is magnifying
+    D.leader([190-78, 400-30], [64, 300], withAlpha(C.ink,0.5), 0.3);
     const a=clamp((shot.p-0.2)/0.3);
     if(a>0){ ctx.save(); ctx.globalAlpha=a;
-      D.textScreen('SECRET MUSCLES?', D.WIDTH/2, 470, {size:36, color:C.inkSoft, align:'center'});
+      D.textScreen('SECRET MUSCLES?', D.WIDTH/2, 640, {size:34, color:C.inkSoft, align:'center'});
       ctx.restore(); }
   }
 };
