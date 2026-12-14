@@ -405,6 +405,155 @@ def thud(r):
     return fades(np.exp(-t / 0.08) * np.sin(phase(75 * (1 + 0.6 * np.exp(-t / 0.01)))) + lp(r.standard_normal(len(t)), 600) * np.exp(-t / 0.02) * 0.6, 0, 0.05)
 
 
+# ---------------------------------------------------------------- petrol pack
+def _fit(x, n):
+    return x[:n] if len(x) >= n else np.pad(x, (0, n - len(x)))
+
+
+def station_bed(dur, r):
+    """petrol station forecourt: open-air bed + fluorescent hum + distant passes"""
+    x = day_bed(dur, r)
+    t = tt(dur)
+    hum = (np.sin(TAU * 118 * t) + 0.45 * np.sin(TAU * 236 * t)) * 0.035
+    x = x + hum  # broadcasts across both channels
+    for pos, g in ((dur * 0.22, 0.05), (dur * 0.66, 0.04)):
+        w = G.whoosh(1.7, r, peak=g, f_lo=160, f_hi=760, tail=0.6, air=0.05)
+        a = ns(pos)
+        m = min(len(w), x.shape[1] - a)
+        if m > 0:
+            x[:, a:a + m] += _fit(w, m)
+    return x
+
+
+def fuel_bed(dur, r):
+    """fuel flowing through the nozzle: bubbly liquid murmur + soft hiss"""
+    n = ns(dur)
+    flow = bp(colored(n, r, 1.3), 280, 2600)
+    bub = G.bubbles(dur, r, rate=24, f_lo=420, f_hi=2200)
+    t = tt(dur)
+    breathe = 0.75 + 0.25 * np.sin(TAU * 0.33 * t + 1.2)
+    return st((flow * 0.55 + _fit(bub, n) * 0.9) * breathe * 0.8)
+
+
+def airflow_bed(dur, r):
+    """air suction through the sensing passage over a faint liquid murmur"""
+    n = ns(dur)
+    t = tt(dur)
+    hiss = bp(colored(n, r, 0.7), 1300, 5200) * (0.7 + 0.3 * np.sin(TAU * 0.55 * t))
+    murmur = bp(colored(n, r, 1.4), 240, 1300) * 0.3
+    return st((hiss * 0.6 + murmur) * 0.85)
+
+
+def mech_click(r, bright=1.0):
+    """sharp mechanical nozzle click: snap transient + short metallic ring + body thunk"""
+    dur = 0.4
+    n = ns(dur)
+    t = tt(dur)
+    nz = r.standard_normal(n)
+    crack = bp(nz, 1100, 9500, 2) * np.exp(-t / 0.0035) * 1.7
+    thunk = np.sin(phase(165 * (1 - 0.25 * t))) * np.exp(-t / 0.05) * 0.85
+    ring = G.clink(r, f0=2600 * bright, dur=0.18, bright=bright) * 0.7
+    y = crack + thunk + _fit(ring, n)
+    return st(fades(y, 0.001, 0.07))
+
+
+def air_suck(r):
+    """inward suction burst as air rushes into the sensing passage"""
+    dur = 0.7
+    n = ns(dur)
+    x = bp(colored(n, r, 0.6), 900, 4200)
+    a, b = ns(0.14), ns(0.2)
+    env = np.concatenate([np.linspace(0, 1, a) ** 2, np.ones(n - a - b), np.linspace(1, 0, b) ** 1.4])
+    return st(x * env * 0.95)
+
+
+def pressure_shift(r):
+    """low-pressure change: descending sine sweep + rumble"""
+    dur = 0.9
+    n = ns(dur)
+    f = np.geomspace(230, 52, n)
+    x = np.sin(phase(f)) * 0.75 + bp(colored(n, r, 1.7), 55, 380) * 0.5
+    a, b = ns(0.08), ns(0.26)
+    env = np.concatenate([np.linspace(0, 1, a), np.ones(n - a - b), np.linspace(1, 0, b) ** 2])
+    return st(fades(x * env, 0.01, 0.05))
+
+
+def spring_set(r):
+    """spring-loaded tension: rising metallic creak + high scrape"""
+    dur = 0.55
+    n = ns(dur)
+    f = np.geomspace(300, 880, n)
+    x = (np.sin(phase(f)) + 0.35 * np.sin(2 * phase(f))) * 0.4
+    x += bp(colored(n, r, 0.8), 1700, 5200) * 0.3 * np.linspace(0.3, 1, n)
+    a, b = ns(0.05), ns(0.12)
+    env = np.concatenate([np.linspace(0, 1, a), np.ones(n - a - b), np.linspace(1, 0, b)])
+    return st(x * env)
+
+
+def latch_snap(r):
+    """dry two-part latch release"""
+    n = ns(0.32)
+    a = G.clink(r, f0=3000, dur=0.1, bright=1.2) * 0.9
+    b = G.clink(r, f0=2100, dur=0.14, bright=0.8) * 0.7
+    y = _fit(a, n)
+    y = y + np.roll(_fit(b, n), ns(0.075))
+    y[: ns(0.004)] += r.standard_normal(ns(0.004)) * 0.5   # release tick
+    return st(fades(y, 0.001, 0.06))
+
+
+def valve_thunk(r):
+    """internal valve seating: low thunk + metal tick"""
+    dur = 0.4
+    n = ns(dur)
+    t = tt(dur)
+    thump = np.sin(phase(98 * (1 - 0.4 * t))) * np.exp(-t / 0.055) * 1.0
+    tick = _fit(G.clink(r, f0=1750, dur=0.1, bright=0.9), n) * 0.6
+    y = thump + tick
+    y[: ns(0.003)] += r.standard_normal(ns(0.003)) * 0.7
+    return st(fades(y, 0.001, 0.07))
+
+
+def liquid_glug(r, dur=1.5):
+    """fuel burbles as the rising level covers the sensing opening"""
+    n = ns(dur)
+    t = tt(dur)
+    bub = _fit(G.bubbles(dur, r, rate=9, f_lo=180, f_hi=900), n)
+    murmur = bp(colored(n, r, 1.5), 150, 900)
+    env = np.exp(-t / 0.9) * (0.6 + 0.4 * np.sin(TAU * 2.1 * t))
+    return st((bub * 1.1 + murmur * 0.5) * env * 0.9)
+
+
+def air_cut(r):
+    """airflow blocked: the suction dives down and ticks out"""
+    dur = 0.55
+    n = ns(dur)
+    t = tt(dur)
+    f = np.geomspace(2400, 180, n)
+    suck = np.sin(phase(f)) * np.exp(-t / 0.16) * 0.5
+    tick = bp(r.standard_normal(n), 1800, 7000, 2) * np.exp(-t / 0.004) * 1.2
+    body = np.sin(phase(90.0)) * np.exp(-t / 0.05) * 0.4
+    return st(fades(suck + tick + body, 0.001, 0.06))
+
+
+def birds(r, n=3):
+    """sparse daylight chirps over the forecourt"""
+    dur = 1.6
+    out = np.zeros(ns(dur))
+    for _ in range(n):
+        f0 = 2600 + r.uniform(-500, 900)
+        d = r.uniform(0.12, 0.22)
+        t0 = r.uniform(0.05, max(0.06, dur - d - 0.05))
+        m = ns(d)
+        t = np.arange(m) / SR
+        f = f0 * (1 + 0.35 * np.sin(TAU * 18 * t) * np.exp(-t / 0.06)) * (1 + 0.25 * t / max(d, 1e-3))
+        y = np.sin(phase(f)) * np.exp(-t / (d * 0.45)) * 0.8
+        a = ns(t0)
+        end = min(a + m, len(out))
+        if end > a:
+            out[a:end] += y[: end - a]
+    return st(fades(out, 0.01, 0.1) * 0.7)
+
+
 SOUNDS = {
     # cars
     "brake_squeal": (brake_squeal, -4, "event"), "tyre_screech": (tyre_screech, -4, "event"), "crunch": (crunch, 0, "event"),
@@ -427,6 +576,11 @@ SOUNDS = {
     "day": (day_bed, -21, "bed"), "road": (road_bed, -19, "bed"), "night": (night_bed, -23, "bed"), "rain": (rain_bed, -17, "bed"),
     "rain_car": (lambda dur, r: rain_bed(dur, r, 0.7, 1.0) + car_interior_bed(dur, r) * 0.5, -16, "bed"),
     "car": (car_interior_bed, -19, "bed"), "room": (room_bed, -27, "bed"), "tv": (tv_bed, -24, "bed"), "none": (None, 0, "bed"),
+    # petrol-nozzle pack
+    "station": (station_bed, -20, "bed"), "fuel": (fuel_bed, -20, "bed"), "airflow": (airflow_bed, -19, "bed"),
+    "mech_click": (mech_click, -2, "event"), "air_suck": (air_suck, -8, "event"), "pressure_shift": (pressure_shift, -6, "event"),
+    "spring_set": (spring_set, -7, "event"), "latch_snap": (latch_snap, -3, "event"), "valve_thunk": (valve_thunk, -4, "event"),
+    "liquid_glug": (liquid_glug, -8, "event"), "air_cut": (air_cut, -8, "event"), "birds": (birds, -18, "event"),
 }
 
 

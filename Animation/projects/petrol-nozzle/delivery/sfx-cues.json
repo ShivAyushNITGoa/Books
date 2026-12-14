@@ -7,6 +7,15 @@
  "true_peak_dbtp": -1.5,
  "events": [
   {
+   "t": 0.35,
+   "name": "birds",
+   "opts": {
+    "n": 3
+   },
+   "level": -25,
+   "why": "daylight chirps over the question"
+  },
+  {
    "t": 1.95,
    "name": "paper_flutter",
    "opts": {
@@ -133,11 +142,25 @@
    "why": "crane up over the tank"
   },
   {
+   "t": 47.95,
+   "name": "liquid_glug",
+   "opts": {},
+   "level": -13,
+   "why": "fuel burbles over the tiny opening"
+  },
+  {
    "t": 48.33,
    "name": "thud",
    "opts": {},
    "level": -12,
    "why": "cover word \u2014 muffled"
+  },
+  {
+   "t": 49.15,
+   "name": "air_cut",
+   "opts": {},
+   "level": -13,
+   "why": "airflow gets blocked"
   },
   {
    "t": 54.12,
@@ -214,6 +237,15 @@
    "why": "clever engineering"
   },
   {
+   "t": 79.3,
+   "name": "birds",
+   "opts": {
+    "n": 2
+   },
+   "level": -25,
+   "why": "closing daylight chirps"
+  },
+  {
    "t": 86.0,
    "name": "ding",
    "opts": {},
@@ -245,10 +277,10 @@
   },
   {
    "t": 36.7,
-   "name": "station",
+   "name": "airflow",
    "span": 8.5,
-   "level": -22,
-   "why": "quiet continuity under the air beat"
+   "level": -21,
+   "why": "narration 'draw air through the passage' \u2014 hear the suction"
   },
   {
    "t": 45.2,

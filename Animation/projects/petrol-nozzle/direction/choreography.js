@@ -49,8 +49,8 @@ export const KEYS = [
   [10.1,   9.7, 6.65,14.8,   9.4, 5.87,6.0],
   [10.8,   8.9, 6.55,13.2,   9.0, 5.85,6.0],
   [12.2,   8.5, 6.45,12.2,   9.3, 5.88,6.0],
-  [13.4,   8.7, 6.4, 11.5,   9.6, 5.9, 6.0],
-  [14.6,   8.9, 6.25,10.3,   8.6, 5.82,6.0],
+  [13.4,   8.7, 6.4, 11.5,   8.0, 5.9, 6.0],   // 'Look closely' — lens turns west onto the tip
+  [14.6,   8.9, 6.25,10.3,   7.3, 5.82,6.0],
   // — outlet / hole beats: micro-drifts on the tip —
   [15.6,   9.0, 6.1,  9.4,   7.6, 5.75,6.0],
   [17.6,   8.2, 6.35, 8.7,   7.2, 5.55,6.05],
@@ -66,9 +66,10 @@ export const KEYS = [
   [31.4,  13.2, 6.5,  8.15, 13.75,6.1, 6.0],
   [32.7,  13.5, 6.3,  7.85, 13.8, 6.05,6.0],
   [34.2,  13.6, 6.4,  7.95, 13.8, 6.1, 6.0],
-  // — air beat: hold mid-passage so the chevron stream sweeps THROUGH the
-  //   frame (hole → handle), then ease back west for the riser —
-  [36.4,  12.2, 6.45, 8.1,  11.4, 5.95,6.0],
+  // — air beat: HOLD the throat through 'a low-pressure region' (caption runs
+  //   to 36.67), then ease west so the chevron stream sweeps THROUGH the frame
+  //   (hole → handle), then back for the riser —
+  [36.4,  13.2, 6.4,  8.0,  13.7, 6.05,6.0],
   [39.0,  10.6, 6.35, 8.4,  11.6, 5.9, 6.0],
   [41.5,   9.4, 6.3,  8.7,  11.6, 5.9, 6.0],
   [43.2,   8.9, 6.4,  9.0,  11.4, 5.92,6.0],
@@ -78,7 +79,9 @@ export const KEYS = [
   [47.9,   7.9, 9.3, 10.6,   7.15,5.5, 6.05],
   [48.6,   7.9, 6.4,  9.2,   7.05,5.8, 6.0],
   [50.4,   7.3, 6.25, 9.0,   7.05,5.7, 6.0],
-  [52.2,   7.6, 6.3,  9.0,   8.4, 5.8, 6.0],
+  // 'pressure inside the sensing system changes' — stay on the covered hole
+  // (where it starts) while the pressure pulse departs east, then chase it —
+  [52.2,   7.5, 6.2,  8.8,   7.9, 5.6, 6.05],
   // — mechanism walk: five micro-keys to the valve —
   [53.8,   8.6, 6.6,  9.0,  15.0, 6.2, 6.0],
   [54.8,  12.6, 6.9,  8.7,  17.6, 6.4, 6.0],
@@ -185,7 +188,7 @@ export function stateAt(time) {
     settled: focusWeight > 0.999,
     // picture-driven world state (pure functions of t)
     flow: t < T.stop,
-    airDraw: t > T.drawAir - 0.6 && t < T.coverWord + 1.2,
+    airDraw: t > T.drawAir - 0.6 && t < T.coverWord + 0.8,   // chevrons stop exactly on 'airflow gets blocked' (49.13)
     riser: clamp((t - (T.rise - 0.4)) / 3.4),
     covered: t >= T.coverWord,
     pressure: t >= T.press,

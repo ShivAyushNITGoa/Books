@@ -338,3 +338,55 @@ frame-metric harness (framescan5.json) since the image viewer remained broken.
 - **Gates:** production **10/10**; browser **PASS** (0 issues, 0 errors,
   523 meshes, cutaways2); QA `output/pass8/`28 frames — worst black0.0163,
   worst blown0.0174, captions on every frame; flash probe FLASH-OK.
+
+## V2 — the whole project recreated against the narration (user: "recreate the whole project's second version with same vo but more narration accurate visuals, direction, world, and sound effects")
+
+VO untouched (sha aa2cc37d…, captions, beats frozen). Everything else was
+re-derived from the EXACT caption timings in narration.json and verified with
+a new testable contract.
+
+### Direction — narration-framing audit (new tool, `tools/framing-audit.mjs`)
+Projects every word-NAMED object through the real setCamera path (keys +
+gaussian orientation + focus dolly + bias) at its exact caption time; margin
+0.85 for leaders/captions. First run found **3 real misses**; fixed by aim
+keys only (positions untouched → clearance/insideSolid unchanged):
+- t14.3 'Look closely at a petrol nozzle' — lens now turns west onto the tip
+  (keys 13.4 aim 9.6→8.0, 14.6 8.6→7.3); was 1.66 NDC off-frame.
+- t35.8 'a low-pressure region' — camera HOLDS the throat through the whole
+  caption (key 36.4 aim 13.3→13.7, eye moved with it); was 3.95 off.
+- t52 'the pressure inside the sensing system changes' — stays on the covered
+  hole where the change starts (key 52.2 aim 8.4→7.9); was 1.83 off.
+**AUDIT NOW PASSES 30/30.** Gate: `node tools/framing-audit.mjs` (exit≠0 fails).
+
+### Visuals — narration beats that were physically wrong or missing
+- **Fuel now actually covers the hole**: tank fuel box h 3.9→4.6 (top y5.49 >
+  hole y5.35 at riser=1) — before, the surface topped out at 4.80 and the
+  'cover' beat showed fuel STALLING BELOW the opening.
+- **Foam ring** forms at the hole as riser passes 0.9 (t≈47.9), pulses while
+  covered, fades as the pressure wave departs.
+- **'the airflow gets blocked' (49.13)**: white puff at the hole — was
+  occluded by the foam disc (z6.5 vs z6.38); moved south (z6.56) + renderOrder
+  10. Verified by ASCII pixel maps (foam-saturation masked the first probe).
+- **Pressure wave** now runs the sensing tube during the caption 'changes
+  dramatically' (50.8→54.0, slow) BEFORE the fast T.press wave into the
+  diaphragm — narration order: pressure changes FIRST, then moves the
+  diaphragm (54.12).
+- **Air chevrons stop exactly on the words** 'airflow gets blocked'
+  (airDraw end coverWord+1.2→+0.8 = 49.133).
+- **Fuel-level gauge** (F/3/4/1/2/1/4/E) on the inner north wall — reads
+  during the rise. (Existing litre-scale kept, adjacent, no overlap.)
+
+### Sound — narration-accurate cues (new generators in sfx_lib.py)
+- `liquid_glug` @47.95 — 'fuel rises to cover that tiny opening'
+- `air_cut` @49.15 — 'the airflow gets blocked' (suction dive + tick)
+- `birds` @0.35 / @79.30 — daylight forecourt bookends (day time continuity)
+- BED 36.7 station→**airflow** — under 'This helps draw air through that tiny
+  sensing passage' you now HEAR the suction (was generic ambience).
+- Mix rebuilt: −14.6 LUFS, TP −1.5 dBTP, **16.5 LU under voice** (≥16 gate).
+
+### Verification (all after every change)
+production **10/10** (VO sha unchanged) · browser **PASS** (0 issues, 0 errors,
+525 meshes) · framing audit **30/30** · framescan6 (87 frames): sat 0.206→0.324,
+skyB 0.34→0.875, edge 15.1→16.3, **zero** blown/black flags · QA `output/v2/`
+28 beats — worst black 0.0163, worst blown 0.0174, captions on every frame ·
+visual probes: FOAM-OK, WAVE-OK, puff proven by ASCII diff.

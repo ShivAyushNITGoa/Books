@@ -229,6 +229,14 @@ function buildNozzle(items) {
   halo.position.set(0.35, holeDir.y * 0.6, holeDir.z * 0.6);
   g.add(halo);
   items.halo = halo;
+  // white puff for the instant the airflow is BLOCKED by the fuel — placed
+  // SOUTH of the foam disc (z6.5) so it is never occluded by it
+  const puff = haloSprite(0xffffff, 0.5);
+  puff.position.set(0.35, holeDir.y * 0.64, 0.56);
+  puff.renderOrder = 10;
+  puff.visible = false;
+  g.add(puff);
+  items.puff = puff;
 
   // outlet pulse: a ring blooms off the tip when the narration says 'main opening'
   const outletPulse = new T.Mesh(new T.TorusGeometry(0.58, 0.035, 8, 30), fresh({
@@ -538,8 +546,10 @@ function buildTankNeck(items) {
     color: 0xd9a441, emissive: 0x7a5a14, emissiveIntensity: 0.45,
     transparent: true, opacity: 0.88, roughness: 0.14, metalness: 0.18,
   });
-  const fuel = box(4.4, 3.9, 4.4, fuelM, 0, 0, 0);
-  fuel.geometry.translate(0, 1.95, 0);
+  // h=4.6 so the surface PHYSICALLY reaches the sensing hole at y5.35 when
+  // riser=1 (narration: 'fuel rises high enough to cover that tiny opening')
+  const fuel = box(4.4, 4.6, 4.4, fuelM, 0, 0, 0);
+  fuel.geometry.translate(0, 2.3, 0);
   fuel.position.set(7.0, 0.98, 6.0);
   fuel.castShadow = false;
   g.add(fuel);
@@ -558,6 +568,32 @@ function buildTankNeck(items) {
   ripple.visible = false;
   g.add(ripple);
   items.ripple = ripple;
+  // foam ring that forms around the sensing hole as the surface covers it
+  const foam = new T.Mesh(new T.CircleGeometry(0.34, 24), fresh({
+    color: 0xffffff, emissive: 0xcfe8ff, emissiveIntensity: 0.9,
+    transparent: true, opacity: 0, roughness: 0.6,
+  }));
+  foam.position.set(7.55, 5.35, 6.5);
+  foam.visible = false;
+  g.add(foam);
+  items.foam = foam;
+  // fuel-level gauge on the inner north wall (reads during the rise)
+  const gauge = sign(0.62, 2.1, function gaugeArt(g2, W, H) {
+    g2.fillStyle = 'rgba(16,18,22,0.94)';
+    g2.fillRect(0, 0, W, H);
+    g2.strokeStyle = '#e8e8e8';
+    g2.lineWidth = 6;
+    g2.beginPath(); g2.moveTo(W * 0.74, H * 0.07); g2.lineTo(W * 0.74, H * 0.93); g2.stroke();
+    g2.fillStyle = '#ffd97a';
+    g2.font = 'bold 46px system-ui, sans-serif';
+    g2.textAlign = 'right';
+    for (const [txt, fy] of [['F', 0.12], ['3/4', 0.35], ['1/2', 0.57], ['1/4', 0.78], ['E', 0.95]]) {
+      g2.fillText(txt, W * 0.6, H * fy + 15);
+      g2.beginPath(); g2.moveTo(W * 0.66, H * fy); g2.lineTo(W * 0.82, H * fy); g2.stroke();
+    }
+  });
+  gauge.position.set(4.9, 3.9, 3.74);
+  g.add(gauge);
   return g;
 }
 
@@ -793,6 +829,30 @@ export function buildExhibit(scene) {
         chev.quaternion.setFromUnitVectors(CHEV_UP, items.senseCurve.getTangentAt(u));
       }
     }
+    // foam forms as the surface reaches the hole, holds while covered, then
+    // fades as the pressure wave departs
+    if (items.foam) {
+      const fu = state.riser;
+      let fo = 0;
+      if (fu > 0.9 && fu < 1) fo = ((fu - 0.9) / 0.1) * 0.85;
+      else if (fu >= 1) fo = 0.85;
+      if (state.pressure) fo *= Math.max(0, 1 - (t - TIMES.press) / 1.2);
+      items.foam.visible = fo > 0.02;
+      items.foam.material.opacity = fo * (0.8 + 0.2 * Math.sin(t * 9));
+      const fs = 1 + 0.06 * Math.sin(t * 11);
+      items.foam.scale.set(fs, fs, 1);
+    }
+    // 'the airflow gets blocked' — one white puff at the hole (49.13)
+    if (items.puff) {
+      const pdt = t - (TIMES.coverWord + 0.8);
+      if (pdt >= 0 && pdt < 0.5) {
+        items.puff.visible = true;
+        const pu = pdt / 0.5;
+        items.puff.material.opacity = Math.sin(Math.PI * pu);
+        const ps = 0.5 + 1.6 * pu;
+        items.puff.scale.set(ps, ps, ps);
+      } else items.puff.visible = false;
+    }
     // hero halo on the sensing hole: pulses, flares on both clicks, dies when covered
     if (items.halo) {
       let ho = 0.3 + 0.18 * Math.sin(t * 3.1);
@@ -823,6 +883,10 @@ export function buildExhibit(scene) {
     if (items.sweep && items.senseCurve) {
       let u = -1;
       if (t >= 21.5 && t <= 22.7) u = (t - 21.5) / 1.2;
+      // narration 'the pressure inside the sensing system changes dramatically'
+      // (caption 50.8–53.9): a slow wave departs the covered hole, then the
+      // fast wave on 'That pressure change moves…' (T.press) hits the diaphragm
+      else if (t >= 50.8 && t < 54.0) u = (t - 50.8) / 3.2;
       else if (t >= TIMES.press && t < TIMES.press + 0.58) u = (t - TIMES.press) / 0.58;
       if (u < 0) items.sweep.visible = false;
       else {
@@ -859,11 +923,11 @@ export function buildExhibit(scene) {
     }
     if (items.surface) {
       items.surface.visible = state.riser > 0.03 && state.riser < 0.995;
-      items.surface.position.y = 0.98 + 3.9 * (0.04 + 0.94 * state.riser) + 0.01;
+      items.surface.position.y = 0.98 + 4.6 * (0.04 + 0.94 * state.riser) + 0.01;
     }
     if (items.ripple) {
       items.ripple.visible = state.riser > 0.05 && state.riser < 0.99;
-      const top = 0.98 + 3.9 * (0.04 + 0.94 * state.riser) + 0.03;
+      const top = 0.98 + 4.6 * (0.04 + 0.94 * state.riser) + 0.03;
       items.ripple.position.set(7.4, top, 6.15);
       const pr = 1 + 0.3 * Math.sin(t * 8.5);
       items.ripple.scale.set(pr, pr, 1);

@@ -30,6 +30,7 @@ FFMPEG = next((ANIM / ".venv/lib/python3.11/site-packages/imageio_ffmpeg/binarie
 # ---------------------------------------------------------------- cue sheet
 # t, sound, opts, level(dB rel. voice), why  — beds use span seconds in opts['dur']
 EVENTS = [
+    (0.35, "birds", {"n": 3}, -25, "daylight chirps over the question"),
     (1.95, "paper_flutter", {"dur": 1.4}, -13, "pigeon bursts across the opening dive"),
     (3.30, "camera_beep", {"n": 3}, -14, "signal rings ping at the car"),
     (5.10, "knock", {"n": 1}, -11, "filler flap pops open"),
@@ -46,7 +47,9 @@ EVENTS = [
     (36.80, "air_suck", {}, -14, "air drawn through the passage"),
     (46.24, "whoosh_soft", {}, -19, "fuel rises in the riser"),
     (47.90, "whoosh_soft", {}, -18, "crane up over the tank"),
+    (47.95, "liquid_glug", {}, -13, "fuel burbles over the tiny opening"),
     (48.33, "thud", {}, -12, "cover word — muffled"),
+    (49.15, "air_cut", {}, -13, "airflow gets blocked"),
     (54.12, "pressure_shift", {}, -9, "the big pressure push"),
     (54.55, "spring_set", {}, -13, "diaphragm moves"),
     (59.84, "latch_snap", {}, -9, "latch releases the trigger"),
@@ -57,19 +60,22 @@ EVENTS = [
     (70.08, "mech_click", {}, -9, "sensor callback in the demo"),
     (74.00, "whoosh_soft", {}, -19, "crane out home"),
     (78.50, "ding", {}, -13, "clever engineering"),
+    (79.30, "birds", {"n": 2}, -25, "closing daylight chirps"),
     (86.00, "ding", {}, -16, "final tag on 'the opening!'"),
 ]
 
 BEDS = [
     (0.0, "station", 15.4, -20, "forecourt ambience"),
+
     (15.4, "fuel", 11.6, -20, "fuel flowing"),
     (27.0, "airflow", 9.7, -19, "venturi region"),
-    (36.7, "station", 8.5, -22, "quiet continuity under the air beat"),
+    (36.7, "airflow", 8.5, -21, "narration 'draw air through the passage' — hear the suction"),
     (45.2, "fuel", 8.9, -20, "riser climbing"),
     (54.1, "room", 7.6, -27, "interior mechanism tone"),
     (61.7, "station", 5.0, -22, "valve/click continuity"),
     (66.7, "airflow", 5.0, -19, "demo window"),
     (71.7, "station", 15.0, -20, "return to the forecourt"),
+
 ]
 
 
