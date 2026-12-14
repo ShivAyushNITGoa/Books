@@ -419,9 +419,13 @@ export const p5Music = {
     D.skyGradient('#e9e2d2', '#f6f1e4');
     const dy=430, L=-560, R=560;
     // a cable-stayed bridge drawn as a harp
-    box(0, dy-330, 46, 560, C.concreteMid,
+    box(0, dy-150, 46, 300, C.concreteMid,
       {top:shade(C.concreteMid,0.16), side:shade(C.concreteMid,-0.24), sideW:16, sideH:9,
        stroke:withAlpha(C.ink,0.4), lw:1.6, depth:0.1});
+    // mast cap, so the top reads as an end rather than a crop
+    box(0, dy-302, 74, 12, shade(C.concreteMid,0.10),
+      {top:shade(C.concreteMid,0.22), side:shade(C.concreteMid,-0.2), sideW:9, sideH:5,
+       stroke:withAlpha(C.ink,0.4), lw:1.4, depth:0.098});
     S.deck(L,R,dy,{depth:0.1, thick:18});
     const P = D.ctx();
     const notes = [];
@@ -454,7 +458,7 @@ export const p5Music = {
       P.fillRect(px+9, py-38, 3.2, 38);
       P.restore();
     }
-    BD.kapow('NOBODY PLAY THIS', 0, 96, {size:32, color:'#d94f45', rot:-0.03});
+    BD.kapow('NOBODY PLAY THIS', 0, 62, {size:31, color:'#d94f45', rot:-0.03});
     label('CABLE-STAYED (NOT A HARP)', 0, dy+112, '#fff', 0.16, 14);
   }
 };

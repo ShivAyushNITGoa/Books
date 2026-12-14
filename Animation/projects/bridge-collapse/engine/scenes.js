@@ -608,14 +608,19 @@ export const p2Stick = {
         line([[0, y],[0, y+16]], withAlpha(C.inkSoft,0.28), 2, 0.05);
       }
     }
-    D.text('ONE STICK', -190, ground-58, {size:17, color:withAlpha(C.ink,0.62), depth:0.2});
-    line([[-190, ground-44],[-96, ground+16]], withAlpha(C.ink,0.35), 1.6, 0.2);
-    D.text('ONE BOX', 150, mix(70, ground-24, drop)-72, {size:15, color:withAlpha(C.ink,0.55), depth:0.2});
+    label('ONE STICK', -186, ground-64, '#fff', 0.2, 13);
+    line([[-186, ground-50],[-96, ground+16]], withAlpha(C.ink,0.32), 1.6, 0.2);
+    if (shot.p < 0.52){
+      // rides with the box while it falls, then yields to CRACK!
+      const lx = -206, ly = Math.max(120, boxY-112);
+      label('ONE BOX', lx, ly, '#fff', 0.2, 13);
+      line([[lx+46, ly+10],[boxX-44, boxY-38]], withAlpha(C.ink,0.30), 1.6, 0.2);
+    }
     // CRACK
     if (breaking && shot.p<0.78){
       const a=clamp(1-(shot.p-0.55)/0.23);
-      ctx.save(); ctx.globalAlpha=a; ctx.translate(D.WIDTH/2, 300);
-      ctx.font='bold 84px FilmBold'; ctx.fillStyle=C.tension; ctx.textAlign='center';
+      ctx.save(); ctx.globalAlpha=a; ctx.translate(D.WIDTH/2-96, 356);
+      ctx.font='bold 72px FilmBold'; ctx.fillStyle=C.tension; ctx.textAlign='center';
       ctx.rotate(-0.06+Math.sin(t*30)*0.02);
       ctx.fillText('CRACK!', 0, 0); ctx.restore();
       // splinters
@@ -630,7 +635,7 @@ export const p2Stick = {
       for (let i=0;i<7;i++){
         const ang=-Math.PI/2 + (i-3)*0.34;
         const rr=sag*160;
-        circle(Math.cos(ang)*rr*1.2, 300+Math.sin(ang)*rr*0.8, 5-i*0.4, '#b98b57',null,0,0.4);
+        circle(Math.cos(ang)*rr*1.2, 356+Math.sin(ang)*rr*0.8, 5-i*0.4, '#b98b57',null,0,0.4);
       }
     }
     // small hand pushing down on the box
