@@ -201,12 +201,20 @@ export const openSecretMuscles = {
   draw(ctx,t,shot){
     plate('#3d7bbf');
     const top=250, bot=506, x=-150;
+    // the river the pier stands in, so the x-ray has a footing to be founded on
+    poly([[-660,bot],[660,bot],[660,700],[-660,700]], withAlpha('#5f86a8',0.34), null, 0, 0.05);
+    line([[-660,bot],[660,bot]], withAlpha(C.ink,0.22), 2.4, 0.055);
+    for(let k=0;k<5;k++)
+      line([[-320+k*160,bot+18+k*6],[-220+k*160,bot+18+k*6]], withAlpha('#ffffff',0.16), 2.4, 0.056);
+    box(x, bot+16, 214, 30, withAlpha(C.concreteDark,0.55),
+      {top:withAlpha(C.concreteMid,0.6), side:withAlpha(C.concreteDark,0.5), sideW:14, sideH:8,
+       stroke:withAlpha(C.ink,0.3), lw:1.4, depth:0.06});
     // pier as an x-ray
     S.pier(x, top, bot, 150, {depth:0.1, flare:0.06, color:withAlpha(C.concreteMid,0.30)});
     // muscles inside, flexing out of sync
     const P=D.ctx();
     for (let i=0;i<4;i++){
-      const yy = top+64+i*76;
+      const yy = top+54+i*58;
       const pump = 1 + Math.sin(t*4.4+i*0.9)*0.16;
       const [px,py] = D.p(x, yy, 0.2);
       P.save(); P.translate(px,py); P.rotate(Math.sin(t*1.6+i)*0.10);
@@ -235,7 +243,9 @@ export const openSecretMuscles = {
       {top:shade(C.concreteMid,0.1), side:shade(C.concreteDark,-0.24), sideW:14, sideH:8,
        stroke:withAlpha(C.ink,0.4), lw:1.4, depth:0.09});
     // x-ray frame + label
-    label('X-RAY', x-190, bot+26, '#fff', 0.22, 14);
+    label('X-RAY', x-190, bot+76, '#fff', 0.22, 14);
+    // scanned annotation: what the x-ray actually shows
+    label('CONCRETE, NOT MUSCLE', 96, bot+76, '#fff', 0.22, 12);
     // magnifier with magnified fibre inside the lens
     {
       const P4=D.ctx(); const [lx0,ly0]=D.p(230,470,0.3); const RR=D.sc(86,0.3);
@@ -758,20 +768,53 @@ export const p5LeanWall = {
         line([[wx-45+off+c2*30, ground-330+r*36],[wx-45+off+c2*30, ground-296+r*36]], withAlpha(C.ink,0.16), 1.6, 0.11);
       }
     D.groundShadow(wx, ground+6, 90, 14, 0.16, 0.1);
-    // an arch segment lying against it, doing the leaning
+    // an arch rib lying against the wall: voussoirs, not a drawn curve
     const press = 0.55 + 0.45*Math.sin(t*1.6);
-    ctx.save();
-    ctx.strokeStyle=C.amberDeep; ctx.lineWidth=18; ctx.lineCap='butt';
-    ctx.beginPath();
-    const [ax0,ay0] = D.p(-330, ground);
-    const [ax1,ay1] = D.p(wx-46, ground-300);
-    ctx.moveTo(ax0,ay0);
-    ctx.quadraticCurveTo(ax0+220, ay0-330, ax1, ay1);
-    ctx.stroke();
-    ctx.strokeStyle=withAlpha('#ffffff',0.28); ctx.lineWidth=4;
-    ctx.beginPath(); ctx.moveTo(ax0,ay0-4);
-    ctx.quadraticCurveTo(ax0+216, ay0-336, ax1-4, ay1-4); ctx.stroke();
-    ctx.restore();
+    {
+      const x0=-352, x1=wx-46, y0=ground-6, y1=ground-306;
+      const bow=196;                       // rise of the rib over its chord
+      const at=(u)=>{                      // centre-line of the rib
+        const x=mix(x0,x1,u), y=mix(y0,y1,u) - Math.sin(u*Math.PI)*bow;
+        return [x,y];
+      };
+      const N=15, TH=30;                   // voussoirs across a 30-unit-deep rib
+      for(let i=0;i<N;i++){
+        const ua=i/N, ub=(i+1)/N;
+        const [xa,ya]=at(ua), [xb,yb]=at(ub);
+        const mx=(xa+xb)/2, my=(ya+yb)/2;
+        const ang=Math.atan2(yb-ya, xb-xa);
+        const nx=Math.sin(ang), ny=-Math.cos(ang);   // rib normal
+        const w=Math.hypot(xb-xa,yb-ya)+1.2;
+        const P=D.ctx();
+        const [px,py]=D.p(mx,my,0.2);
+        P.save(); P.translate(px,py); P.rotate(ang);
+        const sc=D.sc ? D.sc(1,0.2) : 1;
+        P.scale(sc,sc);
+        P.beginPath(); P.roundRect(-w/2,-TH/2,w,TH,3);
+        P.fillStyle = i%2 ? '#d99a4e' : '#cf8c3f';
+        P.fill(); P.strokeStyle=withAlpha('#6b3d14',0.45); P.lineWidth=1.2; P.stroke();
+        // the joint between voussoirs
+        P.beginPath(); P.moveTo(-w/2,-TH/2); P.lineTo(-w/2,TH/2);
+        P.strokeStyle=withAlpha('#5d3410',0.4); P.lineWidth=1.4; P.stroke();
+        P.restore();
+        // a highlight along the extrados, following the rib
+        const [hx1,hy1]=at(ua), [hx2,hy2]=at(ub);
+        line([[hx1+nx*TH*0.42, hy1+ny*TH*0.42],[hx2+nx*TH*0.42, hy2+ny*TH*0.42]],
+             withAlpha('#ffe0ae',0.5), 2.4, 0.205);
+      }
+      // springing block on the ground, and the wall's footing
+      box(x0-8, ground-16, 68, 34, C.concrete,
+        {top:shade(C.concrete,0.12), side:shade(C.concreteDark,-0.2), sideW:12, sideH:7,
+         stroke:withAlpha(C.ink,0.35), lw:1.3, depth:0.19});
+      box(wx, ground+2, 118, 22, C.concreteDark,
+        {top:shade(C.concrete,0.08), side:shade(C.concreteDark,-0.22), sideW:12, sideH:7,
+         stroke:withAlpha(C.ink,0.35), lw:1.3, depth:0.12});
+      // a plumb line showing the wall is being stood up straight
+      for(let k=0;k<11;k++)
+        line([[wx+72, ground-330+k*30],[wx+72, ground-330+k*30+18]], withAlpha(C.ink,0.22), 2, 0.15);
+      arrow(wx+72, ground-30, 0, -60, withAlpha(C.okay,0.7), 3, 0.16);
+      D.text('PLUMB', wx+72, ground-96, {size:12, color:withAlpha(C.ink,0.5), depth:0.16});
+    }
     // compression arrows running along the arch into the wall, and the wall pushing back
     for (const u of [0.18,0.5,0.82]){
       const ux = mix(mix(-330,wx-46,u), mix(-330,wx-46,u), 1);
@@ -896,7 +939,7 @@ export const p7ToDoList = {
   framings:[{x:0,y:0,zoom:1.02},{x:20,y:-10,zoom:1.14}],
   draw(ctx,t,shot){
     plate('#6fa3c9');
-    const bx = 0, by = 330, bw = 420, bh = 470;
+    const bx = 0, by = 330, bw = 420, bh = 496;
     // clipboard
     box(bx+16, by+14, bw, bh, withAlpha('#3f3a33',0.22), {depth:-0.2});
     box(bx, by, bw, bh, '#c9a06a',
@@ -929,7 +972,7 @@ export const p7ToDoList = {
         P.stroke(); P.restore();
       }
       D.text(txt, bx-118, y+13, {size:18, color: done? withAlpha(C.ink,0.62) : C.tension, depth:0.18, align:'left'});
-      if (done && u>0.85) line([[bx-124,y+14],[bx-124+D.measure(txt,18)*0.98,y+14]], withAlpha(C.ink,0.35), 2.4, 0.19);
+      if (done && u>0.85) line([[bx-124,y+2],[bx-124+txt.length*11.2,y+2]], withAlpha(C.ink,0.4), 2.6, 0.19);
       // the last one gets a scribbled circle and a question mark that jiggles
       if (!done){
         const P = D.ctx();
@@ -942,13 +985,31 @@ export const p7ToDoList = {
           a?P.lineTo(xx,yy):P.moveTo(xx,yy);
         }
         P.stroke(); P.restore();
-        D.text('?', bx+178, y+16+Math.sin(t*9)*5, {size:42, color:C.tension, depth:0.22});
+        D.text('?', bx+148, y+16+Math.sin(t*9)*5, {size:40, color:C.tension, depth:0.22});
       }
     });
-    // pen, floating as though recently thrown down
-    box(bx+bw/2+40, by+bh/2-70, 12, 150, C.navy, {depth:0.3});
-    poly([[bx+bw/2+34, by+bh/2-70],[bx+bw/2+46, by+bh/2-70],[bx+bw/2+40, by+bh/2-96]], C.ink, null, 0, 0.3);
-    label('NATURE: NOT FOLLOWING INSTRUCTIONS', 0, 92, '#fff', 0.12, 14);
+    // pen, thrown down at the board's edge, with its own shadow
+    D.groundShadow(bx+bw/2+50, by+bh/2+16, 26, 9, 0.18, 0.28);
+    {
+      const P = D.ctx();
+      const [px,py] = D.p(bx+bw/2+46, by+bh/2-78, 0.3);
+      P.save(); P.translate(px,py); P.rotate(0.10); P.scale(D.sc(1,0.3), D.sc(1,0.3));
+      P.fillStyle=C.navy; P.strokeStyle=shade(C.navy,-0.4); P.lineWidth=1.6;
+      P.beginPath(); P.roundRect(-8,-62,16,124,4); P.fill(); P.stroke();
+      // silver cap band, clip and nib
+      P.fillStyle='#cbd3db'; P.fillRect(-8,-64,16,14);
+      P.fillStyle='#e7ecf1'; P.fillRect(-8,50,16,10);
+      P.beginPath(); P.moveTo(-8,60); P.lineTo(8,60); P.lineTo(0,80); P.closePath();
+      P.fillStyle='#2f3b4d'; P.fill();
+      P.beginPath(); P.moveTo(-2,76); P.lineTo(2,76); P.lineTo(0,80); P.closePath();
+      P.fillStyle=C.tension; P.fill();
+      P.restore();
+    }
+    label('NATURE: NOT FOLLOWING INSTRUCTIONS', 0, 54, '#fff', 0.12, 14);
+    // a dry aside in the page's own bottom margin
+    line([[bx-170, by+184],[bx+170, by+184]], withAlpha(C.ink,0.14), 1.6, 0.19);
+    D.text('whoever wrote this has never met a truck driver',
+           bx, by+208, {size:13, color:withAlpha(C.ink,0.5), depth:0.19});
   }
 };
 
@@ -1128,23 +1189,36 @@ export const p8Tired = {
         // clean paint, straight rail, a freshly painted sign
         line([[h.x-190,ground-186],[h.x+190,ground-186]], C.steelLight, 3, 0.12);
         for (let x=h.x-190;x<=h.x+190;x+=38) line([[x,ground-186],[x,ground-162+sag]], C.steelLight, 2, 0.12);
-        roundRect(h.x, ground-250, 150, 40, 8, '#fdf8ec', withAlpha(C.ink,0.3), 1.6, 0.2);
-        D.text('NEW', h.x, ground-250, {size:20, color:C.ink, depth:0.21});
+        // a nameplate with a build date, instead of repeating the caption above
+        roundRect(h.x, ground-250, 168, 40, 8, '#fdf8ec', withAlpha(C.ink,0.3), 1.6, 0.2);
+        D.text('OPENED 2026', h.x, ground-250, {size:17, color:C.ink, depth:0.21});
       } else {
         // rust blooms, a bent rail, a taped-on notice, and cracks
-        for (let i=0;i<16;i++){
-          const x = h.x-180+((i*73)%360), y = ground-160+sag+((i*47)%44);
-          circle(x, y, 6+((i*13)%9), withAlpha('#b4623a', 0.30), null, 0, 0.13);
+        // rust along the deck web and down the girders - never below them
+        for (let i=0;i<30;i++){
+          const onRail = i%4===0;
+          const x = h.x-186+((i*53)%372);
+          const y = onRail ? ground-176+((i*11)%16) : (ground-158+sag)+((i*7)%15);
+          const r = 1.8+((i*7)%3);
+          circle(x, y, r, withAlpha(i%3?'#9b4a26':'#c06a3a', 0.34), null, 0, 0.131);
+          if (i%5===0) circle(x+r*0.6, y+r*0.6, r*0.55, withAlpha('#6f3318',0.26), null, 0, 0.1315);
         }
+        // rust streaks running down from the bearings
+        for (const s2 of [-1,1])
+          for (let k=0;k<3;k++)
+            line([[h.x+s2*150-8+k*8, ground-140+sag],[h.x+s2*150-10+k*9, ground-70+sag]],
+                 withAlpha('#a8552f',0.18), 2.6, 0.128);
         line([[h.x-190,ground-186],[h.x-40,ground-178],[h.x+60,ground-196],[h.x+190,ground-184]], C.steelDark, 3, 0.12);
         // missing railing uprights
         for (let x=h.x-190;x<=h.x+190;x+=38)
           if (((x/38)|0)%3 !== 0) line([[x,ground-186+Math.sin(x*0.07)*7],[x,ground-162+sag]], C.steelDark, 2, 0.12);
         // crack
         line([[h.x-30,ground-160+sag],[h.x-14,ground-146+sag],[h.x-22,ground-132+sag],[h.x-4,ground-118+sag]], C.tension, 2.6, 0.14);
+        roundRect(h.x-76, ground-252, 172, 36, 6, withAlpha('#cbbd9d',0.9), withAlpha(C.ink,0.25), 1.4, 0.19);
+        D.text('IN SERVICE 1986', h.x-76, ground-252, {size:14, color:withAlpha(C.ink,0.72), depth:0.195});
         // taped sign, drooping at one corner
         const P = D.ctx();
-        P.save(); P.translate(...D.p(h.x+70, ground-236, 0.2)); P.rotate(-0.13);
+        P.save(); P.translate(...D.p(h.x+96, ground-196, 0.2)); P.rotate(-0.13);
         P.fillStyle='#fdf8ec'; P.strokeStyle=withAlpha(C.ink,0.3); P.lineWidth=1.5;
         P.beginPath(); P.roundRect(-70,-22,140,44,5); P.fill(); P.stroke();
         P.fillStyle=C.ink; P.font='bold 16px FilmBold'; P.textAlign='center'; P.textBaseline='middle';

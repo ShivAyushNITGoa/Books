@@ -846,11 +846,24 @@ export const p3Tension = {
         i?ctx.lineTo(...D.p(x,cableY(x),0.05)):ctx.moveTo(...D.p(x,cableY(x),0.05));
       }
       ctx.stroke();
-      // two tower tops holding it
+      // two towers: a head above the cable and legs that run down past the deck
       for (const sgn of [-1,1]){
-        box(hx+sgn*172, 150, 18, 120, C.concreteMid,
+        const tx=hx+sgn*172;
+        box(tx, 150, 18, 120, C.concreteMid,
           {top:shade(C.concrete,0.14), side:shade(C.concreteDark,-0.12), sideW:8, sideH:5,
            stroke:withAlpha(C.ink,0.4), lw:1.3, depth:0.04});
+        for (const ls of [-1,1]){
+          box(tx+ls*15, 340, 13, 240, C.concrete,
+            {top:shade(C.concrete,0.10), side:shade(C.concreteDark,-0.18), sideW:6, sideH:4,
+             stroke:withAlpha(C.ink,0.35), lw:1.1, depth:0.03});
+        }
+        // cross-braces between the legs, so it reads as a frame not a bundle of sticks
+        for (const by of [268, 330, 396])
+          line([[tx-22,by],[tx+22,by]], withAlpha(C.concreteDark,-0.1), 4, 0.032);
+        // a footing pad at the bottom
+        box(tx, 466, 62, 12, C.concreteDark,
+          {top:shade(C.concrete,0.06), side:shade(C.concreteDark,-0.24), sideW:8, sideH:5,
+           stroke:withAlpha(C.ink,0.35), lw:1.2, depth:0.028});
       }
       ctx.restore();
       // hangers, each stretched a little
@@ -920,9 +933,20 @@ export const p3Tension = {
       for (const sgn of [-1,1])
         line([[x0+sgn*(gauge+4), y2-half-10],[x0+sgn*(gauge+4), y2+half+10]],
              withAlpha(C.tension,0.75), 2.2, 0.32);
+      // grips at each end: this is a test specimen, not a floating bar
+      for (const sgn of [-1,1]){
+        const gx = sgn*(Math.abs(x0)+w+34)-sgn*0-0;
+        const gxx = x0+sgn*(w+34);
+        box(gxx, y2, 54, 52, C.steelDark,
+          {top:shade(C.steelLight,-0.05), side:shade(C.steelDark,-0.3), sideW:10, sideH:6,
+           stroke:withAlpha(C.ink,0.45), lw:1.4, depth:0.295});
+        for (let k=0;k<3;k++)
+          line([[gxx-20, y2-14+k*14],[gxx+20, y2-14+k*14]], withAlpha('#ffffff',0.22), 2, 0.296);
+        arrow(gxx+sgn*80, y2-38, sgn*52, 0, withAlpha(C.tension,0.85), 4.5, 0.298);
+      }
+      label('GAUGE LENGTH', x0, y2+52, '#fff', 0.33, 11);
+      line([[x0-gauge, y2+40],[x0+gauge, y2+40]], withAlpha(C.ink,0.35), 1.6, 0.325);
     }
-    arrow(-460,y2, -44,-30,C.tension,5,0.4);
-    arrow( 40,y2,  44,-30,C.tension,5,0.4);
     label('NECKING', -210, y2-52, '#fff', 0.4, 12);
     ctx.restore();
   }
@@ -2652,10 +2676,57 @@ export const openPressure = {
         vehicle(k, x, dy+off, k==='truck'?0.95:0.85, {depth:0.1, squash:0.25, t});
       }
     }
-    // a train far behind, on the horizon
-    const trainY=498;
-    for (let i=0;i<9;i++) roundRect(-620+i*96+((t*140)%96), trainY, 84, 26, 6, C.steelLight, C.ink, 1.2, 0.3);
-    label('AND SOMETIMES A TRAIN', 0, trainY-46, '#fff', 0.3, 13);
+    // a slow freight on the far side of the deck: drawn at a nearer depth than
+    // the road traffic, so the cars and lorries pass in front of it
+    {
+      line([[-700,dy-12],[700,dy-12]], withAlpha(C.ink,0.5), 3, 0.086);
+      for (let i=0;i<50;i++)
+        line([[-700+i*28,dy-12],[-700+i*28,dy-6]], withAlpha(C.ink,0.26), 2, 0.0865);
+      const span=1320, run=((t*88)%span);
+      const x0=-span/2 - 260 + run;
+      const ty=dy-46;                        // far lane of the same deck
+      const cars=[{x:0,w:112,kind:'engine'},{x:126,w:104},{x:238,w:104},{x:350,w:104}];
+      for (const c of cars){
+        const cx4=x0+c.x;
+        if (cx4<-720||cx4>720) continue;
+        // body
+        roundRect(cx4+c.w/2, ty-18, c.w, 36, 4, c.kind==='engine'?'#3c4a58':'#c6cfd8',
+                  withAlpha(C.ink,0.7), 1.5, 0.088);
+        // a slightly domed roof, so it is a carriage and not a crate
+        poly([[cx4+6,ty-36],[cx4+c.w-6,ty-36],[cx4+c.w-14,ty-42],[cx4+14,ty-42]],
+             shade(c.kind==='engine'?'#3c4a58':'#b9c3cd',-0.12), null, 0, 0.0875);
+        // roof stripe and window band
+        line([[cx4+6, ty-30],[cx4+c.w-6, ty-30]], withAlpha('#ffffff',0.28), 2, 0.089);
+        for (let w=0;w<5;w++)
+          roundRect(cx4+14+w*19, ty-26, 12, 11, 2, withAlpha('#2f3b4d',0.7), null, 0, 0.09);
+        // underframe and wheels on the rail head
+        line([[cx4+4, ty+2],[cx4+c.w-4, ty+2]], withAlpha(C.ink,0.5), 3, 0.0905);
+        for (const wx of [0.22,0.78])
+          circle(cx4+wx*c.w, ty+10, 6, withAlpha(C.ink,0.9), null, 0, 0.091);
+        if (c.kind==='engine'){
+          roundRect(cx4+8, ty-58, 24, 18, 3, '#39485a', withAlpha(C.ink,0.55), 1.4, 0.092);
+          circle(cx4+20, ty-64, 4.5, withAlpha('#ffe4a8',0.95), null, 0, 0.093);
+          for (let k=0;k<4;k++){
+            const u=(t*0.5+k/4)%1;
+            circle(cx4+18-u*70, ty-72-u*26, 4+u*10, withAlpha('#ffffff',0.24*(1-u)), null, 0, 0.094);
+          }
+        }
+      }
+    }
+    label('AND SOMETIMES A TRAIN', -420, 296, '#fff', 0.3, 13);
+    line([[-388, 310],[-430, 350]], withAlpha(C.ink,0.4), 1.8, 0.31);
+    // a barge working the river, well below the crossing
+    {
+      const bx3=-150+Math.sin(t*0.35)*110;
+      poly([[bx3-58,576],[bx3-46,554],[bx3+46,554],[bx3+58,576]], '#7d94a4',
+           withAlpha('#2c4453',0.75), 1.6, 0.4);
+      poly([[bx3-46,554],[bx3-40,548],[bx3+40,548],[bx3+46,554]], '#e8eef4', null, 0, 0.41);
+      for (let k=0;k<3;k++)
+        poly([[bx3-34+k*26,548],[bx3-34+k*26,528],[bx3-16+k*26,528],[bx3-16+k*26,548]],
+             withAlpha(k%2?'#cf6a56':'#2f6f8a',0.9), null, 0, 0.42);
+      for (let k=0;k<3;k++)
+        line([[bx3-74-k*14,582],[bx3-50-k*14,582]], withAlpha('#ffffff',0.32-k*0.08), 2.4, 0.43);
+    }
     // sag exaggeration under density
     // sag curve, dashed by hand (setLineDash crashes this canvas build)
     for (let i=0;i<40;i+=2){
