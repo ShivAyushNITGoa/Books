@@ -14,7 +14,11 @@ export class Renderer {
   constructor(dir, opts={}){
     this.dir = dir;
     this.plan = JSON.parse(readFileSync(path.join(dir,'render/shots.json'),'utf8'));
-    this.canvas = createCanvas(this.plan.width, this.plan.height);
+    // Render scale: every scene draws in the logical 1280x720 world (screen-HUD
+    // code hardcodes D.WIDTH/HEIGHT), so 2K is produced by scaling the whole
+    // transform, not by changing the world.
+    this.scale = Number(opts.scale || this.plan.scale || 1);
+    this.canvas = createCanvas(this.plan.width*this.scale, this.plan.height*this.scale);
     this.ctx = this.canvas.getContext('2d');
     this.logo = null;
     this.captionsOn = opts.captions !== false;
@@ -55,7 +59,7 @@ export class Renderer {
     const {shot, idx} = this.shotAt(t);
     const scene = SCENES[shot.scene];
     const ctx = this.ctx;
-    ctx.setTransform(1,0,0,1,0,0);
+    ctx.setTransform(this.scale,0,0,this.scale,0,0);
     ctx.clearRect(0,0,this.plan.width,this.plan.height);
     ctx.save();
 

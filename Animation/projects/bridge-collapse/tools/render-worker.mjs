@@ -3,9 +3,9 @@ import {spawn} from 'node:child_process';
 import path from 'node:path';
 import {Renderer} from '../engine/render.js';
 
-const {root, from, to, out, ffmpeg, crf} = workerData;
-const r = await new Renderer(root, {captions:true, logo:'end'}).init();
-const fps = r.plan.fps, w = r.plan.width, h = r.plan.height;
+const {root, from, to, out, ffmpeg, crf, scale} = workerData;
+const r = await new Renderer(root, {captions:true, logo:'end', scale:scale||1}).init();
+const fps = r.plan.fps, w = r.canvas.width, h = r.canvas.height;   // actual pixels
 
 const ff = spawn(ffmpeg, [
   '-y','-hide_banner','-loglevel','error',

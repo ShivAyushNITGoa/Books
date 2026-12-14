@@ -15,7 +15,9 @@ const MIME = {
   '.srt':'text/plain; charset=utf-8', '.vtt':'text/vtt; charset=utf-8', '.wav':'audio/wav', '.mp3':'audio/mpeg',
 };
 
-const FILM = 'bridge-collapse-720p.mp4';
+const FILM = process.env.FILM
+  || (existsSync(path.join(DIR,'bridge-collapse-2k.mp4')) ? 'bridge-collapse-2k.mp4'
+                                                          : 'bridge-collapse-720p.mp4');
 
 const PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">

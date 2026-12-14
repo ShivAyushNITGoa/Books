@@ -727,6 +727,15 @@ export const p9World = {
     const R=1150, cy=1520;
     circle(0, cy, R, '#1f3a63', null, 0, 0.1);
     circle(0, cy, R-14, '#22406d', null, 0, 0.105);
+    // atmospheric rim along the horizon — lit from the scene's first frame so
+    // the night shot never reads as a flat field (audit: FLAT @621.0s, sd<20)
+    const rimPts=[];
+    for (let x=-688; x<=688; x+=16){
+      const rr = Math.sqrt(Math.max(0, R*R - x*x));
+      rimPts.push([x, cy - rr - 6]);
+    }
+    line(rimPts, withAlpha('#5f8fc9',0.40), 16, 0.106);
+    line(rimPts, withAlpha('#a8d0f5',0.85), 4, 0.107);
     // a soft landmass band, cut into the lower part of the disc
     const bandPts=[];
     for (let k=0;k<=40;k++){

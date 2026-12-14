@@ -23,6 +23,7 @@ const FF = ffmpegPath();
 const plan = JSON.parse(readFileSync(path.join(ROOT,'render/shots.json'),'utf8'));
 const outDir = path.join(ROOT,'render/segments'); mkdirSync(outDir,{recursive:true});
 const crf = arg('crf','18');
+const scale = parseInt(arg('scale','1'),10);
 
 if (has('segment')){
   const k = parseInt(arg('segment','0'),10), of = parseInt(arg('of','1'),10);
@@ -31,7 +32,7 @@ if (has('segment')){
   const out = path.join(outDir, `seg-${String(k).padStart(2,'0')}.mp4`);
   console.log(`segment ${k}: frames ${a}..${b} -> ${out}`);
   const w = new Worker(new URL('./render-worker.mjs', import.meta.url),
-    {workerData:{root:ROOT, from:a, to:b, out, ffmpeg:FF, crf}});
+    {workerData:{root:ROOT, from:a, to:b, out, ffmpeg:FF, crf, scale}});
   w.on('message', m=>{
     if (m.type==='progress') process.stdout.write(`  ${m.n} frames\n`);
     else if (m.type==='done'){
@@ -50,12 +51,12 @@ if (has('segment')){
     const a=from+i*per, b=Math.min(to,a+per);
     if (a<b) jobs.push([a,b]);
   }
-  console.log(`rendering ${total} frames in ${jobs.length} shards, crf ${crf}`);
+  console.log(`rendering ${total} frames in ${jobs.length} shards, crf ${crf}, scale ${scale}x (${plan.width*scale}x${plan.height*scale})`);
   const t0=Date.now(); let done=0;
   await Promise.all(jobs.map(([a,b],i)=> new Promise((res,rej)=>{
     const out=path.join(outDir,`part-${String(i).padStart(2,'0')}.mp4`);
     const w=new Worker(new URL('./render-worker.mjs', import.meta.url),
-      {workerData:{root:ROOT, from:a, to:b, out, ffmpeg:FF, crf}});
+      {workerData:{root:ROOT, from:a, to:b, out, ffmpeg:FF, crf, scale}});
     w.on('message',m=>{
       if(m.type==='progress'){ done+=m.n; const el=(Date.now()-t0)/1000;
         process.stdout.write(`\r  ${done}/${total} frames ${(done/el).toFixed(1)} fps eta ${Math.round((total-done)/Math.max(.1,done/el))}s  `); }

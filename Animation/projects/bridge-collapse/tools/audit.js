@@ -13,7 +13,22 @@ import path from 'node:path';
 import {Renderer} from '../engine/render.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const STEP = Number(process.argv[2] || 2);
+// CLI: node tools/audit.js [step] [--from F] [--to T] [--step N] [--out name]
+// Ranged runs keep RSS bounded: the canvas pixel copies accumulate over a
+// full-film pass and would hit the ~4GB container cap around frame ~12k.
+const argv = process.argv.slice(2);
+const argOf = (n, d) => { const i = argv.indexOf('--'+n); return i >= 0 ? argv[i+1] : d; };
+const FLAGS_WITH_VALUE = new Set(['from','to','step','out']);
+const bare = [];
+for (let i = 0; i < argv.length; i++){
+  const a = argv[i];
+  if (a.startsWith('--')) { if (FLAGS_WITH_VALUE.has(a.slice(2))) i++; }
+  else bare.push(a);
+}
+const STEP = Number(argOf('step', bare[0] !== undefined ? bare[0] : 2));
+const FROM = Math.max(0, Number(argOf('from', 0)));
+const TO = Number(argOf('to', 0)) || Infinity;
+const OUTNAME = argOf('out', 'audit.json');
 const r = await new Renderer(ROOT, {captions:false}).init();   // no captions: audit the picture
 const plan = r.plan;
 const W = plan.width, H = plan.height;
@@ -78,7 +93,8 @@ const acc = new Map();          // scene -> running stats, no per-frame retentio
 const flagged = [];             // bounded list of interesting frames
 const t0 = Date.now();
 let scanned = 0;
-for (let f = 0; f < plan.totalFrames; f += STEP){
+const endF = Math.min(plan.totalFrames, TO);
+for (let f = FROM; f < endF; f += STEP){
   r.errors = null;
   r.drawFrame(f);
   const m = analyse();
@@ -98,7 +114,7 @@ for (let f = 0; f < plan.totalFrames; f += STEP){
   if (flags.length && flagged.length < 400) flagged.push({f, scene:shot.scene, ...m, flags});
   scanned++;
   if (scanned % 400 === 0)
-    process.stdout.write('\r  ' + scanned + ' frames, ' + Math.round(f/plan.fps) + 's of film   ');
+    process.stdout.write('\r  frames ' + f + '/' + endF + ' (' + Math.round(f/plan.fps) + 's of film)   ');
 }
 console.log('\nscanned ' + scanned + ' frames in ' + ((Date.now()-t0)/1000).toFixed(0) + 's');
 
@@ -120,9 +136,9 @@ for (const s of summary){
     ' ', s.flags);
 }
 
-const out = path.join(ROOT, 'render/audit.json');
+const out = path.join(ROOT, 'render', OUTNAME);
 if (!existsSync(path.dirname(out))) mkdirSync(path.dirname(out), {recursive:true});
-writeFileSync(out, JSON.stringify({step:STEP, summary, flagged}, null, 0));
+writeFileSync(out, JSON.stringify({step:STEP, from:FROM, to:endF, summary, flagged}, null, 0));
 console.log('\nwrote', path.relative(ROOT, out));
 const errs = flagged.filter(x=>x.flags.some(f=>f.startsWith('ERR')));
 if (errs.length) { console.log('ERRORS:', errs.slice(0,5)); process.exitCode = 1; }
