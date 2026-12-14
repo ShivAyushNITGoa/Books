@@ -501,6 +501,26 @@ export const p1PassParcel = {
               [ox+Math.cos(a)*94, oy+Math.sin(a)*56]], withAlpha(C.ink,0.16), 2.2, 0.33);
       }
     }
+    // the circuit the load travels round: a dotted ring with arrows, so the
+    // four hands read as one mechanism rather than four floating fists
+    {
+      const cx0=0, cy0=330;
+      for (let k=0;k<72;k++){
+        const a0=k/72*TAU, a1=(k+0.55)/72*TAU;
+        if (k%2) continue;
+        line([[cx0+Math.cos(a0)*247, cy0+Math.sin(a0)*106],
+              [cx0+Math.cos(a1)*247, cy0+Math.sin(a1)*106]],
+             withAlpha(C.ink,0.16), 2.4, 0.05);
+      }
+      for (let i=0;i<4;i++){
+        const a0=-Math.PI/2 + i*TAU/4 + 0.30;
+        const ax=cx0+Math.cos(a0)*247, ay=cy0+Math.sin(a0)*106;
+        const dir=a0+Math.PI/2;
+        for (const t2 of [-0.16,0.16])
+          line([[ax, ay],[ax+Math.cos(dir+t2)*17, ay+Math.sin(dir+t2)*17]],
+               withAlpha(C.ink,0.30), 3, 0.052);
+      }
+    }
     // four hands in a ring, passing a parcel (the load) clockwise
     const cx=0, cy=330, R=170;
     const u=(t*0.5)%1;
@@ -2978,54 +2998,70 @@ export const p2Teamwork = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.2}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    D.textScreen('FOUR SUPPORTS  ·  ONE LOAD', D.WIDTH/2, 78, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
-    // the deck they are carrying, and the ground they stand on
-    const deckY = 258;
-    for (let i=0;i<3;i++) poly([[-620,deckY+8+i*12],[620,deckY+8+i*12],[620,deckY+18+i*12],[-620,deckY+18+i*12]],
-      withAlpha(C.steelMid,0.10-0.02*i), null, 0, 0.1);
-    line([[-660,deckY+8],[660,deckY+8]], withAlpha(C.ink,0.28), 2.4, 0.11);
-    poly([[-640,616],[640,616],[640,700],[-640,700]], withAlpha('#d9cbb2',0.75), null, 0, 0.1);
-    line([[-640,616],[640,616]], withAlpha(C.ink,0.2), 2.2, 0.105);
-    for (let i=0;i<24;i++){
-      const gx=-600+((i*71)%1200);
-      line([[gx,620],[gx-4,610]], withAlpha('#7f9160',0.55), 2, 0.105);
+    D.textScreen('FOUR SUPPORTS  ·  ONE LOAD', D.WIDTH/2, 76, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
+    const deckY=250, groundY=596, L=-520, R=520;
+    // the ground, in a thin section so the piers are founded
+    poly([[L-90,groundY],[R+90,groundY],[R+90,700],[L-90,700]], withAlpha('#cdbfa5',0.85), null, 0, 0.06);
+    line([[L-90,groundY],[R+90,groundY]], withAlpha(C.ink,0.26), 2.6, 0.065);
+    for (let i=0;i<26;i++){
+      const gx=L-70+((i*61)%1180);
+      line([[gx,groundY-4],[gx-4,groundY-16]], withAlpha('#7f9160',0.45), 2, 0.066);
     }
-    // four girder "players" passing a ton-weight ball
-    const cx=0, cy=422, R=150;
-    const u=(t*0.55)%1;
-    const ang=i=>-Math.PI/2 + i*TAU/4;
-    const pos=i=>[cx+Math.cos(ang(i))*R*1.55, cy+Math.sin(ang(i))*R*0.62];
-    for (let i=0;i<4;i++){
-      const [x,y]=pos(i);
-      // a blob character: girder torso
-      // a ribbed girder torso with bolts, and a shadow on the ground
-      roundRect(x, y, 74, 54, 11, C.steelMid, shade(C.steelDark,-0.05), 2.6, 0.35);
-      for (let k=-1;k<=1;k++)
-        line([[x+k*22, y-22],[x+k*22, y+22]], withAlpha(C.ink,0.14), 2, 0.355);
-      for (const bx of [-30,30]) for (const by of [-18,0,18])
-        circle(x+bx, y+by, 1.9, withAlpha(C.ink,0.3), null, 0, 0.356);
-      // little arms reaching for the load
-      line([[x-Math.sign(x||1)*34, y-6],[x-Math.sign(x||1)*62, y-30]], shade(C.steelDark,-0.1), 9, 0.352);
-      line([[x+Math.sign(x||1)*34, y-6],[x+Math.sign(x||1)*62, y-30]], shade(C.steelDark,-0.1), 9, 0.352);
-      D.groundShadow(x, 618, 52, 10, 0.14, 0.34);
-      circle(x, y-48, 23, '#f2d8bb', C.ink, 2.2, 0.36);
-      circle(x-9,y-60,13, C.navyMid, null,0,0.37); circle(x+10,y-63,12,C.navyMid,null,0,0.37);
-      circle(x+2,y-72,11,C.navyMid,null,0,0.37);
-      circle(x-7,y-47,3.2,C.ink,null,0,0.38); circle(x+8,y-47,3.2,C.ink,null,0,0.38);
-      line([[x-6,y-34],[x+6,y-34]], C.ink, 2.6, 0.38);
-    }
-    const seg=Math.floor(u*4), f=u*4-seg;
-    const A=pos(seg%4),B=pos((seg+1)%4);
-    // arc height is capped so the ball can never climb into the caption band
-    const bx=mix(A[0],B[0],easeInOut(f)), by=mix(A[1],B[1],easeInOut(f))-78-Math.sin(f*Math.PI)*20;
-    box(bx,by,62,44,C.steelDark,
-      {top:shade(C.steelDark,0.22),side:shade(C.steelDark,-0.24),sideW:14,sideH:9,
-       stroke:withAlpha(C.ink,0.45),lw:1.5,depth:0.42});
-    text('1,000 t', bx, by+2, {size:15,color:'#fff',depth:0.43});
-    // the load is what they are passing, so show the pass as a ledger
-    D.textScreen('SHARED LOAD: 4,000 t', D.WIDTH/2, 676,
-                 {size:17, color:C.inkSoft, align:'center'});
-    D.textScreen('SEVERAL THOUSAND TONS', D.WIDTH/2, 116, {size:15, color:withAlpha(C.ink,0.72), align:'center'});
+    // deck + traffic: what the four are actually holding
+    box(0, deckY, 1240, 24, C.concreteMid,
+      {top:shade(C.concreteMid,0.16), side:shade(C.concreteDark,-0.22), sideW:18, sideH:10,
+       stroke:withAlpha(C.ink,0.35), lw:1.4, depth:0.1});
+    line([[-620,deckY-18],[620,deckY-18]], withAlpha(C.ink,0.3), 2.6, 0.105);
+    for (let x=-620;x<=620;x+=40) line([[x,deckY-18],[x,deckY-8]], withAlpha(C.ink,0.22), 1.8, 0.105);
+    vehicle('truck', 90, deckY-34, 0.72, {depth:0.11});
+    vehicle('car', -390, deckY-32, 0.7, {depth:0.11});
+    vehicle('car', 400, deckY-32, 0.7, {depth:0.11});
+    // callout in the empty margin, pointing at the deck rather than the piers
+    label('THE LOAD THEY CARRY', -436, 172, '#fff', 0.2, 12);
+    line([[-436, 186],[-470, deckY-40]], withAlpha(C.ink,0.4), 1.6, 0.115);
+
+    // four supports, each a concrete character, each taking a quarter
+    const xs=[-420,-150,150,420];
+    const press=1+Math.sin(t*1.7)*0.02;
+    xs.forEach((x,i)=>{
+      const topY=deckY+26, botY=groundY-6;
+      // the column
+      box(x, (topY+botY)/2, 62, botY-topY, C.concreteMid,
+        {top:shade(C.concreteMid,0.12), side:shade(C.concreteDark,-0.24), sideW:14, sideH:9,
+         stroke:withAlpha(C.ink,0.32), lw:1.4, depth:0.2});
+      // bearing pad + capital
+      box(x, topY+8, 78, 14, C.concreteDark,
+        {top:shade(C.concreteMid,0.22), side:shade(C.concreteDark,-0.2), sideW:10, sideH:6,
+         stroke:withAlpha(C.ink,0.3), lw:1.2, depth:0.21});
+      // footing
+      box(x, botY+6, 96, 18, C.concreteDark,
+        {top:shade(C.concreteMid,0.1), side:shade(C.concreteDark,-0.26), sideW:12, sideH:7,
+         stroke:withAlpha(C.ink,0.3), lw:1.2, depth:0.19});
+      D.groundShadow(x, groundY+12, 62, 10, 0.14, 0.15);
+      // a face in the middle of the shaft, plus arms braced against the deck
+      const fy=topY+140;
+      circle(x-11, fy-6, 4, C.ink, null, 0, 0.22);
+      circle(x+11, fy-6, 4, C.ink, null, 0, 0.22);
+      // a straining mouth, and a sweat bead on the ends
+      const grit=0.5+0.5*Math.sin(t*3+i);
+      line([[x-13, fy+16],[x-4, fy+10+grit*3],[x+5, fy+16],[x+14, fy+10-grit*3]], C.ink, 2.6, 0.22);
+      for (const sgn of [-1,1]){
+        line([[x+sgn*31, fy+34],[x+sgn*58, fy-26]], withAlpha(C.steelDark,0.9), 9, 0.215);
+        circle(x+sgn*61, fy-32, 7, '#f2d8bb', withAlpha(C.ink,0.35), 1.2, 0.216);
+      }
+      // the share it is taking, as a counter over its head
+      const share=1000;
+      label(`${share} t`, x, fy-96, '#fff', 0.23, 13);
+      // a load arrow running up the shaft
+      for (let k=0;k<3;k++){
+        const ay=botY-40-k*52;
+        arrow(x, ay, 0, -22, withAlpha(C.tension,0.4), 3, 0.205);
+      }
+    });
+    // the sum, stated once
+    D.textScreen('SHARED LOAD: 4,000 t', D.WIDTH/2, 664, {size:18, color:C.inkSoft, align:'center'});
+    line([[D.WIDTH/2-190, 632],[D.WIDTH/2+190, 632]], withAlpha(C.ink,0.2), 1.8, 0.12);
+    D.textScreen('SEVERAL THOUSAND TONS, HANDED ROUND', D.WIDTH/2, 110, {size:14, color:withAlpha(C.ink,0.7), align:'center'});
   }
 };
 

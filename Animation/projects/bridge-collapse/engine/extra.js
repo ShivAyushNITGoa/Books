@@ -1312,15 +1312,20 @@ export const p9Superheroes = {
     box(0, dy, 1120, 26, C.concreteMid,
       {top:'#5f656e', side:C.concreteDark, sideW:26, sideH:14, stroke:withAlpha(C.ink,0.4), lw:1.6, depth:0.1});
     for (const x of [-380,-140,140,380]) box(x, dy+40, 28, 96, C.concreteMid, {depth:0.1});
-    // mask: a domino, with brows and a flat mouth so it does not read as a car
-    const mcx = -274;
-    roundRect(mcx, dy-88, 156, 54, 25, '#22304d', 'rgba(20,26,40,0.7)', 3.2, 0.2);
+    // the deck wears a domino mask: a band that sits ON the deck, so it can
+    // never read as a car floating in the sky
+    const mcx = -274, my = dy-48;
+    roundRect(mcx, my, 196, 66, 30, '#22304d', 'rgba(16,22,36,0.75)', 3.2, 0.2);
+    // a thin cream trim, then two eye holes cut into the band
+    roundRect(mcx, my, 186, 56, 26, null, withAlpha('#f6efe3',0.35), 2, 0.201);
     for (const ex of [-40, 40]){
-      circle(mcx+78+ex, dy-62, 13, '#fff', null, 0, 0.21);
-      circle(mcx+78+ex, dy-62, 5.5, '#101826', null, 0, 0.212);
-      line([[mcx+78+ex-15, dy-76],[mcx+78+ex+13, dy-82]], '#101826', 4, 0.211);
+      circle(mcx+ex, my-4, 15, '#f6efe3', withAlpha('#101826',0.45), 1.6, 0.21);
+      circle(mcx+ex, my-2, 6.2, '#101826', null, 0, 0.212);
+      // short brow tick above each eye, angled in
+      line([[mcx+ex-15, my-25],[mcx+ex+7, my-19]], withAlpha('#f6efe3',0.85), 3.6, 0.211);
     }
-    line([[mcx+50, dy-46],[mcx+106, dy-46]], '#101826', 3.4, 0.213);
+    // a flat, unimpressed mouth
+    line([[mcx-19, my+20],[mcx+19, my+20]], withAlpha('#f6efe3',0.75), 3.6, 0.213);
     // NO CAPE: an empty coat hook on a stand
     const hx=470, hy=430;
     line([[hx, hy],[hx, hy+110]], '#8d949e', 6, 0.2);
@@ -1341,6 +1346,7 @@ export const p9Superheroes = {
     P.restore();
     label('NO CAPE', hx, hy+168, '#fff', 0.24, 14);
     // a city skyline along the horizon, so the sky is not a flat gradient
+    poly([[-660,392],[660,392],[660,416],[-660,416]], withAlpha('#2c3654',0.35), null, 0, -0.45);
     for (let i=0;i<16;i++){
       const bx=-620+i*80, bh=40+((i*53)%70);
       poly([[bx,392],[bx,392-bh],[bx+42,392-bh],[bx+42,392]], withAlpha('#2c3654',0.55), null, 0, -0.4);
