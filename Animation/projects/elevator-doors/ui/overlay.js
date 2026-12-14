@@ -22,7 +22,8 @@ function captions(c, time, cues) {
   const fit = () => { c.font = `${size}px Caption`; return {space: c.measureText(' ').width, widths: words.map(w => c.measureText(w).width)}; };
   let {space, widths} = fit();
   const lineWidth = () => widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
-  while (lineWidth() > 660 && size > 56) { size -= 2; ({space, widths} = fit()); }
+  // always fit the frame: long cues ("Congratulations! You've just") used to hit the old 56 px floor and overflow
+  while (lineWidth() > 660 && size > 40) { size -= 2; ({space, widths} = fit()); }
   let x = 360 - lineWidth() / 2;
   const baseY = 1095;
   c.textAlign = 'left'; c.textBaseline = 'alphabetic';

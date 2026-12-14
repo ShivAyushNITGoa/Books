@@ -83,7 +83,7 @@ export function character(parent,spec={}){
   ball(face,hairM,[0,.175,-.03],[.325,.19,.30]);
   if(H==='bun')ball(face,hairM,[0,.14,-.28],[.13,.13,.13]);
   if(H==='curly')for(const[x,y,z,r]of[[.13,.19,.10,.12],[-.13,.19,.10,.12],[.11,.20,-.13,.12],[-.11,.20,-.13,.12],[.22,.12,-.02,.11],[-.22,.12,-.02,.11]])ball(face,hairM,[x,y,z],[r,r,r]);
-  if(H==='ponytail'){rod(face,hairM,[0,.10,-.28],[0,-.06,-.44],.055);ball(face,hairM,[0,-.09,-.46],[.075,.09,.075]);}}
+  if(H==='ponytail'){ball(face,hairM,[0,.1,-.27],[.06,.06,.05]);rod(face,hairM,[0,.08,-.3],[0,-.1,-.36],.05);ball(face,hairM,[0,-.13,-.36],[.065,.09,.06]);}}
  if(headgear==='pilotcap'){const capM=mat(0x1d2b33);
   mesh(face,new T.CylinderGeometry(.365,.365,.035,18),capM,[0,.175,0],[1,1,1]);
   mesh(face,new T.CylinderGeometry(.21,.255,.17,16),capM,[0,.265,0],[1,1,1]);

@@ -75,11 +75,31 @@ export const HERO = [
   [51.7, 0, -.08, PI], [52.3, 0, -.08, 0], [64, 0, -.08, 0],
   [124.0, 8.8, 2.1, .35], [129.2, 8.8, 2.1, .35],
   [129.36, -9.6, 2.75], [130.4, -8.1, 1.35, PI], [141.0, -8.1, 1.35, PI],
-  [142.0, -6.95, 1.6, -2.3], [150.5, -6.95, 1.6, -2.3], [151.3, -8.0, 1.05, 0], [155.4, -8.0, 1.05, 0],
-  [156.2, -7.78, -.6], [156.6, -7.47, -.55, PI / 2], [161.6, -7.47, -.55, PI / 2],
+  [142.0, -6.75, 1.85, -2.3], [150.5, -6.75, 1.85, -2.3], [151.3, -8.0, 1.05, 0], [155.1, -8.0, 1.05, 0],
+  [155.9, -7.78, -.6], [156.3, -7.47, -.55, PI / 2],   // in first, so the camera can follow without his head filling the lens [161.6, -7.47, -.55, PI / 2],
   [190.3, -2.6, 2.9], [192.1, .2, 2.3, 1.15], [197, .2, 2.3, 1.15],
 ];
 export const HERO_HIDDEN = [[64.2, 124.0], [129.22, 129.34], [161.7, 190.3], [196.95, 999]];
+/** Rolling suitcase: towed a fixed 0.62 m behind the traveler ALONG her own path (stateless search back in
+ *  time), so the telescopic handle keeps one length — the old independent SUITCASE track let it stretch to 1.7 m. */
+const TOW = .62;
+export function suitcaseAt(t) {
+  const p = walkPath(TRAVELER, t);
+  let a = walkPath(TRAVELER, t), tau = t;
+  for (let k = 1; k < 4000; k++) {   // 25 ms steps back along the path until TOW metres away
+    tau = t - k * .025; const q = tau < TRAVELER[0][0] ? null : walkPath(TRAVELER, tau);
+    if (!q) {   // before her first key: extend straight back along the opening heading
+      const y = walkPath(TRAVELER, TRAVELER[0][0]).yaw, d = TOW - Math.hypot(a.x - p.x, a.z - p.z);
+      return {x: a.x - Math.sin(y) * d, z: a.z - Math.cos(y) * d, yaw: y};
+    }
+    if (Math.hypot(q.x - p.x, q.z - p.z) >= TOW) {
+      const y = Math.atan2(p.x - q.x, p.z - q.z);
+      return {x: p.x - Math.sin(y) * TOW, z: p.z - Math.cos(y) * TOW, yaw: y};
+    }
+    a = q;
+  }
+  return {x: a.x, z: a.z, yaw: a.yaw};
+}
 export function heroScript(t) {
   const p = walkPath(HERO, t), s = {dx: p.x, dz: p.z, yaw: p.yaw, walk: p.moving};
   if (HERO_HIDDEN.some(([a, b]) => t >= a && t < b)) return {...s, hidden: true};
@@ -101,8 +121,7 @@ export function heroScript(t) {
   else if (inR(t, 192.1, 197)) { s.pose = 'wave'; s.mouth = Math.sin(t * 5) > 0; }
   return s;
 }
-export const TRAVELER = [[74.1, 5.35, 2.9], [76.24, 5.0, -.08], [78.21, 4.85, -1.0], [78.9, 4.55, -1.55, .3], [94, 4.55, -1.55, .3]];
-export const SUITCASE = [[74.1, 5.5, 3.8], [77.0, 5.12, .62], [78.21, 5.02, -.1], [79.2, 4.9, -.72], [94, 4.9, -.72]];
+export const TRAVELER = [[74.1, 5.35, 2.9], [76.24, 5.0, -.08], [77.9, 4.92, -.55], [78.9, 4.55, -1.55, .3], [94, 4.55, -1.55, .3]];   // slows inside so the towed case crosses the beams on "suitcase? Detected!"
 export const SHOPPER = [[79.0, 6.95, 3.5], [82.85, 5.0, -.02, PI], [85.3, 5.0, -.02, PI], [86.6, 5.15, -1.25, PI], [94, 5.15, -1.25, .2]];
 export const BALL = {t0: 72.5, t1: 74.4, a: [5.45, 2.2], b: [5.05, -1.2]};
 
@@ -238,16 +257,16 @@ export function buildWorld(scene) {
 
       // umbrella in grandpa's raised hand (shaft between C's 0.70 m and 1.35 m beams)
       umbrella.visible = grandpa.standRig.root.visible;
-      if (umbrella.visible) { const h = handWorld(grandpa, 1, .08); umbrella.position.copy(h); umbrella.rotation.set(-.03 + (t > 114.6 ? ramp(114.6, 115.6, t) * .9 : 0), 0, 0);
+      if (umbrella.visible) { const h = handWorld(grandpa, 1, .08); umbrella.position.copy(h); umbrella.rotation.set(-.03 - (t > 114.6 ? ramp(114.6, 115.6, t) * .9 : 0), 0, 0);   // lowers tip-DOWN (tip-up speared the operator's face)
         if (inR(t, B.closeC + 1.3, B.reopenC + .3)) umbrella.rotation.y = Math.sin(t * 30) * .006; }
       // cone in D's doorway (mechanical safety edge demo)
-      const cs = pop(t, B.edges - 1.4, .35) * (1 - ramp(149.6, 150.0, t));
+      const cs = pop(t, B.edges - 1.4, .35) * (1 - ramp(150.3, 150.75, t));   // leaves during the fast transfer, not on the held close-up
       cone.visible = cs > .01; cone.scale.set(cs * (1 - .12 * ramp(B.edges + .1, B.edges + .25, t) * (1 - ramp(B.edges + .7, B.edges + 1.0, t))), cs, cs);
       // toy ball rolls low through B's doorway
       const bu = clamp((t - BALL.t0) / (BALL.t1 - BALL.t0)); toy.visible = inR(t, BALL.t0, 89.5);
       toy.position.set(BALL.a[0] + (BALL.b[0] - BALL.a[0]) * bu, .11, BALL.a[1] + (BALL.b[1] - BALL.a[1]) * bu); toy.rotation.x = -bu * 3.4 / .11;
       // suitcase trails the traveler on a telescopic handle
-      const sp = walkPath(SUITCASE, t); suitcase.visible = suitHandle.visible = traveler.walkRig.root.visible || traveler.standRig.root.visible;
+      const sp = suitcaseAt(t); suitcase.visible = suitHandle.visible = traveler.walkRig.root.visible || traveler.standRig.root.visible;
       if (suitcase.visible) {
         suitcase.position.set(sp.x, 0, sp.z); suitcase.rotation.y = sp.yaw;
         const top = new T.Vector3(sp.x, .66, sp.z), hand = handWorld(traveler, 0, .02), d = hand.clone().sub(top);

@@ -55,7 +55,7 @@ Object.assign(PRESETS, {
     outfit: {jacket: 0x4a4f6a, pants: 0x2a2f3a, shoes: 0x1f1f22}},
   traveler: {height: .9, skin: SKINS[0], hair: {style: 'bun', color: 0xb08c55}, brows: 'arch', iris: IRIS[1], mouth: 'smile', cheeks: true,
     outfit: {jacket: 0x7a4a9a, pants: 0x34404a, shoes: 0x2a2420}},
-  shopper2: {height: .88, skin: SKINS[2], hair: {style: 'ponytail', color: 0x4a3323}, brows: 'arch', iris: IRIS[2], mouth: 'open', cheeks: true,
+  shopper2: {height: .88, skin: SKINS[2], hair: {style: 'bun', color: 0x4a3323}, brows: 'arch', iris: IRIS[2], mouth: 'open', cheeks: true,
     outfit: {jacket: 0xd84a6a, pants: 0x2f4a6a, shoes: 0xe9e4d6}},
   grandpa: {height: .86, skin: SKINS[0], hair: {style: 'crop', color: 0xe8e4dc}, brows: 'flat', iris: IRIS[1], mouth: 'smile', glasses: true, mustache: true, accessory: 'umbrella',
     outfit: {jacket: 0x6b5a3a, pants: 0x4a4a48, shoes: 0x2a2420, vest: false, tie: true}},
