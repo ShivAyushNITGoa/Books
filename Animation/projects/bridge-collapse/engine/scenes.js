@@ -88,7 +88,6 @@ export const titleCard = {
   framings:[{x:0,y:26,zoom:1.0}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    D.textScreen('TRUSS BRIDGE  ·  TRIANGLES IN SERIES', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62), align:'center'});
     const p = shot.p;
     const n = 44, L=-560, R=560, deckY=492;
 
@@ -1042,6 +1041,7 @@ export const p4Triangles = {
   framings:[{x:0,y:0,zoom:1.0},{x:-120,y:-20,zoom:1.15},{x:100,y:20,zoom:1.05},{x:0,y:-50,zoom:1.25}],
   draw(ctx,t,shot){
     sky(); clouds(150,-0.7,t,5,0.6);
+    D.textScreen('TRUSS BRIDGE  ·  TRIANGLES IN SERIES', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62), align:'center'});
     // a river gorge: far ridge, water, near bank. The truss spans the water.
     D.hills(392,54,5.1,C.hillFar,-0.72,80);
     D.hills(424,38,9.3,C.hillMid,-0.55,70);
@@ -1067,25 +1067,23 @@ export const p4Triangles = {
         return isDiag ? C.compression : C.tension;
       }});
     // piers at each end, so the truss is standing on something
-    for (const x of [L-30, R+30]){
+    for (const x of [L-30, R+30])
       S.pier(x, bot, 596, 54, {depth:0.12, color:C.concreteMid});
-      D.groundShadow(x, 600, 60, 12, 0.18, 0.12);
-    }
     // gusset plates at every panel point, and a legend keyed to the member colours
     for (let i=0;i<=10;i++){
       const x=L+(R-L)*i/10;
       circle(x, top, 5.2, C.steelLight, withAlpha(C.ink,0.5), 1.2, 0.13);
       circle(x, bot, 5.2, C.steelLight, withAlpha(C.ink,0.5), 1.2, 0.13);
     }
-    label('TENSION', -360, top-46, '#fff', 0.15,14);
-    label('COMPRESSION', 340, bot+58, '#fff', 0.15,14);
-    // legend
+    // legend keyed to the member colours: chords red, diagonals blue
     {
-      const lx = -430, ly = 168;
-      line([[lx,ly],[lx+44,ly]], C.tension, 4.5, 0.15);
-      D.text('CHORD IN TENSION', lx+54, ly, {size:12, color:withAlpha(C.ink,0.75), depth:0.15, align:'left'});
-      line([[lx,ly+26],[lx+44,ly+26]], C.compression, 4.5, 0.15);
-      D.text('DIAGONAL IN COMPRESSION', lx+54, ly+26, {size:12, color:withAlpha(C.ink,0.75), depth:0.15, align:'left'});
+      const lx = -470, ly = 176;
+      box(lx+90, ly+14, 330, 66, withAlpha('#ffffff',0.55),
+        {stroke:withAlpha(C.ink,0.22), lw:1.4, depth:0.14});
+      line([[lx,ly],[lx+44,ly]], C.tension, 5, 0.15);
+      D.text('CHORD  ·  TENSION', lx+54, ly, {size:12.5, color:withAlpha(C.ink,0.8), depth:0.15, align:'left'});
+      line([[lx,ly+26],[lx+44,ly+26]], C.compression, 5, 0.15);
+      D.text('DIAGONAL  ·  COMPRESSION', lx+54, ly+26, {size:12.5, color:withAlpha(C.ink,0.8), depth:0.15, align:'left'});
     }
   }
 };

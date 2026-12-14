@@ -200,13 +200,13 @@ export const openSecretMuscles = {
   framings:[{x:0,y:20,zoom:1.1},{x:0,y:30,zoom:1.26}],
   draw(ctx,t,shot){
     plate('#3d7bbf');
-    const top=250, bot=580, x=-150;
+    const top=250, bot=506, x=-150;
     // pier as an x-ray
     S.pier(x, top, bot, 150, {depth:0.1, flare:0.06, color:withAlpha(C.concreteMid,0.30)});
     // muscles inside, flexing out of sync
     const P=D.ctx();
-    for (let i=0;i<5;i++){
-      const yy = top+70+i*80;
+    for (let i=0;i<4;i++){
+      const yy = top+64+i*76;
       const pump = 1 + Math.sin(t*4.4+i*0.9)*0.16;
       const [px,py] = D.p(x, yy, 0.2);
       P.save(); P.translate(px,py); P.rotate(Math.sin(t*1.6+i)*0.10);
@@ -224,19 +224,41 @@ export const openSecretMuscles = {
     }
     // scan line sweeping the pier
     const sy = top + ((t*110)%(bot-top));
-    line([[-86,sy],[86,sy]], withAlpha('#7fe3ff',0.75), 3, 0.25, [10,8]);
-    line([[-86,sy],[86,sy]], withAlpha('#7fe3ff',0.22), 9, 0.25);
+    for (let k=0;k<9;k++)
+      line([[-86+k*20,sy],[-86+k*20+11,sy]], withAlpha('#7fe3ff',0.8), 3, 0.25);
+    line([[-86,sy],[86,sy]], withAlpha('#7fe3ff',0.20), 9, 0.25);
+    // the deck the pier holds up, with traffic, so this is a pier and not a jar
+    deck(-560, 560, top-24, {depth:0.09, thick:14});
+    for (let i=0;i<4;i++)
+      vehicle(i%2?'truck':'car', -400+i*250+((t*80)%120), top-42, 0.8, {depth:0.095, squash:0.2, t});
+    box(x, top-42, 210, 26, C.concreteDark,
+      {top:shade(C.concreteMid,0.1), side:shade(C.concreteDark,-0.24), sideW:14, sideH:8,
+       stroke:withAlpha(C.ink,0.4), lw:1.4, depth:0.09});
     // x-ray frame + label
-    label('X-RAY', x, bot+40, '#fff', 0.22, 14);
-    // magnifier
+    label('X-RAY', x-190, bot+26, '#fff', 0.22, 14);
+    // magnifier with magnified fibre inside the lens
+    {
+      const P4=D.ctx(); const [lx0,ly0]=D.p(230,470,0.3); const RR=D.sc(86,0.3);
+      P4.save(); P4.beginPath(); P4.arc(lx0,ly0,RR,0,TAU); P4.clip();
+      P4.fillStyle='rgba(255,255,255,0.62)'; P4.fillRect(lx0-RR,ly0-RR,RR*2,RR*2);
+      for (let i=-1;i<=1;i++){
+        const g3=P4.createLinearGradient(lx0-RR,0,lx0+RR,0);
+        g3.addColorStop(0,'#a83c36'); g3.addColorStop(0.45,'#e0685f'); g3.addColorStop(1,'#a83c36');
+        P4.fillStyle=g3;
+        P4.beginPath(); P4.ellipse(lx0, ly0+i*50, RR*0.88, 20, 0, 0, TAU); P4.fill();
+        P4.strokeStyle='rgba(60,24,22,0.6)'; P4.lineWidth=2; P4.stroke();
+      }
+      P4.restore();
+    }
     circle(230, 470, 86, withAlpha('#ffffff',0.05), C.ink, 6, 0.3);
     line([[292,530],[352,590]], C.ink, 11, 0.3);
+    D.leader([230-70, 470-40], [x+60, 330], withAlpha(C.ink,0.5), 0.3);
     const a = clamp((shot.p-0.24)/0.26);
     if (a>0){
       ctx.save(); ctx.globalAlpha = easeOut(a);
-      D.textScreen('SECRET MUSCLES?', D.WIDTH/2, 116, {size:42, color:C.ink, font:'CaptionHeavy'});
-      ctx.fillStyle = C.tension; ctx.font='28px "CaptionHeavy"'; ctx.textAlign='center';
-      ctx.fillText('...also no', D.WIDTH/2, 162);
+      D.textScreen('SECRET MUSCLES?', D.WIDTH/2, 664, {size:37, color:C.ink, font:'CaptionHeavy'});
+      ctx.fillStyle = C.tension; ctx.font='25px "CaptionHeavy"'; ctx.textAlign='center';
+      ctx.fillText('...also no', D.WIDTH/2, 696);
       ctx.restore();
     }
   }
@@ -1143,11 +1165,11 @@ export const p9Recipe = {
     plate('#e0a24a');
     // index card
     const bx = 0, by = 330;
-    box(bx+14, by+16, 560, 430, withAlpha('#3f3a33',0.16), {depth:-0.2});
-    box(bx, by, 560, 430, '#fdf9ee',
+    box(bx+14, by+16, 560, 470, withAlpha('#3f3a33',0.16), {depth:-0.2});
+    box(bx, by, 560, 470, '#fdf9ee',
       {top:'#fffdf7', side:'#e6dcc4', sideW:18, sideH:11, stroke:withAlpha(C.ink,0.28), lw:1.5, depth:0.1});
     // ruled lines
-    for (let i=0;i<7;i++) line([[bx-250, by-150+i*52],[bx+250, by-150+i*52]], withAlpha('#9bb6cf',0.55), 1.6, 0.12);
+    for (let i=0;i<6;i++) line([[bx-250, by-154+i*58],[bx+250, by-154+i*58]], withAlpha('#9bb6cf',0.55), 1.6, 0.12);
     D.text('HOW TO STOP A BRIDGE COLLAPSING', bx, by-186, {size:22, color:C.ink, depth:0.14});
     line([[bx-250, by-166],[bx+250, by-166]], withAlpha(C.tension,0.6), 2.6, 0.13);
 
@@ -1160,7 +1182,7 @@ export const p9Recipe = {
       ['INSPECTIONS', 'catch the small stuff'],
     ];
     rows.forEach((r, i)=>{
-      const y = by-116+i*52;
+      const y = by-124+i*58;
       const u = clamp((shot.p - 0.06 - i*0.11)/0.10);
       if (u<=0) return;
       const a = easeOut(u);
@@ -1182,14 +1204,14 @@ export const p9Recipe = {
     if (su>0){
       const P = D.ctx();
       P.save();
-      P.translate(...D.p(bx+120, by+150, 0.3));
-      P.rotate(-0.14);
+      P.translate(...D.p(bx+104, by+208, 0.3));
+      P.rotate(-0.10);
       P.globalAlpha = su;
       P.scale(1+ (1-su)*1.6, 1+(1-su)*1.6);
-      P.strokeStyle = withAlpha(C.tension, 0.9); P.lineWidth = 5;
-      P.beginPath(); P.roundRect(-128,-46,256,92,8); P.stroke();
+      P.strokeStyle = withAlpha(C.tension, 0.9); P.lineWidth = 4;
+      P.beginPath(); P.roundRect(-92,-23,184,46,6); P.stroke();
       P.fillStyle = withAlpha(C.tension, 0.9);
-      P.font='bold 40px FilmBold'; P.textAlign='center'; P.textBaseline='middle';
+      P.font='bold 25px FilmBold'; P.textAlign='center'; P.textBaseline='middle';
       P.fillText('NOT MAGIC', 0, 0);
       P.restore();
     }
