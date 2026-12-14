@@ -408,6 +408,25 @@ export const p1PassParcel = {
            withAlpha('#ffffff', 0.05+0.03*i), null, 0, -0.3);
     }
     D.groundShadow(0, 540, 380, 44, 0.10, 0.1);
+    D.textScreen('EVERY VEHICLE IS A PARCEL', D.WIDTH/2, 72, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
+    // a table under the ring, with a cloth edge and a scattering of packing tape
+    poly([[-620,560],[620,560],[620,600],[-620,600]], withAlpha('#d8cbb4',0.8), null, 0, 0.09);
+    line([[-620,560],[620,560]], withAlpha(C.ink,0.22), 2.4, 0.095);
+    for (let i=0;i<16;i++){
+      const x=-560+((i*83)%1120);
+      line([[x,566],[x+18+((i*3)%10),562]], withAlpha('#a89477',0.5), 2, 0.09);
+    }
+    // a motion tick beside each hand, so the ring reads as one mechanism
+    for (let i=0;i<4;i++){
+      const a=-Math.PI/2 + i*TAU/4;
+      const hx=Math.cos(a)*170*1.45, hy=330+Math.sin(a)*170*0.62;
+      const tx=-Math.sin(a), ty=Math.cos(a);
+      for (const k of [-14,0,14]){
+        const ox=hx+tx*k, oy=hy+ty*k*0.62;
+        line([[ox+Math.cos(a)*66, oy+Math.sin(a)*40],
+              [ox+Math.cos(a)*94, oy+Math.sin(a)*56]], withAlpha(C.ink,0.16), 2.2, 0.33);
+      }
+    }
     // four hands in a ring, passing a parcel (the load) clockwise
     const cx=0, cy=330, R=170;
     const u=(t*0.5)%1;
@@ -428,7 +447,7 @@ export const p1PassParcel = {
         stroke:shade(C.amberDeep,-0.4),lw:1.6,depth:0.45});
     line([[px-29,py-10],[px+29,py-10]], shade(C.amberDeep,-0.35), 2, 0.45);
     line([[px,py-22],[px,py+22]], shade(C.amberDeep,-0.35), 2, 0.45);
-    label('YOUR CAR', px, py-52, '#fff', 0.46, 12);
+    label('YOUR CAR', px, py-58, '#fff', 0.46, 12);
     // stack of identical parcels waiting their turn, and one already dropped
     for (let i=0;i<3;i++)
       box(-420, 500-i*26, 54, 22, C.amberDeep,
@@ -444,7 +463,7 @@ export const p1PassParcel = {
     const near = clamp(1-Math.abs(f-0.5)*2.4);
     if (near>0.25){
       ctx.save(); ctx.globalAlpha=(near-0.25)/0.75;
-      D.textScreen('DO NOT DROP', D.WIDTH/2, 92, {size:30, color:C.tension, align:'center'});
+      D.textScreen('DO NOT DROP', D.WIDTH/2, 654, {size:30, color:C.tension, align:'center'});
       ctx.restore();
     }
   }
@@ -1002,6 +1021,16 @@ export const p4Geom = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:0,zoom:1.2}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
+    D.textScreen('SQUARE vs TRIANGLE', D.WIDTH/2, 78, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
+    // a workbench surface with a hatched edge, and a ground shadow under each frame
+    poly([[-640,470],[640,470],[640,600],[-640,600]], withAlpha('#d9c9ae',0.55), null, 0, 0.09);
+    line([[-640,470],[640,470]], withAlpha(C.ink,0.28), 2.6, 0.1);
+    for (let x=-640;x<640;x+=26)
+      line([[x,470],[x-12,484]], withAlpha(C.ink,0.10), 1.6, 0.1);
+    for (const gx of [-280,300]) D.groundShadow(gx, 448, 132, 16, 0.16, 0.1);
+    // dimension ticks between the two, so they are being compared
+    line([[0,250],[0,430]], withAlpha(C.ink,0.2), 1.6, 0.1);
+    D.text('vs', 0, 236, {size:15, color:withAlpha(C.ink,0.5), depth:0.1});
     const squash = Math.sin(t*1.6)*0.5+0.5;
     // left: square frame shearing
     const cx1=-280;
@@ -1011,13 +1040,13 @@ export const p4Geom = {
                    [cx1+120+110*shear,Y0+110],[cx1-120+110*shear,Y0+110]];
     poly(sheared, withAlpha(C.steelLight,0.35), C.steelDark, 4, 0.2);
     for(let i=0;i<4;i++) circle(...sheared[i], 7, '#fff', C.steelDark, 2.5, 0.2);
-    label('SQUARE FRAME - CHANGES SHAPE', cx1, Y0+180, '#fff', 0.2, 12);
+    label('SQUARE FRAME · 4 PINS · CHANGES SHAPE', cx1, Y0+178, '#fff', 0.2, 11.5);
     // right: triangle frame, rigid
     const cx2=300;
     const tri=[[cx2-130,Y0+110],[cx2+130,Y0+110],[cx2,Y0-120]];
     poly(tri, withAlpha(C.amberLight,0.45), C.amberDeep, 4.5, 0.2);
     for(let i=0;i<3;i++) circle(...tri[i], 7, '#fff', C.amberDeep, 2.5, 0.2);
-    label('TRIANGLE - HOLDS SHAPE', cx2, Y0+180, '#fff', 0.2, 12);
+    label('TRIANGLE · 3 PINS · HOLDS SHAPE', cx2, Y0+178, '#fff', 0.2, 11.5);
     // load on each
     arrow(cx1, Y0-180, 0, 50, C.inkSoft, 4, 0.25);
     arrow(cx2, Y0-180, 0, 44, C.inkSoft, 4, 0.25);
@@ -1222,8 +1251,15 @@ export const p5Suspension = {
   framings:[{x:0,y:-10,zoom:0.9},{x:-80,y:-40,zoom:1.05},{x:60,y:20,zoom:1.1}],
   draw(ctx,t,shot){
     sky(); clouds(110,-0.7,t,5,0.7);
-    D.hills(420,70,1.7,C.hillFar,-0.7,80);
-    water(460,t,{depth:0.25,calm:0.8, h:900});
+    D.hills(392,64,1.7,C.hillFar,-0.72,90);
+    D.hills(420,46,6.4,C.hillMid,-0.55,80);
+    // far shore with a town, so the span has somewhere to go
+    poly([[-900,436],[-900,404],[-620,404],[-300,412],[-300,436]], '#c2b39c', null, 0, -0.4);
+    for (let i=0;i<9;i++){
+      const x=-840+i*58, h=16+((i*53)%26), w=18+((i*29)%14);
+      poly([[x-w/2,404],[x-w/2,404-h],[x+w/2,404-h],[x+w/2,404]], withAlpha(C.ink,0.16), null, 0, -0.42);
+    }
+    water(500,t,{depth:0.25,calm:0.8, h:900});
     const dy=400, L=-560,R=560;
     const tw=250; // tower x
     // towers
@@ -1235,26 +1271,57 @@ export const p5Suspension = {
       }
       line([[s*tw-36,dy-292],[s*tw+36,dy-292]], C.concreteMid, 13, 0.1);
       line([[s*tw-36,dy-150],[s*tw+36,dy-150]], C.concreteMid, 9, 0.1);
+      // cross-bracing between the legs, above and below the deck
+      for (const [y0,y1] of [[dy-290,dy-150],[dy-150,dy-16]])
+        line([[s*tw-26,y0],[s*tw+26,y1]], withAlpha(C.steelDark,0.75), 2.4, 0.105);
+      // pier and caisson under the tower
+      pier(s*tw, dy+12, 534, 44, {depth:0.09, color:C.concreteDark});
+      box(s*tw, 526, 128, 34, C.concreteDark,
+        {top:shade(C.concreteMid,0.1), side:shade(C.concreteDark,-0.24), sideW:11, sideH:7,
+         stroke:withAlpha(C.ink,0.4), lw:1.2, depth:0.095});
+      for (let k=0;k<4;k++)
+        line([[s*tw-40,536+k*9],[s*tw+40,536+k*9]], withAlpha('#ffffff',0.18-k*0.03), 1.8, 0.1);
     }
     // main cables
+    // cable hangs from the saddles and sags to its lowest point at midspan,
+    // then runs down in a straight side span to the anchorage.
     const cableY = dy-290;
-    const main=[];
-    for(let i=0;i<=60;i++){
-      const u=i/60, x=L+(R-L)*u;
+    const sag = 212;
+    const anchorY = dy+34;
+    const slope = (anchorY - cableY) / (R/tw - 1);
+    const cableAt = (x)=>{
       const xn = Math.abs(x)/tw;
-      const y = xn<1 ? cableY + Math.sin((xn)*Math.PI/2)*0 + (1-Math.cos(xn*Math.PI*0.5))*176
-                     : cableY + 176 + (xn-1)*0;
-      main.push([x, Math.min(dy+10, y)]);
+      const y = xn<1 ? cableY + sag*(1 - xn*xn) : cableY + (xn-1)*slope;
+      return Math.min(anchorY, y);
+    };
+    const main=[];
+    for(let i=0;i<=80;i++){
+      const x=L+(R-L)*(i/80);
+      main.push([x, cableAt(x)]);
     }
-    line(main, C.steelDark, 4.2, 0.1);
-    // suspenders
-    const sw=Math.sin(t*1.4)*2;
-    for(let i=1;i<34;i++){
-      const u=i/34, x=L+(R-L)*u, xn=Math.abs(x)/tw;
-      const y = xn<1 ? cableY + (1-Math.cos(Math.min(xn,1)*Math.PI*0.5))*176 : cableY+176;
-      if (y<dy-6) line([[x,y],[x+sw*(1-Math.abs(u-0.5)*2),dy-6]], withAlpha(C.steelDark,0.6), 1.3, 0.1);
+    line(main, C.steelDark, 4.4, 0.1);
+    line(main, withAlpha('#8fa3b8',0.55), 1.6, 0.102);
+    // hangers, vertical, only in the main span
+    const sw=Math.sin(t*1.4)*1.6;
+    for(let i=1;i<26;i++){
+      const u=i/26, x=-tw+2*tw*u;
+      const y = cableAt(x);
+      if (y<dy-10) line([[x+sw*(1-Math.abs(u-0.5)*2),y],[x+sw*(1-Math.abs(u-0.5)*2),dy-8]],
+                        withAlpha(C.steelDark,0.62), 1.3, 0.1);
     }
     deck(L,R,dy,{depth:0.1, thick:16});
+    // stiffening truss edge, kerb and lamps along the deck
+    line([[L,dy-17],[R,dy-17]], C.concreteLight||C.concrete, 2.6, 0.11);
+    for (let x=L;x<=R;x+=52) line([[x,dy-17],[x,dy-5]], withAlpha(C.ink,0.26), 1.6, 0.11);
+    for (let x=L+120;x<=R-120;x+=210){
+      line([[x,dy-17],[x,dy-52]], C.steelDark, 2.8, 0.11);
+      line([[x,dy-52],[x+11,dy-52]], C.steelDark, 2.4, 0.11);
+      circle(x+13, dy-50, 3.2, withAlpha(C.amberLight,0.95), null, 0, 0.115);
+    }
+    for (let i=1;i<34;i++){
+      const u=i/34, x=L+(R-L)*u;
+      line([[x,dy-16],[x,dy-9]], withAlpha(C.ink,0.3), 2.2, 0.11);
+    }
     // anchorage blocks
     for (const s of [-1,1]) box(s*(R-30), dy+40, 90, 90, C.concreteDark,
       {top:shade(C.concreteDark,0.12),side:shade(C.concreteDark,-0.25),sideW:12,sideH:7,
@@ -1267,9 +1334,51 @@ export const p5Suspension = {
       const x=180;
       line([[x,dy-16],[x,dy-150]], C.amber, 4, 0.12);
       circle(x,dy-150,7,C.amber,null,0,0.12);
+      // numbered load path: deck -> hanger -> cable -> tower -> anchor
+      const steps=[[x,dy-22,'1'], [x,dy-150,'2'],
+                   [-tw,dy-292,'3'], [R-30,dy+40,'4']];
+      for (const [px,py,n] of steps){
+        circle(px,py,15,'rgba(255,255,255,0.92)', C.amberDeep, 2.2, 0.13);
+        const [sx,sy]=D.p(px,py,0.135);
+        ctx.save(); ctx.fillStyle='rgba(20,26,34,0.95)'; ctx.font='bold 15px "FilmBold"';
+        ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n, sx, sy+1); ctx.restore();
+      }
       label('TENSION IN CABLES', 0, dy-330, '#fff', 0.12, 14);
-      label('COMPRESSION IN TOWERS', tw+90, dy-250, '#fff', 0.12, 13);
+      label('COMPRESSION IN TOWERS', tw+152, dy-206, '#fff', 0.12, 13);
+      label('ANCHORED IN ROCK', R-30, dy+126, '#fff', 0.11, 12);
       ctx.restore();
+    }
+    // a container ship in the lane below: the reason the deck is up there
+    {
+      const sx = -500 + ((t*24+300)%1000);
+      const sy = 494;
+      poly([[sx-88,sy],[sx-80,sy-24],[sx+66,sy-24],[sx+74,sy]], withAlpha('#2f4356',0.96), null, 0, 0.07);
+      poly([[sx-80,sy-24],[sx-70,sy-31],[sx+56,sy-31],[sx+66,sy-24]], withAlpha('#e8eef4',0.92), null, 0, 0.072);
+      for (let k=0;k<6;k++)
+        poly([[sx-64+k*21,sy-31],[sx-64+k*21,sy-45],[sx-50+k*21,sy-45],[sx-50+k*21,sy-31]],
+             withAlpha(k%2?'#c8552f':'#2f6f8a',0.94), null, 0, 0.074);
+      poly([[sx+58,sy-31],[sx+58,sy-58],[sx+92,sy-58],[sx+92,sy-31]], withAlpha('#dfe8f0',0.96), null, 0, 0.076);
+      poly([[sx+58,sy-58],[sx+58,sy-70],[sx+74,sy-70],[sx+74,sy-58]], withAlpha('#c9d6e0',0.96), null, 0, 0.077);
+      for (let r=0;r<2;r++) for (let k=0;k<4;k++)
+        poly([[sx+62+k*8,sy-52+r*10],[sx+62+k*8,sy-46+r*10],[sx+67+k*8,sy-46+r*10],[sx+67+k*8,sy-52+r*10]],
+             withAlpha('#3d566b',0.8), null, 0, 0.078);
+      line([[sx+84,sy-70],[sx+84,sy-84]], withAlpha(C.ink,0.45), 2.2, 0.078);
+      for (let k=0;k<3;k++)
+        line([[sx-112-k*15,sy+3],[sx-86-k*15,sy+3]], withAlpha('#ffffff',0.35-k*0.08), 2, 0.055);
+    }
+    // gulls circling the tower heads
+    for (let i=0;i<5;i++){
+      const bx = -180+((i*113+t*17)%520), by = 150+((i*47)%70)+Math.sin(t*1.7+i)*5;
+      const w = 7+((i*3)%4);
+      line([[bx-w,by],[bx,by-4],[bx+w,by]], withAlpha('#2b3a48',0.42), 1.8, 0.05);
+    }
+    // two yachts, so the water is a place and the span is big
+    for (const [bx,ph] of [[-330,0],[-120,1.9]]){
+      const bx2 = bx + Math.sin(t*0.5+ph)*8;
+      const wy = 512 + Math.sin(t*1.2+ph)*2;
+      poly([[bx2-24,wy],[bx2+24,wy],[bx2+16,wy+9],[bx2-18,wy+9]], withAlpha('#f2f6fa',0.9), null, 0, 0.055);
+      line([[bx2,wy-2],[bx2,wy-44]], withAlpha('#dfe8f0',0.85), 2, 0.056);
+      poly([[bx2+1,wy-6],[bx2+1,wy-42],[bx2+20,wy-8]], withAlpha('#ffffff',0.85), null, 0, 0.057);
     }
     for(let i=0;i<2;i++){
       const x=L+((t*130+i*460)%1100);
@@ -1283,16 +1392,34 @@ export const p5CableStayed = {
   framings:[{x:0,y:0,zoom:0.95},{x:-60,y:-30,zoom:1.15},{x:70,y:10,zoom:1.05}],
   draw(ctx,t,shot){
     sky('warm'); clouds(120,-0.7,t,4,0.55);
+    D.hills(386,58,9.2,C.hillFar,-0.72,90);
+    D.hills(416,42,4.1,C.hillMid,-0.55,80);
     water(470,t,{depth:0.3,calm:0.8, h:900});
-    D.hills(430,50,9.2,C.hillMid,-0.5,80);
     const dy=380,L=-560,R=560, tw=0;
-    // single pylon
-    box(tw, dy-180, 34, 400, C.concreteMid,
+    // single pylon, on a pier in the water, with a highlight down one edge
+    pier(tw, dy+20, 470, 40, {depth:0.09, color:C.concreteDark});
+    box(tw, dy-146, 34, 332, C.concreteMid,
       {top:shade(C.concreteMid,0.16),side:shade(C.concreteMid,-0.22),sideW:14,sideH:8,
        stroke:withAlpha(C.ink,0.38),lw:1.3,depth:0.1});
+    line([[-12,dy-20],[-12,dy-304]], withAlpha('#ffffff',0.16), 3, 0.105);
+    for (let k=0;k<14;k++)
+      line([[-14,dy-40-k*24],[-6,dy-40-k*24]], withAlpha(C.ink,0.07), 1.4, 0.104);
+    box(tw, 470, 96, 26, C.concreteDark,
+      {top:shade(C.concreteMid,0.08), side:shade(C.concreteDark,-0.24), sideW:10, sideH:6,
+       stroke:withAlpha(C.ink,0.4), lw:1.2, depth:0.095});
     deck(L,R,dy,{depth:0.1, thick:16});
+    // deck detail: kerbs, lamps, and the anchor boxes the stays land in
+    line([[L,dy-17],[R,dy-17]], C.concreteLight||C.concrete, 2.6, 0.11);
+    for (let x=L;x<=R;x+=52) line([[x,dy-17],[x,dy-5]], withAlpha(C.ink,0.26), 1.6, 0.11);
+    for (let x=L+110;x<=R-110;x+=200){
+      line([[x,dy-17],[x,dy-52]], C.steelDark, 2.8, 0.11);
+      line([[x,dy-52],[x+11,dy-52]], C.steelDark, 2.4, 0.11);
+      circle(x+13, dy-50, 3.2, withAlpha(C.amberLight,0.95), null, 0, 0.115);
+    }
+    girder(L+20,R-20,dy+22,{depth:0.1,d:12});
+    for (let x=L+50;x<=R-50;x+=48) line([[x,dy+18],[x,dy+30]], withAlpha(C.ink,0.16), 1.3, 0.105);
     // fan of cables
-    const topY=dy-370;
+    const topY=dy-304;
     const N=9;
     for (const s of [-1,1]){
       for (let i=1;i<=N;i++){
@@ -1304,16 +1431,26 @@ export const p5CableStayed = {
     }
     // musical-instrument nod: strings vibrate when a truck passes
     const vib = Math.sin(t*9)*Math.min(1, Math.max(0, Math.sin(t*0.8)))*1.6;
-    for (let i=1;i<=N;i++){
-      const x=60+i*(470/N);
-      line([[22,topY+i*10],[x,dy-14]], withAlpha(C.amberLight,0.5+vib*0.2), 1.2, 0.14);
+    if (vib>0) for (const s of [-1,1]) for (let i=1;i<=N;i++){
+      const x=s*(60+i*(470/N));
+      const x0=s*22, y0=topY+ i*10;
+      line([[x0,y0],[x,dy-14]], withAlpha(C.amberLight,0.16+vib*0.10), 1.4, 0.145);
+    }
+    for (const bx of [-330,-180]){
+      const bx2 = bx + Math.sin(t*0.6+ bx)*7, wy = 486 + Math.sin(t*1.3+bx)*2;
+      poly([[bx2-22,wy],[bx2+22,wy],[bx2+14,wy+8],[bx2-16,wy+8]], withAlpha('#f2f6fa',0.88), null, 0, 0.055);
+      line([[bx2,wy-2],[bx2,wy-40]], withAlpha('#dfe8f0',0.85), 2, 0.056);
+      poly([[bx2+1,wy-6],[bx2+1,wy-38],[bx2+18,wy-8]], withAlpha('#ffffff',0.85), null, 0, 0.057);
     }
     for(let i=0;i<2;i++){
       const x=L+((t*140+i*420)%1120);
       vehicle(i?'truck':'car', x, dy-14, 0.9,{depth:0.1,squash:0.25,t});
     }
-    label('PYLON', tw, dy-400, '#fff', 0.12, 13);
-    label('CABLES IN TENSION', 300, dy-260, '#fff', 0.12, 13);
+    // load runs down the stays, into the pylon, into the pier
+    circle(tw, dy-304, 11, 'rgba(255,255,255,0.92)', C.amberDeep, 2, 0.13);
+    label('PYLON', tw+92, dy-300, '#fff', 0.12, 13);
+    label('STAYS TAKE THE LOAD', 236, dy-214, '#fff', 0.12, 13);
+    label('PIER TAKES THE TOTAL', tw, 508, '#fff', 0.11, 12);
   }
 };
 
@@ -1782,6 +1919,21 @@ export const p8Fatigue = {
        stroke:withAlpha(C.ink,0.4),lw:1.4,depth:0.1});
     // weld toe detail the crack starts from
     line([[-190,dy-50],[-190,dy+50]], withAlpha(C.ink,0.22), 2.2, 0.12);
+    // stiffeners, rust streaks and rivets, so the girder reads as steel plate
+    for (let x=-420;x<=420;x+=120)
+      line([[x,dy-46],[x,dy+46]], withAlpha(C.ink,0.14), 2.4, 0.115);
+    for (const [rx,rh] of [[-330,26],[120,34],[330,22]])
+      poly([[rx-7,dy-48],[rx+7,dy-48],[rx+5,dy-48+rh],[rx-5,dy-48+rh]],
+           withAlpha('#a4642a',0.22), null, 0, 0.118);
+    for (let x=-460;x<=460;x+=40){
+      circle(x, dy-44, 1.8, withAlpha(C.ink,0.25), null, 0, 0.12);
+      circle(x, dy+44, 1.8, withAlpha(C.ink,0.25), null, 0, 0.12);
+    }
+    // a bearing pad at each end
+    for (const x of [L+40,R-40])
+      box(x, dy+70, 56, 22, C.steelDark,
+        {top:shade(C.steelMid,0.1), side:shade(C.steelDark,-0.2), sideW:8, sideH:5,
+         stroke:withAlpha(C.ink,0.35), lw:1.1, depth:0.12});
     const grow = clamp(shot.p*1.05);
     const crack=[[-190,dy-50]];
     let cx=-190, cy=dy-50;
@@ -1798,7 +1950,23 @@ export const p8Fatigue = {
     // magnifier
     circle(tip[0]+8,tip[1]-6, 74, withAlpha('#ffffff',0.06), C.ink, 4.5, 0.3);
     line([[tip[0]+58,tip[1]+48],[tip[0]+112,tip[1]+102]], C.ink, 7, 0.3);
-    label('FATIGUE CRACK', tip[0]+30, tip[1]-104, '#fff', 0.32, 13);
+    label('FATIGUE CRACK', tip[0]+150, dy+186, '#fff', 0.2, 13);
+    // the bearing carries the girder, and the pier carries the bearing
+    for (const x of [L+40,R-40]){
+      box(x, dy+180, 74, 200, C.concreteMid,
+        {top:shade(C.concreteLight||C.concreteMid,0.1), side:shade(C.concreteMid,-0.26), sideW:16, sideH:9,
+         stroke:withAlpha(C.ink,0.32), lw:1.2, depth:0.12});
+      for (let k=0;k<4;k++)
+        line([[x-31,dy+120+k*22],[x+31,dy+120+k*22]], withAlpha(C.ink,0.08), 1.6, 0.121);
+    }
+    // a dimension line for the crack, so the growth is measurable
+    if (crack.length>3){
+      line([[-250,dy+132],[tip[0],dy+132]], withAlpha(C.tension,0.55), 1.8, 0.2);
+      line([[-250,dy+124],[-250,dy+140]], withAlpha(C.tension,0.55), 1.8, 0.2);
+      line([[tip[0],dy+124],[tip[0],dy+140]], withAlpha(C.tension,0.55), 1.8, 0.2);
+      D.text(Math.round(18+42*grow)+' mm', (tip[0]-250)/2, dy+112,
+             {size:13, color:withAlpha(C.tension,0.85), depth:0.2});
+    }
     // cycle counter on its own plate, in screen space so the camera never moves it
     const cycles=Math.floor(t*23);
     const str = cycles.toLocaleString('en-GB');
@@ -2462,15 +2630,36 @@ export const p2Teamwork = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.2}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
+    D.textScreen('FOUR SUPPORTS  ·  ONE LOAD', D.WIDTH/2, 78, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
+    // the deck they are carrying, and the ground they stand on
+    const deckY = 258;
+    for (let i=0;i<3;i++) poly([[-620,deckY+8+i*12],[620,deckY+8+i*12],[620,deckY+18+i*12],[-620,deckY+18+i*12]],
+      withAlpha(C.steelMid,0.10-0.02*i), null, 0, 0.1);
+    line([[-660,deckY+8],[660,deckY+8]], withAlpha(C.ink,0.28), 2.4, 0.11);
+    poly([[-640,616],[640,616],[640,700],[-640,700]], withAlpha('#d9cbb2',0.75), null, 0, 0.1);
+    line([[-640,616],[640,616]], withAlpha(C.ink,0.2), 2.2, 0.105);
+    for (let i=0;i<24;i++){
+      const gx=-600+((i*71)%1200);
+      line([[gx,620],[gx-4,610]], withAlpha('#7f9160',0.55), 2, 0.105);
+    }
     // four girder "players" passing a ton-weight ball
-    const cx=0, cy=330, R=150;
+    const cx=0, cy=422, R=150;
     const u=(t*0.55)%1;
     const ang=i=>-Math.PI/2 + i*TAU/4;
     const pos=i=>[cx+Math.cos(ang(i))*R*1.55, cy+Math.sin(ang(i))*R*0.62];
     for (let i=0;i<4;i++){
       const [x,y]=pos(i);
       // a blob character: girder torso
+      // a ribbed girder torso with bolts, and a shadow on the ground
       roundRect(x, y, 74, 54, 11, C.steelMid, shade(C.steelDark,-0.05), 2.6, 0.35);
+      for (let k=-1;k<=1;k++)
+        line([[x+k*22, y-22],[x+k*22, y+22]], withAlpha(C.ink,0.14), 2, 0.355);
+      for (const bx of [-30,30]) for (const by of [-18,0,18])
+        circle(x+bx, y+by, 1.9, withAlpha(C.ink,0.3), null, 0, 0.356);
+      // little arms reaching for the load
+      line([[x-Math.sign(x||1)*34, y-6],[x-Math.sign(x||1)*62, y-30]], shade(C.steelDark,-0.1), 9, 0.352);
+      line([[x+Math.sign(x||1)*34, y-6],[x+Math.sign(x||1)*62, y-30]], shade(C.steelDark,-0.1), 9, 0.352);
+      D.groundShadow(x, 618, 52, 10, 0.14, 0.34);
       circle(x, y-48, 23, '#f2d8bb', C.ink, 2.2, 0.36);
       circle(x-9,y-60,13, C.navyMid, null,0,0.37); circle(x+10,y-63,12,C.navyMid,null,0,0.37);
       circle(x+2,y-72,11,C.navyMid,null,0,0.37);
@@ -2479,12 +2668,16 @@ export const p2Teamwork = {
     }
     const seg=Math.floor(u*4), f=u*4-seg;
     const A=pos(seg%4),B=pos((seg+1)%4);
-    const bx=mix(A[0],B[0],easeInOut(f)), by=mix(A[1],B[1],easeInOut(f))-Math.sin(f*Math.PI)*46;
+    // arc height is capped so the ball can never climb into the caption band
+    const bx=mix(A[0],B[0],easeInOut(f)), by=mix(A[1],B[1],easeInOut(f))-78-Math.sin(f*Math.PI)*20;
     box(bx,by,62,44,C.steelDark,
       {top:shade(C.steelDark,0.22),side:shade(C.steelDark,-0.24),sideW:14,sideH:9,
        stroke:withAlpha(C.ink,0.45),lw:1.5,depth:0.42});
-    text('1000t', bx, by+2, {size:16,color:'#fff',depth:0.43});
-    label('SEVERAL THOUSAND TONS', 0, 180, '#fff', 0.4, 14);
+    text('1,000 t', bx, by+2, {size:15,color:'#fff',depth:0.43});
+    // the load is what they are passing, so show the pass as a ledger
+    D.textScreen('SHARED LOAD: 4,000 t', D.WIDTH/2, 676,
+                 {size:17, color:C.inkSoft, align:'center'});
+    D.textScreen('SEVERAL THOUSAND TONS', D.WIDTH/2, 116, {size:15, color:withAlpha(C.ink,0.72), align:'center'});
   }
 };
 

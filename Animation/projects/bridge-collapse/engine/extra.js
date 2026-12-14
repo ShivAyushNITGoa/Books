@@ -463,10 +463,34 @@ export const p7SpeedLimit = {
   framings:[{x:0,y:0,zoom:1.05},{x:0,y:0,zoom:1.22}],
   draw(ctx,t,shot){
     D.skyGradient('#f6e2c0','#fbf4e4');
-    D.hills(560, 40, 3.7, C.hillMid, 0.3, 80);
+    D.hills(392, 46, 3.7, C.hillFar, -0.75, 80);
+    D.hills(424, 30, 7.9, C.hillMid, -0.62, 76);
+    // verge, hedge and a couple of far cottages: the road is in a place
     const roadY=520, L=-620,R=620;
+    poly([[-640,roadY-64],[640,roadY-64],[640,roadY+210],[-640,roadY+210]], '#b9c49a', null, 0, 0.078);
+    for (const [hx,hh] of [[-430,54],[300,46]]){
+      poly([[hx-32,roadY-66],[hx-32,roadY-66-hh],[hx,roadY-66-hh-22],[hx+32,roadY-66-hh],[hx+32,roadY-66]], '#ded2bd', null, 0, 0.082);
+      for (let k=0;k<3;k++) line([[hx-40,roadY-66-hh+k*6],[hx+40,roadY-66-hh+k*6]], withAlpha('#a8632f',0.5), 2, 0.084);
+      line([[hx+10,roadY-66-hh-10],[hx+10,roadY-66-hh-30]], '#9a8574', 5, 0.083);
+    }
+    // hedge, sitting on the far verge above the road
+    for (let i=0;i<30;i++){
+      const hx=-640+i*44, hh=9+((i*37)%13);
+      circle(hx, roadY-64, hh, withAlpha('#7d9660',0.8), null, 0, 0.08);
+    }
+    for (let i=0;i<40;i++){
+      const gx=-620+((i*53)%1240), gy=roadY+96+((i*31)%80);
+      line([[gx,gy],[gx-4,gy-9]], withAlpha('#6f8a52',0.55), 2.2, 0.09);
+      line([[gx,gy],[gx+4,gy-8]], withAlpha('#6f8a52',0.55), 2.2, 0.09);
+    }
     box(0, roadY, 1240, 120, C.asphalt, {top:'#5b6169', side:C.asphaltDark, sideW:0, sideH:0, depth:0.1});
+    line([[-620,roadY-6],[620,roadY-6]], withAlpha('#9aa3ad',0.6), 2.4, 0.105);
     for (let x=-620;x<620;x+=110) line([[x,roadY], [x+52,roadY]], C.roadLine, 6, 0.12);
+    // guard rail posts along the near edge
+    for (let x=-620;x<620;x+=64){
+      line([[x,roadY+42],[x,roadY+62]], withAlpha('#cfd6dd',0.8), 4, 0.115);
+      circle(x, roadY+40, 3, withAlpha('#cfd6dd',0.9), null, 0, 0.116);
+    }
     // speed limit sign it is ignoring
     const sx=-300, sy=roadY-190;
     box(sx, sy+54, 14, 108, '#8d949e', {depth:0.2});
@@ -487,6 +511,20 @@ export const p7SpeedLimit = {
     vehicle('truck', x, roadY-34, 1.35, {depth:0.15, squash:Math.abs(Math.sin(t*11))*1.1, t});
     // the sign wobbling in the slipstream
     BD.kapow('SPEED LIMIT?', 250, 210, {size:34, color:'#d94f45', rot:0.04, alpha:0.9});
+    // a speed camera on the verge, which does fire as the truck passes
+    {
+      const camX = 120, camY = roadY - 96;
+      line([[camX,camY+34],[camX,camY+96]], '#5b6470', 7, 0.19);
+      box(camX, camY, 54, 34, '#e6ebf0', {top:'#f3f6f9', side:'#b7c0ca', sideW:9, sideH:6,
+        stroke:withAlpha(C.ink,0.45), lw:1.4, depth:0.2});
+      circle(camX-14, camY, 7, withAlpha('#3a4652',0.9), null, 0, 0.205);
+      const near = Math.abs(x-camX) < 210;
+      if (near){
+        const f = 1 - Math.abs(x-camX)/210;
+        circle(camX-14, camY, 16+16*(1-f), withAlpha('#fff6c4',0.55*f), null, 0, 0.21);
+        D.textScreen('FLASH!', D.WIDTH/2+camX*0.7+70, 296, {size:16, color:'#c98f10', align:'left'});
+      }
+    }
     // driver's thought bubble
     if (shot.p>0.25){
       const [bx,by]=D.p(x+150, roadY-150, 0.4);
@@ -524,21 +562,36 @@ export const p6Scale = {
       line([[cx+Math.cos(a)*r1, cy+Math.sin(a)*r1],
             [cx+Math.cos(a)*r2, cy+Math.sin(a)*r2]], '#5a6472', i%5===0?3.4:2, 0.21);
     }
+    // red overload arc on the dial face
+    for (let i=8;i<=10;i++){
+      const a = Math.PI*0.78 + i*(Math.PI*1.44/10);
+      line([[cx+Math.cos(a)*68, cy+Math.sin(a)*68],[cx+Math.cos(a)*80, cy+Math.sin(a)*80]],
+           withAlpha(C.tension,0.8), 8, 0.215);
+    }
     const na = Math.PI*0.78 + weight*(Math.PI*1.44);
     line([[cx,cy],[cx+Math.cos(na)*58, cy+Math.sin(na)*58]], C.tension, 5, 0.22);
     circle(cx, cy, 8, C.ink, null, 0, 0.22);
-    label('A LOT OF TONNES', cx, cy+124, '#fff', 0.2, 14);
+    D.text(Math.round(40+weight*70)+' t', cx, cy+46, {size:16, color:withAlpha(C.ink,0.85), depth:0.22});
+    D.textScreen('A LOT OF TONNES', D.WIDTH/2, 74, {size:21, color:C.inkSoft, align:'center'});
+    D.textScreen('BEFORE IT CARRIES YOU', D.WIDTH/2, 100, {size:13, color:withAlpha(C.ink,0.55), align:'center'});
+    // the scale sits on a floor, with a shadow so it has weight of its own
+    poly([[-640,dy+230],[640,dy+230],[640,700],[-640,700]], withAlpha('#3f6b52',0.35), null, 0, 0.13);
+    line([[-640,dy+230],[640,dy+230]], withAlpha(C.ink,0.3), 2.6, 0.132);
+    D.groundShadow(0, dy+212, 380, 22, 0.2, 0.135);
     // the bridge's own weight is one of the weights
     for (let i=0;i<3;i++){
       const a = clamp(shot.p*3-i*0.8);
       if (a<=0) continue;
       ctx.save(); ctx.globalAlpha = a;
-      box(-250+i*70, dy-70-i*56, 120, 40, i===2?C.okay:C.amber,
-        {top:shade(i===2?C.okay:C.amber,0.22), side:shade(i===2?C.okay:C.amber,-0.2),
+      const col = i===2?C.okay:C.amber;
+      box(-250+i*70, dy-70-i*56, 120, 40, col,
+        {top:shade(col,0.22), side:shade(col,-0.2),
          sideW:14, sideH:8, stroke:withAlpha(C.ink,0.4), lw:1.5, depth:0.18});
+      // a weight label on each block
+      D.text(['800 t','1,600 t','2,400 t'][i], -250+i*70, dy-70-i*56,
+             {size:12, color:withAlpha(C.ink,0.75), depth:0.19});
       ctx.restore();
     }
-    label('BEFORE IT CARRIES YOU', -60, 170, '#fff', 0.12, 15);
   }
 };
 
