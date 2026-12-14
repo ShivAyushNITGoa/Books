@@ -2419,24 +2419,61 @@ export function stepCard(items, opts={}){
 /* ============================================ OPENING - CAR DETAIL ==== */
 export const openCarPass = {
   part:'open', profile:{min:1.6,target:2.4,max:4.5},
-  framings:[{x:0,y:60,zoom:1.35},{x:-50,y:70,zoom:1.55},{x:40,y:50,zoom:1.45}],
+  framings:[{x:0,y:10,zoom:1.02},{x:-60,y:20,zoom:1.14},{x:50,y:0,zoom:1.06}],
   draw(ctx,t,shot){
     sky(); clouds(150,-0.6,t,3,0.55);
-    D.hills(360,40,3.1,C.hillFar,-0.6,80);
-    const dy=330,L=-700,R=700;
+    D.hills(330,42,3.1,C.hillFar,-0.72,86);
+    D.hills(362,30,7.4,C.hillMid,-0.55,76);
+    const dy=330,L=-1300,R=1300;
     water(430,t,{depth:0.25,calm:0.6, h:900});
-    for (let i=0;i<3;i++) pier(L-40+(R-L+80)*(i+1)/4, dy+18, dy+150, 30,{depth:0.15});
-    deck(L,R,dy,{depth:0.15, thick:20});
-    girder(L+30,R-30, dy+30,{depth:0.15});
+    // a moored barge off to one side, and a few gulls
+    {
+      const bx0=-560, by0=478;
+      poly([[bx0-70,by0],[bx0-62,by0-18],[bx0+56,by0-18],[bx0+64,by0]], withAlpha('#41525f',0.92), null, 0, 0.13);
+      for (let k=0;k<3;k++)
+        poly([[bx0-46+k*34,by0-18],[bx0-46+k*34,by0-38],[bx0-24+k*34,by0-38],[bx0-24+k*34,by0-18]],
+             withAlpha(k%2?'#cf6a56':'#3f7a8e',0.9), null, 0, 0.135);
+      for (let i=0;i<3;i++){
+        const gx=-240+i*90+Math.sin(t*1.5+i)*12, gy=250+i*16;
+        line([[gx-8,gy],[gx,gy-5],[gx+8,gy]], withAlpha(C.ink,0.35), 1.8, 0.1);
+      }
+    }
+    // the girder and deck the car is loading, in section
+    for (let i=0;i<5;i++) pier(-1040+i*520, dy+18, dy+150, 30,{depth:0.15});
+    for (let i=0;i<6;i++)
+      line([[L+i*230, dy+96],[L+i*230+140, dy+96]], withAlpha('#ffffff',0.18), 2.4, 0.14);
+    deck(-1300,1300,dy,{depth:0.15, thick:20});
+    girder(-1270,1270, dy+30,{depth:0.15});
     const cycle=(t*0.55)%1;
     const x=mix(-330, 330, cycle);
     vehicle('car', x, dy-22, 1.9, {depth:0.2, squash:0.5, t});
+    // lane markings and kerb ticks, so the deck reads as a road
+    for (let i2=0;i2<26;i2++)
+      line([[-1300+i2*104, dy-4],[-1300+i2*104+52, dy-4]], withAlpha('#ffffff',0.3), 3, 0.17);
+    for (let i2=0;i2<33;i2++)
+      line([[-1300+i2*80, dy-30],[-1300+i2*80, dy-14]], withAlpha(C.ink,0.18), 2, 0.16);
     // speed streaks trail the car
     for (let i=0;i<5;i++) line([[x-190-i*40, dy-40-i*9],[x-110-i*40, dy-40-i*9]],
       withAlpha(C.ink,0.12), 3.4, 0.2);
     // the load the car puts into the deck
     arrow(x, dy+72, 0, 58, withAlpha(C.compression,0.9), 7, 0.25);
-    label('THE CAR PUSHES DOWN', x, dy+168, '#fff', 0.28, 14);
+    label('THE CAR PUSHES DOWN', x, dy+120, '#fff', 0.28, 13);
+    // and the piers answer: an upward reaction under each one
+    for (let i=0;i<5;i++){
+      const px = -1040+i*520;
+      arrow(px, dy+150, 0, -76, withAlpha(C.okay,0.95), 9, 0.26);
+    }
+    label('THE PIERS PUSH BACK UP', -430, dy+186, '#fff', 0.26, 13);
+    for (let i=0;i<11;i++){
+      const rx = -1200+i*240, ry = dy+90+((i*37)%40);
+      line([[rx,ry],[rx+120,ry]], withAlpha('#ffffff',0.20), 2.4, 0.14);
+    }
+    // ripples across the whole lower frame, so the water is not a flat wash
+    for (let i=0;i<13;i++){
+      const ry = 470+i*40, off = (i*97+t*8)%180;
+      for (let k=0;k<7;k++)
+        line([[-1300+k*260+off, ry],[-1300+k*260+off+90, ry]], withAlpha('#ffffff',0.10+((i%3)*0.02)), 2.2, -0.05);
+    }
   }
 }
 export const openPlatform = {
@@ -2514,15 +2551,16 @@ export const openPressure = {
     for (let i=0;i<9;i++) roundRect(-620+i*96+((t*140)%96), trainY, 84, 26, 6, C.steelLight, C.ink, 1.2, 0.3);
     label('AND SOMETIMES A TRAIN', 0, trainY-46, '#fff', 0.3, 13);
     // sag exaggeration under density
-    ctx.save();
-    ctx.strokeStyle=withAlpha(C.tension,0.5); ctx.lineWidth=4; ctx.setLineDash([10,8]);
-    ctx.beginPath();
-    for (let i=0;i<=40;i++){
-      const u=i/40, xx=L+(R-L)*u;
-      const y=dy+34+Math.sin(u*Math.PI)*26*(0.6+0.4*Math.sin(t*1.4));
-      i?ctx.lineTo(...D.p(xx,y,0.1)):ctx.moveTo(...D.p(xx,y,0.1));
+    // sag curve, dashed by hand (setLineDash crashes this canvas build)
+    for (let i=0;i<40;i+=2){
+      const pts=[];
+      for (let k=0;k<=2;k++){
+        const u=(i+k)/40, xx=L+(R-L)*u;
+        const y=dy+34+Math.sin(u*Math.PI)*26*(0.6+0.4*Math.sin(t*1.4));
+        pts.push([xx,y]);
+      }
+      line(pts, withAlpha(C.tension,0.55), 4, 0.1);
     }
-    ctx.stroke(); ctx.restore();
   }
 };
 
@@ -2571,9 +2609,9 @@ export const openHeroMetal = {
     const a=clamp((shot.p-0.2)/0.3);
     if(a>0){
       ctx.save(); ctx.globalAlpha=a;
-      D.textScreen('SUPERHERO METAL?', D.WIDTH/2, 505, {size:36, color:C.inkSoft, align:'center'});
+      D.textScreen('SUPERHERO METAL?', D.WIDTH/2, 640, {size:34, color:C.inkSoft, align:'center'});
       ctx.strokeStyle=C.tension; ctx.lineWidth=8;
-      ctx.beginPath(); ctx.moveTo(D.WIDTH/2-228,505); ctx.lineTo(D.WIDTH/2+228,505); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(D.WIDTH/2-228,640); ctx.lineTo(D.WIDTH/2+228,640); ctx.stroke();
       ctx.restore();
     }
   }
