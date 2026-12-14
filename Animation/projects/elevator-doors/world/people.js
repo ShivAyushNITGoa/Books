@@ -74,7 +74,7 @@ Object.assign(PRESETS, {
 });
 
 export const PEOPLE = [];
-const BLEND = .4, NB = 10;   // seconds to ease between poses, samples
+const BLEND = .6, GRID = 48;   // seconds to ease between poses (Hann window), blend samples per second
 
 /** Place a person. script(t) → {pose, look, nod, laugh, lean, arms, mouth, dx, dz, yaw, walk}. */
 export function person(parent, id, preset, x, z, yaw = 0, script = () => ({}), {y = 0, walks = false, spec: extra = {}} = {}) {
@@ -87,10 +87,17 @@ export function person(parent, id, preset, x, z, yaw = 0, script = () => ({}), {
   const poseKey = o => (o.hidden ? 'H' : '') + (o.walk ? 'W' : '') + (o.pose || '') + (o.cape ? 'C' : '') + (o.arms ? 'A' : '');
   entry.update = (t, camera) => {
     const s = {...(script(t) || {})};
-    // stateless pose blending: hand the rig the script states of the last BLEND seconds (triangle weights)
+    // stateless pose blending: hand the rig the script states of a BLEND-second window CENTRED on t, Hann-
+    // weighted, so every pose change is an S-curve that starts a touch early (anticipation) and lands a touch
+    // late — no lag behind the script and no first-frame step (the edge samples carry ~0 weight)
     if (!s.hidden) {
-      const samples = [{o: s, w: NB}];
-      for (let k = 1; k < NB; k++) { const o = script(t - k * BLEND / NB) || {}; if (!o.hidden) samples.push({o, w: NB - k}); }
+      // samples sit on a FIXED global time grid with weights that slide continuously with t (a true
+      // convolution) — samples taken relative to t would cross pose switches 1 or 2 at a time and stutter
+      const samples = [{o: s, w: 1e-3}], dt = 1 / GRID;
+      for (let j = Math.ceil((t - BLEND / 2) * GRID); j <= Math.floor((t + BLEND / 2) * GRID); j++) {
+        const g = j * dt, o = script(g) || {};
+        if (!o.hidden) samples.push({o, w: Math.cos(Math.PI * (g - t) / BLEND) ** 2});
+      }
       s.blendSamples = samples;
     }
     const near = !camera || camera.position.distanceToSquared(new T.Vector3(x, y + 1, z)) < 240 * 240;

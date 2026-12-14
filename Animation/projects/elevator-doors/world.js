@@ -23,26 +23,47 @@ const pop = (t, a, d = .35) => { const u = clamp((t - a) / d); return u <= 0 ? 0
 const inR = (t, a, b) => t >= a && t < b;
 const lerpAng = (a, b, u) => { let d = ((b - a + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI; return a + d * u; };
 
-/** Path track: keys [t, x, z, yaw?]. Moving segments face the heading unless the arrival key sets yaw. */
-const TURN_S = .4;
-function walkPath(keys, t) {
-  if (t <= keys[0][0]) return {x: keys[0][1], z: keys[0][2], yaw: keys[0][3] ?? 0, moving: false};
+/** Path track: keys [t, x, z, yaw?]. Moving legs are cubic Hermite curves: a person eases out of / into
+ *  every stop and keeps a continuous velocity through consecutive moving keys (no corner kinks or instant
+ *  reversals), and faces the instantaneous heading unless the arrival key sets yaw. */
+const TURN_S = .55;
+const isMove = (keys, i) => i >= 0 && i + 1 < keys.length && Math.hypot(keys[i + 1][1] - keys[i][1], keys[i + 1][2] - keys[i][2]) > .01;
+// a walked leg (not an off-screen teleport while hidden): only these carry velocity into a neighbouring key
+const isWalk = (keys, i) => isMove(keys, i) && Math.hypot(keys[i + 1][1] - keys[i][1], keys[i + 1][2] - keys[i][2]) / (keys[i + 1][0] - keys[i][0]) < 5;
+function keyVel(keys, i) {   // velocity (m/s) at key i: Catmull-Rom style through moving keys, 0 at stops
+  if (!isWalk(keys, i - 1) || !isWalk(keys, i)) return [0, 0];
+  const a = keys[i - 1], k = keys[i], b = keys[i + 1];
+  return [((k[1] - a[1]) / (k[0] - a[0]) + (b[1] - k[1]) / (b[0] - k[0])) / 2, ((k[2] - a[2]) / (k[0] - a[0]) + (b[2] - k[2]) / (b[0] - k[0])) / 2];
+}
+function legPos(keys, i, u) {
+  const a = keys[i], b = keys[i + 1], D = b[0] - a[0], va = keyVel(keys, i), vb = keyVel(keys, i + 1);
+  const u2 = u * u, u3 = u2 * u, h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+  return [h00 * a[1] + h10 * D * va[0] + h01 * b[1] + h11 * D * vb[0], h00 * a[2] + h10 * D * va[1] + h01 * b[2] + h11 * D * vb[1]];
+}
+function headingAt(keys, i, u) {   // facing along leg i at parameter u (arrival yaw wins when the key sets one)
+  if (keys[i + 1][3] != null) return keys[i + 1][3];
+  const D = keys[i + 1][0] - keys[i][0], e = Math.min(.02, .2 / D);
+  const p0 = legPos(keys, i, Math.max(0, u - e)), p1 = legPos(keys, i, Math.min(1, u + e));
+  return Math.atan2(p1[0] - p0[0], p1[1] - p0[1]);
+}
+export function walkPath(keys, t) {
+  if (t <= keys[0][0]) return {x: keys[0][1], z: keys[0][2], yaw: keys[0][3] ?? (isMove(keys, 0) ? headingAt(keys, 0, 0) : 0), moving: false};
   for (let i = 0; i + 1 < keys.length; i++) {
     const a = keys[i], b = keys[i + 1];
     if (t > b[0]) continue;
-    const u = (t - a[0]) / (b[0] - a[0]), dx = b[1] - a[1], dz = b[2] - a[2], moving = Math.hypot(dx, dz) > .01;
-    const e = .75 * u + .25 * smooth(u);
-    if (moving) {
-      let yaw = b[3] ?? Math.atan2(dx, dz);
+    const D = b[0] - a[0], u = (t - a[0]) / D;
+    if (isMove(keys, i)) {
+      const [x, z] = legPos(keys, i, u);
+      let yaw = headingAt(keys, i, u);
       // ease out of the previous facing instead of snapping on the first frame of a new leg
       const since = t - a[0];
       if (i > 0 && since < TURN_S) yaw = lerpAng(walkPath(keys, a[0] - 1e-4).yaw, yaw, smooth(since / TURN_S));
-      return {x: a[1] + dx * e, z: a[2] + dz * e, yaw, moving: true};
+      return {x, z, yaw, moving: true};
     }
-    const ya = a[3] ?? 0, yb = b[3] ?? ya;
-    return {x: a[1], z: a[2], yaw: lerpAng(ya, yb, smooth(clamp(u * (b[0] - a[0]) / .45))), moving: false};
+    const ya = a[3] ?? (i > 0 && isMove(keys, i - 1) ? headingAt(keys, i - 1, 1) : 0), yb = b[3] ?? ya;
+    return {x: a[1], z: a[2], yaw: lerpAng(ya, yb, smooth(clamp(u * D / Math.min(.7, D)))), moving: false};
   }
-  const k = keys.at(-1); return {x: k[1], z: k[2], yaw: k[3] ?? 0, moving: false};
+  const k = keys.at(-1), n = keys.length - 2; return {x: k[1], z: k[2], yaw: k[3] ?? (n >= 0 ? walkPath(keys, k[0] - 1e-6).yaw : 0), moving: false};
 }
 
 // ───────────────────────── cast paths (world metres; elevator wall at z = 0)
@@ -50,7 +71,8 @@ export const HERO = [
   [0, -2.7, 2.7], [3.2, .28, .17, PI], [9.7, .28, .17, PI],
   [10.6, .3, 1.25, PI], [25.9, .3, 1.25, PI], [26.8, 0, -.08, 0], [28.6, 0, -.08, 0],        // steps into the doorway for the "hug"
   [29.7, 1.3, 1.05, -.5], [45.2, 1.3, 1.05, -.5], [45.65, 1.22, .42, PI], [46.4, 1.22, .42, PI],  // presses the call button
-  [47.0, 1.0, 1.75], [48.96, 0, -.08, PI], [51.7, 0, -.08, PI], [52.3, 0, -.08, 0], [64, 0, -.08, 0],
+  [47.15, .95, 1.45], [47.8, .3, 1.35], [48.96, 0, -.08, PI],   // smooth U-turn loop back into the doorway
+  [51.7, 0, -.08, PI], [52.3, 0, -.08, 0], [64, 0, -.08, 0],
   [124.0, 8.8, 2.1, .35], [129.2, 8.8, 2.1, .35],
   [129.36, -9.6, 2.75], [130.4, -8.1, 1.35, PI], [141.0, -8.1, 1.35, PI],
   [142.0, -6.95, 1.6, -2.3], [150.5, -6.95, 1.6, -2.3], [151.3, -8.0, 1.05, 0], [155.4, -8.0, 1.05, 0],
@@ -80,7 +102,7 @@ export function heroScript(t) {
   return s;
 }
 export const TRAVELER = [[74.1, 5.35, 2.9], [76.24, 5.0, -.08], [78.21, 4.85, -1.0], [78.9, 4.55, -1.55, .3], [94, 4.55, -1.55, .3]];
-const SUITCASE = [[74.1, 5.5, 3.8], [77.0, 5.12, .62], [78.21, 5.02, -.1], [79.2, 4.9, -.72], [94, 4.9, -.72]];
+export const SUITCASE = [[74.1, 5.5, 3.8], [77.0, 5.12, .62], [78.21, 5.02, -.1], [79.2, 4.9, -.72], [94, 4.9, -.72]];
 export const SHOPPER = [[79.0, 6.95, 3.5], [82.85, 5.0, -.02, PI], [85.3, 5.0, -.02, PI], [86.6, 5.15, -1.25, PI], [94, 5.15, -1.25, .2]];
 export const BALL = {t0: 72.5, t1: 74.4, a: [5.45, 2.2], b: [5.05, -1.2]};
 

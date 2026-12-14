@@ -65,8 +65,9 @@ export function buildElevator(scene, e) {
   for (const s of [-1, 1]) { box(statics, throatM, [s * (W / 2 + .01), H / 2, -.0675], [.02, H, .035]); box(statics, throatM, [s * (W / 2 + .01), H / 2, -.25], [.02, H, .18]); }
   box(statics, throatM, [0, H + .06, -.0675], [W + .04, .12, .035]); box(statics, throatM, [0, H + .06, -.25], [W + .04, .12, .18]);
   // threshold sill (grooved aluminium), sunk 1 cm into the floor so no face is coplanar with it
-  box(statics, vintage ? mat(0xb08a3c, .4, .7) : mat(0xc3c8cc, .35, .85), [0, .001, -.05], [W + .12, .022, .24]);
-  for (let k = 0; k < 4; k++) box(statics, mat(0x6d757b, .5, .6), [0, .0125, -.13 + k * .05], [W + .06, .006, .012]);
+  // (two broad, low-contrast grooves + a matte top: thin dark slats at grazing angles shimmered)
+  box(statics, vintage ? mat(0xb08a3c, .55, .6) : mat(0xc3c8cc, .55, .7), [0, .001, -.05], [W + .12, .022, .24]);
+  for (let k = 0; k < 2; k++) box(statics, vintage ? mat(0x8e6e30, .6, .5) : mat(0x9aa1a6, .6, .55), [0, .0125, -.115 + k * .09], [W + .06, .005, .035]);
 
   // ── car interior
   const car = new T.Group(); group.add(car);

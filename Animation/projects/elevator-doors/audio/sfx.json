@@ -107,7 +107,7 @@
   },
   {
    "kind": "hero footsteps",
-   "count": 34,
+   "count": 36,
    "first": 0.08,
    "last": 191.885,
    "targetReSpeechDb": -33,

@@ -196,7 +196,7 @@ export function character(parent,spec={}){
    head.rotation.y=(opt.look??0)+Math.sin(t*.6+phase)*.05;head.rotation.x=(opt.nod??0)-(laugh>0?.25*laugh:0);
    if(opt.kick){legs[1].rotation.x=-opt.kick*1.1;knees[1].rotation.x=opt.kick*.2;}
    if(opt.squeeze)body.scale.x=(kid?.72*height:height)*(1-opt.squeeze*.12),body.scale.z=(kid?.72*height:height)*(1+opt.squeeze*.08);
-   if(extras.cape){extras.cape.visible=!!opt.cape;if(opt.cape)extras.cape.children[0].rotation.x=.35+Math.sin(t*7)*.12+opt.cape*.5;extras.cape.visible=fc>.01;extras.cape.scale.setScalar(Math.max(.001,fc*fc*(3-2*fc)));}
+   if(extras.cape){extras.cape.children[0].rotation.x=.35+Math.sin(t*7)*.12+fc*.5;extras.cape.visible=fc>.01;extras.cape.scale.setScalar(Math.max(.001,fc*fc*(3-2*fc)));}
    if(extras.keys)extras.keys.visible=!!opt.keys;
    if(extras.megaphone)extras.megaphone.visible=opt.megaphone!==false;
    if(extras.umbrella)extras.umbrella.visible=opt.umbrella!==false;

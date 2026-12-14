@@ -9,9 +9,20 @@ export function canvasTex(key, w, h, draw, opts = {}) {
   if (cache.has(key)) return cache.get(key);
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
+  if (opts.soften) soften(c, opts.soften);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
   if (opts.repeat) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(...opts.repeat); }
   cache.set(key, t); return t;
+}
+/** Anti-shimmer: low-pass the texel detail (tile-aware 3×3 blur so repeats stay seamless). Texture interiors
+ *  get no MSAA, so 1–2 px stripes, dots and grout lines crawl and sparkle as the camera drifts. */
+function soften(c, r) {
+  const w = c.width, h = c.height, big = document.createElement('canvas'); big.width = w * 3; big.height = h * 3;
+  const g = big.getContext('2d'); g.filter = `blur(${r}px)`;
+  const tile = document.createElement('canvas'); tile.width = w * 3; tile.height = h * 3;
+  const tg = tile.getContext('2d'); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) tg.drawImage(c, i * w, j * h);
+  g.drawImage(tile, 0, 0);
+  const cg = c.getContext('2d'); cg.clearRect(0, 0, w, h); cg.drawImage(big, w, h, w, h, 0, 0, w, h);
 }
 export const FONT = 'Caption, Arial Black, sans-serif';
 const pending = [];
@@ -51,16 +62,16 @@ export const marble = () => canvasTex('marble', 1024, 1024, (g, w, h) => {
     veins(g, w, h, 5, 10 + i * 7 + j, dark ? 'rgba(120,108,92,.25)' : 'rgba(150,140,125,.22)', 2.2);
     g.restore();
   }
-  g.strokeStyle = 'rgba(110,100,88,.55)'; g.lineWidth = 3;
+  g.strokeStyle = 'rgba(110,100,88,.42)'; g.lineWidth = 7;
   for (let i = 0; i <= N; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke(); }
-}, {repeat: [1, 1]});
+}, {repeat: [1, 1], soften: 2});
 /** Warm stone wall panels with recessed joints. */
 export const wallPanel = () => canvasTex('wallpanel', 512, 512, (g, w, h) => {
   g.fillStyle = '#d9cfbf'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${150 + rnd(i, 5) * 60},${140 + rnd(i, 6) * 50},${120 + rnd(i, 7) * 40},.10)`; g.fillRect(rnd(i, 8) * w, rnd(i, 9) * h, 6 + rnd(i, 3) * 20, 2 + rnd(i, 4) * 6); }
   g.strokeStyle = '#b5a893'; g.lineWidth = 5; g.strokeRect(2, 2, w - 4, h - 4);
-  g.strokeStyle = '#efe7da'; g.lineWidth = 2; g.strokeRect(7, 7, w - 14, h - 14);
-}, {repeat: [1, 1]});
+  g.strokeStyle = '#efe7da'; g.lineWidth = 4; g.strokeRect(8, 8, w - 16, h - 16);
+}, {repeat: [1, 1], soften: 1.5});
 /** Brushed stainless steel (vertical grain). */
 export const brushed = (tint = 'steel') => canvasTex('brushed' + tint, 256, 512, (g, w, h) => {
   const base = tint === 'dark' ? [96, 102, 108] : [176, 182, 188];
@@ -72,33 +83,34 @@ export const brushed = (tint = 'steel') => canvasTex('brushed' + tint, 256, 512,
   const sheen = g.createLinearGradient(0, 0, w, 0);
   sheen.addColorStop(0, 'rgba(255,255,255,0)'); sheen.addColorStop(.45, 'rgba(255,255,255,.18)'); sheen.addColorStop(.6, 'rgba(255,255,255,0)');
   g.fillStyle = sheen; g.fillRect(0, 0, w, h);
-});
+}, {soften: 1.6});
 /** Vintage car: polished brass door with art-deco sunburst + chevrons. */
 export const brassDeco = () => canvasTex('brassdeco', 256, 512, (g, w, h) => {
   const grad = g.createLinearGradient(0, 0, w, 0);
   grad.addColorStop(0, '#9a7432'); grad.addColorStop(.5, '#d9b664'); grad.addColorStop(1, '#a37a35');
   g.fillStyle = grad; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#6e5222'; g.lineWidth = 4; g.strokeRect(14, 14, w - 28, h - 28);
-  g.lineWidth = 2;
+  g.strokeStyle = '#6e5222'; g.lineWidth = 5; g.strokeRect(14, 14, w - 28, h - 28);
+  g.lineWidth = 3.5;
   const cx = w / 2, cy = h * .3;
   for (let k = 0; k < 13; k++) { const a = Math.PI + k * Math.PI / 12; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * w * .38, cy + Math.sin(a) * w * .38); g.stroke(); }
   g.beginPath(); g.arc(cx, cy, w * .12, Math.PI, 0); g.stroke();
   for (let k = 0; k < 5; k++) { const y = h * .55 + k * 34; g.beginPath(); g.moveTo(40, y + 16); g.lineTo(cx, y); g.lineTo(w - 40, y + 16); g.stroke(); }
   g.strokeRect(36, h * .86, w - 72, h * .08);
-});
+}, {soften: 1.2});
 /** Dark walnut panelling for the vintage wing. */
 export const walnut = () => canvasTex('walnut', 256, 512, (g, w, h) => {
   g.fillStyle = '#5a3a22'; g.fillRect(0, 0, w, h);
-  for (let x = 0; x < w; x += 2) { const v = Math.sin(x * .09 + rnd(x >> 4, 31) * 6) * .5 + .5; g.fillStyle = `rgba(30,16,8,${.08 + v * .14})`; g.fillRect(x, 0, 2, h); }
-  for (let i = 0; i < 40; i++) { g.strokeStyle = 'rgba(120,80,45,.25)'; g.lineWidth = 1.5; g.beginPath(); const x = rnd(i, 33) * w; g.moveTo(x, 0); g.bezierCurveTo(x + 20, h * .3, x - 20, h * .7, x + 6, h); g.stroke(); }
+  // broad grain bands (smooth in x: no 2 px stripes left to alias)
+  for (let x = 0; x < w; x += 2) { const v = Math.sin(x * .05 + Math.sin(x * .013) * 2.2) * .5 + .5; g.fillStyle = `rgba(30,16,8,${.08 + v * .12})`; g.fillRect(x, 0, 2, h); }
+  for (let i = 0; i < 28; i++) { g.strokeStyle = 'rgba(120,80,45,.2)'; g.lineWidth = 4; g.beginPath(); const x = rnd(i, 33) * w; g.moveTo(x, 0); g.bezierCurveTo(x + 20, h * .3, x - 20, h * .7, x + 6, h); g.stroke(); }
   g.strokeStyle = '#3a2412'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
-  g.strokeStyle = '#7a5434'; g.lineWidth = 2; g.strokeRect(14, 14, w - 28, h - 28);
-});
+  g.strokeStyle = '#7a5434'; g.lineWidth = 4; g.strokeRect(14, 14, w - 28, h - 28);
+}, {soften: 2});
 export const ceilingTile = () => canvasTex('ceiling', 256, 256, (g, w, h) => {
   g.fillStyle = '#efece6'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 400; i++) { g.fillStyle = 'rgba(160,155,145,.18)'; g.fillRect(rnd(i, 41) * w, rnd(i, 42) * h, 2, 2); }
-  g.strokeStyle = '#c9c4ba'; g.lineWidth = 4; g.strokeRect(0, 0, w, h);
-}, {repeat: [1, 1]});
+  for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(160,155,145,.07)'; g.beginPath(); g.arc(rnd(i, 41) * w, rnd(i, 42) * h, 5 + rnd(i, 43) * 6, 0, Math.PI * 2); g.fill(); }
+  g.strokeStyle = 'rgba(190,184,172,.8)'; g.lineWidth = 9; g.strokeRect(0, 0, w, h);   // soft, wide grid seam (edges split across repeats)
+}, {repeat: [1, 1], soften: 2.5});
 /** Hall call station: up/down buttons on a steel plate. */
 export const callPanel = (lit = false) => canvasTex('call' + lit, 128, 256, (g, w, h) => {
   g.fillStyle = '#c6ccd2'; g.fillRect(0, 0, w, h);
