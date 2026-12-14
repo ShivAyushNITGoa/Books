@@ -1,5 +1,6 @@
 // Drawing primitives. Everything is a pure function of (ctx, geometry, params)
 // so any frame can be rendered in isolation, in any order, by any worker.
+import {createCanvas} from '@napi-rs/canvas';
 import {C, W, H} from './palette.js';
 export {W, H};
 export const W_ = ()=>W, H_ = ()=>H;
@@ -138,6 +139,88 @@ export function skyGradient(top,bot){
   CTX.fillStyle=bot; CTX.fillRect(0,0,W*2,H*2);
 }
 export function fillScreen(color){CTX.fillStyle=color;CTX.fillRect(0,0,W*2,H*2);}
+
+/* ---------------------------------------------------------------- texture --
+ * Grain, hatch and stipple are what stop a flat fill reading as plastic, but
+ * per-pixel noise in JS is far too slow for 16,677 frames. Instead each pattern
+ * is drawn once into an offscreen canvas and then used as a CanvasPattern, so a
+ * full-screen grain costs one fillRect. Patches are cached by colour.
+ */
+const _patchCache = new Map();
+function patternCanvas(key, w, h, paint){
+  if (_patchCache.has(key)) return _patchCache.get(key);
+  const cv = createCanvas(w, h);
+  paint(cv.getContext('2d'), w, h);
+  _patchCache.set(key, cv);
+  return cv;
+}
+/** A deterministic hash in [0,1): small, fast, and stable across runs. */
+function h2(x, y, seed=0){
+  let v = Math.sin(x*12.9898 + y*78.233 + seed*37.719) * 43758.5453;
+  return v - Math.floor(v);
+}
+/** Screened paper grain, multiplied over whatever has already been drawn. */
+export function grain(alpha=0.055, depth=0, scale=1){
+  const cv = patternCanvas('grain-'+alpha+'-'+scale, 256, 256, (g)=>{
+    const id = g.createImageData(256, 256);
+    for (let i=0;i<256*256;i++){
+      const x = i%256, y = (i/256)|0;
+      const n = (h2(x, y, 1)+h2(x, y, 2)+h2(x, y, 3))/3;   // soft, film-like
+      const v = n<0.5 ? 0 : 255;
+      const a = Math.abs(n-0.5)*2;
+      id.data[i*4] = v; id.data[i*4+1] = v; id.data[i*4+2] = v;
+      id.data[i*4+3] = Math.round(a*255);
+    }
+    g.putImageData(id, 0, 0);
+  });
+  const P = CTX, pat = P.createPattern(cv, 'repeat');
+  P.save();
+  P.globalAlpha = alpha;
+  P.globalCompositeOperation = 'multiply';
+  P.fillStyle = pat;
+  const k = sc(1, depth)*scale;
+  P.setTransform(k, 0, 0, k, 0, 0);
+  P.fillRect(0, 0, 4000/k, 4000/k);
+  P.restore();
+}
+/** Engineering hatching: 45-degree ink lines, clipped to a world polygon. */
+export function hatch(pts, {gap=12, color=null, lw=1.2, depth=0, alpha=0.30}={}){
+  const P = CTX;
+  const proj = pts.map(([x,y])=>p(x,y,depth));
+  const xs = proj.map(q=>q[0]), ys = proj.map(q=>q[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (!Number.isFinite(x0) || x1-x0 < 2) return;
+  const g = sc(gap, depth);
+  P.save();
+  P.beginPath(); proj.forEach(([x,y],i)=>i?P.lineTo(x,y):P.moveTo(x,y)); P.closePath(); P.clip();
+  P.strokeStyle = color || withAlpha(C.ink, alpha);
+  P.lineWidth = Math.max(0.6, sc(lw, depth));
+  P.beginPath();
+  for (let d = x0 - (y1-y0); d < x1; d += g){
+    P.moveTo(d, y1 + 4); P.lineTo(d + (y1-y0) + 8, y0 - 4);
+  }
+  P.stroke();
+  P.restore();
+}
+/** Stipple: short ink ticks, for soil, gravel, concrete and rust. */
+export function stipple(x, y, w, h, {n=40, color=null, depth=0, size=1.6, seed=1, alpha=0.22}={}){
+  const P = CTX;
+  P.save();
+  P.strokeStyle = color || withAlpha(C.ink, alpha);
+  P.lineWidth = Math.max(0.7, sc(size, depth)*0.5);
+  P.beginPath();
+  for (let i=0;i<n;i++){
+    const u = h2(i, 1, seed), v = h2(i, 2, seed);
+    const wx = x + (u-0.5)*w, wy = y + (v-0.5)*h;
+    const [px,py] = p(wx, wy, depth);
+    const len = sc(1.4 + h2(i,3,seed)*2.6, depth);
+    P.moveTo(px, py); P.lineTo(px + len*0.9, py + len*0.5);
+  }
+  P.stroke();
+  P.restore();
+}
+
 /** jagged natural hill silhouette */
 export function hills(baseY,amp,seed,color,depth=0,step=60){
   const pts=[[-1400,baseY+900]];

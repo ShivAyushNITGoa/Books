@@ -10,7 +10,7 @@ import * as D from './draw.js';
 const TAU = Math.PI*2;
 
 /** Warm plate for diagram scenes. `tint` is the accent wash behind the subject. */
-export function paperPlate({tint='#f8a72b', grid=true, plate=true, vig=0.16, gentle=0}={}){
+export function paperPlate({tint='#f8a72b', grid=true, plate=true, vig=0.16, gentle=0, grainA=0.10}={}) {
   const ctx = D.ctx();
   const g = ctx.createLinearGradient(0, -60, 0, HEIGHT*1.08);
   g.addColorStop(0, '#fbf7ec');
@@ -26,22 +26,44 @@ export function paperPlate({tint='#f8a72b', grid=true, plate=true, vig=0.16, gen
   rg.addColorStop(1, hexA(tint, 0));
   ctx.fillStyle = rg; ctx.fillRect(0,0,WIDTH,HEIGHT);
 
+  // broad tonal drift so the paper is never one flat value
+  const dg = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  dg.addColorStop(0, 'rgba(120,132,150,0.10)');
+  dg.addColorStop(0.45, 'rgba(255,255,255,0.05)');
+  dg.addColorStop(1, 'rgba(150,120,80,0.09)');
+  ctx.fillStyle = dg; ctx.fillRect(0,0,WIDTH,HEIGHT);
+
   if (grid){
-    // blueprint grid: 32px minor, 160px major, both extremely light
+    // blueprint grid: 32px minor, 160px major, drawn with a little fade so it
+    // reads as printing rather than a wireframe
     ctx.save();
     ctx.lineWidth = 1;
     for (let x=0; x<=WIDTH; x+=32){
-      ctx.strokeStyle = x%160===0 ? 'rgba(84,96,112,0.10)' : 'rgba(84,96,112,0.045)';
+      ctx.strokeStyle = x%160===0 ? 'rgba(84,96,112,0.105)' : 'rgba(84,96,112,0.05)';
       ctx.beginPath(); ctx.moveTo(x+0.5,0); ctx.lineTo(x+0.5,HEIGHT); ctx.stroke();
     }
     for (let y=0; y<=HEIGHT; y+=32){
-      ctx.strokeStyle = y%160===0 ? 'rgba(84,96,112,0.10)' : 'rgba(84,96,112,0.045)';
+      ctx.strokeStyle = y%160===0 ? 'rgba(84,96,112,0.105)' : 'rgba(84,96,112,0.05)';
       ctx.beginPath(); ctx.moveTo(0,y+0.5); ctx.lineTo(WIDTH,y+0.5); ctx.stroke();
     }
     ctx.restore();
   }
 
   if (plate){ plateFrame(); }
+
+  // paper tooth: cached noise pattern, multiplied. This is what stops the
+  // background reading as plastic and it costs one fillRect.
+  D.grain(grainA);
+
+  // soft dust and fibre flecks, deterministic so every frame is identical
+  ctx.save();
+  for (let i=0;i<150;i++){
+    const x = (i*263.7)%WIDTH, y = (i*191.3)%HEIGHT;
+    const r = 0.5 + ((i*37)%17)/17*1.7;
+    ctx.fillStyle = i%3 ? 'rgba(150,128,96,0.07)' : 'rgba(255,255,255,0.10)';
+    ctx.beginPath(); ctx.ellipse(x, y, r, r*0.7, i*0.7, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
 
   // vignette: keeps the corners from competing with the centre
   const vg = ctx.createRadialGradient(WIDTH/2, HEIGHT/2, HEIGHT*0.38,

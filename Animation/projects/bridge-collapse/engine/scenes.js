@@ -10,6 +10,7 @@ import {clamp, smooth, mix, easeOut, easeIn, easeInOut, easeOutBack, lerp3} from
 import * as D from './draw.js';
 import * as S from './shapes.js';
 import * as BD from './backdrop.js';
+const {hatch, stipple, grain: paperGrain} = D;
 
 const {poly, line, circle, box, roundRect, text, label, shade, withAlpha, groundShadow, arrow, vehicle, hand,
        deck, girder, pier, footing, soil, water, terrain, trussMembers, drawMembers, force} = S;
@@ -28,16 +29,29 @@ function clouds(y, depth, t, n=5, alpha=0.75){
   for (let i=0;i<n;i++){
     const x = -900 + ((i*640 + t*7 + depth*200) % 2200);
     const [px,py]=D.p(x, y + Math.sin(i*2.1)*22, depth);
-    c.save(); c.globalAlpha=alpha;
-    c.fillStyle='#ffffff';
-    c.beginPath();
-    const r=D.sc(46,depth);
-    c.ellipse(px,py,r*2.1,r*0.62,0,0,TAU); c.fill();
-    c.beginPath(); c.ellipse(px-r*0.7,py-r*0.15,r*0.8,r*0.5,0,0,TAU); c.fill();
-    c.beginPath(); c.ellipse(px+r*0.9,py-r*0.1,r*0.62,r*0.42,0,0,TAU); c.fill();
+    const r = D.sc(46, depth);
+    const seed = i*3.7;
+    // a cloud is a cluster of lobes, not one ellipse: three rows of them
+    const lobes = [];
+    for (let k=0;k<7;k++){
+      const u = (k-3)/3;
+      lobes.push([px + u*r*1.9, py - Math.cos(u*1.5)*r*0.30 + Math.sin(seed+k)*r*0.10,
+                  r*(0.44 + 0.30*Math.cos(u*1.6))]);
+    }
+    c.save(); c.globalAlpha = alpha;
+    // shaded body
+    c.fillStyle = '#dfe8f2';
+    for (const [lx,ly,lr] of lobes){ c.beginPath(); c.ellipse(lx, ly+r*0.10, lr, lr*0.72, 0, 0, TAU); c.fill(); }
+    // lit tops
+    c.fillStyle = '#ffffff';
+    for (const [lx,ly,lr] of lobes){ c.beginPath(); c.ellipse(lx, ly-r*0.06, lr*0.94, lr*0.62, 0, 0, TAU); c.fill(); }
+    // warm rim on the sun side
+    c.globalAlpha = alpha*0.5; c.fillStyle = '#fff3d8';
+    for (const [lx,ly,lr] of lobes){ c.beginPath(); c.ellipse(lx-lr*0.22, ly-r*0.16, lr*0.62, lr*0.38, 0, 0, TAU); c.fill(); }
     c.restore();
   }
 }
+
 /** the hero bridge silhouette, used in several scenes */
 function heroBridge(cx, deckY, span, {depth=0, towers=true, t=0}={}){
   const L=cx-span, R=cx+span;
@@ -74,6 +88,7 @@ export const titleCard = {
   framings:[{x:0,y:26,zoom:1.0}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
+    D.textScreen('TRUSS BRIDGE  ·  TRIANGLES IN SERIES', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62), align:'center'});
     const p = shot.p;
     const n = 44, L=-560, R=560, deckY=492;
 
@@ -256,48 +271,125 @@ export const openLookDown = {
 export const p1System = {
   part:'system', profile:{min:2.4,target:3.6,max:7.0},
   framings:[
-    {x:0,y:10,zoom:1.3},{x:-110,y:0,zoom:1.45},{x:90,y:-20,zoom:1.38},{x:0,y:40,zoom:1.55},
+    {x:0,y:30,zoom:0.98},{x:-90,y:20,zoom:1.12},{x:80,y:-6,zoom:1.06},{x:0,y:40,zoom:1.2},
   ],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    // schematic: labelled bridge elevation in isometric-ish 2.5D
-    const dy=430;
-    const L=-520,R=520;
-    soil(L-40,R+40,dy+150,{depth:0.15,h:200,color:'#cbb79a'});
-    // foundations
-    for (const x of [L+120, 0, R-120]){
-      footing(x, dy+150, 150, 40, {depth:0.15});
-      pier(x, dy+30, dy+152, 34, {depth:0.15});
+    const dy=356, L=-520, R=520;
+    const groundY = dy+186;
+
+    // ---- ground in section: topsoil, subsoil, rock, with hatching and a water table
+    const soilTop = groundY;
+    poly([[L-140,soilTop],[R+140,soilTop],[R+140,soilTop+150],[L-140,soilTop+150]],
+         '#cdbba0', null, 0, 0.13);
+    for (const [y0,h,c] of [[soilTop,34,'#c3ae92'],[soilTop+34,44,'#b7a284'],[soilTop+78,72,'#a3907a']]){
+      poly([[L-140,y0],[R+140,y0],[R+140,y0+h],[L-140,y0+h]], c, null, 0, 0.135);
     }
-    deck(L,R,dy,{depth:0.15, thick:16});
-    // girders
-    for (const y of [dy+30]) girder(L+20,R-20,y,{depth:0.15});
-    // abutments
-    for (const x of [L-10, R+10]) pier(x, dy+16, dy+150, 40, {depth:0.15, color:C.concrete});
-    // load path pulses flowing down
-    const flow = (t*0.8)%1;
-    const nodes=[[0,dy-10],[0,dy+34],[0,dy+90],[0,dy+150],[0,dy+196]];
-    nodes.forEach((n,i)=>{
-      const u=clamp(flow*4-i);
-      if (u>0 && u<1) circle(n[0], n[1], 9*(1-u*0.4), withAlpha(C.amber,0.85-u*0.6), null,0,0.15);
-    });
-    // animated downward load
+    // strata lines + aggregate specks, so the ground is a material
+    for (let i=0;i<5;i++){
+      const y = soilTop+6+i*32;
+      line([[L-140,y],[R+140,y-4]], withAlpha(C.ink,0.10), 1.3, 0.14);
+    }
+    for (let i=0;i<26;i++){
+      const x = L-120+((i*97)%1200), y = soilTop+18+((i*53)%120);
+      circle(x, y, 1.6+((i*7)%3), withAlpha(C.ink,0.16), null, 0, 0.145);
+    }
+    // water table
+    line([[L-140,soilTop+52],[R+140,soilTop+52]], withAlpha('#5b93b8',0.45), 2.4, 0.146);
+    D.text('WATER TABLE', R-60, soilTop+66, {size:11, color:withAlpha('#3c6c8c',0.85), depth:0.146, align:'right'});
+
+    // ---- abutments at each end, sunk into the ground
+    for (const x of [L-14, R+14]){
+      box(x, dy+96, 84, 210, C.concrete,
+        {top:shade(C.concrete,0.16), side:shade(C.concreteDark,-0.12), sideW:18, sideH:11,
+         stroke:withAlpha(C.ink,0.42), lw:1.6, depth:0.14});
+      hatch([[x-40,dy-6],[x+40,dy-6],[x+40,dy+196],[x-40,dy+196]],
+            {gap:16, depth:0.15, alpha:0.11, lw:1.0});
+      // wing wall, to the outside
+      const sgn = x<0?-1:1;
+      poly([[x+sgn*42,dy-6],[x+sgn*150,dy+26],[x+sgn*150,dy+96],[x+sgn*42,dy+96]],
+           shade(C.concreteMid,-0.04), withAlpha(C.ink,0.35), 1.3, 0.13);
+    }
+
+    // ---- piers on pile caps, with visible piles going into the ground
+    for (const x of [-180, 180]){
+      // pile cap
+      box(x, groundY+22, 130, 44, C.concreteDark,
+        {top:shade(C.concreteMid,0.06), side:shade(C.concreteDark,-0.24), sideW:16, sideH:9,
+         stroke:withAlpha(C.ink,0.45), lw:1.5, depth:0.15});
+      // piles
+      for (const px of [-44, 0, 44]){
+        box(x+px, groundY+96, 22, 116, shade(C.concreteDark,-0.10),
+          {stroke:withAlpha(C.ink,0.4), lw:1.2, depth:0.16});
+        line([[x+px-8, groundY+140],[x+px+8, groundY+140]], withAlpha(C.ink,0.22), 1.6, 0.165);
+      }
+      // pier shaft
+      poly([[x-30,dy+22],[x+30,dy+22],[x+44,groundY+2],[x-44,groundY+2]],
+           C.concreteMid, withAlpha(C.ink,0.42), 1.6, 0.15);
+      poly([[x+8,dy+22],[x+30,dy+22],[x+44,groundY+2],[x+14,groundY+2]],
+           shade(C.concreteMid,-0.12), null, 0, 0.152);
+      // bearings
+      box(x, dy+14, 74, 16, C.steelDark,
+        {top:shade(C.steelLight,0.1), side:shade(C.steelDark,-0.2), sideW:8, sideH:5,
+         stroke:withAlpha(C.ink,0.42), lw:1.3, depth:0.17});
+    }
+
+    // ---- deck, girders, parapet, road markings
+    deck(L,R,dy,{depth:0.15, thick:18});
+    girder(L+20, R-20, dy+30, {depth:0.15, d:18});
+    // girder web stiffeners
+    for (let x=L+40;x<=R-40;x+=48)
+      line([[x, dy+22],[x, dy+40]], withAlpha(C.ink,0.20), 1.4, 0.155);
+    // road surface with centre line and kerbs
+    const roadY = dy-11;
+    for (let x=L+10;x<R-10;x+=46){
+      if (Math.abs(x) < 26) continue;                 // leave the expansion joint clear
+      line([[x, roadY],[x+26, roadY]], withAlpha('#f0ede4',0.85), 2.6, 0.158);
+    }
+    for (const sgn of [-1,1]) line([[sgn*L, dy-18],[sgn*R, dy-18]], C.concreteLight||C.concrete, 2.4, 0.157);
+
+    // ---- expansion joint at midspan: two finger plates and a gap
+    const jg = 7 + 3*Math.sin(t*1.1);
+    for (const sgn of [-1,1]){
+      box(sgn*(jg+13), dy+2, 26, 20, C.steelLight,
+        {top:shade(C.steelLight,0.16), side:shade(C.steelDark,-0.12), sideW:6, sideH:4,
+         stroke:withAlpha(C.ink,0.4), lw:1.2, depth:0.19});
+      for (let k=0;k<3;k++) line([[sgn*(jg+20), dy-4+k*6],[sgn*(jg+6), dy-4+k*6]], withAlpha(C.ink,0.3), 1.2, 0.191);
+    }
+    box(0, dy+6, jg*2, 16, '#20242a', {depth:0.18});
+
+    // ---- load path: pulses running deck -> girder -> bearing -> pier -> pile
+    const flow = (t*0.55)%1;
+    for (const x of [-180, 180]){
+      const path=[[x,dy-14],[x,dy+34],[x,dy+42],[x,groundY],[x,groundY+150]];
+      for (let i=0;i<3;i++){
+        const u=((flow + i/3)%1);
+        const seg = Math.min(path.length-2, Math.floor(u*(path.length-1)));
+        const f = u*(path.length-1) - seg;
+        const p0=path[seg], p1=path[seg+1];
+        const px = mix(p0[0],p1[0],f), py = mix(p0[1],p1[1],f);
+        circle(px, py, 7+2*Math.sin(u*6), withAlpha(C.amber, 0.85*(1-u)), null, 0, 0.2);
+      }
+    }
+    // ---- traffic: one truck and two cars, so the load has a source
     for (let i=0;i<3;i++){
-      const u=((t*0.55+i/3)%1);
-      const x=-380+i*380;
-      arrow(x, dy-104, 0, 72, withAlpha(C.amberDeep, 0.95*(1-Math.abs(u-0.5)*1.3)), 6, 0.15);
+      const x = -420 + ((t*95 + i*300) % 840);
+      vehicle(i===1?'truck':'car', x, dy-30, i===1?1.0:0.86, {depth:0.19, squash:0.16, t});
     }
-    // labels
-    const la=clamp((shot.p-0.10)/0.25);
-    const labelsOn = la>0.1;
-    if (labelsOn){
-      const a=easeOut(clamp((shot.p-0.10)/0.3));
-      ctx.save(); ctx.globalAlpha=a;
-      label('DECK',      -210, dy-40, C.asphalt, 0.15, 17);
-      label('GIRDER',    150, dy+34, '#fff', 0.15, 17);
-      label('PIER',      0,   dy+104, '#fff', 0.15, 17);
-      label('FOOTING',   -60, dy+186, '#fff', 0.15, 17);
-      label('ABUTMENT',  R+70, dy+74, '#fff', 0.15, 17);
+
+    // ---- labels, with leader lines, revealed progressively
+    const la=easeOut(clamp((shot.p-0.08)/0.32));
+    if (la>0.02){
+      ctx.save(); ctx.globalAlpha=la;
+      const L1=(txt,wx,wy,tx,ty)=> { line([[wx,wy],[tx,ty]], withAlpha(C.ink,0.45), 1.4, 0.3);
+                                     label(txt, tx, ty-16, '#fff', 0.31, 14); };
+      L1('DECK',      -300, roadY-2,  -300, 150);
+      L1('GIRDER',     160, dy+30,     340, 196);
+      L1('BEARING',    180, dy+14,     420, 150);
+      L1('PIER',      -180, dy+120,   -398, 232);
+      L1('PILE CAP',   180, groundY+22, 430, groundY+8);
+      L1('ABUTMENT', L-14, dy+120,  L+96, 300);
+      label('EXPANSION JOINT', 0, dy+104, '#fff', 0.31, 13);
       ctx.restore();
     }
   }
@@ -460,35 +552,86 @@ export const p2Many = {
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
     const ground=430;
-    // three supports + a continuous beam
+    // ---- ground in section, so the supports stand on something
+    poly([[-700,ground],[-700,ground+150],[700,ground+150],[700,ground]],
+         '#cdbba0', null, 0, 0.05);
+    for (const [y0,h,c] of [[ground,32,'#c3ae92'],[ground+32,50,'#b7a284'],[ground+82,68,'#a3907a']])
+      poly([[-700,y0],[700,y0],[700,y0+h],[-700,y0+h]], c, null, 0, 0.06);
+    for (let i=0;i<22;i++){
+      const x=-680+((i*97)%1360), y=ground+14+((i*53)%118);
+      circle(x, y, 1.6+((i*7)%3), withAlpha(C.ink,0.16), null, 0, 0.07);
+    }
+    // grass tufts on the surface line
+    for (let i=0;i<46;i++){
+      const x=-690+((i*61)%1380);
+      line([[x,ground],[x+3,ground-9-((i*17)%7)]], withAlpha(C.hillDark,0.35), 1.7, 0.08);
+    }
+    // ---- three supports + a continuous beam, each on its own footing
     const xs=[-260,0,260];
     xs.forEach((x,i)=>{
       const top=ground-120+Math.sin(i*1.7)*8;
       box(x, (top+ground)/2, 22, ground-top, C.concreteMid,
         {top:shade(C.concreteMid,0.15),side:shade(C.concreteMid,-0.2),sideW:12,sideH:7,
          stroke:withAlpha(C.ink,0.35),lw:1.2,depth:0.15});
-      groundShadow(x, ground+4, 60, 12, 0.2, 0.15);
+      // footing pad, sunk into the ground
+      box(x, ground+16, 96, 34, C.concreteDark,
+        {top:shade(C.concreteMid,0.06), side:shade(C.concreteDark,-0.24), sideW:12, sideH:7,
+         stroke:withAlpha(C.ink,0.4), lw:1.3, depth:0.14});
+      for (let k=0;k<3;k++) line([[x-34+k*34, ground+4],[x-34+k*34, ground+30]], withAlpha(C.ink,0.16), 1.2, 0.145);
+      groundShadow(x, ground+36, 60, 12, 0.18, 0.15);
     });
     const beamY = ground-128;
     box(0, beamY, 700, 26, C.steelMid,
       {top:shade(C.steelMid,0.2),side:shade(C.steelMid,-0.22),sideW:16,sideH:9,
        stroke:withAlpha(C.ink,0.4),lw:1.3,depth:0.2});
-    // load spread arrows
-    xs.forEach((x,i)=>{
-      const a=clamp(shot.p*2.4-i*0.35);
-      if(a>0){
-        ctx.save(); ctx.globalAlpha=a;
-        arrow(x, beamY-96, 0, 58, C.amberDeep, 4, 0.25);
-        ctx.restore();
+    // web stiffeners and a plank deck on top, so it reads as built, not drawn
+    for (let x=-330;x<=330;x+=44) line([[x, beamY-12],[x, beamY+12]], withAlpha(C.ink,0.18), 1.3, 0.21);
+    for (let x=-340;x<=340;x+=40)
+      box(x, beamY-20, 38, 10, '#c9a06a',
+        {top:'#d8b07a', side:'#a8834f', sideW:5, sideH:3, stroke:withAlpha(C.ink,0.28), lw:1.0, depth:0.22});
+    // load spread: each block's weight fans out into the two nearest supports,
+    // which is the whole idea of the shot
+    const spread = clamp((shot.p-0.15)/0.4);
+    if (spread>0){
+      ctx.save(); ctx.globalAlpha = easeOut(spread);
+      for (let i=0;i<3;i++){
+        const x = xs[i];
+        const targets = [xs[Math.max(0,i-1)], xs[Math.min(2,i+1)]];
+        for (const tx of targets){
+          const midX = (x+tx)/2, midY = beamY+52;
+          ctx.save();
+          ctx.strokeStyle = withAlpha(C.amberDeep, 0.55); ctx.lineWidth = 3.4;
+          ctx.beginPath();
+          for (let k=0;k<=18;k++){
+            const u=k/18;
+            const px = mix(x, tx, u), py = beamY+8 + Math.sin(u*Math.PI)*44;
+            k?ctx.lineTo(...D.p(px,py,0.24)):ctx.moveTo(...D.p(px,py,0.24));
+          }
+          ctx.stroke(); ctx.restore();
+        }
+        arrow(x, beamY-96, 0, 58, C.amberDeep, 4.5, 0.25);
       }
-    });
-    // weight blocks on top
+      // reaction arrows pushing back up under each support
+      for (const x of xs) arrow(x, beamY+96, 0, -34, withAlpha(C.compression,0.8), 4, 0.23);
+      ctx.restore();
+    }
+    // weight blocks on top, strapped and labelled
     for (let i=0;i<3;i++){
       const x=xs[i];
       box(x, beamY-120, 96, 40, C.amber,
         {top:shade(C.amber,0.24),side:shade(C.amber,-0.2),sideW:12,sideH:8,
          stroke:shade(C.amber,-0.35),lw:1.4,depth:0.3});
+      line([[x-18, beamY-142],[x-18, beamY-100]], withAlpha('#5c4630',0.5), 3, 0.31);
+      line([[x+18, beamY-142],[x+18, beamY-100]], withAlpha('#5c4630',0.5), 3, 0.31);
+      D.text('8 t', x, beamY-120, {size:15, color:'#4a3620', depth:0.32});
     }
+    // a scale ruler on the right edge, for scale
+    line([[420,beamY-190],[420,ground+120]], withAlpha(C.ink,0.35), 2, 0.1);
+    for (let i=0;i<=6;i++){
+      const y = beamY-190+i*((ground+310-beamY)/6);
+      line([[420,y],[436,y]], withAlpha(C.ink,0.35), 1.8, 0.1);
+    }
+    D.text('10 m', 470, beamY-190, {size:12, color:withAlpha(C.ink,0.5), depth:0.1});
     // deflection line, exaggerated then springing back
     const load = 0.4+0.6*Math.sin(t*1.6)*0.5+0.3;
     ctx.save();
@@ -512,6 +655,36 @@ export const p3Compression = {
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
     const cy=330;
+    // a side elevation, so the spring has a place in the world
+    const gY = 596;
+    D.hills ? null : null;
+    poly([[-760,gY],[-760,gY-26],[760,gY-26],[760,gY]], withAlpha('#cdbba0',0.55), null, 0, -0.2);
+    for (let i=0;i<40;i++){
+      const x = -740+((i*97)%1480);
+      line([[x,gY-26],[x+8,gY-38-((i*29)%12)]], withAlpha(C.hillDark,0.25), 1.8, -0.2);
+    }
+    // a column with a load on it, upper left: compression in the wild
+    {
+      const cxp=-430;
+      box(cxp, gY-140, 66, 230, C.concreteMid,
+        {top:shade(C.concrete,0.1), side:shade(C.concreteDark,-0.1), sideW:14, sideH:9,
+         stroke:withAlpha(C.ink,0.42), lw:1.5, depth:0.05});
+      hatch([[cxp-30,gY-250],[cxp+30,gY-250],[cxp+30,gY-30],[cxp-30,gY-30]],
+            {gap:20, depth:0.06, alpha:0.12, lw:1.0});
+      box(cxp, gY-292, 130, 56, C.steelDark,
+        {top:shade(C.steelLight,0.1), side:shade(C.steelDark,-0.24), sideW:14, sideH:9,
+         stroke:withAlpha(C.ink,0.42), lw:1.4, depth:0.06});
+      arrow(cxp, gY-320, 0, 24, C.tension, 5, 0.07);
+      label('COLUMN', cxp, gY-380, '#fff', 0.2, 12);
+      // the load squeezing the column from both sides
+      for (let k=0;k<3;k++){
+        const yy = gY-150+k*46;
+        arrow(cxp-96, yy, 46, 0, withAlpha(C.compression,0.9), 4.5, 0.16);
+        arrow(cxp+96, yy, -46, 0, withAlpha(C.compression,0.9), 4.5, 0.16);
+      }
+    }
+    // a fistful of arrows and a callout: the same story, smaller
+    D.textScreen('COMPRESSION  ·  SQUEEZE', D.WIDTH/2, 78, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
     // spring between hands, squeezing
     const sq1 = 0.5+0.5*Math.sin(t*2.2);
     const halfW = mix(210, 120, sq1);
@@ -532,6 +705,11 @@ export const p3Compression = {
     arrow(-halfW-30, cy,  40*a, 0, C.compression, 5, 0.3);
     arrow( halfW+30, cy, -40*a, 0, C.compression, 5, 0.3);
     label('COMPRESSION', 0, cy-96, '#fff', 0.3, 16);
+    // coil stress lines and a section of the wire
+    for (let i=0;i<coils;i++){
+      const u=(i+0.5)/coils, x=-halfW+2*halfW*u;
+      line([[x, cy-34],[x, cy+34]], withAlpha(C.tension,0.18+0.12*Math.sin(t*3+i)), 2, 0.22);
+    }
     // crushed can
     ctx.save(); ctx.globalAlpha=clamp((shot.p-0.45)/0.3);
     const cx2=0, cy2=470;
@@ -555,34 +733,99 @@ export const p3Tension = {
   framings:[{x:0,y:0,zoom:1.0},{x:40,y:-20,zoom:1.3},{x:-60,y:0,zoom:1.12}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    const cy=310;
+    const cy=300;
+    D.textScreen('TENSION  ·  PULL', D.WIDTH/2, 76, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
+    // a suspension hanger in place, on the right: tension doing its actual job
+    {
+      const hx=330;
+      // cable profile: a shallow catenary over this stretch of span
+      const cableY = (x)=> 96 + Math.cos((x-hx)/170*1.15)*28;
+      ctx.save();
+      ctx.strokeStyle=withAlpha(C.ink,0.6); ctx.lineWidth=4.5; ctx.lineCap='round';
+      ctx.beginPath();
+      for (let i=0;i<=30;i++){
+        const x=hx-168+336*i/30;
+        i?ctx.lineTo(...D.p(x,cableY(x),0.05)):ctx.moveTo(...D.p(x,cableY(x),0.05));
+      }
+      ctx.stroke();
+      // two tower tops holding it
+      for (const sgn of [-1,1]){
+        box(hx+sgn*172, 150, 18, 120, C.concreteMid,
+          {top:shade(C.concrete,0.14), side:shade(C.concreteDark,-0.12), sideW:8, sideH:5,
+           stroke:withAlpha(C.ink,0.4), lw:1.3, depth:0.04});
+      }
+      ctx.restore();
+      // hangers, each stretched a little
+      for (let k=0;k<6;k++){
+        const x = hx-100+k*40;
+        line([[x,cableY(x)],[x,cy+96]], withAlpha(C.steelLight,0.95), 2.6, 0.12);
+        // a collar where the hanger grips the cable
+        circle(x, cableY(x), 3.4, C.steelDark, null, 0, 0.125);
+      }
+      // deck under it
+      box(hx, cy+100, 300, 16, C.asphalt,
+        {top:'#5f656d', side:C.asphaltDark, sideW:12, sideH:8, stroke:withAlpha(C.ink,0.4), lw:1.4, depth:0.14});
+      // a load hanging from the deck
+      box(hx, cy+150, 90, 54, C.amberDeep,
+        {top:shade(C.amber,0.2), side:shade(C.amberDeep,-0.22), sideW:12, sideH:8,
+         stroke:shade(C.amberDeep,-0.4), lw:1.4, depth:0.16});
+      D.text('LOAD', hx, cy+150, {size:15, color:'#fff', depth:0.17});
+      label('SUSPENDER IN TENSION', hx, cy+256, '#fff', 0.2, 12);
+      // the tension arrows on this hanger set
+      for (let k=1;k<5;k++){
+        const x = hx-100+k*40 + 20;
+        arrow(x, cy+40, 0, -26, withAlpha(C.tension,0.55), 3, 0.18);
+      }
+    }
     const stretch = 0.5+0.5*Math.sin(t*2.0+1);
-    const halfW = mix(150, 250, stretch);
+    const halfW = mix(140, 215, stretch);
     // rubber band
     ctx.save();
     ctx.strokeStyle=C.tension; ctx.lineWidth=5; ctx.setLineDash([]);
     ctx.beginPath();
     for(let i=0;i<=30;i++){
-      const u=i/30, x=-halfW+2*halfW*u;
+      const u=i/30, x=-300+(-halfW+2*halfW*u)*0.55;
       const y=cy + Math.sin(u*Math.PI*6)*10*(1.4-stretch*0.8);
       i?ctx.lineTo(...D.p(x,y,0.2)):ctx.moveTo(...D.p(x,y,0.2));
     }
     ctx.stroke(); ctx.restore();
     // rings at the ends
-    for (const s of [-1,1]) circle(s*halfW, cy, 15, '#fff', C.tension, 3.5, 0.25);
-    hand(-halfW-105, cy+4, 1.15,{depth:0.35, rot:0.0, flip:1});
-    hand( halfW+105, cy+4, 1.15,{depth:0.35, rot:0.0, flip:-1});
+    for (const s of [-1,1]) circle(-300+s*halfW*0.55, cy, 15, '#fff', C.tension, 3.5, 0.25);
+    hand(-300-halfW*0.55-96, cy+4, 1.0,{depth:0.35, rot:0.0, flip:1});
+    hand(-300+halfW*0.55+96, cy+4, 1.0,{depth:0.35, rot:0.0, flip:-1});
     // outward arrows grow with stretch
-    arrow(-halfW-40, cy, -50*stretch-10, 0, C.tension, 5, 0.3);
-    arrow( halfW+40, cy,  50*stretch+10, 0, C.tension, 5, 0.3);
-    label('TENSION', 0, cy-110, '#fff', 0.3, 16);
+    arrow(-300-halfW*0.55-34, cy, -40*stretch-10, 0, C.tension, 5, 0.3);
+    arrow(-300+halfW*0.55+34, cy,  40*stretch+10, 0, C.tension, 5, 0.3);
+    label('TENSION', -300, cy-104, '#fff', 0.3, 15);
     // a stretched member with necking
     ctx.save(); ctx.globalAlpha=clamp((shot.p-0.42)/0.28);
-    const y2=500, w=mix(60,34,stretch);
-    roundRect(0,y2,420,36,18, C.steelLight, shade(C.steelDark,-0.05), 2.2, 0.3);
-    roundRect(0,y2,420,mix(36,18,stretch),9, C.steelLight, shade(C.steelDark,-0.05), 2.0, 0.32);
-    arrow(-250,y2,-40,-40,C.tension,5,0.4);
-    arrow( 250,y2, 40,-40,C.tension,5,0.4);
+    const y2=520;
+    // a bar necking down as it is pulled
+    // one member, necking in the middle as it is pulled: a single silhouette
+    {
+      // a bar of constant section that necks over a short gauge length
+      const half = mix(15, 8, stretch), w = 210, x0 = -210;
+      const gauge = 46;
+      poly([[x0-w,y2-17],[x0-gauge-90,y2-17],[x0-gauge,y2-half],[x0+gauge,y2-half],
+            [x0+gauge+90,y2-17],[x0+w,y2-17],
+            [x0+w,y2+17],[x0+gauge+90,y2+17],[x0+gauge,y2+half],[x0-gauge,y2+half],
+            [x0-gauge-90,y2+17],[x0-w,y2+17]],
+           C.steelLight, shade(C.steelDark,-0.08), 2.2, 0.30);
+      line([[x0-w+12,y2-11],[x0+gauge+80,y2-11]], withAlpha('#ffffff',0.5), 2.4, 0.31);
+      line([[x0-gauge-80,y2+11],[x0+w-12,y2+11]], withAlpha(C.ink,0.14), 2.2, 0.31);
+      for (let k=0;k<5;k++){
+        const x=x0-180+k*90;
+        if (Math.abs(x-x0) < gauge+30) continue;
+        circle(x, y2, 3.4, withAlpha(C.ink,0.28), null, 0, 0.315);
+      }
+      // measurement ticks either side of the neck
+      for (const sgn of [-1,1])
+        line([[x0+sgn*(gauge+4), y2-half-10],[x0+sgn*(gauge+4), y2+half+10]],
+             withAlpha(C.tension,0.75), 2.2, 0.32);
+    }
+    arrow(-460,y2, -44,-30,C.tension,5,0.4);
+    arrow( 40,y2,  44,-30,C.tension,5,0.4);
+    label('NECKING', -210, y2-52, '#fff', 0.4, 12);
     ctx.restore();
   }
 };
@@ -590,45 +833,112 @@ export const p3Tension = {
 /* ==================================== PART 3 - CONCRETE + STEEL ======= */
 export const p3ConcreteSteel = {
   part:'forces', profile:{min:2.2,target:3.2,max:6.0},
-  framings:[{x:0,y:0,zoom:1.0},{x:0,y:-40,zoom:1.3},{x:90,y:10,zoom:1.1}],
+  framings:[{x:0,y:-6,zoom:1.02},{x:0,y:-6,zoom:1.18},{x:40,y:0,zoom:1.08}],
   draw(ctx,t,shot){
-    BD.paperPlate({tint:'#f8a72b'});
-    // a beam in section, bending: compression top, tension bottom
-    const bend = 0.5+0.5*Math.sin(t*1.5);
-    const L=-440,R=440, y=360;
-    const A=26;
-    const top=[],bot=[];
-    for(let i=0;i<=40;i++){
-      const u=i/40, x=L+(R-L)*u;
-      const dy=Math.sin(u*Math.PI)*A*bend;
-      top.push([x, y-24+dy]); bot.push([x, y+24+dy]);
+    BD.paperPlate({tint:'#c46a4a'});
+    const dy=392, L=-430, R=430;          // fitted to frame: hands stay visible
+    const topY=dy-74, botY=dy+74;          // a deep member, so the section reads
+    const sag = Math.sin(t*1.5)*3.0;
+    D.textScreen('REINFORCED CONCRETE  ·  SECTION THROUGH A BEAM', D.WIDTH/2, 74,
+                 {size:18, color:withAlpha(C.ink,0.62), align:'center'});
+
+    // ---- supports
+    for (const x of [L+58, R-58]){
+      poly([[x-26,dy+82],[x+26,dy+82],[x+50,dy+140],[x-50,dy+140]],
+           C.concreteDark, withAlpha(C.ink,0.45), 1.5, 0.1);
+      hatch([[x-24,dy+86],[x+24,dy+86],[x+48,dy+136],[x-48,dy+136]],
+            {gap:9, depth:0.11, alpha:0.18, lw:0.9});
+      D.groundShadow(x, dy+146, 60, 11, 0.16, 0.1);
     }
-    const shape=[...top, ...bot.slice().reverse()];
-    poly(shape, C.concreteMid, withAlpha(C.ink,0.3), 1.4, 0.15);
-    // steel bars along the bottom
-    const bars=[];
-    for(let i=0;i<=40;i++){ const u=i/40,x=L+(R-L)*u; const dy=Math.sin(u*Math.PI)*A*bend; bars.push([x,y+16+dy]); }
-    line(bars, C.tension, 5, 0.2);
-    const bars2=bars.map(([x,yy])=>[x,yy+10]);
-    line(bars2, shade(C.tension,-0.12), 4, 0.2);
-    // force labels
-    for(let i=0;i<5;i++){
-      const u=(i+0.5)/5, x=L+(R-L)*u, dy=Math.sin(u*Math.PI)*A*bend;
-      const a=clamp(shot.p*2.2-i*0.22);
-      if(a>0){
-        ctx.save();ctx.globalAlpha=a;
-        arrow(x, y-26+dy, 0, 26, C.compression, 3.5, 0.25);
-        arrow(x, y+26+dy, 0, -26, C.tension, 3.5, 0.25);
-        ctx.restore();
+
+    // ---- the member. Two tones so it reads as a solid block, not glass.
+    poly([[L,topY],[R,topY],[R,botY+sag],[L,botY-sag]],
+         shade(C.concreteMid, -0.02), withAlpha(C.ink,0.5), 2, 0.15);
+    poly([[L,topY],[R,topY],[R,topY+22],[L,topY+22]],
+         shade(C.concrete, 0.04), null, 0, 0.152);
+    poly([[L,botY-sag-16],[R,botY+sag-16],[R,botY+sag],[L,botY-sag]],
+         shade(C.concreteDark, -0.04), null, 0, 0.152);
+    // compression zone at the top fibre, tension zone at the soffit
+    poly([[L,topY],[R,topY],[R,topY+26],[L,topY+26]],
+         withAlpha(C.compression, 0.30), null, 0, 0.16);
+    poly([[L,botY-sag-22],[R,botY+sag-22],[R,botY+sag],[L,botY-sag]],
+         withAlpha(C.tension, 0.24), null, 0, 0.16);
+    // aggregate, formwork joints, and a chipped corner or two
+    for (let i=0;i<5;i++)
+      stipple(L+90+i*180, dy, 150, 110, {n:34, depth:0.17, seed:i*5, size:3.2, alpha:0.17});
+    for (let i=1;i<8;i++){
+      const x = L+(R-L)*i/8;
+      line([[x, topY+2],[x, botY-2]], withAlpha(C.ink,0.12), 1.5, 0.17);
+    }
+    for (let i=0;i<7;i++){
+      const x = L-10+i*14;
+      poly([[x,botY-sag+4],[x+9,botY-sag+12],[x+2,botY-sag+18]], withAlpha(C.concreteDark,0.5), null, 0, 0.175);
+    }
+
+    // ---- reinforcement: two rows of bars with stirrups and tie wire
+    for (const yy of [botY-30, botY-16]){
+      const pts=[];
+      for (let i=0;i<=16;i++){ const u=i/16; pts.push([L+ (R-L)*u, yy + Math.sin(u*Math.PI)*sag]); }
+      line(pts, '#c0392b', 5, 0.19);
+      for (let k=0;k<8;k++){
+        const u=(k+0.5)/8;
+        circle(L+(R-L)*u, yy+Math.sin(u*Math.PI)*sag, 5.2, '#8e2f24', withAlpha('#5c1f17',0.8), 1, 0.20);
+        circle(L+(R-L)*u-1.4, yy+Math.sin(u*Math.PI)*sag-1.4, 1.6, withAlpha('#ffffff',0.4), null, 0, 0.205);
       }
     }
-    label('CONCRETE - COMPRESSION', 0, y-96, '#fff', 0.3, 14);
-    label('STEEL BARS - TENSION',   0, y+100, '#fff', 0.3, 14);
-    // two hands doing the superhero partnership
-    ctx.save(); ctx.globalAlpha=clamp((shot.p-0.45)/0.3);
-    hand(-330, 520, 1.2,{depth:0.5, rot:-0.2, flip:1, tone:'#e9c9a5'});
-    hand( 330, 520, 1.2,{depth:0.5, rot:0.2, flip:-1, tone:'#e9c9a5'});
-    ctx.restore();
+    for (let k=0;k<8;k++){
+      const u=(k+0.08)/8, x=L+(R-L)*u;
+      line([[x, topY+6],[x, botY-6]], withAlpha('#8e2f24',0.42), 2.6, 0.185);
+      line([[x-14, topY+6],[x+14, topY+6]], withAlpha('#8e2f24',0.3), 2, 0.185);
+    }
+    // end-on rebar, so the cage reads as three-dimensional
+    circle(L+22, topY+44, 7.5, '#b8553f', withAlpha(C.ink,0.55), 1.3, 0.215);
+    circle(L+22, botY-26, 7.5, '#b8553f', withAlpha(C.ink,0.55), 1.3, 0.215);
+    line([[L+22, topY+44],[L+96, topY+40]], withAlpha(C.ink,0.4), 1.4, 0.214);
+    label('REBAR', L+150, topY+34, '#fff', 0.3, 12);
+
+    // ---- the load: a block bearing down on the top fibre
+    const load = easeOut(clamp((shot.p-0.06)/0.26));
+    if (load>0){
+      const drop = (1-load)*120;
+      box(0, topY-96+drop, 150, 62, C.steelDark,
+        {top:shade(C.steelLight,0.09), side:shade(C.steelDark,-0.26), sideW:16, sideH:10,
+         stroke:withAlpha(C.ink,0.45), lw:1.6, depth:0.32});
+      D.text('LOAD', 0, topY-96+drop, {size:20, color:'#fff', depth:0.34});
+      for (let k=0;k<3;k++){
+        const lx = -46+k*46;
+        arrow(lx, topY-52+drop, 0, 34*(0.6+0.4*Math.sin(t*3+k)), withAlpha(C.tension,0.9), 5, 0.33);
+      }
+    }
+
+    // ---- force arrows
+    const u2 = clamp((shot.p-0.10)/0.30);
+    if (u2>0){
+      ctx.save(); ctx.globalAlpha = easeOut(u2);
+      for (let k=0;k<3;k++){
+        const u = 0.28 + k*0.22, x = L+(R-L)*u;
+        const len = 30 + 22*Math.sin(t*2+k);
+        arrow(x-len, topY+13,  len, 0, withAlpha(C.compression,0.95), 6, 0.4);
+        arrow(x+len, topY+13, -len, 0, withAlpha(C.compression,0.95), 6, 0.4);
+        arrow(x-60,  botY+34, -len, 0, withAlpha(C.tension,0.95), 6, 0.4);
+        arrow(x+60,  botY+34,  len, 0, withAlpha(C.tension,0.95), 6, 0.4);
+      }
+      label('CONCRETE · COMPRESSION', -230, topY-52, '#fff', 0.45, 14);
+      label('STEEL BARS · TENSION',    210, botY+86, '#fff', 0.45, 14);
+      ctx.restore();
+    } else {
+      // early in the shot the material is just standing there, unloaded
+      label('LOAD NOT APPLIED YET', 0, topY-52, '#fff', 0.3, 13);
+    }
+
+    // ---- the two hands, squeezing from each end
+    const squeeze = 0.5+0.5*Math.sin(t*2.2);
+    hand(L-30-squeeze*10, dy+2, 1.0, {depth:0.42, rot:Math.PI/2, tone:'#efd0ae', sleeve:C.navy});
+    hand(R+30+squeeze*10, dy+2, 1.0, {depth:0.42, rot:-Math.PI/2, flip:-1, tone:'#e0b992', sleeve:C.navyMid});
+    for (let k=0;k<4;k++){
+      line([[L+6, dy-22+k*14],[L+22+squeeze*7, dy-22+k*14]], withAlpha(C.ink,0.26), 2.2, 0.41);
+      line([[R-6, dy-22+k*14],[R-22-squeeze*7, dy-22+k*14]], withAlpha(C.ink,0.26), 2.2, 0.41);
+    }
   }
 };
 
@@ -637,8 +947,12 @@ export const p4Triangles = {
   part:'truss', profile:{min:2.0,target:3.0,max:6.5},
   framings:[{x:0,y:0,zoom:1.0},{x:-120,y:-20,zoom:1.15},{x:100,y:20,zoom:1.05},{x:0,y:-50,zoom:1.25}],
   draw(ctx,t,shot){
-    sky();
-    terrain(560,{depth:0.6});
+    sky(); clouds(150,-0.7,t,5,0.6);
+    // a river gorge: far ridge, water, near bank. The truss spans the water.
+    D.hills(392,54,5.1,C.hillFar,-0.72,80);
+    D.hills(424,38,9.3,C.hillMid,-0.55,70);
+    water(470,t,{depth:0.3,calm:0.55,h:900});
+    terrain(596,{depth:0.62});
     const dy=430;
     const L=-540,R=540, top=dy-150, bot=dy-14;
     const T=trussMembers(L,R,top,bot,10,{depth:0.1});
@@ -658,8 +972,27 @@ export const p4Triangles = {
         const isDiag = Math.abs(m.a[1]-m.b[1])>8;
         return isDiag ? C.compression : C.tension;
       }});
-    label('TENSION', -360, top-40, '#fff', 0.15,14);
-    label('COMPRESSION', 340, bot+50, '#fff', 0.15,14);
+    // piers at each end, so the truss is standing on something
+    for (const x of [L-30, R+30]){
+      S.pier(x, bot, 596, 54, {depth:0.12, color:C.concreteMid});
+      D.groundShadow(x, 600, 60, 12, 0.18, 0.12);
+    }
+    // gusset plates at every panel point, and a legend keyed to the member colours
+    for (let i=0;i<=10;i++){
+      const x=L+(R-L)*i/10;
+      circle(x, top, 5.2, C.steelLight, withAlpha(C.ink,0.5), 1.2, 0.13);
+      circle(x, bot, 5.2, C.steelLight, withAlpha(C.ink,0.5), 1.2, 0.13);
+    }
+    label('TENSION', -360, top-46, '#fff', 0.15,14);
+    label('COMPRESSION', 340, bot+58, '#fff', 0.15,14);
+    // legend
+    {
+      const lx = -430, ly = 168;
+      line([[lx,ly],[lx+44,ly]], C.tension, 4.5, 0.15);
+      D.text('CHORD IN TENSION', lx+54, ly, {size:12, color:withAlpha(C.ink,0.75), depth:0.15, align:'left'});
+      line([[lx,ly+26],[lx+44,ly+26]], C.compression, 4.5, 0.15);
+      D.text('DIAGONAL IN COMPRESSION', lx+54, ly+26, {size:12, color:withAlpha(C.ink,0.75), depth:0.15, align:'left'});
+    }
   }
 };
 
@@ -703,18 +1036,50 @@ export const p5Beam = {
   part:'types', profile:{min:2.4,target:3.6,max:7.0},
   framings:[{x:0,y:0,zoom:0.95},{x:-100,y:10,zoom:1.15},{x:90,y:-10,zoom:1.05}],
   draw(ctx,t,shot){
-    sky(); clouds(140,-0.6,t,4,0.6);
-    D.hills(400,50,3.3,C.hillFar,-0.6,80);
+    sky(); clouds(140,-0.6,t,5,0.6);
+    // far bank, town and river infrastructure, so the frame is a place not a void
+    D.hills(352,58,3.3,C.hillFar,-0.66,80);
+    D.hills(380,40,6.7,C.hillMid,-0.52,70);
+    {
+      const baseY = 366;
+      for (let i=0;i<11;i++){
+        const x=-520+i*104, h=20+((i*47)%34), w=22+((i*31)%18);
+        poly([[x-w/2,baseY],[x-w/2,baseY-h],[x+w/2,baseY-h],[x+w/2,baseY]],
+             withAlpha(C.ink, 0.16), null, 0, -0.5);
+        // a lit window or two, so the town reads at small size
+        if (i%2===0) poly([[x-3,baseY-h+6],[x+3,baseY-h+6],[x+3,baseY-h+12],[x-3,baseY-h+12]],
+                          withAlpha('#ffd79a',0.35), null, 0, -0.48);
+      }
+      // a spire, because every skyline needs one
+      poly([[-520+3*104-4,baseY-40],[-520+3*104+4,baseY-40],[-520+3*104,baseY-64]],
+           withAlpha(C.ink,0.20), null, 0, -0.49);
+    }
     water(430,t,{depth:0.25, calm:0.7, h:900});
     const dy=380, L=-520,R=520;
     // beam + supports
-    const bend = 1.0;
     for (const x of [L+60,-60,60,R-60]){
       pier(x, dy+20, dy+150, 26,{depth:0.15});
       footing(x, dy+152, 110, 30,{depth:0.15});
+      // waterline staining and a splash collar on each pier
+      box(x, dy+146, 40, 8, withAlpha('#7f9c74',0.55), {depth:0.16});
+      for (let k=0;k<7;k++){
+        const w = 26+((x+k*31)%18);
+        line([[x-w,dy+152],[x-w*0.7,dy+146]], withAlpha('#ffffff',0.30), 1.8, 0.17);
+        line([[x+w*0.7,dy+146],[x+w,dy+152]], withAlpha('#ffffff',0.30), 1.8, 0.17);
+      }
     }
     deck(L,R,dy,{depth:0.15});
+    // parapet, kerb and lamp posts along the deck
+    line([[L,dy-18],[R,dy-18]], C.concreteLight||C.concrete, 3, 0.16);
+    for (let x=L;x<=R;x+=52) line([[x,dy-18],[x,dy-4]], withAlpha(C.ink,0.30), 1.8, 0.16);
+    for (let x=L+120;x<=R-120;x+=230){
+      line([[x,dy-18],[x,dy-58]], C.steelDark, 3.2, 0.16);
+      line([[x,dy-58],[x+14,dy-58]], C.steelDark, 3, 0.16);
+      circle(x+16, dy-56, 3.6, withAlpha(C.amberLight,0.9), null, 0, 0.17);
+    }
     for(let i=0;i<8;i++) girder(L+ (R-L)*(i+0.5)/8 - 60, L+(R-L)*(i+0.5)/8+60, dy+24,{depth:0.15});
+    // concrete surface texture on the nearest two piers
+    for (const x of [-60,60]) D.stipple(x, dy+96, 34, 90, {n:26, depth:0.16, seed:x, size:2.2});
     // trucks
     for(let i=0;i<2;i++){
       const x=L+((t*110+i*520)%1040);
@@ -724,12 +1089,48 @@ export const p5Beam = {
     const a=clamp((shot.p-0.25)/0.3);
     if(a>0){
       ctx.save(); ctx.globalAlpha=a;
-      arrow(-200, dy-30, 150, 0, withAlpha(C.compression,0.9), 5, 0.2);
-      arrow(  50, dy-30, -150, 0, withAlpha(C.compression,0.9), 5, 0.2);
-      arrow(-200, dy+52, -150, 0, withAlpha(C.tension,0.9), 5, 0.2);
-      arrow(  50, dy+52, 150, 0, withAlpha(C.tension,0.9), 5, 0.2);
-      label('COMPRESSED', 0, dy-56, '#fff', 0.25, 13);
-      label('STRETCHED',  0, dy+80, '#fff', 0.25, 13);
+      // deflection is exaggerated while the forces are on: the span visibly sags
+      D.textScreen('BEAM BRIDGE  ·  span 40 m', 120, 92, {size:19, color:withAlpha(C.ink,0.62), align:'left'});
+      // compression squeezes inward along the top fibre, tension pulls outward
+      // along the bottom: drawn as paired arrows on the left span
+      const sx = -300, span = 240;
+      arrow(sx,          dy-26,  90, 0, withAlpha(C.compression,0.95), 5.5, 0.2);
+      arrow(sx+span,     dy-26, -90, 0, withAlpha(C.compression,0.95), 5.5, 0.2);
+      arrow(sx+60,       dy+58, -85, 0, withAlpha(C.tension,0.95), 5.5, 0.2);
+      arrow(sx+span-60,  dy+58,  85, 0, withAlpha(C.tension,0.95), 5.5, 0.2);
+      // the sag itself: a deflection curve under the span, exaggerated
+      {
+        const sag = [[sx, dy+70]];
+        for (let i=1;i<=14;i++){
+          const u=i/14;
+          sag.push([sx+span*u, dy+70+Math.sin(u*Math.PI)*22*easeOut(a)]);
+        }
+        line(sag, withAlpha(C.tension,0.55), 2.4, 0.21);
+      }
+      // A section cut through the girder on the right-hand span: the deck, then
+      // the concrete web below it, with the tendon bundle at the soffit.
+      const cx0 = 150, cw = 210;
+      const topY = dy+8, botY = dy+46;          // girder depth, under the deck
+      ctx.save();
+      // the cut face, drawn as a slightly darker block with a hatched interior
+      poly([[cx0,topY],[cx0+cw,topY],[cx0+cw,botY],[cx0,botY]],
+           withAlpha(C.concrete, 0.96), withAlpha(C.ink,0.42), 1.6, 0.30);
+      hatch([[cx0+2,topY+2],[cx0+cw-2,topY+2],[cx0+cw-2,botY-2],[cx0+2,botY-2]],
+            {gap:10, depth:0.31, alpha:0.18, lw:1.0});
+      // coarse aggregate flecks in the concrete
+      stipple((cx0+cw)/2, (topY+botY)/2, cw-10, botY-topY-8,
+              {n:40, depth:0.315, seed:7, size:2.4, alpha:0.20});
+      // steel tendon bundle at the bottom, in tension
+      for (const yy of [botY-9, botY-4]){
+        line([[cx0+5,yy],[cx0+cw-5,yy]], '#c0392b', 3.2, 0.33);
+        for (let k=0;k<4;k++) circle(cx0+30+k*50, yy, 3.0, '#8e2f24', null, 0, 0.33);
+      }
+      // leader lines out to the labels, so nothing floats
+      line([[cx0+cw*0.35, topY+6],[cx0+cw*0.35, dy-40]], withAlpha(C.ink,0.5), 1.6, 0.29);
+      line([[cx0+cw*0.5, botY-2],[cx0+cw*0.5, dy+76]], withAlpha(C.ink,0.5), 1.6, 0.29);
+      label('COMPRESSED', cx0+cw*0.35, dy-56, '#fff', 0.25, 13);
+      label('STRETCHED',  cx0+cw*0.5,  dy+92, '#fff', 0.25, 13);
+      label('STEEL BARS', cx0+cw+52, dy+20, '#fff', 0.28, 12);
       ctx.restore();
     }
   }
@@ -740,8 +1141,16 @@ export const p5Arch = {
   part:'types', profile:{min:2.4,target:3.6,max:7.0},
   framings:[{x:0,y:0,zoom:0.95},{x:0,y:20,zoom:1.2},{x:-110,y:-10,zoom:1.05}],
   draw(ctx,t,shot){
-    sky('warm');
-    D.hills(430,64,7.1,C.hillFar,-0.7,70);
+    sky('warm'); clouds(130,-0.7,t,4,0.55);
+    D.hills(392,60,7.1,C.hillFar,-0.72,80);
+    D.hills(424,44,3.3,C.hillMid,-0.55,70);
+    // a bank at each end that the arch springs from
+    poly([[-900,700],[-900,452],[-470,452],[-470,700]], withAlpha('#c8b49a',0.95), null, 0, 0.06);
+    poly([[ 470,700],[ 470,452],[ 900,452],[900,700]], withAlpha('#c8b49a',0.95), null, 0, 0.06);
+    for (let i=0;i<10;i++){
+      line([[-900+i*8,470+i*16],[-470,478+i*16]], withAlpha('#9d8869',0.18), 1.8, 0.07);
+      line([[ 470,478+i*16],[ 900-i*8,470+i*16]], withAlpha('#9d8869',0.18), 1.8, 0.07);
+    }
     water(470,t,{depth:0.25,calm:0.9, h:900});
     const dy=380, L=-520,R=520;
     // arch
@@ -750,11 +1159,36 @@ export const p5Arch = {
       const u=i/40, x=L+(R-L)*u;
       arc.push([x, dy+40 - Math.sin(u*Math.PI)*220]);
     }
-    // spandrel fill
+    // spandrel fill, with vertical spandrel walls between arch and deck
     const fillPts=[...arc, [R,dy+40],[L,dy+40]];
-    poly(fillPts, withAlpha(C.concreteDark,0.30), null,0, 0.15);
-    line(arc, C.concreteDark, 22, 0.2); line(arc, C.concrete, 16, 0.22);
+    poly(fillPts, withAlpha(C.concreteDark,0.34), null,0, 0.15);
+    for (let i=1;i<20;i++){
+      const u=i/20, x=L+(R-L)*u;
+      const yTop = dy+40 - Math.sin(u*Math.PI)*220;
+      if (dy-yTop < 16) continue;
+      box(x, (yTop+dy)/2, 20, dy-yTop, withAlpha(C.concrete,0.55),
+        {stroke:withAlpha(C.ink,0.16), lw:1.0, depth:0.16});
+    }
+    // the arch ring itself: voussoirs, a keystone and an intrados shadow
+    line(arc, C.concreteDark, 24, 0.2);
+    line(arc, C.concrete, 18, 0.22);
+    for (let i=0;i<=20;i++){
+      const u=i/20, x=L+(R-L)*u, y=dy+40 - Math.sin(u*Math.PI)*220;
+      const nx = Math.cos(u*Math.PI)*0.35, ny = Math.sin(u*Math.PI);
+      line([[x-ny*11, y-nx*11],[x+ny*11, y+nx*11]], withAlpha(C.ink,0.22), 1.8, 0.23);
+    }
+    // keystone
+    poly([[-16, dy+40-220-16],[16, dy+40-220-16],[12, dy+40-220+14],[-12, dy+40-220+14]],
+         C.concreteLight||C.concrete, withAlpha(C.ink,0.3), 1.4, 0.24);
     deck(L,R,dy,{depth:0.15});
+    // parapet and lamps
+    line([[L,dy-18],[R,dy-18]], C.concreteLight||C.concrete, 3, 0.16);
+    for (let x=L;x<=R;x+=54) line([[x,dy-18],[x,dy-6]], withAlpha(C.ink,0.28), 1.6, 0.16);
+    for (let x=L+130;x<=R-130;x+=240){
+      line([[x,dy-18],[x,dy-58]], C.steelDark, 3, 0.16);
+      line([[x,dy-58],[x+12,dy-58]], C.steelDark, 2.6, 0.16);
+      circle(x+14, dy-56, 3.4, withAlpha(C.amberLight,0.95), null, 0, 0.17);
+    }
     // abutments resisting outward thrust
     for (const s of [-1,1]){
       const x=s*(R+40);
@@ -765,14 +1199,14 @@ export const p5Arch = {
       const a=clamp((shot.p-0.2)/0.3);
       if(a>0){
         ctx.save(); ctx.globalAlpha=a;
-        arrow(s*(R-40), dy+46, s*120, 0, C.tension, 5.5, 0.25);
-        arrow(s*(R+120), dy+46, -s*100, 0, C.okay, 5.5, 0.25);
+        arrow(s*(R-150), dy+46, s*86, 0, C.tension, 5.5, 0.25);
+        arrow(s*(R+52), dy+46, -s*62, 0, C.okay, 5.5, 0.25);
         ctx.restore();
       }
     }
     if(shot.p>0.2){
-      label('THRUST OUT', -R+130, dy+96, '#fff', 0.25, 13);
-      label('THRUST OUT',  R-130, dy+96, '#fff', 0.25, 13);
+      label('THRUST OUT', -R+180, dy+96, '#fff', 0.25, 13);
+      label('WALL PUSHES BACK', R+34, dy+96, '#fff', 0.25, 12);
     }
     // traffic
     for(let i=0;i<2;i++){
@@ -888,12 +1322,33 @@ export const p6Truck = {
   part:'loads', profile:{min:2.0,target:3.2,max:7.0},
   framings:[{x:0,y:0,zoom:1.0},{x:-120,y:10,zoom:1.2},{x:0,y:-40,zoom:1.1}],
   draw(ctx,t,shot){
-    sky(); clouds(130,-0.6,t,4,0.6);
+    sky(); clouds(130,-0.6,t,5,0.6);
+    D.hills(392,54,4.4,C.hillFar,-0.7,80);
+    D.hills(424,40,7.7,C.hillMid,-0.52,70);
+    // a far bank with a service road and a pylon line
+    poly([[-760,470],[-760,430],[760,424],[760,470]], withAlpha('#b9c8c0',0.55), null, 0, -0.45);
+    for (let i=0;i<6;i++){
+      const x=-620+i*250;
+      line([[x,424],[x,352]], withAlpha(C.ink,0.20), 2.4, -0.44);
+      line([[x-16,360],[x,352],[x+16,360]], withAlpha(C.ink,0.20), 1.8, -0.44);
+    }
     water(500,t,{depth:0.35,calm:0.6, h:900});
-    D.hills(470,40,4.4,C.hillMid,-0.5,70);
     const dy=430,L=-620,R=620;
     deck(L,R,dy,{depth:0.1, thick:18});
-    for(let i=0;i<5;i++) pier(L+(R-L)*(i+0.5)/5, dy+18, dy+190, 22,{depth:0.1});
+    // lane markings, kerb and a gantry sign: this is a motorway, not a plank
+    for (let x=L+20;x<R-20;x+=54) line([[x,dy-14],[x+30,dy-14]], withAlpha('#f0ede4',0.75), 2.6, 0.11);
+    line([[L,dy-20],[R,dy-20]], C.concreteLight||C.concrete, 2.6, 0.105);
+    for (let x=L;x<=R;x+=64) line([[x,dy-20],[x,dy-10]], withAlpha(C.ink,0.24), 1.6, 0.105);
+    for(let i=0;i<5;i++){
+      const px = L+(R-L)*(i+0.5)/5;
+      pier(px, dy+18, dy+190, 22,{depth:0.1});
+      box(px, dy+186, 30, 9, withAlpha('#6f8f63',0.5), {depth:0.11});
+    }
+    // a truck and two cars queued behind it, so the load is a stream
+    for (let i=1;i<=2;i++){
+      const bx = mix(L+80, R-80, (t*0.30)%1) - i*150;
+      if (bx > L+40) vehicle('car', bx, dy-16, 1.0, {depth:0.11, squash:0.2, t});
+    }
     // giant truck rolling across, squashy suspension
     const x = mix(L+80, R-80, (t*0.30)%1);
     const squash = Math.abs(Math.sin(t*9))*0.9;
@@ -918,6 +1373,16 @@ export const p6Truck = {
     if (squash>0.7){
       for(let i=0;i<3;i++) circle(x-120-i*16, dy-28-i*6, 9-i*2, withAlpha('#ffffff',0.5),null,0,0.3);
     }
+    // a load meter filling with the axle weight
+    const load = 0.35+0.55*Math.abs(Math.sin(t*1.3));
+    ctx.save();
+    ctx.fillStyle='rgba(16,22,32,0.78)';
+    ctx.beginPath(); ctx.roundRect(84, 86, 250, 26, 8); ctx.fill();
+    ctx.fillStyle = load>0.75 ? C.tension : C.amber;
+    ctx.beginPath(); ctx.roundRect(90, 92, 238*load, 14, 6); ctx.fill();
+    ctx.restore();
+    D.textScreen('AXLE LOAD', 96, 132, {size:13, color:withAlpha(C.ink,0.6), align:'left'});
+    D.textScreen((load*44).toFixed(1)+' t', 330, 132, {size:14, color:withAlpha(C.ink,0.75), align:'right'});
   }
 };
 
@@ -967,37 +1432,84 @@ export const p6SelfWeight = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:20,zoom:1.18},{x:-90,y:-10,zoom:1.1}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    const dy=470,L=-430,R=430;
-    soil(L-70,R+70,dy+150,{depth:0.15,h:130,color:'#c8b295'});
-    for (const x of [L+100,-110,120,R-100]) pier(x, dy+16, dy+152, 26,{depth:0.15});
+    const dy=498,L=-430,R=430;
+    D.textScreen('SELF-WEIGHT  ·  BEFORE ANY TRAFFIC', D.WIDTH/2, 76, {size:18, color:withAlpha(C.ink,0.62), align:'center'});
+    // ground in section, so the piers land on something
+    soil(L-70,R+70,dy+150,{depth:0.15,h:150,color:'#c8b295'});
+    for (const [y0,h,c] of [[dy+186,44,'#bda887'],[dy+230,70,'#ab9578']])
+      poly([[L-70,y0],[R+70,y0],[R+70,y0+h],[L-70,y0+h]], c, null, 0, 0.16);
+    for (let i=0;i<20;i++){
+      const x=L-60+((i*89)%900), y=dy+164+((i*47)%98);
+      circle(x, y, 1.7+((i*7)%3), withAlpha(C.ink,0.15), null, 0, 0.165);
+    }
+    for (const x of [L+100,-110,120,R-100]){
+      pier(x, dy+16, dy+152, 26,{depth:0.15});
+      box(x, dy+152, 62, 20, C.concreteDark,
+        {top:shade(C.concreteMid,0.05), side:shade(C.concreteDark,-0.22), sideW:9, sideH:6,
+         stroke:withAlpha(C.ink,0.4), lw:1.2, depth:0.155});
+    }
     deck(L,R,dy,{depth:0.15});
+    // parapet, kerbs, lamps: a real deck to carry
+    line([[L,dy-18],[R,dy-18]], C.concreteLight||C.concrete, 2.8, 0.16);
+    for (let x=L;x<=R;x+=50) line([[x,dy-18],[x,dy-6]], withAlpha(C.ink,0.26), 1.6, 0.16);
+    for (let x=L+110;x<=R-110;x+=230){
+      line([[x,dy-18],[x,dy-56]], C.steelDark, 3, 0.16);
+      line([[x,dy-56],[x+12,dy-56]], C.steelDark, 2.6, 0.16);
+      circle(x+14, dy-54, 3.4, withAlpha(C.amberLight,0.95), null, 0, 0.17);
+    }
+    // the girder carrying all of it, with stiffeners
+    girder(L+20,R-20,dy+26,{depth:0.15,d:18});
+    for (let x=L+50;x<=R-50;x+=46) line([[x,dy+20],[x,dy+34]], withAlpha(C.ink,0.18), 1.3, 0.155);
     const stages=[
       {lbl:'ITS OWN WEIGHT',   c:C.concreteMid},
       {lbl:'+ CARS',           c:C.amber},
       {lbl:'+ HEAVY TRUCKS',   c:C.amberDeep},
       {lbl:'+ SAFETY MARGIN',  c:C.okay},
     ];
-    const reveal = clamp(shot.p*4.2);
+    // NB: clamp() saturates at 1, so this must not be clamped before the loop -
+    // that bug meant the load stack only ever showed its first block.
+    const reveal = shot.p*4.2;
     for (let i=0;i<4;i++){
-      const a = clamp(reveal-i);
+      const a = Math.min(Math.max(reveal-i,0),1);
       if (a<=0) continue;
       const bh=48, y=dy-30-i*62;
       const bw=300-i*12;
       const col=stages[i].c;
       ctx.save(); ctx.globalAlpha=easeOut(a);
-      box(0, y, bw, bh, col,
+      box(-300, y, bw, bh, col,
         {top:shade(col,0.22),side:shade(col,-0.22),sideW:20,sideH:11,
          stroke:withAlpha(C.ink,0.38),lw:1.4,depth:0.2});
       // label sits inside the block: nothing can ever collide with the frame edge
-      const [bx,by]=D.p(0, y, 0.21);
+      const [bx,by]=D.p(-300, y, 0.21);
       ctx.fillStyle= i===1 ? 'rgba(30,22,10,0.92)' : 'rgba(255,255,255,0.95)';
       ctx.font='bold 17px "FilmBold"'; ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText(stages[i].lbl, bx, by);
       ctx.restore();
     }
-    if (reveal>1.0) vehicle('car', -250, dy-14, 0.8,{depth:0.15,squash:0.2,t});
-    if (reveal>2.0) vehicle('truck', 300, dy-16, 0.95,{depth:0.15,squash:0.3,t});
-    text('DESIGN LOAD', 0, 208, {size:24,color:C.inkSoft,depth:0.2});
+    if (reveal>1.0) vehicle('car', -120, dy-14, 0.8,{depth:0.15,squash:0.2,t});
+    if (reveal>2.0) vehicle('truck', 240, dy-16, 0.95,{depth:0.15,squash:0.3,t});
+    // running total, and the safety margin as a bracket on the right
+    const total = Math.min(reveal,4)/4;
+    const tn = Math.round(980 + total*1420);
+    ctx.save();
+    ctx.fillStyle='rgba(16,22,32,0.84)';
+    ctx.beginPath(); ctx.roundRect(150, 120, 260, 54, 10); ctx.fill();
+    ctx.fillStyle='#eef3f8'; ctx.font='bold 22px "FilmBold"'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText((tn).toLocaleString('en-GB')+' t', 168, 140);
+    ctx.font='bold 13px "FilmBold"'; ctx.fillStyle='rgba(238,243,248,0.7)';
+    ctx.fillText('TOTAL DESIGN LOAD', 168, 162);
+    ctx.restore();
+    // the margin as a hatched bracket beside the stack
+    const bm = Math.min(Math.max(reveal-3,0),1);
+    if (bm>0){
+      ctx.save(); ctx.globalAlpha = easeOut(bm);
+      const bx0 = 150, by0 = dy-30-3*62-24, by1 = dy-30;
+      line([[bx0,by0],[bx0,by1]], C.okay, 3.4, 0.2);
+      line([[bx0-8,by0],[bx0+8,by0]], C.okay, 3.4, 0.2);
+      line([[bx0-8,by1],[bx0+8,by1]], C.okay, 3.4, 0.2);
+      label('SAFETY MARGIN', bx0+96, (by0+by1)/2, '#fff', 0.2, 12);
+      ctx.restore();
+    }
   }
 }
 export const p7Wind = {
@@ -1199,8 +1711,16 @@ export const p7Quake = {
   part:'nature', profile:{min:2.0,target:3.0,max:6.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:10,zoom:1.18}],
   draw(ctx,t,shot){
-    sky('#e6eaef');
-    D.hills(390,46,8.8,C.hillFar,-0.6,70);
+    sky('#e6eaef'); clouds(120,-0.7,t,4,0.5);
+    D.hills(360,50,8.8,C.hillFar,-0.66,80);
+    D.hills(398,38,2.4,C.hillMid,-0.5,70);
+    // a shoreline village, because earthquakes are a thing that happens to places
+    for (let i=0;i<12;i++){
+      const x=-560+i*98, h=22+((i*67)%38), w=26+((i*41)%20);
+      poly([[x-w/2,400],[x-w/2,400-h],[x+w/2,400-h],[x+w/2,400]], withAlpha(C.ink,0.13), null, 0, -0.52);
+      if (i%3===0) poly([[x-2,400-h],[x+2,400-h],[x+2,400-h+8],[x-2,400-h+8]],
+                        withAlpha('#ffd79a',0.30), null, 0, -0.5);
+    }
     const env = clamp(Math.min(shot.p*3.0, (1-shot.p)*2.4));   // ramp, hold, settle
     const dy=380,L=-500,R=500;
     const P=D.ctx();
@@ -1298,13 +1818,30 @@ export const p8Scour = {
   part:'age', profile:{min:2.2,target:3.4,max:7.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:30,zoom:1.24},{x:-60,y:10,zoom:1.12}],
   draw(ctx,t,shot){
-    sky();
+    sky(); clouds(110,-0.7,t,4,0.45);
+    D.hills(228,34,6.3,C.hillFar,-0.75,80);
     const waterY=250, bedY=440;
-    // dry riverbed section, so the scour pocket has something to erode
+    // bed strata: gravel, sand, clay, then bedrock
     soil(-620,620,bedY,{depth:0.1,h:250,color:'#c3ae92'});
-    // pier and footing
-    pier(0, 60, bedY+18, 66,{depth:0.1, color:C.concreteMid});
+    for (const [y0,h,c] of [[bedY+46,54,'#b7a284'],[bedY+100,66,'#a89377'],[bedY+166,84,'#8e7c66']])
+      poly([[-620,y0],[620,y0],[620,y0+h],[-620,y0+h]], c, null, 0, 0.105);
+    for (let i=0;i<30;i++){
+      const x=-600+((i*97)%1200), y=bedY+56+((i*53)%180);
+      circle(x, y, 1.8+((i*11)%4), withAlpha(C.ink,0.14), null, 0, 0.11);
+    }
+    // the deck the pier carries, with traffic, so this is a bridge not a post
+    const dy=196;
+    deck(-620,620,dy,{depth:0.12, thick:16, rail:false});
+    line([[-620,dy-18],[620,dy-18]], C.concreteLight||C.concrete, 2.6, 0.13);
+    for (let x=-600;x<600;x+=56) line([[x,dy-18],[x,dy-6]], withAlpha(C.ink,0.24), 1.6, 0.13);
+    for (let i=0;i<3;i++){
+      const x = -520 + ((t*120 + i*380)%1000);
+      vehicle(i===1?'truck':'car', x, dy-26, 0.85, {depth:0.14, squash:0.14, t});
+    }
+    // pier and footing, standing in the flow
+    pier(0, dy+8, bedY+18, 66,{depth:0.1, color:C.concreteMid});
     footing(0, bedY+18, 210, 44,{depth:0.1});
+    D.groundShadow(0, bedY+60, 130, 16, 0.12, 0.115);
     const grow = clamp((shot.p-0.08)/0.60);
     // scour pocket: a wedge cut out of the bed on both sides of the footing
     const hole = 26 + grow*104;
@@ -1312,14 +1849,41 @@ export const p8Scour = {
     poly([[-hole,bedY+42],[-hole*0.6,bedY+42+hole*0.62],[0,bedY+42+hole*0.82],
           [hole*0.6,bedY+42+hole*0.62],[hole,bedY+42]], '#8a7a62', null,0,0.12);
     // water, translucent so everything under it stays readable
-    P.save(); P.globalAlpha=0.66; water(waterY, t, {depth:0.05, calm:1.0, h:320}); P.restore();
+    P.save(); P.globalAlpha=0.52; water(waterY, t, {depth:0.05, calm:1.0, h:520}); P.restore();
+    // re-assert the bed stratification under the water
+    P.save(); P.globalAlpha=0.42;
+    for (const [y0,c] of [[bedY+46,'#b7a284'],[bedY+100,'#a89377'],[bedY+166,'#8e7c66']])
+      line([[-640,y0],[640,y0]], withAlpha(c,0.9), 2.2, 0.112);
+    for (let i=0;i<26;i++){
+      const x=-600+((i*97)%1200), y=bedY+56+((i*53)%180);
+      circle(x, y, 1.8+((i*11)%4), withAlpha(C.ink,0.4), null, 0, 0.113);
+    }
+    P.restore();
     // redraw the bed edge and pocket on top of the water at reduced contrast
     P.save(); P.globalAlpha=0.55;
     poly([[-hole,bedY+42],[-hole*0.6,bedY+42+hole*0.62],[0,bedY+42+hole*0.82],
           [hole*0.6,bedY+42+hole*0.62],[hole,bedY+42]], '#7b6a52', null,0,0.14);
     P.restore();
-    // water surface line
-    line([[-640,waterY],[640,waterY]], withAlpha(C.waterLight,0.75), 2.6, 0.06);
+    // water surface line, floating debris and a foam collar round the pier
+    line([[-640,waterY],[640,waterY]], withAlpha(C.waterLight,0.85), 2.8, 0.06);
+    for (let i=0;i<7;i++){
+      const x = -520 + ((t*46 + i*170)%1040);
+      const w = 12+((i*7)%14);
+      poly([[x,waterY-2],[x+w,waterY-3],[x+w,waterY+2],[x,waterY+3]],
+           withAlpha('#8a6a48',0.6), null, 0, 0.065);
+    }
+    for (let k=0;k<5;k++){
+      const rr = 40+k*9+Math.sin(t*3+k)*3;
+      line([[-rr,waterY+4],[rr,waterY+4]], withAlpha('#ffffff',0.30-k*0.05), 2.2, 0.07);
+    }
+    // a depth scale on the left, so the section reads as a measurement
+    line([[-560,waterY],[-560,bedY+20]], withAlpha(C.ink,0.3), 1.8, 0.1);
+    for (let i=0;i<=5;i++){
+      const y = waterY + i*(bedY+20-waterY)/5;
+      line([[-560,y],[-542,y]], withAlpha(C.ink,0.35), 1.6, 0.1);
+    }
+    D.text('WATER', -560, waterY-16, {size:11, color:withAlpha(C.ink,0.6), depth:0.1});
+    D.text('BED', -560, bedY+36, {size:11, color:withAlpha(C.ink,0.6), depth:0.1});
     // flow arrows sweeping past, deflected down into the pocket
     for(let i=0;i<12;i++){
       const u=(t*0.5+i*0.083)%1;
@@ -1353,12 +1917,78 @@ export const p8Inspect = {
   draw(ctx,t,shot){
     sky();
     D.hills(440,44,11.3,C.hillFar,-0.6,70);
+    // far bank town, so the horizon is not an empty band
+    for (let i=0;i<9;i++){
+      const x=-460+i*118, h=16+((i*61)%30), w=20+((i*37)%14);
+      poly([[x-w/2,392],[x-w/2,392-h],[x+w/2,392-h],[x+w/2,392]], withAlpha(C.ink,0.14), null, 0, -0.55);
+    }
     water(480,t,{depth:0.3,calm:0.7, h:900});
     const dy=400,L=-560,R=560;
     deck(L,R,dy,{depth:0.1});
-    for(let i=0;i<4;i++) pier(L+(R-L)*(i+1)/5, dy+18, dy+220, 26,{depth:0.1});
+    // deck furniture: parapet, lamps, and a sign
+    line([[L,dy-16],[R,dy-16]], C.concreteLight||C.concrete, 2.6, 0.12);
+    for (let x=L;x<=R;x+=58) line([[x,dy-16],[x,dy-6]], withAlpha(C.ink,0.26), 1.6, 0.12);
+    for (let x=L+90;x<=R-90;x+=190){
+      line([[x,dy-16],[x,dy-56]], C.steelDark, 3, 0.12);
+      line([[x,dy-56],[x+12,dy-56]], C.steelDark, 2.6, 0.12);
+      circle(x+14, dy-54, 3.4, withAlpha(C.amberLight,0.95), null, 0, 0.13);
+    }
+    for(let i=0;i<4;i++){
+      const px = L+(R-L)*(i+1)/5;
+      pier(px, dy+18, dy+220, 26,{depth:0.1});
+      // waterline mark on the pier: the evidence for "water damage"
+      box(px, dy+206, 34, 10, withAlpha('#6f8f63',0.55), {depth:0.11});
+      line([[px-17,dy+200],[px+17,dy+200]], withAlpha('#5c7a52',0.5), 1.6, 0.115);
+    }
+    // an inspection boat under the deck, with a spotlight on a pier
+    {
+      const bx = -250 + Math.sin(t*0.25)*130;
+      poly([[bx-46,dy+96],[bx+46,dy+96],[bx+34,dy+112],[bx-34,dy+112]], C.amberDeep,
+           withAlpha(C.ink,0.45), 1.4, 0.16);
+      poly([[bx-14,dy+96],[bx+14,dy+96],[bx+10,dy+84],[bx-10,dy+84]], '#fdf8ec', withAlpha(C.ink,0.4), 1.2, 0.165);
+      circle(bx+30, dy+88, 3, C.tension, null, 0, 0.17);
+      // spotlight cone onto the nearest pier
+      poly([[bx+34,dy+94],[bx+120,dy+150],[bx+36,dy+190]], withAlpha('#ffe9a8',0.16), null, 0, 0.155);
+      for (let k=0;k<3;k++){
+        const u=(t*0.7+k/3)%1;
+        circle(bx-60+Math.sin(u*6)*12, dy+112+u*20, 3.4, withAlpha('#ffffff',0.4*(1-u)), null, 0, 0.17);
+      }
+    }
     // inspection team walking the deck, drawn at a readable size
     const walk=(t*54)%1180;
+    // findings, marked where they actually are: a crack at the soffit, rust at a
+    // bearing, a loose bolt on a connection, and scour at a pier base
+    const finds = [
+      {u:0.32, y:dy+16,  kind:'crack', label:'CRACK',      d:0},
+      {u:0.52, y:dy+18,  kind:'rust',  label:'CORROSION',  d:1},
+      {u:0.70, y:dy+18,  kind:'bolt',  label:'CONNECTION', d:2},
+      {u:0.72, y:452, kind:'scour', label:'SCOUR',      d:3},
+    ];
+    for (const f of finds){
+      const a = clamp((shot.p*4.2 - f.d*0.75)/0.5);
+      if (a<=0) continue;
+      const x = L+(R-L)*f.u;
+      ctx.save(); ctx.globalAlpha = easeOut(a);
+      if (f.kind==='crack'){
+        line([[x-14,f.y],[x-6,f.y+10],[x-12,f.y+18],[x-2,f.y+26]],
+             C.tension, 2.6, 0.2);
+      } else if (f.kind==='rust'){
+        for (let k=0;k<4;k++) circle(x-6+k*5, f.y+2+((k*7)%6), 3.6, withAlpha('#b4623a',0.55), null, 0, 0.2);
+      } else if (f.kind==='bolt'){
+        circle(x, f.y, 4.4, C.steelLight, withAlpha(C.ink,0.5), 1.2, 0.2);
+        line([[x-8,f.y-8],[x-1,f.y-1]], C.tension, 2.2, 0.2);
+      } else {
+        // scour pocket: the bed washed out from around the footing
+        poly([[x-42,f.y],[x-16,f.y+26],[x+16,f.y+26],[x+42,f.y]],
+             withAlpha('#7c6a52',0.5), withAlpha(C.ink,0.25), 1.2, 0.14);
+        circle(x-24, f.y+14, 3, withAlpha('#ffffff',0.35), null, 0, 0.15);
+      }
+      // a pulsing ring so the eye lands on it
+      const pr = 12 + 8*Math.sin(t*4 + f.d);
+      circle(x, f.y+8, pr, null, withAlpha(C.tension, 0.55*(1-Math.sin(t*4+f.d)*0.3)), 2.2, 0.205);
+      label(f.label, x, f.y - 40, '#fff', 0.22, 11);
+      ctx.restore();
+    }
     for(let i=0;i<3;i++){
       const x=L+((walk+i*62)%1160);
       const bob=Math.abs(Math.sin(t*7.4+i))*5;
@@ -1393,6 +2023,13 @@ export const p9Recap = {
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
     const cx=0, cy=330;
+    // a river valley behind, so "above the river" is describing a place
+    D.hills(520, 34, 3.7, '#a8bcc7', -0.42, 70);
+    poly([[-760,760],[-760,548],[760,548],[760,760]], withAlpha('#5f93b8',0.66), null, 0, -0.2);
+    for (let i=0;i<13;i++){
+      const x=-740+i*120, y=566+Math.sin(i*1.7)*5;
+      line([[x,y],[x+84,y]], withAlpha('#ffffff',0.16), 2.2, -0.19);
+    }
     // five nodes around the hero bridge, lighting up in sequence
     const items=[
       {lbl:'SHAPE DISTRIBUTES', a:-2.4},
@@ -1402,21 +2039,25 @@ export const p9Recap = {
       {lbl:'CONNECTIONS', a:2.5},
     ];
     // central bridge, small
-    heroBridge(0, 470, 300, {depth:0.1, towers:false, t});
+    heroBridge(0, 468, 380, {depth:0.1, towers:false, t});
     const R=200;
     items.forEach((it,i)=>{
       const a=clamp(shot.p*5.4-i*0.9);
       if(a<=0) return;
-      const x=cx+Math.cos(it.a)*R*1.7, y=cy+Math.sin(it.a)*R*0.72;
+      const x=cx+Math.cos(it.a)*R*2.0, y=cy+Math.sin(it.a)*R*0.82;
       ctx.save(); ctx.globalAlpha=a;
-      line([[x,y],[cx+Math.cos(it.a)*R*0.5, 460+Math.sin(it.a)*30]], withAlpha(C.amberDeep,0.5),2,0.1,[7,6]);
-      circle(x,y,11,C.amber,null,0,0.2);
-      label(it.lbl, x, y-38, '#fff', 0.22, 13);
+      // leader from the node to the part of the bridge it names
+      const ax = cx+Math.cos(it.a)*R*1.55, ay = 432+Math.sin(it.a)*24;
+      line([[x,y],[ax,ay]], withAlpha(C.amberDeep,0.6),2.2,0.12);
+      circle(x,y,20, withAlpha(C.amber,0.16), null, 0, 0.19);
+      circle(x,y,11,C.amber,C.ink,1.6,0.2);
+      circle(x-3,y-3,3, withAlpha('#ffffff',0.7), null, 0, 0.21);
+      label(it.lbl, x, y-40, '#fff', 0.22, 14);
       ctx.restore();
     });
     // the road stays above the river
-    text('ABOVE THE RIVER', 0, 130, {size:26, color:C.ink, depth:0.15});
-    text('NOT INSIDE IT', 0, 588, {size:26, color:C.inkSoft, depth:0.15});
+    text('ABOVE THE RIVER', 0, 70, {size:24, color:C.ink, depth:0.15});
+    text('NOT INSIDE IT', 0, 660, {size:24, color:'#f7fbfe', depth:0.15});
   }
 };
 
