@@ -1007,7 +1007,7 @@
  },
  "mix": {
   "target": "-17 dBFS RMS pre-limit",
-  "duck": "0.65 max under VO",
+  "duck": "bed 0.65 + events 0.30 depth; bed x0.40, events x0.38, VO x1.0",
   "ceiling": "-1.5 dBFS"
  },
  "sceneStarts": [
