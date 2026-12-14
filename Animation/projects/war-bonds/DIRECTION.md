@@ -140,3 +140,20 @@ linear trim to wav TP −2.5 → encode `lowpass 16.5k + volume +0.8 dB + AAC 25
   on-page banner if WebGL init fails (previously a silent black screen), and moved
   the preview to a **fresh port** so no stale tab/widget can point at a stopped one.
 - Gates: production 8/8, browser PASS (captionIssues empty).
+
+## Pass-7 (2026-11-25) — caption ↔ narration alignment audit & rebuild
+
+**Audit found:** mix↔VO envelope lag 0 ms (audio side fine); but char-weighted word
+mapping let ~10 % of words straddle breath pauses, and the last VAD segment had
+absorbed the whole word backlog (40 words crammed into 1.72 s → all short cues at
+109–111 s).
+
+**Rebuild (segment-aware v4):** words assigned to VAD segments by char-midpoint
+(exactly-once, no backlog), proportional times inside each segment, cue ends at real
+spoken ends with ≤0.25 s display trail, cue grouping never crosses a segment once
+≥2 words, min duration padded overlap-safely.
+
+**Result:** 111 cues (80×3 + 31×2), min dur 0.445 s;
+**words inside one segment 302/302 (100 %), midpoints in speech 302/302 (100 %)**,
+mix↔VO lag 0 ms, cue coverage mean 0.91 / median 1.0 / zero cues <0.5.
+Gates: production 8/8, browser PASS (active-word index valid at15 probes).
