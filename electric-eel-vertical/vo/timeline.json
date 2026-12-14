@@ -1,0 +1,363 @@
+{
+  "duration": 151.664,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "sections": [
+    {
+      "id": "01-opening",
+      "t0": 0.409,
+      "t1": 25.043
+    },
+    {
+      "id": "02-electrocytes",
+      "t0": 25.452,
+      "t1": 57.339
+    },
+    {
+      "id": "03-hunting",
+      "t0": 57.748,
+      "t1": 80.765
+    },
+    {
+      "id": "04-settings",
+      "t0": 81.174,
+      "t1": 108.246
+    },
+    {
+      "id": "05-lie",
+      "t0": 108.655,
+      "t1": 123.689
+    },
+    {
+      "id": "06-ending",
+      "t0": 124.099,
+      "t1": 149.014
+    }
+  ],
+  "beats": {
+    "swim": {
+      "t0": 0.536,
+      "t1": 2.555,
+      "text": "Imagine you're swimming peacefully in a river."
+    },
+    "suddenly": {
+      "t0": 2.955,
+      "t1": 3.409,
+      "text": "Suddenly,"
+    },
+    "fish_appear": {
+      "t0": 3.682,
+      "t1": 4.191,
+      "text": "a fish"
+    },
+    "shock_build": {
+      "t0": 4.428,
+      "t1": 5.664,
+      "text": "gives you an electric shock!"
+    },
+    "zap": {
+      "t0": 6.01,
+      "t1": 6.483,
+      "text": "Zap!"
+    },
+    "hair_up": {
+      "t0": 6.828,
+      "t1": 7.992,
+      "text": "Your hair stands up."
+    },
+    "eyes_pop": {
+      "t0": 8.319,
+      "t1": 9.501,
+      "text": "Your eyes pop out."
+    },
+    "buffering": {
+      "t0": 9.81,
+      "t1": 11.392,
+      "text": "Your brain starts buffering!"
+    },
+    "what_happened": {
+      "t0": 11.701,
+      "t1": 12.702,
+      "text": "What just happened?"
+    },
+    "toaster": {
+      "t0": 13.174,
+      "t1": 15.593,
+      "text": "Did someone throw a toaster into the river?"
+    },
+    "nope": {
+      "t0": 16.029,
+      "t1": 16.302,
+      "text": "Nope!"
+    },
+    "meet_eel": {
+      "t0": 16.739,
+      "t1": 17.902,
+      "text": "Meet the electric eel,"
+    },
+    "power_outlet": {
+      "t0": 18.248,
+      "t1": 19.684,
+      "text": "nature's swimming power outlet!"
+    },
+    "no_charger": {
+      "t0": 20.266,
+      "t1": 21.721,
+      "text": "This fish doesn't need a charger,"
+    },
+    "no_powerbank": {
+      "t0": 22.012,
+      "t1": 22.63,
+      "text": "a power bank,"
+    },
+    "no_cable": {
+      "t0": 22.939,
+      "t1": 23.685,
+      "text": "or even a cable."
+    },
+    "is_charger": {
+      "t0": 24.03,
+      "t1": 24.812,
+      "text": "It IS the charger!"
+    },
+    "marching_boom": {
+      "t0": 50.981,
+      "t1": 51.931
+    },
+    "zoom_inside": {
+      "t0": 25.543,
+      "t1": 27.052,
+      "text": "Inside the electric eel"
+    },
+    "electrocytes": {
+      "t0": 27.288,
+      "t1": 32.016,
+      "text": "are special organs packed with thousands of tiny cells called electrocytes."
+    },
+    "sunglasses_cell": {
+      "t0": 32.743,
+      "t1": 35.471,
+      "text": "Think of each cell as a microscopic battery."
+    },
+    "small_diff": {
+      "t0": 36.053,
+      "t1": 38.707,
+      "text": "Each cell produces a small electrical difference."
+    },
+    "brain_signal": {
+      "t0": 39.016,
+      "t1": 40.798,
+      "text": "But when the eel's brain sends a signal,"
+    },
+    "activate_together": {
+      "t0": 41.217,
+      "t1": 43.671,
+      "text": "thousands of these cells activate almost together."
+    },
+    "combine_discharge": {
+      "t0": 44.217,
+      "t1": 47.871,
+      "text": "Their electrical outputs combine to create a much stronger discharge!"
+    },
+    "marching_band": {
+      "t0": 48.199,
+      "t1": 50.817,
+      "text": "It's like connecting thousands of little batteries in a row."
+    },
+    "power_supply": {
+      "t0": 52.113,
+      "t1": 54.404,
+      "text": "Basically, this fish has a built-in power supply."
+    },
+    "wifi_joke": {
+      "t0": 54.804,
+      "t1": 57.058,
+      "text": "And you can't even ask it for the Wi-Fi password!"
+    },
+    "fish_exe": {
+      "t0": 71.964,
+      "t1": 73.014
+    },
+    "organs_on": {
+      "t0": 57.875,
+      "t1": 59.71,
+      "text": "When the eel activates its electric organs,"
+    },
+    "current_spread": {
+      "t0": 60.001,
+      "t1": 62.308,
+      "text": "electrical current spreads through the surrounding water."
+    },
+    "little_fish": {
+      "t0": 62.962,
+      "t1": 64.452,
+      "text": "A nearby fish can be affected"
+    },
+    "nerves_muscles": {
+      "t0": 64.761,
+      "t1": 67.159,
+      "text": "because the current interferes with its nerves and muscles."
+    },
+    "fish_stun": {
+      "t0": 67.486,
+      "t1": 68.921,
+      "text": "And that can stun the fish,"
+    },
+    "catch_dinner": {
+      "t0": 69.23,
+      "t1": 71.737,
+      "text": "making it easier for the electric eel to catch dinner."
+    },
+    "eel_casually": {
+      "t0": 73.241,
+      "t1": 75.276,
+      "text": "The electric eel casually swims over."
+    },
+    "dinner_served": {
+      "t0": 75.603,
+      "t1": 76.457,
+      "text": "Dinner is served!"
+    },
+    "extension_cord": {
+      "t0": 76.784,
+      "t1": 80.562,
+      "text": "Imagine being a fish and losing a fight to something that looks like a wet extension cord!"
+    },
+    "interesting": {
+      "t0": 81.265,
+      "t1": 82.465,
+      "text": "But here's something interesting."
+    },
+    "not_strongest": {
+      "t0": 82.92,
+      "t1": 86.012,
+      "text": "The electric eel doesn't always use its strongest discharge."
+    },
+    "sonar_sense": {
+      "t0": 86.467,
+      "t1": 91.614,
+      "text": "It can also produce weaker electrical signals to sense its surroundings and detect nearby objects."
+    },
+    "eel_chat": {
+      "t0": 91.96,
+      "t1": 94.779,
+      "text": "Some electrical signals are also used for communication."
+    },
+    "panel_enter": {
+      "t0": 95.161,
+      "t1": 97.762,
+      "text": "So, it has something like different power settings!"
+    },
+    "mode_low": {
+      "t0": 98.107,
+      "t1": 99.472,
+      "text": "LOW POWER: Who's there?"
+    },
+    "mode_high": {
+      "t0": 99.854,
+      "t1": 101.2,
+      "text": "HIGH POWER: BACK OFF!"
+    },
+    "mode_dinner": {
+      "t0": 101.6,
+      "t1": 103.746,
+      "text": "DINNER MODE: You look delicious."
+    },
+    "not_actual": {
+      "t0": 104.164,
+      "t1": 106.656,
+      "text": "Okay, those aren't the eel's actual settings."
+    },
+    "get_idea": {
+      "t0": 107.002,
+      "t1": 108.02,
+      "text": "But you get the idea!"
+    },
+    "surprising_fact": {
+      "t0": 108.782,
+      "t1": 110.418,
+      "text": "And there's one more surprising fact."
+    },
+    "called_eel": {
+      "t0": 111.145,
+      "t1": 112.69,
+      "text": "Despite being called an electric eel,"
+    },
+    "not_true_eel": {
+      "t0": 113.071,
+      "t1": 114.598,
+      "text": "it isn't actually a true eel!"
+    },
+    "knifefish": {
+      "t0": 115.18,
+      "t1": 116.379,
+      "text": "It's a type of knifefish."
+    },
+    "so_electric": {
+      "t0": 116.943,
+      "t1": 117.651,
+      "text": "So it's electric."
+    },
+    "fish_shaped": {
+      "t0": 117.979,
+      "t1": 118.615,
+      "text": "It's fish-shaped."
+    },
+    "misleading": {
+      "t0": 119.033,
+      "t1": 120.905,
+      "text": "And its name is technically misleading."
+    },
+    "naming_dept": {
+      "t0": 121.286,
+      "t1": 123.431,
+      "text": "Nature really needs to update its naming department!"
+    },
+    "recap_q": {
+      "t0": 124.226,
+      "t1": 127.515,
+      "text": "So, how does an electric eel produce electricity?"
+    },
+    "recap_cells": {
+      "t0": 128.078,
+      "t1": 131.295,
+      "text": "It uses thousands of special cells called electrocytes."
+    },
+    "recap_nerves": {
+      "t0": 131.604,
+      "t1": 133.13,
+      "text": "Its nervous system activates them,"
+    },
+    "recap_combine": {
+      "t0": 133.475,
+      "t1": 137.782,
+      "text": "and their tiny electrical outputs combine to create powerful electric discharges."
+    },
+    "living_station": {
+      "t0": 138.036,
+      "t1": 139.708,
+      "text": "A living power station"
+    },
+    "worst_day": {
+      "t0": 139.926,
+      "t1": 143.251,
+      "text": "that swims, hunts, and occasionally gives other fish the worst day of their lives!"
+    },
+    "remember": {
+      "t0": 143.687,
+      "t1": 144.323,
+      "text": "And remember,"
+    },
+    "handshake": {
+      "t0": 144.578,
+      "t1": 146.74,
+      "text": "never ask an electric eel for a handshake."
+    },
+    "mr_syn_outro": {
+      "t0": 147.194,
+      "t1": 148.83,
+      "text": "Stay curious with Mr. Syn!"
+    }
+  }
+}

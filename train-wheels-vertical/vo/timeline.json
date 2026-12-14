@@ -1,0 +1,315 @@
+{
+  "duration": 154.869,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "sections": [
+    {
+      "id": "01-opening",
+      "t0": 0.417,
+      "t1": 31.913
+    },
+    {
+      "id": "02-secret",
+      "t0": 32.284,
+      "t1": 47.143
+    },
+    {
+      "id": "03-centering",
+      "t0": 47.514,
+      "t1": 78.248
+    },
+    {
+      "id": "04-curve",
+      "t0": 78.618,
+      "t1": 107.903
+    },
+    {
+      "id": "05-flange",
+      "t0": 108.273,
+      "t1": 127.203
+    },
+    {
+      "id": "06-ending",
+      "t0": 127.573,
+      "t1": 152.469
+    }
+  ],
+  "beats": {
+    "giant_train": {
+      "t0": 0.565,
+      "t1": 3.23,
+      "text": "Imagine a giant train weighing hundreds of tonnes,"
+    },
+    "skinny_tracks": {
+      "t0": 3.581,
+      "t1": 6.043,
+      "text": "and it's balancing on just two skinny metal tracks!"
+    },
+    "no_steering": {
+      "t0": 6.45,
+      "t1": 7.319,
+      "text": "No steering wheel,"
+    },
+    "no_driver": {
+      "t0": 7.597,
+      "t1": 9.096,
+      "text": "no driver turning left or right,"
+    },
+    "no_training": {
+      "t0": 9.411,
+      "t1": 11.409,
+      "text": "and definitely no training wheels!"
+    },
+    "sliding_off": {
+      "t0": 11.779,
+      "t1": 16.11,
+      "text": "So, what's stopping this enormous metal monster from simply sliding off?"
+    },
+    "superglue": {
+      "t0": 16.665,
+      "t1": 17.701,
+      "text": "Does it have superglue?"
+    },
+    "magnets": {
+      "t0": 17.997,
+      "t1": 18.959,
+      "text": "Magnetic powers?"
+    },
+    "yoga": {
+      "t0": 19.311,
+      "t1": 21.994,
+      "text": "Or perhaps the train wheels have secretly mastered yoga?"
+    },
+    "welcome_jsx": {
+      "t0": 22.364,
+      "t1": 24.678,
+      "text": "Well, welcome back to AnimationJsx,"
+    },
+    "everyday_machines": {
+      "t0": 24.955,
+      "t1": 27.99,
+      "text": "where we uncover the genius hiding inside everyday machines!"
+    },
+    "smarter_look": {
+      "t0": 28.379,
+      "t1": 31.654,
+      "text": "And trust me, train wheels are way smarter than they look."
+    },
+    "close_look": {
+      "t0": 32.451,
+      "t1": 34.453,
+      "text": "First, take a close look at a train wheel."
+    },
+    "surprise": {
+      "t0": 34.786,
+      "t1": 35.287,
+      "text": "Surprise!"
+    },
+    "not_flat": {
+      "t0": 35.602,
+      "t1": 37.493,
+      "text": "It's not actually a perfectly flat cylinder."
+    },
+    "cone_shaped": {
+      "t0": 37.789,
+      "t1": 39.383,
+      "text": "Its surface is slightly cone-shaped!"
+    },
+    "cone_yes": {
+      "t0": 39.828,
+      "t1": 40.162,
+      "text": "Yes!"
+    },
+    "wider_narrower": {
+      "t0": 40.514,
+      "t1": 43.313,
+      "text": "The wheel is wider on one side and narrower on the other."
+    },
+    "clever_work": {
+      "t0": 43.721,
+      "t1": 46.909,
+      "text": "And that tiny difference is doing some seriously clever engineering work."
+    },
+    "shift_side": {
+      "t0": 47.681,
+      "t1": 50.308,
+      "text": "Imagine the wheels move slightly towards one side."
+    },
+    "larger_diam": {
+      "t0": 50.678,
+      "t1": 54.417,
+      "text": "Because of their cone shape, one wheel now rolls on a larger diameter,"
+    },
+    "smaller_diam": {
+      "t0": 54.731,
+      "t1": 57.155,
+      "text": "while the other rolls on a smaller diameter."
+    },
+    "same_axle": {
+      "t0": 57.525,
+      "t1": 60.653,
+      "text": "Remember, both wheels are connected by the same axle."
+    },
+    "rotate_together": {
+      "t0": 61.042,
+      "t1": 62.503,
+      "text": "So they rotate together!"
+    },
+    "greater_dist": {
+      "t0": 62.874,
+      "t1": 66.556,
+      "text": "But the larger rolling diameter travels a greater distance with each rotation."
+    },
+    "guide_centre": {
+      "t0": 67.13,
+      "t1": 70.96,
+      "text": "This creates a steering effect that helps guide the wheels back towards the centre."
+    },
+    "correct_self": {
+      "t0": 71.553,
+      "t1": 73.921,
+      "text": "Basically, the wheels are correcting themselves!"
+    },
+    "bump_table": {
+      "t0": 74.347,
+      "t1": 78.011,
+      "text": "Meanwhile, I'm still struggling to walk straight after bumping into a table."
+    },
+    "but_wait": {
+      "t0": 78.785,
+      "t1": 79.321,
+      "text": "But wait!"
+    },
+    "reaches_curve": {
+      "t0": 79.784,
+      "t1": 81.562,
+      "text": "What happens when the train reaches a curve?"
+    },
+    "even_cooler": {
+      "t0": 82.154,
+      "t1": 83.765,
+      "text": "Here's where things get even cooler."
+    },
+    "outer_longer": {
+      "t0": 84.302,
+      "t1": 86.375,
+      "text": "The outer rail is longer than the inner rail."
+    },
+    "travel_farther": {
+      "t0": 86.893,
+      "t1": 89.892,
+      "text": "So the outer wheel needs to travel farther than the inner wheel."
+    },
+    "guess_what": {
+      "t0": 90.226,
+      "t1": 90.818,
+      "text": "And guess what?"
+    },
+    "conical_helps": {
+      "t0": 91.225,
+      "t1": 93.465,
+      "text": "The conical wheel design helps make that happen!"
+    },
+    "curve_shift": {
+      "t0": 93.928,
+      "t1": 95.928,
+      "text": "The wheelset shifts sideways slightly."
+    },
+    "curve_outer_d": {
+      "t0": 96.409,
+      "t1": 99.834,
+      "text": "Now the outer wheel rolls on a larger effective diameter,"
+    },
+    "curve_inner_d": {
+      "t0": 100.186,
+      "t1": 102.259,
+      "text": "while the inner wheel rolls on a smaller one."
+    },
+    "curve_same_rot": {
+      "t0": 102.648,
+      "t1": 104.055,
+      "text": "Same axle rotation."
+    },
+    "curve_diff_dist": {
+      "t0": 104.388,
+      "t1": 105.851,
+      "text": "Different distances travelled."
+    },
+    "curve_no_steer": {
+      "t0": 106.221,
+      "t1": 107.646,
+      "text": "No steering wheel required!"
+    },
+    "metal_lips": {
+      "t0": 108.439,
+      "t1": 111.14,
+      "text": "And what about those little metal lips on the inside of the wheels?"
+    },
+    "called_flanges": {
+      "t0": 111.584,
+      "t1": 112.694,
+      "text": "They're called flanges!"
+    },
+    "safety_guards": {
+      "t0": 113.119,
+      "t1": 115.431,
+      "text": "Think of them as the train's emergency safety guards."
+    },
+    "prevent_excess": {
+      "t0": 115.875,
+      "t1": 120.222,
+      "text": "They help prevent excessive sideways movement and keep the wheels guided by the rails."
+    },
+    "no_rub": {
+      "t0": 120.554,
+      "t1": 124.772,
+      "text": "The clever part is that they don't normally need to constantly rub against the rails on straight track."
+    },
+    "shape_guides": {
+      "t0": 125.234,
+      "t1": 126.973,
+      "text": "The wheel shape does much of the guiding."
+    },
+    "next_time": {
+      "t0": 127.721,
+      "t1": 130.922,
+      "text": "So, the next time you see a train passing by, remember:"
+    },
+    "not_luck": {
+      "t0": 131.31,
+      "t1": 133.105,
+      "text": "it's not balancing on the tracks by luck."
+    },
+    "geo_phys_eng": {
+      "t0": 133.438,
+      "t1": 137.934,
+      "text": "It's using clever geometry, physics, and some seriously smart engineering!"
+    },
+    "no_licence": {
+      "t0": 138.285,
+      "t1": 141.486,
+      "text": "And no, the train does not need a driving licence to turn."
+    },
+    "solved_jsx": {
+      "t0": 141.745,
+      "t1": 144.853,
+      "text": "That's another mystery solved by AnimationJsx!"
+    },
+    "subscribe_cta": {
+      "t0": 145.297,
+      "t1": 148.036,
+      "text": "Subscribe for more fascinating engineering secrets."
+    },
+    "look_simple": {
+      "t0": 148.424,
+      "t1": 150.792,
+      "text": "Because the world is full of things that look simple,"
+    },
+    "look_inside": {
+      "t0": 151.162,
+      "t1": 152.309,
+      "text": "until you look inside!"
+    }
+  }
+}

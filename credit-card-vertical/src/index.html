@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Man Who Forgot His Wallet — AnimationJsx (9:16 Live Preview)</title>
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("/assets/Inter.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: block;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #050a14;
+    color: #f8fafc;
+    font-family: "Inter", system-ui, sans-serif;
+    overflow: hidden;
+  }
+  body.render-mode {
+    background: #000;
+  }
+  body.render-mode .ui-chrome { display: none !important; }
+  body.render-mode .stage-wrap {
+    padding: 0; width: 100vw; height: 100vh;
+  }
+  body.render-mode canvas {
+    width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    gap: 12px;
+    padding: 14px;
+  }
+  .stage-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  canvas {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #07142b;
+    border-radius: 22px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.75), 0 0 0 2px rgba(255, 190, 59, 0.25);
+    display: block;
+  }
+
+  .ui-chrome {
+    width: min(640px, 96vw);
+    background: rgba(11, 22, 46, 0.92);
+    border: 1px solid rgba(255, 190, 59, 0.28);
+    border-radius: 18px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    backdrop-filter: blur(12px);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  button.play-btn {
+    background: linear-gradient(135deg, #ffbe3b, #f59e0b);
+    color: #061024;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 18px;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  button.play-btn:hover { filter: brightness(1.08); }
+  input[type="range"] {
+    flex: 1;
+    accent-color: #ffbe3b;
+    cursor: pointer;
+  }
+  .timecode {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 13px;
+    color: #ffdf6b;
+    min-width: 102px;
+    text-align: right;
+  }
+  .scenes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .scenes button {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .scenes button:hover, .scenes button.active {
+    background: #ffbe3b;
+    color: #061024;
+    border-color: #ffbe3b;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage-wrap">
+    <canvas id="stage" width="1080" height="1920"></canvas>
+  </div>
+  <div class="ui-chrome">
+    <div class="row">
+      <button class="play-btn" id="playBtn">▶ Play</button>
+      <input type="range" id="scrubber" min="0" max="112.99" step="0.01" value="0" />
+      <div class="timecode" id="timecode">00:00.0 / 01:53.0</div>
+    </div>
+    <div class="scenes" id="sceneBtns"></div>
+  </div>
+</div>
+
+<audio id="audio" preload="auto" src="/render/master-audio.m4a"></audio>
+
+<script type="module">
+import { W, H } from "./helpers.js";
+import { renderFrame } from "./scenes.js";
+
+const params = new URLSearchParams(location.search);
+const isRender = params.get("render") === "1";
+const is2K = params.get("res") === "2k";
+if (isRender) document.body.classList.add("render-mode");
+
+const canvas = document.getElementById("stage");
+const scaleFactor = is2K ? 1440 / 1080 : 1;
+canvas.width = Math.round(W * scaleFactor);
+canvas.height = Math.round(H * scaleFactor);
+const ctx = canvas.getContext("2d");
+
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const scrubber = document.getElementById("scrubber");
+const timecode = document.getElementById("timecode");
+const sceneBtns = document.getElementById("sceneBtns");
+
+let timeline = null;
+let words = [];
+let logoImg = null;
+let curTime = 0;
+let playing = false;
+
+function fmt(s) {
+  const m = Math.floor(s / 60);
+  const r = (s % 60).toFixed(1).padStart(4, "0");
+  return `${String(m).padStart(2, "0")}:${r}`;
+}
+
+function drawAt(t) {
+  if (!timeline) return;
+  curTime = Math.max(0, Math.min(timeline.duration, t));
+  ctx.save();
+  ctx.scale(scaleFactor, scaleFactor);
+  renderFrame(ctx, curTime, timeline, words, logoImg);
+  ctx.restore();
+  if (!isRender) {
+    scrubber.value = curTime.toFixed(2);
+    timecode.textContent = `${fmt(curTime)} / ${fmt(timeline.duration)}`;
+    const btns = sceneBtns.querySelectorAll("button");
+    timeline.sections.forEach((s, i) => {
+      if (btns[i]) btns[i].classList.toggle("active", curTime >= s.t0 && curTime < s.t1);
+    });
+  }
+}
+
+window.__setTime = (t) => drawAt(t);
+window.__ready = false;
+
+async function init() {
+  const [tlRes, wRes] = await Promise.all([
+    fetch("/vo/timeline.json", { cache: "no-store" }),
+    fetch("/vo/words.json", { cache: "no-store" }),
+  ]);
+  timeline = await tlRes.json();
+  words = await wRes.json();
+  scrubber.max = timeline.duration.toFixed(2);
+
+  await document.fonts.ready;
+
+  logoImg = await new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = "/assets/animationjsx-logo.png";
+  });
+
+  const labels = [
+    "1. Wallet Disaster",
+    "2. Wife Rescue & Call",
+    "3. 1950 Cardboard Card",
+    "4. Monthly Bill",
+    "5. PR Plot Twist!",
+    "6. Evolution & Outro",
+  ];
+  timeline.sections.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.textContent = labels[i] || s.id;
+    b.onclick = () => {
+      audio.currentTime = s.t0 + 0.05;
+      drawAt(s.t0 + 0.05);
+    };
+    sceneBtns.appendChild(b);
+  });
+
+  window.__timeline = timeline;
+  window.__ready = true;
+  drawAt(0.5);
+}
+
+playBtn.onclick = async () => {
+  if (!playing) {
+    try {
+      await audio.play();
+      playing = true;
+      playBtn.textContent = "⏸ Pause";
+    } catch (e) {
+      console.error("Audio play failed:", e);
+    }
+  } else {
+    audio.pause();
+    playing = false;
+    playBtn.textContent = "▶ Play";
+  }
+};
+
+scrubber.oninput = () => {
+  const t = parseFloat(scrubber.value);
+  audio.currentTime = t;
+  drawAt(t);
+};
+
+audio.onended = () => {
+  playing = false;
+  playBtn.textContent = "▶ Play";
+};
+
+function rafLoop() {
+  if (playing && !isRender) {
+    drawAt(audio.currentTime);
+  }
+  requestAnimationFrame(rafLoop);
+}
+requestAnimationFrame(rafLoop);
+
+init();
+</script>
+</body>
+</html>

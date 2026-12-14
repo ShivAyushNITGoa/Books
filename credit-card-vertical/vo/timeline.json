@@ -1,0 +1,335 @@
+{
+  "title": "The Man Who Forgot His Wallet and Helped Create Credit Cards",
+  "channel": "AnimationJsx",
+  "fps": 30,
+  "voSpeed": 1.1,
+  "duration": 112.99,
+  "sections": [
+    {
+      "id": "01-disaster",
+      "t0": 0.3,
+      "t1": 14.189
+    },
+    {
+      "id": "02-embarrassing",
+      "t0": 14.489,
+      "t1": 33.129
+    },
+    {
+      "id": "03-big-idea",
+      "t0": 33.429,
+      "t1": 54.989
+    },
+    {
+      "id": "04-how-it-worked",
+      "t0": 55.269,
+      "t1": 68.61
+    },
+    {
+      "id": "05-plot-twist",
+      "t0": 68.93,
+      "t1": 90.951
+    },
+    {
+      "id": "06-evolution",
+      "t0": 91.231,
+      "t1": 110.89
+    }
+  ],
+  "beats": {
+    "fancy_dinner": {
+      "t0": 0.46,
+      "t1": 2.68,
+      "section": "01-disaster",
+      "text": "Imagine finishing a fancy dinner in New York\u2026"
+    },
+    "waiter_bill": {
+      "t0": 3.16,
+      "t1": 4.2,
+      "section": "01-disaster",
+      "text": "The waiter brings the bill."
+    },
+    "reach_wallet": {
+      "t0": 4.7,
+      "t1": 6.28,
+      "section": "01-disaster",
+      "text": "You confidently reach for your wallet\u2026"
+    },
+    "and_suddenly": {
+      "t0": 6.76,
+      "t1": 7.54,
+      "section": "01-disaster",
+      "text": "And suddenly\u2026"
+    },
+    "nothing": {
+      "t0": 7.94,
+      "t1": 8.36,
+      "section": "01-disaster",
+      "text": "NOTHING!"
+    },
+    "no_cash": {
+      "t0": 8.82,
+      "t1": 9.38,
+      "section": "01-disaster",
+      "text": "No cash."
+    },
+    "no_cards": {
+      "t0": 9.72,
+      "t1": 10.4,
+      "section": "01-disaster",
+      "text": "No cards."
+    },
+    "no_coupon": {
+      "t0": 10.74,
+      "t1": 11.62,
+      "section": "01-disaster",
+      "text": "Not even a coupon."
+    },
+    "lint_dreams": {
+      "t0": 12.0,
+      "t1": 13.94,
+      "section": "01-disaster",
+      "text": "Just lint and broken dreams."
+    },
+    "famous_story": {
+      "t0": 14.649,
+      "t1": 16.609,
+      "section": "02-embarrassing",
+      "text": "Well, according to a famous story,"
+    },
+    "frank_1949": {
+      "t0": 16.969,
+      "t1": 21.189,
+      "section": "02-embarrassing",
+      "text": "this is exactly what happened to businessman Frank McNamara in 1949."
+    },
+    "forgot_clients": {
+      "t0": 21.549,
+      "t1": 24.129,
+      "section": "02-embarrassing",
+      "text": "He supposedly forgot his wallet while dining with clients,"
+    },
+    "wife_rescue": {
+      "t0": 24.349,
+      "t1": 26.929,
+      "section": "02-embarrassing",
+      "text": "and his wife had to come to the rescue and pay the bill!"
+    },
+    "phone_call": {
+      "t0": 27.809,
+      "t1": 29.649,
+      "section": "02-embarrassing",
+      "text": "Imagine explaining THAT phone call."
+    },
+    "honey_story": {
+      "t0": 29.969,
+      "t1": 31.269,
+      "section": "02-embarrassing",
+      "text": "\"Honey\u2026 funny story."
+    },
+    "fin_unavail": {
+      "t0": 31.649,
+      "t1": 32.989,
+      "section": "02-embarrassing",
+      "text": "I'm financially unavailable.\""
+    },
+    "started_thinking": {
+      "t0": 33.569,
+      "t1": 34.769,
+      "section": "03-big-idea",
+      "text": "McNamara started thinking:"
+    },
+    "why_cash": {
+      "t0": 35.269,
+      "t1": 37.809,
+      "section": "03-big-idea",
+      "text": "Why should people need cash every time they go out to eat?"
+    },
+    "one_card_multi": {
+      "t0": 38.309,
+      "t1": 40.829,
+      "section": "03-big-idea",
+      "text": "What if one card could work at multiple restaurants?"
+    },
+    "in_1950": {
+      "t0": 41.209,
+      "t1": 44.849,
+      "section": "03-big-idea",
+      "text": "So, in 1950, he and his partners launched something called"
+    },
+    "diners_club": {
+      "t0": 45.149,
+      "t1": 45.929,
+      "section": "03-big-idea",
+      "text": "Diners Club."
+    },
+    "not_plastic": {
+      "t0": 46.549,
+      "t1": 48.549,
+      "section": "03-big-idea",
+      "text": "The original card wasn't even plastic."
+    },
+    "was_cardboard": {
+      "t0": 48.949,
+      "t1": 49.969,
+      "section": "03-big-idea",
+      "text": "It was CARDBOARD!"
+    },
+    "yep": {
+      "t0": 50.329,
+      "t1": 50.509,
+      "section": "03-big-idea",
+      "text": "Yep."
+    },
+    "tiny_cardboard": {
+      "t0": 50.849,
+      "t1": 52.889,
+      "section": "03-big-idea",
+      "text": "A tiny piece of cardboard that basically said,"
+    },
+    "trust_me_bro": {
+      "t0": 53.129,
+      "t1": 53.809,
+      "section": "03-big-idea",
+      "text": "\"Trust me, bro."
+    },
+    "pay_later": {
+      "t0": 53.969,
+      "t1": 54.769,
+      "section": "03-big-idea",
+      "text": "I'll pay later.\""
+    },
+    "participating_rest": {
+      "t0": 55.389,
+      "t1": 57.809,
+      "section": "04-how-it-worked",
+      "text": "Customers could use it at participating restaurants,"
+    },
+    "sign_meals": {
+      "t0": 58.149,
+      "t1": 59.129,
+      "section": "04-how-it-worked",
+      "text": "sign for their meals,"
+    },
+    "one_monthly_bill": {
+      "t0": 59.389,
+      "t1": 61.529,
+      "section": "04-how-it-worked",
+      "text": "and receive one bill at the end of the month."
+    },
+    "no_digging": {
+      "t0": 62.129,
+      "t1": 63.289,
+      "section": "04-how-it-worked",
+      "text": "No digging through pockets."
+    },
+    "no_counting": {
+      "t0": 63.629,
+      "t1": 64.689,
+      "section": "04-how-it-worked",
+      "text": "No counting cash."
+    },
+    "just_one_card": {
+      "t0": 65.009,
+      "t1": 65.829,
+      "section": "04-how-it-worked",
+      "text": "Just one card"
+    },
+    "monthly_bill_pop": {
+      "t0": 66.189,
+      "t1": 67.009,
+      "section": "04-how-it-worked",
+      "text": "and a monthly bill"
+    },
+    "ruin_mood": {
+      "t0": 67.269,
+      "t1": 68.349,
+      "section": "04-how-it-worked",
+      "text": "waiting to ruin your mood."
+    },
+    "plot_twist": {
+      "t0": 69.03,
+      "t1": 70.17,
+      "section": "05-plot-twist",
+      "text": "But here's the plot twist\u2026"
+    },
+    "not_true": {
+      "t0": 70.91,
+      "t1": 73.61,
+      "section": "05-plot-twist",
+      "text": "The famous forgotten-wallet story may not be true!"
+    },
+    "matty_simmons": {
+      "t0": 73.99,
+      "t1": 76.93,
+      "section": "05-plot-twist",
+      "text": "Diners Club's original publicity man, Matty Simmons,"
+    },
+    "invented_pr": {
+      "t0": 77.23,
+      "t1": 81.07,
+      "section": "05-plot-twist",
+      "text": "later said he invented a version of the embarrassing-lunch story for publicity."
+    },
+    "commuter_train": {
+      "t0": 81.45,
+      "t1": 84.91,
+      "section": "05-plot-twist",
+      "text": "He said McNamara actually got the idea while riding a commuter train."
+    },
+    "business_idea": {
+      "t0": 85.27,
+      "t1": 88.17,
+      "section": "05-plot-twist",
+      "text": "So the credit card revolution might have started with a business idea\u2026"
+    },
+    "marketing_story": {
+      "t0": 88.47,
+      "t1": 90.73,
+      "section": "05-plot-twist",
+      "text": "and one seriously memorable marketing story!"
+    },
+    "america_pays": {
+      "t0": 91.351,
+      "t1": 95.871,
+      "section": "06-evolution",
+      "text": "And that's how a little cardboard card helped change the way America pays."
+    },
+    "evo_cardboard": {
+      "t0": 96.591,
+      "t1": 97.331,
+      "section": "06-evolution",
+      "text": "From cardboard"
+    },
+    "evo_plastic": {
+      "t0": 97.711,
+      "t1": 98.311,
+      "section": "06-evolution",
+      "text": "to plastic\u2026"
+    },
+    "evo_phone": {
+      "t0": 98.971,
+      "t1": 100.371,
+      "section": "06-evolution",
+      "text": "to tapping your phone!"
+    },
+    "next_tap": {
+      "t0": 100.731,
+      "t1": 102.851,
+      "section": "06-evolution",
+      "text": "Next time you tap your card, remember:"
+    },
+    "wallet_legend": {
+      "t0": 103.231,
+      "t1": 106.051,
+      "section": "06-evolution",
+      "text": "somewhere in history, a wallet became a legend."
+    },
+    "subscribe_jsx": {
+      "t0": 106.391,
+      "t1": 110.711,
+      "section": "06-evolution",
+      "text": "Subscribe to AnimationJsx for more ridiculous stories that changed the world!"
+    }
+  }
+}
