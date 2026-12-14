@@ -525,10 +525,10 @@ vo = vo[:N]
 win = int(0.03 * SR)
 vo_env = np.sqrt(np.convolve(vo ** 2, np.ones(win) / win, mode='same'))
 thr = np.percentile(vo_env[vo_env > 0.01], 60)
-duck = 1.0 - 0.42 * np.clip(vo_env / max(thr, 1e-6), 0, 1)
+duck = 1.0 - 0.58 * np.clip(vo_env / max(thr, 1e-6), 0, 1)
 duck = np.convolve(duck, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode='same')
 
-mix = bed * duck * 1.25 + events_mix * 1.45 + vo
+mix = bed * duck * 0.95 + events_mix * 1.0 + vo
 
 rms = np.sqrt(np.mean(mix ** 2))
 mix *= (10 ** (-17.0 / 20)) / max(rms, 1e-9)
@@ -547,7 +547,7 @@ cues = {
     'events': [{'t': t, 'id': k, 'gain': g} for t, k, g in sorted(events, key=lambda e: e[0])],
     'bed': {'sections': [{'start': s, 'end': e, 'root': r, 'mode': m, 'intensity': i, 'style': st}
                          for s, e, r, m, i, st in SECTIONS], 'bpm': BPM},
-    'mix': {'target': '-17 dBFS RMS pre-limit', 'duck': '0.42 max under VO', 'ceiling': '-1.5 dBFS'},
+    'mix': {'target': '-17 dBFS RMS pre-limit', 'duck': '0.58 max under VO', 'ceiling': '-1.5 dBFS'},
     'sceneStarts': SCENE_STARTS,
     'pops': POPS_T,
 }

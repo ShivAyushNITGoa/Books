@@ -121,3 +121,11 @@ linear trim to wav TP −2.5 → encode `lowpass 16.5k + volume +0.8 dB + AAC 25
 
 **Gates** — production **8/8**; browser **PASS** (0 errors, captionIssues empty,
 29 scenes, probes in gate). Render still forbidden.
+
+## Pass-4 (2026-11-25) — sound design pulled down (user: "too louder")
+
+- events ×1.45 → **×1.0** (−3.1 dB), bed ×1.25 → **×0.95**, VO duck depth 0.42 →
+  **0.58** (music sits ~5 dB lower under narration than pass-3).
+- Same hardened master chain: gain → 4× tanh −4 dB → wav TP −2.5 → lowpass 16.5k +
+  AAC 256k → **−15.2 LUFS / −2.0 dBTP**.
+- Production gates 8/8. Preview :3493 picks the new mix up on refresh (no-store).
