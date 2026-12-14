@@ -101,7 +101,6 @@ export const p3Forces = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-12,zoom:1.12}],
   draw(ctx,t,shot){
     plate('#f8a72b');
-    D.textScreen('TWO FORCES, ONE BRIDGE', D.WIDTH/2, 74, {size:19, color:withAlpha(C.ink,0.62)});
     const cy=320, s1=0.5+0.5*Math.sin(t*2.3), s2=0.5+0.5*Math.sin(t*2.3+Math.PI);
     // LEFT: tension — a band being pulled apart
     {
@@ -112,10 +111,11 @@ export const p3Forces = {
       arrow(bx-bw-26, cy, -50, 0, C.tension, 5, 0.28);
       arrow(bx+bw+26, cy,  50, 0, C.tension, 5, 0.28);
       label('TENSION · PULLS', bx, cy-108, '#fff', 0.3, 16);
-      // two arrows in the band itself
-      arrow(bx-50, cy, 34, 0, '#ffffff', 3, 0.22);
-      arrow(bx+50, cy, -34, 0, '#ffffff', 3, 0.22);
-      D.textScreen('stretches apart', bx, cy+112, {size:16, color:withAlpha(C.ink,0.72)});
+      // two arrows in the band itself, pointing OUTWARD with the pull
+      // (inward arrows here read as compression and contradict the label)
+      arrow(bx-50, cy, -34, 0, '#ffffff', 3, 0.22);
+      arrow(bx+50, cy, 34, 0, '#ffffff', 3, 0.22);
+      D.text('stretches apart', bx, cy+112, {size:16, color:withAlpha(C.ink,0.72), depth:0.28});
     }
     // divider
     line([[0,150],[0,500]], withAlpha(C.ink,0.18), 2, 0.1);
@@ -138,7 +138,7 @@ export const p3Forces = {
       arrow(bx-halfW-34, cy, 44, 0, C.compression, 5, 0.28);
       arrow(bx+halfW+34, cy, -44, 0, C.compression, 5, 0.28);
       label('COMPRESSION · SQUEEZES', bx, cy-108, '#fff', 0.3, 16);
-      D.textScreen('pushes together', bx, cy+112, {size:16, color:withAlpha(C.ink,0.72)});
+      D.text('pushes together', bx, cy+112, {size:16, color:withAlpha(C.ink,0.72), depth:0.28});
     }
   }
 };
@@ -201,7 +201,6 @@ export const p5Types = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.12}],
   draw(ctx,t,shot){
     plate('#3d7bbf');
-    D.textScreen('NOT EVERY BRIDGE IS THE SAME', D.WIDTH/2, 76, {size:19, color:withAlpha(C.ink,0.62)});
     const items=[
       {name:'BEAM',   x:-450, y:250},
       {name:'ARCH',   x:-150, y:250},
@@ -305,7 +304,7 @@ export const p5ArchThrust = {
          stroke:withAlpha(C.ink,0.42), lw:1.5, depth:0.14});
       // outward thrust arrows from the springing into the abutment
       const pulse=0.7+0.3*Math.sin(t*3.2);
-      arrow(ax - sgn*30, springY+20, sgn*(80+18*pulse), 6, C.tension, 6, 0.24);
+      arrow(ax - sgn*30, springY+20, sgn*(80+18*pulse), 6, withAlpha(C.compression,0.95), 6, 0.24);
       // ground reaction pushing back
       arrow(ax + sgn*96, springY+54, -sgn*(58+12*pulse), 0, C.compression, 5, 0.22);
       for (let k=0;k<3;k++)
@@ -425,7 +424,6 @@ export const p6Bumps = {
   framings:[{x:0,y:0,zoom:1.0},{x:-60,y:-10,zoom:1.16}],
   draw(ctx,t,shot){
     plate('#8f7fc0');
-    D.textScreen('DYNAMIC LOAD · NOT JUST WEIGHT', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62)});
     const dy=420, L=-580, R=580;
     // deck with a visible bump at 1/3 and a joint gap at 2/3
     box(0, dy+4, 1200, 18, C.concreteMid,
@@ -479,7 +477,6 @@ export const p6LoadCases = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.12}],
   draw(ctx,t,shot){
     plate('#8f7fc0');
-    D.textScreen('LOAD CASES · THE ENGINEER’S CHECKLIST', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62)});
     const cards=[
       {x:-390, t:'SPREAD OUT', ok:true},
       {x:0,    t:'ONE SIDE JAMMED', ok:false},
@@ -534,7 +531,6 @@ export const p7Bearing = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:10,zoom:1.16}],
   draw(ctx,t,shot){
     plate('#3d7bbf');
-    D.textScreen('EXPANSION JOINT + BEARING', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62)});
     const dy=300;
     // two deck ends meeting at a joint with a gap that opens/closes
     const gap = 26 + 22*Math.sin(t*1.8);
@@ -587,7 +583,6 @@ export const p7Seismic = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:6,zoom:1.14}],
   draw(ctx,t,shot){
     plate('#3d7bbf');
-    D.textScreen('EARTHQUAKE · THE GROUND MOVES', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62)});
     const shake = Math.sin(t*11)*14*clamp((shot.p*2.2));
     const dy=310;
     // ground: a soil block that shudders as one, with a wave running through it
@@ -652,7 +647,6 @@ export const p8Repair = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.14}],
   draw(ctx,t,shot){
     plate('#8fb0a6');
-    D.textScreen('MAINTENANCE · REPAIR · STRENGTHENING', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62)});
     const dy=250;
     // one pier with a crack, now wrapped in a strengthening jacket
     deck(-560, 560, dy, {depth:0.1, thick:16});
@@ -771,7 +765,6 @@ export const p9World = {
       }
     });
     // title
-    D.textScreen('CONNECTED', D.WIDTH/2, 128, {size:30, color:'#ffe6bf', font:'CaptionHeavy'});
     D.textScreen('every span is somebody getting across', D.WIDTH/2, 172, {size:16, color:withAlpha('#e7d3bb',0.85)});
     // road line linking the cities, drawn closer to the horizon
     D.textScreen('STEEL · CONCRETE · MATHS · PEOPLE', D.WIDTH/2, 674, {size:14, color:withAlpha('#e7d3bb',0.6)});
@@ -869,7 +862,6 @@ export const p3Duo = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.14}],
   draw(ctx,t,shot){
     plate('#c46a4a');
-    D.textScreen('A SUPERHERO PARTNERSHIP', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62)});
     const stub = clamp(shot.p*1.8);
     // CONCRETE: a block with a flexing arm (muscles)
     {

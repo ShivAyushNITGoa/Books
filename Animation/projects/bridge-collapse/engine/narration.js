@@ -34,7 +34,10 @@ export function loadNarration(dir){
       if (!mine.length) continue;
       const a = times[mine[0]].s;
       const b = times[mine[mine.length-1]].e;
-      if (b-a < 0.22) continue;
+      // 0.18 s, not 0.22: the VO is tempo-shifted 1.10x (guide Step A), which
+      // shrinks short beats like "Yes." below the old gate and would silently
+      // shift every BEATS index after it.
+      if (b-a < 0.18) continue;
       sentences.push({text:sents[si], start:round(a), end:round(b), segment:seg.index,
                       words: mine.map(k=>times[k])});
     }

@@ -482,7 +482,6 @@ export const p1PassParcel = {
            withAlpha('#ffffff', 0.05+0.03*i), null, 0, -0.3);
     }
     D.groundShadow(0, 540, 380, 44, 0.10, 0.1);
-    D.textScreen('EVERY VEHICLE IS A PARCEL', D.WIDTH/2, 72, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
     // a table under the ring, with a cloth edge and a scattering of packing tape
     poly([[-620,560],[620,560],[620,600],[-620,600]], withAlpha('#d8cbb4',0.8), null, 0, 0.09);
     line([[-620,560],[620,560]], withAlpha(C.ink,0.22), 2.4, 0.095);
@@ -802,7 +801,6 @@ export const p3Compression = {
       }
     }
     // a fistful of arrows and a callout: the same story, smaller
-    D.textScreen('COMPRESSION  ·  SQUEEZE', D.WIDTH/2, 78, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
     // spring between hands, squeezing
     const sq1 = 0.5+0.5*Math.sin(t*2.2);
     const halfW = mix(210, 120, sq1);
@@ -852,7 +850,6 @@ export const p3Tension = {
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
     const cy=300;
-    D.textScreen('TENSION  ·  PULL', D.WIDTH/2, 76, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
     // a suspension hanger in place, on the right: tension doing its actual job
     {
       const hx=330;
@@ -981,8 +978,6 @@ export const p3ConcreteSteel = {
     const dy=392, L=-430, R=430;          // fitted to frame: hands stay visible
     const topY=dy-74, botY=dy+74;          // a deep member, so the section reads
     const sag = Math.sin(t*1.5)*3.0;
-    D.textScreen('REINFORCED CONCRETE  ·  SECTION THROUGH A BEAM', D.WIDTH/2, 74,
-                 {size:18, color:withAlpha(C.ink,0.62), align:'center'});
 
     // ---- supports
     for (const x of [L+58, R-58]){
@@ -1105,7 +1100,6 @@ export const p4Triangles = {
   framings:[{x:0,y:0,zoom:1.0},{x:-120,y:-20,zoom:1.15},{x:100,y:20,zoom:1.05},{x:0,y:-50,zoom:1.25}],
   draw(ctx,t,shot){
     sky(); clouds(150,-0.7,t,5,0.6);
-    D.textScreen('TRUSS BRIDGE  ·  TRIANGLES IN SERIES', D.WIDTH/2, 74, {size:18, color:withAlpha(C.ink,0.62), align:'center'});
     // a river gorge: far ridge, water, near bank. The truss spans the water.
     D.hills(392,54,5.1,C.hillFar,-0.72,80);
     D.hills(424,38,9.3,C.hillMid,-0.55,70);
@@ -1127,8 +1121,15 @@ export const p4Triangles = {
         const mid=(m.a[0]+m.b[0])/2;
         const on = clamp((step*R*2 - (mid-L))/(R*1.2)+0.2);
         if (on<0.15) return withAlpha(C.steel,0.18);
-        const isDiag = Math.abs(m.a[1]-m.b[1])>8;
-        return isDiag ? C.compression : C.tension;
+        const isWeb = Math.abs(m.a[1]-m.b[1])>8;
+        if (isWeb){
+          // "some members experience tension, others compression" — web members
+          // alternate so both are visibly present
+          return (Math.round(mid/120) % 2) ? C.compression : C.tension;
+        }
+        // chords: the top chord is compressed, the bottom one stretched
+        const my=(m.a[1]+m.b[1])/2;
+        return my < (top+bot)/2 ? C.compression : C.tension;
       }});
     // piers at each end, so the truss is standing on something
     for (const x of [L-30, R+30])
@@ -1142,12 +1143,15 @@ export const p4Triangles = {
     // legend keyed to the member colours: chords red, diagonals blue
     {
       const lx = -470, ly = 176;
-      box(lx+90, ly+14, 330, 66, withAlpha('#ffffff',0.55),
+      box(lx+90, ly+26, 340, 92, withAlpha('#ffffff',0.55),
         {stroke:withAlpha(C.ink,0.22), lw:1.4, depth:0.14});
-      line([[lx,ly],[lx+44,ly]], C.tension, 5, 0.15);
-      D.text('CHORD  ·  TENSION', lx+54, ly, {size:12.5, color:withAlpha(C.ink,0.8), depth:0.15, align:'left'});
-      line([[lx,ly+26],[lx+44,ly+26]], C.compression, 5, 0.15);
-      D.text('DIAGONAL  ·  COMPRESSION', lx+54, ly+26, {size:12.5, color:withAlpha(C.ink,0.8), depth:0.15, align:'left'});
+      line([[lx,ly],[lx+44,ly]], C.compression, 5, 0.15);
+      D.text('TOP CHORD  ·  COMPRESSION', lx+54, ly, {size:12.5, color:withAlpha(C.ink,0.8), depth:0.15, align:'left'});
+      line([[lx,ly+26],[lx+44,ly+26]], C.tension, 5, 0.15);
+      D.text('BOTTOM CHORD  ·  TENSION', lx+54, ly+26, {size:12.5, color:withAlpha(C.ink,0.8), depth:0.15, align:'left'});
+      line([[lx,ly+52],[lx+20,ly+52]], C.tension, 5, 0.15);
+      line([[lx+24,ly+52],[lx+44,ly+52]], C.compression, 5, 0.15);
+      D.text('WEB MEMBERS  ·  BOTH', lx+54, ly+52, {size:12.5, color:withAlpha(C.ink,0.8), depth:0.15, align:'left'});
     }
   }
 };
@@ -1158,7 +1162,6 @@ export const p4Geom = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:0,zoom:1.2}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    D.textScreen('SQUARE vs TRIANGLE', D.WIDTH/2, 78, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
     // a workbench surface with a hatched edge, and a ground shadow under each frame
     poly([[-640,470],[640,470],[640,600],[-640,600]], withAlpha('#d9c9ae',0.55), null, 0, 0.09);
     line([[-640,470],[640,470]], withAlpha(C.ink,0.28), 2.6, 0.1);
@@ -1256,14 +1259,15 @@ export const p5Beam = {
     if(a>0){
       ctx.save(); ctx.globalAlpha=a;
       // deflection is exaggerated while the forces are on: the span visibly sags
-      D.textScreen('BEAM BRIDGE  ·  span 40 m', 120, 92, {size:19, color:withAlpha(C.ink,0.62), align:'left'});
       // compression squeezes inward along the top fibre, tension pulls outward
       // along the bottom: drawn as paired arrows on the left span
       const sx = -300, span = 240;
-      arrow(sx,          dy-26,  90, 0, withAlpha(C.compression,0.95), 5.5, 0.2);
-      arrow(sx+span,     dy-26, -90, 0, withAlpha(C.compression,0.95), 5.5, 0.2);
-      arrow(sx+60,       dy+58, -85, 0, withAlpha(C.tension,0.95), 5.5, 0.2);
-      arrow(sx+span-60,  dy+58,  85, 0, withAlpha(C.tension,0.95), 5.5, 0.2);
+      // top fibre of the beam (just under the road surface): compressed
+      arrow(sx,          dy+6,  90, 0, withAlpha(C.compression,0.95), 5.5, 0.2);
+      arrow(sx+span,     dy+6, -90, 0, withAlpha(C.compression,0.95), 5.5, 0.2);
+      // bottom fibre (soffit, level with the section cut): stretched
+      arrow(sx+60,       dy+48, -85, 0, withAlpha(C.tension,0.95), 5.5, 0.2);
+      arrow(sx+span-60,  dy+48,  85, 0, withAlpha(C.tension,0.95), 5.5, 0.2);
       // the sag itself: a deflection curve under the span, exaggerated
       {
         const sag = [[sx, dy+70]];
@@ -1367,8 +1371,8 @@ export const p5Arch = {
       const a=clamp((shot.p-0.2)/0.3);
       if(a>0){
         ctx.save(); ctx.globalAlpha=a;
-        arrow(s*(R-150), dy+46, s*86, 0, C.tension, 5.5, 0.25);
-        arrow(s*(R+52), dy+46, -s*62, 0, C.okay, 5.5, 0.25);
+        arrow(s*(R-150), dy+46, s*86, 0, withAlpha(C.compression,0.95), 5.5, 0.25);
+        arrow(s*(R+52), dy+46, -s*62, 0, withAlpha(C.compression,0.8), 5.5, 0.25);
         ctx.restore();
       }
     }
@@ -1668,7 +1672,6 @@ export const p6Uneven = {
   framings:[{x:0,y:0,zoom:1.0},{x:-80,y:0,zoom:1.2}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    D.textScreen('THE SAME LOAD, ONE PLACE', D.WIDTH/2, 76, {size:18, color:withAlpha(C.ink,0.62), align:'center'});
     const dy=372,L=-540,R=540;
     // plan view of the deck, with a shoulder and a painted edge line
     poly([[L-16,dy-118],[R+16,dy-118],[R+16,dy+118],[L-16,dy+118]], withAlpha('#c8bda6',0.75), null, 0, 0.09);
@@ -1727,7 +1730,6 @@ export const p6SelfWeight = {
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
     const dy=498,L=-430,R=430;
-    D.textScreen('SELF-WEIGHT  ·  BEFORE ANY TRAFFIC', D.WIDTH/2, 76, {size:18, color:withAlpha(C.ink,0.62), align:'center'});
     // ground in section, so the piers land on something
     soil(L-70,R+70,dy+150,{depth:0.15,h:150,color:'#c8b295'});
     for (const [y0,h,c] of [[dy+186,44,'#bda887'],[dy+230,70,'#ab9578']])
@@ -1914,8 +1916,9 @@ export const p7Heat = {
       P.restore();
     }
     const dy=452,L=-580,R=580;
-    // two deck halves with a joint that opens in the heat and closes in the cold
-    const gap = 12 + hot*116;
+    // two deck halves: metal EXPANDS when heated, so the halves grow toward
+    // each other and the joint gap CLOSES in the heat, opens in the cold
+    const gap = 12 + (1-hot)*116;
     deck(L, -gap, dy, {depth:0.1, rail:false});
     deck( gap,  R, dy, {depth:0.1, rail:false});
     // a darker wearing course on each half so the joint reads as a road
@@ -1958,10 +1961,12 @@ export const p7Heat = {
       // bolt heads on the end plate
       for (let i=0;i<3;i++) circle(side*(gap*0.5+plateW*0.5), dy+10+i*13, 2.6, withAlpha(C.ink,0.55), null, 0, 0.14);
     }
-    // movement arrows scaled by the gap
+    // movement arrows scaled by the gap: heat makes the halves grow TOGETHER
+    // (inward), cold pulls them apart (outward) — matches the fixed gap
     const m=clamp(gap/96);
-    arrow(-gap*0.5-30-m*30, dy+70, -34-m*46, 0, hot>0.5?C.tension:C.compression, 5, 0.2);
-    arrow( gap*0.5+30+m*30, dy+70,  34+m*46, 0, hot>0.5?C.tension:C.compression, 5, 0.2);
+    const dir = hot>0.5 ? 1 : -1;
+    arrow(-gap*0.5-30-m*30, dy+70, dir*(34+m*46), 0, hot>0.5?C.tension:C.compression, 5, 0.2);
+    arrow( gap*0.5+30+m*30, dy+70, -dir*(34+m*46), 0, hot>0.5?C.tension:C.compression, 5, 0.2);
     // thermometer: the whole point, in one glance
     {
       const tx = D.WIDTH-118, ty = 108, th = 176, tw = 26;
@@ -1987,7 +1992,10 @@ export const p7Heat = {
     }
     D.textScreen(hot>0.5?'HEAT — THE DECK GROWS':'COLD — THE DECK SHRINKS', D.WIDTH/2, 168,
       {size:30, color:C.ink});
-    D.textScreen(hot>0.5?`joint open  ${(gap*1.4).toFixed(0)} mm`:'joint closed', D.WIDTH/2, 212,
+    // expansion: heat closes the joint (halves grow together), cold opens it
+    D.textScreen(hot>0.5
+      ? `joint closes · ${gap.toFixed(0)} mm gap`
+      : `joint opens · ${gap.toFixed(0)} mm gap`, D.WIDTH/2, 212,
       {size:19, color:C.inkSoft});
     label('EXPANSION JOINT', 0, dy+132, '#fff', 0.2, 13);
     // heat shimmer
@@ -2396,6 +2404,7 @@ export const p9Recap = {
       {lbl:'TRUSSES TRANSFER',     x:   0, y:186, ax:  20, ay:452},
       {lbl:'TENSION + COMPRESSION',x: 238, y:206, ax: 180, ay:452},
       {lbl:'FOUNDATIONS',          x: 442, y:268, ax: 330, ay:534},
+      {lbl:'INSPECTIONS',          x:-104, y:318, ax: -60, ay:452},
     ];
     items.forEach((it,i)=>{
       const a=clamp(shot.p*5.4-i*0.9);
@@ -2597,6 +2606,9 @@ export const openCarPass = {
     const cycle=(t*0.55)%1;
     const x=mix(-330, 330, cycle);
     vehicle('car', x, dy-22, 1.9, {depth:0.2, squash:0.5, t});
+    // "then another": a second car enters as the first leaves
+    const cycle2=(cycle+0.55)%1;
+    vehicle('suv', mix(-330, 330, cycle2), dy-22, 1.75, {depth:0.2, squash:0.5, t});
     // lane markings and kerb ticks, so the deck reads as a road
     for (let i2=0;i2<26;i2++)
       line([[-1300+i2*104, dy-4],[-1300+i2*104+52, dy-4]], withAlpha('#ffffff',0.3), 3, 0.17);
@@ -2605,15 +2617,18 @@ export const openCarPass = {
     // speed streaks trail the car
     for (let i=0;i<5;i++) line([[x-190-i*40, dy-40-i*9],[x-110-i*40, dy-40-i*9]],
       withAlpha(C.ink,0.12), 3.4, 0.2);
-    // the load the car puts into the deck
-    arrow(x, dy+72, 0, 58, withAlpha(C.compression,0.9), 7, 0.25);
-    label('THE CAR PUSHES DOWN', x, dy+120, '#fff', 0.28, 13);
-    // and the piers answer: an upward reaction under each one
-    for (let i=0;i<5;i++){
-      const px = -1040+i*520;
-      arrow(px, dy+150, 0, -76, withAlpha(C.okay,0.95), 9, 0.26);
+    // Force arrows and labels only on the closing revisit (t0 > 560 s): at the
+    // opening the narrator has not introduced forces yet — "a car drives past"
+    // should just be a car driving past.
+    if (shot.t0 > 560){
+      arrow(x, dy+72, 0, 58, withAlpha(C.compression,0.9), 7, 0.25);
+      label('THE CAR PUSHES DOWN', x, dy+120, '#fff', 0.28, 13);
+      for (let i=0;i<5;i++){
+        const px = -1040+i*520;
+        arrow(px, dy+150, 0, -76, withAlpha(C.okay,0.95), 9, 0.26);
+      }
+      label('THE PIERS PUSH BACK UP', -430, dy+186, '#fff', 0.26, 13);
     }
-    label('THE PIERS PUSH BACK UP', -430, dy+186, '#fff', 0.26, 13);
     for (let i=0;i<11;i++){
       const rx = -1200+i*240, ry = dy+90+((i*37)%40);
       line([[rx,ry],[rx+120,ry]], withAlpha('#ffffff',0.20), 2.4, 0.14);
@@ -2998,7 +3013,6 @@ export const p2Teamwork = {
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.2}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    D.textScreen('FOUR SUPPORTS  ·  ONE LOAD', D.WIDTH/2, 76, {size:18, color:withAlpha(C.ink,0.6), align:'center'});
     const deckY=250, groundY=596, L=-520, R=520;
     // the ground, in a thin section so the piers are founded
     poly([[L-90,groundY],[R+90,groundY],[R+90,700],[L-90,700]], withAlpha('#cdbfa5',0.85), null, 0, 0.06);
@@ -3061,7 +3075,26 @@ export const p2Teamwork = {
     // the sum, stated once
     D.textScreen('SHARED LOAD: 4,000 t', D.WIDTH/2, 664, {size:18, color:C.inkSoft, align:'center'});
     line([[D.WIDTH/2-190, 632],[D.WIDTH/2+190, 632]], withAlpha(C.ink,0.2), 1.8, 0.12);
-    D.textScreen('SEVERAL THOUSAND TONS, HANDED ROUND', D.WIDTH/2, 110, {size:14, color:withAlpha(C.ink,0.7), align:'center'});
+    // "instead of passing a football" — they pass one anyway, hand to hand
+    {
+      const hop = (t*0.62) % 4;              // four hops across four piers
+      const i0 = Math.min(3, Math.floor(hop)), f = hop - i0;
+      const i1 = Math.min(3, i0+1);
+      const hx0 = xs[i0] + (i1>i0 ? 61 : -61), hx1 = xs[i1] - (i1>i0 ? 61 : -61);
+      const fy = 250 + 26 + 140;              // deckY + capital + face height
+      const bx = mix(hx0, hx1, f), by = (fy-32) - Math.sin(f*Math.PI)*96;
+      // little arc trail so the pass reads as a throw
+      for (let k=1;k<=4;k++){
+        const fk = Math.max(0, f-k*0.09);
+        const tx0 = mix(hx0, hx1, fk), ty0 = (fy-32) - Math.sin(fk*Math.PI)*96;
+        circle(tx0, ty0, 11-k*1.6, withAlpha(C.ink, 0.16-k*0.03), null, 0, 0.3);
+      }
+      circle(bx, by, 13, '#f5f1e6', withAlpha(C.ink,0.75), 2, 0.31);
+      for (let k=0;k<5;k++){
+        const a = k/5*TAU + t*6;
+        circle(bx+Math.cos(a)*6, by+Math.sin(a)*6, 3.2, withAlpha(C.ink,0.85), null, 0, 0.312);
+      }
+    }
   }
 };
 

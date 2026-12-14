@@ -13,7 +13,7 @@ import {planCuts, hash01} from './shotplan.js';
 import * as SC from './scenes.js';
 
 // sentence index -> scene. Times are resolved from the narration table.
-const BEATS = [
+export const BEATS = [
   // --- cold open
   [0,'titleCard'],[1,'openCarPass'],[2,'openCarPass'],[3,'openStand'],[4,'openStand'],[5,'openPressure'],[6,'openLookDown'],
   [7,'openCliffs'],[8,'openQuit'],[9,'openQuit'],[10,'openCollapse'],

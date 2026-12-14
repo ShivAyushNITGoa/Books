@@ -17,12 +17,24 @@ export const openCliffs = {
   framings:[{x:0,y:-14,zoom:1.0},{x:-90,y:-30,zoom:1.12},{x:80,y:-6,zoom:1.05}],
   draw(ctx,t,shot){
     D.skyGradient('#c4daef', '#f0f4ee');
-    // ---- the valley floor, seen between the two cliffs
-    D.hills(596, 58, 4.1, '#c8d9e3', -0.5, 150);      // far haze ridge
-    D.hills(646, 46, 7.3, '#aec3d0', -0.36, 130);     // mid ridge
-    water(686, t, {depth:-0.2, calm:0.4, h:520, color:'#6d95b3'});
-    D.hills(730, 40, 9.9, '#93aebd', -0.06, 110);     // near bank closes the bottom
-    D.hills(790, 46, 12.7, '#7f9aab', 0.06, 130);      // foreground bank, so the river never ends in a line
+    // ---- the valley floor, seen between the two cliffs. Lifted into frame so
+    // the gap reads as a real gorge with a river far below (parallax depths
+    // keep the layers sliding at different rates under the camera drift).
+    D.hills(496, 58, 4.1, '#c8d9e3', -0.5, 150);      // far haze ridge
+    D.hills(548, 46, 7.3, '#aec3d0', -0.36, 130);     // mid ridge
+    water(596, t, {depth:-0.2, calm:0.4, h:520, color:'#6d95b3'});
+    D.hills(648, 40, 9.9, '#93aebd', -0.06, 110);     // near bank closes the bottom
+    D.hills(706, 46, 12.7, '#7f9aab', 0.06, 130);      // foreground bank, so the river never ends in a line
+    // a tiny boat far below, for scale (and a smile)
+    {
+      const bx = -40 + Math.sin(t*0.24)*60;
+      poly([[bx-26,616],[bx-18,626],[bx+18,626],[bx+26,616]], '#43596e',
+           withAlpha('#26384a',0.8), 1.4, -0.18);
+      line([[bx,616],[bx,600]], withAlpha('#26384a',0.9), 2, -0.18);
+      poly([[bx,600],[bx+14,608],[bx,608]], '#f2e4c8', null, 0, -0.178);
+      for (let k=0;k<2;k++)
+        line([[bx-40-k*12,632+k*7],[bx+40+k*12,632+k*7]], withAlpha('#ffffff',0.22-k*0.07), 2.2, -0.17);
+    }
 
     // ---- the two cliff walls
     const cliff = (side)=>{          // side = -1 (left cliff) or +1 (right cliff)
@@ -231,13 +243,25 @@ export const openSuperMetal = {
     D.ctx().fillText('HEAVY', sx, sy-12);
     D.ctx().fillText('METAL', sx, sy+14);
     D.ctx().restore();
-    // then the strike-through
-    const a = clamp((shot.p-0.28)/0.26);
-    if (a>0){
-      ctx.save(); ctx.globalAlpha = easeOut(a);
+    // The joke has to land in order: ask the question, then cross it out,
+    // then answer. One alpha fade would show it pre-crossed.
+    const askA = clamp((shot.p-0.24)/0.18);
+    if (askA>0){
+      ctx.save(); ctx.globalAlpha = easeOut(askA);
       D.textScreen('SUPERHERO METAL?', D.WIDTH/2, 96, {size:44, color:C.inkSoft, font:'CaptionHeavy'});
+      ctx.restore();
+    }
+    const strike = clamp((shot.p-0.5)/0.16);   // sweeps left to right
+    if (strike>0){
+      ctx.save();
       ctx.strokeStyle = C.tension; ctx.lineWidth = 10; ctx.lineCap='round';
-      ctx.beginPath(); ctx.moveTo(D.WIDTH/2-260,96); ctx.lineTo(D.WIDTH/2+260,96); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(D.WIDTH/2-260,96);
+      ctx.lineTo(D.WIDTH/2-260+520*easeOut(strike),96); ctx.stroke();
+      ctx.restore();
+    }
+    const noA = clamp((shot.p-0.68)/0.14);
+    if (noA>0){
+      ctx.save(); ctx.globalAlpha = easeOut(noA);
       ctx.fillStyle = C.tension; ctx.font='32px "CaptionHeavy"'; ctx.textAlign='center';
       ctx.fillText('...no', D.WIDTH/2, 146);
       ctx.restore();
@@ -866,15 +890,23 @@ export const p5LeanWall = {
       arrow(wx+72, ground-30, 0, -60, withAlpha(C.okay,0.7), 3, 0.16);
       D.text('PLUMB', wx+72, ground-96, {size:12, color:withAlpha(C.ink,0.5), depth:0.16});
     }
-    // compression arrows running along the arch into the wall, and the wall pushing back
-    for (const u of [0.18,0.5,0.82]){
-      const ux = mix(mix(-330,wx-46,u), mix(-330,wx-46,u), 1);
-      const yy = mix(ground, ground-300, u) - Math.sin(u*Math.PI)*150;
-      const ofs = 26+press*10;
-      S.force([ux, yy+ofs], [ux+52, yy+ofs-10], C.tension, {depth:0.2, lw:4.5});
+    // compression arrows running along the arch into the wall: laid ON the rib,
+    // tangent to its curve (they previously floated below it, flat)
+    {
+      const x0=-352, x1=wx-46;
+      for (const u of [0.18,0.5,0.82]){
+        const ux = mix(x0, x1, u);
+        const yy = (ground-6) - mix(0,300,u) - Math.sin(u*Math.PI)*196;
+        const dydu = -300 - 196*Math.PI*Math.cos(u*Math.PI);
+        const dxdu = x1 - x0;
+        const ang = Math.atan2(dydu, dxdu);
+        const L = 40 + press*12;
+        const ox = Math.cos(ang)*L*0.5, oy = Math.sin(ang)*L*0.5;
+        S.force([ux-ox, yy-oy], [ux+ox, yy+oy], C.compression, {depth:0.21, lw:4.5});
+      }
     }
     for (let i=0;i<3;i++)
-      S.force([wx+46+i*0, ground-250+i*54], [wx+96, ground-250+i*54], C.compression, {depth:0.2, lw:5});
+      S.force([wx-46, ground-250+i*54], [wx-96, ground-250+i*54], C.compression, {depth:0.2, lw:5});
     // the wall's unimpressed face
     const fx = wx-8, fy = ground-236;
     circle(fx-16, fy, 6.5, C.ink, null, 0, 0.31); circle(fx+16, fy, 6.5, C.ink, null, 0, 0.31);
@@ -963,11 +995,12 @@ export const p5WallBridge = {
     deck(-span/2-210, span/2+210, dy-10, {depth:0.14, thick:16, rail:false});
     S.girder(-span/2-200, span/2+200, dy+2, {depth:0.13, d:12});
 
-    // thrust arrows leaving the arch springings and hitting the abutments
+    // thrust arrows leaving the arch springings and hitting the abutments:
+    // an outward PUSH is compressive (blue), same as everywhere else
     const push = 0.55+0.45*Math.sin(t*2.2);
     for (const sgn of [-1,1]){
       for (let i=0;i<3;i++)
-        S.force([sgn*(span/2-30), dy+44+i*48], [sgn*(span/2+150+push*36), dy+44+i*48], C.tension, {depth:0.2, lw:6});
+        S.force([sgn*(span/2-30), dy+44+i*48], [sgn*(span/2+150+push*36), dy+44+i*48], withAlpha(C.compression,0.95), {depth:0.2, lw:6});
     }
     // reaction arrows inside the abutment, pushing back the other way
     for (const sgn of [-1,1])
@@ -978,7 +1011,9 @@ export const p5WallBridge = {
     vehicle('truck', -span/2 + span*uu, dy-34, 1.0, {depth:0.16, squash:0.14, t});
     vehicle('car', -span/2 + ((uu+0.42)%1)*span, dy-32, 0.9, {depth:0.16, squash:0.10, t});
 
-    label('THE WALL TAKES THE PUSH', 0, dy+300, '#fff', 0.2, 14);
+    // y must land inside the frame: at zoom 1.14 the visible world ends ~y640,
+    // so the old dy+300 put this label off-canvas entirely
+    label('THE WALL TAKES THE PUSH', 0, dy+98, '#fff', 0.2, 14);
     label('SPAN 180 m', 0, dy-rise-thick-52, '#fff', 0.15, 13);
     D.textScreen('arch pushes outward  ·  foundations push back', D.WIDTH/2, 92, {size:19, color:C.inkSoft});
   }
@@ -1282,7 +1317,6 @@ export const p8Tired = {
       }
       label(h.label, h.x, ground+70, '#fff', 0.14, 14);
     }
-    D.textScreen('SAME BRIDGE, DIFFERENT DECADE', D.WIDTH/2, 96, {size:20, color:C.inkSoft});
   }
 };
 
